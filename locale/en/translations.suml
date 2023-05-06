@@ -1498,6 +1498,8 @@ calendar:
         bi_creators_day: '{/terminology#bisexual=Bisexual} Creators Day'
         wrath_month: 'Queer Wrath Month'
         lesbian_aunts_day: '{/terminology#lesbian=Lesbian} Aunts Day'
+        aplatonic_visibility_day: 'Aplatonic Visibility Day'
+        aromantic_visibility_day: 'Aromantic Visibility Day'
     banner: 'We''re celebrating/commemorating'
     celebrating_custom: 'is celebrated'
     celebrating_day: 'is celebrated on'

@@ -17,7 +17,7 @@ clone the repository and set up the project according to the instruction in `REA
 You'll be able to see the changes in real time as you make them.
 Push them to a separate branch and submit a pull request.
 
-Otherwise, don**'t worry about code**. You can still help localise the project without knowing how to code.
+Otherwise, **don't worry about code**. You can still help localise the project without knowing how to code.
 I'll prepare all the necessary files and share them in the pinned message in a dedicated Discord channel – you can just start editing.
 
 Alternatively:

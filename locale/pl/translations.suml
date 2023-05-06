@@ -2097,6 +2097,8 @@ calendar:
         transition_week: 'Tydzień Tranzycji'
         wrath_month: 'Miesiąc Gniewu'
         lesbian_aunts_day: 'Dzień Lesbijskich Cioć'
+        aplatonic_visibility_day: 'Dzień Widoczności Aplatoniczności'
+        aromantic_visibility_day: 'Dzień Widoczności Aromantyczności'
     banner: 'Dziś w kalendarzu'
     celebrating_custom: 'obchodzimy'
     celebrating_day: 'obchodzimy'

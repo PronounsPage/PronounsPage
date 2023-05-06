@@ -89,6 +89,8 @@ module.exports = [
     new Event('masc_lesbian_day', 'Lesbian', 8, day(4), EventLevel.Day, ['lesbian']),
     new Event('masc_lesbian_week', 'Lesbian', 8, weekStarting(1), EventLevel.Week, ['lesbian']),
     new Event('bi_creators_day', 'Bisexual', 4, day(15), EventLevel.Day, ['bisexual']),
+    new Event('aplatonic_visibility_day', '_Aplatonic', 5, day(4), EventLevel.Day, ['aplatonic', 'aplatonic spectrum']),
+    new Event('aromantic_visibility_day', 'Aromantic', 6, day(5), EventLevel.Day, ['aromantic', 'aromantic spectrum']),
 
     // --- dynamic date ---
 
@@ -348,7 +350,7 @@ module.exports = [
         yield* currentWeek.length === 5
             ? currentWeek
             : lastFullWeek;
-    }, EventLevel.Week),    
+    }, EventLevel.Week),
 
     // --- one-off events ---
     new Event('deaf_awareness_week', 'Progress Pride', 4, function* (monthDays) {

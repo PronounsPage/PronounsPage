@@ -62,7 +62,7 @@
                         </p>
                         <hr/>
 
-                        <pre>{{translationsProposalsSuml}}</pre>
+                        <pre dir="ltr">{{translationsProposalsSuml}}</pre>
                         <hr/>
                         <button v-if="$isGranted('code')" class="btn btn-success" @click="markTranslationProposalsDone">
                             Merged to the main branch, mark as done

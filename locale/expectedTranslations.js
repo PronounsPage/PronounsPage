@@ -115,6 +115,8 @@ module.exports = [
     'crud.alt',
     'profile.circles.removeSelf.action',
     'profile.circles.removeSelf.confirm',
+    'calendar.events.aplatonic_visibility_day',
+    'calendar.events.aromantic_visibility_day',
     'mode.accessibility',
     'mode.reducedItems',
 ];
