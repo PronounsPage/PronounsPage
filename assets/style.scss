@@ -290,3 +290,7 @@ body:not(.reduced-colours) {
         transform: translate(-50%, 0);
     }
 }
+
+.headers-nowrap th {
+    white-space: nowrap;
+}

@@ -109,11 +109,13 @@ export default async function parseMarkdown(markdown) {
                 .replace(/<p>{census_comparisons}<\/p>(.+?)<p>{\/census_comparisons}<\/p>/gms, mainPlusDetails(census_comparisons, true))
                 .replace(/{json=([^=}]+)=([^=}]+)}/g, fetchJson)
                 .replace(/<h1 id="🏳️🌈-/g, '<h1 id="') // license header
+                .replace(/{wide_table}/g, '<div class="table-wide table-responsive my-5 headers-nowrap">')
+                .replace(/{\/wide_table}/g, '</div>')
             + '</div>'
         ;
         content = content.replace(/{table_of_contents}/g, generateToC(content));
 
-        const titleMatch = content.match('<h1[^>]*>([^<]+)</h1>');
+        const titleMatch = content.match('<h1[^>]*>(.+?)</h1>');
         const title = titleMatch ? titleMatch[1] : null;
         const imgMatch = content.match('<img src="([^"]+)"[^>]*>');
         const img = imgMatch ? imgMatch[1] : null;
