@@ -119,4 +119,6 @@ module.exports = [
     'calendar.events.aromantic_visibility_day',
     'mode.accessibility',
     'mode.reducedItems',
+    'user.socialLookup',
+    'user.socialLookupWhy',
 ];

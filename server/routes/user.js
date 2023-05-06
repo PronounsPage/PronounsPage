@@ -6,7 +6,7 @@ import jwt from "../../src/jwt";
 import mailer from "../../src/mailer";
 import { loadSuml } from '../loader';
 import avatar from '../avatar';
-import { config as socialLoginConfig, handlers as socialLoginHandlers } from '../social';
+import { config as socialLoginConfig, handlers as socialLoginHandlers, lookup as socialLookup } from '../social';
 import cookieSettings from "../../src/cookieSettings";
 import {validateCaptcha} from "../captcha";
 import assert from "assert";
@@ -47,6 +47,13 @@ export const saveAuthenticator = async (db, type, user, payload, validForMinutes
         ${JSON.stringify(payload)},
         ${validForMinutes ? (now() + validForMinutes * 60) : null}
     )`);
+    if (user && user.socialLookup) {
+        await saveAuthenticatorSocialLookup(db, {
+            userId: user.id,
+            type,
+            payload,
+        });
+    }
     return id;
 }
 
@@ -64,17 +71,19 @@ export const findAuthenticatorById = async (db, id, type) => {
     return authenticator
 }
 
-export const findAuthenticatorsByUser = async (db, user, type) => {
-    const authenticators = await db.all(SQL`
+export const findAuthenticatorsByUser = async (db, user, type = undefined) => {
+    let query = SQL`
         SELECT * FROM authenticators
         WHERE userId = ${user.id}
-        AND type = ${type}
         AND (validUntil IS NULL OR validUntil > ${now()})
-    `);
+    `
+    if (type) {
+        query = query.append(SQL`AND type = ${type}`)
+    }
+    const authenticators = await db.all(query);
 
     return authenticators.map(a => {
         a.payload = JSON.parse(a.payload);
-
         return a;
     });
 }
@@ -628,7 +637,13 @@ router.post('/user/social-connection/:provider/disconnect', handleErrorAsync(asy
         AND (validUntil IS NULL OR validUntil > ${now()})
     `)
 
-    await invalidateAuthenticator(req.db, auth.id)
+    await invalidateAuthenticator(req.db, auth.id);
+
+    await req.db.get(SQL`
+        DELETE FROM social_lookup
+        WHERE userId = ${req.user.id}
+        AND provider = ${req.params.provider}
+    `);
 
     return res.json('ok');
 }));
@@ -682,6 +697,63 @@ router.get('/admin/impersonate/:email', handleErrorAsync(async (req, res) => {
     }
 
     return res.json({token: await issueAuthentication(req.db, {email: email})});
+}));
+
+const saveAuthenticatorSocialLookup = async (db, authenticator) => {
+    if (socialLookup[authenticator.type] === undefined) { return; }
+    for (let field of socialLookup[authenticator.type]) {
+        const identifier = authenticator.payload[field];
+        if (identifier === undefined) { continue; }
+        await db.get(SQL`INSERT INTO social_lookup (userId, provider, identifier) VALUES (
+            ${authenticator.userId},
+            ${authenticator.type},
+            ${identifier}
+        )`);
+    }
+}
+
+router.post('/user/set-social-lookup', handleErrorAsync(async (req, res) => {
+    if (!req.user) {
+        return res.status(401).json({error: 'Unauthorised'});
+    }
+
+    await req.db.get(SQL`
+        UPDATE users
+        SET socialLookup = ${req.body.socialLookup ? 1 : 0}
+        WHERE id = ${req.user.id}
+    `);
+
+    if (req.body.socialLookup) {
+        for (let authenticator of await findAuthenticatorsByUser(req.db, req.user)) {
+            await saveAuthenticatorSocialLookup(req.db, authenticator);
+        }
+    } else {
+        await req.db.get(SQL`
+            DELETE FROM social_lookup
+            WHERE userId = ${req.user.id}
+        `);
+    }
+
+    return res.json({token: await issueAuthentication(req.db, req.user)});
+}));
+
+router.get('/user/social-lookup/:provider/:identifier', handleErrorAsync(async (req, res) => {
+    const identifier = req.params.identifier.trim();
+    const fields = socialLookup[req.params.provider];
+
+    if (fields === undefined || !identifier) {
+        return res.status(400).json({error: 'Unsupported provider'});
+    }
+
+    const row = await req.db.get(SQL`
+        SELECT u.username
+          FROM social_lookup l
+          LEFT JOIN users u on l.userId = u.id
+        WHERE l.provider = ${req.params.provider}
+          AND l.identifier = ${req.params.identifier}
+    `);
+
+    return res.json(row ? row.username : null);
 }));
 
 export default router;

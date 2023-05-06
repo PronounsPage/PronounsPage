@@ -148,6 +148,14 @@
         <Loading :value="socialConnections">
             <template v-slot:header>
                 <h3 class="h4"><T>user.socialConnection.list</T><T>quotation.colon</T></h3>
+                <div class="form-check form-switch my-2">
+                    <label>
+                        <input class="form-check-input" type="checkbox" v-model="socialLookup">
+                        <T>user.socialLookup</T>
+                        <br/>
+                        <small><T>user.socialLookupWhy</T></small>
+                    </label>
+                </div>
             </template>
             <ul v-if="socialConnections !== undefined" class="list-group">
                 <li v-for="(providerOptions, provider) in socialProviders" :key="provider" :class="['list-group-item', socialConnections[provider] !== undefined ? 'profile-current' : '']">
@@ -232,6 +240,8 @@
 
                 showTermsUpdate: new Date < new Date(2023, 3, 6)
                     && !this.$cookies.get('termsUpdateDismissed3'),
+
+                socialLookup: this.$user().socialLookup,
             }
         },
         async mounted() {
@@ -388,6 +398,12 @@
                     this.showCaptcha = true;
                 }
             },
+            async socialLookup(v) {
+                const response = await this.$post(`/user/set-social-lookup`, {socialLookup: v});
+
+                this.$store.commit('setToken', response.token);
+                this.$cookies.set('token', this.$store.state.token, cookieSettings);
+            }
         }
     }
 </script>

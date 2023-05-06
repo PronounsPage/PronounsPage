@@ -441,6 +441,7 @@ api:
         terms_search: ['/api/terms/search/agender']
 
         profile_get: ['/api/profile/get/andrea?version=2']
+        user_socialLookup: ['/api/user/social-lookup/twitter/AvrisIT']
 
         calendar_today: ['/api/calendar/today']
         calendar_day: ['/api/calendar/2022-11-23']

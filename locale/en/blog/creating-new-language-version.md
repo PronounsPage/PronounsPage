@@ -62,7 +62,7 @@ or you can just put them in some Word or Excel file for me to handle.
 
 ## [pronouns.tsv](https://gitlab.com/PronounsPage/PronounsPage/-/blob/main/locale/_base/pronouns/pronouns.tsv), [pronounGroups.tsv](https://gitlab.com/PronounsPage/PronounsPage/-/blob/main/locale/_base/pronouns/pronounGroups.tsv), [examples.tsv](https://gitlab.com/PronounsPage/PronounsPage/-/blob/main/locale/_base/pronouns/examples.tsv)
 
-In this context, by “pronouns” we mean any forms that are gendered in your language ,
+In this context, by “pronouns” we mean any forms that are gendered in your language,
 be it actual pronouns or something like endings of verbs or adjectives, etc. –
 as long as they're regular. By “regular” we mean that it's possible to put some rules into a table that can be applied
 to all (or most) similar words; eg. Spanish: querid**a** – querid**o**; rápid**a** – rápid**o**, etc.;
@@ -93,15 +93,15 @@ and mark them with `{…}`, for example: `{pronoun_nominative}`, `{adjective_inf
 
 - {pronoun_nominative} es muy querid{adjective_inflection}.
 
-You can now put all those sentences to `examples.tsv`. And move on to `pronouns.tsv`.
+You can now put all those sentences to `examples.tsv` and start working on `pronouns.tsv`.
 
-Each row in this file represents a pronoun group, like they/them, she/her etc. Add the most popular options there
+Each row in this file represents a pronoun set, like they/them, she/her etc. Add the most popular options there
 (all others will be possible for users to create dynamically in the generator).
 
 Columns `key` contains “keys”, unique identifiers that the code will look up based on the URL.
 For example, if the key is `they,they/them` then both links [en.pronouns.page/**they**](https://en.pronouns.page/they)
 and [en.pronouns.page/**they/them**](https://en.pronouns.page/they/them) will identify that row as the one to be used on that page.
-Columns with values of “TRUE” and “FALSE” should stay in English because they're supposed to be understood by the code,
+Columns with values of `TRUE` and `FALSE` should stay in English because they're supposed to be understood by the code,
 not shown to the visitors. Columns in between `normative` and `plural` should be added/removed in such a way that
 each of the “tags” that you've identified in the previous step has one column for itself.
 

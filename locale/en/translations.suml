@@ -787,6 +787,10 @@ user:
         subject: 'A message from a moderator'
         intro: 'Hi! One of our moderators has sent you the following message:'
         respond: 'If you want to respond, you can simply reply to this email.'
+    socialLookup: >
+        Allow getting my profile looked up by social media handles / identifiers
+    socialLookupWhy: >
+        (it's useful for integrations, discord bots, browser extensions, …)
 
 profile:
     description: 'Description'

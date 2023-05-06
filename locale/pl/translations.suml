@@ -1339,6 +1339,10 @@ user:
         subject: 'Wiadomość od osoby moderującej'
         intro: 'Hej! Jedna z naszych osób moderujących wysłała Ci następującą wiadomość:'
         respond: 'Jeśli chcesz odpowiedzieć, możesz po prostu odpisać na tego maila.'
+    socialLookup: >
+        Zezwól na wyszukiwanie mojego profilu poprzez identyfikatory z mediów społecznościowych
+    socialLookupWhy: >
+        (jest to użyteczne dla zewnętrznych integracji, botów discordowych, rozszerzeń przeglądarki, …)
 
 profile:
     description: 'Opis'

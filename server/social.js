@@ -138,3 +138,12 @@ module.exports.handlers = {
         };
     }
 };
+
+module.exports.lookup = {
+    discord: ['username', 'id'],
+    facebook: ['id'],
+    google: ['id'],
+    indieauth: ['instance'],
+    mastodon: ['name', 'id'],
+    twitter: ['name'],
+}
