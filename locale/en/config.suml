@@ -134,7 +134,7 @@ community:
 
 inclusive:
     enabled: true
-    categories: ['non-heteronormativity', 'transgender', 'intersex', 'feminism', 'disability', 'race and nationality', 'poverty', 'mental health']
+    categories: ['non-heteronormativity', 'transgender', 'intersex', 'feminism', 'disability and neurodiversity', 'race and nationality', 'poverty', 'mental health']
     route: 'inclusive'
 
 terminology:

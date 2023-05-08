@@ -233,7 +233,7 @@ community:
 
 inclusive:
     enabled: true
-    categories: ['nieheteronormatywność', 'transpłciowość', 'interpłciowość', 'feminizm', 'niepełnosprawność', 'rasa i narodowość', 'ubóstwo', 'zdrowie psychiczne']
+    categories: ['nieheteronormatywność', 'transpłciowość', 'interpłciowość', 'feminizm', 'niepełnosprawność i neuroróżnorodność', 'rasa i narodowość', 'ubóstwo', 'zdrowie psychiczne']
     route: 'inkluzywny'
 
 terminology:
