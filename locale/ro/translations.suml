@@ -888,49 +888,55 @@ terms:
     consent: 'Conectându-te, accepți {/terms=Termenii și condițiile}.'
     #you can either leave the terms untranslated, or translate it and include the following disclaimer:
     translationDisclaimer: >
-        Textul următor este doar o traducere auxiliară.
-        Singura versiune legală ale Termenilor este cel în limba Engleză, aflat
+        Această pagină este o traducere auxiliară.
+        Singura versiune legală a Termenilor este cea în limba Engleză, aflată
         {https://en.pronouns.page/terms=aici}.
     content:
         intro: >
-            Acești termeni conduc accesul și utilizarea ta al acestui serviciu, furnizate de către website-ul
-            <strong>pronouns.page</strong> operat de colectivul „Consiliul Limbajului Neutru”
-            & Nero Network (NL, KVK 88409120)
+            Acești termeni conduc accesul și utilizarea ta al acestui serviciu furnizat de către
+            <strong>pronouns.page</strong> și alte domenii și subdomenii înrudite,
+            operate de colectivul „Consiliul Limbajului Neutru”
+            și de Nero Network (NL, KVK 88409120)
             care poate fi contactat prin email:
         consent: >
             Prin folosirea serviciilor, ești de acord cu acești termeni și accepți
-            colectarea și procesarea datelor așa cum este descris în {/confidentialitate=politica de confidențialitate} de mai jos.
+            colectarea și procesarea datelor așa cum este descris în
+            {/confidentialitate=Politica de Confidențialitate}.
         accounts:
             header: 'Utilizatorii și conturile'
             age: >
-                Nu poți crea un cont dacă ți se interzice accesul din cauza legilor jurisdicției.
-                Nu poți crea un cont dacă ai sub 13 ani.
-                Dacă ai sub 16 ani, ai nevoie de consimțământul unei persoane cu responsabilitatea de părinte/tutore. # „părinte sau tutore”? or how was the second thing?? i havent seen a romanian ToS in a long time
+                Nu poți crea un cont, dacă ți se interzice accesul din cauza legilor jurisdicției.
+                Nu poți crea un cont, dacă ai sub 13 ani.
+                Dacă ai sub 16 ani, ai nevoie de consimțământul unei persoane cu responsabilitatea de părinte/tutore.
             authentication: >
                 Când creezi un cont cu noi, tu ești responsabil să ai grijă de metoda de autentificare
-                pe care o folosești pentru a accesa acest serviciu (parola de la contul tău de email și/sau platforma de socializare).
-                Ești de acord să nu o dezvălui la niciun third party # „third party” or smth else?
-                Trebuie să ne spui imediat când vezi vreo spărtură în securitate sau utilizare neautorizată a contului tău.
+                pe care o folosești pentru a accesa acest serviciu
+                (parola de la contul tău de email și/sau platforma de socializare).
+                Ești de acord să nu o dezvălui nimănui altcuiva.
+                Trebuie să ne spui imediat când vezi vreo spărtură în securitate
+                sau utilizare neautorizată a contului tău.
             termination: >
                 Noi putem să îți oprim sau suspendăm contul tău imediat, fără niciun alt anunț,
-                cu orice motiv, incluzând fără limită dacă încalci termenii.
+                cu orice motiv, inclusiv fără limită dacă încalci termenii aceștia.
             inactivity: >
-                Conturile fără niciun card și fără activitate în ultimele 30 zile vor fi șterse și numele lor de utilizator eliberate.
+                Conturile fără niciun card și fără activitate în ultimele 30 zile
+                vor fi șterse și numele lor de utilizator eliberate.
         content:
             header: 'Conținut'
             ownership: >
                 Conținutul pe care îl postezi pe acest serviciu este al tău.
                 Postândul, ești de acord ca noi să avem voie să folosim,
-                copiem, reproducem, procesăm, adaptăm, modificăm, publicăm, transmitem, arătăm și să distribuim oriunde, fără licență, în orice fel.
+                copiem, reproducem, procesăm, adaptăm, modificăm, publicăm, transmitem, arătăm
+                și să distribuim oriunde, fără licență, în orice fel.
             liability: >
-                Nu susținem și nu garantăm adevăr sau siguranța conținutului postat de alți utilizatori ai acestui serviciu,
-                și mai ales orice link la website-uri externe.
+                Nu susținem și nu garantăm adevăr sau siguranța conținutului postat de alți utilizatori
+                ai acestui serviciu, și mai ales orice link către website-uri externe.
             violations: >
-                Nu ai voie să postezi pe acest serviciu niciun conținut ce ar putea încălca legea sau normele sociale,
-                Incluzând, dar nu limitat la:
+                Nu ai voie să postezi pe acest serviciu niciun conținut ce ar putea
+                încălca legea sau normele sociale, inclusiv, dar nu limitat la:
             violationsExamples:
                 totalitarian: 'răspândirea regimelor totalitare'
-                hateSpeech: 'hate speech' # „discurs de ură”? or „vorbe de ură”?
+                hateSpeech: 'hate-speech'
                 racism: 'rasism'
                 xenophobia: 'xenofobie'
                 homophobia: 'homofobie'
@@ -954,52 +960,72 @@ terms:
                 copyright: 'violări ale drepturilor de autor copyright sau a unei mărci'
                 miscellaneous: 'diverse alte lucruri'
             violationsStrict: >
-                We reserve the right to interpret as hate-speech all instances of non-obvious, concealed hate speech
-                (eg. telling some people to “DNI” because of their queer identity, transphobic dogwhistles like “superstraight” or “semibisexual”, etc.).
+                Avem dreptul de a interpreta ca hate-speech toate formele de hate-speech neevidente sau ascunse
+                (ex: spunând oamenilor să „nu interacționeze” din cauza identității queer;
+                prostii transfobice precum „superstraight” sau „semibisexual”; etc.).
             responsibility: >
                 Tu ești responsabil pentru orice conținut postat pe serviciu.
-                Dacă încalci termenii aceștia, vom șterge conținutul fără niciun anunț și poate vom revoca licența ta de a folosi serviciul acesta.
-                Dacă încalci legile, vom trimite informațiile tale agențiilor de aplicăre a legilor. # rephrasing needed.
+                Dacă încalci termenii aceștia, vom șterge conținutul fără niciun anunț și am putea să-ți revocăm
+                licența ta de a folosi serviciul acesta. Dacă încalci legile,
+                vom trimite informațiile tale agențiilor de poliție.
         closing:
             header: 'General'
             jurisdiction: >
                 Legile aplicate sunt legile Regatului Olandez
             changes: >
-                Reservăm dreptul de a modifica termenii aceștia oricând.
-                Dacă o schimbare este fizică, te vom anunța cu 30 zile înainte de a pune schimbarea în aplicare.
+                Avem dreptul de a modifica termenii aceștia oricând.
+                Dacă o schimbare este făcută, te vom anunța cu 30 de zile înainte de a aplica această schimbare.
 
 privacy:
     header: 'Politica de confidențialitate'
     content:
-        # TODO intro
+        intro: >
+            Această politică de confidențialitate conduce accesul și utilizarea ta al acestui serviciu furnizat
+            de către <strong>pronouns.page</strong> și alte domenii și subdomenii înrudite,
+            operate de colectivul „Consiliul Limbajului Neutru”
+            și de Nero Network (NL, KVK 88409120)
+            care poate fi contactat prin email:
         effort: >
-            Depunem fiecare efort pentru a stoca datele tale securizat și ca nimic non-public să nu fie
-            folosit de sau transferat la orice third party, cu exceptia unor trusted parties descrise mai jos. # „third party” & „trusted parties” in romanian please - my brain cant process them rn
+            Depunem fiecare efort pentru a stoca datele tale într-un mod securizat și ca nimic non-public să nu fie
+            folosit de sau transferat la orice third-party, cu excepția unor trusted parties descrise mai jos.
         data: >
-            Cu excepția datelor pe care le postezi tu pe serviciul acesta ca și conținut,
-            și datele pe care le împărtășești cu noi (ex: tokene de access OAuth, dacă folosești logarea prin rețelele de socializare),
+            Cu excepția datelor pe care le postezi tu pe serviciul acesta ca și conținut
+            și datele pe care le împărtășești cu noi (ex: tokene de access OAuth,
+            dacă folosești logarea prin rețelele de socializare),
             nicio altă dată privată conectată la contul tău nu va fi stocată sau procesată.
         editRemoval: >
-            Poți edita și șterge orice conținut ai postat pe acest serviciu.
+            Poți edita și șterge orice conținut pe care l-ai postat pe acest serviciu.
         contact: >
-            Când ne contactezi prin email, stocăm adresa ta de email pentru a putea să îți răspundem la orice întrebări suplimentare.
+            Când ne contactezi prin email, stocăm adresa ta de email pentru a putea să îți
+            răspundem la orice alte întrebări.
         cookies: >
             Folosim doar first-party cookies și stocarea locală pentru a te ține logat și pentru a-ți salva setările.
         plausible: >
-            Folosim Plausible pentru a analiza traficul de pe site. Datele acestea nu au nicio legătură cu numele tău de utilizator, iar IP-ul tău e anonimizat.
-            Le poți citi politica de confidențialitate {https://plausible.io/privacy=aici}.
+            Folosim <strong>Plausible</strong> pentru a analiza traficul de pe site.
+            Datele acestea nu au nicio legătură cu numele tău de utilizator, iar IP-ul tău este anonimizat.
+            Le poți citi politica de confidențialitate {https://plausible.io/privacy=<strong>aici</strong>}.
+        gtm: >
+            Folosim <strong>Google Tag Manager</strong> pentru a analiza traficul de pe website.
+            Datele acestea nu au nicio legătură cu numele tău de utilizator.
+            Le poți citi politica de confidențialitate {https://support.google.com/tagmanager/answer/9323295=<strong>aici</strong>}.
         arc: >
-            Folosim arc.io pentru a acoperi costurile menținerii site-ului fără a introduce reclame.
-            Poți citi mai multe despre acest lucru și politica lor de confidențialitate
-            {https://arc.io/faq=aici}.
+            Folosim <strong>arc.io</strong> pentru a acoperi costurile menținerii site-ului fără a introduce reclame.
+            Le poți citi mai multe despre acest lucru și politica lor de confidențialitate
+            {https://arc.io/faq=<strong>aici</strong>}.
         hCaptcha: >
-            Folosim hCaptcha pentru a filtra roboții și pentru a preveni atacurile DDoS.
-            Poți citi politica lor de confidențialitate
-            {https://www.hcaptcha.com/privacy=aici}.
+            Folosim <strong>hCaptcha</strong> pentru a filtra roboții și pentru a preveni atacurile DDoS.
+            Le poți citi politica lor de confidențialitate
+            {https://www.hcaptcha.com/privacy=<strong>aici</strong>}.
+        adsense: >
+            Pentru a fonda proiectul acesta, arătăm reclame folosind furnizori third-party, precum <strong>Google</strong>,
+            a cărui politică de reclame o poți vedea {https://support.google.com/adwordspolicy/answer/1316548=aici}.
+            Google folosește cookies pentru a-ți arăta reclame pe baza altor site-uri vizitate.
+            Poți opta să nu mai primești reclame personalizate prin a nu accepta când ti se cere,
+            prin a-ți revoca acceptul folosind un buton de mai jos sau vizitând {https://adssettings.google.com/=Setările pentru Reclame}.
         logsBackups: >
             Înregistrările și back-up-urile sunt stocate pentru maximum 18 luni.
         gdpr: >
-            Datele tale personale sunt protejate de GDPR, ceea ce înseamnă ca ai dreptul de
+            Datele tale personale sunt protejate de GDPR, ceea ce înseamnă că ai dreptul de
             a vedea, corecta, actualiza și sterge datele pe care le stocăm despre tine.
 
 admin:
@@ -1064,15 +1090,19 @@ ban:
     header: 'Profilul tău nu va fi arătat nimănui.'
     banned: 'Profilul tău nu va fi arătat nimănui.'
     termsIntro: 'Conform {/terms=Termenilor} noștri'
-    # TODO
     appeal: >
-        Moderation is a complex and delicate subject. It's being done by volunteers who might not always agree with each other
-        or be aware of some issues. If you think your account didn't breach our {/terms=Terms of Service},
-        please contact us at {mailto:contact@pronouns.page=contact@pronouns.page} and we might get another look in a bigger group.
+        Moderarea conținuturilor este un subiect complex și delicat.
+        Aceasta este făcută de către voluntari care nu sunt întotdeauna de acord între ei
+        sau care nu sunt informați de anumite probleme.
+        Dacă ai impresia că ai fost suspendat fără să fi încălcat {/termeni=Termenii și Condițiile} noastre,
+        te rog contactează-ne la adresa de email {mailto:contact@pronouns.page=contact@pronouns.page}
+        (în limba Engleză sau în Poloneză) și am putea să mai verificăm odata cu toții.
     appealEmail: >
-        Moderation is a complex and delicate subject. It's being done by volunteers who might not always agree with each other
-        or be aware of some issues. If you think your account didn't breach our Terms of Service,
-        please respond to this email and we might get another look in a bigger group.
+        Moderarea conținuturilor este un subiect complex și delicat.
+        Aceasta este făcută de către voluntari care nu sunt întotdeauna de acord între ei
+        sau care nu sunt informați de anumite probleme.
+        Dacă ai impresia că ai fost suspendat fără să fi încălcat Termenii și Condițiile noastre,
+        te rog răspunde acestui email (în limba Engleză sau în Poloneză) și am putea să mai verificăm odata cu toții.
 
 report:
     action: 'Raportează abuz'
@@ -1104,7 +1134,7 @@ flags:
     Alloromantic_Asexual: 'Aloromantic asexual'
     Agender: 'Agen'
     Ambiamorous: 'Ambiamoros'
-    Anarcha-Queer: 'Anarco-queer'
+    Anarcha-Queer: 'Anarho-queer'
     Androgyne: 'Androgin'
     Androsexual: 'Androsexual'
     Aporagender: 'Aporagen'
@@ -1189,6 +1219,130 @@ flags:
     Trixic: 'Trixic'
     Two_Spirit: 'Bispiritual'
     Xenogender: 'Xenogen'
+
+flags_alt:
+    -de-Gay: 'Un steag dreptunghic cu șase dungi orizontale de aceeași lungime: roșu, portocaliu, galben, verde, albastru și mov'
+    -Drag: 'Un steag dreptunghic cu trei dungi orizontale de aceeași lungime: mov deschis, alb, albastru; o emblemă în zona albă: o coroană roz cu trei capete ascuțite.'
+    -en-Genderdoe: 'Un steag dreptunghiular cu șapte dungi orizontale de aceeași lungime: verde, verde deschis, galben deschis, alb, roșu rozaliu, mov și lavandă'
+    -pl-Dukaizmy: 'Un steag dreptunghiular cu patru dungi orizontale de aceeași lungime: galben, alb, mov, negru; o emblemă: o fantomă albă cu ochi negri, gura deschisă și o bulă de dialog ce spune “łu!”'
+    -pl-Gay: 'Un steag dreptunghiular cu șase dungi orizontale de aceeași lungime: roșu, portocaliu, galben, albastru și mov'
+    -pl-Rodzaj_neutralny: 'Un steag dreptunghiular cu patru dungi orizontale de aceeași lungime: galben, alb, mov, negru; o emblemă: un elan negru ce ține o rangă.'
+    -pl-Rodzaj_nijaki: 'Un steag dreptunghiular cu patru dungi orizontale de aceeași lungime: galben, alb, mov, negru; o emblemă: un elan negru ce ține o rangă.'
+    _black-ribbon: 'O panglică neagră'
+    _Butch: 'Un steag dreptunghiular cu șapte dungi orizontale de aceeași lungime ce formează un gradient de la un albastru cenușiu închis din partea de sus, la alb în mijloc, la mov în partea de jos'
+    _hrc: 'O siglă pătrățoasă cu un fundal roșu și un semn matematic de egalitate roz „=”'
+    _law: 'Un simbol de paragraf: „§”'
+    _mspec_lesbians: 'Un steag dreptunghiular cu cinci dungi orizontale de aceeași lungime: roz deschis, purpuriu, mov, albastru, albastru verzui'
+    _red-ribbon: 'O panglică roșie'
+    _sex-work: 'O umbrelă roșie deschisă'
+    _Unlabelled: 'Un steag dreptunghiular cu patru dungi orizontale de aceeași lungime: verde deschis, alb, albastru deschis, portocaliu deschis'
+    _yellow-ribbon: 'O panglică galbenă'
+    _zaimki: 'Sigla pronouns.page: două litere „P” stilizate, prima fiind rotită la 180°'
+    Abroromantic: 'Un steag dreptunghiular cu cinci dungi orizontale de aceeași lungime: verde albăstrui, verde de mentă, alb, roz și roșu rozaliu; o formă de inimă în mijloc ce face culorile din interiorul său mai vibrante, iar cele din exterior - desaturate'
+    Abrosexual: 'Un steag dreptunghiular cu cinci dungi orizontale de aceeași lungime: verde albăstrui, verde de mentă, alb, roz și roșu rozaliu'
+    Achillean: 'Un steag dreptunghiular cu trei dungi orizontale de aceeași lungime. Dungile de sus și de jos sunt de un albastru deschis, iar cea din mijloc este albă. În centrul steagului se află o floare de un verde deschis, cu două frunze verzi de o parte și de alta a acesteia'
+    Agender: 'Un steag dreptunghiular cu șapte dungi orizontale de aceeași lungime: negru, gri, alb, verde, alb, gri, negru'
+    Alloromantic_Asexual: 'Un steag dreptunghiular cu patru dungi orizontale de aceeași lungime: roșu, roșu deschis, alb, purpuriu închis'
+    Ambiamorous: 'Un steag dreptunghiular cu trei dungi orizontale de aceeași lungime, ce creează un gradient de la albastru în partea de sus, la negru în mijloc, la roșu în partea de jos. În centrul steagului se află simbolul grecesc „alfa”'
+    Ambiamorous_: 'Un steag dreptunghiular cu trei dungi orizontale de aceeași lungime: albastru deschis, negru, roșu deschis. Dungile de sus și de jos devin mai vibrante când se apropie de cea din mijloc. În centrul steagului se află simbolul grecesc „alfa”'
+    Anarcha-Queer: 'Un steag dreptunghiular ce este împățit pe diagonală din stânga jos în dreapta sus; partea din stânga sus este roz, iar cea din dreapta jos este neagră'
+    Androgyne: 'Un steag dreptunghiular cu trei dungi verticale de aceeași lungime: roz, mov, albastru'
+    Androsexual: 'Un steag dreptunghiular cu trei dungi orizontale de aceeași lungime: albastru, maro, mov'
+    Aporagender: 'Un steag dreptunghiular cu cinci dungi orizontale de aceeași lungime: roz, roz deschis, galben, mov deschis, albastru'
+    Archaeopronouns: 'Un steag dreptunghiular cu trei dungi orizontale. Cele de sus și de jos sunt de aceeași lungime și sunt gri, respectiv galben. Dunga mai mică din mijloc este albă.'
+    Aroace: 'Un steag dreptunghiular cu cinci dungi orizontale de aceeași lungime: portocaliu, galben, alb, turcoaz, albastru închis'
+    Aromantic: 'Un steag dreptunghiular cu cinci dungi orizontale de aceeași lungime: verde, verde deschis, alb, gri, negru'
+    Aromantic_Allosexual: 'Un steag dreptunghiular cu cinci dungi orizontale de aceeași lungime: verde, verde deschis, alb, galben, portocaliu.'
+    Asexual: 'Un steag dreptunghiular cu patru dungi orizontale de aceeași lungime: negru, gri, alb, mov'
+    Autigender: 'Un steag dreptunghiular cu cinci dungi orizontale de aceeași lungime, ce creează un gradient pe vertical de la verde la verde închis. În mijlocul steagului se află un simbol negru al infinitului.'
+    Bear: 'Un steag dreptunghiular cu șapte dungi orizontale de aceeași lungime: maro, portocaliu, galben, galben deschis, alb, gri, negru; o emblemă în colț stânga sus: o urmă neagră de urs.'
+    Bicurious: 'Un steag dreptunghiular cu trei dungi orizontale de aceeași lungime: roz, alb, albastru. Dungile de sus și de jos formează un gradient în mijloc cu ajutorul dungii albe.'
+    Bigender: 'Un steag dreptunghiular cu șapte dungi orizontale de aceeași lungime: roz închis, roz, mov deschis, alb, mov deschis, albastru, albastru închis'
+    Bigender_: 'Un steag dreptunghiular cu cinci dungi orizontale de aceeași lungime: roz, galben, alb, mov, albastru'
+    Biromantic: 'Un steag dreptunghiular cu următoarele dungi orizontale: una groasă roz, una subțire mov și una groasă albastră; o formă de inimă în mijloc ce face culorile din interiorul său mai vibrante, iar cele din exterior - desaturate'
+    Bisexual: 'Un steag dreptunghiular cu următoarele dungi orizontale: una groasă roz, una subțire mov și una groasă albastră'
+    Butch: 'Un steag dreptunghiular cu șapte dungi orizontale de aceeași lungime, ce formează un gradient de la un albastru cenușiu închis de sus, la alb în mijloc, la mov în partea de jos'
+    Ceteroromantic: 'Un steag dreptunghiular cu cinci dungi orizontale de aceeași lungime: galben, verde, roz, alb, negru; o formă de inimă în mijloc ce face culorile din interiorul său mai vibrante, iar cele din exterior - desaturate'
+    Ceterosexual: 'Un steag dreptunghiular cu patru dungi orizontale de aceeași lungime: galben, verde, alb, negru'
+    Cis_Ally: 'Un steag dreptunghiular cu cinci dungi orizontale de aceeași lungime: albastru, roz, alb, roz, albastru; se află o săgeată neagră îndreptată în sus plasată pe steag'
+    Demiboy: 'Un steag dreptunghiular cu șapte dungi orizontale de aceeași lungime: gri închis, gri deschis, turcoaz, alb, turcoaz, gri deschis, gri închis'
+    Demigender: 'Un steag dreptunghiular cu șapte dungi orizontale de aceeași lungime: gri, gri deschis, galben deschis, alb, gri deschis, gri'
+    Demigirl: 'Un steag dreptunghiular cu șapte dungi orizontale de aceeași lungime: gri închis, gri deschis, roz, alb, roz, gri deschis, gri închis'
+    Demiromantic: 'Un steag dreptunghiular cu următoarele dungi orizontale: una groasă albă, una subțire verde, una groasă gri; se află un triunghi negru îndreptat înspre dreapta, pe partea stângă a steagului'
+    Demisexual: 'Un steag dreptunghiular cu următoarele dungi orizontale: una groasă albă, una subțire mov, una groasă gri; se află un triunghi negru îndreptat înspre dreapta, pe partea stângă a steagului.'
+    Diamoric: 'Un steag dreptunghiular cu trei dungi orizontale de aceeași lungime: verde deschis, alb, verde deschis. În mijloc se află o floare de culoare roșu-închis.'
+    Enbian: 'Un steag dreptunghiular cu cinci dungi orizontale de aceeași lungime ce creează un gradient de la mov închis la mov deschis; în mijloc se află o semi-lună galbenă cu un cerc alb'
+    Fa*afafine: 'Un steag dreptunghiular cu trei dungi verticale de aceeași lungime: roșu închis, galben, roșu închis. În mijloc se află o floare roșie.'
+    Femme: 'Un steag dreptunghiular cu șapte dungi orizontale de aceeași lungime: mov, mov mai deschis, mov deschis, alb, roz, roz închis, violet'
+    Gay: 'Un steag dreptunghiular cu șase dungi orizontale de aceeași lungime: roșu, portocaliu, galben, verde, albastru, mov'
+    Gay_: 'Un steag dreptunghiular cu șapte dungi orizontale de aceeași lungime: verde închis, turcoaz, albastru verziu, alb, bleu, mov albăstriu, mov'
+    Gender_Questioning: 'Un steag dreptunghiular următoarele dungi orizontale: una groasă roz deschis, una subțire roz, una subțire roz deschis, una subțire verde deschis, una groasă gri, una subțire galbenă, una subțire bleu, una subțire albastră, una groasă turcoaz'
+    Genderfae: 'Un steag dreptunghiular cu șapte dungi orizontale de aceeași lungime: verde, verde deschis, galben deschis, alb, roz, mov, violet'
+    Genderfaun: 'Un steag dreptunghiular cu șapte dungi orizontale de aceeași lungime: portocaliu, galben, galben deschis, alb, turcoaz, albastru, mov'
+    Genderfluid: 'Un steag dreptunghiular cu cinci dungi orizontale de aceeași lungime: roz, alb, mov, negru, albastru'
+    Genderflux: 'Un steag dreptunghiular cu șase dungi orizontale de aceeași lungime: roz, roz mai deschis, gri, albastru, albastru mai închis, galben'
+    Genderqueer: 'Un steag dreptunghiular cu trei dungi orizontale de aceeași lungime: mov, alb, verde'
+    Greyaromantic: 'Un steag dreptunghiular cu cinci dungi orizontale de aceeași lungime: verde, gri, alb, gri, verde'
+    Greyasexual: 'Un steag dreptunghiular cu cinci dungi orizontale de aceeași lungime: mov, gri, alb, gri, mov'
+    Gynesexual: 'Un steag dreptunghiular cu trei dungi orizontale de aceeași lungime: roz, maro, verde'
+    Heteroflexible: 'Un steag dreptunghiular cu trei dungi orizontale de aceeași lungime: albastru, alb și roz; o dungă verticală de culoarea curcubeului ce trece prin mijloc: roșu, portocaliu, galben, verde, albastru, mov'
+    Heteroromantic: 'Un steag dreptunghiular cu trei dungi orizontale de aceeași lungime: albastru, alb și roz; o formă de inimă în mijloc ce face culorile din interiorul său mai vibrante, iar cele din exterior - desaturate'
+    Heterosexual: 'Un steag dreptunghiular cu trei dungi orizontale de aceeași lungime: albastru, alb și roz'
+    Hijra: 'Un steag dreptunghiular cu următoarele dungi orizontale: una groasă roz, una subțire albă, una subțire roșie, una subțire albă și una groasă bleu'
+    Homoflexible: 'Un steag dreptunghiular cu șase dungi orizontale de aceeași lungime: roșu, portocaliu, galben, verde, albastru și mov; o dungă verticală colorată ca steagul heterosexualității ce trece prin mijloc: albastru, alb, roz'
+    Homoromantic: 'Un steag dreptunghiular cu șase dungi orizontale de aceeași lungime: roșu, portocaliu, galben, verde, albastru și mov; o formă de inimă în mijloc ce face culorile din interiorul său mai vibrante, iar cele din exterior - desaturate'
+    Intersex: 'Un steag dreptunghiular cu un fundal galben și un cerc mov în centru'
+    Leather_Pride: 'Un steag dreptunghiular cu nouă dungi orizontale de aceeași lungime: negru, albastru, negru, albastru, alb, albastru, negru, albastru, negru; o emblemă în colț stânga sus: o inimă roșie pusă rotită puțin'
+    Lesbian: 'Un steag dreptunghiular cu cinci dungi orizontale de aceeași lungime: portocaliu închis, portocaliu deschis, alb, roz, mov'
+    Lesbian_: 'Un steag dreptunghiular cu un fundal mov și două topoare negre cu două fețe ce se află în mijloc'
+    Lesbian__: 'Un steag dreptunghiular cu șase dungi orizontale de aceeași lungime: roșu, portocaliu, galben, verde, albastru și mov'
+    Lesbian___: 'Un steag dreptunghiular cu patru dungi orizontale de aceeași lungime: mov, roz, galben, verde'
+    Lesbiromantic: 'Un steag dreptunghiular cu cinci dungi orizontale de aceeași lungime: portocaliu închis, portocaliu deschis, alb, roz, mov; o formă de inimă în mijloc ce face culorile din interiorul său mai vibrante, iar cele din exterior - desaturate'
+    LGBTQ: 'Un steag dreptunghiular cu șase dungi orizontale de aceeași lungime: roșu, portocaliu, galben, verde, albastru, mov'
+    Maverique: 'Un steag dreptunghiular cu trei dungi orizontale de aceeași lungime: galben, alb, portocaliu'
+    Monoamorous: 'Un steag dreptunghiular cu două dungi orizontale de aceeași lungime: alb și negru; peste acesta este așezat simbolul grecesc „μ” având culorile inversate'
+    Monogamous: 'Un steag dreptunghiular cu două dungi orizontale de aceeași lungime: alb și negru; peste acesta este așezat simbolul grecesc „μ” având culorile inversate'
+    Muxe: 'Un steag dreptunghiular cu trei flori ce au stamina galbenă, amplasate pe un fundal negru; în mijloc, o floare cu petale albe, înconjurată de o ghirlandă verde; în partea de stânga jos, o floare cu petale verzi; în partea de dreapta jos, o floare cu petale roșii'
+    Nebularomantic: 'Un steag dreptunghiular cu șapte dungi orizontale de aceeași lungime: roșu închis, roșu, roșu deschis, alb, turcoaz, albastru, albastru închis'
+    Neopronouns: 'Un steag dreptunghiular cu trei dungi orizontale. Dunga de sus și cea de jos sunt de aceeași lungime și sunt colorate verde, respectiv mov. Cea subțire din mijloc este albă.'
+    Neopronouns_: 'Un steag dreptunghiular cu cinci dungi orizontale de aceeași lungime: verde, bleu, alb, galben deschis, portocaliu deschis'
+    Neutrois: 'Un steag dreptunghiular cu trei dungi orizontale de aceeași lungime: alb, verde, negru'
+    Nonbinary: 'Un steag dreptunghiular cu patru dungi orizontale de aceeași lungime: galben, alb, mov, negru'
+    Omniromantic: 'Un steag dreptunghiular cu cinci dungi orizontale de aceeași lungime: roz, roz mai închis, negru-violet, albastru violet, albastru deschis; o formă de inimă în mijloc ce face culorile din interiorul său mai vibrante, iar cele din exterior - desaturate'
+    Omnisexual: 'Un steag dreptunghiular cu cinci dungi orizontale de aceeași lungime:  roz, roz mai închis, negru-violet, albastru violet, albastru deschis'
+    Oriented_Aroace: 'Un steag dreptunghiular cu patru dungi orizontale de aceeași lungime: albastru închis, bleu, alb, turcoaz'
+    Pangender: 'Un steag dreptunghiular cu șapte dungi orizontale de aceeași lungime: galben, roz deschis, mov deschis, alb, mov deschis, roz deschis, galben'
+    Panromantic: 'Un steag dreptunghiular cu șapte dungi orizontale de aceeași lungime: roz, galben, albastru; o formă de inimă în mijloc ce face culorile din interiorul său mai vibrante, iar cele din exterior - desaturate'
+    Pansexual: 'Un steag dreptunghiular cu trei dungi orizontale de aceeași lungime: roz, galben, albastru'
+    Polyamorous: 'Un steag dreptunghiular cu un fundal împărțit în două „valuri”: partea de sus roșu închis, cea de jos roșu mai deschis; o emblemă în mijloc: o inimă albă compusă din simbolul infinitului „∞” și o săgeată îndreptată în jos'
+    Polyamorous_: 'Un steag dreptunghiular cu trei dungi orizontale de aceeași lungime: albastru, roșu, negru; o emblemă în mijloc: un simbol grecesc pi „π” colorat în galben'
+    Polyamorous__: 'Un steag dreptunghiular cu patru dungi orizontale de aceeași lungime: verde deschis, verde închis, albastru deschis, albastru închis; o emblemă: o inimă albă împletită cu un simbol al infinitului „∞”'
+    Polyamorous___: 'Un steag dreptunghiular cu trei dungi orizontale de aceeași lungime: albastru, roșu, negru; o emblemă în mijloc: o inimă galbenă împletită cu un simbol al infinitului „∞”'
+    Polyromantic: 'Un steag dreptunghiular cu trei dungi orizontale de aceeași lungime: roz, verde, albastru; o formă de inimă în mijloc ce face culorile din interiorul său mai vibrante, iar cele din exterior - desaturate'
+    Polysexual: 'Un steag dreptunghiular cu trei dungi orizontale de aceeași lungime: roz, verde, albastru'
+    Pomoromantic: 'Un steag dreptunghiular cu șapte dungi orizontale de aceeași lungime: roz, roz deschis, alb, verde deschis, alb roz deschis, roz'
+    Pomosexual: 'Un steag dreptunghiular cu șapte dungi orizontale de aceeași lungime: roz, roz deschis, alb, mov deschis alb, roz deschis, roz'
+    Progress_Pride: 'Un steag dreptunghiular cu șase dungi orizontale de aceeași lungime: roșu, portocaliu, galben, verde, albastru, mov; un triunghi în partea stângă ce conține următoarele culori (de la stânga la dreapta): alb, roz, bleu, maro, negru'
+    Progress_Pride_: 'Un steag dreptunghiular cu șase dungi orizontale de aceeași lungime: roșu, portocaliu, galben, verde, albastru, mov; un triunghi în partea stângă ce conține următoarele culori (de la stânga la dreapta): galben cu un cerc mov, alb, roz, bleu, maro, negru'
+    Queer: 'Un steag dreptunghiular cu șase dungi orizontale de aceeași lungime: roșu, portocaliu, galben, verde, albastru și mov'
+    Queer_: 'Un steag dreptunghiular cu un fundal alb și două săgeți îndreptate în jos: roz deschis și mov'
+    Queerian: 'Un steag dreptunghiular cu un fundal negru și patru săgeți îndreptate în jos: alb, roz deschis, mov albăstrui, mov'
+    Queerplatonic: 'Un steag dreptunghiular cu cinci dungi orizontale de aceeași lungime: galben, roz, alb, gri, negru'
+    Quoiromantic: 'Un steag dreptunghiular cu patru dungi orizontale de aceeași lungime: negru, verde, albastru, gri'
+    Sapphic: 'Un steag dreptunghiular cu trei dungi orizontale de aceeași lungime: roz, alb, roz. În mijloc se află o floare mov'
+    Sapphic_: 'Un steag dreptunghiular cu patru dungi orizontale de aceeași lungime: mov, roz, galben, verde'
+    Sexuality_Questioning: 'Un steag dreptunghiular cu următoarele dungi orizontale: una subțire roșie, una subțire portocalie, una subțire galbenă, una groasă albă, una subțire bleu, una subțire mov albăstrui și una subțire mov'
+    Straight_Ally: 'Un steag dreptunghiular cu șase dungi orizontale de aceeași lungime: roșu, portocaliu, galben, verde, albastru și mov; peste se află o săgeată albă îndreptată în sus'
+    Toric: 'Un steag dreptunghiular cu cinci dungi orizontale de aceeași lungime: mov, mov deschis, bleu, verde deschis, verde; peste se află simbolul planetei Marte (♂), împreună cu versiunea ei non-binară (un cerc și o steluță)'
+    Transfeminine: 'Un steag dreptunghiular cu șapte dungi orizontale de aceeași lungime ce creează un gradient de la albastru în partea de sus, la roz în mijloc, la albastru în partea de jos'
+    Transgender: 'Un steag dreptunghiular cu cinci dungi orizontale de aceeași lungime: bleu, roz, alb, roz, bleu'
+    Transmasculine: 'Un steag dreptunghiular cu șapte dungi orizontale de aceeași lungime ce creează un gradient de la roz în partea de sus, la bleu în mijloc, la roz în partea de jos'
+    Transneutral: 'Un steag dreptunghiular cu șapte dungi orizontale de aceeași lungime ce creează un gradient de la bleu în partea de sus, la roz în mijloc, la bleu în partea de jos'
+    Trigender: 'Un steag dreptunghiular cu cinci dungi orizontale de aceeași lungime: roz, mov, verde, mov, roz'
+    Trixic: 'Un steag dreptunghiular cu cinci dungi orizontale de aceeași lungime: mov, roz, portocaliu rozaliu, galben, portocaliu; peste se află simbolul planetei Venus (♀), împreună cu versiunea sa non-binară (un cerc și o steluță)'
+    Two_Spirit: 'Un steag dreptunghiular cu șase dungi orizontale de aceeași lungime: negru, alb, galben, roșu, albastru, verde. În mijloc se află un soare negru, împreună cu o semi-lună neagră'
+    Two_Spirit_: 'Un steag dreptunghiular cu șase dungi orizontale de aceeași lungime: roșu, portocaliu, galben, verde, albastru și mov; peste se află două pene și un cerc'
+    Xenogender: 'Un steag dreptunghiular cu șapte dungi orizontale de aceeași lungime: roșu, roșu deschis, portocaliu, galben, albastru, violet, mov. În mijloc se află un simbol ce reprezintă un curcubeu cu 4 dungi, părțile de jos conectându-se cu o linie orizontală. În mijlocul simbolului se află o stea inversă.'
 
 calendar:
     header: 'Calendar'
