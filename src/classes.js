@@ -454,6 +454,10 @@ export class Pronoun {
             return null;
         }
 
+        if (Array.isArray(config.pronouns.slashes)) {
+            return config.pronouns.slashes.map(m => this.morphemes[m]).join('/');
+        }
+
         return Object.values(this.morphemes).join('/');
     }
 
