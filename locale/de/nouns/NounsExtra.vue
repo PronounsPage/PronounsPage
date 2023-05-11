@@ -67,7 +67,7 @@
                     'Inklusivum': {
                         info: 'Formen vorgestellt vom {https://geschlechtsneutral.net/=Verein für geschlechtsneutrales Deutsch}.',
                         declension: new NounDeclension({
-                            N: 'de Arbeitere', G: 'ders Arbeitere', D: 'derm Arbeitere', A: 'de Arbeitere',
+                            N: 'de Arbeitere', G: 'ders Arbeiteres', D: 'derm Arbeitere', A: 'de Arbeitere',
                             N_pl: 'die Arbeiterne', G_pl: 'der Arbeiterne', D_pl: 'den Arbeiternen', A_pl: 'die Arbeiterne',
                         }),
                         extendedDeclension: new NounDeclension({
