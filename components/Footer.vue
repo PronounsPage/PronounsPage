@@ -86,9 +86,9 @@
 
                 <p class="small text-muted text-center">
                     Version:
-                    {{ versionFrontend ? versionFrontend.substring(0, 8) : '–' }}
+                    <VersionCommitLink :hash="versionFrontend"/>
                     /
-                    <Spinner v-if="versionBackend === undefined"/><span v-else>{{ versionBackend ? versionBackend.substring(0, 8) : '–' }}</span>
+                    <Spinner v-if="versionBackend === undefined"/><span v-else><VersionCommitLink :hash="versionBackend"/></span>
                 </p>
 
                 <!--
