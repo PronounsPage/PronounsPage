@@ -170,7 +170,15 @@ export default {
             background_color: '#ffffff',
             theme_color: colour,
             lang: locale,
-        }
+        },
+        workbox: {
+            runtimeCaching: [
+                {
+                    urlPattern: /^\/@/,
+                    handler: 'NetworkFirst',
+                }
+            ]
+        },
     },
     plausible: {
         domain: process.env.PLAUSIBLE_DOMAIN || translations.domain,
