@@ -599,6 +599,8 @@ profile:
         yourMentions:
             header: '당신이 멘션된 서클들'
             description: '당신을 서클로 추가한 사람들입니다. 만약 당신도 그를 추가하면 두 카드들에 체크마크가 [s:shield-check] 생겨요.'
+        removeSelf:
+            action: '자신을 제거할'
     header: '카드'
     list: '나의 카드'
     init: '카드 만들기'
@@ -673,6 +675,11 @@ profile:
             Europe: '유럽'
             Indian: '인도'
             Pacific: '태평양'
+    verifiedLinks:
+        header: '확인한 링크'
+    sensitive:
+        header: '시청자의 재량이 요구됩니다.'
+
 share: '공유'
 
 crud:
