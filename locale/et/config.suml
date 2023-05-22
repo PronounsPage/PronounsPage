@@ -5,7 +5,7 @@ header: true
 pronouns:
     enabled: true
     route: 'pronouns'
-    default: 'he'
+    default: 'tema'
     any: 'any'
     plurals: true
     honorifics: false
