@@ -62,17 +62,17 @@ home:
 pronouns:
     header: 'Asesõnad'
     headerLong: 'Asesõnad'
-    examples: 'Example usage in sentences'
+    examples: 'Kasutuse näide lausetes'
     plural: 'Mitmus'
-    intro: 'My pronouns are'
+    intro: 'Minu asesõnad on'
     normative: 'Normatiivne'
     alt:
         button: 'Generate a link to interchangeable forms'
         header: 'Interchangeable forms'
         raw: 'interchangeable'
-    generated: 'Those pronouns have been created using a generator. The team of pronouns.page is not responsible for it.'
+    generated: 'Need asesõnad loodi generaatori abil, pronouns.page meeskond ei vastuta nende eest.'
     any:
-        header: 'Any pronouns'
+        header: 'Mistahes asesõnad'
         short: 'any'
         description: >
             Even though for many people it's incredibly important that people use specific pronouns to talk about them,
@@ -81,7 +81,7 @@ pronouns:
     others: 'Other forms'
     othersRaw: 'other'
     or: 'or'
-    grammarTable: 'Table'
+    grammarTable: 'Tabel'
 
 sources:
     header: 'Allikad'
