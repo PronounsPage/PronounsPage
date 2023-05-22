@@ -1,5 +1,5 @@
 key	description	normative	pronoun_subject	pronoun_object	possessive_determiner	possessive_pronoun	reflexive	plural	pluralHonorific	pronounceable	history	thirdForm	smallForm	sourcesInfo
-tema,tema/teda	Normatiivne isiku asesõna	TRUE	tema	teda	tema	tema	teda	FALSE	FALSE	TRUE			ta	
-temake,temake/temakest	Naiste puhul harilikult armusuhete kontekstis	FALSE	temake	temakest	temakese	temakese	temakest	FALSE	FALSE	TRUE				
-nemad,nemad/neid	Väljendab mitmust	TRUE	nemad	neid	nende	nende	neid	TRUE	TRUE	TRUE			nad	
-see,see/seda	Väljendab esemeid	TRUE	see	seda	selle	selle	seda	FALSE	FALSE	TRUE				
+tema,tema/teda	Normatiivne isiku asesõna	TRUE	tema	teda	tema	tema oma	tema ise	FALSE	FALSE	TRUE			ta	
+temake,temake/temakest	Naiste puhul harilikult armusuhete kontekstis	FALSE	temake	temakest	temakese	temakese oma	temake ise	FALSE	FALSE	TRUE				
+nemad,nemad/neid	Väljendab mitmust	TRUE	nemad	neid	nende	nende oma	nemad ise	TRUE	TRUE	TRUE			nad	
+see,see/seda	Väljendab esemeid	TRUE	see	seda	selle	selle oma	see ise	FALSE	FALSE	TRUE				
