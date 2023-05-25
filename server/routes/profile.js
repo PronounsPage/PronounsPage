@@ -563,6 +563,10 @@ router.post('/profile/save', handleErrorAsync(async (req, res) => {
 }));
 
 router.post('/profile/delete/:locale', handleErrorAsync(async (req, res) => {
+    if (!req.user) {
+        return res.status(400).json({error: 'Missing user'});
+    }
+
     await req.db.get(SQL`DELETE FROM profiles WHERE userId = ${req.user.id} AND locale = ${req.params.locale}`);
 
     return res.json(await fetchProfiles(req.db, req.user.username, true));
