@@ -18,6 +18,11 @@ with
 ```
 "@fortawesome/fontawesome-pro": "git+ssh://git@gitlab.com:Avris/FakeFontAwesomePro.git",
 ```
+or, for Git via HTTPS:
+
+```
+"@fortawesome/fontawesome-pro": "git+https://git@gitlab.com/Avris/FakeFontAwesomePro.git",
+```
 
 Do not commit that change!
 
