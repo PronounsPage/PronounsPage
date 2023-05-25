@@ -9,12 +9,12 @@ home:
     welcome: 'Tere tulemast lehele pronouns.page!'
     intro: >
         Loome mittebinaarse ja sooneutraalse keele infoallikat.
-    why: 'Mis värk asesõnadega on?'
+    why: 'Mis värk neutraalsete sõnadega on?'
     about:
         - >
-            Asesõnad on sõnad, mida kasutame kellegi kutsumiseks tema nime asemel, iga kord kui teda mainime.
+            Asesõnad ("pronouns") on sõnad, mida kasutame kellegi kutsumiseks tema nime asemel, iga kord kui teda mainime.
             Eesti keeles kasutatakse neutraalset asesõna - {/tema=„tema/teda“}. 
-            Sellegipoolest on palju nimisõnu, kus kasutatakse soovorme ebavajalikult ning vastavalt inimese välimusele.
+            Sellegipoolest on meil palju nimisõnu, kus kasutatakse soovorme ebavajalikult vaid inimese välimuse põhjal.
         - >
             Sugu on keeruline. Mõned inimesed „ei näe välja“ nagu nende sugu.
             Mõned eelistavad, et neid kutsutaks eeldatavast teisiti.

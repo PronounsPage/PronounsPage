@@ -4,4 +4,6 @@ export default [
     'possessive_determiner',
     'possessive_pronoun',
     'reflexive',
+    'thirdForm',
+    'smallForm'
 ];

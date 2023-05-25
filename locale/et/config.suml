@@ -6,7 +6,7 @@ pronouns:
     enabled: true
     route: 'pronouns'
     default: 'tema'
-    any: 'any'
+    any: 'mistahes'
     plurals: true
     honorifics: false
     multiple:
@@ -15,7 +15,7 @@ pronouns:
             Many nonbinary people use more than one form interchangeably
             and are fine with being called either of them.
             Some like when others alternate between those forms when talking about them.
-        examples: ['he&she', 'he&they', 'she&they']
+        examples: ['tema&temake', 'tema&see']
     null:
         description: >
             {/avoiding=Avoiding gendered forms} / {/no-pronouns=no pronouns} / {/null=null pronouns} /
@@ -71,34 +71,16 @@ pronouns:
                 examples:
                     - ['Did you buy Tex her gift?', 'Did you buy Tex a gift?']
                     - ['Yes, I bought it for her. I will give it to her tomorrow.', 'Yes, I bought it. I will give it tomorrow.']
-    emoji:
-        description: 'Emojiself pronouns'
-        history: '{https://lgbta.wikia.org/wiki/Emojiself_Pronouns=Emojiself} pronouns are intended for online communication and not supposed to be pronounced.'
-        morphemes:
-            pronoun_subject: '#'
-            pronoun_object: '#'
-            possessive_determiner: '#''s'
-            possessive_pronoun: '#''s'
-            reflexive: '#self'
-        examples: ['💫', '💙']
-        template: 'Open one of the examples and simply replace the emoji in the URL with your own.'
+    emoji: #TODO: remove
     mirror:
-        route: 'mirror'
-        name: 'Mirror pronouns / Mirrorpronominal'
-        description: >
-            A person who uses mirror pronouns wants to be referred to with the same pronouns as the person talking.
-        example:
-            - 'Person A uses mirror pronouns.'
-            - 'Person B uses {/she=she/her}, so when she talks about person A, she uses “she/her” to refer to her.'
-            - 'Person C uses {/ze=ze/hir} interchangeably with {/fae=fæ/fær}, so when ze talks about person A, fea uses either ze/hir or fæ/fær to refer to fær.'
     slashes: true
     others: 'Teised asesõnad'
 
 pronunciation:
     enabled: true
     voices:
-        GB:
-            language: 'en-GB'
+        ET:
+            language: 'et-EE'
             voice: 'Emma'
             engine: 'neural'
 
@@ -258,7 +240,7 @@ profile:
             header: 'Suhtekirjeldused'
             values: ['sõber', 'partner', 'poisssõber', 'tüdruksõber', 'pruut', 'peigmees', 'abikaasa', 'kallis']
     flags:
-        defaultPronoun: 'they'
+        defaultPronoun: 'tema'
 
 calendar:
     enabled: false
