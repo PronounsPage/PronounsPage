@@ -103,7 +103,7 @@ pronunciation:
             engine: 'neural'
 
 sources:
-    enabled: true
+    enabled: false
     route: 'sources'
     submit: true
     mergePronouns: {}
@@ -119,15 +119,15 @@ nouns:
     submit: true
     templates: true
 
-community:
-    route: 'terminology'
+# community:
+#    route: 'terminology'
 
 inclusive:
     enabled: false
 
 terminology:
-    enabled: true
-    published: true
+    enabled: false
+    published: false
     categories:
         - 'sexual orientation'
         - 'romantic orientation'
@@ -164,7 +164,7 @@ english:
             table: {on: 'Masculine', ona: 'Feminine'}
 
 faq:
-    enabled: true
+    enabled: false
     route: 'faq'
 
 links:
@@ -177,7 +177,46 @@ links:
             icon: 'globe-europe'
             url: 'https://pronoun.is/'
             headline: 'Pronoun.is'
-            extra: '– inspiration for this website.'
+            extra: '– selle veebilehe inspiratsioon.'
+        -
+            icon: 'globe-europe'
+            url: 'https://www.europarl.europa.eu/cmsdata/187113/GNL_Guidelines_ET-original.pdf'
+            headline: 'Sooneutraalne keel Euroopa Parlamendis'
+        -
+            icon: 'globe-europe'
+            url: 'https://eki.ee/teatmik/sugusid-tahistavad-sonad/'
+            headline: 'Sugusid tähistavad sõnad'
+            extra: '– Eesti Keele Instituut'
+        -
+            icon: 'globe-europe'
+            url: 'https://keeljakirjandus.ee/ee/archives/31521'
+            headline: 'Sooliselt markeeritud sõnad Eesti spordiuudistes'
+            extra: '– artikkel portaalis Keel ja Kirjandus'
+        -
+            icon: 'globe-europe'
+            url: 'https://www.ajakiri.ut.ee/artikkel/1445'
+            headline: 'Isa jalutab, ema tõreleb'
+            extra: '– väitekiri Tartu Ülikooli teadusportaalis'
+        -
+            icon: 'globe-europe'
+            url: 'https://toimetaja.eu/sugu-keeles/'
+            headline: 'Sugu keeles – kuidas see ühiskonda mõjutab?'
+            extra: '– artikkel portaalis Toimetaja'
+        -
+            icon: 'globe-europe'
+            url: 'https://toimetaja.eu/sooneutraalsus-keeles/'
+            headline: 'Kas sooneutraalsus keeles on parim siht?'
+            extra: '– artikkel portaalis Toimetaja'
+        -
+            icon: 'globe-europe'
+            url: 'https://www.lgbt.ee/sonastik'
+            headline: 'LGBT-sõnastik'
+            extra: '– Eesti LGBT Ühing'
+        -
+            icon: 'globe-europe'
+            url: 'https://feministeerium.ee/tag/sonastik/'
+            headline: 'LGBT-sõnastik'
+            extra: '– Feministeerium'
     academic: []
     mediaGuests: []
     mediaMentions: []
@@ -222,7 +261,7 @@ profile:
         defaultPronoun: 'they'
 
 calendar:
-    enabled: true
+    enabled: false
     route: 'calendar'
 
 census:

@@ -525,7 +525,7 @@ contact:
                 Technical tasks are managed on {https://gitlab.com/PronounsPage/PronounsPage/-/boards=this kanban board}.
                 Just pick an unassigned task from the “To Do” column, assign it to yourself and start working on it.
                 Don't hesitate to ask questions.
-            footer: 'Technical tasks'
+            footer: 'Tehnilised tegevused'
 
 support:
     header: 'Toeta'
@@ -804,23 +804,23 @@ footer:
         {https://gitlab.com/PronounsPage/PronounsPage=Source code} and content are licensed under {/license=OQL}.
     links: 'Kontakt, sotsiaalmeedia'
     legal: 'Legaalne'
-    financial: 'Financial transparency'
-    technical: 'Technical'
-    sibling: 'Sibling projects'
+    financial: 'Finantside läbipaistvus'
+    technical: 'Tehniline'
+    sibling: 'Sõberprojektid'
     stats:
-        header: 'Stats'
-        overall: 'all language versions'
-        current: 'only this version'
+        header: 'Statistika'
+        overall: 'kõigi keeleversioonide jaoks'
+        current: 'ainult selle versiooni jaoks'
         keys:
-            users: 'Registered users'
-            cards: 'Cards'
-            visitors: 'Unique visitors'
-            pageviews: 'Page views'
-            realTimeVisitors: 'Currently online'
-            visitDuration: 'Avg visit duration'
-            uptime: 'Uptime'
-            responseTime: 'Avg response time'
-        month: 'month'
+            users: 'Registreeritud kasutajaid'
+            cards: 'Kaarte'
+            visitors: 'Unikaalseid külastajaid'
+            pageviews: 'Lehekülastusi'
+            realTimeVisitors: 'Hetkel võrgus'
+            visitDuration: 'Keskmine külastuse kestus'
+            uptime: 'Aktiivaeg'
+            responseTime: 'Keskmine reageerimisaeg'
+        month: 'kuu'
 
 notFound:
     message: 'Lehte ei leitud'
@@ -1470,5 +1470,5 @@ calendar:
     full: 'Full calendar'
 
 ukraine:
-    header: 'Seisame koos Ukrainaga.'
+    header: 'Oleme Ukraina poolt.'
     link: '{https://supportukrainenow.org=Siit näed, kuidas neid toetada.}'
