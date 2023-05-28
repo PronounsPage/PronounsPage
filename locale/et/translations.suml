@@ -495,30 +495,30 @@ contact:
     contribute:
         header: 'Panusta'
         intro: >
-            Pronouns.page is a collaborative, public-source project created by volunteers.
-            You can add your contribution too! Here's some areas where we'd appreciate your help.
-            Active contributors will be invited to join our team.
+            Pronouns.page on vabatahtlike poolt loodud avatud lähtekoodiga ühisprojekt.
+            Ka sina võid lisada oma panuse! Siin on mõned valdkonnad, kus oleksime tänulikud igasuguse abi eest.
+            Aktiivsed panustajad kutsutakse ka meie meeskonnaga liituma.
         entries:
             header: 'Lisa kirjeid'
             description: >
-                Many sections of the website (nouns, queer terminology, inclusive dictionary…) have an option to add and edit entries.
-                If you think something's missing or incorrect, don't hesitate to submit your entry.
+                Mõned veebilehe jaotised, s.h. sõnastik, omavad kirjete lisamise ja muutmise valikuid.
+                Kui näed, et midagi on puudu või valesti, võid julgelt sellele parandust pakkuda.
         translations:
             header: 'Lisa või paranda tõlkeid'
             description: >
-                A translation string is missing or incorrect?
-                Click on “Propose translations” in the footer and follow instructions.
+                Tõlge on puudulik või vigane?
+                Klõpsa jaluses „Paku tõlkeid“ ja järgi juhiseid.
         version:
             header: 'Loo uus keeleversioon'
             description: >
-                Instructions for creating a new language version are available {https://en.pronouns.page/new-version=here}.
-                Before starting, please {/contact=contact us} to coordinate with others that might be working on it too.
+                Uue keeleversiooni loomise juhised on saadaval {https://en.pronouns.page/new-version=siin}.
+                Enne alustamist palun {/contact=võta ühendust}, et koordineerida tööd teistega, kes võivad juba seda alustanud olla.
         technical:
-            header: 'Submit a pull request'
+            header: 'Esita <i>pull request</i>'
             description: >
-                Technical tasks are managed on {https://gitlab.com/PronounsPage/PronounsPage/-/boards=this kanban board}.
-                Just pick an unassigned task from the “To Do” column, assign it to yourself and start working on it.
-                Don't hesitate to ask questions.
+                Tehnilisi ülesandeid hallatakse {https://gitlab.com/PronounsPage/PronounsPage/-/boards=sellel kanban-tahvlil}.
+                Lihtsalt vali „To Do“ veerust mõni määramata ülesanne, määra see endale ja hakka sellega tegelema.
+                Küsimuste korral küsi julgelt.
             footer: 'Tehnilised tegevused'
 
 support:
@@ -795,7 +795,7 @@ crud:
 
 footer:
     license: >
-        {https://gitlab.com/PronounsPage/PronounsPage=Source code} and content are licensed under {/license=OQL}.
+        {https://gitlab.com/PronounsPage/PronounsPage=Lähtekood} ja sisu on {/license=OQL} litsentsi all.
     links: 'Kontakt, sotsiaalmeedia'
     legal: 'Legaalne'
     financial: 'Finantside läbipaistvus'
