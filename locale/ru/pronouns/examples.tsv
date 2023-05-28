@@ -11,5 +11,5 @@ singular	plural	isHonorific
 {'nominative} замечательн{adjective}.	{'nominative} замечательн{adjective}.	FALSE
 {'possessive} знаком{adjective} умеет играть на гитаре.	{'possessive} знаком{adjective} умеют играть на гитаре.	FALSE
 {'nominative} собра{reflexive_verb_past} на работу.	{'nominative} собра{reflexive_verb_past} на работу.	FALSE
-{'nominative} сказа{nonreflexive_verb_past}, что пойдёт с нами!	{'nominative} сказа{nonreflexive_verb_past}, что пойдут с нами!	ЛОЖЬ
+{'nominative} сказа{nonreflexive_verb_past}, что пойдёт с нами!	{'nominative} сказа{nonreflexive_verb_past}, что пойдут с нами!	FALSE
 {'nominative} сделает это {definitive}.	{'nominative} сделают это {definitive}.	FALSE
