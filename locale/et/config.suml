@@ -3,7 +3,7 @@ locale: 'et'
 header: true
 
 pronouns:
-    enabled: true
+    enabled: false
     route: 'pronouns'
     default: 'tema'
     any: 'mistahes'
@@ -71,8 +71,8 @@ pronouns:
                 examples:
                     - ['Did you buy Tex her gift?', 'Did you buy Tex a gift?']
                     - ['Yes, I bought it for her. I will give it to her tomorrow.', 'Yes, I bought it. I will give it tomorrow.']
-    emoji: #TODO: remove
-    mirror:
+    emoji: 
+    mirror: 
     slashes: true
     others: 'Teised asesõnad'
 
