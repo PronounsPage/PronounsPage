@@ -140,22 +140,22 @@ nouns:
             (kuid mõned mittebinaarsed inimesed kasutavad neid, et end soobinaarsusest väljaspool väljendada)
             ning mitte iga siinset sõna ei saa kasutada iga mittebinaarse inimese puhul - küsi igaühe eelistust eraldi.
 
-    approved: 'approved entries'
-    pending: 'awaiting moderation'
-    edit: 'Propose a change'
-    edited: 'Proposed change of'
-    editing: 'You''re editing an existing entry'
-    empty: 'No words found that match your criteria.'
+    approved: 'vastuvõetud kirjet'
+    pending: 'ootab modereerimist'
+    edit: 'Paku muudatust'
+    edited: 'Pakutud muudatus sõnale'
+    editing: 'Muudad olemasolevat kirjet'
+    empty: 'Sinu kriteeriale vastavaid sõnu ei leitud.'
 
     submit:
-        action: 'Submit'
-        actionLong: 'Submit a word'
-        thanks: 'Thank you for contributing!'
-        another: 'Submit another one'
-        moderation: 'Submissions will have to get approved before getting published.'
+        action: 'Esita'
+        actionLong: 'Esita sõna'
+        thanks: 'Täname panustamise eest!'
+        another: 'Esita veel üks'
+        moderation: 'Pakkumised kinnitatakse enne avaldamist moderaatori poolt.'
 
-    template: 'Use a template'
-    root: 'Root'
+    template: 'Kasuta malli'
+    root: 'Juur'
 
     masculine: 'mehelik'
     masculineShort: 'meh.'
@@ -192,7 +192,7 @@ terminology:
     term: 'Termin'
     original: 'Etümoloogia'
     category: 'Kategooria'
-    images: 'Additional images, from outside the flag catalogue'
+    images: 'Täiendavad pildid väljaspool lipukataloogi'
     definition: 'Definitsioon'
 
 faq:
