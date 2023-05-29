@@ -731,8 +731,8 @@ profile:
         header: 'Minu ringkond'
         info: >
             Selles väljas saad sildistada <strong>endale lähedasi inimesi</strong> koos sõnadega, millega neile viitad 
-            (nt „partner“ vs „tüdruksõber“ vs „poissõber“).
-            Me ei ole sotsiaalmeedia, see <strong>ei ole sõbra-/jälgijate loend</strong>,
+            (nt „partner“ vs „tüdruksõber“ vs „poisssõber“).
+            Me ei ole sotsiaalmeedia, see <strong>ei ole sõbra-/jälgijate nimekiri</strong>,
             seega selle välja pikkus on üsna piiratud.
             Pane tähele, et inimesed, keda siin mainid <strong>näevad seda</strong>
             – ning võivad sind raporteerida kui ahistajat, kui otsustad midagi negatiivset nende kohta kirjutada.
@@ -753,7 +753,7 @@ profile:
     sensitive:
         header: 'Sisuhoiatus'
         info: >
-            Teatud sisu võib olla lubatud meie {/terms=teenusetingimustes},
+            Teatud sisu võib olla meie {/terms=teenusetingimustes} lubatud,
             kuid ei pruugi olla sobiv alaealistele, võib olla häiriv traumadega inimestele jne.
             Palun austa inimesi, kes su kaarti külastavad, hoiatades neid varakult.
             Sisuhoiatuse näideteks võib olla „alkoholi mainimine“, „seksuaalne vihje“, „kväärifoobse olukorra mainimine”…
