@@ -16,7 +16,7 @@ pronouns:
         examples: ['ער&זי', 'זי&זיי', 'ער&זיי']
     null:
         description: 'No pronouns / null pronouns / pronounless / nameself'
-        history: 'Some people prefer not using any pronouns, instead being referred by name, initial, or by omitting pronouns with passive voice, see: {https://lgbta.wikia.org/wiki/Nullpronominal=nullpronominal}.'
+        history: 'Some people prefer not using any pronouns, instead being referred by name, initial, or by omitting pronouns with passive voice, see: {https://web.archive.org/web/20230326021305/https://www.lgbtqia.wiki/wiki/Nullpronominal=nullpronominal}.'
         morphemes:
             pronoun_subject: '#'
             pronoun_object: '#'
