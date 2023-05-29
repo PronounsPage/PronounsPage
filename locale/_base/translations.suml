@@ -806,6 +806,8 @@ crud:
 footer:
     license: >
         {https://gitlab.com/PronounsPage/PronounsPage=Source code} and content are licensed under {/license=OQL}.
+    using: >
+        Using {https://www.gradientmagic.com/=gradientmagic.com} and {https://fonts.google.com/noto/specimen/Noto+Color+Emoji=Noto Color Emoji}
     links: 'Contact, social media'
     legal: 'Legal'
     financial: 'Financial transparency'
@@ -825,6 +827,7 @@ footer:
             uptime: 'Uptime'
             responseTime: 'Avg response time'
         month: 'month'
+    version: 'Version:'
 
 notFound:
     message: 'Page was not found'
@@ -1029,6 +1032,7 @@ api:
     header: 'Public API'
     example: 'Example'
     query: 'Query string parameters'
+    source: 'Source code'
 
 quotation:
     start: '“'
