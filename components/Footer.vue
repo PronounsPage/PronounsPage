@@ -85,7 +85,7 @@
                 </div>
 
                 <p class="small text-muted text-center">
-                    Version:
+                    <T>footer.version</T>
                     <VersionCommitLink :hash="versionFrontend"/>
                     /
                     <Spinner v-if="versionBackend === undefined"/><span v-else><VersionCommitLink :hash="versionBackend"/></span>
@@ -128,8 +128,7 @@
                     </li>
                     <li class="mb-2">
                         <Icon v="tools"/>
-                        Using <a href="https://www.gradientmagic.com/" target="_blank" rel="noopener">gradientmagic.com</a>
-                        and <a href="https://fonts.google.com/noto/specimen/Noto+Color+Emoji" target="_blank" rel="noopener">Noto Color Emoji</a>
+                        <T>footer.using</T>
                     </li>
                 </ul>
 
@@ -150,7 +149,7 @@
                     <li class="mb-2">
                         <a href="https://gitlab.com/PronounsPage/PronounsPage" target="_blank" rel="noopener">
                             <Icon v="gitlab" set="b"/>
-                            Source code
+                            <T>api.source</T>
                         </a>
                     </li>
                     <li class="mb-2">
