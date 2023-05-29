@@ -531,28 +531,28 @@ support:
 user:
     header: 'Konto'
     headerLong: 'Sinu konto'
-    tokenExpired: 'Token has expired. Please refresh the website and try again.'
-    tooManyAttempts: 'Too many attempts. Access to your account has been temporarily locked. Please try again later.'
+    tokenExpired: 'Token on aegunud. Palun värskenda veebileht ning proovi uuesti.'
+    tooManyAttempts: 'Liiga palju katseid, kontole ligipääs on ajutiselt keelatud. Palun proovi hiljem uuesti.'
     login:
-        help: 'To log in or create an account you can either use the social media buttons or enter your email in the field below and then confirm the code you will have received in your mailbox.'
-        placeholder: 'Email (or username, if you''re already registered)'
-        action: 'Log in / register'
-        emailSent: 'We''ve sent you <strong>%email%</strong> an email with a 6-digit code. Enter it here. The code is single-use and stays valid for 15 minutes.'
-        userNotFound: 'User not found.'
+        help: 'Sisselogimiseks või konto loomiseks võid kas kasutada sotsiaalmeedia nuppe või sisestada allolevasse kasti oma e-posti aadress ning seejärel kinnitada meilile saadud kood.'
+        placeholder: 'E-post (või kasutajanimi, kui oled juba registreeritud)'
+        action: 'Logi sisse / registreeri'
+        emailSent: 'Saatsime aadressile <strong>%email%</strong> 6-kohalise koodi. Sisesta see siia. Kood kehtib vaid ühe korra ning tuleb sisestada 15 minuti jooksul.'
+        userNotFound: 'Kasutajat ei leitud.'
         email:
-            subject: 'Your login code is {{code}}'
-            instruction: 'To confirm your email address, enter the following single-use code on the website:'
-            extra: 'If you didn''t order this code, simply ignore this message.'
+            subject: 'Sinu sisselogimiskood on {{code}}'
+            instruction: 'E-posti aadressi kinnitamiseks sisesta see ühekordselt kasutatav kood veebilehele:'
+            extra: 'Kui sa koodi ei soovinud, lihtsalt ignoreeri seda sõnumit.'
         why: >
-            Registering lets you manage your cards ({/@example=like this one}).
-        passwordless: 'The website doesn''t store any passwords. {https://avris.it/blog/passwords-are-passé=More info.}'
-        instancePlaceholder: 'Instance'
-        domainPlaceholder: 'Domain'
-        deprecated: 'Deprecated'
+            Registreerimine võimaldab sul kaarte hallata, {/@example=nagu see siin}.
+        passwordless: 'See veebileht ei salvesta ühtegi parooli. {https://avris.it/blog/passwords-are-passé=Lisateave}'
+        instancePlaceholder: 'Eksemplar'
+        domainPlaceholder: 'Domeen'
+        deprecated: 'Vananenud'
         depreciationNotice: >
-            This is not a reliable authentication provider.
-            <a href="%link%" target="_blank" rel="noopener">Check out this link for more details</a>.
-            We highly recommend making sure that you have a different login method available.
+            See ei ole töökindel autentimisteenuse pakkuja.
+            <a href="%link%" target="_blank" rel="noopener">Loe siit lingist lisaks</a>.
+            Soovitame tungivalt mõne teise sisselogimismeetodi lisamist.
     code:
         action: 'Valideeri'
         invalid: 'Sobimatu kood.'
@@ -563,8 +563,8 @@ user:
             invalid: 'Kasutajanimi peab olema 4-16 tähemärki pikk ning võib sisaldada vaid tähti, punkte, kriipse ja alakriipse.'
             taken: 'See kasutajanimi on võetud.'
             nonascii: >
-                Warning: if you decide for a username that contains non-ASCII characters,
-                keep in mind that in some contexts the link to your profile will be encoded as a less friendly string: “@%encoded%”.
+                Hoiatus: kui valid kasutajanime, millel on mitte-ASCII märgid,
+                viidatakse teatud kohtades sinu profiilile selliselt: “@%encoded%”.
         changeEmail:
             header: 'E-posti aadress'
             action: 'Muuda e-posti'
@@ -575,43 +575,43 @@ user:
     avatar:
         header: 'Avatar'
         change: 'Muuda teenuses'
-        failed: 'Please reconnect your social media to fix the missing avatar.'
-    deleteAccount: 'Delete account'
-    deleteAccountConfirm: 'Are you sure you want to remove your account? This will be irreversible!'
+        failed: 'Puuduva profiilipildi parandamiseks palun taasühenda sotsiaalmeedia.'
+    deleteAccount: 'Kustuta konto'
+    deleteAccountConfirm: 'Kas soovid kindlasti oma konto kustutada? Seda ei saa tagasi võtta!'
     socialConnection:
         list: 'Sotsiaalmeedia ühendused'
-        connect: 'Connect'
-        refresh: 'Refresh'
-        disconnect: 'Disconnect'
-        disconnectConfirm: 'Are you sure you want to remove this connection? (You can always log in using email %email%)'
+        connect: 'Ühenda'
+        refresh: 'Värskenda'
+        disconnect: 'Katkesta ühendus'
+        disconnectConfirm: 'Kas soovid kindlasti selle ühenduse katkestada? (Sa saad alati sisse logida, kasutades e-posti %email%)'
     mfa:
-        header: 'Multi-factor authentication'
+        header: 'Mitmetasemeline autentimine'
         init: >
-            Scan this QR code (or enter the text code below) in your TOTP authenticator app (eg. {https://authy.com/=Authy})
-            and then enter the initial token that gets generated.
+            Skaneeri see QR-kood (või sisesta allolev tekstiline kood) oma TOTP-autentimise rakendusse, (nt {https://authy.com/=Authy})
+            seejärel sisesta siia seal genereeritud arv.
         recovery:
             header: 'Taastuskood'
             save: >
-                Save the following recovery codes in a safe place.
-                You'll be able to use them to bypass MFA in case you ever lose your authentication device.
-            saved: 'OK, I''ve saved them!'
-            enter: 'Enter recovery code'
+                Hoia neid taastuskoode turvalises kohas.
+                Neid saad kasutada mitmetasemelise autentimise vahelejätmiseks, kui kaotad oma autentimisseadme.
+            saved: 'OK, salvestasin kindlasse kohta!'
+            enter: 'Sisesta taastuskood'
         cancel: 'Tühista sisselogimine'
         enabled: 'Lubatud'
         enable: 'Luba mitmetasemeline autentimine'
         disable: 'Keela mitmetasemeline autentimine'
-        disableConfirm: 'Are you sure you want to disable MFA?'
+        disableConfirm: 'Kas soovid kindlasti mitmetasemelise autentimise keelata?'
     qr:
         header: 'QR-kood'
         download: 'Laadi QR-kood alla'
     modMessage:
-        subject: 'A message from a moderator'
-        intro: 'Hi! One of our moderators has sent you the following message:'
-        respond: 'If you want to respond, you can simply reply to this email.'
+        subject: 'Sõnum moderaatorilt'
+        intro: 'Tere! Üks meie moderaatoritest saatis sulle järgneva sõnumi:'
+        respond: 'Kui soovid vastata, vasta lihtsalt sellele kirjale.'
     socialLookup: >
-        Allow getting my profile looked up by social media handles / identifiers
+        Luba minu profiili leidmist sotsiaalmeedia profiilide kaudu
     socialLookupWhy: >
-        (it's useful for integrations, discord bots, browser extensions, …)
+        (see on kasulik integratsioonide, Discordi bottide, brauserilaienduste jms puhul)
 
 profile:
     description: 'Kirjeldus'
@@ -1044,8 +1044,8 @@ error:
     generic: 'Midagi läks valesti, palun proovi uuesti…'
 
 captcha:
-    reason: 'Please prove you''re not a bot to mitigate spam and DDoS attacks.'
-    invalid: 'Invalid CAPTCHA, please try again'
+    reason: 'Palun tõesta, et ei ole robot, vältimaks spammi ja DDoS-rünnakuid.'
+    invalid: 'Sobimatu CAPTCHA, palun proovi uuesti'
 
 mode:
     light: 'Hele režiim'
