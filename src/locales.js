@@ -3,6 +3,7 @@ module.exports = [
     ['es', 'Español',             'https://pronombr.es',      true],
     ['eo', 'Esperanto',           'https://eo.pronouns.page', false],
     ['en', 'English',             'https://en.pronouns.page', true],
+    ['et', 'Eesti keel',          'https://et.pronouns.page', false],
     ['fr', 'Français',            'https://pronoms.fr',       true],
     ['gl', 'Galego',              'https://gl.pronouns.page', false],
     ['it', 'Italiano',            'https://it.pronouns.page', false],
