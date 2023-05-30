@@ -669,7 +669,7 @@ contact:
         version:
             header: 'Create a new language version'
             description: >
-                Instructions for creating a new language version are available {https://en.pronouns.page/new-version=here}.
+                Instructions for {https://en.pronouns.page/new-version=creating a new language version are available here}.
                 Before starting, please {/contact=contact us} to coordinate with others that might be working on it too.
         translations:
             header: 'Add or correct translations'
