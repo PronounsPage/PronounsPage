@@ -45,6 +45,8 @@ module.exports = [
     'footer.stats.keys.visitDuration',
     'footer.stats.keys.uptime',
     'footer.stats.keys.responseTime',
+    'footer.using',
+    'footer.version',
     'privacy.header',
     'user.avatar.failed',
     'user.qr.header',
@@ -121,4 +123,5 @@ module.exports = [
     'mode.reducedItems',
     'user.socialLookup',
     'user.socialLookupWhy',
+    'api.source'
 ];
