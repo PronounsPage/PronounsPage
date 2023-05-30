@@ -77,11 +77,11 @@ pronouns:
     others: 'Teised asesõnad'
 
 pronunciation:
-    enabled: true
+    enabled: false
     voices:
-        ET:
-            language: 'et-EE'
-            voice: 'Emma'
+        FI:
+            language: 'fi-FI'
+            voice: 'Suvi'
             engine: 'neural'
 
 sources:
@@ -196,7 +196,7 @@ links:
             extra: '– Eesti LGBT Ühing'
         -
             icon: 'globe-europe'
-            url: 'https://feministeerium.ee/tag/sonastik/'
+            url: 'https://feministeerium.ee/sonastik/'
             headline: 'LGBT-sõnastik'
             extra: '– Feministeerium'
     academic: []
