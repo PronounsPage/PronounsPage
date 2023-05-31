@@ -1853,6 +1853,8 @@ profile:
 calendar:
     enabled: true
     route: 'kalendarz'
+    sources:
+        - 'https://miastamaszerujace.pl/'
 
 census:
     enabled: true
