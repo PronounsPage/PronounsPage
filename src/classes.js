@@ -462,43 +462,49 @@ export class Pronoun {
     }
 
     static from(data) {
+        if (!data) { return null; }
+
         let extraFields = 1; // description
 
         if (config.locale === 'pl') {
-            if (['0', '1'].includes(data[data.length - 1])) {
-                data.push(''); // description
-            }
+            try {
+                if (['0', '1'].includes(data[data.length - 1])) {
+                    data.push(''); // description
+                }
 
-            if (data.length === 22) {
-                data.splice(2, 0, data[4]);
-                data.splice(8, 0, data[8]);
-                data.splice(8, 0, data[8]);
-            } else if (data.length === 23) {
-                data.splice(2, 0, data[4]);
-                data.splice(8, 0, data[8]);
-            } else if (data.length === 24) {
-                data.splice(2, 0, data[4]);
-            }
+                if (data.length === 22) {
+                    data.splice(2, 0, data[4]);
+                    data.splice(8, 0, data[8]);
+                    data.splice(8, 0, data[8]);
+                } else if (data.length === 23) {
+                    data.splice(2, 0, data[4]);
+                    data.splice(8, 0, data[8]);
+                } else if (data.length === 24) {
+                    data.splice(2, 0, data[4]);
+                }
 
-            if (data.length < 30) {
-                data = [
-                    data[0],
-                    data[1],
-                    // g
-                    data[2],
-                    data[1],
-                    data[1].replace(/^je/, 'nie'),
-                    // d
-                    data[4].replace(/^je/, ''),
-                    data[4],
-                    data[4].replace(/^je/, 'nie'),
-                    // a
-                    data[5].replace(/^je/, ''),
-                    data[5],
-                    data[5].replace(/^je/, 'nie'),
-                    // rest
-                    ...data.slice(6),
-                ];
+                if (data.length < 30) {
+                    data = [
+                        data[0],
+                        data[1],
+                        // g
+                        data[2],
+                        data[1],
+                        data[1].replace(/^je/, 'nie'),
+                        // d
+                        data[4].replace(/^je/, ''),
+                        data[4],
+                        data[4].replace(/^je/, 'nie'),
+                        // a
+                        data[5].replace(/^je/, ''),
+                        data[5],
+                        data[5].replace(/^je/, 'nie'),
+                        // rest
+                        ...data.slice(6),
+                    ];
+                }
+            } catch {
+                return null;
             }
         }
 
