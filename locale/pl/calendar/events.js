@@ -74,7 +74,7 @@ module.exports = [
     new Event('{https://www.facebook.com/marsz.rownosci.rzeszow/=Marsz Równości w Rzeszowie}', 'LGBTQ', 9, dayYear(10, 2022), EventLevel.Day),
     new Event('{https://www.facebook.com/events/1062699238014633=IV Marsz Równości w Częstochowie}', 'LGBTQ', 7, dayYear(16, 2022), EventLevel.Day),
 
-    // marsze 2023 (https://mnw.org.pl/marsze2023/)
+    // marsze 2023 (https://miastamaszerujace.pl/, https://mnw.org.pl/marsze2023/)
     new Event('{https://www.facebook.com/events/s/2gi-transgraniczny-marsz-rowno/192800803512344/=2. Marsz Równości Gryfino-Mescherin}', 'LGBTQ', 5, dayYear(7, 2023), EventLevel.Day),
     new Event('{https://www.facebook.com/events/607694587601261/=12. Marsz Równości w Łodzi}', 'LGBTQ', 5, dayYear(13, 2023), EventLevel.Day),
     new Event('{https://www.facebook.com/events/609953474278609=19. Marsz Równości w Krakowie}', 'LGBTQ', 5, dayYear(20, 2023), EventLevel.Day),
