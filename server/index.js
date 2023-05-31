@@ -12,6 +12,7 @@ import cookieSettings from "../src/cookieSettings";
 import SQL from "sql-template-strings";
 import csurf from 'csurf'
 import csrfHandleError from "@privyid/nuxt-csrf/server-middleware/handle-error";
+import formatError from '../src/error';
 
 global.config = loadSuml('config');
 global.translations = loadSuml('translations');
@@ -117,7 +118,7 @@ app.use(require('./routes/translations').default);
 app.use(require('./routes/subscription').default);
 
 app.use(function (err, req, res, next) {
-    console.error(err.stack);
+    console.error(formatError(err, req));
     res.status(500).send('Unexpected server error');
     req.db.close();
 });

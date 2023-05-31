@@ -5,6 +5,7 @@ import fs from 'fs';
 import path from 'path';
 import {buildDict, buildList} from "./src/helpers";
 import buildLocaleList from "./src/buildLocaleList";
+import formatError from './src/error';
 
 const config = loadSuml('config');
 const translations = loadSuml('translations');
@@ -148,7 +149,7 @@ export default {
         { src: '~/plugins/globals.js' },
         { src: '~/plugins/auth.js' },
         { src: '~/plugins/datepicker.js', ssr: false },
-        { src: '~/plugins/track.js', ssr: false }
+        { src: '~/plugins/track.js', ssr: false },
     ],
     components: true,
     buildModules: [],
@@ -397,6 +398,18 @@ export default {
             }
 
             routes.push({ name: 'all', path: `*`, component: resolve(__dirname, 'routes/pronoun.vue') });
+        },
+    },
+    hooks: {
+        render: {
+            errorMiddleware(app) {
+                app.use((err, req, res, next) => {
+                    if (err) {
+                        console.error(formatError(err, req));
+                    }
+                    next(err);
+                });
+            },
         },
     },
 }
