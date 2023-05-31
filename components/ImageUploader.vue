@@ -61,8 +61,8 @@
                         }
                     });
                     this.$emit('uploaded', ids);
-                } catch {
-                    this.errorMessage = 'error.generic';
+                } catch (e) {
+                    this.errorMessage = e?.response?.data?.error || 'error.invalidImage';
                 }
                 this.uploading = false;
             },

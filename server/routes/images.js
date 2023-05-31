@@ -59,10 +59,11 @@ router.post('/images/upload', multer({limits: {fileSize: 10 * 1024 * 1024}}).any
     const ids = [];
     for (let file of req.files) {
         const id = ulid();
+        let image;
         try {
-            const image = await loadImage(await sharp(file.buffer).png().toBuffer());
+            image = await loadImage(await sharp(file.buffer).png().toBuffer());
         } catch {
-            return res.status(400).json({error: 'File type not supported'});
+            return res.status(400).json({error: 'error.invalidImage'});
         }
 
         for (let s in sizes) {

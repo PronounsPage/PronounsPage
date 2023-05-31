@@ -1801,6 +1801,7 @@ images:
 
 error:
     generic: 'Coś poszło nie tak, spróbuj ponownie…'
+    invalidImage: 'Nieobsługiwany format pliku. Upewnij się, że wgrywasz poprawny obrazek nie cięższy niż 10 MB.'
 
 captcha:
     reason: 'Prosimy o udowodnienie, że nie jesteś botem, by chronić się przed spamem i DDoS-ami'
