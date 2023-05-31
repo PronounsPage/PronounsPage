@@ -1,0 +1,50 @@
+require('../src/dotenv')();
+
+const fetch = require('node-fetch');
+const { JSDOM } = require("jsdom");
+const { Day } = require('../src/calendar/helpers');
+const fs = require('fs');
+const mailer = require('../src/mailer');
+
+const year = Day.today().year;
+
+const fetchEvents = async () => {
+    const events = [];
+
+    const html = new JSDOM(await (await fetch('https://miastamaszerujace.pl/')).text());
+    const eventsImgs = html.window.document.querySelectorAll('img[src="https://miastamaszerujace.pl/wp-content/uploads/2021/11/Zasob-6@4x.png"]');
+    for (let eventImg of eventsImgs) {
+        if (eventImg.parentNode.textContent.includes('Daty kolejnych')) { continue; }
+
+        const [day, month] = eventImg.parentNode.textContent.trim().split('/');
+        const date = new Day(year, month, day);
+
+        const name = eventImg.parentNode.nextSibling.textContent.trim();
+
+        const link = eventImg.parentNode.parentNode.querySelector('a').getAttribute('href');
+
+        events.push({
+            name,
+            date,
+            link,
+        });
+    }
+
+    return events;
+}
+
+(async () => {
+    const events = await fetchEvents();
+    console.log(events);
+    const path = `${__dirname}/../static/calendar/miastamaszerujace-${year}.json`;
+    const previous = fs.existsSync(path) ? JSON.parse(fs.readFileSync(path).toString('UTF-8')) : null;
+    if (JSON.stringify(events) !== JSON.stringify(previous)) {
+        console.log('wykryto zmiany, wysyłam maila');
+        mailer('andrea@pronouns.page', 'miastamaszerujace', {
+            before: JSON.stringify(previous, null, 4),
+            after: JSON.stringify(events, null, 4),
+            maxwidth: '100%',
+        })
+    }
+    fs.writeFileSync(path, JSON.stringify(events, null, 4));
+})();

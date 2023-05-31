@@ -19,6 +19,7 @@
 /static/card
 /static/img-local
 /static/docs-local
+/static/calendar
 
 moderation/*
 

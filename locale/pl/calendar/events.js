@@ -74,28 +74,9 @@ module.exports = [
     new Event('{https://www.facebook.com/marsz.rownosci.rzeszow/=Marsz Równości w Rzeszowie}', 'LGBTQ', 9, dayYear(10, 2022), EventLevel.Day),
     new Event('{https://www.facebook.com/events/1062699238014633=IV Marsz Równości w Częstochowie}', 'LGBTQ', 7, dayYear(16, 2022), EventLevel.Day),
 
-    // marsze 2023 (https://miastamaszerujace.pl/, https://mnw.org.pl/marsze2023/)
-    new Event('{https://www.facebook.com/events/s/2gi-transgraniczny-marsz-rowno/192800803512344/=2. Marsz Równości Gryfino-Mescherin}', 'LGBTQ', 5, dayYear(7, 2023), EventLevel.Day),
-    new Event('{https://www.facebook.com/events/607694587601261/=12. Marsz Równości w Łodzi}', 'LGBTQ', 5, dayYear(13, 2023), EventLevel.Day),
-    new Event('{https://www.facebook.com/events/609953474278609=19. Marsz Równości w Krakowie}', 'LGBTQ', 5, dayYear(20, 2023), EventLevel.Day),
-    new Event('{https://www.facebook.com/events/589889459734761=4. Marsz Równości w Koszalinie}', 'LGBTQ', 5, dayYear(20, 2023), EventLevel.Day),
-    new Event('{https://www.facebook.com/events/250112084165724/=2. Marsz Równości w Miliczu}', 'LGBTQ', 5, dayYear(20, 2023), EventLevel.Day),
-    new Event('{https://www.facebook.com/events/256682460145604/=→ 3. Marsz Równości w Olsztynie}', 'LGBTQ', 5, dayYear(20, 2023), EventLevel.Day),
-    new Event('{https://www.facebook.com/events/884306416058717/=→ 8. Trójmiejski Marsz Równości}', 'LGBTQ', 5, dayYear(27, 2023), EventLevel.Day),
-    new Event('{https://www.facebook.com/events/902852460966796/=1. Marsz Równości w Słupsku}', 'LGBTQ', 6, dayYear(3, 2023), EventLevel.Day),
-    new Event('{https://www.facebook.com/events/s/15-wroc%C5%82awski-marsz-rownosci/1102947250405399/=→ 15. Wrocławski Marsz Równości}', 'LGBTQ', 6, dayYear(3, 2023), EventLevel.Day),
-    new Event('{https://www.facebook.com/events/s/i-marsz-rownosci-w-piasecznie/1403113733843331/=1. Marsz Równości w Piasecznie}', 'LGBTQ', 6, dayYear(10, 2023), EventLevel.Day),
-    new Event('{https://www.facebook.com/events/1620936898376720=→ 6. Marsz Równości w Zielonej Górze}', 'LGBTQ', 6, dayYear(10, 2023), EventLevel.Day),
-    new Event('{https://www.facebook.com/events/1184351695530648/=→ 22. Parada Równości w Warszawie}', 'LGBTQ', 6, dayYear(17, 2023), EventLevel.Day),
-    new Event('{https://www.facebook.com/events/552770296932479/=1. Marsz Równości w Jeleniej Górze}', 'LGBTQ', 6, dayYear(24, 2023), EventLevel.Day),
-    new Event('{https://www.facebook.com/events/838271864140071/=→ 19. Marsz Równości w Poznaniu}', 'LGBTQ', 7, dayYear(1, 2023), EventLevel.Day),
-    new Event('{https://www.facebook.com/bielskimarszrownosci=→ 3. Marsz Równości w Bielsku-Białej}', 'LGBTQ', 7, dayYear(2, 2023), EventLevel.Day),
-    new Event('{https://www.facebook.com/events/1916932018663276/=→ 5. Marsz Równości w Opolu}', 'LGBTQ', 7, dayYear(8, 2023), EventLevel.Day),
-    new Event('{https://www.facebook.com/marsz.rownosci.rzeszow=4. Marsz Równości w Rzeszowie }', 'LGBTQ', 7, dayYear(15, 2023), EventLevel.Day),
-    new Event('{https://www.facebook.com/lambda.szczecin/=→ 5. Marsz Równości w Szczecinie}', 'LGBTQ', 7, dayYear(29, 2023), EventLevel.Day),
-    new Event('{https://www.facebook.com/events/1324653298089770/=1. Marsz Różnorodności w Sztumie}', 'LGBTQ', 8, dayYear(5, 2023), EventLevel.Day),
-    new Event('{https://www.facebook.com/events/1167687680568877/=→ 3. Marsz Równości we Wodzisławiu Śląskim}', 'LGBTQ', 8, dayYear(26, 2023), EventLevel.Day),
-    new Event('{https://www.facebook.com/marszrownosciwkatowicach=→ Katowice–Odesa Pride}', 'LGBTQ', 9, dayYear(2, 2023), EventLevel.Day),
+    ...require('../../../static/calendar/miastamaszerujace-2023.json').map(e => {
+        return new Event(`{${e.link}=${e.name}}`, 'LGBTQ', e.date.month, dayYear(e.date.day, e.date.year), EventLevel.Day);
+    }),
 
     // --- dynamic date ---
 
