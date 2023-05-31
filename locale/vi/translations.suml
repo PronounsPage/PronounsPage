@@ -606,6 +606,8 @@ user:
         subject: 'Tin nhắn từ một mod'
         intro: 'Chào bạn! Một trong những mod của chúng tôi đã gửi cho bạn tin nhắn sau:'
         respond: 'Nếu bạn muốn trả lời, bạn chỉ cần trả lời email này.'
+    socialLookupWhy: '(nó có ích cho các dịch vụ liên kết, bot Discord, tiện ích mở rộng trình duyệt, v.v.)'
+    socialLookup: 'Cho phép tìm kiếm hồ sơ của tôi bằng username hoặc các mã định danh trên các mạng xã hội'
 
 profile:
     description: 'Mô tả'
@@ -802,6 +804,11 @@ footer:
             uptime: 'Thời gian hoạt động'
             responseTime: 'Thời gian phản hồi trung bình'
         month: 'tháng'
+    source: 'Mã nguồn'
+    version: 'Phiên bản:'
+    using: >
+        Trang web có dùng {https://www.gradientmagic.com/=gradientmagic.com} và
+        {https://fonts.google.com/noto/specimen/Noto+Color+Emoji=Noto Color Emoji}
 
 notFound:
     message: 'Không tìm thấy trang'
@@ -1419,6 +1426,7 @@ calendar:
         bi_creators_day: 'Ngày Người Sáng tạo Nội dung Song tinh'
         wrath_month: 'Tháng Thịnh nộ Đồng tính'
         lesbian_aunts_day: 'Ngày Các dì Đồng tính'
+        aromantic_visibility_day: 'Ngày Hiện diện Người Phi ái'
     banner: 'Chúng tôi đang kỉ niệm/tưởng nhớ'
     celebrating_custom: 'được kỉ niệm'
     celebrating_day: 'được tổ chức vào ngày'
