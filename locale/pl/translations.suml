@@ -1612,6 +1612,8 @@ footer:
             uptime: 'Uptime'
             responseTime: 'Średni czas odpowiedzi serwera'
         month: 'miesiąc'
+    using: 'W projekcie użyto {https://www.gradientmagic.com/=gradientmagic.com} i {https://fonts.google.com/noto/specimen/Noto+Color+Emoji=Noto Color Emoji}'
+    version: 'Wersja:'
 
 notFound:
     message: 'Strony nie znaleziono'
@@ -1782,6 +1784,7 @@ api:
     header: 'Publiczne API'
     example: 'Przykład'
     query: 'Query string parameters'
+    source: 'Source code'
 
 quotation:
     start: '„'
