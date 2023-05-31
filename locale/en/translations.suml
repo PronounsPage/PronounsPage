@@ -1001,6 +1001,7 @@ footer:
             responseTime: 'Avg response time'
         month: 'month'
     version: 'Version:'
+    source: 'Source code'
 
 notFound:
     message: 'Page was not found'
@@ -1189,7 +1190,6 @@ api:
     header: 'Public API'
     example: 'Example'
     query: 'Query string parameters'
-    source: 'Source code'
 
 quotation:
     start: '“'

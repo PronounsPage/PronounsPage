@@ -18,14 +18,14 @@ home:
         - >
             Sugu on keeruline. Mõned inimesed „ei näe välja“ nagu nende sugu. Mõned eelistavad, et neid kutsutaks teisiti.
             Mõned inimesed ei sobitu kategooriasse „mees“ või „naine“ ning eelistavad neutraalsemaid sõnu.
-            See tööriist võimaldab sul jagada linki oma nime, eelistatud sõnade ja muu infoga, 
+            See tööriist võimaldab sul jagada linki oma nime, eelistatud sõnade ja muu infoga,
             mida pead oluliseks avalikult jagada.
         - >
             Miks see on oluline? Inimliku viisakuse jaoks.
             Sa ei kutsuks Annat „Sandraks“ vaid sellepärast, et sulle meeldib see nimi rohkem või et „ta näeb välja nagu Sandra“.
             Või siis kui ta nimi sünnitunnistusel <em>ongi</em> „Sandra“ aga ta vihkab seda ning eelistab selle asemel nime „Anna“.
             Sama lugu on ka sooliste sõnadega – elementaarne viisakus on nimetada inimesi nii, nagu nad seda soovivad.
-        - > 
+        - >
             Ainus erinevus on see, et me tavaliselt ei tea teiste eelistusi, kuna tutvustame end vaid oma nimega. Muutkem seda!
     pronouns: 'Nimekiri populaarsetest asesõnadest'
     generator:
@@ -50,7 +50,7 @@ home:
             – et <em>teiste inimeste</em> eelistatud sõnu austataks.
         inclusiveness: >
             <strong>Kaasamine</strong>
-            – et tundmatule inimesele või inimestele viidates ei eeldaks me nende sugu 
+            – et tundmatule inimesele või inimestele viidates ei eeldaks me nende sugu
             ega välistaks neid mistahes põhjusel.
 
 pronouns:
@@ -128,7 +128,7 @@ nouns:
             Kaasav ja sooneutraalne on kirjeldada inimese tööd, ametikohta, suhet jne viisil, mis ei eelda ta sugu.
             Näiteks „abikaasa“ on neutraalsem kui „mees“ või „naine“.
         - >
-            Kui viitad teadmata sooga inimesele, segasooliste inimeste grupile 
+            Kui viitad teadmata sooga inimesele, segasooliste inimeste grupile
             või mittebinaarsetele inimestele, kes sooneutraalseid termineid eelistavad,
             kasuta neutraalseid vorme.
         - >
@@ -370,20 +370,20 @@ faq:
                 - >
                     Ei.
                 - >
-                    Lippude ja siltide nimekirja haldamine on meie meeskonnale üha aeganõudvam ülesanne. 
-                    Samuti on keeruline trollide ja vandaalide välja filtreerimine kehtivatest, heausksetest identiteetidest. 
-                    Me ei taha olla identiteedipolitsei. Samuti ei taha me kogu oma aega kulutada lippude haldamisele. 
+                    Lippude ja siltide nimekirja haldamine on meie meeskonnale üha aeganõudvam ülesanne.
+                    Samuti on keeruline trollide ja vandaalide välja filtreerimine kehtivatest, heausksetest identiteetidest.
+                    Me ei taha olla identiteedipolitsei. Samuti ei taha me kogu oma aega kulutada lippude haldamisele.
                     Lõppude lõpuks on see projekt seotud keele ja asesõnadega, mitte lippudega. Need on lihtsalt boonuseks.
                 - >
-                    Me andsime endast parima, et valida nimekiri lippudest, mis on kõige populaarsemad ja meile teadaolevalt üldtunnustatud. 
+                    Me andsime endast parima, et valida nimekiri lippudest, mis on kõige populaarsemad ja meile teadaolevalt üldtunnustatud.
                     Me ei kavatse seda nimekirja täiendada ega vähendada.
                 - >
-                    Oleme teadlikud, et mõned lipud ei pruugi mõnele meeldida (nt TERFide ajaloo tõttu, 
-                    kes üritavad teatud terminit üle võtta ja transfoobseks muuta, mitmete segaste definitsioonide tõttu 
-                    või isegi mõne müütilise tegelase eluaspektide tõttu). Me oleme ise kväär ja trans, me hoolime oma transsõpradest. 
-                    Kahjuks on tõesti raske teha selliseid otsuseid, kui saame sõnumeid nii transinimestelt, kes paluvad lisada lipu, 
-                    millega nad end tõsimeeli samastavad, kui ka teistelt transinimestelt, kes paluvad selle eemaldada, sest see kahjustab kuidagi transinimesi. 
-                    Ei ole ju iga sildi ajalugu selge ning pole ka autoriteetset allikat, kust seda infot leida. 
+                    Oleme teadlikud, et mõned lipud ei pruugi mõnele meeldida (nt TERFide ajaloo tõttu,
+                    kes üritavad teatud terminit üle võtta ja transfoobseks muuta, mitmete segaste definitsioonide tõttu
+                    või isegi mõne müütilise tegelase eluaspektide tõttu). Me oleme ise kväär ja trans, me hoolime oma transsõpradest.
+                    Kahjuks on tõesti raske teha selliseid otsuseid, kui saame sõnumeid nii transinimestelt, kes paluvad lisada lipu,
+                    millega nad end tõsimeeli samastavad, kui ka teistelt transinimestelt, kes paluvad selle eemaldada, sest see kahjustab kuidagi transinimesi.
+                    Ei ole ju iga sildi ajalugu selge ning pole ka autoriteetset allikat, kust seda infot leida.
                     Ja isegi kui kväärifoobid üritavad mõnda terminit haavavaks muuta, usume me kogukonna jõusse vihkavate terminite tagasivõitmiseks.
                 - >
                     Kui sulle mõni lipp ei meeldi, lihtsalt ära kasuta seda.
@@ -439,8 +439,8 @@ contact:
         Palun proovi ka lehte lõhkuvad <strong>laiendused keelata</strong>
         (nt reklaamiblokeerijad, mis võivad tahtmatult eemaldada mitte-reklaame) ja vaata, kas see aitab.
     hate: >
-        Soovid meile vihakirju saata? 
-        Anna kohe alla, me trollidega ei suhtle. 
+        Soovid meile vihakirju saata?
+        Anna kohe alla, me trollidega ei suhtle.
         Meil kulub sinu vaigistamiseks ja rämpspostist teatamiseks vähem aega, kui sul kulus selle kirjutamiseks.
     language: >
         Me oleme rahvusvaheline meeskond - inimesed, kes lõid konkreetse keeleversiooni
@@ -450,7 +450,7 @@ contact:
         name: '„Neutraalse keelenõukogu” kollektiiv'
         nameShort: 'Kollektiiv'
         description: >
-            Me oleme kväär-kollektiiv, mis on pühendunud sooneutraalse ja mittebinaarse keele koostamisele, uurimisele, kujundamisele ja edendamisele. 
+            Me oleme kväär-kollektiiv, mis on pühendunud sooneutraalse ja mittebinaarse keele koostamisele, uurimisele, kujundamisele ja edendamisele.
             Samuti toetame võrdõiguslikkuse ja sotsiaalse õigluse nimel tegutsemist.
         extra: []
         logo: 'Kollektiivi logo on kombinatsioon transsoolisuse sümbolist ja keelt sümboliseerivast jutumullist.'
@@ -730,7 +730,7 @@ profile:
     circles:
         header: 'Minu ringkond'
         info: >
-            Siin saad sildistada <strong>endale lähedasi inimesi</strong> koos sõnadega, millega neile viitad 
+            Siin saad sildistada <strong>endale lähedasi inimesi</strong> koos sõnadega, millega neile viitad
             (nt „partner“ vs „tüdruksõber“ vs „poisssõber“).
             Me ei ole sotsiaalmeedia, see <strong>ei ole sõbra- ega jälgijate nimekiri</strong>,
             seega selle välja pikkus on üsna piiratud.
@@ -812,6 +812,7 @@ footer:
             uptime: 'Aktiivaeg'
             responseTime: 'Keskmine reageerimisaeg'
         month: 'kuu'
+    source: 'Lähtekood'
 
 notFound:
     message: 'Lehte ei leitud'
@@ -1016,7 +1017,6 @@ api:
     header: 'Avalik rakendusliides'
     example: 'Näide'
     query: 'Query string parameters'
-    source: 'Lähtekood'
 
 quotation:
     start: '„'
@@ -1082,7 +1082,7 @@ translationMode:
     welcome: >
         Kas tõlge on puudulik või olemasolev vajab parandust?
         Tõlkerežiimi lülitamiseks vajuta sinist nuppu paremal allnurgas.
-        Selles režiimis saad sa klõpsata äärega piiritletud tekstil, et avada dialoogikast, 
+        Selles režiimis saad sa klõpsata äärega piiritletud tekstil, et avada dialoogikast,
         kus saad tõlget muuta ning seda inglise tekstiga võrrelda.
         Kui valmis, ära unusta vajutada nuppu "Kinnita muudatused".
     logIn: 'Tõlgete pakkumiseks pead olema sisse logitud'

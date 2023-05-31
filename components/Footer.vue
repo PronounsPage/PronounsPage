@@ -149,7 +149,7 @@
                     <li class="mb-2">
                         <a href="https://gitlab.com/PronounsPage/PronounsPage" target="_blank" rel="noopener">
                             <Icon v="gitlab" set="b"/>
-                            <T>api.source</T>
+                            <T>footer.source</T>
                         </a>
                     </li>
                     <li class="mb-2">
