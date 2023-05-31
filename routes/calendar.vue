@@ -37,6 +37,7 @@
                     <CalendarMonthEvents :year="year" :month="i" class="small my-3"/>
                 </div>
             </section>
+
             <section v-else class="row pb-4">
                 <div v-for="i in 12" class="col-12 col-lg-3 py-3">
                     <h3 class="text-center"><T>calendar.months.{{i}}</T></h3>
