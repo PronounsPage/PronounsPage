@@ -123,6 +123,6 @@ module.exports = [
     'mode.reducedItems',
     'user.socialLookup',
     'user.socialLookupWhy',
-    'api.source',
+    'footer.source',
     'error.invalidImage',
 ];
