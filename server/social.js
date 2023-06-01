@@ -21,6 +21,7 @@ function appleIsEnabled() {
     const conditions = [
         "APPLE_CLIENT_ID",
         "APPLE_TEAM_ID",
+        "APPLE_KEY_ID",
         "APPLE_PRIVATE_KEY"
     ];
     let unavailable = [];
