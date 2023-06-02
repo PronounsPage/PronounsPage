@@ -230,17 +230,21 @@ const fetchProfiles = async (db, username, self, opts = undefined) => {
     const p = {}
     for (let profile of profiles) {
         if (!opts.show_at_all(profile.locale)) continue;
-        const links = JSON.parse(profile.links).map(l => normaliseUrl(l)).filter(l => !!l);
-        const linksMetadata = {};
-        for (let link of await db.all(SQL`SELECT * FROM links WHERE url IN (`.append(links.map(k => `'${k.replace(/'/g, "''")}'`).join(',')).append(SQL`)`))) {
-            linksMetadata[link.url] = {
-                favicon: link.favicon,
-                relMe: JSON.parse(link.relMe),
-                nodeinfo: JSON.parse(link.nodeinfo),
-            };
-        }
-
         const propv = (property, value) => opts.propv(profile.locale, property, value);
+
+        let link_data = (await propv("links", async () => {
+            const links = JSON.parse(profile.links).map(l => normaliseUrl(l)).filter(l => !!l);
+            const linksMetadata = {};
+            for (let link of await db.all(SQL`SELECT * FROM links WHERE url IN (`.append(links.map(k => `'${k.replace(/'/g, "''")}'`).join(',')).append(SQL`)`))) {
+                linksMetadata[link.url] = {
+                    favicon: link.favicon,
+                    relMe: JSON.parse(link.relMe),
+                    nodeinfo: JSON.parse(link.nodeinfo),
+                };
+            }
+            const verifyLinksResult = verifyLinks(links, linkAuthenticators, username, linksMetadata);
+            return { links, linksMetadata, verifyLinks: verifyLinksResult };
+        })) ?? {};
 
         const profile_obj = {
             opinions: propv("opinions", () => JSON.parse(profile.opinions)),
@@ -248,9 +252,9 @@ const fetchProfiles = async (db, username, self, opts = undefined) => {
             pronouns: propv("pronouns", () => JSON.parse(profile.pronouns)),
             description: propv("description", () => profile.description),
             age: propv("age", () => calcAge(profile.birthday)),
-            links: propv("links", () => links), // todo: calculate link data only if needed
-            linksMetadata: propv("links", () => linksMetadata),
-            verifiedLinks: propv("links", () => verifyLinks(links, linkAuthenticators, username, linksMetadata)),
+            links: link_data.links,
+            linksMetadata: link_data.linksMetadata,
+            verifiedLinks: link_data.verifiedLinks,
             flags: propv("flags", () => JSON.parse(profile.flags)),
             customFlags: propv("flags", () => JSON.parse(profile.customFlags)),
             words: propv("words", () => JSON.parse(profile.words)),
