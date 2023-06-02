@@ -428,11 +428,13 @@
                 return {};
             }
 
-            const profiles = (await app.$axios.$get(`/profile/get/${encodeURIComponent(store.state.user.username)}?version=2`, { headers: {
+            const currentLocale = app.context.env.LOCALE;
+
+            const profiles = (await app.$axios.$get(`/profile/get/${encodeURIComponent(store.state.user.username)}?version=2&props=flags,pronouns&lprops[${currentLocale}]=all`, { headers: {
                 authorization: 'Bearer ' + store.state.token,
             } })).profiles;
 
-            const profile = buildProfile(profiles, app.context.env.LOCALE);
+            const profile = buildProfile(profiles, currentLocale);
 
             return {
                 ...profile,
