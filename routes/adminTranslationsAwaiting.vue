@@ -107,7 +107,7 @@
                             <tfoot>
                             <tr>
                                 <td colspan="2" class="small">
-                                    This overview only considers translations submitted via the web interface, got gitlab/gdocs.
+                                    This overview only considers translations submitted via the web interface, not gitlab/gdocs.
                                     Let's use it to consider inviting people to the team.
                                 </td>
                             </tr>
