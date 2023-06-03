@@ -635,6 +635,8 @@ footer:
     financial: '財務報告'
     technical: '技術相關'
     sibling: '相關專案'
+    version: '版本：'
+    source: '源代碼'
     stats:
         header: '統計'
         overall: '全部語言'
