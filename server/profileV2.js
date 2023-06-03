@@ -7,12 +7,14 @@ const opinions = {
 }
 
 const upgradeOpinionsListToV2 = (opinionsListV1) => {
+    if (opinionsListV1 == null) return undefined;
     return Object.entries(opinionsListV1).map(([value, opinion]) => {
         return { value, opinion: Object.keys(opinions).find(key => opinions[key] === opinion) };
     });
 }
 
 const downgradeOpinionsListToV1 = (opinionsListV2) => {
+    if (opinionsListV2 == null) return undefined;
     const opinionsListV1 = {};
     for (let {value, opinion} of opinionsListV2) {
         opinionsListV1[value] = opinions[opinion];
@@ -21,12 +23,14 @@ const downgradeOpinionsListToV1 = (opinionsListV2) => {
 }
 
 const upgradeCustomFlagsListToV2 = (customFlagListV1) => {
+    if (customFlagListV1 == null) return undefined;
     return Object.entries(customFlagListV1).map(([value, name]) => {
         return { value, name };
     });
 }
 
 const downgradeCustomFlagsToV1 = (customFlagListV2) => {
+    if (customFlagListV2 == null) return undefined;
     const customFlagListV1 = {};
     for (let {value, name} of customFlagListV2) {
         customFlagListV1[value] = name;
@@ -39,7 +43,7 @@ module.exports.upgradeToV2 = (profileV1) => {
         ...profileV1,
         names: upgradeOpinionsListToV2(profileV1.names),
         pronouns: upgradeOpinionsListToV2(profileV1.pronouns),
-        words: profileV1.words.map(column => {
+        words: profileV1.words && profileV1.words.map(column => {
             return {'header': null, 'values': upgradeOpinionsListToV2(column)};
         }),
         customFlags: upgradeCustomFlagsListToV2(profileV1.customFlags),
@@ -51,7 +55,7 @@ module.exports.downgradeToV1 = (profileV2) => {
         ...profileV2,
         names: downgradeOpinionsListToV1(profileV2.names),
         pronouns: downgradeOpinionsListToV1(profileV2.pronouns),
-        words: profileV2.words.map(({values}) => {
+        words: profileV2.words && profileV2.words.map(({values}) => {
             return downgradeOpinionsListToV1(values);
         }),
         customFlags: downgradeCustomFlagsToV1(profileV2.customFlags),

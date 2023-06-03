@@ -67,7 +67,146 @@ const verifyLinks = (links, authenticators, username, linksMetadata) => {
     return verifiedLinks;
 }
 
-const fetchProfiles = async (db, username, self) => {
+export class ProfileOptions {
+    default_props = {
+        enabled: true,
+        default_value: true
+    };
+    locale_specific_props = {};
+
+    constructor(query_obj, locales) {
+        if (query_obj == null) return;
+
+        const default_props = query_obj["props"];
+        this.default_props = ProfileOptions._parse_props(default_props)
+
+        if (locales != null) {
+            for (const locale of Object.values(locales)) {
+                const key = locale.code.toLowerCase(); // i'm purely paranoid here
+                const lprops_obj = query_obj["lprops"];
+                let props;
+                if (typeof lprops_obj === "object") {
+                    props = lprops_obj[key];
+                } else {
+                    props = query_obj[`lprops.${key}`];
+                }
+                if (props != null) {
+                    this.locale_specific_props[key] = ProfileOptions._parse_props(props);
+                }
+            }
+        } else {
+            console.warn("ProfileOptions object was constructed without specifying locales parameter - not providing locale-specific data");
+        }
+    }
+
+    static _parse_props(raw_param) {
+        if (raw_param == null) {
+            return {
+                enabled: true,
+                default_value: true
+            }
+        }
+        /** @type {Array<string>} */
+        let properties;
+        let default_value = false;
+        const obj = {};
+        if (Array.isArray(raw_param)) {
+            properties = raw_param
+        } else if (typeof raw_param == "object") {
+            return {
+                ...raw_param,
+                enabled: true,
+                default_value: false,
+            }
+        } else if (typeof raw_param === 'string') {
+            switch (raw_param) {
+                case "none":
+                    // Don't show the locale at all
+                    return {
+                        enabled: false,
+                        default_value: false
+                    }
+                case "empty":
+                    // Include it as an object, but don't include any data
+                    return {
+                        enabled: true,
+                        default_value: false
+                    }
+                case "all":
+                    // All properties should be shown
+                    return {
+                        enabled: true,
+                        default_value: true
+                    }
+            }
+            // console.log("unrecognised: ", raw_param)
+            properties = raw_param.split(',');
+        }
+
+        for (const property of properties) {
+            obj[property] = !default_value;
+        }
+
+        return {
+            ...obj,
+            enabled: true,
+            default_value
+        };
+    }
+
+
+    _data_for(locale) {
+        if (typeof locale != "string") {
+            throw new Error("Locale must be string")
+        }
+        return this.locale_specific_props[locale] ?? this.default_props;
+    }
+
+    /**
+     * @param {string} locale
+     * @return {boolean}
+     */
+    show_at_all(locale) {
+        return this._data_for(locale).enabled ?? true
+    }
+    /**
+     * @param {string} locale
+     * @param {string} property
+     * @return {boolean}
+     */
+    prop(locale, property) {
+        if (!this.show_at_all(locale)) return false;
+        // it's duplicate data getting (show_at_all also calls _data_for),
+        // but it's not that important to optimise
+        const data = this._data_for(locale);
+        return data[property] ?? data.default_value ?? true;
+    }
+
+    /**
+     * @template T
+     * @param {string} locale
+     * @param {string} property
+     * @param {() => T} value
+     * @return {T | undefined}
+     */
+    propv(locale, property, value) {
+        if (this.prop(locale, property) === true) {
+            return value();
+        } else {
+            return undefined;
+        }
+    }
+}
+
+/**
+ * @param db
+ * @param {string} username
+ * @param {boolean} self
+ * @param {ProfileOptions | null} opts
+ * @return {Promise<{}>}
+ */
+const fetchProfiles = async (db, username, self, opts = undefined) => {
+    opts = opts ?? new ProfileOptions({}); // This is a backup in-case it isn't specified (even though it should be)
     const user = await db.get(SQL`SELECT id FROM users WHERE usernameNorm = ${normalise(username)}`);
     if (!user) {
         return {};
@@ -90,48 +229,55 @@ const fetchProfiles = async (db, username, self) => {
 
     const p = {}
     for (let profile of profiles) {
-        const links = JSON.parse(profile.links).map(l => normaliseUrl(l)).filter(l => !!l);
-        const linksMetadata = {};
-        for (let link of await db.all(SQL`SELECT * FROM links WHERE url IN (`.append(links.map(k => `'${k.replace(/'/g, "''")}'`).join(',')).append(SQL`)`))) {
-            linksMetadata[link.url] = {
-                favicon: link.favicon,
-                relMe: JSON.parse(link.relMe),
-                nodeinfo: JSON.parse(link.nodeinfo),
-            };
-        }
-        const circle = await fetchCircles(db, profile.id, user.id);
+        if (!opts.show_at_all(profile.locale)) continue;
+        const propv = (property, value) => opts.propv(profile.locale, property, value);
 
-        p[profile.locale] = {
-            opinions: JSON.parse(profile.opinions),
-            names: JSON.parse(profile.names),
-            pronouns: JSON.parse(profile.pronouns),
-            description: profile.description,
-            age: calcAge(profile.birthday),
-            links,
-            linksMetadata,
-            verifiedLinks: verifyLinks(links, linkAuthenticators, username, linksMetadata),
-            flags: JSON.parse(profile.flags),
-            customFlags: JSON.parse(profile.customFlags),
-            words: JSON.parse(profile.words),
-            birthday: self ? profile.birthday : undefined,
-            timezone: profile.timezone ? JSON.parse(profile.timezone) : null,
-            teamName: profile.teamName,
-            footerName: profile.footerName,
-            footerAreas: profile.footerAreas ? profile.footerAreas.split(',') : [],
-            credentials: profile.credentials ? profile.credentials.split('|') : [],
-            credentialsLevel: profile.credentialsLevel,
-            credentialsName: profile.credentialsName,
-            card: profile.card,
-            cardDark: profile.cardDark,
-            circle,
-            sensitive: JSON.parse(profile.sensitive),
+        let link_data = (await propv("links", async () => {
+            const links = JSON.parse(profile.links).map(l => normaliseUrl(l)).filter(l => !!l);
+            const linksMetadata = {};
+            for (let link of await db.all(SQL`SELECT * FROM links WHERE url IN (`.append(links.map(k => `'${k.replace(/'/g, "''")}'`).join(',')).append(SQL`)`))) {
+                linksMetadata[link.url] = {
+                    favicon: link.favicon,
+                    relMe: JSON.parse(link.relMe),
+                    nodeinfo: JSON.parse(link.nodeinfo),
+                };
+            }
+            const verifyLinksResult = verifyLinks(links, linkAuthenticators, username, linksMetadata);
+            return { links, linksMetadata, verifyLinks: verifyLinksResult };
+        })) ?? {};
+
+        const profile_obj = {
+            opinions: propv("opinions", () => JSON.parse(profile.opinions)),
+            names: propv("names", () => JSON.parse(profile.names)),
+            pronouns: propv("pronouns", () => JSON.parse(profile.pronouns)),
+            description: propv("description", () => profile.description),
+            age: propv("age", () => calcAge(profile.birthday)),
+            links: link_data.links,
+            linksMetadata: link_data.linksMetadata,
+            verifiedLinks: link_data.verifiedLinks,
+            flags: propv("flags", () => JSON.parse(profile.flags)),
+            customFlags: propv("flags", () => JSON.parse(profile.customFlags)),
+            words: propv("words", () => JSON.parse(profile.words)),
+            birthday: propv("age", () => self ? profile.birthday : undefined),
+            timezone: propv("timezone", () => profile.timezone ? JSON.parse(profile.timezone) : null),
+            teamName: propv("team", () => profile.teamName),
+            footerName: propv("team", () => profile.footerName),
+            footerAreas: propv("team", () => profile.footerAreas ? profile.footerAreas.split(',') : []),
+            credentials: propv("credentials", () => profile.credentials ? profile.credentials.split('|') : []),
+            credentialsLevel: propv("credentials", () => profile.credentialsLevel),
+            credentialsName: propv("credentials", () => profile.credentialsName),
+            card: propv("card_image", () => profile.card),
+            cardDark: propv("card_image", () => profile.cardDark),
+            circle: await propv("circle", () => fetchCircles(db, profile.id, user.id)),
+            sensitive: propv("sensitive", () => JSON.parse(profile.sensitive)),
         };
+        p[profile.locale] = profile_obj;
     }
     return p;
 };
 
-export const profilesSnapshot = async (db, username) => {
-    return JSON.stringify(await fetchProfiles(db, username, true), null, 4);
+export const profilesSnapshot = async (db, username, opts = undefined) => {
+    return JSON.stringify(await fetchProfiles(db, username, true, opts), null, 4);
 }
 
 const susRegexes = fs.readFileSync(__dirname + '/../../moderation/sus.txt').toString('utf-8').split('\n').filter(x => !!x);
@@ -229,9 +375,15 @@ const fetchCircles = async(db, profileId, userId) => {
 
 const router = Router();
 
+/**
+ * @param {import('express').Request} req
+ * @param {import('express').Response} res
+ * @param {any} user
+ */
 const fetchProfilesRoute = async (req, res, user) => {
     const isSelf = req.user && req.user.username === req.params.username;
     const isAdmin = req.isGranted('users');
+    const opts = new ProfileOptions(req.query, req.locales);
 
     if (!user || (user.bannedReason !== null && !isAdmin && !isSelf)) {
         return res.json({
@@ -245,7 +397,7 @@ const fetchProfilesRoute = async (req, res, user) => {
 
     user.bannedTerms = user.bannedTerms ? user.bannedTerms.split(',') : [];
 
-    let profiles = await fetchProfiles(req.db, user.username, isSelf);
+    let profiles = await fetchProfiles(req.db, user.username, isSelf, opts);
     if (req.query.version !== '2') {
         for (let [locale, profile] of Object.entries(profiles)) {
             profiles[locale] = downgradeToV1(profile);
@@ -548,7 +700,7 @@ router.post('/profile/save', handleErrorAsync(async (req, res) => {
     if (sus.length && !await hasAutomatedReports(req.db, req.user.id)) {
         await req.db.get(SQL`
             INSERT INTO reports (id, userId, reporterId, isAutomatic, comment, isHandled, snapshot)
-            VALUES (${ulid()}, ${req.user.id}, null, 1, ${sus.join(', ')}, 0, ${await profilesSnapshot(req.db, normalise(req.user.username))});
+            VALUES (${ulid()}, ${req.user.id}, null, 1, ${sus.join(', ')}, 0, ${await profilesSnapshot(req.db, normalise(req.user.username), new ProfileOptions({}))});
         `);
     }
 
