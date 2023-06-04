@@ -142,11 +142,11 @@ const templates = {
         text: '',
         html: `
             <div style="display: flex;">
-                <div style="width: 50%">
+                <div style="width: 50%; overflow-x: scroll">
                     <p>przed:</p>
                     <pre><code>{{before}}</code></pre>
                 </div>
-                <div style="width: 50%">
+                <div style="width: 50%; overflow-x: scroll">
                     <p>po:</p>
                     <pre><code>{{after}}</code></pre>
                 </div>
