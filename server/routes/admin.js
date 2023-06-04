@@ -26,6 +26,7 @@ router.get('/admin/list', handleErrorAsync(async (req, res) => {
             WHERE p.teamName IS NOT NULL
               AND p.teamName != ''
               AND (a.validUntil IS NULL OR a.validUntil > ${now()})
+            GROUP BY u.username, p.locale
             ORDER BY RANDOM()
         `);
 
