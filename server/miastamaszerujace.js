@@ -15,14 +15,15 @@ const fetchEvents = async () => {
     const html = new JSDOM(await (await fetch('https://miastamaszerujace.pl/')).text());
     const eventsImgs = html.window.document.querySelectorAll('img[src="https://miastamaszerujace.pl/wp-content/uploads/2021/11/Zasob-6@4x.png"]');
     for (let eventImg of eventsImgs) {
-        if (eventImg.parentNode.textContent.includes('Daty kolejnych')) { continue; }
+        const p = eventImg.closest('p');
+        if (p.textContent.includes('Daty kolejnych')) { continue; }
 
-        const [day, month] = eventImg.parentNode.textContent.trim().split('/');
+        const [day, month] = p.querySelector('b,strong').textContent.trim().split('/');
         const date = new Day(year, month, day);
 
-        const name = eventImg.parentNode.nextSibling.textContent.trim();
+        const name = [...p.childNodes].filter(c => c.nodeType === 3 /* text node */).map(c => c.textContent.trim()).filter(t => !!t).join(' ');
 
-        const link = eventImg.parentNode.parentNode.querySelector('a').getAttribute('href');
+        const link = p.querySelector('a').getAttribute('href');
 
         events.push({
             name,
