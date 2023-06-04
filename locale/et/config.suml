@@ -191,6 +191,21 @@ links:
             extra: '– artikkel portaalis Toimetaja'
         -
             icon: 'globe-europe'
+            url: 'https://opleht.ee/2017/04/sonal-sabast-oved/'
+            headline: 'Sõnal sabast: Õved'
+            extra: '– artikkel portaalis Õpetajate Leht'
+        -
+            icon: 'globe-europe'
+            url: 'https://opleht.ee/2017/06/oved-voi-onnaksed/'
+            headline: 'Õved või õnnaksed?'
+            extra: '– artikkel portaalis Õpetajate Leht'
+        -
+            icon: 'globe-europe'
+            url: 'https://www.geni.com/discussions/72826?page=1'
+            headline: 'Sugulussidemeid tähistavad mõisted'
+            extra: '– arutelu portaalis Geni'
+        -
+            icon: 'globe-europe'
             url: 'https://www.lgbt.ee/sonastik'
             headline: 'LGBT-sõnastik'
             extra: '– Eesti LGBT Ühing'
