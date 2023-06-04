@@ -243,7 +243,7 @@ const fetchProfiles = async (db, username, self, opts = undefined) => {
                 };
             }
             const verifyLinksResult = verifyLinks(links, linkAuthenticators, username, linksMetadata);
-            return { links, linksMetadata, verifyLinks: verifyLinksResult };
+            return { links, linksMetadata, verifiedLinks: verifyLinksResult };
         })) ?? {};
 
         const profile_obj = {
