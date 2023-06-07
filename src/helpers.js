@@ -172,6 +172,8 @@ export const shuffle = array => {
     return a;
 }
 
+export const randomItem = array => array[Math.floor((Math.random() * array.length))];
+
 export const isGranted = (user, locale, area = '') => {
     if (area === '*') {
         return user.roles.split('|').includes('*');
