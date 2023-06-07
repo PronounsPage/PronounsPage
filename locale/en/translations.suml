@@ -590,6 +590,7 @@ contact:
     groups:
         all: ''
         calendar: 'Queer Calendar Bot'
+        shop: 'Merch'
     faq: >
         Before you write, <strong>check out our </strong>{/faq=<strong>FAQ</strong>} – maybe the answer to your question is already there.
     technical: >

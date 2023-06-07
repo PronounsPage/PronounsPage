@@ -1159,6 +1159,7 @@ contact:
         all: ''
         polish: 'Polskojęzyczne'
         calendar: 'Bot kalendarza'
+        shop: 'Mercz'
     faq: >
         Zanim napiszesz, zajrzyj do naszego {/pytania=FAQ} – być może odpowiedź na Twoje pytanie już się tam znajduje.
     quote: >

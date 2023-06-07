@@ -74,6 +74,14 @@ export const socialLinks = {
             headline: '@CalendarQueer',
         },
     },
+
+    shop: {
+        shop: {
+            icon: 'shopping-bag',
+            url: 'https://shop.pronouns.page',
+            headline: 'shop.pronouns.page',
+        }
+    },
 }
 
 export const COLOURS = {
@@ -165,6 +173,7 @@ export function* getSocialLinks(config) {
     if (config.calendar && config.calendar.enabled) {
         yield* getLink(socialLinks, 'calendar');
     }
+    yield* getLink(socialLinks, 'shop');
 }
 
 export function* getSupportLinks(config) {
