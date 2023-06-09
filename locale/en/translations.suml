@@ -573,6 +573,7 @@ links:
     links: 'Extra links'
     recommended: 'We recommend'
     blog: 'Blog'
+    blogTOC: 'Table of contents'
     mediaShort: 'Media'
     media: 'Pronouns.page in the media'
 

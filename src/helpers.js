@@ -23,6 +23,7 @@ export const head = ({title, description, banner, noindex = false, keywords}) =>
 
     if (title) {
         title = title.replace(/&#39;/g, '\'');
+        title = title.replace(/<\/?[^>]+(>|$)/g, ""); // html tags
         title = clearLinkedText(title, false);
         title += ' • ' + process.env.TITLE;
         meta.title = title;
