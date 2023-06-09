@@ -170,16 +170,24 @@ community:
     headerLong: '酷兒社區'
 
 terminology:
-    header: '術語'
-    headerLong: '酷兒術語詞典'
+    header: '术语'
+    headerLong: '酷儿术语词典'
     info:
         - >
-            與LGBTQ+社區相關的術語詞典。
-    term: '術語'
-    original: '術語'
-    category: '類別'
-    images: '來自旗幟目錄之外的圖片'
-    definition: '定義'
+            很多关于LGBTQ+社群的术语和词组在简体中文文本中以英语的形式被插入使用。
+            我们想要展现一个这些词汇的术语表，描述它们的意思，提出它们的中文翻译。
+
+
+        - >
+            请记住身份标签本质上是主观和灵活的。
+            本词典是社群找寻被最广泛接受的酷儿术语的定义的一次尝试，
+            不应该被当作这个主题的任何官方对待。
+            对于某人身份和它最好的描述的唯一官方是……其本人。
+    term: '术语'
+    original: '词源'
+    category: '类别'
+    images: '附加图片，旗帜编目以外'
+    definition: '定义'
 
 faq:
     header: '常見問題'
