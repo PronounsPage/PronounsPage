@@ -187,7 +187,7 @@ export const issueAuthentication = async (db, user, fetch = true, guardMfa = fal
 export const validateEmail = async (email) => {
     email = normalise(String(email));
     if (email.endsWith('.oauth')) {
-        return;
+        return false;
     }
     const re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
     if (!re.test(email)) {

@@ -53,7 +53,20 @@ inclusive:
     enabled: false
 
 terminology:
-    enabled: false
+    enabled: true
+    published: false  # TODO
+    categories:
+        - '性吸引倾向'
+        - '浪漫（吸引）倾向'
+        - '第三吸引倾向'
+        - '性别'
+        - '性别表达'
+        - '关系模型'
+        - '语言'
+        - '吸引'
+        - '政治'
+        - '偏见'
+    route: '术语'
 
 names:
     enabled: false

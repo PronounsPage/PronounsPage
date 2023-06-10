@@ -1,3 +1,5 @@
+import translator from './translator';
+
 // TODO make generic
 const census_groups = {
     'location_poland': 'Osoby mieszkające w Polsce',
@@ -79,7 +81,7 @@ const generateToC = (content) => (_) => {
 
     return `
         <div class="alert alert-light border">
-            <h2 class="h4"><span class="fal fa-list"></span> Spis treści</h2>
+            <h2 class="h4"><span class="fal fa-list"></span> ${translator.translate('links.blogTOC')}</h2>
             <ul class="mb-0">${tags.join('')}</ul>
         </div>
     `;
