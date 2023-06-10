@@ -72,8 +72,8 @@ pronouns:
             Even though for many people it's incredibly important that people use specific pronouns to talk about them,
             others don't mind being addressed in any way – as long as the context is clear as to who one talks about.
         options: 'check out the options [share]{/pronouns=here}.'
-    others: 'Teised vormid'
-    othersRaw: 'muu'
+    others: ''
+    othersRaw: ''
     or: 'või'
     grammarTable: 'Tabel'
 
@@ -82,7 +82,7 @@ sources:
     headerLong: 'Näited sõnaraamatutest, artiklitest, raamatutest'
     headerLonger: 'Mittebinaarne ja sooneutraalne keel kultuurilistes tekstides'
     subheader: 'Mittebinaarse ja sooneutraalse keele tekstikorpus'
-    toc: 'Kuva sisukord'
+    toc: 'Peida see nupp'
     type:
         All: 'Kõik'
         Book: 'Raamatud'
@@ -97,15 +97,15 @@ sources:
     submit:
         header: 'Esita lisatav näide'
         action: 'Esita'
-        pronouns: 'Milliseid asesõnu on kasutatud?'
-        pronounsInfo: 'Sisesta asesõna lihtsaim vorm, nii nagu see lingis on, nt „tema“, „nemad/neid“, „tema&temake“'
+        pronouns: 'Vajuta tekstikasti kõrval olevat nuppu <b>×</b>'
+        pronounsInfo: 'Palun ära täida seda kasti ega lisa kaste juurde. Vajalik tehnilise piirangu tõttu.'
         type: 'Allika tüüp'
         author: 'Autor'
         title: 'Pealkiri'
         extra: 'Täiendav info (tõlkija, ajakirja nimi, …)'
         year: 'Väljalaske aasta (eestikeelsele versioonile)'
-        fragments: 'Fragmendid'
-        fragmentsInfo: 'Asjakohased asesõnad saab märkida nurksulgudesse: „Siis \[\[temake]] nägi, kuidas \[\[temake]] tegi kõike seda \[\[temakesele]].”'
+        fragments: 'Tsitaadid'
+        fragmentsInfo: 'Lisa sõnakasutuse tsitaadid siia'
         comment: 'Kommentaar'
         link: 'Link sisule'
         thanks: 'Täname panustamise eest!'
