@@ -85,11 +85,11 @@ pronunciation:
             engine: 'neural'
 
 sources:
-    enabled: false
+    enabled: true
     route: 'sources'
     submit: true
     mergePronouns: {}
-    extraTypes: ['avoiding', 'nounself']
+    extraTypes: []
 
 nouns:
     enabled: true
