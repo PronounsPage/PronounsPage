@@ -412,6 +412,7 @@ blog:
         history: 'project-history'
         logo: 'new-logo'
         new-version: 'creating-new-language-version'
+        polish-revolution: 'polish-revolution'
 
 ads:
     enabled: true

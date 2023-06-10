@@ -290,7 +290,7 @@ But speaking of guides to picking a new name – we also created exactly that:
 It's still not as complete as we would wish, so we haven't added it to other languages yet,
 but it's already a very helpful knowledge base.
 
-## Recommendations for translators, creators of questionnaires, medical personel
+## Recommendations for translators, creators of questionnaires, and medical personel
 
 We're getting asked regularly to weigh in on some dilemmas or questions that people have about the nonbinary
 and gender-neutral language. Some researchers were asking how to prepare the demographic questionnaire
@@ -368,4 +368,4 @@ but simultaneously a subject so important and quickly growing and evolving that 
 Running this project is not just about coding a platform for cards and adding entries to a bunch of dictionaries.
 Zaimki.pl let me do so many things that I never thought I'd ever be doing and enjoying.
 And I'll be forever grateful to the universe for the opportunity to be in the middle of this amazing
-linguistical nonbinary revolution  ❤️
+linguistical nonbinary revolution ❤️
