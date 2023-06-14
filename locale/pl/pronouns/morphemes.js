@@ -21,6 +21,7 @@ export default [
     'verb_end_inter',
     'verb_end_about',
     'verb_middle_inter',
+    'verb_middle_inter_soft',
     'verb_middle_about',
     'verb_nasal',
     'verb_go',
