@@ -125,4 +125,6 @@ module.exports = [
     'user.socialLookupWhy',
     'footer.source',
     'error.invalidImage',
+    'profile.banner',
+    'pronoun.example',
 ];

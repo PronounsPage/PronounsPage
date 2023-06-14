@@ -32,6 +32,8 @@
 
         <AdPlaceholder phkey="main-0"/>
 
+        <CardsBanner/>
+
         <template v-slot:aside-left>
             <ProfileShare :user="user" class="d-none d-xxl-block"/>
             <AdPlaceholder phkey="aside-left-middle" class="d-none d-xxl-block"/>
@@ -145,7 +147,6 @@
 
         <template v-slot:below>
             <Ban :user="user" :profile="profile"/>
-
             <Separator icon="heart"/>
             <Support/>
             <div class="text-center my-4 small">

@@ -14,6 +14,8 @@
                 <T v-if="$te('pronouns.domainThanks')">pronouns.domainThanks</T>
             </div>
 
+            <CardsBanner/>
+
             <AdPlaceholder phkey="main-0"/>
 
             <ul class="list-group mt-4">
