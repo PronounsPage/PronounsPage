@@ -122,7 +122,7 @@ links:
     links:
         -
             icon: 'globe-europe'
-            url: 'https://pronoun.is/'
+            url: 'https://web.archive.org/web/20220928213020/http://pronoun.is/'
             headline: 'Pronoun.is'
             extra: '– 웹사이트의 영감.'
 
