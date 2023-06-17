@@ -87,7 +87,7 @@ links:
     links:
         -
             icon: 'globe-europe'
-            url: 'https://pronoun.is/'
+            url: 'https://web.archive.org/web/20220928213020/http://pronoun.is/'
             headline: 'Pronoun.is'
             extra: '– inspirasjon for denne nettsiden.'
     academic: []

@@ -157,7 +157,7 @@ links:
     links:
         -
             icon: 'globe-europe'
-            url: 'https://pronoun.is/'
+            url: 'https://web.archive.org/web/20220928213020/http://pronoun.is/'
             headline: 'Pronoun.is'
             extra: '– selle veebilehe inspiratsioon.'
         -
@@ -244,10 +244,10 @@ profile:
     defaultWords:
         -
             header: 'Eesliide'
-            values: ['[eesliide puudub]', 'hr.', 'pr.']
+            values: ['[eesliide puudub]', 'hr.', 'pr.', 'prl.']
         -
             header: 'Isiku- ja perekirjeldused'
-            values: ['isik', 'mees', 'naine', 'härra', 'daam', 'proua', 'poiss', 'tüdruk', 'sõps', 'kutt', 'tšikk']
+            values: ['inimene', 'isik', 'mees', 'naine', 'härra', 'daam', 'proua', 'poiss', 'tüdruk', 'sõps', 'kutt', 'tšikk']
         -
             header: 'Komplimendid'
             values: ['iludus', 'nägus', 'armas', 'kuum', 'seksikas']
