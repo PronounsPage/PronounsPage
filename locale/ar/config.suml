@@ -5,18 +5,18 @@ header: true
 
 pronouns:
     enabled: true
-    route: 'pronouns'
-    default: 'he'
-    any: 'any'
+    route: 'الضمائر'
+    default: 'هو'
+    any: 'أيّ ضمائر'
     plurals: true
     honorifics: false
     multiple:
-        name: 'Interchangeable forms'
+        name: 'الضمائر القابلة للتبديل'
         description: >
-            Many nonbinary people use more than one form interchangeably
-            and are fine with being called either of them.
-            Some like when others alternate between those forms when talking about them.
-        examples: ['he&she', 'he&they', 'she&they']
+            يستخدم العديد من الأشخاص غير الثنائيين أكثر من ضمير واحد بشكل قابل للتبديل
+            ولا يمانعون إذا إستدعيت عليهم بأي من الضمائر الذين اختاروها
+            ويحب البعض عندما يُستعمل الضمائر بالتناوب عند الحديث
+        examples: ['هو/هي', 'هم/هو', 'هم/هي']
     null:
         description: >
             {/avoiding=Avoiding gendered forms} / {/no-pronouns=no pronouns} / {/null=null pronouns} /

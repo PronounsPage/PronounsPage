@@ -2,7 +2,7 @@ import {DateTime} from "luxon";
 
 export const max = DateTime.now();
 export const min = DateTime.local(2020, 1, 1);
-export const closed = DateTime.local(2020, 1, 1); // TODO DateTime.local(2023, 1, 1);
+export const closed = DateTime.now().minus({ months: 1 }).startOf('month');
 
 export const AREAS = [
     'translation',
