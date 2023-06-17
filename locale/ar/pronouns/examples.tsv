@@ -1,5 +1,5 @@
 singular	plural	isHonorific
-{pronoun_subject} رسّام{1_after_noun} مبدع{1_after_noun} .		FALSE
+{pronoun_subject} رسّام{after_noun_1} مبدع{after_noun_1} .		FALSE
 {pronoun_subject} {before_word}أكل{after_verb_1} التفاحة.		FALSE
 سألت{possesive_pronoun} إذا كان بإمكاني إستعارة قلم{possesive_pronoun}.		FALSE
 قال{after_verb_3} أن{possessive_pronoun} {before_verb}ريد{after_verb_2} القيام بها ب{reflexive}.		FALSE
