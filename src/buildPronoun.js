@@ -139,7 +139,7 @@ export const buildPronoun = (pronouns, path) => {
 export const parsePronouns = (pronounsRaw) => {
     return buildDict(function* () {
         for (let t of pronounsRaw) {
-            const aliases = t.key.split(',');
+            const aliases = t.key.replace(/،/g, ',').split(',');
 
             yield [
                 aliases[0],
