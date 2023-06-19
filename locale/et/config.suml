@@ -165,7 +165,7 @@ links:
             url: 'https://www.europarl.europa.eu/cmsdata/187113/GNL_Guidelines_ET-original.pdf'
             headline: 'Sooneutraalne keel Euroopa Parlamendis'
         -
-            icon: 'book-atlas'
+            icon: 'atlas'
             url: 'https://eki.ee/teatmik/sugusid-tahistavad-sonad/'
             headline: 'Sugusid tähistavad sõnad'
             extra: '– Eesti Keele Instituut'
