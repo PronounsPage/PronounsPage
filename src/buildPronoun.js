@@ -70,13 +70,16 @@ export const buildPronoun = (pronouns, path) => {
     let baseArray = base ? base.toArray() : null;
     // i know, it's ugly… didn't think about BC much and now it's a huge mess…
     const pronounStrLen = pronounStr.map(x => x.startsWith('!') ? parseInt(x.substring(1)) : 1).reduce((c, a) => c + a, 0);
-    if (config.locale === 'pl' && baseArray && pronounStrLen < 30) {
-        baseArray = [
-            ...baseArray.slice(0, 4),
-            baseArray[5],
-            baseArray[8],
-            ...baseArray.slice(11)
-        ];
+    if (config.locale === 'pl' && baseArray && pronounStrLen < 31) {
+        baseArray.splice(baseArray.length - 10, 1);
+        if (pronounStr < 30) {
+            baseArray = [
+                ...baseArray.slice(0, 4),
+                baseArray[5],
+                baseArray[8],
+                ...baseArray.slice(11),
+            ];
+        }
         if (pronounStrLen < 24) {
             baseArray.splice(2, 1);
         } else if (pronounStrLen < 23) {
@@ -136,7 +139,7 @@ export const buildPronoun = (pronouns, path) => {
 export const parsePronouns = (pronounsRaw) => {
     return buildDict(function* () {
         for (let t of pronounsRaw) {
-            const aliases = t.key.split(',');
+            const aliases = t.key.replace(/،/g, ',').split(',');
 
             yield [
                 aliases[0],

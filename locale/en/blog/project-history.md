@@ -40,7 +40,7 @@ They created [a fanpage on Facebook](https://www.facebook.com/neutratywy) where 
 
 And the three of us have joined our forces to create one bigger project: [zaimki.pl](https://zaimki.pl)
 – a website that [started very humbly](https://web.archive.org/web/20200725174439/https://zaimki.pl/),
-basically as a Polish version of [pronoun.is](https://pronoun.is/), to be extended with
+basically as a Polish version of [pronoun.is](https://web.archive.org/web/20220928213020/http://pronoun.is/), to be extended with
 [a text corpus](https://zaimki.pl/korpus) and [a dictionary of nouns](https://zaimki.pl/neutratywy).
 
 I [announced it on Twitter](https://twitter.com/AvrisIT/status/1286400337465802752) on June 23<sup>rd</sup>, 2020

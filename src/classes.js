@@ -503,6 +503,14 @@ export class Pronoun {
                         ...data.slice(6),
                     ];
                 }
+
+                if (data.length < 31) {
+                    data = [
+                        ...data.slice(0, data.length - 8),
+                        data[data.length - 8],
+                        ...data.slice(data.length - 8),
+                    ];
+                }
             } catch {
                 return null;
             }

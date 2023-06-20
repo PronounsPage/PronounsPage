@@ -35,7 +35,7 @@ export const pronounGroups = buildList(function* () {
     for (let g of pronounGroupsRaw) {
         yield new PronounGroup(
             g.name,
-            g.pronouns ? g.pronouns.split(',') : [],
+            g.pronouns ? g.pronouns.replace(/،/g, ',').split(',') : [],
             g.description,
             g.key || null,
         );

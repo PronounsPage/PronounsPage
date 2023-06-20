@@ -32,12 +32,6 @@
 
                 <AdPlaceholder phkey="main-1"/>
             </section>
-
-            <section>
-                <Share/>
-            </section>
-
-            <Separator icon="info-circle"/>
         </template>
 
         <section>
@@ -48,6 +42,8 @@
             <T>home.about</T>
 
             <AdPlaceholder phkey="main-2"/>
+
+            <CardsBanner/>
 
             <CalendarBanner v-if="!$te('home.welcome')" link/>
         </section>
@@ -66,6 +62,10 @@
                 </div>
                 <div class="col-12 col-md-6">
                     <Socials/>
+                    <hr/>
+                    <section>
+                        <Share/>
+                    </section>
                 </div>
             </div>
         </section>

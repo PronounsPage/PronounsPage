@@ -1,4 +1,4 @@
-title: 'zaimki.pl'
+title: 'Zaimki.pl'
 domain: 'zaimki.pl'
 description: 'Kompendium wiedzy o języku niebinarnym i neutralnym płciowo.'
 
@@ -1495,6 +1495,12 @@ profile:
         email:
             subject: 'Ostrzeżenie o zawartości zostało dodane do Twojej wizytówki'
             content: 'Osoba moderująca dodała do Twojej wizytówki następujące ostrzeżenia o zawartości:'
+    banner: >
+        Na naszej stronie możesz stworzyć osobistą, wielojęzyczną stronę-wizytówkę
+        ze swoimi zaimkami, imionami, flagami dumy itp. –
+        i wrzucić linka do bio albo stopki maila.
+        To prosty sposób, by przekazać innym, jak chcesz, by się do Ciebie zwracali!
+    example: 'Obczaj przykładową wizytówkę'
 
 census:
     header: 'Spis'
