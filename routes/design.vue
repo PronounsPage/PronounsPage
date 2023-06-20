@@ -165,9 +165,9 @@ export default {
     },
     mounted() {
         if (!process.client) { return; }
-        this.$el.querySelectorAll('.colour').forEach(el => {
+        /*this.$el.querySelectorAll('.colour').forEach(el => {
             el.innerHTML = rgbToHex(getComputedStyle(el.parentElement).getPropertyValue('background-color'));
-        });
+        });*/
         this.$el.querySelectorAll('.font').forEach(el => {
             el.innerHTML = getComputedStyle(el.parentElement).getPropertyValue('font-family').split(',')[0].replaceAll('"', '');
         });
