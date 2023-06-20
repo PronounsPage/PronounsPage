@@ -97,6 +97,7 @@ module.exports = [
     new Event('Marriage Equality Day (Slovenia)', '_hrc', 7, day(8), EventLevel.Day),
     new Event('Marriage Equality Day (Andorra)', '_hrc', 2, day(17), EventLevel.Day),
     new Event('Butch Appreciation Day', '_Butch', 8, day(18), EventLevel.Day),
+    new Event('Marriage Equality Day (Estonia)', '_hrc', 6, day(20), EventLevel.Day),
 
     // --- dynamic date ---
 
