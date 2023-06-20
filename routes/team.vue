@@ -19,16 +19,10 @@
                     =
                     <Icon v="collective-logo.svg" class="invertible"/>
                 </p>
-                <div class="btn-group w-100 mt-3">
-                    <a href="/img-local/logo/logo-full.png" class="btn btn-outline-primary btn-sm" download>
-                        <Icon v="cloud-download"/>
-                        PNG
-                    </a>
-                    <a href="/img-local/logo/logo-full-path.svg" class="btn btn-outline-primary btn-sm" download>
-                        <Icon v="cloud-download"/>
-                        SVG
-                    </a>
-                </div>
+                <nuxt-link to="/design" class="mt-3 btn btn-outline-primary btn-sm w-100">
+                    <Icon v="cloud-download"/>
+                    <T>crud.download</T>
+                </nuxt-link>
             </figcaption>
         </figure>
 

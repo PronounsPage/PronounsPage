@@ -345,6 +345,7 @@ export default {
                 routes.push({path: '/' + encodeURIComponent(config.user.privacyRoute), component: resolve(__dirname, 'routes/privacy.vue')});
             }
             routes.push({ path: '/license', component: resolve(__dirname, 'routes/license.vue') });
+            routes.push({ path: '/design', component: resolve(__dirname, 'routes/design.vue') });
 
             routes.push({ path: '/admin', component: resolve(__dirname, 'routes/admin.vue') });
 
@@ -360,8 +361,6 @@ export default {
 
             routes.push({ path: '/admin/translations/missing', component: resolve(__dirname, 'routes/adminTranslationsMissing.vue') });
             routes.push({ path: '/admin/translations/awaiting', component: resolve(__dirname, 'routes/adminTranslationsAwaiting.vue') });
-
-            routes.push({ path: '/admin/design', component: resolve(__dirname, 'routes/adminDesign.vue') });
 
             if (config.profile.enabled) {
                 routes.push({path: '/u/*', component: resolve(__dirname, 'routes/profile.vue')});

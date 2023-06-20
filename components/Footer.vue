@@ -48,6 +48,12 @@
                             <T>contact.contribute.technical.footer</T>
                         </a>
                     </li>
+                    <li class="mb-2">
+                        <nuxt-link to="/design">
+                            <Icon v="palette"/>
+                            <T>contact.contribute.design.header</T>
+                        </nuxt-link>
+                    </li>
                     <li v-if="config.ads && config.ads.enabled && $isGranted()" class="mb-2">
                         <a href="#" @click.prevent="toggleAds">
                             <Icon v="ad"/>

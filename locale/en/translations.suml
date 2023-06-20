@@ -685,6 +685,8 @@ contact:
                 Just pick an unassigned task from the “To Do” column, assign it to yourself and start working on it.
                 Don't hesitate to ask questions.
             footer: 'Technical tasks'
+        design:
+            header: 'Design guidelines & assets'
 
 support:
     header: 'Support'

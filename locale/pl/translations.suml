@@ -1256,6 +1256,8 @@ contact:
                 Wybierz nieprzypisanego do nikogo taska z kolumny „To Do”, przypisz go do siebie i zacznij pracę.
                 Nie bój się zadawać pytań.
             footer: 'Zadania techniczne'
+        design:
+            header: 'Wytyczne i zasoby projektowe'
 
 support:
     header: 'Wsparcie'

@@ -30,3 +30,10 @@ The new logo comes with an extra little feature:
 a flag related to a celebration from the [Queer Calendar](/calendar) on the current day.
 
 Hope y'all like it as much as we do 😉
+
+<p>
+    <a href="/design" class="btn btn-primary d-block-force">
+        <span class="fal fa-cloud-download"></span>
+        Download
+    </a>
+</p>
