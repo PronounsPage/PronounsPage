@@ -64,7 +64,7 @@
         <div class="row">
             <div v-for="{ label, links, warning } in images" class="col-6 col-lg-4 mb-3">
                 <div class="card">
-                    <img :src="getPrimaryUri(links)" class="w-100 card-img-top" :alt="label"/>
+                    <img :src="getPrimaryUri(links)" class="w-100 card-img-top" style="background-color: #f8f9fa;" :alt="label"/>
                     <div class="card-body">
                         <p class="h5">
                             {{ label }}
