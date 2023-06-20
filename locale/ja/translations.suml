@@ -879,7 +879,7 @@ calendar:
         trans_month: '国際{/用語#トランスジェンダー=トランスジェンダー啓発} 月間'
         zaimki_birthday: 'Pronouns.pageの誕生日'
         agender_day: '{/用語#アイジェンダー=アイジェンダー}プライドデー'
-        asexuality_day: '国際{/用語#アセクシャル=アセクシュアリティ}デー'
+        asexuality_day: '{https://internationalasexualityday.org/ja/=国際アセクシュアリティデー}'
         bisexuality_day: '{/用語#バイセクシュアル=バイセクシュアルリティー}デーを祝います'
         drag_day: '{/用語#ドラァグ=ドラァグ}デー'
         idahobit: '国際反 {/用語#ホモフォビア=ホモフォビア}, {/用語#トランスフォビア=トランスフォビア} と {/用語#バイフォビア=バイフォビア}デー'

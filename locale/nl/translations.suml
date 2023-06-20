@@ -877,7 +877,7 @@ calendar:
         trans_month: 'Internationale transgender maand'
         zaimki_birthday: 'Verjaardag van pronouns.page'
         agender_day: 'Agender pride dag'
-        asexuality_day: 'Internationale dag van de aseksualiteit'
+        asexuality_day: '{https://internationalasexualityday.org/nl/=Internationale Dag van Aseksualiteit}'
         bisexuality_day: 'Dag van de biseksualiteit'
         drag_day: 'Dag van de drag'
         idahobit: 'Internationale dag tegen homofobie, bifobie en transfobie'

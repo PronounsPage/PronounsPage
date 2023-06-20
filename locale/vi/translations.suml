@@ -1323,7 +1323,7 @@ calendar:
         trans_month: 'Tháng Nhận thức về người Chuyển giới'
         zaimki_birthday: 'Ngày sinh của Dự án Pronouns.page'
         agender_day: 'Ngày Quốc tế Vô giới'
-        asexuality_day: 'Ngày Quốc tế Vô tính'
+        asexuality_day: '{https://internationalasexualityday.org/vi/=Ngày Quốc tế Vô tính}'
         bisexuality_day: 'Ngày Kỉ niệm Song tính'
         drag_day: 'Ngày Thời trang Hoán giới'
         idahobit: 'Ngày Quốc tế chống kì thị đồng tính, song tính, lưỡng tính và chuyển giới'

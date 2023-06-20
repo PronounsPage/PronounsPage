@@ -1398,7 +1398,7 @@ calendar:
         trans_month: 'International {/terminology#transgender=Trans Awareness} Month'
         zaimki_birthday: 'Birthday of Pronouns.page'
         agender_day: '{/terminology#agender=Agender} Pride Day	'
-        asexuality_day: 'International {/terminology#asexual=Asexuality} Day'
+        asexuality_day: '{https://internationalasexualityday.org/en/=International Asexuality Day}'
         bisexuality_day: 'Celebrate {/terminology#bisexual=Bisexuality} Day'
         drag_day: '{/terminology#drag=Drag} Day'
         idahobit: 'International Day Against {/terminology#homophobia=Homophobia}, {/terminology#transphobia=Transphobia} and {/terminology#biphobia=Biphobia}'

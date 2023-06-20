@@ -933,7 +933,7 @@ calendar:
         trans_month: 'Mois de sensibilisation trans'
         zaimki_birthday: 'Anniversaire du site pronouns.page'
         agender_day: 'Journée de la visibilité de l''agenrisme'
-        asexuality_day: 'Journée internationale de l''asexualité'
+        asexuality_day: '{https://internationalasexualityday.org/fr/=Journée internationale de l’Asexualité}'
         bisexuality_day: 'Journée de la bisexualité'
         drag_day: 'Journée drag'
         idahobit: 'Journée internationale contre l''homophobie, la transphobie et la biphobie'

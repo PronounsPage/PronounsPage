@@ -882,7 +882,7 @@ calendar:
         trans_month: 'Uluslararası {/terminology#transgender=Trans Farkındalık} Ayı'
         zaimki_birthday: 'Pronouns.page’in Doğum Günü'
         agender_day: '{/terminology#agender=Agender} Pride Day '
-        asexuality_day: 'Uluslararası {/terminology#asexual=Aseksüel} Günü'
+        asexuality_day: '{https://internationalasexualityday.org/tr/=Uluslararası Aseksüel Günü}'
         bisexuality_day: 'Uluslararası {/terminology#bisexual=Biseksüel} Günü'
         drag_day: '{/terminology#drag=Drag} Day'
         idahobit: 'Uluslararası {/terminology#homophobia=Homofobi}, {/terminology#transphobia=Transfobi} and {/terminology#biphobia=Bifobi} Karşıtlık Günü'

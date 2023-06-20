@@ -1173,7 +1173,7 @@ calendar:
         trans_month: 'Месяц осведомлённости о трансгендерных'
         zaimki_birthday: 'День рождения pronouns.page'
         agender_day: 'День гордости агендерных'
-        asexuality_day: 'Международный день асексуальности'
+        asexuality_day: '{https://internationalasexualityday.org/ru/=Международный день асексуальности}'
         bisexuality_day: 'Праздник бисексуальности'
         drag_day: 'День драг'
         idahobit: 'Международный день борьбы с гомофобией, трансфобией и бифобией'

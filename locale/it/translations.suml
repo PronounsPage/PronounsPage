@@ -1052,7 +1052,7 @@ calendar:
         trans_month: 'Mese internazionale della sensibilizzazione {/terminology#transgender=Transgender}'
         zaimki_birthday: 'Compleanno diPronouns.page'
         agender_day: 'Giorno dell’orgoglio {/terminology#agender=Agenere}'
-        asexuality_day: 'Giorno internazionale dell’{/terminology#asexual=Asessualità}'
+        asexuality_day: '{https://internationalasexualityday.org/it/=Giornata Internazionale dell’Asessualità}'
         bisexuality_day: 'Celebrazione della giornata {/terminology#bisexual=Bisessuale}'
         drag_day: 'Giorno {/terminology#drag=Drag}'
         idahobit: 'Giornata internazionale contro l’{/terminology#homophobia=Omofobia}, la {/terminology#transphobia=Transfobia} e la {/terminology#biphobia=Bifobia}'
