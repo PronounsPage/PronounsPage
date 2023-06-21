@@ -51,11 +51,12 @@
             </div>
         </div>
         <div class="d-flex border rounded mb-3">
-            <div v-for="(label, colour) in accentColours"
-                 :class="[`bg-${colour}`, 'text-center', 'p-2', 'flex-grow-1', ['dark', 'primary'].includes(colour) ? 'text-white' : '']">
-                <strong>{{ label || colour }}</strong>
+            <div v-for="colour in accentColours"
+                 :class="['text-center', 'p-2', 'flex-grow-1']"
+                 :style="`background-color: ${colour.colour}; color: ${colour.darkText ? '#212529' : '#f8f9fa'}`">
+                <strong>{{ colour.name }}</strong>
                 <br/>
-                <span class="colour"></span>
+                <span class="colour">{{ colour.colour }}</span>
             </div>
         </div>
 
@@ -63,7 +64,7 @@
         <div class="row">
             <div v-for="{ label, links, warning } in images" class="col-6 col-lg-4 mb-3">
                 <div class="card">
-                    <img :src="getPrimaryUri(links)" class="w-100 card-img-top" :alt="label"/>
+                    <img :src="getPrimaryUri(links)" class="w-100 card-img-top" style="background-color: #f8f9fa;" :alt="label"/>
                     <div class="card-body">
                         <p class="h5">
                             {{ label }}
@@ -98,7 +99,46 @@ export default {
     data() {
         return {
             graphColours: ['#c71585', '#8b0f7a', '#15c79c'],
-            accentColours: {'primary': null, 'secondary': null, 'success': null, 'info': null, 'warning': null, 'danger': null, 'light': 'background', 'dark': 'text'},
+            // {'primary': null, 'secondary': null, 'success': null, 'info': null, 'warning': null, 'danger': null, 'light': 'background', 'dark': 'text'}
+            accentColours: [
+                {
+                    name: 'primary',
+                    colour: '#c71585', 
+                },
+                {
+                    name: 'secondary',
+                    colour: '#6c757d',
+                    // darkText: true
+                },
+                {
+                    name: 'success',
+                    colour: '#198754'
+                },
+                {
+                    name: 'info',
+                    colour: '#0dcaf0',
+                    darkText: true
+                },
+                {
+                    name: 'warning',
+                    colour: '#ffc107',
+                    darkText: true
+                },
+                {
+                    name: 'danger',
+                    colour: '#dc3545',
+                    // darkText: true
+                },
+                {
+                    name: 'dark',
+                    colour: '#212529'
+                },
+                {
+                    name: 'light',
+                    colour: '#f8f9fa',
+                    darkText: true
+                }
+            ],
             images: [
                 {
                     label: 'Project logo',
@@ -125,9 +165,9 @@ export default {
     },
     mounted() {
         if (!process.client) { return; }
-        this.$el.querySelectorAll('.colour').forEach(el => {
+        /*this.$el.querySelectorAll('.colour').forEach(el => {
             el.innerHTML = rgbToHex(getComputedStyle(el.parentElement).getPropertyValue('background-color'));
-        });
+        });*/
         this.$el.querySelectorAll('.font').forEach(el => {
             el.innerHTML = getComputedStyle(el.parentElement).getPropertyValue('font-family').split(',')[0].replaceAll('"', '');
         });
