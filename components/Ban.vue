@@ -140,6 +140,12 @@
                     <Icon v="comment-exclamation"/>
                     Send
                 </button>
+                <ul class="list-inline small mt-2">
+                    <li class="list-inline-item">Templates:</li>
+                    <li v-for="(templateContent, templateName) in modMessageTemplates" class="list-inline-item">
+                        <a href="#" @click.prevent="message = templateContent">{{ templateName }}</a>
+                    </li>
+                </ul>
             </div>
         </section>
         <section v-if="$isGranted('users') && profile">
@@ -197,6 +203,18 @@
 
                 abuseReports: [],
                 banProposals: [],
+
+                modMessageTemplates: {
+                    termsWarning: `Hi!
+
+The following content is in breach of our TOS which can be found at https://en.pronouns.page/terms
+
+<insert context & more info here>
+
+To keep our platform safe and inclusive, please remove this content.
+
+Thanks!`,
+                }
             }
         },
         async mounted() {
