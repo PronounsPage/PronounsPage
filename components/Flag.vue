@@ -56,8 +56,6 @@
                 }
 
                 let fallback = null;
-                const termkey = this.termkey || '';
-                const name = this.name || '';
 
                 const options = [];
                 if (this.termkey) {
