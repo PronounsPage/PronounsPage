@@ -877,6 +877,11 @@ footer:
             responseTime: 'Середній час відповіді'
             visitDuration: 'Середня довжина візиту'
             uptime: 'Час роботи'
+    using: >
+        З використанням {https://www.gradientmagic.com/=gradientmagic.com} та
+        {https://fonts.google.com/noto/specimen/Noto+Color+Emoji=Noto Color Emoji}
+    version: 'Версія:'
+    source: 'Вихідний код'
 
 notFound:
     message: 'Сторінка не знайдена'
@@ -1053,6 +1058,7 @@ images:
 
 error:
     generic: 'Щось пішло не так… Будь ласка, спробуйте ще раз'
+    invalidImage: 'З цим файлом щось не так. Файл повинен бути картинкою розміром менше 10 МБ.'
 
 captcha:
     reason: 'Будь ласка, підтвердіть, що ви не робот, щоб знизити кількість спаму та мережевих атак'
