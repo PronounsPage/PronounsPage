@@ -59,27 +59,40 @@
                 const termkey = this.termkey || '';
                 const name = this.name || '';
 
-                for (let term of this.terms || []) {
-                    // exact match
-                    if (term.key && term.key.toLowerCase() === termkey.toLowerCase()) {
-                        return term.key;
+                const options = [];
+                if (this.termkey) {
+                    options.push(this.termkey);
+                    if (this.termkey === 'Polyamorous') {
+                        options.push('Polyamory');
                     }
-                    if (term.term.toLowerCase() === name.toLowerCase()) {
-                        return name;
-                    }
-                    if (term.original.toLowerCase() === termkey.toLowerCase()) {
-                        return termkey;
-                    }
+                }
+                if (this.name) {
+                    options.push(this.name);
+                }
 
-                    // fallback
-                    if (term.key && term.key.toLowerCase().includes(termkey.toLowerCase())) {
-                        fallback = term.key;
-                    }
-                    if (term.term.toLowerCase().includes(name.toLowerCase())) {
-                        fallback = name;
-                    }
-                    if (term.original.toLowerCase().includes(termkey.toLowerCase())) {
-                        fallback = termkey;
+                for (let term of this.terms || []) {
+                    for (let option of options) {
+                        // exact match
+                        if (term.key && term.key.toLowerCase() === option.toLowerCase()) {
+                            return term.key;
+                        }
+                        if (term.term.toLowerCase() === option.toLowerCase()) {
+                            return term.term;
+                        }
+                        if (term.original && term.original.toLowerCase() === option.toLowerCase()) {
+                            return term.original;
+                        }
+
+                        // fallback
+                        if (term.key && term.key.toLowerCase().includes(option.toLowerCase())) {
+                            fallback = term.key;
+                        }
+                        if (term.term.toLowerCase().includes(option.toLowerCase())) {
+                            fallback = term.term;
+                        }
+                        if (term.original && term.original.toLowerCase().includes(option.toLowerCase())) {
+                            fallback = term.original;
+                        }
                     }
                 }
 
