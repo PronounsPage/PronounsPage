@@ -388,6 +388,10 @@ contact:
                 技術相關的工作可在{https://gitlab.com/PronounsPage/PronounsPage/-/boards=此看板}上找到。
                 只需在“To-Do”欄上挑選一項任務，把自己指派到該任務即可開始。如有問題請盡管問。
             footer: '技術任務'
+        design:
+            header: '設計指引及材料'
+    groups:
+        shop: '周邊商品'
 
 support:
     header: '支持'
@@ -712,6 +716,7 @@ api:
     header: '公開API'
     example: '例子'
     query: '查詢字符串參數'
+    source: '源代碼'
 
 quotation:
     start: '“'  # TODO: 「」, 『』, etc are usually more commonly used than ""s, unsure whether to replace or not.
