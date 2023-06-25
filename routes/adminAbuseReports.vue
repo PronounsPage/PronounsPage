@@ -30,7 +30,7 @@
             </div>
             <div class="col">
                 <select v-model="filterIsHandled" class="form-select">
-                    <option :value="undefined"></option>
+                    <option :value="undefined">All report statuses</option>
                     <option :value="true">Only handled reports</option>
                     <option :value="false">Only open reports</option>
                 </select>
@@ -65,7 +65,9 @@ export default {
 
         for (let report of abuseReports) {
             if (!report.isAutomatic || report.comment.indexOf(' (') < 0) { continue; }
-            keywords.add(report.comment.substring(0, report.comment.indexOf(' (')));
+            for (let keyword of report.comment.split(', ')) {
+                keywords.add(keyword.substring(0, keyword.indexOf(' (')));
+            }
         }
 
         keywords = [...keywords].sort();
@@ -86,7 +88,13 @@ export default {
                 if (this.filterAutomatic === true && r.isAutomatic !== 1) { return false; }
                 if (this.filterAutomatic === false && r.isAutomatic !== 0) { return false; }
 
-                if (this.filterKeyword && !(r.comment || '').startsWith(this.filterKeyword + ' (')) { return false; }
+                if (this.filterKeyword && r.comment) {
+                    let found = false;
+                    for (let keyword of r.comment.split(', ')) {
+                        if (keyword.startsWith(this.filterKeyword + ' (')) { found = true; }
+                    }
+                    if (!found) { return false; }
+                }
 
                 if (this.filterIsHandled === true && r.isHandled !== 1) { return false; }
                 if (this.filterIsHandled === false && r.isHandled !== 0) { return false; }
