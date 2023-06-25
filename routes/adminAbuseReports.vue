@@ -14,11 +14,34 @@
             ({{abuseReportsActiveCount}})
         </h2>
 
+        <form class="row mt-3">
+            <div class="col">
+                <select v-model="filterAutomatic" class="form-select">
+                    <option :value="undefined">All report types</option>
+                    <option :value="true">Only automatic keywords</option>
+                    <option :value="false">Only user reports</option>
+                </select>
+            </div>
+            <div class="col">
+                <select v-model="filterKeyword" class="form-select">
+                    <option :value="undefined">All automatic keywords</option>
+                    <option v-for="keyword in keywords" :value="keyword">{{keyword}}</option>
+                </select>
+            </div>
+            <div class="col">
+                <select v-model="filterIsHandled" class="form-select">
+                    <option :value="undefined"></option>
+                    <option :value="true">Only handled reports</option>
+                    <option :value="false">Only open reports</option>
+                </select>
+            </div>
+        </form>
+
         <section>
             <ModerationRules type="rulesUsers" emphasise/>
             <ModerationRules type="susRegexes" label="Keywords for automated triggers"/>
-            <Loading :value="abuseReports">
-                <AbuseReports :abuseReports="abuseReports" allowResolving/>
+            <Loading :value="filteredAbuseReports">
+                <AbuseReports :abuseReports="filteredAbuseReports" allowResolving/>
             </Loading>
         </section>
     </div>
@@ -29,14 +52,47 @@
 import {head} from "../src/helpers";
 
 export default {
-    async asyncData({ app }) {
+    data() {
         return {
-            abuseReports: await app.$axios.$get(`/admin/reports`),
+            filterAutomatic: undefined,
+            filterKeyword: undefined,
+            filterIsHandled: false,
+        };
+    },
+    async asyncData({ app }) {
+        const abuseReports = await app.$axios.$get(`/admin/reports`);
+        let keywords = new Set();
+
+        for (let report of abuseReports) {
+            if (!report.isAutomatic || report.comment.indexOf(' (') < 0) { continue; }
+            keywords.add(report.comment.substring(0, report.comment.indexOf(' (')));
+        }
+
+        keywords = [...keywords].sort();
+
+        return {
+            abuseReports,
+            keywords,
         };
     },
     computed: {
         abuseReportsActiveCount() {
             return this.abuseReports ? this.abuseReports.filter(r => !r.isHandled).length : '–';
+        },
+        filteredAbuseReports() {
+            if (this.abuseReports === undefined) { return undefined; }
+
+            return this.abuseReports.filter(r => {
+                if (this.filterAutomatic === true && r.isAutomatic !== 1) { return false; }
+                if (this.filterAutomatic === false && r.isAutomatic !== 0) { return false; }
+
+                if (this.filterKeyword && !(r.comment || '').startsWith(this.filterKeyword + ' (')) { return false; }
+
+                if (this.filterIsHandled === true && r.isHandled !== 1) { return false; }
+                if (this.filterIsHandled === false && r.isHandled !== 0) { return false; }
+
+                return true;
+            });
         },
     },
     head() {
