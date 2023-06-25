@@ -230,9 +230,9 @@ router.get('/nouns/:id.png', async (req, res) => {
     context.fillText('\uf02c', padding, height - padding + 12);
     context.font = `regular 16pt '${fontName}'`;
     context.fillText(
-        translations.title + '/' + (global.config.nouns.routeMain || global.config.nouns.route),
+        translations.domain + '/' + (global.config.nouns.routeMain || global.config.nouns.route),
         padding + 36,
-        height - padding + 8
+        height - padding + 10
     );
 
     return res.set('content-type', mime).send(canvas.toBuffer(mime));
