@@ -9,7 +9,7 @@
                     <T>admin.header</T>
                 </h2>
 
-                <p class="small"><em>
+                <p class="small" v-if="stats.calculatedAt != null"><em>
                     Stats calculated at:
                     <span :class="stats.calculatedAt < (new Date() - 24*60*60*1000) / 1000 ? `badge bg-danger text-white` : ''">
                         {{$datetime(stats.calculatedAt)}}
