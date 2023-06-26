@@ -39,12 +39,20 @@
                 <span v-if="s.el.isHandled" class="badge bg-success">
                     Case closed
                 </span>
-                <a v-else-if="allowResolving" href="#" class="badge bg-light text-success border border-success"
-                   @click.prevent="handleReport(s.el.id)"
-                >
-                    <Icon v="thumbs-up"/>
-                    I checked the profile, it's OK.
-                </a>
+                <template v-else>
+                    <a v-if="allowQueue && canBeInQueue(s.el)" href="#" class="badge bg-light text-primary border border-primary m-1"
+                       @click.prevent="startQueue(s.el)"
+                    >
+                        <Icon v="play"/>
+                        Start a moderation queue here
+                    </a>
+                    <a v-if="allowResolving" href="#" class="badge bg-light text-success border border-success m-1"
+                       @click.prevent="handleReport(s.el.id)"
+                    >
+                        <Icon v="thumbs-up"/>
+                        I checked the profile, it's OK.
+                    </a>
+                </template>
             </td>
             <td v-if="s.el.snapshot">
                 <a href="#" class="badge bg-info"
@@ -63,6 +71,7 @@ export default {
     props: {
         abuseReports: {required: true},
         allowResolving: {type: Boolean},
+        allowQueue: {type: Boolean},
     },
     methods: {
         formatComment(comment) {
@@ -78,6 +87,14 @@ export default {
                 if (r.id === id) { r.isHandled = true; }
                 return r;
             });
+        },
+        canBeInQueue(report) {
+            return report.profiles && report.profiles.split(',').includes(this.config.locale)
+        },
+        startQueue(report) {
+            localStorage.setItem('moderationQueue', [...new Set(this.abuseReports.filter(r => this.canBeInQueue(r)).map(r => r.susUsername))]);
+            localStorage.setItem('moderationQueueCaret', report.susUsername);
+            this.$router.push('/@' + report.susUsername);
         },
     }
 };

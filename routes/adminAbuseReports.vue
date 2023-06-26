@@ -47,7 +47,7 @@
             <ModerationRules type="rulesUsers" emphasise/>
             <ModerationRules type="susRegexes" label="Keywords for automated triggers"/>
             <Loading :value="filteredAbuseReports">
-                <AbuseReports :abuseReports="filteredAbuseReports" allowResolving/>
+                <AbuseReports :abuseReports="filteredAbuseReports" allowResolving allowQueue/>
             </Loading>
         </section>
     </div>

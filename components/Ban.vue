@@ -166,6 +166,22 @@
             </div>
         </section>
         <ModerationRules v-if="$isGranted('users')" type="rulesUsers" class="mt-4"/>
+        <div v-if="moderationQueueCaret === user.username" class="btn-group w-100">
+            <button class="btn btn-outline-primary"
+                    :disabled="moderationQueueIndex === 0"
+                    @click="queuePrevious"
+            >
+                <Icon v="arrow-circle-left"/>
+                Previous profile in the queue
+            </button>
+            <button class="btn btn-primary"
+                    :disabled="moderationQueueIndex === moderationQueue.length - 1"
+                    @click="queueNext"
+            >
+                <Icon v="arrow-circle-right"/>
+                Next profile in the queue
+            </button>
+        </div>
     </div>
 </template>
 
@@ -223,7 +239,11 @@ To keep our platform safe and inclusive, please remove this content.
 
 Thanks!
 `
-                }
+                },
+
+                moderationQueue: undefined,
+                moderationQueueCaret: undefined,
+                moderationQueueIndex: undefined,
             }
         },
         async mounted() {
@@ -237,6 +257,23 @@ Thanks!
             this.messages = await this.$axios.$get(`/admin/mod-messages/${encodeURIComponent(this.user.username)}`);
             if (this.messages.length > 0) {
                 this.showMessages = true;
+            }
+
+            if (!process.client) { return; }
+            this.moderationQueue = localStorage.getItem('moderationQueue');
+            this.moderationQueueCaret = localStorage.getItem('moderationQueueCaret');
+
+            if (this.moderationQueue) {
+                this.moderationQueue = this.moderationQueue.split(',')
+                this.moderationQueueIndex = this.moderationQueue.indexOf(this.moderationQueueCaret);
+                if (this.moderationQueueIndex < 0) {
+                    this.moderationQueue = undefined;
+                    this.moderationQueueCaret = undefined;
+                    this.moderationQueueIndex = undefined;
+                    localStorage.removeItem('moderationQueue');
+                    localStorage.removeItem('moderationQueueCaret');
+                    return;
+                }
             }
         },
         methods: {
@@ -307,7 +344,17 @@ Thanks!
             },
             nl2br(text) {
                 return text.replace(new RegExp('\\n', 'g'), '<br/>');
-            }
+            },
+            queuePrevious() {
+                this.moderationQueueCaret = this.moderationQueue[this.moderationQueueIndex - 1];
+                localStorage.setItem('moderationQueueCaret', this.moderationQueueCaret);
+                this.$router.push('/@' + this.moderationQueueCaret);
+            },
+            queueNext() {
+                this.moderationQueueCaret = this.moderationQueue[this.moderationQueueIndex + 1];
+                localStorage.setItem('moderationQueueCaret', this.moderationQueueCaret);
+                this.$router.push('/@' + this.moderationQueueCaret);
+            },
         },
         computed: {
             canApplyBan() {
