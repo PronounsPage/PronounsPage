@@ -29,6 +29,12 @@
                 </select>
             </div>
             <div class="col">
+                <select v-model="filterLocale" class="form-select">
+                    <option :value="undefined">All language versions</option>
+                    <option v-for="locale in locales" :value="locale.code">{{ locale.name }}</option>
+                </select>
+            </div>
+            <div class="col">
                 <select v-model="filterIsHandled" class="form-select">
                     <option :value="undefined">All report statuses</option>
                     <option :value="true">Only handled reports</option>
@@ -57,6 +63,7 @@ export default {
             filterAutomatic: undefined,
             filterKeyword: undefined,
             filterIsHandled: false,
+            filterLocale: this.config.locale,
         };
     },
     async asyncData({ app }) {
@@ -98,6 +105,8 @@ export default {
 
                 if (this.filterIsHandled === true && r.isHandled !== 1) { return false; }
                 if (this.filterIsHandled === false && r.isHandled !== 0) { return false; }
+
+                if (this.filterLocale && r.profiles && !r.profiles.split(',').includes(this.filterLocale)) { return false; }
 
                 return true;
             });
