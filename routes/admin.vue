@@ -110,7 +110,7 @@
             <AdminDashboardCard
                 v-show="!filterAttention"
                 icon="palette"
-                link="/admin/design"
+                link="/design"
                 header="Design guidelines"
             />
             <AdminDashboardCard
