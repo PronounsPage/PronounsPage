@@ -410,7 +410,7 @@ router.get('/admin/reports', handleErrorAsync(async (req, res) => {
         WHERE reports.id > ${cutoff}
           AND sus.username IS NOT NULL
         GROUP BY reports.id
-        ORDER BY min(reports.isHandled) ASC, reports.id DESC
+        ORDER BY min(reports.isHandled) ASC, min(reports.isAutomatic) ASC, reports.id ASC
     `));
 }));
 
