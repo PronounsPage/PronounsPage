@@ -205,15 +205,24 @@
                 banProposals: [],
 
                 modMessageTemplates: {
-                    termsWarning: `Hi!
+                    'Generic content warning': `Hi!
 
-The following content is in breach of our TOS which can be found at https://en.pronouns.page/terms
+The following content is in breach of our Terms of Service (https://en.pronouns.page/terms):
 
 <insert context & more info here>
 
 To keep our platform safe and inclusive, please remove this content.
 
 Thanks!`,
+                    'Suicide encouragement warning': `Hi!
+
+<describe the suicide encouragement content here>
+Suicide encouragement is prohibited by our Terms of Service (https://en.pronouns.page/terms).
+
+To keep our platform safe and inclusive, please remove this content.
+
+Thanks!
+`
                 }
             }
         },
