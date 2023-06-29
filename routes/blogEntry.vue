@@ -30,6 +30,7 @@
 <script>
     import { head } from "../src/helpers";
     import parseMarkdown from '../src/parseMarkdown';
+    import Columnist from 'avris-columnist';
 
     export default {
         data() {
@@ -45,6 +46,11 @@
 
             if (this.content.includes('twitter-tweet')) {
                 await this.$loadScript('twitter', 'https://platform.twitter.com/widgets.js');
+            }
+
+            for (let wall of this.$el.querySelectorAll('.columnist-wall')) {
+                const columnist = new Columnist(wall);
+                columnist.start();
             }
         },
         head() {
@@ -104,4 +110,8 @@
             opacity: 1;
         }
     }
+
+   .columnist-wall > .columnist-column {
+       transition: margin-top .2s ease-in-out;
+   }
 </style>
