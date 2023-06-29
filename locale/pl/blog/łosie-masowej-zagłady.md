@@ -108,7 +108,7 @@ To jest ten moment, gdzie musiałośmy sprawdzić załączniki w skrzynce nadawc
 Nie, zdecydowanie `transparent.zip`, trzy pliki graficzne.
 
 Okazało się, że Tess potrafi zachować kamienną twarz i zamiast wybuchnąć śmiechem
-(o kurde, czy wybuch śmiechu to już środek masowej zagłady), uprzejmie dopytało:
+(o kurde, czy wybuch śmiechu to już środek masowej zagłady?), uprzejmie dopytało:
 
 > Czy zaktualizował już Pan stronę internetową i poinformował, że dyskryminuje osoby o poglądach innych niż Pańskie,
 > czy nadal zamierza Pan z premedytacją marnować czas osób zainteresowanych usługami drukarkami, nie opowieściami o Pana poglądach?
