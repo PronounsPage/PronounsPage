@@ -26,25 +26,33 @@ Odpowiedź z wyceną pojawiła się w środę o godzinie 12:16. W treści mejla 
 oraz przedziwna wiadomość:
 
 > Wykonanie na piątek po południu jest możliwe, jednak projekt musi być dostarczony i zaakceptowany najpóźniej do jutra do 12:00.
+>
 > Informacyjnie nadmienię, że drukuję przede wszystkim materiały promocyjno-reklamowe, niekoniecznie „marszowe”.
 > Być może będziemy mieć podobne gusta, być może nie.
 
 Przyjęłośmy tę informację z zaskoczeniem – dlaczego gusta Pana Drukarza miałyby mieć dla nas znaczenie?
 Może pomyślał, że to on będzie projektować banner i że jego estetyka nie trafi w nasz gust?
 
-„Obawiam się, że nie rozumiem ostatniego akapitu. Czy mógłby mi Pan wyjaśnić, jaki znaczenie ma Pana gust
-w wykonaniu tego zlecenia?”, napisało Tess (środa, 13:28).
+Tess (środa, 13:28):
 
-„Transparenty z założenia mają jakiś przekaz, jakąś treść. Jeżeli będzie neutralna i oczywiście zaakceptuje Pani wycenę,
-to przystąpimy do realizacji”, kontynuował Pan Drukarz (środa, 14:39).
+> Obawiam się, że nie rozumiem ostatniego akapitu. Czy mógłby mi Pan wyjaśnić, jaki znaczenie ma Pana gust
+> w wykonaniu tego zlecenia? 
+
+Pan Drukarz (środa, 14:39):
+
+> Transparenty z założenia mają jakiś przekaz, jakąś treść. Jeżeli będzie neutralna i oczywiście zaakceptuje Pani wycenę,
+> to przystąpimy do realizacji.
 
 Zdumiewające, prawda? Transparenty mają treść! To niemalże jak materiały promocyjno-reklamowe, którymi Pan Drukarz
 zajmuje się na co dzień. Postanowiłośmy jednak nie oceniać Pana Drukarza pochopnie – może obawiał się haseł
 nawołujących do przemocy? Tym bardziej, że pojawiło się słowo-klucz: „neutralna”.
 Jesteśmy osobami językoznawczymi, naprawdę trudno o coś bardziej neutralnego niż polszczyzna. 
 
-„Obawiam się, że nadal nie rozumiem, jakie ma to znaczenie, ale proszę, przesyłam obie strony grafiki”,
-odpisało Tess, załączając projekty (środa, 15:13). Tutaj musimy uczciwie zaznaczyć, że mogło skołować Pana Drukarza – 
+Tess (środa, 15:13):
+
+> Obawiam się, że nadal nie rozumiem, jakie ma to znaczenie, ale proszę, przesyłam obie strony grafiki.
+
+Tutaj musimy uczciwie zaznaczyć, że mogło skołować Pana Drukarza – 
 przypadkiem załączyło folder, w którym znajdowały się trzy wersje grafiki na banner zamiast wybranych dwóch.
 Nie ma to wielkiego znaczenia, ponieważ i tak planowałośmy w przyszłości wykorzystać także odrzucony wariant,
 po prostu wyjaśniamy, dlaczego będziemy mówić o trzech grafikach, nie o dwóch. 
@@ -70,7 +78,8 @@ Odpowiedź Tess:
 
 I wtedy do akcji wkroczył Drugi Pan Drukarz, właściciel firmy, noszący zresztą to samo nazwisko co Pierwszy Pan Drukarz.
 Nie wiemy, jakie relacje ich łączą, ale podejrzewamy, że to raczej bracia, kuzyni lub ojciec z synem niż para małżeńska. 
-Pan Drukarz:
+
+Drugi Pan Drukarz:
 
 > Uprzejmie informuję, że w naszym kraju obowiązuje pełna wolność poglądów i przekonań.
 > Pani uwagi wskazują, że nie nie szanuje Pani tych zasad, co jest przejawem totalitaryzmu.
@@ -104,7 +113,7 @@ Okazało się, że Tess potrafi zachować kamienną twarz i zamiast wybuchnąć 
 > Czy zaktualizował już Pan stronę internetową i poinformował, że dyskryminuje osoby o poglądach innych niż Pańskie,
 > czy nadal zamierza Pan z premedytacją marnować czas osób zainteresowanych usługami drukarkami, nie opowieściami o Pana poglądach?
 
-Odpowiedź:
+Drugi Pan Drukarz:
 
 > Przepraszam uprzejmie, co to ma znaczyć?
 > 
