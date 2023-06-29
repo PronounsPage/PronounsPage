@@ -1,5 +1,5 @@
 <template>
-    <section class="mt-4 mt-lg-0 d-print-none">
+    <section class="mt-4 mt-lg-0 d-print-none" v-if="visibleLinksCount">
         <div class="d-none d-md-inline-flex btn-group btn-block mb-2 w-100">
             <router-link v-for="{name, icon, iconInverse, route, routesExtra, condition} in links" :key="name"
                          v-if="condition === undefined || condition === true"
@@ -26,6 +26,7 @@
         props: {
             prefix: {'default': ''},
             links: {required: true},
+            extraClass: {'default': ''}
         },
         methods: {
             buildRoute(route) {
@@ -45,5 +46,10 @@
                 return current === expected || current.startsWith(expected + '/');
             },
         },
+        computed: {
+            visibleLinksCount() {
+                return this.links.filter(l => l.condition === undefined || l.condition === true).length;
+            },
+        }
     }
 </script>
