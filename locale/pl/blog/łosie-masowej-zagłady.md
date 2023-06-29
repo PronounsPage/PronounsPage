@@ -2,6 +2,8 @@
 
 <small>2023-06-29 | [@Tess](/@Tess)</small>
 
+![Kolaż fragmentów maili cytowanych w artykule na fle flagi neutratywów](/img-local/blog/łosie-zagłady-kolaż.png)
+
 **Istnieje stereotyp, że aktywizm jest domeną wielkich miast.
 Tak też pewnie myśleli Panowie Drukarze z Wrześni, miasta powiatowego liczącego 30 tysięcy osób.
 Niestety, pewnego dnia zetknęli się z totalitarnymi łosiami, które – nie żartujemy! –
