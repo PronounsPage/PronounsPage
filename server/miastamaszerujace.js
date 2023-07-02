@@ -52,7 +52,11 @@ const fetchEvents = async () => {
             maxwidth: '100%',
         })
     }
-    if (previous.length > events.length) { return; }
+    if (previous.length > events.length) {
+        console.error('stopping execution, number of events decreased')
+        return;
+    }
+    console.log(`Saving to ${path}`);
     fs.writeFileSync(path, JSON.stringify(events, null, 4));
 
     createEvents(
@@ -71,6 +75,7 @@ const fetchEvents = async () => {
                 return;
             }
 
+            console.log(`Saving to ${dir}/miastamaszerujace.ics`);
             fs.writeFileSync(`${dir}/miastamaszerujace.ics`, value);
         }
     );
