@@ -23,12 +23,14 @@ const fetchEvents = async () => {
 
         const name = [...p.childNodes].filter(c => c.nodeType === 3 /* text node */).map(c => c.textContent.trim()).filter(t => !!t).join(' ');
 
-        const link = p.querySelector('a').getAttribute('href');
+        const link = new URL(p.querySelector('a').getAttribute('href'));
+        link.hash = '';
+        link.search = '';
 
         events.push({
             name,
             date,
-            link,
+            link: link.toString(),
         });
     }
 
