@@ -75,7 +75,7 @@
                         this.error = res.error;
                         return;
                     }
-                    this.$store.commit('setToken', res.token);
+                    this.$setToken(res.token);
                 } finally {
                     this.saving = false;
                     this.code = '';

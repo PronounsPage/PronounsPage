@@ -1,6 +1,7 @@
 import md5 from 'js-md5';
 import {Base64} from 'js-base64';
 import _ from 'lodash';
+import jwt from "jsonwebtoken";
 
 export const buildDict = (fn, ...args) => {
     const dict = {};
@@ -317,3 +318,15 @@ export const isValidLink = (url) => {
     }
 }
 
+export const parseUserJwt = (token) => {
+    try {
+        return jwt.verify(token, process.env.PUBLIC_KEY, {
+            algorithm: 'RS256',
+            audience: process.env.ALL_LOCALES_URLS.split(','),
+            issuer: process.env.ALL_LOCALES_URLS.split(','),
+        });
+    } catch (e) {
+        console.error(e);
+        return null;
+    }
+}

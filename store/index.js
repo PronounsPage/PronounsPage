@@ -1,6 +1,5 @@
-import jwt from 'jsonwebtoken';
 import translator from '../src/translator';
-import {buildDict} from "../src/helpers";
+import {buildDict, parseUserJwt} from "../src/helpers";
 
 export const state = () => ({
     token: null,
@@ -23,17 +22,7 @@ export const mutations = {
             return;
         }
 
-        let user;
-        try {
-            user = jwt.verify(token, process.env.PUBLIC_KEY, {
-                algorithm: 'RS256',
-                audience: process.env.ALL_LOCALES_URLS.split(','),
-                issuer: process.env.ALL_LOCALES_URLS.split(','),
-            });
-        } catch (e) {
-            console.error(e);
-            user = null;
-        }
+        const user = parseUserJwt(token);
 
         if (user && user.mfaRequired) {
             state.preToken = token;

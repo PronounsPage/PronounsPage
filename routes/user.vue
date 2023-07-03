@@ -8,6 +8,9 @@
         <Account v-if="$user()"/>
         <MfaValidation v-else-if="preToken"/>
         <Login v-else/>
+
+        <!-- <Separator icon="users"/> -->
+        <AccountSwitch class="my-5" helper/>
     </Page>
 </template>
 

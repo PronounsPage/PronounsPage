@@ -1,0 +1,53 @@
+<template>
+    <div v-if="accounts !== undefined && (!onlyIfMultiple || Object.keys(accounts).length > 1)">
+        <div class="card">
+            <div class="card-body d-flex flex-column flex-lg-row">
+                <button v-for="account in accounts"
+                        class="m-1 btn btn-outline-primary border-0"
+                        @click="switchAccount(account.token)"
+                        :disabled="$user() && account.account.username === $user().username">
+                    <Avatar :user="account.account" dsize="3rem"/>
+                    <p class="mb-0">@{{ account.account.username }}</p>
+                </button>
+                <button v-if="Object.keys(accounts).length < 5"
+                        class="m-1 btn btn-outline-primary border-0 btn-sm"
+                        @click="addAccount"
+                >
+                    <Icon v="plus-circle" size="3"/>
+                    <p class="mb-0"><T>user.accountSwitch.add</T></p>
+                </button>
+            </div>
+        </div>
+        <p v-if="helper" class="text-muted small">
+            <T>user.accountSwitch.helper</T>
+        </p>
+    </div>
+</template>
+
+<script>
+export default {
+    props: {
+        onlyIfMultiple: { type: Boolean },
+        helper: { type: Boolean },
+    },
+    data() {
+        return {
+            accounts: undefined,
+        }
+    },
+    mounted() {
+        this.accounts = this.$accounts();
+    },
+    methods: {
+        switchAccount(token) {
+            this.$setToken(token);
+            setTimeout(() => window.location.reload(), 300);
+        },
+        addAccount() {
+            this.$setToken(null);
+            this.$router.push(`/${this.config.user.route}`);
+            setTimeout(() => window.location.reload(), 300);
+        },
+    }
+}
+</script>
