@@ -1,6 +1,7 @@
 import Vue from 'vue';
 import config from '../data/config.suml';
-import {isGranted} from "../src/helpers";
+import {isGranted, parseUserJwt} from "../src/helpers";
+import cookieSettings from "../src/cookieSettings";
 
 export default ({app, store}) => {
     const token = app.$cookies.get('token');
@@ -18,4 +19,52 @@ export default ({app, store}) => {
             && isGranted(store.state.user, locale || config.locale, area)
         ;
     }
+
+    const getAccounts = () => {
+        const tokens = (window.localStorage.getItem('account-tokens') || store.state.token || '').split('|').filter(x => !!x);
+        const accounts = {};
+        for (let token of tokens) {
+            const account = parseUserJwt(token);
+            if (account.username) {
+                accounts[account.username] = {token, account};
+            }
+        }
+        saveAccounts(accounts);
+        return accounts;
+    }
+    const saveAccounts = (accounts) => {
+        window.localStorage.setItem('account-tokens', Object.values(accounts).map(x => x.token).join('|'));
+    }
+
+    Vue.prototype.$accounts = getAccounts
+    Vue.prototype.$setToken = (token) => {
+        const accounts = getAccounts();
+
+        store.commit('setToken', token);
+        if (token) {
+            const account = parseUserJwt(token);
+            if (account.username) {
+                accounts[account.username] = {token, account};
+            }
+            app.$cookies.set('token', store.state.token, cookieSettings);
+        } else {
+            app.$cookies.remove('token');
+        }
+        saveAccounts(accounts);
+    };
+    Vue.prototype.$removeToken = () => {
+        const accounts = getAccounts();
+
+        if (store.state.user) {
+            delete accounts[store.state.user.username];
+        }
+        if (Object.keys(accounts).length === 0) {
+            store.commit('setToken', null);
+            app.$cookies.removeAll();
+        } else {
+            store.commit('setToken', Object.values(accounts)[0].token);
+            app.$cookies.set('token', store.state.token, cookieSettings);
+        }
+        saveAccounts(accounts);
+    };
 }

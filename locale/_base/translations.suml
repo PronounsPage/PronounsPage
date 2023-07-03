@@ -625,6 +625,12 @@ user:
         Allow getting my profile looked up by social media handles / identifiers
     socialLookupWhy: >
         (it's useful for integrations, discord bots, browser extensions, …)
+    accountSwitch:
+        add: 'Add account'
+        helper: >
+            Under one account you can have one card per language, and those cards are linked through the common @username.
+            But you can might also want to set up multiple independent accounts, for example one for a work email footer,
+            and a separate one for close friends. If you add them here, you'll be able to quickly switch between those accounts.
 
 profile:
     description: 'Description'

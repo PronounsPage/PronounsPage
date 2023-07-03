@@ -105,8 +105,7 @@
                     return null;
                 }
 
-                this.$store.commit('setToken', this.token);
-                this.$cookies.set('token', this.$store.state.token, cookieSettings);
+                this.$setToken(this.token);
 
                 return jwt.verify(this.token, process.env.PUBLIC_KEY, {
                     algorithm: 'RS256',

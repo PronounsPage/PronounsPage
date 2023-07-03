@@ -249,7 +249,7 @@
             this.socialConnections = await this.$axios.$get(`/user/social-connections`);
             const user = await this.$axios.$get(`/user/current`);
             if (user) {
-                this.$store.commit('setToken', user.token);
+                this.$setToken(user.token);
             }
 
             if (process.client) {
@@ -276,9 +276,8 @@
                         return;
                     }
 
-                    this.$store.commit('setToken', response.token);
+                    this.$setToken(response.token);
                     this.username = this.$user().username;
-                    this.$cookies.set('token', this.$store.state.token, cookieSettings);
                     this.message = 'crud.saved';
                     this.messageParams = {};
                     this.messageIcon = 'check-circle';
@@ -319,8 +318,7 @@
                         this.messageParams = {};
                         this.code = null;
 
-                        this.$store.commit('setToken', response.token);
-                        this.$cookies.set('token', this.$store.state.token, cookieSettings);
+                        this.$setToken(response.token);
                         this.message = 'crud.saved';
                         this.messageParams = {};
                         this.messageIcon = 'check-circle';
@@ -335,9 +333,9 @@
                 setTimeout(this.doLogout, 3000);
             },
             doLogout() {
-                this.$store.commit('setToken', null);
-                this.$cookies.removeAll();
+                this.$removeToken();
                 this.logoutInProgress = false;
+                setTimeout(() => window.location.reload(), 300);
             },
             setProfiles(profiles) {
                 this.profiles = profiles;
@@ -356,8 +354,7 @@
             async setAvatar(source) {
                 const response = await this.$post(`/user/set-avatar`, {source});
 
-                this.$store.commit('setToken', response.token);
-                this.$cookies.set('token', this.$store.state.token, cookieSettings);
+                this.$setToken(response.token);
             },
             async uploaded(ids) {
                 await this.setAvatar(`${process.env.CLOUDFRONT}/images/${ids[0]}-avatar.png`);
@@ -365,7 +362,7 @@
             async stopImpersonation() {
                 this.$cookies.set('token', this.$cookies.get('impersonator'));
                 this.$cookies.remove('impersonator');
-                window.location.reload();
+                setTimeout(() => window.location.reload(), 300);
             },
             dismissTermsUpdate() {
                 this.$cookies.set('termsUpdateDismissed3', true);
@@ -401,8 +398,7 @@
             async socialLookup(v) {
                 const response = await this.$post(`/user/set-social-lookup`, {socialLookup: v});
 
-                this.$store.commit('setToken', response.token);
-                this.$cookies.set('token', this.$store.state.token, cookieSettings);
+                this.$setToken(response.token);
             }
         }
     }

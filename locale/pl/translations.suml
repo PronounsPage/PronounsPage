@@ -1347,6 +1347,12 @@ user:
         Zezwól na wyszukiwanie mojego profilu poprzez identyfikatory z mediów społecznościowych
     socialLookupWhy: >
         (jest to użyteczne dla zewnętrznych integracji, botów discordowych, rozszerzeń przeglądarki, …)
+    accountSwitch:
+        add: 'Połącz konto'
+        helper: >
+            W ramach jednego konta możesz stworzyć po jednej wizytówce na język, będą one wtedy ze sobą związane poprzez wspólną @nazwę_użytkownicza.
+            Ale możesz też chcieć założyć niezależne konta, na przykład jedno do stopki służbowego maila,
+            a drugie dla bliskich znajomych. Jeśli dodasz je tutaj, będzie można szybko się między tymi kontami przełączać.
 
 profile:
     description: 'Opis'

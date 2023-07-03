@@ -11,7 +11,8 @@
                         <span class="higher"><T>title</T></span>
                     </h1>
                     <template v-else>
-                        <Icon :v="link.icon" size="1.6"/>
+                        <Avatar v-if="link.avatar" :user="link.avatar" dsize="1.6rem"/>
+                        <Icon v-else :v="link.icon" size="1.6"/>
                         <br/>
                         <span class="text-nowrap"><Spelling :text="link.text"/></span>
                     </template>
@@ -31,29 +32,32 @@
                 </div>
                 <div class="btn-group-vertical d-flex nav-custom mb-2">
                     <nuxt-link v-for="link in links" :key="link.link" :to="link.link" :class="`btn btn-sm ${isActiveRoute(link) ? 'active' : ''}`">
-                        <Icon :v="link.icon"/>
+                        <Avatar v-if="link.avatar" :user="link.avatar" dsize="1rem"/>
+                        <Icon v-else :v="link.icon"/>
                         <Spelling :text="link.textLong || link.text"/>
                     </nuxt-link>
                 </div>
             </div>
             <div :class="['hamburger-menu']"  :style="`opacity: ${hamburgerShown ? 1 : 0}`">
-            <button :class="['btn btn-outline-secondary btn-hamburger', hamburgerActive ? 'active' : '']"
-                    @click.stop="hamburgerActive = !hamburgerActive"
-            >
-                <Icon v="bars"/>
-            </button>
-            <div :class="['bg border p-3 shadow', hamburgerActive ? '' : 'd-none']">
-                <div class="btn-group-vertical d-flex nav-custom nav-custom-start mb-2">
-                    <nuxt-link v-for="link in links" :key="link.link" :to="link.link" :class="`btn btn-sm ${isActiveRoute(link) ? 'active' : ''}`">
-                        <Icon :v="link.icon"/>
-                        <Spelling :text="link.textLong || link.text"/>
-                    </nuxt-link>
+                <button :class="['btn btn-outline-secondary btn-hamburger', hamburgerActive ? 'active' : '']"
+                        @click.stop="hamburgerActive = !hamburgerActive"
+                >
+                    <Icon v="bars"/>
+                </button>
+                <div :class="['bg border p-3 shadow', hamburgerActive ? '' : 'd-none']">
+                    <div class="btn-group-vertical d-flex nav-custom nav-custom-start mb-2">
+                        <nuxt-link v-for="link in links" :key="link.link" :to="link.link" :class="`btn btn-sm ${isActiveRoute(link) ? 'active' : ''}`">
+                            <Avatar v-if="link.avatar" :user="link.avatar" dsize="1rem"/>
+                            <Icon v-else :v="link.icon"/>
+                            <Spelling :text="link.textLong || link.text"/>
+                        </nuxt-link>
+                    </div>
                 </div>
             </div>
-        </div>
             <NounsNav class="mb-0 container py-5 hide-if-empty" v-if="hoverItem && hoverItem.link === `/${config.nouns.route}`"/>
             <LinksNav class="mb-0 container py-5 hide-if-empty" v-if="hoverItem && hoverItem.link === `/${config.links.route}`"/>
             <CommunityNav class="mb-0 container py-5 hide-if-empty" v-if="hoverItem && hoverItem.link === `/${config.community.route}`"/>
+            <AccountSwitch class="container py-5 hide-if-empty" onlyIfMultiple v-if="hoverItem && hoverItem.link === `/${config.user.route}`"/>
         </header>
         <div v-if="config.locale === 'zh' && new Date() < new Date(2022, 0, 1, 0, 0, 0) && $route.path === '/'" class="container">
             <div class="alert alert-info my-3">
@@ -321,6 +325,7 @@
                 if (this.config.user.enabled) {
                     links.push({
                         link: '/' + this.config.user.route,
+                        avatar: this.$user(),
                         icon: 'user',
                         text: this.user ? '@' + this.user.username : this.$t('user.header'),
                         textLong: this.user ? '@' + this.user.username : this.$t('user.headerLong'),
