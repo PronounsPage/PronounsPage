@@ -240,7 +240,7 @@ export default {
         BUCKET: `https://${process.env.AWS_S3_BUCKET}.s3-${process.env.AWS_REGION}.amazonaws.com`,
         CLOUDFRONT: process.env.CLOUDFRONT,
         STATS_FILE: process.env.STATS_FILE,
-        HCAPTCHA_SITEKEY: process.env.HCAPTCHA_SITEKEY,
+        TURNSTILE_SITEKEY: process.env.TURNSTILE_SITEKEY,
         ALL_LOCALES_URLS: process.env.ALL_LOCALES_URLS,
         LOGO: logo,
         MIN_AGE: config.ageLimit || 13,
