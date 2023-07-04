@@ -10,7 +10,7 @@
         <Login v-else/>
 
         <!-- <Separator icon="users"/> -->
-        <AccountSwitch class="my-5" helper/>
+        <AccountSwitch class="my-5" helper :minimumCount="$user() ? 0 : 1"/>
     </Page>
 </template>
 

@@ -22,7 +22,7 @@
     "avris-sorter": "^0.0.3",
     "aws-sdk": "^2.799.0",
     "body-parser": "^1.19.0",
-    "canvas": "^2.11.0",
+    "canvas": "^2.11.2",
     "cookie-parser": "^1.4.5",
     "cookie-universal-nuxt": "^2.1.4",
     "dotenv": "^8.2.0",

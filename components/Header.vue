@@ -57,7 +57,7 @@
             <NounsNav class="mb-0 container py-5 hide-if-empty" v-if="hoverItem && hoverItem.link === `/${config.nouns.route}`"/>
             <LinksNav class="mb-0 container py-5 hide-if-empty" v-if="hoverItem && hoverItem.link === `/${config.links.route}`"/>
             <CommunityNav class="mb-0 container py-5 hide-if-empty" v-if="hoverItem && hoverItem.link === `/${config.community.route}`"/>
-            <AccountSwitch class="container py-5 hide-if-empty" onlyIfMultiple v-if="hoverItem && hoverItem.link === `/${config.user.route}`"/>
+            <AccountSwitch class="container py-5 hide-if-empty" minimumCount="1" v-if="hoverItem && hoverItem.link === `/${config.user.route}`"/>
         </header>
         <div v-if="config.locale === 'zh' && new Date() < new Date(2022, 0, 1, 0, 0, 0) && $route.path === '/'" class="container">
             <div class="alert alert-info my-3">

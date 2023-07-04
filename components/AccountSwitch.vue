@@ -1,5 +1,5 @@
 <template>
-    <div v-if="accounts !== undefined && (!onlyIfMultiple || Object.keys(accounts).length > 1)">
+    <div v-if="accounts !== undefined && (minimumCount === null || Object.keys(accounts).length >= minimumCount)">
         <div class="card">
             <div class="card-body d-flex flex-column flex-lg-row">
                 <button v-for="account in accounts"
@@ -27,7 +27,7 @@
 <script>
 export default {
     props: {
-        onlyIfMultiple: { type: Boolean },
+        minimumCount: { type: Number, 'default': null },
         helper: { type: Boolean },
     },
     data() {
