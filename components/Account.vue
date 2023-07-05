@@ -276,6 +276,7 @@
                         return;
                     }
 
+                    this.$removeToken();
                     this.$setToken(response.token);
                     this.username = this.$user().username;
                     this.message = 'crud.saved';
