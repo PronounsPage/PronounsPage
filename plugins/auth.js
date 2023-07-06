@@ -20,30 +20,32 @@ export default ({app, store}) => {
         ;
     }
 
-    const getAccounts = () => {
-        const tokens = (window.localStorage.getItem('account-tokens') || store.state.token || '').split('|').filter(x => !!x);
+    const getAccounts = (fallback = null) => {
+        const tokens = (window.localStorage.getItem('account-tokens') || fallback || '').split('|').filter(x => !!x);
         const accounts = {};
         for (let token of tokens) {
             const account = parseUserJwt(token);
-            if (account.username) {
+            if (account.username && account.authenticated) {
                 accounts[account.username] = {token, account};
             }
         }
-        saveAccounts(accounts);
         return accounts;
     }
     const saveAccounts = (accounts) => {
+        store.commit('setAccounts', accounts);
         window.localStorage.setItem('account-tokens', Object.values(accounts).map(x => x.token).join('|'));
     }
 
-    Vue.prototype.$accounts = getAccounts
+    Vue.prototype.$accounts = () => {
+        saveAccounts(getAccounts(store.state.token));
+    }
     Vue.prototype.$setToken = (token) => {
         const accounts = getAccounts();
 
         store.commit('setToken', token);
         if (token) {
             const account = parseUserJwt(token);
-            if (account.username) {
+            if (account.username && account.authenticated) {
                 accounts[account.username] = {token, account};
             }
             app.$cookies.set('token', store.state.token, cookieSettings);
@@ -52,18 +54,20 @@ export default ({app, store}) => {
         }
         saveAccounts(accounts);
     };
-    Vue.prototype.$removeToken = () => {
+    Vue.prototype.$removeToken = (username = null) => {
         const accounts = getAccounts();
 
         if (store.state.user) {
-            delete accounts[store.state.user.username];
+            delete accounts[username || store.state.user.username];
         }
-        if (Object.keys(accounts).length === 0) {
-            store.commit('setToken', null);
-            app.$cookies.removeAll();
-        } else {
-            store.commit('setToken', Object.values(accounts)[0].token);
-            app.$cookies.set('token', store.state.token, cookieSettings);
+        if (!username) {
+            if (Object.keys(accounts).length === 0) {
+                store.commit('setToken', null);
+                app.$cookies.removeAll();
+            } else {
+                store.commit('setToken', Object.values(accounts)[0].token);
+                app.$cookies.set('token', store.state.token, cookieSettings);
+            }
         }
         saveAccounts(accounts);
     };

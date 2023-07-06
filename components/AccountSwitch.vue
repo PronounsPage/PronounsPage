@@ -25,18 +25,26 @@
 </template>
 
 <script>
+import {mapState} from "vuex";
+
 export default {
     props: {
         minimumCount: { type: Number, 'default': null },
         helper: { type: Boolean },
     },
-    data() {
-        return {
-            accounts: undefined,
-        }
+    computed: {
+        ...mapState([
+            'accounts',
+        ]),
     },
     mounted() {
-        this.accounts = this.$accounts();
+        if (!process.client) { return; }
+
+        this.$accounts();
+
+        // just in case…
+        setTimeout(this.validateAccounts, 1000);
+        setInterval(this.validateAccounts, 60000);
     },
     methods: {
         switchAccount(token) {
@@ -48,6 +56,22 @@ export default {
             this.$router.push(`/${this.config.user.route}`);
             setTimeout(() => window.location.reload(), 300);
         },
+        async validateAccounts() {
+            for (let [username, {token}] of Object.entries(this.accounts)) {
+                try {
+                    const user = await this.$axios.$get(`/user/current`, {}, {
+                        headers: {
+                            authorization: 'Bearer ' + token,
+                        },
+                    });
+                    if (!user || user.username !== username) {
+                        this.$removeToken(username);
+                    }
+                } catch {
+                    this.$removeToken(username);
+                }
+            }
+        }
     }
 }
 </script>

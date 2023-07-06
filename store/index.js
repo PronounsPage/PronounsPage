@@ -12,6 +12,7 @@ export const state = () => ({
     translationChanges: {},
     adPlaceholdersVisible: false,
     reducedItems: false,
+    accounts: {},
 })
 
 export const mutations = {
@@ -94,5 +95,8 @@ export const mutations = {
     },
     setReducedItems(state, value) {
         state.reducedItems = value;
-    }
+    },
+    setAccounts(state, accounts) {
+        state.accounts = accounts;
+    },
 }
