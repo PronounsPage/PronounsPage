@@ -174,11 +174,13 @@
             <a href="#" class="badge bg-light text-dark border" @click.prevent="logout">
                 <Icon v="sign-out"/>
                 <T>user.logout</T>
+                @{{$user().username}}
             </a>
 
             <a href="#" class="badge bg-light text-dark border" @click.prevent="deleteAccount">
                 <Icon v="trash-alt"/>
                 <T>user.deleteAccount</T>
+                @{{$user().username}}
             </a>
 
             <a v-if="impersonationActive" href="#" class="badge bg-light text-dark border border-primary" @click.prevent="stopImpersonation">

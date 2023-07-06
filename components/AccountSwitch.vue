@@ -59,7 +59,7 @@ export default {
         async validateAccounts() {
             for (let [username, {token}] of Object.entries(this.accounts)) {
                 try {
-                    const user = await this.$axios.$get(`/user/current`, {}, {
+                    const user = await this.$axios.$get(`/user/current`, {
                         headers: {
                             authorization: 'Bearer ' + token,
                         },
@@ -67,7 +67,8 @@ export default {
                     if (!user || user.username !== username) {
                         this.$removeToken(username);
                     }
-                } catch {
+                } catch (e) {
+                    console.error(e);
                     this.$removeToken(username);
                 }
             }
