@@ -46,7 +46,7 @@ home:
     whatisit: 'What''s the deal with pronouns?'
     mission:
         header: 'Our mission'
-        summary: 'We fight for freedom, respect and inclusiveness in language.'
+        summary: 'We fight for freedom, respect and inclusivity in language.'
         freedom: >
             <strong>Freedom</strong>
             – so that everyone can use <em>for themselves</em>
@@ -54,8 +54,8 @@ home:
         respect: >
             <strong>Respect</strong>
             – so that <em>other people's</em> pronouns are respected.
-        inclusiveness: >
-            <strong>Inclusiveness</strong>
+        inclusivity: >
+            <strong>Inclusivity</strong>
             – so that when we're referring to a person we don't know or a group of people,
             we don't assume their gender and don't exclude them for any reason.
 
@@ -1308,7 +1308,7 @@ flags_alt:
     Omnisexual: 'A rectangular flag with five equal width horizontal stripes: pink, a darker pink, dark purple, bluish purple, light bluish purple'
     Oriented_Aroace: 'A rectangular flag with four equal width horizontal stripes: dark blue, light dusty blue, white, aqua green'
     Pangender: 'A rectangular flag with seven equal width horizontal stripes: yellow, light pink, light violet, white, light violet, light pink, yellow'
-    Panromantic: 'A rectangular flag with seven equal width horizontal stripes: pink, yellow, blue; a heart shape in the middle that makes colours on its inside more vibrant and on the outside – subdued'
+    Panromantic: 'A rectangular flag with three equal width horizontal stripes: pink, yellow, blue; a heart shape in the middle that makes colours on its inside more vibrant and on the outside – subdued'
     Pansexual: 'A rectangular flag with three equal width horizontal stripes: pink, yellow, blue'
     Polyamorous: 'A rectangular flag with a background split in two in the shape of a wave: top part crimson, bottom a lighter crimson-pink; emblem in the middle: an ivory white heart composed of the infinity symbol “∞” and a downwards-pointing chevron'
     Polyamorous_: 'A rectangular flag with three equal-width horizontal stripes: blue, red, black; emblem in the middle: a yellow Green letter pi “π”'

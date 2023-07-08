@@ -12,7 +12,7 @@
         <ul>
             <li><T>home.mission.freedom</T></li>
             <li><T>home.mission.respect</T></li>
-            <li><T>home.mission.inclusiveness</T></li>
+            <li><T>home.mission.inclusivity</T></li>
         </ul>
     </section>
 </template>

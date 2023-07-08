@@ -46,7 +46,7 @@ home:
     whatisit: 'What''s the deal with pronouns?'
     mission:
         header: 'Our mission'
-        summary: 'We fight for freedom, respect and inclusiveness in language.'
+        summary: 'We fight for freedom, respect and inclusivity in language.'
         freedom: >
             <strong>Freedom</strong>
             – so that everyone can use <em>for themselves</em>
@@ -54,8 +54,8 @@ home:
         respect: >
             <strong>Respect</strong>
             – so that <em>other people's</em> pronouns are respected.
-        inclusiveness: >
-            <strong>Inclusiveness</strong>
+        inclusivity: >
+            <strong>Inclusivity</strong>
             – so that when we're referring to a person we don't know or a group of people,
             we don't assume their gender and don't exclude them for any reason.
 
