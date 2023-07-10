@@ -42,6 +42,8 @@ export default ({app, store}) => {
     Vue.prototype.$setToken = (token) => {
         const accounts = getAccounts();
 
+        const usernameBefore = store.state.user?.username;
+
         store.commit('setToken', token);
         if (token) {
             const account = parseUserJwt(token);
@@ -53,6 +55,13 @@ export default ({app, store}) => {
             app.$cookies.remove('token');
         }
         saveAccounts(accounts);
+
+        const usernameAfter = store.state.user?.username;
+
+        if (usernameBefore !== usernameAfter) {
+            const bc = new BroadcastChannel('account_switch');
+            bc.postMessage(usernameAfter);
+        }
     };
     Vue.prototype.$removeToken = (username = null) => {
         const accounts = getAccounts();

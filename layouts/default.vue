@@ -103,6 +103,13 @@
 
             this.loadAds();
             this.loadGTM();
+
+            const bc = new BroadcastChannel('account_switch');
+            bc.onmessage = (ev) => {
+                if (ev.data !== this.$user()?.username) {
+                    window.location.reload();
+                }
+            }
         },
         methods: {
             async confirmAge() {
