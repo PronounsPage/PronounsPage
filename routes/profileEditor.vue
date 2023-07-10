@@ -452,6 +452,8 @@
                 this.saving = true;
                 try {
                     await this.$post(`/profile/save`, {
+                        username: this.$user().username,
+
                         opinions: this.opinions,
                         names: this.names,
                         pronouns: this.pronouns,

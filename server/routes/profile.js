@@ -526,6 +526,10 @@ router.post('/profile/save', handleErrorAsync(async (req, res) => {
         return res.status(401).json({error: 'Unauthorised'});
     }
 
+    if (req.body.username && req.user.username !== req.body.username) {
+        return res.status(401).json({error: 'Payload username does not match the token'});
+    }
+
     if (!Array.isArray(req.body.names)) {
         // service worker cache sends v1 requests
         req.body = upgradeToV2(req.body);
