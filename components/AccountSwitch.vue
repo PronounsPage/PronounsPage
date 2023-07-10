@@ -1,4 +1,5 @@
 <template>
+    <!--
     <div v-if="accounts !== undefined && (minimumCount === null || Object.keys(accounts).length >= minimumCount)">
         <div class="card">
             <div class="card-body d-flex flex-column flex-lg-row">
@@ -22,9 +23,10 @@
             <T>user.accountSwitch.helper</T>
         </p>
     </div>
+    -->
 </template>
 
-<script>
+<script>/*
 import {mapState} from "vuex";
 
 export default {
@@ -75,4 +77,4 @@ export default {
         }
     }
 }
-</script>
+*/</script>
