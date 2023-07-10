@@ -9,18 +9,18 @@ home:
     why: 'Pourquoi est-ce que les pronoms sont importants ?'
     about:
         - >
-            Tout le monde utilise des pronoms personnels. Ce sont les mots qui remplacent un nom d’une personne pour qu'on n'utilise pas son nom chaque fois qu’iel est mentionné·e.
+            Tout le monde utilise des pronoms personnels. Ce sont les mots qui remplacent le nom d’une personne pour qu'on n'utilise pas son nom chaque fois qu’iel est mentionné·e.
             La plupart des gens utilise {/il=« il/lui »} et {/elle=« elle/elle »}, donc on détermine automatiquement lequel utiliser en se basant sur l'apparence.
             Mais ce n’est pas si simple...
         - >
-            Le genre est compliqué. Il y a des gens qui « n’ont pas l’air » de leur genre.
-            Certaines personnes préfèrent être genrées d’une façon différente que celle qu’on suppose.
-            Certaines personnes ne rentrent pas dans les cases « homme » et « femme » et préfèrent un language plus neutre.
+            Le genre est compliqué. Il y a des gens qui « ne ressemblent pas » à leur genre.
+            Certaines personnes préfèrent être genrées d’une façon différente de celle qu’on suppose.
+            Certaines personnes ne rentrent pas dans les cases « homme » et « femme » et préfèrent un langage plus neutre.
         - >
             Vous pouvez utiliser cet outil pour partager un lien vers les pronoms que vous utilisez, avec des exemples,
             pour que vous puissiez montrer comment vous préférez être genré·e.
         - >
-            Pourquoi est-ce que c’est important ? Par simple décence humaine.
+            Pourquoi est-ce important ? Par simple décence humaine.
             Vous n’appelleriez pas Louise « Annette » simplement parce que vous préférez ce prénom,
             ou parce qu’elle a « l’air d’une Annette selon vous ».
             Ou même si le prénom « Annette » est <em>bien</em> inscrit sur son certificat de naissance,
@@ -52,8 +52,8 @@ home:
             – pour que les pronoms <em>des autres</em> soient respectés.
         inclusivity: >
             <strong>Inclusion</strong>
-            – pour que quand nous parlons d'une personne ou d'un groupe de personnes,
-            nous ne devinions pas et n'excluons pas leur genre(s).
+            – pour qu'en parlant d'une personne ou d'un groupe de personnes,
+            nous ne devinions pas et n'excluons pas leurs genres.
 
 pronouns:
     header: 'Pronoms'
@@ -362,6 +362,8 @@ english: ~
 contact:
     header: 'Contact'
     authors: 'Auteur·ices du site internet'
+    groups:
+        shop: 'Boutique'
     team:
         name: 'Le collectif du « Conseil du Langage Neutre »'
         nameShort: 'Le collectif'
@@ -407,8 +409,8 @@ contact:
         header: 'Contribuer'
         intro: >
             Pronoms.fr est un projet public-source créé par des volontaires. Vous pouvez également ajouter votre
-            contribution ! Voici quelques domaines où nous apprécierions votre aide. Les contributeurs actifs seront
-            invités à rejoindre notre équipe.
+            contribution ! Voici quelques domaines où nous apprécierions votre aide. Les contributeur·ices actif·ves seront
+            invité·es à rejoindre notre équipe.
         entries:
             header: 'Ajouter des entrées'
             description: >
@@ -433,6 +435,8 @@ contact:
                 kanban}. Tout simplement choisissez une tâche non assignée dans la colonne "À faire", assignez-la à
                 vous-même et commencez à travailler dessus. N'hésitez pas à poser des questions.
             footer: 'Tâches techniques'
+        design:
+            header: 'Charte graphique'
     language: >
         Nous sommes une équipe internationale – Les personnes qui ont créé la version du site dans votre langue ne seront
         peut-être pas les mêmes personnes qui lisent votre message. Donc, si possible, nous vous serions reconnaissants
@@ -614,6 +618,8 @@ profile:
         avec vos noms, pronoms, drapeaux, mots préférés, etc…
         Vous pourrez ensuite copier le lien dans votre bio ou dans vos signatures de mail.
         Créez votre compte {/account=ici}.
+    example: 'Voir un exemple de carte'
+
     bannerButton: 'Créer une carte'
     card:
         link: 'Photo de la carte'
@@ -668,7 +674,9 @@ crud:
 
 footer:
     license: >
-        {https://gitlab.com/PronounsPage/PronounsPage=Code source} et le contenu sont sous licence {/license=OQL}.
+        Le {https://gitlab.com/PronounsPage/PronounsPage=Code source} et le contenu sont sous licence {/license=OQL}.
+    using: >
+        Nous utilisons {https://www.gradientmagic.com/=gradientmagic.com} et {https://fonts.google.com/noto/specimen/Noto+Color+Emoji=Noto Color Emoji}.
     links: 'Contact, réseaux sociaux'
     legal: 'Légal'
     financial: 'Transparence financière'
@@ -685,6 +693,7 @@ footer:
         month: 'mois'
         current: 'seulement cette version'
         overall: 'toutes les versions linguistiques'
+    source: 'Code source'
 
 notFound:
     message: 'La page demandée n’a pas été trouvée'
@@ -711,7 +720,7 @@ terms:
             vigueur le 4 avril 2023 :
 
 privacy:
-    header: 'Privacy Policy'  # TODO
+    header: 'Politique de confidentialité'  # TODO
 
 admin:
     header: 'Panneau d’administration'
@@ -774,15 +783,14 @@ ban:
     header: 'Vous êtes banni. Votre profil n’apparaîtra plus aux autres utilisateurs.'
     banned: 'Banni'
     termsIntro: 'Selon nos {/termes=Termes de service}'
-    # TODO
     appeal: >
-        Moderation is a complex and delicate subject. It's being done by volunteers who might not always agree with each other
-        or be aware of some issues. If you think your account didn't breach our {/terms=Terms of Service},
-        please contact us at {mailto:contact@pronouns.page=contact@pronouns.page} and we might get another look in a bigger group.
+        La modération est un sujet complexe et délicat. Elle est assurée par des bénévoles qui ne sont pas toujours d'accord entre elleux
+        ou ne sont pas toujours au courant de certains problèmes. Si vous pensez que votre compte n'a pas enfreint nos {/terms=Conditions d'utilisation},
+        veuillez nous contacter à {mailto:contact@pronouns.page=contact@pronouns.page} et nous pourrons peut-être nous pencher à nouveau sur la question au sein d'un groupe plus important.
     appealEmail: >
-        Moderation is a complex and delicate subject. It's being done by volunteers who might not always agree with each other
-        or be aware of some issues. If you think your account didn't breach our Terms of Service,
-        please respond to this email and we might get another look in a bigger group.
+        La modération est un sujet complexe et délicat. Elle est assurée par des bénévoles qui ne sont pas toujours d'accord entre elleux
+        ou ne sont pas toujours au courant de certains problèmes. Si vous pensez que votre compte n'a pas enfreint nos Conditions d'utilisation,
+        veuillez répondre à ce mail et nous pourrons peut-être nous pencher à nouveau sur la question au sein d'un groupe plus important.
 
 report:
     action: 'Signaler'
@@ -1047,6 +1055,7 @@ calendar:
 translationMode:
     action: 'Proposer des traductions'
     changes: 'Changements'
+    logIn: 'Vous devez être connecté·e pour proposer des traductions'
 
 ukraine:
     header: 'Nous soutenons l''Ukraine.'
