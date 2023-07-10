@@ -104,9 +104,20 @@
             this.loadAds();
             this.loadGTM();
 
+            let needsRefresh = false;
             const bc = new BroadcastChannel('account_switch');
             bc.onmessage = (ev) => {
                 if (ev.data !== this.$user()?.username) {
+                    needsRefresh = true;
+                    if (document.hasFocus()) {
+                        needsRefresh = false;
+                        window.location.reload();
+                    }
+                }
+            }
+            window.onfocus = () => {
+                if (needsRefresh) {
+                    needsRefresh = false;
                     window.location.reload();
                 }
             }
