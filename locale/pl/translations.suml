@@ -2135,6 +2135,8 @@ calendar:
         list: 'Lista wydarzeń'
     link: 'Link'
     full: 'Pełen kalendarz'
+    onlyFirstDays: 'wersja, gdzie zaznaczony jest tylko pierwszy dzień długich wydarzeń'
+    start: 'pierwszy dzień'
 
 ukraine:
     header: 'Solidaryzujemy się z Ukrainą.'

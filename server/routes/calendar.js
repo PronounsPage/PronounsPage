@@ -10,14 +10,14 @@ import { Day } from '../../src/calendar/helpers';
 const translations = loadSuml('translations');
 const fallbackTranslations = loadSuml('../_base/translations');
 
-const renderEvents = (yearEvents, res) => {
+const renderEvents = (yearEvents, res, onlyFirstDays = false) => {
     const events = [];
     let i = 1;
     for (let year in yearEvents) {
         if (!yearEvents.hasOwnProperty(year)) { continue; }
         for (let event of yearEvents[year]) {
             if (!event) { continue; }
-            const ics = event.toIcs(year, translations, fallbackTranslations, clearLinkedText, i);
+            const ics = event.toIcs(year, translations, fallbackTranslations, clearLinkedText, i, onlyFirstDays);
             if (ics !== null) {
                 events.push(ics);
             }
@@ -122,7 +122,7 @@ router.get(routeBase + '.ics', handleErrorAsync(async (req, res) => {
         events[year.year] = year.events;
     }
 
-    renderEvents(events, res);
+    renderEvents(events, res, req.query.only_first_days !== undefined);
 }));
 
 router.get(routeBase + '-:year-:uuid.ics', handleErrorAsync(async (req, res) => {

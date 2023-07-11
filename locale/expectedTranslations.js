@@ -127,4 +127,6 @@ module.exports = [
     'error.invalidImage',
     'profile.banner',
     'pronoun.example',
+    'calendar.onlyFirstDays',
+    'calendar.start',
 ];

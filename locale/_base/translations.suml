@@ -1492,6 +1492,8 @@ calendar:
         list: 'Events list'
     link: 'Link'
     full: 'Full calendar'
+    onlyFirstDays: 'version with only the first days of long events marked'
+    start: 'start'
 
 ukraine:
     header: 'We stand with Ukraine.'

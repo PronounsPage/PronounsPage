@@ -122,13 +122,11 @@ module.exports.Event = class {
         return uuid5(`${process.env.BASE_URL}/calendar/event/${this.name}`, uuid5.URL);
     }
 
-    toIcs(year, translations, fallbackTranslations, clearLinkedText, sequence = 1) {
+    toIcs(year, translations, fallbackTranslations, clearLinkedText, sequence = 1, onlyFirstDays = false) {
         const days = this.getDays(year);
         if (!days.length) {
             return null;
         }
-        const first = days[0];
-        const last = days[days.length - 1].next();
 
         let [name, param] = this.name.split('$');
         if (translations.calendar.events[name] !== undefined) {
@@ -140,6 +138,14 @@ module.exports.Event = class {
             name = name.replace(/%param%/g, param);
         }
         name = clearLinkedText(name);
+
+        let first = days[0];
+        let last = days[days.length - 1];
+        if (onlyFirstDays && !first.equals(last)) {
+            last = first;
+            name += ` (${translations.calendar.start || fallbackTranslations.calendar.start})`
+        }
+        last = last.next();
 
         return {
             title: name,

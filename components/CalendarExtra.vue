@@ -1,16 +1,16 @@
 <template>
     <section>
         <div class="alert alert-info d-flex flex-column flex-md-row justify-content-around">
-            <div v-if="day">
-                <p class="mb-0">
+            <div v-if="day" class="px-1">
+                <p class="h5">
                     <T>calendar.full</T><T>quotation.colon</T>
                 </p>
-                <nuxt-link :to="`/${config.calendar.route}/${day.year}`" class="btn btn-primary m-1">
+                <nuxt-link :to="`/${config.calendar.route}/${day.year}`" class="btn btn-outline-primary m-1">
                     <Icon v="calendar-star"/>
                     {{ day.year }}
                 </nuxt-link>
             </div>
-            <div>
+            <div class="px-1">
                 <p class="h5">
                     Bots:
                 </p>
@@ -21,21 +21,32 @@
                     </a>
                 </p>
             </div>
-            <div v-if="!day">
+            <div v-if="!day" class="px-1">
                 <p class="h5">
                     iCalendar:
                 </p>
-                <button :class="['btn', clipboardFeedback ? 'btn-success' : 'btn-outline-primary', 'm-1']" ref="clipboard" :data-clipboard-text="icsLink">
-                    <Icon :v="clipboardFeedback ? 'clipboard-check' : 'clipboard'"/>
-                    <T>crud.copy</T>
-                </button>
+                <ClipboardLinkButton :link="icsLink"/>
                 <a :href="icsLink" class="btn btn-outline-primary m-1">
                     <Icon v="calendar-plus"/>
                     <T>crud.download</T>
                     .ics
                 </a>
             </div>
-            <div>
+            <div v-if="!day" class="px-1">
+                <p class="h5">
+                    iCalendar:
+                </p>
+                <ClipboardLinkButton :link="icsLink + '?only_first_days'"/>
+                <a :href="icsLink + '?only_first_days'" class="btn btn-outline-primary m-1">
+                    <Icon v="calendar-plus"/>
+                    <T>crud.download</T>
+                    .ics
+                </a>
+                <p class="mb-0 small">
+                    <T>calendar.onlyFirstDays</T>
+                </p>
+            </div>
+            <div class="px-1">
                 <p class="h5">
                     <T>calendar.image.header</T><T>quotation.colon</T>
                 </p>
@@ -74,7 +85,6 @@
 </template>
 
 <script>
-    import ClipboardJS from 'clipboard';
     import {socialLinks} from '../src/contact';
     import {clearUrl} from "../src/helpers";
 
@@ -85,21 +95,12 @@
         },
         data() {
             return {
-                clipboardFeedback: false,
                 bots: [
                     socialLinks.calendar.mastodon,
                     socialLinks.calendar.twitter,
                 ],
                 clearUrl,
             }
-        },
-        mounted() {
-            if (!this.$refs.clipboard) { return; }
-            const clipboard = new ClipboardJS(this.$refs.clipboard);
-            clipboard.on('success', (e) => {
-                this.clipboardFeedback = true;
-                setTimeout(() => this.clipboardFeedback = false, 3000);
-            });
         },
         computed: {
             icsLink() {
