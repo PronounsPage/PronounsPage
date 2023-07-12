@@ -1520,6 +1520,7 @@ calendar:
         lesbian_aunts_day: '{/terminology#lesbian=Lesbian} Aunts Day'
         aplatonic_visibility_day: '{/terminology#aplatonic=Aplatonic} Visibility Day'
         aromantic_visibility_day: '{/terminology#aromantic=Aromantic} Visibility Day'
+        nonmonogamy_visibility_day: '{https://www.dayofvisibility.com/=Day of Visibility for Non-monogamy}'
     banner: 'We''re celebrating/commemorating'
     celebrating_custom: 'is celebrated'
     celebrating_day: 'is celebrated on'

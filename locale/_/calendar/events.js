@@ -31,7 +31,7 @@ module.exports = [
     new Event('trans_remembrance_day', 'Transgender', 11, day(20), EventLevel.Day, ['transgender']),
     new Event('trans_visibility_day', 'Transgender', 3, day(31), EventLevel.Day, ['transgender']),
     new Event('zero_discrimination_day', null, 3, day(1), EventLevel.Day, ['homophobia', 'transphobia', 'biphobia']),
-    new Event('polyamory_day', 'Polyamorous', 11, day(23), EventLevel.Day, ['polyamory', 'polyamorous']),
+    new Event('polyamory_day', 'Polyamorous____', 11, day(23), EventLevel.Day, ['polyamory', 'polyamorous']),
     new Event('homophobia_sport', null, 2, day(19), EventLevel.Day, ['homophobia']),
     new Event('lgbtq_stem', null, 11, day(18), EventLevel.Day, ['lgbtq']),
     new Event('trans_depathologization', 'Transgender', 10, day(22), EventLevel.Day, ['transgender']),
@@ -92,6 +92,7 @@ module.exports = [
     new Event('aplatonic_visibility_day', '_Aplatonic', 5, day(4), EventLevel.Day, ['aplatonic', 'aplatonic spectrum']),
     new Event('aromantic_visibility_day', 'Aromantic', 6, day(5), EventLevel.Day, ['aromantic', 'aromantic spectrum']),
     new Event('aromantic_visibility_day', 'Aromantic', 8, day(25), EventLevel.Day, ['aromantic', 'aromantic spectrum']),
+    new Event('nonmonogamy_visibility_day', '_non-monogamy', 7, day(15), EventLevel.Day, ['non-monogamy']),
 
     // --- dynamic date ---
 

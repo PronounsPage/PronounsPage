@@ -129,4 +129,5 @@ module.exports = [
     'pronoun.example',
     'calendar.onlyFirstDays',
     'calendar.start',
+    'calendar.events.nonmonogamy_visibility_day',
 ];
