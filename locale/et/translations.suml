@@ -514,6 +514,9 @@ contact:
                 Lihtsalt vali „To Do“ veerust mõni määramata ülesanne, määra see endale ja hakka sellega tegelema.
                 Küsimuste korral küsi julgelt.
             footer: 'Tehnilised tegevused'
+        design:
+            header: 'Disainisuunised ja -materjalid'
+
 
 support:
     header: 'Toeta'
