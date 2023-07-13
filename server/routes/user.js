@@ -298,7 +298,9 @@ router.use(handleErrorAsync(reloadUser));
 
 export const loadCurrentUser = async (req, res) => {
     if (!req.user) {
-        res.clearCookie('token');
+        if (req.query.no_cookie === undefined) {
+            res.clearCookie('token');
+        }
         return res.json(null);
     }
 
@@ -312,7 +314,9 @@ export const loadCurrentUser = async (req, res) => {
     delete dbUser.timesheets;
 
     const token = await issueAuthentication(req.db, dbUser, false);
-    res.cookie('token', token, cookieSettings);
+    if (req.query.no_cookie === undefined) {
+        res.cookie('token', token, cookieSettings);
+    }
     req.rawUser = jwt.validate(token);
     req.user = req.rawUser;
 
