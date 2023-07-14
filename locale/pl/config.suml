@@ -760,6 +760,10 @@ links:
             url: 'https://www.thepolishcourse.com/how-to-speak-and-write-polish-in-a-gender-neutral-way/'
             headline: 'How to speak and write Polish in an inclusive way?'
             extra: ' – The Polish Course'
+        -
+            icon: 'sticky-note'
+            url: 'https://niebinarnosc.pl'
+            headline: 'Niebinarnosc.pl'
     mediaGuests:
         -
             icon: 'newspaper'
@@ -971,7 +975,11 @@ links:
             url: 'https://audycje.tokfm.pl/podcast/133977,-Zaglada-jezyka-i-jego-jej-ich-psucie-Czy-wojne-o-feminatywy-zastapi-wojna-o-jezyk-neutralny-plciowo'
             headline: 'Szymon Misiek u Anny Piekutowskiej'
             extra: '– Poranek Radia <strong>TOK FM</strong>'
-
+        -
+            icon: 'newspaper'
+            url: 'https://styl.interia.pl/spoleczenstwo/news-nie-jestesmy-kobietami-ani-mezczyznami-osoby-niebinarne-walc,nId,6898437'
+            headline: '“Nie jesteśmy kobietami ani mężczyznami”. Osoby niebinarne walczą o uznanie ich tożsamości'
+            extra: ' – <strong>Interia</strong>'
     mediaMentions:
         -
             icon: 'newspaper'
