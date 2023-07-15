@@ -3,7 +3,7 @@ require('../src/dotenv')();
 const Pageres = require('pageres');
 const isHighLoadTime = require('./overload');
 const dbConnection = require('./db');
-const locales = require('../src/locales');
+const allLocales = require('../locale/locales');
 const { ulid } = require('ulid');
 
 const awsConfig = require('./aws');
@@ -11,11 +11,11 @@ const S3 = require('aws-sdk/clients/s3');
 const s3 = new S3(awsConfig);
 
 const urlBases = {}
-for (let [code, , url, ] of locales) {
+for (let {code, url} of allLocales) {
     urlBases[code] = url + '/card/@'; // 'http://localhost:3000/card/@'
 }
 const domainLocaleMap = {};
-for (let [code, , url, ] of locales) {
+for (let {code, url} of allLocales) {
     domainLocaleMap[url.replace(/^https?:\/\//, '')] = code;
 }
 

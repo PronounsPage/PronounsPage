@@ -2,7 +2,7 @@ import { Router } from 'express';
 import SQL from 'sql-template-strings';
 import avatar from '../avatar';
 import {buildDict, now, shuffle, handleErrorAsync} from "../../src/helpers";
-import locales from '../../src/locales';
+import allLocales from '../../locale/locales';
 import fs from 'fs';
 import { caches }  from "../../src/cache";
 import mailer from "../../src/mailer";
@@ -32,9 +32,9 @@ router.get('/admin/list', handleErrorAsync(async (req, res) => {
 
         const adminsGroupped = buildDict(function* () {
             yield [global.config.locale, []];
-            for (let [locale, , , published] of locales) {
-                if (locale !== global.config.locale && published) {
-                    yield [locale, []];
+            for (let {code, published} of allLocales) {
+                if (code !== global.config.locale && published) {
+                    yield [code, []];
                 }
             }
             yield ['', []];

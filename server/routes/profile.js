@@ -11,7 +11,7 @@ import {socialProviders} from "../../src/socialProviders";
 import {downgradeToV1, upgradeToV2} from "../profileV2";
 import { colours, styles } from '../../src/styling';
 import {normaliseUrl} from "../../src/links";
-import locales from '../../src/locales';
+import allLocales from '../../locale/locales';
 
 const escapeRegExp = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); // https://stackoverflow.com/a/6969486/3297012
 const normalise = s => decodeURIComponent(s.trim().toLowerCase());
@@ -33,7 +33,7 @@ const calcAge = birthday => {
 const providersWithLinks = Object.keys(socialProviders)
     .filter(p => socialProviders[p].linkRegex !== undefined);
 
-const domains = ['https://pronouns.page', ...locales.map(l => l[2])];
+const domains = ['https://pronouns.page', ...allLocales.map(l => l.url)];
 
 const verifyLinks = (links, authenticators, username, linksMetadata) => {
     const verifiedLinks = {};

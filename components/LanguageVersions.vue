@@ -4,11 +4,13 @@
             <Icon v="language"/>
             <T>links.languageVersions</T>
         </h2>
-        <ul class="list-unstyled">
-            <li v-for="(options, locale) in locales" :key="locale" v-if="locale !== config.locale">
+        <ul class="list-unstyled" style="column-count: 2;">
+            <li v-for="(options, locale) in locales" :key="locale" v-if="locale !== config.locale" class="mb-1">
                 <a :href="options.url">
                     <Icon v="long-arrow-right"/>
+                    <!--<LocaleIcon :locale="options" class="me-1"/>-->
                     {{options.name}}
+                    <small v-if="options.extra" class="text-muted">({{options.extra}})</small>
                 </a>
             </li>
             <li>

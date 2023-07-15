@@ -17,7 +17,7 @@
                         <span class="text-nowrap"><Spelling :text="link.text"/></span>
                     </template>
                 </nuxt-link>
-                <div class="nav-item flex-grow-0">
+                <div class="nav-item flex-grow-0" @mouseenter="hoverItem = null">
                     <VersionDropdown end/>
                 </div>
             </div>

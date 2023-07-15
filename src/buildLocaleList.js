@@ -1,10 +1,10 @@
-const locales = require('./locales')
+const allLocales = require('../locale/locales')
 
 module.exports = (current, includeUnpublished = false) => {
     const d = {};
-    for (let [code, name, url, published] of locales) {
-        if (published || current === code || includeUnpublished) {
-            d[code] = {name, url, published, code};
+    for (let locale of allLocales) {
+        if (locale.published || current === locale.code || includeUnpublished) {
+            d[locale.code] = locale;
         }
     }
 
