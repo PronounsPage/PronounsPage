@@ -1021,12 +1021,6 @@ privacy:
             Folosim <strong>hCaptcha</strong> pentru a filtra roboții și pentru a preveni atacurile DDoS.
             Le poți citi politica lor de confidențialitate
             {https://www.hcaptcha.com/privacy=<strong>aici</strong>}.
-        adsense: >
-            Pentru a fonda proiectul acesta, arătăm reclame folosind furnizori third-party, precum <strong>Google</strong>,
-            a cărui politică de reclame o poți vedea {https://support.google.com/adwordspolicy/answer/1316548=aici}.
-            Google folosește cookies pentru a-ți arăta reclame pe baza altor site-uri vizitate.
-            Poți opta să nu mai primești reclame personalizate prin a nu accepta când ti se cere,
-            prin a-ți revoca acceptul folosind un buton de mai jos sau vizitând {https://adssettings.google.com/=Setările pentru Reclame}.
         logsBackups: >
             Înregistrările și back-up-urile sunt stocate pentru maximum 18 luni.
         gdpr: >

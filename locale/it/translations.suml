@@ -820,11 +820,6 @@ privacy:
             Utilizziamo hCaptcha per filtrare i bot e prevenire gli attacchi DDoS.
             Puoi leggere la loro politica sulla privacy
             {https://www.hcaptcha.com/privacy=qui}.
-        # TODO (not necessary, it will only show up the English version anyway)
-        ezoic: >
-            In order to fund the project we show ads using a third party technology called <strong>Ezoic</strong>.
-            You can opt-in to allow them to personalise your experience.
-            Their privacy policy is available {https://g.ezoic.net/privacy/pronouns.page=<strong>here</strong>}.
         logsBackups: >
             I registri e i backup sono conservati non più di 18 mesi.
         gdpr: >

@@ -5,6 +5,7 @@
             <p class="text-center h5">{{phkey}}</p>
             <Debug :v="adConfig"/>
         </template>
+        <div v-else-if="adConfig.waldo" class="adsbynewor" :id="adConfig.slotId"></div>
         <ins v-else-if="adConfig.adsense" class="adsbygoogle"
              style="display:block;margin-block: 1em;"
              data-ad-client="ca-pub-8518361481036191"
@@ -50,7 +51,7 @@ export default {
         return {
             active: true,
             adConfig: {
-                adsense: true,
+                waldo: true,
                 slotId,
                 adFormat,
                 adLayout,
@@ -78,7 +79,7 @@ export default {
     padding: 1em;
 }
 
-.adsbygoogle:not(:empty), .adsinternal:not(:empty) {
+.adsbygoogle:not(:empty), .adsinternal:not(:empty), .adsbynewor:not(:empty) {
     text-decoration: none;
     &:before {
         content: attr(data-label);

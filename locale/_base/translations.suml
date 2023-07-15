@@ -999,10 +999,6 @@ privacy:
             We use <strong>hCaptcha</strong> to filter out bots and prevent attacks.
             You can read their privacy policy
             {https://www.hcaptcha.com/privacy=<strong>here</strong>}.
-        ezoic: >
-            In order to fund the project we show ads using a third party technology called <strong>Ezoic</strong>.
-            You can opt-in to allow them to personalise your experience.
-            Their privacy policy is available {https://g.ezoic.net/privacy/pronouns.page=<strong>here</strong>}.
         logsBackups: >
             Logs and backups are stored for no longer than 18 months.
         gdpr: >
