@@ -14,18 +14,19 @@ pronouns:
         name: 'الضمائر القابلة للتبديل'
         description: >
             يستخدم العديد من الأشخاص غير الثنائيين أكثر من ضمير واحد بشكل قابل للتبديل
-            ولا يمانعون إذا إستدعيت عليهم بأي من الضمائر الذين اختاروها
+            ولا يمانعون إذا استدعيت عليهم بأي من الضمائر الذين اختاروها
             ويحب البعض عندما يُستعمل الضمائر بالتناوب عند الحديث
         examples: ['هو&هي', 'هم&هو', 'هم&هي']
     null:
         description: >
-            {/avoiding=Avoiding gendered forms} / {/no-pronouns=no pronouns} / {/null=null pronouns} /
-            {/pronounless=pronounless} / {/nullpronominal=nullpronominal} / {/nameself=nameself}
+            {/avoiding=الإبتعاد عن الأشكال المحددة للجنس} / {/no-pronouns=لا ضمائر} / {/null=ضمائر غير موجودة} /
+            {/pronounless=بلا ضمير} / {/nullpronominal=الأشخاص الذين لا يستخدمون الضمائر}
         history: >
-            Some people prefer not using any pronouns, instead being referred by name, initial,
-            omitting pronouns with passive voice, or restructuring the sentence.
-            See: {https://web.archive.org/web/20211214214513/https://twitter.com/lypomania/status/1290274971642544128=lypomania's guide},
-            {https://web.archive.org/web/20230326021305/https://www.lgbtqia.wiki/wiki/Nullpronominal=Nullpronominal on LGBTA Wiki}
+            إن بعض الأشخاص يفضلون عدم إستخدام أي ضمير من الضمائر، بل المناداة عليهم باستخدام إسمهم، أو إحدى الحروف الأولى من إسمهم،
+            أو باستخدام الضمائر المبنية للمجهول، أو إعادة تشكيل الجملة.
+            راجع: {https://web.archive.org/web/20211214214513/https://twitter.com/lypomania/status/1290274971642544128=دليل هوس اللمفاويات}،
+            و {https://web.archive.org/web/20230326021305/https://www.lgbtqia.wiki/wiki/Nullpronominal=صفحة ويكيبيديا المثليين عن الأشخاص الذين لا يستخدمون الضمائر}
+
         morphemes:
             pronoun_subject: '#'
             pronoun_object: '#'
@@ -46,34 +47,21 @@ pronouns:
                         - 'Her graduation starts soon'
                         - '{/:J=J}''s graduation starts soon'
             -
-                header: 'Passive voice'
+                header: 'الضمائر المبنية للمجهول'
                 normative: true
                 examples:
-                    - ['He answered the phone', 'The phone was answered']
+                    - ['هو أجاب على الهاتف', 'تم الرد على الهاتف']
                     -
                         - 'Wen takes good care of her cat'
                         - 'Wen''s cat is well cared for'
             -
-                header: 'Rephrasing the sentence (circumlocution)'
+                header: 'إزالة الضمائر غير الضرورية'
                 normative: true
                 examples:
-                    - ['Lior did it all by himself', 'Lior did it all without any help']
-                    - ['Gael talks in his sleep', 'Gael talks while sleeping']
-            -
-                header: 'Replacing a pronoun with a descriptive noun or phrase'
-                normative: true
-                examples:
-                    - ['She landed the plane safely', 'The pilot landed the plane safely']
-                    - ['This is Lea, she is into painting', 'This is Lea. My friend is into painting']
-                    - ['She argues that…', 'The person who started this discussion argues that…']
-            -
-                header: 'Dropping pronouns'
-                normative: true
-                examples:
-                    - ['Did you buy Tex her gift?', 'Did you buy Tex a gift?']
-                    - ['Yes, I bought it for her. I will give it to her tomorrow.', 'Yes, I bought it. I will give it tomorrow.']
+                    - ['هل إشتريت/ي لعائشة هَدِيَتهَا؟', 'هل إشتريت/ي لعائشة هدية؟']
+                    - ['نعم، لقد اشتريتها. سوف أعطي لها الهدية غدًا', 'نعم، لقد اشتريتها. سوف تعطى غدًا']
     emoji:
-        description: 'Emojiself pronouns'
+        description: 'الضمائر بالرموز التعبيرية'
         history: '{https://lgbta.wikia.org/wiki/Emojiself_Pronouns=Emojiself} pronouns are intended for online communication and not supposed to be pronounced.'
         morphemes:
             pronoun_subject: '#'
@@ -93,7 +81,7 @@ pronouns:
             - 'Person B uses {/she=she/her}, so when she talks about person A, she uses “she/her” to refer to her.'
             - 'Person C uses {/ze=ze/hir} interchangeably with {/fae=fæ/fær}, so when ze talks about person A, fea uses either ze/hir or fæ/fær to refer to fær.'
     slashes: true
-    others: 'Other pronouns'
+    others: 'الضمائر الأخرى'
 
 pronunciation:
     enabled: true
@@ -105,14 +93,14 @@ pronunciation:
 
 sources:
     enabled: true
-    route: 'sources'
+    route: 'المصادر'
     submit: true
     mergePronouns: {}
-    extraTypes: ['avoiding', 'nounself']
+    extraTypes: ['الإبتعاد عن', 'nounself']
 
 nouns:
     enabled: true
-    route: 'dictionary'
+    route: 'القاموس'
     collapsable: false
     plurals: true
     pluralsRequired: false
@@ -121,7 +109,7 @@ nouns:
     templates: true
 
 community:
-    route: 'terminology'
+    route: 'المصطلح'
 
 inclusive:
     enabled: false
@@ -130,18 +118,18 @@ terminology:
     enabled: true
     published: true
     categories:
-        - 'sexual orientation'
-        - 'romantic orientation'
+        - 'التوجه الجنسي'
+        - 'التوجه الرومانسي'
         - 'tertiary orientation'
-        - 'gender'
-        - 'gender expression'
-        - 'relationship model'
-        - 'language'
-        - 'attraction'
-        - 'politics'
-        - 'prejudice'
+        - 'الجنس'
+        - 'التعبير الجنسي'
+        - 'نموذج العلاقة'
+        - 'اللغة'
+        - 'الانجذاب'
+        - 'السياسة'
+        - 'الحكم المسبق'
 
-    route: 'terminology'
+    route: 'المصطلحات'
 
 names:
     enabled: false
@@ -166,19 +154,19 @@ english:
 
 faq:
     enabled: true
-    route: 'faq'
+    route: 'الأسئلة الشائعة'
 
 links:
     enabled: true
     split: false
-    route: 'links'
-    blogRoute: 'blog'
+    route: 'الروابط'
+    blogRoute: 'مدوّنة'
     links:
         -
             icon: 'globe-europe'
             url: 'https://web.archive.org/web/20220928213020/http://pronoun.is/'
             headline: 'Pronoun.is'
-            extra: '– inspiration for this website.'
+            extra: '- مصدر إلهام هذا الموقع'
     academic: []
     mediaGuests: []
     mediaMentions: []
@@ -189,42 +177,42 @@ links:
 
 contact:
     enabled: true
-    route: 'contact'
+    route: 'التواصل'
     team:
         enabled: true
-        route: 'team'
+        route: 'الفريق'
 
 support:
     enabled: true
 
 user:
     enabled: true
-    route: 'account'
-    termsRoute: 'terms'
-    privacyRoute: 'privacy'
+    route: 'الحساب'
+    termsRoute: 'الشروط'
+    privacyRoute: 'الخصوصية'
 
 profile:
     enabled: true
     editorEnabled: true
     defaultWords:
         -
-            header: 'Honorifics'
-            values: ['[no honorific]', 'mx.', 'mr.', 'ms.', 'sir', 'ma"am', 'madam', 'sai', 'mir', 'shazam', 'zam', 'comrade']
+            header: 'الألقاب'
+            values: ['[من غير لقب]', 'السيد', 'السيدة', 'سيدِّي', 'سيدَّتي']
         -
-            header: 'Person and family descriptions'
-            values: ['person', 'man', 'woman', 'lady', 'dude', 'enby', 'boy', 'girl', 'buddy', 'pal', 'bro', 'sis', 'sib']
+            header: 'الوصف'
+            values: ['شخص', 'رجل', 'امرأة', 'بنت', 'صاح', 'ولد', 'صديقي', 'صديقتي', 'أخي', 'أختي']
         -
-            header: 'Compliments'
-            values: ['pretty', 'handsome', 'cute', 'hot', 'sexy']
+            header: 'المجاملات'
+            values: ['حلوة','لطيفة', 'جذاب', 'جذابة', 'حلو']
         -
-            header: 'Relationship descriptions'
-            values: ['friend', 'partner', 'boyfriend', 'girlfriend', 'enbyfriend', 'joyfriend', 'husband', 'wife', 'kissmate', 'darling', 'beloved', 'boo']
+            header: 'العلاقات'
+            values: ['صديقي', 'صديقتي', 'أخي', 'أختي', 'حبيبي', 'حبيبتي', 'زوج', 'زوجة']
     flags:
-        defaultPronoun: 'they'
+        defaultPronoun: 'هو'
 
 calendar:
     enabled: true
-    route: 'calendar'
+    route: 'اليومية'
 
 census:
     enabled: false
@@ -232,3 +220,4 @@ census:
 redirects: []
 
 api: ~
+
