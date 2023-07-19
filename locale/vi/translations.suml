@@ -757,6 +757,10 @@ profile:
         email:
             subject: 'Cảnh báo nội dung đã được áp dụng trên hồ sơ của bạn'
             content: 'Một mod đã thêm các cảnh báo nội dung sau cho thẻ của bạn:'
+    banner: >
+        Bạn có thể sử dụng trang web này để tạo một thẻ cá nhân với những tên, đại từ, từ nhận dạng, cờ tự hào, v.v. của
+        mình – sau đó bạn có thể liên kết thẻ này trong tiểu sử (bio) hoặc dưới phần chữ ký trong email. Đây là một cách
+        đơn giản để cho mọi người biết họ nên xưng hô với bạn như thế nào đó!
 
 share: 'Chia sẻ'
 
@@ -1016,6 +1020,7 @@ images:
 
 error:
     generic: 'Đã xảy ra lỗi. Vui lòng thử lại…'
+    invalidImage: 'Ảnh này có vẻ không đúng. Hãy kiểm tra rằng đây là tệp ảnh hợp lệ dưới 10 MB.'
 
 captcha:
     reason: 'Vui lòng chứng minh bạn không phải là robot để giảm thiểu các cuộc tấn công DDoS và thư rác.'
@@ -1427,6 +1432,7 @@ calendar:
         wrath_month: 'Tháng Thịnh nộ Đồng tính'
         lesbian_aunts_day: 'Ngày Các dì Đồng tính'
         aromantic_visibility_day: 'Ngày Hiện diện Người Phi ái'
+        nonmonogamy_visibility_day: '{https://www.dayofvisibility.com/=Ngày Hiện diện người phi đơn ái}'
     banner: 'Chúng tôi đang kỉ niệm/tưởng nhớ'
     celebrating_custom: 'được kỉ niệm'
     celebrating_day: 'được tổ chức vào ngày'
@@ -1439,6 +1445,8 @@ calendar:
         list: 'danh sách sự kiện'
     link: 'Link'
     full: 'Lịch đầy đủ'
+    start: 'khởi điểm'
+    onlyFirstDays: 'phiên bản chỉ có những ngày đầu tiên của các sự kiện dài được đánh dấu'
 
 ukraine:
     header: 'Chúng tôi luôn sát cánh với Ukraine trong thời điểm hoạn nạn.'
