@@ -12,8 +12,13 @@ const year = Day.today().year;
 const fetchEvents = async () => {
     const events = [];
 
-    const html = new JSDOM(await (await fetch('https://miastamaszerujace.pl/')).text());
-    const eventsImgs = html.window.document.querySelectorAll('img[src="https://miastamaszerujace.pl/wp-content/uploads/2021/11/Zasob-6@4x.png"]');
+    const html = await (await fetch('https://miastamaszerujace.pl/')).text();
+    const dom = new JSDOM(html
+        // manual fixes for irregular HTML
+        .replace(new RegExp('ref=newsfeed</a><br /><b>', 'g'), '</a></p><p><b>')
+        .replace(new RegExp('<span style="font-weight: 400;">(.*?)</span>', 'g'), '$1')
+    );
+    const eventsImgs = dom.window.document.querySelectorAll('img[src="https://miastamaszerujace.pl/wp-content/uploads/2021/11/Zasob-6@4x.png"]');
     for (let eventImg of eventsImgs) {
         const p = eventImg.closest('p');
         if (p.textContent.includes('Daty kolejnych')) { continue; }
