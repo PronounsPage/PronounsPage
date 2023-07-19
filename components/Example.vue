@@ -10,6 +10,7 @@
         <template v-if="config.pronunciation.enabled && pronunciation && pronoun.pronounceable && example.pronounce(pronoun)">
             <a v-for="(pLink, name) in pronunciationLinks"
                class="mr-2"
+               dir="ltr"
                :href="pLink"
                @click.prevent="pronounce(pLink)">
                 <Icon v="volume"/><sub v-if="name">{{name}}</sub>

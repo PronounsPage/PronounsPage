@@ -26,69 +26,44 @@ pronouns:
             أو باستخدام الضمائر المبنية للمجهول، أو إعادة تشكيل الجملة.
             راجع: {https://web.archive.org/web/20211214214513/https://twitter.com/lypomania/status/1290274971642544128=دليل هوس اللمفاويات}،
             و {https://web.archive.org/web/20230326021305/https://www.lgbtqia.wiki/wiki/Nullpronominal=صفحة ويكيبيديا المثليين عن الأشخاص الذين لا يستخدمون الضمائر}
-
-        morphemes:
-            pronoun_subject: '#'
-            pronoun_object: '#'
-            possessive_determiner: '#''s'
-            possessive_pronoun: '#''s'
-            reflexive: '#self'
-        examples: [':Andrea', ':S']
-        template: 'Open one of the examples and simply replace the name/initial in the URL with your own.'
-        routes: ['avoiding']
         ideas:
-            -
-                header: 'Use names or initials instead of pronouns'
-                normative: true
-                examples:
-                    - ['I talked to him yesterday', 'I talked to {/:Sky=Sky} yesterday']
-                    - ['She is really beautiful', '{/:Soph=Soph} is really beautiful']
-                    -
-                        - 'Her graduation starts soon'
-                        - '{/:J=J}''s graduation starts soon'
             -
                 header: 'الضمائر المبنية للمجهول'
                 normative: true
                 examples:
                     - ['هو أجاب على الهاتف', 'تم الرد على الهاتف']
                     -
-                        - 'Wen takes good care of her cat'
-                        - 'Wen''s cat is well cared for'
+                        - 'مريم تعتني بقطتها جيدًا'
+                        - 'قطة مريم تحظى برعاية جيدة'
             -
                 header: 'إزالة الضمائر غير الضرورية'
                 normative: true
                 examples:
                     - ['هل إشتريت/ي لعائشة هَدِيَتهَا؟', 'هل إشتريت/ي لعائشة هدية؟']
                     - ['نعم، لقد اشتريتها. سوف أعطي لها الهدية غدًا', 'نعم، لقد اشتريتها. سوف تعطى غدًا']
-    emoji:
-        description: 'الضمائر بالرموز التعبيرية'
-        history: '{https://lgbta.wikia.org/wiki/Emojiself_Pronouns=Emojiself} pronouns are intended for online communication and not supposed to be pronounced.'
-        morphemes:
-            pronoun_subject: '#'
-            pronoun_object: '#'
-            possessive_determiner: '#''s'
-            possessive_pronoun: '#''s'
-            reflexive: '#self'
-        examples: ['💫', '💙']
-        template: 'Open one of the examples and simply replace the emoji in the URL with your own.'
+    emoji: false
     mirror:
-        route: 'mirror'
-        name: 'Mirror pronouns / Mirrorpronominal'
+        route: 'مرآة'
+        name: 'ضمائر المرآة'
         description: >
-            A person who uses mirror pronouns wants to be referred to with the same pronouns as the person talking.
+            الشخص الذي يستخدم ضمائر المرآة يريد أن يشار إليه بنفس الضمائر الذي يستخدمها الشخص الذي يتكلم.
         example:
-            - 'Person A uses mirror pronouns.'
-            - 'Person B uses {/she=she/her}, so when she talks about person A, she uses “she/her” to refer to her.'
-            - 'Person C uses {/ze=ze/hir} interchangeably with {/fae=fæ/fær}, so when ze talks about person A, fea uses either ze/hir or fæ/fær to refer to fær.'
-    slashes: true
+            - 'الشخص (أ) يستخدم ضمائر المرآة.'
+            - 'الشخص (ب) تستخدم {/هي=هي/لها}، لذا عندما تتحدث عن الشخص (أ) تستخدم  الضمائر "هي/لها" للإشارة إليها.'
+            - 'الشخص (ج) يستخدم {/هو=هو/له}، لذا عندما يتحدث عن الشخص (أ) يستخدم  الضمائر "هو/له" للإشارة إليه.'
+    slashes: false
     others: 'الضمائر الأخرى'
 
 pronunciation:
     enabled: true
     voices:
-        GB:
-            language: 'en-GB'
-            voice: 'Emma'
+        AR:
+            language: 'arb'
+            voice: 'Zeina'
+            engine: 'standard'
+        AE:
+            language: 'ar-AE'
+            voice: 'Hala'
             engine: 'neural'
 
 sources:
@@ -109,7 +84,7 @@ nouns:
     templates: true
 
 community:
-    route: 'المصطلح'
+    route: 'المجتمع'
 
 inclusive:
     enabled: false
@@ -120,7 +95,7 @@ terminology:
     categories:
         - 'التوجه الجنسي'
         - 'التوجه الرومانسي'
-        - 'tertiary orientation'
+        - 'التوجه العالي'
         - 'الجنس'
         - 'التعبير الجنسي'
         - 'نموذج العلاقة'
@@ -139,18 +114,8 @@ people:
 
 # optional, but would be nice to have
 english:
-    enabled: true
+    enabled: false
     route: 'english'
-    pronounGroups:
-        -
-            name: 'Normative forms'
-            description:
-                - >
-                    Because of the limitations of <language> grammar, or simply because they just prefer it that way,
-                    many nonbinary people decide to simply use “he” ({/on=„on”}) or “she” ({/ona=„ona”})
-                    – either the same as their gender assigned at birth or the opposite.
-                    That doesn't make them any less nonbinary! Pronouns ≠ gender.
-            table: {on: 'Masculine', ona: 'Feminine'}
 
 faq:
     enabled: true
@@ -180,7 +145,7 @@ contact:
     route: 'التواصل'
     team:
         enabled: true
-        route: 'الفريق'
+        route: 'الجماعية'
 
 support:
     enabled: true
@@ -200,10 +165,10 @@ profile:
             values: ['[من غير لقب]', 'السيد', 'السيدة', 'سيدِّي', 'سيدَّتي']
         -
             header: 'الوصف'
-            values: ['شخص', 'رجل', 'امرأة', 'بنت', 'صاح', 'ولد', 'صديقي', 'صديقتي', 'أخي', 'أختي']
+            values: ['شخص', 'رجل', 'امرأة', 'بنت', 'صاح', 'ولد', 'صديقي', 'صديقتي',]
         -
             header: 'المجاملات'
-            values: ['حلوة','لطيفة', 'جذاب', 'جذابة', 'حلو']
+            values: ['حلوة','لطيف','لطيفة', 'جذاب', 'جذابة', 'حلو']
         -
             header: 'العلاقات'
             values: ['صديقي', 'صديقتي', 'أخي', 'أختي', 'حبيبي', 'حبيبتي', 'زوج', 'زوجة']
