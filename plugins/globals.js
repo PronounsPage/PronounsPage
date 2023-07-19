@@ -68,7 +68,7 @@ export default ({ app, store }) => {
     };
 
     try {
-        Settings.defaultLocale = config.locale;
+        Settings.defaultLocale = config.intlLocale || config.locale;
         DateTime.now().toFormat('y-MM-dd HH:mm'); // test if locale is supported by luxon
     } catch {
         Settings.defaultLocale = 'en';

@@ -1,4 +1,5 @@
 locale: 'ua'
+intlLocale: 'uk-UA'
 
 header: true
 
