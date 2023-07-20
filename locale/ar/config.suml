@@ -61,10 +61,10 @@ pronunciation:
             language: 'arb'
             voice: 'Zeina'
             engine: 'standard'
-        AE:
-            language: 'ar-AE'
-            voice: 'Hala'
-            engine: 'neural'
+        # AE:
+        #     language: 'ar-AE'
+        #     voice: 'Hala'
+        #     engine: 'neural'
 
 sources:
     enabled: true
@@ -84,7 +84,7 @@ nouns:
     templates: true
 
 community:
-    route: 'المجتمع'
+    route: 'المصطلحات'
 
 inclusive:
     enabled: false

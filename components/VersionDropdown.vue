@@ -13,6 +13,7 @@
             <template v-slot:toggle>
                 <Icon v="language"/>
                 {{locales[config.locale].name}}
+                <small v-if="locales[config.locale].extra" class="text-muted">({{locales[config.locale].extra}})</small>
             </template>
 
             <template v-slot:menu>

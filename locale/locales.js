@@ -16,7 +16,7 @@ module.exports = [
     {code: 'sv',  name: 'Svenska',                     url: 'https://sv.pronouns.page',    published: true,       symbol: 'å',       family: 'germanic'},
     {code: 'tr',  name: 'Türkçe',                      url: 'https://tr.pronouns.page',    published: false,      symbol: 'ş',       family: 'turkic'},
     {code: 'vi',  name: 'Tiếng Việt',                  url: 'https://vi.pronouns.page',    published: true,       symbol: 'ớ',       family: 'vietic'},
-    {code: 'ar',  name: 'اَلْعَرَبِيَّةُ',                     url: 'https://ar.pronouns.page',    published: false,      symbol: 'ش',       family: 'semitic'},
+    {code: 'ar',  name: 'العربية', extra: 'الفصحى',    url: 'https://ar.pronouns.page',    published: false,      symbol: 'ش',       family: 'semitic'},
     {code: 'ru',  name: 'Русский',                     url: 'https://ru.pronouns.page',    published: true,       symbol: 'й',       family: 'slavic'},
     {code: 'ua',  name: 'Українська',                  url: 'https://ua.pronouns.page',    published: true,       symbol: 'ї',       family: 'slavic'},
     {code: 'ja',  name: '日本語',                       url: 'https://ja.pronouns.page',    published: true,       symbol: 'の',      family: 'japonic'},
