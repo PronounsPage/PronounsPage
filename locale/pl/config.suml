@@ -1592,16 +1592,6 @@ links:
             url: 'https://facebook.com/slownikempatyczny'
             headline: 'Słownik Empatyczny Języka Polskiego'
         -
-            icon: 'newspaper'
-            url: 'https://www.facebook.com/absurdalnikmlem'
-            headline: 'Absurdalnik Mlem!'
-            extra: ' – zin promujący lekką i absurdalną fantastykę; ma politykę umieszczania zaimków w bio.'
-        -
-            icon: 'newspaper'
-            url: 'https://whosome.pl/redakcja/'
-            headline: 'Whosome'
-            extra: ' – portal poświęcony Doctor Who i popkulturze; ma politykę umieszczania zaimków w bio.'
-        -
             icon: 'user-friends'
             url: 'https://www.facebook.com/centrum.rownik/posts/158108032840650'
             headline: 'Centrum Równik'
@@ -1619,10 +1609,6 @@ links:
             icon: 'newspaper'
             url: 'https://babaodpolskiego.pl/'
             headline: 'Baba od polskiego'
-        -
-            icon: 'books'
-            url: 'https://grupawydawniczaalpaka.pl/'
-            headline: 'Grupa Wydawnicza Alpaka'
         -
             icon: 'books'
             url: 'https://przewodnikpomnogosci.pl/'
