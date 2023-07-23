@@ -1359,7 +1359,7 @@ calendar:
         autumn_testing_week: 'Осінній тиждень тестування на ВІЛ в Європі'
         sex_worker_violence_day: 'Міжнародний день за припинення насилля проти секс-працівників'
         hiv_aging_awareness_day: 'День обізнаності про ВІЛ, СНІД та старіння'
-
+        nonmonogamy_visibility_day: '{https://www.dayofvisibility.com/=День видимості немоногамії}'
     banner: 'Ми святкуємо'
     celebrating_custom: 'святкується'
     celebrating_day: 'святкується'
@@ -1372,6 +1372,8 @@ calendar:
         list: 'Список подій'
     link: 'Посилання'
     full: 'Повний календар'
+    onlyFirstDays: 'версія, в якій відмічені тільки перші дні довгих подій'
+    start: 'початок'
 
 flags_alt:
     Progress_Pride_: >
