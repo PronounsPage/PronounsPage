@@ -5,7 +5,7 @@
             <p class="text-center h5">{{phkey}}</p>
             <Debug :v="adConfig"/>
         </template>
-        <div v-else-if="adConfig.waldo" class="adsbynewor" :id="adConfig.slotId"></div>
+        <div v-else-if="adConfig.waldo" class="adsbynewor" :id="'waldo-tag-' + adConfig.slotId"></div>
         <ins v-else-if="adConfig.adsense" class="adsbygoogle"
              style="display:block;margin-block: 1em;"
              data-ad-client="ca-pub-8518361481036191"

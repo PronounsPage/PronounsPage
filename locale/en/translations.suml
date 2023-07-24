@@ -1164,8 +1164,8 @@ privacy:
             In order to fund the project we show ads using third party vendors, including <strong>Newor Media</strong>,
             whose privacy policy is available {https://newormedia.com/privacy-policy=here}.
             It uses cookies that enable it to serve ads to our users based on previous visits to our site and other sites.
-            You may opt out of personalised advertising by not giving your consent when prompted,
-            by !!!TODO implement!!! revoking your consent using a button below, or by visiting {https://adssettings.google.com/=Ads Settings}.
+            You may opt out of personalised advertising by not giving your consent when prompted
+            or by clicking on the “Privacy” button in the right bottom corner of the page.
         logsBackups: >
             Logs and backups are stored for no longer than 18 months.
         gdpr: >
