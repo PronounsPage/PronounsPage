@@ -146,7 +146,7 @@
         </section>
 
         <section>
-            <OpinionLegend :custom="profile.opinions"/>
+            <OpinionLegend :custom="profile.opinions" :used="usedOpinions"/>
         </section>
     </div>
 </template>
@@ -257,6 +257,13 @@
                 if (this.profile.pronouns.length && this.config.pronouns.enabled) { c++; }
                 if (this.profile.links.length) { c++; }
                 return c;
+            },
+            usedOpinions() {
+                return new Set([
+                    ...this.profile.names.map(r => r.opinion),
+                    ...this.profile.pronouns.map(r => r.opinion),
+                    ...this.profile.words.flat().map(c => c.values).flat().map(r => r.opinion),
+                ]);
             },
         },
     };

@@ -1,7 +1,7 @@
 <template>
     <div>
         <ul class="list-inline small text-muted text-center mx-4">
-            <li v-for="(opinion, key) in opinions" class="list-inline-item">
+            <li v-for="(opinion, key) in opinions" v-if="!used || used.has(key)" class="list-inline-item">
                 <Icon :v="opinion.icon"/>
                 =
                 <T>profile.opinion.{{key}}</T>
@@ -11,7 +11,7 @@
             <li class="list-inline-item">
                 <T>profile.opinions.custom</T>
             </li>
-            <li v-for="(opinion, key) in custom" class="list-inline-item">
+            <li v-for="(opinion, key) in custom" v-if="!used || used.has(key)" class="list-inline-item">
                 <Icon :v="opinion.icon"/>
                 =
                 {{opinion.description}}
@@ -26,6 +26,7 @@ import opinions from '../src/opinions';
 export default {
     props: {
         custom: { 'default': () => { return {} }},
+        used: {},
     },
     data() {
         return {
