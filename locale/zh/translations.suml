@@ -1034,6 +1034,8 @@ calendar: # TODO
         list: 'Events list'
     link: '鏈接'
     full: '完整日曆'
+    start: '开始'
+    onlyFirstDays: '仅标记了长事件的第一天的版本'
 
 ukraine:
     header: '我們支持烏克蘭。'
