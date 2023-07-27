@@ -437,7 +437,6 @@ user:
             action: '更改電郵地址'
             invalid: '無效電子郵件'
             taken: '這個電子郵件已被使用。'
-        admin: '管理員'
     logout: '登出'
     avatar:
         header: '頭像'

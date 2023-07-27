@@ -61,7 +61,10 @@
                         <ImageUploader small @uploaded="uploaded" sizes="avatar"/>
                     </div>
                     <p v-if="$isGranted('panel') || $isGranted('users')">
-                        <nuxt-link to="/admin" class="badge bg-primary text-white"><T>user.account.admin</T></nuxt-link>
+                        <nuxt-link to="/admin" class="badge bg-primary text-white">
+                            <Icon v="collective-logo.svg" class="inverted"/>
+                            <T>contact.team.member</T>
+                        </nuxt-link>
                     </p>
                 </div>
                 <div class="mx-2 flex-grow-1">

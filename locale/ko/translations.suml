@@ -525,7 +525,6 @@ user:
             action: '이메일 바꾸기'
             invalid: '잘못된 이메일 주소.'
             taken: '이 주소는 이미 가졌습니다.'
-        admin: '관리자'
     logout: '로그 아웃'
     avatar:
         header: '아바타'

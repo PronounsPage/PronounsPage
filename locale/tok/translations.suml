@@ -372,7 +372,6 @@ user:
             action: 'Change email'
             invalid: 'Invalid email address.'
             taken: 'This address is taken.'
-        admin: 'wawa'
     logout: 'o weka tan ilo'
     avatar:
         header: 'sitelen'

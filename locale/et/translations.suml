@@ -567,7 +567,6 @@ user:
             action: 'Muuda e-posti'
             invalid: 'Sobimatu e-posti aadress.'
             taken: 'See aadress on võetud.'
-        admin: 'Admin'
     logout: 'Logi välja'
     avatar:
         header: 'Avatar'

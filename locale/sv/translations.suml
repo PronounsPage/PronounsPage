@@ -526,7 +526,6 @@ user:
             action: 'Ändra e-postadress'
             invalid: 'Ogiltig e-postadress.'
             taken: 'Den här e-postadressen är tagen.'
-        admin: 'Admin'
     logout: 'Logga ut'
     avatar:
         header: 'Avatar'

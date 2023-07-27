@@ -500,7 +500,6 @@ user:
             action: 'Ŝanĝi'  # TODO more explicitly "Change email"
             invalid: 'Nevalida retpoŝtadreso.'
             taken: 'La retpoŝtadreso jam estas uzata.'
-        admin: 'Admin'
     logout: 'Elsaluti'
     avatar:
         header: 'Avatar'
@@ -642,7 +641,7 @@ privacy:
     header: 'Privacy Policy'  # TODO
 
 admin:
-    header: 'Admin panel'
+    header: 'Team panel'
     user:
         user: 'User'
         createdAt: 'Registration date'

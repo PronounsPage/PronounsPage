@@ -618,7 +618,6 @@ user:
             action: 'Schimbă emailul'
             invalid: 'Adresa de email nu este validă.'
             taken: 'Această adresă de email este deja folosită.'
-        admin: 'Admin'
     logout: 'Deconectează-te'
     avatar:
         header: 'Avatar'

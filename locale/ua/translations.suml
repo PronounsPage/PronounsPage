@@ -638,7 +638,6 @@ user:
             action: 'Змінити'  # TODO more explicitly "Change email"
             invalid: 'Невірна адреса електронної пошти.'
             taken: 'Адреса цієї електронної пошти вже зайнята.'
-        admin: 'Адмін'
     logout: 'Вихід'
     qr:
         download: 'Завантажити QR код'

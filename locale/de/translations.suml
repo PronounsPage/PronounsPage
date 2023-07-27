@@ -506,7 +506,6 @@ user:
             action: 'E-Mail Ändern'
             invalid: 'Ungültige E-Mail Adresse.'
             taken: 'Diese Adresse ist vergeben.'
-        admin: 'Admin'
     logout: 'Ausloggen'
     avatar:
         header: 'Avatar'

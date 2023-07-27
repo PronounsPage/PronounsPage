@@ -417,7 +417,6 @@ user:
             action: 'Change email'
             invalid: 'Invalid email address.'
             taken: 'This address is taken.'
-        admin: 'Admin'
     logout: 'Log out'
     avatar:
         header: 'Avatar'

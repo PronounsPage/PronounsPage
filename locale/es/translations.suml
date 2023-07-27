@@ -553,7 +553,6 @@ user:
             action: 'Cambiar dirección de correo'
             invalid: 'Dirección de correo inválida.'
             taken: 'Esta dirección ya está en uso.'
-        admin: 'Admin'
     logout: 'Cerrar sesión'
     avatar:
         header: 'Avatar'

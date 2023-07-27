@@ -454,7 +454,6 @@ user:
             action: 'E-mail wijzigen'
             invalid: 'Ongeldig e-mailadres.'
             taken: 'Dit adres is al in gebruik.'
-        admin: 'Admin'
     logout: 'Uitloggen'
     avatar:
         header: 'Avatar'

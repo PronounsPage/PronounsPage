@@ -486,7 +486,6 @@ user:
             action: 'Changer d''email'
             invalid: 'Adresse mail invalide.'
             taken: 'Cette adresse est déjà utilisée.'
-        admin: 'Administrateur'
     logout: 'Se déconnecter'
     avatar:
         header: 'Avatar'

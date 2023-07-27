@@ -396,7 +396,6 @@ user:
             action: 'Değiştirme'
             invalid: 'Geçersiz e-posta adresi.'
             taken: 'Bu e-posta adresi alınmış.'
-        admin: 'Yönetici'
     logout: 'Çıkış yap'
     avatar:
         header: 'Avatar'
@@ -663,7 +662,7 @@ privacy:
     header: 'Gizlilik Politikası'
 
 admin:
-    header: 'Admin Paneli'
+    # header: 'Admin Paneli'
     user:
         user: 'Kullanıcı'
         createdAt: 'Registration date'

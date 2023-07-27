@@ -463,7 +463,6 @@ user:
             action: 'Endre e-post'
             invalid: 'Ugyldig e-postaddresse.'
             taken: 'Denne adressen er tatt.'
-        admin: 'Admin'
     logout: 'Logg ut'
     avatar:
         header: 'Avatar'

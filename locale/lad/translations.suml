@@ -422,7 +422,6 @@ user:
             action: 'Trokar adreso de posta'
             invalid: 'Adreso de posta enfirmo.'
             taken: 'Este adreso ya esta en uzo.'
-        admin: 'Admin'
     logout: 'Salir'
     avatar:
         header: 'Avatar'

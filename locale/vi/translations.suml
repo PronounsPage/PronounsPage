@@ -568,7 +568,6 @@ user:
             action: 'Thay đổi email'
             invalid: 'Email không hợp lệ.'
             taken: 'Địa chỉ này đã được sử dụng.'
-        admin: 'Admin'
     logout: 'Đăng xuất'
     avatar:
         header: 'Ảnh đại diện'

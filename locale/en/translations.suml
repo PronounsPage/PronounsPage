@@ -739,7 +739,6 @@ user:
             action: 'Change email'
             invalid: 'Invalid email address.'
             taken: 'This address is taken.'
-        admin: 'Admin'
     logout: 'Log out'
     avatar:
         header: 'Avatar'
@@ -1181,7 +1180,7 @@ privacy:
         revoke: 'Revoke personalised ads consent'
 
 admin:
-    header: 'Admin panel'
+    header: 'Team panel'
     user:
         user: 'User'
         createdAt: 'Registration date'

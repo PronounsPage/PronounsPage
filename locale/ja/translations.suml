@@ -455,7 +455,6 @@ user:
             action: 'メールアドレスを変更'
             invalid: '無効なメールアドレス'
             taken: 'このメールアドレスは利用できません。'
-        admin: '管理者'
     logout: 'ログアウト'
     avatar:
         header: 'プロフィール写真'

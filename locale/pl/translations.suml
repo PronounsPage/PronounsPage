@@ -1305,7 +1305,6 @@ user:
             action: 'Zmień email'
             invalid: 'Nieprawidłowy adres email.'
             taken: 'Ten adres jest zajęty.'
-        admin: 'Adminie'
     logout: 'Wyloguj'
     avatar:
         header: 'Avatar'
@@ -1781,7 +1780,7 @@ privacy:
             Twoje dane osobowe są chronione przez RODO, co oznacza, że masz prawo
             do wglądu, poprawy, aktualizacji i usunięcia Twoich danych, które przechowujemy.
 admin:
-    header: 'Panel adminia'
+    header: 'Panel kolektywu'
     user:
         user: 'Użytkownicze'
         createdAt: 'Data rejestracji'
