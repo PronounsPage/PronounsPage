@@ -637,4 +637,16 @@ router.get('/admin/timesheets', handleErrorAsync(async (req, res) => {
     return res.json(timesheetsByUsername);
 }));
 
+router.get('/admin/audit-log/:username/:id', handleErrorAsync(async (req, res) => {
+    if (!req.isGranted('*')) {
+        return res.status(401).json({error: 'Unauthorised'});
+    }
+
+    return res.json(await req.db.all(SQL`
+        SELECT * FROM audit_log
+        WHERE username = ${req.params.username} OR userId = ${req.params.id}
+        ORDER BY id DESC
+    `));
+}));
+
 export default router;

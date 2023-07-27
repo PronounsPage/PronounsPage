@@ -462,6 +462,7 @@ router.post('/user/change-username', handleErrorAsync(async (req, res) => {
     }
 
     if (req.body.username.length < 4 || req.body.username.length > 16 || !req.body.username.match(usernameRegex)) {
+        await auditLog(req, 'auth/change_username_invalid', {requested: req.body.username});
         return res.json({ error: 'user.account.changeUsername.invalid' });
     }
 
@@ -469,12 +470,15 @@ router.post('/user/change-username', handleErrorAsync(async (req, res) => {
 
     const dbUser = await req.db.get(SQL`SELECT * FROM users WHERE usernameNorm = ${normalise(req.body.username)}`);
     if (dbUser && dbUser.id !== req.user.id) {
+        await auditLog(req, 'auth/change_username_taken', {requested: req.body.username});
         return res.json({ error: 'user.account.changeUsername.taken' })
     }
 
     await req.db.get(SQL`UPDATE users SET username = ${req.body.username}, usernameNorm = ${normalise(req.body.username)} WHERE id = ${req.user.id}`);
 
     await resetCards(req.db, req.user.id);
+
+    await auditLog(req, 'auth/changed_username', {newUsername: req.body.username});
 
     return res.json({token: await issueAuthentication(req.db, req.user)});
 }));

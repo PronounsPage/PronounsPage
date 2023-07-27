@@ -351,6 +351,7 @@ export default {
 
             routes.push({ path: '/admin/users', component: resolve(__dirname, 'routes/adminUsers.vue') });
             routes.push({ path: '/admin/profiles', component: resolve(__dirname, 'routes/adminProfiles.vue') });
+            routes.push({ path: '/admin/audit-log/:username/:id', component: resolve(__dirname, 'routes/adminAuditLog.vue') });
 
             routes.push({ path: '/admin/timesheets', component: resolve(__dirname, 'routes/adminTimesheets.vue') });
             routes.push({ path: '/admin/timesheets/overview', component: resolve(__dirname, 'routes/adminTimesheetsOverview.vue') });
