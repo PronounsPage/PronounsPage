@@ -21,7 +21,7 @@
                      pills showheaders navclass="mb-3 border-bottom-0">
                 <template v-slot:admin-header>
                     <Icon v="user-cog"/>
-                    Admin section
+                    Team section
                 </template>
                 <template v-slot:admin>
                     <p class="small text-muted mb-0">
