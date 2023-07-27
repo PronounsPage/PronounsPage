@@ -2,6 +2,7 @@ import { Router } from 'express';
 import SQL from "sql-template-strings";
 import {ulid} from "ulid";
 import {clearKey, handleErrorAsync} from "../../src/helpers";
+import auditLog from '../audit';
 
 const approve = async (db, id) => {
     const { base_id } = await db.get(SQL`SELECT base_id FROM sources WHERE id=${id}`);
@@ -98,9 +99,11 @@ router.post('/sources/submit', handleErrorAsync(async (req, res) => {
             ${req.user ? req.user.id : null}, ${req.body.base}
         )
     `);
+    await auditLog(req, 'sources/submitted', {...req.body});
 
     if (req.isGranted('sources')) {
         await approve(req.db, id);
+        await auditLog(req, 'sources/approved', {id});
     }
 
     return res.json('ok');
@@ -117,6 +120,8 @@ router.post('/sources/hide/:id', handleErrorAsync(async (req, res) => {
         WHERE id = ${req.params.id}
     `);
 
+    await auditLog(req, 'sources/hidden', {id: req.params.id});
+
     return res.json('ok');
 }));
 
@@ -126,6 +131,8 @@ router.post('/sources/approve/:id', handleErrorAsync(async (req, res) => {
     }
 
     await approve(req.db, req.params.id);
+
+    await auditLog(req, 'sources/approved', {id: req.params.id});
 
     return res.json('ok');
 }));
@@ -140,6 +147,8 @@ router.post('/sources/remove/:id', handleErrorAsync(async (req, res) => {
         SET deleted=1
         WHERE id = ${req.params.id}
     `);
+
+    await auditLog(req, 'sources/removed', {id: req.params.id});
 
     return res.json('ok');
 }));

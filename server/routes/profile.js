@@ -12,6 +12,7 @@ import {downgradeToV1, upgradeToV2} from "../profileV2";
 import { colours, styles } from '../../src/styling';
 import {normaliseUrl} from "../../src/links";
 import allLocales from '../../locale/locales';
+import auditLog from '../audit';
 
 const escapeRegExp = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); // https://stackoverflow.com/a/6969486/3297012
 const normalise = s => decodeURIComponent(s.trim().toLowerCase());
@@ -527,6 +528,7 @@ router.post('/profile/save', handleErrorAsync(async (req, res) => {
     }
 
     if (req.body.username && req.user.username !== req.body.username) {
+        await auditLog(req, 'profile/username_mismatch', {intended: req.body.username, token: req.user.username});
         return res.status(401).json({error: 'Payload username does not match the token'});
     }
 
@@ -549,6 +551,7 @@ router.post('/profile/save', handleErrorAsync(async (req, res) => {
         || req.body.words.filter(c => c.values.length > 64).length > 0
         || req.body.sensitive.length > 16
     ) {
+        await auditLog(req, 'profile/form_validation_failed', {...req.body});
         return res.status(400).json({error: 'crud.validation.genericForm'});
     }
 
@@ -718,6 +721,7 @@ router.post('/profile/save', handleErrorAsync(async (req, res) => {
             INSERT INTO reports (id, userId, reporterId, isAutomatic, comment, isHandled, snapshot)
             VALUES (${ulid()}, ${req.user.id}, null, 1, ${sus.join(', ')}, 0, ${await profilesSnapshot(req.db, normalise(req.user.username), new ProfileOptions({}))});
         `);
+        await auditLog(req, 'profile/triggered_report', {...req.body});
     }
 
     if (req.body.teamName) {
@@ -726,6 +730,8 @@ router.post('/profile/save', handleErrorAsync(async (req, res) => {
     }
 
     await req.db.get(SQL`UPDATE users SET inactiveWarning = null WHERE id = ${req.user.id}`);
+
+    await auditLog(req, 'profile/updated', {...req.body, locale: global.config.locale});
 
     return res.json(await fetchProfiles(req.db, req.user.username, true));
 }));
@@ -736,6 +742,8 @@ router.post('/profile/delete/:locale', handleErrorAsync(async (req, res) => {
     }
 
     await req.db.get(SQL`DELETE FROM profiles WHERE userId = ${req.user.id} AND locale = ${req.params.locale}`);
+
+    await auditLog(req, 'profile/deleted', {locale: req.params.locale});
 
     return res.json(await fetchProfiles(req.db, req.user.username, true));
 }));
@@ -753,6 +761,12 @@ router.post('/profile/report/:username', handleErrorAsync(async (req, res) => {
         INSERT INTO reports (id, userId, reporterId, isAutomatic, comment, isHandled, snapshot)
         VALUES (${ulid()}, ${user.id}, ${req.user.id}, 0, ${req.body.comment}, 0, ${await profilesSnapshot(req.db, normalise(req.params.username))});
     `);
+
+    await auditLog(req, 'mod/reported', {
+        userId: user.id,
+        username: user.username,
+        comment: req.body.comment,
+    });
 
     return res.json('OK');
 }));
@@ -775,6 +789,8 @@ router.post('/profile/request-card', handleErrorAsync(async (req, res) => {
             WHERE userId=${req.user.id} AND locale=${global.config.locale} AND card IS NULL
         `);
     }
+
+    await auditLog(req, 'profile/requested_card_image');
 
     return res.json('OK');
 }));
@@ -807,6 +823,11 @@ router.post('/profile/remove-self-circle/:username', handleErrorAsync(async (req
             SELECT id FROM profiles WHERE userId = ${user.id}
         )
     `);
+
+    await auditLog(req, 'profile/removed_self_from_circle', {
+        userId: user.id,
+        username: user.username,
+    });
 
     return res.json('OK');
 }));

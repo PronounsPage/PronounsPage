@@ -13,13 +13,13 @@
                 </td>
             </tr>
             <template v-else>
-                <tr v-for="(profiles, username) in circleMentions">
+                <tr v-for="(profiles, username) in circleMentions" v-if="username !== 'null'">
                     <th>
                         <LocaleLink :link="`/@${username}`" locale="_">@{{username}}</LocaleLink>
                     </th>
                     <td>
                         <ul>
-                            <li v-for="(relationship, locale) in profiles">
+                            <li v-for="(relationship, locale) in profiles" v-if="locale">
                                 <LocaleLink :link="`/@${username}`" :locale="locale">{{ locales[locale].name }}</LocaleLink><T>quotation.colon</T>
                                 {{ relationship }}
                             </li>

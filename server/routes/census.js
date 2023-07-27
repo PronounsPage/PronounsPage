@@ -6,6 +6,7 @@ import Papa from 'papaparse';
 import {groupBy, handleErrorAsync, ImmutableArray} from "../../src/helpers";
 import {intersection, difference} from "../../src/sets";
 import {buildChart} from "../../src/stats";
+import auditLog from '../audit';
 
 const getIp = req => {
     try {
@@ -91,6 +92,8 @@ router.post('/census/submit', handleErrorAsync(async (req, res) => {
         ${boolToInt(isRelevant(answers))},
         ${boolToInt(isTroll(answers, writins))}
     )`);
+
+    await auditLog(req, 'census/submitted_answer');
 
     return res.json(id);
 }));
@@ -257,6 +260,11 @@ router.post('/census/moderation/decide', handleErrorAsync(async (req, res) => {
     const queue = await req.db.get(SQL`
         UPDATE census SET troll = ${parseInt(req.body.decision)} WHERE id = ${req.body.id} 
     `);
+
+    await auditLog(req, 'census/moderated_answer', {
+        id: req.body.id,
+        decision: req.body.decision,
+    });
 
     return res.json('ok');
 }));

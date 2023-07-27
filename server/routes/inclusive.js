@@ -3,6 +3,7 @@ import SQL from 'sql-template-strings';
 import {ulid} from "ulid";
 import {isTroll, handleErrorAsync, sortClearedLinkedText} from "../../src/helpers";
 import { caches } from "../../src/cache";
+import auditLog from '../audit';
 
 const approve = async (db, id) => {
     const { base_id } = await db.get(SQL`SELECT base_id FROM inclusive WHERE id=${id}`);
@@ -67,9 +68,11 @@ router.post('/inclusive/submit', handleErrorAsync(async (req, res) => {
             ${req.body.categories.join(',')}, ${JSON.stringify(req.body.links)}, ${req.body.clarification || null}
         )
     `);
+    await auditLog(req, 'inclusive/submitted', {...req.body});
 
     if (req.isGranted('inclusive')) {
         await approve(req.db, id);
+        await auditLog(req, 'inclusive/approved', {id});
     }
 
     return res.json('ok');
@@ -86,6 +89,8 @@ router.post('/inclusive/hide/:id', handleErrorAsync(async (req, res) => {
         WHERE id = ${req.params.id}
     `);
 
+    await auditLog(req, 'inclusive/hidden', {id: req.params.id});
+
     await caches.inclusive.invalidate();
 
     return res.json('ok');
@@ -97,6 +102,8 @@ router.post('/inclusive/approve/:id', handleErrorAsync(async (req, res) => {
     }
 
     await approve(req.db, req.params.id);
+
+    await auditLog(req, 'inclusive/approved', {id: req.params.id});
 
     return res.json('ok');
 }));
@@ -113,6 +120,8 @@ router.post('/inclusive/remove/:id', handleErrorAsync(async (req, res) => {
     `);
 
     await caches.inclusive.invalidate();
+
+    await auditLog(req, 'inclusive/removed', {id: req.params.id});
 
     return res.json('ok');
 }));

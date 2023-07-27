@@ -10,6 +10,7 @@ import {
     fetchLoginAttempts, saveLoginAttempts
 } from './user';
 import cookieSettings from "../../src/cookieSettings";
+import auditLog from '../audit';
 
 
 export const addMfaInfo = async (db, user, guard = false) => {
@@ -75,11 +76,14 @@ router.post('/mfa/init', handleErrorAsync(async (req, res) => {
 
     const token = await issueAuthentication(req.db, req.user);
 
+    await auditLog(req, 'auth/mfa_initialised');
+
     return res.cookie('token', token, cookieSettings).json(recoveryCodes);
 }));
 
 router.post('/mfa/validate', handleErrorAsync(async (req, res) => {
     if (!req.rawUser || !req.rawUser.mfaRequired) {
+        await auditLog(req, 'auth/mfa_token_expired');
         return res.json({error: 'user.tokenExpired'});
     }
 
@@ -90,10 +94,12 @@ router.post('/mfa/validate', handleErrorAsync(async (req, res) => {
 
                 const token = await issueAuthentication(req.db, req.rawUser, true, false, { mfa: false, mfaRequired: false });
 
+                await auditLog(req, 'auth/mfa_recovery_successful');
                 return res.cookie('token', token, cookieSettings).json({token: token});
             }
         }
 
+        await auditLog(req, 'auth/mfa_recovery_failed');
         return res.json({error: 'user.code.invalid'});
     }
 
@@ -101,6 +107,7 @@ router.post('/mfa/validate', handleErrorAsync(async (req, res) => {
 
     const { attemptCount, firstAttemptAt, block } = await fetchLoginAttempts(req.db, authenticator.userId);
     if (block) {
+        await auditLog(req, 'auth/mfa_too_many_attempts');
         return res.json({error: 'user.tooManyAttempts'});
     }
 
@@ -118,11 +125,13 @@ router.post('/mfa/validate', handleErrorAsync(async (req, res) => {
     if (!tokenValidates) {
         await saveLoginAttempts(req.db, authenticator.userId, attemptCount + 1, firstAttemptAt || new Date());
 
+        await auditLog(req, 'auth/mfa_validation_failed');
         return res.json({error: 'user.code.invalid'});
     }
 
     const token = await issueAuthentication(req.db, req.rawUser, true, false, { mfaRequired: false });
 
+    await auditLog(req, 'auth/mfa_validation_successful');
     return res.cookie('token', token, cookieSettings).json({token: token});
 }));
 
@@ -135,6 +144,7 @@ router.post('/mfa/disable', handleErrorAsync(async (req, res) => {
 
     const token = await issueAuthentication(req.db, req.user);
 
+    await auditLog(req, 'auth/mfa_disabled');
     return res.cookie('token', token, cookieSettings).json({token: token});
 }));
 

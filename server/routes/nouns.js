@@ -6,6 +6,7 @@ import {loadSuml} from "../loader";
 import {clearKey, handleErrorAsync, isTroll} from "../../src/helpers";
 import { caches } from "../../src/cache";
 import {registerLocaleFont} from "../localeFont";
+import auditLog from '../audit';
 
 const translations = loadSuml('translations');
 
@@ -117,9 +118,11 @@ router.post('/nouns/submit', handleErrorAsync(async (req, res) => {
             0, ${req.body.base}, ${global.config.locale}, ${req.user ? req.user.id : null}
         )
     `);
+    await auditLog(req, 'nouns/submitted', {...req.body});
 
     if (req.isGranted('nouns')) {
         await approve(req.db, id);
+        await auditLog(req, 'nouns/approved', {id});
     }
 
     return res.json('ok');
@@ -138,6 +141,8 @@ router.post('/nouns/hide/:id', handleErrorAsync(async (req, res) => {
 
     await caches.nouns.invalidate();
 
+    await auditLog(req, 'nouns/hidden', {id: req.params.id});
+
     return res.json('ok');
 }));
 
@@ -147,6 +152,8 @@ router.post('/nouns/approve/:id', handleErrorAsync(async (req, res) => {
     }
 
     await approve(req.db, req.params.id);
+
+    await auditLog(req, 'nouns/approved', {id: req.params.id});
 
     return res.json('ok');
 }));
@@ -163,6 +170,8 @@ router.post('/nouns/remove/:id', handleErrorAsync(async (req, res) => {
     `);
 
     await caches.nouns.invalidate();
+
+    await auditLog(req, 'nouns/removed', {id: req.params.id});
 
     return res.json('ok');
 }));

@@ -4,6 +4,7 @@ import {ulid} from "ulid";
 import {findAdmins, handleErrorAsync} from "../../src/helpers";
 import mailer from "../../src/mailer";
 import {deduplicateEmailPreset} from "./user";
+import auditLog from '../audit';
 
 const router = Router();
 
@@ -26,8 +27,14 @@ router.post('/translations/propose', handleErrorAsync(async (req, res) => {
             ${ulid()}, ${global.config.locale},
             ${tKey}, ${JSON.stringify(req.body.changes[tKey])},
             ${req.isGranted('translations') ? TRANSLATION_STATUS.APPROVED : TRANSLATION_STATUS.AWAITING}, ${req.user.id}
-        )`)
+        )`);
     }
+
+    await auditLog(req, 'translations/proposed', {
+        locale: global.config.locale,
+        autoApproved: req.isGranted('translations'),
+        changes: req.body.changes,
+    });
 
     if (req.isGranted('translations')) {
         for (let {email} of await findAdmins(req.db, global.config.locale, 'code')) {
@@ -69,6 +76,11 @@ router.post('/translations/reject-proposal', handleErrorAsync(async (req, res) =
 
     await req.db.get(SQL`UPDATE translations SET status = ${TRANSLATION_STATUS.REJECTED} WHERE id = ${req.body.id}`)
 
+    await auditLog(req, 'translations/rejected', {
+        locale: global.config.locale,
+        id: req.body.id,
+    });
+
     return res.json('OK');
 }));
 
@@ -83,6 +95,11 @@ router.post('/translations/accept-proposal', handleErrorAsync(async (req, res) =
         await deduplicateEmailPreset(req.db, email, 'translationToMerge', {locale: global.config.locale});
     }
 
+    await auditLog(req, 'translations/accepted', {
+        locale: global.config.locale,
+        id: req.body.id,
+    });
+
     return res.json('OK');
 }));
 
@@ -94,6 +111,11 @@ router.post('/translations/proposals-done', handleErrorAsync(async (req, res) =>
 
     await req.db.get(SQL`UPDATE translations SET status = ${TRANSLATION_STATUS.MERGED}
         WHERE locale = ${global.config.locale} AND status = ${TRANSLATION_STATUS.APPROVED}`)
+
+    await auditLog(req, 'translations/merged', {
+        locale: global.config.locale,
+        id: req.body.id,
+    });
 
     return res.json('OK');
 }));

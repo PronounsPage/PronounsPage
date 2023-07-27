@@ -3,6 +3,7 @@ import SQL from 'sql-template-strings';
 import {ulid} from "ulid";
 import {isTroll, handleErrorAsync, sortClearedLinkedText, clearKey} from "../../src/helpers";
 import { caches } from "../../src/cache";
+import auditLog from '../audit';
 
 const approve = async (db, id) => {
     const { base_id } = await db.get(SQL`SELECT base_id FROM terms WHERE id=${id}`);
@@ -100,9 +101,11 @@ router.post('/terms/submit', handleErrorAsync(async (req, res) => {
             ${req.body.categories.join(',')}, ${JSON.stringify(req.body.flags)}, ${req.body.images}
         )
     `);
+    await auditLog(req, 'terms/submitted', {...req.body});
 
     if (req.isGranted('terms')) {
         await approve(req.db, id);
+        await auditLog(req, 'terms/approved', {id});
     }
 
     return res.json('ok');
@@ -121,6 +124,8 @@ router.post('/terms/hide/:id', handleErrorAsync(async (req, res) => {
 
     await caches.terms.invalidate();
 
+    await auditLog(req, 'terms/hidden', {id: req.params.id});
+
     return res.json('ok');
 }));
 
@@ -130,6 +135,8 @@ router.post('/terms/approve/:id', handleErrorAsync(async (req, res) => {
     }
 
     await approve(req.db, req.params.id);
+
+    await auditLog(req, 'terms/approved', {id: req.params.id});
 
     return res.json('ok');
 }));
@@ -146,6 +153,8 @@ router.post('/terms/remove/:id', handleErrorAsync(async (req, res) => {
     `);
 
     await caches.terms.invalidate();
+
+    await auditLog(req, 'terms/removed', {id: req.params.id});
 
     return res.json('ok');
 }));

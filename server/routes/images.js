@@ -7,6 +7,7 @@ import sharp from 'sharp';
 import fs from 'fs';
 import SQL from 'sql-template-strings';
 import path from 'path';
+import auditLog from '../audit';
 
 import awsConfig from '../aws';
 import S3 from 'aws-sdk/clients/s3';
@@ -91,6 +92,9 @@ router.post('/images/upload', multer({limits: {fileSize: 10 * 1024 * 1024}}).any
 
         ids.push(id);
     }
+
+    await auditLog(req, 'images/uploaded', {ids});
+
     return res.json(ids);
 }));
 

@@ -13,6 +13,7 @@ import {loadCurrentUser} from "./user";
 import {encodeTime, decodeTime, ulid} from "ulid";
 import Suml from 'suml';
 import buildLocaleList from "../../src/buildLocaleList";
+import auditLog from '../audit';
 
 const router = Router();
 
@@ -335,11 +336,21 @@ router.post('/admin/propose-ban/:username', handleErrorAsync(async (req, res) =>
                 ${req.user.id}, ${req.body.terms.join(',')}, ${req.body.reason}
             )`
         );
+        await auditLog(req, 'mod/proposed_ban', {
+            userId: user.id,
+            username: user.username,
+            terms: req.body.terms,
+            reason: req.body.reason,
+        });
     } else {
         await req.db.get(SQL`
             DELETE FROM ban_proposals
             WHERE userId = ${user.id} AND bannedBy = ${req.user.id}
         `);
+        await auditLog(req, 'mod/cancelled_ban_proposal', {
+            userId: user.id,
+            username: user.username,
+        });
     }
 
     return res.json(true);
@@ -375,6 +386,12 @@ router.post('/admin/apply-ban/:username/:id', handleErrorAsync(async (req, res) 
         `);
         await archiveBan(req.db, user);
         mailer(user.email, 'ban', {reason: proposal.bannedReason, username: normalise(req.params.username)});
+        await auditLog(req, 'mod/banned', {
+            userId: user.id,
+            username: user.username,
+            terms: proposal.bannedTerms,
+            reason: proposal.bannedReason,
+        });
     } else {
         await req.db.get(SQL`
             UPDATE users
@@ -382,6 +399,10 @@ router.post('/admin/apply-ban/:username/:id', handleErrorAsync(async (req, res) 
                bannedBy = ${req.user.id}
             WHERE id = ${user.id}
         `);
+        await auditLog(req, 'mod/unbanned', {
+            userId: user.id,
+            username: user.username,
+        });
         await liftBan(req.db, user);
     }
 
@@ -440,6 +461,10 @@ router.post('/admin/reports/handle/:id', handleErrorAsync(async (req, res) => {
         WHERE id=${req.params.id}
     `);
 
+    await auditLog(req, 'mod/handled_report', {
+        id: req.params.id,
+    });
+
     return res.json(true);
 }));
 
@@ -478,6 +503,12 @@ router.post('/admin/mod-message/:username', handleErrorAsync(async (req, res) =>
         message: req.body.message,
         username: req.params.username,
         modUsername: req.user.username,
+    });
+
+    await auditLog(req, 'mod/sent_mod_message', {
+        userId: user.id,
+        username: user.username,
+        message: req.body.message,
     });
 
     return res.json(await fetchModMessages(req.db, user));
@@ -522,6 +553,12 @@ router.post('/admin/overwrite-sensitive/:username', handleErrorAsync(async (req,
         });
     }
 
+    await auditLog(req, 'mod/overwrote_content_warnings', {
+        userId: user.id,
+        username: user.username,
+        warnings: req.body.sensitive,
+    });
+
     return res.json(req.body.sensitive);
 }));
 
@@ -552,6 +589,10 @@ router.post('/admin/set-notification-frequency', handleErrorAsync(async (req, re
 
     await req.db.get(SQL`UPDATE users SET adminNotifications = ${req.body.frequency} WHERE id = ${req.user.id}`);
 
+    await auditLog(req, 'team/changed_notification_frequency', {
+        frequency: req.body.frequency,
+    });
+
     return await loadCurrentUser(req, res);
 }));
 
@@ -570,7 +611,11 @@ router.post('/admin/timesheet', handleErrorAsync(async (req, res) => {
         return res.status(401).json({error: 'Unauthorised'});
     }
 
-    await req.db.get(SQL`UPDATE users SET timesheets = ${JSON.stringify(req.body.timesheets)} WHERE id = ${req.user.id}`)
+    await req.db.get(SQL`UPDATE users SET timesheets = ${JSON.stringify(req.body.timesheets)} WHERE id = ${req.user.id}`);
+
+    await auditLog(req, 'team/updated_timesheets', {
+        timesheets: req.body.timesheets,
+    });
 
     return res.json('OK');
 }));
