@@ -6,10 +6,10 @@ home:
     link: 'Trang chủ'
     header: 'Danh xưng'
     headerLong: 'Danh sách các danh xưng'
-    welcome: 'Chào mừng đến với pronouns.page!'
+    welcome: 'Chào mừng bạn đến với pronouns.page!'
     intro: >
         Chúng tôi đang tạo một nguồn thông tin về ngôn ngữ phi giới tính.
-    why: 'Chỉ là cách xưng hô thôi thì có gì vậy?'
+    why: 'Chỉ là cách xưng hô thôi mà, có gì vậy nhỉ?'
     about:
         - >
             Danh xưng là những đại từ dùng để chỉ mỗi khi ta không muốn đề cập trực tiếp hoặc đề cập liên tục về người đó.
@@ -519,6 +519,8 @@ contact:
                 Bạn chỉ cần chọn một nhiệm vụ chưa được giao từ cột “Việc cần làm”, giao nhiệm vụ đó cho chính bạn và bắt đầu làm.
                 Đừng ngần ngại đặt câu hỏi nhé.
             footer: 'Nhiệm vụ kỹ thuật'
+        design:
+            header: 'Nguyên tắc & tài nguyên thiết kế (Design)'
 
 support:
     header: 'Hỗ trợ'
@@ -605,8 +607,15 @@ user:
         subject: 'Tin nhắn từ một mod'
         intro: 'Chào bạn! Một trong những mod của chúng tôi đã gửi cho bạn tin nhắn sau:'
         respond: 'Nếu bạn muốn trả lời, bạn chỉ cần trả lời email này.'
-    socialLookupWhy: '(nó có ích cho các dịch vụ liên kết, bot Discord, tiện ích mở rộng trình duyệt, v.v.)'
+    socialLookupWhy: '(bởi các dịch vụ liên kết, bot Discord, tiện ích mở rộng trình duyệt, v.v.)'
     socialLookup: 'Cho phép tìm kiếm hồ sơ của tôi bằng username hoặc các mã định danh trên các mạng xã hội'
+    accountSwitch:
+        add: 'Thêm tài khoản'
+        helper: >
+            Trong một tài khoản, bạn có thể tạo một thẻ cho mỗi ngôn ngữ và những thẻ đó được liên kết thông qua
+            @username (tên người dùng) chung. Tuy nhiên, bạn cũng có thể thiết lập nhiều tài khoản riêng biệt cho những
+            mục đích khác nhau, chẳng hạn như một tài khoản công việc và một tài khoản khác cho bạn bè. Nếu bạn thêm tài
+            khoản ở đây, bạn sẽ có thể chuyển tài khoản một cách nhanh chóng.
 
 profile:
     description: 'Mô tả'
@@ -694,7 +703,7 @@ profile:
         show: '(nhấn để mở rộng)'
     header: 'Thẻ'
     list: 'Thẻ của bạn'
-    init: 'Tạo một thẻ'
+    init: 'Tạo thẻ'
     show: 'Hiển thị'
     edit: 'Chỉnh sửa'
     delete: 'Xóa'
@@ -788,8 +797,8 @@ crud:
 footer:
     license: >
         {https://gitlab.com/PronounsPage/PronounsPage=Mã nguồn} và nội dung trên trang web này được cấp phép theo {/license=OQL}.
-    links: 'Liên hệ, mạng xã hội'
-    legal: 'Pháp lý'
+    links: 'Liên hệ'
+    legal: 'Tài liệu Pháp lý'
     financial: 'Minh bạch tài chính'
     technical: 'Kỹ thuật'
     sibling: 'Dự án khác'
@@ -1424,11 +1433,12 @@ calendar:
         trans_history_month: 'Tháng Lịch sử Người Chuyển giới'
         transition_week: 'Tuần Chuyển giới'
         bi_creators_day: 'Ngày Người Sáng tạo Nội dung Song tinh'
-        wrath_month: 'Tháng Thịnh nộ Đồng tính'
+        wrath_month: 'Tháng Thịnh nộ của Người Đồng tính'
         lesbian_aunts_day: 'Ngày Các dì Đồng tính'
         aromantic_visibility_day: 'Ngày Hiện diện Người Phi ái'
         nonmonogamy_visibility_day: '{https://www.dayofvisibility.com/=Ngày Hiện diện người phi đơn ái}'
-    banner: 'Chúng tôi đang kỉ niệm/tưởng nhớ'
+        aplatonic_visibility_day: 'Ngày Hiện diện Người Phi ái'
+    banner: 'Chúng tôi đang kỉ niệm hoặc tưởng nhớ'
     celebrating_custom: 'được kỉ niệm'
     celebrating_day: 'được tổ chức vào ngày'
     celebrating_week: 'được tổ chức vào tuần'
@@ -1437,7 +1447,7 @@ calendar:
         header: 'Tải ảnh'
     view:
         grid: 'Chế độ hiển thị theo ô'
-        list: 'danh sách sự kiện'
+        list: 'Danh sách sự kiện'
     link: 'Link'
     full: 'Lịch đầy đủ'
     start: 'khởi điểm'

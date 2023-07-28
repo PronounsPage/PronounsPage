@@ -135,6 +135,11 @@
                            class="list-group-item list-group-item-action list-group-item-hoverable small"
                            @click.prevent="impersonate()"><Icon v="user-secret"/> Impersonate
                         </a>
+                        <nuxt-link v-if="$isGranted('*')"
+                                   :to="`/admin/audit-log/${s.el.username}/${s.el.id}`"
+                                   class="list-group-item list-group-item-action list-group-item-hoverable small">
+                            <Icon v="file-search"/> Audit log
+                        </nuxt-link>
                     </div>
                 </div>
 
