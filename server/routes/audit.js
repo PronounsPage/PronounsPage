@@ -1,34 +1,10 @@
 import { Router } from "express";
-import db from "../db.js";
+import db from "../db";
 import SQL from "sql-template-strings";
+import {AuditLogType, AuditLogOrder, resolveAuditLogTypes} from "../../src/audit";
+import locales from "../../locale/locales";
 
 const router = Router();
-
-export const AuditLogType = {
-    // Moderation
-    /** The user submitted a ban proposal */
-    SubmitBanProposal: "submitBanProposal",
-    /** The user applied a ban proposal */
-    ApplyBanProposal: "applyBanProposal",
-    /** The user cancelled all ban proposals/unbanned someone else */
-    CancelBanProposals: "cancelBanProposals",
-    /** The user sent a mod message */
-    SendModMessage: "sendModMessage",
-    /** The user impersonated another user */
-    ImpersonateUser: "impersonateUser",
-    /** The user overwrote someone else's content warnings */
-    OverwriteContentWarnings: "overwriteContentWarnings",
-    // Other
-    /** The user reported someone else */
-    ReportUser: "report",
-    /** The user was banned for some reason */
-    BeBanned: "beBanned",
-}
-
-const AuditLogOrder = {
-    New: "new",
-    Old: "old"
-}
 
 function intWithinRange(input, min = -Infinity, max = Infinity) {
     let parsed = parseInt(input);
@@ -39,12 +15,27 @@ function intWithinRange(input, min = -Infinity, max = Infinity) {
     return Math.min(Math.max(parsed, min), max);
 }
 
+/**
+ *
+ * @template I, O
+ * @param {I | Array<I>}input
+ * @param {(input: I) => O} coerceValue
+ * @returns {Array<O>}
+ */
+function coerceToArray(input, coerceValue = (v) => v) {
+    if (Array.isArray(input)) {
+        return input.map((v) => coerceValue(v))
+    }
+    return [coerceValue(input)];
+}
+
 class AuditLogOptions {
     provided = {
         logCount: 20,
         offset: 0,
         user: [], // Array of users to look for - empty means any user
-        action_type: [], // Array of action types to look for - empty means any action type
+        locale: [],
+        actionType: [], // Array of action types to look for - empty means any action type
         order: "new",
     };
 
@@ -61,10 +52,21 @@ class AuditLogOptions {
                     this.provided.order = order;
                     break;
                 default:
+                    // Nothing here.
             }
+        }
+
+        let actionTypes = query_obj["actionType"];
+        if (actionTypes) {
+            this.provided.actionType = resolveAuditLogTypes(coerceToArray(actionTypes));
+        }
+        let locale = query_obj["locale"];
+        if (locale) {
+            this.provided.locale = coerceToArray(actionTypes);
         }
     }
 
+    // Creating getters like this may come across as overly pedantic but
     get logCount() {
         return this.provided.logCount ?? 20
     }
@@ -100,7 +102,7 @@ function formatLogRecord(options) {
 }
 
 function inClause(arr) {
-    const data = arr.map((v) => SQL`'${v}'`).join(",")
+    const data = arr.map((v) => SQL`${v}`).join(",")
     return `(${data}})`
 }
 
@@ -108,10 +110,8 @@ router.route("/logs")
     .get(async (req, res, next) => {
         const options = new AuditLogOptions(req.query);
 
-        let query = SQL`SELECT *
-                        FROM audit_logs`;
+        let query = SQL`SELECT * FROM audit_logs_new`;
 
-        // TODO: where clauses
         const where = []
         if (options.users.length > 0) {
             where.push(SQL`user IN `.append(inClause(options.users)));
@@ -119,7 +119,7 @@ router.route("/logs")
         if (options.actionTypes.length > 0) {
             where.push(SQL`actionType IN `.append(inClause(options.actionTypes)))
         }
-        query = query.append(where.join(", "));
+        if (where.length > 0) query = query.append("WHERE").append(where.join(" AND "));
 
         query = query.append(SQL`LIMIT ${options.logCount} OFFSET ${options.offset}`)
 
@@ -127,19 +127,19 @@ router.route("/logs")
         const order = [];
         switch (options.order) {
             case AuditLogOrder.New:
-                order.push(SQL`logged_at DESC`);
+                order.push(SQL`loggedAt DESC`);
                 break;
             case AuditLogOrder.Old:
-                order.push(SQL`logged_at ASC`);
+                order.push(SQL`loggedAt ASC`);
                 break;
         }
         order.push(SQL`id ASC`);
         query = query.append(SQL`ORDER BY`).append(order.join(","))
 
-        console.log(query);
+        res.json(query);
 
-        const results = await req.db.all(query);
-        res.json(results);
+        // const results = await req.db.all(query);
+        // res.json(results);
     })
 
 router.route("/logs/:logId")

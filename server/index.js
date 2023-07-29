@@ -116,6 +116,7 @@ app.use(require('./routes/blog').default);
 app.use(require('./routes/calendar').default);
 app.use(require('./routes/translations').default);
 app.use(require('./routes/subscription').default);
+app.use(require('./routes/audit').default);
 
 app.use(function (err, req, res, next) {
     console.error(formatError(err, req));
