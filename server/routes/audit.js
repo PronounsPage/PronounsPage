@@ -33,7 +33,8 @@ class AuditLogOptions {
     provided = {
         logCount: 20,
         offset: 0,
-        user: [], // Array of users to look for - empty means any user
+        userId: [], // Array of users to look for - empty means any user
+        username: [],
         locale: [],
         actionType: [], // Array of action types to look for - empty means any action type
         order: "new",
@@ -41,7 +42,7 @@ class AuditLogOptions {
 
     constructor(query_obj) {
         this.provided.logCount = intWithinRange(query_obj["count"], 1, 50) ?? 20;
-        this.provided.offset = intWithinRange(query_obj["offset"], 1, Infinity);
+        this.provided.offset = intWithinRange(query_obj["offset"], 0, Infinity);
 
         let order = query_obj["order"];
         if (typeof order === "string") {
@@ -56,14 +57,17 @@ class AuditLogOptions {
             }
         }
 
-        let actionTypes = query_obj["actionType"];
-        if (actionTypes) {
-            this.provided.actionType = resolveAuditLogTypes(coerceToArray(actionTypes));
+        let actionType = query_obj["actionType"];
+        if (actionType) {
+            this.provided.actionType = resolveAuditLogTypes(coerceToArray(actionType));
         }
         let locale = query_obj["locale"];
         if (locale) {
-            this.provided.locale = coerceToArray(actionTypes);
+            this.provided.locale = coerceToArray(actionType);
         }
+
+        let userId = query_obj["userId"];
+        // TODO: User IDs and usernames
     }
 
     // Creating getters like this may come across as overly pedantic but
@@ -77,8 +81,11 @@ class AuditLogOptions {
         return this.provided.offset ?? 0
     }
 
-    get users() {
-        return this.provided.user ?? []
+    get userIds() {
+        return this.provided.userId ?? []
+    }
+    get username() {
+        return this.provided.userId
     }
     get actionTypes() {
         return this.provided.actionTypes ?? []
@@ -102,8 +109,30 @@ function formatLogRecord(options) {
 }
 
 function inClause(arr) {
-    const data = arr.map((v) => SQL`${v}`).join(",")
-    return `(${data}})`
+    const query = SQL`(`;
+    appendPartsToQuery(query, arr, ", ");
+    query.append(")");
+    return query
+}
+
+function appendPartsToQuery(query, arr, delimiter) {
+    let i = 0;
+    for (const element of arr) {
+        if (i !== 0) {
+            query.append(delimiter);
+        }
+        query.append(element);
+        i++;
+    }
+}
+function joinQueryParts(arr, delimiter) {
+    let query = SQL``;
+    appendPartsToQuery(query, arr, delimiter);
+    return query;
+}
+
+function sqlParam(v) {
+    return SQL`${v}`
 }
 
 router.route("/logs")
@@ -113,15 +142,16 @@ router.route("/logs")
         let query = SQL`SELECT * FROM audit_logs_new`;
 
         const where = []
-        if (options.users.length > 0) {
-            where.push(SQL`user IN `.append(inClause(options.users)));
+        if (options.userIds.length > 0) {
+            where.push(SQL`userI IN `.append(inClause(options.userIds.map(sqlParam))));
         }
         if (options.actionTypes.length > 0) {
-            where.push(SQL`actionType IN `.append(inClause(options.actionTypes)))
+            where.push(SQL`actionType IN `.append(inClause(options.actionTypes.map(sqlParam))))
         }
-        if (where.length > 0) query = query.append("WHERE").append(where.join(" AND "));
-
-        query = query.append(SQL`LIMIT ${options.logCount} OFFSET ${options.offset}`)
+        if (where.length > 0) {
+            query.append(" WHERE ");
+            appendPartsToQuery(query, where, " AND ");
+        }
 
         // Ordering
         const order = [];
@@ -134,12 +164,23 @@ router.route("/logs")
                 break;
         }
         order.push(SQL`id ASC`);
-        query = query.append(SQL`ORDER BY`).append(order.join(","))
+        // Even though the previous statement guarantees that this is always true,
+        // it can't hurt to do it properly
+        if (order.length > 0) {
+            query.append(SQL` ORDER BY `);
+            appendPartsToQuery(query, order, ", ")
+        }
 
-        res.json(query);
+        // Limits and offsets/pagination
+        query.append(SQL` LIMIT ${options.logCount} OFFSET ${options.offset}`)
 
-        // const results = await req.db.all(query);
-        // res.json(results);
+        try {
+            const results = await req.db.all(query);
+            res.json(results);
+        } catch (e) {
+            res.status(500).json({error: "Could not query database"})
+            console.error(e);
+        }
     })
 
 router.route("/logs/:logId")
