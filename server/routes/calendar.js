@@ -2,13 +2,13 @@ import { Router } from 'express';
 import {handleErrorAsync, clearLinkedText} from '../../src/helpers';
 import { createEvents } from 'ics';
 import { calendar } from '../../src/calendar/calendar';
-import {loadSuml} from "../loader";
+import {loadSuml, loadSumlFromBase} from "../loader";
 import { Day } from '../../src/calendar/helpers';
 
 // TODO caching? // import { caches } from "../../src/cache";
 
 const translations = loadSuml('translations');
-const fallbackTranslations = loadSuml('../_base/translations');
+const fallbackTranslations = loadSumlFromBase('locale/_base/translations');
 
 const renderEvents = (yearEvents, res, onlyFirstDays = false) => {
     const events = [];

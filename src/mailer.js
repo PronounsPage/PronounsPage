@@ -7,9 +7,9 @@ const color = '#C71585';
 const logo = fs.readFileSync(__dirname + '/../static/logo/logo-primary.svg').toString('utf-8');
 const logoEncoded = 'data:image/svg+xml,' + encodeURIComponent(logo);
 
-const loadSuml = name => new Suml().parse(fs.readFileSync(`${__dirname}/../data/${name}.suml`).toString());
-const translations = loadSuml('translations');
-const fallbackTranslations = loadSuml('../_base/translations');
+const loadSuml = name => new Suml().parse(fs.readFileSync(`${__dirname}/../${name}.suml`).toString());
+const translations = loadSuml('data/translations');
+const fallbackTranslations = loadSuml('locale/_base/translations');
 
 const transporter = nodemailer.createTransport(process.env.MAILER_TRANSPORT, {from: process.env.MAILER_FROM});
 
