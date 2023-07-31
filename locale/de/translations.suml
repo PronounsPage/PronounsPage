@@ -460,6 +460,8 @@ contact:
                 beginne mit der Arbeit daran. Zögere nicht, Fragen zu stellen.
             header: 'Reiche eine Pull-Anfrage ein'
             footer: 'Technische Aufgaben'
+        design:
+            header: 'Gestaltungsrichtlinien und Assets'
 
 support:
     header: 'Unterstütze uns'
@@ -624,6 +626,7 @@ profile:
         description: 'Die Visitenkarte von @%username% ist auch in den folgenden Sprachen verfügbar'
     wordsColumnHeader: 'Spaltenkopf'
     circles:
+        header: 'Mein Umfeld'
         info: >
             In diesem Feld kannst du die <strong>Personen, die dir am nächsten sind</strong> per Usertag markieren,
             zusammen mit Informationen, mit welchen (nicht-)geschlechtsspezifischen/-neutrale Wörtern du dich auf sie beziehst
@@ -686,6 +689,9 @@ crud:
 footer:
     license: >
         {https://gitlab.com/PronounsPage/PronounsPage=Der Quellcode} und der Inhalt sind unter der {/license=OQL} Lizenz veröffentlicht.
+    using: >
+        Wir benutzen {https://www.gradientmagic.com/=gradientmagic.com} und
+        {https://fonts.google.com/noto/specimen/Noto+Color+Emoji=Noto Color Emoji}
     links: 'Kontakt & Social Media'
     legal: 'Rechtliches'
     financial: 'Finanzielle Transparenz'
