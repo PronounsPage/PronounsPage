@@ -24,7 +24,7 @@ async function warnInactive(db) {
             AND (
                 (
                     u.id NOT IN (SELECT DISTINCT p.userId FROM profiles p)
-                    AND (lastActive IS NULL OR lastActive < ${now - month})
+                    AND lastActive < ${now - month}
                 )
                 OR bannedReason IS NOT NULL
             )

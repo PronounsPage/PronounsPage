@@ -156,8 +156,8 @@ const fetchOrCreateUser = async (db, user, avatarSource = 'gravatar') => {
             roles: '',
             avatarSource: avatarSource,
         }
-        await db.get(SQL`INSERT INTO users(id, username, usernameNorm, email, roles, avatarSource)
-            VALUES (${dbUser.id}, ${dbUser.username}, ${normalise(dbUser.username)}, ${dbUser.email}, ${dbUser.roles}, ${dbUser.avatarSource})`)
+        await db.get(SQL`INSERT INTO users(id, username, usernameNorm, email, roles, avatarSource, lastActive)
+            VALUES (${dbUser.id}, ${dbUser.username}, ${normalise(dbUser.username)}, ${dbUser.email}, ${dbUser.roles}, ${dbUser.avatarSource}, ${+new Date})`)
     }
 
     dbUser.avatar = await avatar(db, dbUser);
