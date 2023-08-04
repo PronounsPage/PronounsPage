@@ -32,10 +32,8 @@ export default {
 <style lang="scss" scoped>
 @import "assets/variables";
 
-main {
-    width: 100%;
-}
 main, aside {
+    width: 100%;
     max-width: $container-width;
     padding: $spacer;
     margin-inline-start: $spacer;
