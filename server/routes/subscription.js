@@ -10,7 +10,6 @@ const router = Router();
 router.post('/subscription/subscribe', handleErrorAsync(async (req, res) => {
     const email = (req.body.email || '').toLowerCase();
     if (!email || !await validateEmail(email) || !['census'].includes(req.body.type)) {
-        console.log(email, await validateEmail(email), ['census'].includes(req.body.type));
         return res.status(400).json({error: 'Bad request'});
     }
 

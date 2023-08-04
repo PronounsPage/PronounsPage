@@ -1,6 +1,6 @@
 <template>
     <div v-if="config.ads && config.ads.enabled && active"
-         :class="[adPlaceholdersVisible ? 'ad-placeholder' : '']">
+         :class="[adPlaceholdersVisible ? 'ad-placeholder-preview' : '']">
         <template v-if="adPlaceholdersVisible">
             <p class="text-center h5">{{phkey}}</p>
             <Debug :v="adConfig"/>
@@ -72,7 +72,7 @@ export default {
 </script>
 
 <style lang="scss">
-.ad-placeholder {
+.ad-placeholder-preview {
     background-color: #b2caec;
     width: 100%;
     height: 200px;

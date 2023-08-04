@@ -7,7 +7,7 @@
         </div>
         <SourcesChart :sources="sources" :label="pronoun ? pronoun.name() : ''"/>
         <ul class="list-unstyled">
-            <li v-for="source in sources" :key="source.id" v-if="isVisible(source)" class="my-2 clearfix">
+            <li v-for="source in visibleSources" :key="source.id + '-' + listId" class="my-2 clearfix">
                 <Source :source="source" :manage="manage" @edit-source="edit"/>
             </li>
         </ul>
@@ -15,6 +15,8 @@
 </template>
 
 <script>
+    import {makeId} from "~/src/helpers";
+
     export default {
         props: {
             sources: { required: true },
@@ -22,6 +24,17 @@
             filter: { default: '' },
             filterType: { default: '' },
             manage: { type: Boolean },
+        },
+        data() {
+            const sourcesMap = {};
+            for (let source of this.sources) {
+                sourcesMap[source.id] = source;
+            }
+
+            return {
+                listId: makeId(6),
+                sourcesUnique: Object.values(sourcesMap),
+            }
         },
         methods: {
             isVisible(source) {
@@ -41,8 +54,11 @@
             }
         },
         computed: {
+            visibleSources() {
+                return this.sourcesUnique.filter(this.isVisible);
+            },
             notEmpty() {
-                return this.sources.filter(this.isVisible).length > 0;
+                return this.visibleSources.length > 0;
             },
         },
     }
