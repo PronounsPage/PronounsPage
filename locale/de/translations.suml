@@ -629,12 +629,18 @@ profile:
         header: 'Mein Umfeld'
         info: >
             In diesem Feld kannst du die <strong>Personen, die dir am nächsten sind</strong> per Usertag markieren,
-            zusammen mit Informationen, mit welchen (nicht-)geschlechtsspezifischen/-neutrale Wörtern du dich auf sie beziehst
-            (z. B. „Ehepartner“ vs. „Ehefrau“ vs. „Ehemann“). Wir sind kein soziales Medium, dies ist <strong>keine
-            Freunde/Follower-Liste</strong>, deshalb ist die Länge dieses Felds ziemlich begrenzt. Denke daran, dass
-            Personen, die du hier markierst, <strong>dies sehen können</strong> – und dich möglicherweise wegen
-            Belästigung melden, wenn dj sich entscheidest, negative Dinge über sie zu schreiben. Wenn eine Verbindung in
-            Ihrem Kreis auf Gegenseitigkeit beruht, wird sie mit [s:shield-check] gekennzeichnet.
+            zusammen mit Informationen, mit welchen (nicht-)geschlechtsspezifischen/-neutrale Wörtern du dich auf sie
+            beziehst (z. B. „Ehepartner“ vs. „Ehefrau“ vs. „Ehemann“). Wir sind kein soziales Medium, dies ist
+            <strong>keine Freunde/Follower-Liste</strong>, deshalb ist die Länge dieses Felds ziemlich begrenzt. Denke
+            daran, dass Personen, die du hier markierst, <strong>dies sehen können</strong> – und dich möglicherweise
+            wegen Belästigung melden, wenn du dich entscheidest, negative Dinge über sie zu schreiben. Wenn die
+            Verbindung in eurem Umfeld auf beiden Profilen hinzugefügt wurde, wird sie mit [s:shield-check]
+            gekennzeichnet.
+        yourMentions:
+            header: 'Mein Umfeld Erwähnungen '
+            description: >
+                Hier ist die Liste der Personen, die dich zu ihrem Umfeld hinzugefügt haben. Wenn du sie auch zu deinem
+                Umfeld hinzufügst, wird auf beiden Karten ein Häkchen [s:shield-check] angezeigt.
         validation:
             required: 'Beziehung ist ein erforderliches Feld'
     timezone:
