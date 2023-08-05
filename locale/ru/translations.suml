@@ -816,6 +816,9 @@ footer:
         header: 'Статистика'
     version: 'Версия:'
     source: 'Исходный код'
+    using: >
+        С использованием {https://www.gradientmagic.com/=gradientmagic.com} и
+        {https://fonts.google.com/noto/specimen/Noto+Color+Emoji=Noto Color Emoji}
 
 notFound:
     message: 'Страница не найдена'
@@ -991,6 +994,7 @@ images:
 
 error:
     generic: 'Что-то пошло не так… Пожалуйста, попробуйте ещё раз'
+    invalidImage: 'Этот файл кажется неправильным. Убедитесь, что это действительное изображение размером менее 10 МБ.'
 
 captcha:
     reason: 'Пожалуйста, подтвердите, что вы не робот, чтобы снизить количество спама и сетевых атак'
@@ -1277,7 +1281,6 @@ calendar:
         hiv_aging_awareness_day: 'День осведомленности о ВИЧ/СПИДе при старении'
         aplatonic_visibility_day: 'День видимости аплатоничных'
         aromantic_visibility_day: 'День видимости аромантичных'
-
     banner: 'Мы празднуем'
     celebrating_custom: 'празднуется'
     celebrating_day: 'празднуется'
@@ -1290,6 +1293,8 @@ calendar:
         list: 'Список событий'
     link: 'Ссылка'
     full: 'Полный календарь'
+    start: 'начинать'
+    onlyFirstDays: 'версия с отмеченными только первыми днями длинных событий'
 
 ukraine:
     header: '24 февраля 2022 года российские войска вошли в Украину. Сейчас там гибнут люди.'
