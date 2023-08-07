@@ -26,11 +26,11 @@
                     </div>
                 </div>
 
-                <AdPlaceholder phkey="main-0"/>
+                <AdPlaceholder phkey="video"/>
 
                 <CalendarBanner link/>
 
-                <AdPlaceholder phkey="main-1"/>
+                <AdPlaceholder phkey="main-0"/>
             </section>
         </template>
 
@@ -41,7 +41,7 @@
 
             <T>home.about</T>
 
-            <AdPlaceholder phkey="main-2"/>
+            <AdPlaceholder phkey="main-1"/>
 
             <CardsBanner/>
 
@@ -55,7 +55,7 @@
         <Separator icon="bookmark"/>
 
         <section>
-            <AdPlaceholder phkey="main-3"/>
+            <AdPlaceholder phkey="main-2"/>
             <div class="row">
                 <div class="col-12 col-md-6">
                     <LanguageVersions/>

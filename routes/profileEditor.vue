@@ -280,7 +280,7 @@
                 </button>
             </section>
 
-            <AdPlaceholder phkey="main-0"/>
+            <AdPlaceholder phkey="main-1"/>
         </form>
     </div>
     </Page>
