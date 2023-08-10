@@ -5,7 +5,7 @@
             <p class="text-center h5">{{phkey}}</p>
             <Debug :v="adConfig"/>
         </template>
-        <div v-else-if="adConfig.waldo" class="adsbynewor" :id="'waldo-tag-' + adConfig.slotId"></div>
+        <div v-else-if="adConfig.waldo" :class="['adsbynewor', adConfig.video ? 'waldo-video-tag' : '']" :id="'waldo-tag-' + adConfig.slotId"></div>
         <ins v-else-if="adConfig.adsense" class="adsbygoogle"
              style="display:block;margin-block: 1em;"
              data-ad-client="ca-pub-8518361481036191"
@@ -47,7 +47,7 @@ export default {
             return { active: false, adConfig: {} }; // FIXME
         }
 
-        const {slotId, adFormat, adLayout = null, responsive = false} = adPlaceholders[this.phkey];
+        const {slotId, adFormat, adLayout = null, responsive = false, video = false} = adPlaceholders[this.phkey];
         return {
             active: true,
             adConfig: {
@@ -56,6 +56,7 @@ export default {
                 adFormat,
                 adLayout,
                 responsive,
+                video,
             }
         }
     },
