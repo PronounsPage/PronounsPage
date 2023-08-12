@@ -80,10 +80,13 @@
   "devDependencies": {
     "@fortawesome/fontawesome-pro": "git+ssh://git@gitlab.com:Avris/FontAwesomePro.git",
     "avris-daemonise": "^0.0.2",
+    "better-sqlite-pool": "^0.3.2",
+    "better-sqlite3": "^8.5.0",
     "bootstrap": "^5.2.0",
     "clipboard": "^2.0.6",
     "css-loader": "^5.2.7",
     "csv-loader": "^3.0.3",
+    "node-gyp": "^9.4.0",
     "postcss": "^8.2.15",
     "postcss-import": "^13.0.0",
     "postcss-loader": "^4.1.0",
