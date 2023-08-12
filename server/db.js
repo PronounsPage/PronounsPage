@@ -13,7 +13,12 @@ module.exports = async () => {
                 method = 'run';
             }
 
-            return await db.prepare(q)[method](...v);
+            try {
+                return await db.prepare(q)[method](...v);
+            } catch (e) {
+                console.error(e, q, v);
+                throw e;
+            }
         },
         async get(query) {
             return await this._do_query('get', query);

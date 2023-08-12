@@ -113,10 +113,10 @@ const findLatestEmailAuthenticator = async (db, email, type) => {
     return authenticator
 }
 
-export const invalidateAuthenticator = async (db, id) => {
+export const invalidateAuthenticator = async (db, auth) => {
     await db.get(SQL`UPDATE authenticators
         SET validUntil = ${now()}
-        WHERE id = ${id}
+        WHERE id = ${auth?.id || auth}
     `);
 }
 
@@ -626,7 +626,7 @@ router.get('/user/social/:provider', handleErrorAsync(async (req, res) => {
     const token = await issueAuthentication(req.db, dbUser, false, true);
 
     if (auth) {
-        await invalidateAuthenticator(req.db, auth.id);
+        await invalidateAuthenticator(req.db, auth);
     }
     if (!payload.avatarCopy && payload.avatar) {
         payload.avatarCopy = await copyAvatar(req.params.provider, payload.avatar);
@@ -683,7 +683,7 @@ router.post('/user/social-connection/:provider/disconnect', handleErrorAsync(asy
         AND (validUntil IS NULL OR validUntil > ${now()})
     `)
 
-    await invalidateAuthenticator(req.db, auth.id);
+    await invalidateAuthenticator(req.db, auth);
 
     await req.db.get(SQL`
         DELETE FROM social_lookup
