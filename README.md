@@ -56,4 +56,5 @@ Remember to modify the ./.env file. You don't really need to set up any external
 
 ## Current translations being worked on
 - Catalan - @peiprjs 
+- Hebrew - @ThatTransGirl
 - [Add yours!]
