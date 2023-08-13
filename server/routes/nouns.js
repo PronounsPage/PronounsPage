@@ -114,7 +114,7 @@ router.post('/nouns/submit', handleErrorAsync(async (req, res) => {
             ${id},
             ${req.body.masc.join('|')}, ${req.body.fem.join('|')}, ${req.body.neutr.join('|')},
             ${req.body.mascPl.join('|')}, ${req.body.femPl.join('|')}, ${req.body.neutrPl.join('|')},
-            ${req.body.sources ? req.body.sources.join(',') : null},
+            ${req.body.sources || null},
             0, ${req.body.base}, ${global.config.locale}, ${req.user ? req.user.id : null}
         )
     `);

@@ -209,7 +209,7 @@ module.exports.calculateStats = async (db, allLocales, projectDir) => {
         await db.get(`INSERT INTO stats (id, locale, users, data) VALUES (
             '${id}',
             '${statsLocale.locale}',
-            ${statsLocale.users || null},
+            ${statsLocale.users},
             '${JSON.stringify(statsLocale.data).replace(/'/g, DOUBLE_APOSTROPHE)}'
         )`);
     }
