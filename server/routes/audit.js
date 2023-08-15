@@ -192,7 +192,7 @@ function buildQuery(query, clauses, useParenthesesIfNecessary = false) {
             const types = resolveAuditLogTypes([query.value.toLowerCase()]);
             if (types.length < 1) throw new Error(`Invalid audit log type: ${query.value}`);
             const useParentheses = useParenthesesIfNecessary && types.length > 1;
-            appendFn((v) => clauses.push(SQL`type = ${v}`), types, sqlOr, clauses, useParentheses);
+            appendFn((v) => clauses.push(SQL`actionType = ${v}`), types, sqlOr, clauses, useParentheses);
             break;
         }
         default: {
@@ -203,8 +203,7 @@ function buildQuery(query, clauses, useParenthesesIfNecessary = false) {
 
 router.route("/logs")
     .get(handleErrorAsync(async (req, res, next) => {
-        // We use || true just for testing
-        /*if (!req.isGranted('*') || false) {
+        /*if (!req.isGranted('*')) {
             return res.status(401).json({ error: "Unauthorised"});
         }*/
         let options;
@@ -257,13 +256,7 @@ router.route("/logs")
         try {
             // const results = await req.db.all(query);
             // res.json(results);
-            res.json({
-                "parsed": options.query,
-                complexity: querio.calculateComplexity(options.query, querioSpec),
-                originalComplexity: querio.calculateComplexity(options.provided.parsedQuery, querioSpec),
-                "sql": query.sql,
-                "values": query.values
-            })
+            res.json(req.db.all(query));
         } catch (e) {
             res.status(500).json({error: "Could not query database"})
             console.error(e);
@@ -272,7 +265,14 @@ router.route("/logs")
 
 router.route("/logs/:logId")
     .get((req, res, next) => {
+        if (!req.isGranted('*')) {
+            return res.status(401).json({ error: "Unauthorised"});
+        }
+        const logId = req.params.logId;
 
+        res.json({
+            logId
+        });
     })
 
 export default router;
