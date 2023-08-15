@@ -1,3 +1,5 @@
+const querio = require("querio"); // For some reason import doesn't work here so...
+
 /** @enum {string} */
 export const AuditLogType = {
     // Moderation
@@ -57,7 +59,23 @@ export function resolveAuditLogTypes(types) {
     let set = new Set();
     for (const type of types) {
         const aliased = AuditLogTypeAliases[type.toLowerCase()];
+        if (typeof aliased !== "object" || !Array.isArray(types)) {
+            continue;
+        }
         aliased.forEach((v) => set.add(v));
     }
     return Array.from(set);
 }
+
+// console.log("QUERIO IS", querio);
+
+/** @const */
+export const querioSpec = {
+    // TODO: Custom parser such that you can use IDs (`#<id>`) or usernames (`@<username>`), defaulting to usernames
+    user: querio.values.string,
+    // TODO: Custom type parser that resolves immediately
+    type: querio.values.string
+};
+
+// NOTE(tecc): This is just an arbitrary number, feel free to adjust it
+export const querioMaxComplexity = 20;

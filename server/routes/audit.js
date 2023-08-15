@@ -1,8 +1,11 @@
-import { Router } from "express";
+import {Router} from "express";
 import db from "../db";
 import SQL from "sql-template-strings";
-import {AuditLogType, AuditLogOrder, resolveAuditLogTypes} from "../../src/audit";
+import {AuditLogType, AuditLogOrder, resolveAuditLogTypes, querioSpec, querioMaxComplexity} from "../../src/audit";
 import locales from "../../locale/locales";
+import {handleErrorAsync} from "../../src/helpers";
+
+const querio = require("querio");
 
 const router = Router();
 
@@ -33,11 +36,16 @@ class AuditLogOptions {
     provided = {
         logCount: 20,
         offset: 0,
-        userId: [], // Array of users to look for - empty means any user
-        username: [],
-        locale: [],
-        actionType: [], // Array of action types to look for - empty means any action type
-        order: "new",
+        order: AuditLogOrder.New,
+        rawQuery: "",
+        /**
+         * @type {import("querio").Condition<typeof querioSpec>}
+         */
+        parsedQuery: undefined,
+        /**
+         * @type {import("querio").Condition}
+         */
+        optimisedQuery: undefined
     };
 
     constructor(query_obj) {
@@ -53,42 +61,41 @@ class AuditLogOptions {
                     this.provided.order = order;
                     break;
                 default:
-                    // Nothing here.
+                // Nothing here.
             }
         }
 
-        let actionType = query_obj["actionType"];
-        if (actionType) {
-            this.provided.actionType = resolveAuditLogTypes(coerceToArray(actionType));
+        let rawQuery = query_obj["query"];
+        if (typeof rawQuery === "string") {
+            this.provided.rawQuery = rawQuery;
+            try {
+                this.provided.parsedQuery = querio.parse(rawQuery, querioSpec);
+            } catch (e) {
+                throw new Error(`invalid query: ${e}`);
+            }
+            const complexity = querio.calculateComplexity(this.provided.parsedQuery, querioSpec);
+            if (complexity > querioMaxComplexity) {
+                throw new Error("query complexity is too great")
+            }
+            this.provided.optimisedQuery = querio.optimise(this.provided.parsedQuery, querioSpec);
         }
-        let locale = query_obj["locale"];
-        if (locale) {
-            this.provided.locale = coerceToArray(actionType);
-        }
-
-        let userId = query_obj["userId"];
-        // TODO: User IDs and usernames
     }
 
     // Creating getters like this may come across as overly pedantic but
     get logCount() {
         return this.provided.logCount ?? 20
     }
+
     get order() {
         return this.provided.order ?? AuditLogOrder.New
     }
+
     get offset() {
         return this.provided.offset ?? 0
     }
 
-    get userIds() {
-        return this.provided.userId ?? []
-    }
-    get username() {
-        return this.provided.userId
-    }
-    get actionTypes() {
-        return this.provided.actionTypes ?? []
+    get query() {
+        return this.provided.optimisedQuery;
     }
 }
 
@@ -125,6 +132,7 @@ function appendPartsToQuery(query, arr, delimiter) {
         i++;
     }
 }
+
 function joinQueryParts(arr, delimiter) {
     let query = SQL``;
     appendPartsToQuery(query, arr, delimiter);
@@ -135,22 +143,87 @@ function sqlParam(v) {
     return SQL`${v}`
 }
 
+const sqlOpenParen = SQL`(`;
+const sqlCloseParen = SQL`)`;
+const sqlAnd = SQL` AND `;
+const sqlOr = SQL` OR `;
+const sqlNot = SQL`NOT `;
+
+function appendFn(builder, operands, delimiter, output, useParentheses) {
+    if (useParentheses) output.push(sqlOpenParen);
+    let putDelimiter = false;
+    for (const operand of operands) {
+        if (putDelimiter) {
+            output.push(delimiter);
+        }
+        builder(operand, output);
+        putDelimiter = true;
+    }
+    if (useParentheses) output.push(sqlCloseParen);
+}
+
+/**
+ * @param {import("querio").Condition<typeof querioSpec>} query
+ * @param {Array<import("sql-template-strings").SQLStatement>} clauses
+ * @param {boolean} useParenthesesIfNecessary
+ */
+function buildQuery(query, clauses, useParenthesesIfNecessary = false) {
+    switch (query.type) {
+        case "not": {
+            const operand = query.operand;
+            clauses.push(sqlNot);
+            buildQuery(operand, clauses, true);
+            break;
+        }
+        case "and":
+        case "or": {
+            const delimiter = query.type === "and" ? sqlAnd : sqlOr;
+            const operands = query.operands;
+            const useParentheses = useParenthesesIfNecessary && operands.length > 1;
+            appendFn((v) => buildQuery(v, clauses, true), operands, delimiter, clauses, useParentheses)
+
+            break;
+        }
+        case "user": {
+            clauses.push(SQL`username = ${query.value}`)
+            break;
+        }
+        case "type": {
+            const types = resolveAuditLogTypes([query.value.toLowerCase()]);
+            if (types.length < 1) throw new Error(`Invalid audit log type: ${query.value}`);
+            const useParentheses = useParenthesesIfNecessary && types.length > 1;
+            appendFn((v) => clauses.push(SQL`type = ${v}`), types, sqlOr, clauses, useParentheses);
+            break;
+        }
+        default: {
+            throw new Error(`Unhandled condition type ${query.type}: ${JSON.stringify(query)}`)
+        }
+    }
+}
+
 router.route("/logs")
-    .get(async (req, res, next) => {
-        const options = new AuditLogOptions(req.query);
+    .get(handleErrorAsync(async (req, res, next) => {
+        // We use || true just for testing
+        /*if (!req.isGranted('*') || false) {
+            return res.status(401).json({ error: "Unauthorised"});
+        }*/
+        let options;
+        try {
+            options = new AuditLogOptions(req.query);
+        } catch (e) {
+            // This should be safe
+            return res.status(400).json({error: "Invalid request: " + e});
+        }
 
         let query = SQL`SELECT * FROM audit_logs_new`;
-
-        const where = []
-        if (options.userIds.length > 0) {
-            where.push(SQL`userI IN `.append(inClause(options.userIds.map(sqlParam))));
-        }
-        if (options.actionTypes.length > 0) {
-            where.push(SQL`actionType IN `.append(inClause(options.actionTypes.map(sqlParam))))
+        const where = [];
+        if (options.query) {
+            const q = options.query;
+            buildQuery(q, where);
         }
         if (where.length > 0) {
             query.append(" WHERE ");
-            appendPartsToQuery(query, where, " AND ");
+            appendPartsToQuery(query, where, "");
         }
 
         // Ordering
@@ -175,13 +248,20 @@ router.route("/logs")
         query.append(SQL` LIMIT ${options.logCount} OFFSET ${options.offset}`)
 
         try {
-            const results = await req.db.all(query);
-            res.json(results);
+            // const results = await req.db.all(query);
+            // res.json(results);
+            res.json({
+                "parsed": options.query,
+                complexity: querio.calculateComplexity(options.query, querioSpec),
+                originalComplexity: querio.calculateComplexity(options.provided.parsedQuery, querioSpec),
+                "sql": query.sql,
+                "values": query.values
+            })
         } catch (e) {
             res.status(500).json({error: "Could not query database"})
             console.error(e);
         }
-    })
+    }))
 
 router.route("/logs/:logId")
     .get((req, res, next) => {
