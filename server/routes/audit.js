@@ -219,11 +219,18 @@ router.route("/logs")
         const where = [];
         if (options.query) {
             const q = options.query;
-            buildQuery(q, where);
+            const clauses = [];
+            try {
+                buildQuery(q, clauses);
+            } catch (e) {
+                console.error(`An error occurred whilst building the query: ${e}`);
+                return res.status(500).json({error: "Internal server error"})
+            }
+            where.push(joinQueryParts(clauses, ""));
         }
         if (where.length > 0) {
             query.append(" WHERE ");
-            appendPartsToQuery(query, where, "");
+            appendPartsToQuery(query, where, " AND ");
         }
 
         // Ordering
