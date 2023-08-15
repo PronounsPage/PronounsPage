@@ -1,7 +1,14 @@
 import {Router} from "express";
 import db from "../db";
 import SQL from "sql-template-strings";
-import {AuditLogType, AuditLogOrder, resolveAuditLogTypes, querioSpec, querioMaxComplexity} from "../../src/audit";
+import {
+    AuditLogType,
+    AuditLogOrder,
+    resolveAuditLogTypes,
+    querioSpec,
+    querioMaxComplexity,
+    QueryUserKind
+} from "../../src/audit";
 import locales from "../../locale/locales";
 import {handleErrorAsync} from "../../src/helpers";
 
@@ -185,7 +192,15 @@ function buildQuery(query, clauses, useParenthesesIfNecessary = false) {
             break;
         }
         case "user": {
-            clauses.push(SQL`username = ${query.value}`)
+            const s = query.value.value;
+            switch (query.value.kind) {
+                case QueryUserKind.Username:
+                    clauses.push(SQL`username = ${s}`);
+                    break;
+                case QueryUserKind.Id:
+                    clauses.push(SQL`userId = ${s}`);
+                    break;
+            }
             break;
         }
         case "type": {
@@ -256,7 +271,10 @@ router.route("/logs")
         try {
             // const results = await req.db.all(query);
             // res.json(results);
-            res.json(req.db.all(query));
+            res.json({
+                logs: await req.db.all(query),
+                // optQuery: options.query
+            });
         } catch (e) {
             res.status(500).json({error: "Could not query database"})
             console.error(e);
@@ -264,14 +282,22 @@ router.route("/logs")
     }))
 
 router.route("/logs/:logId")
-    .get((req, res, next) => {
-        if (!req.isGranted('*')) {
+    .get(async (req, res, next) => {
+        /*if (!req.isGranted('*')) {
             return res.status(401).json({ error: "Unauthorised"});
-        }
-        const logId = req.params.logId;
+        }*/
+        const logId = parseInt(req.params.logId);
 
+        const log = await req.db.get(SQL`SELECT * FROM audit_logs_new WHERE id = ${logId}`);
+
+        if (typeof log !== "object") {
+            return res.status(404).json({
+                error: "No such log"
+            });
+        }
         res.json({
-            logId
+            logId,
+            log
         });
     })
 

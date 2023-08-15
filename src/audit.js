@@ -69,11 +69,54 @@ export function resolveAuditLogTypes(types) {
 
 // console.log("QUERIO IS", querio);
 
-/** @const */
+/** @enum {number} */
+export const QueryUserKind = {
+    Username: 0,
+    Id: 1
+}
+
+/**
+ * @const
+ * @implements {import("querio").ParseSpec}
+ */
 export const querioSpec = {
-    // TODO: Custom parser such that you can use IDs (`#<id>`) or usernames (`@<username>`), defaulting to usernames
-    user: querio.values.string,
-    // TODO: Custom type parser that resolves immediately
+    // A custom parser such that you can use IDs (`#<id>`) or usernames (`@<username>`)
+    // If it isn't prefixed, it is assumed to be a username
+    user: {
+        /** @param {string} input */
+        parse(input) {
+            /** @type {string} */
+            let parsable;
+            /** @type {QueryUserKind} */
+            let kind;
+            if (input.startsWith('#')) {
+                kind = QueryUserKind.Id;
+            }
+            if (input.startsWith('@')) {
+                kind = QueryUserKind.Username;
+            }
+
+            if (kind == null) {
+                parsable = input;
+                kind = QueryUserKind.Username;
+            } else {
+                parsable = input.substring(1);
+            }
+
+            return { kind, value: parsable };
+        },
+        compare: (a, b) => {
+            if (a.kind !== b.kind) {
+                // This is actually guaranteed to always be -1 or 1 (assuming a and b are well-formed)
+                // This is because the kind can currently only be 0 or 1; 1 - 0 == 1, and 0 - 1 == -1
+                return a.kind - b.kind;
+            }
+            if (a.value !== b.value) {
+                return a.value.localeCompare(b.value)
+            }
+            return 0;
+        }
+    },
     type: querio.values.string
 };
 
