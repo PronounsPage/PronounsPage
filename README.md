@@ -49,10 +49,29 @@ $ nuxt start
 See [LICENSE](./LICENSE.md)
 
 ## Development Documentation
-Read https://en.pronouns.page/new-version
-When you add a new language, remember to modify the file ./locale/locales.js to add your language. true means the translation is finished and published, so you'll probably want to go with false.\
-If you're having problems using Yarn, npm is probably fine, but remember to switch any `yarn [x]` commands for `npm run [x]`\
-Remember to modify the ./.env file. You don't really need to set up any external APIs, just make up a secret. In order to test the login system, you can type in an email followed by a + (example@pronouns.page+). This way, you won't need a mailer, as the code will always be 999999. This feature is exclusive to development builds.
+Read https://en.pronouns.page/new-version.\
+When you add a new language, remember to modify the file ./locale/locales.js to add your language:\
+```js
+
+// Add an object according to the following format:
+{code: 'xx', name: 'xx', url: 'https://xx.pronouns.page', published: false , symbol: 'x', family: 'xxx'}
+
+// Setting 'published' to true means that the language was published onto the main site.
+// For example: 
+{code: 'pt', name: 'Português', url: 'https://pt.pronouns.page', published: true, symbol: 'ã', family: 'romance'}
+
+```
+If you're having problems using Yarn, npm is probably fine, but remember to switch any `yarn [x]` commands for `npm run [x]`.\
+Remember to modify the `.env` file. You don't really need to set up any external APIs, just make up a secret. In order to test the login system, you can type in an email followed by a + (example@pronouns.page+). This way, you won't need a mailer, as the code will always be 999999. This feature is exclusive to development builds.
+
+### Windows
+
+Current setup depends on working symlinks, which means that an NTFS filesystem is unfortunately required for Windows at the moment.\
+
+### Password
+
+For unpublished locales and for the test server, a password is required to access the web interface.
+If you're on our Discord, you can ask for it there (or just use `published: true` for local development).
 
 ## Current translations being worked on
 - Catalan - @peiprjs 
