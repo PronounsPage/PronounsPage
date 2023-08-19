@@ -73,15 +73,6 @@ Current setup depends on working symlinks, which means that an NTFS filesystem i
 For unpublished locales and for the test server, a password is required to access the web interface.
 If you're on our Discord, you can ask for it there (or just use `published: true` for local development).
 
-### Windows
-
-Current setup depends on working symlinks, which means that NTFS is unfortunately required for Windows at the moment.
-
-### Password
-
-For unpublished locales and for the test server, a password is required to access the web interface.
-If you're on our Discord, you can ask for it there (or just use `published: true` for local development).
-
 ## Current translations being worked on
 - Catalan - @peiprjs 
 - Hebrew - @ThatTransGirl
