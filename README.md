@@ -54,6 +54,15 @@ When you add a new language, remember to modify the file ./locale/locales.js to 
 If you're having problems using Yarn, npm is probably fine, but remember to switch any `yarn [x]` commands for `npm run [x]`\
 Remember to modify the ./.env file. You don't really need to set up any external APIs, just make up a secret. In order to test the login system, you can type in an email followed by a + (example@pronouns.page+). This way, you won't need a mailer, as the code will always be 999999. This feature is exclusive to development builds.
 
+### Windows
+
+Current setup depends on working symlinks, which means that NTFS is unfortunately required for Windows at the moment.
+
+### Password
+
+For unpublished locales and for the test server, a password is required to access the web interface.
+If you're on our Discord, you can ask for it there (or just use `published: true` for local development).
+
 ## Current translations being worked on
 - Catalan - @peiprjs 
 - Hebrew - @ThatTransGirl
