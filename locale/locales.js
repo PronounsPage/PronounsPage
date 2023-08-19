@@ -6,6 +6,7 @@ module.exports = [
     {code: 'et',  name: 'Eesti keel',                  url: 'https://et.pronouns.page',    published: true,       symbol: 'õ',       family: 'finnish'},
     {code: 'fr',  name: 'Français',                    url: 'https://pronoms.fr',          published: true,       symbol: 'ç',       family: 'romance'},
     {code: 'gl',  name: 'Galego',                      url: 'https://gl.pronouns.page',    published: false,      symbol: 'ñ',       family: 'romance'}, // symbol duplicate with spanish
+    {code: 'he',  name: 'עברית',                       url: 'https://he.pronouns.page',   published: false,      symbol: 'ע',       family: 'semitic'}, // not entirely sure about the languange family
     {code: 'it',  name: 'Italiano',                    url: 'https://it.pronouns.page',    published: false,      symbol: 'à',       family: 'romance'},
     {code: 'lad', name: 'Ladino', extra: 'Djudezmo',   url: 'https://lad.pronouns.page',   published:  true,      symbol: 'ny',      family: 'romance'},
     {code: 'nl',  name: 'Nederlands',                  url: 'https://nl.pronouns.page',    published: true,       symbol: 'ĳ',       family: 'germanic'},
