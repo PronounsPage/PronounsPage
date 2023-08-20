@@ -1,4 +1,5 @@
 @use "sass:list";
+@use "sass:math";
 
 @import "../data/variables";
 $fontExtra: null !default;
@@ -26,7 +27,7 @@ $aside-width: 332px;
 $modal-backdrop-opacity: .1;
 
 $glassBlur: 12px;
-$glassBlur-sm: $glassBlur / 2;
+$glassBlur-sm: math.div($glassBlur, 2);
 
 $wide-escape-size: 6rem;
 
@@ -34,6 +35,7 @@ $square-button-size: 2.2rem;
 
 @import "~bootstrap/scss/functions";
 @import "~bootstrap/scss/variables";
+@import "~bootstrap/scss/variables-dark";
 @import "~bootstrap/scss/mixins";
 @import "~bootstrap/scss/maps";
 @import "~bootstrap/scss/utilities";
