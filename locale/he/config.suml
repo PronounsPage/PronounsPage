@@ -1,5 +1,5 @@
 locale: 'he'
-
+dir: 'rtl'
 header: true
 
 pronouns:
