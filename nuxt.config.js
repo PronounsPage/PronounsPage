@@ -110,6 +110,9 @@ for (let file of getAllFiles(__dirname + '/data/docs')) {
 }
 
 export default {
+    server: {
+        host: '0',
+    },
     target: 'server',
     head: {
         htmlAttrs: {
