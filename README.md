@@ -63,7 +63,7 @@ When you add a new language, remember to modify the file `./locale/locales.js` t
 ```
 If you're having problems using Yarn, npm is probably fine, but remember to switch any `yarn [x]` commands for `npm run [x]`.\
 Remember to modify the `.env` file. You don't really need to set up any external APIs, just make up a secret.
-```bash
+```text
 // ...
 SECRET=replaceThis
 // ...
@@ -76,10 +76,30 @@ Current setup depends on working symlinks, which means that an NTFS filesystem i
 
 If you encounter a `ParseError`, make sure the file is in `\n` (_Line Feed_) mode instead of `\r\n` (_Carriage Return Line Feed_).
 
+If you want to automate the change, [try this](https://stackoverflow.com/a/50006730). \
+Make sure that the `.editorconfig` looks like this:
+```text
+[*.suml]
+end_of_line = lf
+```
 ### Password
 
 For unpublished locales and for the test server, a password is required to access the web interface.
 If you're on our Discord, you can ask for it there (or just use `published: true` for local development).
+
+### Troubleshooting
+
+If you're having issues with [HRM](https://webpack.js.org/concepts/hot-module-replacement/) (Hot Module Replacement) not reloading automatically: 
+- The modules within `package.json` are matching the repo's `package.json`.
+- `nuxt.config.js` has the following option:
+```js
+watchers: {
+    webpack: {
+        aggregateTimeout: 300,
+        poll: 1000
+    }
+}
+```
 
 ## Current translations being worked on
 - Catalan - @peiprjs 

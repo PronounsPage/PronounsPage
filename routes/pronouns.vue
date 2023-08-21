@@ -250,7 +250,9 @@
                 pronouns,
                 pronounLibrary,
 
-                selectedPronoun: pronouns[this.config.pronouns.default].clone(true),
+                // Added 'he' as a default in case it can't read the config
+                // for its' default to prevent a crash
+                selectedPronoun: pronouns[this.config.pronouns.default].clone(true) ?? 'he',
                 selectedMorpheme: '',
 
                 customiseMultiple: false,

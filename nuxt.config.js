@@ -143,6 +143,7 @@ export default {
             { rel: 'icon', type: 'image/svg', href: '/logo/logo-primary.svg' }
         ],
     },
+    
     css: [],
     plugins: [
         { src: '~/plugins/axios.js' },
@@ -193,6 +194,12 @@ export default {
             domain: process.env.PLAUSIBLE_DOMAIN || translations.domain,
             apiHost: process.env.PLAUSIBLE_API_HOST,
             enableAutoPageviews: false // see previous comment
+        }
+    },
+    watchers: {
+        webpack: {
+            aggregateTimeout: 300,
+            poll: 1000
         }
     },
     build: {

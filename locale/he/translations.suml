@@ -25,28 +25,28 @@ home:
         - >
             למה זה משנה? בגלל כבוד אנושי בסיסי.
             אתם לא תקראו לשקד "דבורה" רק בגלל שאתם אוהבים את השם הזה יותר
-            או בגלל ש"היא ניראת כמו דבורה מבחינתכם".
+            או בגלל ש-"היא ניראת כמו דבורה מבחינתכם".
             גם אם <em>רשום</em> לה את השם "דבורה" בתעודת לידה
-            אבל היא ממש שונאת את השם ומעדיפה להשתמש ב"שקד".
-            And it's the exact same story with pronouns –
-            if you don't want to be rude towards someone, please address them properly.
-            The only difference is that we usually know names, but not pronouns.
-            We introduce ourselves with a name, but not pronouns. Let's change that!
-    pronouns: 'List of popular pronouns'
+            אבל היא ממש שונאת את השם ומעדיפה להשתמש ב-"שקד".
+            וזה אותו סיפור עם לשונות פנייה –
+            אם אתם לא רוצים לפגוע באדם, תפנו אליהם כמו שצריך.
+            ההבדל היחידי הוא שאנחנו בדר"כ מכירים שמות, אבל לא לשון פנייה.
+            אנחנו מציגים את עצמנו עם השם, אבל לא עם לשון הפנייה. בוא נשנה את זה!
+    pronouns: 'רשימה של לשונות פנייה וכינויי גוף נפוצים'
     generator:
-        header: 'Generator'
+        header: 'יוצר'
         description: >
-            You can also use this tool where you fill out the blanks in sentences
-            and generate a link ready to share with others.
-        button: 'Show the generator'
-        header2: 'Generate a link'
-        base: 'Based on'
+            אתם יכולים להשתמש בכלי הזה שבו אתם יכולים למלא את החסר במשפטים
+            ואז ליצור קישור מוכן שאפשר לשתף עם כולם.
+        button: 'פתח את היוצר'
+        header2: 'צור קישור'
+        base: 'מבוסס על'
         alt: 'You can also enter interchangeable forms in each field separately, eg. <code>him&her</code> = “him” or “her”.'
         pronunciation: 'You can also specify the pronunciation after a pipe character, using IPA, eg. <code>faerself|fɛɹsɛlf</code> = “faerself” pronounced as /fɛɹsɛlf/.'
     whatisit: 'What''s the deal with pronouns?'
     mission:
-        header: 'Our mission'
-        summary: 'We fight for freedom, respect and inclusivity in language.'
+        header: 'המשימה שלנו'
+        summary: 'אנחנו נלחמים על חופש, כבוד והכללה בשפה.'
         freedom: >
             <strong>Freedom</strong>
             – so that everyone can use <em>for themselves</em>

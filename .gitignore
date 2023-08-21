@@ -118,3 +118,4 @@ sw.*
 *.swp
 
 /.vscode
+.editorconfig
