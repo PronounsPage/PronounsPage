@@ -991,7 +991,7 @@ admin:
         createdAt: 'Ngày đăng kí'
         email: 'Email'
         roles: 'Quyền'
-        profiles: 'Các hồ sơ'
+        profiles: 'Thẻ'
         confirmRole: 'Bạn có chắc chắn muốn thay đổi vai trò của @%username% sang "%role%" không?'
 
 table:
