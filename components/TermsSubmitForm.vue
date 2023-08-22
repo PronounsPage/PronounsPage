@@ -67,7 +67,7 @@
                         <label class="text-nowrap"><strong>
                             <T>terminology.images</T>
                         </strong></label>
-                        <ImageWidget v-model="form.images" multiple sizes="flag"/>
+                        <ImageWidget v-model="form.images" multiple sizes="flag"  smallSize="flag" bigSize="flag"/>
                     </div>
                 </div>
             </div>

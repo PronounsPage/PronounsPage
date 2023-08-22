@@ -2,7 +2,7 @@
     <div class="form-group">
         <draggable tag="ul" v-model="images" handle="img" ghostClass="ghost" @end="$emit('input', images)" class="list-unstyled">
             <li v-for="image in images" class="mb-4">
-                <ImageThumb :id="image"/>
+                <ImageThumb :id="image" :smallSize="smallSize" :bigSize="bigSize"/>
                 <a href="#" @click.prevent="removeFile(image)" class="small">
                     <Icon v="trash"/>
                     <T>crud.remove</T>
@@ -25,6 +25,8 @@
             multiple: {type: Boolean},
             name: {'default': 'images'},
             sizes: {'default': 'all'},
+            smallSize: {'default': 'thumb'},
+            bigSize: {'default': 'big'},
         },
         data() {
             return {
