@@ -28,8 +28,10 @@ export default {
 
             if (dark) {
                 document.body.setAttribute('data-theme', 'dark');
+                document.body.setAttribute('data-bs-theme', 'dark');
             } else {
                 document.body.removeAttribute('data-theme');
+                document.body.removeAttribute('data-bs-theme');
             }
         },
     }

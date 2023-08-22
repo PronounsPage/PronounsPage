@@ -225,24 +225,6 @@ body[data-theme="dark"] {
         color: $light;
     }
 
-    .table, .table-striped {
-        > tbody > tr, > thead > tr, > tfoot > tr {
-            td, th {
-                color: $light;
-            }
-        }
-    }
-
-    .alert {
-        .table, .table-striped {
-            > tbody > tr, > thead > tr, > tfoot > tr {
-                td, th {
-                    color: $dark;
-                }
-            }
-        }
-    }
-
     header {
         .nav-item {
             color: $light;
