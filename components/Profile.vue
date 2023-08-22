@@ -99,7 +99,7 @@
 
                 <ExpandableList :values="profile.links" :limit="16" class="list-unstyled" :static="static" :expand="expandLinks">
                     <template v-slot="s">
-                        <ProfileLink :link="s.el" :expand="static" :verifiedLinks="profile.verifiedLinks || {}" :metadata="profile.linksMetadata[s.el]"/>
+                        <ProfileLink :link="s.el" :expand="static" :verifiedLinks="profile.verifiedLinks || {}" :metadata="profile.linksMetadata[normaliseUrl(s.el)]"/>
                     </template>
                 </ExpandableList>
             </div>
@@ -157,6 +157,7 @@
     import spelling from "../plugins/spelling";
     import opinions from '../src/opinions';
     import ClientOnly from 'vue-client-only'
+    import { normaliseUrl } from '../src/links'
 
     export default {
         components: { ClientOnly },
@@ -174,6 +175,7 @@
                 glue: ' ' + this.$t('pronouns.or') + ' ',
                 minAge: parseInt(process.env.MIN_AGE),
                 flagsAsterisk: process.env.FLAGS_ASTERISK,
+                normaliseUrl,
             };
         },
         computed: {

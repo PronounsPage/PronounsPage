@@ -234,7 +234,7 @@ const fetchProfiles = async (db, username, self, opts = undefined) => {
         const propv = (property, value) => opts.propv(profile.locale, property, value);
 
         let link_data = (await propv("links", async () => {
-            const links = JSON.parse(profile.links).map(l => normaliseUrl(l)).filter(l => !!l);
+            const links = JSON.parse(profile.links).filter(l => !!normaliseUrl(l));
             const linksMetadata = {};
             for (let link of await db.all(SQL`SELECT * FROM links WHERE url IN (`.append(links.map(k => `'${k.replace(/'/g, "''")}'`).join(',')).append(SQL`)`))) {
                 linksMetadata[link.url] = {
