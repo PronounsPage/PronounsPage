@@ -55,7 +55,7 @@
                 <strong>{{ activeStats.responseTime }} ms</strong>
             </li>
             <li class="mb-2 small">
-                <a :href="`${plausibleHost}/${$t('domain')}?period=30d`" target="_blank" rel="noopener">
+                <a v-if="$isGranted()" :href="`${plausibleHost}/${$t('domain')}?period=30d`" target="_blank" rel="noopener">
                     <Icon v="external-link"/>
                     Plausible
                 </a>
