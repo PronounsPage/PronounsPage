@@ -14,3 +14,6 @@ Disallow:
 
 User-agent: EzoicBot
 Disallow:
+
+User-agent: GPTBot
+Disallow: /
