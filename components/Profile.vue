@@ -157,7 +157,6 @@
     import spelling from "../plugins/spelling";
     import opinions from '../src/opinions';
     import ClientOnly from 'vue-client-only'
-    import { normaliseUrl } from '../src/links'
 
     export default {
         components: { ClientOnly },
@@ -175,7 +174,13 @@
                 glue: ' ' + this.$t('pronouns.or') + ' ',
                 minAge: parseInt(process.env.MIN_AGE),
                 flagsAsterisk: process.env.FLAGS_ASTERISK,
-                normaliseUrl,
+                normaliseUrl: (url) => {
+                    try {
+                        return new URL(url).toString();
+                    } catch {
+                        return null;
+                    }
+                },
             };
         },
         computed: {
