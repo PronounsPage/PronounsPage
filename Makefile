@@ -9,7 +9,7 @@ install:
 	mkdir -p moderation
 	touch moderation/sus.txt moderation/rules-users.md moderation/rules-terminology.md moderation/rules-sources.md
 	yarn
-	node server/migrate.js
+	node server/migrate.ts
 
 run:
 	yarn dev
@@ -22,7 +22,7 @@ stop:
 
 deploy: install
 	yarn build
-	node server/migrate.js
+	node server/migrate.ts
 	echo "\ncaches.keys().then(cs=>cs.forEach(c=>caches.delete(c)))" >> static/sw.js
 	ln -sfn ../data/img ./static/img-local
 	ln -sfn ../data/docs ./static/docs-local
@@ -34,4 +34,4 @@ switch:
 	ln -sfn ../locale/${LANG}/docs ./static/docs-local
 
 migrate:
-	node server/migrate.js
+	node server/migrate.ts

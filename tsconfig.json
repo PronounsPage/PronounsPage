@@ -28,7 +28,8 @@
             "@nuxt/types",
             "@nuxtjs/axios",
             "@types/node"
-        ]
+        ],
+        "skipLibCheck": true // Added to fix type testing modules
     },
     "exclude": [
         "node_modules",
