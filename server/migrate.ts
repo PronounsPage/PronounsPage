@@ -1,4 +1,6 @@
-const dbConnection = require('./db');
+import { Database } from "./db.js";
+
+const dbConnection = (await require('./db'));
 
 async function migrate() {
     const db = await dbConnection();

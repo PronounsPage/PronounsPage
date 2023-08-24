@@ -52,12 +52,12 @@ export class LazyDatabase {
         }
     }
 
-    async get(sql: SQLQuery, ...args) {
+    async get(sql: SQLQuery, ...args: any[]) {
         await this.init();
         return this.db.get(sql, ...args)
     }
 
-    async all(sql: SQLQuery, ...args) {
+    async all(sql: SQLQuery, ...args: any[]) {
         await this.init();
         return this.db.all(sql, ...args);
     }

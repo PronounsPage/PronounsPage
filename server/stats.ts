@@ -1,4 +1,4 @@
-require('../src/dotenv')();
+require('../src/dotenv.js')();
 
 const dbConnection = require('./db');
 const {calculateStats, statsFile} = require('../src/stats');

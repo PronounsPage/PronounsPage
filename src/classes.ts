@@ -19,13 +19,13 @@ export class Example {
     pluralParts: ExamplePart[];
     isHonorific: boolean;
 
-    constructor(singularParts, pluralParts, isHonorific = false) {
+    constructor(singularParts: ExamplePart[], pluralParts: ExamplePart[], isHonorific = false) {
         this.singularParts = singularParts;
         this.pluralParts = pluralParts;
         this.isHonorific = isHonorific;
     }
 
-    static parse(str) {
+    static parse(str: string) {
         const parts = [];
         let lastPosition = 0;
 
@@ -103,8 +103,9 @@ export class Example {
     }
 }
 
-function clone(mainObject) {
-    let objectCopy = {};
+// function clone(mainObject: Object): any 
+function clone<T>(mainObject: T): T {
+    let objectCopy: T;
     for (let key in mainObject) {
         if (mainObject.hasOwnProperty(key)) {
             objectCopy[key] = mainObject[key];
@@ -302,11 +303,11 @@ export class SourceLibrary {
 }
 
 
-const escape = s => {
-    if (Array.isArray(s)) {
-        s = s.join('&');
+const escape = (str: any[] | string): string => {
+    if (Array.isArray(str)) {
+        str = str.join('&');
     }
-    return (s || '')
+    return (str || '')
         .replace(/,/g, '')
         .replace(/!/g, '')
         .replace(/\./g, '')
@@ -479,7 +480,7 @@ export class Pronoun {
     }
 
     toArray() {
-        const elements = Object.values(this.morphemes).map(s => escape(s));
+        const elements = Object.values(this.morphemes).map((str:string) => escape(str));
         // TODO #136
         // Object.values(this.pronunciations).forEach((p, i) => {
         //     if (p) {

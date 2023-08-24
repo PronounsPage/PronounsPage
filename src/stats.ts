@@ -4,7 +4,7 @@ import Plausible from 'plausible-api';
 import fetch from 'node-fetch';
 
 // TODO all the duplication...
-const buildDict = (fn, ...args) => {
+const buildDict = (fn: (...args: [string, any][]) => Generator<[string, any]>, ...args: any): Object => {
     const dict = {};
     for (let [key, value] of fn(...args)) {
         dict[key] = value;
@@ -12,7 +12,7 @@ const buildDict = (fn, ...args) => {
     return dict;
 }
 
-const zip = (list, reverse) => {
+const zip = (list: [any, any][], reverse: boolean) => {
     return buildDict(function* () {
         for (let [k, v] of list) {
             yield reverse ? [v, k] : [k, v];
@@ -20,8 +20,8 @@ const zip = (list, reverse) => {
     });
 }
 
-const sortByValue = (obj, reverse = false, firstN = -1) => {
-    let list = [];
+const sortByValue = (obj: {[key: string]: any}, reverse = false, firstN = -1) => {
+    let list: [number, string][] = [];
     for (let i in obj) {
         if (obj.hasOwnProperty(i)) {
             list.push([parseInt(obj[i]), i]);
@@ -35,7 +35,7 @@ const sortByValue = (obj, reverse = false, firstN = -1) => {
     return zip(list, true);
 }
 
-const formatMonth = d => `${d.getFullYear()}-${(d.getMonth() + 1).toString().padStart(2, '0')}-${d.getDate().toString().padStart(2, '0')}`;
+const formatMonth = (d: Date) => `${d.getFullYear()}-${(d.getMonth() + 1).toString().padStart(2, '0')}-${d.getDate().toString().padStart(2, '0')}`;
 
 const buildChart = (rows) => {
     const dates = rows.map(row => new Date(decodeTime(row.id)));
