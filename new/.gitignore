@@ -1,0 +1,4 @@
+# This may repeat some stuff in the top-level gitignore.
+# Any such case is intentional.
+
+node_modules/
