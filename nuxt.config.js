@@ -111,7 +111,7 @@ for (let file of getAllFiles(__dirname + '/data/docs')) {
 
 export default {
     server: {
-        host: '0',
+        host: '0',  // listen on any host name
     },
     target: 'server',
     head: {
@@ -146,7 +146,7 @@ export default {
             { rel: 'icon', type: 'image/svg', href: '/logo/logo-primary.svg' }
         ],
     },
-    
+
     css: [],
     plugins: [
         { src: '~/plugins/axios.js' },
