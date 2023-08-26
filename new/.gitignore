@@ -1,5 +1,14 @@
 # This may repeat some stuff in the top-level gitignore.
 # Any such case is intentional.
 
+# Node
 node_modules/
 dist/
+*.tsbuildinfo
+
+# Project-specific
+.env
+
+# Editors
+.idea/
+*.iml

@@ -3,7 +3,6 @@
         "moduleResolution": "node",
         "resolveJsonModule": true,
         "esModuleInterop": true,
-        "strict": true,
-        "resolvePackageJsonExports": true
+        "strict": true
     }
 }

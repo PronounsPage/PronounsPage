@@ -1,9 +1,16 @@
 {
     "extends": "../tsconfig.json",
     "compilerOptions": {
-        "module": "ESNext",
+        "module": "NodeNext",
+        "moduleResolution": "NodeNext",
+        "baseUrl": ".",
         "rootDir": "./src",
-        "outDir": "./dist"
+        "outDir": "./dist",
+        "resolvePackageJsonExports": true,
+        "paths": {
+            "#self/*": ["./src/*.js"]
+        },
+        "incremental": true
     },
     "include": ["./src/**/*"]
 }
