@@ -2,3 +2,4 @@
 # Any such case is intentional.
 
 node_modules/
+dist/

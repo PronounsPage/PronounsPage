@@ -1,11 +1,9 @@
 {
-  "compilerOptions": {
-    "module": "CommonJS",
-    "moduleResolution": "NodeNext",
-    "resolveJsonModule": true,
-    "esModuleInterop": true,
-    "strict": true,
-    "rootDir": "."
-  },
-  "include": ["src"]
+    "compilerOptions": {
+        "moduleResolution": "node",
+        "resolveJsonModule": true,
+        "esModuleInterop": true,
+        "strict": true,
+        "resolvePackageJsonExports": true
+    }
 }
