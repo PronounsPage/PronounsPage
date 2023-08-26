@@ -1,7 +1,6 @@
 import express from 'express';
 import authenticate from '../src/authenticate';
 import dbConnection from './db';
-import session from 'express-session';
 import cookieParser from 'cookie-parser';
 import grant from "grant";
 import router from "./routes/user";
@@ -13,6 +12,8 @@ import SQL from "sql-template-strings";
 import csurf from 'csurf'
 import csrfHandleError from "@privyid/nuxt-csrf/server-middleware/handle-error";
 import formatError from '../src/error';
+import session from 'express-session';
+const MemoryStore = require('memorystore')(session);
 
 global.config = loadSuml('config');
 global.translations = loadSuml('translations');
@@ -35,6 +36,9 @@ app.use(session({
     cookie: cookieSettings,
     resave: false,
     saveUninitialized: false,
+    store: new MemoryStore({
+        checkPeriod: 86400000, // 24h
+    }),
 }));
 // app.use(csurf({ cookie: true }));
 // app.use(csrfHandleError())
