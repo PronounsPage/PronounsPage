@@ -2,7 +2,7 @@
 
 <small>2023-08-26 | [@Tess](/@Tess)</small>
 
-<img src="/img-local/blog/spis-2023-dlaczego-nie.png" class="d-none" alt="Wykres przedstawiający odpowiedzi na pytanie o powody nieużywania form neutralnych z Niebinarnego Spisu Powszechnego 2023, opisany w treści"/>
+![Zdjęcie główne jest połączeniem fragmentu zdjęcia Red Neon Signage autorstwa Marah Bashir (Unsplash.com) oraz flagi osób niebinarnych. Przedstawia neon będący wizualizacją złamanego serca na tle barw żółtej, białej, fioletowej i czarnej.](/img-local/blog/broken-heart.jpg)
 
 **Tak paradoksalnie się składa, że zarówno obecność neutratywów w języku, jak i ich brak, wiąże się u mnie z działalnością aktywistyczną. Zaczynam do perfekcji opanowywać unikanie form nacechowanych płciowo, ponieważ coraz częściej ich użycie wiąże się dla mnie z rozważaniem: „czy mogę pozwolić sobie na formę, która jest dla mnie komfortowa?”.**
 
