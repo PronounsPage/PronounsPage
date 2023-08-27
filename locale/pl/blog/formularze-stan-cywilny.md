@@ -45,7 +45,7 @@ Jak zatem lepiej podejść do tematu?
 Moim zdaniem największy problem tkwi tu w tym, że w jednym pytaniu usiłowano tak naprawdę zawrzeć trzy:
 
  - jakiej jesteś płci? (mimo że pytano już o to w poprzednim pytaniu, to tu znowu pojawiają się osobne opcje żeńskie i męskie; 
-   swoją drogą, ciekawe jak interpretowane byłyby odpowiedzi takie jak „kobieta – rozwiedizony”, „mężczyzna – mężatka”?)
+   swoją drogą, ciekawe jak interpretowane byłyby odpowiedzi takie jak „kobieta – rozwiedziony”, „mężczyzna – mężatka”?)
  - jaki jest twój stan cywilny?
  - czy masz/wychowujesz dzieci?
 
