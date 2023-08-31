@@ -1,5 +1,7 @@
 import "dotenv/config";
-import { identity } from "@pronounspage/common/util";
+import { identity, parseBool, parseIntOrThrow } from "@pronounspage/common/util";
+import * as path from "node:path";
+import * as fs from "node:fs";
 
 export enum Environment {
     DEVELOPMENT = "dev",
@@ -13,26 +15,32 @@ export interface Config {
         host: string;
         port: number;
     };
+    security: {
+        secret: string;
+    };
+    localeDataPath: string;
+    allowUnpublishedLocales: boolean;
 }
 
 function envVarOrDefault<T>(
     key: string,
     parse: (value: string) => T,
-    defaultValue: T
+    defaultValue: T,
 ): T;
 function envVarOrDefault<T>(
     key: string,
     parse: (value: string) => T,
-    defaultValue?: undefined
+    defaultValue?: undefined,
 ): T | undefined;
 function envVarOrDefault<T>(
     key: string,
     parse: (value: string) => T,
-    defaultValue: T | undefined = undefined
+    defaultValue: T | undefined = undefined,
 ): T | undefined {
     const value = process.env[key];
     return value == null ? defaultValue : parse(String(value));
 }
+
 function envVarNotNull<T>(key: string, parse: (value: string) => T): T {
     const value = envVarOrDefault(key, parse);
     if (value === undefined) {
@@ -54,19 +62,45 @@ function parseEnvironment(value: string): Environment {
     }
 }
 
+function parsePath(value: string): string {
+    return path.resolve(process.cwd(), value);
+}
+
 export function loadConfigFromEnv(): Config {
     return {
         environment: envVarOrDefault(
             "ENVIRONMENT",
             parseEnvironment,
-            Environment.DEVELOPMENT
+            Environment.DEVELOPMENT,
         ),
         http: {
             baseUrl: envVarNotNull("HTTP_BASE_URL", identity),
             host: envVarOrDefault("HTTP_HOST", identity, "0.0.0.0"),
-            port: envVarOrDefault("HTTP_PORT", parseInt, 4000),
+            port: envVarOrDefault("HTTP_PORT", parseIntOrThrow, 4000),
         },
+        security: {
+            secret: envVarNotNull("SECRET", identity),
+        },
+        localeDataPath: envVarOrDefault("LOCALE_DATA_PATH", parsePath, "../locales"),
+        allowUnpublishedLocales: envVarOrDefault("ALLOW_UNPUBLISHED_LOCALES", parseBool, false),
     };
+}
+
+export function validateConfig(config: Config): string | undefined {
+    if (!fs.existsSync(config.localeDataPath)) {
+        return `Locale data path is set to ${config.localeDataPath}, but it does not exist`;
+    }
+    // I mean these two next ones really aren't necessary, but I find it funny
+    // ...who said we can't have a little fun here and there?
+    const secretLower = config.security.secret.toLowerCase();
+    if (secretLower === "changeme") {
+        return `You didn't change the secret? The secret is quite literally "${secretLower}"`;
+    }
+    if (secretLower === "changemeonprod!" && config.environment === Environment.PRODUCTION) {
+        return `Hey now, this is production! You have to change the secret on prod! Look, it says so: ${config.security.secret}`
+    }
+
+    return undefined;
 }
 
 let loadedConfig: Config | undefined = undefined;

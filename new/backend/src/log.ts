@@ -17,6 +17,13 @@ const loggerConfigurations = {
     },
 } satisfies Record<Environment, LoggerOptions>;
 
-export const log = pino(loggerConfigurations[getConfig().environment]);
+
+let environment;
+try {
+    environment = getConfig().environment
+} catch (e) {
+    environment = Environment.DEVELOPMENT;
+}
+export const log = pino(loggerConfigurations[environment]);
 
 export default log;

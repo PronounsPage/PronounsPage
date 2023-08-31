@@ -1,20 +1,35 @@
 import fastify from "fastify";
 import log from "#self/log";
-import { getConfig } from "./config.js";
+import { getConfig } from "#self/config";
+import v1 from "#self/server/v1";
 
 export async function startServer() {
     const config = getConfig();
-    const instance = fastify({
+    const app = fastify({
         logger: log,
     });
 
+    let start: Date;
+
+    app.get("/ping", (req, reply) => {
+        reply.send({
+            message: `Pong! The server is running!`,
+            status: {
+                uptime: Date.now() - start.getTime(),
+            },
+        });
+    });
+    app.register(v1, { prefix: "/v1" });
+
     try {
-        await instance.listen({
+        await app.listen({
             host: config.http.host,
             port: config.http.port,
         });
+        start = new Date(Date.now());
+        log.info(`(Public base URL: ${config.http.baseUrl})`);
     } catch (e) {
-        instance.log.error(e);
+        log.error(e);
         return;
     }
 }
