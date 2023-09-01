@@ -505,8 +505,11 @@ contact:
                 escoje una tarea no asignada desde la columna “To Do”, asígnatela y empieza a trabajar en ella. No dudes
                 en hacer preguntas.
             footer: 'Tareas técnicas'
+        design:
+            header: 'Pautas de diseño y activos'
     groups:
         calendar: 'Bot Calendario Queer'
+        shop: 'Mercancía'
 
 support:
     header: 'Apóyanos'
@@ -557,6 +560,7 @@ user:
     avatar:
         header: 'Avatar'
         change: 'Cambiar'
+        failed: 'Vuelve a conectar tus redes sociales para arreglar el avatar faltante.'
     deleteAccount: 'Eliminar cuenta'
     deleteAccountConfirm: '¿Confirmas que quieres eliminar tu cuenta? ¡Esto será irreversible!'
     socialConnection:
@@ -565,6 +569,8 @@ user:
         refresh: 'Actualizar'
         disconnect: 'Desconectar'
         disconnectConfirm: '¿Confirmas que quieres eliminar esta conexión? (Siempre puedes iniciar sesión usando el correo electrónico %email%)'
+    socialLookup: 'Permitir que mi perfil sea buscado por identificadores de redes sociales'
+    socialLookupWhy: '(es útil para integraciones, bots de discord, extensiones de navegador, …)'
 
     mfa:
         header: 'Autenticación en dos pasos'
@@ -645,7 +651,15 @@ profile:
         styles:
             bold: 'Negritas'
             italics: 'Itálica'
-
+            _: '(Estilo…)'
+            small: 'Pequeño'
+        validation:
+            missingIcon: 'Se requiere icono'
+            missingDescription: 'Se requiere descripción'
+            duplicateIcon: 'El icono debe ser único'
+            duplicateDescription: 'La descripción debe ser única'
+            invalidOpinion: 'El icono seleccionado no se encontró en la leyenda anterior'
+        custom: 'personalizado, añadido por usuarie:'
     banner: >
         Puedes también usar nuestro sitio web para crear una tarjeta {/@example=como esta},
         que contenga tus nombres, pronombres, banderas de orgullo, palabras preferidas etc.
@@ -664,20 +678,6 @@ profile:
     language:
         header: 'Idioma'
         description: 'La tarjeta de @%username% también está disponible en los siguientes idiomas'
-    circles:
-        yourMentions:
-            header: 'Tu circulo familiar y/o de amigos'
-        header: 'Mi circulo'
-        info: >
-            En esta seccion tu puedes tagear a <strong>personas cercanas a ti</strong>, junto a información con palabras
-            (sin genero) con las que te refieras hacia ellxs (ejemplos: "cónyuge", "esposa", "marido") No somos una red
-            social, esto <strong>no es una lista de amigos/seguidores</strong>, es por eso que la cantidad maxima es algo
-            limitada. Ten en cuenta que las personas que tagees aquí <strong>serán capaces de ver eso</strong> — y podrán
-            reportarte por acoso si tu decides agregar cosas negativas sobre ellxs. Si la conexión de tu círculo es
-            mutua, este será marcado con [s:shield-check].
-        relationship: 'Relación (p. ej. "pareja", "mejor amigx")'
-        validation:
-            userNotFound: 'Tal usuario no existe'
     timezone:
         time: 'Son las %time% en el día %weekday% en mi zona horaria.'
         info: >
@@ -688,6 +688,8 @@ profile:
         detect: 'Detectar'
         areas:
             Pacific: 'Pacífico'
+            Asia: 'Asia'
+            Australia: 'Australia'
             Africa: 'África'
             America: 'América'
             Antarctica: 'Antártida'
@@ -697,6 +699,8 @@ profile:
             Indian: 'India'
         header: 'Zona horaria'
         placeholder: 'Selecciona tu zona horaria'
+        approximate: 'Es solo una locación aproximada'
+
     sensitive:
         header: 'Advertencia de contenido'
         info: >
@@ -706,8 +710,40 @@ profile:
             "insinuaciones sexuales", "menciones a situaciones queerphobicas", etc.
         hide: 'Desenfocar la tarjeta'
         display: 'Continuar a la tarjeta '
+        email:
+            subject: 'Advertencia de contenido aplicada a tu perfil'
+            content: 'Un moderador ha aplicado las siguientes advertencias de contenido a su tarjeta:'
     flagsCustomForm:
         altExample: 'Un ejemplo de cómo podría redactarse el texto alternativo'
+        label: 'Nombre de etiqueta'
+        description: '(opcional) Una descripción corta de la etiqueta'
+        link: '(opcional) Link a más información '
+        alt: '(opcional) Texto alternativo que describe la apariencia de la bandera (ver más abajo)'
+    wordsColumnHeader: 'Encabezado de la columna'
+    circles:
+        mutual: 'Esta conexión va en ambos sentidos'
+        yourMentions:
+            header: 'Tu circulo familiar y/o de amigos'
+            description: >
+                Aquí está la lista de personas que te agregaron a sus círculos. Si las vuelves a agregar, aparecerá una
+                marca de verificación [s:shield-check] en ambas tarjetas.
+        validation:
+            required: 'La relación es un campo obligatorio'
+            userNotFound: 'Tal usuario no existe'
+        removeSelf:
+            action: 'Retírate'
+            confirm: '¿Estás seguro de que deseas eliminar tu perfil del círculo de @%username%?'
+        header: 'Mi circulo'
+        info: >
+            En esta seccion tu puedes tagear a <strong>personas cercanas a ti</strong>, junto a información con palabras
+            (sin genero) con las que te refieras hacia ellxs (ejemplos: "cónyuge", "esposa", "marido") No somos una red
+            social, esto <strong>no es una lista de amigos/seguidores</strong>, es por eso que la cantidad maxima es algo
+            limitada. Ten en cuenta que las personas que tagees aquí <strong>serán capaces de ver eso</strong> — y podrán
+            reportarte por acoso si tu decides agregar cosas negativas sobre ellxs. Si la conexión de tu círculo es
+            mutua, este será marcado con [s:shield-check].
+        relationship: 'Relación (p. ej. "pareja", "mejor amigx")'
+
+
 share: 'Compartir'
 
 crud:
@@ -725,6 +761,12 @@ crud:
     loginRequired: '{/cuenta=Iniciar sesión} para enviar un ítem'
     copy: 'Copiar enlace'
     download: 'Descargar'
+    loadAll: 'Cargar todo…'
+    validation:
+        genericForm: 'El formulario enviado no es válido. Corrija los problemas y envíelo nuevamente.'
+        listMaxLength: 'El número máximo de elementos en esta lista es %maxlength%.'
+        invalidLink: 'Formato URL inválido'
+    alt: 'Texto alternativo'
 
 footer:
     license: >
@@ -742,9 +784,17 @@ footer:
             pageviews: 'Vistas de la página'
             realTimeVisitors: 'Constantemente en línea'
             users: 'Usuaries registrades'
+            visitDuration: 'Duración promedio de la visita'
+            uptime: 'Tiempo de actividad'
+            responseTime: 'Tiempo promedio de respuesta'
         month: 'mes'
         current: 'solo esta versión'
         overall: 'todas las versiones en diferentes idiomas'
+    using: >
+        Utilizando {https://www.gradientmagic.com/=gradientmagic.com} y
+        {https://fonts.google.com/noto/specimen/Noto+Color+Emoji=Noto Color Emoji}
+    version: 'Versión:'
+    source: 'Código fuente'
 
 notFound:
     message: 'Página no encontrada'
@@ -919,6 +969,7 @@ images:
 
 error:
     generic: 'Algo salió mal. Por favor, vuelve a intentarlo…'
+    invalidImage: 'Este archivo no parece correcto. Asegúrate de que sea una imagen válida de menos de 10 MB.'
 
 captcha:
     reason: 'Por favor, demuestra que no eres un bot para mitigar spam y ataques DDoS.'
@@ -1208,6 +1259,9 @@ calendar:
         bi_creators_day: 'Día de creadores bisexuales'
         wrath_month: 'Mes de la Ira'
         lesbian_aunts_day: 'Día de les tíes lesbianas'
+        aplatonic_visibility_day: 'Día de la Visibilidad Aplatónica'
+        aromantic_visibility_day: 'Día de la Visibilidad Aromantica '
+        nonmonogamy_visibility_day: '{https://www.dayofvisibility.com/=Día de la Visibilidad de la No Monogamia}'
     banner: 'Hoy celebramos'
     celebrating_custom: 'se celebra'
     celebrating_day: 'se celebra el'
@@ -1220,6 +1274,8 @@ calendar:
         list: 'Lista de eventos'
     link: 'Enlace'
     full: 'Calendario completo'
+    start: 'comenzar'
+    onlyFirstDays: 'versión con solo los primeros días de eventos largos marcados'
 
 translationMode:
     action: 'Proponer traducciones'
@@ -1227,6 +1283,13 @@ translationMode:
     changes: 'Cambios'
     revert: 'Revertir cambios'
     pause: 'Pausar modo de traducción'
+    welcome: >
+        ¿Falta alguna traducción o alguna existente necesita una corrección? Puede hacer clic en el botón azul en la
+        esquina inferior derecha para activar y desactivar el modo de traducción. En este modo, al hacer clic en un
+        fragmento de texto con borde se abrirá un cuadro de diálogo en el que podrá modificar la traducción y compararla
+        con el texto en inglés. Recuerde hacer clic en el botón "Confirmar cambios" una vez que haya terminado.
+    logIn: 'Debes iniciar sesión para proponer traducciones.'
+    commit: 'Cometer cambios'
 
 ukraine:
     header: 'Somos solidaries con Ucrania.'
