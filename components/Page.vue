@@ -33,7 +33,6 @@ export default {
 @import "assets/variables";
 
 main, aside {
-    width: 100%;
     max-width: $container-width;
     padding: $spacer;
     margin-inline-start: $spacer;
