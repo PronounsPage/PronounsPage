@@ -1,6 +1,10 @@
 export function identity<T>(value: T): T {
     return value;
 }
+// This is unnecessarily typed but I don't really care, it works doesn't it?
+export function toLowerCase<S extends string>(value: S): Lowercase<S> {
+    return value.toLowerCase() as Lowercase<S>
+}
 
 export function parseIntOrThrow(value: string, radix?: number): number {
     if (radix != null && (radix < 2 || radix > 36)) {

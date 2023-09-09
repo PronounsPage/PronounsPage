@@ -18,12 +18,19 @@ const loggerConfigurations = {
 } satisfies Record<Environment, LoggerOptions>;
 
 
-let environment;
+let environment, logLevel;
 try {
-    environment = getConfig().environment
+    const config = getConfig();
+    environment = config.environment
+    logLevel = config.logLevel;
 } catch (e) {
     environment = Environment.DEVELOPMENT;
 }
-export const log = pino(loggerConfigurations[environment]);
+
+const configuration = loggerConfigurations[environment];
+if (logLevel) {
+    configuration.level = logLevel;
+}
+export const log = pino(configuration);
 
 export default log;

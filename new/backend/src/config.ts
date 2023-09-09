@@ -1,7 +1,8 @@
 import "dotenv/config";
-import { identity, parseBool, parseIntOrThrow } from "@pronounspage/common/util";
+import { identity, parseBool, parseIntOrThrow, toLowerCase } from "@pronounspage/common/util";
 import * as path from "node:path";
 import * as fs from "node:fs";
+import type { log } from "#self/log";
 
 export enum Environment {
     DEVELOPMENT = "dev",
@@ -10,6 +11,7 @@ export enum Environment {
 
 export interface Config {
     environment: Environment;
+    logLevel?: typeof log["level"];
     http: {
         baseUrl: string;
         host: string;
@@ -73,6 +75,7 @@ export function loadConfigFromEnv(): Config {
             parseEnvironment,
             Environment.DEVELOPMENT,
         ),
+        logLevel: envVarOrDefault("LOG_LEVEL", toLowerCase, undefined),
         http: {
             baseUrl: envVarNotNull("HTTP_BASE_URL", identity),
             host: envVarOrDefault("HTTP_HOST", identity, "0.0.0.0"),
