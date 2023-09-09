@@ -7,6 +7,11 @@ export async function startServer() {
     const config = getConfig();
     const app = fastify({
         logger: log,
+        ajv: {
+            customOptions: {
+                coerceTypes: "array"
+            }
+        }
     });
 
     let start: Date;

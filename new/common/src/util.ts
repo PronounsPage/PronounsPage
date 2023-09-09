@@ -1,6 +1,27 @@
 export function identity<T>(value: T): T {
     return value;
 }
+
+// Generally, don't use this function to define commonly used functions.
+// Prefer to write a manual implementation.
+export function not<Args extends Array<unknown>>(f: (...args: Args) => boolean): (...args: Args) => boolean {
+    return (...args: Args) => !f(...args);
+}
+export function isNotNull<T>(value: T | null | undefined): value is T {
+    return value != null;
+}
+export const isNull = not(isNotNull); // I know I said not to do this, but it's not used yet *however* it irks me to not have completeness.
+export function isNotBlank(value: string | null | undefined): boolean {
+    if (!isNotNull(value)) {
+        return false;
+    }
+    if (value.length < 1) {
+        return false;
+    }
+    return value.trim().length > 1;
+}
+export const isBlank = not(isNotBlank);
+
 // This is unnecessarily typed but I don't really care, it works doesn't it?
 export function toLowerCase<S extends string>(value: S): Lowercase<S> {
     return value.toLowerCase() as Lowercase<S>
@@ -22,7 +43,7 @@ export function parseBool(value: unknown): boolean {
         case "boolean":
             return value;
         case "string":
-            value = value.toLowerCase();
+            value = value.trim().toLowerCase();
             if (value === "true" || value === "1" || value === "yes") {
                 return true;
             }
@@ -35,4 +56,41 @@ export function parseBool(value: unknown): boolean {
         default:
             throw new Error(`Cannot convert value ${value} to a boolean`);
     }
+}
+
+export function capitalizeFirstLetter(value: string) {
+    return value.charAt(0).toUpperCase() + value.substring(1);
+}
+
+export function compileTemplate(template: string, values: Record<string, string>): string {
+    let string = "";
+    let key = null;
+    for (let i = 0; i < template.length; i++) {
+        const c = template.charAt(i);
+        if (key === null) {
+            switch (c) {
+                case "{":
+                    key = "";
+                    continue;
+                default:
+                    string += c;
+                    break;
+            }
+        } else {
+            switch (c) {
+                case "}":
+                    string += values[key];
+                    key = null;
+                    continue;
+                default:
+                    key += c;
+                    break;
+            }
+        }
+    }
+    /*for (const key in values) {
+        const value = values[key];
+        string = string.replace(`{${key}}`, value);
+    }*/
+    return string;
 }

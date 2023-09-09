@@ -1,8 +1,10 @@
 import { startServer } from "#self/server";
 import { getConfig, validateConfig } from "#self/config";
 import log from "#self/log";
-import { exit } from "node:process";
-import { getActiveLocaleDescriptions, loadLocaleDescriptions } from "./locales.js";
+import { exit, pid, ppid } from "node:process";
+import { getActiveLocaleDescriptions, loadAllLocales, loadLocaleDescriptions } from "./locales.js";
+
+log.info(`Pronouns.page Backend Server - PID: ${pid}, PPID: ${ppid}`);
 
 try {
     const validationError = validateConfig(getConfig());
@@ -18,10 +20,14 @@ try {
 try {
     const localeDescriptions = await loadLocaleDescriptions();
     const active = getActiveLocaleDescriptions();
+    await loadAllLocales();
     log.info(`${localeDescriptions.length} locale(s) are registered, of which ${active.length} are active`)
 } catch (e) {
     log.error(`Could not load locales: ${e}`);
     exit(1);
 }
 
+const memUsage = process.memoryUsage();
+const memUsagePercent = memUsage.heapUsed / memUsage.heapTotal * 100;
+log.info(`Finished preparations - system stats: MEM ${memUsagePercent.toFixed(2)}%`);
 await startServer();
