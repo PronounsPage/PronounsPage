@@ -19,12 +19,15 @@ type Log = typeof log;
 type TypeProvider = TypeBoxTypeProvider;
 
 declare global {
-    type AppInstance = FastifyInstance<RawServer,
+    type AppInstance = FastifyInstance<
+        RawServer,
         RequestExpr,
         ReplyExpr,
         typeof log,
         TypeProvider
     >;
-    type AppPluginAsync<Options extends FastifyPluginOptions = Record<never, never>> = FastifyPluginAsync<Options, RawServer, TypeProvider, Log>;
-    type AppReply = FastifyReply<RawServer, RequestExpr, ReplyExpr>
+    type AppPluginAsync<
+        Options extends FastifyPluginOptions = Record<never, never>,
+    > = FastifyPluginAsync<Options, RawServer, TypeProvider, Log>;
+    type AppReply = FastifyReply<RawServer, RequestExpr, ReplyExpr>;
 }

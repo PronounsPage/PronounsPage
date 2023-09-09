@@ -17,11 +17,10 @@ const loggerConfigurations = {
     },
 } satisfies Record<Environment, LoggerOptions>;
 
-
 let environment, logLevel;
 try {
     const config = getConfig();
-    environment = config.environment
+    environment = config.environment;
     logLevel = config.logLevel;
 } catch (e) {
     environment = Environment.DEVELOPMENT;

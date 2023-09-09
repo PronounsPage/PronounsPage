@@ -9,9 +9,9 @@ export async function startServer() {
         logger: log,
         ajv: {
             customOptions: {
-                coerceTypes: "array"
-            }
-        }
+                coerceTypes: "array",
+            },
+        },
     });
 
     let start: Date;

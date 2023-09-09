@@ -9,7 +9,7 @@ This is the working directory for the Pronouns.page rewrite.
 Run `setup.mjs` for a quick setup. It'll symlink some directories and will work as the equivalent of `make switch` et al.
 The reason for making this a script is that make was causing problems for Windows users.
 
-This script does not yet depend on a package manager, so you're free to use whatever you like, provided it'll play nice 
+This script does not yet depend on a package manager, so you're free to use whatever you like, provided it'll play nice
 with the remaining setup.
 
 ### Package managers

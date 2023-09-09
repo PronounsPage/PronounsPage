@@ -18,7 +18,7 @@ export interface ApiErrorOptions {
 export function error<T extends ApiErrorOptions>(options: T) {
     const response: Record<string, unknown> = {
         code: options.code,
-        message: options.message
+        message: options.message,
     };
     if (options.detail) {
         response.detail = options.detail;
@@ -26,7 +26,10 @@ export function error<T extends ApiErrorOptions>(options: T) {
     return response;
 }
 
-export function replyError<T extends ApiErrorOptions>(reply: AppReply, options: T): AppReply {
+export function replyError<T extends ApiErrorOptions>(
+    reply: AppReply,
+    options: T
+): AppReply {
     const response = error(options);
     return reply.status(options.code).send(response);
 }
@@ -34,12 +37,12 @@ export function replyError<T extends ApiErrorOptions>(reply: AppReply, options: 
 const ApiError = {
     INVALID_LOCALE: {
         code: 404,
-        message: "Invalid locale"
+        message: "Invalid locale",
     },
     UNKNOWN_PRONOUN: {
         code: 404,
-        message: "We aren't aware of any such pronoun. Perhaps there's a typo?"
-    }
+        message: "We aren't aware of any such pronoun. Perhaps there's a typo?",
+    },
 } satisfies Record<string, ApiErrorOptions>;
 
 /*
@@ -50,12 +53,12 @@ const ApiError = {
 
 export const routes = async function (app: AppInstance) {
     const localeSpecific = Type.Object({
-        locale: Type.String()
+        locale: Type.String(),
     });
 
     function transformPronoun(pronoun: Pronoun, examples: Array<Example>) {
         const morphemes: Record<string, string> = {};
-        const pronunciations: Record<string, string>  = {};
+        const pronunciations: Record<string, string> = {};
         for (const [name, form] of Object.entries(pronoun.forms)) {
             morphemes[name] = form.written;
             pronunciations[name] = form.pronounced;
@@ -74,7 +77,7 @@ export const routes = async function (app: AppInstance) {
             thirdForm: pronoun.thirdForm ?? null,
             smallForm: pronoun.smallForm ?? null,
             sourcesInfo: pronoun.source ?? null,
-            examples: examplesFor(pronoun, examples)
+            examples: examplesFor(pronoun, examples),
         };
     }
 
@@ -82,7 +85,7 @@ export const routes = async function (app: AppInstance) {
         "/:locale/pronouns",
         {
             schema: {
-                params: localeSpecific
+                params: localeSpecific,
             },
         },
         (request, reply) => {
@@ -93,7 +96,10 @@ export const routes = async function (app: AppInstance) {
 
             const obj: Record<string, unknown> = {};
             for (const pronoun of locale.pronouns) {
-                obj[pronoun.keys[0]] = transformPronoun(pronoun, locale.examples);
+                obj[pronoun.keys[0]] = transformPronoun(
+                    pronoun,
+                    locale.examples
+                );
             }
 
             return obj;
@@ -104,10 +110,13 @@ export const routes = async function (app: AppInstance) {
         "/:locale/pronouns/*",
         {
             schema: {
-                params: Type.Intersect([localeSpecific, Type.Object({ "*": Type.String() })]),
+                params: Type.Intersect([
+                    localeSpecific,
+                    Type.Object({ "*": Type.String() }),
+                ]),
                 querystring: Type.Object({
-                    'examples[]': Type.Array(Type.String(), { default: [] })
-                })
+                    "examples[]": Type.Array(Type.String(), { default: [] }),
+                }),
             },
         },
         (req, reply) => {
@@ -123,7 +132,6 @@ export const routes = async function (app: AppInstance) {
             }
 
             const examples = req.query["examples[]"];
-
 
             return transformPronoun(found, locale.examples);
         }

@@ -2,7 +2,7 @@ import * as SumlImpl from "suml";
 
 declare module "suml";
 
-console.log(SumlImpl)
+console.log(SumlImpl);
 const instance = new SumlImpl.default();
 
 /**

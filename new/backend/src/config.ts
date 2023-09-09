@@ -1,5 +1,10 @@
 import "dotenv/config";
-import { identity, parseBool, parseIntOrThrow, toLowerCase } from "@pronounspage/common/util";
+import {
+    identity,
+    parseBool,
+    parseIntOrThrow,
+    toLowerCase,
+} from "@pronounspage/common/util";
 import * as path from "node:path";
 import * as fs from "node:fs";
 import type { log } from "#self/log";
@@ -11,7 +16,7 @@ export enum Environment {
 
 export interface Config {
     environment: Environment;
-    logLevel?: typeof log["level"];
+    logLevel?: (typeof log)["level"];
     http: {
         baseUrl: string;
         host: string;
@@ -27,17 +32,17 @@ export interface Config {
 function envVarOrDefault<T>(
     key: string,
     parse: (value: string) => T,
-    defaultValue: T,
+    defaultValue: T
 ): T;
 function envVarOrDefault<T>(
     key: string,
     parse: (value: string) => T,
-    defaultValue?: undefined,
+    defaultValue?: undefined
 ): T | undefined;
 function envVarOrDefault<T>(
     key: string,
     parse: (value: string) => T,
-    defaultValue: T | undefined = undefined,
+    defaultValue: T | undefined = undefined
 ): T | undefined {
     const value = process.env[key];
     return value == null ? defaultValue : parse(String(value));
@@ -73,7 +78,7 @@ export function loadConfigFromEnv(): Config {
         environment: envVarOrDefault(
             "ENVIRONMENT",
             parseEnvironment,
-            Environment.DEVELOPMENT,
+            Environment.DEVELOPMENT
         ),
         logLevel: envVarOrDefault("LOG_LEVEL", toLowerCase, undefined),
         http: {
@@ -84,8 +89,16 @@ export function loadConfigFromEnv(): Config {
         security: {
             secret: envVarNotNull("SECRET", identity),
         },
-        localeDataPath: envVarOrDefault("LOCALE_DATA_PATH", parsePath, "../locales"),
-        allowUnpublishedLocales: envVarOrDefault("ALLOW_UNPUBLISHED_LOCALES", parseBool, false),
+        localeDataPath: envVarOrDefault(
+            "LOCALE_DATA_PATH",
+            parsePath,
+            "../locales"
+        ),
+        allowUnpublishedLocales: envVarOrDefault(
+            "ALLOW_UNPUBLISHED_LOCALES",
+            parseBool,
+            false
+        ),
     };
 }
 
@@ -99,8 +112,11 @@ export function validateConfig(config: Config): string | undefined {
     if (secretLower === "changeme") {
         return `You didn't change the secret? The secret is quite literally "${secretLower}"`;
     }
-    if (secretLower === "changemeonprod!" && config.environment === Environment.PRODUCTION) {
-        return `Hey now, this is production! You have to change the secret on prod! Look, it says so: ${config.security.secret}`
+    if (
+        secretLower === "changemeonprod!" &&
+        config.environment === Environment.PRODUCTION
+    ) {
+        return `Hey now, this is production! You have to change the secret on prod! Look, it says so: ${config.security.secret}`;
     }
 
     return undefined;

@@ -8,7 +8,12 @@ import * as suml from "@pronounspage/common/suml";
 import fsp from "node:fs/promises";
 import log from "#self/log";
 import * as csv from "csv-parse/sync";
-import { capitalizeFirstLetter, compileTemplate, isNotBlank, parseBool } from "@pronounspage/common/util";
+import {
+    capitalizeFirstLetter,
+    compileTemplate,
+    isNotBlank,
+    parseBool,
+} from "@pronounspage/common/util";
 
 export interface LocaleDescription {
     code: string;
@@ -25,10 +30,19 @@ let loadedDescriptions: Array<LocaleDescription>;
 let indexedDescriptions: Record<string, LocaleDescription>;
 let activeLocaleDescriptions: Array<LocaleDescription> | undefined;
 
-export async function loadLocaleDescriptions(): Promise<Array<LocaleDescription>> {
+export async function loadLocaleDescriptions(): Promise<
+    Array<LocaleDescription>
+> {
     if (loadedDescriptions == undefined) {
-        loadedDescriptions = (await import("file://" + path.resolve(getConfig().localeDataPath, "locales.js"))).default;
-        indexedDescriptions = Object.fromEntries(loadedDescriptions.map((v) => [v.code, v]));
+        loadedDescriptions = (
+            await import(
+                "file://" +
+                    path.resolve(getConfig().localeDataPath, "locales.js")
+            )
+        ).default;
+        indexedDescriptions = Object.fromEntries(
+            loadedDescriptions.map((v) => [v.code, v])
+        );
         activeLocaleDescriptions = undefined;
     }
     return loadedDescriptions;
@@ -70,7 +84,7 @@ export interface Pronoun {
     thirdForm?: string;
     smallForm?: string;
 
-    forms: Record<string, { written: string, pronounced: string }>;
+    forms: Record<string, { written: string; pronounced: string }>;
 }
 
 export interface Example {
@@ -93,8 +107,14 @@ export class Locale {
     }
 
     private async readFile(parts: Array<string>): Promise<string>;
-    private async readFile<T>(parts: Array<string>, parser: (value: string) => T): Promise<T>;
-    private async readFile<T>(pathParts: Array<string>, parser?: (value: string) => T) {
+    private async readFile<T>(
+        parts: Array<string>,
+        parser: (value: string) => T
+    ): Promise<T>;
+    private async readFile<T>(
+        pathParts: Array<string>,
+        parser?: (value: string) => T
+    ) {
         // Some may complain about this
         const filePath = this.path(pathParts);
         try {
@@ -106,7 +126,9 @@ export class Locale {
                 return data;
             }
         } catch (e) {
-            const err = new Error(`[${this.code}] Could not load file ${filePath}: ${e}`);
+            const err = new Error(
+                `[${this.code}] Could not load file ${filePath}: ${e}`
+            );
             err.cause = e;
             throw err;
         }
@@ -118,11 +140,12 @@ export class Locale {
             log.trace(`[${this.code}] Importing file ${filePath} for locale`);
             return await import(`file://${filePath}`);
         } catch (e) {
-            const err = new Error(`[${this.code}] Could not import file ${filePath}: ${e}`);
+            const err = new Error(
+                `[${this.code}] Could not import file ${filePath}: ${e}`
+            );
             err.cause = e;
             throw err;
         }
-
     }
 
     private _config: unknown | null = null;
@@ -134,22 +157,29 @@ export class Locale {
     // private _morphemes: Array<string>;
 
     public async load() {
-        const tsvParse = (data: string) => csv.parse(data, {
-            columns: true,
-            cast: false,
-            relaxColumnCount: true,
-            relaxQuotes: true,
-            delimiter: "\t",
-        });
+        const tsvParse = (data: string) =>
+            csv.parse(data, {
+                columns: true,
+                cast: false,
+                relaxColumnCount: true,
+                relaxQuotes: true,
+                delimiter: "\t",
+            });
         this._config = await this.readFile(["config.suml"], suml.parse);
-        this._translations = await this.readFile(["translations.suml"], suml.parse);
+        this._translations = await this.readFile(
+            ["translations.suml"],
+            suml.parse
+        );
         // NOTE(tecc): This currently doesn't work because the morphemes.js files (as well as many others) rely on ESM syntax.
         //             This is both inconsistent with the locales.js and expectedTranslations.js files,
         //             and causes Node to throw an error.
         // this._morphemes = (await this.importFile("pronouns/morphemes.js")).default;
         this._pronouns = [];
         this._pronounsByAlias = {};
-        const pronouns = await this.readFile(["pronouns/pronouns.tsv"], tsvParse);
+        const pronouns = await this.readFile(
+            ["pronouns/pronouns.tsv"],
+            tsvParse
+        );
         for (const pronoun of pronouns) {
             const partial: Partial<Pronoun> = { forms: {} };
             for (const [key, value] of Object.entries<string>(pronoun)) {
@@ -191,7 +221,10 @@ export class Locale {
                 this._pronounsByAlias[key] = i;
             }
         }
-        this._examples = await this.readFile(["pronouns/examples.tsv"], tsvParse);
+        this._examples = await this.readFile(
+            ["pronouns/examples.tsv"],
+            tsvParse
+        );
     }
 
     public get code() {
@@ -220,7 +253,10 @@ export class Locale {
         return this._examples;
     }
 }
-export function examplesFor(pronoun: Pronoun, examples: Array<Example>): Array<string> {
+export function examplesFor(
+    pronoun: Pronoun,
+    examples: Array<Example>
+): Array<string> {
     const finished = [];
 
     const templating: Record<string, string> = {};
@@ -257,7 +293,10 @@ export function getLocale(localeCode: string): Locale | null {
     }
     let locale = loadedLocales[localeCode];
     if (locale == null) {
-        locale = new Locale(localeCode, path.resolve(getConfig().localeDataPath, localeCode));
+        locale = new Locale(
+            localeCode,
+            path.resolve(getConfig().localeDataPath, localeCode)
+        );
         loadedLocales[localeCode] = locale;
     }
     return locale;
@@ -269,7 +308,13 @@ export async function loadAllLocales() {
     for (const description of descriptions) {
         const locale = getLocale(description.code);
         if (locale) {
-            promises.push(locale.load().then(() => log.debug(`Successfully loaded locale ${locale.code}`)));
+            promises.push(
+                locale
+                    .load()
+                    .then(() =>
+                        log.debug(`Successfully loaded locale ${locale.code}`)
+                    )
+            );
         }
     }
     await Promise.all(promises);

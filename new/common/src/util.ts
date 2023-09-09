@@ -4,7 +4,9 @@ export function identity<T>(value: T): T {
 
 // Generally, don't use this function to define commonly used functions.
 // Prefer to write a manual implementation.
-export function not<Args extends Array<unknown>>(f: (...args: Args) => boolean): (...args: Args) => boolean {
+export function not<Args extends Array<unknown>>(
+    f: (...args: Args) => boolean
+): (...args: Args) => boolean {
     return (...args: Args) => !f(...args);
 }
 export function isNotNull<T>(value: T | null | undefined): value is T {
@@ -24,12 +26,14 @@ export const isBlank = not(isNotBlank);
 
 // This is unnecessarily typed but I don't really care, it works doesn't it?
 export function toLowerCase<S extends string>(value: S): Lowercase<S> {
-    return value.toLowerCase() as Lowercase<S>
+    return value.toLowerCase() as Lowercase<S>;
 }
 
 export function parseIntOrThrow(value: string, radix?: number): number {
     if (radix != null && (radix < 2 || radix > 36)) {
-        throw new Error(`invalid radix ${radix} - must be between 2 and 36 (inclusive)`);
+        throw new Error(
+            `invalid radix ${radix} - must be between 2 and 36 (inclusive)`
+        );
     }
     const parsed = parseInt(value, radix);
     if (isNaN(parsed)) {
@@ -62,7 +66,10 @@ export function capitalizeFirstLetter(value: string) {
     return value.charAt(0).toUpperCase() + value.substring(1);
 }
 
-export function compileTemplate(template: string, values: Record<string, string>): string {
+export function compileTemplate(
+    template: string,
+    values: Record<string, string>
+): string {
     let string = "";
     let key = null;
     for (let i = 0; i < template.length; i++) {
