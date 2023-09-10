@@ -2,7 +2,7 @@ export default {
     'support': null, // {slotId: 2557549454, adFormat: 'auto', responsive: true},
 
     'aside-left-top': null,
-    'aside-left-middle': {slotId: '15311'}, // prev: {slotId: 8917042232, adFormat: 'autorelaxed'}, // prev: {slotId: 4999879969, adFormat: 'auto', responsive: true},
+    'aside-left-middle': null, // {slotId: '15311'}, // prev: {slotId: 8917042232, adFormat: 'autorelaxed'}, // prev: {slotId: 4999879969, adFormat: 'auto', responsive: true},
     'aside-left-bottom': null,
 
     'aside-right-top': null,
@@ -16,8 +16,6 @@ export default {
     'main-4': null,
     'main-5': null,
     'main-6': null,
-
-    'video': {slotId: '15372'},
 
     'footer': {slotId: '15307'}, // prev: {slotId: 6584462360, adFormat: 'autorelaxed'},
 
