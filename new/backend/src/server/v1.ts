@@ -1,6 +1,6 @@
 import { Type } from "@sinclair/typebox";
-import { Example, examplesFor, getLocale, Pronoun } from "#self/locales";
-import { isNotBlank } from "@pronounspage/common/util";
+import { examplesFor, getLocale, Pronoun, PronounExample } from "#self/locales";
+import { isNotBlank, parseBool } from "@pronounspage/common/util";
 
 export type V1AppInstance = AppInstance;
 
@@ -56,7 +56,7 @@ export const routes = async function (app: AppInstance) {
         locale: Type.String(),
     });
 
-    function transformPronoun(pronoun: Pronoun, examples: Array<Example>) {
+    function transformPronoun(pronoun: Pronoun, examples: Array<PronounExample>) {
         const morphemes: Record<string, string> = {};
         const pronunciations: Record<string, string> = {};
         for (const [name, form] of Object.entries(pronoun.forms)) {
@@ -106,6 +106,15 @@ export const routes = async function (app: AppInstance) {
         }
     );
 
+    function parseExample(s: string): PronounExample {
+        const [singular, plural, isHonorific] = s.split('|');
+        return {
+            singular: isNotBlank(singular) ? singular : undefined,
+            plural: isNotBlank(plural) ? plural : undefined,
+            isHonorific: isNotBlank(isHonorific) && parseBool(isHonorific),
+        };
+    }
+
     app.get(
         "/:locale/pronouns/*",
         {
@@ -133,7 +142,7 @@ export const routes = async function (app: AppInstance) {
 
             const examples = req.query["examples[]"];
 
-            return transformPronoun(found, locale.examples);
+            return transformPronoun(found, examples.length < 1 ? locale.examples : examples.map(parseExample));
         }
     );
 } satisfies AppPluginAsync;

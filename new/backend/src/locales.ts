@@ -87,7 +87,7 @@ export interface Pronoun {
     forms: Record<string, { written: string; pronounced: string }>;
 }
 
-export interface Example {
+export interface PronounExample {
     singular?: string;
     plural?: string;
     isHonorific: boolean;
@@ -153,7 +153,7 @@ export class Locale {
     private _pronouns: Array<Pronoun> = [];
     private _pronounsByAlias: Record<string, number> = {};
 
-    private _examples: Array<Example> = []; // TODO: Type these properly
+    private _examples: Array<PronounExample> = []; // TODO: Type these properly
     // private _morphemes: Array<string>;
 
     public async load() {
@@ -231,7 +231,7 @@ export class Locale {
                 singular: isNotBlank(example.singular) ? example.singular : undefined,
                 plural: isNotBlank(example.plural) ? example.plural : undefined,
                 isHonorific: example.isHonorific
-            } satisfies Example)
+            } satisfies PronounExample)
         }
     }
 
@@ -263,7 +263,7 @@ export class Locale {
 }
 export function examplesFor(
     pronoun: Pronoun,
-    examples: Array<Example>
+    examples: Array<PronounExample>
 ): Array<string> {
     const finished = [];
 
