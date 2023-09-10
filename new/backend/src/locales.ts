@@ -221,10 +221,18 @@ export class Locale {
                 this._pronounsByAlias[key] = i;
             }
         }
-        this._examples = await this.readFile(
+        const examples = await this.readFile(
             ["pronouns/examples.tsv"],
             tsvParse
         );
+        this._examples = [];
+        for (const example of examples) {
+            this._examples.push({
+                singular: isNotBlank(example.singular) ? example.singular : undefined,
+                plural: isNotBlank(example.plural) ? example.plural : undefined,
+                isHonorific: example.isHonorific
+            } satisfies Example)
+        }
     }
 
     public get code() {
@@ -266,11 +274,9 @@ export function examplesFor(
     }
 
     for (const example of examples) {
-        let template = undefined;
-        if (pronoun.isPlural) {
+        let template = example.singular;
+        if (pronoun.isPlural && example.plural) {
             template = example.plural;
-        } else {
-            template = example.singular;
         }
         if (template == null) {
             continue;
