@@ -11,7 +11,7 @@
             </div>
         </section>
 
-        <AdPlaceholder phkey="small-homepage"/>
+        <AdPlaceholder :phkey="['header', null]"/>
 
         <div class="position-relative">
             <div v-if="profile.sensitive.length && !contentWarningDismissed" class="content-warning text-center">
@@ -30,20 +30,18 @@
             </div>
         </div>
 
-        <AdPlaceholder phkey="main-0"/>
+        <AdPlaceholder :phkey="['content-0', 'content-mobile-0']"/>
 
         <CardsBanner/>
 
         <template v-slot:aside-left>
             <ProfileShare :user="user" class="d-none d-xxl-block" :mainPronoun="mainPronoun"/>
-            <AdPlaceholder phkey="aside-left-middle" class="d-none d-xxl-block"/>
+            <AdPlaceholder :phkey="['aside-left', null]" class="d-none d-xxl-block"/>
         </template>
 
         <template v-slot:aside-right>
             <div class="row">
                 <div class="my-2 col-12 col-lg-4 col-xxl-12">
-                    <AdPlaceholder phkey="aside-right-top"/>
-
                     <div v-if="$user() && $user().username === user.username" class="list-group list-group-flare">
                         <div class="list-group-item pt-3">
                             <h5>
@@ -117,8 +115,9 @@
                     </div>
                 </div>
 
+                <AdPlaceholder :phkey="['aside-right', null]"/>
+
                 <div class="my-2 col-12 col-lg-4 col-xxl-12">
-                    <AdPlaceholder phkey="aside-right-middle"/>
                     <div v-if="Object.keys(user.profiles).length > 1" class="list-group list-group-flare">
                         <div class="list-group-item pt-3">
                             <h5>
@@ -137,7 +136,6 @@
 
                 <div class="my-2 col-12 col-lg-4 col-xxl-12">
                     <ProfileShare :user="user" class="d-xxl-none" :mainPronoun="mainPronoun"/>
-                    <AdPlaceholder phkey="aside-right-bottom"/>
                 </div>
             </div>
         </template>

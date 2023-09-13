@@ -8,11 +8,11 @@
             <LinkedText :text="config.pronouns.null.history"/>
         </p>
 
-        <AdPlaceholder phkey="main-0"/>
+        <AdPlaceholder :phkey="['content-0', 'content-mobile-0']"/>
 
         <Avoiding/>
 
-        <AdPlaceholder phkey="main-1"/>
+        <AdPlaceholder :phkey="['content-1', 'content-mobile-1']"/>
     </Page>
 </template>
 

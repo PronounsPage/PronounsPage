@@ -28,6 +28,7 @@
                             <Logo flag class="me-2"/><span class="higher"><T>title</T></span>
                         </h1>
                     </nuxt-link>
+                    <AdPlaceholder :phkey="[null, 'header']"/>
                     <VersionDropdown/>
                 </div>
                 <div class="btn-group-vertical d-flex nav-custom mb-2">

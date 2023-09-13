@@ -214,7 +214,7 @@
             </template>
         </Table>
 
-        <AdPlaceholder phkey="main-1"/>
+        <AdPlaceholder :phkey="['content-1', 'content-mobile-1']"/>
 
         <Separator icon="plus"/>
 

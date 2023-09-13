@@ -1,5 +1,5 @@
 <template>
-    <AdPlaceholder phkey="support"/>
+    <AdPlaceholder phkey="content-footer"/>
     <!--
     <section>
         <h3>

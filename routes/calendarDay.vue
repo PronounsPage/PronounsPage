@@ -39,7 +39,7 @@
         </section>
 
         <template v-if="!basic">
-            <AdPlaceholder phkey="main-1"/>
+            <AdPlaceholder :phkey="['content-1', 'content-mobile-1']"/>
             <CalendarExtra :day="day"/>
 
             <Separator icon="heart"/>

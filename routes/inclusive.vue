@@ -12,7 +12,7 @@
             <Share :title="$t('inclusive.headerLong')"/>
         </section>
 
-        <AdPlaceholder phkey="main-0"/>
+        <AdPlaceholder :phkey="['content-0', 'content-mobile-0']"/>
 
         <InclusiveDictionary load ref="inclusivedictionary"/>
     </Page>

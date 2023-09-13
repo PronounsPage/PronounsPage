@@ -133,7 +133,7 @@
             </div>
         </div>
 
-        <AdPlaceholder phkey="main-0"/>
+        <AdPlaceholder :phkey="['content-0', 'content-mobile-0']"/>
 
         <Loading :value="profiles">
             <template v-slot:header>
@@ -146,7 +146,7 @@
             </ul>
         </Loading>
 
-        <AdPlaceholder phkey="main-1"/>
+        <AdPlaceholder :phkey="['content-1', 'content-mobile-1']"/>
 
         <Loading :value="socialConnections">
             <template v-slot:header>
@@ -192,7 +192,7 @@
             </a>
         </section>
 
-        <AdPlaceholder phkey="main-2"/>
+        <AdPlaceholder :phkey="['content-2', 'content-mobile-2']"/>
 
         <div>
             <iframe v-for="domain in universalDomains"

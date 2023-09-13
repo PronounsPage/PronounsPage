@@ -174,9 +174,9 @@
                 <Stats/>
             </div>
         </div>
-        <AdPlaceholder phkey="footer"/>
         <EasterEgg/>
         <UkraineBanner class="my-3"/>
+        <AdPlaceholder phkey="footer"/>
         </div>
     </footer>
     <div v-else>

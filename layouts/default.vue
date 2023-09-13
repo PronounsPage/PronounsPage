@@ -138,7 +138,7 @@
             async loadAds() {
                 if (!this.adsEnabled) { return; }
 
-                await this.$loadScript('newor', `https://cdn.thisiswaldo.com/static/js/15234.js`);
+                await this.$loadScript('newor', `https://cdn.fuseplatform.net/publift/tags/2/3329/fuse.js`);
             },
             async loadGTM() {
                 if (!this.adsEnabled) { return; }

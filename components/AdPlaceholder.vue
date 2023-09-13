@@ -1,10 +1,13 @@
 <template>
     <div v-if="config.ads && config.ads.enabled && active"
-         :class="[adPlaceholdersVisible ? 'ad-placeholder-preview' : '']">
-        <template v-if="adPlaceholdersVisible">
-            <p class="text-center h5">{{phkey}}</p>
+         :class="[adPlaceholdersVisible ? 'ad-placeholder-preview' : '']"
+         :style="adConfig?.sticky ? 'height: 100%' : null"
+    >
+        <div v-if="adPlaceholdersVisible" :class="[adConfig?.sticky ? 'wrapper-sticky' : '']">
+            <p class="text-center h5">{{currentKey}}</p>
             <Debug :v="adConfig"/>
-        </template>
+        </div>
+        <div v-else-if="adConfig.fuse" :class="['adsbypublift', adConfig?.sticky ? 'wrapper-sticky' : '']" :data-fuse="adConfig.fuse"></div>
         <div v-else-if="adConfig.waldo" :class="['adsbynewor', adConfig.video ? 'waldo-video-tag' : '']" :id="'waldo-tag-' + adConfig.slotId"></div>
         <ins v-else-if="adConfig.adsense" class="adsbygoogle"
              style="display:block;margin-block: 1em;"
@@ -31,40 +34,61 @@ import { adsInternalPerPlaceholder } from "../src/adsInternal";
 import {mapState} from "vuex";
 import {randomItem} from "../src/helpers";
 
+const MOBILE_BREAKPOINT = 992;
+
 export default {
     props: {
         phkey: {required: true},
     },
     data() {
-        if (adsInternalPerPlaceholder[this.phkey]) {
-            return {
-                active: true,
-                adConfig: randomItem(adsInternalPerPlaceholder[this.phkey]),
-            }
-        }
-
-        if (!adPlaceholders[this.phkey]) {
-            return { active: false, adConfig: {} }; // FIXME
-        }
-
-        const {slotId, adFormat, adLayout = null, responsive = false, video = false} = adPlaceholders[this.phkey];
         return {
-            active: true,
-            adConfig: {
-                waldo: true,
-                slotId,
-                adFormat,
-                adLayout,
-                responsive,
-                video,
-            }
+            isMobile: undefined,
         }
     },
     mounted() {
         if (!process.client) { return; }
         (window.adsbygoogle = window.adsbygoogle || []).push({});
+        this.handleResize();
+        window.addEventListener('resize', this.handleResize);
+    },
+    beforeUnmount() {
+        window.removeEventListener('resize', this.handleResize);
+    },
+    methods: {
+        handleResize() {
+            this.isMobile = window.innerWidth < MOBILE_BREAKPOINT;
+        },
     },
     computed: {
+        currentKey() {
+            if (!Array.isArray(this.phkey)) {
+                return this.phkey;
+            }
+            return this.phkey[this.isMobile ? 1 : 0];
+        },
+        active() {
+            return this.isMobile !== undefined && this.currentKey
+                && (adsInternalPerPlaceholder[this.currentKey] || adPlaceholders[this.currentKey]);
+        },
+        adConfig() {
+            if (!this.active) { return {}; }
+
+            if (adsInternalPerPlaceholder[this.currentKey]) {
+                return randomItem(adsInternalPerPlaceholder[this.currentKey]);
+            }
+
+            const {slotId, adFormat, adLayout = null, responsive = false, video = false, sticky = false} = adPlaceholders[this.currentKey];
+            return {
+                fuse: true,
+                slotId,
+                adFormat,
+                adLayout,
+                responsive,
+                video,
+                sticky,
+            }
+        },
+        // adPlaceholdersVisible: () => true,
         ...mapState([
             'adPlaceholdersVisible',
         ]),
@@ -80,12 +104,17 @@ export default {
     padding: 1em;
 }
 
-.adsbygoogle:not(:empty), .adsinternal:not(:empty), .adsbynewor:not(:empty) {
+.adsbygoogle:not(:empty), .adsinternal:not(:empty), .adsbynewor:not(:empty), .adsbypublift:not(:empty) {
     text-decoration: none;
     &:before {
         content: attr(data-label);
         display: block;
         font-size: 0.7rem;
     }
+}
+.wrapper-sticky {
+    position: -webkit-sticky;
+    position: sticky;
+    top: 0;
 }
 </style>

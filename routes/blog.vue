@@ -5,7 +5,7 @@
             <Icon v="pen-nib"/>
             <T>links.blog</T>
         </h2>
-        <AdPlaceholder phkey="main-0"/>
+        <AdPlaceholder :phkey="['content-0', 'content-mobile-0']"/>
         <BlogEntriesList :posts="posts" details/>
         <Separator icon="heart"/>
         <Support/>

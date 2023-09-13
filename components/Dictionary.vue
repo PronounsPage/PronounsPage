@@ -143,7 +143,7 @@
             </template>
         </Table>
 
-        <AdPlaceholder phkey="main-1"/>
+        <AdPlaceholder :phkey="['content-1', 'content-mobile-1']"/>
 
         <template v-if="config.nouns.submit">
             <Separator icon="plus"/>

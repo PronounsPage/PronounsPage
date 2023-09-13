@@ -13,7 +13,7 @@
             <Share :title="$t('nouns.headerLong')"/>
         </section>
 
-        <AdPlaceholder phkey="main-0"/>
+        <AdPlaceholder :phkey="['content-0', 'content-mobile-0']"/>
 
         <NounsExtra>
             <details v-if="config.nouns.collapsable" class="border mb-3" ref="dictionarywrapper">

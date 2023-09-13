@@ -7,8 +7,8 @@
 
         <p class="small"><em>
             <T>terms.lastUpdate</T><T>quotation.colon</T>
-            2023-07-27
-            (Newor Media)
+            2023-09-14
+            (Publift)
         </em></p>
 
         <div v-if="$te('terms.translationDisclaimer')" class="alert alert-warning">
@@ -28,7 +28,7 @@
         <p><T>privacy.content.plausible</T></p>
         <p><T>privacy.content.hCaptcha</T></p>
         <p v-if="config.ads && config.ads.enabled">
-            <T>privacy.content.newor</T>
+            <T>privacy.content.publift</T>
             <T>privacy.content.gtm</T>
         </p>
         <p><T>privacy.content.logsBackups</T></p>
@@ -36,12 +36,7 @@
 
         <template v-if="config.ads && config.ads.enabled">
             <hr/>
-            <p>
-                <a href="#" @click.prevent="revokeCookieConsent">
-                    <Icon v="eraser"/>
-                    <T>privacy.consent.revoke</T>
-                </a>
-            </p>
+            <div data-fuse-privacy-tool></div>
         </template>
     </Page>
 </template>
@@ -55,3 +50,9 @@ export default {
     },
 }
 </script>
+
+<style lang="scss">
+#fuse-privacy-tool {
+    font-size: 0.5rem;
+}
+</style>

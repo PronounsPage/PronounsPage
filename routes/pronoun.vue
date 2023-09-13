@@ -67,11 +67,11 @@
             </template>
         </section>
 
-        <AdPlaceholder phkey="main-0"/>
+        <AdPlaceholder :phkey="['content-0', 'content-mobile-0']"/>
 
         <GrammarTables :selectedPronoun="selectedPronoun" :counter="counter"/>
 
-        <AdPlaceholder phkey="main-1"/>
+        <AdPlaceholder :phkey="['content-1', 'content-mobile-1']"/>
 
         <PronounGroup :pronounGroup="pronounGroup"/>
 
@@ -85,7 +85,7 @@
             <Literature :pronoun="selectedPronoun" :sources="groupedSources"/>
         </section>
 
-        <AdPlaceholder phkey="main-2"/>
+        <AdPlaceholder :phkey="['content-2', 'content-mobile-2']"/>
 
         <Separator icon="info"/>
         <section class="mb-0">

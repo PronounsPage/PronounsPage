@@ -16,7 +16,7 @@
 
             <CardsBanner/>
 
-            <AdPlaceholder phkey="main-0"/>
+            <AdPlaceholder :phkey="['content-0', 'content-mobile-0']"/>
 
             <ul class="list-group mt-4">
                 <li v-for="[group, groupPronouns] in pronounLibrary.split()" class="list-group-item">
@@ -220,7 +220,7 @@
             </ul>
         </section>
 
-        <AdPlaceholder phkey="main-1"/>
+        <AdPlaceholder :phkey="['content-1', 'content-mobile-1']"/>
 
         <Separator icon="fist-raised"/>
 

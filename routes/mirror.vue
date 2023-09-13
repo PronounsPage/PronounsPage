@@ -14,7 +14,7 @@
             </li>
         </ul>
 
-        <AdPlaceholder phkey="main-0"/>
+        <AdPlaceholder :phkey="['content-0', 'content-mobile-0']"/>
     </Page>
 </template>
 

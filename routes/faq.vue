@@ -26,7 +26,7 @@
             </div>
         </details>
 
-        <AdPlaceholder phkey="main-0"/>
+        <AdPlaceholder :phkey="['content-0', 'content-mobile-0']"/>
 
         <section itemscope itemtype="https://schema.org/FAQPage">
             <Answer v-for="question in Object.keys($t('faq.questions'))" :key="question"
@@ -39,7 +39,7 @@
             />
         </section>
 
-        <AdPlaceholder phkey="main-1"/>
+        <AdPlaceholder :phkey="['content-1', 'content-mobile-1']"/>
 
         <section>
             <Share :title="$t('faq.headerLong')"/>

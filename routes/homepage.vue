@@ -1,7 +1,7 @@
 <template>
     <Page>
         <UkraineBanner class="mb-4"/>
-        <AdPlaceholder phkey="small-homepage"/>
+        <AdPlaceholder :phkey="['header', null]"/>
         <template v-if="$te('home.welcome')">
             <section>
                 <h2>
@@ -26,11 +26,7 @@
                     </div>
                 </div>
 
-                <AdPlaceholder phkey="main-0"/>
-
                 <CalendarBanner link/>
-
-                <AdPlaceholder phkey="main-1"/>
             </section>
         </template>
 
@@ -41,7 +37,7 @@
 
             <T>home.about</T>
 
-            <AdPlaceholder phkey="main-2"/>
+            <AdPlaceholder :phkey="['content-0', 'content-mobile-0']"/>
 
             <CardsBanner/>
 
@@ -55,7 +51,6 @@
         <Separator icon="bookmark"/>
 
         <section>
-            <AdPlaceholder phkey="main-3"/>
             <div class="row">
                 <div class="col-12 col-md-6">
                     <LanguageVersions/>
@@ -69,6 +64,8 @@
                 </div>
             </div>
         </section>
+
+        <AdPlaceholder :phkey="['content-1', 'content-mobile-1']"/>
 
         <template v-if="posts.length">
             <Separator icon="pen-nib" class="mb-5"/>

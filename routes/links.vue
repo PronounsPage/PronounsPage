@@ -10,18 +10,15 @@
             <BlogEntriesList :posts="posts" details/>
         </section>
         <Endorsements/>
-        <AdPlaceholder phkey="main-0"/>
+        <AdPlaceholder :phkey="['content-0', 'content-mobile-0']"/>
         <Links/>
-        <AdPlaceholder phkey="main-1"/>
         <AcademicLinks v-if="!config.links.split && config.links.academic.length > 0"/>
-        <AdPlaceholder phkey="main-2"/>
         <Media v-if="(config.links.mediaGuests.length + config.links.mediaMentions.length > 0) && (!config.links.split || (config.links.mediaGuests.length + config.links.mediaMentions.length <= 2))"/>
-        <AdPlaceholder phkey="main-3"/>
+        <AdPlaceholder :phkey="['content-1', 'content-mobile-1']"/>
         <Recommended/>
-        <AdPlaceholder phkey="main-4"/>
         <Socials/>
-        <AdPlaceholder phkey="main-5"/>
         <LanguageVersions/>
+        <AdPlaceholder :phkey="['content-2', 'content-mobile-2']"/>
         <section>
             <h2 class="mb-3">
                 <Icon v="home-heart"/>

@@ -10,11 +10,11 @@
             </router-link>
         </p>
 
-        <AdPlaceholder phkey="main-0"/>
+        <AdPlaceholder :phkey="['content-0', 'content-mobile-0']"/>
 
         <Spelling :text="content"/>
 
-        <AdPlaceholder phkey="main-1"/>
+        <AdPlaceholder :phkey="['content-1', 'content-mobile-1']"/>
 
         <div class="d-print-none">
             <Separator icon="heart"/>
