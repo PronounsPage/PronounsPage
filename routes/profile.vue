@@ -35,7 +35,7 @@
         <CardsBanner/>
 
         <template v-slot:aside-left>
-            <ProfileShare :user="user" class="d-none d-xxl-block"/>
+            <ProfileShare :user="user" class="d-none d-xxl-block" :mainPronoun="mainPronoun"/>
             <AdPlaceholder phkey="aside-left-middle" class="d-none d-xxl-block"/>
         </template>
 
@@ -98,11 +98,28 @@
                             </div>
                         </template>
                     </div>
+
+                    <div v-if="$isGranted('*')" class="list-group list-group-flare mt-3">
+                        <div class="list-group-item pt-3">
+                            <h5>
+                                <Icon v="user-cog"/>
+                                <T>admin.header</T>
+                            </h5>
+                        </div>
+                        <a href="#"
+                           class="list-group-item list-group-item-action list-group-item-hoverable small"
+                           @click.prevent="impersonate()"><Icon v="user-secret"/> Impersonate
+                        </a>
+                        <nuxt-link :to="`/admin/audit-log/${user.username}/${user.id}`"
+                                   class="list-group-item list-group-item-action list-group-item-hoverable small">
+                            <Icon v="file-search"/> Audit log
+                        </nuxt-link>
+                    </div>
                 </div>
 
                 <div class="my-2 col-12 col-lg-4 col-xxl-12">
                     <AdPlaceholder phkey="aside-right-middle"/>
-                    <div v-if="Object.keys(user.profiles).length > 1 || $isGranted('*')" class="list-group list-group-flare">
+                    <div v-if="Object.keys(user.profiles).length > 1" class="list-group list-group-flare">
                         <div class="list-group-item pt-3">
                             <h5>
                                 <Icon v="language"/>
@@ -115,36 +132,11 @@
                                     :class="['list-group-item list-group-item-action list-group-item-hoverable small', locale === config.locale ? 'list-group-item-active' : '']">
                             {{options.name}}
                         </LocaleLink>
-                        <a :href="`https://pronouns.page/@${user.username}`" v-if="Object.keys(user.profiles).length > 1"
-                           class="list-group-item list-group-item-action list-group-item-hoverable small"
-                        >
-                            <span class="badge bg-primary text-white">
-                                <Icon v="link"/>
-                                pronouns.page/@{{user.username}}
-                            </span>
-                        </a>
-                        <a :href="`https://pronouns.page/u/${user.username}`" v-if="Object.keys(user.profiles).length > 1"
-                           class="list-group-item list-group-item-action list-group-item-hoverable small"
-                        >
-                            <span class="badge bg-light text-dark border">
-                                <Icon v="link"/>
-                                pronouns.page/u/{{user.username}}
-                            </span>
-                        </a>
-                        <a v-if="$isGranted('*')" href="#"
-                           class="list-group-item list-group-item-action list-group-item-hoverable small"
-                           @click.prevent="impersonate()"><Icon v="user-secret"/> Impersonate
-                        </a>
-                        <nuxt-link v-if="$isGranted('*')"
-                                   :to="`/admin/audit-log/${user.username}/${user.id}`"
-                                   class="list-group-item list-group-item-action list-group-item-hoverable small">
-                            <Icon v="file-search"/> Audit log
-                        </nuxt-link>
                     </div>
                 </div>
 
                 <div class="my-2 col-12 col-lg-4 col-xxl-12">
-                    <ProfileShare :user="user" class="d-xxl-none"/>
+                    <ProfileShare :user="user" class="d-xxl-none" :mainPronoun="mainPronoun"/>
                     <AdPlaceholder phkey="aside-right-bottom"/>
                 </div>
             </div>
@@ -192,7 +184,7 @@
         </div>
 
         <template v-slot:aside-right>
-            <ProfileShare v-if="Object.keys(user.profiles).length" :user="user" showQrStart class="aside-home"/>
+            <ProfileShare v-if="Object.keys(user.profiles).length" :user="user" showQrStart class="aside-home" :mainPronoun="mainPronoun"/>
         </template>
     </Page>
     <Page v-else>
@@ -205,8 +197,10 @@
     import opinions from '../src/opinions';
     import {buildPronoun} from "../src/buildPronoun";
     import {pronouns} from "../src/data";
+    import mainPronoun from "../plugins/mainPronoun";
 
     export default {
+        mixins: [ mainPronoun ],
         data() {
              return {
                  terms: [],
@@ -309,10 +303,6 @@
             },
         },
         head() {
-            const mainPronoun = this.config.profile.flags?.defaultPronoun
-                ? buildPronoun(pronouns, this.config.profile.flags.defaultPronoun)
-                : null;
-
             return head({
                 title: `@${this.username}`,
                 description: this.profile ? this.profile.description : null,
@@ -322,7 +312,7 @@
                     const flagName = process.env.FLAGS[flag];
                     return flag.startsWith('-')
                         ? flagName
-                        : (mainPronoun ? mainPronoun.format(
+                        : (this.mainPronoun ? this.mainPronoun.format(
                             this.$t(`flags.${flagName.replace(/ /g, '_').replace(/'/g, `*`)}`, {}, false) || flagName
                         ) : flagName);
                 }) : undefined,

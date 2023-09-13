@@ -113,6 +113,9 @@ export default {
         darkMode() {
             this.render();
         },
+        url() {
+            this.render();
+        },
     }
 }
 </script>

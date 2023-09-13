@@ -1508,6 +1508,11 @@ profile:
         i wrzucić linka do bio albo stopki maila.
         To prosty sposób, by przekazać innym, jak chcesz, by się do Ciebie zwracali!
     example: 'Obczaj przykładową wizytówkę'
+    share:
+        customise: 'Dostosuj linka'
+        local: 'Podlinkuj do tej wersji językowej'
+        atAlternative: 'Użyj notacji z /u/'
+        pronouns: 'Zamieść zaimki bezpośrednio w linku'
 
 census:
     header: 'Spis'

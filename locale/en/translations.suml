@@ -961,6 +961,11 @@ profile:
         which you then can link in your bio or email footer.
         It's a simple way to let people know how they should refer to you!
     example: 'See an @example card'
+    share:
+        customise: 'Customise the link'
+        local: 'Link to this language version'
+        atAlternative: 'Use the /u/ notation'
+        pronouns: 'Include pronouns'
 
 share: 'Share'
 

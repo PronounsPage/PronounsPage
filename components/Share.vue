@@ -57,12 +57,13 @@
             title: { default: 'Zaimki.pl' },
             networks: { default: _ => ['mastodon', 'twitter', 'facebook', 'telegram', 'whatsapp', 'messenger'] },
             nolabel: { type: Boolean },
+            url: {},
         },
         data() {
             return {
                 hasShareApi: false,
                 preset: {
-                    url: this.$base + this.$route.path,
+                    url: this.url || (this.$base + this.$route.path),
                     title: this.title,
                     extra: {
                         media: '',

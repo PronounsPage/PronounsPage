@@ -152,15 +152,13 @@
 </template>
 
 <script>
-    import { pronouns } from "~/src/data";
-    import { buildPronoun } from "../src/buildPronoun";
     import spelling from "../plugins/spelling";
-    import opinions from '../src/opinions';
+    import mainPronoun from "../plugins/mainPronoun";
     import ClientOnly from 'vue-client-only'
 
     export default {
         components: { ClientOnly },
-        mixins: [ spelling ],
+        mixins: [ spelling, mainPronoun ],
         props: {
             user: { required: true },
             profile: { required: true },
@@ -184,67 +182,6 @@
             };
         },
         computed: {
-            pronounOpinions() {
-                const pronounOpinions = [];
-                for (let {value: pronoun, opinion} of this.profile.pronouns) {
-                    let link = pronoun
-                        .trim()
-                        .replace(new RegExp('^' + this.$base), '')
-                        .replace(new RegExp('^' + this.$base.replace(/^https?:\/\//, '')), '')
-                        .replace(new RegExp('^/'), '');
-
-                    try {
-                        link = decodeURIComponent(link);
-                    } catch {
-                        continue;
-                    }
-
-                    if (!link.startsWith(':') && this.config.locale !== 'tok') {
-                        link = link.toLowerCase();
-                    }
-
-                    const linkNorm = link.toLowerCase();
-                    if (linkNorm === this.config.pronouns.any
-                        || linkNorm.startsWith(this.config.pronouns.any + ':')
-                        || (this.config.pronouns.null && this.config.pronouns.null.routes && this.config.pronouns.null.routes.includes(linkNorm))
-                        || (this.config.pronouns.mirror && this.config.pronouns.mirror.route === linkNorm)
-                    ) {
-                        pronounOpinions.push({
-                            link,
-                            pronoun: link.replace(/:+/g, ' '),
-                            opinion,
-                        });
-                        continue;
-                    }
-
-                    const pronounEntity = buildPronoun(pronouns, link);
-
-                    if (pronounEntity) {
-                        pronounOpinions.push({
-                            link,
-                            pronoun: pronounEntity,
-                            opinion,
-                        });
-                    }
-                }
-                return pronounOpinions;
-            },
-            mainPronoun() {
-                let mainPronoun = buildPronoun(pronouns, this.config.profile.flags.defaultPronoun);
-                let mainOpinion = -1;
-                for (let {pronoun, opinion} of this.pronounOpinions) {
-                    if (typeof pronoun === 'string') {
-                        continue;
-                    }
-                    const opinionValue = opinions[opinion]?.value || 0;
-                    if (opinionValue > mainOpinion) {
-                        mainPronoun = pronoun;
-                        mainOpinion = opinionValue;
-                    }
-                }
-
-                return mainPronoun;
-            },
             countFlags() {
                 return this.profile.flags.length + this.profile.customFlags.length;
             },
