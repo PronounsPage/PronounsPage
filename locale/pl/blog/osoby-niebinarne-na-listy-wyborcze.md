@@ -4,6 +4,8 @@
 
 ![Zdjęcia osób kandydujących, od lewej: Jan Gierzyński, Irys Barda, San Kocoń, Miłosz Rabus](/img-local/blog/osoby-niebinarne-na-listy-wyborcze.png)
 
+<p class="small">Od lewej: Jan Gierzyński, Irys Barda, San Kocoń, Miłosz Rabus</p>
+
 **To historyczna chwila – po raz pierwszy w kampanii wyborczej w Polsce nie tylko zaistniała tematyka praw osób niebinarnych, ale też same osoby niebinarne kandydują do parlamentu. Jakie są ich postulaty?**
 
 Polityczka używająca feminatywów musi liczyć się z tym, że będzie wytykana za słowa takie jak „naukowczyni”, „gościni” czy nawet „posłanka”. Absolutnie naturalne dla polszczyzny formy, znane i oswojone od lat, dla wielu osób wciąż są sprawą polityczną, „[orwellowską nowomową](https://www.facebook.com/neutratywy/posts/pfbid02vZv9CHWQSox8zU8RNr9EfBDwmbH4n6F9eTMnLjZAdAsERhnG9VMNGJkBrDRYi9MSl)” czy „gwałtem na języku”. A przecież kobiety stanową połowę społeczeństwa! Osoby niebinarne stanowią mniejszość (szacujemy, że w Polsce może być ich [niecałe 200 tysięcy](https://zaimki.pl/blog/ile-jest-osob-niebinarnych)), a język neutralny płciowo bywa krytykowany nawet przez osoby o wydawałoby się postępowych poglądach. Coming out jako niebinie w sferze publicznej stanowi więc wyzwanie – istnieje ogromne ryzyko, że zamiast móc swobodnie mówić o swoich poglądach czy postulatach, dana osoba będzie musiała wciąż i wciąż wyjaśniać, że tak, osoby niebinarne istnieją, że nie, to nie była literówka, naprawdę używam [rodzaju neutralnego](https://zaimki.pl/rodzaj-neutralny).
@@ -22,7 +24,7 @@ I chociaż jako Rada Języka Neutralnego zajmujemy się przede wszystkim języko
 
 Zapraszamy do zapoznania się z odpowiedziami na cztery pytania, jakie zadałośmy osobom kandydującym.
 
-## Jeśli uda Wam się dostać do Sejmu, jakie kwestie i postulaty będą dla Was najważniejsze?
+<h2 class="mb-4">Jeśli uda Wam się dostać do Sejmu, jakie kwestie i postulaty będą dla Was najważniejsze?</h2>
 
 ### SAN KOCOŃ, ono/jego (Zieloni, Koalicja Obywatelska)
 
@@ -44,7 +46,7 @@ Szczególnie ważne są dla mnie, jako psychologa, kwestie dotyczące zdrowia ps
 Kolejnym obszarem, na którym chciałbym się skupić, jest walka z wykluczeniem komunikacyjnym – z naciskiem na rozwój transportu publicznego, głównie kolejowego, jako konkurencyjnej i lepszej alternatywy dla indywidualnego transportu samochodowego, oraz przeciwdziałanie katastrofie klimatycznej, czyli wszelkie działania mogące pomóc w adaptacji i minimalizowaniu negatywnych skutków dla społeczeństwa.
 Kwestie dotyczące praw osób LGBTQ również są dla mnie bardzo ważne – równość małżeńska, ochrona przed dyskryminacją – zarówno w instytucjach publicznych, jak i relacjach prywatnych,  edukacja antydyskryminacyjna, absolutny zakaz tzw. terapii konwersyjnych – to podstawy. Oczywiście będę dążyć do uporządkowania istniejącego w Polsce stanu prawnego dotyczącego procesu uzgadniania płci oraz refundowania opieki medycznej związanej z tranzycją (hormonalnej terapii zastępczej).
 
-## Dlaczego zdecydowaliście się na kandydowanie?
+<h2 class="mb-4">Dlaczego zdecydowaliście się na kandydowanie?</h2>
 
 ### SAN KOCOŃ, ono/jego (Zieloni, Koalicja Obywatelska)
 
@@ -62,7 +64,7 @@ Ten kraj potrzebuje zmiany, młodych i ambitnych ludzi, czyli właśnie mnie. Wp
 
 Z tego samego powodu, dla którego zaangażowałem się w politykę, czyli frustracji spowodowanej obecnym stanem rzeczy. Uważam, że wszyscy ludzie mają prawo do życia w sposób, który czyni ich szczęśliwymi; każda osoba zasługuje na godne traktowanie. Zgodnie z teorią piramidy potrzeb Maslowa, aby móc się realizować i osiągnąć swój potencjał, muszą być najpierw zapewnione podstawowe potrzeby: fizjologiczne, bezpieczeństwa i przynależności. Niestety, dla wielu osób nie są one możliwe do spełnienia – nie w kraju, gdzie trudno o własne mieszkanie, gdzie miesiącami czeka się na wizytę u lekarza, gdzie politycy otwarcie szczują na swoich obywateli. I to wszystko dzieje się  w świecie, który dosłownie się pali, gdzie przyszłość jest bardzo niepewna, a politycy podchodzą do tych kwestii w sposób (w moim odczuciu) mocno opieszały i lekceważący, skupiając się na bieżączce i ignorując długofalowe konsekwencje swoich działań, oczekując natychmiastowej gratyfikacji. Nie chcę już więcej polityków, którzy myślą wyłącznie o czubku własnego nosa i tylko kombinują, jak być najbliżej koryta.
 
-## Czy sądzicie, że niebinarność i transpłciowość pojawią się w tej kampanii wyborczej, a jeśli tak, to w jakim kontekście?
+<h2 class="mb-4">Czy sądzicie, że niebinarność i transpłciowość pojawią się w tej kampanii wyborczej, a jeśli tak, to w jakim kontekście?</h2>
 
 ### SAN KOCOŃ, ono/jego (Zieloni, Koalicja Obywatelska)
 
@@ -80,7 +82,7 @@ Nie tyle sądzę, ja to wiem. Wszyscy chyba już widzieli, z jakim kubłem pomyj
 
 Na ten moment nie podejrzewam, aby kwestia osób transpłciowych i niebinarnych była jedną z ważniejszych w tej kampanii. Po krótkim epizodzie wyszydzania osób trans przez prezesa Kaczyńskiego temat jak na razie ucichł. Gdyby temat miał się ponownie pojawić, to podejrzewam, że niestety byłoby to w kontekście straszenia osobami trans i niebinarnymi jako elementu rzekomej „ideologii” gender i „marksizmu kulturowego”, które zaburzają konserwatywne, binarne postrzeganie płci (oraz świata). Niestety, duże braki w rzetelnej edukacji seksualnej pozwalają na taką manipulację narracyjną, a to, co dla ludzi jest obce i nieznane, naturalnie wzbudza lęk, a na emocjach grać jest najłatwiej.
 
-## Dlaczego potrzebujemy osób niebinarnych oraz transpłciowych w Sejmie?
+<h2 class="mb-4">Dlaczego potrzebujemy osób niebinarnych oraz transpłciowych w Sejmie?</h2>
 
 ### SAN KOCOŃ, ono/jego (Zieloni, Koalicja Obywatelska)
 
@@ -102,25 +104,25 @@ Tak samo jak potrzebujemy w parlamencie osób należących do innych mniejszośc
 
 Poza pulą wspólnych pytań skierowanych do wszystkich osób kandydujących, zadałośmy też dodatkowe, nawiązujące do form używanych przez dane osoby lub związane z ich sytuacją.
 
-## Pierwszy raz w kampanii pojawia się osoba używająca języka neutralnego – czy nie bałoś się tego, jak zareaguje dość konserwatywne polskie społeczeństwo?
+<h2 class="mb-4">Pierwszy raz w kampanii pojawia się osoba używająca języka neutralnego – czy nie bałoś się tego, jak zareaguje dość konserwatywne polskie społeczeństwo?</h2>
 
 ### SAN KOCOŃ, ono/jego (Zieloni, Koalicja Obywatelska)
 
 Tak szczerze... Absolutnie o tym nie myślałom. Od dwóch lat używam w przestrzeni publicznej zaimków ono/jego, neutratywów i osobatywów. Czasem ludzie są zdziwieni, ale przyzwyczajają się z czasem do używania prawidłowych form. Przed tą głośną już konferencją prasową Koalicji Młodych nie zastanawiałom się, jakiej formy mam użyć, ja po prostu tak o sobie mówię cały czas. Chyba zapomniałom, że poza moją bańką światopoglądową ludzie potrafią być nienawistni tylko dlatego, że ktoś wygląda czy mówi inaczej niż oni.
 
-## Dlaczego język neutralny jest dla Ciebie ważny?
+<h2 class="mb-4">Dlaczego język neutralny jest dla Ciebie ważny?</h2>
 
 ### SAN KOCOŃ, ono/jego (Zieloni, Koalicja Obywatelska)
 
 Przyznam się, że czasem mieszam różne formy. Feminatywy i maskulatywy mi nie przeszkadzają, jeśli są używane zamiennie. Jednak mówienie o sobie w formach neutralnych daje mi gender euforię. Podkreślam tym fakt, że nie jestem ani kobietą, ani mężczyzną, a także pokazuję, jak język polski jest niezwykły w swojej różnorodności.
 
-## Po raz pierwszy w kampanii pojawiły się osoby niebinarne oraz używające zaimków innych niż ona/on – czy nie bałeś się tego, jak zareaguje dość konserwatywne polskie społeczeństwo?
+<h2 class="mb-4">Po raz pierwszy w kampanii pojawiły się osoby niebinarne oraz używające zaimków innych niż ona/on – czy nie bałeś się tego, jak zareaguje dość konserwatywne polskie społeczeństwo?</h2>
 
 ### IRYS BARDA, on/onu (Razem, Nowa Lewica)
 
 „Bałeś się” to nieadekwatne słowo, spodziewałem się nieprzychylnego odzewu. Każdy nowy czy niepopularny koncept będzie spotykać się z oporem części społeczeństwa niezależnie od okoliczności. Oby było to etapem w jego akceptacji i adaptacji.
 
-## Czy język neutralny jest dla Ciebie ważny?
+<h2 class="mb-4">Czy język neutralny jest dla Ciebie ważny?</h2>
 
 ### IRYS BARDA, on/onu (Razem, Nowa Lewica)
 
@@ -133,7 +135,7 @@ Widzę w postach, że używasz m.in. osobatywów oraz podkreślasz, że w dokume
 
 Te kwestie są dla mnie istotne, ponieważ sam nie uważam, że wpasowuję się w binarny podział płci. Jest on dla mnie przestarzały. Wiem też, że inkluzywny język daje ludziom poczucie bezpieczeństwa i przynależności. Inkluzywny język może przywrócić komuś wiarę w siebie, czy dać nadzieję. Chciałbym być kandydatem, który jest ostoją tego wszystkiego. Wychowałem się też z językiem angielskim, tam formy bezpłciowe i osobatywy to standard. Co do markerów X, myślę, że to przedłużenie inkluzywnego języka. To symbol. To nadzieja.
 
-## Zdecydowałeś się kandydować pod deadname’em – nie boisz się, że wprowadzi to chaos i że stracisz przez to głosy? Czy nie byłoby dla Ciebie bezpieczniej poczekać do kolejnych wyborów?
+<h2 class="mb-4">Zdecydowałeś się kandydować pod deadname’em – nie boisz się, że wprowadzi to chaos i że stracisz przez to głosy? Czy nie byłoby dla Ciebie bezpieczniej poczekać do kolejnych wyborów?</h2>
 
 ### JAN GIERZYŃSKI, on/jego (Razem, Nowa Lewica)
 Rzeczywiście, na stronie PKW figuruję pod deadname’em i tak będę również widniał na karcie do głosowania. Kampanię prowadzę jednak pod swoim prawdziwym imieniem. W przekazie w mediach społecznościowych zaznaczam, że jestem obecnie w trakcie sądowego procesu uzgadniania płci i w związku z tym w dokumentach wciąż mam nieużywane przeze mnie dane. Chcę jakoś normalizować tę, w gruncie rzeczy, nienormalną sytuację, która sumie dobrze pokazuje trudności, z jakimi mierzą się w codziennym życiu osoby transpłciowe. Nie chcę, aby moja tożsamość mnie ograniczała. Jestem obywatelem tego kraju, posiadającym pełnię praw wyborczych i zamierzam z tego korzystać. Nie zamierzam i nie chcę w swojej kampanii podkreślać swojej tożsamości płciowej. Wynika to z mojego podejścia do własnej transpłciowości, którą traktuję jedynie jako jedną ze swoich cech i która nie determinuje tego, kim jestem jako osoba. Może wynika to ze stresu mniejszościowego, ale zdecydowanie nie chcę być „tokenowym” transem.
