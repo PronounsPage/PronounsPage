@@ -62,15 +62,6 @@
         data() {
             return {
                 hasShareApi: false,
-                preset: {
-                    url: this.url || (this.$base + this.$route.path),
-                    title: this.title,
-                    extra: {
-                        media: '',
-                        text: '',
-                        via: '',
-                    },
-                },
                 justCopied: false,
             };
         },
@@ -80,6 +71,19 @@
 
                 new ClipboardJS(this.$refs.clipboard);
             }
+        },
+        computed: {
+            preset() {
+                return {
+                    url: this.url || (this.$base + this.$route.path),
+                    title: this.title,
+                    extra: {
+                        media: '',
+                        text: '',
+                        via: '',
+                    },
+                };
+            },
         },
         methods: {
             link(network) {
