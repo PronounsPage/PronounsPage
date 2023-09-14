@@ -2,6 +2,17 @@
 
 This is the working directory for the Pronouns.page rewrite.
 
+## Setup instructions
+
+> Note that this section will assume you are using [pnpm](https://pnpm.io).
+
+1. Install dependencies using `pnpm install`.
+2. Run the `setup.mjs` script using `node ./setup.mjs`.
+3. Build the `common` package (`pnpm build`). This step has to be done every time you change it.
+4. The next step depends _entirely_ on what part of the project you're working on:
+    1. For the backend: Run `pnpm dev`. This will automatically build and restart the server when you change the code.
+       It's actually quite fast.
+
 ## Development environment
 
 ### `setup.mjs`
@@ -21,6 +32,8 @@ Just use pnpm for as little friction as possible.
 ### Style and lints
 
 Prettier and ESLint are used for formatting and linting respectively.
+
+You can run `pnpm format` from the top-level directory of the rewrite to format all the code easily.
 
 ### Other notes
 
