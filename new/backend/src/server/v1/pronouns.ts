@@ -1,9 +1,14 @@
-import { localeSpecific, ApiError, replyError, transformPronoun } from "#self/server/v1";
+import {
+    localeSpecific,
+    ApiError,
+    replyError,
+    transformPronoun,
+} from "#self/server/v1";
 import { getLocale, PronounExample } from "#self/locales";
 import { isNotBlank, parseBool } from "@pronounspage/common/util";
 import { Type } from "@sinclair/typebox";
 
-export const plugin = async function(app: AppInstance) {
+export const plugin = async function (app: AppInstance) {
     // TODO: "Memoize" this route to reduce memory usage
     app.get(
         "/:locale/pronouns",
@@ -31,7 +36,7 @@ export const plugin = async function(app: AppInstance) {
     );
 
     function parseExample(s: string): PronounExample {
-        const [singular, plural, isHonorific] = s.split('|');
+        const [singular, plural, isHonorific] = s.split("|");
         return {
             singular: isNotBlank(singular) ? singular : undefined,
             plural: isNotBlank(plural) ? plural : undefined,
@@ -67,7 +72,12 @@ export const plugin = async function(app: AppInstance) {
 
             const examples = req.query["examples[]"];
 
-            return transformPronoun(found, examples.length < 1 ? locale.examples : examples.map(parseExample));
+            return transformPronoun(
+                found,
+                examples.length < 1
+                    ? locale.examples
+                    : examples.map(parseExample)
+            );
         }
     );
 } satisfies AppPluginAsync;

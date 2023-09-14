@@ -49,7 +49,10 @@ export const localeSpecific = Type.Object({
     locale: Type.String(),
 });
 
-export function transformPronoun(pronoun: Pronoun, examples: Array<PronounExample>) {
+export function transformPronoun(
+    pronoun: Pronoun,
+    examples: Array<PronounExample>
+) {
     const morphemes: Record<string, string> = {};
     const pronunciations: Record<string, string> = {};
     for (const [name, form] of Object.entries(pronoun.forms)) {

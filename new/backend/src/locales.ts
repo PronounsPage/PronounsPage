@@ -228,10 +228,12 @@ export class Locale {
         this._examples = [];
         for (const example of examples) {
             this._examples.push({
-                singular: isNotBlank(example.singular) ? example.singular : undefined,
+                singular: isNotBlank(example.singular)
+                    ? example.singular
+                    : undefined,
                 plural: isNotBlank(example.plural) ? example.plural : undefined,
-                isHonorific: example.isHonorific
-            } satisfies PronounExample)
+                isHonorific: example.isHonorific,
+            } satisfies PronounExample);
         }
     }
 

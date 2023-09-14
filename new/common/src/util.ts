@@ -66,6 +66,7 @@ export function capitalizeFirstLetter(value: string) {
     return value.charAt(0).toUpperCase() + value.substring(1);
 }
 
+// TODO: Benchmark this function with different implementations.
 export function compileTemplate(
     template: string,
     values: Record<string, string>
