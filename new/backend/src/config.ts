@@ -87,7 +87,7 @@ export function loadConfigFromEnv(): Config {
             port: envVarOrDefault("HTTP_PORT", parseInteger, 4000),
         },
         security: {
-            secret: envVarNotNull("SECRET", identity),
+            secret: envVarNotNull("SECURITY_SECRET", identity),
         },
         localeDataPath: envVarOrDefault(
             "LOCALE_DATA_PATH",
