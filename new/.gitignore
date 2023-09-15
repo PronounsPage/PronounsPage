@@ -8,7 +8,9 @@ dist/
 
 # Project-specific
 .env
+/locales
 
 # Editors
 .idea/
 *.iml
+.vscode/
