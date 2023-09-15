@@ -22,7 +22,6 @@
     },
     "keywords": [],
     "author": "",
-    "license": "ISC",
     "dependencies": {
         "@fastify/type-provider-typebox": "^3.5.0",
         "@pronounspage/common": "workspace:*",
