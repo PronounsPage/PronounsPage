@@ -2,7 +2,7 @@ import "dotenv/config";
 import {
     identity,
     parseBool,
-    parseIntOrThrow,
+    parseInteger,
     toLowerCase,
 } from "@pronounspage/common/util";
 import * as path from "node:path";
@@ -84,7 +84,7 @@ export function loadConfigFromEnv(): Config {
         http: {
             baseUrl: envVarNotNull("HTTP_BASE_URL", identity),
             host: envVarOrDefault("HTTP_HOST", identity, "0.0.0.0"),
-            port: envVarOrDefault("HTTP_PORT", parseIntOrThrow, 4000),
+            port: envVarOrDefault("HTTP_PORT", parseInteger, 4000),
         },
         security: {
             secret: envVarNotNull("SECRET", identity),

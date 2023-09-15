@@ -29,7 +29,7 @@ export function toLowerCase<S extends string>(value: S): Lowercase<S> {
     return value.toLowerCase() as Lowercase<S>;
 }
 
-export function parseIntOrThrow(value: string, radix?: number): number {
+export function parseInteger(value: string, radix?: number): number {
     if (radix != null && (radix < 2 || radix > 36)) {
         throw new Error(
             `invalid radix ${radix} - must be between 2 and 36 (inclusive)`
