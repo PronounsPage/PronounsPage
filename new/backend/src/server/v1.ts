@@ -28,7 +28,7 @@ export function error<T extends ApiErrorOptions>(options: T) {
 
 export function replyError<T extends ApiErrorOptions>(
     reply: AppReply,
-    options: T
+    options: T,
 ): AppReply {
     const response = error(options);
     return reply.status(options.code).send(response);
@@ -41,7 +41,7 @@ export const ApiError = {
     },
     UNKNOWN_PRONOUN: {
         code: 404,
-        message: "We aren't aware of any such pronoun. Perhaps there's a typo?",
+        message: "We aren't aware of any such pronoun. Perhaps there's a typo?\nNote that for custom pronouns, you need to specify all necessary forms: https://en.pronouns.page/faq#custom-pronouns",
     },
 } satisfies Record<string, ApiErrorOptions>;
 
@@ -51,7 +51,7 @@ export const localeSpecific = Type.Object({
 
 export function transformPronoun(
     pronoun: Pronoun,
-    examples: Array<PronounExample>
+    examples: Array<PronounExample>,
 ) {
     const morphemes: Record<string, string> = {};
     const pronunciations: Record<string, string> = {};
@@ -83,7 +83,7 @@ export function transformPronoun(
  * every route is prefixed with the respective locale ID.
  */
 
-export const routes = async function (app: AppInstance) {
+export const routes = async function(app: AppInstance) {
     app.register(pronouns);
 } satisfies AppPluginAsync;
 export default routes;
