@@ -42,7 +42,7 @@ export default {
     },
     data() {
         return {
-            isMobile: true, // TODO
+            isMobile: undefined,
         }
     },
     mounted() {
