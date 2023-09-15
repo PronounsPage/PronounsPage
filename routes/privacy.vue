@@ -29,15 +29,11 @@
         <p><T>privacy.content.hCaptcha</T></p>
         <p v-if="config.ads && config.ads.enabled">
             <T>privacy.content.publift</T>
+            <div data-fuse-privacy-tool></div>
             <T>privacy.content.gtm</T>
         </p>
         <p><T>privacy.content.logsBackups</T></p>
         <p><T>privacy.content.gdpr</T></p>
-
-        <template v-if="config.ads && config.ads.enabled">
-            <hr/>
-            <div data-fuse-privacy-tool></div>
-        </template>
     </Page>
 </template>
 
@@ -50,9 +46,3 @@ export default {
     },
 }
 </script>
-
-<style lang="scss">
-#fuse-privacy-tool {
-    font-size: 0.5rem;
-}
-</style>

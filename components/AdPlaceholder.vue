@@ -115,6 +115,6 @@ export default {
 .wrapper-sticky {
     position: -webkit-sticky;
     position: sticky;
-    top: 0;
+    top: 100px;
 }
 </style>
