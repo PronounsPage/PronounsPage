@@ -18,11 +18,13 @@
         "start:fresh": "run-s build start",
         "start:watch": "run-p build:watch",
         "dev:start": "nodemon dist/index.js",
-        "dev": "run-p watch dev:start"
+        "dev": "run-p watch dev:start",
+        "db:generate": "prisma generate"
     },
     "keywords": [],
     "author": "",
     "dependencies": {
+        ".prisma/client": "link:prisma/dist",
         "@fastify/type-provider-typebox": "^3.5.0",
         "@prisma/client": "5.3.1",
         "@pronounspage/common": "workspace:*",
