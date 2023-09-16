@@ -4,3 +4,5 @@ node_modules/
 
 # Remove the database file
 db.sqlite
+# ...oh, and Prisma's dist directory for safety
+/prisma/dist
