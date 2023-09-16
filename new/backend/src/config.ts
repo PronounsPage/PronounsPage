@@ -22,6 +22,9 @@ export interface Config {
         host: string;
         port: number;
     };
+    database: {
+        url: string;
+    }
     security: {
         secret: string;
     };
@@ -85,6 +88,9 @@ export function loadConfigFromEnv(): Config {
             baseUrl: envVarNotNull("HTTP_BASE_URL", identity),
             host: envVarOrDefault("HTTP_HOST", identity, "0.0.0.0"),
             port: envVarOrDefault("HTTP_PORT", parseInteger, 4000),
+        },
+        database: {
+            url: envVarNotNull("DATABASE_URL", identity),
         },
         security: {
             secret: envVarNotNull("SECURITY_SECRET", identity),
