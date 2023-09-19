@@ -7,7 +7,7 @@
 
         <p class="small"><em>
             <T>terms.lastUpdate</T><T>quotation.colon</T>
-            2023-09-14
+            2023-09-19
             (Publift)
         </em></p>
 
