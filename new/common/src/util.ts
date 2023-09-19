@@ -20,7 +20,7 @@ export function isNotBlank(value: string | null | undefined): boolean {
     if (value.length < 1) {
         return false;
     }
-    return value.trim().length > 1;
+    return value.trim().length > 0;
 }
 export const isBlank = not(isNotBlank);
 
