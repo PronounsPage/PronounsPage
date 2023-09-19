@@ -77,7 +77,7 @@ export const plugin = async function (app: AppInstance) {
             let found = locale.pronoun(key);
             if (found == null) {
                 found = parsePronounFromParts(keyParts, locale.morphemes);
-                req.log.info(`${JSON.stringify(keyParts)} - ${found}`);
+                // req.log.info(`${JSON.stringify(keyParts)} - ${found}`);
             }
             if (found == null) {
                 return replyError(reply, ApiError.UNKNOWN_PRONOUN);

@@ -363,24 +363,31 @@ export class Locale {
             thirdMorphemeThreeForms = thirdMorpheme.map((x) => `[-${x}]`);
         }
 
-        for (let istr in firstMorpheme) {
-            const i = istr as unknown as number;
+        for (let i = 0; i < firstMorpheme.length; i++) {
             let firstPart = firstMorpheme[i];
             let secondPart =
-                secondMorpheme[Math.max(i, secondMorpheme.length - 1)];
+                secondMorpheme[Math.min(i, secondMorpheme.length - 1)];
             if (
                 firstPart === secondPart &&
                 thirdMorpheme.length &&
                 !this.config.pronouns.threeForms
             ) {
                 secondPart =
-                    thirdMorpheme[Math.max(i, thirdMorpheme.length - 1)];
+                    thirdMorpheme[Math.min(i, thirdMorpheme.length - 1)];
             }
             let variant = firstPart + "/" + secondPart;
             if (this.config.pronouns.threeForms) {
-                variant += "/" + thirdMorphemeThreeForms[i];
+                variant +=
+                    "/" +
+                    thirdMorphemeThreeForms[
+                        Math.min(i, thirdMorphemeThreeForms.length - 1)
+                    ];
             } else if (pronoun.thirdForm) {
-                variant += "/" + thirdFormMorpheme[i];
+                variant +=
+                    "/" +
+                    thirdFormMorpheme[
+                        Math.min(i, thirdFormMorpheme.length - 1)
+                    ];
             }
 
             variants.add(variant);
