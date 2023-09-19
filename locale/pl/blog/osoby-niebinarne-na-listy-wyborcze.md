@@ -86,7 +86,7 @@ Na ten moment nie podejrzewam, aby kwestia osób transpłciowych i niebinarnych 
 
 ### SAN KOCOŃ, ono/jego (Zieloni, Koalicja Obywatelska)
 
-Potrzebujemy osób niebinarnych w Sejmie, bo potrzebujemy reprezentacji różnych grup społecznych w polityce. Ludzi różnych doświadczeń. Istotna kwestia — przecież ja nie startuję do Sejmu, bo jestem osobom niebinarną i teraz mam wielki plan szokować wszystkie osoby o konserwatywnych poglądach swoim istnieniem. Zajmuję się polityką młodzieżową i tak przypadkiem się zdarzyło, że jestem osobą niebinarną. Przyznam jednak, że uruchomienie tej całej dyskusji o niebinarności i języku neutralnym w polityce, to bardzo niespodziewany, ale przyjemny dodatek do mojej kandydatury.
+Potrzebujemy osób niebinarnych w Sejmie, bo potrzebujemy reprezentacji różnych grup społecznych w polityce. Ludzi różnych doświadczeń. Istotna kwestia — przecież ja nie startuję do Sejmu, bo jestem osobą niebinarną i teraz mam wielki plan szokować wszystkie osoby o konserwatywnych poglądach swoim istnieniem. Zajmuję się polityką młodzieżową i tak przypadkiem się zdarzyło, że jestem osobą niebinarną. Przyznam jednak, że uruchomienie tej całej dyskusji o niebinarności i języku neutralnym w polityce, to bardzo niespodziewany, ale przyjemny dodatek do mojej kandydatury.
 
 ###  IRYS BARDA, on/onu (Razem, Nowa Lewica)
 Z takiego samego powodu dlaczego w sejmie potrzebujemy żeby zasiadały kobiety osoby z niepełnosprawnościami i z innych marginalizowanych grup społecznych.

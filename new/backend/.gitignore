@@ -1,0 +1,8 @@
+node_modules/
+# Keep environment variables out of version control
+.env
+
+# Remove the database file
+db.sqlite
+# ...oh, and Prisma's dist directory for safety
+/prisma/dist
