@@ -1,0 +1,49 @@
+{
+    "name": "@pronounspage/backend",
+    "version": "1.0.0",
+    "description": "",
+    "private": true,
+    "type": "module",
+    "main": "dist/index.js",
+    "scripts": {
+        "format": "prettier -w .",
+        "lint": "eslint src/",
+        "clean": "rimraf ./dist ./tsconfig.tsbuildinfo",
+        "build:server": "tsc",
+        "build": "run-p build:*",
+        "watch:server": "tsc --watch",
+        "watch": "run-p watch:*",
+        "cleanbuild": "run-s clean build",
+        "start": "node dist/index.js",
+        "start:fresh": "run-s build start",
+        "start:watch": "run-p build:watch",
+        "dev:start": "nodemon dist/index.js",
+        "dev": "run-p watch dev:start",
+        "db:generate": "prisma generate"
+    },
+    "keywords": [],
+    "author": "",
+    "dependencies": {
+        ".prisma/client": "link:prisma/dist",
+        "@fastify/type-provider-typebox": "^3.5.0",
+        "@prisma/client": "5.3.1",
+        "@pronounspage/common": "workspace:*",
+        "@sinclair/typebox": "^0.31.14",
+        "csv-parse": "^5.5.0",
+        "dotenv": "^16.3.1",
+        "fastify": "^4.21.0",
+        "pino": "^8.15.0"
+    },
+    "devDependencies": {
+        "@types/node": "^20.5.6",
+        "nodemon": "^3.0.1",
+        "npm-run-all": "^4.1.5",
+        "pino-pretty": "^10.2.0",
+        "prisma": "^5.3.1",
+        "rimraf": "^5.0.1",
+        "typescript": "^5.2.2"
+    },
+    "imports": {
+        "#self/*": "./dist/*.js"
+    }
+}

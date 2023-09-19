@@ -1,0 +1,3 @@
+{
+    "watch": ["dist/**", "package.json", "tsconfig.json"]
+}
