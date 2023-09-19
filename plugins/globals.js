@@ -82,4 +82,10 @@ export default ({ app, store }) => {
     Vue.prototype.$ulidTime = (ulid) => {
         return decodeTime(ulid) / 1000;
     }
+
+    app.router.afterEach((to, from) => {
+        if (window && window.fusetag) {
+            window.fusetag.pageInit();
+        }
+    });
 }
