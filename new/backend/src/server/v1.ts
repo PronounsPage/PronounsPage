@@ -1,5 +1,11 @@
 import { Type } from "@sinclair/typebox";
-import { examplesFor, getLocale, Pronoun, PronounExample } from "#self/locales";
+import {
+    examplesFor,
+    getLocale,
+    Locale,
+    Pronoun,
+    PronounExample,
+} from "#self/locales";
 import pronouns from "#self/server/v1/pronouns";
 
 export type V1AppInstance = AppInstance;
@@ -28,7 +34,7 @@ export function error<T extends ApiErrorOptions>(options: T) {
 
 export function replyError<T extends ApiErrorOptions>(
     reply: AppReply,
-    options: T,
+    options: T
 ): AppReply {
     const response = error(options);
     return reply.status(options.code).send(response);
@@ -41,7 +47,8 @@ export const ApiError = {
     },
     UNKNOWN_PRONOUN: {
         code: 404,
-        message: "We aren't aware of any such pronoun. Perhaps there's a typo?\nNote that for custom pronouns, you need to specify all necessary forms: https://en.pronouns.page/faq#custom-pronouns",
+        message:
+            "We aren't aware of any such pronoun. Perhaps there's a typo?\nNote that for custom pronouns, you need to specify all necessary forms: https://en.pronouns.page/faq#custom-pronouns",
     },
 } satisfies Record<string, ApiErrorOptions>;
 
@@ -52,6 +59,8 @@ export const localeSpecific = Type.Object({
 export function transformPronoun(
     pronoun: Pronoun,
     examples: Array<PronounExample>,
+    locale: Locale,
+    processName = false
 ) {
     const morphemes: Record<string, string> = {};
     const pronunciations: Record<string, string> = {};
@@ -60,7 +69,7 @@ export function transformPronoun(
         pronunciations[name] = form.pronounced;
     }
     return {
-        canonicalName: pronoun.keys[0],
+        canonicalName: pronoun.canonicalName,
         description: pronoun.description,
         normative: pronoun.isNormative,
         morphemes,
@@ -74,6 +83,7 @@ export function transformPronoun(
         smallForm: pronoun.smallForm ?? null,
         sourcesInfo: pronoun.source ?? null,
         examples: examplesFor(pronoun, examples),
+        name: processName ? locale.pronounName(pronoun) : undefined,
     };
 }
 
@@ -83,7 +93,7 @@ export function transformPronoun(
  * every route is prefixed with the respective locale ID.
  */
 
-export const routes = async function(app: AppInstance) {
+export const routes = async function (app: AppInstance) {
     app.register(pronouns);
 } satisfies AppPluginAsync;
 export default routes;
