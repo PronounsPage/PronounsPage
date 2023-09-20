@@ -1,5 +1,6 @@
 import { Type } from "@sinclair/typebox";
 import {
+    allPronounVariants,
     examplesFor,
     getLocale,
     Locale,
@@ -56,34 +57,48 @@ export const localeSpecific = Type.Object({
     locale: Type.String(),
 });
 
+export interface TransformPronounOptions {
+    processName: boolean;
+    // I know it's a long name but it's very descriptive.
+    historyDefaultsToWeirdGeneratorThing: boolean;
+}
 export function transformPronoun(
     pronoun: Pronoun,
     examples: Array<PronounExample>,
     locale: Locale,
-    processName = false
+    options?: Partial<TransformPronounOptions>
 ) {
+    const opts: TransformPronounOptions = {
+        processName: options?.processName ?? false,
+        historyDefaultsToWeirdGeneratorThing:
+            options?.historyDefaultsToWeirdGeneratorThing ?? false,
+    };
     const morphemes: Record<string, string> = {};
     const pronunciations: Record<string, string> = {};
     for (const [name, form] of Object.entries(pronoun.forms)) {
-        morphemes[name] = form.written;
+        morphemes[name] = allPronounVariants(form)
+            .map((v) => v.written)
+            .join("&");
         pronunciations[name] = form.pronounced;
     }
     return {
         canonicalName: pronoun.canonicalName,
-        description: pronoun.description,
+        description: pronoun.description ?? "",
         normative: pronoun.isNormative,
         morphemes,
         pronunciations,
         plural: [pronoun.isPlural],
         pluralHonorific: [pronoun.isPluralHonorific],
         aliases: pronoun.keys.slice(1),
-        history: pronoun.history ?? "",
+        history:
+            pronoun.history ??
+            (opts.historyDefaultsToWeirdGeneratorThing ? "__generator__" : ""),
         pronounceable: pronoun.isPronounceable,
         thirdForm: pronoun.thirdForm ?? null,
         smallForm: pronoun.smallForm ?? null,
         sourcesInfo: pronoun.source ?? null,
         examples: examplesFor(pronoun, examples),
-        name: processName ? locale.pronounName(pronoun) : undefined,
+        name: opts.processName ? locale.pronounName(pronoun) : undefined,
     };
 }
 

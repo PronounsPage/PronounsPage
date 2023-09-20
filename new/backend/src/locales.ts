@@ -110,6 +110,19 @@ export interface Pronoun {
     canonicalName: string;
 }
 
+export function allPronounVariants(form: PronounForm): Array<PronounVariant> {
+    const arr: Array<PronounVariant> = [
+        {
+            written: form.written,
+            pronounced: form.pronounced,
+        },
+    ];
+    if (form.variants) {
+        form.variants.map((v) => arr.push(v));
+    }
+    return arr;
+}
+
 export function parsePronounFromParts(
     parts: Array<string>,
     forms: Array<string>

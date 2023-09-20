@@ -91,7 +91,10 @@ export const plugin = async function (app: AppInstance) {
                     ? locale.examples
                     : examples.map(parseExample),
                 locale,
-                true
+                {
+                    processName: true,
+                    historyDefaultsToWeirdGeneratorThing: true,
+                }
             );
         }
     );
