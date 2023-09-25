@@ -50,6 +50,13 @@ Czemu więc tego nie zmienić? W bardzo łatwy sposób można przecież stworzy�
  - <u>Ktosiu</u> czeka na ciebie przed szkołą. _(rodzaj postpłciowy)_
  - <u>Kto</u> zrobił<u>o</u> ten bałagan? _(rodzaj neutralny)_
 
+Albo też nie zmieniając samego zaimka, jedynie rodzaj, z którym się łączy:
+
+- Czy <u>ktoś</u> wrzuciło już posta o spisie powszechnym? _(rodzaj neutralny)_
+- <u>Nikt</u> nie zrobiło zadania domowego. _(rodzaj neutralny)_
+- <u>Nikt</u> nie chciała robić prezentacji. _(rodzaj żeński)_
+- <u>Kto</u> zrobił<u>o</u> ten bałagan? _(rodzaj neutralny)_
+
 Często da się również użyć form normatywnych innych niż męskie:
 
  - Czy <u>któraś [osoba]</u> wrzuciła już posta o spisie powszechnym? _(rodzaj żeński / osobatywy)_
