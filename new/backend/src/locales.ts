@@ -85,10 +85,17 @@ export function isLocaleActive(localeCode: string): boolean {
     return getActiveLocaleDescriptions().some((v) => v.code === localeCode);
 }
 
+export interface PronounVariant {
+    written: string;
+    pronounced: string;
+}
+export interface PronounForm extends PronounVariant {
+    variants?: Array<PronounVariant>;
+}
 export interface Pronoun {
     keys: Array<string>;
-    description: string;
-    history: string;
+    description?: string;
+    history?: string;
     source?: string;
     isNormative: boolean;
     isPlural: boolean;
@@ -98,7 +105,79 @@ export interface Pronoun {
     thirdForm?: string;
     smallForm?: string;
 
-    forms: Record<string, { written: string; pronounced: string }>;
+    forms: Record<string, PronounForm>;
+
+    canonicalName: string;
+}
+
+export function allPronounVariants(form: PronounForm): Array<PronounVariant> {
+    const arr: Array<PronounVariant> = [
+        {
+            written: form.written,
+            pronounced: form.pronounced,
+        },
+    ];
+    if (form.variants) {
+        form.variants.map((v) => arr.push(v));
+    }
+    return arr;
+}
+
+export function parsePronounFromParts(
+    parts: Array<string>,
+    forms: Array<string>
+): Pronoun | null {
+    if (parts.length !== forms.length) {
+        return null;
+    }
+
+    const pronounForms: Pronoun["forms"] = {};
+    for (let i = 0; i < forms.length; i++) {
+        const [written, pronounced] = parts[i].split("|");
+
+        const writtenVariants = written.split("&");
+        const pronouncedVariants = pronounced?.split("&") ?? [];
+
+        const current: PronounForm = {
+            written: writtenVariants.shift()!,
+            pronounced: pronouncedVariants.shift()!,
+        };
+
+        if (writtenVariants.length || pronouncedVariants.length) {
+            const length = Math.max(
+                writtenVariants.length,
+                pronouncedVariants.length
+            );
+            const lastWritten = writtenVariants.length - 1,
+                lastPronounced = pronouncedVariants.length - 1;
+            const variants: PronounForm["variants"] = [];
+            for (let i = 0; i < length; i++) {
+                variants.push({
+                    written:
+                        writtenVariants[Math.max(i, lastWritten)] ??
+                        current.written,
+                    pronounced:
+                        pronouncedVariants[Math.max(i, lastPronounced)] ??
+                        current.pronounced,
+                });
+            }
+            current.variants = variants;
+        }
+        pronounForms[forms[i]] = current;
+    }
+
+    return {
+        forms: pronounForms,
+        isNormative: false,
+        keys: [],
+        isPronounceable: false,
+        isPlural: false,
+        isPluralHonorific: false,
+        canonicalName: `${parts[0]}/${parts[1]}`,
+    };
+}
+export function parsePronounFromString(s: string, forms: Array<string>) {
+    return parsePronounFromParts(s.split("/"), forms);
 }
 
 export interface PronounExample {
@@ -162,7 +241,7 @@ export class Locale {
         }
     }
 
-    private _config: unknown | null = null;
+    private _config: any | null = null;
     private _translations: unknown | null = null;
     private _pronouns: Array<Pronoun> = [];
     private _pronounsByAlias: Record<string, number> = {};
@@ -261,6 +340,7 @@ export class Locale {
             for (const key of obj.keys) {
                 this._pronounsByAlias[key] = i;
             }
+            obj.canonicalName = obj.keys[0];
         }
         const examples = await this.readFile(
             ["pronouns/examples.tsv"],
@@ -302,8 +382,78 @@ export class Locale {
         return this._pronouns[index];
     }
 
+    public pronounNameVariants(pronoun: Pronoun): Array<string> {
+        // NOTE(tecc): This is an attempt at decoding the code from classes.js.
+        //             I make no guarantee regarding the accuracy.
+        const variants: Set<string> = new Set();
+
+        function allVariants(form: PronounForm): Array<string> {
+            return [
+                form.written,
+                ...(form.variants?.map((v) => v.written) ?? []),
+            ];
+        }
+
+        const firstMorpheme = allVariants(pronoun.forms[this.morphemes[0]]);
+        if (this.morphemes.length === 1) {
+            return firstMorpheme;
+        }
+
+        const secondMorpheme = allVariants(pronoun.forms[this.morphemes[1]]);
+        const thirdMorpheme =
+            this.morphemes.length > 2
+                ? allVariants(pronoun.forms[this.morphemes[2]])
+                : [];
+
+        let thirdFormMorpheme = pronoun.thirdForm
+            ? allVariants(pronoun.forms[pronoun.thirdForm])
+            : [];
+
+        let thirdMorphemeThreeForms = thirdMorpheme;
+        if (this.code === "ru" || this.code === "ua") {
+            thirdMorphemeThreeForms = thirdMorpheme.map((x) => `[-${x}]`);
+        }
+
+        for (let i = 0; i < firstMorpheme.length; i++) {
+            let firstPart = firstMorpheme[i];
+            let secondPart =
+                secondMorpheme[Math.min(i, secondMorpheme.length - 1)];
+            if (
+                firstPart === secondPart &&
+                thirdMorpheme.length &&
+                !this.config.pronouns.threeForms
+            ) {
+                secondPart =
+                    thirdMorpheme[Math.min(i, thirdMorpheme.length - 1)];
+            }
+            let variant = firstPart + "/" + secondPart;
+            if (this.config.pronouns.threeForms) {
+                variant +=
+                    "/" +
+                    thirdMorphemeThreeForms[
+                        Math.min(i, thirdMorphemeThreeForms.length - 1)
+                    ];
+            } else if (pronoun.thirdForm) {
+                variant +=
+                    "/" +
+                    thirdFormMorpheme[
+                        Math.min(i, thirdFormMorpheme.length - 1)
+                    ];
+            }
+
+            variants.add(variant);
+        }
+        return [...variants];
+    }
+    public pronounName(pronoun: Pronoun, separator: string = ","): string {
+        return this.pronounNameVariants(pronoun).join(separator);
+    }
+
     public get examples() {
         return this._examples;
+    }
+    public get morphemes() {
+        return this._morphemes;
     }
 }
 

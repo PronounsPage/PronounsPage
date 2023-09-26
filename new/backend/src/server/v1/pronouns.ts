@@ -4,7 +4,12 @@ import {
     replyError,
     transformPronoun,
 } from "#self/server/v1";
-import { getLocale, PronounExample } from "#self/locales";
+import {
+    getLocale,
+    parsePronounFromParts,
+    parsePronounFromString,
+    PronounExample,
+} from "#self/locales";
 import { isNotBlank, parseBool } from "@pronounspage/common/util";
 import { Type } from "@sinclair/typebox";
 
@@ -27,7 +32,8 @@ export const plugin = async function (app: AppInstance) {
             for (const pronoun of locale.pronouns) {
                 obj[pronoun.keys[0]] = transformPronoun(
                     pronoun,
-                    locale.examples
+                    locale.examples,
+                    locale
                 );
             }
 
@@ -64,8 +70,15 @@ export const plugin = async function (app: AppInstance) {
                 return replyError(reply, ApiError.INVALID_LOCALE);
             }
 
-            const key = req.params["*"].split("/").filter(isNotBlank).join("/"); // This is to get rid of any extraneous parts
-            const found = locale.pronoun(key);
+            const keyParts: Array<string> = req.params["*"]
+                .split("/")
+                .filter(isNotBlank);
+            const key = keyParts.join("/");
+            let found = locale.pronoun(key);
+            if (found == null) {
+                found = parsePronounFromParts(keyParts, locale.morphemes);
+                // req.log.info(`${JSON.stringify(keyParts)} - ${found}`);
+            }
             if (found == null) {
                 return replyError(reply, ApiError.UNKNOWN_PRONOUN);
             }
@@ -76,7 +89,12 @@ export const plugin = async function (app: AppInstance) {
                 found,
                 examples.length < 1
                     ? locale.examples
-                    : examples.map(parseExample)
+                    : examples.map(parseExample),
+                locale,
+                {
+                    processName: true,
+                    historyDefaultsToWeirdGeneratorThing: true,
+                }
             );
         }
     );
