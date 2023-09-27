@@ -1,6 +1,7 @@
 <template>
     <footer v-if="config.header" class="bg-light border-top shadow mt-5">
         <div class="container-wide py-5">
+        <AdPlaceholder phkey="footer" class="mb-3"/>
         <div class="row">
             <div class="col-12 col-md-6 col-lg-4 small">
                 <p class="h6 mb-2">
@@ -176,7 +177,6 @@
         </div>
         <EasterEgg/>
         <UkraineBanner class="my-3"/>
-        <AdPlaceholder phkey="footer"/>
         </div>
     </footer>
     <div v-else>

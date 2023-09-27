@@ -40,6 +40,10 @@ export default {
                 window.location.pathname + window.location.search
                     + (value ? '#' + fullValue : '')
             );
+
+            if (typeof window !== 'undefined' && window.fusetag) {
+                window.fusetag.refreshSlots();
+            }
         },
     }
 }

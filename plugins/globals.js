@@ -84,7 +84,7 @@ export default ({ app, store }) => {
     }
 
     app.router.afterEach((to, from) => {
-        if (window && window.fusetag) {
+        if (typeof window !== 'undefined' && window.fusetag) {
             window.fusetag.pageInit();
         }
     });

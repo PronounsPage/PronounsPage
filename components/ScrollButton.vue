@@ -59,6 +59,7 @@
     @include media-breakpoint-up('lg', $grid-breakpoints) {
         .higher {
             z-index: 100001;
+            bottom: 5 * $spacer;
         }
     }
 </style>
