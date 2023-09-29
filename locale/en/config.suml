@@ -353,11 +353,6 @@ links:
             headline: 'Stats.fm'
             extra: ' – a tool for Spotify stats that uses our API for the pronouns field'
         -
-            icon: 'cogs'
-            url: 'https://isgc.app/'
-            headline: 'GC Checker'
-            extra: ' – a tool created by our team member {/@shio_o=@shio_o} that scans a twitter user''s recent public timeline and shows tweets that seem to be related to the “Gender Critical” movement.'
-        -
             icon: 'browser'
             url: 'https://transsocial.me/'
             headline: 'TransSocial'
