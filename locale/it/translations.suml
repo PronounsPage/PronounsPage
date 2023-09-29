@@ -6,30 +6,29 @@ home:
     link: 'Homepage'
     header: 'Pronomi'
     headerLong: 'Lista dei pronomi'
-    welcome: 'Benvenuti su pronouns.page!'
+    welcome: 'Benvenutx su pronouns.page!'
     intro: >
         Stiamo creando una fonte di informazioni sul linguaggio non-binario e gender-neutral
     why: 'A cosa servono i pronomi?'
     about:
         - >
-            I pronomi sono i termini che usiamo per riferirci a qualcuno, senza ripeterne il nome tutte le volte che parliamo di loro.
-            La maggior parte delle persone usano {lui} o {lei}, allora assumiamo automaticamente basato sull'apparenza quale usare
-            Ma non è così semplice…
+            I pronomi sono i termini che usiamo per riferirci a qualcuno, senza ripeterne il nome tutte le volte che ne parliamo.
+            La maggior parte delle persone usano {lui} o {lei}, dunque di solito assumiamo automaticamente quale usare basandoci sull'apparenza, ma non è così semplice…
         - >
-            Il genere è complicato. Alcune persone non "sembrano" il loro genere.
-            Alcune preferiscono essere chiamate in un modo diverso da quello che tu credi.
-            Alcune persone non fanno parte dei gruppi "maschio" o "femmina" e preferiscono una lingua più neutra.
+            Il genere è complicato. Alcune persone non "appaiono" come il loro genere.
+            Alcune preferiscono essere chiamate in un modo diverso da quello che ci si aspetterebbe.
+            Alcune persone non fanno parte delle categorie "maschio" o "femmina" e preferiscono un linguaggio più neutro.
         - >
-            Questo strumento ti permette di condividere un link per i tuoi pronomi, con frasi esempio,
-            così potrai mostrare alle persone come ti piacerebbe essere chiamatx.
+            Questo strumento ti permette di condividere un link per i tuoi pronomi ed appellativi di genere, con frasi esempio,
+            così potrai spiegare alle persone come vorresti che ti chiamassero!
         - >
-            Ma perché importa? Semplicemente per la decenza umana.
-            Non chiameresti Ashley "Samantha" solo perché ti piace di più quel nome
-            o perché "lei ti sembra Samantha".
-            Anche se ha il nome "Samantha" nel suo certificato di nascita
-            ma lei odia essere chiamata così, preferisce usare "Ashley".
-            È la stessa storia con i pronomi -
-            se tu non vuoi essere scortese verso qualcuno, per favore chiamalo nel modo giusto.
+            Ma perché è importante? Si tratta semplicemente di decenza umana.
+            Non chiameresti Anna "Martina" solo perché ti piace di più quel nome
+            o perché "ha la faccia da Martina";
+            E nemmeno se avesse il nome "Martina" nel suo certificato di nascita
+            ma odiasse essere chiamata così, e volesse usare "Anna".
+            Ed è la stessa identica cosa con i pronomi -
+            se non vuoi essere scortese verso gli altri, riferisciti a loro nel modo corretto.
             L'unica differenza è che di solito sappiamo i nomi, ma non i pronomi.
             Ci introduciamo con un nome, ma non con i pronomi. Meglio sistemare questa cosa!
     pronouns: 'Lista di pronomi comuni'
@@ -37,13 +36,13 @@ home:
         header: 'Generatore'
         description: >
             Puoi utilizzare questo strumento per generare un link pronto alla condivisione,
-            dopo aver completato le parti mancanti delle frasi.
+            dopo aver completato le frasi con le parti mancanti.
         button: 'Mostra il generatore'
         header2: 'Genera un link'
         base: 'Basato su'
-        alt: 'Puoi anche utilizzare forme intercambiabili separatamente in ogni casella, ad es. <code>lui&lei</code> = “lui” o “lei”.'
+        alt: 'Puoi anche inserire forme intercambiabili separatamente in ogni casella, ad es. <code>lui&lei</code> = “lui” o “lei”.'
         pronunciation: 'Puoi anche specificare la pronuncia dopo un carattere “pipe”, utilizzando le convenzioni IPA, ad es. <code>faerself|fɛɹsɛlf</code> = “faerself”, pronunciato /fɛɹsɛlf/.'
-    whatisit: 'Qual è l’accordo con i pronomi?'
+    whatisit:  'Quindi, cosa sono questi famosi pronomi?'
     mission:
         header: 'La nostra missione'
         summary: 'Lottiamo per un linguaggio libero, rispettoso e inclusivo.'
@@ -53,15 +52,15 @@ home:
         respect: >
             <strong>Rispettoso</strong>
             – perché i pronomi delle altre persone siano rispettati.
-        inclusivity: >
+        inclusiveness: >
             <strong>Inclusivo</strong>
-            – perché quando ci riferiamo a qualcuno che non conosciamo, o a un gruppo di persone,
-            non ne presumiamo il genere e non li escludiamo per nessun motivo.
+            – in modo che  quando ci riferiamo a qualcuno che non conosciamo, o a un gruppo di persone,
+            non ne presumiamo il genere e non li escludiamo per alcun motivo.
 
 pronouns:
     header: 'Pronomi'
     headerLong: 'Pronomi'
-    examples: 'Esempi di utilizzo in frasi'
+    examples: 'Esempi pratici di utilizzo'
     plural: 'Plurale'
     intro: 'I miei pronomi sono'
     normative: 'Normative'
@@ -69,25 +68,25 @@ pronouns:
         button: 'Generare un collegamento a forme intercambiabili'
         header: 'forme intercambiabili'
         raw: 'intercambiabile'
-    generated: 'Questi pronomi sono stati creati usando un generatore. Il team di pronomi.page non è responsabile per questo.'
+    generated: 'Questi pronomi sono stati creati usando un generatore. Il team di pronomi.page non si assume la responsabilità per quanto generato.'
     any:
         header: 'qualsiasi pronome'
         short: 'qualsiasi'
         description: >
-            Anche se per molte persone è incredibilmente importante che le persone usino pronomi specifici per parlare di loro,
-            Ad altri non importa essere chiamati in un certo modo - fino a quando il contesto è chiaro a chi si parla.
+            Anche se per molte persone è incredibilmente importante che gli altri  usino pronomi specifici per parlare di loro,
+            Ad altre non importa essere chiamate in un certo modo, fino a quando nel contesto è chiaro a chi si stia parlando.
         options: 'controlla le opzioni [share]{/pronouns=qui}.'
     others: 'Altre forme'
     othersRaw: 'altro'
     or: 'o'
-    grammarTable: 'Table'
+    grammarTable: 'Tavole'
 
 sources:
-    header: 'Sources'
+    header: 'Fonti'
     headerLong: 'Esempi da testi culturali'
     headerLonger: 'Linguaggio neutro nei testi culturali'
-    subheader: 'corpus di testo di linguaggio neutro'
-    toc: 'Mostra tavola dei contenuti'
+    subheader: 'Corpus di testo di linguaggio neutro'
+    toc: 'Mostra indice dei contenuti'
     type:
         All: 'Tutto'
         Book: 'Libri'
@@ -96,7 +95,7 @@ sources:
         Series: 'Serie TV'
         Song: 'Musica'
         Poetry: 'Poesia'
-        Comics: 'Comics' # TODO
+        Comics: 'Fumetti'
         Game: 'Giochi'
         Other: 'Altro'
     submit:
@@ -108,54 +107,54 @@ sources:
         author: 'Autore'
         title: 'Titolo'
         extra: 'Informazioni aggiuntive (traduttore, nome della rivista, …)'
-        year: 'Anno di rilascio (della versione in Inglese)'
+        year: 'Anno di pubblicazione (della versione in Inglese)'
         fragments: 'Frammenti'
         fragmentsInfo: 'Puoi evidenziare i pronomi rilevanti con le parentesi quadre: “Poi \[\[lxi]] vede come \[\[lxi]] avesse fatto tutto questo a \[\[lxi stesso]].”'
         comment: 'Commento'
-        link: 'Link ai contenuti'
-        thanks: 'Grazie per la contribuzione!'
-        another: 'Invia un altro'
-        moderation: 'Le entrate devono essere approvate prima della loro pubblicazione.'
+        link: 'Link al materiale'
+        thanks: 'Grazie per il contributo!'
+        another: 'Inviane un altro'
+        moderation: 'Il materiale  deve essere approvato prima della sua pubblicazione.'
         key: 'Chiave'
-        keyInfo: 'Identificativo per connettere fonti tra lingue diverse e connetterle con il dizionario'
+        keyInfo: 'Identificativo per collegare fonti tra lingue diverse e collegarle con il dizionario'
         images: 'Immagini'
     otherVersions: 'In altre lingue'
-    referenced: 'Esempi per l’uso'
+    referenced: 'Esempi di utilizzo'
 
 
 nouns:
     header: 'Dizionario'
     headerLong: 'Dizionario di nomi neutri'
     headerLonger: 'Dizionario di lingua neutra'
-    description: 'Non è solo pronomi! Dai un''occhiata al nostro dizionario di nomi neutri di genere.'
+    description: 'Non ci sono solo pronomi! Dai un''occhiata al nostro dizionario di nomi neutri.'
     intro:
         - >
-            Inclusivo e neutro non significa solo rispettare i pronomi di qualcuno.
-            Descrive anche il loro lavoro, la loro posizione, la loro relazione, ecc.
-            in un modo che non presuppone il loro genere.
+            Essere inclusivi e gender-neutral non vuol dire solo rispettare i pronomi di qualcuno.
+            Significa anche descrivere il loro lavoro, la loro posizione, la loro relazione, ecc.
+            Senza presupporre  il loro genere.
             Non tutti i coniugi sono un "marito" o una "moglie".
         - >
             Quando ti riferisci a qualcuno di cui non conosci il genere,
-            a un gruppo di persone di genere misto,
-            e specialmente alle persone non binarie che li preferiscono esplicitamente,
-            utilizza forme neutre (o il maschile).
+            a un gruppo di persone di generi diversi,
+            e specialmente alle persone non binarie che hanno (esplicitamente) espresso una preferenza per esse,,
+            utilizza forme neutre (o il maschile per i plurali).
         - >
-            Di seguito vi presentiamo un dizionario delle parole da tenere d'occhio.
+            Di seguito vi presentiamo un dizionario delle parole a cui prestare attenzione.
             Puoi contribuire e aggiungere i tuoi suggerimenti.
 
-    approved: 'entrate approvate'
+    approved: 'termini  approvati'
     pending: 'in attesa di moderazione'
     edit: 'proponi un cambiamento'
-    edited: 'proponi una modifica di questo'
-    editing: 'stai modificando un’entrata esistente'
+    edited: 'proponi una modifica a '
+    editing: 'stai modificando un termine esistente'
     empty: 'Nessuna parola corrisponde ai tuoi criteri.'
 
     submit:
         action: 'invia'
         actionLong: 'invia una parola'
         thanks: 'Grazie per il tuo contributo!'
-        another: 'Inviane un’altro'
-        moderation: 'Le candidature dovranno essere approvate prima di essere pubblicate.'
+        another: 'Inviane un’altra'
+        moderation: 'Le proposte dovranno essere approvate prima di essere pubblicate.'
 
     template: 'usa un template'
     root: 'Radice'
@@ -178,42 +177,93 @@ community:
     header: 'Comunità'
     headerLong: 'Comunità queer'
 
+inclusive:
+    header: 'Inclusività'
+    headerLong: 'Dizionario per una lingua inclusiva'
+    insteadOf: 'Invece di'
+    say: 'è meglio dire'
+    because: 'Perché'
+    info:
+        - >
+            La lingua è il mezzo con cui esprimiamo i nostri pensieri e la cultura, e sta alla base della comunicazione. Influenza i nostri pensieri e le nostre azioni.
+            Se vogliamo creare una società aperta alla diversità e che non rifiuta ciò che è diverso,
+            Anche la nostra lingua deve essere inclusiva.
+        - >
+            Anche se su questo sito ci concentriamo prevalentemente su ciò che concerne genere e sessualità, usare una lingua inclusiva vuol dire molto più di così.
+            Come comunità, lavoriamo insieme per creare una lista di frasi che bisogna evitare, insieme al motivo per il quale non vanno bene, e 
+            Quali alternative ci sono per esprimere lo stesso concetto.
+    categories: 'Categorie'
+    sources: 'Fonti'
+    clarification: 'Includi un chiarimento'
+    clarificationDefault: 'Ovviamente intendiamo che non deve essere utilizzato con accezione negativa, non che bisogna eliminare il termine del tutto.'
+
 terminology:
     header: 'Terminologia'
     headerLong: 'Dizionario della terminologia queer'
     info:
         - >
-            Molti dei termini e frasi riguardanti la comunità LGBTQ+
+            Molti dei termini e frasi riguardanti la comunità LGBTQIA+
             sono utilizzati in Inglese nei testi Italiani.
             Vorremmo presentare un glossario di questi termini, descrivere il loro significato,
             e proporre una traduzione in Italiano.
+        - >
+            Ricorda che i termini usati per indicare l’identità di genere sono soggettivi e flessibili. 
+            Questo dizionario è un lavoro di comunità per cercare di trovare i termini queer più diffusi e accettati,
+            Ma non deve essere considerato un’autorità in merito. 
+            L’unica valida autorità sull’identità di qualcuno e sulle parole che meglio la descrivono è.. la persona stessa.
     term: 'Termine'
     original: 'Etimologia'
     category: 'Categoria'
-    images: 'Immagini aggiuntive, fuori dal catalogo delle bandiere'
+    images: 'Immagini aggiuntive, non incluse nel catalogo delle bandiere'
     definition: 'Definizione'
+    categories:
+        sexual_orientation:
+            name: 'Orientamento sessuale'
+            description: 'Da chi la persona è attratta sessualmente (se prova questo tipo di attrazione)'
+        romantic_orientation:
+            name: 'Orientamento romantico'
+            description: 'Da chi la persona è attratta romanticamente (se prova questo tipo di attrazione)'
+        #tertiary_orientation:
+        attraction:
+            name: 'Attrazione'
+            description: 'Da chi la persona è attratta in altri modi'
+        gender:
+            name: 'Genere'
+            description: 'Chi è una persona'
+        gender_expression:
+            name: 'Espressione di genere'
+            description: 'Il modo in cui una persona esprime il proprio genere'
+        language:
+            name: 'Lingua'
+            description: 'Altri termini legati all’essere queer'
+        politics:
+            name: 'Politica'
+            description: 'Termini relativi alla lotta per la libertà delle persone queer'
+        prejudice:
+            name: 'Pregiudizi'
+            description: 'Termini relativi a odio e discriminazione contro le persone queer'
 
 faq:
     header: 'FAQ'
     headerLong: 'Domande frequenti'
     questions:
         nonbinary:
-            question: 'Cos’è nonbinary?'
+            question: 'Cosa vuol dire  nonbinary?'
             answer:
                 - >
-                    Il genere è più complicato della semplice distinzione uomo/donna.
+                    Il genere è più complesso della semplice distinzione uomo/donna.
                     Anche da un punto di vista puramente biologico lo differenziamo in sesso cromosomico,
                     sesso genetico, sesso ormonale, sesso fenotipico…
-                    Non sono necessariamente uguali l’uno all’altro, non devono essere binari.
+                    Non sono necessariamente corrispondenti l’uno all’altro, non sono necessariamente binari.
                     {https://twitter.com/RebeccaRHelm/status/1207834357639139328=(più informazioni qui)}.
-                    E quando arriviamo agli aspetti culturali, il “genere” è un costrutto sociale.
-                    A seconda del tempo e del luogo, essere “una donna” o “un uomo” può significare avere incredibilmente diversi
-                    Diritti, doveri, norme… In Europa gli uomini indossavano tacchi alti e calzettoni,
-                    E i nativi dell’America del nord riconoscono un terzo genere da secoli:
+                    E se lo guardiamo sotto l’aspetto culturale, il “genere” è un costrutto sociale.
+                    A seconda del tempo e del luogo, essere “una donna” o “un uomo” può significare avere diritti, doveri e regole incredibilmente diversi
+                    … In Europa gli uomini indossavano tacchi alti e calzettoni,
+                    E i nativi dell’America del nord riconoscono l’esistenza di un terzo genere da secoli:
                     {https://gender.wikia.org/wiki/Two-Spirit=(two-spirit)}, etc. etc.
                 - >
                     Nonbinary è un termine ombrello che descrive l'identità delle persone
-                    che non si inseriscono nella distinzione binaria uomo/donna.
+                    che non rientrano  nella distinzione binaria uomo/donna.
                     Include le persone che sono
                     {https://gender.wikia.org/wiki/Agender=agenere},
                     {https://gender.wikia.org/wiki/Gender_Fluid=genere fluido},
@@ -222,169 +272,249 @@ faq:
                     e {https://gender.wikia.org/wiki/Non-binary=moltissimi altri}.
                 - >
                     Nonbinary non è necessariamente qualcosa “in mezzo” alla mascolinità e alla femminilità. È più qualcosa di “oltre”.
-                    Le persone nonbinary non devono essere androginx, non devono usare pronomi neutri, etc.
-                    Si tratta di essere liberi dai ruoli di genere, non crearne di nuovi.
+                    Le persone nonbinary non devono per forza essere  androgine, usare pronomi neutri, etc.
+                    Il punto è  liberarsi dei  ruoli di genere, non di crearne di nuovi.
         why-respect:
             question: 'Perchè dovrei rispettare dei pronomi <em>strani</em>?'
             answer:
                 - >
                     Perché rivolgersi alle persone nella maniera che preferiscono è alla base delle relazioni sociali.
-                    Non chiameresti Ashley “Samantha”, non utilizzeresti “sire”/”madama” con il tuo capo, etc.
-                    E ci sono persone che non vogliono essere chiamati né “{/he=lui}” né “{/she=lei}”.
-                    Se non accetti questo, <em>tu</em> ti metti solo in cattiva luce.
+                    Non chiameresti Anna “Martina”, non utilizzeresti “sire”/”madama” con il tuo capo, etc.
+                    E ci sono persone che non vogliono essere chiamate né “{/he=lui}” né “{/she=lei}”.
+                    Se non riesci ad accettarlo, sei <em>tu stessx</em> a metterti  in cattiva luce.
                 - >
-                    Ti devi solo abituare a questi “pronomi strani”.
+                    L’uso di  questi “pronomi strani” è solo una questione di abitudine.
         made-up:
             question: 'Questi pronomi sono inventati!'
             answer:
                 - >
-                    Sì. Sì lo sono. Come tutte le altre parole in tutte le lingue.
+                    Sì. Sì, lo sono. Come tutte le altre parole in tutte le lingue.
                     Alcune parole sono solo più vecchie di altre.
         how-to-know:
-            question: 'Come faccio a sapere come rivolgersi a qualcuno?'
+            question: 'Come faccio a sapere come rivolgermi a qualcuno?'
             answer:
                 - >
-                    Puoi semplicemente chiedere! Sì, potrebbe essere un po’ imbarazzante, ma più lo fai, meno imbarazzante diventa.
-                    Se possiamo chiedere a qualcuno il loro nome, perchè non i loro pronomi?
+                    Puoi semplicemente chiedere! Sì, potrebbe essere un po’ imbarazzante, ma più lo facciamo e lo normalizziamo, meno inusualediventa.
+                    Se possiamo chiedere a qualcuno il suonome, perchè non chiedere anche i suoipronomi?
                 - >
-                    (Ma per favore, non dite “sei un ragazzo o una ragazza?”.
+                    (Ma ti prego, non dire “sei un ragazzo o una ragazza?”.
                     Questa domanda implica che ci siano solo due risposte possibili,
-                    e suggerisce una curiosità malsana sui genitali di una persona.
+                    e suggerisce una curiosità malsana e inappropriata a riguardo dei genitali di una persona.
                     Invece, potresti semplicemente chiedere “quali sono i tuoi pronomi?” o “come dovrei rivolgermi a te?”)
                 - >
-                    È anche importante normalizzare dire i propri pronomi quando ti introduci.
-                    “Ciao, sono Michæl, {/lui=lui}”. Non è difficile – ma alle persone trans e nonbinary significa molto!
+                    È anche importante normalizzare dire i propri pronomi quando ti presenti.
+                    “Ciao, sono Michele, {/lui=lui}”. Non è difficile – ma per le persone trans e nonbinary significa molto!
                     È ancora più facile online: semplicemente metti i tuoi pronomi (o un link al nostro sito) nella tua bio.
                 - >
                     Ricordati anche che molte persone potrebbero utilizzare un nome e pronomi differenti a seconda della situazione.
-                    Potrebbero non aver ancora fatto coming out con amici e colleghi, ma si sentono a loro agio ad essere loro stessi davanti ad amici stretti.
-                    Sii consapevole. Potresti chiedere “quali pronomi dovrei utilizzare davanti al tuo boss?”, etc.
+                    Potrebbero non aver ancora fatto coming out con amici e colleghi, ma sentirsi  a loro agio a utilizzare nomi e pronomi diversi con gli  amici stretti.
+                    Tienilo in considerazione. Ad esempio, potresti chiedere “quali pronomi dovrei utilizzare davanti al tuo capo?”, etc.
                 - >
-                    Alcune persone usano più di un set di pronomi, eg. “{/he&him=lui/lei}” or “{/they&he=loro/lui}”.
-                    Questo significa che lx piacciono tutti quei set. Di solito, il primo è il loro preferito.
+                    Alcune persone usano più di un set di pronomi, come per esempio “{/he&him=lui/lei}” o “{/they&he=loro/lui}”.
+                    Questo significa che vogliono che vengano utilizzati  tutti quei set quando si parla di loro. Di solito, il primo è il loro preferito.
         who-uses-it:
-            question: 'Ma c’è qualcuno che lo usa?'
+            question: 'Ma c’è qualcuno che li usa veramente?'
             answer:
                 - >
-                    Sì! Milioni di persone nonbinary in tutto il mondo.
-                    Tutti i pronomi elencati qui hanno qualcuno che li usa nella vita quotidiana.
+                    Sì! Milioni di persone nonbinary in tutto il mondo li utilizzano ogni giorno.
+                    Tutti i pronomi elencati qui sono utilizzati da qualcuno  nella vita quotidiana.
         authority:
-            question: 'Sono i pronomi nonbinary approvati da qualche autorità?'
+            question: ' I pronomi nonbinary sono approvati da qualche autorità?'
             answer:
                 - >
-                    Il linguaggio non è un tipo di antica magia divina scolpita in pietra.
+                    Il linguaggio non è una sorta  di antica magia divina scolpita nella pietra.
                     È solo uno strumento che utilizziamo per comunicare.
                     Quando la  nostra società cambia, e quando il mondo attorno a noi cambia,
-                    adattiamo il nostro linguaggio per descriverlo meglio.
-                    Noi siamo i suoi utenti, quindi <em>noi siamo l’autorità</em> che decide come usarlo.
+                    adattiamo il nostro linguaggio in modo da poterli descrivere meglio.
+                    Noi persone siamo coloro che lo usano, quindi <em>noi siamo l’autorità</em> che decide come usarlo.
                 - >
-                    I dizionari ci mettono tempo per includere tutti questi cambiamenti,
-                    il che non rende il cambio illegittimo in alcuna maniera.
-                    Ma eventualmente queste nuove forme, se utilizzate abbastanza spesso, saranno incluse nei dizionari.
+                    I dizionari ci mettono tempo per prendere in considerazione tutti questi cambiamenti,
+                    ma ciò  non rende il cambiamento meno legittimo.
+                    Eventualmente queste nuove forme, se utilizzate abbastanza spesso, saranno incluse nei dizionari.
                     {https://www.merriam-webster.com/words-at-play/singular-nonbinary-they=Merriam Webster}, per esempio,
-                    accetta l’uso del {/they=“loro” singolare} come pronome nonbinary.
+                    l’accettazione del {/they=“loro” singolare} come pronome nonbinary.
                 - >
                     Puoi anche leggere qualche {https://scholar.google.com/scholar?hl=en&q=neopronouns=documento accademico}
-                    Riguardante i neopronomi.
+                     a proposito dei neopronomi.
         bio:
             question: 'Perchè dovrei mettere i miei pronomi in bio sui social?'
             answer:
                 - >
                     Se sei cis (= non trans) e usi “{/he=lui}” o “{/she=lei}” in corrispondenza al tuo genere,
-                    Potresti pensare che i tuoi pronomi siano <em>ovvi</em>.
+                    potresti pensare che i tuoi pronomi siano <em>ovvi</em>.
                     E sì, forse è vero – finchè il tuo nome è menzionato nel tuo profilo (ed è tradizionalmente maschile o femminile)
-                    o se hai una foto di te stesso come avatar.
-                    Molte persone non hanno nessuno dei due - quindi è difficile indovinare come vogliono che ci rivolgiamo a loro.
+                    o se hai una foto di te stessx come foto profilo.
+                    Molte persone non hanno nessuno dei due - quindi è difficile capire come vogliono che ci si rivolga loro.
                 - >
-                    Ma è più di questo: I tuoi pronomi potrebbero essere “ovvi”,
-                    ma ci sono persone i quali non lo sono.
+                    Ma il punto è un altro: i tuoi pronomi potrebbero essere “ovvi”,
+                    ma ci sono persone per le quali non lo sono.
                     Vogliono che le persone si rivolgano a loro correttamente, anche se non “passano” come il loro genere,
-                    che abbiano o no completato la loro transizione (o che vogliano o no cominciare).
-                    Le persone nonbinary di solito “non paiono nonbinary”, non dobbiamo androginità a nessuno.
+                    che abbiano completato o meno la loro transizione (o che vogliano o meno cominciarla).
+                    Le persone nonbinary di solito “non sembrano nonbinary”, ed essere androginx non è un obbligo.
                 - >
-                    Condividere i tuoi pronomi è molto importante per le persone trans, nonbinary e persone di genere non conforme.
-                    Ahimè, ci può anche esporre e far fuori.
-                    Ma se le persone cis fanno lo stesso, significherebbe il mondo per noi.
-                    Ci fa sentire più a nostro agio, al sicuro e benvenutx
-                    {https://avris.it/blog/why-everyone-should-have-pronouns-in-their-bio=(più ragioni qui).}
+                    Condividere i pronomi è molto importante per le persone trans, nonbinary e persone di genere non conforme (GNC).
+                    Purtroppo, questo può anche esporci ed isolarci in quanto tali.
+                    Per questo sarebbe un gesto di grande valore se le persone cis facessero lo stesso. 
+                     Farebbe sentire tutte le persone trans, nb e GNC più a loro agio, al sicuro e benvenutx.
+                    {https://avris.it/blog/why-everyone-should-have-pronouns-in-their-bio=(più motivi qui).}
         change:
             question: 'Posso cambiare i miei pronomi?'
             answer:
                 - >
                     Certamente! Nessuno si sorprende se qualcuno cambia opinione, stile, hobby…
-                    Quindi perchè dovrebbe essere strano se scoprono una parte della loro identità,
-                    se il loro nome non gli piace più, se scoprono un termine che si adatta meglio per loro, ecc.?
+                    Quindi perchè dovrebbe essere strano se scopre una parte della sua identità,
+                    se il suo nome non gli piace più, se trova un termine che gli si adatta meglio, ecc.?
         get-used-to:
             question: 'È strano se non riesco ad abituarmi ai <em>miei</em> nuovi pronomi?'
             answer:
                 - >
                     Assolutamente no! Dopo molti anni passati ad usare i pronomi assegnati alla nascita
-                    Diventa facile dimenticarsi quando ne usi altri.
+                    diventa facile dimenticarsi di usarne altri o confondersi.
                 - >
                     Pronomi ≠ genere.
-                    Il tuo genere non cambierà drasticamente solo perchè ti sei sentitx confusx una volta quando qualcuno ti ha chiamato “lxi”.
-                    Non preoccuparti. Sperimenta. Scopri cosa senti più giusto per te.
+                    Il tuo genere non cambierà drasticamente solo perchè una volta qualcuno ha usato un pronome diverso dal solito per riferirsi a te e ti sei sentitx confusx 
+                    Non preoccuparti. Sperimenta. Scopri cosa senti sia più giusto per te.
         preferred-pronouns:
             question: 'Perchè non dovrei dire “pronomi preferiti”?'
             answer:
                 - >
                     Perchè questo termine suggerisce che i pronomi di qualcuno siano solo un capriccio.
-                    Se qualcuno “preferisce” essere chiamato “lei”, allora non si sentirà male se la chiamo “lui”, giusto?
-                    Assomiglia ad un ragazzo dopo tutto, quindi sarà più facile per me!
+                    Se qualcuno “preferisce” essere chiamato “lei”, allora non si sentirà male se lo chiamo “lui”, giusto?
+                    Assomiglia ad un ragazzo dopo tutto, quindi così è più facile per me!
                 - >
                     No! Sono i nostri pronomi. Non i nostri “pronomi preferiti”. Sono i nostri nomi, non i nostri “nomi preferiti”..
-                    Se ti interessa dei nostri amici trans, non binari ed i tuoi cari, allora chiamali nella maniera corretta.
+                    Se hai a cuore  i tuoi  amici e cari trans e non binari allora riferisciti a loro nella maniera corretta.
         gender-pronouns:
             question: 'Perchè non dovrei dire “pronomi di genere”?'
             answer:
                 - >
                     Perchè “genere ≠ pronomi”. I pronomi sono semplicemente grammatica.
-                    Le persone non binarie possono usare pronomi binari, alcune lesbiche utilizzano {/he=”lui”} per motivi culturali, ecc.
+                    Le persone non binarie possono usare pronomi binari, alcune donne lesbiche utilizzano {/he=”lui”} per motivi culturali, ecc.
                 - >
-                    Dì semplicemente “pronomi”.
+                    Di’ semplicemente “pronomi”.
+        bigger-problems:
+            question: 'Non ci sono problemi più grandi da risolvere? Non dovremmo preoccuparci della fame nel mondo invece che di qualche pronome?'
+            answer:
+                - >
+                    Uno stesso problema può sembrare frivolo per alcuni e molto importante per altri.
+                    Immagina di sentire quasi tutte le frasi rivolte a te basate grammaticalmente su un’identità di genere che non è la tua.
+                    Che semplici conversazioni ti causino disforia, a prescindere dall’argomento…
+                - >
+                    Ci sono tipi diversi di problemi al mondo, 
+                    ma non dovremmo paragonarli solo per non pensare a quelli che non vogliamo <em>veramente</em> risolvere.
+                    Ci sono otto miliardi di persone sul pianeta - sicuramente siamo capaci di lavorare a più di un problema alla volta!
+                    Ogni persona ha necessità diverse e  risorse differenti a sua disposizione.
+                - >
+                    Il nostro collettivo non ha le risorse per sfamare il mondo, per fermare le guerre o il riscaldamento globale.
+                    Ciò che abbiamo sono le capacità e l’energia per dare forma e promuovere l’utilizzo di una lingua più inclusiva –
+                    quindi è quello che stiamo facendo, invece di lasciar perdere e non fare nulla.
+                - >
+                    Rispettare i pronomi e le identità delle altre persone non richiede molto sforzo.
+                    Anche se stai lavorando alle sfide più difficili che l’umanità abbia mai dovuto affrontare,
+                    Sicuramente puoi farlo e non essere transfobicx allo stesso tempo.
+
         flags:
-            question: 'Potete aggiungere questa bandiera? Potete rimuovere quella?'
+            question: 'Potete aggiungere questa bandiera? Potete rimuovere quell’altra?'
             answer:
                 - >
                     No.
                 - >
-                    Mantenere la lista di bandiere e termini è un lavoro sempre più impegnativo per il nostro team.
-                    È anche complicato in termini di filtraggio di troll e vandali da identità valide e in buona fede.
-                    Non vogliamo essere dei poliziotti. E non vogliamo nemmeno dedicare tutto il nostro tempo alla gestione delle bandiere..
-                    È un progetto riguardo alla lingua e ai pronomi dopo tutto, non riguardo alle bandiere, quelle sono solo extra.
+                    Gestire la lista di bandiere e “etichette” è un lavoro sempre più impegnativo per il nostro team.
+                    È anche complicato in termini di filtraggio di troll e malintenzionati da persone in buona fede.
+                    Non vogliamo essere la polizia del gender. E non vogliamo nemmeno dedicare tutto il nostro tempo alla gestione delle bandiere.
+                    Dopotutto, è  un progetto incentrato sul linguaggio e sui pronomi, non sulle bandiere; quelle sono solo un bonus.
                 - >
-                    Abbiamo fatto il nostro meglio per selezionare una lista di bandiere più famose
+                    Abbiamo fatto il nostro meglio per selezionare una lista di bandiere più diffuse 
                     e, per nostra conoscenza, generalmente accettate.
                     Non abbiamo intenzione di estendere o ridurre quella lista.
                 - >
-                    Siamo consapevoli che alcune bandiere potrebbero non piacere ad alcuni
-                    (es. a causa di TERF che cercano di prendere il controllo di un termine e renderlo transfobico,
+                    Siamo consapevoli che alcune bandiere potrebbero non piacere ad alcune persone 
+                    (es. a causa di TERF che hanno storicamente cercato di prendere il controllo di un termine e renderlo transfobico,
                     a causa di definizioni multiple e confuse,
-                    o anche a causa di aspetti della storia di un personaggio mitologico).
-                    Noi stessi siamo queer, e ci preoccupiamo per gli amici trans.
-                    Sfortunatamente, è davvero difficile fare certe decisioni
+                    o persino a causa di aspetti della vita di un personaggio mitologico).
+                    Noi stessx siamo queer, e ci preoccupiamo per le nostre amicizie trans+.
+                    Sfortunatamente, è davvero difficile prendere certe decisioni
                     quando riceviamo messaggi sia da persone trans che ci chiedono di aggiungere una bandiera con cui si identificano,
                     sia da altre persone trans che ci chiedono di rimuoverla perché le ferisce in qualche modo.
-                    Non è che la storia di ogni etichetta sia chiara o che ci sia una fonte autorevole per cercarla.
+                    Non è che la storia di ogni etichetta sia chiara o che ci sia una fonte autorevole per verificarla.
                     E anche se i queerfobici provano a rendere offensivi alcuni termini,
-                    noi crediamo nel potere della comunità di rivendicare questi termini offensivi.
+                    noi crediamo nel potere della comunità di rivendicarli.
                 - >
                     Se non ti piace una bandiera, non usarla.
                     Se manca la tua bandiera, aggiungila
-                    (verrà segnata come generata da un utente per evitare vandalismo).
+                    (verrà segnata come generata da un utente per mitigare gli atti vandalici).
         custom-pronouns:
             question: 'I miei pronomi non sono nella lista'
             answer:
                 - >
-                    C’è un generatore nella homepage, puoi usarlo per creare un link per qualsiasi tipo di pronomi tu voglia.
+                    C’è un generatore nella homepage, puoi usarlo per creare un link per qualsiasi set di pronomi tu voglia.
                 - >
                     Puoi anche elencare le cinque forme di pronomi usando le barre, es. {/ze/zem/zir/zirs/zirself=lxi/sé/suo/suoi/lxi stessx}.
-                    Tieni a mente che sono richieste <strong>tutte e cinque le forme</strong>, altrimenti l'app può solo indovinare cosa intendi esattamente.
+                    tieni a mente che sono richieste <strong>tutte e cinque le forme</strong> in quel caso, altrimenti l'app può solo cercare di indovinare cosa intendi esattamente.
+        app:
+            question: 'Esiste un’app di pronouns.page?'
+            answer:
+                - >
+                    Sviluppare applicazioni multipiattaforma richiede molti sforzi e molto lavoro,
+                    e al momento abbiamo deciso di concentrarci su altri obiettivi.
+                - >
+                    Ma il sito web è un'applicazione web progressiva, 
+                    il che significa che puoi {https://www.navigaweb.net/2014/09/aggiungere-siti-alla-schermata-cellulare.html=aggiungerlo alla schermata home} del tuo telefono
+                    e funzionerà <em>praticamente</em> come un’app 😉
+        unlisted-cards:
+            question: 'È possibile per qualcun altro cercare direttamente la mia card?'
+            answer:
+                - >
+                    Non pubblichiamo nessuna lista con i nomi degli utenti attivi nella quale una persona potrebbe cercare o aprire uno per uno.
+                    Le persone verranno a conoscenza del tuo nome utente solo se condividi il link alla tua card con loro (o se lo indovinano casualmente).
+                - >
+                    Tramite {https://developers.google.com/search/docs/advanced/crawling/block-indexing=noindex}
+                    e {https://developers.google.com/search/docs/advanced/robots/intro=robots.txt}
+                    chiediamo ai motori di ricerca di stare lontani dalle cards. 
+                    Considera però che non tutti i motori seguono queste direttive,
+                    e che le abbiamo aggiunte solo recentemente, quindi le pagine già scansionate in precedenza,
+                    (ad esempio se hai postato pubblicamente il link alla tua card in una pagina che è stata scansionata)
+                    potrebbero rimanere nella loro cache per un po’ di tempo.
+                - >
+                    Sei tu a decidere cosa c’è nella tua card; ricorda che in base a ciò che inserisci (ad esempio i link ai tuoi profili social),
+                    potrebbe essere più o meno facile che altre persone ti identifichino se finiscono sulla pagina della tua card.
+verified-links:
+    question: 'Come faccio ad avere link verificati nella mia card?'
+    answer:
+        - >
+            Nelle {/account=impostazioni del tuo account} puoi connettere e disconnettere diversi account di terze parti,
+            il che ti permette di usarli come metodo di accesso.
+            Se inoltre tu decidessi di pubblicare i link a quei profili nella tua card,
+            essi saranno accompagnati dall’icona dello scudo ([shield-check]),
+            e includeranno anche un <code>rel="me"</code> tag, così che anche piattaforme come Mastodon possano verificare i link.
+            Per ora questa funzione è disponibile solo per Mastodon e Twitter.
+mutiple-cards:
+    question: 'Posso creare più di una card con un unico account?'
+    answer:
+        - >
+            Questa è probabilmente la funzione più richiesta di sempre 😅
+            Siamo decisamente propensi a svilupparla, dato che aiuterebbe ad esempio i sistemi
+            O le persone che vogliono avere cards separate per un pubblico più ampio e gli amici più stretti.
+            Sfortunatamente, questa funzione richiede <em>un sacco</em> di modifiche al codice sorgente del sito e diversi test.
+            Cercheremo di lavorarci al più presto, ma ci sono moltissimi lavori che hanno la precedenza e per questo non abbiamo una data precisa per la messa in funzione.
+customise-opinions:
+    question: 'Posso personalizzare il campo “legenda/opinioni” ancora di più?'
+    answer:
+        - >
+            Oltre alle scelte standard di opinione (“Sì”, “Scherzosamente”, “No”, ecc.) adesso puoi aggiungerne di specifiche.
+            Le  scelte che esistevano già prima che aggiungessimo la possibilità di personalizzazione devono restare uguali, per rendere le cards più prevedibili e coerenti.
+            Ad esempio, chiunque si imbatta in una card e veda un termine in grassetto rosa con un cuore,
+            saprà che quell’opzione è tra le preferite della persona, senza dover controllare la legenda.
+            L'aggiunta di nuove opzioni è personalizzabile.
+        - >
+            Non abbiamo intenzione di introdurre colori totalmente personalizzabili (tramite la scelta di un <em>qualsiasi</em> codice HEX)
+            perchè preferiamo sceglierli manualmente, in mododa essere sicuri che abbiano abbastanza contrasto e chiarezza,
+            e per trovare una versione da usare con il tema scuro, in modo che le cards rimangano accessibili e leggibili.
 
 links:
     header: 'Link'
     headerLong: 'Link extra'
-    recommended: 'Ti consigliamo'
+    recommended: 'Consigliati'
     blog: 'Blog'
     mediaShort: 'Media'
     media: 'Pronouns.page nei media'
@@ -401,8 +531,8 @@ people: ~
 english:
     header: 'English'
     headerLong: 'An overview in English'
-    headerLonger: 'An overview of <language> nonbinary pronouns'
-    description: 'If you don''t speak <language>, yet still are interested in how this language tries to cope with the omnipresent binaries, we''ve prepared a short overview of those ideas in English.'
+    headerLonger: 'An overview of Italian nonbinary pronouns'
+    description: 'If you don''t speak Italian, yet still are interested in how this language tries to cope with the omnipresent binaries, we''ve prepared a short overview of those ideas in English.'
     intro:
         - >
             A summary in English…
@@ -411,49 +541,49 @@ contact:
     header: 'Contatti'
     authors: 'Autori del sito'
     faq: >
-        Prima di scriverci, controlla la nostra {/faq=FAQ} – forse la risposta alla tua domanda è già stata data..
+        Prima di scriverci, controlla la nostra {/faq=FAQ} – forse abbiamo già risposto alla tua domanda ..
     technical: >
-        Hai un problema tecnico o una domanda? Per favore includi il tuo nome utente e quanti più dettagli possibili
+        Hai un problema tecnico o una domanda?  Includi il tuo nome utente e quanti più dettagli possibili
         (che cosa dice il messaggio d’errore? Sei da telefono o desktop? Quale browser usi?
-        quali passi possiamo fare per ricreare il problema? Puoi allegare una schermata o una registrazione schermo? ecc.)
+        quali passi dobbiamo fare per raggiungere il problema? Puoi allegare uno screenshot o una registrazione schermo? ecc.)
     hate: >
-        Vuoi mandarci una mail d’odio queerfobica?
+        Vuoi mandarci una mail queerfobica?
         Lascia perdere, non discutiamo con i troll.
-        Ci vuole meno tempo per silenziarti e mettere il tuo messaggio nella cartella spam di quanto ci sia voluto a te per scriverlo.
+        Ci vuole meno tempo per silenziarti e mettere il tuo messaggio nella cartella spam di quanto tu ne abbia impiegato  per scriverlo.
     team:
-        name: 'La cooperativa “Neutral Language Council”'
-        nameShort: 'Cooperativa'
+        name: ' Il collettivo “Neutral Language Council”'
+        nameShort: 'Collettivo'
         description: >
-            Siamo una cooperativa queer dedicata all'assemblare, ricercare, formare e promuovere
-            un linguaggio neutro e di genere non binario.
-            Sosteniamo anche azioni per l'uguaglianza e la giustizia sociale..
+            Siamo un collettivo queer dedicato ad 'assemblare, ricercare, formare e promuovere
+            un linguaggio neutro e che non debba sottostare al binarismo di genere.
+            Sosteniamo anche iniziative per l'uguaglianza e la giustizia sociale.
         extra: []
-        logo: 'Il logo della cooperativa è una combinazione del simbolo transgender e della vignetta a simbolizzare il linguaggio.'
+        logo: 'Il logo del collettivo è una combinazione del simbolo transgender e della vignetta a simbolizzare il linguaggio.'
         members: 'Membri attuali'
-        member: 'Membri della cooperativa'
-        upcoming: 'Prossime versioni in altre lingue'
+        member: 'Membri del collettivo'
+        upcoming: ' Versioni in altre lingue'
         join:
             header: 'Unisciti a noi!'
             encouragement: >
-                Ti interessi riguardo un linguaggio non binario e neutro?
-                Ti va di aiutare la cooperativa a promuoverlo? Bene!
+                La creazione e l’utilizzo di un  linguaggio non binario e neutro ti sta a cuore?
+                Ti va di aiutare il collettivo a promuoverlo? Benissimo!
                 Una mano in più è sempre gradita!
             areasIntro: 'Ad esempio, le aree in cui potresti aiutare sono:'
             areas:
                 - 'espandere e moderare i dizionari ed i glossari,'
-                - 'espandere e moderare la lista delle risorse,'
-                - 'creare la grafica e post sui social media,'
-                - 'rispondere a messaggi diretti,'
+                - 'espandere e moderare la lista delle fonti,'
+                - 'creare le grafiche e i post per i social media,'
+                - 'rispondere ai messaggi,'
                 - 'moderare i profili,'
                 - 'creare una versione in un altra lingua,'
                 - 'tradurre,'
                 - 'coordinare il processo di aggiunta di nuove versioni,'
-                - 'scrivere post per i blog,'
+                - 'scrivere post per il blog,'
                 - 'programmare,'
                 - '…'
             allies: >
-                Alcune di queste cose richiedono la prospettiva di una persona non binaria, altre non necessariamente.
-                Ecco perché invitiamo anche alleati binari.
+                Alcune di queste cose richiedono la prospettiva di una persona non binaria, per altre non è necessario.
+                Ecco perché invitiamo anche alleatx binarx.
             how: 'Come partecipare? Mandaci una e-mail a {mailto:contact@pronouns.page=contact@pronouns.page}, dove:'
             application:
                 - 'ti presenti,'
@@ -461,49 +591,53 @@ contact:
                 - 'condividi i link ai tuoi social media,'
                 - 'ci dici se hai esperienza nel lavoro di attivista,'
                 - 'ci dici in cosa vorresti aiutarci.'
-    # TODO
+            warning: >
+                Al momento abbiamo abbastanza persone che si occupano della versione inglese e della moderazione,
+                quindi tieni presente che se ci vuoi aiutare in quei settori potrebbe non esserci molto da fare per te.
+                Potremmo comunque avere bisogno di te in altre aree (lavori tecnici, design, grafiche, ecc.)
+                e per altre versioni linguistiche (incluse quelle già attive, ma che hanno ad esempio bisogno di traduzione per le nuove funzioni).
     contribute:
-        header: 'Contribute'
+        header: 'Contribuisci'
         intro: >
-            Pronouns.page is a collaborative, public-source project created by volunteers.
-            You can add your contribution too! Here's some areas where we'd appreciate your help.
-            Active contributors will be invited to join our team.
+            Pronouns.page è un progetto open-source creato da volontari.
+            Puoi contribuire anche tu! Ecco dove ci farebbe comodo il tuo aiuto.
+            I contributori attivi saranno invitati ad unirsi al nostro team.
         entries:
-            header: 'Add entries'
+            header: 'Aggiungi voci'
             description: >
-                Many sections of the website (nouns, queer terminology, inclusive dictionary…) have an option to add and edit entries.
-                If you think something's missing or incorrect, don't hesitate to submit your entry.
+                Molte sezioni del sito web (sostantivi, terminologia queer, dizionario inclusivo...) hanno un'opzione per aggiungere e modificare le voci.
+                Se ritieni che qualcosa manchi o non sia corretto, non esitare a inviare la tua proposta.
         translations:
-            header: 'Add or correct translations'
+            header: 'Aggiungi o correggi traduzioni'
             description: >
-                A translation string is missing or incorrect?
-                Click on “Propose translations” in the footer and follow instructions.
+                Una stringa di traduzione è mancante o errata?
+                Fai clic su "Proponi traduzioni" che trovi a piè di pagina e segui le istruzioni.
         version:
-            header: 'Create a new language version'
+            header: 'Crea una nuova versione linguistica'
             description: >
-                Instructions for creating a new language version are available {https://en.pronouns.page/new-version=here}.
-                Before starting, please {/contact=contact us} to coordinate with others that might be working on it too.
+                Le istruzioni per creare una nuova versione linguistica si trovano {https://en.pronouns.page/new-version=qui}.
+                Prima di iniziare, per favore {/contact=contattaci} per coordinarci con altre persone che potrebbero starci lavorando su.
         technical:
-            header: 'Submit a pull request'
+            header: 'Invia una richiesta pull'
             description: >
-                Technical tasks are managed on {https://gitlab.com/PronounsPage/PronounsPage/-/boards=this kanban board}.
-                Just pick an unassigned task from the “To Do” column, assign it to yourself and start working on it.
-                Don't hesitate to ask questions.
-            footer: 'Technical tasks'
+                Le attività tecniche sono gestite su {https://gitlab.com/PronounsPage/PronounsPage/-/boardss=questa bacheca kanban}.
+                Scegli un'attività non assegnata nella colonna "To Do", assegnala a te stessx e inizia a lavorarci.
+                Non esitare a fare domande!
+            footer: 'Attività tecniche'
 
 support:
     header: 'Supportaci'
     description: >
-        Se vuoi donare per i server, domini, stickers ecc., o vuoi semplicemente comprare agli autori una birra,
+        Se vuoi donare per i server, domini, stickers ecc., o vuoi semplicemente offrire una birra agli autori,
         Puoi utilizzare i link qui sotto:
-    bankAccount: 'Bank transfer'  # TODO
+    bankAccount: 'Bonifico'
 
 user:
     header: 'Account'
     headerLong: 'Il tuo account'
     tokenExpired: 'Il token è scaduto. Per favore ricarica il sito e prova di nuovo.'
     login:
-        help: 'Per accedere o creare un account, puoi sia usare un social media, sia inserire la tua mail nel riquadro sotto, poi confermare con il codice che ti mandiamo sulla e-mail.'
+        help: 'Per accedere o creare un account, puoi sia usare un social media, sia inserire la tua mail nel riquadro sotto, poi confermare con il codice che riceverai via e-mail.'
         placeholder: 'E-mail (o nome utente, se sei già registratx)'
         action: 'Accedi / Registrati'
         emailSent: 'Ti abbiamo mandato una e-mail con un codice a 6 cifre. Inseriscilo qui. Il codice è monouso e sarà valido per 15 minuti.'
@@ -513,19 +647,19 @@ user:
             instruction: 'Per confermare l’indirizzo e-mail, inserisci il seguente codice monouso sul sito:'
             extra: 'Se non hai richiesto questo codice, ignora questo messaggio.'
         why: >
-            La registrazione consente di gestire le carte ({/@example=come questa}).
+            La registrazione consente di gestire le cards({/@example=come questa}).
         passwordless: 'Il sito non conserva nessuna password. {https://avris.it/blog/passwords-are-passé=Più informazioni.}'
-        instancePlaceholder: 'Instance'
-        # TODO
-        domainPlaceholder: 'Domain'
-        deprecated: 'Deprecated'
+        instancePlaceholder: 'Istanza'
+
+        domainPlaceholder: 'Dominio'
+        deprecated: 'Obsoleto'
         depreciationNotice: >
-            This is not a reliable authentication provider.
-            <a href="%link%" target="_blank" rel="noopener">Check out this link for more details</a>.
-            We highly recommend making sure that you have a different login method available.
+            Questo non è un provider di autenticazione affidabile.
+            <a href="%link%" target="_blank" rel="noopener">Dai un’occhiata a questo link per i dettagli</a>.
+            È raccomandato  che tu abbia anche un metodo diverso di login.
     code:
         action: 'Convalida'
-        invalid: 'Codice invalido.'
+        invalid: 'Codice non valido.'
     account:
         changeUsername:
             header: 'Nome utente'
@@ -537,28 +671,29 @@ user:
             action: 'Cambia e-mail'
             invalid: 'Indirizzo e-mail invalido.'
             taken: 'Questa e-mail è già in uso'
+        admin: 'Admin'
     logout: 'Disconnettiti'
     avatar:
         header: 'Avatar'
         change: 'Cambia'
-        failed: 'Please reconnect your social media to fix the missing avatar.'  # TODO
+        failed: 'Se il tuo avatar è mancante, riconnetti i tuoi account social.'
     deleteAccount: 'Elimina Account'
     deleteAccountConfirm: 'Sei sicurx di voler eliminare l’account? Questa azione è irreversibile!'
     socialConnection:
         list: 'Collegamenti social media'
-        connect: 'Connettiti'
+        connect: 'Connetti'
         refresh: 'Ricarica'
-        disconnect: 'Disconnettiti'
+        disconnect: 'Disconnetti'
         disconnectConfirm: 'Sei sicurx di voler rimuovere questo collegamento? (Puoi sempre accedere usando l’e-mail %email%)'
     mfa:
         header: 'Autenticazione a più fattori'
         init: >
-            Scansiona questo codice QR (o inserisci il codice sotto)nell’app di autenticazione TOTP (es. {https://authy.com/=Authy})
+            Scansiona questo QR code (o inserisci il codice sottostante) nell’app di autenticazione TOTP (es. {https://authy.com/=Authy})
             Poi inserisci il primo token che viene generato.
         recovery:
             header: 'Codice di recupero'
             save: >
-                Salva i seguenti codici di recupero in un luogo sicuro.
+                Salva i seguenti codici di recupero in un posto sicuro.
                 Sarai in grado di usarli per bypassare la MFA in caso perdessi il tuo dispositivo di autenticazione.
             saved: 'OK, li ho salvati!'
             enter: 'Inserisci il codice di recupero'
@@ -567,68 +702,75 @@ user:
         enable: 'Abilita MFA'
         disable: 'Disabilita MFA'
         disableConfirm: 'Sicurx di voler disabilitare la MFA?'
-    # TODO
     qr:
-        header: 'QR code'
-        download: 'Download QR code'
+        header: 'e QR Code'
+        download: 'Scarica il QR code'
 
 profile:
     description: 'Descrizione'
     names: 'Nomi'
     pronouns: 'Pronomi'
     pronounsInfo: >
-        Puoi inserire dei <strong>pronomi</strong> (es. “loro” or “lei/suo”)
+        Puoi inserire dei <strong>pronomi</strong> (es. “loro” o “lei/suo”)
         oppure un <strong>link</strong> (es. “https://en.pronouns.page/e”)
         o le cinque forme personalizzate (es. “lxi/sé/suo/suoi/lxi stessx”).
         Tieni presente che sono richieste <strong>tutte le cinque forme</strong>,
-        altrimenti l'app può solo indovinare cosa intendi esattamente.
-        Puoi usare anche {/pronouns#generator=<strong>il generatore</strong>} per riempire le frasi con moduli personalizzati..
+        altrimenti l'app può solo cercare di indovinare cosa intendi esattamente.
+        Puoi usare anche {/pronouns#generator=<strong>il generatore</strong>} per completare le frasi con moduli personalizzati..
         Se i tuoi pronomi seguono lo {/pronouns#nameself=<strong>schema dei nomi</strong>},
         Puoi utilizzare i due punti per abbreviare (es. “:star”).
     pronounsNotFound: 'Formato non riconosciuto. Si prega di controllare le istruzioni sopra.'
     words: 'Parole'
-    wordsColumnHeader: 'Column header'  # TODO
+    wordsColumnHeader: 'Colonna d’intestazione'
     birthday: 'Età'
-    birthdayInfo: 'Non pubblichiamo il tuo compleanno, solo la tua età.'
+    birthdayInfo: 'Non pubblichiamo la tua data di nascita, solo la tua età.'
     flags: 'Bandiere'
-    flagsInfo: 'Trascina e rilascia le tue bandiere in questo riquadro.'
-    flagsCustom: 'Pubblica una bandiera personalizzata'
+    flagsInfo: 'Trascina le tue bandiere in questo riquadro.'
+    flagsCustom: 'Carica una bandiera personalizzata'
     flagsCustomWarning: 'Questa bandiera è stata pubblicata da un utente. Il team di pronouns.page non ne è responsabile.'
-    flagsAsterisk: 'This is not a queer identity, but we include it for people who are queer in other ways (eg. straight trans people).'  # TODO
+    flagsAsterisk: 'Questa non è un identità queer, ma la includiamo per le persone che sono queer in altri modi (es. persone etero transgender).'
     links: 'Link'
     linksRecommended: 'Ti consigliamo di collegare'
+
+    verifiedLinks:
+        header: 'Link verificati'
+        info: >
+            I link messi sul profilo saranno marcati con un’icona a forma di scudo,
+            se sono stati loggati utilizzando il fornitore di autenticazione dato,
+            o (under construction) da un <code>rel="me"</code> che riporta alla card. 
+            I nostri link includono anche un <code>rel="me"</code>, così che siti esterni possano verificare la tua card a loro volta.
     column: 'Colonna'
 
-    header: 'Carte'
-    list: 'Le tue carte'
-    init: 'Crea una carta'
+    header: 'Cards'
+    list: 'Le tue cards'
+    init: 'Crea una card'
     show: 'Mostra'
     edit: 'Modifica'
     delete: 'Elimina'
-    deleteConfirm: 'Sei sicurx di voler eliminare questa carta?'
+    deleteConfirm: 'Sei sicurx di voler eliminare questa card?'
     editor:
-        header: 'Modifica la carta'
-        save: 'Salva la tua carta'
+        header: 'Modifica la card'
+        save: 'Salva la tua card'
         defaults: 'Ripristina predefiniti'
-        propagate: 'Aggiungi questa modifica a tutte le tue carte.'
+        propagate: 'Aggiungi questa modifica a tutte le tue cards.'
     opinion:
         yes: 'Sì'
         jokingly: 'Per scherzare'
-        close: 'Solo con persone strette'
+        close: 'Solo  se abbiamo un rapporto stretto'
         meh: 'Okay'
         no: 'No'
-    bannerButton: 'Crea una carta'
+    bannerButton: 'Crea una card'
     card:
-        link: 'Immagine della carta'
+        link: 'Immagine della card'
         generate: 'Genera'
         generating: 'Generazione in corso… Potrebbero volerci un paio di minuti.'
-    empty: 'Questa persona non ha ancora creato una carta.'
+    empty: 'Questa persona non ha ancora creato una card.'
     personal:
         header: 'Personale'
         description: 'Solo tu puoi vedere questa sezione'
     language:
         header: 'Lingua'
-        description: 'La carta di @%username% è disponibile anche in altre lingue'
+        description: 'La card di @%username% è disponibile anche in altre lingue'
         # if your language has declension and it's hard to fit the username in that sentence,
         # just make is 'This card is…'
 
@@ -646,33 +788,32 @@ crud:
     search: 'Cerca…'
     author: 'Aggiunto da'
     saved: 'Modifiche salvate con successo!'
-    loginRequired: '{/account=Log in} per inviare un’entrata'
+    loginRequired: '{/account=Log in} per inviare una proposta'
     copy: 'Copia link'
     download: 'Download'
 
 footer:
     license: >
-        {https://gitlab.com/PronounsPage/PronounsPage=Il codice sorgente} e i contenuti sono rilasciati secondo la licenza {/license=OQL}.
+        {https://gitlab.com/Avris/Zaimki=Il codice sorgente} e i contenuti sono rilasciati sotto la licenza {/license=OQL}.
     links: 'Contatti, social media'
     legal: 'Questioni legali'
     financial: 'Trasparenza finanziaria'
     technical: 'Parte tecnica'
     sibling: 'Progetti correlati'
-    # TODO
     stats:
-        header: 'Stats'
-        overall: 'all language versions'
-        current: 'only this version'
+        header: 'Statistiche'
+        overall: 'tutte le versioni linguistiche'
+        current: 'solo questa versione'
         keys:
-            users: 'Registered users'
+            users: 'Utenti registrati'
             cards: 'Cards'
-            visitors: 'Unique visitors'
-            pageviews: 'Page views'
-            realTimeVisitors: 'Currently online'
-            visitDuration: 'Avg visit duration'
-            uptime: 'Uptime'
-            responseTime: 'Avg response time'
-        month: 'month'
+            visitors: 'Visitatori unici'
+            pageviews: 'Visualizzazioni della pagina'
+            realTimeVisitors: 'Online al momento'
+            visitDuration: 'Durata di visita media'
+            uptime: 'Operatività'
+            responseTime: 'Tempo di risposta medio'
+        month: 'mese'
 
 notFound:
     message: 'Pagina non trovata'
@@ -687,25 +828,23 @@ confirm:
     yes: 'Si, sono sicurx'
     no: 'No, cancella'
     ok: 'OK'
-    # TODO
-    save: 'Save'
-    dismiss: 'Dismiss'
+    save: 'Salva'
+    dismiss: 'Ignora'
 
 terms:
     header: 'Termini di Servizio'
     lastUpdate: 'Ultimo aggiornamento'
     consent: 'Registrandoti, accetti i {/terms=Termini di Servizio}.'
-    # TODO
+
     translationDisclaimer: >
-        The following text is just an auxiliary translation.
-        The only legally binding version of the Terms of Service is the English one, available
-        {https://en.pronouns.page/terms=here}.
+        Il testo che segue è solo una traduzione ausiliaria.
+        L'unica versione legalmente vincolante dei Termini di servizio è quella inglese, disponibile
+        {https://en.pronouns.page/terms=qui}.
     content:
-        # TODO change to "<strong>pronouns.page</strong> and related subdomains and domains"
+
         intro: >
             I presenti Termini di servizio regolano l'accesso e l'utilizzo del Servizio fornito sul sito web
-            <strong>pronouns.page</strong> gestito da “Neutral Language Council” collective
-            e Nero Network (NL, KVK 88409120)
+            <strong>pronouns.page</strong> e relativi sottodomini e domini gestiti dal colletivo “Neutral Language Council”
             che può essere contattato via e-mail:
         consent: >
             Utilizzando i Servizi accetti di essere vincolato da questi Termini di servizio e acconsenti
@@ -725,13 +864,13 @@ terms:
                 Possiamo immediatamente terminare o sospendere il tuo account, senza preavviso o responsabilità,
                 per qualunque motivo, incluso, senza limitazioni, la violazione dei Termini.
             inactivity: >
-                Account senza nessuna carta e senza attività risalente agli ultimi 30 giorni verranno rimossi e verranno resi disponibili i nomi utenti.
+                Account senza nessuna card e senza attività risalente agli ultimi 30 giorni verranno rimossi e verranno resi disponibili i nomi utenti.
         content:
             header: 'Contenuti'
             ownership: >
                 I contenuti che pubblichi sul Servizio sono tuoi.
-                Pubblicandoli ci concedi una licenza mondiale, royalty-free
-                per usare, copiare, riprodurre, processare, adattare, modificare, pubblicare, trasmettere, visualizzare e distribuire tale contenuti in qualunque modo.
+                Pubblicandoli ci concedi una licenza globale , royalty-free
+                per usare, copiare, riprodurre, processare, adattare, modificare, pubblicare, trasmettere, visualizzare e distribuire tali contenuti in qualunque modo.
             liability: >
                 Non approviamo né garantiamo la veridicità o la sicurezza dei Contenuti pubblicati da altri utenti del Servizio,
                 ed in particolare di eventuali link o siti esterni.
@@ -739,20 +878,20 @@ terms:
                 È vietato pubblicare sul Servizio qualsiasi Contenuto che possa infrangere la legge o violare le norme sociali,
                 Incluso ma non limitato a:
             violationsExamples:
-                totalitarian: 'propagazione dei regimi totalitari'
+                totalitarian: 'propagazione di regimi totalitari'
                 hateSpeech: 'incitamento all’odio'
                 racism: 'razzismo'
                 xenophobia: 'xenofobia'
-                homophobia: 'homofobia'
+                homophobia: 'omofobia'
                 transphobia: 'transfobia'
                 enbyphobia: 'enbyfobia'
                 queerphobia: 'queerfobia'
                 exclusionism: 'esclusione queer'
-                sexism: 'sexism' # TODO
+                sexism: 'sessismo'
                 misogyny: 'misoginia'
                 harassment: 'molestie'
                 impersonation: 'impersonificazione'
-                selfHarm: 'encouraging self-harm and/or suicide'  # TODO
+                selfHarm: 'incoraggiare autolesionismo o suicidio'
                 childPornography: 'pornografia di minori'
                 unlawfulConduct: 'condotta illecita'
                 misinformation: 'disinformazione'
@@ -761,14 +900,14 @@ terms:
                 trolling: 'trolling'
                 advertisement: 'attività promozionale'
                 copyright: 'violazione dei diritti d''autore o dei marchi'
-            # TODO
+
             violationsStrict: >
-                We reserve the right to interpret as hate-speech all instances of non-obvious, concealed hate speech
-                (eg. telling some people to “DNI” because of their queer identity, transphobic dogwhistles like “superstraight” or “semibisexual”, etc.).
+                Ci riserviamo il diritto di interpretare come incitamento all'odio tutti i casi di incitamento all'odio non palese e nascosto 
+                (eg. dire ad alcune persone di "DNI" o non interagire a causa della loro identità queer, termini transfobici come "superetero" o "semibisessuale", ecc.).
             responsibility: >
                 Sei responsabile per ogni contenuto da te pubblicato sul Servizio.
                 In caso di violazione di questi Termini di Servizio, rimuoveremo i tuoi contenuti senza preavviso e potremmo revocare la tua licenza per utilizzare il Servizio.
-                In caso di violazione della legge, passeremo le tue informazioni alle forze dell’ordine.
+                In caso di violazione della legge, daremo le tue informazioni alle forze dell’ordine.
         closing:
             header: 'Generale'
             jurisdiction: >
@@ -780,17 +919,16 @@ terms:
 privacy:
     header: 'Politica sulla Privacy'
     content:
-        # TODO
+
         intro: >
-            This Privacy Policy describes how the Service provided on the website
-            <strong>pronouns.page</strong> and related subdomains and domains
-            manages your personal data.
-            The Service is operated by the “Neutral Language Council” collective
-            and Nero Network (NL, KVK 88409120)
-            who can be contacted via email:
+            La presente Informativa sulla privacy descrive come il Servizio fornito sul sito web
+            <strong>pronouns.page</strong> e relativi sottodomini e domini
+            gestisce i tuoi dati personali.
+            Il Servizio è gestito dal collettivo “Neutral Language Council”.
+            Che può essere contattato via email via email:
         effort: >
-            Ci sforziamo ad archiviare i tuoi dati in modo sicuro e garantire che tutti i tuoi dati non pubblici che conserviamo
-            non vengono sequestrati o ceduti a terze parti, ad eccezione delle parti di fiducia descritte di seguito.
+            Facciamo tutto il possibile  per archiviare i tuoi dati in modo sicuro e garantire che tutti i tuoi dati non pubblici che conserviamo
+            non vengano sequestrati o ceduti a terze parti, ad eccezione delle parti di fiducia descritte di seguito.
         data: >
             Oltre ai dati che tu esplicitamente pubblichi come Contenuto sul Servizio
             o condividi con noi implicitamente (es. Token di accesso OAuth, se usi l’opzione di login con i social),
@@ -798,31 +936,34 @@ privacy:
         editRemoval: >
             Puoi modificare o rimuovere qualsiasi contenuto che hai pubblicato sul Servizio.
         contact: >
-            Se ci contatti tramite e-mail, conserveremo il tuo indirizzo e-mail per risponderti e chiederti ulteriori domande.
+            Se ci contatti tramite e-mail, conserveremo il tuo indirizzo e-mail per risponderti e farti ulteriori domande.
         cookies: >
-            Utilizziamo solo cookie proprietari e archiviazione locale per mantenerti connesso e salvare le tue preferenze..
-        # TODO
+            Utilizziamo solo cookie proprietari e archiviazione locale per mantenerti connesso e salvare le tue preferenze.
+
         plausible: >
-            We use <strong>Plausible</strong> to analyse traffic on the website. Such data has no relation to your username, and your IP is anonymised.
-            You can read their privacy policy {https://plausible.io/privacy=<strong>here</strong>}.
-        matomo: >
-            Utilizziamo Matomo per monitorare il traffico del sito. Tali dati non sono correlati al tuo nome utente, e il tuo IP è anonimo.
-            Puoi leggere di più sui dati memorizzati
-            {https://matomo.org/faq/general/faq_18254/=qui}
-            e sui cookie che utilizza
-            {https://matomo.org/faq/general/faq_146/=qui}.
+            Utilizziamo <strong>Plausible</strong> per analizzare il traffico sul sito web. Tali dati non hanno alcuna relazione con il tuo nome utente e il tuo IP è anonimizzato.
+            Puoi leggere la loro politica sulla privacy {https://plausible.io/privacy=<strong>qui</strong>}.
+        gtm: >
+            Utilizziamo <strong>Google Tag manager</strong>  per monitorare il traffico del sito. Tali dati non sono correlati al tuo nome utente.
+            Puoi leggere la loro politica sulla privacy {https://support.google.com/tagmanager/answer/9323295=<strong>qui</strong>}.
         arc: >
-            Utilizziamo arc.io per coprire i costi di manutenzione del sito senza usare annunci.
+            Utilizziamo <strong>arc.io</strong> per coprire i costi di manutenzione del sito senza usare annunci.
             Puoi leggere di più su di loro e la loro politica sulla privacy.
-            {https://arc.io/faq=qui}.
+            {https://arc.io/faq=<strong>qui</strong>}.
         hCaptcha: >
-            Utilizziamo hCaptcha per filtrare i bot e prevenire gli attacchi DDoS.
+            Utilizziamo <strong>hCaptcha</strong> per filtrare i bot e prevenire gli attacchi DDoS.
             Puoi leggere la loro politica sulla privacy
-            {https://www.hcaptcha.com/privacy=qui}.
+            {https://www.hcaptcha.com/privacy=<strong>qui</strong>}.
+        adsense: >
+            Per finanziare il progetto mostriamo annunci tramite fornitori di terze parti incluso <strong>Google</strong>, 
+            la cui policy è consultabile {https://support.google.com/adwordspolicy/answer/1316548=qui}.
+            Google usa cookies che gli permettono di proporre ai nostri user pubblicità basate su precedenti visite al nostro e ad altri siti.
+            Puoi scegliere di non consentire loro di personalizzare la tua esperienza quando ti viene richiesto,
+            Rimuovendo il consenso usando il tasto in basso, o andando su {https://adssettings.google.com/=Ads Settings}.
         logsBackups: >
             I registri e i backup sono conservati non più di 18 mesi.
         gdpr: >
-            I tuoi dati personali sono protetti dal GDPR, il che significa che ne hai il diritto
+            I tuoi dati personali sono protetti dal GDPR, il che significa che hai il diritto
             di vedere, correggere, aggiornare e rimuovere i dati che memorizziamo su di te.
 
 admin:
@@ -839,7 +980,7 @@ table:
     empty: 'Vuoto…'
     count: 'Conta'
     sort: 'Trascina per ordinare'
-    scrollUp: 'Scorri all’inizio'
+    scrollUp: 'Torna all’inizio'
     more: 'Mostra di più'
 
 api:
@@ -878,21 +1019,21 @@ mode:
 ban:
     reason: 'Motivo del ban'
     visible: '(questo sarà visibile dall’utente)'
-    terms: 'Terms rules broken (required)'
+    terms: 'Violazione dei Termini di Servizio (richiesto)'
     action: 'Banna questa persona'
     confirm: 'Sei sicurx di voler bannare @%username%?'
-    header: 'Your profile is no longer public.' # TODO
-    banned: 'Profile not published' # TODO
+    header: 'Il tuo profilo non è più pubblico'
+    banned: 'Profilo non pubblicato'
     termsIntro: 'Secondo i nostri {/terms=Termini di Servizio}'
-    # TODO
+
     appeal: >
-        Moderation is a complex and delicate subject. It's being done by volunteers who might not always agree with each other
-        or be aware of some issues. If you think your account didn't breach our {/terms=Terms of Service},
-        please contact us at {mailto:contact@pronouns.page=contact@pronouns.page} and we might get another look in a bigger group.
+        La moderazione è un argomento complesso e delicato. È fatto da volontari che potrebbero non sempre essere d'accordo gli uni con gli altri
+        o consapevoli di certe problematiche. Se pensi che il tuo account non abbia violato i nostri {/terms=Termini di Servizio},
+        per favore contattaci a {mailto:contact@pronouns.page=contact@pronouns.page} e potremmo dare un'altra occhiata in un gruppo più grande.
     appealEmail: >
-        Moderation is a complex and delicate subject. It's being done by volunteers who might not always agree with each other
-        or be aware of some issues. If you think your account didn't breach our Terms of Service,
-        please respond to this email and we might get another look in a bigger group.
+        La moderazione è un argomento complesso e delicato. È  fatto da volontari che potrebbero non essere sempre d'accordo gli uni con gli altri
+        o consapevoli di certe problematiche. Se ritieni che il tuo account non abbia violato i nostri Termini di servizio,
+        per favore rispondi a questa email e potremmo dare un'altra occhiata in un gruppo più grande.
 
 report:
     action: 'Segnala abuso'
@@ -900,23 +1041,22 @@ report:
     confirm: 'Confermi la segnalazione di @%username%?'
     sent: 'La tua segnalazione è stata inviata. Grazie per l’aiuto!'
     terms: 'Tieni a mente cos’è proibito secondo i nostri {/terms=Termini di Servizio}'
-    hoarding: 'Si prega di non segnalare per “username hoarding”. Rimuoviamo automaticamente gli account senza carte dopo un periodo di inattività. La tua segnalazione non lo accellererà'
+    hoarding: 'Si prega di non segnalare per “username hoarding”. Rimuoviamo automaticamente gli account senza cards dopo un periodo di inattività. La tua segnalazione non renderà il processo più veloce'
 
-# TODO
 translationMode:
-    header: 'Translation Mode'
-    action: 'Propose translations'
+    header: 'Modalità di traduzione'
+    action: 'Proponi traduzione'
     welcome: >
-        Is there a translation missing or an existing one needs a correction?
-        You can click on the blue button in the bottom right corner to turn the Translation Mode on and off.
-        In this mode clicking on a bordered piece of text will open a dialogue box,
-        in which you can modify the translation and compare it to the English text.
-        Remember to click on the button “Commit changes” once you're done.
-    logIn: 'You need to be logged in to propose translations'
-    changes: 'Changes'
-    commit: 'Commit changes'
-    revert: 'Revert changes'
-    pause: 'Pause Translation Mode'
+        C'è una traduzione mancante o una esistente a cui serve una correzione?
+        Puoi cliccare sul pulsante blu nell’angolo in basso a destra per disattivare o riabilitare la Modalità di Traduzione
+        In questa modalità cliccare su testo con il bordo aprirà una finestra di dialogo
+        in cui puoi modificare la traduzione e compararla con la versione inglese.
+        Ricordati di cliccare il pulsante “applica i cambiamenti” quando hai finito. # “commit changes” sounded awkward when translated in Italian so I changed it to “apply changes”.
+    logIn: 'Devi fare il login per proporre traduzioni'
+    changes: 'Cambiamenti'
+    commit: 'Applica i cambiamenti'
+    revert: 'Ripristina i cambiamenti'
+    pause: 'Pausa la modalità di Traduzione'
 
 flags:
     Abroromantic: 'Abroromanticx{inflection_c}'
@@ -929,7 +1069,7 @@ flags:
     Androgyne: 'Androginx{inflection}'
     Androsexual: 'Androsessuale'
     Aporagender: 'Aporagenere'
-    Archaeopronouns: 'Arqueopronomi'
+    Archaeopronouns: 'Archeopronomi'
     Aroace: 'Aroace'
     Aromantic: 'Aromanticx{inflection_c}'
     Aromantic_Allosexual: 'Aromanticx{inflection_c} allosessuale'
@@ -943,7 +1083,7 @@ flags:
     Butch: 'Butch'
     Ceteroromantic: 'Ceteroromanticx{inflection_c}'
     Ceterosexual: 'Ceterosessuale'
-    Cis_Ally: 'Alleato{inflection} cis'
+    Cis_Ally: 'Alleatx{inflection} cis'
     Demiboy: 'Demiragazzo'
     Demigender: 'Demigenere'
     Demigirl: 'Demiragazza'
@@ -981,7 +1121,7 @@ flags:
     Nebularomantic: 'Nebularomanticx{inflection_c}'
     Neopronouns: 'Neopronomi'
     Neutrois: 'Neutro'
-    Nonbinary: 'Non binario{inflection}'
+    Nonbinary: 'Non binarix{inflection}'
     Omnisexual: 'Omnisessuale'
     Omniromantic: 'Omniromanticx{inflection_c}'
     Oriented_Aroace: 'Aroace_orientatx{inflection}'
@@ -1000,7 +1140,7 @@ flags:
     Quoiromantic: 'Queeromanticx{inflection_c}'
     Sapphic: 'Safficx{inflection_c}'
     Sexuality_Questioning: 'Sessualità in dubbio'
-    Straight_Ally: 'Alleato{inflection} etero'
+    Straight_Ally: 'Alleatx{inflection} etero'
     Toric: 'Toricx{inflection_c}'
     Transfeminine: 'Transfemminile{inflection}'
     Transgender: 'Transgenere'
@@ -1044,9 +1184,9 @@ calendar:
     events:
         pride_month: 'Mese del {/terminologia#pride=Pride}'
         trans_month: 'Mese internazionale della sensibilizzazione {/terminology#transgender=Transgender}'
-        zaimki_birthday: 'Compleanno diPronouns.page'
+        zaimki_birthday: 'Compleanno di Pronouns.page'
         agender_day: 'Giorno dell’orgoglio {/terminology#agender=Agenere}'
-        asexuality_day: '{https://internationalasexualityday.org/it/=Giornata Internazionale dell’Asessualità}'
+        asexuality_day: 'Giorno internazionale dell’{/terminology#asexual=Asessualità}'
         bisexuality_day: 'Celebrazione della giornata {/terminology#bisexual=Bisessuale}'
         drag_day: 'Giorno {/terminology#drag=Drag}'
         idahobit: 'Giornata internazionale contro l’{/terminology#homophobia=Omofobia}, la {/terminology#transphobia=Transfobia} e la {/terminology#biphobia=Bifobia}'
@@ -1066,43 +1206,43 @@ calendar:
         pronouns_day: 'Giornata dei pronomi'
         trans_week: 'Settimana della sensibilizzazione {/terminology#transgender=Trans}'
         trans_parent_day: 'Giornata dei genitori {/terminology#transgender=Trans}'
-        nonbinary_week: 'Giornata della sensibilizzazione {/terminology#nonbinary=Nonbinaria}'
+        nonbinary_week: 'Settimana della sensibilizzazione {/terminology#nonbinary=Nonbinaria}'
         nonbinary_week___timeDescription: 'durante la settimana (Lun-Dom) del 14 Luglio'
         polyamory_day: 'Giornata {/terminology#polyamory=Poliamorosa}'
         homophobia_sport: 'Giornata internazionale contro l’{/terminology#homophobia=Omofobia} negli Sport'
         gay_uncles_day: 'Giornata degli zii{/terminology#gay=Gay}'
-        lgbtq_stem: '{https://prideinstem.org/lgbtstemday/= Giornata per la LGBTQ+ in STEM}'
+        lgbtq_stem: '{https://prideinstem.org/lgbtstemday/= Giornata per le persone LGBTQ+ impiegate nei settori STEM}'
         trans_depathologization: '{https://tgeu.org/stop-trans-pathologisation/=Giornata internazionale per la Depatologizzazione delle persone trans}'
-        lgbti_book_day: '{https://creacuervos.com/dia-internacional-del-libro-de-tematica-lgbti/=Giornada internazionale del libro LGBTI}'
+        lgbti_book_day: '{https://creacuervos.com/dia-internacional-del-libro-de-tematica-lgbti/=Giornada internazionale dei libri a tema LGBTQ+}'
         human_rights_day: '{https://en.wikipedia.org/wiki/Human_Rights_Day=Giornata per i Diritti Umani}'
         nonbinary_parents_day: 'Giornata dei genitori{/terminology#nonbinary=Nonbinari}'
         trans_prisoner: 'Giornata dell’Azione e Solidarietà per i Prigionieri {/terminology#transgender=Transgender}'
         xenogender_day: 'Giornata della visibilità {https://nonbinary.wiki/wiki/Xenogender=Xenogender}'
         genderqueer_day: 'Giornata della visibilità {/terminology#genderqueer=Genderqueer}'
         genderfluid_day: 'Giornata della visibilità {/terminology#genderfluid=Genderfluid}'
-        aids_day: 'Giornata mondiale dell’AIDS'
+        aids_day: 'Giornata mondiale contro l’AIDS'
         tolerance_day: 'Giornata internazionale della Tolleranza'
-        social_justice_day: 'Giornata mondiale dell’Ingiustizia Sociale'
+        social_justice_day: 'Giornata mondiale contro l’Ingiustizia Sociale'
         stonewall_day: 'Anniversario delle Rivolte di Stonewall'
-        domestic_violence: 'Giornata della sensibilizzazione sulla violenza domestica contro la LGBTQ'
+        domestic_violence: 'Giornata della sensibilizzazione sulla violenza domestica contro le persone LGBTQ+'
         polysexual_day: 'Giornata della visibilità {/terminology#polysexual=Polisessuale} & {/terminology#polyromantic=Poliromantica}'
-        orlando_day: 'Notte del Ricordo di Pulse'
-        aids_memorial: 'Memoriale a lume di candela Internazionale per l’AIDS'
-        health_week: 'Settimana della sensibilizzazione sulla salute LGBT'
+        orlando_day: 'Notte del Ricordo delle vittime della Strage di Orlando'
+        aids_memorial: 'Memoriale Internazionale per l’AIDS a lume di candela  '
+        health_week: 'Settimana della sensibilizzazione sulla salute delle persone LGBTQ+'
         lesbian_visibility_week: 'Settimana della visibilità {/terminology#lesbian=Lesbica}'
         demigender_day: 'Giornata della sensibilizzazione {/terminology#demigender=Demigender}'
-        pan_pride_day: 'Gionata dell’orgoglio {/terminology#pansexual=Pansessuale}'
+        pan_pride_day: 'Giornata dell’orgoglio {/terminology#pansexual=Pansessuale}'
         transmasculine_day: 'Giornata delle persone {/terminology#transmasculine=Transmascoline}'
         asexual_visibility_day: 'Giornata della visibilità {/terminology#asexual=Asessuale}'
         bi_health_month: 'Mese della sensibilizzazione sulla salute {/terminology#bisexual=Bisessuale}'
-        holocaust_remembrance_day: 'Giornata del ricordo dell’olocausto'
-        family_equality_day: 'Giornata internazionale dell’equità in famiglia'
+        holocaust_remembrance_day: 'Giornata della Memoria'
+        family_equality_day: 'Giornata internazionale dell’equità per famiglie arcobaleno'
         aro_month: 'Mese della sensibilizzazione {/terminology#aromantic=Aromantica}'
-        black_ribbon_day: 'Giornata del Fiocco Nero'
+        black_ribbon_day: 'Giornata Europea di Commemorazione delle vittime di tutti i regimi totalitari e autoritari'
         black_queer_week: 'Settimana della storia Nera {/terminology#queer=Queer}'
         mena_lesbian_day: 'Gionata dell’orgoglio {/terminology#queer=Queer} delle donne {/terminology#lesbian=Lesbiche} {https://cihrs.org/%E2%80%8Efirst-annual-mena-lesbian-and-queer-womens-pride-day-in-honor-of-sarah-hegazi/?lang=en=mediorientali e nord africane}'
-        hate_crime_awareness_week: 'Giornata della sensibilizzazione ai crimini dell’odio'
-        deaf_awareness_week: 'Settimana della sensibilizzazione per le persone sorde LGBTQ'
+        hate_crime_awareness_week: 'Giornata della sensibilizzazione contro crimini d’odio'
+        deaf_awareness_week: 'Settimana della sensibilizzazione per le persone LGBTQ+ sorde '
         suicide_prevention_day: 'Giornata mondiale per la prevenzione al suicidio'
         suicide_prevention_month: 'Mese per la prevenzione al suicidio'
         aids_awareness_month: 'Mese della sensibilizzazione sull’AIDS'
@@ -1113,7 +1253,7 @@ calendar:
         freedressing_day: 'Giornata della sensibilizzazione sul Freedressing'
         sexual_health_day: 'Giornata della sensibilizzazione sulla Salute Sessuale e Riproduttiva'
         world_sexual_health_day: 'Giornata mondiale sulla Salute Sessuale'
-        aids_vaccine_day: 'Giornata mondiale sul Vaccino per l’AIDS'
+        aids_vaccine_day: 'Giornata mondiale del Vaccino per l’AIDS'
         queer_youth_day: 'Giornata per la Gioventù Queer'
         ominsexual_day: 'Giornata della visibilità Omnisessuale'
         unlabeled_day: 'Giornata della visibilità sui Senza Etichette (Unlabeled)'
@@ -1125,31 +1265,30 @@ calendar:
         black_hiv_awareness_day: 'Giornata della sensbilizzazione delle persone Nere con HIV/AIDS'
         hiv_aging_awareness_day: 'Giornata della sensibilizzazione su HIV/AIDS e Invecchiamento'
         trans_hiv_testing_day: 'Giornata dei test HIV Transgender'
-        mspec_lesbian_day: 'Mspec Lesbian Visibility & Awareness Day'
-        # TODO
-        mspec_lesbian_week: 'Mspec Lesbian Visibility & Awareness Week'
-        mspec_gay_day: 'Mspec Gay Visibility & Awareness Day'
-        mspec_gay_week: 'Mspec Gay Visibility & Awareness Week'
-        spring_testing_week: 'Spring European HIV Testing Week'
-        autumn_testing_week: 'Autumn European HIV Testing Week'
-        sex_worker_day: 'International Sex Worker Day'
-        equal_pay_day: 'LGBTQIA+ Equal Pay Awareness Day'
-        sex_worker_pride: 'Sex Worker Pride'
-        sex_worker_rights_day: 'International Sex Workers'' Rights Day'
-        sex_worker_violence_day: 'International Day to End Violence Against Sex Workers'
-        omnisexual_omniromantic_day: 'Omnisexual and Omniromantic Pride and Visibility Day'
-        omnisexual_awareness_day: 'Omnisexual Awareness Day'
-        hiv_is_not_a_crime: 'HIV Is Not A Crime Day'
-        trans_flag_day: 'Trans Flag Day'
-        alan_turing_day: 'Alan Turing Day'
-        nonbinary_kids_day: 'Nonbinary Kids'' Day'
-        masc_lesbian_week: 'Masculine Lesbian Visibility and Awareness Week'
-        masc_lesbian_day: 'Masculine Lesbian Visibility and Awareness Day'
-        trans_history_month: 'Transgender History Month'
-        transition_week: 'Transition Week'
-        bi_creators_day: 'Bisexual Creators Day'
-        wrath_month: 'Queer Wrath Month'
-        lesbian_aunts_day: 'Lesbian Aunts Day'
+        mspec_lesbian_day: 'Giornata della visibilità e sensibilizzazione sulle lesbiche nello spettro multiplo'
+        mspec_lesbian_week: 'Settimana della visibilità e sensibilizzazione sulle lesbiche nello spettro multiplo'
+        mspec_gay_day: 'Giornata della visibilità e sensibilizzazione sui gay nello spettro multiplo'
+        mspec_gay_week: 'Settimana della visibilità e sensibilizzazione sui gay nello spettro multiplo'
+        spring_testing_week: 'Settimana primaverile Europea dei test HIV'
+        autumn_testing_week: 'Settimana autunnale Europea dei test HIV'
+        sex_worker_day: 'Giornata internazionale del lavoro sessuale' # italians don’t use “sex work” a lot, we just say prostitution but thats derogatory and a strictly female-related word. I still translated it as best as I could but it sounds a little awkward, I apologise
+        equal_pay_day: 'Giornata della sensibilizzazione sulla parità salariale'
+        sex_worker_pride: 'Orgoglio dei lavoratori sessuali'
+        sex_worker_rights_day: 'Giornata internazionale per i diritti dei lavoratori sessuali'
+        sex_worker_violence_day: 'Giornata internazionale per porre fine alla violenza sui lavoratori sessuali'
+        omnisexual_omniromantic_day: 'Giornata dell’orgoglio e della sensibilizzazione sull’omnisessualità e omniromanticità'
+        omnisexual_awareness_day: 'Giornata della sensibilizzazione sull’omnisessualità'
+        hiv_is_not_a_crime: 'Giornata “L''HIV non è un crimine”'
+        trans_flag_day: 'Giornata della Bandiera Trans'
+        alan_turing_day: 'Giorno di Alan Turing'
+        nonbinary_kids_day: 'Giornata dei Bambini non-binary'
+        masc_lesbian_week: 'Settimana della visibilità e sensibilizzazione sulle lesbiche mascoline'
+        masc_lesbian_day: 'Giornata della visibilità e sensibilizzazione sulle lesbiche mascoline'
+        trans_history_month: 'Mese della Storia Transgender'
+        transition_week: 'Settimana della Transizione'
+        bi_creators_day: 'Giornata dei Creatori Bisessuali'
+        wrath_month: 'Mese dell’Ira Queer'
+        lesbian_aunts_day: 'Giornata delle Zie Lesbiche'
     banner: 'Stiamo celebrando'
     celebrating_custom: 'si celebra'
     celebrating_day: 'si celebra il'
@@ -1163,7 +1302,6 @@ calendar:
     link: 'Link'
     full: 'Calendario completo'
 
-# TODO
 ukraine:
-    header: 'We stand with Ukraine.'
-    link: '{https://supportukrainenow.org=Here''s how you can support it.}'
+    header: 'Noi siamo dalla parte dell’Ucraina.'
+    link: '{https://supportukrainenow.org=Ecco come puoi supportarla.}'
