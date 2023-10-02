@@ -1191,7 +1191,7 @@ calendar:
         trans_visibility_day: 'День видимости трансгендерных'
         zero_discrimination_day: 'День без дискриминации'
         arospec_week: 'Неделя осведомленности об аромантическом спектре'
-        asexual_week: 'Неделя осведомленности об асексуальных'
+        asexual_week: 'Неделя осведомленности об асексуальных'  # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
         bisexual_week: 'Неделя осведомленности о бисексуальных'
         pronouns_day: 'День местоимений'
         trans_week: 'Неделя осведомлённости о трансгендерных'

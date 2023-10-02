@@ -1394,7 +1394,7 @@ calendar:
         zero_discrimination_day: 'Ziua Zero Discriminări'
         arospec_week: 'Săptămâna Conștientizării {/terminologie#spectrul%20aromantic=Spectrului Aromantic}'
         arospec_week___timeDescription: 'în toată săptămâna începând Duminica după Valentine''s Day'
-        asexual_week: 'Săptămâna Conștientizării {/terminologie#asexual=Asexualității}'
+        asexual_week: 'Săptămâna Conștientizării {/terminologie#asexual=Asexualității}'  # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
         asexual_week___timeDescription: 'în ultima săptămână completă din Octombrie (începând Duminica)'
         bisexual_week: 'Săptămâna Conștientizării {/terminologie#bisexual=Bisexualității}'
         pronouns_day: 'Ziua Pronumelor'

@@ -891,7 +891,7 @@ calendar:
         trans_visibility_day: 'Internationale dag van transgender zichtbaarheid'
         zero_discrimination_day: 'Antidiscriminatiedag'
         arospec_week: 'Week van de zichtbaarheid van het aromantisch spectrum'
-        asexual_week: 'Week van aandacht voor aseksuele personen'
+        asexual_week: 'Week van aandacht voor aseksuele personen'  # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
         bisexual_week: 'Week van aandacht voor biseksuele personen'
         pronouns_day: 'Dag van de voornaamwoorden'
         trans_week: 'Week van aandacht voor transgender personen'

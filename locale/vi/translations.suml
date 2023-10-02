@@ -1347,7 +1347,7 @@ calendar:
         trans_visibility_day: 'Ngày Quốc tế Hiện diện Người Chuyển Giới'
         zero_discrimination_day: 'Ngày Không phân biệt đối xử'
         arospec_week: 'Tuần lễ Nhận thức về Phổ người Vô ái'
-        asexual_week: 'Tuần lễ Nhận thức về người Vô tính'
+        asexual_week: 'Tuần lễ Nhận thức về người Vô tính'  # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
         bisexual_week: 'Tuần lễ Nhận thức về người Song tính'
         pronouns_day: 'Ngày Danh xưng'
         trans_week: 'Tuần lễ Nhận thức về người Chuyển giới'

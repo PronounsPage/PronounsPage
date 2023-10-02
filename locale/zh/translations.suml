@@ -932,7 +932,7 @@ calendar: # TODO
         trans_visibility_day: '國際跨性別現身日'
         zero_discrimination_day: '世界零歧視日'
         arospec_week: 'Aromantic Spectrum Awareness Week'
-        asexual_week: 'Asexual Awareness Week'
+        asexual_week: 'Asexual Awareness Week'  # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
         bisexual_week: 'Bisexual Awareness Week'
         pronouns_day: 'Pronouns Day'
         trans_week: 'Trans Awareness Week'

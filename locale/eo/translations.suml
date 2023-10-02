@@ -874,7 +874,7 @@ calendar:
         trans_visibility_day: 'International {/terminology#transgender=Trans} Day of Visibility'
         zero_discrimination_day: 'Zero Discrimination Day'
         arospec_week: '{/terminology#aromantic%20spectrum=Aromantic Spectrum} Awareness Week'
-        asexual_week: '{/terminology#asexual=Asexual} Awareness Week'
+        asexual_week: '{/terminology#asexual=Asexual} Awareness Week'  # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
         bisexual_week: '{/terminology#bisexual=Bisexual} Awareness Week'
         pronouns_day: 'Pronouns Day'
         trans_week: '{/terminology#transgender=Trans} Awareness Week'
