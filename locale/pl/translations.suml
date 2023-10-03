@@ -2037,7 +2037,7 @@ calendar:
         trans_visibility_day: 'Dzień Widoczności Osób {/terminologia#transpłciowość=Transpłciowych}'
         zero_discrimination_day: 'Dzień „{https://bip.brpo.gov.pl/pl/content/miedzynarodowy-dzien-bez-dyskryminacji=Zero Dyskryminacji}”'
         arospec_week: 'Tydzień Świadomości nt. Spektrum {/terminologia#aromantyczność=Aromantyczności}'
-        asexual_week: 'Tydzień Świadomości nt. {/terminologia#aseksualność=Aseksualności}'
+        asexual_week: 'Tydzień Świadomości nt. {/terminologia#aseksualność=Aseksualności}'  # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
         bisexual_week: 'Tydzień Świadomości nt. {/terminologia#biseksualność=Biseksualności}'
         pronouns_day: 'Dzień {https://avris.it/blog/czemu-ka%C5%BCdy-powinien-mie%C4%87-zaimki-w-bio=Zaimków}'
         trans_week: 'Tydzień Świadomości nt. {/terminologia#transpłciowość=Transpłciowości}'

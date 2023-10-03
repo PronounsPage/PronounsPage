@@ -896,7 +896,7 @@ calendar:
         trans_visibility_day: 'International {/terminology#transgender=Trans} Görünürlük Günü'
         zero_discrimination_day: 'Sıfır Ayrımcılık Günü'
         arospec_week: '{/terminology#aromantic%20spectrum=Aromantik Spektrum} Farkındalık Haftası'
-        asexual_week: '{/terminology#asexual=Aseksüell} Farkındalık Haftası'
+        asexual_week: '{/terminology#asexual=Aseksüell} Farkındalık Haftası'  # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
         bisexual_week: '{/terminology#bisexual=Biseksüel} Farkındalık Haftası'
         pronouns_day: 'Zamir Günü'
         trans_week: '{/terminology#transgender=Trans} Farkındalık Haftası'

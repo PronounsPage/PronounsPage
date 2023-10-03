@@ -1201,7 +1201,7 @@ calendar:
         trans_visibility_day: 'Giornata internazionale della visibilità {/terminology#transgender=Trans}'
         zero_discrimination_day: 'Giornata della Zero Discriminazione'
         arospec_week: 'Settimana della sensibilizzazione sullo {/terminology#aromantic%20spectrum=Spettro Aromantico}'
-        asexual_week: 'Settimana della sensibilizzazione sulla {/terminology#asexual=Asessualità}'
+        asexual_week: 'Settimana della sensibilizzazione sulla {/terminology#asexual=Asessualità}'  # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
         bisexual_week: 'Settimana della sensibilizzazione sulla {/terminology#bisexual=Bisessualità}'
         pronouns_day: 'Giornata dei pronomi'
         trans_week: 'Settimana della sensibilizzazione {/terminology#transgender=Trans}'

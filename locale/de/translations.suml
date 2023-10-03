@@ -979,7 +979,7 @@ calendar:
         trans_visibility_day: 'Internationaler Tag für Trans-Sichtbarkeit'
         zero_discrimination_day: 'Tag ohne Diskriminierung'
         arospec_week: 'Aromantische Bewustseinswoche'
-        asexual_week: 'Asexuelle Bewusstseinswoche'
+        asexual_week: 'Asexuelle Bewusstseinswoche'  # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
         bisexual_week: 'Bisexuelle Bewusstseinswoche'
         pronouns_day: 'Tag der Pronomen'
         trans_week: 'Transgender-Bewusstseins-Woche'

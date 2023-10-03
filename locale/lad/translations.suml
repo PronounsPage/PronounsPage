@@ -799,7 +799,7 @@ calendar:
         trans_visibility_day: 'Dia de la Vizibilidad {/terminolojia#transgender=Trans}'
         zero_discrimination_day: 'Dia de la Zero Diskriminasyon'
         arospec_week: 'Semana de la Konsensya del Espektro {/terminolojia#aromantic=Aromantiko}'
-        asexual_week: 'Semana de la Vizibilidad {/terminolojia#asexual=Aseksuala}'
+        asexual_week: 'Semana de la Vizibilidad {/terminolojia#asexual=Aseksuala}'  # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
         bisexual_week: 'Semana de la Konsensya {/terminolojia#bisexual=Biseksuala}'
         pronouns_day: 'Dia de los Pronombres'
         trans_week: 'Semana de la Konsensya {/terminolojia#transgender=Transdjenero}'

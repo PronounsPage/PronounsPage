@@ -235,6 +235,19 @@ module.exports = [
         }
     }, EventLevel.Day, [], null, 'Paush 6 / पौष ६'),
 
+    // Wednesday in Ace Week (last full week of October (starting on Sunday))
+    // https://aceweek.org/stories/ace-week-dates
+    new Event('{https://aceweek.org/stories/why-i-m-founding-disabled-ace-day=Disabled Ace Day}', 'Asexual', 10, function* (monthDays) {
+        let started = false;
+        for (let d of monthDays) {
+            if (!started && d.day >= 19 && d.dayOfWeek === 7) {
+                started = true;
+            }
+            if (started && d.dayOfWeek === 3) {
+                yield d;
+            }
+        }
+    }, EventLevel.Day, ['asexual', 'asexual spectrum']),
 
     // one-off events
     new Event('Day of Silence', null, 4, dayYear(23, 2021), EventLevel.Day),

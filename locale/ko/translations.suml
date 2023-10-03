@@ -1098,7 +1098,7 @@ calendar:
         trans_visibility_day: '국제 {/terminology#transgender=트랜스} 가시 날'
         zero_discrimination_day: '차별 없는 날'
         arospec_week: '{/terminology#aromantic%20spectrum=아로마틱 스펙트럼} 인식 주간'
-        asexual_week: '{/terminology#asexual=무성애자} 인식 주간'
+        asexual_week: '{/terminology#asexual=무성애자} 인식 주간'  # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
         bisexual_week: '{/terminology#bisexual=양성애자} 인식 주간'
         pronouns_day: '대명사 날'
         trans_week: '{/terminology#transgender=트랜스} 인식 주간'
