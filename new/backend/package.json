@@ -24,7 +24,6 @@
     "keywords": [],
     "author": "",
     "dependencies": {
-        ".prisma/client": "link:prisma/dist",
         "@fastify/type-provider-typebox": "^3.5.0",
         "@prisma/client": "5.3.1",
         "@pronounspage/common": "workspace:*",
@@ -44,6 +43,8 @@
         "typescript": "^5.2.2"
     },
     "imports": {
-        "#self/*": "./dist/*.js"
+        "#self/*": "./dist/*.js",
+        "#prisma": "./prisma/dist/index.js",
+        "#prisma/*": "./prisma/dist/*.js"
     }
 }

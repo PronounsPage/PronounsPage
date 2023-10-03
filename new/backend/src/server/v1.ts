@@ -2,12 +2,12 @@ import { Type } from "@sinclair/typebox";
 import {
     allPronounVariants,
     examplesFor,
-    getLocale,
     Locale,
     Pronoun,
     PronounExample,
 } from "#self/locales";
 import pronouns from "#self/server/v1/pronouns";
+import inclusive from "#self/server/v1/inclusive";
 
 export type V1AppInstance = AppInstance;
 
@@ -107,5 +107,6 @@ export function transformPronoun(
 
 export const routes = async function (app: AppInstance) {
     app.register(pronouns);
+    app.register(inclusive);
 } satisfies AppPluginAsync;
 export default routes;

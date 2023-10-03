@@ -9,7 +9,8 @@
         "outDir": "./dist",
         "resolvePackageJsonExports": true,
         "paths": {
-            "#self/*": ["./src/*.js"]
+            "#self/*": ["./src/*.js"],
+            "#prisma": ["./prisma/dist/index.d.ts"]
         },
         "incremental": true,
         "strictNullChecks": true,
