@@ -40,6 +40,8 @@ export interface LocaleDescription {
     family: string;
 }
 
+let expectedTranslations: Array<string>;
+
 let loadedDescriptions: Array<LocaleDescription>;
 let indexedDescriptions: Record<string, LocaleDescription>;
 let activeLocaleDescriptions: Array<LocaleDescription> | undefined;
@@ -57,6 +59,15 @@ export async function loadLocaleDescriptions(): Promise<
         indexedDescriptions = Object.fromEntries(
             loadedDescriptions.map((v) => [v.code, v])
         );
+        expectedTranslations = (
+            await import(
+                "file://" +
+                    path.resolve(
+                        getConfig().localeDataPath,
+                        "expectedTranslations.js"
+                    )
+            )
+        ).default;
         activeLocaleDescriptions = undefined;
     }
     return loadedDescriptions;
@@ -79,6 +90,13 @@ export function getActiveLocaleDescriptions(): Array<LocaleDescription> {
         }
     }
     return activeLocaleDescriptions;
+}
+
+export function getExpectedTranslations(): Array<string> {
+    if (!Array.isArray(expectedTranslations)) {
+        throw new Error("Expected translations have not been loaded yet");
+    }
+    return expectedTranslations;
 }
 
 export function isLocaleActive(localeCode: string): boolean {
