@@ -49,7 +49,8 @@ export const ApiError = {
     UNKNOWN_PRONOUN: {
         code: 404,
         message:
-            "We aren't aware of any such pronoun. Perhaps there's a typo?\nNote that for custom pronouns, you need to specify all necessary forms: https://en.pronouns.page/faq#custom-pronouns",
+            "We aren't aware of any such pronoun. Perhaps there's a typo, or perhaps you specified an incorrect number of morphemes?",
+        detail: "Note that for custom pronouns, you need to specify all necessary forms: https://en.pronouns.page/faq#custom-pronouns",
     },
 } satisfies Record<string, ApiErrorOptions>;
 
