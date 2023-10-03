@@ -1,9 +1,7 @@
 import type {
     FastifyInstance,
     FastifyPluginAsync,
-    // FastifyPluginCallback,
     FastifyPluginOptions,
-    FastifyRequest,
     FastifyReply,
     RawReplyDefaultExpression,
     RawRequestDefaultExpression,

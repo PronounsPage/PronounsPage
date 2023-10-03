@@ -60,8 +60,7 @@ export const localeSpecific = Type.Object({
 
 export interface TransformPronounOptions {
     processName: boolean;
-    // I know it's a long name but it's very descriptive.
-    historyDefaultsToWeirdGeneratorThing: boolean;
+    isUserGenerated: boolean;
 }
 export function transformPronoun(
     pronoun: Pronoun,
@@ -71,8 +70,7 @@ export function transformPronoun(
 ) {
     const opts: TransformPronounOptions = {
         processName: options?.processName ?? false,
-        historyDefaultsToWeirdGeneratorThing:
-            options?.historyDefaultsToWeirdGeneratorThing ?? false,
+        isUserGenerated: options?.isUserGenerated ?? false,
     };
     const morphemes: Record<string, string> = {};
     const pronunciations: Record<string, string> = {};
@@ -91,9 +89,7 @@ export function transformPronoun(
         plural: [pronoun.isPlural],
         pluralHonorific: [pronoun.isPluralHonorific],
         aliases: pronoun.keys.slice(1),
-        history:
-            pronoun.history ??
-            (opts.historyDefaultsToWeirdGeneratorThing ? "__generator__" : ""),
+        history: opts.isUserGenerated ? "__generator__" : pronoun.history ?? "",
         pronounceable: pronoun.isPronounceable,
         thirdForm: pronoun.thirdForm ?? null,
         smallForm: pronoun.smallForm ?? null,
