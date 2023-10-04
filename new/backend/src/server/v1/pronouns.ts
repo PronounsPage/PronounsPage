@@ -93,7 +93,7 @@ export const plugin = async function (app: AppInstance) {
                 locale,
                 {
                     processName: true,
-                    historyDefaultsToWeirdGeneratorThing: true,
+                    isUserGenerated: true,
                 }
             );
         }

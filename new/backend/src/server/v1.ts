@@ -2,12 +2,12 @@ import { Type } from "@sinclair/typebox";
 import {
     allPronounVariants,
     examplesFor,
-    getLocale,
     Locale,
     Pronoun,
     PronounExample,
 } from "#self/locales";
 import pronouns from "#self/server/v1/pronouns";
+import inclusive from "#self/server/v1/inclusive";
 
 export type V1AppInstance = AppInstance;
 
@@ -49,7 +49,8 @@ export const ApiError = {
     UNKNOWN_PRONOUN: {
         code: 404,
         message:
-            "We aren't aware of any such pronoun. Perhaps there's a typo?\nNote that for custom pronouns, you need to specify all necessary forms: https://en.pronouns.page/faq#custom-pronouns",
+            "We aren't aware of any such pronoun. Perhaps there's a typo, or perhaps you specified an incorrect number of morphemes?",
+        detail: "Note that for custom pronouns, you need to specify all necessary forms: https://en.pronouns.page/faq#custom-pronouns",
     },
 } satisfies Record<string, ApiErrorOptions>;
 
@@ -59,8 +60,7 @@ export const localeSpecific = Type.Object({
 
 export interface TransformPronounOptions {
     processName: boolean;
-    // I know it's a long name but it's very descriptive.
-    historyDefaultsToWeirdGeneratorThing: boolean;
+    isUserGenerated: boolean;
 }
 export function transformPronoun(
     pronoun: Pronoun,
@@ -70,8 +70,7 @@ export function transformPronoun(
 ) {
     const opts: TransformPronounOptions = {
         processName: options?.processName ?? false,
-        historyDefaultsToWeirdGeneratorThing:
-            options?.historyDefaultsToWeirdGeneratorThing ?? false,
+        isUserGenerated: options?.isUserGenerated ?? false,
     };
     const morphemes: Record<string, string> = {};
     const pronunciations: Record<string, string> = {};
@@ -90,9 +89,7 @@ export function transformPronoun(
         plural: [pronoun.isPlural],
         pluralHonorific: [pronoun.isPluralHonorific],
         aliases: pronoun.keys.slice(1),
-        history:
-            pronoun.history ??
-            (opts.historyDefaultsToWeirdGeneratorThing ? "__generator__" : ""),
+        history: opts.isUserGenerated ? "__generator__" : pronoun.history ?? "",
         pronounceable: pronoun.isPronounceable,
         thirdForm: pronoun.thirdForm ?? null,
         smallForm: pronoun.smallForm ?? null,
@@ -110,5 +107,6 @@ export function transformPronoun(
 
 export const routes = async function (app: AppInstance) {
     app.register(pronouns);
+    app.register(inclusive);
 } satisfies AppPluginAsync;
 export default routes;

@@ -2,7 +2,6 @@ import * as SumlImpl from "suml";
 
 declare module "suml";
 
-console.log(SumlImpl);
 const instance = new SumlImpl.default();
 
 export function parse(value: string): unknown {
