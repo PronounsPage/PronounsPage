@@ -416,6 +416,7 @@ contact:
     header: 'Contato'
     groups:
         calendar: 'Bot Calendário Queer'
+        shop: 'Mercadoria'
     contribute:
         header: 'Contribua'
         intro: >
@@ -696,6 +697,13 @@ profile:
         link: '(opcional) Link para mais informações'
         description: '(opcional) Uma pequena descrição do rótulo'
         label: 'Nome do rótulo'
+    share:
+        customise: 'Customize o link'
+        atAlternative: 'Use a notação /u/'
+        pronouns: 'Incluir pronomes'
+        local: 'Linkar para esta versão de linguagem'
+    sensitive:
+        hide: ' Desfocar cartão'
 
 share: 'Compartilhar'
 
