@@ -173,7 +173,9 @@
 
         <CircleMentions/>
 
-        <section>
+        <CardsBackup/>
+
+        <section class="mt-5">
             <a href="#" class="badge bg-light text-dark border" @click.prevent="logout">
                 <Icon v="sign-out"/>
                 <T>user.logout</T>
@@ -406,7 +408,7 @@
 
                 this.$setToken(response.token);
             }
-        }
+        },
     }
 </script>
 

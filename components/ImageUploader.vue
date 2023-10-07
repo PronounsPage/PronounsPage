@@ -1,26 +1,10 @@
 <template>
-    <div
-          :class="['uploader-container', form ? 'form-control p-2' : 'btn btn-outline-primary btn-sm', drag ? 'drag' : '']"
-          @dragover="drag=true" @dragleave="drag=false"
+    <FileUploader :url="'/images/upload?sizes=' + sizes" :multiple="multiple" mime="image/*" :name="name" :form="form"
+                  @uploaded="uploaded"
     >
-        <input type="file"
-               :name="name + (multiple ? '[]' : '')"
-               :multiple="multiple"
-               :disabled="uploading"
-               @change="filesChange($event.target.name, $event.target.files)"
-               accept="image/*">
-        <p v-if="errorMessage" class="text-danger mb-0">
-            <Icon v="exclamation-circle"/>
-            <T>{{errorMessage}}</T>
-        </p>
-        <p v-else-if="uploading" class="mb-0">
-            <Spinner/>
-        </p>
-        <p v-else class="mb-0">
-            <Icon v="upload"/>
-            <T>images.upload.instruction{{small ? 'Short' : ''}}</T>
-        </p>
-    </div>
+        <Icon v="upload"/>
+        <T>images.upload.instruction{{small ? 'Short' : ''}}</T>
+    </FileUploader>
 </template>
 
 <script>
@@ -32,64 +16,10 @@
             small: {type: Boolean},
             sizes: {'default': 'all'},
         },
-        data() {
-            return {
-                uploading: false,
-                drag: false,
-                errorMessage: '',
-            }
-        },
         methods: {
-            async filesChange(fieldName, fileList) {
-                if (!fileList.length) {
-                    return;
-                }
-                this.drag = false;
-                const formData = new FormData();
-                for (let file of fileList) {
-                    formData.append(fieldName, file, file.name);
-                }
-                await this.save(formData);
-            },
-            async save(formData) {
-                this.uploading = true;
-                this.errorMessage = '';
-                try {
-                    const ids = await this.$axios.$post('/images/upload?sizes=' + this.sizes, formData, {
-                        headers: {
-                            'Content-Type': 'multipart/form-data'
-                        }
-                    });
-                    this.$emit('uploaded', ids);
-                } catch (e) {
-                    this.errorMessage = e?.response?.data?.error || 'error.invalidImage';
-                }
-                this.uploading = false;
-            },
-        },
-    }
-</script>
-
-<style lang="scss" scoped>
-    @import "../assets/style";
-
-    .uploader-container {
-        position: relative;
-        cursor: pointer;
-        &.form-control {
-            &:hover, &.drag {
-                background: lighten($primary, 50%);
+            uploaded(ids) {
+                this.$emit('uploaded', ids);
             }
         }
     }
-
-    input[type="file"] {
-        opacity: 0;
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        height: 100%;
-        cursor: pointer;
-    }
-</style>
+</script>

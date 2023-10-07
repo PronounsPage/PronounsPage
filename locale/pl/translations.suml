@@ -1513,6 +1513,16 @@ profile:
         local: 'Podlinkuj do tej wersji językowej'
         atAlternative: 'Użyj notacji z /u/'
         pronouns: 'Zamieść zaimki bezpośrednio w linku'
+    backup:
+        header: 'Kopia zapasowa wizytówek'
+        export:
+            action: 'Ściągnij kopię'
+            success: 'Plik kopii zapasowej jest generowany, zaraz zacznie się ściąganie pliku'
+        import:
+            action: 'Przywróć kopię'
+            success: 'Kopia zapasowa została przywrócona! Strona zostanie teraz odświeżona.'
+        error:
+            signature: 'Nieprawidłowa sygnatura pliku, nie możemy potwierdzić jego autentyczności'
 
 census:
     header: 'Spis'

@@ -130,4 +130,10 @@ module.exports = [
     'calendar.onlyFirstDays',
     'calendar.start',
     'calendar.events.nonmonogamy_visibility_day',
+    'profile.backup.header',
+    'profile.backup.export.action',
+    'profile.backup.export.success',
+    'profile.backup.import.action',
+    'profile.backup.import.success',
+    'profile.backup.error.signature',
 ];

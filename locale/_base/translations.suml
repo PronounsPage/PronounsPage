@@ -797,6 +797,16 @@ profile:
         local: 'Link to this language version'
         atAlternative: 'Use the /u/ notation'
         pronouns: 'Include pronouns'
+    backup:
+        header: 'Cards backup'
+        export:
+            action: 'Generate backup'
+            success: 'A backup file is being generated, download should begin shortly'
+        import:
+            action: 'Restore backup'
+            success: 'Your backup was successfully restored! The page will be refreshed now.'
+        error:
+            signature: 'Invalid signature, can''t verify file integrity'
 
 share: 'Share'
 
