@@ -109,9 +109,13 @@ for (let file of getAllFiles(__dirname + '/data/docs')) {
     jsons[path.relative(__dirname + '/data/docs', file)] = JSON.parse(fs.readFileSync(file));
 }
 
+
+const hostname = process.env.HOST ?? "0.0.0.0";
+const port = parseInt(process.env.PORT ?? "3000")
 export default {
     server: {
-        host: '0',  // listen on any host name
+        host: hostname,  // listen on any host name
+        port: port
     },
     target: 'server',
     head: {
