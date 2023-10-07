@@ -138,7 +138,7 @@
             async loadAds() {
                 if (!this.adsEnabled) { return; }
 
-                await this.$loadScript('newor', `https://cdn.fuseplatform.net/publift/tags/2/3329/fuse.js`);
+                await this.$loadScript('publift', `https://cdn.fuseplatform.net/publift/tags/2/3329/fuse.js`);
             },
             async loadGTM() {
                 if (!this.adsEnabled) { return; }
