@@ -857,7 +857,7 @@ router.post('/profile/remove-self-circle/:username', handleErrorAsync(async (req
 }));
 
 router.get('/profile/export', handleErrorAsync(async (req, res) => {
-    if (!req.user) {
+    if (!req.user || req.user.bannedReason) {
         return res.status(401).json({error: 'Unauthorised'});
     }
 

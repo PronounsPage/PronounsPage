@@ -173,7 +173,7 @@
 
         <CircleMentions/>
 
-        <CardsBackup/>
+        <CardsBackup v-if="!$user().bannedReason"/>
 
         <section class="mt-5">
             <a href="#" class="badge bg-light text-dark border" @click.prevent="logout">
