@@ -13,6 +13,11 @@ import { colours, styles } from '../../src/styling';
 import {normaliseUrl} from "../../src/links";
 import allLocales from '../../locale/locales';
 import auditLog from '../audit';
+import crypto from '../../src/crypto';
+import awsConfig from '../aws';
+import S3 from 'aws-sdk/clients/s3';
+import zlib from 'zlib';
+import multer from "multer";
 
 const escapeRegExp = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); // https://stackoverflow.com/a/6969486/3297012
 const normalise = s => decodeURIComponent(s.trim().toLowerCase());
@@ -522,6 +527,63 @@ const cleanupOpinions = (opinions) => {
     return cleanOpinions;
 }
 
+const saveProfile = async (req, locale, {
+    opinions, names, pronouns, description, birthday, timezone, links, flags, customFlags, words, sensitive,
+    teamName, footerName, footerAreas, credentials, credentialsLevel, credentialsName,
+}) => {
+    // TODO just make it a transaction...
+    const ids = (await req.db.all(SQL`SELECT * FROM profiles WHERE userId = ${req.user.id} AND locale = ${locale}`)).map(row => row.id);
+    let profileId;
+    if (ids.length) {
+        profileId = ids[0];
+        await req.db.get(SQL`UPDATE profiles
+            SET
+                opinions = ${JSON.stringify(opinions)},
+                names = ${JSON.stringify(names)},
+                pronouns = ${JSON.stringify(pronouns)},
+                description = ${description},
+                birthday = ${birthday},
+                timezone = ${JSON.stringify(timezone)},
+                links = ${JSON.stringify(links)},
+                flags = ${JSON.stringify(flags)},
+                customFlags = ${JSON.stringify(customFlags)},
+                words = ${JSON.stringify(words)},
+                sensitive = ${JSON.stringify(sensitive)},
+                teamName = ${req.isGranted() ? teamName || null : ''},
+                footerName = ${req.isGranted() ? footerName || null : ''},
+                footerAreas = ${req.isGranted() ? footerAreas || null : ''},
+                credentials = ${req.isGranted() ? credentials || null : null},
+                credentialsLevel = ${req.isGranted() ? credentialsLevel || null : null},
+                credentialsName = ${req.isGranted() ? credentialsName || null : null},
+                card = NULL,
+                cardDark = NULL
+            WHERE id = ${profileId}
+        `);
+    } else {
+        profileId = ulid();
+        await req.db.get(SQL`INSERT INTO profiles (id, userId, locale, opinions, names, pronouns, description, birthday, timezone, links, flags, customFlags, words, sensitive, active, teamName, footerName, footerAreas)
+            VALUES (${profileId}, ${req.user.id}, ${locale},
+                    ${JSON.stringify(opinions)},
+                    ${JSON.stringify(names)},
+                    ${JSON.stringify(pronouns)},
+                    ${description},
+                    ${birthday},
+                    ${JSON.stringify(timezone)},
+                    ${JSON.stringify(links)},
+                    ${JSON.stringify(flags)},
+                    ${JSON.stringify(customFlags)},
+                    ${JSON.stringify(words)},
+                    ${JSON.stringify(sensitive)},
+                    1,
+                    ${req.isGranted() ? teamName || null : ''},
+                    ${req.isGranted() ? footerName || null : ''},
+                    ${req.isGranted() ? footerAreas || null : ''}
+        )`);
+    }
+
+    return profileId;
+}
+
 router.post('/profile/save', handleErrorAsync(async (req, res) => {
     if (!req.user) {
         return res.status(401).json({error: 'Unauthorised'});
@@ -578,55 +640,17 @@ router.post('/profile/save', handleErrorAsync(async (req, res) => {
         loc: req.body.timezone.loc,
     } : null;
 
-    // TODO just make it a transaction...
-    const ids = (await req.db.all(SQL`SELECT * FROM profiles WHERE userId = ${req.user.id} AND locale = ${global.config.locale}`)).map(row => row.id);
-    let profileId;
-    if (ids.length) {
-        profileId = ids[0];
-        await req.db.get(SQL`UPDATE profiles
-            SET
-                opinions = ${JSON.stringify(opinions)},
-                names = ${JSON.stringify(names)},
-                pronouns = ${JSON.stringify(pronouns)},
-                description = ${description},
-                birthday = ${birthday},
-                timezone = ${JSON.stringify(timezone)},
-                links = ${JSON.stringify(links)},
-                flags = ${JSON.stringify(req.body.flags)},
-                customFlags = ${JSON.stringify(customFlags)},
-                words = ${JSON.stringify(words)},
-                sensitive = ${JSON.stringify(sensitive)},
-                teamName = ${req.isGranted() ? req.body.teamName || null : ''},
-                footerName = ${req.isGranted() ? req.body.footerName || null : ''},
-                footerAreas = ${req.isGranted() ? req.body.footerAreas.join(',') || null : ''},
-                credentials = ${req.isGranted() ? req.body.credentials.join('|') || null : null},
-                credentialsLevel = ${req.isGranted() ? req.body.credentialsLevel || null : null},
-                credentialsName = ${req.isGranted() ? req.body.credentialsName || null : null},
-                card = NULL,
-                cardDark = NULL
-            WHERE id = ${profileId}
-        `);
-    } else {
-        profileId = ulid();
-        await req.db.get(SQL`INSERT INTO profiles (id, userId, locale, opinions, names, pronouns, description, birthday, timezone, links, flags, customFlags, words, sensitive, active, teamName, footerName, footerAreas)
-            VALUES (${profileId}, ${req.user.id}, ${global.config.locale},
-                    ${JSON.stringify(opinions)},
-                    ${JSON.stringify(names)},
-                    ${JSON.stringify(pronouns)},
-                    ${description},
-                    ${birthday},
-                    ${JSON.stringify(timezone)},
-                    ${JSON.stringify(links)},
-                    ${JSON.stringify(req.body.flags)},
-                    ${JSON.stringify(customFlags)},
-                    ${JSON.stringify(words)},
-                    ${JSON.stringify(sensitive)},
-                    1,
-                    ${req.isGranted() ? req.body.teamName || null : ''},
-                    ${req.isGranted() ? req.body.footerName || null : ''},
-                    ${req.isGranted() ? req.body.footerAreas.join(',') || null : ''}
-        )`);
-    }
+    const profileId = await saveProfile(req, global.config.locale, {
+        opinions, names, pronouns, description, birthday, timezone, links,
+        flags: req.body.flags,
+        customFlags, words, sensitive,
+        teamName: req.body.teamName,
+        footerName: req.body.footerName,
+        footerAreas: (req.body.footerAreas || []).join(','),
+        credentials: (req.body.credentials || []).join('|'),
+        credentialsLevel: req.body.credentialsLevel,
+        credentialsName: req.body.credentialsName,
+    });
 
     await req.db.get(SQL`DELETE FROM user_connections WHERE from_profileId = ${profileId}`);
     const usernameIdMap = await usernamesToIds(req.db, req.body.circle.map(r => r.username));
@@ -828,6 +852,126 @@ router.post('/profile/remove-self-circle/:username', handleErrorAsync(async (req
         userId: user.id,
         username: user.username,
     });
+
+    return res.json('OK');
+}));
+
+router.get('/profile/export', handleErrorAsync(async (req, res) => {
+    if (!req.user || req.user.bannedReason) {
+        return res.status(401).json({error: 'Unauthorised'});
+    }
+
+    const profiles = {};
+    const customFlagIds = new Set();
+    for (let profile of await req.db.all(SQL`SELECT * FROM profiles WHERE userId = ${req.user.id}`)) {
+        const exportProfile = {
+            names: JSON.parse(profile['names']),
+            pronouns: JSON.parse(profile['pronouns']),
+            description: profile['description'],
+            birthday: profile['birthday'],
+            links: JSON.parse(profile['links']),
+            flags: JSON.parse(profile['flags']),
+            words: JSON.parse(profile['words']),
+            customFlags: JSON.parse(profile['customFlags']),
+            opinions: JSON.parse(profile['opinions']),
+            timezone: JSON.parse(profile['timezone']),
+            sensitive: JSON.parse(profile['sensitive']),
+            teamName: profile['teamName'],
+            footerName: profile['footerName'],
+            footerAreas: profile['footerAreas'],
+            credentials: profile['credentials'],
+            credentialsLevel: profile['credentialsLevel'],
+            credentialsName: profile['credentialsName'],
+        };
+
+        for (let customFlag of exportProfile.customFlags) {
+            customFlagIds.add(customFlag['value']);
+        }
+
+        profiles[profile['locale']] = exportProfile;
+    }
+
+    const s3 = new S3(awsConfig);
+    const images = {};
+    for (let id of customFlagIds) {
+        try {
+            const data = await s3.getObject({
+                Key: `images/${id}-flag.png`,
+            }).promise();
+            images[id] = {
+                flag: data.Body.toString('base64'),
+            }
+        } catch (error) {
+            console.error('Error fetching object from S3:', error);
+        }
+    }
+
+    await auditLog(req, 'profile/exported', {
+        profiles,
+    });
+
+    const payload = Buffer.from(JSON.stringify({
+        version: 1,
+        profiles,
+        images,
+    })).toString('base64');
+
+    const signature = crypto.sign(payload);
+
+    res.setHeader('Content-disposition', `attachment; filename=pronounspage-${req.user.username}-${+new Date}.card.gz`);
+    res.setHeader('Content-type', 'application/gzip');
+    res.end(
+        zlib.gzipSync(
+            payload + '\n' +
+            signature
+        )
+    );
+}));
+
+router.post('/profile/import', multer({limits: {fileSize: 10 * 1024 * 1024}}).any('files[]', 1), handleErrorAsync(async (req, res) => {
+    if (!req.user) {
+        return res.status(401).json({error: 'Unauthorised'});
+    }
+
+    if (req.files.length !== 1) {
+        return res.status(401).json({error: 'One file expected'});
+    }
+
+    const contentParts = zlib.gunzipSync(req.files[0].buffer).toString('utf-8').split('\n');
+    if (contentParts.length !== 2) {
+        return res.status(401).json({error: 'profile.backup.error.signature'});
+    }
+
+    const [payload, signature] = contentParts;
+
+    if (!crypto.validate(payload, signature)) {
+        return res.status(400).json({error: 'profile.backup.error.signature'});
+    }
+
+    const {version, profiles, images} = JSON.parse(Buffer.from(payload, 'base64').toString('utf-8'));
+
+    const s3 = new S3(awsConfig);
+    for (let [id, sizes] of Object.entries(images)) {
+        for (let [size, content] of Object.entries(sizes)) {
+            try {
+                const data = await s3.headObject({
+                    Key: `images/${id}-${size}.png`,
+                }).promise();
+                continue;
+            } catch (error) {}
+
+            await s3.putObject({
+                Key: `images/${id}-${size}.png`,
+                Body: Buffer.from(content, 'base64'),
+                ContentType: 'image/png',
+                ACL: 'public-read',
+            }).promise();
+        }
+    }
+
+    for (let [locale, profile] of Object.entries(profiles)) {
+        await saveProfile(req, locale, profile);
+    }
 
     return res.json('OK');
 }));
