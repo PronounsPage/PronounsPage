@@ -50,6 +50,9 @@ export default {
             return pronounOpinions;
         },
         mainPronoun() {
+            if (!this.config.profile?.flags?.defaultPronoun) {
+                return null;
+            }
             let mainPronoun = buildPronoun(pronouns, this.config.profile.flags.defaultPronoun);
             let mainOpinion = -1;
             for (let {pronoun, opinion} of this.pronounOpinions) {
