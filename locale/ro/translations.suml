@@ -1494,6 +1494,7 @@ calendar:
         lesbian_aunts_day: 'Ziua Mătușei {/terminologie#lesbiană=Lesbiene}'
         aplatonic_visibility_day: 'Ziua Vizibilității persoanelor Aplatonice'
         aromantic_visibility_day: 'Ziua Vizibilității persoanelor {/terminologie#aromantic=Aromantice}'
+        nonmonogamy_visibility_day: '{https://www.dayofvisibility.com/=Ziua Vizibilității Non-monogamiei}'
     banner: 'Celebrăm/Comemorăm'
     celebrating_custom: 'e celebrat'
     celebrating_day: 'e celebrat pe'
@@ -1506,6 +1507,7 @@ calendar:
         list: 'Vezi lista cu evenimente'
     link: 'Link'
     full: 'Calendar complet'
+    onlyFirstDays: 'versiune doar cu primele zile ale evenimentelor lungi marcate'
 
 ukraine:
     header: 'Ținem cu Ucraina.'
