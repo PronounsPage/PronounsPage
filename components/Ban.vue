@@ -45,7 +45,7 @@
                         you'll be able to pick one of the proposals in order to actually issue the ban.
                         If the proposed reasons/term points significantly differ
                         or if you think the person shouldn't be banned despite another moderator thinking otherwise,
-                        please start a thread on Teams to discuss it.
+                        please start a thread in #moderation on Discord to discuss it.
                     </p>
                     <div class="table-responsive">
                     <table class="table table-striped" :style="!user.bannedReason && user.bannedBy ? `opacity: 0.5` : ``">
