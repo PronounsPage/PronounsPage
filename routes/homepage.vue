@@ -1,6 +1,5 @@
 <template>
     <Page>
-        <UkraineBanner class="mb-4"/>
         <AdPlaceholder :phkey="['header', null]"/>
         <template v-if="$te('home.welcome')">
             <section>
@@ -25,10 +24,11 @@
                         </LocaleLink>
                     </div>
                 </div>
-
                 <CalendarBanner link/>
             </section>
         </template>
+
+        <UkraineBanner class="mb-4"/>
 
         <section>
             <h2>
