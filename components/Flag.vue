@@ -80,7 +80,10 @@
 
                         // fallback
                         for (let key of keys) {
-                            if (key.toLowerCase().includes(option.toLowerCase())) {
+                            if (key.toLowerCase().includes(option.toLowerCase())
+                                && !key.includes('+') // joined identities are likely to be a false match
+                                && (fallback === null || key.length < fallback.length) // take shortest matching
+                            ) {
                                 fallback = key;
                             }
                         }
