@@ -1474,11 +1474,13 @@ calendar:
         mspec_gay_week: 'Săptămâna Vizibilității și Conștientizării Gayilor Mspec'
         spring_testing_week: 'Săptămâna Europeană de Testare HIV de Primăvară'
         autumn_testing_week: 'Săptămâna Europeană de Testare HIV de Toamnă'
-        sex_worker_day: '{https://www.nswp.org/event/international-sex-workers-day-0=Ziua Internațională a Muncitorilor Sexuali}'
+        sex_worker_day: '{https://www.nswp.org/event/international-sex-workers-day-0=Ziua Internațională a Lucrătorilor Sexuali}'
         equal_pay_day: 'Ziua Conștientizării Plăților Egale LGBTQIA+'
-        sex_worker_pride: '{https://www.nswp.org/event/sex-worker-pride=Pride-ul Muncitorilor Sexuali}'
-        sex_worker_rights_day: '{https://www.nswp.org/event/international-sex-workers-rights-day=Ziua Drepturilor Muncitorilor Sexuali}'
-        sex_worker_violence_day: '{https://www.nswp.org/event/international-day-end-violence-against-sex-workers-6=Ziua Internațională pentru Oprirea Violenței Adresate Muncitorilor Sexuali}'
+        sex_worker_pride: '{https://www.nswp.org/event/sex-worker-pride=Pride-ul Lucrătorilor Sexuali}'
+        sex_worker_rights_day: '{https://www.nswp.org/event/international-sex-workers-rights-day=Ziua Drepturilor Lucrătorilor Sexuali}'
+        sex_worker_violence_day: >
+            {https://www.nswp.org/event/international-day-end-violence-against-sex-workers-6=Ziua Internațională pentru
+            Oprirea Violenței față de Lucrătorii Sexuali}
         omnisexual_omniromantic_day: 'Ziua Pride și a Vizibilității {/terminologie#omnisexual=Omnisexualilor} și a {/terminologie#omniromantic=Omniromanticilor}'
         omnisexual_awareness_day: 'Ziua Conștientizării {/terminologie#omnisexual=Omnisexualilor}'
         hiv_is_not_a_crime: '{https://www.hivisnotacrime-etaf.org/=Ziua Conștientizării că HIV-ul nu este o Crimă}'
