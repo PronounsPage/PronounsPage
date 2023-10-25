@@ -6,6 +6,9 @@ export default {
     computed: {
         pronounOpinions() {
             const pronounOpinions = [];
+            if (!this.profile) {
+                return pronounOpinions;
+            }
             for (let {value: pronoun, opinion} of this.profile.pronouns) {
                 let link = pronoun
                     .trim()
