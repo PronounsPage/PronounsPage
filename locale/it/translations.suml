@@ -774,6 +774,11 @@ profile:
         # if your language has declension and it's hard to fit the username in that sentence,
         # just make is 'This card is…'
 
+    timezone:
+        areas:
+            Europe: 'Europa'
+        time: 'Sono le %time% di un %weekday% nel mio orario'
+
 share: 'Condividi'
 
 crud:
