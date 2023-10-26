@@ -888,10 +888,10 @@ privacy:
             Vi använder arc.io för att täcka kostnaderna för att underhålla webbplatsen utan reklam.
             Du kan läsa mer om det och dess integritetspolicy
             {https://arc.io/faq=här}.
-        hCaptcha: >
-            Vi använder hCaptcha för att filtrera ut bots och för att hindra DDoS attacker.
+        turnstile: >
+            Vi använder <strong>Cloudflare Turnstile</strong> för att filtrera ut bots och för att hindra DDoS attacker.
             Du kan läsa om deras integritetspolicy
-            {https://www.hcaptcha.com/privacy=här}.
+            {https://www.cloudflare.com/privacypolicy=här}.
         logsBackups: >
             Loggar och säkerhetskopior sparas inte längre än 18 månader.
         gdpr: >

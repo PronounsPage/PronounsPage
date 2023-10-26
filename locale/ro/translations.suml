@@ -1016,10 +1016,10 @@ privacy:
             Folosim <strong>arc.io</strong> pentru a acoperi costurile menținerii site-ului fără a introduce reclame.
             Le poți citi mai multe despre acest lucru și politica lor de confidențialitate
             {https://arc.io/faq=<strong>aici</strong>}.
-        hCaptcha: >
-            Folosim <strong>hCaptcha</strong> pentru a filtra roboții și pentru a preveni atacurile DDoS.
+        turnstile: >
+            Folosim <strong>Cloudflare Turnstile</strong> pentru a filtra roboții și pentru a preveni atacurile DDoS.
             Le poți citi politica lor de confidențialitate
-            {https://www.hcaptcha.com/privacy=<strong>aici</strong>}.
+            {https://www.cloudflare.com/privacypolicy=<strong>aici</strong>}.
         logsBackups: >
             Înregistrările și back-up-urile sunt stocate pentru maximum 18 luni.
         gdpr: >

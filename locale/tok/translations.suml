@@ -757,11 +757,11 @@ privacy:
             We use <strong>arc.io</strong> to cover the costs of website maintenance without introducing ads.
             You can read more about them and their privacy policy
             {https://arc.io/faq=<strong>here</strong>}.
-        hCaptcha: >
+        turnstile: >
             mi wile ala e ni: ilo ike li utala e mi.
             mi wile weka e ilo ni.
-            mi kepeken ilo <strong>hCaptcha</strong> tawa ni.
-            {https://www.hcaptcha.com/privacy=lipu lawa jo ona ni} li lawa e ilo ni.
+            mi kepeken ilo <strong>Cloudflare Turnstile</strong> tawa ni.
+            {https://www.cloudflare.com/privacypolicy=lipu lawa jo ona ni} li lawa e ilo ni.
         logsBackups: >
             Logs and backups are stored for no longer than 18 months.
         gdpr: >
@@ -775,7 +775,7 @@ privacy:
             header: 'Required cookies'
             description: >
                 We use cookies and local storage to save your preferences (eg. dark mode)
-                and we use privacy-friendly third-party tools (hCaptcha, Plausible) that might store their own cookies.
+                and we use privacy-friendly third-party tools (Cloudflare Turnstile, Plausible) that might store their own cookies.
             details: 'You can read more in our {/privacy=Privacy Policy}.'
         optional:
             header: 'Optional cookies'

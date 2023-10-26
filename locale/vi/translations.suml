@@ -956,10 +956,10 @@ privacy:
             We use <strong>arc.io</strong> to cover the costs of website maintenance without introducing ads.
             You can read more about them and their privacy policy
             {https://arc.io/faq=<strong>here</strong>}.
-        hCaptcha: >
-            We use <strong>hCaptcha</strong> to filter out bots and prevent attacks.
+        turnstile: >
+            We use <strong>Cloudflare Turnstile</strong> to filter out bots and prevent attacks.
             You can read their privacy policy
-            {https://www.hcaptcha.com/privacy=<strong>here</strong>}.
+            {https://www.cloudflare.com/privacypolicy=<strong>here</strong>}.
         logsBackups: >
             Logs and backups are stored for no longer than 18 months.
         gdpr: >
@@ -971,7 +971,7 @@ privacy:
             header: 'Cookie bắt buộc'
             description: >
                 Chúng tôi sử dụng cookie và bộ nhớ cục bộ để lưu các tùy chọn của bạn (ví dụ: chế độ tối)
-                và chúng tôi sử dụng các công cụ của bên thứ ba tôn trọng quyền riêng tư (hCaptcha, Plausible) mà có thể lưu trữ cookie của riêng họ.
+                và chúng tôi sử dụng các công cụ của bên thứ ba tôn trọng quyền riêng tư (Cloudflare Turnstile, Plausible) mà có thể lưu trữ cookie của riêng họ.
             details: 'Bạn có thể đọc thêm trong {/chính-sách-bảo-mật=Chính sách bảo mật} của chúng tôi.'
         optional:
             header: 'Cookie không bắt buộc'

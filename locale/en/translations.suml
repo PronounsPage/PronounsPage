@@ -1160,10 +1160,10 @@ privacy:
             We use <strong>arc.io</strong> to cover the costs of website maintenance without introducing ads.
             You can read more about them and their privacy policy
             {https://arc.io/faq=<strong>here</strong>}.
-        hCaptcha: >
-            We use <strong>hCaptcha</strong> to filter out bots and prevent attacks.
+        turnstile: >
+            We use <strong>Cloudflare Turnstile</strong> to filter out bots and prevent attacks.
             You can read their privacy policy
-            {https://www.hcaptcha.com/privacy=<strong>here</strong>}.
+            {https://www.cloudflare.com/privacypolicy=<strong>here</strong>}.
         ezoic: >
             In order to fund the project we show ads using a third party technology called <strong>Ezoic</strong>.
             You can opt-in to allow them to personalise your experience.
@@ -1197,7 +1197,7 @@ privacy:
             header: 'Required cookies'
             description: >
                 We use cookies and local storage to save your preferences (eg. dark mode)
-                and we use privacy-friendly third-party tools (hCaptcha, Plausible) that might store their own cookies.
+                and we use privacy-friendly third-party tools (Cloudflare Turnstile, Plausible) that might store their own cookies.
             details: 'You can read more in our {/privacy=Privacy Policy}.'
         optional:
             header: 'Optional cookies'

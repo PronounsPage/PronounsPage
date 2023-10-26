@@ -920,10 +920,10 @@ privacy:
             Nosotrxs utilizamos arc.io para cubrir los costos del mantenimiento del sitio sin introducir anuncios publicitarios.
             Puedes leer más al respecto y de su política de privacidad en
             {https://arc.io/faq=aquí}.
-        hCaptcha: >
-            Nosotrxs utilizamos hCaptcha para filtrar bots y prevenir ataques DDoS.
+        turnstile: >
+            Nosotrxs utilizamos <strong>Cloudflare Turnstile</strong> para filtrar bots y prevenir ataques DDoS.
             Puedes leer su política de privacidad
-            {https://www.hcaptcha.com/privacy=aquí}.
+            {https://www.cloudflare.com/privacypolicy=aquí}.
         logsBackups: >
             Los registros y respaldos de información son almacenados por no más de 18 meses.
         gdpr: >

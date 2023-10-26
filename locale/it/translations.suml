@@ -950,10 +950,10 @@ privacy:
             Utilizziamo <strong>arc.io</strong> per coprire i costi di manutenzione del sito senza usare annunci.
             Puoi leggere di più su di loro e la loro politica sulla privacy.
             {https://arc.io/faq=<strong>qui</strong>}.
-        hCaptcha: >
-            Utilizziamo <strong>hCaptcha</strong> per filtrare i bot e prevenire gli attacchi DDoS.
+        turnstile: >
+            Utilizziamo <strong>Cloudflare Turnstile</strong> per filtrare i bot e prevenire gli attacchi DDoS.
             Puoi leggere la loro politica sulla privacy
-            {https://www.hcaptcha.com/privacy=<strong>qui</strong>}.
+            {https://www.cloudflare.com/privacypolicy=<strong>qui</strong>}.
         adsense: >
             Per finanziare il progetto mostriamo annunci tramite fornitori di terze parti incluso <strong>Google</strong>, 
             la cui policy è consultabile {https://support.google.com/adwordspolicy/answer/1316548=qui}.

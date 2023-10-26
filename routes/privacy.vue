@@ -26,7 +26,7 @@
         <p><T>privacy.content.contact</T></p>
         <p><T>privacy.content.cookies</T></p>
         <p><T>privacy.content.plausible</T></p>
-        <p><T>privacy.content.hCaptcha</T></p>
+        <p><T>privacy.content.turnstile</T></p>
         <p v-if="config.ads && config.ads.enabled">
             <T>privacy.content.publift</T>
             <div data-fuse-privacy-tool></div>

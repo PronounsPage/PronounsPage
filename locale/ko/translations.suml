@@ -855,10 +855,10 @@ privacy:
             We use arc.io to cover the costs of website maintenance without introducing ads.
             You can read more about them and their privacy policy
             {https://arc.io/faq=here}.
-        hCaptcha: >
-            We use hCaptcha to filter out bots and prevent DDoS attacks.
+        turnstile: >
+            We use <strong>Cloudflare Turnstile</strong> to filter out bots and prevent DDoS attacks.
             You can read their privacy policy
-            {https://www.hcaptcha.com/privacy=here}.
+            {https://www.cloudflare.com/privacypolicy=here}.
         logsBackups: >
             Logs and backups are stored for no longer than 18 months.
         gdpr: >

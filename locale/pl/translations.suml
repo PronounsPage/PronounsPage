@@ -1785,10 +1785,10 @@ privacy:
             Używamy arc.io, by pokryć koszty utrzymania strony bez wprowadzania reklam.
             Ich politykę prywatności możesz przeczytać
             {https://arc.io/faq=tutaj}.
-        hCaptcha: >
-            Używamy hCaptcha do odfiltrowywania botów oraz zapobiegania atakom DDoS.
+        turnstile: >
+            Używamy <strong>Cloudflare Turnstile</strong> do odfiltrowywania botów oraz zapobiegania atakom DDoS.
             Ich politykę prywatności możesz przeczytać
-            {https://www.hcaptcha.com/privacy=tutaj}.
+            {https://www.cloudflare.com/privacypolicy=tutaj}.
         logsBackups: >
             Logi serwera oraz kopie bezpieczeństwa są przechowywane nie dłużej niż przez 18 miesięcy.
         gdpr: >
