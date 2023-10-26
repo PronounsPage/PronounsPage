@@ -1044,7 +1044,7 @@ ban:
     terms: 'Quy tắc điều khoản bị phá vỡ (bắt buộc)'
     action: 'Cấm người này'
     confirm: 'Bạn có chắc chắn muốn cấm @%username% không?'
-    confirmUnban: 'Bạn có chắc chắn muốn xóa lệnh cấm (đề xuất) của @%username% không? Hãy nhớ rằng những trường hợp như vậy nên được thảo luận trên nhóm Teams'
+    confirmUnban: 'Bạn có chắc chắn muốn xóa lệnh cấm (đề xuất) của @%username% không? Hãy nhớ rằng những trường hợp như vậy nên được thảo luận trên nhóm Discord'
     header: 'Hồ sơ của bạn không còn công khai.'
     banned: 'Hồ sơ không được công khai.'
     termsIntro: 'Theo {/điều-khoản=Điều khoản dịch vụ} của chúng tôi'
