@@ -368,6 +368,7 @@
                 await this.setAvatar(`${process.env.CLOUDFRONT}/images/${ids[0]}-avatar.png`);
             },
             async stopImpersonation() {
+                this.$removeToken(this.$user().username);
                 this.$cookies.set('token', this.$cookies.get('impersonator'));
                 this.$cookies.remove('impersonator');
                 setTimeout(() => window.location.reload(), 300);
