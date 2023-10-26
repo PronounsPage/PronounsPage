@@ -130,10 +130,12 @@ router.get('/translations/contributors', handleErrorAsync(async (req, res) => {
         WHERE locale = ${global.config.locale} AND status >= ${TRANSLATION_STATUS.APPROVED}
         GROUP BY author_id
     `)) {
-        const { username, roles } = await req.db.get(SQL`SELECT username, roles FROM users WHERE id=${author_id}`);
+        const author_info = await req.db.get(SQL`SELECT username, roles FROM users WHERE id=${author_id}`);
+        if (!author_info) { continue; }
+        const { username, roles } = author_info;
         contributors.push({
-            username,
-            isMember: !!roles,
+            username: author_info.username,
+            isMember: !!author_info.roles,
             count: c,
         });
     }
