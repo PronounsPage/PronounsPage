@@ -6,7 +6,6 @@ import * as child_process from "node:child_process";
 
 console.log("Setting up project");
 
-
 const argv = process.argv.slice(2);
 
 const packageManager = argv[0] ?? "pnpm";
@@ -18,7 +17,7 @@ const url = new URL(import.meta.url);
 let projectDir = url.pathname
     .split("/")
     .filter((v) => v && v.length > 0)
-    .join(path.sep)
+    .join(path.sep);
 // This is a cheap but probably check to see if we're *not* on Windows.
 if (path.sep !== "\\") {
     // You could inline `path.sep` as "\" but why not go that extra mile
@@ -89,12 +88,12 @@ async function symlink(to, from) {
         message(`Environment file already exists, continuing`);
     }
 
-    const prismaDistDir = path.resolve(backendDir, "prisma", "dist")
+    const prismaDistDir = path.resolve(backendDir, "prisma", "dist");
     if (!fs.existsSync(prismaDistDir)) {
         message("Generating Prisma client");
         child_process.spawnSync(packageManager, ["run", "db:generate"], {
             cwd: backendDir,
-            stdio: "inherit"
+            stdio: "inherit",
         });
     } else {
         message("Prisma client has already been generated and is not broken");
@@ -102,13 +101,20 @@ async function symlink(to, from) {
 
     // This is a cheap fix for a bug that occurs when the .prisma/client
     // package has already been linked, but the target (prisma/dist) doesn't exist
-    const prismaClientFile = path.resolve(backendDir, "node_modules", ".prisma", "client");
+    const prismaClientFile = path.resolve(
+        backendDir,
+        "node_modules",
+        ".prisma",
+        "client"
+    );
     let shouldFixPrismaClient = true;
     if (fs.existsSync(prismaClientFile)) {
-        shouldFixPrismaClient &&= !(await fsp.stat(prismaClientFile)).isDirectory();
+        shouldFixPrismaClient &&= !(
+            await fsp.stat(prismaClientFile)
+        ).isDirectory();
     }
-    if (shouldFixPrismaClient ) {
-        message("Fixing .prisma/client package")
+    if (shouldFixPrismaClient) {
+        message("Fixing .prisma/client package");
         if (fs.existsSync(prismaClientFile)) {
             await fsp.rm(prismaClientFile);
         }
@@ -119,10 +125,10 @@ async function symlink(to, from) {
 {
     currentlySettingUp = "finalise";
     if (needsToInstallDependencies) {
-        message("Installing dependencies")
+        message("Installing dependencies");
         child_process.spawnSync(packageManager, ["install"], {
             cwd: projectDir,
-            stdio: "inherit"
+            stdio: "inherit",
         });
     }
 }

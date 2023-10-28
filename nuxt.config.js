@@ -31,6 +31,7 @@ process.env.APPLE_PRIVATE_KEY = fs.existsSync(applePrivateKeyFile) ? fs.readFile
 
 const allVersionsUrls = buildList(function*() {
     if (process.env.NODE_ENV === 'development') {
+        yield process.env.BASE_URL;
         yield 'http://pronouns.test:3000';
         yield 'http://localhost:3000';
     } else if (process.env.NODE_ENV === 'test') {

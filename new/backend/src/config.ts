@@ -30,6 +30,10 @@ export interface Config {
     };
     localeDataPath: string;
     allowUnpublishedLocales: boolean;
+    turnstile: {
+        secret: string;
+        sitekey: string;
+    };
 }
 
 function envVarOrDefault<T>(
@@ -105,6 +109,18 @@ export function loadConfigFromEnv(): Config {
             parseBool,
             false
         ),
+        turnstile: {
+            sitekey: envVarOrDefault(
+                "TURNSTILE_SITEKEY",
+                identity,
+                "1x00000000000000000000AA"
+            ),
+            secret: envVarOrDefault(
+                "TURNSTILE_SECRET",
+                identity,
+                "1x00000000000000000000AA"
+            ),
+        },
     };
 }
 

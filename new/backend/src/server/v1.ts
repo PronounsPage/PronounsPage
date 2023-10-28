@@ -42,6 +42,11 @@ export function replyError<T extends ApiErrorOptions>(
 }
 
 export const ApiError = {
+    BAD_REQUEST: {
+        code: 400,
+        message: "Bad request",
+        detail: "The request you've sent is malformed or otherwise invalid according to our code.",
+    },
     INVALID_LOCALE: {
         code: 404,
         message: "Invalid locale",

@@ -9,6 +9,8 @@ dist/
 # Project-specific
 .env
 /locales
+*.sqlite
+*.sqlite-journal
 
 # Editors
 .idea/

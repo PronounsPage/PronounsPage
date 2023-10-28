@@ -8,7 +8,7 @@ This is the working directory for the Pronouns.page rewrite.
 
 1. Install dependencies using `pnpm install`.
 2. Run the `setup.mjs` script using `node ./setup.mjs`.
-   If you are using a package manager *other* than pnpm, you should specify that as an argument (`node ./setup.mjs yarn`).
+   If you are using a package manager _other_ than pnpm, you should specify that as an argument (`node ./setup.mjs yarn`).
    This is not recommended, however.
 3. Build the `common` package (`pnpm build`). This step has to be done every time you change it.
 4. The next step depends _entirely_ on what part of the project you're working on:
