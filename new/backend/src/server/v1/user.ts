@@ -2,6 +2,7 @@ import { ApiError, localeSpecific, replyError } from "#self/server/v1";
 import { db } from "#self/db";
 import { Type } from "@sinclair/typebox";
 import { validateCaptcha } from "#self/util/turnstile";
+import { isValidEmail, isValidUsername } from "@pronounspage/common/util/filters";
 
 function isSpamLike(usernameOrEmail: string) {
     return usernameOrEmail.length > 128;
@@ -26,13 +27,19 @@ export const plugin = async function (app) {
                 return replyError(reply, ApiError.BAD_REQUEST);
             }
 
+            const isEmail = isValidEmail(identifier);
+            const isUsername = isValidUsername(identifier);
+            if (!isEmail || !isUsername) {
+                return replyError(reply, ApiError.BAD_REQUEST); // TODO: Different error for this stuff
+            }
+
             // We validate captcha after because it's considerably less time-consuming hypothetically
             // This requires an entire request
             if (!(await validateCaptcha(req.body.captchaToken))) {
                 return replyError(reply, ApiError.BAD_REQUEST); // Yet another difference: old code has a separate error for captcha failures
             }
 
-            const isEmail = isEmail;
+
         }
     );
 } satisfies AppPluginAsync;
