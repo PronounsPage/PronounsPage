@@ -14,16 +14,16 @@ pronouns:
         description: >
             Multe persoane nonbinare folosesc mai mult de o formă în mod substituibil
             și sunt ok fiind strigați cu oricare dintre ele.
-            Unora le place când alții alternează între forme când vorbesc despre ei.
+            Unora le place când alții alternează între aceste forme.
         examples: ['el&ea', 'el&ei', 'ea&ei']
     null:
         description: >
             {/evitare=Evitarea pronumelor cu gen} / {/fara-pronume=fără pronume} / {/nume=doar nume}
         history: >
-            Unele persoane preferă să nu folosească niciun pronume, fiind referiți după nume, inițială,
-            evitând pronume cu voce pasivă sau restructurând propoziția.
-            Vezi: {https://web.archive.org/web/20211214214513/https://twitter.com/lypomania/status/1290274971642544128=ghidul lui lypomania (în lb. Engleză)},
-            {https://web.archive.org/web/20230326021305/https://www.lgbtqia.wiki/wiki/Nullpronominal=Nul-pronominal pe LGBTA Wiki (în lb. Engleză)}
+            Unele persoane preferă să nu folosească niciun pronume, fiind referiți după nume, după inițială sau
+            evitând pronumele folosind voce pasivă sau restructurând propozițiile.
+            Vezi: {https://web.archive.org/web/20211214214513/https://twitter.com/lypomania/status/1290274971642544128=ghidul lui lypomania (în lb. engleză)},
+            {https://web.archive.org/web/20230326021305/https://www.lgbtqia.wiki/wiki/Nullpronominal=Nul-pronominal pe LGBTA Wiki (în lb. engleză)}
         morphemes:
             pronoun_n: '#'
             pronoun_dg: 'lui #'
@@ -39,7 +39,7 @@ pronouns:
                 normative: true
                 examples:
                     - ['Am vorbit cu el ieri', 'Am vorbit cu {/:Felix=Felix} ieri']
-                    - ['Ea este foarte frumoasă', '{/:Vex=Vex} este foarte frumoasă']
+                    - ['Ea este foarte frumoasă', '{/:Vex=Vex} este foarte frumosix']
             -
                 header: 'Voce pasivă'
                 normative: true
@@ -66,7 +66,7 @@ pronouns:
                 normative: true
                 examples:
                     - ['I-ai cumpărat lui Tex cadoul său?', 'I-ai cumpărat lui Tex un cadou?']
-                    - ['Da, i-am cumpărat pentru ea. I-l voi da ei mâine.', 'Da, i-am cumpărat. I-l voi da mâine.']
+                    - ['Da, i l-am cumpărat pentru ea. I-l voi da ei mâine.', 'Da, i-am cumpărat. I-l voi da mâine.']
     emoji:
         description: 'Pronume Emoji'
         history: 'Pronumele {https://lgbta.wikia.org/wiki/Emojiself_Pronouns=Emoji} sunt destinate pentru comunicarea online și nu ar trebui pronunțate'
@@ -86,7 +86,7 @@ pronouns:
         example:
             - 'Persoana A folosește pronume-oglindă.'
             - 'Persoana B folosește {/ea=ea/ei}, deci când ea vorbește despre persoana A, ea folosește „ea/ei” să se refere la ea.'
-            - 'Persoana C folosește {/ze=ze/hir} substituibil cu {/fae=fæ/fær}, deci când ze vorbește despre persoana A, fea folosește ori ze/hir or fæ/fær să se refere la fær.'
+            - 'Persoana C folosește {/ze/hir/însuși=ze/hir} substituibil cu {/fæ/fær/însăși=fæ/fær}, deci când ze vorbește despre persoana A, fæ folosește ori ze/hir or fæ/fær să se refere la fæ.'
     slashes: ['pronoun_n', 'pronoun_dg', 'strengthening']
     others: 'Alte pronume'
     threeForms: true
@@ -131,7 +131,7 @@ terminology:
         - 'orientare terțiară'
         - 'gen'
         - 'expresia genului'
-        - 'modelul relației'
+        - 'modelul de relație'
         - 'limbaj'
         - 'atracție'
         - 'politică'
@@ -180,21 +180,21 @@ links:
             icon: 'chart-pie'
             url: 'https://gendercensus.com/'
             headline: 'Gender Census'
-            extra: '– sondaj anual despre limbajul folosit de persoanele nonbinare'
+            extra: '– sondaj anual despre limbajul folosit de persoanele non-binare'
         -
             icon: 'comment-alt-edit'
             url: 'https://avris.it/blog/why-everyone-should-have-pronouns-in-their-bio'
-            headline: 'De ce toți aliații cis ar trebui să aibă pronume în biografie (în lb. Engleză)'
+            headline: 'De ce toți aliații cis ar trebui să aibă pronumele în biografie (în lb. engleză)'
         -
             icon: 'play-circle'
             url: 'https://www.youtube.com/watch?v=46ehrFk-gLk'
-            headline: 'Pronumele neutre: Sunt aici, obișnuiește-te (în lb. Engleză)'
+            headline: 'Pronumele neutre: Sunt aici, obișnuiește-te (în lb. engleză)'
             extra: '– Tom Scott'
         -
             icon: 'wikipedia-w'
             iconSet: 'b'
             url: 'https://lgbta.wikia.org/wiki/Neopronouns'
-            headline: 'Wiki-ul LGBTA despre neopronume (în lb. Engleză)'
+            headline: 'Wiki-ul LGBTA despre neopronume (în lb. engleză)'
         #-
         #    icon: 'book-open'
         #    url: 'https://scholar.google.com/scholar?hl=en&q=neopronouns'
@@ -203,19 +203,31 @@ links:
             icon: 'twitch'
             iconSet: 'b'
             url: 'https://pronouns.alejo.io/'
-            headline: 'Arată-ți pronumele în Chat-ul Twitch'
+            headline: 'Arată-ți pronumele în Chat-ul de la Twitch'
+        # i dont think i should quote a translation, since that wouldnt be exactly what they said lol
+        # here it is in case i might change my mind:
+        # -
+        #     icon: 'sticky-note'
+        #     url: 'https://www.consilium.europa.eu/media/54276/2021_058_accessibility-inclusive-communication-in-the-gsc_en_acces.pdf'
+        #     headline: 'Comunicația inclusivă în Secretariatul General al Consiliului Uniunii Europene'
+        #     quote: >
+        #         Communication is a powerful tool. It is a vehicle for moulding our attitudes, perceptions and behaviour, and
+        #         reflects the world in which we aspire to live and work.
+        #         Words and pictures therefore matter, because communication can become discriminatory if we fail to consider
+        #         the assumptions which influence the language and visuals we use.
+        #         Language is always changing: words evolve and how we use them should evolve in tandem. Using gender-neutral
+        #         and bias-free language is a way of moving away from outdated perceptions about men, women, persons with
+        #         disabilities and other groups of people in society.
         -
-            icon: 'sticky-note'
-            url: 'https://www.consilium.europa.eu/media/54276/2021_058_accessibility-inclusive-communication-in-the-gsc_en_acces.pdf'
-            headline: 'Comunicația inclusivă în Secretariatul General al Consiliului Uniunii Europene'
-            quote: >
-                Comunicația este o unealtă puternică. Este o metodă pentru formarea atitudinilor, percepțiilor și comportamentelor noastre, și
-                reflectă lumea în care dorim să trăim și să lucrăm.
-                Prin urmare, cuvintele și imaginile contează deoarece comunicația poate deveni discriminatoare dacă eșuăm să considerăm
-                presupunerile ce influențează limbajul și vizualele pe care le folosim.
-                Limbajul se schimbă întotdeauna: cuvintele evoluează, iar folosirea lor ar trebui evoluată simultan. Folosind limbajul neutru
-                și fără prejudecată este un mod de a pleca de la percepțiile vechi despre bărbați, femei
-                și grupuri minoritare din societate
+            icon: 'fist-raised'
+            url: 'https://www.mozaiqlgbt.ro/'
+            headline: 'MozaiQ'
+            extra: '- organizație comunitară LGBTI din România'
+        -
+            icon: 'hands-heart'
+            url: 'https://acceptromania.ro/'
+            headline: 'Accept'
+            extra: '- prima organizație nonguvernamentală ce promovează drepturile LGBTQIA+ în România'
 
     academic: []
     mediaGuests: []
@@ -225,17 +237,12 @@ links:
             icon: 'cogs'
             url: 'https://omg.lol/'
             headline: 'OMG.LOL'
-            extra: ' – furnizor de nume de domeniu ce folosește API-ul Pronouns.Page în profilele utilizatorilor'
+            extra: ' – furnizor de domenii ce folosește API-ul Pronouns.page în profilele utilizatorilor'
         -
             icon: 'cogs'
             url: 'https://oengus.io/'
             headline: 'Oengus.io'
-            extra: ' – folosește API-ul Pronouns.Page în profilele utilizatorilor'
-        -
-            icon: 'cogs'
-            url: 'https://github.com/eramdam/BetterTweetDeck/releases/tag/4.5.2'
-            headline: 'BetterTweetDeck'
-            extra: ' – o extensie TweetDeck care, pe lângă alte lucruri, arată pronumele utilizatorului mai proeminent, cu ajutorul API-ului nostru'
+            extra: ' – folosește API-ul Pronouns.page în profilele utilizatorilor'
         -
             icon: 'cogs'
             url: 'https://github.com/katacarbix/pronouns.js'
@@ -247,24 +254,15 @@ links:
             headline: 'PronounDB'
             extra: ' – extensii pentru browser ce arată pronumele persoanelor pe diferite platforme'
         -
-            icon: 'sticky-note'
-            url: 'https://leapsports.org/files/4225-Non-Binary%20Inclusion%20in%20sport%20Booklet.pdf'
-            headline: 'Incluziunea Nonbinară în sport'
-        -
             icon: 'cogs'
             url: 'https://stats.fm/user/me'
             headline: 'Stats.fm'
             extra: ' – o unealtă pentru statistici Spotify ce folosește API-ul nostru pentru pronume'
         -
-            icon: 'cogs'
-            url: 'https://isgc.app/'
-            headline: 'GC Checker'
-            extra: ' – o unealtă creată de către membrul nostru {/@shio_o=@shio_o} ce scanează timeline-ul recent al unui utilizator Twitter și arată tweet-uri ce par legate de mișcarea „Gender Critical”.'
-        -
             icon: 'browser'
             url: 'https://transsocial.me/'
             headline: 'TransSocial'
-            extra: ' – o platformă de social-media ce integrează linkuri la carduri Pronouns.Page'
+            extra: ' – o platformă de social-media ce integrează linkuri la carduri Pronouns.page'
     zine:
         enabled: false
     blog: false
@@ -297,10 +295,10 @@ profile:
             values: ['persoană', 'bărbat', 'femeie', 'doamnă', 'om', 'băiat', 'fată', 'prietenaș', 'amic', 'frate', 'soră', 'rudă']
         -
             header: 'Complimente'
-            values: ['frumoasă', 'frumos', 'drăguț', 'hot', 'sexy', 'arătos', 'perfectă', 'perfect']
+            values: ['frumoasă', 'frumos', 'frumosix', 'drăguț', 'hot', 'sexy', 'arătos', 'perfectă', 'perfect']
         -
             header: 'Descrieri ale relației'
-            values: ['prieten', 'partener', 'iubit', 'iubită', 'soț', 'soție', 'gagică', 'gagic', 'drag']
+            values: ['prieten', 'partener', 'iubit', 'iubită', 'soț', 'soție', 'soțix', 'gagică', 'gagic', 'drag']
     flags:
         defaultPronoun: 'el'
 
