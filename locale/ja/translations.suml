@@ -390,7 +390,7 @@ contact:
         intro: 'Pronouns.pageはボランティアによって作られたオープンソースプロジェクトです。あなたも手伝うことができます！お手伝いを募集している部分の一覧です。頻繁な寄稿者はチームに招きます。'
         translations:
             header: '翻訳を追加または正す'
-            description: '翻訳が間違えていたり、不足していたりする場合は、ページ下部の「翻訳を提案」より、ご提案お願いします。'
+            description: '翻訳の誤りがあったり、不足していたりする場合は、ページ右下部の青いボタンより、ご提案お願いします。'
         version:
             header: '新しい言語版を追加'
         entries:
@@ -488,6 +488,8 @@ user:
     qr:
         header: 'QRコード'
         download: 'QRコードをダウンロード'
+    accountSwitch:
+        add: 'アカウントの追加'
 
 profile:
     description: '自己紹介'
@@ -539,9 +541,12 @@ profile:
         custom: 'ユーザーによって追加したカスタムな凡例:'
         header: '凡例かオピニオン'
     sensitive:
-        header: 'コンテンツに関するの警告'
+        header: 'コンテンツの警告'
         hide: 'カードをぼかす'
         display: 'カードを続ける'
+        info: >
+            一部のコンテンツは{/terms=Terms of Service}で許可されていることがありますが、未成年やPTSDを抱えている人にとって不適切で刺激的になる可能性があります。
+            あなたのカードを訪問する人に敬意を払い、事前に警告してください。コンテンツの警告の例としては「アルコールの言及」、「性的ほのめかし」、「同性愛嫌悪の状況についての言及」などが挙げられます。
     flagsCustomForm:
         label: 'ラベル名'
         description: '（オプション）ラベルの説明'
@@ -583,6 +588,8 @@ profile:
         header: '言語'
         description: '@%username%のカードはこれらの言語もあります'
     timezone:
+        detect: '検知'
+        info: 'このフィールドに記入すると、 あなたのカードで<strong>あなたが住んでいる場所の時刻</strong>を他人に知らせることができます。 オプションでおおよその位置情報を公開することも選択できます。'
         time: '私のタイムゾーンでは%weekday%の%time%です'
         approximate: '場所は精密ではありません'
         header: 'タイムゾーン'
@@ -606,7 +613,15 @@ profile:
             required: '関係は必修なフィールドです'
         relationship: '関係（例えば、「パートナー」、「友達」）'
         header: 'サークル'
+        info: >
+            このフィールドでは、<strong>あなたに最も関係のある人々</strong>と、その人々をどのような（非）性別の単語で参照するかという情報とともにタグ付けできます（例:「配偶者」vs「妻」vs「夫」）。
+            これはソーシャル メディアの <strong>友達やフォロワーのリストではありません</strong>。そのため、このフィールドの長さはかなり制限されています。
+            ここでタグ付けした人は<strong>訪問者もそれを見ることができる</strong>ことに注意してください。その人について否定的な内容をアップロードすると、嫌がらせとして通報される可能性があります。
+            サークル内の接続が相互接続である場合は[s:shield-check] のマークが付けられます。
     wordsColumnHeader: '桁のヘッダー'
+    backup:
+        header: 'カードのバックアップ'
+
 share: '共有'
 
 crud:
@@ -626,6 +641,10 @@ crud:
     alt: '代替テキスト'
 
 footer:
+    using: >
+        {https://www.gradientmagic.com/=gradientmagic.com}と{https://fonts.google.com/noto/specimen/Noto+Color+Emoji=Noto
+        Color Emoji}が使われています。
+    source: 'ソースコード'
     license: >
         {https://gitlab.com/PronounsPage/PronounsPage=ソースコード}と内容は{/license=「定見的クィアライセンス」}の下でライセンスされています。
     links: '連絡先、ソーシャルメディア'
@@ -670,7 +689,7 @@ terms:
     consent: '登録すると、{/利用規約=利用規約}に同意したことになります。'
 
 privacy:
-    header: 'Privacy Policy'  # TODO
+    header: 'プライバシーポリシー'
 
 admin:
     header: '管理パネル'
@@ -690,7 +709,7 @@ table:
     more: 'もっと見る'
 
 api:
-    header: 'パブリックAPI'
+    header: '公開API'
     example: '例'
     query: 'クエリー文字列のパラメーター'
 
@@ -842,6 +861,9 @@ flags:
     Trixic: 'トリキシク'
     Two_Spirit: 'トゥー・スピリット'
     Xenogender: 'ゼノジェンダー'
+
+flags_alt:
+    Progress_Pride_: '赤、オレンジ、黄、緑、青、紫の同じ幅の横縞が 6 本ある長方形の旗。 左側のシェブロン (三角形) は、右から黄、紫の丸、白、ピンク、水色、茶色、黒のストライプで構成されています。'
 
 calendar:
     header: 'カレンダー'
