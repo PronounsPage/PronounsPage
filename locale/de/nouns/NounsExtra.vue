@@ -75,6 +75,20 @@
                             N_pl: 'meine besten Lehrerne', G_pl: 'meiner besten Lehrerne', D_pl: 'meinen besten Lehrernen', A_pl: 'meine besten Lehrerne',
                         }),
                     },
+                    'Indefinitivum': {
+                        info: `
+                            Formen vorgestellt von {https://www.geschlechtsneutral.com/lit/Liminalis-2008-Sylvain-Balzer.pdf=Cabala de Sylvain und Carsten Balzer}.<br/><br/>
+                            Siehe auch: {/nin=Neopronomen „nin/nim“}.
+                        `,
+                        declension: new NounDeclension({
+                            N: 'din Arbeiternin', G: 'dins Lehrernins', D: 'dim Lehrernin', A: 'din Lehrernin',
+                            N_pl: 'die Arbeiterninnen', G_pl: 'der Arbeiterninnen', D_pl: 'den Arbeiterninnen', A_pl: 'die Arbeiterninnen'
+                        }),
+                        extendedDeclension: new NounDeclension({
+                            N: 'meinin beste Lehrernin', G: 'meinins beste Lehrernins', D: 'meinim beste Lehrernin', A: 'meinin beste Lehrernin',
+                            N_pl: 'meine besten Lehrerninnen', G_pl: 'meiner besten Lehrerninnen', D_pl: 'meinen besten Lehrerninnen', A_pl: 'meine besten Lehrerninnen'
+                        })
+                    },
                     'Ojum': {
                         info: `
                             Formen vorgestellt von {https://www.frumble.de/blog/2021/03/26/ueberlegungen-zu-einer-genderneutralen-deutschen-grammatik=Frumble}.<br/><br/>
