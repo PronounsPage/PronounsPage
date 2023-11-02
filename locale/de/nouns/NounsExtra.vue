@@ -3,7 +3,7 @@
         <Separator icon="pen-nib"/>
         <h3>Deklinationsmuster</h3>
         <p>
-            Die Folgenden sind vorschläge für ein Deklinationsmuster für verschiedene Formen von geschlechtsneutralen Substantiven.
+            Die Folgenden sind Vorschläge für ein Deklinationsmuster für verschiedene Formen von geschlechtsneutralen Substantiven.
         </p>
         <ul class="list-group mt-4">
             <li v-for="({declension, extendedDeclension, info = null, warning = null}, name) in declensions" class="list-group-item" :id="name">
