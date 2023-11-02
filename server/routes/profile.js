@@ -101,7 +101,7 @@ export class ProfileOptions {
                 }
             }
         } else {
-            console.warn("ProfileOptions object was constructed without specifying locales parameter - not providing locale-specific data");
+            // console.warn("ProfileOptions object was constructed without specifying locales parameter - not providing locale-specific data");
         }
     }
 

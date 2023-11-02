@@ -12,7 +12,7 @@
         },
         async mounted() {
             if (!process.client) { return; }
-            await this.$loadScript('turnstile', `https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&hl=${this.config.locale}`);
+            await this.$loadScript('turnstile', `https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&language=${this.config.locale}`);
             setTimeout(() => { this.render() }, 500);
         },
         methods: {

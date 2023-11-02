@@ -51,9 +51,11 @@ export default {
         this.handleResize();
         window.addEventListener('resize', this.handleResize);
 
-        const fusetag = window.fusetag || (window.fusetag = { que: [] });
-        fusetag.que.push(function() {
-            fusetag.registerZone('fuse-' + this.adConfig.slotId);
+        this.$nextTick(() => {
+            const fusetag = window.fusetag || (window.fusetag = { que: [] });
+            fusetag.que.push(function() {
+                fusetag.registerZone('fuse-' + this.adConfig.slotId);
+            });
         });
     },
     beforeUnmount() {
