@@ -3,7 +3,7 @@
         <Separator icon="pen-nib"/>
         <h3>Deklinationsmuster</h3>
         <p>
-            Die Folgenden sind vorschläge für ein Deklinationsmuster für verschiedene Formen von geschlechtsneutralen Substantiven.
+            Die Folgenden sind Vorschläge für ein Deklinationsmuster für verschiedene Formen von geschlechtsneutralen Substantiven.
         </p>
         <ul class="list-group mt-4">
             <li v-for="({declension, extendedDeclension, info = null, warning = null}, name) in declensions" class="list-group-item" :id="name">
@@ -55,6 +55,10 @@
             return {
                 declensions: {
                     'Y-Formen': {
+                        info: `
+                            Bekannt als {https://www.bpb.de/shop/zeitschriften/apuz/geschlechtergerechte-sprache-2022/346085/entgendern-nach-phettberg/=Entgendern nach Phettberg}.<br/><br/>
+                            Im Singular wird als Artikel das Neutrum verwendet.
+                        `,
                         declension: new NounDeclension({
                             N: 'das Arbeity', G: 'des Arbeitys', D: 'dem Arbeity', A: 'das Arbeity',
                             N_pl: 'die Arbeitys', G_pl: 'der Arbeitys', D_pl: 'den Arbeitys', A_pl: 'die Arbeitys',
@@ -74,6 +78,20 @@
                             N: 'mein beste Lehrere', G: 'meiners besten Lehreres', D: 'meinerm besten Lehrere', A: 'mein beste Lehrere',
                             N_pl: 'meine besten Lehrerne', G_pl: 'meiner besten Lehrerne', D_pl: 'meinen besten Lehrernen', A_pl: 'meine besten Lehrerne',
                         }),
+                    },
+                    'Indefinitivum': {
+                        info: `
+                            Formen vorgestellt von {https://www.geschlechtsneutral.com/lit/Liminalis-2008-Sylvain-Balzer.pdf=Cabala de Sylvain und Carsten Balzer}.<br/><br/>
+                            Siehe auch: {/nin=Neopronomen „nin/nim“}.
+                        `,
+                        declension: new NounDeclension({
+                            N: 'din Arbeiternin', G: 'dins Lehrernins', D: 'dim Lehrernin', A: 'din Lehrernin',
+                            N_pl: 'die Arbeiterninnen', G_pl: 'der Arbeiterninnen', D_pl: 'den Arbeiterninnen', A_pl: 'die Arbeiterninnen'
+                        }),
+                        extendedDeclension: new NounDeclension({
+                            N: 'meinin beste Lehrernin', G: 'meinins beste Lehrernins', D: 'meinim beste Lehrernin', A: 'meinin beste Lehrernin',
+                            N_pl: 'meine besten Lehrerninnen', G_pl: 'meiner besten Lehrerninnen', D_pl: 'meinen besten Lehrerninnen', A_pl: 'meine besten Lehrerninnen'
+                        })
                     },
                     'Ojum': {
                         info: `

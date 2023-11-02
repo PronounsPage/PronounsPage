@@ -2,7 +2,8 @@ key	description	normative	pronoun_n	pronoun_d	pronoun_a	pronoun_g	possessive	art
 er,er/sein,er/ihm	Maskulinum	TRUE	er	ihm	ihn	seiner	sein	der	des	dem	den	dieser	dieses	diesem	diesen	FALSE	FALSE	TRUE
 sie,sie/ihr	Femininum	TRUE	sie	ihr	sie	ihrer	ihr	die	der	der	die	diese	dieser	dieser	diese	FALSE	FALSE	TRUE
 es,es/sein,es/ihm	Neutrum	TRUE	es	ihm	es	seiner	sein	das	des	dem	das	dieses	dieses	diesem	dieses	FALSE	FALSE	TRUE
-dey,dey/denen	Neopronomen „dey“	FALSE	dey	denen	dey	derer	deren									FALSE	FALSE	TRUE
+dey,dey/denen	Neopronomen „dey“	FALSE	dey	denen	dey	derer	deren									FALSE	FALSE	TRUE	Im Akkusativ ist ebenfalls {/dey/denen/demm=„demm”} üblich.		pronoun_a
+dey/denen/demm	Neopronomen „dey“	FALSE	dey	denen	demm	derer	deren									FALSE	FALSE	TRUE	Im Akkusativ ist ebenfalls {/dey/denen=„dey”} üblich.		pronoun_a
 die,die/denen	Neopronomen „die“	FALSE	die	denen	die	deren	deren									FALSE	FALSE	TRUE
 el,el/em	Neopronomen „el“	FALSE	el	em	en	emser	ems									FALSE	FALSE	TRUE
 em,em/em	Neopronomen „em“	FALSE	em	em	em	ems	ems									FALSE	FALSE	TRUE
@@ -16,7 +17,7 @@ hie,hie/hein,hie/hiem	Neopronomen „hie“	FALSE	hie	hiem	hie	heiner	hein						
 iks,iks/iks	Neopronomen „iks“	FALSE	iks	iks	iks	ikses	ikses									FALSE	FALSE	TRUE
 ind,ind/inde	Neopronomen „ind“	FALSE	ind	inde	ind	inds	inds									FALSE	FALSE	TRUE	Vom Wort „Individuum“
 mensch,mensch/mensch	Neopronomen „mensch”	FALSE	mensch	mensch	mensch	menschs	menschs									FALSE	FALSE	TRUE	Oft wird „mensch” auch als {https://de.wikipedia.org/wiki/Generalisierendes_Personalpronomen=generalisierendes Pronomen} benutzt (statt „man”).@Eher als eines von mehreren Pronomen verwendet ({https://nibi.space/pronomen#mensch=laut nibi.space}).
-nin,nin/nim	Neopronomen „nin“	FALSE	nin	nim	nin	nimser	nims									FALSE	FALSE	TRUE	Erstellt von {https://www.geschlechtsneutral.com/lit/Liminalis-2008-Sylvain-Balzer.pdf=Cabala de Sylvain und Carsten Balzer}
+nin,nin/nim	Neopronomen „nin“	FALSE	nin	nim	nin	nimser	nims	din	dins	dim	din	diesin	diesins	diesim	diesin	FALSE	FALSE	TRUE	Erstellt von {https://www.geschlechtsneutral.com/lit/Liminalis-2008-Sylvain-Balzer.pdf=Cabala de Sylvain und Carsten Balzer}
 oj,oj/juj,oj/ojm	Neopronomen „oj“	FALSE	oj	ojm	ojn	juj	juj									FALSE	FALSE	TRUE	Erstellt von {https://www.frumble.de/blog/2021/03/26/ueberlegungen-zu-einer-genderneutralen-deutschen-grammatik=Frumble}. Siehe auch: {/substantive#Ojum=Ojum}.
 per,per/per	Neopronomen „per“	FALSE	per	per	per	pers	pers									FALSE	FALSE	TRUE	Vom Wort „Person“
 ser,ser/sem	Neopronomen „ser“	FALSE	ser	sem	sen	ses	ses									FALSE	FALSE	TRUE
