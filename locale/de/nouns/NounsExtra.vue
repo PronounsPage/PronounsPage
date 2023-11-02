@@ -55,6 +55,10 @@
             return {
                 declensions: {
                     'Y-Formen': {
+                        info: `
+                            Bekannt als {https://www.bpb.de/shop/zeitschriften/apuz/geschlechtergerechte-sprache-2022/346085/entgendern-nach-phettberg/=Entgendern nach Phettberg}.<br/><br/>
+                            Im Singular wird als Artikel das Neutrum verwendet.
+                        `,
                         declension: new NounDeclension({
                             N: 'das Arbeity', G: 'des Arbeitys', D: 'dem Arbeity', A: 'das Arbeity',
                             N_pl: 'die Arbeitys', G_pl: 'der Arbeitys', D_pl: 'den Arbeitys', A_pl: 'die Arbeitys',
