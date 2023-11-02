@@ -558,13 +558,46 @@ links:
         -
             icon: 'comment-alt-edit'
             url: 'http://www.uwm.edu.pl/polonistyka/pracejezykoznawcze/pol/pliki/Prace_Jezykoznawcze_24_1_2022.pdf'
-            headline: 'Językowe wykładniki niebinarności płci w polszczyźnie.'
+            headline: 'Językowe wykładniki niebinarności płci w polszczyźnie. Część 1: Wprowadzenie do problematyki i próba systematyzacji'
+            extra: ' – dr hab. Małgorzata Gębka-Wolak, prof. UMK i dr Aleksandra Walkiewicz; Prace Językoznawcze XXIV/1 2022; Uniwersystet Warmińsko-Mazurski w Olsztynie'
+        -
+            icon: 'comment-alt-edit'
+            url: 'http://www.uwm.edu.pl/polonistyka/pracejezykoznawcze/pol/pliki/Prace_Jezykoznawcze_24_1_2022.pdf'
+            headline: 'Językowe wykładniki niebinarności płci w polszczyźnie. Część 2: Innowacje a system i tendencje rozwojowe'
             extra: ' – dr hab. Małgorzata Gębka-Wolak, prof. UMK i dr Aleksandra Walkiewicz; Prace Językoznawcze XXIV/1 2022; Uniwersystet Warmińsko-Mazurski w Olsztynie'
         -
             icon: 'comment-alt-edit'
             url: '/docs-local/Klaudia Wojtasik – Polski język niebinarny studium lingwistyczno-społeczne.pdf'
             headline: 'Polski język niebinarny — studium lingwistyczno-społeczne'
             extra: ' – Klaudia Wojtasik, II Liceum Ogólnokształcące im. Marii Konopnickiej w Inowrocławiu'
+        -
+            icon: 'map-marker-question'
+            url: 'https://poradniajezykowa.uw.edu.pl/porady/sposob-zwracania-sie-do-osob-niebinarnych-plciowo/'
+            headline: 'Sposób zwracania się do osób niebinarnych płciowo'
+            extra: ' – Poradnia Językowa Uniwersytetu Warszawskiego'
+            quote: >
+                Jeśli chodzi o pierwszą sprawę, to kilka takich form notuje witryna Zaimki.pl. 
+                Spośród neutratywów są to: <em>panie, panio, pan, państwo, pano</em>.
+                W zwrotach do adresata stosujemy formę wołacza, która – według tego samego źródła – brzmi
+                (w odniesieniu do kolejno przywołanych wyrazów): _panie, panio, paniu, państwo, pano_.
+                W witrynie tej nie znalazłam dukatywów ani iksatywów o podobnym znaczeniu i funkcji;
+                jako potencjalny dukatyw można by prawdopodobnie przywołać <em>panu</em>, a jako potencjalny iksatyw <em>panx</em>.
+        -
+            icon: 'microphone'
+            url: 'https://www.empik.com/114-gosc-czy-goscini-feminatywy-i-neutratywy-po-polsku-i-po-hiszpansku-dr-jaskot-dr-grunt-mejer-opracowanie-zbiorowe,p1415584141,ebooki-i-mp3-p'
+            headline: '#114 Gość czy gościni? Feminatywy i neutratywy po polsku i po hiszpańsku'
+            extra: ' – dr Jaskot, dr Grunt-Mejer - Strefa Kultur Uniwersytetu SWPS'
+            quote: >
+                \[…] Dla jednych to nowa norma, dla innych niezrozumiała i niepotrzebna “nowomowa”.
+                Z drugiej strony, wraz z coraz większą liczbą osób nie identyfikujących się z binarnym podziałem
+                na kobiety i mężczyzn powstaje pytanie o to, jak się do nich zwracać, stąd różne propozycje rozwiązań
+                nazywanych neutratywami. Gość czy gościni? Studenci czy osoby studenckie?
+                Czy taka debata na temat feminatywów i neutratywów toczy się również w języku hiszpańskim? \[…]
+        -
+            icon: 'microphone'
+            url: 'https://www.youtube.com/watch?v=EEBPHfvxE-0'
+            headline: 'Feminatywy, maskulinatywy, osobatywy, neutratywy, dukatywy - Kim jestem? O kim mówię? Do kogo mówię?'
+            extra: ' – prof. Jolanta Tambor, Polska Półka Filmowa'
     links:
         -
             icon: 'globe-europe'
