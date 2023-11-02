@@ -2,7 +2,8 @@ key	description	normative	pronoun_n	pronoun_d	pronoun_a	pronoun_g	possessive	art
 er,er/sein,er/ihm	Maskulinum	TRUE	er	ihm	ihn	seiner	sein	der	des	dem	den	dieser	dieses	diesem	diesen	FALSE	FALSE	TRUE
 sie,sie/ihr	Femininum	TRUE	sie	ihr	sie	ihrer	ihr	die	der	der	die	diese	dieser	dieser	diese	FALSE	FALSE	TRUE
 es,es/sein,es/ihm	Neutrum	TRUE	es	ihm	es	seiner	sein	das	des	dem	das	dieses	dieses	diesem	dieses	FALSE	FALSE	TRUE
-dey,dey/denen	Neopronomen „dey“	FALSE	dey	denen	dey	derer	deren									FALSE	FALSE	TRUE
+dey,dey/denen	Neopronomen „dey“	FALSE	dey	denen	dey	derer	deren									FALSE	FALSE	TRUE	Im Akkusativ ist ebenfalls {/dey/denen/demm=„demm”} üblich.		pronoun_a
+dey/denen/demm	Neopronomen „dey“	FALSE	dey	denen	demm	derer	deren									FALSE	FALSE	TRUE	Im Akkusativ ist ebenfalls {/dey/denen=„dey”} üblich.		pronoun_a
 die,die/denen	Neopronomen „die“	FALSE	die	denen	die	deren	deren									FALSE	FALSE	TRUE
 el,el/em	Neopronomen „el“	FALSE	el	em	en	emser	ems									FALSE	FALSE	TRUE
 em,em/em	Neopronomen „em“	FALSE	em	em	em	ems	ems									FALSE	FALSE	TRUE
