@@ -24,11 +24,22 @@ pronouns:
             pronoun_d: '#'
             pronoun_a: '#'
             pronoun_g: '#'
-            possessive: '#/[sxzß]$/i#’|#s'
+            possessive_f_n: '#/[sxzß]$/i#’|#s'
+            possessive_f_g: '#/[sxzß]$/i#’|#s'
+            possessive_f_a: '#/[sxzß]$/i#’|#s'
+            possessive_f_d: '#/[sxzß]$/i#’|#s'
+            possessive_m_n: '#/[sxzß]$/i#’|#s'
+            possessive_m_g: '#/[sxzß]$/i#’|#s'
+            possessive_m_a: '#/[sxzß]$/i#’|#s'
+            possessive_m_d: '#/[sxzß]$/i#’|#s'
+            possessive_n_n: '#/[sxzß]$/i#’|#s'
+            possessive_n_g: '#/[sxzß]$/i#’|#s'
+            possessive_n_a: '#/[sxzß]$/i#’|#s'
+            possessive_n_d: '#/[sxzß]$/i#’|#s'
         examples: [':Andrea', ':S']
         template: 'Öffne eines der Beispiele und ersetze einfach den Namen/Anfangsbuchstaben in der URL durch Deinen eigenen.'
     emoji: false
-    slashes: ['pronoun_n', 'possessive', 'pronoun_d', 'pronoun_a']
+    slashes: ['pronoun_n', 'possessive_m_n', 'pronoun_d', 'pronoun_a']
     others: 'Andere Pronomen'
 
 pronunciation:

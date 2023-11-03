@@ -1,15 +1,16 @@
-export default [
-    'pronoun_n',
-    'pronoun_d',
-    'pronoun_a',
-    'pronoun_g',
-    'possessive',
-    'article_n',
-    'article_g',
-    'article_d',
-    'article_a',
-    'demonstrative_n',
-    'demonstrative_g',
-    'demonstrative_d',
-    'demonstrative_a',
+// sort Nominativ first and Dativ second to keep the convention that the first two morphemes identify the pronoun set
+const cases = ["n", "d", "a", "g"];
+
+const morphemeByCase = morphemeType => {
+    return cases.map(caseAbbreviation => `${morphemeType}_${caseAbbreviation}`);
+};
+
+const morphemeGroups = [
+    morphemeByCase('pronoun'),
+    morphemeByCase('possessive_f'),
+    morphemeByCase('possessive_m'),
+    morphemeByCase('possessive_n'),
+    morphemeByCase('article'),
+    morphemeByCase('demonstrative'),
 ];
+export default morphemeGroups.flatMap(morphemeGroup => morphemeGroup);

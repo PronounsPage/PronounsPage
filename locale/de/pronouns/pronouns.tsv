@@ -1,31 +1,31 @@
-key	description	normative	pronoun_n	pronoun_g	pronoun_d	pronoun_a	possessive	article_n	article_g	article_d	article_a	demonstrative_n	demonstrative_g	demonstrative_d	demonstrative_a	plural	pluralHonorific	pronounceable	history	thirdForm	smallForm	sourcesInfo
-er,er/sein,er/ihm	Maskulinum	TRUE	er	seiner	ihm	ihn	sein	der	des	dem	den	dieser	dieses	diesem	diesen	FALSE	FALSE	TRUE				
-sie,sie/ihr	Femininum	TRUE	sie	ihrer	ihr	sie	ihr	die	der	der	die	diese	dieser	dieser	diese	FALSE	FALSE	TRUE				
-es,es/sein,es/ihm	Neutrum	TRUE	es	seiner	ihm	es	sein	das	des	dem	das	dieses	dieses	diesem	dieses	FALSE	FALSE	TRUE				
-dey,dey/denen	Neopronomen „dey“	FALSE	dey	derer	denen	dey	deren									FALSE	FALSE	TRUE	Im Akkusativ ist ebenfalls {/dey/denen/demm=„demm”} üblich.		pronoun_a	
-dey/denen/demm	Neopronomen „dey“	FALSE	dey	derer	denen	demm	deren									FALSE	FALSE	TRUE	Im Akkusativ ist ebenfalls {/dey/denen=„dey”} üblich.		pronoun_a	
-die,die/denen	Neopronomen „die“	FALSE	die	derer	denen	die	deren									FALSE	FALSE	TRUE				
-el,el/em	Neopronomen „el“	FALSE	el	emser	em	en	ems									FALSE	FALSE	TRUE				
-em,em/em	Neopronomen „em“	FALSE	em	emser	em	em	ems									FALSE	FALSE	TRUE				
-en,en/en	Neopronomen „en“	FALSE	en	enser	en	en	enes									FALSE	FALSE	TRUE	Erstellt vom österreichischen LGBTIQA+-Kongress 2018 in St. Pölten			
-en/em	Neopronomen „en“	FALSE	en	enser	em	en	ens									FALSE	FALSE	TRUE	Erstellt vom {https://geschlechtsneutral.net/=Verein für geschlechtsneutrales Deutsch}			
-ey,ey/emm	Neopronomen „ey“	FALSE	ey	eyser	emm	emm	eys									FALSE	FALSE	TRUE				
-et,et/siem	Neopronomen „et“	FALSE	et	sierer	siem	sien	sier									FALSE	FALSE	TRUE				
-hän,hän/sim	Neopronomen „hän“	FALSE	hän	sirer	sim	sin	sir									FALSE	FALSE	TRUE				
-hen,hen/hen,hen/hem	Neopronomen „hen“	FALSE	hen	henser	hem	hen	hens									FALSE	FALSE	TRUE	Aus dem Schwedischen, siehe: {https://sv.pronouns.page/hen=hen/henom}.  Auch verwendet im {https://geschlechtsneutralesdeutsch.com/=NoNa-System}.			
-hie,hie/hein,hie/hiem	Neopronomen „hie“	FALSE	hie	heiner	hiem	hie	hein									FALSE	FALSE	TRUE				
-iks,iks/iks	Neopronomen „iks“	FALSE	iks	ikser	iks	iks	ikses									FALSE	FALSE	TRUE				
-ind,ind/inde	Neopronomen „ind“	FALSE	ind	indser	inde	ind	inds									FALSE	FALSE	TRUE	Vom Wort „Individuum“			
-mensch,mensch/mensch	Neopronomen „mensch”	FALSE	mensch	menscher	mensch	mensch	menschs									FALSE	FALSE	TRUE	Oft wird „mensch” auch als {https://de.wikipedia.org/wiki/Generalisierendes_Personalpronomen=generalisierendes Pronomen} benutzt (statt „man”).@Eher als eines von mehreren Pronomen verwendet ({https://nibi.space/pronomen#mensch=laut nibi.space}).			
-nin,nin/nim	Neopronomen „nin“	FALSE	nin	nimser	nim	nin	nims	din	dins	dim	din	diesin	diesins	diesim	diesin	FALSE	FALSE	TRUE	Erstellt von {https://www.geschlechtsneutral.com/lit/Liminalis-2008-Sylvain-Balzer.pdf=Cabala de Sylvain und Carsten Balzer}			
-oj,oj/juj,oj/ojm	Neopronomen „oj“	FALSE	oj	jujer	ojm	ojn	juj									FALSE	FALSE	TRUE	Erstellt von {https://www.frumble.de/blog/2021/03/26/ueberlegungen-zu-einer-genderneutralen-deutschen-grammatik=Frumble}. Siehe auch: {/substantive#Ojum=Ojum}.			
-per,per/per	Neopronomen „per“	FALSE	per	perer	per	per	pers									FALSE	FALSE	TRUE	Vom Wort „Person“			
-ser,ser/sem	Neopronomen „ser“	FALSE	ser	seser	sem	sen	ses									FALSE	FALSE	TRUE				
-sier,sier/siem	Neopronomen „sier“	FALSE	sier	sieser	siem	sien	sies	dier	dies	diem	dien	dier	dies	diem	dien	FALSE	FALSE	TRUE	Erstellt von {https://www.annaheger.de/pronomen21/=Illi Anna Heger}			
-they,they/them	Äquivalent zu englischem „they“	FALSE	they	them	them	them	their									FALSE	FALSE	TRUE	Aus dem Englischen, sieh: {https://en.pronouns.page/they=they/them}			
-xier,xier/xiem	Neopronomen „xier“	FALSE	xier	xieser	xiem	xien	xies	dier	dies	diem	dien	dier	dies	diem	dien	FALSE	FALSE	TRUE	Erstellt von {https://www.annaheger.de/pronomen33/=Illi Anna Heger}.			
-zet,zet/zerm	Neopronomen „zet“	FALSE	zet	zerner	zerm	zern	zets									FALSE	FALSE	TRUE				
-er_sie,er_sie/ihm_ihr	Neopronomen „er_sie“	FALSE	er_sie	seiner_ihrer	ihm_ihr	ihn_sie	sein_ihr	der_die	des_der	dem_der	den_die	diese_r	dieses_dieser	diesem_dieser	diese_n	FALSE	FALSE	FALSE				
-er*sie,er*sie/ihm*ihr	Neopronomen „er*sie“	FALSE	er*sie	seiner*ihrer	ihm*ihr	ihn*sie	sein*ihr	der*die	des*der	dem*der	den*die	diese*r	dieses*dieser	diesem*dieser	diese*n	FALSE	FALSE	FALSE				
-er:sie,er:sie/ihm:ihr	Neopronomen „er:sie“	FALSE	er:sie	seiner:ihrer	ihm:ihr	ihn:sie	sein:ihr	der:die	des:der	dem:der	den:die	diese:r	dieses:dieser	diesem:dieser	diese:n	FALSE	FALSE	FALSE				
-ersie,ersie/ihmihr	Neopronomen „ersie“	FALSE	ersie	seinerihrer	ihmihr	ihnsie	seinihr	derdie	desder	demder	dendie	dieserdiese	diesesdieser	diesemdieser	diesediesen	FALSE	FALSE	FALSE				
+key	description	normative	pronoun_n	pronoun_g	pronoun_d	pronoun_a	possessive_f_n	possessive_f_g	possessive_f_d	possessive_f_a	possessive_m_n	possessive_m_g	possessive_m_d	possessive_m_a	possessive_n_n	possessive_n_g	possessive_n_d	possessive_n_a	article_n	article_g	article_d	article_a	demonstrative_n	demonstrative_g	demonstrative_d	demonstrative_a	plural	pluralHonorific	pronounceable	history	thirdForm	smallForm	sourcesInfo
+er,er/sein,er/ihm	Maskulinum	TRUE	er	seiner	ihm	ihn	seine	seiner	seiner	seine	sein	seines	seinem	seinen	sein	seines	seinem	sein	der	des	dem	den	dieser	dieses	diesem	diesen	FALSE	FALSE	TRUE				
+sie,sie/ihr	Femininum	TRUE	sie	ihrer	ihr	sie	ihre	ihrer	ihrer	ihre	ihr	ihres	ihrem	ihren	ihr	ihres	ihrem	ihr	die	der	der	die	diese	dieser	dieser	diese	FALSE	FALSE	TRUE				
+es,es/sein,es/ihm	Neutrum	TRUE	es	seiner	ihm	es	seine	seiner	seiner	seine	sein	seines	seinem	seinen	sein	seines	seinem	sein	das	des	dem	das	dieses	dieses	diesem	dieses	FALSE	FALSE	TRUE				
+dey,dey/denen	Neopronomen „dey“	FALSE	dey	derer	denen	dey	deren	deren	deren	deren	deren	deren	deren	deren	deren	deren	deren	deren									FALSE	FALSE	TRUE	Im Akkusativ ist ebenfalls {/dey/denen/demm=„demm”} üblich.		pronoun_a	
+dey/denen/demm	Neopronomen „dey“	FALSE	dey	derer	denen	demm	deren	deren	deren	deren	deren	deren	deren	deren	deren	deren	deren	deren									FALSE	FALSE	TRUE	Im Akkusativ ist ebenfalls {/dey/denen=„dey”} üblich.		pronoun_a	
+die,die/denen	Neopronomen „die“	FALSE	die	derer	denen	die	deren	deren	deren	deren	deren	deren	deren	deren	deren	deren	deren	deren									FALSE	FALSE	TRUE				
+el,el/em	Neopronomen „el“	FALSE	el	emser	em	en	emse	emser	emser	emse	ems	emses	emsem	emsen	ems	emses	emsem	ems									FALSE	FALSE	TRUE				
+em,em/em	Neopronomen „em“	FALSE	em	emser	em	em	ems	ems	ems	ems	ems	ems	ems	ems	ems	ems	ems	ems									FALSE	FALSE	TRUE				
+en,en/en	Neopronomen „en“	FALSE	en	enser	en	en	ense	enser	enser	ense	enes	enses	ensem	ensen	ens	enses	ensem	ens									FALSE	FALSE	TRUE	Erstellt vom österreichischen LGBTIQA+-Kongress 2018 in St. Pölten			
+en/em	Neopronomen „en“	FALSE	en	enser	em	en	ense	enser	enser	ense	ens	enses	ensem	ensen	ens	enses	ensem	ens									FALSE	FALSE	TRUE	Erstellt vom {https://geschlechtsneutral.net/=Verein für geschlechtsneutrales Deutsch}			
+ey,ey/emm	Neopronomen „ey“	FALSE	ey	eyser	emm	emm	eyse	eyser	eyser	eyse	eys	eyses	eysem	eysen	eys	eyses	eysem	eys									FALSE	FALSE	TRUE				
+et,et/siem	Neopronomen „et“	FALSE	et	sierer	siem	sien	siere	sierer	sierer	siere	sier	sieres	sierem	sieren	sier	sieres	sierem	sieren									FALSE	FALSE	TRUE				
+hän,hän/sim	Neopronomen „hän“	FALSE	hän	sirer	sim	sin	sire	sirer	sirer	sire	sir	sires	sirem	siren	sir	sires	sirem	siren									FALSE	FALSE	TRUE				
+hen,hen/hen,hen/hem	Neopronomen „hen“	FALSE	hen	henser	hem	hen	hens	hens	hens	hens	hens	hens	hens	hens	hens	hens	hens	hens									FALSE	FALSE	TRUE	Aus dem Schwedischen, siehe: {https://sv.pronouns.page/hen=hen/henom}.  Auch verwendet im {https://geschlechtsneutralesdeutsch.com/=NoNa-System}.			
+hie,hie/hein,hie/hiem	Neopronomen „hie“	FALSE	hie	heiner	hiem	hie	heine	heiner	heiner	heine	hein	heines	heinem	heinen	hein	heines	heinem	hein									FALSE	FALSE	TRUE				
+iks,iks/iks	Neopronomen „iks“	FALSE	iks	ikser	iks	iks	ikses	ikses	ikses	ikses	ikses	ikses	ikses	ikses	ikses	ikses	ikses	ikses									FALSE	FALSE	TRUE				
+ind,ind/inde	Neopronomen „ind“	FALSE	ind	indser	inde	ind	indse	indser	indser	indse	inds	indsens	indsem	indsen	inds	indsens	indsem	inds									FALSE	FALSE	TRUE	Vom Wort „Individuum“			
+mensch,mensch/mensch	Neopronomen „mensch”	FALSE	mensch	menscher	mensch	mensch	menschs	menschs	menschs	menschs	menschs	menschs	menschs	menschs	menschs	menschs	menschs	menschs									FALSE	FALSE	TRUE	Oft wird „mensch” auch als {https://de.wikipedia.org/wiki/Generalisierendes_Personalpronomen=generalisierendes Pronomen} benutzt (statt „man”).@Eher als eines von mehreren Pronomen verwendet ({https://nibi.space/pronomen#mensch=laut nibi.space}).			
+nin,nin/nim	Neopronomen „nin“	FALSE	nin	nimser	nim	nin	nimse	nimser	nimser	nimse	nims	nimses	nimsem	nimsen	nims	nimses	nimsem	nims	din	dins	dim	din	diesin	diesins	diesim	diesin	FALSE	FALSE	TRUE	Erstellt von {https://www.geschlechtsneutral.com/lit/Liminalis-2008-Sylvain-Balzer.pdf=Cabala de Sylvain und Carsten Balzer}			
+oj,oj/juj,oj/ojm	Neopronomen „oj“	FALSE	oj	jujer	ojm	ojn	juje	jujer	jujer	juje	juj	jujes	jusem	jusen	jus	juses	jusem	jus									FALSE	FALSE	TRUE	Erstellt von {https://www.frumble.de/blog/2021/03/26/ueberlegungen-zu-einer-genderneutralen-deutschen-grammatik=Frumble}. Siehe auch: {/substantive#Ojum=Ojum}.			
+per,per/per	Neopronomen „per“	FALSE	per	perer	per	per	pers	pers	pers	pers	pers	pers	pers	pers	pers	pers	pers	pers									FALSE	FALSE	TRUE	Vom Wort „Person“			
+ser,ser/sem	Neopronomen „ser“	FALSE	ser	seser	sem	sen	ses	ses	ses	ses	ses	ses	ses	ses	ses	ses	ses	ses									FALSE	FALSE	TRUE				
+sier,sier/siem	Neopronomen „sier“	FALSE	sier	sieser	siem	sien	siese	sieser	sieser	siese	sies	sieses	siesem	siesen	sies	sieses	siesem	sies	dier	dies	diem	dien	dier	dies	diem	dien	FALSE	FALSE	TRUE	Erstellt von {https://www.annaheger.de/pronomen21/=Illi Anna Heger}			
+they,they/them	Äquivalent zu englischem „they“	FALSE	they	them	them	them	their	their	their	their	their	their	their	their	their	their	their	their									FALSE	FALSE	TRUE	Aus dem Englischen, sieh: {https://en.pronouns.page/they=they/them}			
+xier,xier/xiem	Neopronomen „xier“	FALSE	xier	xieser	xiem	xien	xiese	xieser	xieser	xiese	xies	xieses	xiesem	xiesen	xies	xieses	xiesem	xies	dier	dies	diem	dien	dier	dies	diem	dien	FALSE	FALSE	TRUE	Erstellt von {https://www.annaheger.de/pronomen33/=Illi Anna Heger}.			
+zet,zet/zerm	Neopronomen „zet“	FALSE	zet	zerner	zerm	zern	zets	zets	zets	zets	zets	zets	zets	zets	zets	zets	zets	zets									FALSE	FALSE	TRUE				
+er_sie,er_sie/ihm_ihr	Neopronomen „er_sie“	FALSE	er_sie	seiner_ihrer	ihm_ihr	ihn_sie	seine_ihre	seiner_ihrer	seiner_ihrer	seine_ihre	sein_ihr	seines_ihres	seinem_ihrem	seinen_ihren	sein_ihr	seines_ihres	seinem_ihrem	sein_ihr	der_die	des_der	dem_der	den_die	diese_r	dieses_dieser	diesem_dieser	diese_n	FALSE	FALSE	FALSE				
+er*sie,er*sie/ihm*ihr	Neopronomen „er*sie“	FALSE	er*sie	seiner*ihrer	ihm*ihr	ihn*sie	seine*ihre	seiner*ihrer	seiner*ihrer	seine*ihre	sein*ihr	seines*ihres	seinem*ihrem	seinen*ihren	sein*ihr	seines*ihres	seinem*ihrem	sein*ihr	der*die	des*der	dem*der	den*die	diese*r	dieses*dieser	diesem*dieser	diese*n	FALSE	FALSE	FALSE				
+er:sie,er:sie/ihm:ihr	Neopronomen „er:sie“	FALSE	er:sie	seiner:ihrer	ihm:ihr	ihn:sie	seine:ihre	seiner:ihrer	seiner:ihrer	seine:ihre	sein:ihr	seines:ihres	seinem:ihrem	seinen:ihren	sein:ihr	seines:ihres	seinem:ihrem	sein:ihr	der:die	des:der	dem:der	den:die	diese:r	dieses:dieser	diesem:dieser	diese:n	FALSE	FALSE	FALSE				
+ersie,ersie/ihmihr	Neopronomen „ersie“	FALSE	ersie	seinerihrer	ihmihr	ihnsie	seineihre	seinerihrer	seinerihrer	seineihre	seinihr	seinesihres	seinemihrem	seinenihren	seinihr	seinesihres	seinemihrem	seinihr	derdie	desder	demder	dendie	dieserdiese	diesesdieser	diesemdieser	diesediesen	FALSE	FALSE	FALSE				
