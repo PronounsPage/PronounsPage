@@ -85,7 +85,7 @@
                             <template v-for="isHonorific in [false, true]" v-if="examples.filter(e => e.isHonorific === isHonorific).length">
                                 <ul>
                                     <li v-for="example in examples" v-if="example.isHonorific === isHonorific">
-                                        <span v-for="part in clearExampleParts(example[(isHonorific ? selectedPronoun.isPluralHonorific() : selectedPronoun.isPlural()) ? 'pluralParts' : 'singularParts'])">
+                                        <span v-for="part in clearExampleParts(example.parts(selectedPronoun))">
                                             <input v-if="part.variable" v-model="selectedPronoun.morphemes[part.str]"
                                                    :class="['form-control form-input p-0', {'active': selectedMorpheme === part.str}]"
                                                    :size="selectedPronoun.morphemes[part.str] ? selectedPronoun.morphemes[part.str].length : 0"

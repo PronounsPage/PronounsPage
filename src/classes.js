@@ -38,17 +38,18 @@ export class Example {
         return parts;
     }
 
-    format(pronoun) {
-        const plural = this.isHonorific ? pronoun.pluralHonorific[0] : pronoun.plural[0];
+    parts(pronoun, counter = 0) {
+        const plural = this.isHonorific ? pronoun.pluralHonorific[counter] : pronoun.plural[counter];
+        return this[plural ? 'pluralParts' : 'singularParts'];
+    }
 
-        return capitalise(this[plural ? 'pluralParts' : 'singularParts'].map(part => {
+    format(pronoun) {
+        return capitalise(this.parts(pronoun).map(part => {
             return part.variable ? pronoun.getMorpheme(part.str) : part.str;
         }).join(''));
     }
 
     pronounce(pronoun) {
-        const plural = this.isHonorific ? pronoun.pluralHonorific[0] : pronoun.plural[0];
-
         let interchangable = false;
 
         const buildPronunciation = m => {
@@ -73,7 +74,7 @@ export class Example {
                 );
         }
 
-        const ssml = '<speak>' + this[plural ? 'pluralParts' : 'singularParts'].map(part => {
+        const ssml = '<speak>' + this.parts(pronoun).map(part => {
             return part.variable
                 ? buildPronunciation(part.str)
                 : part.str;
