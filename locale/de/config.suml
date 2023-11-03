@@ -7,6 +7,7 @@ pronouns:
     route: 'pronomen'
     default: 'er'
     any: 'beliebige'
+    comprehensive: 'erweitert'
     plurals: true
     honorifics: false
     multiple:
@@ -22,6 +23,7 @@ pronouns:
             pronoun_n: '#'
             pronoun_d: '#'
             pronoun_a: '#'
+            pronoun_g: '#'
             possessive: '#/[sxzß]$/i#’|#s'
         examples: [':Andrea', ':S']
         template: 'Öffne eines der Beispiele und ersetze einfach den Namen/Anfangsbuchstaben in der URL durch Deinen eigenen.'
