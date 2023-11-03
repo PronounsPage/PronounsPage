@@ -43,6 +43,11 @@ export class Example {
         return this[plural ? 'pluralParts' : 'singularParts'];
     }
 
+    requiredMorphemesPresent(pronoun, counter = 0) {
+        return this.parts(pronoun, counter).filter(part => part.variable)
+            .every(part => pronoun.getMorpheme(part.str, counter) != null);
+    }
+
     format(pronoun) {
         return capitalise(this.parts(pronoun).map(part => {
             return part.variable ? pronoun.getMorpheme(part.str) : part.str;

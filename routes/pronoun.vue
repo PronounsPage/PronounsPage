@@ -52,7 +52,7 @@
             </h2>
 
             <ul>
-                <li v-for="example in examples" class="my-1">
+                <li v-for="example in examples" v-if="example.requiredMorphemesPresent(selectedPronoun, counter)" class="my-1">
                     <Example :example="example" :pronoun="selectedPronoun" :counter="counter" pronunciation/>
                 </li>
             </ul>

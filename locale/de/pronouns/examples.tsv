@@ -1,5 +1,9 @@
 singular	plural	isHonorific
 {'pronoun_n} ist so süß.	{pronoun_n} sind so süß.	FALSE
 Ist das {possessive_m_n} Hund?		FALSE
+Heute hat {pronoun_n} {possessive_m_a} Apfel, {possessive_f_a} Birne und {possessive_n_a} Törtchen dabei.	Heute haben {pronoun_n} {possessive_m_a} Apfel, {possessive_f_a} Birne und {possessive_n_a} Törtchen dabei.	FALSE
+{'possessive_n_n} Kaninchen spielt mit {possessive_m_d} Hund.		FALSE
+Meine Lieblingsfarbe ist violett, {possessive_f_n} ist gelb.		FALSE
+Wir freuen uns {pronoun_g}.		FALSE
 Ich bin {pronoun_d} erst kürzlich begegnet.		FALSE
 Ich verstehe {pronoun_a} so gut.		FALSE
