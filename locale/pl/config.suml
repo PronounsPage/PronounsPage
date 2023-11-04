@@ -1013,6 +1013,16 @@ links:
             url: 'https://styl.interia.pl/spoleczenstwo/news-nie-jestesmy-kobietami-ani-mezczyznami-osoby-niebinarne-walc,nId,6898437'
             headline: '“Nie jesteśmy kobietami ani mężczyznami”. Osoby niebinarne walczą o uznanie ich tożsamości'
             extra: ' – <strong>Interia</strong>'
+        -
+            icon: 'newspaper'
+            url: 'https://www.vogue.pl/a/jak-nowoczesnie-mowic-o-kwestiach-plci-i-spolecznosci-lgbt'
+            headline: 'Lekcja polskiego: Jak nowocześnie mówić o kwestiach płci i społeczności LGBT+?'
+            extra: ' – Archie dla <strong>Vogue</strong>'
+            quote: >
+                Terminy czy słowa nie są złe w oczywisty sposób, często się dezaktualizują, zmieniają intencje rozmówców
+                i ranią – mówi Archie Pałka (on-ono/jego), osoba trenerska w grupie Stonewall i osoba członkowska
+                kolektywu Rada Języka Neutralnego, odpowiedzialnego m.in. za zaimki.pl. W kolejnym odcinku
+                językowego cyklu „Lekcja polskiego” podpowiada, jak nowocześnie rozmawiać o kwestiach LGBT+.
     mediaMentions:
         -
             icon: 'newspaper'
