@@ -11,10 +11,11 @@ export class ExamplePart {
 }
 
 export class Example {
-    constructor(singularParts, pluralParts, isHonorific = false) {
+    constructor(singularParts, pluralParts, isHonorific = false, comprehensive = false) {
         this.singularParts = singularParts;
         this.pluralParts = pluralParts;
         this.isHonorific = isHonorific;
+        this.comprehensive = comprehensive;
     }
 
     static parse(str) {
