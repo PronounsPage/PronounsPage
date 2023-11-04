@@ -21,6 +21,23 @@ export const getPronoun = (pronouns, id) => {
     return addAliasesToPronouns(pronouns)[id];
 }
 
+const conditionalKeyPlaceHolder = /#\/([^/]+)\/(\w+)?#/;
+const unconditionalKeyPlaceholder = /#/g;
+
+const buildMorphemeFromTemplate = (key, template) => {
+    const variants = template.split('|');
+    for (const variant of variants) {
+        const conditionalMatch = variant.match(conditionalKeyPlaceHolder);
+        if (conditionalMatch) {
+            if (key.match(new RegExp(conditionalMatch[1], conditionalMatch[2]))) {
+                return variant.replace(conditionalKeyPlaceHolder, key);
+            }
+        } else {
+            return variant.replace(unconditionalKeyPlaceholder, key);
+        }
+    }
+};
+
 const buildPronounFromTemplate = (key, template) => {
     return new Pronoun(
         key,
@@ -29,7 +46,7 @@ const buildPronounFromTemplate = (key, template) => {
         buildDict(function*(morphemes) {
             for (let k in morphemes) {
                 if (morphemes.hasOwnProperty(k)) {
-                    yield [k, morphemes[k].replace(/#/g, key)];
+                    yield [k, buildMorphemeFromTemplate(key, morphemes[k])];
                 }
             }
         }, template.morphemes),
