@@ -739,6 +739,7 @@ links:
             icon: 'book'
             url: 'https://jakmowicolgbt.pl'
             headline: 'Poradnik „Jak pisać i mówić o osobach LGBT+”'
+            extra: ' – Yga Kostrzewa, Marcin Dzierżanowski, Grzegorz Miecznikowski, Karolina Rogaska'
         -
             icon: 'book'
             url: 'https://kph.org.pl/wp-content/uploads/2016/04/Zdrowie-LGBT-_-Przewodnik-dla-kadry-medycznej.pdf'
@@ -1419,6 +1420,13 @@ links:
             icon: 'book'
             url: 'https://jakmowicolgbt.pl'
             headline: 'Poradnik „Jak pisać i mówić o osobach LGBT+”'
+            extra: ' – Yga Kostrzewa, Marcin Dzierżanowski, Grzegorz Miecznikowski, Karolina Rogaska'
+            quote: >
+                Jeśli nie masz możliwości bezpośredniego skontaktowania się z osobą, o której piszesz
+                artykuł/przygotowujesz reportaż, warto użyć neutratywów – czyli form, które nie określają tożsamości.
+                Na przykład zamiast „lekarza” użyj określenia „osoba lekarska”, zamiast „aktywistka” – „osoba aktywistyczna”.
+                W ten sposób nie wpadniesz w „binarną pułapkę”, a osoba, o której piszesz/mówisz nie poczuje się
+                zaszufladkowana i urażona (więcej pomocnych informacji: www.zaimki.pl).
         -
             icon: 'b:facebook'
             url: 'https://www.facebook.com/6kolorowgierwideo/photos/a.101447011804889/257805982835657/'
@@ -1617,7 +1625,23 @@ links:
             quote: >
                 Na stronie staramy się korzystać z języka neutralnego płciowo według wskazówek opracowanych
                 przez autorza strony zaimki.pl (jeżeli koncept jest dla ciebie nowy, zachęcamy cię do zapoznania się z nim na ich stronie).
-
+        -
+            icon: 'newspaper'
+            url: 'https://www.kajmanzzaokladki.pl/2021/03/23/julki-i-konserwy-slowo-o-wspolczesnej-polszczyznie/'
+            headline: 'Krótki szkic o współczesnej polszczyźnie'
+            extra: ' – Kajman zza okładki'
+            quote: >
+                Ze wszystkich powyższych przykładów wyłania się dosyć mroczna wizja dzisiejszej polszczyzny – 
+                jako narzędzia walki politycznej oraz młota na nielubiane grupy społeczne. 
+                Współczesny język polski ma jednak inną, o wiele bardziej pozytywną stronę. 
+                Jako jej reprezentacja może posłużyć szereg tworzonych przez internautów słowników, 
+                które zawierają wyrazy neutralne płciowo, a więc przyjazne osobom niebinarnym oraz transpłciowym. 
+                Gromadzą one „neutratywy” (neutralne rodzaje słów nacechowanych płciowo, np. „aferzyszcze” zamiast „aferzysty/aferzystki”), 
+                „dukatywy” (postpłciowe formy tworzone przez Jacka Dukaja na potrzeby powieści fantastycznych, np. „twórcu” zamiast „twórcy/twórczyni”) 
+                i „osobatywy” (połączenia wyrazu „osoba” z częściami mowy, np. „osoba gotująca” zamiast „kucharza/kucharki”).
+                Używanie tego rodzaju form czyni polszczyznę bardziej inkluzywną, otwartą dla mniejszości. 
+                Używamy języka polskiego na co dzień, więc próby przystosowania go do potrzeb coraz bardziej widocznych
+                w społeczeństwie osób niebinarnych i transpłciowych jest krokiem w stronę stworzenia języka, w którym odnajdzie się każdy.
     recommended:
         -
             icon: 'isjp.svg'
