@@ -742,14 +742,23 @@ profile:
             reportarte por acoso si tu decides agregar cosas negativas sobre ellxs. Si la conexión de tu círculo es
             mutua, este será marcado con [s:shield-check].
         relationship: 'Relación (p. ej. "pareja", "mejor amigx")'
-
+    backup:
+        header: 'Copia de seguridad de tarjetas'
+        export:
+            action: 'Generar copia de seguridad'
+            success: 'Se está generando un archivo de copia de seguridad; la descarga debería comenzar en breve'
+        import:
+            action: 'Restaurar copia de seguridad'
+            success: '¡Tu copia de seguridad fue restaurada exitosamente! La página se actualizará ahora.'
+        error:
+            signature: 'Firma no válida, no se puede verificar la integridad del archivo'
 
 share: 'Compartir'
 
 crud:
     approve: 'Aprobar'
     hide: 'Esconder'
-    remove: 'Quitar'
+    remove: 'Eliminar'
     removeConfirm: '¿Confirmas que quieres quitar este ítem?'
     edit: 'Editar'
     add: 'Añadir'
