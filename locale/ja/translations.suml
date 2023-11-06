@@ -1020,6 +1020,7 @@ calendar:
     link: 'リンク'
     full: 'カレンダー全体を見る'
 
-ukraine:
-    header: '私たちはウクライナを支援します。'
-    link: '{https://supportukrainenow.org/translate-and-share-this/local-versions/jp=支援をする方法はこちら}'
+supportBanners:
+    ukraine:
+        header: '私たちはウクライナを支援します。'
+        link: '{https://supportukrainenow.org/translate-and-share-this/local-versions/jp=支援をする方法はこちら}'

@@ -1130,6 +1130,7 @@ calendar:
     onlyFirstDays: 'versão somente com os primeiros dias de longos eventos marcados'
     start: 'começo'
 
-ukraine:
-    header: 'Nós estamos com a Ucrânia.'
-    link: '{https://supportukrainenow.org/translate-and-share-this/portuguese=Aqui você pode saber como ajudar o povo ucraniano também.}'
+supportBanners:
+    ukraine:
+        header: 'Nós estamos com a Ucrânia.'
+        link: '{https://supportukrainenow.org/translate-and-share-this/portuguese=Aqui você pode saber como ajudar o povo ucraniano também.}'

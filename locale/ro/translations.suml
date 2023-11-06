@@ -1691,9 +1691,10 @@ calendar:
     full: 'Calendar complet'
     onlyFirstDays: 'versiune doar cu primele zile ale evenimentelor lungi marcate'
 
-ukraine:
-    header: 'Ținem cu Ucraina.'
-    link: '{https://supportukrainenow.org/translate-and-share-this/romanian=Iată cum o poți ajuta.}'
+supportBanners:
+    ukraine:
+        header: 'Ținem cu Ucraina.'
+        link: '{https://supportukrainenow.org/translate-and-share-this/romanian=Iată cum o poți ajuta.}'
 
 seo:
     keywords:

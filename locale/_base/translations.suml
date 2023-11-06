@@ -1506,6 +1506,9 @@ calendar:
     onlyFirstDays: 'version with only the first days of long events marked'
     start: 'start'
 
-ukraine:
-    header: 'We stand with Ukraine.'
-    link: '{https://supportukrainenow.org=Here''s how you can support it.}'
+supportBanners:
+    ukraine:
+        header: 'We stand with Ukraine.'
+        link: '{https://supportukrainenow.org=Here''s how you can support it.}'
+    gaza:
+        header: 'We condemn Israeli war crimes in Gaza.'

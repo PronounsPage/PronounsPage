@@ -1222,9 +1222,10 @@ calendar: # TODO
     link: 'Länk'
     full: 'Fullständig kalender'
 
-ukraine:
-    header: 'Vi står med Ukraina.'
-    link: '{https://supportukrainenow.org/translate-and-share-this/local-versions/sweden=Så här kan du hjälpa dem.}'
+supportBanners:
+    ukraine:
+        header: 'Vi står med Ukraina.'
+        link: '{https://supportukrainenow.org/translate-and-share-this/local-versions/sweden=Så här kan du hjälpa dem.}'
 
 translationMode:
     header: 'Översättningsläge'

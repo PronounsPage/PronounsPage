@@ -1036,7 +1036,8 @@ calendar: # TODO
     start: '开始'
     onlyFirstDays: '仅标记了长事件的第一天的版本'
 
-ukraine:
-    header: '我們支持烏克蘭。'
-    link: '{https://supportukrainenow.org/translate-and-share-this/local-versions/tw=點擊獲得援助信息}'
+supportBanners:
+    ukraine:
+        header: '我們支持烏克蘭。'
+        link: '{https://supportukrainenow.org/translate-and-share-this/local-versions/tw=點擊獲得援助信息}'
 

@@ -2153,9 +2153,12 @@ calendar:
     onlyFirstDays: 'wersja, gdzie zaznaczony jest tylko pierwszy dzień długich wydarzeń'
     start: 'pierwszy dzień'
 
-ukraine:
-    header: 'Solidaryzujemy się z Ukrainą.'
-    link: '{https://supportukrainenow.org/translate-and-share-this/jak-pomc-ukrainie-znajdujc-si-poza-jej-granicami=Tutaj znajdziesz informacje, jak ją wesprzeć.}'
+supportBanners:
+    ukraine:
+        header: 'Solidaryzujemy się z Ukrainą.'
+        link: '{https://supportukrainenow.org/translate-and-share-this/jak-pomc-ukrainie-znajdujc-si-poza-jej-granicami=Tutaj znajdziesz informacje, jak ją wesprzeć.}'
+    gaza:
+        header: 'Potępiamy izraelskie zbrodnie wojenne w Gazie.'
 
 isjp:
     header: 'Inkluzywny Słownik Języka Polskiego'

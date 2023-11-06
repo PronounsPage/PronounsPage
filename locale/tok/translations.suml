@@ -1126,6 +1126,7 @@ calendar:
     link: 'Link'
     full: 'Full calendar'
 
-ukraine:
-    header: 'ma Ukawina o wawa.'
-    link: '{https://supportukrainenow.org=o wawa e ona.}'
+supportBanners:
+    ukraine:
+        header: 'ma Ukawina o wawa.'
+        link: '{https://supportukrainenow.org=o wawa e ona.}'

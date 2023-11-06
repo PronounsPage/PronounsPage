@@ -28,7 +28,7 @@
             </section>
         </template>
 
-        <UkraineBanner class="mb-4"/>
+        <SupportBanners class="mb-4"/>
 
         <section>
             <h2>

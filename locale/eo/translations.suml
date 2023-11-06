@@ -954,7 +954,3 @@ calendar:
         list: 'Events list'
     link: 'Link'
     full: 'Full calendar'
-
-ukraine:
-    header: 'We stand with Ukraine.'
-    link: '{https://supportukrainenow.org=Here''s how you can support it.}'

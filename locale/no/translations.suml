@@ -1037,6 +1037,7 @@ calendar:
     link: 'Lenke'
     full: 'Full kalender'
 
-ukraine:
-    header: 'Vi står sammen med det ukrainske folket.'
-    link: '{https://supportukrainenow.org/=Slik kan du bidra.}'
+supportBanners:
+    ukraine:
+        header: 'Vi står sammen med det ukrainske folket.'
+        link: '{https://supportukrainenow.org/=Slik kan du bidra.}'

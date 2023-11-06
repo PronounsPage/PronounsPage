@@ -899,6 +899,7 @@ calendar:
     link: 'Atadijo'
     full: 'Kalendario kompleto'
 
-ukraine:
-    header: 'Somos solidaries kon Ukrania.'
-    link: '{https://supportukrainenow.org/translate-and-share-this/formas-reales-de-ayudar-a-ucrania-como-extranjero=Aki puedes ver komo arrimar.}'
+supportBanners:
+    ukraine:
+        header: 'Somos solidaries kon Ukrania.'
+        link: '{https://supportukrainenow.org/translate-and-share-this/formas-reales-de-ayudar-a-ucrania-como-extranjero=Aki puedes ver komo arrimar.}'

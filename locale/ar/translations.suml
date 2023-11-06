@@ -1271,6 +1271,7 @@ calendar:
     onlyFirstDays: 'الإصدار الذي يحتوي على الأيام الأولى فقط من الأحداث الطويلة على اليومية'
     start: 'ابدأ/ي'
 
-ukraine:
-    header: 'نحن نقف مع أوكرانيا.'
-    link: '{https://supportukrainenow.org=إليك كيف يمكنك تقديم الدعم.}'
+supportBanners:
+    ukraine:
+        header: 'نحن نقف مع أوكرانيا.'
+        link: '{https://supportukrainenow.org=إليك كيف يمكنك تقديم الدعم.}'

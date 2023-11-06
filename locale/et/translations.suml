@@ -1459,6 +1459,7 @@ calendar:
     link: 'Link'
     full: 'Full calendar'
 
-ukraine:
-    header: 'Oleme Ukraina poolt.'
-    link: '{https://supportukrainenow.org=Siit näed, kuidas neid toetada.}'
+supportBanners:
+    ukraine:
+        header: 'Oleme Ukraina poolt.'
+        link: '{https://supportukrainenow.org=Siit näed, kuidas neid toetada.}'

@@ -1307,6 +1307,7 @@ calendar:
     link: 'Link'
     full: 'Calendario completo'
 
-ukraine:
-    header: 'Noi siamo dalla parte dell’Ucraina.'
-    link: '{https://supportukrainenow.org=Ecco come puoi supportarla.}'
+supportBanners:
+    ukraine:
+        header: 'Noi siamo dalla parte dell’Ucraina.'
+        link: '{https://supportukrainenow.org=Ecco come puoi supportarla.}'

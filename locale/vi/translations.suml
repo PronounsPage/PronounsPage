@@ -1453,6 +1453,7 @@ calendar:
     start: 'khởi điểm'
     onlyFirstDays: 'phiên bản chỉ có những ngày đầu tiên của các sự kiện dài được đánh dấu'
 
-ukraine:
-    header: 'Chúng tôi luôn sát cánh với Ukraine trong thời điểm hoạn nạn.'
-    link: '{https://supportukrainenow.org=Hãy giúp đỡ họ nếu bạn có thể.}'
+supportBanners:
+    ukraine:
+        header: 'Chúng tôi luôn sát cánh với Ukraine trong thời điểm hoạn nạn.'
+        link: '{https://supportukrainenow.org=Hãy giúp đỡ họ nếu bạn có thể.}'

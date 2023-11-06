@@ -1079,7 +1079,8 @@ calendar:
     link: 'Link'
     full: 'Ganzer Kalender'
 
-ukraine:
-    header: 'Wir stehen der Ukraine bei.'
-    link: >
-        {https://supportukrainenow.org/translate-and-share-this/konkrete-mglichkeiten-wie-man-der-ukraine-als-auslnder-helfen-kann=Wie du mithelfen kannst.}
+supportBanners:
+    ukraine:
+        header: 'Wir stehen der Ukraine bei.'
+        link: >
+            {https://supportukrainenow.org/translate-and-share-this/konkrete-mglichkeiten-wie-man-der-ukraine-als-auslnder-helfen-kann=Wie du mithelfen kannst.}

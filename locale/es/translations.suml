@@ -1300,6 +1300,7 @@ translationMode:
     logIn: 'Debes iniciar sesión para proponer traducciones.'
     commit: 'Cometer cambios'
 
-ukraine:
-    header: 'Somos solidaries con Ucrania.'
-    link: '{https://supportukrainenow.org/translate-and-share-this/formas-reales-de-ayudar-a-ucrania-como-extranjero=Aquí puedes ver cómo apoyar.}'
+supportBanners:
+    ukraine:
+        header: 'Somos solidaries con Ucrania.'
+        link: '{https://supportukrainenow.org/translate-and-share-this/formas-reales-de-ayudar-a-ucrania-como-extranjero=Aquí puedes ver cómo apoyar.}'
