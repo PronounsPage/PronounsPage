@@ -26,9 +26,9 @@
                 </div>
                 <CalendarBanner link/>
             </section>
-        </template>
 
-        <SupportBanners class="mb-4"/>
+            <SupportBanners class="mb-4"/>
+        </template>
 
         <section>
             <h2>
@@ -40,6 +40,8 @@
             <AdPlaceholder :phkey="['content-0', 'content-mobile-0']"/>
 
             <CardsBanner/>
+
+            <SupportBanners  v-if="!$te('home.welcome')" class="mb-4"/>
 
             <CalendarBanner v-if="!$te('home.welcome')" link/>
         </section>
