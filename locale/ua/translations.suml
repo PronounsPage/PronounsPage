@@ -1410,3 +1410,5 @@ supportBanners:
     ukraine:
         header: 'Ми підтримуємо Україну.'
         link: '{https://dou.ua/lenta/articles/stand-with-ukraine/=Ось як Ви можете допомогти!}'
+    gaza:
+        header: 'Ми засуджуємо воєнні злочини Ізраїлю в Газі.'
