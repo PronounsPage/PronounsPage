@@ -8,8 +8,8 @@
                 <T>pronouns.intro</T><T>quotation.colon</T>
             </span>
             <div v-if="config.pronouns.comprehensive" class="btn-group" role="group">
-                <button :class="['btn btn-sm', !comprehensive ? 'btn-primary' : 'btn-outline-primary']" @click="comprehensive = false">simple</button>
-                <button :class="['btn btn-sm', comprehensive ? 'btn-primary' : 'btn-outline-primary']" @click="comprehensive = true">comprehensive</button>
+                <button :class="['btn btn-sm', !comprehensive ? 'btn-primary' : 'btn-outline-primary']" @click="comprehensive = false""><T>pronouns.comprehensive.simple</T></button>
+                <button :class="['btn btn-sm', comprehensive ? 'btn-primary' : 'btn-outline-primary']" @click="comprehensive = true"><T>pronouns.comprehensive.comprehensive</T></button>
             </div>
             <div v-if="nameOptions.length > 1" class="btn-group" role="group">
                 <button :class="['btn btn-sm', counterSpeed === 0 ? 'btn-primary' : 'btn-outline-primary']" @click="counterPause"><Icon v="pause"/></button>
