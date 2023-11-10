@@ -1,6 +1,6 @@
 <template>
     <span>
-        <span v-for="part in example[(example.isHonorific ? pronoun.isPluralHonorific(counter) : pronoun.isPlural(counter)) ? 'pluralParts' : 'singularParts']">
+        <span v-for="part in example.parts(pronoun, counter)">
             <strong v-if="part.variable"><Spelling escape :text="pronoun.getMorpheme(part.str, counter)"/></strong>
             <span v-else><Spelling :text="part.str"/></span>
         </span>

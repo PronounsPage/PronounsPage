@@ -7,6 +7,10 @@
                 <Icon v="tag"/>
                 <T>pronouns.intro</T><T>quotation.colon</T>
             </span>
+            <div v-if="config.pronouns.comprehensive" class="btn-group" role="group">
+                <button :class="['btn btn-sm', !comprehensive ? 'btn-primary' : 'btn-outline-primary']" @click="comprehensive = false""><T>pronouns.comprehensive.simple</T></button>
+                <button :class="['btn btn-sm', comprehensive ? 'btn-primary' : 'btn-outline-primary']" @click="comprehensive = true"><T>pronouns.comprehensive.comprehensive</T></button>
+            </div>
             <div v-if="nameOptions.length > 1" class="btn-group" role="group">
                 <button :class="['btn btn-sm', counterSpeed === 0 ? 'btn-primary' : 'btn-outline-primary']" @click="counterPause"><Icon v="pause"/></button>
                 <button :class="['btn btn-sm', counterSpeed === 3000 ? 'btn-primary' : 'btn-outline-primary']" @click="counterSlow"><Icon v="play"/></button>
@@ -48,7 +52,7 @@
             </h2>
 
             <ul>
-                <li v-for="example in examples" class="my-1">
+                <li v-for="example in examples" v-if="example.requiredMorphemesPresent(selectedPronoun, counter) && (!example.comprehensive || comprehensive)" class="my-1">
                     <Example :example="example" :pronoun="selectedPronoun" :counter="counter" pronunciation/>
                 </li>
             </ul>
@@ -69,7 +73,7 @@
 
         <AdPlaceholder :phkey="['content-0', 'content-mobile-0']"/>
 
-        <GrammarTables :selectedPronoun="selectedPronoun" :counter="counter"/>
+        <GrammarTables :selectedPronoun="selectedPronoun" :comprehensive="comprehensive" :counter="counter"/>
 
         <AdPlaceholder :phkey="['content-1', 'content-mobile-1']"/>
 
@@ -191,6 +195,24 @@
             },
         },
         computed: {
+            comprehensive: {
+                get() {
+                    return this.$route.query.hasOwnProperty(this.config.pronouns.comprehensive);
+                },
+                set(value) {
+                    if (value == this.comprehensive) {
+                        // prevent warning that $router.replace has no effect
+                        return;
+                    }
+                    let query = Object.assign({}, this.$route.query);
+                    if (value) {
+                        query[this.config.pronouns.comprehensive] = null;
+                    } else {
+                        delete query[this.config.pronouns.comprehensive];
+                    }
+                    this.$router.replace({ query })
+                }
+            },
             sourceLibrary() {
                 return new SourceLibrary(this.sources);
             },
