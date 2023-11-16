@@ -1,7 +1,7 @@
 <template>
     <span>
         <span v-for="part in example.parts(pronoun, counter)">
-            <strong v-if="part.variable"><Spelling escape :text="pronoun.getMorpheme(part.str, counter)"/></strong>
+            <strong v-if="part.variable"><Morpheme :pronoun="pronoun" :morpheme="part.str" :counter="counter"/></strong>
             <span v-else><Spelling :text="part.str"/></span>
         </span>
         <small v-if="link">

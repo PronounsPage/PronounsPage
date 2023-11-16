@@ -1,6 +1,6 @@
 <template>
     <span>
-        {{prepend}}{{ pronoun.getMorpheme(morpheme, counter) }}{{append}}
+        <Morpheme :pronoun="pronoun" :morpheme="morpheme" :counter="counter" :prepend="prepend" :append="append"/>
         <span v-if="config.pronunciation.enabled && pronoun.pronounceable && pronoun.getPronunciation(morpheme, counter) && !pronoun.getPronunciation(morpheme, counter).startsWith('=')" class="text-muted">
             /{{prependPr}}{{pronoun.getPronunciation(morpheme, counter)}}{{appendPr}}/
         </span>
