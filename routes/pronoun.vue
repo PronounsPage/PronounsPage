@@ -19,7 +19,7 @@
             <div class="alert alert-primary">
                 <h2 class="text-center mb-0">
                     <template v-if="nameOptions.length === 1">
-                        <strong><Spelling :text="selectedPronoun.name(glue)"/></strong><small v-if="selectedPronoun.smallForm">/<Spelling :text="selectedPronoun.morphemes[selectedPronoun.smallForm]"/></small>
+                        <strong><Spelling escape :text="selectedPronoun.name(glue)"/></strong><small v-if="selectedPronoun.smallForm">/<Spelling :text="selectedPronoun.morphemes[selectedPronoun.smallForm]"/></small>
                     </template>
                     <template v-else>
                         <template v-for="(nameOption, i) in nameOptions">

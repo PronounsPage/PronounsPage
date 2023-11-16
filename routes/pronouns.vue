@@ -67,7 +67,7 @@
                             </div>
                             <div class="alert alert-primary">
                                 <p class="h3 mb-0 text-center">
-                                    <Spelling :text="selectedPronoun.name(glue)"/>
+                                    <Spelling escape :text="selectedPronoun.name(glue)"/>
                                     <template v-if="!config.pronouns.disableDescriptions">
                                         <br/>
                                         <input v-model="selectedPronoun.description"
