@@ -6,6 +6,7 @@ export const state = () => ({
     user: null,
     preToken: null,
     spelling: null,
+    highlightedMorpheme: null,
     darkMode: false,
     translationModeVisible: false,
     translationMode: false,
@@ -44,6 +45,9 @@ export const mutations = {
     },
     setSpelling(state, spelling) {
         state.spelling = spelling;
+    },
+    highlightMorpheme(state, morpheme) {
+        state.highlightedMorpheme = morpheme;
     },
     setDarkMode(state, isDark) {
         state.darkMode = isDark;
