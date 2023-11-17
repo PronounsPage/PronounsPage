@@ -40,7 +40,7 @@ export class Example {
     }
 
     parts(pronoun, counter = 0) {
-        const plural = this.isHonorific ? pronoun.pluralHonorific[counter] : pronoun.plural[counter];
+        const plural = this.isHonorific ? pronoun.isPluralHonorific(counter) : pronoun.isPlural(counter);
         return this[plural ? 'pluralParts' : 'singularParts'];
     }
 
