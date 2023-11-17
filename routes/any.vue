@@ -2,9 +2,12 @@
     <Page>
     <NotFound v-if="pronounGroups === undefined"/>
     <div v-else>
-        <h2>
-            <Icon v="tag"/>
-            <T>pronouns.intro</T><T>quotation.colon</T>
+        <h2 class="d-flex justify-content-between">
+            <span>
+                <Icon v="tag"/>
+                <T>pronouns.intro</T><T>quotation.colon</T>
+            </span>
+            <ComprehensiveSwitch @update:comprehensive="updated => comprehensive = updated"/>
         </h2>
 
         <section>
@@ -31,7 +34,7 @@
             </h2>
 
             <ul>
-                <li v-for="example in examples" class="my-1">
+                <li v-for="example in examples" v-if="!example.comprehensive || comprehensive" class="my-1">
                     <Example :example="example" :pronoun="randomPronoun()" link/>
                 </li>
             </ul>
@@ -76,6 +79,8 @@
                 examples,
                 groupKey,
                 pronounGroups,
+
+                comprehensive: false,
             }
         },
         head() {
