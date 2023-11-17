@@ -246,7 +246,7 @@ contact:
         sina wile e sona la, nanpa wan la o lukin e {/faq=lipu pi sona suli}. sona wile li lon ala la o toki tawa mi.
     technical: >
         sina wile ala wile e sona ilo? anu la sina lukin e <strong>pakala</strong>? wile la o toki tawa mi mute. nimi
-        sina en ijo mute pi wile sina o lon toki. <strong>o toki mute.</strong> mi wile sona e ni: sitelen pakala li toki e
+        sina en ijo mute pi wile sina o lon toki. <strong>o toki mute.<strong>mi wile sona e ni: sitelen pakala li toki e
         seme? sina lon ilo lili anu ilo suli anu seme? sina lukin e ilo ni kepeken nasin seme? mi wile e pakala sama la
         mi o seme? sina ken ala ken pana e sitelen? ken la, namako ilo li pakala e lipu ni. wile la <strong>sina ken
         weka</strong> e namako ilo. ken la, ni li pona e pakala.
@@ -255,9 +255,8 @@ contact:
         mi toki ala tawa jan ike.
         sina pali e toki ike sina kepeken tenpo lili, taso mi weka e toki sina e sina kepeken tenpo lili lili.
     language: >
-        We're an international team – people who created a specific language version
-        might not be the same people who will read your message.
-        So, if possible, we'd appreciate, if you contacted us in <strong>English or Polish</strong>.
+        mi mute li tan ma mute li toki e toki mute. sina toki tawa mi mute la ken la toki sina li kama tawa jan pi toki
+        pona ala. ni la, mi wile e ni: o toki tawa mi mute kepeken <strong>toki Inli anu toki Posuka.</strong>
     team:
         name: 'kulupu pi nasin toki pi kule jan ale'
         nameShort: 'kulupu pi nasin toki'
@@ -324,6 +323,8 @@ contact:
                 lipu "To Do" la jan ala li pali e ona la sina wile pali la o toki e wile o pali a! sina wile sona e ijo
                 la o toki.
             footer: 'o pali tawa ilo lipu'
+        design:
+            header: 'nasin sitelen pi lipu ni'
 
 support:
     header: 'o pana e mani'
@@ -571,6 +572,7 @@ footer:
     using: >
         lipu ni li kepeken sitelen kule {https://www.gradientmagic.com/=gradientmagic.com} li kepeken sitelen pilin
         {https://fonts.google.com/noto/specimen/Noto+Color+Emoji=Noto Color Emoji}
+    source: 'toki ilo'
     links: 'o toki tawa mi'
     legal: 'toki pi nasin lawa'
     financial: 'Financial transparency'
@@ -812,9 +814,7 @@ table:
     more: 'Show more'
 
 api:
-    header: 'Public API'
-    example: 'Example'
-    query: 'Query string parameters'
+    header: 'nasin pi toki ilo (jan ale li ken kepeken ni)'
 
 quotation:
     start: '“'
@@ -824,7 +824,7 @@ quotation:
 localise:
     shorter: 'o pana e toki sina'
     short: 'o pali e lipu ni pi toki sina'
-    long: 'sina wile ala wile pali e lipu ni lon toki sina? wile la pona a! o lukin e'
+    long: 'sina wile ala wile pali e lipu ni lon toki sina? wile la pona a! o tawa'
     longLink: 'lipu ni a!'
 
 images:
@@ -1136,3 +1136,5 @@ supportBanners:
     ukraine:
         header: 'ma Ukawina o wawa.'
         link: '{https://supportukrainenow.org=o wawa e ona.}'
+    gaza:
+        header: 'ma Isale li jaki lon ma Kasa. ni li ike tawa mi.'
