@@ -7,3 +7,5 @@ Meine Lieblingsfarbe ist violett, {possessive_f_n} ist gelb.		FALSE	TRUE
 Wir freuen uns {pronoun_g}.		FALSE	TRUE
 Ich bin {pronoun_d} erst kürzlich begegnet.		FALSE	FALSE
 Ich verstehe {pronoun_a} so gut.		FALSE	FALSE
+{'article_n} Einzige, {article_a} ich kenne, {article_d} wir noch einen Gefallen schulden.	{'article_n} Einzigen, {article_a} ich kenne, {article_d} wir noch einen Gefallen schulden.	FALSE	TRUE
+{'demonstrative_n} Studierende kennt alle Lösungen {possessive_f_g} Übungsaufgabe.	{'demonstrative_n} Studierende kennen alle Lösungen {possessive_f_g} Übungsaufgabe.	FALSE	TRUE
