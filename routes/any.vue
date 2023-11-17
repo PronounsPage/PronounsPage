@@ -35,7 +35,7 @@
 
             <ul>
                 <li v-for="example in examples" v-if="!example.comprehensive || comprehensive" class="my-1">
-                    <Example :example="example" :pronoun="randomPronoun()" link/>
+                    <Example :example="example" :pronoun="randomPronounForExample(example)" link/>
                 </li>
             </ul>
         </section>
@@ -103,9 +103,10 @@
             }
         },
         methods: {
-            randomPronoun() {
-                const keys = Object.keys(this.pronounsChoice);
-                return this.pronounsChoice[keys[keys.length * Math.random() << 0]];
+            randomPronounForExample(example) {
+                const suitablePronouns = Object.values(this.pronounsChoice)
+                    .filter(pronoun => example.requiredMorphemesPresent(pronoun));
+                return suitablePronouns[suitablePronouns.length * Math.random() << 0];
             },
         }
     }
