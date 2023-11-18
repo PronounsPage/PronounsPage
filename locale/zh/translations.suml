@@ -13,25 +13,26 @@ home:
     why: '代詞是什麼意思？'
     about:
         - >
-            每個人都有代詞。 這是我們用來代替名字。
-            大部分人都用 {/他=“他/你”} 和 {/她=“她/你”} ，所以我們會根據人的外表自動假定要使用哪個。
-            但這實際上不是那麼簡單...
+            代詞是在基本文法中代替名字的詞語。
+            大部份人都使用 {/他=“他/你”} 和 {/她=“她/你”}，
+            所以我們通常也會根據其樣貌而自動假定使用哪一個代詞。
+            然而，這與生活中每一件事情都一樣，實際上並不是那麼簡單。
         - >
-            性別很複雜，有些人“看起來不像”他們的性別。
-            人家喜歡的代詞跟我們想像的不一樣。
-            有些人不適合當“男性”或“女性”，而更喜歡中性的語言。
+            性別是一個不簡單的話題。有些人「看起來不像」他們的真正的性別，喜歡的代詞亦可能跟我們想像的不一樣。
+            有些人不喜歡被稱為「男性」或「女性」而更喜歡較中性的語言。
         - >
-            這個工具可以讓你分享你的代詞，加上例句，
-            這樣你就可以讓別人看你喜歡他們怎麼叫你。
+            本網站的工具可以讓你分享你的代詞，並加上例句。
+            這樣，你就可以讓別人知道你想如何被稱呼。
         - >
-            為什麼這很重要？ 因為我們重視簡單的人類體面。
-            如果你覺得“昶左”比較好聽，你也不會故意把“李強”叫成“昶左”。
-            如果“昶左”是他的出生證明中的名字，
-            但他絕對討厭“昶左”並且更喜歡使用“李強”，你也不會把他叫成“昶左”。
-            代詞是同一個故事 -
-            如果你不想對某人無禮，請你使用正確的代詞。
-            唯一的區別是我們通常知道名字，但不知道代詞。
-            我們給自己介紹一個名字，而不是代詞。讓我們改變這種想法！
+            我們重視基本的人類體面，所以我們亦應尊重代詞的選擇。
+            比方説，如果你覺得「昶左」這個名字比較好聽，你也不會故意把一個叫「李強」的人叫成「昶左」。
+            另一方面，如果「昶左」是某人的出生證明中的名字，但他絕對討厭人們叫他那個名字，
+            並更喜歡使用「李強」，你也不會硬是叫他「昶左」。
+            使用代詞猶如使用名字一樣，唯一的區別是我們通常知道人們的名字，而不知道他們想用的代詞。
+            如果你不想對某人無禮，那請你使用他們喜歡的代詞。
+        - >
+            在介紹自己的時候，我們通常會説出自己的名字但會漏掉代詞。
+            在下一次同樣情況時，我們也不妨説出自己的代詞，讓其他人知道如何尊重我們。
     pronouns: '流行代詞的清單'
     generator:
         header: '生成器'
@@ -74,9 +75,9 @@ pronouns:
         header: '任何代詞'
         short: '任何'
         description: >
-            其實對很多人來說，別人用特定代詞來談論他們是非常重要的，
-            但其他人不介意別人怎麼叫他們，只要內容清楚在談論誰。
-        options: '查看選項 [share] {/pronouns= 這裡}.'
+            對不少人來説，以特定的代名詞來稱呼他們是十分重要的。
+            同時，亦有人並不在乎別人怎麼叫他們。
+        options: '[share] {/pronouns=查看選項}'
     others: '其他形式'
     othersRaw: '其他'
     or: '或'
@@ -102,21 +103,21 @@ sources:
     submit:
         header: '提交一個示例'
         action: '提交'
-        pronouns: '哪些代詞已經用過？'
-        pronounsInfo: '輸入最簡單的代詞，鏈接中的方式，例如 “他”, “她”, “祂&牠”'
+        pronouns: '哪些代詞在示例中出現？'
+        pronounsInfo: '以代詞鏈接中的方式輸入，例如 “他”, “她”, “祂&牠”'
         type: '資料來源類型'
         author: '作者'
         title: '標題'
         extra: '附加資料（翻譯者，刊物名稱）'
         year: '發布年份（中文版）'
         fragments: '碎片'
-        fragmentsInfo: 'You can mark the relevant pronouns using square brackets: “Then \[\[they]] saw how \[\[they]] did all of that to \[\[themselves]].”'  # TODO
+        fragmentsInfo: '代名詞可以半形中括號標記，如：「\[\[他]向\[\[她]]們打了一聲招呼。」'
         comment: '評論'
         link: '鏈接到內容'
         thanks: '感謝您的貢獻！'
         another: '提交另一個'
         moderation: '提交的內容必須先獲得批准才能發布。'
-        key: '鍵'
+        key: '鍵' # TODO
         keyInfo: '用於在語言版本之間連接源並與字典連接的標誌符'
         images: '意象'
         spoiler: '劇透內容'
@@ -136,8 +137,8 @@ nouns:
     pending: '條正等待審核'
     edit: '提出改變'
     edited: '提議改變'
-    editing: '您正在編輯現有條目'
-    empty: '沒有找到符合您條件的單詞'
+    editing: '正在編輯現有條目'
+    empty: '找不到符合條件的單詞'
 
     submit:
         action: '提交'
@@ -176,8 +177,6 @@ terminology:
         - >
             很多关于LGBTQ+社群的术语和词组在简体中文文本中以英语的形式被插入使用。
             我们想要展现一个这些词汇的术语表，描述它们的意思，提出它们的中文翻译。
-
-
         - >
             请记住身份标签本质上是主观和灵活的。
             本词典是社群找寻被最广泛接受的酷儿术语的定义的一次尝试，
@@ -215,7 +214,7 @@ faq:
                     {https://gender.wikia.org/wiki/Gender_Fluid=gender fluid},
                     {https://gender.wikia.org/wiki/Demigirl=demigirls},
                     {https://gender.wikia.org/wiki/Demiboy=demiboys},
-                    i {https://gender.wikia.org/wiki/Non-binary=and many many others}.
+                    {https://gender.wikia.org/wiki/Non-binary=and many many others}.
                 - >
                     Nonbinary isn't necessarily something “between” masculinity and femininity. More like “beyond”.
                     Nonbinary people don't have to be androgynous, don't have to use neutral pronouns, etc.
@@ -231,11 +230,11 @@ faq:
                 - >
                     “Strange pronouns” are just a matter of getting used to.
         how-to-know:
-            question: 'How do I know how to address someone?'
+            question: '如何知道怎樣稱呼他人？'
             answer:
                 - >
-                    You can just ask! Yes, it might be a bit awkward, but the more we do it, the less awkward it gets.
-                    If we can ask somebody their name, why not their pronouns?
+                    最簡單的方法就是直接詢問他們。當然初次做的時候未免會有尷尬的情況，但是只要我們經常做，這些感覺將會減少。
+                    我們在問他們的姓名的同時，亦可不妨問問他們想使用的代名詞。
                 - >
                     (Just please don't phrase it as “are you a boy or a girl?”.
                     This question implies that there's just two correct answers,
@@ -250,8 +249,7 @@ faq:
                     They might not be out among friends or coworkers yet, but among friends be comfortable living their truth.
                     Be mindful. You might for instance ask them “which pronouns should I use in front of your boss?”, etc.
                 - >
-                    Some people give multiple pronouns, eg. “{/he&she=he/she}” or “{/they&he=they/he}”.
-                    That means they like all of those forms. Usually, the first one is the preferred one.
+                    一些人會列出多個代詞（如{/他&她=他/她}。這代表你可以在列出的代詞任意選擇，但通常排第一的是最好的。
         who-uses-it:
             question: 'Does anyone even use that?'
             answer:
@@ -355,16 +353,11 @@ contact:
     authors: '網站的作者'
     language: '我們是一個國際性的團隊，您的信息不一定會被某一種語言版本的作者閲讀。如可能的話，請以<strong>英語</strong>或<strong>波蘭語</strong>聯絡我們。'
     team:
-        name: '中立語推行委員會'
+        name: '中立語推行委員會' # TODO: 中立語言推行委員會?
         nameShort: '委員會'
-        # TODO
-        # We are a queer collective dedicated to assembling, researching, shaping and promoting
-        # gender neutral and nonbinary language.
-        # We also support actions towards equality and social justice.
-        description:
-            - >
-                {https://pronouns.page=Pronouns.page} 及相關舉措
-                 由「中立語推行委員會」集體創建。
+        description: >
+            我們是一個主要針對性別中立和非二元語言的研究、塑造及推廣的酷兒組織。
+            我們亦支持平等權利和社會公義。
         logo: '集體的標誌是跨性別符號和象徵語言的講話泡泡的結合。'
         members: '成員'
         member: '集體中的成員'
@@ -405,8 +398,8 @@ user:
     tokenExpired: '令牌過期了。請刷新網站，然後再試一次。'
     login:
         help: '您可使用社交媒體按鈕或輸入您的電郵地址以登入或創建新的賬戶。' # TODO: and then confirm the code you will have received in your mailbox
-        placeholder: '電子郵件（如果您已經註冊了，可以用你的用戶名）'
-        action: '登錄'  # TODO 'Log in / register'
+        placeholder: '電子郵件/用戶名稱（只限已註冊的用戶）'
+        action: '登入/註冊'
         emailSent: '我們剛才通過電子郵件向您發送了一組6位數字代碼，請在此輸入。代碼有效期為15分鐘，並只可使用一次。'
         userNotFound: '找不到用戶。'
         email:
@@ -414,11 +407,11 @@ user:
             instruction: '如要確認您的電郵地址，請在網站中使用以下代碼：%code%'
             extra: '如果你您沒有要求這個代碼，請忽略此電郵。'
         why: >
-            註冊可以讓你管理你的卡（{/@example=像這個}）。
+            註冊可以讓您管理專屬於您的卡片，{/@example=例如這一張}。
         passwordless: '此網站不儲存任何密碼，{https://avris.it/blog/passwords-are-passé=點擊以獲得更多信息。}'
         instancePlaceholder: '伺服器'
         domainPlaceholder: '域名'
-        deprecated: '不建議使用'  # TODO: alternatively 不推薦使用 or 已過時 for closer meaning
+        deprecated: '已過時的登入方法'
         depreciationNotice: >
             這不是一個可靠的登入方式。
             <a href="%link%" target="_blank" rel="noopener">點擊此連結以獲得詳細資訊</a>。
@@ -467,8 +460,13 @@ user:
         disable: '停用多重驗證'
         disableConfirm: '您確定要停用多重驗證嗎？'
     qr:
-        header: 'QR碼'  # TODO: mainland: probably 二維碼 (also means 2d code, ambiguous)
+        header: 'QR/二維碼'
         download: '下載QR碼'
+    accountSwitch:
+        add: '新增賬戶'
+        helper: >
+            在同一個賬戶內，每一個語言只可有一張卡片。如果需要建立多於一張名片，如分開個人及工作用的卡片，您可創造多個獨立的賬戶。
+            在這裡新增的賬戶能夠隨意地切換。
 
 profile:
     description: '關於自己'
@@ -492,7 +490,7 @@ profile:
         detect: '自動偵測'
         publishArea: '在卡片中公開大洲'
         publishLocation: '在卡片中公開地域'
-        time: '今天在我的時區是%weekday%，現在是%time%'
+        time: '我的時間是%time%，%weekday%'
         approximate: '這只是一個粗略的位置'
         areas:
             Africa: '非洲'
@@ -569,7 +567,7 @@ profile:
         custom: '用戶自定義的圖示:'
 
     banner: >
-        您還可以使用我們的網站創建一張卡片，{/@example=例如這張卡片}，
+        您還可以使用本網站創建一張卡片（{/@example=例如這一張}），
         包含你的名字、代詞、驕傲旗幟、喜歡的詞等的卡片。
         然後你可以在你的簡歷或電子郵件頁腳中鏈接到它。
         只需在{/account=這裡創建一個帳戶}.
@@ -605,19 +603,32 @@ profile:
             required: '必須填寫關係'
         removeSelf:
             action: '刪除你自己'
-            confirm: '您確定要從@%username%的圈子中刪除您的個人資料嗎？'
+            confirm: '您確定要從@%username%的圈子中刪除自己嗎？'
     sensitive:
         header: '敏感內容警告'
         info: >
             一些在我們的{/terms=使用條款}中允許的內容可能不適合未成年人，或會勾起其他人的創傷等。
-            請使用此內容警告，以提示訪問您的卡片的人。
-
-        # TODO: add: Examples of CW could be “mention of alcohol”, “sexual innuendos”, “mention of a queerphobic situation”…
+            如您的卡片中有這些內容，請使用此警告，以提示訪問您的卡片的人。
         display: '繼續前往卡片'
         hide: '隱藏卡片'
         email:
             subject: '敏感內容警告已套用在您的卡片上'
             content: '一名管理員在您的卡片上套用了敏感內容警告。'
+    share:
+        customise: '自定義超連結'
+        local: '連結至此語言'
+        atAlternative: '使用 /u/ 鏈結'
+        pronouns: '包括代詞'
+    backup:
+        header: '卡片備份'
+        export:
+            action: '生成備份'
+            success: '我們正在為您的卡片製作備份。存有備份的檔案將會下載至您的裝置上。'
+        import:
+            action: '還原備份'
+            success: '成功還原備份，此頁面即將重新載入。'
+        error: 
+            signature: '由於檔案的簽署無效，我們無法核對此備份是否正確。'
 
 share: '分享'
 
@@ -679,7 +690,7 @@ authRequired:
     go: '進入登錄表格'
 
 confirm:
-    header: '您確定？'
+    header: '確定執行此操作？'
     yes: '是的，我肯定'
     no: '不，取消'
     ok: '好'
@@ -705,7 +716,7 @@ admin:
         confirmRole: '確定將@%username%的角色變更為"%role%"?'
 
 table:
-    empty: '空白……'
+    empty: '空空如也～'
     count: '計數'
     sort: '拖動排序'
     scrollUp: '滾動到頂部'
@@ -730,7 +741,7 @@ localise:
 
 images:
     upload:
-        instruction: '單擊此處或將您的照片拖到此處'
+        instruction: '將圖片拖到此處，或單擊上載'
         instructionShort: '上載'
 
 error:
@@ -760,13 +771,13 @@ ban:
     termsIntro: '根據我們的{/terms=服務條款}'
     # TODO
     appeal: >
-        Moderation is a complex and delicate subject. It's being done by volunteers who might not always agree with each other
-        or be aware of some issues. If you think your account didn't breach our {/terms=Terms of Service},
-        please contact us at {mailto:contact@pronouns.page=contact@pronouns.page} and we might get another look in a bigger group.
+        在本網站中所有對用戶作出的懲罰（如封禁等的管理行為）是由在現實存在的志願者所套用，當中管理員們未免會出現對此措施意見不合（或對某些特定原因不知情）的情況。
+        當然，執行規則並不容易，我們亦明白這些操作是需要小心處理的。如果您認為您的賬戶（及卡片）沒有觸犯我們的{/terms=使用條款}，
+        請{mailto:contact@pronouns.page=電郵我們}，我們會因應情況而重新審核此個案。
     appealEmail: >
-        Moderation is a complex and delicate subject. It's being done by volunteers who might not always agree with each other
-        or be aware of some issues. If you think your account didn't breach our Terms of Service,
-        please respond to this email and we might get another look in a bigger group.
+        在本網站中所有對用戶作出的懲罰（如封禁等的管理行為）是由在現實存在的志願者所套用，當中管理員們未免會出現對此措施意見不合（或對某些特定原因不知情）的情況。
+        當然，執行規則並不容易，我們亦明白這些操作是需要小心處理的。如果您認為您的賬戶（及卡片）沒有觸犯我們的{/terms=使用條款}，
+        請回覆此電郵，我們會因應情況而重新審核此個案。
 
 report:
     action: '舉報濫用'
@@ -932,7 +943,7 @@ calendar: # TODO
         trans_visibility_day: '國際跨性別現身日'
         zero_discrimination_day: '世界零歧視日'
         arospec_week: 'Aromantic Spectrum Awareness Week'
-        asexual_week: 'Asexual Awareness Week'  # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
+        asexual_week: '無性戀周'
         bisexual_week: 'Bisexual Awareness Week'
         pronouns_day: 'Pronouns Day'
         trans_week: 'Trans Awareness Week'
@@ -974,7 +985,7 @@ calendar: # TODO
         hate_crime_awareness_week: 'Hate Crime Awareness Week'
         deaf_awareness_week: 'Deaf LGBTQ Awareness Week'
         suicide_prevention_day: '世界防止自殺日'
-        suicide_prevention_month: 'Suicide Prevention Month'
+        suicide_prevention_month: '防止自殺月'
         aids_awareness_month: 'AIDS Awareness Month'
         genderfluid_week: 'Genderfluid Awareness Week'
         pan_week: 'Pan Week'
@@ -1021,6 +1032,7 @@ calendar: # TODO
         lesbian_aunts_day: 'Lesbian Aunts Day'
         aplatonic_visibility_day: 'Aplatonic Visibility Day'
         aromantic_visibility_day: 'Aromantic Visibility Day'
+        nonmonogamy_visibility_day: '{https://www.dayofvisibility.com/=非單偶制顯現日}'
     banner: '我們在慶祝'
     celebrating_custom: 'is celebrated'
     celebrating_day: 'is celebrated on'
@@ -1040,4 +1052,5 @@ supportBanners:
     ukraine:
         header: '我們支持烏克蘭。'
         link: '{https://supportukrainenow.org/translate-and-share-this/local-versions/tw=點擊獲得援助信息}'
-
+    gaza:
+        header: '我們對以色列在加沙作出的戰爭罪行予以強烈的譴責。'
