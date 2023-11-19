@@ -31,7 +31,8 @@ router.get('/pronounce/:voice/:pronoun*', handleErrorAsync(async (req, res) => {
 
     const text = example.pronounce(pronoun);
 
-    if (!text || text.replace(/<[^>]+>/g, '').length > 256) {
+    // quick length check to avoid abuse. remove SSML tags but keep both tag value and attributes
+    if (!text || text.replace(/<[^ ]+/g, '').replace('>', '').length > 256) {
         return res.status(404).json({error: 'Not found'});
     }
 
