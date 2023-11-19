@@ -136,4 +136,10 @@ module.exports = [
     'profile.backup.import.action',
     'profile.backup.import.success',
     'profile.backup.error.signature',
+    'profile.share.customise',
+    'profile.share.local',
+    'profile.share.atAlternative',
+    'profile.share.pronouns',
+    'profile.expendableList.more',
+    'profile.expendableList.show',
 ];
