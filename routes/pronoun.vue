@@ -7,10 +7,7 @@
                 <Icon v="tag"/>
                 <T>pronouns.intro</T><T>quotation.colon</T>
             </span>
-            <div v-if="config.pronouns.comprehensive" class="btn-group" role="group">
-                <button :class="['btn btn-sm', !comprehensive ? 'btn-primary' : 'btn-outline-primary']" @click="comprehensive = false""><T>pronouns.comprehensive.simple</T></button>
-                <button :class="['btn btn-sm', comprehensive ? 'btn-primary' : 'btn-outline-primary']" @click="comprehensive = true"><T>pronouns.comprehensive.comprehensive</T></button>
-            </div>
+            <ComprehensiveSwitch @update:comprehensive="updated => comprehensive = updated"/>
             <div v-if="nameOptions.length > 1" class="btn-group" role="group">
                 <button :class="['btn btn-sm', counterSpeed === 0 ? 'btn-primary' : 'btn-outline-primary']" @click="counterPause"><Icon v="pause"/></button>
                 <button :class="['btn btn-sm', counterSpeed === 3000 ? 'btn-primary' : 'btn-outline-primary']" @click="counterSlow"><Icon v="play"/></button>
@@ -130,6 +127,8 @@
                 nameOptions: selectedPronoun ? selectedPronoun.nameOptions() : [],
                 pronounGroup: pronounLibrary.find(selectedPronoun),
 
+                comprehensive: false,
+
                 counter: 0,
                 counterHandle: null,
                 counterSpeed: 1000,
@@ -195,24 +194,6 @@
             },
         },
         computed: {
-            comprehensive: {
-                get() {
-                    return this.$route.query.hasOwnProperty(this.config.pronouns.comprehensive);
-                },
-                set(value) {
-                    if (value == this.comprehensive) {
-                        // prevent warning that $router.replace has no effect
-                        return;
-                    }
-                    let query = Object.assign({}, this.$route.query);
-                    if (value) {
-                        query[this.config.pronouns.comprehensive] = null;
-                    } else {
-                        delete query[this.config.pronouns.comprehensive];
-                    }
-                    this.$router.replace({ query })
-                }
-            },
             sourceLibrary() {
                 return new SourceLibrary(this.sources);
             },
