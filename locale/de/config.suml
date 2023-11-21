@@ -156,7 +156,12 @@ links:
     academic: []
     mediaGuests: []
     mediaMentions: []
-    recommended: []
+    recommended:
+        -
+            icon: 'cogs'
+            url: 'https://www.all-txt.de/'
+            headline: 'all-txt'
+            extra: ' – Ein Texteditor, der nicht nur Texte korrigiert, sondern auch Textbeispiele für gender-neutrale Sprache im Deutschen liefert.'
     blog: false
 
 contact:
