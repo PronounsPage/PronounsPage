@@ -16,9 +16,9 @@
                 </thead>
                 <tbody>
                 <tr>
-                    <td><Morpheme :pronoun="selectedPronoun" morpheme="pronoun_n" :counter="counter"/></td>
-                    <td><Morpheme :pronoun="selectedPronoun" morpheme="pronoun_dg" :counter="counter"/></td>
-                    <td><Morpheme :pronoun="selectedPronoun" morpheme="strengthening" :counter="counter"/></td>
+                    <td><MorphemeWithPronunciation :pronoun="selectedPronoun" morpheme="pronoun_n" :counter="counter"/></td>
+                    <td><MorphemeWithPronunciation :pronoun="selectedPronoun" morpheme="pronoun_dg" :counter="counter"/></td>
+                    <td><MorphemeWithPronunciation :pronoun="selectedPronoun" morpheme="strengthening" :counter="counter"/></td>
                 </tr>
                 </tbody>
             </table>

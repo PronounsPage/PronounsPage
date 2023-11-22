@@ -17,10 +17,10 @@
                 </thead>
                 <tbody>
                 <tr>
-                    <td><Morpheme :pronoun="selectedPronoun" morpheme="pronoun_subject" :counter="counter"/></td>
-                    <td><Morpheme :pronoun="selectedPronoun" morpheme="pronoun_object" :counter="counter"/></td>
-                    <td><Morpheme :pronoun="selectedPronoun" morpheme="pronoun_disjunctive" :counter="counter"/></td>
-                    <td><Morpheme :pronoun="selectedPronoun" morpheme="pronoun_possessive" :counter="counter"/></td>
+                    <td><MorphemeWithPronunciation :pronoun="selectedPronoun" morpheme="pronoun_subject" :counter="counter"/></td>
+                    <td><MorphemeWithPronunciation :pronoun="selectedPronoun" morpheme="pronoun_object" :counter="counter"/></td>
+                    <td><MorphemeWithPronunciation :pronoun="selectedPronoun" morpheme="pronoun_disjunctive" :counter="counter"/></td>
+                    <td><MorphemeWithPronunciation :pronoun="selectedPronoun" morpheme="pronoun_possessive" :counter="counter"/></td>
                 </tr>
                 </tbody>
             </table>
