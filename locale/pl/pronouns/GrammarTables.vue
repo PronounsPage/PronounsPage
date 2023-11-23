@@ -19,12 +19,12 @@
                 </thead>
                 <tbody>
                 <tr>
-                    <td><Morpheme :pronoun="selectedPronoun" morpheme="pronoun_n" :counter="counter"/></td>
-                    <td><Morpheme :pronoun="selectedPronoun" morpheme="pronoun_g" :counter="counter"/> / <Morpheme :pronoun="selectedPronoun" morpheme="pronoun_g_acc" :counter="counter"/> / <Morpheme :pronoun="selectedPronoun" morpheme="pronoun_g_prep" :counter="counter"/></td>
-                    <td><Morpheme :pronoun="selectedPronoun" morpheme="pronoun_d" :counter="counter"/> / <Morpheme :pronoun="selectedPronoun" morpheme="pronoun_d_acc" :counter="counter"/> / <Morpheme :pronoun="selectedPronoun" morpheme="pronoun_d_prep" :counter="counter"/></td>
-                    <td><Morpheme :pronoun="selectedPronoun" morpheme="pronoun_a" :counter="counter"/> / <Morpheme :pronoun="selectedPronoun" morpheme="pronoun_a_acc" :counter="counter"/> / <Morpheme :pronoun="selectedPronoun" morpheme="pronoun_a_prep" :counter="counter"/></td>
-                    <td><Morpheme :pronoun="selectedPronoun" morpheme="pronoun_i" :counter="counter"/></td>
-                    <td><Morpheme :pronoun="selectedPronoun" morpheme="pronoun_l" :counter="counter"/></td>
+                    <td><MorphemeWithPronunciation :pronoun="selectedPronoun" morpheme="pronoun_n" :counter="counter"/></td>
+                    <td><MorphemeWithPronunciation :pronoun="selectedPronoun" morpheme="pronoun_g" :counter="counter"/> / <MorphemeWithPronunciation :pronoun="selectedPronoun" morpheme="pronoun_g_acc" :counter="counter"/> / <MorphemeWithPronunciation :pronoun="selectedPronoun" morpheme="pronoun_g_prep" :counter="counter"/></td>
+                    <td><MorphemeWithPronunciation :pronoun="selectedPronoun" morpheme="pronoun_d" :counter="counter"/> / <MorphemeWithPronunciation :pronoun="selectedPronoun" morpheme="pronoun_d_acc" :counter="counter"/> / <MorphemeWithPronunciation :pronoun="selectedPronoun" morpheme="pronoun_d_prep" :counter="counter"/></td>
+                    <td><MorphemeWithPronunciation :pronoun="selectedPronoun" morpheme="pronoun_a" :counter="counter"/> / <MorphemeWithPronunciation :pronoun="selectedPronoun" morpheme="pronoun_a_acc" :counter="counter"/> / <MorphemeWithPronunciation :pronoun="selectedPronoun" morpheme="pronoun_a_prep" :counter="counter"/></td>
+                    <td><MorphemeWithPronunciation :pronoun="selectedPronoun" morpheme="pronoun_i" :counter="counter"/></td>
+                    <td><MorphemeWithPronunciation :pronoun="selectedPronoun" morpheme="pronoun_l" :counter="counter"/></td>
                 </tr>
                 </tbody>
             </table>
@@ -48,21 +48,21 @@
                 <tbody>
                 <tr>
                     <td>
-                        <Morpheme :pronoun="selectedPronoun" morpheme="verb_middle_inter" :counter="counter"
+                        <MorphemeWithPronunciation :pronoun="selectedPronoun" morpheme="verb_middle_inter" :counter="counter"
                                   prepend="–"
                                   :append="selectedPronoun.isPlural(counter) ? 'śmy' : 'm'"
                                   :appendPr="selectedPronoun.isPlural(counter) ? 'ɕmɨ' : 'm'"
                         />
                     </td>
                     <td>
-                        <Morpheme :pronoun="selectedPronoun" morpheme="verb_middle_inter" :counter="counter"
+                        <MorphemeWithPronunciation :pronoun="selectedPronoun" morpheme="verb_middle_inter" :counter="counter"
                                   prepend="–"
                                   :append="selectedPronoun.isPlural(counter) ? 'ście' : 'ś'"
                                   :appendPr="selectedPronoun.isPlural(counter) ? 'ɕʨ̑ɛ' : 'ɕ'"
                         />
                     </td>
-                    <td><Morpheme :pronoun="selectedPronoun" morpheme="verb_end_about" :counter="counter" prepend="–"/></td>
-                    <td><Morpheme :pronoun="selectedPronoun" morpheme="adjective_n" :counter="counter" prepend="–"/></td>
+                    <td><MorphemeWithPronunciation :pronoun="selectedPronoun" morpheme="verb_end_about" :counter="counter" prepend="–"/></td>
+                    <td><MorphemeWithPronunciation :pronoun="selectedPronoun" morpheme="adjective_n" :counter="counter" prepend="–"/></td>
                 </tr>
                 </tbody>
             </table>
