@@ -1,4 +1,4 @@
-import { buildDict, buildList, capitalise } from './helpers.js';
+import { buildDict, buildList, capitalise, escapePronunciationString } from './helpers.js';
 import MORPHEMES from '../data/pronouns/morphemes.js';
 
 const config = process.env.CONFIG || global.config;
@@ -55,7 +55,7 @@ export class Example {
         }).join(''));
     }
 
-    pronounce(pronoun) {
+    toPronunciationString(pronoun) {
         let interchangable = false;
 
         const buildPronunciation = m => {
@@ -68,29 +68,29 @@ export class Example {
             return pronunciation
                 ? (pronunciation.startsWith('=')
                     ? pronunciation.substring(1)
-                    : `<phoneme alphabet="ipa" ph="${pronunciation}">${morpheme}</phoneme>`
+                    : `/${pronunciation}/`
                 )
                 : ( config.pronunciation.ipa && morpheme
                     ? morpheme.split('').map(
                         c => [' ', ',', '.', ':', ';', '–', '-'].includes(c)
                             ? c
-                            : `<phoneme alphabet="ipa" ph="${c}">${c}</phoneme>`
+                            : `/${c}/`
                         ).join('')
                     : morpheme
                 );
         }
 
-        const ssml = '<speak>' + this.parts(pronoun).map(part => {
+        const pronunciationString = this.parts(pronoun).map(part => {
             return part.variable
                 ? buildPronunciation(part.str)
-                : part.str;
-        }).join('') + '</speak>';
+                : escapePronunciationString(part.str);
+        }).join('');
 
         if (interchangable) {
             return null;
         }
 
-        return ssml;
+        return pronunciationString;
     }
 
     toString() {

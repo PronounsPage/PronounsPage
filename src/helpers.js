@@ -250,6 +250,49 @@ const escapeChars = {
 
 export const escapeHtml = (text) => text.replace(/[&<>"]/g, tag => escapeChars[tag] || tag);
 
+export const escapePronunciationString = (text) => {
+    return text.replaceAll('\\', '\\\\')
+        .replaceAll('/', '\\/');
+};
+
+export const convertPronunciationStringToSsml = (pronunciationString) => {
+    const escapedString = escapeHtml(pronunciationString);
+    let ssml = '';
+    let escape = false;
+    let currentPhonemes = null;
+    for (const character of escapedString) {
+        if (escape) {
+            if (currentPhonemes === null) {
+                ssml += character;
+            } else {
+                currentPhonemes += character;
+            }
+            escape = false;
+        } else {
+            if (character === '\\') {
+                escape = true;
+            } else if (character == '/') {
+                if (currentPhonemes === null) {
+                    currentPhonemes = '';
+                } else {
+                    ssml += `<phoneme alphabet="ipa" ph="${currentPhonemes}"></phoneme>`;
+                    currentPhonemes = null;
+                }
+            } else {
+                if (currentPhonemes === null) {
+                    ssml += character;
+                } else {
+                    currentPhonemes += character;
+                }
+            }
+        }
+    }
+    if (currentPhonemes !== null) {
+        ssml += `/${currentPhonemes}`;
+    }
+    return `<speak>${ssml}</speak>`;
+};
+
 export class ImmutableArray extends Array {
     sorted(a, b) {
         return new ImmutableArray(...[...this].sort(a, b));

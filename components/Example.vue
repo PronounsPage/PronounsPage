@@ -7,7 +7,7 @@
         <small v-if="link">
             (<nuxt-link :to="'/' + pronoun.canonicalName"><Spelling escape :text="pronoun.canonicalName"/></nuxt-link>)
         </small>
-        <template v-if="config.pronunciation.enabled && pronunciation && pronoun.pronounceable && example.pronounce(pronoun)">
+        <template v-if="config.pronunciation.enabled && pronunciation && pronoun.pronounceable && example.toPronunciationString(pronoun)">
             <a v-for="(pLink, name) in pronunciationLinks"
                class="mr-2"
                dir="ltr"
@@ -20,8 +20,6 @@
 </template>
 
 <script>
-    import { pronouns } from '../src/data';
-
     export default {
         props: {
             example: { required: true },
@@ -37,32 +35,12 @@
             }
         },
         computed: {
-            pronounBase() {
-                const name = this.pronoun.name();
-                for (let key in pronouns) {
-                    if (!pronouns.hasOwnProperty(key)) { continue; }
-                    if (key === name) {
-                        return key;
-                    }
-                    for (let alias of pronouns[key].aliases) {
-                        if (alias === name) {
-                            return key;
-                        }
-                    }
-                }
-
-                return null;
-            },
-            pronounToString() {
-                return this.pronounBase && pronouns[this.pronounBase].equals(this.pronoun) ? this.pronounBase : this.pronoun.toString();
-            },
             pronunciationLinks() {
                 const justOne = Object.keys(this.config.pronunciation.voices).length === 1;
 
                 const links = {};
                 for (let country in this.config.pronunciation.voices) {
-                    if (!this.config.pronunciation.voices.hasOwnProperty(country)) { continue; }
-                    links[justOne ? '' : country] = `/api/pronounce/${country}/${this.pronounToString}?example=${encodeURIComponent(this.example.toString())}`;
+                    links[justOne ? '' : country] = `/api/pronounce/${country}/${encodeURIComponent(this.example.toPronunciationString(this.pronoun))}`;
                 }
                 return links;
             }
