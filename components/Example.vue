@@ -8,13 +8,9 @@
             (<nuxt-link :to="'/' + pronoun.canonicalName"><Spelling escape :text="pronoun.canonicalName"/></nuxt-link>)
         </small>
         <template v-if="config.pronunciation.enabled && pronunciation && pronoun.pronounceable && example.toPronunciationString(pronoun)">
-            <a v-for="(pLink, name) in pronunciationLinks"
-               class="mr-2"
-               dir="ltr"
-               :href="pLink"
-               @click.prevent="pronounce(pLink)">
-                <Icon v="volume"/><sub v-if="name">{{name}}</sub>
-            </a>
+            <PronunciationSpeaker v-for="voice in voices" :key="voice"
+                                  :pronunciation="example.toPronunciationString(pronoun)" :voice="voice"
+            />
         </template>
     </span>
 </template>
@@ -28,22 +24,10 @@
             link: { type: Boolean },
             pronunciation: { type: Boolean },
         },
-        methods: {
-            pronounce(link) {
-                const sound = new Audio(link);
-                sound.play();
-            }
-        },
         computed: {
-            pronunciationLinks() {
-                const justOne = Object.keys(this.config.pronunciation.voices).length === 1;
-
-                const links = {};
-                for (let country in this.config.pronunciation.voices) {
-                    links[justOne ? '' : country] = `/api/pronounce/${country}/${encodeURIComponent(this.example.toPronunciationString(this.pronoun))}`;
-                }
-                return links;
-            }
-        }
+            voices() {
+                return Object.keys(this.config.pronunciation.voices);
+            },
+        },
     }
 </script>
