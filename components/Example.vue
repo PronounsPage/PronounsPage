@@ -7,11 +7,9 @@
         <small v-if="link">
             (<nuxt-link :to="'/' + pronoun.canonicalName"><Spelling escape :text="pronoun.canonicalName"/></nuxt-link>)
         </small>
-        <template v-if="config.pronunciation.enabled && pronunciation && pronoun.pronounceable && example.toPronunciationString(pronoun)">
-            <PronunciationSpeaker v-for="voice in voices" :key="voice"
-                                  :pronunciation="example.toPronunciationString(pronoun)" :voice="voice"
-            />
-        </template>
+        <Pronunciation v-if="pronunciation && pronoun.pronounceable && example.toPronunciationString(pronoun)"
+                       :pronunciation="example.toPronunciationString(pronoun)"
+        />
     </span>
 </template>
 
@@ -23,11 +21,6 @@
             counter: { default: 0 },
             link: { type: Boolean },
             pronunciation: { type: Boolean },
-        },
-        computed: {
-            voices() {
-                return Object.keys(this.config.pronunciation.voices);
-            },
         },
     }
 </script>
