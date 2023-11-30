@@ -769,6 +769,16 @@ profile:
         Bạn có thể sử dụng trang web này để tạo một thẻ cá nhân với những tên, đại từ, từ nhận dạng, cờ tự hào, v.v. của
         mình – sau đó bạn có thể liên kết thẻ này trong tiểu sử (bio) hoặc dưới phần chữ ký trong email. Đây là một cách
         đơn giản để cho mọi người biết họ nên xưng hô với bạn như thế nào đó!
+    backup:
+        header: 'Sao lưu thẻ'
+        import:
+            action: 'Phục hồi bản sao lưu'
+            success: 'Bản sao lưu của bạn đã được khôi phục thành công! Trang này sẽ được tự động làm mới ngay bây giờ.'
+        export:
+            success: 'Một file bản sao lưu đang được tạo, quá trình tải xuống sẽ sớm bắt đầu'
+            action: 'Tạo bản sao lưu'
+        error:
+            signature: 'Chữ ký không hợp lệ, không thể xác minh tính toàn vẹn của file'
 
 share: 'Chia sẻ'
 
