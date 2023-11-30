@@ -105,6 +105,11 @@ links:
 contact:
     enabled: true
     route: 'contact'
+    authors:
+        -
+            footerName: 'kay'
+            username: 'jukefr'
+            footerAreas: 'merci beaucoup pour le domaine !'
     team:
         enabled: true
         route: 'team'
