@@ -1,6 +1,8 @@
 import {DateTime} from "luxon";
 
-export const max = DateTime.now();
+const now = DateTime.now();
+const prevMonth = now.minus({months: 1});
+export const max = now;
 export const min = DateTime.local(2020, 1, 1);
 export const closed = DateTime.now().minus({ months: 1 }).startOf('month');
 
@@ -46,4 +48,6 @@ export const TRANSFER_METHODS = {
 export const PERIODS = {
     '2020-2022': [2020, 1, 2022, 12],
     '2023': [2023, 1, 2023, 12],
+    'previous month': [now.year, now.month, now.year, now.month],
+    'current month': [prevMonth.year, prevMonth.month, prevMonth.year, prevMonth.month],
 }

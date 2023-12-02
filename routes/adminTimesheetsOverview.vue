@@ -21,6 +21,12 @@
                 <li v-for="(_, period) in PERIODS" class="list-inline-item">
                     <a href="#" @click.prevent="setPeriod(period)" class="btn btn-outline-primary">{{period}}</a>
                 </li>
+                <li class="list-inline-item">
+                    <a href="#" @click.prevent="addPeriod({months: -1})" class="btn btn-outline-primary">&lt;</a>
+                </li>
+                <li class="list-inline-item">
+                    <a href="#" @click.prevent="addPeriod({months: 1})" class="btn btn-outline-primary">&gt;</a>
+                </li>
             </ul>
             <div class="input-group mb-3">
                 <span class="input-group-text">Start:</span>
@@ -62,6 +68,12 @@
                     </ul>
                 </td>
             </tr>
+            <tr>
+                <th>Sum</th>
+                <td>{{ hoursSumTotal }}</td>
+                <td></td>
+                <td></td>
+            </tr>
             </tbody>
         </table>
     </div>
@@ -99,6 +111,15 @@ export default {
         setPeriod(period) {
             [this.startYear, this.startMonth, this.endYear, this.endMonth] = PERIODS[period];
         },
+        addPeriod(offset) {
+            const startTime = DateTime.fromObject({year: this.startYear, month: this.startMonth}).plus(offset);
+            const endTime = DateTime.fromObject({year: this.endYear, month: this.endMonth}).plus(offset);
+
+            this.startYear = startTime.year;
+            this.startMonth = startTime.month;
+            this.endYear = endTime.year;
+            this.endMonth = endTime.month;
+        },
         isInRange(year, month) {
             const x = DateTime.local(year, month, 15);
             const begin = DateTime.local(this.startYear, this.startMonth, 1).startOf('month');
@@ -133,6 +154,13 @@ export default {
             let sum = 0;
             for (let username in this.hoursSummary) {
                 if (!this.hoursSummary.hasOwnProperty(username) || this.timesheets[username].transfer === 'skip') { continue; }
+                sum += this.hoursSummary[username];
+            }
+            return sum;
+        },
+        hoursSumTotal() {
+            let sum = 0;
+            for (let username in this.hoursSummary) {
                 sum += this.hoursSummary[username];
             }
             return sum;
