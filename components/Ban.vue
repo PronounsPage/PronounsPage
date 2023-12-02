@@ -188,6 +188,7 @@
 <script>
     import ClientOnly from 'vue-client-only'
     import forbidden from "../src/forbidden";
+    import {sleep} from "../src/helpers";
 
     export default {
         components: { ClientOnly },
@@ -248,12 +249,16 @@ Thanks!
         },
         async mounted() {
             if (!this.$isGranted('users')) { return; }
+            await sleep(300); // spread out less important requests, it seems to cause issues on safari
             this.abuseReports = await this.$axios.$get(`/admin/reports/${this.user.id}`);
+            await sleep(100);
             this.banProposals = await this.$axios.$get(`/admin/ban-proposals/${encodeURIComponent(this.user.username)}`);
+            await sleep(100);
             this.banSnapshot = await this.$axios.$get(`/admin/ban-snapshot/${this.user.id}`);
             if (this.banProposals.length > 0) {
                 this.showBanForm = true;
             }
+            await sleep(100);
             this.messages = await this.$axios.$get(`/admin/mod-messages/${encodeURIComponent(this.user.username)}`);
             if (this.messages.length > 0) {
                 this.showMessages = true;

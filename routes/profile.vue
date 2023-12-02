@@ -191,10 +191,8 @@
 </template>
 
 <script>
-    import { head } from "../src/helpers";
+    import {head, sleep} from "../src/helpers";
     import opinions from '../src/opinions';
-    import {buildPronoun} from "../src/buildPronoun";
-    import {pronouns} from "../src/data";
     import mainPronoun from "../plugins/mainPronoun";
 
     export default {
@@ -218,6 +216,7 @@
         },
         async mounted() {
             if (this.config.terminology.enabled) {
+                await sleep(200); // spread out less important requests, it seems to cause issues on safari
                 this.terms = await this.$axios.$get(`/terms`);
             }
         },
