@@ -21,7 +21,6 @@ import multer from "multer";
 
 const __dirname = new URL('.', import.meta.url).pathname;
 
-const escapeRegExp = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); // https://stackoverflow.com/a/6969486/3297012
 const normalise = s => decodeURIComponent(s.trim().toLowerCase());
 const normaliseWithLink = s => normalise(s.replace(/^@/, '').replace(new RegExp('^https://.*?/@'), ''))
 
@@ -976,13 +975,13 @@ router.post('/profile/import', multer({limits: {fileSize: 10 * 1024 * 1024}}).an
         return res.status(400).json({error: 'profile.backup.error.signature'});
     }
 
-    const {version, profiles, images} = JSON.parse(Buffer.from(payload, 'base64').toString('utf-8'));
+    const {profiles, images} = JSON.parse(Buffer.from(payload, 'base64').toString('utf-8'));
 
     const s3 = new S3(awsConfig);
     for (let [id, sizes] of Object.entries(images)) {
         for (let [size, content] of Object.entries(sizes)) {
             try {
-                const data = await s3.headObject({
+                await s3.headObject({
                     Key: `images/${id}-${size}.png`,
                 }).promise();
                 continue;

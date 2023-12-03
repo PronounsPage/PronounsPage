@@ -1,13 +1,8 @@
-function defaultHandler({plausible, to, from}) {
+function defaultHandler({plausible, to}) {
     console.debug("[analytics] Tracking default handler: %O", to);
     plausible.trackPageview({
         url: to.toString()
     })
-}
-function eventHandler(eventName) {
-    return function ({plausible, to, from}) {
-        plausible.trackEvent(eventName, {}, {});
-    }
 }
 /**
  * @param {(value: URL) => URL} redactor

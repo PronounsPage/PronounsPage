@@ -131,7 +131,6 @@ router.get('/translations/contributors', handleErrorAsync(async (req, res) => {
     `)) {
         const author_info = await req.db.get(SQL`SELECT username, roles FROM users WHERE id=${author_id}`);
         if (!author_info) { continue; }
-        const { username, roles } = author_info;
         contributors.push({
             username: author_info.username,
             isMember: !!author_info.roles,

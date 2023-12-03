@@ -765,7 +765,6 @@ export class NounDeclension {
 
     decline(word, plural) {
         const plurality = plural ? 'plural' : 'singular';
-        const rep = Object.keys(this[plurality])[0];
         const base = word.substring(0, word.length - this.matches(word, plural));
         const options = this[plurality];
 
