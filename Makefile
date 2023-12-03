@@ -3,6 +3,9 @@ include .env.dist
 
 KEYS_DIR=./keys
 
+# make targets phony because some commands match with a directory
+.PHONY: install test run start stop deploy switch migrate
+
 install:
 	-cp -n .env.dist .env
 	if [ ! -d "${KEYS_DIR}" ]; then mkdir -p ${KEYS_DIR}; openssl genrsa  -out ${KEYS_DIR}/private.pem 2048; openssl rsa -in ${KEYS_DIR}/private.pem -outform PEM -pubout -out ${KEYS_DIR}/public.pem; fi
@@ -10,6 +13,9 @@ install:
 	touch moderation/sus.txt moderation/rules-users.md moderation/rules-terminology.md moderation/rules-sources.md
 	yarn
 	node server/migrate.js
+
+test:
+	yarn test
 
 run:
 	yarn dev
