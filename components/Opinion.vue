@@ -4,7 +4,7 @@
             <Icon :v="op.icon"/>
         </Tooltip>
         <nuxt-link v-if="link" :to="link" :class="`colour-${op.colour || 'default'}`"><Spelling :escape="escape" :text="word"/></nuxt-link>
-        <span v-else><Spelling :escape="escape" :text="word"/></span>
+        <span v-else><Spelling :escape="escape" :markdown="markdown" :text="word"/></span>
     </span>
 </template>
 
@@ -18,6 +18,7 @@
             link: {},
             escape: { type: Boolean, 'default': () => true },
             customOpinions: { 'default': () => { return {} }},
+            markdown: { type: Boolean },
         },
         data() {
             return {

@@ -26,7 +26,7 @@
             <div v-if="hasDescriptionColumn" :class="['col-12', manyFlagsLayout ? '' : 'col-lg-6']">
                 <div v-if="profile.description" class="mb-3">
                     <p v-for="line in profile.description.split('\n')" class="mb-1" style="word-break: break-word;">
-                        <Spelling escape :text="line"/>
+                        <Spelling escape markdown :text="line"/>
                     </p>
                 </div>
                 <p v-if="profile.age && profile.age >= minAge">
@@ -75,7 +75,9 @@
 
                 <ExpandableList :values="profile.names" :limit="16" class="list-unstyled" :static="static" :expand="expandLinks">
                     <template v-slot="s">
-                        <Opinion :word="convertName(s.el.value)" :opinion="s.el.opinion" :escape="false" :link="config.locale === 'tok' && config.pronouns.enabled ? `${config.pronouns.prefix}/${s.el.value}` : null" :customOpinions="profile.opinions"/>
+                        <Opinion :word="convertName(s.el.value)" :opinion="s.el.opinion" :escape="false" markdown
+                                 :link="config.locale === 'tok' && config.pronouns.enabled ? `${config.pronouns.prefix}/${s.el.value}` : null"
+                                 :customOpinions="profile.opinions"/>
                     </template>
                 </ExpandableList>
             </div>
@@ -117,7 +119,7 @@
 
                     <ExpandableList :values="column.values" :limit="16" class="list-unstyled" :static="static" :expand="expandLinks">
                         <template v-slot="s">
-                            <Opinion :word="s.el.value" :opinion="s.el.opinion" :customOpinions="profile.opinions"/>
+                            <Opinion :word="s.el.value" :opinion="s.el.opinion" :customOpinions="profile.opinions" markdown/>
                         </template>
                     </ExpandableList>
                 </div>

@@ -9611,7 +9611,7 @@ querystring@0.2.0:
   resolved "https://registry.yarnpkg.com/querystring/-/querystring-0.2.0.tgz#b209849203bb25df820da756e747005878521620"
   integrity sha512-X/xY82scca2tau62i9mDyU9K+I+djTMUsvwf7xnUX5GLvVzgJybOJf4Y6o9Zx3oJK/LSXg5tTZBjwzqVPaPO2g==
 
-querystringify@^2.2.0:
+querystringify@^2.1.1, querystringify@^2.2.0:
   version "2.2.0"
   resolved "https://registry.npmjs.org/querystringify/-/querystringify-2.2.0.tgz#3345941b4153cb9d082d8eee4cda2016a9aef7f6"
   integrity sha512-FIqgj2EUvTa7R50u0rGsyTftzjYmv/a3hO345bZNrqabNqjtgiDMgmo4mkUjd+nzU5oF3dClKqFIPUKybUyqoQ==
@@ -11092,6 +11092,11 @@ tiny-emitter@^2.0.0:
   version "2.1.0"
   resolved "https://registry.yarnpkg.com/tiny-emitter/-/tiny-emitter-2.1.0.tgz#1d1a56edfc51c43e863cbb5382a72330e3555423"
   integrity sha512-NB6Dk1A9xgQPMoGqC5CVXn123gWyte215ONT5Pp5a0yt4nlEoO1ZWeCwpncaekPHXO60i47ihFnZPiRPjRMq4Q==
+
+tinymarkdown@^0.0.1:
+  version "0.0.1"
+  resolved "https://registry.npmjs.org/tinymarkdown/-/tinymarkdown-0.0.1.tgz#8b6ab528b2f1b476d25c2e2e71d2012d0c2be8dc"
+  integrity sha512-jUDpz6hcMR2cXcAYjBfBMFzfzA7N0stPLYcw92nfK7J2LO7SuK21X4ycq/3FjhktF97fZJy1QWmVsYi0fofZ/g==
 
 tmp@^0.0.33:
   version "0.0.33"

@@ -976,6 +976,8 @@ profile:
             success: 'Your backup was successfully restored! The page will be refreshed now.'
         error:
             signature: 'Invalid signature, can''t verify file integrity'
+    markdown: >
+        {https://tinymarkdown.avris.it/=Inline Markdown features} are supported for this field.
 
 share: 'Share'
 

@@ -1523,6 +1523,8 @@ profile:
             success: 'Kopia zapasowa została przywrócona! Strona zostanie teraz odświeżona.'
         error:
             signature: 'Nieprawidłowa sygnatura pliku, nie możemy potwierdzić jego autentyczności'
+    markdown: >
+        {https://tinymarkdown.avris.it/=Składnia Markdown} jest dozwolona w tym polu.
 
 census:
     header: 'Spis'

@@ -142,4 +142,5 @@ module.exports = [
     'profile.share.pronouns',
     'profile.expendableList.more',
     'profile.expendableList.show',
+    'profile.markdown',
 ];
