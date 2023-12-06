@@ -294,3 +294,14 @@ body:not(.reduced-colours) {
 .headers-nowrap th {
     white-space: nowrap;
 }
+
+@for $i from 3 to 5 {
+    @include media-breakpoint-up('lg', $grid-breakpoints) {
+        .columns-#{$i} {
+            column-count: $i;
+            > * {
+                break-inside: avoid-column;
+            }
+        }
+    }
+}
