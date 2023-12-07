@@ -142,4 +142,8 @@ module.exports = [
     'profile.share.pronouns',
     'profile.expendableList.more',
     'profile.expendableList.show',
+    'profile.opinions.colours.yellow',
+    'profile.opinions.colours.teal',
+    'profile.opinions.colours.purple',
+    'profile.opinions.colours.brown',
 ];

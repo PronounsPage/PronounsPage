@@ -703,8 +703,12 @@ profile:
             pink: 'Pink'
             red: 'Red'
             orange: 'Orange'
+            yellow: 'Yellow'
+            teal: 'Teal'
             green: 'Green'
             blue: 'Blue'
+            purple: 'Purple'
+            brown: 'Brown'
             grey: 'Grey'
         styles:
             _: '(Style…)'
