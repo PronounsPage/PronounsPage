@@ -155,6 +155,7 @@
     import spelling from "../plugins/spelling";
     import mainPronoun from "../plugins/mainPronoun";
     import ClientOnly from 'vue-client-only'
+    import { calendar } from '../src/calendar/calendar';
 
     export default {
         components: { ClientOnly },
@@ -179,6 +180,7 @@
                         return null;
                     }
                 },
+                calendar,
             };
         },
         computed: {

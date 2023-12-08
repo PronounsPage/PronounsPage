@@ -17,7 +17,7 @@
         </div>
 
         <form @submit.prevent="save" :class="[saving ? 'saving' : '']">
-            <TabsNav :tabs="['opinions', 'names', config.pronouns.enabled ? 'pronouns' : undefined, 'description', 'flags', 'links', 'birthday', 'timezone', 'words', 'circle', 'sensitive', $isGranted() ? 'admin' : undefined]"
+            <TabsNav :tabs="['opinions', 'names', config.pronouns.enabled ? 'pronouns' : undefined, 'description', 'flags', 'links', 'birthday', 'timezone', 'words', 'circle', 'calendar', 'sensitive', $isGranted() ? 'admin' : undefined]"
                      pills showheaders navclass="mb-3 border-bottom-0">
                 <template v-slot:admin-header>
                     <Icon v="user-cog"/>
@@ -270,6 +270,18 @@
                     </p>
 
                     <ListInput v-model="sensitive" maxlength="64" maxitems="16"/>
+                </template>
+
+                <template v-slot:calendar-header>
+                    <Icon v="calendar"/>
+                    <T>profile.calendar.header</T>
+                </template>
+                <template v-slot:calendar>
+                    <p class="small text-muted">
+                        <T>profile.calendar.info</T>
+                    </p>
+
+                    <CalendarEventsList :year="calendar.getCurrentYear()"/>
                 </template>
             </TabsNav>
 
