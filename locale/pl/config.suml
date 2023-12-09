@@ -446,7 +446,7 @@ links:
                     icon: 'play-circle'
                     url: 'https://youtu.be/LPfoDrgpYQo?t=423'
                     headline: 'O opiniodawczo-doradczej roli Rady Języka Polskiego'
-                    extra: ' – jej przewodnicząca, dr hab. Katarzyna Kłosińska we vlogu Mateusza Adamczyka (2019)'
+                    extra: ' mówi jej przewodnicząca, dr hab. Katarzyna Kłosińska we vlogu Mateusza Adamczyka (2019)'
                     quote: >
                         Rada Języka Polskiego jest instytucją opiniodawczo-doradczą
                         w zakresie używania języka polskiego, a więc właśnie opiniuje, doradza, konsultuje, wydaje ekspertyzy, opinie,
@@ -520,11 +520,6 @@ links:
                         językoznawczynie z Wydziału Humanistycznego UMK, autorki serii artykułów poświęconych zagadnieniu językowych
                         wykładników niebinarności płci w polszczyźnie.
                 -
-                    icon: 'comment-alt-edit'
-                    url: 'https://poradniajezykowa.uw.edu.pl/porady/sposob-zwracania-sie-do-osob-niebinarnych-plciowo/'
-                    headline: 'Sposób zwracania się do osób niebinarnych płciowo'
-                    extra: ' - Poradnia Językowa UW, Agata Chącia (2022)'
-                -
                     icon: 'map-marker-question'
                     url: 'https://poradniajezykowa.uw.edu.pl/porady/sposob-zwracania-sie-do-osob-niebinarnych-plciowo/'
                     headline: 'Sposób zwracania się do osób niebinarnych płciowo'
@@ -558,7 +553,7 @@ links:
                 -
                     icon: 'play-circle'
                     url: 'https://www.facebook.com/SCORP.IFMSA.Poland/posts/2952524161684978'
-                    headline: 'O co chodzi z tymi zaimkami? Co wiesz o niebinarnej polszczyźnie'
+                    headline: 'O co chodzi z tymi zaimkami? Co wiesz o niebinarnej polszczyźnie?'
                     extra: ' - webinar z udziałem Sybila Grzybowskiego (RJN) i Andrei Vos (RJN), <strong>Międzynarodowe Stowarzyszenie Studentów Medycyny IFMSA-Poland</strong> (2021)'
                 -
                     icon: 'play-circle'
