@@ -412,7 +412,8 @@ links:
     header: 'Enlaces'
     headerLong: 'Enlaces externos'
     recommended: 'Recomendamos'
-    academic: 'Artículos académicos'
+    academic:
+        header: 'Artículos académicos'
 
     blog: 'Blog'
 

@@ -976,7 +976,19 @@ links:
 
     blog: 'Blog'
     blogTOC: 'Spis treści'
-    academic: 'Nauka'
+    academic:
+        header: 'Nauka'
+        intro:
+            - >
+                Wszystkie osoby zainteresowane akademickimi badaniami nad transpłciowością w języku zapraszamy do
+                {/trans-lingwistyka=naszej bazy tekstów polskiej trans lingwistyki} oraz 
+                {https://docs.google.com/document/d/1cJx7R7iagUZp0r2tO6qVFcMGjtwHUbDbiVcfI_SenPI/edit=bazy tekstów anglojęzycznych}
+                przygotowanej przez zespół <em>Trans Research in Language Lab</em> z Uniwersytetu Kalifornijskiego w Santa Barbara.
+            - >
+                Poniżej natomiast prezentujemy ciekawe materiały, które nie mieszczą się w bazie:
+                badania nad płcią w języku nieodnoszące się do kwestii transpłciowości, godne uwagi nie-językoznawcze teksty na temat transpłciowości,
+                a także wypowiedzi osób akademickich i instytucji naukowych dla mediów oraz materiały popularnonaukowe dotyczące płci i języka.
+
     links: 'Dodatkowe materiały'
     endorsements: '{/blog/mecenat=Mecenaty} i współpraca'
     review: 'Nasza recenzja'
@@ -1095,6 +1107,107 @@ links:
                 name: 'MOBI'
                 description: >
                     Format dla czytników e-booków, strony dostosowane do wąskich ekranów.
+
+    translinguistics:
+        header: 'Trans lingwistyka'
+        headerLong: 'Trans lingwistyka w Polsce'
+        details: 'Szczegóły'
+        tags: 'Tagi'
+        intro:
+            - >
+                Od początku naszej działalności jako kolektywu <em>Rada Języka Neutralnego</em> kontaktują się z nami osoby akademickie.
+                Część prosi nas o konsultację/wsparcie w projektowaniu badań, część chce podzielić się z nami efektami swojej pracy,
+                część poszukuje rzetelnych źródeł, z których mogłaby skorzystać. Ich znalezienie nie zawsze jest łatwe. Po pierwsze,
+                (około)językoznawcze badania nad transpłciowością to dopiero rozwijająca się dziedzina; po drugie,
+                terminologia opisująca płciową nienormatywności bardzo szybko się zmienia i dezaktualizuje,
+                przez co często nie do końca wiadomo, jakich haseł używać w wyszukiwarkach.
+            - >
+                Wychodząc naprzeciw potrzebom osób zainteresowanych badaniami nad transpłciowością przedstawiamy
+                bazę polskich tekstów z dziedziny trans lingwistyki. Główną inspiracją była dla nas analogiczna
+                {https://docs.google.com/document/d/1cJx7R7iagUZp0r2tO6qVFcMGjtwHUbDbiVcfI_SenPI/edit=baza}
+                stworzona przez zespół <em>Trans Research in Linguistics Lab</em> z Uniwersytetu Kalifornijskiego w Santa Barbara zbierająca przede wszystkim teksty anglojęzyczne.
+            - >
+                Mamy nadzieję, że ten projekt z jednej strony pomoże osobom się zainspirować i osadzić swoje badania w kontekście,
+                a z drugiej – pozwoli powstającym trans lingwistycznycm tekstom dotrzeć do szerszej grupy odbiorczej.
+                Zachęcamy do korzystania z bazy i proponowania kolejnych tekstów.
+            - >
+                Zgłoszenia tekstów i pytania prosimy wysyłać na adres mejlowy redaktora działu, <strong>Szymona Miśka</strong>:
+                {mailto:misiek.sz.93@gmail.com=misiek.sz.93@gmail.com}
+        faq:
+            translingwistyka:
+                question: 'Czym jest <em>trans lingwistyka</em>?'
+                answer:
+                    - >
+                        To {http://lalzimman.org/PDFs/Zimman2020TransLanguageTransMoment.pdf=zaproponowane} przez badacza
+                        Lala Zimmana pojęcie oznacza językoznawcze badania nad transpłciowością cechujące się podmiotowym
+                        i niepatologizującym podejściem do osób trans. Przy takim rozumieniu tego terminu, zakres prezentowanych
+                        poniżej tekstów jest szerszy: nie wszystkie bezpośrednio odnoszą się do zjawiska transpłciowości
+                        (np. teoretyczne rozważania nad rodzajem neutralnym), nie wszystkie też są wolne od dyskryminującego języka,
+                        co zaznaczamy w komentarzach.
+            zasady:
+                question: 'Jakie rodzaje tekstów mogą znaleźć się w bazie?'
+                # sorry for the fake <ul>, trying not to overcomplicate the display code 😅
+                answer:
+                    - '    • artykuły z recenzowanych czasopism naukowych;'
+                    - '    • rozdziały z recenzowanych wydawnictw zbiorowych;'
+                    - '    • książki naukowe;'
+                    - '    • obronione prace dyplomowe (licencjackie, inżynierskie, magisterskie, doktorskie, habilitacyjne);'
+                    - '    • plakaty konferencyjne;'
+                    - '    • wystąpienia konferencyjne (w formie nagrania lub transkrypcji).'
+                    - 'Nie uwzględniamy natomiast:'
+                    - '    • prac zaliczeniowych, semestralnych, rocznych;'
+                    - '    • wypracowań szkolnych;'
+                    - '    • esejów, felietonów, publicystyki;'
+                    - '    • publikacji popularno-naukowych.'
+                    - 'Zachęcamy jednak do nadsyłania również takich tekstów; być może znajdzie się dla nich miejsce w innych działach serwisu.'
+            tematyka:
+                question: 'Jaka jest tematyka tekstów?'
+                answer:
+                    - 'Interesują nas m.in. następujące tematy:'
+                    - '    • badania dyskursu o transpłciowości i interpłciowości – w mediach, nauce, literaturze etc.;'
+                    - '    • badania nad głosem osób trans – (socjo)fonetyka, logopedia;'
+                    - '    • badania nad doświadczeniami osób trans w komunikacji z innymi;'
+                    - '    • badania nad niestandardowymi formami rodzajowymi (np. rodzaj neutralny, dukaizmy); także jeśli nie wspominają bezpośrednio o transpłciowości;'
+                    - '    • badania leksykalne nad określeniami związanymi z nienormatywnością płciową;'
+                    - '    • badania nad transpłciowością/niestandardowymi formami rodzajowymi w przekładzie;'
+                    - '    • badania nad językowymi przejawami transfobii;'
+                    - '    • badania nad językiem inkluzywnym płciowo (jeśli uwzględnia osoby inne niż kobiety i mężczyźni).'
+                    - >
+                        Teksty nie muszą być ściśle językoznawcze – jeśli język/​dyskurs jest głównym przedmiotem badania
+                        prowadzonego z perspektywy socjologicznej, kulturoznawczej, informatycznej, filozoficznej, psychologicznej etc.,
+                        jak najbardziej może pasować do bazy.
+                    - >
+                        Teksty nie muszą być po polsku, ale muszą w jakimś stopniu dotyczyć języka polskiego
+                        (np. porównując go z innym/i lub analizując tłumaczenie z polskiego/na polski).
+                    - >
+                        Nie uwzględniamy tekstów nieporuszających wątków językowych (np. skupiających się na sytuacji społecznej osób trans),
+                        a także tekstów językoznawczych pomijających perspektywą transpłciową (np. dotyczących feminatywów,
+                        językowej niewidzialności kobiet, nieheteroseksualności etc.). Niektóre tego typu prace linkujemy w dziale {https://zaimki.pl/nauka=Nauka}.
+                    - >
+                        Generalnie – jeśli masz wątpliwości czy to, co chcesz zaproponować pasuje, napisz wiadomość :)
+            dodawanie:
+                question: 'Jak dodawać nowe teksty?'
+                answer:
+                    - >
+                        Prześlij propozycję z opisem bibliograficznym i (w miarę możliwości) linkiem/​kopią tekstu na adres
+                        {mailto:misiek.sz.93@gmail.com=misiek.sz.93@gmail.com}. Jeśli zgłaszasz własną niepublikowaną
+                        pracę dyplomową, daj znać, czy zgadasz się na jej udostępnienie w serwisie, czy np. wolisz tylko podanie kontaktu do Ciebie.
+            rodzaj-neutralny:
+                question: 'Co to jest „rodzaj neutralny”? Czemu nie „nijaki”?'
+                answer:
+                    - >
+                        Ze względu na to, że dla {https://zaimki.pl/blog/spis-2023#rodzaj-nijaki-czy-rodzaj-neutralny=wielu osób korzystających z tej formy w mówieniu o sobie}
+                        określenie „rodzaj nijaki” jest przykre i deprecjonujące, proponujemy użycie nazwy „rodzaj neutralny” (por. „neuter”, „neutrum”).
+                        Z tego terminu korzystamy, tagując teksty, choć oczywiście wiele z nich używa nazwy „rodzaj nijaki”.
+            pobieranie:
+                question: 'Przy interesującej mnie pozycji nie ma linku do pobrania – co zrobić?'
+                answer:
+                    - >
+                        Niestety, nie wszystkie z zebranych tekstów znajdują się w wolnym dostępie. Zachęcamy do sprawdzenia zasobów
+                        swojej uczelnianej biblioteki (wiele z nich umożliwia też wypożyczenia międzybiblioteczne), kontaktu z osobami autorskimi
+                        (np. poprzez strony zatrudniających je instytucji) lub po prostu poproszenie o pomoc znajomych osób akademickich
+                        – być może ktoś będzie w stanie podzielić się skanem lub fizyczną kopią danej pracy.
+
 people:
     header: 'Znane osoby'
     headerLong: 'Zaimki znanych osób'
