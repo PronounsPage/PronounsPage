@@ -7,7 +7,7 @@
         <Separator icon="heart"/>
         <Support/>
         <section>
-            <Share :title="$t('links.headerLong')"/>
+            <Share :title="$t('links.academic.header')"/>
         </section>
     </Page>
 </template>
@@ -18,7 +18,7 @@
     export default {
         head() {
             return head({
-                title: this.$t('links.academic'),
+                title: this.$t('links.academic.header'),
             });
         },
     };

@@ -365,7 +365,8 @@ links:
 
     languageVersions: 'Versões em outros idiomas'
 
-    academic: 'Artigos acadêmicos'
+    academic:
+        header: 'Artigos acadêmicos'
 
 people: ~
 

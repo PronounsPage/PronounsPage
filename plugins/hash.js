@@ -41,7 +41,7 @@ export default {
                     + (value ? '#' + fullValue : '')
             );
 
-            if (typeof window !== 'undefined' && window.fusetag) {
+            if (typeof window !== 'undefined' && window.fusetag && window.fusetag.refreshSlots) {
                 window.fusetag.refreshSlots();
             }
         },
