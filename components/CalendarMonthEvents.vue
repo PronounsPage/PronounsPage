@@ -2,7 +2,7 @@
     <ul class="list-unstyled mb-0">
         <li v-if="events.length === 0" class="text-center">—</li>
         <li v-for="event in events" class="mb-2">
-            <CalendarEvent v-if="visible(event)" :event="event" :year="year.year" range :key="event.name"/>
+            <CalendarEvent :event="event" :year="year.year" range :key="event.name"/>
         </li>
     </ul>
 </template>
