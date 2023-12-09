@@ -977,7 +977,16 @@ profile:
         error:
             signature: 'Invalid signature, can''t verify file integrity'
     markdown: >
-        {https://tinymarkdown.avris.it/=Inline Markdown features} are supported for this field.
+        Selected inline Markdown features are supported for this field. Click to show examples.
+    markdownExamples:
+        - 'some **bold** text'
+        - 'some _emphasised_ text'
+        - 'some `code` fragment'
+        - 'some ~~strikethrough~~ text'
+        - 'some ==highlighted== text'
+        - 'some ^superscript^'
+        - 'some ~subscript~'
+        - 'use backslash to \_escape\_ this syntax'
 
 share: 'Share'
 
