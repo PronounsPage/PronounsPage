@@ -46,11 +46,8 @@
             </section>
         </template>
         <template v-else>
-            <section v-if="labels" class="columns-3">
-                <div v-for="i in 12" class="py-3">
-                    <h3 class="text-center"><T>calendar.months.{{i}}</T></h3>
-                    <CalendarMonthEvents :year="year" :month="i" class="small my-3"/>
-                </div>
+            <section v-if="labels">
+                <CalendarEventsList :year="year"/>
             </section>
             <section v-else class="row">
                 <div v-for="i in 12" class="col-12 col-sm-6 col-lg-4 py-3">
@@ -106,18 +103,3 @@
         },
     };
 </script>
-
-<style lang="scss" scoped>
-@import "assets/variables";
-
-@for $i from 3 to 5 {
-    @include media-breakpoint-up('lg', $grid-breakpoints) {
-        .columns-#{$i} {
-            column-count: $i;
-            > * {
-                break-inside: avoid-column;
-            }
-        }
-    }
-}
-</style>
