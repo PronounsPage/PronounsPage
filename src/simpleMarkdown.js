@@ -3,12 +3,13 @@ import sub from "markdown-it-sub";
 import sup from "markdown-it-sup";
 import mark from "markdown-it-mark";
 
-export const safeInlineMarkdown = (text) => markdownit('zero')
+const md = markdownit('zero')
     .enable([
         'emphasis', 'strikethrough', 'backticks',
         'escape', 'entity',
     ])
     .use(sub)
     .use(sup)
-    .use(mark)
-    .renderInline(text);
+    .use(mark);
+
+export const safeInlineMarkdown = (text) => md.renderInline(text);
