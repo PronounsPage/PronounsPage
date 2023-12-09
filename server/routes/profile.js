@@ -276,6 +276,7 @@ const fetchProfiles = async (db, username, self, opts = undefined) => {
             cardDark: propv("card_image", () => profile.cardDark),
             circle: await propv("circle", () => fetchCircles(db, profile.id, user.id)),
             sensitive: propv("sensitive", () => JSON.parse(profile.sensitive)),
+            markdown: propv("markdown", () => !!profile.markdown),
         };
         p[profile.locale] = profile_obj;
     }
@@ -530,6 +531,7 @@ const cleanupOpinions = (opinions) => {
 const saveProfile = async (req, locale, {
     opinions, names, pronouns, description, birthday, timezone, links, flags, customFlags, words, sensitive,
     teamName, footerName, footerAreas, credentials, credentialsLevel, credentialsName,
+    markdown = false,
 }) => {
     // TODO just make it a transaction...
     const ids = (await req.db.all(SQL`SELECT * FROM profiles WHERE userId = ${req.user.id} AND locale = ${locale}`)).map(row => row.id);
@@ -549,6 +551,7 @@ const saveProfile = async (req, locale, {
                 customFlags = ${JSON.stringify(customFlags)},
                 words = ${JSON.stringify(words)},
                 sensitive = ${JSON.stringify(sensitive)},
+                markdown = ${markdown ? 1 : 0},
                 teamName = ${req.isGranted() ? teamName || null : ''},
                 footerName = ${req.isGranted() ? footerName || null : ''},
                 footerAreas = ${req.isGranted() ? footerAreas || null : ''},
@@ -561,7 +564,7 @@ const saveProfile = async (req, locale, {
         `);
     } else {
         profileId = ulid();
-        await req.db.get(SQL`INSERT INTO profiles (id, userId, locale, opinions, names, pronouns, description, birthday, timezone, links, flags, customFlags, words, sensitive, active, teamName, footerName, footerAreas)
+        await req.db.get(SQL`INSERT INTO profiles (id, userId, locale, opinions, names, pronouns, description, birthday, timezone, links, flags, customFlags, words, sensitive, markdown, active, teamName, footerName, footerAreas)
             VALUES (${profileId}, ${req.user.id}, ${locale},
                     ${JSON.stringify(opinions)},
                     ${JSON.stringify(names)},
@@ -574,6 +577,7 @@ const saveProfile = async (req, locale, {
                     ${JSON.stringify(customFlags)},
                     ${JSON.stringify(words)},
                     ${JSON.stringify(sensitive)},
+                    ${markdown ? 1 : 0},
                     1,
                     ${req.isGranted() ? teamName || null : ''},
                     ${req.isGranted() ? footerName || null : ''},
@@ -639,11 +643,12 @@ router.post('/profile/save', handleErrorAsync(async (req, res) => {
         area: req.body.timezone.area,
         loc: req.body.timezone.loc,
     } : null;
+    const markdown = !!req.body.markdown;
 
     const profileId = await saveProfile(req, global.config.locale, {
         opinions, names, pronouns, description, birthday, timezone, links,
         flags: req.body.flags,
-        customFlags, words, sensitive,
+        customFlags, words, sensitive, markdown,
         teamName: req.body.teamName,
         footerName: req.body.footerName,
         footerAreas: (req.body.footerAreas || []).join(','),
