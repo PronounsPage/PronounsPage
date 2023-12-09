@@ -1,7 +1,7 @@
 <script>
     import spelling from "../plugins/spelling";
     import { escapeHtml } from '../src/helpers';
-    import tinymarkdown from 'tinymarkdown';
+    import { safeInlineMarkdown } from '../src/simpleMarkdown';
 
     export default {
         mixins: [ spelling ],
@@ -17,7 +17,7 @@
                 text = escapeHtml(text);
             }
             if (this.markdown) {
-                text = tinymarkdown(text);
+                text = safeInlineMarkdown(text);
             }
 
             return h('span', {domProps: { innerHTML: this.handleSpelling(text) }});

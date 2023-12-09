@@ -239,6 +239,11 @@ export default {
                 test: /\.ya?ml$/,
                 use: 'yaml-loader',
             });
+            config.module.rules.push({
+                test: /\.mjs$/,
+                include: /node_modules/,
+                type: 'javascript/auto',
+            });
         },
     },
     env: {
