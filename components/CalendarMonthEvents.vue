@@ -1,8 +1,8 @@
 <template>
-    <ul class="list-unstyled mb-0">
-        <li v-if="events.length === 0" class="text-center">—</li>
-        <li v-for="event in events" class="mb-2">
-            <CalendarEvent v-if="visible(event)" :event="event" :year="year.year" range :key="event.name"/>
+    <ul class="list-unstyled mb-0 events-list">
+        <li v-show="events.filter(e => visible(e)).length === 0" class="text-center">—</li>
+        <li v-for="event in events" class="mb-2" v-show="visible(event)">
+            <CalendarEvent :event="event" :year="year.year" range :key="event.name"/>
         </li>
     </ul>
 </template>
@@ -21,7 +21,8 @@
                 let events = [];
                 for (let day of iterateMonth(this.year.year, this.month)) {
                     for (let event of this.year.eventsByDate[day.toString()] || []) {
-                        if (event.isFirstDay(day) && this.visible(event)) {
+                        if (event.isFirstDay(day)) {
+                            event.translatedName = this.translateName(event);
                             events.push(event);
                         }
                     }
@@ -30,11 +31,12 @@
             }
         },
         methods: {
-            visible(event) {
-                if (!this.filter) { return true; }
+            translateName(event) {
                 const [name, param] = event.name.split('$');
-                const translatedName = this.$te(`calendar.events.${name}`, true) ? this.$t(`calendar.events.${name}`, {param}) : name;
-                return translatedName.toLowerCase().includes(this.filter.toLowerCase());
+                return this.$te(`calendar.events.${name}`, true) ? this.$t(`calendar.events.${name}`, {param}) : name;
+            },
+            visible(event) {
+                return !this.filter || event.translatedName.toLowerCase().includes(this.filter.toLowerCase());
             }
         }
     }

@@ -315,6 +315,9 @@ export default {
                 if (config.links.mediaRoute) {
                     routes.push({ path: '/' + encodeURIComponent(config.links.mediaRoute), component: resolve(__dirname, 'routes/media.vue') });
                 }
+                if (config.links.translinguisticsRoute) {
+                    routes.push({ path: '/' + encodeURIComponent(config.links.translinguisticsRoute), component: resolve(__dirname, 'routes/translinguistics.vue') });
+                }
             }
 
             if (config.links.blog) {
