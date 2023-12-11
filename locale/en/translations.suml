@@ -980,6 +980,18 @@ profile:
             success: 'Your backup was successfully restored! The page will be refreshed now.'
         error:
             signature: 'Invalid signature, can''t verify file integrity'
+    markdown:
+        enable: 'Enable Markdown syntax in your card.'
+        features: 'Click to show supported Markdown features'
+        examples:
+            - 'some **bold** text'
+            - 'some _emphasised_ text'
+            - 'some `code` fragment'
+            - 'some ~~strikethrough~~ text'
+            - 'some ==highlighted== text'
+            - 'some ^superscript^'
+            - 'some ~subscript~'
+            - 'use backslash to \_escape\_ this syntax'
 
 share: 'Share'
 

@@ -1647,6 +1647,19 @@ profile:
             success: 'Kopia zapasowa została przywrócona! Strona zostanie teraz odświeżona.'
         error:
             signature: 'Nieprawidłowa sygnatura pliku, nie możemy potwierdzić jego autentyczności'
+    markdown:
+        enable: 'Włącz składnię Markdown w swojej wizytówce.'
+        features: 'Kliknij, aby pokazać listę wspieranych elementów.'
+        examples:
+            - '**pogrubiony** tekst'
+            - 'tekst _kursywą_'
+            - 'fragment `kodu`'
+            - 'tekst ~~przekreślony~~'
+            - 'tekst ==wyróżniony=='
+            - 'tekst z indeksem ^górnym^'
+            - 'tekst z indeksem ~dolnym~'
+            - 'użyj wstecznego ukośnika żeby \_wyłączyć\_ tę składnię'
+
 
 census:
     header: 'Spis'

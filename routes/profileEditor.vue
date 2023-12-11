@@ -111,6 +111,7 @@
                         <T>profile.namesInfo</T>
                     </p>
                     <OpinionListInput v-model="names" :customOpinions="opinions" :maxitems="128" :maxlength="config.profile.longNames ? 255 : 32"/>
+                    <InlineMarkdownInstructions v-model="markdown"/>
                     <PropagateCheckbox field="names" :before="beforeChanges.names" :after="names" v-if="otherProfiles > 0" @change="propagateChanged"/>
                 </template>
 
@@ -134,6 +135,7 @@
                 </template>
                 <template v-slot:description>
                     <textarea class="form-control form-control-sm" v-model="description" maxlength="1024" rows="8"/>
+                    <InlineMarkdownInstructions v-model="markdown"/>
                 </template>
 
                 <template v-slot:flags-header>
@@ -244,6 +246,7 @@
                     <button type="button" class="btn btn-outline-warning btn-sm" @click.prevent="resetWords">
                         <T>profile.editor.defaults</T>
                     </button>
+                    <InlineMarkdownInstructions v-model="markdown"/>
                 </template>
 
                 <template v-slot:circle-header>
@@ -354,6 +357,7 @@
                     opinions: opinionsToForm(profile.opinions || {}),
                     circle: profile.circle,
                     sensitive: profile.sensitive,
+                    markdown: profile.markdown,
                 };
             }
         }
@@ -381,6 +385,7 @@
                 opinions: opinionsToForm(profile.opinions || {}),
                 circle: profile.circle,
                 sensitive: [],
+                markdown: profile.markdown,
             };
         }
 
@@ -404,6 +409,7 @@
             opinions: [],
             circle: [],
             sensitive: [],
+            markdown: false,
         };
     };
 
@@ -466,6 +472,7 @@
                         words: this.words,
                         circle: this.circle,
                         sensitive: this.sensitive,
+                        markdown: this.markdown,
 
                         teamName: this.teamName,
                         footerName: this.footerName,
