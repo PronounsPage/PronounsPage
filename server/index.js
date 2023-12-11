@@ -9,8 +9,6 @@ import {isGranted} from "../src/helpers";
 import buildLocaleList from "../src/buildLocaleList";
 import cookieSettings from "../src/cookieSettings";
 import SQL from "sql-template-strings";
-import csurf from 'csurf'
-import csrfHandleError from "@privyid/nuxt-csrf/server-middleware/handle-error";
 import formatError from '../src/error';
 import session from 'express-session';
 const MemoryStore = require('memorystore')(session);

@@ -2,7 +2,6 @@ require('../src/dotenv')();
 
 const dbConnection = require('./db');
 const mailer = require('../src/mailer');
-const {archiveBan} = require("./ban");
 
 const execute = process.env.EXECUTE === '1';
 console.log(execute ? 'WILL EXECUTE!' : 'Dry run');

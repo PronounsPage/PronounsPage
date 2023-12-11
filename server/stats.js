@@ -2,7 +2,6 @@ require('../src/dotenv')();
 
 const dbConnection = require('./db');
 const {calculateStats} = require('../src/stats');
-const fs = require('fs');
 const buildLocaleList = require('../src/buildLocaleList');
 const util = require('util');
 

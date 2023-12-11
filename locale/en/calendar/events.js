@@ -1,4 +1,4 @@
-const {Event, NepaliEvent, day, week, month, dayYear, weekStarting, EventLevel, Day} = require("../../../src/calendar/helpers");
+const {Event, NepaliEvent, day, week, month, dayYear, EventLevel, Day} = require("../../../src/calendar/helpers");
 
 module.exports = [
     // --- months ---

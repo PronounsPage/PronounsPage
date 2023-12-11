@@ -2,7 +2,6 @@ import { Router } from 'express';
 import SQL from 'sql-template-strings';
 import {ulid} from "ulid";
 import {findAdmins, handleErrorAsync} from "../../src/helpers";
-import mailer from "../../src/mailer";
 import {deduplicateEmailPreset} from "./user";
 import auditLog from '../audit';
 

@@ -45,8 +45,6 @@ const allVersionsUrls = buildList(function*() {
 });
 process.env.ALL_LOCALES_URLS = allVersionsUrls.join(',');
 
-const bodyParser = require('body-parser');
-
 const buildFlags = () => {
     const flags = [];
     for (let flag of fs.readdirSync(__dirname + '/static/flags/')) {

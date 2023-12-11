@@ -5,7 +5,6 @@ const fs  = require('fs');
 const dbConnection = require('./db');
 const Suml = require('suml');
 const { calendar } = require('../src/calendar/calendar');
-const md5 = require('js-md5');
 
 const loadSuml = name => new Suml().parse(fs.readFileSync(`${__dirname}/../data/${name}.suml`).toString());
 const config = loadSuml('config');

@@ -3,7 +3,7 @@ import SQL from 'sql-template-strings';
 import sha1 from 'sha1';
 import {ulid} from "ulid";
 import Papa from 'papaparse';
-import {groupBy, handleErrorAsync, ImmutableArray} from "../../src/helpers";
+import {groupBy, handleErrorAsync} from "../../src/helpers";
 import {intersection, difference} from "../../src/sets";
 import {buildChart} from "../../src/stats";
 import auditLog from '../audit';

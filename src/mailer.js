@@ -1,7 +1,6 @@
 const nodemailer = require('nodemailer');
 const fs = require('fs');
 const Suml = require('suml');
-const forbidden = require('./forbidden');
 
 const color = '#C71585';
 const logo = fs.readFileSync(__dirname + '/../static/logo/logo-primary.svg').toString('utf-8');

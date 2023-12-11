@@ -1,4 +1,4 @@
-const {Event, day, week, month, dayYear, EventLevel} = require("../../../src/calendar/helpers");
+const {Event, day, month, dayYear, EventLevel} = require("../../../src/calendar/helpers");
 
 module.exports = [
     // --- months ---

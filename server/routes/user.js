@@ -16,7 +16,6 @@ import {lookupBanArchive} from '../ban';
 import copyAvatar from '../avatarCopy';
 import { usernameRegex, usernameUnsafeRegex } from '../../src/username';
 const config = loadSuml('config');
-const translations = loadSuml('translations');
 import auditLog from '../audit';
 
 export const normalise = s => s.trim().toLowerCase();

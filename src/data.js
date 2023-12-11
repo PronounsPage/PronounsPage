@@ -1,4 +1,4 @@
-import {Source, Example, NounTemplate, PronounGroup, PronounLibrary, Name, Person, NounDeclension} from './classes'
+import { Example, NounTemplate, PronounGroup, PronounLibrary, Person, NounDeclension } from './classes'
 import { buildDict, buildList } from './helpers';
 import { parsePronouns } from './buildPronoun';
 

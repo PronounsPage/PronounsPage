@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import SQL from 'sql-template-strings';
-import {createCanvas, loadImage, registerFont} from "canvas";
+import {createCanvas, loadImage} from "canvas";
 import { loadSuml } from '../loader';
 import avatar from '../avatar';
 import {buildPronoun, parsePronouns} from "../../src/buildPronoun";

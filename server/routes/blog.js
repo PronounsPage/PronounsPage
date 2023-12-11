@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import {handleErrorAsync, shuffle} from "../../src/helpers";
+import { handleErrorAsync } from "../../src/helpers";
 import fs from 'fs';
 import { caches } from "../../src/cache";
 
