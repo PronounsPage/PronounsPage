@@ -1,13 +1,13 @@
 import { Router } from 'express';
 import SQL from 'sql-template-strings';
-import {createCanvas, loadImage} from "canvas";
-import { loadSuml } from '../loader';
-import avatar from '../avatar';
-import {buildPronoun, parsePronouns} from "../../src/buildPronoun";
-import {loadTsv} from "../../src/tsv";
-import {handleErrorAsync} from "../../src/helpers";
-import { CacheObject } from "../../src/cache";
-import {registerLocaleFont} from "../localeFont";
+import { createCanvas, loadImage } from 'canvas';
+import { loadSuml } from '../loader.js';
+import avatar from '../avatar.js';
+import { buildPronoun, parsePronouns } from '../../src/buildPronoun.js';
+import { loadTsv } from '../../src/tsv.js';
+import { handleErrorAsync } from '../../src/helpers.js';
+import { CacheObject } from '../../src/cache.js';
+import { registerLocaleFont } from '../localeFont.js';
 
 const translations = loadSuml('translations');
 

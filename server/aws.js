@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     region: process.env.AWS_REGION,
     credentials: {
         accessKeyId: process.env.AWS_KEY,

@@ -1,9 +1,11 @@
-require('../src/dotenv')();
+import '../src/dotenv.js';
 
-const dbConnection = require('./db');
-const {calculateStats} = require('../src/stats');
-const buildLocaleList = require('../src/buildLocaleList');
-const util = require('util');
+import dbConnection from './db.js';
+import { calculateStats } from '../src/stats.js';
+import buildLocaleList from '../src/buildLocaleList.js';
+import util from 'util';
+
+const __dirname = new URL('.', import.meta.url).pathname;
 
 async function calculate() {
     const db = await dbConnection();

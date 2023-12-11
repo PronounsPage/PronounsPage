@@ -1,6 +1,6 @@
-const {Event, day, month, dayYear, EventLevel} = require("../../../src/calendar/helpers");
+import { Event, day, month, dayYear, EventLevel } from '../../../src/calendar/helpers.js';
 
-module.exports = [
+export default [
     // --- months ---
     new Event('Mes de la Historia LGBTQ+ (EE.UU./Canada/Australia)', 'Progress Pride', 10, month, EventLevel.Month),
     new Event('Mes de la Historia LGBTQ+ (Reino Unido)', 'Progress Pride', 2, month, EventLevel.Month),

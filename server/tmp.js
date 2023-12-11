@@ -1,7 +1,7 @@
-require('../src/dotenv')();
-const {decodeTime} = require('ulid');
-const dbConnection = require('./db');
-const SQL = require('sql-template-strings');
+import '../src/dotenv.js';
+import { decodeTime } from 'ulid';
+import dbConnection from './db.js';
+import SQL from 'sql-template-strings';
 
 (async () => {
     const db = await dbConnection();

@@ -1,4 +1,4 @@
-import translator from './translator';
+import translator from './translator.js';
 
 export const contact = {
     all: {

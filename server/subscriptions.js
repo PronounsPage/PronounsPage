@@ -1,9 +1,9 @@
-require('../src/dotenv')();
+import '../src/dotenv.js';
 
-const dbConnection = require('./db');
-const SQL = require("sql-template-strings");
-const {ulid, decodeTime} = require('ulid');
-const mailer = require('../src/mailer')
+import dbConnection from './db.js';
+import SQL from 'sql-template-strings';
+import { ulid, decodeTime } from 'ulid';
+import mailer from '../src/mailer.js';
 
 const CAMPAIGNS = [
     {

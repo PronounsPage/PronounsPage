@@ -1,6 +1,9 @@
-const {Event, day, month, dayYear, EventLevel, Day} = require("../../../src/calendar/helpers");
+import { createRequire } from 'module';
+import { Event, day, month, dayYear, EventLevel, Day } from '../../../src/calendar/helpers.js';
 
-module.exports = [
+const require = createRequire(import.meta.url);
+
+export default [
     // --- months ---
     new Event('{/spis=Niebinarny Spis Powszechny}', 'Nonbinary', 2, month, EventLevel.Month, ['nonbinary']),
     new Event('Miesiąc Historii LGBTQ+ (UK/Węgry/Niderlandy)', 'Progress Pride', 2, month, EventLevel.Month),

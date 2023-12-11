@@ -1,6 +1,8 @@
 import crypto from 'crypto';
 import fs from 'fs'
 
+const __dirname = new URL('.', import.meta.url).pathname;
+
 class Crypto {
     constructor(privateKey, publicKey) {
         this.privateKey = crypto.createPrivateKey(fs.readFileSync(privateKey));

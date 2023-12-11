@@ -1,12 +1,12 @@
 import { Router } from 'express';
 import SQL from 'sql-template-strings';
 import sha1 from 'sha1';
-import {ulid} from "ulid";
+import { ulid } from 'ulid';
 import Papa from 'papaparse';
-import {groupBy, handleErrorAsync} from "../../src/helpers";
-import {intersection, difference} from "../../src/sets";
-import {buildChart} from "../../src/stats";
-import auditLog from '../audit';
+import { groupBy, handleErrorAsync } from '../../src/helpers.js';
+import { intersection, difference } from '../../src/sets.js';
+import { buildChart } from '../../src/stats.js';
+import auditLog from '../audit.js';
 
 const getIp = req => {
     try {

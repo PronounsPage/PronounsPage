@@ -1,9 +1,9 @@
 import { Router } from 'express';
-import {handleErrorAsync, clearLinkedText} from '../../src/helpers';
+import { handleErrorAsync, clearLinkedText } from '../../src/helpers.js';
 import { createEvents } from 'ics';
-import { calendar } from '../../src/calendar/calendar';
-import {loadSuml, loadSumlFromBase} from "../loader";
-import { Day } from '../../src/calendar/helpers';
+import { calendar } from '../../src/calendar/calendar.js';
+import { loadSuml, loadSumlFromBase } from '../loader.js';
+import { Day } from '../../src/calendar/helpers.js';
 
 // TODO caching? // import { caches } from "../../src/cache";
 

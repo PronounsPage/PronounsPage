@@ -1,9 +1,9 @@
 import { Router } from 'express';
-import { loadTsv } from '../loader';
-import {buildPronoun, parsePronouns} from "../../src/buildPronoun";
-import {buildList, handleErrorAsync} from "../../src/helpers";
-import {Example} from "../../src/classes";
-import {caches} from '../../src/cache';
+import { loadTsv } from '../loader.js';
+import { buildPronoun, parsePronouns } from '../../src/buildPronoun.js';
+import { buildList, handleErrorAsync } from '../../src/helpers.js';
+import { Example } from '../../src/classes.js';
+import { caches } from '../../src/cache.js';
 import md5 from "js-md5";
 import assert from 'assert';
 import fetch from "node-fetch";

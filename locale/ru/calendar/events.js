@@ -1,6 +1,6 @@
-const {Event, day, EventLevel} = require("../../../src/calendar/helpers");
+import { Event, day, EventLevel } from '../../../src/calendar/helpers.js';
 
-module.exports = [
+export default [
     // --- static date ---
     new Event('Годовщина декриминализации гомосексуальности в России (1993)', '_law', 4, day(29), EventLevel.Day),
     new Event('Годовщина декриминализации гомосексуальности в Беларуси (1994)', '_law', 3, day(1), EventLevel.Day),

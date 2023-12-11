@@ -1,13 +1,13 @@
 import { Router } from 'express';
-import { loadTsv } from '../loader';
-import {buildPronoun, parsePronouns} from "../../src/buildPronoun";
-import {Example} from "../../src/classes";
+import { loadTsv } from '../loader.js';
+import { buildPronoun, parsePronouns } from '../../src/buildPronoun.js';
+import { Example } from '../../src/classes.js';
 import sha1 from 'sha1';
-import {handleErrorAsync} from "../../src/helpers";
+import { handleErrorAsync } from '../../src/helpers.js';
 
-import awsConfig from '../aws';
-import Polly from 'aws-sdk/clients/polly';
-import S3 from 'aws-sdk/clients/s3';
+import awsConfig from '../aws.js';
+import Polly from 'aws-sdk/clients/polly.js';
+import S3 from 'aws-sdk/clients/s3.js';
 
 const router = Router();
 

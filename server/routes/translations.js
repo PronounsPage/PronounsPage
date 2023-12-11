@@ -1,9 +1,9 @@
 import { Router } from 'express';
 import SQL from 'sql-template-strings';
-import {ulid} from "ulid";
-import {findAdmins, handleErrorAsync} from "../../src/helpers";
-import {deduplicateEmailPreset} from "./user";
-import auditLog from '../audit';
+import { ulid } from 'ulid';
+import { findAdmins, handleErrorAsync } from '../../src/helpers.js';
+import { deduplicateEmailPreset } from './user.js';
+import auditLog from '../audit.js';
 
 const router = Router();
 

@@ -1,11 +1,11 @@
-require('../src/dotenv')();
+import '../src/dotenv.js';
 
-const fetch = require('node-fetch');
-const { JSDOM } = require("jsdom");
-const { Day } = require('../src/calendar/helpers');
-const fs = require('fs');
-const mailer = require('../src/mailer');
-const { createEvents } = require('ics');
+import fetch from 'node-fetch';
+import { JSDOM } from 'jsdom';
+import { Day } from '../src/calendar/helpers.js';
+import fs from 'fs';
+import mailer from '../src/mailer.js';
+import { createEvents } from 'ics';
 
 const year = Day.today().year;
 

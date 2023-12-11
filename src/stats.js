@@ -1,11 +1,11 @@
-const {decodeTime} = require('ulid');
-const mailer = require('./mailer');
-const Plausible = require('plausible-api');
-const fetch = require('node-fetch');
-const { ulid } = require('ulid');
-const expectedTranslations = require('../locale/expectedTranslations')
-const fs = require('fs');
-const Suml = require('suml');
+import { decodeTime } from 'ulid';
+import mailer from './mailer.js';
+import Plausible from 'plausible-api';
+import fetch from 'node-fetch';
+import { ulid } from 'ulid';
+import expectedTranslations from '../locale/expectedTranslations.js';
+import fs from 'fs';
+import Suml from 'suml';
 
 // TODO all the duplication...
 const buildDict = (fn, ...args) => {
@@ -51,7 +51,7 @@ const deepGet = (obj, path) => {
 
 const formatDate = d => `${d.getFullYear()}-${(d.getMonth() + 1).toString().padStart(2, '0')}-${d.getDate().toString().padStart(2, '0')}`;
 
-module.exports.buildChart = (rows, cumulative = true) => {
+export const buildChart = (rows, cumulative = true) => {
     const dates = rows.map(row => new Date(decodeTime(row.id)));
 
     const chart = {};
@@ -132,7 +132,7 @@ const deduplicateAdminMail = (projectDir, type, seconds) => {
     return true;
 }
 
-module.exports.calculateStats = async (db, allLocales, projectDir) => {
+export const calculateStats = async (db, allLocales, projectDir) => {
     const id = ulid();
 
     const heartbeat = await checkHeartbeat();

@@ -1,6 +1,6 @@
-require('../src/dotenv')();
+import '../src/dotenv.js';
 
-const dbConnection = require('./db');
+import dbConnection from './db.js';
 
 (async () => {
     const db = await dbConnection();

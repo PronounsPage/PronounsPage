@@ -1,4 +1,4 @@
-import {clearUrl} from "../src/helpers";
+import { clearUrl } from '../src/helpers.js';
 
 const LINK_PROVIDERS = {
     twitter: {

@@ -1,8 +1,8 @@
-require('../src/dotenv')();
+import '../src/dotenv.js';
 
-const dbConnection = require('./db');
-const SQL = require('sql-template-strings');
-const { LinkAnalyser } = require('../src/links');
+import dbConnection from './db.js';
+import SQL from 'sql-template-strings';
+import { LinkAnalyser } from '../src/links.js';
 
 const timer = ms => new Promise( res => setTimeout(res, ms));
 

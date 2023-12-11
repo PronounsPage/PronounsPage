@@ -1,16 +1,16 @@
 import { Router } from 'express';
-import {ulid} from "ulid";
+import { ulid } from 'ulid';
 import multer from 'multer';
-import {loadImage, createCanvas} from 'canvas';
-import {handleErrorAsync} from "../../src/helpers";
+import { loadImage, createCanvas } from 'canvas';
+import { handleErrorAsync } from '../../src/helpers.js';
 import sharp from 'sharp';
 import fs from 'fs';
 import SQL from 'sql-template-strings';
 import path from 'path';
-import auditLog from '../audit';
+import auditLog from '../audit.js';
 
-import awsConfig from '../aws';
-import S3 from 'aws-sdk/clients/s3';
+import awsConfig from '../aws.js';
+import S3 from 'aws-sdk/clients/s3.js';
 
 const sizes = {
     big: [1200, false],

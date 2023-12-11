@@ -1,5 +1,7 @@
 import fs from 'fs';
 
+const __dirname = new URL('.', import.meta.url).pathname;
+
 export class CacheObject {
     constructor(dir, filename, maxAgeMinutes) {
         const cacheDir = `${__dirname}/../cache/${dir}`

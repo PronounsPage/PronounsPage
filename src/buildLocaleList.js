@@ -1,6 +1,6 @@
-const allLocales = require('../locale/locales')
+import allLocales from '../locale/locales.js';
 
-module.exports = (current, includeUnpublished = false) => {
+export default (current, includeUnpublished = false) => {
     const d = {};
     for (let locale of allLocales) {
         if (locale.published || current === locale.code || includeUnpublished) {

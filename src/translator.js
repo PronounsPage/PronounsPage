@@ -1,6 +1,6 @@
 import translations from '../data/translations.suml';
 import baseTranslations from '../locale/_base/translations.suml';
-import expectedTranslations from '../locale/expectedTranslations';
+import expectedTranslations from '../locale/expectedTranslations.js';
 
 class Translator {
     constructor(translations, baseTranslations, expectedTranslations) {
