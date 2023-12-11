@@ -1528,7 +1528,7 @@ profile:
         error:
             signature: 'Nieprawidłowa sygnatura pliku, nie możemy potwierdzić jego autentyczności'
     markdown:
-        enable: 'Włącz składnię Markdown.'
+        enable: 'Włącz składnię Markdown w swojej wizytówce.'
         features: 'Kliknij, aby pokazać listę wspieranych elementów.'
         examples:
             - '**pogrubiony** tekst'

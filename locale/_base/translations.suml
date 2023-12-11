@@ -815,7 +815,7 @@ profile:
         error:
             signature: 'Invalid signature, can''t verify file integrity'
     markdown:
-        enable: 'Enable Markdown syntax.'
+        enable: 'Enable Markdown syntax in your card.'
         features: 'Click to show supported Markdown features'
         examples:
             - 'some **bold** text'
