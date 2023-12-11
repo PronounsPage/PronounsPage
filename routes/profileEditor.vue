@@ -281,7 +281,9 @@
                         <T>profile.calendar.info</T>
                     </p>
 
-                    <CalendarEventsList :year="calendar.getCurrentYear()"/>
+                    <Debug :v="events"/>
+
+                    <CalendarEventsList :year="calendar.getCurrentYear()" select @add="(e) => events.push(e)"/>
                 </template>
             </TabsNav>
 
@@ -307,6 +309,7 @@
     import {minBirthdate, maxBirthdate, formatDate, parseDate} from '../src/birthdate';
     import opinions from '../src/opinions';
     import t from '../src/translator';
+    import { calendar } from '../src/calendar/calendar';
 
     const defaultWords = config.profile.defaultWords.map(({header, values}) => {
         return {
@@ -366,6 +369,8 @@
                     opinions: opinionsToForm(profile.opinions || {}),
                     circle: profile.circle,
                     sensitive: profile.sensitive,
+                    events: profile.events,
+                    customEvents: profile.customEvents,
                 };
             }
         }
@@ -393,6 +398,8 @@
                 opinions: opinionsToForm(profile.opinions || {}),
                 circle: profile.circle,
                 sensitive: [],
+                events: [],
+                customEvents: [],
             };
         }
 
@@ -416,6 +423,8 @@
             opinions: [],
             circle: [],
             sensitive: [],
+            events: [],
+            customEvents: [],
         };
     };
 
@@ -432,6 +441,7 @@
                 flagsAsterisk: process.env.FLAGS_ASTERISK,
                 defaultOpinions: opinionsToForm(opinions),
                 isValidLink,
+                calendar,
             };
         },
         async asyncData({ app, store }) {

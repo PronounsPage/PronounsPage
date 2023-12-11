@@ -276,6 +276,8 @@ const fetchProfiles = async (db, username, self, opts = undefined) => {
             cardDark: propv("card_image", () => profile.cardDark),
             circle: await propv("circle", () => fetchCircles(db, profile.id, user.id)),
             sensitive: propv("sensitive", () => JSON.parse(profile.sensitive)),
+            events: propv("sensitive", () => JSON.parse(profile.events || '[]')),
+            customEvents: propv("sensitive", () => JSON.parse(profile.customEvents || '[]')),
         };
         p[profile.locale] = profile_obj;
     }
@@ -564,7 +566,7 @@ const saveProfile = async (req, locale, {
         `);
     } else {
         profileId = ulid();
-        await req.db.get(SQL`INSERT INTO profiles (id, userId, locale, opinions, names, pronouns, description, birthday, timezone, links, flags, customFlags, words, sensitive, active, teamName, footerName, footerAreas)
+        await req.db.get(SQL`INSERT INTO profiles (id, userId, locale, opinions, names, pronouns, description, birthday, timezone, links, flags, customFlags, words, sensitive, events, customEvents, active, teamName, footerName, footerAreas)
             VALUES (${profileId}, ${req.user.id}, ${locale},
                     ${JSON.stringify(opinions)},
                     ${JSON.stringify(names)},
@@ -577,6 +579,8 @@ const saveProfile = async (req, locale, {
                     ${JSON.stringify(customFlags)},
                     ${JSON.stringify(words)},
                     ${JSON.stringify(sensitive)},
+                    ${JSON.stringify(events)},
+                    ${JSON.stringify(customEvents)},
                     1,
                     ${req.isGranted() ? teamName || null : ''},
                     ${req.isGranted() ? footerName || null : ''},

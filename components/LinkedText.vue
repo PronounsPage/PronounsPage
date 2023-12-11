@@ -9,6 +9,7 @@
             text: { required: true },
             noicons: { type: Boolean },
             escape: { type: Boolean },
+            disableLinks: { type: Boolean },
         },
         render(h) {
             let text = this.text;
@@ -32,7 +33,7 @@
 
                 const bufferNode = [ h('span', {domProps: { innerHTML: this.handleSpelling(buffer) }}) ];
 
-                if (!isLink) {
+                if (!isLink || this.disableLinks) {
                     return bufferNode;
                 }
 
