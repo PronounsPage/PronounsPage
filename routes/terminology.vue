@@ -23,11 +23,8 @@
 <script>
     import { head } from "../src/helpers";
     import hash from "../plugins/hash";
-    import NounsNav from "../data/nouns/NounsNav.vue";
 
     export default {
-        components: { NounsNav },
-
         mixins: [ hash ],
         mounted() {
             this.handleHash(this.config.terminology.hashNamespace || '', filter => {

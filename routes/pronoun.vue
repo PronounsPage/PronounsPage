@@ -102,7 +102,7 @@
 </template>
 
 <script>
-    import { examples, pronouns, getSources, pronounLibrary } from "~/src/data";
+    import { examples, pronouns, pronounLibrary } from "~/src/data";
     import {buildPronoun} from "../src/buildPronoun";
     import {head} from "../src/helpers";
     import GrammarTables from "../data/pronouns/GrammarTables";

@@ -89,12 +89,6 @@
 <script>
 import {head} from "../src/helpers";
 
-const rgbToHex = (rgb) => {
-    if (!rgb.startsWith('rgb(')) { return rgb; }
-    const [r, g, b] = rgb.replace(/^rgb\(/, '').replace(/\)$/, '').split(',')
-    return `#${parseInt(r.trim()).toString(16)}${parseInt(g.trim()).toString(16)}${parseInt(b.trim()).toString(16)}`;
-}
-
 export default {
     data() {
         return {

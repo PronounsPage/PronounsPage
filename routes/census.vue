@@ -199,7 +199,7 @@
                 DateTime,
             }
         },
-        async asyncData({ app, store }) {
+        async asyncData({ app }) {
             const finished = await app.$axios.$get(`/census/finished`);
             const countResponses = await app.$axios.$get(`/census/count`);
 

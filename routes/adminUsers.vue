@@ -119,10 +119,8 @@
 </template>
 
 <script>
-import {deepSet, head} from "../src/helpers";
+import {head} from "../src/helpers";
 import {socialProviders} from "../src/socialProviders";
-import translator from '../src/translator';
-import Suml from 'suml';
 
 export default {
     data() {
@@ -179,8 +177,8 @@ export default {
             const r = {};
 
             Object.entries(this.stats)
-                .filter(([locale, localeStats]) => locale !== '_' && locale !== 'calculatedAt')
-                .sort(([aLocale, aLocaleStats], [bLocale, bLocaleStats]) => bLocaleStats.users - aLocaleStats.users)
+                .filter(([locale, _localeStats]) => locale !== '_' && locale !== 'calculatedAt')
+                .sort(([_aLocale, aLocaleStats], [_bLocale, bLocaleStats]) => bLocaleStats.users - aLocaleStats.users)
                 .forEach(([locale, localeStats]) => {
                     r[locale] = localeStats.users;
                 });

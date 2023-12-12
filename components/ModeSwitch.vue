@@ -34,7 +34,7 @@
             this.mode = this.getMode();
             this.isDark = this.detectDark();
 
-            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => this.isDark = this.detectDark());
+            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => this.isDark = this.detectDark());
 
             this.$eventHub.$on('mode-changed', mode => {
                 if (mode !== this.mode) {
