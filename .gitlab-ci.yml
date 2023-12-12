@@ -14,8 +14,12 @@ unit-tests:
     stage: test
     script:
         - yarn add -D jest-junit
-        - yarn test --ci --reporters=default --reporters=jest-junit
+        - yarn test --ci --reporters=default --reporters=jest-junit --coverage --collect-coverage-from="./{plugins,server,src,store}/**" --coverage-reporters=text --coverage-reporters=cobertura
+    coverage: /All files[^|]*\|[^|]*\s+([\d\.]+)/
     artifacts:
         when: always
         reports:
             junit: junit.xml
+            coverage_report:
+                coverage_format: cobertura
+                path: coverage/cobertura-coverage.xml
