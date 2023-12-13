@@ -7,6 +7,8 @@ import fs from 'fs';
 import mailer from '../src/mailer.js';
 import { createEvents } from 'ics';
 
+const __dirname = new URL('.', import.meta.url).pathname;
+
 const year = Day.today().year;
 
 const fetchEvents = async () => {

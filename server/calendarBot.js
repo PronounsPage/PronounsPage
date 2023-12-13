@@ -6,6 +6,8 @@ import fetch from 'node-fetch';
 import fs from 'fs';
 import buildLocaleList from '../src/buildLocaleList.js';
 
+const __dirname = new URL('.', import.meta.url).pathname;
+
 const locales = buildLocaleList('_');
 
 const publishers = {
