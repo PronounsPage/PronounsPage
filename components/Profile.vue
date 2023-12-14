@@ -76,6 +76,7 @@
                 <ExpandableList :values="profile.names" :limit="16" class="list-unstyled" :isStatic="isStatic" :expand="expandLinks">
                     <template v-slot="s">
                         <Opinion :word="convertName(s.el.value)" :opinion="s.el.opinion" :escape="false" :markdown="profile.markdown"
+                                 :pronunciation="s.el.pronunciation"
                                  :link="config.locale === 'tok' && config.pronouns.enabled ? `${config.pronouns.prefix}/${s.el.value}` : null"
                                  :customOpinions="profile.opinions"/>
                     </template>

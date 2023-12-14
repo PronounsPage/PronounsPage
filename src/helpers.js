@@ -255,6 +255,11 @@ export const escapePronunciationString = (text) => {
         .replaceAll('/', '\\/');
 };
 
+export const unescapePronunciationString = (pronunciationString) => {
+    return pronunciationString.replaceAll('\\/', '/')
+        .replaceAll('\\\\', '\\');
+};
+
 export const convertPronunciationStringToSsml = (pronunciationString) => {
     const escapedString = escapeHtml(pronunciationString);
     let ssml = '';
