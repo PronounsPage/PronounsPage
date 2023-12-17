@@ -4,8 +4,8 @@
 </template>
 
 <script>
-    import Homepage from '../routes/homepage';
-    import Select from '../routes/select';
+    import Homepage from '../routes/homepage.vue';
+    import Select from '../routes/select.vue';
 
     export default {
         components: { Homepage, Select },

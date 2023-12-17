@@ -176,7 +176,7 @@
     import { mapState } from 'vuex'
     import {DateTime} from "luxon";
     import forbidden from "../src/forbidden";
-    import NounsNav from "../data/nouns/NounsNav";
+    import NounsNav from '../data/nouns/NounsNav.vue';
 
     export default {
         components: { NounsNav },

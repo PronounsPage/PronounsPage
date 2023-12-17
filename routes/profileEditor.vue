@@ -313,7 +313,7 @@
 
 <script>
     import {head, buildList, buildDict, isValidLink} from "../src/helpers";
-    import { pronouns } from "~/src/data";
+    import { pronouns } from '../src/data';
     import { buildPronoun } from "../src/buildPronoun";
     import config from '../data/config.suml';
     import link from '../plugins/link';

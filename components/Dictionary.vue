@@ -156,7 +156,7 @@
 </template>
 
 <script>
-    import { Noun } from "~/src/classes";
+    import { Noun } from '../src/classes';
     import { buildDict } from "../src/helpers";
     import hash from "../plugins/hash";
 

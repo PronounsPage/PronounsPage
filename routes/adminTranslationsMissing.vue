@@ -43,7 +43,7 @@
 
 <script>
 import {head} from "../src/helpers";
-import translator from "@/src/translator";
+import translator from '../src/translator';
 
 export default {
     data() {

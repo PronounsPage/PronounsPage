@@ -120,7 +120,7 @@
 
 <script>
     import {pronounLibrary} from "../src/data";
-    import {Source} from "@/src/classes";
+    import { Source } from '../src/classes';
 
     export default {
         data() {

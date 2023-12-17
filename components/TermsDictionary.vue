@@ -111,7 +111,7 @@
 </template>
 
 <script>
-    import { TermsEntry } from "~/src/classes";
+    import { TermsEntry } from '../src/classes';
     import { buildDict, clearUrl, clearLinkedText } from "../src/helpers";
     import hash from "../plugins/hash";
     import { calendar } from '../src/calendar/calendar';

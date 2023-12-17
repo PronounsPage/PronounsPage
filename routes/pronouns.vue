@@ -235,12 +235,12 @@
 </template>
 
 <script>
-    import { examples, pronouns, pronounLibrary } from "~/src/data";
-    import { ExamplePart } from "~/src/classes";
+    import { examples, pronouns, pronounLibrary } from '../src/data';
+    import { ExamplePart } from '../src/classes';
     import Compressor from "../src/compressor";
     import MORPHEMES from '../data/pronouns/morphemes';
     import {mapState} from "vuex";
-    import Suggested from "../data/pronouns/Suggested";
+    import Suggested from '../data/pronouns/Suggested.vue';
 
     export default {
         components: { Suggested },

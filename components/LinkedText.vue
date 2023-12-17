@@ -1,5 +1,5 @@
 <script>
-    import Icon from './Icon';
+    import Icon from './Icon.vue';
     import spelling from "../plugins/spelling";
     import { escapeHtml } from '../src/helpers';
 
