@@ -1,4 +1,4 @@
-const jwt = require('jsonwebtoken');
+import jwt from 'jsonwebtoken';
 
 const getAppleClientSecret = () => {
     const headers = {
@@ -45,7 +45,7 @@ function appleIsEnabled() {
 
 const enableApple = appleIsEnabled();
 
-const config = {
+export const config = {
     defaults: {
         origin: process.env.BASE_URL,
         transport: 'session',
@@ -98,9 +98,7 @@ if (enableApple) {
     }
 }
 
-module.exports.config = config;
-
-module.exports.handlers = {
+export const handlers = {
     twitter(r) {
         return {
             id: r.profile.id_str,
@@ -172,7 +170,7 @@ module.exports.handlers = {
     }
 };
 
-module.exports.lookup = {
+export const lookup = {
     discord: ['username', 'id'],
     facebook: ['id'],
     google: ['id'],

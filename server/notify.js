@@ -1,7 +1,7 @@
-require('../src/dotenv')();
+import '../src/dotenv.js';
 
-const dbConnection = require('./db');
-const mailer = require('../src/mailer');
+import dbConnection from './db.js';
+import mailer from '../src/mailer.js';
 
 // TODO duplication...
 const isGranted = (user, locale, area) => {

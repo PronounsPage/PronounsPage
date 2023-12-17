@@ -1,23 +1,23 @@
+import { promises as dnsPromises } from 'dns';
 import { Router } from 'express';
 import SQL from 'sql-template-strings';
-import {ulid} from "ulid";
-import {buildDict, makeId, now, handleErrorAsync, obfuscateEmail} from "../../src/helpers";
-import jwt from "../../src/jwt";
-import mailer from "../../src/mailer";
-import { loadSuml } from '../loader';
-import avatar from '../avatar';
-import { config as socialLoginConfig, handlers as socialLoginHandlers, lookup as socialLookup } from '../social';
-import cookieSettings from "../../src/cookieSettings";
-import {validateCaptcha} from "../captcha";
+import { ulid } from 'ulid';
+import { buildDict, makeId, now, handleErrorAsync, obfuscateEmail } from '../../src/helpers.js';
+import jwt from '../../src/jwt.js';
+import mailer from '../../src/mailer.js';
+import { loadSuml } from '../loader.js';
+import avatar from '../avatar.js';
+import { config as socialLoginConfig, handlers as socialLoginHandlers, lookup as socialLookup } from '../social.js';
+import cookieSettings from '../../src/cookieSettings.js';
+import { validateCaptcha } from '../captcha.js';
 import assert from "assert";
-import {addMfaInfo} from './mfa';
-import buildLocaleList from "../../src/buildLocaleList";
-import {lookupBanArchive} from '../ban';
-import copyAvatar from '../avatarCopy';
-import { usernameRegex, usernameUnsafeRegex } from '../../src/username';
+import { addMfaInfo } from './mfa.js';
+import buildLocaleList from '../../src/buildLocaleList.js';
+import { lookupBanArchive } from '../ban.js';
+import copyAvatar from '../avatarCopy.js';
+import { usernameRegex, usernameUnsafeRegex } from '../../src/username.js';
 const config = loadSuml('config');
-const translations = loadSuml('translations');
-import auditLog from '../audit';
+import auditLog from '../audit.js';
 
 export const normalise = s => s.trim().toLowerCase();
 
@@ -203,8 +203,7 @@ export const validateEmail = async (email) => {
     if (!re.test(email)) {
         return false;
     }
-    const { Resolver } = require('dns').promises;
-    const dns = new Resolver();
+    const dns = new dnsPromises.Resolver();
     try {
         const addresses = await dns.resolveMx(email.split('@')[1]);
         return addresses.length > 0;

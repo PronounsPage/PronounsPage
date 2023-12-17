@@ -1,4 +1,4 @@
-const fs = require('fs');
+import fs from 'fs';
 import Suml from 'suml';
 import Papa from 'papaparse';
 

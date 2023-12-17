@@ -1,23 +1,25 @@
 import { Router } from 'express';
 import SQL from 'sql-template-strings';
 import md5 from "js-md5";
-import {ulid} from "ulid";
-import avatar from "../avatar";
-import {handleErrorAsync, now, isValidLink} from "../../src/helpers";
-import { caches }  from "../../src/cache";
+import { ulid } from 'ulid';
+import avatar from '../avatar.js';
+import { handleErrorAsync, now, isValidLink } from '../../src/helpers.js';
+import { caches }  from '../../src/cache.js';
 import fs from 'fs';
-import { minBirthdate, maxBirthdate, formatDate, parseDate } from '../../src/birthdate';
-import {socialProviders} from "../../src/socialProviders";
-import {downgradeToV1, upgradeToV2} from "../profileV2";
-import { colours, styles } from '../../src/styling';
-import {normaliseUrl} from "../../src/links";
-import allLocales from '../../locale/locales';
-import auditLog from '../audit';
-import crypto from '../../src/crypto';
-import awsConfig from '../aws';
-import S3 from 'aws-sdk/clients/s3';
+import { minBirthdate, maxBirthdate, formatDate, parseDate } from '../../src/birthdate.js';
+import { socialProviders } from '../../src/socialProviders.js';
+import { downgradeToV1, upgradeToV2 } from '../profileV2.js';
+import { colours, styles } from '../../src/styling.js';
+import { normaliseUrl } from '../../src/links.js';
+import allLocales from '../../locale/locales.js';
+import auditLog from '../audit.js';
+import crypto from '../../src/crypto.js';
+import awsConfig from '../aws.js';
+import S3 from 'aws-sdk/clients/s3.js';
 import zlib from 'zlib';
 import multer from "multer";
+
+const __dirname = new URL('.', import.meta.url).pathname;
 
 const escapeRegExp = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); // https://stackoverflow.com/a/6969486/3297012
 const normalise = s => decodeURIComponent(s.trim().toLowerCase());

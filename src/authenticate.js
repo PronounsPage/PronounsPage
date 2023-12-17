@@ -1,4 +1,4 @@
-import jwt from './jwt';
+import jwt from './jwt.js';
 
 export default ({cookies, headers}) => {
     if (headers.authorization && headers.authorization.startsWith('Bearer ')) {

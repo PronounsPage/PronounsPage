@@ -1,13 +1,14 @@
-require('../src/dotenv')();
+import '../src/dotenv.js';
 
-const Pageres = require('pageres');
-const isHighLoadTime = require('./overload');
-const dbConnection = require('./db');
-const allLocales = require('../locale/locales');
-const { ulid } = require('ulid');
+import Pageres from 'pageres';
+import isHighLoadTime from './overload.js';
+import dbConnection from './db.js';
+import allLocales from '../locale/locales.js';
+import { ulid } from 'ulid';
 
-const awsConfig = require('./aws');
-const S3 = require('aws-sdk/clients/s3');
+import awsConfig from './aws.js';
+import S3 from 'aws-sdk/clients/s3.js';
+
 const s3 = new S3(awsConfig);
 
 const urlBases = {}

@@ -1,5 +1,5 @@
 import md5 from 'js-md5';
-import {Base64} from 'js-base64';
+import { Base64 } from 'js-base64';
 import _ from 'lodash';
 import jwt from "jsonwebtoken";
 

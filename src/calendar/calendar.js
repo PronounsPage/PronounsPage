@@ -1,7 +1,10 @@
-const { Calendar, Event, EventLevel, day } = require('./helpers');
-const internationalEvents = require('../../locale/_/calendar/events');
-const localEvents = require('../../data/calendar/events');
+import { createRequire } from 'module';
 
+import { Calendar, Event, EventLevel, day } from './helpers.js';
+import internationalEvents from '../../locale/_/calendar/events.js';
+import localEvents  from '../../data/calendar/events.js';
+
+const require = createRequire(import.meta.url);
 const rawNamedays = require('../../data/names/namedays.json');
 
 const namedays = [];
@@ -13,7 +16,7 @@ for (let name in rawNamedays) {
     }
 }
 
-module.exports.calendar = new Calendar(
+export const calendar = new Calendar(
     [...internationalEvents, ...localEvents], // TODO , ...namedays
     2021,
     2024,

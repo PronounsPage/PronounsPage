@@ -1,5 +1,5 @@
-import {buildDict, buildList, capitalise} from "./helpers";
-import MORPHEMES from '../data/pronouns/morphemes';
+import { buildDict, buildList, capitalise } from './helpers.js';
+import MORPHEMES from '../data/pronouns/morphemes.js';
 
 const config = process.env.CONFIG || global.config;
 

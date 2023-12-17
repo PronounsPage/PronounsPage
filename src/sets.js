@@ -1,6 +1,6 @@
 // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set
 
-module.exports.isSuperset = (set, subset) => {
+export const isSuperset = (set, subset) => {
     for (let elem of subset) {
         if (!set.has(elem)) {
             return false
@@ -9,7 +9,7 @@ module.exports.isSuperset = (set, subset) => {
     return true
 }
 
-module.exports.union = (setA, setB) => {
+export const union = (setA, setB) => {
     let _union = new Set(setA)
     for (let elem of setB) {
         _union.add(elem)
@@ -17,7 +17,7 @@ module.exports.union = (setA, setB) => {
     return _union
 }
 
-module.exports.intersection = (setA, setB) => {
+export const intersection = (setA, setB) => {
     let _intersection = new Set()
     for (let elem of setB) {
         if (setA.has(elem)) {
@@ -27,7 +27,7 @@ module.exports.intersection = (setA, setB) => {
     return _intersection
 }
 
-module.exports.symmetricDifference = (setA, setB) => {
+export const symmetricDifference = (setA, setB) => {
     let _difference = new Set(setA)
     for (let elem of setB) {
         if (_difference.has(elem)) {
@@ -39,7 +39,7 @@ module.exports.symmetricDifference = (setA, setB) => {
     return _difference
 }
 
-module.exports.difference = (setA, setB) => {
+export const difference = (setA, setB) => {
     let _difference = new Set(setA)
     for (let elem of setB) {
         _difference.delete(elem)

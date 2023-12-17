@@ -1,22 +1,43 @@
+import '../src/dotenv.js';
+
 import express from 'express';
-import authenticate from '../src/authenticate';
-import dbConnection from './db';
+import authenticate from '../src/authenticate.js';
+import dbConnection from './db.js';
 import cookieParser from 'cookie-parser';
 import grant from "grant";
-import router from "./routes/user";
-import { loadSuml } from './loader';
-import {isGranted} from "../src/helpers";
-import buildLocaleList from "../src/buildLocaleList";
-import cookieSettings from "../src/cookieSettings";
+import router from './routes/user.js';
+import { isGranted } from '../src/helpers.js';
+import buildLocaleList from '../src/buildLocaleList.js';
+import cookieSettings from '../src/cookieSettings.js';
 import SQL from "sql-template-strings";
-import csurf from 'csurf'
-import csrfHandleError from "@privyid/nuxt-csrf/server-middleware/handle-error";
-import formatError from '../src/error';
+import formatError from '../src/error.js';
 import session from 'express-session';
-const MemoryStore = require('memorystore')(session);
+import memorystore from 'memorystore';
 
-global.config = loadSuml('config');
-global.translations = loadSuml('translations');
+import './globals.js';
+import { config } from './social.js';
+import grantOverridesRoute from './routes/grantOverrides.js';
+import homeRoute from './routes/home.js';
+import bannerRoute from './routes/banner.js';
+import userRoute from './routes/user.js';
+import profileRoute from './routes/profile.js';
+import adminRoute from './routes/admin.js';
+import mfaRoute from './routes/mfa.js';
+import pronounsRoute from './routes/pronouns.js';
+import sourcesRoute from './routes/sources.js';
+import nounsRoute from './routes/nouns.js';
+import inclusiveRoute from './routes/inclusive.js';
+import termsRoute from './routes/terms.js';
+import pronounceRoute from './routes/pronounce.js';
+import censusRoute from './routes/census.js';
+import namesRoute from './routes/names.js';
+import imagesRoute from './routes/images.js';
+import blogRoute from './routes/blog.js';
+import calendarRoute from './routes/calendar.js';
+import translationsRoute from './routes/translations.js';
+import subscriptionRoute from './routes/subscription.js';
+
+const MemoryStore = memorystore(session);
 
 const app = express()
 app.enable('trust proxy')
@@ -98,28 +119,28 @@ app.use(async function (req, res, next) {
     }
 });
 
-app.use(require('./routes/grantOverrides').default);
-router.use(grant.express()(require('./social').config));
+app.use(grantOverridesRoute);
+router.use(grant.express()(config));
 
-app.use(require('./routes/home').default);
-app.use(require('./routes/banner').default);
-app.use(require('./routes/user').default);
-app.use(require('./routes/profile').default);
-app.use(require('./routes/admin').default);
-app.use(require('./routes/mfa').default);
-app.use(require('./routes/pronouns').default);
-app.use(require('./routes/sources').default);
-app.use(require('./routes/nouns').default);
-app.use(require('./routes/inclusive').default);
-app.use(require('./routes/terms').default);
-app.use(require('./routes/pronounce').default);
-app.use(require('./routes/census').default);
-app.use(require('./routes/names').default);
-app.use(require('./routes/images').default);
-app.use(require('./routes/blog').default);
-app.use(require('./routes/calendar').default);
-app.use(require('./routes/translations').default);
-app.use(require('./routes/subscription').default);
+app.use(homeRoute);
+app.use(bannerRoute);
+app.use(userRoute);
+app.use(profileRoute);
+app.use(adminRoute);
+app.use(mfaRoute);
+app.use(pronounsRoute);
+app.use(sourcesRoute);
+app.use(nounsRoute);
+app.use(inclusiveRoute);
+app.use(termsRoute);
+app.use(pronounceRoute);
+app.use(censusRoute);
+app.use(namesRoute);
+app.use(imagesRoute);
+app.use(blogRoute);
+app.use(calendarRoute);
+app.use(translationsRoute);
+app.use(subscriptionRoute);
 
 app.use(function (err, req, res, next) {
     console.error(formatError(err, req));

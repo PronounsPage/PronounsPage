@@ -1,11 +1,12 @@
-require('./src/dotenv')();
+import './src/dotenv.js';
 
-import { loadSuml } from './server/loader';
+import { loadSuml } from './server/loader.js';
+import autoprefixer from 'autoprefixer';
 import fs from 'fs';
 import path from 'path';
-import {buildDict, buildList} from "./src/helpers";
-import buildLocaleList from "./src/buildLocaleList";
-import formatError from './src/error';
+import { buildDict, buildList } from './src/helpers.js';
+import buildLocaleList from './src/buildLocaleList.js';
+import formatError from './src/error.js';
 
 const config = loadSuml('config');
 const translations = loadSuml('translations');
@@ -45,8 +46,6 @@ const allVersionsUrls = buildList(function*() {
 });
 process.env.ALL_LOCALES_URLS = allVersionsUrls.join(',');
 
-const bodyParser = require('body-parser');
-
 const buildFlags = () => {
     const flags = [];
     for (let flag of fs.readdirSync(__dirname + '/static/flags/')) {
@@ -84,7 +83,7 @@ const buildFlags = () => {
 };
 
 const postCssPlugins = [
-    require('autoprefixer'),
+    autoprefixer,
 ];
 
 if (config.dir === 'rtl') {
@@ -238,6 +237,29 @@ export default {
             config.module.rules.push({
                 test: /\.ya?ml$/,
                 use: 'yaml-loader',
+            });
+            config.module.rules.push({
+                test: /.js/,
+                loader: 'string-replace-loader',
+                options: {
+                    // To load .json files inside of .js files of type module in a node environment,
+                    // one has to either load from the filesystem or via a created require().
+                    // While a load vie filesystem is very unfriendly to webpack,
+                    // the explicit creation of a require() function can be removed.
+                    // This probably gets replaced in the future by a `import from with { type: 'json' }`
+                    // statement, which is currently (2023-12) experimental in node and not well supported in webpack.
+                    // https://nodejs.org/api/esm.html#json-modules
+                    multiple: [
+                        {
+                            search: 'import { createRequire } from \'module\';',
+                            replace: '',
+                        },
+                        {
+                            search: 'const require = createRequire(import.meta.url);',
+                            replace: '',
+                        },
+                    ],
+                },
             });
             config.module.rules.push({
                 test: /\.mjs$/,

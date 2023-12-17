@@ -1,19 +1,17 @@
-const AbortController = require('abort-controller');
-const fetch = require('node-fetch');
-const {JSDOM} = require('jsdom');
-const VirtualConsole = require('jsdom/lib/jsdom/virtual-console');
-const SQL = require("sql-template-strings");
+import AbortController from 'abort-controller';
+import fetch from 'node-fetch';
+import { JSDOM } from 'jsdom';
+import VirtualConsole from 'jsdom/lib/jsdom/virtual-console.js';
 
-const normaliseUrl = (url) => {
+export const normaliseUrl = (url) => {
     try {
         return new URL(url).toString();
     } catch {
         return null;
     }
 }
-module.exports.normaliseUrl = normaliseUrl;
 
-class LinkAnalyser {
+export class LinkAnalyser {
     async analyse(url) {
         url = new URL(url);
         let $document;
@@ -85,4 +83,3 @@ class LinkAnalyser {
         }
     }
 }
-module.exports.LinkAnalyser = LinkAnalyser;

@@ -1,7 +1,7 @@
 import { Router } from 'express';
-import {handleErrorAsync, shuffle} from "../../src/helpers";
+import { handleErrorAsync } from '../../src/helpers.js';
 import fs from 'fs';
-import { caches } from "../../src/cache";
+import { caches } from '../../src/cache.js';
 
 const router = Router();
 

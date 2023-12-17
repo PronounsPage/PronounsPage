@@ -1,9 +1,12 @@
-require('../src/dotenv')();
-const Twitter = require('twitter');
-const Mastodon = require('mastodon');
-const fetch = require('node-fetch');
-const fs = require('fs');
-const buildLocaleList = require('../src/buildLocaleList');
+import '../src/dotenv.js';
+
+import Twitter from 'twitter';
+import Mastodon from 'mastodon';
+import fetch from 'node-fetch';
+import fs from 'fs';
+import buildLocaleList from '../src/buildLocaleList.js';
+
+const __dirname = new URL('.', import.meta.url).pathname;
 
 const locales = buildLocaleList('_');
 

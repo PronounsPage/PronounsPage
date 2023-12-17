@@ -1,4 +1,4 @@
-import translator from './translator';
+import translator from './translator.js';
 
 // TODO make generic
 const census_groups = {

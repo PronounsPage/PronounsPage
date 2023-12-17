@@ -1,9 +1,9 @@
 import Vue from 'vue'
-import translator from '../src/translator';
+import translator from '../src/translator.js';
 import config from '../data/config.suml';
-import {buildDict} from "../src/helpers";
-import {DateTime, Settings} from "luxon";
-import {decodeTime} from 'ulid';
+import { buildDict } from '../src/helpers.js';
+import { DateTime, Settings } from 'luxon';
+import { decodeTime } from 'ulid';
 
 export default ({ app, store }) => {
     Vue.prototype.$eventHub = new Vue();

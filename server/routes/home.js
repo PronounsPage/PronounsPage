@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import {handleErrorAsync} from "../../src/helpers";
-import buildLocaleList from "../../src/buildLocaleList";
+import { handleErrorAsync } from '../../src/helpers.js';
+import buildLocaleList from '../../src/buildLocaleList.js';
 import fs from 'fs';
 
 const router = Router();
