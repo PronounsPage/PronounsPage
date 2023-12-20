@@ -309,7 +309,11 @@ links:
             icon: 'play-circle'
             url: 'https://youtu.be/UjqKcvu3Ycs'
             headline: 'How Queer Communities Created Secret Languages'
-    academic: []
+    academic:
+        -
+            icon: 'link'
+            url: 'https://www.nyu.edu/life/global-inclusion-and-diversity/learning-and-development/toolkits/pronouns.html#resources'
+            headline: 'NYU linking to us as a source'
     mediaGuests:
         -
             icon: 'newspaper'
