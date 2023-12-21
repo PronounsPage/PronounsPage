@@ -194,6 +194,16 @@ export const issueAuthentication = async (db, user, fetch = true, guardMfa = fal
     return jwt.sign(user);
 }
 
+const validateHasMxRecords = async (domain) => {
+    const dns = new dnsPromises.Resolver();
+    try {
+        const addresses = await dns.resolveMx(domain);
+        return addresses.length > 0;
+    } catch (e) {
+        return false;
+    }
+}
+
 export const validateEmail = async (email) => {
     email = normalise(String(email));
     if (email.endsWith('.oauth')) {
@@ -203,13 +213,17 @@ export const validateEmail = async (email) => {
     if (!re.test(email)) {
         return false;
     }
-    const dns = new dnsPromises.Resolver();
-    try {
-        const addresses = await dns.resolveMx(email.split('@')[1]);
-        return addresses.length > 0;
-    } catch {
-        return false;
+
+    const domain = email.split('@')[1];
+    const domainParts = domain.split('.');
+    for (let i = 0; i < domainParts.length - 1; i++) {
+        const parentDomain = domainParts.slice(i).join('.');
+        if (await validateHasMxRecords(parentDomain)) {
+            return true;
+        }
     }
+
+    return false;
 }
 
 export const deduplicateEmail = async (db, email, cbSuccess, cbFail, ttl = 5 * 60) => {
