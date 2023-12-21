@@ -2,10 +2,9 @@
 // so for some services we don't care about grant :))))
 
 import { Router } from 'express';
-import SQL from 'sql-template-strings';
 import fetch from 'node-fetch';
 import assert from 'assert';
-import { handleErrorAsync } from "../../src/helpers";
+import { handleErrorAsync } from '../../src/helpers.js';
 
 const normalizeDomainName = (domain) => {
     const url = new URL('https://' + domain.replace(/^https?:\/\//, ''));

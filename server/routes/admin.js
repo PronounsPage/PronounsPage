@@ -1,19 +1,19 @@
 import { Router } from 'express';
 import SQL from 'sql-template-strings';
-import avatar from '../avatar';
-import {buildDict, now, shuffle, handleErrorAsync} from "../../src/helpers";
-import allLocales from '../../locale/locales';
+import avatar from '../avatar.js';
+import { buildDict, now, shuffle, handleErrorAsync } from '../../src/helpers.js';
+import allLocales from '../../locale/locales.js';
 import fs from 'fs';
-import { caches }  from "../../src/cache";
-import mailer from "../../src/mailer";
-import {profilesSnapshot} from "./profile";
-import {archiveBan, liftBan} from "../ban";
+import { caches }  from '../../src/cache.js';
+import mailer from '../../src/mailer.js';
+import { profilesSnapshot } from './profile.js';
+import { archiveBan, liftBan } from '../ban.js';
 import marked from 'marked';
-import {loadCurrentUser} from "./user";
-import {encodeTime, decodeTime, ulid} from "ulid";
+import { loadCurrentUser } from './user.js';
+import { encodeTime, decodeTime, ulid } from 'ulid';
 import Suml from 'suml';
-import buildLocaleList from "../../src/buildLocaleList";
-import auditLog from '../audit';
+import buildLocaleList from '../../src/buildLocaleList.js';
+import auditLog from '../audit.js';
 
 const router = Router();
 

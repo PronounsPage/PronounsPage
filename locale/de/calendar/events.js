@@ -1,6 +1,6 @@
-const {Event, day, week, month, dayYear, EventLevel} = require("../../../src/calendar/helpers");
+import { Event, day, month, dayYear, EventLevel } from '../../../src/calendar/helpers.js';
 
-module.exports = [
+export default [
     // --- months ---
     new Event('{https://queerhistory.de=Queer History Month} (Monat der queeren Geschichte) in Deutschland und Kuba', 'Progress Pride', 5, month, EventLevel.Month),
     new Event('Jahrestag der Ehe für alle in Deutschland', '_hrc', 10, day(1), EventLevel.Day),

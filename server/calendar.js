@@ -1,11 +1,12 @@
-require('../src/dotenv')();
+import '../src/dotenv.js';
 
-const Pageres = require('pageres');
-const fs  = require('fs');
-const dbConnection = require('./db');
-const Suml = require('suml');
-const { calendar } = require('../src/calendar/calendar');
-const md5 = require('js-md5');
+import Pageres from 'pageres';
+import fs  from 'fs';
+import dbConnection from './db.js';
+import Suml from 'suml';
+import { calendar } from '../src/calendar/calendar.js';
+
+const __dirname = new URL('.', import.meta.url).pathname;
 
 const loadSuml = name => new Suml().parse(fs.readFileSync(`${__dirname}/../data/${name}.suml`).toString());
 const config = loadSuml('config');

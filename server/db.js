@@ -1,7 +1,9 @@
-const sqlite = require('sqlite');
-const sqlite3 = require('sqlite3');
+import * as sqlite from 'sqlite';
+import sqlite3 from 'sqlite3';
 
-module.exports = _ => sqlite.open({
+const __dirname = new URL('.', import.meta.url).pathname;
+
+export default _ => sqlite.open({
     filename: __dirname + '/../db.sqlite',
     driver: sqlite3.Database,
 });

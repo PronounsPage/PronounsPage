@@ -405,6 +405,20 @@ links:
                         zawiera siedem podstawowych warstw cech płciowych, a każda warstwa jest kontinuum, które zostało podzielone
                         na trzy spektra: kobiecości, niebinarności i męskości. Dodatkowym źródłem niebinarności jest niezgodność pomiędzy
                         warstwami. Niebinarny model pojęcia płci umożliwia teorii feministycznej reinterpretację pojęcia kobiecości.
+                -
+                    icon: 'comment-alt-edit'
+                    url: 'https://tekst-dyskurs.eu/resources/html/article/details?id=234059'
+                    headline: 'Do we need Queer Cognitive Linguistics?'
+                    extra: 'Tomasz Dyrmo (2022). <em>tekst i dyskurs / text und dyskurs.</em> 16: 241-257'
+                    quote: >
+                        This article proposes a more inclusive approach to the concept of gender, identity, and non-normativity.
+                        Gender is often used in research as a binary category, leading researchers to misrepresent the more complex
+                        reality. Taking a more inclusive perspective on how people differ in terms of their body and body perceptions
+                        and accepting gender as a fuzzy category make research in linguistics more inclusive in terms of the communities
+                        we study and the methodologies we use. Queer Cognitive Linguistics (QCL) proposes a non-reductive approach
+                        to language and cognition, recognising the complexity of the human conceptual system. QCL treats universality
+                        in human cognition with caution and posits, after Embodied Sociolinguistics, the two-way embodiment, where
+                        the interactions between body and language are both bidirectional and intertwined.
         media:
             name: 'Medialne wypowiedzi osób i oficjalne stanowiska instytucji akademickich'
             entries:
@@ -1135,7 +1149,7 @@ links:
         -
             year: 2020
             reference: >
-                Kujawska, Anna-Kot. 2022. {https://czasopisma.ltn.lodz.pl/Przeglad-Socjologiczny/article/view/785=Bohater transseksualny w objęciach binarnego kodu płci. O parajęzykowych i werbalnych formach komunikowania.}
+                Kujawska-Kot, Anna. 2020. {https://czasopisma.ltn.lodz.pl/Przeglad-Socjologiczny/article/view/785=Bohater transseksualny w objęciach binarnego kodu płci. O parajęzykowych i werbalnych formach komunikowania.}
                 <em>Przegląd Socjologiczny</em> 69.1: 55–80. DOI: 10.26485/PS/2020/69.1/3
             abstract:
                 - >
@@ -1265,7 +1279,7 @@ links:
         -
             year: 2020
             reference: >
-                Dębińska, Maria. 2022. {https://www.academia.edu/45648461/Transp%C5%82ciowo%C5%9B%C4%87_w_Polsce_Wytwarzanie_kategorii=Transpłciowość w Polsce. Wytwarzanie kategorii.} 
+                Dębińska, Maria. 2020. {https://www.academia.edu/45648461/Transp%C5%82ciowo%C5%9B%C4%87_w_Polsce_Wytwarzanie_kategorii=Transpłciowość w Polsce. Wytwarzanie kategorii.} 
                 Warszawa: Wydawnictwo Instytutu Archeologii i Etnologii Polskiej Akademii Nauk.
             abstract:
                 - >

@@ -1,6 +1,6 @@
-import { pronouns } from "../src/data";
-import { buildPronoun } from "../src/buildPronoun";
-import opinions from "../src/opinions";
+import { pronouns } from '../src/data.js';
+import { buildPronoun } from '../src/buildPronoun.js';
+import opinions from '../src/opinions.js';
 
 export default {
     computed: {

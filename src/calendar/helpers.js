@@ -1,8 +1,8 @@
-const md5 = require("js-md5");
-const { v5: uuid5 } = require('uuid');
-const nepali = require('nepali-calendar-js');
+import md5 from "js-md5";
+import { v5 as uuid5 } from 'uuid';
+import nepali from 'nepali-calendar-js';
 
-class Day {
+export class Day {
     constructor(year, month, day, dayOfWeek) {
         this.year = parseInt(year);
         this.month = parseInt(month);
@@ -47,25 +47,23 @@ class Day {
         return Day.fromDate(d);
     }
 }
-module.exports.Day = Day;
 
-function* iterateMonth(year, month) {
+export function* iterateMonth(year, month) {
     for (let day = 1; day <= 31; day++) {
         let d = new Date(year, month - 1, day);
         if (d.getDate() !== day) { return; }
         yield new Day(year, month, day, d.getDay() || 7);
     }
 }
-module.exports.iterateMonth = iterateMonth;
 
-module.exports.EventLevel = {
+export const EventLevel = {
     Month: 0,
     Week: 1,
     Nameday: 2,
     Day: 3,
 }
 
-module.exports.Event = class {
+export class Event {
     constructor(name, flag, month, generator, level, terms = [], timeDescription = null, localCalendar = null, yearCondition = null) {
         this.name = name;
         this.flag = flag;
@@ -166,7 +164,7 @@ class NepaliDay extends Day {
     }
 }
 
-module.exports.NepaliEvent = class extends module.exports.Event {
+export class NepaliEvent extends Event {
     getDays(year) {
         year = parseInt(year);
 
@@ -195,7 +193,7 @@ module.exports.NepaliEvent = class extends module.exports.Event {
     }
 }
 
-module.exports.day = function (dayOfMonth) {
+export function day(dayOfMonth) {
     function *internal (monthDays) {
         for (let d of monthDays) {
             if (d.day === dayOfMonth) {
@@ -207,13 +205,13 @@ module.exports.day = function (dayOfMonth) {
     return internal;
 }
 
-module.exports.month = function* (monthDays) {
+export function* month(monthDays) {
     for (let d of monthDays) {
         yield d;
     }
 }
 
-module.exports.week = function (generator) {
+export function week(generator) {
     function *internal (monthDays) {
         let count = 0;
         for (let d of generator(monthDays)) {
@@ -228,7 +226,7 @@ module.exports.week = function (generator) {
     return internal;
 }
 
-module.exports.weekStarting = function (start) {
+export function weekStarting(start) {
     function *internal (monthDays) {
         let count = 0;
         for (let d of monthDays) {
@@ -242,7 +240,7 @@ module.exports.weekStarting = function (start) {
     return internal;
 }
 
-module.exports.dayYear = function (day, year) {
+export function dayYear(day, year) {
     function *internal (monthDays) {
         for (let d of monthDays) {
             if (d.day === day && d.year === year) {
@@ -254,7 +252,7 @@ module.exports.dayYear = function (day, year) {
     return internal;
 }
 
-class Year {
+export class Year {
     constructor(year, events) {
         this.year = year;
         this.events = events;
@@ -296,9 +294,8 @@ class Year {
         return this.year === Day.today().year;
     }
 }
-module.exports.Year = Year;
 
-module.exports.Calendar = class {
+export class Calendar {
     constructor(events, minYear = 0, maxYear = 9999) {
         this._events = events;
         this._minYear = minYear;

@@ -1,4 +1,4 @@
-module.exports = [
+export default [
     'contact.language',
     'confirm.save',
     'confirm.dismiss',
@@ -146,4 +146,7 @@ module.exports = [
     'profile.opinions.colours.teal',
     'profile.opinions.colours.purple',
     'profile.opinions.colours.brown',
+    'profile.markdown.enable',
+    'profile.markdown.features',
+    'profile.markdown.examples',
 ];

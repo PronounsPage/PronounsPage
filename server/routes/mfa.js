@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import {handleErrorAsync} from "../../src/helpers";
+import { handleErrorAsync } from '../../src/helpers.js';
 import speakeasy from 'speakeasy';
 import {
     saveAuthenticator,
@@ -8,9 +8,9 @@ import {
     issueAuthentication,
     normalise,
     fetchLoginAttempts, saveLoginAttempts
-} from './user';
-import cookieSettings from "../../src/cookieSettings";
-import auditLog from '../audit';
+} from './user.js';
+import cookieSettings from '../../src/cookieSettings.js';
+import auditLog from '../audit.js';
 
 
 export const addMfaInfo = async (db, user, guard = false) => {

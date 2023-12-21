@@ -1,7 +1,7 @@
-import { Pronoun } from "./classes";
-import Compressor from "./compressor";
-import {buildDict, isEmoji} from "./helpers";
-import MORPHEMES from '../data/pronouns/morphemes';
+import { Pronoun } from './classes.js';
+import Compressor from './compressor.js';
+import { buildDict, isEmoji } from './helpers.js';
+import MORPHEMES from '../data/pronouns/morphemes.js';
 
 export const addAliasesToPronouns = (pronouns) => {
     const pronounsWithAliases = {}
@@ -182,4 +182,3 @@ export const parsePronouns = (pronounsRaw) => {
         }
     });
 }
-

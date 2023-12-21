@@ -1,4 +1,4 @@
-import {fallbackAvatar, gravatar, now} from "../src/helpers";
+import { fallbackAvatar, gravatar, now } from '../src/helpers.js';
 import SQL from "sql-template-strings";
 
 

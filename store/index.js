@@ -1,5 +1,5 @@
-import translator from '../src/translator';
-import {buildDict, parseUserJwt} from "../src/helpers";
+import translator from '../src/translator.js';
+import { buildDict, parseUserJwt } from '../src/helpers.js';
 
 export const state = () => ({
     token: null,

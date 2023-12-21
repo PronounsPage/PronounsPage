@@ -1,0 +1,25 @@
+image: node:latest
+
+cache:
+    paths:
+        - .yarn
+        - node_modules/
+
+before_script:
+    - sed -i "s/git+ssh:\/\/git@gitlab.com:Avris\/FontAwesomePro.git/git+https:\/\/git@gitlab.com\/Avris\/FakeFontAwesomePro.git/" package.json
+    - make switch LANG=en
+    - yarn install --immutable --immutable-cache --check-cache --cache-folder .yarn
+
+unit-tests:
+    stage: test
+    script:
+        - yarn add -D jest-junit
+        - yarn test --ci --reporters=default --reporters=jest-junit --coverage --collect-coverage-from="./{plugins,server,src,store}/**" --coverage-reporters=text --coverage-reporters=cobertura
+    coverage: /All files[^|]*\|[^|]*\s+([\d\.]+)/
+    artifacts:
+        when: always
+        reports:
+            junit: junit.xml
+            coverage_report:
+                coverage_format: cobertura
+                path: coverage/cobertura-coverage.xml

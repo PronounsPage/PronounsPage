@@ -1,8 +1,8 @@
-require('../src/dotenv')();
+import '../src/dotenv.js';
 
-const dbConnection = require('./db');
-const awsConfig = require('./aws');
-const S3 = require('aws-sdk/clients/s3');
+import dbConnection from './db.js';
+import awsConfig from './aws.js';
+import S3 from 'aws-sdk/clients/s3.js';
 
 const execute = process.env.EXECUTE === '1';
 

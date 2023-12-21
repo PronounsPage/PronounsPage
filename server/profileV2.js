@@ -38,7 +38,7 @@ const downgradeCustomFlagsToV1 = (customFlagListV2) => {
     return customFlagListV1;
 }
 
-module.exports.upgradeToV2 = (profileV1) => {
+export const upgradeToV2 = (profileV1) => {
     return {
         ...profileV1,
         names: upgradeOpinionsListToV2(profileV1.names),
@@ -50,7 +50,7 @@ module.exports.upgradeToV2 = (profileV1) => {
     };
 }
 
-module.exports.downgradeToV1 = (profileV2) => {
+export const downgradeToV1 = (profileV2) => {
     return {
         ...profileV2,
         names: downgradeOpinionsListToV1(profileV2.names),

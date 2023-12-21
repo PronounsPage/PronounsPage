@@ -1,5 +1,5 @@
-const SQL = require('sql-template-strings');
-const socialLoginConfig = require('./social').config;
+import SQL from 'sql-template-strings';
+import { config as socialLoginConfig } from './social.js';
 
 const upsertBanArchive = async (db, type, value) => {
     await db.get(SQL`INSERT INTO bans (type, value) VALUES (${type}, ${value}) ON CONFLICT DO NOTHING`);
@@ -16,7 +16,7 @@ const normaliseEmail = (email) => {
     return `${username}@${domain}`.toLowerCase();
 };
 
-module.exports.archiveBan = async (db, user) => {
+export const archiveBan = async (db, user) => {
     for (let auth of await db.all(SQL`SELECT * FROM authenticators WHERE userId = ${user.id}`)) {
         const p = JSON.parse(auth.payload);
         if (auth.type === 'email') {
@@ -30,7 +30,7 @@ module.exports.archiveBan = async (db, user) => {
     }
 }
 
-module.exports.liftBan = async (db, user) => {
+export const liftBan = async (db, user) => {
     for (let auth of await db.all(SQL`SELECT * FROM authenticators WHERE userId = ${user.id}`)) {
         const p = JSON.parse(auth.payload);
         if (auth.type === 'email') {
@@ -44,7 +44,7 @@ module.exports.liftBan = async (db, user) => {
     }
 }
 
-module.exports.lookupBanArchive = async (db, type, value) => {
+export const lookupBanArchive = async (db, type, value) => {
     if (type === 'email') {
         value = normaliseEmail(value.email);
     } else {

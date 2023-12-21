@@ -3,7 +3,7 @@ const overloadPeriods = {
     // pl: [[0, 24]],
 };
 
-module.exports = (locale, timestamp = new Date) => {
+export default (locale, timestamp = new Date) => {
     if (overloadPeriods[locale] === undefined) {
         return false;
     }

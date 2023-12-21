@@ -1,23 +1,25 @@
 import { Router } from 'express';
 import SQL from 'sql-template-strings';
 import md5 from "js-md5";
-import {ulid} from "ulid";
-import avatar from "../avatar";
-import {handleErrorAsync, now, isValidLink} from "../../src/helpers";
-import { caches }  from "../../src/cache";
+import { ulid } from 'ulid';
+import avatar from '../avatar.js';
+import { handleErrorAsync, now, isValidLink } from '../../src/helpers.js';
+import { caches }  from '../../src/cache.js';
 import fs from 'fs';
-import { minBirthdate, maxBirthdate, formatDate, parseDate } from '../../src/birthdate';
-import {socialProviders} from "../../src/socialProviders";
-import {downgradeToV1, upgradeToV2} from "../profileV2";
-import { colours, styles } from '../../src/styling';
-import {normaliseUrl} from "../../src/links";
-import allLocales from '../../locale/locales';
-import auditLog from '../audit';
-import crypto from '../../src/crypto';
-import awsConfig from '../aws';
-import S3 from 'aws-sdk/clients/s3';
+import { minBirthdate, maxBirthdate, formatDate, parseDate } from '../../src/birthdate.js';
+import { socialProviders } from '../../src/socialProviders.js';
+import { downgradeToV1, upgradeToV2 } from '../profileV2.js';
+import { colours, styles } from '../../src/styling.js';
+import { normaliseUrl } from '../../src/links.js';
+import allLocales from '../../locale/locales.js';
+import auditLog from '../audit.js';
+import crypto from '../../src/crypto.js';
+import awsConfig from '../aws.js';
+import S3 from 'aws-sdk/clients/s3.js';
 import zlib from 'zlib';
 import multer from "multer";
+
+const __dirname = new URL('.', import.meta.url).pathname;
 
 const escapeRegExp = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); // https://stackoverflow.com/a/6969486/3297012
 const normalise = s => decodeURIComponent(s.trim().toLowerCase());
@@ -276,6 +278,7 @@ const fetchProfiles = async (db, username, self, opts = undefined) => {
             cardDark: propv("card_image", () => profile.cardDark),
             circle: await propv("circle", () => fetchCircles(db, profile.id, user.id)),
             sensitive: propv("sensitive", () => JSON.parse(profile.sensitive)),
+            markdown: propv("markdown", () => !!profile.markdown),
             events: propv("sensitive", () => JSON.parse(profile.events || '[]')),
             customEvents: propv("sensitive", () => JSON.parse(profile.customEvents || '[]')),
         };
@@ -532,7 +535,7 @@ const cleanupOpinions = (opinions) => {
 const saveProfile = async (req, locale, {
     opinions, names, pronouns, description, birthday, timezone, links, flags, customFlags, words, sensitive,
     teamName, footerName, footerAreas, credentials, credentialsLevel, credentialsName,
-    events = [], customEvents = [],
+    markdown = false, events = [], customEvents = [],
 }) => {
     // TODO just make it a transaction...
     const ids = (await req.db.all(SQL`SELECT * FROM profiles WHERE userId = ${req.user.id} AND locale = ${locale}`)).map(row => row.id);
@@ -552,6 +555,7 @@ const saveProfile = async (req, locale, {
                 customFlags = ${JSON.stringify(customFlags)},
                 words = ${JSON.stringify(words)},
                 sensitive = ${JSON.stringify(sensitive)},
+                markdown = ${markdown ? 1 : 0},
                 events = ${JSON.stringify(events)},
                 customEvents = ${JSON.stringify(customEvents)},
                 teamName = ${req.isGranted() ? teamName || null : ''},
@@ -566,7 +570,7 @@ const saveProfile = async (req, locale, {
         `);
     } else {
         profileId = ulid();
-        await req.db.get(SQL`INSERT INTO profiles (id, userId, locale, opinions, names, pronouns, description, birthday, timezone, links, flags, customFlags, words, sensitive, events, customEvents, active, teamName, footerName, footerAreas)
+        await req.db.get(SQL`INSERT INTO profiles (id, userId, locale, opinions, names, pronouns, description, birthday, timezone, links, flags, customFlags, words, sensitive, markdown, events, customEvents, active, teamName, footerName, footerAreas)
             VALUES (${profileId}, ${req.user.id}, ${locale},
                     ${JSON.stringify(opinions)},
                     ${JSON.stringify(names)},
@@ -579,6 +583,7 @@ const saveProfile = async (req, locale, {
                     ${JSON.stringify(customFlags)},
                     ${JSON.stringify(words)},
                     ${JSON.stringify(sensitive)},
+                    ${markdown ? 1 : 0},
                     ${JSON.stringify(events)},
                     ${JSON.stringify(customEvents)},
                     1,
@@ -648,13 +653,14 @@ router.post('/profile/save', handleErrorAsync(async (req, res) => {
         area: req.body.timezone.area,
         loc: req.body.timezone.loc,
     } : null;
+    const markdown = !!req.body.markdown;
     const events = req.body.events.filter(x => !!x);
     const customEvents = req.body.customEvents.filter(x => !!x); // TODO proper validation
 
     const profileId = await saveProfile(req, global.config.locale, {
         opinions, names, pronouns, description, birthday, timezone, links, events, customEvents,
         flags: req.body.flags,
-        customFlags, words, sensitive,
+        customFlags, words, sensitive, markdown,
         teamName: req.body.teamName,
         footerName: req.body.footerName,
         footerAreas: (req.body.footerAreas || []).join(','),

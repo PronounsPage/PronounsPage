@@ -36,6 +36,9 @@ $ make install
 $ nano .env
 $ make switch LANG=pl
 
+# run unit tests
+$ make test
+
 # serve with hot reload at localhost:3000
 $ make run
 

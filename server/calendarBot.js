@@ -1,14 +1,17 @@
-require('../src/dotenv')();
-const Twitter = require('twitter');
-const Mastodon = require('mastodon');
-const fetch = require('node-fetch');
-const fs = require('fs');
-const buildLocaleList = require('../src/buildLocaleList');
+import '../src/dotenv.js';
+
+import Twitter from 'twitter';
+import Mastodon from 'mastodon';
+import fetch from 'node-fetch';
+import fs from 'fs';
+import buildLocaleList from '../src/buildLocaleList.js';
+
+const __dirname = new URL('.', import.meta.url).pathname;
 
 const locales = buildLocaleList('_');
 
 const publishers = {
-    async twitter(tweet, image, previousId) {
+    async twitter(tweet, image, previousId, locale) {
         const client = new Twitter({
             consumer_key: process.env.TWITTER_CALENDAR_CONSUMER_KEY,
             consumer_secret: process.env.TWITTER_CALENDAR_CONSUMER_SECRET,
@@ -28,7 +31,7 @@ const publishers = {
             console.error(error);
         }
     },
-    async mastodon(tweet, image, previousId) {
+    async mastodon(tweet, image, previousId, locale) {
         const client = new Mastodon({
             access_token: process.env.MASTODON_ACCESS_TOKEN,
             api_url: `https://${process.env.MASTODON_INSTANCE}/api/v1/`
@@ -54,6 +57,7 @@ const publishers = {
                 media_ids: mediaIds,
                 visibility: 'unlisted',
                 ...(previousId ? {in_reply_to_id: previousId} : {}),
+                language: locale,
             });
             console.log(tweetResponse.data);
             return tweetResponse.data.id;
@@ -96,7 +100,8 @@ const timer = ms => new Promise( res => setTimeout(res, ms));
                 const postId = await publishers[publisher](
                     message,
                     imageStream,
-                    lastPostId[publisher]
+                    lastPostId[publisher],
+                    locale,
                 );
                 console.log(postId);
                 lastPostId[publisher] = postId;

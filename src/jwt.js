@@ -1,6 +1,8 @@
 import jwt from 'jsonwebtoken';
 import fs from 'fs';
 
+const __dirname = new URL('.', import.meta.url).pathname;
+
 class Jwt {
     constructor(privateKey, publicKey) {
         this.privateKey = fs.readFileSync(privateKey);

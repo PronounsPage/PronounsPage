@@ -1,4 +1,4 @@
-module.exports = [
+export default [
     {code: 'de',  name: 'Deutsch',                     url: 'https://de.pronouns.page',    published: true,       symbol: 'ß',       family: 'germanic'},
     {code: 'es',  name: 'Español',                     url: 'https://pronombr.es',         published: true,       symbol: 'ñ',       family: 'romance'},
     {code: 'eo',  name: 'Esperanto',                   url: 'https://eo.pronouns.page',    published: false,      symbol: 'ĥ',       family: 'constructed'},
