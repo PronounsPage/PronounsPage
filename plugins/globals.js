@@ -10,6 +10,7 @@ export default ({ app, store }) => {
 
     Vue.prototype.$base = process.env.BASE_URL;
 
+    Vue.prototype.$translator = translator;
     Vue.prototype.$t = (key, params = {}, warn = false) => translator.translate(key, params, warn);
     Vue.prototype.$te = (key, fallback = false) => {
         if (translator.has(key)) {

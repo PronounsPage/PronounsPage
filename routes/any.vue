@@ -14,8 +14,7 @@
             <div class="alert alert-primary">
                 <h2 class="text-center mb-0">
                     <strong>
-                        <T>pronouns.any.short</T>
-                        <span v-if="groupKey">{{groupKey}}</span>
+                        <Spelling :text="short"/>
                     </strong>
                 </h2>
                 <p class="h6 small text-center mb-0 mt-2">
@@ -71,13 +70,18 @@
         data() {
             const groupKey = this.$route.params.group;
             let pronounGroups = [];
+            let short;
             if (groupKey) {
-                pronounGroups = pronounLibrary.byKey()[groupKey];
+                const merged = pronounLibrary.byKey()[groupKey];
+                pronounGroups = merged.groups;
+                short = merged.short(this.$translator);
+            } else {
+                short = this.$t('pronouns.any.short');
             }
 
             return {
                 examples,
-                groupKey,
+                short,
                 pronounGroups,
 
                 comprehensive: false,
@@ -85,7 +89,7 @@
         },
         head() {
             return head({
-                title: `${this.$t('pronouns.intro')}: ${this.$t('pronouns.any.short')} ${this.groupKey || ''}`.trim(),
+                title: `${this.$t('pronouns.intro')}: ${this.short}`.trim(),
                 banner: `api/banner/${this.$t('pronouns.any.short')}.png`,
             });
         },

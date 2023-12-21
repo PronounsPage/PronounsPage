@@ -212,8 +212,10 @@
                         <li>
                             <nuxt-link :to="`/${config.pronouns.any}`"><T>pronouns.any.short</T></nuxt-link>
                         </li>
-                        <li v-for="(keyPronouns, key) in pronounLibrary.byKey()">
-                            <nuxt-link :to="`/${config.pronouns.any}:${key}`"><T>pronouns.any.short</T> {{key}}</nuxt-link>
+                        <li v-for="(merged, key) in pronounLibrary.byKey()" :key="key">
+                            <nuxt-link :to="`/${config.pronouns.any}:${key}`">
+                                <Spelling :text="merged.short($translator)"/>
+                            </nuxt-link>
                         </li>
                     </ul>
                 </li>

@@ -1,4 +1,7 @@
 import { beforeEach, describe, expect, jest, test } from '@jest/globals';
+import { mockTranslations } from './fixtures/translations.js';
+
+mockTranslations({});
 
 // workaround to be independent of the current selected locale
 jest.unstable_mockModule('../data/pronouns/morphemes.js', () => {

@@ -579,6 +579,22 @@ export class PronounGroup {
     }
 }
 
+export class MergedPronounGroup {
+    constructor(key, groups) {
+        this.key = key;
+        this.groups = groups;
+    }
+
+    short(translator) {
+        const specificTranslationKey = `pronouns.any.group.${this.key}.short`;
+        if (translator.has(specificTranslationKey)) {
+            return translator.translate(specificTranslationKey);
+        } else {
+            return `${translator.translate('pronouns.any.short')} ${this.key}`;
+        }
+    }
+}
+
 export class PronounLibrary {
     constructor(groups, pronouns) {
         this.groups = groups;
@@ -622,7 +638,9 @@ export class PronounLibrary {
         const ret = {};
         for (let g of this.groups) {
             if (g.key === null) { continue; }
-            if (ret[g.key] === undefined) { ret[g.key] = []; }
+            if (ret[g.key] === undefined) {
+                ret[g.key] = new MergedPronounGroup(g.key, []);
+            }
 
             const p = {};
             for (let t of g.pronouns) {
@@ -631,7 +649,7 @@ export class PronounLibrary {
                 p[pronoun.canonicalName] = pronoun;
             }
 
-            ret[g.key].push({ group: g, groupPronouns: p});
+            ret[g.key].groups.push({ group: g, groupPronouns: p});
         }
         return ret;
     }
