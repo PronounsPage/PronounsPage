@@ -128,6 +128,15 @@
             </div>
         </section>
 
+        <section class="clearfix" v-if="profile.events.length + profile.customEvents.length > 0 && !static">
+            <h3>
+                <Icon v="calendar"/>
+                <T>profile.calendar.header</T>
+            </h3>
+
+            <PersonalCalendar :year="year" :events="[...profile.events, ...profile.customEvents]"/>
+        </section>
+
         <section class="clearfix" v-if="profile.circle.length > 0 && !static">
             <h3>
                 <Icon v="heart-circle"/>
@@ -184,7 +193,7 @@
                         return null;
                     }
                 },
-                calendar,
+                year: calendar.getCurrentYear(),
             };
         },
         computed: {

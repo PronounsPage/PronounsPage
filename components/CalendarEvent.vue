@@ -1,8 +1,16 @@
 <template>
     <span>
-        <nuxt-link :to="`/${config.calendar.route}/${eventDays[0]}`" v-if="range" class="badge bg-primary text-white">{{ event.getRange(year) }}</nuxt-link>
-        <Flag v-if="event.flag" :alt="$t('flags_alt.' + event.flag.replace(/'/g, '*').replace(/ /g, '_')) || ''" :img="`/flags/${event.flag}.png`"/>
-        <Icon v-else v="arrow-circle-right"/>
+        <nuxt-link :to="`/${config.calendar.route}/${eventDays[0]}`" v-if="range" class="badge bg-primary text-white">
+            <T v-if="month" :params="{day: event.getRange(year)}">calendar.dates.{{eventDays[0].month}}</T>
+            <template v-else>{{ event.getRange(year) }}</template>
+        </nuxt-link>
+        <Tooltip v-if="event.level === EventLevel.CustomDay" :text="$t('profile.calendar.customEvents.disclaimer')">
+            <Icon v="user"/>
+        </Tooltip>
+        <template v-else>
+            <Flag v-if="event.flag" :alt="$t('flags_alt.' + event.flag.replace(/'/g, '*').replace(/ /g, '_')) || ''" :img="`/flags/${event.flag}.png`"/>
+            <Icon v-else v="arrow-circle-right"/>
+        </template>
         <a v-if="select" href="#" @click.prevent="$emit('add', eventName)">
             <T v-if="$te(`calendar.events.${eventName}`, true)" :params="{param: eventParam}" disableLinks>calendar.events.{{eventName}}</T>
             <LinkedText v-else :text="eventName" disableLinks/>
@@ -15,29 +23,41 @@
             <Icon v="calendar-plus"/>
         </a>
         <small v-if="event.localCalendar">({{event.localCalendar}})</small>
+        <a v-if="removeButton" href="#" class="text-danger" @click.prevent="$emit('delete', eventName)">
+            <Icon v="minus-circle" />
+        </a>
     </span>
 </template>
 
 <script>
-    export default {
-        props: {
-            event: { required: true },
-            year: { 'default': () => (new Date).getFullYear() },
-            range: { type: Boolean },
-            ics: { type: Boolean },
-            select: { type: Boolean },
+import { EventLevel } from '../src/calendar/helpers.js';
+
+export default {
+    props: {
+        event: { required: true },
+        year: { 'default': () => (new Date).getFullYear() },
+        range: { type: Boolean },
+        ics: { type: Boolean },
+        select: { type: Boolean },
+        removeButton: { type: Boolean },
+        month: { type: Boolean },
+    },
+    data() {
+        return {
+            EventLevel,
+        }
+    },
+    computed: {
+        eventDays() {
+            return this.event.getDays(this.year);
         },
-        computed: {
-            eventDays() {
-                return this.event.getDays(this.year);
-            },
-            eventName() {
-                return this.event.name.split('$')[0];
-            },
-            eventParam() {
-                return this.event.name.split('$')[1] || null;
-            },
+        eventName() {
+            return this.event.name.split('$')[0];
         },
-    }
+        eventParam() {
+            return this.event.name.split('$')[1] || null;
+        },
+    },
+}
 </script>
 

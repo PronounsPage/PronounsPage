@@ -3,21 +3,23 @@ import { handleErrorAsync, clearLinkedText } from '../../src/helpers.js';
 import { createEvents } from 'ics';
 import { calendar } from '../../src/calendar/calendar.js';
 import { loadSuml, loadSumlFromBase } from '../loader.js';
-import { Day } from '../../src/calendar/helpers.js';
+import {Calendar, Day} from '../../src/calendar/helpers.js';
+import SQL from 'sql-template-strings';
+import { normalise } from './user.js';
 
 // TODO caching? // import { caches } from "../../src/cache";
 
 const translations = loadSuml('translations');
 const fallbackTranslations = loadSumlFromBase('locale/_base/translations');
 
-const renderEvents = (yearEvents, res, onlyFirstDays = false) => {
+const renderEvents = (yearEvents, res, onlyFirstDays = false, calNameExtra = '') => {
     const events = [];
     let i = 1;
     for (let year in yearEvents) {
         if (!yearEvents.hasOwnProperty(year)) { continue; }
         for (let event of yearEvents[year]) {
             if (!event) { continue; }
-            const ics = event.toIcs(year, translations, fallbackTranslations, clearLinkedText, i, onlyFirstDays);
+            const ics = event.toIcs(year, translations, fallbackTranslations, clearLinkedText, i, onlyFirstDays, calNameExtra);
             if (ics !== null) {
                 events.push(ics);
             }
@@ -123,6 +125,31 @@ router.get(routeBase + '.ics', handleErrorAsync(async (req, res) => {
     }
 
     renderEvents(events, res, req.query.only_first_days !== undefined);
+}));
+
+router.get(routeBase + '-@:username.ics', handleErrorAsync(async (req, res) => {
+    const profiles = await req.db.all(SQL`
+        SELECT events, customEvents FROM profiles p
+        LEFT JOIN users u ON p.userId = u.id
+        WHERE u.usernameNorm = ${normalise(req.params.username)}
+          AND p.locale = ${global.config.locale}
+    `);
+
+    if (!profiles.length) {
+        return res.status(404).json({error: 'Not found'});
+    }
+
+    const events = Calendar.generatePersonalCalendarEvents([
+        ...JSON.parse(profiles[0].events),
+        ...JSON.parse(profiles[0].customEvents),
+    ], calendar.getCurrentYear());
+
+    let groupedEvents = {};
+    for (let year of calendar.getAllYears()) {
+        groupedEvents[year.year] = events;
+    }
+
+    renderEvents(groupedEvents, res, req.query.only_first_days !== undefined, ` (@${req.params.username})`);
 }));
 
 router.get(routeBase + '-:year-:uuid.ics', handleErrorAsync(async (req, res) => {

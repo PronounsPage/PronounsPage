@@ -1,8 +1,8 @@
 <template>
-    <ul class="list-unstyled mb-0 events-list">
+    <ul class="list-unstyled mb-0">
         <li v-show="events.filter(e => visible(e)).length === 0" class="text-center">—</li>
-        <li v-for="event in events" class="mb-2" v-show="visible(event)">
-            <CalendarEvent :event="event" :year="year.year" range :key="event.name" :select="select" @add="(e) => $emit('add', e)"/>
+        <li v-for="event in events" class="mb-2" v-show="visible(event)" :key="event.name">
+            <CalendarEvent :event="event" :year="year.year" range :select="select" @add="(e) => $emit('add', e)"/>
         </li>
     </ul>
 </template>

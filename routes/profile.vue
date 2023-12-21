@@ -69,30 +69,45 @@
                                     <T>profile.card.generating</T>
                                 </small>
                                 <span v-else>
-                            <a v-if="profile.card" :href="profile.card" target="_blank" rel="noopener"
-                               class="btn btn-success btn-sm mx-1">
-                                <Icon v="sun"/>
-                                <T>mode.light</T>
-                            </a>
-                            <a v-if="profile.cardDark" :href="profile.cardDark" target="_blank" rel="noopener"
-                               class="btn btn-success btn-sm mx-1">
-                                <Icon v="moon"/>
-                                <T>mode.dark</T>
-                            </a>
+                                    <a v-if="profile.card" :href="profile.card" target="_blank" rel="noopener"
+                                       class="btn btn-success btn-sm mx-1">
+                                        <Icon v="sun"/>
+                                        <T>mode.light</T>
+                                    </a>
+                                    <a v-if="profile.cardDark" :href="profile.cardDark" target="_blank" rel="noopener"
+                                       class="btn btn-success btn-sm mx-1">
+                                        <Icon v="moon"/>
+                                        <T>mode.dark</T>
+                                    </a>
 
-                            <hr v-if="profile.card || profile.cardDark"/>
-                            <small>
-                                <T>profile.card.generate</T><T>quotation.colon</T><br/>
-                                <button class="btn btn-outline-success btn-sm" @click="generateCard(false)">
-                                    <Icon v="sun"/>
-                                    <T>mode.light</T>
-                                </button>
-                                <button class="btn btn-outline-success btn-sm" @click="generateCard(true)">
-                                    <Icon v="moon"/>
-                                    <T>mode.dark</T>
-                                </button>
-                            </small>
-                        </span>
+                                    <hr v-if="profile.card || profile.cardDark"/>
+                                    <small>
+                                        <T>profile.card.generate</T><T>quotation.colon</T><br/>
+                                        <button class="btn btn-outline-success btn-sm" @click="generateCard(false)">
+                                            <Icon v="sun"/>
+                                            <T>mode.light</T>
+                                        </button>
+                                        <button class="btn btn-outline-success btn-sm" @click="generateCard(true)">
+                                            <Icon v="moon"/>
+                                            <T>mode.dark</T>
+                                        </button>
+                                    </small>
+                                </span>
+                            </div>
+                        </template>
+                        <template v-if="profile.events.length + profile.customEvents.length > 0">
+                            <a v-if="!icsMenuVisible" href="#" class="list-group-item list-group-item-action list-group-item-hoverable"
+                               @click.prevent="icsMenuVisible = true"
+                            >
+                                <Icon v="calendar-plus"/>
+                                iCalendar
+                            </a>
+                            <div v-else class="list-group-item">
+                                <p class="small">
+                                    <Icon v="calendar-plus"/>
+                                    iCalendar
+                                </p>
+                                <CalendarIcs :url="icsLink" small/>
                             </div>
                         </template>
                     </div>
@@ -115,7 +130,7 @@
                     </div>
                 </div>
 
-                <AdPlaceholder :phkey="['aside-right', null]"/>
+                <AdPlaceholder :phkey="['aside-right', null]" class="d-block d-lg-none d-xxl-block"/>
 
                 <div class="my-2 col-12 col-lg-4 col-xxl-12">
                     <div v-if="Object.keys(user.profiles).length > 1" class="list-group list-group-flare">
@@ -202,6 +217,7 @@
                  terms: [],
                  cardCheckHandle: null,
                  cardMenuVisible: false,
+                 icsMenuVisible: false,
 
                  cardsEnabled: true,
                  hasSus: false,
@@ -249,6 +265,9 @@
             },
             verifiedLinks() {
                 return [...new Set(Object.values(this.user.profiles).map(p => Object.keys(p.verifiedLinks || {})).flat())];
+            },
+            icsLink() {
+                return `${process.env.BASE_URL}/api/queer-calendar-${this.config.locale}-@${this.username}.ics`;
             },
         },
         watch: {

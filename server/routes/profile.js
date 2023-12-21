@@ -748,8 +748,7 @@ router.post('/profile/save', handleErrorAsync(async (req, res) => {
 
     if ((req.body.propagate || []).includes('events')) {
         await req.db.get(SQL`UPDATE profiles
-            SET events = ${JSON.stringify(events)},
-                customEvents = ${JSON.stringify(customEvents)}
+            SET events = ${JSON.stringify(events)}
             WHERE userId = ${req.user.id};
         `);
     }

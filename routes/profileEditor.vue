@@ -284,9 +284,17 @@
                         <T>profile.calendar.info</T>
                     </p>
 
-                    <Debug :v="events"/>
+                    <section class="my-5">
+                        <p class="h5"><T>profile.calendar.customEvents.header</T><T>quotation.colon</T></p>
+                        <PersonalEventListInput v-model="customEvents" :maxitems="36"/>
+                    </section>
 
-                    <CalendarEventsList :year="calendar.getCurrentYear()" select @add="(e) => events.push(e)"/>
+                    <section class="my-5">
+                        <p class="h5"><T>profile.calendar.publicEvents.header</T><T>quotation.colon</T></p>
+                        <PersonalCalendar :year="year" :events="events" class="my-3" removeButton @delete="(d) => events = events.filter(e => e !== d)"/>
+                        <PropagateCheckbox field="events" :before="beforeChanges.events" :after="events" v-if="otherProfiles > 0" @change="propagateChanged"/>
+                        <CalendarEventsList :year="year" select @add="(e) => events.push(e)"/>
+                    </section>
                 </template>
             </TabsNav>
 
@@ -447,7 +455,7 @@
                 flagsAsterisk: process.env.FLAGS_ASTERISK,
                 defaultOpinions: opinionsToForm(opinions),
                 isValidLink,
-                calendar,
+                year: calendar.getCurrentYear(),
             };
         },
         async asyncData({ app, store }) {
@@ -495,6 +503,8 @@
                         circle: this.circle,
                         sensitive: this.sensitive,
                         markdown: this.markdown,
+                        events: this.events,
+                        customEvents: this.customEvents,
 
                         teamName: this.teamName,
                         footerName: this.footerName,

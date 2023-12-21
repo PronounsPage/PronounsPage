@@ -1,5 +1,5 @@
 <template>
-    <div v-on="$listeners">
+    <div>
         <input type="text" v-model="filter" :placeholder="$t('crud.filterLong')" class="form-control form-control-sm"/>
         <div class="columns-3">
             <div v-for="i in 12" class="py-3">

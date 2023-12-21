@@ -61,6 +61,7 @@ export const EventLevel = {
     Week: 1,
     Nameday: 2,
     Day: 3,
+    CustomDay: 4,
 }
 
 export class Event {
@@ -120,7 +121,7 @@ export class Event {
         return uuid5(`${process.env.BASE_URL}/calendar/event/${this.name}`, uuid5.URL);
     }
 
-    toIcs(year, translations, fallbackTranslations, clearLinkedText, sequence = 1, onlyFirstDays = false) {
+    toIcs(year, translations, fallbackTranslations, clearLinkedText, sequence = 1, onlyFirstDays = false, calNameExtra = '') {
         const days = this.getDays(year);
         if (!days.length) {
             return null;
@@ -149,9 +150,19 @@ export class Event {
             title: name,
             start: [first.year, first.month, first.day],
             end: [last.year, last.month, last.day],
-            calName: translations.calendar.headerLong,
+            calName: translations.calendar.headerLong + calNameExtra,
             sequence,
         }
+    }
+
+    static fromCustom(customSettings) {
+        return new Event(
+            customSettings.name,
+            null,
+            customSettings.month,
+            day(customSettings.day),
+            EventLevel.CustomDay,
+        );
     }
 }
 
@@ -288,6 +299,11 @@ export class Year {
         for (let event of events) {
             this.eventsByUuid[event.getUuid()] = event;
         }
+
+        this.eventsByName = {}
+        for (let event of events) {
+            this.eventsByName[event.name] = event;
+        }
     }
 
     isCurrent() {
@@ -340,5 +356,23 @@ export class Calendar {
             }
         }
         return summary;
+    }
+
+    static generatePersonalCalendarEvents(events, year) {
+        return [...new Set(events)]
+            .map(event => typeof event === 'string'
+                ? year.eventsByName[event]
+                : Event.fromCustom(event)
+            )
+            .filter(e => !!e)
+            .sort((a, b) => {
+                const aFirstDay = a.getDays(year.year)[0];
+                const bFirstDay = b.getDays(year.year)[0];
+
+                const monthDiff = aFirstDay.month - bFirstDay.month;
+                if (monthDiff !== 0) { return monthDiff; }
+
+                return aFirstDay.day - bFirstDay.day;
+            })
     }
 }
