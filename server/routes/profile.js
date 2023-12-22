@@ -348,8 +348,8 @@ const selectBestLocale = (availableLocales) => {
         return availableLocales[0];
     }
 
-    if (availableLocales.includes(config.locale)) {
-        return config.locale;
+    if (availableLocales.includes(global.config.locale)) {
+        return global.config.locale;
     }
 
     return '_';

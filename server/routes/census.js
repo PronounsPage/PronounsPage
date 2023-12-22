@@ -200,7 +200,7 @@ router.get('/census/export', handleErrorAsync(async (req, res) => {
 
         const answer = {};
         let i = 0;
-        for (let question of config.census.questions) {
+        for (let question of global.config.census.questions) {
             if (question.type === 'checkbox') {
                 const answerForAggregate = new Set();
                 for (let [option, _comment] of question.options) {
