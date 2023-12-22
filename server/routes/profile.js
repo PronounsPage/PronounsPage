@@ -654,8 +654,12 @@ router.post('/profile/save', handleErrorAsync(async (req, res) => {
         loc: req.body.timezone.loc,
     } : null;
     const markdown = !!req.body.markdown;
-    const events = req.body.events.filter(x => !!x);
-    const customEvents = req.body.customEvents.filter(x => !!x); // TODO proper validation
+    const events = req.body.events.filter(x => !!x && x.length < 256);
+    const customEvents = req.body.customEvents.filter(x => {
+        return x.name && x.name.length <= 24
+            && x.month && x.day
+            && (x.comment || '').length <= 128
+    });
 
     const profileId = await saveProfile(req, global.config.locale, {
         opinions, names, pronouns, description, birthday, timezone, links, events, customEvents,
