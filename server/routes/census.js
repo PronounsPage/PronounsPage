@@ -177,7 +177,7 @@ const calculateAggregate = (config, answer) => {
         case 'AND':
             return intersection(expected, answer).size === expected.size;
         default:
-            throw new Exception(`Operation "${config.operation} not supported"`);
+            throw new Error(`Operation "${config.operation} not supported"`);
     }
 }
 

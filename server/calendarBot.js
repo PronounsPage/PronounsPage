@@ -11,7 +11,7 @@ const __dirname = new URL('.', import.meta.url).pathname;
 const locales = buildLocaleList('_');
 
 const publishers = {
-    async twitter(tweet, image, previousId, locale) {
+    async twitter(tweet, _image, previousId, _locale) {
         const client = new Twitter({
             consumer_key: process.env.TWITTER_CALENDAR_CONSUMER_KEY,
             consumer_secret: process.env.TWITTER_CALENDAR_CONSUMER_SECRET,

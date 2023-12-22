@@ -141,7 +141,7 @@
                 this.page = 0;
                 await this.loadData();
             },
-            async query(after, before, t) {
+            async query(after, before) {
                 if (JSON.stringify(after) === JSON.stringify(before)) { return; }
                 this.page = 0;
                 await this.loadData();
