@@ -367,11 +367,10 @@ contact:
     team:
         name: 'Le collectif du « Conseil du Langage Neutre »'
         nameShort: 'Le collectif'
-        description:
-            - >
-                Nous sommes un collectif dédié au rassemblement, à la recherche, à la mise en forme et visé à promouvoir
-                le langage non-genré et non binaire.
-                Nous supportons également les actions pour l'égalité et la justice sociale.
+        description: >
+            Nous sommes un collectif dédié au rassemblement, à la recherche, à la mise en forme et visé à promouvoir
+            le langage non-genré et non binaire.
+            Nous supportons également les actions pour l'égalité et la justice sociale.
         logo: 'Le logo du collectif est une combinaison du symbole transgenre et une bulle de parole symbolisant le langage.'
         members: 'Membres actuels'
         member: 'Membre du collectif'
