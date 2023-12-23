@@ -1,5 +1,5 @@
 <template>
-    <ListInput v-model="v" :prototype="prototype()" :group="group" :readonly="readonly" :maxitems="maxitems">
+    <ListInput v-model="v" :prototype="prototype()" :group="group" :readonly="readonly" :maxitems="maxitems" disableSorting>
         <template v-slot="s">
             <input v-model="s.val.name" class="form-control" :readonly="readonly"
                    @keyup="s.update(s.val)" @paste="$nextTick(() => s.update(s.val))" @change="s.update(s.val)"
