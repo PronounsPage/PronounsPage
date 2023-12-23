@@ -293,7 +293,16 @@
                         <p class="h5"><T>profile.calendar.publicEvents.header</T><T>quotation.colon</T></p>
                         <PersonalCalendar :year="year" :events="events" class="my-3" removeButton @delete="(d) => events = events.filter(e => e !== d)"/>
                         <PropagateCheckbox field="events" :before="beforeChanges.events" :after="events" v-if="otherProfiles > 0" @change="propagateChanged"/>
-                        <CalendarEventsList :year="year" addButton @add="(e) => events.push(e)"/>
+                        <CalendarEventsList :year="year">
+                            <template v-slot:additional="s">
+                                <a v-if="events.indexOf(s.eventName) === -1" href="#" class="text-success" @click.prevent="events.push(s.eventName)">
+                                    <Icon v="plus-circle" hover/>
+                                </a>
+                                <span v-else class="text-success">
+                                    <Icon v="check-circle" set="s"/>
+                                </span>
+                            </template>
+                        </CalendarEventsList>
                     </section>
                 </template>
             </TabsNav>

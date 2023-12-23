@@ -20,9 +20,7 @@
             <Icon v="calendar-plus"/>
         </a>
         <small v-if="event.localCalendar">({{event.localCalendar}})</small>
-        <a v-if="addButton" href="#" class="text-success" @click.prevent="$emit('add', eventName)">
-            <Icon v="plus-circle" hover/>
-        </a>
+        <slot name="additional" :eventName="eventName"></slot>
         <a v-if="removeButton" href="#" class="text-danger" @click.prevent="$emit('delete', eventName)">
             <Icon v="minus-circle" hover/>
         </a>
@@ -38,7 +36,6 @@ export default {
         year: { 'default': () => (new Date).getFullYear() },
         range: { type: Boolean },
         ics: { type: Boolean },
-        addButton: { type: Boolean },
         removeButton: { type: Boolean },
         month: { type: Boolean },
     },
@@ -60,4 +57,3 @@ export default {
     },
 }
 </script>
-

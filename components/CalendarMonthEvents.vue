@@ -2,7 +2,11 @@
     <ul class="list-unstyled mb-0">
         <li v-show="events.filter(e => visible(e)).length === 0" class="text-center">—</li>
         <li v-for="event in events" class="mb-2" v-show="visible(event)" :key="event.name">
-            <CalendarEvent :event="event" :year="year.year" range :addButton="addButton" @add="(e) => $emit('add', e)"/>
+            <CalendarEvent :event="event" :year="year.year" range>
+                <template v-slot:additional="s">
+                    <slot name="additional" :eventName="s.eventName"></slot>
+                </template>
+            </CalendarEvent>
         </li>
     </ul>
 </template>
@@ -15,7 +19,6 @@
             year: { required: true },
             month: { required: true },
             filter: { default: '' },
-            addButton: { type: Boolean },
         },
         computed: {
             events() {
