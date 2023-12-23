@@ -282,10 +282,9 @@ contact:
     team:
         name: '“Cinsiyetsiz Dil Konseyi” kolektifi'
         nameShort: 'Kolektif'
-        description:
-            - >
-                Bizler cinsiyetsiz ve cinsiyetten bağımsız dili araştırıp şekillendirip tanıtmaya çalışan queer bir kolektifiz.
-                Bizler ayrıca sosyal adalet ve eşitlik çerçevesindeki hareketleri destekliyoruz.
+        description: >
+            Bizler cinsiyetsiz ve cinsiyetten bağımsız dili araştırıp şekillendirip tanıtmaya çalışan queer bir kolektifiz.
+            Bizler ayrıca sosyal adalet ve eşitlik çerçevesindeki hareketleri destekliyoruz.
 
         extra:
             - '{/blog/project-history=Projenin kısa tarihi}'

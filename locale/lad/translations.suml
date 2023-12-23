@@ -365,11 +365,10 @@ contact:
     team:
         name: 'Kooperativa “Konsilyo de Lingua Neutrala”'
         nameShort: 'Kooperativa'
-        description:
-            - >
-                Semos un kolektivo kuir dedikado a reunir, investigar, formar i promover
-                la avla neutrala i no binaria.
-                Tambien arrimamos aksiones por la egualdad i la justedad sosyala.
+        description: >
+            Semos un kolektivo kuir dedikado a reunir, investigar, formar i promover
+            la avla neutrala i no binaria.
+            Tambien arrimamos aksiones por la egualdad i la justedad sosyala.
         logo: 'El logo de la kooperativa es una kombinasion del simbolo transdjenero i una foshka de dialogo ke simboliza la lingua.'
         members: 'Miembros aktuales de la taifa'
         member: 'Miembro de la kooperativa'

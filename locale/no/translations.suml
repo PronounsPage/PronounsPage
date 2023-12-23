@@ -378,10 +378,9 @@ contact:
         # We are a queer collective dedicated to assembling, researching, shaping and promoting
         # gender neutral and nonbinary language.
         # We also support actions towards equality and social justice.
-        description:
-            - >
-                {https://pronouns.page=Pronouns.page} og andre relaterte initiativ
-                er laget av “Neutral Language Council”-kollektivet.
+        description: >
+            {https://pronouns.page=Pronouns.page} og andre relaterte initiativ
+            er laget av “Neutral Language Council”-kollektivet.
         logo: 'Logoen av kollektivet er trans symbolet med en snakkeboble som symboliserer språk.'
         members: 'Nåværende medlemmer'
         member: 'Medlem av kollektivet'

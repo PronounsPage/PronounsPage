@@ -360,11 +360,10 @@ contact:
     team:
         name: 'Het Neutrale Taal collectief'
         nameShort: 'Het collectief'
-        description:
-            - >
-                We zijn een queer collectief die zich inzet om genderneutrale en non-binaire taal
-                te verzamelen, onderzoeken, vormgeven en te bevorderen.
-                We steunen ook acties die gelijkwaardigheid en sociale gerechtigheid bevorderen.
+        description: >
+            We zijn een queer collectief die zich inzet om genderneutrale en non-binaire taal
+            te verzamelen, onderzoeken, vormgeven en te bevorderen.
+            We steunen ook acties die gelijkwaardigheid en sociale gerechtigheid bevorderen.
         logo: 'Het logo van het collectief is een combinatie van het transgender symbool en een spraakballon dat taal symboliseert.'
         members: 'Huidige leden'
         member: 'Lid van het collectief'

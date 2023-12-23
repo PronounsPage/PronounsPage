@@ -377,10 +377,9 @@ contact:
     team:
         name: 'O coletivo "Conselho da Linguagem Neutra"'
         nameShort: 'Coletivo'
-        description:
-            - >
-                Somos um grupo queer dedicado a juntar, pesquisar, moldar e promover gênero neutro e linguagem
-                não-binária. Também apoiamos ações visando igualdade e justiça social.
+        description: >
+            Somos um grupo queer dedicado a juntar, pesquisar, moldar e promover gênero neutro e linguagem
+            não-binária. Também apoiamos ações visando igualdade e justiça social.
         logo: 'A logo do coletivo é uma combinação do símbolo transgênero e um balão de fala que simbolizam a linguagem.'
         members: 'Membres atuais'
         member: 'Membre do coletivo'

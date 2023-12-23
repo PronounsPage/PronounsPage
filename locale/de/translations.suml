@@ -390,11 +390,10 @@ contact:
     team:
         name: 'Das „Rat für neutrale Sprache“ Kollektiv'
         nameShort: 'Kollektiv'
-        description:
-            - >
-                Wir sind ein queeres Kollektiv, das sich der Zusammenstellung, Erforschung, Gestaltung und Förderung
-                der geschlechtsneutrale und nicht-binäre Sprache widmet.
-                Wir unterstützen auch Aktionen für Gleichberechtigung und soziale Gerechtigkeit.
+        description: >
+            Wir sind ein queeres Kollektiv, das sich der Zusammenstellung, Erforschung, Gestaltung und Förderung
+            der geschlechtsneutrale und nicht-binäre Sprache widmet.
+            Wir unterstützen auch Aktionen für Gleichberechtigung und soziale Gerechtigkeit.
         logo: 'Das Logo des Kollektivs ist eine Kombination des Transgender Symbols und einer Sprechblase, die Sprache symbolisiert.'
         members: 'Aktuelle Mitglieder'
         member: 'Mitglied des Kollektivs'
