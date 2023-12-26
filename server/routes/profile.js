@@ -279,6 +279,8 @@ const fetchProfiles = async (db, username, self, opts = undefined) => {
             circle: await propv("circle", () => fetchCircles(db, profile.id, user.id)),
             sensitive: propv("sensitive", () => JSON.parse(profile.sensitive)),
             markdown: propv("markdown", () => !!profile.markdown),
+            events: propv("sensitive", () => JSON.parse(profile.events || '[]')),
+            customEvents: propv("sensitive", () => JSON.parse(profile.customEvents || '[]')),
         };
         p[profile.locale] = profile_obj;
     }
@@ -533,7 +535,7 @@ const cleanupOpinions = (opinions) => {
 const saveProfile = async (req, locale, {
     opinions, names, pronouns, description, birthday, timezone, links, flags, customFlags, words, sensitive,
     teamName, footerName, footerAreas, credentials, credentialsLevel, credentialsName,
-    markdown = false,
+    markdown = false, events = [], customEvents = [],
 }) => {
     // TODO just make it a transaction...
     const ids = (await req.db.all(SQL`SELECT * FROM profiles WHERE userId = ${req.user.id} AND locale = ${locale}`)).map(row => row.id);
@@ -554,6 +556,8 @@ const saveProfile = async (req, locale, {
                 words = ${JSON.stringify(words)},
                 sensitive = ${JSON.stringify(sensitive)},
                 markdown = ${markdown ? 1 : 0},
+                events = ${JSON.stringify(events)},
+                customEvents = ${JSON.stringify(customEvents)},
                 teamName = ${req.isGranted() ? teamName || null : ''},
                 footerName = ${req.isGranted() ? footerName || null : ''},
                 footerAreas = ${req.isGranted() ? footerAreas || null : ''},
@@ -566,7 +570,7 @@ const saveProfile = async (req, locale, {
         `);
     } else {
         profileId = ulid();
-        await req.db.get(SQL`INSERT INTO profiles (id, userId, locale, opinions, names, pronouns, description, birthday, timezone, links, flags, customFlags, words, sensitive, markdown, active, teamName, footerName, footerAreas)
+        await req.db.get(SQL`INSERT INTO profiles (id, userId, locale, opinions, names, pronouns, description, birthday, timezone, links, flags, customFlags, words, sensitive, markdown, events, customEvents, active, teamName, footerName, footerAreas)
             VALUES (${profileId}, ${req.user.id}, ${locale},
                     ${JSON.stringify(opinions)},
                     ${JSON.stringify(names)},
@@ -580,6 +584,8 @@ const saveProfile = async (req, locale, {
                     ${JSON.stringify(words)},
                     ${JSON.stringify(sensitive)},
                     ${markdown ? 1 : 0},
+                    ${JSON.stringify(events)},
+                    ${JSON.stringify(customEvents)},
                     1,
                     ${req.isGranted() ? teamName || null : ''},
                     ${req.isGranted() ? footerName || null : ''},
@@ -618,6 +624,8 @@ router.post('/profile/save', handleErrorAsync(async (req, res) => {
         || req.body.circle.length > 16
         || req.body.words.filter(c => c.values.length > 64).length > 0
         || req.body.sensitive.length > 16
+        || req.body.events.length > 64
+        || req.body.customEvents.length > 64
     ) {
         await auditLog(req, 'profile/form_validation_failed', {...req.body});
         return res.status(400).json({error: 'crud.validation.genericForm'});
@@ -646,9 +654,15 @@ router.post('/profile/save', handleErrorAsync(async (req, res) => {
         loc: req.body.timezone.loc,
     } : null;
     const markdown = !!req.body.markdown;
+    const events = req.body.events.filter(x => !!x && x.length < 256);
+    const customEvents = req.body.customEvents.filter(x => {
+        return x.name && x.name.length <= 24
+            && x.month && x.day
+            && (x.comment || '').length <= 128
+    });
 
     const profileId = await saveProfile(req, global.config.locale, {
-        opinions, names, pronouns, description, birthday, timezone, links,
+        opinions, names, pronouns, description, birthday, timezone, links, events, customEvents,
         flags: req.body.flags,
         customFlags, words, sensitive, markdown,
         teamName: req.body.teamName,
@@ -732,6 +746,13 @@ router.post('/profile/save', handleErrorAsync(async (req, res) => {
     if ((req.body.propagate || []).includes('timezone')) {
         await req.db.get(SQL`UPDATE profiles
             SET timezone = ${JSON.stringify(timezone)}
+            WHERE userId = ${req.user.id};
+        `);
+    }
+
+    if ((req.body.propagate || []).includes('events')) {
+        await req.db.get(SQL`UPDATE profiles
+            SET events = ${JSON.stringify(events)}
             WHERE userId = ${req.user.id};
         `);
     }

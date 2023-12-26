@@ -17,7 +17,7 @@
         </div>
 
         <form @submit.prevent="save" :class="[saving ? 'saving' : '']">
-            <TabsNav :tabs="['opinions', 'names', config.pronouns.enabled ? 'pronouns' : undefined, 'description', 'flags', 'links', 'birthday', 'timezone', 'words', 'circle', 'sensitive', $isGranted() ? 'admin' : undefined]"
+            <TabsNav :tabs="['opinions', 'names', config.pronouns.enabled ? 'pronouns' : undefined, 'description', 'flags', 'links', 'birthday', 'timezone', 'words', 'circle', 'calendar', 'sensitive', $isGranted() ? 'admin' : undefined]"
                      pills showheaders navclass="mb-3 border-bottom-0">
                 <template v-slot:admin-header>
                     <Icon v="user-cog"/>
@@ -274,6 +274,28 @@
 
                     <ListInput v-model="sensitive" maxlength="64" maxitems="16"/>
                 </template>
+
+                <template v-slot:calendar-header>
+                    <Icon v="calendar"/>
+                    <T>profile.calendar.header</T>
+                </template>
+                <template v-slot:calendar>
+                    <p class="small text-muted">
+                        <T>profile.calendar.info</T>
+                    </p>
+
+                    <section class="my-5">
+                        <p class="h5"><T>profile.calendar.customEvents.header</T><T>quotation.colon</T></p>
+                        <PersonalEventListInput v-model="customEvents" :maxitems="36"/>
+                    </section>
+
+                    <section class="my-5">
+                        <p class="h5"><T>profile.calendar.publicEvents.header</T><T>quotation.colon</T></p>
+                        <PersonalCalendar :year="year" :events="events" class="my-3" removeButton @delete="(d) => events = events.filter(e => e !== d)"/>
+                        <PropagateCheckbox field="events" :before="beforeChanges.events" :after="events" v-if="otherProfiles > 0" @change="propagateChanged"/>
+                        <CalendarEventsList :year="year" addButton @add="(e) => events.push(e)"/>
+                    </section>
+                </template>
             </TabsNav>
 
             <section>
@@ -298,6 +320,7 @@
     import {minBirthdate, maxBirthdate, formatDate, parseDate} from '../src/birthdate';
     import opinions from '../src/opinions';
     import t from '../src/translator';
+    import { calendar } from '../src/calendar/calendar';
 
     const defaultWords = config.profile.defaultWords.map(({header, values}) => {
         return {
@@ -358,6 +381,8 @@
                     circle: profile.circle,
                     sensitive: profile.sensitive,
                     markdown: profile.markdown,
+                    events: profile.events,
+                    customEvents: profile.customEvents,
                 };
             }
         }
@@ -386,6 +411,8 @@
                 circle: profile.circle,
                 sensitive: [],
                 markdown: profile.markdown,
+                events: [],
+                customEvents: [],
             };
         }
 
@@ -410,6 +437,8 @@
             circle: [],
             sensitive: [],
             markdown: false,
+            events: [],
+            customEvents: [],
         };
     };
 
@@ -426,6 +455,7 @@
                 flagsAsterisk: process.env.FLAGS_ASTERISK,
                 defaultOpinions: opinionsToForm(opinions),
                 isValidLink,
+                year: calendar.getCurrentYear(),
             };
         },
         async asyncData({ app, store }) {
@@ -473,6 +503,8 @@
                         circle: this.circle,
                         sensitive: this.sensitive,
                         markdown: this.markdown,
+                        events: this.events,
+                        customEvents: this.customEvents,
 
                         teamName: this.teamName,
                         footerName: this.footerName,

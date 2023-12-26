@@ -1659,7 +1659,29 @@ profile:
             - 'tekst z indeksem ^górnym^'
             - 'tekst z indeksem ~dolnym~'
             - 'użyj wstecznego ukośnika żeby \_wyłączyć\_ tę składnię'
-
+    calendar:
+        header: 'Kalendarz'
+        info:
+            - >
+                W tej sekcji możesz stworzyć swój własny kalendarz, który będzie częścią Twojej wizytówki,
+                i który możesz dodać do swojej apki kalendarza.
+            - >
+                Wybierz z listy publicznie świętowanych/​wspominanych wydarzeń z Kalendarza Queerowego,
+                lub dodaj swoje własne wydarzenia godne celebracji:
+                rzeczy jak rocznica coming outu, związków, zmiany imienia, rozpoczęcia hormonów itp.
+        customEvents:
+            header: 'Osobiste wydarzenia'
+            disclaimer: 'To wydarzenie zostało dodane przez osobę, do której należy ta wizytówka'
+            name: 'Nazwa wydarzenia (np. „zaczęcie hormonów”)'
+            month: 'Miesiąc'
+            day: 'Dzień'
+            comment: 'Komentarz (nieobowiązkowe)'
+            validation:
+                missingName: 'Nazwa wydarzenia jest wymagana'
+                missingDate: 'Data jest wymagana'
+                invalidDate: 'Podana data nie jest poprawna'
+        publicEvents:
+            header: 'Wydarzenia z Kalendarza Queerowego'
 
 census:
     header: 'Spis'
