@@ -3,7 +3,7 @@
         <li v-for="(v, i) in iVal" ref="items">
             <div>
                 <div class="input-group input-group-sm mb-1">
-                    <button :class="['btn', 'btn-light border', readonly ? '' : 'handle']" type="button" :aria-label="$t('table.sort')" :disabled="readonly">
+                    <button v-if="!disableSorting" :class="['btn', 'btn-light border', readonly ? '' : 'handle']" type="button" :aria-label="$t('table.sort')" :disabled="readonly">
                         <Icon v="bars"/>
                     </button>
                     <slot v-bind:val="iVal[i]" v-bind:update="curry(update)(i)" v-bind:i="i">
@@ -46,6 +46,7 @@
             readonly: { type: Boolean },
             maxlength: { 'default': 32 },
             maxitems: { 'default': null },
+            disableSorting: { type: Boolean },
         },
         data() {
             return {

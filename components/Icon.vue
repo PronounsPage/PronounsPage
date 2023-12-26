@@ -1,6 +1,6 @@
 <template>
     <img v-if="iconSource" :src="iconSource" :style="`height: ${size}em; width: ${size}em; display: inline;`" alt="" class="icon" @error="fallBack"/>
-    <span v-else :class="['fa' + iconSet, 'fa-' + icon, 'fa-fw']" :style="`font-size: ${size}em`"></span>
+    <span v-else :class="['fa' + iconSet, 'fa-' + icon, 'fa-fw', hover ? 'fa-hover' : '']" :style="`font-size: ${size}em`"></span>
 </template>
 
 <script>
@@ -9,7 +9,8 @@
             v: { required: true },
             set: { default: 'l' },
             size: { default: 1 },
-            inverse: { type: Boolean }
+            inverse: { type: Boolean },
+            hover: { type: Boolean },
         },
         data() {
             return this.buildQueue(this.v);
@@ -67,3 +68,9 @@
         }
     }
 </script>
+
+<style lang="scss">
+.fa-hover:hover {
+    font-weight: 900;
+}
+</style>

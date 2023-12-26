@@ -25,26 +25,7 @@
                 <p class="h5">
                     iCalendar:
                 </p>
-                <ClipboardLinkButton :link="icsLink"/>
-                <a :href="icsLink" class="btn btn-outline-primary m-1">
-                    <Icon v="calendar-plus"/>
-                    <T>crud.download</T>
-                    .ics
-                </a>
-            </div>
-            <div v-if="!day" class="px-1">
-                <p class="h5">
-                    iCalendar:
-                </p>
-                <ClipboardLinkButton :link="icsLink + '?only_first_days'"/>
-                <a :href="icsLink + '?only_first_days'" class="btn btn-outline-primary m-1">
-                    <Icon v="calendar-plus"/>
-                    <T>crud.download</T>
-                    .ics
-                </a>
-                <p class="mb-0 small">
-                    <T>calendar.onlyFirstDays</T>
-                </p>
+                <CalendarIcs :url="icsLink"/>
             </div>
             <div class="px-1">
                 <p class="h5">

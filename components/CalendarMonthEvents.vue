@@ -1,8 +1,8 @@
 <template>
-    <ul class="list-unstyled mb-0 events-list">
+    <ul class="list-unstyled mb-0">
         <li v-show="events.filter(e => visible(e)).length === 0" class="text-center">—</li>
-        <li v-for="event in events" class="mb-2" v-show="visible(event)">
-            <CalendarEvent :event="event" :year="year.year" range :key="event.name"/>
+        <li v-for="event in events" class="mb-2" v-show="visible(event)" :key="event.name">
+            <CalendarEvent :event="event" :year="year.year" range :addButton="addButton" @add="(e) => $emit('add', e)"/>
         </li>
     </ul>
 </template>
@@ -15,6 +15,7 @@
             year: { required: true },
             month: { required: true },
             filter: { default: '' },
+            addButton: { type: Boolean },
         },
         computed: {
             events() {
@@ -37,7 +38,7 @@
             },
             visible(event) {
                 return !this.filter || event.translatedName.toLowerCase().includes(this.filter.toLowerCase());
-            }
+            },
         }
     }
 </script>

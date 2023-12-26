@@ -992,6 +992,28 @@ profile:
             - 'some ^superscript^'
             - 'some ~subscript~'
             - 'use backslash to \_escape\_ this syntax'
+    calendar:
+        header: 'Calendar'
+        info:
+            - >
+                In this section you can create your own calendar that will show up in your card and can be added to your calendar app.
+            - >
+                Pick from the list of publicly celebrated/​remembered events from the Queer Calendar,
+                or add your own personal queer celebrations:
+                things like the anniversary of coming out, starting HRT, changing your name, anniversaries of relationships etc.
+        customEvents:
+            header: 'Custom/​personal events'
+            disclaimer: 'This is a custom event added by the card owner'
+            name: 'Event name (eg. “started HRT”)'
+            month: 'Month'
+            day: 'Day'
+            comment: 'Comment (optional)'
+            validation:
+                missingName: 'Event name is required'
+                missingDate: 'Date is required'
+                invalidDate: 'Provided date is not valid'
+        publicEvents:
+            header: 'Events from the Queer Calendar'
 
 share: 'Share'
 
