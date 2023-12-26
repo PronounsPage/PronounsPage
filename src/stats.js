@@ -4,18 +4,9 @@ import Plausible from 'plausible-api';
 import fetch from 'node-fetch';
 import { ulid } from 'ulid';
 import expectedTranslations from '../locale/expectedTranslations.js';
+import { deepGet } from './helpers.js';
 import fs from 'fs';
 import Suml from 'suml';
-
-const deepGet = (obj, path) => {
-    let value = obj;
-    for (let part of path.split('.')) {
-        value = value[part];
-        if (value === undefined) { break; }
-    }
-
-    return value;
-}
 
 const formatDate = d => `${d.getFullYear()}-${(d.getMonth() + 1).toString().padStart(2, '0')}-${d.getDate().toString().padStart(2, '0')}`;
 
