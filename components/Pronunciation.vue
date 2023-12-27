@@ -1,6 +1,6 @@
 <template>
-    <span>
-        <span v-if="text" class="text-muted">
+    <span class="pronunciation">
+        <span v-if="text" class="text-pronunciation">
             {{ pronunciation }}
         </span>
         <PronunciationSpeaker v-for="voice in voices" :key="voice"
@@ -26,3 +26,16 @@ export default {
     },
 }
 </script>
+
+<style lang="scss" scoped>
+@import "assets/variables";
+
+.pronunciation {
+    white-space: nowrap;
+}
+
+.text-pronunciation {
+    font-weight: normal;
+    color: var(--#{$prefix}secondary-color);
+}
+</style>
