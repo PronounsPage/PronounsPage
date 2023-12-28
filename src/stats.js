@@ -7,38 +7,6 @@ import expectedTranslations from '../locale/expectedTranslations.js';
 import fs from 'fs';
 import Suml from 'suml';
 
-// TODO all the duplication...
-const buildDict = (fn, ...args) => {
-    const dict = {};
-    for (let [key, value] of fn(...args)) {
-        dict[key] = value;
-    }
-    return dict;
-}
-
-const zip = (list, reverse) => {
-    return buildDict(function* () {
-        for (let [k, v] of list) {
-            yield reverse ? [v, k] : [k, v];
-        }
-    });
-}
-
-const sortByValue = (obj, reverse = false, firstN = -1) => {
-    let list = [];
-    for (let i in obj) {
-        if (obj.hasOwnProperty(i)) {
-            list.push([parseInt(obj[i]), i]);
-        }
-    }
-    list = list.sort((a, b) => reverse ? b[0] - a[0] : a[0] - b[0]);
-    if (firstN >= 0) {
-        list = list.slice(0, firstN);
-    }
-
-    return zip(list, true);
-}
-
 const deepGet = (obj, path) => {
     let value = obj;
     for (let part of path.split('.')) {

@@ -59,7 +59,7 @@ router.get('/pronounce/:voice/:pronoun*', handleErrorAsync(async (req, res) => {
             Engine: voice.engine,
         }).promise();
 
-        const s3putResponse = await s3.putObject({
+        await s3.putObject({
             Key: key,
             Body: pollyResponse.AudioStream,
             ContentType: pollyResponse.ContentType,

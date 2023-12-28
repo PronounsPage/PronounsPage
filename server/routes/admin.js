@@ -156,7 +156,7 @@ router.get('/admin/stats', handleErrorAsync(async (req, res) => {
 
     const stats = await fetchStats(req);
 
-    for (let [locale, localeStats] of Object.entries(stats)) {
+    for (let locale of Object.keys(stats)) {
         if (locale === '_' || locale === 'calculatedAt') { continue; }
 
         if (!req.isGranted('panel', locale)) {

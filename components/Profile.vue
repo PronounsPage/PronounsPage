@@ -34,13 +34,13 @@
                     <T v-if="$te('profile.age')">profile.age</T><T v-else>profile.birthday</T><T>quotation.colon</T>
                     {{ profile.age }}
                 </p>
-                <Timezone v-if="profile.timezone" :value="profile.timezone" :static="static"/>
+                <Timezone v-if="profile.timezone" :value="profile.timezone" :isStatic="isStatic"/>
             </div>
 
             <div v-if="profile.flags.length || profile.customFlags.length" :class="['col-12', manyFlagsLayout ? '' : 'col-lg-6']">
                 <ClientOnly>
                     <ExpandableList :values="[...profile.flags.filter(flag => allFlags[flag]), ...profile.customFlags]"
-                                    :limit="32" :reducedLimit="8" class="list-inline" itemClass="list-inline-item p-1" :static="static" :expand="expandLinks">
+                                    :limit="32" :reducedLimit="8" class="list-inline" itemClass="list-inline-item p-1" :isStatic="isStatic" :expand="expandLinks">
                         <template v-slot="s">
                             <Flag v-if="typeof(s.el) === 'string'"
                                   :termkey="allFlags[s.el]"
@@ -73,7 +73,7 @@
                     <T>profile.names</T>
                 </h3>
 
-                <ExpandableList :values="profile.names" :limit="16" class="list-unstyled" :static="static" :expand="expandLinks">
+                <ExpandableList :values="profile.names" :limit="16" class="list-unstyled" :isStatic="isStatic" :expand="expandLinks">
                     <template v-slot="s">
                         <Opinion :word="convertName(s.el.value)" :opinion="s.el.opinion" :escape="false" :markdown="profile.markdown"
                                  :link="config.locale === 'tok' && config.pronouns.enabled ? `${config.pronouns.prefix}/${s.el.value}` : null"
@@ -87,7 +87,7 @@
                     <T>profile.pronouns</T>
                 </h3>
 
-                <ExpandableList :values="pronounOpinions" :limit="16" class="list-unstyled" :static="static" :expand="expandLinks">
+                <ExpandableList :values="pronounOpinions" :limit="16" class="list-unstyled" :isStatic="isStatic" :expand="expandLinks">
                     <template v-slot="s">
                         <Opinion :word="typeof s.el.pronoun === 'string' ? s.el.pronoun : s.el.pronoun.name(glue)" :opinion="s.el.opinion" :link="`${config.pronouns.prefix || ''}/${s.el.link}`" :customOpinions="profile.opinions"/>
                     </template>
@@ -99,9 +99,9 @@
                     <T>profile.links</T>
                 </h3>
 
-                <ExpandableList :values="profile.links" :limit="16" class="list-unstyled" :static="static" :expand="expandLinks">
+                <ExpandableList :values="profile.links" :limit="16" class="list-unstyled" :isStatic="isStatic" :expand="expandLinks">
                     <template v-slot="s">
-                        <ProfileLink :link="s.el" :expand="static" :verifiedLinks="profile.verifiedLinks || {}" :metadata="profile.linksMetadata[normaliseUrl(s.el)]"/>
+                        <ProfileLink :link="s.el" :expand="isStatic" :verifiedLinks="profile.verifiedLinks || {}" :metadata="profile.linksMetadata[normaliseUrl(s.el)]"/>
                     </template>
                 </ExpandableList>
             </div>
@@ -119,7 +119,7 @@
                         <Spelling :text="column.header" :markdown="profile.markdown"/>
                     </h4>
 
-                    <ExpandableList :values="column.values" :limit="16" class="list-unstyled" :static="static" :expand="expandLinks">
+                    <ExpandableList :values="column.values" :limit="16" class="list-unstyled" :isStatic="isStatic" :expand="expandLinks">
                         <template v-slot="s">
                             <Opinion :word="s.el.value" :opinion="s.el.opinion" :customOpinions="profile.opinions" :markdown="profile.markdown"/>
                         </template>
@@ -128,7 +128,7 @@
             </div>
         </section>
 
-        <section class="clearfix" v-if="profile.events.length + profile.customEvents.length > 0 && !static">
+        <section class="clearfix" v-if="profile.events.length + profile.customEvents.length > 0 && !isStatic">
             <h3>
                 <Icon v="calendar"/>
                 <T>profile.calendar.header</T>
@@ -137,7 +137,7 @@
             <PersonalCalendar :year="year" :events="[...profile.events, ...profile.customEvents]"/>
         </section>
 
-        <section class="clearfix" v-if="profile.circle.length > 0 && !static">
+        <section class="clearfix" v-if="profile.circle.length > 0 && !isStatic">
             <h3>
                 <Icon v="heart-circle"/>
                 <T>profile.circles.header</T>
@@ -177,7 +177,7 @@
             user: { required: true },
             profile: { required: true },
             terms: { 'default': null },
-            static: { type: Boolean },
+            isStatic: { type: Boolean },
             expandLinks: { type: Boolean },
         },
         data() {

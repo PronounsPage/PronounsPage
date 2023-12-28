@@ -82,10 +82,10 @@
 </template>
 
 <script>
-    import {Noun, NounDeclension} from "../../../src/classes";
-    import hash from "../../../plugins/hash";
-    import {head} from "../../../src/helpers";
-    import NounsNav from "./NounsNav";
+    import { NounDeclension } from '../../../src/classes.js';
+    import hash from '../../../plugins/hash.js';
+    import { head } from '../../../src/helpers.js';
+    import NounsNav from './NounsNav.vue';
 
     export default {
         components: { NounsNav },

@@ -33,7 +33,7 @@
 </template>
 
 <script>
-    import EnglishTable from "../data/pronouns/EnglishTable";
+    import EnglishTable from '../data/pronouns/EnglishTable.vue';
     import { head } from "../src/helpers";
 
     export default {

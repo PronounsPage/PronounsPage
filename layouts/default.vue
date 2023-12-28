@@ -38,7 +38,7 @@
     import Vue from 'vue';
     import dark from "../plugins/dark";
     import sorter from "avris-sorter";
-    import {sleep} from "../src/helpers";
+    import { sleep } from "../src/helpers";
     import md5 from 'js-md5';
 
     // no need to be super secure, just a sign that the page is not public
@@ -146,7 +146,7 @@
                 await this.$loadScript('gtm', 'https://www.googletagmanager.com/gtag/js?id=G-TDJEP12Q3M');
 
                 window.dataLayer = window.dataLayer || [];
-                function gtag(){dataLayer.push(arguments);}
+                function gtag(){window.dataLayer.push(arguments);}
                 gtag('js', new Date());
                 gtag('config', 'G-TDJEP12Q3M');
             },

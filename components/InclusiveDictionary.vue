@@ -225,7 +225,7 @@
 </template>
 
 <script>
-    import { InclusiveEntry } from "~/src/classes";
+    import { InclusiveEntry } from '../src/classes';
     import { buildDict, clearUrl, clearLinkedText } from "../src/helpers";
     import hash from "../plugins/hash";
 

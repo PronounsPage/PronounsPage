@@ -8,7 +8,7 @@
 </template>
 
 <script>
-import {Day} from "@/src/calendar/helpers";
+import { Day } from '../src/calendar/helpers';
 import { calendar } from '../src/calendar/calendar';
 import { ImmutableArray } from '../src/helpers';
 

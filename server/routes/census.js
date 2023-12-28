@@ -177,7 +177,7 @@ const calculateAggregate = (config, answer) => {
         case 'AND':
             return intersection(expected, answer).size === expected.size;
         default:
-            throw new Exception(`Operation "${config.operation} not supported"`);
+            throw new Error(`Operation "${config.operation} not supported"`);
     }
 }
 
@@ -187,7 +187,7 @@ router.get('/census/export', handleErrorAsync(async (req, res) => {
     }
 
     const report = [];
-    for (let {answers, writins, troll} of await req.db.all(SQL`
+    for (let {answers, writins} of await req.db.all(SQL`
         SELECT answers, writins FROM census
         WHERE locale = ${global.config.locale}
           AND edition = ${global.config.census.edition}
@@ -200,10 +200,10 @@ router.get('/census/export', handleErrorAsync(async (req, res) => {
 
         const answer = {};
         let i = 0;
-        for (let question of config.census.questions) {
+        for (let question of global.config.census.questions) {
             if (question.type === 'checkbox') {
                 const answerForAggregate = new Set();
-                for (let [option, comment] of question.options) {
+                for (let [option, _comment] of question.options) {
                     const checked = (answers[i.toString()] || []).includes(option);
                     answer[`${i}_${option}`] = checked ? 1 : '';
                     if (checked) {
@@ -257,7 +257,7 @@ router.post('/census/moderation/decide', handleErrorAsync(async (req, res) => {
         return res.status(401).json({error: 'Unauthorised'});
     }
 
-    const queue = await req.db.get(SQL`
+    await req.db.get(SQL`
         UPDATE census SET troll = ${parseInt(req.body.decision)} WHERE id = ${req.body.id} 
     `);
 

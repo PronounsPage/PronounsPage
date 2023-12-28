@@ -186,12 +186,10 @@
 </template>
 
 <script>
-    import ClientOnly from 'vue-client-only'
     import forbidden from "../src/forbidden";
     import {sleep} from "../src/helpers";
 
     export default {
-        components: { ClientOnly },
         props: {
             user: { required: true },
             profile: {},

@@ -76,7 +76,7 @@ export const mutations = {
             state.translationChanges = translationChanges;
         } else {
             state.translationChanges = buildDict(function* (that) {
-                for (let k in that) {
+                for (const k in that) {
                     if (!that.hasOwnProperty(k)) { continue; }
                     if (k !== key) {
                         yield [k, that[k]];

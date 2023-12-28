@@ -14,6 +14,9 @@ install:
 	yarn
 	node server/migrate.js
 
+lint:
+	yarn lint
+
 test:
 	yarn test
 

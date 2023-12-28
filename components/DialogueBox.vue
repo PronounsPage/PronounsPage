@@ -105,7 +105,7 @@
                     resolve(this.value);
                 }
             },
-            cancel(event) {
+            cancel() {
                 const reject = this.reject;
                 this.hide();
                 if (reject) {

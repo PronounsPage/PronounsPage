@@ -18,7 +18,7 @@ const timer = ms => new Promise( res => setTimeout(res, ms));
         }
         const results = await Promise.all(chunk.map(({url}) => Promise.race([
             analyser.analyse(url),
-            new Promise((resolve, reject) =>
+            new Promise((resolve) =>
                 setTimeout(() => resolve({url: url, error: new Error('timeout')}), 12000)
             ),
         ])));

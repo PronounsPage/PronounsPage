@@ -30,7 +30,7 @@
     export default {
         data() {
             return {
-                links: [...getSupportLinks(this.config)],
+                links: [...getSupportLinks()],
             }
         },
     }

@@ -49,7 +49,7 @@
             },
             async commitChanges() {
                 await this.$confirm(`Do you want to commit ${this.changesCount} changes?`, 'success');
-                const response = await this.$post(`/translations/propose`, {
+                await this.$post(`/translations/propose`, {
                     changes: this.translationChanges,
                 });
                 this.$store.commit('translationCommit');

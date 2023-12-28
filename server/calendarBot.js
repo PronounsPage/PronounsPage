@@ -11,7 +11,7 @@ const __dirname = new URL('.', import.meta.url).pathname;
 const locales = buildLocaleList('_');
 
 const publishers = {
-    async twitter(tweet, image, previousId, locale) {
+    async twitter(tweet, _image, previousId, _locale) {
         const client = new Twitter({
             consumer_key: process.env.TWITTER_CALENDAR_CONSUMER_KEY,
             consumer_secret: process.env.TWITTER_CALENDAR_CONSUMER_SECRET,
@@ -73,8 +73,6 @@ const imageTmpPath = `${tmpDir}/calendar-tmp.png`;
 
 const lastPostId = {};
 
-const timer = ms => new Promise( res => setTimeout(res, ms));
-
 (async () => {
     if (process.argv.length !== 4) {
         console.error('Missing parameters. Usage: node server/calendarBot.js <locales> <publishers>');
@@ -85,7 +83,7 @@ const timer = ms => new Promise( res => setTimeout(res, ms));
         console.log(locales[locale].name);
 
         try {
-            const { day, message, image } = await (await fetch(locales[locale].url + '/api/calendar/today')).json();
+            const { message, image } = await (await fetch(locales[locale].url + '/api/calendar/today')).json();
             console.log('<<<', message, '>>>');
             if (!message) { continue; }
 

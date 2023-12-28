@@ -209,7 +209,6 @@
 <script>
     import {socialProviders} from "../src/socialProviders";
     import {gravatar} from "../src/helpers";
-    import cookieSettings from "../src/cookieSettings";
     import {mapState} from "vuex";
     import { usernameRegex } from '../src/username';
 
@@ -351,7 +350,7 @@
             async deleteAccount() {
                 await this.$confirm(this.$t('user.deleteAccountConfirm'), 'danger');
 
-                const response = await this.$post(`/user/delete`);
+                await this.$post(`/user/delete`);
 
                 if (this.impersonationActive) {
                     this.stopImpersonation();

@@ -48,7 +48,7 @@ export default ({ app, store }) => {
 
     Vue.prototype.$loadScript = (name, src) => {
         if (!process.client || document.querySelectorAll(`script.${name}-script`).length > 0) {
-            return new Promise((resolve, reject) => { resolve(); });
+            return new Promise((resolve) => { resolve(); });
         }
 
         let resolveFn; let rejectFn;
@@ -83,7 +83,7 @@ export default ({ app, store }) => {
         return decodeTime(ulid) / 1000;
     }
 
-    app.router.afterEach((to, from) => {
+    app.router.afterEach(() => {
         if (typeof window !== 'undefined' && window.fusetag) {
             window.fusetag.pageInit();
         }

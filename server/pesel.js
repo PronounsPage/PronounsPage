@@ -53,7 +53,7 @@ const popularUnisex = {};
 const allFirstUnisex = {};
 const popularFirstUnisex = {};
 
-_each(pesel, (counts, name) => {
+_each(pesel, (counts) => {
     counts['balanceBoth'] = calculateBalance(counts.K[0] + counts.K[1], counts.M[0] + counts.M[1]);
     counts['balanceFirst'] = calculateBalance(counts.K[0], counts.M[0]);
     counts['balanceBothPop'] = counts['balanceBoth'] * (counts.K[0] + counts.K[1] + counts.M[0] + counts.M[1]);

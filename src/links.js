@@ -17,7 +17,7 @@ export class LinkAnalyser {
         let $document;
         try {
             const controller = new AbortController();
-            const timeout = setTimeout(() => controller.abort(), 10000);
+            setTimeout(() => controller.abort(), 10000);
             const htmlString = await (await fetch(url, {signal: controller.signal})).text();
             $document = new JSDOM(htmlString, { virtualConsole: new VirtualConsole() });
         } catch (e) {
@@ -60,7 +60,7 @@ export class LinkAnalyser {
         try {
             const fallback = new URL('/favicon.ico', url);
             const controller = new AbortController();
-            const timeout = setTimeout(() => controller.abort(), 1000);
+            setTimeout(() => controller.abort(), 1000);
             const res = await fetch(fallback, {signal: controller.signal});
             if (res.ok) {
                 return fallback;

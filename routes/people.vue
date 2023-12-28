@@ -40,7 +40,7 @@
 </template>
 
 <script>
-    import { people } from "~/src/data";
+    import { people } from '../src/data';
     import { head } from "../src/helpers";
     import {SourceLibrary} from "../src/classes";
 

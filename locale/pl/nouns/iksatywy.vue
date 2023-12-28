@@ -175,9 +175,9 @@
 </template>
 
 <script>
-    import {Noun, NounDeclension, SourceLibrary} from "../../../src/classes";
-    import {head} from "../../../src/helpers";
-    import NounsNav from "./NounsNav";
+    import { Noun, NounDeclension, SourceLibrary } from '../../../src/classes.js';
+    import { head } from '../../../src/helpers.js';
+    import NounsNav from './NounsNav.vue';
     import templates from './iksatywy.tsv';
 
     const xDeclension = new NounDeclension({

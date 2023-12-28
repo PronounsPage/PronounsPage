@@ -29,7 +29,7 @@
         <p><T>privacy.content.turnstile</T></p>
         <p v-if="config.ads && config.ads.enabled">
             <T>privacy.content.publift</T>
-            <div data-fuse-privacy-tool></div>
+            <span data-fuse-privacy-tool></span>
             <T>privacy.content.gtm</T>
         </p>
         <p><T>privacy.content.logsBackups</T></p>
@@ -41,7 +41,7 @@
 export default {
     methods: {
         revokeCookieConsent() {
-            googlefc.callbackQueue.push(googlefc.showRevocationMessage);
+            window.googlefc.callbackQueue.push(window.googlefc.showRevocationMessage);
         },
     },
 }

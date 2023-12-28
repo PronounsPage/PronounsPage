@@ -142,7 +142,7 @@ app.use(calendarRoute);
 app.use(translationsRoute);
 app.use(subscriptionRoute);
 
-app.use(function (err, req, res, next) {
+app.use(function (err, req, res) {
     console.error(formatError(err, req));
     res.status(500).send('Unexpected server error');
     req.db.close();

@@ -154,7 +154,7 @@
             }
         },
         methods: {
-            async submit(event) {
+            async submit() {
                 this.submitting = true;
                 try {
                     await this.$post(`/nouns/submit`, this.form);

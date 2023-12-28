@@ -115,7 +115,7 @@
 </template>
 
 <script>
-    import {head, buildDict} from '~/src/helpers';
+    import {head, buildDict} from '../src/helpers';
     import hash from "../plugins/hash";
     import {Name} from "../src/classes";
 

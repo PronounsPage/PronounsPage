@@ -64,7 +64,7 @@
 </template>
 
 <script>
-    import { examples, pronouns, pronounLibrary } from "~/src/data";
+    import { examples, pronouns, pronounLibrary } from '../src/data';
     import { head } from "../src/helpers";
 
     export default {

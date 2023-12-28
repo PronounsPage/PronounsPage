@@ -78,9 +78,9 @@
 </template>
 
 <script>
-    import {Noun, SourceLibrary} from "../../../src/classes";
-    import {head} from "../../../src/helpers";
-    import NounsNav from "./NounsNav";
+    import { Noun, SourceLibrary } from '../../../src/classes.js';
+    import { head } from '../../../src/helpers.js';
+    import NounsNav from './NounsNav.vue';
 
     export default {
         components: { NounsNav },

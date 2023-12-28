@@ -10,6 +10,11 @@ before_script:
     - make switch LANG=en
     - yarn install --immutable --immutable-cache --check-cache --cache-folder .yarn
 
+lint:
+    stage: test
+    script:
+        - yarn lint
+
 unit-tests:
     stage: test
     script:

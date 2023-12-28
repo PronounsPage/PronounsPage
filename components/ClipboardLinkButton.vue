@@ -20,7 +20,7 @@ export default {
     mounted() {
         if (!this.$refs.clipboard) { return; }
         const clipboard = new ClipboardJS(this.$refs.clipboard);
-        clipboard.on('success', (e) => {
+        clipboard.on('success', () => {
             this.clipboardFeedback = true;
             setTimeout(() => this.clipboardFeedback = false, 3000);
         });

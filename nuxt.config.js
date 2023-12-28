@@ -215,7 +215,7 @@ export default {
                 plugins: postCssPlugins,
             }
         },
-        extend (config, ctx) {
+        extend (config) {
             config.module.rules.push({
                 test: /\.csv|\.tsv$/,
                 loader: 'csv-loader',

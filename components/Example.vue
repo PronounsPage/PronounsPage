@@ -20,7 +20,7 @@
 </template>
 
 <script>
-    import { pronouns } from "~/src/data";
+    import { pronouns } from '../src/data';
 
     export default {
         props: {

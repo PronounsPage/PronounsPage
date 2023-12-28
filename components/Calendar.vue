@@ -1,6 +1,6 @@
 <template>
     <div class="calendar">
-        <div v-for="i in (startingDayOfWeek - 1)"></div>
+        <div v-for="i in (startingDayOfWeek - 1)" :key="i"></div>
         <component :is="tooltips || getDayClass(d) === 'day' ? 'div' : 'nuxt-link'"
                    v-for="d in iterateMonth(year.year, month)" :key="d.toString()"
                    :to="`/${config.calendar.route}/${d}`"

@@ -190,9 +190,9 @@ router.get('/nouns/:id.png', async (req, res) => {
     }
 
     let maxItems = 0;
-    ['masc', 'fem', 'neutr'].forEach((form, column) => {
+    ['masc', 'fem', 'neutr'].forEach((form) => {
         let items = 0;
-        for (let [key, symbol] of [['', '⋅'], ['Pl', '⁖']]) {
+        for (let key of ['', 'Pl']) {
             items += noun[form + key].split('|').filter(x => x.length).length;
         }
         if (items > maxItems) {

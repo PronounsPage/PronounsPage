@@ -79,7 +79,7 @@ const shoot = async (db, mode) => {
             continue;
         }
 
-        const s3putResponse = await s3.putObject({
+        await s3.putObject({
             Key: key,
             Body: buffer,
             ContentType: 'image/png',

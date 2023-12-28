@@ -68,7 +68,7 @@ const buildMessage = (events, locale, day, link) => {
 const eventsSummary = (day, locale) => {
     const eventsRaw = calendar.getCurrentYear().eventsByDate[day.toString()];
 
-    const link = `${locale.url}/${encodeURIComponent(config.calendar.route)}/${day}`;
+    const link = `${locale.url}/${encodeURIComponent(global.config.calendar.route)}/${day}`;
     const image = `${locale.url}/calendar/${day}.png`;
 
     let message = null;

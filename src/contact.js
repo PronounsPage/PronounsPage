@@ -176,6 +176,6 @@ export function* getSocialLinks(config) {
     yield* getLink(socialLinks, 'shop');
 }
 
-export function* getSupportLinks(config) {
+export function* getSupportLinks() {
     yield* getLink(supportLinks, 'all');
 }

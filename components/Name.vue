@@ -63,7 +63,7 @@
 </template>
 
 <script>
-import {clearUrl} from '~/src/helpers';
+import {clearUrl} from '../src/helpers';
 import LazyHydrate from 'vue-lazy-hydration';
 
 export default {

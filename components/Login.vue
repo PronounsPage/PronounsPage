@@ -81,7 +81,6 @@
 <script>
     import jwt from 'jsonwebtoken';
     import {socialProviders} from "../src/socialProviders";
-    import cookieSettings from "../src/cookieSettings";
 
     export default {
         data() {

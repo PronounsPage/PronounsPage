@@ -47,10 +47,8 @@
 
 <script>
     import {NounDeclension} from "../../../src/classes";
-    import NounsNav from "./NounsNav";
 
     export default {
-        components: { NounsNav },
         data() {
             return {
                 declensions: {

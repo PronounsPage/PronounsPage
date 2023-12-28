@@ -193,7 +193,7 @@ export default {
     data() {
         return {
             links: groupBy([...getContactLinks(this.config), ...getSocialLinks(this.config)], l => l.group),
-            supportLinks: [...getSupportLinks(this.config)],
+            supportLinks: [...getSupportLinks()],
             versionFrontend: process.env.VERSION,
             versionBackend: undefined,
             adsVisible: false,

@@ -112,7 +112,7 @@
             }
         },
         methods: {
-            async submit(event) {
+            async submit() {
                 this.submitting = true;
                 try {
                     await this.$post(`/inclusive/submit`, this.form);

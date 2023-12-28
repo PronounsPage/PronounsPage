@@ -191,7 +191,7 @@
                 }),
                 writins: buildDict(function* () {
                     let i = 0;
-                    for (let question of questions) {
+                    for (let _question of questions) {
                         yield [i, '']
                         i++;
                     }
@@ -199,7 +199,7 @@
                 DateTime,
             }
         },
-        async asyncData({ app, store }) {
+        async asyncData({ app }) {
             const finished = await app.$axios.$get(`/census/finished`);
             const countResponses = await app.$axios.$get(`/census/count`);
 
