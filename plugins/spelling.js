@@ -19,6 +19,21 @@ export default {
                 return futurus.futuriseText(str);
             }
 
+            if (this.config.locale === 'en' && this.spelling === 'shavian') {
+                if (typeof(window) === 'undefined' || !window.toShavian) {
+                    this.setSpelling(''); // dependencies not loaded, disable
+                    return str;
+                }
+
+                const shavian = str.replace(/(<[^>]*>)|([^<]+)/g, (match, htmlTag, text) => {
+                    if (htmlTag) { return htmlTag; }
+
+                    return window.toShavian(text);
+                })
+
+                return `<span class="shavian">${shavian}</span>`;
+            }
+
             if (this.config.locale === 'tok' && this.spelling === 'sitelen') {
                 return '<span class="sitelen">' + str + '</span>';
             }
@@ -40,6 +55,10 @@ export default {
             }
 
             return escapeHtml(name);
+        },
+        setSpelling(spelling) {
+            this.$store.commit('setSpelling', spelling);
+            this.$cookies.set('spelling', this.$store.state.spelling);
         },
     },
 }
