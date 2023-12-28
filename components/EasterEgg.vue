@@ -57,7 +57,7 @@ const EGGS_BY_LOCALE = {
                 const script = document.createElement('script');
                 script.src = 'https://unpkg.com/to-shavian@0.3.1/dist/index.js';
                 script.onload = () => resolve();
-                script.onerror = () => reject(new Error(`Script load error for ${url}`));
+                script.onerror = () => reject(new Error(`Script load error for ${script.src}`));
                 document.head.appendChild(script);
             });
         },
