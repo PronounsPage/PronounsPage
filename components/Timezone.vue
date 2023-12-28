@@ -1,6 +1,6 @@
 <template>
     <div v-if="timezone && dt">
-        <p v-if="!static">
+        <p v-if="!isStatic">
             <Icon v="clock"/>
             <T :params="{
                 time: dt.toLocaleString(DateTime.TIME_SIMPLE),
@@ -32,7 +32,7 @@ export default {
     mixins: [ timezone ],
     props: {
         value: {},
-        static: { type: Boolean },
+        isStatic: { type: Boolean },
     },
     data() {
         return {

@@ -59,7 +59,7 @@
                         <label class="text-nowrap"><strong>
                             <T>profile.flags</T>
                         </strong></label>
-                        <ListInput v-model="form.flags" v-slot="s"/>
+                        <ListInput v-model="form.flags"/>
                     </div>
                 </div>
                 <div class="col-12 col-lg-4">
@@ -118,7 +118,7 @@
             }
         },
         methods: {
-            async submit(event) {
+            async submit() {
                 this.submitting = true;
                 try {
                     await this.$post(`/terms/submit`, this.form);

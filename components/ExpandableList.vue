@@ -6,7 +6,7 @@
             </slot>
         </li>
         <li v-show="!allShown && hiddenCount > 0" :class="[itemClass, 'small']">
-            <span v-if="static">
+            <span v-if="isStatic">
                 <Icon v="plus-circle"/>
                 <T :params="{count: hiddenCount}">profile.expendableList.more</T>
             </span>
@@ -31,7 +31,7 @@ export default {
         values: { required: true },
         limit: { required: true },
         reducedLimit: { 'default': 4 },
-        static: { type: Boolean },
+        isStatic: { type: Boolean },
         expand: { type: Boolean },
         itemClass: {},
     },

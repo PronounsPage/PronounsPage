@@ -191,7 +191,7 @@
                 }),
                 writins: buildDict(function* () {
                     let i = 0;
-                    for (let question of questions) {
+                    for (let _question of questions) {
                         yield [i, '']
                         i++;
                     }

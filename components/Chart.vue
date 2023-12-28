@@ -65,7 +65,7 @@
                 }
 
                 let colourIndex = 0;
-                new Chart(this.$el.getContext('2d'), {
+                new window.Chart(this.$el.getContext('2d'), {
                     type: this.type,
                     data: {
                         labels: this.isMultiDataset(this.data)

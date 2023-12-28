@@ -15,7 +15,7 @@
             if (this.escape) {
                 text = escapeHtml(text);
             }
-            if (!this.text) {
+            if (!text) {
                 return h('span');
             }
 
@@ -71,7 +71,7 @@
                 buffer = '';
                 linkBuffer = '';
             }
-            for (let c of this.text) {
+            for (let c of text) {
                 if (c === '{') {
                     addChild();
                     isLink = true;
