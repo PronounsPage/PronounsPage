@@ -294,6 +294,7 @@
                         this.config.names && this.config.names.enabled && this.config.names.published ? '/' + this.config.names.route : '',
                         this.config.people && this.config.people.enabled ? '/' + this.config.people.route : '',
                         '/' + this.config.contact.team.route,
+                        this.config.workshops && this.config.workshops.enabled ? '/' + this.config.workshops.route : '',
                     ];
 
                     if (this.config.community) {

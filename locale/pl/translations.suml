@@ -1379,6 +1379,27 @@ contact:
         design:
             header: 'Wytyczne i zasoby projektowe'
 
+workshops:
+    header: 'Szkolenia'
+    headerLong: 'Szkolenia i warsztaty'
+    content:
+        - >
+            Doceniasz istotność takich wartości jak równe prawa, inkluzywność, szacunek i różnorodność,
+            i chcesz je krzewić w swojej firmie, instytucji bądź organizacji?
+            Chcesz pomóc osobom w swoim gronie dokształcić się w kwestiach inkluzywności?
+        - >
+            Osoby członkowskie {/kolektyw-rjn=naszego kolektywu} prowadzą
+            <strong>szkolenia i warsztaty w zakresie języka inkluzywnego, niebinarnego i neutralnego płciowo</strong>.
+        - >
+            Oferujemy szkolenia i warsztaty <strong>na terenie Polski</strong> (za zwrotem ewentualnych kosztów dojazdu),
+            a także <strong>online</strong>.
+        - >
+            Jeśli jesteś zainteresowanx, podeślij nam maila na adres <strong>{mailto:szkolenia@zaimki.pl=szkolenia@zaimki.pl}</strong>,
+            pamiętając o podaniu informacji takich jak: rodzaj organizacji, lokalizacja, preferowany termin i forma,
+            oczekiwana liczba osób mających wziąć udział, na których zagadnieniach chciałxbyś się skupić, itp.
+        - >
+            Dla organizacji non-profit możemy odstąpić od wynagrodzenia.
+
 support:
     header: 'Wsparcie'
     description: >

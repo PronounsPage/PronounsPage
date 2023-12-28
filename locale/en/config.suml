@@ -374,6 +374,11 @@ contact:
         enabled: true
         route: 'team'
 
+workshops:
+    enabled: true
+    route: 'workshops'
+    email: 'workshops@pronouns.page'
+
 support:
     enabled: true
 

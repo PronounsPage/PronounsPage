@@ -7,6 +7,7 @@
         {name: 'census.header', route: config.census.route, icon: 'user-chart', condition: config.census.enabled},
         {name: 'people.header', route: config.people.route, icon: 'user-friends', condition: config.people.enabled},
         {name: 'contact.team.nameShort', route: config.contact.team.route, icon: 'collective-logo.svg', iconInverse: darkMode},
+        {name: 'workshops.header', route: config.workshops.route, icon: 'chalkboard-teacher', condition: config.workshops && config.workshops.enabled},
     ]"/>
 </template>
 

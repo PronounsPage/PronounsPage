@@ -102,6 +102,7 @@ export const COLOURS = {
     instagram: '#d52a76',
     email: '#18b089',
     faq: '#C71585',
+    workshops: '#C71585',
 }
 
 const AVATARS = {
@@ -157,6 +158,15 @@ export function* getContactLinks(config) {
             headline: translator.translate('faq.headerLong'),
             group: 'all',
             colour: COLOURS['faq'],
+        }
+    }
+    if (config.workshops.enabled) {
+        yield {
+            url: `/${config.workshops.route}`,
+            icon: 'chalkboard-teacher',
+            headline: translator.translate('workshops.headerLong'),
+            group: 'all',
+            colour: COLOURS['workshops'],
         }
     }
     yield* getLink(contact, 'all');

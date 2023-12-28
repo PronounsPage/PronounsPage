@@ -438,6 +438,10 @@ export default {
                 routes.push({ path: '/' + encodeURIComponent(config.calendar.route) + '/:year(\\d\\d\\d\\d)-:month(\\d\\d)-:day(\\d\\d)', component: resolve(__dirname, 'routes/calendarDay.vue') });
             }
 
+            if (config.workshops && config.workshops.enabled) {
+                routes.push({ path: '/' + encodeURIComponent(config.workshops.route), component: resolve(__dirname, 'routes/workshops.vue') });
+            }
+
             if (config.api !== null) {
                 routes.push({ path: '/api', component: resolve(__dirname, 'routes/api.vue') });
             }

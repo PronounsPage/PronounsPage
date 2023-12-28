@@ -2410,6 +2410,11 @@ contact:
         enabled: true
         route: 'kolektyw-rjn'
 
+workshops:
+    enabled: true
+    route: 'szkolenia'
+    email: 'szkolenia@zaimki.pl'
+
 support:
     enabled: true
 
