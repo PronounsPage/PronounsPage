@@ -19,6 +19,16 @@ export const buildList = (fn, ...args) => {
     return list;
 }
 
+export const deepGet = (obj, path) => {
+    let value = obj;
+    for (let part of path.split('.')) {
+        value = value[part];
+        if (value === undefined) { break; }
+    }
+
+    return value;
+}
+
 export const head = ({title, description, banner, noindex = false, keywords}) => {
     const meta = { meta: [] };
 

@@ -1,3 +1,4 @@
+import { deepGet } from './helpers.js';
 import translations from '../data/translations.suml';
 import baseTranslations from '../locale/_base/translations.suml';
 import expectedTranslations from '../locale/expectedTranslations.js';
@@ -17,17 +18,14 @@ class Translator {
     }
 
     get(key, warn = false, base = false, useFallback = true) {
-        let value = base ? this.baseTranslations : this.translations;
-        for (let part of key.split('.')) {
-            value = value[part];
-            if (value === undefined) {
-                if (warn) {
-                    console.error('Cannot find translation: ' + key);
-                }
-                if (!base && useFallback) {
-                    return this.get(key, warn, true);
-                }
-                return undefined;
+        const translations = base ? this.baseTranslations : this.translations;
+        const value = deepGet(translations, key);
+        if (value === undefined) {
+            if (warn) {
+                console.error('Cannot find translation: ' + key);
+            }
+            if (!base && useFallback) {
+                return this.get(key, warn, true);
             }
         }
         return value;
