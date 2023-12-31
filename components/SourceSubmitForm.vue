@@ -119,8 +119,8 @@
 </template>
 
 <script>
-    import {pronounLibrary} from "../src/data";
-    import { Source } from '../src/classes';
+    import {pronounLibrary} from "../src/data.js";
+    import { Source } from '../src/classes.js';
 
     export default {
         data() {

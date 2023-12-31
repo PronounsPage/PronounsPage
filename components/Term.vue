@@ -85,7 +85,7 @@
 </template>
 
 <script>
-    import { EventLevel } from '../src/calendar/helpers';
+    import { EventLevel } from '../src/calendar/helpers.js';
 
     export default {
         props: {

@@ -63,8 +63,8 @@
 </template>
 
 <script>
-    import { examples, pronouns, pronounLibrary } from '../src/data';
-    import { head } from "../src/helpers";
+    import { examples, pronouns, pronounLibrary } from '../src/data.js';
+    import { head } from "../src/helpers.js";
 
     export default {
         data() {

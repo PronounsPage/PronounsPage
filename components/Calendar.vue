@@ -36,7 +36,7 @@
 </template>
 
 <script>
-    import { Day, iterateMonth, EventLevel } from '../src/calendar/helpers';
+    import { Day, iterateMonth, EventLevel } from '../src/calendar/helpers.js';
 
     export default {
         props: {

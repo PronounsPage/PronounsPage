@@ -46,7 +46,7 @@
 </template>
 
 <script>
-    import {NounDeclension} from "../../../src/classes";
+    import {NounDeclension} from "../../../src/classes.js";
 
     export default {
         data() {

@@ -39,7 +39,7 @@
 </template>
 
 <script>
-import timezone from "../plugins/timezone";
+import timezone from "../plugins/timezone.js";
 
 export default {
     mixins: [ timezone ],

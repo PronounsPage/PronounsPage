@@ -102,12 +102,12 @@
 </template>
 
 <script>
-    import { examples, pronouns, pronounLibrary } from '../src/data';
-    import {buildPronoun} from "../src/buildPronoun";
-    import {head} from "../src/helpers";
+    import { examples, pronouns, pronounLibrary } from '../src/data.js';
+    import {buildPronoun} from "../src/buildPronoun.js";
+    import {head} from "../src/helpers.js";
     import GrammarTables from '../data/pronouns/GrammarTables.vue';
     import LinkedText from '../components/LinkedText.vue';
-    import {SourceLibrary} from "../src/classes";
+    import {SourceLibrary} from "../src/classes.js";
 
     export default {
         components: {LinkedText, GrammarTables },

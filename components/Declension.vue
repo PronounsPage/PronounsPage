@@ -14,8 +14,8 @@
 </template>
 
 <script>
-    import { nounDeclensionTemplates } from "../src/data";
-    import cases from "../data/nouns/cases";
+    import { nounDeclensionTemplates } from "../src/data.js";
+    import cases from "../data/nouns/cases.js";
 
     export default {
         props: {

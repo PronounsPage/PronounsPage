@@ -45,7 +45,7 @@
 </template>
 
 <script>
-    import forbidden from "../src/forbidden";
+    import forbidden from "../src/forbidden.js";
 
     export default {
         data() {

@@ -17,7 +17,7 @@
 </template>
 
 <script>
-    import { head, clearLinkedText } from "../src/helpers";
+    import { head, clearLinkedText } from "../src/helpers.js";
 
     export default {
         data() {

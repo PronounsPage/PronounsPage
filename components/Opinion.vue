@@ -10,7 +10,7 @@
 </template>
 
 <script>
-    import opinions from '../src/opinions';
+    import opinions from '../src/opinions.js';
 
     export default {
         props: {

@@ -23,7 +23,7 @@
 
 <script>
     import ClipboardJS from 'clipboard';
-    import {COLOURS} from '../src/contact';
+    import {COLOURS} from '../src/contact.js';
 
     // adapted from https://shareon.js.org (MIT)
     // can't use from yarn, because window.onload conflicts with SSR

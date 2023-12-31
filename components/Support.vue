@@ -25,7 +25,7 @@
 </template>
 
 <script>
-    import {getSupportLinks} from '../src/contact';
+    import {getSupportLinks} from '../src/contact.js';
 
     export default {
         data() {

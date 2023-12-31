@@ -33,7 +33,7 @@
 </template>
 
 <script>
-    import spelling from "../plugins/spelling";
+    import spelling from "../plugins/spelling.js";
 
     export default {
         mixins: [ spelling ],

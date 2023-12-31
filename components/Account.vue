@@ -207,10 +207,10 @@
 </template>
 
 <script>
-    import {socialProviders} from "../src/socialProviders";
-    import {gravatar} from "../src/helpers";
+    import {socialProviders} from "../src/socialProviders.js";
+    import {gravatar} from "../src/helpers.js";
     import {mapState} from "vuex";
-    import { usernameRegex } from '../src/username';
+    import { usernameRegex } from '../src/username.js';
 
     export default {
         data() {

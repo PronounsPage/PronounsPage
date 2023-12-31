@@ -9,7 +9,7 @@
 </template>
 
 <script>
-    import { fallbackAvatar, gravatar } from "../src/helpers";
+    import { fallbackAvatar, gravatar } from "../src/helpers.js";
 
     export default {
         props: {

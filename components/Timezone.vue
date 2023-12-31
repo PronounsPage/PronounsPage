@@ -25,7 +25,7 @@
 </template>
 
 <script>
-import timezone from "../plugins/timezone";
+import timezone from "../plugins/timezone.js";
 import {DateTime} from 'luxon';
 
 export default {

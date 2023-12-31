@@ -15,7 +15,7 @@
 </template>
 
 <script>
-    import { makeId } from '../src/helpers';
+    import { makeId } from '../src/helpers.js';
 
     export default {
         props: {

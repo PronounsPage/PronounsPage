@@ -9,7 +9,7 @@
 </template>
 
 <script>
-    import link from '../plugins/link';
+    import link from '../plugins/link.js';
 
     export default {
         mixins: [link],

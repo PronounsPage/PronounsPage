@@ -225,9 +225,9 @@
 </template>
 
 <script>
-    import { InclusiveEntry } from '../src/classes';
-    import { buildDict, clearUrl, clearLinkedText } from "../src/helpers";
-    import hash from "../plugins/hash";
+    import { InclusiveEntry } from '../src/classes.js';
+    import { buildDict, clearUrl, clearLinkedText } from "../src/helpers.js";
+    import hash from "../plugins/hash.js";
 
     export default {
         props: {

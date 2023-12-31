@@ -1,7 +1,7 @@
 <script>
     import Icon from './Icon.vue';
-    import spelling from "../plugins/spelling";
-    import { escapeHtml } from '../src/helpers';
+    import spelling from "../plugins/spelling.js";
+    import { escapeHtml } from '../src/helpers.js';
 
     export default {
         mixins: [ spelling ],

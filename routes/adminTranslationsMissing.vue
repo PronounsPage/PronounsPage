@@ -42,8 +42,8 @@
 </template>
 
 <script>
-import {head} from "../src/helpers";
-import translator from '../src/translator';
+import {head} from "../src/helpers.js";
+import translator from '../src/translator.js';
 
 export default {
     data() {

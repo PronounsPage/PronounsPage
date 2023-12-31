@@ -111,10 +111,10 @@
 </template>
 
 <script>
-    import { TermsEntry } from '../src/classes';
-    import { buildDict, clearUrl, clearLinkedText } from "../src/helpers";
-    import hash from "../plugins/hash";
-    import { calendar } from '../src/calendar/calendar';
+    import { TermsEntry } from '../src/classes.js';
+    import { buildDict, clearUrl, clearLinkedText } from "../src/helpers.js";
+    import hash from "../plugins/hash.js";
+    import { calendar } from '../src/calendar/calendar.js';
 
     export default {
         props: {

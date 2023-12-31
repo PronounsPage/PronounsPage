@@ -28,8 +28,8 @@
 </template>
 
 <script>
-    import { head } from "../src/helpers";
-    import parseMarkdown from '../src/parseMarkdown';
+    import { head } from "../src/helpers.js";
+    import parseMarkdown from '../src/parseMarkdown.js';
     import Columnist from 'avris-columnist';
 
     export default {

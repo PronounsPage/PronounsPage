@@ -119,8 +119,8 @@
 </template>
 
 <script>
-import {head} from "../src/helpers";
-import {socialProviders} from "../src/socialProviders";
+import {head} from "../src/helpers.js";
+import {socialProviders} from "../src/socialProviders.js";
 
 export default {
     data() {

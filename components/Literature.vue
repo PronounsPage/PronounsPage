@@ -27,8 +27,8 @@
 </template>
 
 <script>
-    import { pronouns } from "../src/data";
-    import { getPronoun } from "../src/buildPronoun";
+    import { pronouns } from "../src/data.js";
+    import { getPronoun } from "../src/buildPronoun.js";
 
     export default {
         props: {

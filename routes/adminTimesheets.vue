@@ -126,10 +126,10 @@
 </template>
 
 <script>
-import {head} from "../src/helpers";
+import {head} from "../src/helpers.js";
 import {DateTime} from 'luxon';
 import gm from 'avris-generator';
-import {min, max, closed, MONTHS, AREAS, TRANSFER_METHODS} from '../src/timesheets';
+import {min, max, closed, MONTHS, AREAS, TRANSFER_METHODS} from '../src/timesheets.js';
 
 
 export default {

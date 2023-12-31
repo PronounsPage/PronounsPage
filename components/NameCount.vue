@@ -16,7 +16,7 @@
 </template>
 
 <script>
-    import nameCount from '../data/names/nameCount';
+    import nameCount from '../data/names/nameCount.js';
 
     export default {
         props: {

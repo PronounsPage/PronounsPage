@@ -31,8 +31,8 @@
 </template>
 
 <script>
-import { colours, styles } from '../src/styling';
-import opinions from '../src/opinions';
+import { colours, styles } from '../src/styling.js';
+import opinions from '../src/opinions.js';
 
 export default {
     props: {

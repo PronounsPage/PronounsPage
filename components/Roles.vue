@@ -18,7 +18,7 @@
 </template>
 
 <script>
-    import allLocalesRaw from '../locale/locales';
+    import allLocalesRaw from '../locale/locales.js';
     const allLocales = ['*'];
     for (let {code} of allLocalesRaw) {
         allLocales.push(code);

@@ -29,10 +29,10 @@
 </template>
 
 <script>
-import adPlaceholders from "../src/adPlaceholders";
-import { adsInternalPerPlaceholder } from "../src/adsInternal";
+import adPlaceholders from "../src/adPlaceholders.js";
+import { adsInternalPerPlaceholder } from "../src/adsInternal.js";
 import {mapState} from "vuex";
-import {randomItem} from "../src/helpers";
+import {randomItem} from "../src/helpers.js";
 
 const MOBILE_BREAKPOINT = 992;
 

@@ -19,8 +19,8 @@
 </template>
 
 <script>
-    import { head } from "../src/helpers";
-    import hash from "../plugins/hash";
+    import { head } from "../src/helpers.js";
+    import hash from "../plugins/hash.js";
 
     export default {
         mixins: [ hash ],

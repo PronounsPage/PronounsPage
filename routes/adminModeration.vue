@@ -22,7 +22,7 @@
 </template>
 
 <script>
-import {head} from "../src/helpers";
+import {head} from "../src/helpers.js";
 
 export default {
     head() {

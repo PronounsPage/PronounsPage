@@ -163,7 +163,7 @@
 </template>
 
 <script>
-    import {buildDict, head, shuffle} from "../src/helpers";
+    import {buildDict, head, shuffle} from "../src/helpers.js";
     import {DateTime} from "luxon";
 
     export default {

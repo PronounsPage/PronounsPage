@@ -175,7 +175,7 @@
 <script>
     import { mapState } from 'vuex'
     import {DateTime} from "luxon";
-    import forbidden from "../src/forbidden";
+    import forbidden from "../src/forbidden.js";
     import NounsNav from '../data/nouns/NounsNav.vue';
 
     export default {

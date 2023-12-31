@@ -206,9 +206,9 @@
 </template>
 
 <script>
-    import {head, sleep} from "../src/helpers";
-    import opinions from '../src/opinions';
-    import mainPronoun from "../plugins/mainPronoun";
+    import {head, sleep} from "../src/helpers.js";
+    import opinions from '../src/opinions.js';
+    import mainPronoun from "../plugins/mainPronoun.js";
 
     export default {
         mixins: [ mainPronoun ],

@@ -79,7 +79,7 @@
 </template>
 
 <script>
-    import { head } from "../src/helpers";
+    import { head } from "../src/helpers.js";
     import {mapState} from "vuex";
 
     export default {

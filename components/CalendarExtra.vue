@@ -66,8 +66,8 @@
 </template>
 
 <script>
-    import {socialLinks} from '../src/contact';
-    import {clearUrl} from "../src/helpers";
+    import {socialLinks} from '../src/contact.js';
+    import {clearUrl} from "../src/helpers.js";
 
     export default {
         props: {

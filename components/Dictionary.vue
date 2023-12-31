@@ -156,9 +156,9 @@
 </template>
 
 <script>
-    import { Noun } from '../src/classes';
-    import { buildDict } from "../src/helpers";
-    import hash from "../plugins/hash";
+    import { Noun } from '../src/classes.js';
+    import { buildDict } from "../src/helpers.js";
+    import hash from "../plugins/hash.js";
 
     export default {
         props: {

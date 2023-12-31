@@ -317,15 +317,15 @@
 </template>
 
 <script>
-    import {head, buildList, buildDict, isValidLink} from "../src/helpers";
-    import { pronouns, pronounLibrary } from '../src/data';
-    import { buildPronoun } from "../src/buildPronoun";
+    import {head, buildList, buildDict, isValidLink} from "../src/helpers.js";
+    import { pronouns, pronounLibrary } from '../src/data.js';
+    import { buildPronoun } from "../src/buildPronoun.js";
     import config from '../data/config.suml';
-    import link from '../plugins/link';
-    import {minBirthdate, maxBirthdate, formatDate, parseDate} from '../src/birthdate';
-    import opinions from '../src/opinions';
-    import t from '../src/translator';
-    import { calendar } from '../src/calendar/calendar';
+    import link from '../plugins/link.js';
+    import {minBirthdate, maxBirthdate, formatDate, parseDate} from '../src/birthdate.js';
+    import opinions from '../src/opinions.js';
+    import t from '../src/translator.js';
+    import { calendar } from '../src/calendar/calendar.js';
 
     const defaultWords = config.profile.defaultWords.map(({header, values}) => {
         return {

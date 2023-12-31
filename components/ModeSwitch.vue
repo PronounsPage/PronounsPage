@@ -11,7 +11,7 @@
 </template>
 
 <script>
-    import dark from "../plugins/dark";
+    import dark from "../plugins/dark.js";
 
     export default {
         mixins: [dark],

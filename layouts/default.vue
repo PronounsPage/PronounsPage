@@ -36,9 +36,9 @@
 
 <script>
     import Vue from 'vue';
-    import dark from "../plugins/dark";
+    import dark from "../plugins/dark.js";
     import sorter from "avris-sorter";
-    import { sleep } from "../src/helpers";
+    import { sleep } from "../src/helpers.js";
     import md5 from 'js-md5';
 
     // no need to be super secure, just a sign that the page is not public

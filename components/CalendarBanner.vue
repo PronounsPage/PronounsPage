@@ -22,8 +22,8 @@
 </template>
 
 <script>
-    import { calendar } from '../src/calendar/calendar';
-    import { Day } from '../src/calendar/helpers';
+    import { calendar } from '../src/calendar/calendar.js';
+    import { Day } from '../src/calendar/helpers.js';
 
     export default {
         props: {

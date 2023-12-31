@@ -145,10 +145,10 @@
 </template>
 
 <script>
-    import { pronouns, pronounLibrary } from '../src/data'
-    import { Source, SourceLibrary } from "../src/classes";
-    import { head } from "../src/helpers";
-    import hash from "../plugins/hash";
+    import { pronouns, pronounLibrary } from '../src/data.js'
+    import { Source, SourceLibrary } from "../src/classes.js";
+    import { head } from "../src/helpers.js";
+    import hash from "../plugins/hash.js";
 
     export default {
         mixins: [ hash ],

@@ -3,7 +3,7 @@
 </template>
 
 <script>
-    import translator from '../src/translator';
+    import translator from '../src/translator.js';
     import {mapState} from "vuex";
 
     export default {

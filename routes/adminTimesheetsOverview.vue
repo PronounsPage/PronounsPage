@@ -81,9 +81,9 @@
 </template>
 
 <script>
-import {head} from "../src/helpers";
+import {head} from "../src/helpers.js";
 import {DateTime} from 'luxon';
-import {min, max, MONTHS, PERIODS} from '../src/timesheets';
+import {min, max, MONTHS, PERIODS} from '../src/timesheets.js';
 
 function* range(start, end) {
     for (let i = start; i <= end; i++) {

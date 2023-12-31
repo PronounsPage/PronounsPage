@@ -186,8 +186,8 @@
 </template>
 
 <script>
-import {getContactLinks, getSocialLinks, getSupportLinks} from '../src/contact';
-import {groupBy} from "../src/helpers";
+import {getContactLinks, getSocialLinks, getSupportLinks} from '../src/contact.js';
+import {groupBy} from "../src/helpers.js";
 
 export default {
     data() {

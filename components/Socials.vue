@@ -14,8 +14,8 @@
 </template>
 
 <script>
-import {getSocialLinks} from '../src/contact';
-import {groupBy} from '../src/helpers';
+import {getSocialLinks} from '../src/contact.js';
+import {groupBy} from '../src/helpers.js';
 
 export default {
     data() {

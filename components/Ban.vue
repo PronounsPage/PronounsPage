@@ -186,8 +186,8 @@
 </template>
 
 <script>
-    import forbidden from "../src/forbidden";
-    import {sleep} from "../src/helpers";
+    import forbidden from "../src/forbidden.js";
+    import {sleep} from "../src/helpers.js";
 
     export default {
         props: {

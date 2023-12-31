@@ -28,7 +28,7 @@
 
 <script>
     import draggable from 'vuedraggable'
-    import { curry } from "../src/helpers";
+    import { curry } from "../src/helpers.js";
 
     export default {
         components: {

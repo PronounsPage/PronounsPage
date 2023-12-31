@@ -32,7 +32,7 @@
 </template>
 
 <script>
-    import { curry } from "../src/helpers";
+    import { curry } from "../src/helpers.js";
     import draggable from 'vuedraggable'
 
     export default {

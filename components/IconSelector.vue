@@ -18,7 +18,7 @@
 </template>
 
 <script>
-import icons from '../src/icons';
+import icons from '../src/icons.js';
 
 export default {
     props: {

@@ -166,10 +166,10 @@
 </template>
 
 <script>
-    import spelling from "../plugins/spelling";
-    import mainPronoun from "../plugins/mainPronoun";
+    import spelling from "../plugins/spelling.js";
+    import mainPronoun from "../plugins/mainPronoun.js";
     import ClientOnly from 'vue-client-only'
-    import { calendar } from '../src/calendar/calendar';
+    import { calendar } from '../src/calendar/calendar.js';
 
     export default {
         components: { ClientOnly },

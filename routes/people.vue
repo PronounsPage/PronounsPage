@@ -40,9 +40,9 @@
 </template>
 
 <script>
-    import { people } from '../src/data';
-    import { head } from "../src/helpers";
-    import {SourceLibrary} from "../src/classes";
+    import { people } from '../src/data.js';
+    import { head } from "../src/helpers.js";
+    import {SourceLibrary} from "../src/classes.js";
 
     export default {
         data() {

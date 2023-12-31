@@ -24,7 +24,7 @@
 </template>
 
 <script>
-    import {SourceLibrary} from "../src/classes";
+    import {SourceLibrary} from "../src/classes.js";
 
     export default {
         data() {

@@ -8,7 +8,7 @@
 </template>
 
 <script>
-    import { iterateMonth } from '../src/calendar/helpers';
+    import { iterateMonth } from '../src/calendar/helpers.js';
 
     export default {
         props: {

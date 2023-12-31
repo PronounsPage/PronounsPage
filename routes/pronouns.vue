@@ -237,10 +237,10 @@
 </template>
 
 <script>
-    import { examples, pronouns, pronounLibrary } from '../src/data';
-    import { ExamplePart } from '../src/classes';
-    import Compressor from "../src/compressor";
-    import MORPHEMES from '../data/pronouns/morphemes';
+    import { examples, pronouns, pronounLibrary } from '../src/data.js';
+    import { ExamplePart } from '../src/classes.js';
+    import Compressor from "../src/compressor.js";
+    import MORPHEMES from '../data/pronouns/morphemes.js';
     import {mapState} from "vuex";
     import Suggested from '../data/pronouns/Suggested.vue';
 

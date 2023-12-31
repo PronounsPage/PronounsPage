@@ -119,8 +119,8 @@
 </template>
 
 <script>
-import {deepSet, head} from "../src/helpers";
-import translator from "../src/translator";
+import {deepSet, head} from "../src/helpers.js";
+import translator from "../src/translator.js";
 import Suml from 'suml';
 
 export default {

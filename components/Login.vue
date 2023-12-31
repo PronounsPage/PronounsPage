@@ -80,7 +80,7 @@
 
 <script>
     import jwt from 'jsonwebtoken';
-    import {socialProviders} from "../src/socialProviders";
+    import {socialProviders} from "../src/socialProviders.js";
 
     export default {
         data() {

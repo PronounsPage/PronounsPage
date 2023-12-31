@@ -130,8 +130,8 @@
 </template>
 
 <script>
-    import { head } from "../src/helpers";
-    import spelling from "../plugins/spelling";
+    import { head } from "../src/helpers.js";
+    import spelling from "../plugins/spelling.js";
 
     export default {
         mixins: [ spelling ],

@@ -55,9 +55,9 @@
 </template>
 
 <script>
-    import { head } from "../src/helpers";
-    import { calendar } from '../src/calendar/calendar';
-    import { Day } from '../src/calendar/helpers';
+    import { head } from "../src/helpers.js";
+    import { calendar } from '../src/calendar/calendar.js';
+    import { Day } from '../src/calendar/helpers.js';
 
     export default {
         layout({route}) {

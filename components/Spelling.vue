@@ -1,7 +1,7 @@
 <script>
-    import spelling from "../plugins/spelling";
-    import { escapeHtml } from '../src/helpers';
-    import { safeInlineMarkdown } from '../src/simpleMarkdown';
+    import spelling from "../plugins/spelling.js";
+    import { escapeHtml } from '../src/helpers.js';
+    import { safeInlineMarkdown } from '../src/simpleMarkdown.js';
 
     export default {
         mixins: [ spelling ],

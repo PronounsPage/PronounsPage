@@ -130,7 +130,7 @@
 </template>
 
 <script>
-    import { nounTemplates, abbreviations } from '../src/data';
+    import { nounTemplates, abbreviations } from '../src/data.js';
 
     export default {
         data() {

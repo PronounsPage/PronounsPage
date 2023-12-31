@@ -13,7 +13,7 @@
 
 <script>
 import {mapState} from "vuex";
-import {makeId} from "../src/helpers";
+import {makeId} from "../src/helpers.js";
 
 const primary = '#C71585';
 const primaryDark = '#810e57'

@@ -67,7 +67,7 @@
 
 <script>
     import draggable from 'vuedraggable'
-    import {curry, isValidLink} from "../src/helpers";
+    import {curry, isValidLink} from "../src/helpers.js";
 
     export default {
         components: {

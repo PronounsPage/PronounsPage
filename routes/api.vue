@@ -40,7 +40,7 @@
 </template>
 
 <script>
-    import {head} from "../src/helpers";
+    import {head} from "../src/helpers.js";
 
     function get_profile(route_part, param) {
       return ['GET', `/api/profile/${route_part}/{${param}}?version=2`, {

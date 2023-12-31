@@ -98,7 +98,7 @@
 </template>
 
 <script>
-    import {pronounLibrary} from "../src/data";
+    import {pronounLibrary} from "../src/data.js";
     import LazyHydrate from 'vue-lazy-hydration';
 
     export default {
