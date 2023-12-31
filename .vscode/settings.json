@@ -1,0 +1,11 @@
+{
+    "editor.formatOnSave": false,
+    "editor.formatOnPaste": false,
+    "editor.codeActionsOnSave": {
+        "source.fixAll.eslint": true
+    },
+    "eslint.validate": ["javascript", "json", "jsonc", "yaml"],
+    "files.associations": {
+        "*.suml": "yaml"
+    }
+}
