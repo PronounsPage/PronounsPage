@@ -126,7 +126,7 @@ export default [
     'footer.source',
     'error.invalidImage',
     'profile.banner',
-    'pronoun.example',
+    'profile.example',
     'calendar.onlyFirstDays',
     'calendar.start',
     'calendar.events.nonmonogamy_visibility_day',
