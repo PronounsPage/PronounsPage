@@ -8,6 +8,7 @@
         "eslint:recommended",
         "plugin:import/recommended",
         "plugin:jsonc/recommended-with-json",
+        "plugin:yml/standard",
         "plugin:vue/recommended"
     ],
     "plugins": [
@@ -103,6 +104,13 @@
         "jsonc/object-curly-newline": "warn",
         "jsonc/object-curly-spacing": ["warn", "always"],
         "jsonc/object-property-newline": ["warn", { "allowAllPropertiesOnSameLine": true }],
+        "yml/flow-mapping-curly-spacing": ["warn", "always"],
+        "yml/no-irregular-whitespace": "off",
+        "yml/plain-scalar": "off",
+        "yml/quotes": ["warn", { "prefer": "single" }],
+        // these two rules do not work well with inline lists
+        "yml/block-sequence-hyphen-indicator-newline": "off",
+        "yml/indent": "off",
         "vue/first-attribute-linebreak": ["warn", { "singleline": "beside" }],
         "vue/html-indent": ["warn", 4],
         "vue/html-self-closing": ["warn", { "html": { "normal": "never" } }],
@@ -156,6 +164,13 @@
             "files": [".eslintrc.json"],
             "rules": {
                 "jsonc/no-comments": "off"
+            }
+        },
+        {
+            "files": ["*.suml", "*.yml"],
+            "parser": "yaml-eslint-parser",
+            "rules": {
+                "@stylistic/js/spaced-comment": "off"
             }
         },
         {
