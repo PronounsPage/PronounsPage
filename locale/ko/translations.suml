@@ -607,10 +607,9 @@ profile:
             description: '당신을 서클로 추가한 사람들입니다. 만약 당신도 그를 추가하면 두 카드들에 체크마크가 [s:shield-check] 생겨요.'
         removeSelf:
             action: '자신을 제거할'
-    # TODO
     verifiedLinks:
-        header: 'Verified links'
-        info: >
+        header: '확인한 링크'
+        info: > # TODO
             The links that one puts publicly in one's profile will be marked with the shield icon,
             if they are verified by logging in using the given authentication provider,
             or (under construction) by a <code>rel="me"</code> tag pointing back to the card.
@@ -689,8 +688,6 @@ profile:
             Europe: '유럽'
             Indian: '인도'
             Pacific: '태평양'
-    verifiedLinks:
-        header: '확인한 링크'
     sensitive:
         header: '시청자의 재량이 요구됩니다.'
 

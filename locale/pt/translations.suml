@@ -702,8 +702,6 @@ profile:
         atAlternative: 'Use a notação /u/'
         pronouns: 'Incluir pronomes'
         local: 'Linkar para esta versão de linguagem'
-    sensitive:
-        hide: ' Desfocar cartão'
 
 share: 'Compartilhar'
 
@@ -740,7 +738,6 @@ footer:
     stats:
         header: 'Estatísticas '
         overall: 'versão com todas as linguagens'
-        stats:
         keys:
             visitDuration: 'Média da duração de visitas'
             responseTime: 'Média do tempo de resposta'
