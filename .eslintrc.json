@@ -7,6 +7,7 @@
     "extends": [
         "eslint:recommended",
         "plugin:import/recommended",
+        "plugin:jsonc/recommended-with-json",
         "plugin:vue/recommended"
     ],
     "plugins": [
@@ -93,6 +94,15 @@
         "@stylistic/js/template-tag-spacing": "warn",
         "@stylistic/js/wrap-iife": "warn",
         "@stylistic/js/yield-star-spacing": "warn",
+        "jsonc/array-bracket-newline": ["warn", "consistent"],
+        "jsonc/array-bracket-spacing": "warn",
+        "jsonc/array-element-newline": ["warn", "consistent"],
+        "jsonc/indent": "warn",
+        "jsonc/key-spacing": "warn",
+        "jsonc/no-irregular-whitespace": "warn",
+        "jsonc/object-curly-newline": "warn",
+        "jsonc/object-curly-spacing": ["warn", "always"],
+        "jsonc/object-property-newline": ["warn", { "allowAllPropertiesOnSameLine": true }],
         "vue/first-attribute-linebreak": ["warn", { "singleline": "beside" }],
         "vue/html-indent": ["warn", 4],
         "vue/html-self-closing": ["warn", { "html": { "normal": "never" } }],
@@ -138,6 +148,16 @@
         "vue/template-curly-spacing": "warn"
     },
     "overrides": [
+        {
+            "files": ["*.json"],
+            "parser": "jsonc-eslint-parser"
+        },
+        {
+            "files": [".eslintrc.json"],
+            "rules": {
+                "jsonc/no-comments": "off"
+            }
+        },
         {
             "files": ["*.vue"],
             "rules": {

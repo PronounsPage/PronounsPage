@@ -9,7 +9,7 @@
     "start": "nuxt start",
     "export": "nuxt export",
     "serve": "nuxt serve",
-    "lint": "eslint --ext .js,.vue .",
+    "lint": "eslint --ext .js,.json,.vue .",
     "test": "node --experimental-vm-modules $(yarn bin jest)"
   },
   "dependencies": {
@@ -94,6 +94,7 @@
     "csv-loader": "^3.0.3",
     "eslint": "^8.55.0",
     "eslint-plugin-import": "^2.29.0",
+    "eslint-plugin-jsonc": "^2.11.2",
     "eslint-plugin-vue": "^9.19.2",
     "globals": "^13.24.0",
     "jest": "^29.7.0",
