@@ -29,6 +29,25 @@ export function toLowerCase<S extends string>(value: S): Lowercase<S> {
     return value.toLowerCase() as Lowercase<S>;
 }
 
+export function normaliseIdentifier(value: string) {
+    return toLowerCase(value.trim())
+}
+
+export const NUMERIC_CHARS = "01234656789";
+export const UPPER_ALPHA_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+export const LOWER_ALPHA_CHARS = "abcdefghijklmnopqrstuvwxyz";
+export const ALPHA_CHARS = UPPER_ALPHA_CHARS + LOWER_ALPHA_CHARS;
+export const ALPHANUMERIC_CHARS = ALPHA_CHARS + NUMERIC_CHARS;
+export function makeId(length: number, characters: string = ALPHANUMERIC_CHARS): string {
+    let result = '';
+    const charactersLength = characters.length;
+    for (let i = 0; i < length; i++) {
+        result += characters.charAt(Math.floor(Math.random() * charactersLength));
+    }
+
+    return result;
+}
+
 export function parseInteger(value: string, radix?: number): number {
     if (radix != null && (radix < 2 || radix > 36)) {
         throw new Error(
@@ -66,10 +85,23 @@ export function capitalizeFirstLetter(value: string) {
     return value.charAt(0).toUpperCase() + value.substring(1);
 }
 
+const compileTemplateDefaultValue = (key: string) => `{unknown key ${key}}`;
+
 // TODO: Benchmark this function with different implementations.
+/**
+ * Compiles a template with specified parameters.
+ * Really, it's the "processing" part of the template but whatever.
+ *
+ * **SHOULD ONLY BE USED FOR SIMPLE STRINGS.** If you need more complex templates, use Handlebars or something.
+ *
+ * @param template The template string
+ * @param values The values that can be substituted into the template (equivalent of Handlebars data/context)
+ * @param defaultValue A function that provides a default substitution for a key
+ */
 export function compileTemplate(
     template: string,
-    values: Record<string, string>
+    values: Record<string, string>,
+    defaultValue: (key: string) => string = compileTemplateDefaultValue
 ): string {
     let string = "";
     let key = null;
@@ -87,7 +119,7 @@ export function compileTemplate(
         } else {
             switch (c) {
                 case "}":
-                    string += values[key];
+                    string += values[key] ?? defaultValue(key);
                     key = null;
                     continue;
                 default:

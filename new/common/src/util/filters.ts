@@ -4,6 +4,9 @@ const MAX_USERNAME_LENGTH = 17; // No usernames are longer than 17 characters at
 const VALID_USERNAME_REGEX = /^[\p{L}\p{N}._-]+$/u;
 const EMAIL_LOCAL_PART_ALLOWED = /^[A-Za-z0-9.\-_]$/u;
 
+// Group 1 should be the local part, and group 5 should be the hostname
+export const EMAIL_REGEX = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+
 export function isValidUsername(str: string): boolean {
     if (str.length < MIN_USERNAME_LENGTH || str.length > MAX_USERNAME_LENGTH) {
         return false;
@@ -23,14 +26,14 @@ export function isValidEmail(str: string): boolean {
     if (str.length >= 256) {
         return false;
     }
-    const parts = str.split("@");
-    if (parts.length !== 2) {
+
+    const parts = EMAIL_REGEX.exec(str);
+    if (parts === null || parts.length < 5) {
         return false;
     }
-    const [localPart, domain] = parts;
-
-    // These limits are mainly to prevent spam
-    if (localPart.length > 64 || domain.length > 255) {
+    const localPart = parts[1];
+    // See https://www.rfc-editor.org/errata/eid1003... again
+    if (localPart.length > 64) {
         return false;
     }
 
