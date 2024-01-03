@@ -1,0 +1,14 @@
+{
+    "extends": "../tsconfig.json",
+    "compilerOptions": {
+        "baseUrl": "..",
+        "paths": {
+            "#self/*": ["src/*.ts"]
+        },
+        "allowImportingTsExtensions": true,
+        "module": "NodeNext",
+        "target": "ES2022",
+        "rootDir": "../.."
+    },
+    "include": ["./**/*.ts"]
+}

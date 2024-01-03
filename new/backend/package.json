@@ -19,7 +19,8 @@
         "start:watch": "run-p build:watch",
         "dev:start": "nodemon dist/index.js",
         "dev": "run-p watch dev:start",
-        "db:generate": "prisma generate"
+        "db:generate": "prisma generate",
+        "test": "cross-env NODE_OPTIONS='--experimental-vm-modules' jest ."
     },
     "keywords": [],
     "author": "",
