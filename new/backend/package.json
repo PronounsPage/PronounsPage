@@ -30,6 +30,7 @@
         "@pronounspage/common": "workspace:*",
         "@sinclair/typebox": "^0.31.14",
         "csv-parse": "^5.5.0",
+        "dependency-graph": "^1.0.0",
         "dotenv": "^16.3.1",
         "fastify": "^4.21.0",
         "pino": "^8.15.0"

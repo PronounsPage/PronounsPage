@@ -28,8 +28,11 @@ export interface Config {
     security: {
         secret: string;
     };
-    localeDataPath: string;
-    allowUnpublishedLocales: boolean;
+    locale: {
+        dataPath: string;
+        fallbackLocale: string;
+        allowUnpublished: boolean;
+    };
     turnstile: {
         secret: string;
         sitekey: string;
@@ -53,6 +56,15 @@ function envVarOrDefault<T>(
 ): T | undefined {
     const value = process.env[key];
     return value == null ? defaultValue : parse(String(value));
+}
+
+function envVarThen<T>(
+    key: string,
+    parse: (value: string) => T,
+    f: () => T
+): T {
+    const value = envVarOrDefault(key, parse);
+    return value == undefined ? f() : value;
 }
 
 function envVarNotNull<T>(key: string, parse: (value: string) => T): T {
@@ -99,16 +111,24 @@ export function loadConfigFromEnv(): Config {
         security: {
             secret: envVarNotNull("SECURITY_SECRET", identity),
         },
-        localeDataPath: envVarOrDefault(
-            "LOCALE_DATA_PATH",
-            parsePath,
-            "../locales"
-        ),
-        allowUnpublishedLocales: envVarOrDefault(
-            "ALLOW_UNPUBLISHED_LOCALES",
-            parseBool,
-            false
-        ),
+        locale: {
+            dataPath: envVarOrDefault(
+                "LOCALE_DATA_PATH",
+                parsePath,
+                "../locales"
+            ),
+            fallbackLocale: envVarOrDefault("LOCALE_FALLBACK", identity, "_base"),
+            allowUnpublished: envVarThen(
+                "LOCALE_ALLOW_UNPUBLISHED",
+                parseBool,
+                () =>
+                    envVarOrDefault(
+                        "ALLOW_UNPUBLISHED_LOCALES",
+                        parseBool,
+                        false
+                    )
+            ),
+        },
         turnstile: {
             sitekey: envVarOrDefault(
                 "TURNSTILE_SITEKEY",
@@ -125,8 +145,8 @@ export function loadConfigFromEnv(): Config {
 }
 
 export function validateConfig(config: Config): string | undefined {
-    if (!fs.existsSync(config.localeDataPath)) {
-        return `Locale data path is set to ${config.localeDataPath}, but it does not exist`;
+    if (!fs.existsSync(config.locale.dataPath)) {
+        return `Locale data path is set to ${config.locale.dataPath}, but it does not exist`;
     }
     // I mean these two next ones really aren't necessary, but I find it funny
     // ...who said we can't have a little fun here and there?
