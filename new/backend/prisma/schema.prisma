@@ -1,6 +1,6 @@
 generator client {
   provider = "prisma-client-js"
-  output = "dist"
+  output   = "dist"
 }
 
 datasource db {
@@ -37,7 +37,7 @@ model Authenticator {
   type       String
   payload    String
   validUntil Int?
-  users      User?   @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  user       User?   @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
 
   @@index([userId], map: "authenticators_userId")
   @@index([type], map: "authenticators_type")
@@ -199,16 +199,15 @@ model Report {
   @@map("reports")
 }
 
-/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
 model SocialLookup {
   userId     String
   provider   String
   identifier String
-  users      User   @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  user       User   @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
 
+  @@unique([userId, provider, identifier])
   @@index([provider, identifier], map: "social_lookup_provider_identifier")
   @@map("social_lookup")
-  @@ignore
 }
 
 model Source {
@@ -331,4 +330,13 @@ model User {
   user_connections                            UserConnection[]
 
   @@map("users")
+}
+
+model Email {
+  email  String
+  sentAt Int
+
+  @@unique([email, sentAt])
+  @@index(fields: [email], map: "emails_email")
+  @@map("emails")
 }

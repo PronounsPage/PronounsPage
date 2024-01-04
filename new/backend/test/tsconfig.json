@@ -10,5 +10,5 @@
         "target": "ES2022",
         "rootDir": "../.."
     },
-    "include": ["./**/*.ts"]
+    "include": ["./**/*.ts", "../src/global.d.ts"]
 }

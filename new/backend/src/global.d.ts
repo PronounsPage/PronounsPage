@@ -28,4 +28,6 @@ declare global {
         Options extends FastifyPluginOptions = Record<never, never>,
     > = FastifyPluginAsync<Options, RawServer, TypeProvider, Log>;
     type AppReply = FastifyReply<RawServer, RequestExpr, ReplyExpr>;
+
+    type Awaitable<T> = T | PromiseLike<T>;
 }
