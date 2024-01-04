@@ -186,18 +186,21 @@ export const shuffle = array => {
 
 export const randomItem = array => array[Math.floor((Math.random() * array.length))];
 
+const RESTRICTED_AREAS = ['code', 'org', 'impersonate'];
+
 export const isGranted = (user, locale, area = '') => {
     if (area === '*') {
         return user.roles.split('|').includes('*');
     }
 
     for (let permission of user.roles.split('|')) {
-        if (permission === '*' && area !== 'code' && area !== 'org') {
+        if (permission === '*' && !RESTRICTED_AREAS.includes(area)) {
             return true;
         }
         const [ permissionLocale, permissionArea ] = permission.split('-');
         if ((permissionLocale === '*' || permissionLocale === locale || locale === null)
-            && ((permissionArea === '*' && area !== 'code' && area !== 'org') || permissionArea === area || area === '' || (area === 'panel' && permissionArea !== 'users'))
+            && ((permissionArea === '*' && !RESTRICTED_AREAS.includes(area))
+                || permissionArea === area || area === '' || (area === 'panel' && permissionArea !== 'users'))
         ) {
             return true;
         }
