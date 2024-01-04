@@ -12,8 +12,13 @@ import inclusive from "#self/server/v1/inclusive";
 export type V1AppInstance = AppInstance;
 
 export interface ApiErrorOptions {
+    /* HTTP status code. */
     code: number;
+    /* Error ID. Should be used for localising if that's added. */
+    id: string;
+    /* Error message. Should be reasonably descriptive. */
     message: string;
+    /* Details. May optionally be provided to describe more. */
     detail?: string;
 }
 
@@ -44,15 +49,29 @@ export function replyError<T extends ApiErrorOptions>(
 export const ApiError = {
     BAD_REQUEST: {
         code: 400,
+        id: "generic.bad_request",
         message: "Bad request",
         detail: "The request you've sent is malformed or otherwise invalid according to our code.",
     },
+    UNAUTHORIZED: {
+        code: 401,
+        id: "generic.unauthorized",
+        message: "You are not authorized to perform this action."
+    },
+    INTERNAL_ERROR: {
+        code: 500,
+        id: "generic.internal",
+        message: "Internal server error",
+        detail: "Something went wrong on our end. Contact the team about this."
+    },
     INVALID_LOCALE: {
         code: 404,
+        id: "locale.invalid",
         message: "Invalid locale",
     },
     UNKNOWN_PRONOUN: {
         code: 404,
+        id: "locale.unknown_pronoun",
         message:
             "We aren't aware of any such pronoun. Perhaps there's a typo, or perhaps you specified an incorrect number of morphemes?",
         detail: "Note that for custom pronouns, you need to specify all necessary forms: https://en.pronouns.page/faq#custom-pronouns",

@@ -1,9 +1,13 @@
-import { normaliseIdentifier } from "@pronounspage/common/util";
 import { EMAIL_REGEX } from "@pronounspage/common/util/filters";
 
 const { Resolver } = require('dns').promises;
 const dns = new Resolver();
 
+/**
+ * E-mail validator.
+ * Functions similarly to the common package's `isValidEmail` function,
+ * but also checks for MX records.
+ */
 export async function validateEmail(email: string): Promise<boolean> {
     if (email.endsWith('.oauth')) {
         return false;
