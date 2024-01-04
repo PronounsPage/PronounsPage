@@ -915,7 +915,7 @@ localise:
 
 images:
     upload:
-        instruction: 'انقر هنا أو اسحب صورك هنا'
+        instruction: 'من الإمكان النقر أو سحب الصورة هنا'
         instructionShort: 'تحميل'
 
 error:
