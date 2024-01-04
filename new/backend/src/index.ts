@@ -6,7 +6,9 @@ import {
     getActiveLocaleDescriptions,
     loadAllLocales,
     loadLocaleDescriptions,
-} from "./locales.js";
+} from "#self/locales";
+import { loadKeys } from "#self/util/keys";
+import { loadStaticData } from "./util/static.js";
 
 log.info(`Pronouns.page Backend Server - PID: ${pid}, PPID: ${ppid}`);
 
@@ -30,6 +32,22 @@ try {
     );
 } catch (e) {
     log.error(`Could not load locales: ${e}`);
+    exit(1);
+}
+
+try {
+    await loadKeys();
+    log.info("Loaded necessary keys");
+} catch (e) {
+    log.error(`Could not load keys: ${e}`);
+    exit(1);
+}
+
+try {
+    await loadStaticData();
+    log.info("Loaded static data");
+} catch (e) {
+    log.error(`Could not load static data: ${e}`);
     exit(1);
 }
 

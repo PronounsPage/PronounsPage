@@ -2,6 +2,7 @@ import { getConfig, validateConfig } from "#self/config";
 import log from "#self/log";
 import { exit } from "node:process";
 import { getActiveLocaleDescriptions, loadAllLocales, loadLocaleDescriptions } from "#self/locales";
+import { loadStaticData } from "#self/util/static";
 
 export async function prepareConfig() {
     try {
@@ -29,7 +30,19 @@ export async function prepareLocales() {
         exit(1);
     }
 }
+
+export async function prepareStaticData() {
+    try {
+        await loadStaticData();
+        log.info("Loaded static data");
+    } catch (e) {
+        log.error(`Could not load static data: ${e}`);
+        exit(1);
+    }
+}
+
 export async function prepareTestEnvironment() {
     await prepareConfig();
     await prepareLocales();
+    await prepareStaticData();
 }

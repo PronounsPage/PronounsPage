@@ -27,6 +27,11 @@ export interface Config {
     };
     security: {
         secret: string;
+        // NOTE(tecc): In the future, maybe we allow different keys for different purposes
+        //             (e.g. backups have one key, JWTs have another, etc.)
+        publicKey: string;
+        privateKey: string;
+        allowGenerateKeys: boolean;
     };
     locale: {
         dataPath: string;
@@ -37,6 +42,9 @@ export interface Config {
         secret: string;
         sitekey: string;
     };
+    static: {
+        dataPath: string;
+    }
 }
 
 function envVarOrDefault<T>(
@@ -110,6 +118,9 @@ export function loadConfigFromEnv(): Config {
         },
         security: {
             secret: envVarNotNull("SECURITY_SECRET", identity),
+            publicKey: envVarNotNull("SECURITY_PUBLIC_KEY", parsePath),
+            privateKey: envVarNotNull("SECURITY_PRIVATE_KEY", parsePath),
+            allowGenerateKeys: envVarOrDefault("SECURITY_ALLOW_GENERATE_KEYS", parseBool, false)
         },
         locale: {
             dataPath: envVarOrDefault(
@@ -141,12 +152,18 @@ export function loadConfigFromEnv(): Config {
                 "1x00000000000000000000AA"
             ),
         },
+        static: {
+            dataPath: envVarOrDefault("STATIC_DATA_PATH", parsePath, "../static")
+        }
     };
 }
 
 export function validateConfig(config: Config): string | undefined {
     if (!fs.existsSync(config.locale.dataPath)) {
         return `Locale data path is set to ${config.locale.dataPath}, but it does not exist`;
+    }
+    if (!fs.existsSync(config.static.dataPath)) {
+        return `Static data path is set to ${config.static.dataPath}, but it does not exist`;
     }
     // I mean these two next ones really aren't necessary, but I find it funny
     // ...who said we can't have a little fun here and there?
