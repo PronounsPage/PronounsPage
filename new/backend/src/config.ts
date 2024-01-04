@@ -25,6 +25,11 @@ export interface Config {
     database: {
         url: string;
     };
+    mailer: {
+        transport?: string;
+        fromAddress: string;
+        overwrite?: string;
+    };
     security: {
         secret: string;
         // NOTE(tecc): In the future, maybe we allow different keys for different purposes
@@ -115,6 +120,11 @@ export function loadConfigFromEnv(): Config {
         },
         database: {
             url: envVarNotNull("DATABASE_URL", identity),
+        },
+        mailer: {
+            transport: envVarOrDefault("MAILER_TRANSPORT", identity, undefined),
+            fromAddress: envVarOrDefault("MAILER_FROM", identity, "contact@pronouns.page"),
+            overwrite: envVarOrDefault("MAILER_OVERWRITE", identity, undefined),
         },
         security: {
             secret: envVarNotNull("SECURITY_SECRET", identity),
