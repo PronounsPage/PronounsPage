@@ -14,8 +14,10 @@ import {
     isNotBlank,
     isNotNull,
     parseBool,
+    toJSONGeneric,
 } from "@pronounspage/common/util";
 import { DepGraph } from "dependency-graph";
+import time from "@pronounspage/common/util/time";
 
 export interface LocaleDescription {
     code: string;
@@ -47,7 +49,7 @@ let expectedTranslations: Array<string>;
 
 let loadedDescriptions: Array<LocaleDescription>;
 let indexedDescriptions: Record<string, LocaleDescription>;
-let activeLocaleDescriptions: Array<LocaleDescription> | undefined;
+let activeLocaleDescriptions: Array<LocaleDescription>;
 
 export async function loadLocaleDescriptions(force: boolean = false): Promise<
     Array<LocaleDescription>
@@ -77,39 +79,39 @@ export async function loadLocaleDescriptions(force: boolean = false): Promise<
             log.debug(`adding pseudolocale ${config.locale.fallbackLocale}`);
         }
 
-        indexedDescriptions = Object.fromEntries(
-            loadedDescriptions.map((v) => [v.code, v])
-        );
         expectedTranslations = (
             await import(
-                "file://" +
-                    path.resolve(
-                        config.locale.dataPath,
-                        "expectedTranslations.js"
-                    )
+            "file://" +
+            path.resolve(
+                config.locale.dataPath,
+                "expectedTranslations.js"
             )
+                )
         ).default;
-        activeLocaleDescriptions = undefined;
+
+        refreshLocaleDescriptionCaches();
     }
     return loadedDescriptions;
 }
 
-export function getCachedLocaleDescriptions(): Array<LocaleDescription> {
+export function refreshLocaleDescriptionCaches() {
+    indexedDescriptions = Object.fromEntries(
+        loadedDescriptions.map((v) => [v.code, v])
+    );
+    activeLocaleDescriptions = [];
+    for (const locale of loadedDescriptions) {
+        if (willBeActive(locale)) {
+            activeLocaleDescriptions.push(locale)
+        }
+    }
+}
+
+
+export function getLocaleDescriptions(): Array<LocaleDescription> {
     return loadedDescriptions;
 }
 
 export function getActiveLocaleDescriptions(): Array<LocaleDescription> {
-    if (activeLocaleDescriptions == undefined) {
-        const config = getConfig();
-        const cached = getCachedLocaleDescriptions();
-
-        activeLocaleDescriptions = [];
-        for (const locale of cached) {
-            if (willBeActive(locale)) {
-                activeLocaleDescriptions.push(locale)
-            }
-        }
-    }
     return activeLocaleDescriptions;
 }
 
@@ -241,11 +243,13 @@ export interface PronounExample {
     isHonorific: boolean;
 }
 
-export interface LocaleLogo {
-    png: string;
+interface LocaleLogo<PNG> {
+    png: PNG;
     path: string;
     text: string;
 }
+export type LocaleLogoSource= LocaleLogo<Buffer>;
+export type LocaleLogoUrl = LocaleLogo<string>;
 
 export interface Translations extends Record<string, Translations | string> {}
 
@@ -253,6 +257,7 @@ export class Locale {
     private _code: string;
     private _fallbackLocale: string | null;
     private _dataDirectory: string;
+    private _lastLoaded: number | null = null;
 
     constructor(code: string, fallbackLocale: string | null, dataDirectory: string) {
         this._code = code;
@@ -267,21 +272,21 @@ export class Locale {
     private async readFile(parts: Array<string>): Promise<string>;
     private async readFile<T>(
         parts: Array<string>,
-        parser: (value: string) => T
+        parser: (value: Buffer) => T
     ): Promise<T>;
     private async readFile<T>(
         pathParts: Array<string>,
-        parser?: (value: string) => T
+        parser?: (value: Buffer) => T
     ) {
         // Some may complain about this
         const filePath = this.path(pathParts);
         try {
             log.trace(`[${this.code}] Loading file ${filePath}`);
-            const data = await fsp.readFile(filePath, "utf-8");
+            const data = await fsp.readFile(filePath);
             if (parser) {
                 return parser(data);
             } else {
-                return data;
+                return data.toString('utf-8');
             }
         } catch (e) {
             const err = new Error(
@@ -314,10 +319,12 @@ export class Locale {
 
     private _examples: Array<PronounExample> = []; // TODO: Type these properly
     private _morphemes: Array<string> = [];
-    private _logo: LocaleLogo | null = null;
+    private _logo: LocaleLogoUrl | null = null;
+    private _logoSource: LocaleLogoSource | null = null;
 
     public async load() {
-        const tsvParse = (data: string) =>
+        this._lastLoaded = time.nowMillis();
+        const tsvParse = (data: Buffer) =>
             csv.parse(data, {
                 columns: true,
                 cast: false,
@@ -325,10 +332,11 @@ export class Locale {
                 relaxQuotes: true,
                 delimiter: "\t",
             });
-        this._config = await this.readFile(["config.suml"], suml.parse);
+        const sumlParse = (v: Buffer) => suml.parse(v.toString('utf-8'));
+        this._config = await this.readFile(["config.suml"], sumlParse);
         this._translations = (await this.readFile(
             ["translations.suml"],
-            suml.parse
+            sumlParse
         )) as Translations;
         const violations = this.getTranslation("terms.content.content.violationsExamples", 1) as Translations;
         if (violations != null) {
@@ -337,38 +345,18 @@ export class Locale {
         }
 
         const logoDir = "img/logo/";
-        this._logo = {
-            png: await this.readFile([logoDir, "logo-full.png"]),
+        const logoSource = this._logoSource = {
+            png: await this.readFile([logoDir, "logo-full.png"], (v) => v),
             path: await this.readFile([logoDir, "logo-full-path.svg"]),
             text: await this.readFile([logoDir, "logo-full-text.svg"]),
         };
+        this._logo = {
+            png: 'data:image/png;base64,' + logoSource.png.toString('base64url'),
+            path: 'data:image/svg+xml,' + encodeURIComponent(logoSource.path),
+            text: 'data:image/svg+xml,' + encodeURIComponent(logoSource.text)
+        }
 
-
-        // NOTE(tecc): This is a hack. A bad hack.
-        //             But it's far less painful than converting every morphemes.js
-        //             file to some other format.
-        this._morphemes = (await this.importFile(["pronouns/morphemes.js"])).default as string[]; /* await this.readFile(
-            ["pronouns/morphemes.js"],
-            (value) => {
-                let all = [];
-                let capture = null;
-                for (const char of value) {
-                    if (capture == null) {
-                        if (char === '"' || char === "'") {
-                            capture = "";
-                        }
-                    } else {
-                        if (char === '"' || char === "'") {
-                            all.push(capture);
-                            capture = null;
-                            continue;
-                        }
-                        capture += char;
-                    }
-                }
-                return all;
-            }
-        ); */
+        this._morphemes = (await this.importFile(["pronouns/morphemes.js"])).default as string[];
         this._pronouns = [];
         this._pronounsByAlias = {};
         const pronouns = await this.readFile(
@@ -450,11 +438,18 @@ export class Locale {
         return this._fallbackLocale ? getLocale(this._fallbackLocale) : null;
     }
 
+    public get lastLoaded(): number {
+        return this._lastLoaded ?? 0;
+    }
+
     public get tosContentPart(): string {
         return (this._tosContentPart ?? this.fallbackLocale?.tosContentPart)!;
     }
-    public get logo(): LocaleLogo {
+    public get logo(): LocaleLogoUrl {
         return this._logo!;
+    }
+    public get logoSource(): LocaleLogoSource {
+        return this._logoSource!;
     }
 
     public get config() {
@@ -576,6 +571,10 @@ export class Locale {
             }
         }
         return current;
+    }
+
+    public toJSON() {
+        return toJSONGeneric(this);
     }
 }
 
