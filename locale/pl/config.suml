@@ -2428,7 +2428,7 @@ profile:
             values: ['maskulatywy', 'feminatywy', 'neutratywy', 'dukatywy', 'osobatywy']
         -
             header: 'Formy grzecznościowe'
-            values: ['per ty', 'per wy', 'pan', 'pani', 'państwo', 'pań', 'panu', 'osoba', 'mężczyzna', 'kobieta', 'enby', 'niebinie', 'facet', 'baba', 'ziom', 'laska', 'typ']
+            values: ['per ty', 'per wy', 'pan', 'pani', 'państwo', 'pań', 'panu', 'pano', 'osoba', 'mężczyzna', 'kobieta', 'enby', 'niebinie', 'facet', 'baba', 'ziom', 'laska', 'typ']
         -
             header: 'Komplementy'
             values: ['ładn_', 'śliczn_', 'przystojn_', 'słodk_']
@@ -2448,9 +2448,9 @@ census:
     enabled: true
     route: 'spis'
     # when bumping edition, remember to also bump max birth year
-    edition: '2023'
-    start: '2023-02-01T00:00:00+01:00'
-    end: '2023-02-28T23:59:59+02:00'
+    edition: '2024'
+    start: '2024-01-01T00:00:00+01:00'  # FIXME
+    end: '2024-02-29T23:59:59+02:00'
     relevant: ['osobą niebinarną', 'nie wiem']
     questions:
         -
@@ -2493,7 +2493,7 @@ census:
         -
             type: 'number'
             min: 1900
-            max: 2010  # min. 13 lat, GDPR
+            max: 2011  # min. 13 lat, GDPR
             question: 'Twój rok urodzenia'
         -
             type: 'radio'
@@ -2708,6 +2708,8 @@ census:
                 - ['państwo (l. mn.)', '„czy chcieliby państwo…”']
                 - ['pań']
                 - ['panu']
+                - ['pano']
+                - ['osoba', '„czy chciałaby osoba…”']
             aggregates:
                 wyłącznie_ty:
                     operation: 'OR'
@@ -3008,6 +3010,184 @@ census:
                 aspec:
                     operation: 'OR'
                     values: ['aseksualn_', 'demiseksualn_', 'szaroseksualn_']
+        -
+            type: 'checkbox'
+            question: 'Jakimi słowami opisujesz swoją orientację romantyczną?'
+            randomise: true
+            writein: true
+            instruction:
+                - >
+                    Chcemy zbadać, jakich słów osoby niebinarne używają, by opisać swoją orientację romantyczną,
+                    ponieważ może to czasem sprawiać problemy,
+                    jako że wiele etykietek odnosi się pośrednio do binarnych określeń płci
+                    (np. „czy powinnom nazywać się gejem, skoro przecież nie jestem mężczyzną?”).
+                - >
+                    Zamiast próbować szukać konkretnych etykietek, prosimy przeczytać wszystkie po kolei i przy każdej zaznaczyć,
+                    czy się z nią identyfikujesz, czy nie.
+                - >
+                    Używamy form z podkreślnikami, by uniknąć odmiany przymiotników. Przykładowo słowo „aromantyczn_”
+                    czytaj jako „aromantyczna”, „aromantyczne”, itp. w zależności, którą opcję wolisz.
+            options:
+                - ['homoromantyczn_']
+                - ['heteroromantyczn_']
+                - ['ceteroromantyczn_']
+
+                - ['biromantyczn_']
+                - ['panromantyczn_']
+                - ['multiromantyczn_']
+                - ['omniromantyczn_']
+                - ['poliromantyczn_']
+
+                - ['gej']
+                - ['lesbijka']
+                - ['gay']
+                - ['safick_']
+                - ['safonka']
+                - ['achilleńsk_']
+
+                - ['queer']
+                - ['queerejsk_']
+                - ['enbiańsk_']
+
+                - ['androromantyczn_']
+                - ['gyneromantyczn_']
+                - ['finromantyczn_']
+                - ['minromantyczn_']
+                - ['ninromantyczn_']
+                - ['marsjańsk_']
+                - ['merkurejsk_']
+                - ['neptuniczn_']
+                - ['saturnijsk_']
+                - ['wenuzyjsk_']
+                - ['toryjsk_']
+                - ['triksijsk_']
+
+                - ['aromantyczn_']
+                - ['demiromantyczn_']
+                - ['szaroromantyczn_']
+
+                - ['pomoromantyczn_']
+                - ['bez etykiety']
+            aggregates:
+                mspec:
+                    operation: 'OR'
+                    values: ['biromantyczn_', 'panromantyczn_', 'multiromantyczn_', 'omniromantyczn_', 'poliromantyczn_']
+                aspec:
+                    operation: 'OR'
+                    values: ['aromantyczn_', 'demiromantyczn_', 'szaroromantyczn_']
+
+        -
+            type: 'radio'
+            question: >
+                Czy chcesz też odpowiedzieć na pytania o swoim procesie tranzycji?
+            instruction:
+                - >
+                    Niebinarny Spis Powszechny skupia się wprawdzie na języku, ale korzystając z okazji,
+                    że tak wiele osób niebinarnych go wypełnia każdego roku,
+                    chcemy też spróbować zbadać inne obszary życia naszej społeczności.
+                - >
+                    Pytania o tranzycję są nieobowiązkowe. Jeśli nie chcesz się dzielić tymi informacjami, zanzacz „nie”.
+                    Każde z pytań z osobna również będzie można pominąć.
+                - >
+                    Więcej informacji o procesie tranzycji znajdziesz na stronie {https://tranzycja.pl=tranzycja.pl}.
+            options:
+                - ['tak']
+                - ['nie']
+        -
+            type: 'radio'
+            question: >
+                Czy przechodzisz tranzycję społeczną?
+            conditionalOn: 21
+            conditionalValue: 'tak'
+            instruction:
+                - >
+                    Tranzycja społeczna obejmuje zmiany takie jak zmiana sposobu ubierania się, noszenie makijażu,
+                    używanie nowych imion i zaimków, a także informowanie rodziny, przyjaciół i współpracowników
+                    o swojej tożsamości płciowej.
+                # TODO mniej zgenderyzowane
+            writein: true
+            options:
+                - ['nie zamierzam']
+                - ['zamierzam zacząć w przyszłości']
+                - ['jestem w trakcie']
+                - ['już przeszł_m proces']
+            optionsLast:
+                - ['nie chcę odpowiadać']
+        -
+            type: 'radio'
+            question: >
+                Czy przechodzisz tranzycję prawną w zakresie zmiany imienia?
+            conditionalOn: 21
+            conditionalValue: 'tak'
+            writein: true
+            options:
+                - ['nie zamierzam']
+                - ['zamierzam zacząć w przyszłości']
+                - ['jestem w trakcie']
+                - ['już przeszł_m proces']
+            optionsLast:
+                - ['nie chcę odpowiadać']
+        -
+            type: 'radio'
+            question: >
+                Czy przechodzisz tranzycję prawną w zakresie zmiany znacznika płci?
+            conditionalOn: 21
+            conditionalValue: 'tak'
+            writein: true
+            options:
+                - ['nie zamierzam']
+                - ['zamierzam zacząć w przyszłości']
+                - ['jestem w trakcie']
+                - ['już przeszł_m proces']
+            optionsLast:
+                - ['nie chcę odpowiadać']
+        -
+            type: 'radio'
+            question: >
+                Czy przechodzisz tranzycję medyczną w zakresie niewymagającym pomocy lekarskiej?
+            conditionalOn: 21
+            conditionalValue: 'tak'
+            instruction:
+                - >
+                    To pytanie obejmuje zmiany takie jak depilacja, ćwiczenie głosu, noszenie binderów, packerów…
+            writein: true
+            options:
+                - ['nie zamierzam']
+                - ['zamierzam zacząć w przyszłości']
+                - ['jestem w trakcie']
+                - ['już przeszł_m proces']
+            optionsLast:
+                - ['nie chcę odpowiadać']
+        -
+            type: 'radio'
+            question: >
+                Czy przechodzisz tranzycję medyczną w zakresie terapii hormonalnej?
+            conditionalOn: 21
+            conditionalValue: 'tak'
+            writein: true
+            options:
+                - ['nie zamierzam']
+                - ['zamierzam zacząć w przyszłości']
+                - ['jestem w trakcie']
+                - ['już przeszł_m proces']
+            optionsLast:
+                - ['nie chcę odpowiadać']
+        -
+            type: 'radio'
+            question: >
+                Czy przechodzisz tranzycję medyczną w zakresie interwencji chirurgicznych?
+            conditionalOn: 21
+            conditionalValue: 'tak'
+            writein: true
+            options:
+                - ['nie zamierzam']
+                - ['zamierzam zacząć w przyszłości']
+                - ['jestem w trakcie']
+                - ['już przeszł_m proces']
+            optionsLast:
+                - ['nie chcę odpowiadać']
+
+
         # TODO: dodać orientację romantyczną
         # TODO: przemyśleć dodanie pytania o tranzycję (nie planowana / planowana / w trakcie / nie wiem…; podział na społeczną, medyczną, prawną…)
         -
