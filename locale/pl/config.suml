@@ -2710,6 +2710,7 @@ census:
                 - ['panu']
                 - ['pano']
                 - ['osoba', '„czy chciałaby osoba…”']
+                - ['towarzyszx']
             aggregates:
                 wyłącznie_ty:
                     operation: 'OR'
@@ -3111,7 +3112,6 @@ census:
                 - ['zamierzam zacząć w przyszłości']
                 - ['jestem w trakcie']
                 - ['już przeszł_m proces']
-            optionsLast:
                 - ['nie chcę odpowiadać']
         -
             type: 'radio'
@@ -3125,7 +3125,6 @@ census:
                 - ['zamierzam zacząć w przyszłości']
                 - ['jestem w trakcie']
                 - ['już przeszł_m proces']
-            optionsLast:
                 - ['nie chcę odpowiadać']
         -
             type: 'radio'
@@ -3139,7 +3138,6 @@ census:
                 - ['zamierzam zacząć w przyszłości']
                 - ['jestem w trakcie']
                 - ['już przeszł_m proces']
-            optionsLast:
                 - ['nie chcę odpowiadać']
         -
             type: 'radio'
@@ -3156,7 +3154,6 @@ census:
                 - ['zamierzam zacząć w przyszłości']
                 - ['jestem w trakcie']
                 - ['już przeszł_m proces']
-            optionsLast:
                 - ['nie chcę odpowiadać']
         -
             type: 'radio'
@@ -3170,7 +3167,6 @@ census:
                 - ['zamierzam zacząć w przyszłości']
                 - ['jestem w trakcie']
                 - ['już przeszł_m proces']
-            optionsLast:
                 - ['nie chcę odpowiadać']
         -
             type: 'radio'
@@ -3184,12 +3180,7 @@ census:
                 - ['zamierzam zacząć w przyszłości']
                 - ['jestem w trakcie']
                 - ['już przeszł_m proces']
-            optionsLast:
                 - ['nie chcę odpowiadać']
-
-
-        # TODO: dodać orientację romantyczną
-        # TODO: przemyśleć dodanie pytania o tranzycję (nie planowana / planowana / w trakcie / nie wiem…; podział na społeczną, medyczną, prawną…)
         -
             type: 'textarea'
             question: 'Czy masz jakieś dodatkowe uwagi? (nieobowiązkowe)'
