@@ -3112,6 +3112,7 @@ census:
                 - ['zamierzam zacząć w przyszłości']
                 - ['jestem w trakcie']
                 - ['już przeszł_m proces']
+                - ['przechodzę/przeszł_m detranzycję']
                 - ['nie chcę odpowiadać']
         -
             type: 'radio'
@@ -3125,6 +3126,7 @@ census:
                 - ['zamierzam zacząć w przyszłości']
                 - ['jestem w trakcie']
                 - ['już przeszł_m proces']
+                - ['przechodzę/przeszł_m detranzycję']
                 - ['nie chcę odpowiadać']
         -
             type: 'radio'
@@ -3138,6 +3140,7 @@ census:
                 - ['zamierzam zacząć w przyszłości']
                 - ['jestem w trakcie']
                 - ['już przeszł_m proces']
+                - ['przechodzę/przeszł_m detranzycję']
                 - ['nie chcę odpowiadać']
         -
             type: 'radio'
@@ -3154,6 +3157,7 @@ census:
                 - ['zamierzam zacząć w przyszłości']
                 - ['jestem w trakcie']
                 - ['już przeszł_m proces']
+                - ['przechodzę/przeszł_m detranzycję']
                 - ['nie chcę odpowiadać']
         -
             type: 'radio'
@@ -3167,6 +3171,7 @@ census:
                 - ['zamierzam zacząć w przyszłości']
                 - ['jestem w trakcie']
                 - ['już przeszł_m proces']
+                - ['przechodzę/przeszł_m detranzycję']
                 - ['nie chcę odpowiadać']
         -
             type: 'radio'
@@ -3180,6 +3185,7 @@ census:
                 - ['zamierzam zacząć w przyszłości']
                 - ['jestem w trakcie']
                 - ['już przeszł_m proces']
+                - ['przechodzę/przeszł_m detranzycję']
                 - ['nie chcę odpowiadać']
         -
             type: 'textarea'
