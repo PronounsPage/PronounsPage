@@ -2533,8 +2533,6 @@ census:
                 - >
                     Chodzi nam o <strong>mowę</strong>. Następne pytanie będzie o pismo.
                 - >
-                    Więcej informacji <a href="/zaimki" target="_blank">w zakładce „Zaimki”</a>.
-                - >
                     Interesują nas <strong>preferencje</strong>, więc nawet jeśli chcesz używać danych form,
                     ale nie możesz tego bezpiecznie robić, to je zaznacz.
                 - >
@@ -2614,8 +2612,6 @@ census:
                 - >
                     Propozycje są podane w losowej kolejności.
                     Przeczytaj uważnie, co zaznaczasz, żeby nie pomylić ze sobą podobnych opcji.
-                - >
-                    Więcej informacji <a href="/" target="_blank">w zakładce „Zaimki”</a>.
             options:
                 - ['on/jego', '„on jest fajny”, „lubię jego zwierzątko”']
                 - ['ona/jej', '„ona jest fajna”, „lubię jej zwierzątko”']
@@ -2683,8 +2679,6 @@ census:
             writein: true
             instruction:
                 - >
-                    Więcej informacji <a href="/rzeczowniki" target="_blank">w zakładce „Rzeczowniki”</a>.
-                - >
                     Interesują nas preferencje, więc nawet jeśli chcesz używać danych form,
                     ale nie możesz tego bezpiecznie robić, to je zaznacz.
             options:
@@ -2710,7 +2704,6 @@ census:
                 - ['panu']
                 - ['pano']
                 - ['osoba', '„czy chciałaby osoba…”']
-                - ['towarzyszx']
             aggregates:
                 wyłącznie_ty:
                     operation: 'OR'
@@ -2733,7 +2726,7 @@ census:
                 - ['problemy z opanowaniem gramatyki tych form']
                 - ['nie chcę innym sprawiać problemów, robić zamieszania']
                 - ['męczy mnie tłumaczenie tematu, nie chcę ściągać uwagi na temat mojej płci']
-                - ['nie chcę brzmieć niepoważnie, nieprofesjonalnie, ośmieszyć się']
+                - ['nie chcę być odebranx jako nieprofesjonalnx, boję się wyśmiania']
                 - ['żadna z proponowanych form mi nie odpowiada']
                 - ['jeszcze nie wiem, których form chcę używać']
                 - ['osoby z mojego otoczenia i tak by ich nie używały']
@@ -2744,8 +2737,6 @@ census:
             instruction:
                 - >
                     Na przykład mówiąc o grupie kilku mężczyzn i kilku kobiet / kilku osób niebinarnych i kilku mężczyzn itp.
-                - >
-                    Więcej informacji o możliwych formach <a href="/grupy" target="_blank">na naszym blogu</a>.
             randomise: true
             writein: true
             options:
@@ -2766,7 +2757,7 @@ census:
                 - ['presja otoczenia']
                 - ['bliższe identyfikowanie się z daną binarną płcią']
                 - ['komfort, poczucie dopasowania, vibe']
-                - ['estetyka']
+                - ['estetyka, brzmienie']
                 - ['przyzwyczajenie']
                 - ['łatwość użycia']
                 - ['używanie tych form daje mi euforię płciową']
@@ -2947,6 +2938,16 @@ census:
                     operation: 'OR'
                     values: ['trans kobieta', 'kobieta', 'trans mężczyzna', 'mężczyzna', 'kobieta', 'mężczyzna', 'kobiec_', 'męsk_', 'transfeminine', 'transmasculine']
         -
+            type: 'radio'
+            question: >
+                Czy rozdzielasz swoją orientację seksualną i romantyczną?
+            instruction:
+                - >
+                    Na przykład: „jestem biromantyczne, homoseksualne”.
+            options:
+                - ['tak']
+                - ['nie']
+        -
             type: 'checkbox'
             question: 'Jakimi słowami opisujesz swoją orientację seksualną?'
             randomise: true
@@ -3014,6 +3015,8 @@ census:
         -
             type: 'checkbox'
             question: 'Jakimi słowami opisujesz swoją orientację romantyczną?'
+            conditionalOn: 19
+            conditionalValue: 'tak'
             randomise: true
             writein: true
             instruction:
@@ -3076,7 +3079,6 @@ census:
                 aspec:
                     operation: 'OR'
                     values: ['aromantyczn_', 'demiromantyczn_', 'szaroromantyczn_']
-
         -
             type: 'radio'
             question: >
@@ -3098,27 +3100,28 @@ census:
             type: 'radio'
             question: >
                 Czy przechodzisz tranzycję społeczną?
-            conditionalOn: 21
+            conditionalOn: 22
             conditionalValue: 'tak'
             instruction:
                 - >
                     Tranzycja społeczna obejmuje zmiany takie jak zmiana sposobu ubierania się, noszenie makijażu,
                     używanie nowych imion i zaimków, a także informowanie rodziny, bliskich czy miejsca nauki/pracy
                     o swojej tożsamości płciowej.
-                # TODO mniej zgenderyzowane
             writein: true
             options:
                 - ['nie zamierzam']
                 - ['zamierzam zacząć w przyszłości']
                 - ['jestem w trakcie']
+                - ['w części miejsc tak, w części nie']
                 - ['już przeszł_m proces']
                 - ['przechodzę/przeszł_m detranzycję']
+                - ['jeszcze nie wiem']
                 - ['nie chcę odpowiadać']
         -
             type: 'radio'
             question: >
                 Czy przechodzisz tranzycję prawną w zakresie zmiany imienia?
-            conditionalOn: 21
+            conditionalOn: 22
             conditionalValue: 'tak'
             writein: true
             options:
@@ -3127,12 +3130,13 @@ census:
                 - ['jestem w trakcie']
                 - ['już przeszł_m proces']
                 - ['przechodzę/przeszł_m detranzycję']
+                - ['jeszcze nie wiem']
                 - ['nie chcę odpowiadać']
         -
             type: 'radio'
             question: >
                 Czy przechodzisz tranzycję prawną w zakresie zmiany znacznika płci?
-            conditionalOn: 21
+            conditionalOn: 22
             conditionalValue: 'tak'
             writein: true
             options:
@@ -3141,12 +3145,13 @@ census:
                 - ['jestem w trakcie']
                 - ['już przeszł_m proces']
                 - ['przechodzę/przeszł_m detranzycję']
+                - ['jeszcze nie wiem']
                 - ['nie chcę odpowiadać']
         -
             type: 'radio'
             question: >
                 Czy przechodzisz tranzycję medyczną w zakresie niewymagającym pomocy lekarskiej?
-            conditionalOn: 21
+            conditionalOn: 22
             conditionalValue: 'tak'
             instruction:
                 - >
@@ -3158,26 +3163,29 @@ census:
                 - ['jestem w trakcie']
                 - ['już przeszł_m proces']
                 - ['przechodzę/przeszł_m detranzycję']
+                - ['jeszcze nie wiem']
                 - ['nie chcę odpowiadać']
         -
             type: 'radio'
             question: >
                 Czy przechodzisz tranzycję medyczną w zakresie terapii hormonalnej?
-            conditionalOn: 21
+            conditionalOn: 22
             conditionalValue: 'tak'
             writein: true
             options:
                 - ['nie zamierzam']
                 - ['zamierzam zacząć w przyszłości']
                 - ['jestem w trakcie']
+                - ['stosuję microdosing']
                 - ['już przeszł_m proces']
                 - ['przechodzę/przeszł_m detranzycję']
+                - ['jeszcze nie wiem']
                 - ['nie chcę odpowiadać']
         -
             type: 'radio'
             question: >
                 Czy przechodzisz tranzycję medyczną w zakresie interwencji chirurgicznych?
-            conditionalOn: 21
+            conditionalOn: 22
             conditionalValue: 'tak'
             writein: true
             options:
@@ -3186,6 +3194,7 @@ census:
                 - ['jestem w trakcie']
                 - ['już przeszł_m proces']
                 - ['przechodzę/przeszł_m detranzycję']
+                - ['jeszcze nie wiem']
                 - ['nie chcę odpowiadać']
         -
             type: 'textarea'
