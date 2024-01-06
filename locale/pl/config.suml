@@ -3103,7 +3103,7 @@ census:
             instruction:
                 - >
                     Tranzycja społeczna obejmuje zmiany takie jak zmiana sposobu ubierania się, noszenie makijażu,
-                    używanie nowych imion i zaimków, a także informowanie rodziny, przyjaciół i współpracowników
+                    używanie nowych imion i zaimków, a także informowanie rodziny, bliskich czy miejsca nauki/pracy
                     o swojej tożsamości płciowej.
                 # TODO mniej zgenderyzowane
             writein: true
