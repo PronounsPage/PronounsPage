@@ -608,7 +608,7 @@ profile:
     flags: 'Banderas'
     flagsInfo: 'Arrastra tus banderas de orgullo a este marco.'
     flagsCustom: 'Sube una bandera personalizada'
-    flagsCustomWarning: 'Esta bandera fue subida por un usuario. El equipo de pronouns.page no es responsable de ella.'
+    flagsCustomWarning: 'Esta bandera fue subida por une usuarie. El equipo de pronouns.page no es responsable de ella.'
     flagsAsterisk: 'Esta no es una identidad cuir, pero la incluimos para personas ke son cuir de otras maneras (p. ej. personas trans heterosexuales).'
     links: 'Enlaces'
     linksRecommended: 'Recomendamos enlaces a'
@@ -826,7 +826,8 @@ crud:
 
 footer:
     license: >
-        {https://gitlab.com/PronounsPage/PronounsPage=El código fuente} y el contenido estan publicado bajo la licencia {/license=OQL}.
+        {https://gitlab.com/PronounsPage/PronounsPage=El código fuente} y el contenido están publicados bajo la licencia
+        {/license=OQL}.
     links: 'Contacto, redes sociales'
     legal: 'Asuntos legales'
     financial: 'Transparencia financiera'
@@ -1351,3 +1352,5 @@ supportBanners:
     ukraine:
         header: 'Somos solidaries con Ucrania.'
         link: '{https://supportukrainenow.org/translate-and-share-this/formas-reales-de-ayudar-a-ucrania-como-extranjero=Aquí puedes ver cómo apoyar.}'
+    gaza:
+        header: 'Condenamos los crímenes de guerra Israelíes en Gaza.'
