@@ -413,6 +413,14 @@ user:
         subject: 'A message from a moderator'
         intro: 'Hi! One of our moderators has sent you the following message:'
         respond: 'If you want to respond, you can simply reply to this email.'
+    accountSwitch:
+        add: 'o kama e sijelo ante'
+        helper: >
+            sijelo wan la sina ken pali e lipu ante lon toki ante.
+            lipu ni ale la @nimi li sama.
+            taso, sina ken wile e lipu mute lon toki sama, la sina ken wile e sijelo mute.
+            ken la, lipu wan la sina kepeken lon pali mani, lipu wan la sina kepeken lon jan poka sina.
+            sina kama e sijelo mute lon ilo ni la sina ken kama lon sijelo ante kepeken tenpo lili.
 
 profile:
     description: 'Description'
@@ -543,6 +551,10 @@ profile:
         removeSelf:
             action: 'o weka e mi'
             confirm: 'sina wile ala wile weka a e sina tan kulupu pi jan @%username%?'
+    backup:
+        header: 'awen lipu'
+        export:
+            action: 'o awen e lipu sina'
 
 share: 'o pana e ni tawa jan ante'
 
@@ -571,7 +583,7 @@ footer:
          lawa {/license=OQL} li lawa e {https://gitlab.com/PronounsPage/PronounsPage=mama ilo lipu} e toki lipu.
     using: >
         lipu ni li kepeken sitelen kule {https://www.gradientmagic.com/=gradientmagic.com} li kepeken sitelen pilin
-        {https://fonts.google.com/noto/specimen/Noto+Color+Emoji=Noto Color Emoji}
+        {https://fonts.google.com/noto/specimen/Noto+Color+Emoji=Noto Color Emoji}.
     source: 'toki ilo'
     links: 'o toki tawa mi'
     legal: 'toki pi nasin lawa'
