@@ -799,6 +799,7 @@ profile:
                 invalidDate: 'Datos proporcionados son invalidos'
         publicEvents:
             header: 'Eventos del Calendario Queer'
+    example: 'Ver una tarjeta @example'
 
 share: 'Compartir'
 
