@@ -564,7 +564,10 @@
         },
         computed: {
             mainPronoun() {
-                let mainPronoun = buildPronoun(pronouns, this.config.profile.flags.defaultPronoun);
+                if (!this.config.profile?.flags?.defaultPronoun) {
+                    return null;
+                }
+                let mainPronoun = buildPronoun(pronouns, this.config.profile.flags?.defaultPronoun);
                 let mainOpinion = -1;
                 for (let {value: pronoun, opinion} of this.pronouns) {
                     const opinionValue = opinions[opinion]?.value || 0;
