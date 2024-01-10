@@ -1,27 +1,31 @@
 <template>
-    <div
-          :class="['uploader-container', form ? 'form-control p-2' : classes, drag ? 'drag' : '']"
-          @dragover="drag=true" @dragleave="drag=false"
-    >
+    <div>
         <input type="file"
+               :id="id"
                :name="name + (multiple ? '[]' : '')"
                :multiple="multiple"
                :disabled="uploading"
                @change="filesChange($event.target.name, $event.target.files)"
                :accept="mime"/>
-        <p v-if="errorMessage" class="text-danger mb-0">
-            <Icon v="exclamation-circle"/>
-            <T>{{errorMessage}}</T>
-        </p>
-        <p v-else-if="uploading" class="mb-0">
-            <Spinner/>
-        </p>
-        <p v-else class="mb-0">
-            <slot>
-                <Icon v="upload"/>
-                <T>images.upload.instructionShort</T>
-            </slot>
-        </p>
+        <label
+              :for="id"
+              :class="['uploader-container', form ? 'form-control p-2' : classes, drag ? 'drag' : '']"
+              @dragover="drag=true" @dragleave="drag=false"
+        >
+            <p v-if="errorMessage" class="text-danger mb-0">
+                <Icon v="exclamation-circle"/>
+                <T>{{errorMessage}}</T>
+            </p>
+            <p v-else-if="uploading" class="mb-0">
+                <Spinner/>
+            </p>
+            <p v-else class="mb-0">
+                <slot>
+                    <Icon v="upload"/>
+                    <T>images.upload.instructionShort</T>
+                </slot>
+            </p>
+        </label>
     </div>
 </template>
 
@@ -40,6 +44,7 @@
                 uploading: false,
                 drag: false,
                 errorMessage: '',
+                id: `upload-${this.name}`,
             }
         },
         methods: {
@@ -87,12 +92,6 @@
     }
 
     input[type="file"] {
-        opacity: 0;
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        height: 100%;
-        cursor: pointer;
+        display: none;
     }
 </style>

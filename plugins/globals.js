@@ -20,10 +20,12 @@ export default ({ app, store }) => {
         }
         return false;
     }
-    Vue.prototype.$translateForPronoun = (str, pronoun) =>
-        pronoun.format(
-            translator.translate(`flags.${str.replace(/ /g, '_').replace(/'/g, `*`)}`, {}, false) || str
-        );
+    Vue.prototype.$translateForPronoun = (str, pronoun) => {
+        let translation = translator.translate(`flags.${str.replace(/ /g, '_').replace(/'/g, `*`)}`, {}, false) || str;
+        if (pronoun)
+            translation = pronoun.format(translation);
+        return translation;
+    }
 
     Vue.prototype.config = config;
 

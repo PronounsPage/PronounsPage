@@ -4,8 +4,6 @@ description: 'Usage examples of personal pronouns and gender neutral language.'
 
 home:
     link: 'lipu open'
-    header: 'Pronouns'
-    headerLong: 'List of pronouns'
     welcome: 'lipu nimi la kama pona'
     intro: >
         lipu ni li pana e nimi wile jan e sona tonsi.
@@ -16,16 +14,6 @@ home:
         - >
             ilo ni la sina ken pana e nimi sina tawa lipu.
             lipu la ale li ken sona e ni: ona o toki e sina kepeken nimi seme?
-    pronouns: 'nasin nimi jan mute'
-    generator:
-        header: 'ilo nimi'
-        description: >
-            sina pana e nimi tawa ni la ilo li toki e jan kepeken nimi ni.
-        button: 'Show the generator'
-        header2: 'Generate a link'
-        base: 'Based on'
-        alt: 'You can also enter interchangeable forms in each field separately, eg. <code>him&her</code> = “him” or “her”.'
-        pronunciation: 'You can also specify the pronunciation after a pipe character, using IPA, eg. <code>faerself|fɛɹsɛlf</code> = “faerself” pronounced as /fɛɹsɛlf/.'
     whatisit: 'ni li suli tan seme?'
     mission:
         header: 'wile mi'
@@ -42,150 +30,9 @@ home:
             ken la mi toki e nasin jan e jan wan ala.
             nimi o pona lon ni kin.
 
-pronouns:
-    header: 'nimi'
-    headerLong: 'nimi jan'
-    examples: 'o kepeken lon toki sama ni'
-    plural: 'Plural'
-    intro: 'nimi mi li'
-    normative: 'Normative'
-    alt:
-        button: 'Generate a link to interchangeable forms'
-        header: 'Interchangeable forms'
-        raw: 'interchangeable'
-    generated: 'Those pronouns have been created using a generator. The team of pronouns.page is not responsible for it.'
-    any:
-        header: 'Any pronouns'
-        short: 'any'
-        description: >
-            Even though for many people it's incredibly important that people use specific pronouns to talk about them,
-            others don't mind being addressed in any way – as long as the context is clear as to who one talks about.
-        options: 'check out the options [share]{/pronouns=here}.'
-    others: 'Other forms'
-    othersRaw: 'other'
-    or: 'or'
-    grammarTable: 'Table'
-
-sources:
-    header: 'Sources'
-    headerLong: 'Examples from cultural texts'
-    headerLonger: 'Nonbinary and gender neutral language in cultural texts'
-    subheader: 'Text corpus of nonbinary and gender neutral language'
-    toc: 'Show table of contents'
-    type:
-        All: 'All'
-        Book: 'Books'
-        Article: 'Articles'
-        Movie: 'Movies'
-        Series: 'Series'
-        Song: 'Music'
-        Poetry: 'Poetry'
-        Comics: 'Comics'
-        Game: 'Game'
-        Other: 'Other'
-    submit:
-        header: 'Submit an example to be added'
-        action: 'Submit'
-        pronouns: 'Which pronouns have been used?'
-        pronounsInfo: 'Enter the simplest form of the pronoun, the way it''s in the link, np. “they”, “e/em/es”, “he&she”'
-        type: 'Source type'
-        author: 'Author'
-        title: 'Title'
-        extra: 'Additional info (translator, name of journal, …)'
-        year: 'Release year (of the English version)'
-        fragments: 'Fragments'
-        fragmentsInfo: 'You can mark the relevant pronouns using square brackets: “Then \[\[they]] saw how \[\[they]] did all of that to \[\[themselves]].”'
-        comment: 'Comment'
-        link: 'Link to the content'
-        thanks: 'Thanks for contributing!'
-        another: 'Submit another one'
-        moderation: 'Submissions will have to get approved before getting published.'
-        key: 'Key'
-        keyInfo: 'Identifier for linking sources between language versions and linking with the dictionary'
-        images: 'Images'
-        spoiler: 'Spoiler'
-    otherVersions: 'In other languages'
-    referenced: 'Examples of use'
-
-nouns:
-    header: 'Dictionary'
-    headerLong: 'Dictionary of neutral nouns'
-    headerLonger: 'Dictionary of gender neutral language'
-    description: 'It''s not just pronouns! Check out our dictionary of gender neutral nouns.'
-    intro:
-        - >
-            Inclusive and gender neutral is not just respecting someone's pronouns.
-            It's also describing their job, position, relationship etc.
-            in a way that doesn't assume their gender.
-            Not all firefighters are “firemen”. Not every spouse is a “husband” or a “wife”.
-        - >
-            When referring to someone whose gender you don't know,
-            to a group of people of mixed gender,
-            and especially to nonbinary people who explicitly prefer them,
-            use the neutral forms.
-        - >
-            Below we present a dictionary of the words to watch out for.
-            You can contribute to it and add your suggestions.
-        - >
-            Keep in mind that it's a dictionary of <em>ideas, proposals</em>.
-            Not all quoted forms will make sense in every context, not all are <em>fully</em> gender neutral
-            (but they're used by some nonbinary people to express themselves outside of the gender binary),
-            and not every word here can be used for any given nonbinary person – just ask what they prefer to be called.
-
-    approved: 'approved entries'
-    pending: 'awaiting moderation'
-    edit: 'Propose a change'
-    edited: 'Proposed change of'
-    editing: 'You''re editing an existing entry'
-    empty: 'No words found that match your criteria.'
-
-    submit:
-        action: 'Submit'
-        actionLong: 'Submit a word'
-        thanks: 'Thank you for contributing!'
-        another: 'Submit another one'
-        moderation: 'Submissions will have to get approved before getting published.'
-
-    template: 'Use a template'
-    root: 'Root'
-
-    masculine: 'masculine'
-    masculineShort: 'masc.'
-    feminine: 'feminine'
-    feminineShort: 'fem.'
-    neuter: 'neutral'
-    neuterShort: 'neutr.'
-
-    singular: 'singular'
-    singularShort: 'sing.'
-    plural: 'plural'
-    pluralShort: 'pl.'
-
-    image: 'Picture'
-
 community:
     header: 'kulupu'
     headerLong: 'kulupu tonsi'
-
-terminology:
-    header: 'Terminology'
-    headerLong: 'Dictionary of queer terminology'
-    info:
-        - >
-            Many of the terms and phrases related to the LGBTQ+ community
-            are used as English inserts into <your language> texts.
-            We'd like to present a glossary of those terms, describe their meaning,
-            and propose their <your language> translations.
-        - >
-            Keep in mind that identity labels are inherently subjective and flexible.
-            This dictionary is a community effort to find the most widely accepted definitions of queer terms,
-            but shouldn't be treated as any kind of authority on the subject.
-            The only authority on someone's identity and what words best describe it is… that person themself.
-    term: 'Term'
-    original: 'Etymology'
-    category: 'Category'
-    images: 'Additional images, from outside the flag catalogue'
-    definition: 'Definition'
 
 faq:
     header: 'sona'
@@ -197,7 +44,7 @@ faq:
                 - >
                     mi ante e toki la mi ante mute e nasin ilo kin. mi weka e ni: lipu li wile toki e kule mute pi nimi "ona". nasin lipu li kama ni: sina ken toki e nimi sina.
         flags:
-            question: 'o pana e sitelen kule ni! o weka e sitelen kule ni!'
+            question: 'kulupu pali o! o pana e sitelen kule ni! o weka e sitelen kule ni!'
             answer:
                 - >
         mu:
@@ -453,7 +300,7 @@ profile:
         publishArea: 'lipu la ma suli sina o lon'
         publishLocation: 'lipu la poka sina o lon'
         time: 'mi la tenpo ni li %time% lon tenpo suno %weekday%'
-        approximate: 'It''s just an approximate location'
+        approximate: 'ni li ma poka suli taso'
         areas:
             Africa: 'ma Apika'
             America: 'ma Mewika'
@@ -465,12 +312,12 @@ profile:
             Europe: 'ma Elopa'
             Indian: 'ma Palata'
             Pacific: 'telo Pasipi'
-    flags: 'Flags'
-    flagsInfo: 'Drag & drop your pride flags into this frame.'
+    flags: 'sitelen kule'
+    flagsInfo: 'o tawa e sitelen pi wile sina tawa poki ni.'
     flagsCustom: 'Upload custom flags'
     flagsCustomWarning: 'This flag has been uploaded by a user. The team of pronouns.page is not responsible for it.'
-    flagsAsterisk: 'This is not a queer identity, but we include it for people who are queer in other ways (eg. straight trans people).'
-    links: 'Links'
+    flagsAsterisk: 'nasin ni li nasa ala, taso sitelen ona li lon tan ni: ken la jan li nasa lon ijo ante li nasa ala lon ni, sama ni: jan meli li olin mije li tonsi.'
+    links: 'lipu ante'
     linksRecommended: 'We recommend linking to'
     column: 'Column'
     opinions:
@@ -553,6 +400,10 @@ profile:
         removeSelf:
             action: 'o weka e mi'
             confirm: 'sina wile ala wile weka a e sina tan kulupu pi jan @%username%?'
+    share:
+        customise: 'nasin nasin'
+        local: 'o tawa lipu pi toki ni taso'
+        atAlternative: 'o kepeken nimi /u/'
     backup:
         header: 'awen lipu'
         export:
@@ -581,9 +432,9 @@ crud:
     removeConfirm: 'Are you sure you want to remove this item?'
     edit: 'Edit'
     add: 'Add'
-    filter: 'Search…'
-    filterLong: 'Search…'
-    search: 'Search…'
+    filter: 'o alasa…'
+    filterLong: 'o alasa…'
+    search: 'o alasa…'
     author: 'Added by'
     saved: 'Changes saved successfully!'
     loginRequired: '{/account=Log in} to submit an entry'
@@ -593,6 +444,7 @@ crud:
     validation:
         genericForm: 'The submitted form is invalid. Correct the issues and send it again.'
         listMaxLength: 'The maximum number of elements in this list is %maxlength%.'
+    alt: 'toki sitelen:'
 
 footer:
     license: >
@@ -620,6 +472,7 @@ footer:
             uptime: 'Uptime'
             responseTime: 'Avg response time'
         month: 'li lon lipu ni'
+    version: 'ilo li sin nanpa'
 
 notFound:
     message: 'lipu li lon ala'

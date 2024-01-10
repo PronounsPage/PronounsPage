@@ -114,8 +114,6 @@ profile:
         -
             header: ~
             values: []
-    flags:
-        defaultPronoun: 'ona'
     longNames: true
 
 calendar:
