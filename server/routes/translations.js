@@ -25,7 +25,7 @@ router.post('/translations/propose', handleErrorAsync(async (req, res) => {
         await req.db.get(SQL`INSERT INTO translations (id, locale, tKey, tValue, status, author_id) VALUES (
             ${ulid()}, ${global.config.locale},
             ${tKey}, ${JSON.stringify(req.body.changes[tKey])},
-            ${req.isGranted('translations') ? TRANSLATION_STATUS.APPROVED : TRANSLATION_STATUS.AWAITING}, ${req.user.id}
+            ${TRANSLATION_STATUS.AWAITING}, ${req.user.id}
         )`);
     }
 
@@ -95,6 +95,21 @@ router.post('/translations/accept-proposal', handleErrorAsync(async (req, res) =
     }
 
     await auditLog(req, 'translations/accepted', {
+        locale: global.config.locale,
+        id: req.body.id,
+    });
+
+    return res.json('OK');
+}));
+
+router.post('/translations/unapprove-proposal', handleErrorAsync(async (req, res) => {
+    if (!req.isGranted('translations')) {
+        return res.status(401).json({error: 'Unauthorised'});
+    }
+
+    await req.db.get(SQL`UPDATE translations SET status = ${TRANSLATION_STATUS.AWAITING} WHERE id = ${req.body.id}`)
+
+    await auditLog(req, 'translations/unapproved', {
         locale: global.config.locale,
         id: req.body.id,
     });

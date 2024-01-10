@@ -39,7 +39,10 @@
                                     <button class="btn btn-sm btn-outline-success" @click="acceptTranslationProposal(tp.id)">Accept</button>
                                     <button class="btn btn-sm btn-outline-danger" @click="rejectTranslationProposal(tp.id)">Reject</button>
                                 </template>
-                                <span v-else class="badge bg-success text-white">Approved</span>
+                                <template v-else>
+                                    <span class="badge bg-success text-white">Approved</span>
+                                    <button class="btn btm-sm btn-outline-danger" @click="unapproveTranslationProposal(tp.id)">Unapprove</button>
+                                </template>
                             </td>
                         </tr>
                         </tbody>
@@ -146,6 +149,14 @@ export default {
             await this.$confirm('Do you want to reject this translation proposal?', 'danger');
             await this.$post(`/translations/reject-proposal`, {id})
             this.translationProposals = this.translationProposals.filter(tp => tp.id !== id);
+        },
+        async unapproveTranslationProposal(id) {
+            await this.$confirm('Do you want to unmark this translation proposal as approved?', 'danger');
+            await this.$post(`/translations/unapprove-proposal`, {id});
+            this.translationProposals = this.translationProposals.map(tp => {
+                if (tp.id === id) { tp.status = 0; }
+                return tp;
+            });
         },
         async markTranslationProposalsDone() {
             await this.$confirm(`This will mark all approved translations as done and they'll disappear from here –

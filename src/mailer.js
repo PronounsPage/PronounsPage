@@ -12,7 +12,11 @@ const loadSuml = name => new Suml().parse(fs.readFileSync(`${__dirname}/../${nam
 const translations = loadSuml('data/translations');
 const fallbackTranslations = loadSuml('locale/_base/translations');
 
-const transporter = nodemailer.createTransport(process.env.MAILER_TRANSPORT, {from: process.env.MAILER_FROM});
+let transport = process.env.MAILER_TRANSPORT;
+if (!transport && process.env.NODE_ENV === 'development') {
+    transport = {streamTransport: true};
+}
+const transporter = nodemailer.createTransport(transport, {from: process.env.MAILER_FROM});
 
 const sendEmail = (to, subject, text = undefined, html = undefined) => {
     transporter.sendMail({
@@ -20,7 +24,14 @@ const sendEmail = (to, subject, text = undefined, html = undefined) => {
         subject,
         text,
         html,
-    }, function(err) { if (err) { console.error(err); } })
+    }, function(err, info) {
+        if (process.env.NODE_ENV === 'development' && info.message) {
+            info.message.pipe(process.stdout);
+        }
+        if (err) {
+            console.error(err);
+        }
+    })
 };
 
 const findTranslation = (key) => {
