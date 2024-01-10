@@ -102,6 +102,21 @@ router.post('/translations/accept-proposal', handleErrorAsync(async (req, res) =
     return res.json('OK');
 }));
 
+router.post('/translations/unapprove-proposal', handleErrorAsync(async (req, res) => {
+    if (!req.isGranted('translations')) {
+        return res.status(401).json({error: 'Unauthorised'});
+    }
+
+    await req.db.get(SQL`UPDATE translations SET status = ${TRANSLATION_STATUS.AWAITING} WHERE id = ${req.body.id}`)
+
+    await auditLog(req, 'translations/unapproved', {
+        locale: global.config.locale,
+        id: req.body.id,
+    });
+
+    return res.json('OK');
+}));
+
 
 router.post('/translations/proposals-done', handleErrorAsync(async (req, res) => {
     if (!req.isGranted('translations')) {
