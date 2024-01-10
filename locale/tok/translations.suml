@@ -311,11 +311,11 @@ profile:
             Indian: 'ma Palata'
             Pacific: 'telo Pasipi'
     flags: 'sitelen kule'
-    flagsInfo: 'Drag & drop your pride flags into this frame.'
+    flagsInfo: 'o tawa e sitelen pi wile sina tawa poki ni.'
     flagsCustom: 'Upload custom flags'
     flagsCustomWarning: 'This flag has been uploaded by a user. The team of pronouns.page is not responsible for it.'
     flagsAsterisk: 'nasin ni li nasa ala, taso sitelen ona li lon tan ni: ken la jan li nasa lon ijo ante li nasa ala lon ni, sama ni: jan meli li olin mije li tonsi.'
-    links: 'Links'
+    links: 'lipu ante'
     linksRecommended: 'We recommend linking to'
     column: 'Column'
     opinions:
