@@ -20,7 +20,11 @@ export default {
     },
     computed: {
         pronunciationLink() {
-            return `/api/pronounce/${this.voice}/${Base64.encodeURI(this.pronunciation)}`;
+            if (this.pronunciation) {
+                return `/api/pronounce/${this.voice}/${Base64.encodeURI(this.pronunciation)}`;
+            } else {
+                return null;
+            }
         },
         name() {
             let voices;
