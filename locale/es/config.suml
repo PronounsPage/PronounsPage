@@ -213,7 +213,7 @@ contact:
     route: 'contacto'
     team:
         enabled: true
-        route: 'team'  # TODO
+        route: 'team' # TODO
 
 support:
     enabled: true

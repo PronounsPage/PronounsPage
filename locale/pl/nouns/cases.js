@@ -6,4 +6,4 @@ export default {
     N: 'z kim? z czym?',
     Msc: 'o kim? o czym?',
     W: 'o!',
-}
+};

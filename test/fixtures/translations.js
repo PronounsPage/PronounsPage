@@ -2,7 +2,7 @@ import { jest } from '@jest/globals';
 
 const __dirname = new URL('.', import.meta.url).pathname;
 
-export const mockTranslations = translations => {
+export const mockTranslations = (translations) => {
     jest.unstable_mockModule(`${__dirname}/../../data/translations.suml`, () => {
         return { default: translations };
     });

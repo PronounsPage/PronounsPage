@@ -42,7 +42,7 @@ home:
         base: 'Basato su'
         alt: 'Puoi anche inserire forme intercambiabili separatamente in ogni casella, ad es. <code>lui&lei</code> = “lui” o “lei”.'
         pronunciation: 'Puoi anche specificare la pronuncia dopo un carattere “pipe”, utilizzando le convenzioni IPA, ad es. <code>faerself|fɛɹsɛlf</code> = “faerself”, pronunciato /fɛɹsɛlf/.'
-    whatisit:  'Quindi, cosa sono questi famosi pronomi?'
+    whatisit: 'Quindi, cosa sono questi famosi pronomi?'
     mission:
         header: 'La nostra missione'
         summary: 'Lottiamo per un linguaggio libero, rispettoso e inclusivo.'
@@ -190,7 +190,7 @@ inclusive:
             Anche la nostra lingua deve essere inclusiva.
         - >
             Anche se su questo sito ci concentriamo prevalentemente su ciò che concerne genere e sessualità, usare una lingua inclusiva vuol dire molto più di così.
-            Come comunità, lavoriamo insieme per creare una lista di frasi che bisogna evitare, insieme al motivo per il quale non vanno bene, e 
+            Come comunità, lavoriamo insieme per creare una lista di frasi che bisogna evitare, insieme al motivo per il quale non vanno bene, e
             Quali alternative ci sono per esprimere lo stesso concetto.
     categories: 'Categorie'
     sources: 'Fonti'
@@ -207,9 +207,9 @@ terminology:
             Vorremmo presentare un glossario di questi termini, descrivere il loro significato,
             e proporre una traduzione in Italiano.
         - >
-            Ricorda che i termini usati per indicare l’identità di genere sono soggettivi e flessibili. 
+            Ricorda che i termini usati per indicare l’identità di genere sono soggettivi e flessibili.
             Questo dizionario è un lavoro di comunità per cercare di trovare i termini queer più diffusi e accettati,
-            Ma non deve essere considerato un’autorità in merito. 
+            Ma non deve essere considerato un’autorità in merito.
             L’unica valida autorità sull’identità di qualcuno e sulle parole che meglio la descrivono è.. la persona stessa.
     term: 'Termine'
     original: 'Etimologia'
@@ -223,7 +223,7 @@ terminology:
         romantic_orientation:
             name: 'Orientamento romantico'
             description: 'Da chi la persona è attratta romanticamente (se prova questo tipo di attrazione)'
-        #tertiary_orientation:
+        # tertiary_orientation:
         attraction:
             name: 'Attrazione'
             description: 'Da chi la persona è attratta in altri modi'
@@ -354,7 +354,7 @@ faq:
                 - >
                     Condividere i pronomi è molto importante per le persone trans, nonbinary e persone di genere non conforme (GNC).
                     Purtroppo, questo può anche esporci ed isolarci in quanto tali.
-                    Per questo sarebbe un gesto di grande valore se le persone cis facessero lo stesso. 
+                    Per questo sarebbe un gesto di grande valore se le persone cis facessero lo stesso.
                      Farebbe sentire tutte le persone trans, nb e GNC più a loro agio, al sicuro e benvenutx.
                     {https://avris.it/blog/why-everyone-should-have-pronouns-in-their-bio=(più motivi qui).}
         change:
@@ -372,7 +372,7 @@ faq:
                     diventa facile dimenticarsi di usarne altri o confondersi.
                 - >
                     Pronomi ≠ genere.
-                    Il tuo genere non cambierà drasticamente solo perchè una volta qualcuno ha usato un pronome diverso dal solito per riferirsi a te e ti sei sentitx confusx 
+                    Il tuo genere non cambierà drasticamente solo perchè una volta qualcuno ha usato un pronome diverso dal solito per riferirsi a te e ti sei sentitx confusx
                     Non preoccuparti. Sperimenta. Scopri cosa senti sia più giusto per te.
         preferred-pronouns:
             question: 'Perchè non dovrei dire “pronomi preferiti”?'
@@ -400,7 +400,7 @@ faq:
                     Immagina di sentire quasi tutte le frasi rivolte a te basate grammaticalmente su un’identità di genere che non è la tua.
                     Che semplici conversazioni ti causino disforia, a prescindere dall’argomento…
                 - >
-                    Ci sono tipi diversi di problemi al mondo, 
+                    Ci sono tipi diversi di problemi al mondo,
                     ma non dovremmo paragonarli solo per non pensare a quelli che non vogliamo <em>veramente</em> risolvere.
                     Ci sono otto miliardi di persone sul pianeta - sicuramente siamo capaci di lavorare a più di un problema alla volta!
                     Ogni persona ha necessità diverse e  risorse differenti a sua disposizione.
@@ -424,11 +424,11 @@ faq:
                     Non vogliamo essere la polizia del gender. E non vogliamo nemmeno dedicare tutto il nostro tempo alla gestione delle bandiere.
                     Dopotutto, è  un progetto incentrato sul linguaggio e sui pronomi, non sulle bandiere; quelle sono solo un bonus.
                 - >
-                    Abbiamo fatto il nostro meglio per selezionare una lista di bandiere più diffuse 
+                    Abbiamo fatto il nostro meglio per selezionare una lista di bandiere più diffuse
                     e, per nostra conoscenza, generalmente accettate.
                     Non abbiamo intenzione di estendere o ridurre quella lista.
                 - >
-                    Siamo consapevoli che alcune bandiere potrebbero non piacere ad alcune persone 
+                    Siamo consapevoli che alcune bandiere potrebbero non piacere ad alcune persone
                     (es. a causa di TERF che hanno storicamente cercato di prendere il controllo di un termine e renderlo transfobico,
                     a causa di definizioni multiple e confuse,
                     o persino a causa di aspetti della vita di un personaggio mitologico).
@@ -458,7 +458,7 @@ faq:
                     Sviluppare applicazioni multipiattaforma richiede molti sforzi e molto lavoro,
                     e al momento abbiamo deciso di concentrarci su altri obiettivi.
                 - >
-                    Ma il sito web è un'applicazione web progressiva, 
+                    Ma il sito web è un'applicazione web progressiva,
                     il che significa che puoi {https://www.navigaweb.net/2014/09/aggiungere-siti-alla-schermata-cellulare.html=aggiungerlo alla schermata home} del tuo telefono
                     e funzionerà <em>praticamente</em> come un’app 😉
         unlisted-cards:
@@ -470,7 +470,7 @@ faq:
                 - >
                     Tramite {https://developers.google.com/search/docs/advanced/crawling/block-indexing=noindex}
                     e {https://developers.google.com/search/docs/advanced/robots/intro=robots.txt}
-                    chiediamo ai motori di ricerca di stare lontani dalle cards. 
+                    chiediamo ai motori di ricerca di stare lontani dalle cards.
                     Considera però che non tutti i motori seguono queste direttive,
                     e che le abbiamo aggiunte solo recentemente, quindi le pagine già scansionate in precedenza,
                     (ad esempio se hai postato pubblicamente il link alla tua card in una pagina che è stata scansionata)
@@ -743,7 +743,7 @@ profile:
         info: >
             I link messi sul profilo saranno marcati con un’icona a forma di scudo,
             se sono stati loggati utilizzando il fornitore di autenticazione dato,
-            o (under construction) da un <code>rel="me"</code> che riporta alla card. 
+            o (under construction) da un <code>rel="me"</code> che riporta alla card.
             I nostri link includono anche un <code>rel="me"</code>, così che siti esterni possano verificare la tua card a loro volta.
     column: 'Colonna'
 
@@ -1006,7 +1006,7 @@ terms:
                 copyright: 'violazione dei diritti d''autore o dei marchi'
 
             violationsStrict: >
-                Ci riserviamo il diritto di interpretare come incitamento all'odio tutti i casi di incitamento all'odio non palese e nascosto 
+                Ci riserviamo il diritto di interpretare come incitamento all'odio tutti i casi di incitamento all'odio non palese e nascosto
                 (eg. dire ad alcune persone di "DNI" o non interagire a causa della loro identità queer, termini transfobici come "superetero" o "semibisessuale", ecc.).
             responsibility: >
                 Sei responsabile per ogni contenuto da te pubblicato sul Servizio.
@@ -1059,7 +1059,7 @@ privacy:
             Puoi leggere la loro politica sulla privacy
             {https://www.cloudflare.com/privacypolicy=<strong>qui</strong>}.
         adsense: >
-            Per finanziare il progetto mostriamo annunci tramite fornitori di terze parti incluso <strong>Google</strong>, 
+            Per finanziare il progetto mostriamo annunci tramite fornitori di terze parti incluso <strong>Google</strong>,
             la cui policy è consultabile {https://support.google.com/adwordspolicy/answer/1316548=qui}.
             Google usa cookies che gli permettono di proporre ai nostri user pubblicità basate su precedenti visite al nostro e ad altri siti.
             Puoi scegliere di non consentire loro di personalizzare la tua esperienza quando ti viene richiesto,
@@ -1309,7 +1309,7 @@ calendar:
         trans_visibility_day: 'Giornata internazionale della visibilità {/terminology#transgender=Trans}'
         zero_discrimination_day: 'Giornata della Zero Discriminazione'
         arospec_week: 'Settimana della sensibilizzazione sullo {/terminology#aromantic%20spectrum=Spettro Aromantico}'
-        asexual_week: 'Settimana della sensibilizzazione sulla {/terminology#asexual=Asessualità}'  # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
+        asexual_week: 'Settimana della sensibilizzazione sulla {/terminology#asexual=Asessualità}' # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
         bisexual_week: 'Settimana della sensibilizzazione sulla {/terminology#bisexual=Bisessualità}'
         pronouns_day: 'Giornata dei pronomi'
         trans_week: 'Settimana della sensibilizzazione {/terminology#transgender=Trans}'

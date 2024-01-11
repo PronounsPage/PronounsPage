@@ -1,17 +1,17 @@
-import {DateTime, IANAZone} from "luxon";
+import { DateTime, IANAZone } from 'luxon';
 
 const CONTINENT_ICONS = {
-    'Africa': 'globe-africa',
-    'America': 'globe-americas',
-    'Antarctica': 'globe',
-    'Arctic': 'globe',
-    'Asia': 'globe-asia',
-    'Atlantic': 'globe-americas',
-    'Australia': 'globe-asia',
-    'Europe': 'globe-europe',
-    'Indian': 'globe-asia',
-    'Pacific': 'globe-asia',
-}
+    Africa: 'globe-africa',
+    America: 'globe-americas',
+    Antarctica: 'globe',
+    Arctic: 'globe',
+    Asia: 'globe-asia',
+    Atlantic: 'globe-americas',
+    Australia: 'globe-asia',
+    Europe: 'globe-europe',
+    Indian: 'globe-asia',
+    Pacific: 'globe-asia',
+};
 
 const timezoneOverrides = {
     'Europe/Kiev': 'Europe/Kyiv',
@@ -46,5 +46,5 @@ export default {
         timezoneDisplayName(tz) {
             return timezoneOverrides[tz] || tz;
         },
-    }
-}
+    },
+};

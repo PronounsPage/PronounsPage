@@ -1,32 +1,38 @@
 <template>
     <div class="calendar">
         <div v-for="i in (startingDayOfWeek - 1)" :key="i"></div>
-        <component :is="tooltips || getDayClass(d) === 'day' ? 'div' : 'nuxt-link'"
-                   v-for="d in iterateMonth(year.year, month)" :key="d.toString()"
-                   :to="`/${config.calendar.route}/${d}`"
-                   :class="['rounded-circle', getDayClass(d), mark && d.equals(mark) ? 'day-today' : '', d.equals(selectedDay) ? 'day-selected' : '']"
-                   @click.stop="selectDay(d)"
-                   :data-flag="getDayFlag(d)"
-                   :style="getDayFlag(d) ? `background-image: url('${getDayFlag(d)}')` : ''"
+        <component
+            :is="tooltips || getDayClass(d) === 'day' ? 'div' : 'nuxt-link'"
+            v-for="d in iterateMonth(year.year, month)"
+            :key="d.toString()"
+            :to="`/${config.calendar.route}/${d}`"
+            :class="['rounded-circle', getDayClass(d), mark && d.equals(mark) ? 'day-today' : '', d.equals(selectedDay) ? 'day-selected' : '']"
+            :data-flag="getDayFlag(d)"
+            :style="getDayFlag(d) ? `background-image: url('${getDayFlag(d)}')` : ''"
+            @click.stop="selectDay(d)"
         >
-            <div class="day-number">{{ d.day }}</div>
+            <div class="day-number">
+                {{ d.day }}
+            </div>
             <div v-if="tooltips && year.eventsByDate[d.toString()] !== undefined && d.equals(selectedDay)" class="day-tooltip card text-dark shadow">
                 <div class="card-header d-flex justify-content-between">
-                    <p class="h5 mb-0"><DateWords :day="d"/></p>
+                    <p class="h5 mb-0">
+                        <DateWords :day="d" />
+                    </p>
                     <span>
                         <nuxt-link :to="`/${config.calendar.route}/${d}`">
-                            <Icon v="link"/>
+                            <Icon v="link" />
                             <T>calendar.link</T>
                         </nuxt-link>
                         <button class="btn btn-sm py-0" @clik="selectedDay = null">
-                            <Icon v="times"/>
+                            <Icon v="times" />
                         </button>
                     </span>
                 </div>
                 <div class="card-body">
                     <ul class="list-unstyled mb-0">
                         <li v-for="event in year.eventsByDate[d.toString()]" class="mb-2">
-                            <CalendarEvent :event="event" :year="year.year" :key="event.name" ics/>
+                            <CalendarEvent :key="event.name" :event="event" :year="year.year" ics />
                         </li>
                     </ul>
                 </div>
@@ -36,83 +42,83 @@
 </template>
 
 <script>
-    import { Day, iterateMonth, EventLevel } from '../src/calendar/helpers';
+import { Day, iterateMonth, EventLevel } from '../src/calendar/helpers.js';
 
-    export default {
-        props: {
-            year: { required: true },
-            month: { required: true },
-            mark: { },
-            tooltips: { type: Boolean },
+export default {
+    props: {
+        year: { required: true },
+        month: { required: true },
+        mark: { },
+        tooltips: { type: Boolean },
+    },
+    data() {
+        return {
+            iterateMonth,
+            selectedDay: null,
+        };
+    },
+    computed: {
+        startingDayOfWeek() {
+            return new Day(this.year.year, this.month, 1).dayOfWeek;
         },
-        data() {
-            return {
-                iterateMonth,
-                selectedDay: null,
+    },
+    mounted() {
+        this.$eventHub.$on('calendar-select', (selectedDay) => {
+            if (this.selectedDay && !this.selectedDay.equals(selectedDay)) {
+                this.selectedDay = null;
             }
-        },
-        mounted() {
-            this.$eventHub.$on('calendar-select', selectedDay => {
-                if (this.selectedDay && !this.selectedDay.equals(selectedDay)) {
-                    this.selectedDay = null;
-                }
-            });
-        },
-        created() {
-            if (process.client) {
-                document.addEventListener('click', this.documentClicked);
+        });
+    },
+    created() {
+        if (process.client) {
+            document.addEventListener('click', this.documentClicked);
+        }
+    },
+    destroyed() {
+        if (process.client) {
+            document.removeEventListener('click', this.documentClicked);
+        }
+    },
+    methods: {
+        getDayClass(d) {
+            if (this.year.eventsByDate[d.toString()] === undefined) {
+                return 'day';
             }
-        },
-        destroyed() {
-            if (process.client) {
-                document.removeEventListener('click', this.documentClicked);
-            }
-        },
-        computed: {
-            startingDayOfWeek() {
-                return new Day(this.year.year, this.month, 1).dayOfWeek;
-            }
-        },
-        methods: {
-            getDayClass(d) {
-                if (this.year.eventsByDate[d.toString()] === undefined) {
-                    return 'day';
-                }
 
-                let maxLevel = 0;
-                for (let event of this.year.eventsByDate[d.toString()]) {
-                    if (event.level > maxLevel) {
-                        maxLevel = event.level;
-                    }
+            let maxLevel = 0;
+            for (const event of this.year.eventsByDate[d.toString()]) {
+                if (event.level > maxLevel) {
+                    maxLevel = event.level;
                 }
+            }
 
-                return `day day-event day-event-${maxLevel}`;
-            },
-            getDayFlag(d) {
-                for (let event of (this.year.eventsByDate[d.toString()] || []).filter(e => e.level === EventLevel.Day && e.flag)) {
-                    return `/flags/${event.flag}.png`;
-                }
-                return null;
-            },
-            documentClicked() {
-                if (this.selectedDay) {
-                    this.selectedDay = null;
-                    this.$eventHub.$emit('calendar-select', this.selectedDay);
-                }
-            },
-            selectDay(d) {
-                if (!this.tooltips) {
-                    return;
-                }
-                if (d.equals(this.selectedDay)) {
-                    this.selectedDay = null;
-                } else {
-                    this.selectedDay = d;
-                }
+            return `day day-event day-event-${maxLevel}`;
+        },
+        getDayFlag(d) {
+            for (const event of (this.year.eventsByDate[d.toString()] || []).filter((e) => e.level === EventLevel.Day && e.flag)) {
+                return `/flags/${event.flag}.png`;
+            }
+            return null;
+        },
+        documentClicked() {
+            if (this.selectedDay) {
+                this.selectedDay = null;
                 this.$eventHub.$emit('calendar-select', this.selectedDay);
-            },
+            }
         },
-    }
+        selectDay(d) {
+            if (!this.tooltips) {
+                return;
+            }
+            if (d.equals(this.selectedDay)) {
+                this.selectedDay = null;
+            } else {
+                this.selectedDay = d;
+            }
+            this.$eventHub.$emit('calendar-select', this.selectedDay);
+        },
+    },
+};
 </script>
 
 <style lang="scss" scoped>

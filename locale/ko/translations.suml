@@ -607,10 +607,9 @@ profile:
             description: '당신을 서클로 추가한 사람들입니다. 만약 당신도 그를 추가하면 두 카드들에 체크마크가 [s:shield-check] 생겨요.'
         removeSelf:
             action: '자신을 제거할'
-    # TODO
     verifiedLinks:
-        header: 'Verified links'
-        info: >
+        header: '확인한 링크'
+        info: > # TODO
             The links that one puts publicly in one's profile will be marked with the shield icon,
             if they are verified by logging in using the given authentication provider,
             or (under construction) by a <code>rel="me"</code> tag pointing back to the card.
@@ -689,8 +688,6 @@ profile:
             Europe: '유럽'
             Indian: '인도'
             Pacific: '태평양'
-    verifiedLinks:
-        header: '확인한 링크'
     sensitive:
         header: '시청자의 재량이 요구됩니다.'
 
@@ -813,7 +810,7 @@ terms:
                 ableism: '장애 차별'
                 harassment: '괴롭힘'
                 impersonation: '인격화'
-                selfHarm: 'encouraging self-harm and/or suicide'  # TODO
+                selfHarm: 'encouraging self-harm and/or suicide' # TODO
                 childPornography: '아동 포르노'
                 unlawfulConduct: '불법 행위'
                 misinformation: '오보'
@@ -1111,7 +1108,7 @@ calendar:
         trans_visibility_day: '국제 {/terminology#transgender=트랜스} 가시 날'
         zero_discrimination_day: '차별 없는 날'
         arospec_week: '{/terminology#aromantic%20spectrum=아로마틱 스펙트럼} 인식 주간'
-        asexual_week: '{/terminology#asexual=무성애자} 인식 주간'  # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
+        asexual_week: '{/terminology#asexual=무성애자} 인식 주간' # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
         bisexual_week: '{/terminology#bisexual=양성애자} 인식 주간'
         pronouns_day: '대명사 날'
         trans_week: '{/terminology#transgender=트랜스} 인식 주간'

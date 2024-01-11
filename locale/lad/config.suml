@@ -108,7 +108,7 @@ user:
     enabled: true
     route: 'kuento'
     termsRoute: 'terminos'
-    privacyRoute: 'privacy'  # TODO
+    privacyRoute: 'privacy' # TODO
 
 profile:
     enabled: true
@@ -119,7 +119,7 @@ profile:
             values: ['sinyor', 'sinyora', 'sinyore', 'musyu', 'madam', 'hanum', 'efendi', 'demuazel', 'bey', 'chilibi', 'bula', 'gospodin', 'gospoya']
         -
             header: ~
-            values: ['persona', 'ombre', 'mujer', 'chik_', 'muchach_',  'ij_', 'donzel_', 'benadam']
+            values: ['persona', 'ombre', 'mujer', 'chik_', 'muchach_', 'ij_', 'donzel_', 'benadam']
         -
             header: ~
             values: ['lind_', 'luzi_', 'ermoz_', 'yakishikli_', 'sangrud_', 'kerid_', 'seksi']

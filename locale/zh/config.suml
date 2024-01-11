@@ -54,7 +54,7 @@ inclusive:
 
 terminology:
     enabled: true
-    published: false  # TODO
+    published: false # TODO
     categories:
         - '性吸引倾向'
         - '浪漫（吸引）倾向'
@@ -112,7 +112,7 @@ contact:
             footerAreas: '離退休譯員'
     team:
         enabled: true
-        route: 'team'  # TODO
+        route: 'team' # TODO
 
 
 support:
@@ -122,7 +122,7 @@ user:
     enabled: true
     route: 'account'
     termsRoute: 'terms'
-    privacyRoute: 'privacy'  # TODO
+    privacyRoute: 'privacy' # TODO
 
 profile:
     enabled: true

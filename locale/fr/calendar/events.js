@@ -20,7 +20,7 @@ export default [
     // Third Thursday of October
     new Event('Journée d\'esprit (Canada/USA)', null, 10, function* (monthDays) {
         let thursdays = 0;
-        for (let d of monthDays) {
+        for (const d of monthDays) {
             if (d.dayOfWeek === 4) {
                 thursdays++;
                 if (thursdays === 3) {
@@ -33,7 +33,7 @@ export default [
 
     // Dec 1 - 7
     new Event('Semaine autochtone de sensibilisation au sida (Canada)', '_red-ribbon', 12, week(function* (monthDays) {
-        for (let d of monthDays) {
+        for (const d of monthDays) {
             if (d.day <= 7) {
                 yield d;
             }
@@ -43,7 +43,7 @@ export default [
     // Nov 24 - Dec 1
     new Event('Semaine de sensibilité à l\'épidémie de sida (Canada)', '_red-ribbon', 11, function* (monthDays) {
         let lastDay = null;
-        for (let d of monthDays) {
+        for (const d of monthDays) {
             if (d.day >= 24) {
                 yield d;
             }

@@ -3,11 +3,11 @@ import { config as socialLoginConfig } from './social.js';
 
 const upsertBanArchive = async (db, type, value) => {
     await db.get(SQL`INSERT INTO bans (type, value) VALUES (${type}, ${value}) ON CONFLICT DO NOTHING`);
-}
+};
 
 const removeBanArchive = async (db, type, value) => {
     await db.get(SQL`DELETE FROM bans WHERE type = ${type} AND value = ${value};`);
-}
+};
 
 const normaliseEmail = (email) => {
     let [username, domain] = email.split('@');
@@ -17,7 +17,7 @@ const normaliseEmail = (email) => {
 };
 
 export const archiveBan = async (db, user) => {
-    for (let auth of await db.all(SQL`SELECT * FROM authenticators WHERE userId = ${user.id}`)) {
+    for (const auth of await db.all(SQL`SELECT * FROM authenticators WHERE userId = ${user.id}`)) {
         const p = JSON.parse(auth.payload);
         if (auth.type === 'email') {
             await upsertBanArchive(db, 'email', normaliseEmail(p.email));
@@ -28,10 +28,10 @@ export const archiveBan = async (db, user) => {
             }
         }
     }
-}
+};
 
 export const liftBan = async (db, user) => {
-    for (let auth of await db.all(SQL`SELECT * FROM authenticators WHERE userId = ${user.id}`)) {
+    for (const auth of await db.all(SQL`SELECT * FROM authenticators WHERE userId = ${user.id}`)) {
         const p = JSON.parse(auth.payload);
         if (auth.type === 'email') {
             await removeBanArchive(db, 'email', normaliseEmail(p.email));
@@ -42,7 +42,7 @@ export const liftBan = async (db, user) => {
             }
         }
     }
-}
+};
 
 export const lookupBanArchive = async (db, type, value) => {
     if (type === 'email') {
@@ -52,4 +52,4 @@ export const lookupBanArchive = async (db, type, value) => {
     }
 
     return (await db.all(SQL`SELECT * FROM bans WHERE type=${type} and value = ${value}`)).length > 0;
-}
+};

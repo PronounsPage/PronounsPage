@@ -22,7 +22,7 @@ export class Example {
         const parts = [];
         let lastPosition = 0;
 
-        for (let m of str.matchAll(/{('?[a-z0-9_]+)}/g)) {
+        for (const m of str.matchAll(/{('?[a-z0-9_]+)}/g)) {
             const textBefore = str.substr(lastPosition, m.index - lastPosition);
             if (textBefore.length) {
                 parts.push(new ExamplePart(false, textBefore));
@@ -45,20 +45,21 @@ export class Example {
     }
 
     requiredMorphemesPresent(pronoun, counter = 0) {
-        return this.parts(pronoun, counter).filter(part => part.variable)
-            .every(part => pronoun.getMorpheme(part.str, counter) !== null);
+        return this.parts(pronoun, counter).filter((part) => part.variable)
+            .every((part) => pronoun.getMorpheme(part.str, counter) !== null);
     }
 
     format(pronoun) {
-        return capitalise(this.parts(pronoun).map(part => {
+        return capitalise(this.parts(pronoun).map((part) => {
             return part.variable ? pronoun.getMorpheme(part.str) : part.str;
-        }).join(''));
+        })
+            .join(''));
     }
 
     toPronunciationString(pronoun) {
         let interchangable = false;
 
-        const buildPronunciation = m => {
+        const buildPronunciation = (m) => {
             if (pronoun.isInterchangable(m)) {
                 interchangable = true;
             }
@@ -66,25 +67,25 @@ export class Example {
             const morpheme = pronoun.getMorpheme(m);
 
             return pronunciation
-                ? (pronunciation.startsWith('=')
+                ? pronunciation.startsWith('=')
                     ? pronunciation.substring(1)
                     : `/${pronunciation}/`
-                )
-                : ( config.pronunciation.ipa && morpheme
-                    ? morpheme.split('').map(
-                        c => [' ', ',', '.', ':', ';', '–', '-'].includes(c)
-                            ? c
-                            : `/${c}/`
-                        ).join('')
-                    : morpheme
-                );
-        }
 
-        const pronunciationString = this.parts(pronoun).map(part => {
+                : config.pronunciation.ipa && morpheme
+                    ? morpheme.split('').map((c) => [' ', ',', '.', ':', ';', '–', '-'].includes(c)
+                        ? c
+                        : `/${c}/`)
+                        .join('')
+                    : morpheme
+            ;
+        };
+
+        const pronunciationString = this.parts(pronoun).map((part) => {
             return part.variable
                 ? buildPronunciation(part.str)
                 : escapePronunciationString(part.str);
-        }).join('');
+        })
+            .join('');
 
         if (interchangable) {
             return null;
@@ -94,17 +95,17 @@ export class Example {
     }
 
     toString() {
-        return this.singularParts.map(part => part.variable ? '{' + part.str + '}' : part.str).join('')
-            + '|'
-            + this.pluralParts.map(part => part.variable ? '{' + part.str + '}' : part.str).join('')
-            + '|'
-            + (this.isHonorific ? '1' : '0');
+        return `${this.singularParts.map((part) => part.variable ? `{${part.str}}` : part.str).join('')
+        }|${
+            this.pluralParts.map((part) => part.variable ? `{${part.str}}` : part.str).join('')
+        }|${
+            this.isHonorific ? '1' : '0'}`;
     }
 }
 
 function clone(mainObject) {
-    let objectCopy = {};
-    for (let key in mainObject) {
+    const objectCopy = {};
+    for (const key in mainObject) {
         if (mainObject.hasOwnProperty(key)) {
             objectCopy[key] = mainObject[key];
         }
@@ -113,12 +114,12 @@ function clone(mainObject) {
 }
 
 export class Source {
-    constructor ({
-             id, pronouns, type, author, title, extra, year, fragments = '',
-             comment = null, link = null, spoiler = false,
-             submitter = null, approved, base_id = null,
-             key = null, versions = [], locale = config.locale,
-             images = null,
+    constructor({
+        id, pronouns, type, author, title, extra, year, fragments = '',
+        comment = null, link = null, spoiler = false,
+        submitter = null, approved, base_id = null,
+        key = null, versions = [], locale = config.locale,
+        images = null,
     }) {
         this.id = id;
         this.pronouns = pronouns ? pronouns.split(';') : [];
@@ -128,7 +129,9 @@ export class Source {
         this.extra = extra;
         this.year = year;
         this.fragments = fragments
-            ? fragments.replace(/\|/g, '\n').replace(/\\@/g, '###').split('@').map(x => x.replace(/###/g, '@'))
+            ? fragments.replace(/\|/g, '\n').replace(/\\@/g, '###')
+                .split('@')
+                .map((x) => x.replace(/###/g, '@'))
             : [];
         this.comment = comment;
         this.link = link;
@@ -137,7 +140,7 @@ export class Source {
         this.approved = approved;
         this.base_id = base_id;
         this.key = key;
-        this.versions = versions.map(v => new Source(v));
+        this.versions = versions.map((v) => new Source(v));
         this.locale = locale;
         this.images = images ? images.split(',') : [];
     }
@@ -154,7 +157,7 @@ export class Source {
             Comics: 'file-image',
             Game: 'gamepad-alt',
             Other: 'comment-alt-lines',
-        }
+        };
     }
 
     static get TYPES_PRIORITIES() {
@@ -166,7 +169,7 @@ export class Source {
             Song: 0,
             Poetry: 0,
             Other: 4,
-        }
+        };
     }
 
     icon() {
@@ -177,23 +180,27 @@ export class Source {
 
 export class SourceLibrary {
     constructor(rawSources) {
-        this.sources = rawSources.map(s => new Source(s));
+        this.sources = rawSources.map((s) => new Source(s));
         this.map = {};
         const multiple = new Set();
         const pronouns = new Set();
         this.countApproved = 0;
         this.countPending = 0;
 
-        for (let source of this.sources) {
+        for (const source of this.sources) {
             this[source.approved ? 'countApproved' : 'countPending']++;
 
             if (!source.pronouns.length) {
-                if (this.map[''] === undefined) { this.map[''] = []; }
+                if (this.map[''] === undefined) {
+                    this.map[''] = [];
+                }
                 this.map[''].push(source);
                 continue;
             }
-            for (let pronoun of source.pronouns) {
-                if (this.map[pronoun] === undefined) { this.map[pronoun] = []; }
+            for (const pronoun of source.pronouns) {
+                if (this.map[pronoun] === undefined) {
+                    this.map[pronoun] = [];
+                }
                 this.map[pronoun].push(source);
 
                 pronouns.add(pronoun);
@@ -204,7 +211,7 @@ export class SourceLibrary {
         }
         this.pronouns = [...pronouns];
         this.multiple = [...multiple];
-        this.cache = {}
+        this.cache = {};
     }
 
     getForPronoun(pronoun, pronounLibrary = null) {
@@ -212,7 +219,7 @@ export class SourceLibrary {
             let sources = this.map[pronoun] || [];
 
             if (pronoun === '') {
-                for (let p of this.pronouns) {
+                for (const p of this.pronouns) {
                     if (pronounLibrary && !pronounLibrary.isCanonical(p)) {
                         sources = [...sources, ...this.map[p]];
                     }
@@ -220,7 +227,7 @@ export class SourceLibrary {
             }
 
             this.cache[pronoun] = sources
-                .map(s => this.addMetaData(s))
+                .map((s) => this.addMetaData(s))
                 .sort((a, b) => {
                     if (a.typePriority !== b.typePriority) {
                         return b.typePriority - a.typePriority;
@@ -234,12 +241,12 @@ export class SourceLibrary {
     }
 
     getForPronounExtended(pronoun) {
-        let sources = {};
+        const sources = {};
         const s = this.getForPronoun(pronoun);
         sources[pronoun] = s.length ? s : undefined;
 
         if (pronoun.includes('&')) {
-            for (let option of pronoun.split('&')) {
+            for (const option of pronoun.split('&')) {
                 const s = this.getForPronoun(option);
                 sources[option] = s.length ? s : undefined;
             }
@@ -251,10 +258,10 @@ export class SourceLibrary {
     addMetaData(source) {
         source.typePriority = Source.TYPES_PRIORITIES[source.type];
 
-        source.sortString = source.author || 'ZZZZZ' + source.title; // if no author, put on the end
+        source.sortString = source.author || `ZZZZZ${source.title}`; // if no author, put on the end
         if (source.sortString.includes('^')) {
             const index = source.sortString.indexOf('^');
-            source.sortString = source.sortString.substring(index + 1) + ' ' + source.sortString.substring(0, index);
+            source.sortString = `${source.sortString.substring(index + 1)} ${source.sortString.substring(0, index)}`;
         }
 
         source.index = [
@@ -266,14 +273,15 @@ export class SourceLibrary {
             source.comment,
             source.link,
             source.approved ? '' : '__awaiting__',
-        ].join(' ').toLowerCase().replace(/<\/?[^>]+(>|$)/g, '');
+        ].join(' ').toLowerCase()
+            .replace(/<\/?[^>]+(>|$)/g, '');
 
         return source;
     }
 }
 
 
-const escape = s => {
+const escape = (s) => {
     if (Array.isArray(s)) {
         s = s.join('&');
     }
@@ -281,20 +289,22 @@ const escape = s => {
         .replace(/,/g, '')
         .replace(/!/g, '')
         .replace(/\./g, '')
-        //.replace(/\/', '%2F')
+        // .replace(/\/', '%2F')
         .replace(/#/g, '%23')
         .replace(/\?/g, '%3F');
-}
+};
 
 export class Pronoun {
-    constructor (canonicalName, description, normative, morphemes, plural, pluralHonorific, aliases = [], history = '', pronounceable = true, thirdForm = null, smallForm = null, sourcesInfo = null) {
+    constructor(canonicalName, description, normative, morphemes, plural, pluralHonorific, aliases = [], history = '', pronounceable = true, thirdForm = null, smallForm = null, sourcesInfo = null) {
         this.canonicalName = canonicalName;
         this.description = description || '';
         this.normative = normative;
-        this.morphemes = {}
-        this.pronunciations = {}
-        for (let m in morphemes) {
-            if (!morphemes.hasOwnProperty(m)) { continue; }
+        this.morphemes = {};
+        this.pronunciations = {};
+        for (const m in morphemes) {
+            if (!morphemes.hasOwnProperty(m)) {
+                continue;
+            }
             const [morpheme, pronunciation] = morphemes[m] ? morphemes[m].split('|') : [null, null];
             this.morphemes[m] = morpheme;
             this.pronunciations[m] = pronunciation;
@@ -322,31 +332,31 @@ export class Pronoun {
         const optionsG = (this.morphemes[MORPHEMES[1]] || '').split('&');
         const optionsGAlt = MORPHEMES.length > 2 ? (this.morphemes[MORPHEMES[2]] || '').split('&') : [];
 
-        for (let i in optionsN) {
-            let optionN = optionsN[i];
+        for (const i in optionsN) {
+            const optionN = optionsN[i];
             let optionG = optionsG[i < optionsG.length - 1 ? i : optionsG.length - 1];
             if (optionN === optionG && optionsGAlt.length && !config.pronouns.threeForms) {
                 optionG = optionsGAlt[i < optionsGAlt.length - 1 ? i : optionsGAlt.length - 1];
             }
-            let nameOption = optionN + '/' + optionG;
+            let nameOption = `${optionN}/${optionG}`;
             if (config.pronouns.threeForms) {
                 let thirdForms = (this.morphemes[MORPHEMES[2]] || '').split('&');
                 if (config.locale === 'ru' || config.locale === 'ua') {
-                    thirdForms = thirdForms.map(x => `[-${x}]`);
+                    thirdForms = thirdForms.map((x) => `[-${x}]`);
                 }
-                nameOption += '/' + thirdForms[i];
+                nameOption += `/${thirdForms[i]}`;
             } else if (this.thirdForm) {
-                nameOption += '/' + this.morphemes[this.thirdForm].split('&')[i];
+                nameOption += `/${this.morphemes[this.thirdForm].split('&')[i]}`;
             }
 
             options.add(nameOption);
         }
 
-        return [...options]
+        return [...options];
     }
 
     name(glue) {
-        return this.nameOptions().join(glue)
+        return this.nameOptions().join(glue);
     }
 
     clone(removeDescription = false) {
@@ -359,7 +369,7 @@ export class Pronoun {
             [...this.pluralHonorific],
             [...this.aliases],
             this.history,
-            this.pronounceable
+            this.pronounceable,
         );
     }
 
@@ -369,13 +379,13 @@ export class Pronoun {
 
     merge(other) {
         return new Pronoun(
-            this.canonicalName + '&' + other.canonicalName,
+            `${this.canonicalName}&${other.canonicalName}`,
             Array.isArray(this.description) ? [...this.description, other.description] : [this.description, other.description],
             this.normative && other.normative,
             buildDict(function* (that, other) {
-                for (let morpheme of MORPHEMES) {
-                    yield [morpheme, (that.morphemes[morpheme] || '') + '&' + (other.morphemes[morpheme] || '')]
-                    //yield [morpheme, buildMorpheme(that.morphemes[morpheme], that.plural) + '&' + buildMorpheme(other.morphemes[morpheme], other.plural)]
+                for (const morpheme of MORPHEMES) {
+                    yield [morpheme, `${that.morphemes[morpheme] || ''}&${other.morphemes[morpheme] || ''}`];
+                    // yield [morpheme, buildMorpheme(that.morphemes[morpheme], that.plural) + '&' + buildMorpheme(other.morphemes[morpheme], other.plural)]
                 }
             }, this, other),
             [...this.plural, ...other.plural],
@@ -388,7 +398,7 @@ export class Pronoun {
 
     getMorpheme(morpheme, counter = 0) {
         let capital = false;
-        if (morpheme.startsWith("'")) {
+        if (morpheme.startsWith('\'')) {
             capital = true;
             morpheme = morpheme.substring(1);
         }
@@ -408,7 +418,7 @@ export class Pronoun {
     }
 
     getPronunciation(morpheme, counter = 0) {
-        if (morpheme.startsWith("'")) {
+        if (morpheme.startsWith('\'')) {
             morpheme = morpheme.substring(1);
         }
 
@@ -426,19 +436,19 @@ export class Pronoun {
     }
 
     isPlural(counter = 0) {
-        return this.plural[counter % this.plural.length]
+        return this.plural[counter % this.plural.length];
     }
 
     isPluralHonorific(counter = 0) {
-        return this.pluralHonorific[counter % this.pluralHonorific.length]
+        return this.pluralHonorific[counter % this.pluralHonorific.length];
     }
 
     format(str) {
-        return str.replace(/{[^}]+}/g, m => (this.morphemes[m.substring(1, m.length - 1)] || '').split('&')[0]);
+        return str.replace(/{[^}]+}/g, (m) => (this.morphemes[m.substring(1, m.length - 1)] || '').split('&')[0]);
     }
 
     toArray() {
-        const elements = Object.values(this.morphemes).map(s => escape(s));
+        const elements = Object.values(this.morphemes).map((s) => escape(s));
         // TODO #136
         // Object.values(this.pronunciations).forEach((p, i) => {
         //     if (p) {
@@ -446,9 +456,9 @@ export class Pronoun {
         //     }
         // });
         if (config.pronouns.plurals) {
-            elements.push(this.plural.map(p => p ? 1 : 0).join(''));
+            elements.push(this.plural.map((p) => p ? 1 : 0).join(''));
             if (config.pronouns.honorifics) {
-                elements.push(this.pluralHonorific.map(p => p ? 1 : 0).join(''));
+                elements.push(this.pluralHonorific.map((p) => p ? 1 : 0).join(''));
             }
         }
         elements.push(escape(this.description));
@@ -465,14 +475,16 @@ export class Pronoun {
         }
 
         if (Array.isArray(config.pronouns.slashes)) {
-            return config.pronouns.slashes.map(m => this.morphemes[m]).join('/');
+            return config.pronouns.slashes.map((m) => this.morphemes[m]).join('/');
         }
 
         return Object.values(this.morphemes).join('/');
     }
 
     static from(data) {
-        if (!data) { return null; }
+        if (!data) {
+            return null;
+        }
 
         let extraFields = 1; // description
 
@@ -543,16 +555,16 @@ export class Pronoun {
             data.push(''); // description
         }
 
-        if (data.length !== MORPHEMES.length + extraFields
-            || data[0].length === 0
-            || data[data.length - 1].length > 64
-            || data.slice(1, data.length - extraFields).filter(s => s.length > 24).length
+        if (data.length !== MORPHEMES.length + extraFields ||
+            data[0].length === 0 ||
+            data[data.length - 1].length > 64 ||
+            data.slice(1, data.length - extraFields).filter((s) => s.length > 24).length
         ) {
             return null;
         }
 
-        const m = {}
-        for (let i in MORPHEMES) {
+        const m = {};
+        for (const i in MORPHEMES) {
             m[MORPHEMES[parseInt(i)]] = data[parseInt(i)];
         }
 
@@ -561,12 +573,12 @@ export class Pronoun {
             data[data.length - 1],
             false,
             m,
-            config.pronouns.plurals ? data[MORPHEMES.length].split('').map(p => parseInt(p) === 1) : [false],
-            config.pronouns.honorifics ? data[MORPHEMES.length + 1].split('').map(p => parseInt(p) === 1) : [false],
+            config.pronouns.plurals ? data[MORPHEMES.length].split('').map((p) => parseInt(p) === 1) : [false],
+            config.pronouns.honorifics ? data[MORPHEMES.length + 1].split('').map((p) => parseInt(p) === 1) : [false],
             [],
             '__generator__',
             false,
-        )
+        );
     }
 }
 
@@ -606,10 +618,10 @@ export class PronounLibrary {
         let pronounsLeft = Object.keys(this.pronouns);
         const that = this;
 
-        for (let g of this.groups) {
+        for (const g of this.groups) {
             yield [g, buildList(function* () {
-                for (let t of g.pronouns) {
-                    pronounsLeft = pronounsLeft.filter(i => i !== t);
+                for (const t of g.pronouns) {
+                    pronounsLeft = pronounsLeft.filter((i) => i !== t);
                     const pronoun = that.pronouns[t] || t;
                     if (!filter || filter(pronoun)) {
                         yield pronoun;
@@ -625,7 +637,7 @@ export class PronounLibrary {
         yield [
             new PronounGroup(config.pronouns.others, pronounsLeft),
             buildList(function* () {
-                for (let t of pronounsLeft) {
+                for (const t of pronounsLeft) {
                     if (!filter || filter(that.pronouns[t])) {
                         yield that.pronouns[t];
                     }
@@ -636,20 +648,24 @@ export class PronounLibrary {
 
     byKey() {
         const ret = {};
-        for (let g of this.groups) {
-            if (g.key === null) { continue; }
+        for (const g of this.groups) {
+            if (g.key === null) {
+                continue;
+            }
             if (ret[g.key] === undefined) {
                 ret[g.key] = new MergedPronounGroup(g.key, []);
             }
 
             const p = {};
-            for (let t of g.pronouns) {
+            for (const t of g.pronouns) {
                 const pronoun = this.pronouns[t];
-                if (!pronoun) { continue; }
+                if (!pronoun) {
+                    continue;
+                }
                 p[pronoun.canonicalName] = pronoun;
             }
 
-            ret[g.key].groups.push({ group: g, groupPronouns: p});
+            ret[g.key].groups.push({ group: g, groupPronouns: p });
         }
         return ret;
     }
@@ -659,10 +675,10 @@ export class PronounLibrary {
             return null;
         }
 
-        for (let [group, groupPronouns] of this.split()) {
-            for (let t of groupPronouns) {
+        for (const [group, groupPronouns] of this.split()) {
+            for (const t of groupPronouns) {
                 if (t.canonicalName === pronoun.canonicalName) {
-                    return {group, groupPronouns};
+                    return { group, groupPronouns };
                 }
             }
         }
@@ -670,9 +686,9 @@ export class PronounLibrary {
     }
 
     isCanonical(pronoun) {
-        for (let p of pronoun.split('&')) {
+        for (const p of pronoun.split('&')) {
             if (!this.canonicalNames.includes(p)) {
-                return false
+                return false;
             }
         }
         return true;
@@ -680,7 +696,7 @@ export class PronounLibrary {
 }
 
 export class Noun {
-    constructor({id, masc, fem, neutr, mascPl, femPl, neutrPl, sources = null, sourcesData = [], approved = true, base_id = null, author = null, declension = null}) {
+    constructor({ id, masc, fem, neutr, mascPl, femPl, neutrPl, sources = null, sourcesData = [], approved = true, base_id = null, author = null, declension = null }) {
         this.id = id;
         this.masc = masc.split('|');
         this.fem = fem.split('|');
@@ -689,7 +705,7 @@ export class Noun {
         this.femPl = femPl ? femPl.split('|') : [];
         this.neutrPl = neutrPl ? neutrPl.split('|') : [];
         this.sources = sources ? sources.split(',') : [];
-        this.sourcesData = sourcesData.filter(s => !!s).map(s => new Source(s));
+        this.sourcesData = sourcesData.filter((s) => !!s).map((s) => new Source(s));
         this.approved = !!approved;
         this.base = base_id;
         this.author = author;
@@ -701,8 +717,8 @@ export class Noun {
             return true;
         }
 
-        for (let field of ['masc', 'fem', 'neutr', 'mascPl', 'femPl', 'neutrPl']) {
-            for (let value of this[field]) {
+        for (const field of ['masc', 'fem', 'neutr', 'mascPl', 'femPl', 'neutrPl']) {
+            for (const value of this[field]) {
                 const v = value.toLowerCase();
                 if (filter.startsWith('-') && v.endsWith(filter.substring(1))) {
                     return true;
@@ -729,30 +745,30 @@ export class NounTemplate {
 
     fill(stem) {
         return {
-            masc: this.masc.map(e => stem + e),
-            fem: this.fem.map(e => stem + e),
-            neutr: this.neutr.map(e => stem + e),
-            mascPl: this.mascPl.map(e => stem + e),
-            femPl: this.femPl.map(e => stem + e),
-            neutrPl: this.neutrPl.map(e => stem + e),
+            masc: this.masc.map((e) => stem + e),
+            fem: this.fem.map((e) => stem + e),
+            neutr: this.neutr.map((e) => stem + e),
+            mascPl: this.mascPl.map((e) => stem + e),
+            femPl: this.femPl.map((e) => stem + e),
+            neutrPl: this.neutrPl.map((e) => stem + e),
             base: null,
-        }
+        };
     }
 
     toString() {
         return Object.values(this)
-            .map(es => es.map(e => '-' + e).join('/'))
+            .map((es) => es.map((e) => `-${e}`).join('/'))
             .join(', ')
-            ;
+        ;
     }
 }
 
 
 export class NounDeclension {
     constructor(endings) {
-        this.singular = {}
-        this.plural = {}
-        for (let k in endings) {
+        this.singular = {};
+        this.plural = {};
+        for (const k in endings) {
             if (!endings.hasOwnProperty(k)) {
                 continue;
             }
@@ -768,7 +784,7 @@ export class NounDeclension {
     matches(word, plural) {
         const plurality = plural ? 'plural' : 'singular';
         const rep = Object.keys(this[plurality])[0];
-        for (let ending of this[plurality][rep] || []) {
+        for (const ending of this[plurality][rep] || []) {
             if (word.endsWith(ending)) {
                 return ending.length;
             }
@@ -777,11 +793,11 @@ export class NounDeclension {
     }
 
     hasSingular() {
-        return Object.values(this.singular).filter(x => x !== null).length > 0;
+        return Object.values(this.singular).filter((x) => x !== null).length > 0;
     }
 
     hasPlural() {
-        return Object.values(this.plural).filter(x => x !== null).length > 0;
+        return Object.values(this.plural).filter((x) => x !== null).length > 0;
     }
 
     decline(word, plural) {
@@ -790,13 +806,13 @@ export class NounDeclension {
         const options = this[plurality];
 
         return buildDict(function*() {
-            for (let k in options) {
+            for (const k in options) {
                 if (!options.hasOwnProperty(k)) {
                     continue;
                 }
                 yield [
                     k,
-                    options[k].map(o => base + o),
+                    options[k].map((o) => base + o),
                 ];
             }
         });
@@ -805,7 +821,7 @@ export class NounDeclension {
 
 
 export class InclusiveEntry {
-    constructor({id, insteadOf, say, because, author, approved = true, base_id = null, categories = '', links = '[]', clarification = null}) {
+    constructor({ id, insteadOf, say, because, author, approved = true, base_id = null, categories = '', links = '[]', clarification = null }) {
         this.id = id;
         this.insteadOf = insteadOf.split('|');
         this.say = say.split('|');
@@ -827,8 +843,8 @@ export class InclusiveEntry {
             return this.categories.includes(filter.substring(1));
         }
 
-        for (let field of ['insteadOf', 'say']) {
-            for (let value of this[field]) {
+        for (const field of ['insteadOf', 'say']) {
+            for (const value of this[field]) {
                 if (value.toLowerCase().indexOf(filter.toLowerCase()) > -1) {
                     return true;
                 }
@@ -839,7 +855,7 @@ export class InclusiveEntry {
 }
 
 export class TermsEntry {
-    constructor({id, term, original, key = null, definition, author, category = null, flags = '[]', images = '', approved = true, base_id = null, locale, versions = []}) {
+    constructor({ id, term, original, key = null, definition, author, category = null, flags = '[]', images = '', approved = true, base_id = null, locale, versions = [] }) {
         this.id = id;
         this.term = term.split('|');
         this.original = original ? original.split('|') : [];
@@ -852,7 +868,7 @@ export class TermsEntry {
         this.approved = !!approved;
         this.base = base_id;
         this.locale = locale;
-        this.versions = versions.map(v => new TermsEntry(v));
+        this.versions = versions.map((v) => new TermsEntry(v));
     }
 
     matches(filter) {
@@ -868,8 +884,8 @@ export class TermsEntry {
             return true;
         }
 
-        for (let field of ['term', 'original']) {
-            for (let value of this[field]) {
+        for (const field of ['term', 'original']) {
+            for (const value of this[field]) {
                 if (value.toLowerCase().indexOf(filter.toLowerCase()) > -1) {
                     return true;
                 }
@@ -880,7 +896,7 @@ export class TermsEntry {
 }
 
 export class Name {
-    constructor({id, name, origin, meaning, usage, legally, pros, cons, notablePeople, links, namedays, namedaysComment, approved, base_id = null, author = null}) {
+    constructor({ id, name, origin, meaning, usage, legally, pros, cons, notablePeople, links, namedays, namedaysComment, approved, base_id = null, author = null }) {
         this.id = id;
         this.name = name;
         this.origin = origin;
@@ -903,7 +919,7 @@ export class Name {
             return true;
         }
 
-        for (let field of ['name', 'meaning']) {
+        for (const field of ['name', 'meaning']) {
             if ((this[field] || '').toLowerCase().indexOf(filter.toLowerCase()) > -1) {
                 return true;
             }
@@ -919,12 +935,12 @@ export class Person {
         this.name = name;
         this.description = description;
         this.pronouns = {};
-        for (let p of pronouns) {
+        for (const p of pronouns) {
             const [language, display, link] = p.split(':');
             if (this.pronouns[language] === undefined) {
                 this.pronouns[language] = [];
             }
-            this.pronouns[language].push({display: display, link: link});
+            this.pronouns[language].push({ display, link });
         }
         this.sources = sources;
     }

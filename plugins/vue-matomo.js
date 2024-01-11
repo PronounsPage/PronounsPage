@@ -1,5 +1,5 @@
-import Vue from 'vue'
-import VueMatomo from 'vue-matomo'
+import Vue from 'vue';
+import VueMatomo from 'vue-matomo';
 
 export default ({ app }) => {
     if (process.env.NODE_ENV === 'production') {
@@ -7,6 +7,6 @@ export default ({ app }) => {
             router: app.router,
             host: 'https://matomo.avris.it',
             siteId: 20,
-        })
+        });
     }
-}
+};

@@ -11,11 +11,11 @@ const isBrowser = (userAgent) => {
     const isProbablyBrowser = !!userAgent.toLowerCase().match(USER_AGENT_BROWSERS);
 
     return isProbablyBrowser && !isProbablyBot;
-}
+};
 
-export default function(req, res, next) {
+export default function (req, res, next) {
     if (process.env.NODE_ENV === 'production' && !req.url.startsWith('/card/@')) {
-       res.spa = isBrowser(req.headers['user-agent']) || isHighLoadTime(process.env.LOCALE);
+        res.spa = isBrowser(req.headers['user-agent']) || isHighLoadTime(process.env.LOCALE);
     }
     next();
 }

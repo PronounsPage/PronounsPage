@@ -1,6 +1,6 @@
 <template>
     <Table :data="abuseReports" :columns="abuseReports.length && abuseReports[0].snapshot ? 5 : 4">
-        <template v-slot:header>
+        <template #header>
             <th class="text-nowrap">
                 Suspicious account
             </th>
@@ -13,89 +13,103 @@
             <th class="text-nowrap">
                 Action
             </th>
-            <th class="text-nowrap" v-if="abuseReports.length && abuseReports[0].snapshot">
+            <th v-if="abuseReports.length && abuseReports[0].snapshot" class="text-nowrap">
                 Snapshot
             </th>
         </template>
 
-        <template v-slot:row="s"><template v-if="s && s.el.susUsername">
-            <td>
-                <a :href="`https://pronouns.page/@${s.el.susUsername}`" target="_blank" rel="noopener">@{{s.el.susUsername}}</a>
-                <ul v-if="s.el.profiles" class="small list-inline">
-                    <li v-for="locale in s.el.profiles.split(',')" class="list-inline-item mt-2">
-                        <LocaleLink :locale="locale" :link="`/@${s.el.susUsername}`">{{ locales[locale]?.name || locale }}</LocaleLink>
-                    </li>
-                </ul>
-            </td>
-            <td>
-                <span v-if="s.el.isAutomatic" class="badge bg-info">
-                    Keyword found
-                </span>
-                <a v-else :href="`https://pronouns.page/@${s.el.reporterUsername}`" target="_blank" rel="noopener">@{{s.el.reporterUsername}}</a>
-                <small>({{$datetime($ulidTime(s.el.id))}})</small>
-            </td>
-            <td class="small" v-html="s.el.isAutomatic ? formatComment(s.el.comment) : s.el.comment"></td>
-            <td>
-                <span v-if="s.el.isHandled" class="badge bg-success">
-                    Case closed
-                </span>
-                <template v-else>
-                    <a v-if="allowQueue && canBeInQueue(s.el)" href="#" class="badge bg-light text-primary border border-primary m-1"
-                       @click.prevent="startQueue(s.el)"
+        <template #row="s">
+            <template v-if="s && s.el.susUsername">
+                <td>
+                    <a :href="`https://pronouns.page/@${s.el.susUsername}`" target="_blank" rel="noopener">@{{ s.el.susUsername }}</a>
+                    <ul v-if="s.el.profiles" class="small list-inline">
+                        <li v-for="locale in s.el.profiles.split(',')" class="list-inline-item mt-2">
+                            <LocaleLink :locale="locale" :link="`/@${s.el.susUsername}`">
+                                {{ locales[locale]?.name || locale }}
+                            </LocaleLink>
+                        </li>
+                    </ul>
+                </td>
+                <td>
+                    <span v-if="s.el.isAutomatic" class="badge bg-info">
+                        Keyword found
+                    </span>
+                    <a v-else :href="`https://pronouns.page/@${s.el.reporterUsername}`" target="_blank" rel="noopener">@{{ s.el.reporterUsername }}</a>
+                    <small>({{ $datetime($ulidTime(s.el.id)) }})</small>
+                </td>
+                <td class="small" v-html="s.el.isAutomatic ? formatComment(s.el.comment) : s.el.comment"></td>
+                <td>
+                    <span v-if="s.el.isHandled" class="badge bg-success">
+                        Case closed
+                    </span>
+                    <template v-else>
+                        <a
+                            v-if="allowQueue && canBeInQueue(s.el)"
+                            href="#"
+                            class="badge bg-light text-primary border border-primary m-1"
+                            @click.prevent="startQueue(s.el)"
+                        >
+                            <Icon v="play" />
+                            Start a moderation queue here
+                        </a>
+                        <a
+                            v-if="allowResolving"
+                            href="#"
+                            class="badge bg-light text-success border border-success m-1"
+                            @click.prevent="handleReport(s.el.id)"
+                        >
+                            <Icon v="thumbs-up" />
+                            I checked the profile, it's OK.
+                        </a>
+                    </template>
+                </td>
+                <td v-if="s.el.snapshot">
+                    <a
+                        href="#"
+                        class="badge bg-info"
+                        @click.prevent="$alertRaw(s.el.snapshot)"
                     >
-                        <Icon v="play"/>
-                        Start a moderation queue here
+                        <Icon v="camera-polaroid" />
+                        Snapshot
                     </a>
-                    <a v-if="allowResolving" href="#" class="badge bg-light text-success border border-success m-1"
-                       @click.prevent="handleReport(s.el.id)"
-                    >
-                        <Icon v="thumbs-up"/>
-                        I checked the profile, it's OK.
-                    </a>
-                </template>
-            </td>
-            <td v-if="s.el.snapshot">
-                <a href="#" class="badge bg-info"
-                   @click.prevent="$alertRaw(s.el.snapshot)"
-                >
-                    <Icon v="camera-polaroid"/>
-                    Snapshot
-                </a>
-            </td>
-        </template></template>
+                </td>
+            </template>
+        </template>
     </Table>
 </template>
 
 <script>
 export default {
     props: {
-        abuseReports: {required: true},
-        allowResolving: {type: Boolean},
-        allowQueue: {type: Boolean},
+        abuseReports: { required: true },
+        allowResolving: { type: Boolean },
+        allowQueue: { type: Boolean },
     },
     methods: {
         formatComment(comment) {
             return comment
                 .split(', ')
-                .map(x => x.replace(/^(.*) \((.*)\)$/, '<dfn title="$2">$1</dfn>'))
+                .map((x) => x.replace(/^(.*) \((.*)\)$/, '<dfn title="$2">$1</dfn>'))
                 .join(', ');
         },
         async handleReport(id) {
             // await this.$confirm('Are you sure you want to mark this report as handled?', 'success');
             await this.$post(`/admin/reports/handle/${id}`);
-            this.abuseReports = this.abuseReports.map(r => {
-                if (r.id === id) { r.isHandled = true; }
+            this.abuseReports = this.abuseReports.map((r) => {
+                if (r.id === id) {
+                    r.isHandled = true;
+                }
                 return r;
             });
         },
         canBeInQueue(report) {
-            return report.profiles && report.profiles.split(',').includes(this.config.locale)
+            return report.profiles && report.profiles.split(',').includes(this.config.locale);
         },
         startQueue(report) {
-            localStorage.setItem('moderationQueue', [...new Set(this.abuseReports.filter(r => this.canBeInQueue(r)).map(r => r.susUsername))]);
+            localStorage.setItem('moderationQueue', [...new Set(this.abuseReports.filter((r) => this.canBeInQueue(r)).map((r) => r.susUsername))]);
             localStorage.setItem('moderationQueueCaret', report.susUsername);
-            this.$router.push('/@' + report.susUsername);
+            this.$router.push(`/@${report.susUsername}`);
         },
-    }
+    },
 };
 </script>

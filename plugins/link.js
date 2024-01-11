@@ -92,8 +92,10 @@ export default {
             };
         },
         beautifyLink(link, expand = false, verifiedBy = undefined, metadata = undefined) {
-            for (let name in LINK_PROVIDERS) {
-                if (!LINK_PROVIDERS.hasOwnProperty(name)) { continue; }
+            for (const name in LINK_PROVIDERS) {
+                if (!LINK_PROVIDERS.hasOwnProperty(name)) {
+                    continue;
+                }
                 const provider = LINK_PROVIDERS[name];
                 if (provider.regex) {
                     const m = link.match(provider.regex);
@@ -108,14 +110,14 @@ export default {
                     return {
                         ...provider,
                         text: clearUrl(link),
-                    }
+                    };
                 }
             }
 
             return {
                 icon: [metadata?.favicon, 'globe-europe'],
                 text: clearUrl(link),
-            }
-        }
+            };
+        },
     },
-}
+};

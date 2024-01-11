@@ -11,20 +11,20 @@ export default class Compressor {
 
         const compressed = [];
         let stack = [];
-        for (let i in dataRest) {
+        for (const i in dataRest) {
             if (dataRest[i] === baseRest[i]) {
                 stack.push(dataRest[i]);
                 continue;
             }
 
             if (stack.length) {
-                compressed.push('!' + stack.length);
+                compressed.push(`!${stack.length}`);
             }
             stack = [];
             compressed.push(dataRest[i]);
         }
         if (stack.length) {
-            compressed.push('!' + stack.length);
+            compressed.push(`!${stack.length}`);
         }
 
         return [dataFirst, ...compressed];
@@ -37,8 +37,8 @@ export default class Compressor {
 
         const uncompressed = [];
         let i = 0;
-        for (let piece of data) {
-            const m = piece.match(/^!(\d+)$/)
+        for (const piece of data) {
+            const m = piece.match(/^!(\d+)$/);
             if (!m) {
                 uncompressed.push(piece);
                 i++;
@@ -46,7 +46,7 @@ export default class Compressor {
             }
 
             let skipped = parseInt(m[1]);
-            while(skipped--) {
+            while (skipped--) {
                 uncompressed.push(base[i]);
                 i++;
             }

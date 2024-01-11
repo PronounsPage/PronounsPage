@@ -14,7 +14,7 @@ export const state = () => ({
     adPlaceholdersVisible: false,
     reducedItems: false,
     accounts: {},
-})
+});
 
 export const mutations = {
     setToken(state, token) {
@@ -69,15 +69,17 @@ export const mutations = {
     translationPause(state) {
         state.translationMode = false;
     },
-    translate(state, {key, newValue}) {
+    translate(state, { key, newValue }) {
         if (newValue !== translator.get(key)) {
-            const translationChanges = {...state.translationChanges};
+            const translationChanges = { ...state.translationChanges };
             translationChanges[key] = newValue;
             state.translationChanges = translationChanges;
         } else {
             state.translationChanges = buildDict(function* (that) {
                 for (const k in that) {
-                    if (!that.hasOwnProperty(k)) { continue; }
+                    if (!that.hasOwnProperty(k)) {
+                        continue;
+                    }
                     if (k !== key) {
                         yield [k, that[k]];
                     }
@@ -103,4 +105,4 @@ export const mutations = {
     setAccounts(state, accounts) {
         state.accounts = accounts;
     },
-}
+};

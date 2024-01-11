@@ -2,34 +2,36 @@ import translator from './translator.js';
 
 // TODO make generic
 const census_groups = {
-    'location_poland': 'Osoby mieszkające w Polsce',
-    'location_abroad': 'Osoby mieszkające za granicą',
-    'agab_f': 'Osoby o płci przypisanej przy urodzeniu żeńskiej',
-    'agab_m': 'Osoby o płci przypisanej przy urodzeniu męskiej',
-}
+    location_poland: 'Osoby mieszkające w Polsce',
+    location_abroad: 'Osoby mieszkające za granicą',
+    agab_f: 'Osoby o płci przypisanej przy urodzeniu żeńskiej',
+    agab_m: 'Osoby o płci przypisanej przy urodzeniu męskiej',
+};
 
 const census_comparisons = {
-    'by_location': 'Podział ze względu na miejsce zamieszkania',
-    'by_agab': 'Podział ze względu na płeć przypisaną przy urodzeniu',
-}
+    by_location: 'Podział ze względu na miejsce zamieszkania',
+    by_agab: 'Podział ze względu na płeć przypisaną przy urodzeniu',
+};
 
 let jsons = undefined;
 
 const mainPlusDetails = (dict, wide) => (_, content) => {
     return `
         <div class="${wide ? 'wide-escape' : ''}">
-            <p>${content.replace(/%group%/g, 'general').replace(/<iframe class="graph" /g, '<iframe class="graph border" ')}</p>`
-            + Object.keys(dict).map(group => `
+            <p>${content.replace(/%group%/g, 'general').replace(/<iframe class="graph" /g, '<iframe class="graph border" ')}</p>${
+    Object.keys(dict).map((group) => `
                 <details class="border mb-3">
                     <summary class="bg-light px-2 py-1" onclick="this.parentElement.querySelector('iframe.graph').contentDocument.location.reload()">${dict[group]}</summary>
                     <div class="border-top p-md-3 bg-white">${content.replace(/%group%/g, group)}</div>
-                </details>`
-            ).join('\n') +
-        `</div>`;
-}
+                </details>`)
+        .join('\n')
+}</div>`;
+};
 
 const fetchJson = (_, filename, key) => {
-    if (jsons === undefined) { jsons = JSON.parse(process.env.JSONS); }
+    if (jsons === undefined) {
+        jsons = JSON.parse(process.env.JSONS);
+    }
     let c = jsons[filename];
     // terrible conventions, i know… i'm so tired…
     let explicitSign = false;
@@ -42,7 +44,7 @@ const fetchJson = (_, filename, key) => {
         absolute = true;
         key = key.substring(1);
     }
-    for (let part of key.split('.')) {
+    for (const part of key.split('.')) {
         c = c[part];
         if (c === undefined) {
             return `<span class="badge bg-danger text-white">item "${part}" is undefined (file ${filename})</span>`;
@@ -53,13 +55,13 @@ const fetchJson = (_, filename, key) => {
             c = Math.abs(c);
         }
         if (explicitSign && c > 0) {
-            c = '+' + c;
+            c = `+${c}`;
         }
         // TODO make generic
         c = c.toString().replace('.', ',');
     }
     return c;
-}
+};
 
 const generateToC = (content) => (_) => {
     const tags = [];
@@ -67,17 +69,27 @@ const generateToC = (content) => (_) => {
     let needsClosing = false;
     for (let [, level, id, title] of content.matchAll(/<h([2-6]) id="([^"]+)">([^<]+)<\/h\1>/g)) {
         level = parseInt(level);
-        while (level < curentLevel) { tags.push('</li>'); tags.push('</ul>'); curentLevel--; }
-        while (level > curentLevel) { tags.push('<ul>'); curentLevel++; needsClosing = false; }
-        if (needsClosing) { tags.push('</li>'); }
+        while (level < curentLevel) {
+            tags.push('</li>'); tags.push('</ul>'); curentLevel--;
+        }
+        while (level > curentLevel) {
+            tags.push('<ul>'); curentLevel++; needsClosing = false;
+        }
+        if (needsClosing) {
+            tags.push('</li>');
+        }
         tags.push('<li>');
         tags.push(`<a href="#${id}">`);
         tags.push(title);
-        tags.push(`</a>`);
+        tags.push('</a>');
         needsClosing = true;
     }
-    while (curentLevel < 2) { tags.push('</li>'); tags.push('</ul>'); curentLevel--; needsClosing = false;}
-    if (needsClosing) { tags.push('</li>'); }
+    while (curentLevel < 2) {
+        tags.push('</li>'); tags.push('</ul>'); curentLevel--; needsClosing = false;
+    }
+    if (needsClosing) {
+        tags.push('</li>');
+    }
 
     return `
         <div class="alert alert-light border">
@@ -85,11 +97,11 @@ const generateToC = (content) => (_) => {
             <ul class="mb-0">${tags.join('')}</ul>
         </div>
     `;
-}
+};
 
 export default async function parseMarkdown(markdown) {
     try {
-        let content = '<div>' +
+        let content = `<div>${
             markdown
                 .replace(/<table>/g, '<div class="table-responsive"><table class="table table-striped small">')
                 .replace(/<\/table>/g, '</table></div>')
@@ -113,7 +125,7 @@ export default async function parseMarkdown(markdown) {
                 .replace(/<h1 id="🏳️🌈-/g, '<h1 id="') // license header
                 .replace(/{wide_table}/g, '<div class="table-wide table-responsive my-5 headers-nowrap">')
                 .replace(/{\/wide_table}/g, '</div>')
-            + '</div>'
+        }</div>`
         ;
         content = content.replace(/{table_of_contents}/g, generateToC(content));
 
@@ -123,7 +135,7 @@ export default async function parseMarkdown(markdown) {
         const img = imgMatch ? imgMatch[1] : null;
         let intro = [];
 
-        for (let introMatch of content.matchAll(/<p[^>]*>(.+?)<\/p>/gms)) {
+        for (const introMatch of content.matchAll(/<p[^>]*>(.+?)<\/p>/gms)) {
             const p = introMatch[1].replace(/(<([^>]+)>)/ig, '').replace(/\s+/g, ' ');
             intro = [...intro, ...p.split(' ')];
         }
@@ -133,7 +145,7 @@ export default async function parseMarkdown(markdown) {
             img,
             intro: intro.length ? intro.slice(0, 24).join(' ') : null,
             content,
-        }
+        };
     } catch {
         return {
             content: null,

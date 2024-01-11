@@ -1,21 +1,21 @@
 <template>
     <ul>
-        <li v-for="(el, i) in values" :class="itemClass" v-if="allShown || i < showLimit">
-            <slot v-bind:el="el" v-bind:i="i">
+        <li v-for="(el, i) in values" v-if="allShown || i < showLimit" :class="itemClass">
+            <slot :el="el" :i="i">
                 {{ el }}
             </slot>
         </li>
         <li v-show="!allShown && hiddenCount > 0" :class="[itemClass, 'small']">
             <span v-if="isStatic">
-                <Icon v="plus-circle"/>
-                <T :params="{count: hiddenCount}">profile.expendableList.more</T>
+                <Icon v="plus-circle" />
+                <T :params="{ count: hiddenCount }">profile.expendableList.more</T>
             </span>
             <a v-else href="#" @click.prevent="allShown = true">
-                <Icon v="plus-circle"/>
-                <T :params="{count: hiddenCount}">profile.expendableList.more</T>
+                <Icon v="plus-circle" />
+                <T :params="{ count: hiddenCount }">profile.expendableList.more</T>
                 <template v-if="!(itemClass || '').includes('list-inline-item')">
-                    <br/>
-                    <Icon v="spacer"/>
+                    <br>
+                    <Icon v="spacer" />
                 </template>
                 <T>profile.expendableList.show</T>
             </a>
@@ -24,13 +24,13 @@
 </template>
 
 <script>
-import {mapState} from "vuex";
+import { mapState } from 'vuex';
 
 export default {
     props: {
         values: { required: true },
         limit: { required: true },
-        reducedLimit: { 'default': 4 },
+        reducedLimit: { default: 4 },
         isStatic: { type: Boolean },
         expand: { type: Boolean },
         itemClass: {},
@@ -38,11 +38,34 @@ export default {
     data() {
         return this.calcData();
     },
+    watch: {
+        expand(v) {
+            if (v) {
+                this.allShown = true;
+            }
+        },
+        reducedItems() {
+            for (const [key, value] of Object.entries(this.calcData())) {
+                this[key] = value;
+            }
+        },
+    },
+    mounted() {
+        // not sure why that's necessary, but screw it…
+
+        if (!process.client) {
+            return;
+        }
+
+        for (const [key, value] of Object.entries(this.calcData())) {
+            this[key] = value;
+        }
+    },
     methods: {
         calcData() {
             let showLimit = this.values.length;
             let hiddenCount = 0;
-            const limit = (this.reducedItems === undefined || this.reducedItems) ? this.reducedLimit : this.limit;
+            const limit = this.reducedItems === undefined || this.reducedItems ? this.reducedLimit : this.limit;
 
             if (this.values.length > limit) {
                 showLimit = limit;
@@ -57,34 +80,13 @@ export default {
                 allShown: this.expand,
                 showLimit,
                 hiddenCount,
-            }
+            };
         },
-    },
-    mounted() {
-        // not sure why that's necessary, but screw it…
-
-        if (!process.client) { return; }
-
-        for (let [key, value] of Object.entries(this.calcData())) {
-            this[key] = value;
-        }
-    },
-    watch: {
-        expand(v) {
-            if (v) {
-                this.allShown = true;
-            }
-        },
-        reducedItems() {
-            for (let [key, value] of Object.entries(this.calcData())) {
-                this[key] = value;
-            }
-        }
     },
     computed: {
         ...mapState([
             'reducedItems',
         ]),
-    }
-}
+    },
+};
 </script>

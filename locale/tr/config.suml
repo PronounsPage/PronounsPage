@@ -118,7 +118,7 @@ profile:
     defaultWords:
         -
             header: ~
-            values: ['[saygı ifadesi yok]',  'yoldaş']
+            values: ['[saygı ifadesi yok]', 'yoldaş']
         -
             header: ~
             values: ['kişi', 'adam', 'kadın', 'bayan', 'kanka', 'erkek', 'kız', 'ahbap', 'dost', 'aga', 'aşko', 'kardeş']

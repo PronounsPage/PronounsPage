@@ -3,32 +3,32 @@ import jwt from 'jsonwebtoken';
 const getAppleClientSecret = () => {
     const headers = {
         kid: process.env.APPLE_KEY_ID,
-        typ: undefined
-    }
+        typ: undefined,
+    };
     const claims = {
-        'iss': process.env.APPLE_TEAM_ID,
-        'aud': 'https://appleid.apple.com',
-        'sub': process.env.APPLE_CLIENT_ID,
-    }
+        iss: process.env.APPLE_TEAM_ID,
+        aud: 'https://appleid.apple.com',
+        sub: process.env.APPLE_CLIENT_ID,
+    };
     return jwt.sign(claims, process.env.APPLE_PRIVATE_KEY, {
         algorithm: 'ES256',
         header: headers,
-        expiresIn: '180d'
+        expiresIn: '180d',
     });
-}
+};
 
 function appleIsEnabled() {
     const conditions = [
-        "APPLE_CLIENT_ID",
-        "APPLE_TEAM_ID",
-        "APPLE_KEY_ID",
-        "APPLE_PRIVATE_KEY"
+        'APPLE_CLIENT_ID',
+        'APPLE_TEAM_ID',
+        'APPLE_KEY_ID',
+        'APPLE_PRIVATE_KEY',
     ];
-    let unavailable = [];
+    const unavailable = [];
     for (const condition of conditions) {
         const value = process.env[condition];
         // Checks if the value is not a string or empty
-        if (typeof value !== "string" || value.length < 1 || value.trim().length < 1) {
+        if (typeof value !== 'string' || value.length < 1 || value.trim().length < 1) {
             unavailable.push(condition);
         }
     }
@@ -36,7 +36,7 @@ function appleIsEnabled() {
         return true;
     }
     if (unavailable.length === conditions.length) {
-        console.log("Apple authentication is disabled - provide the APPLE_CLIENT_ID, APPLE_TEAM_ID, and APPLE_PRIVATE_KEY to enable these");
+        console.log('Apple authentication is disabled - provide the APPLE_CLIENT_ID, APPLE_TEAM_ID, and APPLE_PRIVATE_KEY to enable these');
     } else {
         console.warn(`Apple authentication is disabled because all required environment values were not provided (missing: ${unavailable.join(', ')})`);
     }
@@ -64,7 +64,7 @@ export const config = {
         key: process.env.FACEBOOK_KEY,
         secret: process.env.FACEBOOK_SECRET,
         callback: '/api/user/social/facebook',
-        profile_url: 'https://graph.facebook.com/me?fields=email,name,picture'
+        profile_url: 'https://graph.facebook.com/me?fields=email,name,picture',
     },
     google: {
         key: process.env.GOOGLE_KEY,
@@ -80,7 +80,7 @@ export const config = {
     // non-grant, but things break if it's not there
     mastodon: {},
     indieauth: {},
-}
+};
 
 if (enableApple) {
     config.apple = {
@@ -95,7 +95,7 @@ if (enableApple) {
             response_type: 'code id_token',
             response_mode: 'form_post',
         },
-    }
+    };
 }
 
 export const handlers = {
@@ -107,7 +107,7 @@ export const handlers = {
             avatar: r.profile.profile_image_url_https.replace('_normal', '_400x400'),
             access_token: r.access_token,
             access_secret: r.access_secret,
-        }
+        };
     },
     facebook(r) {
         return {
@@ -117,7 +117,7 @@ export const handlers = {
             avatar: r.profile.picture.data.url,
             access_token: r.access_token,
             access_secret: r.access_secret,
-        }
+        };
     },
     google(r) {
         return {
@@ -127,18 +127,18 @@ export const handlers = {
             avatar: r.profile.picture,
             access_token: r.access_token,
             access_secret: r.access_secret,
-        }
+        };
     },
     discord(r) {
         return {
             id: r.profile.id,
             email: r.profile.email,
             name: r.profile.username,
-            username: r.profile.username + '#' + r.profile.discriminator,
+            username: `${r.profile.username}#${r.profile.discriminator}`,
             avatar: `https://cdn.discordapp.com/avatars/${r.profile.id}/${r.profile.avatar}`,
             access_token: r.access_token,
             access_secret: r.access_secret,
-        }
+        };
     },
     mastodon(r) {
         const acct = `${r.profile.username}@${r.instance}`;
@@ -155,19 +155,19 @@ export const handlers = {
     indieauth(r) {
         return {
             id: r.profile.me,
-            email: 'indieauth@' + r.profile.domain,
+            email: `indieauth@${r.profile.domain}`,
             name: r.profile.domain,
             instance: r.instance,
-        }
+        };
     },
     apple(r) {
-        const payload = r.jwt.id_token.payload
+        const payload = r.jwt.id_token.payload;
         return {
             id: payload.email,
             email: payload.email_verified ? payload.email : null,
             name: payload.email,
         };
-    }
+    },
 };
 
 export const lookup = {
@@ -177,4 +177,4 @@ export const lookup = {
     indieauth: ['instance'],
     mastodon: ['name', 'id'],
     twitter: ['name'],
-}
+};

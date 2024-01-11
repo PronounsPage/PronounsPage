@@ -1,8 +1,11 @@
 <template>
-    <a :class="['mr-2', !pronunciation ? 'disabled' : '']" dir="ltr"
-       :href="pronunciationLink" @click.prevent="pronounce()"
+    <a
+        :class="['mr-2', !pronunciation ? 'disabled' : '']"
+        dir="ltr"
+        :href="pronunciationLink"
+        @click.prevent="pronounce()"
     >
-        <Icon v="volume"/><sub v-if="name">{{ name }}</sub>
+        <Icon v="volume" /><sub v-if="name">{{ name }}</sub>
     </a>
 </template>
 
@@ -41,5 +44,5 @@ export default {
             sound.play();
         },
     },
-}
+};
 </script>

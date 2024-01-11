@@ -1,11 +1,11 @@
 import { fallbackAvatar, gravatar, now } from '../src/helpers.js';
-import SQL from "sql-template-strings";
+import SQL from 'sql-template-strings';
 
 
 const fromPayload = (payloadJson) => {
     const payload = JSON.parse(payloadJson);
     return payload.avatarCopy || payload.avatar;
-}
+};
 
 export default async (db, user) => {
     if (user.avatarSource && user.avatarSource.startsWith('https://')) {
@@ -21,11 +21,11 @@ export default async (db, user) => {
             WHERE type = ${user.avatarSource}
             AND userId = ${user.id}
             AND (validUntil IS NULL OR validUntil > ${now()})
-        `)
+        `);
         if (auth) {
             return fromPayload(auth.payload);
         }
     }
 
     return fallbackAvatar(user);
-}
+};

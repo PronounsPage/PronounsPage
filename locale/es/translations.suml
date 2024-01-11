@@ -929,7 +929,7 @@ terms:
                 misogyny: 'misoginia'
                 harassment: 'acoso'
                 impersonation: 'suplantación de identidad'
-                selfHarm: 'encouraging self-harm and/or suicide'  # TODO
+                selfHarm: 'encouraging self-harm and/or suicide' # TODO
                 childPornography: 'pornografía infantil'
                 unlawfulConduct: 'conducta ilegal'
                 misinformation: 'desinformación'
@@ -1230,7 +1230,7 @@ calendar:
         trans_visibility_day: 'Día de la Visibilidad {/terminologia#transgender=Trans}'
         zero_discrimination_day: 'Día de la Cero Discriminación'
         arospec_week: 'Semana de la Conciencia del Espectro {/terminologia#aromantic=Arromántico}'
-        asexual_week: 'Semana de la Visibilidad {/terminologia#asexual=Asexual}'  # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
+        asexual_week: 'Semana de la Visibilidad {/terminologia#asexual=Asexual}' # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
         bisexual_week: 'Semana de la Conciencia {/terminologia#bisexual=Bisexual}'
         pronouns_day: 'Día de los Pronombres'
         trans_week: 'Semana de la Conciencia {/terminologia#transgender=Transgénero}'

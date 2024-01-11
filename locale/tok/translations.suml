@@ -318,8 +318,6 @@ profile:
     flagsCustomWarning: 'This flag has been uploaded by a user. The team of pronouns.page is not responsible for it.'
     flagsAsterisk: 'nasin ni li nasa ala, taso sitelen ona li lon tan ni: ken la jan li nasa lon ijo ante li nasa ala lon ni, sama ni: jan meli li olin mije li tonsi.'
     links: 'lipu ante'
-    linksRecommended: 'We recommend linking to'
-    column: 'Column'
     opinions:
         header: 'sitelen pilin'
         description: 'sona…'
@@ -351,11 +349,6 @@ profile:
     edit: 'o ante'
     delete: 'Delete'
     deleteConfirm: 'Are you sure you want to delete this card?'
-    editor:
-        header: 'Card editor'
-        save: 'Save your card'
-        defaults: 'Restore defaults'
-        propagate: 'Propagate this change to your cards in all languages'
     opinion:
         yes: 'pona a'
         jokingly: 'lon musi taso'
@@ -494,7 +487,7 @@ terms:
     header: 'lipu lawa'
     lastUpdate: 'lipu ni li kama ante lon tenpo'
     consent: 'sina kama lon ilo la {/lawa=nasin lawa mi} li pona tawa sina.'
-    #you can leave the terms untranslated, or translate it (copy it from the English version) and include the following disclaimer:
+    # you can leave the terms untranslated, or translate it (copy it from the English version) and include the following disclaimer:
     translationDisclaimer: >
         {https://en.pronouns.page/terms=lipu lawa lon} li toki Inli.
         ona taso li lawa.
@@ -919,7 +912,7 @@ calendar:
         trans_visibility_day: 'International Trans Day of Visibility'
         zero_discrimination_day: 'Zero Discrimination Day'
         arospec_week: 'Aromantic Spectrum Awareness Week'
-        asexual_week: 'Asexual Awareness Week'  # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
+        asexual_week: 'Asexual Awareness Week' # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
         bisexual_week: 'Bisexual Awareness Week'
         pronouns_day: 'Pronouns Day'
         trans_week: 'Trans Awareness Week'

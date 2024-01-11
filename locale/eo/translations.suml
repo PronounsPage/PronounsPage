@@ -411,7 +411,7 @@ contact:
             gender neutral and nonbinary language.
             We also support actions towards equality and social justice.
         extra: []
-        logo: 'Logo of the collective is a combination of the transgender symbol and a speech bubble that symbolises language.'  # TODO
+        logo: 'Logo of the collective is a combination of the transgender symbol and a speech bubble that symbolises language.' # TODO
         members: 'Nunaj membroj'
         member: 'Member of the collective'
         blog: 'Blogo'
@@ -459,7 +459,7 @@ support:
     description: >
         If you want to chip in for the server, domains, stickers etc., or simply buy the authors a beer,
         you can use the links below:
-    bankAccount: 'Bank transfer'  # TODO
+    bankAccount: 'Bank transfer' # TODO
 
 user:
     header: 'Konto'
@@ -492,12 +492,12 @@ user:
     account:
         changeUsername:
             header: 'Uzantnomo'
-            action: 'Ŝanĝi'  # TODO more explicitly "Change username"
+            action: 'Ŝanĝi' # TODO more explicitly "Change username"
             invalid: 'Username must be between 4 and 16 characters long and can only contain numbers, letters, dots, hyphens and underscore.'
             taken: 'La uzantnomo jam estas uzata.'
         changeEmail:
             header: 'Retpoŝtadreso'
-            action: 'Ŝanĝi'  # TODO more explicitly "Change email"
+            action: 'Ŝanĝi' # TODO more explicitly "Change email"
             invalid: 'Nevalida retpoŝtadreso.'
             taken: 'La retpoŝtadreso jam estas uzata.'
     logout: 'Elsaluti'
@@ -638,7 +638,7 @@ terms:
     consent: 'By registering you''re accepting the {/terms=Terms of Service}.'
 
 privacy:
-    header: 'Privacy Policy'  # TODO
+    header: 'Privacy Policy' # TODO
 
 admin:
     header: 'Team panel'
@@ -874,7 +874,7 @@ calendar:
         trans_visibility_day: 'International {/terminology#transgender=Trans} Day of Visibility'
         zero_discrimination_day: 'Zero Discrimination Day'
         arospec_week: '{/terminology#aromantic%20spectrum=Aromantic Spectrum} Awareness Week'
-        asexual_week: '{/terminology#asexual=Asexual} Awareness Week'  # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
+        asexual_week: '{/terminology#asexual=Asexual} Awareness Week' # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
         bisexual_week: '{/terminology#bisexual=Bisexual} Awareness Week'
         pronouns_day: 'Pronouns Day'
         trans_week: '{/terminology#transgender=Trans} Awareness Week'

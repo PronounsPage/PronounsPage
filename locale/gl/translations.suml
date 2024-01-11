@@ -384,7 +384,7 @@ support:
     description: >
         Se você quiser de doar para o servidor, os domínios, stickers etc., ou simplemente comprar uma cerveja para ês autores,
         podem usar as ligações seguintes:
-    bankAccount: 'Bank transfer'  # TODO
+    bankAccount: 'Bank transfer' # TODO
 
 user:
     header: 'Conta'
@@ -394,7 +394,7 @@ user:
         # TODO
         # help: 'To log in or create an account you can either use the social media buttons or enter your email in the field below and then confirm the code you will have received in your mailbox.'
         placeholder: 'E-mail (ou nome de usuarie, se já está registrade)'
-        action: 'Iniciar sessão'  # TODO 'Log in / register'
+        action: 'Iniciar sessão' # TODO 'Log in / register'
         emailSent: 'Te enviamos um email <strong>%email%</strong> com um código de 6 dígitos. Digite aqui. O código é pode ser usado apenas uma vez e é válido por 15 minutos.'
         userNotFound: 'Usuarie não encontrade.'
         email:
@@ -418,12 +418,12 @@ user:
     account:
         changeUsername:
             header: 'Nome do usuárie'
-            action: 'Mude'  # TODO more explicitly "Change username"
+            action: 'Mude' # TODO more explicitly "Change username"
             invalid: 'O nome de usuárie deve ter entre 4 e 16 caracteres e só pode conter números, letras, pontos, traços e sublinhados.'
             taken: 'Este nome de usuárie já está em uso.'
         changeEmail:
             header: 'Endereço de e-mail'
-            action: 'Mude'  # TODO more explicitly "Change email"
+            action: 'Mude' # TODO more explicitly "Change email"
             invalid: 'Endereço de e-mail inválido.'
             taken: 'Este endereço já está em uso.'
     logout: 'Fechar sessão'
@@ -488,7 +488,7 @@ profile:
         header: 'Editor de cartões'
         save: 'Salve o cartão'
         defaults: 'Restaurar valores padrão'
-        propagate: 'Propagate this change to your cards in all languages'  # TODO
+        propagate: 'Propagate this change to your cards in all languages' # TODO
     opinion:
         yes: 'Sim'
         jokingly: 'É brincadeira'
@@ -566,7 +566,7 @@ terms:
     consent: 'Ao se registrar, você aceita os {/terinos=Termos de Serviço}.'
 
 privacy:
-    header: 'Privacy Policy'  # TODO
+    header: 'Privacy Policy' # TODO
 
 admin:
     header: 'Panel de Admins'
@@ -615,7 +615,7 @@ captcha:
 
 mode:
     light: 'Modo claro'
-    automatic: 'Automatic'  # TODO
+    automatic: 'Automatic' # TODO
     dark: 'Modo escuro'
 
 ban:
@@ -801,7 +801,7 @@ calendar:
         trans_visibility_day: 'Dia Internacional da Visibilidade Trans'
         zero_discrimination_day: 'Dia de Discriminação Zero'
         arospec_week: 'Semana da Consciência do Espectro Arromântico'
-        asexual_week: 'Semana da Visibilidade e Orgulho Assexual'  # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
+        asexual_week: 'Semana da Visibilidade e Orgulho Assexual' # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
         bisexual_week: 'Semana da Consciência Bissexual'
         pronouns_day: 'Dia dos Pronomes'
         trans_week: 'Semana da Consciência Trans'

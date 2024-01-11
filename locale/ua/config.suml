@@ -40,40 +40,40 @@ pronouns:
                 header: 'Зміна суб''єкта речення'
                 normative: true
                 examples:
-                    - [ 'почула дзвінок від телефону', 'телефон задзвонив' ]
-                    - [ 'я дуже злякався феєрверку', 'феєрверк мене дуже налякав' ]
-                    - [ 'потрібно, щоб ти пішов у магазин', 'тобі треба сходити в магазин' ]
+                    - ['почула дзвінок від телефону', 'телефон задзвонив']
+                    - ['я дуже злякався феєрверку', 'феєрверк мене дуже налякав']
+                    - ['потрібно, щоб ти пішов у магазин', 'тобі треба сходити в магазин']
             -
                 header: 'Пасивний стан'
                 normative: true
                 examples:
-                    - [ 'я загубив свій телефон', 'мій телефон загубився' ]
-                    - [ 'я знайшла свій телефон', 'мій телефон знайшовся' ]
+                    - ['я загубив свій телефон', 'мій телефон загубився']
+                    - ['я знайшла свій телефон', 'мій телефон знайшовся']
             -
                 header: 'невизначено-особисті пропозиції'
                 normative: true
                 examples:
-                    - [ 'жінка в офісі мені сказала', 'в офісі мені сказали' ]
+                    - ['жінка в офісі мені сказала', 'в офісі мені сказали']
             -
                 header: 'Логічний підмет в давальному відмінку'
                 normative: true
                 Examples:
-                    - [ 'я відчула сором', 'мені стало соромно' ]
-                    - [ 'я зробив', 'мені вдалося зробити' ]
-                    - [ 'я замерзла', 'мені стало холодно' ]
+                    - ['я відчула сором', 'мені стало соромно']
+                    - ['я зробив', 'мені вдалося зробити']
+                    - ['я замерзла', 'мені стало холодно']
             -
                 header: 'Нейтральні іменники'
                 normative: true
                 examples:
-                    - [ 'просимо Вас прийти до школи з мамою чи татом', 'просимо Вас прийти до школи з опікуном' ]
-                    - [ 'журналисти ЗМІ', 'редакция ЗМІ' ]
-                    - [ 'вони, як брати та сестри',  'вони, як суродженці']
+                    - ['просимо Вас прийти до школи з мамою чи татом', 'просимо Вас прийти до школи з опікуном']
+                    - ['журналисти ЗМІ', 'редакция ЗМІ']
+                    - ['вони, як брати та сестри', 'вони, як суродженці']
             -
                 header: 'Скорочення'
                 normative: true
                 examples:
-                    - [ 'Гліб Сірко', 'Г. Сірко' ]
-                    - [ 'Іван Іванович Іванов', 'І. І. Іванов' ]
+                    - ['Гліб Сірко', 'Г. Сірко']
+                    - ['Іван Іванович Іванов', 'І. І. Іванов']
     others: 'Інші займенники'
     threeForms: true
 
@@ -138,7 +138,7 @@ english:
                     many nonbinary people decide to simply use “he” ({/він=”він”}) or “she” ({/вона=”вона”})
                     – either the same as their gender assigned at birth or the opposite.
                     That doesn't make them any less nonbinary! Pronouns ≠ gender.
-            table: {on: 'Masculine', ona: 'Feminine'}
+            table: { on: 'Masculine', ona: 'Feminine' }
         -
             name: 'Neutrative forms'
             description:
@@ -158,7 +158,7 @@ english:
                     There's one more issue with neuter, though: it is neutral in nominative (the “who?”),
                     but in other cases (the “whose?”, “whom?”, etc.) it falls back to being identical to masculine forms.
                     That's why some people mix multiple forms, for instance using neuter verbs, yet feminine pronouns, etc.
-            table: {воно: 'Neutrative', воно/її: 'Neutrative with female declension'}
+            table: { воно: 'Neutrative', воно/її: 'Neutrative with female declension' }
         -
             name: 'Plural forms'
             description:
@@ -172,7 +172,7 @@ english:
                     Unlike the English “singular they”, which only requires changing the third person form,
                     In Ukrainian this requires plural forms to be used also in first and second person.
 
-            table: {вони: 'Plural forms'}
+            table: { вони: 'Plural forms' }
         -
             name: 'Placeholder forms'
             description:
@@ -188,7 +188,7 @@ english:
                     even to listeners unfamiliar with the concept of nonbinary.
                     The main disadvantage is that in most cases they are only usable in writing,
                     while being hard or impossible to pronounce.
-            table: {він/вона: ''}
+            table: { він/вона: '' }
         -
             name: 'Interchangeable forms'
             description:
@@ -252,7 +252,7 @@ user:
     enabled: true
     route: 'account'
     termsRoute: 'terms'
-    privacyRoute: 'privacy'  # TODO
+    privacyRoute: 'privacy' # TODO
 
 profile:
     enabled: true

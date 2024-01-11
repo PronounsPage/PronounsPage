@@ -13,12 +13,12 @@ router.get('/pronounce/:voice/:pronunciation', handleErrorAsync(async (req, res)
     const text = Base64.decode(req.params.pronunciation);
 
     if (!text || text.length > 256) {
-        return res.status(404).json({error: 'Not found'});
+        return res.status(404).json({ error: 'Not found' });
     }
 
     const voice = global.config.pronunciation.voices[req.params.voice];
     if (!voice) {
-        return res.status(404).json({error: 'Not found'});
+        return res.status(404).json({ error: 'Not found' });
     }
 
     const s3 = new S3(awsConfig);
@@ -28,7 +28,7 @@ router.get('/pronounce/:voice/:pronunciation', handleErrorAsync(async (req, res)
     const key = `pronunciation/${global.config.locale}-${req.params.voice}/${sha1(ssml)}.mp3`;
 
     try {
-        const s3getResponse = await s3.getObject({Key: key}).promise();
+        const s3getResponse = await s3.getObject({ Key: key }).promise();
         return res.set('content-type', s3getResponse.ContentType).send(s3getResponse.Body);
     } catch {
         const pollyResponse = await polly.synthesizeSpeech({

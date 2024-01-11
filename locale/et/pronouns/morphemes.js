@@ -5,5 +5,5 @@ export default [
     'possessive_pronoun',
     'reflexive',
     'thirdForm',
-    'smallForm'
+    'smallForm',
 ];

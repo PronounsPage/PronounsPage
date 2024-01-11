@@ -1,11 +1,15 @@
 <template>
     <div class="input-group input-group-sm w-auto">
         <span class="input-group-text">/</span>
-        <input class="form-control mw-input" v-model="rawPronunciation" :placeholder="$t('profile.pronunciation.ipa')" maxlength="255"/>
+        <input v-model="rawPronunciation" class="form-control mw-input" :placeholder="$t('profile.pronunciation.ipa')" maxlength="255">
         <span class="input-group-text">/</span>
-        <PronunciationSpeaker v-for="voice in voices" :key="voice"
-                              class="btn btn-outline-secondary"
-                              :pronunciation="value" :voice="voice"/>
+        <PronunciationSpeaker
+            v-for="voice in voices"
+            :key="voice"
+            class="btn btn-outline-secondary"
+            :pronunciation="value"
+            :voice="voice"
+        />
     </div>
 </template>
 

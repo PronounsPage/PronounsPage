@@ -14,8 +14,8 @@ export const contact = {
             url: 'mailto:kontakt@zaimki.pl',
             headline: 'kontakt@zaimki.pl',
         },
-    }
-}
+    },
+};
 
 export const socialLinks = {
     all: {
@@ -80,9 +80,9 @@ export const socialLinks = {
             icon: 'shopping-bag',
             url: 'https://shop.pronouns.page',
             headline: 'shop.pronouns.page',
-        }
+        },
     },
-}
+};
 
 export const COLOURS = {
     mastodon: '#3188d4',
@@ -102,13 +102,13 @@ export const COLOURS = {
     instagram: '#d52a76',
     email: '#18b089',
     faq: '#C71585',
-}
+};
 
 const AVATARS = {
-    'all': 'pronounspage.png',
-    'polish': 'neutratywy.png',
-    'calendar': 'calendarqueer.png',
-}
+    all: 'pronounspage.png',
+    polish: 'neutratywy.png',
+    calendar: 'calendarqueer.png',
+};
 
 const supportLinks = {
     all: {
@@ -129,13 +129,15 @@ const supportLinks = {
             url: 'https://paypal.me/RJNeutralnego',
             headline: 'PayPal',
         },
-    }
-}
+    },
+};
 
 function* getLink(links, group) {
     const featureLinks = links[group] || {};
-    for (let key in featureLinks) {
-        if (!featureLinks.hasOwnProperty(key)) { continue; }
+    for (const key in featureLinks) {
+        if (!featureLinks.hasOwnProperty(key)) {
+            continue;
+        }
         let avatar = AVATARS[group];
         if (featureLinks[key].url.startsWith('mailto:')) {
             avatar = null;
@@ -156,8 +158,8 @@ export function* getContactLinks(config) {
             icon: 'map-marker-question',
             headline: translator.translate('faq.headerLong'),
             group: 'all',
-            colour: COLOURS['faq'],
-        }
+            colour: COLOURS.faq,
+        };
     }
     yield* getLink(contact, 'all');
     if (config.locale === 'pl') {
