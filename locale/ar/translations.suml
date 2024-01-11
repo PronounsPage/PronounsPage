@@ -798,9 +798,8 @@ terms:
     lastUpdate: 'آخر تحديث'
     consent: 'بالتسجيل ، فأنت تقبل {/terms=شروط الخدمة}.'
     translationDisclaimer: >
-        The following text is just an auxiliary translation.
-        The only legally binding version of the Terms of Service is the English one, available
-        {https://en.pronouns.page/terms=here}.
+        النص التالي هو مجرد ترجمة مساعدة. النسخة الوحيدة الملزمة قانونيًا من شروط الخدمة هي النسخة الإنجليزية، وهي متاحة
+        {https://en.pronons.page/terms=هنا}.
     content:
         intro: |
             تحكم شروط الخدمة هذه وصول المستخدم إلى الخدمة المقدمة واستخدامها على الموقع والنطاقات والمجالات الفرعية ذات الصلة، التي تديرها جماعية مجلس اللغة المحايدة للجنس (Neutral Language Council) و Nero 
