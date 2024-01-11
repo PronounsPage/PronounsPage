@@ -8,6 +8,8 @@
 
 
 <script>
+import { Base64 } from 'js-base64';
+
 export default {
     props: {
         pronunciation: { default: null, type: String },
@@ -15,7 +17,7 @@ export default {
     },
     computed: {
         pronunciationLink() {
-            return `/api/pronounce/${this.voice}/${encodeURIComponent(this.pronunciation)}`;
+            return `/api/pronounce/${this.voice}/${Base64.encodeURI(this.pronunciation)}`;
         },
         name() {
             let voices;

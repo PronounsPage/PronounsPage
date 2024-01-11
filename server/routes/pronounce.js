@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import sha1 from 'sha1';
 import { convertPronunciationStringToSsml, handleErrorAsync } from '../../src/helpers.js';
+import { Base64 } from 'js-base64';
 
 import awsConfig from '../aws.js';
 import Polly from 'aws-sdk/clients/polly.js';
@@ -8,8 +9,8 @@ import S3 from 'aws-sdk/clients/s3.js';
 
 const router = Router();
 
-router.get('/pronounce/:voice/:pronunciation(*)', handleErrorAsync(async (req, res) => {
-    const text = req.params.pronunciation;
+router.get('/pronounce/:voice/:pronunciation', handleErrorAsync(async (req, res) => {
+    const text = Base64.decode(req.params.pronunciation);
 
     if (!text || text.length > 256) {
         return res.status(404).json({error: 'Not found'});
