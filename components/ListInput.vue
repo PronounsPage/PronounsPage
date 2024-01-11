@@ -86,7 +86,9 @@ export default {
             this.$emit('input', v);
         },
         add() {
-            this.$emit('input', [...this.value, this.prototype]);
+            // create a deep copy of the prototype
+            const addedItem = JSON.parse(JSON.stringify(this.prototype));
+            this.$emit('input', [...this.value, addedItem]);
             this.$nextTick((_) => {
                 this.$refs.items[this.value.length - 1].querySelector('input,textarea,select').focus();
             });
