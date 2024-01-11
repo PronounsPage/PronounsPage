@@ -8,8 +8,8 @@ import S3 from 'aws-sdk/clients/s3.js';
 
 const router = Router();
 
-router.get('/pronounce/:voice/*', handleErrorAsync(async (req, res) => {
-    const text = req.params[0];
+router.get('/pronounce/:voice/:pronunciation(*)', handleErrorAsync(async (req, res) => {
+    const text = req.params.pronunciation;
 
     if (!text || text.length > 256) {
         return res.status(404).json({error: 'Not found'});
