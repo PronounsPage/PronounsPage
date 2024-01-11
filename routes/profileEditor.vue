@@ -112,11 +112,9 @@
                     </p>
                     <OpinionListInput v-model="names" :prototype="{ value: '', opinion: 'meh', pronunciation: null }"
                         :customOpinions="opinions" :maxitems="128" :maxlength="config.profile.longNames ? 255 : 32">
-                        <!--
                         <template v-slot:additional="s">
                             <PronunciationInput v-model="s.val.pronunciation"/>
                         </template>
-                        -->
                     </OpinionListInput>
                     <InlineMarkdownInstructions v-model="markdown"/>
                     <PropagateCheckbox field="names" :before="beforeChanges.names" :after="names" v-if="otherProfiles > 0" @change="propagateChanged"/>
