@@ -75,6 +75,13 @@ pronouns:
         description: >
             Auch wenn es für manche Menschen sehr wichtig ist, dass bestimmte Pronomen benutzt werden, wenn über sie geredet wird, ist es anderen egal, welche Pronomen für sie verwendet werden.
         options: 'Überprüfe die Optionen [share]{/pronomen=hier}.'
+        group:
+            neutrum:
+                short: 'alle mit Neutrum'
+            neopronomen:
+                short: 'alle Neopronomen'
+            sonderzeichen:
+                short: 'alle mit Sonderzeichen'
     comprehensive:
         simple: 'häufige'
         comprehensive: 'erweitert'
