@@ -1495,7 +1495,7 @@ profile:
         publishArea: 'Opublikuj kontynent w wizytówce'
         publishLocation: 'Opublikuj obszar w wizytówce'
         time: 'W mojej strefie czasowej jest teraz %time% (%weekday%)'
-        approximate: 'To tylko przybliżona lokalizacja'
+        approximate: 'Przybliżona lokalizacja'
         areas:
             Africa: 'Afryka'
             America: 'Ameryka'

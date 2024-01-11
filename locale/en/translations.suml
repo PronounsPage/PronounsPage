@@ -831,7 +831,7 @@ profile:
         publishArea: 'Publish the continent in your card'
         publishLocation: 'Publish the area in your card'
         time: 'It''s %time% on a %weekday% in my timezone'
-        approximate: 'Location is just approximate'
+        approximate: 'Approximate location'
         areas:
             Africa: 'Africa'
             America: 'America'
