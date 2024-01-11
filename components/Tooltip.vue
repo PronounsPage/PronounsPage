@@ -3,11 +3,11 @@
 </template>
 
 <script>
-    export default {
-        props: {
-            text: { required: true },
-        },
-    }
+export default {
+    props: {
+        text: { required: true },
+    },
+};
 </script>
 
 <style lang="scss">

@@ -1,15 +1,15 @@
 <template>
     <span>
-        <template v-for="(meaning, abbr) in abbrs"><abbr v-if="meaning" :title="meaning">{{abbr}}</abbr><span v-else>{{abbr}}</span>&nbsp;</template><slot v-bind:abbrs="abbrs" v-bind:word="word"></slot>
+        <template v-for="(meaning, abbr) in abbrs"><abbr v-if="meaning" :title="meaning">{{ abbr }}</abbr><span v-else>{{ abbr }}</span>&nbsp;</template><slot :abbrs="abbrs" :word="word"></slot>
     </span>
 </template>
 
 <script>
-import { abbreviations } from '../src/data';
+import { abbreviations } from '../src/data.js';
 
 export default {
     props: {
-        v: {required: true},
+        v: { required: true },
     },
     data() {
         const abbrs = {};
@@ -23,7 +23,7 @@ export default {
 
         return { abbrs, word };
     },
-}
+};
 </script>
 
 <style lang="scss" scoped>

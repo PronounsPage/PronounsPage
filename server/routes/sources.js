@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import SQL from "sql-template-strings";
+import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 import { clearKey, handleErrorAsync } from '../../src/helpers.js';
 import auditLog from '../audit.js';
@@ -18,14 +18,14 @@ const approve = async (db, id) => {
         SET approved = 1, base_id = NULL
         WHERE id = ${id}
     `);
-}
+};
 
 const keyGetMain = (key) => {
     return key.split('/')[0];
-}
+};
 
 const linkOtherVersions = async (req, sources) => {
-    const keys = new Set(sources.filter(s => !!s && s.key).map(s => keyGetMain(clearKey(s.key))));
+    const keys = new Set(sources.filter((s) => !!s && s.key).map((s) => keyGetMain(clearKey(s.key))));
 
     let sql = SQL`
         SELECT s.*, u.username AS submitter FROM sources s
@@ -34,15 +34,15 @@ const linkOtherVersions = async (req, sources) => {
         AND s.deleted = 0
         AND s.approved >= ${req.isGranted('sources') ? 0 : 1}
         AND (`;
-    for (let key of keys) {
-        sql = sql.append(SQL`s.key = ${key} OR s.key LIKE ${key + '/%'} OR `)
+    for (const key of keys) {
+        sql = sql.append(SQL`s.key = ${key} OR s.key LIKE ${`${key}/%`} OR `);
     }
     sql = sql.append(SQL`0=1)`);
 
     const otherVersions = await req.db.all(sql);
 
     const otherVersionsMap = {};
-    otherVersions.forEach(version => {
+    otherVersions.forEach((version) => {
         const k = keyGetMain(version.key);
         if (otherVersionsMap[k] === undefined) {
             otherVersionsMap[k] = [];
@@ -50,7 +50,7 @@ const linkOtherVersions = async (req, sources) => {
         otherVersionsMap[k].push(version);
     });
 
-    return sources.map(s => {
+    return sources.map((s) => {
         s.versions = s.key ? otherVersionsMap[keyGetMain(s.key)] || [] : [];
         return s;
     });
@@ -59,7 +59,7 @@ const linkOtherVersions = async (req, sources) => {
 const router = Router();
 
 router.get('/sources', handleErrorAsync(async (req, res) => {
-    let sql = SQL`
+    const sql = SQL`
         SELECT s.*, u.username AS submitter FROM sources s
         LEFT JOIN users u ON s.submitter_id = u.id
         WHERE s.locale = ${global.config.locale}
@@ -67,7 +67,7 @@ router.get('/sources', handleErrorAsync(async (req, res) => {
         AND s.approved >= ${req.isGranted('sources') ? 0 : 1}
     `;
     if (req.query.pronoun) {
-        sql.append(SQL`AND s.pronouns LIKE ${'%' + req.query.pronoun + '%'}`)
+        sql.append(SQL`AND s.pronouns LIKE ${`%${req.query.pronoun}%`}`);
     }
     return res.json(await linkOtherVersions(req, await req.db.all(sql)));
 }));
@@ -85,7 +85,7 @@ router.get('/sources/:id', handleErrorAsync(async (req, res) => {
 
 router.post('/sources/submit', handleErrorAsync(async (req, res) => {
     if (!req.user || !await req.isUserAllowedToPost()) {
-        return res.status(401).json({error: 'Unauthorised'});
+        return res.status(401).json({ error: 'Unauthorised' });
     }
 
     const id = ulid();
@@ -99,11 +99,11 @@ router.post('/sources/submit', handleErrorAsync(async (req, res) => {
             ${req.user ? req.user.id : null}, ${req.body.base}
         )
     `);
-    await auditLog(req, 'sources/submitted', {...req.body});
+    await auditLog(req, 'sources/submitted', { ...req.body });
 
     if (req.isGranted('sources')) {
         await approve(req.db, id);
-        await auditLog(req, 'sources/approved', {id});
+        await auditLog(req, 'sources/approved', { id });
     }
 
     return res.json('ok');
@@ -111,7 +111,7 @@ router.post('/sources/submit', handleErrorAsync(async (req, res) => {
 
 router.post('/sources/hide/:id', handleErrorAsync(async (req, res) => {
     if (!req.isGranted('sources')) {
-        return res.status(401).json({error: 'Unauthorised'});
+        return res.status(401).json({ error: 'Unauthorised' });
     }
 
     await req.db.get(SQL`
@@ -120,26 +120,26 @@ router.post('/sources/hide/:id', handleErrorAsync(async (req, res) => {
         WHERE id = ${req.params.id}
     `);
 
-    await auditLog(req, 'sources/hidden', {id: req.params.id});
+    await auditLog(req, 'sources/hidden', { id: req.params.id });
 
     return res.json('ok');
 }));
 
 router.post('/sources/approve/:id', handleErrorAsync(async (req, res) => {
     if (!req.isGranted('sources')) {
-        return res.status(401).json({error: 'Unauthorised'});
+        return res.status(401).json({ error: 'Unauthorised' });
     }
 
     await approve(req.db, req.params.id);
 
-    await auditLog(req, 'sources/approved', {id: req.params.id});
+    await auditLog(req, 'sources/approved', { id: req.params.id });
 
     return res.json('ok');
 }));
 
 router.post('/sources/remove/:id', handleErrorAsync(async (req, res) => {
     if (!req.isGranted('sources')) {
-        return res.status(401).json({error: 'Unauthorised'});
+        return res.status(401).json({ error: 'Unauthorised' });
     }
 
     await req.db.get(SQL`
@@ -148,7 +148,7 @@ router.post('/sources/remove/:id', handleErrorAsync(async (req, res) => {
         WHERE id = ${req.params.id}
     `);
 
-    await auditLog(req, 'sources/removed', {id: req.params.id});
+    await auditLog(req, 'sources/removed', { id: req.params.id });
 
     return res.json('ok');
 }));

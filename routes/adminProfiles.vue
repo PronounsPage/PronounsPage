@@ -1,27 +1,27 @@
 <template>
     <Page>
-    <NotFound v-if="!$isGranted('users')"/>
-    <div v-else>
-        <p>
-            <nuxt-link to="/admin">
-                <Icon v="user-cog"/>
-                <T>admin.header</T>
-            </nuxt-link>
-        </p>
-        <h2>
-            <Icon v="user-cog"/>
-            Profiles
-        </h2>
+        <NotFound v-if="!$isGranted('users')" />
+        <div v-else>
+            <p>
+                <nuxt-link to="/admin">
+                    <Icon v="user-cog" />
+                    <T>admin.header</T>
+                </nuxt-link>
+            </p>
+            <h2>
+                <Icon v="user-cog" />
+                Profiles
+            </h2>
 
-        <section>
-            <ChartSet :name="`profiles (${config.locale})`" :data="chart" init="cumulative"/>
-        </section>
-    </div>
+            <section>
+                <ChartSet :name="`profiles (${config.locale})`" :data="chart" init="cumulative" />
+            </section>
+        </div>
     </Page>
 </template>
 
 <script>
-import {head} from "../src/helpers";
+import { head } from '../src/helpers.js';
 
 export default {
     async asyncData({ app }) {
@@ -31,8 +31,8 @@ export default {
     },
     head() {
         return head({
-            title: this.$t('admin.header') + ' • Profiles',
+            title: `${this.$t('admin.header')} • Profiles`,
         });
     },
-}
+};
 </script>

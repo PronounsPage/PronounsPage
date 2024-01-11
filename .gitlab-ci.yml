@@ -13,7 +13,11 @@ before_script:
 lint:
     stage: test
     script:
-        - yarn lint
+        - set -o pipefail
+        # fail the build if any error is found
+        - yarn lint --color | tee lint.log | (sed -u 50q; tail -n50)
+        # fail the build if any fixable warning is found (mostly formatting)
+        - '! grep "potentially fixable" lint.log'
 
 unit-tests:
     stage: test

@@ -4,17 +4,21 @@
             <div class="card-body text-center d-flex align-items-center">
                 <div class="w-100">
                     <h4>
-                        <Icon :v="icon"/>
+                        <Icon :v="icon" />
                         {{ header }}
                     </h4>
                     <ul class="list-inline h5">
-                        <li v-for="{name, count, warning, danger, link, enabled} in counts || []"
+                        <li
+                            v-for="{ name, count, warning, danger, link, enabled } in counts || []"
                             v-if="enabled === undefined || enabled === true"
-                            class="list-inline-item">
-                            <component :is="link ? 'a' : 'span'"
-                                       :href="(baseUrl || '') + link"
-                                       :class="['badge', counterClass(count, warning, danger)]">
-                                {{ count }} {{name || ''}}
+                            class="list-inline-item"
+                        >
+                            <component
+                                :is="link ? 'a' : 'span'"
+                                :href="(baseUrl || '') + link"
+                                :class="['badge', counterClass(count, warning, danger)]"
+                            >
+                                {{ count }} {{ name || '' }}
                             </component>
                         </li>
                     </ul>
@@ -43,7 +47,7 @@ export default {
                 return 'bg-warning';
             }
             return 'bg-light text-dark border';
-        }
+        },
     },
 };
 </script>

@@ -3,8 +3,11 @@
         <span v-if="text" class="text-pronunciation">
             {{ pronunciation }}
         </span>
-        <PronunciationSpeaker v-for="voice in voices" :key="voice"
-                              :pronunciation="pronunciation" :voice="voice"
+        <PronunciationSpeaker
+            v-for="voice in voices"
+            :key="voice"
+            :pronunciation="pronunciation"
+            :voice="voice"
         />
     </span>
 </template>
@@ -24,7 +27,7 @@ export default {
             }
         },
     },
-}
+};
 </script>
 
 <style lang="scss" scoped>

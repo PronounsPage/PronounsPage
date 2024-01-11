@@ -22,7 +22,7 @@ class Translator {
         const value = deepGet(translations, key);
         if (value === undefined) {
             if (warn) {
-                console.error('Cannot find translation: ' + key);
+                console.error(`Cannot find translation: ${key}`);
             }
             if (!base && useFallback) {
                 return this.get(key, warn, true);
@@ -40,19 +40,21 @@ class Translator {
     }
 
     applyParams(value, params = {}) {
-        if (!value) { return value; }
-        for (let k in params) {
+        if (!value) {
+            return value;
+        }
+        for (const k in params) {
             if (params.hasOwnProperty(k)) {
                 value = Array.isArray(value)
-                    ? value.map(v => v.replace(new RegExp('%' + k + '%', 'g'), params[k]))
-                    : value.replace(new RegExp('%' + k + '%', 'g'), params[k]);
+                    ? value.map((v) => v.replace(new RegExp(`%${k}%`, 'g'), params[k]))
+                    : value.replace(new RegExp(`%${k}%`, 'g'), params[k]);
             }
         }
         return value;
     }
 
     listMissingTranslations() {
-        return this.expectedTranslations.filter(k => !this.has(k));
+        return this.expectedTranslations.filter((k) => !this.has(k));
     }
 }
 

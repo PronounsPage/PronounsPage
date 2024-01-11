@@ -12,57 +12,56 @@ async function cleanup() {
     console.log('--- Fetching ids expected to stay ---');
     const db = await dbConnection();
 
-    const avatars = {}
-    for (let row of await db.all(`
+    const avatars = {};
+    for (const row of await db.all(`
         SELECT avatarSource
         FROM users
-        WHERE avatarSource LIKE 'https://%/images/%'`
-    )) {
+        WHERE avatarSource LIKE 'https://%/images/%'`)) {
         avatars[row.avatarSource.match('https://[^/]+/images/(.*)-(?:thumb|avatar).png')[1]] = true;
     }
 
     const flags = {};
-    for (let row of await db.all(`
+    for (const row of await db.all(`
         SELECT customFlags
         FROM profiles
         WHERE customFlags != '{}'
     `)) {
-        for (let key of Object.keys(JSON.parse(row.customFlags))) {
+        for (const key of Object.keys(JSON.parse(row.customFlags))) {
             flags[key] = true;
         }
     }
 
     const sources = {};
-    for (let row of await db.all(`
+    for (const row of await db.all(`
         SELECT images
         FROM sources
         WHERE images is not null AND images != ''
     `)) {
-        for (let key of row.images.split(',')) {
+        for (const key of row.images.split(',')) {
             sources[key] = true;
         }
     }
 
     const terms = {};
-    for (let row of await db.all(`
+    for (const row of await db.all(`
         SELECT images
         FROM terms
         WHERE images is not null AND images != ''
     `)) {
-        for (let key of row.images.split(',')) {
+        for (const key of row.images.split(',')) {
             terms[key] = true;
         }
     }
 
     const cards = {};
-    for (let row of await db.all(`
+    for (const row of await db.all(`
         SELECT card
         FROM profiles
         WHERE card is not null AND card != ''
     `)) {
         cards[row.card.match('https://pronouns-page.s3.eu-west-1.amazonaws.com/card/[^/]+/.+-([^-]+)\.png')[1]] = true;
     }
-    for (let row of await db.all(`
+    for (const row of await db.all(`
         SELECT cardDark
         FROM profiles
         WHERE cardDark is not null AND cardDark != ''
@@ -75,11 +74,11 @@ async function cleanup() {
         cards[m[1]] = true;
     }
 
-    console.log('Avatars: ' + Object.keys(avatars).length);
-    console.log('Flags: ' + Object.keys(flags).length);
-    console.log('Sources: ' + Object.keys(sources).length);
-    console.log('Terms: ' + Object.keys(terms).length);
-    console.log('Cards: ' + Object.keys(cards).length);
+    console.log(`Avatars: ${Object.keys(avatars).length}`);
+    console.log(`Flags: ${Object.keys(flags).length}`);
+    console.log(`Sources: ${Object.keys(sources).length}`);
+    console.log(`Terms: ${Object.keys(terms).length}`);
+    console.log(`Cards: ${Object.keys(cards).length}`);
 
     await db.close();
 
@@ -95,7 +94,7 @@ async function cleanup() {
     while (true) {
         console.log('Making a request');
         const objects = await s3.listObjects({
-            Prefix: `images/`,
+            Prefix: 'images/',
             MaxKeys: chunkSize,
             Marker: marker,
         }).promise();
@@ -103,16 +102,16 @@ async function cleanup() {
         const toRemove = [];
         const remove = async (object, reason) => {
             console.log(`REMOVING: ${object.Key} (${reason})`);
-            toRemove.push({Key: object.Key});
+            toRemove.push({ Key: object.Key });
             removed += 1;
             removedSize += object.Size;
-        }
+        };
 
-        for (let object of objects.Contents) {
+        for (const object of objects.Contents) {
             overall++;
             marker = object.Key;
 
-            if (object.LastModified > new Date() - 60*60*1000) {
+            if (object.LastModified > new Date() - 60 * 60 * 1000) {
                 fresh++;
                 continue;
             }
@@ -145,7 +144,7 @@ async function cleanup() {
             await s3.deleteObjects({
                 Delete: {
                     Objects: toRemove,
-                }
+                },
             }).promise();
         }
 
@@ -159,18 +158,18 @@ async function cleanup() {
     while (true) {
         console.log('Making a request');
         const objects = await s3.listObjects({
-            Prefix: `card/`,
+            Prefix: 'card/',
             MaxKeys: chunkSize,
             Marker: marker,
         }).promise();
 
         const toRemove = [];
 
-        for (let object of objects.Contents) {
+        for (const object of objects.Contents) {
             overall++;
             marker = object.Key;
 
-            if (object.LastModified > new Date() - 60*60*1000) {
+            if (object.LastModified > new Date() - 60 * 60 * 1000) {
                 fresh++;
                 continue;
             }
@@ -181,7 +180,7 @@ async function cleanup() {
 
             if (!cards[id]) {
                 console.log(`REMOVING: ${object.Key}`);
-                toRemove.push({Key: object.Key});
+                toRemove.push({ Key: object.Key });
                 removed += 1;
                 removedSize += object.Size;
             }
@@ -192,7 +191,7 @@ async function cleanup() {
             await s3.deleteObjects({
                 Delete: {
                     Objects: toRemove,
-                }
+                },
             }).promise();
         }
 
@@ -202,9 +201,9 @@ async function cleanup() {
     }
 
     console.log('--- Summary ---');
-    console.log('Overall: ' + overall);
-    console.log('Fresh: ' + fresh);
-    console.log('Removed: ' + removed);
+    console.log(`Overall: ${overall}`);
+    console.log(`Fresh: ${fresh}`);
+    console.log(`Removed: ${removed}`);
     console.log(`Removed size: ${Math.round(removedSize / 1024 / 1024)} MB`);
 }
 

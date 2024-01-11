@@ -1,17 +1,17 @@
 <template>
-    <a :href="link" target="_blank" rel="noopener" :class="['btn-square', 'm-1', 'bg-' + colour, 'text-' + textColour]" :style="colour.startsWith('#') ? ('background-color: ' + colour) : ''">
+    <a :href="link" target="_blank" rel="noopener" :class="['btn-square', 'm-1', `bg-${colour}`, `text-${textColour}`]" :style="colour.startsWith('#') ? `background-color: ${colour}` : ''">
         <slot></slot>
     </a>
 </template>
 
 <script>
-    export default {
-        props: {
-            link: { required: true },
-            colour: { 'default': 'primary' },
-            textColour: { 'default': 'white' },
-        },
-    }
+export default {
+    props: {
+        link: { required: true },
+        colour: { default: 'primary' },
+        textColour: { default: 'white' },
+    },
+};
 </script>
 
 <style lang="scss" scoped>

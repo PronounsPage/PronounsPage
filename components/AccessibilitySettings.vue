@@ -5,13 +5,13 @@
         </li>
         <li class="list-inline-item">
             <label class="form-check form-switch d-inline-block">
-                <input class="form-check-input" type="checkbox" role="switch" v-model="reducedColours">
+                <input v-model="reducedColours" class="form-check-input" type="checkbox" role="switch">
                 <T>mode.reducedColours</T>
             </label>
         </li>
         <li class="list-inline-item">
             <label class="form-check form-switch d-inline-block">
-                <input class="form-check-input" type="checkbox" role="switch" v-model="reducedItems">
+                <input v-model="reducedItems" class="form-check-input" type="checkbox" role="switch">
                 <T>mode.reducedItems</T>
             </label>
         </li>
@@ -19,29 +19,31 @@
 </template>
 
 <script>
-    export default {
-        data() {
-            return {
-                reducedColours: false,
-                reducedItems: false,
-            }
+export default {
+    data() {
+        return {
+            reducedColours: false,
+            reducedItems: false,
+        };
+    },
+    watch: {
+        reducedColours(v) {
+            document.body.classList.toggle('reduced-colours', v);
+            localStorage.setItem('reducedColours', v);
         },
-        mounted() {
-            if (!process.client) { return; }
-
-            this.reducedColours = localStorage.getItem('reducedColours') === 'true';
-            this.reducedItems = localStorage.getItem('reducedItems') === 'true';
+        reducedItems(v) {
+            localStorage.setItem('reducedItems', v);
             this.$store.commit('setReducedItems', this.reducedItems);
         },
-        watch: {
-            reducedColours(v) {
-                document.body.classList.toggle('reduced-colours', v);
-                localStorage.setItem('reducedColours', v);
-            },
-            reducedItems(v) {
-                localStorage.setItem('reducedItems', v);
-                this.$store.commit('setReducedItems', this.reducedItems);
-            },
+    },
+    mounted() {
+        if (!process.client) {
+            return;
         }
-    }
+
+        this.reducedColours = localStorage.getItem('reducedColours') === 'true';
+        this.reducedItems = localStorage.getItem('reducedItems') === 'true';
+        this.$store.commit('setReducedItems', this.reducedItems);
+    },
+};
 </script>

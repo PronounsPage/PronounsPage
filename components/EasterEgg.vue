@@ -1,32 +1,36 @@
 <template>
-    <div v-if="this.egg && spelling === this.egg.spelling" class="my-5">
-        <Separator icon="smile-wink"/>
+    <div v-if="egg && spelling === egg.spelling" class="my-5">
+        <Separator icon="smile-wink" />
         <div class="row my-5">
             <div class="col-12 col-md-6 offset-md-3">
                 <div v-if="config.locale === 'pl'" class="alert alert-warning">
                     <p>
-                        <Spelling text="Gratulacje! Udało Ci się odblokować"/> <a href="https://www.webopedia.com/definitions/easter-egg/" target="_blank" rel="noopener">easter egga</a>!
+                        <Spelling text="Gratulacje! Udało Ci się odblokować" /> <a href="https://www.webopedia.com/definitions/easter-egg/" target="_blank" rel="noopener">easter egga</a>!
                     </p>
                     <p>
-                        <Spelling text="Tak wyglądałaby nasza strona, jeśli trzymałobyśmy się postulatów"/>
+                        <Spelling text="Tak wyglądałaby nasza strona, jeśli trzymałobyśmy się postulatów" />
                         <a href="https://futurysci.avris.it" target="_blank" rel="noopener">Manifestu Brunona Jaśeńskiego w sprawie ortografji fonetycznej.</a>
                     </p>
                     <p>
-                        <a href="https://futurysci.avris.it" target="_blank" rel="noopener" class="btn btn-primary btn-sm"><Spelling text="Więcej informacji"/></a>
-                        <button class="btn btn-outline-danger btn-sm" @click="setSpelling('')"><Spelling text="Wyłącz"/></button>
+                        <a href="https://futurysci.avris.it" target="_blank" rel="noopener" class="btn btn-primary btn-sm"><Spelling text="Więcej informacji" /></a>
+                        <button class="btn btn-outline-danger btn-sm" @click="setSpelling('')">
+                            <Spelling text="Wyłącz" />
+                        </button>
                     </p>
                 </div>
                 <div v-else-if="config.locale === 'en'" class="alert alert-warning">
                     <p>
-                        <Spelling text="Congrats! You've discovered"/> <a href="https://www.webopedia.com/definitions/easter-egg/" target="_blank" rel="noopener">an easter egg</a>!
+                        <Spelling text="Congrats! You've discovered" /> <a href="https://www.webopedia.com/definitions/easter-egg/" target="_blank" rel="noopener">an easter egg</a>!
                     </p>
                     <p>
-                        <Spelling text="This is what our page would look like, if we adapted"/>
+                        <Spelling text="This is what our page would look like, if we adapted" />
                         <a href="https://www.shavian.info/" target="_blank" rel="noopener">Shavian – an alternative alphabet for English</a>.
                     </p>
                     <p>
-                        <a href="https://www.shavian.info/" target="_blank" rel="noopener" class="btn btn-primary btn-sm"><Spelling text="More info"/></a>
-                        <button class="btn btn-outline-danger btn-sm" @click="setSpelling('')"><Spelling text="Disable"/></button>
+                        <a href="https://www.shavian.info/" target="_blank" rel="noopener" class="btn btn-primary btn-sm"><Spelling text="More info" /></a>
+                        <button class="btn btn-outline-danger btn-sm" @click="setSpelling('')">
+                            <Spelling text="Disable" />
+                        </button>
                     </p>
                 </div>
             </div>
@@ -35,7 +39,7 @@
 </template>
 
 <script>
-import { mapState } from 'vuex'
+import { mapState } from 'vuex';
 
 const konami = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
 
@@ -50,7 +54,7 @@ const EGGS_BY_LOCALE = {
         init() {
             return new Promise((resolve, reject) => {
                 const font = document.createElement('link');
-                font.href ='https://fonts.googleapis.com/css2?family=Noto+Sans+Shavian&display=swap';
+                font.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+Shavian&display=swap';
                 font.rel = 'stylesheet';
                 document.head.appendChild(font);
 
@@ -62,17 +66,19 @@ const EGGS_BY_LOCALE = {
             });
         },
     },
-}
+};
 
 export default {
     data() {
         return {
             lastCharacters: [],
             egg: EGGS_BY_LOCALE[this.config.locale],
-        }
+        };
     },
     mounted() {
-        if (!process.client || this.egg === undefined) { return; }
+        if (!process.client || this.egg === undefined) {
+            return;
+        }
 
         window.addEventListener('keydown', this.keypressed);
     },
@@ -83,7 +89,7 @@ export default {
         async keypressed(e) {
             this.lastCharacters = [...this.lastCharacters.slice(-9), e.key];
             if (this.lastCharacters.join(',') === konami.join(',')) {
-                await (this.egg.init || async function(){})();
+                await (this.egg.init || async function () {})();
                 await this.$alert(this.egg.message);
                 this.setSpelling(this.egg.spelling);
             }
@@ -98,5 +104,5 @@ export default {
             'spelling',
         ]),
     },
-}
+};
 </script>

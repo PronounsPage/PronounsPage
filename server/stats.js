@@ -9,10 +9,10 @@ const __dirname = new URL('.', import.meta.url).pathname;
 
 async function calculate() {
     const db = await dbConnection();
-    const stats = await calculateStats(db, buildLocaleList(null, true), __dirname + '/..');
+    const stats = await calculateStats(db, buildLocaleList(null, true), `${__dirname}/..`);
     await db.close();
 
-    console.log(util.inspect(stats, {showHidden: false, depth: null, colors: true}))
+    console.log(util.inspect(stats, { showHidden: false, depth: null, colors: true }));
 }
 
 calculate();

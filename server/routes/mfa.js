@@ -7,7 +7,8 @@ import {
     invalidateAuthenticator,
     issueAuthentication,
     normalise,
-    fetchLoginAttempts, saveLoginAttempts
+    fetchLoginAttempts,
+    saveLoginAttempts,
 } from './user.js';
 import cookieSettings from '../../src/cookieSettings.js';
 import auditLog from '../audit.js';
@@ -25,22 +26,22 @@ export const addMfaInfo = async (db, user, guard = false) => {
         user.mfa = false;
     }
     return user;
-}
+};
 
 const disableMfa = async (db, user) => {
-    for (let authenticator of [
+    for (const authenticator of [
         ...await findAuthenticatorsByUser(db, user, 'mfa_secret'),
         ...await findAuthenticatorsByUser(db, user, 'mfa_recovery'),
     ]) {
         await invalidateAuthenticator(db, authenticator.id);
     }
-}
+};
 
 const router = Router();
 
 router.get('/mfa/get-url', handleErrorAsync(async (req, res) => {
     if (!req.user || req.user.mfa) {
-        return res.status(401).json({error: 'Unauthorised'});
+        return res.status(401).json({ error: 'Unauthorised' });
     }
 
     const secret = speakeasy.generateSecret({
@@ -53,17 +54,17 @@ router.get('/mfa/get-url', handleErrorAsync(async (req, res) => {
 
 router.post('/mfa/init', handleErrorAsync(async (req, res) => {
     if (!req.user || req.user.mfa) {
-        return res.status(401).json({error: 'Unauthorised'});
+        return res.status(401).json({ error: 'Unauthorised' });
     }
 
     const verified = speakeasy.totp.verify({
         secret: req.body.secret,
         encoding: 'base32',
-        token: req.body.token
+        token: req.body.token,
     });
 
     if (!verified) {
-        return res.status(400).json({error: 'Invalid token'});
+        return res.status(400).json({ error: 'Invalid token' });
     }
 
     await saveAuthenticator(req.db, 'mfa_secret', req.user, req.body.secret);
@@ -84,23 +85,23 @@ router.post('/mfa/init', handleErrorAsync(async (req, res) => {
 router.post('/mfa/validate', handleErrorAsync(async (req, res) => {
     if (!req.rawUser || !req.rawUser.mfaRequired) {
         await auditLog(req, 'auth/mfa_token_expired');
-        return res.json({error: 'user.tokenExpired'});
+        return res.json({ error: 'user.tokenExpired' });
     }
 
     if (req.body.recovery) {
-        for (let authenticator of await findAuthenticatorsByUser(req.db, req.rawUser, 'mfa_recovery')) {
+        for (const authenticator of await findAuthenticatorsByUser(req.db, req.rawUser, 'mfa_recovery')) {
             if (authenticator.payload === req.body.code.trim()) {
                 await disableMfa(req.db, req.rawUser);
 
                 const token = await issueAuthentication(req.db, req.rawUser, true, false, { mfa: false, mfaRequired: false });
 
                 await auditLog(req, 'auth/mfa_recovery_successful');
-                return res.cookie('token', token, cookieSettings).json({token: token});
+                return res.cookie('token', token, cookieSettings).json({ token });
             }
         }
 
         await auditLog(req, 'auth/mfa_recovery_failed');
-        return res.json({error: 'user.code.invalid'});
+        return res.json({ error: 'user.code.invalid' });
     }
 
     const authenticator = (await findAuthenticatorsByUser(req.db, req.rawUser, 'mfa_secret'))[0];
@@ -108,14 +109,14 @@ router.post('/mfa/validate', handleErrorAsync(async (req, res) => {
     const { attemptCount, firstAttemptAt, block } = await fetchLoginAttempts(req.db, authenticator.userId);
     if (block) {
         await auditLog(req, 'auth/mfa_too_many_attempts');
-        return res.json({error: 'user.tooManyAttempts'});
+        return res.json({ error: 'user.tooManyAttempts' });
     }
 
     let tokenValidates = speakeasy.totp.verify({
         secret: authenticator.payload,
         encoding: 'base32',
         token: normalise(req.body.code),
-        window: 6
+        window: 6,
     });
 
     if (process.env.NODE_ENV === 'development' && normalise(req.body.code) === '999999') {
@@ -126,18 +127,18 @@ router.post('/mfa/validate', handleErrorAsync(async (req, res) => {
         await saveLoginAttempts(req.db, authenticator.userId, attemptCount + 1, firstAttemptAt || new Date());
 
         await auditLog(req, 'auth/mfa_validation_failed');
-        return res.json({error: 'user.code.invalid'});
+        return res.json({ error: 'user.code.invalid' });
     }
 
     const token = await issueAuthentication(req.db, req.rawUser, true, false, { mfaRequired: false });
 
     await auditLog(req, 'auth/mfa_validation_successful');
-    return res.cookie('token', token, cookieSettings).json({token: token});
+    return res.cookie('token', token, cookieSettings).json({ token });
 }));
 
 router.post('/mfa/disable', handleErrorAsync(async (req, res) => {
     if (!req.user || !req.user.mfa) {
-        return res.status(401).json({error: 'Unauthorised'});
+        return res.status(401).json({ error: 'Unauthorised' });
     }
 
     await disableMfa(req.db, req.user);
@@ -145,7 +146,7 @@ router.post('/mfa/disable', handleErrorAsync(async (req, res) => {
     const token = await issueAuthentication(req.db, req.user);
 
     await auditLog(req, 'auth/mfa_disabled');
-    return res.cookie('token', token, cookieSettings).json({token: token});
+    return res.cookie('token', token, cookieSettings).json({ token });
 }));
 
 export default router;

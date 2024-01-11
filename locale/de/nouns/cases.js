@@ -3,4 +3,4 @@ export default {
     G: 'wessen?',
     D: 'wem?',
     A: 'wen?',
-}
+};

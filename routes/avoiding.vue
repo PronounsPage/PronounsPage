@@ -5,31 +5,31 @@
         </h2>
 
         <p>
-            <LinkedText :text="config.pronouns.null.history"/>
+            <LinkedText :text="config.pronouns.null.history" />
         </p>
 
-        <AdPlaceholder :phkey="['content-0', 'content-mobile-0']"/>
+        <AdPlaceholder :phkey="['content-0', 'content-mobile-0']" />
 
-        <Avoiding/>
+        <Avoiding />
 
-        <AdPlaceholder :phkey="['content-1', 'content-mobile-1']"/>
+        <AdPlaceholder :phkey="['content-1', 'content-mobile-1']" />
     </Page>
 </template>
 
 <script>
-    import { head, clearLinkedText } from "../src/helpers";
+import { head, clearLinkedText } from '../src/helpers.js';
 
-    export default {
-        data() {
-            return {
-                clearLinkedText
-            };
-        },
-        head() {
-            return head({
-                title: this.config.pronouns.null.description,
-                description: this.config.pronouns.null.history,
-            });
-        },
-    };
+export default {
+    data() {
+        return {
+            clearLinkedText,
+        };
+    },
+    head() {
+        return head({
+            title: this.config.pronouns.null.description,
+            description: this.config.pronouns.null.history,
+        });
+    },
+};
 </script>

@@ -1,5 +1,5 @@
 import crypto from 'crypto';
-import fs from 'fs'
+import fs from 'fs';
 
 const __dirname = new URL('.', import.meta.url).pathname;
 
@@ -22,4 +22,4 @@ class Crypto {
     }
 }
 
-export default new Crypto(__dirname + '/../keys/private.pem', __dirname + '/../keys/public.pem');
+export default new Crypto(`${__dirname}/../keys/private.pem`, `${__dirname}/../keys/public.pem`);

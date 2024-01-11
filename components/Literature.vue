@@ -1,15 +1,15 @@
 <template>
     <div v-if="config.sources.enabled && Object.keys(sources).length">
         <h2 class="h4">
-            <nuxt-link :to="'/' + config.sources.route">
-                <Icon v="books"/>
+            <nuxt-link :to="`/${config.sources.route}`">
+                <Icon v="books" />
                 <T>sources.headerLong</T><T>quotation.colon</T>
             </nuxt-link>
         </h2>
 
         <section v-for="(optionSources, option) in sources" v-if="optionSources">
             <h3 class="h5">
-                <nuxt-link :to="'/' + option">
+                <nuxt-link :to="`/${option}`">
                     <span v-if="option.includes('&')">
                         <T>pronouns.alt.header</T>
                         <small>({{ option.replace(/&/g, glue) }})</small>
@@ -21,26 +21,26 @@
                 </nuxt-link>
             </h3>
 
-            <SourceList :pronoun="pronoun" :sources="optionSources"/>
+            <SourceList :pronoun="pronoun" :sources="optionSources" />
         </section>
     </div>
 </template>
 
 <script>
-    import { pronouns } from "../src/data";
-    import { getPronoun } from "../src/buildPronoun";
+import { pronouns } from '../src/data.js';
+import { getPronoun } from '../src/buildPronoun.js';
 
-    export default {
-        props: {
-            pronoun: { },
-            sources: { required: true },
-        },
-        data() {
-            return {
-                pronouns,
-                getPronoun: getPronoun,
-                glue: ' ' + this.$t('pronouns.or') + ' ',
-            }
-        }
-    }
+export default {
+    props: {
+        pronoun: { },
+        sources: { required: true },
+    },
+    data() {
+        return {
+            pronouns,
+            getPronoun,
+            glue: ` ${this.$t('pronouns.or')} `,
+        };
+    },
+};
 </script>

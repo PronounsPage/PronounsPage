@@ -54,14 +54,14 @@ Report dostępny jest pod adresem https://zaimki.pl/blog/spis-2023 – serdeczni
             </p>
             <p style="color: #999; font-size: 10px;">Ta wiadomość wysyłana jest do osób, które zapisały się na przypominajkę. Jeśli chcesz z niej zrezygnować, <a href="https://zaimki.pl/api/subscription/unsubscribe?email={{emailEncoded}}&type=census">kliknij tutaj</a>.</p>
         `,
-    }
+    },
 ];
 
 async function calculate() {
     const db = await dbConnection();
 
     const sent = {};
-    for (let {subscription_id, campaign} of await db.all(SQL`SELECT * FROM subscription_messages`)) {
+    for (const { subscription_id, campaign } of await db.all(SQL`SELECT * FROM subscription_messages`)) {
         if (sent[subscription_id] === undefined) {
             sent[subscription_id] = [];
         }
@@ -70,19 +70,21 @@ async function calculate() {
 
     const now = new Date();
 
-    for (let {id, locale, type, email} of await db.all(SQL`SELECT * FROM subscriptions`)) {
-        const campaign = CAMPAIGNS.filter(n => {
-            return n.type === type
-                && now >= n.sendAt
-                && decodeTime(id) <= n.sendAt // don't send to people who signed up after send date
-                && (n.locales === undefined || n.locales.includes(locale))
-                && !(sent[id] || []).includes(n.name)
+    for (const { id, locale, type, email } of await db.all(SQL`SELECT * FROM subscriptions`)) {
+        const campaign = CAMPAIGNS.filter((n) => {
+            return n.type === type &&
+                now >= n.sendAt &&
+                decodeTime(id) <= n.sendAt && // don't send to people who signed up after send date
+                (n.locales === undefined || n.locales.includes(locale)) &&
+                !(sent[id] || []).includes(n.name)
             ;
         })?.[0];
 
-        if (!campaign) { continue; }
+        if (!campaign) {
+            continue;
+        }
 
-        console.log(`Sending to ${email}`)
+        console.log(`Sending to ${email}`);
 
         await mailer(email, campaign, {
             emailEncoded: encodeURIComponent(email),

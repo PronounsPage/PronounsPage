@@ -1,9 +1,9 @@
 <template>
     <Page>
-        <LinksNav/>
+        <LinksNav />
 
         <h2>
-            <Icon v="globe-americas"/>
+            <Icon v="globe-americas" />
             <T>english.headerLonger</T>
         </h2>
 
@@ -12,37 +12,37 @@
         </div>
 
         <template v-if="config.english.links">
-            <Separator icon="link"/>
+            <Separator icon="link" />
             <ul class="list-unstyled">
-                <Link v-for="link in config.english.links" :link="link" :key="link.url"/>
+                <Link v-for="link in config.english.links" :key="link.url" :link="link" />
             </ul>
         </template>
 
-        <Separator icon="list"/>
+        <Separator icon="list" />
 
         <section v-for="pronounGroup in config.english.pronounGroups">
             <h3>
-                {{pronounGroup.name}}
+                {{ pronounGroup.name }}
             </h3>
             <p v-for="p in pronounGroup.description">
-                <LinkedText :text="p"/>
+                <LinkedText :text="p" />
             </p>
-            <EnglishTable v-if="pronounGroup.table" :t="pronounGroup.table"/>
+            <EnglishTable v-if="pronounGroup.table" :t="pronounGroup.table" />
         </section>
     </Page>
 </template>
 
 <script>
-    import EnglishTable from '../data/pronouns/EnglishTable.vue';
-    import { head } from "../src/helpers";
+import EnglishTable from '../data/pronouns/EnglishTable.vue';
+import { head } from '../src/helpers.js';
 
-    export default {
-        components: { EnglishTable },
-        head() {
-            return head({
-                title: this.$t('english.headerLonger'),
-                description: this.$t('english.description'),
-            });
-        },
-    }
+export default {
+    components: { EnglishTable },
+    head() {
+        return head({
+            title: this.$t('english.headerLonger'),
+            description: this.$t('english.description'),
+        });
+    },
+};
 </script>

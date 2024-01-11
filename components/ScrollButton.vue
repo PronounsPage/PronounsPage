@@ -1,43 +1,43 @@
 <template>
-    <div :class="['scroll-btn', 'd-print-none', config.ads && config.ads.enabled ? 'higher' : '']" @click.prevent="scroll" :style="`opacity: ${shown ? 1 : 0}`">
+    <div :class="['scroll-btn', 'd-print-none', config.ads && config.ads.enabled ? 'higher' : '']" :style="`opacity: ${shown ? 1 : 0}`" @click.prevent="scroll">
         <SquareButton link="#" :colour="colour" :aria-label="$t('table.scrollUp')">
-            <Icon v="arrow-alt-up"/>
+            <Icon v="arrow-alt-up" />
         </SquareButton>
     </div>
 </template>
 
 <script>
-    export default {
-        props: {
-            colour: { 'default': 'primary' },
+export default {
+    props: {
+        colour: { default: 'primary' },
+    },
+    data() {
+        return {
+            shown: false,
+        };
+    },
+    created() {
+        if (process.client) {
+            this.updateShown();
+            window.addEventListener('scroll', this.updateShown);
+        }
+    },
+    destroyed() {
+        if (process.client) {
+            document.removeEventListener('scroll', this.updateShown);
+        }
+    },
+    methods: {
+        scroll() {
+            document.body.scrollTop = 0;
+            document.querySelector('html').scrollTop = 0;
         },
-        data() {
-            return {
-                shown: false,
-            }
+        updateShown() {
+            const st = document.body.scrollTop || document.querySelector('html').scrollTop;
+            this.shown = st > 300;
         },
-        created() {
-            if (process.client) {
-                this.updateShown();
-                window.addEventListener('scroll', this.updateShown);
-            }
-        },
-        destroyed() {
-            if (process.client) {
-                document.removeEventListener('scroll', this.updateShown);
-            }
-        },
-        methods: {
-            scroll() {
-                document.body.scrollTop = 0;
-                document.querySelector('html').scrollTop = 0;
-            },
-            updateShown() {
-                const st = document.body.scrollTop || document.querySelector('html').scrollTop;
-                this.shown = st > 300;
-            }
-        },
-    }
+    },
+};
 </script>
 
 <style lang="scss" scoped>

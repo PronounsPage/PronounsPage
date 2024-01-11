@@ -1,19 +1,19 @@
 import '../src/dotenv.js';
 
 import Pageres from 'pageres';
-import fs  from 'fs';
+import fs from 'fs';
 import dbConnection from './db.js';
 import Suml from 'suml';
 import { calendar } from '../src/calendar/calendar.js';
 
 const __dirname = new URL('.', import.meta.url).pathname;
 
-const loadSuml = name => new Suml().parse(fs.readFileSync(`${__dirname}/../data/${name}.suml`).toString());
+const loadSuml = (name) => new Suml().parse(fs.readFileSync(`${__dirname}/../data/${name}.suml`).toString());
 const config = loadSuml('config');
 
 const dir = `${__dirname}/../static/calendar`;
 
-const force = process.argv[2] === '-f' || process.argv[2] === '--force'
+const force = process.argv[2] === '-f' || process.argv[2] === '--force';
 
 const shoot = async (url, filename) => {
     const pr = new Pageres({
@@ -21,13 +21,13 @@ const shoot = async (url, filename) => {
         scale: 2,
     });
     pr.src(process.env.BASE_URL + url, ['1500x300']);
-    for (let buffer of await pr.run()) {
-        fs.mkdirSync(dir, {recursive: true})
+    for (const buffer of await pr.run()) {
+        fs.mkdirSync(dir, { recursive: true });
         const target = `${dir}/${filename}.png`;
         console.log(target);
         fs.writeFileSync(target, buffer);
     }
-}
+};
 
 const dumpNameDays = async () => {
     if (!config.names || !config.names.enabled || !config.names.namedays) {
@@ -42,20 +42,22 @@ const dumpNameDays = async () => {
           AND deleted = 0
     `);
     const output = {};
-    for (let {name, namedays} of names) {
+    for (const { name, namedays } of names) {
         output[name] = namedays.split('|');
     }
     fs.writeFileSync(`${__dirname}/../data/names/namedays.json`, JSON.stringify(output));
-}
+};
 
 (async () => {
-    const prevPath = `${__dirname}/../cache/calendar.json`
+    const prevPath = `${__dirname}/../cache/calendar.json`;
     const prev = fs.existsSync(prevPath) ? JSON.parse(fs.readFileSync(prevPath)) : {};
 
     const current = calendar.buildSummary();
     const changedYears = new Set();
-    for (let day in current) {
-        if (!current.hasOwnProperty(day)) { continue; }
+    for (const day in current) {
+        if (!current.hasOwnProperty(day)) {
+            continue;
+        }
         const year = day.substring(0, 4);
         if (current[day] !== prev[day] || !fs.existsSync(`${dir}/${day}.png`) || force) {
             await shoot(`/${config.calendar.route}/${day}?layout=basic`, `${day}`);
@@ -66,7 +68,7 @@ const dumpNameDays = async () => {
         }
     }
 
-    for (let year of changedYears) {
+    for (const year of changedYears) {
         await shoot(`/${config.calendar.route}/${year}?layout=basic`, `${year}-overview`);
         await shoot(`/${config.calendar.route}/${year}?layout=basic&labels=true`, `${year}-labels`);
     }

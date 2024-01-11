@@ -2,7 +2,7 @@ import allLocales from '../locale/locales.js';
 
 export default (current, includeUnpublished = false) => {
     const d = {};
-    for (let locale of allLocales) {
+    for (const locale of allLocales) {
         if (locale.published || current === locale.code || includeUnpublished) {
             d[locale.code] = locale;
         }
@@ -13,16 +13,16 @@ export default (current, includeUnpublished = false) => {
     if (d[current] !== undefined) {
         sortedLocales[current] = d[current];
     }
-    for (let [code, localeConfig] of Object.entries(d)) {
+    for (const [code, localeConfig] of Object.entries(d)) {
         if (code !== current && localeConfig.published) {
             sortedLocales[code] = localeConfig;
         }
     }
-    for (let [code, localeConfig] of Object.entries(d)) {
+    for (const [code, localeConfig] of Object.entries(d)) {
         if (code !== current && !localeConfig.published) {
             sortedLocales[code] = localeConfig;
         }
     }
 
     return sortedLocales;
-}
+};

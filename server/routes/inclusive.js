@@ -20,7 +20,7 @@ const approve = async (db, id) => {
         WHERE id = ${id}
     `);
     await caches.inclusive.invalidate();
-}
+};
 
 const router = Router();
 
@@ -37,7 +37,7 @@ router.get('/inclusive', handleErrorAsync(async (req, res) => {
 }));
 
 router.get('/inclusive/search/:term', handleErrorAsync(async (req, res) => {
-    const term = '%' + req.params.term + '%';
+    const term = `%${req.params.term}%`;
     return res.json(sortClearedLinkedText(await req.db.all(SQL`
         SELECT i.*, u.username AS author FROM inclusive i
         LEFT JOIN users u ON i.author_id = u.id
@@ -51,7 +51,7 @@ router.get('/inclusive/search/:term', handleErrorAsync(async (req, res) => {
 
 router.post('/inclusive/submit', handleErrorAsync(async (req, res) => {
     if (!req.user || !await req.isUserAllowedToPost()) {
-        return res.status(401).json({error: 'Unauthorised'});
+        return res.status(401).json({ error: 'Unauthorised' });
     }
 
     if (!(req.user && req.user.admin) && isTroll(JSON.stringify(req.body))) {
@@ -68,11 +68,11 @@ router.post('/inclusive/submit', handleErrorAsync(async (req, res) => {
             ${req.body.categories.join(',')}, ${JSON.stringify(req.body.links)}, ${req.body.clarification || null}
         )
     `);
-    await auditLog(req, 'inclusive/submitted', {...req.body});
+    await auditLog(req, 'inclusive/submitted', { ...req.body });
 
     if (req.isGranted('inclusive')) {
         await approve(req.db, id);
-        await auditLog(req, 'inclusive/approved', {id});
+        await auditLog(req, 'inclusive/approved', { id });
     }
 
     return res.json('ok');
@@ -80,7 +80,7 @@ router.post('/inclusive/submit', handleErrorAsync(async (req, res) => {
 
 router.post('/inclusive/hide/:id', handleErrorAsync(async (req, res) => {
     if (!req.isGranted('inclusive')) {
-        return res.status(401).json({error: 'Unauthorised'});
+        return res.status(401).json({ error: 'Unauthorised' });
     }
 
     await req.db.get(SQL`
@@ -89,7 +89,7 @@ router.post('/inclusive/hide/:id', handleErrorAsync(async (req, res) => {
         WHERE id = ${req.params.id}
     `);
 
-    await auditLog(req, 'inclusive/hidden', {id: req.params.id});
+    await auditLog(req, 'inclusive/hidden', { id: req.params.id });
 
     await caches.inclusive.invalidate();
 
@@ -98,19 +98,19 @@ router.post('/inclusive/hide/:id', handleErrorAsync(async (req, res) => {
 
 router.post('/inclusive/approve/:id', handleErrorAsync(async (req, res) => {
     if (!req.isGranted('inclusive')) {
-        return res.status(401).json({error: 'Unauthorised'});
+        return res.status(401).json({ error: 'Unauthorised' });
     }
 
     await approve(req.db, req.params.id);
 
-    await auditLog(req, 'inclusive/approved', {id: req.params.id});
+    await auditLog(req, 'inclusive/approved', { id: req.params.id });
 
     return res.json('ok');
 }));
 
 router.post('/inclusive/remove/:id', handleErrorAsync(async (req, res) => {
     if (!req.isGranted('inclusive')) {
-        return res.status(401).json({error: 'Unauthorised'});
+        return res.status(401).json({ error: 'Unauthorised' });
     }
 
     await req.db.get(SQL`
@@ -121,7 +121,7 @@ router.post('/inclusive/remove/:id', handleErrorAsync(async (req, res) => {
 
     await caches.inclusive.invalidate();
 
-    await auditLog(req, 'inclusive/removed', {id: req.params.id});
+    await auditLog(req, 'inclusive/removed', { id: req.params.id });
 
     return res.json('ok');
 }));

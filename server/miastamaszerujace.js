@@ -18,17 +18,20 @@ const fetchEvents = async () => {
     const dom = new JSDOM(html
         // manual fixes for irregular HTML
         .replace(new RegExp('ref=newsfeed</a><br /><b>', 'g'), '</a></p><p><b>')
-        .replace(new RegExp('<span style="font-weight: 400;">(.*?)</span>', 'g'), '$1')
-    );
+        .replace(new RegExp('<span style="font-weight: 400;">(.*?)</span>', 'g'), '$1'));
     const eventsImgs = dom.window.document.querySelectorAll('img[src="https://miastamaszerujace.pl/wp-content/uploads/2021/11/Zasob-6@4x.png"]');
-    for (let eventImg of eventsImgs) {
+    for (const eventImg of eventsImgs) {
         const p = eventImg.closest('p');
-        if (p.textContent.includes('Daty kolejnych')) { continue; }
+        if (p.textContent.includes('Daty kolejnych')) {
+            continue;
+        }
 
         const [day, month] = p.querySelector('b,strong').textContent.trim().split('/');
         const date = new Day(year, month, day);
 
-        const name = [...p.childNodes].filter(c => c.nodeType === 3 /* text node */).map(c => c.textContent.trim()).filter(t => !!t).join(' ');
+        const name = [...p.childNodes].filter((c) => c.nodeType === 3 /* text node */).map((c) => c.textContent.trim())
+            .filter((t) => !!t)
+            .join(' ');
 
         const link = new URL(p.querySelector('a').getAttribute('href'));
         link.hash = '';
@@ -42,7 +45,7 @@ const fetchEvents = async () => {
     }
 
     return events;
-}
+};
 
 (async () => {
     const events = await fetchEvents();
@@ -57,10 +60,10 @@ const fetchEvents = async () => {
             before: JSON.stringify(previous, null, 4),
             after: JSON.stringify(events, null, 4),
             maxwidth: '100%',
-        })
+        });
     }
     if (previous.length > events.length) {
-        console.error('stopping execution, number of events decreased')
+        console.error('stopping execution, number of events decreased');
         return;
     }
     console.log(`Saving to ${path}`);
@@ -74,7 +77,7 @@ const fetchEvents = async () => {
                 end: [e.date.year, e.date.month, e.date.day],
                 calName: `Marsze Równości ${year}`,
                 sequence: i,
-            }
+            };
         }),
         (error, value) => {
             if (error) {
@@ -84,6 +87,6 @@ const fetchEvents = async () => {
 
             console.log(`Saving to ${dir}/miastamaszerujace.ics`);
             fs.writeFileSync(`${dir}/miastamaszerujace.ics`, value);
-        }
+        },
     );
 })();

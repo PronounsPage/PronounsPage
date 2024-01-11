@@ -39,41 +39,41 @@ pronouns:
                 header: 'Изменение субъекта предложения'
                 normative: true
                 examples:
-                    - [ 'услышала звонок телефона', 'телефон зазвонил' ]
-                    - [ 'я испугался внезапного шума', 'какой-то внезапный шум напугал меня' ]
-                    - [ 'ты должен сходить в магазин', 'тебе надо сходить в магазин' ]
+                    - ['услышала звонок телефона', 'телефон зазвонил']
+                    - ['я испугался внезапного шума', 'какой-то внезапный шум напугал меня']
+                    - ['ты должен сходить в магазин', 'тебе надо сходить в магазин']
             -
                 header: 'Страдательный залог'
                 normative: true
                 examples:
-                    - [ 'я потерял мой телефон', 'мой телефон потерялся' ]
-                    - [ 'я нашла свой телефон', 'мой телефон нашелся' ]
+                    - ['я потерял мой телефон', 'мой телефон потерялся']
+                    - ['я нашла свой телефон', 'мой телефон нашелся']
             -
                 header: 'Неопределённо-личные сказуемые'
                 normative: true
                 examples:
-                    - [ 'женщина в офисе мне сказала', 'в офисе мне сказали' ]
+                    - ['женщина в офисе мне сказала', 'в офисе мне сказали']
             -
                 header: 'Подлежащее в дательном падеже'
                 normative: true
                 examples:
-                    - [ 'я вспомнила', 'мне вспомнилось' ]
-                    - [ 'я замерзла', 'мне стало холодно' ]
-                    - [ 'я сделал', 'мне удалось сделать' ]
+                    - ['я вспомнила', 'мне вспомнилось']
+                    - ['я замерзла', 'мне стало холодно']
+                    - ['я сделал', 'мне удалось сделать']
             -
                 header: 'Нейтральные существительные'
                 normative: true
                 examples:
-                    - [ 'просим Вас прийти в школу с мамой или папой', 'просим Вас прийти в школу с опекуном' ]
-                    - [ 'мама и папа Ани очень милые', 'родители Ани очень милые' ]
-                    - [ 'журналисты СМИ', 'редакция СМИ' ]
-                    - [ 'фанаты Марины', 'фандом Марины' ]
+                    - ['просим Вас прийти в школу с мамой или папой', 'просим Вас прийти в школу с опекуном']
+                    - ['мама и папа Ани очень милые', 'родители Ани очень милые']
+                    - ['журналисты СМИ', 'редакция СМИ']
+                    - ['фанаты Марины', 'фандом Марины']
             -
                 header: 'Сокращения'
                 normative: true
                 examples:
-                    - [ 'Екатерина Новосельских', 'Е. Новосельских' ]
-                    - [ 'Иван Иванович Иванов', 'И. И. Иванов' ]
+                    - ['Екатерина Новосельских', 'Е. Новосельских']
+                    - ['Иван Иванович Иванов', 'И. И. Иванов']
     others: 'Другие местоимения'
     threeForms: true
 
@@ -143,7 +143,7 @@ english:
                     many nonbinary people decide to simply use “he” ({/on=„on”}) or “she” ({/ona=„ona”})
                     – either the same as their gender assigned at birth or the opposite.
                     That doesn't make them any less nonbinary! Pronouns ≠ gender.
-            table: {on: 'Masculine', ona: 'Feminine'}
+            table: { on: 'Masculine', ona: 'Feminine' }
         -
             name: 'Neutrative forms'
             description:
@@ -174,7 +174,7 @@ english:
                     There's one more issue with neuter, though: it is neutral in nominative (the “who?”),
                     but in other cases (the “whose?”, “whom?”, etc.) if falls back to being identical to masculine forms.
                     That's why some enbies mix multiple forms, for instance using neuter verbs, yet feminine pronouns, etc.
-            table: {ono: 'Neutrative', ono/jej: 'Neutrative with female declension'}
+            table: { ono: 'Neutrative', ono/jej: 'Neutrative with female declension' }
         -
             name: 'Neopronouns (dukaisms)'
             description:
@@ -187,7 +187,7 @@ english:
                     It's a consistent and relatively complete system, but for people who hear it for the first time,
                     it might sound alien and “incorrect”.
                     It's one of the most popular choices among nonbinary folks.
-            table: {onu: ''}
+            table: { onu: '' }
         -
             name: 'Plural forms'
             description:
@@ -207,7 +207,7 @@ english:
                     in Polish this requires plural forms to be used also in first and second person.
                     In the case of first person, it might be perceived as something akin to the “royal we”.
 
-            table: {oni: 'Male & mixed plurals', one: 'Female plurals'}
+            table: { oni: 'Male & mixed plurals', one: 'Female plurals' }
         -
             name: 'Placeholder forms'
             description:
@@ -223,7 +223,7 @@ english:
                     even to listeners unfamiliar with the concept of nonbinary.
                     The main disadvantage is that in most cases they are only usable in writing,
                     while being hard or impossible to pronounce.
-            table: {onæ: '', on/a: '', onx: '', on_: '', on*: '', onø: ''}
+            table: { onæ: '', on/a: '', onx: '', on_: '', on*: '', onø: '' }
         -
             name: 'Interchangeable forms'
             description:
@@ -272,7 +272,7 @@ user:
     enabled: true
     route: 'account'
     termsRoute: 'terms'
-    privacyRoute: 'privacy'  # TODO
+    privacyRoute: 'privacy' # TODO
 
 profile:
     enabled: true
