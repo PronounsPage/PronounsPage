@@ -22,7 +22,7 @@ const publishers = {
         try {
             const tweetResponse = await client.post('statuses/update', {
                 status: tweet,
-                ...(previousId ? {in_reply_to_status_id: previousId} : {}),
+                ...previousId ? { in_reply_to_status_id: previousId } : {},
             });
             console.log(tweetResponse);
 
@@ -34,7 +34,7 @@ const publishers = {
     async mastodon(tweet, image, previousId, locale) {
         const client = new Mastodon({
             access_token: process.env.MASTODON_ACCESS_TOKEN,
-            api_url: `https://${process.env.MASTODON_INSTANCE}/api/v1/`
+            api_url: `https://${process.env.MASTODON_INSTANCE}/api/v1/`,
         });
 
         const mediaIds = [];
@@ -42,7 +42,7 @@ const publishers = {
             try {
                 const mediaResponse = await client.post('media', {
                     file: image,
-                    description: 'Screenshot of the link above'
+                    description: 'Screenshot of the link above',
                 });
                 console.log(mediaResponse);
                 mediaIds.push(mediaResponse.data.id);
@@ -56,7 +56,7 @@ const publishers = {
                 status: tweet,
                 media_ids: mediaIds,
                 visibility: 'unlisted',
-                ...(previousId ? {in_reply_to_id: previousId} : {}),
+                ...previousId ? { in_reply_to_id: previousId } : {},
                 language: locale,
             });
             console.log(tweetResponse.data);
@@ -68,7 +68,7 @@ const publishers = {
 };
 
 const tmpDir = `${__dirname}/../cache/tmp`;
-fs.mkdirSync(tmpDir, {recursive: true});
+fs.mkdirSync(tmpDir, { recursive: true });
 const imageTmpPath = `${tmpDir}/calendar-tmp.png`;
 
 const lastPostId = {};
@@ -78,23 +78,25 @@ const lastPostId = {};
         console.error('Missing parameters. Usage: node server/calendarBot.js <locales> <publishers>');
         return;
     }
-    for (let locale of process.argv[2].split(',')) {
+    for (const locale of process.argv[2].split(',')) {
         console.log('------------');
         console.log(locales[locale].name);
 
         try {
-            const { message, image } = await (await fetch(locales[locale].url + '/api/calendar/today')).json();
+            const { message, image } = await (await fetch(`${locales[locale].url}/api/calendar/today`)).json();
             console.log('<<<', message, '>>>');
-            if (!message) { continue; }
+            if (!message) {
+                continue;
+            }
 
-            fs.writeFileSync(imageTmpPath, Buffer.from(await (await fetch(image)).arrayBuffer()), {encoding: 'binary'});
+            fs.writeFileSync(imageTmpPath, Buffer.from(await (await fetch(image)).arrayBuffer()), { encoding: 'binary' });
             let imageStream = null;
             try {
                 imageStream = fs.createReadStream(imageTmpPath);
             } catch {}
 
-            for (let publisher of process.argv[3].split(',')) {
-                console.log('Publishing: ' + publisher);
+            for (const publisher of process.argv[3].split(',')) {
+                console.log(`Publishing: ${publisher}`);
                 const postId = await publishers[publisher](
                     message,
                     imageStream,

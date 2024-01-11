@@ -26,13 +26,13 @@ beforeEach(() => {
 test('finds pronouns by canonical name', () => {
     const actual = expect(buildPronoun(pronouns, 'they'));
     actual.toBeDefined();
-    actual.toBe(pronouns['they']);
+    actual.toBe(pronouns.they);
 });
 
 test('finds pronouns by alias', () => {
     const actual = expect(buildPronoun(pronouns, 'they/them'));
     actual.toBeDefined();
-    actual.toBe(pronouns['they']);
+    actual.toBe(pronouns.they);
 });
 
 describe('when configured that emojiself pronouns are available', () => {
@@ -49,7 +49,6 @@ describe('when configured that emojiself pronouns are available', () => {
     });
 
     test('builds pronouns from emoji', () => {
-        
         const actual = expect(buildPronoun(pronouns, '💙'));
         actual.toBeDefined();
         actual.toEqual(new Pronoun(
@@ -198,7 +197,8 @@ describe('when configured that slashes cannot contain morphemes', () => {
     const pathBase = 'ae/aer/aer/aers/aerself/aer';
 
     test.each([3, 4, 5, 6])('builds nothing if %d morphemes are given', (count) => {
-        const path = pathBase.split('/').slice(0, count).join('/');
+        const path = pathBase.split('/').slice(0, count)
+            .join('/');
         expect(buildPronoun(pronouns, path.slice(0, count))).toBeUndefined();
     });
 });

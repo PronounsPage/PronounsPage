@@ -42,4 +42,4 @@ export const socialProviders = {
         avatars: false,
         deprecated: 'https://en.pronouns.page/blog/facebook-login-deprecated',
     },
-}
+};

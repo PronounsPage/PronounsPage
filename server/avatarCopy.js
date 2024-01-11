@@ -7,18 +7,20 @@ import { loadImage, createCanvas } from 'canvas';
 const s3 = new S3(awsConfig);
 
 export default async (provider, url) => {
-    if (!url) { return null; }
+    if (!url) {
+        return null;
+    }
 
-    const key = `images-copy/${provider}/${md5(url)}.png`
+    const key = `images-copy/${provider}/${md5(url)}.png`;
 
     try {
-        await s3.headObject({Key: key}).promise();
+        await s3.headObject({ Key: key }).promise();
 
         return `${process.env.CLOUDFRONT}/${key}`;
     } catch {
         try {
             const image = await loadImage(Buffer.from(await (await fetch(url)).arrayBuffer()));
-            let canvas = createCanvas(image.width, image.height);
+            const canvas = createCanvas(image.width, image.height);
             canvas.getContext('2d').drawImage(image, 0, 0);
 
             await s3.putObject({
@@ -29,6 +31,8 @@ export default async (provider, url) => {
             }).promise();
 
             return `${process.env.CLOUDFRONT}/${key}`;
-        } catch (e) { return null; }
+        } catch (e) {
+            return null;
+        }
     }
-}
+};

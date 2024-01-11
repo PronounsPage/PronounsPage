@@ -1,102 +1,103 @@
 <template>
     <Page wide>
-    <NotFound v-if="!$isGranted('*')"/>
-    <div v-else>
-        <p>
-            <nuxt-link to="/admin">
-                <Icon v="user-cog"/>
-                <T>admin.header</T>
-            </nuxt-link>
-        </p>
-        <h2>
-            <Icon v="file-search"/>
-            Audit log
-            <br/>
-            <small class="text-muted">
-                (username: {{username}}, id: {{userId}})
-            </small>
-        </h2>
+        <NotFound v-if="!$isGranted('*')" />
+        <div v-else>
+            <p>
+                <nuxt-link to="/admin">
+                    <Icon v="user-cog" />
+                    <T>admin.header</T>
+                </nuxt-link>
+            </p>
+            <h2>
+                <Icon v="file-search" />
+                Audit log
+                <br>
+                <small class="text-muted">
+                    (username: {{ username }}, id: {{ userId }})
+                </small>
+            </h2>
 
-        <div v-if="categories.size > 0" class="btn-group">
-            <button v-for="category in categories"
+            <div v-if="categories.size > 0" class="btn-group">
+                <button
+                    v-for="category in categories"
                     :class="['btn', category === categoryFilter ? 'btn-primary' : 'btn-outline-primary']"
                     @click="categoryFilter = categoryFilter === category ? null : category"
-            >
-                {{ category }}
-            </button>
-        </div>
+                >
+                    {{ category }}
+                </button>
+            </div>
 
-        <div class="table-responsive mt-4">
-            <table class="table">
-                <thead>
-                <tr>
-                    <th>Event time</th>
-                    <th>Username</th>
-                    <th>User ID</th>
-                    <th>Event</th>
-                    <th>Payload</th>
-                </tr>
-                </thead>
-                <tbody>
-                <tr v-for="logEntry in logEntries" v-if="categoryFilter === null || logEntry.event.startsWith(categoryFilter + '/')">
-                    <th>
-                        {{$datetime($ulidTime(logEntry.id))}}
-                    </th>
-                    <td>
-                        {{logEntry.username}}
-                        <template v-if="logEntry.username !== username">
-                            <br/>
-                            <span class="badge bg-warning">Username mismatch</span>
-                        </template>
-                    </td>
-                    <td>
-                        {{logEntry.userId}}
-                        <template v-if="logEntry.userId !== userId">
-                            <br/>
-                            <span class="badge bg-warning">ID mismatch</span>
-                        </template>
-                    </td>
-                    <td>
-                        <strong>{{ logEntry.event.split('/')[0] }}</strong>/{{ logEntry.event.split('/')[1] }}
-                    </td>
-                    <td>
-                        <pre v-if="logEntry.payload">{{JSON.stringify(JSON.parse(logEntry.payload), null, 4)}}</pre>
-                    </td>
-                </tr>
-                </tbody>
-            </table>
+            <div class="table-responsive mt-4">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Event time</th>
+                            <th>Username</th>
+                            <th>User ID</th>
+                            <th>Event</th>
+                            <th>Payload</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr v-for="logEntry in logEntries" v-if="categoryFilter === null || logEntry.event.startsWith(`${categoryFilter}/`)">
+                            <th>
+                                {{ $datetime($ulidTime(logEntry.id)) }}
+                            </th>
+                            <td>
+                                {{ logEntry.username }}
+                                <template v-if="logEntry.username !== username">
+                                    <br>
+                                    <span class="badge bg-warning">Username mismatch</span>
+                                </template>
+                            </td>
+                            <td>
+                                {{ logEntry.userId }}
+                                <template v-if="logEntry.userId !== userId">
+                                    <br>
+                                    <span class="badge bg-warning">ID mismatch</span>
+                                </template>
+                            </td>
+                            <td>
+                                <strong>{{ logEntry.event.split('/')[0] }}</strong>/{{ logEntry.event.split('/')[1] }}
+                            </td>
+                            <td>
+                                <pre v-if="logEntry.payload">{{ JSON.stringify(JSON.parse(logEntry.payload), null, 4) }}</pre>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
-    </div>
     </Page>
 </template>
 
 <script>
-import {head} from "../src/helpers.js";
+import { head } from '../src/helpers.js';
 
 export default {
-    data() {
-        return {
-            categoryFilter: null,
-        };
-    },
-    async asyncData({app, route}) {
+    async asyncData({ app, route }) {
         return {
             username: route.params.username,
             userId: route.params.id,
             logEntries: await app.$axios.$get(`/admin/audit-log/${route.params.username}/${route.params.id}`),
         };
     },
+    data() {
+        return {
+            categoryFilter: null,
+        };
+    },
     head() {
         return head({
-            title: this.$t('admin.header') + ' • Audit log',
+            title: `${this.$t('admin.header')} • Audit log`,
         });
     },
     computed: {
         categories() {
-            return new Set(this.logEntries.map(e => e.event.split('/')[0]));
+            return new Set(this.logEntries.map((e) => e.event.split('/')[0]));
         },
-    }
-}
+    },
+};
 </script>
 
 <style lang="scss" scoped>

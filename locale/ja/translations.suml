@@ -915,7 +915,7 @@ calendar:
         trans_visibility_day: '国際{/用語#トランスジェンダー=トランス} 啓発デー'
         zero_discrimination_day: '差別ゼロの日'
         arospec_week: '{/用語#アロマンティックスペクトル=アロマンティックスペクトル} 啓発週間'
-        asexual_week: '{/用語#アセクシャル=アセクシャル} 啓発週間'  # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
+        asexual_week: '{/用語#アセクシャル=アセクシャル} 啓発週間' # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
         bisexual_week: '{/用語#バイセクシャル=バイセクシャル} 啓発週間'
         pronouns_day: '代名詞の日'
         trans_week: '{/用語#トランスジェンダー=トランスジェンダー} 啓発週間'

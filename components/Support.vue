@@ -1,5 +1,5 @@
 <template>
-    <AdPlaceholder phkey="content-footer"/>
+    <AdPlaceholder phkey="content-footer" />
     <!--
     <section>
         <h3>
@@ -25,13 +25,13 @@
 </template>
 
 <script>
-    import {getSupportLinks} from '../src/contact.js';
+import { getSupportLinks } from '../src/contact.js';
 
-    export default {
-        data() {
-            return {
-                links: [...getSupportLinks()],
-            }
-        },
-    }
+export default {
+    data() {
+        return {
+            links: [...getSupportLinks()],
+        };
+    },
+};
 </script>

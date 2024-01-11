@@ -1,5 +1,5 @@
 import { mapState } from 'vuex';
-import zhConverter from "zh_cn_zh_tw";
+import zhConverter from 'zh_cn_zh_tw';
 import futurus from 'avris-futurus';
 import { escapeHtml } from '../src/helpers.js';
 
@@ -20,22 +20,24 @@ export default {
             }
 
             if (this.config.locale === 'en' && this.spelling === 'shavian') {
-                if (typeof(window) === 'undefined' || !window.toShavian) {
+                if (typeof window === 'undefined' || !window.toShavian) {
                     this.setSpelling(''); // dependencies not loaded, disable
                     return str;
                 }
 
                 const shavian = str.replace(/(<[^>]*>)|([^<]+)/g, (match, htmlTag, text) => {
-                    if (htmlTag) { return htmlTag; }
+                    if (htmlTag) {
+                        return htmlTag;
+                    }
 
                     return window.toShavian(text);
-                })
+                });
 
                 return `<span class="shavian">${shavian}</span>`;
             }
 
             if (this.config.locale === 'tok' && this.spelling === 'sitelen') {
-                return '<span class="sitelen">' + str + '</span>';
+                return `<span class="sitelen">${str}</span>`;
             }
 
             return str;
@@ -61,4 +63,4 @@ export default {
             this.$cookies.set('spelling', this.$store.state.spelling);
         },
     },
-}
+};

@@ -487,7 +487,7 @@ terms:
     header: 'lipu lawa'
     lastUpdate: 'lipu ni li kama ante lon tenpo'
     consent: 'sina kama lon ilo la {/lawa=nasin lawa mi} li pona tawa sina.'
-    #you can leave the terms untranslated, or translate it (copy it from the English version) and include the following disclaimer:
+    # you can leave the terms untranslated, or translate it (copy it from the English version) and include the following disclaimer:
     translationDisclaimer: >
         {https://en.pronouns.page/terms=lipu lawa lon} li toki Inli.
         ona taso li lawa.
@@ -912,7 +912,7 @@ calendar:
         trans_visibility_day: 'International Trans Day of Visibility'
         zero_discrimination_day: 'Zero Discrimination Day'
         arospec_week: 'Aromantic Spectrum Awareness Week'
-        asexual_week: 'Asexual Awareness Week'  # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
+        asexual_week: 'Asexual Awareness Week' # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
         bisexual_week: 'Bisexual Awareness Week'
         pronouns_day: 'Pronouns Day'
         trans_week: 'Trans Awareness Week'

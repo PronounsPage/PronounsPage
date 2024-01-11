@@ -109,7 +109,7 @@ user:
     enabled: true
     route: 'bruker'
     termsRoute: 'vilkar'
-    privacyRoute: 'privacy'  # TODO
+    privacyRoute: 'privacy' # TODO
 
 profile:
     enabled: true

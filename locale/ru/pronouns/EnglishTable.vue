@@ -2,15 +2,19 @@
     <div class="table-responsive">
         <table class="table text-nowrap">
             <thead>
-            <tr>
-                <th></th>
-                <th><em>I received</em></th>
-                <th><em>You played</em></th>
-                <th><em>Somebody told them they are pretty</em></th>
-            </tr>
+                <tr>
+                    <th></th>
+                    <th><em>I received</em></th>
+                    <th><em>You played</em></th>
+                    <th><em>Somebody told them they are pretty</em></th>
+                </tr>
             </thead>
             <tbody>
-            <tr><td colspan="4" class="text-center">TABLE DISABLED UNTIL THE CONFIG IS CORRECT</td></tr>
+                <tr>
+                    <td colspan="4" class="text-center">
+                        TABLE DISABLED UNTIL THE CONFIG IS CORRECT
+                    </td>
+                </tr>
             <!--
             <tr v-for="(description, pronoun) in t">
                 <th>
@@ -50,26 +54,26 @@
 </template>
 
 <script>
-    import { pronouns } from "../../../src/data.js";
-    import { getPronoun } from "../../../src/buildPronoun.js";
-    import { buildDict } from "../../../src/helpers.js";
+import { pronouns } from '../../../src/data.js';
+import { getPronoun } from '../../../src/buildPronoun.js';
+import { buildDict } from '../../../src/helpers.js';
 
-    export default {
-        props: {
-            t: { required: true },
-        },
-        data() {
-            const that = this;
-            return {
-                pronouns: buildDict(function* () {
-                    for (let name in that.t) {
-                        if (!that.t.hasOwnProperty(name)) {
-                            continue;
-                        }
-                        yield [name, getPronoun(pronouns, name)];
+export default {
+    props: {
+        t: { required: true },
+    },
+    data() {
+        const that = this;
+        return {
+            pronouns: buildDict(function* () {
+                for (const name in that.t) {
+                    if (!that.t.hasOwnProperty(name)) {
+                        continue;
                     }
-                }),
-            };
-        },
-    }
+                    yield [name, getPronoun(pronouns, name)];
+                }
+            }),
+        };
+    },
+};
 </script>

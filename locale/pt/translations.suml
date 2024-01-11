@@ -777,7 +777,7 @@ terms:
     consent: 'Ao se registrar, você aceita os {/terinos=Termos de Serviço}.'
 
 privacy:
-    header: 'Política de Privacidade'  # TODO
+    header: 'Política de Privacidade' # TODO
 
 admin:
     header: 'Painel de Admins'
@@ -1022,7 +1022,7 @@ calendar:
         trans_visibility_day: 'Dia Internacional da Visibilidade Trans'
         zero_discrimination_day: 'Dia de Discriminação Zero'
         arospec_week: 'Semana da Consciência do Espectro Arromântico'
-        asexual_week: 'Semana da Visibilidade e Orgulho Assexual'  # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
+        asexual_week: 'Semana da Visibilidade e Orgulho Assexual' # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
         bisexual_week: 'Semana da Consciência Bissexual'
         pronouns_day: 'Dia dos Pronomes'
         trans_week: 'Semana da Consciência Trans'

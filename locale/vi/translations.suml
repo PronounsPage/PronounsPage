@@ -852,7 +852,7 @@ terms:
     header: 'Điều khoản Dịch vụ'
     lastUpdate: 'Cập nhật lần cuối vào'
     consent: 'Bằng cách đăng ký, bạn chấp nhận {/điều-khoản=Điều khoản Dịch vụ} của chúng tôi.'
-    #you can leave the terms untranslated, or translate it (copy it from the English version) and include the following disclaimer:
+    # you can leave the terms untranslated, or translate it (copy it from the English version) and include the following disclaimer:
     translationDisclaimer: >
         Văn bản sau đây chỉ là một bản dịch phụ trợ.
         Phiên bản có tính ràng buộc pháp lý duy nhất của Điều khoản Dịch vụ là phiên bản tiếng Anh ở
@@ -1100,8 +1100,8 @@ flags:
     Anarcha-Queer: 'Đồng tính vô chính phủ'
     Androgyne: 'Lưỡng giới'
     Androsexual: 'Tính nam luyến ái'
-    Aporagender: 'Giải giới'   # no VN equivalent, loanword from Chinese 解性別
-    Archaeopronouns: 'Archaeopronouns'   # no VN equivalent
+    Aporagender: 'Giải giới' # no VN equivalent, loanword from Chinese 解性別
+    Archaeopronouns: 'Archaeopronouns' # no VN equivalent
     Aroace: 'Vô ái vô tính'
     Aromantic: 'Vô ái'
     Aromantic_Allosexual: 'Vô ái hữu tính'
@@ -1121,9 +1121,9 @@ flags:
     Demigirl: 'Á nữ'
     Demiromantic: 'Á ái'
     Demisexual: 'Á tính'
-    Diamoric: 'Phi nhị giới'   # no VN equivalent
+    Diamoric: 'Phi nhị giới' # no VN equivalent
     Enbian: 'Phi nhị giới'
-    Fa*afafine: 'Fa''afafine'   # no VN equivalent
+    Fa*afafine: 'Fa''afafine' # no VN equivalent
     Femme: 'Les nữ tính'
     Gay: 'Đồng tính nam'
     Gender_Questioning: 'Chưa xác định giới tính'
@@ -1138,19 +1138,19 @@ flags:
     Heteroflexible: 'Linh hoạt thiên dị tính'
     Heteroromantic: 'Dị ái'
     Heterosexual: 'Dị tính (Thẳng)'
-    Hijra: 'Hijra'   # no VN equivalent
+    Hijra: 'Hijra' # no VN equivalent
     Homoflexible: 'Linh hoạt thiên đồng tính'
     Homoromantic: 'Đồng ái'
     Intersex: 'Liên giới tính'
     LGBTQ: 'LGBTQ'
-    Leather_Pride: 'Leather Pride'   # no VN equivalent
+    Leather_Pride: 'Leather Pride' # no VN equivalent
     Lesbian: 'Đồng tính nữ'
     Lesbiromantic: 'Đồng ái nữ'
     Maverique: 'Phi giới tính'
     Monoamorous: 'Đơn tính'
     Monogamous: 'Đơn ái'
-    Muxe: 'Muxe'   # no VN equivalent
-    Nebularomantic: 'Nebularomantic'   # no VN equivalent
+    Muxe: 'Muxe' # no VN equivalent
+    Nebularomantic: 'Nebularomantic' # no VN equivalent
     Neopronouns: 'Neopronoun'
     Neutrois: 'Trung giới'
     Nonbinary: 'Phi nhị giới'
@@ -1165,7 +1165,7 @@ flags:
     Polysexual: 'Đa tính'
     Pomoromantic: 'Không xác định xu hướng tình cảm'
     Pomosexual: 'Không xác định xu hướng tính dục'
-    Progress_Pride: 'Progress Pride'   # no VN equivalent
+    Progress_Pride: 'Progress Pride' # no VN equivalent
     Queer: 'Đa dạng'
     Queerian: 'Đa dạng ái'
     Queerplatonic: 'Đa dạng vô tính'
@@ -1173,15 +1173,15 @@ flags:
     Sapphic: 'Đồng tính nữ'
     Sexuality_Questioning: 'Tìm hiểu xu hướng tính dục'
     Straight_Ally: 'Đồng minh thẳng'
-    Toric: 'Toric'   # no VN equivalent
+    Toric: 'Toric' # no VN equivalent
     Transfeminine: 'Chuyển giới nữ tính'
     Transgender: 'Chuyển giới'
     Transmasculine: 'Chuyển giới nam tính'
     Transneutral: 'Chuyển giới trung tính'
     Trigender: 'Tam tính'
-    Trixic: 'Trixic'   # no VN equivalent
-    Two_Spirit: 'Two-Spirit'   # no VN equivalent
-    Xenogender: 'Ngoại giới'   # no VN equivalent, loanword from Chinese 外性別
+    Trixic: 'Trixic' # no VN equivalent
+    Two_Spirit: 'Two-Spirit' # no VN equivalent
+    Xenogender: 'Ngoại giới' # no VN equivalent, loanword from Chinese 外性別
 
 flags_alt:
     -de-Gay: 'Lá cờ sọc, thường có sáu màu theo thứ tự từ trên xuống dưới là: đỏ, cam, vàng, lục, lam, và tím'
@@ -1357,7 +1357,7 @@ calendar:
         trans_visibility_day: 'Ngày Quốc tế Hiện diện Người Chuyển Giới'
         zero_discrimination_day: 'Ngày Không phân biệt đối xử'
         arospec_week: 'Tuần lễ Nhận thức về Phổ người Vô ái'
-        asexual_week: 'Tuần lễ Nhận thức về người Vô tính'  # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
+        asexual_week: 'Tuần lễ Nhận thức về người Vô tính' # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
         bisexual_week: 'Tuần lễ Nhận thức về người Song tính'
         pronouns_day: 'Ngày Danh xưng'
         trans_week: 'Tuần lễ Nhận thức về người Chuyển giới'

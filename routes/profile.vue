@@ -3,92 +3,107 @@
         <section v-if="$isGranted('users') && user.bannedReason">
             <div class="alert alert-warning">
                 <p class="h4">
-                    <Icon v="ban"/>
-                    {{$t('ban.banned')}}
+                    <Icon v="ban" />
+                    {{ $t('ban.banned') }}
                 </p>
-                <p>{{user.bannedReason}}</p>
-                <p class="mb-0 small"><T>ban.appeal</T></p>
+                <p>{{ user.bannedReason }}</p>
+                <p class="mb-0 small">
+                    <T>ban.appeal</T>
+                </p>
             </div>
         </section>
 
-        <AdPlaceholder :phkey="['header', null]"/>
+        <AdPlaceholder :phkey="['header', null]" />
 
         <div class="position-relative">
             <div v-if="profile.sensitive.length && !contentWarningDismissed" class="content-warning text-center">
-                <ContentWarning :warnings="profile.sensitive"
-                                @dismiss="contentWarningDismissed = true"
+                <ContentWarning
+                    :warnings="profile.sensitive"
+                    @dismiss="contentWarningDismissed = true"
                 />
             </div>
             <MarkSus @hasSus="hasSus = true">
-                <Profile :user="user" :profile="profile" :terms="terms" :expandLinks="hasSus"/>
+                <Profile :user="user" :profile="profile" :terms="terms" :expand-links="hasSus" />
             </MarkSus>
             <div v-if="profile.sensitive.length && contentWarningDismissed" class="text-center">
-                <ContentWarning :warnings="profile.sensitive" dismissed
-                                class="small d-inline-block"
-                                @blur="contentWarningDismissed = false"
+                <ContentWarning
+                    :warnings="profile.sensitive"
+                    dismissed
+                    class="small d-inline-block"
+                    @blur="contentWarningDismissed = false"
                 />
             </div>
         </div>
 
-        <AdPlaceholder :phkey="['content-0', 'content-mobile-0']"/>
+        <AdPlaceholder :phkey="['content-0', 'content-mobile-0']" />
 
-        <CardsBanner/>
+        <CardsBanner />
 
-        <template v-slot:aside-left>
-            <ProfileShare :user="user" class="d-none d-xxl-block" :mainPronoun="mainPronoun"/>
-            <AdPlaceholder :phkey="['aside-left', null]" class="d-none d-xxl-block"/>
+        <template #aside-left>
+            <ProfileShare :user="user" class="d-none d-xxl-block" :main-pronoun="mainPronoun" />
+            <AdPlaceholder :phkey="['aside-left', null]" class="d-none d-xxl-block" />
         </template>
 
-        <template v-slot:aside-right>
+        <template #aside-right>
             <div class="row">
                 <div class="my-2 col-12 col-lg-4 col-xxl-12">
                     <div v-if="$user() && $user().username === user.username" class="list-group list-group-flare">
                         <div class="list-group-item pt-3">
                             <h5>
-                                <Icon v="user"/>
+                                <Icon v="user" />
                                 <T>profile.personal.header</T>
                             </h5>
                             <small><T>profile.personal.description</T></small>
                         </div>
                         <nuxt-link to="/editor" class="list-group-item list-group-item-action list-group-item-hoverable">
-                            <Icon v="edit"/>
+                            <Icon v="edit" />
                             <T>profile.edit</T>
                         </nuxt-link>
                         <template v-if="cardsEnabled">
                             <a v-if="!cardMenuVisible && !(profile.card === '' || profile.cardDark === '')" href="#" class="list-group-item list-group-item-action list-group-item-hoverable" @click.prevent="cardMenuVisible = true">
-                                <Icon v="id-card"/>
+                                <Icon v="id-card" />
                                 <T>profile.card.link</T>
                             </a>
                             <div v-else class="list-group-item">
                                 <p class="small">
-                                    <Icon v="id-card"/>
+                                    <Icon v="id-card" />
                                     <T>profile.card.link</T><T>quotation.colon</T>
                                 </p>
                                 <small v-if="profile.card === '' || profile.cardDark === ''">
-                                    <Spinner/>
+                                    <Spinner />
                                     <T>profile.card.generating</T>
                                 </small>
                                 <span v-else>
-                                    <a v-if="profile.card" :href="profile.card" target="_blank" rel="noopener"
-                                       class="btn btn-success btn-sm mx-1">
-                                        <Icon v="sun"/>
+                                    <a
+                                        v-if="profile.card"
+                                        :href="profile.card"
+                                        target="_blank"
+                                        rel="noopener"
+                                        class="btn btn-success btn-sm mx-1"
+                                    >
+                                        <Icon v="sun" />
                                         <T>mode.light</T>
                                     </a>
-                                    <a v-if="profile.cardDark" :href="profile.cardDark" target="_blank" rel="noopener"
-                                       class="btn btn-success btn-sm mx-1">
-                                        <Icon v="moon"/>
+                                    <a
+                                        v-if="profile.cardDark"
+                                        :href="profile.cardDark"
+                                        target="_blank"
+                                        rel="noopener"
+                                        class="btn btn-success btn-sm mx-1"
+                                    >
+                                        <Icon v="moon" />
                                         <T>mode.dark</T>
                                     </a>
 
-                                    <hr v-if="profile.card || profile.cardDark"/>
+                                    <hr v-if="profile.card || profile.cardDark">
                                     <small>
-                                        <T>profile.card.generate</T><T>quotation.colon</T><br/>
+                                        <T>profile.card.generate</T><T>quotation.colon</T><br>
                                         <button class="btn btn-outline-success btn-sm" @click="generateCard(false)">
-                                            <Icon v="sun"/>
+                                            <Icon v="sun" />
                                             <T>mode.light</T>
                                         </button>
                                         <button class="btn btn-outline-success btn-sm" @click="generateCard(true)">
-                                            <Icon v="moon"/>
+                                            <Icon v="moon" />
                                             <T>mode.dark</T>
                                         </button>
                                     </small>
@@ -96,18 +111,21 @@
                             </div>
                         </template>
                         <template v-if="profile.events.length + profile.customEvents.length > 0">
-                            <a v-if="!icsMenuVisible" href="#" class="list-group-item list-group-item-action list-group-item-hoverable"
-                               @click.prevent="icsMenuVisible = true"
+                            <a
+                                v-if="!icsMenuVisible"
+                                href="#"
+                                class="list-group-item list-group-item-action list-group-item-hoverable"
+                                @click.prevent="icsMenuVisible = true"
                             >
-                                <Icon v="calendar-plus"/>
+                                <Icon v="calendar-plus" />
                                 iCalendar
                             </a>
                             <div v-else class="list-group-item">
                                 <p class="small">
-                                    <Icon v="calendar-plus"/>
+                                    <Icon v="calendar-plus" />
                                     iCalendar
                                 </p>
-                                <CalendarIcs :url="icsLink" small/>
+                                <CalendarIcs :url="icsLink" small />
                             </div>
                         </template>
                     </div>
@@ -115,226 +133,247 @@
                     <div v-if="$isGranted('*')" class="list-group list-group-flare mt-3">
                         <div class="list-group-item pt-3">
                             <h5>
-                                <Icon v="user-cog"/>
+                                <Icon v="user-cog" />
                                 <T>admin.header</T>
                             </h5>
                         </div>
-                        <a href="#"
-                           class="list-group-item list-group-item-action list-group-item-hoverable small"
-                           @click.prevent="impersonate()"><Icon v="user-secret"/> Impersonate
+                        <a
+                            href="#"
+                            class="list-group-item list-group-item-action list-group-item-hoverable small"
+                            @click.prevent="impersonate()"
+                        ><Icon v="user-secret" /> Impersonate
                         </a>
-                        <nuxt-link :to="`/admin/audit-log/${user.username}/${user.id}`"
-                                   class="list-group-item list-group-item-action list-group-item-hoverable small">
-                            <Icon v="file-search"/> Audit log
+                        <nuxt-link
+                            :to="`/admin/audit-log/${user.username}/${user.id}`"
+                            class="list-group-item list-group-item-action list-group-item-hoverable small"
+                        >
+                            <Icon v="file-search" /> Audit log
                         </nuxt-link>
                     </div>
                 </div>
 
-                <AdPlaceholder :phkey="['aside-right', null]" class="d-block d-lg-none d-xxl-block"/>
+                <AdPlaceholder :phkey="['aside-right', null]" class="d-block d-lg-none d-xxl-block" />
 
                 <div class="my-2 col-12 col-lg-4 col-xxl-12">
                     <div v-if="Object.keys(user.profiles).length > 1" class="list-group list-group-flare">
                         <div class="list-group-item pt-3">
                             <h5>
-                                <Icon v="language"/>
+                                <Icon v="language" />
                                 <T>profile.language.header</T>
                             </h5>
-                            <small><T :params="{username: user.username}">profile.language.description</T><T>quotation.colon</T></small>
+                            <small><T :params="{ username: user.username }">profile.language.description</T><T>quotation.colon</T></small>
                         </div>
-                        <LocaleLink v-for="(options, locale) in locales" :key="locale" v-show="user.profiles[locale] !== undefined"
-                                    :locale="locale" :link="`/@${user.username}`"
-                                    :class="['list-group-item list-group-item-action list-group-item-hoverable small', locale === config.locale ? 'list-group-item-active' : '']">
-                            {{options.name}}
+                        <LocaleLink
+                            v-for="(options, locale) in locales"
+                            v-show="user.profiles[locale] !== undefined"
+                            :key="locale"
+                            :locale="locale"
+                            :link="`/@${user.username}`"
+                            :class="['list-group-item list-group-item-action list-group-item-hoverable small', locale === config.locale ? 'list-group-item-active' : '']"
+                        >
+                            {{ options.name }}
                         </LocaleLink>
                     </div>
                 </div>
 
                 <div class="my-2 col-12 col-lg-4 col-xxl-12">
-                    <ProfileShare :user="user" class="d-xxl-none" :mainPronoun="mainPronoun"/>
+                    <ProfileShare :user="user" class="d-xxl-none" :main-pronoun="mainPronoun" />
                 </div>
             </div>
         </template>
 
-        <template v-slot:below>
-            <Ban :user="user" :profile="profile"/>
-            <Separator icon="heart"/>
-            <Support/>
+        <template #below>
+            <Ban :user="user" :profile="profile" />
+            <Separator icon="heart" />
+            <Support />
             <div class="text-center my-4 small">
-                <AccessibilitySettings/>
+                <AccessibilitySettings />
             </div>
         </template>
     </Page>
     <Page v-else-if="user.username">
         <div class="my-md-5 pt-md-2">
             <h2 class="text-nowrap mb-3">
-                <Avatar :user="user"/>
-                @{{username}}
+                <Avatar :user="user" />
+                @{{ username }}
             </h2>
 
             <div v-if="Object.keys(user.profiles).length" class="list-group">
-                <LocaleLink v-for="(options, locale) in locales" :key="locale" v-if="user.profiles[locale] !== undefined"
-                            :locale="locale" :link="`/@${username}`"
-                            class="list-group-item list-group-item-action list-group-item-hoverable d-flex flex-column flex-md-row justify-content-between">
+                <LocaleLink
+                    v-for="(options, locale) in locales"
+                    v-if="user.profiles[locale] !== undefined"
+                    :key="locale"
+                    :locale="locale"
+                    :link="`/@${username}`"
+                    class="list-group-item list-group-item-action list-group-item-hoverable d-flex flex-column flex-md-row justify-content-between"
+                >
                     <div class="h3">
-                        {{options.name}}
+                        {{ options.name }}
                     </div>
                     <div class="d-flex align-items-center">
-                        <ForeignPronoun v-for="pronoun in selectMainPronouns(user.profiles[locale].pronouns)" :key="pronoun"
-                                        :pronoun="pronoun" :locale="locale"/>
+                        <ForeignPronoun
+                            v-for="pronoun in selectMainPronouns(user.profiles[locale].pronouns)"
+                            :key="pronoun"
+                            :pronoun="pronoun"
+                            :locale="locale"
+                        />
                     </div>
                 </LocaleLink>
             </div>
             <div v-else class="alert alert-info">
                 <p class="mb-0">
-                    <Icon v="info-circle"/>
+                    <Icon v="info-circle" />
                     <T>profile.empty</T>
                 </p>
             </div>
 
             <a v-for="link in verifiedLinks" :href="link" rel="me">&nbsp;</a>
 
-            <Ban :user="user"/>
+            <Ban :user="user" />
         </div>
 
-        <template v-slot:aside-right>
-            <ProfileShare v-if="Object.keys(user.profiles).length" :user="user" showQrStart class="aside-home" :mainPronoun="mainPronoun"/>
+        <template #aside-right>
+            <ProfileShare v-if="Object.keys(user.profiles).length" :user="user" show-qr-start class="aside-home" :main-pronoun="mainPronoun" />
         </template>
     </Page>
     <Page v-else>
-        <NotFound/>
+        <NotFound />
     </Page>
 </template>
 
 <script>
-    import {head, sleep} from "../src/helpers.js";
-    import opinions from '../src/opinions.js';
-    import mainPronoun from "../plugins/mainPronoun.js";
+import { head, sleep } from '../src/helpers.js';
+import opinions from '../src/opinions.js';
+import mainPronoun from '../plugins/mainPronoun.js';
 
-    export default {
-        mixins: [ mainPronoun ],
-        data() {
-             return {
-                 terms: [],
-                 cardCheckHandle: null,
-                 cardMenuVisible: false,
-                 icsMenuVisible: false,
+export default {
+    mixins: [mainPronoun],
+    async asyncData({ app, route }) {
+        return {
+            user: await app.$axios.$get(`/profile/get/${encodeURIComponent(route.params.pathMatch)}?version=2&props=pronouns,flags&lprops[${app.context.env.LOCALE}]=all`),
+        };
+    },
+    data() {
+        return {
+            terms: [],
+            cardCheckHandle: null,
+            cardMenuVisible: false,
+            icsMenuVisible: false,
 
-                 cardsEnabled: true,
-                 hasSus: false,
+            cardsEnabled: true,
+            hasSus: false,
 
-                 contentWarningDismissed: false,
-            }
-        },
-        async asyncData({ app, route }) {
-            return {
-                user: await app.$axios.$get(`/profile/get/${encodeURIComponent(route.params.pathMatch)}?version=2&props=pronouns,flags&lprops[${app.context.env.LOCALE}]=all`),
-            };
-        },
-        async mounted() {
-            if (this.config.terminology.enabled) {
-                await sleep(200); // spread out less important requests, it seems to cause issues on safari
-                this.terms = await this.$axios.$get(`/terms`);
-            }
-        },
-        computed: {
-            profile() {
-                for (let locale in this.user.profiles) {
-                    if (locale === this.config.locale) {
-                        return this.user.profiles[locale];
-                    }
-                }
-
-                return null;
-            },
-            username() {
-                const base = this.$route.params.pathMatch;
-
-                if (!this.profile) {
-                    return base;
-                }
-
-                if (this.user.username !== base && process.client) {
-                    history.pushState(
-                        '',
-                        document.title,
-                        '/@' + this.user.username,
-                    );
-                }
-
-                return this.user.username;
-            },
-            verifiedLinks() {
-                return [...new Set(Object.values(this.user.profiles).map(p => Object.keys(p.verifiedLinks || {})).flat())];
-            },
-            icsLink() {
-                return `${process.env.BASE_URL}/api/queer-calendar-${this.config.locale}-@${this.username}.ics`;
-            },
-        },
-        watch: {
-            profile() {
-                this.startCheckingForCard();
-            },
-        },
-        methods: {
-            async generateCard(dark) {
-                await this.$axios.$post(`/profile/request-card?dark=${dark ? '1' : '0'}`);
-                this.profile[dark ? 'cardDark' : 'card'] = '';
-                this.startCheckingForCard();
-            },
-            startCheckingForCard() {
-                if (this.cardCheckHandle || !this.profile || this.profile.card || this.profile.cardDark) {
-                    return;
-                }
-                this.cardCheckHandle = setInterval(this.checkForCard, 3000);
-            },
-            async checkForCard() {
-                try {
-                    const card = await this.$axios.$get(`/profile/has-card`);
-                    if (card.card !== '' && card.cardDark !== '') {
-                        this.profile.card = card.card;
-                        this.profile.cardDark = card.cardDark;
-                        clearInterval(this.cardCheckHandle);
-                    }
-                } catch {
-                    clearInterval(this.cardCheckHandle);
-                }
-            },
-            selectMainPronouns(pronouns) {
-                const best = []
-                for (let {value: pronoun, opinion} of pronouns) {
-                    const opinionValue = opinions[opinion]?.value || 0;
-                    if (opinionValue >= 0) {
-                        best.push(pronoun);
-                    }
-                }
-
-                return best.slice(0, 3);
-            },
-            async impersonate() {
-                const { token } = await this.$axios.$get(`/admin/impersonate/${encodeURIComponent(this.username)}`);
-                this.$cookies.set('impersonator', this.$cookies.get('token'));
-                this.$cookies.set('token', token);
-                await this.$router.push('/' + this.config.user.route);
-                setTimeout(() => window.location.reload(), 500);
-            },
-        },
-        head() {
-            return head({
-                title: `@${this.username}`,
-                description: this.profile ? this.profile.description : null,
-                banner: `api/banner/@${this.username}.png`,
-                noindex: true,
-                keywords: this.profile ? this.profile.flags.map(flag => {
+            contentWarningDismissed: false,
+        };
+    },
+    head() {
+        return head({
+            title: `@${this.username}`,
+            description: this.profile ? this.profile.description : null,
+            banner: `api/banner/@${this.username}.png`,
+            noindex: true,
+            keywords: this.profile
+                ? this.profile.flags.map((flag) => {
                     const flagName = process.env.FLAGS[flag];
                     return flag.startsWith('-')
                         ? flagName
-                        : (this.mainPronoun ? this.mainPronoun.format(
-                            this.$t(`flags.${flagName.replace(/ /g, '_').replace(/'/g, `*`)}`, {}, false) || flagName
-                        ) : flagName);
-                }) : undefined,
-            });
+                        : this.mainPronoun
+                            ? this.mainPronoun.format(this.$t(`flags.${flagName.replace(/ /g, '_').replace(/'/g, '*')}`, {}, false) || flagName)
+                            : flagName;
+                })
+                : undefined,
+        });
+    },
+    computed: {
+        profile() {
+            for (const locale in this.user.profiles) {
+                if (locale === this.config.locale) {
+                    return this.user.profiles[locale];
+                }
+            }
+
+            return null;
         },
-    }
+        username() {
+            const base = this.$route.params.pathMatch;
+
+            if (!this.profile) {
+                return base;
+            }
+
+            if (this.user.username !== base && process.client) {
+                history.pushState(
+                    '',
+                    document.title,
+                    `/@${this.user.username}`,
+                );
+            }
+
+            return this.user.username;
+        },
+        verifiedLinks() {
+            return [...new Set(Object.values(this.user.profiles).map((p) => Object.keys(p.verifiedLinks || {}))
+                .flat())];
+        },
+        icsLink() {
+            return `${process.env.BASE_URL}/api/queer-calendar-${this.config.locale}-@${this.username}.ics`;
+        },
+    },
+    watch: {
+        profile() {
+            this.startCheckingForCard();
+        },
+    },
+    async mounted() {
+        if (this.config.terminology.enabled) {
+            await sleep(200); // spread out less important requests, it seems to cause issues on safari
+            this.terms = await this.$axios.$get('/terms');
+        }
+    },
+    methods: {
+        async generateCard(dark) {
+            await this.$axios.$post(`/profile/request-card?dark=${dark ? '1' : '0'}`);
+            this.profile[dark ? 'cardDark' : 'card'] = '';
+            this.startCheckingForCard();
+        },
+        startCheckingForCard() {
+            if (this.cardCheckHandle || !this.profile || this.profile.card || this.profile.cardDark) {
+                return;
+            }
+            this.cardCheckHandle = setInterval(this.checkForCard, 3000);
+        },
+        async checkForCard() {
+            try {
+                const card = await this.$axios.$get('/profile/has-card');
+                if (card.card !== '' && card.cardDark !== '') {
+                    this.profile.card = card.card;
+                    this.profile.cardDark = card.cardDark;
+                    clearInterval(this.cardCheckHandle);
+                }
+            } catch {
+                clearInterval(this.cardCheckHandle);
+            }
+        },
+        selectMainPronouns(pronouns) {
+            const best = [];
+            for (const { value: pronoun, opinion } of pronouns) {
+                const opinionValue = opinions[opinion]?.value || 0;
+                if (opinionValue >= 0) {
+                    best.push(pronoun);
+                }
+            }
+
+            return best.slice(0, 3);
+        },
+        async impersonate() {
+            const { token } = await this.$axios.$get(`/admin/impersonate/${encodeURIComponent(this.username)}`);
+            this.$cookies.set('impersonator', this.$cookies.get('token'));
+            this.$cookies.set('token', token);
+            await this.$router.push(`/${this.config.user.route}`);
+            setTimeout(() => window.location.reload(), 500);
+        },
+    },
+};
 </script>
 
 <style lang="scss" scoped>

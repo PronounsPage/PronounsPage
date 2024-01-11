@@ -1,9 +1,9 @@
 <template>
-    <span><span v-if="inline"> — </span><br v-else/>{{heDate.toLocaleDateString('en-US-u-ca-hebrew', {
+    <span><span v-if="inline"> — </span><br v-else>{{ heDate.toLocaleDateString('en-US-u-ca-hebrew', {
         month: 'long',
         year: 'numeric',
-        day: '2-digit'
-    })}}</span>
+        day: '2-digit',
+    }) }}</span>
 </template>
 
 <script>
@@ -16,7 +16,7 @@ export default {
     },
     computed: {
         heDate() {
-            const HeDateClass = typeof(HeDate) === 'function' ? HeDate : window.HeDate;
+            const HeDateClass = typeof HeDate === 'function' ? HeDate : window.HeDate;
 
             return new HeDateClass(+this.day.toDate());
         },

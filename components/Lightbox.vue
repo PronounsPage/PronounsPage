@@ -1,7 +1,7 @@
 <template>
-    <div :class="['lightbox-wrapper', currentUrl === null ? 'd-none' : '']" ref="wrapper" @click.self="hide">
-        <div :class="['lightbox-inner', 'align-items-center']" ref="inner" @click.self="hide">
-            <img class="lightbox-image" :src="currentUrl" ref="image">
+    <div ref="wrapper" :class="['lightbox-wrapper', currentUrl === null ? 'd-none' : '']" @click.self="hide">
+        <div ref="inner" :class="['lightbox-inner', 'align-items-center']" @click.self="hide">
+            <img ref="image" class="lightbox-image" :src="currentUrl">
         </div>
         <span class="lightbox-menu">
             <span class="lightbox-close fal fa-times" @click="hide"></span>
@@ -10,43 +10,43 @@
 </template>
 
 <script>
-    export default {
-        data() {
-            return {
-                currentUrl: null,
-            };
-        },
-        mounted() {
-            this.$eventHub.$on('lightbox', this.show);
+export default {
+    data() {
+        return {
+            currentUrl: null,
+        };
+    },
+    mounted() {
+        this.$eventHub.$on('lightbox', this.show);
 
-            if (!process.client) {
+        if (!process.client) {
+            return;
+        }
+
+        document.body.addEventListener('keyup', (e) => {
+            if (!this.currentUrl) {
                 return;
             }
 
-            document.body.addEventListener('keyup', e => {
-                if (!this.currentUrl) {
-                    return;
-                }
+            if (e.keyCode === 27) { // ESC
+                this.hide();
 
-                if (e.keyCode === 27) { // ESC
-                    this.hide();
-
-                    e.preventDefault();
-                    e.stopPropagation();
-                }
-            });
+                e.preventDefault();
+                e.stopPropagation();
+            }
+        });
+    },
+    methods: {
+        show(url) {
+            this.currentUrl = url;
+            this.$refs.inner.focus();
         },
-        methods: {
-            show(url) {
-                this.currentUrl = url;
-                this.$refs.inner.focus();
-            },
-            hide() {
-                this.currentUrl = null;
-                this.$refs.inner.blur();
-            },
+        hide() {
+            this.currentUrl = null;
+            this.$refs.inner.blur();
         },
-    };
+    },
+};
 </script>
 
 <style lang="scss" scoped>

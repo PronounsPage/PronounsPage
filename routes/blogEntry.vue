@@ -1,66 +1,68 @@
 <template>
     <Page>
-    <NotFound v-if="!content"/>
-    <div v-else class="blog-post">
-        <LinksNav v-if="config.links.split"/>
-        <p v-else>
-            <router-link :to="'/' + config.links.blogRoute" v-if="config.links.blog">
-                <Icon v="pen-nib"/>
-                <T>links.blog</T>
-            </router-link>
-        </p>
+        <NotFound v-if="!content" />
+        <div v-else class="blog-post">
+            <LinksNav v-if="config.links.split" />
+            <p v-else>
+                <router-link v-if="config.links.blog" :to="`/${config.links.blogRoute}`">
+                    <Icon v="pen-nib" />
+                    <T>links.blog</T>
+                </router-link>
+            </p>
 
-        <AdPlaceholder :phkey="['content-0', 'content-mobile-0']"/>
+            <AdPlaceholder :phkey="['content-0', 'content-mobile-0']" />
 
-        <Spelling :text="content"/>
+            <Spelling :text="content" />
 
-        <AdPlaceholder :phkey="['content-1', 'content-mobile-1']"/>
+            <AdPlaceholder :phkey="['content-1', 'content-mobile-1']" />
 
-        <div class="d-print-none">
-            <Separator icon="heart"/>
-            <Support/>
-            <section>
-                <Share :title="title"/>
-            </section>
+            <div class="d-print-none">
+                <Separator icon="heart" />
+                <Support />
+                <section>
+                    <Share :title="title" />
+                </section>
+            </div>
         </div>
-    </div>
     </Page>
 </template>
 
 <script>
-    import { head } from "../src/helpers.js";
-    import parseMarkdown from '../src/parseMarkdown.js';
-    import Columnist from 'avris-columnist';
+import { head } from '../src/helpers.js';
+import parseMarkdown from '../src/parseMarkdown.js';
+import Columnist from 'avris-columnist';
 
-    export default {
-        data() {
-            return {
-                selGroup: 'general',
-            }
-        },
-        async asyncData({route}) {
-            return parseMarkdown((await import(`../data/blog/${route.params.slug || route.meta[0].slug}.md`)).default);
-        },
-        async mounted() {
-            if (!process.client) { return; }
+export default {
+    async asyncData({ route }) {
+        return parseMarkdown((await import(`../data/blog/${route.params.slug || route.meta[0].slug}.md`)).default);
+    },
+    data() {
+        return {
+            selGroup: 'general',
+        };
+    },
+    head() {
+        return head({
+            title: this.title,
+            description: this.intro,
+            banner: this.img,
+        });
+    },
+    async mounted() {
+        if (!process.client) {
+            return;
+        }
 
-            if (this.content.includes('twitter-tweet')) {
-                await this.$loadScript('twitter', 'https://platform.twitter.com/widgets.js');
-            }
+        if (this.content.includes('twitter-tweet')) {
+            await this.$loadScript('twitter', 'https://platform.twitter.com/widgets.js');
+        }
 
-            for (let wall of this.$el.querySelectorAll('.columnist-wall')) {
-                const columnist = new Columnist(wall);
-                columnist.start();
-            }
-        },
-        head() {
-            return head({
-                title: this.title,
-                description: this.intro,
-                banner: this.img,
-            });
-        },
-    };
+        for (const wall of this.$el.querySelectorAll('.columnist-wall')) {
+            const columnist = new Columnist(wall);
+            columnist.start();
+        }
+    },
+};
 </script>
 
 <style lang="scss">

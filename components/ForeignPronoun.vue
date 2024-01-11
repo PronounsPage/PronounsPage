@@ -1,5 +1,5 @@
 <template>
-    <a :href="base + '/' + pronounWithoutDomain" class="badge bg-primary text-white mx-1">
+    <a :href="`${base}/${pronounWithoutDomain}`" class="badge bg-primary text-white mx-1">
         {{ pronounName || pronounCleared }}
     </a>
 </template>
@@ -13,7 +13,20 @@ export default {
     data() {
         return {
             pronounName: undefined,
-        }
+        };
+    },
+    computed: {
+        base() {
+            return this.locales[this.locale].url;
+        },
+        pronounWithoutDomain() {
+            return this.pronoun.startsWith(`${this.base}/`)
+                ? this.pronoun.substring(this.base.length + 1)
+                : this.pronoun;
+        },
+        pronounCleared() {
+            return this.pronounWithoutDomain.split(',')[0].substring(0, 24);
+        },
     },
     async mounted() {
         try {
@@ -25,18 +38,5 @@ export default {
             console.error(e);
         }
     },
-    computed: {
-        base() {
-            return this.locales[this.locale].url;
-        },
-        pronounWithoutDomain() {
-            return this.pronoun.startsWith(this.base + '/')
-                ? this.pronoun.substring(this.base.length + 1)
-                : this.pronoun;
-        },
-        pronounCleared() {
-            return this.pronounWithoutDomain.split(',')[0].substring(0, 24);
-        },
-    },
-}
+};
 </script>

@@ -30,22 +30,20 @@ describe('when merging pronoun groups by key', () => {
             new PronounGroup('Normative-ish forms', ['they'], null, 'normative-ish'),
         ];
         const library = new PronounLibrary(groups, pronouns);
-        expect(library.byKey()).toEqual(
-            {
-                'normative': new MergedPronounGroup('normative', [
-                    {
-                        group: groups[0],
-                        groupPronouns: { he: pronouns.he, she: pronouns.she },
-                    },
-                ]),
-                'normative-ish': new MergedPronounGroup('normative-ish', [
-                    {
-                        group: groups[1],
-                        groupPronouns: { they: pronouns.they },
-                    },
-                ]),
-            },
-        );
+        expect(library.byKey()).toEqual({
+            normative: new MergedPronounGroup('normative', [
+                {
+                    group: groups[0],
+                    groupPronouns: { he: pronouns.he, she: pronouns.she },
+                },
+            ]),
+            'normative-ish': new MergedPronounGroup('normative-ish', [
+                {
+                    group: groups[1],
+                    groupPronouns: { they: pronouns.they },
+                },
+            ]),
+        });
     });
 
     test('groups with same key are assigned same merged group', () => {
@@ -54,20 +52,18 @@ describe('when merging pronoun groups by key', () => {
             new PronounGroup('Normative-ish forms', ['they'], null, 'normative-ish'),
         ];
         const library = new PronounLibrary(groups, pronouns);
-        expect(library.byKey()).toEqual(
-            {
-                'normative-ish': new MergedPronounGroup('normative-ish', [
-                    {
-                        group: groups[0],
-                        groupPronouns: { he: pronouns.he, she: pronouns.she },
-                    },
-                    {
-                        group: groups[1],
-                        groupPronouns: { they: pronouns.they },
-                    },
-                ]),
-            },
-        );
+        expect(library.byKey()).toEqual({
+            'normative-ish': new MergedPronounGroup('normative-ish', [
+                {
+                    group: groups[0],
+                    groupPronouns: { he: pronouns.he, she: pronouns.she },
+                },
+                {
+                    group: groups[1],
+                    groupPronouns: { they: pronouns.they },
+                },
+            ]),
+        });
     });
 });
 
@@ -85,7 +81,7 @@ describe('when displaying merged groups', () => {
 
     test('and a group specific translation is available, the translation is used', () => {
         translations.pronouns.any.group = {
-            'normative': {
+            normative: {
                 short: 'both binaries',
             },
         };

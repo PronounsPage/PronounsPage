@@ -1,18 +1,20 @@
 <template>
     <Page>
         <h2>
-            <Icon v="gavel"/>
+            <Icon v="gavel" />
             <T>terms.header</T>
         </h2>
 
-        <p class="small"><em>
-            <T>terms.lastUpdate</T><T>quotation.colon</T>
-            2023-03-06
-            (explicit mention of ableism)
-        </em></p>
+        <p class="small">
+            <em>
+                <T>terms.lastUpdate</T><T>quotation.colon</T>
+                2023-03-06
+                (explicit mention of ableism)
+            </em>
+        </p>
 
         <div v-if="$te('terms.translationDisclaimer')" class="alert alert-warning">
-            <Icon v="exclamation-triangle"/>
+            <Icon v="exclamation-triangle" />
             <T>terms.translationDisclaimer</T>
         </div>
 
@@ -33,7 +35,11 @@
         <p><T>terms.content.content.liability</T></p>
         <p>
             <T>terms.content.content.violations</T>
-            <template v-for="(violation, i) in forbidden"><T>terms.content.content.violationsExamples.{{violation}}</T><sup v-if="violation === 'ableism' && new Date < new Date(2023, 3, 6)"> (this clause comes into effect on April 6th, 2023)</sup><template v-if="i !== forbidden.length - 1"><T>terms.content.content.violationsSeparator</T></template></template><T>terms.content.content.violationsEnd</T>
+            <template v-for="(violation, i) in forbidden">
+                <T>terms.content.content.violationsExamples.{{ violation }}</T><sup v-if="violation === 'ableism' && new Date < new Date(2023, 3, 6)"> (this clause comes into effect on April 6th, 2023)</sup><template v-if="i !== forbidden.length - 1">
+                    <T>terms.content.content.violationsSeparator</T>
+                </template>
+            </template><T>terms.content.content.violationsEnd</T>
             <T>terms.content.content.violationsStrict</T>
         </p>
         <p><T>terms.content.content.responsibility</T></p>
@@ -45,13 +51,13 @@
 </template>
 
 <script>
-    import forbidden from "../src/forbidden.js";
+import forbidden from '../src/forbidden.js';
 
-    export default {
-        data() {
-            return {
-                forbidden,
-            };
-        }
-    }
+export default {
+    data() {
+        return {
+            forbidden,
+        };
+    },
+};
 </script>

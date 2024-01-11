@@ -1,18 +1,20 @@
 <template>
     <Page>
         <h2>
-            <Icon v="user-secret"/>
+            <Icon v="user-secret" />
             <T>privacy.header</T>
         </h2>
 
-        <p class="small"><em>
-            <T>terms.lastUpdate</T><T>quotation.colon</T>
-            2023-09-19
-            (Publift)
-        </em></p>
+        <p class="small">
+            <em>
+                <T>terms.lastUpdate</T><T>quotation.colon</T>
+                2023-09-19
+                (Publift)
+            </em>
+        </p>
 
         <div v-if="$te('terms.translationDisclaimer')" class="alert alert-warning">
-            <Icon v="exclamation-triangle"/>
+            <Icon v="exclamation-triangle" />
             <T>terms.translationDisclaimer</T>
         </div>
 
@@ -44,5 +46,5 @@ export default {
             window.googlefc.callbackQueue.push(window.googlefc.showRevocationMessage);
         },
     },
-}
+};
 </script>

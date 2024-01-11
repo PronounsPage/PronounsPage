@@ -3,7 +3,7 @@ import config from '../data/config.suml';
 import { isGranted, parseUserJwt } from '../src/helpers.js';
 import cookieSettings from '../src/cookieSettings.js';
 
-export default ({app, store}) => {
+export default ({ app, store }) => {
     const token = app.$cookies.get('token');
     if (token) {
         store.commit('setToken', token);
@@ -12,33 +12,34 @@ export default ({app, store}) => {
         }
     }
 
-    Vue.prototype.$user = _ => store.state.user;
+    Vue.prototype.$user = (_) => store.state.user;
     Vue.prototype.$isGranted = (area = '', locale = null) => {
-        return store.state.user
-            && store.state.user.authenticated
-            && isGranted(store.state.user, locale || config.locale, area)
+        return store.state.user &&
+            store.state.user.authenticated &&
+            isGranted(store.state.user, locale || config.locale, area)
         ;
-    }
+    };
 
     const getAccounts = (fallback = null) => {
-        const tokens = (window.localStorage.getItem('account-tokens') || fallback || '').split('|').filter(x => !!x);
+        const tokens = (window.localStorage.getItem('account-tokens') || fallback || '').split('|').filter((x) => !!x);
         const accounts = {};
-        for (let token of tokens) {
+        for (const token of tokens) {
             const account = parseUserJwt(token);
             if (account.username && account.authenticated) {
-                accounts[account.username] = {token, account};
+                accounts[account.username] = { token, account };
             }
         }
         return accounts;
-    }
+    };
     const saveAccounts = (accounts) => {
         store.commit('setAccounts', accounts);
-        window.localStorage.setItem('account-tokens', Object.values(accounts).map(x => x.token).join('|'));
-    }
+        window.localStorage.setItem('account-tokens', Object.values(accounts).map((x) => x.token)
+            .join('|'));
+    };
 
     Vue.prototype.$accounts = () => {
         saveAccounts(getAccounts(store.state.token));
-    }
+    };
     Vue.prototype.$setToken = (token) => {
         const accounts = getAccounts();
 
@@ -48,7 +49,7 @@ export default ({app, store}) => {
         if (token) {
             const account = parseUserJwt(token);
             if (account.username && account.authenticated) {
-                accounts[account.username] = {token, account};
+                accounts[account.username] = { token, account };
             }
             app.$cookies.set('token', store.state.token, cookieSettings);
         } else {
@@ -80,4 +81,4 @@ export default ({app, store}) => {
         }
         saveAccounts(accounts);
     };
-}
+};

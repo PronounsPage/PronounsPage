@@ -229,7 +229,7 @@ terminology:
         romantic_orientation:
             name: 'Romantic orientation'
             description: 'To whom (if anyone) is a person attracted romantically'
-        #tertiary_orientation:
+        # tertiary_orientation:
         attraction:
             name: 'Attraction'
             description: 'To whom (if anyone) is a person attracted in other ways'

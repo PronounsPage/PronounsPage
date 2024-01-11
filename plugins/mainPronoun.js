@@ -9,11 +9,11 @@ export default {
             if (!this.profile) {
                 return pronounOpinions;
             }
-            for (let {value: pronoun, opinion} of this.profile.pronouns) {
+            for (const { value: pronoun, opinion } of this.profile.pronouns) {
                 let link = pronoun
                     .trim()
-                    .replace(new RegExp('^' + this.$base), '')
-                    .replace(new RegExp('^' + this.$base.replace(/^https?:\/\//, '')), '')
+                    .replace(new RegExp(`^${this.$base}`), '')
+                    .replace(new RegExp(`^${this.$base.replace(/^https?:\/\//, '')}`), '')
                     .replace(new RegExp('^/'), '');
 
                 try {
@@ -49,8 +49,8 @@ export default {
                     }
                 }
 
-                if ((this.config.pronouns.null && this.config.pronouns.null.routes && this.config.pronouns.null.routes.includes(linkNorm))
-                    || (this.config.pronouns.mirror && this.config.pronouns.mirror.route === linkNorm)
+                if (this.config.pronouns.null && this.config.pronouns.null.routes && this.config.pronouns.null.routes.includes(linkNorm) ||
+                    this.config.pronouns.mirror && this.config.pronouns.mirror.route === linkNorm
                 ) {
                     pronounOpinions.push({
                         link,
@@ -78,7 +78,7 @@ export default {
             }
             let mainPronoun = buildPronoun(pronouns, this.config.profile.flags.defaultPronoun);
             let mainOpinion = -1;
-            for (let {pronoun, opinion} of this.pronounOpinions) {
+            for (const { pronoun, opinion } of this.pronounOpinions) {
                 if (typeof pronoun === 'string') {
                     continue;
                 }
@@ -91,5 +91,5 @@ export default {
 
             return mainPronoun;
         },
-    }
-}
+    },
+};

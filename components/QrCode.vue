@@ -1,10 +1,10 @@
 <template>
     <div>
-        <div v-html="svg" :class="border ? 'border' : ''" ref="svg"/>
-        <button v-if="download && svg" class="btn btn-outline-primary btn-sm m-3" @click.prevent="generateDownload" :disabled="generating">
-            <Spinner v-if="generating"/>
+        <div ref="svg" :class="border ? 'border' : ''" v-html="svg"></div>
+        <button v-if="download && svg" class="btn btn-outline-primary btn-sm m-3" :disabled="generating" @click.prevent="generateDownload">
+            <Spinner v-if="generating" />
             <template v-else>
-                <Icon v="download"/>
+                <Icon v="download" />
                 <T>user.qr.download</T>
             </template>
         </button>
@@ -12,11 +12,11 @@
 </template>
 
 <script>
-import {mapState} from "vuex";
-import {makeId} from "../src/helpers.js";
+import { mapState } from 'vuex';
+import { makeId } from '../src/helpers.js';
 
 const primary = '#C71585';
-const primaryDark = '#810e57'
+const primaryDark = '#810e57';
 const primaryLight = '#ff95bb';
 const light = '#F8F9FA';
 const dark = '#212529';
@@ -36,10 +36,12 @@ export default {
             html2canvas: undefined,
             svg: undefined,
             generating: false,
-        }
+        };
     },
     mounted() {
-        if (!process.client) { return; }
+        if (!process.client) {
+            return;
+        }
 
         this.render();
     },
@@ -85,7 +87,9 @@ export default {
             }
         },
         async generateDownload() {
-            if (this.generating) { return; }
+            if (this.generating) {
+                return;
+            }
             this.generating = true;
 
             this.html2canvas = this.html2canvas || (await import('html2canvas')).default;
@@ -102,7 +106,7 @@ export default {
 
                 this.generating = false;
             });
-        }
+        },
     },
     computed: {
         ...mapState([
@@ -116,6 +120,6 @@ export default {
         url() {
             this.render();
         },
-    }
-}
+    },
+};
 </script>

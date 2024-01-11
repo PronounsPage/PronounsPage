@@ -7,10 +7,10 @@ import assert from 'assert';
 import { handleErrorAsync } from '../../src/helpers.js';
 
 const normalizeDomainName = (domain) => {
-    const url = new URL('https://' + domain.replace(/^https?:\/\//, ''));
+    const url = new URL(`https://${domain.replace(/^https?:\/\//, '')}`);
     assert(url.port === '');
     return url.hostname;
-}
+};
 
 const baseUrl = process.env.BASE_URL || process.env.HOME_URL || 'https://pronouns.page';
 
@@ -51,7 +51,7 @@ const mastodonGetOAuthKeys = async (db, instance) => {
             'Content-Type': 'application/x-www-form-urlencoded',
             'User-Agent': 'pronouns.page',
         },
-    }).then(res => res.json());
+    }).then((res) => res.json());
     assert(keys.client_id && keys.client_secret && !keys.error);
     // TODO figure out why it doesn't work
     // db.get(SQL`
@@ -66,12 +66,12 @@ router.get('/connect/mastodon', handleErrorAsync(async (req, res) => {
     const instance = normalizeDomainName(req.query.instance);
     const { client_id, client_secret } = await mastodonGetOAuthKeys(req.db, instance);
     req.session.grant = { instance, client_id, client_secret };
-    res.redirect(`https://${instance}/oauth/authorize?` + new URLSearchParams({
+    res.redirect(`https://${instance}/oauth/authorize?${new URLSearchParams({
         client_id,
         scope: config.mastodon.scopes.join(' '),
         redirect_uri: config.mastodon.redirect_uri,
         response_type: 'code',
-    }));
+    })}`);
 }));
 
 router.get('/user/social/mastodon', handleErrorAsync(async (req, res, next) => {
@@ -94,7 +94,7 @@ router.get('/user/social/mastodon', handleErrorAsync(async (req, res, next) => {
             'Content-Type': 'application/x-www-form-urlencoded',
             'User-Agent': 'pronouns.page',
         },
-    }).then(res => res.json());
+    }).then((res) => res.json());
     if (!response.access_token || response.error) {
         next();
         return;
@@ -104,7 +104,7 @@ router.get('/user/social/mastodon', handleErrorAsync(async (req, res, next) => {
             Authorization: `Bearer ${response.access_token}`,
             'User-Agent': 'pronouns.page',
         },
-    }).then(res => res.json());
+    }).then((res) => res.json());
     response.profile = profile;
     response.instance = instance;
     req.session.grant.response = response;
@@ -115,15 +115,17 @@ router.get('/connect/indieauth', handleErrorAsync(async (req, res) => {
     assert(req.query.instance);
     const instance = normalizeDomainName(req.query.instance);
     req.session.grant = { instance };
-    res.redirect(`${config.indieauth.server_uri}?` + new URLSearchParams({
+    res.redirect(`${config.indieauth.server_uri}?${new URLSearchParams({
         me: `https://${instance}`,
         client_id: config.indieauth.client_id,
         redirect_uri: config.indieauth.redirect_uri,
-    }));
+    })}`);
 }));
 
 router.get('/user/social/indieauth', handleErrorAsync(async (req, res, next) => {
-    if (!req.session.grant || !req.session.grant.instance || !req.query.code) { next(); return; }
+    if (!req.session.grant || !req.session.grant.instance || !req.query.code) {
+        next(); return;
+    }
 
     const response = await fetch(config.indieauth.server_uri, {
         method: 'POST',
@@ -136,11 +138,13 @@ router.get('/user/social/indieauth', handleErrorAsync(async (req, res, next) => 
             'Content-Type': 'application/x-www-form-urlencoded',
             'User-Agent': 'pronouns.page',
         },
-    }).then(res => res.text());
+    }).then((res) => res.text());
 
     const profile = JSON.parse(response);
 
-    if (!profile || !profile.me) { next(); return; }
+    if (!profile || !profile.me) {
+        next(); return;
+    }
 
     profile.domain = normalizeDomainName(profile.me);
 

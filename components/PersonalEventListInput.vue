@@ -1,29 +1,55 @@
 <template>
-    <ListInput v-model="v" :prototype="prototype()" :group="group" :readonly="readonly" :maxitems="maxitems" disableSorting>
-        <template v-slot="s">
-            <input v-model="s.val.name" class="form-control" :readonly="readonly"
-                   @keyup="s.update(s.val)" @paste="$nextTick(() => s.update(s.val))" @change="s.update(s.val)"
-                   required maxlength="24"
-                   :placeholder="$t('profile.calendar.customEvents.name')"
-            />
-            <select class="form-control" v-model="s.val.month" @change="s.update(s.val)" :disabled="readonly">
-                <option value="">{{ $t('profile.calendar.customEvents.month') }}</option>
-                <option v-for="i in 12" :value="i">{{$t(`calendar.months.${i}`)}}</option>
+    <ListInput
+        v-model="v"
+        :prototype="prototype()"
+        :group="group"
+        :readonly="readonly"
+        :maxitems="maxitems"
+        disable-sorting
+    >
+        <template #default="s">
+            <input
+                v-model="s.val.name"
+                class="form-control"
+                :readonly="readonly"
+                required
+                maxlength="24"
+                :placeholder="$t('profile.calendar.customEvents.name')"
+                @keyup="s.update(s.val)"
+                @paste="$nextTick(() => s.update(s.val))"
+                @change="s.update(s.val)"
+            >
+            <select v-model="s.val.month" class="form-control" :disabled="readonly" @change="s.update(s.val)">
+                <option value="">
+                    {{ $t('profile.calendar.customEvents.month') }}
+                </option>
+                <option v-for="i in 12" :value="i">
+                    {{ $t(`calendar.months.${i}`) }}
+                </option>
             </select>
-            <select class="form-control" v-model="s.val.day" @change="s.update(s.val)" :disabled="readonly">
-                <option value="">{{ $t('profile.calendar.customEvents.day') }}</option>
-                <option v-for="i in maxDaysInMonths[s.val.month] || 0" :value="i">{{i}}</option>
+            <select v-model="s.val.day" class="form-control" :disabled="readonly" @change="s.update(s.val)">
+                <option value="">
+                    {{ $t('profile.calendar.customEvents.day') }}
+                </option>
+                <option v-for="i in maxDaysInMonths[s.val.month] || 0" :value="i">
+                    {{ i }}
+                </option>
             </select>
-            <input v-model="s.val.comment" class="form-control" :readonly="readonly"
-                   @keyup="s.update(s.val)" @paste="$nextTick(() => s.update(s.val))" @change="s.update(s.val)"
-                   maxlength="128"
-                   :placeholder="$t('profile.calendar.customEvents.comment')"
-            />
+            <input
+                v-model="s.val.comment"
+                class="form-control"
+                :readonly="readonly"
+                maxlength="128"
+                :placeholder="$t('profile.calendar.customEvents.comment')"
+                @keyup="s.update(s.val)"
+                @paste="$nextTick(() => s.update(s.val))"
+                @change="s.update(s.val)"
+            >
         </template>
-        <template v-slot:validation="s">
+        <template #validation="s">
             <p v-if="validation(s.val)" class="small text-danger">
-                <Icon v="exclamation-triangle"/>
-                <span class="ml-1">{{$t(validation(s.val))}}</span>
+                <Icon v="exclamation-triangle" />
+                <span class="ml-1">{{ $t(validation(s.val)) }}</span>
             </p>
         </template>
     </ListInput>
@@ -36,25 +62,38 @@ export default {
         value: {},
         group: {},
         readonly: { type: Boolean },
-        maxitems: { 'default': null },
+        maxitems: { default: null },
     },
     data() {
         return {
             v: this.value,
             maxDaysInMonths: {
-                1: 31,  2: 29,  3: 31,  4: 30,
-                5: 31,  6: 30,  7: 31,  8: 31,
-                9: 30, 10: 31, 11: 30, 12: 31,
-            }
-        }
+                1: 31,
+                2: 29,
+                3: 31,
+                4: 30,
+                5: 31,
+                6: 30,
+                7: 31,
+                8: 31,
+                9: 30,
+                10: 31,
+                11: 30,
+                12: 31,
+            },
+        };
     },
     watch: {
-        v() { this.$emit('input', this.v); },
-        value(v) { this.v = v; }
+        v() {
+            this.$emit('input', this.v);
+        },
+        value(v) {
+            this.v = v;
+        },
     },
     methods: {
         prototype() {
-            return {name: '', month: '', day: '', comment: ''};
+            return { name: '', month: '', day: '', comment: '' };
         },
 
         validation(v) {
@@ -73,7 +112,7 @@ export default {
             }
 
             return null;
-        }
+        },
     },
-}
+};
 </script>

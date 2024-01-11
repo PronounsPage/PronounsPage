@@ -110,10 +110,10 @@ english:
                     the kana あ is replaced within context to show the positional relationship between
                     the speaker, listener, and subject.
             table:
-                - {pronoun: '{/あの人=あの人}', romanised: 'anohito', ipa: 'anoçito', meaning: 'That person over there'}
-                - {pronoun: 'その人', romanised: 'sonohito', ipa: 'sonoçito', meaning: 'That person/The person'}
-                - {pronoun: 'この人', romanised: 'konohito', ipa: 'konoçito', meaning: 'This person'}
-                - {pronoun: 'どの人', romanised: 'donohito', ipa: 'donoçito', meaning: 'Which person?'}
+                - { pronoun: '{/あの人=あの人}', romanised: 'anohito', ipa: 'anoçito', meaning: 'That person over there' }
+                - { pronoun: 'その人', romanised: 'sonohito', ipa: 'sonoçito', meaning: 'That person/The person' }
+                - { pronoun: 'この人', romanised: 'konohito', ipa: 'konoçito', meaning: 'This person' }
+                - { pronoun: 'どの人', romanised: 'donohito', ipa: 'donoçito', meaning: 'Which person?' }
         -
             name: 'Familiarity and Japanese pronouns'
             description:
@@ -141,10 +141,10 @@ english:
                     This does mean that there are masculine, feminine, and gender-neutral plural third-person pronouns,
                     and groups of people can be perceived as gendered.
             table:
-                - {pronoun: '{/彼ら=彼ら}', formal: false, romanised: 'karera', ipa: 'kaɾeɾa', meaning: 'Those guys'}
-                - {pronoun: '彼女たち', formal: true, romanised: 'kanojotachi', ipa: 'kanodʑotatɕi', meaning: 'Those women'}
-                - {pronoun: 'あの人ら', formal: false, romanised: 'anohitora', ipa: 'anoçitoɾa', meaning: 'Those people over there'}
-                - {pronoun: 'この方たち', formal: true, romanised: 'konokatatachi', ipa: 'konokatatatɕi', meaning: 'These individuals'}
+                - { pronoun: '{/彼ら=彼ら}', formal: false, romanised: 'karera', ipa: 'kaɾeɾa', meaning: 'Those guys' }
+                - { pronoun: '彼女たち', formal: true, romanised: 'kanojotachi', ipa: 'kanodʑotatɕi', meaning: 'Those women' }
+                - { pronoun: 'あの人ら', formal: false, romanised: 'anohitora', ipa: 'anoçitoɾa', meaning: 'Those people over there' }
+                - { pronoun: 'この方たち', formal: true, romanised: 'konokatatachi', ipa: 'konokatatatɕi', meaning: 'These individuals' }
         -
             name: 'A note on the feminine pronoun'
             description:
@@ -152,7 +152,7 @@ english:
                     The feminine pronoun {/彼女=彼女} doesn't just have one meaning. While both {/彼女=彼女} and {/彼=彼} are used as
                     third-person pronouns, {/彼女=彼女} is often also used to refer to one's partner (usually of a feminine gender
                     identity). The usual masculine counterpart for this is 彼氏 \[kaɾeɕi/kareshi], where 氏 is used to
-                    make the word respectful, or 尊敬語 \[sonkeigo]. This doesn't mean that {/彼=彼} can't be used to mean a 
+                    make the word respectful, or 尊敬語 \[sonkeigo]. This doesn't mean that {/彼=彼} can't be used to mean a
                     masculine-identifying partner, but it is used less commonly.
 
 faq:
@@ -202,7 +202,7 @@ user:
     enabled: true
     route: 'アカウント'
     termsRoute: '利用規約'
-    privacyRoute: 'privacy'  # TODO
+    privacyRoute: 'privacy' # TODO
 
 profile:
     enabled: true

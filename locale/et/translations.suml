@@ -836,8 +836,8 @@ terms:
     header: 'Teenusetingimused'
     lastUpdate: 'Viimati uuendatud'
     consent: 'Registreerides nõustud meie {/terms=teenusetingimustega}.'
-    #you can leave the terms untranslated, or translate it (copy it from the English version) and include the following disclaimer:
-    #translationDisclaimer: >
+    # you can leave the terms untranslated, or translate it (copy it from the English version) and include the following disclaimer:
+    # translationDisclaimer: >
     #    The following text is just an auxiliary translation.
     #    The only legally binding version of the Terms of Service is the English one, available
     #    {https://en.pronouns.page/terms=here}.
@@ -1356,7 +1356,7 @@ calendar:
         trans_visibility_day: 'International Trans Day of Visibility'
         zero_discrimination_day: 'Zero Discrimination Day'
         arospec_week: 'Aromantic Spectrum Awareness Week'
-        asexual_week: 'Asexual Awareness Week'  # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
+        asexual_week: 'Asexual Awareness Week' # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
         bisexual_week: 'Bisexual Awareness Week'
         pronouns_day: 'Pronouns Day'
         trans_week: 'Trans Awareness Week'

@@ -61,96 +61,96 @@ pronouns:
                 header: 'Zmiana podmiotu zdania'
                 normative: true
                 examples:
-                    - [ 'usłyszałam dzwonek telefonu', 'zadzwonił telefon' ]
-                    - [ 'przestraszyłem się nagłego hałasu', 'jakiś nagły hałas mnie przestraszył' ]
+                    - ['usłyszałam dzwonek telefonu', 'zadzwonił telefon']
+                    - ['przestraszyłem się nagłego hałasu', 'jakiś nagły hałas mnie przestraszył']
             -
                 header: 'Użycie czasowników niewłaściwych'
                 normative: true
                 examples:
-                    - [ 'powinieneś skoczyć do sklepu', 'trzeba by skoczyć do sklepu' ]
-                    - [ 'widziałem fajerwerki', 'widać było fajerwerki' ]
+                    - ['powinieneś skoczyć do sklepu', 'trzeba by skoczyć do sklepu']
+                    - ['widziałem fajerwerki', 'widać było fajerwerki']
             -
                 header: 'Strona bierna'
                 normative: true
                 examples:
-                    - [ 'zgubił telefon', 'telefon został zgubiony' ]
-                    - [ 'znalazłam telefon', 'telefon został znaleziony' ]
+                    - ['zgubił telefon', 'telefon został zgubiony']
+                    - ['znalazłam telefon', 'telefon został znaleziony']
             -
                 header: 'Forma bezosobowa'
                 normative: true
                 examples:
-                    - [ 'pani w urzędzie powiedziała mi', 'w urzędzie powiedziano mi' ]
-                    - [ 'znalazłam telefon', 'znaleziono telefon' ]
-                    - [ 'jak jesteś zalogowany, to możesz edytować wpisy', 'jak się jest zalogowanym, można edytować wpisy' ]
-                    - [ 'slyszałam dziwne odgłosy', 'było słychać dziwne odgłosy' ]
+                    - ['pani w urzędzie powiedziała mi', 'w urzędzie powiedziano mi']
+                    - ['znalazłam telefon', 'znaleziono telefon']
+                    - ['jak jesteś zalogowany, to możesz edytować wpisy', 'jak się jest zalogowanym, można edytować wpisy']
+                    - ['slyszałam dziwne odgłosy', 'było słychać dziwne odgłosy']
             -
                 header: 'Bezosobowe użycie 3. os. mnogiej'
                 normative: true
                 examples:
-                    - [ 'pani w urzędzie powiedziała mi', 'w urzędzie powiedzieli mi' ]
+                    - ['pani w urzędzie powiedziała mi', 'w urzędzie powiedzieli mi']
             -
                 header: 'Podmiot logiczny w celowniku'
                 normative: true
                 examples:
-                    - [ 'przypomniałem sobie', 'przypomniało mi się' ]
-                    - [ 'zmarzłam', 'zrobiło mi się zimno' ]
-                    - [ 'zrobiłem', 'udało mi się zrobić' ]
-                    - [ 'nigdy nie myślałam o tym w ten sposób', 'nigdy nie zdarzało mi się myśleć o tym w ten sposób' ]
+                    - ['przypomniałem sobie', 'przypomniało mi się']
+                    - ['zmarzłam', 'zrobiło mi się zimno']
+                    - ['zrobiłem', 'udało mi się zrobić']
+                    - ['nigdy nie myślałam o tym w ten sposób', 'nigdy nie zdarzało mi się myśleć o tym w ten sposób']
             -
                 header: 'Bezokolicznikowy czas przyszły'
                 normative: true
                 examples:
-                    - [ 'będę robiła', 'będę robić' ]
-                    - [ 'będę jadł', 'będę jeść' ]
+                    - ['będę robiła', 'będę robić']
+                    - ['będę jadł', 'będę jeść']
             -
                 header: 'Czas teraźniejszy i przyszły zamiast przeszłego'
                 normative: true
                 examples:
-                    - [ 'gdy robiłem wczoraj obiad, skaleczyłem się nożem', 'robię wczoraj obiad i jak się nie skaleczę' ]
+                    - ['gdy robiłem wczoraj obiad, skaleczyłem się nożem', 'robię wczoraj obiad i jak się nie skaleczę']
             -
                 header: 'Imiesłowy'
                 examples:
-                    - [ 'usiadłem na kanapie', 'usiadłszy na kanapie' ]
-                    - [ 'wypiłam herbatę', 'wypiwszy herbatę' ]
-                    - [ 'posprzątałem mieszkanie', 'mieszkanie posprzątane' ]
+                    - ['usiadłem na kanapie', 'usiadłszy na kanapie']
+                    - ['wypiłam herbatę', 'wypiwszy herbatę']
+                    - ['posprzątałem mieszkanie', 'mieszkanie posprzątane']
             -
                 header: 'Unikanie trybu przypuszczającego'
                 normative: true
                 examples:
-                    - [ 'czy mógłbyś mi pomóc?', 'czy możesz mi pomóc?' ]
-                    - [ 'może bym tak pojechała na wakacje?', 'może pojadę na wakacje?' ]
+                    - ['czy mógłbyś mi pomóc?', 'czy możesz mi pomóc?']
+                    - ['może bym tak pojechała na wakacje?', 'może pojadę na wakacje?']
             -
                 header: 'Osobatywy i inne normatywne neutralne rzeczowniki'
                 normative: true
                 examples:
-                    - [ 'zarządca', 'osoba zarządzająca' ]
-                    - [ 'kandydaci i kandydatki', 'osoby kandydujące' ]
-                    - [ 'proszę przyjść do szkoły z mamą lub tatą', 'proszę przyjść do szkoły z opiekunem' ]
-                    - [ 'mama i tata Ani są bardzo mili', 'rodzice Ani są bardzo mili' ]
-                    - [ 'dziennikarze oko.press', 'redakcja oko.press' ]
-                    - [ 'fani Mariny', 'fandom Mariny' ]
+                    - ['zarządca', 'osoba zarządzająca']
+                    - ['kandydaci i kandydatki', 'osoby kandydujące']
+                    - ['proszę przyjść do szkoły z mamą lub tatą', 'proszę przyjść do szkoły z opiekunem']
+                    - ['mama i tata Ani są bardzo mili', 'rodzice Ani są bardzo mili']
+                    - ['dziennikarze oko.press', 'redakcja oko.press']
+                    - ['fani Mariny', 'fandom Mariny']
             -
                 header: 'Skrócone zaimki'
                 description: 'Choć historycznie formy te są męskie, to współcześnie są na tyle rzadko używanie, że warto próbować je reinterpretować.'
                 examples:
-                    - [ 'to dla niego', 'to dlań' ]
-                    - [ 'mieszkam u niej', 'mieszkam uń' ]
+                    - ['to dla niego', 'to dlań']
+                    - ['mieszkam u niej', 'mieszkam uń']
             -
                 header: 'Skrócone zaimki + strona bierna'
                 description: 'Choć historycznie formy te są męskie, to współcześnie są na tyle rzadko używanie, że warto próbować je reinterpretować.'
                 examples:
-                    - [ 'zrobiła', 'było przezeń zrobione' ]
+                    - ['zrobiła', 'było przezeń zrobione']
             -
                 header: 'Staropolska, rzeczownikowa odmiana przymiotników'
                 description: 'Choć historycznie formy te są męskie, to współcześnie są na tyle rzadko używanie, że warto próbować je reinterpretować.'
                 examples:
-                    - [ 'jestem szczęśliwa!', 'jestem szczęśliw!' ]
-                    - [ 'czemu jesteś taki zmartwiony?', 'czemu jesteś tak zmartwion?' ]
+                    - ['jestem szczęśliwa!', 'jestem szczęśliw!']
+                    - ['czemu jesteś taki zmartwiony?', 'czemu jesteś tak zmartwion?']
             -
                 header: 'Wyrzutnia / elipsa'
                 normative: true
                 examples:
-                    - [ 'coś bym dziś porobiło', 'coś bym dziś' ]
+                    - ['coś bym dziś porobiło', 'coś bym dziś']
             -
                 header: 'Sprytne użycie przeczenia'
                 normative: true
@@ -160,19 +160,19 @@ pronouns:
                 header: 'Skróty'
                 normative: true
                 examples:
-                    - [ 'Katarzyna Nowak', 'K. Nowak' ]
-                    - [ 'Szanowny Pan Białek', 'Sz. P. Białek' ]
-                    - [ 'Towarzyszka Q', 'Tow. Q' ]
+                    - ['Katarzyna Nowak', 'K. Nowak']
+                    - ['Szanowny Pan Białek', 'Sz. P. Białek']
+                    - ['Towarzyszka Q', 'Tow. Q']
             -
                 header: 'Liczebniki zbiorowe'
                 normative: true
                 examples:
-                    - [ 'dziesięciu pracowników', 'dziesięcioro pracujących' ]
+                    - ['dziesięciu pracowników', 'dziesięcioro pracujących']
             -
                 header: 'Ujęcie innymi słowami'
                 normative: true
                 examples:
-                    - [ 'psa się cieszy że wróciłom', 'psa się cieszy, że jestem z powrotem w domu' ]
+                    - ['psa się cieszy że wróciłom', 'psa się cieszy, że jestem z powrotem w domu']
     mirror:
         route: 'lustrzane'
         name: 'Zaimki lustrzane'
@@ -303,7 +303,7 @@ links:
                     epub:
                         filename: 'Poczytałosie 2022.epub'
                         icon: 'tablet-alt'
-                    #mobi:
+                    # mobi:
                     #    filename: 'Poczytałosie 2022.mobi'
                     #    icon: 'tablet-alt'
                 extra:
@@ -539,7 +539,7 @@ links:
                     headline: 'Sposób zwracania się do osób niebinarnych płciowo'
                     extra: ' – dr Agata Hącia, Poradnia Językowa Uniwersytetu Warszawskiego (2022)'
                     quote: >
-                        Jeśli chodzi o pierwszą sprawę, to kilka takich form notuje witryna Zaimki.pl. 
+                        Jeśli chodzi o pierwszą sprawę, to kilka takich form notuje witryna Zaimki.pl.
                         Spośród neutratywów są to: <em>panie, panio, pan, państwo, pano</em>.
                         W zwrotach do adresata stosujemy formę wołacza, która – według tego samego źródła – brzmi
                         (w odniesieniu do kolejno przywołanych wyrazów): _panie, panio, paniu, państwo, pano_.
@@ -846,7 +846,7 @@ links:
                 Wrocław: Wiedza o kulturze. 31-43.
             abstract:
                 - >
-                    Mit androgyne, jeden z wielkich zasadniczych, najbardziej rozpowszechnionych mitów świata, pełen jest 
+                    Mit androgyne, jeden z wielkich zasadniczych, najbardziej rozpowszechnionych mitów świata, pełen jest
                     tęsknoty za pierwotną jednością, niezmąconym, harmonijnym porozumieniem dwu płci, nostalgicznej
                     refleksji nad sensem dwupłciowości. (…) Dla językoznawcy interesujące są dwa problemy: 1) androgynia
                     jako zjawisko zewnętrzne wobec języka i sposób mówienia o niej, oraz 2) androgynia jako zjawisko
@@ -890,11 +890,11 @@ links:
             abstract:
                 - >
                     W powszechnej świadomości ludzka płeć jest w naturalny sposób dychotomiczna i jednorodna: uważa się,
-                    że człowiek może być albo kobietą, albo mężczyzną. Jest to jednak poważne uproszczenie. (…) 
-                    Niektórzy, zdając sobie sprawę z faktu istnienie ludzi, których nie można w sposób jednoznaczny przypisać 
-                    do kategorii „kobieta” lub „mężczyzna”, mówią o istnieniu tak zwanej „trzeciej płci”. 
-                    Jednak, ze względu na ogromne zróżnicowanie ludzi nieprzynależących jednoznacznie do jednej z płci, 
-                    można by raczej mówić o „trzecich płciach” (sic!). (…) Trzecie płci nie mają swojego rodzaju gramatycznego, 
+                    że człowiek może być albo kobietą, albo mężczyzną. Jest to jednak poważne uproszczenie. (…)
+                    Niektórzy, zdając sobie sprawę z faktu istnienie ludzi, których nie można w sposób jednoznaczny przypisać
+                    do kategorii „kobieta” lub „mężczyzna”, mówią o istnieniu tak zwanej „trzeciej płci”.
+                    Jednak, ze względu na ogromne zróżnicowanie ludzi nieprzynależących jednoznacznie do jednej z płci,
+                    można by raczej mówić o „trzecich płciach” (sic!). (…) Trzecie płci nie mają swojego rodzaju gramatycznego,
                     wybierają zatem pomiędzy rodzajem męskim a żeńskim, decydują się na rodzaj nijaki
                     (rzadko, prawdopodobnie ze względu na to, że poza bez-płciowością jest on również bez-osobowy, odczłowieczony)
                     lub – unikając form wskazujących na płeć – konstruują własny język w sposób podobny do tego,
@@ -905,19 +905,19 @@ links:
             reference: >
                 Urbańczyk, Anna, Ewa Okroy i Elżbieta Okroy. 2014. <strong>Badanie potrzeb osób transpłciowych/​transgenderowych/​trzeciopłciowych
                 związanych z językiem używanym podczas warsztatów i innych sytuacji edukacyjnych.</strong>
-                \[w:] Anna M. Kłonkowska and Katarzyna Bojarska (red.) <em>Psychospołeczne, prawne i medyczne aspekty transpłciowości.</em> 
+                \[w:] Anna M. Kłonkowska and Katarzyna Bojarska (red.) <em>Psychospołeczne, prawne i medyczne aspekty transpłciowości.</em>
                 Gdańsk: Wydawnictwo Uniwersytetu Gdańskiego. 105-126.
             abstract:
-                - >    
-                    Artykuł prezentuje wyniki badania przeprowadzonego w okresie wrzesień-październik 2012 r. 
-                    Jest osadzony w kontekście praktyki trenerskiej. Prezentowane wyniki badań mogą być szczególnie 
-                    przydatne przy organizowaniu konferencji, szkoleń oraz innych wydarzeń o charakterze edukacyjnym. 
-                    Badanie zostało przeprowadzone w formie internetowej ankiety. Zakwalifikowano do niego 95 osób, 
+                - >
+                    Artykuł prezentuje wyniki badania przeprowadzonego w okresie wrzesień-październik 2012 r.
+                    Jest osadzony w kontekście praktyki trenerskiej. Prezentowane wyniki badań mogą być szczególnie
+                    przydatne przy organizowaniu konferencji, szkoleń oraz innych wydarzeń o charakterze edukacyjnym.
+                    Badanie zostało przeprowadzone w formie internetowej ankiety. Zakwalifikowano do niego 95 osób,
                     które jednocześnie są lub były transpłciowe oraz uczestniczyły lub zamierzały uczestniczyć w warsztatach
                     i innych sytuacjach edukacyjnych. Głównym celem badania było zebranie rekomendacji osób transpłciowych
                     dotyczących języka używanego podczas szkoleń. Temu praktycznemu wymiarowi badania podporządkowane
                     były trzy cele poznawcze: (1) zbadanie sposobu postrzegania języka wrażliwego genderowo przez osoby transpłciowe,
-                    (2) zbadanie potrzeb językowych społeczności transpłciowej, 
+                    (2) zbadanie potrzeb językowych społeczności transpłciowej,
                     (3) sprawdzenie, czy sytuacje warsztatowe i stosowany podczas nich język mogą stwarzać możliwości emancypacyjne i empowermentowe dla osób transpłciowych.
             tags: ['język równościowy', 'transpłciowość']
         -
@@ -936,7 +936,7 @@ links:
                     of the samples, the article shows that even though transphobia lies mainly in lexical choices of the speaker,
                     it is not always direct, i.e. visible in insults and attacks on a trans person, but is oftentimes indirect,
                     i.e. visible in the incorrect use of personal pronouns in both English and Polish, or in the incorrect use of
-                    grammatical gender in Polish. Moreover, while transphobia visible in language is not always intended by the speaker, 
+                    grammatical gender in Polish. Moreover, while transphobia visible in language is not always intended by the speaker,
                     it can still be considered to be discriminatory.
             tags: ['badania dyskursu', 'transfobia', 'transpłciowość']
             lang: ['en']
@@ -1028,17 +1028,17 @@ links:
                     Artykuł stanowi drugą część rozważań dotyczących możliwości przekształcania polszczyzny w język
                     bardziej niż dotychczas neutralizujący opozycję płci, a zarazem dysponujący środkami do jej ujęcia niebinarnego.
                     Przedmiotem analizy są służące temu celowi innowacje językowe zebrane na stronie zaimki.pl.
-                    Dokonano ich podziału według kryterium przynależności do podsystemu języka na słowotwórcze, fleksyjne i leksykalne. 
+                    Dokonano ich podziału według kryterium przynależności do podsystemu języka na słowotwórcze, fleksyjne i leksykalne.
                     Uwzględniając prywatywne opozycje binarności i neutralności, przedstawiono ponadto rozszerzoną strukturę semantycznej kategorii płci.
-                    Zestawiono następnie wykładniki tradycyjnych wartości płci (męska, żeńska) i innowacyjnych (niebinarna, neutralna). 
-                    W artykule wskazano również czynniki ograniczające perspektywę wdrożenia omawianych innowacji do funkcjonującego systemu językowego. 
-                    Są to: wielość arbitralnie wprowadzanych środków językowych, ich wariantywność i fakultatywność, indywidualizacja wyborów językowych, 
-                    ograniczenie roli wewnątrzjęzykowych czynników rozwoju języka. Jednocześnie stawia się hipotezę, że pod wpływem 
-                    czynników społecznych polszczyzna będzie ewoluowała w stronę języka inkluzywnego. Bardzo ostrożnie można prognozować, 
-                    że w ogólnej odmianie polszczyzny będą się stabilizowały innowacje o charakterze systemowym, czyli takie, 
+                    Zestawiono następnie wykładniki tradycyjnych wartości płci (męska, żeńska) i innowacyjnych (niebinarna, neutralna).
+                    W artykule wskazano również czynniki ograniczające perspektywę wdrożenia omawianych innowacji do funkcjonującego systemu językowego.
+                    Są to: wielość arbitralnie wprowadzanych środków językowych, ich wariantywność i fakultatywność, indywidualizacja wyborów językowych,
+                    ograniczenie roli wewnątrzjęzykowych czynników rozwoju języka. Jednocześnie stawia się hipotezę, że pod wpływem
+                    czynników społecznych polszczyzna będzie ewoluowała w stronę języka inkluzywnego. Bardzo ostrożnie można prognozować,
+                    że w ogólnej odmianie polszczyzny będą się stabilizowały innowacje o charakterze systemowym, czyli takie,
                     które albo już są w systemie, choć mają inne funkcje bądź zakres użycia, albo powielają znany mechanizm.
                 - >
-                    <strong>Komentarz:</strong> Część pierwsza, zob. Walkiewicz (2022). Publikacji towarzyszył {https://portal.umk.pl/pl/article/u-progu-jezykowej-rewolucji=wywiad} 
+                    <strong>Komentarz:</strong> Część pierwsza, zob. Walkiewicz (2022). Publikacji towarzyszył {https://portal.umk.pl/pl/article/u-progu-jezykowej-rewolucji=wywiad}
                     z autorkami. Z niektórymi tezami artykułu (który dotyczy treści naszego serwisu), polemizowałośmy we {/blog/walkiewicz-g%C4%99bka-wolak=wpisie na blogu}.
             tags: ['dukaizmy', 'neutratywy', 'niebinarność', 'niestandardowe formy rodzajowe', 'rodzaj neutralny']
         -
@@ -1050,12 +1050,12 @@ links:
                 - >
                     Artykuł stanowi pierwszą, wstępną część rozważań dotyczących językowych środków wyrażania niebinarności płciowej w polszczyźnie.
                     Analizy dokonano na podstawie informacji zawartych w portalu zaimki.pl. Badany materiał pozwolił stwierdzić istnienie trzech
-                    – nie do końca spójnych – strategii związanych z językowymi wykładnikami niebinarności, obejmujących: 
+                    – nie do końca spójnych – strategii związanych z językowymi wykładnikami niebinarności, obejmujących:
                     1. inkluzywność w ramach istniejącego podziału binarnego, 2. neutralizację językowych wykładników gramatycznej kategorii rodzaju,
-                    3. eksponowanie płci spoza układu binarnego. Proponowane rozwiązania sklasyfikowano następnie ze względu na stopień ich zgodności 
-                    z systemem językowym. Dla każdej innowacji zarysowano także potencjalne problemy, związane z ich wprowadzeniem na stałe do polszczyzny. 
-                    Analiza jest osadzona w metodologii strukturalnej i skupia się na opisie poszczególnych propozycji. 
-                    Wizję holistyczną polszczyzny niebinarnej jako pewnej ogólnej koncepcji, jej założenia i konsekwencje pokazano 
+                    3. eksponowanie płci spoza układu binarnego. Proponowane rozwiązania sklasyfikowano następnie ze względu na stopień ich zgodności
+                    z systemem językowym. Dla każdej innowacji zarysowano także potencjalne problemy, związane z ich wprowadzeniem na stałe do polszczyzny.
+                    Analiza jest osadzona w metodologii strukturalnej i skupia się na opisie poszczególnych propozycji.
+                    Wizję holistyczną polszczyzny niebinarnej jako pewnej ogólnej koncepcji, jej założenia i konsekwencje pokazano
                     zaś w drugiej części tych rozważań, opublikowanej w osobnym tekście.
                 - >
                     <strong>Komentarz:</strong> Część druga, zob. Gębka-Wolak (2022). Publikacji towarzyszył {https://portal.umk.pl/pl/article/u-progu-jezykowej-rewolucji=wywiad} z autorkami.
@@ -1072,12 +1072,12 @@ links:
                     w odniesieniu do statusu płciowego postaci i ich podejście do ciała. Akcja powieści rozgrywa się w dalekiej przyszłości,
                     a bohaterów nie ogranicza kategoria płci - choć czasem materializują się w ciałach, ich umysły żyją w przestrzeni wirtualnej.
                     Inni korzystają ponadto ze sztucznych substytutów ciał, co stwarza nowe sposoby mówienia o ciele i okazje
-                    do opisywania takich sytuacji przez narratora. Najistotniejszą jednak językową innowacją jest utworzenie nowego rodzaju gramatycznego 
+                    do opisywania takich sytuacji przez narratora. Najistotniejszą jednak językową innowacją jest utworzenie nowego rodzaju gramatycznego
                     dla post-płciowych postaci. Niniejszy artykuł śledzi nowe końcówki fleksyjne we wszystkich odmiennych przez rodzaj częściach mowy
-                    - zaimkach, przymiotnikach, liczebnikach i czasownikach - oraz w posiadających rodzaj rzeczownikach. 
+                    - zaimkach, przymiotnikach, liczebnikach i czasownikach - oraz w posiadających rodzaj rzeczownikach.
                     Posługując się nazwami własnymi i generycznymi określeniami jako przykładami, autorka bada sposób w jaki Dukaj
                     konsekwentnie przeprowadza tę skomplikowaną rodzajową operację na języku polskim. Porównanie końcówek do tych
-                    faktycznie występujących w języku polskim wskazuje na podobieństwa do paradygmatu męskiego, a czasem do żeńskiego i nijakiego. 
+                    faktycznie występujących w języku polskim wskazuje na podobieństwa do paradygmatu męskiego, a czasem do żeńskiego i nijakiego.
                     Morfem -u wykorzystano jak charakterystyczny element tego nowego typu języka.
             tags: ['dukaizmy', 'język literatury', 'niestandardowe formy rodzajowe']
         -
@@ -1087,11 +1087,11 @@ links:
                 <em>Język Polski.</em> 84.4: 291-293.
             abstract:
                 - >
-                    Kto obserwuje liczne zaskakujące, bo dziwne ewolucje współczesnych zachowań językowych, 
+                    Kto obserwuje liczne zaskakujące, bo dziwne ewolucje współczesnych zachowań językowych,
                     czasem rzeczywiście dowodzące beztroski, nawet lekkomyślności, przydybie się na niepokoju,
-                    czy lekkomyślność ta jest wykroczeniem poza granice „systemu” gramatycznego. 
+                    czy lekkomyślność ta jest wykroczeniem poza granice „systemu” gramatycznego.
                     Pytania takie mogą dręczyć zwłaszcza Polaków obdarzonych i wyjątkowo rozległą wiedzą, i wyobraźnią językową,
-                    a także wrażliwych na zjawiska zaskakujące, bo rzadkie, na struktury stosowane wyjątkowo, 
+                    a także wrażliwych na zjawiska zaskakujące, bo rzadkie, na struktury stosowane wyjątkowo,
                     bo odpowiadające wyjątkowym okolicznościom. Często rozstrzygnięcia, czy to formy poprawne, choć oryginalne,
                     szukają korespondenci u redakcji pism językoznawczych albo u Rady Języka Polskiego. Przedmiotem takiego
                     dialogu stało się niedawno nadesłane do Rady pytanie, czy czasownik polski dopuszcza użycie formy neutrum
@@ -1106,22 +1106,22 @@ links:
                 - >
                     Rozważając status form czasu przeszłego 1 i 2 osoby lp. rodzaju nijakiego należy uwzględnić dwa punkty widzenia:
                     po pierwsze trzeba na te formy spojrzeć jako na fakty językowe, po drugie na sposób, w jaki się je traktuje w opisach.
-                    Niewątpliwie dla większości czasowników nie ma formalnych przeszkód do tworzenia tych form. 
+                    Niewątpliwie dla większości czasowników nie ma formalnych przeszkód do tworzenia tych form.
                     Wynikają one z paradygmatyki polskich leksemów czasownikowych.
             tags: ['niestandardowe formy rodzajowe', 'rodzaj neutralny']
         -
             year: 2019
             reference: >
-                Adamczyk, Mateusz. 2019. {https://yadda.icm.edu.pl/yadda/element/bwmeta1.element.ojs-doi-10_33896_PorJ_2019_10_7=<em>Interseksualny</em> a <em>interpłciowy</em> – poza binarnością.} 
+                Adamczyk, Mateusz. 2019. {https://yadda.icm.edu.pl/yadda/element/bwmeta1.element.ojs-doi-10_33896_PorJ_2019_10_7=<em>Interseksualny</em> a <em>interpłciowy</em> – poza binarnością.}
                 <em>Poradnik Językowy.</em> 10: 101-103. DOI: 10.33896/PorJ.2019.10.7
             abstract:
                 - >
                     W języku nauki nie obowiązuje sztywny podział na dwie płcie, a ponadto – rozmaite jej odmiany wyróżnia się
                     nie tylko na podstawie odmienności w budowie organizmów,6 co ilustrują takie połączenia jak płeć psychologiczna,
                     płeć biologiczna czy płeć kulturowa. I to właśnie na gruncie naukowym wyrósł termin <em>interseks</em>
-                    oraz jednostki należące do tej samej rodziny wyrazowej – <em>interseksualny</em> oraz <em>interseksualność</em>. 
-                    (…) Od pewnego czasu jednak – zarówno w tekstach z obszaru nauk społecznych, jak i w tekstach niespecjalistycznych – wyrazy 
-                    <em>interseks</em>, <em>interseksualizm</em> oraz <em>interseksualny</em> w odniesieniu do ludzi zastępowane 
+                    oraz jednostki należące do tej samej rodziny wyrazowej – <em>interseksualny</em> oraz <em>interseksualność</em>.
+                    (…) Od pewnego czasu jednak – zarówno w tekstach z obszaru nauk społecznych, jak i w tekstach niespecjalistycznych – wyrazy
+                    <em>interseks</em>, <em>interseksualizm</em> oraz <em>interseksualny</em> w odniesieniu do ludzi zastępowane
                     są szeregiem <em>interpłciowy</em>, <em>interpłciowość</em>.
             tags: ['interpłciowość', 'leksyka']
         -
@@ -1132,18 +1132,18 @@ links:
             abstract:
                 - >
                     Użyty w tytule niniejszego artykułu przymiotnik <em>nieheteroseksualny</em> (jako określenia rzeczownika <em>kobiety</em>)
-                    obejmuje swoim zakresem takie możliwe przejawy seksualności kobiet, jak homoseksualizm, biseksualizm, transseksualizm i transwestytyzm. 
+                    obejmuje swoim zakresem takie możliwe przejawy seksualności kobiet, jak homoseksualizm, biseksualizm, transseksualizm i transwestytyzm.
                     (…) Warto w tym miejscu wyjaśnić, że potencjalne formy różnorodzajowe rzeczownika <em>transseksualista</em>,
                     które miałyby wskazywać na rodzaj naturalny (płeć) osoby transseksualnej, nazywałyby odpowiednio: biologicznego mężczyznę,
                     który czuje się kobietą/uznaje siebie za kobietę w męskim ciele (nieistotne są w tym wypadku męskie cechy fizyczne,
                     do których usunięcia osoba taka dąży; ważna jest żeńska psychika) – <em>transseksualistka</em>, biologiczną kobietę,
-                    która czuje się mężczyzną/uznaje się za mężczyznę w kobiecym ciele (nieistotne są w tym wypadku żeńskie cechy fizyczne, 
+                    która czuje się mężczyzną/uznaje się za mężczyznę w kobiecym ciele (nieistotne są w tym wypadku żeńskie cechy fizyczne,
                     do usunięcia których osoba taka dąży; ważna jest męska psychika – <em>transseksualista</em>.
                 - >
-                    <strong>Komentarz:</strong> Autor korzysta z wywodzących się z języka diagnostyki medycznej pojęć 
+                    <strong>Komentarz:</strong> Autor korzysta z wywodzących się z języka diagnostyki medycznej pojęć
                     <em>transseksualizm</em> i <em>transwestytyzm</em>, które rozpatruje jako elementy seksualności na równi z orientacją seksualną.
                     Pisze też o „biologicznych mężczyznach uważających się za kobiety”, które to określenie
-                    – choć powszechne w czasach powstania tekstu – jest nieścisłe i może być uznane za transfobiczne 
+                    – choć powszechne w czasach powstania tekstu – jest nieścisłe i może być uznane za transfobiczne
                     (zob. {/terminologia#p%C5%82e%C4%87%20biologiczna=wpis} w naszym słowniku terminologii).
             tags: ['leksyka', 'transpłciowość']
         -
@@ -1156,7 +1156,7 @@ links:
                     W artykule zostaje postawiona teza o wzmożonym pragnieniu posiadania przez bohaterów transseksualnych
                     właściwie upłciowionego głosu, który w  połączeniu ze światem werbalnym staje się wyrazem tożsamości płciowej.
                     Autorka, badając różne teksty kultury, rozpatruje genderową wokalną metamorfozę w trakcie procesu tranzycji,
-                    zwraca przy tym uwagę na rolę hipotekstów. Odpowiada na pytania dotyczące motywacji transkobiet i trans-mężczyzn przy wyborze imienia. 
+                    zwraca przy tym uwagę na rolę hipotekstów. Odpowiada na pytania dotyczące motywacji transkobiet i trans-mężczyzn przy wyborze imienia.
                     Zajmuje się również językowym obrazem transbohaterów zgodnym z płcią psychiczną oraz sytuacją komunikacyjną.
                 - >
                     <strong>Komentarz:</strong> Autorka pisze o osobach transpłciowych przy pomocy medycznej kategorii <em>transseksualności</em>.
@@ -1173,20 +1173,20 @@ links:
                     może zostać wyrażona i uznana (bądź nie) przez innych. W szczególnej sytuacji znajdują się osoby niebinarne,
                     które jako niebędące (w pełni i wyłacznie) kobietami ani mężczyznami, moga nie chcieć stosować tradycyjnych męskich lub żeńskich
                     form rodzajowych (co może stanowić wyzwanie w przypadku języków tak silnie upłciowionych jak polski).
-                    Jak pokazują ostatnie badania, polskojęzyczne osoby niebinarne wykazują się dużą innowacyjnościa, sięgając po niestandardowe, 
+                    Jak pokazują ostatnie badania, polskojęzyczne osoby niebinarne wykazują się dużą innowacyjnościa, sięgając po niestandardowe,
                     w tym neologiczne, formy. W niniejszym artykule omawiam przykłady takich form zaczerpnięte z polskich tekstów literackich.
                     Przyglądam się nie tylko ich morfologii, ale też kontekstowi użycia (tj. jakie postacie się nimi posługują i czy w tekście pojawia się dyskusja metajęzykowa).
             tags: ['dukaizmy', 'język literatury', 'niebinarność', 'niestandardowe formy rodzajowe', 'rodzaj neutralny']
         -
             year: 2023
             reference: >
-                Misiek, Szymon. 2023. {https://journals.umcs.pl/et/article/view/14646/pdf=Czy potrzebna jest <em>trans lingwistyka</em>?} 
+                Misiek, Szymon. 2023. {https://journals.umcs.pl/et/article/view/14646/pdf=Czy potrzebna jest <em>trans lingwistyka</em>?}
                 <em>Etnolingwistyka. Problemy języka i kultury.</em> 35: 205-219. DOI: 10.17951/et.2023.35.205
             abstract:
                 - >
                     Artykuł stanowi propozycje wprowadzenia do polskiego językoznawstwa opisanego przez Zimmana (2020) paradygmatu trans lingwistyki
-                    jako zbioru różnorodnych metodologicznie badan nad językowymi przejawami zjawiska transpłciowości prowadzonych z perspektywy osób transpłciowych. 
-                    Badania takie uwzględniają swoje społeczne konteksty (por. Bieńkowska 2014) i wpisują się w nurt „humanistyki zaangażowanej” (por. Kochanowski 2013). 
+                    jako zbioru różnorodnych metodologicznie badan nad językowymi przejawami zjawiska transpłciowości prowadzonych z perspektywy osób transpłciowych.
+                    Badania takie uwzględniają swoje społeczne konteksty (por. Bieńkowska 2014) i wpisują się w nurt „humanistyki zaangażowanej” (por. Kochanowski 2013).
                     Dalsza część tekstu jest próbą usystematyzowania i krytycznej analizy dotychczasowych polskich prac dotyczących omawianej tematyki i wyznaczenia możliwych kierunków przyszłych badań.
             tags: ['niebinarność', 'przegląd badań', 'transpłciowość']
         -
@@ -1196,38 +1196,38 @@ links:
                 <em>Etnolingwistyka. Problemy języka i kultury.</em> 30: 113-132. DOI: 10.17951/et.2018.30.113
             abstract:
                 - >
-                    W myśl koncepcji „językowego obrazu świata” struktura gramatyczna może podpowiadać określone treści, uwypuklać je i akcentować, 
-                    sprzyjając powstawaniu swoistego „świato-oglądu” (unikatowego i często nieprzetłumaczalnego). 
+                    W myśl koncepcji „językowego obrazu świata” struktura gramatyczna może podpowiadać określone treści, uwypuklać je i akcentować,
+                    sprzyjając powstawaniu swoistego „świato-oglądu” (unikatowego i często nieprzetłumaczalnego).
                     Taka struktura jest rodzaj nijaki w języku niemieckim, gdyż jego częstsze użycie spowodowane jest brakiem końcówek
-                    rodzajowych w formach czasownika, oraz faktem, iż wszystkie zdrobnienia (posiadające końcówkę „-chen”, „-lein”) 
+                    rodzajowych w formach czasownika, oraz faktem, iż wszystkie zdrobnienia (posiadające końcówkę „-chen”, „-lein”)
                     są z zasady rodzaju nijakiego (stąd chociażby zaskakująca dla polszczyzny gramatyczna nijakość „dziewczyny” w języku niemieckim).
-                    Szczególnie istotny jest w tym kontekście zaimek „es”, który nie tylko zastępuje rzeczowniki w rodzaju nijakim, 
-                    lecz spełnia ponadto szereg istotnych funkcji gramatycznych. Nieprzypadkowo Siegmund Freud wybrał „das Es” 
-                    jako nazwę dla opisywanej przez siebie kategorii dziecięcości (tłumaczonej na język polski za angielskim przekładem mylnie jako „id”). 
+                    Szczególnie istotny jest w tym kontekście zaimek „es”, który nie tylko zastępuje rzeczowniki w rodzaju nijakim,
+                    lecz spełnia ponadto szereg istotnych funkcji gramatycznych. Nieprzypadkowo Siegmund Freud wybrał „das Es”
+                    jako nazwę dla opisywanej przez siebie kategorii dziecięcości (tłumaczonej na język polski za angielskim przekładem mylnie jako „id”).
                     Produktywność i częstotliwość użycia rodzaju nijakiego pozostawia oczywiście ślad. W literaturze pięknej kategoria ta służy nie tylko
                     do wyrażania treści związanych z nijakością/dziecięcością, lecz werbalizuje również zjawiska związane z neutralnością/uniwersalnością,
                     co pokazuje na przykładach zaczerpniętych z baśni braci Grimm i Ernsta Theodora Amadeusa Hoffmana oraz współczesnej literatury dziecięcej (książek Paula Maara).
                     Następnie chciałabym zapytać, co dzieje się z kategoria nijakości w sytuacji przekładu na język polski
-                    i czy jej redukcja wiąże się wyłącznie z faktem nieprzekładalności językowej i „terrorem polszczyzny”, czy może być także nieświadomym 
-                    (a może świadomym) odrzuceniem tej kategorii na rzecz dychotomizacji świata na żywioł męski i żeński. 
-                    Na przykładzie jednego zjawiska gramatycznego pokazuje, w jaki sposób elementy języka manifestują się w literaturze 
+                    i czy jej redukcja wiąże się wyłącznie z faktem nieprzekładalności językowej i „terrorem polszczyzny”, czy może być także nieświadomym
+                    (a może świadomym) odrzuceniem tej kategorii na rzecz dychotomizacji świata na żywioł męski i żeński.
+                    Na przykładzie jednego zjawiska gramatycznego pokazuje, w jaki sposób elementy języka manifestują się w literaturze
                     i czy mogą stanowić barierę kulturowa w sytuacji przekładu na inny język.
             tags: ['język literatury', 'niestandardowe formy rodzajowe', 'przekład', 'rodzaj neutralny']
         -
             year: 2009
             reference: >
                 Żmigrodzka, Bożena. 2009. <strong>Próba interpretacji ciągu elementów grafemicznych „byłom” w tekstach internetowych.</strong>
-                \[w:] Olga Wolińska i Mariola Szymczak-Rozlach (red.) <em>Języki zachodnio-słowiańskie w XXI wieku, t. 3, Współczesne języki słowiańskie.</em> 
+                \[w:] Olga Wolińska i Mariola Szymczak-Rozlach (red.) <em>Języki zachodnio-słowiańskie w XXI wieku, t. 3, Współczesne języki słowiańskie.</em>
                 Katowice: Wydawnictwo Uniwersytetu Śląskiego. 282–295.
             abstract:
                 - >
                     Artykuł poświęcony jest kwestii gramatycznej i semantycznej interpretacji ciągu grafemicznego <em>byłom</em>,
-                    z którym możemy spotkać się w polskim Internecie. Omawiane w artykule teksty odnaleziono przy pomocy wyszukiwarki 
-                    Google.pl i cechują się one raczej potocznym stylem wypowiedzi. Autorka proponuje kilka możliwości interpretacji ciągu: 
-                    (1) błędnie zapisany biernik lub narzędnik r. żeńskiego lp. BYŁY lub jednostki leksykalnej MOJA BYŁA – zamiast <em>byłą</em>; 
+                    z którym możemy spotkać się w polskim Internecie. Omawiane w artykule teksty odnaleziono przy pomocy wyszukiwarki
+                    Google.pl i cechują się one raczej potocznym stylem wypowiedzi. Autorka proponuje kilka możliwości interpretacji ciągu:
+                    (1) błędnie zapisany biernik lub narzędnik r. żeńskiego lp. BYŁY lub jednostki leksykalnej MOJA BYŁA – zamiast <em>byłą</em>;
                     (2) różne formy cz. przeszłego czasownika BYĆ, zwłaszcza: a) 1. os. lp. r. męskiego/żeńskiego cz. przeszłego (zamiast <em>byłam</em>);
-                    b) 3. os. lp. r. nijakiego (zamiast <em>było</em>); c) faktyczne użycie 1. os. lp. r. nijakiego. 
-                    Forma opisana w 2c jest w polskiej koniugacji formą całkowicie regularną, aczkolwiek raczej rzadką w prawdziwych tekstach. 
+                    b) 3. os. lp. r. nijakiego (zamiast <em>było</em>); c) faktyczne użycie 1. os. lp. r. nijakiego.
+                    Forma opisana w 2c jest w polskiej koniugacji formą całkowicie regularną, aczkolwiek raczej rzadką w prawdziwych tekstach.
                     Część przykładów typu 2a i 2b można rozpatrywać jako element autokreacji twórcy tekstu, pozostałe – jako wynik pomyłki.
             tags: ['niestandardowe formy rodzajowe', 'rodzaj neutralny']
         -
@@ -1239,12 +1239,12 @@ links:
                 - >
                     Artykuł omawia bardzo rzadko występujące formy pierwszej i drugiej osobę liczby pojedynczej rodzaju nijakiego
                     czasu przeszłego czasowników (np. byłom, byłoś), których użycie tradycyjnie ograniczało się do antropomorfizowanych przedmiotów,
-                    których nazwy są rodzaju nijakiego. We współczesnych tekstach literackich oraz wypowiedziach internetowych 
-                    wspomniane formy występują w zwrotach do innych - nazywając nadawcę lub odbiorcę aktu komunikacji. 
-                    Nowe funkcje związane są z wyrażaniem nietypowości, nienormatywności, trudności w klasyfikacji wspomnianych osób - 
-                    w kontekście ich płci, ale także społecznych, ideologicznych lub osobistych cech. Mogą także sygnalizować tymczasowe zagubienie. 
-                    Bywają używane w odniesieniu do nienarodzonych dzieci, gdy ich płeć jest jeszcze nieznana lub sugerują „dziecięce usposobienie” osoby dorosłej. 
-                    Omawiane w artykule formy mogą też służyć jako element wielopoziomowej narracji. 
+                    których nazwy są rodzaju nijakiego. We współczesnych tekstach literackich oraz wypowiedziach internetowych
+                    wspomniane formy występują w zwrotach do innych - nazywając nadawcę lub odbiorcę aktu komunikacji.
+                    Nowe funkcje związane są z wyrażaniem nietypowości, nienormatywności, trudności w klasyfikacji wspomnianych osób -
+                    w kontekście ich płci, ale także społecznych, ideologicznych lub osobistych cech. Mogą także sygnalizować tymczasowe zagubienie.
+                    Bywają używane w odniesieniu do nienarodzonych dzieci, gdy ich płeć jest jeszcze nieznana lub sugerują „dziecięce usposobienie” osoby dorosłej.
+                    Omawiane w artykule formy mogą też służyć jako element wielopoziomowej narracji.
                     W literaturze odnoszą się do postpłciowych lub pozbawionych płci postaci, a także postaci wirtualnych.
             tags: ['dukaizmy', 'język literatury', 'niestandardowe formy rodzajowe', 'rodzaj neutralny']
         -
@@ -1254,7 +1254,7 @@ links:
                 <em>Język Polski.</em> 85.1: 59-65.
             abstract:
                 - >
-                    W artykule pt. <em>Czy paradygmat polskiego czasownika obejmuje trzy rodzaje?</em> (JP LXXXIV, 2004, s. 291-3) 
+                    W artykule pt. <em>Czy paradygmat polskiego czasownika obejmuje trzy rodzaje?</em> (JP LXXXIV, 2004, s. 291-3)
                     Krystyna Pisarkowa przedstawiła relację z dyskusji nad statusem form 1. i 2. os. lp. czasu przeszłego
                     <em>byłoś</em>, <em>byłom</em> (i podobnych), jaka odbyła się na forum Rady Języka Polskiego, oraz podała
                     przykłady takiego użycia, wydobyte z dwóch tekstów należących do szeroko pojmowanego stylu religijnego:
@@ -1268,70 +1268,70 @@ links:
                 <em>Poznańskie Studia Polonistyczne. Seria Językoznawcza.</em> 26.2: 127-138. DOI: 10.14746/pspsj.2019.26.2.9
             abstract:
                 - >
-                    Celem artykułu było przedstawienie wniosków z badania artystycznych neologizmów pod względem poprawności językowej. 
+                    Celem artykułu było przedstawienie wniosków z badania artystycznych neologizmów pod względem poprawności językowej.
                     Tekst rozpoczyna się od przeglądu współczesnej literatury podmiotu, która stopniowo odchodzi od badania tekstów literackich pod względem
                     poprawności językowej pomimo długoletniej tradycji uwzględniania ich w badaniach. Następnie autorka przechodzi
                     do szczegółowego omówienia koncepcji poprawności językowej w rozumieniu Warszawskiej Szkoły Językoznawstwa
-                    i analizuje prozę Jacka Dukaja pod względem poprawności językowej, jednocześnie argumentując za zasadnością tego typu analizy. 
-                    Analiza prowadzi do pytań o przydatność poszczególnych kryteriów poprawności i o to, co można uznać za błąd językowy w tekście literackicm. 
+                    i analizuje prozę Jacka Dukaja pod względem poprawności językowej, jednocześnie argumentując za zasadnością tego typu analizy.
+                    Analiza prowadzi do pytań o przydatność poszczególnych kryteriów poprawności i o to, co można uznać za błąd językowy w tekście literackicm.
                     Efektem rozważań autorki jest propozycja nowego systemu klasyfikacji kryteriów językowej poprawności, która może być przydatna w kodyfikacji języka.
             tags: ['dukaizmy', 'język literatury', 'niestandardowe formy rodzajowe']
         -
             year: 2020
             reference: >
-                Dębińska, Maria. 2020. {https://www.academia.edu/45648461/Transp%C5%82ciowo%C5%9B%C4%87_w_Polsce_Wytwarzanie_kategorii=Transpłciowość w Polsce. Wytwarzanie kategorii.} 
+                Dębińska, Maria. 2020. {https://www.academia.edu/45648461/Transp%C5%82ciowo%C5%9B%C4%87_w_Polsce_Wytwarzanie_kategorii=Transpłciowość w Polsce. Wytwarzanie kategorii.}
                 Warszawa: Wydawnictwo Instytutu Archeologii i Etnologii Polskiej Akademii Nauk.
             abstract:
                 - >
-                    Niniejsza książka sytuuje się w ramach antropologicznych badań nad płcią i seksualnością, 
-                    a jej przedmiotem jest historia konstruowania transpłciowości jako kategorii tożsamościowej 
+                    Niniejsza książka sytuuje się w ramach antropologicznych badań nad płcią i seksualnością,
+                    a jej przedmiotem jest historia konstruowania transpłciowości jako kategorii tożsamościowej
                     i politycznej w polskich dyskursach medycznych, prawniczych i aktywistycznych. Transpłciowość definiuję
                     jako spektrum nienormatywnych doświadczeń, form ekspresji płci oraz związanych z nimi praktyk mających
                     na celu osiągnięcie upragnionych form upłciowienia – płeć stanowi bowiem, w ramach przyjętej
                     tutaj perspektywy, rodzaj obwarowanej szeregiem norm i sankcji praktyki społecznej. (...)
                     Choć niniejsza książka sytuuje się w ramach antropologii społecznej, jej celem nie jest przedstawienie
                     etnograficznego opisu środowiska osób transpłciowych w Polsce. Zawiera raczej „etnografię kategorii” (Valentine 2007),
-                    w której śledzę sposoby działania rozmaitych koncepcji związanych z płciową nienormatywnością. 
-                    Czytelniczka znajdzie tu więc informacje dotyczące rozwoju środowiska osób transpłciowych 
+                    w której śledzę sposoby działania rozmaitych koncepcji związanych z płciową nienormatywnością.
+                    Czytelniczka znajdzie tu więc informacje dotyczące rozwoju środowiska osób transpłciowych
                     w Polsce czy indywidualnych strategii budowania transpłciowych tożsamości, jednak kwestie te
-                    nie są głównym przedmiotem analizy. Ta dotyczy przede wszystkim społecznych procesów wytwarzania 
+                    nie są głównym przedmiotem analizy. Ta dotyczy przede wszystkim społecznych procesów wytwarzania
                     kategorii transpłciowości oraz ich historycznych uwarunkowań. Takie sformułowanie problemu badawczego
                     wynika z dwóch założeń: po pierwsze, że kategorie, którymi się posługujemy, są wytworem określonych
-                    praktyk i relacji społecznych, a po drugie, że transpłciowość w związku z tym należy uznać za lokalną 
-                    zachodnią kategorię będącą pochodną splotu społecznych i politycznych uwarunkowań takich jak kolonializm 
+                    praktyk i relacji społecznych, a po drugie, że transpłciowość w związku z tym należy uznać za lokalną
+                    zachodnią kategorię będącą pochodną splotu społecznych i politycznych uwarunkowań takich jak kolonializm
                     czy rozwój dwudziestowiecznej seksuologii i endokrynologii. A zatem żeby móc opisać jak transpłciowość
                     funkcjonuje w polskich dyskursach medycznych i aktywistycznych, trzeba najpierw zidentyfikować główne nici tego splotu.
             tags: ['badania dyskursu', 'język mediów', 'transpłciowość']
         -
             year: 2017
             reference: >
-                Janion, Ludmiła. 2017. {https://depot.ceon.pl/handle/123456789/15066=„To jest genetycznie zakodowane”: patologizacja i normalizacja transseksualizmu w polskich mediach w latach dziewięćdziesiątych.} 
+                Janion, Ludmiła. 2017. {https://depot.ceon.pl/handle/123456789/15066=„To jest genetycznie zakodowane”: patologizacja i normalizacja transseksualizmu w polskich mediach w latach dziewięćdziesiątych.}
                 \[w:] Joanna Hańderek i Natalia Kućma (red.) <em>Wykluczenia.</em> Kraków: Osrodek Badawczy FactaFicta. 125–144.
             abstract:
                 - >
                     W rozdziale Ludmiła Janion przygląda się powstałym w latach 1990-tych reportażom, artykułom i programom
-                    telewizyjnym poświęconych transseksualności. Autorka wskazuje jak, dzięki zbieżnym interesom dziennikarzy, 
-                    seksuologów i osób pragnących korekty płci, wyłonił się spójny dyskurs nt. transseksualności. 
-                    Typowa transseksualna narracja biegnie od poczucia niezgodności płciowej w dzieciństwie i wykluczenia społecznego, 
+                    telewizyjnym poświęconych transseksualności. Autorka wskazuje jak, dzięki zbieżnym interesom dziennikarzy,
+                    seksuologów i osób pragnących korekty płci, wyłonił się spójny dyskurs nt. transseksualności.
+                    Typowa transseksualna narracja biegnie od poczucia niezgodności płciowej w dzieciństwie i wykluczenia społecznego,
                     przez przełomowy moment, w którym osoba uświadamia sobie swój transseksualizm, po medyczną diagnozę
-                    i długo oczekiwaną korektę płci, dzięki której można wreszcie stworzyć szczęśliwy związek. 
+                    i długo oczekiwaną korektę płci, dzięki której można wreszcie stworzyć szczęśliwy związek.
                     Media ukazywały wyłącznie całkowicie udane procesy korekty płci. Niewystarczającą ilość uwagi
-                    poświęcano doświadczeniom osób, które nie zakwalifikowały się do zabiegu, zrezygnowały z niego lub 
+                    poświęcano doświadczeniom osób, które nie zakwalifikowały się do zabiegu, zrezygnowały z niego lub
                     nie były całkiem zadowolone z efektów. Transseksualizm przedstawiano jako rzadką somatyczną chorobę,
-                    którą da się całkowicie wyleczyć przy pomocy operacji. Sugerowano, że ma podstawy genetyczne lub wynika z nieprawidłowej płci mózgu. 
-                    Ukazanie transseksualizmu jako wrodzonej fizycznej wady, na którą dotknięta nią osoba nie ma wpływu, 
-                    sprzyjało szerzeniu współczucia dla osób transseksualnych i uzyskaniu wsparcia niektórych przedstawicieli 
+                    którą da się całkowicie wyleczyć przy pomocy operacji. Sugerowano, że ma podstawy genetyczne lub wynika z nieprawidłowej płci mózgu.
+                    Ukazanie transseksualizmu jako wrodzonej fizycznej wady, na którą dotknięta nią osoba nie ma wpływu,
+                    sprzyjało szerzeniu współczucia dla osób transseksualnych i uzyskaniu wsparcia niektórych przedstawicieli
                     Kościoła Katolickiego. Jednocześnie, odwracało uwagę od czynników, które ukształtowały społeczny odbiór transseksualności,
-                    takich jak mizoginia, homofobia i transfobia. Przekaz medialny jedynie wzmacniał te dotyczące płci stereotypy. 
-                    Transseksualne kobiety ukazywano jako zseksualizowane obiekty, z kolei transseksualnych mężczyzn – jako macho. 
+                    takich jak mizoginia, homofobia i transfobia. Przekaz medialny jedynie wzmacniał te dotyczące płci stereotypy.
+                    Transseksualne kobiety ukazywano jako zseksualizowane obiekty, z kolei transseksualnych mężczyzn – jako macho.
                     Przekonujące odgrywanie płciowych ról legitymizowało korektę płci, a heteroseksualne małżeństwo – najlepiej kościelne
-                    – było ostatecznym dowodem udanej tranzycji. Transseksualizm ukazywano ze współczuciem, nierzadko kosztem homoseksualności, 
+                    – było ostatecznym dowodem udanej tranzycji. Transseksualizm ukazywano ze współczuciem, nierzadko kosztem homoseksualności,
                     transwestytyzmu i feminizmu. Dominacja takiego obrazu transseksualizmu umożliwiła stosunkowo łatwy dostęp do darmowych operacji korekty płci,
                     lecz także powstrzymywała alternatywne sposoby wyrażania płciowej różnorodności, a także odpolityczniła transseksualizm.
                 - >
-                    <strong>Komentarz:</strong> Autorka zaznacza, że posługuje się terminem <em>transseksualizm</em> dla uniknięcia anachronizmu, 
-                    ponieważ pojawiał się on w analizowanych przez nią tekstach medialnych. Zwraca uwagę, że może być patologizujący 
-                    i właściwsze do opisu zjawisk społecznych będzie określenie <em>transseksualność</em> 
+                    <strong>Komentarz:</strong> Autorka zaznacza, że posługuje się terminem <em>transseksualizm</em> dla uniknięcia anachronizmu,
+                    ponieważ pojawiał się on w analizowanych przez nią tekstach medialnych. Zwraca uwagę, że może być patologizujący
+                    i właściwsze do opisu zjawisk społecznych będzie określenie <em>transseksualność</em>
                     (por. <em>homoseksualizm</em> vs. <em>homoseksualność</em>), które funkcjonowało w badaniach społecznych przed upowszechnieniem terminu <em>transpłciowość</em>.
             tags: ['badania dyskursu', 'język mediów', 'transpłciowość']
         -
@@ -1342,11 +1342,11 @@ links:
             abstract:
                 - >
                     Od momentu swojego powstania w połowie XIX wieku zachodnia seksuologia próbuje klasyfikować różne sposoby odchodzenia
-                    od płciowo-seksualnej normy. Z początku przekraczanie społecznych zasad regulujących ekspresję płciową łączone było 
+                    od płciowo-seksualnej normy. Z początku przekraczanie społecznych zasad regulujących ekspresję płciową łączone było
                     przez seksuologów z homoseksualnością. W latach dwudziestych XX wieku powstało pojęcie transwestytyzmu,
                     odnoszące się do czerpania przyjemności z noszenia strojów i z zachowań nietypowych dla danej płci.
-                    Natomiast w latach pięćdziesiątych seksuolodzy wyodrębnili z transwestytyzmu transseksualizm. 
-                    Za pomocą tej kategorii charakteryzowano osoby dążące do operacji, nazywanej wtedy „zmianą płci” – nowego zabiegu medycznego, 
+                    Natomiast w latach pięćdziesiątych seksuolodzy wyodrębnili z transwestytyzmu transseksualizm.
+                    Za pomocą tej kategorii charakteryzowano osoby dążące do operacji, nazywanej wtedy „zmianą płci” – nowego zabiegu medycznego,
                     z którym eksperymentowano w Europie od lat trzydziestych XX stulecia. Z czasem transseksualizm stał się kulturowym
                     i medycznym wzorem płciowej odmienności, jej najbardziej radykalną, ale i paradygmatyczną formą.
             tags: ['badania dyskursu', 'język mediów', 'transpłciowość']
@@ -1363,16 +1363,16 @@ links:
                     w szczególności zaś roli pierwiastków semantycznych etymologicznie pierwotnych we współczesnym
                     rozumieniu omawianego tu leksemu. Druga część pracy (…) jest częścią zasadniczą i została podzielona na dwa rozdziały.
                     Stanowi próbę opisu leksemu <em>płeć</em> we współczesnym języku polskim ze wskazaniem jego
-                    funkcjonowania w obszarach odmiany polszczyzny potocznej oraz naukowej. Każdy rozdział 
+                    funkcjonowania w obszarach odmiany polszczyzny potocznej oraz naukowej. Każdy rozdział
                     zawiera charakterystykę mechanizmów mających wpływ na kształt opisywanej odmiany języka.
                     Należy do nich przede wszystkim sposób konceptualizacji zjawisk, a co za tym idzie
-                    – ich kategoryzacja, której specyfika (jak postaramy się wykazać) wpływa na różne rozumienie 
-                    omawianego tu leksemu w języku potocznym i naukowym. Ustalenia te pozwalają w późniejszym 
-                    opisie na komparatystyczną analizę wspomnianej konceptualizacji, a co za tym idzie – 
-                    pełniejsze zrozumienie relacji zależności obu odmian języka i funkcjonowanie na ich gruncie leksemu 
+                    – ich kategoryzacja, której specyfika (jak postaramy się wykazać) wpływa na różne rozumienie
+                    omawianego tu leksemu w języku potocznym i naukowym. Ustalenia te pozwalają w późniejszym
+                    opisie na komparatystyczną analizę wspomnianej konceptualizacji, a co za tym idzie –
+                    pełniejsze zrozumienie relacji zależności obu odmian języka i funkcjonowanie na ich gruncie leksemu
                     <em>płeć</em>. Takie ujęcie prezentowanej w pracy tematyki daje możliwość zaobserwowania zjawiska
                     przenikania elementów specjalistycznych do języka ogólnego. Jego szczegółowa analiza na przykładzie
-                    zmian w konceptualizacji fenomenu płci wypełnia trzecią (i zarazem ostatnią) część niniejszego 
+                    zmian w konceptualizacji fenomenu płci wypełnia trzecią (i zarazem ostatnią) część niniejszego
                     opracowania, dając jednocześnie asumpt do dalszych badań nad funkcjonowaniem słownictwa specjalistycznego
                     w polszczyźnie ogólnej na przykładzie pojęć innych niż płeć.
                 - >
@@ -2142,15 +2142,15 @@ links:
             headline: 'Krótki szkic o współczesnej polszczyźnie'
             extra: ' – Kajman zza okładki'
             quote: >
-                Ze wszystkich powyższych przykładów wyłania się dosyć mroczna wizja dzisiejszej polszczyzny – 
-                jako narzędzia walki politycznej oraz młota na nielubiane grupy społeczne. 
-                Współczesny język polski ma jednak inną, o wiele bardziej pozytywną stronę. 
-                Jako jej reprezentacja może posłużyć szereg tworzonych przez internautów słowników, 
-                które zawierają wyrazy neutralne płciowo, a więc przyjazne osobom niebinarnym oraz transpłciowym. 
-                Gromadzą one „neutratywy” (neutralne rodzaje słów nacechowanych płciowo, np. „aferzyszcze” zamiast „aferzysty/aferzystki”), 
-                „dukatywy” (postpłciowe formy tworzone przez Jacka Dukaja na potrzeby powieści fantastycznych, np. „twórcu” zamiast „twórcy/twórczyni”) 
+                Ze wszystkich powyższych przykładów wyłania się dosyć mroczna wizja dzisiejszej polszczyzny –
+                jako narzędzia walki politycznej oraz młota na nielubiane grupy społeczne.
+                Współczesny język polski ma jednak inną, o wiele bardziej pozytywną stronę.
+                Jako jej reprezentacja może posłużyć szereg tworzonych przez internautów słowników,
+                które zawierają wyrazy neutralne płciowo, a więc przyjazne osobom niebinarnym oraz transpłciowym.
+                Gromadzą one „neutratywy” (neutralne rodzaje słów nacechowanych płciowo, np. „aferzyszcze” zamiast „aferzysty/aferzystki”),
+                „dukatywy” (postpłciowe formy tworzone przez Jacka Dukaja na potrzeby powieści fantastycznych, np. „twórcu” zamiast „twórcy/twórczyni”)
                 i „osobatywy” (połączenia wyrazu „osoba” z częściami mowy, np. „osoba gotująca” zamiast „kucharza/kucharki”).
-                Używanie tego rodzaju form czyni polszczyznę bardziej inkluzywną, otwartą dla mniejszości. 
+                Używanie tego rodzaju form czyni polszczyznę bardziej inkluzywną, otwartą dla mniejszości.
                 Używamy języka polskiego na co dzień, więc próby przystosowania go do potrzeb coraz bardziej widocznych
                 w społeczeństwie osób niebinarnych i transpłciowych jest krokiem w stronę stworzenia języka, w którym odnajdzie się każdy.
     recommended:
@@ -2315,7 +2315,7 @@ english:
                     many nonbinary people decide to simply use “he” ({/on=„on”}) or “she” ({/ona=„ona”})
                     – either the same as their gender assigned at birth or the opposite.
                     That doesn't make them any less nonbinary! Pronouns ≠ gender.
-            table: {on: 'Masculine', ona: 'Feminine'}
+            table: { on: 'Masculine', ona: 'Feminine' }
         -
             name: 'Neutrative forms'
             description:
@@ -2346,7 +2346,7 @@ english:
                     There's one more issue with neuter, though: it is neutral in nominative (the “who?”),
                     but in other cases (the “whose?”, “whom?”, etc.) if falls back to being identical to masculine forms.
                     That's why some enbies mix multiple forms, for instance using neuter verbs, yet feminine pronouns, etc.
-            table: {ono: 'Neutrative', ono/jej: 'Neutrative with female declension'}
+            table: { ono: 'Neutrative', ono/jej: 'Neutrative with female declension' }
         -
             name: 'Neopronouns (dukaisms)'
             description:
@@ -2359,7 +2359,7 @@ english:
                     It's a consistent and relatively complete system, but for people who hear it for the first time,
                     it might sound alien and “incorrect”.
                     It's one of the most popular choices among nonbinary folks.
-            table: {onu: ''}
+            table: { onu: '' }
         -
             name: 'Plural forms'
             description:
@@ -2379,7 +2379,7 @@ english:
                     in Polish this requires plural forms to be used also in first and second person.
                     In the case of first person, it might be perceived as something akin to the “royal we”.
 
-            table: {oni: 'Male & mixed plurals', one: 'Female plurals'}
+            table: { oni: 'Male & mixed plurals', one: 'Female plurals' }
         -
             name: 'Placeholder forms'
             description:
@@ -2395,7 +2395,7 @@ english:
                     even to listeners unfamiliar with the concept of nonbinary.
                     The main disadvantage is that in most cases they are only usable in writing,
                     while being hard or impossible to pronounce.
-            table: {onæ: '', on/a: '', onx: '', on_: '', on*: '', onø: ''}
+            table: { onæ: '', on/a: '', onx: '', on_: '', on*: '', onø: '' }
         -
             name: 'Interchangeable forms'
             description:
@@ -2493,7 +2493,7 @@ census:
         -
             type: 'number'
             min: 1900
-            max: 2010  # min. 13 lat, GDPR
+            max: 2010 # min. 13 lat, GDPR
             question: 'Twój rok urodzenia'
         -
             type: 'radio'

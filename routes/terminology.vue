@@ -1,41 +1,41 @@
 <template>
     <Page>
-        <CommunityNav/>
+        <CommunityNav />
 
         <h2>
-            <Icon v="flag"/>
+            <Icon v="flag" />
             <T>terminology.headerLong</T>
         </h2>
 
         <section>
             <T>terminology.info</T>
-            <Share :title="$t('terminology.headerLong')"/>
+            <Share :title="$t('terminology.headerLong')" />
         </section>
 
-        <ModerationRules type="rulesTerminology" emphasise/>
+        <ModerationRules type="rulesTerminology" emphasise />
 
-        <AdPlaceholder :phkey="['content-0', 'content-mobile-0']"/>
+        <AdPlaceholder :phkey="['content-0', 'content-mobile-0']" />
 
-        <TermsDictionary load ref="termsdictionary"/>
+        <TermsDictionary ref="termsdictionary" load />
     </Page>
 </template>
 
 <script>
-    import { head } from "../src/helpers.js";
-    import hash from "../plugins/hash.js";
+import { head } from '../src/helpers.js';
+import hash from '../plugins/hash.js';
 
-    export default {
-        mixins: [ hash ],
-        mounted() {
-            this.handleHash(this.config.terminology.hashNamespace || '', filter => {
-                this.$refs.termsdictionary.setFilter(filter);
-            });
-        },
-        head() {
-            return head({
-                title: this.$t('terminology.headerLong'),
-                description: this.$t('terminology.info')[0],
-            });
-        },
-    }
+export default {
+    mixins: [hash],
+    head() {
+        return head({
+            title: this.$t('terminology.headerLong'),
+            description: this.$t('terminology.info')[0],
+        });
+    },
+    mounted() {
+        this.handleHash(this.config.terminology.hashNamespace || '', (filter) => {
+            this.$refs.termsdictionary.setFilter(filter);
+        });
+    },
+};
 </script>

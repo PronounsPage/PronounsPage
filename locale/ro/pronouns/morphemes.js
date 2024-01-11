@@ -3,5 +3,5 @@ export default [
     'pronoun_dg',
     'strengthening',
     'first_article',
-    'second_article'
+    'second_article',
 ];

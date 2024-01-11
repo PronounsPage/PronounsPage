@@ -796,7 +796,7 @@ terms:
         {https://en.pronons.page/terms=هنا}.
     content:
         intro: |
-            تحكم شروط الخدمة هذه وصول المستخدم إلى الخدمة المقدمة واستخدامها على الموقع والنطاقات والمجالات الفرعية ذات الصلة، التي تديرها جماعية مجلس اللغة المحايدة للجنس (Neutral Language Council) و Nero 
+            تحكم شروط الخدمة هذه وصول المستخدم إلى الخدمة المقدمة واستخدامها على الموقع والنطاقات والمجالات الفرعية ذات الصلة، التي تديرها جماعية مجلس اللغة المحايدة للجنس (Neutral Language Council) و Nero
             Network  الذي يمكن التواصل به عبر البريد الإلكتروني الآتي:
         consent: >
             باستخدام الخدمات، فإن المستخدم يوافق على الالتزام بشروط الخدمة هذه ويوافق على قيامنا بجمع البيانات ومعالجتها
@@ -1137,7 +1137,7 @@ calendar:
         trans_visibility_day: 'اليوم الدولي لإظهار رؤية الأشخاص المتحولين جنسيًا'
         zero_discrimination_day: 'اليوم العالمي للحد من التمييز'
         arospec_week: 'أسبوع التوعية بطيف الرومانسية اللاجنسية'
-        asexual_week: 'أسبوع التوعية باللاجنسية'  # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
+        asexual_week: 'أسبوع التوعية باللاجنسية' # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
         bisexual_week: 'أسبوع التوعية بازدواجية التوجه الجنسي'
         pronouns_day: 'يوم الضمائر'
         trans_week: 'أسبوع التوعية بالتحول الجنسي'

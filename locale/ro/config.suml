@@ -149,7 +149,7 @@ people:
 english:
     enabled: true
     route: 'english'
-    #pronounGroups:
+    # pronounGroups:
     #    -
     #        name: 'Normative forms'
     #        description:
@@ -195,7 +195,7 @@ links:
             iconSet: 'b'
             url: 'https://lgbta.wikia.org/wiki/Neopronouns'
             headline: 'Wiki-ul LGBTA despre neopronume (în lb. engleză)'
-        #-
+        # -
         #    icon: 'book-open'
         #    url: 'https://scholar.google.com/scholar?hl=en&q=neopronouns'
         #    headline: 'Academic papers on neopronouns'

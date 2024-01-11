@@ -29,7 +29,7 @@
         "no-irregular-whitespace": "warn",
         "no-prototype-builtins": "warn",
         "no-template-curly-in-string": "warn",
-        "no-unused-vars": ["error", {"argsIgnorePattern": "^_", "varsIgnorePattern": "^_"}],
+        "no-unused-vars": ["error", { "argsIgnorePattern": "^_", "varsIgnorePattern": "^_" }],
         "no-useless-escape": "warn",
         "no-useless-rename": "warn",
         "object-shorthand": "warn",

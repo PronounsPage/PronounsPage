@@ -11,15 +11,15 @@
 </template>
 
 <script>
-    export default {
-        props: {
-            link: { required: true },
-            locale:  { required: true },
-        },
-        data() {
-            return {
-                homeLink: process.env.HOME_URL,
-            }
-        }
-    };
+export default {
+    props: {
+        link: { required: true },
+        locale: { required: true },
+    },
+    data() {
+        return {
+            homeLink: process.env.HOME_URL,
+        };
+    },
+};
 </script>

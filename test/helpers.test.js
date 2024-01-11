@@ -13,7 +13,7 @@ describe('when escaping pronunciation', () => {
             description: 'backslashes get escaped',
             text: String.raw`\n is the symbol for a newline, \t for a tab`,
             pronunciationString: String.raw`\\n is the symbol for a newline, \\t for a tab`,
-        }
+        },
     ])('$description', ({ text, pronunciationString }) => {
         expect(escapePronunciationString(text)).toBe(pronunciationString);
     });

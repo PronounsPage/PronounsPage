@@ -96,7 +96,7 @@ user:
     enabled: true
     route: 'mi'
     termsRoute: 'lawa'
-    privacyRoute: 'privacy'  # TODO
+    privacyRoute: 'privacy' # TODO
 
 profile:
     enabled: true

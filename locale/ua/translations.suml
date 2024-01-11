@@ -604,7 +604,7 @@ support:
     description: >
         Якщо ви хочете скинути гроші на сервер, домени, стікери та інше, або просто купити нам пива,
         перейдіть по одному з посилань:
-    bankAccount: 'Bank transfer'  # TODO
+    bankAccount: 'Bank transfer' # TODO
 
 user:
     header: 'Акаунт'
@@ -636,12 +636,12 @@ user:
     account:
         changeUsername:
             header: 'Ім’я користувач_ки'
-            action: 'Змінити'  # TODO more explicitly "Change username"
+            action: 'Змінити' # TODO more explicitly "Change username"
             invalid: 'Ім’я користувач_ки повинне складатися з 4-16 символів та мати у собі лише цифри, латинські літери, крапки, дефіси, і нижнє підкреслення.'
             taken: 'Це ім’я вже зайнято'
         changeEmail:
             header: 'Адреса електронної пошти'
-            action: 'Змінити'  # TODO more explicitly "Change email"
+            action: 'Змінити' # TODO more explicitly "Change email"
             invalid: 'Невірна адреса електронної пошти.'
             taken: 'Адреса цієї електронної пошти вже зайнята.'
     logout: 'Вихід'
@@ -1332,7 +1332,7 @@ calendar:
         trans_visibility_day: 'День видимості трансґендерних'
         zero_discrimination_day: 'День без дискримінації'
         arospec_week: 'Тиждень обізнаності про аромантичний спектр'
-        asexual_week: 'Тиждень обізнаності про асексуальних'  # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
+        asexual_week: 'Тиждень обізнаності про асексуальних' # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
         bisexual_week: 'Тиждень обізнаності про бісексуальних'
         pronouns_day: 'День займенників'
         trans_week: 'Тиждень обізнаності про трансґендерних'

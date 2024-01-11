@@ -58,7 +58,7 @@ sources:
 
 nouns:
     enabled: true
-    route: 'substantive'  # worterbuch
+    route: 'substantive' # worterbuch
     collapsable: false
     plurals: true
     pluralsRequired: false
@@ -179,7 +179,7 @@ user:
     enabled: true
     route: 'account'
     termsRoute: 'bedingungen'
-    privacyRoute: 'privacy'  # TODO
+    privacyRoute: 'privacy' # TODO
 
 profile:
     enabled: true
