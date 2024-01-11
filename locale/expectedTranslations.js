@@ -161,4 +161,5 @@ export default [
     'profile.calendar.customEvents.validation.missingDate',
     'profile.calendar.customEvents.validation.invalidDate',
     'profile.calendar.publicEvents.header',
+    'profile.pronunciation.ipa',
 ];

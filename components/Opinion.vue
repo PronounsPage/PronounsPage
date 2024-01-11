@@ -5,6 +5,7 @@
         </Tooltip>
         <nuxt-link v-if="link" :to="link" :class="`colour-${op.colour || 'default'}`"><Spelling :escape="escape" :text="word"/></nuxt-link>
         <span v-else><Spelling :escape="escape" :markdown="markdown" :text="word"/></span>
+        <Pronunciation v-if="pronunciation" :pronunciation="pronunciation" text/>
     </span>
 </template>
 
@@ -14,6 +15,7 @@
     export default {
         props: {
             word: { required: true },
+            pronunciation: { default: null, type: String },
             opinion: { required: true },
             link: {},
             escape: { type: Boolean, 'default': () => true },

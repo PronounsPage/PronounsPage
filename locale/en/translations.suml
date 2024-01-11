@@ -804,6 +804,8 @@ user:
 profile:
     description: 'Description'
     names: 'Names'
+    pronunciation:
+        ipa: 'Pronunciation using IPA'
     pronouns: 'Pronouns'
     pronounsInfo: >
         You can enter a <strong>pronoun</strong> (eg. “they” or “she/her”)
