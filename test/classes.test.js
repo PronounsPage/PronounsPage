@@ -34,6 +34,10 @@ describe('formatting a pronoun with slashes', () => {
             expect(generatedPronouns.aer.toStringSlashes())
                 .toEqual('ae/aer/aer/aers/aerself');
         });
+        test('morphemes with control symbols gets escaped', () => {
+            expect(generatedPronouns.sSlashHe.toStringSlashes())
+                .toEqual('s`/he/hir/hir/hirs/hirself');
+        });
         test('adds plural modifier if necessary', () => {
             expect(generatedPronouns.aerPlural.toStringSlashes())
                 .toEqual('ae/aer/aer/aers/aerselves/:plural');

@@ -155,10 +155,29 @@ const aerPluralWithDescription = new Pronoun(
     false,
 );
 
+const sSlashHe = new Pronoun(
+    's/he/hir',
+    '',
+    false,
+    {
+        pronoun_subject: 's/he',
+        pronoun_object: 'hir',
+        possessive_determiner: 'hir',
+        possessive_pronoun: 'hirs',
+        reflexive: 'hirself',
+    },
+    [false],
+    [false],
+    [],
+    '__generator__',
+    false,
+);
+
 export const generated = {
     aer,
     aerPlural,
     aerPluralHonorific,
     aerWithDescription,
     aerPluralWithDescription,
+    sSlashHe,
 };

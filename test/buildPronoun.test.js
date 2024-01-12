@@ -134,6 +134,11 @@ describe('when configured that slashes contain all morphemes', () => {
         actual.toBeDefined();
         actual.toEqual(generatedPronouns.aer);
     });
+    test('unescapes morphemes', () => {
+        const actual = expect(buildPronoun(pronouns, 's`/he/hir/hir/hirs/hirself'));
+        actual.toBeDefined();
+        actual.toEqual(generatedPronouns.sSlashHe);
+    });
     test('builds generated pronoun from all required morphemes and plural modifier', () => {
         const actual = expect(buildPronoun(pronouns, 'ae/aer/aer/aers/aerselves/:plural'));
         actual.toBeDefined();

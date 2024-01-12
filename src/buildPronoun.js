@@ -77,7 +77,7 @@ const buildPronounFromSlashes = (config, path) => {
                 }
             }
         } else {
-            morphemeChunks.push(chunk);
+            morphemeChunks.push(unescapeControlSymbols(chunk));
         }
     }
     if (description.length > Pronoun.DESCRIPTION_MAXLENGTH) {

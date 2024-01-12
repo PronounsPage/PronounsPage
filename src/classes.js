@@ -482,6 +482,7 @@ export class Pronoun {
         } else {
             chunks = Object.values(this.morphemes);
         }
+        chunks = chunks.map(escapeControlSymbols);
 
         if (this.plural[0]) {
             chunks.push(':plural');
