@@ -12,7 +12,7 @@ jest.unstable_mockModule('../data/pronouns/morphemes.js', () => {
 
 const { Pronoun } = await import('../src/classes.js');
 const { buildPronoun } = await import('../src/buildPronoun.js');
-const { default: pronouns } = await import('./fixtures/pronouns.js');
+const { default: pronouns, generated: generatedPronouns } = await import('./fixtures/pronouns.js');
 
 beforeEach(() => {
     global.config.pronouns = {
@@ -132,86 +132,22 @@ describe('when configured that slashes contain all morphemes', () => {
     test('builds generated pronoun from all morphemes', () => {
         const actual = expect(buildPronoun(pronouns, 'ae/aer/aer/aers/aerself'));
         actual.toBeDefined();
-        actual.toEqual(new Pronoun(
-            'ae/aer',
-            '',
-            false,
-            {
-                pronoun_subject: 'ae',
-                pronoun_object: 'aer',
-                possessive_determiner: 'aer',
-                possessive_pronoun: 'aers',
-                reflexive: 'aerself',
-            },
-            [false],
-            [false],
-            [],
-            '__generator__',
-            false,
-        ));
+        actual.toEqual(generatedPronouns.aer);
     });
     test('builds generated pronoun from all required morphemes and plural modifier', () => {
         const actual = expect(buildPronoun(pronouns, 'ae/aer/aer/aers/aerselves/:plural'));
         actual.toBeDefined();
-        actual.toEqual(new Pronoun(
-            'ae/aer',
-            '',
-            false,
-            {
-                pronoun_subject: 'ae',
-                pronoun_object: 'aer',
-                possessive_determiner: 'aer',
-                possessive_pronoun: 'aers',
-                reflexive: 'aerselves',
-            },
-            [true],
-            [false],
-            [],
-            '__generator__',
-            false,
-        ));
+        actual.toEqual(generatedPronouns.aerPlural);
     });
     test('builds generated pronoun from all required morphemes and plural honorific modifier', () => {
         const actual = expect(buildPronoun(pronouns, 'ae/aer/aer/aers/aerselves/:plural-honorific'));
         actual.toBeDefined();
-        actual.toEqual(new Pronoun(
-            'ae/aer',
-            '',
-            false,
-            {
-                pronoun_subject: 'ae',
-                pronoun_object: 'aer',
-                possessive_determiner: 'aer',
-                possessive_pronoun: 'aers',
-                reflexive: 'aerselves',
-            },
-            [false],
-            [true],
-            [],
-            '__generator__',
-            false,
-        ));
+        actual.toEqual(generatedPronouns.aerPluralHonorific);
     });
     test('builds generated pronoun from all required morphemes and description', () => {
         const actual = expect(buildPronoun(pronouns, 'ae/aer/aer/aers/aerself/:description=Neopronoun “ae” `/ “æ”'));
         actual.toBeDefined();
-        actual.toEqual(new Pronoun(
-            'ae/aer',
-            'Neopronoun “ae” / “æ”',
-            false,
-            {
-                pronoun_subject: 'ae',
-                pronoun_object: 'aer',
-                possessive_determiner: 'aer',
-                possessive_pronoun: 'aers',
-                reflexive: 'aerself',
-            },
-            [false],
-            [false],
-            [],
-            '__generator__',
-            false,
-        ));
+        actual.toEqual(generatedPronouns.aerWithDescription);
     });
     test('builds generated pronoun from all required morphemes and modifiers', () => {
         const actual = expect(buildPronoun(
@@ -219,23 +155,7 @@ describe('when configured that slashes contain all morphemes', () => {
             'ae/aer/:description=Neopronoun “ae” `/ “æ”/:plural/aer/aers/aerselves',
         ));
         actual.toBeDefined();
-        actual.toEqual(new Pronoun(
-            'ae/aer',
-            'Neopronoun “ae” / “æ”',
-            false,
-            {
-                pronoun_subject: 'ae',
-                pronoun_object: 'aer',
-                possessive_determiner: 'aer',
-                possessive_pronoun: 'aers',
-                reflexive: 'aerselves',
-            },
-            [true],
-            [false],
-            [],
-            '__generator__',
-            false,
-        ));
+        actual.toEqual(generatedPronouns.aerPluralWithDescription);
     });
     test('builds nothing if morphemes are missing', () => {
         expect(buildPronoun(pronouns, 'ae/aer/aer/aerself')).toBeUndefined();

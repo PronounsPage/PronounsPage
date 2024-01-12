@@ -1,4 +1,4 @@
-import { describe, expect, test } from '@jest/globals';
+import { beforeEach, describe, expect, test } from '@jest/globals';
 
 import { MergedPronounGroup, PronounGroup, PronounLibrary } from '../src/classes.js';
 import { mockTranslations } from './fixtures/translations.js';
@@ -12,8 +12,57 @@ const translations = {
 };
 mockTranslations(translations);
 
-const { default: pronouns } = await import('./fixtures/pronouns.js');
+const { default: pronouns, generated: generatedPronouns } = await import('./fixtures/pronouns.js');
 const { default: translator } = await import('../src/translator.js');
+
+describe('formatting a pronoun with slashes', () => {
+    describe('when slashes are not configured', () => {
+        beforeEach(() => {
+            global.config.pronouns = {};
+        });
+
+        test('yields no result', () => {
+            expect(generatedPronouns.aer.toStringSlashes()).toBeNull();
+        });
+    });
+    describe('when configured that slashes contain all morphemes', () => {
+        beforeEach(() => {
+            global.config.pronouns = { slashes: true };
+        });
+
+        test('chunks contain all morphemes', () => {
+            expect(generatedPronouns.aer.toStringSlashes())
+                .toEqual('ae/aer/aer/aers/aerself');
+        });
+        test('adds plural modifier if necessary', () => {
+            expect(generatedPronouns.aerPlural.toStringSlashes())
+                .toEqual('ae/aer/aer/aers/aerselves/:plural');
+        });
+        test('adds plural honorific modifier if necessary', () => {
+            expect(generatedPronouns.aerPluralHonorific.toStringSlashes())
+                .toEqual('ae/aer/aer/aers/aerselves/:plural-honorific');
+        });
+        test('adds escaped description if necessary', () => {
+            expect(generatedPronouns.aerWithDescription.toStringSlashes())
+                .toEqual('ae/aer/aer/aers/aerself/:description=Neopronoun “ae” `/ “æ”');
+        });
+        test('adds multiple modifiers if necessary', () => {
+            expect(generatedPronouns.aerPluralWithDescription.toStringSlashes())
+                .toEqual('ae/aer/aer/aers/aerselves/:plural/:description=Neopronoun “ae” `/ “æ”');
+        });
+    });
+    describe('when configured that slashes contain some morphemes', () => {
+        beforeEach(() => {
+            global.config.pronouns = {
+                slashes: ['pronoun_subject', 'pronoun_object', 'possessive_determiner', 'reflexive'],
+            };
+        });
+
+        test('chunks contain configured morphemes', () => {
+            expect(generatedPronouns.aer.toStringSlashes()).toEqual('ae/aer/aer/aerself');
+        });
+    });
+});
 
 describe('when merging pronoun groups by key', () => {
     test('groups without keys are not assigned a merged group', () => {

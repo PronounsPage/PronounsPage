@@ -1,4 +1,4 @@
-import { buildDict, buildList, capitalise, escapePronunciationString } from './helpers.js';
+import { buildDict, buildList, capitalise, escapeControlSymbols, escapePronunciationString } from './helpers.js';
 import MORPHEMES from '../data/pronouns/morphemes.js';
 
 const config = process.env.CONFIG || global.config;
@@ -472,15 +472,28 @@ export class Pronoun {
     }
 
     toStringSlashes() {
-        if (!config.pronouns.slashes || this.description) {
+        if (!config.pronouns.slashes) {
             return null;
         }
 
+        let chunks;
         if (Array.isArray(config.pronouns.slashes)) {
-            return config.pronouns.slashes.map((m) => this.morphemes[m]).join('/');
+            chunks = config.pronouns.slashes.map((m) => this.morphemes[m]);
+        } else {
+            chunks = Object.values(this.morphemes);
         }
 
-        return Object.values(this.morphemes).join('/');
+        if (this.plural[0]) {
+            chunks.push(':plural');
+        }
+        if (this.pluralHonorific[0]) {
+            chunks.push(':plural-honorific');
+        }
+        if (this.description) {
+            chunks.push(`:description=${escapeControlSymbols(this.description)}`);
+        }
+
+        return chunks.join('/');
     }
 
     static from(data) {
