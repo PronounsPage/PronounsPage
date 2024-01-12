@@ -43,6 +43,7 @@ home:
         base: 'Based on'
         alt: 'You can also enter interchangeable forms in each field separately, eg. <code>him&her</code> = “him” or “her”.'
         pronunciation: 'You can also specify the pronunciation after a pipe character, using IPA, eg. <code>faerself|fɛɹsɛlf</code> = “faerself” pronounced as /fɛɹsɛlf/.'
+        compressedAlternative: 'Use the compressed formatting alternative'
     whatisit: 'What''s the deal with pronouns?'
     mission:
         header: 'Our mission'

@@ -41,6 +41,7 @@ home:
             Du kannst auch die Aussprache spezifizieren, die indem du nach einem senkrechten Strich „|“ (mit der Tastenkombination <kbd>Alt Gr+&lt;</kbd>) hinzufügst.
             Benutze dafür die {https://de.wikipedia.org/wiki/Liste_der_IPA-Zeichen=Lautschrift IPA (Internationales Phonetisches Alphabet)}.
             Ein Beispiel wäre: <code>sier|zi:ɐ̯</code> = „sier“, ausgesprochen wie /zi:ɐ̯/.
+        compressedAlternative: 'komprimierte Formattierung verwenden'
     whatisit: 'Was ist das Problem mit Pronomen?'
     mission:
         header: 'Unsere Mission'
