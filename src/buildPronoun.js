@@ -1,6 +1,6 @@
 import { Pronoun } from './classes.js';
 import Compressor from './compressor.js';
-import { buildDict, isEmoji } from './helpers.js';
+import { buildDict, isEmoji, unescapeControlSymbols } from './helpers.js';
 import MORPHEMES from '../data/pronouns/morphemes.js';
 
 export const addAliasesToPronouns = (pronouns) => {
@@ -56,6 +56,54 @@ const buildPronounFromTemplate = (key, template) => {
         `${template.history || ''}@__generator__`.replace(/^@/, ''),
         false,
     );
+};
+
+const buildPronounFromSlashes = (config, path) => {
+    const chunks = path.split(/(?<!`)\//).filter((s) => !!s);
+    let plural = false;
+    let pluralHonorific = false;
+    let description = '';
+    const morphemeChunks = [];
+    for (const chunk of chunks) {
+        if (chunk.startsWith(':')) {
+            if (config.pronouns.plurals && chunk === ':plural') {
+                plural = true;
+            } else if (config.pronouns.plurals && config.pronouns.honorifics && chunk === ':plural-honorific') {
+                pluralHonorific = true;
+            } else {
+                const descriptionModifierPrefix = ':description=';
+                if (chunk.startsWith(descriptionModifierPrefix)) {
+                    description = unescapeControlSymbols(chunk.substring(descriptionModifierPrefix.length));
+                }
+            }
+        } else {
+            morphemeChunks.push(chunk);
+        }
+    }
+    if (description.length > Pronoun.DESCRIPTION_MAXLENGTH) {
+        return null;
+    }
+    const slashMorphemes = config.pronouns.slashes === true
+        ? MORPHEMES
+        : config.pronouns.slashes;
+    if (slashMorphemes && morphemeChunks.length === slashMorphemes.length) {
+        return new Pronoun(
+            `${morphemeChunks[0]}/${morphemeChunks[1]}`,
+            description,
+            false,
+            buildDict(function*() {
+                for (const m of MORPHEMES) {
+                    const index = slashMorphemes.indexOf(m);
+                    yield [m, index === -1 ? '' : morphemeChunks[index]];
+                }
+            }),
+            [plural],
+            [pluralHonorific],
+            [],
+            '__generator__',
+            false,
+        );
+    }
 };
 
 export const buildPronoun = (pronouns, path) => {
@@ -125,29 +173,8 @@ export const buildPronoun = (pronouns, path) => {
         pronoun = buildPronounFromTemplate(path.substring(1), config.pronouns.null);
     }
 
-    const p = path.split('/').filter((s) => !!s);
     if (!pronoun && config.pronouns.slashes !== false) {
-        const slashMorphemes = config.pronouns.slashes === true
-            ? MORPHEMES
-            : config.pronouns.slashes;
-        if (slashMorphemes && p.length === slashMorphemes.length) {
-            pronoun = new Pronoun(
-                `${p[0]}/${p[1]}`,
-                '',
-                false,
-                buildDict(function*() {
-                    for (const m of MORPHEMES) {
-                        const index = slashMorphemes.indexOf(m);
-                        yield [m, index === -1 ? '' : p[index]];
-                    }
-                }),
-                [p[p.length - 1].endsWith('selves')], // TODO English specific, extract somewhere
-                [false],
-                [],
-                '__generator__',
-                false,
-            );
-        }
+        return buildPronounFromSlashes(config, path);
     }
 
     return pronoun;

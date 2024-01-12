@@ -295,6 +295,8 @@ const escape = (s) => {
 };
 
 export class Pronoun {
+    static DESCRIPTION_MAXLENGTH = 64;
+
     constructor(canonicalName, description, normative, morphemes, plural, pluralHonorific, aliases = [], history = '', pronounceable = true, thirdForm = null, smallForm = null, sourcesInfo = null) {
         this.canonicalName = canonicalName;
         this.description = description || '';
@@ -557,7 +559,7 @@ export class Pronoun {
 
         if (data.length !== MORPHEMES.length + extraFields ||
             data[0].length === 0 ||
-            data[data.length - 1].length > 64 ||
+            data[data.length - 1].length > Pronoun.DESCRIPTION_MAXLENGTH ||
             data.slice(1, data.length - extraFields).filter((s) => s.length > 24).length
         ) {
             return null;
