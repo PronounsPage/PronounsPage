@@ -1,10 +1,5 @@
 image: node:latest
 
-cache:
-    paths:
-        - .yarn
-        - node_modules/
-
 lint:
     stage: test
     script:
