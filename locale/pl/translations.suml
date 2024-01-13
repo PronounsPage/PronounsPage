@@ -1476,6 +1476,8 @@ user:
 profile:
     description: 'Opis'
     names: 'Imiona'
+    pronunciation:
+        ipa: 'Wymowa w IPA'
     pronouns: 'Zaimki'
     pronounsInfo: >
         Możesz tu wpisać <strong>zaimek</strong> (np. „onu”, „on/jego”) lub wkleić <strong>linka</strong> do niego (np. „https://zaimki.pl/ona/ich”).
