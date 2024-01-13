@@ -3,6 +3,7 @@
         :class="['mr-2', !pronunciation ? 'disabled' : '']"
         dir="ltr"
         :href="pronunciationLink"
+        target="_blank"
         @click.prevent="pronounce()"
     >
         <Icon v="volume" /><sub v-if="name">{{ name }}</sub>
