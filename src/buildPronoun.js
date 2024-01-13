@@ -59,7 +59,7 @@ const buildPronounFromTemplate = (key, template) => {
 };
 
 const buildPronounFromSlashes = (config, path) => {
-    const chunks = path.split(/(?<!`)\//).filter((s) => !!s);
+    const chunks = path.split(/(?<!`)\//);
     let plural = false;
     let pluralHonorific = false;
     let description = '';
@@ -77,7 +77,13 @@ const buildPronounFromSlashes = (config, path) => {
                 }
             }
         } else {
-            morphemeChunks.push(unescapeControlSymbols(chunk));
+            if (chunk === '~') {
+                morphemeChunks.push(null);
+            } else if (chunk === ' ') {
+                morphemeChunks.push('');
+            } else {
+                morphemeChunks.push(unescapeControlSymbols(chunk));
+            }
         }
     }
     if (description.length > Pronoun.DESCRIPTION_MAXLENGTH) {

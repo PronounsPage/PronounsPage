@@ -164,6 +164,23 @@ const aerWithEmptyPossessivePronoun = new Pronoun(
     '__generator__',
     false,
 );
+const aerWithEmptyReflexive = new Pronoun(
+    'ae/aer',
+    '',
+    false,
+    {
+        pronoun_subject: 'ae',
+        pronoun_object: 'aer',
+        possessive_determiner: 'aer',
+        possessive_pronoun: 'aers',
+        reflexive: '',
+    },
+    [false],
+    [false],
+    [],
+    '__generator__',
+    false,
+);
 const aerWithUnsetPossessivePronoun = new Pronoun(
     'ae/aer',
     '',
@@ -207,6 +224,7 @@ export const generated = {
     aerWithDescription,
     aerPluralWithDescription,
     aerWithEmptyPossessivePronoun,
+    aerWithEmptyReflexive,
     aerWithUnsetPossessivePronoun,
     sSlashHe,
 };

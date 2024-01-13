@@ -478,7 +478,16 @@ export class Pronoun {
         } else {
             chunks = Object.values(this.morphemes);
         }
-        chunks = chunks.map(escapeControlSymbols);
+        chunks = chunks.map((chunk) => {
+            if (chunk === null) {
+                return '~';
+            } else if (chunk === '') {
+                // use an extra space because double slashes get replaced by a single one during a request
+                return ' ';
+            } else {
+                return escapeControlSymbols(chunk);
+            }
+        });
 
         if (this.plural[0]) {
             chunks.push(':plural');
@@ -490,7 +499,8 @@ export class Pronoun {
             chunks.push(`:description=${escapeControlSymbols(this.description)}`);
         }
 
-        return chunks.join('/');
+        // encode a trailing space so that it does not get removed during a request
+        return chunks.join('/').replace(/ $/, encodeURI(' '));
     }
 
     static from(data) {

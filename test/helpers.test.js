@@ -36,12 +36,18 @@ const controlSymbols = [
 ];
 
 describe('when escaping control symbols', () => {
+    test('safely handles null', () => {
+        expect(escapeControlSymbols(null)).toBeNull();
+    });
     test.each(controlSymbols)('$description get escaped with `', ({ unescaped, escaped }) => {
         expect(escapeControlSymbols(unescaped)).toBe(escaped);
     });
 });
 
 describe('when unescaping control symbols', () => {
+    test('safely handles null', () => {
+        expect(unescapeControlSymbols(null)).toBeNull();
+    });
     test.each(controlSymbols)('$description get unescaped', ({ unescaped, escaped }) => {
         expect(unescapeControlSymbols(escaped)).toBe(unescaped);
     });

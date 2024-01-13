@@ -162,6 +162,21 @@ describe('when configured that slashes contain all morphemes', () => {
         actual.toBeDefined();
         actual.toEqual(generatedPronouns.aerPluralWithDescription);
     });
+    test('builds generated pronoun with some morphemes empty', () => {
+        const actual = expect(buildPronoun(pronouns, 'ae/aer/aer/ /aerself'));
+        actual.toBeDefined();
+        actual.toEqual(generatedPronouns.aerWithEmptyPossessivePronoun);
+    });
+    test('builds generated pronoun with morpheme at end empty', () => {
+        const actual = expect(buildPronoun(pronouns, 'ae/aer/aer/aers/'));
+        actual.toBeDefined();
+        actual.toEqual(generatedPronouns.aerWithEmptyReflexive);
+    });
+    test('builds generated pronoun with some morphemes unset', () => {
+        const actual = expect(buildPronoun(pronouns, 'ae/aer/aer/~/aerself'));
+        actual.toBeDefined();
+        actual.toEqual(generatedPronouns.aerWithUnsetPossessivePronoun);
+    });
     test('builds nothing if morphemes are missing', () => {
         expect(buildPronoun(pronouns, 'ae/aer/aer/aerself')).toBeUndefined();
     });

@@ -56,6 +56,18 @@ describe('formatting a pronoun with slashes', () => {
             expect(generatedPronouns.sSlashHe.toStringSlashes())
                 .toEqual('s`/he/hir/hir/hirs/hirself');
         });
+        test('empty morphemes receive space as placeholder', () => {
+            expect(generatedPronouns.aerWithEmptyPossessivePronoun.toStringSlashes())
+                .toEqual('ae/aer/aer/ /aerself');
+        });
+        test('empty morphemes at end receive url-encoded space as placeholder', () => {
+            expect(generatedPronouns.aerWithEmptyReflexive.toStringSlashes())
+                .toEqual('ae/aer/aer/aers/%20');
+        });
+        test('unset morphemes receive tilde as placeholder', () => {
+            expect(generatedPronouns.aerWithUnsetPossessivePronoun.toStringSlashes())
+                .toEqual('ae/aer/aer/~/aerself');
+        });
         test('adds plural modifier if necessary', () => {
             expect(generatedPronouns.aerPlural.toStringSlashes())
                 .toEqual('ae/aer/aer/aers/aerselves/:plural');
