@@ -591,7 +591,7 @@ export class Pronoun {
         }
 
         return new Pronoun(
-            m[MORPHEMES[0]],
+            `${m[MORPHEMES[0]]}/${m[MORPHEMES[1]]}`,
             data[data.length - 1],
             false,
             m,
