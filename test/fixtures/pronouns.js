@@ -14,11 +14,8 @@ const he = new Pronoun(
     [false],
     [false],
     ['he/him'],
-    '',
+    null,
     true,
-    '',
-    '',
-    '',
 );
 
 const she = new Pronoun(
@@ -35,11 +32,8 @@ const she = new Pronoun(
     [false],
     [false],
     ['she/her'],
-    '',
+    null,
     true,
-    '',
-    '',
-    '',
 );
 
 const they = new Pronoun(
@@ -56,11 +50,10 @@ const they = new Pronoun(
     [true],
     [true],
     ['they/them'],
-    '',
+    null,
     true,
-    '',
-    'themselves',
-    '',
+    null,
+    'reflexive',
 );
 
 export default {
@@ -154,6 +147,40 @@ const aerPluralWithDescription = new Pronoun(
     '__generator__',
     false,
 );
+const aerWithEmptyPossessivePronoun = new Pronoun(
+    'ae/aer',
+    '',
+    false,
+    {
+        pronoun_subject: 'ae',
+        pronoun_object: 'aer',
+        possessive_determiner: 'aer',
+        possessive_pronoun: '',
+        reflexive: 'aerself',
+    },
+    [false],
+    [false],
+    [],
+    '__generator__',
+    false,
+);
+const aerWithUnsetPossessivePronoun = new Pronoun(
+    'ae/aer',
+    '',
+    false,
+    {
+        pronoun_subject: 'ae',
+        pronoun_object: 'aer',
+        possessive_determiner: 'aer',
+        possessive_pronoun: null,
+        reflexive: 'aerself',
+    },
+    [false],
+    [false],
+    [],
+    '__generator__',
+    false,
+);
 
 const sSlashHe = new Pronoun(
     's/he/hir',
@@ -179,5 +206,7 @@ export const generated = {
     aerPluralHonorific,
     aerWithDescription,
     aerPluralWithDescription,
+    aerWithEmptyPossessivePronoun,
+    aerWithUnsetPossessivePronoun,
     sSlashHe,
 };

@@ -307,7 +307,7 @@ export class Pronoun {
             if (!morphemes.hasOwnProperty(m)) {
                 continue;
             }
-            const [morpheme, pronunciation] = morphemes[m] ? morphemes[m].split('|') : [null, null];
+            const [morpheme, pronunciation] = typeof morphemes[m] === 'string' ? morphemes[m].split('|') : [null, null];
             this.morphemes[m] = morpheme;
             this.pronunciations[m] = pronunciation;
         }
@@ -405,17 +405,13 @@ export class Pronoun {
             morpheme = morpheme.substring(1);
         }
 
-        if (!this.morphemes[morpheme]) {
+        if (this.morphemes[morpheme] === null) {
             return null;
         }
 
         const options = this.morphemes[morpheme].split('&');
 
         const result = options[counter % options.length];
-        if (result === '') {
-            return null;
-        }
-
         return capital ? capitalise(result) : result;
     }
 

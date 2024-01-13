@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, test } from '@jest/globals';
 
-import { MergedPronounGroup, PronounGroup, PronounLibrary } from '../src/classes.js';
+import { Example, ExamplePart, MergedPronounGroup, PronounGroup, PronounLibrary } from '../src/classes.js';
 import { mockTranslations } from './fixtures/translations.js';
 
 const translations = {
@@ -14,6 +14,24 @@ mockTranslations(translations);
 
 const { default: pronouns, generated: generatedPronouns } = await import('./fixtures/pronouns.js');
 const { default: translator } = await import('../src/translator.js');
+
+describe('required morphemes for an example', () => {
+    const exampleParts = [
+        new ExamplePart(false, 'This house is '),
+        new ExamplePart(true, 'possessive_pronoun'),
+    ];
+    const example = new Example(exampleParts, exampleParts);
+
+    test('are present if all morphemes are present', () => {
+        expect(example.requiredMorphemesPresent(pronouns.they)).toBe(true);
+    });
+    test('are present even if one morpheme is empty', () => {
+        expect(example.requiredMorphemesPresent(generatedPronouns.aerWithEmptyPossessivePronoun)).toBe(true);
+    });
+    test('are missing if one morpheme is null', () => {
+        expect(example.requiredMorphemesPresent(generatedPronouns.aerWithUnsetPossessivePronoun)).toBe(false);
+    });
+});
 
 describe('formatting a pronoun with slashes', () => {
     describe('when slashes are not configured', () => {

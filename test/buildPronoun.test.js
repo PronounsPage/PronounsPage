@@ -183,23 +183,7 @@ describe('when configured that slashes contain some morphemes', () => {
     test('builds generated pronoun from all required morphemes', () => {
         const actual = expect(buildPronoun(pronouns, 'ae/aer/aer/aerself'));
         actual.toBeDefined();
-        actual.toEqual(new Pronoun(
-            'ae/aer',
-            '',
-            false,
-            {
-                pronoun_subject: 'ae',
-                pronoun_object: 'aer',
-                possessive_determiner: 'aer',
-                possessive_pronoun: null,
-                reflexive: 'aerself',
-            },
-            [false],
-            [false],
-            [],
-            '__generator__',
-            false,
-        ));
+        actual.toEqual(generatedPronouns.aerWithUnsetPossessivePronoun);
     });
     test('builds nothing if morphemes are missing', () => {
         expect(buildPronoun(pronouns, 'ae/aer/aer')).toBeUndefined();

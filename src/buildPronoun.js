@@ -94,7 +94,7 @@ const buildPronounFromSlashes = (config, path) => {
             buildDict(function*() {
                 for (const m of MORPHEMES) {
                     const index = slashMorphemes.indexOf(m);
-                    yield [m, index === -1 ? '' : morphemeChunks[index]];
+                    yield [m, index === -1 ? null : morphemeChunks[index]];
                 }
             }),
             [plural],
@@ -193,7 +193,19 @@ export const parsePronouns = (pronounsRaw) => {
                     t.normative,
                     buildDict(function* () {
                         for (const morpheme of MORPHEMES) {
-                            yield [morpheme, t[morpheme]];
+                            let value;
+                            if (t[morpheme] === null) {
+                                // empty cells are parsed as null in dynamic parse mode,
+                                // but most of the time an empty string is intended
+                                value = '';
+                            } else if (t[morpheme] === '~') {
+                                // to really describe that a pronoun does not support a morpheme,
+                                // tilde is used to describe null as in yaml.
+                                value = null;
+                            } else {
+                                value = t[morpheme];
+                            }
+                            yield [morpheme, value];
                         }
                     }),
                     [t.plural],
