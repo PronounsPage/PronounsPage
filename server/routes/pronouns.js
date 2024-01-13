@@ -1,12 +1,18 @@
 import { Router } from 'express';
-import { loadTsv } from '../loader.js';
+import { loadSuml, loadSumlFromBase, loadTsv } from '../loader.js';
 import { buildPronoun, parsePronouns } from '../../src/buildPronoun.js';
 import { buildList, handleErrorAsync } from '../../src/helpers.js';
 import { Example } from '../../src/classes.js';
 import { caches } from '../../src/cache.js';
+import { Translator } from '../../src/translator.js';
 import md5 from 'js-md5';
 import assert from 'assert';
 import fetch from 'node-fetch';
+
+const translations = loadSuml('translations');
+const baseTranslations = loadSumlFromBase('locale/_base/translations');
+
+const translator = new Translator(translations, baseTranslations, global.config);
 
 const buildExample = (e) => new Example(
     Example.parse(e.singular),
@@ -52,6 +58,7 @@ router.get('/pronouns/:pronoun*', handleErrorAsync(async (req, res) => {
     const pronoun = buildPronoun(
         parsePronouns(loadTsv('pronouns/pronouns')),
         req.params.pronoun + req.params[0],
+        translator,
     );
     if (pronoun) {
         pronoun.examples = addExamples(pronoun, requestExamples(req.query.examples));
@@ -64,6 +71,7 @@ router.get('/pronouns-name/:pronoun*', handleErrorAsync(async (req, res) => {
     const pronoun = buildPronoun(
         parsePronouns(loadTsv('pronouns/pronouns')),
         (req.params.pronoun + req.params[0]).toLowerCase(),
+        translator,
     );
     if (!pronoun) {
         return res.status(404).json({ error: 'Not found' });

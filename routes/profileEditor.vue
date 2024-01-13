@@ -532,7 +532,7 @@ export default {
             if (!this.config.profile?.flags?.defaultPronoun) {
                 return null;
             }
-            let mainPronoun = buildPronoun(pronouns, this.config.profile.flags?.defaultPronoun);
+            let mainPronoun = buildPronoun(pronouns, this.config.profile.flags?.defaultPronoun, this.$translator);
             let mainOpinion = -1;
             for (const { value: pronoun, opinion } of this.pronouns) {
                 const opinionValue = opinions[opinion]?.value || 0;
@@ -627,7 +627,7 @@ export default {
             }
         },
         normaliseAndBuildPronoun(pronoun) {
-            return buildPronoun(pronouns, this.normalisePronoun(pronoun));
+            return buildPronoun(pronouns, this.normalisePronoun(pronoun), this.$translator);
         },
         validatePronoun(pronoun) {
             pronoun = this.normalisePronoun(pronoun);
@@ -637,7 +637,7 @@ export default {
             return this.validateAnyPronoun(pronoun) ||
                     this.config.pronouns.null && this.config.pronouns.null.routes && this.config.pronouns.null.routes.includes(pronoun) ||
                     this.config.pronouns.mirror && this.config.pronouns.mirror.route === pronoun ||
-                    buildPronoun(pronouns, pronoun)
+                    buildPronoun(pronouns, pronoun, this.$translator)
                 ? null
                 : 'profile.pronounsNotFound';
         },

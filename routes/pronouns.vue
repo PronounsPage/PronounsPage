@@ -322,7 +322,7 @@ export default {
                 return null;
             }
 
-            const slashes = this.selectedPronoun.toStringSlashes();
+            const slashes = this.selectedPronoun.toStringSlashes(this.$translator);
 
             let link;
             if (this.usedBaseEquals) {

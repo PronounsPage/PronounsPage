@@ -467,7 +467,7 @@ export class Pronoun {
         return this.toArray().join(',');
     }
 
-    toStringSlashes() {
+    toStringSlashes(translator) {
         if (!config.pronouns.slashes) {
             return null;
         }
@@ -490,13 +490,14 @@ export class Pronoun {
         });
 
         if (this.plural[0]) {
-            chunks.push(':plural');
+            chunks.push(`:${translator.translate('pronouns.slashes.plural')}`);
         }
         if (this.pluralHonorific[0]) {
-            chunks.push(':plural-honorific');
+            chunks.push(`:${translator.translate('pronouns.slashes.pluralHonorific')}`);
         }
         if (this.description) {
-            chunks.push(`:description=${escapeControlSymbols(this.description)}`);
+            const escapedDescription = escapeControlSymbols(this.description);
+            chunks.push(`:${translator.translate('pronouns.slashes.description')}=${escapedDescription}`);
         }
 
         // encode a trailing space so that it does not get removed during a request

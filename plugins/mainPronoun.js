@@ -60,7 +60,7 @@ export default {
                     continue;
                 }
 
-                const pronounEntity = buildPronoun(pronouns, link);
+                const pronounEntity = buildPronoun(pronouns, link, this.$translator);
 
                 if (pronounEntity) {
                     pronounOpinions.push({
@@ -76,7 +76,7 @@ export default {
             if (!this.config.profile?.flags?.defaultPronoun) {
                 return null;
             }
-            let mainPronoun = buildPronoun(pronouns, this.config.profile.flags.defaultPronoun);
+            let mainPronoun = buildPronoun(pronouns, this.config.profile.flags.defaultPronoun, this.$translator);
             let mainOpinion = -1;
             for (const { pronoun, opinion } of this.pronounOpinions) {
                 if (typeof pronoun === 'string') {

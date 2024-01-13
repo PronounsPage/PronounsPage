@@ -58,7 +58,23 @@ const buildPronounFromTemplate = (key, template) => {
     );
 };
 
-const buildPronounFromSlashes = (config, path) => {
+const isModifier = (chunk, key, translator) => {
+    // use both locale and base translations to ensure backwards compatibility if key gets translated
+    return chunk === `:${translator.translate(key)}` || chunk === `:${translator.get(key, false, true)}`;
+};
+
+const extractModifierValue = (chunk, key, translator) => {
+    // use both locale and base translations to ensure backwards compatibility if key gets translated
+    const prefixes = [`:${translator.translate(key)}=`, `:${translator.get(key, false, true)}=`];
+    for (const prefix of prefixes) {
+        if (chunk.startsWith(prefix)) {
+            return chunk.substring(prefix.length);
+        }
+    }
+    return null;
+};
+
+const buildPronounFromSlashes = (config, path, translator) => {
     const chunks = path.split(/(?<!`)\//);
     let plural = false;
     let pluralHonorific = false;
@@ -66,14 +82,16 @@ const buildPronounFromSlashes = (config, path) => {
     const morphemeChunks = [];
     for (const chunk of chunks) {
         if (chunk.startsWith(':')) {
-            if (config.pronouns.plurals && chunk === ':plural') {
+            if (config.pronouns.plurals && isModifier(chunk, 'pronouns.slashes.plural', translator)) {
                 plural = true;
-            } else if (config.pronouns.plurals && config.pronouns.honorifics && chunk === ':plural-honorific') {
+            } else if (config.pronouns.plurals && config.pronouns.honorifics &&
+                isModifier(chunk, 'pronouns.slashes.pluralHonorific', translator)) {
                 pluralHonorific = true;
             } else {
-                const descriptionModifierPrefix = ':description=';
-                if (chunk.startsWith(descriptionModifierPrefix)) {
-                    description = unescapeControlSymbols(chunk.substring(descriptionModifierPrefix.length));
+                const descriptionModifierValue =
+                    extractModifierValue(chunk, 'pronouns.slashes.description', translator);
+                if (descriptionModifierValue) {
+                    description = unescapeControlSymbols(descriptionModifierValue);
                 }
             }
         } else {
@@ -112,7 +130,7 @@ const buildPronounFromSlashes = (config, path) => {
     }
 };
 
-export const buildPronoun = (pronouns, path) => {
+export const buildPronoun = (pronouns, path, translator) => {
     if (!path) {
         return null;
     }
@@ -180,7 +198,7 @@ export const buildPronoun = (pronouns, path) => {
     }
 
     if (!pronoun && config.pronouns.slashes !== false) {
-        return buildPronounFromSlashes(config, path);
+        return buildPronounFromSlashes(config, path, translator);
     }
 
     return pronoun;

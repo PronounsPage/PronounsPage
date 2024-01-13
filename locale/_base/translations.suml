@@ -82,6 +82,10 @@ pronouns:
     comprehensive:
         simple: 'simple'
         comprehensive: 'comprehensive'
+    slashes:
+        plural: 'plural'
+        pluralHonorific: 'plural-honorific'
+        description: 'description'
     others: 'Other forms'
     othersRaw: 'other'
     or: 'or'

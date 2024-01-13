@@ -86,6 +86,9 @@ pronouns:
     comprehensive:
         simple: 'häufige'
         comprehensive: 'erweitert'
+    slashes:
+        plural: 'plural'
+        description: 'beschreibung'
     others: 'Andere Formen'
     othersRaw: 'andere'
     or: 'oder'

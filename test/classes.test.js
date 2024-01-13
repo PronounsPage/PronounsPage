@@ -8,6 +8,11 @@ const translations = {
         any: {
             short: 'any',
         },
+        slashes: {
+            plural: 'plural',
+            pluralHonorific: 'plural-honorific',
+            description: 'description',
+        },
     },
 };
 const translator = new Translator(translations, translations, []);
@@ -39,7 +44,7 @@ describe('formatting a pronoun with slashes', () => {
         });
 
         test('yields no result', () => {
-            expect(generatedPronouns.aer.toStringSlashes()).toBeNull();
+            expect(generatedPronouns.aer.toStringSlashes(translator)).toBeNull();
         });
     });
     describe('when configured that slashes contain all morphemes', () => {
@@ -48,39 +53,39 @@ describe('formatting a pronoun with slashes', () => {
         });
 
         test('chunks contain all morphemes', () => {
-            expect(generatedPronouns.aer.toStringSlashes())
+            expect(generatedPronouns.aer.toStringSlashes(translator))
                 .toEqual('ae/aer/aer/aers/aerself');
         });
         test('morphemes with control symbols gets escaped', () => {
-            expect(generatedPronouns.sSlashHe.toStringSlashes())
+            expect(generatedPronouns.sSlashHe.toStringSlashes(translator))
                 .toEqual('s`/he/hir/hir/hirs/hirself');
         });
         test('empty morphemes receive space as placeholder', () => {
-            expect(generatedPronouns.aerWithEmptyPossessivePronoun.toStringSlashes())
+            expect(generatedPronouns.aerWithEmptyPossessivePronoun.toStringSlashes(translator))
                 .toEqual('ae/aer/aer/ /aerself');
         });
         test('empty morphemes at end receive url-encoded space as placeholder', () => {
-            expect(generatedPronouns.aerWithEmptyReflexive.toStringSlashes())
+            expect(generatedPronouns.aerWithEmptyReflexive.toStringSlashes(translator))
                 .toEqual('ae/aer/aer/aers/%20');
         });
         test('unset morphemes receive tilde as placeholder', () => {
-            expect(generatedPronouns.aerWithUnsetPossessivePronoun.toStringSlashes())
+            expect(generatedPronouns.aerWithUnsetPossessivePronoun.toStringSlashes(translator))
                 .toEqual('ae/aer/aer/~/aerself');
         });
         test('adds plural modifier if necessary', () => {
-            expect(generatedPronouns.aerPlural.toStringSlashes())
+            expect(generatedPronouns.aerPlural.toStringSlashes(translator))
                 .toEqual('ae/aer/aer/aers/aerselves/:plural');
         });
         test('adds plural honorific modifier if necessary', () => {
-            expect(generatedPronouns.aerPluralHonorific.toStringSlashes())
+            expect(generatedPronouns.aerPluralHonorific.toStringSlashes(translator))
                 .toEqual('ae/aer/aer/aers/aerselves/:plural-honorific');
         });
         test('adds escaped description if necessary', () => {
-            expect(generatedPronouns.aerWithDescription.toStringSlashes())
+            expect(generatedPronouns.aerWithDescription.toStringSlashes(translator))
                 .toEqual('ae/aer/aer/aers/aerself/:description=Neopronoun “ae” `/ “æ”');
         });
         test('adds multiple modifiers if necessary', () => {
-            expect(generatedPronouns.aerPluralWithDescription.toStringSlashes())
+            expect(generatedPronouns.aerPluralWithDescription.toStringSlashes(translator))
                 .toEqual('ae/aer/aer/aers/aerselves/:plural/:description=Neopronoun “ae” `/ “æ”');
         });
     });
@@ -92,7 +97,7 @@ describe('formatting a pronoun with slashes', () => {
         });
 
         test('chunks contain configured morphemes', () => {
-            expect(generatedPronouns.aer.toStringSlashes()).toEqual('ae/aer/aer/aerself');
+            expect(generatedPronouns.aer.toStringSlashes(translator)).toEqual('ae/aer/aer/aerself');
         });
     });
 });
