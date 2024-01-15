@@ -30,7 +30,7 @@ import { getSupportLinks } from '../src/contact.js';
 export default {
     data() {
         return {
-            links: [...getSupportLinks()],
+            links: [...getSupportLinks(this.$translator)],
         };
     },
 };

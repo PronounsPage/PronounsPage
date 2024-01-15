@@ -30,7 +30,7 @@
                         <tbody>
                             <tr v-for="mt in missingTranslations">
                                 <td>{{ mt }}</td>
-                                <td>{{ translator.get(mt, false, true) }}</td>
+                                <td>{{ $translator.get(mt, false, true) }}</td>
                                 <td><T>{{ mt }}</T></td>
                             </tr>
                         </tbody>
@@ -43,13 +43,11 @@
 
 <script>
 import { head } from '../src/helpers.js';
-import translator from '../src/translator.js';
 
 export default {
     data() {
         return {
-            translator,
-            missingTranslations: translator.listMissingTranslations(),
+            missingTranslations: this.$translator.listMissingTranslations(),
         };
     },
     head() {

@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, test } from '@jest/globals';
 
 import { Example, ExamplePart, MergedPronounGroup, PronounGroup, PronounLibrary } from '../src/classes.js';
-import { mockTranslations } from './fixtures/translations.js';
+import { Translator } from '../src/translator.js';
 
 const translations = {
     pronouns: {
@@ -10,10 +10,9 @@ const translations = {
         },
     },
 };
-mockTranslations(translations);
+const translator = new Translator(translations, translations, []);
 
 const { default: pronouns, generated: generatedPronouns } = await import('./fixtures/pronouns.js');
-const { default: translator } = await import('../src/translator.js');
 
 describe('required morphemes for an example', () => {
     const exampleParts = [

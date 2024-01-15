@@ -28,7 +28,7 @@
                         <tbody>
                             <tr v-for="tp in translationProposals">
                                 <td>{{ tp.tKey }}</td>
-                                <td>{{ translator.get(tp.tKey, false, true) }}</td>
+                                <td>{{ $translator.get(tp.tKey, false, true) }}</td>
                                 <td>{{ $te(tp.tKey) ? $t(tp.tKey) : '' }}</td>
                                 <td>{{ tp.tValue }}</td>
                                 <td>
@@ -132,7 +132,6 @@
 
 <script>
 import { deepSet, head } from '../src/helpers.js';
-import translator from '../src/translator.js';
 import Suml from 'suml';
 
 export default {
@@ -140,11 +139,6 @@ export default {
         return {
             translationProposals: await app.$axios.$get('/translations/proposals'),
             contributors: await app.$axios.$get('/translations/contributors'),
-        };
-    },
-    data() {
-        return {
-            translator,
         };
     },
     head() {

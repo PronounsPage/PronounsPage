@@ -1,5 +1,3 @@
-import translator from './translator.js';
-
 // TODO make generic
 const census_groups = {
     location_poland: 'Osoby mieszkające w Polsce',
@@ -63,7 +61,7 @@ const fetchJson = (_, filename, key) => {
     return c;
 };
 
-const generateToC = (content) => (_) => {
+const generateToC = (content, translator) => (_) => {
     const tags = [];
     let curentLevel = 2;
     let needsClosing = false;
@@ -99,7 +97,7 @@ const generateToC = (content) => (_) => {
     `;
 };
 
-export default async function parseMarkdown(markdown) {
+export default async function parseMarkdown(markdown, translator) {
     try {
         let content = `<div>${
             markdown
@@ -127,7 +125,7 @@ export default async function parseMarkdown(markdown) {
                 .replace(/{\/wide_table}/g, '</div>')
         }</div>`
         ;
-        content = content.replace(/{table_of_contents}/g, generateToC(content));
+        content = content.replace(/{table_of_contents}/g, generateToC(content, translator));
 
         const titleMatch = content.match('<h1[^>]*>(.+?)</h1>');
         const title = titleMatch ? titleMatch[1] : null;

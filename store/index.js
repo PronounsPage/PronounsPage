@@ -1,4 +1,3 @@
-import translator from '../src/translator.js';
 import { buildDict, parseUserJwt } from '../src/helpers.js';
 
 export const state = () => ({
@@ -69,7 +68,7 @@ export const mutations = {
     translationPause(state) {
         state.translationMode = false;
     },
-    translate(state, { key, newValue }) {
+    translate(state, { translator, key, newValue }) {
         if (newValue !== translator.get(key)) {
             const translationChanges = { ...state.translationChanges };
             translationChanges[key] = newValue;

@@ -359,7 +359,6 @@ import config from '../data/config.suml';
 import link from '../plugins/link.js';
 import { minBirthdate, maxBirthdate, formatDate, parseDate } from '../src/birthdate.js';
 import opinions from '../src/opinions.js';
-import t from '../src/translator.js';
 import { calendar } from '../src/calendar/calendar.js';
 
 const defaultWords = config.profile.defaultWords.map(({ header, values }) => {
@@ -385,19 +384,19 @@ function fixArrayObject(arrayObject) {
     return Array.isArray(arrayObject) ? arrayObject : Object.values(arrayObject);
 }
 
-const opinionsToForm = (opinions) => buildList(function*() {
+const opinionsToForm = (opinions, translator) => buildList(function*() {
     for (const [key, options] of Object.entries(opinions)) {
         yield {
             key,
             icon: options.icon,
-            description: options.description || t.get(`profile.opinion.${key}`),
+            description: options.description || translator.get(`profile.opinion.${key}`),
             colour: options.colour || '',
             style: options.style || '',
         };
     }
 });
 
-const buildProfile = (profiles, currentLocale) => {
+const buildProfile = (profiles, currentLocale, translator) => {
     // card in this locale exists
     for (const locale in profiles) {
         if (!profiles.hasOwnProperty(locale)) {
@@ -421,7 +420,7 @@ const buildProfile = (profiles, currentLocale) => {
                 credentials: profile.credentials,
                 credentialsLevel: profile.credentialsLevel,
                 credentialsName: profile.credentialsName,
-                opinions: opinionsToForm(profile.opinions || {}),
+                opinions: opinionsToForm(profile.opinions || {}, translator),
                 circle: profile.circle,
                 sensitive: profile.sensitive,
                 markdown: profile.markdown,
@@ -453,7 +452,7 @@ const buildProfile = (profiles, currentLocale) => {
             credentials: [],
             credentialsLevel: null,
             credentialsName: null,
-            opinions: opinionsToForm(profile.opinions || {}),
+            opinions: opinionsToForm(profile.opinions || {}, translator),
             circle: profile.circle,
             sensitive: [],
             markdown: profile.markdown,
@@ -501,7 +500,7 @@ export default {
             authorization: `Bearer ${store.state.token}`,
         } })).profiles;
 
-        const profile = buildProfile(profiles, currentLocale);
+        const profile = buildProfile(profiles, currentLocale, app.$translator);
 
         return {
             ...profile,
@@ -518,7 +517,7 @@ export default {
             },
             propagate: [],
             flagsAsterisk: process.env.FLAGS_ASTERISK,
-            defaultOpinions: opinionsToForm(opinions),
+            defaultOpinions: opinionsToForm(opinions, this.$translator),
             isValidLink,
             year: calendar.getCurrentYear(),
         };
