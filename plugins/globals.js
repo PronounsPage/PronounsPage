@@ -33,9 +33,7 @@ export default ({ app, store }) => {
         return translation;
     };
 
-    Vue.prototype.config = config;
-
-    Vue.prototype.locales = buildDict(function* () {
+    Vue.prototype.$locales = buildDict(function* () {
         if (config.locale !== '_') {
             yield [config.locale, process.env.LOCALES[config.locale]];
         }

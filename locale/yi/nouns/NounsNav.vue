@@ -32,12 +32,12 @@ export default {
             { name: 'nouns', icon: 'book', route: '' },
         ];
 
-        if (this.config.inclusive.enabled) {
-            links.push({ name: 'inclusive', icon: 'book-heart', route: this.config.inclusive.route });
+        if (this.$config.inclusive.enabled) {
+            links.push({ name: 'inclusive', icon: 'book-heart', route: this.$config.inclusive.route });
         }
 
-        if (this.config.terminology.enabled) {
-            links.push({ name: 'terms', icon: 'flag', route: this.config.terminology.route });
+        if (this.$config.terminology.enabled) {
+            links.push({ name: 'terms', icon: 'flag', route: this.$config.terminology.route });
         }
 
         return {

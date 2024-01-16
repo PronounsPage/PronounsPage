@@ -7,9 +7,9 @@
             <T>links.zine.headerLong</T>
         </h2>
 
-        <section v-if="config.links.zine.releases.length">
+        <section v-if="$config.links.zine.releases.length">
             <ul class="list-unstyled">
-                <li v-for="release in config.links.zine.releases" class="row">
+                <li v-for="release in $config.links.zine.releases" class="row">
                     <div class="col-12 col-lg-3">
                         <img :src="`/img-local/zine/${release.cover}`" class="cover border shadow">
                     </div>
@@ -56,7 +56,7 @@
 
         <T>links.zine.info</T>
 
-        <ZineSubmissions v-if="config.links.zine.open" class="alert alert-info" />
+        <ZineSubmissions v-if="$config.links.zine.open" class="alert alert-info" />
         <div v-else>
             <div class="alert alert-warning">
                 <p class="h6 mb-0">
@@ -117,8 +117,8 @@ export default {
     head() {
         return head({
             title: this.$t('links.zine.headerLong'),
-            banner: this.config.links.zine.releases.length
-                ? `img-local/zine/${this.config.links.zine.releases[0].banner}`
+            banner: this.$config.links.zine.releases.length
+                ? `img-local/zine/${this.$config.links.zine.releases[0].banner}`
                 : null,
         });
     },

@@ -66,7 +66,10 @@
             </section>
 
             <section v-if="selectedPronoun.history">
-                <template v-for="part in selectedPronoun.history.replace(/\\@/g, '###').split('@')" v-if="part !== '__generator__' || !config.pronouns.disableDisclaimer">
+                <template
+                    v-for="part in selectedPronoun.history.replace(/\\@/g, '###').split('@')"
+                    v-if="part !== '__generator__' || !$config.pronouns.disableDisclaimer"
+                >
                     <div v-if="part === '__generator__'" class="alert alert-warning">
                         <Icon v="exclamation-triangle" />
                         <T>pronouns.generated</T>
@@ -129,7 +132,7 @@ export default {
     data() {
         const key = this.getPronounKeyFromUrl();
 
-        const selectedPronoun = this.config.pronouns.enabled && key
+        const selectedPronoun = this.$config.pronouns.enabled && key
             ? buildPronoun(pronouns, key, this.$translator)
             : null;
 
@@ -170,8 +173,8 @@ export default {
         },
         groupedSources() {
             let key = this.selectedPronoun.canonicalName;
-            if (this.config.sources.mergePronouns[key] !== undefined) {
-                key = this.config.sources.mergePronouns[key];
+            if (this.$config.sources.mergePronouns[key] !== undefined) {
+                key = this.$config.sources.mergePronouns[key];
             }
             return this.sourceLibrary.getForPronounExtended(key);
         },
@@ -184,11 +187,11 @@ export default {
     methods: {
         getPronounKeyFromUrl() {
             let url = this.$route.path;
-            if (this.config.pronouns.prefix) {
-                if (!url.startsWith(this.config.pronouns.prefix)) {
+            if (this.$config.pronouns.prefix) {
+                if (!url.startsWith(this.$config.pronouns.prefix)) {
                     return null;
                 }
-                url = url.substring(this.config.pronouns.prefix.length);
+                url = url.substring(this.$config.pronouns.prefix.length);
             }
             return decodeURIComponent(url.substr(1).replace(/\/$/, ''));
         },

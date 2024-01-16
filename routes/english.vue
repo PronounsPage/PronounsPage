@@ -11,16 +11,16 @@
             <T>english.intro</T>
         </div>
 
-        <template v-if="config.english.links">
+        <template v-if="$config.english.links">
             <Separator icon="link" />
             <ul class="list-unstyled">
-                <Link v-for="link in config.english.links" :key="link.url" :link="link" />
+                <Link v-for="link in $config.english.links" :key="link.url" :link="link" />
             </ul>
         </template>
 
         <Separator icon="list" />
 
-        <section v-for="pronounGroup in config.english.pronounGroups">
+        <section v-for="pronounGroup in $config.english.pronounGroups">
             <h3>
                 {{ pronounGroup.name }}
             </h3>

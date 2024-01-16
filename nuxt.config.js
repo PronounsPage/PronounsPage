@@ -202,6 +202,7 @@ export default {
         enableAutoPageviews: false,
     },
     publicRuntimeConfig: {
+        ...config,
         plausible: {
             domain: process.env.PLAUSIBLE_DOMAIN || translations.domain,
             apiHost: process.env.PLAUSIBLE_API_HOST,

@@ -1,5 +1,9 @@
 <template>
-    <div :class="['scroll-btn', 'd-print-none', config.ads && config.ads.enabled ? 'higher' : '']" :style="`opacity: ${shown ? 1 : 0}`" @click.prevent="scroll">
+    <div
+        :class="['scroll-btn', 'd-print-none', $config.ads && $config.ads.enabled ? 'higher' : '']"
+        :style="`opacity: ${shown ? 1 : 0}`"
+        @click.prevent="scroll"
+    >
         <SquareButton link="#" :colour="colour" :aria-label="$t('table.scrollUp')">
             <Icon v="arrow-alt-up" />
         </SquareButton>

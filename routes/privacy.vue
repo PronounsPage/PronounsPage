@@ -29,7 +29,7 @@
         <p><T>privacy.content.cookies</T></p>
         <p><T>privacy.content.plausible</T></p>
         <p><T>privacy.content.turnstile</T></p>
-        <p v-if="config.ads && config.ads.enabled">
+        <p v-if="$config.ads && $config.ads.enabled">
             <T>privacy.content.publift</T>
             <span data-fuse-privacy-tool></span>
             <T>privacy.content.gtm</T>

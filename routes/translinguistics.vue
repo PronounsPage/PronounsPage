@@ -61,10 +61,10 @@ import { head } from '../src/helpers.js';
 
 export default {
     data() {
-        const tags = [...new Set(this.config.links.translinguistics.flatMap((entry) => entry.tags))]
+        const tags = [...new Set(this.$config.links.translinguistics.flatMap((entry) => entry.tags))]
             .sort((a, b) => a.localeCompare(b));
 
-        const entriesSorted = [...this.config.links.translinguistics].sort((a, b) => {
+        const entriesSorted = [...this.$config.links.translinguistics].sort((a, b) => {
             if (b.year - a.year !== 0) {
                 return b.year - a.year;
             }

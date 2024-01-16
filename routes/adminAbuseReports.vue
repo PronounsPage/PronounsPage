@@ -43,7 +43,7 @@
                         <option :value="undefined">
                             All language versions
                         </option>
-                        <option v-for="locale in locales" :value="locale.code">
+                        <option v-for="locale in $locales" :value="locale.code">
                             {{ locale.name }}
                         </option>
                     </select>
@@ -103,7 +103,7 @@ export default {
             filterAutomatic: undefined,
             filterKeyword: undefined,
             filterIsHandled: false,
-            filterLocale: this.config.locale,
+            filterLocale: this.$config.locale,
         };
     },
     head() {

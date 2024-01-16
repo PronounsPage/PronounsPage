@@ -19,7 +19,7 @@
 
         <Loading :value="sourceLibrary" size="5rem">
             <template v-if="sourceLibrary !== undefined">
-                <section v-show="config.sources.submit">
+                <section v-show="$config.sources.submit">
                     <SourceSubmitForm v-show="submitShown" ref="form" />
                     <button v-show="!submitShown" class="btn btn-success w-100" @click="submitShown = true">
                         <Icon v="plus-circle" />
@@ -42,7 +42,11 @@
                                 <em v-html="group.description"></em>
                             </div>
                             <ul class="list-unstyled">
-                                <li v-for="pronoun in groupPronouns" v-if="config.sources.mergePronouns[pronoun.canonicalName] === undefined" :key="pronoun.canonicalName">
+                                <li
+                                    v-for="pronoun in groupPronouns"
+                                    v-if="$config.sources.mergePronouns[pronoun.canonicalName] === undefined"
+                                    :key="pronoun.canonicalName"
+                                >
                                     <a v-if="typeof pronoun === 'string'" :href="`#${toId(pronoun)}`">
                                         <strong>{{ pronoun.replace(/&/g, glue) }}</strong>
                                     </a>
@@ -108,7 +112,10 @@
                     </div>
                 </section>
 
-                <section v-for="pronoun in pronouns" v-if="config.sources.mergePronouns[pronoun.canonicalName] === undefined && sourceLibrary.getForPronoun(pronoun.canonicalName).length">
+                <section
+                    v-for="pronoun in pronouns"
+                    v-if="$config.sources.mergePronouns[pronoun.canonicalName] === undefined && sourceLibrary.getForPronoun(pronoun.canonicalName).length"
+                >
                     <SourceList
                         :sources="sourceLibrary.getForPronoun(pronoun.canonicalName)"
                         :pronoun="pronoun"

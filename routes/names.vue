@@ -1,6 +1,6 @@
 <template>
     <Page>
-        <NotFound v-if="!config.names || !config.names.enabled || !config.names.published && !$isGranted('names')" />
+        <NotFound v-if="!$config.names || !$config.names.enabled || !$config.names.published && !$isGranted('names')" />
         <div v-else>
             <CommunityNav />
 

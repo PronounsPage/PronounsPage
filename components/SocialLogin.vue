@@ -73,7 +73,11 @@ export default {
     },
     computed: {
         link() {
-            return this.options.redirectViaHome ? `${this.homeUrl}/api/user/social-redirect/${this.provider}/${this.config.locale}` : `/api/connect/${this.provider}`;
+            if (this.options.redirectViaHome) {
+                return `${this.homeUrl}/api/user/social-redirect/${this.provider}/${this.$config.locale}`;
+            } else {
+                return `/api/connect/${this.provider}`;
+            }
         },
     },
     methods: {

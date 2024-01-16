@@ -30,7 +30,7 @@ export default {
     computed: {
         profile() {
             for (const locale in this.user.profiles) {
-                if (locale === this.config.locale) {
+                if (locale === this.$config.locale) {
                     return this.user.profiles[locale];
                 }
             }

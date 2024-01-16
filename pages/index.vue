@@ -1,5 +1,5 @@
 <template>
-    <Homepage v-if="config.header" />
+    <Homepage v-if="$config.header" />
     <SelectVersion v-else />
 </template>
 

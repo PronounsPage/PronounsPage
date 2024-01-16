@@ -9,9 +9,9 @@
                     <T>calendar.headerLong</T> <small class="text-muted">({{ year.year }})</small>
                 </span>
                 <span v-if="basic" class="h4 mt-2">
-                    <nuxt-link :to="`/${config.calendar.route}`">
+                    <nuxt-link :to="`/${$config.calendar.route}`">
                         <Logo />
-                        <T>domain</T>/{{ config.calendar.route }}
+                        <T>domain</T>/{{ $config.calendar.route }}
                     </nuxt-link>
                 </span>
                 <span v-else class="btn-group">

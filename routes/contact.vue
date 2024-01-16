@@ -98,7 +98,7 @@ export default {
     data() {
         return {
             links: groupBy(
-                [...getContactLinks(this.config, this.$translator), ...getSocialLinks(this.config)],
+                [...getContactLinks(this.$config, this.$translator), ...getSocialLinks(this.$config)],
                 (l) => l.group,
             ),
         };

@@ -38,11 +38,11 @@ export default {
             return `/api/pronounce/${this.voice}/${Base64.encodeURI(this.pronunciation)}`;
         },
         name() {
-            if (!this.config.pronunciation.enabled) {
+            if (!this.$config.pronunciation.enabled) {
                 return this.voice;
             }
 
-            const voices = Object.keys(this.config.pronunciation.voices);
+            const voices = Object.keys(this.$config.pronunciation.voices);
             if (voices.length === 1 && this.voice === voices[0]) {
                 // don’t show voice name if it is considered the main voice for this locale
                 return null;

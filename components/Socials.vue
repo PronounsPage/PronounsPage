@@ -24,7 +24,7 @@ import { groupBy } from '../src/helpers.js';
 export default {
     data() {
         return {
-            socials: groupBy([...getSocialLinks(this.config)], (l) => l.group),
+            socials: groupBy([...getSocialLinks(this.$config)], (l) => l.group),
         };
     },
 };

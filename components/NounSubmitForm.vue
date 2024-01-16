@@ -13,10 +13,10 @@
         </div>
         <form v-else @submit.prevent="submit">
             <div class="table-responsive">
-                <table :class="`table table-borderless table-sm table-fixed-${config.nouns.plurals ? '4' : '3'}`">
+                <table :class="`table table-borderless table-sm table-fixed-${$config.nouns.plurals ? '4' : '3'}`">
                     <thead>
                         <tr>
-                            <th v-if="config.nouns.plurals"></th>
+                            <th v-if="$config.nouns.plurals"></th>
                             <th class="text-nowrap">
                                 <Icon v="mars" />
                                 <span class="d-none d-md-inline"><T>nouns.masculine</T></span>
@@ -36,7 +36,7 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <th v-if="config.nouns.plurals" class="text-nowrap">
+                            <th v-if="$config.nouns.plurals" class="text-nowrap">
                                 <span class="d-none d-md-inline">⋅ <T>nouns.singular</T></span>
                                 <span class="d-md-none">⋅ <T>nouns.singularShort</T></span>
                             </th>
@@ -50,19 +50,19 @@
                                 <NounForm v-model="form.neutr" required />
                             </td>
                         </tr>
-                        <tr v-if="config.nouns.plurals">
+                        <tr v-if="$config.nouns.plurals">
                             <th class="text-nowrap">
                                 <span class="d-none d-md-inline">⁖ <T>nouns.plural</T></span>
                                 <span class="d-md-none">⁖ <T>nouns.pluralShort</T></span>
                             </th>
                             <td>
-                                <NounForm v-model="form.mascPl" :required="config.nouns.pluralsRequired" />
+                                <NounForm v-model="form.mascPl" :required="$config.nouns.pluralsRequired" />
                             </td>
                             <td>
-                                <NounForm v-model="form.femPl" :required="config.nouns.pluralsRequired" />
+                                <NounForm v-model="form.femPl" :required="$config.nouns.pluralsRequired" />
                             </td>
                             <td>
-                                <NounForm v-model="form.neutrPl" :required="config.nouns.pluralsRequired" />
+                                <NounForm v-model="form.neutrPl" :required="$config.nouns.pluralsRequired" />
                             </td>
                         </tr>
                     </tbody>
@@ -80,7 +80,7 @@
                 </button>
             </div>
 
-            <template v-if="config.nouns.templates">
+            <template v-if="$config.nouns.templates">
                 <a v-if="!templateVisible" href="#" class="btn btn-outline-primary w-100 mb-3" @click.prevent="templateVisible = true">
                     <Icon v="copy" />
                     <T>nouns.template</T>
@@ -141,9 +141,9 @@ export default {
                 masc: [''],
                 fem: [''],
                 neutr: [''],
-                mascPl: this.config.nouns.pluralsRequired ? [''] : [],
-                femPl: this.config.nouns.pluralsRequired ? [''] : [],
-                neutrPl: this.config.nouns.pluralsRequired ? [''] : [],
+                mascPl: this.$config.nouns.pluralsRequired ? [''] : [],
+                femPl: this.$config.nouns.pluralsRequired ? [''] : [],
+                neutrPl: this.$config.nouns.pluralsRequired ? [''] : [],
                 sources: [],
                 base: null,
             },
@@ -166,9 +166,9 @@ export default {
                     masc: [''],
                     fem: [''],
                     neutr: [''],
-                    mascPl: this.config.nouns.pluralsRequired ? [''] : [],
-                    femPl: this.config.nouns.pluralsRequired ? [''] : [],
-                    neutrPl: this.config.nouns.pluralsRequired ? [''] : [],
+                    mascPl: this.$config.nouns.pluralsRequired ? [''] : [],
+                    femPl: this.$config.nouns.pluralsRequired ? [''] : [],
+                    neutrPl: this.$config.nouns.pluralsRequired ? [''] : [],
                     sources: [],
                     base: null,
                 };

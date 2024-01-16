@@ -1,5 +1,5 @@
 <template>
-    <section v-if="Object.keys(config.links.academic).length">
+    <section v-if="Object.keys($config.links.academic).length">
         <h2 class="mb-3">
             <Icon v="vial" />
             <T>links.academic.header</T>
@@ -8,7 +8,7 @@
             <T>links.academic.intro</T>
             <Separator icon="list" />
         </section>
-        <section v-for="section in config.links.academic">
+        <section v-for="section in $config.links.academic">
             <h3 v-if="section.name">
                 {{ section.name }}
             </h3>

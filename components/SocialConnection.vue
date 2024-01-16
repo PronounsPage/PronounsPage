@@ -16,7 +16,7 @@
             <template v-if="providerOptions.instanceRequired">
                 <form
                     v-if="formShown"
-                    :action="providerOptions.redirectViaHome ? `${homeUrl}/api/user/social-redirect/${provider}/${config.locale}` : `/api/connect/${provider}`"
+                    :action="providerOptions.redirectViaHome ? `${homeUrl}/api/user/social-redirect/${provider}/${$config.locale}` : `/api/connect/${provider}`"
                     class="input-group input-group-sm"
                 >
                     <input
@@ -36,7 +36,11 @@
                     <T>user.socialConnection.connect</T>
                 </button>
             </template>
-            <a v-else :href="providerOptions.redirectViaHome ? `${homeUrl}/api/user/social-redirect/${provider}/${config.locale}` : `/api/connect/${provider}`" class="badge bg-light text-dark border">
+            <a
+                v-else
+                :href="providerOptions.redirectViaHome ? `${homeUrl}/api/user/social-redirect/${provider}/${$config.locale}` : `/api/connect/${provider}`"
+                class="badge bg-light text-dark border"
+            >
                 <Icon v="link" />
                 <T>user.socialConnection.connect</T>
             </a>
@@ -50,7 +54,7 @@
             </span>
             <br class="d-md-none">
             <a
-                :href="(providerOptions.redirectViaHome ? `${homeUrl}/api/user/social-redirect/${provider}/${config.locale}` : `/api/connect/${provider}`) + (providerOptions.instanceRequired ? `?instance=${connection.name.split('@').slice(-1)[0]}` : '')"
+                :href="(providerOptions.redirectViaHome ? `${homeUrl}/api/user/social-redirect/${provider}/${$config.locale}` : `/api/connect/${provider}`) + (providerOptions.instanceRequired ? `?instance=${connection.name.split('@').slice(-1)[0]}` : '')"
                 class="badge bg-light text-dark border"
             >
                 <Icon v="sync" />

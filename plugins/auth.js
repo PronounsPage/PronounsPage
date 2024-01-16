@@ -1,5 +1,4 @@
 import Vue from 'vue';
-import config from '../data/config.suml';
 import { isGranted, parseUserJwt } from '../src/helpers.js';
 import cookieSettings from '../src/cookieSettings.js';
 
@@ -16,7 +15,7 @@ export default ({ app, store }) => {
     Vue.prototype.$isGranted = (area = '', locale = null) => {
         return store.state.user &&
             store.state.user.authenticated &&
-            isGranted(store.state.user, locale || config.locale, area)
+            isGranted(store.state.user, locale || app.$config.locale, area)
         ;
     };
 

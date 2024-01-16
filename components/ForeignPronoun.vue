@@ -17,7 +17,7 @@ export default {
     },
     computed: {
         base() {
-            return this.locales[this.locale].url;
+            return this.$locales[this.locale].url;
         },
         pronounWithoutDomain() {
             return this.pronoun.startsWith(`${this.base}/`)

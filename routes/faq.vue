@@ -1,6 +1,6 @@
 <template>
     <Page>
-        <LinksNav v-if="config.links.enabled" />
+        <LinksNav v-if="$config.links.enabled" />
 
         <h2 class="mb-4">
             <Icon v="map-marker-question" />

@@ -162,7 +162,11 @@
                 </h3>
             </template>
             <ul v-if="profiles !== undefined" class="list-group">
-                <li v-for="(options, locale) in locales" :key="locale" :class="['list-group-item', locale === config.locale ? 'profile-current' : '']">
+                <li
+                    v-for="locale in Object.keys($locales)"
+                    :key="locale"
+                    :class="['list-group-item', locale === $config.locale ? 'profile-current' : '']"
+                >
                     <ProfileOverview :username="username" :profile="profiles[locale]" :locale="locale" @update="setProfiles" />
                 </li>
             </ul>

@@ -29,10 +29,10 @@
             <img v-for="image in term.images" :src="buildImageUrl(image, 'flag')" class="flag m-1" loading="lazy">
         </p>
 
-        <div v-if="config.calendar.enabled && events && events.length" class="alert">
+        <div v-if="$config.calendar.enabled && events && events.length" class="alert">
             <p class="mb-2">
                 <Icon v="calendar-star" />
-                <nuxt-link :to="`/${config.calendar.route}`">
+                <nuxt-link :to="`/${$config.calendar.route}`">
                     <T>calendar.headerLong</T>
                 </nuxt-link>:
             </p>
@@ -73,10 +73,14 @@
                 </button>
             </p>
             <ul v-if="versionsShown">
-                <li v-for="version in term.versions" v-if="locales[version.locale] !== undefined">
+                <li v-for="version in term.versions" v-if="$locales[version.locale] !== undefined">
                     <h4 class="h6 mb-2">
                         <strong>
-                            <a :href="`${locales[version.locale].url}`" target="_blank" rel="noopener">{{ locales[version.locale].name }}</a>:
+                            <a
+                                :href="`${$locales[version.locale].url}`"
+                                target="_blank"
+                                rel="noopener"
+                            >{{ $locales[version.locale].name }}</a>:
                         </strong>
                     </h4>
                     <Term :term="version" />
