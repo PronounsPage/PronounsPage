@@ -109,6 +109,8 @@ export const clearUrl = (url) => {
     return url;
 };
 
+export const buildImageUrl = (imageId, size) => `${process.env.CLOUDFRONT}/images/${imageId}-${size}.png`;
+
 export const makeId = (length, characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789') => {
     let result = '';
     const charactersLength = characters.length;

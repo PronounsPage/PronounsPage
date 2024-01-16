@@ -11,6 +11,8 @@
 </template>
 
 <script>
+import { buildImageUrl } from '../src/helpers.js';
+
 export default {
     props: {
         id: { required: true },
@@ -18,5 +20,6 @@ export default {
         bigSize: { default: 'big' },
         size: { default: 'auto' },
     },
+    methods: { buildImageUrl },
 };
 </script>

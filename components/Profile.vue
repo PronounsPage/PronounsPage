@@ -192,6 +192,7 @@ import spelling from '../plugins/spelling.js';
 import mainPronoun from '../plugins/mainPronoun.js';
 import ClientOnly from 'vue-client-only';
 import { calendar } from '../src/calendar/calendar.js';
+import { buildImageUrl } from '../src/helpers.js';
 
 export default {
     components: { ClientOnly },
@@ -256,6 +257,7 @@ export default {
             ]);
         },
     },
+    methods: { buildImageUrl },
 };
 </script>
 
