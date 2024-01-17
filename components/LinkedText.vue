@@ -42,9 +42,10 @@ export default {
                 linkBuffer = `#${buffer}`;
             }
 
-            if (linkBuffer.indexOf('https://') === 0 ||
-                    linkBuffer.indexOf('http://') === 0 ||
-                    linkBuffer.indexOf('mailto:') === 0
+            if (linkBuffer.startsWith('https://') ||
+                    linkBuffer.startsWith('http://') ||
+                    linkBuffer.startsWith('mailto:') ||
+                    linkBuffer.endsWith('.pdf')
             ) {
                 return h(
                     'a',
