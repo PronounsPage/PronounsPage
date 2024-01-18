@@ -63,8 +63,9 @@ export default {
 
         this.$nextTick(() => {
             const fusetag = window.fusetag || (window.fusetag = { que: [] });
+            const that = this;
             fusetag.que.push(function () {
-                fusetag.registerZone(`fuse-${this.adConfig.slotId}`);
+                fusetag.registerZone(`fuse-${that.adConfig.slotId}`);
             });
         });
     },
