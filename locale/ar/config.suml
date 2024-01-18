@@ -39,7 +39,7 @@ pronouns:
                 header: 'إزالة الضمائر غير الضرورية'
                 normative: true
                 examples:
-                    - ['هل إشتريت/ي لعائشة هَدِيَتهَا؟', 'هل إشتريت/ي لعائشة هدية؟']
+                    - ['هل إشتريت لعائشة هَدِيَتهَا؟', 'هل إشتريت لعائشة هدية؟']
                     - ['نعم، لقد اشتريتها. سوف أعطي لها الهدية غدًا', 'نعم، لقد اشتريتها. سوف تعطى غدًا']
     emoji: false
     mirror:
@@ -61,10 +61,10 @@ pronunciation:
             language: 'arb'
             voice: 'Zeina'
             engine: 'standard'
-        # AE:
-        #     language: 'ar-AE'
-        #     voice: 'Hala'
-        #     engine: 'neural'
+        AE:
+            language: 'ar-AE'
+            voice: 'Hala'
+            engine: 'neural'
 
 sources:
     enabled: true
@@ -84,7 +84,7 @@ nouns:
     templates: true
 
 community:
-    route: 'المصطلحات'
+    route: 'المجتمع'
 
 inclusive:
     enabled: false
@@ -168,7 +168,7 @@ profile:
             values: ['شخص', 'رجل', 'امرأة', 'بنت', 'صاح', 'ولد', 'صديقي', 'صديقتي',]
         -
             header: 'المجاملات'
-            values: ['حلوة', 'لطيف', 'لطيفة', 'جذاب', 'جذابة', 'حلو']
+            values: ['حلوة','لطيف','لطيفة', 'جذاب', 'جذابة', 'حلو']
         -
             header: 'العلاقات'
             values: ['صديقي', 'صديقتي', 'أخي', 'أختي', 'حبيبي', 'حبيبتي', 'زوج', 'زوجة']
