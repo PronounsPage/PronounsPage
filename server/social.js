@@ -2,6 +2,7 @@ import jwt from 'jsonwebtoken';
 
 const getAppleClientSecret = () => {
     const headers = {
+        alg: 'ES256',
         kid: process.env.APPLE_KEY_ID,
         typ: undefined,
     };

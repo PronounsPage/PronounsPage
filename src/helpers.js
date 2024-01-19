@@ -424,7 +424,7 @@ export const isValidLink = (url) => {
 export const parseUserJwt = (token) => {
     try {
         return jwt.verify(token, process.env.PUBLIC_KEY, {
-            algorithm: 'RS256',
+            algorithms: ['RS256'],
             audience: process.env.ALL_LOCALES_URLS.split(','),
             issuer: process.env.ALL_LOCALES_URLS.split(','),
         });
