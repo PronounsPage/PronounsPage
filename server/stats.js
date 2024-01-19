@@ -2,7 +2,7 @@ import '../src/dotenv.js';
 
 import dbConnection from './db.js';
 import { calculateStats } from '../src/stats.js';
-import buildLocaleList from '../src/buildLocaleList.js';
+import buildLocaleList from '../src/buildLocaleList.ts';
 import util from 'util';
 
 const __dirname = new URL('.', import.meta.url).pathname;

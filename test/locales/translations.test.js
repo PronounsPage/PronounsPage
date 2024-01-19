@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, jest, test } from '@jest/globa
 import pathToRegexp from 'path-to-regexp';
 
 import { loadSumlFromBase } from '../../server/loader.js';
-import locales from '../../locale/locales.js';
+import allLocales from '../../locale/locales.ts';
 import { deepGet, deepListKeys } from '../../src/helpers.js';
 
 const baseTranslations = loadSumlFromBase('locale/_base/translations');
@@ -74,7 +74,7 @@ function toBeValidPath(actual, paths, key) {
 
 const pathRegex = /\{(\/[^}]+?)(?:#[^}]+)?=[^}]+\}/g;
 
-describe.each(locales)('translations for $code', ({ code, published }) => {
+describe.each(allLocales)('translations for $code', ({ code, published }) => {
     const config = loadSumlFromBase(`locale/${code}/config`);
     const translations = loadSumlFromBase(`locale/${code}/translations`);
 

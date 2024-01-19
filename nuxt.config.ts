@@ -10,7 +10,7 @@ import type { IncomingMessage } from 'connect';
 import type { ServerResponse } from 'http';
 import type { Plugin as PostcssPlugin } from 'postcss';
 import { buildDict, buildList } from './src/helpers.js';
-import buildLocaleList from './src/buildLocaleList.js';
+import buildLocaleList from './src/buildLocaleList.ts';
 import formatError from './src/error.js';
 
 const config = loadSuml('config');

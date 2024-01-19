@@ -9,7 +9,7 @@ import cookieParser from 'cookie-parser';
 import grant from 'grant';
 import router from './routes/user.js';
 import { isGranted } from '../src/helpers.js';
-import buildLocaleList from '../src/buildLocaleList.js';
+import buildLocaleList from '../src/buildLocaleList.ts';
 import cookieSettings from '../src/cookieSettings.js';
 import SQL from 'sql-template-strings';
 import formatError from '../src/error.js';

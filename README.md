@@ -212,14 +212,14 @@ To check for missing translations, you can use the `admin/translations/missing` 
 ### Creating a new language version
 
 Read [this](https://en.pronouns.page/new-version) first. \
-When you add a new language, remember to modify the file `./locale/locales.js` to add your language:
+When you add a new language, remember to modify the file `./locale/locales.ts` to add your language:
 ```js
 // Add an object according to the following format:
-{ code: 'xx', name: 'xx', url: 'https://xx.pronouns.page', published: false, symbol: 'x', family: 'xxx' }
+new LocaleDescription('xx', 'xx', 'https://xx.pronouns.page', false, 'x', 'xxx'),
 
 // Setting 'published' to true means that the language was published onto the main site.
 // For example:
-{ code: 'pt', name: 'Português', url: 'https://pt.pronouns.page', published: true, symbol: 'ã', family: 'romance' }
+new LocaleDescription('pt', 'Português', 'https://pt.pronouns.page', true, 'ã', 'romance'),
 ```
 
 ### Current translations being worked on

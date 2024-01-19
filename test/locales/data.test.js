@@ -1,11 +1,11 @@
 import { describe, expect, test } from '@jest/globals';
 
-import locales from '../../locale/locales.js';
+import allLocales from '../../locale/locales.ts';
 import { loadTsv } from '../../src/tsv.js';
 
 const __dirname = new URL('.', import.meta.url).pathname;
 
-describe.each(locales)('data files of $code', ({ code }) => {
+describe.each(allLocales)('data files of $code', ({ code }) => {
     test('pronouns.tsv match schema', async () => {
         const { default: MORPHEMES } = await import(`../../locale/${code}/pronouns/morphemes.js`);
         const pronouns = loadTsv(`${__dirname}/../../locale/${code}/pronouns/pronouns.tsv`);

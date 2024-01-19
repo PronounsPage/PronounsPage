@@ -1,15 +1,16 @@
-import allLocales from '../locale/locales.js';
+import localeInfos from '../locale/locales.ts';
+import type { LocaleDescription } from '../locale/locales.ts';
 
-export default (current, includeUnpublished = false) => {
-    const d = {};
-    for (const locale of allLocales) {
+export default (current: string, includeUnpublished = false): Record<string, LocaleDescription> => {
+    const d: Record<string, LocaleDescription> = {};
+    for (const locale of localeInfos) {
         if (locale.published || current === locale.code || includeUnpublished) {
             d[locale.code] = locale;
         }
     }
 
     // hoist current to top, then published, then unpublished
-    const sortedLocales = {};
+    const sortedLocales: Record<string, LocaleDescription> = {};
     if (d[current] !== undefined) {
         sortedLocales[current] = d[current];
     }

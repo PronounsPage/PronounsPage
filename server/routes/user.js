@@ -12,7 +12,7 @@ import cookieSettings from '../../src/cookieSettings.js';
 import { validateCaptcha } from '../captcha.js';
 import assert from 'assert';
 import { addMfaInfo } from './mfa.js';
-import buildLocaleList from '../../src/buildLocaleList.js';
+import buildLocaleList from '../../src/buildLocaleList.ts';
 import { lookupBanArchive } from '../ban.js';
 import copyAvatar from '../avatarCopy.js';
 import { usernameRegex, usernameUnsafeRegex } from '../../src/username.js';

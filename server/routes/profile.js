@@ -11,7 +11,7 @@ import { socialProviders } from '../../src/socialProviders.js';
 import { downgradeToV1, upgradeToV2 } from '../profileV2.js';
 import { colours, styles } from '../../src/styling.js';
 import { normaliseUrl } from '../../src/links.js';
-import allLocales from '../../locale/locales.js';
+import allLocales from '../../locale/locales.ts';
 import auditLog from '../audit.js';
 import crypto from '../../src/crypto.js';
 import awsConfig from '../aws.js';
