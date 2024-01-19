@@ -27,5 +27,10 @@
         "new",
         "node_modules",
         ".nuxt"
-    ]
+    ],
+    "ts-node": {
+        "esm": true,
+        // skip type checking as it causes some problems with CommonJS dependencies; type checking happens separately
+        "transpileOnly": true
+    }
 }

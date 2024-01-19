@@ -2,7 +2,7 @@
 
 ## Dependencies
 
-- [NodeJS](https://nodejs.org/en)
+- [NodeJS](https://nodejs.org/en) version 18.17.1
 - [Yarn](https://yarnpkg.com/getting-started/install) or other package manager
 
 ## Installation
@@ -197,6 +197,10 @@ If you experience a `JavaScript heap out of memory` error, it may help to disabl
       typeCheck: false,
   },
   ```
+
+#### `ts-node` on another Node version
+If you use another node version and run into an error when using `yarn ts-node` (e.g. `Unknown file extension ".ts"`), then either use the recommended node version or use `ts-node` via an experimental loader:
+`node --loader ts-node/esm`.
 
 ## Translation
 
