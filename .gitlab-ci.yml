@@ -35,6 +35,10 @@ check:
         - make switch LANG=en
         - end_section
 
+        - start_section "Type checking"
+        - yarn tsc || record_failure
+        - end_section
+
         - start_section "Unit Tests"
         - >
             yarn test --ci --reporters=default --reporters=jest-junit
