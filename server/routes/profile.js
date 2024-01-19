@@ -89,7 +89,6 @@ export class ProfileOptions {
         enabled: true,
         default_value: true,
     };
-
     locale_specific_props = {};
 
     constructor(query_obj, locales) {
