@@ -1,9 +1,11 @@
+import type { Request, Response, NextFunction } from 'express';
+
 import isHighLoadTime from './overload.js';
 
 const USER_AGENT_BOTS = /bot|crawler|baiduspider|80legs|ia_archiver|voyager|curl|wget|yahoo! slurp|mediapartners-google|facebookexternalhit|twitterbot|whatsapp|php|python|mastodon/;
 const USER_AGENT_BROWSERS = /mozilla|msie|gecko|firefox|edge|opera|safari|netscape|konqueror|android/;
 
-const isBrowser = (userAgent) => {
+const isBrowser = (userAgent: string | undefined): boolean => {
     if (!userAgent) {
         return false;
     }
@@ -13,7 +15,7 @@ const isBrowser = (userAgent) => {
     return isProbablyBrowser && !isProbablyBot;
 };
 
-export default function (req, res, next) {
+export default function (req: Request, res: Response, next: NextFunction): void {
     if (process.env.NODE_ENV === 'production' && !req.url.startsWith('/card/@')) {
         res.spa = isBrowser(req.headers['user-agent']) || isHighLoadTime(process.env.LOCALE);
     }

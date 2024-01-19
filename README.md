@@ -176,9 +176,10 @@ Remember to also set `MAILER_OVERWRITE` to your own address
 
 ### Troubleshooting
 
-If you're having issues with [HRM](https://webpack.js.org/concepts/hot-module-replacement/) (Hot Module Replacement) not reloading automatically:
+#### Hot Module Replacement in Nuxt development mode
+If you're having issues with [HMR](https://webpack.js.org/concepts/hot-module-replacement/) not reloading automatically:
 - The modules within `package.json` are matching the repo's `package.json`.
-- `nuxt.config.js` has the following option:
+- `nuxt.config.ts` has the following option:
   ```js
   watchers: {
       webpack: {
@@ -186,6 +187,15 @@ If you're having issues with [HRM](https://webpack.js.org/concepts/hot-module-re
           poll: 1000
       }
   }
+  ```
+
+#### Out-of-Memory in Nuxt development mode
+If you experience a `JavaScript heap out of memory` error, it may help to disable typechecking (you can still typecheck via your editor or `yarn vue-ts`):
+- add to `nuxt.config.ts`:
+  ```js
+  typescript: {
+      typeCheck: false,
+  },
   ```
 
 ## Translation

@@ -15,7 +15,12 @@
         "allowJs": true,
         "strict": true,
         "sourceMap": true,
-        "noEmit": true
+        "noEmit": true,
+        "types": [
+            "@nuxt/types",
+            "@nuxt/typescript-build",
+            "@types/node"
+        ]
     },
     "exclude": [
         "dist",

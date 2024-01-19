@@ -1,6 +1,8 @@
 import '../src/dotenv.js';
 
 import express from 'express';
+import type { Request, Response, NextFunction } from 'express';
+import type { Database as SqliteDatabase, ISqlite } from 'sqlite';
 import authenticate from '../src/authenticate.js';
 import dbConnection from './db.js';
 import cookieParser from 'cookie-parser';
@@ -53,7 +55,7 @@ app.use(express.json({
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 app.use(session({
-    secret: process.env.SECRET,
+    secret: process.env.SECRET!,
     cookie: cookieSettings,
     resave: false,
     saveUninitialized: false,
@@ -64,12 +66,14 @@ app.use(session({
 // app.use(csurf({ cookie: true }));
 // app.use(csrfHandleError())
 
-class LazyDatabase {
+export class LazyDatabase {
+    db: SqliteDatabase | null;
+
     constructor() {
         this.db = null;
     }
 
-    async init() {
+    async init(): Promise<void> {
         if (this.db === null) {
             this.db = await dbConnection();
             // await this.db.get('PRAGMA journal_mode = WAL;');
@@ -78,17 +82,17 @@ class LazyDatabase {
         }
     }
 
-    async get(...args) {
+    async get(sql: ISqlite.SqlType, ...args: unknown[]): Promise<unknown> {
         await this.init();
-        return this.db.get(...args);
+        return this.db!.get(sql, ...args);
     }
 
-    async all(...args) {
+    async all(sql: ISqlite.SqlType, ...args: unknown[]): Promise<unknown[]> {
         await this.init();
-        return this.db.all(...args);
+        return this.db!.all(sql, ...args);
     }
 
-    async close() {
+    async close(): Promise<void> {
         if (this.db !== null) {
             try {
                 await this.db.close();
@@ -101,11 +105,13 @@ app.use(async function (req, res, next) {
     try {
         req.rawUser = authenticate(req);
         req.user = req.rawUser && req.rawUser.authenticated ? req.rawUser : null;
-        req.isGranted = (area = '', locale = global.config.locale) => req.user && isGranted(req.user, locale, area);
+        req.isGranted = (area = '', locale = global.config.locale): boolean => {
+            return req.user && isGranted(req.user, locale, area);
+        };
         req.locales = buildLocaleList(global.config.locale, global.config.locale === '_');
         req.db = new LazyDatabase();
-        req.isUserAllowedToPost = async () => {
-            const user = await req.db.get(SQL`SELECT bannedReason FROM users WHERE id = ${req.user.id}`);
+        req.isUserAllowedToPost = async (): Promise<boolean> => {
+            const user = await req.db.get(SQL`SELECT bannedReason FROM users WHERE id = ${req.user.id}`) as any;
             return user && !user.bannedReason;
         };
         res.on('finish', async () => {
@@ -142,7 +148,7 @@ app.use(calendarRoute);
 app.use(translationsRoute);
 app.use(subscriptionRoute);
 
-app.use(function (err, req, res, _next) {
+app.use((err: unknown, req: Request, res: Response, _next: NextFunction) => {
     console.error(formatError(err, req));
     res.status(500).send('Unexpected server error');
     req.db.close();

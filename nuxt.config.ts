@@ -5,6 +5,10 @@ import autoprefixer from 'autoprefixer';
 import fs from 'fs';
 import path from 'path';
 import rtlcss from 'rtlcss';
+import type { NuxtConfig } from '@nuxt/types';
+import type { IncomingMessage } from 'connect';
+import type { ServerResponse } from 'http';
+import type { Plugin as PostcssPlugin } from 'postcss';
 import { buildDict, buildList } from './src/helpers.js';
 import buildLocaleList from './src/buildLocaleList.js';
 import formatError from './src/error.js';
@@ -44,15 +48,15 @@ const allVersionsUrls = buildList(function*() {
         yield 'https://test.pronouns.page';
     } else {
         yield 'https://pronouns.page';
-        for (const loc in locales) {
-            yield locales[loc].url;
+        for (const localeDescription of Object.values(locales)) {
+            yield localeDescription.url;
         }
     }
 });
 process.env.ALL_LOCALES_URLS = allVersionsUrls.join(',');
 
 const buildFlags = () => {
-    const flags = [];
+    const flags: [string, string][] = [];
     for (const flag of fs.readdirSync(`${__dirname}/static/flags/`)) {
         let flagDisplay = flag
             .replace(new RegExp('\.png$'), '')
@@ -87,17 +91,15 @@ const buildFlags = () => {
     });
 };
 
-const postCssPlugins = [
-    autoprefixer,
+const postCssPlugins: PostcssPlugin[] = [
+    autoprefixer(),
 ];
 
 if (config.dir === 'rtl') {
-    postCssPlugins.push(rtlcss);
+    postCssPlugins.push(rtlcss() as PostcssPlugin);
 }
 
-const getAllFiles = function (dirPath, arrayOfFiles) {
-    arrayOfFiles = arrayOfFiles || [];
-
+const getAllFiles = (dirPath: string, arrayOfFiles: string[] = []): string[] => {
     fs.readdirSync(dirPath).forEach(function (file) {
         if (fs.statSync(`${dirPath}/${file}`).isDirectory()) {
             arrayOfFiles = getAllFiles(`${dirPath}/${file}`, arrayOfFiles);
@@ -108,18 +110,18 @@ const getAllFiles = function (dirPath, arrayOfFiles) {
 
     return arrayOfFiles;
 };
-const jsons = {};
+const jsons: Record<string, unknown> = {};
 for (const file of getAllFiles(`${__dirname}/data/docs`)) {
     if (!file.endsWith('.json')) {
         continue;
     }
-    jsons[path.relative(`${__dirname}/data/docs`, file)] = JSON.parse(fs.readFileSync(file));
+    jsons[path.relative(`${__dirname}/data/docs`, file)] = JSON.parse(fs.readFileSync(file).toString());
 }
 
 
 const hostname = process.env.HOST ?? '0.0.0.0';
 const port = parseInt(process.env.PORT ?? '3000');
-export default {
+const nuxtConfig: NuxtConfig = {
     server: {
         host: hostname, // listen on any host name
         port,
@@ -170,6 +172,14 @@ export default {
         { src: '~/plugins/browserDetect.js' },
     ],
     components: true,
+    buildModules: [
+        '@nuxt/typescript-build',
+    ],
+    loaders: {
+        ts: {
+            configFile: path.resolve(__dirname, 'tsconfig.json'),
+        },
+    },
     modules: [
         '@privyid/nuxt-csrf',
         '@nuxtjs/pwa',
@@ -226,7 +236,7 @@ export default {
             },
         },
         extend(config) {
-            config.module.rules.push({
+            config.module!.rules.push({
                 test: /\.csv|\.tsv$/,
                 loader: 'csv-loader',
                 options: {
@@ -236,19 +246,19 @@ export default {
                     delimiter: '\t',
                 },
             });
-            config.module.rules.push({
+            config.module!.rules.push({
                 test: /\.suml$/,
                 loader: 'suml-loader',
             });
-            config.module.rules.push({
+            config.module!.rules.push({
                 test: /\.md$/,
                 use: ['html-loader', 'markdown-loader'],
             });
-            config.module.rules.push({
+            config.module!.rules.push({
                 test: /\.ya?ml$/,
                 use: 'yaml-loader',
             });
-            config.module.rules.push({
+            config.module!.rules.push({
                 test: /\.js$/,
                 loader: 'string-replace-loader',
                 options: {
@@ -275,32 +285,35 @@ export default {
         transpile: ['markdown-it'],
     },
     env: {
-        ENV: process.env.ENV,
-        BASE_URL: process.env.BASE_URL,
+        ENV: process.env.ENV!,
+        BASE_URL: process.env.BASE_URL!,
         HOME_URL: process.env.HOME_URL || 'https://pronouns.page',
         TITLE: title,
         PUBLIC_KEY: fs.readFileSync(`${__dirname}/keys/public.pem`).toString(),
         CONFIG: config,
         LOCALE: config.locale,
+        // @ts-expect-error: Nuxt checks for string, but object works fine
         LOCALES: locales,
+        // @ts-expect-error: Nuxt checks for string, but string[] works fine
         FLAGS: buildFlags(),
+        // @ts-expect-error: Nuxt checks for string, but string[] works fine
         FLAGS_ASTERISK: ['Heteroromantic', 'Heterosexual', 'Monoamorous', 'Monogamous', 'Cis Ally', 'Straight Ally'],
         BUCKET: `https://${process.env.AWS_S3_BUCKET}.s3-${process.env.AWS_REGION}.amazonaws.com`,
-        CLOUDFRONT: process.env.CLOUDFRONT,
-        STATS_FILE: process.env.STATS_FILE,
-        TURNSTILE_SITEKEY: process.env.TURNSTILE_SITEKEY,
+        CLOUDFRONT: process.env.CLOUDFRONT!,
+        STATS_FILE: process.env.STATS_FILE!,
+        TURNSTILE_SITEKEY: process.env.TURNSTILE_SITEKEY!,
         ALL_LOCALES_URLS: process.env.ALL_LOCALES_URLS,
         LOGO: logo,
         MIN_AGE: config.ageLimit || 13,
         JSONS: JSON.stringify(jsons),
-        PLAUSIBLE_API_HOST: process.env.PLAUSIBLE_API_HOST,
-        HEARTBEAT_LINK: process.env.HEARTBEAT_LINK,
-        VERSION: version,
+        PLAUSIBLE_API_HOST: process.env.PLAUSIBLE_API_HOST!,
+        HEARTBEAT_LINK: process.env.HEARTBEAT_LINK!,
+        VERSION: version!,
         KEYWORDS: keywords,
     },
     serverMiddleware: [
-        '~/server/no-ssr.js',
-        '~/server/index.js',
+        '~/server/no-ssr.ts',
+        '~/server/index.ts',
     ],
     axios: {
         baseURL: `${process.env.BASE_URL}/api`,
@@ -458,7 +471,7 @@ export default {
     hooks: {
         render: {
             errorMiddleware(app) {
-                app.use((err, req, res, next) => {
+                app.use((err: any, req: IncomingMessage, res: ServerResponse, next: (err?: any) => void) => {
                     if (err) {
                         console.error(formatError(err, req));
                     }
@@ -468,3 +481,5 @@ export default {
         },
     },
 };
+
+export default nuxtConfig;

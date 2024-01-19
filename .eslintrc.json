@@ -172,7 +172,7 @@
     },
     "overrides": [
         {
-            "files": ["*.ts"],
+            "files": ["*.ts", "*.vue"],
             "rules": {
                 // rules which require type information need to be listed separately
                 "@typescript-eslint/await-thenable": "error",
@@ -195,11 +195,18 @@
             }
         },
         {
+            "files": ["*.d.ts"],
+            "rules": {
+                // var is needed for globalThis declaration
+                "no-var": "off"
+            }
+        },
+        {
             "files": ["*.json"],
             "parser": "jsonc-eslint-parser"
         },
         {
-            "files": [".eslintrc.json"],
+            "files": [".eslintrc.json", "tsconfig.json"],
             "rules": {
                 "jsonc/no-comments": "off"
             }
@@ -213,7 +220,12 @@
         },
         {
             "files": ["*.vue"],
-            "parser": "vue-eslint-parser"
+            "parser": "vue-eslint-parser",
+            "parserOptions": {
+                "parser": "@typescript-eslint/parser",
+                "extraFileExtensions": [".vue"],
+                "project": true
+            }
         }
     ]
 }
