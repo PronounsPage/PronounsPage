@@ -1,0 +1,26 @@
+{
+    "compilerOptions": {
+        "target": "ES2018",
+        "module": "ESNext",
+        "moduleResolution": "Node",
+        "resolveJsonModule": true,
+        "lib": [
+            "ESNext",
+            "ESNext.AsyncIterable",
+            "DOM"
+        ],
+        "skipLibCheck": true,
+        "esModuleInterop": true,
+        "allowImportingTsExtensions": true,
+        "allowJs": true,
+        "strict": true,
+        "sourceMap": true,
+        "noEmit": true
+    },
+    "exclude": [
+        "dist",
+        "new",
+        "node_modules",
+        ".nuxt"
+    ]
+}

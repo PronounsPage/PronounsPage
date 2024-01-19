@@ -170,7 +170,6 @@ export default {
         { src: '~/plugins/browserDetect.js' },
     ],
     components: true,
-    buildModules: [],
     modules: [
         '@privyid/nuxt-csrf',
         '@nuxtjs/pwa',
