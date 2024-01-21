@@ -68,25 +68,25 @@ export default {
             }
 
             switch (e.key) {
-            case 'ArrowUp':
-                this.highlighted--;
-                e.preventDefault();
-                e.stopPropagation();
-                break;
-            case 'ArrowDown':
-                this.highlighted++;
-                e.preventDefault();
-                e.stopPropagation();
-                break;
-            case 'Enter':
-                if (this.highlightedOption) {
-                    this.select(this.highlightedOption);
+                case 'ArrowUp':
+                    this.highlighted--;
                     e.preventDefault();
                     e.stopPropagation();
-                }
-                break;
-            default:
-                break;
+                    break;
+                case 'ArrowDown':
+                    this.highlighted++;
+                    e.preventDefault();
+                    e.stopPropagation();
+                    break;
+                case 'Enter':
+                    if (this.highlightedOption) {
+                        this.select(this.highlightedOption);
+                        e.preventDefault();
+                        e.stopPropagation();
+                    }
+                    break;
+                default:
+                    break;
             }
         },
         visibleOptions() {

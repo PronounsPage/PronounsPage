@@ -27,11 +27,13 @@ export default {
         return {
             state: STATE_IDLE,
             sound: null,
-        }
+        };
     },
     computed: {
         pronunciationLink() {
-            if (!this.pronunciation) { return null; }
+            if (!this.pronunciation) {
+                return null;
+            }
 
             return `/api/pronounce/${this.voice}/${Base64.encodeURI(this.pronunciation)}`;
         },
@@ -58,7 +60,7 @@ export default {
                 default:
                     return 'volume';
             }
-        }
+        },
     },
     methods: {
         pronounce() {
