@@ -47,7 +47,7 @@
                                     </template>
                                     <template v-else>
                                         <span class="badge bg-success text-white">Approved</span>
-                                        <button class="btn btm-sm btn-outline-danger" @click="unapproveTranslationProposal(tp.id)">
+                                        <button class="btn btn-sm btn-outline-danger" @click="unapproveTranslationProposal(tp.id)">
                                             Unapprove
                                         </button>
                                     </template>
