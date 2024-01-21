@@ -1,13 +1,42 @@
 import Vue from 'vue';
+import type { NuxtRuntimeConfig } from '@nuxt/types/config/runtime';
+import type { Store } from 'vuex';
 import { Translator } from '../src/translator.js';
 import { buildDict } from '../src/helpers.ts';
 import { DateTime, Settings } from 'luxon';
 import { decodeTime } from 'ulid';
+import type { Pronoun } from '../src/classes.ts';
+import type { LocaleDescription } from '../locale/locales.ts';
+import type { RootState } from '../store/index.ts';
 
 import translations from '../data/translations.suml';
 import baseTranslations from '../locale/_base/translations.suml';
 
-export default ({ app, store }) => {
+declare global {
+    interface Window {
+        fusetag: any;
+    }
+}
+
+declare module 'vue/types/vue' {
+    interface Vue {
+        // properties from other dependencies
+        router: any;
+        $cookies: any;
+
+        $config: NuxtRuntimeConfig;
+        $eventHub: Vue;
+        $base: string;
+        $translator: Translator;
+        $t(key: string, params?: Record<string, string>, warn?: boolean): string;
+        $te(key: string, fallback?: boolean): boolean;
+        $translateForPronoun(str: string, pronoun: Pronoun): string;
+        $locales: Record<string, LocaleDescription>;
+        $loadScript(name: string, src: string): Promise<unknown>;
+    }
+}
+
+export default ({ app, store }: { app: Vue, store: Store<RootState> }): void => {
     Vue.prototype.$eventHub = new Vue();
 
     Vue.prototype.$base = process.env.BASE_URL;
@@ -15,8 +44,8 @@ export default ({ app, store }) => {
     const translator = new Translator(translations, baseTranslations, app.$config);
     Vue.prototype.$translator = translator;
     app.$translator = translator; // it should be accessible like this from the previous line, but for some reason it's not, hence this ugly workaround
-    Vue.prototype.$t = (key, params = {}, warn = false) => translator.translate(key, params, warn);
-    Vue.prototype.$te = (key, fallback = false) => {
+    Vue.prototype.$t = (key: string, params = {}, warn = false): string => translator.translate(key, params, warn);
+    Vue.prototype.$te = (key: string, fallback = false): boolean => {
         if (translator.has(key)) {
             return true;
         }
@@ -25,7 +54,7 @@ export default ({ app, store }) => {
         }
         return false;
     };
-    Vue.prototype.$translateForPronoun = (str, pronoun) => {
+    Vue.prototype.$translateForPronoun = (str: string, pronoun: Pronoun): string => {
         let translation = translator.translate(`flags.${str.replace(/ /g, '_').replace(/'/g, '*')}`, {}, false) || str;
         if (pronoun) {
             translation = pronoun.format(translation);
@@ -35,9 +64,9 @@ export default ({ app, store }) => {
 
     Vue.prototype.$locales = buildDict(function* () {
         if (app.$config.locale !== '_') {
-            yield [app.$config.locale, process.env.LOCALES[app.$config.locale]];
+            yield [app.$config.locale, process.env.LOCALES![app.$config.locale]];
         }
-        for (const [locale, localeDescription] of Object.entries(process.env.LOCALES)) {
+        for (const [locale, localeDescription] of Object.entries(process.env.LOCALES!)) {
             if (locale !== app.$config.locale) {
                 yield [locale, localeDescription];
             }
@@ -50,14 +79,15 @@ export default ({ app, store }) => {
         store.commit('showTranslationMode');
     }
 
-    Vue.prototype.$loadScript = (name, src, nonce = undefined) => {
+    Vue.prototype.$loadScript = (name: string, src: string, nonce: string | undefined = undefined) => {
         if (!process.client || document.querySelectorAll(`script.${name}-script`).length > 0) {
             return new Promise((resolve) => {
-                resolve();
+                resolve(null);
             });
         }
 
-        let resolveFn; let rejectFn;
+        let resolveFn: ((this: GlobalEventHandlers, event: Event) => any) | null = null;
+        let rejectFn: OnErrorEventHandler = null;
         const promise = new Promise((resolve, reject) => {
             resolveFn = resolve;
             rejectFn = reject;
@@ -83,12 +113,12 @@ export default ({ app, store }) => {
         Settings.defaultLocale = 'en';
     }
 
-    Vue.prototype.$datetime = (timestamp) => {
+    Vue.prototype.$datetime = (timestamp: number): string => {
         const dt = DateTime.fromSeconds(timestamp);
         return dt.toFormat('y-MM-dd HH:mm');
     };
 
-    Vue.prototype.$ulidTime = (ulid) => {
+    Vue.prototype.$ulidTime = (ulid: string): number => {
         return decodeTime(ulid) / 1000;
     };
 

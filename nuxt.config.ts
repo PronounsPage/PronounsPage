@@ -167,8 +167,8 @@ const nuxtConfig: NuxtConfig = {
     ],
     plugins: [
         { src: '~/plugins/axios.js' },
-        { src: '~/plugins/globals.js' },
-        { src: '~/plugins/auth.js' },
+        { src: '~/plugins/globals.ts' },
+        { src: '~/plugins/auth.ts' },
         { src: '~/plugins/datepicker.js', ssr: false },
         { src: '~/plugins/track.js', ssr: false },
         { src: '~/plugins/browserDetect.js' },

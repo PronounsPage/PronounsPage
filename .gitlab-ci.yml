@@ -36,7 +36,7 @@ check:
         - end_section
 
         - start_section "Type checking"
-        - yarn tsc || record_failure
+        - yarn vue-tsc || record_failure
         - end_section
 
         - start_section "Unit Tests"

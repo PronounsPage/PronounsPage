@@ -11,33 +11,35 @@
 </template>
 
 
-<script>
+<script lang="ts">
 import { Base64 } from 'js-base64';
+import Vue from 'vue';
+import type { PropType } from 'vue';
 
 const STATE_IDLE = 'idle';
 const STATE_LOADING = 'loading';
 const STATE_PLAYING = 'playing';
 
-export default {
+export default Vue.extend({
     props: {
-        pronunciation: { default: null, type: String },
+        pronunciation: { default: null, type: String as PropType<string | null> },
         voice: { required: true, type: String },
     },
-    data() {
+    data(): { state: 'idle' | 'loading' | 'playing', sound: HTMLAudioElement | null } {
         return {
             state: STATE_IDLE,
             sound: null,
         };
     },
     computed: {
-        pronunciationLink() {
+        pronunciationLink(): string | undefined {
             if (!this.pronunciation) {
-                return null;
+                return undefined;
             }
 
             return `/api/pronounce/${this.voice}/${Base64.encodeURI(this.pronunciation)}`;
         },
-        name() {
+        name(): string | null {
             if (!this.$config.pronunciation.enabled) {
                 return this.voice;
             }
@@ -50,7 +52,7 @@ export default {
 
             return this.voice;
         },
-        icon() {
+        icon(): string {
             switch (this.state) {
                 case STATE_LOADING:
                     return 'spinner fa-spin';
@@ -64,6 +66,9 @@ export default {
     },
     methods: {
         pronounce() {
+            if (!this.pronunciationLink) {
+                return;
+            }
             if (this.sound && this.sound.src.endsWith(this.pronunciationLink) && !this.sound.error) {
                 // reuse the sound object if it has the same source and has been loaded without an error
                 this.sound.pause();
@@ -75,7 +80,7 @@ export default {
 
             this.sound = new Audio(this.pronunciationLink);
 
-            this.sound.addEventListener('canplay', () => this.sound.play());
+            this.sound.addEventListener('canplay', () => this.sound!.play());
             this.sound.addEventListener('play', () => this.state = STATE_PLAYING);
             this.sound.addEventListener('ended', () => this.state = STATE_IDLE);
             this.sound.addEventListener('error', () => this.state = STATE_IDLE);
@@ -84,5 +89,5 @@ export default {
             this.sound.load();
         },
     },
-};
+});
 </script>

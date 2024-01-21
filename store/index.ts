@@ -1,6 +1,23 @@
+import type { MutationTree } from 'vuex';
 import { buildDict, parseUserJwt } from '../src/helpers.ts';
+import type { User } from '../src/user.ts';
 
-export const state = () => ({
+export interface RootState {
+    token: string | null;
+    user: User | null;
+    preToken: string | null;
+    spelling: string | null;
+    highlightedMorpheme: string | null;
+    darkMode: boolean;
+    translationModeVisible: boolean;
+    translationMode: boolean;
+    translationChanges: Record<string, string>;
+    adPlaceholdersVisible: boolean;
+    reducedItems: boolean;
+    accounts: Record<string, string>;
+}
+
+export const state: () => RootState = () => ({
     token: null,
     user: null,
     preToken: null,
@@ -15,7 +32,8 @@ export const state = () => ({
     accounts: {},
 });
 
-export const mutations = {
+
+export const mutations: MutationTree<RootState> = {
     setToken(state, token) {
         if (!token) {
             state.token = null;
@@ -23,7 +41,7 @@ export const mutations = {
             return;
         }
 
-        const user = parseUserJwt(token);
+        const user = parseUserJwt(token) as User | null;
 
         if (user && user.mfaRequired) {
             state.preToken = token;
