@@ -154,7 +154,9 @@ export default {
         ],
     },
 
-    css: [],
+    css: [
+        '~/assets/style.scss',
+    ],
     plugins: [
         { src: '~/plugins/axios.js' },
         { src: '~/plugins/globals.js' },

@@ -32,7 +32,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-    @import "../assets/style";
+    @import "../assets/variables";
 
     $offset: 187;
     $duration: 1.4s;

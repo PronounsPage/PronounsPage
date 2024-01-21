@@ -181,7 +181,7 @@ export default {
 </script>
 
 <style lang="scss">
-    @import "assets/style";
+    @import "assets/variables";
     @import "~avris-sorter/dist/Sorter.min.css";
 
     @include media-breakpoint-up('lg', $grid-breakpoints) {
