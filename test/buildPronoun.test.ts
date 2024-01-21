@@ -21,7 +21,7 @@ jest.unstable_mockModule('../data/pronouns/morphemes.js', () => {
 
 const { Pronoun } = await import('../src/classes.ts');
 const { buildPronoun } = await import('../src/buildPronoun.js');
-const { default: pronouns, generated: generatedPronouns } = await import('./fixtures/pronouns.js');
+const { default: pronouns, generated: generatedPronouns } = await import('./fixtures/pronouns.ts');
 
 beforeEach(() => {
     global.config.pronouns = {

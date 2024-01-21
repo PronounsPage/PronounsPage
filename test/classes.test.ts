@@ -2,8 +2,9 @@ import { beforeEach, describe, expect, test } from '@jest/globals';
 
 import { Example, ExamplePart, MergedPronounGroup, PronounGroup, PronounLibrary } from '../src/classes.ts';
 import { Translator } from '../src/translator.js';
+import type { Translations } from '../locale/translations.ts';
 
-const translations = {
+const translations: Translations = {
     pronouns: {
         any: {
             short: 'any',
@@ -17,7 +18,7 @@ const translations = {
 };
 const translator = new Translator(translations, translations, []);
 
-const { default: pronouns, generated: generatedPronouns } = await import('./fixtures/pronouns.js');
+const { default: pronouns, generated: generatedPronouns } = await import('./fixtures/pronouns.ts');
 
 describe('required morphemes for an example', () => {
     const exampleParts = [

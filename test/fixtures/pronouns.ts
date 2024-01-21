@@ -14,7 +14,7 @@ const he = new Pronoun(
     [false],
     [false],
     ['he/him'],
-    null,
+    '',
     true,
 );
 
@@ -32,7 +32,7 @@ const she = new Pronoun(
     [false],
     [false],
     ['she/her'],
-    null,
+    '',
     true,
 );
 
@@ -50,7 +50,7 @@ const they = new Pronoun(
     [true],
     [true],
     ['they/them'],
-    null,
+    '',
     true,
     null,
     'reflexive',
