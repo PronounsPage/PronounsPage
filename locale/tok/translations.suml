@@ -272,7 +272,7 @@ user:
     socialLookupWhy: '(ni li ken pona tawa ni: ilo lili li ken wan e ilo ni e ilo Siko e ilo ante)'
 
 profile:
-    description: 'Description'
+    description: 'toki pi ijo sina'
     names: 'nimi'
     words: 'nimi ante'
     wordsColumnHeader: 'Column header'
@@ -308,7 +308,7 @@ profile:
     flagsAsterisk: 'nasin ni li nasa ala, taso sitelen ona li lon tan ni: ken la jan li nasa lon ijo ante li nasa ala lon ni, sama ni: jan meli li olin mije li tonsi.'
     links: 'lipu ante'
     linksRecommended: 'lipu ni li pona:'
-    column: 'kulupu nimi'
+    column: 'kulupu nimi #'
     opinions:
         header: 'sitelen pilin'
         description: 'sona…'
@@ -389,6 +389,12 @@ profile:
             confirm: 'sina wile ala wile weka a e sina tan kulupu pi jan @%username%?'
     sensitive:
         header: 'len lipu'
+        info: >
+            ijo mute li ike ala tawa lipu {/terms=Terms of Service} li ken ike tawa jan lukin,
+            li ken nasa tawa jan lili.
+            ijo sama li lon lipu sina la o pona tawa jan lukin o toki e ken ike pi ijo ni tawa ona.
+            toki li ken sama ni: "mi toki lili e telo nasa", "toki pi wile unpa li lon",
+            "mi toki e tenpo ni: jan li wile pakala e jan pi olin kule"...
     share:
         customise: 'nasin nasin'
         local: 'o tawa lipu pi toki ni taso'
