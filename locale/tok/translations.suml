@@ -268,23 +268,12 @@ user:
             taso, sina ken wile e lipu mute lon toki sama, la sina ken wile e sijelo mute.
             ken la, lipu wan la sina kepeken lon pali mani, lipu wan la sina kepeken lon jan poka sina.
             sina kama e sijelo mute lon ilo ni la sina ken kama lon sijelo ante kepeken tenpo lili.
-    socialLookup: 'o ken e ni: ijo li sona e sijelo sina pi ilo ante la ona li ken lukin e sijelo ni sina.'
-    socialLookupWhy: '(ni li ken pona tawa namako ilo)'
+    socialLookup: 'o ken e ni: ijo li sona e nimi sina pi ilo ante ni la ona li ken lukin e nimi sina pi ilo ni kin'
+    socialLookupWhy: '(ni li ken pona tawa ni: ilo lili li ken wan e ilo ni e ilo Siko e ilo ante)'
 
 profile:
     description: 'Description'
     names: 'nimi'
-    pronouns: 'Pronouns'
-    pronounsInfo: >
-        You can enter a <strong>pronoun</strong> (eg. “they” or “she/her”)
-        or a <strong>link</strong> (eg. “https://en.pronouns.page/e”)
-        or the custom five forms (eg. “ze/zem/zir/zirs/zirself”).
-        Keep in mind that <strong>all five forms</strong> are required in that case,
-        otherwise the app can only guess what exactly do you mean.
-        You can also use {/pronouns#generator=<strong>the generator</strong>} to fill out sentences with custom forms.
-        If your pronouns follow the {/pronouns#nameself=<strong>nameself pattern</strong>},
-        you can also use a colon shorthand (eg. “:star”).
-    pronounsNotFound: 'Unrecognised format. Please check out the instruction above.'
     words: 'nimi ante'
     wordsColumnHeader: 'Column header'
     birthday: 'tenpo suno pi sike sin'
@@ -294,11 +283,11 @@ profile:
         header: 'tenpo sina'
         placeholder: 'Select your timezone'
         info: >
-            sina pana e ijo lon ni la lipu sina li ken toki e <strong>tenpo sina</strong>. sina wile la ona li ken toki e
-            poka sina kin.
-        detect: 'ilo o pana e pilin'
-        publishArea: 'lipu la ma suli sina o lon'
-        publishLocation: 'lipu la poka sina o lon'
+            sina pana tawa ni la lipu sina li toki e ni: <strong>ma sina la tenpo seme li lon</strong>.
+            sina wile la lipu li toki e poka ma sina kin.
+        detect: 'o sona tan ilo sina'
+        publishArea: 'lipu la ma suli sina o lon sama ni:'
+        publishLocation: 'lipu la poka sina o lon sama ni:'
         time: 'mi la tenpo ni li %time% lon tenpo suno %weekday%'
         approximate: 'ni li ma poka suli taso'
         areas:
@@ -318,6 +307,8 @@ profile:
     flagsCustomWarning: 'This flag has been uploaded by a user. The team of pronouns.page is not responsible for it.'
     flagsAsterisk: 'nasin ni li nasa ala, taso sitelen ona li lon tan ni: ken la jan li nasa lon ijo ante li nasa ala lon ni, sama ni: jan meli li olin mije li tonsi.'
     links: 'lipu ante'
+    linksRecommended: 'lipu ni li pona:'
+    column: 'kulupu nimi'
     opinions:
         header: 'sitelen pilin'
         description: 'sona…'
@@ -349,6 +340,9 @@ profile:
     edit: 'o ante'
     delete: 'Delete'
     deleteConfirm: 'Are you sure you want to delete this card?'
+    editor:
+        save: 'o pana e lipu'
+        defaults: 'o weka e ante'
     opinion:
         yes: 'pona a'
         jokingly: 'lon musi taso'
@@ -393,6 +387,8 @@ profile:
         removeSelf:
             action: 'o weka e mi'
             confirm: 'sina wile ala wile weka a e sina tan kulupu pi jan @%username%?'
+    sensitive:
+        header: 'len lipu'
     share:
         customise: 'nasin nasin'
         local: 'o tawa lipu pi toki ni taso'
@@ -401,20 +397,22 @@ profile:
         header: 'awen lipu'
         export:
             action: 'o awen e lipu sina'
-    calendar:
-        header: 'lipu tenpo'
-    sensitive:
-        header: 'ijo len'
-    editor:
-        save: 'o pana e lipu sin sina tawa ilo'
-        defaults: 'o weka e ante'
     flagsCustomForm:
         altExample: 'toki sitelen li ken sama ni:'
-    linksRecommended: 'lipu ni li pona:'
     markdown:
-        features: 'sina luka e ni la sona nasin li kama'
         enable: 'sina wile ala wile kepeken nasin Markdown lon lipu sina?'
-    column: 'kulupu nimi'
+        features: 'sona nasin la o luka e ni'
+        examples:
+            - 'sitelen **pimeja**'
+            - 'sitelen _poka_'
+            - 'sitelen `ilo`'
+            - 'sitelen ~~weka~~'
+            - 'sitelen ==kule=='
+            - 'sitelen ^sewi^'
+            - 'sitelen ~anpa~'
+            - 'sitelen lili nasa o \_kule ala\_ la o kepeken palisa `\` pi tawa pini'
+    calendar:
+        header: 'lipu tenpo'
 
 share: 'o pana e ni tawa jan ante'
 
@@ -719,7 +717,7 @@ mode:
     dark: 'pimeja'
     reducedColours: 'kule o wawa lili'
     reducedItems: 'ijo o mute suli ala'
-    accessibility: 'o pona e lukin'
+    accessibility: 'o pona e lukin: '
 
 ban:
     reason: 'Ban reason'
@@ -857,10 +855,7 @@ flags:
     Xenogender: 'Xenogender'
 
 flags_alt:
-    Progress_Pride_: >
-        ni li sitelen leko. ona la linja luka wan li lon. linja ni li loje li loje jelo li jelo li jelo laso li laso li
-        laso loje. lon poka wan la, kipisi leko li lon. ona kin la linja luka wan li lon. linja ni li jelo li walo li
-        loje walo li laso walo li kule ma pimeja li pimeja. linja jelo la sike laso loje li lon.
+    Progress_Pride_: 'sitelen kule leko la palisa kule supa luka wan li lon li kule ni:. loje en loje jelo en jelo en laso jelo en laso en laso loje. poka open la leko suli pi poka tu wan li lon li ni tawa lukin: ona li tawa tan poka open tawa poka pini. ona la palisa kule mute li lon li kule ni tan poka open: jelo en walo en loje walo en laso walo en kule ma pimeja en pimeja. jelo la sike laso loje lili li lon insa.'
 
 calendar:
     header: 'Calendar'
