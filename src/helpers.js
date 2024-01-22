@@ -23,13 +23,25 @@ export const deepGet = (obj, path) => {
     let value = obj;
     for (const part of path.split('.')) {
         value = value[part];
-        if (value === undefined) {
+        if (value === undefined || value === null) {
             break;
         }
     }
 
     return value;
 };
+
+export function* deepListKeys(obj) {
+    for (const [key, value] of Object.entries(obj)) {
+        if (value instanceof Object && !Array.isArray(value)) {
+            for (const subkey of deepListKeys(value)) {
+                yield `${key}.${subkey}`;
+            }
+        } else {
+            yield key;
+        }
+    }
+}
 
 export const head = ({ title, description, banner, noindex = false, keywords }) => {
     const meta = { meta: [] };

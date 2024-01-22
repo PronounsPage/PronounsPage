@@ -2,8 +2,7 @@ import { decodeTime, ulid } from 'ulid';
 import mailer from './mailer.js';
 import Plausible from 'plausible-api';
 import fetch from 'node-fetch';
-import expectedTranslations from '../locale/expectedTranslations.js';
-import { deepGet } from './helpers.js';
+import { listMissingTranslations } from './missingTranslations.js';
 import fs from 'fs';
 import Suml from 'suml';
 
@@ -124,13 +123,16 @@ export const calculateStats = async (db, allLocales, projectDir) => {
         },
     });
 
+    const baseTranslations = new Suml().parse(fs.readFileSync(`${projectDir}/locale/_base/translations.suml`).toString());
+
     for (const locale in allLocales) {
         if (!allLocales.hasOwnProperty(locale)) {
             continue;
         }
 
         const translations = new Suml().parse(fs.readFileSync(`${projectDir}/locale/${locale}/translations.suml`).toString());
-        const missingTranslations = expectedTranslations.filter((key) => deepGet(translations, key) === undefined).length;
+        const config = new Suml().parse(fs.readFileSync(`${projectDir}/locale/${locale}/config.suml`).toString());
+        const missingTranslations = listMissingTranslations(translations, baseTranslations, config).length;
 
         stats.push({
             locale,
