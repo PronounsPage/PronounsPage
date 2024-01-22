@@ -393,6 +393,7 @@ profile:
             confirm: 'sina wile ala wile weka a e sina tan kulupu pi jan @%username%?'
     sensitive:
         header: 'len lipu'
+        display: 'o lukin e lipu'
         info: >
             ijo mute li ike ala tawa lipu {/terms=Terms of Service} li ken ike tawa jan lukin,
             li ken nasa tawa jan lili.
