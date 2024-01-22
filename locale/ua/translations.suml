@@ -893,6 +893,9 @@ profile:
                 missingName: 'Назва події обовʼязкова'
                 missingDate: 'Дата обовʼязкова'
                 invalidDate: 'Введена дата неправильна'
+    example: 'Подивитися картку-приклад: @example'
+    pronunciation:
+        ipa: 'Вимова за стандартом IPA'
 
 share: 'Поділитися'
 
