@@ -281,7 +281,7 @@ profile:
     age: 'mi lon tenpo sike'
     timezone:
         header: 'tenpo sina'
-        placeholder: 'Select your timezone'
+        placeholder: 'o pana e ma tenpo sina'
         info: >
             sina pana tawa ni la lipu sina li toki e ni: <strong>ma sina la tenpo seme li lon</strong>.
             sina wile la lipu li toki e poka ma sina kin.
@@ -317,8 +317,12 @@ profile:
             pink: 'loje walo'
             red: 'loje'
             orange: 'loje jelo'
+            yellow: 'jelo'
+            teal: 'laso'
             green: 'laso kasi'
             blue: 'laso telo'
+            purple: 'laso loje'
+            brown: 'jelo pimeja'
             grey: 'pimeja'
         styles:
             _: '(selo…)'
@@ -327,11 +331,11 @@ profile:
             italics: 'poka'
             small: 'lili'
         validation:
-            missingIcon: 'Icon is required'
-            missingDescription: 'Description is required'
-            duplicateIcon: 'Icon must be unique'
-            duplicateDescription: 'Description must be unique'
-            invalidOpinion: 'Selected icon was not found in the legend above'
+            missingIcon: 'sitelen o lon'
+            missingDescription: 'toki sona o lon'
+            duplicateIcon: 'sitelen o sama sitelen ante ala'
+            duplicateDescription: 'toki sona o sama toki sona ante ala'
+            invalidOpinion: 'sitelen ni li lon ala kulupu pi sitelen pilin sina'
         custom: 'ni li pilin sin tan jan ni:'
     header: 'Cards'
     list: 'lipu nimi sina'
