@@ -351,7 +351,7 @@ export default {
 </script>
 
 <style lang="scss">
-    @import "../assets/style";
+    @import "../assets/variables";
 
     .multi-column {
         columns: 2;

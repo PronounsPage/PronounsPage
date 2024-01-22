@@ -13,13 +13,13 @@ export default {
             }
 
             switch (this.getMode()) {
-            case 'light':
-                return false;
-            case 'dark':
-                return true;
-            case 'automatic':
-            default:
-                return window.matchMedia('(prefers-color-scheme: dark)').matches;
+                case 'light':
+                    return false;
+                case 'dark':
+                    return true;
+                case 'automatic':
+                default:
+                    return window.matchMedia('(prefers-color-scheme: dark)').matches;
             }
         },
         setMode(mode) {

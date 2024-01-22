@@ -174,12 +174,12 @@ const calculateAggregate = (config, answer) => {
         return false;
     }
     switch (config.operation) {
-    case 'OR':
-        return intersection(expected, answer).size > 0;
-    case 'AND':
-        return intersection(expected, answer).size === expected.size;
-    default:
-        throw new Error(`Operation "${config.operation} not supported"`);
+        case 'OR':
+            return intersection(expected, answer).size > 0;
+        case 'AND':
+            return intersection(expected, answer).size === expected.size;
+        default:
+            throw new Error(`Operation "${config.operation} not supported"`);
     }
 };
 

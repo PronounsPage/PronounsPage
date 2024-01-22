@@ -140,24 +140,24 @@ export class ProfileOptions {
             };
         } else if (typeof raw_param === 'string') {
             switch (raw_param) {
-            case 'none':
+                case 'none':
                 // Don't show the locale at all
-                return {
-                    enabled: false,
-                    default_value: false,
-                };
-            case 'empty':
+                    return {
+                        enabled: false,
+                        default_value: false,
+                    };
+                case 'empty':
                 // Include it as an object, but don't include any data
-                return {
-                    enabled: true,
-                    default_value: false,
-                };
-            case 'all':
+                    return {
+                        enabled: true,
+                        default_value: false,
+                    };
+                case 'all':
                 // All properties should be shown
-                return {
-                    enabled: true,
-                    default_value: true,
-                };
+                    return {
+                        enabled: true,
+                        default_value: true,
+                    };
             }
             // console.log("unrecognised: ", raw_param)
             properties = raw_param.split(',');

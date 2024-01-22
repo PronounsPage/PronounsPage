@@ -360,7 +360,7 @@ export default {
 </script>
 
 <style lang="scss">
-    @import "../assets/style";
+    @import "../assets/variables";
 
     .form-input {
         text-align: center;

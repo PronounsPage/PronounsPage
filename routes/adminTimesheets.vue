@@ -245,20 +245,20 @@ export default {
             let newFocusMonth = this.focusMonth;
             let newFocusArea = this.focusArea;
             switch (e.key) {
-            case 'ArrowLeft':
-                newFocusMonth--;
-                break;
-            case 'ArrowRight':
-                newFocusMonth++;
-                break;
-            case 'ArrowUp':
-                newFocusArea--;
-                break;
-            case 'ArrowDown':
-                newFocusArea++;
-                break;
-            default:
-                return;
+                case 'ArrowLeft':
+                    newFocusMonth--;
+                    break;
+                case 'ArrowRight':
+                    newFocusMonth++;
+                    break;
+                case 'ArrowUp':
+                    newFocusArea--;
+                    break;
+                case 'ArrowDown':
+                    newFocusArea++;
+                    break;
+                default:
+                    return;
             }
             const $ref = this.$refs[`cell-${newFocusMonth}-${newFocusArea}`];
             if (!$ref || !$ref.length || $ref[0].getAttribute('disabled')) {

@@ -56,7 +56,7 @@
         "@stylistic/js/function-call-spacing": "warn",
         "@stylistic/js/function-paren-newline": "warn",
         "@stylistic/js/implicit-arrow-linebreak": "warn",
-        "@stylistic/js/indent": "warn",
+        "@stylistic/js/indent": ["warn", 4, { "SwitchCase": 1 }],
         "@stylistic/js/key-spacing": "warn",
         "@stylistic/js/keyword-spacing": "warn",
         "@stylistic/js/linebreak-style": "warn",
