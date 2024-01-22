@@ -103,11 +103,17 @@ profile:
     editorEnabled: true
     defaultWords:
         -
-            header: ~
-            values: []
+            header: 'nimi nanpa wan'
+            values:
+                - 'jan'
+                - 'ijo'
+                - 'soweli'
         -
-            header: ~
-            values: []
+            header: 'kule'
+            values:
+                - 'meli'
+                - 'mije'
+                - 'tonsi'
         -
             header: ~
             values: []
