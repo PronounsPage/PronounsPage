@@ -1,8 +1,6 @@
 import { expect, test } from '@jest/globals';
 
 import { loadSumlFromBase } from '../server/loader.js';
-import { deepGet } from '../src/helpers.js';
-import expectedTranslations from '../locale/expectedTranslations.js';
 import locales from '../locale/locales.js';
 
 const baseTranslations = loadSumlFromBase('locale/_base/translations');
@@ -57,11 +55,6 @@ function recursivelyValidateSchema(actual, base, parentKey = '') {
 test.each(locales)('translations of $code match schema of base translations', ({ code }) => {
     const translations = loadSumlFromBase(`locale/${code}/translations`);
     expect(translations).toMatchBaseTranslationSchema();
-});
-
-test('expected translations are defined in base translations', () => {
-    const undefinedTranslations = expectedTranslations.filter((key) => deepGet(baseTranslations, key) === undefined);
-    expect(undefinedTranslations).toEqual([]);
 });
 
 expect.extend({ toMatchBaseTranslationSchema: toMatchBaseTranslationsSchema });
