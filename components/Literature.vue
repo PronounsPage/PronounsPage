@@ -1,7 +1,7 @@
 <template>
-    <div v-if="config.sources.enabled && Object.keys(sources).length">
+    <div v-if="$config.sources.enabled && Object.keys(sources).length">
         <h2 class="h4">
-            <nuxt-link :to="`/${config.sources.route}`">
+            <nuxt-link :to="`/${$config.sources.route}`">
                 <Icon v="books" />
                 <T>sources.headerLong</T><T>quotation.colon</T>
             </nuxt-link>

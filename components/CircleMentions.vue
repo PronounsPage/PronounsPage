@@ -23,9 +23,9 @@
                     </th>
                     <td>
                         <ul>
-                            <li v-for="(relationship, locale) in profiles" v-if="locale && locales[locale]">
+                            <li v-for="(relationship, locale) in profiles" v-if="locale && $locales[locale]">
                                 <LocaleLink :link="`/@${username}`" :locale="locale">
-                                    {{ locales[locale].name }}
+                                    {{ $locales[locale].name }}
                                 </LocaleLink><T>quotation.colon</T>
                                 {{ relationship }}
                             </li>

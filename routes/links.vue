@@ -2,7 +2,7 @@
     <Page>
         <LinksNav />
 
-        <section v-if="config.links.blog && !config.links.split">
+        <section v-if="$config.links.blog && !$config.links.split">
             <h2 class="mb-3">
                 <Icon v="pen-nib" />
                 <T>links.blog</T>
@@ -12,8 +12,8 @@
         <Endorsements />
         <AdPlaceholder :phkey="['content-0', 'content-mobile-0']" />
         <Links />
-        <AcademicLinks v-if="!config.links.split && config.links.academic.length > 0" />
-        <Media v-if="config.links.mediaGuests.length + config.links.mediaMentions.length > 0 && (!config.links.split || config.links.mediaGuests.length + config.links.mediaMentions.length <= 2)" />
+        <AcademicLinks v-if="!$config.links.split && $config.links.academic.length > 0" />
+        <Media v-if="$config.links.mediaGuests.length + $config.links.mediaMentions.length > 0 && (!$config.links.split || $config.links.mediaGuests.length + $config.links.mediaMentions.length <= 2)" />
         <AdPlaceholder :phkey="['content-1', 'content-mobile-1']" />
         <Recommended />
         <Socials />

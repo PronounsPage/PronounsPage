@@ -42,8 +42,8 @@ export default {
             },
         },
         voices() {
-            if (this.config.pronunciation.enabled) {
-                return Object.keys(this.config.pronunciation.voices);
+            if (this.$config.pronunciation.enabled) {
+                return Object.keys(this.$config.pronunciation.voices);
             } else {
                 return [];
             }

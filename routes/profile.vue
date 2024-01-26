@@ -164,12 +164,12 @@
                             <small><T :params="{ username: user.username }">profile.language.description</T><T>quotation.colon</T></small>
                         </div>
                         <LocaleLink
-                            v-for="(options, locale) in locales"
+                            v-for="(options, locale) in $locales"
                             v-show="user.profiles[locale] !== undefined"
                             :key="locale"
                             :locale="locale"
                             :link="`/@${user.username}`"
-                            :class="['list-group-item list-group-item-action list-group-item-hoverable small', locale === config.locale ? 'list-group-item-active' : '']"
+                            :class="['list-group-item list-group-item-action list-group-item-hoverable small', locale === $config.locale ? 'list-group-item-active' : '']"
                         >
                             {{ options.name }}
                         </LocaleLink>
@@ -200,7 +200,7 @@
 
             <div v-if="Object.keys(user.profiles).length" class="list-group">
                 <LocaleLink
-                    v-for="(options, locale) in locales"
+                    v-for="(options, locale) in $locales"
                     v-if="user.profiles[locale] !== undefined"
                     :key="locale"
                     :locale="locale"
@@ -287,7 +287,7 @@ export default {
     computed: {
         profile() {
             for (const locale in this.user.profiles) {
-                if (locale === this.config.locale) {
+                if (locale === this.$config.locale) {
                     return this.user.profiles[locale];
                 }
             }
@@ -316,7 +316,7 @@ export default {
                 .flat())];
         },
         icsLink() {
-            return `${process.env.BASE_URL}/api/queer-calendar-${this.config.locale}-@${this.username}.ics`;
+            return `${process.env.BASE_URL}/api/queer-calendar-${this.$config.locale}-@${this.username}.ics`;
         },
     },
     watch: {
@@ -325,7 +325,7 @@ export default {
         },
     },
     async mounted() {
-        if (this.config.terminology.enabled) {
+        if (this.$config.terminology.enabled) {
             await sleep(200); // spread out less important requests, it seems to cause issues on safari
             this.terms = await this.$axios.$get('/terms');
         }
@@ -369,7 +369,7 @@ export default {
             const { token } = await this.$axios.$get(`/admin/impersonate/${encodeURIComponent(this.username)}`);
             this.$cookies.set('impersonator', this.$cookies.get('token'));
             this.$cookies.set('token', token);
-            await this.$router.push(`/${this.config.user.route}`);
+            await this.$router.push(`/${this.$config.user.route}`);
             setTimeout(() => window.location.reload(), 500);
         },
     },

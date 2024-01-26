@@ -13,7 +13,7 @@
 
                 <div class="row">
                     <div v-for="{ icon, header, route, link } in mainLinks" :class="[mainLinks.length > 3 ? 'col-6 col-lg-3' : 'col', 'my-4', 'text-center']">
-                        <LocaleLink :link="link || route" :locale="link ? 'external' : config.locale">
+                        <LocaleLink :link="link || route" :locale="link ? 'external' : $config.locale">
                             <p>
                                 <Icon :v="icon" size="2" class="d-inline-block d-lg-none" />
                                 <Icon :v="icon" size="3" class="d-none d-lg-inline-block" />
@@ -95,28 +95,28 @@ export default {
     },
     data() {
         const mainLinks = [];
-        if (this.config.pronouns.enabled) {
+        if (this.$config.pronouns.enabled) {
             mainLinks.push({
                 icon: 'tags',
                 header: 'pronouns.headerLong',
-                route: this.config.pronouns.route,
+                route: this.$config.pronouns.route,
             });
         }
-        if (this.config.nouns.enabled) {
+        if (this.$config.nouns.enabled) {
             mainLinks.push({
                 icon: 'book',
                 header: 'nouns.headerLong',
-                route: this.config.nouns.route,
+                route: this.$config.nouns.route,
             });
         }
-        if (this.config.user.enabled) {
+        if (this.$config.user.enabled) {
             mainLinks.push({
                 icon: 'id-card',
                 header: 'profile.bannerButton',
-                route: this.config.user.route,
+                route: this.$config.user.route,
             });
         }
-        // if (this.config.locale === 'pl') {
+        // if (this.$config.locale === 'pl') {
         //     mainLinks.push({
         //         icon: 'isjp.svg',
         //         header: 'isjp.homepage',
@@ -130,7 +130,7 @@ export default {
         };
     },
     async mounted() {
-        if (this.config.blog && this.config.blog.shortcuts) {
+        if (this.$config.blog && this.$config.blog.shortcuts) {
             this.posts = await this.$axios.$get('/blog?shortcuts');
         }
     },

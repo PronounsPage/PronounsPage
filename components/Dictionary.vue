@@ -150,7 +150,7 @@
 
         <AdPlaceholder :phkey="['content-1', 'content-mobile-1']" />
 
-        <template v-if="config.nouns.submit">
+        <template v-if="$config.nouns.submit">
             <Separator icon="plus" />
 
             <div class="px-3">
@@ -182,7 +182,7 @@ export default {
                 return {};
             }
 
-            const locale = this.config.locale;
+            const locale = this.$config.locale;
 
             return buildDict(function* (that) {
                 const sorted = that.nounsRaw.sort((a, b) => {
@@ -202,7 +202,7 @@ export default {
     },
     watch: {
         filter() {
-            this.setHash(this.config.nouns.hashNamespace || '', this.filter);
+            this.setHash(this.$config.nouns.hashNamespace || '', this.filter);
             if (this.$refs.dictionarytable) {
                 this.$refs.dictionarytable.reset();
                 this.$refs.dictionarytable.focus();

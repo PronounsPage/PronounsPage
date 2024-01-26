@@ -103,7 +103,7 @@
                         </template>
                         <template #validation="s">
                             <p
-                                v-if="s.val && !pronounLibrary.isCanonical(s.val) && !(config.sources.extraTypes || []).includes(s.val)"
+                                v-if="s.val && !pronounLibrary.isCanonical(s.val) && !($config.sources.extraTypes || []).includes(s.val)"
                                 class="small text-danger"
                             >
                                 <Icon v="exclamation-triangle" />

@@ -15,7 +15,7 @@
                     <p>
                         <span class="badge bg-primary text-white">{{ method }}</span>
                         <code>{{ path }}</code>
-                        <a v-for="example in config.api.examples[endpoint]" :href="$base + example" class="badge bg-light text-dark border mx-1" target="_blank" rel="noopener">
+                        <a v-for="example in $config.api.examples[endpoint]" :href="$base + example" class="badge bg-light text-dark border mx-1" target="_blank" rel="noopener">
                             <Icon v="cog" />
                             <T>api.example</T>
                         </a>
@@ -53,7 +53,7 @@ export default {
     data() {
         return {
             groups: [{
-                enabled: this.config.pronouns.enabled,
+                enabled: this.$config.pronouns.enabled,
                 header: 'home.header',
                 icon: 'tags',
                 endpoints: {
@@ -64,7 +64,7 @@ export default {
                     pronouns_banner: ['GET', '/api/banner/{pronoun}.png'],
                 },
             }, {
-                enabled: this.config.sources.enabled,
+                enabled: this.$config.sources.enabled,
                 header: 'sources.header',
                 icon: 'books',
                 endpoints: {
@@ -72,7 +72,7 @@ export default {
                     sources_one: ['GET', '/api/sources/{id}'],
                 },
             }, {
-                enabled: this.config.nouns.enabled,
+                enabled: this.$config.nouns.enabled,
                 header: 'nouns.header',
                 icon: 'atom-alt',
                 endpoints: {
@@ -80,7 +80,7 @@ export default {
                     nouns_search: ['GET', '/api/nouns/search/{term}'],
                 },
             }, {
-                enabled: this.config.inclusive.enabled,
+                enabled: this.$config.inclusive.enabled,
                 header: 'inclusive.header',
                 icon: 'book-heart',
                 endpoints: {
@@ -88,7 +88,7 @@ export default {
                     inclusive_search: ['GET', '/api/inclusive/search/{term}'],
                 },
             }, {
-                enabled: this.config.terminology.enabled,
+                enabled: this.$config.terminology.enabled,
                 header: 'terminology.header',
                 icon: 'flag',
                 endpoints: {
@@ -96,7 +96,7 @@ export default {
                     terms_search: ['GET', '/api/terms/search/{term}'],
                 },
             }, {
-                enabled: this.config.profile.enabled,
+                enabled: this.$config.profile.enabled,
                 header: 'profile.header',
                 icon: 'id-card',
                 endpoints: {
@@ -105,7 +105,7 @@ export default {
                     user_socialLookup: ['GET', '/api/user/social-lookup/{provider}/{identifier}', undefined],
                 },
             }, {
-                enabled: this.config.calendar.enabled,
+                enabled: this.$config.calendar.enabled,
                 header: 'calendar.header',
                 icon: 'calendar-star',
                 endpoints: {

@@ -33,7 +33,7 @@ export default {
         });
     },
     mounted() {
-        this.handleHash(this.config.terminology.hashNamespace || '', (filter) => {
+        this.handleHash(this.$config.terminology.hashNamespace || '', (filter) => {
             this.$refs.termsdictionary.setFilter(filter);
         });
     },

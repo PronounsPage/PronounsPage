@@ -14,7 +14,7 @@
             </h2>
 
             <section>
-                <ChartSet :name="`profiles (${config.locale})`" :data="chart" init="cumulative" />
+                <ChartSet :name="`profiles (${$config.locale})`" :data="chart" init="cumulative" />
             </section>
         </div>
     </Page>

@@ -1,6 +1,12 @@
 <template>
     <span class="flag-wrapper">
-        <a v-if="link" :href="link.startsWith('http') ? link : `/${config.nouns.route}/${config.terminology.route}#${link.toLowerCase()}`" target="_blank" rel="noopener" :title="alt">
+        <a
+            v-if="link"
+            :href="link.startsWith('http') ? link : `/${$config.nouns.route}/${$config.terminology.route}#${link.toLowerCase()}`"
+            target="_blank"
+            rel="noopener"
+            :title="alt"
+        >
             <img v-if="missing === false" :src="img" :alt="alt" class="flag-mini rounded" @error="missing = true">
             <LocaleLink v-else locale="en" link="/blog/missing-flags" class="text-danger"><Icon v="exclamation-circle" /></LocaleLink>
             <Spelling escape :text="name" /><sup v-if="custom" class="text-muted"><small><Icon v="user" /></small></sup><sup v-if="asterisk" class="text-muted"><small>*</small></sup>
@@ -51,7 +57,8 @@ export default {
                 return this.customlink;
             }
 
-            if (!this.config.terminology.enabled || !(this.config.terminology.published || this.$isGranted('terms'))) {
+            if (!this.$config.terminology.enabled ||
+                !(this.$config.terminology.published || this.$isGranted('terms'))) {
                 return null;
             }
 

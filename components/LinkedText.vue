@@ -62,7 +62,11 @@ export default {
                 );
             }
 
-            return h('nuxt-link', { props: { to: linkBuffer || `/${this.config.nouns.route}#${this.handleSpelling(buffer)}` } }, bufferNode);
+            return h(
+                'nuxt-link',
+                { props: { to: linkBuffer || `/${this.$config.nouns.route}#${this.handleSpelling(buffer)}` } },
+                bufferNode,
+            );
         };
         const addChild = (_) => {
             if (!buffer) {

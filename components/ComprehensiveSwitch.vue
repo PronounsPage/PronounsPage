@@ -1,5 +1,5 @@
 <template>
-    <div v-if="config.pronouns.comprehensive" class="btn-group" role="group">
+    <div v-if="$config.pronouns.comprehensive" class="btn-group" role="group">
         <button
             :class="['btn btn-sm', !comprehensive ? 'btn-primary' : 'btn-outline-primary']"
             @click="comprehensive = false"
@@ -21,7 +21,7 @@ export default {
     computed: {
         comprehensive: {
             get() {
-                return this.$route.query.hasOwnProperty(this.config.pronouns.comprehensive);
+                return Object.hasOwn(this.$route.query, this.$config.pronouns.comprehensive);
             },
             set(value) {
                 if (value == this.comprehensive) {
@@ -30,9 +30,9 @@ export default {
                 }
                 const query = Object.assign({}, this.$route.query);
                 if (value) {
-                    query[this.config.pronouns.comprehensive] = null;
+                    query[this.$config.pronouns.comprehensive] = null;
                 } else {
-                    delete query[this.config.pronouns.comprehensive];
+                    delete query[this.$config.pronouns.comprehensive];
                 }
                 this.$router.replace({ query });
                 this.$emit('update:comprehensive', value);

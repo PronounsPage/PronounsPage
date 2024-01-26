@@ -14,7 +14,10 @@ export default {
         if (!process.client) {
             return;
         }
-        await this.$loadScript('turnstile', `https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&language=${this.config.locale}`);
+        await this.$loadScript(
+            'turnstile',
+            `https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&language=${this.$config.locale}`,
+        );
         setTimeout(() => {
             this.render();
         }, 500);
@@ -27,7 +30,7 @@ export default {
             window.turnstile.render(this.$el, {
                 sitekey: process.env.TURNSTILE_SITEKEY,
                 theme: this.detectDark() ? 'dark' : 'light',
-                language: this.config.locale,
+                language: this.$config.locale,
                 callback: this.solved,
             });
         },

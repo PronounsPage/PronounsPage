@@ -52,7 +52,10 @@
                     </a>
                 </li>
                 <li class="list-inline-item">
-                    <span v-for="p in source.pronouns" :class="['badge', pronounLibrary.isCanonical(p) || (config.sources.extraTypes || []).includes(p) ? 'bg-success' : 'bg-danger', 'm-1']">
+                    <span
+                        v-for="p in source.pronouns"
+                        :class="['badge', pronounLibrary.isCanonical(p) || ($config.sources.extraTypes || []).includes(p) ? 'bg-success' : 'bg-danger', 'm-1']"
+                    >
                         <Spelling :text="p" />
                     </span>
                 </li>
@@ -87,10 +90,14 @@
                     </button>
                 </p>
                 <ul v-if="versionsShown" class="clearfix">
-                    <li v-for="version in source.versions" v-if="locales[version.locale] !== undefined">
+                    <li v-for="version in source.versions" v-if="$locales[version.locale] !== undefined">
                         <h4 class="h6 mb-2">
                             <strong>
-                                <a :href="`${locales[version.locale].url}/${version.pronouns[0]}`" target="_blank" rel="noopener">{{ locales[version.locale].name }}</a>:
+                                <a
+                                    :href="`${$locales[version.locale].url}/${version.pronouns[0]}`"
+                                    target="_blank"
+                                    rel="noopener"
+                                >{{ $locales[version.locale].name }}</a>:
                             </strong>
                         </h4>
                         <Source :source="version" />

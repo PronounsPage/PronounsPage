@@ -23,7 +23,11 @@
                 </div>
 
                 <ol>
-                    <li v-for="(question, i) in config.census.questions" v-if="!hideEmpty || queue.next.writins[i.toString()] || queue.next.answers[i.toString()] && question.type === 'textarea'" :key="i">
+                    <li
+                        v-for="(question, i) in $config.census.questions"
+                        v-if="!hideEmpty || queue.next.writins[i.toString()] || queue.next.answers[i.toString()] && question.type === 'textarea'"
+                        :key="i"
+                    >
                         <p>{{ question.question }}</p>
                         <p v-if="queue.next.answers[i.toString()]" :class="question.type === 'textarea' ? 'bg-primary text-white p-2 rounded' : ''">
                             <strong>{{ queue.next.answers[i.toString()] }}</strong>

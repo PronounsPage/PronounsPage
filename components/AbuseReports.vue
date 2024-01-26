@@ -25,7 +25,7 @@
                     <ul v-if="s.el.profiles" class="small list-inline">
                         <li v-for="locale in s.el.profiles.split(',')" class="list-inline-item mt-2">
                             <LocaleLink :locale="locale" :link="`/@${s.el.susUsername}`">
-                                {{ locales[locale]?.name || locale }}
+                                {{ $locales[locale]?.name || locale }}
                             </LocaleLink>
                         </li>
                     </ul>
@@ -103,7 +103,7 @@ export default {
             });
         },
         canBeInQueue(report) {
-            return report.profiles && report.profiles.split(',').includes(this.config.locale);
+            return report.profiles && report.profiles.split(',').includes(this.$config.locale);
         },
         startQueue(report) {
             localStorage.setItem('moderationQueue', [...new Set(this.abuseReports.filter((r) => this.canBeInQueue(r)).map((r) => r.susUsername))]);

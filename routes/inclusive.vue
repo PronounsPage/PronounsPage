@@ -31,7 +31,7 @@ export default {
         });
     },
     mounted() {
-        this.handleHash(this.config.inclusive.hashNamespace || '', (filter) => {
+        this.handleHash(this.$config.inclusive.hashNamespace || '', (filter) => {
             this.$refs.inclusivedictionary.setFilter(filter);
         });
     },

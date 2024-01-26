@@ -1,5 +1,8 @@
 <template>
-    <section v-if="config.calendar && config.calendar.enabled && events !== undefined" class="alert alert-light border">
+    <section
+        v-if="$config.calendar && $config.calendar.enabled && events !== undefined"
+        class="alert alert-light border"
+    >
         <div class="d-flex flex-column-reverse flex-md-row justify-content-between">
             <p class="h3">
                 <Icon v="calendar-star" />
@@ -14,7 +17,7 @@
                 <CalendarEvent :key="event.name" :event="event" />
             </li>
         </ul>
-        <nuxt-link v-if="link" :to="`/${config.calendar.route}`" class="small">
+        <nuxt-link v-if="link" :to="`/${$config.calendar.route}`" class="small">
             <Icon v="angle-right" />
             <T>calendar.headerLong</T>
         </nuxt-link>

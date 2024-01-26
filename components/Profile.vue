@@ -9,7 +9,7 @@
                             @{{ user.username }}
                         </h2>
                         <p v-if="user.team || profile.teamName || profile.footerName" class="mb-2">
-                            <nuxt-link :to="`/${config.contact.team.route}`" class="badge bg-primary text-white">
+                            <nuxt-link :to="`/${$config.contact.team.route}`" class="badge bg-primary text-white">
                                 <Icon v="collective-logo.svg" class="inverted" />
                                 <T>contact.team.member</T>
                             </nuxt-link>
@@ -90,13 +90,16 @@
                             :escape="false"
                             :markdown="profile.markdown"
                             :pronunciation="s.el.pronunciation"
-                            :link="config.locale === 'tok' && config.pronouns.enabled ? `${config.pronouns.prefix}/${s.el.value}` : null"
+                            :link="$config.locale === 'tok' && $config.pronouns.enabled ? `${$config.pronouns.prefix}/${s.el.value}` : null"
                             :custom-opinions="profile.opinions"
                         />
                     </template>
                 </ExpandableList>
             </div>
-            <div v-if="profile.pronouns.length && config.pronouns.enabled" :class="['col-6', mainRowCount === 3 ? 'col-lg-4' : 'col-lg-6']">
+            <div
+                v-if="profile.pronouns.length && $config.pronouns.enabled"
+                :class="['col-6', mainRowCount === 3 ? 'col-lg-4' : 'col-lg-6']"
+            >
                 <h3>
                     <Icon v="tags" />
                     <T>profile.pronouns</T>
@@ -104,7 +107,12 @@
 
                 <ExpandableList :values="pronounOpinions" :limit="16" class="list-unstyled" :is-static="isStatic" :expand="expandLinks">
                     <template #default="s">
-                        <Opinion :word="typeof s.el.pronoun === 'string' ? s.el.pronoun : s.el.pronoun.name(glue)" :opinion="s.el.opinion" :link="`${config.pronouns.prefix || ''}/${s.el.link}`" :custom-opinions="profile.opinions" />
+                        <Opinion
+                            :word="typeof s.el.pronoun === 'string' ? s.el.pronoun : s.el.pronoun.name(glue)"
+                            :opinion="s.el.opinion"
+                            :link="`${$config.pronouns.prefix || ''}/${s.el.link}`"
+                            :custom-opinions="profile.opinions"
+                        />
                     </template>
                 </ExpandableList>
             </div>
@@ -184,6 +192,7 @@ import spelling from '../plugins/spelling.js';
 import mainPronoun from '../plugins/mainPronoun.js';
 import ClientOnly from 'vue-client-only';
 import { calendar } from '../src/calendar/calendar.js';
+import { buildImageUrl } from '../src/helpers.js';
 
 export default {
     components: { ClientOnly },
@@ -230,7 +239,7 @@ export default {
             if (this.profile.names.length) {
                 c++;
             }
-            if (this.profile.pronouns.length && this.config.pronouns.enabled) {
+            if (this.profile.pronouns.length && this.$config.pronouns.enabled) {
                 c++;
             }
             if (this.profile.links.length) {
@@ -248,6 +257,7 @@ export default {
             ]);
         },
     },
+    methods: { buildImageUrl },
 };
 </script>
 

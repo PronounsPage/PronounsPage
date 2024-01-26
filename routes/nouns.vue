@@ -16,7 +16,7 @@
         <AdPlaceholder :phkey="['content-0', 'content-mobile-0']" />
 
         <NounsExtra>
-            <details v-if="config.nouns.collapsable" ref="dictionarywrapper" class="border mb-3">
+            <details v-if="$config.nouns.collapsable" ref="dictionarywrapper" class="border mb-3">
                 <summary class="bg-light p-3" @click="$refs.collapsabledictionary.loadNouns()">
                     <h4 class="h5 d-inline">
                         <Icon v="book" />
@@ -48,7 +48,7 @@ export default {
         });
     },
     mounted() {
-        this.handleHash(this.config.nouns.hashNamespace || '', (filter) => {
+        this.handleHash(this.$config.nouns.hashNamespace || '', (filter) => {
             if (this.$refs.dictionarywrapper) {
                 this.$refs.dictionarywrapper.open = true;
                 this.$refs.collapsabledictionary.setFilter(filter);

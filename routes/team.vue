@@ -105,11 +105,11 @@
                     <template v-if="locale === ''">
                         <T>contact.team.upcoming</T>
                     </template>
-                    <template v-else-if="locale === config.locale">
-                        {{ locales[locale].name }}
+                    <template v-else-if="locale === $config.locale">
+                        {{ $locales[locale].name }}
                     </template>
-                    <a v-else :href="locales[locale].url">
-                        {{ locales[locale].name }}
+                    <a v-else :href="$locales[locale].url">
+                        {{ $locales[locale].name }}
                     </a>
                 </h4>
                 <ul class="list-unstyled member-list">
@@ -158,7 +158,7 @@ export default {
                     continue;
                 }
                 for (const member of this.membersByLocale[locale]) {
-                    if (member.locale === this.config.locale && member.credentials !== null) {
+                    if (member.locale === this.$config.locale && member.credentials !== null) {
                         r.push(member);
                     }
                 }

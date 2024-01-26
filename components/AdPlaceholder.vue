@@ -1,6 +1,6 @@
 <template>
     <div
-        v-if="config.ads && config.ads.enabled && active"
+        v-if="$config.ads && $config.ads.enabled && active"
         :class="[adPlaceholdersVisible ? 'ad-placeholder-preview' : '']"
         :style="adConfig?.sticky ? 'height: 100%' : null"
     >

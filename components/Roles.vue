@@ -1,6 +1,6 @@
 <template>
     <form v-if="$isGranted('*')">
-        <ListInput v-slot="s" v-model="roles" :prototype="{ locale: config.locale, area: '*' }">
+        <ListInput v-slot="s" v-model="roles" :prototype="{ locale: $config.locale, area: '*' }">
             <select v-model="s.val.locale" class="form-control">
                 <option v-for="l in allLocales" :value="l">
                     {{ l }}

@@ -22,17 +22,17 @@
                         <strong><T>names.usage</T><T>quotation.colon</T></strong>
                         {{ name.usage }}
                     </li>
-                    <li v-if="config.names.legally && name.legally" class="mb-2">
+                    <li v-if="$config.names.legally && name.legally" class="mb-2">
                         <Icon v="file-contract" />
                         <strong><T>names.legally</T><T>quotation.colon</T></strong>
                         {{ name.legally }}
                     </li>
-                    <li v-if="config.names.count" class="mb-2">
+                    <li v-if="$config.names.count" class="mb-2">
                         <Icon v="users" />
                         <strong><T>names.count</T><T>quotation.colon</T></strong>
                         <NameCount :name="name.name" />
                     </li>
-                    <li v-if="config.names.namedays && name.namedays.length">
+                    <li v-if="$config.names.namedays && name.namedays.length">
                         <Icon v="glass-cheers" />
                         <strong><T>names.namedays</T><T>quotation.colon</T></strong>
                         {{ namedaysString(name) }}

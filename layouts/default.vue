@@ -48,9 +48,9 @@ export default {
     mixins: [dark],
     data() {
         return {
-            requiresLogin: this.config.locale !== '_' && (
-                !this.locales[this.config.locale] ||
-                    !this.locales[this.config.locale].published ||
+            requiresLogin: this.$config.locale !== '_' && (
+                !this.$locales[this.$config.locale] ||
+                    !this.$locales[this.$config.locale].published ||
                     process.env.NODE_ENV === 'test' ||
                     process.env.BASE_URL.includes('test.pronouns.page')
             ),
@@ -67,7 +67,7 @@ export default {
                 }
             }
 
-            return this.config.ads?.enabled && process.env.NODE_ENV !== 'development';
+            return this.$config.ads?.enabled && process.env.NODE_ENV !== 'development';
         },
         testerPasswordValid() {
             return this.testerPasswordCookie && md5(this.testerPasswordCookie) === TESTER_PASSWORD_HASH;

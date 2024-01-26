@@ -91,9 +91,9 @@
                                 </td>
                                 <td>
                                     <ul class="list-unstyled">
-                                        <li v-for="locale in s.el.profiles" v-if="locales[locale]">
+                                        <li v-for="locale in s.el.profiles" v-if="$locales[locale]">
                                             <LocaleLink :link="`/@${s.el.username}`" :locale="locale">
-                                                {{ locales[locale].name }}
+                                                {{ $locales[locale].name }}
                                             </LocaleLink>
                                         </li>
                                     </ul>
@@ -184,7 +184,7 @@ export default {
             const { token } = await this.$axios.$get(`/admin/impersonate/${encodeURIComponent(email)}`);
             this.$cookies.set('impersonator', this.$cookies.get('token'));
             this.$cookies.set('token', token);
-            await this.$router.push(`/${this.config.user.route}`);
+            await this.$router.push(`/${this.$config.user.route}`);
             setTimeout(() => window.location.reload(), 500);
         },
         async erasure(id, email) {

@@ -1,5 +1,5 @@
 <template>
-    <footer v-if="config.header" class="bg-light border-top shadow mt-5">
+    <footer v-if="$config.header" class="bg-light border-top shadow mt-5">
         <div class="container-wide py-5">
             <AdPlaceholder phkey="footer" class="mb-3" />
             <div class="row">
@@ -33,7 +33,7 @@
                         <T>contact.contribute.header</T><T>quotation.colon</T>
                     </p>
                     <ul class="list-unstyled mb-4">
-                        <li v-if="!config.disableTranslationProposals" class="mb-2">
+                        <li v-if="!$config.disableTranslationProposals" class="mb-2">
                             <a href="#" @click.prevent="translationMode">
                                 <Icon v="language" />
                                 <T>translationMode.action</T>
@@ -57,7 +57,7 @@
                                 <T>contact.contribute.design.header</T>
                             </nuxt-link>
                         </li>
-                        <li v-if="config.ads && config.ads.enabled && $isGranted()" class="mb-2">
+                        <li v-if="$config.ads && $config.ads.enabled && $isGranted()" class="mb-2">
                             <a href="#" @click.prevent="toggleAds">
                                 <Icon v="ad" />
                                 [admins]
@@ -65,7 +65,7 @@
                                 <span v-else>Enable ads</span>
                             </a>
                         </li>
-                        <li v-if="config.ads && config.ads.enabled && $isGranted('*')" class="mb-2">
+                        <li v-if="$config.ads && $config.ads.enabled && $isGranted('*')" class="mb-2">
                             <a href="#" @click.prevent="$store.commit('toggleAdPlaceholdersVisible')">
                                 <Icon v="ad" />
                                 [admins]
@@ -120,13 +120,13 @@
                     </p>
                     <ul class="list-unstyled mb-4">
                         <li class="mb-2">
-                            <nuxt-link :to="`/${config.user.termsRoute}`">
+                            <nuxt-link :to="`/${$config.user.termsRoute}`">
                                 <Icon v="gavel" />
                                 <T>terms.header</T>
                             </nuxt-link>
                         </li>
                         <li class="mb-2">
-                            <nuxt-link :to="`/${config.user.privacyRoute}`">
+                            <nuxt-link :to="`/${$config.user.privacyRoute}`">
                                 <Icon v="user-secret" />
                                 <T>privacy.header</T>
                             </nuxt-link>
@@ -146,7 +146,7 @@
                     </p>
                     <ul class="list-unstyled mb-4">
                         <li class="mb-2">
-                            <nuxt-link v-if="config.api !== null" to="/api">
+                            <nuxt-link v-if="$config.api !== null" to="/api">
                                 <Icon v="laptop-code" />
                                 <T>api.header</T>
                             </nuxt-link>
@@ -195,7 +195,7 @@ export default {
     data() {
         return {
             links: groupBy(
-                [...getContactLinks(this.config, this.$translator), ...getSocialLinks(this.config)],
+                [...getContactLinks(this.$config, this.$translator), ...getSocialLinks(this.$config)],
                 (l) => l.group,
             ),
             supportLinks: [...getSupportLinks(this.$translator)],
