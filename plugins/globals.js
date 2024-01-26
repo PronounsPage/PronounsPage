@@ -1,15 +1,19 @@
 import Vue from 'vue';
-import translator from '../src/translator.js';
+import { Translator } from '../src/translator.js';
 import config from '../data/config.suml';
 import { buildDict } from '../src/helpers.js';
 import { DateTime, Settings } from 'luxon';
 import { decodeTime } from 'ulid';
+
+import translations from '../data/translations.suml';
+import baseTranslations from '../locale/_base/translations.suml';
 
 export default ({ app, store }) => {
     Vue.prototype.$eventHub = new Vue();
 
     Vue.prototype.$base = process.env.BASE_URL;
 
+    const translator = new Translator(translations, baseTranslations, config);
     Vue.prototype.$translator = translator;
     Vue.prototype.$t = (key, params = {}, warn = false) => translator.translate(key, params, warn);
     Vue.prototype.$te = (key, fallback = false) => {

@@ -1,4 +1,4 @@
-import { buildDict, buildList, capitalise, escapePronunciationString } from './helpers.js';
+import { buildDict, buildList, capitalise, escapeControlSymbols, escapePronunciationString } from './helpers.js';
 import MORPHEMES from '../data/pronouns/morphemes.js';
 
 const config = process.env.CONFIG || global.config;
@@ -295,6 +295,8 @@ const escape = (s) => {
 };
 
 export class Pronoun {
+    static DESCRIPTION_MAXLENGTH = 64;
+
     constructor(canonicalName, description, normative, morphemes, plural, pluralHonorific, aliases = [], history = '', pronounceable = true, thirdForm = null, smallForm = null, sourcesInfo = null) {
         this.canonicalName = canonicalName;
         this.description = description || '';
@@ -305,7 +307,7 @@ export class Pronoun {
             if (!morphemes.hasOwnProperty(m)) {
                 continue;
             }
-            const [morpheme, pronunciation] = morphemes[m] ? morphemes[m].split('|') : [null, null];
+            const [morpheme, pronunciation] = typeof morphemes[m] === 'string' ? morphemes[m].split('|') : [null, null];
             this.morphemes[m] = morpheme;
             this.pronunciations[m] = pronunciation;
         }
@@ -403,17 +405,13 @@ export class Pronoun {
             morpheme = morpheme.substring(1);
         }
 
-        if (!this.morphemes[morpheme]) {
+        if (this.morphemes[morpheme] === null) {
             return null;
         }
 
         const options = this.morphemes[morpheme].split('&');
 
         const result = options[counter % options.length];
-        if (result === '') {
-            return null;
-        }
-
         return capital ? capitalise(result) : result;
     }
 
@@ -469,16 +467,41 @@ export class Pronoun {
         return this.toArray().join(',');
     }
 
-    toStringSlashes() {
-        if (!config.pronouns.slashes || this.description) {
+    toStringSlashes(translator) {
+        if (!config.pronouns.slashes) {
             return null;
         }
 
+        let chunks;
         if (Array.isArray(config.pronouns.slashes)) {
-            return config.pronouns.slashes.map((m) => this.morphemes[m]).join('/');
+            chunks = config.pronouns.slashes.map((m) => this.morphemes[m]);
+        } else {
+            chunks = Object.values(this.morphemes);
+        }
+        chunks = chunks.map((chunk) => {
+            if (chunk === null) {
+                return '~';
+            } else if (chunk === '') {
+                // use an extra space because double slashes get replaced by a single one during a request
+                return ' ';
+            } else {
+                return escapeControlSymbols(chunk);
+            }
+        });
+
+        if (this.plural[0]) {
+            chunks.push(`:${translator.translate('pronouns.slashes.plural')}`);
+        }
+        if (this.pluralHonorific[0]) {
+            chunks.push(`:${translator.translate('pronouns.slashes.pluralHonorific')}`);
+        }
+        if (this.description) {
+            const escapedDescription = escapeControlSymbols(this.description);
+            chunks.push(`:${translator.translate('pronouns.slashes.description')}=${escapedDescription}`);
         }
 
-        return Object.values(this.morphemes).join('/');
+        // encode a trailing space so that it does not get removed during a request
+        return chunks.join('/').replace(/ $/, encodeURI(' '));
     }
 
     static from(data) {
@@ -557,7 +580,7 @@ export class Pronoun {
 
         if (data.length !== MORPHEMES.length + extraFields ||
             data[0].length === 0 ||
-            data[data.length - 1].length > 64 ||
+            data[data.length - 1].length > Pronoun.DESCRIPTION_MAXLENGTH ||
             data.slice(1, data.length - extraFields).filter((s) => s.length > 24).length
         ) {
             return null;
@@ -569,7 +592,7 @@ export class Pronoun {
         }
 
         return new Pronoun(
-            m[MORPHEMES[0]],
+            `${m[MORPHEMES[0]]}/${m[MORPHEMES[1]]}`,
             data[data.length - 1],
             false,
             m,

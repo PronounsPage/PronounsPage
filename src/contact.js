@@ -1,5 +1,3 @@
-import translator from './translator.js';
-
 export const contact = {
     all: {
         email: {
@@ -110,26 +108,28 @@ const AVATARS = {
     calendar: 'calendarqueer.png',
 };
 
-const supportLinks = {
-    all: {
-        bank: {
-            icon: 'money-check-alt',
-            url: 'https://bunq.me/PronounsPage',
-            headline: translator.translate('support.bankAccount'),
-            // tooltip: translator.translate('support.bankAccountOwner'),
+const supportLinks = (translator) => {
+    return {
+        all: {
+            bank: {
+                icon: 'money-check-alt',
+                url: 'https://bunq.me/PronounsPage',
+                headline: translator.translate('support.bankAccount'),
+                // tooltip: translator.translate('support.bankAccountOwner'),
+            },
+            kofi: {
+                icon: 'coffee',
+                url: 'https://ko-fi.com/radajezykaneutralnego',
+                headline: 'Ko-Fi',
+            },
+            paypal: {
+                icon: 'paypal',
+                iconSet: 'b',
+                url: 'https://paypal.me/RJNeutralnego',
+                headline: 'PayPal',
+            },
         },
-        kofi: {
-            icon: 'coffee',
-            url: 'https://ko-fi.com/radajezykaneutralnego',
-            headline: 'Ko-Fi',
-        },
-        paypal: {
-            icon: 'paypal',
-            iconSet: 'b',
-            url: 'https://paypal.me/RJNeutralnego',
-            headline: 'PayPal',
-        },
-    },
+    };
 };
 
 function* getLink(links, group) {
@@ -151,7 +151,7 @@ function* getLink(links, group) {
     }
 }
 
-export function* getContactLinks(config) {
+export function* getContactLinks(config, translator) {
     if (config.faq.enabled) {
         yield {
             url: `/${config.faq.route}`,
@@ -178,6 +178,6 @@ export function* getSocialLinks(config) {
     yield* getLink(socialLinks, 'shop');
 }
 
-export function* getSupportLinks() {
-    yield* getLink(supportLinks, 'all');
+export function* getSupportLinks(translator) {
+    yield* getLink(supportLinks(translator), 'all');
 }

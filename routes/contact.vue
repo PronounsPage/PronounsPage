@@ -97,7 +97,10 @@ import { getContactLinks, getSocialLinks } from '../src/contact.js';
 export default {
     data() {
         return {
-            links: groupBy([...getContactLinks(this.config), ...getSocialLinks(this.config)], (l) => l.group),
+            links: groupBy(
+                [...getContactLinks(this.config, this.$translator), ...getSocialLinks(this.config)],
+                (l) => l.group,
+            ),
         };
     },
     head() {

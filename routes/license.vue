@@ -19,7 +19,7 @@ import parseMarkdown from '../src/parseMarkdown.js';
 
 export default {
     async asyncData() {
-        return parseMarkdown((await import('../LICENSE.md')).default);
+        return parseMarkdown((await import('../LICENSE.md')).default, this.$translator);
     },
     head() {
         return head({

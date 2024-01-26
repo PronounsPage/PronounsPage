@@ -1,10 +1,7 @@
 import { deepGet } from './helpers.js';
-import config from '../data/config.suml';
-import translations from '../data/translations.suml';
-import baseTranslations from '../locale/_base/translations.suml';
 import { listMissingTranslations } from './missingTranslations.js';
 
-class Translator {
+export class Translator {
     constructor(translations, baseTranslations, config) {
         this.translations = translations;
         this.baseTranslations = baseTranslations;
@@ -58,5 +55,3 @@ class Translator {
         return listMissingTranslations(this.translations, this.baseTranslations, this.config);
     }
 }
-
-export default new Translator(translations, baseTranslations, config);

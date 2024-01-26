@@ -11,7 +11,6 @@
 </template>
 
 <script>
-import translator from '../src/translator.js';
 import { mapState } from 'vuex';
 
 export default {
@@ -34,8 +33,8 @@ export default {
         },
         txt() {
             return this.modified
-                ? translator.applyParams(this.translationChanges[this.key], this.params || {})
-                : translator.translate(this.key, this.params || {});
+                ? this.$translator.applyParams(this.translationChanges[this.key], this.params || {})
+                : this.$translator.translate(this.key, this.params || {});
         },
     },
     methods: {
@@ -47,12 +46,12 @@ export default {
             e.preventDefault();
             e.stopPropagation();
 
-            const base = translator.get(this.key, false, true);
+            const base = this.$translator.get(this.key, false, true);
 
             const newValue = await this.$editor(
                 this.modified
                     ? this.translationChanges[this.key]
-                    : translator.get(this.key),
+                    : this.$translator.get(this.key),
                 {
                     icon: 'language',
                     header: this.key,
@@ -69,7 +68,7 @@ export default {
             );
 
             if (newValue !== undefined) {
-                this.$store.commit('translate', { key: this.key, newValue });
+                this.$store.commit('translate', { translator: this.$translator, key: this.key, newValue });
                 this.$cookies.set('translations', this.$store.state.translationChanges);
             }
         },

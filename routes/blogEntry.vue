@@ -34,7 +34,8 @@ import Columnist from 'avris-columnist';
 
 export default {
     async asyncData({ route }) {
-        return parseMarkdown((await import(`../data/blog/${route.params.slug || route.meta[0].slug}.md`)).default);
+        const content = (await import(`../data/blog/${route.params.slug || route.meta[0].slug}.md`)).default;
+        return parseMarkdown(content, this.$translator);
     },
     data() {
         return {

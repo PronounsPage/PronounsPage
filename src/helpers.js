@@ -268,6 +268,22 @@ const escapeChars = {
 
 export const escapeHtml = (text) => text.replace(/[&<>"]/g, (tag) => escapeChars[tag] || tag);
 
+export const escapeControlSymbols = (text) => {
+    if (text === null) {
+        return null;
+    }
+    // a backtick is used because browsers replace backslashes
+    // with forward slashes if they are not url-encoded
+    return text.replaceAll(/[`&/|,]/g, '`$&');
+};
+
+export const unescapeControlSymbols = (text) => {
+    if (text === null) {
+        return null;
+    }
+    return text.replaceAll(/`(.)/g, '$1');
+};
+
 export const escapePronunciationString = (text) => {
     return text.replaceAll('\\', '\\\\')
         .replaceAll('/', '\\/');

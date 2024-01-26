@@ -130,7 +130,7 @@ export default {
         const key = this.getPronounKeyFromUrl();
 
         const selectedPronoun = this.config.pronouns.enabled && key
-            ? buildPronoun(pronouns, key)
+            ? buildPronoun(pronouns, key, this.$translator)
             : null;
 
         return {

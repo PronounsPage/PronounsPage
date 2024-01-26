@@ -1,6 +1,57 @@
 import { describe, expect, test } from '@jest/globals';
 
-import { convertPronunciationStringToSsml, escapePronunciationString } from '../src/helpers.js';
+import {
+    escapeControlSymbols,
+    unescapeControlSymbols,
+    convertPronunciationStringToSsml,
+    escapePronunciationString,
+} from '../src/helpers.js';
+
+const controlSymbols = [
+    {
+        description: 'slashes',
+        unescaped: 'w/o n/A',
+        escaped: 'w`/o n`/A',
+    },
+    {
+        description: 'ampersands',
+        unescaped: 'me & you',
+        escaped: 'me `& you',
+    },
+    {
+        description: 'backticks',
+        unescaped: '`code` in markdown',
+        escaped: '``code`` in markdown',
+    },
+    {
+        description: 'commas',
+        unescaped: 'me, you',
+        escaped: 'me`, you',
+    },
+    {
+        description: 'pipes',
+        unescaped: '0 | 1',
+        escaped: '0 `| 1',
+    },
+];
+
+describe('when escaping control symbols', () => {
+    test('safely handles null', () => {
+        expect(escapeControlSymbols(null)).toBeNull();
+    });
+    test.each(controlSymbols)('$description get escaped with `', ({ unescaped, escaped }) => {
+        expect(escapeControlSymbols(unescaped)).toBe(escaped);
+    });
+});
+
+describe('when unescaping control symbols', () => {
+    test('safely handles null', () => {
+        expect(unescapeControlSymbols(null)).toBeNull();
+    });
+    test.each(controlSymbols)('$description get unescaped', ({ unescaped, escaped }) => {
+        expect(unescapeControlSymbols(escaped)).toBe(unescaped);
+    });
+});
 
 describe('when escaping pronunciation', () => {
     test.each([

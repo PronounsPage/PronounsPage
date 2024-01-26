@@ -194,8 +194,11 @@ import { groupBy } from '../src/helpers.js';
 export default {
     data() {
         return {
-            links: groupBy([...getContactLinks(this.config), ...getSocialLinks(this.config)], (l) => l.group),
-            supportLinks: [...getSupportLinks()],
+            links: groupBy(
+                [...getContactLinks(this.config, this.$translator), ...getSocialLinks(this.config)],
+                (l) => l.group,
+            ),
+            supportLinks: [...getSupportLinks(this.$translator)],
             versionFrontend: process.env.VERSION,
             versionBackend: undefined,
             adsVisible: false,

@@ -63,6 +63,22 @@ export function listMissingTranslations(translations, baseTranslations, config) 
             return false;
         }
 
+        if (!config.pronouns.slashes && keyMatches('pronouns.slashes.')) {
+            return false;
+        }
+
+        if (!config.pronouns.plurals && keyMatches(
+            'pronouns.plural',
+            'pronouns.slashes.plural',
+            'pronouns.slashes.pluralHonorific',
+        )) {
+            return false;
+        }
+
+        if (!config.pronouns.honorifics && keyMatches('pronouns.slashes.pluralHonorific')) {
+            return false;
+        }
+
         if (!config.pronouns.comprehensive && keyMatches('pronouns.comprehensive.')) {
             return false;
         }
