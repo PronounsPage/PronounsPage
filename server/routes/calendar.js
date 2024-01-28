@@ -1,8 +1,8 @@
 import { Router } from 'express';
-import { handleErrorAsync, clearLinkedText } from '../../src/helpers.js';
+import { handleErrorAsync, clearLinkedText } from '../../src/helpers.ts';
 import { createEvents } from 'ics';
 import { calendar } from '../../src/calendar/calendar.js';
-import { loadSuml, loadSumlFromBase } from '../loader.js';
+import { loadSuml, loadSumlFromBase } from '../loader.ts';
 import { Calendar, Day } from '../../src/calendar/helpers.js';
 import SQL from 'sql-template-strings';
 import { normalise } from './user.js';

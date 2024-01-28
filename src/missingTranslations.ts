@@ -1,12 +1,18 @@
-import { deepGet, deepListKeys } from './helpers.js';
+import { deepGet, deepListKeys } from './helpers.ts';
+import type { Config } from '../locale/config.ts';
+import type { Translations } from '../locale/translations.ts';
 
 const localeSpecificFlagAlt = /flags_alt\.-(.+)-/;
 
-export function listMissingTranslations(translations, baseTranslations, config) {
+export function listMissingTranslations(
+    translations: Translations,
+    baseTranslations: Translations,
+    config: Config,
+): string[] {
     const expectedTranslations = [...deepListKeys(baseTranslations)];
 
     return expectedTranslations.filter((k) => {
-        function keyMatches(...pats) {
+        function keyMatches(...pats: string[]): boolean {
             for (const pat of pats) {
                 if (pat.endsWith('.')) {
                     if (k.startsWith(pat)) {
@@ -21,7 +27,7 @@ export function listMissingTranslations(translations, baseTranslations, config) 
             return false;
         }
 
-        function has(k) {
+        function has(k: string): boolean {
             return deepGet(translations, k) !== undefined;
         }
 

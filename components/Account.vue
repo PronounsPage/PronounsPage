@@ -242,9 +242,9 @@
 
 <script>
 import { socialProviders } from '../src/socialProviders.js';
-import { gravatar } from '../src/helpers.js';
+import { gravatar } from '../src/helpers.ts';
 import { mapState } from 'vuex';
-import { usernameRegex } from '../src/username.js';
+import { usernameRegex } from '../src/username.ts';
 
 export default {
     data() {

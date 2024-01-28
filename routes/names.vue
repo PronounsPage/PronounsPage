@@ -115,9 +115,9 @@
 </template>
 
 <script>
-import { head, buildDict } from '../src/helpers.js';
+import { head, buildDict } from '../src/helpers.ts';
 import hash from '../plugins/hash.js';
-import { Name } from '../src/classes.js';
+import { Name } from '../src/classes.ts';
 
 export default {
     mixins: [hash],

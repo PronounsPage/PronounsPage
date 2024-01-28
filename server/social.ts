@@ -1,6 +1,7 @@
 import jwt from 'jsonwebtoken';
+import type { GrantConfig, GrantResponse } from 'grant';
 
-const getAppleClientSecret = () => {
+const getAppleClientSecret = (): string => {
     const headers = {
         alg: 'ES256',
         kid: process.env.APPLE_KEY_ID,
@@ -11,14 +12,14 @@ const getAppleClientSecret = () => {
         aud: 'https://appleid.apple.com',
         sub: process.env.APPLE_CLIENT_ID,
     };
-    return jwt.sign(claims, process.env.APPLE_PRIVATE_KEY, {
+    return jwt.sign(claims, process.env.APPLE_PRIVATE_KEY!, {
         algorithm: 'ES256',
         header: headers,
         expiresIn: '180d',
     });
 };
 
-function appleIsEnabled() {
+function appleIsEnabled(): boolean {
     const conditions = [
         'APPLE_CLIENT_ID',
         'APPLE_TEAM_ID',
@@ -46,7 +47,7 @@ function appleIsEnabled() {
 
 const enableApple = appleIsEnabled();
 
-export const config = {
+export const config: GrantConfig = {
     defaults: {
         origin: process.env.BASE_URL,
         transport: 'session',
@@ -99,8 +100,19 @@ if (enableApple) {
     };
 }
 
+interface SocialProfile {
+    id: string;
+    email: string;
+    name: string;
+    username?: string;
+    avatar?: string;
+    access_token?: string | undefined;
+    access_secret?: string | undefined;
+    instance?: string;
+}
+
 export const handlers = {
-    twitter(r) {
+    twitter(r: GrantResponse): SocialProfile {
         return {
             id: r.profile.id_str,
             email: r.profile.email,
@@ -110,7 +122,7 @@ export const handlers = {
             access_secret: r.access_secret,
         };
     },
-    facebook(r) {
+    facebook(r: GrantResponse): SocialProfile {
         return {
             id: r.profile.id,
             email: r.profile.email,
@@ -120,7 +132,7 @@ export const handlers = {
             access_secret: r.access_secret,
         };
     },
-    google(r) {
+    google(r: GrantResponse): SocialProfile {
         return {
             id: r.profile.sub,
             email: r.profile.email_verified !== false ? r.profile.email : undefined,
@@ -130,7 +142,7 @@ export const handlers = {
             access_secret: r.access_secret,
         };
     },
-    discord(r) {
+    discord(r: GrantResponse): SocialProfile {
         return {
             id: r.profile.id,
             email: r.profile.email,
@@ -141,8 +153,9 @@ export const handlers = {
             access_secret: r.access_secret,
         };
     },
-    mastodon(r) {
-        const acct = `${r.profile.username}@${r.instance}`;
+    mastodon(r: GrantResponse): SocialProfile {
+        const instance = (r as { instance: string }).instance;
+        const acct = `${r.profile.username}@${instance}`;
         return {
             id: acct,
             // very possibly not really operated by the user
@@ -150,19 +163,19 @@ export const handlers = {
             name: acct,
             avatar: r.profile.avatar,
             access_token: r.access_token,
-            instance: r.instance,
+            instance,
         };
     },
-    indieauth(r) {
+    indieauth(r: GrantResponse): SocialProfile {
         return {
             id: r.profile.me,
             email: `indieauth@${r.profile.domain}`,
             name: r.profile.domain,
-            instance: r.instance,
+            instance: (r as { instance: string }).instance,
         };
     },
-    apple(r) {
-        const payload = r.jwt.id_token.payload;
+    apple(r: GrantResponse): SocialProfile {
+        const payload = r.jwt!.id_token!.payload;
         return {
             id: payload.email,
             email: payload.email_verified ? payload.email : null,
@@ -171,7 +184,7 @@ export const handlers = {
     },
 };
 
-export const lookup = {
+export const lookup: Record<string, string[]> = {
     discord: ['username', 'id'],
     facebook: ['id'],
     google: ['id'],

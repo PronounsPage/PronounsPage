@@ -1,7 +1,7 @@
 import localeInfos from '../locale/locales.ts';
 import type { LocaleDescription } from '../locale/locales.ts';
 
-export default (current: string, includeUnpublished = false): Record<string, LocaleDescription> => {
+export default (current: string | null, includeUnpublished = false): Record<string, LocaleDescription> => {
     const d: Record<string, LocaleDescription> = {};
     for (const locale of localeInfos) {
         if (locale.published || current === locale.code || includeUnpublished) {
@@ -11,7 +11,7 @@ export default (current: string, includeUnpublished = false): Record<string, Loc
 
     // hoist current to top, then published, then unpublished
     const sortedLocales: Record<string, LocaleDescription> = {};
-    if (d[current] !== undefined) {
+    if (current !== null && d[current] !== undefined) {
         sortedLocales[current] = d[current];
     }
     for (const [code, localeConfig] of Object.entries(d)) {

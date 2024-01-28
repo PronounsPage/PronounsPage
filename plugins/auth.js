@@ -1,6 +1,6 @@
 import Vue from 'vue';
-import { isGranted, parseUserJwt } from '../src/helpers.js';
-import cookieSettings from '../src/cookieSettings.js';
+import { isGranted, parseUserJwt } from '../src/helpers.ts';
+import cookieSettings from '../src/cookieSettings.ts';
 
 export default ({ app, store }) => {
     const token = app.$cookies.get('token');

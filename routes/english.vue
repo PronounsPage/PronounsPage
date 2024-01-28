@@ -34,7 +34,7 @@
 
 <script>
 import EnglishTable from '../data/pronouns/EnglishTable.vue';
-import { head } from '../src/helpers.js';
+import { head } from '../src/helpers.ts';
 
 export default {
     components: { EnglishTable },

@@ -1,14 +1,19 @@
-import type { LazyDatabase } from './index.ts';
+import type { Database } from './db.ts';
 import type { Config } from '../locale/config.ts';
+import type { LocaleDescription } from '../locale/locales.ts';
+import type { Translations } from '../locale/translations.ts';
+import type { User } from '../src/user.ts';
 
 declare global {
+    type GeneratorFunc<R, Args extends unknown[]> = (...args: Args) => Generator<R>;
+
     namespace Express {
         export interface Request {
-            rawUser: any;
-            user: any | null;
-            isGranted: (area: string, locale: string) => boolean;
-            locales: Record<string, any>;
-            db: LazyDatabase;
+            rawUser: User | undefined;
+            user: User | null;
+            isGranted: (area?: string, locale?: string) => boolean;
+            locales: Record<string, LocaleDescription>;
+            db: Database;
             isUserAllowedToPost: () => Promise<boolean>;
         }
 
@@ -18,4 +23,5 @@ declare global {
     }
 
     var config: Config;
+    var translations: Translations;
 }

@@ -37,7 +37,7 @@
 import Vue from 'vue';
 import dark from '../plugins/dark.js';
 import sorter from 'avris-sorter';
-import { sleep } from '../src/helpers.js';
+import { sleep } from '../src/helpers.ts';
 import md5 from 'js-md5';
 
 // no need to be super secure, just a sign that the page is not public

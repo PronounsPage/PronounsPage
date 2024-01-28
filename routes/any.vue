@@ -64,7 +64,7 @@
 
 <script>
 import { examples, pronouns, pronounLibrary } from '../src/data.js';
-import { head } from '../src/helpers.js';
+import { head } from '../src/helpers.ts';
 
 export default {
     data() {

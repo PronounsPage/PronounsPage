@@ -4,7 +4,7 @@ import fetch from 'node-fetch';
 import { JSDOM } from 'jsdom';
 import { Day } from '../src/calendar/helpers.js';
 import fs from 'fs';
-import mailer from '../src/mailer.js';
+import mailer from '../src/mailer.ts';
 import { createEvents } from 'ics';
 
 const __dirname = new URL('.', import.meta.url).pathname;

@@ -1,6 +1,10 @@
 import nodemailer from 'nodemailer';
 import fs from 'fs';
 import Suml from 'suml';
+import type StreamTransport from 'nodemailer/lib/stream-transport/index.d.ts';
+import type { Readable } from 'stream';
+
+import type { Translations } from '../locale/translations.ts';
 
 const __dirname = new URL('.', import.meta.url).pathname;
 
@@ -8,25 +12,35 @@ const color = '#C71585';
 const logo = fs.readFileSync(`${__dirname}/../static/logo/logo-primary.svg`).toString('utf-8');
 const logoEncoded = `data:image/svg+xml,${encodeURIComponent(logo)}`;
 
-const loadSuml = (name) => new Suml().parse(fs.readFileSync(`${__dirname}/../${name}.suml`).toString());
-const translations = loadSuml('data/translations');
-const fallbackTranslations = loadSuml('locale/_base/translations');
+const loadSuml = (name: string): unknown => {
+    return new Suml().parse(fs.readFileSync(`${__dirname}/../${name}.suml`).toString());
+};
+const translations = loadSuml('data/translations') as Translations;
+const fallbackTranslations = loadSuml('locale/_base/translations') as Translations;
 
-let transport = process.env.MAILER_TRANSPORT;
+let transport: string | StreamTransport.Options = process.env.MAILER_TRANSPORT!;
 if (!transport && process.env.NODE_ENV === 'development') {
     transport = { streamTransport: true };
 }
 const transporter = nodemailer.createTransport(transport, { from: process.env.MAILER_FROM });
 
-const sendEmail = (to, subject, text = undefined, html = undefined) => {
+const sendEmail = (
+    to: string,
+    subject: string,
+    text: string | undefined = undefined,
+    html: string | undefined = undefined,
+): void => {
     transporter.sendMail({
         to,
         subject,
         text,
         html,
     }, function (err, info) {
-        if (process.env.NODE_ENV === 'development' && info.message) {
-            info.message.pipe(process.stdout);
+        if (process.env.NODE_ENV === 'development') {
+            const streamInfo = info as StreamTransport.SentMessageInfo;
+            if (streamInfo.message) {
+                (streamInfo.message as Readable).pipe(process.stdout);
+            }
         }
         if (err) {
             console.error(err);
@@ -34,11 +48,11 @@ const sendEmail = (to, subject, text = undefined, html = undefined) => {
     });
 };
 
-const findTranslation = (key) => {
+const findTranslation = (key: string) => {
     return _findTranslation(translations, key) || _findTranslation(fallbackTranslations, key);
 };
 
-const _findTranslation = (translations, key) => {
+const _findTranslation = (translations: Translations, key: string) => {
     let x = translations;
     for (const part of key.split('.')) {
         x = x[part];
@@ -53,10 +67,16 @@ const violations = findTranslation('terms.content.content.violationsExamples');
 delete violations.miscellaneous;
 const terms = `${findTranslation('terms.content.content.violations')} ${Object.values(violations).join(', ')}`;
 
+interface Template {
+    subject: string;
+    text: string;
+    html: string;
+}
 
-const templates = {
+const templates: Record<string, Template> = {
     base: {
         subject: '[[title]] » {{content}}',
+        text: '',
         html: `
             <div style="margin: 36px auto; width: 100%; max-width: {{maxwidth}}; border: 1px solid #aaa;border-radius: 8px;overflow: hidden;font-family: Nunito, Quicksand, Helvetica, sans-serif;font-size: 16px;box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .15)">
                 <div style="padding: 16px; padding-top: 10px; background: #f8f8f8; border-bottom: 1px solid #aaa;font-size: 20px;color: ${color};">
@@ -167,29 +187,33 @@ const templates = {
     },
 };
 
-const applyTemplate = (template, context, params) => {
+const applyTemplate = (
+    template: string | Template,
+    context: 'subject' | 'text' | 'html',
+    params: Record<string, string | string[] | Record<string, string>>,
+): string => {
     if (!params.maxwidth) {
         params.maxwidth = '480px';
     }
     if (typeof template === 'string') {
         template = templates[template];
     }
-    template = template[context];
+    let templateText = template[context];
 
     if (templates.base[context] !== undefined) {
-        template = templates.base[context].replace('{{content}}', template);
+        templateText = templates.base[context].replace('{{content}}', templateText);
     }
 
-    template = template.replace(/%reason%/g, '{{reason}}'); // TODO
+    templateText = templateText.replace(/%reason%/g, '{{reason}}'); // TODO
 
-    template = template.replace(/\[\[([^\]]+)]]/g, (m) => {
+    templateText = templateText.replace(/\[\[([^\]]+)]]/g, (m) => {
         return findTranslation(m.substring(2, m.length - 2));
     });
 
-    template = template.replace(/{{([^}]+)}}/g, (m) => {
+    templateText = templateText.replace(/{{([^}]+)}}/g, (m) => {
         const key = m.substring(2, m.length - 2);
         if (key.startsWith('list:')) {
-            const value = params[key.substring(5)];
+            const value = params[key.substring(5)] as string[] | Record<string, string>;
             if (Array.isArray(value)) {
                 return context === 'html'
                     ? value.map((s) => `<li>${s}</li>`).join('')
@@ -203,18 +227,18 @@ const applyTemplate = (template, context, params) => {
             }
         }
         if (key.startsWith('nl2br:')) {
-            const value = params[key.substring(6)];
+            const value = params[key.substring(6)] as string;
             return context === 'html'
                 ? value.replace(new RegExp('\\n', 'g'), '<br/>')
                 : value;
         }
-        return params[key];
+        return params[key] as string;
     });
 
-    return template;
+    return templateText;
 };
 
-export default (to, template, params = {}) => {
+export default (to: string, template: string | Template, params = {}): void => {
     sendEmail(
         process.env.MAILER_OVERWRITE || to,
         applyTemplate(template, 'subject', params),

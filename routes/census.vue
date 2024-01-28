@@ -211,7 +211,7 @@
 </template>
 
 <script>
-import { buildDict, head, shuffle } from '../src/helpers.js';
+import { buildDict, head, shuffle } from '../src/helpers.ts';
 import { DateTime } from 'luxon';
 
 export default {

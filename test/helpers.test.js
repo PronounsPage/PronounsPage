@@ -5,7 +5,7 @@ import {
     unescapeControlSymbols,
     convertPronunciationStringToSsml,
     escapePronunciationString,
-} from '../src/helpers.js';
+} from '../src/helpers.ts';
 
 const controlSymbols = [
     {

@@ -2,12 +2,12 @@ import { Router } from 'express';
 import { ulid } from 'ulid';
 import multer from 'multer';
 import { loadImage, createCanvas } from 'canvas';
-import { handleErrorAsync } from '../../src/helpers.js';
+import { handleErrorAsync } from '../../src/helpers.ts';
 import sharp from 'sharp';
 import fs from 'fs';
 import SQL from 'sql-template-strings';
 import path from 'path';
-import auditLog from '../audit.js';
+import auditLog from '../audit.ts';
 
 import awsConfig from '../aws.js';
 import S3 from 'aws-sdk/clients/s3.js';

@@ -1,6 +1,6 @@
 import Vue from 'vue';
 import { Translator } from '../src/translator.js';
-import { buildDict } from '../src/helpers.js';
+import { buildDict } from '../src/helpers.ts';
 import { DateTime, Settings } from 'luxon';
 import { decodeTime } from 'ulid';
 

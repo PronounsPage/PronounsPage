@@ -1,6 +1,6 @@
 import './src/dotenv.js';
 
-import { loadSuml } from './server/loader.js';
+import { loadSuml } from './server/loader.ts';
 import autoprefixer from 'autoprefixer';
 import fs from 'fs';
 import path from 'path';
@@ -9,12 +9,14 @@ import type { NuxtConfig } from '@nuxt/types';
 import type { IncomingMessage } from 'connect';
 import type { ServerResponse } from 'http';
 import type { Plugin as PostcssPlugin } from 'postcss';
-import { buildDict, buildList } from './src/helpers.js';
+import { buildDict, buildList } from './src/helpers.ts';
 import buildLocaleList from './src/buildLocaleList.ts';
 import formatError from './src/error.js';
+import type { Config } from './locale/config.ts';
+import type { Translations } from './locale/translations.ts';
 
-const config = loadSuml('config');
-const translations = loadSuml('translations');
+const config = loadSuml('config') as Config;
+const translations = loadSuml('translations') as Translations;
 
 const locale = config.locale;
 const locales = buildLocaleList(locale);
@@ -55,7 +57,7 @@ const allVersionsUrls = buildList(function*() {
 });
 process.env.ALL_LOCALES_URLS = allVersionsUrls.join(',');
 
-const buildFlags = () => {
+const buildFlags = (): Record<string, string> => {
     const flags: [string, string][] = [];
     for (const flag of fs.readdirSync(`${__dirname}/static/flags/`)) {
         let flagDisplay = flag
@@ -471,7 +473,7 @@ const nuxtConfig: NuxtConfig = {
     hooks: {
         render: {
             errorMiddleware(app) {
-                app.use((err: any, req: IncomingMessage, res: ServerResponse, next: (err?: any) => void) => {
+                app.use((err: unknown, req: IncomingMessage, res: ServerResponse, next: (err?: unknown) => void) => {
                     if (err) {
                         console.error(formatError(err, req));
                     }

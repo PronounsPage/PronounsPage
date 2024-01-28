@@ -1,6 +1,6 @@
 <script>
 import spelling from '../plugins/spelling.js';
-import { escapeHtml } from '../src/helpers.js';
+import { escapeHtml } from '../src/helpers.ts';
 import { safeInlineMarkdown } from '../src/simpleMarkdown.js';
 
 export default {

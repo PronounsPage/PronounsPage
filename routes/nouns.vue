@@ -33,7 +33,7 @@
 </template>
 
 <script>
-import { head } from '../src/helpers.js';
+import { head } from '../src/helpers.ts';
 import NounsNav from '../data/nouns/NounsNav.vue';
 import NounsExtra from '../data/nouns/NounsExtra.vue';
 import hash from '../plugins/hash.js';

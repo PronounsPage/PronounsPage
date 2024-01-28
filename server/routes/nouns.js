@@ -2,11 +2,11 @@ import { Router } from 'express';
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 import { createCanvas, loadImage, registerFont } from 'canvas';
-import { loadSuml } from '../loader.js';
-import { clearKey, handleErrorAsync, isTroll } from '../../src/helpers.js';
+import { loadSuml } from '../loader.ts';
+import { clearKey, handleErrorAsync, isTroll } from '../../src/helpers.ts';
 import { caches } from '../../src/cache.js';
 import { registerLocaleFont } from '../localeFont.js';
-import auditLog from '../audit.js';
+import auditLog from '../audit.ts';
 
 const translations = loadSuml('translations');
 

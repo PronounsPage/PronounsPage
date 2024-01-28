@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { handleErrorAsync } from '../../src/helpers.js';
+import { handleErrorAsync } from '../../src/helpers.ts';
 import buildLocaleList from '../../src/buildLocaleList.ts';
 import fs from 'fs';
 

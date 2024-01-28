@@ -1,6 +1,6 @@
-import { Pronoun } from './classes.js';
+import { Pronoun } from './classes.ts';
 import Compressor from './compressor.js';
-import { buildDict, isEmoji, unescapeControlSymbols } from './helpers.js';
+import { buildDict, isEmoji, unescapeControlSymbols } from './helpers.ts';
 import MORPHEMES from '../data/pronouns/morphemes.js';
 
 export const addAliasesToPronouns = (pronouns) => {

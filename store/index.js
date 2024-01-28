@@ -1,4 +1,4 @@
-import { buildDict, parseUserJwt } from '../src/helpers.js';
+import { buildDict, parseUserJwt } from '../src/helpers.ts';
 
 export const state = () => ({
     token: null,

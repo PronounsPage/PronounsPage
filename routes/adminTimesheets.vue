@@ -139,7 +139,7 @@
 </template>
 
 <script>
-import { head } from '../src/helpers.js';
+import { head } from '../src/helpers.ts';
 import { DateTime } from 'luxon';
 import gm from 'avris-generator';
 import { min, max, closed, MONTHS, AREAS, TRANSFER_METHODS } from '../src/timesheets.js';

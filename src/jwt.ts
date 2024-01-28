@@ -1,29 +1,33 @@
 import jwt from 'jsonwebtoken';
 import fs from 'fs';
+import type { JwtPayload } from 'jsonwebtoken';
 
 const __dirname = new URL('.', import.meta.url).pathname;
 
 class Jwt {
-    constructor(privateKey, publicKey) {
+    private readonly privateKey: Buffer;
+    private readonly publicKey: Buffer;
+
+    constructor(privateKey: fs.PathOrFileDescriptor, publicKey: fs.PathOrFileDescriptor) {
         this.privateKey = fs.readFileSync(privateKey);
         this.publicKey = fs.readFileSync(publicKey);
     }
 
-    sign(payload, expiresIn = '365d') {
+    sign(payload: string | object, expiresIn = '365d'): string {
         return jwt.sign(payload, this.privateKey, {
             expiresIn,
             algorithm: 'RS256',
-            audience: process.env.ALL_LOCALES_URLS.split(','),
+            audience: process.env.ALL_LOCALES_URLS!.split(','),
             issuer: process.env.BASE_URL,
         });
     }
 
-    validate(token) {
+    validate(token: string): JwtPayload | string | undefined {
         try {
             return jwt.verify(token, this.publicKey, {
-                algorithm: 'RS256',
-                audience: process.env.ALL_LOCALES_URLS.split(','),
-                issuer: process.env.ALL_LOCALES_URLS.split(','),
+                algorithms: ['RS256'],
+                audience: process.env.ALL_LOCALES_URLS!.split(','),
+                issuer: process.env.ALL_LOCALES_URLS!.split(','),
             });
         } catch (e) {
             console.error(e);

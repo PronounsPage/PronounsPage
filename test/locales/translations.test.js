@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, jest, test } from '@jest/globals';
 import pathToRegexp from 'path-to-regexp';
 
-import { loadSumlFromBase } from '../../server/loader.js';
+import { loadSumlFromBase } from '../../server/loader.ts';
 import allLocales from '../../locale/locales.ts';
-import { deepGet, deepListKeys } from '../../src/helpers.js';
+import { deepGet, deepListKeys } from '../../src/helpers.ts';
 
 const baseTranslations = loadSumlFromBase('locale/_base/translations');
 const typeFlexibleKeys = new Set(['home.generator.alt']);

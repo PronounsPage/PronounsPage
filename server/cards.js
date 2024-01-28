@@ -2,7 +2,7 @@ import '../src/dotenv.js';
 
 import Pageres from 'pageres';
 import isHighLoadTime from './overload.js';
-import dbConnection from './db.js';
+import dbConnection from './db.ts';
 import allLocales from '../locale/locales.ts';
 import { ulid } from 'ulid';
 

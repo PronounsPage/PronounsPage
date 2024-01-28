@@ -1,13 +1,15 @@
-import { fallbackAvatar, gravatar, now } from '../src/helpers.js';
+import { fallbackAvatar, gravatar, now } from '../src/helpers.ts';
 import SQL from 'sql-template-strings';
+import type { Database } from './db.ts';
+import type { User } from '../src/user.ts';
 
 
-const fromPayload = (payloadJson) => {
+const fromPayload = (payloadJson: string): string => {
     const payload = JSON.parse(payloadJson);
     return payload.avatarCopy || payload.avatar;
 };
 
-export default async (db, user) => {
+export default async (db: Database, user: User): Promise<string> => {
     if (user.avatarSource && user.avatarSource.startsWith('https://')) {
         return user.avatarSource;
     } else if (user.avatarSource === 'gravatar') {
@@ -21,7 +23,7 @@ export default async (db, user) => {
             WHERE type = ${user.avatarSource}
             AND userId = ${user.id}
             AND (validUntil IS NULL OR validUntil > ${now()})
-        `);
+        `) as { payload: string };
         if (auth) {
             return fromPayload(auth.payload);
         }

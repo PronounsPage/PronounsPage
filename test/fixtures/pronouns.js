@@ -1,4 +1,4 @@
-import { Pronoun } from '../../src/classes.js';
+import { Pronoun } from '../../src/classes.ts';
 
 const he = new Pronoun(
     'he',

@@ -14,7 +14,7 @@
 </template>
 
 <script>
-import { escapePronunciationString, unescapePronunciationString } from '../src/helpers.js';
+import { escapePronunciationString, unescapePronunciationString } from '../src/helpers.ts';
 
 export default {
     props: {

@@ -1,13 +1,13 @@
 import '../src/dotenv.js';
 
-import dbConnection from './db.js';
-import { calculateStats } from '../src/stats.js';
+import dbConnection from './db.ts';
+import { calculateStats } from '../src/stats.ts';
 import buildLocaleList from '../src/buildLocaleList.ts';
 import util from 'util';
 
 const __dirname = new URL('.', import.meta.url).pathname;
 
-async function calculate() {
+async function calculate(): Promise<void> {
     const db = await dbConnection();
     const stats = await calculateStats(db, buildLocaleList(null, true), `${__dirname}/..`);
     await db.close();
@@ -15,4 +15,4 @@ async function calculate() {
     console.log(util.inspect(stats, { showHidden: false, depth: null, colors: true }));
 }
 
-calculate();
+await calculate();

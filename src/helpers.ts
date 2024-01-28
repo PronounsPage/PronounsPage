@@ -2,16 +2,22 @@ import md5 from 'js-md5';
 import { Base64 } from 'js-base64';
 import _ from 'lodash';
 import jwt from 'jsonwebtoken';
+import type { Request, Response, NextFunction } from 'express';
+import type { JwtPayload } from 'jsonwebtoken';
+import type { User } from './user.ts';
+import type { Database } from '../server/db.ts';
 
-export const buildDict = (fn, ...args) => {
-    const dict = {};
+export const buildDict = <K extends string | number | symbol, V, Args extends unknown[]>(
+    fn: GeneratorFunc<[K, V], Args>, ...args: Args
+): Record<K, V> => {
+    const dict: Record<K, V> = {} as Record<K, V>;
     for (const [key, value] of fn(...args)) {
         dict[key] = value;
     }
     return dict;
 };
 
-export const buildList = (fn, ...args) => {
+export const buildList = <V, Args extends unknown[]>(fn: GeneratorFunc<V, Args>, ...args: Args): V[] => {
     const list = [];
     for (const value of fn(...args)) {
         list.push(value);
@@ -19,8 +25,8 @@ export const buildList = (fn, ...args) => {
     return list;
 };
 
-export const deepGet = (obj, path) => {
-    let value = obj;
+export const deepGet = (obj: object, path: string): unknown => {
+    let value: any = obj;
     for (const part of path.split('.')) {
         value = value[part];
         if (value === undefined || value === null) {
@@ -31,7 +37,7 @@ export const deepGet = (obj, path) => {
     return value;
 };
 
-export function* deepListKeys(obj) {
+export function* deepListKeys(obj: object): Generator<string> {
     for (const [key, value] of Object.entries(obj)) {
         if (value instanceof Object && !Array.isArray(value)) {
             for (const subkey of deepListKeys(value)) {
@@ -43,8 +49,25 @@ export function* deepListKeys(obj) {
     }
 }
 
-export const head = ({ title, description, banner, noindex = false, keywords }) => {
-    const meta = { meta: [] };
+export interface Meta {
+    hid?: string;
+    name?: string;
+    property?: string;
+    content?: string;
+}
+export interface Head {
+    title?: string;
+    meta: Meta[];
+}
+export interface HeadParams {
+    title?: string;
+    description?: string;
+    banner?: string;
+    noindex?: boolean;
+    keywords?: string[];
+}
+export const head = ({ title, description, banner, noindex = false, keywords }: HeadParams): Head => {
+    const meta: Head = { meta: [] };
 
     if (title) {
         title = title.replace(/&#39;/g, '\'');
@@ -82,7 +105,7 @@ export const head = ({ title, description, banner, noindex = false, keywords }) 
     return meta;
 };
 
-export const clearUrl = (url) => {
+export const clearUrl = (url: string): string => {
     url = url.trim()
         .replace('http://www.', '')
         .replace('https://www.', '')
@@ -100,8 +123,8 @@ export const clearUrl = (url) => {
         url = url.substr(0, hPos);
     }
 
-    if (url.substr(url.length - 1) === '/') {
-        url = url.substr(0, url.length - 1);
+    if (url.substring(url.length - 1) === '/') {
+        url = url.substring(0, url.length - 1);
     }
 
     url = decodeURIComponent(url);
@@ -109,9 +132,14 @@ export const clearUrl = (url) => {
     return url;
 };
 
-export const buildImageUrl = (imageId, size) => `${process.env.CLOUDFRONT}/images/${imageId}-${size}.png`;
+export const buildImageUrl = (imageId: string, size: string): string => {
+    return `${process.env.CLOUDFRONT}/images/${imageId}-${size}.png`;
+};
 
-export const makeId = (length, characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789') => {
+export const makeId = (
+    length: number,
+    characters: string = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789',
+): string => {
     let result = '';
     const charactersLength = characters.length;
     for (let i = 0; i < length; i++) {
@@ -121,16 +149,20 @@ export const makeId = (length, characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghi
     return result;
 };
 
-export const fallbackAvatar = (user, size = 240) => {
+export const fallbackAvatar = (user: User, size: number = 240): string => {
     return `https://avi.avris.it/shape-${size}/${Base64.encode(user.username).replace(/\+/g, '-')
         .replace(/\//g, '_')}.png`;
 };
 
-export const gravatar = (user, size = 240) => {
+export const gravatar = (user: User, size: number = 240): string => {
     return `https://www.gravatar.com/avatar/${user.emailHash || md5(user.email)}?d=${encodeURIComponent(fallbackAvatar(user, size))}&s=${size}`;
 };
 
-export const dictToList = (dict) => {
+export interface DictEntry<K extends string | number | symbol, V> {
+    key: K;
+    value: V;
+}
+export const dictToList = <K extends string | number | symbol, V>(dict: Record<K, V>): DictEntry<K, V>[] => {
     const list = [];
     for (const key in dict) {
         if (dict.hasOwnProperty(key)) {
@@ -140,60 +172,61 @@ export const dictToList = (dict) => {
     return list;
 };
 
-export const listToDict = (list) => {
+export const listToDict = <K extends string | number | symbol, V>(list: DictEntry<K, V>[]): Record<K, V> => {
     if (Object.keys(list).length === 0) {
-        return {};
+        return {} as Record<K, V>;
     }
-    const dict = {};
+    const dict: Record<K, V> = {} as Record<K, V>;
     for (const el of list) {
         dict[el.key] = el.value;
     }
     return dict;
 };
 
-export const curry = function (func) {
-    return function curried(...args) {
-        if (args.length >= func.length) {
-            return func.apply(this, args);
-        } else {
-            return function (...args2) {
-                return curried.apply(this, args.concat(args2));
-            };
-        }
+export function curry<T, A, B, R>(func: (this: T, a: A, b: B) => R): (a: A) => (this: T, b: B) => R {
+    return function curried(a: A) {
+        return function (b: B) {
+            return func.apply(this, [a, b]);
+        };
     };
-};
+}
 
-export const capitalise = function (word) {
+export const capitalise = function (word: string): string {
     return word.substring(0, 1).toUpperCase() + word.substring(1);
 };
 
-export const camelCase = function (words) {
+export const camelCase = function (words: string[]): string {
     const text = words.map(capitalise).join('');
     return text.substring(0, 1).toLowerCase() + text.substring(1);
 };
 
-export const now = function () {
-    return parseInt(Date.now() / 1000);
+/**
+ * Gets the current timestamp in seconds.
+ */
+export const now = (): number => {
+    return Math.floor(Date.now() / 1000);
 };
 
-export const isEmoji = (char) => {
+export const isEmoji = (char: string): boolean => {
     return _.toArray(char).length === 1 && !!char.trim().match(/(?:[\u2700-\u27bf]|(?:\ud83c[\udde6-\uddff]){2}|[\ud800-\udbff][\udc00-\udfff]|[\u0023-\u0039]\ufe0f?\u20e3|\u3299|\u3297|\u303d|\u3030|\u24c2|\ud83c[\udd70-\udd71]|\ud83c[\udd7e-\udd7f]|\ud83c\udd8e|\ud83c[\udd91-\udd9a]|\ud83c[\udde6-\uddff]|\ud83c[\ude01-\ude02]|\ud83c\ude1a|\ud83c\ude2f|\ud83c[\ude32-\ude3a]|\ud83c[\ude50-\ude51]|\u203c|\u2049|[\u25aa-\u25ab]|\u25b6|\u25c0|[\u25fb-\u25fe]|\u00a9|\u00ae|\u2122|\u2139|\ud83c\udc04|[\u2600-\u26FF]|\u2b05|\u2b06|\u2b07|\u2b1b|\u2b1c|\u2b50|\u2b55|\u231a|\u231b|\u2328|\u23cf|[\u23e9-\u23f3]|[\u23f8-\u23fa]|\ud83c\udccf|\u2934|\u2935|[\u2190-\u21ff])/);
 };
 
-export const isTroll = (body) => {
+export const isTroll = (body: string): boolean => {
     return ['cipeusz', 'feminazi', 'bruksela', 'zboczeń'].some((t) => body.indexOf(t) > -1);
 };
 
-export const zip = (list, reverse) => {
+export function zip<K extends keyof unknown, V>(list: [K, V][], reverse: false): Record<K, V>;
+export function zip<K extends keyof unknown, V>(list: [V, K][], reverse: true): Record<K, V>;
+export function zip<K extends keyof unknown, V>(list: [K, V][] | [V, K][], reverse: boolean): Record<K, V> {
     return buildDict(function* () {
         for (const [k, v] of list) {
             yield reverse ? [v, k] : [k, v];
         }
-    });
-};
+    } as () => Generator<[K, V]>);
+}
 
 // https://stackoverflow.com/a/6274381/3297012
-export const shuffle = (array) => {
+export const shuffle = <T>(array: T[]): T[] => {
     const a = [...array];
     for (let i = a.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -202,14 +235,14 @@ export const shuffle = (array) => {
     return a;
 };
 
-export const randomItem = (array) => array[Math.floor(Math.random() * array.length)];
+export const randomItem = <T>(array: T[]): T => array[Math.floor(Math.random() * array.length)];
 
-export const randomNumber = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+export const randomNumber = (min: number, max: number): number => Math.floor(Math.random() * (max - min + 1)) + min;
 
 
 const RESTRICTED_AREAS = ['code', 'org', 'impersonate'];
 
-export const isGranted = (user, locale, area = '') => {
+export const isGranted = (user: Pick<User, 'roles'>, locale: string | null, area: string = ''): boolean => {
     if (area === '*') {
         return user.roles.split('|').includes('*');
     }
@@ -230,11 +263,14 @@ export const isGranted = (user, locale, area = '') => {
     return false;
 };
 
-export const handleErrorAsync = (func) => (req, res, next) => {
-    func(req, res, next).catch((error) => next(error));
+type ErrorAsyncFunction = (req: Request, res: Response, next?: NextFunction) => Promise<Response>;
+export const handleErrorAsync = (func: ErrorAsyncFunction) => {
+    return (req: Request, res: Response, next: NextFunction): void => {
+        func(req, res, next).catch((error: unknown) => next(error));
+    };
 };
 
-export const clearLinkedText = (text, quotes = true) => {
+export const clearLinkedText = (text: string, quotes: boolean = true): string => {
     text = text
         .replace(/{[^}=]+=([^}=]+)}/g, '$1')
         .replace(/{([^}=]+)}/g, '$1');
@@ -248,19 +284,19 @@ export const clearLinkedText = (text, quotes = true) => {
     return text;
 };
 
-export const sortClearedLinkedText = (items, key) => {
+export const sortClearedLinkedText = <K extends string>(items: Record<K, string>[], key: K): Record<K, string>[] => {
     items.sort((a, b) => clearLinkedText(a[key].toLowerCase()).localeCompare(clearLinkedText(b[key].toLowerCase())));
     return items;
 };
 
-export const clearKey = (key) => {
+export const clearKey = (key: string | null): string | null => {
     if (!key) {
         return null;
     }
     return key.replace(/'/g, '_').toLowerCase();
 };
 
-export const sleep = (milliseconds) => {
+export const sleep = (milliseconds: number): Promise<void> => {
     return new Promise((resolve) => setTimeout(resolve, milliseconds));
 };
 
@@ -271,9 +307,14 @@ const escapeChars = {
     '"': '&quot;',
 };
 
-export const escapeHtml = (text) => text.replace(/[&<>"]/g, (tag) => escapeChars[tag] || tag);
+export const escapeHtml = (text: string): string => {
+    for (const [character, replacement] of Object.entries(escapeChars)) {
+        text = text.replaceAll(character, replacement);
+    }
+    return text;
+};
 
-export const escapeControlSymbols = (text) => {
+export const escapeControlSymbols = (text: string | null): string | null => {
     if (text === null) {
         return null;
     }
@@ -282,24 +323,24 @@ export const escapeControlSymbols = (text) => {
     return text.replaceAll(/[`&/|,]/g, '`$&');
 };
 
-export const unescapeControlSymbols = (text) => {
+export const unescapeControlSymbols = (text: string | null): string | null => {
     if (text === null) {
         return null;
     }
     return text.replaceAll(/`(.)/g, '$1');
 };
 
-export const escapePronunciationString = (text) => {
+export const escapePronunciationString = (text: string): string => {
     return text.replaceAll('\\', '\\\\')
         .replaceAll('/', '\\/');
 };
 
-export const unescapePronunciationString = (pronunciationString) => {
+export const unescapePronunciationString = (pronunciationString: string): string => {
     return pronunciationString.replaceAll('\\/', '/')
         .replaceAll('\\\\', '\\');
 };
 
-export const convertPronunciationStringToSsml = (pronunciationString) => {
+export const convertPronunciationStringToSsml = (pronunciationString: string): string => {
     const escapedString = escapeHtml(pronunciationString);
     let ssml = '';
     let escape = false;
@@ -337,18 +378,22 @@ export const convertPronunciationStringToSsml = (pronunciationString) => {
     return `<speak>${ssml}</speak>`;
 };
 
-export class ImmutableArray extends Array {
-    sorted(a, b) {
+// TODO: Replace with ReadableArray<T> after full TypeScript migration
+export class ImmutableArray<T> extends Array<T> {
+    // NOTE(tecc): What is this function? It doesn't make sense
+    // @ts-expect-error does not validate
+    sorted(a, b): ImmutableArray<T> {
+        // @ts-expect-error does not validate
         return new ImmutableArray(...[...this].sort(a, b));
     }
 
-    randomElement() {
+    randomElement(): T {
         return this[Math.floor(Math.random() * this.length)];
     }
 
-    groupBy(m) {
-        const keys = {};
-        const grouped = new ImmutableArray();
+    groupBy(m: (element: T) => string): ImmutableArray<[string, ImmutableArray<T>]> {
+        const keys: Record<string, number> = {};
+        const grouped: ImmutableArray<[string, ImmutableArray<T>]> = new ImmutableArray();
         for (const el of this) {
             const key = m(el);
             if (!keys.hasOwnProperty(key)) {
@@ -361,16 +406,16 @@ export class ImmutableArray extends Array {
         return grouped;
     }
 
-    indexOrFallback(index, fallback) {
+    indexOrFallback(index: number, fallback: T): T {
         return this.length > index ? this[index] : fallback;
     }
 }
 
-export const groupBy = function (list, fn) {
-    const grouped = {};
+export const groupBy = <V>(list: V[], fn: (element: V) => string): Record<string, V[]> => {
+    const grouped: Record<string, V[]> = {};
     for (const el of list) {
         const key = fn(el);
-        if (!grouped.hasOwnProperty(key)) {
+        if (!Object.hasOwn(grouped, key)) {
             grouped[key] = [];
         }
         grouped[key].push(el);
@@ -379,7 +424,7 @@ export const groupBy = function (list, fn) {
     return grouped;
 };
 
-export const obfuscateEmail = (email) => {
+export const obfuscateEmail = (email: string): string | null => {
     const [username, hostname] = email.toLowerCase().split('@');
     const tld = hostname.split('.').slice(-1)
         .pop();
@@ -394,11 +439,11 @@ export const obfuscateEmail = (email) => {
 };
 
 // https://newbedev.com/dynamic-deep-setting-for-a-javascript-object
-export const deepSet = (obj, path, value) => {
+export const deepSet = (obj: object, path: string, value: unknown): void => {
     const a = path.split('.');
-    let o = obj;
+    let o: any = obj;
     while (a.length - 1) {
-        const n = a.shift();
+        const n = a.shift()!;
         if (!(n in o)) {
             o[n] = {};
         }
@@ -407,12 +452,14 @@ export const deepSet = (obj, path, value) => {
     o[a[0]] = value;
 };
 
-export const findAdmins = async (db, locale, area) => {
-    const admins = await db.all('SELECT username, email, roles, adminNotifications FROM users WHERE roles != \'\'');
+type AdminUser = Pick<User, 'username' | 'email' | 'roles' | 'adminNotifications'>;
+
+export const findAdmins = async (db: Database, locale: string, area: string): Promise<AdminUser[]> => {
+    const admins = await db.all<AdminUser>('SELECT username, email, roles, adminNotifications FROM users WHERE roles != \'\'');
     return admins.filter((admin) => isGranted(admin, locale, area));
 };
 
-export const isValidLink = (url) => {
+export const isValidLink = (url: string | URL): boolean => {
     try {
         url = new URL(url);
         return ['http:', 'https:', 'mailto:'].includes(url.protocol);
@@ -421,12 +468,12 @@ export const isValidLink = (url) => {
     }
 };
 
-export const parseUserJwt = (token) => {
+export const parseUserJwt = (token: string): string | JwtPayload | null => {
     try {
-        return jwt.verify(token, process.env.PUBLIC_KEY, {
+        return jwt.verify(token, process.env.PUBLIC_KEY!, {
             algorithms: ['RS256'],
-            audience: process.env.ALL_LOCALES_URLS.split(','),
-            issuer: process.env.ALL_LOCALES_URLS.split(','),
+            audience: process.env.ALL_LOCALES_URLS!.split(','),
+            issuer: process.env.ALL_LOCALES_URLS!.split(','),
         });
     } catch (e) {
         console.error(e);
