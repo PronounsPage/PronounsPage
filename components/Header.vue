@@ -60,19 +60,19 @@
                 </div>
             </div>
             <NounsNav
-                v-if="hoverItem && hoverItem.link === `/${$config.nouns.route}`"
+                v-if="hoverItem && hoverItem.link === `/${$config.nouns?.route}`"
                 class="mb-0 container py-5 hide-if-empty"
             />
             <LinksNav
-                v-if="hoverItem && hoverItem.link === `/${$config.links.route}`"
+                v-if="hoverItem && hoverItem.link === `/${$config.links?.route}`"
                 class="mb-0 container py-5 hide-if-empty"
             />
             <CommunityNav
-                v-if="hoverItem && hoverItem.link === `/${$config.community.route}`"
+                v-if="hoverItem && hoverItem.link === `/${$config.community?.route}`"
                 class="mb-0 container py-5 hide-if-empty"
             />
             <AccountSwitch
-                v-if="hoverItem && hoverItem.link === `/${$config.user.route}`"
+                v-if="hoverItem && hoverItem.link === `/${$config.user?.route}`"
                 class="container py-5 hide-if-empty"
                 :minimum-count="1"
             />
