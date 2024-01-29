@@ -36,7 +36,7 @@ export default ({ app, store }) => {
         if (app.$config.locale !== '_') {
             yield [app.$config.locale, process.env.LOCALES[app.$config.locale]];
         }
-        for (const [locale, localeDescription] in Object.entries(process.env.LOCALES)) {
+        for (const [locale, localeDescription] of Object.entries(process.env.LOCALES)) {
             if (locale !== app.$config.locale) {
                 yield [locale, localeDescription];
             }

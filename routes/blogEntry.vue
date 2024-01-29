@@ -33,9 +33,9 @@ import parseMarkdown from '../src/parseMarkdown.js';
 import Columnist from 'avris-columnist';
 
 export default {
-    async asyncData({ route }) {
+    async asyncData({ route, app }) {
         const content = (await import(`../data/blog/${route.params.slug || route.meta[0].slug}.md`)).default;
-        return parseMarkdown(content, this.$translator);
+        return parseMarkdown(content, app.$translator);
     },
     data() {
         return {
