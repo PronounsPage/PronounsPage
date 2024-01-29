@@ -2473,7 +2473,7 @@ census:
     route: 'spis'
     # when bumping edition, remember to also bump max birth year
     edition: '2024'
-    start: '2024-01-01T00:00:00+01:00'  # FIXME
+    start: '2024-02-01T00:00:00+01:00'
     end: '2024-02-29T23:59:59+02:00'
     relevant: ['osobą niebinarną', 'nie wiem']
     questions:
