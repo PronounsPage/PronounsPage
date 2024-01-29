@@ -325,9 +325,9 @@ export default {
     watch: {
         async q(newValue, oldValue) {
             if (this.question && this.question.conditionalOn) {
-                const conditionAnswer = this.answers[this.question.conditionalOn]
+                const conditionAnswer = this.answers[this.question.conditionalOn];
                 const conditionFullfilled = Array.isArray(conditionAnswer)
-                    ? conditionAnswer.filter(a => this.question.conditionalValue.includes(a)).length > 0
+                    ? conditionAnswer.filter((a) => this.question.conditionalValue.includes(a)).length > 0
                     : conditionAnswer === this.question.conditionalValue;
 
                 if (!conditionFullfilled) {
