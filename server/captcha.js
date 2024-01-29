@@ -6,8 +6,8 @@ export const validateCaptcha = async (token) => {
         headers: {
             'content-type': 'application/x-www-form-urlencoded',
         },
-        body: `response=${encodeURIComponent(token)}&secret=${encodeURIComponent(process.env.TURNSTILE_SECRET)}`
+        body: `response=${encodeURIComponent(token)}&secret=${encodeURIComponent(process.env.TURNSTILE_SECRET)}`,
     });
     const body = await res.json();
-    return body['success'];
-}
+    return body.success;
+};

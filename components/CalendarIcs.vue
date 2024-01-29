@@ -1,15 +1,15 @@
 <template>
     <div>
-        <ClipboardLinkButton :link="url + (onlyFirst ? '?only_first_days' : '')" :class="small ? 'btn-sm' : ''"/>
+        <ClipboardLinkButton :link="url + (onlyFirst ? '?only_first_days' : '')" :class="small ? 'btn-sm' : ''" />
         <a :href="url + (onlyFirst ? '?only_first_days' : '')" :class="['btn', 'btn-outline-primary', 'm-1', small ? 'btn-sm' : '']">
-            <Icon v="calendar-plus"/>
+            <Icon v="calendar-plus" />
             <T>crud.download</T>
             .ics
         </a>
 
         <div class="form-check form-switch small">
             <label>
-                <input class="form-check-input" type="checkbox" v-model="onlyFirst">
+                <input v-model="onlyFirst" class="form-check-input" type="checkbox">
                 <T>calendar.onlyFirstDays</T>
             </label>
         </div>
@@ -27,5 +27,5 @@ export default {
             onlyFirst: true,
         };
     },
-}
+};
 </script>

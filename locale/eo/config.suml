@@ -149,7 +149,7 @@ english:
                     many nonbinary people decide to simply use “he” ({/on=„on”}) or “she” ({/ona=„ona”})
                     – either the same as their gender assigned at birth or the opposite.
                     That doesn't make them any less nonbinary! Pronouns ≠ gender.
-            table: {on: 'Masculine', ona: 'Feminine'}
+            table: { on: 'Masculine', ona: 'Feminine' }
 
 faq:
     enabled: true
@@ -191,7 +191,7 @@ user:
     enabled: true
     route: 'konto'
     termsRoute: 'reguloj'
-    privacyRoute: 'privacy'  # TODO
+    privacyRoute: 'privacy' # TODO
 
 profile:
     enabled: true

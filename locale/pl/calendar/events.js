@@ -77,7 +77,7 @@ export default [
     new Event('{https://www.facebook.com/marsz.rownosci.rzeszow/=Marsz Równości w Rzeszowie}', 'LGBTQ', 9, dayYear(10, 2022), EventLevel.Day),
     new Event('{https://www.facebook.com/events/1062699238014633=IV Marsz Równości w Częstochowie}', 'LGBTQ', 7, dayYear(16, 2022), EventLevel.Day),
 
-    ...require('../../../static/calendar/miastamaszerujace-2023.json').map(e => {
+    ...require('../../../static/calendar/miastamaszerujace-2023.json').map((e) => {
         return new Event(`{${e.link}=${e.name}}`, 'LGBTQ', e.date.month, dayYear(e.date.day, e.date.year), EventLevel.Day);
     }),
 
@@ -86,7 +86,7 @@ export default [
     // last Friday of October
     new Event('{https://pl.wikipedia.org/wiki/T%C4%99czowy_Pi%C4%85tek=Tęczowy Piątek}', 'LGBTQ', 10, function* (monthDays) {
         let lastFriday = null;
-        for (let d of monthDays) {
+        for (const d of monthDays) {
             if (d.dayOfWeek === 5) {
                 lastFriday = d;
             }
@@ -97,7 +97,7 @@ export default [
     // last Friday of August
     new Event('Fioletowy Piątek (Australia)', null, 8, function* (monthDays) {
         let lastFriday = null;
-        for (let d of monthDays) {
+        for (const d of monthDays) {
             if (d.dayOfWeek === 5) {
                 lastFriday = d;
             }
@@ -108,7 +108,7 @@ export default [
     // last Friday of February
     new Event('Fioletowy Piątek (UK)', null, 2, function* (monthDays) {
         let lastFriday = null;
-        for (let d of monthDays) {
+        for (const d of monthDays) {
             if (d.dayOfWeek === 5) {
                 lastFriday = d;
             }
@@ -119,7 +119,7 @@ export default [
     // second Friday of December
     new Event('Fioletowy Piątek (Niderlandy)', null, 12, function* (monthDays) {
         let fridays = 0;
-        for (let d of monthDays) {
+        for (const d of monthDays) {
             if (d.dayOfWeek === 5) {
                 fridays++;
                 if (fridays === 2) {
@@ -133,7 +133,7 @@ export default [
     // Sep 24 - Oct 1
     new Event('{https://www.facebook.com/voicecelebration/=Tydzień Głosu Osób Queerowych w Iranie}', 'Progress Pride', 9, function* (monthDays) {
         let lastDay = null;
-        for (let d of monthDays) {
+        for (const d of monthDays) {
             if (d.day >= 24) {
                 yield d;
             }

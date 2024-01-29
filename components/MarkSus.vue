@@ -1,9 +1,9 @@
 <template>
     <span>
-        <span ref="original" v-show="!$isGranted('users') || !hasSus">
+        <span v-show="!$isGranted('users') || !hasSus" ref="original">
             <slot ref="original"></slot>
         </span>
-        <span ref="marked" v-show="$isGranted('users') && hasSus"></span>
+        <span v-show="$isGranted('users') && hasSus" ref="marked"></span>
     </span>
 </template>
 
@@ -13,18 +13,20 @@ export default {
         return {
             moderation: null,
             hasSus: false,
-        }
+        };
     },
     async mounted() {
-        if (!this.$isGranted('users')) { return; }
-        this.moderation = await this.$axios.$get(`/admin/moderation`);
+        if (!this.$isGranted('users')) {
+            return;
+        }
+        this.moderation = await this.$axios.$get('/admin/moderation');
 
         this.update();
 
         const observer = new MutationObserver(this.update);
         observer.observe(this.$refs.original, {
             childList: true,
-            subtree: true
+            subtree: true,
         });
         this.observer = observer;
     },
@@ -33,11 +35,13 @@ export default {
     },
     methods: {
         update() {
-            if (!this.moderation) { return; }
+            if (!this.moderation) {
+                return;
+            }
 
             let html = this.$refs.original.innerHTML;
-            for (let sus of this.moderation.susRegexes) {
-                html = html.replace(new RegExp(sus, 'gi'), m => {
+            for (const sus of this.moderation.susRegexes) {
+                html = html.replace(new RegExp(sus, 'gi'), (m) => {
                     if (m === 'map') {
                         // most probably an icon, skip
                         return m;

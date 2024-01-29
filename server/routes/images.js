@@ -17,7 +17,7 @@ const sizes = {
     flag: [256, false],
     thumb: [192, true],
     avatar: [144, true],
-}
+};
 
 const resizeImage = (image, width, height, sx = null, sy = null) => {
     const canvas = createCanvas(width, height);
@@ -28,13 +28,13 @@ const resizeImage = (image, width, height, sx = null, sy = null) => {
     }
 
     return canvas;
-}
+};
 
 const cropToSquare = (image) => {
     return image.width > image.height
         ? resizeImage(image, image.height, image.height, (image.width - image.height) / 2, 0)
         : resizeImage(image, image.width, image.width, 0, (image.height - image.width) / 2);
-}
+};
 
 const scaleDownTo = (image, size) => {
     if (image.width > image.height) {
@@ -46,11 +46,11 @@ const scaleDownTo = (image, size) => {
     return image.height > size
         ? resizeImage(image, image.width * size / image.height, size)
         : image;
-}
+};
 
 const router = Router();
 
-router.post('/images/upload', multer({limits: {fileSize: 10 * 1024 * 1024}}).any('images[]', 12), handleErrorAsync(async (req, res) => {
+router.post('/images/upload', multer({ limits: { fileSize: 10 * 1024 * 1024 } }).any('images[]', 12), handleErrorAsync(async (req, res) => {
     const s3 = new S3(awsConfig);
 
     const requestedSizes = req.query.sizes === undefined || req.query.sizes === 'all'
@@ -58,18 +58,23 @@ router.post('/images/upload', multer({limits: {fileSize: 10 * 1024 * 1024}}).any
         : req.query.sizes.split(',');
 
     const ids = [];
-    for (let file of req.files) {
+    for (const file of req.files) {
         const id = ulid();
         let image;
         try {
-            image = await loadImage(await sharp(file.buffer).png().toBuffer());
+            image = await loadImage(await sharp(file.buffer).png()
+                .toBuffer());
         } catch {
-            return res.status(400).json({error: 'error.invalidImage'});
+            return res.status(400).json({ error: 'error.invalidImage' });
         }
 
-        for (let s in sizes) {
-            if (!sizes.hasOwnProperty(s)) { continue; }
-            if (requestedSizes !== null && !requestedSizes.includes(s)) { continue; }
+        for (const s in sizes) {
+            if (!sizes.hasOwnProperty(s)) {
+                continue;
+            }
+            if (requestedSizes !== null && !requestedSizes.includes(s)) {
+                continue;
+            }
 
             const [size, square] = sizes[s];
 
@@ -93,7 +98,7 @@ router.post('/images/upload', multer({limits: {fileSize: 10 * 1024 * 1024}}).any
         ids.push(id);
     }
 
-    await auditLog(req, 'images/uploaded', {ids});
+    await auditLog(req, 'images/uploaded', { ids });
 
     return res.json(ids);
 }));
@@ -104,7 +109,7 @@ router.get('/download/:filename*', handleErrorAsync(async (req, res) => {
     const filepath = `${__dirname}/../../locale/${global.config.locale}/files/${filename}`;
 
     if (!fs.existsSync(filepath)) {
-        return res.status(404).json({error: 'Not found'});
+        return res.status(404).json({ error: 'Not found' });
     }
 
     await req.db.get(SQL`INSERT INTO downloads (id, locale, filename) VALUES (${ulid()}, ${global.config.locale}, ${filename});`);
@@ -114,12 +119,12 @@ router.get('/download/:filename*', handleErrorAsync(async (req, res) => {
 
 router.get('/downloads', handleErrorAsync(async (req, res) => {
     if (!req.isGranted('users')) {
-        return res.status(401).json({error: 'Unauthorised'});
+        return res.status(401).json({ error: 'Unauthorised' });
     }
 
     const stats = {};
 
-    for (let {filename, c} of await req.db.all(SQL`SELECT filename, count(*) as c FROM downloads WHERE locale = ${global.config.locale} GROUP BY filename;`)) {
+    for (const { filename, c } of await req.db.all(SQL`SELECT filename, count(*) as c FROM downloads WHERE locale = ${global.config.locale} GROUP BY filename;`)) {
         stats[filename] = c;
     }
 

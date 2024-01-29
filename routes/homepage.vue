@@ -1,6 +1,6 @@
 <template>
     <Page>
-        <AdPlaceholder :phkey="['header', null]"/>
+        <AdPlaceholder :phkey="['header', null]" />
         <template v-if="$te('home.welcome')">
             <section>
                 <h2>
@@ -12,22 +12,22 @@
                 </p>
 
                 <div class="row">
-                    <div v-for="{icon, header, route, link} in mainLinks" :class="[mainLinks.length > 3 ? 'col-6 col-lg-3' : 'col', 'my-4', 'text-center']">
-                        <LocaleLink :link="link || route" :locale="link ? 'external' : config.locale">
+                    <div v-for="{ icon, header, route, link } in mainLinks" :class="[mainLinks.length > 3 ? 'col-6 col-lg-3' : 'col', 'my-4', 'text-center']">
+                        <LocaleLink :link="link || route" :locale="link ? 'external' : $config.locale">
                             <p>
-                                <Icon :v="icon" size="2" class="d-inline-block d-lg-none"/>
-                                <Icon :v="icon" size="3" class="d-none d-lg-inline-block"/>
+                                <Icon :v="icon" size="2" class="d-inline-block d-lg-none" />
+                                <Icon :v="icon" size="3" class="d-none d-lg-inline-block" />
                             </p>
                             <p class="h5">
-                                <Spelling :text="$t(header)"/>
+                                <Spelling :text="$t(header)" />
                             </p>
                         </LocaleLink>
                     </div>
                 </div>
-                <CalendarBanner link/>
+                <CalendarBanner link />
             </section>
 
-            <SupportBanners class="mb-4"/>
+            <SupportBanners class="mb-4" />
         </template>
 
         <section>
@@ -37,102 +37,102 @@
 
             <T>home.about</T>
 
-            <AdPlaceholder :phkey="['content-0', 'content-mobile-0']"/>
+            <AdPlaceholder :phkey="['content-0', 'content-mobile-0']" />
 
-            <CardsBanner/>
+            <CardsBanner />
 
-            <SupportBanners  v-if="!$te('home.welcome')" class="mb-4"/>
+            <SupportBanners v-if="!$te('home.welcome')" class="mb-4" />
 
-            <CalendarBanner v-if="!$te('home.welcome')" link/>
+            <CalendarBanner v-if="!$te('home.welcome')" link />
         </section>
 
-        <Separator icon="fist-raised"/>
+        <Separator icon="fist-raised" />
 
-        <Mission/>
+        <Mission />
 
-        <Separator icon="bookmark"/>
+        <Separator icon="bookmark" />
 
         <section>
             <div class="row">
                 <div class="col-12 col-md-6">
-                    <LanguageVersions/>
+                    <LanguageVersions />
                 </div>
                 <div class="col-12 col-md-6">
-                    <Socials/>
-                    <hr/>
+                    <Socials />
+                    <hr>
                     <section>
-                        <Share/>
+                        <Share />
                     </section>
                 </div>
             </div>
         </section>
 
-        <AdPlaceholder :phkey="['content-1', 'content-mobile-1']"/>
+        <AdPlaceholder :phkey="['content-1', 'content-mobile-1']" />
 
         <template v-if="posts.length">
-            <Separator icon="pen-nib" class="mb-5"/>
+            <Separator icon="pen-nib" class="mb-5" />
             <section>
-                <BlogEntriesList :posts="posts"/>
+                <BlogEntriesList :posts="posts" />
             </section>
         </template>
 
-        <Separator icon="heart"/>
+        <Separator icon="heart" />
         <section>
-            <Support/>
-            <Contribute/>
+            <Support />
+            <Contribute />
         </section>
     </Page>
 </template>
 
 <script>
-    import { mapState } from "vuex";
+import { mapState } from 'vuex';
 
-    export default {
-        computed: {
-            ...mapState([
-                'user',
-            ]),
-        },
-        data() {
-            const mainLinks = [];
-            if (this.config.pronouns.enabled) {
-                mainLinks.push({
-                    icon: 'tags',
-                    header: 'pronouns.headerLong',
-                    route: this.config.pronouns.route,
-                })
-            }
-            if (this.config.nouns.enabled) {
-                mainLinks.push({
-                    icon: 'book',
-                    header: 'nouns.headerLong',
-                    route: this.config.nouns.route,
-                })
-            }
-            if (this.config.user.enabled) {
-                mainLinks.push({
-                    icon: 'id-card',
-                    header: 'profile.bannerButton',
-                    route: this.config.user.route,
-                })
-            }
-            // if (this.config.locale === 'pl') {
-            //     mainLinks.push({
-            //         icon: 'isjp.svg',
-            //         header: 'isjp.homepage',
-            //         link: 'https://isjp.pl',
-            //     })
-            // }
+export default {
+    computed: {
+        ...mapState([
+            'user',
+        ]),
+    },
+    data() {
+        const mainLinks = [];
+        if (this.$config.pronouns.enabled) {
+            mainLinks.push({
+                icon: 'tags',
+                header: 'pronouns.headerLong',
+                route: this.$config.pronouns.route,
+            });
+        }
+        if (this.$config.nouns.enabled) {
+            mainLinks.push({
+                icon: 'book',
+                header: 'nouns.headerLong',
+                route: this.$config.nouns.route,
+            });
+        }
+        if (this.$config.user.enabled) {
+            mainLinks.push({
+                icon: 'id-card',
+                header: 'profile.bannerButton',
+                route: this.$config.user.route,
+            });
+        }
+        // if (this.$config.locale === 'pl') {
+        //     mainLinks.push({
+        //         icon: 'isjp.svg',
+        //         header: 'isjp.homepage',
+        //         link: 'https://isjp.pl',
+        //     })
+        // }
 
-            return {
-                mainLinks,
-                posts: [],
-            };
-        },
-        async mounted() {
-            if (this.config.blog && this.config.blog.shortcuts) {
-                this.posts = await this.$axios.$get(`/blog?shortcuts`);
-            }
-        },
-    }
+        return {
+            mainLinks,
+            posts: [],
+        };
+    },
+    async mounted() {
+        if (this.$config.blog && this.$config.blog.shortcuts) {
+            this.posts = await this.$axios.$get('/blog?shortcuts');
+        }
+    },
+};
 </script>

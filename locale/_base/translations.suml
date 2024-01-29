@@ -43,6 +43,7 @@ home:
         base: 'Based on'
         alt: 'You can also enter interchangeable forms in each field separately, eg. <code>him&her</code> = “him” or “her”.'
         pronunciation: 'You can also specify the pronunciation after a pipe character, using IPA, eg. <code>faerself|fɛɹsɛlf</code> = “faerself” pronounced as /fɛɹsɛlf/.'
+        compressedAlternative: 'Use the compressed formatting alternative'
     whatisit: 'What''s the deal with pronouns?'
     mission:
         header: 'Our mission'
@@ -81,6 +82,10 @@ pronouns:
     comprehensive:
         simple: 'simple'
         comprehensive: 'comprehensive'
+    slashes:
+        plural: 'plural'
+        pluralHonorific: 'plural-honorific'
+        description: 'description'
     others: 'Other forms'
     othersRaw: 'other'
     or: 'or'
@@ -637,6 +642,8 @@ user:
 profile:
     description: 'Description'
     names: 'Names'
+    pronunciation:
+        ipa: 'Pronunciation using IPA'
     pronouns: 'Pronouns'
     pronounsInfo: >
         You can enter a <strong>pronoun</strong> (eg. “they” or “she/her”)
@@ -662,7 +669,7 @@ profile:
         publishArea: 'Publish the continent in your card'
         publishLocation: 'Publish the area in your card'
         time: 'It''s %time% on a %weekday% in my timezone'
-        approximate: 'It''s just an approximate location'
+        approximate: 'Approximate location'
         areas:
             Africa: 'Africa'
             America: 'America'
@@ -829,7 +836,7 @@ profile:
     calendar:
         header: 'Calendar'
         info:
-            - > 
+            - >
                 In this section you can create your own calendar that will show up in your card and can be added to your calendar app.
             - >
                 Pick from the list of publicly celebrated/​remembered events from the Queer Calendar,
@@ -920,8 +927,8 @@ terms:
     header: 'Terms of Service'
     lastUpdate: 'Last Updated'
     consent: 'By registering you''re accepting the {/terms=Terms of Service}.'
-    #you can leave the terms untranslated, or translate it (copy it from the English version) and include the following disclaimer:
-    #translationDisclaimer: >
+    # you can leave the terms untranslated, or translate it (copy it from the English version) and include the following disclaimer:
+    # translationDisclaimer: >
     #    The following text is just an auxiliary translation.
     #    The only legally binding version of the Terms of Service is the English one, available
     #    {https://en.pronouns.page/terms=here}.

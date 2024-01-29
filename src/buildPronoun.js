@@ -1,25 +1,25 @@
 import { Pronoun } from './classes.js';
 import Compressor from './compressor.js';
-import { buildDict, isEmoji } from './helpers.js';
+import { buildDict, isEmoji, unescapeControlSymbols } from './helpers.js';
 import MORPHEMES from '../data/pronouns/morphemes.js';
 
 export const addAliasesToPronouns = (pronouns) => {
-    const pronounsWithAliases = {}
-    for (let base in pronouns) {
+    const pronounsWithAliases = {};
+    for (const base in pronouns) {
         if (pronouns.hasOwnProperty(base)) {
             const pronoun = pronouns[base];
             pronounsWithAliases[base] = pronoun;
-            for (let alias of pronoun.aliases) {
+            for (const alias of pronoun.aliases) {
                 pronounsWithAliases[alias] = pronoun;
             }
         }
     }
     return pronounsWithAliases;
-}
+};
 
 export const getPronoun = (pronouns, id) => {
     return addAliasesToPronouns(pronouns)[id];
-}
+};
 
 const conditionalKeyPlaceHolder = /#\/([^/]+)\/(\w+)?#/;
 const unconditionalKeyPlaceholder = /#/g;
@@ -44,7 +44,7 @@ const buildPronounFromTemplate = (key, template) => {
         template.description,
         template.normative || false,
         buildDict(function*(morphemes) {
-            for (let k in morphemes) {
+            for (const k in morphemes) {
                 if (morphemes.hasOwnProperty(k)) {
                     yield [k, buildMorphemeFromTemplate(key, morphemes[k])];
                 }
@@ -53,20 +53,92 @@ const buildPronounFromTemplate = (key, template) => {
         [template.plural || false],
         [template.pluralHonorific || false],
         template.aliases || [],
-        ((template.history || '') + '@__generator__').replace(/^@/, ''),
+        `${template.history || ''}@__generator__`.replace(/^@/, ''),
         false,
     );
-}
+};
 
-export const buildPronoun = (pronouns, path) => {
+const isModifier = (chunk, key, translator) => {
+    // use both locale and base translations to ensure backwards compatibility if key gets translated
+    return chunk === `:${translator.translate(key)}` || chunk === `:${translator.get(key, false, true)}`;
+};
+
+const extractModifierValue = (chunk, key, translator) => {
+    // use both locale and base translations to ensure backwards compatibility if key gets translated
+    const prefixes = [`:${translator.translate(key)}=`, `:${translator.get(key, false, true)}=`];
+    for (const prefix of prefixes) {
+        if (chunk.startsWith(prefix)) {
+            return chunk.substring(prefix.length);
+        }
+    }
+    return null;
+};
+
+const buildPronounFromSlashes = (config, path, translator) => {
+    const chunks = path.split(/(?<!`)\//);
+    let plural = false;
+    let pluralHonorific = false;
+    let description = '';
+    const morphemeChunks = [];
+    for (const chunk of chunks) {
+        if (chunk.startsWith(':')) {
+            if (config.pronouns.plurals && isModifier(chunk, 'pronouns.slashes.plural', translator)) {
+                plural = true;
+            } else if (config.pronouns.plurals && config.pronouns.honorifics &&
+                isModifier(chunk, 'pronouns.slashes.pluralHonorific', translator)) {
+                pluralHonorific = true;
+            } else {
+                const descriptionModifierValue =
+                    extractModifierValue(chunk, 'pronouns.slashes.description', translator);
+                if (descriptionModifierValue) {
+                    description = unescapeControlSymbols(descriptionModifierValue);
+                }
+            }
+        } else {
+            if (chunk === '~') {
+                morphemeChunks.push(null);
+            } else if (chunk === ' ') {
+                morphemeChunks.push('');
+            } else {
+                morphemeChunks.push(unescapeControlSymbols(chunk));
+            }
+        }
+    }
+    if (description.length > Pronoun.DESCRIPTION_MAXLENGTH) {
+        return null;
+    }
+    const slashMorphemes = config.pronouns.slashes === true
+        ? MORPHEMES
+        : config.pronouns.slashes;
+    if (slashMorphemes && morphemeChunks.length === slashMorphemes.length) {
+        return new Pronoun(
+            `${morphemeChunks[0]}/${morphemeChunks[1]}`,
+            description,
+            false,
+            buildDict(function*() {
+                for (const m of MORPHEMES) {
+                    const index = slashMorphemes.indexOf(m);
+                    yield [m, index === -1 ? null : morphemeChunks[index]];
+                }
+            }),
+            [plural],
+            [pluralHonorific],
+            [],
+            '__generator__',
+            false,
+        );
+    }
+};
+
+export const buildPronoun = (pronouns, path, translator) => {
     if (!path) {
         return null;
     }
 
     const config = global.config || process.env.CONFIG;
 
-    for (let prefix of config.pronouns.sentence ? config.pronouns.sentence.prefixes : []) {
-        if (('/' + path).startsWith(prefix + '/')) {
+    for (const prefix of config.pronouns.sentence ? config.pronouns.sentence.prefixes : []) {
+        if (`/${path}`.startsWith(`${prefix}/`)) {
             path = path.substring(prefix.length);
             break;
         }
@@ -77,16 +149,16 @@ export const buildPronoun = (pronouns, path) => {
     const pronounStr = path.split(',');
 
     let base = null;
-    for (let option of pronounStr[0].split('&')) {
+    for (const option of pronounStr[0].split('&')) {
         if (!base) {
-            base = pronounsWithAliases[option]
+            base = pronounsWithAliases[option];
         } else if (pronounsWithAliases[option]) {
-            base = base.merge(pronounsWithAliases[option])
+            base = base.merge(pronounsWithAliases[option]);
         }
     }
     let baseArray = base ? base.toArray() : null;
     // i know, it's ugly… didn't think about BC much and now it's a huge mess…
-    const pronounStrLen = pronounStr.map(x => x.startsWith('!') ? parseInt(x.substring(1)) : 1).reduce((c, a) => c + a, 0);
+    const pronounStrLen = pronounStr.map((x) => x.startsWith('!') ? parseInt(x.substring(1)) : 1).reduce((c, a) => c + a, 0);
     if (config.locale === 'pl' && baseArray && pronounStrLen < 31) {
         baseArray.splice(baseArray.length - 10, 1);
         if (pronounStr < 30) {
@@ -125,37 +197,16 @@ export const buildPronoun = (pronouns, path) => {
         pronoun = buildPronounFromTemplate(path.substring(1), config.pronouns.null);
     }
 
-    const p = path.split('/').filter(s => !!s);
     if (!pronoun && config.pronouns.slashes !== false) {
-        const slashMorphemes = config.pronouns.slashes === true
-            ? MORPHEMES
-            : config.pronouns.slashes;
-        if (slashMorphemes && p.length === slashMorphemes.length) {
-            pronoun = new Pronoun(
-                `${p[0]}/${p[1]}`,
-                '',
-                false,
-                buildDict(function*() {
-                    for (let m of MORPHEMES) {
-                        const index = slashMorphemes.indexOf(m)
-                        yield [m, index === -1 ? '' : p[index]];
-                    }
-                }),
-                [ p[p.length - 1].endsWith('selves') ],  // TODO English specific, extract somewhere
-                [ false ],
-                [],
-                '__generator__',
-                false,
-            )
-        }
+        return buildPronounFromSlashes(config, path, translator);
     }
 
     return pronoun;
-}
+};
 
 export const parsePronouns = (pronounsRaw) => {
     return buildDict(function* () {
-        for (let t of pronounsRaw) {
+        for (const t of pronounsRaw) {
             const aliases = t.key.replace(/،/g, ',').split(',');
 
             yield [
@@ -165,8 +216,20 @@ export const parsePronouns = (pronounsRaw) => {
                     t.description,
                     t.normative,
                     buildDict(function* () {
-                        for (let morpheme of MORPHEMES) {
-                            yield [morpheme, t[morpheme]];
+                        for (const morpheme of MORPHEMES) {
+                            let value;
+                            if (t[morpheme] === null) {
+                                // empty cells are parsed as null in dynamic parse mode,
+                                // but most of the time an empty string is intended
+                                value = '';
+                            } else if (t[morpheme] === '~') {
+                                // to really describe that a pronoun does not support a morpheme,
+                                // tilde is used to describe null as in yaml.
+                                value = null;
+                            } else {
+                                value = t[morpheme];
+                            }
+                            yield [morpheme, value];
                         }
                     }),
                     [t.plural],
@@ -177,8 +240,8 @@ export const parsePronouns = (pronounsRaw) => {
                     t.thirdForm,
                     t.smallForm,
                     t.sourcesInfo,
-                )
+                ),
             ];
         }
     });
-}
+};

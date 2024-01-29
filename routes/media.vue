@@ -1,26 +1,26 @@
 <template>
     <Page>
-        <LinksNav/>
+        <LinksNav />
 
-        <Media/>
+        <Media />
 
-        <Socials/>
-        <Separator icon="heart"/>
-        <Support/>
+        <Socials />
+        <Separator icon="heart" />
+        <Support />
         <section>
-            <Share :title="$t('links.social')"/>
+            <Share :title="$t('links.social')" />
         </section>
     </Page>
 </template>
 
 <script>
-    import { head } from "../src/helpers";
+import { head } from '../src/helpers.js';
 
-    export default {
-        head() {
-            return head({
-                title: this.$t('links.media'),
-            });
-        },
-    };
+export default {
+    head() {
+        return head({
+            title: this.$t('links.media'),
+        });
+    },
+};
 </script>

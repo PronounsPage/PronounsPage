@@ -1,12 +1,12 @@
 <template>
-    <button :class="['btn', clipboardFeedback ? 'btn-success' : 'btn-outline-primary', 'm-1']" ref="clipboard" :data-clipboard-text="link">
-        <Icon :v="clipboardFeedback ? 'clipboard-check' : 'clipboard'"/>
+    <button ref="clipboard" :class="['btn', clipboardFeedback ? 'btn-success' : 'btn-outline-primary', 'm-1']" :data-clipboard-text="link">
+        <Icon :v="clipboardFeedback ? 'clipboard-check' : 'clipboard'" />
         <T>crud.copy</T>
     </button>
 </template>
 
 <script>
-import ClipboardJS from "clipboard";
+import ClipboardJS from 'clipboard';
 
 export default {
     props: {
@@ -18,12 +18,14 @@ export default {
         };
     },
     mounted() {
-        if (!this.$refs.clipboard) { return; }
+        if (!this.$refs.clipboard) {
+            return;
+        }
         const clipboard = new ClipboardJS(this.$refs.clipboard);
         clipboard.on('success', () => {
             this.clipboardFeedback = true;
             setTimeout(() => this.clipboardFeedback = false, 3000);
         });
     },
-}
+};
 </script>

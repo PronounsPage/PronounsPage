@@ -160,7 +160,7 @@ english:
                     molte persone non binarie usano “lui” ({/on=„on”}) o “lei” ({/ona=„ona”})
                     – possono usare i pronomi che combaciano col genere assegnato alla nascita oppure del genere opposto.
                     Questo però non li rende meno non binari! Pronomi ≠ genere.
-            table: {on: 'Masculine', ona: 'Feminine'}
+            table: { on: 'Masculine', ona: 'Feminine' }
 
 faq:
     enabled: true

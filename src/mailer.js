@@ -5,14 +5,18 @@ import Suml from 'suml';
 const __dirname = new URL('.', import.meta.url).pathname;
 
 const color = '#C71585';
-const logo = fs.readFileSync(__dirname + '/../static/logo/logo-primary.svg').toString('utf-8');
-const logoEncoded = 'data:image/svg+xml,' + encodeURIComponent(logo);
+const logo = fs.readFileSync(`${__dirname}/../static/logo/logo-primary.svg`).toString('utf-8');
+const logoEncoded = `data:image/svg+xml,${encodeURIComponent(logo)}`;
 
-const loadSuml = name => new Suml().parse(fs.readFileSync(`${__dirname}/../${name}.suml`).toString());
+const loadSuml = (name) => new Suml().parse(fs.readFileSync(`${__dirname}/../${name}.suml`).toString());
 const translations = loadSuml('data/translations');
 const fallbackTranslations = loadSuml('locale/_base/translations');
 
-const transporter = nodemailer.createTransport(process.env.MAILER_TRANSPORT, {from: process.env.MAILER_FROM});
+let transport = process.env.MAILER_TRANSPORT;
+if (!transport && process.env.NODE_ENV === 'development') {
+    transport = { streamTransport: true };
+}
+const transporter = nodemailer.createTransport(transport, { from: process.env.MAILER_FROM });
 
 const sendEmail = (to, subject, text = undefined, html = undefined) => {
     transporter.sendMail({
@@ -20,32 +24,39 @@ const sendEmail = (to, subject, text = undefined, html = undefined) => {
         subject,
         text,
         html,
-    }, function(err) { if (err) { console.error(err); } })
+    }, function (err, info) {
+        if (process.env.NODE_ENV === 'development' && info.message) {
+            info.message.pipe(process.stdout);
+        }
+        if (err) {
+            console.error(err);
+        }
+    });
 };
 
 const findTranslation = (key) => {
-    return _findTranslation(translations, key) || _findTranslation(fallbackTranslations, key)
-}
+    return _findTranslation(translations, key) || _findTranslation(fallbackTranslations, key);
+};
 
 const _findTranslation = (translations, key) => {
     let x = translations;
-    for (let part of key.split('.')) {
+    for (const part of key.split('.')) {
         x = x[part];
         if (x === undefined) {
             return undefined;
         }
     }
     return x;
-}
+};
 
 const violations = findTranslation('terms.content.content.violationsExamples');
-delete violations['miscellaneous'];
-const terms = findTranslation('terms.content.content.violations') + ' ' +  Object.values(violations).join(', ');
+delete violations.miscellaneous;
+const terms = `${findTranslation('terms.content.content.violations')} ${Object.values(violations).join(', ')}`;
 
 
 const templates = {
     base: {
-        subject: `[[title]] » {{content}}`,
+        subject: '[[title]] » {{content}}',
         html: `
             <div style="margin: 36px auto; width: 100%; max-width: {{maxwidth}}; border: 1px solid #aaa;border-radius: 8px;overflow: hidden;font-family: Nunito, Quicksand, Helvetica, sans-serif;font-size: 16px;box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .15)">
                 <div style="padding: 16px; padding-top: 10px; background: #f8f8f8; border-bottom: 1px solid #aaa;font-size: 20px;color: ${color};">
@@ -68,7 +79,7 @@ const templates = {
     },
     confirmCode: {
         subject: '[[user.login.email.subject]]',
-        text: `[[user.login.email.instruction]]\n\n{{code}}\n\n[[user.login.email.extra]]`,
+        text: '[[user.login.email.instruction]]\n\n{{code}}\n\n[[user.login.email.extra]]',
         html: `
             <p>[[user.login.email.instruction]]</p>
             <p style="border: 1px solid #aaa;border-radius: 8px;overflow: hidden;text-align: center;user-select: all;font-size: 24px; padding:8px;letter-spacing: 8px; font-weight: bold;">{{code}}</p>
@@ -122,7 +133,7 @@ const templates = {
     },
     modMessage: {
         subject: '[[user.modMessage.subject]]',
-        text: `[[user.modMessage.intro]]\n\n{{nl2br:message}}\n\n[[user.modMessage.respond]]`,
+        text: '[[user.modMessage.intro]]\n\n{{nl2br:message}}\n\n[[user.modMessage.respond]]',
         html: `
             <p>[[user.modMessage.intro]]</p>
             <p style="color: #222; padding-left: 1em;padding-right: 1em;font-style: italic;">{{nl2br:message}}</p>
@@ -132,7 +143,7 @@ const templates = {
     },
     sensitiveApplied: {
         subject: '[[profile.sensitive.email.subject]]',
-        text: `[[profile.sensitive.email.content]]\n\n{{warnings}}`,
+        text: '[[profile.sensitive.email.content]]\n\n{{warnings}}',
         html: `
             <p>[[profile.sensitive.email.content]] <strong>{{warnings}}</strong></p>
             <p style="color: #999; font-size: 10px;">@{{modUsername}} → @{{username}}</p>
@@ -152,15 +163,15 @@ const templates = {
                     <pre><code>{{after}}</code></pre>
                 </div>
             </div>
-        `
+        `,
     },
-}
+};
 
 const applyTemplate = (template, context, params) => {
-    if (!params['maxwidth']) {
-        params['maxwidth'] = '480px';
+    if (!params.maxwidth) {
+        params.maxwidth = '480px';
     }
-    if (typeof(template) === 'string') {
+    if (typeof template === 'string') {
         template = templates[template];
     }
     template = template[context];
@@ -171,22 +182,24 @@ const applyTemplate = (template, context, params) => {
 
     template = template.replace(/%reason%/g, '{{reason}}'); // TODO
 
-    template = template.replace(/\[\[([^\]]+)]]/g, m => {
+    template = template.replace(/\[\[([^\]]+)]]/g, (m) => {
         return findTranslation(m.substring(2, m.length - 2));
     });
 
-    template = template.replace(/{{([^}]+)}}/g, m => {
+    template = template.replace(/{{([^}]+)}}/g, (m) => {
         const key = m.substring(2, m.length - 2);
         if (key.startsWith('list:')) {
             const value = params[key.substring(5)];
             if (Array.isArray(value)) {
                 return context === 'html'
-                    ? value.map(s => `<li>${s}</li>`).join('')
-                    : value.map(s => ` - ${s}`).join('\n');
+                    ? value.map((s) => `<li>${s}</li>`).join('')
+                    : value.map((s) => ` - ${s}`).join('\n');
             } else {
                 return context === 'html'
-                    ? Object.keys(value).map(s => `<li><strong>${s}:</strong> ${value[s]}</li>`).join('')
-                    : Object.keys(value).map(s => ` - ${s}: ${value[s]}`).join('\n');
+                    ? Object.keys(value).map((s) => `<li><strong>${s}:</strong> ${value[s]}</li>`)
+                        .join('')
+                    : Object.keys(value).map((s) => ` - ${s}: ${value[s]}`)
+                        .join('\n');
             }
         }
         if (key.startsWith('nl2br:')) {
@@ -199,7 +212,7 @@ const applyTemplate = (template, context, params) => {
     });
 
     return template;
-}
+};
 
 export default (to, template, params = {}) => {
     sendEmail(

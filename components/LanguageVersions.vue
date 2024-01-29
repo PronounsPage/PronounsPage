@@ -1,21 +1,21 @@
 <template>
-    <section v-if="Object.keys(locales).length >= 3">
+    <section v-if="Object.keys($locales).length >= 3">
         <h2 class="mb-3">
-            <Icon v="language"/>
+            <Icon v="language" />
             <T>links.languageVersions</T>
         </h2>
         <ul class="list-unstyled" style="column-count: 2;">
-            <li v-for="(options, locale) in locales" :key="locale" v-if="locale !== config.locale" class="mb-1">
+            <li v-for="(options, locale) in $locales" v-if="locale !== $config.locale" :key="locale" class="mb-1">
                 <a :href="options.url">
-                    <Icon :v="config.dir === 'rtl' ? 'long-arrow-left' : 'long-arrow-right'"/>
+                    <Icon :v="$config.dir === 'rtl' ? 'long-arrow-left' : 'long-arrow-right'" />
                     <!--<LocaleIcon :locale="options" class="me-1"/>-->
-                    {{options.name}}
-                    <small v-if="options.extra" class="text-muted">({{options.extra}})</small>
+                    {{ options.name }}
+                    <small v-if="options.extra" class="text-muted">({{ options.extra }})</small>
                 </a>
             </li>
             <li>
                 <LocaleLink locale="en" link="/new-version" class="small">
-                    <Icon v="plus"/>
+                    <Icon v="plus" />
                     <T>localise.shorter</T>
                 </LocaleLink>
             </li>

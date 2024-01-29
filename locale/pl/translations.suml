@@ -981,7 +981,7 @@ links:
         intro:
             - >
                 Wszystkie osoby zainteresowane akademickimi badaniami nad transpłciowością w języku zapraszamy do
-                {/trans-lingwistyka=naszej bazy tekstów polskiej trans lingwistyki} oraz 
+                {/trans-lingwistyka=naszej bazy tekstów polskiej trans lingwistyki} oraz
                 {https://docs.google.com/document/d/1cJx7R7iagUZp0r2tO6qVFcMGjtwHUbDbiVcfI_SenPI/edit=bazy tekstów anglojęzycznych}
                 przygotowanej przez zespół <em>Trans Research in Language Lab</em> z Uniwersytetu Kalifornijskiego w Santa Barbara.
             - >
@@ -1476,6 +1476,8 @@ user:
 profile:
     description: 'Opis'
     names: 'Imiona'
+    pronunciation:
+        ipa: 'Wymowa w IPA'
     pronouns: 'Zaimki'
     pronounsInfo: >
         Możesz tu wpisać <strong>zaimek</strong> (np. „onu”, „on/jego”) lub wkleić <strong>linka</strong> do niego (np. „https://zaimki.pl/ona/ich”).
@@ -1495,7 +1497,7 @@ profile:
         publishArea: 'Opublikuj kontynent w wizytówce'
         publishLocation: 'Opublikuj obszar w wizytówce'
         time: 'W mojej strefie czasowej jest teraz %time% (%weekday%)'
-        approximate: 'To tylko przybliżona lokalizacja'
+        approximate: 'Przybliżona lokalizacja'
         areas:
             Africa: 'Afryka'
             America: 'Ameryka'
@@ -2065,10 +2067,10 @@ flags:
     Aromantic: 'Aromantyczn{adjective_n}'
     Aromantic_Allosexual: 'Aromantyczn{adjective_n} alloseksualn{adjective_n}'
     Asexual: 'Aseksualn{adjective_n}'
-    Autigender: 'Autypłciow{adjective_n}'  # Autigenderow{adjective_n}
+    Autigender: 'Autypłciow{adjective_n}' # Autigenderow{adjective_n}
     Bear: 'Misiek'
     Bicurious: 'Bi-ciekaw{adjective_n}'
-    Bigender: 'Bipłciow{adjective_n}'  # Dwupłciow{adjective_n}
+    Bigender: 'Bipłciow{adjective_n}' # Dwupłciow{adjective_n}
     Biromantic: 'Biromantyczn{adjective_n}'
     Bisexual: 'Biseksualn{adjective_n}'
     Butch: 'Butch'
@@ -2077,20 +2079,20 @@ flags:
     Cis_Ally: 'Cis osoba sojusznicza'
     Demiboy: 'Demichłopię' # Demichłopak
     Demigender: 'Demipłciow{adjective_n}'
-    Demigirl: 'Demidziewczę'  # demidziewczyna
+    Demigirl: 'Demidziewczę' # demidziewczyna
     Demiromantic: 'Demiromantyczn{adjective_n}'
     Demisexual: 'Demiseksualn{adjective_n}'
     Diamoric: 'Diamoryczn{adjective_n}'
-    Enbian: 'Enbiańs{adjective_n_k}'  # Niebiańsk{adjective_n}
+    Enbian: 'Enbiańs{adjective_n_k}' # Niebiańsk{adjective_n}
     Fa*afafine: 'Fa''afafine'
     Femme: 'Femme'
     Gay: 'Gej'
-    Gender_Questioning: 'Rozważając{adjective_n_c} swoją płeć'  # Zastanawiając{adjective_n_c} się nad swoją płcią
+    Gender_Questioning: 'Rozważając{adjective_n_c} swoją płeć' # Zastanawiając{adjective_n_c} się nad swoją płcią
     Genderfae: 'Nimficzn{adjective_n}'
     Genderfaun: 'Fauniczn{adjective_n}'
     Genderfluid: 'Płynnopłciow{adjective_n}'
     Genderflux: 'Zmiennopłciow{adjective_n}'
-    Genderqueer: 'Nienormatywn{adjective_n} płciowo'  # Płeć Queerowa
+    Genderqueer: 'Nienormatywn{adjective_n} płciowo' # Płeć Queerowa
     Greyasexual: 'Szaroaseksualn{adjective_n}'
     Greyaromantic: 'Szaroaromantyczn{adjective_n}'
     Gynesexual: 'Gyneseksualn{adjective_n}'
@@ -2116,7 +2118,7 @@ flags:
     Omniromantic: 'Omniromantyczn{adjective_n}'
     Omnisexual: 'Omniseksualn{adjective_n}'
     Oriented_Aroace: 'Zorientowan{adjective_n} aro-as'
-    Pangender: 'Panpłciow{adjective_n}'  # Pangenderow{adjective_n} Wszechpłciow{adjective_n}
+    Pangender: 'Panpłciow{adjective_n}' # Pangenderow{adjective_n} Wszechpłciow{adjective_n}
     Panromantic: 'Panromantyczn{adjective_n}'
     Pansexual: 'Panseksualn{adjective_n}'
     Polyamorous: 'Poliamoryczn{adjective_n}'
@@ -2128,8 +2130,8 @@ flags:
     Queer: 'Queer (kłir)'
     Queerian: 'Queerejs{adjective_n_k}'
     Queerplatonic: 'Queerplatoniczn{adjective_n}'
-    Quoiromantic: 'Quoiromantyczn{adjective_n}'  # Jakromantyczn{adjective_n}
-    Sapphic: 'Safic{adjective_n_k}'  # Safik, Sapphic
+    Quoiromantic: 'Quoiromantyczn{adjective_n}' # Jakromantyczn{adjective_n}
+    Sapphic: 'Safic{adjective_n_k}' # Safik, Sapphic
     Sexuality_Questioning: 'Rozważając{adjective_n_c} swoją orientację'
     Straight_Ally: 'Hetero osoba sojusznicza'
     Toric: 'Toryczn{adjective_n}'
@@ -2137,7 +2139,7 @@ flags:
     Transgender: 'Transpłciow{adjective_n}'
     Transmasculine: 'Transmęs{adjective_n_k}'
     Transneutral: 'Transneutraln{adjective_n}'
-    Trigender: 'Tripłciow{adjective_n}'  # Trójpłciow{adjective_n}
+    Trigender: 'Tripłciow{adjective_n}' # Trójpłciow{adjective_n}
     Trixic: 'Triksyjs{adjective_n_k}'
     Two_Spirit: 'Dwie dusze'
     Xenogender: 'Ksenopłciow{adjective_n}'
@@ -2206,7 +2208,7 @@ calendar:
         trans_visibility_day: 'Dzień Widoczności Osób {/terminologia#transpłciowość=Transpłciowych}'
         zero_discrimination_day: 'Dzień „{https://bip.brpo.gov.pl/pl/content/miedzynarodowy-dzien-bez-dyskryminacji=Zero Dyskryminacji}”'
         arospec_week: 'Tydzień Świadomości nt. Spektrum {/terminologia#aromantyczność=Aromantyczności}'
-        asexual_week: 'Tydzień Świadomości nt. {/terminologia#aseksualność=Aseksualności}'  # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
+        asexual_week: 'Tydzień Świadomości nt. {/terminologia#aseksualność=Aseksualności}' # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
         bisexual_week: 'Tydzień Świadomości nt. {/terminologia#biseksualność=Biseksualności}'
         pronouns_day: 'Dzień {https://avris.it/blog/czemu-ka%C5%BCdy-powinien-mie%C4%87-zaimki-w-bio=Zaimków}'
         trans_week: 'Tydzień Świadomości nt. {/terminologia#transpłciowość=Transpłciowości}'

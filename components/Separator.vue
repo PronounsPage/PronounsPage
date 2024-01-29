@@ -1,17 +1,17 @@
 <template>
-    <div :class="'separator separator-' + colour">
+    <div :class="`separator separator-${colour}`">
         <div class="mask"></div>
-        <span v-if="icon"><Icon :v="icon"/></span>
+        <span v-if="icon"><Icon :v="icon" /></span>
     </div>
 </template>
 
 <script>
-    export default {
-        props: {
-            icon: { },
-            colour: { 'default': 'primary' },
-        },
-    }
+export default {
+    props: {
+        icon: { },
+        colour: { default: 'primary' },
+    },
+};
 </script>
 
 <style lang="scss" scoped>
@@ -66,4 +66,3 @@
         }
     }
 </style>
-

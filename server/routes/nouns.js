@@ -25,12 +25,12 @@ const approve = async (db, id) => {
         WHERE id = ${id}
     `);
     await caches.nouns.invalidate();
-}
+};
 
 const addVersions = async (req, nouns) => {
     const keys = new Set();
-    nouns.filter(s => !!s && s.sources)
-        .forEach(s => s.sources.split(',').forEach(k => keys.add(`'` + clearKey(k.split('#')[0]) + `'`)));
+    nouns.filter((s) => !!s && s.sources)
+        .forEach((s) => s.sources.split(',').forEach((k) => keys.add(`'${clearKey(k.split('#')[0])}'`)));
 
     const sources = await req.db.all(SQL`
         SELECT s.*, u.username AS submitter FROM sources s
@@ -42,10 +42,10 @@ const addVersions = async (req, nouns) => {
     `));
 
     const sourcesMap = {};
-    sources.forEach(s => sourcesMap[s.key] = s)
+    sources.forEach((s) => sourcesMap[s.key] = s);
 
-    return nouns.map(n => {
-        n.sourcesData = (n.sources ? n.sources.split(',') : []).map(s => selectFragment(sourcesMap, s));
+    return nouns.map((n) => {
+        n.sourcesData = (n.sources ? n.sources.split(',') : []).map((s) => selectFragment(sourcesMap, s));
         return n;
     });
 };
@@ -59,16 +59,17 @@ const selectFragment = (sourcesMap, keyAndFragment) => {
         return sourcesMap[key];
     }
 
-    const source = {...sourcesMap[key]};
+    const source = { ...sourcesMap[key] };
 
     const fragments = source.fragments
-        ? source.fragments.replace(/\\@/g, '###').split('@').map(x => x.replace(/###/g, '@'))
+        ? source.fragments.replace(/\\@/g, '###').split('@')
+            .map((x) => x.replace(/###/g, '@'))
         : [];
 
     source.fragments = fragments[parseInt(fragment) - 1];
 
     return source;
-}
+};
 
 const router = Router();
 
@@ -81,12 +82,12 @@ router.get('/nouns', handleErrorAsync(async (req, res) => {
             AND n.deleted = 0
             AND n.approved >= ${req.isGranted('nouns') ? 0 : 1}
             ORDER BY n.approved, n.masc
-        `))
+        `));
     }, !req.isGranted('nouns')));
 }));
 
 router.get('/nouns/search/:term', handleErrorAsync(async (req, res) => {
-    const term = '%' + req.params.term + '%';
+    const term = `%${req.params.term}%`;
     return res.json(await addVersions(req, await req.db.all(SQL`
         SELECT n.*, u.username AS author FROM nouns n
         LEFT JOIN users u ON n.author_id = u.id
@@ -100,7 +101,7 @@ router.get('/nouns/search/:term', handleErrorAsync(async (req, res) => {
 
 router.post('/nouns/submit', handleErrorAsync(async (req, res) => {
     if (!req.user || !await req.isUserAllowedToPost()) {
-        return res.status(401).json({error: 'Unauthorised'});
+        return res.status(401).json({ error: 'Unauthorised' });
     }
 
     if (!(req.user && req.user.admin) && isTroll(JSON.stringify(req.body))) {
@@ -118,11 +119,11 @@ router.post('/nouns/submit', handleErrorAsync(async (req, res) => {
             0, ${req.body.base}, ${global.config.locale}, ${req.user ? req.user.id : null}
         )
     `);
-    await auditLog(req, 'nouns/submitted', {...req.body});
+    await auditLog(req, 'nouns/submitted', { ...req.body });
 
     if (req.isGranted('nouns')) {
         await approve(req.db, id);
-        await auditLog(req, 'nouns/approved', {id});
+        await auditLog(req, 'nouns/approved', { id });
     }
 
     return res.json('ok');
@@ -130,7 +131,7 @@ router.post('/nouns/submit', handleErrorAsync(async (req, res) => {
 
 router.post('/nouns/hide/:id', handleErrorAsync(async (req, res) => {
     if (!req.isGranted('nouns')) {
-        return res.status(401).json({error: 'Unauthorised'});
+        return res.status(401).json({ error: 'Unauthorised' });
     }
 
     await req.db.get(SQL`
@@ -141,26 +142,26 @@ router.post('/nouns/hide/:id', handleErrorAsync(async (req, res) => {
 
     await caches.nouns.invalidate();
 
-    await auditLog(req, 'nouns/hidden', {id: req.params.id});
+    await auditLog(req, 'nouns/hidden', { id: req.params.id });
 
     return res.json('ok');
 }));
 
 router.post('/nouns/approve/:id', handleErrorAsync(async (req, res) => {
     if (!req.isGranted('nouns')) {
-        return res.status(401).json({error: 'Unauthorised'});
+        return res.status(401).json({ error: 'Unauthorised' });
     }
 
     await approve(req.db, req.params.id);
 
-    await auditLog(req, 'nouns/approved', {id: req.params.id});
+    await auditLog(req, 'nouns/approved', { id: req.params.id });
 
     return res.json('ok');
 }));
 
 router.post('/nouns/remove/:id', handleErrorAsync(async (req, res) => {
     if (!req.isGranted('nouns')) {
-        return res.status(401).json({error: 'Unauthorised'});
+        return res.status(401).json({ error: 'Unauthorised' });
     }
 
     await req.db.get(SQL`
@@ -171,29 +172,29 @@ router.post('/nouns/remove/:id', handleErrorAsync(async (req, res) => {
 
     await caches.nouns.invalidate();
 
-    await auditLog(req, 'nouns/removed', {id: req.params.id});
+    await auditLog(req, 'nouns/removed', { id: req.params.id });
 
     return res.json('ok');
 }));
 
 router.get('/nouns/:id.png', async (req, res) => {
-    const noun = (await req.db.get(SQL`
+    const noun = await req.db.get(SQL`
         SELECT * FROM nouns
         WHERE locale = ${global.config.locale}
         AND id = ${req.params.id}
         AND approved >= ${req.isGranted('nouns') ? 0 : 1}
         AND deleted = 0
-    `));
+    `);
 
     if (!noun) {
-        return res.status(404).json({error: 'Not found'});
+        return res.status(404).json({ error: 'Not found' });
     }
 
     let maxItems = 0;
     ['masc', 'fem', 'neutr'].forEach((form) => {
         let items = 0;
-        for (let key of ['', 'Pl']) {
-            items += noun[form + key].split('|').filter(x => x.length).length;
+        for (const key of ['', 'Pl']) {
+            items += noun[form + key].split('|').filter((x) => x.length).length;
         }
         if (items > maxItems) {
             maxItems = items;
@@ -206,7 +207,7 @@ router.get('/nouns/:id.png', async (req, res) => {
     const mime = 'image/png';
 
     const fontName = registerLocaleFont('fontHeadings', ['regular', 'bold']);
-    registerFont('node_modules/@fortawesome/fontawesome-pro/webfonts/fa-light-300.ttf', { family: 'FontAwesome', weight: 'regular'});
+    registerFont('node_modules/@fortawesome/fontawesome-pro/webfonts/fa-light-300.ttf', { family: 'FontAwesome', weight: 'regular' });
 
     const canvas = createCanvas(width, height);
     const context = canvas.getContext('2d');
@@ -216,7 +217,7 @@ router.get('/nouns/:id.png', async (req, res) => {
 
     context.font = `bold 64pt '${fontName}'`;
 
-    for (let [column, key, icon] of [[0, 'masculine', '\uf222'], [1, 'feminine', '\uf221'], [2, 'neuter', '\uf22c']]) {
+    for (const [column, key, icon] of [[0, 'masculine', '\uf222'], [1, 'feminine', '\uf221'], [2, 'neuter', '\uf22c']]) {
         context.font = 'regular 24pt FontAwesome';
         context.fillText(icon, column * (width - 2 * padding) / 3 + padding, padding * 1.5);
 
@@ -227,21 +228,23 @@ router.get('/nouns/:id.png', async (req, res) => {
     context.font = `regular 24pt '${fontName}'`;
     ['masc', 'fem', 'neutr'].forEach((form, column) => {
         let i = 0;
-        for (let [key, symbol] of [['', '⋅'], ['Pl', '⁖']])
-            noun[form + key].split('|').filter(x => x.length).forEach(part => {
-                context.fillText(symbol + ' ' + part, column * (width - 2 * padding) / 3 + padding, padding * 2.5 + i * 48);
-                i++;
-            });
-    })
+        for (const [key, symbol] of [['', '⋅'], ['Pl', '⁖']]) {
+            noun[form + key].split('|').filter((x) => x.length)
+                .forEach((part) => {
+                    context.fillText(`${symbol} ${part}`, column * (width - 2 * padding) / 3 + padding, padding * 2.5 + i * 48);
+                    i++;
+                });
+        }
+    });
 
     context.fillStyle = '#C71585';
     context.font = 'regular 16pt FontAwesome';
     context.fillText('\uf02c', padding, height - padding + 12);
     context.font = `regular 16pt '${fontName}'`;
     context.fillText(
-        translations.domain + '/' + (global.config.nouns.routeMain || global.config.nouns.route),
+        `${translations.domain}/${global.config.nouns.routeMain || global.config.nouns.route}`,
         padding + 36,
-        height - padding + 10
+        height - padding + 10,
     );
 
     return res.set('content-type', mime).send(canvas.toBuffer(mime));

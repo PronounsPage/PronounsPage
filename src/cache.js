@@ -4,11 +4,11 @@ const __dirname = new URL('.', import.meta.url).pathname;
 
 export class CacheObject {
     constructor(dir, filename, maxAgeMinutes) {
-        const cacheDir = `${__dirname}/../cache/${dir}`
+        const cacheDir = `${__dirname}/../cache/${dir}`;
         if (filename.includes('..')) {
             throw 'Insecure';
         }
-        fs.mkdirSync(cacheDir + (filename.includes('/') ? '/' + filename.substring(0, filename.lastIndexOf('/')) : ''), { recursive: true });
+        fs.mkdirSync(cacheDir + (filename.includes('/') ? `/${filename.substring(0, filename.lastIndexOf('/'))}` : ''), { recursive: true });
         this.path = `${cacheDir}/${filename}`;
         this.maxAgeMinutes = maxAgeMinutes;
     }
@@ -18,10 +18,10 @@ export class CacheObject {
             return await generator();
         }
 
-        if (fs.existsSync(this.path) && fs.statSync(this.path).mtimeMs >= (new Date() - this.maxAgeMinutes*60*1000)) {
+        if (fs.existsSync(this.path) && fs.statSync(this.path).mtimeMs >= new Date() - this.maxAgeMinutes * 60 * 1000) {
             let content = fs.readFileSync(this.path);
             if (this.path.endsWith('.js') || this.path.endsWith('.txt')) {
-                content = content.toString('utf-8')
+                content = content.toString('utf-8');
             }
             if (this.path.endsWith('.js')) {
                 content = JSON.parse(content);
@@ -46,7 +46,7 @@ export class CacheObject {
 
 const buildCache = (dir, maxAgeMinutes) => {
     return (filename) => new CacheObject(dir, filename, maxAgeMinutes);
-}
+};
 
 export const caches = {
     admins: new CacheObject('main', 'admins.js', 24 * 60),
@@ -57,4 +57,4 @@ export const caches = {
     inclusive: new CacheObject('main', 'inclusive.js', 24 * 60),
     names: new CacheObject('main', 'names.js', 24 * 60),
     pronounNames: buildCache('pronounNames', 24 * 60),
-}
+};

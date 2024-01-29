@@ -2,8 +2,12 @@
     <div>
         <ul :class="['nav', pills ? 'nav-pills' : 'nav-tabs', navclass]">
             <li v-for="tab in visibleTabs" class="nav-item">
-                <a :class="['nav-link', activeTab === tab ? 'active' : '']" :aria-current="activeTab === tab ? 'page' : ''" href="#"
-                    @click.prevent="activeTab = tab">
+                <a
+                    :class="['nav-link', activeTab === tab ? 'active' : '']"
+                    :aria-current="activeTab === tab ? 'page' : ''"
+                    href="#"
+                    @click.prevent="activeTab = tab"
+                >
                     <slot :name="`${tab}-header`"></slot>
                 </a>
             </li>
@@ -30,9 +34,9 @@ export default {
     },
     data() {
         return {
-            visibleTabs: this.tabs.filter(x => x !== undefined),
+            visibleTabs: this.tabs.filter((x) => x !== undefined),
             activeTab: this.active || this.tabs[0],
-        }
-    }
+        };
+    },
 };
 </script>

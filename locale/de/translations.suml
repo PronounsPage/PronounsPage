@@ -41,6 +41,7 @@ home:
             Du kannst auch die Aussprache spezifizieren, die indem du nach einem senkrechten Strich „|“ (mit der Tastenkombination <kbd>Alt Gr+&lt;</kbd>) hinzufügst.
             Benutze dafür die {https://de.wikipedia.org/wiki/Liste_der_IPA-Zeichen=Lautschrift IPA (Internationales Phonetisches Alphabet)}.
             Ein Beispiel wäre: <code>sier|zi:ɐ̯</code> = „sier“, ausgesprochen wie /zi:ɐ̯/.
+        compressedAlternative: 'komprimierte Formattierung verwenden'
     whatisit: 'Was ist das Problem mit Pronomen?'
     mission:
         header: 'Unsere Mission'
@@ -75,9 +76,19 @@ pronouns:
         description: >
             Auch wenn es für manche Menschen sehr wichtig ist, dass bestimmte Pronomen benutzt werden, wenn über sie geredet wird, ist es anderen egal, welche Pronomen für sie verwendet werden.
         options: 'Überprüfe die Optionen [share]{/pronomen=hier}.'
+        group:
+            neutrum:
+                short: 'alle mit Neutrum'
+            neopronomen:
+                short: 'alle Neopronomen'
+            sonderzeichen:
+                short: 'alle mit Sonderzeichen'
     comprehensive:
         simple: 'häufige'
         comprehensive: 'erweitert'
+    slashes:
+        plural: 'plural'
+        description: 'beschreibung'
     others: 'Andere Formen'
     othersRaw: 'andere'
     or: 'oder'
@@ -570,6 +581,8 @@ user:
 profile:
     description: 'Beschreibung'
     names: 'Namen'
+    pronunciation:
+        ipa: 'Aussprache in IPA'
     pronouns: 'Pronomen'
     pronounsInfo: >
         Du kannst entweder ein <strong>Pronomen</strong> (z.B. „sier“ oder „sie/ihr“) oder einen <strong>Link</strong> (z.B. „https://de.pronouns.page/dey“)
@@ -925,7 +938,7 @@ ban:
         Moderation ist ein komplexes und heikles Thema.
         Dieser Prozess wird von Freiwilligen bewerkstelligt, die möglicherweise nicht immer einander zustimmen oder gegenüber bestimmten Themen nicht bewusst sind.
         Wenn du glaubst, dass dein Profil nicht unsere {/bedingungen=Nutzungsbedingungen} verletzt,
-        kontaktiere uns bitte unter {mailto:contact@pronouns.page=contact@pronouns.page} und wir prüfen ggf. diesen Fall erneut.    
+        kontaktiere uns bitte unter {mailto:contact@pronouns.page=contact@pronouns.page} und wir prüfen ggf. diesen Fall erneut.
     appealEmail: >
         Moderation ist ein komplexes und heikles Thema.
         Dieser Prozess wird von Freiwilligen bewerkstelligt, die möglicherweise nicht immer einander zustimmen oder gegenüber bestimmten Themen nicht bewusst sind.

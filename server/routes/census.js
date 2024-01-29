@@ -8,21 +8,21 @@ import { intersection, difference } from '../../src/sets.js';
 import { buildChart } from '../../src/stats.js';
 import auditLog from '../audit.js';
 
-const getIp = req => {
+const getIp = (req) => {
     try {
         return req.headers['x-forwarded-for'] || req.connection.remoteAddress || req.ips.join(',') || req.ip;
     } catch {
         return '';
     }
-}
+};
 
-const buildFingerprint = req => sha1(`
+const buildFingerprint = (req) => sha1(`
     ${getIp(req)}
     ${req.headers['user-agent']}
     ${req.headers['accept-language']}
 `);
 
-const hasFinished = async req => {
+const hasFinished = async (req) => {
     if (req.user) {
         const byUser = await req.db.get(SQL`
             SELECT * FROM census
@@ -42,32 +42,38 @@ const hasFinished = async req => {
         AND userId IS NULL
     `);
     return !!byFingerprint;
-}
+};
 
 const isRelevant = (answers) => {
     return global.config.census.relevant.includes(answers['0']);
-}
+};
 
 const isTroll = (answers, writins) => {
-    if (Object.values(writins).filter(x => !!x).length) {
+    if (Object.values(writins).filter((x) => !!x).length) {
         return null; // unknown, send to moderation
     }
 
-    for (let i in global.config.census.questions) {
+    for (const i in global.config.census.questions) {
         if (global.config.census.questions[i].type === 'textarea' && answers[i.toString()]) {
             return null; // unknown, send to moderation
         }
     }
 
     return false; // no free-text provided
-}
+};
 
 const boolToInt = (value) => {
-    if (value === null) { return null; }
-    if (value === true) { return 1; }
-    if (value === false) { return 0; }
-    throw `Invalid value ${value}`
-}
+    if (value === null) {
+        return null;
+    }
+    if (value === true) {
+        return 1;
+    }
+    if (value === false) {
+        return 0;
+    }
+    throw `Invalid value ${value}`;
+};
 
 const router = Router();
 
@@ -107,7 +113,7 @@ const normaliseCensusGraph = (graph) => {
         }
     });
     return newGraph;
-}
+};
 
 router.get('/census/count', handleErrorAsync(async (req, res) => {
     if (!req.isGranted('census')) {
@@ -147,22 +153,18 @@ router.get('/census/count', handleErrorAsync(async (req, res) => {
               AND edition = ${global.config.census.edition}
               AND troll IS NULL
         `)).c,
-        graphs: Object.fromEntries(
-            Object.entries(
-                groupBy(
-                    await req.db.all(SQL`
+        graphs: Object.fromEntries(Object.entries(groupBy(
+            await req.db.all(SQL`
                         SELECT edition, id
                         FROM census
                         WHERE locale = ${global.config.locale}
                               AND relevant = 1
                               AND troll = 0
                     `),
-                    r => r.edition
-                )
-            ).map(([edition, rows]) => {
-                return [edition, normaliseCensusGraph(buildChart(rows, false))];
-            })
-        ),
+            (r) => r.edition,
+        )).map(([edition, rows]) => {
+            return [edition, normaliseCensusGraph(buildChart(rows, false))];
+        })),
     });
 }));
 
@@ -179,15 +181,15 @@ const calculateAggregate = (config, answer) => {
         default:
             throw new Error(`Operation "${config.operation} not supported"`);
     }
-}
+};
 
 router.get('/census/export', handleErrorAsync(async (req, res) => {
     if (!req.isGranted('census')) {
-        return res.status(401).json({error: 'Unauthorised'});
+        return res.status(401).json({ error: 'Unauthorised' });
     }
 
     const report = [];
-    for (let {answers, writins} of await req.db.all(SQL`
+    for (let { answers, writins } of await req.db.all(SQL`
         SELECT answers, writins FROM census
         WHERE locale = ${global.config.locale}
           AND edition = ${global.config.census.edition}
@@ -200,24 +202,28 @@ router.get('/census/export', handleErrorAsync(async (req, res) => {
 
         const answer = {};
         let i = 0;
-        for (let question of global.config.census.questions) {
+        for (const question of global.config.census.questions) {
             if (question.type === 'checkbox') {
                 const answerForAggregate = new Set();
-                for (let [option, _comment] of question.options) {
+                for (const [option, _comment] of question.options) {
                     const checked = (answers[i.toString()] || []).includes(option);
                     answer[`${i}_${option}`] = checked ? 1 : '';
                     if (checked) {
                         answerForAggregate.add(option);
                     }
                 }
-                for (let aggr in question.aggregates || {}) {
-                    if (!question.aggregates.hasOwnProperty(aggr)) { continue; }
+                for (const aggr in question.aggregates || {}) {
+                    if (!question.aggregates.hasOwnProperty(aggr)) {
+                        continue;
+                    }
                     answer[`${i}_aggr_${aggr}`] = calculateAggregate(question.aggregates[aggr], answerForAggregate) ? 1 : '';
                 }
             } else {
                 answer[`${i}_`] = (answers[i.toString()] || '').replace(/\n/g, ' | ');
-                for (let aggr in question.aggregates || {}) {
-                    if (!question.aggregates.hasOwnProperty(aggr)) { continue; }
+                for (const aggr in question.aggregates || {}) {
+                    if (!question.aggregates.hasOwnProperty(aggr)) {
+                        continue;
+                    }
                     answer[`${i}_aggr_${aggr}`] = calculateAggregate(question.aggregates[aggr], new Set([answer[`${i}_`]])) ? 1 : '';
                 }
             }
@@ -235,7 +241,7 @@ router.get('/census/export', handleErrorAsync(async (req, res) => {
 
 router.get('/census/moderation/queue', handleErrorAsync(async (req, res) => {
     if (!req.isGranted('census')) {
-        return res.status(401).json({error: 'Unauthorised'});
+        return res.status(401).json({ error: 'Unauthorised' });
     }
 
     const queue = await req.db.all(SQL`
@@ -254,7 +260,7 @@ router.get('/census/moderation/queue', handleErrorAsync(async (req, res) => {
 
 router.post('/census/moderation/decide', handleErrorAsync(async (req, res) => {
     if (!req.isGranted('census')) {
-        return res.status(401).json({error: 'Unauthorised'});
+        return res.status(401).json({ error: 'Unauthorised' });
     }
 
     await req.db.get(SQL`

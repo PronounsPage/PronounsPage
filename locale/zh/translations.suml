@@ -594,7 +594,7 @@ profile:
         relationship: '關係（如「至愛」、「最好的朋友」等）'
         mutual: '這是一個雙向關係'
         yourMentions:
-            header: '您所被加入的圈子'  # TODO: not exactly the same meaning but I have 0 idea how to translate it without it sound clunky
+            header: '您所被加入的圈子' # TODO: not exactly the same meaning but I have 0 idea how to translate it without it sound clunky
             description: >
                 您可在這裏查看將您加入圈子的人們。
                 如果您在卡片上加上這些人，您們的卡片上將會顯示一個剔 [s:shield-check]。
@@ -627,7 +627,7 @@ profile:
         import:
             action: '還原備份'
             success: '成功還原備份，此頁面即將重新載入。'
-        error: 
+        error:
             signature: '由於檔案的簽署無效，我們無法核對此備份是否正確。'
 
 share: '分享'
@@ -729,7 +729,7 @@ api:
     source: '源代碼'
 
 quotation:
-    start: '“'  # TODO: 「」, 『』, etc are usually more commonly used than ""s, unsure whether to replace or not.
+    start: '“' # TODO: 「」, 『』, etc are usually more commonly used than ""s, unsure whether to replace or not.
     end: '”'
     colon: '：'
 
@@ -822,7 +822,7 @@ flags:
     Bigender: '雙性別'
     Biromantic: '雙性戀'
     Bisexual: '雙性戀'
-    Butch: 'T'  # TODO
+    Butch: 'T' # TODO
     Ceteroromantic: '另性戀'
     Ceterosexual: '另浪漫傾向'
     Cis_Ally: '順性别盟友'
@@ -833,8 +833,8 @@ flags:
     Demisexual: '半性戀'
     Diamoric: '開愛'
     Enbian: '非二元愛'
-    Fa*afafine: 'Fa''afafine'  # TODO
-    Femme: 'P'  # TODO
+    Fa*afafine: 'Fa''afafine' # TODO
+    Femme: 'P' # TODO
     Gay: '同性戀'
     Gender_Questioning: '性別質疑'
     Genderfae: '仙性別'
@@ -859,7 +859,7 @@ flags:
     Maverique: '孤膽性別'
     Monoamorous: '單元之爱'
     Monogamous: '單偶制'
-    Muxe: 'Muxe'  # TODO
+    Muxe: 'Muxe' # TODO
     Nebularomantic: '星雲浪漫傾向'
     Neopronouns: '新代詞'
     Neutrois: '中立性別'
@@ -1028,7 +1028,7 @@ calendar: # TODO
         trans_history_month: '跨性別歷史月'
         transition_week: 'Transition Week'
         bi_creators_day: 'Bisexual Creators Day'
-        wrath_month: 'Queer Wrath Month'  # this probably will translate poorly to mandarin xd
+        wrath_month: 'Queer Wrath Month' # this probably will translate poorly to mandarin xd
         lesbian_aunts_day: 'Lesbian Aunts Day'
         aplatonic_visibility_day: 'Aplatonic Visibility Day'
         aromantic_visibility_day: 'Aromantic Visibility Day'

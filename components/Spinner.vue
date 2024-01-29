@@ -1,23 +1,38 @@
 <template>
-    <svg class="spinner" :width="size" :height="size" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg" :style="`width: ${size}; height: ${size};`">
-        <circle class="path" fill="none" stroke-width="6" stroke-linecap="round" cx="33" cy="33" r="30"></circle>
+    <svg
+        class="spinner"
+        :width="size"
+        :height="size"
+        viewBox="0 0 66 66"
+        xmlns="http://www.w3.org/2000/svg"
+        :style="`width: ${size}; height: ${size};`"
+    >
+        <circle
+            class="path"
+            fill="none"
+            stroke-width="6"
+            stroke-linecap="round"
+            cx="33"
+            cy="33"
+            r="30"
+        />
     </svg>
 </template>
 
 <script>
-    // https://codepen.io/mrrocks/pen/EiplA
+// https://codepen.io/mrrocks/pen/EiplA
 
-    export default {
-        props: {
-            size: {
-                'default': '1rem',
-            }
+export default {
+    props: {
+        size: {
+            default: '1rem',
         },
-    }
+    },
+};
 </script>
 
 <style lang="scss" scoped>
-    @import "../assets/style";
+    @import "../assets/variables";
 
     $offset: 187;
     $duration: 1.4s;

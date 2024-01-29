@@ -1,9 +1,7 @@
 import { Router } from 'express';
-import { loadTsv } from '../loader.js';
-import { buildPronoun, parsePronouns } from '../../src/buildPronoun.js';
-import { Example } from '../../src/classes.js';
 import sha1 from 'sha1';
-import { handleErrorAsync } from '../../src/helpers.js';
+import { convertPronunciationStringToSsml, handleErrorAsync } from '../../src/helpers.js';
+import { Base64 } from 'js-base64';
 
 import awsConfig from '../aws.js';
 import Polly from 'aws-sdk/clients/polly.js';
@@ -11,48 +9,31 @@ import S3 from 'aws-sdk/clients/s3.js';
 
 const router = Router();
 
-router.get('/pronounce/:voice/:pronoun*', handleErrorAsync(async (req, res) => {
-    const pronounString = req.params.pronoun + req.params[0];
-    const pronoun = buildPronoun(
-        parsePronouns(loadTsv('pronouns/pronouns')),
-        pronounString,
-    );
+router.get('/pronounce/:voice/:pronunciation', handleErrorAsync(async (req, res) => {
+    const text = Base64.decode(req.params.pronunciation);
 
-    if (!pronoun || !req.query.example) {
-        return res.status(404).json({error: 'Not found'});
-    }
-
-    let [singular, plural, isHonorific] = req.query.example.split('|');
-    const example = new Example(
-        Example.parse(singular),
-        Example.parse(plural || singular),
-        !!parseInt(isHonorific || '0'),
-    )
-
-    const text = example.pronounce(pronoun);
-
-    // quick length check to avoid abuse. remove SSML tags but keep both tag value and attributes
-    if (!text || text.replace(/<[^ ]+/g, '').replace('>', '').length > 256) {
-        return res.status(404).json({error: 'Not found'});
+    if (!text || text.length > 256) {
+        return res.status(404).json({ error: 'Not found' });
     }
 
     const voice = global.config.pronunciation.voices[req.params.voice];
     if (!voice) {
-        return res.status(404).json({error: 'Not found'});
+        return res.status(404).json({ error: 'Not found' });
     }
 
     const s3 = new S3(awsConfig);
     const polly = new Polly(awsConfig);
 
-    const key = `pronunciation/${global.config.locale}-${req.params.voice}/${pronounString}/${sha1(text)}.mp3`;
+    const ssml = convertPronunciationStringToSsml(text);
+    const key = `pronunciation/${global.config.locale}-${req.params.voice}/${sha1(ssml)}.mp3`;
 
     try {
-        const s3getResponse = await s3.getObject({Key: key}).promise();
+        const s3getResponse = await s3.getObject({ Key: key }).promise();
         return res.set('content-type', s3getResponse.ContentType).send(s3getResponse.Body);
     } catch {
         const pollyResponse = await polly.synthesizeSpeech({
             TextType: 'ssml',
-            Text: text,
+            Text: ssml,
             OutputFormat: 'mp3',
             LanguageCode: voice.language,
             VoiceId: voice.voice,

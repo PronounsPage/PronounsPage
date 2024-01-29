@@ -608,7 +608,7 @@ profile:
     flags: 'Banderas'
     flagsInfo: 'Arrastra tus banderas de orgullo a este marco.'
     flagsCustom: 'Sube una bandera personalizada'
-    flagsCustomWarning: 'Esta bandera fue subida por un usuario. El equipo de pronouns.page no es responsable de ella.'
+    flagsCustomWarning: 'Esta bandera fue subida por une usuarie. El equipo de pronouns.page no es responsable de ella.'
     flagsAsterisk: 'Esta no es una identidad cuir, pero la incluimos para personas ke son cuir de otras maneras (p. ej. personas trans heterosexuales).'
     links: 'Enlaces'
     linksRecommended: 'Recomendamos enlaces a'
@@ -799,6 +799,7 @@ profile:
                 invalidDate: 'Datos proporcionados son invalidos'
         publicEvents:
             header: 'Eventos del Calendario Queer'
+    example: 'Ver una tarjeta @example'
 
 share: 'Compartir'
 
@@ -826,7 +827,8 @@ crud:
 
 footer:
     license: >
-        {https://gitlab.com/PronounsPage/PronounsPage=El código fuente} y el contenido estan publicado bajo la licencia {/license=OQL}.
+        {https://gitlab.com/PronounsPage/PronounsPage=El código fuente} y el contenido están publicados bajo la licencia
+        {/license=OQL}.
     links: 'Contacto, redes sociales'
     legal: 'Asuntos legales'
     financial: 'Transparencia financiera'
@@ -927,7 +929,7 @@ terms:
                 misogyny: 'misoginia'
                 harassment: 'acoso'
                 impersonation: 'suplantación de identidad'
-                selfHarm: 'encouraging self-harm and/or suicide'  # TODO
+                selfHarm: 'encouraging self-harm and/or suicide' # TODO
                 childPornography: 'pornografía infantil'
                 unlawfulConduct: 'conducta ilegal'
                 misinformation: 'desinformación'
@@ -1228,7 +1230,7 @@ calendar:
         trans_visibility_day: 'Día de la Visibilidad {/terminologia#transgender=Trans}'
         zero_discrimination_day: 'Día de la Cero Discriminación'
         arospec_week: 'Semana de la Conciencia del Espectro {/terminologia#aromantic=Arromántico}'
-        asexual_week: 'Semana de la Visibilidad {/terminologia#asexual=Asexual}'  # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
+        asexual_week: 'Semana de la Visibilidad {/terminologia#asexual=Asexual}' # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
         bisexual_week: 'Semana de la Conciencia {/terminologia#bisexual=Bisexual}'
         pronouns_day: 'Día de los Pronombres'
         trans_week: 'Semana de la Conciencia {/terminologia#transgender=Transgénero}'
@@ -1351,3 +1353,5 @@ supportBanners:
     ukraine:
         header: 'Somos solidaries con Ucrania.'
         link: '{https://supportukrainenow.org/translate-and-share-this/formas-reales-de-ayudar-a-ucrania-como-extranjero=Aquí puedes ver cómo apoyar.}'
+    gaza:
+        header: 'Condenamos los crímenes de guerra Israelíes en Gaza.'

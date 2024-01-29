@@ -1,39 +1,48 @@
 <template>
     <div class="pt-1">
-        <div v-if="spellings.hasOwnProperty(config.locale)" class="btn-group m-2">
-            <button v-for="(display, code) in spellings[config.locale]"
-                    :class="['btn btn-sm', getSpelling() === code ? 'btn-secondary disabled' : 'btn-outline-secondary', code === 'sitelen' ? 'sitelen' : '']"
-                    :disabled="getSpelling() === code"
-                    @click="setSpelling(code)"
+        <div v-if="spellings.hasOwnProperty($config.locale)" class="btn-group m-2">
+            <button
+                v-for="(display, code) in spellings[$config.locale]"
+                :class="['btn btn-sm', getSpelling() === code ? 'btn-secondary disabled' : 'btn-outline-secondary', code === 'sitelen' ? 'sitelen' : '']"
+                :disabled="getSpelling() === code"
+                @click="setSpelling(code)"
             >
-                {{display}}
+                {{ display }}
             </button>
         </div>
-        <Dropdown v-if="Object.keys(locales).length > 1" btnClass="btn-outline-secondary btn-sm" class="d-inline-block" :end="end" menuClass="locale-dropdown shadow">
-            <template v-slot:toggle>
-                <Icon v="language"/>
-                {{locales[config.locale].name}}
-                <small v-if="locales[config.locale].extra" class="text-muted">({{locales[config.locale].extra}})</small>
+        <Dropdown
+            v-if="Object.keys($locales).length > 1"
+            btn-class="btn-outline-secondary btn-sm"
+            class="d-inline-block"
+            :end="end"
+            menu-class="locale-dropdown shadow"
+        >
+            <template #toggle>
+                <Icon v="language" />
+                {{ $locales[$config.locale].name }}
+                <small v-if="$locales[$config.locale].extra" class="text-muted">
+                    ({{ $locales[$config.locale].extra }})
+                </small>
             </template>
 
-            <template v-slot:menu>
-                <li v-for="(options, locale) in locales" :key="locale" v-if="locale !== config.locale" class="w-50">
+            <template #menu>
+                <li v-for="(options, locale) in $locales" v-if="locale !== $config.locale" :key="locale" class="w-50">
                     <a :href="options.url" class="dropdown-item">
-                        <LocaleIcon :locale="options"/>
-                        {{options.name}}
-                        <small v-if="options.extra" class="text-muted">({{options.extra}})</small>
+                        <LocaleIcon :locale="options" />
+                        {{ options.name }}
+                        <small v-if="options.extra" class="text-muted">({{ options.extra }})</small>
                     </a>
                 </li>
                 <li class="dropdown-divider"></li>
                 <li class="w-50">
                     <a href="https://pronouns.page" class="dropdown-item small">
-                        <Logo class="mb-1"/>
+                        <Logo class="mb-1" />
                         pronouns.page
                     </a>
                 </li>
                 <li class="w-50">
                     <LocaleLink locale="en" link="/new-version" class="dropdown-item small">
-                        <Icon v="plus"/>
+                        <Icon v="plus" />
                         <T>localise.shorter</T>
                     </LocaleLink>
                 </li>
@@ -43,37 +52,37 @@
 </template>
 
 <script>
-    import { mapState } from 'vuex'
+import { mapState } from 'vuex';
 
-    export default {
-        props: {
-            end: {type: Boolean},
-        },
-        data() {
-            return {
-                spellings: {
-                    zh: {traditional: '繁體', simplified: '简体'},
-                    tok: {latin: 'sitelen Lasina', sitelen: 'sitelen\xa0pona'},
-                }
-            };
-        },
-        methods: {
-            getSpelling() {
-                return this.spelling || (
-                    this.spellings.hasOwnProperty(this.config.locale)
-                        ? Object.keys(this.spellings[this.config.locale])[0]
-                        : null
-                );
+export default {
+    props: {
+        end: { type: Boolean },
+    },
+    data() {
+        return {
+            spellings: {
+                zh: { traditional: '繁體', simplified: '简体' },
+                tok: { latin: 'sitelen Lasina', sitelen: 'sitelen\xa0pona' },
             },
-            setSpelling(spelling) {
-                this.$store.commit('setSpelling', spelling);
-                this.$cookies.set('spelling', this.$store.state.spelling);
-            },
+        };
+    },
+    methods: {
+        getSpelling() {
+            return this.spelling || (
+                this.spellings.hasOwnProperty(this.$config.locale)
+                    ? Object.keys(this.spellings[this.$config.locale])[0]
+                    : null
+            );
         },
-        computed: {
-            ...mapState([
-                'spelling',
-            ]),
+        setSpelling(spelling) {
+            this.$store.commit('setSpelling', spelling);
+            this.$cookies.set('spelling', this.$store.state.spelling);
         },
-    }
+    },
+    computed: {
+        ...mapState([
+            'spelling',
+        ]),
+    },
+};
 </script>
