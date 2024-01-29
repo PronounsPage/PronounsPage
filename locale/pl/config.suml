@@ -2988,6 +2988,8 @@ census:
                 - >
                     Używamy form z podkreślnikami, by uniknąć odmiany przymiotników. Przykładowo słowo „aseksualn_”
                     czytaj jako „aseksualna”, „aseksualne”, itp. w zależności, którą opcję wolisz.
+            cw:
+                - 'pedał_ka'
             options:
                 - ['homoseksualn_']
                 - ['heteroseksualn_']
@@ -3009,6 +3011,7 @@ census:
                 - ['queer']
                 - ['queerejsk_']
                 - ['enbiańsk_']
+                - ['pedał_ka']
 
                 - ['androseksualn_']
                 - ['gyneseksualn_']
@@ -3055,6 +3058,8 @@ census:
                 - >
                     Używamy form z podkreślnikami, by uniknąć odmiany przymiotników. Przykładowo słowo „aromantyczn_”
                     czytaj jako „aromantyczna”, „aromantyczne”, itp. w zależności, którą opcję wolisz.
+            cw:
+                - 'pedał_ka'
             options:
                 - ['homoromantyczn_']
                 - ['heteroromantyczn_']
@@ -3076,6 +3081,7 @@ census:
                 - ['queer']
                 - ['queerejsk_']
                 - ['enbiańsk_']
+                - ['pedał_ka']
 
                 - ['androromantyczn_']
                 - ['gyneromantyczn_']
