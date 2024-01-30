@@ -87,7 +87,10 @@ export default {
                     }),
                 },
                 Inklusivum: {
-                    info: 'Formen vorgestellt vom {https://geschlechtsneutral.net/=Verein für geschlechtsneutrales Deutsch}.',
+                    info: `
+                            Formen vorgestellt vom {https://geschlechtsneutral.net/=Verein für geschlechtsneutrales Deutsch}.<br/><br/>
+                            Siehe auch: {/en/em=Neopronomen „en“}.
+                        `,
                     declension: new NounDeclension({
                         N: 'de Arbeitere',
                         G: 'ders Arbeiteres',
