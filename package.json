@@ -9,7 +9,7 @@
         "start": "nuxt start",
         "export": "nuxt export",
         "serve": "nuxt serve",
-        "lint": "eslint --ext .js,.json,.suml,.yml,.vue .",
+        "lint": "eslint --ext .js,.json,.suml,.yml,.vue --fix .",
         "test": "node --experimental-vm-modules $(yarn bin jest)"
     },
     "dependencies": {

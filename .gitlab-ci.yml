@@ -21,7 +21,7 @@ lint:
         - echo -e "\e[0Ksection_end:`date +%s`:reset_dependencies\r\e[0K"
 
         - echo -e "\e[0Ksection_start:`date +%s`:check_lints\r\e[0KCheck linting rules"
-        - yarn lint --format gitlab --color --fix | tail -n 50
+        - yarn lint --format gitlab --color --fix --quiet
         - echo -e "\e[0Ksection_end:`date +%s`:check_lints\r\e[0K"
 
         - echo -e "\e[0Ksection_start:`date +%s`:check_fixable\r\e[0KCheck for fixable problems"
