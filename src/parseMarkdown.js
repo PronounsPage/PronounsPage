@@ -123,8 +123,8 @@ export default async function parseMarkdown(markdown, translator) {
                 .replace(/<h1 id="🏳️🌈-/g, '<h1 id="') // license header
                 .replace(/{wide_table}/g, '<div class="table-wide table-responsive my-5 headers-nowrap">')
                 .replace(/{\/wide_table}/g, '</div>')
-        }</div>`
-        ;
+        }</div>`;
+
         content = content.replace(/{table_of_contents}/g, generateToC(content, translator));
 
         const titleMatch = content.match('<h1[^>]*>(.+?)</h1>');
