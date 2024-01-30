@@ -24,7 +24,7 @@
                             </h5>
                             <Declension word="" :template="declension" open />
                         </div>
-                        <div class="mb-3">
+                        <div v-if="Object.keys(declension.plural).length > 0" class="mb-3">
                             <h5 class="h6">
                                 ⁖ <T>nouns.plural</T>
                             </h5>
@@ -133,6 +133,47 @@ export default {
                         G_pl: 'meiner besten Lehrerninnen',
                         D_pl: 'meinen besten Lehrerninnen',
                         A_pl: 'meine besten Lehrerninnen',
+                    }),
+                },
+                'ens-Formen': {
+                    info: `
+                            Formen vorgestellt von Lann Hornscheidt.<br/><br/>
+                            Siehe auch: {/ens=Neopronomen „ens“}.<br/><br/>
+                            „ens“ ist dabei dem Mittelteil aus „Mensch“ entnommen.
+                    `,
+                    declension: new NounDeclension({
+                        N: 'dens Arbeitens',
+                        G: 'dens Arbeitens',
+                        D: 'dens Arbeitens',
+                        A: 'dens Arbeitens',
+                        N_pl: 'die Arbeitense',
+                        G_pl: 'die Arbeitense',
+                        D_pl: 'die Arbeitense',
+                        A_pl: 'die Arbeitense',
+                    }),
+                    extendedDeclension: new NounDeclension({
+                        N: 'meinens beste Lehrens',
+                        G: 'meinens beste Lehrens',
+                        D: 'meinens beste Lehrens',
+                        A: 'meinens beste Lehrens',
+                        N_pl: 'meine besten Lehrens',
+                        G_pl: 'meiner besten Lehrens',
+                        D_pl: 'meinen besten Lehrens',
+                        A_pl: 'meine besten Lehrens',
+                    }),
+                },
+                'ex-Formen': {
+                    info: `
+                            Formen vorgestellt von {https://www.lannhornscheidt.com/w_ortungen/nonbinare-w_ortungen/=Lann Hornscheidt und Lio Oppenländer}.<br/><br/>
+                            Siehe auch: {/ex=Neopronomen „ex“}.<br/><br/>
+                            „ex“ steht für Exit Gender und soll in Abgrenzung zu anderen Formen
+                            explizit beschreiben, dass sich eine Person nicht über Gender versteht.
+                    `,
+                    declension: new NounDeclension({
+                        N: 'Arbeitex',
+                        G: 'Arbeitex',
+                        D: 'Arbeitex',
+                        A: 'Arbeitex',
                     }),
                 },
                 Ojum: {
