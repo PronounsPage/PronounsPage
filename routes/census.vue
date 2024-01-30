@@ -104,6 +104,13 @@
                     <LinkedText :text="line" />
                 </p>
             </div>
+            <div v-if="question.cw" class="form-check form-switch my-2">
+                <label>
+                    <input v-model="cw" class="form-check-input" type="checkbox">
+                    <Icon v="engine-warning" />
+                    <T>census.cw.switch</T>
+                </label>
+            </div>
             <form ref="questionform" @submit.prevent="q++">
                 <div v-if="question.type === 'radio'" :class="['form-group', question.optionsSorted.length > 10 ? 'multi-column' : '']">
                     <div v-for="[option, help] in question.optionsSorted" class="form-check mb-2">
@@ -116,7 +123,8 @@
                                 :value="option"
                                 required
                             >
-                            {{ option }}
+                            <span v-if="question.cw && question.cw.includes(option) && !cw" class="badge text-bg-light"><T>census.cw.label</T></span>
+                            <span v-else>{{ option }}</span>
                             <span v-if="help" class="text-muted">({{ help }})</span>
                         </label>
                     </div>
@@ -125,7 +133,8 @@
                     <div v-for="[option, help] in question.optionsSorted" class="form-check mb-2">
                         <label class="form-check-label small">
                             <input v-model="answers[q]" type="checkbox" class="form-check-input" :value="option">
-                            {{ option }}
+                            <span v-if="question.cw && question.cw.includes(option) && !cw" class="badge text-bg-light"><T>census.cw.label</T></span>
+                            <span v-else>{{ option }}</span>
                             <span v-if="help" class="text-muted">({{ help }})</span>
                         </label>
                     </div>
@@ -257,6 +266,7 @@ export default {
                 }
             }),
             DateTime,
+            cw: false,
         };
     },
     head() {
@@ -315,7 +325,12 @@ export default {
     watch: {
         async q(newValue, oldValue) {
             if (this.question && this.question.conditionalOn) {
-                if (this.answers[this.question.conditionalOn].filter((a) => this.question.conditionalValue.includes(a)).length === 0) {
+                const conditionAnswer = this.answers[this.question.conditionalOn];
+                const conditionFullfilled = Array.isArray(conditionAnswer)
+                    ? conditionAnswer.filter((a) => this.question.conditionalValue.includes(a)).length > 0
+                    : conditionAnswer === this.question.conditionalValue;
+
+                if (!conditionFullfilled) {
                     if (newValue > oldValue) {
                         this.q++;
                     } else {
