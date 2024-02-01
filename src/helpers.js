@@ -204,6 +204,9 @@ export const shuffle = (array) => {
 
 export const randomItem = (array) => array[Math.floor(Math.random() * array.length)];
 
+export const randomNumber = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+
+
 const RESTRICTED_AREAS = ['code', 'org', 'impersonate'];
 
 export const isGranted = (user, locale, area = '') => {

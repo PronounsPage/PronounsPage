@@ -7,17 +7,17 @@
             rel="noopener"
             :title="alt"
         >
-            <img v-if="missing === false" :src="img" :alt="alt" class="flag-mini rounded" @error="missing = true">
+            <img v-if="missing === false" :src="imgSrc" :alt="alt" class="flag-mini rounded" @error="missing = true">
             <LocaleLink v-else locale="en" link="/blog/missing-flags" class="text-danger"><Icon v="exclamation-circle" /></LocaleLink>
             <Spelling escape :text="name" /><sup v-if="custom" class="text-muted"><small><Icon v="user" /></small></sup><sup v-if="asterisk" class="text-muted"><small>*</small></sup>
         </a>
         <span v-else :title="alt">
-            <img v-if="missing === false" :src="img" :alt="alt" class="flag-mini rounded" @error="missing = true">
+            <img v-if="missing === false" :src="imgSrc" :alt="alt" class="flag-mini rounded" @error="missing = true">
             <LocaleLink v-else locale="en" link="/blog/missing-flags" class="text-danger"><Icon v="exclamation-circle" /></LocaleLink>
             <Spelling escape :text="name" /><sup v-if="custom" class="text-muted"><small><Icon v="user" /></small></sup><sup v-if="asterisk" class="text-muted"><small>*</small></sup>
         </span>
         <span class="flag-preview bg-white rouded p-2 border">
-            <img v-if="missing === false" :src="img" :alt="alt" class="rounded" @error="missing = true">
+            <img v-if="missing === false" :src="imgSrc" :alt="alt" class="rounded" @error="missing = true">
             <LocaleLink v-else locale="en" link="/blog/missing-flags" class="text-danger"><Icon v="exclamation-circle" /></LocaleLink>
             <span v-if="asterisk" class="alert alert-warning small d-block-force mt-2 mb-0 p-2">
                 *
@@ -34,6 +34,8 @@
 </template>
 
 <script>
+import {randomNumber, sleep} from "../src/helpers.js";
+
 export default {
     props: {
         termkey: { },
@@ -49,7 +51,14 @@ export default {
     data() {
         return {
             missing: false,
+            imgSrc: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='16'><rect width='100%' height='100%' fill='transparent'/></svg>",
         };
+    },
+    async mounted() {
+        if (this.$isSafari()) {
+            await sleep(randomNumber(200, 800)); // spread out less important requests, it seems to cause issues on safari
+        }
+        this.imgSrc = this.img;
     },
     computed: {
         link() {

@@ -163,6 +163,7 @@ export default {
         { src: '~/plugins/auth.js' },
         { src: '~/plugins/datepicker.js', ssr: false },
         { src: '~/plugins/track.js', ssr: false },
+        { src: '~/plugins/browserDetect.js' },
     ],
     components: true,
     buildModules: [],

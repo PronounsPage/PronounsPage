@@ -326,7 +326,9 @@ export default {
     },
     async mounted() {
         if (this.$config.terminology.enabled) {
-            await sleep(200); // spread out less important requests, it seems to cause issues on safari
+            if (this.$isSafari()) {
+                await sleep(500); // spread out less important requests, it seems to cause issues on safari
+            }
             this.terms = await this.$axios.$get('/terms');
         }
     },
