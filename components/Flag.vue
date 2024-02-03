@@ -34,7 +34,7 @@
 </template>
 
 <script>
-import {randomNumber, sleep} from "../src/helpers.js";
+import { randomNumber, sleep } from '../src/helpers.js';
 
 export default {
     props: {
@@ -51,14 +51,8 @@ export default {
     data() {
         return {
             missing: false,
-            imgSrc: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='16'><rect width='100%' height='100%' fill='transparent'/></svg>",
+            imgSrc: 'data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'26\' height=\'16\'><rect width=\'100%\' height=\'100%\' fill=\'transparent\'/></svg>',
         };
-    },
-    async mounted() {
-        if (this.$isSafari()) {
-            await sleep(randomNumber(200, 800)); // spread out less important requests, it seems to cause issues on safari
-        }
-        this.imgSrc = this.img;
     },
     computed: {
         link() {
@@ -108,6 +102,12 @@ export default {
 
             return fallback;
         },
+    },
+    async mounted() {
+        if (this.$isSafari()) {
+            await sleep(randomNumber(200, 800)); // spread out less important requests, it seems to cause issues on safari
+        }
+        this.imgSrc = this.img;
     },
     methods: {
         *termKeys(term) {

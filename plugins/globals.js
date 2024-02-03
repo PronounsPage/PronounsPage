@@ -14,7 +14,7 @@ export default ({ app, store }) => {
 
     const translator = new Translator(translations, baseTranslations, app.$config);
     Vue.prototype.$translator = translator;
-    app.$translator = translator;  // it should be accessible like this from the previous line, but for some reason it's not, hence this ugly workaround
+    app.$translator = translator; // it should be accessible like this from the previous line, but for some reason it's not, hence this ugly workaround
     Vue.prototype.$t = (key, params = {}, warn = false) => translator.translate(key, params, warn);
     Vue.prototype.$te = (key, fallback = false) => {
         if (translator.has(key)) {
