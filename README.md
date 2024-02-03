@@ -77,12 +77,22 @@ SECRET=replaceThis
 
 ### Editor
 
-Some libraries like Vue recommend using Visual Studio Code as editor.
-There are some recommended extensions in `.vscode/extensions.json` to help with development.
+#### Visual Studio Code
+Recommended extensions are provided in `.vscode/extensions.json`
+and Visual Studio Code will ask for your permission to install them upon project open.
+`.vscode/settings.json` already includes settings to integrate with tooling.
+
+#### JetBrains IDE (WebStorm, PhpStorm, …)
+Most of the tooling is already shipped with a JetBrains IDE.
+`.idea` already contains some settings to integrate with the tooling.
+If you want syntax highlighting for `.suml` files, you need to manually bind them to `yaml` syntax
+via `Settings › Editor › File Types`.
+
+#### Others
 When you want to use a different editor, you may need to configure some points to reduce manual work:
 
 - Integrating ESLint with auto-fixing on save (the formatting relies on it)
-- Integration Jest to easily view test results
+- Integrating Jest to easily view test results
 - Use `yaml` syntax highlighting for `.suml` files
 
 ### Tools
