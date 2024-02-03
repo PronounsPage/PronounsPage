@@ -81,7 +81,7 @@ nawet jeśli muszą przy okazji skrytykować inne.
 Małymi kroczkami normalizujemy szacunek do niebinarności w warstwie językowej.
 
 Na zakończenie chciałobym przypomnieć, co Rada Języka Polskiego napisała w 2003
-w [opinii o formach „byłom”, „byłoś”](https://rjp.pan.pl/index.php?option=com_content&view=article&id=317:byom-byo&catid=44&Itemid=208)
+w [opinii o formach „byłom”, „byłoś”](https://web.archive.org/web/20231127162243/https://rjp.pan.pl/index.php?option=com_content&view=article&id=317:byom-byo&catid=44&Itemid=208)
 (nie na temat niebinarności, pytanie było wyłącznie o gramatykę):
 
 > Można więc powiedzieć, że kwestionowane przez Pana formy są systemowo poprawne,

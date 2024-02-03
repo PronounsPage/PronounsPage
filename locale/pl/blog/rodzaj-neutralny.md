@@ -5,7 +5,7 @@
 ![Screenshot strony synonimy.pl; Synonimy do słowa nijaki: 1. przeciętny, pośledni, średni, bezbarwny, nieciekawy, nieosobliwy, mdły, mdławy, letni, bezkrwisty, bezpłciowy, nietęgi, papierowy, byle jaki, bez polotu/wyrazu; 2. †żaden](/img-local/blog/synonimy-nijaki.png)
 
 [Najczęściej wybieranymi](/blog/spis-2021) przez osoby niebinarne niestandardowymi formami językowymi są formy typu „byłom”, „zrobiłoś”.
-Są one, [zdaniem Rady Języka Polskiego](https://rjp.pan.pl/index.php?option=com_content&view=article&id=317:byom-byo&catid=44&Itemid=208),
+Są one, [zdaniem Rady Języka Polskiego](https://web.archive.org/web/20231127162243/https://rjp.pan.pl/index.php?option=com_content&view=article&id=317:byom-byo&catid=44&Itemid=208),
 „poprawne, zgodne z systemem językowym”; istniały w polszczyźnie od wieków, były używane
 chociażby przez [Adama Mickiewicza](/korpus#Liryki%20loza%C5%84skie) czy [Stanisława Lema](/korpus#Lem%20Maska),
 są obecne w gramatykach z [1796](/korpus#Alexander%20Adamowicz) czy [1823](/korpus#Maksymilian%20Jakubowicz) roku;

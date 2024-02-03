@@ -51,7 +51,7 @@ It's hard to speak _normative_ Polish when you're nonbinary.
 
 _How come?_ – you might ask. – _Didn't you just say that there's a third grammatical gender, [neuter](https://zaimki.pl/ono)?_
 Well, yes! You could say “zrobi**łom**” and “jestem głodn**e**”.
-But here's a thing: although [technically grammatically correct](https://rjp.pan.pl/index.php?option=com_content&view=article&id=317:byom-byo&catid=44&Itemid=208)
+But here's a thing: although [technically grammatically correct](https://web.archive.org/web/20231127162243/https://rjp.pan.pl/index.php?option=com_content&view=article&id=317:byom-byo&catid=44&Itemid=208)
 and not without some historical use, in practice it's not really being used for humans (rarely for children, but in 3<sup>rd</sup> person only),
 and referring to an adult with such forms would be considered by most to be insulting and weird.
 Or maybe I should say: it _used to_ be like that? After all, us queers tend to be great at reclaiming slurs

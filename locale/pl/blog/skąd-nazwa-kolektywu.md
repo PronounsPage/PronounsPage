@@ -13,7 +13,7 @@ Choć możemy się spierać na temat konieczności ustawowego narzucania ciała 
 to jednak Radę Języka Polskiego i jej osoby członkowskie bardzo szanujemy –
 i to nie tylko ze względu na jej niewątpliwie ogromną wiedzę ekspercką z zakresu języka,
 ale nawet i przez to, jak często swoim autorytetem potwierdza nasze wysiłki w kształtowaniu polszczyzny.
-RJP wydała (już w 2003 roku!) pozytywną [opinię o formach „byłom”, „byłoś”](https://rjp.pan.pl/index.php?option=com_content&view=article&id=317:byom-byo&catid=44&Itemid=208);
+RJP wydała (już w 2003 roku!) pozytywną [opinię o formach „byłom”, „byłoś”](https://web.archive.org/web/20231127162243/https://rjp.pan.pl/index.php?option=com_content&view=article&id=317:byom-byo&catid=44&Itemid=208);
 prof. Kłosińska [poinformowała w GW](https://wyborcza.pl/7,75410,26361697,prof-klosinska-dzban-to-slowo-nacechowane-pejoratywnie.html),
 że RJP pozytywnie opiniuje wnioski do USC o zmianę imienia na neutralne płciowo;
 a prof. Bralczyk [proponuje osobom niebinarnym używanie neutrum](https://ksiazki.wp.pl/w-tvp-wysmiewali-osoby-niebinarne-profesor-bralczyk-rozumie-dlaczego-6616979703601760a).

@@ -67,7 +67,7 @@ Polszczyzna posiada już trzeci rodzaj gramatyczny w liczbie pojedynczej – [ro
 Niestety ze względu na brak powszechnego użycia go w odniesieniu do ludzi
 jest często odbierany jako „upupiający” i podawana w wątpliwość jest jego poprawność.
 
-Już w 2003 roku Rada Języka Polskiego wydała [opinię](https://rjp.pan.pl/index.php?option=com_content&view=article&id=317:byom-byo&catid=44&Itemid=208)
+Już w 2003 roku Rada Języka Polskiego wydała [opinię](https://web.archive.org/web/20231127162243/https://rjp.pan.pl/index.php?option=com_content&view=article&id=317:byom-byo&catid=44&Itemid=208)
 na temat form „byłom”, „byłoś”, w której uznała je za „systemowo poprawne, lecz w zasadzie należą\[ce] do klasy form potencjalnych, nieużywanych na co dzień”.
 Teraz, gdy świadomość istnienia osób niebinarnych przebija się powoli do głównego nurtu,
 te poprawne systemowo formy jak najbardziej zaczynają być używane na co dzień,

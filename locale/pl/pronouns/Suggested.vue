@@ -39,7 +39,7 @@
                             <small>
                                 (ono/jego, „zrobiłom”, „poszłoś”…)
                                 <br>
-                                Są <a href="https://rjp.pan.pl/index.php?option=com_content&view=article&id=317:byom-byo&catid=44&Itemid=208" target="_blank" rel="noopener">poprawne gramatycznie</a>
+                                Są <a href="https://web.archive.org/web/20231127162243/https://rjp.pan.pl/index.php?option=com_content&view=article&id=317:byom-byo&catid=44&Itemid=208" target="_blank" rel="noopener">poprawne gramatycznie</a>
                                 i <nuxt-link to="/blog/spis-2022">popularne w społeczności</nuxt-link>.
                             </small>
                         </li>
