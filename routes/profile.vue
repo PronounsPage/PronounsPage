@@ -22,9 +22,12 @@
                     @dismiss="contentWarningDismissed = true"
                 />
             </div>
+            <!--
             <MarkSus @hasSus="hasSus = true">
                 <Profile :user="user" :profile="profile" :terms="terms" :expand-links="hasSus" />
             </MarkSus>
+            -->
+            <Profile :user="user" :profile="profile" :terms="terms" />
             <div v-if="profile.sensitive.length && contentWarningDismissed" class="text-center">
                 <ContentWarning
                     :warnings="profile.sensitive"
