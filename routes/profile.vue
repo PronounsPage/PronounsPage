@@ -372,8 +372,8 @@ export default {
                     if (customOpinion !== undefined
                         && customOpinion.colour !== 'grey'
                         && customOpinion.style !== 'small'
-                        && !['ban', 'slash'].includes()
-                        && (!customOpinion.icon || '').endsWith('-slash')
+                        && !['ban', 'slash'].includes(customOpinion.icon)
+                        && !(customOpinion.icon || '').endsWith('-slash')
                     ) {
                         best.push(pronoun);
                     }
