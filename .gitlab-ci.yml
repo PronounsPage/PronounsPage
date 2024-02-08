@@ -2,6 +2,7 @@ check:
     stage: test
     image: node:latest
     before_script:
+        - set -o pipefail
         - export NODE_ENV=development
         - >
             start_section () {
@@ -38,7 +39,7 @@ check:
         - end_section
 
         - start_section "Check linting rules"
-        - yarn lint --format gitlab --color --fix --quiet || record_failure
+        - yarn lint --format gitlab --color --fix | grep -v "^\S*warn" || record_failure
         - end_section
 
         - start_section "Check for fixable problems"
