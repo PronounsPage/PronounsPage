@@ -77,12 +77,22 @@ SECRET=replaceThis
 
 ### Editor
 
-Some libraries like Vue recommend using Visual Studio Code as editor.
-There are some recommended extensions in `.vscode/extensions.json` to help with development.
+#### Visual Studio Code
+Recommended extensions are provided in `.vscode/extensions.json`
+and Visual Studio Code will ask for your permission to install them upon project open.
+`.vscode/settings.json` already includes settings to integrate with tooling.
+
+#### JetBrains IDE (WebStorm, PhpStorm, …)
+Most of the tooling is already shipped with a JetBrains IDE.
+`.idea` already contains some settings to integrate with the tooling.
+If you want syntax highlighting for `.suml` files, you need to manually bind them to `yaml` syntax
+via `Settings › Editor › File Types`.
+
+#### Others
 When you want to use a different editor, you may need to configure some points to reduce manual work:
 
 - Integrating ESLint with auto-fixing on save (the formatting relies on it)
-- Integration Jest to easily view test results
+- Integrating Jest to easily view test results
 - Use `yaml` syntax highlighting for `.suml` files
 
 ### Tools
@@ -135,7 +145,18 @@ A non-comprehensive list of things to look out during development and review:
 - Be consistent with the design guidelines (at `/design`)
 - Check frontend in both dark and light mode
 - Check that changes work in a differently configured locale (especially for optionally configurable features)
-- Add new translations to `_base/translations.suml` and if applicable to `expectedTranslations.js`
+- Add new translations to `_base/translations.suml` and if applicable add a condition to `missingTranslations.js`
+- Consider backwards-compatibility (e.g. links to pronouns in their profile or mail signature shouldn’t break)
+- If you changed code related to those scripts, check that they keep running:
+  - `server/calendar.js`
+  - `server/calendarBot.js` (with arguments `en,pl,es,pt,de,nl,fr,ja,ru,sv,lad,ua,vi twitter,mastodon`)
+  - `server/cleanupImages.js`
+  - `server/cleanupAccounts.js`
+  - `server/miastamaszerujace.js` (pl locale only)
+  - `server/migrate.js`
+  - `server/notify.js`
+  - `server/stats.js`
+  - `server/subscriptions.js`
 
 ### Integrations
 

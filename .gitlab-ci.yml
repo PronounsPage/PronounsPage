@@ -1,51 +1,69 @@
-image: node:latest
-
-lint:
+check:
     stage: test
-    script:
+    image: node:latest
+    before_script:
         - set -o pipefail
-
-        - echo -e "\e[0Ksection_start:`date +%s`:prepare_dependencies\r\e[0KPrepare Dependencies"
-        - 'sed -i ''s/git+ssh:\/\/git@gitlab.com:Avris\/FontAwesomePro.git/git+https:\/\/git@gitlab.com\/Avris\/FakeFontAwesomePro.git/'' package.json'
-        - 'sed -i ''/"devDependencies"/a "eslint-formatter-gitlab": "*",'' package.json'
-        - echo -e "\e[0Ksection_end:`date +%s`:prepare_dependencies\r\e[0K"
-
-        - make switch LANG=en
-
-        - echo -e "\e[0Ksection_start:`date +%s`:install_dependencies\r\e[0KInstall Dependencies"
-        - yarn install --immutable --immutable-cache --check-cache --cache-folder .yarn
-        - echo -e "\e[0Ksection_end:`date +%s`:install_dependencies\r\e[0K"
-
-        - echo -e "\e[0Ksection_start:`date +%s`:reset_dependencies\r\e[0KReset Dependencies"
-        - git restore package.json yarn.lock
-        - echo -e "\e[0Ksection_end:`date +%s`:reset_dependencies\r\e[0K"
-
-        - echo -e "\e[0Ksection_start:`date +%s`:check_lints\r\e[0KCheck linting rules"
-        - yarn lint --format gitlab --color --fix --quiet
-        - echo -e "\e[0Ksection_end:`date +%s`:check_lints\r\e[0K"
-
-        - echo -e "\e[0Ksection_start:`date +%s`:check_fixable\r\e[0KCheck for fixable problems"
-        - git diff --stat --exit-code
-        - echo -e "\e[0Ksection_end:`date +%s`:check_fixable\r\e[0K"
-    artifacts:
-        reports:
-            codequality: gl-codequality.json
-
-unit-tests:
-    stage: test
+        - export NODE_ENV=development
+        - >
+            start_section () {
+                current_section=$1;
+                echo -e "\e[0Ksection_start:`date +%s`:${current_section//[^a-zA-Z0-9]/-}\r\e[0K$current_section";
+            };
+            end_section () {
+                echo -e "\e[0Ksection_end:`date +%s`:${current_section//[^a-zA-Z0-9]/-}\r\e[0K";
+            };
+            failures=();
+            record_failure () {
+                exit_code=$?;
+                name=${1:-$current_section};
+                echo -e "\033[0;31m$name failed with exit code $exit_code\033[0m"; failures+=("$name");
+            };
     script:
-        - echo -e "\e[0Ksection_start:`date +%s`:prepare_dependencies\r\e[0KPrepare Dependencies"
-        - 'sed -i ''s/git+ssh:\/\/git@gitlab.com:Avris\/FontAwesomePro.git/git+https:\/\/git@gitlab.com\/Avris\/FakeFontAwesomePro.git/'' package.json'
-        - 'sed -i ''/"devDependencies"/a "jest-junit": "*",'' package.json'
-        - echo -e "\e[0Ksection_end:`date +%s`:prepare_dependencies\r\e[0K"
+        - start_section "Install Dependencies"
+        # temporarily replace FontAwesomePro dependency with its fake version as the CI can’t access it
+        # the name needs to be changed in both package.json and yarn.lock
+        - 'sed -i "s/git+ssh:\/\/git@gitlab.com:Avris\/FontAwesomePro.git/git+https:\/\/gitlab.com\/Avris\/FakeFontAwesomePro.git/" package.json yarn.lock'
+        # the referenced SHA needs to be additionally changed in yarn.lock
+        - 'sed -i "s/f00db606f659dca78b143b7bcab5671b2cb459a8/0d322c775cbe9bf99da261700be30251291b51a8/" yarn.lock'
+        - yarn install --frozen-lockfile || record_failure
+        - git restore package.json yarn.lock
+        - end_section
 
         - make switch LANG=en
 
-        - echo -e "\e[0Ksection_start:`date +%s`:install_dependencies\r\e[0KInstall Dependencies"
-        - yarn install --immutable --immutable-cache --check-cache --cache-folder .yarn
-        - echo -e "\e[0Ksection_end:`date +%s`:install_dependencies\r\e[0K"
+        - start_section "Unit Tests"
+        - >
+            yarn test --ci --reporters=default --reporters=jest-junit
+            --coverage --collect-coverage-from="./{plugins,server,src,store}/**"
+            --coverage-reporters=text --coverage-reporters=cobertura || record_failure
+        - end_section
 
-        - yarn test --ci --reporters=default --reporters=jest-junit --coverage --collect-coverage-from="./{plugins,server,src,store}/**" --coverage-reporters=text --coverage-reporters=cobertura
+        - start_section "Check linting rules"
+        - yarn lint --format gitlab --color --fix | grep -v "^\S*warn" || record_failure
+        - end_section
+
+        - start_section "Check for fixable problems"
+        - git diff --stat --exit-code || record_failure
+        - end_section
+
+        # calls scripts to check for simple issues while disabling actual work (e.g. no publishing to third party)
+        # some scripts are left out because they need special configuration or are not safe to smoke test
+        - start_section "Smoke test server scripts"
+        - node server/migrate.js || record_failure "Smoke test migrate"
+        - node server/calendarBot.js en,pl,es,pt,de,nl,fr,ja,ru,sv,lad,ua,vi "" || record_failure "Smoke test calendarBot"
+        - node server/cleanupAccounts.js || record_failure "Smoke test cleanupAccounts"
+        - node server/notify.js || record_failure "Smoke test notify"
+        - node server/stats.js || record_failure "Smoke test stats"
+        - node server/subscriptions.js || record_failure "Smoke test subscriptions"
+        - end_section
+
+        - >
+            if [[ ${failures[@]} ]]; then
+                echo -e "\033[0;31mSome checks have failed:";
+                printf -- "- %s\n" "${failures[@]}";
+                echo -en "\033[0m";
+                false;
+            fi
     coverage: /All files[^|]*\|[^|]*\s+([\d\.]+)/
     artifacts:
         reports:
@@ -53,3 +71,4 @@ unit-tests:
             coverage_report:
                 coverage_format: cobertura
                 path: coverage/cobertura-coverage.xml
+            codequality: gl-codequality.json
