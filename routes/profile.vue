@@ -369,11 +369,11 @@ export default {
                     }
                 } else {
                     const customOpinion = profile.opinions[opinion];
-                    if (customOpinion !== undefined
-                        && customOpinion.colour !== 'grey'
-                        && customOpinion.style !== 'small'
-                        && !['ban', 'slash'].includes(customOpinion.icon)
-                        && !(customOpinion.icon || '').endsWith('-slash')
+                    if (customOpinion !== undefined &&
+                        customOpinion.colour !== 'grey' &&
+                        customOpinion.style !== 'small' &&
+                        !['ban', 'slash'].includes(customOpinion.icon) &&
+                        !(customOpinion.icon || '').endsWith('-slash')
                     ) {
                         best.push(pronoun);
                     }

@@ -106,7 +106,10 @@ dist
 .serverless
 
 # IDE / Editor
-.idea
+.idea/*
+!.idea/jsLinters
+!.idea/runConfigurations
+!.idea/vcs.xml
 
 # Service worker
 sw.*
