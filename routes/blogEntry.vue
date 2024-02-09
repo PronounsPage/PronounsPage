@@ -75,6 +75,7 @@ export default {
 
         h1 {
             text-align: left;
+            text-wrap: balance;
         }
 
         img {
