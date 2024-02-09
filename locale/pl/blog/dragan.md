@@ -102,7 +102,7 @@ Sprawiło nam ogromną przykrość, że zamiast móc cieszyć się wynikami najw
 
 Tekst wyjaśniający sytuację liczy ponad 20 tysięcy znaków – to pokazuje, jak łatwo rzucić fałszywe oskarżenia i jak wiele pracy wymaga odkłamywanie ich. Co więcej, jest to praca emocjonalna, do której zwyczajnie nie powinnośmy zostać zmuszone, a już na pewno nie ze strony rzekomego sojusznika.
 
-Jeśli udało Wam się zapoznać z całością, dziękujemy za poświęcony czas i cierpliwość. Jednocześnie zwracamy się do społeczności osób transpłciowych oraz osób sojuszniczych z apelem – udostępnijcie ten tekst możliwie szeroko. Nie mamy możliwości bronić się tam, gdzie oskarża nas dr hab. Dragan, więc naszą jedyną szansą obrony jest dotrzeć do osób, które wcześniej uwierzyły tamtej publikacji.
+Jeśli udało Wam się zapoznać z całością, dziękujemy za poświęcony czas i cierpliwość. Nie mamy możliwości bronić się tam, gdzie oskarża nas dr hab. Dragan, więc naszą jedyną szansą obrony jest dotrzeć do osób, które wcześniej uwierzyły tamtej publikacji.
 
 – Kolektyw „Rada Języka Neutralnego”
 
