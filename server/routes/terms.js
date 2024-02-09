@@ -20,10 +20,10 @@ const approve = async (db, id) => {
         WHERE id = ${id}
     `);
     await caches.terms.invalidate();
-}
+};
 
 const linkOtherVersions = async (req, terms) => {
-    const keys = new Set(terms.filter(s => !!s && s.key).map(s => `'` + clearKey(s.key) + `'`));
+    const keys = new Set(terms.filter((s) => !!s && s.key).map((s) => `'${clearKey(s.key)}'`));
 
     const otherVersions = await req.db.all(SQL`
         SELECT t.*, u.username AS author FROM terms t
@@ -35,14 +35,14 @@ const linkOtherVersions = async (req, terms) => {
     `));
 
     const otherVersionsMap = {};
-    otherVersions.forEach(version => {
+    otherVersions.forEach((version) => {
         if (otherVersionsMap[version.key] === undefined) {
             otherVersionsMap[version.key] = [];
         }
         otherVersionsMap[version.key].push(version);
     });
 
-    return terms.map(t => {
+    return terms.map((t) => {
         t.versions = t.key ? otherVersionsMap[t.key] || [] : [];
         return t;
     });
@@ -66,11 +66,10 @@ router.get('/terms', handleErrorAsync(async (req, res) => {
 }));
 
 router.get('/terms/search/:term', handleErrorAsync(async (req, res) => {
-    const term = '%' + req.params.term + '%';
-    return res.json(
-        await linkOtherVersions(
-            req,
-            sortClearedLinkedText(await req.db.all(SQL`
+    const term = `%${req.params.term}%`;
+    return res.json(await linkOtherVersions(
+        req,
+        sortClearedLinkedText(await req.db.all(SQL`
                 SELECT i.*, u.username AS author FROM terms i
                 LEFT JOIN users u ON i.author_id = u.id
                 WHERE i.locale = ${global.config.locale}
@@ -78,13 +77,12 @@ router.get('/terms/search/:term', handleErrorAsync(async (req, res) => {
                 AND i.deleted = 0
                 AND (i.term like ${term} OR i.original like ${term})
             `), 'term'),
-        )
-    );
+    ));
 }));
 
 router.post('/terms/submit', handleErrorAsync(async (req, res) => {
     if (!req.user || !await req.isUserAllowedToPost()) {
-        return res.status(401).json({error: 'Unauthorised'});
+        return res.status(401).json({ error: 'Unauthorised' });
     }
 
     if (!(req.user && req.user.admin) && isTroll(JSON.stringify(req.body))) {
@@ -101,11 +99,11 @@ router.post('/terms/submit', handleErrorAsync(async (req, res) => {
             ${req.body.categories.join(',')}, ${JSON.stringify(req.body.flags)}, ${req.body.images ? req.body.images.join(',') : null}
         )
     `);
-    await auditLog(req, 'terms/submitted', {...req.body});
+    await auditLog(req, 'terms/submitted', { ...req.body });
 
     if (req.isGranted('terms')) {
         await approve(req.db, id);
-        await auditLog(req, 'terms/approved', {id});
+        await auditLog(req, 'terms/approved', { id });
     }
 
     return res.json('ok');
@@ -113,7 +111,7 @@ router.post('/terms/submit', handleErrorAsync(async (req, res) => {
 
 router.post('/terms/hide/:id', handleErrorAsync(async (req, res) => {
     if (!req.isGranted('terms')) {
-        return res.status(401).json({error: 'Unauthorised'});
+        return res.status(401).json({ error: 'Unauthorised' });
     }
 
     await req.db.get(SQL`
@@ -124,26 +122,26 @@ router.post('/terms/hide/:id', handleErrorAsync(async (req, res) => {
 
     await caches.terms.invalidate();
 
-    await auditLog(req, 'terms/hidden', {id: req.params.id});
+    await auditLog(req, 'terms/hidden', { id: req.params.id });
 
     return res.json('ok');
 }));
 
 router.post('/terms/approve/:id', handleErrorAsync(async (req, res) => {
     if (!req.isGranted('terms')) {
-        return res.status(401).json({error: 'Unauthorised'});
+        return res.status(401).json({ error: 'Unauthorised' });
     }
 
     await approve(req.db, req.params.id);
 
-    await auditLog(req, 'terms/approved', {id: req.params.id});
+    await auditLog(req, 'terms/approved', { id: req.params.id });
 
     return res.json('ok');
 }));
 
 router.post('/terms/remove/:id', handleErrorAsync(async (req, res) => {
     if (!req.isGranted('terms')) {
-        return res.status(401).json({error: 'Unauthorised'});
+        return res.status(401).json({ error: 'Unauthorised' });
     }
 
     await req.db.get(SQL`
@@ -154,7 +152,7 @@ router.post('/terms/remove/:id', handleErrorAsync(async (req, res) => {
 
     await caches.terms.invalidate();
 
-    await auditLog(req, 'terms/removed', {id: req.params.id});
+    await auditLog(req, 'terms/removed', { id: req.params.id });
 
     return res.json('ok');
 }));

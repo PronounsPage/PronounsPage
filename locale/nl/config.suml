@@ -124,7 +124,7 @@ user:
     enabled: true
     route: 'account'
     termsRoute: 'voorwaarden'
-    privacyRoute: 'privacy'  # TODO
+    privacyRoute: 'privacy' # TODO
 
 profile:
     enabled: true

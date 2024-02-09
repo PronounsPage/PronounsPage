@@ -135,7 +135,7 @@ user:
     enabled: true
     route: 'conta'
     termsRoute: 'termos'
-    privacyRoute: 'privacy'  # TODO
+    privacyRoute: 'privacy' # TODO
 
 profile:
     enabled: true

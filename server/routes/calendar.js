@@ -3,7 +3,7 @@ import { handleErrorAsync, clearLinkedText } from '../../src/helpers.js';
 import { createEvents } from 'ics';
 import { calendar } from '../../src/calendar/calendar.js';
 import { loadSuml, loadSumlFromBase } from '../loader.js';
-import {Calendar, Day} from '../../src/calendar/helpers.js';
+import { Calendar, Day } from '../../src/calendar/helpers.js';
 import SQL from 'sql-template-strings';
 import { normalise } from './user.js';
 
@@ -15,10 +15,14 @@ const fallbackTranslations = loadSumlFromBase('locale/_base/translations');
 const renderEvents = (yearEvents, res, onlyFirstDays = false, calNameExtra = '') => {
     const events = [];
     let i = 1;
-    for (let year in yearEvents) {
-        if (!yearEvents.hasOwnProperty(year)) { continue; }
-        for (let event of yearEvents[year]) {
-            if (!event) { continue; }
+    for (const year in yearEvents) {
+        if (!yearEvents.hasOwnProperty(year)) {
+            continue;
+        }
+        for (const event of yearEvents[year]) {
+            if (!event) {
+                continue;
+            }
             const ics = event.toIcs(year, translations, fallbackTranslations, clearLinkedText, i, onlyFirstDays, calNameExtra);
             if (ics !== null) {
                 events.push(ics);
@@ -28,7 +32,7 @@ const renderEvents = (yearEvents, res, onlyFirstDays = false, calNameExtra = '')
     }
 
     if (events.length === 0) {
-        return res.status(404).json({error: 'Not found'});
+        return res.status(404).json({ error: 'Not found' });
     }
 
     createEvents(
@@ -36,20 +40,20 @@ const renderEvents = (yearEvents, res, onlyFirstDays = false, calNameExtra = '')
         (error, value) => {
             if (error) {
                 console.error(error);
-                return res.status(500).json({error: 'Unexpected server error'});
+                return res.status(500).json({ error: 'Unexpected server error' });
             }
 
             res.header('Content-type', 'text/calendar');
             res.send(value);
-        }
+        },
     );
-}
+};
 
 const getEventName = (name) => {
     name = translations.calendar.events[name] || fallbackTranslations.calendar.events[name] || name;
-    name = name.replace(/{.*?=(.*?)}/g, '$1')
+    name = name.replace(/{.*?=(.*?)}/g, '$1');
     return name;
-}
+};
 
 const buildMessage = (events, locale, day, link) => {
     if (events.length === 0) {
@@ -57,24 +61,24 @@ const buildMessage = (events, locale, day, link) => {
     }
 
     let message = `[${locale.name}] ${day.toString()}\n\n${translations.calendar.banner}:\n`;
-    for (let event of events) {
+    for (const event of events) {
         message += ` - ${event}\n`;
     }
     message += `\n${link}`;
 
     return message;
-}
+};
 
 const eventsSummary = (day, locale) => {
     const eventsRaw = calendar.getCurrentYear().eventsByDate[day.toString()];
 
-    const link = `${locale.url}/${encodeURIComponent(config.calendar.route)}/${day}`;
+    const link = `${locale.url}/${encodeURIComponent(global.config.calendar.route)}/${day}`;
     const image = `${locale.url}/calendar/${day}.png`;
 
     let message = null;
-    let events = [];
+    const events = [];
     if (eventsRaw !== undefined && eventsRaw.length > 0) {
-        for (let event of eventsRaw) {
+        for (const event of eventsRaw) {
             events.push(getEventName(event.name));
             delete event.daysMemoise;
         }
@@ -96,9 +100,9 @@ const eventsSummary = (day, locale) => {
         image,
         message,
         events,
-        eventsRaw: (eventsRaw || []),
-    }
-}
+        eventsRaw: eventsRaw || [],
+    };
+};
 
 const router = Router();
 
@@ -118,16 +122,16 @@ router.get('/calendar/:year-:month-:day', handleErrorAsync(async (req, res) => {
 
 const routeBase = `/queer-calendar-${global.config.locale}`;
 
-router.get(routeBase + '.ics', handleErrorAsync(async (req, res) => {
-    let events = {};
-    for (let year of calendar.getAllYears()) {
+router.get(`${routeBase}.ics`, handleErrorAsync(async (req, res) => {
+    const events = {};
+    for (const year of calendar.getAllYears()) {
         events[year.year] = year.events;
     }
 
     renderEvents(events, res, req.query.only_first_days !== undefined);
 }));
 
-router.get(routeBase + '-@:username.ics', handleErrorAsync(async (req, res) => {
+router.get(`${routeBase}-@:username.ics`, handleErrorAsync(async (req, res) => {
     const profiles = await req.db.all(SQL`
         SELECT events, customEvents FROM profiles p
         LEFT JOIN users u ON p.userId = u.id
@@ -136,7 +140,7 @@ router.get(routeBase + '-@:username.ics', handleErrorAsync(async (req, res) => {
     `);
 
     if (!profiles.length) {
-        return res.status(404).json({error: 'Not found'});
+        return res.status(404).json({ error: 'Not found' });
     }
 
     const events = Calendar.generatePersonalCalendarEvents([
@@ -144,30 +148,30 @@ router.get(routeBase + '-@:username.ics', handleErrorAsync(async (req, res) => {
         ...JSON.parse(profiles[0].customEvents),
     ], calendar.getCurrentYear());
 
-    let groupedEvents = {};
-    for (let year of calendar.getAllYears()) {
+    const groupedEvents = {};
+    for (const year of calendar.getAllYears()) {
         groupedEvents[year.year] = events;
     }
 
     renderEvents(groupedEvents, res, req.query.only_first_days !== undefined, ` (@${req.params.username})`);
 }));
 
-router.get(routeBase + '-:year-:uuid.ics', handleErrorAsync(async (req, res) => {
+router.get(`${routeBase}-:year-:uuid.ics`, handleErrorAsync(async (req, res) => {
     const year = calendar.getYear(req.params.year);
     if (!year) {
-        return res.status(404).json({error: 'Not found'});
+        return res.status(404).json({ error: 'Not found' });
     }
 
-    renderEvents({[year.year]: [year.eventsByUuid[req.params.uuid]]}, res)
+    renderEvents({ [year.year]: [year.eventsByUuid[req.params.uuid]] }, res);
 }));
 
-router.get(routeBase + '-:year.ics', handleErrorAsync(async (req, res) => {
+router.get(`${routeBase}-:year.ics`, handleErrorAsync(async (req, res) => {
     const year = calendar.getYear(req.params.year);
     if (!year) {
-        return res.status(404).json({error: 'Not found'});
+        return res.status(404).json({ error: 'Not found' });
     }
 
-    renderEvents({[year.year]: year.events}, res)
+    renderEvents({ [year.year]: year.events }, res);
 }));
 
 export default router;

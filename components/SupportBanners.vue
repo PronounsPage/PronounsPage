@@ -5,9 +5,9 @@
         </div>
         <div class="p-2 border border-primary-subtle bg-white mb-2">
             <strong><T>supportBanners.ukraine.header</T></strong>
-            <br class="d-md-none"/>
+            <br class="d-md-none">
             <T>supportBanners.ukraine.link</T>
-    </div>
+        </div>
     </div>
 </template>
 

@@ -96,26 +96,30 @@ user:
     enabled: true
     route: 'mi'
     termsRoute: 'lawa'
-    privacyRoute: 'privacy'  # TODO
+    privacyRoute: 'privacy' # TODO
 
 profile:
     enabled: true
     editorEnabled: true
     defaultWords:
         -
-            header: ~
-            values: []
+            header: 'nimi nanpa wan'
+            values:
+                - 'jan'
+                - 'ijo'
+                - 'soweli'
+        -
+            header: 'kule'
+            values:
+                - 'meli'
+                - 'mije'
+                - 'tonsi'
         -
             header: ~
             values: []
         -
             header: ~
             values: []
-        -
-            header: ~
-            values: []
-    flags:
-        defaultPronoun: 'ona'
     longNames: true
 
 calendar:

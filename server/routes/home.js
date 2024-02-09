@@ -14,7 +14,7 @@ router.get('/locales', handleErrorAsync(async (req, res) => {
 }));
 
 router.get('/version', handleErrorAsync(async (req, res) => {
-    const versionFile = __dirname + '/../../cache/version';
+    const versionFile = `${__dirname}/../../cache/version`;
     return res.json(fs.existsSync(versionFile) ? fs.readFileSync(versionFile).toString('utf-8') : null);
 }));
 

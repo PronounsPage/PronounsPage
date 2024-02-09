@@ -1,7 +1,7 @@
 <template>
     <section>
         <h3>
-            <Icon v="fist-raised"/>
+            <Icon v="fist-raised" />
             <T>home.mission.header</T>
         </h3>
 

@@ -1,7 +1,7 @@
 <template>
     <Page>
         <h2>
-            <Icon v="palette"/>
+            <Icon v="palette" />
             <T>contact.contribute.design.header</T>
         </h2>
 
@@ -44,18 +44,22 @@
 
         <h3>Colours</h3>
         <div class="d-flex border rounded mb-3">
-            <div v-for="colour in graphColours"
-                 :class="['text-center', 'p-2', 'flex-grow-1', 'text-white']"
-                 :style="`background-color: ${colour}`">
+            <div
+                v-for="colour in graphColours"
+                :class="['text-center', 'p-2', 'flex-grow-1', 'text-white']"
+                :style="`background-color: ${colour}`"
+            >
                 {{ colour }}
             </div>
         </div>
         <div class="d-flex border rounded mb-3">
-            <div v-for="colour in accentColours"
-                 :class="['text-center', 'p-2', 'flex-grow-1']"
-                 :style="`background-color: ${colour.colour}; color: ${colour.darkText ? '#212529' : '#f8f9fa'}`">
+            <div
+                v-for="colour in accentColours"
+                :class="['text-center', 'p-2', 'flex-grow-1']"
+                :style="`background-color: ${colour.colour}; color: ${colour.darkText ? '#212529' : '#f8f9fa'}`"
+            >
                 <strong>{{ colour.name }}</strong>
-                <br/>
+                <br>
                 <span class="colour">{{ colour.colour }}</span>
             </div>
         </div>
@@ -64,16 +68,20 @@
         <div class="row">
             <div v-for="{ label, links, warning } in images" class="col-6 col-lg-4 mb-3">
                 <div class="card">
-                    <img :src="getPrimaryUri(links)" class="w-100 card-img-top" style="background-color: #f8f9fa;" :alt="label"/>
+                    <img :src="getPrimaryUri(links)" class="w-100 card-img-top" style="background-color: #f8f9fa;" :alt="label">
                     <div class="card-body">
                         <p class="h5">
                             {{ label }}
                         </p>
-                        <a v-for="(linkLabel, uri) in getLinks(links)"
-                           :href="uri" target="_blank" rel="noopener" download
-                           class="btn btn-sm btn-outline-primary m-1"
+                        <a
+                            v-for="(linkLabel, uri) in getLinks(links)"
+                            :href="uri"
+                            target="_blank"
+                            rel="noopener"
+                            download
+                            class="btn btn-sm btn-outline-primary m-1"
                         >
-                            <Icon v="cloud-download"/>
+                            <Icon v="cloud-download" />
                             {{ linkLabel }}
                         </a>
                     </div>
@@ -87,13 +95,7 @@
 </template>
 
 <script>
-import {head} from "../src/helpers";
-
-const rgbToHex = (rgb) => {
-    if (!rgb.startsWith('rgb(')) { return rgb; }
-    const [r, g, b] = rgb.replace(/^rgb\(/, '').replace(/\)$/, '').split(',')
-    return `#${parseInt(r.trim()).toString(16)}${parseInt(g.trim()).toString(16)}${parseInt(b.trim()).toString(16)}`;
-}
+import { head } from '../src/helpers.js';
 
 export default {
     data() {
@@ -112,17 +114,17 @@ export default {
                 },
                 {
                     name: 'success',
-                    colour: '#198754'
+                    colour: '#198754',
                 },
                 {
                     name: 'info',
                     colour: '#0dcaf0',
-                    darkText: true
+                    darkText: true,
                 },
                 {
                     name: 'warning',
                     colour: '#ffc107',
-                    darkText: true
+                    darkText: true,
                 },
                 {
                     name: 'danger',
@@ -131,13 +133,13 @@ export default {
                 },
                 {
                     name: 'dark',
-                    colour: '#212529'
+                    colour: '#212529',
                 },
                 {
                     name: 'light',
                     colour: '#f8f9fa',
-                    darkText: true
-                }
+                    darkText: true,
+                },
             ],
             images: [
                 {
@@ -146,7 +148,7 @@ export default {
                         '/logo/logo-primary.svg': 'Magenta',
                         '/logo/logo.svg': 'Black',
                         '/logo/logo-light.svg': 'White',
-                    }
+                    },
                 },
                 {
                     label: 'Team logo',
@@ -161,20 +163,23 @@ export default {
                     links: '/bg.png',
                 },
             ],
-        }
-    },
-    mounted() {
-        if (!process.client) { return; }
-        /*this.$el.querySelectorAll('.colour').forEach(el => {
-            el.innerHTML = rgbToHex(getComputedStyle(el.parentElement).getPropertyValue('background-color'));
-        });*/
-        this.$el.querySelectorAll('.font').forEach(el => {
-            el.innerHTML = getComputedStyle(el.parentElement).getPropertyValue('font-family').split(',')[0].replaceAll('"', '');
-        });
+        };
     },
     head() {
         return head({
             title: this.$t('contact.contribute.design.header'),
+        });
+    },
+    mounted() {
+        if (!process.client) {
+            return;
+        }
+        /* this.$el.querySelectorAll('.colour').forEach(el => {
+            el.innerHTML = rgbToHex(getComputedStyle(el.parentElement).getPropertyValue('background-color'));
+        });*/
+        this.$el.querySelectorAll('.font').forEach((el) => {
+            el.innerHTML = getComputedStyle(el.parentElement).getPropertyValue('font-family')
+                .split(',')[0].replaceAll('"', '');
         });
     },
     methods: {
@@ -188,7 +193,7 @@ export default {
             links = this.getLinks(links);
 
             return Object.entries(links)[0][0];
-        }
+        },
     },
-}
+};
 </script>

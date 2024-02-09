@@ -339,7 +339,7 @@ links:
     headerLong: 'Extra links'
     recommended: 'We recommend'
 
-    blog: 'Blog'  # TODO
+    blog: 'Blog' # TODO
 
     mediaShort: 'Media'
     media: 'Pronouns.page in the media'
@@ -356,18 +356,17 @@ contact:
     header: 'קאָנטאַקט'
     authors: 'Authors of the website'
     team:
-        name: 'The “Neutral Language Council” collective'  # TODO
+        name: 'The “Neutral Language Council” collective' # TODO
         nameShort: 'Collective'
-        description:  # TODO
-            - >
-                We are a queer collective dedicated to assembling, researching, shaping and promoting
-                gender neutral and nonbinary language.
-                We also support actions towards equality and social justice.
-        logo: 'Logo of the collective is a combination of the transgender symbol and a speech bubble that symbolises language.'  # TODO
-        members: 'Current members'  # TODO
-        member: 'Member of the collective'  # TODO
-        blog: 'Blog'  # TODO
-        upcoming: 'Upcoming language versions'  # TODO
+        description: > # TODO
+            We are a queer collective dedicated to assembling, researching, shaping and promoting
+            gender neutral and nonbinary language.
+            We also support actions towards equality and social justice.
+        logo: 'Logo of the collective is a combination of the transgender symbol and a speech bubble that symbolises language.' # TODO
+        members: 'Current members' # TODO
+        member: 'Member of the collective' # TODO
+        blog: 'Blog' # TODO
+        upcoming: 'Upcoming language versions' # TODO
         # TODO join: …
 
 support:
@@ -375,7 +374,7 @@ support:
     description: >
         If you want to chip in for the server, domains, stickers etc., or simply buy the authors a beer,
         you can use the links below:
-    bankAccount: 'Bank transfer'  # TODO
+    bankAccount: 'Bank transfer' # TODO
 
 user:
     header: 'קאָנטע'
@@ -385,7 +384,7 @@ user:
         # TODO
         # help: 'To log in or create an account you can either use the social media buttons or enter your email in the field below and then confirm the code you will have received in your mailbox.'
         placeholder: 'Email (or username, if you''re already registered)'
-        action: 'Log in'  # TODO 'Log in / register'
+        action: 'Log in' # TODO 'Log in / register'
         emailSent: 'We''ve sent you <strong>%email%</strong> an email with a 6-digit code. Enter it here. The code is single-use and stays valid for 15 minutes.'
         userNotFound: 'User not found.'
         email:
@@ -467,10 +466,10 @@ profile:
     birthdayInfo: 'We do not publish your birthday, just the calculated age.'
     flags: 'פֿענער'
     flagsInfo: 'Drag & drop your pride flags into this frame.'
-    flagsCustom: 'Upload custom flags'  # TODO
-    flagsCustomWarning: 'This flag has been uploaded by a user. The team of pronouns.page is not responsible for it.'  # TODO
+    flagsCustom: 'Upload custom flags' # TODO
+    flagsCustomWarning: 'This flag has been uploaded by a user. The team of pronouns.page is not responsible for it.' # TODO
     links: 'פֿאַרבינדונגען'
-    linksRecommended: 'We recommend linking to'  # TODO
+    linksRecommended: 'We recommend linking to' # TODO
     column: 'Column'
 
     list: 'דײַנע‎ װיזיט־⁠קאַרטלעך'
@@ -483,21 +482,21 @@ profile:
         header: 'רעדאַקציע פון די װיזיט־⁠קאַרטל'
         save: 'Save your card'
         defaults: 'Restore defaults' # TODO
-        propagate: 'Propagate this change to your cards in all languages'  # TODO
+        propagate: 'Propagate this change to your cards in all languages' # TODO
     opinion:
         yes: 'יאָ'
         jokingly: 'אין אַ שפּאַס'
-        close: 'Only if we''re close'  # TODO
+        close: 'Only if we''re close' # TODO
         meh: 'אָקײ'
         no: 'נײן'
 
-    #TODO
-    #banner: >
+    # TODO
+    # banner: >
     #    You can also use our website to create a card, {/@example=like this one},
     #    containing your names, pronouns, pride flags, liked words, etc.
     #    Then you can link to it in your bio or email footer.
     #    Just create an account {/account=here}.
-    #bannerButton: 'Create a card'
+    # bannerButton: 'Create a card'
     # TODO
     card:
         link: 'Card picture'
@@ -527,7 +526,7 @@ crud:
     filterLong: 'Filter the list…'
     search: 'Search…'
     author: 'Added by'
-    saved: 'Changes saved successfully!'  # TODO
+    saved: 'Changes saved successfully!' # TODO
     loginRequired: '{/account=Log in} to submit an entry' # TODO
 
 footer:
@@ -561,7 +560,7 @@ terms:
     consent: 'By registering you''re accepting the {/terms=Terms of Service}.'
 
 privacy:
-    header: 'Privacy Policy'  # TODO
+    header: 'Privacy Policy' # TODO
 
 admin:
     header: 'Admin panel'
@@ -611,14 +610,14 @@ captcha:
 
 mode:
     light: 'ליכטמאָדוס'
-    automatic: 'Automatic'  # TODO
+    automatic: 'Automatic' # TODO
     dark: 'טונקלמאָדוס'
 
 # TODO
 ban:
     reason: 'Ban reason'
     visible: '(this will be visible to the user)'
-    terms: 'Terms rules broken (required)'  # TODO
+    terms: 'Terms rules broken (required)' # TODO
     action: 'Ban this person'
     confirm: 'Are you sure you want to ban @%username%?'
     header: 'Your profile will not be shown to anyone.'
@@ -732,4 +731,3 @@ flags:
     Tumtum: 'טומטום‎'
     Two_Spirit: 'צװײ נשמות'
     Xenogender: 'פֿרעמדמיניק'
-

@@ -63,7 +63,7 @@ od określania pojedynczej osoby o nieznanej/nieokreślonej płci (np. _„someo
 do określania konkretnej osoby niebinarnej chcącej unikać form _he_ oraz _she_.
 
 Pod tym względem w języku polskim najbliższym tłumaczeniem jest użycie rodzaju neutralnego ([dawniej: nijakiego](/pytania#nijaki)):
-jest to forma [zupełnie normatywna](https://rjp.pan.pl/index.php?option=com_content&view=article&id=317:byom-byo&catid=44&Itemid=208)
+jest to forma [zupełnie normatywna](https://web.archive.org/web/20231127162243/https://rjp.pan.pl/index.php?option=com_content&view=article&id=317:byom-byo&catid=44&Itemid=208)
 i [istniejąca w polszczyźnie od dawna](/korpus#liryki%20loza%C5%84skie)
 – a ostatnimi czasy używana przez polskojęzyczne osoby niebinarne.
 

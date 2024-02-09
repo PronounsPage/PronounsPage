@@ -16,8 +16,8 @@ export const adsInternal = [
 ];
 
 export const adsInternalPerPlaceholder = {};
-for (let ad of adsInternal) {
-    for (let placeholder of ad.placeholders) {
+for (const ad of adsInternal) {
+    for (const placeholder of ad.placeholders) {
         if (!adsInternalPerPlaceholder.hasOwnProperty(placeholder)) {
             adsInternalPerPlaceholder[placeholder] = [];
         }

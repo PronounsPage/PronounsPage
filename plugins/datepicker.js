@@ -1,6 +1,6 @@
-import Vue from 'vue'
-import VuejsDatePicker from 'vuejs-datepicker'
+import Vue from 'vue';
+import VuejsDatePicker from 'vuejs-datepicker';
 
-export default ({ app }) => {
-    Vue.component('datepicker', VuejsDatePicker);
-}
+export default () => {
+    Vue.component('Datepicker', VuejsDatePicker);
+};

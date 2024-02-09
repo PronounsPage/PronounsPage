@@ -1,13 +1,22 @@
 <template>
     <div class="select flex-grow-1">
-        <input type="text" v-model="filter" class="form-control" :placeholder="$t('profile.timezone.placeholder')"
-               ref="filter"
-               @focus="show" @blur="hide" @keydown="filterKeydown"
-        />
-        <div class="list-group shadow" v-show="shown">
-            <a v-for="(display, option) in visibleOptions()"
-               :class="['list-group-item', 'list-group-item-action', highlightedOption === option ? 'active' : '']" href="#"
-               @click.prevent="select(option)">
+        <input
+            ref="filter"
+            v-model="filter"
+            type="text"
+            class="form-control"
+            :placeholder="$t('profile.timezone.placeholder')"
+            @focus="show"
+            @blur="hide"
+            @keydown="filterKeydown"
+        >
+        <div v-show="shown" class="list-group shadow">
+            <a
+                v-for="(display, option) in visibleOptions()"
+                :class="['list-group-item', 'list-group-item-action', highlightedOption === option ? 'active' : '']"
+                href="#"
+                @click.prevent="select(option)"
+            >
                 {{ display }}
             </a>
         </div>
@@ -26,7 +35,12 @@ export default {
             filter: this.options[this.value] || this.value || '',
             shown: false,
             highlighted: -1,
-        }
+        };
+    },
+    computed: {
+        highlightedOption() {
+            return Object.keys(this.visibleOptions())[this.highlighted];
+        },
     },
     watch: {
         value() {
@@ -44,7 +58,9 @@ export default {
             this.shown = true;
         },
         hide() {
-            setTimeout(() => { this.shown = false; }, 100)
+            setTimeout(() => {
+                this.shown = false;
+            }, 100);
         },
         filterKeydown(e) {
             if (!this.shown) {
@@ -75,18 +91,13 @@ export default {
         },
         visibleOptions() {
             return Object.fromEntries(Object.entries(this.options).filter(([option, display]) => {
-                return !this.filter
-                    || option.toLowerCase().includes(this.filter.toLowerCase())
-                    || display.toLowerCase().includes(this.filter.toLowerCase())
+                return !this.filter ||
+                    option.toLowerCase().includes(this.filter.toLowerCase()) ||
+                    display.toLowerCase().includes(this.filter.toLowerCase());
             }));
         },
     },
-    computed: {
-        highlightedOption() {
-            return Object.keys(this.visibleOptions())[this.highlighted];
-        },
-    }
-}
+};
 </script>
 
 <style lang="scss" scoped>

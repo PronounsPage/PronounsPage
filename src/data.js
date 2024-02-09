@@ -7,7 +7,7 @@ export const pronouns = parsePronouns(pronounsRaw);
 
 import examplesRaw from '../data/pronouns/examples.tsv';
 export const examples = buildList(function* () {
-    for (let e of examplesRaw) {
+    for (const e of examplesRaw) {
         yield new Example(
             Example.parse(e.singular),
             Example.parse(e.plural || e.singular),
@@ -19,7 +19,7 @@ export const examples = buildList(function* () {
 
 import nounTemplatesRaw from '../data/nouns/nounTemplates.tsv';
 export const nounTemplates = buildList(function* () {
-    for (let t of nounTemplatesRaw) {
+    for (const t of nounTemplatesRaw) {
         yield new NounTemplate(
             t.masc.replace(/-/g, '').split('/'),
             t.fem.replace(/-/g, '').split('/'),
@@ -33,7 +33,7 @@ export const nounTemplates = buildList(function* () {
 
 import pronounGroupsRaw from '../data/pronouns/pronounGroups.tsv';
 export const pronounGroups = buildList(function* () {
-    for (let g of pronounGroupsRaw) {
+    for (const g of pronounGroupsRaw) {
         yield new PronounGroup(
             g.name,
             g.pronouns ? g.pronouns.replace(/،/g, ',').split(',') : [],
@@ -47,7 +47,7 @@ export const pronounLibrary = new PronounLibrary(pronounGroups, pronouns);
 
 import peopleRaw from '../data/people/people.tsv';
 export const people = buildList(function* () {
-    for (let p of peopleRaw) {
+    for (const p of peopleRaw) {
         yield new Person(
             p.name,
             p.description,
@@ -59,14 +59,14 @@ export const people = buildList(function* () {
 
 import nounDeclensionTemplatesRaw from '../data/nouns/nounDeclension.tsv';
 export const nounDeclensionTemplates = buildList(function* () {
-    for (let d of nounDeclensionTemplatesRaw) {
+    for (const d of nounDeclensionTemplatesRaw) {
         yield new NounDeclension(d);
     }
 });
 
 import abbreviationsRaw from '../data/nouns/abbr.tsv';
 export const abbreviations = buildDict(function* () {
-    for (let a of abbreviationsRaw) {
+    for (const a of abbreviationsRaw) {
         yield [a.abbreviation, a.meaning];
     }
 });

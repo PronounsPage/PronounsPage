@@ -11,7 +11,7 @@ export default {
     data() {
         return {
             base: 'https://gitlab.com/PronounsPage/PronounsPage/-/commit',
-        }
+        };
     },
-}
+};
 </script>

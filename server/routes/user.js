@@ -10,7 +10,7 @@ import avatar from '../avatar.js';
 import { config as socialLoginConfig, handlers as socialLoginHandlers, lookup as socialLookup } from '../social.js';
 import cookieSettings from '../../src/cookieSettings.js';
 import { validateCaptcha } from '../captcha.js';
-import assert from "assert";
+import assert from 'assert';
 import { addMfaInfo } from './mfa.js';
 import buildLocaleList from '../../src/buildLocaleList.js';
 import { lookupBanArchive } from '../ban.js';
@@ -19,21 +19,21 @@ import { usernameRegex, usernameUnsafeRegex } from '../../src/username.js';
 const config = loadSuml('config');
 import auditLog from '../audit.js';
 
-export const normalise = s => s.trim().toLowerCase();
+export const normalise = (s) => s.trim().toLowerCase();
 
 const isSpam = (email) => {
     const noDots = email.replace(/\./g, '');
-    return noDots === 'javierfranciscotmp@gmailcom'
-        || noDots === 'leahmarykathryntmp@gmailcom'
-        || noDots === 'janeesevictorjh@gmail.com'
-        || email.includes('dogazu')
-        || email.includes('narodowcy.net')
-        || email.length > 128;
-}
+    return noDots === 'javierfranciscotmp@gmailcom' ||
+        noDots === 'leahmarykathryntmp@gmailcom' ||
+        noDots === 'janeesevictorjh@gmail.com' ||
+        email.includes('dogazu') ||
+        email.includes('narodowcy.net') ||
+        email.length > 128;
+};
 
-const replaceExtension = username => username
-    .replace(/\.(txt|jpg|jpeg|png|pdf|gif|doc|docx|csv|js|css|html)$/i, '_$1')
-    .replace(/\.$/, '')
+const replaceExtension = (username) => username
+    .replace(/\.(txt|jpg|jpeg|png|pdf|gif|doc|docx|csv|js|css|html)$/i, '_$1') // nuxt tries to serve those requests as files, not pages
+    .replace(/\.$/, '_') // trailing dots get ignored by autolinkers on external pages
 ;
 
 export const saveAuthenticator = async (db, type, user, payload, validForMinutes = null) => {
@@ -46,7 +46,7 @@ export const saveAuthenticator = async (db, type, user, payload, validForMinutes
         ${user ? user.id : null},
         ${type},
         ${JSON.stringify(payload)},
-        ${validForMinutes ? (now() + validForMinutes * 60) : null}
+        ${validForMinutes ? now() + validForMinutes * 60 : null}
     )`);
     if (user && user.socialLookup) {
         await saveAuthenticatorSocialLookup(db, {
@@ -55,7 +55,7 @@ export const saveAuthenticator = async (db, type, user, payload, validForMinutes
             payload,
         });
     }
-    await auditLog({db, user}, 'auth/saved_authenticator', {
+    await auditLog({ db, user }, 'auth/saved_authenticator', {
         type,
         payloadId: payload.id || undefined,
         name: payload.name || undefined,
@@ -63,9 +63,9 @@ export const saveAuthenticator = async (db, type, user, payload, validForMinutes
         email: payload.email || undefined,
         from: payload.from || undefined,
         to: payload.to || undefined,
-    })
+    });
     return id;
-}
+};
 
 export const findAuthenticatorById = async (db, id, type) => {
     const authenticator = await db.get(SQL`SELECT * FROM authenticators
@@ -78,29 +78,29 @@ export const findAuthenticatorById = async (db, id, type) => {
         authenticator.payload = JSON.parse(authenticator.payload);
     }
 
-    return authenticator
-}
+    return authenticator;
+};
 
 export const findAuthenticatorsByUser = async (db, user, type = undefined) => {
     let query = SQL`
         SELECT * FROM authenticators
         WHERE userId = ${user.id}
         AND (validUntil IS NULL OR validUntil > ${now()})
-    `
+    `;
     if (type) {
-        query = query.append(SQL`AND type = ${type}`)
+        query = query.append(SQL`AND type = ${type}`);
     }
     const authenticators = await db.all(query);
 
-    return authenticators.map(a => {
+    return authenticators.map((a) => {
         a.payload = JSON.parse(a.payload);
         return a;
     });
-}
+};
 
 const findLatestEmailAuthenticator = async (db, email, type) => {
     const authenticator = await db.get(SQL`SELECT * FROM authenticators
-        WHERE payload LIKE ${'%"email":"' + email + '"%'}
+        WHERE payload LIKE ${`%"email":"${email}"%`}
         AND type = ${type}
         AND (validUntil IS NULL OR validUntil > ${now()})
         ORDER BY id DESC
@@ -110,43 +110,39 @@ const findLatestEmailAuthenticator = async (db, email, type) => {
         authenticator.payload = JSON.parse(authenticator.payload);
     }
 
-    return authenticator
-}
+    return authenticator;
+};
 
 export const invalidateAuthenticator = async (db, id) => {
     await db.get(SQL`UPDATE authenticators
         SET validUntil = ${now()}
         WHERE id = ${id}
     `);
-}
+};
 
 const defaultUsername = async (db, email) => {
-    const base = normalise(
-        replaceExtension(
-            email.substring(0, email.includes('@') ? email.indexOf('@') : email.length)
-                .padEnd(4, '0')
-                .substring(0, 14)
-                .replace(usernameUnsafeRegex, '_')
-        )
-    );
+    const base = normalise(replaceExtension(email.substring(0, email.includes('@') ? email.indexOf('@') : email.length)
+        .padEnd(4, '0')
+        .substring(0, 14)
+        .replace(usernameUnsafeRegex, '_')));
 
-    const conflicts = (await db.all(SQL`SELECT usernameNorm FROM users WHERE usernameNorm LIKE ${normalise(base) + '%'}`))
-        .map(({usernameNorm}) => usernameNorm);
+    const conflicts = (await db.all(SQL`SELECT usernameNorm FROM users WHERE usernameNorm LIKE ${`${normalise(base)}%`}`))
+        .map(({ usernameNorm }) => usernameNorm);
 
     let c = 0;
     while (true) {
-        let proposal = base + (c || '');
+        const proposal = base + (c || '');
         if (!conflicts.includes(proposal)) {
             return proposal;
         }
         c++;
     }
-}
+};
 
 const fetchOrCreateUser = async (db, user, avatarSource = 'gravatar') => {
     let dbUser = user.email
         ? await db.get(SQL`SELECT * FROM users WHERE email = ${normalise(user.email)}`)
-        : await db.get(SQL`SELECT * FROM users WHERE usernameNorm = ${normalise(user.username)}`)
+        : await db.get(SQL`SELECT * FROM users WHERE usernameNorm = ${normalise(user.username)}`);
 
     if (!dbUser) {
         dbUser = {
@@ -154,16 +150,16 @@ const fetchOrCreateUser = async (db, user, avatarSource = 'gravatar') => {
             username: await defaultUsername(db, user.name || user.email),
             email: normalise(user.email),
             roles: '',
-            avatarSource: avatarSource,
-        }
+            avatarSource,
+        };
         await db.get(SQL`INSERT INTO users(id, username, usernameNorm, email, roles, avatarSource, lastActive)
-            VALUES (${dbUser.id}, ${dbUser.username}, ${normalise(dbUser.username)}, ${dbUser.email}, ${dbUser.roles}, ${dbUser.avatarSource}, ${+new Date})`)
+            VALUES (${dbUser.id}, ${dbUser.username}, ${normalise(dbUser.username)}, ${dbUser.email}, ${dbUser.roles}, ${dbUser.avatarSource}, ${+new Date()})`);
     }
 
     dbUser.avatar = await avatar(db, dbUser);
 
     return dbUser;
-}
+};
 
 export const issueAuthentication = async (db, user, fetch = true, guardMfa = false, extend = undefined) => {
     if (fetch) {
@@ -188,11 +184,11 @@ export const issueAuthentication = async (db, user, fetch = true, guardMfa = fal
         user = {
             ...user,
             ...extend,
-        }
+        };
     }
 
     return jwt.sign(user);
-}
+};
 
 const validateHasMxRecords = async (domain) => {
     const dns = new dnsPromises.Resolver();
@@ -202,7 +198,7 @@ const validateHasMxRecords = async (domain) => {
     } catch (e) {
         return false;
     }
-}
+};
 
 export const validateEmail = async (email) => {
     email = normalise(String(email));
@@ -224,18 +220,20 @@ export const validateEmail = async (email) => {
     }
 
     return false;
-}
+};
 
 export const deduplicateEmail = async (db, email, cbSuccess, cbFail, ttl = 5 * 60) => {
     const count = (await db.get(SQL`SELECT COUNT(*) AS c FROM emails WHERE email = ${email} AND sentAt >= ${now() - ttl}`)).c;
     if (count > 0) {
-        console.error('Duplicate email requests for ' + email);
-        if (cbFail) { await cbFail(); }
+        console.error(`Duplicate email requests for ${email}`);
+        if (cbFail) {
+            await cbFail();
+        }
         return;
     }
     await cbSuccess();
     await db.get(SQL`INSERT INTO emails (email, sentAt) VALUES (${email}, ${now()});`);
-}
+};
 
 export const deduplicateEmailPreset = async (db, email, template, params = {}, ttl = 5 * 60) => {
     await deduplicateEmail(
@@ -248,7 +246,7 @@ export const deduplicateEmailPreset = async (db, email, template, params = {}, t
         },
         ttl,
     );
-}
+};
 
 const reloadUser = async (req, res, next) => {
     if (!req.url.startsWith('/user/') && req.method === 'GET') {
@@ -271,14 +269,14 @@ const reloadUser = async (req, res, next) => {
 
     dbUser = await addMfaInfo(req.db, dbUser);
 
-    await req.db.get(SQL`UPDATE users SET lastActive = ${+new Date} WHERE id = ${req.user.id}`);
+    await req.db.get(SQL`UPDATE users SET lastActive = ${+new Date()} WHERE id = ${req.user.id}`);
 
-    if (req.user.username !== dbUser.username
-        || req.user.email !== dbUser.email
-        || req.user.roles !== dbUser.roles
-        || req.user.avatarSource !== dbUser.avatarSource
-        || req.user.bannedReason !== dbUser.bannedReason
-        || req.user.mfa !== dbUser.mfa
+    if (req.user.username !== dbUser.username ||
+        req.user.email !== dbUser.email ||
+        req.user.roles !== dbUser.roles ||
+        req.user.avatarSource !== dbUser.avatarSource ||
+        req.user.bannedReason !== dbUser.bannedReason ||
+        req.user.mfa !== dbUser.mfa
     ) {
         const token = await issueAuthentication(req.db, dbUser, false);
         res.cookie('token', token, cookieSettings);
@@ -286,11 +284,11 @@ const reloadUser = async (req, res, next) => {
         req.user = req.rawUser;
     }
     next();
-}
+};
 
 const resetCards = async (db, id) => {
     await db.get(SQL`UPDATE profiles SET card = null, cardDark = null WHERE userId = ${id}`);
-}
+};
 
 const MAX_LOGIN_ATTEMPTS_COUNT = 3;
 const MAX_LOGIN_ATTEMPTS_BLOCK_MS = 60 * 60 * 1000;
@@ -298,7 +296,7 @@ const MAX_LOGIN_ATTEMPTS_BLOCK_MS = 60 * 60 * 1000;
 export const fetchLoginAttempts = async (db, userId) => {
     const user = await db.get(SQL`SELECT loginAttempts FROM users WHERE id = ${userId}`);
 
-    let [ attemptCount, firstAttemptAt ] = (user?.loginAttempts || '0|0').split('|');
+    let [attemptCount, firstAttemptAt] = (user?.loginAttempts || '0|0').split('|');
     attemptCount = parseInt(attemptCount);
     firstAttemptAt = new Date(parseInt(firstAttemptAt));
 
@@ -311,9 +309,9 @@ export const fetchLoginAttempts = async (db, userId) => {
 };
 
 export const saveLoginAttempts = async (db, userId, attemptCount, firstOneAt) => {
-    const loginAttempts = `${attemptCount}|${firstOneAt.getTime()}`
+    const loginAttempts = `${attemptCount}|${firstOneAt.getTime()}`;
     await db.get(SQL`UPDATE users SET loginAttempts = ${loginAttempts} WHERE id = ${userId}`);
-}
+};
 
 const router = Router();
 
@@ -327,7 +325,7 @@ export const loadCurrentUser = async (req, res) => {
         return res.json(null);
     }
 
-    let dbUser = await req.db.get(SQL`SELECT * FROM users WHERE id = ${req.user.id}`);
+    const dbUser = await req.db.get(SQL`SELECT * FROM users WHERE id = ${req.user.id}`);
 
     if (!dbUser) {
         res.clearCookie('token');
@@ -343,7 +341,7 @@ export const loadCurrentUser = async (req, res) => {
     req.rawUser = jwt.validate(token);
     req.user = req.rawUser;
 
-    return res.json({...req.user, token});
+    return res.json({ ...req.user, token });
 };
 
 router.get('/user/current', handleErrorAsync(loadCurrentUser));
@@ -355,7 +353,7 @@ router.post('/user/init', handleErrorAsync(async (req, res) => {
     }
 
     if (!await validateCaptcha(req.body.captchaToken)) {
-        return res.json({error: 'captcha.invalid'});
+        return res.json({ error: 'captcha.invalid' });
     }
 
     let user = undefined;
@@ -376,31 +374,31 @@ router.post('/user/init', handleErrorAsync(async (req, res) => {
     }
 
     if (!user && !isEmail) {
-        return res.json({error: 'user.login.userNotFound'})
+        return res.json({ error: 'user.login.userNotFound' });
     }
 
     if (user) {
         const { block } = await fetchLoginAttempts(req.db, user.id);
         if (block) {
-            await auditLog({...req, user}, 'auth/login_too_many_attempts');
-            return res.json({error: 'user.tooManyAttempts'});
+            await auditLog({ ...req, user }, 'auth/login_too_many_attempts');
+            return res.json({ error: 'user.tooManyAttempts' });
         }
     }
 
     const payload = {
-        username: isEmail ? (user ? user.username : null) : usernameOrEmail,
+        username: isEmail ? user ? user.username : null : usernameOrEmail,
         email: isEmail ? normalise(usernameOrEmail) : user.email,
         code: isTest ? '999999' : makeId(6, '0123456789'),
-    }
+    };
 
     if (!await validateEmail(payload.email)) {
-        await auditLog({...req, user}, 'auth/email_invalid', {email: payload.email});
-        return res.json({ error: 'user.account.changeEmail.invalid' })
+        await auditLog({ ...req, user }, 'auth/email_invalid', { email: payload.email });
+        return res.json({ error: 'user.account.changeEmail.invalid' });
     }
 
     if (!user && await lookupBanArchive(req.db, 'email', payload)) {
-        await auditLog({...req, user}, 'auth/blocked_archive_ban');
-        return res.status(401).json({error: 'Unauthorised'});
+        await auditLog({ ...req, user }, 'auth/blocked_archive_ban');
+        return res.status(401).json({ error: 'Unauthorised' });
     }
 
     let codeKey;
@@ -415,12 +413,12 @@ router.post('/user/init', handleErrorAsync(async (req, res) => {
 
                 mailer(payload.email, 'confirmCode', { code: payload.code });
 
-                await auditLog({...req, user}, 'auth/requested_email_code', {email: payload.email});
+                await auditLog({ ...req, user }, 'auth/requested_email_code', { email: payload.email });
             },
             async () => {
                 const auth = await findLatestEmailAuthenticator(req.db, payload.email, 'email');
                 codeKey = auth ? auth.id : null;
-                await auditLog({...req, user}, 'auth/requested_email_code_duplicate', {email: payload.email});
+                await auditLog({ ...req, user }, 'auth/requested_email_code_duplicate', { email: payload.email });
             },
         );
     }
@@ -441,79 +439,79 @@ router.post('/user/init', handleErrorAsync(async (req, res) => {
 
 router.post('/user/validate', handleErrorAsync(async (req, res) => {
     if (!req.rawUser || !req.rawUser.codeKey) {
-        return res.json({error: 'user.tokenExpired'});
+        return res.json({ error: 'user.tokenExpired' });
     }
 
     const authenticator = await findAuthenticatorById(req.db, req.rawUser.codeKey, 'email');
     if (!authenticator) {
         await auditLog(req, 'auth/validate_token_expired');
-        return res.json({error: 'user.tokenExpired'});
+        return res.json({ error: 'user.tokenExpired' });
     }
 
     const { attemptCount, firstAttemptAt, block } = await fetchLoginAttempts(req.db, authenticator.userId);
     if (block) {
         await auditLog(req, 'auth/validate_too_many_attempts');
-        return res.json({error: 'user.tooManyAttempts'});
+        return res.json({ error: 'user.tooManyAttempts' });
     }
 
     if (authenticator.payload.code !== normalise(req.body.code)) {
         await saveLoginAttempts(req.db, authenticator.userId, attemptCount + 1, firstAttemptAt || new Date());
         await auditLog(req, 'auth/validate_code_invalid');
-        return res.json({error: 'user.code.invalid'});
+        return res.json({ error: 'user.code.invalid' });
     }
 
     await invalidateAuthenticator(req.db, authenticator);
 
     await auditLog(req, 'auth/validate_code_valid');
 
-    return res.json({token: await issueAuthentication(req.db, req.rawUser, true, true)});
+    return res.json({ token: await issueAuthentication(req.db, req.rawUser, true, true) });
 }));
 
 router.post('/user/change-username', handleErrorAsync(async (req, res) => {
     if (!req.user) {
-        return res.status(401).json({error: 'Unauthorised'});
+        return res.status(401).json({ error: 'Unauthorised' });
     }
 
-    if (req.body.username.length < 4 || req.body.username.length > 16 || !req.body.username.match(usernameRegex)) {
-        await auditLog(req, 'auth/change_username_invalid', {requested: req.body.username});
+    const newUsername = replaceExtension(req.body.username);
+
+    if (newUsername.length < 4 || newUsername.length > 16 || !newUsername.match(usernameRegex)) {
+        await auditLog(req, 'auth/change_username_invalid', { requested: newUsername });
         return res.json({ error: 'user.account.changeUsername.invalid' });
     }
 
-    req.body.username = replaceExtension(req.body.username);
-
-    const dbUser = await req.db.get(SQL`SELECT * FROM users WHERE usernameNorm = ${normalise(req.body.username)}`);
+    const dbUser = await req.db.get(SQL`SELECT * FROM users WHERE usernameNorm = ${normalise(newUsername)}`);
     if (dbUser && dbUser.id !== req.user.id) {
-        await auditLog(req, 'auth/change_username_taken', {requested: req.body.username});
-        return res.json({ error: 'user.account.changeUsername.taken' })
+        await auditLog(req, 'auth/change_username_taken', { requested: newUsername });
+        return res.json({ error: 'user.account.changeUsername.taken' });
     }
 
-    await req.db.get(SQL`UPDATE users SET username = ${req.body.username}, usernameNorm = ${normalise(req.body.username)} WHERE id = ${req.user.id}`);
+    await req.db.get(SQL`UPDATE users SET username = ${newUsername}, usernameNorm = ${normalise(newUsername)} WHERE id = ${req.user.id}`);
 
     await resetCards(req.db, req.user.id);
 
-    await auditLog(req, 'auth/changed_username', {newUsername: req.body.username});
+    await auditLog(req, 'auth/changed_username', { newUsername });
 
-    return res.json({token: await issueAuthentication(req.db, req.user)});
+    return res.json({ token: await issueAuthentication(req.db, req.user) });
 }));
 
 router.post('/user/change-email', handleErrorAsync(async (req, res) => {
     if (!req.user || req.user.bannedReason || isSpam(req.body.email || '')) {
-        return res.status(401).json({error: 'Unauthorised'});
+        return res.status(401).json({ error: 'Unauthorised' });
     }
 
     if (!await validateEmail(normalise(req.body.email))) {
-        await auditLog(req, 'auth/email_invalid', {email: req.body.email});
-        return res.json({ error: 'user.account.changeEmail.invalid' })
+        await auditLog(req, 'auth/email_invalid', { email: req.body.email });
+        return res.json({ error: 'user.account.changeEmail.invalid' });
     }
 
     const dbUser = await req.db.get(SQL`SELECT * FROM users WHERE lower(trim(email)) = ${normalise(req.body.email)}`);
     if (dbUser) {
-        return res.json({ error: 'user.account.changeEmail.taken' })
+        return res.json({ error: 'user.account.changeEmail.taken' });
     }
 
     if (!req.body.authId) {
         if (!await validateCaptcha(req.body.captchaToken)) {
-            return res.json({error: 'captcha.invalid'});
+            return res.json({ error: 'captcha.invalid' });
         }
 
         const payload = {
@@ -528,7 +526,7 @@ router.post('/user/change-email', handleErrorAsync(async (req, res) => {
 
         await auditLog(req, 'auth/change_email_requested', {
             from: req.user.email,
-            to: normalise(req.body.email)
+            to: normalise(req.body.email),
         });
 
         return res.json({ authId });
@@ -536,11 +534,11 @@ router.post('/user/change-email', handleErrorAsync(async (req, res) => {
 
     const authenticator = await findAuthenticatorById(req.db, req.body.authId, 'changeEmail');
     if (!authenticator) {
-        return res.json({error: 'user.tokenExpired'});
+        return res.json({ error: 'user.tokenExpired' });
     }
 
     if (authenticator.payload.code !== normalise(req.body.code)) {
-        return res.json({error: 'user.code.invalid'});
+        return res.json({ error: 'user.code.invalid' });
     }
 
     await invalidateAuthenticator(req.db, authenticator);
@@ -553,12 +551,12 @@ router.post('/user/change-email', handleErrorAsync(async (req, res) => {
         to: authenticator.payload.to,
     });
 
-    return res.json({token: await issueAuthentication(req.db, req.user)});
+    return res.json({ token: await issueAuthentication(req.db, req.user) });
 }));
 
 router.post('/user/delete', handleErrorAsync(async (req, res) => {
     if (!req.user) {
-        return res.status(401).json({error: 'Unauthorised'});
+        return res.status(401).json({ error: 'Unauthorised' });
     }
 
     await req.db.get('PRAGMA foreign_keys = ON');
@@ -570,26 +568,26 @@ router.post('/user/delete', handleErrorAsync(async (req, res) => {
 }));
 
 router.post('/user/data-erasure/:id', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted('users')) {
-        return res.status(401).json({error: 'Unauthorised'});
+    if (!req.isGranted('*')) {
+        return res.status(401).json({ error: 'Unauthorised' });
     }
 
     await req.db.get('PRAGMA foreign_keys = ON');
     await req.db.get(SQL`DELETE FROM users WHERE id = ${req.params.id}`);
 
-    await auditLog(req, 'auth/removed_account_by_request', {userId: req.params.id});
+    await auditLog(req, 'auth/removed_account_by_request', { userId: req.params.id });
 
     return res.json(true);
 }));
 
 router.post('/user/:id/set-roles', handleErrorAsync(async (req, res) => {
     if (!req.isGranted('*')) {
-        return res.status(401).json({error: 'Unauthorised'});
+        return res.status(401).json({ error: 'Unauthorised' });
     }
 
     await req.db.get(SQL`UPDATE users SET roles = ${req.body.roles} WHERE id = ${req.params.id}`);
 
-    await auditLog(req, 'auth/granted_roles', {userId: req.params.id, roles: req.body.roles});
+    await auditLog(req, 'auth/granted_roles', { userId: req.params.id, roles: req.body.roles });
 
     return res.json('ok');
 }));
@@ -605,31 +603,33 @@ router.get('/user/social-redirect/:provider/:locale', handleErrorAsync(async (re
 
 // happens on home
 router.get('/user/social/:provider', handleErrorAsync(async (req, res) => {
-    if (!req.session.grant || !req.session.grant.response
-        || (!req.session.grant.response.access_token && !req.session.grant.response.jwt)
-        || !socialLoginHandlers[req.params.provider]) {
+    if (!req.session.grant || !req.session.grant.response ||
+        !req.session.grant.response.access_token && !req.session.grant.response.jwt ||
+        !socialLoginHandlers[req.params.provider]) {
         console.error('Social login failed, session incomplete.', req.params.provider, req.session, req.session.grant.response);
-        return res.status(400).json({error: 'Something went wrong… Please try again.'})
+        return res.status(400).json({ error: 'Something went wrong… Please try again.' });
     }
 
     const payload = socialLoginHandlers[req.params.provider](req.session.grant.response);
 
     if (payload.id === undefined) {
         console.error('Social login failed, payload has no id.', req.params.provider, req.payload);
-        return res.status(400).json({error: 'Something went wrong… Please try again.'})
+        return res.status(400).json({ error: 'Something went wrong… Please try again.' });
     }
 
     const auth = await req.db.get(SQL`
         SELECT * FROM authenticators
         WHERE type = ${req.params.provider}
-        AND payload LIKE ${'{"id":"' + payload.id + '"%'}
+        AND payload LIKE ${`{"id":"${payload.id}"%`}
         AND (validUntil IS NULL OR validUntil > ${now()})
-    `)
+    `);
 
-    const user = auth ? await req.db.get(SQL`
+    const user = auth
+        ? await req.db.get(SQL`
         SELECT * FROM users
         WHERE id = ${auth.userId}
-    `) : req.user;
+    `)
+        : req.user;
 
     const dbUser = await fetchOrCreateUser(req.db, user || {
         email: payload.email || `${payload.id}@${req.params.provider}.oauth`,
@@ -649,36 +649,37 @@ router.get('/user/social/:provider', handleErrorAsync(async (req, res) => {
 
     const buildRedirectUrl = () => {
         if (!req.session.socialRedirect) {
-            return '/' + config.user.route;
+            return `/${config.user.route}`;
         }
         const host = process.env.NODE_ENV === 'development' ? '' : buildLocaleList(config.locale, true)[req.session.socialRedirect].url;
         delete req.session.socialRedirect;
 
         return `${host}/api/user/social-redirect-callback/${encodeURIComponent(token)}`;
-    }
+    };
 
     return res.cookie('token', token, cookieSettings).redirect(buildRedirectUrl());
 }));
 
 // happens on locale
 router.get('/user/social-redirect-callback/:token', handleErrorAsync(async (req, res) => {
-    res.cookie('token', req.params.token, cookieSettings).redirect('/' + config.user.route);
+    res.cookie('token', req.params.token, cookieSettings).redirect(`/${config.user.route}`);
 }));
 
 router.get('/user/social-connections', handleErrorAsync(async (req, res) => {
     if (!req.user) {
-        return res.status(401).json({error: 'Unauthorised'});
+        return res.status(401).json({ error: 'Unauthorised' });
     }
 
     const authenticators = await req.db.all(SQL`
         SELECT type, payload FROM authenticators
-        WHERE type IN (`.append(Object.keys(socialLoginConfig).map(k => `'${k}'`).join(',')).append(SQL`)
+        WHERE type IN (`.append(Object.keys(socialLoginConfig).map((k) => `'${k}'`)
+            .join(',')).append(SQL`)
         AND userId = ${req.user.id}
         AND (validUntil IS NULL OR validUntil > ${now()})
     `));
 
     return res.json(buildDict(function* () {
-        for (let auth of authenticators) {
+        for (const auth of authenticators) {
             yield [auth.type, JSON.parse(auth.payload)];
         }
     }));
@@ -686,7 +687,7 @@ router.get('/user/social-connections', handleErrorAsync(async (req, res) => {
 
 router.post('/user/social-connection/:provider/disconnect', handleErrorAsync(async (req, res) => {
     if (!req.user) {
-        return res.status(401).json({error: 'Unauthorised'});
+        return res.status(401).json({ error: 'Unauthorised' });
     }
 
     const auth = await req.db.get(SQL`
@@ -694,7 +695,7 @@ router.post('/user/social-connection/:provider/disconnect', handleErrorAsync(asy
         WHERE type = ${req.params.provider}
         AND userId = ${req.user.id}
         AND (validUntil IS NULL OR validUntil > ${now()})
-    `)
+    `);
 
     await invalidateAuthenticator(req.db, auth.id);
 
@@ -704,27 +705,27 @@ router.post('/user/social-connection/:provider/disconnect', handleErrorAsync(asy
         AND provider = ${req.params.provider}
     `);
 
-    await auditLog(req, 'auth/disconnected', {type: req.params.provider});
+    await auditLog(req, 'auth/disconnected', { type: req.params.provider });
 
     return res.json('ok');
 }));
 
 router.post('/user/set-avatar', handleErrorAsync(async (req, res) => {
     if (!req.user) {
-        return res.status(401).json({error: 'Unauthorised'});
+        return res.status(401).json({ error: 'Unauthorised' });
     }
 
     await req.db.get(SQL`
         UPDATE users
         SET avatarSource = ${req.body.source || null}
         WHERE id = ${req.user.id}
-    `)
+    `);
 
     await resetCards(req.db, req.user.id);
 
-    await auditLog(req, 'auth/changed_avatar', {source: req.body.source});
+    await auditLog(req, 'auth/changed_avatar', { source: req.body.source });
 
-    return res.json({token: await issueAuthentication(req.db, req.user)});
+    return res.json({ token: await issueAuthentication(req.db, req.user) });
 }));
 
 router.get('/user/init-universal/:token', handleErrorAsync(async (req, res) => {
@@ -744,14 +745,14 @@ router.get('/user/logout-universal', handleErrorAsync(async (req, res) => {
 }));
 
 const canImpersonate = (req) => {
-    return req.isGranted('*') || req.isGranted('impersonate') || (
+    return req.isGranted('*') || req.isGranted('impersonate') ||
         req.isGranted('users') && ['example@pronouns.page'].includes(req.params.email)
-    );
-}
+    ;
+};
 
 router.get('/admin/impersonate/:email', handleErrorAsync(async (req, res) => {
     if (!canImpersonate(req)) {
-        return res.status(401).json({error: 'Unauthorised'});
+        return res.status(401).json({ error: 'Unauthorised' });
     }
 
     let email = req.params.email;
@@ -759,25 +760,29 @@ router.get('/admin/impersonate/:email', handleErrorAsync(async (req, res) => {
         email = (await req.db.get(SQL`SELECT email FROM users WHERE usernameNorm = ${normalise(email)}`)).email;
     }
 
-    return res.json({token: await issueAuthentication(req.db, {email: email})});
+    return res.json({ token: await issueAuthentication(req.db, { email }) });
 }));
 
 const saveAuthenticatorSocialLookup = async (db, authenticator) => {
-    if (socialLookup[authenticator.type] === undefined) { return; }
-    for (let field of socialLookup[authenticator.type]) {
+    if (socialLookup[authenticator.type] === undefined) {
+        return;
+    }
+    for (const field of socialLookup[authenticator.type]) {
         const identifier = authenticator.payload[field];
-        if (identifier === undefined) { continue; }
+        if (identifier === undefined) {
+            continue;
+        }
         await db.get(SQL`INSERT INTO social_lookup (userId, provider, identifier) VALUES (
             ${authenticator.userId},
             ${authenticator.type},
             ${identifier}
         )`);
     }
-}
+};
 
 router.post('/user/set-social-lookup', handleErrorAsync(async (req, res) => {
     if (!req.user) {
-        return res.status(401).json({error: 'Unauthorised'});
+        return res.status(401).json({ error: 'Unauthorised' });
     }
 
     await req.db.get(SQL`
@@ -787,7 +792,7 @@ router.post('/user/set-social-lookup', handleErrorAsync(async (req, res) => {
     `);
 
     if (req.body.socialLookup) {
-        for (let authenticator of await findAuthenticatorsByUser(req.db, req.user)) {
+        for (const authenticator of await findAuthenticatorsByUser(req.db, req.user)) {
             await saveAuthenticatorSocialLookup(req.db, authenticator);
         }
         await auditLog(req, 'auth/enabled_social_lookup');
@@ -799,7 +804,7 @@ router.post('/user/set-social-lookup', handleErrorAsync(async (req, res) => {
         await auditLog(req, 'auth/disabled_social_lookup');
     }
 
-    return res.json({token: await issueAuthentication(req.db, req.user)});
+    return res.json({ token: await issueAuthentication(req.db, req.user) });
 }));
 
 router.get('/user/social-lookup/:provider/:identifier', handleErrorAsync(async (req, res) => {
@@ -807,7 +812,7 @@ router.get('/user/social-lookup/:provider/:identifier', handleErrorAsync(async (
     const fields = socialLookup[req.params.provider];
 
     if (fields === undefined || !identifier) {
-        return res.status(400).json({error: 'Unsupported provider'});
+        return res.status(400).json({ error: 'Unsupported provider' });
     }
 
     const row = await req.db.get(SQL`

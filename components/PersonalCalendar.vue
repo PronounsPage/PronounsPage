@@ -2,9 +2,15 @@
     <div class="row">
         <div v-for="columnEventObjects in eventObjectsColumns" class="col-md-6">
             <ul class="list-unstyled small">
-                <li v-for="event in columnEventObjects" class="mb-2" :key="event.name">
-                    <CalendarEvent :event="event" :year="year.year" range month
-                                   :removeButton="removeButton" @delete="(e) => $emit('delete', e)"/>
+                <li v-for="event in columnEventObjects" :key="event.name" class="mb-2">
+                    <CalendarEvent
+                        :event="event"
+                        :year="year.year"
+                        range
+                        month
+                        :remove-button="removeButton"
+                        @delete="(e) => $emit('delete', e)"
+                    />
                 </li>
             </ul>
         </div>
@@ -34,8 +40,8 @@ export default {
             return [
                 this.eventObjects.slice(0, cutoff),
                 this.eventObjects.slice(cutoff),
-            ]
-        }
-    }
+            ];
+        },
+    },
 };
 </script>

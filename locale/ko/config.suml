@@ -108,7 +108,7 @@ english:
                     많은 논바이너리 사람들은 단순히 "그" 또는 "그녀"를 사용하기로 결정합니다.
                     – 출생 시 지정된 성별과 같거나 그 반대입니다.
                     그렇다고 해서 그것들이 덜 논바이너리가 되는 것은 아닙니다! 대명사 ≠ 성별.
-            table: {on: '남성 명사', ona: '여성 명사'}
+            table: { on: '남성 명사', ona: '여성 명사' }
 
 faq:
     enabled: true
@@ -146,7 +146,7 @@ user:
     enabled: true
     route: '어카운트'
     termsRoute: '자귀'
-    privacyRoute: 'privacy'  # TODO
+    privacyRoute: 'privacy' # TODO
 
 profile:
     enabled: true

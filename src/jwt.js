@@ -31,4 +31,4 @@ class Jwt {
     }
 }
 
-export default new Jwt(__dirname + '/../keys/private.pem', __dirname + '/../keys/public.pem');
+export default new Jwt(`${__dirname}/../keys/private.pem`, `${__dirname}/../keys/public.pem`);

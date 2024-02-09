@@ -2,7 +2,7 @@ import { Event, day, month, EventLevel } from '../../../src/calendar/helpers.js'
 
 export default [
     // --- months ---
-    new Event('Queer History Month (Finland)', 'Progress Pride', 11, month, EventLevel.Month),    
+    new Event('Queer History Month (Finland)', 'Progress Pride', 11, month, EventLevel.Month),
 
 
     // --- static date ---

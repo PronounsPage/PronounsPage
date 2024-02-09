@@ -1,22 +1,24 @@
 <template>
-    <span v-if="flag"
-          :class="['logo-wrapper rounded-circle d-inline-flex justify-content-center align-items-center', forceShowFlag || forceShowFlagDyn ? 'logo-flag-forced' : '', flagName ? 'logo-has-flag' : '']"
-          :style="flagName ? `--flag: url('/flags/${flagName}.png')` : ''">
-        <span class="logo" v-html="svg"/>
+    <span
+        v-if="flag"
+        :class="['logo-wrapper rounded-circle d-inline-flex justify-content-center align-items-center', forceShowFlag || forceShowFlagDyn ? 'logo-flag-forced' : '', flagName ? 'logo-has-flag' : '']"
+        :style="flagName ? `--flag: url('/flags/${flagName}.png')` : ''"
+    >
+        <span class="logo" v-html="svg"></span>
     </span>
-    <span v-else class="logo" v-html="svg"/>
+    <span v-else class="logo" v-html="svg"></span>
 </template>
 
 <script>
-import {Day} from "@/src/calendar/helpers";
-import { calendar } from '../src/calendar/calendar';
-import { ImmutableArray } from '../src/helpers';
+import { Day } from '../src/calendar/helpers.js';
+import { calendar } from '../src/calendar/calendar.js';
+import { ImmutableArray } from '../src/helpers.js';
 
 export default {
     props: {
         flag: { type: Boolean },
         forceShowFlag: { type: Boolean },
-        day: { 'default': () => Day.today() },
+        day: { default: () => Day.today() },
     },
     data() {
         return {
@@ -31,22 +33,24 @@ export default {
             this.forceShowFlagDyn = !!d;
             this.d = d;
             this.flagName = this.selectFlag();
-        })
+        });
     },
     methods: {
         selectFlag() {
             const events = calendar.getCurrentYear().eventsByDate[(this.d || this.day).toString()];
-            if (!events) { return null; }
+            if (!events) {
+                return null;
+            }
             return new ImmutableArray(...events)
-                .filter(e => e.flag && !e.flag.startsWith('_'))
+                .filter((e) => e.flag && !e.flag.startsWith('_'))
                 .sorted((a, b) => b.level - a.level)
-                .groupBy(e => e.level)
+                .groupBy((e) => e.level)
                 .indexOrFallback(0, [0, new ImmutableArray()])[1]
-                .map(e => e.flag)
+                .map((e) => e.flag)
                 .randomElement();
-        }
-    }
-}
+        },
+    },
+};
 </script>
 
 <style lang="scss">

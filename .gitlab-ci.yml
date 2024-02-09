@@ -1,23 +1,53 @@
 image: node:latest
 
-cache:
-    paths:
-        - .yarn
-        - node_modules/
+lint:
+    stage: test
+    script:
+        - set -o pipefail
 
-before_script:
-    - sed -i "s/git+ssh:\/\/git@gitlab.com:Avris\/FontAwesomePro.git/git+https:\/\/git@gitlab.com\/Avris\/FakeFontAwesomePro.git/" package.json
-    - make switch LANG=en
-    - yarn install --immutable --immutable-cache --check-cache --cache-folder .yarn
+        - echo -e "\e[0Ksection_start:`date +%s`:prepare_dependencies\r\e[0KPrepare Dependencies"
+        - 'sed -i ''s/git+ssh:\/\/git@gitlab.com:Avris\/FontAwesomePro.git/git+https:\/\/git@gitlab.com\/Avris\/FakeFontAwesomePro.git/'' package.json'
+        - 'sed -i ''/"devDependencies"/a "eslint-formatter-gitlab": "*",'' package.json'
+        - echo -e "\e[0Ksection_end:`date +%s`:prepare_dependencies\r\e[0K"
+
+        - make switch LANG=en
+
+        - echo -e "\e[0Ksection_start:`date +%s`:install_dependencies\r\e[0KInstall Dependencies"
+        - yarn install --immutable --immutable-cache --check-cache --cache-folder .yarn
+        - echo -e "\e[0Ksection_end:`date +%s`:install_dependencies\r\e[0K"
+
+        - echo -e "\e[0Ksection_start:`date +%s`:reset_dependencies\r\e[0KReset Dependencies"
+        - git restore package.json yarn.lock
+        - echo -e "\e[0Ksection_end:`date +%s`:reset_dependencies\r\e[0K"
+
+        - echo -e "\e[0Ksection_start:`date +%s`:check_lints\r\e[0KCheck linting rules"
+        - yarn lint --format gitlab --color --fix --quiet
+        - echo -e "\e[0Ksection_end:`date +%s`:check_lints\r\e[0K"
+
+        - echo -e "\e[0Ksection_start:`date +%s`:check_fixable\r\e[0KCheck for fixable problems"
+        - git diff --stat --exit-code
+        - echo -e "\e[0Ksection_end:`date +%s`:check_fixable\r\e[0K"
+    artifacts:
+        reports:
+            codequality: gl-codequality.json
 
 unit-tests:
     stage: test
     script:
-        - yarn add -D jest-junit
+        - echo -e "\e[0Ksection_start:`date +%s`:prepare_dependencies\r\e[0KPrepare Dependencies"
+        - 'sed -i ''s/git+ssh:\/\/git@gitlab.com:Avris\/FontAwesomePro.git/git+https:\/\/git@gitlab.com\/Avris\/FakeFontAwesomePro.git/'' package.json'
+        - 'sed -i ''/"devDependencies"/a "jest-junit": "*",'' package.json'
+        - echo -e "\e[0Ksection_end:`date +%s`:prepare_dependencies\r\e[0K"
+
+        - make switch LANG=en
+
+        - echo -e "\e[0Ksection_start:`date +%s`:install_dependencies\r\e[0KInstall Dependencies"
+        - yarn install --immutable --immutable-cache --check-cache --cache-folder .yarn
+        - echo -e "\e[0Ksection_end:`date +%s`:install_dependencies\r\e[0K"
+
         - yarn test --ci --reporters=default --reporters=jest-junit --coverage --collect-coverage-from="./{plugins,server,src,store}/**" --coverage-reporters=text --coverage-reporters=cobertura
     coverage: /All files[^|]*\|[^|]*\s+([\d\.]+)/
     artifacts:
-        when: always
         reports:
             junit: junit.xml
             coverage_report:

@@ -1,12 +1,11 @@
-import translations from '../data/translations.suml';
-import baseTranslations from '../locale/_base/translations.suml';
-import expectedTranslations from '../locale/expectedTranslations.js';
+import { deepGet } from './helpers.js';
+import { listMissingTranslations } from './missingTranslations.js';
 
-class Translator {
-    constructor(translations, baseTranslations, expectedTranslations) {
+export class Translator {
+    constructor(translations, baseTranslations, config) {
         this.translations = translations;
         this.baseTranslations = baseTranslations;
-        this.expectedTranslations = expectedTranslations;
+        this.config = config;
     }
 
     translate(key, params = {}, warn = false) {
@@ -17,17 +16,14 @@ class Translator {
     }
 
     get(key, warn = false, base = false, useFallback = true) {
-        let value = base ? this.baseTranslations : this.translations;
-        for (let part of key.split('.')) {
-            value = value[part];
-            if (value === undefined) {
-                if (warn) {
-                    console.error('Cannot find translation: ' + key);
-                }
-                if (!base && useFallback) {
-                    return this.get(key, warn, true);
-                }
-                return undefined;
+        const translations = base ? this.baseTranslations : this.translations;
+        const value = deepGet(translations, key);
+        if (value === undefined) {
+            if (warn) {
+                console.error(`Cannot find translation: ${key}`);
+            }
+            if (!base && useFallback) {
+                return this.get(key, warn, true);
             }
         }
         return value;
@@ -42,20 +38,20 @@ class Translator {
     }
 
     applyParams(value, params = {}) {
-        if (!value) { return value; }
-        for (let k in params) {
+        if (!value) {
+            return value;
+        }
+        for (const k in params) {
             if (params.hasOwnProperty(k)) {
                 value = Array.isArray(value)
-                    ? value.map(v => v.replace(new RegExp('%' + k + '%', 'g'), params[k]))
-                    : value.replace(new RegExp('%' + k + '%', 'g'), params[k]);
+                    ? value.map((v) => v.replace(new RegExp(`%${k}%`, 'g'), params[k]))
+                    : value.replace(new RegExp(`%${k}%`, 'g'), params[k]);
             }
         }
         return value;
     }
 
     listMissingTranslations() {
-        return this.expectedTranslations.filter(k => !this.has(k));
+        return listMissingTranslations(this.translations, this.baseTranslations, this.config);
     }
 }
-
-export default new Translator(translations, baseTranslations, expectedTranslations);

@@ -1,10 +1,11 @@
-import {DateTime} from "luxon";
+import { DateTime } from 'luxon';
 
 const now = DateTime.now();
-const prevMonth = now.minus({months: 1});
+const prevMonth = now.minus({ months: 1 });
 export const max = now;
 export const min = DateTime.local(2020, 1, 1);
-export const closed = DateTime.now().minus({ months: 1 }).startOf('month');
+export const closed = DateTime.now().minus({ months: 1 })
+    .startOf('month');
 
 export const AREAS = [
     'translation',
@@ -39,15 +40,15 @@ export const MONTHS = {
 };
 
 export const TRANSFER_METHODS = {
-    'bank': 'Bank transfer',
-    'paypal': 'PayPal',
-    'charity': 'Charity',
-    'skip': 'Skip allowance',
+    bank: 'Bank transfer',
+    paypal: 'PayPal',
+    charity: 'Charity',
+    skip: 'Skip allowance',
 };
 
 export const PERIODS = {
     '2020-2022': [2020, 1, 2022, 12],
-    '2023': [2023, 1, 2023, 12],
+    2023: [2023, 1, 2023, 12],
     'previous month': [now.year, now.month, now.year, now.month],
     'current month': [prevMonth.year, prevMonth.month, prevMonth.year, prevMonth.month],
-}
+};

@@ -4,12 +4,12 @@ import express from 'express';
 import authenticate from '../src/authenticate.js';
 import dbConnection from './db.js';
 import cookieParser from 'cookie-parser';
-import grant from "grant";
+import grant from 'grant';
 import router from './routes/user.js';
 import { isGranted } from '../src/helpers.js';
 import buildLocaleList from '../src/buildLocaleList.js';
 import cookieSettings from '../src/cookieSettings.js';
-import SQL from "sql-template-strings";
+import SQL from 'sql-template-strings';
 import formatError from '../src/error.js';
 import session from 'express-session';
 import memorystore from 'memorystore';
@@ -39,8 +39,8 @@ import subscriptionRoute from './routes/subscription.js';
 
 const MemoryStore = memorystore(session);
 
-const app = express()
-app.enable('trust proxy')
+const app = express();
+app.enable('trust proxy');
 
 app.use(express.json({
     verify: (req, res, buf) => {
@@ -48,7 +48,7 @@ app.use(express.json({
             req.socket.end();
             throw 'fuck off';
         }
-    }
+    },
 }));
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
@@ -80,7 +80,7 @@ class LazyDatabase {
 
     async get(...args) {
         await this.init();
-        return this.db.get(...args)
+        return this.db.get(...args);
     }
 
     async all(...args) {
@@ -107,7 +107,7 @@ app.use(async function (req, res, next) {
         req.isUserAllowedToPost = async () => {
             const user = await req.db.get(SQL`SELECT bannedReason FROM users WHERE id = ${req.user.id}`);
             return user && !user.bannedReason;
-        }
+        };
         res.on('finish', async () => {
             await req.db.close();
         });
@@ -142,7 +142,7 @@ app.use(calendarRoute);
 app.use(translationsRoute);
 app.use(subscriptionRoute);
 
-app.use(function (err, req, res, next) {
+app.use(function (err, req, res, _next) {
     console.error(formatError(err, req));
     res.status(500).send('Unexpected server error');
     req.db.close();
@@ -151,4 +151,4 @@ app.use(function (err, req, res, next) {
 export default {
     path: '/api',
     handler: app,
-}
+};

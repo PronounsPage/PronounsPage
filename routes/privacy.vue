@@ -1,18 +1,20 @@
 <template>
     <Page>
         <h2>
-            <Icon v="user-secret"/>
+            <Icon v="user-secret" />
             <T>privacy.header</T>
         </h2>
 
-        <p class="small"><em>
-            <T>terms.lastUpdate</T><T>quotation.colon</T>
-            2023-09-19
-            (Publift)
-        </em></p>
+        <p class="small">
+            <em>
+                <T>terms.lastUpdate</T><T>quotation.colon</T>
+                2023-09-19
+                (Publift)
+            </em>
+        </p>
 
         <div v-if="$te('terms.translationDisclaimer')" class="alert alert-warning">
-            <Icon v="exclamation-triangle"/>
+            <Icon v="exclamation-triangle" />
             <T>terms.translationDisclaimer</T>
         </div>
 
@@ -27,9 +29,9 @@
         <p><T>privacy.content.cookies</T></p>
         <p><T>privacy.content.plausible</T></p>
         <p><T>privacy.content.turnstile</T></p>
-        <p v-if="config.ads && config.ads.enabled">
+        <p v-if="$config.ads && $config.ads.enabled">
             <T>privacy.content.publift</T>
-            <div data-fuse-privacy-tool></div>
+            <span data-fuse-privacy-tool></span>
             <T>privacy.content.gtm</T>
         </p>
         <p><T>privacy.content.logsBackups</T></p>
@@ -41,8 +43,8 @@
 export default {
     methods: {
         revokeCookieConsent() {
-            googlefc.callbackQueue.push(googlefc.showRevocationMessage);
+            window.googlefc.callbackQueue.push(window.googlefc.showRevocationMessage);
         },
     },
-}
+};
 </script>

@@ -20,7 +20,7 @@ const approve = async (db, id) => {
         WHERE id = ${id}
     `);
     await caches.names.invalidate();
-}
+};
 
 const router = Router();
 
@@ -33,13 +33,13 @@ router.get('/names', handleErrorAsync(async (req, res) => {
             AND n.deleted = 0
             AND n.approved >= ${req.isGranted('names') ? 0 : 1}
             ORDER BY n.approved, n.name
-        `)
+        `);
     }, !req.isGranted('names')));
 }));
 
 router.post('/names/submit', handleErrorAsync(async (req, res) => {
     if (!req.user || !await req.isUserAllowedToPost()) {
-        return res.status(401).json({error: 'Unauthorised'});
+        return res.status(401).json({ error: 'Unauthorised' });
     }
 
     if (!(req.user && req.user.admin) && isTroll(JSON.stringify(req.body))) {
@@ -59,11 +59,11 @@ router.post('/names/submit', handleErrorAsync(async (req, res) => {
             0, 0, ${req.body.base}, ${req.user ? req.user.id : null}
         )
     `);
-    await auditLog(req, 'names/submitted', {...req.body});
+    await auditLog(req, 'names/submitted', { ...req.body });
 
     if (req.isGranted('names')) {
         await approve(req.db, id);
-        await auditLog(req, 'names/approved', {id});
+        await auditLog(req, 'names/approved', { id });
     }
 
     return res.json('ok');
@@ -71,7 +71,7 @@ router.post('/names/submit', handleErrorAsync(async (req, res) => {
 
 router.post('/names/hide/:id', handleErrorAsync(async (req, res) => {
     if (!req.isGranted('names')) {
-        return res.status(401).json({error: 'Unauthorised'});
+        return res.status(401).json({ error: 'Unauthorised' });
     }
 
     await req.db.get(SQL`
@@ -82,26 +82,26 @@ router.post('/names/hide/:id', handleErrorAsync(async (req, res) => {
 
     await caches.names.invalidate();
 
-    await auditLog(req, 'names/hidden', {id: req.params.id});
+    await auditLog(req, 'names/hidden', { id: req.params.id });
 
     return res.json('ok');
 }));
 
 router.post('/names/approve/:id', handleErrorAsync(async (req, res) => {
     if (!req.isGranted('names')) {
-        return res.status(401).json({error: 'Unauthorised'});
+        return res.status(401).json({ error: 'Unauthorised' });
     }
 
     await approve(req.db, req.params.id);
 
-    await auditLog(req, 'names/approved', {id: req.params.id});
+    await auditLog(req, 'names/approved', { id: req.params.id });
 
     return res.json('ok');
 }));
 
 router.post('/names/remove/:id', handleErrorAsync(async (req, res) => {
     if (!req.isGranted('names')) {
-        return res.status(401).json({error: 'Unauthorised'});
+        return res.status(401).json({ error: 'Unauthorised' });
     }
 
     await req.db.get(SQL`
@@ -112,7 +112,7 @@ router.post('/names/remove/:id', handleErrorAsync(async (req, res) => {
 
     await caches.names.invalidate();
 
-    await auditLog(req, 'names/removed', {id: req.params.id});
+    await auditLog(req, 'names/removed', { id: req.params.id });
 
     return res.json('ok');
 }));

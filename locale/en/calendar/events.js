@@ -97,14 +97,14 @@ export default [
     new Event('Marriage Equality Day (Slovenia)', '_hrc', 7, day(8), EventLevel.Day),
     new Event('Marriage Equality Day (Andorra)', '_hrc', 2, day(17), EventLevel.Day),
     new Event('Butch Appreciation Day', '_Butch', 8, day(18), EventLevel.Day),
-    new Event('Marriage Equality Day (Estonia)', '_hrc', 6, day(20), EventLevel.Day, [], null, null, y => y >= 2023),
+    new Event('Marriage Equality Day (Estonia)', '_hrc', 6, day(20), EventLevel.Day, [], null, null, (y) => y >= 2023),
 
     // --- dynamic date ---
 
     // last Friday of August
     new Event('Wear it Purple Day (Australia)', null, 8, function* (monthDays) {
         let lastFriday = null;
-        for (let d of monthDays) {
+        for (const d of monthDays) {
             if (d.dayOfWeek === 5) {
                 lastFriday = d;
             }
@@ -115,7 +115,7 @@ export default [
     // third Thursday of October
     new Event('Spirit Day', null, 10, function* (monthDays) {
         let thursdays = 0;
-        for (let d of monthDays) {
+        for (const d of monthDays) {
             if (d.dayOfWeek === 4) {
                 thursdays++;
                 if (thursdays === 3) {
@@ -129,7 +129,7 @@ export default [
     // last Friday of February
     new Event('Purple Friday (UK)', null, 2, function* (monthDays) {
         let lastFriday = null;
-        for (let d of monthDays) {
+        for (const d of monthDays) {
             if (d.dayOfWeek === 5) {
                 lastFriday = d;
             }
@@ -140,7 +140,7 @@ export default [
     // last Friday of October
     new Event('Rainbow Friday (Poland)', 'LGBTQ', 10, function* (monthDays) {
         let lastFriday = null;
-        for (let d of monthDays) {
+        for (const d of monthDays) {
             if (d.dayOfWeek === 5) {
                 lastFriday = d;
             }
@@ -151,7 +151,7 @@ export default [
     // second Friday of December
     new Event('Purple Friday (Netherlands)', null, 12, function* (monthDays) {
         let fridays = 0;
-        for (let d of monthDays) {
+        for (const d of monthDays) {
             if (d.dayOfWeek === 5) {
                 fridays++;
                 if (fridays === 2) {
@@ -169,19 +169,19 @@ export default [
         let d = decFirst;
         while (d.dayOfWeek !== 7) {
             d = d.prev();
-            days.add(d)
+            days.add(d);
         }
         d = decFirst;
         while (days.size < 8) {
             d = d.next();
-            days.add(d)
+            days.add(d);
         }
         yield* days;
     }, EventLevel.Week, ['aids']),
 
     // Dec 1 - 7
     new Event('Indigenous AIDS Awareness Week (Canada)', '_red-ribbon', 12, week(function* (monthDays) {
-        for (let d of monthDays) {
+        for (const d of monthDays) {
             if (d.day <= 7) {
                 yield d;
             }
@@ -191,7 +191,7 @@ export default [
     // Nov 24 - Dec 1
     new Event('AIDS Awareness Week (Canada)', '_red-ribbon', 11, function* (monthDays) {
         let lastDay = null;
-        for (let d of monthDays) {
+        for (const d of monthDays) {
             if (d.day >= 24) {
                 yield d;
             }
@@ -203,7 +203,7 @@ export default [
     // second Thursday of September
     new Event('{https://en.wikipedia.org/wiki/R_U_OK%3F=R U OK? Day (Australia)}', '_yellow-ribbon', 9, function* (monthDays) {
         let thursdays = 0;
-        for (let d of monthDays) {
+        for (const d of monthDays) {
             if (d.dayOfWeek === 4) {
                 thursdays++;
                 if (thursdays === 2) {
@@ -217,7 +217,7 @@ export default [
     // Sep 24 - Oct 1
     new Event('{https://www.facebook.com/voicecelebration/=Iranian Queer Voice Celebration Week}', 'Progress Pride', 9, function* (monthDays) {
         let lastDay = null;
-        for (let d of monthDays) {
+        for (const d of monthDays) {
             if (d.day >= 24) {
                 yield d;
             }
@@ -228,7 +228,7 @@ export default [
 
     // Paush 6 (Bikram Sambat)
     new NepaliEvent('{https://en.wikipedia.org/wiki/National_Gender_and_Sexual_Minorities%27_Day_(Nepal)=National Gender and Sexual Minorities\' Day} (Nepal)', 'LGBTQ', 9, function* (monthDays) {
-        for (let d of monthDays) {
+        for (const d of monthDays) {
             if (d.nDay === 6) {
                 yield d;
             }
@@ -239,7 +239,7 @@ export default [
     // https://aceweek.org/stories/ace-week-dates
     new Event('{https://aceweek.org/stories/why-i-m-founding-disabled-ace-day=Disabled Ace Day}', 'Asexual', 10, function* (monthDays) {
         let started = false;
-        for (let d of monthDays) {
+        for (const d of monthDays) {
             if (!started && d.day >= 19 && d.dayOfWeek === 7) {
                 started = true;
             }

@@ -1,6 +1,6 @@
 <template>
     <span class="badge bg-secondary toggle-hover">
-        <Icon v="book-open"/>
+        <Icon v="book-open" />
         <span class="togglable"><T>pronouns.normative</T></span>
     </span>
 </template>

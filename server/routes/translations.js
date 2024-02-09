@@ -12,20 +12,22 @@ const TRANSLATION_STATUS = {
     AWAITING: 0,
     APPROVED: 1,
     MERGED: 2,
-}
+};
 
 router.post('/translations/propose', handleErrorAsync(async (req, res) => {
     if (!req.user) {
-        return res.status(401).json({error: 'Unauthorised'});
+        return res.status(401).json({ error: 'Unauthorised' });
     }
 
-    for (let tKey in req.body.changes) {
-        if (!req.body.changes.hasOwnProperty(tKey)) { continue; }
+    for (const tKey in req.body.changes) {
+        if (!req.body.changes.hasOwnProperty(tKey)) {
+            continue;
+        }
         // TODO single insert
         await req.db.get(SQL`INSERT INTO translations (id, locale, tKey, tValue, status, author_id) VALUES (
             ${ulid()}, ${global.config.locale},
             ${tKey}, ${JSON.stringify(req.body.changes[tKey])},
-            ${req.isGranted('translations') ? TRANSLATION_STATUS.APPROVED : TRANSLATION_STATUS.AWAITING}, ${req.user.id}
+            ${TRANSLATION_STATUS.AWAITING}, ${req.user.id}
         )`);
     }
 
@@ -36,12 +38,12 @@ router.post('/translations/propose', handleErrorAsync(async (req, res) => {
     });
 
     if (req.isGranted('translations')) {
-        for (let {email} of await findAdmins(req.db, global.config.locale, 'code')) {
-            await deduplicateEmailPreset(req.db, email, 'translationToMerge', {locale: global.config.locale});
+        for (const { email } of await findAdmins(req.db, global.config.locale, 'code')) {
+            await deduplicateEmailPreset(req.db, email, 'translationToMerge', { locale: global.config.locale });
         }
     } else {
-        for (let {email} of await findAdmins(req.db, global.config.locale, 'translations')) {
-            await deduplicateEmailPreset(req.db, email, 'translationProposed', {locale: global.config.locale});
+        for (const { email } of await findAdmins(req.db, global.config.locale, 'translations')) {
+            await deduplicateEmailPreset(req.db, email, 'translationProposed', { locale: global.config.locale });
         }
     }
 
@@ -50,30 +52,28 @@ router.post('/translations/propose', handleErrorAsync(async (req, res) => {
 
 router.get('/translations/proposals', handleErrorAsync(async (req, res) => {
     if (!req.isGranted('translations')) {
-        return res.status(401).json({error: 'Unauthorised'});
+        return res.status(401).json({ error: 'Unauthorised' });
     }
 
-    return res.json(
-        (await req.db.all(SQL`
+    return res.json((await req.db.all(SQL`
             SELECT t.id, t.tKey, t.tValue, u.username AS author, t.status
             FROM translations t
                 LEFT JOIN users u ON t.author_id = u.id
             WHERE locale = ${global.config.locale} AND (status = ${TRANSLATION_STATUS.AWAITING} OR status = ${TRANSLATION_STATUS.APPROVED})
-        `)).map(tp => {
-            return {
-                ...tp,
-                tValue: JSON.parse(tp.tValue),
-            }
-        })
-    );
+        `)).map((tp) => {
+        return {
+            ...tp,
+            tValue: JSON.parse(tp.tValue),
+        };
+    }));
 }));
 
 router.post('/translations/reject-proposal', handleErrorAsync(async (req, res) => {
     if (!req.isGranted('translations')) {
-        return res.status(401).json({error: 'Unauthorised'});
+        return res.status(401).json({ error: 'Unauthorised' });
     }
 
-    await req.db.get(SQL`UPDATE translations SET status = ${TRANSLATION_STATUS.REJECTED} WHERE id = ${req.body.id}`)
+    await req.db.get(SQL`UPDATE translations SET status = ${TRANSLATION_STATUS.REJECTED} WHERE id = ${req.body.id}`);
 
     await auditLog(req, 'translations/rejected', {
         locale: global.config.locale,
@@ -85,13 +85,13 @@ router.post('/translations/reject-proposal', handleErrorAsync(async (req, res) =
 
 router.post('/translations/accept-proposal', handleErrorAsync(async (req, res) => {
     if (!req.isGranted('translations')) {
-        return res.status(401).json({error: 'Unauthorised'});
+        return res.status(401).json({ error: 'Unauthorised' });
     }
 
-    await req.db.get(SQL`UPDATE translations SET status = ${TRANSLATION_STATUS.APPROVED} WHERE id = ${req.body.id}`)
+    await req.db.get(SQL`UPDATE translations SET status = ${TRANSLATION_STATUS.APPROVED} WHERE id = ${req.body.id}`);
 
-    for (let {email} of await findAdmins(req.db, global.config.locale, 'code')) {
-        await deduplicateEmailPreset(req.db, email, 'translationToMerge', {locale: global.config.locale});
+    for (const { email } of await findAdmins(req.db, global.config.locale, 'code')) {
+        await deduplicateEmailPreset(req.db, email, 'translationToMerge', { locale: global.config.locale });
     }
 
     await auditLog(req, 'translations/accepted', {
@@ -102,14 +102,29 @@ router.post('/translations/accept-proposal', handleErrorAsync(async (req, res) =
     return res.json('OK');
 }));
 
+router.post('/translations/unapprove-proposal', handleErrorAsync(async (req, res) => {
+    if (!req.isGranted('translations')) {
+        return res.status(401).json({ error: 'Unauthorised' });
+    }
+
+    await req.db.get(SQL`UPDATE translations SET status = ${TRANSLATION_STATUS.AWAITING} WHERE id = ${req.body.id}`);
+
+    await auditLog(req, 'translations/unapproved', {
+        locale: global.config.locale,
+        id: req.body.id,
+    });
+
+    return res.json('OK');
+}));
+
 
 router.post('/translations/proposals-done', handleErrorAsync(async (req, res) => {
     if (!req.isGranted('translations')) {
-        return res.status(401).json({error: 'Unauthorised'});
+        return res.status(401).json({ error: 'Unauthorised' });
     }
 
     await req.db.get(SQL`UPDATE translations SET status = ${TRANSLATION_STATUS.MERGED}
-        WHERE locale = ${global.config.locale} AND status = ${TRANSLATION_STATUS.APPROVED}`)
+        WHERE locale = ${global.config.locale} AND status = ${TRANSLATION_STATUS.APPROVED}`);
 
     await auditLog(req, 'translations/merged', {
         locale: global.config.locale,
@@ -121,17 +136,18 @@ router.post('/translations/proposals-done', handleErrorAsync(async (req, res) =>
 
 router.get('/translations/contributors', handleErrorAsync(async (req, res) => {
     if (!req.isGranted('translations')) {
-        return res.status(401).json({error: 'Unauthorised'});
+        return res.status(401).json({ error: 'Unauthorised' });
     }
 
     const contributors = [];
-    for (let {author_id, c} of await req.db.all(SQL`SELECT author_id, count(*) AS c FROM translations
+    for (const { author_id, c } of await req.db.all(SQL`SELECT author_id, count(*) AS c FROM translations
         WHERE locale = ${global.config.locale} AND status >= ${TRANSLATION_STATUS.APPROVED}
         GROUP BY author_id
     `)) {
         const author_info = await req.db.get(SQL`SELECT username, roles FROM users WHERE id=${author_id}`);
-        if (!author_info) { continue; }
-        const { username, roles } = author_info;
+        if (!author_info) {
+            continue;
+        }
         contributors.push({
             username: author_info.username,
             isMember: !!author_info.roles,

@@ -12,26 +12,26 @@ home:
     why: 'Care-i treaba cu pronumele?'
     about:
         - >
-            Cu toții avem pronume. Sunt acele cuvinte pe care le folosim atunci când ne referim la cineva, 
-            fără a le menționa numele de fiecare dată. Majoritatea oamenilor folosesc {/el=„el/lui”} și 
-            {/ea=„ea/ei”}, așadar avem tendința să presupunem care dintre acestea ar trebui folosite, 
+            Cu toții avem pronume. Sunt acele cuvinte pe care le folosim atunci când ne referim la cineva,
+            fără a le menționa numele de fiecare dată. Majoritatea oamenilor folosesc {/el=„el/lui”} și
+            {/ea=„ea/ei”}, așadar avem tendința să presupunem care dintre acestea ar trebui folosite,
             bazându-ne pe înfățișarea persoanei respective. Însă, nu este așa de simplu…
         - >
-            Genul este complicat. Nu toți „arată” ca genul cu care se identifică. 
-            Unele persoane preferă să li se spună în alte feluri decât ai presupune. 
-            Alții pur și simplu nu se încadrează în categoria de „masculin” sau „feminin” și 
+            Genul este complicat. Nu toți „arată” ca genul cu care se identifică.
+            Unele persoane preferă să li se spună în alte feluri decât ai presupune.
+            Alții pur și simplu nu se încadrează în categoria de „masculin” sau „feminin” și
             preferă un limbaj mai neutru.
         - >
             Acest website te ajută să-i informezi pe ceilalți de pronumele pe care le folosești,
             distribuind un link către anumite exemple contextuale în care îți sunt folosite acestea.
         - >
-            „De ce contează?” – Din simplă decență umană. 
-            Nu i-ai zice Anei „Ștefania” doar pentru că ție îți place mai mult acel nume sau 
+            „De ce contează?” – Din simplă decență umană.
+            Nu i-ai zice Anei „Ștefania” doar pentru că ție îți place mai mult acel nume sau
             pentru că „are față de Ștefania”. Sau chiar dacă <em>ar avea</em> numele „Ștefania” pe
-            certificatul ei de naștere, dar ea îl urăște nespus de mult și preferă numele de „Ana”. 
-            Este aceeași poveste și cu pronumele – dacă dorești să fii politicos, 
-            adresează-te cum se cuvine. Singura diferență este că, de obicei, le cunoaștem numele, 
-            dar nu și pronumele. Suntem obișnuiți să ne prezentăm altora folosindu-ne doar numele, însă nu și pronumele. 
+            certificatul ei de naștere, dar ea îl urăște nespus de mult și preferă numele de „Ana”.
+            Este aceeași poveste și cu pronumele – dacă dorești să fii politicos,
+            adresează-te cum se cuvine. Singura diferență este că, de obicei, le cunoaștem numele,
+            dar nu și pronumele. Suntem obișnuiți să ne prezentăm altora folosindu-ne doar numele, însă nu și pronumele.
             A venit vremea să schimbăm acest lucru!
     pronouns: 'Listă de pronume populare'
     generator:
@@ -76,9 +76,9 @@ pronouns:
         header: 'Orice pronume'
         short: 'oricare'
         description: >
-            Chiar dacă pentru multe persoane este extrem de important ca oamenii 
-            să folosească pronumele potrivite pentru ei, pe alții nu îi deranjează să fie 
-            adresați în orice fel – atâta timp cât îți poți da seama din context despre 
+            Chiar dacă pentru multe persoane este extrem de important ca oamenii
+            să folosească pronumele potrivite pentru ei, pe alții nu îi deranjează să fie
+            adresați în orice fel – atâta timp cât îți poți da seama din context despre
             cine se vorbește.
         options: 'vezi pronumele [share]{/pronume=aici}.'
     others: 'Alte forme'
@@ -203,7 +203,7 @@ terminology:
         romantic_orientation:
             name: 'Orientare romantică'
             description: 'De cine este atrasă o persoană în mod romantic'
-        #tertiary_orientation:
+        # tertiary_orientation:
         attraction:
             name: 'Atracție'
             description: 'De cine este atrasă o persoană în alte feluri'
@@ -345,9 +345,9 @@ faq:
             question: 'Îmi pot schimba pronumele?'
             answer:
                 - >
-                    Nimeni nu trebuie să fie surpins când cineva își schimbă viziunile, stilul, hobby-urile… 
-                    Deci, de ce ar fi ciudat că cineva și-a descoperit o parte a identității sale, 
-                    a început să nu-i mai placă numele său, 
+                    Nimeni nu trebuie să fie surpins când cineva își schimbă viziunile, stilul, hobby-urile…
+                    Deci, de ce ar fi ciudat că cineva și-a descoperit o parte a identității sale,
+                    a început să nu-i mai placă numele său,
                     și-a descoperit o etichetă care i se potrivește mai bine etc.?
         get-used-to:
             question: 'E ciudat că nu mă pot obișnui cu <em>noile mele</em> pronume?'
@@ -429,8 +429,8 @@ faq:
                     Nu.
                 - >
                     Menținerea unei liste de steaguri și etichete este o sarcină epuizantă pentru echipa noastră.
-                    Este și provocătoare din punctul de vedere a filtrării trollilor și a vandalizatorilor. 
-                    Nu vrem să fim poliția identității și nu vrem nici să pierdem tot timpul având grijă de steaguri. 
+                    Este și provocătoare din punctul de vedere a filtrării trollilor și a vandalizatorilor.
+                    Nu vrem să fim poliția identității și nu vrem nici să pierdem tot timpul având grijă de steaguri.
                     Acesta este un proiect legat de limbaj și pronume până la urmă, nu de steaguri.
                     Ele sunt doar un bonus.
                 - >
@@ -503,7 +503,7 @@ faq:
             answer:
                 - >
                     Asta trebuie să fie cea mai cerută funcție de până acuma! 😅
-                    Suntem de acord cu ideea asta, ar ajuta persoanele ce doresc să aiba carduri separate pentru 
+                    Suntem de acord cu ideea asta, ar ajuta persoanele ce doresc să aiba carduri separate pentru
                     uz public și pentru prieteni apropiați.
                     Din păcate, funcția aceasta necesită <em>o groază</em> de schimbări în cod, la fel și testare.
                     Vom încerca s-o prioritizăm, dar neavând timp destul, nu putem promite nicio dată specifică.
@@ -654,7 +654,7 @@ contact:
         version:
             header: 'Creează o nouă versiune lingvistică'
             description: >
-                Instrucțiunile pentru crearea unei noi versiuni lingvistice se află {https://en.pronouns.page/new-version=aici} (în lb. engleză). 
+                Instrucțiunile pentru crearea unei noi versiuni lingvistice se află {https://en.pronouns.page/new-version=aici} (în lb. engleză).
                 Înainte de a te apuca, te rog {/contact=contactează-ne} pentru a te coordona cu alte persoane ce lucrează la aceeași traducere.
         technical:
             header: 'Trimite un pull request'
@@ -684,9 +684,9 @@ user:
     tokenExpired: 'Încercare expirată. Te rugăm să reîmprospătezi pagina și să încerci din nou.'
     login:
         help: >
-            Pentru a te loga sau pentru a crea un cont, 
-            poți folosi ori butoanele de rețele de socializare, 
-            ori să-ți introduci emailul în câmpul de mai jos, 
+            Pentru a te loga sau pentru a crea un cont,
+            poți folosi ori butoanele de rețele de socializare,
+            ori să-ți introduci emailul în câmpul de mai jos,
             iar apoi să confirmi folosind codul pe care l-ai primit pe email.
         placeholder: 'Email (sau numele de utilizator, dacă te-ai înregistrat deja)'
         action: 'Loghează-te'
@@ -903,13 +903,13 @@ profile:
     circles:
         header: 'Cercul meu'
         info: >
-            În acest câmp îți poți menționa <strong>persoanele cele mai apropiate</strong> 
-            cu tot cu informații despre ce cuvinte folosești pentru a-i descrie 
+            În acest câmp îți poți menționa <strong>persoanele cele mai apropiate</strong>
+            cu tot cu informații despre ce cuvinte folosești pentru a-i descrie
             (de ex: „iubit” / „iubită” / „partenerix”). Nu suntem o platformă socială,
-            aceasta <strong>nu este o listă de urmăritori/prieteni</strong>, 
-            de aceea lungimea listei acesteia este destul de limitată. 
-            Ține minte că persoanele pe care le menționezi <strong>vor putea vedea acest lucru</strong> – 
-            și te-ar putea raporta pentru hărțuire, dacă decizi să spui lucruri negative despre dânșii. 
+            aceasta <strong>nu este o listă de urmăritori/prieteni</strong>,
+            de aceea lungimea listei acesteia este destul de limitată.
+            Ține minte că persoanele pe care le menționezi <strong>vor putea vedea acest lucru</strong> –
+            și te-ar putea raporta pentru hărțuire, dacă decizi să spui lucruri negative despre dânșii.
             Dacă o conexiune în cercul tău este reciprocă, va fi marcată cu [s:shield-check].
         relationship: 'Relație (ex: „partener”, „cea mai bună prietenă”)'
         mutual: 'Conexiunea aceasta este reciprocă'
@@ -1031,7 +1031,7 @@ terms:
     header: 'Termeni și Condiții'
     lastUpdate: 'Actualizat ultima oară la data de'
     consent: 'Creându-ți un cont, accepți {/termeni=Termenii și Condițiile}.'
-    #you can either leave the terms untranslated, or translate it and include the following disclaimer:
+    # you can either leave the terms untranslated, or translate it and include the following disclaimer:
     translationDisclaimer: >
         Această pagină este o traducere auxiliară.
         Singura versiune legală a Termenilor este cea în limba engleză, aflată
@@ -1574,7 +1574,7 @@ calendar:
         zero_discrimination_day: 'Ziua Zero Discriminări'
         arospec_week: 'Săptămâna Conștientizării {/terminologie#spectrul%20aromantic=Spectrului Aromantic}'
         arospec_week___timeDescription: 'în toată săptămâna începând Duminica după Valentine''s Day'
-        asexual_week: 'Săptămâna Conștientizării {/terminologie#asexual=Asexualității}'  # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
+        asexual_week: 'Săptămâna Conștientizării {/terminologie#asexual=Asexualității}' # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
         asexual_week___timeDescription: 'în ultima săptămână completă din Octombrie (începând Duminica)'
         bisexual_week: 'Săptămâna Conștientizării {/terminologie#bisexual=Bisexualității}'
         pronouns_day: 'Ziua Pronumelor'
@@ -1665,7 +1665,7 @@ calendar:
         omnisexual_awareness_day: 'Ziua Conștientizării {/terminologie#omnisexual=Omnisexualilor}'
         hiv_is_not_a_crime: '{https://www.hivisnotacrime-etaf.org/=Ziua Conștientizării că HIV-ul nu este o Crimă}'
         trans_flag_day: '{https://twitter.com/hrc/status/1296122309036650497=Ziua Steagului Trans}'
-        alan_turing_day: 'Ziua Alan Turing' #???
+        alan_turing_day: 'Ziua Alan Turing' # ???
         nonbinary_kids_day: 'Ziua Copiilor {/terminologie#non-binar=Non-binari}'
         masc_lesbian_week: '{https://twitter.com/MascLesWeek=Săptămâna Vizibilității și a Conștientizării Lesbianelor Masculine}'
         masc_lesbian_day: '{https://twitter.com/MascLesWeek=Ziua Vizibilității și a Conștientizării Lesbianelor Masculine}'

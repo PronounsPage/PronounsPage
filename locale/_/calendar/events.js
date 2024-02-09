@@ -100,7 +100,7 @@ export default [
     // http://www.arospecweek.org/about-asaw/
     new Event('arospec_week', 'Aromantic', 2, week(function* (monthDays) {
         let started = false;
-        for (let d of monthDays) {
+        for (const d of monthDays) {
             if (!started && d.day > 14 && d.dayOfWeek === 7) {
                 started = true;
             }
@@ -114,7 +114,7 @@ export default [
     // https://aceweek.org/stories/ace-week-dates
     new Event('asexual_week', 'Asexual', 10, week(function* (monthDays) {
         let started = false;
-        for (let d of monthDays) {
+        for (const d of monthDays) {
             if (!started && d.day >= 19 && d.dayOfWeek === 7) {
                 started = true;
             }
@@ -126,7 +126,7 @@ export default [
 
     // https://www.glaad.org/biweek2021
     new Event('bisexual_week', 'Bisexual', 9, week(function* (monthDays) {
-        for (let d of monthDays) {
+        for (const d of monthDays) {
             if (d.day >= 16 && d.day <= 22) {
                 yield d;
             }
@@ -137,7 +137,7 @@ export default [
     // https://pronounsday.org/
     new Event('pronouns_day', null, 10, function* (monthDays) {
         let wednesdays = 0;
-        for (let d of monthDays) {
+        for (const d of monthDays) {
             if (d.dayOfWeek === 3) {
                 wednesdays++;
                 if (wednesdays === 3) {
@@ -150,7 +150,7 @@ export default [
 
     // https://www.glaad.org/transweek
     new Event('trans_week', 'Transgender', 11, week(function* (monthDays) {
-        for (let d of monthDays) {
+        for (const d of monthDays) {
             if (d.day >= 13 && d.day <= 19) {
                 yield d;
             }
@@ -159,7 +159,7 @@ export default [
 
     // first Sunday of November
     new Event('trans_parent_day', 'Transgender', 11, week(function* (monthDays) {
-        for (let d of monthDays) {
+        for (const d of monthDays) {
             if (d.dayOfWeek === 7) {
                 yield d;
                 return;
@@ -170,9 +170,9 @@ export default [
     // full week (Mon-Sun) containing Nonbinary Day
     new Event('nonbinary_week', 'Nonbinary', 7, week(function* (monthDays) {
         let buffer = [];
-        for (let d of monthDays) {
+        for (const d of monthDays) {
             if (d.day >= 14) {
-                for (let dd of buffer) {
+                for (const dd of buffer) {
                     yield dd;
                 }
                 buffer = [];
@@ -190,7 +190,7 @@ export default [
     // on the second Sunday in July
     new Event('lesbian_aunts_day', 'Lesbian', 7, function* (monthDays) {
         let sundays = 0;
-        for (let d of monthDays) {
+        for (const d of monthDays) {
             if (d.dayOfWeek === 7) {
                 sundays++;
                 if (sundays === 2) {
@@ -204,7 +204,7 @@ export default [
     // on the second Sunday in August
     new Event('gay_uncles_day', 'Gay_', 8, function* (monthDays) {
         let sundays = 0;
-        for (let d of monthDays) {
+        for (const d of monthDays) {
             if (d.dayOfWeek === 7) {
                 sundays++;
                 if (sundays === 2) {
@@ -219,7 +219,7 @@ export default [
     // https://www.candlelightmemorial.org/
     new Event('aids_memorial', '_red-ribbon', 5, function* (monthDays) {
         let sundays = 0;
-        for (let d of monthDays) {
+        for (const d of monthDays) {
             if (d.dayOfWeek === 7) {
                 sundays++;
                 if (sundays === 3) {
@@ -234,7 +234,7 @@ export default [
     new Event('health_week', 'LGBTQ', 3, week(function* (monthDays) {
         let prevBuffer = [];
         let buffer = [];
-        for (let d of monthDays) {
+        for (const d of monthDays) {
             if (d.dayOfWeek <= 5) {
                 buffer.push(d);
             }
@@ -249,9 +249,9 @@ export default [
     new Event('lesbian_visibility_week', 'Lesbian', 4, week(function* (monthDays) {
         let buffer = [];
         const ret = [];
-        for (let d of monthDays) {
+        for (const d of monthDays) {
             if (d.day >= 26) {
-                for (let dd of buffer) {
+                for (const dd of buffer) {
                     ret.push(dd);
                 }
                 buffer = [];
@@ -267,14 +267,14 @@ export default [
 
         let i = 1;
         while (ret.length < 7) {
-            ret.push(new Day(ret[0].year, 5, i++))
+            ret.push(new Day(ret[0].year, 5, i++));
         }
         yield* ret;
     }), EventLevel.Week, ['lesbian']),
 
     // first Sunday of May
     new Event('family_equality_day', '_hrc', 5, function* (monthDays) {
-        for (let d of monthDays) {
+        for (const d of monthDays) {
             if (d.dayOfWeek === 7) {
                 yield d;
                 return;
@@ -285,7 +285,7 @@ export default [
     // third week of February
     new Event('black_queer_week', 'Progress Pride', 2, week(function* (monthDays) {
         const weeks = [];
-        for (let d of monthDays) {
+        for (const d of monthDays) {
             if (d.dayOfWeek === 1) {
                 weeks.push([]);
             }
@@ -300,18 +300,18 @@ export default [
     // from the second to the third Saturday of October (inclusive)
     new Event('hate_crime_awareness_week', null, 10, function* (monthDays) {
         let saturdays = 0;
-        for (let d of monthDays) {
+        for (const d of monthDays) {
             if (d.dayOfWeek === 6) {
                 saturdays++;
             }
-            if (saturdays === 2 || (saturdays === 3 && d.dayOfWeek === 6)) {
+            if (saturdays === 2 || saturdays === 3 && d.dayOfWeek === 6) {
                 yield d;
             }
         }
     }, EventLevel.Week, ['homophobia', 'transphobia', 'biphobia']),
 
     new Event('genderfluid_week', 'Genderfluid', 10, week(function* (monthDays) {
-        for (let d of monthDays) {
+        for (const d of monthDays) {
             if (d.day >= 17 && d.day <= 24) {
                 yield d;
             }
@@ -319,7 +319,7 @@ export default [
     }), EventLevel.Week, ['genderfluid']),
 
     new Event('pan_week', 'Pansexual', 12, week(function* (monthDays) {
-        for (let d of monthDays) {
+        for (const d of monthDays) {
             if (d.day >= 6) {
                 yield d;
             }
@@ -328,7 +328,7 @@ export default [
 
     // first Sunday of December
     new Event('parents_day', '_hrc', 12, function* (monthDays) {
-        for (let d of monthDays) {
+        for (const d of monthDays) {
             if (d.dayOfWeek === 7) {
                 yield d;
                 return;
@@ -340,7 +340,7 @@ export default [
     new Event('transition_week', 'Transgender', 1, function* (monthDays) {
         let lastFullWeek = [];
         let currentWeek = [];
-        for (let d of monthDays) {
+        for (const d of monthDays) {
             if (d.dayOfWeek === 1) {
                 lastFullWeek = currentWeek;
                 currentWeek = [];
@@ -356,7 +356,7 @@ export default [
 
     // --- one-off events ---
     new Event('deaf_awareness_week', 'Progress Pride', 4, function* (monthDays) {
-        for (let d of monthDays) {
+        for (const d of monthDays) {
             if (d.day >= 11 && d.day <= 17 && d.year === 2021) {
                 yield d;
             }
@@ -364,7 +364,7 @@ export default [
     }, EventLevel.Week, ['progress pride']),
 
     new Event('deaf_awareness_week', 'Progress Pride', 4, function* (monthDays) {
-        for (let d of monthDays) {
+        for (const d of monthDays) {
             if (d.day >= 4 && d.day <= 10 && d.year === 2022) {
                 yield d;
             }

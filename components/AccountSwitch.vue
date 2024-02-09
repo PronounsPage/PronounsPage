@@ -2,19 +2,26 @@
     <div v-if="accounts !== undefined && (minimumCount === null || Object.keys(accounts).length >= minimumCount)">
         <div class="card">
             <div class="card-body d-flex flex-column flex-lg-row">
-                <button v-for="account in accounts"
-                        class="m-1 btn btn-outline-primary border-0"
-                        @click="switchAccount(account.token)"
-                        :disabled="$user() && account.account.username === $user().username">
-                    <Avatar :user="account.account" dsize="3rem"/>
-                    <p class="mb-0">@{{ account.account.username }}</p>
-                </button>
-                <button v-if="Object.keys(accounts).length < 5"
-                        class="m-1 btn btn-outline-primary border-0 btn-sm"
-                        @click="addAccount"
+                <button
+                    v-for="account in accounts"
+                    class="m-1 btn btn-outline-primary border-0"
+                    :disabled="$user() && account.account.username === $user().username"
+                    @click="switchAccount(account.token)"
                 >
-                    <Icon v="plus-circle" size="3"/>
-                    <p class="mb-0"><T>user.accountSwitch.add</T></p>
+                    <Avatar :user="account.account" dsize="3rem" />
+                    <p class="mb-0">
+                        @{{ account.account.username }}
+                    </p>
+                </button>
+                <button
+                    v-if="Object.keys(accounts).length < 5"
+                    class="m-1 btn btn-outline-primary border-0 btn-sm"
+                    @click="addAccount"
+                >
+                    <Icon v="plus-circle" size="3" />
+                    <p class="mb-0">
+                        <T>user.accountSwitch.add</T>
+                    </p>
                 </button>
             </div>
         </div>
@@ -25,11 +32,11 @@
 </template>
 
 <script>
-import {mapState} from "vuex";
+import { mapState } from 'vuex';
 
 export default {
     props: {
-        minimumCount: { type: Number, 'default': null },
+        minimumCount: { type: Number, default: null },
         helper: { type: Boolean },
     },
     computed: {
@@ -38,7 +45,9 @@ export default {
         ]),
     },
     mounted() {
-        if (!process.client) { return; }
+        if (!process.client) {
+            return;
+        }
 
         this.$accounts();
 
@@ -53,15 +62,15 @@ export default {
         },
         addAccount() {
             this.$setToken(null);
-            this.$router.push(`/${this.config.user.route}`);
+            this.$router.push(`/${this.$config.user.route}`);
             setTimeout(() => window.location.reload(), 300);
         },
         async validateAccounts() {
-            for (let [username, {token}] of Object.entries(this.accounts)) {
+            for (const [username, { token }] of Object.entries(this.accounts)) {
                 try {
-                    const user = await this.$axios.$get(`/user/current?no_cookie`, {
+                    const user = await this.$axios.$get('/user/current?no_cookie', {
                         headers: {
-                            authorization: 'Bearer ' + token,
+                            authorization: `Bearer ${token}`,
                         },
                     });
                     if (!user || user.username !== username) {
@@ -73,6 +82,6 @@ export default {
                 }
             }
         },
-    }
-}
+    },
+};
 </script>

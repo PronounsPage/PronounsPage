@@ -1,5 +1,3 @@
-import translator from './translator.js';
-
 export const contact = {
     all: {
         email: {
@@ -14,8 +12,8 @@ export const contact = {
             url: 'mailto:kontakt@zaimki.pl',
             headline: 'kontakt@zaimki.pl',
         },
-    }
-}
+    },
+};
 
 export const socialLinks = {
     all: {
@@ -80,9 +78,9 @@ export const socialLinks = {
             icon: 'shopping-bag',
             url: 'https://shop.pronouns.page',
             headline: 'shop.pronouns.page',
-        }
+        },
     },
-}
+};
 
 export const COLOURS = {
     mastodon: '#3188d4',
@@ -103,40 +101,44 @@ export const COLOURS = {
     email: '#18b089',
     faq: '#C71585',
     workshops: '#C71585',
-}
+};
 
 const AVATARS = {
-    'all': 'pronounspage.png',
-    'polish': 'neutratywy.png',
-    'calendar': 'calendarqueer.png',
-}
+    all: 'pronounspage.png',
+    polish: 'neutratywy.png',
+    calendar: 'calendarqueer.png',
+};
 
-const supportLinks = {
-    all: {
-        bank: {
-            icon: 'money-check-alt',
-            url: 'https://bunq.me/PronounsPage',
-            headline: translator.translate('support.bankAccount'),
-            // tooltip: translator.translate('support.bankAccountOwner'),
+const supportLinks = (translator) => {
+    return {
+        all: {
+            bank: {
+                icon: 'money-check-alt',
+                url: 'https://bunq.me/PronounsPage',
+                headline: translator.translate('support.bankAccount'),
+                // tooltip: translator.translate('support.bankAccountOwner'),
+            },
+            kofi: {
+                icon: 'coffee',
+                url: 'https://ko-fi.com/radajezykaneutralnego',
+                headline: 'Ko-Fi',
+            },
+            paypal: {
+                icon: 'paypal',
+                iconSet: 'b',
+                url: 'https://paypal.me/RJNeutralnego',
+                headline: 'PayPal',
+            },
         },
-        kofi: {
-            icon: 'coffee',
-            url: 'https://ko-fi.com/radajezykaneutralnego',
-            headline: 'Ko-Fi',
-        },
-        paypal: {
-            icon: 'paypal',
-            iconSet: 'b',
-            url: 'https://paypal.me/RJNeutralnego',
-            headline: 'PayPal',
-        },
-    }
-}
+    };
+};
 
 function* getLink(links, group) {
     const featureLinks = links[group] || {};
-    for (let key in featureLinks) {
-        if (!featureLinks.hasOwnProperty(key)) { continue; }
+    for (const key in featureLinks) {
+        if (!featureLinks.hasOwnProperty(key)) {
+            continue;
+        }
         let avatar = AVATARS[group];
         if (featureLinks[key].url.startsWith('mailto:')) {
             avatar = null;
@@ -150,15 +152,15 @@ function* getLink(links, group) {
     }
 }
 
-export function* getContactLinks(config) {
+export function* getContactLinks(config, translator) {
     if (config.faq.enabled) {
         yield {
             url: `/${config.faq.route}`,
             icon: 'map-marker-question',
             headline: translator.translate('faq.headerLong'),
             group: 'all',
-            colour: COLOURS['faq'],
-        }
+            colour: COLOURS.faq,
+        };
     }
     if (config.workshops.enabled) {
         yield {
@@ -186,6 +188,6 @@ export function* getSocialLinks(config) {
     yield* getLink(socialLinks, 'shop');
 }
 
-export function* getSupportLinks(config) {
-    yield* getLink(supportLinks, 'all');
+export function* getSupportLinks(translator) {
+    yield* getLink(supportLinks(translator), 'all');
 }

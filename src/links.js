@@ -9,7 +9,7 @@ export const normaliseUrl = (url) => {
     } catch {
         return null;
     }
-}
+};
 
 export class LinkAnalyser {
     async analyse(url) {
@@ -17,8 +17,8 @@ export class LinkAnalyser {
         let $document;
         try {
             const controller = new AbortController();
-            const timeout = setTimeout(() => controller.abort(), 10000);
-            const htmlString = await (await fetch(url, {signal: controller.signal})).text();
+            setTimeout(() => controller.abort(), 10000);
+            const htmlString = await (await fetch(url, { signal: controller.signal })).text();
             $document = new JSDOM(htmlString, { virtualConsole: new VirtualConsole() });
         } catch (e) {
             return {
@@ -34,15 +34,19 @@ export class LinkAnalyser {
             relMe: await this._findRelMe($document),
             favicon: favicon ? favicon.toString() : null,
             nodeinfo: await this._fetchNodeInfo(url),
-        }
+        };
     }
 
     async _findRelMe($document) {
         const links = new Set();
-        for (let $el of $document.window.document.querySelectorAll('[rel=me]')) {
-            if (!['A', 'LINK'].includes($el.tagName)) { continue; }
+        for (const $el of $document.window.document.querySelectorAll('[rel=me]')) {
+            if (!['A', 'LINK'].includes($el.tagName)) {
+                continue;
+            }
             const link = ($el.attributes.value || $el.attributes.href)?.value;
-            if (!link) { continue; }
+            if (!link) {
+                continue;
+            }
 
             links.add(link);
         }
@@ -50,9 +54,11 @@ export class LinkAnalyser {
     }
 
     async _findFavicon(url, $document) {
-        for (let $el of $document.window.document.querySelectorAll('link[rel="icon"], link[rel="shortcut icon"], link[rel="mask-icon"]')) {
+        for (const $el of $document.window.document.querySelectorAll('link[rel="icon"], link[rel="shortcut icon"], link[rel="mask-icon"]')) {
             const link = $el.attributes.href?.value;
-            if (!link) { continue; }
+            if (!link) {
+                continue;
+            }
 
             return new URL(link, url);
         }
@@ -60,8 +66,8 @@ export class LinkAnalyser {
         try {
             const fallback = new URL('/favicon.ico', url);
             const controller = new AbortController();
-            const timeout = setTimeout(() => controller.abort(), 1000);
-            const res = await fetch(fallback, {signal: controller.signal});
+            setTimeout(() => controller.abort(), 1000);
+            const res = await fetch(fallback, { signal: controller.signal });
             if (res.ok) {
                 return fallback;
             }
@@ -73,9 +79,13 @@ export class LinkAnalyser {
     async _fetchNodeInfo(url) {
         try {
             const res = await fetch(new URL('/.well-known/nodeinfo', url));
-            if (res.status !== 200) { return null; }
+            if (res.status !== 200) {
+                return null;
+            }
             const link = (await res.json())?.links?.[0]?.href;
-            if (!link) { return null; }
+            if (!link) {
+                return null;
+            }
 
             return await (await fetch(new URL(link, url))).json();
         } catch {

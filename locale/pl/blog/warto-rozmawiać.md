@@ -102,7 +102,7 @@ ale można też wrzucić w wyszukiwarkę „prof. bralczyk osoby niebinarne”
 albo „rada języka polskiego byłom zrobiłoś” i przeczytać,
 co te osoby eksperckie mają do powiedzenia w temacie
 (hint: [tutaj opinia prof. Bralczyka](https://ksiazki.wp.pl/w-tvp-wysmiewali-osoby-niebinarne-profesor-bralczyk-rozumie-dlaczego-6616979703601760a),
-[a tutaj RJP](https://rjp.pan.pl/index.php?option=com_content&view=article&id=317:byom-byo&catid=44&Itemid=208);
+[a tutaj RJP](https://web.archive.org/web/20231127162243/https://rjp.pan.pl/index.php?option=com_content&view=article&id=317:byom-byo&catid=44&Itemid=208);
 cytujemy je również u siebie, na podstronie [<span class="fal fa-vial"></span> Nauka](/nauka)).
 W studiach telewizyjnych można nastawiać przeciwko sobie oprawców i ofiary, jak w jakiejś uwspółcześnionej wersji walk gladiatorskich,
 a można też przestać dawać atencję księdzom Oko wyzywającym osoby homoseksualne od pedofilów,

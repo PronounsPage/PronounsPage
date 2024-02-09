@@ -1,5 +1,5 @@
 import { mapState } from 'vuex';
-import zhConverter from "zh_cn_zh_tw";
+import zhConverter from 'zh_cn_zh_tw';
 import futurus from 'avris-futurus';
 import { escapeHtml } from '../src/helpers.js';
 
@@ -11,22 +11,39 @@ export default {
     },
     methods: {
         handleSpelling(str) {
-            if (this.config.locale === 'zh' && this.spelling === 'simplified') {
+            if (this.$config.locale === 'zh' && this.spelling === 'simplified') {
                 return zhConverter.convertToSimplifiedChinese(str);
             }
 
-            if (this.config.locale === 'pl' && this.spelling === 'futurysci') {
+            if (this.$config.locale === 'pl' && this.spelling === 'futurysci') {
                 return futurus.futuriseText(str);
             }
 
-            if (this.config.locale === 'tok' && this.spelling === 'sitelen') {
-                return '<span class="sitelen">' + str + '</span>';
+            if (this.$config.locale === 'en' && this.spelling === 'shavian') {
+                if (typeof window === 'undefined' || !window.toShavian) {
+                    this.setSpelling(''); // dependencies not loaded, disable
+                    return str;
+                }
+
+                const shavian = str.replace(/(<[^>]*>)|([^<]+)/g, (match, htmlTag, text) => {
+                    if (htmlTag) {
+                        return htmlTag;
+                    }
+
+                    return window.toShavian(text);
+                });
+
+                return `<span class="shavian">${shavian}</span>`;
+            }
+
+            if (this.$config.locale === 'tok' && this.spelling === 'sitelen') {
+                return `<span class="sitelen">${str}</span>`;
             }
 
             return str;
         },
         convertName(name) {
-            if (this.config.locale === 'tok') {
+            if (this.$config.locale === 'tok') {
                 const m = name.match(/^jan (.+?) \(((?:[mnptkswlj]?[iueoa][mn]? ?)+)\)$/i);
                 if (!m) {
                     return escapeHtml(name);
@@ -41,5 +58,9 @@ export default {
 
             return escapeHtml(name);
         },
+        setSpelling(spelling) {
+            this.$store.commit('setSpelling', spelling);
+            this.$cookies.set('spelling', this.$store.state.spelling);
+        },
     },
-}
+};

@@ -452,7 +452,7 @@ user:
     headerLong: 'Votre compte'
     tokenExpired: 'Le token a expiré. Rafraîchissez la page et réessayez s’il vous plaît.'
     login:
-        help:  'Pour vous connecter ou créer un compte vous pouvez soit utiliser les options de connexion de réseaux sociaux, soit utiliser votre adresse mail dans le formulaire ci-dessous, puis confirmer avec le code que vous recevrez dans votre boîte mail.'
+        help: 'Pour vous connecter ou créer un compte vous pouvez soit utiliser les options de connexion de réseaux sociaux, soit utiliser votre adresse mail dans le formulaire ci-dessous, puis confirmer avec le code que vous recevrez dans votre boîte mail.'
         placeholder: 'Adresse mail(ou nom d’utilisateur si vous êtes déjà inscrit)'
         action: 'Se connecter / S''inscrire'
         emailSent: 'Nous vous <strong>%email%</strong> avons envoyé un mail avec un code à 6 chiffres. Entrez-le ici. Ce code est à usage unique et reste utilisable pendant 15 minutes.'
@@ -718,7 +718,7 @@ terms:
             vigueur le 4 avril 2023 :
 
 privacy:
-    header: 'Politique de confidentialité'  # TODO
+    header: 'Politique de confidentialité' # TODO
 
 admin:
     header: 'Panneau d’administration'
@@ -954,7 +954,7 @@ calendar:
         trans_visibility_day: 'Journée de la visibilité transgenre'
         zero_discrimination_day: 'Journée zéro discrimination'
         arospec_week: 'Semaine de sensibilité au spectre aromantique'
-        asexual_week: 'Semaine de sensibilité à l''asexualité'  # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
+        asexual_week: 'Semaine de sensibilité à l''asexualité' # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
         bisexual_week: 'Semaine de sensibilité à la bisexualité'
         pronouns_day: 'Journée internationale des pronoms'
         trans_week: 'Semaine de sensibilisation trans'
