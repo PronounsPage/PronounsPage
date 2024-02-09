@@ -152,55 +152,15 @@ a jeśli chcecie wesprzeć Tess po męczących przejściach, zajrzyjcie [tutaj](
 
 ---
 
-<div class="row columnist-wall">
-    <div class="col-6 col-lg-4 columnist-column mb-3">
-        <a href="/img-local/blog/drukarz-0.png" target="_blank" rel="noopener">
-            <img src="/img-local/blog/drukarz-0.png" alt="Pytanie w sprawie zamówienia - sztywny transparent | Anna Tess Gołębiowska-Kmieciak | do: biuro Dzień dobry, | nazywam się Anna Tess Gołębiowska, zależy mi na wydruku (najlepiej dwustronnym) w formacie A2 na materiale sztywnym i trwałym, a jednocześnie jak najlżejszym, żeby nadawał się na transparent niesiony przez jedną osobę na marszach. Ideałem byłaby sztywność mniej więcej kartonu i trwałość bannera. Myślę o druku na cienkiej płycie PCV, ale może Państwo poleciliby mi coś lepszego. Od razu mam pytanie, jak wyglądałaby wycena. | Drugie pytanie - czy byłaby szansa na wykonanie w krótkim czasie, tak żebym mogła odebrać wydruk w piątek wieczorem. | Będę wdzięczna za odpowiedź. | Pozdrawiam serdecznie | Anna Tess Gołębiowska"/>
-        </a>
-    </div>
-    <div class="col-6 col-lg-4 columnist-column mb-3">
-        <a href="/img-local/blog/drukarz-1.png" target="_blank" rel="noopener">
-            <img src="/img-local/blog/drukarz-1.png" alt="[zamazane dane] | do: mnie | Dzień dobry, | Idealnym materiałem spełniającym wymienione kryteria jest płyta z polipropylenu kanalikowego. Jest to materiał o wytrzymałości porównywalnej do PCV, a jednocześnie bardzo lekki. Grubość 5mm. Jest podatny na oddziaływanie ciepła, ale nie byłoby to problemem, bo jako transparent nie będzie wystawiony na działanie np. promieni słonecznych 24/7. | Opcje wykonania to sama płyta w cenie [zamazana wycena] netto lub płyta z dodatkowym zabezpieczeniem nadruku laminatem z filtrem UV w cenie [zamazana wycena] netto. | Do cen należy doliczyć 23% podatku VAT. | Wykonanie na piątek po południu jest możliwe, jednak projekt musi być dostarczony i zaakceptowany najpóźniej do jutra do 12:00. | Informacyjnie nadmienię, że drukuję przede wszystkim materiały promocyjno-reklamowe, niekoniecznie „marszowe”. Być może będziemy mieć podobne gusta, być może nie. | [zamazany podpis]"/>
-        </a>
-    </div>
-    <div class="col-6 col-lg-4 columnist-column mb-3">
-        <a href="/img-local/blog/drukarz-2.png" target="_blank" rel="noopener">
-            <img src="/img-local/blog/drukarz-2.png" alt="Anna Tess Gołębiowska-Kmieciak | do: biuro | Dzień dobry, | dziękuję za odpowiedź i wycenę. Obawiam się, że nie rozumiem ostatniego akapitu. Czy mógłby mi Pan wyjaśnić, jaki znaczenie ma Pana gust w wykonaniu tego zlecenia? | Pozdrawiam serdecznie | Anna Tess Gołębiowska"/>
-        </a>
-    </div>
-    <div class="col-6 col-lg-4 columnist-column mb-3">
-        <a href="/img-local/blog/drukarz-3.png" target="_blank" rel="noopener">
-            <img src="/img-local/blog/drukarz-3.png" alt="[zamazane dane] | do: mnie | Witam ponownie, | transparenty z założenia mają jakiś przekaz, jakąś treść. Jeżeli będzie neutralna i oczywiście zaakceptuje Pani wycenę, to przystąpimy do realizacji."/>
-        </a>
-    </div>
-    <div class="col-6 col-lg-4 columnist-column mb-3">
-        <a href="/img-local/blog/drukarz-4.png" target="_blank" rel="noopener">
-            <img src="/img-local/blog/drukarz-4.png" alt="Anna Tess Gołębiowska-Kmieciak | do: biuro | Obawiam się, że nadal nie rozumiem, jakie ma to znaczenie, ale proszę, przesyłam obie strony grafiki. | Jeden załącznik * Przeskanowane przez Gmaila | transparent.zip"/>
-        </a>
-    </div>
-    <div class="col-6 col-lg-4 columnist-column mb-3">
-        <a href="/img-local/blog/drukarz-5.png" target="_blank" rel="noopener">
-            <img src="/img-local/blog/drukarz-5.png" alt="[zamazane dane] | do: mnie | Witam ponownie, | Dopiero teraz miałem możliwość otwarcia załącznika. | Niestety tego się obawiałem. Pani nie rozumie, ale już wyjaśniam – zwyczajnie nie realizuję zleceń materiałów, które uznam za skrajnie lewicowe."/>
-        </a>
-    </div>
-    <div class="col-6 col-lg-4 columnist-column mb-3">
-        <a href="/img-local/blog/drukarz-6.png" target="_blank" rel="noopener">
-            <img src="/img-local/blog/drukarz-6.png" alt="Anna Tess Gołębiowska-Kmieciak | do: biuro | Z przyjemnością dowiem się, co uważa Pan za skrajnie lewicowe na załączonych grafikach 🙂 | Oraz zdaje się, że zapomniał Pan wspomnieć na swojej stronie, że Pana działalność jest dyskryminująca. | Z ciekawości: naprawdę uważa Pan, że uwierzę, że nie miał Pan czasu odpisać i zwlekał zupełnie przypadkiem tak długo, by zablokować nas z szukaniem niedyskryminującej firmy? | Serdecznie dziękuję za szczerość, te screeny będą bardzo pouczające 🙂"/>
-        </a>
-    </div>
-    <div class="col-6 col-lg-4 columnist-column mb-3">
-        <a href="/img-local/blog/drukarz-7.png" target="_blank" rel="noopener">
-            <img src="/img-local/blog/drukarz-7.png" alt="[zamazane dane] | do: mnie | Dzień dobry, | uprzejmie informuję, że w naszym kraju obowiązuje pełna wolność poglądów i przekonań. Pani uwagi wskazują, że nie nie szanuje Pani tych zasad, co jest przejawem totalitaryzmu. | Proszę uprzejmie zachować sobie swoje uwagi dla siebie, gdyż narusza Pani polskie prawo w tym zakresie (Art. 121 kodeksu karnego)!!! | Ostrzegam, że wszelkie próby siania nienawiści spotkają się ze stanowczą reakcją! | [zamazany podpis]"/>
-        </a>
-    </div>
-    <div class="col-6 col-lg-4 columnist-column mb-3">
-        <a href="/img-local/blog/drukarz-8.png" target="_blank" rel="noopener">
-            <img src="/img-local/blog/drukarz-8.png" alt="Anna Tess Gołębiowska-Kmieciak | do: [zamazane dane] | Czy zaktualizował już Pan stronę internetową i poinformował, że dyskryminuje osoby o poglądach innych niż Pańskie, czy nadal zamierza Pan z premedytacją marnować czas osób zainteresowanych usługami drukarkami, nie opowieściami o Pana poglądach?"/>
-        </a>
-    </div>
-    <div class="col-6 col-lg-4 columnist-column mb-3">
-        <a href="/img-local/blog/drukarz-9.png" target="_blank" rel="noopener">
-            <img src="/img-local/blog/drukarz-9.png" alt="[zamazane dane] | do: mnie | Przepraszam uprzejmie, co to ma znaczyć? | O tym, co ma być na stronie decyduje właściciel... | Pani może decydować o swojej stronie, a ja o swojej i na tym zakończmy dyskusję. | [zamazany podpis]"/>
-        </a>
-    </div>
-</div>
+{gallery={
+    "/img-local/blog/drukarz-0.png": "Pytanie w sprawie zamówienia - sztywny transparent | Anna Tess Gołębiowska-Kmieciak | do: biuro Dzień dobry, | nazywam się Anna Tess Gołębiowska, zależy mi na wydruku (najlepiej dwustronnym) w formacie A2 na materiale sztywnym i trwałym, a jednocześnie jak najlżejszym, żeby nadawał się na transparent niesiony przez jedną osobę na marszach. Ideałem byłaby sztywność mniej więcej kartonu i trwałość bannera. Myślę o druku na cienkiej płycie PCV, ale może Państwo poleciliby mi coś lepszego. Od razu mam pytanie, jak wyglądałaby wycena. | Drugie pytanie - czy byłaby szansa na wykonanie w krótkim czasie, tak żebym mogła odebrać wydruk w piątek wieczorem. | Będę wdzięczna za odpowiedź. | Pozdrawiam serdecznie | Anna Tess Gołębiowska",
+    "/img-local/blog/drukarz-1.png": "[zamazane dane] | do: mnie | Dzień dobry, | Idealnym materiałem spełniającym wymienione kryteria jest płyta z polipropylenu kanalikowego. Jest to materiał o wytrzymałości porównywalnej do PCV, a jednocześnie bardzo lekki. Grubość 5mm. Jest podatny na oddziaływanie ciepła, ale nie byłoby to problemem, bo jako transparent nie będzie wystawiony na działanie np. promieni słonecznych 24/7. | Opcje wykonania to sama płyta w cenie [zamazana wycena] netto lub płyta z dodatkowym zabezpieczeniem nadruku laminatem z filtrem UV w cenie [zamazana wycena] netto. | Do cen należy doliczyć 23% podatku VAT. | Wykonanie na piątek po południu jest możliwe, jednak projekt musi być dostarczony i zaakceptowany najpóźniej do jutra do 12:00. | Informacyjnie nadmienię, że drukuję przede wszystkim materiały promocyjno-reklamowe, niekoniecznie „marszowe”. Być może będziemy mieć podobne gusta, być może nie. | [zamazany podpis]",
+    "/img-local/blog/drukarz-2.png": "Anna Tess Gołębiowska-Kmieciak | do: biuro | Dzień dobry, | dziękuję za odpowiedź i wycenę. Obawiam się, że nie rozumiem ostatniego akapitu. Czy mógłby mi Pan wyjaśnić, jaki znaczenie ma Pana gust w wykonaniu tego zlecenia? | Pozdrawiam serdecznie | Anna Tess Gołębiowska",
+    "/img-local/blog/drukarz-3.png": "[zamazane dane] | do: mnie | Witam ponownie, | transparenty z założenia mają jakiś przekaz, jakąś treść. Jeżeli będzie neutralna i oczywiście zaakceptuje Pani wycenę, to przystąpimy do realizacji.",
+    "/img-local/blog/drukarz-4.png": "Anna Tess Gołębiowska-Kmieciak | do: biuro | Obawiam się, że nadal nie rozumiem, jakie ma to znaczenie, ale proszę, przesyłam obie strony grafiki. | Jeden załącznik * Przeskanowane przez Gmaila | transparent.zip",
+    "/img-local/blog/drukarz-5.png": "[zamazane dane] | do: mnie | Witam ponownie, | Dopiero teraz miałem możliwość otwarcia załącznika. | Niestety tego się obawiałem. Pani nie rozumie, ale już wyjaśniam – zwyczajnie nie realizuję zleceń materiałów, które uznam za skrajnie lewicowe.",
+    "/img-local/blog/drukarz-6.png": "Anna Tess Gołębiowska-Kmieciak | do: biuro | Z przyjemnością dowiem się, co uważa Pan za skrajnie lewicowe na załączonych grafikach 🙂 | Oraz zdaje się, że zapomniał Pan wspomnieć na swojej stronie, że Pana działalność jest dyskryminująca. | Z ciekawości: naprawdę uważa Pan, że uwierzę, że nie miał Pan czasu odpisać i zwlekał zupełnie przypadkiem tak długo, by zablokować nas z szukaniem niedyskryminującej firmy? | Serdecznie dziękuję za szczerość, te screeny będą bardzo pouczające 🙂",
+    "/img-local/blog/drukarz-7.png": "[zamazane dane] | do: mnie | Dzień dobry, | uprzejmie informuję, że w naszym kraju obowiązuje pełna wolność poglądów i przekonań. Pani uwagi wskazują, że nie nie szanuje Pani tych zasad, co jest przejawem totalitaryzmu. | Proszę uprzejmie zachować sobie swoje uwagi dla siebie, gdyż narusza Pani polskie prawo w tym zakresie (Art. 121 kodeksu karnego)!!! | Ostrzegam, że wszelkie próby siania nienawiści spotkają się ze stanowczą reakcją! | [zamazany podpis]",
+    "/img-local/blog/drukarz-8.png": "Anna Tess Gołębiowska-Kmieciak | do: [zamazane dane] | Czy zaktualizował już Pan stronę internetową i poinformował, że dyskryminuje osoby o poglądach innych niż Pańskie, czy nadal zamierza Pan z premedytacją marnować czas osób zainteresowanych usługami drukarkami, nie opowieściami o Pana poglądach?",
+    "/img-local/blog/drukarz-9.png": "[zamazane dane] | do: mnie | Przepraszam uprzejmie, co to ma znaczyć? | O tym, co ma być na stronie decyduje właściciel... | Pani może decydować o swojej stronie, a ja o swojej i na tym zakończmy dyskusję. | [zamazany podpis]",
+}}
