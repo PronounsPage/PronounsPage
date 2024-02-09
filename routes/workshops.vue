@@ -9,9 +9,9 @@
             <T>workshops.content</T>
         </section>
 
-        <a :href="`mailto:${config.workshops.email}`" target="_blank" class="btn btn-primary w-100">
+        <a :href="`mailto:${$config.workshops.email}`" target="_blank" class="btn btn-primary w-100">
             <Icon v="envelope"/>
-            {{ config.workshops.email }}
+            {{ $config.workshops.email }}
         </a>
 
         <Separator icon="heart"/>
