@@ -122,6 +122,9 @@ sources:
         extra: 'Weitere Info (Übersetzer*in, Name der Zeitung, …)'
         year: 'Erscheinungsjahr (der deutschen Version)'
         fragments: 'Fragmente'
+        fragmentsInfo: >
+            Du kannst relevante Pronomen durch eckige Klammern markieren:
+            „Kannst du \[\[denen]] bitte Bescheid geben, dass \[\[dey]] heute \[\[deren]] Trinkflasche vergessen hat?“
         comment: 'Kommentar'
         link: 'Link zum Inhalt'
         thanks: 'Danke für deinen Beitrag!'
@@ -397,6 +400,10 @@ english: ~
 contact:
     header: 'Kontakt'
     authors: 'Autor*innen der Website'
+    groups:
+        all: ''
+        calendar: 'Bot für den Queeren Kalender'
+        shop: 'Merch'
     language: >
         Wir sind ein internationales Team - die Personen, die eine bestimmte Sprachversion erstellt haben, sind
         möglicherweise nicht dieselben, die deine Nachricht lesen werden. Daher würden wir es begrüßen, wenn du uns in
@@ -490,6 +497,9 @@ user:
     header: 'Account'
     headerLong: 'Dein Account'
     tokenExpired: 'Der Code ist abgelaufen. Bitte aktualisiere die Website und versuche es erneut.'
+    tooManyAttempts: >
+        Zu viele Versuche. Zugriff zu deinem Konto wurde vorübergehend gesperrt.
+        Bitte versuche es später erneut.
     login:
         help: 'Um sich anzumelden oder ein Konto zu erstellen, kannst du entweder die Schaltflächen in den sozialen Medien verwenden oder deine Mailadresse in das unten stehende Feld eingeben und dann den Code bestätigen, den du in deiner Mailbox erhalten hast.'
         placeholder: 'Mailadresse (oder Username, falls du schon registriert bist)'
@@ -604,7 +614,7 @@ profile:
         info: >
             Die Links, die öffentlich in dem Profil gelistet sind, werden mit dem Schildsymbol gekennzeichnet,
             wenn sie durch Anmeldung mit dem angegebenen Authentifizierungsanbieter verifiziert werden,
-            oder durch ein <code>rel="me"</code>-Tag, das zurück auf die Visitenarte zeigt.
+            oder durch ein <code>rel="me"</code>-Tag, das zurück auf die Visitenkarte zeigt.
             Unsere Links enthalten auch ein <code>rel="me"</code>-Tag, damit externe Websites deine Visitenkarte auch umgekehrt verifizieren können.
     column: 'Spalte'
     opinions:
@@ -636,7 +646,7 @@ profile:
             invalidOpinion: 'Ausgewähltes Symbol wurde ist nicht in der Legende definiert'
         custom: 'Benutzerdefiniert:'
     expendableList:
-        more: '… und %count% more Einträge'
+        more: '… und %count% weitere Einträge'
         show: '(klicke hier zum Zeigen)'
     list: 'Deine Visitenkarten'
     init: 'Eine Visitenkarte erstellen'
@@ -931,6 +941,9 @@ ban:
     terms: 'Gebrochene Regelpunkte (erforderlich)'
     action: 'Diese Person sperren'
     confirm: 'Bist du sicher, die Person @%username% zu sperren?'
+    confirmUnban: >
+        Bist du sicher, die Sperre für die Person @%username% aufzuheben?
+        Beachte bitte, dass solche Fälle meistens eine Diskussion auf Discord wert sind
     header: 'Du wurdest gesperrt. Dein Profil kann nicht mehr angesehen werden.'
     banned: 'gesperrt'
     termsIntro: 'Gemäß unserer {/bedingungen=Nutzungsbedingungen}'
@@ -1061,6 +1074,379 @@ flags:
     Two_Spirit: 'Two-Spirit'
     Xenogender: 'Xenogeschlechtlich'
 
+flags_alt:
+    -de-Gay: >
+        Eine rechteckige Flagge mit sechs gleichbreiten, horizontalen Streifen:
+        Rot, Orange, Gelb, Grün, Blau und Violett.
+    -Drag: >
+        Eine rechteckige Flagge mit drei gleichbreiten, vertikalen Streifen: Lila, Weiß und Blau;
+        Emblem auf dem weißen Feld: eine pinke Krone mit drei spitzen Enden.
+    _black-ribbon: 'Eine schwarze Schleife'
+    _Butch: >
+        Eine rechteckige Flagge mit sieben gleichbreiten, horizontalen Streifen,
+        die einen Farbverlauf von dunkelblau oben über weiß in der Mitte zu violett unten bilden.
+    _hrc: 'Ein quadratisches Logo mit rotem Hintegrund und einem pinken Gleichheitszeichen „=“'
+    _law: 'Ein Paragrafenzeichen: „§“'
+    _mspec_lesbians: >
+        Eine rechteckige Flagge mit fünf gleichbreiten, horizontalen Streifen:
+        Rosa, Magenta, Violett, Blau und Petrol.
+    _red-ribbon: 'Eine rote Schleife'
+    _sex-work: 'Ein offener, roter Schirm'
+    _Unlabelled: >
+        Eine rechteckige Flagge mit vier gleichbreiten, horizontalen Streifen:
+        Hellgrün, Weiß, Hellblau und Hellorange
+    _yellow-ribbon: 'Eine gelbe Schleife'
+    _zaimki: 'Logo von pronouns.page: zwei stilisierte Buchstaben „P“, das erste um 180° gedrecht'
+    Abroromantic: >
+        Eine rechteckige Flagge mit fünf gleichbreiten, horizontalen Streifen:
+        Grün, Pfefferminzgrün, Weiß, Rosa, Rosarot;
+        innerhalb einer Herzform in der Mitte sind die Farben kräftiger und außerhalb gedämpft.
+    Abrosexual: >
+        Eine rechteckige Flagge mit fünf gleichbreiten, horizontalen Streifen:
+        Grün, Pfefferminzgrün, Weiß, Rosa, Rosarot.
+    Achillean: >
+        Eine rechteckige Flagge mit drei gleichbreiten, horizontalen Streifen.
+        Der obere und untere Streifen sind jeweils hellblau, der mittlere ist weiß.
+        Im Zentrum ist eine hellgrüne Blüte mit zwei grünen Blättern an jeder Seite.
+    Agender: >
+        Eine rechteckige Flagge mit sieben gleichbreiten, horizontalen Streifen:
+        Schwarz, Grau, Weiß, Lindgrün, Weiß, Grau, Schwarz.
+    Alloromantic_Asexual: >
+        Eine rechteckige Flagge mit vier gleichbreiten, horizontalen Streifen:
+        Rot, Hellrot, Weiß, Dunkelviolett.
+    Ambiamorous: >
+        Eine rechteckige Flagge mit drei gleichbreiten, horizontalen Streifen,
+        die einen Farbverlauf von blau oben über schwarz in der Mitte zu rot unten bilden.
+        Im Zentrum ist in weiß der griechische Buchstabe „Alpha“: „α“.
+    Ambiamorous_: >
+        Eine rechteckige Flagge mit drei gleichbreiten, horizontalen Streifen: Hellblau, Schwarz, Hellrot.
+        Der obere und untere Streifen werden jeweils kräftiger wenn sie näher am mittleren Streifen sind.
+        Im Zentrum ist in weiß der griechische Buchstabe „Alpha“: „α“.
+    Anarcha-Queer: 'Eine rechteckige Flagge die in der Diagonale geteilt ist; oben links pink, unten rechts schwarz.'
+    Androgyne: 'Eine rechteckige Flagge mit drei gleichbreiten vertikalen Streifen: Magenta, Lila und Blau.'
+    Androsexual: 'Eine rechteckige Flagge mit drei gleichbreiten, horizontalen Streifen: Blau, Braun und Lila.'
+    Aporagender: >
+        Eine rechteckige Flagge mit fünf gleichbreiten, horizontalen Streifen:
+        Pink, Lila, Gelb, Lila und Hellblau.
+    Archaeopronouns: >
+        Eine rechteckige Flagge mit drei horizontalen Streifen: Grau, Weiß und Orange.
+        Der obere und untere Streifen sind jeweils gleichbreit, der mittlere ist schmaler.
+    Aroace: >
+        Eine rechteckige Flagge mit fünf gleichbreiten, horizontalen Streifen:
+        Orange, Gelb, Weiß, Cyan und Dunkelblau.
+    Aromantic: >
+        Eine rechteckige Flagge mit fünf gleichbreiten, horizontalen Streifen:
+        Grün, Hellgrün, Weiß, Grau und Schwarz.
+    Aromantic_Allosexual: >
+        Eine rechteckige Flagge mit fünf gleichbreiten, horizontalen Streifen:
+        Grün, Hellgrün, Weiß, Gelb und Orange.
+    Asexual: >
+        Eine rechteckige Flagge mit vier gleichbreiten, horizontalen Streifen:
+        Schwarz, Grau, Weiß und Violett.
+    Autigender: >
+        Eine rechteckige Flagge mit fünf gleichbreiten, horizontalen Streifen,
+        die einen Farbverlauf von grün oben zu dunkelgrün unten bilden.
+        Im Zentrum ist ein schwarzes Unendlichkeitssymbol: „∞“.
+    Bear: >
+        Eine rechteckige Flagge mit sieben gleichbreiten, horizontalen Streifen:
+        Braun, Orange, Gelb, Hellgelb, Weiß, Grau und Schwarz;
+        in der oberen linken Ecke ist als Emblem eine schwarze Tatze.
+    Bicurious: >
+        Eine rechteckige Flagge mit drei gleichbreiten, horizontalen Streifen: Pink, Weiß und Blau.
+        Der obere und untere Streifen bilden jeweils einen Farbverlauf zu der Mitte mit dem weißen Streifen.
+    Bigender: >
+        Eine rechteckige Flagge mit sieben gleichbreiten, horizontalen Streifen:
+        Dunkelrosa, Rosa, Lila, Weiß, Lila, Blau und Dunkelblau.
+    Bigender_: >
+        Eine rechteckige Flagge mit fünf gleichbreiten, horizontalen Streifen:
+        Pink, Gelb, Weiß, Violett und Blau.
+    Biromantic: >
+        Eine rechteckige Flagge mit drei horizontalen Streifen:
+        Ein breiter pinker Streifen, ein schmaler lila Streifen, ein breiter blauer Streifen;
+        innerhalb einer Herzform in der Mitte sind die Farben kräftiger und außerhalb gedämpft.
+    Bisexual: >
+        Eine rechteckige Flagge mit drei horizontalen Streifen:
+        Ein breiter pinker Streifen, ein schmaler lila Streifen und ein breiter blauer Streifen.
+    Butch: >
+        Eine rechteckige Flagge mit sieben gleichbreiten, horizontalen Streifen,
+        die einen Farbverlauf von dunkelblau oben, weiß in der Mitte zu violett unten bilden.
+    Ceteroromantic: >
+        Eine rechteckige Flagge mit fünf gleichbreiten, horizontalen Streifen:
+        Gelb, Grün, Pink, Weiß und Schwarz;
+        innerhalb einer Herzform in der Mitte sind die Farben kräftiger und außerhalb gedämpft.
+    Ceterosexual: >
+        Eine rechteckige Flagge mit vier gleichbreiten, horizontalen Streifen:
+        Gelb, Grün, Weiß und Schwarz.
+    Cis_Ally: >
+        Eine rechteckige Flagge mit fünf gleichbreiten, horizontalen Streifen:
+        Blau, Pink, Weiß, Pink und Blau; überdeckt von einem schwarzen, nach oben zeigenden Winkel.
+    Demiboy: >
+        Eine rechteckige Flagge mit sieben gleichbreiten, horizontalen Streifen:
+        Dunkelgrau, Hellgrau, Cyan, Weiß, Cyan, Hellgrau und Dunkelgrau.
+    Demigender: >
+        Eine rechteckige Flagge mit sieben gleichbreiten, horizontalen Streifen:
+        Dunkelgrau, Hellgrau, Gelb, Weiß, Gelb, Hellgrau und Dunkelgrau.
+    Demigirl: >
+        Eine rechteckige Flagge mit sieben gleichbreiten, horizontalen Streifen:
+        Dunkelgrau, Hellgrau, Pink, Weiß, Pink, Hellgrau und Dunkelgrau.
+    Demiromantic: >
+        Eine rechteckige Flagge mit drei horizontalen Streifen:
+        Ein breiter weißer Streifen, ein schmaler grüner Streifen und ein breiter grauer Streifen;
+        ein scharzes Dreieck überdeckt die Streifen auf der linken Seite.
+    Demisexual: >
+        Eine rechteckige Flagge mit drei horizontalen Streifen:
+        Ein breiter weißer Streifen, ein schmaler violetter Streifen und ein breiter grauer Streifen;
+        ein scharzes Dreieck überdeckt die Streifen auf der linken Seite.
+    Diamoric: >
+        Eine rechteckige Flagge mit drei gleichbreiten, horizontalen Streifen:
+        Der obere und untere Streifen sind jeweils hellgrün, der mittlere ist weiß.
+        Im Zentrum ist eine blutrote Blüte.
+    Enbian: >
+        Eine rechteckige Flagge mit fünf gleichbreiten, horizontalen Streifen,
+        die einen Farbverlauf von dunkelviolett bis hellviolett bilden.
+        Im Zentrum ist eine gelbe, abnehmende Mondsichel mit einem weißen Kreis.
+    Fa*afafine: >
+        Eine rechteckige Flagge mit drei gleichbreiten, vertikalen Streifen:
+        Dunkelrot, Gelb und Dunkelrot. Im Zentrum ist eine rote Blüte.
+    Femme: >
+        Eine rechteckige Flagge mit sieben gleichbreiten, horizontalen Streifen:
+        Violett, Hellviolett, Pastellviolett, Weiß, Pastellrotviolett, Hellrotviolett, Rotviolett.
+    Gay: >
+        Eine rechteckige Flagge mit sechs gleichbreiten, horizontalen Streifen:
+        Rot, Orange, Gelb, Grün, Blau und Violett.
+    Gay_: >
+        Eine rechteckige Flagge mit sieben gleichbreiten, horizontalen Streifen:
+        Dunkelgrün, Türkis, Hellgrün, Weiß, Hellblau, Blau und Dunkelblau.
+    Gender_Questioning: >
+        Eine rechteckige Flagge mit sieben gleichbreiten, horizontalen Streifen:
+        Ein breiter pinker Streifen, ein schmaler rotrosa Streifen, ein schmaler hellrosa Streifen,
+        ein schmaler hellgrüner Streifen, ein breiter grauer Streifen, ein schmaler gelber Streifen,
+        ein schmaler hellblauer Streifen, ein schmaler blauer Streifen und ein breiter türkiser Streifen.
+    Genderfae: >
+        Eine rechteckige Flagge mit sieben gleichbreiten, horizontalen Streifen:
+        Pastellgrün, Hellgrün, Hellgelb, Weiß, Pastellpink, Pastellmagenta und Lila.
+    Genderfaun: >
+        Eine rechteckige Flagge mit sieben gleichbreiten, horizontalen Streifen:
+        Hellorange, Gelb, Hellgelb, Weiß, Türkis, Pastellblau und Lila.
+    Genderfluid: >
+        Eine rechteckige Flagge mit fünf gleichbreiten, horizontalen Streifen:
+        Pink, Weiß, Violett, Schwarz und Blau.
+    Genderflux: >
+        Eine rechteckige Flagge mit sechs gleichbreiten, horizontalen Streifen:
+        Rotrosa, Rosa, Grau, Hellblau, Blau und Gelb.
+    Genderqueer: 'Eine rechteckige Flagge mit drei gleichbreiten, horizontalen Streifen: Lila, Weiß und Dunkelgrün.'
+    Greyaromantic: >
+        Eine rechteckige Flagge mit fünf gleichbreiten, horizontalen Streifen:
+        Dunkelgrün, Grau, Weiß, Grau und Dunkelgrün.
+    Greyasexual: >
+        Eine rechteckige Flagge mit fünf gleichbreiten, horizontalen Streifen:
+        Violett, Grau, Weiß, Grau und Violett.
+    Gynesexual: >
+        Eine rechteckige Flagge mit drei gleichbreiten, horizontalen Streifen:
+        Rosa, Braun und Grün.
+    Heteroflexible: >
+        Eine rechteckige Flagge mit drei gleichbreiten, horizontalen Streifen:
+        Blau, Weiß und Pink; ein zusätzlicher vertikaler Streifen
+        unterbricht die drei Streifen in der Mitte mit sechs gleichbreiten, horizontalen Streifen:
+        Rot, Orange, Gelb, Grün, Blau und Violett.
+    Heteroromantic: >
+        Eine rechteckige Flagge mit drei gleichbreiten, horizontalen Streifen:
+        Blau, Weiß und Pink;
+        innerhalb einer Herzform in der Mitte sind die Farben kräftiger und außerhalb gedämpft.
+    Heterosexual: >
+        Eine rechteckige Flagge mit drei gleichbreiten, horizontalen Streifen:
+        Blau, Weiß und Pink.
+    Hijra: >
+        Eine rechteckige Flagge mit fünf horizontalen Streifen:
+        Ein breiter hellrosa Streifen, ein schmaler weißer Streifen, ein schmaler blutroter Streifen,
+        ein schmaler weißer Streifen und ein breiter hellblauer Streifen.
+    Homoflexible: >
+        Eine rechteckige Flagge mit sechs gleichbreiten, horizontalen Streifen:
+        Rot, Orange, Gelb, Grün, Blau und Violett; ein zusätzlicher vertikaler Streifen
+        unterbricht die sechs Streifen in der Mitte mit drei gleichbreiten, horizontalen Streifen:
+        Blau, Weiß und Pink.
+    Homoromantic: >
+        Eine rechteckige Flagge mit sechs gleichbreiten, horizontalen Streifen:
+        Rot, Orange, Gelb, Grün, Blau und Violett;
+        innerhalb einer Herzform in der Mitte sind die Farben kräftiger und außerhalb gedämpft.
+    Intersex: 'Eine rechteckige Flagge mit gelbem Hintergund und einem violetten Ring in der Mitte.'
+    Leather_Pride: >
+        Eine rechteckige Flagge mit neun gleichbreiten, horizontalen Streifen:
+        Schwarz, Dunkelblau, Schwarz, Dunkelblau, Weiß, Dunkelblau, Schwarz, Dunkelblau und Schwarz;
+        in der oberen linken Ecke ist als Emblem ein schräg gedrehtes, rotes Herz.
+    Lesbian: >
+        Eine rechteckige Flagge mit fünf gleichbreiten, horizontalen Streifen:
+        Orangerot, Orange, Weiß, Hellmagenta und Dunkelmagenta.
+    Lesbian_: >
+        Eine rechteckige Flagge mit violettem Hintergrund und einer schwarzen Doppelaxt in der Mitte.
+    Lesbian__: >
+        Eine rechteckige Flagge mit sechs gleichbreiten, horizontalen Streifen:
+        Rot, Orange, Gelb, Grün, Blau und Violett.
+    Lesbian___: >
+        Eine rechteckige Flagge mit vier gleichbreiten, horizontalen Streifen:
+        Violett, Pink, Gelb und Grün.
+    Lesbiromantic: >
+        Eine rechteckige Flagge mit fünf gleichbreiten, horizontalen Streifen:
+        Orangerot, Orange, Weiß, Hellmagenta und Dunkelmagenta;
+        innerhalb einer Herzform in der Mitte sind die Farben kräftiger und außerhalb gedämpft.
+    LGBTQ: >
+        Eine rechteckige Flagge mit sechs gleichbreiten, horizontalen Streifen:
+        Rot, Orange, Gelb, Grün, Blau und Violett.
+    Maverique: >
+        Eine rechteckige Flagge mit drei gleichbreiten, horizontalen Streifen:
+        Gelb, Weiß und Orange.
+    Monoamorous: >
+        Eine rechteckige Flagge mit zwei gleichbreiten, horizontalen Streifen: Weiß und Schwarz.
+        Im Zentrum ist in invertierten Farben der griechische Buchstabe „Mu“: „μ“.
+    Monogamous: >
+        Eine rechteckige Flagge mit zwei gleichbreiten, horizontalen Streifen: Weiß und Schwarz.
+        Im Zentrum ist in invertierten Farben der griechische Buchstabe „Mu“: „μ“.
+    Muxe: >
+        Eine rechteckige Flagge mit schwarzem Hintergrund und drei Blüten mit gelben Staubblättern.
+        Die mittlere Blüte hat weiße Blüttenblätter und ist von zwei grünen Lorbeerkränzen umgeben,
+        die Blüte unten links hat hellgrüne Blüttenblätter und jene unten recths dunkelrote Blütenblätter.
+    Nebularomantic: >
+        Eine rechteckige Flagge mit sieben gleichbreiten, horizontalen Streifen:
+        Dunkelrot, Rot, Hellrot, Weiß, Blau, Dunkelblau und Blauschwarz.
+    Neopronouns: >
+        Eine rechteckige Flagge mit drei horizontalen Streifen:
+        Ein breiter limettengrüner Streifen, ein schmaler weißer Streifen und ein breiter violetter Streifen.
+    Neopronouns_: >
+        Eine rechteckige Flagge mit fünf gleichbreiten, horizontalen Streifen:
+        Hellgrün, Cyan, Weiß, Gelb und Orange.
+    Neutrois: 'Eine rechteckige Flagge mit drei gleichbreiten, horizontalen Streifen: Weiß, Grün und Schwarz.'
+    Nonbinary: 'Eine rechteckige Flagge mit vier gleichbreiten, horizontalen Streifen: Gelb, Weiß, Violett und Schwarz.'
+    Omniromantic: >
+        Eine rechteckige Flgge mit fünf gleichbreiten, horizontalen Streifen:
+        Rosa, Pink, Dunkelviolett, Blauviolett und Hellblau;
+        innerhalb einer Herzform in der Mitte sind die Farben kräftiger und außerhalb gedämpft.
+    Omnisexual: >
+        Eine rechteckige Flgge mit fünf gleichbreiten, horizontalen Streifen:
+        Rosa, Pink, Dunkelviolett, Blauviolett und Hellblau.
+    Oriented_Aroace: >
+        Eine rechteckige Flagge mit vier gleichbreiten, horizontalen Streifen:
+        Dunkelblau, Hellblaugrau, Weiß und Blaugrün.
+    Pangender: >
+        Eine rechteckige Flagge mit sieben gleichbreiten, horizontalen Streifen:
+        Gelb, Hellpink, Pink, Weiß, Pink, Hellpink und Gelb.
+    Panromantic: >
+        Eine rechteckige Flagge mit drei gleichbreiten, horizontalen Streifen:
+        Pink, Gelb und Blau;
+        innerhalb einer Herzform in der Mitte sind die Farben kräftiger und außerhalb gedämpft.
+    Pansexual: >
+        Eine rechteckige Flagge mit drei gleichbreiten, horizontalen Streifen:
+        Pink, Gelb und Blau.
+    Polyamorous: >
+        Eine rechteckige Flagge mit einem durch eine Welle geteilten Hintergrund:
+        Der obere Teil ist blutrot, der untere Teil ist hellrot.
+        Im Zentrum ist als Emblem ein elfenbeinweißes Herz
+        bestehend aus dem Unendlichkeitssymbol „∞“ und einem nach unten zeigenden Winkel.
+    Polyamorous_: >
+        Eine rechteckige Flagge mit drei gleichbreiten, horizontalen Streifen:
+        Blau, Rot und Schwarz.
+        Im Zentrum ist in gelb der griechische Buchstabe „pi“: „π“.
+    Polyamorous__: >
+        Eine rechteckige Flagge mit vier gleichbreiten, horizontalen Streifen:
+        Hellgrün, Dunkelgrün, Hellblau und Dunkelblau.
+        Im Zentrum ist als Emblem ein weißes Herz umschlungen von einem Unendlichkeitssymbol „∞“.
+    Polyamorous___: >
+        Eine rechteckige Flagge mit drei gleichbreiten, horizontalen Streifen:
+        Blau, Rot und Schwarz.
+        Im Zentrum ist als Emblem ein gelbes Herz umschlungen von einem Unendlichkeitssymbol „∞“.
+    Polyamorous____: >
+        Eine rechteckige Flagge mit drei gleichbreiten, horizontalen Streifen:
+        Blau, Rot und Dunkelviolett; ein weißes Dreieck überdeckt die Streifen auf der linken Seite
+        und zeigt mit der Spitze zwischen die oberen beiden Streifen;
+        in der oberen linken Ecke ist als Emblem ein seitwärts gedrehtes, gelbes Herz.
+    Polyromantic: >
+        Eine rechteckige Flagge mit drei gleichbreiten, horizontalen Streifen:
+        Pink, Grün und Blau;
+        innerhalb einer Herzform in der Mitte sind die Farben kräftiger und außerhalb gedämpft.
+    Polysexual: >
+        Eine rechteckige Flagge mit drei gleichbreiten, horizontalen Streifen:
+        Pink, Grün und Blau.
+    Pomoromantic: >
+        Eine rechteckige Flagge mit sieben gleichbreiten, horizontalen Streifen:
+        Rosa, Hellrosa, Weiß, Hellgrün, Weiß, Hellrosa und Rosa.
+    Pomosexual: >
+        Eine rechteckige Flagge mit sieben gleichbreiten, horizontalen Streifen:
+        Rosa, Hellrosa, Weiß, Helllila, Weiß, Hellrosa und Rosa.
+    Progress_Pride: >
+        Eine rechteckige Flagge mit sechs gleichbreiten, horizontalen Streifen:
+        Rot, Orange, Gelb, Grün, Blau und Violett;
+        ein Dreieck überdeckt die Streifen auf der linken Seite, welches aus fünf Streifen besteht:
+        Weiß, Pink, Blau, Braun und Schwarz.
+    Progress_Pride_: >
+        Eine rechteckige Flagge mit sechs gleichbreiten, horizontalen Streifen:
+        Rot, Orange, Gelb, Grün, Blau und Violett;
+        ein Dreieck überdeckt die Streifen auf der linken Seite, welches aus fünf Streifen besteht:
+        Gelb mit einem violetten Ring, Weiß, Pink, Blau, Braun und Schwarz.
+    Queer: >
+        Eine rechteckige Flagge mit sechs gleichbreiten, horizontalen Streifen:
+        Rot, Orange, Gelb, Grün, Blau und Violett.
+    Queer_: >
+        Eine rechteckige Flagge mit elfenbeinweißem Hintegrund und zwei nach unten zeigenden Winkeln:
+        Hellviolett und Dunkelviolett.
+    Queerian: >
+        Eine rechteckige Flagge mit elfenbeinweißem Hintegrund und vier nach unten zeigenden Winkeln:
+        Elfenbeinweiß, Pink, Blauviolett und Violett.
+    Queerplatonic: >
+        Eine rechteckige Flagge mit fünf gleichbreiten, horizontalen Streifen:
+        Gelb, Pink, Weiß, Grau und Schwarz.
+    Quoiromantic: >
+        Eine rechteckige Flagge mit vier gleichbreiten, horizontalen Streifen:
+        Schwarz, Grün, Blau und Grau.
+    Sapphic: >
+        Eine rechteckige Flagge mit drei gleichbreiten, horizontalen Streifen:
+        Pink, Weiß und Pink.
+        Im Zentrum ist eine violette Blüte.
+    Sapphic_: >
+        Eine rechteckige Flagge mit vier gleichbreiten, horizontalen Streifen:
+        Violett, Pink, Gelb und Grün.
+    Sexuality_Questioning: >
+        Eine rechteckige Flagge mit sieben horizontalen Streifen:
+        Drei schmale Streifen in rot, orange und gelb, ein breiter weißer Streifen,
+        drei schmale Streifen in cyan, hellviolett und pink.
+    Straight_Ally: >
+        Eine rechteckige Flagge mit sechs gleichbreiten, horizontalen Streifen:
+        Rot, Orange, Gelb, Grün, Blau und Violett; überdeckt von einem weißen, nach oben zeigenden Winkel.
+    Toric: >
+        Eine rechteckige Flagge mit fünf gleichbreiten, horizontalen Streifen:
+        Lili, Helllila, Hellblau, Hellgrün und Grün;
+        überdeckt von einem schwarzen Marssymbol „♂“ mit einer nichtbinären Version (ein Kreis mit einem Sternchen).
+    Transfeminine: >
+        Eine rechteckige Flagge mit sieben gleichbreiten, horizontalen Streifen:
+        Blau, Hellrosa, Rosa, Pink, Rosa, Hellrosa und Blau.
+    Transgender: >
+        Eine rechteckige Flagge mit fünf gleichbreiten, horizontalen Streifen:
+        Blau, Pink, Weiß, Pink und Blau.
+    Transmasculine: >
+        Eine rechteckige Flagge mit sieben gleichbreiten, horizontalen Streifen:
+        Pink, Himmelblau, Hellblau, Blau, Hellblau, Himmelblau und Pink.
+    Transneutral: >
+        Eine rechteckige Flagge mit sieben gleichbreiten, horizontalen Streifen:
+        Blau, Hellgelb, Gelb, Sonnengelb, Gelb, Hellgelb und Pink.
+    Trigender: >
+        Eine rechteckige Flagge mit fünf gleichbreiten, horizontalen Streifen:
+        Pink, Violett, Grün, Violett und Pink.
+    Trixic: >
+        Eine rechteckige Flagge mit fünf gleichbreiten, horizontalen Streifen:
+        Violett, Hellviolett, Rosa, Hellorange und Orange;
+        überdeckt von einem schwarzen Venussymbol „♀“ mit einer nichtbinären Version (ein Kreis mit einem Sternchen).
+    Two_Spirit: >
+        Eine rechteckige Flagge mit sechs gleichbreiten, horizontalen Streifen:
+        Schwarz, Weiß, Gelb, Rot, Blau und Grün;
+        überdeckt von einer schwarzen Sonne und einem schwarzen Halbmond.
+    Two_Spirit_: >
+        Eine rechteckige Flagge mit sechs gleichbreiten, horizontalen Streifen:
+        Rot, Orange, Gelb, Grün, Blau und Violett;
+        überdeckt von zwei Federn in weiß und schwarz an einem weißen Kreis.
+    Xenogender: >
+        Eine rechteckige Flagge mit sieben gleichbreiten, horizontalen Streifen:
+        Rot, Hellrot, Orange, Gelb, Blau, Lila und Violett; überdeckt von einem vierstreifigen, weißen Regenbogen,
+        dessen untere Teile durch eine horizontale Linie verbunden sind.
+        Im Zentrum ist ein umgedrehter, fünfzackiger, weißer Stern.
+
 calendar:
     header: 'Kalender'
     headerLong: 'Queerer Kalender'
@@ -1117,6 +1503,7 @@ calendar:
         trans_week: 'Transgeschlechtliche Bewusstseinswoche'
         trans_parent_day: 'Tag der trans* Eltern'
         nonbinary_week: 'Woche des nicht-binären Bewusstseins'
+        nonbinary_week___timeDescription: 'in der Woche (Mo-So) um den 14. Juli'
         polyamory_day: 'Polyamorie-Tag'
         homophobia_sport: 'Internationaler Tag gegen Homophobie im Sport'
         gay_uncles_day: 'Tag des schwulen Onkels'
@@ -1203,9 +1590,9 @@ calendar:
         nonmonogamy_visibility_day: '{https://www.dayofvisibility.com/=Nicht-Monogamer Sichtbarkeitstag}'
     banner: 'Heute feiern wir'
     celebrating_custom: 'wird gefeiert'
-    celebrating_day: 'wird gefeiert am:'
-    celebrating_week: 'wird gefeiert am:'
-    celebrating_month: 'wird gefeiert im:'
+    celebrating_day: 'wird gefeiert am'
+    celebrating_week: 'wird gefeiert am'
+    celebrating_month: 'wird gefeiert im'
     image:
         header: 'Bild herunterladen'
     view:
