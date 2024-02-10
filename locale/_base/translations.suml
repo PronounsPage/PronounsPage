@@ -927,11 +927,12 @@ terms:
     header: 'Terms of Service'
     lastUpdate: 'Last Updated'
     consent: 'By registering you''re accepting the {/terms=Terms of Service}.'
-    # you can leave the terms untranslated, or translate it (copy it from the English version) and include the following disclaimer:
-    # translationDisclaimer: >
-    #    The following text is just an auxiliary translation.
-    #    The only legally binding version of the Terms of Service is the English one, available
-    #    {https://en.pronouns.page/terms=here}.
+    # you can leave the terms untranslated, or translate it (copy it from the English version)
+    # and include the following disclaimer:
+    translationDisclaimer: >
+        The following text is just an auxiliary translation.
+        The only legally binding version of the Terms of Service is the English one, available
+        {https://en.pronouns.page/terms=here}.
     content:
         intro: >
             These Terms of Service govern your access to and use of the Service provided on the website

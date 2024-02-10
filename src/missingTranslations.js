@@ -1,5 +1,7 @@
 import { deepGet, deepListKeys } from './helpers.js';
 
+const localeSpecificFlagAlt = /flags_alt\.-(.+)-/;
+
 export function listMissingTranslations(translations, baseTranslations, config) {
     const expectedTranslations = [...deepListKeys(baseTranslations)];
 
@@ -32,6 +34,13 @@ export function listMissingTranslations(translations, baseTranslations, config) 
             return false;
         }
 
+        // disclaimer is only required when optional translations are present for a non-English locale
+        if ((!has('terms.content') && !has('privacy.content') || config.locale === 'en') &&
+            keyMatches('terms.translationDisclaimer')
+        ) {
+            return false;
+        }
+
         // optional keys
         if (keyMatches(
             'home.welcome',
@@ -41,6 +50,10 @@ export function listMissingTranslations(translations, baseTranslations, config) 
             'contact.team.extra',
             'contact.team.join.',
             'user.login.help',
+            'terms.content.',
+            'terms.update.',
+            'privacy.content.',
+            'privacy.consent.',
         )) {
             return false;
         }
@@ -75,6 +88,12 @@ export function listMissingTranslations(translations, baseTranslations, config) 
             return false;
         }
 
+        // locale specific flags
+        const match = k.match(localeSpecificFlagAlt);
+        if (match && match[1] !== config.locale) {
+            return false;
+        }
+
         if (!config.pronouns.honorifics && keyMatches('pronouns.slashes.pluralHonorific')) {
             return false;
         }
@@ -100,6 +119,10 @@ export function listMissingTranslations(translations, baseTranslations, config) 
         }
 
         if (!config.calendar?.enabled && keyMatches('calendar.')) {
+            return false;
+        }
+
+        if (config.api === null && keyMatches('profile.header', 'api.example', 'api.query')) {
             return false;
         }
 
