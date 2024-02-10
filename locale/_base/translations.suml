@@ -1277,127 +1277,308 @@ flags:
 
 flags_alt:
     -de-Gay: 'A rectangular flag with six equal-width horizontal stripes: red, orange, yellow, green, blue and purple'
-    -Drag: 'A rectangular flag with three equal-width vertical stripes: light purple, white and blue; emblem on the white field: a pink crown with three pointy ends.'
-    -en-Genderdoe: 'A rectangular flag with seven equal-width horizontal stripes: green, light green, light yellow, white, pinkish red, purple and lavender'
-    -pl-Dukaizmy: 'A rectangular flag with four equal-width horizontal stripes: yellow, white, purple, black; emblem: a white ghost with black eyes, open mouth, and a speech bubble saying “łu!”'
+    -Drag: >
+        A rectangular flag with three equal-width vertical stripes: light purple, white and blue;
+        emblem on the white field: a pink crown with three pointy ends.
+    -en-Genderdoe: >
+        A rectangular flag with seven equal-width horizontal stripes:
+        green, light green, light yellow, white, pinkish red, purple and lavender
+    -pl-Dukaizmy: >
+        A rectangular flag with four equal-width horizontal stripes: yellow, white, purple, black;
+        emblem: a white ghost with black eyes, open mouth, and a speech bubble saying “łu!”
     -pl-Gay: 'A rectangular flag with six equal-width horizontal stripes: red, orange, yellow, green, blue and purple'
-    -pl-Rodzaj_neutralny: 'A rectangular flag with four equal-width horizontal stripes: yellow, white, purple, black; emblem: a black moose holding a crowbar.'
-    -pl-Rodzaj_nijaki: 'A rectangular flag with four equal-width horizontal stripes: yellow, white, purple, black; emblem: a black moose holding a crowbar.'
+    -pl-Rodzaj_neutralny: >
+        A rectangular flag with four equal-width horizontal stripes:
+        yellow, white, purple, black; emblem: a black moose holding a crowbar.
+    -pl-Rodzaj_nijaki: >
+        A rectangular flag with four equal-width horizontal stripes:
+        yellow, white, purple, black; emblem: a black moose holding a crowbar.
     _black-ribbon: 'A black ribbon'
-    _Butch: 'A rectangular flag with seven equal-width horizontal stripes, forming a gradient from dark grey blue on top, to white in the middle, to purple on the bottom'
+    _Butch: >
+        A rectangular flag with seven equal-width horizontal stripes,
+        forming a gradient from dark grey blue on top, to white in the middle, to purple on the bottom.
     _hrc: 'A square logo with red background and a pink equality sign “=”'
     _law: 'A paragraph symbol: “§”'
-    _mspec_lesbians: 'A rectangular flag with five equal-width horizontal stripes: light pink, magenta, purple, blue, teal'
+    _mspec_lesbians: >
+        A rectangular flag with five equal-width horizontal stripes: light pink, magenta, purple, blue, teal
     _red-ribbon: 'A red ribbon'
     _sex-work: 'An open red umbrella'
-    _Unlabelled: 'A rectangular flag with four equal-width horizontal stripes: light green, white, light blue, light orange'
+    _Unlabelled: >
+        A rectangular flag with four equal-width horizontal stripes: light green, white, light blue, light orange
     _yellow-ribbon: 'A yellow ribbon'
     _zaimki: 'Logo of pronouns.page: two stylised letters “P”, first one rotated by 180°'
-    Abroromantic: 'A rectangular flag with five equal-width horizontal stripes: tealish green, peppermint green, white, pink, and pinkish red; a heart shape in the middle that makes colours on its inside more vibrant and on the outside – subdued'
-    Abrosexual: 'A rectangular flag with five equal-width horizontal stripes: tealish green, peppermint green, white, pink, and pinkish red'
-    Achillean: 'A rectangular flag with three equal width horizontal stripes. The top and bottom are light blue, and the middle is white. In the centre is a light green flower with two green leaves on each side of it'
-    Agender: 'A rectangular flag with seven equal-width horizontal stripes: black, grey, white, lime green, white, grey, black'
-    Alloromantic_Asexual: 'A rectangular flag with four equal-width horizontal stripes: red, light red, white, dark magenta'
-    Ambiamorous: 'A rectangular flag with three equal-width horizontal stripes, creating a gradient from blue on top, to black in the middle, to red on the bottom. In the centre, there is a greek “alpha” symbol.'
-    Ambiamorous_: 'A rectangular flag with three equal-width horizontal stripes: light blue, black, light red. The top and bottom stripes become more vibrant when getting closer to the middle stripe. In the center, there is a greek “alpha” symbol.'
+    Abroromantic: >
+        A rectangular flag with five equal-width horizontal stripes:
+        tealish green, peppermint green, white, pink, and pinkish red;
+        a heart shape in the middle that makes colours on its inside more vibrant and on the outside – subdued
+    Abrosexual: >
+        A rectangular flag with five equal-width horizontal stripes:
+        tealish green, peppermint green, white, pink, and pinkish red
+    Achillean: >
+        A rectangular flag with three equal width horizontal stripes.
+        The top and bottom are light blue, and the middle is white.
+        In the centre is a light green flower with two green leaves on each side of it
+    Agender: >
+        A rectangular flag with seven equal-width horizontal stripes: black, grey, white, lime green, white, grey, black
+    Alloromantic_Asexual: >
+        A rectangular flag with four equal-width horizontal stripes: red, light red, white, dark magenta
+    Ambiamorous: >
+        A rectangular flag with three equal-width horizontal stripes,
+        creating a gradient from blue on top, to black in the middle, to red on the bottom.
+        In the centre, there is a greek “alpha” symbol.
+    Ambiamorous_: >
+        A rectangular flag with three equal-width horizontal stripes: light blue, black, light red.
+        The top and bottom stripes become more vibrant when getting closer to the middle stripe.
+        In the center, there is a greek “alpha” symbol.
     Anarcha-Queer: 'A rectangular flag split along the positive diagonal; upper-left part pink, bottom-right part black'
     Androgyne: 'A rectangular flag with three equal width vertical stripes: pink, purple, blue'
     Androsexual: 'A rectangular flag with three equal width horizontal stripes: blue, brown, purple'
-    Aporagender: 'A rectangular flag with five equal width horizontal stripes: pink, light purple, yellow, light purple, blue'
-    Archaeopronouns: 'A rectangular flag with three horizontal stripes. The top and bottom stripes are equal width, and are coloured grey and yellow respectively. The smaller middle stripe is white.'
+    Aporagender: >
+        A rectangular flag with five equal width horizontal stripes: pink, light purple, yellow, light purple, blue
+    Archaeopronouns: >
+        A rectangular flag with three horizontal stripes.
+        The top and bottom stripes are equal width, and are coloured grey and yellow respectively.
+        The smaller middle stripe is white.
     Aroace: 'A rectangular flag with five equal-width horizontal stripes: orange, yellow, white, cyan, dark blue'
     Aromantic: 'A rectangular flag with five equal-width horizontal stripes: green, light green, white, grey, black'
-    Aromantic_Allosexual: 'A rectangular flag with five equal-width horizontal stripes: green, light green, white, yellow and orange.'
+    Aromantic_Allosexual: >
+        A rectangular flag with five equal-width horizontal stripes: green, light green, white, yellow and orange.
     Asexual: 'A rectangular flag with four equal-width horizontal stripes: black, grey, white, purple'
-    Autigender: 'A rectangular flag with five equal width horizontal stripes, creating a gradient from green on top, to dark green on the bottom. In the centre is a black infinity symbol.'
-    Bear: 'A rectangular flag with seven equal-width horizontal stripes: brown, orange, yellow, bright yellow, white, grey, black; emblem in upper hoist quarter: a black footprint of a bear.'
-    Bicurious: 'A rectangular flag with three equal-width horizontal stripes: pink, white and blue. The top and bottom stripes form a gradient in the middle with the white stripe.'
-    Bigender: 'A rectangular flag with seven equal width horizontal stripes: dusty dark pink, pink, light purple, white, light purple, blue, dark blue'
+    Autigender: >
+        A rectangular flag with five equal width horizontal stripes,
+        creating a gradient from green on top, to dark green on the bottom. In the centre is a black infinity symbol.
+    Bear: >
+        A rectangular flag with seven equal-width horizontal stripes:
+        brown, orange, yellow, bright yellow, white, grey, black;
+        emblem in upper hoist quarter: a black footprint of a bear.
+    Bicurious: >
+        A rectangular flag with three equal-width horizontal stripes: pink, white and blue.
+        The top and bottom stripes form a gradient in the middle with the white stripe.
+    Bigender: >
+        A rectangular flag with seven equal width horizontal stripes:
+        dusty dark pink, pink, light purple, white, light purple, blue, dark blue
     Bigender_: 'A rectangular flag with five equal width horizontal stripes: pink, yellow, white, purple, blue'
-    Biromantic: 'A rectangular flag with the following horizontal stripes: a wide pink, a narrow purple, and a wide blue; a heart shape in the middle that makes colours on its inside more vibrant and on the outside – subdued'
+    Biromantic: >
+        A rectangular flag with the following horizontal stripes: a wide pink, a narrow purple, and a wide blue;
+        a heart shape in the middle that makes colours on its inside more vibrant and on the outside – subdued
     Bisexual: 'A rectangular flag with the following horizontal stripes: a wide pink, a narrow purple, and a wide blue'
-    Butch: 'A rectangular flag with seven equal-width horizontal stripes, forming a gradient from dark grey blue on top, to white in the middle, to purple on the bottom'
-    Ceteroromantic: 'A rectangular flag with five equal width horizontal stripes: yellow, green, pink, white, black; a heart shape in the middle that makes colours on its inside more vibrant and on the outside – subdued'
+    Butch: >
+        A rectangular flag with seven equal-width horizontal stripes,
+        forming a gradient from dark grey blue on top, to white in the middle, to purple on the bottom
+    Ceteroromantic: >
+        A rectangular flag with five equal width horizontal stripes: yellow, green, pink, white, black;
+        a heart shape in the middle that makes colours on its inside more vibrant and on the outside – subdued
     Ceterosexual: 'A rectangular flag with four equal width horizontal stripes: yellow, green, white, black'
-    Cis_Ally: 'A rectangular flag with five equal-width horizontal stripes: blue, pink, white, pink, blue; overlaid a black upwards-facing chevron'
-    Demiboy: 'A rectangular flag with seven equal-width horizontal stripes: dark grey, light grey, cyan, white, cyan, light grey, dark grey'
-    Demigender: 'A rectangular flag with seven equal width horizontal stripes: grey, light grey, light yellow, white, light grey, grey'
-    Demigirl: 'A rectangular flag with seven equal-width horizontal stripes: dark grey, light grey, pink, white, pink, light grey, dark grey'
-    Demiromantic: 'A rectangular flag with horizontal stripes: wide white, narrow green, wide grey; a black chevron (triangle) on the left side'
-    Demisexual: 'A rectangular flag with a black triangle coming from the left, a white stripe, a narrow purple stripe and a grey stripe.'
-    Diamoric: 'A rectangular flag with three equal width horizontal stripes: light green, white, light green. In the centre is a crimson flower.'
-    Enbian: 'A rectangular flag with five equal width horizontal stripes creating a gradient from very dark to very light purple; in the centre a yellow waning crescent moon and a white circle'
-    Fa*afafine: 'A rectangular flag with three equal width vertical stripes: dark red, yellow, dark red. In the centre is a red flower.'
-    Femme: 'A rectangular flag with seven equal width horizontal stripes: purple, a lighter purple, pastel purple, white, baby purple, pink, violet'
+    Cis_Ally: >
+        A rectangular flag with five equal-width horizontal stripes: blue, pink, white, pink, blue;
+        overlaid a black upwards-facing chevron
+    Demiboy: >
+        A rectangular flag with seven equal-width horizontal stripes:
+        dark grey, light grey, cyan, white, cyan, light grey, dark grey
+    Demigender: >
+        A rectangular flag with seven equal width horizontal stripes:
+        grey, light grey, light yellow, white, light grey, grey
+    Demigirl: >
+        A rectangular flag with seven equal-width horizontal stripes:
+        dark grey, light grey, pink, white, pink, light grey, dark grey
+    Demiromantic: >
+        A rectangular flag with horizontal stripes: wide white, narrow
+        green, wide grey; a black chevron (triangle) on the left side
+    Demisexual: >
+        A rectangular flag with a black triangle coming from the left,
+        a white stripe, a narrow purple stripe and a grey stripe.
+    Diamoric: >
+        A rectangular flag with three equal width horizontal stripes:
+        light green, white, light green. In the centre is a crimson flower.
+    Enbian: >
+        A rectangular flag with five equal width horizontal stripes
+        creating a gradient from very dark to very light purple;
+        in the centre a yellow waning crescent moon and a white circle
+    Fa*afafine: >
+        A rectangular flag with three equal width vertical stripes:
+        dark red, yellow, dark red. In the centre is a red flower.
+    Femme: >
+        A rectangular flag with seven equal width horizontal stripes:
+        purple, a lighter purple, pastel purple, white, baby purple, pink, violet
     Gay: 'A rectangular flag with six equal-width horizontal stripes: red, orange, yellow, green, blue and purple'
-    Gay_: 'A rectangular flag with seven equal-width horizontal stripes: dark green, greenish cyan, teal, white, cyan, purply blue, purple'
-    Gender_Questioning: 'A rectangular flag with horizontal stripes: wide bright pink, narrow pink, narrow bright pink, narrow bright green, wide grey, narrow yellow, narrow teal, narrow blue, wide teal'
-    Genderfae: 'A rectangular flag with seven equal width horizontal stripes: green, light green, light yellow, white, pink, purple, violet'
-    Genderfaun: 'A rectangular flag with seven equal width horizontal stripes: orange, yellow, light yellow, white, aqua, blue, purple'
+    Gay_: >
+        A rectangular flag with seven equal-width horizontal stripes:
+        dark green, greenish cyan, teal, white, cyan, purply blue, purple
+    Gender_Questioning: >
+        A rectangular flag with horizontal stripes: wide bright pink, narrow pink, narrow bright pink,
+        narrow bright green, wide grey, narrow yellow, narrow teal, narrow blue, wide teal
+    Genderfae: >
+        A rectangular flag with seven equal width horizontal stripes:
+        green, light green, light yellow, white, pink, purple, violet
+    Genderfaun: >
+        A rectangular flag with seven equal width horizontal stripes:
+        orange, yellow, light yellow, white, aqua, blue, purple
     Genderfluid: 'A rectangular flag with five equal-width horizontal stripes: pink, white, purple, black, blue'
-    Genderflux: 'A rectangular flag with six equal width horizontal stripes: pink, a lighter pink, grey, blue, a darker blue, yellow'
+    Genderflux: >
+        A rectangular flag with six equal width horizontal stripes:
+        pink, a lighter pink, grey, blue, a darker blue, yellow
     Genderqueer: 'A rectangular flag with three equal width horizontal stripes: purple, white, green'
     Greyaromantic: 'A rectangular flag with five equal width horizontal stripes: green, grey, white, grey, green'
     Greyasexual: 'A rectangular flag with five equal width horizontal stripes: purple, grey, white, grey, purple'
     Gynesexual: 'A rectangular flag with three equal width horizontal stripes: pink, brown, green'
-    Heteroflexible: 'A rectangular flag with three equal-width horizontal stripes: blue, white and pink; an extra vertical stripe through the middle that’s coloured like a rainbow flag: red, orange, yellow, green, blue, purple'
-    Heteroromantic: 'A rectangular flag with three equal-width horizontal stripes: blue, white and pink; a heart shape in the middle that makes colours on its inside more vibrant and on the outside – subdued'
+    Heteroflexible: >
+        A rectangular flag with three equal-width horizontal stripes: blue, white and pink;
+        an extra vertical stripe through the middle that’s coloured like a rainbow flag:
+        red, orange, yellow, green, blue, purple
+    Heteroromantic: >
+        A rectangular flag with three equal-width horizontal stripes: blue, white and pink;
+        a heart shape in the middle that makes colours on its inside more vibrant and on the outside – subdued
     Heterosexual: 'A rectangular flag with three equal-width horizontal stripes: blue, white and pink'
-    Hijra: 'A rectangular flag with following horizontal stripes, from the top: a wide pink, narrow white, crimson and white, wide light blue'
-    Homoflexible: 'A rectangular flag with six equal-width horizontal stripes: red, orange, yellow, green, blue and purple; an extra vertical stripe through the middle that’s coloured like a heterosexual flag: blue, white and pink'
-    Homoromantic: 'A rectangular flag with six equal-width horizontal stripes: red, orange, yellow, green, blue and purple; a heart shape in the middle that makes colours on its inside more vibrant and on the outside – subdued'
+    Hijra: >
+        A rectangular flag with following horizontal stripes, from the top:
+        a wide pink, narrow white, crimson and white, wide light blue
+    Homoflexible: >
+        A rectangular flag with six equal-width horizontal stripes: red, orange, yellow, green, blue and purple;
+        an extra vertical stripe through the middle that’s coloured like a heterosexual flag: blue, white and pink
+    Homoromantic: >
+        A rectangular flag with six equal-width horizontal stripes: red, orange, yellow, green, blue and purple;
+        a heart shape in the middle that makes colours on its inside more vibrant and on the outside – subdued
     Intersex: 'A rectangular flag with a yellow background and a purple circle in the centre'
-    Leather_Pride: 'A rectangular flag with nine equal-width horizontal stripes: black, blue, black, blue, white,blue, black, blue, black; emblem in upper hoist quarter: a red heart symbol at an angle'
-    Lesbian: 'A rectangular flag with five equal-width horizontal stripes: orangy red, orange, white, light magenta, dark magenta'
+    Leather_Pride: >
+        A rectangular flag with nine equal-width horizontal stripes:
+        black, blue, black, blue, white, blue, black, blue, black;
+        emblem in upper hoist quarter: a red heart symbol at an angle
+    Lesbian: >
+        A rectangular flag with five equal-width horizontal stripes:
+        orangy red, orange, white, light magenta, dark magenta
     Lesbian_: 'A rectangular flag with a purple background and black labrys (two-bladed-axe) in the middle'
     Lesbian__: 'A rectangular flag with six equal-width horizontal stripes: red, orange, yellow, green, blue and purple'
     Lesbian___: 'A rectangular flag with four equal-width horizontal stripes: purple, pink, yellow, green'
-    Lesbiromantic: 'A rectangular flag with five equal-width horizontal stripes: orangy red, orange, white, light magenta, dark magenta; a heart shape in the middle that makes colours on its inside more vibrant and on the outside – subdued'
+    Lesbiromantic: >
+        A rectangular flag with five equal-width horizontal stripes:
+        orangy red, orange, white, light magenta, dark magenta;
+        a heart shape in the middle that makes colours on its inside more vibrant and on the outside – subdued
     LGBTQ: 'A rectangular flag with six equal-width horizontal stripes: red, orange, yellow, green, blue and purple'
     Maverique: 'A rectangular flag with three equal width horizontal stripes: yellow, white, orange'
-    Monoamorous: 'A rectangular flag two equal width horizontal stripes: white and black; overlaid a Greek letter μ with inverted colours'
-    Monogamous: 'A rectangular flag two equal width horizontal stripes: white and black; overlaid a Greek letter μ with inverted colours'
-    Muxe: 'A rectangular flag with three flowers that have yellow stamens; in the centre a flower with white petals surrounded by two green wreaths; in the bottom left a flower with green petals; in the bottom right a flower with red petals; on a black background'
-    Nebularomantic: 'A rectangular flag with seven equal width horizontal stripes: dusty dark red, red, light red, white, blue, dusty dark blue, dark blue'
-    Neopronouns: 'A rectangular flag with three horizontal stripes. The top and bottom stripes are equal width, and are coloured green and purple respectively. The smaller middle stripe is white.'
-    Neopronouns_: 'A rectangular flag with five equal width horizontal stripes: green, blue, white, light yellow, off orange'
+    Monoamorous: >
+        A rectangular flag two equal width horizontal stripes: white and black;
+        overlaid a Greek letter μ with inverted colours
+    Monogamous: >
+        A rectangular flag two equal width horizontal stripes: white and black;
+        overlaid a Greek letter μ with inverted colours
+    Muxe: >
+        A rectangular flag with three flowers that have yellow stamens;
+        in the centre a flower with white petals surrounded by two green wreaths;
+        in the bottom left a flower with green petals;
+        in the bottom right a flower with red petals; on a black background
+    Nebularomantic: >
+        A rectangular flag with seven equal width horizontal stripes:
+        dusty dark red, red, light red, white, blue, dusty dark blue, dark blue
+    Neopronouns: >
+        A rectangular flag with three horizontal stripes.
+        The top and bottom stripes are equal width, and are coloured green and purple respectively.
+        The smaller middle stripe is white.
+    Neopronouns_: >
+        A rectangular flag with five equal width horizontal stripes: green, blue, white, light yellow, off orange
     Neutrois: 'A rectangular flag with three equal width horizontal stripes: white, green, black'
     Nonbinary: 'A rectangular flag with four equal-width horizontal stripes: yellow, white, purple, black'
-    Omniromantic: 'A rectangular flag with five equal width horizontal stripes: pink, a darker pink, dark purple, bluish purple, light bluish purple; a heart shape in the middle that makes colours on its inside more vibrant and on the outside – subdued'
-    Omnisexual: 'A rectangular flag with five equal width horizontal stripes: pink, a darker pink, dark purple, bluish purple, light bluish purple'
-    Oriented_Aroace: 'A rectangular flag with four equal width horizontal stripes: dark blue, light dusty blue, white, aqua green'
-    Pangender: 'A rectangular flag with seven equal width horizontal stripes: yellow, light pink, light violet, white, light violet, light pink, yellow'
-    Panromantic: 'A rectangular flag with three equal width horizontal stripes: pink, yellow, blue; a heart shape in the middle that makes colours on its inside more vibrant and on the outside – subdued'
+    Omniromantic: >
+        A rectangular flag with five equal width horizontal stripes:
+        pink, a darker pink, dark purple, bluish purple, light bluish purple;
+        a heart shape in the middle that makes colours on its inside more vibrant and on the outside – subdued
+    Omnisexual: >
+        A rectangular flag with five equal width horizontal stripes:
+        pink, a darker pink, dark purple, bluish purple, light bluish purple
+    Oriented_Aroace: >
+        A rectangular flag with four equal width horizontal stripes: dark blue, light dusty blue, white, aqua green
+    Pangender: >
+        A rectangular flag with seven equal width horizontal stripes:
+        yellow, light pink, light violet, white, light violet, light pink, yellow
+    Panromantic: >
+        A rectangular flag with three equal width horizontal stripes: pink, yellow, blue;
+        a heart shape in the middle that makes colours on its inside more vibrant and on the outside – subdued
     Pansexual: 'A rectangular flag with three equal width horizontal stripes: pink, yellow, blue'
-    Polyamorous: 'A rectangular flag with a background split in two in the shape of a wave: top part crimson, bottom a lighter crimson-pink; emblem in the middle: an ivory white heart composed of the infinity symbol “∞” and a downwards-pointing chevron'
-    Polyamorous_: 'A rectangular flag with three equal-width horizontal stripes: blue, red, black; emblem in the middle: a yellow Green letter pi “π”'
-    Polyamorous__: 'A rectangular flag with four equal-width horizontal stripes: light green, darker green, light blue and dark blue; emblem: a white heart intertwined with the infinity symbol “∞”'
-    Polyamorous___: 'A rectangular flag with three equal-width horizontal stripes: blue, red, black; emblem in the middle: a yellow heart intertwined with the infinity symbol “∞”'
-    Polyromantic: 'A rectangular flag with three equal width horizontal stripes: pink, green, blue; a heart shape in the middle that makes colours on its inside more vibrant and on the outside – subdued'
+    Polyamorous: >
+        A rectangular flag with a background split in two in the shape of a wave:
+        top part crimson, bottom a lighter crimson-pink; emblem in the middle:
+        an ivory white heart composed of the infinity symbol “∞” and a downwards-pointing chevron
+    Polyamorous_: >
+        A rectangular flag with three equal-width horizontal stripes: blue, red, black;
+        emblem in the middle: a yellow Green letter pi “π”
+    Polyamorous__: >
+        A rectangular flag with four equal-width horizontal stripes:
+        light green, darker green, light blue and dark blue;
+        emblem: a white heart intertwined with the infinity symbol “∞”
+    Polyamorous___: >
+        A rectangular flag with three equal-width horizontal stripes: blue, red, black;
+        emblem in the middle: a yellow heart intertwined with the infinity symbol “∞”
+    Polyamorous____: >
+        A rectangular flag with three equal-width horizontal stripes: blue, red, dark purple;
+        a chevron (triangle) on the left side points between the upper and the middle stripe;
+        emblem in the upper hoist quarter: a yellow heart rotated by 90°.
+    Polyromantic: >
+        A rectangular flag with three equal width horizontal stripes: pink, green, blue;
+        a heart shape in the middle that makes colours on its inside more vibrant and on the outside – subdued
     Polysexual: 'A rectangular flag with three equal width horizontal stripes: pink, green, blue'
-    Pomoromantic: 'A rectangular flag with seven equal width horizontal stripes: pink, light pink, white, light green, white, light pink, pink'
-    Pomosexual: 'A rectangular flag with seven equal width horizontal stripes: pink, light pink, white, light purple, white, light pink, pink'
-    Progress_Pride: 'A rectangular flag with six equal-width horizontal stripes: red, orange, yellow, green, blue and purple; a chevron (triangle) on the left side composed of stripes of the following colours (from the left): white, pink, light blue, brown, black'
-    Progress_Pride_: 'A rectangular flag with six equal-width horizontal stripes: red, orange, yellow, green, blue and purple; a chevron (triangle) on the left side composed of stripes of the following colours (from the left): yellow with a purple circle, white, pink, light blue, brown, black'
+    Pomoromantic: >
+        A rectangular flag with seven equal width horizontal stripes:
+        pink, light pink, white, light green, white, light pink, pink
+    Pomosexual: >
+        A rectangular flag with seven equal width horizontal stripes:
+        pink, light pink, white, light purple, white, light pink, pink
+    Progress_Pride: >
+        A rectangular flag with six equal-width horizontal stripes: red, orange, yellow, green, blue and purple;
+        a chevron (triangle) on the left side composed of stripes of the following colours (from the left):
+        white, pink, light blue, brown, black
+    Progress_Pride_: >
+        A rectangular flag with six equal-width horizontal stripes: red, orange, yellow, green, blue and purple;
+        a chevron (triangle) on the left side composed of stripes of the following colours (from the left):
+        yellow with a purple circle, white, pink, light blue, brown, black
     Queer: 'A rectangular flag with six equal-width horizontal stripes: red, orange, yellow, green, blue and purple'
-    Queer_: 'A rectangular flag with ivory white background and two downwards-pointing chevrons: light pink and washed-out purple'
-    Queerian: 'A rectangular flag with black background and four downwards-pointing chevrons: ivory white, light pink, blueish purple and purple'
+    Queer_: >
+        A rectangular flag with ivory white background and two downwards-pointing chevrons:
+        light pink and washed-out purple
+    Queerian: >
+        A rectangular flag with black background and four downwards-pointing chevrons:
+        ivory white, light pink, blueish purple and purple
     Queerplatonic: 'A rectangular flag with five equal width horizontal stripes: yellow, pink, white, grey, black'
     Quoiromantic: 'A rectangular flag with four equal width horizontal stripes: black, green, blue, grey'
-    Sapphic: 'A rectangular flag with three equal width horizontal stripes: pink, white, pink. In the centre is a purple flower'
+    Sapphic: >
+        A rectangular flag with three equal width horizontal stripes:
+        pink, white, pink. In the centre is a purple flower
     Sapphic_: 'A rectangular flag with four equal width horizontal stripes: purple, pink, yellow, green'
-    Sexuality_Questioning: 'A rectangular flag with horizontal stripes: narrow red, orange and yellow, wide white, narrow teal, bright pink and pink'
-    Straight_Ally: 'A rectangular flag with six equal-width horizontal stripes: red, orange, yellow, green, blue and purple; overlaid a white upwards-facing chevron'
-    Toric: 'A rectangular flag with five equal-width horizontal stripes: pink, bright pink, bright blue, bright green, green; overlaid a Mars symbol (♂) together with its nonbinary version (a circle and an asterisk)'
-    Transfeminine: 'A rectangular flag with seven equal-width horizontal stripes creating a gradient from blue on top, through pink in the middle, to blue on the bottom'
+    Sexuality_Questioning: >
+        A rectangular flag with horizontal stripes:
+        narrow red, orange and yellow, wide white, narrow teal, bright pink and pink
+    Straight_Ally: >
+        A rectangular flag with six equal-width horizontal stripes: red, orange, yellow, green, blue and purple;
+        overlaid a white upwards-facing chevron
+    Toric: >
+        A rectangular flag with five equal-width horizontal stripes:
+        pink, bright pink, bright blue, bright green, green;
+        overlaid a Mars symbol (♂) together with its nonbinary version (a circle and an asterisk)
+    Transfeminine: >
+        A rectangular flag with seven equal-width horizontal stripes
+        creating a gradient from blue on top, through pink in the middle, to blue on the bottom
     Transgender: 'A rectangular flag with five equal-width horizontal stripes: blue, pink, white, pink, blue'
-    Transmasculine: 'A rectangular flag with seven equal-width horizontal stripes creating a gradient from pink on top, through blue in the middle, to pink on the bottom'
-    Transneutral: 'A rectangular flag with seven equal-width horizontal stripes creating a gradient from blue on top, through yellow in the middle, to pink on the bottom'
+    Transmasculine: >
+        A rectangular flag with seven equal-width horizontal stripes
+        creating a gradient from pink on top, through blue in the middle, to pink on the bottom
+    Transneutral: >
+        A rectangular flag with seven equal-width horizontal stripes
+        creating a gradient from blue on top, through yellow in the middle, to pink on the bottom
     Trigender: 'A rectangular flag with five equal width horizontal stripes: pink, purple, green, purple, pink'
-    Trixic: 'A rectangular flag with five equal-width horizontal stripes: pink, bright pink, pink-orange, bright orange, orange; overlaid a Venus symbol (♀) together with its nonbinary version (a circle and an asterisk)'
-    Two_Spirit: 'A rectangular flag with six equal width horizontal stripes: black, white, yellow, red, blue, green. In the centre is a symbol coloured black of a sun, along with a symbol colored black of a half-moon'
-    Two_Spirit_: 'A rectangular flag with six equal-width horizontal stripes: red, orange, yellow, green, blue and purple; overlaid two feathers and a circle'
-    Xenogender: 'A rectangular flag with seven equal width horizontal stripes: red, light red, orange, yellow, blue, violet, purple. In the centre is a symbol resembling a four-striped rainbow, the bottom parts being connected by a horizontal line. In the middle of the symbol is an upside down five pointed star.'
+    Trixic: >
+        A rectangular flag with five equal-width horizontal stripes:
+        pink, bright pink, pink-orange, bright orange, orange;
+        overlaid a Venus symbol (♀) together with its nonbinary version (a circle and an asterisk)
+    Two_Spirit: >
+        A rectangular flag with six equal width horizontal stripes: black, white, yellow, red, blue, green.
+        In the centre is a symbol coloured black of a sun, along with a symbol colored black of a half-moon
+    Two_Spirit_: >
+        A rectangular flag with six equal-width horizontal stripes: red, orange, yellow, green, blue and purple;
+        overlaid two feathers and a circle
+    Xenogender: >
+        A rectangular flag with seven equal width horizontal stripes:
+        red, light red, orange, yellow, blue, violet, purple.
+        In the centre is a symbol resembling a four-striped rainbow,
+        the bottom parts being connected by a horizontal line.
+        In the middle of the symbol is an upside down five pointed star.
 
 calendar:
     header: 'Calendar'
