@@ -126,15 +126,15 @@ Wiadomości prywatne z fp kolektywu:
 Wiadomości prywatne z osobą członkowską:
 
 {gallery={
-    "/img-local/blog/dragan/dm-tess-1.jpg": "",
-    "/img-local/blog/dragan/dm-tess-2.jpg": "",
-    "/img-local/blog/dragan/dm-tess-3.jpg": "",
-    "/img-local/blog/dragan/dm-tess-4.jpg": "",
-    "/img-local/blog/dragan/dm-tess-5.jpg": "",
-    "/img-local/blog/dragan/dm-tess-6.jpg": "",
-    "/img-local/blog/dragan/dm-tess-7.jpg": "",
-    "/img-local/blog/dragan/dm-tess-8.jpg": "",
-    "/img-local/blog/dragan/dm-tess-9.jpg": "",
+    "/img-local/blog/dragan/dm-tess-1.png": "",
+    "/img-local/blog/dragan/dm-tess-2.png": "",
+    "/img-local/blog/dragan/dm-tess-3.png": "",
+    "/img-local/blog/dragan/dm-tess-4.png": "",
+    "/img-local/blog/dragan/dm-tess-5.png": "",
+    "/img-local/blog/dragan/dm-tess-6.png": "",
+    "/img-local/blog/dragan/dm-tess-7.png": "",
+    "/img-local/blog/dragan/dm-tess-8.png": "",
+    "/img-local/blog/dragan/dm-tess-9.png": "",
 }}
 
 Post z kwietnia 2023:
