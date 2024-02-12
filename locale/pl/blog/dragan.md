@@ -248,6 +248,12 @@ Post z kwietnia 2023:
     "/img-local/blog/dragan/post-2.png": "",
 }}
 
+Post z listopada 2023:
+
+{gallery={
+    "/img-local/blog/dragan/post-3.png": "",
+}}
+
 Komentarze i posty z lutego 2024:
 
 {gallery={
