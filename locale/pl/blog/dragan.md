@@ -1,4 +1,4 @@
-#  Oświadczenie w sprawie tekstu dra hab. Wojeciecha Dragana o Niebinarnym Spisie Powszechnym
+#  Oświadczenie w sprawie tekstu dra hab. Wojciecha Dragana o Niebinarnym Spisie Powszechnym
 
 <small>2024-02-13 | Kolektyw RJN & dr hab. Wojciech Dragan</small>
 
@@ -7,7 +7,7 @@
 W tym miejscu znajdował się pierwotnie inny tekst, będący częścią większego sporu.
 Wojciech Dragan zaproponował nam spotkanie, abyśmy spróbowały dojść do porozumienia.
 Ponieważ nam również zależy na deeskalacji konfliktu, zgodziłośmy się. Spotkanie zakończyło się w zgodzie,
-dlatego edytujemy posta i wpis na blogu oraz publikujemy wspólnie napisane oświadczenie:
+dlatego edytujemy ten wpis oraz publikujemy wspólnie napisane oświadczenie:
 
 Uznając wspólnie, że wolimy budować mosty, zamiast wznosić mury kolektyw „Rada Języka Neutralnego” oraz Wojciech Dragan oświadczają, że:
 
