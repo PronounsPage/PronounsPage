@@ -1,4 +1,4 @@
-# Profesor Dragan świadomie wprowadza opinię publiczną w błąd – sprostowanie w sprawie tekstu o Niebinarnym Spisie Powszechnym
+# Dr hab. Wojciech Dragan świadomie wprowadza opinię publiczną w błąd – sprostowanie w sprawie tekstu o Niebinarnym Spisie Powszechnym
 
 <small>2024-02-09 | Kolektyw</small>
 
