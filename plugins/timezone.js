@@ -29,6 +29,9 @@ export default {
             const location = parts[parts.length - 1].replace(/_/g, ' ');
             const displayLocation = displayParts[parts.length - 1].replace(/_/g, ' ');
             const tz = new IANAZone(timezone);
+            if (!tz.isValid) {
+                return null;
+            }
             const dt = DateTime.local().setZone(tz);
 
             return {

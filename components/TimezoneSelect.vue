@@ -10,15 +10,15 @@
                 <Icon v="times" />
             </button>
         </div>
-        <div v-if="timezone">
+        <div v-if="timezoneInfo">
             <div class="form-check form-switch my-2">
                 <label>
                     <input v-model="publishArea" class="form-check-input" type="checkbox">
                     <T>profile.timezone.publishArea</T><T>quotation.colon</T>
                     <br class="d-md-none">
                     <strong>
-                        <Icon :v="getTimezoneInfo(timezone).icon" />
-                        <T>profile.timezone.areas.{{ getTimezoneInfo(timezone).area }}</T>
+                        <Icon :v="timezoneInfo.icon" />
+                        <T>profile.timezone.areas.{{ timezoneInfo.area }}</T>
                     </strong>
                 </label>
             </div>
@@ -30,7 +30,7 @@
                     <br class="d-md-none">
                     <strong>
                         <Icon v="map-marked-alt" />
-                        {{ getTimezoneInfo(timezone).displayLocation }}
+                        {{ timezoneInfo.displayLocation }}
                     </strong>
                 </label>
             </div>
@@ -53,6 +53,11 @@ export default {
             publishArea: !!this.value?.area,
             publishLocation: !!this.value?.loc,
         };
+    },
+    computed: {
+        timezoneInfo() {
+            return this.getTimezoneInfo(this.timezone);
+        },
     },
     watch: {
         timezone() {
