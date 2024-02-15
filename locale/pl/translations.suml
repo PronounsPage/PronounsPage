@@ -1711,18 +1711,19 @@ census:
             Jeśli posługujesz się językiem angielskim, zapraszamy do wypełnienia również i tej ankiety.
     descriptionOpen:
         - >
-            Ankieta składa się z <strong>%questions% pytań</strong> i jest otwarta <strong>od %start% do %end%</strong>.
+            Ankieta jest <strong>anonimowa</strong>, składa się z <strong>%questions% pytań</strong>
+            i jest otwarta <strong>od %start% do %end%</strong>.
             W pytaniach wielokrotnego wyboru <strong>można zaznaczyć wiele odpowiedzi</strong>, jak również <strong>dopisać własne</strong>.
             By uniknąć tendencyjności, <strong>kolejność propozycji jest losowa</strong>.
     descriptionClosed: >
         Następny Spis odbędzie się w <strong>lutym</strong>.
     agree: >
         Wyrażam zgodę na przetwarzanie moich odpowiedzi
-        oraz na użycie zanonimizowanej wersji mojego adresu IP oraz fingerprintu przeglądarki
+        oraz na użycie mojego identyfikatora i <em>zanonimizowanej</em> wersji mojego adresu IP oraz fingerprintu przeglądarki
         do przeciwdziałania wandalizmom i spamowi.
-        Dane te nie są w stanie zidentyfikować żadnej osoby,
+        Dane te nie są w stanie zidentyfikować żadnej osoby, są trzymane osobno od odpowiedzi,
         zostaną użyte wyłącznie w celu zapewnienia unikalności odpowiedzi
-        i usunięte po zamknięciu spisu.
+        i usunięte niezwłocznie po zamknięciu spisu.
     start: 'Rozpocznij ankietę'
     finished: >
         Dziękujemy za wzięcie udziału w spisie powszechnym!

@@ -20,7 +20,7 @@ export default {
     },
     data() {
         return {
-            key: this.$slots.default[0].text,
+            key: (this.$slots.default[0].text || '').trim(),
         };
     },
     computed: {
