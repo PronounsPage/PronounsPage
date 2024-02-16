@@ -1403,7 +1403,27 @@ links:
                     inkluzywności. Sugeruje to nie tylko wyraźną rolę języka inkluzywnego na decyzje w procesie
                     rekrutacji, ale również zachodzące zmiany w postrzeganiu języka wrażliwego na płeć.
             tags: ['język równościowy', 'niebinarność', 'wywiady']
-
+        -
+            year: 2023
+            reference: >
+                Antkowiak, Grzegorz. 2023. {/docs-local/Praca%20magisterska%20Grzegorz%20Antkowiak.pdf=Publiczna sfera komunikacji: implementacja neutralnego płciowo języka polskiego.}
+                Praca magisterska. Uniwersytet im. Adama Mickiewicza w Poznaniu.
+            abstract:
+                - >
+                    Celem pracy było zbadanie, jak język neutralny płciowo mógłby funkcjonować w sferze publicznej języka.
+                    W pierwszym rozdziale zostaje przedstawiona charakterystyka, historia i najnowszy stan badań dziedzin
+                    <em>gender studies</em> oraz lingwistyki genderowej. Zbadane zostają zjawiska <em>gender mainstream</em>
+                    oraz seksizmu językowego. Ostatnia część rozdziału została poświęcona opracowaniu obecnych wytycznych
+                    względem języka neutralnego. Następny rozdział skupia się na rodzajowości języka polskiego poprzez
+                    analizę poszczególnych części mowy i terminologii charakterystycznej dla rodzajów gramatycznych.
+                    Zostaje również zbadany system grzeczności oraz jego rola w rodzajowości języka polskiego.
+                    Ostatnia część pracy skupia się na wprowadzeniu własnego podziału form neutralnych na trzy 
+                    kategorie oraz na analizie oraz przekształceniu „Narodowego Spisu Powszechnego Ludności i Mieszkań 2021”
+                    na język neutralny. Na podstawie badań zostały ustalone możliwości tworzenia oficjalnych tekstów
+                    w polskim języku neutralnym, który może zostać wyrażony poprzez formy w pełni neutralne dla każdej
+                    osoby lub przez włączanie do wypowiedzi kategorii rodzajowych zarezerwowanych dla osób niebinarnych. 
+                    Na końcu przedstawiono prognozy rozwoju języka neutralnego i sugestie jego implementacji w sferze publicznej.
+            tags: ['język równościowy', 'niebinarność', 'neutratywy', 'niestandardowe formy rodzajowe']
     mediaGuests:
         -
             icon: 'newspaper'
