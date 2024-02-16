@@ -23,6 +23,9 @@ export default {
             return DateTime.local().zone.name;
         },
         getTimezoneInfo(timezone) {
+            if (!timezone) {
+                return null;
+            }
             const parts = timezone.split('/');
             const displayParts = this.timezoneDisplayName(timezone).split('/');
             const area = parts[0];
