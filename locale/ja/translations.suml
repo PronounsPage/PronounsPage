@@ -545,7 +545,7 @@ profile:
         hide: 'カードをぼかす'
         display: 'カードを続ける'
         info: >
-            一部のコンテンツは{/terms=Terms of Service}で許可されていることがありますが、未成年やPTSDを抱えている人にとって不適切で刺激的になる可能性があります。
+            一部のコンテンツは{/利用規約=Terms of Service}で許可されていることがありますが、未成年やPTSDを抱えている人にとって不適切で刺激的になる可能性があります。
             あなたのカードを訪問する人に敬意を払い、事前に警告してください。コンテンツの警告の例としては「アルコールの言及」、「性的ほのめかし」、「同性愛嫌悪の状況についての言及」などが挙げられます。
     flagsCustomForm:
         label: 'ラベル名'
@@ -754,7 +754,7 @@ ban:
     # TODO
     appeal: >
         Moderation is a complex and delicate subject. It's being done by volunteers who might not always agree with each other
-        or be aware of some issues. If you think your account didn't breach our {/terms=Terms of Service},
+        or be aware of some issues. If you think your account didn't breach our {/利用規約=Terms of Service},
         please contact us at {mailto:contact@pronouns.page=contact@pronouns.page} and we might get another look in a bigger group.
     appealEmail: >
         Moderation is a complex and delicate subject. It's being done by volunteers who might not always agree with each other
@@ -766,7 +766,7 @@ report:
     comment: 'このプロフィールのどこが問題かを簡潔に書いてください。'
     confirm: '@%username%のプロフィールを報告してもよろしいですか？'
     sent: '報告が送信されました。ご協力ありがとうございました！'
-    terms: '{/terms=利用規約}で何が禁止されているかを確認してください：'
+    terms: '{/利用規約=利用規約}で何が禁止されているかを確認してください：'
     hoarding: 'ユーザー名が他の人に予約されているという報告はしないでください。一定期間利用がないカードなしのアカウントは自動的に削除されます。報告しても削除が早くなることはありません。'
 
 flags:

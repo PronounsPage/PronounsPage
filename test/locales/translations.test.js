@@ -1,7 +1,9 @@
-import { expect, test } from '@jest/globals';
+import { afterEach, beforeEach, describe, expect, jest, test } from '@jest/globals';
+import pathToRegexp from 'path-to-regexp';
 
 import { loadSumlFromBase } from '../../server/loader.js';
 import locales from '../../locale/locales.js';
+import { deepGet, deepListKeys } from '../../src/helpers.js';
 
 const baseTranslations = loadSumlFromBase('locale/_base/translations');
 const typeFlexibleKeys = new Set(['home.generator.alt']);
@@ -52,9 +54,75 @@ function recursivelyValidateSchema(actual, base, parentKey = '') {
     return messages;
 }
 
-test.each(locales)('translations of $code match schema of base translations', ({ code }) => {
+function toBeValidPath(actual, paths, key) {
+    const encoded = encodeURI(actual);
+    const pass = paths.some((matcher) => encoded.match(matcher));
+    if (pass) {
+        return {
+            message: () => `expected ${this.utils.printReceived(actual)} inside ${this.utils.printReceived(key)} ` +
+                'to not be a known internal link',
+            pass: true,
+        };
+    } else {
+        return {
+            message: () => `expected ${this.utils.printReceived(actual)} inside ${this.utils.printReceived(key)} ` +
+                'to be a known internal link',
+            pass: false,
+        };
+    }
+}
+
+const pathRegex = /\{(\/[^}]+?)(?:#[^}]+)?=[^}]+\}/g;
+
+describe.each(locales)('translations for $code', ({ code, published }) => {
+    const config = loadSumlFromBase(`locale/${code}/config`);
     const translations = loadSumlFromBase(`locale/${code}/translations`);
-    expect(translations).toMatchBaseTranslationSchema();
+
+    beforeEach(() => {
+        jest.unstable_mockModule('../../server/loader.js', () => {
+            return {
+                loadSuml(name) {
+                    if (name === 'config') {
+                        return config;
+                    } else if (name === 'translations') {
+                        return translations;
+                    }
+                },
+            };
+        });
+    });
+
+    afterEach(() => {
+        jest.resetModules();
+    });
+
+    test('match schema of base translations', () => {
+        expect(translations).toMatchBaseTranslationSchema();
+    });
+
+    test('contain valid internal links', async () => {
+        if (!published) {
+            // unpublished versions are ignored for now because they have a lot of errors
+            return;
+        }
+
+        // use query string to force reload
+        const { default: nuxtConfig } = await import(`../../nuxt.config.js?${code}`);
+
+        const routes = [];
+        nuxtConfig.router.extendRoutes(routes, () => null);
+        const paths = routes.filter((route) => route.name !== 'all').map((route) => pathToRegexp(route.path));
+
+        for (const key of deepListKeys(translations)) {
+            const translation = deepGet(translations, key);
+            if (typeof translation !== 'string') {
+                continue;
+            }
+            for (const match of translation.matchAll(pathRegex)) {
+                expect(match[1]).toBeValidPath(paths, key);
+            }
+        }
+    });
 });
 
-expect.extend({ toMatchBaseTranslationSchema: toMatchBaseTranslationsSchema });
+expect.extend({ toMatchBaseTranslationSchema: toMatchBaseTranslationsSchema, toBeValidPath });

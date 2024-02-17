@@ -4,6 +4,7 @@ import { loadSuml } from './server/loader.js';
 import autoprefixer from 'autoprefixer';
 import fs from 'fs';
 import path from 'path';
+import rtlcss from 'rtlcss';
 import { buildDict, buildList } from './src/helpers.js';
 import buildLocaleList from './src/buildLocaleList.js';
 import formatError from './src/error.js';
@@ -18,6 +19,9 @@ const description = translations.description;
 const keywords = (translations?.seo?.keywords || []).join(', ');
 const banner = `${process.env.BASE_URL}/api/banner/zaimki.png`;
 const colour = '#C71585';
+
+const __dirname = new URL('.', import.meta.url).pathname;
+
 const logo = fs.readFileSync(`${__dirname}/static/logo/logo.svg`).toString('utf-8')
     .replace('/></svg>', 'fill="currentColor"/></svg>');
 const versionFile = `${__dirname}/cache/version`;
@@ -88,7 +92,7 @@ const postCssPlugins = [
 ];
 
 if (config.dir === 'rtl') {
-    postCssPlugins.push(require('rtlcss'));
+    postCssPlugins.push(rtlcss);
 }
 
 const getAllFiles = function (dirPath, arrayOfFiles) {
