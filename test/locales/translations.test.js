@@ -1,7 +1,7 @@
 import { expect, test } from '@jest/globals';
 
-import { loadSumlFromBase } from '../server/loader.js';
-import locales from '../locale/locales.js';
+import { loadSumlFromBase } from '../../server/loader.js';
+import locales from '../../locale/locales.js';
 
 const baseTranslations = loadSumlFromBase('locale/_base/translations');
 const typeFlexibleKeys = new Set(['home.generator.alt']);
