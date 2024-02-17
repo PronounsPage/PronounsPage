@@ -6,7 +6,7 @@ const __dirname = new URL('.', import.meta.url).pathname;
 const vars = {};
 
 for (const [, name, value] of fs.readFileSync(`${__dirname}/../data/variables.scss`).toString('utf-8')
-    .matchAll(/^\$([^:]+): '([^']+)';$/gm)) {
+    .matchAll(/^\$([^:]+): '([^']+)'(?:, '[^']+')*;$/gm)) {
     vars[name] = value;
 }
 
