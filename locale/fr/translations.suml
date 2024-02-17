@@ -570,7 +570,8 @@ profile:
     sensitive:
         header: 'Avertissement de contenu'
         info: >
-            Certains contenus peuvent être autorisés par nos {/terms=Conditions d'utilisation}, mais ne pas convenir aux
+            Certains contenus peuvent être autorisés par nos {/termes=Conditions d'utilisation},
+            mais ne pas convenir aux
             mineurs, être potentiellement déclencheurs pour les personnes souffrant de traumatismes, etc. Veuillez
             respecter les personnes visitant votre carte et les avertir à l'avance. Des exemples de CW pourraient être
             "mention d'alcool", "insinuations sexuelles", "mention d'une situation queerphobe".
@@ -615,7 +616,7 @@ profile:
         Vous pouvez utiliser ce site pour créer votre carte, {/@example=comme celle ci},
         avec vos noms, pronoms, drapeaux, mots préférés, etc…
         Vous pourrez ensuite copier le lien dans votre bio ou dans vos signatures de mail.
-        Créez votre compte {/account=ici}.
+        Créez votre compte {/compte=ici}.
     example: 'Voir un exemple de carte'
 
     bannerButton: 'Créer une carte'
@@ -710,7 +711,7 @@ confirm:
 terms:
     header: 'Conditions d''utilisation'
     lastUpdate: 'Dernière mise à jour'
-    consent: 'En vous inscrivant, vous acceptez les {/terms=Conditions d''utilisation}.'
+    consent: 'En vous inscrivant, vous acceptez les {/termes=Conditions d''utilisation}.'
     update:
         header: 'Nous avons mis à jour nos conditions d''utilisation.'
         intro: >
@@ -783,7 +784,7 @@ ban:
     termsIntro: 'Selon nos {/termes=Termes de service}'
     appeal: >
         La modération est un sujet complexe et délicat. Elle est assurée par des bénévoles qui ne sont pas toujours d'accord entre elleux
-        ou ne sont pas toujours au courant de certains problèmes. Si vous pensez que votre compte n'a pas enfreint nos {/terms=Conditions d'utilisation},
+        ou ne sont pas toujours au courant de certains problèmes. Si vous pensez que votre compte n'a pas enfreint nos {/termes=Conditions d'utilisation},
         veuillez nous contacter à {mailto:contact@pronouns.page=contact@pronouns.page} et nous pourrons peut-être nous pencher à nouveau sur la question au sein d'un groupe plus important.
     appealEmail: >
         La modération est un sujet complexe et délicat. Elle est assurée par des bénévoles qui ne sont pas toujours d'accord entre elleux

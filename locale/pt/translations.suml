@@ -439,7 +439,7 @@ contact:
             header: 'Crie uma nova versão em outro idioma '
             description: >
                 Instruções para criar uma nova versão em outro idioma estão disponíveis
-                {https://en.pronouns.page/new-version=aqui}. Antes de começar, por favor, {/contact=contate-nos} para que
+                {https://en.pronouns.page/new-version=aqui}. Antes de começar, por favor, {/contato=contate-nos} para que
                 assim a gente possa coordenar com outres um trabalho em conjunto.
         entries:
             header: 'Adicione páginas'
@@ -665,7 +665,7 @@ profile:
         Você pode usar o nosso site para criar cartões, {/@example=como esse},
         que está incluindo seus nomes, prononomes, bandeiras, palavras de que se gosta, etc.
         Depois pode por no seu bio ou rodapé de e-mail.
-        Somente crie a sua conta {/account=aqui}.
+        Somente crie a sua conta {/conta=aqui}.
     bannerButton: 'Crie um cartão'
     card:
         link: 'Imagem do cartão'
@@ -682,7 +682,7 @@ profile:
     sensitive:
         header: 'Aviso de conteúdo'
         info: >
-            Alguns conteúdos são permitidos pelos nossos {/terms=Termos de Serviço}, mas que ainda podem não ser
+            Alguns conteúdos são permitidos pelos nossos {/termos=Termos de Serviço}, mas que ainda podem não ser
             apropriados para menores de idade, potencialmente engatilhando pessoas com traumas, etc. Por favor, aja com
             respeito com quem visita seu cartão e avise previamente sobre tal conteúdo. Exemplos de Aviso de Conteúdo
             podem ser a "menção ao álcool", "insinuações sexuais", "menção á uma situação queerfóbica"...
@@ -774,7 +774,7 @@ confirm:
 terms:
     header: 'Termos de Serviço'
     lastUpdate: 'Atualizados pela última vez em'
-    consent: 'Ao se registrar, você aceita os {/terinos=Termos de Serviço}.'
+    consent: 'Ao se registrar, você aceita os {/termos=Termos de Serviço}.'
 
 privacy:
     header: 'Política de Privacidade' # TODO
@@ -842,15 +842,6 @@ ban:
     header: 'Seu perfil não mais aparecerá em nosso site.'
     banned: 'Seu perfil não mais aparecerá em nosso site.'
     termsIntro: 'De acordo com nossos {/termos=termos de uso}'
-    # TODO
-    appeal: >
-        Moderation is a complex and delicate subject. It's being done by volunteers who might not always agree with each other
-        or be aware of some issues. If you think your account didn't breach our {/terms=Terms of Service},
-        please contact us at {mailto:contact@pronouns.page=contact@pronouns.page} and we might get another look in a bigger group.
-    appealEmail: >
-        Moderation is a complex and delicate subject. It's being done by volunteers who might not always agree with each other
-        or be aware of some issues. If you think your account didn't breach our Terms of Service,
-        please respond to this email and we might get another look in a bigger group.
 
 report:
     action: 'Reportar abuso'

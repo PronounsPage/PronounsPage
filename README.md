@@ -195,7 +195,8 @@ If you're having issues with [HRM](https://webpack.js.org/concepts/hot-module-re
 You can either translate on-site via the translation mode, which will get merged eventually by the team
 or by directly editing the corresponding `translation.suml`.
 If a locale does not have a value translated, those inside `_base/translation.suml` are used.
-Please check `TODO` comments and translation values which have been copied, not translated from `_base`.
+Please check `TODO` comments and translation values which have been copied, but not translated from `_base`.
+If the original contains internal links, ensure that the route is also valid for your locale.
 To check for missing translations, you can use the `admin/translations/missing` route.
 
 ### Creating a new language version

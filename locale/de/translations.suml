@@ -469,7 +469,7 @@ contact:
             header: 'Erstelle eine neue Sprachversion'
             description: >
                 Anweisungen zum Erstellen einer neuen Sprachversion findest du
-                {https://en.pronouns.page/new-version=hier}. Bevor du beginnst, {/contact=kontaktiere uns} bitte, um sich
+                {https://en.pronouns.page/new-version=hier}. Bevor du beginnst, {/kontakt=kontaktiere uns} bitte, um sich
                 mit anderen abzustimmen, die möglicherweise auch daran arbeiten können.
         translations:
             header: 'Übersetzungen hinzufügen oder korrigieren'
