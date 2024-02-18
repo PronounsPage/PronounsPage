@@ -32,19 +32,18 @@
 
 <script>
 export default {
+    props: {
+        dismissable: { type: Boolean },
+    },
     data() {
         return {
             display: false,
-        }
-    },
-    methods: {
-        dismiss() {
-            localStorage.setItem('safariWarningDismissed', '1');
-            this.display = false;
-        },
+        };
     },
     mounted() {
-        if (!process.client) { return; }
+        if (!process.client) {
+            return;
+        }
 
         this.display = this.$isSafari();
 
@@ -52,8 +51,11 @@ export default {
             this.display = false;
         }
     },
-    props: {
-        dismissable: { type: Boolean },
+    methods: {
+        dismiss() {
+            localStorage.setItem('safariWarningDismissed', '1');
+            this.display = false;
+        },
     },
 };
 </script>
