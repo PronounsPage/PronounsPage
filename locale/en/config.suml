@@ -362,10 +362,15 @@ links:
             headline: 'TransSocial'
             extra: ' – a social media platform that integrates links to PronounsPage cards'
         -
-            icon: 'https://fontawesome.com/v5/icons/phone-volume?f=classic&s=light'
+            icon: 'phone-volume'
             url: 'https://www.genderlessvoice.com/'
             headline: 'Q – GenderLess Voice'
-            extra: 'Q is a genderless voice assistant which is able to generate voice which is gender neutral. It would not only reflect diversity of our world, but also reduce the gender bias.'
+            extra: '– Q is a genderless voice assistant which is able to generate voice which is gender neutral. It would not only reflect diversity of our world, but also reduce the gender bias.'
+        -
+            icon: 'laugh-squint'
+            url: 'https://genders.wtf/'
+            headline: 'Genders.WTF'
+            extra: ' – a collection of forms asking users for their gender in a hilariously wrong way'
 
     zine:
         enabled: false
