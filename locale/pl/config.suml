@@ -885,7 +885,7 @@ links:
             year: 2012
             reference: >
                 Rzeczkowski, Marcin. 2012. <strong>Poza rodzajami męskim i żeńskim – trzecie płcie a język polski.</strong>
-                \[w:] Mariusz Kraska, Anna Gumowska, and Joanna Wróbel (red.) <em>Między nieobecnością a nadmiarem.
+                \[w:] Mariusz Kraska, Anna Gumowska i Joanna Wróbel (red.) <em>Między nieobecnością a nadmiarem.
                 O niedopowiedzeniu i nienasyceniu we współczesnej kulturze.</em> Gdańsk: Wydawnictwo Uniwersytetu Gdańskiego. 203-212.
             abstract:
                 - >
@@ -1465,6 +1465,29 @@ links:
                     the external characteristics of nonbinary people. We suggest that support programs could be targeted first to those
                     who are most vulnerable to inferior treatment.
             tags: ['niebinarność', 'postrzeganie osób niebinarnych', 'głos', 'niestandardowe formy rodzajowe', 'rodzaj neutralny']
+        -
+            year: 2022
+            reference: >
+                Jaworska, Justyna. 2022. {https://www.academia.edu/81910906=Rozszerzenie znaczenia leksemu <em>osoba</em> jako przykład nowego typu zmiany semantycznej.}
+                /[w:] Przemysław Megger, Monika Miłosz i Aleksandra Orzechowicz (red.) <em>Dialogi i monologi.</em> Warszawa: Wydział Polonistyki Uniwersytetu Warszawskiego. 71-82.
+            abstract:
+                - >
+                    Celem niniejszej pracy jest próba odnotowania rozszerzenia znaczenia leksemu
+                    <em>osoba</em> i zaistniałej w związku z nim językowej zmiany semantycznej, której typ
+                    jest nowy na tle prezentowanych w literaturze przedmiotu.
+                    W pierwszej części tekstu zostanie omówione pojęcie niebinarności, ponieważ
+                    to zapotrzebowanie jej wyrażenia na płaszczyźnie werbalnej, stało się
+                    pobudką do zajścia nowej zmiany semantycznej. Następnie zostanie zaprezentowane
+                    porównanie leksemów <em>człowiek</em> i <em>osoba</em>, wśród których przedstawiciele
+                    środowisk niebinarnych mogli wybierać w celu nazwania siebie, by w dalszej
+                    kolejności przyjrzeć się temu, co zadziało się z leksemem <em>osoba</em>. I na koniec
+                    zostaną przedstawione rozważania nad tym z jakim właściwie typem zmiany
+                    znaczeniowej w obliczu neosemantyzacji leksemu <em>osoba</em> mamy do czynienia.
+                    Jako ilustrację omawianych w tekście szczegółowych kwestii wykorzystano
+                    wyszukane ręcznie, pochodzące z różnych źródeł przykłady zastosowania leksemu
+                    <em>osoba</em> osadzone w kontekście wskazującym na nowopowstałe znaczenie.
+                    Jednostki zaczerpnięte z sieci zostały opatrzone adresem internetowym i datą dostępu.
+            tags: ['niebinarność', 'osobatywy', 'niestandardowe formy rodzajowe']
     mediaGuests:
         -
             icon: 'newspaper'
