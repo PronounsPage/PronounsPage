@@ -44,10 +44,8 @@ const buildPronounFromTemplate = (key, template) => {
         template.description,
         template.normative || false,
         buildDict(function*(morphemes) {
-            for (const k in morphemes) {
-                if (morphemes.hasOwnProperty(k)) {
-                    yield [k, buildMorphemeFromTemplate(key, morphemes[k])];
-                }
+            for (const m of MORPHEMES) {
+                yield [m, Object.hasOwn(morphemes, m) ? buildMorphemeFromTemplate(key, morphemes[m]) : null];
             }
         }, template.morphemes),
         [template.plural || false],

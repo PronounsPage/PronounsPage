@@ -398,7 +398,7 @@ contact:
             header: 'Lag en ny språk versjon'
             description: >
                 Intruksjoner for å lage en ny språk versjon er tilgjengelige {https://en.pronouns.page/new-version=her}.
-                Før du starter, vennligst {/contact=kontakt oss} for å koordinere med andre om det.
+                Før du starter, vennligst {/kontakt=kontakt oss} for å koordinere med andre om det.
         translations:
             header: 'Legg til eller rett oversettelser'
             description: >
@@ -543,7 +543,7 @@ profile:
         Du kan også bruke nettsiden vår til å lage et kort, {/@example=sånn som denne},
         som inneholder navnene dine, pronomen, pride flagg, likte ord, osv.
          Så kan du linke den til din bio eller epost-signatur.
-        Bare lag en bruker {/account=her}.
+        Bare lag en bruker {/bruker=her}.
     bannerButton: 'Lag et kort'
     card:
         link: 'Kortbilde'
@@ -646,7 +646,7 @@ crud:
     search: 'Søk…'
     author: 'Lagt til av'
     saved: 'Endringer er lagret!'
-    loginRequired: '{/account=Log in} for å'
+    loginRequired: '{/bruker=Log in} for å'
     copy: 'Kopier link'
     download: 'Last ned'
     loadAll: 'Last inn alle…'
@@ -696,7 +696,7 @@ confirm:
 terms:
     header: 'Vilkår og betingelser'
     lastUpdate: 'Sist oppdatert'
-    consent: 'Ved å registrere deg sier du ja til våre vilkår og betingelser {/vilkår=vilkår og betingelser}.'
+    consent: 'Ved å registrere deg sier du ja til våre vilkår og betingelser {/vilkar=vilkår og betingelser}.'
 
 privacy:
     header: 'Personvernerklæring '
@@ -760,24 +760,13 @@ ban:
     confirm: 'Er du sikker på at du vil forby @%username%?'
     header: 'Du er forbydd. Profilen din vil ikke bli vist til noen.'
     banned: 'Forbydd'
-    termsIntro: 'Ifølge våre {/termes=Terms of Service}'
-    # TODO
-    appeal: >
-        Moderation is a complex and delicate subject. It's being done by volunteers who might not always agree with each other
-        or be aware of some issues. If you think your account didn't breach our {/terms=Terms of Service},
-        please contact us at {mailto:contact@pronouns.page=contact@pronouns.page} and we might get another look in a bigger group.
-    appealEmail: >
-        Moderation is a complex and delicate subject. It's being done by volunteers who might not always agree with each other
-        or be aware of some issues. If you think your account didn't breach our Terms of Service,
-        please respond to this email and we might get another look in a bigger group.
+    termsIntro: 'Ifølge våre {/vilkar=Terms of Service}'
 
 report:
     action: 'Rapporter problem'
     comment: 'Vennligst forklar enkelt hva som er galt med denne profilen'
     confirm: 'Er du sikker på at du vil rapportere @%username%?'
     sent: 'Rapport sendt. Takk for hjelpen!'
-    terms: 'Keep in mind what''s forbidden according to our {/terms=Terms of Service}' # TODO
-    hoarding: 'Please don''t report for “username hoarding”. We automatically remove accounts without cards after a period of inactivity. Your report will not make it faster.' # TODO
 
 translationMode:
     changes: 'Endringer'

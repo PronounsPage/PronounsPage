@@ -130,6 +130,40 @@ describe('when configured that null pronouns are available', () => {
             expect(buildPronoun(pronouns, `:${name}`, translator).morphemes.possessive_pronoun).toBe(`${name}s`);
         });
     });
+
+    describe('when some morphemes are not defined in template', () => {
+        beforeEach(() => {
+            global.config.pronouns.null = {
+                morphemes: {
+                    pronoun_subject: '#',
+                    pronoun_object: '#',
+                    possessive_determiner: '#\'s',
+                    possessive_pronoun: '#\'s',
+                },
+            };
+        });
+        test('they become null', () => {
+            const actual = expect(buildPronoun(pronouns, ':S', translator));
+            actual.toBeDefined();
+            actual.toEqual(new Pronoun(
+                'S',
+                '',
+                false,
+                {
+                    pronoun_subject: 'S',
+                    pronoun_object: 'S',
+                    possessive_determiner: 'S\'s',
+                    possessive_pronoun: 'S\'s',
+                    reflexive: null,
+                },
+                [false],
+                [false],
+                [],
+                '__generator__',
+                false,
+            ));
+        });
+    });
 });
 
 describe('when configured that slashes contain all morphemes', () => {

@@ -26,10 +26,14 @@ check:
         # the referenced SHA needs to be additionally changed in yarn.lock
         - 'sed -i "s/f00db606f659dca78b143b7bcab5671b2cb459a8/0d322c775cbe9bf99da261700be30251291b51a8/" yarn.lock'
         - yarn install --frozen-lockfile || record_failure
-        - git restore package.json yarn.lock
         - end_section
 
+        - start_section "Setup"
+        - make install
+        # revert the changes for the FontAwesomePro dependency only now because `make install` calls `yarn`
+        - git restore package.json yarn.lock
         - make switch LANG=en
+        - end_section
 
         - start_section "Unit Tests"
         - >
