@@ -19,6 +19,7 @@
         "types": [
             "@nuxt/types",
             "@nuxt/typescript-build",
+            "@nuxtjs/sentry",
             "@types/node"
         ]
     },

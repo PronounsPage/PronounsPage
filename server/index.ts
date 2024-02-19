@@ -2,6 +2,7 @@ import '../src/dotenv.js';
 
 import express from 'express';
 import type { Request, Response, NextFunction } from 'express';
+import * as Sentry from '@sentry/node';
 import authenticate from '../src/authenticate.ts';
 import dbConnection from './db.ts';
 import type { Database, SQLQuery } from './db.ts';
@@ -44,6 +45,9 @@ const MemoryStore = memorystore(session);
 
 const app = express();
 app.enable('trust proxy');
+
+app.use(Sentry.Handlers.requestHandler());
+app.use(Sentry.Handlers.tracingHandler());
 
 app.use(express.json({
     verify: (req, res, buf) => {
@@ -151,6 +155,8 @@ app.use(blogRoute);
 app.use(calendarRoute);
 app.use(translationsRoute);
 app.use(subscriptionRoute);
+
+app.use(Sentry.Handlers.errorHandler());
 
 app.use((err: unknown, req: Request, res: Response, _next: NextFunction) => {
     console.error(formatError(err, req));

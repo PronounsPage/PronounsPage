@@ -189,6 +189,7 @@ const nuxtConfig: NuxtConfig = {
         ['@nuxtjs/redirect-module', {
             rules: config.redirects,
         }],
+        '@nuxtjs/sentry',
         'cookie-universal-nuxt',
         'vue-plausible',
     ],
@@ -216,6 +217,11 @@ const nuxtConfig: NuxtConfig = {
         //                If it's not done manually, a privacy issue occurs, which we *do not want*
         //                - tecc
         enableAutoPageviews: false,
+    },
+    sentry: {
+        tracing: {
+            tracesSampleRate: 0.1,
+        },
     },
     publicRuntimeConfig: {
         ...config,
