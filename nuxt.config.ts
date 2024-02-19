@@ -485,6 +485,12 @@ const nuxtConfig: NuxtConfig = {
                 });
             },
         },
+        listen(_server, { port }) {
+            if (version) {
+                process.stderr.write(`[${new Date().toISOString()}] ` +
+                    `Listening on port ${port} with version ${version}`);
+            }
+        },
     },
 };
 
