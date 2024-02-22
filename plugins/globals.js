@@ -50,7 +50,7 @@ export default ({ app, store }) => {
         store.commit('showTranslationMode');
     }
 
-    Vue.prototype.$loadScript = (name, src) => {
+    Vue.prototype.$loadScript = (name, src, nonce = undefined) => {
         if (!process.client || document.querySelectorAll(`script.${name}-script`).length > 0) {
             return new Promise((resolve) => {
                 resolve();
@@ -65,6 +65,9 @@ export default ({ app, store }) => {
 
         const s = document.createElement('script');
         s.setAttribute('src', src);
+        if (nonce) {
+            s.setAttribute('nonce', nonce);
+        }
         s.classList.add(`${name}-script`);
         s.onload = resolveFn;
         s.onerror = rejectFn;

@@ -58,6 +58,14 @@ export default {
             await this.$loadScript('twitter', 'https://platform.twitter.com/widgets.js');
         }
 
+        if (this.content.includes('fb-post')) {
+            var divElement = document.createElement("div");
+            divElement.id = "fb-root";
+            document.body.appendChild(divElement);
+
+            await this.$loadScript('facebook', 'https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v19.0', 'xwbrn1J4');
+        }
+
         for (const wall of this.$el.querySelectorAll('.columnist-wall')) {
             const columnist = new Columnist(wall);
             columnist.start();
