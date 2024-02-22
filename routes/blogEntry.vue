@@ -59,8 +59,8 @@ export default {
         }
 
         if (this.content.includes('fb-post')) {
-            var divElement = document.createElement("div");
-            divElement.id = "fb-root";
+            var divElement = document.createElement('div');
+            divElement.id = 'fb-root';
             document.body.appendChild(divElement);
 
             await this.$loadScript('facebook', 'https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v19.0', 'xwbrn1J4');
