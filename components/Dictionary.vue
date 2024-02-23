@@ -161,8 +161,8 @@
 </template>
 
 <script>
-import { Noun } from '../src/classes.js';
-import { buildDict } from '../src/helpers.js';
+import { Noun } from '../src/classes.ts';
+import { buildDict } from '../src/helpers.ts';
 import hash from '../plugins/hash.js';
 
 export default {

@@ -57,7 +57,7 @@
 </template>
 
 <script>
-import { head } from '../src/helpers.js';
+import { head } from '../src/helpers.ts';
 import { calendar } from '../src/calendar/calendar.js';
 import { Day } from '../src/calendar/helpers.js';
 

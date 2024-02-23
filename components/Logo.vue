@@ -12,7 +12,7 @@
 <script>
 import { Day } from '../src/calendar/helpers.js';
 import { calendar } from '../src/calendar/calendar.js';
-import { ImmutableArray } from '../src/helpers.js';
+import { ImmutableArray } from '../src/helpers.ts';
 
 export default {
     props: {

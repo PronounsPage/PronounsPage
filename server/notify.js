@@ -1,8 +1,8 @@
 import '../src/dotenv.js';
 
-import dbConnection from './db.js';
-import mailer from '../src/mailer.js';
-import { isGranted } from '../src/helpers.js';
+import dbConnection from './db.ts';
+import mailer from '../src/mailer.ts';
+import { isGranted } from '../src/helpers.ts';
 
 const shouldNotify = (frequency) => {
     if (frequency === 0) {

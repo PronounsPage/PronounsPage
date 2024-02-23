@@ -199,8 +199,8 @@
 </template>
 
 <script>
-import { Noun, NounDeclension, SourceLibrary } from '../../../src/classes.js';
-import { head } from '../../../src/helpers.js';
+import { Noun, NounDeclension, SourceLibrary } from '../../../src/classes.ts';
+import { head } from '../../../src/helpers.ts';
 import NounsNav from './NounsNav.vue';
 import templates from './iksatywy.tsv';
 

@@ -1,7 +1,12 @@
 <template>
     <div class="input-group input-group-sm w-auto">
         <span class="input-group-text">/</span>
-        <input v-model="rawPronunciation" class="form-control mw-input" :placeholder="$t('profile.pronunciation.ipa')" maxlength="255">
+        <input
+            v-model="rawPronunciation"
+            class="form-control mw-input"
+            :placeholder="$t('profile.pronunciation.ipa')"
+            maxlength="255"
+        >
         <span class="input-group-text">/</span>
         <PronunciationSpeaker
             v-for="voice in voices"
@@ -13,16 +18,19 @@
     </div>
 </template>
 
-<script>
-import { escapePronunciationString, unescapePronunciationString } from '../src/helpers.js';
+<script lang="ts">
+import Vue from 'vue';
+import type { PropType } from 'vue';
 
-export default {
+import { escapePronunciationString, unescapePronunciationString } from '../src/helpers.ts';
+
+export default Vue.extend({
     props: {
-        value: { default: null, type: String },
+        value: { default: null, type: String as PropType<string | null> },
     },
     computed: {
         rawPronunciation: {
-            get() {
+            get(): string {
                 if (this.value) {
                     const phonemes = this.value.substring(1, this.value.length - 1);
                     return unescapePronunciationString(phonemes);
@@ -30,7 +38,7 @@ export default {
                     return '';
                 }
             },
-            set(rawPronunciation) {
+            set(rawPronunciation: string) {
                 let pronunciation;
                 if (rawPronunciation) {
                     pronunciation = `/${escapePronunciationString(rawPronunciation)}/`;
@@ -41,7 +49,7 @@ export default {
                 this.$emit('input', pronunciation);
             },
         },
-        voices() {
+        voices(): string[] {
             if (this.$config.pronunciation.enabled) {
                 return Object.keys(this.$config.pronunciation.voices);
             } else {
@@ -49,5 +57,5 @@ export default {
             }
         },
     },
-};
+});
 </script>

@@ -1,5 +1,5 @@
 import SQL from 'sql-template-strings';
-import { config as socialLoginConfig } from './social.js';
+import { config as socialLoginConfig } from './social.ts';
 
 const upsertBanArchive = async (db, type, value) => {
     await db.get(SQL`INSERT INTO bans (type, value) VALUES (${type}, ${value}) ON CONFLICT DO NOTHING`);

@@ -256,7 +256,7 @@
 
 <script>
 import { examples, pronouns, pronounLibrary } from '../src/data.js';
-import { ExamplePart, Pronoun } from '../src/classes.js';
+import { ExamplePart, Pronoun } from '../src/classes.ts';
 import Compressor from '../src/compressor.js';
 import MORPHEMES from '../data/pronouns/morphemes.js';
 import { mapState } from 'vuex';

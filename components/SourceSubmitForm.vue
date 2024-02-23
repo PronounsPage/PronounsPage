@@ -173,7 +173,7 @@
 
 <script>
 import { pronounLibrary } from '../src/data.js';
-import { Source } from '../src/classes.js';
+import { Source } from '../src/classes.ts';
 
 export default {
     data() {

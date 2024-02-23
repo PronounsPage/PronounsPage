@@ -1,5 +1,5 @@
-import { Example, NounTemplate, PronounGroup, PronounLibrary, Person, NounDeclension } from './classes.js';
-import { buildDict, buildList } from './helpers.js';
+import { Example, NounTemplate, PronounGroup, PronounLibrary, Person, NounDeclension } from './classes.ts';
+import { buildDict, buildList } from './helpers.ts';
 import { parsePronouns } from './buildPronoun.js';
 
 import pronounsRaw from '../data/pronouns/pronouns.tsv';

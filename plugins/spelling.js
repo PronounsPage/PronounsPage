@@ -1,7 +1,7 @@
 import { mapState } from 'vuex';
 import zhConverter from 'zh_cn_zh_tw';
 import futurus from 'avris-futurus';
-import { escapeHtml } from '../src/helpers.js';
+import { escapeHtml } from '../src/helpers.ts';
 
 export default {
     computed: {

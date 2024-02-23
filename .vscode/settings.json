@@ -4,7 +4,7 @@
     "editor.codeActionsOnSave": {
         "source.fixAll.eslint": "explicit"
     },
-    "eslint.validate": ["javascript", "json", "jsonc", "yaml"],
+    "eslint.validate": ["javascript", "json", "jsonc", "ts", "yaml"],
     "files.associations": {
         "*.suml": "yaml"
     },

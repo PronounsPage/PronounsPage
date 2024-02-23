@@ -1,0 +1,36 @@
+{
+    "compilerOptions": {
+        "target": "ES2018",
+        "module": "ESNext",
+        "moduleResolution": "Node",
+        "resolveJsonModule": true,
+        "lib": [
+            "ESNext",
+            "ESNext.AsyncIterable",
+            "DOM"
+        ],
+        "skipLibCheck": true,
+        "esModuleInterop": true,
+        "allowImportingTsExtensions": true,
+        "allowJs": true,
+        "strict": true,
+        "sourceMap": true,
+        "noEmit": true,
+        "types": [
+            "@nuxt/types",
+            "@nuxt/typescript-build",
+            "@types/node"
+        ]
+    },
+    "exclude": [
+        "dist",
+        "new",
+        "node_modules",
+        ".nuxt"
+    ],
+    "ts-node": {
+        "esm": true,
+        // skip type checking as it causes some problems with CommonJS dependencies; type checking happens separately
+        "transpileOnly": true
+    }
+}

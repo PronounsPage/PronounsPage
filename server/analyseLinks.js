@@ -1,6 +1,6 @@
 import '../src/dotenv.js';
 
-import dbConnection from './db.js';
+import dbConnection from './db.ts';
 import SQL from 'sql-template-strings';
 import { LinkAnalyser } from '../src/links.js';
 

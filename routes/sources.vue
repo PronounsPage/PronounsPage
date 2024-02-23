@@ -161,8 +161,8 @@
 
 <script>
 import { pronouns, pronounLibrary } from '../src/data.js';
-import { Source, SourceLibrary } from '../src/classes.js';
-import { head } from '../src/helpers.js';
+import { Source, SourceLibrary } from '../src/classes.ts';
+import { head } from '../src/helpers.ts';
 import hash from '../plugins/hash.js';
 
 export default {

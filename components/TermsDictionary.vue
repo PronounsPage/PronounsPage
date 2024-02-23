@@ -125,8 +125,8 @@
 </template>
 
 <script>
-import { TermsEntry } from '../src/classes.js';
-import { buildDict, clearUrl, clearLinkedText } from '../src/helpers.js';
+import { TermsEntry } from '../src/classes.ts';
+import { buildDict, clearUrl, clearLinkedText } from '../src/helpers.ts';
 import hash from '../plugins/hash.js';
 import { calendar } from '../src/calendar/calendar.js';
 

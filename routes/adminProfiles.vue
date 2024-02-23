@@ -21,7 +21,7 @@
 </template>
 
 <script>
-import { head } from '../src/helpers.js';
+import { head } from '../src/helpers.ts';
 
 export default {
     async asyncData({ app }) {

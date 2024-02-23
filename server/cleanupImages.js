@@ -1,6 +1,6 @@
 import '../src/dotenv.js';
 
-import dbConnection from './db.js';
+import dbConnection from './db.ts';
 import awsConfig from './aws.js';
 import S3 from 'aws-sdk/clients/s3.js';
 

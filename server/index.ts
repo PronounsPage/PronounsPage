@@ -1,0 +1,164 @@
+import '../src/dotenv.js';
+
+import express from 'express';
+import type { Request, Response, NextFunction } from 'express';
+import authenticate from '../src/authenticate.ts';
+import dbConnection from './db.ts';
+import type { Database, SQLQuery } from './db.ts';
+import cookieParser from 'cookie-parser';
+import grant from 'grant';
+import router from './routes/user.js';
+import { isGranted } from '../src/helpers.ts';
+import buildLocaleList from '../src/buildLocaleList.ts';
+import cookieSettings from '../src/cookieSettings.ts';
+import SQL from 'sql-template-strings';
+import formatError from '../src/error.js';
+import type { User } from '../src/user.ts';
+import session from 'express-session';
+import memorystore from 'memorystore';
+
+import './globals.js';
+import { config } from './social.ts';
+import grantOverridesRoute from './routes/grantOverrides.js';
+import homeRoute from './routes/home.js';
+import bannerRoute from './routes/banner.js';
+import userRoute from './routes/user.js';
+import profileRoute from './routes/profile.js';
+import adminRoute from './routes/admin.js';
+import mfaRoute from './routes/mfa.js';
+import pronounsRoute from './routes/pronouns.js';
+import sourcesRoute from './routes/sources.js';
+import nounsRoute from './routes/nouns.js';
+import inclusiveRoute from './routes/inclusive.js';
+import termsRoute from './routes/terms.js';
+import pronounceRoute from './routes/pronounce.js';
+import censusRoute from './routes/census.js';
+import namesRoute from './routes/names.js';
+import imagesRoute from './routes/images.js';
+import blogRoute from './routes/blog.js';
+import calendarRoute from './routes/calendar.js';
+import translationsRoute from './routes/translations.js';
+import subscriptionRoute from './routes/subscription.js';
+
+const MemoryStore = memorystore(session);
+
+const app = express();
+app.enable('trust proxy');
+
+app.use(express.json({
+    verify: (req, res, buf) => {
+        if (buf.includes(Buffer.from('narodowcy.net', 'utf-8'))) {
+            req.socket.end();
+            throw 'fuck off';
+        }
+    },
+}));
+app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser());
+app.use(session({
+    secret: process.env.SECRET!,
+    cookie: cookieSettings,
+    resave: false,
+    saveUninitialized: false,
+    store: new MemoryStore({
+        checkPeriod: 86400000, // 24h
+    }),
+}));
+// app.use(csurf({ cookie: true }));
+// app.use(csrfHandleError())
+
+export class LazyDatabase implements Database {
+    db: Database | null;
+
+    constructor() {
+        this.db = null;
+    }
+
+    async init(): Promise<void> {
+        if (this.db === null) {
+            this.db = await dbConnection();
+            // await this.db.get('PRAGMA journal_mode = WAL;');
+            await this.db.get('PRAGMA busy_timeout = 5000;');
+            // await this.db.get('PRAGMA foreign_keys = ON;')
+        }
+    }
+
+    async get<T = unknown>(sql: SQLQuery, ...args: unknown[]): Promise<T | undefined> {
+        await this.init();
+        return this.db!.get(sql, ...args);
+    }
+
+    async all<T = unknown>(sql: SQLQuery, ...args: unknown[]): Promise<T[]> {
+        await this.init();
+        return this.db!.all(sql, ...args);
+    }
+
+    async close(): Promise<void> {
+        if (this.db !== null) {
+            try {
+                await this.db.close();
+            } catch {}
+        }
+    }
+}
+
+app.use(async function (req, res, next) {
+    try {
+        req.rawUser = authenticate(req);
+        req.user = req.rawUser && req.rawUser.authenticated ? req.rawUser : null;
+        req.isGranted = (area: string = '', locale = global.config.locale): boolean => {
+            return !!req.user && isGranted(req.user, locale, area);
+        };
+        req.locales = buildLocaleList(global.config.locale, global.config.locale === '_');
+        req.db = new LazyDatabase();
+        req.isUserAllowedToPost = async (): Promise<boolean> => {
+            if (!req.user) {
+                return false;
+            }
+            const user = await req.db.get(SQL`SELECT bannedReason FROM users WHERE id = ${req.user.id}`) as Pick<User, 'bannedReason'>;
+            return user && !user.bannedReason;
+        };
+        res.on('finish', async () => {
+            await req.db.close();
+        });
+        res.set('Access-Control-Allow-Origin', '*');
+        res.set('Access-Control-Allow-Headers', 'authorization,content-type');
+        next();
+    } catch (err) {
+        next(err);
+    }
+});
+
+app.use(grantOverridesRoute);
+router.use(grant.express()(config));
+
+app.use(homeRoute);
+app.use(bannerRoute);
+app.use(userRoute);
+app.use(profileRoute);
+app.use(adminRoute);
+app.use(mfaRoute);
+app.use(pronounsRoute);
+app.use(sourcesRoute);
+app.use(nounsRoute);
+app.use(inclusiveRoute);
+app.use(termsRoute);
+app.use(pronounceRoute);
+app.use(censusRoute);
+app.use(namesRoute);
+app.use(imagesRoute);
+app.use(blogRoute);
+app.use(calendarRoute);
+app.use(translationsRoute);
+app.use(subscriptionRoute);
+
+app.use((err: unknown, req: Request, res: Response, _next: NextFunction) => {
+    console.error(formatError(err, req));
+    res.status(500).send('Unexpected server error');
+    req.db.close();
+});
+
+export default {
+    path: '/api',
+    handler: app,
+};

@@ -238,8 +238,8 @@
 </template>
 
 <script>
-import { InclusiveEntry } from '../src/classes.js';
-import { buildDict, clearUrl, clearLinkedText } from '../src/helpers.js';
+import { InclusiveEntry } from '../src/classes.ts';
+import { buildDict, clearUrl, clearLinkedText } from '../src/helpers.ts';
 import hash from '../plugins/hash.js';
 
 export default {
