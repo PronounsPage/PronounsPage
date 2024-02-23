@@ -17,7 +17,7 @@
         "@stylistic",
         "@stylistic/ts"
     ],
-    "ignorePatterns": ["data", "dist", "new", "static", "census", "keys"],
+    "ignorePatterns": ["cache", "data", "dist", "new", "static", "census", "keys"],
     "parserOptions": {
         "ecmaVersion": "latest",
         "sourceType": "module"

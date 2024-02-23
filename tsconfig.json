@@ -23,6 +23,7 @@
         ]
     },
     "exclude": [
+        "cache",
         "dist",
         "new",
         "node_modules",
