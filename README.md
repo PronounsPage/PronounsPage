@@ -167,12 +167,18 @@ For small changes, you can ask to have your branch deployed on a test server.
 
 #### Emails
 
-By default, emails will be displayed in stdout without being sent.
+When using `NODE_ENV=development`, emails will be displayed in stdout without being sent.
 It's not in an easily readable format, but for many cases good enough.
 If you want to actually see the message in a mail client,
 you need to specify `MAILER_TRANSPORT` to use any provider you want (on production SMTP via AWS is used).
 Remember to also set `MAILER_OVERWRITE` to your own address
 – this way you won't accidentally send anything out to random addresses.
+
+### Sentry
+
+To enable sentry, you have to set the corresponding environment variables.
+Remember that releases will not be published for development builds,
+so to test them, you have to build a production build (`make deploy` and `nuxt start`, both with `NODE_ENV=development`).
 
 ### Troubleshooting
 

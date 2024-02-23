@@ -222,6 +222,9 @@ const nuxtConfig: NuxtConfig = {
         tracing: {
             tracesSampleRate: 0.1,
         },
+        publishRelease: {
+            telemetry: false,
+        },
     },
     publicRuntimeConfig: {
         ...config,
