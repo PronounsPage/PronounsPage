@@ -41,8 +41,8 @@
 
 <script>
 import { people } from '../src/data.js';
-import { head } from '../src/helpers.js';
-import { SourceLibrary } from '../src/classes.js';
+import { head } from '../src/helpers.ts';
+import { SourceLibrary } from '../src/classes.ts';
 
 export default {
     async asyncData({ app }) {

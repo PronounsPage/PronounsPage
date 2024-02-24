@@ -352,7 +352,7 @@
 </template>
 
 <script>
-import { head, buildList, buildDict, isValidLink } from '../src/helpers.js';
+import { head, buildList, buildDict, isValidLink } from '../src/helpers.ts';
 import { pronouns, pronounLibrary } from '../src/data.js';
 import { buildPronoun } from '../src/buildPronoun.js';
 import link from '../plugins/link.js';

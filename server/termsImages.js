@@ -1,6 +1,6 @@
 import '../src/dotenv.js';
 
-import dbConnection from './db.js';
+import dbConnection from './db.ts';
 
 (async () => {
     const db = await dbConnection();

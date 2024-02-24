@@ -67,7 +67,7 @@
 
 <script>
 import { socialLinks } from '../src/contact.js';
-import { clearUrl } from '../src/helpers.js';
+import { clearUrl } from '../src/helpers.ts';
 
 export default {
     props: {

@@ -3,10 +3,10 @@ import SQL from 'sql-template-strings';
 import sha1 from 'sha1';
 import { ulid } from 'ulid';
 import Papa from 'papaparse';
-import { groupBy, handleErrorAsync } from '../../src/helpers.js';
+import { groupBy, handleErrorAsync } from '../../src/helpers.ts';
 import { intersection, difference } from '../../src/sets.js';
-import { buildChart } from '../../src/stats.js';
-import auditLog from '../audit.js';
+import { buildChart } from '../../src/stats.ts';
+import auditLog from '../audit.ts';
 
 const getIp = (req) => {
     try {

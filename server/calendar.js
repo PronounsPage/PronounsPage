@@ -2,7 +2,7 @@ import '../src/dotenv.js';
 
 import Pageres from 'pageres';
 import fs from 'fs';
-import dbConnection from './db.js';
+import dbConnection from './db.ts';
 import Suml from 'suml';
 import { calendar } from '../src/calendar/calendar.js';
 

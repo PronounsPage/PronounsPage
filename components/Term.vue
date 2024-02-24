@@ -92,7 +92,7 @@
 
 <script>
 import { EventLevel } from '../src/calendar/helpers.js';
-import { buildImageUrl } from '../src/helpers.js';
+import { buildImageUrl } from '../src/helpers.ts';
 
 export default {
     props: {

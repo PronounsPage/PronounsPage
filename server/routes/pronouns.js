@@ -1,8 +1,8 @@
 import { Router } from 'express';
-import { loadSuml, loadSumlFromBase, loadTsv } from '../loader.js';
+import { loadSuml, loadSumlFromBase, loadTsv } from '../loader.ts';
 import { buildPronoun, parsePronouns } from '../../src/buildPronoun.js';
-import { buildList, handleErrorAsync } from '../../src/helpers.js';
-import { Example } from '../../src/classes.js';
+import { buildList, handleErrorAsync } from '../../src/helpers.ts';
+import { Example } from '../../src/classes.ts';
 import { caches } from '../../src/cache.js';
 import { Translator } from '../../src/translator.js';
 import md5 from 'js-md5';

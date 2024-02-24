@@ -34,7 +34,7 @@
 </template>
 
 <script>
-import { randomNumber, sleep } from '../src/helpers.js';
+import { randomNumber, sleep } from '../src/helpers.ts';
 
 export default {
     props: {

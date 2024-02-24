@@ -95,7 +95,7 @@
 </template>
 
 <script>
-import { head } from '../src/helpers.js';
+import { head } from '../src/helpers.ts';
 import { DateTime } from 'luxon';
 import { min, max, MONTHS, PERIODS } from '../src/timesheets.js';
 

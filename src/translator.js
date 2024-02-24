@@ -1,5 +1,5 @@
-import { deepGet } from './helpers.js';
-import { listMissingTranslations } from './missingTranslations.js';
+import { deepGet } from './helpers.ts';
+import { listMissingTranslations } from './missingTranslations.ts';
 
 export class Translator {
     constructor(translations, baseTranslations, config) {

@@ -190,7 +190,7 @@
 
 <script>
 import { getContactLinks, getSocialLinks, getSupportLinks } from '../src/contact.js';
-import { groupBy } from '../src/helpers.js';
+import { groupBy } from '../src/helpers.ts';
 
 export default {
     data() {

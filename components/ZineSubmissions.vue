@@ -1,7 +1,7 @@
 <template>
     <div>
         <ul class="list-unstyled">
-            <li v-for="{ icon, label, content } in $t('links.zine.submissions.rules')" class="mb-2">
+            <li v-for="{ icon, label, content } in submissionRules" :key="label" class="mb-2">
                 <h4>
                     <Icon :v="icon" />
                     <LinkedText :text="label" />:
@@ -23,3 +23,19 @@
         </p>
     </div>
 </template>
+<script lang="ts">
+import Vue from 'vue';
+
+interface SubmissionRule {
+    icon: string, label: string, content: string | string[]
+}
+
+export default Vue.extend({
+    computed: {
+        submissionRules(): SubmissionRule[] {
+            // extract translation to computed property as type casts are not allowed in template syntax for Vue 2.7
+            return this.$t('links.zine.submissions.rules') as unknown as SubmissionRule[];
+        },
+    },
+});
+</script>

@@ -220,7 +220,7 @@
 
 <script>
 import forbidden from '../src/forbidden.js';
-import { sleep } from '../src/helpers.js';
+import { sleep } from '../src/helpers.ts';
 
 export default {
     props: {

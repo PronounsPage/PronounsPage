@@ -49,7 +49,7 @@
 <script>
 import { pronouns } from '../../../src/data.js';
 import { getPronoun } from '../../../src/buildPronoun.js';
-import { buildDict } from '../../../src/helpers.js';
+import { buildDict } from '../../../src/helpers.ts';
 
 export default {
     props: {

@@ -91,7 +91,7 @@
 </template>
 
 <script>
-import { head, groupBy } from '../src/helpers.js';
+import { head, groupBy } from '../src/helpers.ts';
 import { getContactLinks, getSocialLinks } from '../src/contact.js';
 
 export default {

@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import sha1 from 'sha1';
-import { convertPronunciationStringToSsml, handleErrorAsync } from '../../src/helpers.js';
+import { convertPronunciationStringToSsml, handleErrorAsync } from '../../src/helpers.ts';
 import { Base64 } from 'js-base64';
 
 import awsConfig from '../aws.js';

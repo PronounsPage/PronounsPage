@@ -92,8 +92,8 @@
 </template>
 
 <script>
-import { Noun, SourceLibrary } from '../../../src/classes.js';
-import { head } from '../../../src/helpers.js';
+import { Noun, SourceLibrary } from '../../../src/classes.ts';
+import { head } from '../../../src/helpers.ts';
 import NounsNav from './NounsNav.vue';
 
 export default {
