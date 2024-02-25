@@ -317,6 +317,7 @@ const nuxtConfig: NuxtConfig = {
         HOME_URL: process.env.HOME_URL || 'https://pronouns.page',
         TITLE: title,
         PUBLIC_KEY: fs.readFileSync(`${__dirname}/keys/public.pem`).toString(),
+        // @ts-expect-error: Nuxt checks for string, but object works fine
         CONFIG: config,
         LOCALE: config.locale,
         // @ts-expect-error: Nuxt checks for string, but object works fine
@@ -331,6 +332,7 @@ const nuxtConfig: NuxtConfig = {
         TURNSTILE_SITEKEY: process.env.TURNSTILE_SITEKEY!,
         ALL_LOCALES_URLS: process.env.ALL_LOCALES_URLS,
         LOGO: logo,
+        // @ts-expect-error: Nuxt checks for string, but number works fine
         MIN_AGE: config.ageLimit || 13,
         JSONS: JSON.stringify(jsons),
         PLAUSIBLE_API_HOST: process.env.PLAUSIBLE_API_HOST!,
@@ -386,11 +388,13 @@ const nuxtConfig: NuxtConfig = {
                     component: resolve(__dirname, 'routes/terminology.vue'),
                 });
 
+                if (config.nouns.enabled) {
                 // TODO remove later
-                routes.push({
-                    path: `/${encodeURIComponent(config.nouns.route)}/${encodeURIComponent(config.terminology.route)}`,
-                    component: resolve(__dirname, 'routes/terminology.vue'),
-                });
+                    routes.push({
+                        path: `/${encodeURIComponent(config.nouns.route)}/${encodeURIComponent(config.terminology.route)}`,
+                        component: resolve(__dirname, 'routes/terminology.vue'),
+                    });
+                }
             }
 
             if (config.names.enabled) {
@@ -432,7 +436,7 @@ const nuxtConfig: NuxtConfig = {
                 }
             }
 
-            if (config.links.blog) {
+            if (config.links.enabled && config.links.blog) {
                 routes.push({
                     path: `/${encodeURIComponent(config.links.blogRoute)}`,
                     component: resolve(__dirname, 'routes/blog.vue'),
@@ -488,12 +492,13 @@ const nuxtConfig: NuxtConfig = {
                     path: `/${encodeURIComponent(config.contact.route)}`,
                     component: resolve(__dirname, 'routes/contact.vue'),
                 });
-            }
-            if (config.contact.team.enabled) {
-                routes.push({
-                    path: `/${encodeURIComponent(config.contact.team.route)}`,
-                    component: resolve(__dirname, 'routes/team.vue'),
-                });
+
+                if (config.contact.team.enabled) {
+                    routes.push({
+                        path: `/${encodeURIComponent(config.contact.team.route)}`,
+                        component: resolve(__dirname, 'routes/team.vue'),
+                    });
+                }
             }
 
             if (config.census.enabled) {

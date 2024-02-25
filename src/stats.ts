@@ -4,9 +4,11 @@ import Plausible from 'plausible-api';
 import fetch from 'node-fetch';
 import { listMissingTranslations } from './missingTranslations.ts';
 import fs from 'fs';
-import Suml from 'suml';
+import { loadSumlFromBase } from '../server/loader.ts';
 import type { Database } from '../server/db.ts';
+import type { Config } from '../locale/config.ts';
 import type { LocaleDescription } from '../locale/locales.ts';
+import type { Translations } from '../locale/translations.ts';
 
 const formatDate = (d: Date): string => {
     return `${d.getFullYear()}-${(d.getMonth() + 1).toString().padStart(2, '0')}-${d.getDate().toString()
@@ -166,15 +168,15 @@ export const calculateStats = async (
         },
     });
 
-    const baseTranslations = new Suml().parse(fs.readFileSync(`${projectDir}/locale/_base/translations.suml`).toString());
+    const baseTranslations = loadSumlFromBase('locale/_base/translations') as Translations;
 
     for (const locale in allLocales) {
         if (!allLocales.hasOwnProperty(locale)) {
             continue;
         }
 
-        const translations = new Suml().parse(fs.readFileSync(`${projectDir}/locale/${locale}/translations.suml`).toString());
-        const config = new Suml().parse(fs.readFileSync(`${projectDir}/locale/${locale}/config.suml`).toString());
+        const translations = loadSumlFromBase(`locale/${locale}/translations`) as Translations;
+        const config = loadSumlFromBase(`locale/${locale}/config`) as Config;
         const missingTranslations = listMissingTranslations(translations, baseTranslations, config).length;
 
         stats.push({

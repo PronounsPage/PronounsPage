@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, jest, test } from '@jest/globals';
 import { Translator } from '../src/translator.js';
+import type { NullPronounsConfig } from '../locale/config.ts';
 
 const translations = {
     pronouns: {
@@ -25,10 +26,19 @@ const { default: pronouns, generated: generatedPronouns } = await import('./fixt
 
 beforeEach(() => {
     global.config.pronouns = {
+        enabled: true,
+        route: 'pronouns',
+        default: 'he',
+        any: 'any',
         plurals: true,
-        sentence: {
-            prefixes: [],
+        honorifics: false,
+        multiple: {
+            name: 'Interchangeable forms',
+            description: '…',
+            examples: ['he&she'],
         },
+        null: false,
+        emoji: false,
     };
 });
 
@@ -47,6 +57,8 @@ test('finds pronouns by alias', () => {
 describe('when configured that emojiself pronouns are available', () => {
     beforeEach(() => {
         global.config.pronouns.emoji = {
+            description: 'Emojiself pronouns',
+            history: 'Emojiself pronouns are intended for online communication and not supposed to be pronounced',
             morphemes: {
                 pronoun_subject: '#',
                 pronoun_object: '#',
@@ -54,6 +66,8 @@ describe('when configured that emojiself pronouns are available', () => {
                 possessive_pronoun: '#\'s',
                 reflexive: '#self',
             },
+            examples: ['💫', '💙'],
+            template: '…',
         };
     });
 
@@ -62,7 +76,7 @@ describe('when configured that emojiself pronouns are available', () => {
         actual.toBeDefined();
         actual.toEqual(new Pronoun(
             '💙',
-            '',
+            'Emojiself pronouns',
             false,
             {
                 pronoun_subject: '💙',
@@ -74,23 +88,29 @@ describe('when configured that emojiself pronouns are available', () => {
             [false],
             [false],
             [],
-            '__generator__',
+            'Emojiself pronouns are intended for online communication and not supposed to be pronounced@__generator__',
             false,
         ));
     });
 });
 
 describe('when configured that null pronouns are available', () => {
+    const nullPronounsConfig: NullPronounsConfig = {
+        description: 'Avoiding gendered forms',
+        history: 'Some people prefer not using any pronouns',
+        morphemes: {
+            pronoun_subject: '#',
+            pronoun_object: '#',
+            possessive_determiner: '#\'s',
+            possessive_pronoun: '#\'s',
+            reflexive: '#self',
+        },
+        examples: [':S'],
+        template: '…',
+    };
+
     beforeEach(() => {
-        global.config.pronouns.null = {
-            morphemes: {
-                pronoun_subject: '#',
-                pronoun_object: '#',
-                possessive_determiner: '#\'s',
-                possessive_pronoun: '#\'s',
-                reflexive: '#self',
-            },
-        };
+        global.config.pronouns.null = nullPronounsConfig;
     });
 
     test('builds pronouns from name', () => {
@@ -98,7 +118,7 @@ describe('when configured that null pronouns are available', () => {
         actual.toBeDefined();
         actual.toEqual(new Pronoun(
             'S',
-            '',
+            'Avoiding gendered forms',
             false,
             {
                 pronoun_subject: 'S',
@@ -110,7 +130,7 @@ describe('when configured that null pronouns are available', () => {
             [false],
             [false],
             [],
-            '__generator__',
+            'Some people prefer not using any pronouns@__generator__',
             false,
         ));
     });
@@ -120,7 +140,7 @@ describe('when configured that null pronouns are available', () => {
 
     describe('with conditional placeholders', () => {
         beforeEach(() => {
-            global.config.pronouns.null.morphemes.possessive_pronoun = '#/[sxzß]$/i#’|#s';
+            nullPronounsConfig.morphemes!.possessive_pronoun = '#/[sxzß]$/i#’|#s';
         });
 
         test.each(['S', 'Ringelnatz', 'Max', 'X'])('builds morpheme conditionally if name matches', (name) => {
@@ -133,13 +153,11 @@ describe('when configured that null pronouns are available', () => {
 
     describe('when some morphemes are not defined in template', () => {
         beforeEach(() => {
-            global.config.pronouns.null = {
-                morphemes: {
-                    pronoun_subject: '#',
-                    pronoun_object: '#',
-                    possessive_determiner: '#\'s',
-                    possessive_pronoun: '#\'s',
-                },
+            nullPronounsConfig.morphemes = {
+                pronoun_subject: '#',
+                pronoun_object: '#',
+                possessive_determiner: '#\'s',
+                possessive_pronoun: '#\'s',
             };
         });
         test('they become null', () => {
@@ -147,7 +165,7 @@ describe('when configured that null pronouns are available', () => {
             actual.toBeDefined();
             actual.toEqual(new Pronoun(
                 'S',
-                '',
+                'Avoiding gendered forms',
                 false,
                 {
                     pronoun_subject: 'S',
@@ -159,7 +177,7 @@ describe('when configured that null pronouns are available', () => {
                 [false],
                 [false],
                 [],
-                '__generator__',
+                'Some people prefer not using any pronouns@__generator__',
                 false,
             ));
         });

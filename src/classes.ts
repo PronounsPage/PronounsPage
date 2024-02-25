@@ -3,7 +3,7 @@ import MORPHEMES from '../data/pronouns/morphemes.js';
 import type { Translator } from './translator.js';
 import type { Config } from '../locale/config.ts';
 
-const config: Config = process.env.CONFIG || global.config;
+const config = process.env.CONFIG as unknown as Config || global.config;
 
 export class ExamplePart {
     variable: boolean;
@@ -84,7 +84,7 @@ export class Example {
                     ? pronunciation.substring(1)
                     : `/${pronunciation}/`
 
-                : config.pronunciation.ipa && morpheme
+                : config.pronunciation?.ipa && morpheme
                     ? morpheme.split('').map((c) => [' ', ',', '.', ':', ';', '–', '-'].includes(c)
                         ? c
                         : `/${c}/`)
@@ -751,16 +751,18 @@ export class PronounLibrary {
             return;
         }
 
-        yield [
-            new PronounGroup(config.pronouns.others, pronounsLeft),
-            buildList(function* () {
-                for (const t of pronounsLeft) {
-                    if (!filter || filter(that.pronouns[t])) {
-                        yield that.pronouns[t];
+        if (config.pronouns.others !== undefined) {
+            yield [
+                new PronounGroup(config.pronouns.others, pronounsLeft),
+                buildList(function* () {
+                    for (const t of pronounsLeft) {
+                        if (!filter || filter(that.pronouns[t])) {
+                            yield that.pronouns[t];
+                        }
                     }
-                }
-            }),
-        ];
+                }),
+            ];
+        }
     }
 
     byKey(): Record<string, MergedPronounGroup> {
