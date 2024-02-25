@@ -1,4 +1,4 @@
-import '../src/dotenv.js';
+import './setup.ts';
 
 import dbConnection from './db.ts';
 import mailer from '../src/mailer.ts';

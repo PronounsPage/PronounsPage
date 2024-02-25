@@ -1,4 +1,4 @@
-import '../src/dotenv.js';
+import './setup.ts';
 
 import express from 'express';
 import type { Request, Response, NextFunction } from 'express';

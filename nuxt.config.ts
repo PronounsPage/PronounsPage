@@ -1,4 +1,4 @@
-import './src/dotenv.js';
+import './src/dotenv.ts';
 
 import { loadSuml } from './server/loader.ts';
 import autoprefixer from 'autoprefixer';

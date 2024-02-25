@@ -1,4 +1,4 @@
-import '../src/dotenv.js';
+import './setup.ts';
 
 import fetch from 'node-fetch';
 import { JSDOM } from 'jsdom';
