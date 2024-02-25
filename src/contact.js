@@ -174,8 +174,8 @@ export function* getContactLinks(config, translator) {
             icon: 'chalkboard-teacher',
             headline: translator.translate('workshops.headerLong'),
             group: 'all',
-            colour: COLOURS['workshops'],
-        }
+            colour: COLOURS.workshops,
+        };
     }
     yield* getLink(contact, 'all');
     if (config.locale === 'pl') {

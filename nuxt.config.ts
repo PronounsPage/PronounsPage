@@ -464,7 +464,7 @@ const nuxtConfig: NuxtConfig = {
             }
 
             if (config.workshops && config.workshops.enabled) {
-                routes.push({ path: '/' + encodeURIComponent(config.workshops.route), component: resolve(__dirname, 'routes/workshops.vue') });
+                routes.push({ path: `/${encodeURIComponent(config.workshops.route)}`, component: resolve(__dirname, 'routes/workshops.vue') });
             }
 
             if (config.api !== null) {

@@ -27,7 +27,9 @@
         "dist",
         "new",
         "node_modules",
-        ".nuxt"
+        ".nuxt",
+        "logs",
+        "census"
     ],
     "ts-node": {
         "esm": true,
