@@ -1,9 +1,9 @@
 import { Router } from 'express';
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
-import { isTroll, handleErrorAsync, sortClearedLinkedText, clearKey } from '../../src/helpers.js';
+import { isTroll, handleErrorAsync, sortClearedLinkedText, clearKey } from '../../src/helpers.ts';
 import { caches } from '../../src/cache.js';
-import auditLog from '../audit.js';
+import auditLog from '../audit.ts';
 
 const approve = async (db, id) => {
     const { base_id } = await db.get(SQL`SELECT base_id FROM terms WHERE id=${id}`);

@@ -491,7 +491,7 @@ contact:
             header: 'Crea una versión nueva en otro idioma'
             description: >
                 Las intrucciones para crear una nueva versión en otro idioma están disponibles
-                {https://en.pronouns.page/new-version=aquí}. Antes de empezar, por favor {/contact=contáctanos} para
+                {https://en.pronouns.page/new-version=aquí}. Antes de empezar, por favor {/contacto=contáctanos} para
                 coordinarte con otres que también puedan estar trabajando en esa versión también.
         translations:
             header: 'Agrega correcciones y traducciones'
@@ -668,7 +668,7 @@ profile:
         Puedes también usar nuestro sitio web para crear una tarjeta {/@example=como esta},
         que contenga tus nombres, pronombres, banderas de orgullo, palabras preferidas etc.
         Después podrás poner un enlace a la tarjeta en tu biografía o  tu firma de correo electrónico.
-        Simplemente crea una cuenta {/account=aquí}.
+        Simplemente crea una cuenta {/cuenta=aquí}.
     bannerButton: 'Crear una tarjeta'
     card:
         link: 'Imagen de la tarjeta'
@@ -708,7 +708,7 @@ profile:
     sensitive:
         header: 'Advertencia de contenido'
         info: >
-            Cierto contenido debe seguir nuestro {/terms=Terminos de Servicio} pero aún no es apropiado para menores, ser
+            Cierto contenido debe seguir nuestro {/terminos=Terminos de Servicio} pero aún no es apropiado para menores, ser
             potencialmente desencadenante para personas con traumas, etc. Porfavor se reapetuoso con las personas que
             visitan tu tarjeta y advierte antes de que avancen. Algunos ejemplos de CW pueden ser, "mención al alcohol",
             "insinuaciones sexuales", "menciones a situaciones queerphobicas", etc.
@@ -1050,15 +1050,6 @@ ban:
     header: 'Tu perfil no se mostrará a nadie.'
     banned: 'Tu perfil no se mostrará a nadie.'
     termsIntro: 'De acuerdo con nuestros {/terminos=Términos de Servicio}'
-    # TODO
-    appeal: >
-        Moderation is a complex and delicate subject. It's being done by volunteers who might not always agree with each other
-        or be aware of some issues. If you think your account didn't breach our {/terms=Terms of Service},
-        please contact us at {mailto:contact@pronouns.page=contact@pronouns.page} and we might get another look in a bigger group.
-    appealEmail: >
-        Moderation is a complex and delicate subject. It's being done by volunteers who might not always agree with each other
-        or be aware of some issues. If you think your account didn't breach our Terms of Service,
-        please respond to this email and we might get another look in a bigger group.
 
 report:
     action: 'Reportar abuso'

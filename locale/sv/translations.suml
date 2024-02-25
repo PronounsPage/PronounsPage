@@ -570,7 +570,7 @@ profile:
         eller alla formerna (t.ex. “hen/henom/hens”).
         Kom ihåg att <strong>alla tre formerna</strong> är nödvändiga i sådana fall,
         annars kommer appen gissa vilka pronomen det är du menar.
-        Du kan även använda {/pronouns#generator=<strong>generatorn</strong>} för att fylla ut meningar med anpassade former.
+        Du kan även använda {/pronomen#generator=<strong>generatorn</strong>} för att fylla ut meningar med anpassade former.
     pronounsNotFound: 'Vi kan inte hitta någonting om dessa pronomen!'
     words: 'Ord'
     wordsColumnHeader: 'Kolumnrubrik'
@@ -727,7 +727,7 @@ crud:
     search: 'Sök…'
     author: 'Tillagd av'
     saved: 'Ändringarna har sparats!'
-    loginRequired: '{/account=Logga in} För att skicka in ett nytt inlägg'
+    loginRequired: '{/konto=Logga in} För att skicka in ett nytt inlägg'
     copy: 'Kopiera länk'
     download: 'Ladda ner'
     loadAll: 'Ladda alla...'

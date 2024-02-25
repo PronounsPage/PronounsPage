@@ -1,7 +1,7 @@
 import '../src/dotenv.js';
 
-import dbConnection from './db.js';
-import mailer from '../src/mailer.js';
+import dbConnection from './db.ts';
+import mailer from '../src/mailer.ts';
 
 const execute = process.env.EXECUTE === '1';
 console.log(execute ? 'WILL EXECUTE!' : 'Dry run');

@@ -4,7 +4,7 @@ import Twitter from 'twitter';
 import Mastodon from 'mastodon';
 import fetch from 'node-fetch';
 import fs from 'fs';
-import buildLocaleList from '../src/buildLocaleList.js';
+import buildLocaleList from '../src/buildLocaleList.ts';
 
 const __dirname = new URL('.', import.meta.url).pathname;
 

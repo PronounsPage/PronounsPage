@@ -10,7 +10,7 @@ const morphemeGroups = [
     morphemeByCase('possessive_f'),
     morphemeByCase('possessive_m'),
     morphemeByCase('possessive_n'),
-    morphemeByCase('article'),
+    morphemeByCase('relative'),
     morphemeByCase('demonstrative'),
 ];
 export default morphemeGroups.flatMap((morphemeGroup) => morphemeGroup);

@@ -117,10 +117,10 @@
 <script>
 import { examples, pronouns, pronounLibrary } from '../src/data.js';
 import { buildPronoun } from '../src/buildPronoun.js';
-import { head } from '../src/helpers.js';
+import { head } from '../src/helpers.ts';
 import GrammarTables from '../data/pronouns/GrammarTables.vue';
 import LinkedText from '../components/LinkedText.vue';
-import { SourceLibrary } from '../src/classes.js';
+import { SourceLibrary } from '../src/classes.ts';
 
 export default {
     components: { LinkedText, GrammarTables },

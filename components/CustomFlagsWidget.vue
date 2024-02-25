@@ -99,7 +99,7 @@
 
 <script>
 import draggable from 'vuedraggable';
-import { curry, isValidLink } from '../src/helpers.js';
+import { curry, isValidLink } from '../src/helpers.ts';
 
 export default {
     components: {

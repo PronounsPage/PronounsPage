@@ -12,7 +12,7 @@ install:
 	mkdir -p moderation
 	touch moderation/sus.txt moderation/rules-users.md moderation/rules-terminology.md moderation/rules-sources.md
 	yarn
-	node server/migrate.js
+	yarn ts-node server/migrate.ts
 
 lint:
 	yarn lint
@@ -33,7 +33,7 @@ deploy: install
 	mkdir -p ./cache
 	git log -n 1 --pretty=format:"%H" > ./cache/version
 	yarn build
-	node server/migrate.js
+	yarn ts-node server/migrate.ts
 	ln -sfn ../data/img ./static/img-local
 	ln -sfn ../data/docs ./static/docs-local
 
@@ -45,4 +45,4 @@ switch:
 	if [ -d ./locale/${LANG}/img/logo ]; then echo ""; else ln -s ../../_/img/logo ./locale/${LANG}/img/logo; fi
 
 migrate:
-	node server/migrate.js
+	yarn ts-node server/migrate.ts

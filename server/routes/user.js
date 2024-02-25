@@ -2,22 +2,22 @@ import { promises as dnsPromises } from 'dns';
 import { Router } from 'express';
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
-import { buildDict, makeId, now, handleErrorAsync, obfuscateEmail } from '../../src/helpers.js';
-import jwt from '../../src/jwt.js';
-import mailer from '../../src/mailer.js';
-import { loadSuml } from '../loader.js';
-import avatar from '../avatar.js';
-import { config as socialLoginConfig, handlers as socialLoginHandlers, lookup as socialLookup } from '../social.js';
-import cookieSettings from '../../src/cookieSettings.js';
-import { validateCaptcha } from '../captcha.js';
+import { buildDict, makeId, now, handleErrorAsync, obfuscateEmail } from '../../src/helpers.ts';
+import jwt from '../../src/jwt.ts';
+import mailer from '../../src/mailer.ts';
+import { loadSuml } from '../loader.ts';
+import avatar from '../avatar.ts';
+import { config as socialLoginConfig, handlers as socialLoginHandlers, lookup as socialLookup } from '../social.ts';
+import cookieSettings from '../../src/cookieSettings.ts';
+import { validateCaptcha } from '../captcha.ts';
 import assert from 'assert';
 import { addMfaInfo } from './mfa.js';
-import buildLocaleList from '../../src/buildLocaleList.js';
+import buildLocaleList from '../../src/buildLocaleList.ts';
 import { lookupBanArchive } from '../ban.js';
 import copyAvatar from '../avatarCopy.js';
-import { usernameRegex, usernameUnsafeRegex } from '../../src/username.js';
+import { usernameRegex, usernameUnsafeRegex } from '../../src/username.ts';
 const config = loadSuml('config');
-import auditLog from '../audit.js';
+import auditLog from '../audit.ts';
 
 export const normalise = (s) => s.trim().toLowerCase();
 
@@ -759,6 +759,8 @@ router.get('/admin/impersonate/:email', handleErrorAsync(async (req, res) => {
     if (!email.includes('@')) {
         email = (await req.db.get(SQL`SELECT email FROM users WHERE usernameNorm = ${normalise(email)}`)).email;
     }
+
+    await auditLog(req, 'auth/impersonated', { email });
 
     return res.json({ token: await issueAuthentication(req.db, { email }) });
 }));

@@ -27,7 +27,16 @@
                 <Profile :user="user" :profile="profile" :terms="terms" :expand-links="hasSus" />
             </MarkSus>
             -->
-            <Profile :user="user" :profile="profile" :terms="terms" />
+
+            <ClientOnly>
+                <Profile :user="user" :profile="profile" :terms="terms" />
+                <template #placeholder>
+                    <div class="text-center" style="min-height: 400px">
+                        <Spinner size="5rem" />
+                    </div>
+                </template>
+            </ClientOnly>
+
             <div v-if="profile.sensitive.length && contentWarningDismissed" class="text-center">
                 <ContentWarning
                     :warnings="profile.sensitive"
@@ -245,7 +254,7 @@
 </template>
 
 <script>
-import { head, sleep } from '../src/helpers.js';
+import { head, sleep } from '../src/helpers.ts';
 import opinions from '../src/opinions.js';
 import mainPronoun from '../plugins/mainPronoun.js';
 
@@ -369,11 +378,11 @@ export default {
                     }
                 } else {
                     const customOpinion = profile.opinions[opinion];
-                    if (customOpinion !== undefined
-                        && customOpinion.colour !== 'grey'
-                        && customOpinion.style !== 'small'
-                        && !['ban', 'slash'].includes(customOpinion.icon)
-                        && !(customOpinion.icon || '').endsWith('-slash')
+                    if (customOpinion !== undefined &&
+                        customOpinion.colour !== 'grey' &&
+                        customOpinion.style !== 'small' &&
+                        !['ban', 'slash'].includes(customOpinion.icon) &&
+                        !(customOpinion.icon || '').endsWith('-slash')
                     ) {
                         best.push(pronoun);
                     }

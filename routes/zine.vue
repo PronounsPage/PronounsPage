@@ -81,7 +81,7 @@
 </template>
 
 <script>
-import { head } from '../src/helpers.js';
+import { head } from '../src/helpers.ts';
 import { mapState } from 'vuex';
 
 export default {

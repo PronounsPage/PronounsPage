@@ -67,13 +67,13 @@
                         <td><MorphemeWithPronunciation :pronoun="selectedPronoun" morpheme="possessive_n_d" :counter="counter" /></td>
                         <td><MorphemeWithPronunciation :pronoun="selectedPronoun" morpheme="possessive_n_a" :counter="counter" /></td>
                     </tr>
-                    <tr v-if="comprehensive && selectedPronoun.getMorpheme('article_n', counter)">
+                    <tr v-if="comprehensive && selectedPronoun.getMorpheme('relative_n', counter)">
                         <th>Relativpronomen</th>
                         <td></td>
-                        <td><MorphemeWithPronunciation :pronoun="selectedPronoun" morpheme="article_n" :counter="counter" /></td>
-                        <td><MorphemeWithPronunciation :pronoun="selectedPronoun" morpheme="article_g" :counter="counter" /></td>
-                        <td><MorphemeWithPronunciation :pronoun="selectedPronoun" morpheme="article_d" :counter="counter" /></td>
-                        <td><MorphemeWithPronunciation :pronoun="selectedPronoun" morpheme="article_a" :counter="counter" /></td>
+                        <td><MorphemeWithPronunciation :pronoun="selectedPronoun" morpheme="relative_n" :counter="counter" /></td>
+                        <td><MorphemeWithPronunciation :pronoun="selectedPronoun" morpheme="relative_g" :counter="counter" /></td>
+                        <td><MorphemeWithPronunciation :pronoun="selectedPronoun" morpheme="relative_d" :counter="counter" /></td>
+                        <td><MorphemeWithPronunciation :pronoun="selectedPronoun" morpheme="relative_a" :counter="counter" /></td>
                     </tr>
                     <tr v-if="comprehensive && selectedPronoun.getMorpheme('demonstrative_n', counter)">
                         <th>Demonstrativpronomen</th>

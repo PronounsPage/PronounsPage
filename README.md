@@ -2,7 +2,7 @@
 
 ## Dependencies
 
-- [NodeJS](https://nodejs.org/en)
+- [NodeJS](https://nodejs.org/en) version 18.17.1
 - [Yarn](https://yarnpkg.com/getting-started/install) or other package manager
 
 ## Installation
@@ -77,12 +77,22 @@ SECRET=replaceThis
 
 ### Editor
 
-Some libraries like Vue recommend using Visual Studio Code as editor.
-There are some recommended extensions in `.vscode/extensions.json` to help with development.
+#### Visual Studio Code
+Recommended extensions are provided in `.vscode/extensions.json`
+and Visual Studio Code will ask for your permission to install them upon project open.
+`.vscode/settings.json` already includes settings to integrate with tooling.
+
+#### JetBrains IDE (WebStorm, PhpStorm, …)
+Most of the tooling is already shipped with a JetBrains IDE.
+`.idea` already contains some settings to integrate with the tooling.
+If you want syntax highlighting for `.suml` files, you need to manually bind them to `yaml` syntax
+via `Settings › Editor › File Types`.
+
+#### Others
 When you want to use a different editor, you may need to configure some points to reduce manual work:
 
 - Integrating ESLint with auto-fixing on save (the formatting relies on it)
-- Integration Jest to easily view test results
+- Integrating Jest to easily view test results
 - Use `yaml` syntax highlighting for `.suml` files
 
 ### Tools
@@ -135,7 +145,18 @@ A non-comprehensive list of things to look out during development and review:
 - Be consistent with the design guidelines (at `/design`)
 - Check frontend in both dark and light mode
 - Check that changes work in a differently configured locale (especially for optionally configurable features)
-- Add new translations to `_base/translations.suml` and if applicable to `expectedTranslations.js`
+- Add new translations to `_base/translations.suml` and if applicable add a condition to `missingTranslations.js`
+- Consider backwards-compatibility (e.g. links to pronouns in their profile or mail signature shouldn’t break)
+- If you changed code related to those scripts, check that they keep running:
+  - `server/calendar.js`
+  - `server/calendarBot.js` (with arguments `en,pl,es,pt,de,nl,fr,ja,ru,sv,lad,ua,vi twitter,mastodon`)
+  - `server/cleanupImages.js`
+  - `server/cleanupAccounts.js`
+  - `server/miastamaszerujace.js` (pl locale only)
+  - `server/migrate.js`
+  - `server/notify.js`
+  - `server/stats.js`
+  - `server/subscriptions.js`
 
 ### Integrations
 
@@ -155,9 +176,10 @@ Remember to also set `MAILER_OVERWRITE` to your own address
 
 ### Troubleshooting
 
-If you're having issues with [HRM](https://webpack.js.org/concepts/hot-module-replacement/) (Hot Module Replacement) not reloading automatically:
+#### Hot Module Replacement in Nuxt development mode
+If you're having issues with [HMR](https://webpack.js.org/concepts/hot-module-replacement/) not reloading automatically:
 - The modules within `package.json` are matching the repo's `package.json`.
-- `nuxt.config.js` has the following option:
+- `nuxt.config.ts` has the following option:
   ```js
   watchers: {
       webpack: {
@@ -167,6 +189,19 @@ If you're having issues with [HRM](https://webpack.js.org/concepts/hot-module-re
   }
   ```
 
+#### Out-of-Memory in Nuxt development mode
+If you experience a `JavaScript heap out of memory` error, it may help to disable typechecking (you can still typecheck via your editor or `yarn vue-ts`):
+- add to `nuxt.config.ts`:
+  ```js
+  typescript: {
+      typeCheck: false,
+  },
+  ```
+
+#### `ts-node` on another Node version
+If you use another node version and run into an error when using `yarn ts-node` (e.g. `Unknown file extension ".ts"`), then either use the recommended node version or use `ts-node` via an experimental loader:
+`node --loader ts-node/esm`.
+
 ## Translation
 
 ### Contributing to an existing language version
@@ -174,20 +209,21 @@ If you're having issues with [HRM](https://webpack.js.org/concepts/hot-module-re
 You can either translate on-site via the translation mode, which will get merged eventually by the team
 or by directly editing the corresponding `translation.suml`.
 If a locale does not have a value translated, those inside `_base/translation.suml` are used.
-Please check `TODO` comments and translation values which have been copied, not translated from `_base`.
+Please check `TODO` comments and translation values which have been copied, but not translated from `_base`.
+If the original contains internal links, ensure that the route is also valid for your locale.
 To check for missing translations, you can use the `admin/translations/missing` route.
 
 ### Creating a new language version
 
 Read [this](https://en.pronouns.page/new-version) first. \
-When you add a new language, remember to modify the file `./locale/locales.js` to add your language:
+When you add a new language, remember to modify the file `./locale/locales.ts` to add your language:
 ```js
 // Add an object according to the following format:
-{ code: 'xx', name: 'xx', url: 'https://xx.pronouns.page', published: false, symbol: 'x', family: 'xxx' }
+new LocaleDescription('xx', 'xx', 'https://xx.pronouns.page', false, 'x', 'xxx'),
 
 // Setting 'published' to true means that the language was published onto the main site.
 // For example:
-{ code: 'pt', name: 'Português', url: 'https://pt.pronouns.page', published: true, symbol: 'ã', family: 'romance' }
+new LocaleDescription('pt', 'Português', 'https://pt.pronouns.page', true, 'ã', 'romance'),
 ```
 
 ### Current translations being worked on

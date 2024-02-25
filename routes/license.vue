@@ -14,12 +14,12 @@
 </template>
 
 <script>
-import { head } from '../src/helpers.js';
+import { head } from '../src/helpers.ts';
 import parseMarkdown from '../src/parseMarkdown.js';
 
 export default {
-    async asyncData() {
-        return parseMarkdown((await import('../LICENSE.md')).default, this.$translator);
+    async asyncData({ app }) {
+        return parseMarkdown((await import('../LICENSE.md')).default, app.$translator);
     },
     head() {
         return head({

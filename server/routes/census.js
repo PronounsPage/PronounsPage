@@ -3,10 +3,10 @@ import SQL from 'sql-template-strings';
 import sha1 from 'sha1';
 import { ulid } from 'ulid';
 import Papa from 'papaparse';
-import { groupBy, handleErrorAsync } from '../../src/helpers.js';
+import { groupBy, handleErrorAsync } from '../../src/helpers.ts';
 import { intersection, difference } from '../../src/sets.js';
-import { buildChart } from '../../src/stats.js';
-import auditLog from '../audit.js';
+import { buildChart } from '../../src/stats.ts';
+import auditLog from '../audit.ts';
 
 const getIp = (req) => {
     try {
@@ -25,7 +25,7 @@ const buildFingerprint = (req) => sha1(`
 const hasFinished = async (req) => {
     if (req.user) {
         const byUser = await req.db.get(SQL`
-            SELECT * FROM census
+            SELECT * FROM census_deduplication
             WHERE locale = ${global.config.locale}
             AND edition = ${global.config.census.edition}
             AND userId = ${req.user.id}
@@ -35,7 +35,7 @@ const hasFinished = async (req) => {
 
     const fingerprint = buildFingerprint(req);
     const byFingerprint = await req.db.get(SQL`
-        SELECT * FROM census
+        SELECT * FROM census_deduplication
         WHERE locale = ${global.config.locale}
         AND edition = ${global.config.census.edition}
         AND fingerprint = ${fingerprint}
@@ -86,17 +86,22 @@ router.post('/census/submit', handleErrorAsync(async (req, res) => {
     const writins = JSON.parse(req.body.writins);
 
     const id = ulid();
-    await req.db.get(SQL`INSERT INTO census (id, locale, edition, userId, fingerprint, answers, writins, suspicious, relevant, troll) VALUES (
+    await req.db.get(SQL`INSERT INTO census (id, locale, edition, answers, writins, suspicious, relevant, troll) VALUES (
         ${id},
         ${global.config.locale},
         ${global.config.census.edition},
-        ${req.user ? req.user.id : null},
-        ${buildFingerprint(req)},
         ${req.body.answers},
         ${req.body.writins},
         ${await hasFinished(req)},
         ${boolToInt(isRelevant(answers))},
         ${boolToInt(isTroll(answers, writins))}
+    )`);
+
+    await req.db.get(SQL`INSERT INTO census_deduplication (locale, edition, userId, fingerprint) VALUES (
+        ${global.config.locale},
+        ${global.config.census.edition},
+        ${req.user ? req.user.id : null},
+        ${buildFingerprint(req)}
     )`);
 
     await auditLog(req, 'census/submitted_answer');

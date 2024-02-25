@@ -1,6 +1,6 @@
 import '../src/dotenv.js';
 import { decodeTime } from 'ulid';
-import dbConnection from './db.js';
+import dbConnection from './db.ts';
 import SQL from 'sql-template-strings';
 
 (async () => {

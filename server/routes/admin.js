@@ -1,19 +1,19 @@
 import { Router } from 'express';
 import SQL from 'sql-template-strings';
-import avatar from '../avatar.js';
-import { buildDict, now, shuffle, handleErrorAsync } from '../../src/helpers.js';
-import allLocales from '../../locale/locales.js';
+import avatar from '../avatar.ts';
+import { buildDict, now, shuffle, handleErrorAsync } from '../../src/helpers.ts';
+import allLocales from '../../locale/locales.ts';
 import fs from 'fs';
 import { caches } from '../../src/cache.js';
-import mailer from '../../src/mailer.js';
+import mailer from '../../src/mailer.ts';
 import { profilesSnapshot } from './profile.js';
 import { archiveBan, liftBan } from '../ban.js';
 import marked from 'marked';
 import { loadCurrentUser } from './user.js';
 import { encodeTime, decodeTime, ulid } from 'ulid';
 import Suml from 'suml';
-import buildLocaleList from '../../src/buildLocaleList.js';
-import auditLog from '../audit.js';
+import buildLocaleList from '../../src/buildLocaleList.ts';
+import auditLog from '../audit.ts';
 
 const router = Router();
 
@@ -23,7 +23,7 @@ router.get('/admin/list', handleErrorAsync(async (req, res) => {
             SELECT u.username, p.teamName, p.locale, u.id, u.email, u.avatarSource, p.credentials, p.credentialsLevel, p.credentialsName, a.payload
             FROM users u
                 LEFT JOIN profiles p ON p.userId = u.id
-                LEFT JOIN authenticators a ON u.id = a.userId AND a.type = u.avatarSource 
+                LEFT JOIN authenticators a ON u.id = a.userId AND a.type = u.avatarSource
             WHERE p.teamName IS NOT NULL
               AND p.teamName != ''
               AND (a.validUntil IS NULL OR a.validUntil > ${now()})
@@ -299,7 +299,7 @@ router.get('/admin/ban-proposals', handleErrorAsync(async (req, res) => {
         FROM ban_proposals bp
             LEFT JOIN users u ON bp.userId = u.id
             LEFT JOIN profiles p on u.id = p.userId
-        WHERE bp.id > ${cutoff} 
+        WHERE bp.id > ${cutoff}
             AND u.bannedBy IS NULL
         GROUP BY u.username
     `));
@@ -414,7 +414,7 @@ router.post('/admin/apply-ban/:username/:id', handleErrorAsync(async (req, res) 
 
     await req.db.get(SQL`
         UPDATE reports
-        SET isHandled = 1 
+        SET isHandled = 1
         WHERE userId = ${user.id}
     `);
 

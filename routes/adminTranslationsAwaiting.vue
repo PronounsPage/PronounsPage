@@ -131,7 +131,7 @@
 </template>
 
 <script>
-import { deepSet, head } from '../src/helpers.js';
+import { deepSet, head } from '../src/helpers.ts';
 import Suml from 'suml';
 
 export default {

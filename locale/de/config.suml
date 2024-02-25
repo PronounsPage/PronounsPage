@@ -186,17 +186,55 @@ profile:
     editorEnabled: true
     defaultWords:
         -
-            header: ~
-            values: ['Weibliche Formen', 'Männliche Formen', 'Y-Formen', 'Inklusivum', 'Ojum', 'Person-Formen', 'Doppelpunkt-Formen', 'Unterstrich-Formen', 'Sternchen-Formen', 'Großbuchstabe-Formen']
+            header: 'Substantive'
+            values:
+                - 'Weibliche Formen'
+                - 'Männliche Formen'
+                - 'Y-Formen'
+                - 'Inklusivum'
+                - 'Indefinitivum'
+                - 'ens-Formen'
+                - 'ex-Formen'
+                - 'Ojum'
+                - 'Person-Formen'
+                - 'Doppelpunkt-Formen'
+                - 'Unterstrich-Formen'
+                - 'Sternchen-Formen'
+                - 'Großbuchstabe-Formen'
         -
-            header: ~
-            values: ['[ohne Anrede]', 'Herr', 'Frau', 'Fräulein', 'Dame', 'Ind.', 'Bruder', 'Schwester', 'Geschwisterchen', 'Mann', 'Frau', 'Person']
+            header: 'Anrede'
+            values:
+                - '[ohne Anrede]'
+                - 'Herr'
+                - 'Frau'
+                - 'Fräulein'
+                - 'Dame'
+                - 'Ind.'
+                - 'Bruder'
+                - 'Schwester'
+                - 'Geschwisterchen'
+                - 'Mann'
+                - 'Frau'
+                - 'Person'
         -
-            header: ~
-            values: ['schön', 'süß', 'sexy', 'hübsch', 'attraktiv']
+            header: 'Komplimente'
+            values:
+                - 'schön'
+                - 'süß'
+                - 'sexy'
+                - 'hübsch'
+                - 'attraktiv'
         -
-            header: ~
-            values: ['Freund', 'Freundin', 'Liebling', 'Schatz', 'Geliebte/r', 'Liebschaft', 'Süße/r', 'Partner/in']
+            header: 'Beziehungsbezeichnungen'
+            values:
+                - 'Freund'
+                - 'Freundin'
+                - 'Liebling'
+                - 'Schatz'
+                - 'Geliebte/r'
+                - 'Liebschaft'
+                - 'Süße/r'
+                - 'Partner/in'
     flags:
         defaultPronoun: 'er'
 

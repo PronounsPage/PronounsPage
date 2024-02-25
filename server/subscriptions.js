@@ -1,9 +1,9 @@
 import '../src/dotenv.js';
 
-import dbConnection from './db.js';
+import dbConnection from './db.ts';
 import SQL from 'sql-template-strings';
 import { ulid, decodeTime } from 'ulid';
-import mailer from '../src/mailer.js';
+import mailer from '../src/mailer.ts';
 
 const CAMPAIGNS = [
     {

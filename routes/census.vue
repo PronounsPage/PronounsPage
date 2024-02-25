@@ -211,7 +211,7 @@
 </template>
 
 <script>
-import { buildDict, head, shuffle } from '../src/helpers.js';
+import { buildDict, head, shuffle } from '../src/helpers.ts';
 import { DateTime } from 'luxon';
 
 export default {
@@ -355,10 +355,13 @@ export default {
             });
         },
     },
-    mounted() {
+    async mounted() {
         if (process.client && !this.$user()) {
             const finishedEdition = window.localStorage.getItem(this.finishedEditionKey) || 0;
             this.finished = parseInt(finishedEdition) === parseInt(this.$config.census.edition);
+            if (!this.finished) {
+                this.finished = await this.$axios.$get('/census/finished');
+            }
         }
     },
     methods: {

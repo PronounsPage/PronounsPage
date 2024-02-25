@@ -4,7 +4,7 @@
 import { Router } from 'express';
 import fetch from 'node-fetch';
 import assert from 'assert';
-import { handleErrorAsync } from '../../src/helpers.js';
+import { handleErrorAsync } from '../../src/helpers.ts';
 
 const normalizeDomainName = (domain) => {
     const url = new URL(`https://${domain.replace(/^https?:\/\//, '')}`);

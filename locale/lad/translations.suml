@@ -502,7 +502,7 @@ profile:
         Puedes tambien uzar muestro sitio internetiko para krear una karta {/@example=komo esta},
         ke kontenga tus nombres, pronombres, bandieras de orgolyo, biervos preferidos ets.
         Dospues podras meter un atadijo a la karta en tu biografia o  tu sinyatura de posta elektronika.
-        Simplemente krea un kuento {/account=aki}.
+        Simplemente krea un kuento {/kuento=aki}.
     bannerButton: 'Krear una karta'
     card:
         link: 'Imaje de la karta'
@@ -624,15 +624,6 @@ ban:
     header: 'Tu profil no se amostrara a dinguno.'
     banned: 'Tu profil no se amostrara a dinguno.'
     termsIntro: 'De akodro kon muestros {/terminos=Terminos de Servisio}:'
-    # TODO
-    appeal: >
-        Moderation is a complex and delicate subject. It's being done by volunteers who might not always agree with each other
-        or be aware of some issues. If you think your account didn't breach our {/terms=Terms of Service},
-        please contact us at {mailto:contact@pronouns.page=contact@pronouns.page} and we might get another look in a bigger group.
-    appealEmail: >
-        Moderation is a complex and delicate subject. It's being done by volunteers who might not always agree with each other
-        or be aware of some issues. If you think your account didn't breach our Terms of Service,
-        please respond to this email and we might get another look in a bigger group.
 
 report:
     action: 'Denusyar abuzo'

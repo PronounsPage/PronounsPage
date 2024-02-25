@@ -179,6 +179,7 @@
             </div>
             <EasterEgg />
             <SupportBanners class="my-3" />
+            <SafariWarning />
         </div>
     </footer>
     <div v-else>
@@ -189,7 +190,7 @@
 
 <script>
 import { getContactLinks, getSocialLinks, getSupportLinks } from '../src/contact.js';
-import { groupBy } from '../src/helpers.js';
+import { groupBy } from '../src/helpers.ts';
 
 export default {
     data() {

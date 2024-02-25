@@ -989,7 +989,7 @@ links:
                 badania nad płcią w języku nieodnoszące się do kwestii transpłciowości, godne uwagi nie-językoznawcze teksty na temat transpłciowości,
                 a także wypowiedzi osób akademickich i instytucji naukowych dla mediów oraz materiały popularnonaukowe dotyczące płci i języka.
 
-    links: 'Dodatkowe materiały'
+    links: 'Materiały'
     endorsements: '{/blog/mecenat=Mecenaty} i współpraca'
     review: 'Nasza recenzja'
 
@@ -1368,7 +1368,7 @@ contact:
             header: 'Stwórz nową wersję językową'
             description: >
                 Instrukcje tworzenia nowej wersji językowej strony dostępne są {https://en.pronouns.page/new-version=tutaj}.
-                Zanim zaczniesz pracę, {/contact=skontaktuj się z nami}, by skoordynować z innymi osobami.
+                Zanim zaczniesz pracę, {/kontakt=skontaktuj się z nami}, by skoordynować z innymi osobami.
         technical:
             header: 'Zgłoś pull requesta'
             description: >
@@ -1734,18 +1734,19 @@ census:
             Jeśli posługujesz się językiem angielskim, zapraszamy do wypełnienia również i tej ankiety.
     descriptionOpen:
         - >
-            Ankieta składa się z <strong>%questions% pytań</strong> i jest otwarta <strong>od %start% do %end%</strong>.
+            Ankieta jest <strong>anonimowa</strong>, składa się z <strong>%questions% pytań</strong>
+            i jest otwarta <strong>od %start% do %end%</strong>.
             W pytaniach wielokrotnego wyboru <strong>można zaznaczyć wiele odpowiedzi</strong>, jak również <strong>dopisać własne</strong>.
             By uniknąć tendencyjności, <strong>kolejność propozycji jest losowa</strong>.
     descriptionClosed: >
         Następny Spis odbędzie się w <strong>lutym</strong>.
     agree: >
         Wyrażam zgodę na przetwarzanie moich odpowiedzi
-        oraz na użycie zanonimizowanej wersji mojego adresu IP oraz fingerprintu przeglądarki
+        oraz na użycie mojego identyfikatora i <em>zanonimizowanej</em> wersji mojego adresu IP oraz fingerprintu przeglądarki
         do przeciwdziałania wandalizmom i spamowi.
-        Dane te nie są w stanie zidentyfikować żadnej osoby,
+        Dane te nie są w stanie zidentyfikować żadnej osoby, są trzymane osobno od odpowiedzi,
         zostaną użyte wyłącznie w celu zapewnienia unikalności odpowiedzi
-        i usunięte po zamknięciu spisu.
+        i usunięte niezwłocznie po zamknięciu spisu.
     start: 'Rozpocznij ankietę'
     finished: >
         Dziękujemy za wzięcie udziału w spisie powszechnym!
@@ -1856,7 +1857,7 @@ terms:
     translationDisclaimer: >
         Poniższy tekst jest wyłącznie pomocniczym tłumaczeniem.
         Jedyną prawnie wiążącą wersją Regulaminu jest wersja anglojęzyczna dostępna
-        {https://en.pronouns.page/terms=tutaj}.
+        {https://en.pronouns.page/regulamin=tutaj}.
     content:
         intro: >
             Poniższy Regulamin reguluje Twój dostęp do oraz warunki użytkowania Usług dostępnych poprzez stronę
@@ -1923,10 +1924,6 @@ terms:
                 advertisement: 'reklamy'
                 copyright: 'naruszenia praw autorskich i znaków towarowych'
                 miscellaneous: 'inne'
-            # TODO
-            violationsStrict: >
-                We reserve the right to interpret as hate-speech all instances of non-obvious, concealed hate speech
-                (eg. telling some people to “DNI” because of their queer identity, transphobic dogwhistles like “superstraight” or “semibisexual”, etc.).
             responsibility: >
                 Ponosisz odpowiedzialność za Treść, którą umieszczasz w Usługach.
                 Jeśli złamiesz ten Regulamin, usuniemy Twoje Treści bez uprzedniego powiadomienia,
@@ -2044,15 +2041,6 @@ ban:
     header: 'Twoje konto jest zablokowane. Twoje profile nie są widoczne publicznie.'
     banned: 'Konto nieaktywne'
     termsIntro: 'Zgodnie z naszym {/regulamin=Regulaminem}'
-    # TODO
-    appeal: >
-        Moderation is a complex and delicate subject. It's being done by volunteers who might not always agree with each other
-        or be aware of some issues. If you think your account didn't breach our {/terms=Terms of Service},
-        please contact us at {mailto:contact@pronouns.page=contact@pronouns.page} and we might get another look in a bigger group.
-    appealEmail: >
-        Moderation is a complex and delicate subject. It's being done by volunteers who might not always agree with each other
-        or be aware of some issues. If you think your account didn't breach our Terms of Service,
-        please respond to this email and we might get another look in a bigger group.
 
 report:
     action: 'Zgłoś profil'

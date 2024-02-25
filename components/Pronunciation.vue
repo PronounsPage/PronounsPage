@@ -12,14 +12,16 @@
     </span>
 </template>
 
-<script>
-export default {
+<script lang="ts">
+import Vue from 'vue';
+
+export default Vue.extend({
     props: {
         pronunciation: { required: true, type: String },
         text: { default: false, type: Boolean },
     },
     computed: {
-        voices() {
+        voices(): string[] {
             if (this.$config.pronunciation.enabled) {
                 return Object.keys(this.$config.pronunciation.voices);
             } else {
@@ -27,7 +29,7 @@ export default {
             }
         },
     },
-};
+});
 </script>
 
 <style lang="scss" scoped>

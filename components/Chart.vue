@@ -3,7 +3,7 @@
 </template>
 
 <script>
-import { sleep } from '../src/helpers.js';
+import { sleep } from '../src/helpers.ts';
 
 const COLOURS = [
     '#C71585',

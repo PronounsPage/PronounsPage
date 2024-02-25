@@ -2,8 +2,8 @@ import '../src/dotenv.js';
 
 import Pageres from 'pageres';
 import isHighLoadTime from './overload.js';
-import dbConnection from './db.js';
-import allLocales from '../locale/locales.js';
+import dbConnection from './db.ts';
+import allLocales from '../locale/locales.ts';
 import { ulid } from 'ulid';
 
 import awsConfig from './aws.js';

@@ -56,6 +56,12 @@ export const socialLinks = {
             url: 'https://facebook.com/neutratywy',
             headline: 'fb.com/neutratywy',
         },
+        tiktok: {
+            icon: 'tiktok',
+            iconSet: 'b',
+            url: 'https://tiktok.com/@neutratywy',
+            headline: 'tiktok.com/@neutratywy',
+        },
     },
 
     calendar: {

@@ -5,7 +5,7 @@
                 <nuxt-link v-if="post.hero" :to="generateLink(post.slug)" class="">
                     <img :src="post.hero" class="w-100" loading="lazy">
                 </nuxt-link>
-                <nuxt-link :to="generateLink(post.slug)" class="card-body text-center h4 p-3 mb-0">
+                <nuxt-link :to="generateLink(post.slug)" class="card-body text-center h4 p-3 mb-0 post-title">
                     <Spelling :text="post.title" />
                 </nuxt-link>
                 <div v-if="details" class="card-footer small">
@@ -90,5 +90,8 @@ export default {
 <style lang="scss" scoped>
     .columnist-wall > .columnist-column {
         transition: margin-top .2s ease-in-out;
+    }
+    .post-title {
+        text-wrap: balance;
     }
 </style>

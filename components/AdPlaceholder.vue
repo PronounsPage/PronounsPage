@@ -40,7 +40,7 @@
 import adPlaceholders from '../src/adPlaceholders.js';
 import { adsInternalPerPlaceholder } from '../src/adsInternal.js';
 import { mapState } from 'vuex';
-import { randomItem } from '../src/helpers.js';
+import { randomItem } from '../src/helpers.ts';
 
 const MOBILE_BREAKPOINT = 992;
 

@@ -23,12 +23,18 @@ export default {
             return DateTime.local().zone.name;
         },
         getTimezoneInfo(timezone) {
+            if (!timezone) {
+                return null;
+            }
             const parts = timezone.split('/');
             const displayParts = this.timezoneDisplayName(timezone).split('/');
             const area = parts[0];
             const location = parts[parts.length - 1].replace(/_/g, ' ');
             const displayLocation = displayParts[parts.length - 1].replace(/_/g, ' ');
             const tz = new IANAZone(timezone);
+            if (!tz.isValid) {
+                return null;
+            }
             const dt = DateTime.local().setZone(tz);
 
             return {

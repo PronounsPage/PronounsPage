@@ -144,7 +144,7 @@
             <Icon v="exclamation-triangle" />
             This language version is still under construction!
         </div>
-        <div v-show="showCensus" class="container position-relative">
+        <div v-if="showCensus" class="container position-relative">
             <nuxt-link :to="`/${$config.census.route}`">
                 <img
                     src="/img-local/census/census-banner-horizontal.png"
@@ -181,6 +181,9 @@
                     class="w-100 shadow d-md-none"
                 >
             </nuxt-link>
+        </div>
+        <div class="container">
+            <SafariWarning dismissable />
         </div>
         <div v-if="$user() && $user().bannedReason" class="alert alert-danger mb-0 container">
             <p class="h4 mb-2">

@@ -1,6 +1,6 @@
-import { Pronoun } from './classes.js';
+import { Pronoun } from './classes.ts';
 import Compressor from './compressor.js';
-import { buildDict, isEmoji, unescapeControlSymbols } from './helpers.js';
+import { buildDict, isEmoji, unescapeControlSymbols } from './helpers.ts';
 import MORPHEMES from '../data/pronouns/morphemes.js';
 
 export const addAliasesToPronouns = (pronouns) => {
@@ -44,10 +44,8 @@ const buildPronounFromTemplate = (key, template) => {
         template.description,
         template.normative || false,
         buildDict(function*(morphemes) {
-            for (const k in morphemes) {
-                if (morphemes.hasOwnProperty(k)) {
-                    yield [k, buildMorphemeFromTemplate(key, morphemes[k])];
-                }
+            for (const m of MORPHEMES) {
+                yield [m, Object.hasOwn(morphemes, m) ? buildMorphemeFromTemplate(key, morphemes[m]) : null];
             }
         }, template.morphemes),
         [template.plural || false],
