@@ -51,7 +51,7 @@ router.post('/translations/propose', handleErrorAsync(async (req, res) => {
 }));
 
 router.get('/translations/proposals', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted('translations')) {
+    if (!req.isGranted('translations') && !req.isGranted('code')) {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
@@ -135,7 +135,7 @@ router.post('/translations/proposals-done', handleErrorAsync(async (req, res) =>
 }));
 
 router.get('/translations/contributors', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted('translations')) {
+    if (!req.isGranted('translations') && !req.isGranted('code')) {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 

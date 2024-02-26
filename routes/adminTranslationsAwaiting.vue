@@ -1,6 +1,6 @@
 <template>
     <Page wide>
-        <NotFound v-if="!$isGranted('translations')" />
+        <NotFound v-if="!$isGranted('translations') && !$isGranted('code')" />
         <div v-else>
             <p>
                 <nuxt-link to="/admin">
