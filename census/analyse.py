@@ -12,10 +12,10 @@ import shutil
 year = datetime.now().year
 projectDir = Path(__file__).parent
 inputDir = projectDir / 'input'
-outputDir = projectDir.parent / 'locale' / 'pl' / 'docs' / ('spis-%s' % year)   # projectDir / 'output'
+outputDir = projectDir.parent / 'locale' / 'pl' / 'docs' / f'spis-{year}'
 openFigs = False
 colours = ['#c71585']
-colours_multi = ['#c71585', '#8b0f7a', '#15c79c']
+colours_multi = ['#c71585', '#8b0f7a', '#15c79c', '#20a0d7']
 pd.options.mode.chained_assignment = None
 fontFamily = 'Nunito, "Open Sans", sans-serif'
 graphHead = '''
@@ -144,7 +144,7 @@ def ensureEmptyDir(dir: Path) -> Path:
     os.makedirs(dir, exist_ok=True)
 
 
-def analyse(group: str, df: pd.DataFrame, echo: bool = False, diffs: List[str] = None):
+def analyse(group: str, df: pd.DataFrame, echo: bool = False, diffs: List[int] = None):
     ensureEmptyDir(outputDir / group)
 
     df_plural = df[df['7_aggr_mnogie'] == 1]
@@ -201,20 +201,21 @@ def analyse(group: str, df: pd.DataFrame, echo: bool = False, diffs: List[str] =
 
     stats_json['diff'] = {}
     for prev_year in (diffs or []):
-        file_path = outputDir.parent / prev_year / group / 'stats.json'
+        prev_year_key = f'spis-{prev_year}'
+        file_path = outputDir.parent / prev_year_key / group / 'stats.json'
         if not file_path.exists():
             continue
         with open(file_path, 'r') as f:
             prev_stats = json.load(f)
-            stats_json['diff'][prev_year] = {}
+            stats_json['diff'][prev_year_key] = {}
             for k, v in stats_json.items():
                 if type(v) != dict or k == 'diff' or k not in prev_stats:
                     continue
-                stats_json['diff'][prev_year][k] = {}
+                stats_json['diff'][prev_year_key][k] = {}
                 for kk, vv in v.items():
                     if kk not in prev_stats[k]:
                         continue
-                    stats_json['diff'][prev_year][k][kk] = round(vv - prev_stats[k][kk], 1)
+                    stats_json['diff'][prev_year_key][k][kk] = round(vv - prev_stats[k][kk], 1)
 
     stats_json = json.dumps(stats_json, indent=4)
 
@@ -256,9 +257,7 @@ if __name__ == '__main__':
     df.loc[:, 'age'] = year - df['3_']
     df.loc[df['age'] > 100, 'age'] = None
 
-    diffs = ['spis-2022', 'spis-2023']
-
-    print(df)
+    diffs = [2021, 2022, 2023]
 
     stats = {
         'general': analyse('general', df, args.echo, diffs),
@@ -329,3 +328,21 @@ if __name__ == '__main__':
                 in comparison_groups.items()
             })
             generateBar(data, comparison_key, graph, graph_label)
+
+    by_year = {}
+    for prev_year in [*diffs, year]:
+        file_path = outputDir.parent / f'spis-{prev_year}' / 'general' / 'stats.json'
+        if not file_path.exists():
+            continue
+        with open(file_path, 'r') as f:
+            by_year[prev_year] = json.load(f)
+
+    ensureEmptyDir(outputDir / 'by_year')
+    for graph, graph_label in graphs.items():
+        data = pd.DataFrame({
+            column_year: year_data[graph]
+            for column_year, year_data
+            in by_year.items()
+            if graph in year_data
+        })
+        generateBar(data, 'by_year', graph, graph_label)
