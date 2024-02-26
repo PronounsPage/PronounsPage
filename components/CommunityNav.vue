@@ -38,9 +38,9 @@
             iconInverse: darkMode,
         }, {
             name: 'workshops.header',
-            route: $config.workshops.route,
+            route: $config.workshops?.route,
             icon: 'chalkboard-teacher',
-            condition: $config.workshops && $config.workshops.enabled,
+            condition: $config.workshops?.enabled ?? false,
         }]"
     />
 </template>

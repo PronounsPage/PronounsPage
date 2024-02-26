@@ -54,7 +54,9 @@ sources:
     enabled: true
     route: 'quellen'
     submit: true
-    mergePronouns: {}
+    mergePronouns:
+        dey/denen/dem: 'dey'
+        dey/denen/demm: 'dey'
 
 nouns:
     enabled: true
