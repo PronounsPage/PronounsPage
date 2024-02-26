@@ -168,7 +168,7 @@ export function* getContactLinks(config, translator) {
             colour: COLOURS.faq,
         };
     }
-    if (config.workshops.enabled) {
+    if (config.workshops?.enabled) {
         yield {
             url: `/${config.workshops.route}`,
             icon: 'chalkboard-teacher',
