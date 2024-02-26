@@ -77,20 +77,9 @@ links:
             url: 'https://web.archive.org/web/20220928213020/http://pronoun.is/'
             headline: 'Pronoun.is'
             extra: '– bu websitenin ilhamı.'
-    academic: []
+    academic: {}
     mediaGuests: []
     mediaMentions: []
-    socials:
-        -
-            icon: 'twitter'
-            iconSet: 'b'
-            url: 'https://twitter.com/PronounsPage'
-            headline: '@PronounsPage'
-        -
-            icon: 'twitter'
-            iconSet: 'b'
-            url: 'https://twitter.com/CalendarQueer'
-            headline: '@CalendarQueer'
     recommended: []
     blog: false
     zine:

@@ -39,7 +39,6 @@ pronouns:
         examples: ['💫', '💙']
         template: '예제 중 하나를 열고 URL의 이모티콘을 자신의 이모티콘으로 바꾸면 됩니다.'
     slashes: true
-    avoiding: false
     others: '기타 대명사'
 
 pronunciation:
@@ -126,7 +125,7 @@ links:
             headline: 'Pronoun.is'
             extra: '– 웹사이트의 영감.'
 
-    academic: []
+    academic: {}
     mediaGuests: []
     mediaMentions: []
     recommended: []

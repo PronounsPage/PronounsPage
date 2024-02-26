@@ -155,7 +155,7 @@ links:
             icon: 'users'
             url: 'https://www.facebook.com/minas.offiziell'
             headline: 'MinaS – Verein für Menschen im nichtbinären und agender Spektrum'
-    academic: []
+    academic: {}
     mediaGuests: []
     mediaMentions: []
     recommended:

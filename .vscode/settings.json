@@ -11,5 +11,10 @@
     "jest.jestCommandLine": "yarn test",
     "[tsv]": {
         "files.trimTrailingWhitespace": false,
-    }
+    },
+    "yaml.schemas": {
+        "locale/config.schema.json": "locale/*/config.suml"
+    },
+    // validation is done by ESLint and the plugin generates false positives for `null` keys
+    "yaml.validate": false
 }

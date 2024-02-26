@@ -149,7 +149,7 @@ people:
 english:
     enabled: true
     route: 'english'
-    # pronounGroups:
+    pronounGroups: []
     #    -
     #        name: 'Normative forms'
     #        description:
@@ -229,7 +229,7 @@ links:
             headline: 'Accept'
             extra: '- prima organizație nonguvernamentală ce promovează drepturile LGBTQIA+ în România'
 
-    academic: []
+    academic: {}
     mediaGuests: []
     mediaMentions: []
     recommended:
