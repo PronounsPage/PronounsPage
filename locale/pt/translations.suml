@@ -421,8 +421,8 @@ contact:
         header: 'Contribua'
         intro: >
             Pronouns.page é um projeto colaborativo e de fonte pública criado por voluntáries. Você pode contribuir
-            também! Aqui estão algumas áreas onde a sua ajuda será bem-vinda. Contribuidores atives serão convidades à se
-            juntar para nossa equipe.
+            também! Aqui estão algumas áreas onde a sua ajuda será bem-vinda. Contribuidores atives serão convidades a se
+            juntar à nossa equipe.
         technical:
             footer: 'Tarefas Técnicas'
             description: >
@@ -447,6 +447,8 @@ contact:
                 Muitas seções do site (substantivos, terminologia queer, dicionário inclusivo...) podem ser editadas e
                 novo conteúdo pode ser adicionado. Se você acha que algo está faltando ou precisa de correção, não hesite
                 em contribuir.
+        design:
+            header: 'Diretrizes de Design e Assets'
     language: >
         Somos uma equipe internacional – as pessoas que criaram uma versão em um idioma específico talvez não sejam as
         mesmas que irão ler a sua mensagem. Então, se possível, nos contate em <strong>Inglês ou Polonês</strong>.
@@ -546,6 +548,13 @@ user:
         disableConfirm: 'Você tem certeza de que quer desativar a autenticação multifator?'
     socialLookup: 'Permitir que meu perfil seja pesquisado por guias / identificadores de mídia social'
     socialLookupWhy: '(Útil para integrações, bots do Discord, extensões de navegador, …)'
+    accountSwitch:
+        add: 'Adicionar conta '
+        helper: >
+            Você pode ter um cartão por linguagem, e esses cartões podem ser interligados por meio de um @nomedeusuárie
+            comum. Mas você também poderá conectá-los com múltiplas contas independentes, por exemplo: um para o seu
+            endereço de e-mail profissional, e outro separado para amigues próximes. Se você adicioná-los aqui, você será
+            capaz de trocá-los entre essas contas.
 
 profile:
     circles:
@@ -702,6 +711,15 @@ profile:
         atAlternative: 'Use a notação /u/'
         pronouns: 'Incluir pronomes'
         local: 'Linkar para esta versão de linguagem'
+    backup:
+        header: 'Backup de cartões'
+        import:
+            action: 'Recuperar backup'
+        export:
+            action: 'Gerar backup'
+    calendar:
+        header: 'Calendário'
+
 
 share: 'Compartilhar'
 
@@ -743,7 +761,7 @@ footer:
             responseTime: 'Média do tempo de resposta'
             cards: 'Cartões '
             visitors: 'Visitantes úniques'
-            pageviews: 'Vizualizações de página'
+            pageviews: 'Visualizações de página'
             realTimeVisitors: 'Atualmente online'
             users: 'Usuáries registrades'
             uptime: ' Tempo de atividade'
@@ -1122,3 +1140,5 @@ supportBanners:
     ukraine:
         header: 'Nós estamos com a Ucrânia.'
         link: '{https://supportukrainenow.org/translate-and-share-this/portuguese=Aqui você pode saber como ajudar o povo ucraniano também.}'
+    gaza:
+        header: 'Nós condenamos os crimes de guerra israelenses na Faixa de Gaza. '
