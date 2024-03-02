@@ -346,3 +346,16 @@ if __name__ == '__main__':
             if graph in year_data
         })
         generateBar(data, 'by_year', graph, graph_label)
+
+    write_ins_dir = outputDir / 'write_ins'
+    write_ins_dir.mkdir(parents=True, exist_ok=True)
+    for column in df.columns:
+        if not column.endswith('__writein'):
+            continue
+
+        writeins = df[column].dropna().value_counts().reset_index()
+        writeins.columns = ['write-in', 'count']
+        writeins = writeins[['count', 'write-in']]
+        writeins = writeins.sort_values(by=['count'], ascending=False)
+
+        writeins.to_csv(write_ins_dir / f'{column}.tsv', index=False, sep='\t')
