@@ -225,13 +225,26 @@ const nuxtConfig: NuxtConfig = {
         publishRelease: {
             telemetry: false,
         },
+        config: {
+            beforeSend(event) {
+                // do not send user information as Sentry somehow automatically detects username, email and user id
+                // https://docs.sentry.io/platforms/javascript/data-management/sensitive-data/
+                delete event.user;
+                return event;
+            },
+            beforeSendTransaction(event) {
+                // see comment on nuxtConfig.sentry.config.beforeSend
+                delete event.user;
+                return event;
+            },
+        },
     },
     publicRuntimeConfig: {
         ...config,
         plausible: {
             domain: process.env.PLAUSIBLE_DOMAIN || translations.domain,
             apiHost: process.env.PLAUSIBLE_API_HOST,
-            enableAutoPageviews: false, // see previous comment
+            enableAutoPageviews: false, // see comment on nuxtConfig.plausible.enableAutoPageviews
         },
     },
     watchers: {
