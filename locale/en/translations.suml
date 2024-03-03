@@ -1232,6 +1232,10 @@ privacy:
             We use <strong>Cloudflare Turnstile</strong> to filter out bots and prevent attacks.
             You can read their privacy policy
             {https://www.cloudflare.com/privacypolicy=<strong>here</strong>}.
+        sentry: >
+            We use Sentry to monitor for errors and performance issues.
+            The transmitted data has no relation to your username, unless it is contained inside the visited URL,
+            and your IP is not stored.
         ezoic: >
             In order to fund the project we show ads using a third party technology called <strong>Ezoic</strong>.
             You can opt-in to allow them to personalise your experience.

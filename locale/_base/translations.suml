@@ -1062,6 +1062,10 @@ privacy:
             We use <strong>Cloudflare Turnstile</strong> to filter out bots and prevent attacks.
             You can read their privacy policy
             {https://www.cloudflare.com/privacypolicy=<strong>here</strong>}.
+        sentry: >
+            We use Sentry to monitor for errors and performance issues.
+            The transmitted data has no relation to your username, unless it is contained inside the visited URL,
+            and your IP is not stored.
         logsBackups: >
             Logs and backups are stored for no longer than 18 months.
         gdpr: >

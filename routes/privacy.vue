@@ -8,8 +8,8 @@
         <p class="small">
             <em>
                 <T>terms.lastUpdate</T><T>quotation.colon</T>
-                2023-09-19
-                (Publift)
+                2024-03-03
+                (Sentry)
             </em>
         </p>
 
@@ -29,6 +29,7 @@
         <p><T>privacy.content.cookies</T></p>
         <p><T>privacy.content.plausible</T></p>
         <p><T>privacy.content.turnstile</T></p>
+        <p><T>privacy.content.sentry</T></p>
         <p v-if="$config.ads && $config.ads.enabled">
             <T>privacy.content.publift</T>
             <span data-fuse-privacy-tool></span>
