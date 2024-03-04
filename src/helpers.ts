@@ -258,7 +258,7 @@ export const isGranted = (user: Pick<User, 'roles'>, locale: string | null, area
     return false;
 };
 
-type ErrorAsyncFunction = (req: Request, res: Response, next?: NextFunction) => Promise<Response>;
+type ErrorAsyncFunction = (req: Request, res: Response, next?: NextFunction) => Promise<Response | void>;
 export const handleErrorAsync = (func: ErrorAsyncFunction) => {
     return (req: Request, res: Response, next: NextFunction): void => {
         func(req, res, next).catch((error: unknown) => next(error));

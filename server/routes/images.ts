@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { ulid } from 'ulid';
 import multer from 'multer';
 import { loadImage, createCanvas } from 'canvas';
+import type { Canvas } from 'canvas';
 import { handleErrorAsync } from '../../src/helpers.ts';
 import sharp from 'sharp';
 import fs from 'fs';
@@ -9,7 +10,7 @@ import SQL from 'sql-template-strings';
 import path from 'path';
 import auditLog from '../audit.ts';
 
-import awsConfig from '../aws.js';
+import { awsConfig, awsParams } from '../aws.ts';
 import S3 from 'aws-sdk/clients/s3.js';
 
 const sizes = {
@@ -17,11 +18,17 @@ const sizes = {
     flag: [256, false],
     thumb: [192, true],
     avatar: [144, true],
-};
+} as const;
 
-const resizeImage = (image, width, height, sx = null, sy = null) => {
+const resizeImage = (
+    image: Canvas,
+    width: number,
+    height: number,
+    sx: number | null = null,
+    sy: number | null = null,
+): Canvas => {
     const canvas = createCanvas(width, height);
-    if (sx === null) {
+    if (sx === null || sy === null) {
         canvas.getContext('2d').drawImage(image, 0, 0, width, height);
     } else {
         canvas.getContext('2d').drawImage(image, sx, sy, width, height, 0, 0, width, height);
@@ -30,13 +37,13 @@ const resizeImage = (image, width, height, sx = null, sy = null) => {
     return canvas;
 };
 
-const cropToSquare = (image) => {
+const cropToSquare = (image: Canvas): Canvas => {
     return image.width > image.height
         ? resizeImage(image, image.height, image.height, (image.width - image.height) / 2, 0)
         : resizeImage(image, image.width, image.width, 0, (image.height - image.width) / 2);
 };
 
-const scaleDownTo = (image, size) => {
+const scaleDownTo = (image: Canvas, size: number): Canvas => {
     if (image.width > image.height) {
         return image.width > size
             ? resizeImage(image, size, image.height * size / image.width)
@@ -50,15 +57,15 @@ const scaleDownTo = (image, size) => {
 
 const router = Router();
 
-router.post('/images/upload', multer({ limits: { fileSize: 10 * 1024 * 1024 } }).any('images[]', 12), handleErrorAsync(async (req, res) => {
+router.post('/images/upload', multer({ limits: { fileSize: 10 * 1024 * 1024 } }).any(), handleErrorAsync(async (req, res) => {
     const s3 = new S3(awsConfig);
 
     const requestedSizes = req.query.sizes === undefined || req.query.sizes === 'all'
         ? null
-        : req.query.sizes.split(',');
+        : (req.query.sizes as string).split(',');
 
     const ids = [];
-    for (const file of req.files) {
+    for (const file of req.files as Express.Multer.File[]) {
         const id = ulid();
         let image;
         try {
@@ -68,15 +75,10 @@ router.post('/images/upload', multer({ limits: { fileSize: 10 * 1024 * 1024 } })
             return res.status(400).json({ error: 'error.invalidImage' });
         }
 
-        for (const s in sizes) {
-            if (!sizes.hasOwnProperty(s)) {
+        for (const [name, [size, square]] of Object.entries(sizes)) {
+            if (requestedSizes !== null && !requestedSizes.includes(name)) {
                 continue;
             }
-            if (requestedSizes !== null && !requestedSizes.includes(s)) {
-                continue;
-            }
-
-            const [size, square] = sizes[s];
 
             let canvas = createCanvas(image.width, image.height);
             canvas.getContext('2d').drawImage(image, 0, 0);
@@ -88,10 +90,11 @@ router.post('/images/upload', multer({ limits: { fileSize: 10 * 1024 * 1024 } })
             canvas = scaleDownTo(canvas, size);
 
             await s3.putObject({
-                Key: `images/${id}-${s}.png`,
+                Key: `images/${id}-${name}.png`,
                 Body: canvas.toBuffer('image/png'),
                 ContentType: 'image/png',
                 ACL: 'public-read',
+                ...awsParams,
             }).promise();
         }
 
@@ -122,9 +125,12 @@ router.get('/downloads', handleErrorAsync(async (req, res) => {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
-    const stats = {};
+    const stats: Record<string, number> = {};
 
-    for (const { filename, c } of await req.db.all(SQL`SELECT filename, count(*) as c FROM downloads WHERE locale = ${global.config.locale} GROUP BY filename;`)) {
+    const downloads = await req.db.all<{ filename: string, c: number }>(SQL`
+        SELECT filename, count(*) as c FROM downloads WHERE locale = ${global.config.locale} GROUP BY filename;
+    `);
+    for (const { filename, c } of downloads) {
         stats[filename] = c;
     }
 

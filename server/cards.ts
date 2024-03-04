@@ -1,32 +1,34 @@
 import './setup.ts';
 
+import type { Screenshot } from 'pageres';
 import Pageres from 'pageres';
 import * as Sentry from '@sentry/node';
 import isHighLoadTime from './overload.js';
+import type { Database } from './db.ts';
 import dbConnection from './db.ts';
 import allLocales from '../locale/locales.ts';
 import { ulid } from 'ulid';
 
-import awsConfig from './aws.js';
+import { awsConfig, awsParams } from './aws.ts';
 import S3 from 'aws-sdk/clients/s3.js';
 
 const s3 = new S3(awsConfig);
 
-const urlBases = {};
+const urlBases: Record<string, string> = {};
 for (const { code, url } of allLocales) {
     urlBases[code] = `${url}/card/@`; // 'http://localhost:3000/card/@'
 }
-const domainLocaleMap = {};
+const domainLocaleMap: Record<string, string> = {};
 for (const { code, url } of allLocales) {
     domainLocaleMap[url.replace(/^https?:\/\//, '')] = code;
 }
 
-const sleep = (ms) => new Promise((res) => setTimeout(res, ms));
+const sleep = (ms: number): Promise<void> => new Promise((res) => setTimeout(res, ms));
 
-const modes = ['light', 'dark'];
+const modes = ['light', 'dark'] as const;
 
-const shoot = async (db, mode) => {
-    const profiles = (await db.all(`
+const shoot = async (db: Database, mode: 'light' | 'dark'): Promise<void> => {
+    const profiles = (await db.all<{ id: string, locale: string, username: string }>(`
             SELECT profiles.id, profiles.locale, users.username
             FROM profiles
             LEFT JOIN users on profiles.userId = users.id
@@ -40,7 +42,7 @@ const shoot = async (db, mode) => {
         return;
     }
 
-    const results = {};
+    const results: Record<string, Screenshot> = {};
 
     try {
         const pr = new Pageres({
@@ -55,7 +57,7 @@ const shoot = async (db, mode) => {
         }
 
         for (const buffer of await pr.run()) {
-            const [, domain, username] = buffer.filename.match(/(.*)!card!@(.*)-1024x300\.png/);
+            const [, domain, username] = buffer.filename.match(/(.*)!card!@(.*)-1024x300\.png/)!;
             const locale = domainLocaleMap[domain];
             results[`${locale}/${username.replace(/[^A-Za-z0-9.-]/g, '_')}`] = buffer;
         }
@@ -85,16 +87,17 @@ const shoot = async (db, mode) => {
             Body: buffer,
             ContentType: 'image/png',
             ACL: 'public-read',
+            ...awsParams,
         }).promise();
 
         await db.get(`
             UPDATE profiles
-            SET ${mode === 'dark' ? 'cardDark' : 'card'}='https://${awsConfig.params.Bucket}.s3.${awsConfig.region}.amazonaws.com/${key}'
+            SET ${mode === 'dark' ? 'cardDark' : 'card'}='https://${awsParams.Bucket}.s3.${awsConfig.region}.amazonaws.com/${key}'
             WHERE id='${id}'`);
     }
 };
 
-(async () => {
+(async (): Promise<void> => {
     const db = await dbConnection();
     while (true) {
         for (const mode of modes) {

@@ -15,7 +15,7 @@ import { normaliseUrl } from '../../src/links.js';
 import allLocales from '../../locale/locales.ts';
 import auditLog from '../audit.ts';
 import crypto from '../../src/crypto.js';
-import awsConfig from '../aws.js';
+import { awsConfig, awsParams } from '../aws.ts';
 import S3 from 'aws-sdk/clients/s3.js';
 import zlib from 'zlib';
 import multer from 'multer';
@@ -981,6 +981,7 @@ router.get('/profile/export', handleErrorAsync(async (req, res) => {
         try {
             const data = await s3.getObject({
                 Key: `images/${id}-flag.png`,
+                ...awsParams,
             }).promise();
             images[id] = {
                 flag: data.Body.toString('base64'),
@@ -1037,6 +1038,7 @@ router.post('/profile/import', multer({ limits: { fileSize: 10 * 1024 * 1024 } }
             try {
                 await s3.headObject({
                     Key: `images/${id}-${size}.png`,
+                    ...awsParams,
                 }).promise();
                 continue;
             } catch (error) {}
@@ -1046,6 +1048,7 @@ router.post('/profile/import', multer({ limits: { fileSize: 10 * 1024 * 1024 } }
                 Body: Buffer.from(content, 'base64'),
                 ContentType: 'image/png',
                 ACL: 'public-read',
+                ...awsParams,
             }).promise();
         }
     }

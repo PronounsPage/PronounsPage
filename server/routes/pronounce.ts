@@ -3,7 +3,7 @@ import sha1 from 'sha1';
 import { convertPronunciationStringToSsml, handleErrorAsync } from '../../src/helpers.ts';
 import { Base64 } from 'js-base64';
 
-import awsConfig from '../aws.js';
+import { awsConfig, awsParams } from '../aws.ts';
 import Polly from 'aws-sdk/clients/polly.js';
 import S3 from 'aws-sdk/clients/s3.js';
 
@@ -16,7 +16,7 @@ router.get('/pronounce/:voice/:pronunciation', handleErrorAsync(async (req, res)
         return res.status(404).json({ error: 'Not found' });
     }
 
-    const voice = global.config.pronunciation.voices[req.params.voice];
+    const voice = global.config.pronunciation?.voices?.[req.params.voice];
     if (!voice) {
         return res.status(404).json({ error: 'Not found' });
     }
@@ -28,7 +28,7 @@ router.get('/pronounce/:voice/:pronunciation', handleErrorAsync(async (req, res)
     const key = `pronunciation/${global.config.locale}-${req.params.voice}/${sha1(ssml)}.mp3`;
 
     try {
-        const s3getResponse = await s3.getObject({ Key: key }).promise();
+        const s3getResponse = await s3.getObject({ Key: key, ...awsParams }).promise();
         return res.set('content-type', s3getResponse.ContentType).send(s3getResponse.Body);
     } catch {
         const pollyResponse = await polly.synthesizeSpeech({
@@ -44,6 +44,7 @@ router.get('/pronounce/:voice/:pronunciation', handleErrorAsync(async (req, res)
             Key: key,
             Body: pollyResponse.AudioStream,
             ContentType: pollyResponse.ContentType,
+            ...awsParams,
         }).promise();
 
         return res.set('content-type', pollyResponse.ContentType).send(pollyResponse.AudioStream);
