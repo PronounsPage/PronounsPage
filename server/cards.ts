@@ -10,7 +10,7 @@ import allLocales from '../locale/locales.ts';
 import { ulid } from 'ulid';
 
 import { awsConfig, awsParams } from './aws.ts';
-import S3 from 'aws-sdk/clients/s3.js';
+import { S3 } from '@aws-sdk/client-s3';
 
 const s3 = new S3(awsConfig);
 
@@ -88,7 +88,7 @@ const shoot = async (db: Database, mode: 'light' | 'dark'): Promise<void> => {
             ContentType: 'image/png',
             ACL: 'public-read',
             ...awsParams,
-        }).promise();
+        });
 
         await db.get(`
             UPDATE profiles

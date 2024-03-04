@@ -16,7 +16,7 @@ import allLocales from '../../locale/locales.ts';
 import auditLog from '../audit.ts';
 import crypto from '../../src/crypto.js';
 import { awsConfig, awsParams } from '../aws.ts';
-import S3 from 'aws-sdk/clients/s3.js';
+import { S3, NoSuchKey } from '@aws-sdk/client-s3';
 import zlib from 'zlib';
 import multer from 'multer';
 
@@ -982,7 +982,7 @@ router.get('/profile/export', handleErrorAsync(async (req, res) => {
             const data = await s3.getObject({
                 Key: `images/${id}-flag.png`,
                 ...awsParams,
-            }).promise();
+            });
             images[id] = {
                 flag: data.Body.toString('base64'),
             };
@@ -1039,9 +1039,13 @@ router.post('/profile/import', multer({ limits: { fileSize: 10 * 1024 * 1024 } }
                 await s3.headObject({
                     Key: `images/${id}-${size}.png`,
                     ...awsParams,
-                }).promise();
+                });
                 continue;
-            } catch (error) {}
+            } catch (error) {
+                if (!(error instanceof NoSuchKey)) {
+                    throw error;
+                }
+            }
 
             await s3.putObject({
                 Key: `images/${id}-${size}.png`,
@@ -1049,7 +1053,7 @@ router.post('/profile/import', multer({ limits: { fileSize: 10 * 1024 * 1024 } }
                 ContentType: 'image/png',
                 ACL: 'public-read',
                 ...awsParams,
-            }).promise();
+            });
         }
     }
 

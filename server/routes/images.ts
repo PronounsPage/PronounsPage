@@ -11,7 +11,7 @@ import path from 'path';
 import auditLog from '../audit.ts';
 
 import { awsConfig, awsParams } from '../aws.ts';
-import S3 from 'aws-sdk/clients/s3.js';
+import { S3 } from '@aws-sdk/client-s3';
 
 const sizes = {
     big: [1200, false],
@@ -95,7 +95,7 @@ router.post('/images/upload', multer({ limits: { fileSize: 10 * 1024 * 1024 } })
                 ContentType: 'image/png',
                 ACL: 'public-read',
                 ...awsParams,
-            }).promise();
+            });
         }
 
         ids.push(id);

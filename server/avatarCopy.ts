@@ -1,5 +1,5 @@
 import fetch from 'node-fetch';
-import S3 from 'aws-sdk/clients/s3.js';
+import { S3 } from '@aws-sdk/client-s3';
 import { awsConfig, awsParams } from './aws.ts';
 import md5 from 'js-md5';
 import { loadImage, createCanvas } from 'canvas';
@@ -14,7 +14,7 @@ export default async (provider: string, url: string): Promise<string | null> => 
     const key = `images-copy/${provider}/${md5(url)}.png`;
 
     try {
-        await s3.headObject({ Key: key, ...awsParams }).promise();
+        await s3.headObject({ Key: key, ...awsParams });
 
         return `${process.env.CLOUDFRONT}/${key}`;
     } catch {
@@ -29,7 +29,7 @@ export default async (provider: string, url: string): Promise<string | null> => 
                 ContentType: 'image/png',
                 ACL: 'public-read',
                 ...awsParams,
-            }).promise();
+            });
 
             return `${process.env.CLOUDFRONT}/${key}`;
         } catch (e) {

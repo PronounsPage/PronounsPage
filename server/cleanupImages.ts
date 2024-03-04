@@ -2,7 +2,8 @@ import './setup.ts';
 
 import dbConnection from './db.ts';
 import { awsConfig, awsParams } from './aws.ts';
-import S3 from 'aws-sdk/clients/s3.js';
+import { S3 } from '@aws-sdk/client-s3';
+import type { ListObjectsV2Output, ObjectIdentifier, _Object } from '@aws-sdk/client-s3';
 
 const execute = process.env.EXECUTE === '1';
 
@@ -90,27 +91,30 @@ async function cleanup(): Promise<void> {
     let removedSize = 0;
 
     const chunkSize = 1000;
-    let marker = undefined;
+    let continuationToken: string | undefined = undefined;
     while (true) {
         console.log('Making a request');
-        const objects: S3.ListObjectsOutput = await s3.listObjects({
+        const objects: ListObjectsV2Output = await s3.listObjectsV2({
             Prefix: 'images/',
             MaxKeys: chunkSize,
-            Marker: marker,
+            ContinuationToken: continuationToken,
             ...awsParams,
-        }).promise();
+        });
+        if (!objects.Contents) {
+            break;
+        }
+        continuationToken = objects.NextContinuationToken;
 
-        const toRemove: S3.ObjectIdentifierList = [];
-        const remove = async (object: S3.Object, reason: string): Promise<void> => {
+        const toRemove: ObjectIdentifier[] = [];
+        const remove = async (object: _Object, reason: string): Promise<void> => {
             console.log(`REMOVING: ${object.Key} (${reason})`);
             toRemove.push({ Key: object.Key! });
             removed += 1;
             removedSize += object.Size!;
         };
 
-        for (const object of objects.Contents!) {
+        for (const object of objects.Contents) {
             overall++;
-            marker = object.Key;
 
             if (object.LastModified!.getTime() > new Date().getTime() - 60 * 60 * 1000) {
                 fresh++;
@@ -147,30 +151,33 @@ async function cleanup(): Promise<void> {
                     Objects: toRemove,
                 },
                 ...awsParams,
-            }).promise();
+            });
         }
 
-        if (objects.Contents!.length < chunkSize) {
+        if (objects.Contents.length < chunkSize) {
             break;
         }
     }
 
     console.log('--- Cards ---');
-    marker = undefined;
+    continuationToken = undefined;
     while (true) {
         console.log('Making a request');
-        const objects: S3.ListObjectsOutput = await s3.listObjects({
+        const objects: ListObjectsV2Output = await s3.listObjectsV2({
             Prefix: 'card/',
             MaxKeys: chunkSize,
-            Marker: marker,
+            ContinuationToken: continuationToken,
             ...awsParams,
-        }).promise();
+        });
+        if (!objects.Contents) {
+            break;
+        }
+        continuationToken = objects.NextContinuationToken;
 
         const toRemove = [];
 
-        for (const object of objects.Contents!) {
+        for (const object of objects.Contents) {
             overall++;
-            marker = object.Key;
 
             if (object.LastModified!.getTime() > new Date().getTime() - 60 * 60 * 1000) {
                 fresh++;
@@ -196,10 +203,10 @@ async function cleanup(): Promise<void> {
                     Objects: toRemove,
                 },
                 ...awsParams,
-            }).promise();
+            });
         }
 
-        if (objects.Contents!.length < chunkSize) {
+        if (objects.Contents.length < chunkSize) {
             break;
         }
     }
