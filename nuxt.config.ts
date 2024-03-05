@@ -373,7 +373,7 @@ const nuxtConfig: NuxtConfig = {
         LOCALE: config.locale,
         // @ts-expect-error: Nuxt checks for string, but object works fine
         LOCALES: locales,
-        // @ts-expect-error: Nuxt checks for string, but string[] works fine
+        // @ts-expect-error: Nuxt checks for string, but object works fine
         FLAGS: buildFlags(),
         // @ts-expect-error: Nuxt checks for string, but string[] works fine
         FLAGS_ASTERISK: ['Heteroromantic', 'Heterosexual', 'Monoamorous', 'Monogamous', 'Cis Ally', 'Straight Ally'],

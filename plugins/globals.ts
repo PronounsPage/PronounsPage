@@ -29,7 +29,7 @@ declare module 'vue/types/vue' {
         $translator: Translator;
         $t(key: string, params?: Record<string, string>, warn?: boolean): string;
         $te(key: string, fallback?: boolean): boolean;
-        $translateForPronoun(str: string, pronoun: Pronoun): string;
+        $translateForPronoun(str: string, pronoun: Pronoun | null): string;
         $locales: Record<string, LocaleDescription>;
         $loadScript(name: string, src: string): Promise<unknown>;
     }
@@ -52,7 +52,7 @@ const plugin: Plugin = ({ app, store }, inject) => {
         }
         return false;
     });
-    inject('translateForPronoun', (str: string, pronoun: Pronoun): string => {
+    inject('translateForPronoun', (str: string, pronoun: Pronoun | null): string => {
         let translation = translator.translate(`flags.${str.replace(/ /g, '_').replace(/'/g, '*')}`, {}, false) || str;
         if (pronoun) {
             translation = pronoun.format(translation);

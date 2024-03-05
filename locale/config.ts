@@ -729,7 +729,7 @@ interface ProfileEditorConfig {
 
 type ProfileConfig = ({ editorEnabled: true } & ProfileEditorConfig) | { editorEnabled: false };
 
-interface ProfileWords {
+export interface ProfileWords {
     /**
      * short description of the category in the header (translated)
      */
