@@ -620,7 +620,7 @@ links:
                     extra: >
                         – pokaz filmu i dyskusja w ramach projektu <em>Gdy nauka jest kobietą</em> z udziałem prof. Agnieszki Kiełkiewicz-Janowiak,
                         Mai Staśko i Sybila Grzybowskiego (RJN), <strong>Uniwersytet Adama Mickiewicza w Poznaniu</strong> (2021)
-                 -
+                -
                     icon: 'play-circle'
                     url: 'https://www.facebook.com/kulturarownosci/videos/6496303737054192/'
                     headline: 'Nauczyłoś się? Podstawy języka neutralnego.'
@@ -1873,7 +1873,7 @@ links:
             icon: 'play-circle'
             url: 'https://www.youtube.com/watch?v=aOyaeI30uKA'
             headline: '025: Inkluzywny język'
-            extra: 'Kaha z {https://https://www.instagram.com/inkluzywnamowa=Inkluzywnej Mowy}' w podkaście <strong>SZAJN na głos</strong> (12.2020); o <em>zaimki.pl</em> w okolicach 11:11'
+            extra: 'Kaha z {https://https://www.instagram.com/inkluzywnamowa=Inkluzywnej Mowy} w podkaście <strong>SZAJN na głos</strong> (12.2020); o <em>zaimki.pl</em> w okolicach 11:11'
         -
             icon: 'book'
             url: 'https://sjp.pwn.pl/mlodziezowe-slowo-roku/haslo/130-tysiecy-zgloszen-w-plebiscycie-Mlodziezowe-Slowo-Roku-2020-Komentarz-Anny-Ewy-Wileczek-po-miesiacu;6952033.html'
@@ -2076,10 +2076,9 @@ links:
                 o osobach niebinarnych pomysłem Jacka Dukaja pochodzącym z powieści Perfekcyjna niedoskonałość.
                 Czyli onu/jenu. To tylko jedna z możliwości \[link do zaimki.pl].
             response: >
-                Nasza polemika: {/blog/mów-jak-mi-wygodnie=„Mów do mnie, jak MI wygodnie”}
-            response: >
-                Nie-polemika Emilii Wiśniewskiej na łamach <strong>Krytyki Politycznej</strong>:
-                {https://krytykapolityczna.pl/kultura/czytaj-dalej/kinga-dunin-czyta/maia-kobabe-gender-queer-jezyk-zaimki=„Mów do mnie tak, jak ci niewygodnie. Jakoś to przeżyjesz”}
+                    Nasza polemika: {/blog/mów-jak-mi-wygodnie=„Mów do mnie, jak MI wygodnie”}<br/>
+                    Nie-polemika Emilii Wiśniewskiej na łamach <strong>Krytyki Politycznej</strong>:
+                    {https://krytykapolityczna.pl/kultura/czytaj-dalej/kinga-dunin-czyta/maia-kobabe-gender-queer-jezyk-zaimki=„Mów do mnie tak, jak ci niewygodnie. Jakoś to przeżyjesz”}
         -
             icon: 'newspaper'
             url: 'https://www.polityka.pl/tygodnikpolityka/kultura/2122947,1,konfrontacja-jezyka-z-plcia.read'
