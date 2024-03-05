@@ -2,6 +2,7 @@ import md5 from 'js-md5';
 import { Base64 } from 'js-base64';
 import _ from 'lodash';
 import jwt from 'jsonwebtoken';
+import * as Sentry from '@sentry/browser';
 import type { Request, Response, NextFunction } from 'express';
 import type { JwtPayload } from 'jsonwebtoken';
 import type { User } from './user.ts';
@@ -475,8 +476,8 @@ export const parseUserJwt = (token: string): string | JwtPayload | null => {
             audience: process.env.ALL_LOCALES_URLS!.split(','),
             issuer: process.env.ALL_LOCALES_URLS!.split(','),
         });
-    } catch (e) {
-        console.error(e);
+    } catch (error) {
+        Sentry.captureException(error);
         return null;
     }
 };

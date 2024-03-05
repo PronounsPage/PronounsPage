@@ -33,6 +33,7 @@
 
 <script>
 import { mapState } from 'vuex';
+import * as Sentry from '@sentry/vue';
 
 export default {
     props: {
@@ -76,8 +77,8 @@ export default {
                     if (!user || user.username !== username) {
                         this.$removeToken(username);
                     }
-                } catch (e) {
-                    console.error(e);
+                } catch (error) {
+                    Sentry.captureException(error);
                     this.$removeToken(username);
                 }
             }

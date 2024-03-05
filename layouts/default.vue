@@ -35,6 +35,7 @@
 
 <script>
 import Vue from 'vue';
+import * as Sentry from '@sentry/vue';
 import dark from '../plugins/dark.js';
 import sorter from 'avris-sorter';
 import { sleep } from '../src/helpers.ts';
@@ -98,9 +99,9 @@ export default {
             return new Promise((resolve, reject) => {
                 this.$axios.$post(url, data, { ...options, timeout })
                     .then((data) => resolve(data))
-                    .catch(async (e) => {
-                        console.error(e);
-                        await this.$alert(this.$t(e.response?.data?.error || 'error.generic'), 'danger');
+                    .catch(async (error) => {
+                        Sentry.captureException(error);
+                        await this.$alert(this.$t(error.response?.data?.error || 'error.generic'), 'danger');
                         reject();
                     });
             });

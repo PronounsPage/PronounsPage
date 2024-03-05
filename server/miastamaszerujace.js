@@ -2,6 +2,7 @@ import './setup.ts';
 
 import fetch from 'node-fetch';
 import { JSDOM } from 'jsdom';
+import * as Sentry from '@sentry/node';
 import { Day } from '../src/calendar/helpers.js';
 import fs from 'fs';
 import mailer from '../src/mailer.ts';
@@ -81,7 +82,7 @@ const fetchEvents = async () => {
         }),
         (error, value) => {
             if (error) {
-                console.error(error);
+                Sentry.captureException(error);
                 return;
             }
 

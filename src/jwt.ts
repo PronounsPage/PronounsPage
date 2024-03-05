@@ -1,6 +1,7 @@
 import jwt from 'jsonwebtoken';
 import fs from 'fs';
 import type { JwtPayload } from 'jsonwebtoken';
+import * as Sentry from '@sentry/node';
 
 const __dirname = new URL('.', import.meta.url).pathname;
 
@@ -29,8 +30,8 @@ class Jwt {
                 audience: process.env.ALL_LOCALES_URLS!.split(','),
                 issuer: process.env.ALL_LOCALES_URLS!.split(','),
             });
-        } catch (e) {
-            console.error(e);
+        } catch (error) {
+            Sentry.captureException(error);
         }
     }
 }

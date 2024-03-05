@@ -1,5 +1,7 @@
 import './setup.ts';
 
+import * as Sentry from '@sentry/node';
+
 import dbConnection from './db.ts';
 import mailer from '../src/mailer.ts';
 
@@ -52,8 +54,8 @@ async function warnInactive(db) {
                 continue;
             }
             mailer(userRefreshed.email, 'inactivityWarning', { username: userRefreshed.username });
-        } catch (e) {
-            console.error(e);
+        } catch (error) {
+            Sentry.captureException(error);
         }
         await sleep(3000);
     }
