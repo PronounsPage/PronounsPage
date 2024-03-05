@@ -283,8 +283,8 @@ if __name__ == '__main__':
         },
         'by_age': {
             'general': 'Ogół',
-            'younger': 'Młodsze',
-            'older': 'Starsze',
+            'younger': 'Grupa młodsza',
+            'older': 'Grupa starsza',
         },
     }
 
