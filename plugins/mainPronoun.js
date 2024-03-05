@@ -1,6 +1,6 @@
 import { pronounLibrary, pronouns } from '../src/data.js';
 import { buildPronoun } from '../src/buildPronoun.ts';
-import opinions from '../src/opinions.js';
+import opinions from '../src/opinions.ts';
 
 export default {
     computed: {

@@ -256,7 +256,7 @@
 <script>
 import { longtimeCookieSetting } from '../src/cookieSettings.ts';
 import { head, sleep } from '../src/helpers.ts';
-import opinions from '../src/opinions.js';
+import opinions from '../src/opinions.ts';
 import mainPronoun from '../plugins/mainPronoun.js';
 
 export default {

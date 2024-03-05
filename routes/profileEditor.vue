@@ -372,7 +372,7 @@ import { pronouns, pronounLibrary } from '../src/data.js';
 import { buildPronoun } from '../src/buildPronoun.ts';
 import link from '../plugins/link.js';
 import { minBirthdate, maxBirthdate, formatDate, parseDate } from '../src/birthdate.js';
-import opinions from '../src/opinions.js';
+import opinions from '../src/opinions.ts';
 import { calendar } from '../src/calendar/calendar.js';
 
 const defaultWords = (config) => config.profile.defaultWords.map(({ header, values }) => {
