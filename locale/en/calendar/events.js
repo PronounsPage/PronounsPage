@@ -98,8 +98,8 @@ export default [
     new Event('Marriage Equality Day (Andorra)', '_hrc', 2, day(17), EventLevel.Day),
     new Event('Butch Appreciation Day', '_Butch', 8, day(18), EventLevel.Day),
     new Event('Marriage Equality Day (Estonia)', '_hrc', 6, day(20), EventLevel.Day, [], null, null, (y) => y >= 2023),
-    new Event('Dissociative Identity Disorder Awareness Day', '_plurality', 3, day(5),  EventLevel.Day),
-    new Event('{https://worldngoday.org/=World NGO Day}', '_law', 2, day(27),  EventLevel.Day),
+    new Event('Dissociative Identity Disorder Awareness Day', '_plurality', 3, day(5), EventLevel.Day),
+    new Event('{https://worldngoday.org/=World NGO Day}', '_law', 2, day(27), EventLevel.Day),
 
     // --- dynamic date ---
 

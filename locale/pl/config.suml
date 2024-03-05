@@ -589,6 +589,23 @@ links:
                         (w odniesieniu do kolejno przywołanych wyrazów): _panie, panio, paniu, państwo, pano_.
                         W witrynie tej nie znalazłam dukatywów ani iksatywów o podobnym znaczeniu i funkcji;
                         jako potencjalny dukatyw można by prawdopodobnie przywołać <em>panu</em>, a jako potencjalny iksatyw <em>panx</em>.
+                -
+                    icon: 'comment-alt-edit'
+                    url: 'https://sjp.pwn.pl/poradnia/haslo/Neutratywy;23008.html'
+                    headline: 'Hasło „Neutratywy”'
+                    extra: ' – Poradnia językowa PWN – komentarz dra Adama Wolańskiego (2023)'
+                    quote: >
+                        Formy neutralne płciowo (tzw. neutratywy), stanowiące różnego typu przekształcenia wyrazów nacechowanych płciowo (de facto mających rodzaj męski lub żeński), stały się faktem językowym i faktem społecznym. Należy je zaliczać do kategorii neologizmów gramatycznych, leksykalnych i semantycznych. Niewątpliwie są uzasadnione funkcjonalnie, więc choćby z tego powodu nie mogą być uznane za błędy językowe”.
+                -
+                    icon: 'comment-alt-edit'
+                    url: 'https://sjp.pwn.pl/poradnia/haslo/O-tzw-osobatywach;23145.html'
+                    headline: '„O tzw. osobatywach”'
+                    extra: ' – Poradnia językowa PWN – komentarz dra Adama Wolańskiego (2023)'
+                    quote: >
+                        Osobatywy są częścią komunikacji inkluzywnej (niewykluczającej). Nadają się do opisu grup czy też pojedynczych osób,
+                        których płci nie znamy. Mogą służyć jako formy adresatywne w korespondencji, por. np. <em>Drogie Osoby Studiujące!</em>
+                        (sformułowanie: <em>Drogie Studentki, Drodzy Studenci!</em> wyklucza osoby, które nie identyfikują się ani z formami męskimi, ani żeńskimi).
+                        Formy takie są już spotykane w różnych typach piśmiennictwa, w tym również w książkach fachowych.
 
         popular:
             name: 'Materiały popularnonaukowe'
@@ -733,6 +750,14 @@ links:
                     headline: 'Polski język niebinarny — studium lingwistyczno-społeczne'
                     extra: ' – Klaudia Wojtasik, II Liceum Ogólnokształcące im. Marii Konopnickiej w Inowrocławiu (2023)'
                     # czy autorka nam to przysłała w 2023 roku? kojarzy mi się, że to niedawno weszło na stronę, ale w załączonym pdf-ie nie ma daty
+                -
+                    icon: 'comment-alt-edit'
+                    url: 'https://obserwatoriumjezykowe.uw.edu.pl/hasla/osobatyw/'
+                    headline: 'Hasło „osobatyw”'
+                    extra: ' – Obserwatorium Językowe Uniwersytetu Warszawskiego (2022)'
+                    quote: >
+                        Osobatyw to wyrażenie niewskazujące na płeć osoby, o której się mówi. Składa się z wyrazu osoba oraz imiesłowu przymiotnikowego lub przymiotnika, np. osoba studencka, osoba partnerska, osoba kandydująca. Osobatywy są częścią komunikacji inkluzywnej (niewykluczającej). Słowo używane zwłaszcza przez osoby działające na rzecz równouprawnienia. […] Osobatywy to kompromis. Bo oprócz nich wśród pomysłów na neutralne płciowo rzeczowniki są zgodne gramatycznie z rodzajem neutralnym neutratywy
+
     links:
         -
             icon: 'globe-europe'
@@ -1012,19 +1037,22 @@ links:
                     Jest to strategia przekraczania binarności, pozwalająca na wprowadzenie trzeciej kategorii płciowej
                     lub w niektórych przypadkach rozdrobnienie kategorii płciowych.
             tags: ['badania dyskursu', 'język równościowy', 'niebinarność', 'wywiady']
-        -
-            year: 2021
-            reference: >
-                Dudas, Michał Jan. 2021. <strong>Neutrativa im Polnischen. Theorie – Norm – Usus.</strong> Praca magisterska. Uniwersytet Jana Gutenberga w Moguncji.
-            abstract:
-                - >
-                    Äußerst positiv zu bewerten sind folgende Punkte. (a) Die Seite bietet eine optimale Auswahl an Informationen
-                    und guten Übersichten, wodurch sie auch für Laien sprachlich zugänglich ist. (b) Die Autorys (sowie andere, die zum Projekt beitragen)
-                    weisen m. E. ein erhöhtes Sprachbewusstsein auf (z. B. im Bereich der komplexen Morphonologie).
-                    (c) Die Sprachexperimente basieren u. a auf den Leistungen der Übersetzer*innen und die Modifikationen versuchen gleichzeitig,
-                    die poln. Flexion von der M–F-Binarität loszulösen, ohne das System zu sprengen.
-                    (d) Formularfelder laden die User*innen zur Kooperation ein. (e) Schließlich verwenden die Autorys auf der Seite konsequent die nichtbinären Formen.
-            tags: ['neutratywy', 'niebinarność', 'niestandardowe formy rodzajowe']
+
+        # nie mamy zgody na publikację treści , więc źródło nie jest zbyt przydatne
+        # -
+        #    year: 2021
+        #    reference: >
+        #        Dudas, Michał Jan. 2021. <strong>Neutrativa im Polnischen. Theorie – Norm – Usus.</strong> Praca magisterska. Uniwersytet Jana Gutenberga w Moguncji.
+        #    abstract:
+        #        - >
+        #            Äußerst positiv zu bewerten sind folgende Punkte. (a) Die Seite bietet eine optimale Auswahl an Informationen
+        #            und guten Übersichten, wodurch sie auch für Laien sprachlich zugänglich ist. (b) Die Autorys (sowie andere, die zum Projekt beitragen)
+        #            weisen m. E. ein erhöhtes Sprachbewusstsein auf (z. B. im Bereich der komplexen Morphonologie).
+        #            (c) Die Sprachexperimente basieren u. a auf den Leistungen der Übersetzer*innen und die Modifikationen versuchen gleichzeitig,
+        #            die poln. Flexion von der M–F-Binarität loszulösen, ohne das System zu sprengen.
+        #            (d) Formularfelder laden die User*innen zur Kooperation ein. (e) Schließlich verwenden die Autorys auf der Seite konsequent die nichtbinären Formen.
+        #    tags: ['neutratywy', 'niebinarność', 'niestandardowe formy rodzajowe']
+
         -
             year: 2021
             reference: >
