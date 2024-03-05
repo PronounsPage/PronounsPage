@@ -14,7 +14,7 @@
                 class="form-control"
                 :readonly="readonly"
                 required
-                maxlength="24"
+                maxlength="36"
                 :placeholder="$t('profile.opinions.description')"
                 @keyup="s.update(s.val)"
                 @paste="$nextTick(() => s.update(s.val))"

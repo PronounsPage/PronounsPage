@@ -553,7 +553,7 @@ const cleanupOpinions = (opinions) => {
         }
         cleanOpinions[opinion.icon] = {
             icon: opinion.icon,
-            description: opinion.description.substring(0, 24),
+            description: opinion.description.substring(0, 36),
             colour: opinion.colour && colours.includes(opinion.colour) ? opinion.colour : undefined,
             style: opinion.style && styles.includes(opinion.style) ? opinion.style : undefined,
         };
