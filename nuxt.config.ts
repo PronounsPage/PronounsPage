@@ -226,10 +226,7 @@ const nuxtConfig: NuxtConfig = {
             telemetry: false,
         },
         config: {
-            beforeSend(event, hint) {
-                if (process.env.NODE_ENV === 'development') {
-                    console.error(hint.originalException || hint.syntheticException);
-                }
+            beforeSend(event) {
                 // do not send user information as Sentry somehow automatically detects username, email and user id
                 // https://docs.sentry.io/platforms/javascript/data-management/sensitive-data/
                 delete event.user;
