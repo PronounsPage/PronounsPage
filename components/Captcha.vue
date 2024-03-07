@@ -2,11 +2,23 @@
     <div style="height: 73px" @click="render"></div>
 </template>
 
-<script>
-import dark from '../plugins/dark.js';
+<script lang="ts">
+import dark from '../plugins/dark.ts';
 
-export default {
-    mixins: [dark],
+interface Turnstile {
+    render(
+        element: Element,
+        config: { sitekey: string, theme: 'dark' | 'light', language: string, callback: (token: string) => void },
+    ): void;
+}
+
+declare global {
+    interface Window {
+        turnstile?: Turnstile;
+    }
+}
+
+export default dark.extend({
     props: {
         value: {},
     },
@@ -28,15 +40,15 @@ export default {
                 return;
             }
             window.turnstile.render(this.$el, {
-                sitekey: process.env.TURNSTILE_SITEKEY,
+                sitekey: process.env.TURNSTILE_SITEKEY!,
                 theme: this.detectDark() ? 'dark' : 'light',
                 language: this.$config.locale,
                 callback: this.solved,
             });
         },
-        solved(token) {
+        solved(token: string) {
             this.$emit('input', token);
         },
     },
-};
+});
 </script>

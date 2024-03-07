@@ -19,14 +19,11 @@ router.post('/translations/propose', handleErrorAsync(async (req, res) => {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
-    for (const tKey in req.body.changes) {
-        if (!req.body.changes.hasOwnProperty(tKey)) {
-            continue;
-        }
+    for (const [tKey, tValue] of Object.entries(req.body.changes)) {
         // TODO single insert
         await req.db.get(SQL`INSERT INTO translations (id, locale, tKey, tValue, status, author_id) VALUES (
             ${ulid()}, ${global.config.locale},
-            ${tKey}, ${JSON.stringify(req.body.changes[tKey])},
+            ${tKey}, ${JSON.stringify(tValue)},
             ${TRANSLATION_STATUS.AWAITING}, ${req.user.id}
         )`);
     }
@@ -55,7 +52,7 @@ router.get('/translations/proposals', handleErrorAsync(async (req, res) => {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
-    return res.json((await req.db.all(SQL`
+    return res.json((await req.db.all<{ id: string, tKey: string, tValue: string, author: string }>(SQL`
             SELECT t.id, t.tKey, t.tValue, u.username AS author, t.status
             FROM translations t
                 LEFT JOIN users u ON t.author_id = u.id
@@ -140,17 +137,21 @@ router.get('/translations/contributors', handleErrorAsync(async (req, res) => {
     }
 
     const contributors = [];
-    for (const { author_id, c } of await req.db.all(SQL`SELECT author_id, count(*) AS c FROM translations
-        WHERE locale = ${global.config.locale} AND status >= ${TRANSLATION_STATUS.APPROVED}
-        GROUP BY author_id
-    `)) {
-        const author_info = await req.db.get(SQL`SELECT username, roles FROM users WHERE id=${author_id}`);
-        if (!author_info) {
+    const translationCountByContributor = req.db.all<{ author_id: string, c: number }>(SQL`
+        SELECT author_id, count(*) AS c FROM translations
+            WHERE locale = ${global.config.locale} AND status >= ${TRANSLATION_STATUS.APPROVED}
+            GROUP BY author_id
+    `);
+    for (const { author_id: authorId, c } of await translationCountByContributor) {
+        const authorInfo = await req.db.get<{ username: string, roles: string }>(SQL`
+            SELECT username, roles FROM users WHERE id=${authorId}
+        `);
+        if (!authorInfo) {
             continue;
         }
         contributors.push({
-            username: author_info.username,
-            isMember: !!author_info.roles,
+            username: authorInfo.username,
+            isMember: !!authorInfo.roles,
             count: c,
         });
     }

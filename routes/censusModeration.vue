@@ -10,7 +10,7 @@
 
             <Spinner v-if="queue === undefined" size="5rem" />
             <div v-else-if="queue.count === 0" class="alert alert-success text-center">
-                <Icon v="check-circle" size="5" />
+                <Icon v="check-circle" :size="5" />
                 <p><T>census.moderation.done</T></p>
             </div>
             <div v-else>

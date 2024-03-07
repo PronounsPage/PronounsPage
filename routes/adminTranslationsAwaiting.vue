@@ -130,15 +130,31 @@
     </Page>
 </template>
 
-<script>
+<script lang="ts">
+import Vue from 'vue';
+
 import { deepSet, head } from '../src/helpers.ts';
 import Suml from 'suml';
 
-export default {
+interface TranslationProposal {
+    id: string;
+    tKey: string;
+    tValue: string | string[];
+    author: string;
+    status?: 0 | 1;
+}
+
+interface Contributor {
+    username: string;
+    isMember: boolean;
+    count: number;
+}
+
+export default Vue.extend({
     async asyncData({ app }) {
         return {
-            translationProposals: await app.$axios.$get('/translations/proposals'),
-            contributors: await app.$axios.$get('/translations/contributors'),
+            translationProposals: await app.$axios.$get<TranslationProposal[]>('/translations/proposals'),
+            contributors: await app.$axios.$get<Contributor[]>('/translations/contributors'),
         };
     },
     head() {
@@ -147,7 +163,7 @@ export default {
         });
     },
     computed: {
-        translationsProposalsSuml() {
+        translationsProposalsSuml(): string {
             const data = {};
             for (const tp of this.translationProposals || []) {
                 if (tp.status === 1) {
@@ -158,7 +174,7 @@ export default {
         },
     },
     methods: {
-        async acceptTranslationProposal(id) {
+        async acceptTranslationProposal(id: string): Promise<void> {
             // await this.$confirm('Do you want to accept this translation proposal?', 'success');
             await this.$post('/translations/accept-proposal', { id });
             this.translationProposals = this.translationProposals.map((tp) => {
@@ -169,12 +185,12 @@ export default {
             });
             this.$forceUpdate();
         },
-        async rejectTranslationProposal(id) {
+        async rejectTranslationProposal(id: string): Promise<void> {
             await this.$confirm('Do you want to reject this translation proposal?', 'danger');
             await this.$post('/translations/reject-proposal', { id });
             this.translationProposals = this.translationProposals.filter((tp) => tp.id !== id);
         },
-        async unapproveTranslationProposal(id) {
+        async unapproveTranslationProposal(id: string): Promise<void> {
             await this.$confirm('Do you want to unmark this translation proposal as approved?', 'danger');
             await this.$post('/translations/unapprove-proposal', { id });
             this.translationProposals = this.translationProposals.map((tp) => {
@@ -184,7 +200,7 @@ export default {
                 return tp;
             });
         },
-        async markTranslationProposalsDone() {
+        async markTranslationProposalsDone(): Promise<void> {
             await this.$confirm(`This will mark all approved translations as done and they'll disappear from here –
                 but they'll only actually show up on production if they are added to the <code>translations.suml</code> file
                 and merged to the <code>main</code> branch.
@@ -193,5 +209,5 @@ export default {
             this.translationProposals = this.translationProposals.filter((tp) => tp.status === 1);
         },
     },
-};
+});
 </script>

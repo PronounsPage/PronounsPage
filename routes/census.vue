@@ -62,7 +62,7 @@
 
             <section v-if="open">
                 <div v-if="finished" class="alert alert-success">
-                    <Icon v="badge-check" size="2" class="float-start me-2 mt-2" />
+                    <Icon v="badge-check" :size="2" class="float-start me-2 mt-2" />
                     <T>census.finished</T>
                 </div>
                 <template v-else>
@@ -194,7 +194,7 @@
             </div>
             <section>
                 <div class="alert alert-success">
-                    <Icon v="badge-check" size="2" class="float-start me-2 mt-2" />
+                    <Icon v="badge-check" :size="2" class="float-start me-2 mt-2" />
                     <T>census.finished</T>
                 </div>
             </section>

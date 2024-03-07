@@ -33,33 +33,58 @@
     </div>
 </template>
 
-<script>
+<script lang="ts">
 import Vue from 'vue';
-import dark from '../plugins/dark.js';
+import type { AxiosRequestConfig } from 'axios';
+import dark from '../plugins/dark.ts';
 import sorter from 'avris-sorter';
 import { sleep } from '../src/helpers.ts';
 import md5 from 'js-md5';
+import type { default as dialogueBox, DialogueMessage } from '../components/DialogueBox.vue';
+import type { Color } from '../src/bootstrap.ts';
+
+type DialogueBox = InstanceType<typeof dialogueBox>;
 
 // no need to be super secure, just a sign that the page is not public
 const TESTER_PASSWORD_COOKIE_KEY = 'tester-password';
 const TESTER_PASSWORD_HASH = '82feeb96d60170e714df8fb062301e90';
 
-export default {
-    mixins: [dark],
-    data() {
+declare global {
+    interface Window {
+        dataLayer: unknown[];
+    }
+}
+
+declare module 'vue/types/vue' {
+    interface Vue {
+        $alert(message: string | DialogueMessage, color?: Color): Promise<string | string[] | undefined>;
+        $confirm(message?: string | DialogueMessage, color?: Color): Promise<string | string[] | undefined>;
+        $editor(
+            value: string | string[],
+            message?: string | DialogueMessage,
+            color?: Color,
+        ): Promise<string | string[] | undefined>;
+        $alertRaw(message: string | DialogueMessage, color?: Color): Promise<string | string[] | undefined>;
+
+        $post<T = unknown>(url: string, data?: unknown, options?: AxiosRequestConfig, timeout?: number): Promise<T>;
+    }
+}
+
+export default dark.extend({
+    data(): { requiresLogin: boolean, testerPassword: string, testerPasswordCookie: string } {
         return {
             requiresLogin: this.$config.locale !== '_' && (
                 !this.$locales[this.$config.locale] ||
                     !this.$locales[this.$config.locale].published ||
                     process.env.NODE_ENV === 'test' ||
-                    process.env.BASE_URL.includes('test.pronouns.page')
+                    process.env.BASE_URL!.includes('test.pronouns.page')
             ),
             testerPassword: '',
             testerPasswordCookie: this.$cookies.get(TESTER_PASSWORD_COOKIE_KEY),
         };
     },
     computed: {
-        adsEnabled() {
+        adsEnabled(): boolean {
             if (this.$isGranted()) {
                 const adsVisible = parseInt(localStorage.getItem('adsVisible') || '0') === 1;
                 if (!adsVisible) {
@@ -69,32 +94,61 @@ export default {
 
             return this.$config.ads?.enabled && process.env.NODE_ENV !== 'development';
         },
-        testerPasswordValid() {
-            return this.testerPasswordCookie && md5(this.testerPasswordCookie) === TESTER_PASSWORD_HASH;
+        testerPasswordValid(): boolean {
+            return !!this.testerPasswordCookie && md5(this.testerPasswordCookie) === TESTER_PASSWORD_HASH;
+        },
+        dialogue(): DialogueBox {
+            return this.$refs.dialogue as DialogueBox;
         },
     },
-    mounted() {
-        Vue.prototype.$alert = (message, color = 'primary') => {
+    mounted(): void {
+        Vue.prototype.$alert = (
+            message: string | DialogueMessage,
+            color: Color = 'primary',
+        ): Promise<string | string[] | undefined> => {
             return new Promise((resolve, reject) => {
-                this.$refs.dialogue.show(false, message, color, undefined, undefined, resolve, reject);
+                this.dialogue.show(false, message, color, undefined, undefined, resolve, reject);
             });
         };
-        Vue.prototype.$confirm = (message = '', color = 'primary') => {
+        Vue.prototype.$confirm = (
+            message: string | DialogueMessage = '',
+            color: Color = 'primary',
+        ): Promise<string | string[] | undefined> => {
             return new Promise((resolve, reject) => {
-                this.$refs.dialogue.show(true, message, color, undefined, undefined, resolve, reject);
+                this.dialogue.show(true, message, color, undefined, undefined, resolve, reject);
             });
         };
-        Vue.prototype.$editor = (value, message = '', color = 'primary') => {
+        Vue.prototype.$editor = (
+            value: string | string[],
+            message: string | DialogueMessage = '',
+            color: Color = 'primary',
+        ): Promise<string | string[] | undefined> => {
             return new Promise((resolve, reject) => {
-                this.$refs.dialogue.show(false, message, color, value, 'lg', resolve, reject);
+                this.dialogue.show(false, message, color, value, 'lg', resolve, reject);
             });
         };
-        Vue.prototype.$alertRaw = (message, color = 'primary') => {
+        Vue.prototype.$alertRaw = (
+            message: string | DialogueMessage,
+            color: Color = 'primary',
+        ): Promise<string | string[] | undefined> => {
             return new Promise((resolve, reject) => {
-                this.$refs.dialogue.show(false, `<pre class="text-start"><code>${message}</code></pre>`, color, undefined, 'lg', resolve, reject);
+                this.dialogue.show(
+                    false,
+                    `<pre class="text-start"><code>${message}</code></pre>`,
+                    color,
+                    undefined,
+                    'lg',
+                    resolve,
+                    reject,
+                );
             });
         };
-        Vue.prototype.$post = (url, data, options = {}, timeout = 30000) => {
+        Vue.prototype.$post = <T = unknown>(
+            url: string,
+            data: unknown = undefined,
+            options: AxiosRequestConfig = {},
+            timeout = 30000,
+        ): Promise<T> => {
             return new Promise((resolve, reject) => {
                 this.$axios.$post(url, data, { ...options, timeout })
                     .then((data) => resolve(data))
@@ -121,7 +175,7 @@ export default {
 
         let needsRefresh = false;
         const bc = new BroadcastChannel('account_switch');
-        bc.onmessage = (ev) => {
+        bc.onmessage = (ev): void => {
             if (ev.data !== this.$user()?.username) {
                 needsRefresh = true;
                 if (document.hasFocus()) {
@@ -130,7 +184,7 @@ export default {
                 }
             }
         };
-        window.onfocus = () => {
+        window.onfocus = (): void => {
             if (needsRefresh) {
                 needsRefresh = false;
                 window.location.reload();
@@ -138,7 +192,7 @@ export default {
         };
     },
     methods: {
-        async confirmAge() {
+        async confirmAge(): Promise<void> {
             if (!this.$te('footer.ageLimit') || localStorage.getItem('ageConfirmed')) {
                 return;
             }
@@ -150,14 +204,14 @@ export default {
 
             localStorage.setItem('ageConfirmed', '1');
         },
-        async loadAds() {
+        async loadAds(): Promise<void> {
             if (!this.adsEnabled) {
                 return;
             }
 
             await this.$loadScript('publift', 'https://cdn.fuseplatform.net/publift/tags/2/3329/fuse.js');
         },
-        async loadGTM() {
+        async loadGTM(): Promise<void> {
             if (!this.adsEnabled) {
                 return;
             }
@@ -165,18 +219,18 @@ export default {
             await this.$loadScript('gtm', 'https://www.googletagmanager.com/gtag/js?id=G-TDJEP12Q3M');
 
             window.dataLayer = window.dataLayer || [];
-            function gtag() {
+            function gtag(..._args: unknown[]): void {
                 window.dataLayer.push(arguments);
             }
             gtag('js', new Date());
             gtag('config', 'G-TDJEP12Q3M');
         },
-        checkTesterPassword() {
+        checkTesterPassword(): void {
             this.$cookies.set(TESTER_PASSWORD_COOKIE_KEY, this.testerPassword);
             this.testerPasswordCookie = this.testerPassword;
         },
     },
-};
+});
 </script>
 
 <style lang="scss">

@@ -5,6 +5,7 @@ import jwt from 'jsonwebtoken';
 import * as Sentry from '@sentry/browser';
 import type { Request, Response, NextFunction } from 'express';
 import type { JwtPayload } from 'jsonwebtoken';
+import type { MetaInfo } from 'vue-meta';
 import type { User } from './user.ts';
 import type { Database } from '../server/db.ts';
 
@@ -50,16 +51,6 @@ export function* deepListKeys(obj: object): Generator<string> {
     }
 }
 
-export interface Meta {
-    hid?: string;
-    name?: string;
-    property?: string;
-    content?: string;
-}
-export interface Head {
-    title?: string;
-    meta: Meta[];
-}
 export interface HeadParams {
     title?: string;
     description?: string;
@@ -67,8 +58,8 @@ export interface HeadParams {
     noindex?: boolean;
     keywords?: string[];
 }
-export const head = ({ title, description, banner, noindex = false, keywords }: HeadParams): Head => {
-    const meta: Head = { meta: [] };
+export const head = ({ title, description, banner, noindex = false, keywords }: HeadParams): MetaInfo => {
+    const meta: MetaInfo & { meta: unknown[] } = { meta: [] };
 
     if (title) {
         title = title.replace(/&#39;/g, '\'');

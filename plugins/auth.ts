@@ -9,7 +9,7 @@ import type { RootState } from '../store/index.ts';
 declare module 'vue/types/vue' {
     interface Vue {
         $user(): User | null;
-        $isGranted(area: string, locale?: string | null): boolean;
+        $isGranted(area?: string, locale?: string | null): boolean;
         $accounts(): void;
         $setToken(token: string): void;
         $removeToken(username?: string | null): void;

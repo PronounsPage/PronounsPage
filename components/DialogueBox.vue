@@ -43,22 +43,34 @@
     </div>
 </template>
 
-<script>
-export default {
+<script lang="ts">
+import Vue from 'vue';
+
+import type { Color, ModalSize } from '../src/bootstrap.ts';
+
+export interface DialogueMessage {
+    icon?: string;
+    header?: string;
+    message?: string;
+    margin?: boolean;
+    size?: ModalSize;
+}
+
+export default Vue.extend({
     data() {
         return {
             shown: false,
             shownFull: false,
             choice: false,
-            icon: undefined,
-            header: undefined,
-            message: undefined,
+            icon: undefined as string | undefined,
+            header: undefined as string | undefined,
+            message: undefined as string | undefined,
             margin: true,
-            color: null,
-            value: undefined,
-            size: undefined,
-            resolve: undefined,
-            reject: undefined,
+            color: null as Color | null,
+            value: undefined as string | string[] | undefined,
+            size: undefined as ModalSize,
+            resolve: undefined as ((value: string | string[] | undefined) => void) | undefined,
+            reject: undefined as (() => void) | undefined,
         };
     },
     mounted() {
@@ -81,14 +93,22 @@ export default {
         }
     },
     methods: {
-        show(choice, message, color, value, size, resolve, reject) {
+        show(
+            choice: boolean,
+            message: string | DialogueMessage,
+            color: Color,
+            value: string | string[] | undefined,
+            size: ModalSize,
+            resolve: (value: string | string[] | undefined) => void,
+            reject: () => void,
+        ) {
             this.choice = choice;
             if (typeof message === 'string') {
                 message = { message };
             }
-            this.icon = message.icon || (choice ? 'map-marker-question' : null);
+            this.icon = message.icon || (choice ? 'map-marker-question' : undefined);
             this.header = message.header;
-            this.message = message.message || (choice ? this.$t('confirm.header') : null);
+            this.message = message.message || (choice ? this.$t('confirm.header') : undefined);
             this.margin = message.margin ?? true;
             this.size = message.size ?? size;
             this.color = color;
@@ -128,11 +148,11 @@ export default {
                 this.reject = undefined;
             }, 500);
         },
-        hideClick(event) {
+        hideClick(event: Event) {
             if (event.target === this.$el) {
                 this.cancel();
             }
         },
     },
-};
+});
 </script>
