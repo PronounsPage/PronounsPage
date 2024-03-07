@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, test } from '@jest/globals';
 
 import { Example, ExamplePart, MergedPronounGroup, PronounGroup, PronounLibrary } from '../src/classes.ts';
 import { Translator } from '../src/translator.js';
+import type { PronounsConfig } from '../locale/config.ts';
 import type { Translations } from '../locale/translations.ts';
 
 const translations: Translations = {
@@ -39,18 +40,33 @@ describe('required morphemes for an example', () => {
 });
 
 describe('formatting a pronoun with slashes', () => {
+    const pronounsConfig: PronounsConfig = {
+        route: 'pronouns',
+        default: 'he',
+        any: 'any',
+        plurals: true,
+        honorifics: false,
+        multiple: {
+            name: 'Interchangeable forms',
+            description: '…',
+            examples: ['he&she'],
+        },
+        null: false,
+        emoji: false,
+    };
+
     describe('when slashes are not configured', () => {
         beforeEach(() => {
-            global.config.pronouns = {};
+            global.config.pronouns = { enabled: true, ...pronounsConfig };
         });
-
         test('yields no result', () => {
             expect(generatedPronouns.aer.toStringSlashes(translator)).toBeNull();
         });
     });
     describe('when configured that slashes contain all morphemes', () => {
         beforeEach(() => {
-            global.config.pronouns = { slashes: true };
+            pronounsConfig.slashes = true;
+            global.config.pronouns = { enabled: true, ...pronounsConfig };
         });
 
         test('chunks contain all morphemes', () => {
@@ -92,9 +108,8 @@ describe('formatting a pronoun with slashes', () => {
     });
     describe('when configured that slashes contain some morphemes', () => {
         beforeEach(() => {
-            global.config.pronouns = {
-                slashes: ['pronoun_subject', 'pronoun_object', 'possessive_determiner', 'reflexive'],
-            };
+            pronounsConfig.slashes = ['pronoun_subject', 'pronoun_object', 'possessive_determiner', 'reflexive'];
+            global.config.pronouns = { enabled: true, ...pronounsConfig };
         });
 
         test('chunks contain configured morphemes', () => {

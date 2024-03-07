@@ -13,6 +13,8 @@
 
 /keys
 
+/locale/*.schema.json
+
 /stats.json
 
 /cache
@@ -110,6 +112,7 @@ dist
 # IDE / Editor
 .idea/*
 !.idea/jsLinters
+!.idea/jsonSchemas.xml
 !.idea/runConfigurations
 !.idea/vcs.xml
 

@@ -99,7 +99,7 @@ pronunciation:
         IT:
             language: 'it-IT'
             voice: 'Bianca'
-            engine: 'neurale'
+            engine: 'neural'
 
 sources:
     enabled: true
@@ -177,7 +177,7 @@ links:
             url: 'https://pronoun.is/'
             headline: 'Pronoun.is'
             extra: '– ispirazione per questo sito.'
-    academic: []
+    academic: {}
     mediaGuests: []
     mediaMentions: []
     recommended: []

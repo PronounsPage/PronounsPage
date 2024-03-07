@@ -34,7 +34,6 @@ pronouns:
             - 'Cさんは{あの人}と呼ばれたいので、Aさんに対しても{あの人}と呼びます。'
             - 'Dさんは{彼女}または{/ジ,0,ネオプロノウン=ジ}と呼ばれたいので、Aさんに対しても{彼女}または{/ジ,0,ネオプロノウン=ジ}と呼びます。'
     slashes: true
-    avoiding: false
     others: '他の三人称代名詞'
 
 pronunciation:
@@ -171,7 +170,7 @@ links:
             url: 'https://web.archive.org/web/20220928213020/http://pronoun.is/'
             headline: 'Pronoun.is'
             extra: 'に端を発する'
-    academic: []
+    academic: {}
     mediaGuests: []
     mediaMentions: []
     recommended:
@@ -183,17 +182,12 @@ links:
     zine:
         enabled: false
 
-zine:
-    enabled: false
-    route: 'zine'
-
 contact:
     enabled: true
     route: '連絡先'
     team:
         enabled: true
         route: 'チーム'
-    blog: {}
 
 support:
     enabled: true

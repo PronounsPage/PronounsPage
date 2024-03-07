@@ -13,6 +13,7 @@ install:
 	touch moderation/sus.txt moderation/rules-users.md moderation/rules-terminology.md moderation/rules-sources.md
 	yarn
 	yarn ts-node server/migrate.ts
+	yarn ts-node locale/generateSchemas.ts
 
 lint:
 	yarn lint

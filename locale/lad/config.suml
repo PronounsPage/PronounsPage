@@ -83,7 +83,7 @@ links:
             headline: 'Pronoun.is'
             extra: '– inspirasion para este sitio.'
 
-    academic: []
+    academic: {}
     mediaGuests:
         -
             icon: 'play-circle'

@@ -85,7 +85,7 @@ links:
     enabled: false
     route: 'links'
     blogRoute: 'blog'
-    academic: []
+    academic: {}
     links:
         -
             icon: 'comment-alt-edit'

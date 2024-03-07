@@ -57,7 +57,7 @@ pronouns:
             -
                 header: 'Логічний підмет в давальному відмінку'
                 normative: true
-                Examples:
+                examples:
                     - ['я відчула сором', 'мені стало соромно']
                     - ['я зробив', 'мені вдалося зробити']
                     - ['я замерзла', 'мені стало холодно']
@@ -233,7 +233,7 @@ links:
             extra: '– ресурс ґендерного знання'
     mediaGuests: []
     mediaMentions: []
-    academic: []
+    academic: {}
     zine:
         enabled: false
         route: 'zin'

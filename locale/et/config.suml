@@ -213,7 +213,7 @@ links:
             url: 'https://feministeerium.ee/sonastik/'
             headline: 'LGBT-sõnastik'
             extra: '– Feministeerium'
-    academic: []
+    academic: {}
     mediaGuests: []
     mediaMentions: []
     recommended: []

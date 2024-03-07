@@ -10,6 +10,7 @@
         "plugin:import/recommended",
         "plugin:import/typescript",
         "plugin:jsonc/recommended-with-json",
+        "plugin:json-schema-validator/recommended",
         "plugin:yml/standard",
         "plugin:vue/recommended"
     ],
@@ -119,6 +120,14 @@
         "jsonc/object-curly-newline": "warn",
         "jsonc/object-curly-spacing": ["warn", "always"],
         "jsonc/object-property-newline": ["warn", { "allowAllPropertiesOnSameLine": true }],
+        "json-schema-validator/no-invalid": ["error", {
+            "schemas": [
+                {
+                    "fileMatch": ["locale/*/config.suml"],
+                    "schema": "locale/config.schema.json"
+                }
+            ]
+        }],
         "yml/flow-mapping-curly-spacing": ["warn", "always"],
         "yml/no-irregular-whitespace": "off",
         "yml/plain-scalar": "off",
@@ -203,7 +212,10 @@
         },
         {
             "files": ["*.json"],
-            "parser": "jsonc-eslint-parser"
+            "parser": "jsonc-eslint-parser",
+            "rules": {
+                "@stylistic/max-len": "off"
+            }
         },
         {
             "files": [".eslintrc.json", "tsconfig.json"],
