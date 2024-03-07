@@ -15,7 +15,7 @@
                     </h1>
                     <template v-else>
                         <Avatar v-if="link.avatar" :user="link.avatar" dsize="1.6rem" />
-                        <Icon v-else :v="link.icon" size="1.6" />
+                        <Icon v-else :v="link.icon" :size="1.6" />
                         <br>
                         <span class="text-nowrap"><Spelling :text="link.text" /></span>
                     </template>

@@ -153,7 +153,15 @@ export default dark.extend({
                 this.$axios.$post(url, data, { ...options, timeout })
                     .then((data) => resolve(data))
                     .catch(async (error) => {
-                        await this.$alert(this.$t(error.response?.data?.error || 'error.generic'), 'danger');
+                        let errorMessage = this.$t('error.generic');
+                        if (typeof error.response?.data?.error === 'string') {
+                            errorMessage = this.$t(error.response?.data?.error);
+                            // in case no translatable key was provided
+                            if (errorMessage === undefined) {
+                                errorMessage = error.response?.data?.error;
+                            }
+                        }
+                        await this.$alert(errorMessage, 'danger');
                         reject(new Error(`POST to ${url} failed: ${error.response?.data?.error || 'unknown error'}`));
                     });
             });

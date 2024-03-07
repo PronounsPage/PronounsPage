@@ -61,6 +61,7 @@ export default Vue.extend({
         return {
             shown: false,
             shownFull: false,
+            hideTimeout: undefined as ReturnType<typeof setTimeout> | undefined,
             choice: false,
             icon: undefined as string | undefined,
             header: undefined as string | undefined,
@@ -102,6 +103,7 @@ export default Vue.extend({
             resolve: (value: string | string[] | undefined) => void,
             reject: () => void,
         ) {
+            clearTimeout(this.hideTimeout);
             this.choice = choice;
             if (typeof message === 'string') {
                 message = { message };
@@ -134,7 +136,7 @@ export default Vue.extend({
         },
         hide() {
             this.shownFull = false;
-            setTimeout(() => {
+            this.hideTimeout = setTimeout(() => {
                 this.shown = false;
                 this.choice = false;
                 this.icon = undefined;
