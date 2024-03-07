@@ -112,7 +112,9 @@ export default {
         },
         focus() {
             setTimeout((_) => {
-                this.$refs.thead.scrollIntoView();
+                if (this.$refs.thead) {
+                    this.$refs.thead.scrollIntoView();
+                }
             }, 300);
         },
     },

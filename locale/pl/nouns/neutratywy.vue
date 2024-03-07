@@ -216,7 +216,9 @@ export default {
     },
     mounted() {
         this.handleHash(this.$config.nouns.hashNamespace, (filter) => {
-            this.$refs.dictionary.setFilter(filter);
+            if (this.$refs.dictionary) {
+                this.$refs.dictionary.setFilter(filter);
+            }
         });
     },
 };

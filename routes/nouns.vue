@@ -51,9 +51,13 @@ export default {
         this.handleHash(this.$config.nouns.hashNamespace || '', (filter) => {
             if (this.$refs.dictionarywrapper) {
                 this.$refs.dictionarywrapper.open = true;
-                this.$refs.collapsabledictionary.setFilter(filter);
+                if (this.$refs.collapsabledictionary) {
+                    this.$refs.collapsabledictionary.setFilter(filter);
+                }
             } else {
-                this.$refs.dictionary.setFilter(filter);
+                if (this.$refs.dictionary) {
+                    this.$refs.dictionary.setFilter(filter);
+                }
             }
         });
     },
