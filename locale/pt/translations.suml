@@ -416,7 +416,7 @@ contact:
     header: 'Contato'
     groups:
         calendar: 'Bot Calendário Queer'
-        shop: 'Mercadoria'
+        shop: 'Merchandising'
     contribute:
         header: 'Contribua'
         intro: >
@@ -448,7 +448,7 @@ contact:
                 novo conteúdo pode ser adicionado. Se você acha que algo está faltando ou precisa de correção, não hesite
                 em contribuir.
         design:
-            header: 'Diretrizes de Design e Assets'
+            header: 'Diretrizes de Design e Recursos'
     language: >
         Somos uma equipe internacional – as pessoas que criaram uma versão em um idioma específico talvez não sejam as
         mesmas que irão ler a sua mensagem. Então, se possível, nos contate em <strong>Inglês ou Polonês</strong>.
@@ -553,8 +553,8 @@ user:
         helper: >
             Você pode ter um cartão por linguagem, e esses cartões podem ser interligados por meio de um @nomedeusuárie
             comum. Mas você também poderá conectá-los com múltiplas contas independentes, por exemplo: um para o seu
-            endereço de e-mail profissional, e outro separado para amigues próximes. Se você adicioná-los aqui, você será
-            capaz de trocá-los entre essas contas.
+            endereço de e-mail profissional, e outro separado para amigues próximes. Se você adicioná-les aqui,
+            você será capaz de trocá-les entre essas contas.
 
 profile:
     circles:
@@ -760,7 +760,7 @@ footer:
             visitDuration: 'Média da duração de visitas'
             responseTime: 'Média do tempo de resposta'
             cards: 'Cartões '
-            visitors: 'Visitantes úniques'
+            visitors: 'Visitantes de ocasião única'
             pageviews: 'Visualizações de página'
             realTimeVisitors: 'Atualmente online'
             users: 'Usuáries registrades'
@@ -793,6 +793,33 @@ terms:
     header: 'Termos de Serviço'
     lastUpdate: 'Atualizados pela última vez em'
     consent: 'Ao se registrar, você aceita os {/termos=Termos de Serviço}.'
+    content:
+        content:
+            violationsExamples:
+                childPornography: 'pornografia infantil'
+                misogyny: 'misoginia'
+                sexism: 'sexismo'
+                exclusionism: 'exclusionismo queer'
+                transphobia: 'transfobia'
+                enbyphobia: 'enbyfobia'
+                homophobia: 'homofobia'
+                xenophobia: 'xenofobia'
+                racism: 'racismo'
+                queerphobia: 'queerfobia'
+                hateSpeech: 'discurso de ódio'
+                totalitarian: 'propaganda de regimes totalitários'
+                trolling: 'trollagem'
+                impersonation: 'personificação criminosa'
+                ableism: 'capacitismo'
+                harassment: 'assédio'
+                unlawfulConduct: 'conduta ilegal'
+                misinformation: 'fake news'
+                doxxing: 'compartilhamento de informações pessoais de outrem'
+                advertisement: 'propaganda'
+                selfHarm: 'incitação à autolesão e/ou suicídio'
+                pedophilia: 'defesa de pedofilia'
+                copyright: 'violações de direitos autorais ou marcas registradas'
+                miscellaneous: 'diversos '
 
 privacy:
     header: 'Política de Privacidade' # TODO
@@ -803,13 +830,13 @@ admin:
         user: 'Usuárie'
         createdAt: 'Data de registro'
         email: 'E-mail'
-        roles: 'Função'
+        roles: 'Funções'
         profiles: 'Perfis'
         confirmRole: 'Você quer mesmo mudar o nome de usuárie de @%username% para "%role%"?'
 
 table:
     empty: 'Vazio…'
-    count: 'Conta'
+    count: 'Contas'
     sort: 'Arraste para ordenar'
     scrollUp: 'Arraste para cima'
     more: 'Mostrar mais'
@@ -860,6 +887,11 @@ ban:
     header: 'Seu perfil não mais aparecerá em nosso site.'
     banned: 'Seu perfil não mais aparecerá em nosso site.'
     termsIntro: 'De acordo com nossos {/termos=termos de uso}'
+    appeal: >
+        Fazer moderação é complexo e delicado; ela é feita por voluntáries que nem sempre concordam entre si ou estão
+        cientes acerca de determinados problemas. Se você acredita que sua conta não violou os nossos {/termos=Termos de
+        Serviço}, entre em contato conosco em {mailto:contact@pronouns.page=contact@pronouns.page} e poderemos reavaliar
+        o seu caso.
 
 report:
     action: 'Reportar abuso'
