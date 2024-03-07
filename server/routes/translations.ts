@@ -116,7 +116,7 @@ router.post('/translations/unapprove-proposal', handleErrorAsync(async (req, res
 
 
 router.post('/translations/proposals-done', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted('translations')) {
+    if (!req.isGranted('code')) {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 

@@ -38,16 +38,28 @@
                                     <br>
                                     <template v-if="tp.status === 0">
                                         <span class="badge bg-warning text-white">Awaiting approval</span>
-                                        <button class="btn btn-sm btn-outline-success" @click="acceptTranslationProposal(tp.id)">
+                                        <button
+                                            v-if="$isGranted('translations')"
+                                            class="btn btn-sm btn-outline-success"
+                                            @click="acceptTranslationProposal(tp.id)"
+                                        >
                                             Accept
                                         </button>
-                                        <button class="btn btn-sm btn-outline-danger" @click="rejectTranslationProposal(tp.id)">
+                                        <button
+                                            v-if="$isGranted('translations')"
+                                            class="btn btn-sm btn-outline-danger"
+                                            @click="rejectTranslationProposal(tp.id)"
+                                        >
                                             Reject
                                         </button>
                                     </template>
                                     <template v-else>
                                         <span class="badge bg-success text-white">Approved</span>
-                                        <button class="btn btn-sm btn-outline-danger" @click="unapproveTranslationProposal(tp.id)">
+                                        <button
+                                            v-if="$isGranted('translations')"
+                                            class="btn btn-sm btn-outline-danger"
+                                            @click="unapproveTranslationProposal(tp.id)"
+                                        >
                                             Unapprove
                                         </button>
                                     </template>
