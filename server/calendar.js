@@ -1,4 +1,4 @@
-import '../src/dotenv.js';
+import './setup.ts';
 
 import Pageres from 'pageres';
 import fs from 'fs';

@@ -1,4 +1,4 @@
-import './src/dotenv.js';
+import './src/dotenv.ts';
 
 import { loadSuml } from './server/loader.ts';
 import autoprefixer from 'autoprefixer';
@@ -169,8 +169,8 @@ const nuxtConfig: NuxtConfig = {
         { src: '~/plugins/axios.js' },
         { src: '~/plugins/globals.ts' },
         { src: '~/plugins/auth.ts' },
-        { src: '~/plugins/datepicker.js', ssr: false },
-        { src: '~/plugins/track.js', ssr: false },
+        { src: '~/plugins/datepicker.js', mode: 'client' },
+        { src: '~/plugins/track.js', mode: 'client' },
         { src: '~/plugins/browserDetect.js' },
     ],
     components: true,
@@ -189,6 +189,7 @@ const nuxtConfig: NuxtConfig = {
         ['@nuxtjs/redirect-module', {
             rules: config.redirects,
         }],
+        '@nuxtjs/sentry',
         'cookie-universal-nuxt',
         'vue-plausible',
     ],
@@ -217,12 +218,36 @@ const nuxtConfig: NuxtConfig = {
         //                - tecc
         enableAutoPageviews: false,
     },
+    sentry: {
+        tracing: {
+            tracesSampleRate: 0.1,
+        },
+        publishRelease: {
+            telemetry: false,
+        },
+        config: {
+            beforeSend(event, hint) {
+                if (process.env.NODE_ENV === 'development') {
+                    console.error(hint.originalException || hint.syntheticException);
+                }
+                // do not send user information as Sentry somehow automatically detects username, email and user id
+                // https://docs.sentry.io/platforms/javascript/data-management/sensitive-data/
+                delete event.user;
+                return event;
+            },
+            beforeSendTransaction(event) {
+                // see comment on nuxtConfig.sentry.config.beforeSend
+                delete event.user;
+                return event;
+            },
+        },
+    },
     publicRuntimeConfig: {
         ...config,
         plausible: {
             domain: process.env.PLAUSIBLE_DOMAIN || translations.domain,
             apiHost: process.env.PLAUSIBLE_API_HOST,
-            enableAutoPageviews: false, // see previous comment
+            enableAutoPageviews: false, // see comment on nuxtConfig.plausible.enableAutoPageviews
         },
     },
     watchers: {
@@ -484,6 +509,12 @@ const nuxtConfig: NuxtConfig = {
                     next(err);
                 });
             },
+        },
+        listen(_server, { port }) {
+            if (version) {
+                process.stderr.write(`[${new Date().toISOString()}] ` +
+                    `Listening on port ${port} with version ${version}`);
+            }
         },
     },
 };

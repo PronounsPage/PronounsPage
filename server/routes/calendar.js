@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import * as Sentry from '@sentry/node';
 import { handleErrorAsync, clearLinkedText } from '../../src/helpers.ts';
 import { createEvents } from 'ics';
 import { calendar } from '../../src/calendar/calendar.js';
@@ -39,7 +40,7 @@ const renderEvents = (yearEvents, res, onlyFirstDays = false, calNameExtra = '')
         events,
         (error, value) => {
             if (error) {
-                console.error(error);
+                Sentry.captureException(error);
                 return res.status(500).json({ error: 'Unexpected server error' });
             }
 

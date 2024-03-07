@@ -5,6 +5,8 @@
 </template>
 
 <script>
+import * as Sentry from '@sentry/vue';
+
 export default {
     props: {
         pronoun: { required: true },
@@ -34,8 +36,8 @@ export default {
             if (!pronounName.startsWith('<!doctype') && pronounName.length < 36) {
                 this.pronounName = pronounName.toLowerCase();
             }
-        } catch (e) {
-            console.error(e);
+        } catch (error) {
+            Sentry.captureException(error);
         }
     },
 };
