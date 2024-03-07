@@ -148,14 +148,16 @@ A non-comprehensive list of things to look out during development and review:
 - Add new translations to `_base/translations.suml` and if applicable add a condition to `missingTranslations.js`
 - Consider backwards-compatibility (e.g. links to pronouns in their profile or mail signature shouldn’t break)
 - If you changed code related to those scripts, check that they keep running:
+  - `server/analyseLinks.js`
   - `server/calendar.js`
   - `server/calendarBot.js` (with arguments `en,pl,es,pt,de,nl,fr,ja,ru,sv,lad,ua,vi twitter,mastodon`)
-  - `server/cleanupImages.js`
+  - `server/cards.js`
   - `server/cleanupAccounts.js`
+  - `server/cleanupImages.js`
   - `server/miastamaszerujace.js` (pl locale only)
-  - `server/migrate.js`
+  - `server/migrate.ts`
   - `server/notify.js`
-  - `server/stats.js`
+  - `server/stats.ts`
   - `server/subscriptions.js`
 
 ### Integrations
