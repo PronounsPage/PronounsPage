@@ -226,6 +226,11 @@ const nuxtConfig: NuxtConfig = {
             telemetry: false,
         },
         config: {
+            attachStacktrace: true,
+            initialScope(scope) {
+                scope.setTag('locale', process.env.LOCALE);
+                return scope;
+            },
             beforeSend(event) {
                 // do not send user information as Sentry somehow automatically detects username, email and user id
                 // https://docs.sentry.io/platforms/javascript/data-management/sensitive-data/
@@ -237,6 +242,30 @@ const nuxtConfig: NuxtConfig = {
                 delete event.user;
                 return event;
             },
+        },
+        clientConfig: {
+            denyUrls: [
+                'chrome-extension://',
+                'moz-extension://',
+                'webkit-masked-url://',
+                's0.2mdn.net',
+                'j.adlooxtracking.com',
+                'c.amazon-adsystem.com',
+                'assets.a-mo.net',
+                'btloader.com',
+                'challenges.cloudflare.com',
+                'static.criteo.net',
+                'securepubads.g.doubleclick.net',
+                'cdn.flashtalking.com',
+                'ajs-assets.ftstatic.com',
+                'cdn.fuseplatform.net',
+                'cmp.inmobi.com',
+                'cdn.js7k.com',
+                'z.moatads.com',
+                'ced-ns.sascdn.com',
+                'a.teads.tv',
+                's.yimg.com',
+            ],
         },
     },
     publicRuntimeConfig: {
