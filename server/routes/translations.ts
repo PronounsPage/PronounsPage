@@ -34,14 +34,8 @@ router.post('/translations/propose', handleErrorAsync(async (req, res) => {
         changes: req.body.changes,
     });
 
-    if (req.isGranted('translations')) {
-        for (const { email } of await findAdmins(req.db, global.config.locale, 'code')) {
-            await deduplicateEmailPreset(req.db, email, 'translationToMerge', { locale: global.config.locale });
-        }
-    } else {
-        for (const { email } of await findAdmins(req.db, global.config.locale, 'translations')) {
-            await deduplicateEmailPreset(req.db, email, 'translationProposed', { locale: global.config.locale });
-        }
+    for (const { email } of await findAdmins(req.db, global.config.locale, 'translations')) {
+        await deduplicateEmailPreset(req.db, email, 'translationProposed', { locale: global.config.locale });
     }
 
     return res.json('OK');
