@@ -1864,6 +1864,19 @@ links:
             url: 'https://diuna.biz/szymon-misiek/?fbclid=IwAR1DF1louZWjM9WjUH-0pCXA9v8HnEci3BmDJjC-IUaqI5hEeUeNlcgnda0'
             headline: '#144 Jak mówić niebinarnie?'
             extra: 'Szymon Misiek (RJN) w podkaście <strong>PRZEtłumacze</strong> (04.03.2024)'
+        -
+            icon: 'newspaper'
+            url: 'https://forsal.pl/gospodarka/polityka/artykuly/9443751,pani-minister-ministra-a-moze-ministrze-nowy-rzad-nowy-jezyk.html'
+            headline: 'Pani minister, ministra, a może… ministrzę? Nowy rząd, nowy język'
+            extra: 'Szymon Misiek (RJN) wypowiedział się na potrzeby artykułu Jolanty Nabiałek dla <strong>Forsal.pl</strong> (08.03.2024)'
+            quote: >
+                Z przeprowadzanego przez nasz kolektyw od 2021 roku badania „Niebinarny Spis Powszechny” wynika, że
+                coraz większej ilości osób niebinarnych odpowiada używanie rodzaju neutralnego. W ostatniej edycji
+                zadeklarowało to aż 48 proc.! Tym osobom odpowiadają wyrażenia w rodzaju: <em>byłom wesołe, wykonałoś
+                zadanie, ono jest bardzo kompetentne</em>. Ale jeśli chodzi o same neutratywy, czyli rzeczowniki osobowe
+                w rodzaju neutralnym, to są one dużo mniej popularne (w zeszłorocznej edycji używanie ich deklarowało
+                11,7 proc. osób respondenckich). Być może wynika to z tego, że często nie mamy pewności, jak je tworzyć:
+                <em>ministrze, ministrzę, ministro, ministrum</em>?
     mediaMentions:
         -
             icon: 'newspaper'
@@ -2396,13 +2409,6 @@ links:
                     Komentuje Sybil: – Językoznawcy to takie osoby, które obserwują
                     język i rejestrują go w stanie przeszłym. Mogą mówić, że się nie da,
                     ale społeczność osób niebinarnych używa tego języka na co dzień.
-        -
-            icon: 'newspaper'
-            url: 'https://niestatystyczny.pl/2022/05/08/1000-slow-dziennie-rozmowa-z-peterem-v-brettem/'
-            headline: '1000 słów dziennie'
-            extra: ' – rozmowa Anny Tess Gołębiowskiej z Peterem V. Brettem <strong>niestatystyczny.pl</strong> (08.05.2022)'
-            quote: >
-                Czy korzystałeś z opracowań na temat tego, jak mówią o sobie osoby niebinarne, np. z pronouns.page?
         -
             icon: 'newspaper'
             url: 'https://noizz.pl/lgbt/ojciec-powiedzial-mi-ze-nasza-wiez-zostala-zerwana-jestem-niebinarne/zjzv9ws'
