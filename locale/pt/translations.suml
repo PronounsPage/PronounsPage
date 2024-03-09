@@ -755,7 +755,7 @@ footer:
     sibling: 'Projetos parceiros'
     stats:
         header: 'Estatísticas '
-        overall: 'versão com todas as linguagens'
+        overall: 'versão com todos os idiomas'
         keys:
             visitDuration: 'Média da duração de visitas'
             responseTime: 'Média do tempo de resposta'
@@ -794,7 +794,49 @@ terms:
     lastUpdate: 'Atualizados pela última vez em'
     consent: 'Ao se registrar, você aceita os {/termos=Termos de Serviço}.'
     content:
+        intro: >
+            Os Termos de Serviço regulamentam o seu acesso e a sua utilização do Serviço fornecidos no site
+            <strong>pronouns.page</strong> e subdomínios e domínios relacionados, operados pelo coletivo "Conselho da Linguagem
+            Neutra" e Nero Network (NL, KVK 88409120) que podem ser contatados por e-mail:
+        consent: >
+            Ao fazer uso dos Serviços, você concorda em obedecer a estes Termos de Serviço e dá consentimento à coleta e
+            processamento de seus dados conforme descrito {/privacy=em nossa Política de Privacidade}.
+        accounts:
+            age: >
+                Você não pode criar uma conta se estiver impedide pelas leis de sua jurisdição local. Você não pode criar
+                uma conta se tiver menos de 13 anos. Se tiver menos de 16 anos necessita do permissão do titular da
+                responsabilidade parental.
+            header: 'Usuáries e contas'
+            authentication: >
+                Ao criar uma conta aqui, em nosso site, você é responsável pela proteção do método de autenticação que
+                utiliza para acessar o Serviço (ou seja: senha da sua conta de e-mail e/ou plataforma social). Você
+                concorda em não divulgá-lo a terceires. Você deve nos notificar imediatamente quando descobrir / perceber
+                qualquer violação de segurança ou uso não autorizado de sua conta.
+            termination: >
+                Poderemos encerrar ou suspender sua conta imediatamente, sem aviso prévio, por qualquer motivo,
+                inclusive, sem limitação, se você violar os Termos.
+            inactivity: >
+                Contas sem cartões e sem atividade nos últimos 30 dias serão removidas e seus nomes de usuárie liberades.
         content:
+            header: 'Conteúdo '
+            ownership: >
+                O Conteúdo que você publica no Serviço pertence a você. Ao publicá-lo, você nos concede uma licença
+                global isenta de royalties para usar, copiar, reproduzir, processar, adaptar, modificar, publicar,
+                transmitir, exibir e distribuir tal Conteúdo de qualquer forma.
+            liability: >
+                Não endossamos nem garantimos a veracidade ou segurança do Conteúdo publicado por outres usuáries do
+                Serviço e, em particular, de quaisquer links para sites externos.
+            violations: >
+                É proibido postar no Serviço qualquer Conteúdo que possa infringir a lei ou violar as normas sociais,
+                incluindo, mas não se limitando a:
+            violationsStrict: >
+                Nos reservamos ao direito de interpretar como discurso de ódio todos os casos de discurso de ódio oculto
+                e não óbvio (por exemplo, dizer a algumas pessoas “DNI” ("Não Interaja") por causa da sua identidade
+                queer, dogwhistles (linguagem em código) transfóbicos como “super-hétero” ou “semibissexual”, etc.).
+            responsibility: >
+                Você é responsável por qualquer Conteúdo publicado no Serviço. Se você violar estes Termos de Serviço,
+                removeremos seu Conteúdo sem aviso prévio e poderemos revogar a permissão de uso do Serviço. Se você
+                infringir a lei, repassaremos suas informações aos órgãos de aplicação da lei.
             violationsExamples:
                 childPornography: 'pornografia infantil'
                 misogyny: 'misoginia'
@@ -820,6 +862,13 @@ terms:
                 pedophilia: 'defesa de pedofilia'
                 copyright: 'violações de direitos autorais ou marcas registradas'
                 miscellaneous: 'diversos '
+        closing:
+            header: 'Súmula'
+            jurisdiction: 'A lei aplicável é a lei do Reino dos Países Baixos.'
+            changes: >
+                Nos reservamos ao direito de modificar estes Termos de Serviço a qualquer momento. Se uma alteração for
+                material, avisaremos com pelo menos 30 dias de antecedência a entrada em vigor de quaisquer novos Termos
+                de Serviço.
 
 privacy:
     header: 'Política de Privacidade' # TODO
