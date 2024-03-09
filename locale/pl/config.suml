@@ -1909,7 +1909,7 @@ links:
             icon: 'radio'
             url: 'https://rss.com/podcasts/bezwstydny/75056/'
             headline: 'Niebinarność, neutratywy i prawa człowieka.'
-            extra: 'Rozmowa z Wiktorem Dynarskim w <strong>Bezwstydne Podcast</strong>; o <em>Zaimki.pl</em> i neutratwyach w okolicach 13:40'
+            extra: 'Rozmowa z Wiktorem Dynarskim w <strong>Bezwstydne Podcast</strong>; o <em>Zaimki.pl</em> i neutratywach w okolicach 13:40'
         -
             icon: 'play-circle'
             url: 'https://www.youtube.com/watch?v=aOyaeI30uKA'
@@ -2522,6 +2522,11 @@ links:
             url: 'https://przewodnikpomnogosci.pl/'
             headline: 'Przewodnik po Mnogości'
             extra: ' – strona daje wybór form, którymi zwraca się do osoby czytającej'
+        -
+            icon: 'books'
+            url: 'https://gwd.comandeer.pl/'
+            headline: 'Good Web Design'
+            extra: ' – esej techniczny o tworzeniu inkluzywnych i dostępnych stron internetowych (również od strony językowej)'
     names:
         -
             icon: 'pen-nib'
