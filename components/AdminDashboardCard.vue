@@ -41,10 +41,10 @@ export default {
     methods: {
         counterClass(count, warning, danger) {
             if (danger && count >= danger) {
-                return 'bg-danger';
+                return 'text-bg-danger';
             }
             if (warning && count >= warning) {
-                return 'bg-warning';
+                return 'text-bg-warning';
             }
             return 'bg-light text-dark border';
         },

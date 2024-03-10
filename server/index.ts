@@ -39,7 +39,7 @@ import namesRoute from './routes/names.js';
 import imagesRoute from './routes/images.js';
 import blogRoute from './routes/blog.js';
 import calendarRoute from './routes/calendar.js';
-import translationsRoute from './routes/translations.js';
+import translationsRoute from './routes/translations.ts';
 import subscriptionRoute from './routes/subscription.js';
 
 const MemoryStore = memorystore(session);

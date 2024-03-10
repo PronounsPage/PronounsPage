@@ -18,7 +18,7 @@
                     class="m-1 btn btn-outline-primary border-0 btn-sm"
                     @click="addAccount"
                 >
-                    <Icon v="plus-circle" size="3" />
+                    <Icon v="plus-circle" :size="3" />
                     <p class="mb-0">
                         <T>user.accountSwitch.add</T>
                     </p>
