@@ -40,6 +40,7 @@ import dark from '../plugins/dark.ts';
 import sorter from 'avris-sorter';
 import { sleep } from '../src/helpers.ts';
 import md5 from 'js-md5';
+import { LoadScriptError } from '../src/errors.ts';
 import type { default as dialogueBox, DialogueMessage } from '../components/DialogueBox.vue';
 import type { Color } from '../src/bootstrap.ts';
 
@@ -217,14 +218,28 @@ export default dark.extend({
                 return;
             }
 
-            await this.$loadScript('publift', 'https://cdn.fuseplatform.net/publift/tags/2/3329/fuse.js');
+            try {
+                await this.$loadScript('publift', 'https://cdn.fuseplatform.net/publift/tags/2/3329/fuse.js');
+            } catch (error) {
+                if (error instanceof LoadScriptError) {
+                    return;
+                }
+                throw error;
+            }
         },
         async loadGTM(): Promise<void> {
             if (!this.adsEnabled) {
                 return;
             }
 
-            await this.$loadScript('gtm', 'https://www.googletagmanager.com/gtag/js?id=G-TDJEP12Q3M');
+            try {
+                await this.$loadScript('gtm', 'https://www.googletagmanager.com/gtag/js?id=G-TDJEP12Q3M');
+            } catch (error) {
+                if (error instanceof LoadScriptError) {
+                    return;
+                }
+                throw error;
+            }
 
             window.dataLayer = window.dataLayer || [];
             function gtag(..._args: unknown[]): void {

@@ -11,6 +11,7 @@ import type { RootState } from '../store/index.ts';
 
 import translations from '../data/translations.suml';
 import baseTranslations from '../locale/_base/translations.suml';
+import { LoadScriptError } from '../src/errors.ts';
 
 declare global {
     interface Window {
@@ -96,7 +97,7 @@ export default ({ app, store }: { app: Vue, store: Store<RootState> }): void => 
             script.crossOrigin = 'true';
             script.addEventListener('load', () => resolve());
             script.addEventListener('error', (event) => {
-                reject(new Error(`failed to load ${name} (${src}): ${typeof event === 'string' ? event : event.type}`));
+                reject(new LoadScriptError(name, src, typeof event === 'string' ? event : event.type));
             });
             document.body.appendChild(script);
         });
