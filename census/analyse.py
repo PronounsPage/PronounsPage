@@ -183,14 +183,16 @@ def analyse(group: str, df: pd.DataFrame, echo: bool = False, diffs: List[int] =
         'namesAggr': extractQuestion(df, 16, includeAnswers=False, includeAggregates=True),
         'english': extractQuestion(df, 17, includeAggregates=True),
         'labelsGender': extractQuestion(df, 18, includeAggregates=True, removeUnderscores=False),
+        'labelsAttractionSplit': extractQuestionSingle(df, 19),
         'labelsSexuality': extractQuestion(df, 20, includeAggregates=True, removeUnderscores=False),
         'labelsRomantic': extractQuestion(df, 21, includeAggregates=True, removeUnderscores=False),
+        'transtionAnswered': extractQuestionSingle(df, 22),
         'transitionSocial': extractQuestionSingle(df, 23),
         'transitionName': extractQuestionSingle(df, 24),
         'transitionMarker': extractQuestionSingle(df, 25),
         'transitionPhysical': extractQuestionSingle(df, 26),
         'transitionHormonal': extractQuestionSingle(df, 27),
-        'transitionMedical': extractQuestionSingle(df, 28),
+        'transitionSurgical': extractQuestionSingle(df, 28),
     }
 
     stats_json = {
@@ -312,7 +314,7 @@ if __name__ == '__main__':
         'transitionMarker': 'Tranzycja prawna – znacznik płci',
         'transitionPhysical': 'Tranzycja medyczna – bindery, packery, itp.',
         'transitionHormonal': 'Tranzycja medyczna – hormony',
-        'transitionMedical': 'Tranzycja medyczna – zmiany chirurgiczne',
+        'transitionSurgical': 'Tranzycja medyczna – zmiany chirurgiczne',
     }
 
     for group, group_stats in stats.items():
