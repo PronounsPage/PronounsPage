@@ -226,6 +226,7 @@ const nuxtConfig: NuxtConfig = {
             telemetry: false,
         },
         config: {
+            environment: process.env.NODE_ENV === 'production' ? config.locale : process.env.NODE_ENV!,
             attachStacktrace: true,
             initialScope(scope) {
                 scope.setTag('locale', process.env.LOCALE);

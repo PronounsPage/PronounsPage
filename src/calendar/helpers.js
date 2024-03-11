@@ -331,7 +331,7 @@ export class Calendar {
 
     getYear(year) {
         year = parseInt(year);
-        if (year < this._minYear || year > this._maxYear) {
+        if (year < this._minYear || year > this._maxYear || Number.isNaN(year)) {
             return null;
         }
 
