@@ -4,6 +4,8 @@
 
 ![](/img-local/blog/eurovision-2024.png)
 
+_Content warning: w tekście pojawia się wspomnienie o przemocy seksualnej_
+
 [Konkurs Piosenki Eurowizji](https://eurovision.tv/) od dawna cieszy się dużą popularnością wśród społeczności queerowej; 
 jest też pełen reprezentacji różnorodnych queerowych tożsamości
 – w tematyce nienormatywności płciowej do głowy przychodzi chociażby [Dana International](https://www.youtube.com/watch?v=Fv83u7-mNWQ),
@@ -43,7 +45,7 @@ Bambie używa zaimków [they/them](https://en.pronouns.page/them) oraz [fae/faer
 Faego piosenka „Doomsday Blue” może być określona jako „łamacz gatunków”. W krótkim, 3-minutowym (wymagania Eurowizji)
 utworze Bambie mieści rock alternatywny, pop i jazz. Samo określa ją jako „elektryczno-metalowe załamanie”.
 Piosenka zawiera liczne odniesienia do zaklęć, w tym słynnej Avada Kedavry. Tekst utworu jest o nienazwanej
-bliskiej osobie, która dopuściła się do gwałtu na Bambie w maju 2023 –
+bliskiej osobie, która dopuściła się gwałtu na Bambie w maju 2023 –
 a napisanie piosenki i wykonanie jej na Eurowizji w maju mają na celu „przeklęcie” tych wspomnień i oprawcy.
 
 {embed=//youtube.com/embed/eA2fKlT8Khw=Bambie Thug – Doomsday Blue}
