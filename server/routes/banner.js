@@ -40,7 +40,7 @@ router.get('/banner/:pronounName*.png', handleErrorAsync(async (req, res) => {
     const imageSize = 200;
     let leftRatio = 4;
 
-    const pronounName = req.params.pronounName + req.params[0];
+    const pronounName = (req.params.pronounName + req.params[0]).replace(/(&amp)+$/, '');
 
     const result = await new CacheObject('banner', `${pronounName}.png`, 24 * 60).fetch(async () => {
         const fontName = registerLocaleFont('fontHeadings', ['regular', 'bold']);
