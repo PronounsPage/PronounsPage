@@ -45,6 +45,7 @@ home:
         base: 'Baseado em'
         alt: 'Também é possível introduzir formas intercambiáveis separadas em cada campo, p. ex. <code> ele & ela</code> = “ele” ou "ela”.'
         pronunciation: 'Também é possível especificar a pronúncia usando o AFI, p. ex. <code>elx|ˈe.l</code> = “elx”, se pronuncia /ˈe.l/.'
+        compressedAlternative: 'Use a alternativa de formatação compactada'
     whatisit: 'Por que os conjuntos de linguagem importam?'
 
     mission:
@@ -122,6 +123,9 @@ sources:
         keyInfo: 'Identificador para conectar fontes entre versões e conectar com dicionário'
         images: 'Imagens'
         spoiler: 'Spoiler'
+        fragmentsInfo: >
+            Você pode marcar os pronomes relevantes usando colchetes: “Então \[\[elus]] viram como \[\[elus]] fizeram
+            tudo isso com \[\[elus mesmes]].”
     otherVersions: 'Em outros idiomas'
     referenced: 'Exemplos de uso'
 
@@ -510,6 +514,10 @@ user:
             action: 'Mude o nome de usuárie'
             invalid: 'O nome de usuárie deve ter entre 4 e 16 caracteres e só pode conter números, letras, pontos, traços e sublinhados.'
             taken: 'Este nome de usuárie já está em uso.'
+            nonascii: >
+                Atenção: se você escolher um nome de usuárie que contenha caracteres que não sejam ASCII, lembre-se de
+                que em alguns contextos o link para o seu perfil será codificado como uma "string" menos amigável:
+                “@%codificado%”.
         changeEmail:
             header: 'Endereço de e-mail'
             action: 'Mude o endreço de e-mail'
@@ -555,6 +563,11 @@ user:
             comum. Mas você também poderá conectá-los com múltiplas contas independentes, por exemplo: um para o seu
             endereço de e-mail profissional, e outro separado para amigues próximes. Se você adicioná-les aqui,
             você será capaz de trocá-les entre essas contas.
+    tooManyAttempts: 'Tentativas excessivas. O acesso à sua conta foi bloqueado temporariamente. Tente novamente mais tarde.'
+    modMessage:
+        subject: 'Uma mensagem de ume moderadore'
+        intro: 'Olá! Ume de nosses moderadores enviou a seguinte mensagem para você:'
+        respond: 'Se você quiser responder, basta reescrever para este e-mail.'
 
 profile:
     circles:
@@ -719,6 +732,8 @@ profile:
             action: 'Gerar backup'
     calendar:
         header: 'Calendário'
+    pronunciation:
+        ipa: 'Pronúncia usando IPA'
 
 
 share: 'Compartilhar'
@@ -804,7 +819,7 @@ terms:
         accounts:
             age: >
                 Você não pode criar uma conta se estiver impedide pelas leis de sua jurisdição local. Você não pode criar
-                uma conta se tiver menos de 13 anos. Se tiver menos de 16 anos necessita do permissão do titular da
+                uma conta se tiver menos de 13 anos. Se tiver menos de 16 anos necessita da permissão do titular da
                 responsabilidade parental.
             header: 'Usuáries e contas'
             authentication: >
