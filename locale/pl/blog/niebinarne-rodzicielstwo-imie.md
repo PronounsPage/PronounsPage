@@ -67,3 +67,6 @@ Przy okazji chcę podkreślić – absolutnie nie krytykuję osób, które zadec
 Jestem też otwarte na Wasze historie i opowieści: czy rozważałyście, rozważałoście, rozważaliście nadanie dziecku imienia neutralnego płciowo? Czy zdecydowałyście, zdecydowałoście, zdecydowaliście się je nadać i dlaczego? Czy sądzicie, że silnie zgenderyzowana polszczyzna otworzy się na imiona niewskazujące płci?
 
 Na zakończenie zaś jednego jestem pewne: musimy bronić się przed transfobią, enbyfobią i szerzej – przed queerfobią, a w szczególności bronić przed nią dzieci. Zarówno te tęczowe, jak i te po prostu „podejrzane” o bycie queer, na przykład ze względu na nietypowy ubiór. Ich bezpieczeństwo i szczęście to najważniejsze zadanie i wyzwanie dla naszego środowiska. 
+
+- [Część I: Niebinarna ciąża](/blog/niebinarne-rodzicielstwo-ciąża)
+- [Część II: Niebinarny rodzic w języku](/blog/niebinarne-rodzicielstwo-jezyk)

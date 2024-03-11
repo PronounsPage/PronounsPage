@@ -119,6 +119,7 @@ kiedy obchodzimy Polski Dzień Osób Niebinarnych.
 
 <a href="/kalendarz/2023-03-09"><img src="/calendar/2023-03-09.png" alt="Kalendarz na marzec z zaznaczonymi queerowymi świętami i wylistowanymi tymi z 9-go marca"></a>
 
-
-
 Jestem rodzicem, jestem osobą rodzicielską, jestem mamuś. Jestem sobą. 
+
+- [Część I: Niebinarna ciąża](/blog/niebinarne-rodzicielstwo-ciąża)
+- [Część III: Imię dla dziecka](/blog/niebinarne-rodzicielstwo-imie)

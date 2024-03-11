@@ -3567,6 +3567,9 @@ blog:
         podzbiory: 'podzbiory'
         liczebniki: 'inkluzywne-liczebniki'
         zaimki-postpłciowe: 'zaimki-postpłciowe'
+        rodzicielstwo: 'niebinarne-rodzicielstwo-ciąża'
+        poradnik-lekarski: 'poradnik-lekarski-1'
+        ile: 'ile-jest-osob-niebinarnych'
     keepFullPath:
         - 'ile-jest-płci'
 
