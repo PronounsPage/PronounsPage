@@ -37,6 +37,7 @@ deploy: install
 	yarn ts-node server/migrate.ts
 	ln -sfn ../data/img ./static/img-local
 	ln -sfn ../data/docs ./static/docs-local
+	yarn ts-node server/sentry.ts
 
 switch:
 	rm -rf cache
