@@ -3,7 +3,7 @@ import SQL from 'sql-template-strings';
 import { createCanvas, loadImage } from 'canvas';
 import { loadSuml, loadSumlFromBase } from '../loader.ts';
 import avatar from '../avatar.ts';
-import { buildPronoun, parsePronouns } from '../../src/buildPronoun.js';
+import { buildPronoun, parsePronouns } from '../../src/buildPronoun.ts';
 import { loadTsv } from '../../src/tsv.js';
 import { handleErrorAsync } from '../../src/helpers.ts';
 import { Translator } from '../../src/translator.js';
