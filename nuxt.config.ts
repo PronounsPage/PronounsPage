@@ -166,6 +166,7 @@ const nuxtConfig: NuxtConfig = {
         '~/assets/style.scss',
     ],
     plugins: [
+        { src: '~/plugins/polyfill.ts', mode: 'client' },
         { src: '~/plugins/axios.js' },
         { src: '~/plugins/globals.ts' },
         { src: '~/plugins/auth.ts' },
