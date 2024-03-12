@@ -1,5 +1,5 @@
 <template>
-    <section v-if="$config.links.mediaGuests.length || $config.links.mediaMentions.length">
+    <section v-if="$config.links.enabled && ($config.links.mediaGuests.length || $config.links.mediaMentions.length)">
         <h2>
             <Icon v="tv" />
             <T>links.media</T>

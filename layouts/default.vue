@@ -93,7 +93,7 @@ export default dark.extend({
                 }
             }
 
-            return this.$config.ads?.enabled && process.env.NODE_ENV !== 'development';
+            return !!this.$config.ads?.enabled && process.env.NODE_ENV !== 'development';
         },
         testerPasswordValid(): boolean {
             return !!this.testerPasswordCookie && md5(this.testerPasswordCookie) === TESTER_PASSWORD_HASH;

@@ -1,5 +1,4 @@
 import Vue from 'vue';
-import type { NuxtRuntimeConfig } from '@nuxt/types/config/runtime';
 import type { Store } from 'vuex';
 import { Translator } from '../src/translator.js';
 import { buildDict } from '../src/helpers.ts';
@@ -12,11 +11,16 @@ import type { RootState } from '../store/index.ts';
 import translations from '../data/translations.suml';
 import baseTranslations from '../locale/_base/translations.suml';
 import { LoadScriptError } from '../src/errors.ts';
+import type { Config } from '../locale/config.ts';
 
 declare global {
     interface Window {
         fusetag: any;
     }
+}
+
+declare module '@nuxt/types/config/runtime' {
+    interface NuxtRuntimeConfig extends Config { }
 }
 
 declare module 'vue/types/vue' {
@@ -25,7 +29,6 @@ declare module 'vue/types/vue' {
         router: any;
         $cookies: any;
 
-        $config: NuxtRuntimeConfig;
         $eventHub: Vue;
         $base: string;
         $translator: Translator;
@@ -64,10 +67,11 @@ export default ({ app, store }: { app: Vue, store: Store<RootState> }): void => 
     };
 
     Vue.prototype.$locales = buildDict(function* () {
+        const locales = process.env.LOCALES as unknown as Record<string, LocaleDescription>;
         if (app.$config.locale !== '_') {
-            yield [app.$config.locale, process.env.LOCALES![app.$config.locale]];
+            yield [app.$config.locale, locales[app.$config.locale]];
         }
-        for (const [locale, localeDescription] of Object.entries(process.env.LOCALES!)) {
+        for (const [locale, localeDescription] of Object.entries(locales)) {
             if (locale !== app.$config.locale) {
                 yield [locale, localeDescription];
             }

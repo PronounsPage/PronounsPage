@@ -40,7 +40,7 @@ export default Vue.extend({
             return `/api/pronounce/${this.voice}/${Base64.encodeURI(this.pronunciation)}`;
         },
         name(): string | null {
-            if (!this.$config.pronunciation.enabled) {
+            if (!this.$config.pronunciation?.enabled) {
                 return this.voice;
             }
 

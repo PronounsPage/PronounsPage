@@ -50,7 +50,7 @@ export default Vue.extend({
             },
         },
         voices(): string[] {
-            if (this.$config.pronunciation.enabled) {
+            if (this.$config.pronunciation?.enabled) {
                 return Object.keys(this.$config.pronunciation.voices);
             } else {
                 return [];

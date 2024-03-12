@@ -1,5 +1,5 @@
 <template>
-    <section v-if="$config.links.recommended.length">
+    <section v-if="$config.links.enabled && $config.links.recommended.length">
         <h2 class="mb-3">
             <Icon v="thumbs-up" />
             <T>links.recommended</T>

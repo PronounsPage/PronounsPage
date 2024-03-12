@@ -857,7 +857,7 @@ interface Aggregate {
 interface BlogConfig {
     /**
      * shortcuts of blog entries directly accessible from the page route
-     * (key is the defined shortcut, value is a valid blug slug)
+     * (key is the defined shortcut, value is a valid blog slug)
      */
     shortcuts: Record<string, string>;
     /**
