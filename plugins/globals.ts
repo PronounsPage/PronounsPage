@@ -98,7 +98,7 @@ export default ({ app, store }: { app: Vue, store: Store<RootState> }): void => 
                 script.setAttribute('nonce', nonce);
             }
             script.classList.add(`${name}-script`);
-            script.crossOrigin = 'true';
+            // script.crossOrigin = 'true'; TODO proper fix (adding it breaks publift)
             script.addEventListener('load', () => resolve());
             script.addEventListener('error', (event) => {
                 reject(new LoadScriptError(name, src, typeof event === 'string' ? event : event.type));
