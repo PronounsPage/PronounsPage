@@ -1,5 +1,5 @@
 <template>
-    <span class="pronunciation">
+    <span class="text-nowrap">
         <span v-if="text" class="text-pronunciation">
             {{ pronunciation }}
         </span>
@@ -34,10 +34,6 @@ export default Vue.extend({
 
 <style lang="scss" scoped>
 @import "assets/variables";
-
-.pronunciation {
-    white-space: nowrap;
-}
 
 .text-pronunciation {
     font-weight: normal;
