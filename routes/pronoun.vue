@@ -2,11 +2,11 @@
     <Page>
         <NotFound v-if="!selectedPronoun" />
         <div v-else>
-            <h2 class="d-flex justify-content-between">
-                <span>
+            <h2 class="d-md-flex justify-content-between">
+                <div>
                     <Icon v="tag" />
                     <T>pronouns.intro</T><T>quotation.colon</T>
-                </span>
+                </div>
                 <ComprehensiveSwitch @update:comprehensive="updated => comprehensive = updated" />
                 <div v-if="nameOptions.length > 1" class="btn-group" role="group">
                     <button :class="['btn btn-sm', counterSpeed === 0 ? 'btn-primary' : 'btn-outline-primary']" @click="counterPause">
