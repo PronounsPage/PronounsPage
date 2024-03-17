@@ -16,7 +16,7 @@ const mainPlusDetails = (dict, wide) => (_, keys, content) => {
         <div class="${wide ? 'wide-escape' : ''}">
             <p>${content.replace(/%group%/g, 'general').replace(/<iframe class="graph" /g, '<iframe class="graph border" ')}</p>${
     Object.keys(selectedDict).map((group) => `
-                <details class="border mb-3" open>
+                <details class="border mb-3">
                     <summary class="bg-light px-2 py-1" onclick="this.parentElement.querySelector('iframe.graph').contentDocument.location.reload()">${selectedDict[group]}</summary>
                     <div class="border-top p-md-3 bg-white">${content.replace(/%group%/g, group)}</div>
                 </details>`)
@@ -115,7 +115,7 @@ export default async function parseMarkdown(markdown, translator) {
             .replace(/<table>/g, '<div class="table-responsive"><table class="table table-striped small">')
             .replace(/<\/table>/g, '</table></div>')
             .replace(/<a href="http/g, '<a target="_blank" rel="noopener" href="http')
-            .replace(/<p>{details=(.+?)}<\/p>(.+?)<p>{\/details}<\/p>/gms, '<details open class="border mb-3"><summary class="bg-light p-3">$1</summary><div class="border-top p-3 bg-white">$2</div></details>')
+            .replace(/<p>{details=(.+?)}<\/p>(.+?)<p>{\/details}<\/p>/gms, '<details class="border mb-3"><summary class="bg-light p-3">$1</summary><div class="border-top p-3 bg-white">$2</div></details>')
             .replace(/<img (.*?)>/g, (_, attrs) => {
                 let classNames = 'border';
                 const m = attrs.match(/alt="\{(.*)\}/);
