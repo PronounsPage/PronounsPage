@@ -33,7 +33,7 @@ sources:
     enabled: true
     route: 'kallor'
     submit: true
-    mergePronouns: []
+    mergePronouns: {}
     extraTypes: []
 
 nouns:
@@ -109,7 +109,7 @@ links:
             icon: 'users'
             url: 'https://www.facebook.com/SverigesIckebinara'
             headline: 'SIB – Sveriges Ickebinära'
-    academic: []
+    academic: {}
     mediaGuests: []
     mediaMentions: []
     recommended: []

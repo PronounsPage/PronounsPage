@@ -354,7 +354,7 @@
 <script>
 import { head, buildList, buildDict, isValidLink } from '../src/helpers.ts';
 import { pronouns, pronounLibrary } from '../src/data.js';
-import { buildPronoun } from '../src/buildPronoun.js';
+import { buildPronoun } from '../src/buildPronoun.ts';
 import link from '../plugins/link.js';
 import { minBirthdate, maxBirthdate, formatDate, parseDate } from '../src/birthdate.js';
 import opinions from '../src/opinions.js';

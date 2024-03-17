@@ -2,6 +2,7 @@ import { Router } from 'express';
 import SQL from 'sql-template-strings';
 import md5 from 'js-md5';
 import { ulid } from 'ulid';
+import * as Sentry from '@sentry/node';
 import avatar from '../avatar.ts';
 import { handleErrorAsync, now, isValidLink } from '../../src/helpers.ts';
 import { caches } from '../../src/cache.js';
@@ -553,7 +554,7 @@ const cleanupOpinions = (opinions) => {
         }
         cleanOpinions[opinion.icon] = {
             icon: opinion.icon,
-            description: opinion.description.substring(0, 24),
+            description: opinion.description.substring(0, 36),
             colour: opinion.colour && colours.includes(opinion.colour) ? opinion.colour : undefined,
             style: opinion.style && styles.includes(opinion.style) ? opinion.style : undefined,
         };
@@ -985,7 +986,7 @@ router.get('/profile/export', handleErrorAsync(async (req, res) => {
                 flag: data.Body.toString('base64'),
             };
         } catch (error) {
-            console.error('Error fetching object from S3:', error);
+            Sentry.captureException(error);
         }
     }
 

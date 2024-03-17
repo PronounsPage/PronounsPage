@@ -1,6 +1,6 @@
 import { Example, NounTemplate, PronounGroup, PronounLibrary, Person, NounDeclension } from './classes.ts';
 import { buildDict, buildList } from './helpers.ts';
-import { parsePronouns } from './buildPronoun.js';
+import { parsePronouns } from './buildPronoun.ts';
 
 import pronounsRaw from '../data/pronouns/pronouns.tsv';
 export const pronouns = parsePronouns(pronounsRaw);

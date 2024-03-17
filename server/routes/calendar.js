@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import * as Sentry from '@sentry/node';
 import { handleErrorAsync, clearLinkedText } from '../../src/helpers.ts';
 import { createEvents } from 'ics';
 import { calendar } from '../../src/calendar/calendar.js';
@@ -39,7 +40,7 @@ const renderEvents = (yearEvents, res, onlyFirstDays = false, calNameExtra = '')
         events,
         (error, value) => {
             if (error) {
-                console.error(error);
+                Sentry.captureException(error);
                 return res.status(500).json({ error: 'Unexpected server error' });
             }
 
@@ -104,6 +105,10 @@ const eventsSummary = (day, locale) => {
     };
 };
 
+const generateURIEncodedPathAlternative = (path) => {
+    return [path, path.replace('@', encodeURIComponent('@'))];
+};
+
 const router = Router();
 
 router.get('/calendar/today', handleErrorAsync(async (req, res) => {
@@ -131,7 +136,7 @@ router.get(`${routeBase}.ics`, handleErrorAsync(async (req, res) => {
     renderEvents(events, res, req.query.only_first_days !== undefined);
 }));
 
-router.get(`${routeBase}-@:username.ics`, handleErrorAsync(async (req, res) => {
+router.get(generateURIEncodedPathAlternative(`${routeBase}-@:username.ics`), handleErrorAsync(async (req, res) => {
     const profiles = await req.db.all(SQL`
         SELECT events, customEvents FROM profiles p
         LEFT JOIN users u ON p.userId = u.id

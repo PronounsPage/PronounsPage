@@ -2,29 +2,28 @@ import { Pronoun } from './classes.ts';
 import Compressor from './compressor.js';
 import { buildDict, isEmoji, unescapeControlSymbols } from './helpers.ts';
 import MORPHEMES from '../data/pronouns/morphemes.js';
+import type { Config, NullPronounsConfig } from '../locale/config.ts';
+import type { Translator } from './translator.js';
 
-export const addAliasesToPronouns = (pronouns) => {
-    const pronounsWithAliases = {};
-    for (const base in pronouns) {
-        if (pronouns.hasOwnProperty(base)) {
-            const pronoun = pronouns[base];
-            pronounsWithAliases[base] = pronoun;
-            for (const alias of pronoun.aliases) {
-                pronounsWithAliases[alias] = pronoun;
-            }
+export const addAliasesToPronouns = (pronouns: Record<string, Pronoun>): Record<string, Pronoun> => {
+    const pronounsWithAliases: Record<string, Pronoun> = {};
+    for (const [base, pronoun] of Object.entries(pronouns)) {
+        pronounsWithAliases[base] = pronoun;
+        for (const alias of pronoun.aliases) {
+            pronounsWithAliases[alias] = pronoun;
         }
     }
     return pronounsWithAliases;
 };
 
-export const getPronoun = (pronouns, id) => {
+export const getPronoun = (pronouns: Record<string, Pronoun>, id: string): Pronoun | undefined => {
     return addAliasesToPronouns(pronouns)[id];
 };
 
 const conditionalKeyPlaceHolder = /#\/([^/]+)\/(\w+)?#/;
 const unconditionalKeyPlaceholder = /#/g;
 
-const buildMorphemeFromTemplate = (key, template) => {
+const buildMorphemeFromTemplate = (key: string, template: string): string => {
     const variants = template.split('|');
     for (const variant of variants) {
         const conditionalMatch = variant.match(conditionalKeyPlaceHolder);
@@ -36,9 +35,20 @@ const buildMorphemeFromTemplate = (key, template) => {
             return variant.replace(unconditionalKeyPlaceholder, key);
         }
     }
+    return template;
 };
 
-const buildPronounFromTemplate = (key, template) => {
+interface PronounTemplate {
+    description: string;
+    normative?: boolean;
+    morphemes: Record<string, string>;
+    plural?: boolean;
+    pluralHonorific?: boolean;
+    aliases?: string[];
+    history?: string;
+}
+
+const buildPronounFromTemplate = (key: string, template: PronounTemplate): Pronoun => {
     return new Pronoun(
         key,
         template.description,
@@ -56,12 +66,35 @@ const buildPronounFromTemplate = (key, template) => {
     );
 };
 
-const isModifier = (chunk, key, translator) => {
+const splitSlashes = (path: string): string[] => {
+    const chunks = [];
+    let escape = false;
+    let currentChunk = '';
+    for (const character of path) {
+        if (escape) {
+            currentChunk += `\`${character}`;
+            escape = false;
+        } else {
+            if (character === '`') {
+                escape = true;
+            } else if (character === '/') {
+                chunks.push(currentChunk);
+                currentChunk = '';
+            } else {
+                currentChunk += character;
+            }
+        }
+    }
+    chunks.push(currentChunk);
+    return chunks;
+};
+
+const isModifier = (chunk: string, key: string, translator: Translator): boolean => {
     // use both locale and base translations to ensure backwards compatibility if key gets translated
     return chunk === `:${translator.translate(key)}` || chunk === `:${translator.get(key, false, true)}`;
 };
 
-const extractModifierValue = (chunk, key, translator) => {
+const extractModifierValue = (chunk: string, key: string, translator: Translator): string | null => {
     // use both locale and base translations to ensure backwards compatibility if key gets translated
     const prefixes = [`:${translator.translate(key)}=`, `:${translator.get(key, false, true)}=`];
     for (const prefix of prefixes) {
@@ -72,12 +105,12 @@ const extractModifierValue = (chunk, key, translator) => {
     return null;
 };
 
-const buildPronounFromSlashes = (config, path, translator) => {
-    const chunks = path.split(/(?<!`)\//);
+const buildPronounFromSlashes = (config: Config, path: string, translator: Translator): Pronoun | null => {
+    const chunks = splitSlashes(path);
     let plural = false;
     let pluralHonorific = false;
     let description = '';
-    const morphemeChunks = [];
+    const morphemeChunks: (string | null)[] = [];
     for (const chunk of chunks) {
         if (chunk.startsWith(':')) {
             if (config.pronouns.plurals && isModifier(chunk, 'pronouns.slashes.plural', translator)) {
@@ -89,7 +122,7 @@ const buildPronounFromSlashes = (config, path, translator) => {
                 const descriptionModifierValue =
                     extractModifierValue(chunk, 'pronouns.slashes.description', translator);
                 if (descriptionModifierValue) {
-                    description = unescapeControlSymbols(descriptionModifierValue);
+                    description = unescapeControlSymbols(descriptionModifierValue)!;
                 }
             }
         } else {
@@ -126,14 +159,18 @@ const buildPronounFromSlashes = (config, path, translator) => {
             false,
         );
     }
+    return null;
 };
 
-export const buildPronoun = (pronouns, path, translator) => {
-    if (!path) {
+export const buildPronoun = (
+    pronouns: Record<string, Pronoun>,
+    path: string,
+    translator: Translator,
+): Pronoun | null => {
+    const config = global.config || process.env.CONFIG;
+    if (!path || !config.pronouns.enabled) {
         return null;
     }
-
-    const config = global.config || process.env.CONFIG;
 
     for (const prefix of config.pronouns.sentence ? config.pronouns.sentence.prefixes : []) {
         if (`/${path}`.startsWith(`${prefix}/`)) {
@@ -159,7 +196,7 @@ export const buildPronoun = (pronouns, path, translator) => {
     const pronounStrLen = pronounStr.map((x) => x.startsWith('!') ? parseInt(x.substring(1)) : 1).reduce((c, a) => c + a, 0);
     if (config.locale === 'pl' && baseArray && pronounStrLen < 31) {
         baseArray.splice(baseArray.length - 10, 1);
-        if (pronounStr < 30) {
+        if (pronounStrLen < 30) {
             baseArray = [
                 ...baseArray.slice(0, 4),
                 baseArray[5],
@@ -183,16 +220,13 @@ export const buildPronoun = (pronouns, path, translator) => {
         ? base
         : Pronoun.from(Compressor.uncompress(pronounStr, baseArray, config.locale));
 
-    if (!config) {
-        return pronoun;
-    }
-
     if (!pronoun && config.pronouns.emoji !== false && isEmoji(path)) {
         pronoun = buildPronounFromTemplate(path, config.pronouns.emoji);
     }
 
     if (!pronoun && config.pronouns.null && config.pronouns.null.morphemes && path.startsWith(':') && path.length < 12) {
-        pronoun = buildPronounFromTemplate(path.substring(1), config.pronouns.null);
+        const template = config.pronouns.null as NullPronounsConfig & { morphemes: Record<string, string> };
+        pronoun = buildPronounFromTemplate(path.substring(1), template);
     }
 
     if (!pronoun && config.pronouns.slashes !== false) {
@@ -202,7 +236,7 @@ export const buildPronoun = (pronouns, path, translator) => {
     return pronoun;
 };
 
-export const parsePronouns = (pronounsRaw) => {
+export const parsePronouns = (pronounsRaw: Record<string, any>[]): Record<string, Pronoun> => {
     return buildDict(function* () {
         for (const t of pronounsRaw) {
             const aliases = t.key.replace(/،/g, ',').split(',');

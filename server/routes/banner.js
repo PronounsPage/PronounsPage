@@ -3,7 +3,7 @@ import SQL from 'sql-template-strings';
 import { createCanvas, loadImage } from 'canvas';
 import { loadSuml, loadSumlFromBase } from '../loader.ts';
 import avatar from '../avatar.ts';
-import { buildPronoun, parsePronouns } from '../../src/buildPronoun.js';
+import { buildPronoun, parsePronouns } from '../../src/buildPronoun.ts';
 import { loadTsv } from '../../src/tsv.js';
 import { handleErrorAsync } from '../../src/helpers.ts';
 import { Translator } from '../../src/translator.js';
@@ -40,7 +40,7 @@ router.get('/banner/:pronounName*.png', handleErrorAsync(async (req, res) => {
     const imageSize = 200;
     let leftRatio = 4;
 
-    const pronounName = req.params.pronounName + req.params[0];
+    const pronounName = (req.params.pronounName + req.params[0]).replace(/(&amp)+$/, '');
 
     const result = await new CacheObject('banner', `${pronounName}.png`, 24 * 60).fetch(async () => {
         const fontName = registerLocaleFont('fontHeadings', ['regular', 'bold']);

@@ -15,8 +15,8 @@
                     <div v-for="{ icon, header, route, link } in mainLinks" :class="[mainLinks.length > 3 ? 'col-6 col-lg-3' : 'col', 'my-4', 'text-center']">
                         <LocaleLink :link="link || route" :locale="link ? 'external' : $config.locale">
                             <p>
-                                <Icon :v="icon" size="2" class="d-inline-block d-lg-none" />
-                                <Icon :v="icon" size="3" class="d-none d-lg-inline-block" />
+                                <Icon :v="icon" :size="2" class="d-inline-block d-lg-none" />
+                                <Icon :v="icon" :size="3" class="d-none d-lg-inline-block" />
                             </p>
                             <p class="h5">
                                 <Spelling :text="$t(header)" />

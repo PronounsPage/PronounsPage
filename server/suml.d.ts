@@ -3,6 +3,8 @@ declare module 'suml' {
         constructor();
 
         parse(content: string): unknown;
+
+        dump(content: unknown): string;
     }
 
     export = Suml;

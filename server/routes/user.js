@@ -18,6 +18,7 @@ import copyAvatar from '../avatarCopy.js';
 import { usernameRegex, usernameUnsafeRegex } from '../../src/username.ts';
 const config = loadSuml('config');
 import auditLog from '../audit.ts';
+import { CacheObject } from '../../src/cache.js';
 
 export const normalise = (s) => s.trim().toLowerCase();
 
@@ -722,6 +723,8 @@ router.post('/user/set-avatar', handleErrorAsync(async (req, res) => {
     `);
 
     await resetCards(req.db, req.user.id);
+
+    await new CacheObject('banner', `@${req.user.username}.png`, 24 * 60).invalidate();
 
     await auditLog(req, 'auth/changed_avatar', { source: req.body.source });
 

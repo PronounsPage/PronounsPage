@@ -4,15 +4,14 @@
     </main>
 </template>
 
-<script>
-import dark from '../plugins/dark.js';
+<script lang="ts">
+import dark from '../plugins/dark.ts';
 
-export default {
-    mixins: [dark],
+export default dark.extend({
     mounted() {
         const darkMode = this.detectDark();
         this.setIsDark(darkMode);
         this.$store.commit('setDarkMode', darkMode);
     },
-};
+});
 </script>

@@ -1,7 +1,9 @@
-import '../src/dotenv.js';
+import './setup.ts';
 
 import express from 'express';
 import type { Request, Response, NextFunction } from 'express';
+import * as Sentry from '@sentry/node';
+import type { StartSpanOptions } from '@sentry/types';
 import authenticate from '../src/authenticate.ts';
 import dbConnection from './db.ts';
 import type { Database, SQLQuery } from './db.ts';
@@ -37,13 +39,16 @@ import namesRoute from './routes/names.js';
 import imagesRoute from './routes/images.js';
 import blogRoute from './routes/blog.js';
 import calendarRoute from './routes/calendar.js';
-import translationsRoute from './routes/translations.js';
+import translationsRoute from './routes/translations.ts';
 import subscriptionRoute from './routes/subscription.js';
 
 const MemoryStore = memorystore(session);
 
 const app = express();
 app.enable('trust proxy');
+
+app.use(Sentry.Handlers.requestHandler());
+app.use(Sentry.Handlers.tracingHandler());
 
 app.use(express.json({
     verify: (req, res, buf) => {
@@ -83,21 +88,33 @@ export class LazyDatabase implements Database {
         }
     }
 
+    buildSpanOptions(sql: SQLQuery): StartSpanOptions {
+        return {
+            name: typeof sql === 'string' ? sql : sql.sql,
+            op: 'db',
+            attributes: {
+                'db.system': 'sqlite',
+            },
+        };
+    }
+
     async get<T = unknown>(sql: SQLQuery, ...args: unknown[]): Promise<T | undefined> {
         await this.init();
-        return this.db!.get(sql, ...args);
+        return Sentry.startSpan(this.buildSpanOptions(sql), () => this.db!.get(sql, ...args));
     }
 
     async all<T = unknown>(sql: SQLQuery, ...args: unknown[]): Promise<T[]> {
         await this.init();
-        return this.db!.all(sql, ...args);
+        return Sentry.startSpan(this.buildSpanOptions(sql), () => this.db!.all(sql, ...args));
     }
 
     async close(): Promise<void> {
         if (this.db !== null) {
             try {
                 await this.db.close();
-            } catch {}
+            } catch (error) {
+                Sentry.captureException(error);
+            }
         }
     }
 }
@@ -151,6 +168,8 @@ app.use(blogRoute);
 app.use(calendarRoute);
 app.use(translationsRoute);
 app.use(subscriptionRoute);
+
+app.use(Sentry.Handlers.errorHandler());
 
 app.use((err: unknown, req: Request, res: Response, _next: NextFunction) => {
     console.error(formatError(err, req));

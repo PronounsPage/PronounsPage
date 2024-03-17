@@ -1,3 +1,5 @@
+import * as Sentry from '@sentry/vue';
+
 function defaultHandler({ plausible, to }) {
     console.debug('[analytics] Tracking default handler: %O', to);
     plausible.trackPageview({
@@ -66,8 +68,8 @@ export const plugin = function ({ app }) {
                 to: new URL(to.fullPath, window.location.href),
                 from: new URL(from.fullPath, window.location.href),
             });
-        } catch (e) {
-            console.error('Error whilst trying to handle navigation: %O', e);
+        } catch (error) {
+            Sentry.captureException(error);
         }
     });
 };

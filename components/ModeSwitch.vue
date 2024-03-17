@@ -12,14 +12,14 @@
     </div>
 </template>
 
-<script>
-import dark from '../plugins/dark.js';
+<script lang="ts">
+import dark from '../plugins/dark.ts';
+import type { Mode } from '../plugins/dark.ts';
 
-export default {
-    mixins: [dark],
+export default dark.extend({
     data() {
         return {
-            mode: 'automatic',
+            mode: 'automatic' as Mode,
             isDark: false,
             modes: {
                 light: 'sun',
@@ -49,11 +49,11 @@ export default {
 
         window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => this.isDark = this.detectDark());
 
-        this.$eventHub.$on('mode-changed', (mode) => {
+        this.$eventHub.$on('mode-changed', (mode: Mode) => {
             if (mode !== this.mode) {
                 this.mode = mode;
             }
         });
     },
-};
+});
 </script>

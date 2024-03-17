@@ -13,6 +13,7 @@ install:
 	touch moderation/sus.txt moderation/rules-users.md moderation/rules-terminology.md moderation/rules-sources.md
 	yarn
 	yarn ts-node server/migrate.ts
+	yarn ts-node locale/generateSchemas.ts
 
 lint:
 	yarn lint
@@ -36,6 +37,7 @@ deploy: install
 	yarn ts-node server/migrate.ts
 	ln -sfn ../data/img ./static/img-local
 	ln -sfn ../data/docs ./static/docs-local
+	yarn ts-node server/sentry.ts
 
 switch:
 	rm -rf cache

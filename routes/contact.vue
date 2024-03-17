@@ -62,7 +62,7 @@
                             :style="`background-color: ${link.colour}; border: 2px solid ${link.colour}`"
                         >
                             <div class="text-white flex-grow-1 d-flex justify-content-center align-items-center">
-                                <Icon :v="link.icon" :set="link.iconSet || 'l'" size="2" />
+                                <Icon :v="link.icon" :set="link.iconSet || 'l'" :size="2" />
                             </div>
                             <img v-if="link.avatar" :src="`/img/social/${link.avatar}`" alt="" class="rounded" style="width: 3rem;">
                         </div>

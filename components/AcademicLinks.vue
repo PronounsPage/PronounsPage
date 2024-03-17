@@ -1,5 +1,5 @@
 <template>
-    <section v-if="Object.keys($config.links.academic).length">
+    <section v-if="$config.links.enabled && Object.keys($config.links.academic).length">
         <h2 class="mb-3">
             <Icon v="vial" />
             <T>links.academic.header</T>

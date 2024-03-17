@@ -1,5 +1,5 @@
 <template>
-    <section v-if="$config.links.links.length">
+    <section v-if="$config.links.enabled && $config.links.links.length">
         <h2 class="mb-3">
             <Icon v="bookmark" />
             <T>links.headerLong</T>

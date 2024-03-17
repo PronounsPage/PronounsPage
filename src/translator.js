@@ -1,3 +1,5 @@
+import * as Sentry from '@sentry/browser';
+
 import { deepGet } from './helpers.ts';
 import { listMissingTranslations } from './missingTranslations.ts';
 
@@ -20,7 +22,7 @@ export class Translator {
         const value = deepGet(translations, key);
         if (value === undefined) {
             if (warn) {
-                console.error(`Cannot find translation: ${key}`);
+                Sentry.captureMessage(`Cannot find translation: ${key}`, 'warning');
             }
             if (!base && useFallback) {
                 return this.get(key, warn, true);

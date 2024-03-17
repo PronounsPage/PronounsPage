@@ -18,7 +18,7 @@
                     class="m-1 btn btn-outline-primary border-0 btn-sm"
                     @click="addAccount"
                 >
-                    <Icon v="plus-circle" size="3" />
+                    <Icon v="plus-circle" :size="3" />
                     <p class="mb-0">
                         <T>user.accountSwitch.add</T>
                     </p>
@@ -33,6 +33,7 @@
 
 <script>
 import { mapState } from 'vuex';
+import * as Sentry from '@sentry/vue';
 
 export default {
     props: {
@@ -76,8 +77,8 @@ export default {
                     if (!user || user.username !== username) {
                         this.$removeToken(username);
                     }
-                } catch (e) {
-                    console.error(e);
+                } catch (error) {
+                    Sentry.captureException(error);
                     this.$removeToken(username);
                 }
             }

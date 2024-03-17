@@ -9,7 +9,6 @@ pronouns:
     any: false
     plurals: false
     honorifics: false
-    multiple: true
     null: false
     emoji: false
     mirror: false
@@ -59,7 +58,7 @@ people:
 
 # optional, but would be nice to have
 english:
-    enabled: true
+    enabled: false
     route: 'english'
 
 faq:

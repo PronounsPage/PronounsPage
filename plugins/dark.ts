@@ -1,13 +1,17 @@
-export default {
+import Vue from 'vue';
+
+export type Mode = 'light' | 'dark' | 'automatic';
+
+export default Vue.extend({
     methods: {
-        getMode() {
+        getMode(): Mode {
             if (!process.client) {
                 return 'automatic';
             }
 
-            return localStorage.getItem('mode') || 'automatic';
+            return localStorage.getItem('mode') as Mode | null || 'automatic';
         },
-        detectDark() {
+        detectDark(): boolean {
             if (!process.client) {
                 return false;
             }
@@ -22,14 +26,14 @@ export default {
                     return window.matchMedia('(prefers-color-scheme: dark)').matches;
             }
         },
-        setMode(mode) {
+        setMode(mode: Mode): void {
             if (!process.client) {
                 return;
             }
 
             localStorage.setItem('mode', mode);
         },
-        setIsDark(dark) {
+        setIsDark(dark: boolean): void {
             if (!process.client) {
                 return;
             }
@@ -43,4 +47,4 @@ export default {
             }
         },
     },
-};
+});

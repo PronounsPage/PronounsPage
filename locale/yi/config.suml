@@ -5,7 +5,7 @@ header: true
 
 pronouns:
     enabled: true
-    routes: 'pronouns'
+    route: 'pronouns'
     default: 'ער'
     any: 'any'
     plurals: true

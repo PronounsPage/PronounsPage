@@ -1,6 +1,7 @@
 import nodemailer from 'nodemailer';
 import fs from 'fs';
 import Suml from 'suml';
+import * as Sentry from '@sentry/node';
 import type StreamTransport from 'nodemailer/lib/stream-transport/index.d.ts';
 import type { Readable } from 'stream';
 
@@ -43,7 +44,7 @@ const sendEmail = (
             }
         }
         if (err) {
-            console.error(err);
+            Sentry.captureException(err);
         }
     });
 };

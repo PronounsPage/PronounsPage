@@ -318,7 +318,7 @@ links:
             url: 'https://docs.google.com/document/d/1cJx7R7iagUZp0r2tO6qVFcMGjtwHUbDbiVcfI_SenPI/edit'
             headline: 'Trans Language Bibliography'
             extra: ' – Maintained by UCSB Trans Research in Linguistics Lab'
-    academic: []
+    academic: {}
     mediaGuests:
         -
             icon: 'newspaper'

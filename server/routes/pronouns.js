@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { loadSuml, loadSumlFromBase, loadTsv } from '../loader.ts';
-import { buildPronoun, parsePronouns } from '../../src/buildPronoun.js';
+import { buildPronoun, parsePronouns } from '../../src/buildPronoun.ts';
 import { buildList, handleErrorAsync } from '../../src/helpers.ts';
 import { Example } from '../../src/classes.ts';
 import { caches } from '../../src/cache.js';

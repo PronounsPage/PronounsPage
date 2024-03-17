@@ -1,6 +1,7 @@
-import '../src/dotenv.js';
+import './setup.ts';
 
 import Pageres from 'pageres';
+import * as Sentry from '@sentry/node';
 import isHighLoadTime from './overload.js';
 import dbConnection from './db.ts';
 import allLocales from '../locale/locales.ts';
@@ -58,8 +59,8 @@ const shoot = async (db, mode) => {
             const locale = domainLocaleMap[domain];
             results[`${locale}/${username.replace(/[^A-Za-z0-9.-]/g, '_')}`] = buffer;
         }
-    } catch (e) {
-        console.error(e);
+    } catch (error) {
+        Sentry.captureException(error);
         return;
     }
 

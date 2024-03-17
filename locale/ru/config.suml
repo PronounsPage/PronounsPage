@@ -253,7 +253,7 @@ links:
     recommended: []
     mediaGuests: []
     mediaMentions: []
-    academic: []
+    academic: {}
     zine:
         enabled: false
         route: 'zin'

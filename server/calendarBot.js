@@ -1,9 +1,10 @@
-import '../src/dotenv.js';
+import './setup.ts';
 
 import Twitter from 'twitter';
 import Mastodon from 'mastodon';
 import fetch from 'node-fetch';
 import fs from 'fs';
+import * as Sentry from '@sentry/node';
 import buildLocaleList from '../src/buildLocaleList.ts';
 
 const __dirname = new URL('.', import.meta.url).pathname;
@@ -28,7 +29,7 @@ const publishers = {
 
             return tweetResponse.id_str;
         } catch (error) {
-            console.error(error);
+            Sentry.captureException(error);
         }
     },
     async mastodon(tweet, image, previousId, locale) {
@@ -47,7 +48,7 @@ const publishers = {
                 console.log(mediaResponse);
                 mediaIds.push(mediaResponse.data.id);
             } catch (error) {
-                console.error(error);
+                Sentry.captureException(error);
             }
         }
 
@@ -62,7 +63,7 @@ const publishers = {
             console.log(tweetResponse.data);
             return tweetResponse.data.id;
         } catch (error) {
-            console.error(error);
+            Sentry.captureException(error);
         }
     },
 };
@@ -106,8 +107,8 @@ const lastPostId = {};
                 console.log(postId);
                 lastPostId[publisher] = postId;
             }
-        } catch (e) {
-            console.error(e);
+        } catch (error) {
+            Sentry.captureException(error);
         }
     }
 })();

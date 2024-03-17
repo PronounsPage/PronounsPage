@@ -10,29 +10,46 @@
     <span v-else :class="[`fa${iconSet}`, `fa-${icon}`, 'fa-fw', hover ? 'fa-hover' : '']" :style="`font-size: ${size}em`"></span>
 </template>
 
-<script>
-export default {
+<script lang="ts">
+import Vue from 'vue';
+import type { PropType } from 'vue';
+
+const buildQueue = (v: string | string[]): { value: string, fallbacks: string[] } => {
+    let values = Array.isArray(v) ? v : [v];
+    values = values.filter((x) => !!x);
+
+    if (!values.length) {
+        values = ['spacer'];
+    }
+
+    return {
+        value: values.shift()!,
+        fallbacks: values,
+    };
+};
+
+export default Vue.extend({
     props: {
-        v: { required: true },
-        set: { default: 'l' },
-        size: { default: 1 },
+        v: { required: true, type: [String, Array] as PropType<string | string[]> },
+        set: { default: 'l', type: String as PropType<'l' | 's' | 'b'> },
+        size: { default: 1, type: Number },
         inverse: { type: Boolean },
         hover: { type: Boolean },
     },
     data() {
-        return this.buildQueue(this.v);
+        return buildQueue(this.v);
     },
     computed: {
-        valueParts() {
+        valueParts(): string[] {
             return this.value.split(':');
         },
-        icon() {
+        icon(): string {
             return this.valueParts[this.valueParts.length - 1];
         },
-        iconSet() {
+        iconSet(): string {
             return this.valueParts.length > 1 ? this.valueParts[0] : this.set;
         },
-        iconSource() {
+        iconSource(): string | null {
             if (this.value.startsWith('https://')) {
                 return this.value;
             }
@@ -47,35 +64,22 @@ export default {
     },
     watch: {
         v(v) {
-            const { value, fallback } = this.buildQueue(v);
+            const { value, fallbacks } = buildQueue(v);
 
             this.value = value;
-            this.fallback = fallback;
+            this.fallbacks = fallbacks;
         },
     },
     methods: {
-        buildQueue(v) {
-            let values = Array.isArray(v) ? v : [v];
-            values = values.filter((x) => !!x);
-
-            if (!values.length) {
-                values = ['spacer'];
-            }
-
-            return {
-                value: values.shift(),
-                fallbacks: values,
-            };
-        },
         fallBack() {
             if (!this.fallbacks.length) {
                 return;
             }
 
-            this.value = this.fallbacks.shift();
+            this.value = this.fallbacks.shift()!;
         },
     },
-};
+});
 </script>
 
 <style lang="scss">
