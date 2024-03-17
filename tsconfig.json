@@ -22,6 +22,7 @@
             "@nuxtjs/axios",
             "@nuxtjs/sentry",
             "@types/node",
+            "cookie-universal-nuxt",
             "vue-plausible"
         ]
     },
