@@ -7,7 +7,7 @@ const mainPlusDetails = (dict, wide) => (_, keys, content) => {
     if (keys === undefined) {
         selectedDict = dict;
     } else {
-        for (let key of keys.substring(1).split(',')) {
+        for (const key of keys.substring(1).split(',')) {
             selectedDict[key] = dict[key];
         }
     }
@@ -150,7 +150,9 @@ export default async function parseMarkdown(markdown, translator) {
     content = content.replace(/{table_of_contents}/g, generateToC(content, translator));
 
     content = content.replace(/{optional}(.+?){\/optional}/gms, (_, content) => {
-        if (content.includes('badge bg-danger')) { return ''; }
+        if (content.includes('badge bg-danger')) {
+            return '';
+        }
         return content;
     });
 
