@@ -1,76 +1,27 @@
 import * as Sentry from '@sentry/vue';
 import type { Plugin } from '@nuxt/types';
-import type Plausible from 'plausible-tracker';
-
-interface PlausibleContext {
-    plausible: ReturnType<typeof Plausible>;
-    to: URL;
-    from: URL;
-}
-
-const defaultHandler = ({ plausible, to }: PlausibleContext): void => {
-    console.debug('[analytics] Tracking default handler: %O', to);
-    plausible.trackPageview({
-        url: to.toString(),
-    });
-};
-
-const redact = (
-    redactor: (v: URL) => URL,
-    base: (ctx: PlausibleContext) => void = defaultHandler,
-): (ctx: PlausibleContext) => void => {
-    return (ctx) => base({
-        ...ctx,
-        to: redactor(ctx.to),
-    });
-};
-
-interface TrackerOverride {
-    test(path: string): boolean;
-    handling(ctx: PlausibleContext): void;
-}
 
 const USER_AT = /^\/@.+/;
 const USER_SUBPAGE = /^\/(u|card)\/.*/;
 
-const TRACKER_OVERRIDES: TrackerOverride[] = [
-    {
-        test(v: string): boolean {
-            return USER_AT.test(v) || USER_SUBPAGE.test(v);
-        },
-        handling: redact((v: URL): URL => {
-            let pathname = v.pathname;
-            if (USER_AT.test(pathname)) {
-                pathname = pathname.replace(USER_AT, '/@--redacted--');
-            }
-            if (USER_SUBPAGE.test(pathname)) {
-                pathname = pathname.replace(USER_SUBPAGE, '/$1/--redacted--');
-            }
-            v.pathname = pathname;
-            return v;
-        }),
-    },
-];
+export const normalizeUrl = (page: URL): URL => {
+    if (USER_AT.test(page.pathname)) {
+        page.pathname = page.pathname.replace(USER_AT, '/@--redacted--');
+    }
+    if (USER_SUBPAGE.test(page.pathname)) {
+        page.pathname = page.pathname.replace(USER_SUBPAGE, '/$1/--redacted--');
+    }
+    page.hash = '';
+    return page;
+};
 
 const plugin: Plugin = ({ app }) => {
-    const plausible = app.$plausible;
-
-    app.router?.afterEach((to, from) => {
-        let handler = defaultHandler;
-        for (const trackerOverride of TRACKER_OVERRIDES) {
-            if (!trackerOverride.test(to.fullPath)) {
-                continue;
-            }
-            handler = trackerOverride.handling;
-            break;
-        }
-
-        // console.log("[analytics] Tracking pageview")
+    app.router?.afterEach((to) => {
         try {
-            handler({
-                plausible,
-                to: new URL(to.fullPath, window.location.href),
-                from: new URL(from.fullPath, window.location.href),
+            const url = normalizeUrl(new URL(to.fullPath, window.location.href));
+            console.debug('[analytics] tracking page view:', url.toString());
+            app.$plausible.trackPageview({
+                url: url.toString(),
             });
         } catch (error) {
             Sentry.captureException(error);
