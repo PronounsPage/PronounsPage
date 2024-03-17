@@ -21,7 +21,8 @@
             "@nuxt/typescript-build",
             "@nuxtjs/axios",
             "@nuxtjs/sentry",
-            "@types/node"
+            "@types/node",
+            "vue-plausible"
         ]
     },
     "exclude": [

@@ -167,12 +167,12 @@ const nuxtConfig: NuxtConfig = {
     ],
     plugins: [
         { src: '~/plugins/polyfill.ts', mode: 'client' },
-        { src: '~/plugins/axios.js' },
+        { src: '~/plugins/axios.ts' },
         { src: '~/plugins/globals.ts' },
         { src: '~/plugins/auth.ts' },
-        { src: '~/plugins/datepicker.js', mode: 'client' },
-        { src: '~/plugins/track.js', mode: 'client' },
-        { src: '~/plugins/browserDetect.js' },
+        { src: '~/plugins/datepicker.ts', mode: 'client' },
+        { src: '~/plugins/track.ts', mode: 'client' },
+        { src: '~/plugins/browserDetect.ts' },
     ],
     components: true,
     buildModules: [

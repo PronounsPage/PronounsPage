@@ -1,32 +1,44 @@
 import * as Sentry from '@sentry/vue';
+import type { Plugin } from '@nuxt/types';
+import type Plausible from 'plausible-tracker';
 
-function defaultHandler({ plausible, to }) {
+interface PlausibleContext {
+    plausible: ReturnType<typeof Plausible>;
+    to: URL;
+    from: URL;
+}
+
+const defaultHandler = ({ plausible, to }: PlausibleContext): void => {
     console.debug('[analytics] Tracking default handler: %O', to);
     plausible.trackPageview({
         url: to.toString(),
     });
-}
-/**
- * @param {(value: URL) => URL} redactor
- * @param {(ctx) => void} base
- * @return {(ctx) => void}
- */
-function redact(redactor, base = defaultHandler) {
+};
+
+const redact = (
+    redactor: (v: URL) => URL,
+    base: (ctx: PlausibleContext) => void = defaultHandler,
+): (ctx: PlausibleContext) => void => {
     return (ctx) => base({
         ...ctx,
         to: redactor(ctx.to),
     });
+};
+
+interface TrackerOverride {
+    test(path: string): boolean;
+    handling(ctx: PlausibleContext): void;
 }
 
 const USER_AT = /^\/@.+/;
 const USER_SUBPAGE = /^\/(u|card)\/.*/;
 
-const TRACKER_OVERRIDES = [
+const TRACKER_OVERRIDES: TrackerOverride[] = [
     {
-        test(v) {
+        test(v: string): boolean {
             return USER_AT.test(v) || USER_SUBPAGE.test(v);
         },
-        handling: redact((v) => {
+        handling: redact((v: URL): URL => {
             let pathname = v.pathname;
             if (USER_AT.test(pathname)) {
                 pathname = pathname.replace(USER_AT, '/@--redacted--');
@@ -40,24 +52,16 @@ const TRACKER_OVERRIDES = [
     },
 ];
 
-export const plugin = function ({ app }) {
+const plugin: Plugin = ({ app }) => {
     const plausible = app.$plausible;
 
-    app.router.afterEach((to, from) => {
+    app.router?.afterEach((to, from) => {
         let handler = defaultHandler;
         for (const trackerOverride of TRACKER_OVERRIDES) {
             if (!trackerOverride.test(to.fullPath)) {
                 continue;
             }
-
-            if (trackerOverride.handling === false) {
-                // console.debug("[analytics] Page is blocked from tracking");
-                return;
-            } else if (typeof trackerOverride.handling === 'function') {
-                handler = trackerOverride.handling;
-            } else {
-                throw new Error('Tracking override handling is invalid');
-            }
+            handler = trackerOverride.handling;
             break;
         }
 
