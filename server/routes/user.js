@@ -18,7 +18,7 @@ import copyAvatar from '../avatarCopy.js';
 import { usernameRegex, usernameUnsafeRegex } from '../../src/username.ts';
 const config = loadSuml('config');
 import auditLog from '../audit.ts';
-import {CacheObject} from "../../src/cache.js";
+import { CacheObject } from '../../src/cache.js';
 
 export const normalise = (s) => s.trim().toLowerCase();
 
