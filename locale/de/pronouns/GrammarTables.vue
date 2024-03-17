@@ -33,8 +33,9 @@
                             </th>
                             <template v-if="grammarTable.rowHeaderCount >= 2">
                                 <th class="pe-0">
-                                    <Tooltip v-if="variant.name" :text="variant.name">
-                                        <Icon :v="variant.icon" />
+                                    <Tooltip v-if="variant.name" class="text-nowrap" :text="variant.name">
+                                        {{ variant.numerus === 'singular' ? '⋅' : '⁖' }}
+                                        <Icon v-if="variant.icon" :v="variant.icon" />
                                     </Tooltip>
                                 </th>
                                 <th class="ps-0">
@@ -61,22 +62,43 @@ import Vue from 'vue';
 import type { PropType } from 'vue';
 import type { Pronoun } from '../../../src/classes.ts';
 
+interface Declension {
+    name: string;
+    numerus: 'singular' | 'plural';
+    icon?: string;
+    abbreviation: string;
+}
+
 const cases = ['n', 'g', 'd', 'a'];
-const genders = [
+const declensions: Declension[] = [
     {
-        name: 'Femininum',
+        name: 'Singular Femininum',
+        numerus: 'singular',
         icon: 'venus',
         abbreviation: 'f',
     },
     {
-        name: 'Maskulinum',
+        name: 'Singular Maskulinum',
+        numerus: 'singular',
         icon: 'mars',
         abbreviation: 'm',
     },
     {
-        name: 'Neutrum',
+        name: 'Singular Neutrum',
+        numerus: 'singular',
         icon: 'neutrum',
         abbreviation: 'n',
+    },
+    {
+        name: 'Singular neutral',
+        numerus: 'singular',
+        icon: 'neuter',
+        abbreviation: 'x',
+    },
+    {
+        name: 'Plural',
+        numerus: 'plural',
+        abbreviation: 'pl',
     },
 ];
 
@@ -103,7 +125,7 @@ const grammarTableDefinitions: Record<'simple' | 'comprehensive', GrammarTableDe
                 short: 'N',
             },
             {
-                name: 'Possessivartikel',
+                name: 'Possessiv',
                 short: 'P',
             },
             {
@@ -117,7 +139,7 @@ const grammarTableDefinitions: Record<'simple' | 'comprehensive', GrammarTableDe
         ],
         sections: [
             {
-                morphemes: ['pronoun_n', 'possessive_m_n', 'pronoun_d', 'pronoun_a'],
+                morphemes: ['pronoun_n', 'possessive_determiner_m_n', 'pronoun_d', 'pronoun_a'],
             },
         ],
     },
@@ -157,8 +179,18 @@ const grammarTableDefinitions: Record<'simple' | 'comprehensive', GrammarTableDe
                     short: 'Possessivart.',
                 },
                 morphemes: {
-                    base: 'possessive',
-                    type: 'gender-with-case',
+                    base: 'possessive_determiner',
+                    type: 'declension-with-case',
+                },
+            },
+            {
+                header: {
+                    name: 'Possessivpronomen',
+                    short: 'Possessivp.',
+                },
+                morphemes: {
+                    base: 'possessive_pronoun',
+                    type: 'declension-with-case',
                 },
             },
             {
@@ -202,6 +234,7 @@ interface Section {
 
 interface PronounVariant {
     name?: string;
+    numerus?: 'singular' | 'plural';
     icon?: string;
     morphemes: string[];
 }
@@ -214,11 +247,12 @@ const expandMorphemesForSection = (sectionMorphemes: SectionDefinition['morpheme
         switch (sectionMorphemes.type) {
             case 'case':
                 return [{ morphemes: morphemesByCase(morphemeBase) }];
-            case 'gender-with-case':
-                return genders.map((gender) => ({
-                    name: gender.name,
-                    icon: gender.icon,
-                    morphemes: morphemesByCase(`${morphemeBase}_${gender.abbreviation}`),
+            case 'declension-with-case':
+                return declensions.map((declension) => ({
+                    name: declension.name,
+                    numerus: declension.numerus,
+                    icon: declension.icon,
+                    morphemes: morphemesByCase(`${morphemeBase}_${declension.abbreviation}`),
                 }));
             default:
                 throw new Error(`variant type ${sectionMorphemes.type} is unknown`);

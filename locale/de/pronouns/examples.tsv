@@ -1,11 +1,12 @@
 singular	plural	isHonorific	comprehensive
 {'pronoun_n} ist so süß.	{'pronoun_n} sind so süß.	FALSE	FALSE
-Ist das {possessive_m_n} Hund?		FALSE	FALSE
-Heute hat {pronoun_n} {possessive_m_a} Apfel, {possessive_f_a} Birne und {possessive_n_a} Törtchen dabei.	Heute haben {pronoun_n} {possessive_m_a} Apfel, {possessive_f_a} Birne und {possessive_n_a} Törtchen dabei.	FALSE	TRUE
-{'possessive_n_n} Kaninchen spielt mit {possessive_m_d} Hund.		FALSE	TRUE
-Meine Lieblingsfarbe ist violett, {possessive_f_n} ist gelb.		FALSE	TRUE
+Ist das {possessive_determiner_m_n} Hund?		FALSE	FALSE
+Heute hat {pronoun_n} {possessive_determiner_m_a} Apfel, {possessive_determiner_f_a} Birne und {possessive_determiner_n_a} Törtchen dabei.	Heute haben {pronoun_n} {possessive_determiner_m_a} Apfel, {possessive_determiner_f_a} Birne und {possessive_determiner_n_a} Törtchen dabei.	FALSE	TRUE
+{'possessive_determiner_n_n} Kaninchen spielt mit {possessive_determiner_m_d} Hund.		FALSE	TRUE
+Meine Lieblingsfarbe ist violett, {possessive_pronoun_f_n} ist gelb.		FALSE	TRUE
+Dieses Haus ist recht alt, während {possessive_pronoun_n_n} gerade renoviert wurde.		FALSE	TRUE
 Wir freuen uns {pronoun_g}.		FALSE	TRUE
 Ich bin {pronoun_d} erst kürzlich begegnet.		FALSE	FALSE
 Ich verstehe {pronoun_a} so gut.		FALSE	FALSE
 {'relative_n} Einzige, {relative_a} ich kenne, {relative_d} wir noch einen Gefallen schulden.	{'relative_n} Einzigen, {relative_a} ich kenne, {relative_d} wir noch einen Gefallen schulden.	FALSE	TRUE
-{'demonstrative_n} Studierende kennt alle Lösungen {possessive_f_g} Übungsaufgabe.	{'demonstrative_n} Studierende kennen alle Lösungen {possessive_f_g} Übungsaufgabe.	FALSE	TRUE
+{'demonstrative_n} Studierende kennt alle Lösungen {possessive_determiner_f_g} Übungsaufgabe.	{'demonstrative_n} Studierende kennen alle Lösungen {possessive_determiner_f_g} Übungsaufgabe.	FALSE	TRUE
