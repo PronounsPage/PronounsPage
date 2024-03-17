@@ -2,13 +2,22 @@ let jsons = undefined;
 let census_groups = {};
 let census_comparisons = {};
 
-const mainPlusDetails = (dict, wide) => (_, content) => {
+const mainPlusDetails = (dict, wide) => (_, keys, content) => {
+    let selectedDict = {};
+    if (keys === undefined) {
+        selectedDict = dict;
+    } else {
+        for (let key of keys.substring(1).split(',')) {
+            selectedDict[key] = dict[key];
+        }
+    }
+
     return `
         <div class="${wide ? 'wide-escape' : ''}">
             <p>${content.replace(/%group%/g, 'general').replace(/<iframe class="graph" /g, '<iframe class="graph border" ')}</p>${
-    Object.keys(dict).map((group) => `
-                <details class="border mb-3">
-                    <summary class="bg-light px-2 py-1" onclick="this.parentElement.querySelector('iframe.graph').contentDocument.location.reload()">${dict[group]}</summary>
+    Object.keys(selectedDict).map((group) => `
+                <details class="border mb-3" open>
+                    <summary class="bg-light px-2 py-1" onclick="this.parentElement.querySelector('iframe.graph').contentDocument.location.reload()">${selectedDict[group]}</summary>
                     <div class="border-top p-md-3 bg-white">${content.replace(/%group%/g, group)}</div>
                 </details>`)
         .join('\n')
@@ -106,7 +115,7 @@ export default async function parseMarkdown(markdown, translator) {
             .replace(/<table>/g, '<div class="table-responsive"><table class="table table-striped small">')
             .replace(/<\/table>/g, '</table></div>')
             .replace(/<a href="http/g, '<a target="_blank" rel="noopener" href="http')
-            .replace(/<p>{details=(.+?)}<\/p>(.+?)<p>{\/details}<\/p>/gms, '<details class="border mb-3"><summary class="bg-light p-3">$1</summary><div class="border-top p-3 bg-white">$2</div></details>')
+            .replace(/<p>{details=(.+?)}<\/p>(.+?)<p>{\/details}<\/p>/gms, '<details open class="border mb-3"><summary class="bg-light p-3">$1</summary><div class="border-top p-3 bg-white">$2</div></details>')
             .replace(/<img (.*?)>/g, (_, attrs) => {
                 let classNames = 'border';
                 const m = attrs.match(/alt="\{(.*)\}/);
@@ -128,9 +137,8 @@ export default async function parseMarkdown(markdown, translator) {
                 census_comparisons = JSON.parse(value.replace(/&quot;/g, '"'));
                 return '';
             })
-
-            .replace(/<p>{census_groups}<\/p>(.+?)<p>{\/census_groups}<\/p>/gms, mainPlusDetails(census_groups, false))
-            .replace(/<p>{census_comparisons}<\/p>(.+?)<p>{\/census_comparisons}<\/p>/gms, mainPlusDetails(census_comparisons, true))
+            .replace(/<p>{census_groups(:.+?)?}<\/p>(.+?)<p>{\/census_groups}<\/p>/gms, mainPlusDetails(census_groups, false))
+            .replace(/<p>{census_comparisons(:.+?)?}<\/p>(.+?)<p>{\/census_comparisons}<\/p>/gms, mainPlusDetails(census_comparisons, true))
 
             .replace(/{json=([^=}]+)=([^=}]+)}/g, fetchJson)
             .replace(/<h1 id="🏳️🌈-/g, '<h1 id="') // license header
@@ -140,6 +148,11 @@ export default async function parseMarkdown(markdown, translator) {
     }</div>`;
 
     content = content.replace(/{table_of_contents}/g, generateToC(content, translator));
+
+    content = content.replace(/{optional}(.+?){\/optional}/gms, (_, content) => {
+        if (content.includes('badge bg-danger')) { return ''; }
+        return content;
+    });
 
     const titleMatch = content.match('<h1[^>]*>(.+?)</h1>');
     const title = titleMatch ? titleMatch[1] : null;
