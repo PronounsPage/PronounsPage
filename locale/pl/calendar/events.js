@@ -85,6 +85,7 @@ export default [
 
     // marsze 2024
     new Event('Parada Równości w Warszawie', 'LGBTQ', 6, dayYear(15, 2024), EventLevel.Day),
+    new Event('Parada Równości w Warszawie', 'LGBTQ', 6, dayYear(22, 2024), EventLevel.Day),
 
     // --- dynamic date ---
 
