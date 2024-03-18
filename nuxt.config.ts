@@ -222,6 +222,9 @@ const nuxtConfig: NuxtConfig = {
     sentry: {
         tracing: {
             tracesSampleRate: 0.1,
+            browserTracing: {
+                enableInp: true,
+            },
         },
         publishRelease: {
             telemetry: false,
