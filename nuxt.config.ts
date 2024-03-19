@@ -263,7 +263,10 @@ const nuxtConfig: NuxtConfig = {
                 // filter out exceptions originating from third party
                 for (const exception of event.exception?.values || []) {
                     for (const frame of exception.stacktrace?.frames || []) {
-                        if (denyUrls.some((denyUrl) => frame.abs_path?.startsWith(denyUrl))) {
+                        const originatingFromThirdParty = denyUrls.some((denyUrl) => {
+                            return frame.abs_path?.startsWith(denyUrl) || frame.filename?.startsWith(denyUrl);
+                        });
+                        if (originatingFromThirdParty) {
                             return null;
                         }
                     }
@@ -272,13 +275,6 @@ const nuxtConfig: NuxtConfig = {
                 // do not send user information as Sentry somehow automatically detects username, email and user id
                 // https://docs.sentry.io/platforms/javascript/data-management/sensitive-data/
                 delete event.user;
-
-                // temporarily add the event data as breadcrumb to show original event information
-                event.breadcrumbs?.push({
-                    category: 'sentry.troubleshoot',
-                    level: 'debug',
-                    message: JSON.stringify(event),
-                });
 
                 return event;
             },
