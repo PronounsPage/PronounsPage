@@ -1,10 +1,9 @@
 import Vue from 'vue';
 import type { JwtPayload } from 'jsonwebtoken';
-import type { Store } from 'vuex';
+import type { Plugin } from '@nuxt/types';
 import { isGranted, parseUserJwt } from '../src/helpers.ts';
 import cookieSettings from '../src/cookieSettings.ts';
 import type { User } from '../src/user.ts';
-import type { RootState } from '../store/index.ts';
 
 declare module 'vue/types/vue' {
     interface Vue {
@@ -16,7 +15,7 @@ declare module 'vue/types/vue' {
     }
 }
 
-export default ({ app, store }: { app: Vue, store: Store<RootState> }): void => {
+const plugin: Plugin = ({ app, store }) => {
     const token = app.$cookies.get('token');
     if (token) {
         store.commit('setToken', token);
@@ -95,3 +94,5 @@ export default ({ app, store }: { app: Vue, store: Store<RootState> }): void => 
         saveAccounts(accounts);
     };
 };
+
+export default plugin;

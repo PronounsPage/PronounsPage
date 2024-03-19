@@ -1,9 +1,11 @@
+import type { Plugin } from '@nuxt/types';
+
 const SAFARI_REGEX = /^((?!chrome|android).)*safari/i;
 
-export default ({ req }, inject) => {
+const plugin: Plugin = ({ req }, inject) => {
     inject('isSafari', () => {
         if (process.server && req) {
-            return SAFARI_REGEX.test(req.headers['user-agent']);
+            return SAFARI_REGEX.test(req.headers['user-agent']!);
         }
 
         if (process.client) {
@@ -13,3 +15,5 @@ export default ({ req }, inject) => {
         return false;
     });
 };
+
+export default plugin;

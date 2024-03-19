@@ -167,12 +167,12 @@ const nuxtConfig: NuxtConfig = {
     ],
     plugins: [
         { src: '~/plugins/polyfill.ts', mode: 'client' },
-        { src: '~/plugins/axios.js' },
+        { src: '~/plugins/axios.ts' },
         { src: '~/plugins/globals.ts' },
         { src: '~/plugins/auth.ts' },
-        { src: '~/plugins/datepicker.js', mode: 'client' },
-        { src: '~/plugins/track.js', mode: 'client' },
-        { src: '~/plugins/browserDetect.js' },
+        { src: '~/plugins/datepicker.ts', mode: 'client' },
+        { src: '~/plugins/track.ts', mode: 'client' },
+        { src: '~/plugins/browserDetect.ts' },
     ],
     components: true,
     buildModules: [
@@ -222,6 +222,9 @@ const nuxtConfig: NuxtConfig = {
     sentry: {
         tracing: {
             tracesSampleRate: 0.1,
+            browserTracing: {
+                enableInp: true,
+            },
         },
         publishRelease: {
             telemetry: false,
@@ -269,6 +272,14 @@ const nuxtConfig: NuxtConfig = {
                 // do not send user information as Sentry somehow automatically detects username, email and user id
                 // https://docs.sentry.io/platforms/javascript/data-management/sensitive-data/
                 delete event.user;
+
+                // temporarily add the event data as breadcrumb to show original event information
+                event.breadcrumbs?.push({
+                    category: 'sentry.troubleshoot',
+                    level: 'debug',
+                    message: JSON.stringify(event),
+                });
+
                 return event;
             },
             beforeSendTransaction(event) {

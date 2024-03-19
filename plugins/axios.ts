@@ -1,4 +1,6 @@
-export default function ({ $axios, app }) {
+import type { Plugin } from '@nuxt/types';
+
+const plugin: Plugin = ({ $axios, app }) => {
     $axios.onRequest((config) => {
         const token = app.$csrfToken();
 
@@ -8,4 +10,6 @@ export default function ({ $axios, app }) {
 
         return config;
     });
-}
+};
+
+export default plugin;

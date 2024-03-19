@@ -21,7 +21,9 @@
             "@nuxt/typescript-build",
             "@nuxtjs/axios",
             "@nuxtjs/sentry",
-            "@types/node"
+            "@types/node",
+            "cookie-universal-nuxt",
+            "vue-plausible"
         ]
     },
     "exclude": [
