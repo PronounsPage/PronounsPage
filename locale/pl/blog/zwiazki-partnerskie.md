@@ -38,7 +38,9 @@ Tutaj mały drobiazg: catering był w całości wegetariański, w większości w
 
 — Anna Tess Gołębiowska (ono/jego)
 
+<!--
 <a href="TODO" target="_blank" rel="noopener" class="btn btn-outline-primary d-block-force my-5">
     <span class="fal fa-file"></span>
     Nasze wybrane postulaty (PDF)
 </a>
+-->
