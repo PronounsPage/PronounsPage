@@ -39,13 +39,16 @@ Tutaj mały drobiazg: catering był w całości wegetariański, w większości w
 — Anna Tess Gołębiowska (ono/jego)
 
 {gallery={
-    "/img-local/blog/kprm-konsultacje-1.jpg": "! Tess i Ali Kopacz (on/jego) z <a href=https://allmylinks.com/queer-ali target=_blank rel=noopener>kolektywu Równoważni_k</a>",
+    "/img-local/blog/kprm-konsultacje-1.jpg": "! Tess i Ali Kopacz (on/jego) z kolektywu Równoważni_k",
     "/img-local/blog/kprm-konsultacje-2.jpg": "! Lu Olszewski (ona/jej) z niebinarnosc.pl, Katarzyna Kotula i Tess",
     "/img-local/blog/kprm-konsultacje-3.jpg": "! Ministra Joanna Knapińska z Rządowego Centrum Legislacji",
     "/img-local/blog/kprm-konsultacje-4.jpg": "! Przed Kancelarią Prezesa Rady Ministrów",
 }}
 
 <!--
+TODO
+https://allmylinks.com/queer-ali
+
 <a href="TODO" target="_blank" rel="noopener" class="btn btn-outline-primary d-block-force my-5">
     <span class="fal fa-file"></span>
     Nasze wybrane postulaty (PDF)
