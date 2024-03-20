@@ -2483,6 +2483,11 @@ links:
             quote: >
                 Na stronie staramy się korzystać z języka neutralnego płciowo według wskazówek opracowanych
                 przez autorza strony zaimki.pl (jeżeli koncept jest dla ciebie nowy, zachęcamy cię do zapoznania się z nim na ich stronie).
+        -
+            icon: 'play-circle'
+            url: 'https://fakty.tvn24.pl/zobacz-fakty/historyczne-spotkanie-w-sprawie-zwiazkow-partnerskich-fakt-ze-zostalismy-wysluchani-to-jest-duza-zmiana-st7828970'
+            headline: '"Historyczne spotkanie" w sprawie związków partnerskich. "Fakt, że zostaliśmy wysłuchani, to jest duża zmiana"'
+            extra: ' – <strong>Fakty TVN24</strong>'
     recommended:
         -
             icon: 'isjp.svg'
