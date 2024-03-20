@@ -100,11 +100,18 @@ const generateToC = (content, translator) => (_) => {
 const generateGallery = (_, itemsString) => {
     const items = JSON.parse(`{${itemsString.replace(/&quot;/g, '"').replace(/,\s*$/, '')}}`);
 
+    const label = (alt) => {
+        if (!alt.startsWith('! ')) { return ''; }
+
+        return `<p class="small mt-2">${alt.substring(2)}</p>`;
+    }
+
     const cells = Object.entries(items).map(([src, alt]) => `
         <div class="col-6 col-lg-4 columnist-column mb-3">
             <a href="${src}" target="_blank" rel="noopener">
-                <img src="${src}" alt="${alt}"/>
+                <img src="${src}" alt="${alt.startsWith('! ') ? alt.substring(2) : alt}"/>
             </a>
+            ${label(alt)}
         </div>
     `);
 
