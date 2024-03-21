@@ -24,49 +24,49 @@ graphHead = '''
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500&display=swap" rel="stylesheet">
 '''
 
-def extractQuestion(
+def extract_question(
         df: pd.DataFrame,
-        questionNumber: int,
-        includeAnswers: bool = True,
-        includeAggregates: bool = False,
-        removeUnderscores: bool = True
+        question_number: int,
+        include_answers: bool = True,
+        include_aggregates: bool = False,
+        remove_underscores: bool = True
     ) -> pd.Series:
-    print('Extracting question', questionNumber)
-    questionDf = df.filter(regex='^%s_%s(?!_writein)' % (
-        questionNumber,
-        ('' if includeAnswers else 'aggr_') if includeAggregates else '(?!aggr)'
+    print('Extracting question', question_number)
+    question_df = df.filter(regex='^%s_%s(?!_writein)' % (
+        question_number,
+        ('' if include_answers else 'aggr_') if include_aggregates else '(?!aggr)'
     ))
-    questionDf.columns = [
-        c[len(str(questionNumber)) + 1:]
+    question_df.columns = [
+        c[len(str(question_number)) + 1:]
             .replace('aggr_', 'łącznie: ')
-            .replace('_', ' ' if removeUnderscores else '_')
+            .replace('_', ' ' if remove_underscores else '_')
             .replace('łącznie: trans_', 'łącznie: trans*')
-        for c in questionDf.columns
+        for c in question_df.columns
     ]
-    questionDf = questionDf.sum()
-    questionDf = questionDf.apply(lambda x: round(100 * x / len(df), 1))
+    question_df = question_df.sum()
+    question_df = question_df.apply(lambda x: round(100 * x / len(df), 1))
 
-    return questionDf
+    return question_df
 
 
-def extractQuestionSingle(
+def extract_question_single(
         df: pd.DataFrame,
-        questionNumber: int,
-        includeAnswers: bool = True,
-        includeAggregates: bool = False
+        question_number: int,
+        include_answers: bool = True,
+        include_aggregates: bool = False
     ) -> pd.Series:
-    print('Extracting question', questionNumber)
-    questionDf = df.filter(regex='^%s_%s(?!_writein)' % (
-        questionNumber,
-        ('' if includeAnswers else 'aggr_') if includeAggregates else '(?!aggr)'
+    print('Extracting question', question_number)
+    question_df = df.filter(regex='^%s_%s(?!_writein)' % (
+        question_number,
+        ('' if include_answers else 'aggr_') if include_aggregates else '(?!aggr)'
     ))
-    questionDf = questionDf.groupby(f'{questionNumber}_')[f'{questionNumber}_'].count()
-    questionDf = questionDf.apply(lambda x: round(100 * x / len(df), 1))
+    question_df = question_df.groupby(f'{question_number}_')[f'{question_number}_'].count()
+    question_df = question_df.apply(lambda x: round(100 * x / len(df), 1))
 
-    return questionDf
+    return question_df
 
 
-def renameIndex(data: Union[pd.DataFrame, pd.Series], new_index: List[str]) -> Union[pd.DataFrame, pd.Series]:
+def rename_index(data: Union[pd.DataFrame, pd.Series], new_index: List[str]) -> Union[pd.DataFrame, pd.Series]:
     if type(data) is pd.Series:
         data = data.copy()
         data.columns = new_index
@@ -76,7 +76,7 @@ def renameIndex(data: Union[pd.DataFrame, pd.Series], new_index: List[str]) -> U
     return data.set_axis(labels=new_index, axis=0)
 
 
-def generateBar(
+def generate_graph(
         data: Union[pd.DataFrame, pd.Series],
         group: str,
         name: str,
@@ -87,10 +87,10 @@ def generateBar(
     is_multi = type(data) is pd.DataFrame and len(data.columns) > 1
 
     if all([type(c) is str and c.startswith('łącznie: ') for c in data.index]):
-        data = renameIndex(data, [c.replace('łącznie: ', '') for c in data.index])
+        data = rename_index(data, [c.replace('łącznie: ', '') for c in data.index])
 
     if 'nic, używam imienia nadanego mi przez rodziców' in data.index:
-        data = renameIndex(data, [
+        data = rename_index(data, [
             'nadane – ale przeciwna płeć',
             'nadane – ale wersja unisex',
             'nadane – bez zmian',
@@ -105,6 +105,7 @@ def generateBar(
         barmode='group',
         template='plotly_white',
     )
+
     fig.update_layout(
         showlegend=is_multi,
         legend=dict(orientation='h', yanchor='bottom', y=1.02, xanchor='right', x=1, title=''),
@@ -123,6 +124,7 @@ def generateBar(
             hovertemplate='%{x}<br>%{y:.2f}%' + ('<br>%{meta}' if is_multi else '') + '<extra></extra>',
             meta=trace.offsetgroup,
             hoverlabel_font=dict(family=fontFamily, size=12),
+            visible='legendonly' if trace.name == 'Ogół' else True,
         )
 
     file_path = outputDir / group / (name + '.html')
@@ -138,14 +140,16 @@ def percent(value: int, size: int, precision: int = 2) -> float:
     return round(100 * value / size, precision)
 
 
-def ensureEmptyDir(dir: Path) -> Path:
+def ensure_empty_dir(dir: Path) -> Path:
     if os.path.exists(dir):
         shutil.rmtree(dir)
     os.makedirs(dir, exist_ok=True)
 
+    return dir
+
 
 def analyse(group: str, df: pd.DataFrame, echo: bool = False, diffs: List[int] = None):
-    ensureEmptyDir(outputDir / group)
+    ensure_empty_dir(outputDir / group)
 
     df_plural = df[df['7_aggr_mnogie'] == 1]
     df_neuter = df[df['7_rodzaj neutralny'] == 1]
@@ -154,45 +158,49 @@ def analyse(group: str, df: pd.DataFrame, echo: bool = False, diffs: List[int] =
         'size': len(df),
         'size_plural': len(df_plural),
         'size_neuter': len(df_neuter),
-        'age': pd.Series(buildAgesHistogram(df)),
+        'age': pd.Series(build_ages_histogram(df)),
         'ageStats': {
             'avg': round(df['age'].mean(), 1),
             'median': round(df['age'].median(), 1),
             'std': round(df['age'].std(), 1),
-            'under_30': percent(len(df[df['age'] < 30]), len(df)),
             'adults': percent(len(df[df['age'] >= 18]), len(df)),
-            'over_30': percent(len(df[df['age'] >= 30]), len(df)),
-            'under_30_count': len(df[df['age'] < 30]),
             'adults_count': len(df[df['age'] >= 18]),
+            'under_30': percent(len(df[df['age'] < 30]), len(df)),
+            'under_30_count': len(df[df['age'] < 30]),
+            'over_30': percent(len(df[df['age'] >= 30]), len(df)),
             'over_30_count': len(df[df['age'] >= 30]),
+            'under_25': percent(len(df[df['age'] < 25]), len(df)),
+            'under_25_count': len(df[df['age'] < 25]),
+            'over_25': percent(len(df[df['age'] >= 25]), len(df)),
+            'over_25_count': len(df[df['age'] >= 25]),
         },
-        'neuter': extractQuestionSingle(df, 6),
-        'neuterByUsers': extractQuestionSingle(df_neuter, 6),
-        'pronounGroups': extractQuestion(df, 7),
-        'pronounGroupsAggr': extractQuestion(df, 7, includeAnswers=False, includeAggregates=True),
-        'pluralNouns': extractQuestionSingle(df_plural, 8),
-        'pluralNonGendered': extractQuestionSingle(df_plural, 9),
-        'pronouns': extractQuestion(df, 10),
-        'pronounsAggr': extractQuestion(df, 10, includeAnswers=False, includeAggregates=True),
-        'nouns': extractQuestion(df, 11),
-        'honorifics': extractQuestion(df, 12, includeAggregates=True),
-        'obstacles': extractQuestion(df, 13),
-        'groups': extractQuestion(df, 14),
-        'reasons': extractQuestion(df, 15),
-        'names': extractQuestionSingle(df, 16),
-        'namesAggr': extractQuestion(df, 16, includeAnswers=False, includeAggregates=True),
-        'english': extractQuestion(df, 17, includeAggregates=True),
-        'labelsGender': extractQuestion(df, 18, includeAggregates=True, removeUnderscores=False),
-        'labelsAttractionSplit': extractQuestionSingle(df, 19),
-        'labelsSexuality': extractQuestion(df, 20, includeAggregates=True, removeUnderscores=False),
-        'labelsRomantic': extractQuestion(df, 21, includeAggregates=True, removeUnderscores=False),
-        'transtionAnswered': extractQuestionSingle(df, 22),
-        'transitionSocial': extractQuestionSingle(df, 23),
-        'transitionName': extractQuestionSingle(df, 24),
-        'transitionMarker': extractQuestionSingle(df, 25),
-        'transitionPhysical': extractQuestionSingle(df, 26),
-        'transitionHormonal': extractQuestionSingle(df, 27),
-        'transitionSurgical': extractQuestionSingle(df, 28),
+        'neuter': extract_question_single(df, 6),
+        'neuterByUsers': extract_question_single(df_neuter, 6),
+        'pronounGroups': extract_question(df, 7),
+        'pronounGroupsAggr': extract_question(df, 7, include_answers=False, include_aggregates=True),
+        'pluralNouns': extract_question_single(df_plural, 8),
+        'pluralNonGendered': extract_question_single(df_plural, 9),
+        'pronouns': extract_question(df, 10),
+        'pronounsAggr': extract_question(df, 10, include_answers=False, include_aggregates=True),
+        'nouns': extract_question(df, 11),
+        'honorifics': extract_question(df, 12, include_aggregates=True),
+        'obstacles': extract_question(df, 13),
+        'groups': extract_question(df, 14),
+        'reasons': extract_question(df, 15),
+        'names': extract_question_single(df, 16),
+        'namesAggr': extract_question(df, 16, include_answers=False, include_aggregates=True),
+        'english': extract_question(df, 17, include_aggregates=True),
+        'labelsGender': extract_question(df, 18, include_aggregates=True, remove_underscores=False),
+        'labelsAttractionSplit': extract_question_single(df, 19),
+        'labelsSexuality': extract_question(df, 20, include_aggregates=True, remove_underscores=False),
+        'labelsRomantic': extract_question(df, 21, include_aggregates=True, remove_underscores=False),
+        'transtionAnswered': extract_question_single(df, 22),
+        'transitionSocial': extract_question_single(df, 23),
+        'transitionName': extract_question_single(df, 24),
+        'transitionMarker': extract_question_single(df, 25),
+        'transitionPhysical': extract_question_single(df, 26),
+        'transitionHormonal': extract_question_single(df, 27),
+        'transitionSurgical': extract_question_single(df, 28),
     }
 
     stats_json = {
@@ -231,17 +239,17 @@ def analyse(group: str, df: pd.DataFrame, echo: bool = False, diffs: List[int] =
     return stats
 
 
-def buildAgesHistogram(df: pd.DataFrame) -> pd.Series:
+def build_ages_histogram(df: pd.DataFrame) -> pd.Series:
     ages = [int(a) for a in df['age'].to_list() if a > 0]
-    agesHist = {i: 0 for i in range(min(ages), max(ages) + 1)}
+    ages_hist = {i: 0 for i in range(min(ages), max(ages) + 1)}
     for age in ages:
-        agesHist[age] += 1
+        ages_hist[age] += 1
     s = len(ages)
 
     return pd.Series({
         age: percent(count, s, 3)
         for age, count
-        in agesHist.items()
+        in ages_hist.items()
     })
 
 
@@ -317,37 +325,37 @@ if __name__ == '__main__':
         'transitionSurgical': 'Tranzycja medyczna – zmiany chirurgiczne',
     }
 
-    # for group, group_stats in stats.items():
-    #     for graph, graph_label in graphs.items():
-    #         generateBar(group_stats[graph], group, graph, graph_label)
-    #
-    # for comparison_key, comparison_groups in comparisons.items():
-    #     ensureEmptyDir(outputDir / comparison_key)
-    #     for graph, graph_label in graphs.items():
-    #         data = pd.DataFrame({
-    #             groupLabel: stats[group][graph]
-    #             for group, groupLabel
-    #             in comparison_groups.items()
-    #         })
-    #         generateBar(data, comparison_key, graph, graph_label)
-    #
-    # by_year = {}
-    # for prev_year in [*diffs, year]:
-    #     file_path = outputDir.parent / f'spis-{prev_year}' / 'general' / 'stats.json'
-    #     if not file_path.exists():
-    #         continue
-    #     with open(file_path, 'r') as f:
-    #         by_year[prev_year] = json.load(f)
-    #
-    # ensureEmptyDir(outputDir / 'by_year')
-    # for graph, graph_label in graphs.items():
-    #     data = pd.DataFrame({
-    #         column_year: year_data[graph]
-    #         for column_year, year_data
-    #         in by_year.items()
-    #         if graph in year_data
-    #     })
-    #     generateBar(data, 'by_year', graph, graph_label)
+    for group, group_stats in stats.items():
+        for graph, graph_label in graphs.items():
+            generate_graph(group_stats[graph], group, graph, graph_label)
+
+    for comparison_key, comparison_groups in comparisons.items():
+        ensure_empty_dir(outputDir / comparison_key)
+        for graph, graph_label in graphs.items():
+            data = pd.DataFrame({
+                groupLabel: stats[group][graph]
+                for group, groupLabel
+                in comparison_groups.items()
+            })
+            generate_graph(data, comparison_key, graph, graph_label)
+
+    by_year = {}
+    for prev_year in [*diffs, year]:
+        file_path = outputDir.parent / f'spis-{prev_year}' / 'general' / 'stats.json'
+        if not file_path.exists():
+            continue
+        with open(file_path, 'r') as f:
+            by_year[prev_year] = json.load(f)
+
+    ensure_empty_dir(outputDir / 'by_year')
+    for graph, graph_label in graphs.items():
+        data = pd.DataFrame({
+            column_year: year_data[graph]
+            for column_year, year_data
+            in by_year.items()
+            if graph in year_data
+        })
+        generate_graph(data, 'by_year', graph, graph_label)
 
     write_ins_dir = outputDir / 'write_ins'
     write_ins_dir.mkdir(parents=True, exist_ok=True)

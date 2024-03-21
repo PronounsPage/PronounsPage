@@ -68,12 +68,16 @@
         "avg": 25.3,
         "median": 23.0,
         "std": 7.1,
-        "under_30": 80.25,
         "adults": 95.02,
-        "over_30": 19.75,
-        "under_30_count": 451,
         "adults_count": 534,
-        "over_30_count": 111
+        "under_30": 80.25,
+        "under_30_count": 451,
+        "over_30": 19.75,
+        "over_30_count": 111,
+        "under_25": 57.83,
+        "under_25_count": 325,
+        "over_25": 42.17,
+        "over_25_count": 237
     },
     "neuter": {
         "nie mam zdania": 9.8,
@@ -476,8 +480,8 @@
                 "avg": 2.8,
                 "median": 2.0,
                 "std": 0.9,
-                "under_30": -9.5,
-                "adults": 13.7
+                "adults": 13.7,
+                "under_30": -9.5
             },
             "pronounGroups": {
                 "rodzaj m\u0119ski": -9.4,
@@ -610,11 +614,11 @@
                 "avg": 1.7,
                 "median": 1.0,
                 "std": 0.9,
-                "under_30": -5.7,
                 "adults": 7.6,
-                "over_30": 5.7,
-                "under_30_count": 54,
                 "adults_count": 130,
+                "under_30": -5.7,
+                "under_30_count": 54,
+                "over_30": 5.7,
                 "over_30_count": 46
             },
             "neuter": {

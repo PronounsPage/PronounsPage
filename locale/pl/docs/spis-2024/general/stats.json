@@ -69,12 +69,16 @@
         "avg": 23.2,
         "median": 22.0,
         "std": 6.1,
-        "under_30": 87.54,
         "adults": 89.13,
-        "over_30": 12.46,
-        "under_30_count": 2706,
         "adults_count": 2755,
-        "over_30_count": 385
+        "under_30": 87.54,
+        "under_30_count": 2706,
+        "over_30": 12.46,
+        "over_30_count": 385,
+        "under_25": 70.01,
+        "under_25_count": 2164,
+        "over_25": 29.99,
+        "over_25_count": 927
     },
     "neuter": {
         "nie mam zdania": 8.5,
@@ -477,11 +481,11 @@
                 "avg": 2.1,
                 "median": 2.0,
                 "std": 0.0,
-                "under_30": -4.8,
                 "adults": 18.2,
-                "over_30": 4.8,
-                "under_30_count": 673,
                 "adults_count": 1193,
+                "under_30": -4.8,
+                "under_30_count": 673,
+                "over_30": 4.8,
                 "over_30_count": 217
             },
             "pronounGroups": {
@@ -516,7 +520,6 @@
                 "on\u00e6/j\u00e6": -2.8,
                 "on/a/jego/jej": -3.6,
                 "onx/jex": -1.2,
-                "on /je ": -0.6,
                 "on*/je*": -6.1,
                 "on\u00f8/jen\u00f8": -1.3,
                 "ony/jegy": -0.9,
@@ -637,8 +640,8 @@
                 "avg": 2.8,
                 "median": 3.0,
                 "std": 0.6,
-                "under_30": -5.9,
-                "adults": 24.1
+                "adults": 24.1,
+                "under_30": -5.9
             },
             "pronounGroups": {
                 "rodzaj m\u0119ski": -2.9,
@@ -771,11 +774,11 @@
                 "avg": 2.0,
                 "median": 2.0,
                 "std": 0.3,
-                "under_30": -4.5,
                 "adults": 16.6,
-                "over_30": 4.6,
-                "under_30_count": -75,
                 "adults_count": 562,
+                "under_30": -4.5,
+                "under_30_count": -75,
+                "over_30": 4.6,
                 "over_30_count": 146
             },
             "neuter": {

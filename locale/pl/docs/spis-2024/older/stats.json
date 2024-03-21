@@ -57,12 +57,16 @@
         "avg": 30.4,
         "median": 28.0,
         "std": 6.1,
-        "under_30": 58.47,
         "adults": 100.0,
-        "over_30": 41.53,
-        "under_30_count": 542,
         "adults_count": 927,
-        "over_30_count": 385
+        "under_30": 58.47,
+        "under_30_count": 542,
+        "over_30": 41.53,
+        "over_30_count": 385,
+        "under_25": 0.0,
+        "under_25_count": 0,
+        "over_25": 100.0,
+        "over_25_count": 927
     },
     "neuter": {
         "nie mam zdania": 8.8,

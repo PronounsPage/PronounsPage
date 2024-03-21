@@ -40,8 +40,8 @@ const fetchJson = (_, filename, key) => {
         absolute = true;
         key = key.substring(1);
     }
-    for (let part of key.split('.')) {
-        part = part.replace(/&#39;/g, '\'');
+    for (let part of key.replace(/\\\./g, '£').split('.')) {
+        part = part.replace(/&#39;/g, '\'').replace(/£/g, '.');
         c = c[part];
         if (c === undefined) {
             return `<span class="badge bg-danger text-white">item "${part}" is undefined (file ${filename})</span>`;
