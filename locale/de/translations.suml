@@ -1608,3 +1608,6 @@ supportBanners:
         header: 'Wir stehen der Ukraine bei.'
         link: >
             {https://supportukrainenow.org/translate-and-share-this/konkrete-mglichkeiten-wie-man-der-ukraine-als-auslnder-helfen-kann=Wie du mithelfen kannst.}
+    gaza:
+        header: >
+            Die Sicherheit der israelischen und palästinensischen Bevölkerung sind untrennbar miteinander verbunden.
