@@ -81,7 +81,10 @@ export const head = ({ title, description, banner, noindex = false, keywords }: 
     }
 
     if (banner) {
-        banner = `${process.env.BASE_URL}/${banner.replace(/^\//, '')}`;
+        banner = banner.replace(/^\//, '');
+        if (!banner.startsWith('https://')) {
+            banner = `${process.env.BASE_URL}/${banner}`;
+        }
         meta.meta.push({ hid: 'og:image', property: 'og:image', content: banner });
         meta.meta.push({ hid: 'twitter:image', property: 'twitter:image', content: banner });
     }
