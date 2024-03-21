@@ -654,8 +654,8 @@ router.post('/profile/save', handleErrorAsync(async (req, res) => {
         req.body.circle.length > 16 ||
         req.body.words.filter((c) => c.values.length > 64).length > 0 ||
         req.body.sensitive.length > 16 ||
-        req.body.events.length > 64 ||
-        req.body.customEvents.length > 64
+        req.body.events.length > 100 ||
+        req.body.customEvents.length > 100
     ) {
         await auditLog(req, 'profile/form_validation_failed', { ...req.body });
         return res.status(400).json({ error: 'crud.validation.genericForm' });
