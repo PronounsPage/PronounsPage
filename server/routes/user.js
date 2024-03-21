@@ -33,7 +33,7 @@ const isSpam = (email) => {
 };
 
 const replaceExtension = (username) => username
-    .replace(/\.(txt|jpg|jpeg|png|pdf|gif|doc|docx|csv|js|css|html)$/i, '_$1') // nuxt tries to serve those requests as files, not pages
+    .replace(/\.(txt|jpg|jpeg|png|pdf|gif|bmp|doc|docx|csv|js|css|html|mp3|mp4|wav)$/i, '_$1') // nuxt tries to serve those requests as files, not pages
     .replace(/\.$/, '_') // trailing dots get ignored by autolinkers on external pages
 ;
 
