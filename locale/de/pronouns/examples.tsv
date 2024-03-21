@@ -10,3 +10,8 @@ Ich bin {pronoun_d} erst kürzlich begegnet.		FALSE	FALSE
 Ich verstehe {pronoun_a} so gut.		FALSE	FALSE
 {'relative_n} Einzige, {relative_a} ich kenne, {relative_d} wir noch einen Gefallen schulden.	{'relative_n} Einzigen, {relative_a} ich kenne, {relative_d} wir noch einen Gefallen schulden.	FALSE	TRUE
 {'demonstrative_n} Studierende kennt alle Lösungen {possessive_determiner_f_g} Übungsaufgabe.	{'demonstrative_n} Studierende kennen alle Lösungen {possessive_determiner_f_g} Übungsaufgabe.	FALSE	TRUE
+Mit {pronoun_equal} komme ich gut zurecht.		FALSE	TRUE
+Mein Fahrrad ist schneller als das {possessive_pronoun_substantivized}.		FALSE	TRUE
+{'pronoun_n} möchte nicht, dass wir nur {adverb_because} einen Umweg fahren.	{'pronoun_n} möchten nicht, dass wir nur {adverb_because} einen Umweg fahren.	FALSE	TRUE
+{'adverb_back_then} wurden {possessive_determiner_pl_n} Ideen kontrovers diskutiert.		FALSE	TRUE
+Mit {possessive_determiner_f_d} großer Geduld reagiert {pronoun_n} {adverb_by} gelassen auf die unruhige Situation.	Mit {possessive_determiner_f_d} großer Geduld reagieren {pronoun_n} {adverb_by} gelassen auf die unruhige Situation.	FALSE	TRUE

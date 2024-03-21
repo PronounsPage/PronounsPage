@@ -19,5 +19,8 @@ const morphemeGroups = [
     morphemeByCase('possessive_pronoun_pl'),
     morphemeByCase('relative'),
     morphemeByCase('demonstrative'),
+    ['pronoun_equal', 'possessive_pronoun_substantivized'],
+    ['adverb_because', 'adverb_back_then', 'adverb_by'],
+    ['adjective_back_then'],
 ];
 export default morphemeGroups.flatMap((morphemeGroup) => morphemeGroup);

@@ -66,6 +66,7 @@ pronouns:
             possessive_pronoun_pl_g: '#/[sxzß]$/i#’|#s'
             possessive_pronoun_pl_a: '#/[sxzß]$/i#’|#s'
             possessive_pronoun_pl_d: '#/[sxzß]$/i#’|#s'
+            adverb_because: 'wegen #'
         examples: [':Andrea', ':A', ':S']
         template: >
             Öffne eines der Beispiele und ersetze einfach den Namen oder Initiale in der URL durch deinen eigenen.
@@ -156,6 +157,10 @@ pronouns:
             possessive_pronoun_pl_g: '#s'
             possessive_pronoun_pl_a: '#s'
             possessive_pronoun_pl_d: '#s'
+            pronoun_equal: '#gleichen'
+            adverb_because: '#wegen'
+            adverb_back_then: '#zeit'
+            adverb_by: '#seits'
         examples: ['💫', '💙', '🦄']
         template: 'Öffne eines der Beispiele und ersetze einfach das Emoji in der URL durch eines deiner Wahl.'
     mirror:

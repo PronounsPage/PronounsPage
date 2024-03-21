@@ -5,7 +5,7 @@
             <T>pronouns.grammarTable</T><T>quotation.colon</T>
         </h2>
         <div class="table-responsive">
-            <table class="table table-sm">
+            <table v-for="(grammarTable, t) in grammarTables" :key="t" class="table table-sm">
                 <thead>
                     <tr>
                         <th v-if="grammarTable.rowHeaderCount" :colspan="grammarTable.rowHeaderCount"></th>
@@ -32,15 +32,22 @@
                                 </template>
                             </th>
                             <template v-if="grammarTable.rowHeaderCount >= 2">
-                                <th class="pe-0">
-                                    <Tooltip v-if="variant.name" class="text-nowrap" :text="variant.name">
-                                        {{ variant.numerus === 'singular' ? '⋅' : '⁖' }}
-                                        <Icon v-if="variant.icon" :v="variant.icon" />
-                                    </Tooltip>
-                                </th>
-                                <th class="ps-0">
-                                    <Spelling class="d-none d-md-inline" :text="variant.name" />
-                                </th>
+                                <template v-if="variant.numerus || variant.icon">
+                                    <th class="pe-0">
+                                        <Tooltip v-if="variant.name" class="text-nowrap" :text="variant.name">
+                                            {{ variant.numerus === 'singular' ? '⋅' : '⁖' }}
+                                            <Icon v-if="variant.icon" :v="variant.icon" />
+                                        </Tooltip>
+                                    </th>
+                                    <th class="ps-0">
+                                        <Spelling class="d-none d-md-inline" :text="variant.name" />
+                                    </th>
+                                </template>
+                                <template v-else>
+                                    <th colspan="2">
+                                        <Spelling :text="variant.name" />
+                                    </th>
+                                </template>
                             </template>
                             <td v-for="morpheme in variant.morphemes" :key="morpheme">
                                 <MorphemeWithPronunciation
@@ -114,107 +121,172 @@ interface Header {
 
 interface SectionDefinition {
     header?: Header;
-    morphemes: string[] | { base: string, type: string };
+    variants: PronounVariant[] | { base: string, type: string };
 }
 
-const grammarTableDefinitions: Record<'simple' | 'comprehensive', GrammarTableDefinition> = {
-    simple: {
-        columnHeader: [
-            {
-                name: 'Nominativ',
-                short: 'N',
-            },
-            {
-                name: 'Possessiv',
-                short: 'P',
-            },
-            {
-                name: 'Dativ',
-                short: 'D',
-            },
-            {
-                name: 'Akkusativ',
-                short: 'A',
-            },
-        ],
-        sections: [
-            {
-                morphemes: ['pronoun_n', 'possessive_determiner_m_n', 'pronoun_d', 'pronoun_a'],
-            },
-        ],
-    },
-    comprehensive: {
-        columnHeader: [
-            {
-                name: 'Nominativ',
-                short: 'N',
-            },
-            {
-                name: 'Genitiv',
-                short: 'G',
-            },
-            {
-                name: 'Dativ',
-                short: 'D',
-            },
-            {
-                name: 'Akkusativ',
-                short: 'A',
-            },
-        ],
-        sections: [
-            {
-                header: {
-                    name: 'Personalpronomen',
-                    short: 'Personalp.',
+const grammarTablesDefinitions: Record<'simple' | 'comprehensive', GrammarTableDefinition[]> = {
+    simple: [
+        {
+            columnHeader: [
+                {
+                    name: 'Nominativ',
+                    short: 'N',
                 },
-                morphemes: {
-                    base: 'pronoun',
-                    type: 'case',
+                {
+                    name: 'Possessiv',
+                    short: 'P',
                 },
-            },
-            {
-                header: {
-                    name: 'Possessivartikel',
-                    short: 'Possessivart.',
+                {
+                    name: 'Dativ',
+                    short: 'D',
                 },
-                morphemes: {
-                    base: 'possessive_determiner',
-                    type: 'declension-with-case',
+                {
+                    name: 'Akkusativ',
+                    short: 'A',
                 },
-            },
-            {
-                header: {
-                    name: 'Possessivpronomen',
-                    short: 'Possessivp.',
+            ],
+            sections: [
+                {
+                    variants: [
+                        {
+                            morphemes: ['pronoun_n', 'possessive_determiner_m_n', 'pronoun_d', 'pronoun_a'],
+                        },
+                    ],
                 },
-                morphemes: {
-                    base: 'possessive_pronoun',
-                    type: 'declension-with-case',
+            ],
+        },
+    ],
+    comprehensive: [
+        {
+            columnHeader: [
+                {
+                    name: 'Nominativ',
+                    short: 'N',
                 },
-            },
-            {
-                header: {
-                    name: 'Relativpronomen',
-                    short: 'Relativp.',
+                {
+                    name: 'Genitiv',
+                    short: 'G',
                 },
-                morphemes: {
-                    base: 'relative',
-                    type: 'case',
+                {
+                    name: 'Dativ',
+                    short: 'D',
                 },
-            },
-            {
-                header: {
-                    name: 'Demonstrativpronomen',
-                    short: 'Demonstrativp.',
+                {
+                    name: 'Akkusativ',
+                    short: 'A',
                 },
-                morphemes: {
-                    base: 'demonstrative',
-                    type: 'case',
+            ],
+            sections: [
+                {
+                    header: {
+                        name: 'Personalpronomen',
+                        short: 'Personalp.',
+                    },
+                    variants: {
+                        base: 'pronoun',
+                        type: 'case',
+                    },
                 },
-            },
-        ],
-    },
+                {
+                    header: {
+                        name: 'Possessivartikel',
+                        short: 'Possessivart.',
+                    },
+                    variants: {
+                        base: 'possessive_determiner',
+                        type: 'declension-with-case',
+                    },
+                },
+                {
+                    header: {
+                        name: 'Possessivpronomen',
+                        short: 'Possessivp.',
+                    },
+                    variants: {
+                        base: 'possessive_pronoun',
+                        type: 'declension-with-case',
+                    },
+                },
+                {
+                    header: {
+                        name: 'Relativpronomen',
+                        short: 'Relativp.',
+                    },
+                    variants: {
+                        base: 'relative',
+                        type: 'case',
+                    },
+                },
+                {
+                    header: {
+                        name: 'Demonstrativpronomen',
+                        short: 'Demonstrativp.',
+                    },
+                    variants: {
+                        base: 'demonstrative',
+                        type: 'case',
+                    },
+                },
+            ],
+        },
+        {
+            columnHeader: [
+                {
+                    name: '',
+                    short: '',
+                },
+            ],
+            sections: [
+                {
+                    header: {
+                        name: 'weitere Pronomen',
+                        short: 'weitere P.',
+                    },
+                    variants: [
+                        {
+                            name: 'gleicher Art',
+                            morphemes: ['pronoun_equal'],
+                        },
+                        {
+                            name: 'zugehörig',
+                            morphemes: ['possessive_pronoun_substantivized'],
+                        },
+                    ],
+                },
+                {
+                    header: {
+                        name: 'Adverbien',
+                        short: 'Adverb.',
+                    },
+                    variants: [
+                        {
+                            name: 'wegen',
+                            morphemes: ['adverb_because'],
+                        },
+                        {
+                            name: 'damals',
+                            morphemes: ['adverb_back_then'],
+                        },
+                        {
+                            name: 'von',
+                            morphemes: ['adverb_by'],
+                        },
+                    ],
+                },
+                {
+                    header: {
+                        name: 'spezifische Adjektive',
+                        short: 'spez. Adj.',
+                    },
+                    variants: [
+                        {
+                            morphemes: ['adjective_back_then'],
+                        },
+                    ],
+                },
+            ],
+        },
+    ],
 };
 
 const morphemesByCase = (morphemeBase: string): string[] => {
@@ -239,12 +311,12 @@ interface PronounVariant {
     morphemes: string[];
 }
 
-const expandMorphemesForSection = (sectionMorphemes: SectionDefinition['morphemes']): PronounVariant[] => {
-    if (Array.isArray(sectionMorphemes)) {
-        return [{ morphemes: sectionMorphemes }];
+const expandVariantsForSection = (sectionVariants: SectionDefinition['variants']): PronounVariant[] => {
+    if (Array.isArray(sectionVariants)) {
+        return sectionVariants;
     } else {
-        const morphemeBase = sectionMorphemes.base;
-        switch (sectionMorphemes.type) {
+        const morphemeBase = sectionVariants.base;
+        switch (sectionVariants.type) {
             case 'case':
                 return [{ morphemes: morphemesByCase(morphemeBase) }];
             case 'declension-with-case':
@@ -255,19 +327,45 @@ const expandMorphemesForSection = (sectionMorphemes: SectionDefinition['morpheme
                     morphemes: morphemesByCase(`${morphemeBase}_${declension.abbreviation}`),
                 }));
             default:
-                throw new Error(`variant type ${sectionMorphemes.type} is unknown`);
+                throw new Error(`variant type ${sectionVariants.type} is unknown`);
         }
     }
 };
 
 const buildVariantsForSection = (
-    sectionMorphemes: SectionDefinition['morphemes'],
+    sectionVariants: SectionDefinition['variants'],
     pronoun: Pronoun,
     counter: number,
 ): PronounVariant[] => {
-    return expandMorphemesForSection(sectionMorphemes).filter((variant) => {
+    return expandVariantsForSection(sectionVariants).filter((variant) => {
         return variant.morphemes.some((morpheme) => pronoun.getMorpheme(morpheme, counter) !== null);
     });
+};
+
+const buildGrammarTable = (
+    grammarTableDefinition: GrammarTableDefinition,
+    pronoun: Pronoun,
+    counter: number,
+): GrammarTable => {
+    const sections = grammarTableDefinition.sections.map((section) => {
+        const variants = buildVariantsForSection(section.variants, pronoun, counter);
+        return { header: section.header, variants };
+    }).filter((section) => {
+        return section.variants.length > 0;
+    });
+    const rowHeaderCount = Math.max(...sections.map((section) => {
+        if (!section.header) {
+            // no row headers at all
+            return 0;
+        } else if (!section.variants.some((variant) => variant.name)) {
+            // all row headers have no variants
+            return 1;
+        } else {
+            // some row headers have variants, needing a column for the icons and for the text
+            return 3;
+        }
+    }));
+    return { columnHeader: grammarTableDefinition.columnHeader, sections, rowHeaderCount };
 };
 
 export default Vue.extend({
@@ -277,27 +375,11 @@ export default Vue.extend({
         counter: { required: true, type: Number },
     },
     computed: {
-        grammarTable(): GrammarTable {
-            const grammarTableDefinition = grammarTableDefinitions[this.comprehensive ? 'comprehensive' : 'simple'];
-            const sections = grammarTableDefinition.sections.map((section) => {
-                const variants = buildVariantsForSection(section.morphemes, this.selectedPronoun, this.counter);
-                return { header: section.header, variants };
-            }).filter((section) => {
-                return section.variants.length > 0;
-            });
-            const rowHeaderCount = Math.max(...sections.map((section) => {
-                if (!section.header) {
-                    // no row headers at all
-                    return 0;
-                } else if (!section.variants.some((variant) => variant.name)) {
-                    // all row headers have no variants
-                    return 1;
-                } else {
-                    // some row headers have variants, needing a column for the icons and for the text
-                    return 3;
-                }
-            }));
-            return { columnHeader: grammarTableDefinition.columnHeader, sections, rowHeaderCount };
+        grammarTables(): GrammarTable[] {
+            const grammarTablesDefinition = grammarTablesDefinitions[this.comprehensive ? 'comprehensive' : 'simple'];
+            return grammarTablesDefinition.map((grammarTableDefinition) => {
+                return buildGrammarTable(grammarTableDefinition, this.selectedPronoun, this.counter);
+            }).filter((grammarTable) => grammarTable.sections.length > 0);
         },
     },
 });
