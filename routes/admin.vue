@@ -209,7 +209,7 @@
                         ]"
                     />
                     <AdminDashboardCard
-                        v-if="$isGranted('translations', locale) && (stats[locale].translations.missing > 0 || stats[locale].translations.awaitingApproval > 0) || $isGranted('code') && stats[locale].translations.awaitingMerge > 0"
+                        v-if="$isGranted('translations', locale) && (stats[locale].translations.missing > 0 || stats[locale].translations.awaitingApproval > 0) || $isGranted('code', locale) && stats[locale].translations.awaitingMerge > 0"
                         v-show="!filterAttention || stats[locale].translations.missing || stats[locale].translations.awaitingApproval || stats[locale].translations.awaitingMerge"
                         :base-url="url"
                         icon="language"
@@ -221,7 +221,7 @@
                                 count: stats[locale].translations.missing,
                                 warning: 1,
                                 danger: 16,
-                                enabled: $isGranted('translations'),
+                                enabled: $isGranted('translations', locale),
                             },
                             {
                                 name: 'proposed',
@@ -229,7 +229,7 @@
                                 count: stats[locale].translations.awaitingApproval,
                                 warning: 1,
                                 danger: 16,
-                                enabled: $isGranted('translations'),
+                                enabled: $isGranted('translations', locale),
                             },
                             {
                                 name: 'not merged',
@@ -237,7 +237,7 @@
                                 count: stats[locale].translations.awaitingMerge,
                                 warning: 1,
                                 danger: 16,
-                                enabled: $isGranted('code'),
+                                enabled: $isGranted('code', locale),
                             },
                         ]"
                     />

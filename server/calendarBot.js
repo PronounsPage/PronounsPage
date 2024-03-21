@@ -97,6 +97,9 @@ const lastPostId = {};
             } catch {}
 
             for (const publisher of process.argv[3].split(',')) {
+                if (!publisher) {
+                    continue;
+                }
                 console.log(`Publishing: ${publisher}`);
                 const postId = await publishers[publisher](
                     message,

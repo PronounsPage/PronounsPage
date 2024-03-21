@@ -179,7 +179,7 @@
             </div>
             <EasterEgg />
             <SupportBanners class="my-3" />
-            <SafariWarning />
+            <!-- <SafariWarning /> -->
         </div>
     </footer>
     <div v-else>

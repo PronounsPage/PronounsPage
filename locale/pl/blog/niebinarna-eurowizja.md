@@ -40,7 +40,7 @@ Dizzy to piosenka o zatracaniu się w miłości. Usłyszeć ją będzie można z
 Z Irlandii na Eurowizję pojedzie Bambie Thug – piosenkarze i autorze piosenek, które swój styl muzyczny opisuje jako ouija-pop oraz hyperpunk.
 W swojej twórczości często porusza tematy rozstań, wiedźmiństwa i uzależnień od narkotyków.
 
-Bambie używa zaimków [they/them](https://en.pronouns.page/them) oraz [fae/faer](https://en.pronouns.page/fae).
+Bambie używa zaimków [they/them](https://en.pronouns.page/they) oraz [fae/faer](https://en.pronouns.page/fae).
 
 Faego piosenka „Doomsday Blue” może być określona jako „łamacz gatunków”. W krótkim, 3-minutowym (wymagania Eurowizji)
 utworze Bambie mieści rock alternatywny, pop i jazz. Samo określa ją jako „elektryczno-metalowe załamanie”.
@@ -56,7 +56,7 @@ Szwajcarcarię reprezentuje w tym roku raperze, piosenkarze i muzycze występuj�
 Kariera Nemo rozpoczęła się w 2015 roku od piosenki „Clownfisch”, a 2017 roku duży sukces odniósł singiel „Du”.
 W kolejnych latach było nominowane do wielu nagród Szwajcarskiego rynku muzycznego. Nemo ma 24 lata.
 
-Nemo używa po angielsku zaimków [they/them](https://en.pronouns.page/them), jednak w swoim rodzimym niemieckim
+Nemo używa po angielsku zaimków [they/them](https://en.pronouns.page/they), jednak w swoim rodzimym niemieckim
 woli kiedy mówi się o nim [po imieniu, bez używania zaimków](https://de.pronouns.page/:Nemo).
 
 „The Code” to piosenka o wychodzeniu z szafy oraz o życiu jako osoba niebinarna, o trudnościach i korzyściach z tego płynących.

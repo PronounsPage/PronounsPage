@@ -167,21 +167,19 @@ const nuxtConfig: NuxtConfig = {
     ],
     plugins: [
         { src: '~/plugins/polyfill.ts', mode: 'client' },
-        { src: '~/plugins/axios.js' },
+        { src: '~/plugins/axios.ts' },
         { src: '~/plugins/globals.ts' },
         { src: '~/plugins/auth.ts' },
-        { src: '~/plugins/datepicker.js', mode: 'client' },
-        { src: '~/plugins/track.js', mode: 'client' },
-        { src: '~/plugins/browserDetect.js' },
+        { src: '~/plugins/datepicker.ts', mode: 'client' },
+        { src: '~/plugins/track.ts', mode: 'client' },
+        { src: '~/plugins/browserDetect.ts' },
     ],
     components: true,
     buildModules: [
         '@nuxt/typescript-build',
     ],
-    loaders: {
-        ts: {
-            configFile: path.resolve(__dirname, 'tsconfig.json'),
-        },
+    typescript: {
+        typeCheck: process.env.NODE_ENV !== 'production',
     },
     modules: [
         '@privyid/nuxt-csrf',
@@ -220,8 +218,12 @@ const nuxtConfig: NuxtConfig = {
         enableAutoPageviews: false,
     },
     sentry: {
+        disabled: !process.env.SENTRY_DSN,
         tracing: {
             tracesSampleRate: 0.1,
+            browserTracing: {
+                enableInp: true,
+            },
         },
         publishRelease: {
             telemetry: false,
@@ -260,7 +262,10 @@ const nuxtConfig: NuxtConfig = {
                 // filter out exceptions originating from third party
                 for (const exception of event.exception?.values || []) {
                     for (const frame of exception.stacktrace?.frames || []) {
-                        if (denyUrls.some((denyUrl) => frame.abs_path?.startsWith(denyUrl))) {
+                        const originatingFromThirdParty = denyUrls.some((denyUrl) => {
+                            return frame.abs_path?.startsWith(denyUrl) || frame.filename?.startsWith(denyUrl);
+                        });
+                        if (originatingFromThirdParty) {
                             return null;
                         }
                     }
@@ -269,6 +274,7 @@ const nuxtConfig: NuxtConfig = {
                 // do not send user information as Sentry somehow automatically detects username, email and user id
                 // https://docs.sentry.io/platforms/javascript/data-management/sensitive-data/
                 delete event.user;
+
                 return event;
             },
             beforeSendTransaction(event) {

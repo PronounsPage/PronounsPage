@@ -1,12 +1,11 @@
 import Vue from 'vue';
-import type { Store } from 'vuex';
+import type { Plugin } from '@nuxt/types';
 import { Translator } from '../src/translator.js';
 import { buildDict } from '../src/helpers.ts';
 import { DateTime, Settings } from 'luxon';
 import { decodeTime } from 'ulid';
 import type { Pronoun } from '../src/classes.ts';
 import type { LocaleDescription } from '../locale/locales.ts';
-import type { RootState } from '../store/index.ts';
 
 import translations from '../data/translations.suml';
 import baseTranslations from '../locale/_base/translations.suml';
@@ -25,10 +24,6 @@ declare module '@nuxt/types/config/runtime' {
 
 declare module 'vue/types/vue' {
     interface Vue {
-        // properties from other dependencies
-        router: any;
-        $cookies: any;
-
         $eventHub: Vue;
         $base: string;
         $translator: Translator;
@@ -40,7 +35,7 @@ declare module 'vue/types/vue' {
     }
 }
 
-export default ({ app, store }: { app: Vue, store: Store<RootState> }): void => {
+const plugin: Plugin = ({ app, store }) => {
     Vue.prototype.$eventHub = new Vue();
 
     Vue.prototype.$base = process.env.BASE_URL;
@@ -123,9 +118,11 @@ export default ({ app, store }: { app: Vue, store: Store<RootState> }): void => 
         return decodeTime(ulid) / 1000;
     };
 
-    app.router.afterEach(() => {
+    app.router?.afterEach(() => {
         if (typeof window !== 'undefined' && window.fusetag && window.fusetag.pageInit) {
             window.fusetag.pageInit();
         }
     });
 };
+
+export default plugin;

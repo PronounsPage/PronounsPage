@@ -14,6 +14,10 @@
                 </li>
             </ul>
         </div>
+        <p v-if="maxitems && events.length > maxitems" class="alert alert-danger">
+            <Icon v="exclamation-triangle" />
+            <T :params="{ maxlength: maxitems }" class="ml-1">crud.validation.listMaxLength</T>
+        </p>
     </div>
 </template>
 
@@ -25,6 +29,7 @@ export default {
         year: { required: true },
         events: { required: true },
         removeButton: { type: Boolean },
+        maxitems: { default: null },
     },
     computed: {
         eventObjects() {
