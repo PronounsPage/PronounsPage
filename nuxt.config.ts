@@ -178,10 +178,8 @@ const nuxtConfig: NuxtConfig = {
     buildModules: [
         '@nuxt/typescript-build',
     ],
-    loaders: {
-        ts: {
-            configFile: path.resolve(__dirname, 'tsconfig.json'),
-        },
+    typescript: {
+        typeCheck: process.env.NODE_ENV !== 'production',
     },
     modules: [
         '@privyid/nuxt-csrf',
@@ -220,6 +218,7 @@ const nuxtConfig: NuxtConfig = {
         enableAutoPageviews: false,
     },
     sentry: {
+        disabled: !process.env.SENTRY_DSN,
         tracing: {
             tracesSampleRate: 0.1,
             browserTracing: {
