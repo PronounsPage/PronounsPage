@@ -20,7 +20,6 @@ export default dark.extend({
     data() {
         return {
             mode: 'automatic' as Mode,
-            isDark: false,
             modes: {
                 light: 'sun',
                 automatic: 'eclipse',
@@ -34,9 +33,16 @@ export default dark.extend({
             this.setMode(this.mode);
             this.isDark = this.detectDark();
         },
-        isDark() {
-            this.setIsDark(this.isDark);
-            this.$store.commit('setDarkMode', this.isDark);
+    },
+    computed: {
+        isDark: {
+            get() {
+                return this.$store.state.darkMode;
+            },
+            set(darkMode) {
+                this.$store.commit('setDarkMode', darkMode);
+                this.$cookies.set('darkMode', darkMode);
+            },
         },
     },
     mounted() {

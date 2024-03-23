@@ -48,18 +48,5 @@ export default Vue.extend({
 
             localStorage.setItem('mode', mode);
         },
-        setIsDark(dark: boolean): void {
-            if (!process.client) {
-                return;
-            }
-
-            if (dark) {
-                document.body.setAttribute('data-theme', 'dark');
-                document.body.setAttribute('data-bs-theme', 'dark');
-            } else {
-                document.body.removeAttribute('data-theme');
-                document.body.removeAttribute('data-bs-theme');
-            }
-        },
     },
 });
