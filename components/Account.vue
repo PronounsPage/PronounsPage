@@ -297,12 +297,10 @@ export default {
             this.$setToken(user.token);
         }
 
-        if (process.client) {
-            const redirectTo = window.sessionStorage.getItem('after-login');
-            if (this.$user() && redirectTo) {
-                window.sessionStorage.removeItem('after-login');
-                await this.$router.push(redirectTo);
-            }
+        const redirectTo = window.sessionStorage.getItem('after-login');
+        if (this.$user() && redirectTo) {
+            window.sessionStorage.removeItem('after-login');
+            await this.$router.push(redirectTo);
         }
     },
     methods: {

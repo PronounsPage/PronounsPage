@@ -206,10 +206,6 @@ export default {
         };
     },
     async mounted() {
-        if (!process.client) {
-            return;
-        }
-
         this.versionBackend = await this.$axios.$get('/version');
         this.adsVisible = parseInt(localStorage.getItem('adsVisible') || '0') === 1;
     },

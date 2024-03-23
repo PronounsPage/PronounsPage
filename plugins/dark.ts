@@ -3,6 +3,21 @@ import Vue from 'vue';
 export type Mode = 'light' | 'dark' | 'automatic';
 
 export default Vue.extend({
+    head() {
+        if (this.$store.state.darkMode) {
+            return {
+                bodyAttrs: {
+                    'data-theme': 'dark',
+                    'data-bs-theme': 'dark',
+                },
+            };
+        } else {
+            return {};
+        }
+    },
+    created() {
+        this.$store.commit('setDarkMode', this.$cookies.get('darkMode'));
+    },
     methods: {
         getMode(): Mode {
             if (!process.client) {

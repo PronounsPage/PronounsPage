@@ -76,7 +76,7 @@ export default {
         };
     },
     mounted() {
-        if (!process.client || this.egg === undefined) {
+        if (this.egg === undefined) {
             return;
         }
 

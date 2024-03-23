@@ -46,10 +46,6 @@ export default {
         ]),
     },
     mounted() {
-        if (!process.client) {
-            return;
-        }
-
         this.$accounts();
 
         // just in case…

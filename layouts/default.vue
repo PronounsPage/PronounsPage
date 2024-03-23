@@ -102,7 +102,7 @@ export default dark.extend({
             return this.$refs.dialogue as DialogueBox;
         },
     },
-    mounted(): void {
+    mounted() {
         Vue.prototype.$alert = (
             message: string | DialogueMessage,
             color: Color = 'primary',
@@ -167,13 +167,6 @@ export default dark.extend({
                     });
             });
         };
-        const darkMode = this.detectDark();
-        this.setIsDark(darkMode);
-        this.$store.commit('setDarkMode', darkMode);
-
-        if (!process.client) {
-            return;
-        }
 
         sorter();
 

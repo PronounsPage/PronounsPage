@@ -40,10 +40,6 @@ export default dark.extend({
         },
     },
     mounted() {
-        if (!process.client) {
-            return false;
-        }
-
         this.mode = this.getMode();
         this.isDark = this.detectDark();
 

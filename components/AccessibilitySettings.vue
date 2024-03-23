@@ -37,10 +37,6 @@ export default {
         },
     },
     mounted() {
-        if (!process.client) {
-            return;
-        }
-
         this.reducedColours = localStorage.getItem('reducedColours') === 'true';
         this.reducedItems = localStorage.getItem('reducedItems') === 'true';
         this.$store.commit('setReducedItems', this.reducedItems);
