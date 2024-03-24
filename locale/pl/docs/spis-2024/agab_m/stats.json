@@ -2,7 +2,7 @@
     "size": 562,
     "size_plural": 107,
     "size_neuter": 279,
-    "size_transition": 279,
+    "size_transition": 381,
     "age": {
         "14": 0.534,
         "15": 1.246,
@@ -428,6 +428,12 @@
         "w cz\u0119\u015bci miejsc tak, w cz\u0119\u015bci nie": 41.5,
         "zamierzam zacz\u0105\u0107 w przysz\u0142o\u015bci": 10.8
     },
+    "transitionSocialSentiment": {
+        "positive": 85.6,
+        "neutral": 8.9,
+        "negative": 5.2,
+        "non-positive": 14.1
+    },
     "transitionName": {
         "jestem w trakcie": 3.1,
         "jeszcze nie wiem": 26.2,
@@ -436,6 +442,12 @@
         "nie zamierzam": 26.0,
         "przechodz\u0119/przesz\u0142_m detranzycj\u0119": 0.3,
         "zamierzam zacz\u0105\u0107 w przysz\u0142o\u015bci": 34.1
+    },
+    "transitionNameSentiment": {
+        "positive": 45.6,
+        "neutral": 27.2,
+        "negative": 26.3,
+        "non-positive": 53.5
     },
     "transitionMarker": {
         "jestem w trakcie": 1.8,
@@ -446,6 +458,12 @@
         "przechodz\u0119/przesz\u0142_m detranzycj\u0119": 0.5,
         "zamierzam zacz\u0105\u0107 w przysz\u0142o\u015bci": 26.8
     },
+    "transitionMarkerSentiment": {
+        "positive": 32.8,
+        "neutral": 31.0,
+        "negative": 29.4,
+        "non-positive": 60.4
+    },
     "transitionPhysical": {
         "jestem w trakcie": 32.8,
         "jeszcze nie wiem": 16.5,
@@ -454,6 +472,12 @@
         "nie zamierzam": 24.9,
         "przechodz\u0119/przesz\u0142_m detranzycj\u0119": 1.8,
         "zamierzam zacz\u0105\u0107 w przysz\u0142o\u015bci": 16.8
+    },
+    "transitionPhysicalSentiment": {
+        "positive": 54.6,
+        "neutral": 18.1,
+        "negative": 26.7,
+        "non-positive": 44.8
     },
     "transitionHormonal": {
         "jestem w trakcie": 17.1,
@@ -465,6 +489,12 @@
         "stosuj\u0119 microdosing": 2.1,
         "zamierzam zacz\u0105\u0107 w przysz\u0142o\u015bci": 20.2
     },
+    "transitionHormonalSentiment": {
+        "positive": 41.2,
+        "neutral": 24.9,
+        "negative": 33.5,
+        "non-positive": 58.4
+    },
     "transitionSurgical": {
         "jestem w trakcie": 1.3,
         "jeszcze nie wiem": 25.2,
@@ -473,6 +503,12 @@
         "nie zamierzam": 54.6,
         "przechodz\u0119/przesz\u0142_m detranzycj\u0119": 0.8,
         "zamierzam zacz\u0105\u0107 w przysz\u0142o\u015bci": 14.7
+    },
+    "transitionSurgicalSentiment": {
+        "positive": 17.6,
+        "neutral": 26.8,
+        "negative": 55.4,
+        "non-positive": 82.2
     },
     "diff": {
         "spis-2022": {

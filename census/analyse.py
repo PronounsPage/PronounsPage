@@ -1,4 +1,4 @@
-from typing import Union, List
+from typing import Union, List, Dict
 import pandas as pd
 from pathlib import Path
 import plotly.express as px
@@ -14,6 +14,7 @@ projectDir = Path(__file__).parent
 inputDir = projectDir / 'input'
 outputDir = projectDir.parent / 'locale' / 'pl' / 'docs' / f'spis-{year}'
 openFigs = False
+
 colours = ['#c71585']
 colours_multi = ['#c71585', '#8b0f7a', '#15c79c', '#20a0d7']
 pd.options.mode.chained_assignment = None
@@ -24,6 +25,18 @@ graphHead = '''
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500&display=swap" rel="stylesheet">
 '''
 
+transition_sentiment = {
+    'już przeszł_m proces': 1,
+    'jestem w trakcie': 1,
+    'stosuję microdosing': 1,
+    'w części miejsc tak, w części nie': 1,
+    'zamierzam zacząć w przyszłości': 1,
+    'jeszcze nie wiem': 0,
+    'nie chcę odpowiadać': 0,
+    'nie zamierzam': -1,
+    'przechodzę/przeszł_m detranzycję': -1,
+}
+
 def extract_question(
         df: pd.DataFrame,
         question_number: int,
@@ -32,21 +45,21 @@ def extract_question(
         remove_underscores: bool = True
     ) -> pd.Series:
     print('Extracting question', question_number)
-    question_df = df.filter(regex='^%s_%s(?!_writein)' % (
+    question_series = df.filter(regex='^%s_%s(?!_writein)' % (
         question_number,
         ('' if include_answers else 'aggr_') if include_aggregates else '(?!aggr)'
     ))
-    question_df.columns = [
+    question_series.columns = [
         c[len(str(question_number)) + 1:]
             .replace('aggr_', 'łącznie: ')
             .replace('_', ' ' if remove_underscores else '_')
             .replace('łącznie: trans_', 'łącznie: trans*')
-        for c in question_df.columns
+        for c in question_series.columns
     ]
-    question_df = question_df.sum()
-    question_df = question_df.apply(lambda x: round(100 * x / len(df), 1))
+    question_series = question_series.sum()
+    question_series = question_series.apply(lambda x: round(100 * x / len(df), 1))
 
-    return question_df
+    return question_series
 
 
 def extract_question_single(
@@ -56,15 +69,38 @@ def extract_question_single(
         include_aggregates: bool = False
     ) -> pd.Series:
     print('Extracting question', question_number)
-    question_df = df.filter(regex='^%s_%s(?!_writein)' % (
+    question_series = df.filter(regex='^%s_%s(?!_writein)' % (
         question_number,
         ('' if include_answers else 'aggr_') if include_aggregates else '(?!aggr)'
     ))
-    question_df = question_df.groupby(f'{question_number}_')[f'{question_number}_'].count()
-    question_df = question_df.apply(lambda x: round(100 * x / len(df), 1))
+    question_series = question_series.groupby(f'{question_number}_')[f'{question_number}_'].count()
+    question_series = question_series.apply(lambda x: round(100 * x / len(df), 1))
 
-    return question_df
+    return question_series
 
+
+def extract_question_single_sentiment(
+        df: pd.DataFrame,
+        question_number: int,
+        sentiment_map: Dict[str, int],
+        include_answers: bool = True,
+        include_aggregates: bool = False
+    ) -> pd.Series:
+    question_series = extract_question_single(df, question_number, include_answers, include_aggregates)
+    question_series.index = question_series.index.map(sentiment_map)
+    question_series = question_series.groupby(question_series.index).sum()
+
+    sentiment_series = pd.Series(
+        data=[
+            round(question_series[1], 1),
+            round(question_series[0], 1),
+            round(question_series[-1], 1),
+            round(question_series[0] + question_series[-1], 1)
+        ],
+        index=['positive', 'neutral', 'negative', 'non-positive'],
+    )
+
+    return sentiment_series
 
 def rename_index(data: Union[pd.DataFrame, pd.Series], new_index: List[str]) -> Union[pd.DataFrame, pd.Series]:
     if type(data) is pd.Series:
@@ -98,6 +134,9 @@ def generate_graph(
             'wybrane – binarne',
             'wybrane – unisex',
         ])
+
+    if 'zamierzam zacząć w przyszłości' in data.index:
+        data = data.reindex(transition_sentiment.keys()).dropna()
 
     fig = px.bar(
         data,
@@ -159,7 +198,7 @@ def analyse(group: str, df: pd.DataFrame, echo: bool = False, diffs: List[int] =
         'size': len(df),
         'size_plural': len(df_plural),
         'size_neuter': len(df_neuter),
-        'size_transition': len(df_neuter),
+        'size_transition': len(df_transition),
         'age': pd.Series(build_ages_histogram(df)),
         'ageStats': {
             'avg': round(df['age'].mean(), 1),
@@ -198,11 +237,17 @@ def analyse(group: str, df: pd.DataFrame, echo: bool = False, diffs: List[int] =
         'labelsRomantic': extract_question(df, 21, include_aggregates=True, remove_underscores=False),
         'transtionAnswered': extract_question_single(df, 22),
         'transitionSocial': extract_question_single(df_transition, 23),
+        'transitionSocialSentiment': extract_question_single_sentiment(df_transition, 23, sentiment_map=transition_sentiment),
         'transitionName': extract_question_single(df_transition, 24),
+        'transitionNameSentiment': extract_question_single_sentiment(df_transition, 24, sentiment_map=transition_sentiment),
         'transitionMarker': extract_question_single(df_transition, 25),
+        'transitionMarkerSentiment': extract_question_single_sentiment(df_transition, 25, sentiment_map=transition_sentiment),
         'transitionPhysical': extract_question_single(df_transition, 26),
+        'transitionPhysicalSentiment': extract_question_single_sentiment(df_transition, 26, sentiment_map=transition_sentiment),
         'transitionHormonal': extract_question_single(df_transition, 27),
+        'transitionHormonalSentiment': extract_question_single_sentiment(df_transition, 27, sentiment_map=transition_sentiment),
         'transitionSurgical': extract_question_single(df_transition, 28),
+        'transitionSurgicalSentiment': extract_question_single_sentiment(df_transition, 28, sentiment_map=transition_sentiment),
     }
 
     stats_json = {
@@ -236,7 +281,7 @@ def analyse(group: str, df: pd.DataFrame, echo: bool = False, diffs: List[int] =
         print(stats_json)
 
     with open(outputDir / group / 'stats.json', 'w') as f:
-        f.write(stats_json)
+        f.write(stats_json + '\n')
 
     return stats
 
