@@ -153,11 +153,13 @@ def analyse(group: str, df: pd.DataFrame, echo: bool = False, diffs: List[int] =
 
     df_plural = df[df['7_aggr_mnogie'] == 1]
     df_neuter = df[df['7_rodzaj neutralny'] == 1]
+    df_transition = df[df['22_'] == 'tak']
 
     stats = {
         'size': len(df),
         'size_plural': len(df_plural),
         'size_neuter': len(df_neuter),
+        'size_transition': len(df_neuter),
         'age': pd.Series(build_ages_histogram(df)),
         'ageStats': {
             'avg': round(df['age'].mean(), 1),
@@ -195,12 +197,12 @@ def analyse(group: str, df: pd.DataFrame, echo: bool = False, diffs: List[int] =
         'labelsSexuality': extract_question(df, 20, include_aggregates=True, remove_underscores=False),
         'labelsRomantic': extract_question(df, 21, include_aggregates=True, remove_underscores=False),
         'transtionAnswered': extract_question_single(df, 22),
-        'transitionSocial': extract_question_single(df, 23),
-        'transitionName': extract_question_single(df, 24),
-        'transitionMarker': extract_question_single(df, 25),
-        'transitionPhysical': extract_question_single(df, 26),
-        'transitionHormonal': extract_question_single(df, 27),
-        'transitionSurgical': extract_question_single(df, 28),
+        'transitionSocial': extract_question_single(df_transition, 23),
+        'transitionName': extract_question_single(df_transition, 24),
+        'transitionMarker': extract_question_single(df_transition, 25),
+        'transitionPhysical': extract_question_single(df_transition, 26),
+        'transitionHormonal': extract_question_single(df_transition, 27),
+        'transitionSurgical': extract_question_single(df_transition, 28),
     }
 
     stats_json = {

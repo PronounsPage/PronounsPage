@@ -2,6 +2,7 @@
     "size": 2415,
     "size_plural": 415,
     "size_neuter": 1082,
+    "size_transition": 1082,
     "age": {
         "13": 0.166,
         "14": 0.911,
@@ -409,60 +410,60 @@
         "tak": 69.6
     },
     "transitionSocial": {
-        "jestem w trakcie": 9.2,
-        "jeszcze nie wiem": 4.2,
-        "ju\u017c przesz\u0142_m proces": 10.3,
+        "jestem w trakcie": 13.2,
+        "jeszcze nie wiem": 6.0,
+        "ju\u017c przesz\u0142_m proces": 14.8,
         "nie chc\u0119 odpowiada\u0107": 0.2,
-        "nie zamierzam": 3.1,
-        "przechodz\u0119/przesz\u0142_m detranzycj\u0119": 0.3,
-        "w cz\u0119\u015bci miejsc tak, w cz\u0119\u015bci nie": 37.2,
-        "zamierzam zacz\u0105\u0107 w przysz\u0142o\u015bci": 5.3
+        "nie zamierzam": 4.3,
+        "przechodz\u0119/przesz\u0142_m detranzycj\u0119": 0.4,
+        "w cz\u0119\u015bci miejsc tak, w cz\u0119\u015bci nie": 53.3,
+        "zamierzam zacz\u0105\u0107 w przysz\u0142o\u015bci": 7.5
     },
     "transitionName": {
-        "jestem w trakcie": 2.9,
-        "jeszcze nie wiem": 18.1,
-        "ju\u017c przesz\u0142_m proces": 5.4,
-        "nie chc\u0119 odpowiada\u0107": 0.1,
-        "nie zamierzam": 16.3,
-        "przechodz\u0119/przesz\u0142_m detranzycj\u0119": 0.0,
-        "zamierzam zacz\u0105\u0107 w przysz\u0142o\u015bci": 26.3
+        "jestem w trakcie": 4.2,
+        "jeszcze nie wiem": 26.0,
+        "ju\u017c przesz\u0142_m proces": 7.8,
+        "nie chc\u0119 odpowiada\u0107": 0.2,
+        "nie zamierzam": 23.2,
+        "przechodz\u0119/przesz\u0142_m detranzycj\u0119": 0.1,
+        "zamierzam zacz\u0105\u0107 w przysz\u0142o\u015bci": 37.7
     },
     "transitionMarker": {
-        "jestem w trakcie": 1.1,
-        "jeszcze nie wiem": 23.2,
-        "ju\u017c przesz\u0142_m proces": 1.4,
-        "nie chc\u0119 odpowiada\u0107": 0.8,
-        "nie zamierzam": 24.6,
-        "przechodz\u0119/przesz\u0142_m detranzycj\u0119": 0.0,
-        "zamierzam zacz\u0105\u0107 w przysz\u0142o\u015bci": 14.6
+        "jestem w trakcie": 1.6,
+        "jeszcze nie wiem": 33.3,
+        "ju\u017c przesz\u0142_m proces": 2.0,
+        "nie chc\u0119 odpowiada\u0107": 1.1,
+        "nie zamierzam": 35.2,
+        "przechodz\u0119/przesz\u0142_m detranzycj\u0119": 0.1,
+        "zamierzam zacz\u0105\u0107 w przysz\u0142o\u015bci": 20.9
     },
     "transitionPhysical": {
-        "jestem w trakcie": 27.0,
-        "jeszcze nie wiem": 10.5,
-        "ju\u017c przesz\u0142_m proces": 7.1,
-        "nie chc\u0119 odpowiada\u0107": 1.1,
-        "nie zamierzam": 11.6,
-        "przechodz\u0119/przesz\u0142_m detranzycj\u0119": 0.6,
-        "zamierzam zacz\u0105\u0107 w przysz\u0142o\u015bci": 11.3
+        "jestem w trakcie": 38.8,
+        "jeszcze nie wiem": 15.1,
+        "ju\u017c przesz\u0142_m proces": 10.2,
+        "nie chc\u0119 odpowiada\u0107": 1.5,
+        "nie zamierzam": 16.4,
+        "przechodz\u0119/przesz\u0142_m detranzycj\u0119": 0.9,
+        "zamierzam zacz\u0105\u0107 w przysz\u0142o\u015bci": 16.2
     },
     "transitionHormonal": {
-        "jestem w trakcie": 5.7,
-        "jeszcze nie wiem": 20.3,
-        "ju\u017c przesz\u0142_m proces": 1.0,
-        "nie chc\u0119 odpowiada\u0107": 0.5,
-        "nie zamierzam": 25.3,
-        "przechodz\u0119/przesz\u0142_m detranzycj\u0119": 0.2,
-        "stosuj\u0119 microdosing": 0.6,
-        "zamierzam zacz\u0105\u0107 w przysz\u0142o\u015bci": 15.4
+        "jestem w trakcie": 8.2,
+        "jeszcze nie wiem": 29.2,
+        "ju\u017c przesz\u0142_m proces": 1.4,
+        "nie chc\u0119 odpowiada\u0107": 0.7,
+        "nie zamierzam": 36.2,
+        "przechodz\u0119/przesz\u0142_m detranzycj\u0119": 0.4,
+        "stosuj\u0119 microdosing": 0.8,
+        "zamierzam zacz\u0105\u0107 w przysz\u0142o\u015bci": 22.2
     },
     "transitionSurgical": {
-        "jestem w trakcie": 1.1,
-        "jeszcze nie wiem": 16.0,
-        "ju\u017c przesz\u0142_m proces": 2.6,
-        "nie chc\u0119 odpowiada\u0107": 0.4,
-        "nie zamierzam": 20.9,
-        "przechodz\u0119/przesz\u0142_m detranzycj\u0119": 0.0,
-        "zamierzam zacz\u0105\u0107 w przysz\u0142o\u015bci": 28.3
+        "jestem w trakcie": 1.5,
+        "jeszcze nie wiem": 23.0,
+        "ju\u017c przesz\u0142_m proces": 3.7,
+        "nie chc\u0119 odpowiada\u0107": 0.5,
+        "nie zamierzam": 30.0,
+        "przechodz\u0119/przesz\u0142_m detranzycj\u0119": 0.1,
+        "zamierzam zacz\u0105\u0107 w przysz\u0142o\u015bci": 40.7
     },
     "diff": {
         "spis-2022": {
