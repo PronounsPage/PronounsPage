@@ -187,7 +187,7 @@ def ensure_empty_dir(dir: Path) -> Path:
     return dir
 
 
-def analyse(group: str, df: pd.DataFrame, echo: bool = False, diffs: List[int] = None):
+def analyse(group: str, df: pd.DataFrame, full_df: pd.DataFrame, echo: bool = False, diffs: List[int] = None):
     ensure_empty_dir(outputDir / group)
 
     df_plural = df[df['7_aggr_mnogie'] == 1]
@@ -196,9 +196,13 @@ def analyse(group: str, df: pd.DataFrame, echo: bool = False, diffs: List[int] =
 
     stats = {
         'size': len(df),
+        'size_subset_percent': percent(len(df), len(full_df)),
         'size_plural': len(df_plural),
+        'size_plural_percent': percent(len(df_plural), len(df)),
         'size_neuter': len(df_neuter),
+        'size_neuter_percent': percent(len(df_neuter), len(df)),
         'size_transition': len(df_transition),
+        'size_transition_subset_percent': percent(len(df_transition), len(df)),
         'age': pd.Series(build_ages_histogram(df)),
         'ageStats': {
             'avg': round(df['age'].mean(), 1),
@@ -317,14 +321,14 @@ if __name__ == '__main__':
     diffs = [2021, 2022, 2023]
 
     stats = {
-        'general': analyse('general', df, args.echo, diffs),
-        'location_poland': analyse('location_poland', df[df['4_'] == 'w Polsce'], args.echo, diffs),
-        'location_abroad': analyse('location_abroad', df[df['4_'] == 'za granicą'], args.echo, diffs),
-        'agab_f': analyse('agab_f', df[df['1_'] == 'żeńską'], args.echo, diffs),
-        'agab_m': analyse('agab_m', df[df['1_'] == 'męską'], args.echo, diffs),
-        # 'agab_x': analyse('agab_x', df[df['1_'] == 'inną (w jurysdykcjach, gdzie to możliwe)'], args.echo, diffs),
-        'younger': analyse('younger', df[df['age'] < 25], args.echo, diffs),
-        'older': analyse('older', df[df['age'] >= 25], args.echo, diffs),
+        'general': analyse('general', df, df, args.echo, diffs),
+        'location_poland': analyse('location_poland', df[df['4_'] == 'w Polsce'], df, args.echo, diffs),
+        'location_abroad': analyse('location_abroad', df[df['4_'] == 'za granicą'], df, args.echo, diffs),
+        'agab_f': analyse('agab_f', df[df['1_'] == 'żeńską'], df, args.echo, diffs),
+        'agab_m': analyse('agab_m', df[df['1_'] == 'męską'], df, args.echo, diffs),
+        # 'agab_x': analyse('agab_x', df[df['1_'] == 'inną (w jurysdykcjach, gdzie to możliwe)'], df, args.echo, diffs),
+        'younger': analyse('younger', df[df['age'] < 25], df, args.echo, diffs),
+        'older': analyse('older', df[df['age'] >= 25], df, args.echo, diffs),
     }
 
     comparisons = {

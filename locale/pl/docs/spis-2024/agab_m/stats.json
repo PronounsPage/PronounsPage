@@ -1,8 +1,12 @@
 {
     "size": 562,
+    "size_subset_percent": 18.18,
     "size_plural": 107,
+    "size_plural_percent": 19.04,
     "size_neuter": 279,
+    "size_neuter_percent": 49.64,
     "size_transition": 381,
+    "size_transition_subset_percent": 67.79,
     "age": {
         "14": 0.534,
         "15": 1.246,
