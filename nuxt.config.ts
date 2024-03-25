@@ -383,7 +383,7 @@ const nuxtConfig: NuxtConfig = {
         KEYWORDS: keywords,
     },
     serverMiddleware: [
-        // '~/server/no-ssr.ts',
+        '~/server/no-ssr.ts',
         '~/server/index.ts',
     ],
     axios: {
