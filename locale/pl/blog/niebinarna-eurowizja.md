@@ -6,6 +6,8 @@
 
 _Content warning: w tekście pojawia się wspomnienie o przemocy seksualnej_
 
+- **[Eurowizja 2024 – komentarz w sprawie artykułu o queerowych osobach artystycznych](/blog/niebinarna-eurowizja-komentarz)**
+
 [Konkurs Piosenki Eurowizji](https://eurovision.tv/) od dawna cieszy się dużą popularnością wśród społeczności queerowej; 
 jest też pełen reprezentacji różnorodnych queerowych tożsamości
 – w tematyce nienormatywności płciowej do głowy przychodzi chociażby [Dana International](https://www.youtube.com/watch?v=Fv83u7-mNWQ),
@@ -86,17 +88,3 @@ chwaląca kulturę Australijskich Osób Aborygeńskich (z której pochodzi Zaach
 Tekst jest po angielsku oraz w języku Yankunytjatjara. 
 
 {embed=//youtube.com/embed/tJ2IaHxCvdw=Electric Fields - One Milkali}
-
-<div class="alert alert-info small">
-
-**W odpowiedzi na komentarze:**
-
-Izrael na Eurowizji to faktycznie skandal. Jako kolektyw potępiamy ludobójstwo w Gazie, co każda osoba może zobaczyć na naszej stronie głównej. 
-
-Ale w tekście nikt Izraelowi żadnej pochwały nie sypie. Eurowizja to jedna z największych scen muzycznych na świecie. Artyści często spędzają lata próbując się na nią dostać i w mojej opinii warto jest wspomnieć o queerach którym się udało odnieść sukces w swoich krajach i zdobyć renomę często wystarczającą by z imienia zostać na tak dużą scenę zaproszeni.
-
-Do oglądania Eurowizji w tym czy innym roku nikogo nie zachęcamy. Ale marzenia Nemo, OIiego, Zaachariaha i innych są warte chociaż wspomnienia mimo że wydarzenia nie sprzyjają Eurowizji.
-
-I owszem możemy się spierać czy powinni się wycofać z udziału czy nie? Czy powinniśmy oglądać czy nie? Ale faktem jest że event się odbędzie. Jak nie oni to telewizje by kogo innego wysłały. Tekst jest po to by cieszyć się z artystów i reprezentacji na światowym evencie.
-
-</div>
