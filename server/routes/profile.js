@@ -646,7 +646,7 @@ router.post('/profile/save', handleErrorAsync(async (req, res) => {
         req.body.customFlags = Object.values(req.body.customFlags);
     }
 
-    if (req.body.opinions.length > 5 ||
+    if (req.body.opinions.length > 10 ||
         req.body.names.length > 128 ||
         req.body.pronouns.length > 128 ||
         req.body.links.length > 128 ||

@@ -117,7 +117,7 @@
                     </template>
                     <template #opinions>
                         <LegendOpinionListInput v-model="defaultOpinions" readonly class="mb-0" />
-                        <LegendOpinionListInput v-model="opinions" :maxitems="5" />
+                        <LegendOpinionListInput v-model="opinions" :maxitems="10" />
                     </template>
 
                     <template #names-header>
