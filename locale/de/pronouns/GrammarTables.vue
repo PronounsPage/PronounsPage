@@ -75,7 +75,7 @@ const genders = [
     },
     {
         name: 'Neutrum',
-        icon: 'neuter',
+        icon: 'neutrum',
         abbreviation: 'n',
     },
 ];

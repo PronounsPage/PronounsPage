@@ -7,7 +7,7 @@
         class="icon"
         @error="fallBack"
     >
-    <span v-else :class="[`fa${iconSet}`, `fa-${icon}`, 'fa-fw', hover ? 'fa-hover' : '']" :style="`font-size: ${size}em`"></span>
+    <span v-else :class="[`fa${iconSet}`, `fa-${icon}`, 'fa-fw', hover ? 'fa-hover' : '']" :style="style"></span>
 </template>
 
 <script lang="ts">
@@ -44,7 +44,11 @@ export default Vue.extend({
             return this.value.split(':');
         },
         icon(): string {
-            return this.valueParts[this.valueParts.length - 1];
+            const icon = this.valueParts[this.valueParts.length - 1];
+            if (icon === 'neutrum') {
+                return 'neuter';
+            }
+            return icon;
         },
         iconSet(): string {
             return this.valueParts.length > 1 ? this.valueParts[0] : this.set;
@@ -60,6 +64,16 @@ export default Vue.extend({
                 return `/img/${this.inverse ? this.value.replace('.png', '-inverse.png') : this.value}`;
             }
             return null;
+        },
+        style(): string {
+            const properties = [];
+            if (this.size !== 1) {
+                properties.push(`font-size: ${this.size}em`);
+            }
+            if (this.v === 'neutrum') {
+                properties.push('transform: rotate(225deg)');
+            }
+            return properties.join(';');
         },
     },
     watch: {
