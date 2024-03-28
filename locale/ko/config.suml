@@ -44,8 +44,8 @@ pronouns:
 pronunciation:
     enabled: true
     voices:
-        GB:
-            language: 'ko-KO'
+        KO:
+            language: 'ko-KR'
             voice: 'Seoyeon'
             engine: 'neural'
 

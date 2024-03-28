@@ -1,18 +1,19 @@
 import './setup.ts';
 
 import dbConnection from './db.ts';
-import awsConfig from './aws.js';
-import S3 from 'aws-sdk/clients/s3.js';
+import { awsConfig, awsParams } from './aws.ts';
+import { S3 } from '@aws-sdk/client-s3';
+import type { ListObjectsV2Output, ObjectIdentifier, _Object } from '@aws-sdk/client-s3';
 
 const execute = process.env.EXECUTE === '1';
 
 console.log(execute ? 'WILL REMOVE FILES!' : 'Dry run');
 
-async function cleanup() {
+async function cleanup(): Promise<void> {
     console.log('--- Fetching ids expected to stay ---');
     const db = await dbConnection();
 
-    const avatars = {};
+    const avatars: Record<string, true> = {};
     for (const row of await db.all(`
         SELECT avatarSource
         FROM users
@@ -20,7 +21,7 @@ async function cleanup() {
         avatars[row.avatarSource.match('https://[^/]+/images/(.*)-(?:thumb|avatar).png')[1]] = true;
     }
 
-    const flags = {};
+    const flags: Record<string, true> = {};
     for (const row of await db.all(`
         SELECT customFlags
         FROM profiles
@@ -31,7 +32,7 @@ async function cleanup() {
         }
     }
 
-    const sources = {};
+    const sources: Record<string, true> = {};
     for (const row of await db.all(`
         SELECT images
         FROM sources
@@ -42,7 +43,7 @@ async function cleanup() {
         }
     }
 
-    const terms = {};
+    const terms: Record<string, true> = {};
     for (const row of await db.all(`
         SELECT images
         FROM terms
@@ -53,7 +54,7 @@ async function cleanup() {
         }
     }
 
-    const cards = {};
+    const cards: Record<string, true> = {};
     for (const row of await db.all(`
         SELECT card
         FROM profiles
@@ -90,33 +91,37 @@ async function cleanup() {
     let removedSize = 0;
 
     const chunkSize = 1000;
-    let marker = undefined;
+    let continuationToken: string | undefined = undefined;
     while (true) {
         console.log('Making a request');
-        const objects = await s3.listObjects({
+        const objects: ListObjectsV2Output = await s3.listObjectsV2({
             Prefix: 'images/',
             MaxKeys: chunkSize,
-            Marker: marker,
-        }).promise();
+            ContinuationToken: continuationToken,
+            ...awsParams,
+        });
+        if (!objects.Contents) {
+            break;
+        }
+        continuationToken = objects.NextContinuationToken;
 
-        const toRemove = [];
-        const remove = async (object, reason) => {
+        const toRemove: ObjectIdentifier[] = [];
+        const remove = async (object: _Object, reason: string): Promise<void> => {
             console.log(`REMOVING: ${object.Key} (${reason})`);
-            toRemove.push({ Key: object.Key });
+            toRemove.push({ Key: object.Key! });
             removed += 1;
-            removedSize += object.Size;
+            removedSize += object.Size!;
         };
 
         for (const object of objects.Contents) {
             overall++;
-            marker = object.Key;
 
-            if (object.LastModified > new Date() - 60 * 60 * 1000) {
+            if (object.LastModified!.getTime() > new Date().getTime() - 60 * 60 * 1000) {
                 fresh++;
                 continue;
             }
 
-            const [, id, size] = object.Key.match('images/(.*)-(.*).png');
+            const [, id, size] = object.Key!.match('images/(.*)-(.*).png')!;
 
             if (avatars[id]) {
                 if (size !== 'thumb' && size !== 'avatar') {
@@ -145,7 +150,8 @@ async function cleanup() {
                 Delete: {
                     Objects: toRemove,
                 },
-            }).promise();
+                ...awsParams,
+            });
         }
 
         if (objects.Contents.length < chunkSize) {
@@ -154,35 +160,39 @@ async function cleanup() {
     }
 
     console.log('--- Cards ---');
-    marker = undefined;
+    continuationToken = undefined;
     while (true) {
         console.log('Making a request');
-        const objects = await s3.listObjects({
+        const objects: ListObjectsV2Output = await s3.listObjectsV2({
             Prefix: 'card/',
             MaxKeys: chunkSize,
-            Marker: marker,
-        }).promise();
+            ContinuationToken: continuationToken,
+            ...awsParams,
+        });
+        if (!objects.Contents) {
+            break;
+        }
+        continuationToken = objects.NextContinuationToken;
 
         const toRemove = [];
 
         for (const object of objects.Contents) {
             overall++;
-            marker = object.Key;
 
-            if (object.LastModified > new Date() - 60 * 60 * 1000) {
+            if (object.LastModified!.getTime() > new Date().getTime() - 60 * 60 * 1000) {
                 fresh++;
                 continue;
             }
 
-            const id = object.Key.endsWith('-dark.png')
-                ? object.Key.match('card/[^/]+/.+-([^-]+)-dark\.png')[1]
-                : object.Key.match('card/[^/]+/.+-([^-]+)\.png')[1];
+            const id = object.Key!.endsWith('-dark.png')
+                ? object.Key!.match('card/[^/]+/.+-([^-]+)-dark\.png')![1]
+                : object.Key!.match('card/[^/]+/.+-([^-]+)\.png')![1];
 
             if (!cards[id]) {
                 console.log(`REMOVING: ${object.Key}`);
-                toRemove.push({ Key: object.Key });
+                toRemove.push({ Key: object.Key! });
                 removed += 1;
-                removedSize += object.Size;
+                removedSize += object.Size!;
             }
         }
 
@@ -192,7 +202,8 @@ async function cleanup() {
                 Delete: {
                     Objects: toRemove,
                 },
-            }).promise();
+                ...awsParams,
+            });
         }
 
         if (objects.Contents.length < chunkSize) {

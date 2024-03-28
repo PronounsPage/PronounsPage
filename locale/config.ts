@@ -1,3 +1,5 @@
+import type { Engine, LanguageCode, VoiceId } from '@aws-sdk/client-polly';
+
 type Toggable<T> = ({ enabled: true } & T) | { enabled: false } & Partial<T>;
 
 export interface Config {
@@ -283,15 +285,15 @@ interface PronunciationVoiceConfig {
     /**
      * language code
      */
-    language: string;
+    language: LanguageCode;
     /**
      * voice name
      */
-    voice: string;
+    voice: VoiceId;
     /**
      * voice engine
      */
-    engine: 'standard' | 'neural';
+    engine: Engine;
 }
 
 interface SourcesConfig {
