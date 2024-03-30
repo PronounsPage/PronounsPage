@@ -353,6 +353,7 @@ const nuxtConfig: NuxtConfig = {
         },
         transpile: ['markdown-it'],
     },
+    modern: process.env.NODE_ENV === 'production',
     env: {
         ENV: process.env.ENV!,
         BASE_URL: process.env.BASE_URL!,
