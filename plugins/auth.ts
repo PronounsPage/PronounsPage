@@ -1,4 +1,3 @@
-import Vue from 'vue';
 import type { JwtPayload } from 'jsonwebtoken';
 import type { Plugin } from '@nuxt/types';
 import { isGranted, parseUserJwt } from '../src/helpers.ts';
@@ -15,7 +14,7 @@ declare module 'vue/types/vue' {
     }
 }
 
-const plugin: Plugin = ({ app, store }) => {
+const plugin: Plugin = ({ app, store }, inject) => {
     const token = app.$cookies.get('token');
     if (token) {
         store.commit('setToken', token);
@@ -24,13 +23,13 @@ const plugin: Plugin = ({ app, store }) => {
         }
     }
 
-    Vue.prototype.$user = (): User | null => store.state.user;
-    Vue.prototype.$isGranted = (area = '', locale = null): boolean => {
+    inject('user', (): User | null => store.state.user);
+    inject('isGranted', (area = '', locale = null): boolean => {
         return !!store.state.user &&
             !!store.state.user.authenticated &&
             isGranted(store.state.user, locale || app.$config.locale, area)
         ;
-    };
+    });
 
     const getAccounts = (fallback: string | null = null): Record<string, JwtPayload> => {
         const tokens = (window.localStorage.getItem('account-tokens') || fallback || '').split('|').filter((x) => !!x);
@@ -49,10 +48,10 @@ const plugin: Plugin = ({ app, store }) => {
             .join('|'));
     };
 
-    Vue.prototype.$accounts = (): void => {
+    inject('accounts', (): void => {
         saveAccounts(getAccounts(store.state.token));
-    };
-    Vue.prototype.$setToken = (token: string): void => {
+    });
+    inject('setToken', (token: string): void => {
         const accounts = getAccounts();
 
         const usernameBefore = store.state.user?.username;
@@ -76,8 +75,8 @@ const plugin: Plugin = ({ app, store }) => {
             bc.postMessage(usernameAfter);
             bc.close();
         }
-    };
-    Vue.prototype.$removeToken = (username: string | null = null): void => {
+    });
+    inject('removeToken', (username: string | null = null): void => {
         const accounts = getAccounts();
 
         if (store.state.user) {
@@ -93,7 +92,7 @@ const plugin: Plugin = ({ app, store }) => {
             }
         }
         saveAccounts(accounts);
-    };
+    });
 };
 
 export default plugin;
