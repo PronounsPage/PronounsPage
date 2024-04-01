@@ -81,7 +81,10 @@ export const head = ({ title, description, banner, noindex = false, keywords }: 
     }
 
     if (banner) {
-        banner = `${process.env.BASE_URL}/${banner.replace(/^\//, '')}`;
+        banner = banner.replace(/^\//, '');
+        if (!banner.startsWith('https://')) {
+            banner = `${process.env.BASE_URL}/${banner}`;
+        }
         meta.meta.push({ hid: 'og:image', property: 'og:image', content: banner });
         meta.meta.push({ hid: 'twitter:image', property: 'twitter:image', content: banner });
     }
@@ -255,7 +258,7 @@ export const isGranted = (user: Pick<User, 'roles'>, locale: string | null, area
     return false;
 };
 
-type ErrorAsyncFunction = (req: Request, res: Response, next?: NextFunction) => Promise<Response>;
+type ErrorAsyncFunction = (req: Request, res: Response, next?: NextFunction) => Promise<unknown>;
 export const handleErrorAsync = (func: ErrorAsyncFunction) => {
     return (req: Request, res: Response, next: NextFunction): void => {
         func(req, res, next).catch((error: unknown) => next(error));

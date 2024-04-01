@@ -2565,6 +2565,22 @@ links:
             url: '/blog/niebinarne-rodzicielstwo-imie'
             headline: 'Niebinarne rodzicielstwo, część III. Imię dla dziecka'
     endorsements:
+        pomiedzy:
+            author: 'Renata Kim'
+            title: 'Pomiędzy. Historie osób niebinarnych'
+            publisher: 'Wydawnictwo Luna'
+            link: 'https://www.empik.com/pomiedzy-historie-osob-niebinarnych-kim-renata,p1468843855,ksiazka-p'
+            description:
+                - >
+                    „Pomiędzy” to zbiór fascynujących rozmów, w których Renata Kim oddaje głos osobom niebinarnym,
+                    ich bliskim, oraz osobom eksperckim. Jest wszechstronnie: od procesu odkrywania swojej tożsamości,
+                    przez historie coming outów, wykluczenia, akceptacji, do kwestii prawnych, medycznych czy naukowych.
+                    Osobom poszukujących książka daje potrzebne wsparcie i kieruje do wartościowych źródeł,
+                    a osbom cispłciowym, zwłaszcza bliskim, pomaga zrozumieć i być lepszymi osobami sojuszniczymi.
+                - >
+                    {/@andrea=Andrea} dokonało konsultacji językowej, a {/@szymon=Szymon} przygotował listę publikacji naukowych
+                    załączoną do książki. Nasz projekt jest wielokrotnie wspominany w treści, a Kolektyw objął publikację mecenatem.
+            review: 'pomiedzy'
         mow-ono:
             author: 'Katarzyna Skrzydłowska-Kalukin, Joanna Sokolińska'
             title: 'Mów o mnie ono'

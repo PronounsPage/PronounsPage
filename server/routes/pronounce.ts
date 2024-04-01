@@ -3,9 +3,10 @@ import sha1 from 'sha1';
 import { convertPronunciationStringToSsml, handleErrorAsync } from '../../src/helpers.ts';
 import { Base64 } from 'js-base64';
 
-import awsConfig from '../aws.js';
-import Polly from 'aws-sdk/clients/polly.js';
-import S3 from 'aws-sdk/clients/s3.js';
+import { awsConfig, awsParams } from '../aws.ts';
+import { Polly } from '@aws-sdk/client-polly';
+import { S3, NoSuchKey } from '@aws-sdk/client-s3';
+import type { NodeJsClient } from '@smithy/types';
 
 const router = Router();
 
@@ -16,21 +17,25 @@ router.get('/pronounce/:voice/:pronunciation', handleErrorAsync(async (req, res)
         return res.status(404).json({ error: 'Not found' });
     }
 
-    const voice = global.config.pronunciation.voices[req.params.voice];
+    const voice = global.config.pronunciation?.voices?.[req.params.voice];
     if (!voice) {
         return res.status(404).json({ error: 'Not found' });
     }
 
-    const s3 = new S3(awsConfig);
-    const polly = new Polly(awsConfig);
+    const s3 = new S3(awsConfig) as NodeJsClient<S3>;
+    const polly = new Polly(awsConfig) as NodeJsClient<Polly>;
 
     const ssml = convertPronunciationStringToSsml(text);
     const key = `pronunciation/${global.config.locale}-${req.params.voice}/${sha1(ssml)}.mp3`;
 
     try {
-        const s3getResponse = await s3.getObject({ Key: key }).promise();
-        return res.set('content-type', s3getResponse.ContentType).send(s3getResponse.Body);
-    } catch {
+        const s3Response = await s3.getObject({ Key: key, ...awsParams });
+        res.set('content-type', s3Response.ContentType);
+        return s3Response.Body!.pipe(res);
+    } catch (error) {
+        if (!(error instanceof NoSuchKey)) {
+            throw error;
+        }
         const pollyResponse = await polly.synthesizeSpeech({
             TextType: 'ssml',
             Text: ssml,
@@ -38,15 +43,18 @@ router.get('/pronounce/:voice/:pronunciation', handleErrorAsync(async (req, res)
             LanguageCode: voice.language,
             VoiceId: voice.voice,
             Engine: voice.engine,
-        }).promise();
-
+        });
+        const buffer = await pollyResponse.AudioStream!.transformToByteArray();
         await s3.putObject({
             Key: key,
-            Body: pollyResponse.AudioStream,
+            Body: buffer,
             ContentType: pollyResponse.ContentType,
-        }).promise();
+            ...awsParams,
+        });
 
-        return res.set('content-type', pollyResponse.ContentType).send(pollyResponse.AudioStream);
+        res.set('content-type', pollyResponse.ContentType);
+        res.write(buffer);
+        return res.end();
     }
 }));
 

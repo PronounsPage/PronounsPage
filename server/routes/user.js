@@ -14,7 +14,7 @@ import assert from 'assert';
 import { addMfaInfo } from './mfa.js';
 import buildLocaleList from '../../src/buildLocaleList.ts';
 import { lookupBanArchive } from '../ban.js';
-import copyAvatar from '../avatarCopy.js';
+import copyAvatar from '../avatarCopy.ts';
 import { usernameRegex, usernameUnsafeRegex } from '../../src/username.ts';
 const config = loadSuml('config');
 import auditLog from '../audit.ts';

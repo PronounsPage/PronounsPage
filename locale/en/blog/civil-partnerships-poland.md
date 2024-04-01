@@ -12,7 +12,7 @@ and among them was [Anna Tess Gołębiowska](/@Tess) from our Collective!
 The meeting took place on March 18th 2024 in the Chancellery of the Prime Minister, in the building's biggest hall.
 It was the first ministerial meeting of that scale with the queer community –
 but not the first official meeting of the new minister with queer people –  two weeks earlier she met with the foundation
-“Rainbow Families” to talk about their life in Poland, their needs, and children waiting for a safer future.
+[“Rainbow Families”](https://teczowerodziny.pl/) to talk about their life in Poland, their needs, and children waiting for a safer future.
 
 We invite you to read Tess's report from the meeting:
 
@@ -30,7 +30,7 @@ wants to fight for our rights and is outraged that they are not yet obvious to e
 {embed=//youtube.com/embed/Dpaj1DBG3ek=Polish news station TVN24 on the meeting}
 
 The meeting consisted of two parts: presentation and discussion. First, people from our community, i.e. Mirosława Makuchowska
-(“Campaign Against Homophobia”) and Hubert Sobecki (“Love Does Not Exclude”), briefly recalled the history of the Polish LGBTQIAP+ movement,
+([“Campaign Against Homophobia”](https://kph.org.pl/en/)) and Hubert Sobecki ([“Love Does Not Exclude”](https://mnw.org.pl/en/)), briefly recalled the history of the Polish LGBTQIAP+ movement,
 with particular emphasis on the demands of civil partnerships and marriage equality, as well as previous draft bills,
 along with their shortcomings and advantages. Minister Joanna Knapińska from the Government Legislation Center, in turn,
 presented what exactly the work on each act looks like, with particular emphasis on the consultation and pre-consultation processes.
@@ -85,8 +85,8 @@ during a meeting doesn't hurt anyone, and it is definitely more inclusive.
 
 **The Minister for Equality announced that this will not be our last meeting – and I hope that our cooperation
 will develop effectively, and Katarzyna Kotula will be our voice in the government.
-She has already shown that although she is a minister without portfolio, she has the enthusiasm to work hard,
-it is clear that she is a person who started her political career with activism.
+She has already shown that although she is a minister who doesn't lead government administration department,
+she has the enthusiasm to work hard, it is clear that she is a person who started her political career with activism.
 The most important issue left to us now is to formulate the most important demands for us,
 five from each organization, which, in our opinion, must be included in the civil partnerships act.
 So we're turning to the Polish nonbinary community, asking what do they think is most important to bring up –

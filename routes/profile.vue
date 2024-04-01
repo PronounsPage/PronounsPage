@@ -28,14 +28,14 @@
             </MarkSus>
             -->
 
-            <ClientOnly>
-                <Profile :user="user" :profile="profile" :terms="terms" />
-                <template #placeholder>
+            <!--<ClientOnly>-->
+            <Profile :user="user" :profile="profile" :terms="terms" />
+            <!--<template #placeholder>
                     <div class="text-center" style="min-height: 400px">
                         <Spinner size="5rem" />
                     </div>
                 </template>
-            </ClientOnly>
+            </ClientOnly>-->
 
             <div v-if="profile.sensitive.length && contentWarningDismissed" class="text-center">
                 <ContentWarning

@@ -15,8 +15,8 @@ import { normaliseUrl } from '../../src/links.js';
 import allLocales from '../../locale/locales.ts';
 import auditLog from '../audit.ts';
 import crypto from '../../src/crypto.js';
-import awsConfig from '../aws.js';
-import S3 from 'aws-sdk/clients/s3.js';
+import { awsConfig, awsParams } from '../aws.ts';
+import { S3, NoSuchKey } from '@aws-sdk/client-s3';
 import zlib from 'zlib';
 import multer from 'multer';
 
@@ -646,7 +646,7 @@ router.post('/profile/save', handleErrorAsync(async (req, res) => {
         req.body.customFlags = Object.values(req.body.customFlags);
     }
 
-    if (req.body.opinions.length > 5 ||
+    if (req.body.opinions.length > 10 ||
         req.body.names.length > 128 ||
         req.body.pronouns.length > 128 ||
         req.body.links.length > 128 ||
@@ -981,7 +981,8 @@ router.get('/profile/export', handleErrorAsync(async (req, res) => {
         try {
             const data = await s3.getObject({
                 Key: `images/${id}-flag.png`,
-            }).promise();
+                ...awsParams,
+            });
             images[id] = {
                 flag: data.Body.toString('base64'),
             };
@@ -1037,16 +1038,22 @@ router.post('/profile/import', multer({ limits: { fileSize: 10 * 1024 * 1024 } }
             try {
                 await s3.headObject({
                     Key: `images/${id}-${size}.png`,
-                }).promise();
+                    ...awsParams,
+                });
                 continue;
-            } catch (error) {}
+            } catch (error) {
+                if (!(error instanceof NoSuchKey)) {
+                    throw error;
+                }
+            }
 
             await s3.putObject({
                 Key: `images/${id}-${size}.png`,
                 Body: Buffer.from(content, 'base64'),
                 ContentType: 'image/png',
                 ACL: 'public-read',
-            }).promise();
+                ...awsParams,
+            });
         }
     }
 

@@ -48,7 +48,9 @@
         <span v-else class="text-center">
             <span class="me-2">
                 <a v-if="providerOptions.avatars && connection.avatar" href="#" @click.prevent="$emit('setAvatar', provider)">
-                    <Avatar :src="connection.avatarCopy || connection.avatar" :user="$user()" dsize="2rem" validate />
+                    <Tooltip :text="$t('user.avatar.change')">
+                        <Avatar :src="connection.avatarCopy || connection.avatar" :user="$user()" dsize="2rem" validate />
+                    </Tooltip>
                 </a>
                 {{ connection.name }}
             </span>

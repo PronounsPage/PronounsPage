@@ -40,6 +40,11 @@ Tutaj mały drobiazg: catering był w całości wegetariański, w większości w
 
 — Anna Tess Gołębiowska (ono/jego)
 
+<a href="/docs-local/Związki-partnerskie-postulaty-RJN.pdf" target="_blank" rel="noopener" class="btn btn-outline-primary d-block-force my-5">
+    <span class="fal fa-file"></span>
+    Nasze wybrane postulaty (PDF)
+</a>
+
 {gallery={
     "/img-local/blog/kprm-konsultacje-1.jpg": "! Tess i Ali Kopacz (on/jego) z kolektywu Równoważni_k",
     "/img-local/blog/kprm-konsultacje-2.jpg": "! Lu Olszewski (ona/jej) z niebinarnosc.pl, Katarzyna Kotula i Tess",
@@ -48,11 +53,5 @@ Tutaj mały drobiazg: catering był w całości wegetariański, w większości w
 }}
 
 <!--
-TODO
-https://allmylinks.com/queer-ali
-
-<a href="TODO" target="_blank" rel="noopener" class="btn btn-outline-primary d-block-force my-5">
-    <span class="fal fa-file"></span>
-    Nasze wybrane postulaty (PDF)
-</a>
+TODO https://allmylinks.com/queer-ali
 -->

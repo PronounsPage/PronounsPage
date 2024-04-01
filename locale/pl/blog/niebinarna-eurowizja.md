@@ -6,6 +6,8 @@
 
 _Content warning: w tekście pojawia się wspomnienie o przemocy seksualnej_
 
+- **[Eurowizja 2024 – komentarz w sprawie artykułu o queerowych osobach artystycznych](/blog/niebinarna-eurowizja-komentarz)**
+
 [Konkurs Piosenki Eurowizji](https://eurovision.tv/) od dawna cieszy się dużą popularnością wśród społeczności queerowej; 
 jest też pełen reprezentacji różnorodnych queerowych tożsamości
 – w tematyce nienormatywności płciowej do głowy przychodzi chociażby [Dana International](https://www.youtube.com/watch?v=Fv83u7-mNWQ),
