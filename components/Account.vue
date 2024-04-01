@@ -46,7 +46,9 @@
                         <Avatar :user="$user()" validate />
                     </p>
                     <div>
-                        <p class="mt-3 mb-1"><strong><T>user.avatar.change</T><T>quotation.colon</T></strong></p>
+                        <p class="mt-3 mb-1">
+                            <strong><T>user.avatar.change</T><T>quotation.colon</T></strong>
+                        </p>
                         <div v-if="$user().avatarSource === 'gravatar'" class="mt-3">
                             <a href="https://gravatar.com" target="_blank" rel="noopener" class="small">
                                 <Icon v="external-link" />
@@ -66,7 +68,9 @@
                             </a>
                         </div>
                         <ImageUploader small sizes="avatar" @uploaded="uploaded" />
-                        <p class="small my-2 avatar-social-hint"><T>user.avatar.social</T></p>
+                        <p class="small my-2 avatar-social-hint">
+                            <T>user.avatar.social</T>
+                        </p>
                     </div>
                 </div>
                 <div class="mx-2 flex-grow-1">
