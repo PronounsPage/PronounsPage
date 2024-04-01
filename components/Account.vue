@@ -36,14 +36,20 @@
         <div class="card mb-3">
             <div class="card-body d-flex flex-column flex-md-row">
                 <div class="mx-2 text-center">
+                    <p v-if="$isGranted('panel') || $isGranted('users')">
+                        <nuxt-link to="/admin" class="badge bg-primary text-white">
+                            <Icon v="collective-logo.svg" class="inverted" />
+                            <T>contact.team.member</T>
+                        </nuxt-link>
+                    </p>
                     <p class="mb-0">
                         <Avatar :user="$user()" validate />
                     </p>
-                    <div class="mb-2">
+                    <div>
+                        <p class="mt-3 mb-1"><strong><T>user.avatar.change</T><T>quotation.colon</T></strong></p>
                         <div v-if="$user().avatarSource === 'gravatar'" class="mt-3">
                             <a href="https://gravatar.com" target="_blank" rel="noopener" class="small">
                                 <Icon v="external-link" />
-                                <T>user.avatar.change</T>
                                 Gravatar
                             </a>
                         </div>
@@ -60,13 +66,8 @@
                             </a>
                         </div>
                         <ImageUploader small sizes="avatar" @uploaded="uploaded" />
+                        <p class="small my-2 avatar-social-hint"><T>user.avatar.social</T></p>
                     </div>
-                    <p v-if="$isGranted('panel') || $isGranted('users')">
-                        <nuxt-link to="/admin" class="badge bg-primary text-white">
-                            <Icon v="collective-logo.svg" class="inverted" />
-                            <T>contact.team.member</T>
-                        </nuxt-link>
-                    </p>
                 </div>
                 <div class="mx-2 flex-grow-1">
                     <Alert type="danger" :message="error" />
@@ -459,5 +460,11 @@ export default {
 
     .narrow-message {
         max-width: 56ch;
+    }
+
+    @include media-breakpoint-up('md') {
+        .avatar-social-hint {
+            max-width: 200px;
+        }
     }
 </style>

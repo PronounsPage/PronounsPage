@@ -1451,8 +1451,9 @@ user:
     logout: 'Wyloguj'
     avatar:
         header: 'Avatar'
-        change: 'Zmień'
+        change: 'Zmień avatar'
         failed: 'Odśwież połączenie z social media, by naprawić brakujący avatar.'
+        social: 'Możesz też przekopiować avatar z połączonego konta – po prostu kliknij na niego na liście socialek poniżej.'
     deleteAccount: 'Usuń konto'
     deleteAccountConfirm: 'Czy na pewno chcesz usunąć swoje konto? Ta operacja jest nieodwracalna!'
     socialConnection:
