@@ -95,6 +95,13 @@ When you want to use a different editor, you may need to configure some points t
 - Integrating Jest to easily view test results
 - Use `yaml` syntax highlighting for `.suml` files
 
+### Git
+
+To exclude large formatting commits, add the ignore file to your config via
+```bash
+git config blame.ignoreRevsFile .git-blame-ignore-revs
+```
+
 ### Tools
 
 For frontend development, check out the [Vue Devtools](https://vuejs.org/guide/scaling-up/tooling.html#browser-devtools).
