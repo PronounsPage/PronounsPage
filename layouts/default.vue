@@ -40,6 +40,7 @@ import dark from '../plugins/dark.ts';
 import sorter from 'avris-sorter';
 import { sleep } from '../src/helpers.ts';
 import md5 from 'js-md5';
+import { longtimeCookieSetting } from '../src/cookieSettings.ts';
 import { LoadScriptError } from '../src/errors.ts';
 import type { default as dialogueBox, DialogueMessage } from '../components/DialogueBox.vue';
 import type { Color } from '../src/bootstrap.ts';
@@ -242,7 +243,7 @@ export default dark.extend({
             gtag('config', 'G-TDJEP12Q3M');
         },
         checkTesterPassword(): void {
-            this.$cookies.set(TESTER_PASSWORD_COOKIE_KEY, this.testerPassword);
+            this.$cookies.set(TESTER_PASSWORD_COOKIE_KEY, this.testerPassword, longtimeCookieSetting);
             this.testerPasswordCookie = this.testerPassword;
         },
     },

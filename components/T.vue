@@ -12,6 +12,7 @@
 
 <script>
 import { mapState } from 'vuex';
+import { sessionCookieSetting } from '../src/cookieSettings.ts';
 
 export default {
     props: {
@@ -69,7 +70,7 @@ export default {
 
             if (newValue !== undefined) {
                 this.$store.commit('translate', { translator: this.$translator, key: this.key, newValue });
-                this.$cookies.set('translations', this.$store.state.translationChanges);
+                this.$cookies.set('translations', this.$store.state.translationChanges, sessionCookieSetting);
             }
         },
     },

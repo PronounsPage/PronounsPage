@@ -254,6 +254,7 @@
 </template>
 
 <script>
+import { longtimeCookieSetting } from '../src/cookieSettings.ts';
 import { head, sleep } from '../src/helpers.ts';
 import opinions from '../src/opinions.js';
 import mainPronoun from '../plugins/mainPronoun.js';
@@ -393,8 +394,8 @@ export default {
         },
         async impersonate() {
             const { token } = await this.$axios.$get(`/admin/impersonate/${encodeURIComponent(this.username)}`);
-            this.$cookies.set('impersonator', this.$cookies.get('token'));
-            this.$cookies.set('token', token);
+            this.$cookies.set('impersonator', this.$cookies.get('token'), longtimeCookieSetting);
+            this.$cookies.set('token', token, longtimeCookieSetting);
             await this.$router.push(`/${this.$config.user.route}`);
             setTimeout(() => window.location.reload(), 500);
         },

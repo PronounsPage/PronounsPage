@@ -1,7 +1,7 @@
 import type { JwtPayload } from 'jsonwebtoken';
 import type { Plugin } from '@nuxt/types';
 import { isGranted, parseUserJwt } from '../src/helpers.ts';
-import cookieSettings from '../src/cookieSettings.ts';
+import { longtimeCookieSetting } from '../src/cookieSettings.ts';
 import type { User } from '../src/user.ts';
 
 declare module 'vue/types/vue' {
@@ -62,7 +62,7 @@ const plugin: Plugin = ({ app, store }, inject) => {
             if (account.username && account.authenticated) {
                 accounts[account.username] = { token, account };
             }
-            app.$cookies.set('token', store.state.token, cookieSettings);
+            app.$cookies.set('token', store.state.token, longtimeCookieSetting);
         } else {
             app.$cookies.remove('token');
         }
@@ -88,7 +88,7 @@ const plugin: Plugin = ({ app, store }, inject) => {
                 app.$cookies.removeAll();
             } else {
                 store.commit('setToken', Object.values(accounts)[0].token);
-                app.$cookies.set('token', store.state.token, cookieSettings);
+                app.$cookies.set('token', store.state.token, longtimeCookieSetting);
             }
         }
         saveAccounts(accounts);

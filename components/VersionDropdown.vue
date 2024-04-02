@@ -53,6 +53,7 @@
 
 <script>
 import { mapState } from 'vuex';
+import { longtimeCookieSetting } from '../src/cookieSettings.ts';
 
 export default {
     props: {
@@ -76,7 +77,7 @@ export default {
         },
         setSpelling(spelling) {
             this.$store.commit('setSpelling', spelling);
-            this.$cookies.set('spelling', this.$store.state.spelling);
+            this.$cookies.set('spelling', this.$store.state.spelling, longtimeCookieSetting);
         },
     },
     computed: {

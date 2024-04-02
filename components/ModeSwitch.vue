@@ -14,6 +14,7 @@
 
 <script lang="ts">
 import dark from '../plugins/dark.ts';
+import { sessionCookieSetting } from '../src/cookieSettings.ts';
 import type { Mode } from '../plugins/dark.ts';
 
 export default dark.extend({
@@ -41,7 +42,7 @@ export default dark.extend({
             },
             set(darkMode) {
                 this.$store.commit('setDarkMode', darkMode);
-                this.$cookies.set('darkMode', darkMode);
+                this.$cookies.set('darkMode', darkMode, sessionCookieSetting);
             },
         },
     },
