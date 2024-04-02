@@ -292,6 +292,7 @@ const nuxtConfig: NuxtConfig = {
             enableAutoPageviews: false, // see comment on nuxtConfig.plausible.enableAutoPageviews
         },
     },
+    watch: ['data/config.suml'],
     watchers: {
         webpack: {
             aggregateTimeout: 300,
