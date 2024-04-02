@@ -74,6 +74,7 @@ const plugin: Plugin = ({ app, store }) => {
         if (usernameBefore !== usernameAfter) {
             const bc = new BroadcastChannel('account_switch');
             bc.postMessage(usernameAfter);
+            bc.close();
         }
     };
     Vue.prototype.$removeToken = (username: string | null = null): void => {

@@ -8,6 +8,15 @@ const plugin: Plugin = () => {
             },
         });
     }
+    if (!Object.prototype.hasOwnProperty.call(window, 'BroadcastChannel')) {
+        Object.defineProperty(window, 'BroadcastChannel', {
+            value: class {
+                postMessage() {}
+
+                close() {}
+            },
+        });
+    }
 };
 
 export default plugin;
