@@ -18,7 +18,7 @@ module.exports = {
         '@stylistic',
         '@stylistic/ts',
     ],
-    ignorePatterns: ['cache', 'census', 'data', 'dist', 'keys', 'new', 'static'],
+    ignorePatterns: ['cache', 'census', 'data', 'dist', 'keys', 'new', 'static', 'pnpm-lock.yaml'],
     parserOptions: {
         ecmaVersion: 'latest',
         sourceType: 'module',

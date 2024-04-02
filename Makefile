@@ -11,21 +11,21 @@ install:
 	if [ ! -d "${KEYS_DIR}" ]; then mkdir -p ${KEYS_DIR}; openssl genrsa  -out ${KEYS_DIR}/private.pem 2048; openssl rsa -in ${KEYS_DIR}/private.pem -outform PEM -pubout -out ${KEYS_DIR}/public.pem; fi
 	mkdir -p moderation
 	touch moderation/sus.txt moderation/rules-users.md moderation/rules-terminology.md moderation/rules-sources.md
-	yarn
-	yarn run-script server/migrate.ts
-	yarn run-script locale/generateSchemas.ts
+	pnpm install
+	pnpm run-file server/migrate.ts
+	pnpm run-file locale/generateSchemas.ts
 
 lint:
-	yarn lint
+	pnpm lint
 
 test:
-	yarn test
+	pnpm test
 
 run:
-	yarn dev
+	pnpm dev
 
 start:
-	node_modules/.bin/avris-daemonise start webserver yarn dev
+	node_modules/.bin/avris-daemonise start webserver pnpm dev
 
 stop:
 	node_modules/.bin/avris-daemonise stop webserver
@@ -33,11 +33,11 @@ stop:
 deploy: install
 	mkdir -p ./cache
 	git log -n 1 --pretty=format:"%H" > ./cache/version
-	yarn build
-	yarn run-script server/migrate.ts
+	pnpm build
+	pnpm run-file server/migrate.ts
 	ln -sfn ../data/img ./static/img-local
 	ln -sfn ../data/docs ./static/docs-local
-	yarn run-script server/sentry.ts
+	pnpm run-file server/sentry.ts
 
 switch:
 	rm -rf cache
@@ -47,4 +47,4 @@ switch:
 	if [ -d ./locale/${LANG}/img/logo ]; then echo ""; else ln -s ../../_/img/logo ./locale/${LANG}/img/logo; fi
 
 migrate:
-	yarn run-script server/migrate.ts
+	pnpm run-file server/migrate.ts

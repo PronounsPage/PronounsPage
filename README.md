@@ -3,7 +3,7 @@
 ## Dependencies
 
 - [NodeJS](https://nodejs.org/en) version 18.20.1
-- [Yarn](https://yarnpkg.com/getting-started/install) or other package manager
+- [pnpm](https://pnpm.io/installation) or other package manager
 
 ## Installation
 
@@ -67,7 +67,8 @@ and give a user the `*` role in the `roles` column.
 
 ### Package manager
 
-If you're having problems using Yarn, npm is probably fine, but remember to switch any `yarn [x]` commands for `npm run [x]`.\
+If you're having problems using pnpm, yarn or npm are probably fine,
+but remember to switch any `pnpm [x]` commands for `yarn [x]` or `npm run [x]`.\
 Remember to modify the `.env` file. You don't really need to set up any external APIs, just make up a secret.
 ```text
 // ...
@@ -205,7 +206,7 @@ If you're having issues with [HMR](https://webpack.js.org/concepts/hot-module-re
   ```
 
 #### Out-of-Memory in Nuxt development mode
-If you experience a `JavaScript heap out of memory` error, it may help to disable typechecking (you can still typecheck via your editor or `yarn vue-ts`):
+If you experience a `JavaScript heap out of memory` error, it may help to disable typechecking (you can still typecheck via your editor or `pnpm vue-ts`):
 - add to `nuxt.config.ts`:
   ```js
   typescript: {
