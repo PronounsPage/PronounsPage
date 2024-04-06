@@ -10,6 +10,7 @@
 
         <div>
             <T>nouns.personNouns.info</T>
+            <CensusStat type="nouns" item="osobatywy" colour="info"/>
             <p><Share :title="$t('nouns.personNouns.header')" /></p>
         </div>
 

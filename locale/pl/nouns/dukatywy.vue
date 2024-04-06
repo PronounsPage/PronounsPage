@@ -10,6 +10,7 @@
         <div class="d-flex flex-column flex-md-row">
             <div>
                 <T>nouns.dukajNouns.info</T>
+                <CensusStat type="nouns" item="dukatywy" colour="info"/>
                 <p><Share :title="$t('nouns.dukajNouns.header')" /></p>
             </div>
             <figure>

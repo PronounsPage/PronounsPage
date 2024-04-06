@@ -1,4 +1,5 @@
-let jsons = undefined;
+import { fetchJson } from './fetchJson.js'
+
 let census_groups = {};
 let census_comparisons = {};
 
@@ -22,42 +23,6 @@ const mainPlusDetails = (dict, wide) => (_, keys, content) => {
                 </details>`)
         .join('\n')
 }</div>`;
-};
-
-const fetchJson = (_, filename, key) => {
-    if (jsons === undefined) {
-        jsons = JSON.parse(process.env.JSONS);
-    }
-    let c = jsons[filename];
-    // terrible conventions, i know… i'm so tired…
-    let explicitSign = false;
-    let absolute = false;
-    if (key.startsWith('@')) {
-        explicitSign = true;
-        key = key.substring(1);
-    }
-    if (key.startsWith('^')) {
-        absolute = true;
-        key = key.substring(1);
-    }
-    for (let part of key.replace(/\\\./g, '£').split('.')) {
-        part = part.replace(/&#39;/g, '\'').replace(/£/g, '.');
-        c = c[part];
-        if (c === undefined) {
-            return `<span class="badge bg-danger text-white">item "${part}" is undefined (file ${filename})</span>`;
-        }
-    }
-    if (typeof c === 'number') {
-        if (absolute) {
-            c = Math.abs(c);
-        }
-        if (explicitSign && c > 0) {
-            c = `+${c}`;
-        }
-        // TODO make generic
-        c = c.toString().replace('.', ',');
-    }
-    return c;
 };
 
 const generateToC = (content, translator) => (_) => {
@@ -150,7 +115,14 @@ export default async function parseMarkdown(markdown, translator) {
             .replace(/<p>{census_groups(:.+?)?}<\/p>(.+?)<p>{\/census_groups}<\/p>/gms, mainPlusDetails(census_groups, false))
             .replace(/<p>{census_comparisons(:.+?)?}<\/p>(.+?)<p>{\/census_comparisons}<\/p>/gms, mainPlusDetails(census_comparisons, true))
 
-            .replace(/{json=([^=}]+)=([^=}]+)}/g, fetchJson)
+            .replace(/{json=([^=}]+)=([^=}]+)}/g, (_, filename, key) => {
+                try {
+                    return fetchJson(filename, key);
+                } catch (e) {
+                    // console.error(e);
+                    return `<span class="badge bg-danger text-white">${e}</span>`;
+                }
+            })
             .replace(/<h1 id="🏳️🌈-/g, '<h1 id="') // license header
             .replace(/{wide_table}/g, '<div class="table-wide table-responsive my-5 headers-nowrap">')
             .replace(/{\/wide_table}/g, '</div>')

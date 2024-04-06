@@ -1784,6 +1784,13 @@ census:
     cw:
         switch: 'Pokaż opcje zawierające odzyskane wyzwiska'
         label: 'CW: odzyskane wyzwisko'
+    stats:
+        source: 'Dane na podstawie {/blog/%edition%=Niebinarnego Spisu Powszechnego %year%}.'
+        pronouns: 'Form %item% używa <strong>%percentage%</strong> osób niebinarnych.'
+        nouns: 'Form tych używa <strong>%percentage%</strong> osób niebinarnych.'
+        labelsGender: 'Etykietki „%item%” jako opisu płci używa <strong>%percentage%</strong> osób niebinarnych.'
+        labelsSexuality: 'Etykietki „%item%” jako opisu orientacji seksualnej używa <strong>%percentage%</strong> osób niebinarnych.'
+        labelsRomantic: 'Etykietki „%item%” jako opisu orientacji romantycznej używa <strong>%percentage%</strong> osób niebinarnych.'
 
 share: 'Udostępnij'
 

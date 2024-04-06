@@ -64,6 +64,11 @@
             </ul>
         </div>
 
+        <div v-for="t in term.term">
+            <CensusStat v-for="potentialType in ['labelsGender', 'labelsSexuality', 'labelsRomantic']" :key="potentialType"
+                        :type="potentialType" :item="t.toLowerCase().replace(/ość$/, '_')"/>
+        </div>
+
         <div v-if="versions && term.versions.length" class="my-3 mx-2">
             <p>
                 <button :class="['btn', versionsShown ? 'btn-primary' : 'btn-outline-primary', 'btn-sm']" @click="versionsShown = !versionsShown">
