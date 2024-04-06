@@ -131,12 +131,6 @@
                         </div>
                         <div v-if="link" class="card-footer">
                             <LinkInput :link="link" />
-                            <div v-if="$config.pronouns.slashes" class="form-check form-switch">
-                                <label>
-                                    <input v-model="linkCompressedAlternative" class="form-check-input" type="checkbox">
-                                    <T>home.generator.compressedAlternative</T>
-                                </label>
-                            </div>
                         </div>
                     </div>
                 </li>
@@ -274,7 +268,6 @@ export default {
             // for its' default to prevent a crash
             selectedPronoun: pronouns[this.$config.pronouns.default].clone(true) ?? 'he',
             selectedMorpheme: '',
-            linkCompressedAlternative: false,
 
             customiseMultiple: false,
             multiple: this.$config.pronouns.multiple ? this.$config.pronouns.multiple.examples[0].split('&') : [],
@@ -330,7 +323,7 @@ export default {
             let link;
             if (this.usedBaseEquals) {
                 link = this.usedBase;
-            } else if (slashes && !this.linkCompressedAlternative) {
+            } else if (slashes) {
                 link = slashes;
             } else {
                 link = this.longLink;
