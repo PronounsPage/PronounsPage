@@ -1,4 +1,4 @@
-import { fetchJson } from './fetchJson.js'
+import { fetchJson } from './fetchJson.js';
 
 let census_groups = {};
 let census_comparisons = {};

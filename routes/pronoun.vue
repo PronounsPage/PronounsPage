@@ -65,7 +65,7 @@
                 </ul>
             </section>
 
-            <CensusStat type="pronouns" :item="selectedPronoun.name(glue)" colour="info"/>
+            <CensusStat type="pronouns" :item="selectedPronoun.name(glue)" colour="info" />
 
             <section v-if="selectedPronoun.history">
                 <template

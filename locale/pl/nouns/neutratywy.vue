@@ -10,7 +10,7 @@
         <div class="d-flex flex-column flex-md-row">
             <div>
                 <T>nouns.neuterNouns.info</T>
-                <CensusStat type="nouns" item="neutratywy" colour="info"/>
+                <CensusStat type="nouns" item="neutratywy" colour="info" />
                 <p><Share :title="$t('nouns.neuterNouns.header')" /></p>
             </div>
             <figure>

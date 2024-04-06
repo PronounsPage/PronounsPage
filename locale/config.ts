@@ -770,6 +770,10 @@ interface CensusConfig {
      */
     end: string;
     /**
+     * which json file to use for fetching in-page stats
+     */
+    latestResults: string;
+    /**
      * which answers for the first question are considered to be relevant for the census
      */
     relevant: string[];
