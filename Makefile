@@ -12,8 +12,8 @@ install:
 	mkdir -p moderation
 	touch moderation/sus.txt moderation/rules-users.md moderation/rules-terminology.md moderation/rules-sources.md
 	yarn
-	yarn ts-node server/migrate.ts
-	yarn ts-node locale/generateSchemas.ts
+	yarn run-script server/migrate.ts
+	yarn run-script locale/generateSchemas.ts
 
 lint:
 	yarn lint
@@ -34,10 +34,10 @@ deploy: install
 	mkdir -p ./cache
 	git log -n 1 --pretty=format:"%H" > ./cache/version
 	yarn build
-	yarn ts-node server/migrate.ts
+	yarn run-script server/migrate.ts
 	ln -sfn ../data/img ./static/img-local
 	ln -sfn ../data/docs ./static/docs-local
-	yarn ts-node server/sentry.ts
+	yarn run-script server/sentry.ts
 
 switch:
 	rm -rf cache
@@ -47,4 +47,4 @@ switch:
 	if [ -d ./locale/${LANG}/img/logo ]; then echo ""; else ln -s ../../_/img/logo ./locale/${LANG}/img/logo; fi
 
 migrate:
-	yarn ts-node server/migrate.ts
+	yarn run-script server/migrate.ts

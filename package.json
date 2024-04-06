@@ -9,6 +9,7 @@
         "start": "nuxt start",
         "export": "nuxt export",
         "serve": "nuxt serve",
+        "run-script": "NODE_OPTIONS=\"--import ./server/ts-node-esm.js\" node",
         "lint": "eslint --ext .cjs,.js,.json,.suml,.ts,.yml,.vue --fix .",
         "test": "node --experimental-vm-modules $(yarn bin jest)"
     },
