@@ -65,8 +65,12 @@
         </div>
 
         <div v-for="t in censusKeys">
-            <CensusStat v-for="potentialType in ['labelsGender', 'labelsSexuality', 'labelsRomantic']" :key="potentialType"
-                        :type="potentialType" :item="t"/>
+            <CensusStat
+                v-for="potentialType in ['labelsGender', 'labelsSexuality', 'labelsRomantic']"
+                :key="potentialType"
+                :type="potentialType"
+                :item="t"
+            />
         </div>
 
         <div v-if="versions && term.versions.length" class="my-3 mx-2">
@@ -111,7 +115,7 @@ export default {
         return {
             versionsShown: false,
             EventLevel,
-            censusKeys: new Set([this.term.key, ...this.term.term].filter(x => !!x).map(x => x.toLowerCase().replace(/ość$/, '_')))
+            censusKeys: new Set([this.term.key, ...this.term.term].filter((x) => !!x).map((x) => x.toLowerCase().replace(/ość$/, '_'))),
         };
     },
     methods: { buildImageUrl },
