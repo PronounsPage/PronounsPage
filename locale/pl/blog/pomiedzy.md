@@ -4,7 +4,7 @@
 
 ![Na czerwonym tle okładka książki: przeplatane palce, z lewej strony ze szpiczastymi paznokciami pomalowanymi na czerwono, z prawej ucięte krótko i niepomalowane. U góry napis „Renata Kim”, na dole „Pomiędzy”, poniżej „Historie osób niebinarnych” i logo wydawnictwa Luna](/img-local/blog/renata-kim-pomiedzy.png)
 
-Cudownie, gdy osoba z publiczna z dużą platformą i dużymi zasięgami podejmuje się tematu niebinarności, wprowadzając go coraz szerzej do mainstreamu.
+Cudownie, gdy osoba publiczna z dużą platformą i dużymi zasięgami podejmuje się tematu niebinarności, wprowadzając go coraz szerzej do mainstreamu.
 Jeszcze lepiej – gdy zamiast mówić o nas bez nas, robi to, oddając głos samym osobom niebinarnym, ich bliskim oraz ekspertkom.
 24 kwietnia premierę będzie miała książka Renaty Kim „Pomiędzy. Historie osób niebinarnych” – a [Kolektyw „Rada Języka Neutralnego”](/kolekty-rjn)
 z przyjemnością udziela jej mecenatu!
