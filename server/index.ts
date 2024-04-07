@@ -82,9 +82,13 @@ export class LazyDatabase implements Database {
     async init(): Promise<void> {
         if (this.db === null) {
             this.db = await dbConnection();
-            // await this.db.get('PRAGMA journal_mode = WAL;');
+            // https://kerkour.com/sqlite-for-servers
+            await this.db.get('PRAGMA journal_mode = WAL;');
             await this.db.get('PRAGMA busy_timeout = 5000;');
-            // await this.db.get('PRAGMA foreign_keys = ON;')
+            await this.db.get('PRAGMA synchronous = NORMAL;');
+            await this.db.get('PRAGMA cache_size = 1000000000;');
+            await this.db.get('PRAGMA foreign_keys = true;');
+            await this.db.get('PRAGMA temp_store = memory;');
         }
     }
 
