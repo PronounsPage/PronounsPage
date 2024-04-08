@@ -1,4 +1,5 @@
 import Vue from 'vue';
+import { sessionCookieSetting } from '../src/cookieSettings.ts';
 
 export type Mode = 'light' | 'dark' | 'automatic';
 
@@ -15,8 +16,22 @@ export default Vue.extend({
             return {};
         }
     },
+    computed: {
+        isDark: {
+            get() {
+                return this.$store.state.darkMode;
+            },
+            set(darkMode) {
+                this.$store.commit('setDarkMode', darkMode);
+                this.$cookies.set('darkMode', darkMode, sessionCookieSetting);
+            },
+        },
+    },
     created() {
         this.$store.commit('setDarkMode', this.$cookies.get('darkMode'));
+    },
+    mounted() {
+        this.isDark = this.detectDark();
     },
     methods: {
         getMode(): Mode {

@@ -14,7 +14,6 @@
 
 <script lang="ts">
 import dark from '../plugins/dark.ts';
-import { sessionCookieSetting } from '../src/cookieSettings.ts';
 import type { Mode } from '../plugins/dark.ts';
 
 export default dark.extend({
@@ -35,20 +34,8 @@ export default dark.extend({
             this.isDark = this.detectDark();
         },
     },
-    computed: {
-        isDark: {
-            get() {
-                return this.$store.state.darkMode;
-            },
-            set(darkMode) {
-                this.$store.commit('setDarkMode', darkMode);
-                this.$cookies.set('darkMode', darkMode, sessionCookieSetting);
-            },
-        },
-    },
     mounted() {
         this.mode = this.getMode();
-        this.isDark = this.detectDark();
 
         window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => this.isDark = this.detectDark());
 
