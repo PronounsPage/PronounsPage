@@ -19,10 +19,6 @@ export default {
     mounted() {
         this.$eventHub.$on('lightbox', this.show);
 
-        if (!process.client) {
-            return;
-        }
-
         document.body.addEventListener('keyup', (e) => {
             if (!this.currentUrl) {
                 return;

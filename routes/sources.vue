@@ -193,10 +193,6 @@ export default {
         },
     },
     async mounted() {
-        if (!process.client) {
-            return;
-        }
-
         this.handleHash('', (filter) => {
             this.filter = filter;
             if (filter) {

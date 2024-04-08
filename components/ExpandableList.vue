@@ -52,11 +52,6 @@ export default {
     },
     mounted() {
         // not sure why that's necessary, but screw it…
-
-        if (!process.client) {
-            return;
-        }
-
         for (const [key, value] of Object.entries(this.calcData())) {
             this[key] = value;
         }

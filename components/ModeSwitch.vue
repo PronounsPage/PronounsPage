@@ -14,13 +14,13 @@
 
 <script lang="ts">
 import dark from '../plugins/dark.ts';
+import { sessionCookieSetting } from '../src/cookieSettings.ts';
 import type { Mode } from '../plugins/dark.ts';
 
 export default dark.extend({
     data() {
         return {
             mode: 'automatic' as Mode,
-            isDark: false,
             modes: {
                 light: 'sun',
                 automatic: 'eclipse',
@@ -34,16 +34,19 @@ export default dark.extend({
             this.setMode(this.mode);
             this.isDark = this.detectDark();
         },
-        isDark() {
-            this.setIsDark(this.isDark);
-            this.$store.commit('setDarkMode', this.isDark);
+    },
+    computed: {
+        isDark: {
+            get() {
+                return this.$store.state.darkMode;
+            },
+            set(darkMode) {
+                this.$store.commit('setDarkMode', darkMode);
+                this.$cookies.set('darkMode', darkMode, sessionCookieSetting);
+            },
         },
     },
     mounted() {
-        if (!process.client) {
-            return false;
-        }
-
         this.mode = this.getMode();
         this.isDark = this.detectDark();
 

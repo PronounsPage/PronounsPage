@@ -38,10 +38,6 @@ export default {
     async created() {
     },
     async mounted() {
-        if (!process.client) {
-            return;
-        }
-
         await this.$loadScript('charts', 'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.7.0/chart.min.js');
         this.drawChart();
     },

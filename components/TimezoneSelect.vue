@@ -71,10 +71,6 @@ export default {
         },
     },
     mounted() {
-        if (!process.client) {
-            return;
-        }
-
         for (const tz of Intl.supportedValuesOf('timeZone')) {
             this.timezones[tz] = this.timezoneDisplayName(tz);
         }

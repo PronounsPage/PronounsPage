@@ -12,7 +12,7 @@ import grant from 'grant';
 import router from './routes/user.js';
 import { isGranted } from '../src/helpers.ts';
 import buildLocaleList from '../src/buildLocaleList.ts';
-import cookieSettings from '../src/cookieSettings.ts';
+import { longtimeCookieSetting } from '../src/cookieSettings.ts';
 import SQL from 'sql-template-strings';
 import formatError from '../src/error.js';
 import type { User } from '../src/user.ts';
@@ -62,7 +62,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 app.use(session({
     secret: process.env.SECRET!,
-    cookie: cookieSettings,
+    cookie: longtimeCookieSetting,
     resave: false,
     saveUninitialized: false,
     store: new MemoryStore({

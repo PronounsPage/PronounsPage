@@ -54,9 +54,6 @@ export default {
         };
     },
     mounted() {
-        if (!process.client) {
-            return;
-        }
         (window.adsbygoogle = window.adsbygoogle || []).push({});
         this.handleResize();
         window.addEventListener('resize', this.handleResize);

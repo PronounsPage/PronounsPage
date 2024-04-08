@@ -1,6 +1,7 @@
 import { mapState } from 'vuex';
 import zhConverter from 'zh_cn_zh_tw';
 import futurus from 'avris-futurus';
+import { longtimeCookieSetting } from '../src/cookieSettings.ts';
 import { escapeHtml } from '../src/helpers.ts';
 
 export default {
@@ -60,7 +61,7 @@ export default {
         },
         setSpelling(spelling) {
             this.$store.commit('setSpelling', spelling);
-            this.$cookies.set('spelling', this.$store.state.spelling);
+            this.$cookies.set('spelling', this.$store.state.spelling, longtimeCookieSetting);
         },
     },
 };

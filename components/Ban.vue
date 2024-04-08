@@ -310,9 +310,6 @@ Thanks!
             this.showMessages = true;
         }
 
-        if (!process.client) {
-            return;
-        }
         this.moderationQueue = localStorage.getItem('moderationQueue');
         this.moderationQueueCaret = localStorage.getItem('moderationQueueCaret');
 

@@ -3,6 +3,21 @@ import Vue from 'vue';
 export type Mode = 'light' | 'dark' | 'automatic';
 
 export default Vue.extend({
+    head() {
+        if (this.$store.state.darkMode) {
+            return {
+                bodyAttrs: {
+                    'data-theme': 'dark',
+                    'data-bs-theme': 'dark',
+                },
+            };
+        } else {
+            return {};
+        }
+    },
+    created() {
+        this.$store.commit('setDarkMode', this.$cookies.get('darkMode'));
+    },
     methods: {
         getMode(): Mode {
             if (!process.client) {
@@ -32,19 +47,6 @@ export default Vue.extend({
             }
 
             localStorage.setItem('mode', mode);
-        },
-        setIsDark(dark: boolean): void {
-            if (!process.client) {
-                return;
-            }
-
-            if (dark) {
-                document.body.setAttribute('data-theme', 'dark');
-                document.body.setAttribute('data-bs-theme', 'dark');
-            } else {
-                document.body.removeAttribute('data-theme');
-                document.body.removeAttribute('data-bs-theme');
-            }
         },
     },
 });

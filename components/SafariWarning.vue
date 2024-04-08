@@ -41,10 +41,6 @@ export default {
         };
     },
     mounted() {
-        if (!process.client) {
-            return;
-        }
-
         this.display = this.$isSafari();
 
         if (this.dismissable && !!localStorage.getItem('safariWarningDismissed')) {
