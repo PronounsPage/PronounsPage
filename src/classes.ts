@@ -548,7 +548,7 @@ export class Pronoun {
         return this.toArray().join(',');
     }
 
-    toStringSlashes(translator: Translator): string | null {
+    toStringSlashes(config: Config, translator: Translator): string | null {
         if (!config.pronouns.slashes) {
             return null;
         }

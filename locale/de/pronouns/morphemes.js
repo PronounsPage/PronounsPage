@@ -1,7 +1,7 @@
 // sort Nominativ first and Dativ second to keep the convention that the first two morphemes identify the pronoun set
 const cases = ['n', 'd', 'a', 'g'];
 
-const morphemeByCase = (morphemeType) => {
+export const morphemeByCase = (morphemeType) => {
     return cases.map((caseAbbreviation) => `${morphemeType}_${caseAbbreviation}`);
 };
 
