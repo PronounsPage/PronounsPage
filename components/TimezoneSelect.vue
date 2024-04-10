@@ -38,15 +38,23 @@
     </div>
 </template>
 
-<script>
-import timezone from '../plugins/timezone.js';
+<script lang="ts">
+import timezone from '../plugins/timezone.ts';
+import type { Timezone } from '../src/profile.ts';
+import type { PropType } from 'vue';
 
-export default {
-    mixins: [timezone],
+interface Data {
+    timezones: Record<string, string>;
+    timezone: string | null;
+    publishArea: boolean;
+    publishLocation: boolean;
+}
+
+export default timezone.extend({
     props: {
-        value: {},
+        value: { type: Object as PropType<Timezone> },
     },
-    data() {
+    data(): Data {
         return {
             timezones: {},
             timezone: this.value?.tz,
@@ -76,10 +84,10 @@ export default {
         }
     },
     methods: {
-        detect() {
+        detect(): void {
             this.timezone = this.detectBrowserTimezone();
         },
-        update() {
+        update(): void {
             this.$emit('input', this.timezone
                 ? {
                     tz: this.timezone,
@@ -89,7 +97,7 @@ export default {
                 : null);
         },
     },
-};
+});
 </script>
 
 <style lang="scss" scoped>

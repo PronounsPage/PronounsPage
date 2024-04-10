@@ -28,17 +28,25 @@
     </div>
 </template>
 
-<script>
-import timezone from '../plugins/timezone.js';
+<script lang="ts">
+import timezone from '../plugins/timezone.ts';
 import { DateTime } from 'luxon';
+import type { PropType } from 'vue';
+import type { Timezone } from '../src/profile.ts';
+import type { TimezoneInfo } from '../plugins/timezone.ts';
 
-export default {
-    mixins: [timezone],
+interface Data {
+    timezone: TimezoneInfo | null;
+    DateTime: typeof DateTime;
+    dt: DateTime | undefined;
+}
+
+export default timezone.extend({
     props: {
-        value: {},
+        value: { type: Object as PropType<Timezone> },
         isStatic: { type: Boolean },
     },
-    data() {
+    data(): Data {
         return {
             timezone: this.value ? this.getTimezoneInfo(this.value.tz) : null,
             DateTime,
@@ -54,10 +62,10 @@ export default {
         setInterval(this.update, 500);
     },
     methods: {
-        update() {
+        update(): void {
             this.dt = DateTime.local().setZone(this.value.tz);
             this.$forceUpdate();
         },
     },
-};
+});
 </script>

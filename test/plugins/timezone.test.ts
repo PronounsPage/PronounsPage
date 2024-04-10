@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, jest, test } from '@jest/globals';
 import { DateTime } from 'luxon';
 
-import timezone from '../../plugins/timezone.js';
+import timezone from '../../plugins/timezone.ts';
 
 describe('timezone info', () => {
     beforeAll(() => {
