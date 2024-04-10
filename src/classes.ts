@@ -126,11 +126,11 @@ function clone<T extends object>(mainObject: T): T {
 
 type SourceType = '' | 'Book' | 'Article' | 'Movie' | 'Series' | 'Song' | 'Poetry' | 'Comics' | 'Game' | 'Other';
 
-interface SourceContructorParams {
+export interface SourceRaw {
     id: string; pronouns: string, type: SourceType, author: string, title: string, extra: string, year: number,
     fragments?: string, comment?: string | null, link?: string | null, spoiler?: boolean,
     submitter?: string | null, approved: boolean, base_id?: string | null,
-    key?: string | null, versions?: SourceContructorParams[], locale?: string,
+    key?: string | null, versions?: SourceRaw[], locale?: string,
     images?: string | null
 }
 
@@ -163,7 +163,7 @@ export class Source {
         submitter = null, approved, base_id = null,
         key = null, versions = [], locale = config.locale,
         images = null,
-    }: SourceContructorParams) {
+    }: SourceRaw) {
         this.id = id;
         this.pronouns = pronouns ? pronouns.split(';') : [];
         this.type = type;
@@ -233,7 +233,7 @@ export class SourceLibrary {
     multiple: string[];
     cache: Record<string, Source[]>;
 
-    constructor(rawSources: SourceContructorParams[]) {
+    constructor(rawSources: SourceRaw[]) {
         this.sources = rawSources.map((s) => new Source(s));
         this.map = {};
         const multiple = new Set<string>();
@@ -814,7 +814,7 @@ export class PronounLibrary {
     }
 }
 
-interface NounConstructorParams {
+export interface NounRaw {
     id: string;
     masc: string;
     fem: string;
@@ -823,7 +823,7 @@ interface NounConstructorParams {
     femPl: string;
     neutrPl: string;
     sources?: string | null;
-    sourcesData?: SourceContructorParams[];
+    sourcesData?: SourceRaw[];
     approved?: boolean;
     base_id?: string | null;
     author?: string | null;
@@ -848,7 +848,7 @@ export class Noun {
     constructor({
         id, masc, fem, neutr, mascPl, femPl, neutrPl, sources = null, sourcesData = [], approved = true,
         base_id = null, author = null, declension = null,
-    }: NounConstructorParams) {
+    }: NounRaw) {
         this.id = id;
         this.masc = masc.split('|');
         this.fem = fem.split('|');
@@ -982,7 +982,7 @@ export class NounDeclension {
     }
 }
 
-interface InclusiveEntryConstructorParams {
+export interface InclusiveEntryRaw {
     id: string;
     insteadOf: string;
     say: string;
@@ -1004,13 +1004,13 @@ export class InclusiveEntry {
     approved: boolean;
     base: string | null;
     categories: string[];
-    links: unknown;
+    links: string[];
     clarification: string | null;
 
     constructor({
         id, insteadOf, say, because, author, approved = true, base_id = null, categories = '', links = '[]',
         clarification = null,
-    }: InclusiveEntryConstructorParams) {
+    }: InclusiveEntryRaw) {
         this.id = id;
         this.insteadOf = insteadOf.split('|');
         this.say = say.split('|');
@@ -1043,7 +1043,7 @@ export class InclusiveEntry {
     }
 }
 
-interface TermsEntryConstructorParams {
+export interface TermsEntryRaw {
     id: string;
     term: string;
     original: string;
@@ -1056,7 +1056,7 @@ interface TermsEntryConstructorParams {
     approved?: boolean;
     base_id?: string | null;
     locale: string;
-    versions?: TermsEntryConstructorParams[];
+    versions?: TermsEntryRaw[];
 }
 
 export class TermsEntry {
@@ -1067,7 +1067,7 @@ export class TermsEntry {
     definition: string;
     author: string;
     categories: string[];
-    flags: unknown[];
+    flags: string[];
     images: string[];
     approved: boolean;
     base: string | null;
@@ -1077,7 +1077,7 @@ export class TermsEntry {
     constructor({
         id, term, original, key = null, definition, author, category = null, flags = '[]', images = '', approved = true,
         base_id = null, locale, versions = [],
-    }: TermsEntryConstructorParams) {
+    }: TermsEntryRaw) {
         this.id = id;
         this.term = term.split('|');
         this.original = original ? original.split('|') : [];

@@ -116,11 +116,10 @@
 
 <script>
 import { head, buildDict } from '../src/helpers.ts';
-import hash from '../plugins/hash.js';
+import hash from '../plugins/hash.ts';
 import { Name } from '../src/classes.ts';
 
-export default {
-    mixins: [hash],
+export default hash.extend({
     data() {
         return {
             namesRaw: undefined,
@@ -210,7 +209,7 @@ export default {
             return Object.values(this.names).filter((n) => !n.approved).length;
         },
     },
-};
+});
 </script>
 
 <style lang="scss">

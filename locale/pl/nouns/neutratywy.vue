@@ -86,15 +86,19 @@
     </Page>
 </template>
 
-<script>
+<script lang="ts">
 import { NounDeclension } from '../../../src/classes.ts';
-import hash from '../../../plugins/hash.js';
+import hash from '../../../plugins/hash.ts';
 import { head } from '../../../src/helpers.ts';
 import NounsNav from './NounsNav.vue';
+import type Dictionary from '../../../components/Dictionary.vue';
 
-export default {
+interface Refs {
+    dictionary: InstanceType<typeof Dictionary> | undefined;
+}
+
+export default hash.extend({
     components: { NounsNav },
-    mixins: [hash],
     data() {
         return {
             neuterExtendedDeclension: new NounDeclension({
@@ -208,6 +212,11 @@ export default {
             },
         };
     },
+    computed: {
+        $tRefs(): Refs {
+            return this.$refs as unknown as Refs;
+        },
+    },
     head() {
         return head({
             title: this.$t('nouns.neuterNouns.header'),
@@ -216,13 +225,11 @@ export default {
         });
     },
     mounted() {
-        this.handleHash(this.$config.nouns.hashNamespace, (filter) => {
-            if (this.$refs.dictionary) {
-                this.$refs.dictionary.setFilter(filter);
-            }
+        this.handleHash(this.$config.nouns.hashNamespace || '', (filter) => {
+            this.$tRefs.dictionary?.setFilter(filter);
         });
     },
-};
+});
 </script>
 
 <style lang="scss" scoped>

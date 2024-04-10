@@ -52,10 +52,9 @@
 
 <script>
 import { head } from '../src/helpers.ts';
-import hash from '../plugins/hash.js';
+import hash from '../plugins/hash.ts';
 
-export default {
-    mixins: [hash],
+export default hash.extend({
     data() {
         return {
             filter: '',
@@ -81,7 +80,7 @@ export default {
             }, 1000);
         }, false);
     },
-};
+});
 </script>
 
 <style lang="scss" scoped>

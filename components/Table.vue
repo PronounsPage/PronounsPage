@@ -67,14 +67,30 @@
     </section>
 </template>
 
-<script>
-export default {
+<script lang="ts">
+import Vue from 'vue';
+
+interface Refs {
+    thead: HTMLTableSectionElement | undefined;
+}
+
+type VPage = {
+    page: number;
+    text: string | number;
+    enabled: boolean;
+} | {
+    page?: never;
+    text: string;
+    enabled: false;
+};
+
+export default Vue.extend({
     props: {
-        data: { required: true },
-        columns: { required: true },
-        perPage: { default: 30 },
-        rowKey: { default: 'id' },
-        marked: {},
+        data: { required: true, type: Array },
+        columns: { required: true, type: Number },
+        perPage: { default: 30, type: Number },
+        rowKey: { default: 'id', type: String },
+        marked: { type: Function },
         fixed: { type: Boolean },
         count: { type: Boolean },
     },
@@ -84,13 +100,16 @@ export default {
         };
     },
     computed: {
-        dataPage() {
+        $tRefs(): Refs {
+            return this.$refs as unknown as Refs;
+        },
+        dataPage(): unknown {
             return this.data.slice(this.page * this.perPage, (this.page + 1) * this.perPage);
         },
-        pages() {
+        pages(): number {
             return Math.ceil(this.data.length / this.perPage);
         },
-        pagesRange() {
+        pagesRange(): VPage[] {
             const vPages = [];
             vPages.push({ page: 0, text: '«', enabled: this.page > 0 });
             vPages.push({ page: this.page - 1, text: '‹', enabled: this.page > 0 });
@@ -98,7 +117,7 @@ export default {
                 if (i <= 4 || this.page - 3 <= i && i <= this.page + 3 || i >= this.pages - 3) {
                     vPages.push({ page: i, text: i + 1, enabled: true });
                 } else if (vPages[vPages.length - 1].text !== '…') {
-                    vPages.push({ text: '…', enabled: false });
+                    vPages.push({ text: '…', enabled: false } as const);
                 }
             }
             vPages.push({ page: this.page + 1, text: '›', enabled: this.page < this.pages - 1 });
@@ -112,13 +131,11 @@ export default {
         },
         focus() {
             setTimeout((_) => {
-                if (this.$refs.thead) {
-                    this.$refs.thead.scrollIntoView();
-                }
+                this.$tRefs.thead?.scrollIntoView();
             }, 300);
         },
     },
-};
+});
 </script>
 
 <style lang="scss">

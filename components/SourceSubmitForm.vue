@@ -171,12 +171,36 @@
     </div>
 </template>
 
-<script>
+<script lang="ts">
+import Vue from 'vue';
 import { pronounLibrary } from '../src/data.js';
+import type { PronounLibrary } from '../src/classes.ts';
 import { Source } from '../src/classes.ts';
 
-export default {
-    data() {
+interface Data {
+    form: {
+        pronouns: string[],
+        type: string,
+        author: string,
+        title: string,
+        extra: string,
+        year: number | null,
+        fragments: string[],
+        comment: string | null,
+        images: string[],
+        link: string | null,
+        spoiler: boolean,
+        key: string | null,
+        base: string | null,
+    };
+    sourceTypes: typeof Source.TYPES;
+    submitting: boolean;
+    afterSubmit: boolean;
+    pronounLibrary: PronounLibrary;
+}
+
+export default Vue.extend({
+    data(): Data {
         return {
             form: {
                 pronouns: [''],
@@ -184,7 +208,7 @@ export default {
                 author: '',
                 title: '',
                 extra: '',
-                year: '',
+                year: null,
                 fragments: [],
                 comment: '',
                 images: [],
@@ -203,7 +227,7 @@ export default {
         };
     },
     methods: {
-        async submit() {
+        async submit(): Promise<void> {
             this.submitting = true;
             try {
                 await this.$post('/sources/submit', this.form);
@@ -215,7 +239,7 @@ export default {
                     author: '',
                     title: '',
                     extra: '',
-                    year: '',
+                    year: null,
                     fragments: [],
                     comment: '',
                     images: [],
@@ -228,7 +252,7 @@ export default {
                 this.submitting = false;
             }
         },
-        edit(source) {
+        edit(source: Source): void {
             this.form = {
                 pronouns: source.pronouns,
                 type: source.type,
@@ -248,5 +272,5 @@ export default {
             this.$el.scrollIntoView();
         },
     },
-};
+});
 </script>

@@ -20,22 +20,31 @@
     </Page>
 </template>
 
-<script>
+<script lang="ts">
 import { head } from '../src/helpers.ts';
-import hash from '../plugins/hash.js';
+import hash from '../plugins/hash.ts';
+import type TermsDictionary from '../components/TermsDictionary.vue';
 
-export default {
-    mixins: [hash],
+interface Refs {
+    termsdictionary: InstanceType<typeof TermsDictionary> | undefined;
+}
+
+export default hash.extend({
     head() {
         return head({
             title: this.$t('terminology.headerLong'),
             description: this.$t('terminology.info')[0],
         });
     },
+    computed: {
+        $tRefs(): Refs {
+            return this.$refs as unknown as Refs;
+        },
+    },
     mounted() {
         this.handleHash(this.$config.terminology.hashNamespace || '', (filter) => {
-            this.$refs.termsdictionary.setFilter(filter);
+            this.$tRefs.termsdictionary?.setFilter(filter);
         });
     },
-};
+});
 </script>

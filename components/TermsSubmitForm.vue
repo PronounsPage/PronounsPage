@@ -105,9 +105,27 @@
     </section>
 </template>
 
-<script>
-export default {
-    data() {
+<script lang="ts">
+import Vue from 'vue';
+import type { TermsEntry } from '../src/classes.ts';
+
+interface Data {
+    form: {
+        term: string[];
+        original: string[];
+        key: string | null;
+        definition: string;
+        categories: string[];
+        flags: string[];
+        images: string[];
+        base: string | null;
+    };
+    submitting: boolean;
+    afterSubmit: boolean;
+}
+
+export default Vue.extend({
+    data(): Data {
         return {
             form: {
                 term: [''],
@@ -124,7 +142,7 @@ export default {
         };
     },
     methods: {
-        async submit() {
+        async submit(): Promise<void> {
             this.submitting = true;
             try {
                 await this.$post('/terms/submit', this.form);
@@ -144,7 +162,7 @@ export default {
                 this.submitting = false;
             }
         },
-        edit(word) {
+        edit(word: TermsEntry): void {
             this.form = {
                 term: word.term,
                 original: word.original,
@@ -159,5 +177,5 @@ export default {
             this.$el.scrollIntoView();
         },
     },
-};
+});
 </script>
