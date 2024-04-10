@@ -189,12 +189,12 @@
 
 <script>
 import spelling from '../plugins/spelling.js';
-import mainPronoun from '../plugins/mainPronoun.js';
+import mainPronoun from '../plugins/mainPronoun.ts';
 import { calendar } from '../src/calendar/calendar.js';
 import { buildImageUrl } from '../src/helpers.ts';
 
-export default {
-    mixins: [spelling, mainPronoun],
+export default mainPronoun.extend({
+    mixins: [spelling],
     props: {
         user: { required: true },
         profile: { required: true },
@@ -256,7 +256,7 @@ export default {
         },
     },
     methods: { buildImageUrl },
-};
+});
 </script>
 
 <style lang="scss" scoped>

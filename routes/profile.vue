@@ -257,10 +257,9 @@
 import { longtimeCookieSetting } from '../src/cookieSettings.ts';
 import { head, sleep } from '../src/helpers.ts';
 import opinions from '../src/opinions.ts';
-import mainPronoun from '../plugins/mainPronoun.js';
+import mainPronoun from '../plugins/mainPronoun.ts';
 
-export default {
-    mixins: [mainPronoun],
+export default mainPronoun.extend({
     async asyncData({ app, route }) {
         return {
             user: await app.$axios.$get(`/profile/get/${encodeURIComponent(route.params.pathMatch)}?version=2&props=pronouns,flags,opinions&lprops[${app.context.env.LOCALE}]=all`),
@@ -400,7 +399,7 @@ export default {
             setTimeout(() => window.location.reload(), 500);
         },
     },
-};
+});
 </script>
 
 <style lang="scss" scoped>
