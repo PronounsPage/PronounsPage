@@ -1,6 +1,15 @@
+import Vue from 'vue';
 import { clearUrl } from '../src/helpers.ts';
 
-const LINK_PROVIDERS = {
+interface LinkProvider {
+    regex?: string;
+    icon: string;
+    iconSet?: 'l' | 's' | 'b';
+    homepage?: string;
+    name?: string;
+}
+
+const LINK_PROVIDERS: Record<string, LinkProvider> = {
     twitter: {
         regex: '^https?://(?:www.)?twitter.com/([^/]+)',
         icon: 'twitter',
@@ -81,7 +90,16 @@ const LINK_PROVIDERS = {
     },
 };
 
-export default {
+export interface Metadata {
+    favicon: string;
+}
+
+export interface NiceLink extends Omit<LinkProvider, 'icon'> {
+    icon: (string | undefined)[] | string;
+    text: string;
+}
+
+export default Vue.extend({
     methods: {
         linkProviders() {
             return LINK_PROVIDERS;
@@ -91,12 +109,13 @@ export default {
                 cake: LINK_PROVIDERS.cake,
             };
         },
-        beautifyLink(link, expand = false, verifiedBy = undefined, metadata = undefined) {
-            for (const name in LINK_PROVIDERS) {
-                if (!LINK_PROVIDERS.hasOwnProperty(name)) {
-                    continue;
-                }
-                const provider = LINK_PROVIDERS[name];
+        beautifyLink(
+            link: string,
+            expand: boolean = false,
+            verifiedBy: string | undefined = undefined,
+            metadata: Metadata | undefined = undefined,
+        ): NiceLink {
+            for (const [name, provider] of Object.entries(LINK_PROVIDERS)) {
                 if (provider.regex) {
                     const m = link.match(provider.regex);
                     if (m) {
@@ -120,4 +139,4 @@ export default {
             };
         },
     },
-};
+});

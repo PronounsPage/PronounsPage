@@ -370,7 +370,7 @@
 import { head, buildList, buildDict, isValidLink } from '../src/helpers.ts';
 import { pronouns, pronounLibrary } from '../src/data.js';
 import { buildPronoun } from '../src/buildPronoun.ts';
-import link from '../plugins/link.js';
+import link from '../plugins/link.ts';
 import { minBirthdate, maxBirthdate, formatDate, parseDate } from '../src/birthdate.js';
 import opinions from '../src/opinions.ts';
 import { calendar } from '../src/calendar/calendar.js';
@@ -501,7 +501,7 @@ const buildProfile = (profiles, currentLocale, config, translator) => {
     };
 };
 
-export default {
+export default link.extend({
     components: {
         datepicker: () => {
             if (!process.client) {
@@ -510,7 +510,6 @@ export default {
             return import('vuejs-datepicker');
         },
     },
-    mixins: [link],
     async asyncData({ app, store }) {
         if (!store.state.user) {
             return {};
@@ -680,7 +679,7 @@ export default {
             }
         },
     },
-};
+});
 </script>
 
 <style lang="scss" scoped>
