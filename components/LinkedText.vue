@@ -1,12 +1,12 @@
-<script>
+<script lang="ts">
 import Icon from './Icon.vue';
-import spelling from '../plugins/spelling.js';
+import spelling from '../plugins/spelling.ts';
 import { escapeHtml } from '../src/helpers.ts';
+import type { VNode } from 'vue';
 
-export default {
-    mixins: [spelling],
+export default spelling.extend({
     props: {
-        text: { required: true },
+        text: { default: '', type: String },
         noicons: { type: Boolean },
         escape: { type: Boolean },
     },
@@ -24,13 +24,13 @@ export default {
         let isEscape = false;
         let buffer = '';
         let linkBuffer = '';
-        const children = [];
-        const buildLink = (_) => {
+        const children: VNode[] = [];
+        const buildLink = (): VNode => {
             if (isIcon) {
                 return h(Icon, { props: { v: buffer } });
             }
 
-            const bufferNode = [h('span', { domProps: { innerHTML: this.handleSpelling(buffer) } })];
+            const bufferNode = h('span', { domProps: { innerHTML: this.handleSpelling(buffer) } });
 
             if (!isLink) {
                 return bufferNode;
@@ -50,7 +50,7 @@ export default {
                 return h(
                     'a',
                     { domProps: { href: linkBuffer, target: '_blank', rel: 'noopener' } },
-                    bufferNode,
+                    [bufferNode],
                 );
             }
 
@@ -58,17 +58,17 @@ export default {
                 return h(
                     'a',
                     { domProps: { href: linkBuffer } },
-                    bufferNode,
+                    [bufferNode],
                 );
             }
 
             return h(
                 'nuxt-link',
                 { props: { to: linkBuffer || `/${this.$config.nouns.route}#${this.handleSpelling(buffer)}` } },
-                bufferNode,
+                [bufferNode],
             );
         };
-        const addChild = (_) => {
+        const addChild = (): void => {
             if (!buffer) {
                 return;
             }
@@ -119,5 +119,5 @@ export default {
 
         return h('span', children);
     },
-};
+});
 </script>

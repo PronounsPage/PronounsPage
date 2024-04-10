@@ -188,13 +188,12 @@
 </template>
 
 <script>
-import spelling from '../plugins/spelling.js';
+import spelling from '../plugins/spelling.ts';
 import mainPronoun from '../plugins/mainPronoun.ts';
 import { calendar } from '../src/calendar/calendar.js';
 import { buildImageUrl } from '../src/helpers.ts';
 
-export default mainPronoun.extend({
-    mixins: [spelling],
+export default spelling.extend(mainPronoun).extend({
     props: {
         user: { required: true },
         profile: { required: true },

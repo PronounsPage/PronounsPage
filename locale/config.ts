@@ -662,7 +662,7 @@ interface ContactConfig {
     team: Toggable<ContactTeamConfig>;
 }
 
-type ContactAuthor = {
+export type ContactAuthor = {
     footerName: string;
     username: string;
     footerAreas: string;

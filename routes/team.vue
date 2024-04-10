@@ -133,13 +133,25 @@
     </Page>
 </template>
 
-<script>
+<script lang="ts">
 import { head } from '../src/helpers.ts';
-import spelling from '../plugins/spelling.js';
+import spelling from '../plugins/spelling.ts';
 
-export default {
-    mixins: [spelling],
-    async asyncData({ app }) {
+interface Admin {
+    username: string;
+    teamName: string;
+    locale: string;
+    credentials: string[];
+    credentialsLevel: number;
+    credentialsName: string;
+}
+
+interface AsyncData {
+    membersByLocale: Record<string, Admin[]>;
+}
+
+export default spelling.extend({
+    async asyncData({ app }): Promise<AsyncData> {
         return {
             membersByLocale: await app.$axios.$get('/admin/list'),
         };
@@ -151,7 +163,7 @@ export default {
         });
     },
     computed: {
-        credentials() {
+        credentials(): Admin[] {
             const r = [];
             for (const locale in this.membersByLocale) {
                 if (!this.membersByLocale.hasOwnProperty(locale)) {
@@ -176,7 +188,7 @@ export default {
             });
         },
     },
-};
+});
 </script>
 
 <style lang="scss" scoped>
