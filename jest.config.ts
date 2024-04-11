@@ -8,6 +8,9 @@ const config: Config = {
     },
     moduleNameMapper: {
         '^(\\.{1,2}/.*)\\.js$': '$1',
+        // need to manually reference the non-ESM versions of vue packages
+        '^vue$': '<rootDir>/node_modules/vue/dist/vue.common.js',
+        '^@vue/test-utils$': '<rootDir>/node_modules/@vue/test-utils/dist/vue-test-utils.js',
     },
     testEnvironment: 'node',
     testPathIgnorePatterns: ['.yarn', 'new', 'node_modules'],
