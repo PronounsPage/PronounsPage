@@ -2,7 +2,7 @@
 
 ## Dependencies
 
-- [NodeJS](https://nodejs.org/en) version 18.20.1
+- [NodeJS](https://nodejs.org/en) version 20.12.2
 - [pnpm](https://pnpm.io/installation) or other package manager
 
 ## Installation

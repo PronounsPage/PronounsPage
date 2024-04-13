@@ -1,6 +1,6 @@
 check:
     stage: test
-    image: node:18.20.1
+    image: node:20.12.2
     before_script:
         - set -o pipefail
         - export NODE_ENV=development
