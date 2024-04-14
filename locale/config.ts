@@ -784,7 +784,7 @@ interface CensusConfig {
     /**
      * result pages of past census (key is a valid blog slug, value is its title)
      */
-    results: Record<string, string>;
+    results: Record<string, string | Record<string, string>>;
 }
 
 interface CensusBaseQuestion {
