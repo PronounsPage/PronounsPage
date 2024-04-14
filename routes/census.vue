@@ -47,10 +47,22 @@
                     <div v-if="Object.keys($config.census.results).length > 0" class="alert alert-info">
                         <ul class="list-unstyled mb-0">
                             <li v-for="(text, link) in $config.census.results" class="h5 m-3">
-                                <router-link :to="`/blog/${link}`">
+                                <router-link v-if="typeof(text) === 'string'" :to="`/blog/${link}`">
                                     <Icon v="file-chart-line" />
                                     {{ text }}
                                 </router-link>
+                                <div v-else>
+                                    <router-link :to="`/blog/${link}`">
+                                        <Icon v="file-chart-line" />
+                                        {{ text._ }}
+                                    </router-link>
+                                    <ul v-for="(subText, subLink) in text" class="list-unstyled small">
+                                        <router-link v-if="subLink !== '_'" :to="`/blog/${subLink}`">
+                                            <Icon v="" />
+                                            {{ subText }}
+                                        </router-link>
+                                    </ul>
+                                </div>
                             </li>
                         </ul>
                     </div>

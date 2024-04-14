@@ -3569,8 +3569,9 @@ census:
             question: 'Czy masz jakieś dodatkowe uwagi? (nieobowiązkowe)'
             optional: true
     results:
-        spis-2024: 'Raport ze Spisu 2024'
-        spis-2024-skrocony: 'Skrócony raport ze Spisu 2024'
+        spis-2024:
+            _: 'Raport ze Spisu 2024'
+            spis-2024-skrocony: 'Skrócony raport'
         spis-2023: 'Raport ze Spisu 2023'
         spis-2022: 'Raport ze Spisu 2022'
         spis-2021: 'Raport ze Spisu 2021'

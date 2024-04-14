@@ -77,9 +77,6 @@ W dalszej części formularza pytałośmy też o powody nieużywania niestandard
 
 {graph=/docs-local/spis-2024/general/pronouns}
 
-**byłoby super, jakby się dało zrobić wykres z danymi, które podaję niżej. jak nie, to może ten ze wszystkim osobno?**
-**myślę, że fajne, jak są w mowie i piśmie dokładnie te same kategorie porównane**
-
 To pytanie oferowało więcej opcji do wyboru niż poprzednie: uwzględniono różne warianty zaimków korespondujących z jednym rodzajem
 (np. [ono/jej](/ono/jej) i [ono/jejgo](/ono/jejgo) z rodzajem neutralnym czy różne warianty pojedynczych dukaizmów).
 Zamiast opcji „unikanie form nacechowanych płciowo” dostępne były różne niewymawialne formy graficzne (np. [iksy](/onx)).
@@ -200,7 +197,7 @@ i „przyzwyczajenie” ({json=spis-2024/general/stats.json=reasons.przyzwyczaje
 {json=spis-2024/general/stats.json=namesAggr.łącznie: nadane}% osób używa w jakiejś formie imienia nadanego przez rodziców.
 Najwięcej – {json=spis-2024/general/stats.json=names.nic, używam imienia nadanego mi przez rodziców}% – bez żadnych zmian;
 {json=spis-2024/general/stats.json=names.jest neutralną/unisex formą imienia nadanego mi przez rodziców}% używa jego wersji neutralnej płciowo,
-a {json=spis-2024/general/stats.json=names.jest formą przeciwnej płci binarnej imienia nadanego mi przez rodziców} – wersji
+a {json=spis-2024/general/stats.json=names.jest formą przeciwnej płci binarnej imienia nadanego mi przez rodziców}% – wersji
 kojarzonej z płcią „przeciwną” do przypisanej.
 
 {json=spis-2024/general/stats.json=namesAggr.łącznie: wybrane}% wybrało inne imię.
@@ -245,6 +242,12 @@ Pytanie dotyczyło tego, jak osoby badane [mówią o mieszanych płciowo grupach
 Najpopularniejsze terminy bardziej szczegółowo opisujące doświadczenie płci to
 *agender* ({json=spis-2024/general/stats.json=labelsGender.agender}%)
 i *genderfluid* ({json=spis-2024/general/stats.json=labelsGender.genderfluid}%).
+
+{json=spis-2024/general/stats.json=labelsGender.łącznie: trans\*}% badanych określiło
+się jako osoby transpłciowe, tj. wybrało przynajmniej jedną etykietkę z cząstką *trans-*.
+
+{json=spis-2024/general/stats.json=labelsGender.łącznie: binarne}%
+badanych osób wybrało „binarnie nacechowane” określenia (*kobieta*, *kobiec_*, *mężczyzna* i/lub *męsk_*).
 
 Częściej wybierano terminy anglojęzyczne niż ich polskie odpowiedniki.
 
@@ -336,12 +339,9 @@ dlatego zdecydowałośmy się je opublikować z następującymi zastrzeżeniami:
   jedynymi dostępnymi opcjami są K i M – i choć wiele osób niebinarnych jak najbardziej może chcieć zmienić
   swój znacznik na jeden z tych dwóch, nawet jeśli byłaby dostępna trzecia opcja
   (np. ze względu na przykład na bliższe identyfikowanie się z daną binarną płcią albo chcąc uniknąć potencjalnej dyskryminacji),
-  to jednak na przykład pod opcją „nie zamierzam przechodzić zmiany” kryją sytuacje których rozróżnienie
+  to jednak na przykład pod opcją „nie zamierzam przechodzić zmiany” kryją sytuacje, których rozróżnienie
   jest bardzo istotne: niektóre spośród osób, które zaznaczyły tę opcję, nie zamierzają zmiany znacznika przechodzić wcale,
   podczas gdy inne rozważyłyby tę możliwość, gdyby był dla nich dostępny znacznik X lub N.
-  Ciekawe mogłoby być również podobne rozróżnienie w przypadku osób, które wybrały inne opcje, na przykład:
-  czy osoby, które tę zmianę już przeszły, zdecydowały się na znacznik binarny,
-  czy może mieszkają w jurysdykcji, gdzie trzecia opcja jest dostępna?
 
 Przepraszamy za niedociągnięcia, obiecujemy je poprawić w przyszłej edycji – i prosimy brać odpowiednią poprawkę na poniższe wyniki.
 
@@ -604,8 +604,8 @@ Jeśli cytujesz gdzieś nasz raport, prosimy [skontaktuj się z nami](/kontakt) 
 
 {details=Jak cytować?}
 
-- **MLA**: Misiek, Szymon, Andrea Vos i Anna Tess Gołębiowska-Kmieciak. 2024. „Niebinarny Spis Powszechny 2024 – wnioski.” _Zaimki.pl_. Kolektyw „Rada Języka Neutralnego.” \[publikacja internetowa] https://zaimki.pl/blog/spis-2024
-- **APA**: Misiek. Szymon, Andrea Vos i Anna Tess Gołębiowska-Kmieciak (2024) „Niebinarny Spis Powszechny 2024 – wnioski.” _Zaimki.pl_. Kolektyw „Rada Języka Neutralnego.” https://zaimki.pl/blog/spis-2024
-- **Chicago**: Misiek, Szymon, Andrea Vos i Anna Tess Gołębiowska-Kmieciak. „Niebinarny Spis Powszechny 2024 – wnioski.” _Zaimki.pl_, Kolektyw „Rada Języka Neutralnego”, 2024, https://zaimki.pl/blog/spis-2024
+- **MLA**: Misiek, Szymon, Andrea Vos i Anna Tess Gołębiowska-Kmieciak. 2024. „Niebinarny Spis Powszechny 2024 – skrócony raport.” _Zaimki.pl_. Kolektyw „Rada Języka Neutralnego.” \[publikacja internetowa] https://zaimki.pl/blog/spis-2024
+- **APA**: Misiek. Szymon, Andrea Vos i Anna Tess Gołębiowska-Kmieciak (2024) „Niebinarny Spis Powszechny 2024 – skrócony raport.” _Zaimki.pl_. Kolektyw „Rada Języka Neutralnego.” https://zaimki.pl/blog/spis-2024
+- **Chicago**: Misiek, Szymon, Andrea Vos i Anna Tess Gołębiowska-Kmieciak. „Niebinarny Spis Powszechny 2024 – skrócony raport.” _Zaimki.pl_, Kolektyw „Rada Języka Neutralnego”, 2024, https://zaimki.pl/blog/spis-2024
 
 {/details}
