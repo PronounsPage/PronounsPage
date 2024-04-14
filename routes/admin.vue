@@ -248,6 +248,7 @@
 </template>
 
 <script>
+import { longtimeCookieSetting } from '../src/cookieSettings.ts';
 import { head } from '../src/helpers.ts';
 
 export default {
@@ -277,8 +278,8 @@ export default {
     methods: {
         async impersonate(email) {
             const { token } = await this.$axios.$get(`/admin/impersonate/${encodeURIComponent(email)}`);
-            this.$cookies.set('impersonator', this.$cookies.get('token'));
-            this.$cookies.set('token', token);
+            this.$cookies.set('impersonator', this.$cookies.get('token'), longtimeCookieSetting);
+            this.$cookies.set('token', token, longtimeCookieSetting);
             await this.$router.push(`/${this.$config.user.route}`);
             setTimeout(() => window.location.reload(), 500);
         },

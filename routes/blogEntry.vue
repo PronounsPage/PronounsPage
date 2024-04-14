@@ -50,10 +50,6 @@ export default {
         });
     },
     async mounted() {
-        if (!process.client) {
-            return;
-        }
-
         if (this.content.includes('twitter-tweet')) {
             await this.$loadScript('twitter', 'https://platform.twitter.com/widgets.js');
         }

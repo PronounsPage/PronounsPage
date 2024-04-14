@@ -909,6 +909,11 @@ links:
             icon: 'sticky-note'
             url: 'https://niebinarnosc.pl'
             headline: 'Niebinarnosc.pl'
+        -
+            icon: 'sign-language'
+            url: 'http://www.cichatecza.pl/leksykon-pjm-lgbt.php'
+            headline: 'Leksykon PJM LGBT+'
+            extra: ' – Fundacja Cicha Tęcza'
 
     translinguisticsRoute: 'trans-lingwistyka'
     translinguistics:

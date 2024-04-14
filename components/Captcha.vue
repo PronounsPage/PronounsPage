@@ -23,9 +23,6 @@ export default dark.extend({
         value: {},
     },
     async mounted() {
-        if (!process.client) {
-            return;
-        }
         await this.$loadScript(
             'turnstile',
             `https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&language=${this.$config.locale}`,

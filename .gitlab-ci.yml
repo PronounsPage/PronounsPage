@@ -1,6 +1,6 @@
 check:
     stage: test
-    image: node:18.17.1
+    image: node:20.12.2
     before_script:
         - set -o pipefail
         - export NODE_ENV=development
@@ -21,33 +21,35 @@ check:
     script:
         - start_section "Install Dependencies"
         # temporarily replace FontAwesomePro dependency with its fake version as the CI can’t access it
-        # the name needs to be changed in both package.json and yarn.lock
-        - 'sed -i "s/git+ssh:\/\/git@gitlab.com:Avris\/FontAwesomePro.git/git+https:\/\/gitlab.com\/Avris\/FakeFontAwesomePro.git/" package.json yarn.lock'
-        # the referenced SHA needs to be additionally changed in yarn.lock
-        - 'sed -i "s/f00db606f659dca78b143b7bcab5671b2cb459a8/0d322c775cbe9bf99da261700be30251291b51a8/" yarn.lock'
-        - yarn install --frozen-lockfile || record_failure
+        # the name needs to be changed in both package.json and pnpm-lock.yaml
+        - 'sed -i "s/git+ssh:\/\/git@gitlab.com:Avris\/FontAwesomePro.git/git+https:\/\/gitlab.com\/Avris\/FakeFontAwesomePro.git/" package.json pnpm-lock.yaml'
+        # the referenced SHA needs to be additionally changed in pnpm-lock.yaml
+        - 'sed -i "s/git@gitlab.com+Avris\/FontAwesomePro\/f00db606f659dca78b143b7bcab5671b2cb459a8/gitlab.com\/Avris\/FakeFontAwesomePro\/0d322c775cbe9bf99da261700be30251291b51a8/" pnpm-lock.yaml'
+        - 'sed -i "s/resolution: {commit: f00db606f659dca78b143b7bcab5671b2cb459a8, repo: git@gitlab.com:Avris\/FontAwesomePro.git, type: git}/resolution: { tarball: https:\/\/gitlab.com\/api\/v4\/projects\/Avris%2FFakeFontAwesomePro\/repository\/archive.tar.gz?sha=0d322c775cbe9bf99da261700be30251291b51a8 }/" pnpm-lock.yaml'
+        - corepack enable pnpm
+        - pnpm install || record_failure
         - end_section
 
         - start_section "Setup"
         - make install
-        # revert the changes for the FontAwesomePro dependency only now because `make install` calls `yarn`
-        - git restore package.json yarn.lock
+        # revert the changes for the FontAwesomePro dependency only now because `make install` calls `pnpm install`
+        - git restore package.json pnpm-lock.yaml
         - make switch LANG=en
         - end_section
 
         - start_section "Type checking"
-        - yarn vue-tsc || record_failure
+        - pnpm vue-tsc || record_failure
         - end_section
 
         - start_section "Unit Tests"
         - >
-            yarn test --ci --reporters=default --reporters=jest-junit
+            pnpm run test --ci --reporters=default --reporters=jest-junit
             --coverage --collect-coverage-from="./{plugins,server,src,store}/**"
             --coverage-reporters=text --coverage-reporters=cobertura || record_failure
         - end_section
 
         - start_section "Check linting rules"
-        - yarn lint --format gitlab --color --fix | grep -v "^\S*warn" || record_failure
+        - pnpm lint --format gitlab --color --fix | grep -v "^\S*warn" || record_failure
         - end_section
 
         - start_section "Check for fixable problems"
@@ -57,12 +59,12 @@ check:
         # calls scripts to check for simple issues while disabling actual work (e.g. no publishing to third party)
         # some scripts are left out because they need special configuration or are not safe to smoke test
         - start_section "Smoke test server scripts"
-        - yarn ts-node server/migrate.ts || record_failure "Smoke test migrate"
-        - yarn ts-node server/calendarBot.js en,pl,es,pt,de,nl,fr,ja,ru,sv,lad,ua,vi "" || record_failure "Smoke test calendarBot"
-        - yarn ts-node server/cleanupAccounts.js || record_failure "Smoke test cleanupAccounts"
-        - yarn ts-node server/notify.js || record_failure "Smoke test notify"
-        - yarn ts-node server/stats.ts || record_failure "Smoke test stats"
-        - yarn ts-node server/subscriptions.js || record_failure "Smoke test subscriptions"
+        - pnpm run-file server/migrate.ts || record_failure "Smoke test migrate"
+        - pnpm run-file server/calendarBot.js en,pl,es,pt,de,nl,fr,ja,ru,sv,lad,ua,vi "" || record_failure "Smoke test calendarBot"
+        - pnpm run-file server/cleanupAccounts.js || record_failure "Smoke test cleanupAccounts"
+        - pnpm run-file server/notify.js || record_failure "Smoke test notify"
+        - pnpm run-file server/stats.ts || record_failure "Smoke test stats"
+        - pnpm run-file server/subscriptions.js || record_failure "Smoke test subscriptions"
         - end_section
 
         - >

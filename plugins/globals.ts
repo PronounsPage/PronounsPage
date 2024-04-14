@@ -35,16 +35,15 @@ declare module 'vue/types/vue' {
     }
 }
 
-const plugin: Plugin = ({ app, store }) => {
-    Vue.prototype.$eventHub = new Vue();
+const plugin: Plugin = ({ app, store }, inject) => {
+    inject('eventHub', new Vue());
 
-    Vue.prototype.$base = process.env.BASE_URL;
+    inject('base', process.env.BASE_URL);
 
     const translator = new Translator(translations, baseTranslations, app.$config);
-    Vue.prototype.$translator = translator;
-    app.$translator = translator; // it should be accessible like this from the previous line, but for some reason it's not, hence this ugly workaround
-    Vue.prototype.$t = (key: string, params = {}, warn = false): string => translator.translate(key, params, warn);
-    Vue.prototype.$te = (key: string, fallback = false): boolean => {
+    inject('translator', translator);
+    inject('t', (key: string, params = {}, warn = false): string => translator.translate(key, params, warn));
+    inject('te', (key: string, fallback = false): boolean => {
         if (translator.has(key)) {
             return true;
         }
@@ -52,16 +51,16 @@ const plugin: Plugin = ({ app, store }) => {
             return true;
         }
         return false;
-    };
-    Vue.prototype.$translateForPronoun = (str: string, pronoun: Pronoun): string => {
+    });
+    inject('translateForPronoun', (str: string, pronoun: Pronoun): string => {
         let translation = translator.translate(`flags.${str.replace(/ /g, '_').replace(/'/g, '*')}`, {}, false) || str;
         if (pronoun) {
             translation = pronoun.format(translation);
         }
         return translation;
-    };
+    });
 
-    Vue.prototype.$locales = buildDict(function* () {
+    inject('locales', buildDict(function* () {
         const locales = process.env.LOCALES as unknown as Record<string, LocaleDescription>;
         if (app.$config.locale !== '_') {
             yield [app.$config.locale, locales[app.$config.locale]];
@@ -71,7 +70,7 @@ const plugin: Plugin = ({ app, store }) => {
                 yield [locale, localeDescription];
             }
         }
-    });
+    }));
 
     store.commit('setSpelling', app.$cookies.get('spelling'));
     store.commit('restoreTranslations', app.$cookies.get('translations'));
@@ -79,7 +78,7 @@ const plugin: Plugin = ({ app, store }) => {
         store.commit('showTranslationMode');
     }
 
-    Vue.prototype.$loadScript = (name: string, src: string, nonce: string | undefined = undefined): Promise<void> => {
+    inject('loadScript', (name: string, src: string, nonce: string | undefined = undefined): Promise<void> => {
         if (!process.client || document.querySelectorAll(`script.${name}-script`).length > 0) {
             return new Promise((resolve) => {
                 resolve();
@@ -100,7 +99,7 @@ const plugin: Plugin = ({ app, store }) => {
             });
             document.body.appendChild(script);
         });
-    };
+    });
 
     try {
         Settings.defaultLocale = app.$config.intlLocale || app.$config.locale;
@@ -109,14 +108,14 @@ const plugin: Plugin = ({ app, store }) => {
         Settings.defaultLocale = 'en';
     }
 
-    Vue.prototype.$datetime = (timestamp: number): string => {
+    inject('datetime', (timestamp: number): string => {
         const dt = DateTime.fromSeconds(timestamp);
         return dt.toFormat('y-MM-dd HH:mm');
-    };
+    });
 
-    Vue.prototype.$ulidTime = (ulid: string): number => {
+    inject('ulidTime', (ulid: string): number => {
         return decodeTime(ulid) / 1000;
-    };
+    });
 
     app.router?.afterEach(() => {
         if (typeof window !== 'undefined' && window.fusetag && window.fusetag.pageInit) {

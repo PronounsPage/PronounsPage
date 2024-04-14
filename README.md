@@ -2,8 +2,8 @@
 
 ## Dependencies
 
-- [NodeJS](https://nodejs.org/en) version 18.17.1
-- [Yarn](https://yarnpkg.com/getting-started/install) or other package manager
+- [NodeJS](https://nodejs.org/en) version 20.12.2
+- [pnpm](https://pnpm.io/installation) or other package manager
 
 ## Installation
 
@@ -67,7 +67,8 @@ and give a user the `*` role in the `roles` column.
 
 ### Package manager
 
-If you're having problems using Yarn, npm is probably fine, but remember to switch any `yarn [x]` commands for `npm run [x]`.\
+If you're having problems using pnpm, yarn or npm are probably fine,
+but remember to switch any `pnpm [x]` commands for `yarn [x]` or `npm run [x]`.\
 Remember to modify the `.env` file. You don't really need to set up any external APIs, just make up a secret.
 ```text
 // ...
@@ -94,6 +95,13 @@ When you want to use a different editor, you may need to configure some points t
 - Integrating ESLint with auto-fixing on save (the formatting relies on it)
 - Integrating Jest to easily view test results
 - Use `yaml` syntax highlighting for `.suml` files
+
+### Git
+
+To exclude large formatting commits, add the ignore file to your config via
+```bash
+git config blame.ignoreRevsFile .git-blame-ignore-revs
+```
 
 ### Tools
 
@@ -198,17 +206,13 @@ If you're having issues with [HMR](https://webpack.js.org/concepts/hot-module-re
   ```
 
 #### Out-of-Memory in Nuxt development mode
-If you experience a `JavaScript heap out of memory` error, it may help to disable typechecking (you can still typecheck via your editor or `yarn vue-ts`):
+If you experience a `JavaScript heap out of memory` error, it may help to disable typechecking (you can still typecheck via your editor or `pnpm vue-ts`):
 - add to `nuxt.config.ts`:
   ```js
   typescript: {
       typeCheck: false,
   },
   ```
-
-#### `ts-node` on another Node version
-If you use another node version and run into an error when using `yarn ts-node` (e.g. `Unknown file extension ".ts"`), then either use the recommended node version or use `ts-node` via an experimental loader:
-`node --loader ts-node/esm`.
 
 ## Translation
 

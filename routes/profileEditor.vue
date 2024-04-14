@@ -246,7 +246,15 @@
                             <T>profile.birthdayInfo</T>
                         </p>
                         <div class="input-group mb-3">
-                            <datepicker v-model="birthday" inline :disabled-dates="disabledDates" :open-date="disabledDates.from" :initial-view="birthday !== null ? 'day' : 'year'" />
+                            <ClientOnly>
+                                <datepicker
+                                    v-model="birthday"
+                                    inline
+                                    :disabled-dates="disabledDates"
+                                    :open-date="disabledDates.from"
+                                    :initial-view="birthday !== null ? 'day' : 'year'"
+                                />
+                            </ClientOnly>
                         </div>
                         <PropagateCheckbox v-if="otherProfiles > 0" field="birthday" :before="beforeChanges.birthday" :after="birthday" @change="propagateChanged" />
                         <button v-if="birthday !== null" type="button" class="btn btn-outline-danger btn-sm" @click="birthday = null">
@@ -494,6 +502,14 @@ const buildProfile = (profiles, currentLocale, config, translator) => {
 };
 
 export default {
+    components: {
+        datepicker: () => {
+            if (!process.client) {
+                return null;
+            }
+            return import('vuejs-datepicker');
+        },
+    },
     mixins: [link],
     async asyncData({ app, store }) {
         if (!store.state.user) {

@@ -20,7 +20,6 @@ export default dark.extend({
     data() {
         return {
             mode: 'automatic' as Mode,
-            isDark: false,
             modes: {
                 light: 'sun',
                 automatic: 'eclipse',
@@ -34,18 +33,9 @@ export default dark.extend({
             this.setMode(this.mode);
             this.isDark = this.detectDark();
         },
-        isDark() {
-            this.setIsDark(this.isDark);
-            this.$store.commit('setDarkMode', this.isDark);
-        },
     },
     mounted() {
-        if (!process.client) {
-            return false;
-        }
-
         this.mode = this.getMode();
-        this.isDark = this.detectDark();
 
         window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => this.isDark = this.detectDark());
 

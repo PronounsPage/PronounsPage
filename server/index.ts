@@ -12,7 +12,7 @@ import grant from 'grant';
 import router from './routes/user.js';
 import { isGranted } from '../src/helpers.ts';
 import buildLocaleList from '../src/buildLocaleList.ts';
-import cookieSettings from '../src/cookieSettings.ts';
+import { longtimeCookieSetting } from '../src/cookieSettings.ts';
 import SQL from 'sql-template-strings';
 import formatError from '../src/error.js';
 import type { User } from '../src/user.ts';
@@ -62,7 +62,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 app.use(session({
     secret: process.env.SECRET!,
-    cookie: cookieSettings,
+    cookie: longtimeCookieSetting,
     resave: false,
     saveUninitialized: false,
     store: new MemoryStore({
@@ -82,9 +82,13 @@ export class LazyDatabase implements Database {
     async init(): Promise<void> {
         if (this.db === null) {
             this.db = await dbConnection();
-            // await this.db.get('PRAGMA journal_mode = WAL;');
+            // https://kerkour.com/sqlite-for-servers
+            await this.db.get('PRAGMA journal_mode = WAL;');
             await this.db.get('PRAGMA busy_timeout = 5000;');
-            // await this.db.get('PRAGMA foreign_keys = ON;')
+            await this.db.get('PRAGMA synchronous = NORMAL;');
+            await this.db.get('PRAGMA cache_size = 1000000000;');
+            await this.db.get('PRAGMA foreign_keys = true;');
+            await this.db.get('PRAGMA temp_store = memory;');
         }
     }
 

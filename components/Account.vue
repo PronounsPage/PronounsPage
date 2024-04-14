@@ -246,6 +246,7 @@
 </template>
 
 <script>
+import { longtimeCookieSetting } from '../src/cookieSettings.ts';
 import { socialProviders } from '../src/socialProviders.js';
 import { gravatar } from '../src/helpers.ts';
 import { mapState } from 'vuex';
@@ -297,12 +298,10 @@ export default {
             this.$setToken(user.token);
         }
 
-        if (process.client) {
-            const redirectTo = window.sessionStorage.getItem('after-login');
-            if (this.$user() && redirectTo) {
-                window.sessionStorage.removeItem('after-login');
-                await this.$router.push(redirectTo);
-            }
+        const redirectTo = window.sessionStorage.getItem('after-login');
+        if (this.$user() && redirectTo) {
+            window.sessionStorage.removeItem('after-login');
+            await this.$router.push(redirectTo);
         }
     },
     methods: {
@@ -411,12 +410,12 @@ export default {
         },
         async stopImpersonation() {
             this.$removeToken(this.$user().username);
-            this.$cookies.set('token', this.$cookies.get('impersonator'));
+            this.$cookies.set('token', this.$cookies.get('impersonator'), longtimeCookieSetting);
             this.$cookies.remove('impersonator');
             setTimeout(() => window.location.reload(), 300);
         },
         dismissTermsUpdate() {
-            this.$cookies.set('termsUpdateDismissed3', true);
+            this.$cookies.set('termsUpdateDismissed3', true, longtimeCookieSetting);
             this.showTermsUpdate = false;
         },
         addBrackets(str) {

@@ -190,6 +190,7 @@
 
 <script>
 import { getContactLinks, getSocialLinks, getSupportLinks } from '../src/contact.js';
+import { sessionCookieSetting } from '../src/cookieSettings.ts';
 import { groupBy } from '../src/helpers.ts';
 
 export default {
@@ -206,10 +207,6 @@ export default {
         };
     },
     async mounted() {
-        if (!process.client) {
-            return;
-        }
-
         this.versionBackend = await this.$axios.$get('/version');
         this.adsVisible = parseInt(localStorage.getItem('adsVisible') || '0') === 1;
     },
@@ -221,7 +218,7 @@ export default {
             }
             await this.$alert(this.$t('translationMode.welcome'));
             this.$store.commit('showTranslationMode');
-            this.$cookies.set('translationModeVisible', true);
+            this.$cookies.set('translationModeVisible', true, sessionCookieSetting);
         },
         async toggleAds() {
             if (!this.$isGranted()) {

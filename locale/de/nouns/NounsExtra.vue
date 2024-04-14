@@ -150,8 +150,8 @@ export default {
                         D: 'dens Arbeitens',
                         A: 'dens Arbeitens',
                         N_pl: 'die Arbeitense',
-                        G_pl: 'die Arbeitense',
-                        D_pl: 'die Arbeitense',
+                        G_pl: 'der Arbeitense',
+                        D_pl: 'den Arbeitense',
                         A_pl: 'die Arbeitense',
                     }),
                     extendedDeclension: new NounDeclension({

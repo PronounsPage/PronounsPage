@@ -1,0 +1,4 @@
+# add this file via `git config blame.ignoreRevsFile .git-blame-ignore-revs` to hide verbose commits from `git blame`
+
+# eslint --fix with lots of formatting
+fa14ab79d9650f5e0e8dc4ef090ba5104f78b13c

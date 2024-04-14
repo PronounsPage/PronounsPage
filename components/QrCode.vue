@@ -39,10 +39,6 @@ export default {
         };
     },
     mounted() {
-        if (!process.client) {
-            return;
-        }
-
         this.render();
     },
     methods: {

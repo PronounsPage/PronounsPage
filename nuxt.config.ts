@@ -170,7 +170,6 @@ const nuxtConfig: NuxtConfig = {
         { src: '~/plugins/axios.ts' },
         { src: '~/plugins/globals.ts' },
         { src: '~/plugins/auth.ts' },
-        { src: '~/plugins/datepicker.ts', mode: 'client' },
         { src: '~/plugins/track.ts', mode: 'client' },
         { src: '~/plugins/browserDetect.ts' },
     ],
@@ -292,6 +291,7 @@ const nuxtConfig: NuxtConfig = {
             enableAutoPageviews: false, // see comment on nuxtConfig.plausible.enableAutoPageviews
         },
     },
+    watch: ['data/config.suml'],
     watchers: {
         webpack: {
             aggregateTimeout: 300,

@@ -110,11 +110,9 @@ export default {
         },
     },
     mounted() {
-        if (process.client) {
-            this.hasShareApi = navigator.share !== undefined;
+        this.hasShareApi = navigator.share !== undefined;
 
-            new ClipboardJS(this.$refs.clipboard);
-        }
+        new ClipboardJS(this.$refs.clipboard);
     },
     methods: {
         link(network) {

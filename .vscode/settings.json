@@ -8,7 +8,7 @@
     "files.associations": {
         "*.suml": "yaml"
     },
-    "jest.jestCommandLine": "yarn test",
+    "jest.jestCommandLine": "pnpm test",
     "[tsv]": {
         "files.trimTrailingWhitespace": false,
     },
