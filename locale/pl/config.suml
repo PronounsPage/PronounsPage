@@ -2817,6 +2817,7 @@ census:
     edition: '2024'
     start: '2024-02-01T00:00:00+01:00'
     end: '2024-02-29T23:59:59+02:00'
+    latestResults: 'spis-2024'
     relevant: ['osobą niebinarną', 'nie wiem']
     questions:
         -
@@ -3573,6 +3574,9 @@ census:
             question: 'Czy masz jakieś dodatkowe uwagi? (nieobowiązkowe)'
             optional: true
     results:
+        spis-2024:
+            _: 'Raport ze Spisu 2024'
+            spis-2024-skrocony: 'Skrócony raport'
         spis-2023: 'Raport ze Spisu 2023'
         spis-2022: 'Raport ze Spisu 2022'
         spis-2021: 'Raport ze Spisu 2021'

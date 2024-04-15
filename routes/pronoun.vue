@@ -65,6 +65,8 @@
                 </ul>
             </section>
 
+            <CensusStat type="pronouns" :item="selectedPronoun.name(glue)" colour="info" />
+
             <section v-if="selectedPronoun.history">
                 <template
                     v-for="part in selectedPronoun.history.replace(/\\@/g, '###').split('@')"
@@ -74,7 +76,7 @@
                         <Icon v="exclamation-triangle" />
                         <T>pronouns.generated</T>
                     </div>
-                    <div v-else class="alert alert-info">
+                    <div v-else class="alert alert-light">
                         <Icon v="info-circle" />
                         <LinkedText :text="part.replace(/###/g, '@')" noicons />
                     </div>
