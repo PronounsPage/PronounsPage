@@ -80,7 +80,7 @@ Serdecznie zapraszamy do udziału w Niebinarnym Spisie Powszechnym! By wesprzeć
     },
     {
         name: 'spis-2024-raport',
-        sendAt: new Date(2024, 4, 15, 0, 0, 0),
+        sendAt: new Date(2024, 3, 15, 0, 0, 0),
         type: 'census',
         locales: ['pl'],
         subject: 'Przedstawiamy raport z czwartej edycji Niebinarnego Spisu Powszechnego!',
