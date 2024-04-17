@@ -7,17 +7,17 @@
         <Spinner v-if="requesting" size="2rem" />
         <template v-else>
             <div v-if="$user().mfa">
-                <span class="badge bg-success">
+                <span class="badge badge-lg bg-success">
                     <Icon v="shield-check" />
                     <T>user.mfa.enabled</T>
                 </span>
-                <button class="badge bg-light text-dark border" @click.prevent="disable">
+                <button class="badge badge-lg bg-light text-dark border" @click.prevent="disable">
                     <Icon v="unlink" />
                     <T>user.mfa.disable</T>
                 </button>
             </div>
             <div v-else-if="!secret">
-                <button class="badge bg-light text-dark border" @click="getLink">
+                <button class="badge badge-lg bg-light text-dark border" @click="getLink">
                     <Icon v="link" />
                     <T>user.mfa.enable</T>
                 </button>
