@@ -51,15 +51,14 @@ let loadedDescriptions: Array<LocaleDescription>;
 let indexedDescriptions: Record<string, LocaleDescription>;
 let activeLocaleDescriptions: Array<LocaleDescription>;
 
-export async function loadLocaleDescriptions(force: boolean = false): Promise<
-    Array<LocaleDescription>
-> {
+export async function loadLocaleDescriptions(
+    force: boolean = false
+): Promise<Array<LocaleDescription>> {
     if (loadedDescriptions == undefined || force) {
         const config = getConfig();
         loadedDescriptions = (
             await import(
-                "file://" +
-                    path.resolve(config.locale.dataPath, "locales.js")
+                "file://" + path.resolve(config.locale.dataPath, "locales.ts")
             )
         ).default;
         for (const description of loadedDescriptions) {
@@ -74,20 +73,22 @@ export async function loadLocaleDescriptions(force: boolean = false): Promise<
                 name: `GENERATED: ${fallbackLocale}`,
                 pseudo: true,
                 published: false,
-                url: `${fallbackLocale}.pseudo.pronouns.page` // A pseudovalue
-            })
+                url: `${fallbackLocale}.pseudo.pronouns.page`, // A pseudovalue
+            });
             log.debug(`adding pseudolocale ${config.locale.fallbackLocale}`);
         }
 
-        expectedTranslations = (
+        // The following code was deprecated because someone decided to do something
+        // somewhat reasonable in a commit not too long ago. Sigh...
+        /*expectedTranslations = (
             await import(
-            "file://" +
-            path.resolve(
-                config.locale.dataPath,
-                "expectedTranslations.js"
+                "file://" +
+                    path.resolve(
+                        config.locale.dataPath,
+                        "expectedTranslations.js"
+                    )
             )
-                )
-        ).default;
+        ).default;*/
 
         refreshLocaleDescriptionCaches();
     }
@@ -101,11 +102,10 @@ export function refreshLocaleDescriptionCaches() {
     activeLocaleDescriptions = [];
     for (const locale of loadedDescriptions) {
         if (willBeActive(locale)) {
-            activeLocaleDescriptions.push(locale)
+            activeLocaleDescriptions.push(locale);
         }
     }
 }
-
 
 export function getLocaleDescriptions(): Array<LocaleDescription> {
     return loadedDescriptions;
@@ -122,7 +122,9 @@ export function getExpectedTranslations(): Array<string> {
     return expectedTranslations;
 }
 
-export function getLocaleDescription(localeCode: string): LocaleDescription | null {
+export function getLocaleDescription(
+    localeCode: string
+): LocaleDescription | null {
     return indexedDescriptions[localeCode];
 }
 
@@ -248,7 +250,7 @@ interface LocaleLogo<PNG> {
     path: string;
     text: string;
 }
-export type LocaleLogoSource= LocaleLogo<Buffer>;
+export type LocaleLogoSource = LocaleLogo<Buffer>;
 export type LocaleLogoUrl = LocaleLogo<string>;
 
 export interface Translations extends Record<string, Translations | string> {}
@@ -259,7 +261,11 @@ export class Locale {
     private _dataDirectory: string;
     private _lastLoaded: number | null = null;
 
-    constructor(code: string, fallbackLocale: string | null, dataDirectory: string) {
+    constructor(
+        code: string,
+        fallbackLocale: string | null,
+        dataDirectory: string
+    ) {
         this._code = code;
         this._dataDirectory = dataDirectory;
         this._fallbackLocale = fallbackLocale;
@@ -286,7 +292,7 @@ export class Locale {
             if (parser) {
                 return parser(data);
             } else {
-                return data.toString('utf-8');
+                return data.toString("utf-8");
             }
         } catch (e) {
             const err = new Error(
@@ -332,31 +338,39 @@ export class Locale {
                 relaxQuotes: true,
                 delimiter: "\t",
             });
-        const sumlParse = (v: Buffer) => suml.parse(v.toString('utf-8'));
+        const sumlParse = (v: Buffer) => suml.parse(v.toString("utf-8"));
         this._config = await this.readFile(["config.suml"], sumlParse);
         this._translations = (await this.readFile(
             ["translations.suml"],
             sumlParse
         )) as Translations;
-        const violations = this.getTranslation("terms.content.content.violationsExamples", 1) as Translations;
+        const violations = this.getTranslation(
+            "terms.content.content.violationsExamples",
+            1
+        ) as Translations;
         if (violations != null) {
             delete violations["miscellaneous"];
-            this._tosContentPart = this.getTranslation("terms.content.content.violations") + " " + Object.values(violations).join(", ");
+            this._tosContentPart =
+                this.getTranslation("terms.content.content.violations") +
+                " " +
+                Object.values(violations).join(", ");
         }
 
         const logoDir = "img/logo/";
-        const logoSource = this._logoSource = {
+        const logoSource = (this._logoSource = {
             png: await this.readFile([logoDir, "logo-full.png"], (v) => v),
             path: await this.readFile([logoDir, "logo-full-path.svg"]),
             text: await this.readFile([logoDir, "logo-full-text.svg"]),
-        };
+        });
         this._logo = {
-            png: 'data:image/png;base64,' + logoSource.png.toString('base64url'),
-            path: 'data:image/svg+xml,' + encodeURIComponent(logoSource.path),
-            text: 'data:image/svg+xml,' + encodeURIComponent(logoSource.text)
-        }
+            png:
+                "data:image/png;base64," + logoSource.png.toString("base64url"),
+            path: "data:image/svg+xml," + encodeURIComponent(logoSource.path),
+            text: "data:image/svg+xml," + encodeURIComponent(logoSource.text),
+        };
 
-        this._morphemes = (await this.importFile(["pronouns/morphemes.js"])).default as string[];
+        this._morphemes = (await this.importFile(["pronouns/morphemes.js"]))
+            .default as string[];
         this._pronouns = [];
         this._pronounsByAlias = {};
         const pronouns = await this.readFile(
@@ -542,7 +556,10 @@ export class Locale {
         return this._morphemes;
     }
 
-    public getTranslation(key: string, fallbacksRemaining = Infinity): Translations | string | undefined {
+    public getTranslation(
+        key: string,
+        fallbacksRemaining = Infinity
+    ): Translations | string | undefined {
         let translation = this.getTranslationNoFallback(key);
         if (translation != undefined) {
             return translation;
@@ -553,13 +570,17 @@ export class Locale {
         }
         const fallback = getLocale(this._fallbackLocale, true);
         if (fallback == null) {
-            log.warn(`Could not find locale ${this._fallbackLocale} as fallback for locale ${this.code}`);
+            log.warn(
+                `Could not find locale ${this._fallbackLocale} as fallback for locale ${this.code}`
+            );
             return undefined;
         }
         return fallback.getTranslation(key, fallbacksRemaining - 1);
     }
 
-    public getTranslationNoFallback(key: string): Translations | string | undefined {
+    public getTranslationNoFallback(
+        key: string
+    ): Translations | string | undefined {
         let current: Translations | string | null = this._translations;
         if (current == undefined) return undefined;
         for (const part of key.split(".")) {
@@ -571,6 +592,22 @@ export class Locale {
             }
         }
         return current;
+    }
+
+    public getTranslationKeys(): Array<string> {
+        const keys: Array<string> = [];
+        const pushKeys = (object: Translations, prefix: string) => {
+            for (const key of Object.keys(object)) {
+                const value = object[key];
+                if (typeof value === "string") {
+                    keys.push(prefix + key);
+                } else if (typeof value === "object") {
+                    pushKeys(value, prefix + "." + key);
+                }
+            }
+        };
+        pushKeys(this._translations!, "");
+        return keys;
     }
 
     public toJSON() {
@@ -613,7 +650,10 @@ const loadedLocales: Record<string, Locale> = {};
  *                        Pseudolocales are locales that don't actually exist,
  *                        not to be confused with unpublished locales.
  */
-export function getLocale(localeCode: string, allowAnyLocales: boolean = false): Locale | null {
+export function getLocale(
+    localeCode: string,
+    allowAnyLocales: boolean = false
+): Locale | null {
     const config = getConfig();
     // If it allows pseudolocales, anything goes
     if (allowAnyLocales) {
@@ -629,7 +669,9 @@ export function getLocale(localeCode: string, allowAnyLocales: boolean = false):
     if (locale == null) {
         locale = new Locale(
             localeCode,
-            localeCode === config.locale.fallbackLocale ? null : config.locale.fallbackLocale,
+            localeCode === config.locale.fallbackLocale
+                ? null
+                : config.locale.fallbackLocale,
             path.resolve(config.locale.dataPath, localeCode)
         );
         loadedLocales[localeCode] = locale;
@@ -666,7 +708,7 @@ export async function loadAllLocales() {
     }
 
     const overallOrder = graph.overallOrder().reverse();
-    log.debug(`${overallOrder}`)
+    log.debug(`${overallOrder}`);
     // const promises = [];
     for (const code of overallOrder) {
         const locale = getLocale(code, true);
@@ -680,4 +722,10 @@ export async function loadAllLocales() {
     }
     // await Promise.all(promises);
     log.info("All active locales have been loaded into memory");
+
+    // NEW! Special step to add expectedTranslations. Yay.
+    const fallback = getLocale(config.locale.fallbackLocale);
+    if (fallback) {
+        expectedTranslations = fallback.getTranslationKeys();
+    }
 }

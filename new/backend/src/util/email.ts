@@ -1,6 +1,5 @@
 import { EMAIL_REGEX } from "@pronounspage/common/util/filters";
-
-const { Resolver } = require('dns').promises;
+import { Resolver } from "dns/promises";
 const dns = new Resolver();
 
 /**
@@ -9,7 +8,7 @@ const dns = new Resolver();
  * but also checks for MX records.
  */
 export async function validateEmail(email: string): Promise<boolean> {
-    if (email.endsWith('.oauth')) {
+    if (email.endsWith(".oauth")) {
         return false;
     }
 
@@ -40,14 +39,18 @@ export function obfuscateEmail(email: string): string | null {
     if (match == null) {
         return null;
     }
-    const localPart = match[1], hostname = match[5];
+    const localPart = match[1],
+        hostname = match[5];
 
-    const hostnameParts = hostname.split('.');
+    const hostnameParts = hostname.split(".");
     const tld = hostnameParts[hostnameParts.length - 1];
     if (tld.toLowerCase() === "oauth") {
         return null;
     }
-    const obfuscatedLocalPart = localPart.substring(0, localPart.length <= 5 ? 1 : 3);
+    const obfuscatedLocalPart = localPart.substring(
+        0,
+        localPart.length <= 5 ? 1 : 3
+    );
 
     return `${obfuscatedLocalPart}`;
 }

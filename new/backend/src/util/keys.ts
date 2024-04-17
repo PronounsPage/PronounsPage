@@ -33,21 +33,25 @@ export async function loadPrivateKey(path: string): Promise<KeyObject> {
 let publicKey: KeyObject;
 let privateKey: KeyObject;
 
-function generateKeys(): Promise<{ public: KeyObject, private: KeyObject }> {
+function generateKeys(): Promise<{ public: KeyObject; private: KeyObject }> {
     return new Promise((resolve, reject) => {
-        generateKeyPair("rsa", {
-            modulusLength: 4096
-        }, (err, publicKey, privateKey) => {
-            if (err) {
-                reject(err);
-                return;
+        generateKeyPair(
+            "rsa",
+            {
+                modulusLength: 4096,
+            },
+            (err, publicKey, privateKey) => {
+                if (err) {
+                    reject(err);
+                    return;
+                }
+                resolve({
+                    public: publicKey,
+                    private: privateKey,
+                });
             }
-            resolve({
-                public: publicKey,
-                private: privateKey
-            });
-        })
-    })
+        );
+    });
 }
 
 export async function loadKeys(): Promise<void> {
@@ -63,17 +67,26 @@ export async function loadKeys(): Promise<void> {
             } one, specifically), but not the other. Perhaps there's a typo?`
         );
     }
-    if (!publicKeyExists) { // Since both are the same, we can check one to check both
+    if (!publicKeyExists) {
+        // Since both are the same, we can check one to check both
         if (config.security.allowGenerateKeys) {
             log.info(`Generating keys`);
             const keys = await generateKeys();
             publicKey = keys.public;
             privateKey = keys.private;
             log.info(`Keys generated - writing keys`);
-            await fsp.writeFile(config.security.publicKey, publicKey.export({ type: 'pkcs1', format: 'pem' }));
-            await fsp.writeFile(config.security.privateKey, privateKey.export({ type: 'pkcs1', format: 'pem' }));
+            await fsp.writeFile(
+                config.security.publicKey,
+                publicKey.export({ type: "pkcs1", format: "pem" })
+            );
+            await fsp.writeFile(
+                config.security.privateKey,
+                privateKey.export({ type: "pkcs1", format: "pem" })
+            );
         } else {
-            throw new Error("Key files do not exist, and automatic key generation is disabled.");
+            throw new Error(
+                "Key files do not exist, and automatic key generation is disabled."
+            );
         }
     } else {
         publicKey = await loadPublicKey(config.security.publicKey);

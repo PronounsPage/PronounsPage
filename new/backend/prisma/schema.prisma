@@ -19,16 +19,25 @@ model OldAuditLog {
 }
 
 model NewAuditLog {
-  id         Int    @id @default(autoincrement())
-  userId     String
-  username   String
-  email      String
-  loggedAt   Int
-  locale     String
-  actionType String
-  actionData String
+  id        Int                 @id @default(autoincrement())
+  loggedAt  Int
+  locale    String?
+  entryType String
+  entryData String
+  meta      AuditLogEntryMeta[]
 
   @@map("audit_logs_new")
+}
+
+model AuditLogEntryMeta {
+  entryId Int
+  entry   NewAuditLog @relation(fields: [entryId], references: [id])
+  time    Int
+  type    String
+  value   String
+
+  @@unique([entryId, type, value])
+  @@map("audit_log_entry_meta")
 }
 
 model Authenticator {

@@ -3,7 +3,7 @@ export interface LookupDefinition {
 }
 
 // TODO(tecc): Handlers
-const lookup_def = {
+export const concreteLookup = {
     discord: {
         payloadFields: ["username", "id"],
     },
@@ -23,4 +23,4 @@ const lookup_def = {
         payloadFields: ["name"],
     },
 };
-export const lookup: typeof lookup_def & Record<string, LookupDefinition> = lookup_def;
+export const lookup: typeof concreteLookup & Record<string, LookupDefinition> = concreteLookup;

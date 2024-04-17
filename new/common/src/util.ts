@@ -12,7 +12,11 @@ export function not<Args extends Array<unknown>>(
 export function isNotNull<T>(value: T | null | undefined): value is T {
     return value != null;
 }
-export const isNull = not(isNotNull); // I know I said not to do this, but it's not used yet *however* it irks me to not have completeness.
+export function isNull<T>(
+    value: T | null | undefined
+): value is null | undefined {
+    return value == null;
+}
 export function isNotBlank(value: string | null | undefined): boolean {
     if (!isNotNull(value)) {
         return false;
@@ -29,8 +33,8 @@ export function toLowerCase<S extends string>(value: S): Lowercase<S> {
     return value.toLowerCase() as Lowercase<S>;
 }
 
-export function normaliseIdentifier(value: string) {
-    return toLowerCase(value.trim())
+export function normalise(value: string) {
+    return toLowerCase(value.trim());
 }
 
 /**
@@ -45,9 +49,9 @@ export function toJSONGeneric(target: any): any {
     const jsonObj: any = Object.assign({}, target);
 
     Object.entries(Object.getOwnPropertyDescriptors(proto))
-        .filter(([key, descriptor]) => typeof descriptor.get === 'function')
+        .filter(([key, descriptor]) => typeof descriptor.get === "function")
         .map(([key, descriptor]) => {
-            if (descriptor && key[0] !== '_') {
+            if (descriptor && key[0] !== "_") {
                 try {
                     const val = (target as any)[key];
                     jsonObj[key] = val;
@@ -65,11 +69,16 @@ export const UPPER_ALPHA_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 export const LOWER_ALPHA_CHARS = "abcdefghijklmnopqrstuvwxyz";
 export const ALPHA_CHARS = UPPER_ALPHA_CHARS + LOWER_ALPHA_CHARS;
 export const ALPHANUMERIC_CHARS = ALPHA_CHARS + NUMERIC_CHARS;
-export function makeId(length: number, characters: string = ALPHANUMERIC_CHARS): string {
-    let result = '';
+export function makeId(
+    length: number,
+    characters: string = ALPHANUMERIC_CHARS
+): string {
+    let result = "";
     const charactersLength = characters.length;
     for (let i = 0; i < length; i++) {
-        result += characters.charAt(Math.floor(Math.random() * charactersLength));
+        result += characters.charAt(
+            Math.floor(Math.random() * charactersLength)
+        );
     }
 
     return result;
