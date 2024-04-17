@@ -110,11 +110,7 @@ dist
 .serverless
 
 # IDE / Editor
-.idea/*
-!.idea/jsLinters
-!.idea/jsonSchemas.xml
-!.idea/runConfigurations
-!.idea/vcs.xml
+.idea
 
 # Service worker
 sw.*

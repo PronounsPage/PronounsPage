@@ -1,1 +1,4 @@
 /tsconfig.json
+/src
+/test
+/jest.config.mjs

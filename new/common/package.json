@@ -11,6 +11,7 @@
         "build:cjs": "tsc --module commonjs --outDir dist/cjs",
         "build:types": "tsc --emitDeclarationOnly --declaration --outDir dist/types",
         "build": "run-p build:esm build:cjs build:types",
+        "watch": "run-p -sl \"build:** --watch\"",
         "test": "jest .",
         "cleanbuild": "run-s clean build"
     },

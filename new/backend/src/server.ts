@@ -2,6 +2,7 @@ import fastify from "fastify";
 import log from "#self/log";
 import { getConfig } from "#self/config";
 import v1 from "#self/server/v1";
+import fastifyCookiePlugin from "@fastify/cookie";
 
 export async function startServer() {
     const config = getConfig();
@@ -13,6 +14,8 @@ export async function startServer() {
             },
         },
     });
+
+    app.register(fastifyCookiePlugin, {});
 
     let start: Date;
 

@@ -1,6 +1,6 @@
 generator client {
   provider = "prisma-client-js"
-  output = "dist"
+  output   = "dist"
 }
 
 datasource db {
@@ -19,16 +19,25 @@ model OldAuditLog {
 }
 
 model NewAuditLog {
-  id         Int    @id @default(autoincrement())
-  userId     String
-  username   String
-  email      String
-  loggedAt   Int
-  locale     String
-  actionType String
-  actionData String
+  id        Int                 @id @default(autoincrement())
+  loggedAt  Int
+  locale    String?
+  entryType String
+  entryData String
+  meta      AuditLogEntryMeta[]
 
   @@map("audit_logs_new")
+}
+
+model AuditLogEntryMeta {
+  entryId Int
+  entry   NewAuditLog @relation(fields: [entryId], references: [id])
+  time    Int
+  type    String
+  value   String
+
+  @@unique([entryId, type, value])
+  @@map("audit_log_entry_meta")
 }
 
 model Authenticator {
@@ -37,7 +46,7 @@ model Authenticator {
   type       String
   payload    String
   validUntil Int?
-  users      User?   @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  user       User?   @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
 
   @@index([userId], map: "authenticators_userId")
   @@index([type], map: "authenticators_type")
@@ -199,16 +208,15 @@ model Report {
   @@map("reports")
 }
 
-/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
 model SocialLookup {
   userId     String
   provider   String
   identifier String
-  users      User   @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  user       User   @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
 
+  @@unique([userId, provider, identifier])
   @@index([provider, identifier], map: "social_lookup_provider_identifier")
   @@map("social_lookup")
-  @@ignore
 }
 
 model Source {
@@ -331,4 +339,13 @@ model User {
   user_connections                            UserConnection[]
 
   @@map("users")
+}
+
+model Email {
+  email  String
+  sentAt Int
+
+  @@unique([email, sentAt])
+  @@index(fields: [email], map: "emails_email")
+  @@map("emails")
 }

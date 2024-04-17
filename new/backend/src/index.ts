@@ -1,3 +1,7 @@
+import { register } from "node:module";
+// import tsNode from "ts-node";
+register("ts-node/esm", import.meta.url);
+
 import { startServer } from "#self/server";
 import { getConfig, validateConfig } from "#self/config";
 import log from "#self/log";
@@ -6,7 +10,9 @@ import {
     getActiveLocaleDescriptions,
     loadAllLocales,
     loadLocaleDescriptions,
-} from "./locales.js";
+} from "#self/locales";
+import { loadKeys } from "#self/util/keys";
+import { loadStaticData } from "./util/static.js";
 
 log.info(`Pronouns.page Backend Server - PID: ${pid}, PPID: ${ppid}`);
 
@@ -17,7 +23,7 @@ try {
         exit(1);
     }
 } catch (e) {
-    log.error(`Could not validate configuration: ${e}`);
+    log.error(e, "Could not validate configuration");
     exit(1);
 }
 
@@ -29,7 +35,23 @@ try {
         `${localeDescriptions.length} locale(s) are registered, of which ${active.length} are active`
     );
 } catch (e) {
-    log.error(`Could not load locales: ${e}`);
+    log.error(e, "Could not load locales");
+    exit(1);
+}
+
+try {
+    await loadKeys();
+    log.info("Loaded necessary keys");
+} catch (e) {
+    log.error(e, "Could not load keys");
+    exit(1);
+}
+
+try {
+    await loadStaticData();
+    log.info("Loaded static data");
+} catch (e) {
+    log.error(`Could not load static data: ${e}`);
     exit(1);
 }
 
