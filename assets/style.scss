@@ -318,3 +318,8 @@ body:not(.reduced-colours) {
         border-left: 3px solid #{$value};
     }
 }
+
+.badge-lg {
+    --bs-badge-font-size: 0.95em;
+    //--bs-badge-font-weight: normal;
+}

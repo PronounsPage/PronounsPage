@@ -1457,6 +1457,7 @@ user:
     deleteAccount: 'Usuń konto'
     deleteAccountConfirm: 'Czy na pewno chcesz usunąć swoje konto? Ta operacja jest nieodwracalna!'
     socialConnection:
+        header: 'Metody logowania'
         list: 'Połączenia z social mediami'
         connect: 'Połącz'
         refresh: 'Odśwież'
@@ -1665,6 +1666,7 @@ profile:
         pronouns: 'Zamieść zaimki bezpośrednio w linku'
     backup:
         header: 'Kopia zapasowa wizytówek'
+        headerShort: 'Kopia zapasowa'
         export:
             action: 'Ściągnij kopię'
             success: 'Plik kopii zapasowej jest generowany, zaraz zacznie się ściąganie pliku'

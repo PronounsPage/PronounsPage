@@ -943,6 +943,7 @@ profile:
         altExample: 'Un exemplu cum ar putea fi structurat un text alternativ'
     backup:
         header: 'Back-up'
+        headerShort: 'Back-up'
         export:
             action: 'Generează back-up'
             success: 'Un fișier de back-up este în curs de generare, descărcarea ar trebui să înceapă în curând'

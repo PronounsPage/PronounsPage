@@ -1,10 +1,5 @@
 <template>
     <Loading :value="circleMentions">
-        <template #header>
-            <h3 class="h4">
-                <T>profile.circles.yourMentions.header</T><T>quotation.colon</T>
-            </h3>
-        </template>
         <p class="small text-muted">
             <T>profile.circles.yourMentions.description</T>
         </p>

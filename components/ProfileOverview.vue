@@ -6,17 +6,17 @@
                 <Icon v="id-card" />
                 <T>profile.show</T>
             </LocaleLink>
-            <LocaleLink :locale="locale" link="/editor" class="badge bg-light text-dark border">
+            <LocaleLink :locale="locale" link="/editor" class="badge badge-lg bg-light text-dark border">
                 <Icon v="edit" />
                 <T>profile.edit</T>
             </LocaleLink>
             <Spinner v-if="deleting" />
-            <a v-else href="#" class="badge bg-light text-dark" :aria-label="$t('profile.delete')" @click.prevent="removeProfile(locale)">
+            <a v-else href="#" class="badge badge-lg bg-light text-dark" :aria-label="$t('profile.delete')" @click.prevent="removeProfile(locale)">
                 <Icon v="trash-alt" />
             </a>
         </span>
         <span v-else>
-            <LocaleLink :locale="locale" link="/editor" class="badge bg-light text-dark border">
+            <LocaleLink :locale="locale" link="/editor" class="badge badge-lg bg-light text-dark border">
                 <Icon v="plus-circle" />
                 <T>profile.init</T>
             </LocaleLink>

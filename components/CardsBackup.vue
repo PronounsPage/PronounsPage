@@ -1,8 +1,8 @@
 <template>
     <section>
-        <h3 class="h4">
+        <h5>
             <T>profile.backup.header</T>
-        </h3>
+        </h5>
         <ul class="list-inline">
             <li class="list-inline-item">
                 <a

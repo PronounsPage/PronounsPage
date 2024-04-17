@@ -748,6 +748,7 @@ profile:
         relationship: 'Relación (p. ej. "pareja", "mejor amigx")'
     backup:
         header: 'Copia de seguridad de tarjetas'
+        headerShort: 'Copia'
         export:
             action: 'Generar copia de seguridad'
             success: 'Se está generando un archivo de copia de seguridad; la descarga debería comenzar en breve'

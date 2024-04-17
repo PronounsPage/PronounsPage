@@ -776,6 +776,7 @@ user:
     deleteAccount: 'Delete account'
     deleteAccountConfirm: 'Are you sure you want to remove your account? This will be irreversible!'
     socialConnection:
+        header: 'Login methods'
         list: 'Social media connections'
         connect: 'Connect'
         refresh: 'Refresh'
@@ -1003,6 +1004,7 @@ profile:
         pronouns: 'Include pronouns'
     backup:
         header: 'Cards backup'
+        headerShort: 'Backup'
         export:
             action: 'Generate backup'
             success: 'A backup file is being generated, download should begin shortly'

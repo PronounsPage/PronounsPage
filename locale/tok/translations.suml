@@ -340,6 +340,7 @@ profile:
         atAlternative: 'o kepeken nimi /u/'
     backup:
         header: 'awen lipu'
+        headerShort: 'awen lipu'
         export:
             action: 'o awen e lipu sina'
     flagsCustomForm:

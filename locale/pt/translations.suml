@@ -734,6 +734,7 @@ profile:
         local: 'Linkar para esta versão de linguagem'
     backup:
         header: 'Backup de cartões'
+        headerShort: 'Backup'
         import:
             action: 'Recuperar backup'
             success: 'Seu backup foi restaurado com sucesso! A página será atualizada.'

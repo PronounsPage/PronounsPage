@@ -760,6 +760,7 @@ profile:
         pronouns: 'Pronomen einfügen'
     backup:
         header: 'Visitenkartensicherung'
+        headerShort: 'Ensicherung'
         export:
             action: 'Sicherung erstellen'
             success: 'Eine Sicherungsdatei wurde erstellt, der Download sollte in Kürze beginnen'
