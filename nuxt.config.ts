@@ -26,7 +26,11 @@ const keywords = (translations?.seo?.keywords || []).join(', ');
 const banner = `${process.env.BASE_URL}/api/banner/zaimki.png`;
 const colour = '#C71585';
 
-const __dirname = new URL('.', import.meta.url).pathname;
+let __dirname = new URL('.', import.meta.url).pathname;
+if (process.platform === "win32") {
+    // A small hack, for Windows can't have nice things.
+    __dirname = __dirname.slice(1);
+}
 
 const logo = fs.readFileSync(`${__dirname}/static/logo/logo.svg`).toString('utf-8')
     .replace('/></svg>', 'fill="currentColor"/></svg>');
@@ -431,7 +435,7 @@ const nuxtConfig: NuxtConfig = {
                 });
 
                 if (config.nouns.enabled) {
-                // TODO remove later
+                    // TODO remove later
                     routes.push({
                         path: `/${encodeURIComponent(config.nouns.route)}/${encodeURIComponent(config.terminology.route)}`,
                         component: resolve(__dirname, 'routes/terminology.vue'),
