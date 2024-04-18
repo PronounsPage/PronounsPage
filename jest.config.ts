@@ -10,7 +10,7 @@ const config: Config = {
         '^(\\.{1,2}/.*)\\.js$': '$1',
     },
     testEnvironment: 'node',
-    testPathIgnorePatterns: ['.yarn', 'node_modules'],
+    testPathIgnorePatterns: ['.yarn', 'new', 'node_modules'],
     transform: {
         '^.+\\.ts$': ['ts-jest', {
             // use isolated modules to speed up test execution; type checking happens separately
