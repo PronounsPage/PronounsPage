@@ -27,7 +27,7 @@ const banner = `${process.env.BASE_URL}/api/banner/zaimki.png`;
 const colour = '#C71585';
 
 let __dirname = new URL('.', import.meta.url).pathname;
-if (process.platform === "win32") {
+if (process.platform === 'win32') {
     // A small hack, for Windows can't have nice things.
     __dirname = __dirname.slice(1);
 }
