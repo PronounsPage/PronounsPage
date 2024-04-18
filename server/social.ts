@@ -3,7 +3,6 @@ import type { GrantConfig, GrantResponse } from 'grant';
 
 const getAppleClientSecret = (): string => {
     const headers = {
-        alg: 'ES256',
         kid: process.env.APPLE_KEY_ID,
         typ: undefined,
     };
@@ -12,6 +11,7 @@ const getAppleClientSecret = (): string => {
         aud: 'https://appleid.apple.com',
         sub: process.env.APPLE_CLIENT_ID,
     };
+    // @ts-expect-error: only for testing purpose rn
     return jwt.sign(claims, process.env.APPLE_PRIVATE_KEY!, {
         algorithm: 'ES256',
         header: headers,

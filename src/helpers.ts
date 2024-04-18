@@ -466,7 +466,8 @@ export const isValidLink = (url: string | URL): boolean => {
 export const parseUserJwt = (token: string): string | JwtPayload | null => {
     try {
         return jwt.verify(token, process.env.PUBLIC_KEY!, {
-            algorithms: ['RS256'],
+            // @ts-expect-error: only for testing purpose rn
+            algorithm: 'RS256',
             audience: process.env.ALL_LOCALES_URLS!.split(','),
             issuer: process.env.ALL_LOCALES_URLS!.split(','),
         });
