@@ -703,6 +703,9 @@ const nuxtConfig: NuxtConfig = {
             }
         },
     },
+    loadingIndicator: {
+        name: 'views/loading.html',
+    },
 };
 
 export default nuxtConfig;
