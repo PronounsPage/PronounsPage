@@ -37,7 +37,7 @@ deploy: install
 	pnpm run-file server/migrate.ts
 	ln -sfn ../data/img ./static/img-local
 	ln -sfn ../data/docs ./static/docs-local
-	pnpm run-file server/sentry.ts
+	-pnpm run-file server/sentry.ts
 
 switch:
 	rm -rf cache
