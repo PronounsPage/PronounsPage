@@ -213,7 +213,7 @@
             </template>
 
             <template #socials-header>
-                <Icon v="sign-in-alt"/>
+                <Icon v="sign-in-alt" />
                 <T>user.socialConnection.header</T>
             </template>
             <template #socials>
@@ -255,7 +255,7 @@
             </template>
 
             <template #backup-header>
-                <Icon v="copy"/>
+                <Icon v="copy" />
                 <T>profile.backup.headerShort</T>
             </template>
             <template #backup>
