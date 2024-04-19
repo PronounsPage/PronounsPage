@@ -308,6 +308,11 @@ const nuxtConfig: NuxtConfig = {
                 plugins: postCssPlugins,
             },
         },
+        optimization: {
+            splitChunks: {
+                maxSize: 250_000,
+            },
+        },
         extend(config) {
             config.module!.rules.push({
                 test: /\.csv|\.tsv$/,
@@ -697,6 +702,9 @@ const nuxtConfig: NuxtConfig = {
                     `Listening on port ${port} with version ${version}\n`);
             }
         },
+    },
+    loadingIndicator: {
+        name: 'views/loading.html',
     },
 };
 
