@@ -544,10 +544,11 @@ user:
         failed: 'Bitte verbinde deine sozialen Medien erneut, um den fehlerhaften Avatar zu reparieren.'
         social: >
             Du kannst deinen Avatar auch von einem verbundenen Social Media Account kopieren
-            – klicke dazu auf den gewünschten in der unteren Liste.
+            – wähle dazu unter dem Reiter Anmeldemöglichkeiten den gewünschten Avatar aus.
     deleteAccount: 'Account löschen'
     deleteAccountConfirm: 'Bist sicher, dass du dein Account löschen möchtest? Dies ist nicht rückgängig zu machen!'
     socialConnection:
+        header: 'Anmeldemöglichkeiten'
         list: 'Social Media Verbindungen'
         connect: 'Verbinden'
         refresh: 'Aktualisieren'
@@ -760,7 +761,7 @@ profile:
         pronouns: 'Pronomen einfügen'
     backup:
         header: 'Visitenkartensicherung'
-        headerShort: 'Ensicherung'
+        headerShort: 'Sicherung'
         export:
             action: 'Sicherung erstellen'
             success: 'Eine Sicherungsdatei wurde erstellt, der Download sollte in Kürze beginnen'
