@@ -528,9 +528,13 @@ user:
         header: 'Avatar'
         change: 'Mude'
         failed: 'Por favor, reconecte sua mídia social para consertar o avatar ausente.'
-    deleteAccount: 'Excluir conta'
+        social: >
+            Você também pode copiar ume avatar de suas contas de mídia social conectadas – basta clicar nelu na lista
+            abaixo.
+    deleteAccount: 'Excluir'
     deleteAccountConfirm: 'Confirma que quer eliminar a conta? Isso será irreversível!'
     socialConnection:
+        header: 'Métodos de Acesso'
         list: 'Conexões de redes sociais'
         connect: 'Conectar'
         refresh: 'Atualizar'
