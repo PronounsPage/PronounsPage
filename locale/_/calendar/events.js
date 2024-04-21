@@ -37,7 +37,6 @@ export default [
     new Event('trans_depathologization', 'Transgender', 10, day(22), EventLevel.Day, ['transgender']),
     new Event('lgbti_book_day', 'LGBTQ', 4, day(1), EventLevel.Day, ['lgbtq']),
     new Event('human_rights_day', null, 12, day(10), EventLevel.Day),
-    new Event('nonbinary_parents_day', 'Nonbinary', 4, day(18), EventLevel.Day, ['nonbinary']),
     new Event('trans_prisoner', 'Transgender', 1, day(22), EventLevel.Day, ['transgender']),
     new Event('xenogender_day', 'Xenogender', 5, day(15), EventLevel.Day, ['xenogender']),
     new Event('genderqueer_day', 'Genderqueer', 4, day(25), EventLevel.Day, ['genderqueer']),
@@ -353,6 +352,21 @@ export default [
             ? currentWeek
             : lastFullWeek;
     }, EventLevel.Week),
+
+    // third Sunday of April
+    new Event('nonbinary_parents_day', 'Nonbinary', 4, function* (monthDays) {
+        let sundays = 0;
+        for (const d of monthDays) {
+            if (d.dayOfWeek === 7) {
+                sundays++;
+                if (sundays === 3) {
+                    yield d;
+                    return;
+                }
+            }
+        }
+    }, EventLevel.Day, ['nonbinary']),
+
 
     // --- one-off events ---
     new Event('deaf_awareness_week', 'Progress Pride', 4, function* (monthDays) {
