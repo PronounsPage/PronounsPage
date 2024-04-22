@@ -177,7 +177,9 @@ export const calculateStats = async (
 
         const translations = loadSumlFromBase(`locale/${locale}/translations`) as Translations;
         const config = loadSumlFromBase(`locale/${locale}/config`) as Config;
-        const missingTranslations = listMissingTranslations(translations, baseTranslations, config).length;
+        const missingTranslations = listMissingTranslations(translations, baseTranslations, config)
+            .filter(k => !k.startsWith('flags_alt.'))
+            .length;
 
         stats.push({
             locale,
