@@ -34,14 +34,17 @@ const fetchEvents = async () => {
             .filter((t) => !!t)
             .join(' ');
 
-        const link = new URL(p.querySelector('a').getAttribute('href'));
-        link.hash = '';
-        link.search = '';
+        let link = null;
+        try {
+            link = new URL(p.querySelector('a').getAttribute('href'));
+            link.hash = '';
+            link.search = '';
+        } catch (e) {}
 
         events.push({
             name,
             date,
-            link: link.toString(),
+            link: link ? link.toString() : null,
         });
     }
 
