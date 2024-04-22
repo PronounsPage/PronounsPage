@@ -31,7 +31,7 @@
                         <Icon v="link" />
                     </button>
                 </form>
-                <button v-else class="badge bg-light text-dark border" @click="formShown = true">
+                <button v-else class="badge badge-lg bg-light text-dark border" @click="formShown = true">
                     <Icon v="link" />
                     <T>user.socialConnection.connect</T>
                 </button>
@@ -39,7 +39,7 @@
             <a
                 v-else
                 :href="providerOptions.redirectViaHome ? `${homeUrl}/api/user/social-redirect/${provider}/${$config.locale}` : `/api/connect/${provider}`"
-                class="badge bg-light text-dark border"
+                class="badge badge-lg bg-light text-dark border"
             >
                 <Icon v="link" />
                 <T>user.socialConnection.connect</T>
@@ -57,13 +57,13 @@
             <br class="d-md-none">
             <a
                 :href="(providerOptions.redirectViaHome ? `${homeUrl}/api/user/social-redirect/${provider}/${$config.locale}` : `/api/connect/${provider}`) + (providerOptions.instanceRequired ? `?instance=${connection.name.split('@').slice(-1)[0]}` : '')"
-                class="badge bg-light text-dark border"
+                class="badge badge-lg bg-light text-dark border"
             >
                 <Icon v="sync" />
                 <T>user.socialConnection.refresh</T>
             </a>
             <Spinner v-if="disconnecting" />
-            <a v-else href="#" class="badge bg-light text-dark" @click.prevent="disconnect">
+            <a v-else href="#" class="badge badge-lg bg-light text-dark" @click.prevent="disconnect">
                 <Icon v="unlink" />
                 <T>user.socialConnection.disconnect</T>
             </a>

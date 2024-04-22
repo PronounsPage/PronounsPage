@@ -53,10 +53,16 @@ async function symlink(to, from) {
 // Create temporary symlinks
 // This step may very well be removed in the future.
 {
-    currentlySettingUp = "locales";
+    currentlySettingUp = "data";
 
-    const to = path.resolve(legacyDir, "locale"),
-        from = path.resolve(projectDir, "locales");
+    let to, from;
+
+    to = path.resolve(legacyDir, "locale");
+    from = path.resolve(projectDir, "locales");
+    await symlink(to, from);
+
+    to = path.resolve(legacyDir, "static");
+    from = path.resolve(projectDir, "static");
     await symlink(to, from);
 }
 

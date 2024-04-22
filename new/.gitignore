@@ -9,6 +9,7 @@ dist/
 # Project-specific
 .env
 /locales
+/static
 *.sqlite
 *.sqlite-journal
 

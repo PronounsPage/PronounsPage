@@ -305,3 +305,21 @@ body:not(.reduced-colours) {
         }
     }
 }
+
+.table-balanced {
+    th {
+        text-align: left;
+        text-wrap: balance;
+    }
+}
+
+@each $name, $value in $theme-colors {
+    tr.accent-#{$name} {
+        border-left: 3px solid #{$value};
+    }
+}
+
+.badge-lg {
+    --bs-badge-font-size: 0.95em;
+    //--bs-badge-font-weight: normal;
+}

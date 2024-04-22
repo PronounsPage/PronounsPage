@@ -1457,6 +1457,7 @@ user:
     deleteAccount: 'Usuń konto'
     deleteAccountConfirm: 'Czy na pewno chcesz usunąć swoje konto? Ta operacja jest nieodwracalna!'
     socialConnection:
+        header: 'Metody logowania'
         list: 'Połączenia z social mediami'
         connect: 'Połącz'
         refresh: 'Odśwież'
@@ -1665,6 +1666,7 @@ profile:
         pronouns: 'Zamieść zaimki bezpośrednio w linku'
     backup:
         header: 'Kopia zapasowa wizytówek'
+        headerShort: 'Kopia zapasowa'
         export:
             action: 'Ściągnij kopię'
             success: 'Plik kopii zapasowej jest generowany, zaraz zacznie się ściąganie pliku'
@@ -1784,6 +1786,13 @@ census:
     cw:
         switch: 'Pokaż opcje zawierające odzyskane wyzwiska'
         label: 'CW: odzyskane wyzwisko'
+    stats:
+        source: 'Dane na podstawie {/blog/%edition%=Niebinarnego Spisu Powszechnego %year%}.'
+        pronouns: 'Form %item% używa <strong>%percentage%</strong> osób niebinarnych.'
+        nouns: 'Form tych używa <strong>%percentage%</strong> osób niebinarnych.'
+        labelsGender: 'Etykietki „%item%” jako opisu płci używa <strong>%percentage%</strong> osób niebinarnych.'
+        labelsSexuality: 'Etykietki „%item%” jako opisu orientacji seksualnej używa <strong>%percentage%</strong> osób niebinarnych.'
+        labelsRomantic: 'Etykietki „%item%” jako opisu orientacji romantycznej używa <strong>%percentage%</strong> osób niebinarnych.'
 
 share: 'Udostępnij'
 

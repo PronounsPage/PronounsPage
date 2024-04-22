@@ -12,6 +12,7 @@
             "#self/*": ["./src/*.js"],
             "#prisma": ["./prisma/dist/index.d.ts"]
         },
+        "typeRoots": ["./node_modules/@types"],
         "incremental": true,
         "strictNullChecks": true,
         "strict": true,

@@ -12,21 +12,26 @@ import {
     capitalizeFirstLetter,
     compileTemplate,
     isNotBlank,
+    isNotNull,
     parseBool,
+    toJSONGeneric,
 } from "@pronounspage/common/util";
+import { DepGraph } from "dependency-graph";
+import time from "@pronounspage/common/util/time";
 
 export interface LocaleDescription {
     code: string;
     name: string;
     url: string;
     published: boolean;
+    pseudo: boolean;
     /**
      * This locale's language family.
      *
      * @experimental
      * This is currently not used for published versions.
      */
-    symbol: string;
+    symbol?: string;
     /**
      * This locale's language family.
      *
@@ -37,58 +42,76 @@ export interface LocaleDescription {
      * This could technically be an enum but for now it's just a string as there
      * doesn't seem to be any apparent benefit to including locales
      */
-    family: string;
+    family?: string;
 }
 
 let expectedTranslations: Array<string>;
 
 let loadedDescriptions: Array<LocaleDescription>;
 let indexedDescriptions: Record<string, LocaleDescription>;
-let activeLocaleDescriptions: Array<LocaleDescription> | undefined;
+let activeLocaleDescriptions: Array<LocaleDescription>;
 
-export async function loadLocaleDescriptions(): Promise<
-    Array<LocaleDescription>
-> {
-    if (loadedDescriptions == undefined) {
+export async function loadLocaleDescriptions(
+    force: boolean = false
+): Promise<Array<LocaleDescription>> {
+    if (loadedDescriptions == undefined || force) {
+        const config = getConfig();
         loadedDescriptions = (
             await import(
-                "file://" +
-                    path.resolve(getConfig().localeDataPath, "locales.js")
+                "file://" + path.resolve(config.locale.dataPath, "locales.ts")
             )
         ).default;
-        indexedDescriptions = Object.fromEntries(
-            loadedDescriptions.map((v) => [v.code, v])
-        );
-        expectedTranslations = (
+        for (const description of loadedDescriptions) {
+            description.pseudo = false;
+        }
+
+        const fallbackLocale = config.locale.fallbackLocale;
+
+        if (!loadedDescriptions.some((v) => v.code === fallbackLocale)) {
+            loadedDescriptions.push({
+                code: fallbackLocale,
+                name: `GENERATED: ${fallbackLocale}`,
+                pseudo: true,
+                published: false,
+                url: `${fallbackLocale}.pseudo.pronouns.page`, // A pseudovalue
+            });
+            log.debug(`adding pseudolocale ${config.locale.fallbackLocale}`);
+        }
+
+        // The following code was deprecated because someone decided to do something
+        // somewhat reasonable in a commit not too long ago. Sigh...
+        /*expectedTranslations = (
             await import(
                 "file://" +
                     path.resolve(
-                        getConfig().localeDataPath,
+                        config.locale.dataPath,
                         "expectedTranslations.js"
                     )
             )
-        ).default;
-        activeLocaleDescriptions = undefined;
+        ).default;*/
+
+        refreshLocaleDescriptionCaches();
     }
     return loadedDescriptions;
 }
 
-export function getCachedLocaleDescriptions(): Array<LocaleDescription> {
+export function refreshLocaleDescriptionCaches() {
+    indexedDescriptions = Object.fromEntries(
+        loadedDescriptions.map((v) => [v.code, v])
+    );
+    activeLocaleDescriptions = [];
+    for (const locale of loadedDescriptions) {
+        if (willBeActive(locale)) {
+            activeLocaleDescriptions.push(locale);
+        }
+    }
+}
+
+export function getLocaleDescriptions(): Array<LocaleDescription> {
     return loadedDescriptions;
 }
 
 export function getActiveLocaleDescriptions(): Array<LocaleDescription> {
-    if (activeLocaleDescriptions == undefined) {
-        const config = getConfig();
-        const cached = getCachedLocaleDescriptions();
-
-        activeLocaleDescriptions = [];
-        for (const locale of cached) {
-            if (config.allowUnpublishedLocales || locale.published) {
-                activeLocaleDescriptions.push(locale);
-            }
-        }
-    }
     return activeLocaleDescriptions;
 }
 
@@ -99,8 +122,26 @@ export function getExpectedTranslations(): Array<string> {
     return expectedTranslations;
 }
 
+export function getLocaleDescription(
+    localeCode: string
+): LocaleDescription | null {
+    return indexedDescriptions[localeCode];
+}
+
+function willBeActive(locale: LocaleDescription): boolean {
+    if (locale == undefined) return false;
+    if (locale.pseudo) return false;
+    if (!locale.published && !getConfig().locale.allowUnpublished) {
+        return false;
+    }
+
+    return true;
+}
+
 export function isLocaleActive(localeCode: string): boolean {
-    return getActiveLocaleDescriptions().some((v) => v.code === localeCode);
+    // TODO: Not use iteration for this - just check with the config or something.
+    const desc = indexedDescriptions[localeCode];
+    return desc ? willBeActive(desc) : false;
 }
 
 export interface PronounVariant {
@@ -204,13 +245,30 @@ export interface PronounExample {
     isHonorific: boolean;
 }
 
+interface LocaleLogo<PNG> {
+    png: PNG;
+    path: string;
+    text: string;
+}
+export type LocaleLogoSource = LocaleLogo<Buffer>;
+export type LocaleLogoUrl = LocaleLogo<string>;
+
+export interface Translations extends Record<string, Translations | string> {}
+
 export class Locale {
     private _code: string;
+    private _fallbackLocale: string | null;
     private _dataDirectory: string;
+    private _lastLoaded: number | null = null;
 
-    constructor(code: string, dataDirectory: string) {
+    constructor(
+        code: string,
+        fallbackLocale: string | null,
+        dataDirectory: string
+    ) {
         this._code = code;
         this._dataDirectory = dataDirectory;
+        this._fallbackLocale = fallbackLocale;
     }
 
     private path(pathParts: Array<string>) {
@@ -220,21 +278,21 @@ export class Locale {
     private async readFile(parts: Array<string>): Promise<string>;
     private async readFile<T>(
         parts: Array<string>,
-        parser: (value: string) => T
+        parser: (value: Buffer) => T
     ): Promise<T>;
     private async readFile<T>(
         pathParts: Array<string>,
-        parser?: (value: string) => T
+        parser?: (value: Buffer) => T
     ) {
         // Some may complain about this
         const filePath = this.path(pathParts);
         try {
             log.trace(`[${this.code}] Loading file ${filePath}`);
-            const data = await fsp.readFile(filePath, "utf-8");
+            const data = await fsp.readFile(filePath);
             if (parser) {
                 return parser(data);
             } else {
-                return data;
+                return data.toString("utf-8");
             }
         } catch (e) {
             const err = new Error(
@@ -245,7 +303,7 @@ export class Locale {
         }
     }
 
-    private async importFile(parts: Array<string>): Promise<unknown> {
+    private async importFile(parts: Array<string>): Promise<any> {
         const filePath = this.path(parts);
         try {
             log.trace(`[${this.code}] Importing file ${filePath} for locale`);
@@ -260,15 +318,19 @@ export class Locale {
     }
 
     private _config: any | null = null;
-    private _translations: unknown | null = null;
+    private _translations: Translations | null = null;
+    private _tosContentPart: string | null = null;
     private _pronouns: Array<Pronoun> = [];
     private _pronounsByAlias: Record<string, number> = {};
 
     private _examples: Array<PronounExample> = []; // TODO: Type these properly
     private _morphemes: Array<string> = [];
+    private _logo: LocaleLogoUrl | null = null;
+    private _logoSource: LocaleLogoSource | null = null;
 
     public async load() {
-        const tsvParse = (data: string) =>
+        this._lastLoaded = time.nowMillis();
+        const tsvParse = (data: Buffer) =>
             csv.parse(data, {
                 columns: true,
                 cast: false,
@@ -276,37 +338,39 @@ export class Locale {
                 relaxQuotes: true,
                 delimiter: "\t",
             });
-        this._config = await this.readFile(["config.suml"], suml.parse);
-        this._translations = await this.readFile(
+        const sumlParse = (v: Buffer) => suml.parse(v.toString("utf-8"));
+        this._config = await this.readFile(["config.suml"], sumlParse);
+        this._translations = (await this.readFile(
             ["translations.suml"],
-            suml.parse
-        );
+            sumlParse
+        )) as Translations;
+        const violations = this.getTranslation(
+            "terms.content.content.violationsExamples",
+            1
+        ) as Translations;
+        if (violations != null) {
+            delete violations["miscellaneous"];
+            this._tosContentPart =
+                this.getTranslation("terms.content.content.violations") +
+                " " +
+                Object.values(violations).join(", ");
+        }
 
-        // NOTE(tecc): This is a hack. A bad hack.
-        //             But it's far less painful than converting every morphemes.js
-        //             file to some other format.
-        this._morphemes = await this.readFile(
-            ["pronouns/morphemes.js"],
-            (value) => {
-                let all = [];
-                let capture = null;
-                for (const char of value) {
-                    if (capture == null) {
-                        if (char === '"' || char === "'") {
-                            capture = "";
-                        }
-                    } else {
-                        if (char === '"' || char === "'") {
-                            all.push(capture);
-                            capture = null;
-                            continue;
-                        }
-                        capture += char;
-                    }
-                }
-                return all;
-            }
-        );
+        const logoDir = "img/logo/";
+        const logoSource = (this._logoSource = {
+            png: await this.readFile([logoDir, "logo-full.png"], (v) => v),
+            path: await this.readFile([logoDir, "logo-full-path.svg"]),
+            text: await this.readFile([logoDir, "logo-full-text.svg"]),
+        });
+        this._logo = {
+            png:
+                "data:image/png;base64," + logoSource.png.toString("base64url"),
+            path: "data:image/svg+xml," + encodeURIComponent(logoSource.path),
+            text: "data:image/svg+xml," + encodeURIComponent(logoSource.text),
+        };
+
+        this._morphemes = (await this.importFile(["pronouns/morphemes.js"]))
+            .default as string[];
         this._pronouns = [];
         this._pronounsByAlias = {};
         const pronouns = await this.readFile(
@@ -382,6 +446,24 @@ export class Locale {
 
     public get description() {
         return indexedDescriptions[this.code];
+    }
+
+    public get fallbackLocale(): Locale | null {
+        return this._fallbackLocale ? getLocale(this._fallbackLocale) : null;
+    }
+
+    public get lastLoaded(): number {
+        return this._lastLoaded ?? 0;
+    }
+
+    public get tosContentPart(): string {
+        return (this._tosContentPart ?? this.fallbackLocale?.tosContentPart)!;
+    }
+    public get logo(): LocaleLogoUrl {
+        return this._logo!;
+    }
+    public get logoSource(): LocaleLogoSource {
+        return this._logoSource!;
     }
 
     public get config() {
@@ -473,6 +555,64 @@ export class Locale {
     public get morphemes() {
         return this._morphemes;
     }
+
+    public getTranslation(
+        key: string,
+        fallbacksRemaining = Infinity
+    ): Translations | string | undefined {
+        let translation = this.getTranslationNoFallback(key);
+        if (translation != undefined) {
+            return translation;
+        }
+
+        if (this._fallbackLocale == undefined || fallbacksRemaining < 1) {
+            return undefined;
+        }
+        const fallback = getLocale(this._fallbackLocale, true);
+        if (fallback == null) {
+            log.warn(
+                `Could not find locale ${this._fallbackLocale} as fallback for locale ${this.code}`
+            );
+            return undefined;
+        }
+        return fallback.getTranslation(key, fallbacksRemaining - 1);
+    }
+
+    public getTranslationNoFallback(
+        key: string
+    ): Translations | string | undefined {
+        let current: Translations | string | null = this._translations;
+        if (current == undefined) return undefined;
+        for (const part of key.split(".")) {
+            if (typeof current === "string") return undefined;
+            current = current[part];
+            if (current == undefined) {
+                // log.warn(`undefined key '${key}' in locale ${this.code}`);
+                return undefined;
+            }
+        }
+        return current;
+    }
+
+    public getTranslationKeys(): Array<string> {
+        const keys: Array<string> = [];
+        const pushKeys = (object: Translations, prefix: string) => {
+            for (const key of Object.keys(object)) {
+                const value = object[key];
+                if (typeof value === "string") {
+                    keys.push(prefix + key);
+                } else if (typeof value === "object") {
+                    pushKeys(value, prefix + "." + key);
+                }
+            }
+        };
+        pushKeys(this._translations!, "");
+        return keys;
+    }
+
+    public toJSON() {
+        return toJSONGeneric(this);
+    }
 }
 
 export function examplesFor(
@@ -505,17 +645,34 @@ const loadedLocales: Record<string, Locale> = {};
 /**
  * Load a locale.
  * This will only succeed if the locale is both
- * @param localeCode the locale code
+ * @param localeCode The locale code
+ * @param allowAnyLocales Whether to allow any locales (even pseudolocales).
+ *                        Pseudolocales are locales that don't actually exist,
+ *                        not to be confused with unpublished locales.
  */
-export function getLocale(localeCode: string): Locale | null {
-    if (!isLocaleActive(localeCode)) {
-        return null;
+export function getLocale(
+    localeCode: string,
+    allowAnyLocales: boolean = false
+): Locale | null {
+    const config = getConfig();
+    // If it allows pseudolocales, anything goes
+    if (allowAnyLocales) {
+        if (indexedDescriptions[localeCode] == undefined) {
+            return null;
+        }
+    } else {
+        if (!isLocaleActive(localeCode)) {
+            return null;
+        }
     }
     let locale = loadedLocales[localeCode];
     if (locale == null) {
         locale = new Locale(
             localeCode,
-            path.resolve(getConfig().localeDataPath, localeCode)
+            localeCode === config.locale.fallbackLocale
+                ? null
+                : config.locale.fallbackLocale,
+            path.resolve(config.locale.dataPath, localeCode)
         );
         loadedLocales[localeCode] = locale;
     }
@@ -523,20 +680,52 @@ export function getLocale(localeCode: string): Locale | null {
 }
 
 export async function loadAllLocales() {
+    const config = getConfig();
     const descriptions = await loadLocaleDescriptions();
-    const promises = [];
-    for (const description of descriptions) {
-        const locale = getLocale(description.code);
-        if (locale) {
-            promises.push(
-                locale
-                    .load()
-                    .then(() =>
-                        log.debug(`Successfully loaded locale ${locale.code}`)
-                    )
-            );
+
+    const localesToBeLoaded = descriptions
+        .map((v) => getLocale(v.code, true))
+        .filter(isNotNull) as Array<Locale>;
+
+    // Using a dependency graph might be overkill, but it's future-proof: in case
+    // the locales can have different fallbacks, this will ensure that everything is
+    // loaded in exactly the order they need to be.
+    const graph = new DepGraph();
+    for (const locale of localesToBeLoaded) {
+        // log.trace(`adding locale ${locale.code} to dependency graph`);
+        graph.addNode(locale.code, locale);
+        const fallback = locale.fallbackLocale;
+        if (fallback) {
+            if (!graph.hasNode(fallback.code)) {
+                graph.addNode(fallback.code);
+            }
+            graph.addDependency(locale.code, fallback.code);
         }
     }
-    await Promise.all(promises);
+
+    if (graph.entryNodes().length < 1) {
+        throw new Error("All locales depend on another - cannot load.");
+    }
+
+    const overallOrder = graph.overallOrder().reverse();
+    log.debug(`${overallOrder}`);
+    // const promises = [];
+    for (const code of overallOrder) {
+        const locale = getLocale(code, true);
+        if (locale) {
+            await locale
+                .load()
+                .then(() =>
+                    log.debug(`Successfully loaded locale ${locale.code}`)
+                );
+        }
+    }
+    // await Promise.all(promises);
     log.info("All active locales have been loaded into memory");
+
+    // NEW! Special step to add expectedTranslations. Yay.
+    const fallback = getLocale(config.locale.fallbackLocale);
+    if (fallback) {
+        expectedTranslations = fallback.getTranslationKeys();
+    }
 }

@@ -6,14 +6,32 @@ import {
     Pronoun,
     PronounExample,
 } from "#self/locales";
+import { authenticateV1 } from "#self/server/util/v1";
 import pronouns from "#self/server/v1/pronouns";
 import inclusive from "#self/server/v1/inclusive";
+import mfa from "#self/server/v1/mfa";
+import user from "#self/server/v1/user";
+import { UserJwt } from "#self/util/auth";
+import { ValidJWTPayload } from "#self/util/jwt";
 
 export type V1AppInstance = AppInstance;
 
+export type TokenData<T = ValidJWTPayload> = {
+    method: "cookie" | "header";
+    payload: T;
+};
+export type V1Data = {
+    token: TokenData | null;
+};
+
 export interface ApiErrorOptions {
+    /* HTTP status code. */
     code: number;
+    /* Error ID. Should be used for localising if that's added. */
+    id: string;
+    /* Error message. Should be reasonably descriptive. */
     message: string;
+    /* Details. May optionally be provided to describe more. */
     detail?: string;
 }
 
@@ -44,18 +62,53 @@ export function replyError<T extends ApiErrorOptions>(
 export const ApiError = {
     BAD_REQUEST: {
         code: 400,
+        id: "generic.bad_request",
         message: "Bad request",
         detail: "The request you've sent is malformed or otherwise invalid according to our code.",
     },
+    UNAUTHORIZED: {
+        code: 401,
+        id: "generic.unauthorized",
+        message: "You are not authorized to perform this action.",
+    },
+    INTERNAL_ERROR: {
+        code: 500,
+        id: "generic.internal",
+        message: "Internal server error",
+        detail: "Something went wrong on our end. Contact the team about this.",
+    },
     INVALID_LOCALE: {
         code: 404,
+        id: "locale.invalid",
         message: "Invalid locale",
     },
     UNKNOWN_PRONOUN: {
         code: 404,
+        id: "locale.unknown_pronoun",
         message:
             "We aren't aware of any such pronoun. Perhaps there's a typo, or perhaps you specified an incorrect number of morphemes?",
         detail: "Note that for custom pronouns, you need to specify all necessary forms: https://en.pronouns.page/faq#custom-pronouns",
+    },
+    USER_NOT_FOUND: {
+        code: 404,
+        id: "user.not_found",
+        message: "We couldn't find any such user. Perhaps there's a typo?",
+    },
+    INVALID_EMAIL: {
+        code: 400,
+        id: "email.invalid",
+        message: "This user's email is invalid.",
+        detail: "If you believe this to be an error, contact us: https://en.pronouns.page/contact",
+    },
+    MFA_NOT_AVAILABLE: {
+        code: 400,
+        id: "mfa.not_available",
+        message: "This user does not have multi-factor authentication enabled.",
+    },
+    MFA_CODE_INVALID: {
+        code: 401,
+        id: "mfa.code.invalid",
+        message: "The code is invalid.",
     },
 } satisfies Record<string, ApiErrorOptions>;
 
@@ -111,7 +164,17 @@ export function transformPronoun(
  */
 
 export const routes = async function (app: AppInstance) {
+    app.decorateRequest("v1", null);
+    app.addHook("onRequest", (req, _, done) => {
+        req.v1 = {
+            token: null,
+        };
+        done();
+    });
+    app.register(authenticateV1);
     app.register(pronouns);
     app.register(inclusive);
+    app.register(mfa);
+    app.register(user);
 } satisfies AppPluginAsync;
 export default routes;
