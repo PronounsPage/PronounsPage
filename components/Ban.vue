@@ -271,6 +271,12 @@ To keep our platform safe and inclusive, please remove this content.
 
 Thanks!
 `,
+                'Underage account removal notice': `Hi!
+
+We cannot process personal data of minors under 13 years old, as described in our Terms of Service: https://en.pronouns.page/terms
+
+Unfortunately, I need to remove your account.
+`,
             },
 
             moderationQueue: undefined,
