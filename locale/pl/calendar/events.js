@@ -11,14 +11,14 @@ const loadMiastaMaszerujace = (filename) => {
                 'LGBTQ',
                 e.date.month,
                 dayYear(e.date.day, e.date.year),
-                EventLevel.Day
+                EventLevel.Day,
             );
         });
     } catch (e) {
         console.warn(e);
         return [];
     }
-}
+};
 
 export default [
     // --- months ---
