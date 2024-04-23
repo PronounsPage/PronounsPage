@@ -1,6 +1,5 @@
 <template>
     <Page>
-        <LinksNav />
         <h2>
             <Icon v="pen-nib" />
             <T>links.blog</T>

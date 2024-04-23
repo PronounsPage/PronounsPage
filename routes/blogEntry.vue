@@ -2,8 +2,7 @@
     <Page>
         <NotFound v-if="!content" />
         <div v-else class="blog-post">
-            <LinksNav v-if="$config.links.split" />
-            <p v-else>
+            <p v-if="!$config.links.split">
                 <router-link v-if="$config.links.blog" :to="`/${$config.links.blogRoute}`">
                     <Icon v="pen-nib" />
                     <T>links.blog</T>
