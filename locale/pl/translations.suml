@@ -976,6 +976,7 @@ links:
 
     blog: 'Blog'
     blogTOC: 'Spis treści'
+    blogLatest: 'Najnowsze wpisy na naszym blogu'
     academic:
         header: 'Nauka'
         intro:

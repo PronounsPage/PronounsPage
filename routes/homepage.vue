@@ -50,6 +50,17 @@
 
         <Mission />
 
+        <template v-if="latestPosts.length">
+            <Separator icon="pen-nib" class="mb-5" />
+            <h2 class="mb-3">
+                <Icon v="pen-nib" />
+                <T>links.blogLatest</T>
+            </h2>
+            <section>
+                <BlogEntriesList :posts="latestPosts" />
+            </section>
+        </template>
+
         <Separator icon="bookmark" />
 
         <section>
@@ -69,10 +80,10 @@
 
         <AdPlaceholder :phkey="['content-1', 'content-mobile-1']" />
 
-        <template v-if="posts.length">
+        <template v-if="featuredPosts.length">
             <Separator icon="pen-nib" class="mb-5" />
             <section>
-                <BlogEntriesList :posts="posts" />
+                <BlogEntriesList :posts="featuredPosts" />
             </section>
         </template>
 
@@ -126,12 +137,16 @@ export default {
 
         return {
             mainLinks,
-            posts: [],
+            latestPosts: [],
+            featuredPosts: [],
         };
     },
     async mounted() {
-        if (this.$config.blog && this.$config.blog.shortcuts) {
-            this.posts = await this.$axios.$get('/blog?shortcuts');
+        if (this.$config.blog) {
+            this.latestPosts = (await this.$axios.$get('/blog')).slice(0, 9);
+            if (this.$config.blog.shortcuts) {
+                this.featuredPosts = await this.$axios.$get('/blog?shortcuts');
+            }
         }
     },
 };

@@ -425,6 +425,7 @@ links:
     headerLong: 'Extra links'
     recommended: 'We recommend'
     blog: 'Blog'
+    blogLatest: 'Latest blog entries'
     mediaShort: 'Media'
     media: 'Pronouns.page in the media'
 

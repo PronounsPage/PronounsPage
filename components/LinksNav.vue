@@ -17,12 +17,6 @@
             icon: 'head-side-brain',
             condition: ($config.links.translinguisticsRoute || []).length > 0,
         }, {
-            name: 'links.blog',
-            route: $config.links.blogRoute,
-            routesExtra: ['blogEntry', 'blogEntryShortcut'],
-            icon: 'pen-nib',
-            condition: $config.links.blog,
-        }, {
             name: 'links.zine.header',
             route: $config.links.zine.route,
             icon: 'zine.svg',

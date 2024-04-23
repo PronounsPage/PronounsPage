@@ -315,15 +315,24 @@ export default {
                     textLong: this.$t('links.headerLong'),
                     extra: [
                         `/${this.$config.links.academicRoute}`,
-                        'blog',
-                        'blogEntry',
-                        'blogEntryShortcut',
+                        this.$config.links.split ? '' : 'blog',
+                        this.$config.links.split ? '' : 'blogEntry',
+                        this.$config.links.split ? '' : 'blogEntryShortcut',
                         `/${this.$config.links.mediaRoute}`,
                         this.$config.links.split ? `/${this.$config.faq.route}` : '',
                         this.$config.english && this.$config.english.enabled ? `/${this.$config.english.route}` : '',
                         this.$config.links.zine && this.$config.links.zine.enabled ? `/${this.$config.links.zine.route}` : '',
                     ],
                 });
+
+                if (this.$config.links.blog && this.$config.links.split) {
+                    links.push({
+                        link: `/${this.$config.links.blogRoute}`,
+                        icon: 'pen-nib',
+                        text: this.$t('links.blog'),
+                        extra: ['blogEntry', 'blogEntryShortcut'],
+                    });
+                }
             }
 
             if (this.$config.terminology.enabled && this.$config.terminology.published ||
