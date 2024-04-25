@@ -1,6 +1,6 @@
 <template>
     <div
-        v-if="$config.ads && $config.ads.enabled && active"
+        v-if="adConfig?.active"
         :class="[adPlaceholdersVisible ? 'ad-placeholder-preview' : '']"
         :style="adConfig?.sticky ? 'height: 100%' : null"
     >
@@ -38,7 +38,7 @@
 
 <script>
 import adPlaceholders from '../src/adPlaceholders.js';
-import { adsInternalPerPlaceholder } from '../src/adsInternal.js';
+import getAdsInternal from '../src/adsInternal.js';
 import { mapState } from 'vuex';
 import { randomItem } from '../src/helpers.ts';
 
@@ -51,6 +51,7 @@ export default {
     data() {
         return {
             isMobile: undefined,
+            adsInternal: getAdsInternal(this.$config.locale),
         };
     },
     mounted() {
@@ -81,29 +82,47 @@ export default {
             }
             return this.phkey[this.isMobile ? 1 : 0];
         },
+        externalAdsEnabled() {
+            return this.$config.ads && this.$config.ads.enabled;
+        },
         active() {
             return this.isMobile !== undefined && this.currentKey &&
-                (adsInternalPerPlaceholder[this.currentKey] || adPlaceholders[this.currentKey]);
+                (this.adsInternal[this.currentKey] || adPlaceholders[this.currentKey]);
         },
         adConfig() {
+            if (!this.externalAdsEnabled && Math.random() < 0.5) {
+                return { active: false };
+            }
+
+            return this.adConfigPossibilities.length
+                ? { active: true, ...randomItem(this.adConfigPossibilities) }
+                : { active: false };
+        },
+        adConfigPossibilities() {
             if (!this.active) {
-                return {};
+                return [];
             }
 
-            if (adsInternalPerPlaceholder[this.currentKey]) {
-                return randomItem(adsInternalPerPlaceholder[this.currentKey]);
+            let possibilities = [];
+
+            if (this.adsInternal[this.currentKey]) {
+                possibilities = possibilities.concat(this.adsInternal[this.currentKey]);
             }
 
-            const { slotId, adFormat, adLayout = null, responsive = false, video = false, sticky = false } = adPlaceholders[this.currentKey];
-            return {
-                fuse: true,
-                slotId,
-                adFormat,
-                adLayout,
-                responsive,
-                video,
-                sticky,
-            };
+            if (this.externalAdsEnabled) {
+                const { slotId, adFormat, adLayout = null, responsive = false, video = false, sticky = false } = adPlaceholders[this.currentKey];
+                possibilities.push({
+                    fuse: true,
+                    slotId,
+                    adFormat,
+                    adLayout,
+                    responsive,
+                    video,
+                    sticky,
+                });
+            }
+
+            return possibilities;
         },
         // adPlaceholdersVisible: () => true,
         ...mapState([
