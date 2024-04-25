@@ -11,7 +11,7 @@ Według współczesnych wytycznych przymiotniki własne należy pisać małą li
 Natomiast, słowo „osoba” jako rzeczownik pospolity również należy pisać z małej.
 Oznacza to, że osobatywy własne pisze się, normatywnie, małą literą np. „osoba polska”.
 Odróżnia to je od maskulatywów i feminatywów i powoduje niechęć w używaniu ich przed strachem
-o obrażenie konoś przez użycie małej litery. My jednak zachęcamy: **piszcie osobatywy własne dużą literą!**
+o obrażenie [konoś](/ono/jeno) przez użycie małej litery. My jednak zachęcamy: **piszcie osobatywy własne dużą literą!**
 
 Nie tylko te z „osobą”, ale też np. „Człowiek Praski” czy „Indywiduum Warszawskie”, czy w połączeniu ze zbioratywem, np. „Lud Ziemski”.
 Zachęcamy do rozszerzenia tego zachowania również na inne rzeczowniki określane przez przymiotniki własne np. „Pracownice Krakowskie”, „Śmieciarze Wrocławscy”.
