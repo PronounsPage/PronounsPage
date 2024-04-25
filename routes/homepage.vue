@@ -50,6 +50,8 @@
 
         <Mission />
 
+        <AdPlaceholder :phkey="['content-1', 'content-mobile-1']" />
+
         <template v-if="latestPosts.length">
             <Separator icon="pen-nib" class="mb-5" />
             <h2 class="mb-3">
@@ -77,8 +79,6 @@
                 </div>
             </div>
         </section>
-
-        <AdPlaceholder :phkey="['content-1', 'content-mobile-1']" />
 
         <template v-if="featuredPosts.length">
             <Separator icon="pen-nib" class="mb-5" />
