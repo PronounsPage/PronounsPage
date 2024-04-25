@@ -5,6 +5,11 @@
             <T>workshops.headerLong</T>
         </h2>
 
+        <p class="text-center">
+            <img :src="`/banners/workshops-${$config.locale}.png`" class="d-none d-md-block mw-100" alt="">
+            <img :src="`/banners/workshops-${$config.locale}-mobile.png`" class="d-block d-md-none mw-100" alt="">
+        </p>
+
         <section>
             <T>workshops.content</T>
         </section>
