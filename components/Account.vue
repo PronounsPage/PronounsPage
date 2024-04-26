@@ -244,7 +244,7 @@
                                 :provider-options="providerOptions"
                                 :connection="socialConnections[provider]"
                                 @disconnected="socialConnections[provider] = undefined"
-                                @setAvatar="setAvatar"
+                                @set-avatar="setAvatar"
                             />
                         </li>
                         <li :class="['list-group-item', $user().mfa ? 'profile-current' : '']">

@@ -42,6 +42,14 @@ export default defineComponent({
             activeTab: this.active || this.tabs[0],
         };
     },
+    watch: {
+        activeTab() {
+            if (!this.anchors) {
+                return;
+            }
+            this.setHash('', this.activeTab);
+        },
+    },
     mounted() {
         if (!this.anchors) {
             return;
@@ -53,14 +61,6 @@ export default defineComponent({
             }
             this.activeTab = hash;
         }, false);
-    },
-    watch: {
-        activeTab() {
-            if (!this.anchors) {
-                return;
-            }
-            this.setHash('', this.activeTab);
-        },
     },
 });
 </script>

@@ -213,17 +213,17 @@ export default defineComponent({
             },
         };
     },
-    computed: {
-        $tRefs(): Refs {
-            return this.$refs as unknown as Refs;
-        },
-    },
     head() {
         return head({
             title: this.$t('nouns.neuterNouns.header'),
             banner: 'img-local/flags/łoś.jpg',
             description: this.$t('nouns.neuterNouns.info')[0],
         }, this.$translator);
+    },
+    computed: {
+        $tRefs(): Refs {
+            return this.$refs as unknown as Refs;
+        },
     },
     mounted() {
         this.handleHash(this.$config.nouns.hashNamespace || '', (filter) => {

@@ -152,7 +152,7 @@ export default defineComponent({
 
             this.position = await computePosition(this.$tRefs.reference, this.$tRefs.floating, {
                 middleware,
-                placement: this.placement as Placement,
+                placement: this.placement,
             });
         },
     },

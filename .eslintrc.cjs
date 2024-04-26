@@ -12,7 +12,7 @@ module.exports = {
         'plugin:jsonc/recommended-with-json',
         'plugin:json-schema-validator/recommended',
         'plugin:yml/standard',
-        'plugin:vue/recommended',
+        'plugin:vue/vue3-recommended',
     ],
     plugins: [
         '@stylistic',
@@ -22,6 +22,7 @@ module.exports = {
     parserOptions: {
         ecmaVersion: 'latest',
         sourceType: 'module',
+        extraFileExtensions: ['.vue'],
     },
     settings: {
         'import/resolver': {
@@ -234,7 +235,6 @@ module.exports = {
             parser: 'vue-eslint-parser',
             parserOptions: {
                 parser: '@typescript-eslint/parser',
-                extraFileExtensions: ['.vue'],
             },
         },
     ],
