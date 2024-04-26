@@ -373,13 +373,17 @@ export const convertPronunciationStringToSsml = (pronunciationString: string): s
     return `<speak>${ssml}</speak>`;
 };
 
-// TODO: Replace with ReadableArray<T> after full TypeScript migration
 export class ImmutableArray<T> extends Array<T> {
-    // NOTE(tecc): What is this function? It doesn't make sense
-    // @ts-expect-error does not validate
-    sorted(a, b): ImmutableArray<T> {
-        // @ts-expect-error does not validate
-        return new ImmutableArray(...[...this].sort(a, b));
+    map<U>(callbackFn: (value: T, index: number, array: T[]) => U): ImmutableArray<U> {
+        return super.map(callbackFn) as ImmutableArray<U>;
+    }
+
+    filter(predicate: (value: T, index: number, array: T[]) => unknown): ImmutableArray<T> {
+        return super.filter(predicate) as ImmutableArray<T>;
+    }
+
+    sorted(compareFn?: (a: T, b: T) => number): ImmutableArray<T> {
+        return new ImmutableArray(...[...this].sort(compareFn));
     }
 
     randomElement(): T {

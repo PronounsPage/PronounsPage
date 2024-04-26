@@ -3,40 +3,53 @@
         v-if="flag"
         :class="['logo-wrapper rounded-circle d-inline-flex justify-content-center align-items-center', forceShowFlag || forceShowFlagDyn ? 'logo-flag-forced' : '', flagName ? 'logo-has-flag' : '']"
         :style="flagName ? `--flag: url('/flags/${flagName}.png')` : ''"
+        @transitionend="resetFlagIfNotOverwritten"
     >
         <span class="logo" v-html="svg"></span>
     </span>
     <span v-else class="logo" v-html="svg"></span>
 </template>
 
-<script>
+<script lang="ts">
+import Vue from 'vue';
 import { Day } from '../src/calendar/helpers.js';
 import { calendar } from '../src/calendar/calendar.js';
 import { ImmutableArray } from '../src/helpers.ts';
 
-export default {
+interface Data {
+    svg: string;
+    flagName: string | null;
+    d: Day | null;
+    forceShowFlagDyn: boolean;
+}
+
+export default Vue.extend({
     props: {
         flag: { type: Boolean },
         forceShowFlag: { type: Boolean },
-        day: { default: () => Day.today() },
+        day: { default: () => Day.today(), type: Day },
     },
-    data() {
+    data(): Data {
         return {
-            svg: process.env.LOGO,
-            flagName: this.selectFlag(),
+            svg: process.env.LOGO!,
+            flagName: null,
             d: this.day,
             forceShowFlagDyn: false,
         };
     },
     mounted() {
-        this.$eventHub.$on('calendar-select', (d) => {
+        this.flagName = this.selectFlag();
+        this.$eventHub.$on('calendar-select', (d: Day | null) => {
             this.forceShowFlagDyn = !!d;
             this.d = d;
-            this.flagName = this.selectFlag();
+            // changing the flag is deferred until the transition has finished so that it does not suddenly change
+            if (d !== null) {
+                this.flagName = this.selectFlag();
+            }
         });
     },
     methods: {
-        selectFlag() {
+        selectFlag(): string | null {
             const events = calendar.getCurrentYear().eventsByDate[(this.d || this.day).toString()];
             if (!events) {
                 return null;
@@ -45,12 +58,17 @@ export default {
                 .filter((e) => e.flag && !e.flag.startsWith('_'))
                 .sorted((a, b) => b.level - a.level)
                 .groupBy((e) => e.level)
-                .indexOrFallback(0, [0, new ImmutableArray()])[1]
+                .indexOrFallback(0, ['0', new ImmutableArray()])[1]
                 .map((e) => e.flag)
                 .randomElement();
         },
+        resetFlagIfNotOverwritten(): void {
+            if (this.d === null) {
+                this.flagName = this.selectFlag();
+            }
+        },
     },
-};
+});
 </script>
 
 <style lang="scss">
@@ -88,7 +106,7 @@ export default {
         }
     }
 
-    .logo-wrapper.logo-flag-forced.logo-has-flag, h1:hover .logo-wrapper.logo-has-flag {
+    .logo-wrapper.logo-flag-forced.logo-has-flag, a:hover .logo-wrapper.logo-has-flag {
         svg path {
             stroke: white;
             stroke-width: 10;
@@ -99,7 +117,7 @@ export default {
     }
 
     body[data-theme="dark"] {
-        .logo-wrapper.logo-flag-forced.logo-has-flag, h1:hover .logo-wrapper.logo-has-flag {
+        .logo-wrapper.logo-flag-forced.logo-has-flag, a:hover .logo-wrapper.logo-has-flag {
             svg path {
                 stroke: black;
             }
