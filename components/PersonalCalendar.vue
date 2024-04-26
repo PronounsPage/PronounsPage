@@ -23,12 +23,12 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
 import { Calendar, Year } from '../src/calendar/helpers.ts';
 import type { Event, CustomEvent } from '../src/calendar/helpers.ts';
 
-export default Vue.extend({
+export default defineComponent({
     props: {
         year: { required: true, type: Year },
         events: { required: true, type: Array as PropType<(string | CustomEvent)[]> },

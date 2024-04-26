@@ -3,6 +3,7 @@
 </template>
 
 <script lang="ts">
+import { defineComponent } from 'vue';
 import dark from '../plugins/dark.ts';
 
 interface Turnstile {
@@ -18,7 +19,7 @@ declare global {
     }
 }
 
-export default dark.extend({
+export default defineComponent({
     props: {
         value: {},
     },

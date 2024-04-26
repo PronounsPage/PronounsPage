@@ -335,7 +335,7 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import { examples, pronouns, pronounLibrary } from '../src/data.ts';
 import { NULL_PRONOUNS_MAXLENGTH } from '../src/buildPronoun.ts';
 import { ExampleCategory, ExamplePart, Pronoun } from '../src/classes.ts';
@@ -364,7 +364,7 @@ interface PronounsData {
     NULL_PRONOUNS_MAXLENGTH: number;
 }
 
-export default Vue.extend({
+export default defineComponent({
     components: { Suggested },
     data(): PronounsData {
         if (!this.$config.pronouns.enabled) {

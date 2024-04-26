@@ -58,12 +58,12 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import { head } from '../src/helpers.ts';
 import { calendar } from '../src/calendar/calendar.ts';
 import { Day } from '../src/calendar/helpers.ts';
 
-export default Vue.extend({
+export default defineComponent({
     layout({ route }) {
         return route.query.layout === 'basic' ? 'basic' : 'default';
     },

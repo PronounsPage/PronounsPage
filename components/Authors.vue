@@ -40,6 +40,7 @@
 </template>
 
 <script lang="ts">
+import { defineComponent } from 'vue';
 import spelling from '../plugins/spelling.ts';
 import type { ContactAuthor } from '../locale/config.ts';
 
@@ -47,7 +48,7 @@ interface Data {
     authors: ContactAuthor[] | undefined;
 }
 
-export default spelling.extend({
+export default defineComponent({
     props: {
         bigteam: { type: Boolean },
     },

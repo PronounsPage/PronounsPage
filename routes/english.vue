@@ -33,11 +33,11 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import EnglishTable from '../data/pronouns/EnglishTable.vue';
 import { head } from '../src/helpers.ts';
 
-export default Vue.extend({
+export default defineComponent({
     components: { EnglishTable },
     head() {
         return head({

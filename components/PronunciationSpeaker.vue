@@ -15,14 +15,14 @@
 
 <script lang="ts">
 import { Base64 } from 'js-base64';
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
 
 const STATE_IDLE = 'idle';
 const STATE_LOADING = 'loading';
 const STATE_PLAYING = 'playing';
 
-export default Vue.extend({
+export default defineComponent({
     props: {
         pronunciation: { default: null, type: String as PropType<string | null> },
         voice: { required: true, type: String },

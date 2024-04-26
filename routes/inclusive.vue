@@ -19,6 +19,7 @@
 </template>
 
 <script lang="ts">
+import { defineComponent } from 'vue';
 import { head } from '../src/helpers.ts';
 import hash from '../plugins/hash.ts';
 import type InclusiveDictionary from '../components/InclusiveDictionary.vue';
@@ -27,7 +28,7 @@ interface Refs {
     inclusivedictionary: InstanceType<typeof InclusiveDictionary> | undefined;
 }
 
-export default hash.extend({
+export default defineComponent({
     head() {
         return head({
             title: this.$t('inclusive.headerLong'),

@@ -39,9 +39,10 @@
 </template>
 
 <script lang="ts">
+import { defineComponent } from 'vue';
+import type { PropType } from 'vue';
 import timezone from '../plugins/timezone.ts';
 import type { Timezone } from '../src/profile.ts';
-import type { PropType } from 'vue';
 
 interface Data {
     timezones: Record<string, string>;
@@ -50,7 +51,7 @@ interface Data {
     publishLocation: boolean;
 }
 
-export default timezone.extend({
+export default defineComponent({
     props: {
         value: { type: Object as PropType<Timezone> },
     },

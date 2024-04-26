@@ -44,7 +44,7 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 
 import type { Color, ModalSize } from '../src/bootstrap.ts';
 
@@ -56,7 +56,7 @@ export interface DialogueMessage {
     size?: ModalSize;
 }
 
-export default Vue.extend({
+export default defineComponent({
     data() {
         return {
             shown: false,

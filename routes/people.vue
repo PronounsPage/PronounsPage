@@ -40,12 +40,12 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import { people } from '../src/data.ts';
 import { head } from '../src/helpers.ts';
 import { SourceLibrary } from '../src/classes.ts';
 
-export default Vue.extend({
+export default defineComponent({
     async asyncData({ app }) {
         return {
             sources: await app.$axios.$get('/sources'),

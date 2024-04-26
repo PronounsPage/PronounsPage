@@ -125,6 +125,7 @@
 </template>
 
 <script lang="ts">
+import { defineComponent } from 'vue';
 import type { TermsEntryRaw } from '../src/classes.ts';
 import { TermsEntry } from '../src/classes.ts';
 import { buildDict, clearUrl, clearLinkedText } from '../src/helpers.ts';
@@ -139,7 +140,8 @@ interface Refs {
     form: InstanceType<typeof TermsSubmitForm> | undefined;
 }
 
-export default hash.extend({
+export default defineComponent({
+    mixins: [hash],
     props: {
         load: { type: Boolean },
     },

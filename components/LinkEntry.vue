@@ -30,11 +30,11 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
 import type { Link } from '~/locale/config.ts';
 
-export default Vue.extend({
+export default defineComponent({
     props: {
         link: { required: true, type: Object as PropType<Link> },
     },

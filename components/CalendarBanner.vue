@@ -25,11 +25,11 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import { calendar } from '../src/calendar/calendar.ts';
 import { Day } from '../src/calendar/helpers.ts';
 
-export default Vue.extend({
+export default defineComponent({
     props: {
         day: { default: () => Day.today(), type: Day },
         link: { type: Boolean },

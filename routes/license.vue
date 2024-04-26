@@ -13,11 +13,11 @@
     </Page>
 </template>
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import { head } from '../src/helpers.ts';
 import parseMarkdown from '../src/parseMarkdown.ts';
 
-export default Vue.extend({
+export default defineComponent({
     async asyncData({ app }) {
         return parseMarkdown((await import('../LICENSE.md')).default, app.$translator);
     },

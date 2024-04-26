@@ -65,11 +65,11 @@
 
 <script lang="ts">
 import type { PropType } from 'vue';
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import draggable from 'vuedraggable';
 import { ulid } from 'ulid';
 
-export default Vue.extend({
+export default defineComponent({
     components: {
         draggable,
     },

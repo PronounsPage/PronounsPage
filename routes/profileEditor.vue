@@ -369,6 +369,7 @@
 </template>
 
 <script lang="ts">
+import { defineComponent } from 'vue';
 import { head, buildList, isValidLink } from '../src/helpers.ts';
 import { pronouns, pronounLibrary } from '../src/data.ts';
 import { buildPronoun } from '../src/buildPronoun.ts';
@@ -530,7 +531,7 @@ const buildProfile = (
 
 type AsyncData = { formData: ProfileFormValue, beforeChanges: ProfileFormValue, otherProfiles: number } | Record<string, never>;
 
-export default link.extend({
+export default defineComponent({
     components: {
         datepicker: () => {
             if (!process.client) {

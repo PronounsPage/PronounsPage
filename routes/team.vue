@@ -134,6 +134,7 @@
 </template>
 
 <script lang="ts">
+import { defineComponent } from 'vue';
 import { head } from '../src/helpers.ts';
 import spelling from '../plugins/spelling.ts';
 
@@ -150,7 +151,7 @@ interface AsyncData {
     membersByLocale: Record<string, Admin[]>;
 }
 
-export default spelling.extend({
+export default defineComponent({
     async asyncData({ app }): Promise<AsyncData> {
         const membersByLocaleRaw: Record<string, Admin[]> = await app.$axios.$get('/admin/list');
         return {

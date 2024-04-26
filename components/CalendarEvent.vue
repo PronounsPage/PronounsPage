@@ -38,11 +38,11 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import { Event, EventLevel } from '../src/calendar/helpers.ts';
 import type { Day } from '../src/calendar/helpers.js';
 
-export default Vue.extend({
+export default defineComponent({
     props: {
         event: { required: true, type: Event },
         year: { default: () => new Date().getFullYear(), type: Number },

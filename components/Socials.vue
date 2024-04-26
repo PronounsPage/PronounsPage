@@ -18,11 +18,11 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import { getSocialLinks } from '../src/contact.js';
 import { groupBy } from '../src/helpers.ts';
 
-export default Vue.extend({
+export default defineComponent({
     data() {
         return {
             socials: groupBy([...getSocialLinks(this.$config)], (l) => l.group),

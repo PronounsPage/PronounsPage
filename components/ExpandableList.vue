@@ -24,7 +24,7 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
 
 interface Data {
@@ -33,7 +33,7 @@ interface Data {
     hiddenCount: number;
 }
 
-export default Vue.extend({
+export default defineComponent({
     props: {
         values: { required: true, type: Array as PropType<string[]> },
         limit: { required: true, type: Number },

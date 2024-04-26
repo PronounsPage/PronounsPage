@@ -24,13 +24,13 @@
     </div>
 </template>
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 
 interface SubmissionRule {
     icon: string, label: string, content: string | string[]
 }
 
-export default Vue.extend({
+export default defineComponent({
     computed: {
         submissionRules(): SubmissionRule[] {
             // extract translation to computed property as type casts are not allowed in template syntax for Vue 2.7

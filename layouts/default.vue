@@ -34,7 +34,7 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import type { AxiosRequestConfig } from 'axios';
 import dark from '../plugins/dark.ts';
 import sorter from 'avris-sorter';
@@ -72,7 +72,7 @@ declare module 'vue/types/vue' {
     }
 }
 
-export default dark.extend({
+export default defineComponent({
     data(): { testerPassword: string, testerPasswordCookie: string } {
         return {
             testerPassword: '',

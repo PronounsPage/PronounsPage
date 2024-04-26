@@ -5,7 +5,8 @@
 </template>
 
 <script lang="ts">
+import { defineComponent } from 'vue';
 import dark from '../plugins/dark.ts';
 
-export default dark.extend({});
+export default defineComponent({});
 </script>

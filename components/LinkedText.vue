@@ -1,10 +1,11 @@
 <script lang="ts">
+import { defineComponent } from 'vue';
 import Icon from './Icon.vue';
 import spelling from '../plugins/spelling.ts';
 import { escapeHtml } from '../src/helpers.ts';
 import type { VNode } from 'vue';
 
-export default spelling.extend({
+export default defineComponent({
     props: {
         text: { default: '', type: String },
         noicons: { type: Boolean },
@@ -27,7 +28,7 @@ export default spelling.extend({
         const children: VNode[] = [];
         const buildLink = (): VNode => {
             if (isIcon) {
-                return h(Icon, { props: { v: buffer } });
+                return h(Icon, { v: buffer });
             }
 
             const bufferNode = h('span', { domProps: { innerHTML: this.handleSpelling(buffer) } });

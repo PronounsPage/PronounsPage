@@ -21,10 +21,10 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import { head } from '../src/helpers.ts';
 
-export default Vue.extend({
+export default defineComponent({
     async asyncData({ app }) {
         return {
             chart: await app.$axios.$get(`/admin/stats/users-chart/${app.$config.locale}`),

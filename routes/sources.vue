@@ -159,6 +159,7 @@
 </template>
 
 <script lang="ts">
+import { defineComponent } from 'vue';
 import { pronouns, pronounLibrary } from '../src/data.ts';
 import { Source, SourceLibrary } from '../src/classes.ts';
 import { head } from '../src/helpers.ts';
@@ -171,7 +172,7 @@ interface Refs {
     filter: HTMLInputElement | undefined;
 }
 
-export default hash.extend({
+export default defineComponent({
     data() {
         return {
             pronouns,

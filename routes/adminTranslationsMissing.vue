@@ -42,10 +42,10 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import { head } from '../src/helpers.ts';
 
-export default Vue.extend({
+export default defineComponent({
     data() {
         return {
             missingTranslations: this.$translator.listMissingTranslations(),

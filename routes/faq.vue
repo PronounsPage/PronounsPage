@@ -51,10 +51,11 @@
 </template>
 
 <script>
+import { defineComponent } from 'vue';
 import { head } from '../src/helpers.ts';
 import hash from '../plugins/hash.ts';
 
-export default hash.extend({
+export default defineComponent({
     data() {
         return {
             filter: '',

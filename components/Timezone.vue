@@ -29,6 +29,7 @@
 </template>
 
 <script lang="ts">
+import { defineComponent } from 'vue';
 import timezone from '../plugins/timezone.ts';
 import { DateTime } from 'luxon';
 import type { PropType } from 'vue';
@@ -41,7 +42,7 @@ interface Data {
     dt: DateTime | undefined;
 }
 
-export default timezone.extend({
+export default defineComponent({
     props: {
         value: { type: Object as PropType<Timezone> },
         isStatic: { type: Boolean },

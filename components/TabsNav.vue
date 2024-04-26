@@ -24,9 +24,10 @@
 </template>
 
 <script>
+import { defineComponent } from 'vue';
 import hash from '../plugins/hash.ts';
 
-export default hash.extend({
+export default defineComponent({
     props: {
         tabs: { required: true },
         active: {},

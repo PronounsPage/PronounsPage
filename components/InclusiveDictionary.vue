@@ -238,6 +238,7 @@
 </template>
 
 <script lang="ts">
+import { defineComponent } from 'vue';
 import { InclusiveEntry } from '../src/classes.ts';
 import { buildDict, clearUrl, clearLinkedText } from '../src/helpers.ts';
 import hash from '../plugins/hash.ts';
@@ -257,7 +258,7 @@ interface Refs {
     form: InstanceType<typeof InclusiveSubmitForm> | undefined;
 }
 
-export default hash.extend({
+export default defineComponent({
     props: {
         load: { type: Boolean },
     },

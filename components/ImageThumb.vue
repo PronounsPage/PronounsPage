@@ -11,10 +11,10 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import { buildImageUrl } from '../src/helpers.ts';
 
-export default Vue.extend({
+export default defineComponent({
     props: {
         id: { required: true, type: String },
         smallSize: { default: 'thumb', type: String },

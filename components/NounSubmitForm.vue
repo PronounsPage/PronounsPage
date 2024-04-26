@@ -136,7 +136,7 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import { abbreviations } from '../src/data.ts';
 import { genders } from '../src/classes.ts';
 import type { Noun, MinimalNoun } from '../src/classes.ts';
@@ -159,7 +159,7 @@ const emptyForm = (config: Config): MinimalNoun => {
     };
 };
 
-export default Vue.extend({
+export default defineComponent({
     data() {
         return {
             form: emptyForm(this.$config),

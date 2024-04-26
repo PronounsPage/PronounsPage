@@ -21,6 +21,7 @@
 </template>
 
 <script lang="ts">
+import { defineComponent } from 'vue';
 import { head } from '../src/helpers.ts';
 import hash from '../plugins/hash.ts';
 import type TermsDictionary from '../components/TermsDictionary.vue';
@@ -29,7 +30,7 @@ interface Refs {
     termsdictionary: InstanceType<typeof TermsDictionary> | undefined;
 }
 
-export default hash.extend({
+export default defineComponent({
     head() {
         return head({
             title: this.$t('terminology.headerLong'),

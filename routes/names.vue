@@ -115,11 +115,12 @@
 </template>
 
 <script>
+import { defineComponent } from 'vue';
 import { head, buildDict } from '../src/helpers.ts';
 import hash from '../plugins/hash.ts';
 import { Name } from '../src/classes.ts';
 
-export default hash.extend({
+export default defineComponent({
     data() {
         return {
             namesRaw: undefined,

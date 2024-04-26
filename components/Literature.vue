@@ -27,13 +27,13 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import { pronouns } from '../src/data.ts';
 import { getPronoun } from '../src/buildPronoun.ts';
 import type { PropType } from 'vue';
 import type { Source } from '../src/classes.ts';
 
-export default Vue.extend({
+export default defineComponent({
     props: {
         pronoun: { },
         sources: { required: true, type: Object as PropType<Record<string, Source[]>> },

@@ -11,7 +11,7 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import { Year, iterateMonth } from '../src/calendar/helpers.ts';
 import type { Event } from '../src/calendar/helpers.ts';
 
@@ -19,7 +19,7 @@ interface TranslatedEvent extends Event {
     translatedName: string;
 }
 
-export default Vue.extend({
+export default defineComponent({
     props: {
         year: { required: true, type: Year },
         month: { required: true, type: Number },

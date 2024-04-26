@@ -21,7 +21,7 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import { Example, Pronoun } from '../src/classes.ts';
 import type { ExamplePart } from '../src/classes.ts';
 
@@ -29,7 +29,7 @@ const startsWithArabicLetter = /^[\u0621-\u064A]/;
 const endsWithArabicLetter = /[\u0621-\u064A]$/;
 const zeroWidthJoiner = '\u200d';
 
-export default Vue.extend({
+export default defineComponent({
     props: {
         example: { required: true, type: Example },
         pronoun: { required: true, type: Pronoun },

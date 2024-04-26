@@ -19,12 +19,12 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
 
 import { escapePronunciationString, unescapePronunciationString } from '../src/helpers.ts';
 
-export default Vue.extend({
+export default defineComponent({
     props: {
         value: { default: null, type: String as PropType<string | null> },
     },

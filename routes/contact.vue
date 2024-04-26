@@ -93,11 +93,11 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import { head, groupBy } from '../src/helpers.ts';
 import { getContactLinks, getSocialLinks } from '../src/contact.js';
 
-export default Vue.extend({
+export default defineComponent({
     data() {
         return {
             links: groupBy(

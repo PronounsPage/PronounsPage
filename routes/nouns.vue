@@ -33,6 +33,7 @@
 </template>
 
 <script lang="ts">
+import { defineComponent } from 'vue';
 import { head } from '../src/helpers.ts';
 import NounsNav from '../data/nouns/NounsNav.vue';
 import NounsExtra from '../data/nouns/NounsExtra.vue';
@@ -45,7 +46,7 @@ interface Refs {
     dictionary: InstanceType<typeof Dictionary> | undefined;
 }
 
-export default hash.extend({
+export default defineComponent({
     components: { NounsNav, NounsExtra },
     head() {
         return head({

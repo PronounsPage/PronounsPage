@@ -13,13 +13,14 @@
 </template>
 
 <script lang="ts">
+import { defineComponent } from 'vue';
 import dark from '../plugins/dark.ts';
 import type { Mode } from '../plugins/dark.ts';
 
-export default dark.extend({
+export default defineComponent({
     data() {
         return {
-            mode: 'automatic' as Mode,
+            mode: 'automatic',
             modes: {
                 light: 'sun',
                 automatic: 'eclipse',

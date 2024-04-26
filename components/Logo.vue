@@ -20,7 +20,7 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import { Day } from '../src/calendar/helpers.ts';
 import { calendar } from '../src/calendar/calendar.ts';
 import { ImmutableArray } from '../src/helpers.ts';
@@ -37,7 +37,7 @@ interface Refs {
     confettiLogo: HTMLSpanElement | undefined;
 }
 
-export default Vue.extend({
+export default defineComponent({
     props: {
         flag: { type: Boolean },
         forceShowFlag: { type: Boolean },

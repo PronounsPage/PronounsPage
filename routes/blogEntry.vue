@@ -27,12 +27,12 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import { head } from '../src/helpers.ts';
 import parseMarkdown from '../src/parseMarkdown.ts';
 import Columnist from 'avris-columnist';
 
-export default Vue.extend({
+export default defineComponent({
     async asyncData({ route, app }) {
         let content;
         try {

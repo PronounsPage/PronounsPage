@@ -15,13 +15,13 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
 import { ExampleCategory } from '../src/classes.ts';
 import type { Example, Pronoun } from '../src/classes.ts';
 import { randomItem } from '../src/helpers.ts';
 
-export default Vue.extend({
+export default defineComponent({
     props: {
         exampleCategory: { required: true, type: ExampleCategory },
         pronounsChoice: { required: true, type: Array as PropType<Pronoun[]> },

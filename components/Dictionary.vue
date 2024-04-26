@@ -152,6 +152,7 @@
 </template>
 
 <script lang="ts">
+import { defineComponent } from 'vue';
 import { Noun, genders } from '../src/classes.ts';
 import { buildDict } from '../src/helpers.ts';
 import hash from '../plugins/hash.ts';
@@ -171,7 +172,7 @@ interface Data {
     genders: typeof genders;
 }
 
-export default hash.extend({
+export default defineComponent({
     props: {
         load: { type: Boolean },
     },

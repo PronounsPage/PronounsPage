@@ -9,11 +9,11 @@
 </template>
 
 <script lang="ts">
-import link from '../plugins/link.ts';
+import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
 import type { Metadata, NiceLink } from '../plugins/link.ts';
 
-export default link.extend({
+export default defineComponent({
     props: {
         link: { required: true, type: String },
         metadata: { type: Object as PropType<Metadata> },

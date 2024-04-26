@@ -10,7 +10,7 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 
 interface Data {
     currentUrl: string | undefined;
@@ -20,7 +20,7 @@ interface Refs {
     inner: HTMLDataElement;
 }
 
-export default Vue.extend({
+export default defineComponent({
     data(): Data {
         return {
             currentUrl: undefined,

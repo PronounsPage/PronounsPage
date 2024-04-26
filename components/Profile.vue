@@ -205,13 +205,14 @@
 </template>
 
 <script>
+import { defineComponent } from 'vue';
 import spelling from '../plugins/spelling.ts';
 import mainPronoun from '../plugins/mainPronoun.ts';
 import { calendar } from '../src/calendar/calendar.ts';
 import { buildFlags } from '../src/flags.ts';
 import { buildImageUrl } from '../src/helpers.ts';
 
-export default spelling.extend(mainPronoun).extend({
+export default defineComponent({
     props: {
         user: { required: true },
         profile: { required: true },

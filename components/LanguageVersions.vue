@@ -23,10 +23,10 @@
     </section>
 </template>
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import type { LocaleDescription } from '../locale/locales.ts';
 
-export default Vue.extend({
+export default defineComponent({
     computed: {
         otherLocales(): Record<string, LocaleDescription> {
             const entries = Object.entries(this.$locales).filter(([locale, _]) => locale !== this.$config.locale);

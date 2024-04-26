@@ -175,7 +175,7 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import { pronounLibrary } from '../src/data.ts';
 import type { PronounLibrary } from '../src/classes.ts';
 import { Source } from '../src/classes.ts';
@@ -203,7 +203,7 @@ interface Data {
     keys: Record<string, string>;
 }
 
-export default Vue.extend({
+export default defineComponent({
     data(): Data {
         return {
             form: {

@@ -98,7 +98,7 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import type { InclusiveEntry } from '../src/classes.ts';
 
 interface Data {
@@ -116,7 +116,7 @@ interface Data {
     clarification: boolean;
 }
 
-export default Vue.extend({
+export default defineComponent({
     data(): Data {
         return {
             form: {

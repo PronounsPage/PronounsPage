@@ -40,7 +40,7 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import { head } from '../src/helpers.ts';
 
 interface Data {
@@ -63,7 +63,7 @@ function getProfile(routePart: string, param: string): Endpoint {
     }, ['Note that the <code>birthday</code> field will only be available when querying your own account; otherwise only the calculated <code>age</code> might be available (if the person has filled out their birthday)']];
 }
 
-export default Vue.extend({
+export default defineComponent({
     data(): Data {
         return {
             groups: [{

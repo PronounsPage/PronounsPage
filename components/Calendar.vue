@@ -42,7 +42,7 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
 import { Day, iterateMonth, EventLevel, Year } from '../src/calendar/helpers.ts';
 
@@ -51,7 +51,7 @@ interface Data {
     selectedDay: Day | null;
 }
 
-export default Vue.extend({
+export default defineComponent({
     props: {
         year: { required: true, type: Year },
         month: { required: true, type: Number },

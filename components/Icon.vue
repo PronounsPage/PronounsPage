@@ -11,7 +11,7 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
 
 const buildQueue = (v: string | string[]): { value: string, fallbacks: string[] } => {
@@ -28,7 +28,7 @@ const buildQueue = (v: string | string[]): { value: string, fallbacks: string[] 
     };
 };
 
-export default Vue.extend({
+export default defineComponent({
     props: {
         v: { required: true, type: [String, Array] as PropType<string | string[]> },
         set: { default: 'l', type: String as PropType<'l' | 's' | 'b'> },

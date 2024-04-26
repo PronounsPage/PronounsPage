@@ -87,6 +87,7 @@
 </template>
 
 <script lang="ts">
+import { defineComponent } from 'vue';
 import { NounDeclension } from '~/src/classes.ts';
 import hash from '~/plugins/hash.ts';
 import { head } from '~/src/helpers.ts';
@@ -97,7 +98,7 @@ interface Refs {
     dictionary: InstanceType<typeof Dictionary> | undefined;
 }
 
-export default hash.extend({
+export default defineComponent({
     components: { NounsNav },
     data() {
         return {
