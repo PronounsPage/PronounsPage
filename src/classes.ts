@@ -662,7 +662,7 @@ export class Pronoun {
         if (data.length !== MORPHEMES.length + extraFields ||
             data[0].length === 0 ||
             data[data.length - 1].length > Pronoun.DESCRIPTION_MAXLENGTH ||
-            data.slice(1, data.length - extraFields).filter((s) => s.length > 24).length
+            data.slice(1, data.length - extraFields).filter((s) => s?.length > 24).length
         ) {
             return null;
         }
