@@ -87,33 +87,53 @@
                             <p>
                                 <T>pronouns.examples</T><T>quotation.colon</T>
                             </p>
-                            <template v-for="isHonorific in [false, true]" v-if="examples.filter(e => e.isHonorific === isHonorific).length">
-                                <ul>
-                                    <li v-for="example in examples" v-if="example.isHonorific === isHonorific && !example.comprehensive">
-                                        <span v-for="part in clearExampleParts(example.parts(selectedPronoun))">
+                            <template v-for="isHonorific in [false, true]">
+                                <template v-if="examples.filter(e => e.isHonorific === isHonorific).length">
+                                    <ul>
+                                        <template v-for="example in examples">
+                                            <li v-if="example.isHonorific === isHonorific && !example.comprehensive">
+                                                <span v-for="part in clearExampleParts(example.parts(selectedPronoun))">
+                                                    <input
+                                                        v-if="part.variable"
+                                                        v-model="selectedPronoun.morphemes[part.str]"
+                                                        :class="['form-control form-input p-0', { active: selectedMorpheme === part.str }]"
+                                                        :size="selectedPronoun.morphemes[part.str]?.length ?? 0"
+                                                        maxlength="24"
+                                                        @focus="selectedMorpheme = part.str"
+                                                        @blur="selectedMorpheme = ''"
+                                                    >
+                                                    <span v-else><Spelling :text="part.str" /></span>
+                                                </span>
+                                            </li>
+                                        </template>
+                                    </ul>
+                                    <div v-if="$config.pronouns.plurals" class="my-3">
+                                        <div v-if="isHonorific" class="custom-control custom-switch">
                                             <input
-                                                v-if="part.variable"
-                                                v-model="selectedPronoun.morphemes[part.str]"
-                                                :class="['form-control form-input p-0', { active: selectedMorpheme === part.str }]"
-                                                :size="selectedPronoun.morphemes[part.str]?.length ?? 0"
-                                                maxlength="24"
-                                                @focus="selectedMorpheme = part.str"
-                                                @blur="selectedMorpheme = ''"
+                                                id="pluralHonorific"
+                                                v-model="selectedPronoun.pluralHonorific[0]"
+                                                type="checkbox"
+                                                class="custom-control-input"
                                             >
-                                            <span v-else><Spelling :text="part.str" /></span>
-                                        </span>
-                                    </li>
-                                </ul>
-                                <div v-if="$config.pronouns.plurals" class="my-3">
-                                    <div v-if="isHonorific" class="custom-control custom-switch">
-                                        <input id="pluralHonorific" v-model="selectedPronoun.pluralHonorific[0]" type="checkbox" class="custom-control-input">
-                                        <label class="custom-control-label" for="pluralHonorific"><T>pronouns.plural</T> <Icon v="level-up" /></label>
+                                            <label class="custom-control-label" for="pluralHonorific">
+                                                <T>pronouns.plural</T>
+                                                <Icon v="level-up" />
+                                            </label>
+                                        </div>
+                                        <div v-else class="custom-control custom-switch">
+                                            <input
+                                                id="plural"
+                                                v-model="selectedPronoun.plural[0]"
+                                                type="checkbox"
+                                                class="custom-control-input"
+                                            >
+                                            <label class="custom-control-label" for="plural">
+                                                <T>pronouns.plural</T>
+                                                <Icon v="level-up" />
+                                            </label>
+                                        </div>
                                     </div>
-                                    <div v-else class="custom-control custom-switch">
-                                        <input id="plural" v-model="selectedPronoun.plural[0]" type="checkbox" class="custom-control-input">
-                                        <label class="custom-control-label" for="plural"><T>pronouns.plural</T> <Icon v="level-up" /></label>
-                                    </div>
-                                </div>
+                                </template>
                             </template>
                             <p class="small">
                                 <T icon="info-circle">home.generator.alt</T>

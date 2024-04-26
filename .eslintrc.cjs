@@ -141,7 +141,6 @@ module.exports = {
         'vue/max-attributes-per-line': ['warn', { singleline: 5 }],
         'vue/multi-word-component-names': 'off',
         'vue/no-mutating-props': 'warn',
-        'vue/no-use-v-if-with-v-for': ['warn'],
         'vue/require-v-for-key': 'warn',
         'vue/singleline-html-element-content-newline': ['warn', { externalIgnores: ['T'] }],
         'vue/valid-template-root': 'warn',

@@ -27,7 +27,11 @@
                             <td>
                                 <a :href="`https://pronouns.page/@${proposal.username}`" target="_blank" rel="noopener">@{{ proposal.username }}</a>
                                 <ul v-if="proposal.profiles" class="small list-inline">
-                                    <li v-for="locale in proposal.profiles.split(',')" v-if="allLocales[locale]" class="list-inline-item">
+                                    <li
+                                        v-for="locale in proposal.profiles.split(',').filter((locale) => allLocales[locale])"
+                                        :key="locale"
+                                        class="list-inline-item"
+                                    >
                                         <LocaleLink :link="`/@${proposal.username}`" :locale="locale">
                                             {{ allLocales[locale].name }}
                                         </LocaleLink>

@@ -210,10 +210,9 @@
                 @{{ username }}
             </h2>
 
-            <div v-if="Object.keys(user.profiles).length" class="list-group">
+            <div v-if="allProfiles.length" class="list-group">
                 <LocaleLink
-                    v-for="(options, locale) in $locales"
-                    v-if="user.profiles[locale] !== undefined"
+                    v-for="(options, locale) in allProfiles"
                     :key="locale"
                     :locale="locale"
                     :link="`/@${username}`"
@@ -305,6 +304,11 @@ export default mainPronoun.extend({
             }
 
             return null;
+        },
+        allProfiles() {
+            return Object.fromEntries(Object.entries(this.$locales).filter((locale) => {
+                return this.user.profiles[locale] !== undefined;
+            }));
         },
         username() {
             const base = this.$route.params.pathMatch;

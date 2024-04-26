@@ -21,9 +21,11 @@
                     <label for="type" class="required"><T>sources.submit.type</T></label>
                     <select id="type" v-model="form.type" class="form-control" required>
                         <option value=""></option>
-                        <option v-for="t in Object.keys(sourceTypes)" v-if="t !== ''" :value="t">
-                            {{ $t(`sources.type.${t}`) }}
-                        </option>
+                        <template v-for="t in Object.keys(sourceTypes)">
+                            <option v-if="t !== ''" :key="t" :value="t">
+                                {{ $t(`sources.type.${t}`) }}
+                            </option>
+                        </template>
                     </select>
                 </div>
                 <div class="form-group">

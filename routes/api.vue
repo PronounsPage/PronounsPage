@@ -5,7 +5,7 @@
             <T>api.header</T>
         </h2>
 
-        <section v-for="group in groups" v-if="group.enabled" class="py-2">
+        <section v-for="group in groups.filter((group) => group.enabled)" class="py-2">
             <h3>
                 <Icon :v="group.icon" />
                 <T>{{ group.header }}</T>

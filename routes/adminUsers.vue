@@ -91,11 +91,13 @@
                                 </td>
                                 <td>
                                     <ul class="list-unstyled">
-                                        <li v-for="locale in s.el.profiles" v-if="$locales[locale]">
-                                            <LocaleLink :link="`/@${s.el.username}`" :locale="locale">
-                                                {{ $locales[locale].name }}
-                                            </LocaleLink>
-                                        </li>
+                                        <template v-for="locale in s.el.profiles">
+                                            <li v-if="$locales[locale]" :key="locale">
+                                                <LocaleLink :link="`/@${s.el.username}`" :locale="locale">
+                                                    {{ $locales[locale].name }}
+                                                </LocaleLink>
+                                            </li>
+                                        </template>
                                     </ul>
                                 </td>
                             </template>

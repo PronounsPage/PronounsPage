@@ -14,9 +14,11 @@
                 <Icon v="comment-dots" />
                 <LinkedText :text="link.response[0]" />
                 <ul class="small">
-                    <li v-for="(p, i) in link.response" v-if="i !== 0">
-                        <LinkedText :text="p" />
-                    </li>
+                    <template v-for="(p, i) in link.response">
+                        <li v-if="i !== 0" :key="i">
+                            <LinkedText :text="p" />
+                        </li>
+                    </template>
                 </ul>
             </div>
             <div v-else>

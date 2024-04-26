@@ -76,9 +76,11 @@
                         <td>
                             <p><strong>{{ timesheets[username].transfer }}</strong></p>
                             <ul v-if="timesheets[username]">
-                                <li v-for="(value, key) in timesheets[username].details" v-if="value">
-                                    <strong>{{ key }}:</strong> {{ value }}
-                                </li>
+                                <template v-for="(value, key) in timesheets[username].details">
+                                    <li v-if="value" :key="key">
+                                        <strong>{{ key }}:</strong> {{ value }}
+                                    </li>
+                                </template>
                             </ul>
                         </td>
                     </tr>

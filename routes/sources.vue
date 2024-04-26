@@ -33,7 +33,7 @@
                         <T>sources.toc</T>
                     </button>
                     <ul v-if="tocShown" class="list-group">
-                        <li v-for="[group, groupPronouns] in pronounLibrary.split(filterPronoun, false)" v-if="groupPronouns.length" class="list-group-item">
+                        <li v-for="[group, groupPronouns] in tocPronounGroups" class="list-group-item">
                             <p class="h5">
                                 {{ group.name }}
                             </p>
@@ -42,18 +42,19 @@
                                 <em v-html="group.description"></em>
                             </div>
                             <ul class="list-unstyled">
-                                <li
-                                    v-for="pronoun in groupPronouns"
-                                    v-if="$config.sources.mergePronouns?.[pronoun.canonicalName] === undefined"
-                                    :key="pronoun.canonicalName"
-                                >
-                                    <a :href="`#${toId(pronoun.name(glue))}`">
-                                        <strong>{{ pronoun.name(glue) }}</strong>
-                                        –
-                                        <small>{{ pronoun.description }}</small>
-                                    </a>
-                                    <NormativeBadge v-if="pronoun.normative" />
-                                </li>
+                                <template v-for="pronoun in groupPronouns">
+                                    <li
+                                        v-if="$config.sources.mergePronouns?.[pronoun.canonicalName] === undefined"
+                                        :key="pronoun.canonicalName"
+                                    >
+                                        <a :href="`#${toId(pronoun.name(glue))}`">
+                                            <strong>{{ pronoun.name(glue) }}</strong>
+                                            –
+                                            <small>{{ pronoun.description }}</small>
+                                        </a>
+                                        <NormativeBadge v-if="pronoun.normative" />
+                                    </li>
+                                </template>
                             </ul>
                         </li>
                         <li v-if="sourceLibrary.multiple.length" class="list-group-item">
@@ -109,38 +110,39 @@
                     </div>
                 </section>
 
-                <section
-                    v-for="pronoun in pronouns"
-                    v-if="$config.sources.mergePronouns?.[pronoun.canonicalName] === undefined && sourceLibrary.getForPronoun(pronoun.canonicalName).length"
-                >
-                    <SourceList
-                        :sources="sourceLibrary.getForPronoun(pronoun.canonicalName)"
-                        :pronoun="pronoun"
-                        :filter="filter"
-                        :filter-type="filterType"
-                        manage
-                        @edit-source="edit"
-                    >
-                        <h2 :id="toId(pronoun.name(glue))" class="h4">
-                            <nuxt-link :to="`/${pronoun.canonicalName}`">
-                                {{ pronoun.description }}
-                                <small>({{ pronoun.name(glue) }})</small>
-                            </nuxt-link>
-                        </h2>
-                    </SourceList>
-                </section>
+                <template v-for="pronoun in pronouns">
+                    <section v-if="$config.sources.mergePronouns?.[pronoun.canonicalName] === undefined && sourceLibrary.getForPronoun(pronoun.canonicalName).length">
+                        <SourceList
+                            :sources="sourceLibrary.getForPronoun(pronoun.canonicalName)"
+                            :pronoun="pronoun"
+                            :filter="filter"
+                            :filter-type="filterType"
+                            manage
+                            @edit-source="edit"
+                        >
+                            <h2 :id="toId(pronoun.name(glue))" class="h4">
+                                <nuxt-link :to="`/${pronoun.canonicalName}`">
+                                    {{ pronoun.description }}
+                                    <small>({{ pronoun.name(glue) }})</small>
+                                </nuxt-link>
+                            </h2>
+                        </SourceList>
+                    </section>
+                </template>
 
                 <a :id="$t('pronouns.alt.raw')"></a>
-                <section v-for="multiple in sourceLibrary.multiple" v-if="sourceLibrary.getForPronoun(multiple).length">
-                    <SourceList :sources="sourceLibrary.getForPronoun(multiple)" :filter="filter" :filter-type="filterType" manage @edit-source="edit">
-                        <h2 :id="toId(multiple)" class="h4">
-                            <nuxt-link :to="`/${multiple}`">
-                                <T>pronouns.alt.header</T>
-                                <small>({{ multiple.replace(/&/g, glue) }})</small>
-                            </nuxt-link>
-                        </h2>
-                    </SourceList>
-                </section>
+                <template v-for="multiple in sourceLibrary.multiple">
+                    <section v-if="sourceLibrary.getForPronoun(multiple).length">
+                        <SourceList :sources="sourceLibrary.getForPronoun(multiple)" :filter="filter" :filter-type="filterType" manage @edit-source="edit">
+                            <h2 :id="toId(multiple)" class="h4">
+                                <nuxt-link :to="`/${multiple}`">
+                                    <T>pronouns.alt.header</T>
+                                    <small>({{ multiple.replace(/&/g, glue) }})</small>
+                                </nuxt-link>
+                            </h2>
+                        </SourceList>
+                    </section>
+                </template>
 
                 <section v-if="sourceLibrary.getForPronoun('', pronounLibrary)">
                     <SourceList :sources="sourceLibrary.getForPronoun('', pronounLibrary)" :filter="filter" :filter-type="filterType" manage @edit-source="edit">
@@ -161,7 +163,7 @@ import { pronouns, pronounLibrary } from '../src/data.js';
 import { Source, SourceLibrary } from '../src/classes.ts';
 import { head } from '../src/helpers.ts';
 import hash from '../plugins/hash.ts';
-import type { Pronoun, SourceRaw } from '../src/classes.ts';
+import type { SourceRaw } from '../src/classes.ts';
 import type SourceSubmitForm from '../components/SourceSubmitForm.vue';
 
 interface Refs {
@@ -194,6 +196,15 @@ export default hash.extend({
         $tRefs(): Refs {
             return this.$refs as unknown as Refs;
         },
+        tocPronounGroups() {
+            const pronounGroups = this.pronounLibrary.split((pronoun) => {
+                if (this.sourceLibrary === undefined) {
+                    return false;
+                }
+                return this.sourceLibrary.getForPronoun(pronoun.canonicalName).length > 0;
+            }, false);
+            return [...pronounGroups].filter(([_, groupPronouns]) => groupPronouns.length > 0);
+        },
     },
     watch: {
         filter() {
@@ -213,12 +224,6 @@ export default hash.extend({
     methods: {
         toId(str: string): string {
             return str.replace(/\//g, '-').replace(/&/g, '_');
-        },
-        filterPronoun(pronoun: Pronoun): boolean {
-            if (this.sourceLibrary === undefined) {
-                return false;
-            }
-            return this.sourceLibrary.getForPronoun(pronoun.canonicalName).length > 0;
         },
         edit(source: Source) {
             this.submitShown = true;

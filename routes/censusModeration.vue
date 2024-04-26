@@ -23,19 +23,23 @@
                 </div>
 
                 <ol>
-                    <li
-                        v-for="(question, i) in $config.census.questions"
-                        v-if="!hideEmpty || queue.next.writins[i.toString()] || queue.next.answers[i.toString()] && question.type === 'textarea'"
-                        :key="i"
-                    >
-                        <p>{{ question.question }}</p>
-                        <p v-if="queue.next.answers[i.toString()]" :class="question.type === 'textarea' ? 'bg-primary text-white p-2 rounded' : ''">
-                            <strong>{{ queue.next.answers[i.toString()] }}</strong>
-                        </p>
-                        <p v-if="queue.next.writins[i.toString()]" class="bg-primary text-white p-2 rounded">
-                            <strong><em>{{ queue.next.writins[i.toString()] }}</em></strong>
-                        </p>
-                    </li>
+                    <template v-for="(question, i) in $config.census.questions">
+                        <li
+                            v-if="!hideEmpty || queue.next.writins[i.toString()] || queue.next.answers[i.toString()] && question.type === 'textarea'"
+                            :key="i"
+                        >
+                            <p>{{ question.question }}</p>
+                            <p
+                                v-if="queue.next.answers[i.toString()]"
+                                :class="question.type === 'textarea' ? 'bg-primary text-white p-2 rounded' : ''"
+                            >
+                                <strong>{{ queue.next.answers[i.toString()] }}</strong>
+                            </p>
+                            <p v-if="queue.next.writins[i.toString()]" class="bg-primary text-white p-2 rounded">
+                                <strong><em>{{ queue.next.writins[i.toString()] }}</em></strong>
+                            </p>
+                        </li>
+                    </template>
                 </ol>
 
                 <div class="d-flex my-5">

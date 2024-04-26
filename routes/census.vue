@@ -57,12 +57,14 @@
                                         {{ text._ }}
                                     </router-link>
                                     <ul class="list-unstyled small">
-                                        <li v-for="(subText, subLink) in text" v-if="subLink !== '_'">
-                                            <span style="display: inline-block; width: 1.5em"></span>
-                                            <router-link :to="`/blog/${subLink}`">
-                                                {{ subText }}
-                                            </router-link>
-                                        </li>
+                                        <template v-for="(subText, subLink) in text">
+                                            <li v-if="subLink !== '_'">
+                                                <span style="display: inline-block; width: 1.5em"></span>
+                                                <router-link :to="`/blog/${subLink}`">
+                                                    {{ subText }}
+                                                </router-link>
+                                            </li>
+                                        </template>
                                     </ul>
                                 </div>
                             </li>
