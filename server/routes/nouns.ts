@@ -232,7 +232,7 @@ router.get('/nouns/:id.png', async (req, res) => {
     const canvas = createCanvas(width, height);
     const context = canvas.getContext('2d');
 
-    const bg = await loadImage('static/bg.png');
+    const bg = await loadImage('public/bg.png');
     context.drawImage(bg, 0, 0, width, height);
 
     context.font = `bold 64pt '${fontName}'`;

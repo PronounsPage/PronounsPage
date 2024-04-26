@@ -10,7 +10,7 @@ import type { Translations } from '../locale/translations.ts';
 const __dirname = new URL('.', import.meta.url).pathname;
 
 const color = '#C71585';
-const logo = fs.readFileSync(`${__dirname}/../static/logo/logo-primary.svg`).toString('utf-8');
+const logo = fs.readFileSync(`${__dirname}/../public/logo/logo-primary.svg`).toString('utf-8');
 const logoEncoded = `data:image/svg+xml,${encodeURIComponent(logo)}`;
 
 const loadSuml = (name: string): unknown => {

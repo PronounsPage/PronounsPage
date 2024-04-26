@@ -6,7 +6,7 @@ const require = createRequire(import.meta.url);
 
 const loadMiastaMaszerujace = (filename: string): Event[] => {
     try {
-        return require(`../../../static/calendar/${filename}`).map((e: MiastamaszerujaceEvent) => {
+        return require(`../../../public/calendar/${filename}`).map((e: MiastamaszerujaceEvent) => {
             return new Event(
                 e.link ? `{${e.link}=${e.name}}` : e.name,
                 'LGBTQ',

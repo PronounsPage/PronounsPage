@@ -86,11 +86,11 @@ router.get('/banner/:pronounName*.png', handleErrorAsync(async (req, res) => {
         const canvas = createCanvas(width, height);
         const context = canvas.getContext('2d');
 
-        const bg = await loadImage('static/bg.png');
+        const bg = await loadImage('public/bg.png');
         context.drawImage(bg, 0, 0, width, height);
 
-        const logo = await loadImage('static/logo/logo.svg');
-        const logoPrimary = await loadImage('static/logo/logo-primary.svg');
+        const logo = await loadImage('public/logo/logo.svg');
+        const logoPrimary = await loadImage('public/logo/logo-primary.svg');
 
         const fallback = async () => {
             leftRatio = 5;

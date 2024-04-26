@@ -26,7 +26,7 @@ export const registerLocaleFont = (v: string, weights: string[] = ['regular']): 
     const family = vars[v];
     const source = fontSources[family];
     for (const weight of weights) {
-        registerFont(`static/fonts/${source.replace('{weight}', weightsValues[weight] || weight)}`, { family, weight });
+        registerFont(`public/fonts/${source.replace('{weight}', weightsValues[weight] || weight)}`, { family, weight });
     }
     return family;
 };

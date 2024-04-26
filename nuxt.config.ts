@@ -33,7 +33,7 @@ if (process.platform === 'win32') {
     __dirname = __dirname.slice(1);
 }
 
-const logo = fs.readFileSync(`${__dirname}/static/logo/logo.svg`).toString('utf-8')
+const logo = fs.readFileSync(`${__dirname}/public/logo/logo.svg`).toString('utf-8')
     .replace('/></svg>', 'fill="currentColor"/></svg>');
 const versionFile = `${__dirname}/cache/version`;
 const version = fs.existsSync(versionFile) ? fs.readFileSync(versionFile).toString('utf-8') : null;

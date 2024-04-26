@@ -12,7 +12,7 @@ const __dirname = new URL('.', import.meta.url).pathname;
 const loadSuml = (name: string): unknown => new Suml().parse(fs.readFileSync(`${__dirname}/../data/${name}.suml`).toString());
 const config = loadSuml('config') as Config;
 
-const dir = `${__dirname}/../static/calendar`;
+const dir = `${__dirname}/../public/calendar`;
 
 const force = process.argv[2] === '-f' || process.argv[2] === '--force';
 

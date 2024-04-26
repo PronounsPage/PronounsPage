@@ -58,7 +58,7 @@ const fetchEvents = async (): Promise<MiastamaszerujaceEvent[]> => {
     const events = await fetchEvents();
     console.log(events);
 
-    const dir = `${__dirname}/../static/calendar`;
+    const dir = `${__dirname}/../public/calendar`;
     const path = `${dir}/miastamaszerujace-${year}.json`;
     const previous = fs.existsSync(path) ? JSON.parse(fs.readFileSync(path).toString('utf-8')) : [];
     if (JSON.stringify(events) !== JSON.stringify(previous)) {

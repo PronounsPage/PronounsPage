@@ -61,7 +61,7 @@ async function symlink(to, from) {
     from = path.resolve(projectDir, "locales");
     await symlink(to, from);
 
-    to = path.resolve(legacyDir, "static");
+    to = path.resolve(legacyDir, "public");
     from = path.resolve(projectDir, "static");
     await symlink(to, from);
 }
