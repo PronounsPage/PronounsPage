@@ -10,7 +10,7 @@ import {
     fetchLoginAttempts,
     saveLoginAttempts,
 } from './user.js';
-import cookieSettings from '../../src/cookieSettings.ts';
+import { longtimeCookieSetting } from '../../src/cookieSettings.ts';
 import auditLog from '../audit.ts';
 
 
@@ -79,7 +79,7 @@ router.post('/mfa/init', handleErrorAsync(async (req, res) => {
 
     await auditLog(req, 'auth/mfa_initialised');
 
-    return res.cookie('token', token, cookieSettings).json(recoveryCodes);
+    return res.cookie('token', token, longtimeCookieSetting).json(recoveryCodes);
 }));
 
 router.post('/mfa/validate', handleErrorAsync(async (req, res) => {
@@ -96,7 +96,7 @@ router.post('/mfa/validate', handleErrorAsync(async (req, res) => {
                 const token = await issueAuthentication(req.db, req.rawUser, true, false, { mfa: false, mfaRequired: false });
 
                 await auditLog(req, 'auth/mfa_recovery_successful');
-                return res.cookie('token', token, cookieSettings).json({ token });
+                return res.cookie('token', token, longtimeCookieSetting).json({ token });
             }
         }
 
@@ -133,7 +133,7 @@ router.post('/mfa/validate', handleErrorAsync(async (req, res) => {
     const token = await issueAuthentication(req.db, req.rawUser, true, false, { mfaRequired: false });
 
     await auditLog(req, 'auth/mfa_validation_successful');
-    return res.cookie('token', token, cookieSettings).json({ token });
+    return res.cookie('token', token, longtimeCookieSetting).json({ token });
 }));
 
 router.post('/mfa/disable', handleErrorAsync(async (req, res) => {
@@ -146,7 +146,7 @@ router.post('/mfa/disable', handleErrorAsync(async (req, res) => {
     const token = await issueAuthentication(req.db, req.user);
 
     await auditLog(req, 'auth/mfa_disabled');
-    return res.cookie('token', token, cookieSettings).json({ token });
+    return res.cookie('token', token, longtimeCookieSetting).json({ token });
 }));
 
 export default router;

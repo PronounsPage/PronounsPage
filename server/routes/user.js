@@ -8,7 +8,7 @@ import mailer from '../../src/mailer.ts';
 import { loadSuml } from '../loader.ts';
 import avatar from '../avatar.ts';
 import { config as socialLoginConfig, handlers as socialLoginHandlers, lookup as socialLookup } from '../social.ts';
-import cookieSettings from '../../src/cookieSettings.ts';
+import { longtimeCookieSetting } from '../../src/cookieSettings.ts';
 import { validateCaptcha } from '../captcha.ts';
 import assert from 'assert';
 import { addMfaInfo } from './mfa.js';
@@ -280,7 +280,7 @@ const reloadUser = async (req, res, next) => {
         req.user.mfa !== dbUser.mfa
     ) {
         const token = await issueAuthentication(req.db, dbUser, false);
-        res.cookie('token', token, cookieSettings);
+        res.cookie('token', token, longtimeCookieSetting);
         req.rawUser = jwt.validate(token);
         req.user = req.rawUser;
     }
@@ -337,7 +337,7 @@ export const loadCurrentUser = async (req, res) => {
 
     const token = await issueAuthentication(req.db, dbUser, false);
     if (req.query.no_cookie === undefined) {
-        res.cookie('token', token, cookieSettings);
+        res.cookie('token', token, longtimeCookieSetting);
     }
     req.rawUser = jwt.validate(token);
     req.user = req.rawUser;
@@ -658,12 +658,12 @@ router.get('/user/social/:provider', handleErrorAsync(async (req, res) => {
         return `${host}/api/user/social-redirect-callback/${encodeURIComponent(token)}`;
     };
 
-    return res.cookie('token', token, cookieSettings).redirect(buildRedirectUrl());
+    return res.cookie('token', token, longtimeCookieSetting).redirect(buildRedirectUrl());
 }));
 
 // happens on locale
 router.get('/user/social-redirect-callback/:token', handleErrorAsync(async (req, res) => {
-    res.cookie('token', req.params.token, cookieSettings).redirect(`/${config.user.route}`);
+    res.cookie('token', req.params.token, longtimeCookieSetting).redirect(`/${config.user.route}`);
 }));
 
 router.get('/user/social-connections', handleErrorAsync(async (req, res) => {
@@ -737,7 +737,7 @@ router.get('/user/init-universal/:token', handleErrorAsync(async (req, res) => {
         return res.json('Already logged in');
     }
 
-    res.cookie('token', req.params.token, cookieSettings);
+    res.cookie('token', req.params.token, longtimeCookieSetting);
     return res.json('Token saved');
 }));
 
