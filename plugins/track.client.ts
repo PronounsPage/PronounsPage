@@ -1,5 +1,5 @@
 import * as Sentry from '@sentry/vue';
-import type { Plugin } from '@nuxt/types';
+import { defineNuxtPlugin, useRouter } from 'nuxt/app';
 
 const USER_AT = /^\/@.+/;
 const USER_SUBPAGE = /^\/(u|card)\/.*/;
@@ -15,18 +15,17 @@ export const normalizeUrl = (page: URL): URL => {
     return page;
 };
 
-const plugin: Plugin = ({ app }) => {
-    app.router?.afterEach((to) => {
+export default defineNuxtPlugin((nuxtApp) => {
+    const router = useRouter();
+    router.afterEach((to) => {
         try {
             const url = normalizeUrl(new URL(to.fullPath, window.location.href));
             console.debug('[analytics] tracking page view:', url.toString());
-            app.$plausible.trackPageview({
+            nuxtApp.$plausible.trackPageview({
                 url: url.toString(),
             });
         } catch (error) {
             Sentry.captureException(error);
         }
     });
-};
-
-export default plugin;
+});

@@ -256,7 +256,7 @@ export const randomNumber = (min: number, max: number): number => Math.floor(Mat
 
 const RESTRICTED_AREAS = ['code', 'org', 'impersonate', 'community'];
 
-export const isGranted = (user: Pick<User, 'roles'>, locale: string | null, area: string = ''): boolean => {
+export const isGrantedForUser = (user: Pick<User, 'roles'>, locale: string | null, area: string = ''): boolean => {
     if (area === '*') {
         return user.roles.split('|').includes('*');
     }
@@ -474,7 +474,7 @@ type AdminUser = Pick<User, 'username' | 'email' | 'roles' | 'adminNotifications
 
 export const findAdmins = async (db: Database, locale: string, area: string): Promise<AdminUser[]> => {
     const admins = await db.all<AdminUser>('SELECT username, email, roles, adminNotifications FROM users WHERE roles != \'\'');
-    return admins.filter((admin) => isGranted(admin, locale, area));
+    return admins.filter((admin) => isGrantedForUser(admin, locale, area));
 };
 
 export const isValidLink = (url: string | URL): boolean => {

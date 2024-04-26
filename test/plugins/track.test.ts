@@ -1,6 +1,6 @@
 import { describe, expect, test } from '@jest/globals';
 
-import { normalizeUrl } from '../../plugins/track.ts';
+import { normalizeUrl } from '../../plugins/track.client.ts';
 
 describe('when tracking', () => {
     const base = 'https://pronouns.page';

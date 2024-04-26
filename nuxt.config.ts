@@ -130,14 +130,6 @@ export default defineNuxtConfig({
     css: [
         '~/assets/style.scss',
     ],
-    plugins: [
-        { src: '~/plugins/polyfill.ts', mode: 'client' },
-        { src: '~/plugins/axios.ts' },
-        { src: '~/plugins/globals.ts' },
-        { src: '~/plugins/auth.ts' },
-        { src: '~/plugins/track.ts', mode: 'client' },
-        { src: '~/plugins/browserDetect.ts' },
-    ],
     typescript: {
         typeCheck: process.env.NODE_ENV !== 'production',
         tsConfig: {

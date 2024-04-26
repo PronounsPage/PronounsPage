@@ -1,6 +1,6 @@
-import type { Plugin } from '@nuxt/types';
+import { defineNuxtPlugin } from 'nuxt/app';
 
-const plugin: Plugin = () => {
+export default defineNuxtPlugin(() => {
     if (!Object.prototype.hasOwnProperty.call(Object, 'hasOwn')) {
         Object.defineProperty(Object, 'hasOwn', {
             value: (object: object, property: PropertyKey) => {
@@ -17,6 +17,4 @@ const plugin: Plugin = () => {
             },
         });
     }
-};
-
-export default plugin;
+});

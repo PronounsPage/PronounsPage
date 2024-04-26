@@ -2,7 +2,7 @@ import './setup.ts';
 
 import dbConnection from './db.ts';
 import mailer from '../src/mailer.ts';
-import { isGranted } from '../src/helpers.ts';
+import { isGrantedForUser } from '../src/helpers.ts';
 
 const shouldNotify = (frequency) => {
     if (frequency === 0) {
@@ -40,7 +40,7 @@ async function notify() {
     let count = 0;
     for (const m of awaitingModeration) {
         for (const admin of admins) {
-            if (isGranted(admin, m.locale, m.type) && shouldNotify(admin.adminNotifications)) {
+            if (isGrantedForUser(admin, m.locale, m.type) && shouldNotify(admin.adminNotifications)) {
                 if (awaitingModerationGrouped[admin.email] === undefined) {
                     awaitingModerationGrouped[admin.email] = {};
                 }

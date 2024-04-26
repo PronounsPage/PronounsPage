@@ -10,7 +10,7 @@ import type { Database, SQLQuery } from './db.ts';
 import cookieParser from 'cookie-parser';
 import grant from 'grant';
 import router from './routes/user.ts';
-import { isGranted } from '../src/helpers.ts';
+import { isGrantedForUser } from '../src/helpers.ts';
 import buildLocaleList from '../src/buildLocaleList.ts';
 import { longtimeCookieSetting } from '../src/cookieSettings.ts';
 import SQL from 'sql-template-strings';
@@ -139,7 +139,7 @@ app.use(async function (req, res, next) {
         req.rawUser = authenticate(req);
         req.user = req.rawUser && req.rawUser.authenticated ? req.rawUser : null;
         req.isGranted = (area: string = '', locale = global.config.locale): boolean => {
-            return !!req.user && isGranted(req.user, locale, area);
+            return !!req.user && isGrantedForUser(req.user, locale, area);
         };
         req.locales = buildLocaleList(global.config.locale, global.config.locale === '_');
         req.db = new LazyDatabase();

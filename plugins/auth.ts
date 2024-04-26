@@ -1,11 +1,11 @@
 import type { JwtPayload } from 'jsonwebtoken';
-import type { Plugin } from '@nuxt/types';
-import { isGranted, parseUserJwt } from '../src/helpers.ts';
+import { defineNuxtPlugin } from 'nuxt/app';
+import { isGrantedForUser, parseUserJwt } from '../src/helpers.ts';
 import { longtimeCookieSetting } from '../src/cookieSettings.ts';
 import type { User } from '../src/user.ts';
 
-declare module 'vue/types/vue' {
-    interface Vue {
+declare module 'vue' {
+    interface ComponentCustomProperties {
         $user(): User | null;
         $isGranted(area?: string, locale?: string | null): boolean;
         $accounts(): void;
@@ -14,22 +14,22 @@ declare module 'vue/types/vue' {
     }
 }
 
-const plugin: Plugin = ({ app, store }, inject) => {
-    const token = app.$cookies.get('token');
+export default defineNuxtPlugin((nuxtApp) => {
+    const token = nuxtApp.$cookies.get('token');
     if (token) {
         store.commit('setToken', token);
         if (!store.state.token) {
-            app.$cookies.removeAll();
+            nuxtApp.$cookies.removeAll();
         }
     }
 
-    inject('user', (): User | null => store.state.user);
-    inject('isGranted', (area = '', locale = null): boolean => {
+    const user = () => store.state.user;
+    const isGranted = (area = '', locale = null): boolean => {
         return !!store.state.user &&
             !!store.state.user.authenticated &&
-            isGranted(store.state.user, locale || app.$config.locale, area)
+            isGrantedForUser(store.state.user, locale || app.$config.locale, area)
         ;
-    });
+    };
 
     const getAccounts = (fallback: string | null = null): Record<string, JwtPayload> => {
         const tokens = (window.localStorage.getItem('account-tokens') || fallback || '').split('|').filter((x) => !!x);
@@ -48,10 +48,10 @@ const plugin: Plugin = ({ app, store }, inject) => {
             .join('|'));
     };
 
-    inject('accounts', (): void => {
+    const accounts = (): void => {
         saveAccounts(getAccounts(store.state.token));
-    });
-    inject('setToken', (token: string): void => {
+    };
+    const setToken = (token: string): void => {
         const accounts = getAccounts();
 
         const usernameBefore = store.state.user?.username;
@@ -75,8 +75,8 @@ const plugin: Plugin = ({ app, store }, inject) => {
             bc.postMessage(usernameAfter);
             bc.close();
         }
-    });
-    inject('removeToken', (username: string | null = null): void => {
+    };
+    const removeToken = (username: string | null = null): void => {
         const accounts = getAccounts();
 
         if (store.state.user) {
@@ -92,7 +92,14 @@ const plugin: Plugin = ({ app, store }, inject) => {
             }
         }
         saveAccounts(accounts);
-    });
-};
-
-export default plugin;
+    };
+    return {
+        provide: {
+            user,
+            isGranted,
+            accounts,
+            setToken,
+            removeToken,
+        },
+    };
+});
