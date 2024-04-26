@@ -8,7 +8,7 @@
                         :key="link.link"
                         :to="link.link"
                         :class="`nav-item btn btn-sm ${link.header ? 'nav-header' : ''} ${isActiveRoute(link) ? 'active' : ''} ${link.header ? 'flex-grow-0' : ''}`"
-                        @mouseenter.native="hoverItem = link"
+                        @mouseenter="hoverItem = link"
                     >
                         <h1 v-if="link.header" class="text-nowrap">
                             <Logo flag />
