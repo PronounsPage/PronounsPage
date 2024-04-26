@@ -5,7 +5,7 @@ import autoprefixer from 'autoprefixer';
 import fs from 'fs';
 import path from 'path';
 import rtlcss from 'rtlcss';
-import type { NuxtConfig } from '@nuxt/types';
+import { defineNuxtConfig } from 'nuxt/config';
 import type { IncomingMessage } from 'connect';
 import type { ServerResponse } from 'http';
 import type { Plugin as PostcssPlugin } from 'postcss';
@@ -87,8 +87,9 @@ for (const file of getAllFiles(`${__dirname}/data/docs`)) {
 
 const hostname = process.env.HOST ?? '0.0.0.0';
 const port = parseInt(process.env.PORT ?? '3000');
-const nuxtConfig: NuxtConfig = {
-    server: {
+export default defineNuxtConfig({
+    compatibilityDate: '2024-07-06',
+    devServer: {
         host: hostname, // listen on any host name
         port,
     },
@@ -136,10 +137,6 @@ const nuxtConfig: NuxtConfig = {
         { src: '~/plugins/auth.ts' },
         { src: '~/plugins/track.ts', mode: 'client' },
         { src: '~/plugins/browserDetect.ts' },
-    ],
-    components: true,
-    buildModules: [
-        '@nuxt/typescript-build',
     ],
     typescript: {
         typeCheck: process.env.NODE_ENV !== 'production',
@@ -339,37 +336,37 @@ const nuxtConfig: NuxtConfig = {
     axios: {
         baseURL: `${process.env.BASE_URL}/api`,
     },
-    router: {
-        extendRoutes(routes, resolve) {
+    hooks: {
+        'pages:extend'(routes) {
             if (config.pronouns.enabled) {
                 routes.push({
                     path: `/${encodeURIComponent(config.pronouns.route)}`,
-                    component: resolve(__dirname, 'routes/pronouns.vue'),
+                    file: '~/routes/pronouns.vue',
                 });
             }
 
             if (config.sources.enabled) {
                 routes.push({
                     path: `/${encodeURIComponent(config.sources.route)}`,
-                    component: resolve(__dirname, 'routes/sources.vue'),
+                    file: '~/routes/sources.vue',
                 });
             }
 
             if (config.nouns.enabled) {
                 routes.push({
                     path: `/${encodeURIComponent(config.nouns.route)}`,
-                    component: resolve(__dirname, 'routes/nouns.vue'),
+                    file: '~/routes/nouns.vue',
                 });
                 for (const subroute of config.nouns.subroutes || []) {
                     routes.push({
                         path: `/${encodeURIComponent(subroute)}`,
-                        component: resolve(__dirname, `data/nouns/${subroute}.vue`),
+                        file: `~/data/nouns/${subroute}.vue`,
                     });
                 }
                 if (config.nouns.templates.enabled && config.nouns.templates.route) {
                     routes.push({
                         path: `/${encodeURIComponent(config.nouns.templates.route)}`,
-                        component: resolve(__dirname, 'routes/nounTemplates.vue'),
+                        file: '~/routes/nounTemplates.vue',
                     });
                 }
             }
@@ -377,51 +374,51 @@ const nuxtConfig: NuxtConfig = {
             if (config.inclusive.enabled) {
                 routes.push({
                     path: `/${encodeURIComponent(config.inclusive.route)}`,
-                    component: resolve(__dirname, 'routes/inclusive.vue'),
+                    file: '~/routes/inclusive.vue',
                 });
             }
             if (config.terminology.enabled) {
                 routes.push({
                     path: `/${encodeURIComponent(config.terminology.route)}`,
-                    component: resolve(__dirname, 'routes/terminology.vue'),
+                    file: '~/routes/terminology.vue',
                 });
             }
 
             if (config.names.enabled) {
                 routes.push({
                     path: `/${encodeURIComponent(config.names.route)}`,
-                    component: resolve(__dirname, 'routes/names.vue'),
+                    file: '~/routes/names.vue',
                 });
             }
 
             if (config.faq.enabled) {
                 routes.push({
                     path: `/${encodeURIComponent(config.faq.route)}`,
-                    component: resolve(__dirname, 'routes/faq.vue'),
+                    file: '~/routes/faq.vue',
                 });
             }
 
             if (config.links.enabled) {
                 routes.push({
                     path: `/${encodeURIComponent(config.links.route)}`,
-                    component: resolve(__dirname, 'routes/links.vue'),
+                    file: '~/routes/links.vue',
                 });
                 if (config.links.academicRoute) {
                     routes.push({
                         path: `/${encodeURIComponent(config.links.academicRoute)}`,
-                        component: resolve(__dirname, 'routes/academic.vue'),
+                        file: '~/routes/academic.vue',
                     });
                 }
                 if (config.links.mediaRoute) {
                     routes.push({
                         path: `/${encodeURIComponent(config.links.mediaRoute)}`,
-                        component: resolve(__dirname, 'routes/media.vue'),
+                        file: '~/routes/media.vue',
                     });
                 }
                 if (config.links.translinguisticsRoute) {
                     routes.push({
                         path: `/${encodeURIComponent(config.links.translinguisticsRoute)}`,
-                        component: resolve(__dirname, 'routes/translinguistics.vue'),
+                        file: '~/routes/translinguistics.vue',
                     });
                 }
             }
@@ -429,12 +426,12 @@ const nuxtConfig: NuxtConfig = {
             if (config.links.enabled && config.links.blog) {
                 routes.push({
                     path: `/${encodeURIComponent(config.links.blogRoute)}`,
-                    component: resolve(__dirname, 'routes/blog.vue'),
+                    file: '~/routes/blog.vue',
                     name: 'blog',
                 });
                 routes.push({
                     path: `/${encodeURIComponent(config.links.blogRoute)}/:slug`,
-                    component: resolve(__dirname, 'routes/blogEntry.vue'),
+                    file: '~/routes/blogEntry.vue',
                     name: 'blogEntry',
                 });
                 if (config.blog && config.blog.shortcuts) {
@@ -448,7 +445,7 @@ const nuxtConfig: NuxtConfig = {
                         }
                         routes.push({
                             path: `/${encodeURIComponent(shortcut)}`,
-                            component: resolve(__dirname, 'routes/blogEntry.vue'),
+                            file: '~/routes/blogEntry.vue',
                             meta: { slug },
                             name: `blogEntryShortcut:${shortcut}`,
                         });
@@ -459,34 +456,34 @@ const nuxtConfig: NuxtConfig = {
             if (config.links.zine && config.links.zine.enabled) {
                 routes.push({
                     path: `/${encodeURIComponent(config.links.zine.route)}`,
-                    component: resolve(__dirname, 'routes/zine.vue'),
+                    file: '~/routes/zine.vue',
                 });
             }
 
             if (config.people.enabled) {
                 routes.push({
                     path: `/${encodeURIComponent(config.people.route)}`,
-                    component: resolve(__dirname, 'routes/people.vue'),
+                    file: '~/routes/people.vue',
                 });
             }
 
             if (config.english.enabled) {
                 routes.push({
                     path: `/${encodeURIComponent(config.english.route)}`,
-                    component: resolve(__dirname, 'routes/english.vue'),
+                    file: '~/routes/english.vue',
                 });
             }
 
             if (config.contact.enabled) {
                 routes.push({
                     path: `/${encodeURIComponent(config.contact.route)}`,
-                    component: resolve(__dirname, 'routes/contact.vue'),
+                    file: '~/routes/contact.vue',
                 });
 
                 if (config.contact.team.enabled) {
                     routes.push({
                         path: `/${encodeURIComponent(config.contact.team.route)}`,
-                        component: resolve(__dirname, 'routes/team.vue'),
+                        file: '~/routes/team.vue',
                     });
                 }
             }
@@ -494,77 +491,77 @@ const nuxtConfig: NuxtConfig = {
             if (config.census.enabled) {
                 routes.push({
                     path: `/${encodeURIComponent(config.census.route)}`,
-                    component: resolve(__dirname, 'routes/census.vue'),
+                    file: '~/routes/census.vue',
                 });
                 routes.push({
                     path: `/${encodeURIComponent(config.census.route)}/admin`,
-                    component: resolve(__dirname, 'routes/censusModeration.vue'),
+                    file: '~/routes/censusModeration.vue',
                 });
             }
 
             if (config.user.enabled) {
                 routes.push({
                     path: `/${encodeURIComponent(config.user.route)}`,
-                    component: resolve(__dirname, 'routes/user.vue'),
+                    file: '~/routes/user.vue',
                 });
                 routes.push({
                     path: `/${encodeURIComponent(config.user.termsRoute)}`,
-                    component: resolve(__dirname, 'routes/terms.vue'),
+                    file: '~/routes/terms.vue',
                 });
                 routes.push({
                     path: `/${encodeURIComponent(config.user.privacyRoute)}`,
-                    component: resolve(__dirname, 'routes/privacy.vue'),
+                    file: '~/routes/privacy.vue',
                 });
             }
-            routes.push({ path: '/license', component: resolve(__dirname, 'routes/license.vue') });
-            routes.push({ path: '/design', component: resolve(__dirname, 'routes/design.vue') });
+            routes.push({ path: '/license', file: '~/routes/license.vue' });
+            routes.push({ path: '/design', file: '~/routes/design.vue' });
 
-            routes.push({ path: '/admin', component: resolve(__dirname, 'routes/admin.vue') });
+            routes.push({ path: '/admin', file: '~/routes/admin.vue' });
 
-            routes.push({ path: '/admin/users', component: resolve(__dirname, 'routes/adminUsers.vue') });
-            routes.push({ path: '/admin/profiles', component: resolve(__dirname, 'routes/adminProfiles.vue') });
+            routes.push({ path: '/admin/users', file: '~/routes/adminUsers.vue' });
+            routes.push({ path: '/admin/profiles', file: '~/routes/adminProfiles.vue' });
             routes.push({
                 path: '/admin/audit-log/:username/:id',
-                component: resolve(__dirname, 'routes/adminAuditLog.vue'),
+                file: '~/routes/adminAuditLog.vue',
             });
 
             routes.push({
                 path: '/admin/timesheets',
-                component: resolve(__dirname, 'routes/adminTimesheets.vue'),
+                file: '~/routes/adminTimesheets.vue',
             });
             routes.push({
                 path: '/admin/timesheets/overview',
-                component: resolve(__dirname, 'routes/adminTimesheetsOverview.vue'),
+                file: '~/routes/adminTimesheetsOverview.vue',
             });
 
             routes.push({
                 path: '/admin/moderation',
-                component: resolve(__dirname, 'routes/adminModeration.vue'),
+                file: '~/routes/adminModeration.vue',
             });
             routes.push({
                 path: '/admin/abuse-reports',
-                component: resolve(__dirname, 'routes/adminAbuseReports.vue'),
+                file: '~/routes/adminAbuseReports.vue',
             });
             routes.push({
                 path: '/admin/pending-bans',
-                component: resolve(__dirname, 'routes/adminPendingBans.vue'),
+                file: '~/routes/adminPendingBans.vue',
             });
 
             routes.push({
                 path: '/admin/translations/missing',
-                component: resolve(__dirname, 'routes/adminTranslationsMissing.vue'),
+                file: '~/routes/adminTranslationsMissing.vue',
             });
             routes.push({
                 path: '/admin/translations/awaiting',
-                component: resolve(__dirname, 'routes/adminTranslationsAwaiting.vue'),
+                file: '~/routes/adminTranslationsAwaiting.vue',
             });
 
             if (config.profile.enabled) {
-                routes.push({ path: '/u/*', component: resolve(__dirname, 'routes/profile.vue') });
-                routes.push({ path: '/@*', component: resolve(__dirname, 'routes/profile.vue') });
-                routes.push({ path: '/card/@*', component: resolve(__dirname, 'routes/profileCard.vue') });
+                routes.push({ path: '/u/:username', file: '~/routes/profile.vue' });
+                routes.push({ path: '/@:username', file: '~/routes/profile.vue' });
+                routes.push({ path: '/card/@:username', file: '~/routes/profileCard.vue' });
                 if (config.profile.editorEnabled) {
-                    routes.push({ path: '/editor', component: resolve(__dirname, 'routes/profileEditor.vue') });
+                    routes.push({ path: '/editor', file: '~/routes/profileEditor.vue' });
                 }
             }
 
@@ -572,24 +569,24 @@ const nuxtConfig: NuxtConfig = {
                 for (const prefix of [...config.pronouns?.sentence?.prefixes || [], config.pronouns?.prefix || '']) {
                     routes.push({
                         path: `${prefix}/${encodeURIComponent(config.pronouns.any)}`,
-                        component: resolve(__dirname, 'routes/any.vue'),
+                        file: '~/routes/any.vue',
                     });
                     routes.push({
                         path: `${prefix}/${encodeURIComponent(config.pronouns.any)}::group`,
-                        component: resolve(__dirname, 'routes/any.vue'),
+                        file: '~/routes/any.vue',
                     });
                     if (config.pronouns.null && config.pronouns.null.routes) {
                         for (const route of config.pronouns.null.routes) {
                             routes.push({
                                 path: `${prefix}/${encodeURIComponent(route)}`,
-                                component: resolve(__dirname, 'routes/avoiding.vue'),
+                                file: '~/routes/avoiding.vue',
                             });
                         }
                     }
                     if (config.pronouns.mirror) {
                         routes.push({
                             path: `${prefix}/${encodeURIComponent(config.pronouns.mirror.route)}`,
-                            component: resolve(__dirname, 'routes/mirror.vue'),
+                            file: '~/routes/mirror.vue',
                         });
                     }
                 }
@@ -598,34 +595,31 @@ const nuxtConfig: NuxtConfig = {
             if (config.calendar && config.calendar.enabled) {
                 routes.push({
                     path: `/${encodeURIComponent(config.calendar.route)}`,
-                    component: resolve(__dirname, 'routes/calendar.vue'),
+                    file: '~/routes/calendar.vue',
                 });
                 routes.push({
                     path: `/${encodeURIComponent(config.calendar.route)}/:year(\\d\\d\\d\\d)`,
-                    component: resolve(__dirname, 'routes/calendar.vue'),
+                    file: '~/routes/calendar.vue',
                 });
                 routes.push({
                     path: `/${encodeURIComponent(config.calendar.route)}/:year(\\d\\d\\d\\d)-:month(\\d\\d)-:day(\\d\\d)`,
-                    component: resolve(__dirname, 'routes/calendarDay.vue'),
+                    file: '~/routes/calendarDay.vue',
                 });
             }
 
             if (config.workshops && config.workshops.enabled) {
                 routes.push({
                     path: `/${encodeURIComponent(config.workshops.route)}`,
-                    component: resolve(__dirname, 'routes/workshops.vue'),
+                    file: '~/routes/workshops.vue',
                 });
             }
 
             if (config.api !== null) {
-                routes.push({ path: '/api', component: resolve(__dirname, 'routes/api.vue') });
+                routes.push({ path: '/api', file: '~/routes/api.vue' });
             }
 
-            routes.push({ name: 'all', path: '*', component: resolve(__dirname, 'routes/pronoun.vue') });
+            routes.push({ name: 'all', path: '/:path(.*)', file: '~/routes/pronoun.vue' });
         },
-        middleware: 'atom',
-    },
-    hooks: {
         render: {
             errorMiddleware(app) {
                 app.use((err: Error, req: IncomingMessage, res: ServerResponse, next: (err?: unknown) => void) => {
@@ -643,9 +637,8 @@ const nuxtConfig: NuxtConfig = {
             }
         },
     },
+    middleware: 'atom',
     loadingIndicator: {
         name: 'views/loading.html',
     },
-};
-
-export default nuxtConfig;
+});
