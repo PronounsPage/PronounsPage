@@ -2,12 +2,12 @@
     <Page>
         <NotFound v-if="!selectedPronoun" />
         <div v-else>
-            <h2 class="d-flex justify-content-between">
-                <span>
+            <h2 class="d-md-flex justify-content-between">
+                <div>
                     <Icon v="tag" />
                     <T>pronouns.intro</T><T>quotation.colon</T>
-                </span>
-                <ComprehensiveSwitch @update:comprehensive="updated => comprehensive = updated" />
+                </div>
+                <ComprehensiveSwitch v-model="comprehensive" />
                 <div v-if="nameOptions.length > 1" class="btn-group" role="group">
                     <button :class="['btn btn-sm', counterSpeed === 0 ? 'btn-primary' : 'btn-outline-primary']" @click="counterPause">
                         <Icon v="pause" />
@@ -147,8 +147,6 @@ export default {
             nameOptions: selectedPronoun ? selectedPronoun.nameOptions() : [],
             pronounGroup: pronounLibrary.find(selectedPronoun),
 
-            comprehensive: false,
-
             counter: 0,
             counterHandle: null,
             counterSpeed: 1000,
@@ -170,6 +168,24 @@ export default {
             : {};
     },
     computed: {
+        comprehensive: {
+            get() {
+                return Object.hasOwn(this.$route.query, this.$config.pronouns.comprehensive);
+            },
+            set(value) {
+                if (value === this.comprehensive) {
+                    // prevent warning that $router.replace has no effect
+                    return;
+                }
+                const query = structuredClone(this.$route.query);
+                if (value) {
+                    query[this.$config.pronouns.comprehensive] = null;
+                } else {
+                    delete query[this.$config.pronouns.comprehensive];
+                }
+                this.$router.replace({ query });
+            },
+        },
         sourceLibrary() {
             return new SourceLibrary(this.sources);
         },

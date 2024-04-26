@@ -38,7 +38,7 @@ export default class Compressor {
         const uncompressed = [];
         let i = 0;
         for (const piece of data) {
-            const m = piece.match(/^!(\d+)$/);
+            const m = piece?.match(/^!(\d+)$/);
             if (!m) {
                 uncompressed.push(piece);
                 i++;

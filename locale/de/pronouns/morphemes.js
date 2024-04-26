@@ -7,10 +7,20 @@ const morphemeByCase = (morphemeType) => {
 
 const morphemeGroups = [
     morphemeByCase('pronoun'),
-    morphemeByCase('possessive_f'),
-    morphemeByCase('possessive_m'),
-    morphemeByCase('possessive_n'),
+    morphemeByCase('possessive_determiner_f'),
+    morphemeByCase('possessive_determiner_m'),
+    morphemeByCase('possessive_determiner_n'),
+    morphemeByCase('possessive_determiner_x'),
+    morphemeByCase('possessive_determiner_pl'),
+    morphemeByCase('possessive_pronoun_f'),
+    morphemeByCase('possessive_pronoun_m'),
+    morphemeByCase('possessive_pronoun_n'),
+    morphemeByCase('possessive_pronoun_x'),
+    morphemeByCase('possessive_pronoun_pl'),
     morphemeByCase('relative'),
     morphemeByCase('demonstrative'),
+    ['pronoun_equal', 'possessive_pronoun_substantivized'],
+    ['adverb_because', 'adverb_back_then', 'adverb_by'],
+    ['adjective_back_then'],
 ];
 export default morphemeGroups.flatMap((morphemeGroup) => morphemeGroup);
