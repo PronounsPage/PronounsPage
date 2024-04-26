@@ -443,11 +443,9 @@ export default {
             window.addEventListener('scroll', this.updateShown);
         }
     },
-    destroyed() {
-        if (process.client) {
-            document.removeEventListener('click', this.documentClicked);
-            document.removeEventListener('scroll', this.updateShown);
-        }
+    unmounted() {
+        document.removeEventListener('click', this.documentClicked);
+        document.removeEventListener('scroll', this.updateShown);
     },
     methods: {
         isActiveRoute(link) {

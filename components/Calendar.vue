@@ -81,10 +81,8 @@ export default Vue.extend({
             document.addEventListener('click', this.documentClicked);
         }
     },
-    destroyed() {
-        if (process.client) {
-            document.removeEventListener('click', this.documentClicked);
-        }
+    unmounted() {
+        document.removeEventListener('click', this.documentClicked);
     },
     methods: {
         getDayClass(d: Day): string {

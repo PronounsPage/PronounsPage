@@ -26,10 +26,8 @@ export default {
             window.addEventListener('scroll', this.updateShown);
         }
     },
-    destroyed() {
-        if (process.client) {
-            document.removeEventListener('scroll', this.updateShown);
-        }
+    unmounted() {
+        document.removeEventListener('scroll', this.updateShown);
     },
     methods: {
         scroll() {

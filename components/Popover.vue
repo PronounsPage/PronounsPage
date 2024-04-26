@@ -108,7 +108,7 @@ export default Vue.extend({
             };
         },
     },
-    beforeDestroy() {
+    beforeUnmount() {
         this.hide();
     },
     methods: {

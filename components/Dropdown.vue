@@ -35,10 +35,8 @@ export default {
             document.addEventListener('click', this.documentClicked);
         }
     },
-    destroyed() {
-        if (process.client) {
-            document.removeEventListener('click', this.documentClicked);
-        }
+    unmounted() {
+        document.removeEventListener('click', this.documentClicked);
     },
     methods: {
         documentClicked() {
