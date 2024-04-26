@@ -140,6 +140,12 @@ export default defineNuxtConfig({
     ],
     typescript: {
         typeCheck: process.env.NODE_ENV !== 'production',
+        tsConfig: {
+            compilerOptions: {
+                baseUrl: './',
+                allowImportingTsExtensions: true,
+            },
+        },
     },
     modules: [
         '@privyid/nuxt-csrf',
