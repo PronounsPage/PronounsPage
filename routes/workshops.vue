@@ -5,19 +5,18 @@
             <T>workshops.headerLong</T>
         </h2>
 
-        <p class="text-center">
-            <img :src="`/banners/workshops-${$config.locale}.png`" class="d-none d-md-block mw-100" alt="">
-            <img :src="`/banners/workshops-${$config.locale}-mobile.png`" class="d-block d-md-none mw-100" alt="">
-        </p>
-
         <section>
-            <T>workshops.content</T>
-        </section>
+            <div class="text-center mb-3 mx-3 float-md-end" style="max-width: 480px;">
+                <img :src="`/banners/workshops-${$config.locale}-full.png`" class="mw-100" alt="">
+            </div>
 
-        <a :href="`mailto:${$config.workshops.email}`" target="_blank" class="btn btn-primary w-100">
-            <Icon v="envelope" />
-            {{ $config.workshops.email }}
-        </a>
+            <T>workshops.content</T>
+
+            <a :href="`mailto:${$config.workshops.email}`" target="_blank" class="btn btn-primary w-100">
+                <Icon v="envelope" />
+                {{ $config.workshops.email }}
+            </a>
+        </section>
 
         <Separator icon="heart" />
 
