@@ -43,6 +43,7 @@ home:
         base: 'Baserat på'
         alt: 'Du kan också ange utbytbara former i varje fält separat, t.ex. <code>honom&henne</code> = „honom” eller „henne”.'
         pronunciation: 'Du kan även specificera uttal efter ett lodstreck "|", med IPA, t.ex. <code>faerself|fɛɹsɛlf</code> = „faerself” uttalas som /fɛɹsɛlf/.'
+        compressedAlternative: 'Använd komprimerat formatalternativ'
     whatisit: 'Vad innebär pronomen?'
     mission:
         header: 'Vårt uppdrag'
@@ -82,6 +83,8 @@ pronouns:
     othersRaw: 'andra'
     or: 'eller'
     grammarTable: 'Tabell'
+    slashes:
+        description: 'beskrivning'
 
 sources:
     header: 'Källor'
@@ -479,6 +482,8 @@ contact:
                 Välj bara en otilldelad syssla från “To Do”-kolumnen, tilldela dig själv den och börja arbeta med den.
                 Var inte rädd för att fråga frågor.
             footer: 'Tekniska sysslor'
+        design:
+            header: 'Designriktlinjer & tillgångar'
 
 
 support:
@@ -521,6 +526,9 @@ user:
             action: 'Ändra användarnamn'
             invalid: 'Användarnamn måste vara mellan 4 och 16 karaktär lång och kan bara innehålla siffror, bokstäver, punkter, bindestreck och understreck.'
             taken: 'Det här användarnamnet är redan taget.'
+            nonascii: >
+                Varning: om du väljer ett användarnamn som innehåller icke-ASCII-karaktärer måste du komma ihåg att
+                länken till din profil kommer bli skriven på ett ovänligt sätt: "@%encoded%".
         changeEmail:
             header: 'E-postadress'
             action: 'Ändra e-postadress'
@@ -531,9 +539,13 @@ user:
         header: 'Avatar'
         change: 'Ändra'
         failed: 'Var vänlig anslut din sociala media igen för att fixa den saknade avataren.'
+        social: >
+            Du kan också kopiera en avatar från dina anslutna sociala medier – det gäller bara att klicka på den i den
+            följande listan.
     deleteAccount: 'Radera konto'
     deleteAccountConfirm: 'Är du säker på att du vill ta bort ditt konto? Detta kommer att vara permanent!'
     socialConnection:
+        header: 'Inloggningsmetoder'
         list: 'Anslutningar till sociala medier'
         connect: 'Anslut'
         refresh: 'Uppdatera'
@@ -559,6 +571,14 @@ user:
         enable: 'Aktivera MFA'
         disable: 'Inaktivera MFA'
         disableConfirm: 'Är du säker att du vill inaktivera MFA?'
+    modMessage:
+        subject: 'Ett meddelande från en moderator'
+        intro: 'Hej! En av våra moderatorer har skickat det följande meddelandet till dig:'
+        respond: 'Ifall du vill svara kan du svara på detta e-postmeddelande. '
+    socialLookup: 'Tillåt att min profil kan bli uppslagen via sociala medieidentifierare.'
+    accountSwitch:
+        add: 'Lägg till konto'
+    tooManyAttempts: 'För många försök. Tillgång till ditt konto har blivit låst för tillfället. Försök igen senare.'
 
 profile:
     description: 'Beskrivning'
@@ -615,11 +635,16 @@ profile:
             green: 'Grön'
             blue: 'Blå'
             grey: 'Grå'
+            yellow: 'Gul'
+            teal: 'Blågrön'
+            purple: 'Lila'
+            brown: 'Brun'
         styles:
             _: '(Stil...)'
             bold: 'Fetstil'
             italics: 'Kursiv'
             small: 'Liten'
+            bold-italics: 'Fetstil & kursiv'
         validation:
             missingIcon: 'Ikon krävs'
             missingDescription: 'Beskrivning krävs'
@@ -711,6 +736,28 @@ profile:
         email:
             subject: 'Innehållsvarningar tilllämpade på din profil'
             content: 'En moderator har tillämpat dessa innehållsvarningarna på ditt kort:'
+    expendableList:
+        more: '… och %count% fler artiklar'
+        show: '(klicka för att visa)'
+    share:
+        pronouns: 'Inkludera pronomen'
+    backup:
+        header: 'Säkerhetskopiering'
+        headerShort: 'Säkerhetskopiering av kort'
+        export:
+            success: 'En säkerhetskopia håller på att skapas, nedladdning bör påbörjas snart'
+            action: 'Skapa säkerhetskopia'
+        import:
+            action: 'Återställ säkerhetskopia'
+            success: 'Din säkerhetskopia återställdes! Sidan kommer att laddas om nu.'
+        error:
+            signature: 'Dålig signatur, kan inte verifiera säkerhetskopians integritet'
+    calendar:
+        header: 'Kalender'
+        customEvents:
+            month: 'Månad'
+            day: 'Dag'
+            comment: 'Kommentar (frivillig)'
 
 share: 'Dela'
 
@@ -739,10 +786,13 @@ crud:
 footer:
     license: >
         {https://gitlab.com/PronounsPage/PronounsPage=Källkod} och innehåll är licensierad under {/license=OQL}.
+    using: >
+        Använder {https://www.gradientmagic.com/=gradientmagic.com} och
+        {https://fonts.google.com/noto/specimen/Noto+Color+Emoji=Noto Color Emoji}
     links: 'Kontakt och sociala medier'
-    legal: 'Rättslig'
+    legal: 'Rättsligt'
     financial: 'Finansiell insyn'
-    technical: 'Teknisk'
+    technical: 'Tekniskt'
     sibling: 'Syskonprojekt'
     stats:
         header: 'Statistik'
@@ -758,6 +808,7 @@ footer:
             uptime: 'Drift'
             responseTime: 'Medelresponstid'
         month: 'månad'
+    source: 'Källkod'
 
 notFound:
     message: 'Sidan hittades inte'
