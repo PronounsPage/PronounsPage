@@ -21,7 +21,7 @@ export default {
     },
     data() {
         return {
-            key: (this.$slots.default[0].text || '').trim(),
+            key: (this.$slots.default()[0].children || '').trim(),
         };
     },
     computed: {

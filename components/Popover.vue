@@ -72,7 +72,7 @@ export default defineComponent({
             return this.$refs as unknown as Refs;
         },
         hasContent(): boolean {
-            return !!this.$slots.content?.[0];
+            return !!this.$slots.content?.()[0];
         },
         floatingStyles(): CSSProperties | undefined {
             if (!this.position || !this.$tRefs.floating) {
