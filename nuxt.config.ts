@@ -93,7 +93,9 @@ export default defineNuxtConfig({
         host: hostname, // listen on any host name
         port,
     },
-    target: 'server',
+    devtools: {
+        enabled: true,
+    },
     head: {
         htmlAttrs: {
             dir: config.dir || 'ltr',

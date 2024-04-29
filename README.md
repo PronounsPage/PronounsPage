@@ -95,9 +95,12 @@ To exclude large formatting commits, add the ignore file to your config via
 git config blame.ignoreRevsFile .git-blame-ignore-revs
 ```
 
-### Tools
+### Devtools
 
-For frontend development, check out the [Vue Devtools](https://vuejs.org/guide/scaling-up/tooling.html#browser-devtools).
+[Nuxt Devtools](https://devtools.nuxt.com/) are enabled by default so you can access a toolbox directly in the browser.
+To open files directly in your favorite editor,
+you can add `LAUNCH_EDITOR={editor}` (e.g. `webstorm`, `phpstorm`, …) to your `.env`.
+Additionally, you can install [Vue Devtools](https://vuejs.org/guide/scaling-up/tooling.html#browser-devtools).
 
 ### Linting
 
