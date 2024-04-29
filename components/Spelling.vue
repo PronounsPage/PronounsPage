@@ -1,5 +1,5 @@
 <script lang="ts">
-import { defineComponent } from 'vue';
+import { defineComponent, h } from 'vue';
 import spelling from '../plugins/spelling.ts';
 import { escapeHtml } from '../src/helpers.ts';
 import { safeInlineMarkdown } from '../src/simpleMarkdown.ts';
@@ -10,7 +10,7 @@ export default defineComponent({
         escape: { type: Boolean },
         markdown: { type: Boolean },
     },
-    render(h) {
+    render() {
         let text = this.text;
         text = text.replace('<script', '');
         if (this.escape) {
@@ -20,7 +20,7 @@ export default defineComponent({
             text = safeInlineMarkdown(text);
         }
 
-        return h('span', { domProps: { innerHTML: this.handleSpelling(text) } });
+        return h('span', { innerHTML: this.handleSpelling(text) });
     },
 });
 </script>
