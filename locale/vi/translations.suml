@@ -697,7 +697,7 @@ profile:
             duplicateIcon: 'Biểu tượng cần phải độc nhất'
             duplicateDescription: 'Mô tả cần phải độc nhất'
             invalidOpinion: 'Không tìm thấy biểu tượng đã chọn trong phần chú thích ở trên'
-        custom: 'tùy chỉnh:'
+        custom: 'chú thích được người dùng tự thêm:'
     expendableList:
         more: '… và %count% mục khác'
         show: '(nhấn để mở rộng)'
