@@ -13,7 +13,6 @@ install:
 	touch moderation/sus.txt moderation/rules-users.md moderation/rules-terminology.md moderation/rules-sources.md moderation/timesheets.md
 	pnpm install
 	pnpm run-file server/migrate.ts
-	pnpm run-file locale/generateSchemas.ts
 
 lint:
 	pnpm lint

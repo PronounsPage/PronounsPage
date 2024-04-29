@@ -34,12 +34,14 @@ Do not commit that change!
 ## Build Setup
 
 ```bash
+# choose language version
+$ make switch LANG=pl
+
 # install dependencies
 $ make install
 
 # configure environment
 $ nano .env
-$ make switch LANG=pl
 
 # run unit tests
 $ make test

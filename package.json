@@ -4,9 +4,10 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "dev": "NODE_OPTIONS=\"-r tsconfig-paths/register\" $(pnpm bin)/nuxt",
+        "prepare": "nuxi prepare && pnpm run-file locale/generateSchemas.ts",
+        "dev": "nuxi dev",
         "build": "nuxt build",
-        "start": "NODE_OPTIONS=\"-r tsconfig-paths/register\" nuxt start",
+        "start": "nuxt start",
         "export": "nuxt export",
         "serve": "nuxt serve",
         "run-file": "NODE_OPTIONS=\"--import ./server/ts-node-esm.js\" node",
