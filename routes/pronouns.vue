@@ -85,7 +85,7 @@
                                 </p>
                             </div>
                             <p>
-                                <T>pronouns.examples</T><T>quotation.colon</T>
+                                <T>pronouns.examples.header</T><T>quotation.colon</T>
                             </p>
                             <template v-for="{ examples, isHonorific } in examplesByHonorific">
                                 <ul>

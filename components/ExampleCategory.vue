@@ -1,14 +1,16 @@
 <template>
     <li v-if="pronoun">
         <Example :example="example" :pronoun="pronoun" :counter="counter" :link="link" :pronunciation="pronunciation" />
-        <button
-            v-if="hasDifferentExample"
-            type="button"
-            class="btn btn-sm btn-link p-1"
-            @click="selectDifferentExample()"
-        >
-            <Icon v="random" />
-        </button>
+        <Tooltip :text="tooltipText">
+            <button
+                v-if="hasDifferentExample"
+                type="button"
+                class="btn btn-sm btn-link p-1"
+                @click="selectDifferentExample()"
+            >
+                <Icon v="random" />
+            </button>
+        </Tooltip>
     </li>
 </template>
 
@@ -41,6 +43,12 @@ export default Vue.extend({
         },
         hasDifferentExample(): boolean {
             return this.pronounsChoice.length > 1 || this.suitableExamples.length > 1;
+        },
+        tooltipText(): string {
+            if (this.exampleCategory.name) {
+                return this.$t('pronouns.examples.shuffleNamed', { category: this.exampleCategory.name });
+            }
+            return this.$t('pronouns.examples.shuffle');
         },
     },
     created() {

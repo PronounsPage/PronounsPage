@@ -62,7 +62,8 @@ home:
 pronouns:
     header: '代詞'
     headerLong: '代詞'
-    examples: '例句用法'
+    examples:
+        header: '例句用法'
     plural: '複數'
     intro: '我的代詞是'
     normative: '規範'

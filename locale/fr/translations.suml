@@ -58,7 +58,8 @@ home:
 pronouns:
     header: 'Pronoms'
     headerLong: 'Pronoms'
-    examples: 'Exemple d’usage dans des phrases'
+    examples:
+        header: 'Exemple d’usage dans des phrases'
     plural: 'Pluriel'
     intro: 'Mes pronoms sont'
     normative: 'Normatif'

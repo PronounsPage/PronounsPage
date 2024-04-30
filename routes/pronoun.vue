@@ -55,7 +55,7 @@
             <section>
                 <h2 class="h4">
                     <Icon v="file-signature" />
-                    <T>pronouns.examples</T><T>quotation.colon</T>
+                    <T>pronouns.examples.header</T><T>quotation.colon</T>
                 </h2>
 
                 <ul>
@@ -164,7 +164,7 @@ export default {
             ? head({
                 title: `${this.$t('pronouns.intro')}: ${this.selectedPronoun.name(this.glue)}`,
                 description: [
-                    this.$t('pronouns.examples', {}, false),
+                    this.$t('pronouns.examples.header', {}, false),
                     this.$t('pronouns.grammarTable', {}, false),
                     this.$t('sources.headerLong', {}, false),
                 ].filter((x) => !!x).join(', '),

@@ -29,7 +29,7 @@
             <section>
                 <h2 class="h4">
                     <Icon v="file-signature" />
-                    <T>pronouns.examples</T><T>quotation.colon</T>
+                    <T>pronouns.examples.header</T><T>quotation.colon</T>
                 </h2>
 
                 <ul>

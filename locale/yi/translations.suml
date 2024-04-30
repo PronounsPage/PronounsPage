@@ -60,7 +60,8 @@ home:
 pronouns:
     header: 'פּראָנאָמען'
     headerLong: 'פּראָנאָמען'
-    examples: 'Example usage in sentences'
+    examples:
+        header: 'Example usage in sentences'
     plural: 'מערצאָל'
     intro: 'מײַנע פּראָנאָמען זענען'
     normative: 'נאָרמאַטיװ'

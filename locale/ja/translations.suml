@@ -44,7 +44,8 @@ home:
 pronouns:
     header: '三人称代名詞'
     headerLong: '三人称代名詞'
-    examples: '文章での使い方の例'
+    examples:
+        header: '文章での使い方の例'
     plural: '複数形'
     intro: '私の三人称代名詞は'
     normative: '規範的'
