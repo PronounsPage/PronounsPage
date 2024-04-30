@@ -1,25 +1,33 @@
 <template>
     <span v-if="pronoun.getMorpheme(morpheme, counter)">
         <Morpheme :pronoun="pronoun" :morpheme="morpheme" :counter="counter" :prepend="prepend" :append="append" />
-        <Pronunciation
-            v-if="pronoun.pronounceable && pronoun.getPronunciation(morpheme, counter) && !pronoun.getPronunciation(morpheme, counter).startsWith('=')"
-            :pronunciation="`/${prependPr}${pronoun.getPronunciation(morpheme, counter)}${appendPr}/`"
-            text
-        />
+        <Pronunciation v-if="pronunciation" :pronunciation="pronunciation" text />
     </span>
 </template>
 
-<script>
-export default {
-    props: {
-        pronoun: { required: true },
-        morpheme: { required: true },
-        counter: { default: 0 },
+<script lang="ts">
+import Vue from 'vue';
+import { Pronoun } from '../src/classes.ts';
 
-        prepend: { default: '' },
-        prependPr: { default: '' },
-        append: { default: '' },
-        appendPr: { default: '' },
+export default Vue.extend({
+    props: {
+        pronoun: { required: true, type: Pronoun },
+        morpheme: { required: true, type: String },
+        counter: { default: 0, type: Number },
+
+        prepend: { default: '', type: String },
+        prependPr: { default: '', type: String },
+        append: { default: '', type: String },
+        appendPr: { default: '', type: String },
     },
-};
+    computed: {
+        pronunciation(): string | null {
+            const pronunciation = this.pronoun.getPronunciation(this.morpheme, this.counter);
+            if (!this.pronoun.pronounceable || !pronunciation || pronunciation.startsWith('=')) {
+                return null;
+            }
+            return `/${this.prependPr}${this.pronoun.getPronunciation(this.morpheme, this.counter)}${this.appendPr}/`;
+        },
+    },
+});
 </script>

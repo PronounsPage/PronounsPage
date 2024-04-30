@@ -1,42 +1,43 @@
 <template>
     <span
-        :class="['morpheme', 'rounded', highlightedMorpheme == baseMorpheme ? 'bg-primary text-white' : '']"
+        :class="['morpheme', 'rounded', highlightedMorpheme === baseMorpheme ? 'bg-primary text-white' : '']"
         @mouseenter="highlightMorpheme(baseMorpheme)"
         @mouseleave="highlightMorpheme(null)"
-        @touchstart="highlightMorpheme(highlightedMorpheme == baseMorpheme ? null : baseMorpheme)"
+        @touchstart="highlightMorpheme(highlightedMorpheme === baseMorpheme ? null : baseMorpheme)"
     ><Spelling escape :text="prepend + pronoun.getMorpheme(morpheme, counter) + append" /></span>
 </template>
 
-<script>
-import { mapState } from 'vuex';
+<script lang="ts">
+import Vue from 'vue';
+import { Pronoun } from '../src/classes.ts';
 
-export default {
+export default Vue.extend({
     props: {
-        pronoun: { required: true },
-        morpheme: { required: true },
-        counter: { default: 0 },
+        pronoun: { required: true, type: Pronoun },
+        morpheme: { required: true, type: String },
+        counter: { default: 0, type: Number },
 
-        prepend: { default: '' },
-        append: { default: '' },
+        prepend: { default: '', type: String },
+        append: { default: '', type: String },
     },
     computed: {
-        baseMorpheme: {
-            get() {
-                if (this.morpheme[0] == '\'') {
-                    return this.morpheme.substring(1);
-                } else {
-                    return this.morpheme;
-                }
-            },
+        highlightedMorpheme() {
+            return this.$store.state.highlightedMorpheme;
         },
-        ...mapState(['highlightedMorpheme']),
+        baseMorpheme() {
+            if (this.morpheme.startsWith('\'')) {
+                return this.morpheme.substring(1);
+            } else {
+                return this.morpheme;
+            }
+        },
     },
     methods: {
-        highlightMorpheme(morpheme) {
+        highlightMorpheme(morpheme: string | null): void {
             this.$store.commit('highlightMorpheme', morpheme);
         },
     },
-};
+});
 </script>
 
 <style>

@@ -1,6 +1,6 @@
 // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set
 
-export const isSuperset = (set, subset) => {
+export const isSuperset = <T>(set: Set<T>, subset: Set<T>): boolean => {
     for (const elem of subset) {
         if (!set.has(elem)) {
             return false;
@@ -9,7 +9,7 @@ export const isSuperset = (set, subset) => {
     return true;
 };
 
-export const union = (setA, setB) => {
+export const union = <T>(setA: Set<T>, setB: Set<T>): Set<T> => {
     const _union = new Set(setA);
     for (const elem of setB) {
         _union.add(elem);
@@ -17,8 +17,8 @@ export const union = (setA, setB) => {
     return _union;
 };
 
-export const intersection = (setA, setB) => {
-    const _intersection = new Set();
+export const intersection = <T>(setA: Set<T>, setB: Set<T>): Set<T> => {
+    const _intersection: Set<T> = new Set();
     for (const elem of setB) {
         if (setA.has(elem)) {
             _intersection.add(elem);
@@ -27,7 +27,7 @@ export const intersection = (setA, setB) => {
     return _intersection;
 };
 
-export const symmetricDifference = (setA, setB) => {
+export const symmetricDifference = <T>(setA: Set<T>, setB: Set<T>): Set<T> => {
     const _difference = new Set(setA);
     for (const elem of setB) {
         if (_difference.has(elem)) {
@@ -39,7 +39,7 @@ export const symmetricDifference = (setA, setB) => {
     return _difference;
 };
 
-export const difference = (setA, setB) => {
+export const difference = <T>(setA: Set<T>, setB: Set<T>): Set<T> => {
     const _difference = new Set(setA);
     for (const elem of setB) {
         _difference.delete(elem);
