@@ -11,10 +11,11 @@
     <NotFound v-else />
 </template>
 
-<script>
+<script lang="ts">
+import Vue from 'vue';
 import { head } from '../src/helpers.ts';
 
-export default {
+export default Vue.extend({
     layout: 'basic',
     async asyncData({ app, route }) {
         return {
@@ -38,5 +39,5 @@ export default {
             return null;
         },
     },
-};
+});
 </script>

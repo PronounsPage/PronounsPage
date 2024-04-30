@@ -1,5 +1,5 @@
 <template>
-    <Page>
+    <Page v-if="$config.links.enabled">
         <LinksNav />
 
         <section v-if="$config.links.blog && !$config.links.split">
@@ -12,7 +12,7 @@
         <Endorsements />
         <AdPlaceholder :phkey="['content-0', 'content-mobile-0']" />
         <Links />
-        <AcademicLinks v-if="!$config.links.split && $config.links.academic.length > 0" />
+        <AcademicLinks v-if="!$config.links.split && Object.keys($config.links.academic).length > 0" />
         <Media v-if="$config.links.mediaGuests.length + $config.links.mediaMentions.length > 0 && (!$config.links.split || $config.links.mediaGuests.length + $config.links.mediaMentions.length <= 2)" />
         <AdPlaceholder :phkey="['content-1', 'content-mobile-1']" />
         <Recommended />
@@ -33,10 +33,11 @@
     </Page>
 </template>
 
-<script>
+<script lang="ts">
+import Vue from 'vue';
 import { head } from '../src/helpers.ts';
 
-export default {
+export default Vue.extend({
     async asyncData({ app }) {
         return {
             posts: await app.$axios.$get('/blog'),
@@ -47,5 +48,5 @@ export default {
             title: this.$t('links.headerLong'),
         });
     },
-};
+});
 </script>

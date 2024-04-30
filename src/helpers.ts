@@ -52,9 +52,9 @@ export function* deepListKeys(obj: object): Generator<string> {
 }
 
 export interface HeadParams {
-    title?: string;
-    description?: string;
-    banner?: string;
+    title?: string | null;
+    description?: string | null;
+    banner?: string | null;
     noindex?: boolean;
     keywords?: string[];
 }

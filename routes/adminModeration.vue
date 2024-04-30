@@ -21,14 +21,15 @@
     </Page>
 </template>
 
-<script>
+<script lang="ts">
+import Vue from 'vue';
 import { head } from '../src/helpers.ts';
 
-export default {
+export default Vue.extend({
     head() {
         return head({
             title: `${this.$t('admin.header')} • Moderation rules`,
         });
     },
-};
+});
 </script>

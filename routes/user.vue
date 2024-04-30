@@ -14,20 +14,20 @@
     </Page>
 </template>
 
-<script>
+<script lang="ts">
+import Vue from 'vue';
 import { head } from '../src/helpers.ts';
-import { mapState } from 'vuex';
 
-export default {
-    computed: {
-        ...mapState([
-            'preToken',
-        ]),
-    },
+export default Vue.extend({
     head() {
         return head({
             title: this.$t('user.headerLong'),
         });
     },
-};
+    computed: {
+        preToken(): string | null {
+            return this.$store.state.preToken;
+        },
+    },
+});
 </script>

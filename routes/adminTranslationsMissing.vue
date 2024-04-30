@@ -41,10 +41,11 @@
     </Page>
 </template>
 
-<script>
+<script lang="ts">
+import Vue from 'vue';
 import { head } from '../src/helpers.ts';
 
-export default {
+export default Vue.extend({
     data() {
         return {
             missingTranslations: this.$translator.listMissingTranslations(),
@@ -55,5 +56,5 @@ export default {
             title: `${this.$t('admin.header')} • Missing translations`,
         });
     },
-};
+});
 </script>

@@ -39,12 +39,13 @@
     </Page>
 </template>
 
-<script>
+<script lang="ts">
+import Vue from 'vue';
 import { people } from '../src/data.js';
 import { head } from '../src/helpers.ts';
 import { SourceLibrary } from '../src/classes.ts';
 
-export default {
+export default Vue.extend({
     async asyncData({ app }) {
         return {
             sources: await app.$axios.$get('/sources'),
@@ -66,5 +67,5 @@ export default {
             return new SourceLibrary(this.sources);
         },
     },
-};
+});
 </script>

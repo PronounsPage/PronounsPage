@@ -14,10 +14,11 @@
     </Page>
 </template>
 
-<script>
+<script lang="ts">
+import Vue from 'vue';
 import { head } from '../src/helpers.ts';
 
-export default {
+export default Vue.extend({
     async asyncData({ app }) {
         return {
             posts: await app.$axios.$get('/blog'),
@@ -28,5 +29,5 @@ export default {
             title: this.$t('links.blog'),
         });
     },
-};
+});
 </script>
