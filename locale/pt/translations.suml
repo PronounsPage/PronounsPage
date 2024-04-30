@@ -526,7 +526,7 @@ user:
     logout: 'Sair'
     avatar:
         header: 'Avatar'
-        change: 'Mude'
+        change: 'Alterar avatar:'
         failed: 'Por favor, reconecte sua mídia social para consertar o avatar ausente.'
         social: >
             Você também pode copiar ume avatar de suas contas de mídia social conectadas – basta clicar nelu na lista
@@ -719,7 +719,7 @@ profile:
             Alguns conteúdos são permitidos pelos nossos {/termos=Termos de Serviço}, mas que ainda podem não ser
             apropriados para menores de idade, potencialmente engatilhando pessoas com traumas, etc. Por favor, aja com
             respeito com quem visita seu cartão e avise previamente sobre tal conteúdo. Exemplos de Aviso de Conteúdo
-            podem ser a "menção ao álcool", "insinuações sexuais", "menção á uma situação queerfóbica"...
+            podem ser a "menção ao álcool", "insinuações sexuais", "menção à uma situação queerfóbica"…
         hide: ' Desfocar o cartão'
         email:
             content: 'Ume moderadore aplicou o seguinte aviso de conteúdo em seu cartão:'
@@ -984,6 +984,9 @@ ban:
     terms: 'Regras quebradas (obrigatório)'
     action: 'Banir essa pessoa'
     confirm: 'Você está certe que quer banir @%username%?'
+    confirmUnban: >
+        Você tem certeza de que quer remover o banimento (sugestões) de @%username%? Lembre-se de que, provavelmente,
+        vale a pena discutir esses casos no Discord
     header: 'Seu perfil não mais aparecerá em nosso site.'
     banned: 'Seu perfil não mais aparecerá em nosso site.'
     termsIntro: 'De acordo com nossos {/termos=termos de uso}'
@@ -1106,9 +1109,12 @@ flags_alt:
         roxa; uma divisa (triangular) no lado esquerdo, composta pelas seguintes cores (à partir da esquerda): amarela
         com um círculo roxo, branca, rosa, azul clara, marrom, preta
     _black-ribbon: 'Uma fita preta'
+    _hrc: 'Um logotipo quadrado com fundo vermelho e um sinal de igualdade rosa “=”'
+    _law: 'Um símbolo de parágrafo: “§”'
     _red-ribbon: 'Uma fita vermelha'
     _sex-work: 'Um guarda-chuva vermelho aberto'
     _yellow-ribbon: 'Uma fita amarela'
+    _zaimki: 'Logotipo do pronouns.page: duas letras “P” estilizadas, a primeira girada em 180°'
 
 calendar:
     header: 'Calendário'
