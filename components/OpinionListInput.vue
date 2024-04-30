@@ -44,7 +44,7 @@
 </template>
 
 <script>
-import opinions from '../src/opinions.js';
+import opinions from '../src/opinions.ts';
 
 export default {
     props: {

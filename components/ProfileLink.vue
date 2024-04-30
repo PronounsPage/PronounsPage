@@ -8,27 +8,31 @@
     </span>
 </template>
 
-<script>
-import link from '../plugins/link.js';
+<script lang="ts">
+import link from '../plugins/link.ts';
+import type { PropType } from 'vue';
+import type { Metadata, NiceLink } from '../plugins/link.ts';
 
-export default {
-    mixins: [link],
+export default link.extend({
     props: {
-        link: { required: true },
-        metadata: {},
+        link: { required: true, type: String },
+        metadata: { type: Object as PropType<Metadata> },
         expand: { type: Boolean },
-        verifiedLinks: { default: () => {
-            return {};
-        } },
+        verifiedLinks: {
+            type: Object as PropType<Record<string, string>>,
+            default: (): Record<string, string> => {
+                return {};
+            },
+        },
     },
     computed: {
-        linkTrimmed() {
+        linkTrimmed(): string {
             return this.link.trim();
         },
-        niceLink() {
+        niceLink(): NiceLink {
             return this.beautifyLink(this.linkTrimmed, this.expand, this.verifiedBy, this.metadata);
         },
-        verifiedBy() {
+        verifiedBy(): string {
             return this.verifiedLinks[this.link];
         },
     },
@@ -41,7 +45,7 @@ export default {
             });
         },
     },
-};
+});
 </script>
 
 <style lang="scss" scoped>

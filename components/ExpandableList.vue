@@ -1,6 +1,6 @@
 <template>
     <ul>
-        <li v-for="(el, i) in values" v-if="allShown || i < showLimit" :class="itemClass">
+        <li v-for="(el, i) in visibleValues" :key="i" :class="itemClass">
             <slot :el="el" :i="i">
                 {{ el }}
             </slot>
@@ -23,20 +23,42 @@
     </ul>
 </template>
 
-<script>
-import { mapState } from 'vuex';
+<script lang="ts">
+import Vue from 'vue';
+import type { PropType } from 'vue';
 
-export default {
+interface Data {
+    allShown: boolean;
+    showLimit: number;
+    hiddenCount: number;
+}
+
+export default Vue.extend({
     props: {
-        values: { required: true },
-        limit: { required: true },
-        reducedLimit: { default: 4 },
+        values: { required: true, type: Array as PropType<string[]> },
+        limit: { required: true, type: Number },
+        reducedLimit: { default: 4, type: Number },
         isStatic: { type: Boolean },
         expand: { type: Boolean },
-        itemClass: {},
+        itemClass: { default: undefined, type: String as PropType<string | undefined> },
     },
-    data() {
-        return this.calcData();
+    data(): Data {
+        return {
+            allShown: false,
+            showLimit: this.values.length,
+            hiddenCount: 0,
+        };
+    },
+    computed: {
+        reducedItems() {
+            return this.$store.state.reducedItems;
+        },
+        visibleValues(): string[] {
+            if (this.allShown) {
+                return this.values;
+            }
+            return this.values.slice(0, this.showLimit);
+        },
     },
     watch: {
         expand(v) {
@@ -45,19 +67,14 @@ export default {
             }
         },
         reducedItems() {
-            for (const [key, value] of Object.entries(this.calcData())) {
-                this[key] = value;
-            }
+            this.updateData();
         },
     },
-    mounted() {
-        // not sure why that's necessary, but screw it…
-        for (const [key, value] of Object.entries(this.calcData())) {
-            this[key] = value;
-        }
+    created() {
+        this.updateData();
     },
     methods: {
-        calcData() {
+        updateData(): void {
             let showLimit = this.values.length;
             let hiddenCount = 0;
             const limit = this.reducedItems === undefined || this.reducedItems ? this.reducedLimit : this.limit;
@@ -71,17 +88,10 @@ export default {
                 hiddenCount++;
             }
 
-            return {
-                allShown: this.expand,
-                showLimit,
-                hiddenCount,
-            };
+            this.allShown = this.expand;
+            this.showLimit = showLimit;
+            this.hiddenCount = hiddenCount;
         },
     },
-    computed: {
-        ...mapState([
-            'reducedItems',
-        ]),
-    },
-};
+});
 </script>

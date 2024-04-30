@@ -1,15 +1,15 @@
 <template>
-    <Page>
+    <Page v-if="$config.profile.editorEnabled">
         <MustLogin v-if="!$user()" />
         <div v-else>
             <AdPlaceholder :phkey="['header', null]" />
             <div class="mb-3 d-flex justify-content-between flex-column flex-md-row">
                 <h2 class="text-nowrap">
                     <Avatar :user="$user()" />
-                    @{{ $user().username }}
+                    @{{ $user()?.username }}
                 </h2>
                 <div>
-                    <nuxt-link :to="`/@${$user().username}`" class="btn btn-outline-primary btn-sm">
+                    <nuxt-link :to="/* @ts-ignore */ `/@${$user().username}`" class="btn btn-outline-primary btn-sm">
                         <Icon v="id-card" />
                         <T>profile.show</T>
                     </nuxt-link>
@@ -339,6 +339,7 @@
                             <p class="h5">
                                 <T>profile.calendar.publicEvents.header</T><T>quotation.colon</T>
                             </p>
+                            <!-- @vue-ignore -->
                             <PersonalCalendar
                                 :year="year"
                                 :events="events"
@@ -348,6 +349,7 @@
                                 @delete="(d) => events = events.filter(e => e !== d)"
                             />
                             <PropagateCheckbox v-if="otherProfiles > 0" field="events" :before="beforeChanges.events" :after="events" @change="propagateChanged" />
+                            <!-- @vue-ignore -->
                             <CalendarEventsList :year="year" add-button @add="(e) => events.push(e)" />
                         </section>
                     </template>
@@ -366,25 +368,48 @@
     </Page>
 </template>
 
-<script>
+<script lang="ts">
 import { head, buildList, buildDict, isValidLink } from '../src/helpers.ts';
 import { pronouns, pronounLibrary } from '../src/data.js';
 import { buildPronoun } from '../src/buildPronoun.ts';
-import link from '../plugins/link.js';
+import link from '../plugins/link.ts';
 import { minBirthdate, maxBirthdate, formatDate, parseDate } from '../src/birthdate.js';
-import opinions from '../src/opinions.js';
+import opinions from '../src/opinions.ts';
 import { calendar } from '../src/calendar/calendar.js';
+import type { Config } from '../locale/config.ts';
+import type { Translator } from '../src/translator.js';
+import type { Pronoun } from '../src/classes.ts';
+import type { Opinion } from '../src/opinions.ts';
+import type { Profile, WordCategory } from '../src/profile.ts';
 
-const defaultWords = (config) => config.profile.defaultWords.map(({ header, values }) => {
-    return {
-        header,
-        values: values.map((v) => {
-            return { value: v.replace(/"/g, '\''), opinion: 'meh' };
-        }),
-    };
-});
+interface ProfileFormValue extends Omit<Profile, 'birthday' | 'opinions'> {
+    birthday: Date | null;
+    opinions: OpinionFormValue[];
+}
 
-function coerceWords(words) {
+interface OpinionFormValue {
+    key: string;
+    icon: string;
+    description: string;
+    colour: string;
+    style: string;
+}
+
+const defaultWords = (config: Config): WordCategory[] => {
+    if (!config.profile.enabled || !config.profile.editorEnabled) {
+        return [];
+    }
+    return config.profile.defaultWords.map(({ header, values }) => {
+        return {
+            header,
+            values: values.map((v) => {
+                return { value: v.replace(/"/g, '\''), opinion: 'meh' };
+            }),
+        };
+    });
+};
+
+function coerceWords(words: WordCategory[]): WordCategory[] {
     for (let i = 0; i < 4; i++) {
         words[i] = words[i] || {
             header: null,
@@ -394,11 +419,14 @@ function coerceWords(words) {
     return words;
 }
 
-function fixArrayObject(arrayObject) {
+function fixArrayObject<T>(arrayObject: Record<string, T> | T[]): T[] {
     return Array.isArray(arrayObject) ? arrayObject : Object.values(arrayObject);
 }
 
-const opinionsToForm = (opinions, translator) => buildList(function*() {
+const opinionsToForm = (
+    opinions: Record<string, Opinion>,
+    translator: Translator,
+): OpinionFormValue[] => buildList(function*() {
     for (const [key, options] of Object.entries(opinions)) {
         yield {
             key,
@@ -410,7 +438,12 @@ const opinionsToForm = (opinions, translator) => buildList(function*() {
     }
 });
 
-const buildProfile = (profiles, currentLocale, config, translator) => {
+const buildProfile = (
+    profiles: Record<string, Profile>,
+    currentLocale: string,
+    config: Config,
+    translator: Translator,
+): ProfileFormValue => {
     // card in this locale exists
     for (const locale in profiles) {
         if (!profiles.hasOwnProperty(locale)) {
@@ -501,7 +534,9 @@ const buildProfile = (profiles, currentLocale, config, translator) => {
     };
 };
 
-export default {
+type AsyncData = ProfileFormValue & { beforeChanges: ProfileFormValue, otherProfiles: number } | Record<string, never>;
+
+export default link.extend({
     components: {
         datepicker: () => {
             if (!process.client) {
@@ -510,8 +545,7 @@ export default {
             return import('vuejs-datepicker');
         },
     },
-    mixins: [link],
-    async asyncData({ app, store }) {
+    async asyncData({ app, store }): Promise<AsyncData> {
         if (!store.state.user) {
             return {};
         }
@@ -537,8 +571,8 @@ export default {
                 to: minBirthdate,
                 from: maxBirthdate,
             },
-            propagate: [],
-            flagsAsterisk: process.env.FLAGS_ASTERISK,
+            propagate: [] as string[],
+            flagsAsterisk: process.env.FLAGS_ASTERISK!,
             defaultOpinions: opinionsToForm(opinions, this.$translator),
             isValidLink,
             year: calendar.getCurrentYear(),
@@ -550,8 +584,8 @@ export default {
         });
     },
     computed: {
-        mainPronoun() {
-            if (!this.$config.profile?.flags?.defaultPronoun) {
+        mainPronoun(): Pronoun | null {
+            if (!this.$config.profile.editorEnabled || !this.$config.profile.flags?.defaultPronoun) {
                 return null;
             }
             let mainPronoun = buildPronoun(pronouns, this.$config.profile.flags?.defaultPronoun, this.$translator);
@@ -569,17 +603,13 @@ export default {
 
             return mainPronoun;
         },
-        allFlags() {
+        allFlags(): Record<string, string> {
             const that = this;
             const flags = buildList(function*() {
-                for (const key in process.env.FLAGS) {
-                    if (!process.env.FLAGS.hasOwnProperty(key)) {
-                        continue;
-                    }
+                for (const [key, flag] of Object.entries(process.env.FLAGS as unknown as Record<string, string>)) {
                     yield [
                         key,
-                        `${key.startsWith('-') ? process.env.FLAGS[key] : that.$translateForPronoun(process.env.FLAGS[key], that.mainPronoun)
-                        }|${process.env.FLAGS[key]}`,
+                        `${key.startsWith('-') ? flag : that.$translateForPronoun(flag, that.mainPronoun)}|${flag}`,
                     ];
                 }
             });
@@ -600,11 +630,11 @@ export default {
         }
     },
     methods: {
-        async save() {
+        async save(): Promise<void> {
             this.saving = true;
             try {
                 await this.$post('/profile/save', {
-                    username: this.$user().username,
+                    username: this.$user()!.username,
 
                     opinions: this.opinions,
                     names: this.names,
@@ -631,12 +661,12 @@ export default {
 
                     propagate: this.propagate,
                 });
-                this.$router.push(`/@${this.$user().username}`);
+                this.$router.push(`/@${this.$user()!.username}`);
             } finally {
                 this.saving = false;
             }
         },
-        normalisePronoun(pronoun) {
+        normalisePronoun(pronoun: string): string | null {
             try {
                 return decodeURIComponent(pronoun
                     .toLowerCase()
@@ -648,39 +678,39 @@ export default {
                 return null;
             }
         },
-        normaliseAndBuildPronoun(pronoun) {
+        normaliseAndBuildPronoun(pronoun: string): Pronoun | null {
             return buildPronoun(pronouns, this.normalisePronoun(pronoun), this.$translator);
         },
-        validatePronoun(pronoun) {
-            pronoun = this.normalisePronoun(pronoun);
-            if (!pronoun) {
+        validatePronoun(pronoun: string): string | null {
+            const normalisedPronoun = this.normalisePronoun(pronoun);
+            if (!normalisedPronoun) {
                 return 'profile.pronounsNotFound';
             }
-            return this.validateAnyPronoun(pronoun) ||
-                    this.$config.pronouns.null && this.$config.pronouns.null.routes && this.$config.pronouns.null.routes.includes(pronoun) ||
-                    this.$config.pronouns.mirror && this.$config.pronouns.mirror.route === pronoun ||
-                    buildPronoun(pronouns, pronoun, this.$translator)
+            return this.validateAnyPronoun(normalisedPronoun) ||
+                    this.$config.pronouns.null && this.$config.pronouns.null.routes && this.$config.pronouns.null.routes.includes(normalisedPronoun) ||
+                    this.$config.pronouns.mirror && this.$config.pronouns.mirror.route === normalisedPronoun ||
+                    buildPronoun(pronouns, normalisedPronoun, this.$translator)
                 ? null
                 : 'profile.pronounsNotFound';
         },
-        validateAnyPronoun(pronoun) {
+        validateAnyPronoun(pronoun: string): boolean {
             const prefix = `${this.$config.pronouns.any}:`;
             return pronoun === this.$config.pronouns.any ||
-                    pronoun.startsWith(prefix) && pronounLibrary.byKey()[pronoun.substring(prefix.length)];
+                    pronoun.startsWith(prefix) && !!pronounLibrary.byKey()[pronoun.substring(prefix.length)];
         },
-        async resetWords() {
+        async resetWords(): Promise<void> {
             await this.$confirm();
 
             this.words = [...defaultWords(this.$config)];
         },
-        propagateChanged(field, checked) {
+        propagateChanged(field: string, checked: boolean): void {
             this.propagate = this.propagate.filter((f) => f !== field);
             if (checked) {
                 this.propagate.push(field);
             }
         },
     },
-};
+});
 </script>
 
 <style lang="scss" scoped>

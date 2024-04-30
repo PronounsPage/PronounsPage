@@ -21,9 +21,11 @@
                     <label for="type" class="required"><T>sources.submit.type</T></label>
                     <select id="type" v-model="form.type" class="form-control" required>
                         <option value=""></option>
-                        <option v-for="t in Object.keys(sourceTypes)" v-if="t !== ''" :value="t">
-                            {{ $t(`sources.type.${t}`) }}
-                        </option>
+                        <template v-for="t in Object.keys(sourceTypes)">
+                            <option v-if="t !== ''" :key="t" :value="t">
+                                {{ $t(`sources.type.${t}`) }}
+                            </option>
+                        </template>
                     </select>
                 </div>
                 <div class="form-group">
@@ -171,12 +173,36 @@
     </div>
 </template>
 
-<script>
+<script lang="ts">
+import Vue from 'vue';
 import { pronounLibrary } from '../src/data.js';
+import type { PronounLibrary } from '../src/classes.ts';
 import { Source } from '../src/classes.ts';
 
-export default {
-    data() {
+interface Data {
+    form: {
+        pronouns: string[],
+        type: string,
+        author: string,
+        title: string,
+        extra: string,
+        year: number | null,
+        fragments: string[],
+        comment: string | null,
+        images: string[],
+        link: string | null,
+        spoiler: boolean,
+        key: string | null,
+        base: string | null,
+    };
+    sourceTypes: typeof Source.TYPES;
+    submitting: boolean;
+    afterSubmit: boolean;
+    pronounLibrary: PronounLibrary;
+}
+
+export default Vue.extend({
+    data(): Data {
         return {
             form: {
                 pronouns: [''],
@@ -184,7 +210,7 @@ export default {
                 author: '',
                 title: '',
                 extra: '',
-                year: '',
+                year: null,
                 fragments: [],
                 comment: '',
                 images: [],
@@ -203,7 +229,7 @@ export default {
         };
     },
     methods: {
-        async submit() {
+        async submit(): Promise<void> {
             this.submitting = true;
             try {
                 await this.$post('/sources/submit', this.form);
@@ -215,7 +241,7 @@ export default {
                     author: '',
                     title: '',
                     extra: '',
-                    year: '',
+                    year: null,
                     fragments: [],
                     comment: '',
                     images: [],
@@ -228,7 +254,7 @@ export default {
                 this.submitting = false;
             }
         },
-        edit(source) {
+        edit(source: Source): void {
             this.form = {
                 pronouns: source.pronouns,
                 type: source.type,
@@ -248,5 +274,5 @@ export default {
             this.$el.scrollIntoView();
         },
     },
-};
+});
 </script>

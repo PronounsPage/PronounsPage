@@ -210,10 +210,9 @@
                 @{{ username }}
             </h2>
 
-            <div v-if="Object.keys(user.profiles).length" class="list-group">
+            <div v-if="allProfiles.length" class="list-group">
                 <LocaleLink
-                    v-for="(options, locale) in $locales"
-                    v-if="user.profiles[locale] !== undefined"
+                    v-for="(options, locale) in allProfiles"
                     :key="locale"
                     :locale="locale"
                     :link="`/@${username}`"
@@ -256,11 +255,10 @@
 <script>
 import { longtimeCookieSetting } from '../src/cookieSettings.ts';
 import { head, sleep } from '../src/helpers.ts';
-import opinions from '../src/opinions.js';
-import mainPronoun from '../plugins/mainPronoun.js';
+import opinions from '../src/opinions.ts';
+import mainPronoun from '../plugins/mainPronoun.ts';
 
-export default {
-    mixins: [mainPronoun],
+export default mainPronoun.extend({
     async asyncData({ app, route }) {
         return {
             user: await app.$axios.$get(`/profile/get/${encodeURIComponent(route.params.pathMatch)}?version=2&props=pronouns,flags,opinions&lprops[${app.context.env.LOCALE}]=all`),
@@ -306,6 +304,11 @@ export default {
             }
 
             return null;
+        },
+        allProfiles() {
+            return Object.fromEntries(Object.entries(this.$locales).filter((locale) => {
+                return this.user.profiles[locale] !== undefined;
+            }));
         },
         username() {
             const base = this.$route.params.pathMatch;
@@ -400,7 +403,7 @@ export default {
             setTimeout(() => window.location.reload(), 500);
         },
     },
-};
+});
 </script>
 
 <style lang="scss" scoped>

@@ -39,7 +39,7 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr v-for="logEntry in logEntries" v-if="categoryFilter === null || logEntry.event.startsWith(`${categoryFilter}/`)">
+                        <tr v-for="logEntry in visibleLogEntries">
                             <th>
                                 {{ $datetime($ulidTime(logEntry.id)) }}
                             </th>
@@ -93,6 +93,11 @@ export default {
         });
     },
     computed: {
+        visibleLogEntries() {
+            return this.logEntries.filter((logEntry) => {
+                return this.categoryFilter === null || logEntry.event.startsWith(`${this.categoryFilter}/`);
+            });
+        },
         categories() {
             return new Set(this.logEntries.map((e) => e.event.split('/')[0]));
         },

@@ -321,18 +321,18 @@ describe('building generated pronouns from commas', () => {
         ));
     });
     test('fails when too few parts are given', () => {
-        expect(buildPronoun(pronouns, 'ae, translator,aer,aer,aers,aerself', translator)).toBeNull();
+        expect(buildPronoun(pronouns, 'ae,aer,aer,aers,aerself', translator)).toBeNull();
     });
     test('fails when many few parts are given', () => {
-        expect(buildPronoun(pronouns, 'ae, translator,aer,aer,aers,aerself,aersing,0,', translator)).toBeNull();
+        expect(buildPronoun(pronouns, 'ae,aer,aer,aers,aerself,aersing,0,', translator)).toBeNull();
     });
     test('fails when base pronoun is unknown', () => {
-        expect(buildPronoun(pronouns, 's/he, translator,!2,aers,!2,', translator)).toBeNull();
+        expect(buildPronoun(pronouns, 's/he,!2,aers,!2,', translator)).toBeNull();
     });
 });
 
-describe('builds interchangable pronouns from ampersand', () => {
-    test('two interchangable pronouns', () => {
+describe('builds interchangeable pronouns from ampersand', () => {
+    test('two interchangeable pronouns', () => {
         const actual = expect(buildPronoun(pronouns, 'he&she', translator));
         actual.toBeDefined();
         actual.toEqual(new Pronoun(
@@ -353,7 +353,7 @@ describe('builds interchangable pronouns from ampersand', () => {
             false,
         ));
     });
-    test('three interchangable pronouns', () => {
+    test('three interchangeable pronouns', () => {
         const actual = expect(buildPronoun(pronouns, 'he&she&they', translator));
         actual.toBeDefined();
         actual.toEqual(new Pronoun(

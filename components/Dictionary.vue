@@ -13,17 +13,17 @@
                     <Icon v="filter" />
                 </span>
                 <input ref="filter" v-model="filter" class="form-control border-primary" :placeholder="$t('crud.filterLong')">
-                <button v-if="filter" class="btn btn-outline-danger" @click="filter = ''; $refs.filter.focus()">
+                <button v-if="filter" class="btn btn-outline-danger" @click="filter = ''; $tRefs.filter?.focus()">
                     <Icon v="times" />
                 </button>
-                <button class="btn btn-success" @click="$refs.form.$el.scrollIntoView({ block: 'center' })">
+                <button class="btn btn-success" @click="$tRefs.form?.$el.scrollIntoView({ block: 'center' })">
                     <Icon v="plus-circle" />
                     <T>nouns.submit.action</T>
                 </button>
             </div>
         </section>
 
-        <Table ref="dictionarytable" :data="visibleNouns()" :columns="3" :marked="(el) => !el.approved" fixed>
+        <Table ref="dictionarytable" :data="visibleNouns()" :columns="3" :marked="/* @ts-ignore */ (el) => !el.approved" fixed>
             <template #header>
                 <th class="text-nowrap">
                     <Icon v="mars" />
@@ -160,23 +160,39 @@
     </Loading>
 </template>
 
-<script>
+<script lang="ts">
 import { Noun } from '../src/classes.ts';
 import { buildDict } from '../src/helpers.ts';
-import hash from '../plugins/hash.js';
+import hash from '../plugins/hash.ts';
+import type { NounRaw } from '../src/classes.ts';
+import type NounSubmitForm from './NounSubmitForm.vue';
+import type Table from './Table.vue';
 
-export default {
-    mixins: [hash],
+interface Refs {
+    filter: HTMLInputElement | undefined;
+    dictionarytable: InstanceType<typeof Table> | undefined;
+    form: InstanceType<typeof NounSubmitForm> | undefined;
+}
+
+interface Data {
+    filter: string;
+    nounsRaw: NounRaw[] | undefined;
+}
+
+export default hash.extend({
     props: {
         load: { type: Boolean },
     },
-    data() {
+    data(): Data {
         return {
             filter: '',
             nounsRaw: undefined,
         };
     },
     computed: {
+        $tRefs(): Refs {
+            return this.$refs as unknown as Refs;
+        },
         nouns() {
             if (this.nounsRaw === undefined) {
                 return {};
@@ -185,7 +201,7 @@ export default {
             const locale = this.$config.locale;
 
             return buildDict(function* (that) {
-                const sorted = that.nounsRaw.sort((a, b) => {
+                const sorted = that.nounsRaw!.sort((a, b) => {
                     if (a.approved && !b.approved) {
                         return 1;
                     }
@@ -202,10 +218,10 @@ export default {
     },
     watch: {
         filter() {
-            this.setHash(this.$config.nouns.hashNamespace || '', this.filter);
-            if (this.$refs.dictionarytable) {
-                this.$refs.dictionarytable.reset();
-                this.$refs.dictionarytable.focus();
+            this.setHash('', this.filter);
+            if (this.$tRefs.dictionarytable) {
+                this.$tRefs.dictionarytable.reset();
+                this.$tRefs.dictionarytable.focus();
             }
         },
     },
@@ -215,30 +231,30 @@ export default {
         }
     },
     methods: {
-        async loadNouns() {
+        async loadNouns(): Promise<void> {
             if (this.nounsRaw !== undefined) {
                 return;
             }
             this.nounsRaw = await this.$axios.$get('/nouns');
         },
-        async setFilter(filter) {
+        async setFilter(filter: string): Promise<void> {
             this.filter = filter;
             await this.loadNouns();
             if (filter) {
                 this.focus();
             }
         },
-        focus() {
-            this.$el.focus();
+        focus(): void {
+            (this.$el as HTMLElement).focus();
             this.$el.scrollIntoView();
             setTimeout((_) => {
                 this.$el.scrollIntoView();
             }, 1000);
         },
-        edit(noun) {
-            this.$refs.form.edit(noun);
+        edit(noun: Noun): void {
+            this.$tRefs.form?.edit(noun);
         },
-        async approve(noun) {
+        async approve(noun: Noun): Promise<void> {
             await this.$post(`/nouns/approve/${noun.id}`);
             if (noun.base) {
                 delete this.nouns[noun.base];
@@ -247,12 +263,12 @@ export default {
             noun.base = null;
             this.$forceUpdate();
         },
-        async hide(noun) {
+        async hide(noun: Noun): Promise<void> {
             await this.$post(`/nouns/hide/${noun.id}`);
             noun.approved = false;
             this.$forceUpdate();
         },
-        async remove(noun) {
+        async remove(noun: Noun): Promise<void> {
             await this.$confirm(this.$t('crud.removeConfirm'), 'danger');
 
             await this.$post(`/nouns/remove/${noun.id}`);
@@ -261,17 +277,17 @@ export default {
         },
 
         // those must be methods, not computed, because when modified, they don't get updated in the view for some reason
-        visibleNouns() {
+        visibleNouns(): Noun[] {
             return Object.values(this.nouns).filter((n) => n.matches(this.filter));
         },
-        nounsCountApproved() {
+        nounsCountApproved(): number {
             return Object.values(this.nouns).filter((n) => n.approved).length;
         },
-        nounsCountPending() {
+        nounsCountPending(): number {
             return Object.values(this.nouns).filter((n) => !n.approved).length;
         },
     },
-};
+});
 </script>
 
 <style lang="scss">

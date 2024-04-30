@@ -97,9 +97,27 @@
     </section>
 </template>
 
-<script>
-export default {
-    data() {
+<script lang="ts">
+import Vue from 'vue';
+import type { InclusiveEntry } from '../src/classes.ts';
+
+interface Data {
+    form: {
+        insteadOf: string[];
+        say: string[];
+        because: string;
+        categories: string[];
+        links: string[];
+        clarification: string | null;
+        base: string | null;
+    };
+    submitting: boolean;
+    afterSubmit: boolean;
+    clarification: boolean;
+}
+
+export default Vue.extend({
+    data(): Data {
         return {
             form: {
                 insteadOf: [''],
@@ -127,7 +145,7 @@ export default {
         },
     },
     methods: {
-        async submit() {
+        async submit(): Promise<void> {
             this.submitting = true;
             try {
                 await this.$post('/inclusive/submit', this.form);
@@ -146,7 +164,7 @@ export default {
                 this.submitting = false;
             }
         },
-        edit(word) {
+        edit(word: InclusiveEntry): void {
             this.form = {
                 insteadOf: word.insteadOf,
                 say: word.say,
@@ -161,5 +179,5 @@ export default {
             this.$el.scrollIntoView();
         },
     },
-};
+});
 </script>

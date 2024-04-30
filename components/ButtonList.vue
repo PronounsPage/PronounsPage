@@ -8,16 +8,22 @@
             class="list-inline border rounded drop-empty px-3 py-2"
             @end="$emit('input', iVal)"
         >
-            <li v-for="val in iVal" v-if="options[val]" :key="val" class="list-inline-item py-1">
-                <a href="#" class="badge bg-light text-dark border p-2" @click.prevent="$emit('input', iVal.filter(v => v !== val))">
-                    <slot :v="val" :desc="options[val]">
-                        {{ val }}
-                    </slot>
-                    <span class="text-danger">
-                        <Icon v="times" />
-                    </span>
-                </a>
-            </li>
+            <template v-for="val in iVal">
+                <li v-if="options[val]" :key="val" class="list-inline-item py-1">
+                    <a
+                        href="#"
+                        class="badge bg-light text-dark border p-2"
+                        @click.prevent="$emit('input', iVal.filter(v => v !== val))"
+                    >
+                        <slot :v="val" :desc="options[val]">
+                            {{ val }}
+                        </slot>
+                        <span class="text-danger">
+                            <Icon v="times" />
+                        </span>
+                    </a>
+                </li>
+            </template>
         </draggable>
         <div class="input-group py-1">
             <input v-model="search" class="form-control" :placeholder="$t('crud.search')">
@@ -41,7 +47,7 @@
             :group="ulid"
             @end="$emit('input', iVal)"
         >
-            <li v-for="val in remainingOptions" v-if="all && !search || search && options[val].toLowerCase().includes(search.toLowerCase())" :key="val" class="list-inline-item py-1">
+            <li v-for="val in visibleRemainingOptions" :key="val" class="list-inline-item py-1">
                 <a href="#" class="badge bg-light text-dark p-2" @click.prevent="$emit('input', [...iVal, val])">
                     <slot :v="val" :desc="options[val]">
                         {{ val }}
@@ -55,26 +61,41 @@
     </div>
 </template>
 
-<script>
+<script lang="ts">
+import type { PropType } from 'vue';
+import Vue from 'vue';
 import draggable from 'vuedraggable';
 import { ulid } from 'ulid';
 
-export default {
+export default Vue.extend({
     components: {
         draggable,
     },
     props: {
-        value: {},
-        options: {},
+        value: { required: true, type: Array as PropType<string[]> },
+        options: { required: true, type: Object as PropType<Record<string, string>> },
     },
     data() {
         return {
             iVal: this.value,
-            remainingOptions: this.buildRemainingOptions(),
+            remainingOptions: [] as string[],
             ulid: ulid(),
             search: '',
             all: false,
         };
+    },
+    computed: {
+        visibleRemainingOptions(): string[] {
+            if (this.search) {
+                return this.remainingOptions.filter((val) => {
+                    return this.options[val].toLowerCase().includes(this.search.toLowerCase());
+                });
+            } else if (this.all) {
+                return this.remainingOptions;
+            } else {
+                return [];
+            }
+        },
     },
     watch: {
         value() {
@@ -83,12 +104,15 @@ export default {
             this.search = '';
         },
     },
+    created() {
+        this.remainingOptions = this.buildRemainingOptions();
+    },
     methods: {
-        buildRemainingOptions() {
+        buildRemainingOptions(): string[] {
             return Object.keys(this.options).filter((o) => !this.value.includes(o));
         },
     },
-};
+});
 </script>
 
 

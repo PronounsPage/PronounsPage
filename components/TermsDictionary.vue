@@ -13,10 +13,10 @@
                     <Icon v="filter" />
                 </span>
                 <input ref="filter" v-model="filter" class="form-control border-primary" :placeholder="$t('crud.filterLong')">
-                <button v-if="filter" class="btn btn-outline-danger" @click="filter = ''; $refs.filter.focus()">
+                <button v-if="filter" class="btn btn-outline-danger" @click="filter = ''; $tRefs.filter?.focus()">
                     <Icon v="times" />
                 </button>
-                <button class="btn btn-success" @click="$refs.form.$el.scrollIntoView({ block: 'center' })">
+                <button class="btn btn-success" @click="$tRefs.form?.$el.scrollIntoView({ block: 'center' })">
                     <Icon v="plus-circle" />
                     <T>nouns.submit.action</T>
                 </button>
@@ -32,7 +32,7 @@
             </div>
         </section>
 
-        <Table ref="dictionarytable" :data="visibleEntries()" :columns="1" fixed :marked="(el) => !el.approved">
+        <Table ref="dictionarytable" :data="visibleEntries()" :columns="1" fixed :marked="/*@ts-ignore*/ (el) => !el.approved">
             <template #header>
                 <th class="cell-wide"></th>
                 <th></th>
@@ -124,33 +124,44 @@
     </Loading>
 </template>
 
-<script>
+<script lang="ts">
+import type { TermsEntryRaw } from '../src/classes.ts';
 import { TermsEntry } from '../src/classes.ts';
 import { buildDict, clearUrl, clearLinkedText } from '../src/helpers.ts';
-import hash from '../plugins/hash.js';
+import hash from '../plugins/hash.ts';
 import { calendar } from '../src/calendar/calendar.js';
+import type TermsSubmitForm from './TermsSubmitForm.vue';
+import type Table from './Table.vue';
 
-export default {
-    mixins: [hash],
+interface Refs {
+    filter: HTMLInputElement | undefined;
+    dictionarytable: InstanceType<typeof Table> | undefined;
+    form: InstanceType<typeof TermsSubmitForm> | undefined;
+}
+
+export default hash.extend({
     props: {
         load: { type: Boolean },
     },
     data() {
         return {
             filter: '',
-            entriesRaw: undefined,
+            entriesRaw: undefined as TermsEntryRaw[] | undefined,
             clearUrl,
             year: calendar.getCurrentYear(),
         };
     },
     computed: {
-        entries() {
+        $tRefs(): Refs {
+            return this.$refs as unknown as Refs;
+        },
+        entries(): Record<string, TermsEntry> {
             if (this.entriesRaw === undefined) {
                 return {};
             }
 
             return buildDict(function* (that) {
-                const sorted = that.entriesRaw.sort((a, b) => {
+                const sorted = that.entriesRaw!.sort((a, b) => {
                     if (a.approved && !b.approved) {
                         return 1;
                     }
@@ -167,10 +178,10 @@ export default {
     },
     watch: {
         filter() {
-            this.setHash(this.$config.terminology.hashNamespace || '', this.filter);
-            if (this.$refs.dictionarytable) {
-                this.$refs.dictionarytable.reset();
-                this.$refs.dictionarytable.focus();
+            this.setHash('', this.filter);
+            if (this.$tRefs.dictionarytable) {
+                this.$tRefs.dictionarytable.reset();
+                this.$tRefs.dictionarytable.focus();
             }
         },
     },
@@ -180,30 +191,30 @@ export default {
         }
     },
     methods: {
-        async loadEntries() {
+        async loadEntries(): Promise<void> {
             if (this.entriesRaw !== undefined) {
                 return;
             }
             this.entriesRaw = await this.$axios.$get('/terms');
         },
-        async setFilter(filter) {
+        async setFilter(filter: string): Promise<void> {
             this.filter = filter;
             await this.loadEntries();
             if (filter) {
                 this.focus();
             }
         },
-        focus() {
-            this.$el.focus();
+        focus(): void {
+            (this.$el as HTMLElement).focus();
             this.$el.scrollIntoView();
             setTimeout((_) => {
                 this.$el.scrollIntoView();
             }, 1000);
         },
-        edit(entry) {
-            this.$refs.form.edit(entry);
+        edit(entry: TermsEntry): void {
+            this.$tRefs.form?.edit(entry);
         },
-        async approve(entry) {
+        async approve(entry: TermsEntry): Promise<void> {
             await this.$post(`/terms/approve/${entry.id}`);
             if (entry.base) {
                 delete this.entries[entry.base];
@@ -212,12 +223,12 @@ export default {
             entry.base = null;
             this.$forceUpdate();
         },
-        async hide(entry) {
+        async hide(entry: TermsEntry): Promise<void> {
             await this.$post(`/terms/hide/${entry.id}`);
             entry.approved = false;
             this.$forceUpdate();
         },
-        async remove(entry) {
+        async remove(entry: TermsEntry): Promise<void> {
             await this.$confirm(this.$t('crud.removeConfirm'), 'danger');
 
             await this.$post(`/terms/remove/${entry.id}`);
@@ -226,7 +237,7 @@ export default {
         },
 
         // those must be methods, not computed, because when modified, they don't get updated in the view for some reason
-        visibleEntries() {
+        visibleEntries(): TermsEntry[] {
             const values = Object.values(this.entries).filter((n) => n.matches(this.filter));
             if (this.filter) {
                 return values.sort((a, b) => {
@@ -247,14 +258,14 @@ export default {
             }
             return values;
         },
-        entriesCountApproved() {
+        entriesCountApproved(): number {
             return Object.values(this.entries).filter((n) => n.approved).length;
         },
-        entriesCountPending() {
+        entriesCountPending(): number {
             return Object.values(this.entries).filter((n) => !n.approved).length;
         },
     },
-};
+});
 </script>
 
 <style lang="scss">

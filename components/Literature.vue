@@ -1,5 +1,5 @@
 <template>
-    <div v-if="$config.sources.enabled && Object.keys(sources).length">
+    <div v-if="$config.sources.enabled && Object.keys(visibleSources).length">
         <h2 class="h4">
             <nuxt-link :to="`/${$config.sources.route}`">
                 <Icon v="books" />
@@ -7,7 +7,7 @@
             </nuxt-link>
         </h2>
 
-        <section v-for="(optionSources, option) in sources" v-if="optionSources">
+        <section v-for="(optionSources, option) in visibleSources" :key="option">
             <h3 class="h5">
                 <nuxt-link :to="`/${option}`">
                     <span v-if="option.includes('&')">
@@ -15,8 +15,8 @@
                         <small>({{ option.replace(/&/g, glue) }})</small>
                     </span>
                     <span v-else-if="option && getPronoun(pronouns, option)">
-                        {{ getPronoun(pronouns, option).description }}
-                        <small>({{ getPronoun(pronouns, option).name(glue) }})</small>
+                        {{ getPronoun(pronouns, option)?.description }}
+                        <small>({{ getPronoun(pronouns, option)?.name(glue) }})</small>
                     </span>
                 </nuxt-link>
             </h3>
@@ -26,14 +26,17 @@
     </div>
 </template>
 
-<script>
+<script lang="ts">
+import Vue from 'vue';
 import { pronouns } from '../src/data.js';
 import { getPronoun } from '../src/buildPronoun.ts';
+import type { PropType } from 'vue';
+import type { Source } from '../src/classes.ts';
 
-export default {
+export default Vue.extend({
     props: {
         pronoun: { },
-        sources: { required: true },
+        sources: { required: true, type: Object as PropType<Record<string, Source[]>> },
     },
     data() {
         return {
@@ -42,5 +45,10 @@ export default {
             glue: ` ${this.$t('pronouns.or')} `,
         };
     },
-};
+    computed: {
+        visibleSources(): Record<string, Source[]> {
+            return Object.fromEntries(Object.entries(this.sources).filter(([_, sources]) => sources));
+        },
+    },
+});
 </script>

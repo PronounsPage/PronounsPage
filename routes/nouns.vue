@@ -17,7 +17,7 @@
 
         <NounsExtra>
             <details v-if="$config.nouns.collapsable" ref="dictionarywrapper" class="border mb-3">
-                <summary class="bg-light p-3" @click="$refs.collapsabledictionary.loadNouns()">
+                <summary class="bg-light p-3" @click="$tRefs.collapsabledictionary?.loadNouns()">
                     <h4 class="h5 d-inline">
                         <Icon v="book" />
                         <T>nouns.dictionary</T>
@@ -32,34 +32,41 @@
     </Page>
 </template>
 
-<script>
+<script lang="ts">
 import { head } from '../src/helpers.ts';
 import NounsNav from '../data/nouns/NounsNav.vue';
 import NounsExtra from '../data/nouns/NounsExtra.vue';
-import hash from '../plugins/hash.js';
+import hash from '../plugins/hash.ts';
+import type Dictionary from '../components/Dictionary.vue';
 
-export default {
+interface Refs {
+    dictionarywrapper: HTMLDetailsElement | undefined;
+    collapsabledictionary: InstanceType<typeof Dictionary> | undefined;
+    dictionary: InstanceType<typeof Dictionary> | undefined;
+}
+
+export default hash.extend({
     components: { NounsNav, NounsExtra },
-    mixins: [hash],
     head() {
         return head({
             title: this.$t('nouns.headerLonger'),
             description: this.$t('nouns.description'),
         });
     },
+    computed: {
+        $tRefs(): Refs {
+            return this.$refs as unknown as Refs;
+        },
+    },
     mounted() {
         this.handleHash(this.$config.nouns.hashNamespace || '', (filter) => {
-            if (this.$refs.dictionarywrapper) {
-                this.$refs.dictionarywrapper.open = true;
-                if (this.$refs.collapsabledictionary) {
-                    this.$refs.collapsabledictionary.setFilter(filter);
-                }
+            if (this.$tRefs.dictionarywrapper) {
+                this.$tRefs.dictionarywrapper.open = true;
+                this.$tRefs.collapsabledictionary?.setFilter(filter);
             } else {
-                if (this.$refs.dictionary) {
-                    this.$refs.dictionary.setFilter(filter);
-                }
+                this.$tRefs.dictionary?.setFilter(filter);
             }
         });
     },
-};
+});
 </script>

@@ -137,17 +137,30 @@
             </h3>
 
             <div class="row">
-                <div v-for="column in profile.words" v-if="column.values.length" class="col-6 col-lg-3">
-                    <h4 v-if="column.header" class="h6">
-                        <Spelling :text="column.header" :markdown="profile.markdown" />
-                    </h4>
+                <template v-for="column in profile.words">
+                    <div v-if="column.values.length" class="col-6 col-lg-3">
+                        <h4 v-if="column.header" class="h6">
+                            <Spelling :text="column.header" :markdown="profile.markdown" />
+                        </h4>
 
-                    <ExpandableList :values="column.values" :limit="16" class="list-unstyled" :is-static="isStatic" :expand="expandLinks">
-                        <template #default="s">
-                            <Opinion :word="s.el.value" :opinion="s.el.opinion" :custom-opinions="profile.opinions" :markdown="profile.markdown" />
-                        </template>
-                    </ExpandableList>
-                </div>
+                        <ExpandableList
+                            :values="column.values"
+                            :limit="16"
+                            class="list-unstyled"
+                            :is-static="isStatic"
+                            :expand="expandLinks"
+                        >
+                            <template #default="s">
+                                <Opinion
+                                    :word="s.el.value"
+                                    :opinion="s.el.opinion"
+                                    :custom-opinions="profile.opinions"
+                                    :markdown="profile.markdown"
+                                />
+                            </template>
+                        </ExpandableList>
+                    </div>
+                </template>
             </div>
         </section>
 
@@ -188,13 +201,12 @@
 </template>
 
 <script>
-import spelling from '../plugins/spelling.js';
-import mainPronoun from '../plugins/mainPronoun.js';
+import spelling from '../plugins/spelling.ts';
+import mainPronoun from '../plugins/mainPronoun.ts';
 import { calendar } from '../src/calendar/calendar.js';
 import { buildImageUrl } from '../src/helpers.ts';
 
-export default {
-    mixins: [spelling, mainPronoun],
+export default spelling.extend(mainPronoun).extend({
     props: {
         user: { required: true },
         profile: { required: true },
@@ -256,7 +268,7 @@ export default {
         },
     },
     methods: { buildImageUrl },
-};
+});
 </script>
 
 <style lang="scss" scoped>

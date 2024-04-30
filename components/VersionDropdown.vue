@@ -26,13 +26,15 @@
             </template>
 
             <template #menu>
-                <li v-for="(options, locale) in $locales" v-if="locale !== $config.locale" :key="locale" class="w-50">
-                    <a :href="options.url" class="dropdown-item">
-                        <LocaleIcon :locale="options" />
-                        {{ options.name }}
-                        <small v-if="options.extra" class="text-muted">({{ options.extra }})</small>
-                    </a>
-                </li>
+                <template v-for="(options, locale) in $locales">
+                    <li v-if="locale !== $config.locale" :key="locale" class="w-50">
+                        <a :href="options.url" class="dropdown-item">
+                            <LocaleIcon :locale="options" />
+                            {{ options.name }}
+                            <small v-if="options.extra" class="text-muted">({{ options.extra }})</small>
+                        </a>
+                    </li>
+                </template>
                 <li class="dropdown-divider"></li>
                 <li class="w-50">
                     <a href="https://pronouns.page" class="dropdown-item small">

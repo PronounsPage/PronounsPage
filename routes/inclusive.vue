@@ -18,22 +18,31 @@
     </Page>
 </template>
 
-<script>
+<script lang="ts">
 import { head } from '../src/helpers.ts';
-import hash from '../plugins/hash.js';
+import hash from '../plugins/hash.ts';
+import type InclusiveDictionary from '../components/InclusiveDictionary.vue';
 
-export default {
-    mixins: [hash],
+interface Refs {
+    inclusivedictionary: InstanceType<typeof InclusiveDictionary> | undefined;
+}
+
+export default hash.extend({
     head() {
         return head({
             title: this.$t('inclusive.headerLong'),
             description: this.$t('inclusive.info')[0],
         });
     },
+    computed: {
+        $tRefs(): Refs {
+            return this.$refs as unknown as Refs;
+        },
+    },
     mounted() {
         this.handleHash(this.$config.inclusive.hashNamespace || '', (filter) => {
-            this.$refs.inclusivedictionary.setFilter(filter);
+            this.$tRefs.inclusivedictionary?.setFilter(filter);
         });
     },
-};
+});
 </script>

@@ -33,9 +33,11 @@
                 </h2>
 
                 <ul>
-                    <li v-for="example in examples" v-if="!example.comprehensive || comprehensive" class="my-1">
-                        <Example :example="example" :pronoun="randomPronounForExample(example)" link />
-                    </li>
+                    <template v-for="example in examples">
+                        <li v-if="!example.comprehensive || comprehensive" class="my-1">
+                            <Example :example="example" :pronoun="randomPronounForExample(example)" link />
+                        </li>
+                    </template>
                 </ul>
             </section>
 

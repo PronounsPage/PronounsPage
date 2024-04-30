@@ -5,7 +5,7 @@
             <T>links.languageVersions</T>
         </h2>
         <ul class="list-unstyled" style="column-count: 2;">
-            <li v-for="(options, locale) in $locales" v-if="locale !== $config.locale" :key="locale" class="mb-1">
+            <li v-for="(options, locale) in otherLocales" :key="locale" class="mb-1">
                 <a :href="options.url">
                     <Icon :v="$config.dir === 'rtl' ? 'long-arrow-left' : 'long-arrow-right'" />
                     <!--<LocaleIcon :locale="options" class="me-1"/>-->
@@ -22,3 +22,16 @@
         </ul>
     </section>
 </template>
+<script lang="ts">
+import Vue from 'vue';
+import type { LocaleDescription } from '../locale/locales.ts';
+
+export default Vue.extend({
+    computed: {
+        otherLocales(): Record<string, LocaleDescription> {
+            const entries = Object.entries(this.$locales).filter(([locale, _]) => locale !== this.$config.locale);
+            return Object.fromEntries(entries);
+        },
+    },
+});
+</script>

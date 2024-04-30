@@ -10,29 +10,33 @@
                 </td>
             </tr>
             <template v-else>
-                <tr v-for="(profiles, username) in circleMentions" v-if="username !== 'null'">
-                    <th>
-                        <LocaleLink :link="`/@${username}`" locale="_">
-                            @{{ username }}
-                        </LocaleLink>
-                    </th>
-                    <td>
-                        <ul>
-                            <li v-for="(relationship, locale) in profiles" v-if="locale && $locales[locale]">
-                                <LocaleLink :link="`/@${username}`" :locale="locale">
-                                    {{ $locales[locale].name }}
-                                </LocaleLink><T>quotation.colon</T>
-                                {{ relationship }}
-                            </li>
-                        </ul>
-                    </td>
-                    <td style="max-width: 4rem">
-                        <button class="btn btn-link btn-sm text-danger" @click="removeSelf(username)">
-                            <Icon v="trash" />
-                            <T>profile.circles.removeSelf.action</T>
-                        </button>
-                    </td>
-                </tr>
+                <template v-for="(profiles, username) in circleMentions">
+                    <tr v-if="username !== 'null'">
+                        <th>
+                            <LocaleLink :link="`/@${username}`" locale="_">
+                                @{{ username }}
+                            </LocaleLink>
+                        </th>
+                        <td>
+                            <ul>
+                                <template v-for="(relationship, locale) in profiles">
+                                    <li v-if="locale && $locales[locale]">
+                                        <LocaleLink :link="`/@${username}`" :locale="locale">
+                                            {{ $locales[locale].name }}
+                                        </LocaleLink><T>quotation.colon</T>
+                                        {{ relationship }}
+                                    </li>
+                                </template>
+                            </ul>
+                        </td>
+                        <td style="max-width: 4rem">
+                            <button class="btn btn-link btn-sm text-danger" @click="removeSelf(username)">
+                                <Icon v="trash" />
+                                <T>profile.circles.removeSelf.action</T>
+                            </button>
+                        </td>
+                    </tr>
+                </template>
             </template>
         </table>
     </Loading>

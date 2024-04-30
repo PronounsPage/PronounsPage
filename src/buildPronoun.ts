@@ -164,7 +164,7 @@ const buildPronounFromSlashes = (config: Config, path: string, translator: Trans
 
 export const buildPronoun = (
     pronouns: Record<string, Pronoun>,
-    path: string,
+    path: string | null,
     translator: Translator,
 ): Pronoun | null => {
     const config = global.config || process.env.CONFIG;

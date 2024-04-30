@@ -1,17 +1,16 @@
-<script>
-import spelling from '../plugins/spelling.js';
+<script lang="ts">
+import spelling from '../plugins/spelling.ts';
 import { escapeHtml } from '../src/helpers.ts';
 import { safeInlineMarkdown } from '../src/simpleMarkdown.js';
 
-export default {
-    mixins: [spelling],
+export default spelling.extend({
     props: {
-        text: { required: true },
+        text: { default: '', type: String },
         escape: { type: Boolean },
         markdown: { type: Boolean },
     },
     render(h) {
-        let text = this.text || '';
+        let text = this.text;
         text = text.replace('<script', '');
         if (this.escape) {
             text = escapeHtml(text);
@@ -22,5 +21,5 @@ export default {
 
         return h('span', { domProps: { innerHTML: this.handleSpelling(text) } });
     },
-};
+});
 </script>

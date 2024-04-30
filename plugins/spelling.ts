@@ -1,17 +1,24 @@
+import Vue from 'vue';
 import { mapState } from 'vuex';
 import zhConverter from 'zh_cn_zh_tw';
 import futurus from 'avris-futurus';
 import { longtimeCookieSetting } from '../src/cookieSettings.ts';
 import { escapeHtml } from '../src/helpers.ts';
 
-export default {
+declare global {
+    interface Window {
+        toShavian?(text: string): string;
+    }
+}
+
+export default Vue.extend({
     computed: {
         ...mapState([
             'spelling',
         ]),
     },
     methods: {
-        handleSpelling(str) {
+        handleSpelling(str: string): string {
             if (this.$config.locale === 'zh' && this.spelling === 'simplified') {
                 return zhConverter.convertToSimplifiedChinese(str);
             }
@@ -31,7 +38,7 @@ export default {
                         return htmlTag;
                     }
 
-                    return window.toShavian(text);
+                    return window.toShavian!(text);
                 });
 
                 return `<span class="shavian">${shavian}</span>`;
@@ -43,7 +50,7 @@ export default {
 
             return str;
         },
-        convertName(name) {
+        convertName(name: string): string {
             if (this.$config.locale === 'tok') {
                 const m = name.match(/^jan (.+?) \(((?:[mnptkswlj]?[iueoa][mn]? ?)+)\)$/i);
                 if (!m) {
@@ -59,9 +66,9 @@ export default {
 
             return escapeHtml(name);
         },
-        setSpelling(spelling) {
+        setSpelling(spelling: string): void {
             this.$store.commit('setSpelling', spelling);
             this.$cookies.set('spelling', this.$store.state.spelling, longtimeCookieSetting);
         },
     },
-};
+});

@@ -59,23 +59,27 @@
                 </h2>
 
                 <ul>
-                    <li v-for="example in examples" v-if="example.requiredMorphemesPresent(selectedPronoun, counter) && (!example.comprehensive || comprehensive)" class="my-1">
-                        <Example :example="example" :pronoun="selectedPronoun" :counter="counter" pronunciation />
-                    </li>
+                    <template v-for="example in examples">
+                        <li
+                            v-if="example.requiredMorphemesPresent(selectedPronoun, counter) && (!example.comprehensive || comprehensive)"
+                            class="my-1"
+                        >
+                            <Example :example="example" :pronoun="selectedPronoun" :counter="counter" pronunciation />
+                        </li>
+                    </template>
                 </ul>
             </section>
 
             <CensusStat type="pronouns" :item="selectedPronoun.name(glue)" colour="info" />
 
             <section v-if="selectedPronoun.history">
-                <template
-                    v-for="part in selectedPronoun.history.replace(/\\@/g, '###').split('@')"
-                    v-if="part !== '__generator__' || !$config.pronouns.disableDisclaimer"
-                >
-                    <div v-if="part === '__generator__'" class="alert alert-warning">
-                        <Icon v="exclamation-triangle" />
-                        <T>pronouns.generated</T>
-                    </div>
+                <template v-for="part in selectedPronoun.history.replace(/\\@/g, '###').split('@')">
+                    <template v-if="part === '__generator__'">
+                        <div v-if="!$config.pronouns.disableDisclaimer" class="alert alert-warning">
+                            <Icon v="exclamation-triangle" />
+                            <T>pronouns.generated</T>
+                        </div>
+                    </template>
                     <div v-else class="alert alert-light">
                         <Icon v="info-circle" />
                         <LinkedText :text="part.replace(/###/g, '@')" noicons />

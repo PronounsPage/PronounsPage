@@ -1,11 +1,21 @@
+import Vue from 'vue';
+
 import { pronounLibrary, pronouns } from '../src/data.js';
 import { buildPronoun } from '../src/buildPronoun.ts';
-import opinions from '../src/opinions.js';
+import opinions from '../src/opinions.ts';
+import type { Pronoun } from '../src/classes.ts';
+import type { Profile } from '../src/profile.ts';
 
-export default {
+export interface PronounOpinion {
+    link: string;
+    pronoun: Pronoun | string;
+    opinion: string;
+}
+
+export default Vue.extend({
     computed: {
-        pronounOpinions() {
-            const pronounOpinions = [];
+        pronounOpinions(this: Vue & { profile: Profile }): PronounOpinion[] {
+            const pronounOpinions: PronounOpinion[] = [];
             if (!this.profile) {
                 return pronounOpinions;
             }
@@ -72,8 +82,8 @@ export default {
             }
             return pronounOpinions;
         },
-        mainPronoun() {
-            if (!this.$config.profile?.flags?.defaultPronoun) {
+        mainPronoun(): Pronoun | null {
+            if (!this.$config.profile.editorEnabled || !this.$config.profile.flags?.defaultPronoun) {
                 return null;
             }
             let mainPronoun = buildPronoun(pronouns, this.$config.profile.flags.defaultPronoun, this.$translator);
@@ -92,4 +102,4 @@ export default {
             return mainPronoun;
         },
     },
-};
+});

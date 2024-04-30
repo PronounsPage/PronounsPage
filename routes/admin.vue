@@ -132,7 +132,7 @@
                 />
             </div>
 
-            <template v-for="({ name, config: localeConfig, url, published }, locale) in allLocales" v-if="$isGranted('panel', locale) && stats[locale]">
+            <template v-for="({ name, config: localeConfig, url, published }, locale) in visibleLocales">
                 <h3>
                     {{ name }}
                     <small v-if="!published" class="text-muted">(not published yet)</small>
@@ -268,6 +268,13 @@ export default {
         return head({
             title: this.$t('admin.header'),
         });
+    },
+    computed: {
+        visibleLocales() {
+            return Object.fromEntries(Object.entries(this.allLocales).filter(([locale, _]) => {
+                return this.$isGranted('panel', locale) && this.stats[locale];
+            }));
+        },
     },
     watch: {
         async adminNotifications() {

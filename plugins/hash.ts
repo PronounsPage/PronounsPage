@@ -1,19 +1,24 @@
-export default {
+import Vue from 'vue';
+
+export default Vue.extend({
     methods: {
-        getHash() {
+        getHash(): string | null {
             if (!process.client) {
                 return null;
             }
 
             return decodeURIComponent(window.location.hash.substr(1).replace(/=$/, ''));
         },
-        handleHash(namespace, callback, checkAnchor = true) {
+        handleHash(namespace: string, callback: (anchor: string) => void, checkAnchor = true): void {
             if (!process.client) {
                 return;
             }
 
-            const doHandle = () => {
+            const doHandle = (): void => {
                 const anchor = this.getHash();
+                if (!anchor) {
+                    return;
+                }
                 const $anchor = document.getElementById(anchor);
                 if (checkAnchor && $anchor) {
                     $anchor.scrollIntoView();
@@ -24,14 +29,14 @@ export default {
                 }
             };
 
-            setTimeout((_) => {
+            setTimeout(() => {
                 doHandle();
                 window.addEventListener('hashchange', function () {
                     doHandle();
                 }, false);
             }, 500);
         },
-        setHash(namespace, value) {
+        setHash(namespace: string, value: string): void {
             if (!process.client) {
                 return;
             }
@@ -54,4 +59,4 @@ export default {
             }
         },
     },
-};
+});

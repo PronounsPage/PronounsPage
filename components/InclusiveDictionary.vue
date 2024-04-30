@@ -13,10 +13,10 @@
                     <Icon v="filter" />
                 </span>
                 <input ref="filter" v-model="filter" class="form-control border-primary" :placeholder="$t('crud.filterLong')">
-                <button v-if="filter" class="btn btn-outline-danger" @click="filter = ''; $refs.filter.focus()">
+                <button v-if="filter" class="btn btn-outline-danger" @click="filter = ''; $tRefs.filter?.focus()">
                     <Icon v="times" />
                 </button>
-                <button class="btn btn-success" @click="$refs.form.$el.scrollIntoView({ block: 'center' })">
+                <button class="btn btn-success" @click="$tRefs.form?.$el.scrollIntoView({ block: 'center' })">
                     <Icon v="plus-circle" />
                     <T>nouns.submit.action</T>
                 </button>
@@ -32,7 +32,7 @@
             </div>
         </section>
 
-        <Table ref="dictionarytable" :data="visibleEntries()" :columns="3" :marked="(el) => !el.approved" fixed>
+        <Table ref="dictionarytable" :data="visibleEntries()" :columns="3" :marked="/* @ts-ignore */ (el) => !el.approved" fixed>
             <template #header>
                 <th class="text-nowrap">
                     <Icon v="comment-times" />
@@ -237,17 +237,31 @@
     </Loading>
 </template>
 
-<script>
+<script lang="ts">
 import { InclusiveEntry } from '../src/classes.ts';
 import { buildDict, clearUrl, clearLinkedText } from '../src/helpers.ts';
-import hash from '../plugins/hash.js';
+import hash from '../plugins/hash.ts';
+import type { InclusiveEntryRaw } from '../src/classes.ts';
+import type InclusiveSubmitForm from './InclusiveSubmitForm.vue';
+import type Table from './Table.vue';
 
-export default {
-    mixins: [hash],
+interface Data {
+    filter: string,
+    entriesRaw: InclusiveEntryRaw[] | undefined,
+    clearUrl: typeof clearUrl,
+}
+
+interface Refs {
+    filter: HTMLInputElement | undefined;
+    dictionarytable: InstanceType<typeof Table> | undefined;
+    form: InstanceType<typeof InclusiveSubmitForm> | undefined;
+}
+
+export default hash.extend({
     props: {
         load: { type: Boolean },
     },
-    data() {
+    data(): Data {
         return {
             filter: '',
             entriesRaw: undefined,
@@ -255,13 +269,16 @@ export default {
         };
     },
     computed: {
+        $tRefs(): Refs {
+            return this.$refs as unknown as Refs;
+        },
         entries() {
             if (this.entriesRaw === undefined) {
                 return {};
             }
 
             return buildDict(function* (that) {
-                const sorted = that.entriesRaw.sort((a, b) => {
+                const sorted = that.entriesRaw!.sort((a, b) => {
                     if (a.approved && !b.approved) {
                         return 1;
                     }
@@ -278,10 +295,10 @@ export default {
     },
     watch: {
         filter() {
-            this.setHash(this.$config.inclusive.hashNamespace || '', this.filter);
-            if (this.$refs.dictionarytable) {
-                this.$refs.dictionarytable.reset();
-                this.$refs.dictionarytable.focus();
+            this.setHash('', this.filter);
+            if (this.$tRefs.dictionarytable) {
+                this.$tRefs.dictionarytable.reset();
+                this.$tRefs.dictionarytable.focus();
             }
         },
     },
@@ -291,30 +308,30 @@ export default {
         }
     },
     methods: {
-        async loadEntries() {
+        async loadEntries(): Promise<void> {
             if (this.entriesRaw !== undefined) {
                 return;
             }
             this.entriesRaw = await this.$axios.$get('/inclusive');
         },
-        async setFilter(filter) {
+        async setFilter(filter: string): Promise<void> {
             this.filter = filter;
             await this.loadEntries();
             if (filter) {
                 this.focus();
             }
         },
-        focus() {
-            this.$el.focus();
+        focus(): void {
+            (this.$el as HTMLElement).focus();
             this.$el.scrollIntoView();
             setTimeout((_) => {
                 this.$el.scrollIntoView();
             }, 1000);
         },
-        edit(entry) {
-            this.$refs.form.edit(entry);
+        edit(entry: InclusiveEntry) {
+            this.$tRefs.form?.edit(entry);
         },
-        async approve(entry) {
+        async approve(entry: InclusiveEntry): Promise<void> {
             await this.$post(`/inclusive/approve/${entry.id}`);
             if (entry.base) {
                 delete this.entries[entry.base];
@@ -323,12 +340,12 @@ export default {
             entry.base = null;
             this.$forceUpdate();
         },
-        async hide(entry) {
+        async hide(entry: InclusiveEntry): Promise<void> {
             await this.$post(`/inclusive/hide/${entry.id}`);
             entry.approved = false;
             this.$forceUpdate();
         },
-        async remove(entry) {
+        async remove(entry: InclusiveEntry): Promise<void> {
             await this.$confirm(this.$t('crud.removeConfirm'), 'danger');
 
             await this.$post(`/inclusive/remove/${entry.id}`);
@@ -337,17 +354,17 @@ export default {
         },
 
         // those must be methods, not computed, because when modified, they don't get updated in the view for some reason
-        visibleEntries() {
+        visibleEntries(): InclusiveEntry[] {
             return Object.values(this.entries).filter((n) => n.matches(this.filter));
         },
-        entriesCountApproved() {
+        entriesCountApproved(): number {
             return Object.values(this.entries).filter((n) => n.approved).length;
         },
-        entriesCountPending() {
+        entriesCountPending(): number {
             return Object.values(this.entries).filter((n) => !n.approved).length;
         },
     },
-};
+});
 </script>
 
 <style lang="scss">

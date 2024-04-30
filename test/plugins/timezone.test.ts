@@ -1,15 +1,26 @@
+/**
+ * @jest-environment jsdom
+ */
+
 import { beforeAll, describe, expect, jest, test } from '@jest/globals';
+import { mount } from '@vue/test-utils';
 import { DateTime } from 'luxon';
 
-import timezone from '../../plugins/timezone.js';
+import timezone from '../../plugins/timezone.ts';
 
 describe('timezone info', () => {
+    const wrapper = mount(timezone, {
+        render(h) {
+            return h('span');
+        },
+    });
+
     beforeAll(() => {
         jest.spyOn(DateTime, 'local').mockReturnValue(DateTime.fromISO('2024-01-01T10:00:00'));
     });
 
     test('for known timezone displays offset', () => {
-        const timezoneInfo = timezone.methods.getTimezoneInfo('America/New_York');
+        const timezoneInfo = wrapper.vm.getTimezoneInfo('America/New_York');
         expect(timezoneInfo).toEqual({
             area: 'America',
             displayLocation: 'New York',
@@ -23,7 +34,7 @@ describe('timezone info', () => {
         });
     });
     test('for known wrongly named timezone uses correct name', () => {
-        const timezoneInfo = timezone.methods.getTimezoneInfo('Europe/Kiev');
+        const timezoneInfo = wrapper.vm.getTimezoneInfo('Europe/Kiev');
         expect(timezoneInfo).toEqual({
             area: 'Europe',
             displayLocation: 'Kyiv',
@@ -37,7 +48,7 @@ describe('timezone info', () => {
         });
     });
     test('for unknown timezone returns null', () => {
-        const timezoneInfo = timezone.methods.getTimezoneInfo('Etc/Unknown');
+        const timezoneInfo = wrapper.vm.getTimezoneInfo('Etc/Unknown');
         expect(timezoneInfo).toBeNull();
     });
 });

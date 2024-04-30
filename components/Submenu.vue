@@ -1,9 +1,8 @@
 <template>
-    <section v-if="visibleLinksCount" class="mt-4 mt-lg-0 d-print-none">
+    <section v-if="visibleLinks.length" class="mt-4 mt-lg-0 d-print-none">
         <div class="d-none d-md-inline-flex btn-group btn-block mb-2 w-100">
             <router-link
-                v-for="{ name, icon, iconInverse, route, routesExtra, condition } in links"
-                v-if="condition === undefined || condition === true"
+                v-for="{ name, icon, iconInverse, route, routesExtra } in visibleLinks"
                 :key="name"
                 :to="buildRoute(route)"
                 :class="['btn', isActiveRoute(route, routesExtra) ? 'btn-primary' : 'btn-outline-primary']"
@@ -14,8 +13,7 @@
         </div>
         <div class="d-block-force d-md-none btn-group-vertical btn-block mb-2 w-100">
             <router-link
-                v-for="{ name, icon, iconInverse, route, routesExtra, condition } in links"
-                v-if="condition === undefined || condition === true"
+                v-for="{ name, icon, iconInverse, route, routesExtra } in visibleLinks"
                 :key="name"
                 :to="buildRoute(route)"
                 :class="['btn', isActiveRoute(route, routesExtra) ? 'btn-primary' : 'btn-outline-primary']"
@@ -35,8 +33,8 @@ export default {
         extraClass: { default: '' },
     },
     computed: {
-        visibleLinksCount() {
-            return this.links.filter((l) => l.condition === undefined || l.condition === true).length;
+        visibleLinks() {
+            return this.links.filter((l) => l.condition === undefined || l.condition === true);
         },
     },
     methods: {

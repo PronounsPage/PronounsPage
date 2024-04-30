@@ -327,6 +327,7 @@ interface NounsConfig {
      * @default []
      */
     subroutes?: string[];
+    hashNamespace?: string;
     /**
      * whether the dictionary should be collapsed by default
      */
@@ -365,6 +366,7 @@ interface InclusiveConfig {
      * route path for inclusive terms (translated)
      */
     route: string;
+    hashNamespace?: string;
     /**
      * categories for inclusive terms (translated)
      */
@@ -376,6 +378,7 @@ interface TerminologyConfig {
      * route path for terminology (translated)
      */
     route: string;
+    hashNamespace?: string;
     /**
      * whether terminology are published for all users. when `false`, only users with the `terms` role can access
      */
@@ -659,7 +662,7 @@ interface ContactConfig {
     team: Toggable<ContactTeamConfig>;
 }
 
-type ContactAuthor = {
+export type ContactAuthor = {
     footerName: string;
     username: string;
     footerAreas: string;
@@ -726,7 +729,7 @@ interface ProfileEditorConfig {
 
 type ProfileConfig = ({ editorEnabled: true } & ProfileEditorConfig) | { editorEnabled: false };
 
-interface ProfileWords {
+export interface ProfileWords {
     /**
      * short description of the category in the header (translated)
      */

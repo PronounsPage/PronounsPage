@@ -131,10 +131,11 @@
     </section>
 </template>
 
-<script>
+<script class="ts">
+import Vue from 'vue';
 import { nounTemplates, abbreviations } from '../src/data.js';
 
-export default {
+export default Vue.extend({
     data() {
         return {
             form: {
@@ -193,5 +194,5 @@ export default {
             this.$el.scrollIntoView();
         },
     },
-};
+});
 </script>

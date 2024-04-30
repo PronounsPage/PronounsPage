@@ -1,6 +1,7 @@
 import { DateTime, IANAZone } from 'luxon';
+import Vue from 'vue';
 
-const CONTINENT_ICONS = {
+const CONTINENT_ICONS: Record<string, string> = {
     Africa: 'globe-africa',
     America: 'globe-americas',
     Antarctica: 'globe',
@@ -13,16 +14,28 @@ const CONTINENT_ICONS = {
     Pacific: 'globe-asia',
 };
 
-const timezoneOverrides = {
+const timezoneOverrides: Record<string, string> = {
     'Europe/Kiev': 'Europe/Kyiv',
 };
 
-export default {
+export interface TimezoneInfo {
+    timezone: string;
+    area: string;
+    location: string;
+    displayLocation: string;
+    icon: string;
+    offset: number;
+    offsetFormatted: string;
+    short: string;
+    long: string;
+}
+
+export default Vue.extend({
     methods: {
-        detectBrowserTimezone() {
+        detectBrowserTimezone(): string {
             return DateTime.local().zone.name;
         },
-        getTimezoneInfo(timezone) {
+        getTimezoneInfo(timezone: string | null): TimezoneInfo | null {
             if (!timezone) {
                 return null;
             }
@@ -44,13 +57,14 @@ export default {
                 displayLocation,
                 icon: CONTINENT_ICONS[area],
                 offset: dt.offset,
+                // @ts-expect-error: DateTime.ts: number not in typings but in code (probably version mismatch)
                 offsetFormatted: tz.formatOffset(dt.ts, 'short'),
                 short: dt.offsetNameShort,
                 long: dt.offsetNameLong,
             };
         },
-        timezoneDisplayName(tz) {
-            return timezoneOverrides[tz] || tz;
+        timezoneDisplayName(timezone: string): string {
+            return timezoneOverrides[timezone] || timezone;
         },
     },
-};
+});

@@ -1,17 +1,17 @@
 <template>
     <div>
         <ul class="list-inline small text-muted text-center mx-4">
-            <li v-for="(opinion, key) in opinions" v-if="!used || used.has(key)" class="list-inline-item">
+            <li v-for="(opinion, key) in usedPredefinedOpinions" :key="key" class="list-inline-item">
                 <Icon :v="opinion.icon" />
                 =
                 <T>profile.opinion.{{ key }}</T>
             </li>
         </ul>
-        <ul v-if="Object.keys(custom).length > 0" class="list-inline small text-muted text-center mx-4">
+        <ul v-if="Object.keys(usedCustomOpinions).length > 0" class="list-inline small text-muted text-center mx-4">
             <li class="list-inline-item">
                 <T>profile.opinions.custom</T>
             </li>
-            <li v-for="(opinion, key) in custom" v-if="!used || used.has(key)" class="list-inline-item">
+            <li v-for="(opinion, key) in usedCustomOpinions" :key="key" class="list-inline-item">
                 <Icon :v="opinion.icon" />
                 =
                 {{ opinion.description }}
@@ -20,20 +20,34 @@
     </div>
 </template>
 
-<script>
-import opinions from '../src/opinions.js';
+<script lang="ts">
+import Vue from 'vue';
+import opinions from '../src/opinions.ts';
+import type { PropType } from 'vue';
+import type { Opinion } from '../src/opinions.ts';
 
-export default {
+export default Vue.extend({
     props: {
-        custom: { default: () => {
-            return {};
-        } },
-        used: {},
+        custom: {
+            default: () => {
+                return {};
+            },
+            type: Object as PropType<Record<string, Opinion>>,
+        },
+        used: {
+            default: () => {
+                return new Set();
+            },
+            type: Set as PropType<Set<string>>,
+        },
     },
-    data() {
-        return {
-            opinions,
-        };
+    computed: {
+        usedPredefinedOpinions(): Record<string, Opinion> {
+            return Object.fromEntries(Object.entries(opinions).filter(([key, _]) => this.used.has(key)));
+        },
+        usedCustomOpinions(): Record<string, Opinion> {
+            return Object.fromEntries(Object.entries<Opinion>(this.custom).filter(([key, _]) => this.used.has(key)));
+        },
     },
-};
+});
 </script>
