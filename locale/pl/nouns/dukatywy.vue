@@ -259,7 +259,7 @@ export default {
     data() {
         return {
             dukajNouns: [
-                new Noun({
+                new Noun(this.$config, {
                     id: 'astronauta',
                     masc: 'astronauta',
                     fem: 'astronautka',
@@ -269,7 +269,7 @@ export default {
                     neutrPl: 'astronauty',
                     declension: dukajDeclension,
                 }),
-                new Noun({
+                new Noun(this.$config, {
                     id: 'przyjaciel',
                     masc: 'przyjaciel',
                     fem: 'przyjaciółka',
@@ -279,7 +279,7 @@ export default {
                     neutrPl: 'przyjacioły',
                     declension: dukajDeclension,
                 }),
-                new Noun({
+                new Noun(this.$config, {
                     id: 'twórca',
                     masc: 'twórca',
                     fem: 'twórczyni',
@@ -289,7 +289,7 @@ export default {
                     neutrPl: 'twórcy',
                     declension: dukajDeclension,
                 }),
-                new Noun({
+                new Noun(this.$config, {
                     id: 'radny',
                     masc: 'radny',
                     fem: 'radna',
@@ -299,7 +299,7 @@ export default {
                     neutrPl: 'radny',
                     declension: dukajAdjectiveDeclension,
                 }),
-                new Noun({
+                new Noun(this.$config, {
                     id: 'jegomość',
                     masc: 'jegomość',
                     fem: 'jejmość',
@@ -406,7 +406,7 @@ export default {
                 result.declension = dukajIDeclension;
             }
 
-            return new Noun(result);
+            return new Noun(this.$config, result);
         },
     },
     async mounted() {

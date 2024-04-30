@@ -88,6 +88,7 @@ router.get('/banner/:pronounName*.png', handleErrorAsync(async (req, res) => {
         const pronoun = buildPronoun(
             parsePronouns(loadTsv(`${__dirname}/../../data/pronouns/pronouns.tsv`)),
             pronounName,
+            global.config,
             translator,
         );
 

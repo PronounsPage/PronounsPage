@@ -218,7 +218,7 @@ export default spelling.extend(mainPronoun).extend({
         return {
             allFlags: process.env.FLAGS,
             glue: ` ${this.$t('pronouns.or')} `,
-            minAge: parseInt(process.env.MIN_AGE),
+            minAge: this.$config.ageLimit || 13,
             flagsAsterisk: process.env.FLAGS_ASTERISK,
             normaliseUrl: (url) => {
                 try {

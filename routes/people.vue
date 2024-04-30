@@ -41,7 +41,7 @@
 
 <script lang="ts">
 import Vue from 'vue';
-import { people } from '../src/data.js';
+import { people } from '../src/data.ts';
 import { head } from '../src/helpers.ts';
 import { SourceLibrary } from '../src/classes.ts';
 
@@ -64,7 +64,7 @@ export default Vue.extend({
     },
     computed: {
         sourceLibrary() {
-            return new SourceLibrary(this.sources);
+            return new SourceLibrary(this.$config, this.sources);
         },
     },
 });

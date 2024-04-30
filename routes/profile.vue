@@ -261,7 +261,7 @@ import mainPronoun from '../plugins/mainPronoun.ts';
 export default mainPronoun.extend({
     async asyncData({ app, route }) {
         return {
-            user: await app.$axios.$get(`/profile/get/${encodeURIComponent(route.params.pathMatch)}?version=2&props=pronouns,flags,opinions&lprops[${app.context.env.LOCALE}]=all`),
+            user: await app.$axios.$get(`/profile/get/${encodeURIComponent(route.params.pathMatch)}?version=2&props=pronouns,flags,opinions&lprops[${app.$config.locale}]=all`),
         };
     },
     data() {

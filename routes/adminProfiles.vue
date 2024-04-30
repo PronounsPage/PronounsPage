@@ -27,7 +27,7 @@ import { head } from '../src/helpers.ts';
 export default Vue.extend({
     async asyncData({ app }) {
         return {
-            chart: await app.$axios.$get(`/admin/stats/users-chart/${process.env.LOCALE}`),
+            chart: await app.$axios.$get(`/admin/stats/users-chart/${app.$config.locale}`),
         };
     },
     head() {

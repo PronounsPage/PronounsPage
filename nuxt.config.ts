@@ -37,7 +37,6 @@ const logo = fs.readFileSync(`${__dirname}/static/logo/logo.svg`).toString('utf-
 const versionFile = `${__dirname}/cache/version`;
 const version = fs.existsSync(versionFile) ? fs.readFileSync(versionFile).toString('utf-8') : null;
 
-process.env.LOCALE = locale;
 if (process.env.ENV) {
     process.env.NODE_ENV = process.env.ENV;
 }
@@ -234,10 +233,6 @@ const nuxtConfig: NuxtConfig = {
         config: {
             environment: process.env.NODE_ENV === 'production' ? config.locale : process.env.NODE_ENV!,
             attachStacktrace: true,
-            initialScope(scope) {
-                scope.setTag('locale', process.env.LOCALE);
-                return scope;
-            },
             beforeSend(event) {
                 const denyUrls = [
                     'chrome-extension://',
@@ -369,9 +364,6 @@ const nuxtConfig: NuxtConfig = {
         TITLE: title,
         PUBLIC_KEY: fs.readFileSync(`${__dirname}/keys/public.pem`).toString(),
         // @ts-expect-error: Nuxt checks for string, but object works fine
-        CONFIG: config,
-        LOCALE: config.locale,
-        // @ts-expect-error: Nuxt checks for string, but object works fine
         LOCALES: locales,
         // @ts-expect-error: Nuxt checks for string, but object works fine
         FLAGS: buildFlags(),
@@ -383,8 +375,6 @@ const nuxtConfig: NuxtConfig = {
         TURNSTILE_SITEKEY: process.env.TURNSTILE_SITEKEY!,
         ALL_LOCALES_URLS: process.env.ALL_LOCALES_URLS,
         LOGO: logo,
-        // @ts-expect-error: Nuxt checks for string, but number works fine
-        MIN_AGE: config.ageLimit || 13,
         JSONS: JSON.stringify(jsons),
         PLAUSIBLE_API_HOST: process.env.PLAUSIBLE_API_HOST!,
         HEARTBEAT_LINK: process.env.HEARTBEAT_LINK!,

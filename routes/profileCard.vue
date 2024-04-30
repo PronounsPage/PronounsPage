@@ -19,7 +19,7 @@ export default Vue.extend({
     layout: 'basic',
     async asyncData({ app, route }) {
         return {
-            user: await app.$axios.$get(`/profile/get/${encodeURIComponent(route.params.pathMatch)}?version=2&lprops[${app.context.env.LOCALE}]=all`),
+            user: await app.$axios.$get(`/profile/get/${encodeURIComponent(route.params.pathMatch)}?version=2&lprops[${app.$config.locale}]=all`),
         };
     },
     head() {

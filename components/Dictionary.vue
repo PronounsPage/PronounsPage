@@ -198,7 +198,7 @@ export default hash.extend({
                 return {};
             }
 
-            const locale = this.$config.locale;
+            const config = this.$config;
 
             return buildDict(function* (that) {
                 const sorted = that.nounsRaw!.sort((a, b) => {
@@ -208,10 +208,10 @@ export default hash.extend({
                     if (!a.approved && b.approved) {
                         return -1;
                     }
-                    return a.masc.toLowerCase().localeCompare(b.masc.toLowerCase(), locale);
+                    return a.masc.toLowerCase().localeCompare(b.masc.toLowerCase(), config.locale);
                 });
                 for (const w of sorted) {
-                    yield [w.id, new Noun(w)];
+                    yield [w.id, new Noun(config, w)];
                 }
             }, this);
         },

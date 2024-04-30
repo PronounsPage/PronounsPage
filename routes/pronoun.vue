@@ -122,7 +122,7 @@
 </template>
 
 <script>
-import { examples, pronouns, pronounLibrary } from '../src/data.js';
+import { examples, pronouns, pronounLibrary } from '../src/data.ts';
 import { buildPronoun } from '../src/buildPronoun.ts';
 import { head } from '../src/helpers.ts';
 import GrammarTables from '../data/pronouns/GrammarTables.vue';
@@ -140,7 +140,7 @@ export default {
         const key = this.getPronounKeyFromUrl();
 
         const selectedPronoun = this.$config.pronouns.enabled && key
-            ? buildPronoun(pronouns, key, this.$translator)
+            ? buildPronoun(pronouns, key, this.$config, this.$translator)
             : null;
 
         return {
@@ -192,7 +192,7 @@ export default {
             },
         },
         sourceLibrary() {
-            return new SourceLibrary(this.sources);
+            return new SourceLibrary(this.$config, this.sources);
         },
         groupedSources() {
             let key = this.selectedPronoun.canonicalName;

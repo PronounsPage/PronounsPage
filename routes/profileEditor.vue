@@ -370,10 +370,10 @@
 
 <script lang="ts">
 import { head, buildList, buildDict, isValidLink } from '../src/helpers.ts';
-import { pronouns, pronounLibrary } from '../src/data.js';
+import { pronouns, pronounLibrary } from '../src/data.ts';
 import { buildPronoun } from '../src/buildPronoun.ts';
 import link from '../plugins/link.ts';
-import { minBirthdate, maxBirthdate, formatDate, parseDate } from '../src/birthdate.js';
+import { birthdateRange, formatDate, parseDate } from '../src/birthdate.ts';
 import opinions from '../src/opinions.ts';
 import { calendar } from '../src/calendar/calendar.js';
 import type { Config } from '../locale/config.ts';
@@ -440,7 +440,6 @@ const opinionsToForm = (
 
 const buildProfile = (
     profiles: Record<string, Profile>,
-    currentLocale: string,
     config: Config,
     translator: Translator,
 ): ProfileFormValue => {
@@ -449,7 +448,7 @@ const buildProfile = (
         if (!profiles.hasOwnProperty(locale)) {
             continue;
         }
-        if (locale === currentLocale) {
+        if (locale === config.locale) {
             const profile = profiles[locale];
             return {
                 names: profile.names,
@@ -550,27 +549,22 @@ export default link.extend({
             return {};
         }
 
-        const currentLocale = app.context.env.LOCALE;
-
-        const profiles = (await app.$axios.$get(`/profile/get/${encodeURIComponent(store.state.user.username)}?version=2&props=flags,pronouns,names,age,timezone,links,customFlags,team,opinions,circle&lprops[${currentLocale}]=all`, { headers: {
+        const profiles = (await app.$axios.$get(`/profile/get/${encodeURIComponent(store.state.user.username)}?version=2&props=flags,pronouns,names,age,timezone,links,customFlags,team,opinions,circle&lprops[${app.$config.locale}]=all`, { headers: {
             authorization: `Bearer ${store.state.token}`,
         } })).profiles;
 
-        const profile = buildProfile(profiles, currentLocale, app.$config, app.$translator);
+        const profile = buildProfile(profiles, app.$config, app.$translator);
 
         return {
             ...profile,
             beforeChanges: JSON.parse(JSON.stringify(profile)),
-            otherProfiles: Object.keys(profiles).filter((l) => l !== app.context.env.LOCALE).length,
+            otherProfiles: Object.keys(profiles).filter((locale) => locale !== app.$config.locale).length,
         };
     },
     data() {
         return {
             saving: false,
-            disabledDates: {
-                to: minBirthdate,
-                from: maxBirthdate,
-            },
+            disabledDates: birthdateRange(this.$config),
             propagate: [] as string[],
             flagsAsterisk: process.env.FLAGS_ASTERISK!,
             defaultOpinions: opinionsToForm(opinions, this.$translator),
@@ -588,7 +582,7 @@ export default link.extend({
             if (!this.$config.profile.editorEnabled || !this.$config.profile.flags?.defaultPronoun) {
                 return null;
             }
-            let mainPronoun = buildPronoun(pronouns, this.$config.profile.flags?.defaultPronoun, this.$translator);
+            let mainPronoun = buildPronoun(pronouns, this.$config.profile.flags?.defaultPronoun, this.$config, this.$translator);
             let mainOpinion = -1;
             for (const { value: pronoun, opinion } of this.pronouns) {
                 const opinionValue = opinions[opinion]?.value || 0;
@@ -679,7 +673,7 @@ export default link.extend({
             }
         },
         normaliseAndBuildPronoun(pronoun: string): Pronoun | null {
-            return buildPronoun(pronouns, this.normalisePronoun(pronoun), this.$translator);
+            return buildPronoun(pronouns, this.normalisePronoun(pronoun), this.$config, this.$translator);
         },
         validatePronoun(pronoun: string): string | null {
             const normalisedPronoun = this.normalisePronoun(pronoun);
@@ -689,7 +683,7 @@ export default link.extend({
             return this.validateAnyPronoun(normalisedPronoun) ||
                     this.$config.pronouns.null && this.$config.pronouns.null.routes && this.$config.pronouns.null.routes.includes(normalisedPronoun) ||
                     this.$config.pronouns.mirror && this.$config.pronouns.mirror.route === normalisedPronoun ||
-                    buildPronoun(pronouns, normalisedPronoun, this.$translator)
+                    buildPronoun(pronouns, normalisedPronoun, this.$config, this.$translator)
                 ? null
                 : 'profile.pronounsNotFound';
         },

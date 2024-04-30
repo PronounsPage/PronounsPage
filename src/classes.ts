@@ -3,8 +3,6 @@ import MORPHEMES from '../data/pronouns/morphemes.js';
 import type { Translator } from './translator.js';
 import type { Config } from '../locale/config.ts';
 
-const config = process.env.CONFIG as unknown as Config || global.config;
-
 export class ExamplePart {
     variable: boolean;
     str: string;
@@ -88,7 +86,7 @@ export class Example {
                     ? pronunciation.substring(1)
                     : `/${pronunciation}/`
 
-                : config.pronunciation?.ipa && morpheme
+                : pronoun.config.pronunciation?.ipa && morpheme
                     ? morpheme.split('').map((c) => [' ', ',', '.', ':', ';', '–', '-'].includes(c)
                         ? c
                         : `/${c}/`)
@@ -185,7 +183,7 @@ export class Source {
     sortString?: string;
     index?: string;
 
-    constructor({
+    constructor(config: Config, {
         id, pronouns, type, author, title, extra, year, fragments = '',
         comment = null, link = null, spoiler = false,
         submitter = null, approved, base_id = null,
@@ -211,7 +209,7 @@ export class Source {
         this.approved = approved;
         this.base_id = base_id;
         this.key = key;
-        this.versions = versions.map((v) => new Source(v));
+        this.versions = versions.map((v) => new Source(config, v));
         this.locale = locale;
         this.images = images ? images.split(',') : [];
     }
@@ -261,8 +259,8 @@ export class SourceLibrary {
     multiple: string[];
     cache: Record<string, Source[]>;
 
-    constructor(rawSources: SourceRaw[]) {
-        this.sources = rawSources.map((s) => new Source(s));
+    constructor(config: Config, rawSources: SourceRaw[]) {
+        this.sources = rawSources.map((s) => new Source(config, s));
         this.map = {};
         const multiple = new Set<string>();
         const pronouns = new Set<string>();
@@ -377,6 +375,7 @@ const escape = (s: string[] | string | null): string => {
 };
 
 export class Pronoun {
+    config: Config;
     canonicalName: string;
     description: string | string[];
     normative: boolean;
@@ -393,6 +392,7 @@ export class Pronoun {
     static DESCRIPTION_MAXLENGTH = 64;
 
     constructor(
+        config: Config,
         canonicalName: string,
         description: string | string[],
         normative: boolean,
@@ -406,6 +406,7 @@ export class Pronoun {
         smallForm: string | null = null,
         sourcesInfo = null,
     ) {
+        this.config = config;
         this.canonicalName = canonicalName;
         this.description = description || '';
         this.normative = normative;
@@ -442,13 +443,13 @@ export class Pronoun {
         for (let i = 0; i < optionsN.length; i++) {
             const optionN = optionsN[i];
             let optionG = optionsG[i < optionsG.length - 1 ? i : optionsG.length - 1];
-            if (optionN === optionG && optionsGAlt.length && !config.pronouns.threeForms) {
+            if (optionN === optionG && optionsGAlt.length && !this.config.pronouns.threeForms) {
                 optionG = optionsGAlt[i < optionsGAlt.length - 1 ? i : optionsGAlt.length - 1];
             }
             let nameOption = `${optionN}/${optionG}`;
-            if (config.pronouns.threeForms) {
+            if (this.config.pronouns.threeForms) {
                 let thirdForms = (this.morphemes[MORPHEMES[2]] || '').split('&');
-                if (config.locale === 'ru' || config.locale === 'ua') {
+                if (this.config.locale === 'ru' || this.config.locale === 'ua') {
                     thirdForms = thirdForms.map((x) => `[-${x}]`);
                 }
                 nameOption += `/${thirdForms[i]}`;
@@ -468,6 +469,7 @@ export class Pronoun {
 
     clone(removeDescription: boolean = false): Pronoun {
         return new Pronoun(
+            this.config,
             this.canonicalName,
             removeDescription ? '' : this.description,
             this.normative,
@@ -488,6 +490,7 @@ export class Pronoun {
         const descriptionA = Array.isArray(this.description) ? this.description : [this.description];
         const descriptionB = Array.isArray(other.description) ? other.description : [other.description];
         return new Pronoun(
+            this.config,
             `${this.canonicalName}&${other.canonicalName}`,
             [...descriptionA, ...descriptionB],
             this.normative && other.normative,
@@ -562,9 +565,9 @@ export class Pronoun {
         //         elements[i] += '|' + escape(p);
         //     }
         // });
-        if (config.pronouns.plurals) {
+        if (this.config.pronouns.plurals) {
             elements.push(this.plural.map((p) => p ? 1 : 0).join(''));
-            if (config.pronouns.honorifics) {
+            if (this.config.pronouns.honorifics) {
                 elements.push(this.pluralHonorific.map((p) => p ? 1 : 0).join(''));
             }
         }
@@ -577,13 +580,13 @@ export class Pronoun {
     }
 
     toStringSlashes(translator: Translator): string | null {
-        if (!config.pronouns.slashes) {
+        if (!this.config.pronouns.slashes) {
             return null;
         }
 
         let chunks;
-        if (Array.isArray(config.pronouns.slashes)) {
-            chunks = config.pronouns.slashes.map((m: string) => this.morphemes[m]);
+        if (Array.isArray(this.config.pronouns.slashes)) {
+            chunks = this.config.pronouns.slashes.map((m: string) => this.morphemes[m]);
         } else {
             chunks = Object.values(this.morphemes);
         }
@@ -613,7 +616,7 @@ export class Pronoun {
         return chunks.join('/').replace(/ $/, encodeURI(' '));
     }
 
-    static from(data: string[]): Pronoun | null {
+    static from(data: string[], config: Config): Pronoun | null {
         if (!data) {
             return null;
         }
@@ -701,6 +704,7 @@ export class Pronoun {
         }
 
         return new Pronoun(
+            config,
             `${m[MORPHEMES[0]]}/${m[MORPHEMES[1]]}`,
             data[data.length - 1],
             false,
@@ -748,11 +752,13 @@ export class MergedPronounGroup {
 }
 
 export class PronounLibrary {
+    config: Config;
     groups: PronounGroup[];
     pronouns: Record<string, Pronoun>;
     canonicalNames: string[];
 
-    constructor(groups: PronounGroup[], pronouns: Record<string, Pronoun>) {
+    constructor(config: Config, groups: PronounGroup[], pronouns: Record<string, Pronoun>) {
+        this.config = config;
         this.groups = groups;
         this.pronouns = pronouns;
         this.canonicalNames = Object.keys(this.pronouns);
@@ -779,9 +785,9 @@ export class PronounLibrary {
             return;
         }
 
-        if (config.pronouns.others !== undefined) {
+        if (this.config.pronouns.others !== undefined) {
             yield [
-                new PronounGroup(config.pronouns.others, pronounsLeft),
+                new PronounGroup(this.config.pronouns.others, pronounsLeft),
                 buildList(function* () {
                     for (const t of pronounsLeft) {
                         if (!filter || filter(that.pronouns[t])) {
@@ -873,7 +879,7 @@ export class Noun {
     author: string | null;
     declension: unknown;
 
-    constructor({
+    constructor(config: Config, {
         id, masc, fem, neutr, mascPl, femPl, neutrPl, sources = null, sourcesData = [], approved = true,
         base_id = null, author = null, declension = null,
     }: NounRaw) {
@@ -885,7 +891,7 @@ export class Noun {
         this.femPl = femPl ? femPl.split('|') : [];
         this.neutrPl = neutrPl ? neutrPl.split('|') : [];
         this.sources = sources ? sources.split(',') : [];
-        this.sourcesData = sourcesData.filter((s) => !!s).map((s) => new Source(s));
+        this.sourcesData = sourcesData.filter((s) => !!s).map((s) => new Source(config, s));
         this.approved = !!approved;
         this.base = base_id;
         this.author = author;

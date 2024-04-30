@@ -159,7 +159,7 @@
 </template>
 
 <script lang="ts">
-import { pronouns, pronounLibrary } from '../src/data.js';
+import { pronouns, pronounLibrary } from '../src/data.ts';
 import { Source, SourceLibrary } from '../src/classes.ts';
 import { head } from '../src/helpers.ts';
 import hash from '../plugins/hash.ts';
@@ -219,7 +219,7 @@ export default hash.extend({
             }
         });
         this.sources = await this.$axios.$get('/sources');
-        this.sourceLibrary = new SourceLibrary(this.sources!);
+        this.sourceLibrary = new SourceLibrary(this.$config, this.sources!);
     },
     methods: {
         toId(str: string): string {

@@ -102,7 +102,7 @@ export default {
     data() {
         return {
             personNouns: [
-                new Noun({
+                new Noun(this.$config, {
                     id: 'kandydat',
                     masc: 'kandydat',
                     fem: 'kandydatka',
@@ -111,7 +111,7 @@ export default {
                     femPl: 'kandydatki',
                     neutrPl: 'osoby kandydujące',
                 }),
-                new Noun({
+                new Noun(this.$config, {
                     id: 'kucharz',
                     masc: 'kucharz',
                     fem: 'kucharka',
@@ -120,7 +120,7 @@ export default {
                     femPl: 'kucharki',
                     neutrPl: 'osoby gotujące|osoby kucharskie',
                 }),
-                new Noun({
+                new Noun(this.$config, {
                     id: 'mężczyzna',
                     masc: 'mężczyzna',
                     fem: 'kobieta',
@@ -129,7 +129,7 @@ export default {
                     femPl: 'kobiety',
                     neutrPl: 'osoby|osoby niebinarne',
                 }),
-                new Noun({
+                new Noun(this.$config, {
                     id: 'partner',
                     masc: 'partner',
                     fem: 'partnerka',
@@ -138,7 +138,7 @@ export default {
                     femPl: 'partnerki',
                     neutrPl: 'osoby partnerskie',
                 }),
-                new Noun({
+                new Noun(this.$config, {
                     id: 'prezes',
                     masc: 'prezes',
                     fem: 'prezeska',
@@ -159,7 +159,7 @@ export default {
     },
     async mounted() {
         this.sources = {
-            '': new SourceLibrary(await this.$axios.$get('/sources?pronoun=osobatywy')).getForPronoun('osobatywy'),
+            '': new SourceLibrary(this.$config, await this.$axios.$get('/sources?pronoun=osobatywy')).getForPronoun('osobatywy'),
         };
     },
 };

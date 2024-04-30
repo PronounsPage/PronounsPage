@@ -48,8 +48,9 @@ interface PronounTemplate {
     history?: string;
 }
 
-const buildPronounFromTemplate = (key: string, template: PronounTemplate): Pronoun => {
+const buildPronounFromTemplate = (config: Config, key: string, template: PronounTemplate): Pronoun => {
     return new Pronoun(
+        config,
         key,
         template.description,
         template.normative || false,
@@ -143,6 +144,7 @@ const buildPronounFromSlashes = (config: Config, path: string, translator: Trans
         : config.pronouns.slashes;
     if (slashMorphemes && morphemeChunks.length === slashMorphemes.length) {
         return new Pronoun(
+            config,
             `${morphemeChunks[0]}/${morphemeChunks[1]}`,
             description,
             false,
@@ -165,9 +167,9 @@ const buildPronounFromSlashes = (config: Config, path: string, translator: Trans
 export const buildPronoun = (
     pronouns: Record<string, Pronoun>,
     path: string | null,
+    config: Config,
     translator: Translator,
 ): Pronoun | null => {
-    const config = global.config || process.env.CONFIG;
     if (!path || !config.pronouns.enabled) {
         return null;
     }
@@ -249,15 +251,15 @@ export const buildPronoun = (
 
     let pronoun = pronounStr.length === 1
         ? base
-        : Pronoun.from(Compressor.uncompress(pronounStr, baseArray, config.locale));
+        : Pronoun.from(Compressor.uncompress(pronounStr, baseArray, config.locale), config);
 
     if (!pronoun && config.pronouns.emoji !== false && isEmoji(path)) {
-        pronoun = buildPronounFromTemplate(path, config.pronouns.emoji);
+        pronoun = buildPronounFromTemplate(config, path, config.pronouns.emoji);
     }
 
     if (!pronoun && config.pronouns.null && config.pronouns.null.morphemes && path.startsWith(':') && path.length < 12) {
         const template = config.pronouns.null as NullPronounsConfig & { morphemes: Record<string, string> };
-        pronoun = buildPronounFromTemplate(path.substring(1), template);
+        pronoun = buildPronounFromTemplate(config, path.substring(1), template);
     }
 
     if (!pronoun && config.pronouns.slashes !== false) {
@@ -267,7 +269,10 @@ export const buildPronoun = (
     return pronoun;
 };
 
-export const parsePronouns = (pronounsRaw: Record<string, any>[]): Record<string, Pronoun> => {
+export const parsePronouns = (
+    config: Config,
+    pronounsRaw: Record<string, any>[],
+): Record<string, Pronoun> => {
     return buildDict(function* () {
         for (const t of pronounsRaw) {
             const aliases = t.key.replace(/،/g, ',').split(',');
@@ -275,6 +280,7 @@ export const parsePronouns = (pronounsRaw: Record<string, any>[]): Record<string
             yield [
                 aliases[0],
                 new Pronoun(
+                    config,
                     aliases[0],
                     t.description,
                     t.normative,

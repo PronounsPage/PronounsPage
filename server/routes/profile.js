@@ -7,7 +7,7 @@ import avatar from '../avatar.ts';
 import { handleErrorAsync, now, isValidLink } from '../../src/helpers.ts';
 import { caches } from '../../src/cache.js';
 import fs from 'fs';
-import { minBirthdate, maxBirthdate, formatDate, parseDate } from '../../src/birthdate.js';
+import { birthdateRange, formatDate, parseDate } from '../../src/birthdate.ts';
 import { socialProviders } from '../../src/socialProviders.js';
 import { downgradeToV1, upgradeToV2 } from '../profileV2.js';
 import { colours, styles } from '../../src/styling.js';
@@ -539,7 +539,7 @@ const cleanupBirthday = (bd) => {
     }
 
     bd = new Date(parseInt(match[1]), parseInt(match[2]) - 1, parseInt(match[3]));
-    if (bd < minBirthdate || bd > maxBirthdate) {
+    if (bd < birthdateRange(global.config).from || bd > birthdateRange(global.config).to) {
         return null;
     }
 

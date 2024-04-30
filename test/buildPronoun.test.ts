@@ -2,6 +2,8 @@ import { beforeEach, describe, expect, jest, test } from '@jest/globals';
 import { Translator } from '../src/translator.js';
 import type { NullPronounsConfig } from '../locale/config.ts';
 
+import { configWithPronouns } from './fixtures/config.ts';
+
 const translations = {
     pronouns: {
         slashes: {
@@ -22,41 +24,31 @@ jest.unstable_mockModule('../data/pronouns/morphemes.js', () => {
 
 const { Pronoun } = await import('../src/classes.ts');
 const { buildPronoun } = await import('../src/buildPronoun.ts');
-const { default: pronouns, generated: generatedPronouns } = await import('./fixtures/pronouns.ts');
+const { default: pronounsFactory, generated: generatedPronouns } = await import('./fixtures/pronouns.ts');
+
+let config = structuredClone(configWithPronouns);
+const pronouns = Object.fromEntries(Object.entries(pronounsFactory)
+    .map(([name, pronounFactory]) => [name, pronounFactory(config)]));
 
 beforeEach(() => {
-    global.config.pronouns = {
-        enabled: true,
-        route: 'pronouns',
-        default: 'he',
-        any: 'any',
-        plurals: true,
-        honorifics: false,
-        multiple: {
-            name: 'Interchangeable forms',
-            description: '…',
-            examples: ['he&she'],
-        },
-        null: false,
-        emoji: false,
-    };
+    config = structuredClone(configWithPronouns);
 });
 
 test('finds pronouns by canonical name', () => {
-    const actual = expect(buildPronoun(pronouns, 'they', translator));
+    const actual = expect(buildPronoun(pronouns, 'they', config, translator));
     actual.toBeDefined();
     actual.toBe(pronouns.they);
 });
 
 test('finds pronouns by alias', () => {
-    const actual = expect(buildPronoun(pronouns, 'they/them', translator));
+    const actual = expect(buildPronoun(pronouns, 'they/them', config, translator));
     actual.toBeDefined();
     actual.toBe(pronouns.they);
 });
 
 describe('when configured that emojiself pronouns are available', () => {
     beforeEach(() => {
-        global.config.pronouns.emoji = {
+        config.pronouns.emoji = {
             description: 'Emojiself pronouns',
             history: 'Emojiself pronouns are intended for online communication and not supposed to be pronounced',
             morphemes: {
@@ -72,9 +64,10 @@ describe('when configured that emojiself pronouns are available', () => {
     });
 
     test('builds pronouns from emoji', () => {
-        const actual = expect(buildPronoun(pronouns, '💙', translator));
+        const actual = expect(buildPronoun(pronouns, '💙', config, translator));
         actual.toBeDefined();
         actual.toEqual(new Pronoun(
+            config,
             '💙',
             'Emojiself pronouns',
             false,
@@ -110,13 +103,14 @@ describe('when configured that null pronouns are available', () => {
     };
 
     beforeEach(() => {
-        global.config.pronouns.null = nullPronounsConfig;
+        config.pronouns.null = nullPronounsConfig;
     });
 
     test('builds pronouns from name', () => {
-        const actual = expect(buildPronoun(pronouns, ':S', translator));
+        const actual = expect(buildPronoun(pronouns, ':S', config, translator));
         actual.toBeDefined();
         actual.toEqual(new Pronoun(
+            config,
             'S',
             'Avoiding gendered forms',
             false,
@@ -135,7 +129,7 @@ describe('when configured that null pronouns are available', () => {
         ));
     });
     test('builds nothing if name too long', () => {
-        expect(buildPronoun(pronouns, ':Abcdefghijklmnopqrstuvwxyz', translator)).toBeNull();
+        expect(buildPronoun(pronouns, ':Abcdefghijklmnopqrstuvwxyz', config, translator)).toBeNull();
     });
 
     describe('with conditional placeholders', () => {
@@ -144,10 +138,12 @@ describe('when configured that null pronouns are available', () => {
         });
 
         test.each(['S', 'Ringelnatz', 'Max', 'X'])('builds morpheme conditionally if name matches', (name) => {
-            expect(buildPronoun(pronouns, `:${name}`, translator)!.morphemes.possessive_pronoun).toBe(`${name}’`);
+            expect(buildPronoun(pronouns, `:${name}`, config, translator)!.morphemes.possessive_pronoun)
+                .toBe(`${name}’`);
         });
         test.each(['Sofi', 'Xavier'])('builds morpheme by default if name does not match', (name) => {
-            expect(buildPronoun(pronouns, `:${name}`, translator)!.morphemes.possessive_pronoun).toBe(`${name}s`);
+            expect(buildPronoun(pronouns, `:${name}`, config, translator)!.morphemes.possessive_pronoun)
+                .toBe(`${name}s`);
         });
     });
 
@@ -161,9 +157,10 @@ describe('when configured that null pronouns are available', () => {
             };
         });
         test('they become null', () => {
-            const actual = expect(buildPronoun(pronouns, ':S', translator));
+            const actual = expect(buildPronoun(pronouns, ':S', config, translator));
             actual.toBeDefined();
             actual.toEqual(new Pronoun(
+                config,
                 'S',
                 'Avoiding gendered forms',
                 false,
@@ -186,97 +183,100 @@ describe('when configured that null pronouns are available', () => {
 
 describe('when configured that slashes contain all morphemes', () => {
     beforeEach(() => {
-        global.config.pronouns.honorifics = true;
-        global.config.pronouns.slashes = true;
+        config.pronouns.honorifics = true;
+        config.pronouns.slashes = true;
     });
 
     test('builds generated pronoun from all morphemes', () => {
-        const actual = expect(buildPronoun(pronouns, 'ae/aer/aer/aers/aerself', translator));
+        const actual = expect(buildPronoun(pronouns, 'ae/aer/aer/aers/aerself', config, translator));
         actual.toBeDefined();
-        actual.toEqual(generatedPronouns.aer);
+        actual.toEqual(generatedPronouns.aer(config));
     });
     test('unescapes morphemes', () => {
-        const actual = expect(buildPronoun(pronouns, 's`/he/hir/hir/hirs/hirself', translator));
+        const actual = expect(buildPronoun(pronouns, 's`/he/hir/hir/hirs/hirself', config, translator));
         actual.toBeDefined();
-        actual.toEqual(generatedPronouns.sSlashHe);
+        actual.toEqual(generatedPronouns.sSlashHe(config));
     });
     test('builds generated pronoun from all required morphemes and plural modifier', () => {
-        const actual = expect(buildPronoun(pronouns, 'ae/aer/aer/aers/aerselves/:plural', translator));
+        const actual = expect(buildPronoun(pronouns, 'ae/aer/aer/aers/aerselves/:plural', config, translator));
         actual.toBeDefined();
-        actual.toEqual(generatedPronouns.aerPlural);
+        actual.toEqual(generatedPronouns.aerPlural(config));
     });
     test('builds generated pronoun from all required morphemes and plural honorific modifier', () => {
-        const actual = expect(buildPronoun(pronouns, 'ae/aer/aer/aers/aerselves/:plural-honorific', translator));
+        const actual = expect(buildPronoun(pronouns, 'ae/aer/aer/aers/aerselves/:plural-honorific', config, translator));
         actual.toBeDefined();
-        actual.toEqual(generatedPronouns.aerPluralHonorific);
+        actual.toEqual(generatedPronouns.aerPluralHonorific(config));
     });
     test('builds generated pronoun from all required morphemes and description', () => {
         const actual = expect(buildPronoun(
             pronouns,
             'ae/aer/aer/aers/aerself/:description=Neopronoun “ae” `/ “æ”',
+            config,
             translator,
         ));
         actual.toBeDefined();
-        actual.toEqual(generatedPronouns.aerWithDescription);
+        actual.toEqual(generatedPronouns.aerWithDescription(config));
     });
     test('builds generated pronoun from all required morphemes and modifiers', () => {
         const actual = expect(buildPronoun(
             pronouns,
             'ae/aer/:description=Neopronoun “ae” `/ “æ”/:plural/aer/aers/aerselves',
+            config,
             translator,
         ));
         actual.toBeDefined();
-        actual.toEqual(generatedPronouns.aerPluralWithDescription);
+        actual.toEqual(generatedPronouns.aerPluralWithDescription(config));
     });
     test('builds generated pronoun with some morphemes empty', () => {
-        const actual = expect(buildPronoun(pronouns, 'ae/aer/aer/ /aerself', translator));
+        const actual = expect(buildPronoun(pronouns, 'ae/aer/aer/ /aerself', config, translator));
         actual.toBeDefined();
-        actual.toEqual(generatedPronouns.aerWithEmptyPossessivePronoun);
+        actual.toEqual(generatedPronouns.aerWithEmptyPossessivePronoun(config));
     });
     test('builds generated pronoun with morpheme at end empty', () => {
-        const actual = expect(buildPronoun(pronouns, 'ae/aer/aer/aers/', translator));
+        const actual = expect(buildPronoun(pronouns, 'ae/aer/aer/aers/', config, translator));
         actual.toBeDefined();
-        actual.toEqual(generatedPronouns.aerWithEmptyReflexive);
+        actual.toEqual(generatedPronouns.aerWithEmptyReflexive(config));
     });
     test('builds generated pronoun with some morphemes unset', () => {
-        const actual = expect(buildPronoun(pronouns, 'ae/aer/aer/~/aerself', translator));
+        const actual = expect(buildPronoun(pronouns, 'ae/aer/aer/~/aerself', config, translator));
         actual.toBeDefined();
-        actual.toEqual(generatedPronouns.aerWithUnsetPossessivePronoun);
+        actual.toEqual(generatedPronouns.aerWithUnsetPossessivePronoun(config));
     });
     test('builds nothing if morphemes are missing', () => {
-        expect(buildPronoun(pronouns, 'ae/aer/aer/aerself', translator)).toBeNull();
+        expect(buildPronoun(pronouns, 'ae/aer/aer/aerself', config, translator)).toBeNull();
     });
     test('builds nothing if too many morphemes are given', () => {
-        expect(buildPronoun(pronouns, 'ae/aer/aer/aers/aerself/aer', translator)).toBeNull();
+        expect(buildPronoun(pronouns, 'ae/aer/aer/aers/aerself/aer', config, translator)).toBeNull();
     });
     test('builds nothing if description too long', () => {
         expect(buildPronoun(
             pronouns,
             'ae/aer/aer/aers/aerself/:description=Neopronoun “ae” `/ “æ” which is my favorite so you should use it too',
+            config,
             translator,
         )).toBeNull();
     });
 });
 describe('when configured that slashes contain some morphemes', () => {
     beforeEach(() => {
-        global.config.pronouns.slashes = ['pronoun_subject', 'pronoun_object', 'possessive_determiner', 'reflexive'];
+        config.pronouns.slashes = ['pronoun_subject', 'pronoun_object', 'possessive_determiner', 'reflexive'];
     });
 
     test('builds generated pronoun from all required morphemes', () => {
-        const actual = expect(buildPronoun(pronouns, 'ae/aer/aer/aerself', translator));
+        const actual = expect(buildPronoun(pronouns, 'ae/aer/aer/aerself', config, translator));
         actual.toBeDefined();
-        actual.toEqual(generatedPronouns.aerWithUnsetPossessivePronoun);
+        actual.toEqual(generatedPronouns.aerWithUnsetPossessivePronoun(config));
     });
     test('builds nothing if morphemes are missing', () => {
-        expect(buildPronoun(pronouns, 'ae/aer/aer', translator)).toBeNull();
+        expect(buildPronoun(pronouns, 'ae/aer/aer', config, translator)).toBeNull();
     });
     test('builds nothing if too many morphemes are given', () => {
-        expect(buildPronoun(pronouns, 'ae/aer/aer/aers/aerself', translator)).toBeNull();
+        expect(buildPronoun(pronouns, 'ae/aer/aer/aers/aerself', config, translator)).toBeNull();
     });
 });
 describe('when configured that slashes cannot contain morphemes', () => {
     beforeEach(() => {
-        global.config.pronouns.slashes = false;
+        config.pronouns.slashes = false;
     });
 
     const pathBase = 'ae/aer/aer/aers/aerself/aer';
@@ -284,25 +284,26 @@ describe('when configured that slashes cannot contain morphemes', () => {
     test.each([3, 4, 5, 6])('builds nothing if %d morphemes are given', (count) => {
         const path = pathBase.split('/').slice(0, count)
             .join('/');
-        expect(buildPronoun(pronouns, path.slice(0, count), translator)).toBeUndefined();
+        expect(buildPronoun(pronouns, path.slice(0, count), config, translator)).toBeUndefined();
     });
 });
 
 describe('building generated pronouns from commas', () => {
     test('succeeds with all parts present', () => {
-        const actual = expect(buildPronoun(pronouns, 'ae,aer,aer,aers,aerself,0,', translator));
+        const actual = expect(buildPronoun(pronouns, 'ae,aer,aer,aers,aerself,0,', config, translator));
         actual.toBeDefined();
-        actual.toEqual(generatedPronouns.aer);
+        actual.toEqual(generatedPronouns.aer(config));
     });
     test('succeeds with description missing present', () => {
-        const actual = expect(buildPronoun(pronouns, 'ae,aer,aer,aers,aerself,0', translator));
+        const actual = expect(buildPronoun(pronouns, 'ae,aer,aer,aers,aerself,0', config, translator));
         actual.toBeDefined();
-        actual.toEqual(generatedPronouns.aer);
+        actual.toEqual(generatedPronouns.aer(config));
     });
     test('succeeds with base pronoun and some custom morphemes', () => {
-        const actual = expect(buildPronoun(pronouns, 'they,!2,aers,!2,', translator));
+        const actual = expect(buildPronoun(pronouns, 'they,!2,aers,!2,', config, translator));
         actual.toBeDefined();
         actual.toEqual(new Pronoun(
+            config,
             'they/them',
             '',
             false,
@@ -321,21 +322,22 @@ describe('building generated pronouns from commas', () => {
         ));
     });
     test('fails when too few parts are given', () => {
-        expect(buildPronoun(pronouns, 'ae,aer,aer,aers,aerself', translator)).toBeNull();
+        expect(buildPronoun(pronouns, 'ae,aer,aer,aers,aerself', config, translator)).toBeNull();
     });
     test('fails when many few parts are given', () => {
-        expect(buildPronoun(pronouns, 'ae,aer,aer,aers,aerself,aersing,0,', translator)).toBeNull();
+        expect(buildPronoun(pronouns, 'ae,aer,aer,aers,aerself,aersing,0,', config, translator)).toBeNull();
     });
     test('fails when base pronoun is unknown', () => {
-        expect(buildPronoun(pronouns, 's/he,!2,aers,!2,', translator)).toBeNull();
+        expect(buildPronoun(pronouns, 's/he,!2,aers,!2,', config, translator)).toBeNull();
     });
 });
 
 describe('builds interchangeable pronouns from ampersand', () => {
     test('two interchangeable pronouns', () => {
-        const actual = expect(buildPronoun(pronouns, 'he&she', translator));
+        const actual = expect(buildPronoun(pronouns, 'he&she', config, translator));
         actual.toBeDefined();
         actual.toEqual(new Pronoun(
+            config,
             'he&she',
             ['Normative “he/him”', 'Normative “she/her”'],
             true,
@@ -354,9 +356,10 @@ describe('builds interchangeable pronouns from ampersand', () => {
         ));
     });
     test('three interchangeable pronouns', () => {
-        const actual = expect(buildPronoun(pronouns, 'he&she&they', translator));
+        const actual = expect(buildPronoun(pronouns, 'he&she&they', config, translator));
         actual.toBeDefined();
         actual.toEqual(new Pronoun(
+            config,
             'he&she&they',
             ['Normative “he/him”', 'Normative “she/her”', 'Singular “they”'],
             true,

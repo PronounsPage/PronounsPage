@@ -1,6 +1,6 @@
 import Vue from 'vue';
 
-import { pronounLibrary, pronouns } from '../src/data.js';
+import { pronounLibrary, pronouns } from '../src/data.ts';
 import { buildPronoun } from '../src/buildPronoun.ts';
 import opinions from '../src/opinions.ts';
 import type { Pronoun } from '../src/classes.ts';
@@ -70,7 +70,7 @@ export default Vue.extend({
                     continue;
                 }
 
-                const pronounEntity = buildPronoun(pronouns, link, this.$translator);
+                const pronounEntity = buildPronoun(pronouns, link, this.$config, this.$translator);
 
                 if (pronounEntity) {
                     pronounOpinions.push({
@@ -86,7 +86,7 @@ export default Vue.extend({
             if (!this.$config.profile.editorEnabled || !this.$config.profile.flags?.defaultPronoun) {
                 return null;
             }
-            let mainPronoun = buildPronoun(pronouns, this.$config.profile.flags.defaultPronoun, this.$translator);
+            let mainPronoun = buildPronoun(pronouns, this.$config.profile.flags?.defaultPronoun, this.$config, this.$translator);
             let mainOpinion = -1;
             for (const { pronoun, opinion } of this.pronounOpinions) {
                 if (typeof pronoun === 'string') {

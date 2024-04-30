@@ -2,10 +2,6 @@ import type { Config } from 'jest';
 
 const config: Config = {
     extensionsToTreatAsEsm: ['.ts'],
-    globals: {
-        // define the config global here, but fill its properties later in the individual tests
-        config: {},
-    },
     moduleNameMapper: {
         '^(\\.{1,2}/.*)\\.js$': '$1',
         // need to manually reference the non-ESM versions of vue packages

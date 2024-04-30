@@ -5,7 +5,7 @@
 </template>
 
 <script>
-import { abbreviations } from '../src/data.js';
+import { abbreviations } from '../src/data.ts';
 
 export default {
     props: {

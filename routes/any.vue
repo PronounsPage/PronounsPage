@@ -68,7 +68,7 @@
 </template>
 
 <script>
-import { examples, pronouns, pronounLibrary } from '../src/data.js';
+import { examples, pronouns, pronounLibrary } from '../src/data.ts';
 import { head } from '../src/helpers.ts';
 import { ExampleCategory } from '../src/classes.ts';
 
