@@ -33,10 +33,13 @@
                 </h2>
 
                 <ul>
-                    <template v-for="example in examples">
-                        <li v-if="!example.comprehensive || comprehensive" class="my-1">
-                            <Example :example="example" :pronoun="randomPronounForExample(example)" link />
-                        </li>
+                    <template v-for="exampleCategory in exampleCategories">
+                        <ExampleCategory
+                            v-if="!exampleCategory.comprehensive || comprehensive"
+                            :example-category="exampleCategory"
+                            :pronouns-choice="pronounsChoice"
+                            link
+                        />
                     </template>
                 </ul>
             </section>
@@ -67,6 +70,7 @@
 <script>
 import { examples, pronouns, pronounLibrary } from '../src/data.js';
 import { head } from '../src/helpers.ts';
+import { ExampleCategory } from '../src/classes.ts';
 
 export default {
     data() {
@@ -82,7 +86,7 @@ export default {
         }
 
         return {
-            examples,
+            exampleCategories: ExampleCategory.from(examples, this.$config),
             short,
             pronounGroups,
 
@@ -98,21 +102,14 @@ export default {
     computed: {
         pronounsChoice() {
             if (!this.pronounGroups.length) {
-                return pronouns;
+                return Object.values(pronouns);
             }
 
             let choice = {};
             for (const pronounGroup of this.pronounGroups) {
                 choice = { ...choice, ...pronounGroup.groupPronouns };
             }
-            return choice;
-        },
-    },
-    methods: {
-        randomPronounForExample(example) {
-            const suitablePronouns = Object.values(this.pronounsChoice)
-                .filter((pronoun) => example.requiredMorphemesPresent(pronoun));
-            return suitablePronouns[suitablePronouns.length * Math.random() << 0];
+            return Object.values(choice);
         },
     },
 };

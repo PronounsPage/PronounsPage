@@ -59,13 +59,14 @@
                 </h2>
 
                 <ul>
-                    <template v-for="example in examples">
-                        <li
-                            v-if="example.requiredMorphemesPresent(selectedPronoun, counter) && (!example.comprehensive || comprehensive)"
-                            class="my-1"
-                        >
-                            <Example :example="example" :pronoun="selectedPronoun" :counter="counter" pronunciation />
-                        </li>
+                    <template v-for="exampleCategory in exampleCategories">
+                        <ExampleCategory
+                            v-if="!exampleCategory.comprehensive || comprehensive"
+                            :example-category="exampleCategory"
+                            :pronouns-choice="[selectedPronoun]"
+                            :counter="counter"
+                            pronunciation
+                        />
                     </template>
                 </ul>
             </section>
@@ -126,7 +127,7 @@ import { buildPronoun } from '../src/buildPronoun.ts';
 import { head } from '../src/helpers.ts';
 import GrammarTables from '../data/pronouns/GrammarTables.vue';
 import LinkedText from '../components/LinkedText.vue';
-import { SourceLibrary } from '../src/classes.ts';
+import { ExampleCategory, SourceLibrary } from '../src/classes.ts';
 
 export default {
     components: { LinkedText, GrammarTables },
@@ -143,7 +144,7 @@ export default {
             : null;
 
         return {
-            examples,
+            exampleCategories: ExampleCategory.from(examples, this.$config),
             pronouns,
             glue: ` ${this.$t('pronouns.or')} `,
 

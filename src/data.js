@@ -12,7 +12,6 @@ export const examples = buildList(function* () {
             Example.parse(e.singular),
             Example.parse(e.plural || e.singular),
             e.isHonorific,
-            e.comprehensive || false,
         );
     }
 });

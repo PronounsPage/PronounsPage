@@ -11,6 +11,22 @@ pronouns:
     any: 'any'
     plurals: true
     honorifics: false
+    exampleCategories:
+        -
+            name: 'subject pronoun'
+            morphemes: ['pronoun_subject']
+        -
+            name: 'object pronoun'
+            morphemes: ['pronoun_object']
+        -
+            name: 'possessive determiner'
+            morphemes: ['possessive_determiner']
+        -
+            name: 'possessive pronoun'
+            morphemes: ['possessive_pronoun']
+        -
+            name: 'reflexive pronoun'
+            morphemes: ['reflexive']
     multiple:
         name: 'Interchangeable forms'
         description: >
