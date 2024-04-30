@@ -2,7 +2,7 @@
 
 <small>2024-04-29 | [@Tess](/@Tess)</small>
 
-![](/img-local/blog/hanna-talczewska.png)
+![Zdjęcie profilowe Hanny](/img-local/blog/hanna-talczewska.png)
 
 Część osób transpłciowych oraz niebinarnych decyduje się na zmianę imienia dwukrotnie – najpierw na imię neutralne płciowo, nadawane zarówno osobom z „M”, jak i z „K” w dowodzie, a dopiero potem, po zakończeniu drogi prawnej, na imię właściwe. Hanna Talczewska uznała, że metody obecnie przyjęte w naszej społeczności są utrudnianiem sobie życia i spróbowała nowego podejścia.
 
@@ -25,7 +25,8 @@ Mam nadzieję, że teraz ruszą. Chcę namawiać do spróbowania osoby, które i
 <aside class="card card-primary w-lg-50 float-lg-end m-3">
     <div class="card-header">
         <p class="h4 mb-0">
-            Diagnostyka i tranzycja – poradnik Hanny*
+            Diagnostyka i tranzycja<br/>
+            <small> – poradnik Hanny*</small>
         </p>
     </div>
     <div class="card-body">
@@ -76,6 +77,15 @@ Czy zawierałam we wniosku kawałki dowodzenia neutralności imienia? Tak, bo zb
 Z bardzo pozytywnym odbiorem! Wiadomości częściej wskazywały chęć, żeby mieć to co ja, niż zrozumienie o co dokładnie chodziło z innym podejściu prawnym, ale docelowo to będzie to samo! Napiszę, być może we współpracy z portalem tranzycja.pl, poradnik z wyłożonym krok po kroku i w bardzo bezpośredni sposób o co chodzi, jak wnioskować z jakim info – i tych osób będzie więcej. Były osoby proszące o pomoc z tym w wiadomościach prywatnych – co trochę rozumiem, ale o rany ich jest dużo, a ja i tak mam mało czasu. Ktoś przypomniał o mojej zrzutce: „A żebym ocipiała!” – i jestem wdzięczna, bo ciężko mi samej przychodzi mówienie o niej na głos. Ludzie poprawiali mnie tam, gdzie było na to miejsce, p.. o tym że zmian w stronę ze „-ska” na „-ski” było już trochę, pojawiły wątki, które mogą się stać innymi formami współpracy. To super uczucie, kiedy mogę sięczymś podzielić ze społecznością, a społeczność to radośnie przyjmuje!
 
 **To rzeczywiście świetne wiadomości! A ja bardzo dziękuję za poświęcony czas.**
+
+---
+
+Hanna Talczewska przygotowała poradnik, w jaki sposób można zmienić imię i nazwisko na używane, w załącznikach do niego znajdziecie zarówno jej wniosek do USC, jak i uzasadnienie wniosku wskazujące, które elementy okazały się kluczowe.
+
+<a href="/blog/poradnik-imie" target="_blank" rel="noopener" class="btn btn-outline-primary d-block-force my-4">
+    <span class="fal fa-file-signature"></span>
+    Poradnik: Obowiązujące prawo pozwala zmienić imię i nazwisko na używane — niezależnie od formalnej płci
+</a>
 
 ---
 
