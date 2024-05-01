@@ -1,14 +1,16 @@
 <template>
     <span
-        :class="['morpheme', 'rounded', highlightedMorpheme === baseMorpheme ? 'bg-primary text-white' : '']"
-        @mouseenter="highlightMorpheme(baseMorpheme)"
-        @mouseleave="highlightMorpheme(null)"
+        :class="['morpheme', 'rounded', isHighlighted ? 'text-bg-primary' : '']"
+        @mouseenter="highlightMorphemes(highlightsMorphemes)"
+        @mouseleave="highlightMorphemes(new Set())"
     ><Spelling escape :text="prepend + pronoun.getMorpheme(morpheme, counter) + append" /></span>
 </template>
 
 <script lang="ts">
 import Vue from 'vue';
+import type { PropType } from 'vue';
 import { Pronoun } from '../src/classes.ts';
+import { intersection } from '../src/sets.ts';
 
 export default Vue.extend({
     props: {
@@ -18,22 +20,24 @@ export default Vue.extend({
 
         prepend: { default: '', type: String },
         append: { default: '', type: String },
+        highlightsMorphemes: {
+            default() {
+                if (this.morpheme.startsWith('\'')) {
+                    return new Set([this.morpheme.substring(1)]);
+                }
+                return new Set([this.morpheme]);
+            },
+            type: Set as PropType<Set<string>>,
+        },
     },
     computed: {
-        highlightedMorpheme() {
-            return this.$store.state.highlightedMorpheme;
-        },
-        baseMorpheme() {
-            if (this.morpheme.startsWith('\'')) {
-                return this.morpheme.substring(1);
-            } else {
-                return this.morpheme;
-            }
+        isHighlighted(): boolean {
+            return intersection(this.highlightsMorphemes, this.$store.state.highlightedMorphemes).size > 0;
         },
     },
     methods: {
-        highlightMorpheme(morpheme: string | null): void {
-            this.$store.commit('highlightMorpheme', morpheme);
+        highlightMorphemes(morphemes: Set<string>): void {
+            this.$store.commit('highlightMorphemes', morphemes);
         },
     },
 });

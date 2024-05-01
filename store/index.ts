@@ -7,7 +7,7 @@ export interface RootState {
     user: User | null;
     preToken: string | null;
     spelling: string | null;
-    highlightedMorpheme: string | null;
+    highlightedMorphemes: Set<string>;
     darkMode: boolean;
     translationModeVisible: boolean;
     translationMode: boolean;
@@ -22,7 +22,7 @@ export const state: () => RootState = () => ({
     user: null,
     preToken: null,
     spelling: null,
-    highlightedMorpheme: null,
+    highlightedMorphemes: new Set(),
     darkMode: false,
     translationModeVisible: false,
     translationMode: false,
@@ -63,8 +63,8 @@ export const mutations: MutationTree<RootState> = {
     setSpelling(state, spelling) {
         state.spelling = spelling;
     },
-    highlightMorpheme(state, morpheme) {
-        state.highlightedMorpheme = morpheme;
+    highlightMorphemes(state, morphemes: Set<string>) {
+        state.highlightedMorphemes = morphemes;
     },
     setDarkMode(state, isDark) {
         state.darkMode = isDark;
