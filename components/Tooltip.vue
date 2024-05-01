@@ -5,7 +5,6 @@
         :aria-label="text"
         @mouseenter="show"
         @mouseleave="hide"
-        @touchstart="visible ? hide() : show()"
     ><slot></slot><span
         v-if="visible"
         ref="floating"
