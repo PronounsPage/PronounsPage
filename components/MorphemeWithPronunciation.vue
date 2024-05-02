@@ -1,5 +1,5 @@
 <template>
-    <Popover v-if="pronoun.getMorpheme(morpheme, counter)">
+    <Popover v-if="pronoun.getMorpheme(morpheme, counter)" resize>
         <Morpheme
             :pronoun="pronoun"
             :morpheme="morpheme"
