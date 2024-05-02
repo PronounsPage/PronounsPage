@@ -81,7 +81,11 @@ Chcę Was bardzo zachęcać do próbowania w swoich miejscowych USC i dzielenia 
 
 Zachęcam do zadawania pytań, możemy stworzyć razem jakieś FAQ, jeśli macie doświadczenia z tym podejściem – dzielcie się nimi! Razem możemy rozwiązywać rzeczy, które w pojedynkę wydają się nie do przejścia!
 
-Dzięki za lekturę, zostawcie proszę reakcję i komentarz na ołtarzu algorytmu, a jeśli jest to może być temat bliski Waszym znajomym — udostępnijcie, dajcie im szansę się dowiedzieć. I w miarę swoich możliwości, pomóżcie mi, proszę — [A żebym ocipiała!]( https://zrzutka.pl/cz42tk) 
+Dzięki za lekturę, zostawcie proszę reakcję i komentarz na ołtarzu algorytmu, a jeśli jest to może być temat bliski Waszym znajomym — udostępnijcie, dajcie im szansę się dowiedzieć. I w miarę swoich możliwości, pomóżcie mi, proszę — [A żebym ocipiała!]( https://zrzutka.pl/cz42tk)
+
+<div class="alert alert-info">
+    Wywiad z Hanną Talczewską przeczytacie [tutaj](/blog/hanna-talczewska).
+</div>
 
 ---
 
