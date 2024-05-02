@@ -210,7 +210,7 @@
                 @{{ username }}
             </h2>
 
-            <div v-if="allProfiles.length" class="list-group">
+            <div v-if="Object.values(allProfiles).length" class="list-group">
                 <LocaleLink
                     v-for="(options, locale) in allProfiles"
                     :key="locale"
@@ -306,7 +306,7 @@ export default mainPronoun.extend({
             return null;
         },
         allProfiles() {
-            return Object.fromEntries(Object.entries(this.$locales).filter((locale) => {
+            return Object.fromEntries(Object.entries(this.$locales).filter(([locale, _]) => {
                 return this.user.profiles[locale] !== undefined;
             }));
         },
