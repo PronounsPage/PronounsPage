@@ -128,6 +128,10 @@ export function listMissingTranslations(
             return false;
         }
 
+        if (!config.blog && keyMatches('links.blogLatest')) {
+            return false;
+        }
+
         if (config.api === null && keyMatches('profile.header', 'api.example', 'api.query')) {
             return false;
         }
