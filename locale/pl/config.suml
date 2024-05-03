@@ -2569,6 +2569,29 @@ links:
             icon: 'pen-nib'
             url: '/blog/niebinarne-rodzicielstwo-imie'
             headline: 'Niebinarne rodzicielstwo, część III. Imię dla dziecka'
+            quote: >
+                Kiedy na świecie pojawia się dziecko, pojawia się też konieczność nadania mu imienia.
+                To decyzja, której skutki nowy człowiek będzie odczuwać latami, może nawet przez całe życie.
+                Wśród wielu pytań, które można sobie zadawać w takim momencie, u osób niebinarnych może pojawić się jeszcze jedno:
+                czy nadać dziecku imię neutralne płciowo?
+        -
+            icon: 'pen-nib'
+            url: '/blog/hanna-talczewska'
+            headline: 'Kobiece dane mimo „M” w dowodzie – wywiad z Hanną Talczewską o odważnych wyborach tranzycyjnych'
+            quote: >
+                TESS: Udało Ci się zmienić imię i nazwisko na zgodne ze swoją płcią bez wcześniejszego pozwania rodziców. To nietypowa, wręcz wyjątkowa sytuacja. Skąd taki właśnie pomysł?<br/>
+                HANNA: Dziwne pytanie, dla mnie to brzmi jak najbardziej oczywista rzecz – pozew będzie się ciągnął, pochłonie niefajne koszty za samo złożenie, jak sąd będzie chciał, to powoła biegłych za tysiące, stos się będzie sypał. A wniosek do USC kosztuje 37 zł i na rozpatrzenie jest miesiąc, dwa – jeśli to nazwą szczególnie skomplikowaną sprawą. To jest pomysł w rodzaju „generalnie rzecz biorąc lepiej być młodym, pięknym, zdrowym i bogatym niż nie”. No oczywiście, że tak lepiej.
+        -
+            icon: 'info-circle'
+            url: '/blog/poradnik-imie'
+            headline: 'Obowiązujące prawo pozwala zmienić imię i nazwisko na używane — niezależnie od formalnej płci'
+            quote: >
+                Ustawa wylicza kilka możliwych ważnych powodów, ale lista jest otwarta — dla własnej pewności
+                będziemy używać tego, które jest najbardziej wprost do udowodnienia, bez uznaniowości —
+                zmiany imienia i nazwiska na faktycznie używane. Dzięki temu nie zmuszamy urzędników
+                do decyzji czy nasze zdrowie (moim zdaniem ważny powód) naruszane deadnamingiem jest ważniejsze
+                niż przyjęcie nazwiska konkubenta — które ważnym powodem nie jest. O zmianie na używane wiemy,
+                że jest ważne, więc tego się trzymamy.
     endorsements:
         pomiedzy:
             author: 'Renata Kim'
