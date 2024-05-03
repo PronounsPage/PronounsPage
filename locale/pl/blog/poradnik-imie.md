@@ -79,12 +79,13 @@ Chcę Was bardzo zachęcać do próbowania w swoich miejscowych USC i dzielenia 
 
 [**Uzasadnienie**](https://docs.google.com/document/d/e/2PACX-1vSJ5Mx5AtTzwBX0ZDD-GMag0vfVTW3s3Ht_D7rNf3bcvM6vtjve-hRKGSJjBNDjrVB_VhQObHgRyL8d/pub) ws. mojego [**wniosku o zmianę imienia i nazwiska**](https://docs.google.com/document/d/e/2PACX-1vTwUAdXbb8IDGr3OQSVmIJiuz5LJ5evDjzBWP1vGxXPb9RoVaIPcv0h5Uqbr5JNOhZUT3EyaMyPjHlO/pub) jest dla Was bardzo pomocne, ponieważ wskazuje, które elementy były znaczące, a które okazały się mniej kluczowe. Bardzo zachęcam do przeczytania tego uzasadnienia, czerpania z niego pełnymi garściami. Uważam że może być dobrym materiałem pomocniczym, gdyby zaszła potrzeba edukowania naszych lokalnych urzędników.
 
-Zachęcam do [zadawania pytań](https://www.facebook.com/hezort), możemy stworzyć razem jakieś FAQ, jeśli macie doświadczenia z tym podejściem – dzielcie się nimi! Razem możemy rozwiązywać rzeczy, które w pojedynkę wydają się nie do przejścia!
+Zachęcam do [**zadawania pytań**](https://www.facebook.com/hezort), możemy stworzyć razem jakieś FAQ, jeśli macie doświadczenia z tym podejściem – dzielcie się nimi! Razem możemy rozwiązywać rzeczy, które w pojedynkę wydają się nie do przejścia!
 
 Dzięki za lekturę, zostawcie proszę reakcję i komentarz na ołtarzu algorytmu, a jeśli jest to może być temat bliski Waszym znajomym — udostępnijcie, dajcie im szansę się dowiedzieć. I w miarę swoich możliwości, pomóżcie mi, proszę — [A żebym ocipiała!]( https://zrzutka.pl/cz42tk)
 
 <div class="alert alert-info">
-    Wywiad z Hanną Talczewską przeczytacie [tutaj](/blog/hanna-talczewska).
+    <span class="fal fa-microphone-alt fa-fw"></span>
+    Wywiad z Hanną Talczewską przeczytacie <a href="/blog/hanna-talczewska"><strong>tutaj</strong></a>.
 </div>
 
 ---

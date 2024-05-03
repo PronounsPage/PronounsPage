@@ -2569,6 +2569,11 @@ links:
             icon: 'pen-nib'
             url: '/blog/niebinarne-rodzicielstwo-imie'
             headline: 'Niebinarne rodzicielstwo, część III. Imię dla dziecka'
+            quote: >
+                Kiedy na świecie pojawia się dziecko, pojawia się też konieczność nadania mu imienia.
+                To decyzja, której skutki nowy człowiek będzie odczuwać latami, może nawet przez całe życie.
+                Wśród wielu pytań, które można sobie zadawać w takim momencie, u osób niebinarnych może pojawić się jeszcze jedno:
+                czy nadać dziecku imię neutralne płciowo?
         -
             icon: 'pen-nib'
             url: '/blog/hanna-talczewska'
@@ -2581,8 +2586,12 @@ links:
             url: '/blog/poradnik-imie'
             headline: 'Obowiązujące prawo pozwala zmienić imię i nazwisko na używane — niezależnie od formalnej płci'
             quote: >
-                Super, z tymi informacjami powinno być jasne, że interpretacja przepisów dla nas korzystna jest tą obowiązującą, notujemy to we wniosku i, hops, składać? Niekoniecznie! Poziom edukacji wśród urzędników Polski jest różny. W niektórych miejscach (gorąco pozdrawiam Wrocławskie USC z panią Aleksandrą na czele!) już dobrze wiedzą, jak wygląda prawo, i problemów nie będzie, ale jeśli chcemy zrobić wszystko pewnie i bezpiecznie, to mamy jeszcze jedną opcję zabezpieczenia.
-
+                Ustawa wylicza kilka możliwych ważnych powodów, ale lista jest otwarta — dla własnej pewności
+                będziemy używać tego, które jest najbardziej wprost do udowodnienia, bez uznaniowości — 
+                zmiany imienia i nazwiska na faktycznie używane. Dzięki temu nie zmuszamy urzędników
+                do decyzji czy nasze zdrowie (moim zdaniem ważny powód) naruszane deadnamingiem jest ważniejsze
+                niż przyjęcie nazwiska konkubenta — które ważnym powodem nie jest. O zmianie na używane wiemy,
+                że jest ważne, więc tego się trzymamy.
     endorsements:
         pomiedzy:
             author: 'Renata Kim'

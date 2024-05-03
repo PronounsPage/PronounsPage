@@ -30,15 +30,18 @@ Mam nadzieję, że teraz ruszą. Chcę namawiać do spróbowania osoby, które i
         </p>
     </div>
     <div class="card-body">
-        <ol class="mb-0">
+        <ol>
             <li>Złóż pozew o ustalenie płci.</li>
             <li>Złóż wniosek o zwolnienie z kosztów.</li>
             <li>Złóż wniosek o powołanie biegłego, wskazując kompetentną osobę.</li>
             <li>Złóż wniosek o zwolnienie z kosztów.</li>
         </ol>
+        <div class="alert alert-warning mb-0">
+            <p class="mb-0">UWAGA! Metoda nietestowana, jeśli się zdecydujesz, będziesz pierwszą osobą w Polsce, która uzyska diagnozę w ten sposób.</p>
+        </div>
     </div>
     <div class="card-footer small">
-        * na podstawie rozmów z Mileną Adamczewską-Stachurą z inicjatywy Prawo Nie Wyklucza, specjalizującej w prawie antydyskryminacyjnym i ochronie praw człowieka
+        <p class="mb-0">* na podstawie rozmów z Mileną Adamczewską-Stachurą z inicjatywy Prawo Nie Wyklucza, specjalizującej w prawie antydyskryminacyjnym i ochronie praw człowieka<p></p>
     </div>
 </aside>
 
@@ -64,7 +67,7 @@ Tak, wszystko przebiega tak samo jak inne pozwy o ustalenie płci, poza tym że 
 
 **Czy słyszałaś o kimś, kto próbował tej metody?**
 
-Nie, kompletnie nic. Mam nadzieję, że właśnie rozrzucam ziarna zmiany tego stanu – ale wiem, że to też wymaga kogoś mocno pewnego siebie i swojej tożsamości, a z tym bywa trudno na początku tranzycyjnej podróży. W moim wypadku już za późno żeby tego tak próbować. Zresztą na jakimś poziomie też odkładałam w czasie rozprawę, żeby dać sobie szansę dobrej walki o imię i nazwisko.. 
+Nie, kompletnie nic. Mam nadzieję, że właśnie rozrzucam ziarna zmiany tego stanu – ale wiem, że to też wymaga kogoś mocno pewnego siebie i swojej tożsamości, a z tym bywa trudno na początku tranzycyjnej podróży. W moim wypadku już za późno żeby tego tak próbować. Zresztą na jakimś poziomie też odkładałam w czasie rozprawę, żeby dać sobie szansę dobrej walki o imię i nazwisko. 
 
 **Wróćmy do nazwiska. Imię „Hanna” przeszło jako neutralne, a jak było z końcówką „-ska”? Jak ją uargumentowałaś?**
 
