@@ -47,16 +47,18 @@
             :group="ulid"
             @end="$emit('input', iVal)"
         >
-            <li v-for="val in visibleRemainingOptions" :key="val" class="list-inline-item py-1">
-                <a href="#" class="badge bg-light text-dark p-2" @click.prevent="$emit('input', [...iVal, val])">
-                    <slot :v="val" :desc="options[val]">
-                        {{ val }}
-                    </slot>
-                    <span class="text-success">
-                        <Icon v="plus" />
-                    </span>
-                </a>
-            </li>
+            <template v-for="val in remainingOptions">
+                <li v-if="isRemainingOptionVisible(val)" :key="val" class="list-inline-item py-1">
+                    <a href="#" class="badge bg-light text-dark p-2" @click.prevent="$emit('input', [...iVal, val])">
+                        <slot :v="val" :desc="options[val]">
+                            {{ val }}
+                        </slot>
+                        <span class="text-success">
+                            <Icon v="plus" />
+                        </span>
+                    </a>
+                </li>
+            </template>
         </draggable>
     </div>
 </template>
@@ -84,19 +86,6 @@ export default Vue.extend({
             all: false,
         };
     },
-    computed: {
-        visibleRemainingOptions(): string[] {
-            if (this.search) {
-                return this.remainingOptions.filter((val) => {
-                    return this.options[val].toLowerCase().includes(this.search.toLowerCase());
-                });
-            } else if (this.all) {
-                return this.remainingOptions;
-            } else {
-                return [];
-            }
-        },
-    },
     watch: {
         value() {
             this.iVal = this.value;
@@ -111,6 +100,13 @@ export default Vue.extend({
         buildRemainingOptions(): string[] {
             return Object.keys(this.options).filter((o) => !this.value.includes(o));
         },
+        isRemainingOptionVisible(val: string): boolean {
+            if (this.search) {
+                return this.options[val].toLowerCase().includes(this.search.toLowerCase());
+            }
+
+            return this.all;
+        }
     },
 });
 </script>
