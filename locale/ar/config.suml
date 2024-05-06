@@ -53,6 +53,7 @@ pronouns:
             - 'الشخص (ج) يستخدم {/هو=هو/له}، لذا عندما يتحدث عن الشخص (أ) يستخدم  الضمائر "هو/له" للإشارة إليه.'
     slashes: false
     others: 'الضمائر الأخرى'
+    threeForms: true
 
 pronunciation:
     enabled: true
@@ -84,7 +85,7 @@ nouns:
     templates: true
 
 community:
-    route: 'المجتمع'
+    route: 'المصطلحات'
 
 inclusive:
     enabled: false
@@ -125,7 +126,7 @@ links:
     enabled: true
     split: false
     route: 'الروابط'
-    blogRoute: 'مدوّنة'
+    blogRoute: 'المدونة'
     links:
         -
             icon: 'globe-europe'
