@@ -106,7 +106,7 @@ export default Vue.extend({
             }
 
             return this.all;
-        }
+        },
     },
 });
 </script>
