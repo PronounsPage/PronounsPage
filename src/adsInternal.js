@@ -35,24 +35,24 @@ export const adsInternal = [
         display: 'd-block d-md-none',
         alt: 'Oferujemy szkolenia i warsztaty dla firm i organizacji',
     },
-    {
-        enabled: true,
-        locale: 'en',
-        image: 'workshops-en.png',
-        placeholders: ['content-1'],
-        link: 'https://en.pronouns.page/workshops',
-        display: 'd-none d-md-block',
-        alt: 'We offer training and workshops for companies and organisations.',
-    },
-    {
-        enabled: true,
-        locale: 'en',
-        image: 'workshops-en-mobile.png',
-        placeholders: ['content-mobile-1'],
-        link: 'https://en.pronouns.page/workshops',
-        display: 'd-block d-md-none',
-        alt: 'We offer training and workshops for companies and organisations.',
-    },
+    // {
+    //     enabled: true,
+    //     locale: 'en',
+    //     image: 'workshops-en.png',
+    //     placeholders: ['content-1'],
+    //     link: 'https://en.pronouns.page/workshops',
+    //     display: 'd-none d-md-block',
+    //     alt: 'We offer training and workshops for companies and organisations.',
+    // },
+    // {
+    //     enabled: true,
+    //     locale: 'en',
+    //     image: 'workshops-en-mobile.png',
+    //     placeholders: ['content-mobile-1'],
+    //     link: 'https://en.pronouns.page/workshops',
+    //     display: 'd-block d-md-none',
+    //     alt: 'We offer training and workshops for companies and organisations.',
+    // },
 ];
 
 export default (locale) => {
