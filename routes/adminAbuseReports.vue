@@ -109,7 +109,7 @@ export default {
     head() {
         return head({
             title: `${this.$t('admin.header')} • Abuse reports`,
-        });
+        }, this.$translator);
     },
     computed: {
         abuseReportsActiveCount() {

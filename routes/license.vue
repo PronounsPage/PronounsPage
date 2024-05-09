@@ -25,7 +25,7 @@ export default Vue.extend({
         return head({
             title: this.title,
             banner: this.img,
-        });
+        }, this.$translator);
     },
 });
 </script>

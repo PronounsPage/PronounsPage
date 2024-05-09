@@ -32,7 +32,7 @@ export default Vue.extend({
     head() {
         return head({
             title: this.$t('workshops.headerLong'),
-        });
+        }, this.$translator);
     },
 });
 </script>

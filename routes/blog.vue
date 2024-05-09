@@ -27,7 +27,7 @@ export default Vue.extend({
     head() {
         return head({
             title: this.$t('links.blog'),
-        });
+        }, this.$translator);
     },
 });
 </script>

@@ -60,7 +60,7 @@ export default Vue.extend({
         return head({
             title: this.$t('people.headerLonger'),
             description: this.$t('people.description'),
-        });
+        }, this.$translator);
     },
     computed: {
         sourceLibrary() {

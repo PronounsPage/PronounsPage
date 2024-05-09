@@ -62,7 +62,7 @@ export default {
     head() {
         return head({
             title: `${this.$t('admin.header')} • Pending bans`,
-        });
+        }, this.$translator);
     },
 };
 </script>

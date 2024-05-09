@@ -29,7 +29,7 @@ export default Vue.extend({
     head() {
         return head({
             title: `${this.$t('admin.header')} • Moderation rules`,
-        });
+        }, this.$translator);
     },
 });
 </script>

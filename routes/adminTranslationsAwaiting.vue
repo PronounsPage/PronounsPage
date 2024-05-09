@@ -172,7 +172,7 @@ export default Vue.extend({
     head() {
         return head({
             title: `${this.$t('admin.header')} • Translation proposals`,
-        });
+        }, this.$translator);
     },
     computed: {
         translationsProposalsSuml(): string {

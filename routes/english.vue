@@ -43,7 +43,7 @@ export default Vue.extend({
         return head({
             title: this.$t('english.headerLonger'),
             description: this.$t('english.description'),
-        });
+        }, this.$translator);
     },
 });
 </script>

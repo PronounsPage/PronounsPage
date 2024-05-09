@@ -8,6 +8,7 @@ import type { JwtPayload } from 'jsonwebtoken';
 import type { MetaInfo } from 'vue-meta';
 import type { User } from './user.ts';
 import type { Database } from '../server/db.ts';
+import type { Translator } from './translator';
 
 export const buildDict = <K extends string | number | symbol, V, Args extends unknown[]>(
     fn: GeneratorFunc<[K, V], Args>, ...args: Args
@@ -58,14 +59,17 @@ export interface HeadParams {
     noindex?: boolean;
     keywords?: string[];
 }
-export const head = ({ title, description, banner, noindex = false, keywords }: HeadParams): MetaInfo => {
+export const head = (
+    { title, description, banner, noindex = false, keywords }: HeadParams,
+    translator: Translator,
+): MetaInfo => {
     const meta: MetaInfo & { meta: unknown[] } = { meta: [] };
 
     if (title) {
         title = title.replace(/&#39;/g, '\'');
         title = title.replace(/<\/?[^>]+(>|$)/g, ''); // html tags
         title = clearLinkedText(title, false);
-        title += ` • ${process.env.TITLE}`;
+        title += ` • ${translator.translate('title')}`;
         meta.title = title;
         meta.meta.push({ hid: 'og:title', property: 'og:title', content: title });
         meta.meta.push({ hid: 'twitter:title', property: 'twitter:title', content: title });
@@ -94,7 +98,8 @@ export const head = ({ title, description, banner, noindex = false, keywords }: 
     }
 
     if (keywords) {
-        meta.meta.push({ hid: 'keywords', name: 'keywords', content: `${process.env.KEYWORDS}, ${keywords.join(', ')}` });
+        const mergedKeywords = (translator.get('seo.keywords', false, false, false) || []).concat(keywords);
+        meta.meta.push({ hid: 'keywords', name: 'keywords', content: mergedKeywords.join(', ') });
     }
 
     return meta;

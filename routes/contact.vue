@@ -107,7 +107,7 @@ export default Vue.extend({
     head() {
         return head({
             title: this.$t('contact.header'),
-        });
+        }, this.$translator);
     },
 });
 </script>

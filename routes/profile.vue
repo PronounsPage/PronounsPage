@@ -288,7 +288,7 @@ export default mainPronoun.extend({
             keywords: this.profile
                 ? this.profile.flags.map((flag) => this.$translateForPronoun(flags[flag].display, this.mainPronoun))
                 : undefined,
-        });
+        }, this.$translator);
     },
     computed: {
         profile() {

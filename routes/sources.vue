@@ -190,7 +190,7 @@ export default hash.extend({
         return head({
             title: this.$t('sources.headerLonger'),
             description: this.$t('sources.subheader'),
-        });
+        }, this.$translator);
     },
     computed: {
         $tRefs(): Refs {

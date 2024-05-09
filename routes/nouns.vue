@@ -51,7 +51,7 @@ export default hash.extend({
         return head({
             title: this.$t('nouns.headerLonger'),
             description: this.$t('nouns.description'),
-        });
+        }, this.$translator);
     },
     computed: {
         $tRefs(): Refs {

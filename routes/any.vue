@@ -95,7 +95,7 @@ export default {
         return head({
             title: `${this.$t('pronouns.intro')}: ${this.short}`.trim(),
             banner: `api/banner/${this.$t('pronouns.any.short')}.png`,
-        });
+        }, this.$translator);
     },
     computed: {
         comprehensive: {

@@ -21,7 +21,7 @@ export default Vue.extend({
     head() {
         return head({
             title: this.$t('links.media'),
-        });
+        }, this.$translator);
     },
 });
 </script>

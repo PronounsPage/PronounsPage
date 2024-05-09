@@ -54,7 +54,7 @@ export default Vue.extend({
     head() {
         return head({
             title: `${this.$t('admin.header')} • Missing translations`,
-        });
+        }, this.$translator);
     },
 });
 </script>

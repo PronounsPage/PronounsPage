@@ -155,7 +155,7 @@ export default {
         return head({
             title: this.$t('nouns.personNouns.header'),
             description: this.$t('nouns.personNouns.info')[0],
-        });
+        }, this.$translator);
     },
     async mounted() {
         this.sources = {

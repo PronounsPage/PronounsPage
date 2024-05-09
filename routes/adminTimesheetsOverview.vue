@@ -129,7 +129,7 @@ export default {
     head() {
         return head({
             title: `${this.$t('admin.header')} • Timesheets overview`,
-        });
+        }, this.$translator);
     },
     computed: {
         hoursSummary() {

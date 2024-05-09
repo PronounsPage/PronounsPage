@@ -267,7 +267,7 @@ export default {
     head() {
         return head({
             title: this.$t('admin.header'),
-        });
+        }, this.$translator);
     },
     computed: {
         visibleLocales() {

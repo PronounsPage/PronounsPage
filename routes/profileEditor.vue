@@ -576,7 +576,7 @@ export default link.extend({
     head() {
         return head({
             title: this.$t('profile.editor.header'),
-        });
+        }, this.$translator);
     },
     computed: {
         mainPronoun(): Pronoun | null {

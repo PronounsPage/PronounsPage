@@ -46,7 +46,7 @@ export default Vue.extend({
     head() {
         return head({
             title: this.$t('links.headerLong'),
-        });
+        }, this.$translator);
     },
 });
 </script>

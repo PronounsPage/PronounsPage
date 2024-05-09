@@ -168,7 +168,7 @@ export default {
     head() {
         return head({
             title: this.$t('contact.contribute.design.header'),
-        });
+        }, this.$translator);
     },
     mounted() {
         if (!process.client) {

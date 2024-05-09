@@ -22,7 +22,7 @@ export default Vue.extend({
     head() {
         return head({
             title: this.$t('user.headerLong'),
-        });
+        }, this.$translator);
     },
     computed: {
         preToken(): string | null {

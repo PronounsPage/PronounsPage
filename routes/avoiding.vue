@@ -29,7 +29,7 @@ export default {
         return head({
             title: this.$config.pronouns.null.description,
             description: this.$config.pronouns.null.history,
-        });
+        }, this.$translator);
     },
 };
 </script>

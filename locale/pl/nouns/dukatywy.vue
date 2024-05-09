@@ -358,7 +358,7 @@ export default {
             title: this.$t('nouns.dukajNouns.header'),
             banner: 'img-local/flags/dukaizmy.jpg',
             description: this.$t('nouns.dukajNouns.info')[0],
-        });
+        }, this.$translator);
     },
     computed: {
         template() {

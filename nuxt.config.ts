@@ -325,7 +325,6 @@ const nuxtConfig: NuxtConfig = {
         ENV: process.env.ENV!,
         BASE_URL: process.env.BASE_URL!,
         HOME_URL: process.env.HOME_URL || 'https://pronouns.page',
-        TITLE: title,
         PUBLIC_KEY: fs.readFileSync(`${__dirname}/keys/public.pem`).toString(),
         BUCKET: `https://${process.env.AWS_S3_BUCKET}.s3-${process.env.AWS_REGION}.amazonaws.com`,
         CLOUDFRONT: process.env.CLOUDFRONT!,
@@ -337,7 +336,6 @@ const nuxtConfig: NuxtConfig = {
         PLAUSIBLE_API_HOST: process.env.PLAUSIBLE_API_HOST!,
         HEARTBEAT_LINK: process.env.HEARTBEAT_LINK!,
         VERSION: version!,
-        KEYWORDS: keywords,
     },
     serverMiddleware: [
         '~/server/no-ssr.ts',

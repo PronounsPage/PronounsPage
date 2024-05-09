@@ -26,7 +26,7 @@ export default Vue.extend({
         return head({
             title: `@${this.$route.params.pathMatch}`,
             banner: `api/banner/@${this.$route.params.pathMatch}.png`,
-        });
+        }, this.$translator);
     },
     computed: {
         profile() {

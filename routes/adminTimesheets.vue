@@ -201,7 +201,7 @@ export default {
     head() {
         return head({
             title: `${this.$t('admin.header')} • Volunteering timesheets`,
-        });
+        }, this.$translator);
     },
     watch: {
         year() {

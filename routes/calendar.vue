@@ -106,7 +106,7 @@ export default Vue.extend({
         return head({
             title: this.$t('calendar.headerLong'),
             banner: `calendar/${this.year.year}-overview.png`,
-        });
+        }, this.$translator);
     },
 });
 </script>

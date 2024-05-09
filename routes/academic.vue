@@ -20,7 +20,7 @@ export default Vue.extend({
     head() {
         return head({
             title: this.$t('links.academic.header'),
-        });
+        }, this.$translator);
     },
 });
 </script>

@@ -120,7 +120,7 @@ export default {
             banner: this.$config.links.zine.releases.length
                 ? `img-local/zine/${this.$config.links.zine.releases[0].banner}`
                 : null,
-        });
+        }, this.$translator);
     },
 };
 </script>

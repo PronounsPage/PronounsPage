@@ -33,7 +33,7 @@ export default Vue.extend({
     head() {
         return head({
             title: `${this.$t('admin.header')} • Profiles`,
-        });
+        }, this.$translator);
     },
 });
 </script>

@@ -132,7 +132,7 @@ export default Vue.extend({
     head() {
         return head({
             title: this.$t('api.header'),
-        });
+        }, this.$translator);
     },
 });
 </script>

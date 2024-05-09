@@ -83,7 +83,7 @@ export default Vue.extend({
         return head({
             title: this.$t('calendar.headerLong'),
             banner: `calendar/${this.day}.png`,
-        });
+        }, this.$translator);
     },
 });
 </script>
