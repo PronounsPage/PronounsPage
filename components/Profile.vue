@@ -51,12 +51,12 @@
                         <template #default="s">
                             <Flag
                                 v-if="typeof s.el === 'string'"
-                                :termkey="allFlags[s.el]"
-                                :name="s.el.startsWith('-') ? allFlags[s.el] : $translateForPronoun(allFlags[s.el], mainPronoun)"
+                                :termkey="allFlags[s.el].display"
+                                :name="$translateForPronoun(allFlags[s.el].display, mainPronoun)"
                                 :alt="$t(`flags_alt.${s.el.replace(/'/g, '*').replace(/ /g, '_')}`)"
                                 :img="`/flags/${s.el}.png`"
                                 :terms="terms || []"
-                                :asterisk="flagsAsterisk.includes(s.el)"
+                                :asterisk="allFlags[s.el].asterisk"
                             />
                             <Flag
                                 v-else
@@ -204,6 +204,7 @@
 import spelling from '../plugins/spelling.ts';
 import mainPronoun from '../plugins/mainPronoun.ts';
 import { calendar } from '../src/calendar/calendar.js';
+import { buildFlags } from '../src/flags.ts';
 import { buildImageUrl } from '../src/helpers.ts';
 
 export default spelling.extend(mainPronoun).extend({
@@ -216,10 +217,9 @@ export default spelling.extend(mainPronoun).extend({
     },
     data() {
         return {
-            allFlags: process.env.FLAGS,
+            allFlags: buildFlags(this.$config.locale),
             glue: ` ${this.$t('pronouns.or')} `,
             minAge: this.$config.ageLimit || 13,
-            flagsAsterisk: process.env.FLAGS_ASTERISK,
             normaliseUrl: (url) => {
                 try {
                     return new URL(url).toString();

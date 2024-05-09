@@ -9,7 +9,7 @@ import type { NuxtConfig } from '@nuxt/types';
 import type { IncomingMessage } from 'connect';
 import type { ServerResponse } from 'http';
 import type { Plugin as PostcssPlugin } from 'postcss';
-import { buildDict, buildList } from './src/helpers.ts';
+import { buildList } from './src/helpers.ts';
 import buildLocaleList from './src/buildLocaleList.ts';
 import formatError from './src/error.js';
 import type { Config } from './locale/config.ts';
@@ -59,42 +59,6 @@ const allVersionsUrls = buildList(function*() {
     }
 });
 process.env.ALL_LOCALES_URLS = allVersionsUrls.join(',');
-
-const buildFlags = (): Record<string, string> => {
-    const flags: [string, string][] = [];
-    for (const flag of fs.readdirSync(`${__dirname}/static/flags/`)) {
-        let flagDisplay = flag
-            .replace(new RegExp('\.png$'), '')
-            .replace(new RegExp('_', 'g'), '')
-            .trim();
-
-        if (flag.startsWith('.') || flag.startsWith('_')) {
-            continue;
-        }
-
-        if (flag.startsWith('-')) {
-            const tell = `-${config.locale}-`;
-            if (flag.startsWith(tell)) {
-                flagDisplay = flagDisplay.substring(tell.length);
-            } else {
-                continue;
-            }
-        }
-
-        flags.push([
-            flag.replace(new RegExp('\.png$'), ''),
-            flagDisplay,
-        ]);
-    }
-
-    flags.sort((a, b) => a[1].localeCompare(b[1]));
-
-    return buildDict(function *() {
-        for (const [key, display] of flags) {
-            yield [key, display];
-        }
-    });
-};
 
 const postCssPlugins: PostcssPlugin[] = [
     autoprefixer(),
@@ -365,10 +329,6 @@ const nuxtConfig: NuxtConfig = {
         PUBLIC_KEY: fs.readFileSync(`${__dirname}/keys/public.pem`).toString(),
         // @ts-expect-error: Nuxt checks for string, but object works fine
         LOCALES: locales,
-        // @ts-expect-error: Nuxt checks for string, but object works fine
-        FLAGS: buildFlags(),
-        // @ts-expect-error: Nuxt checks for string, but string[] works fine
-        FLAGS_ASTERISK: ['Heteroromantic', 'Heterosexual', 'Monoamorous', 'Monogamous', 'Cis Ally', 'Straight Ally'],
         BUCKET: `https://${process.env.AWS_S3_BUCKET}.s3-${process.env.AWS_REGION}.amazonaws.com`,
         CLOUDFRONT: process.env.CLOUDFRONT!,
         STATS_FILE: process.env.STATS_FILE!,
