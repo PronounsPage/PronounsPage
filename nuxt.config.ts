@@ -37,10 +37,6 @@ const logo = fs.readFileSync(`${__dirname}/static/logo/logo.svg`).toString('utf-
 const versionFile = `${__dirname}/cache/version`;
 const version = fs.existsSync(versionFile) ? fs.readFileSync(versionFile).toString('utf-8') : null;
 
-if (process.env.ENV) {
-    process.env.NODE_ENV = process.env.ENV;
-}
-
 const applePrivateKeyFile = `${__dirname}/keys/AuthKey_${process.env.APPLE_KEY_ID}.p8`;
 process.env.APPLE_PRIVATE_KEY = fs.existsSync(applePrivateKeyFile) ? fs.readFileSync(applePrivateKeyFile).toString('utf-8') : '';
 
@@ -322,7 +318,6 @@ const nuxtConfig: NuxtConfig = {
         transpile: ['markdown-it'],
     },
     env: {
-        ENV: process.env.ENV!,
         BASE_URL: process.env.BASE_URL!,
         HOME_URL: process.env.HOME_URL || 'https://pronouns.page',
         PUBLIC_KEY: fs.readFileSync(`${__dirname}/keys/public.pem`).toString(),
