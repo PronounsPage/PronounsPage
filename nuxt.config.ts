@@ -327,8 +327,6 @@ const nuxtConfig: NuxtConfig = {
         HOME_URL: process.env.HOME_URL || 'https://pronouns.page',
         TITLE: title,
         PUBLIC_KEY: fs.readFileSync(`${__dirname}/keys/public.pem`).toString(),
-        // @ts-expect-error: Nuxt checks for string, but object works fine
-        LOCALES: locales,
         BUCKET: `https://${process.env.AWS_S3_BUCKET}.s3-${process.env.AWS_REGION}.amazonaws.com`,
         CLOUDFRONT: process.env.CLOUDFRONT!,
         STATS_FILE: process.env.STATS_FILE!,

@@ -11,6 +11,7 @@ import translations from '../data/translations.suml';
 import baseTranslations from '../locale/_base/translations.suml';
 import { LoadScriptError } from '../src/errors.ts';
 import type { Config } from '../locale/config.ts';
+import buildLocaleList from '../src/buildLocaleList.ts';
 
 declare global {
     interface Window {
@@ -61,7 +62,7 @@ const plugin: Plugin = ({ app, store }, inject) => {
     });
 
     inject('locales', buildDict(function* () {
-        const locales = process.env.LOCALES as unknown as Record<string, LocaleDescription>;
+        const locales = buildLocaleList(app.$config.locale);
         if (app.$config.locale !== '_') {
             yield [app.$config.locale, locales[app.$config.locale]];
         }
