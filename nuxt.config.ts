@@ -323,7 +323,6 @@ const nuxtConfig: NuxtConfig = {
         PUBLIC_KEY: fs.readFileSync(`${__dirname}/keys/public.pem`).toString(),
         BUCKET: `https://${process.env.AWS_S3_BUCKET}.s3-${process.env.AWS_REGION}.amazonaws.com`,
         CLOUDFRONT: process.env.CLOUDFRONT!,
-        STATS_FILE: process.env.STATS_FILE!,
         TURNSTILE_SITEKEY: process.env.TURNSTILE_SITEKEY!,
         ALL_LOCALES_URLS: process.env.ALL_LOCALES_URLS,
         LOGO: logo,

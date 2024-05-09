@@ -15,8 +15,6 @@
 
 /locale/*.schema.json
 
-/stats.json
-
 /cache
 /static/card
 /static/img-local
