@@ -1,6 +1,6 @@
 <template>
     <Page>
-        <NotFound v-if="!$config.names || !$config.names.enabled || !$config.names.published && !$isGranted('names')" />
+        <NotFound v-if="!config.names || !config.names.enabled || !config.names.published && !$isGranted('names')" />
         <div v-else>
             <CommunityNav />
 
@@ -119,8 +119,14 @@ import { defineComponent } from 'vue';
 import { head, buildDict } from '../src/helpers.ts';
 import hash from '../plugins/hash.ts';
 import { Name } from '../src/classes.ts';
+import useConfig from '../composables/useConfig.ts';
 
 export default defineComponent({
+    setup() {
+        return {
+            config: useConfig(),
+        };
+    },
     data() {
         return {
             namesRaw: undefined,

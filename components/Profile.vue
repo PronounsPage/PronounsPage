@@ -9,7 +9,7 @@
                             @{{ user.username }}
                         </h2>
                         <p v-if="user.team || profile.teamName || profile.footerName" class="mb-2">
-                            <nuxt-link :to="`/${$config.contact.team.route}`" class="badge bg-primary text-white">
+                            <nuxt-link :to="`/${config.contact.team.route}`" class="badge bg-primary text-white">
                                 <Icon v="collective-logo.svg" class="inverted" />
                                 <T>contact.team.member</T>
                             </nuxt-link>
@@ -90,14 +90,14 @@
                             :escape="false"
                             :markdown="profile.markdown"
                             :pronunciation="s.el.pronunciation"
-                            :link="$config.locale === 'tok' && $config.pronouns.enabled ? `${$config.pronouns.prefix}/${s.el.value}` : null"
+                            :link="config.locale === 'tok' && config.pronouns.enabled ? `${config.pronouns.prefix}/${s.el.value}` : null"
                             :custom-opinions="profile.opinions"
                         />
                     </template>
                 </ExpandableList>
             </div>
             <div
-                v-if="profile.pronouns.length && $config.pronouns.enabled"
+                v-if="profile.pronouns.length && config.pronouns.enabled"
                 :class="['col-6', mainRowCount === 3 ? 'col-lg-4' : 'col-lg-6']"
             >
                 <h3>
@@ -110,7 +110,7 @@
                         <Opinion
                             :word="typeof s.el.pronoun === 'string' ? s.el.pronoun : s.el.pronoun.name(glue)"
                             :opinion="s.el.opinion"
-                            :link="`${$config.pronouns.prefix || ''}/${s.el.link}`"
+                            :link="`${config.pronouns.prefix || ''}/${s.el.link}`"
                             :custom-opinions="profile.opinions"
                         />
                     </template>
@@ -211,6 +211,7 @@ import mainPronoun from '../plugins/mainPronoun.ts';
 import { calendar } from '../src/calendar/calendar.ts';
 import { buildFlags } from '../src/flags.ts';
 import { buildImageUrl } from '../src/helpers.ts';
+import useConfig from '../composables/useConfig.ts';
 
 export default defineComponent({
     props: {
@@ -220,11 +221,16 @@ export default defineComponent({
         isStatic: { type: Boolean },
         expandLinks: { type: Boolean },
     },
+    setup() {
+        return {
+            config: useConfig(),
+        };
+    },
     data() {
         return {
-            allFlags: buildFlags(this.$config.locale),
+            allFlags: buildFlags(this.config.locale),
             glue: ` ${this.$t('pronouns.or')} `,
-            minAge: this.$config.ageLimit || 13,
+            minAge: this.config.ageLimit || 13,
             normaliseUrl: (url) => {
                 try {
                     return new URL(url).toString();
@@ -254,7 +260,7 @@ export default defineComponent({
             if (this.profile.names.length) {
                 c++;
             }
-            if (this.profile.pronouns.length && this.$config.pronouns.enabled) {
+            if (this.profile.pronouns.length && this.config.pronouns.enabled) {
                 c++;
             }
             if (this.profile.links.length) {

@@ -1,6 +1,6 @@
 <template>
     <section
-        v-if="$config.calendar && $config.calendar.enabled && events !== undefined"
+        v-if="config.calendar && config.calendar.enabled && events !== undefined"
         class="alert alert-light border"
     >
         <div class="d-flex flex-column-reverse flex-md-row justify-content-between">
@@ -17,7 +17,7 @@
                 <CalendarEvent :key="event.name" :event="event" />
             </li>
         </ul>
-        <nuxt-link v-if="link" :to="`/${$config.calendar.route}`" class="small">
+        <nuxt-link v-if="link" :to="`/${config.calendar.route}`" class="small">
             <Icon v="angle-right" />
             <T>calendar.headerLong</T>
         </nuxt-link>
@@ -28,11 +28,17 @@
 import { defineComponent } from 'vue';
 import { calendar } from '../src/calendar/calendar.ts';
 import { Day } from '../src/calendar/helpers.ts';
+import useConfig from '../composables/useConfig.ts';
 
 export default defineComponent({
     props: {
         day: { default: () => Day.today(), type: Day },
         link: { type: Boolean },
+    },
+    setup() {
+        return {
+            config: useConfig(),
+        };
     },
     data() {
         return {

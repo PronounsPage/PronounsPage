@@ -1,9 +1,9 @@
 <template>
-    <span v-if="$config.calendar?.enabled">
+    <span v-if="config.calendar?.enabled">
         <component
             :is="event.level === EventLevel.CustomDay ? 'span' : 'nuxt-link'"
             v-if="range"
-            :to="`/${$config.calendar.route}/${eventDays[0]}`"
+            :to="`/${config.calendar.route}/${eventDays[0]}`"
             class="badge bg-primary text-white"
         >
             <T v-if="month" :params="{ day: event.getRange(year) }">calendar.dates.{{ eventDays[0].month }}</T>
@@ -20,7 +20,7 @@
         <LinkedText v-else :text="eventName" />
         <a
             v-if="ics && event.level !== EventLevel.CustomDay"
-            :href="`/api/queer-calendar-${$config.locale}-${year}-${event.getUuid()}.ics`"
+            :href="`/api/queer-calendar-${config.locale}-${year}-${event.getUuid()}.ics`"
             class="small"
             :aria-label="`${$t('crud.download')} .ics`"
             :title="`${$t('crud.download')} .ics`"
@@ -39,6 +39,7 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
+import useConfig from '../composables/useConfig.ts';
 import { Event, EventLevel } from '../src/calendar/helpers.ts';
 import type { Day } from '../src/calendar/helpers.js';
 
@@ -51,6 +52,11 @@ export default defineComponent({
         addButton: { type: Boolean },
         removeButton: { type: Boolean },
         month: { type: Boolean },
+    },
+    setup() {
+        return {
+            config: useConfig(),
+        };
     },
     data() {
         return {

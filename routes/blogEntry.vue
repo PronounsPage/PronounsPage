@@ -2,8 +2,8 @@
     <Page>
         <NotFound v-if="!content" />
         <div v-else class="blog-post">
-            <p v-if="!$config.links.split">
-                <router-link v-if="$config.links.blog" :to="`/${$config.links.blogRoute}`">
+            <p v-if="!config.links.split">
+                <router-link v-if="config.links.blog" :to="`/${config.links.blogRoute}`">
                     <Icon v="pen-nib" />
                     <T>links.blog</T>
                 </router-link>
@@ -31,8 +31,14 @@ import { defineComponent } from 'vue';
 import { head } from '../src/helpers.ts';
 import parseMarkdown from '../src/parseMarkdown.ts';
 import Columnist from 'avris-columnist';
+import useConfig from '../composables/useConfig.ts';
 
 export default defineComponent({
+    setup() {
+        return {
+            config: useConfig(),
+        };
+    },
     async asyncData({ route, app }) {
         let content;
         try {

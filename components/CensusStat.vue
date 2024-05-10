@@ -9,6 +9,7 @@
 
 <script>
 import { fetchJson } from '../src/fetchJson.js';
+import useConfig from '../composables/useConfig.ts';
 
 export default {
     props: {
@@ -16,8 +17,13 @@ export default {
         item: { required: true },
         colour: { default: 'light' },
     },
+    setup() {
+        return {
+            config: useConfig(),
+        };
+    },
     data() {
-        if (!this.$config.census.enabled || !this.$config.census.latestResults) {
+        if (!this.config.census.enabled || !this.config.census.latestResults) {
             return {
                 enabled: false,
             };
@@ -26,9 +32,9 @@ export default {
         try {
             return {
                 enabled: true,
-                edition: this.$config.census.latestResults,
+                edition: this.config.census.latestResults,
                 percentage: fetchJson(
-                    `${this.$config.census.latestResults}/general/stats.json`,
+                    `${this.config.census.latestResults}/general/stats.json`,
                     `${this.type}.${this.item}`,
                 ),
             };

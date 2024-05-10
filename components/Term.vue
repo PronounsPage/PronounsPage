@@ -29,10 +29,10 @@
             <img v-for="image in term.images" :src="buildImageUrl(image, 'flag')" class="flag m-1" loading="lazy">
         </p>
 
-        <div v-if="$config.calendar?.enabled && events && events.length" class="alert">
+        <div v-if="config.calendar?.enabled && events && events.length" class="alert">
             <p class="mb-2">
                 <Icon v="calendar-star" />
-                <nuxt-link :to="`/${$config.calendar.route}`">
+                <nuxt-link :to="`/${config.calendar.route}`">
                     <T>calendar.headerLong</T>
                 </nuxt-link>:
             </p>
@@ -108,6 +108,7 @@ import { EventLevel } from '../src/calendar/helpers.ts';
 import { buildImageUrl } from '../src/helpers.ts';
 import { TermsEntry } from '../src/classes.ts';
 import type { Event } from '../src/calendar/helpers.ts';
+import useConfig from '../composables/useConfig.ts';
 
 export default defineComponent({
     props: {
@@ -116,6 +117,11 @@ export default defineComponent({
         flags: { type: Boolean },
         versions: { type: Boolean },
         events: { default: undefined, type: Array as PropType<Event[] | undefined> },
+    },
+    setup() {
+        return {
+            config: useConfig(),
+        };
     },
     data() {
         return {

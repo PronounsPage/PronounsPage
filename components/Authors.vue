@@ -2,7 +2,7 @@
     <ul class="list-unstyled">
         <li class="mb-2">
             <nuxt-link
-                :to="`/${$config.contact.team?.route}`"
+                :to="`/${config.contact.team?.route}`"
                 :class="bigteam ? 'btn btn-outline-primary border m-1' : ''"
             >
                 <Icon v="collective-logo.svg" :class="['invertible', bigteam ? 'hover-invertible' : '']" />
@@ -43,6 +43,7 @@
 import { defineComponent } from 'vue';
 import spelling from '../plugins/spelling.ts';
 import type { ContactAuthor } from '../locale/config.ts';
+import useConfig from '../composables/useConfig.ts';
 
 interface Data {
     authors: ContactAuthor[] | undefined;
@@ -51,6 +52,11 @@ interface Data {
 export default defineComponent({
     props: {
         bigteam: { type: Boolean },
+    },
+    setup() {
+        return {
+            config: useConfig(),
+        };
     },
     data(): Data {
         return {

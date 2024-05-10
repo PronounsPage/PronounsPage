@@ -105,7 +105,7 @@
                         </template>
                         <template #validation="s">
                             <p
-                                v-if="s.val && !pronounLibrary.isCanonical(s.val) && !($config.sources.extraTypes || []).includes(s.val)"
+                                v-if="s.val && !pronounLibrary.isCanonical(s.val) && !(config.sources.extraTypes || []).includes(s.val)"
                                 class="small text-danger"
                             >
                                 <Icon v="exclamation-triangle" />
@@ -179,6 +179,7 @@ import { defineComponent } from 'vue';
 import { pronounLibrary } from '../src/data.ts';
 import type { PronounLibrary } from '../src/classes.ts';
 import { Source } from '../src/classes.ts';
+import useConfig from '../composables/useConfig.ts';
 
 interface Data {
     form: {
@@ -204,6 +205,11 @@ interface Data {
 }
 
 export default defineComponent({
+    setup() {
+        return {
+            config: useConfig(),
+        };
+    },
     data(): Data {
         return {
             form: {

@@ -19,15 +19,15 @@ export default Vue.extend({
     },
     methods: {
         handleSpelling(str: string): string {
-            if (this.$config.locale === 'zh' && this.spelling === 'simplified') {
+            if (this.config.locale === 'zh' && this.spelling === 'simplified') {
                 return zhConverter.convertToSimplifiedChinese(str);
             }
 
-            if (this.$config.locale === 'pl' && this.spelling === 'futurysci') {
+            if (this.config.locale === 'pl' && this.spelling === 'futurysci') {
                 return futurus.futuriseText(str);
             }
 
-            if (this.$config.locale === 'en' && this.spelling === 'shavian') {
+            if (this.config.locale === 'en' && this.spelling === 'shavian') {
                 if (typeof window === 'undefined' || !window.toShavian) {
                     this.setSpelling(''); // dependencies not loaded, disable
                     return str;
@@ -44,14 +44,14 @@ export default Vue.extend({
                 return `<span class="shavian">${shavian}</span>`;
             }
 
-            if (this.$config.locale === 'tok' && this.spelling === 'sitelen') {
+            if (this.config.locale === 'tok' && this.spelling === 'sitelen') {
                 return `<span class="sitelen">${str}</span>`;
             }
 
             return str;
         },
         convertName(name: string): string {
-            if (this.$config.locale === 'tok') {
+            if (this.config.locale === 'tok') {
                 const m = name.match(/^jan (.+?) \(((?:[mnptkswlj]?[iueoa][mn]? ?)+)\)$/i);
                 if (!m) {
                     return escapeHtml(name);

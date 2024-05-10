@@ -19,7 +19,7 @@
 
         <Loading :value="sourceLibrary" size="5rem">
             <template v-if="sourceLibrary !== undefined">
-                <section v-show="$config.sources.submit">
+                <section v-show="config.sources.submit">
                     <SourceSubmitForm v-show="submitShown" ref="form" />
                     <button v-show="!submitShown" class="btn btn-success w-100" @click="submitShown = true">
                         <Icon v="plus-circle" />
@@ -44,7 +44,7 @@
                             <ul class="list-unstyled">
                                 <template v-for="pronoun in groupPronouns">
                                     <li
-                                        v-if="$config.sources.mergePronouns?.[pronoun.canonicalName] === undefined"
+                                        v-if="config.sources.mergePronouns?.[pronoun.canonicalName] === undefined"
                                         :key="pronoun.canonicalName"
                                     >
                                         <a :href="`#${toId(pronoun.name(glue))}`">
@@ -111,7 +111,7 @@
                 </section>
 
                 <template v-for="pronoun in pronouns">
-                    <section v-if="$config.sources.mergePronouns?.[pronoun.canonicalName] === undefined && sourceLibrary.getForPronoun(pronoun.canonicalName).length">
+                    <section v-if="config.sources.mergePronouns?.[pronoun.canonicalName] === undefined && sourceLibrary.getForPronoun(pronoun.canonicalName).length">
                         <SourceList
                             :sources="sourceLibrary.getForPronoun(pronoun.canonicalName)"
                             :pronoun="pronoun"
@@ -166,6 +166,7 @@ import { head } from '../src/helpers.ts';
 import hash from '../plugins/hash.ts';
 import type { SourceRaw } from '../src/classes.ts';
 import type SourceSubmitForm from '../components/SourceSubmitForm.vue';
+import useConfig from '../composables/useConfig.ts';
 
 interface Refs {
     form: InstanceType<typeof SourceSubmitForm> | undefined;
@@ -173,6 +174,11 @@ interface Refs {
 }
 
 export default defineComponent({
+    setup() {
+        return {
+            config: useConfig(),
+        };
+    },
     data() {
         return {
             pronouns,
@@ -220,7 +226,7 @@ export default defineComponent({
             }
         });
         this.sources = await this.$axios.$get('/sources');
-        this.sourceLibrary = new SourceLibrary(this.$config, this.sources!);
+        this.sourceLibrary = new SourceLibrary(this.config, this.sources!);
     },
     methods: {
         toId(str: string): string {

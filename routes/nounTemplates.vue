@@ -15,7 +15,7 @@
 
         <AdPlaceholder :phkey="['content-0', 'content-mobile-0']" />
 
-        <section v-if="$config.nouns.templates?.filter" class="sticky-top">
+        <section v-if="config.nouns.templates?.filter" class="sticky-top">
             <div class="input-group mb-3 bg-white">
                 <span class="input-group-text">
                     <Icon v="filter" />
@@ -34,12 +34,18 @@
 <script lang="ts">
 import { defineComponent } from 'vue';
 import { head } from '../src/helpers.ts';
+import useConfig from '../composables/useConfig.ts';
 
 interface Refs {
     filter: HTMLInputElement | undefined;
 }
 
 export default defineComponent({
+    setup() {
+        return {
+            config: useConfig(),
+        };
+    },
     data() {
         return {
             filter: '',

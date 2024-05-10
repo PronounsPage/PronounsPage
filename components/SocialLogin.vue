@@ -70,11 +70,17 @@
 
 <script>
 import social from '../plugins/social.ts';
+import useConfig from '../composables/useConfig.ts';
 
 export default social.extend({
     props: {
         provider: { required: true },
         options: { required: true },
+    },
+    setup() {
+        return {
+            config: useConfig(),
+        };
     },
     data() {
         return {
@@ -85,7 +91,7 @@ export default social.extend({
     computed: {
         link() {
             return this.buildSocialLoginConnectLink(
-                this.$config.locale,
+                this.config.locale,
                 this.provider,
                 this.options,
             );

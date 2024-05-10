@@ -32,20 +32,26 @@
 
 <script>
 import Columnist from 'avris-columnist';
+import useConfig from '../composables/useConfig.ts';
 
 export default {
     props: {
         posts: { required: true },
         details: { type: Boolean },
     },
+    setup() {
+        return {
+            config: useConfig(),
+        };
+    },
     data() {
         const shortcuts = {};
-        if (this.$config.blog && this.$config.blog.shortcuts) {
-            for (const shortcut in this.$config.blog.shortcuts) {
-                if (!this.$config.blog.shortcuts.hasOwnProperty(shortcut)) {
+        if (this.config.blog && this.config.blog.shortcuts) {
+            for (const shortcut in this.config.blog.shortcuts) {
+                if (!this.config.blog.shortcuts.hasOwnProperty(shortcut)) {
                     continue;
                 }
-                shortcuts[this.$config.blog.shortcuts[shortcut]] = shortcut;
+                shortcuts[this.config.blog.shortcuts[shortcut]] = shortcut;
             }
         }
 
@@ -75,9 +81,9 @@ export default {
             });
         },
         generateLink(slug) {
-            return this.shortcuts[slug] !== undefined && !(this.$config.blog.keepFullPath || []).includes(slug)
+            return this.shortcuts[slug] !== undefined && !(this.config.blog.keepFullPath || []).includes(slug)
                 ? `/${this.shortcuts[slug]}`
-                : `/${this.$config.links.blogRoute}/${slug}`;
+                : `/${this.config.links.blogRoute}/${slug}`;
         },
     },
 };

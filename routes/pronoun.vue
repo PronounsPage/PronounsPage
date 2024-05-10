@@ -76,7 +76,7 @@
             <section v-if="selectedPronoun.history">
                 <template v-for="part in selectedPronoun.history.replace(/\\@/g, '###').split('@')">
                     <template v-if="part === '__generator__'">
-                        <div v-if="$config.pronouns.generator?.disclaimer ?? true" class="alert alert-warning">
+                        <div v-if="config.pronouns.generator?.disclaimer ?? true" class="alert alert-warning">
                             <Icon v="exclamation-triangle" />
                             <T>pronouns.generated</T>
                         </div>
@@ -128,9 +128,15 @@ import { head } from '../src/helpers.ts';
 import GrammarTables from '../data/pronouns/GrammarTables.vue';
 import LinkedText from '../components/LinkedText.vue';
 import { ExampleCategory, SourceLibrary } from '../src/classes.ts';
+import useConfig from '../composables/useConfig.ts';
 
 export default {
     components: { LinkedText, GrammarTables },
+    setup() {
+        return {
+            config: useConfig(),
+        };
+    },
     async asyncData({ app }) {
         return {
             sources: await app.$axios.$get('/sources'),
@@ -139,12 +145,12 @@ export default {
     data() {
         const key = this.getPronounKeyFromUrl();
 
-        const selectedPronoun = this.$config.pronouns.enabled && key
-            ? buildPronoun(pronouns, key, this.$config, this.$translator)
+        const selectedPronoun = this.config.pronouns.enabled && key
+            ? buildPronoun(pronouns, key, this.config, this.$translator)
             : null;
 
         return {
-            exampleCategories: ExampleCategory.from(examples, this.$config),
+            exampleCategories: ExampleCategory.from(examples, this.config),
             pronouns,
             glue: ` ${this.$t('pronouns.or')} `,
 
@@ -175,7 +181,7 @@ export default {
     computed: {
         comprehensive: {
             get() {
-                return Object.hasOwn(this.$route.query, this.$config.pronouns.comprehensive);
+                return Object.hasOwn(this.$route.query, this.config.pronouns.comprehensive);
             },
             set(value) {
                 if (value === this.comprehensive) {
@@ -184,15 +190,15 @@ export default {
                 }
                 const query = structuredClone(this.$route.query);
                 if (value) {
-                    query[this.$config.pronouns.comprehensive] = null;
+                    query[this.config.pronouns.comprehensive] = null;
                 } else {
-                    delete query[this.$config.pronouns.comprehensive];
+                    delete query[this.config.pronouns.comprehensive];
                 }
                 this.$router.replace({ query });
             },
         },
         sourceLibrary() {
-            return new SourceLibrary(this.$config, this.sources);
+            return new SourceLibrary(this.config, this.sources);
         },
         groupedSources() {
             if (this.$route.query.hasOwnProperty('nosources')) {
@@ -200,8 +206,8 @@ export default {
             }
 
             let key = this.selectedPronoun.canonicalName;
-            if (this.$config.sources.mergePronouns[key] !== undefined) {
-                key = this.$config.sources.mergePronouns[key];
+            if (this.config.sources.mergePronouns[key] !== undefined) {
+                key = this.config.sources.mergePronouns[key];
             }
             return this.sourceLibrary.getForPronounExtended(key);
         },
@@ -214,11 +220,11 @@ export default {
     methods: {
         getPronounKeyFromUrl() {
             let url = this.$route.path;
-            if (this.$config.pronouns.prefix) {
-                if (!url.startsWith(this.$config.pronouns.prefix)) {
+            if (this.config.pronouns.prefix) {
+                if (!url.startsWith(this.config.pronouns.prefix)) {
                     return null;
                 }
-                url = url.substring(this.$config.pronouns.prefix.length);
+                url = url.substring(this.config.pronouns.prefix.length);
             }
             return decodeURIComponent(url.substr(1).replace(/\/$/, ''));
         },

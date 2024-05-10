@@ -1,5 +1,5 @@
 <template>
-    <Page v-if="$config.api">
+    <Page v-if="config.api">
         <h2>
             <Icon v="laptop-code" />
             <T>api.header</T>
@@ -15,7 +15,7 @@
                     <p>
                         <span class="badge bg-primary text-white">{{ method }}</span>
                         <code>{{ path }}</code>
-                        <a v-for="example in $config.api.examples[endpoint]" :href="$base + example" class="badge bg-light text-dark border mx-1" target="_blank" rel="noopener">
+                        <a v-for="example in config.api.examples[endpoint]" :href="$base + example" class="badge bg-light text-dark border mx-1" target="_blank" rel="noopener">
                             <Icon v="cog" />
                             <T>api.example</T>
                         </a>
@@ -42,10 +42,7 @@
 <script lang="ts">
 import { defineComponent } from 'vue';
 import { head } from '../src/helpers.ts';
-
-interface Data {
-    groups: Group[];
-}
+import useConfig from '../composables/useConfig.ts';
 
 interface Group {
     enabled: boolean | undefined;
@@ -64,10 +61,15 @@ function getProfile(routePart: string, param: string): Endpoint {
 }
 
 export default defineComponent({
-    data(): Data {
+    setup() {
         return {
-            groups: [{
-                enabled: this.$config.pronouns.enabled,
+            config: useConfig(),
+        };
+    },
+    computed: {
+        groups(): Group[] {
+            return [{
+                enabled: this.config.pronouns.enabled,
                 header: 'home.header',
                 icon: 'tags',
                 endpoints: {
@@ -78,7 +80,7 @@ export default defineComponent({
                     pronouns_banner: ['GET', '/api/banner/{pronoun}.png'],
                 },
             }, {
-                enabled: this.$config.sources.enabled,
+                enabled: this.config.sources.enabled,
                 header: 'sources.header',
                 icon: 'books',
                 endpoints: {
@@ -86,7 +88,7 @@ export default defineComponent({
                     sources_one: ['GET', '/api/sources/{id}'],
                 },
             }, {
-                enabled: this.$config.nouns.enabled,
+                enabled: this.config.nouns.enabled,
                 header: 'nouns.header',
                 icon: 'atom-alt',
                 endpoints: {
@@ -94,7 +96,7 @@ export default defineComponent({
                     nouns_search: ['GET', '/api/nouns/search/{term}'],
                 },
             }, {
-                enabled: this.$config.inclusive.enabled,
+                enabled: this.config.inclusive.enabled,
                 header: 'inclusive.header',
                 icon: 'book-heart',
                 endpoints: {
@@ -102,7 +104,7 @@ export default defineComponent({
                     inclusive_search: ['GET', '/api/inclusive/search/{term}'],
                 },
             }, {
-                enabled: this.$config.terminology.enabled,
+                enabled: this.config.terminology.enabled,
                 header: 'terminology.header',
                 icon: 'flag',
                 endpoints: {
@@ -110,7 +112,7 @@ export default defineComponent({
                     terms_search: ['GET', '/api/terms/search/{term}'],
                 },
             }, {
-                enabled: this.$config.profile.enabled,
+                enabled: this.config.profile.enabled,
                 header: 'profile.header',
                 icon: 'id-card',
                 endpoints: {
@@ -119,15 +121,15 @@ export default defineComponent({
                     user_socialLookup: ['GET', '/api/user/social-lookup/{provider}/{identifier}', undefined],
                 },
             }, {
-                enabled: this.$config.calendar?.enabled,
+                enabled: this.config.calendar?.enabled,
                 header: 'calendar.header',
                 icon: 'calendar-star',
                 endpoints: {
                     calendar_today: ['GET', '/api/calendar/today'],
                     calendar_day: ['GET', '/api/calendar/{day}'],
                 },
-            }],
-        };
+            }];
+        },
     },
     head() {
         return head({

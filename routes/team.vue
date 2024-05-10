@@ -105,7 +105,7 @@
                     <template v-if="locale === ''">
                         <T>contact.team.upcoming</T>
                     </template>
-                    <template v-else-if="locale === $config.locale">
+                    <template v-else-if="locale === config.locale">
                         {{ $locales[locale].name }}
                     </template>
                     <a v-else :href="$locales[locale].url">
@@ -137,6 +137,7 @@
 import { defineComponent } from 'vue';
 import { head } from '../src/helpers.ts';
 import spelling from '../plugins/spelling.ts';
+import useConfig from '../composables/useConfig.ts';
 
 interface Admin {
     username: string;
@@ -152,6 +153,11 @@ interface AsyncData {
 }
 
 export default defineComponent({
+    setup() {
+        return {
+            config: useConfig(),
+        };
+    },
     async asyncData({ app }): Promise<AsyncData> {
         const membersByLocaleRaw: Record<string, Admin[]> = await app.$axios.$get('/admin/list');
         return {
@@ -174,7 +180,7 @@ export default defineComponent({
                     continue;
                 }
                 for (const member of this.membersByLocale[locale]) {
-                    if (member.locale === this.$config.locale && member.credentials !== null) {
+                    if (member.locale === this.config.locale && member.credentials !== null) {
                         r.push(member);
                     }
                 }

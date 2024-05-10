@@ -23,7 +23,7 @@
             </div>
             <div class="btn-group mb-3 d-none d-md-flex bg-white category-filter">
                 <button
-                    v-for="category in $config.inclusive.categories"
+                    v-for="category in config.inclusive.categories"
                     :class="['btn btn-sm', filter === `:${category}` ? 'btn-primary' : 'btn-outline-primary']"
                     @click="filter = filter === `:${category}` ? '' : `:${category}`"
                 >
@@ -245,6 +245,7 @@ import hash from '../plugins/hash.ts';
 import type { InclusiveEntryRaw } from '../src/classes.ts';
 import type InclusiveSubmitForm from './InclusiveSubmitForm.vue';
 import type Table from './Table.vue';
+import useConfig from '../composables/useConfig.ts';
 
 interface Data {
     filter: string,
@@ -261,6 +262,11 @@ interface Refs {
 export default defineComponent({
     props: {
         load: { type: Boolean },
+    },
+    setup() {
+        return {
+            config: useConfig(),
+        };
     },
     data(): Data {
         return {

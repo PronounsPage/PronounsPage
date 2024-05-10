@@ -41,6 +41,7 @@ import adPlaceholders from '../src/adPlaceholders.js';
 import getAdsInternal from '../src/adsInternal.js';
 import { mapState } from 'vuex';
 import { randomItemWeighted } from '../src/helpers.ts';
+import useConfig from '../composables/useConfig.ts';
 
 const MOBILE_BREAKPOINT = 992;
 
@@ -48,10 +49,15 @@ export default {
     props: {
         phkey: { required: true },
     },
+    setup() {
+        return {
+            config: useConfig(),
+        };
+    },
     data() {
         return {
             isMobile: undefined,
-            adsInternal: getAdsInternal(this.$config.locale),
+            adsInternal: getAdsInternal(this.config.locale),
         };
     },
     mounted() {
@@ -83,7 +89,7 @@ export default {
             return this.phkey[this.isMobile ? 1 : 0];
         },
         externalAdsEnabled() {
-            return this.$config.ads && this.$config.ads.enabled;
+            return this.config.ads && this.config.ads.enabled;
         },
         active() {
             return this.isMobile !== undefined && this.currentKey &&

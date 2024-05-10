@@ -14,12 +14,18 @@
 <script lang="ts">
 import { defineComponent } from 'vue';
 import { head } from '../src/helpers.ts';
+import useConfig from '../composables/useConfig.ts';
 
 export default defineComponent({
     layout: 'basic',
+    setup() {
+        return {
+            config: useConfig(),
+        };
+    },
     async asyncData({ app, route }) {
         return {
-            user: await app.$axios.$get(`/profile/get/${encodeURIComponent(route.params.pathMatch)}?version=2&lprops[${app.$config.locale}]=all`),
+            user: await app.$axios.$get(`/profile/get/${encodeURIComponent(route.params.pathMatch)}?version=2&lprops[${app.config.locale}]=all`),
         };
     },
     head() {
@@ -31,7 +37,7 @@ export default defineComponent({
     computed: {
         profile() {
             for (const locale in this.user.profiles) {
-                if (locale === this.$config.locale) {
+                if (locale === this.config.locale) {
                     return this.user.profiles[locale];
                 }
             }

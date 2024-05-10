@@ -1,5 +1,5 @@
 <template>
-    <div v-if="$config.pronouns.comprehensive" class="btn-group" role="group">
+    <div v-if="config.pronouns.comprehensive" class="btn-group" role="group">
         <button
             :class="['btn btn-sm', !value ? 'btn-primary' : 'btn-outline-primary']"
             @click="$emit('input', false)"
@@ -17,10 +17,16 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
+import useConfig from '../composables/useConfig.ts';
 
 export default defineComponent({
     props: {
         value: { default: false, type: Boolean },
+    },
+    setup() {
+        return {
+            config: useConfig(),
+        };
     },
 });
 </script>

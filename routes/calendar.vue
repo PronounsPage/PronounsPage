@@ -1,5 +1,5 @@
 <template>
-    <component :is="basic ? 'div' : 'Page'" v-if="$config.calendar?.enabled">
+    <component :is="basic ? 'div' : 'Page'" v-if="config.calendar?.enabled">
         <div v-if="year" :class="basic ? 'py-5' : ''">
             <CommunityNav v-if="!basic" />
 
@@ -9,9 +9,9 @@
                     <T>calendar.headerLong</T> <small class="text-muted">({{ year.year }})</small>
                 </span>
                 <span v-if="basic" class="h4 mt-2">
-                    <nuxt-link :to="`/${$config.calendar.route}`">
+                    <nuxt-link :to="`/${config.calendar.route}`">
                         <Logo />
-                        <T>domain</T>/{{ $config.calendar.route }}
+                        <T>domain</T>/{{ config.calendar.route }}
                     </nuxt-link>
                 </span>
                 <span v-else class="btn-group">
@@ -84,10 +84,16 @@ import { defineComponent } from 'vue';
 import { head } from '../src/helpers.ts';
 import { calendar } from '../src/calendar/calendar.ts';
 import { Day } from '../src/calendar/helpers.ts';
+import useConfig from '../composables/useConfig.ts';
 
 export default defineComponent({
     layout({ route }) {
         return route.query.layout === 'basic' ? 'basic' : 'default';
+    },
+    setup() {
+        return {
+            config: useConfig(),
+        };
     },
     data() {
         return {

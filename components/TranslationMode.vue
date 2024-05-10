@@ -1,7 +1,7 @@
 <template>
     <div
-        v-if="translationModeVisible && $user() && !$config.disableTranslationProposals"
-        :class="['scroll-btn', 'd-print-none', 'd-flex', 'align-items-center', $config.ads && $config.ads.enabled ? 'higher' : '']"
+        v-if="translationModeVisible && $user() && !config.disableTranslationProposals"
+        :class="['scroll-btn', 'd-print-none', 'd-flex', 'align-items-center', config.ads && config.ads.enabled ? 'higher' : '']"
     >
         <template v-if="translationMode">
             <button class="btn btn-info btn-sm m-1 px-3 py-1 d-flex justify-content-center align-items-center" @click="showChanges">
@@ -34,8 +34,14 @@
 <script>
 import { mapState } from 'vuex';
 import Suml from 'suml';
+import useConfig from '../composables/useConfig.ts';
 
 export default {
+    setup() {
+        return {
+            config: useConfig(),
+        };
+    },
     data() {
         return {
         };

@@ -1,8 +1,8 @@
 <template>
     <div class="pt-1">
-        <div v-if="spellings.hasOwnProperty($config.locale)" class="btn-group m-2">
+        <div v-if="spellings.hasOwnProperty(config.locale)" class="btn-group m-2">
             <button
-                v-for="(display, code) in spellings[$config.locale]"
+                v-for="(display, code) in spellings[config.locale]"
                 :class="['btn btn-sm', getSpelling() === code ? 'btn-secondary disabled' : 'btn-outline-secondary', code === 'sitelen' ? 'sitelen' : '']"
                 :disabled="getSpelling() === code"
                 @click="setSpelling(code)"
@@ -19,15 +19,15 @@
         >
             <template #toggle>
                 <Icon v="language" />
-                {{ $locales[$config.locale].name }}
-                <small v-if="$locales[$config.locale].extra" class="text-muted">
-                    ({{ $locales[$config.locale].extra }})
+                {{ $locales[config.locale].name }}
+                <small v-if="$locales[config.locale].extra" class="text-muted">
+                    ({{ $locales[config.locale].extra }})
                 </small>
             </template>
 
             <template #menu>
                 <template v-for="(options, locale) in $locales">
-                    <li v-if="locale !== $config.locale" :key="locale" class="w-50">
+                    <li v-if="locale !== config.locale" :key="locale" class="w-50">
                         <a :href="options.url" class="dropdown-item">
                             <LocaleIcon :locale="options" />
                             {{ options.name }}
@@ -56,10 +56,16 @@
 <script>
 import { mapState } from 'vuex';
 import { longtimeCookieSetting } from '../src/cookieSettings.ts';
+import useConfig from '../composables/useConfig.ts';
 
 export default {
     props: {
         end: { type: Boolean },
+    },
+    setup() {
+        return {
+            config: useConfig(),
+        };
     },
     data() {
         return {
@@ -72,8 +78,8 @@ export default {
     methods: {
         getSpelling() {
             return this.spelling || (
-                this.spellings.hasOwnProperty(this.$config.locale)
-                    ? Object.keys(this.spellings[this.$config.locale])[0]
+                this.spellings.hasOwnProperty(this.config.locale)
+                    ? Object.keys(this.spellings[this.config.locale])[0]
                     : null
             );
         },

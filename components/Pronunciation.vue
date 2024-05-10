@@ -14,16 +14,22 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
+import useConfig from '../composables/useConfig.ts';
 
 export default defineComponent({
     props: {
         pronunciation: { required: true, type: String },
         text: { default: false, type: Boolean },
     },
+    setup() {
+        return {
+            config: useConfig(),
+        };
+    },
     computed: {
         voices(): string[] {
-            if (this.$config.pronunciation?.enabled) {
-                return Object.keys(this.$config.pronunciation.voices);
+            if (this.config.pronunciation?.enabled) {
+                return Object.keys(this.config.pronunciation.voices);
             } else {
                 return [];
             }

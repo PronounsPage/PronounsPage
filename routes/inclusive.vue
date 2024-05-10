@@ -23,12 +23,18 @@ import { defineComponent } from 'vue';
 import { head } from '../src/helpers.ts';
 import hash from '../plugins/hash.ts';
 import type InclusiveDictionary from '../components/InclusiveDictionary.vue';
+import useConfig from '../composables/useConfig.ts';
 
 interface Refs {
     inclusivedictionary: InstanceType<typeof InclusiveDictionary> | undefined;
 }
 
 export default defineComponent({
+    setup() {
+        return {
+            config: useConfig(),
+        };
+    },
     head() {
         return head({
             title: this.$t('inclusive.headerLong'),
@@ -41,7 +47,7 @@ export default defineComponent({
         },
     },
     mounted() {
-        this.handleHash(this.$config.inclusive.hashNamespace || '', (filter) => {
+        this.handleHash(this.config.inclusive.hashNamespace || '', (filter) => {
             this.$tRefs.inclusivedictionary?.setFilter(filter);
         });
     },

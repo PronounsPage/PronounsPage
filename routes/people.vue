@@ -44,8 +44,14 @@ import { defineComponent } from 'vue';
 import { people } from '../src/data.ts';
 import { head } from '../src/helpers.ts';
 import { SourceLibrary } from '../src/classes.ts';
+import useConfig from '../composables/useConfig.ts';
 
 export default defineComponent({
+    setup() {
+        return {
+            config: useConfig(),
+        };
+    },
     async asyncData({ app }) {
         return {
             sources: await app.$axios.$get('/sources'),
@@ -64,7 +70,7 @@ export default defineComponent({
     },
     computed: {
         sourceLibrary() {
-            return new SourceLibrary(this.$config, this.sources);
+            return new SourceLibrary(this.config, this.sources);
         },
     },
 });

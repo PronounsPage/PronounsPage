@@ -1,11 +1,11 @@
 <template>
-    <div v-if="$config.calendar?.enabled" class="calendar">
+    <div v-if="config.calendar?.enabled" class="calendar">
         <div v-for="i in (startingDayOfWeek - 1)" :key="i"></div>
         <component
             :is="tooltips || getDayClass(d) === 'day' ? 'div' : 'nuxt-link'"
             v-for="d in iterateMonth(year.year, month)"
             :key="d.toString()"
-            :to="`/${$config.calendar.route}/${d}`"
+            :to="`/${config.calendar.route}/${d}`"
             :class="['rounded-circle', getDayClass(d), mark && d.equals(mark) ? 'day-today' : '', d.equals(selectedDay) ? 'day-selected' : '']"
             :data-flag="getDayFlag(d)"
             :style="getDayFlag(d) ? `background-image: url('${getDayFlag(d)}')` : ''"
@@ -20,7 +20,7 @@
                         <DateWords :day="d" />
                     </p>
                     <span>
-                        <nuxt-link :to="`/${$config.calendar.route}/${d}`">
+                        <nuxt-link :to="`/${config.calendar.route}/${d}`">
                             <Icon v="link" />
                             <T>calendar.link</T>
                         </nuxt-link>
@@ -45,6 +45,7 @@
 import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
 import { Day, iterateMonth, EventLevel, Year } from '../src/calendar/helpers.ts';
+import useConfig from '../composables/useConfig.ts';
 
 interface Data {
     iterateMonth: typeof iterateMonth;
@@ -57,6 +58,11 @@ export default defineComponent({
         month: { required: true, type: Number },
         mark: { default: null, type: Day as PropType<Day | null> },
         tooltips: { type: Boolean },
+    },
+    setup() {
+        return {
+            config: useConfig(),
+        };
     },
     data(): Data {
         return {

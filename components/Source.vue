@@ -54,7 +54,7 @@
                 <li class="list-inline-item">
                     <span
                         v-for="p in source.pronouns"
-                        :class="['badge', pronounLibrary.isCanonical(p) || ($config.sources.extraTypes || []).includes(p) ? 'bg-success' : 'bg-danger', 'm-1']"
+                        :class="['badge', pronounLibrary.isCanonical(p) || (config.sources.extraTypes || []).includes(p) ? 'bg-success' : 'bg-danger', 'm-1']"
                     >
                         <Spelling :text="p" />
                     </span>
@@ -113,12 +113,18 @@
 <script>
 import { pronounLibrary } from '../src/data.ts';
 import LazyHydrate from 'vue-lazy-hydration';
+import useConfig from '../composables/useConfig.ts';
 
 export default {
     components: { LazyHydrate },
     props: {
         source: { required: true },
         manage: { type: Boolean },
+    },
+    setup() {
+        return {
+            config: useConfig(),
+        };
     },
     data() {
         return {

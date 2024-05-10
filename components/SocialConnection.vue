@@ -20,7 +20,7 @@
             <template v-if="providerOptions.instanceRequired">
                 <form
                     v-if="formShown"
-                    :action="buildSocialLoginConnectLink($config.locale, provider, providerOptions)"
+                    :action="buildSocialLoginConnectLink(config.locale, provider, providerOptions)"
                     class="input-group input-group-sm"
                 >
                     <input
@@ -42,7 +42,7 @@
             </template>
             <a
                 v-else
-                :href="buildSocialLoginConnectLink($config.locale, provider, providerOptions)"
+                :href="buildSocialLoginConnectLink(config.locale, provider, providerOptions)"
                 class="badge badge-lg bg-light text-dark border"
             >
                 <Icon v="link" />
@@ -60,7 +60,7 @@
             </span>
             <br class="d-md-none">
             <a
-                :href="buildSocialLoginConnectLink($config.locale, provider, providerOptions, connection.name.split('@').slice(-1)[0])"
+                :href="buildSocialLoginConnectLink(config.locale, provider, providerOptions, connection.name.split('@').slice(-1)[0])"
                 class="badge badge-lg bg-light text-dark border"
             >
                 <Icon v="sync" />
@@ -77,12 +77,18 @@
 
 <script>
 import social from '../plugins/social.ts';
+import useConfig from '../composables/useConfig.ts';
 
 export default social.extend({
     props: {
         provider: { required: true },
         providerOptions: { required: true },
         connection: {},
+    },
+    setup() {
+        return {
+            config: useConfig(),
+        };
     },
     data() {
         return {

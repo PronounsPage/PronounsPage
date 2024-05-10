@@ -211,7 +211,7 @@
                         <li
                             v-for="locale in Object.keys($locales)"
                             :key="locale"
-                            :class="['list-group-item', locale === $config.locale ? 'profile-current' : '']"
+                            :class="['list-group-item', locale === config.locale ? 'profile-current' : '']"
                         >
                             <ProfileOverview :username="username" :profile="profiles[locale]" :locale="locale" @update="setProfiles" />
                         </li>
@@ -295,8 +295,14 @@ import { socialProviders } from '../src/socialProviders.ts';
 import { gravatar } from '../src/helpers.ts';
 import { mapState } from 'vuex';
 import { usernameRegex } from '../src/username.ts';
+import useConfig from '../composables/useConfig.ts';
 
 export default {
+    setup() {
+        return {
+            config: useConfig(),
+        };
+    },
     data() {
         return {
             username: this.$user().username,

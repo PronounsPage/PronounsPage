@@ -52,7 +52,7 @@
             <div class="form-group">
                 <label><strong><T>inclusive.categories</T><T>quotation.colon</T></strong></label>
                 <a
-                    v-for="category in $config.inclusive.categories"
+                    v-for="category in config.inclusive.categories"
                     href="#"
                     :class="['badge border mx-1 text-decoration-none', form.categories.includes(category) ? 'bg-primary text-white' : 'bg-light text-primary']"
                     @click.prevent="form.categories = form.categories.includes(category) ? form.categories.filter(c => c !== category) : [...form.categories, category]"
@@ -100,6 +100,7 @@
 <script lang="ts">
 import { defineComponent } from 'vue';
 import type { InclusiveEntry } from '../src/classes.ts';
+import useConfig from '../composables/useConfig.ts';
 
 interface Data {
     form: {
@@ -117,6 +118,11 @@ interface Data {
 }
 
 export default defineComponent({
+    setup() {
+        return {
+            config: useConfig(),
+        };
+    },
     data(): Data {
         return {
             form: {

@@ -141,7 +141,7 @@
 
         <AdPlaceholder :phkey="['content-1', 'content-mobile-1']" />
 
-        <template v-if="$config.nouns.submit">
+        <template v-if="config.nouns.submit">
             <Separator icon="plus" />
 
             <div class="px-3">
@@ -159,6 +159,7 @@ import hash from '../plugins/hash.ts';
 import type { NounRaw } from '../src/classes.ts';
 import type NounSubmitForm from './NounSubmitForm.vue';
 import type Table from './Table.vue';
+import useConfig from '../composables/useConfig.ts';
 
 interface Refs {
     filter: HTMLInputElement | undefined;
@@ -176,6 +177,11 @@ export default defineComponent({
     props: {
         load: { type: Boolean },
     },
+    setup() {
+        return {
+            config: useConfig(),
+        };
+    },
     data(): Data {
         return {
             filter: '',
@@ -192,7 +198,7 @@ export default defineComponent({
                 return {};
             }
 
-            const config = this.$config;
+            const config = this.config;
 
             return buildDict(function* (that) {
                 const sorted = that.nounsRaw!.sort((a, b) => {

@@ -16,7 +16,7 @@
         <AdPlaceholder :phkey="['content-0', 'content-mobile-0']" />
 
         <NounsExtra>
-            <details v-if="$config.nouns.collapsable" ref="dictionarywrapper" class="border mb-3">
+            <details v-if="config.nouns.collapsable" ref="dictionarywrapper" class="border mb-3">
                 <summary class="bg-light p-3" @click="$tRefs.collapsabledictionary?.loadNouns()">
                     <h4 class="h5 d-inline">
                         <Icon v="book" />
@@ -39,6 +39,7 @@ import NounsNav from '../data/nouns/NounsNav.vue';
 import NounsExtra from '../data/nouns/NounsExtra.vue';
 import hash from '../plugins/hash.ts';
 import type Dictionary from '../components/Dictionary.vue';
+import useConfig from '../composables/useConfig.ts';
 
 interface Refs {
     dictionarywrapper: HTMLDetailsElement | undefined;
@@ -48,6 +49,11 @@ interface Refs {
 
 export default defineComponent({
     components: { NounsNav, NounsExtra },
+    setup() {
+        return {
+            config: useConfig(),
+        };
+    },
     head() {
         return head({
             title: this.$t('nouns.headerLonger'),
@@ -60,7 +66,7 @@ export default defineComponent({
         },
     },
     mounted() {
-        this.handleHash(this.$config.nouns.hashNamespace || '', (filter) => {
+        this.handleHash(this.config.nouns.hashNamespace || '', (filter) => {
             if (this.$tRefs.dictionarywrapper) {
                 this.$tRefs.dictionarywrapper.open = true;
                 this.$tRefs.collapsabledictionary?.setFilter(filter);

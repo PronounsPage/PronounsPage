@@ -3,7 +3,7 @@
         <Separator icon="smile-wink" />
         <div class="row my-5">
             <div class="col-12 col-md-6 offset-md-3">
-                <div v-if="$config.locale === 'pl'" class="alert alert-warning">
+                <div v-if="config.locale === 'pl'" class="alert alert-warning">
                     <p>
                         <Spelling text="Gratulacje! Udało Ci się odblokować" /> <a href="https://www.webopedia.com/definitions/easter-egg/" target="_blank" rel="noopener">easter egga</a>!
                     </p>
@@ -18,7 +18,7 @@
                         </button>
                     </p>
                 </div>
-                <div v-else-if="$config.locale === 'en'" class="alert alert-warning">
+                <div v-else-if="config.locale === 'en'" class="alert alert-warning">
                     <p>
                         <Spelling text="Congrats! You've discovered" /> <a href="https://www.webopedia.com/definitions/easter-egg/" target="_blank" rel="noopener">an easter egg</a>!
                     </p>
@@ -41,6 +41,7 @@
 <script>
 import { mapState } from 'vuex';
 import { longtimeCookieSetting } from '../src/cookieSettings.ts';
+import useConfig from '../composables/useConfig.ts';
 
 const konami = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
 
@@ -70,10 +71,15 @@ const EGGS_BY_LOCALE = {
 };
 
 export default {
+    setup() {
+        return {
+            config: useConfig(),
+        };
+    },
     data() {
         return {
             lastCharacters: [],
-            egg: EGGS_BY_LOCALE[this.$config.locale],
+            egg: EGGS_BY_LOCALE[this.config.locale],
         };
     },
     mounted() {

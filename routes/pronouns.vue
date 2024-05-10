@@ -1,16 +1,16 @@
 <template>
-    <Page v-if="$config.pronouns.enabled">
+    <Page v-if="config.pronouns.enabled">
         <section>
             <Suggested />
 
             <div
-                v-if="$config.pronouns.sentence && $config.pronouns.sentence.examples"
+                v-if="config.pronouns.sentence && config.pronouns.sentence.examples"
                 class="alert alert-info small mt-3"
             >
                 <Icon v="lightbulb-on" />
                 <T>pronouns.sentence</T>
                 <ul class="mb-0">
-                    <li v-for="example in $config.pronouns.sentence.examples">
+                    <li v-for="example in config.pronouns.sentence.examples">
                         <a :href="`https://${example}`" target="_blank" rel="noopener">{{ example }}</a>
                     </li>
                 </ul>
@@ -34,7 +34,7 @@
                         <SimplePronounList :pronouns="groupPronouns" />
                     </li>
                 </template>
-                <li v-if="$config.pronouns.generator.enabled" id="generator" class="list-group-item">
+                <li v-if="config.pronouns.generator.enabled" id="generator" class="list-group-item">
                     <p class="h5">
                         <T>home.generator.header</T>
                     </p>
@@ -78,7 +78,7 @@
                             <div class="alert alert-primary">
                                 <p class="h3 mb-0 text-center">
                                     <Spelling escape :text="selectedPronoun.name(glue)" />
-                                    <template v-if="$config.pronouns.generator.description ?? true">
+                                    <template v-if="config.pronouns.generator.description ?? true">
                                         <br>
                                         <input
                                             v-model="selectedPronoun.description"
@@ -110,7 +110,7 @@
                                         </template>
                                     </li>
                                 </ul>
-                                <div v-if="$config.pronouns.plurals" class="my-3">
+                                <div v-if="config.pronouns.plurals" class="my-3">
                                     <div v-if="isHonorific" class="custom-control custom-switch">
                                         <input
                                             id="pluralHonorific"
@@ -141,7 +141,7 @@
                                 <T icon="info-circle">home.generator.alt</T>
                             </p>
                             <!-- TODO #136
-                            <p class="small" v-if="$config.pronunciation.enabled && $te('home.generator.pronunciation')">
+                            <p class="small" v-if="config.pronunciation.enabled && $te('home.generator.pronunciation')">
                                 <Icon v="info-circle"/>
                                 <T>home.generator.pronunciation</T>
                             </p>
@@ -150,7 +150,7 @@
                         <div v-if="link" class="card-footer">
                             <LinkInput :link="link" />
                             <div
-                                v-if="!usedBaseEquals && ($config.pronouns.generator.disclaimer ?? true)"
+                                v-if="!usedBaseEquals && (config.pronouns.generator.disclaimer ?? true)"
                                 class="alert alert-warning"
                             >
                                 <Icon v="exclamation-triangle" />
@@ -161,13 +161,13 @@
                 </li>
                 <li id="multiple" class="list-group-item">
                     <p class="h5">
-                        <Spelling :text="$config.pronouns.multiple.name" />
+                        <Spelling :text="config.pronouns.multiple.name" />
                     </p>
-                    <div v-if="$config.pronouns.multiple.description" class="small my-1">
+                    <div v-if="config.pronouns.multiple.description" class="small my-1">
                         <Icon v="info-circle" />
-                        <em><Spelling :text="$config.pronouns.multiple.description" /></em>
+                        <em><Spelling :text="config.pronouns.multiple.description" /></em>
                     </div>
-                    <SimplePronounList :pronouns="$config.pronouns.multiple.examples" class="mb-3" />
+                    <SimplePronounList :pronouns="config.pronouns.multiple.examples" class="mb-3" />
                     <a v-if="!customiseMultiple" href="#" class="btn btn-outline-primary w-100" @click.prevent="customiseMultiple = true">
                         <Icon v="sliders-h-square" />
                         <T>pronouns.alt.button</T>
@@ -198,16 +198,16 @@
                         </div>
                     </div>
                 </li>
-                <li v-if="$config.pronouns.null !== false" id="nameself" class="list-group-item">
+                <li v-if="config.pronouns.null !== false" id="nameself" class="list-group-item">
                     <p class="h5">
-                        <LinkedText :text="$config.pronouns.null.description" />
+                        <LinkedText :text="config.pronouns.null.description" />
                         <NormativeBadge />
                     </p>
-                    <div v-if="$config.pronouns.null.history" class="small my-1">
+                    <div v-if="config.pronouns.null.history" class="small my-1">
                         <Icon v="info-circle" />
-                        <LinkedText :text="$config.pronouns.null.history" />
+                        <LinkedText :text="config.pronouns.null.history" />
                     </div>
-                    <SimplePronounList :pronouns="$config.pronouns.null.examples" class="mb-3" />
+                    <SimplePronounList :pronouns="config.pronouns.null.examples" class="mb-3" />
                     <button
                         v-if="!customiseNullPronouns"
                         type="button"
@@ -235,22 +235,22 @@
                         </div>
                         <div v-if="nullPronounsLink" class="card-footer">
                             <LinkInput :link="nullPronounsLink" />
-                            <div v-if="$config.pronouns.generator.disclaimer ?? true" class="alert alert-warning">
+                            <div v-if="config.pronouns.generator.disclaimer ?? true" class="alert alert-warning">
                                 <Icon v="exclamation-triangle" />
                                 <T>pronouns.generated</T>
                             </div>
                         </div>
                     </div>
                 </li>
-                <li v-if="$config.pronouns.emoji !== false" class="list-group-item">
+                <li v-if="config.pronouns.emoji !== false" class="list-group-item">
                     <p class="h5">
-                        <Spelling :text="$config.pronouns.emoji.description" />
+                        <Spelling :text="config.pronouns.emoji.description" />
                     </p>
-                    <div v-if="$config.pronouns.emoji.history" class="small my-1">
+                    <div v-if="config.pronouns.emoji.history" class="small my-1">
                         <Icon v="info-circle" />
-                        <LinkedText :text="$config.pronouns.emoji.history" />
+                        <LinkedText :text="config.pronouns.emoji.history" />
                     </div>
-                    <SimplePronounList :pronouns="$config.pronouns.emoji.examples" class="mb-3" />
+                    <SimplePronounList :pronouns="config.pronouns.emoji.examples" class="mb-3" />
                     <button
                         v-if="!customiseEmojiPronouns"
                         type="button"
@@ -277,27 +277,27 @@
                         </div>
                         <div v-if="emojiPronounsLink" class="card-footer">
                             <LinkInput :link="emojiPronounsLink" />
-                            <div v-if="$config.pronouns.generator.disclaimer ?? true" class="alert alert-warning">
+                            <div v-if="config.pronouns.generator.disclaimer ?? true" class="alert alert-warning">
                                 <Icon v="exclamation-triangle" />
                                 <T>pronouns.generated</T>
                             </div>
                         </div>
                     </div>
                 </li>
-                <li v-if="$config.pronouns.mirror" id="mirror" class="list-group-item">
+                <li v-if="config.pronouns.mirror" id="mirror" class="list-group-item">
                     <p class="h5">
-                        <nuxt-link :to="`/${$config.pronouns.mirror.route}`">
-                            <LinkedText :text="$config.pronouns.mirror.name" />
+                        <nuxt-link :to="`/${config.pronouns.mirror.route}`">
+                            <LinkedText :text="config.pronouns.mirror.name" />
                         </nuxt-link>
                     </p>
-                    <div v-if="$config.pronouns.mirror.description" class="small my-1">
+                    <div v-if="config.pronouns.mirror.description" class="small my-1">
                         <Icon v="info-circle" />
-                        <LinkedText :text="$config.pronouns.mirror.description" />
+                        <LinkedText :text="config.pronouns.mirror.description" />
                     </div>
                 </li>
-                <li v-if="$config.pronouns.any" class="list-group-item">
+                <li v-if="config.pronouns.any" class="list-group-item">
                     <p class="h5">
-                        <nuxt-link :to="`/${$config.pronouns.any}`">
+                        <nuxt-link :to="`/${config.pronouns.any}`">
                             <T>pronouns.any.header</T>
                         </nuxt-link>
                     </p>
@@ -306,12 +306,12 @@
                     </p>
                     <ul v-if="Object.keys(pronounLibrary.byKey()).length" class="small">
                         <li>
-                            <nuxt-link :to="`/${$config.pronouns.any}`">
+                            <nuxt-link :to="`/${config.pronouns.any}`">
                                 <T>pronouns.any.short</T>
                             </nuxt-link>
                         </li>
                         <li v-for="(merged, key) in pronounLibrary.byKey()" :key="key">
-                            <nuxt-link :to="`/${$config.pronouns.any}:${key}`">
+                            <nuxt-link :to="`/${config.pronouns.any}:${key}`">
                                 <Spelling :text="merged.short($translator)" />
                             </nuxt-link>
                         </li>
@@ -335,7 +335,8 @@
 </template>
 
 <script lang="ts">
-import { defineComponent } from 'vue';
+import { useNuxtApp } from 'nuxt/app';
+import { defineComponent, ref } from 'vue';
 import { examples, pronouns, pronounLibrary } from '../src/data.ts';
 import { NULL_PRONOUNS_MAXLENGTH } from '../src/buildPronoun.ts';
 import { ExampleCategory, ExamplePart, Pronoun } from '../src/classes.ts';
@@ -344,34 +345,19 @@ import Compressor from '../src/compressor.ts';
 import MORPHEMES from '../data/pronouns/morphemes.ts';
 import { mapState } from 'vuex';
 import Suggested from '../data/pronouns/Suggested.vue';
-import type { PronounLibrary, Example } from '../src/classes.ts';
-
-interface PronounsData {
-    examplesByHonorific: { examples: Example[], isHonorific: boolean }[];
-    pronouns: Record<string, Pronoun>;
-    pronounLibrary: PronounLibrary;
-    selectedPronoun: Pronoun;
-    selectedMorpheme: string;
-    customiseMultiple: boolean;
-    multiple: string[];
-    customise: boolean;
-    customiseNullPronouns: boolean;
-    nullPronounsBase: string;
-    customiseEmojiPronouns: boolean;
-    emojiPronounsBase: string;
-    glue: string;
-    DESCRIPTION_MAXLENGTH: number;
-    NULL_PRONOUNS_MAXLENGTH: number;
-}
+import useConfig from '../composables/useConfig.ts';
 
 export default defineComponent({
     components: { Suggested },
-    data(): PronounsData {
-        if (!this.$config.pronouns.enabled) {
+    setup() {
+        const { $translator: translator } = useNuxtApp();
+        const config = useConfig();
+
+        if (!config.pronouns.enabled) {
             throw null;
         }
 
-        const exampleCategories = ExampleCategory.from(examples, this.$config);
+        const exampleCategories = ExampleCategory.from(examples, config);
         const examplesByHonorific = [false, true].map((isHonorific) => {
             const examples = exampleCategories
                 .filter((exampleCategory) => !exampleCategory.comprehensive)
@@ -381,25 +367,27 @@ export default defineComponent({
         }).filter(({ examples }) => examples.length > 0);
 
         return {
+            config,
+
             examplesByHonorific,
             pronouns,
             pronounLibrary,
 
-            selectedPronoun: pronouns[this.$config.pronouns.default].clone(true),
-            selectedMorpheme: '',
+            selectedPronoun: ref(pronouns[config.pronouns.default].clone(true)),
+            selectedMorpheme: ref(''),
 
-            customiseMultiple: false,
-            multiple: this.$config.pronouns.multiple ? this.$config.pronouns.multiple.examples[0].split('&') : [],
+            customiseMultiple: ref(false),
+            multiple: ref(config.pronouns.multiple ? config.pronouns.multiple.examples[0].split('&') : []),
 
-            customise: this.$config.pronouns.generator.autoOpen ?? false,
+            customise: ref(config.pronouns.generator.autoOpen ?? false),
 
-            customiseNullPronouns: false,
-            nullPronounsBase: '',
+            customiseNullPronouns: ref(false),
+            nullPronounsBase: ref(''),
 
             customiseEmojiPronouns: false,
-            emojiPronounsBase: '',
+            emojiPronounsBase: ref(''),
 
-            glue: ` ${this.$t('pronouns.or')} `,
+            glue: ` ${translator.translate('pronouns.or')} `,
 
             DESCRIPTION_MAXLENGTH: Pronoun.DESCRIPTION_MAXLENGTH,
             NULL_PRONOUNS_MAXLENGTH,
@@ -455,26 +443,26 @@ export default defineComponent({
                 link = this.longLink;
             }
 
-            return this.addSlash(`${this.$base + (this.$config.pronouns.prefix || '')}/${link}`);
+            return this.addSlash(`${this.$base + (this.config.pronouns.prefix || '')}/${link}`);
         },
         linkMultiple(): string | null {
             if (!this.multiple.length) {
                 return null;
             }
 
-            return this.addSlash(`${this.$base + (this.$config.pronouns.prefix || '')}/${this.multiple.join('&')}`);
+            return this.addSlash(`${this.$base + (this.config.pronouns.prefix || '')}/${this.multiple.join('&')}`);
         },
         nullPronounsLink(): string | null {
             if (!this.nullPronounsBase) {
                 return null;
             }
-            return `${this.$base + (this.$config.pronouns.prefix || '')}/:${this.nullPronounsBase}`;
+            return `${this.$base + (this.config.pronouns.prefix || '')}/:${this.nullPronounsBase}`;
         },
         emojiPronounsLink(): string | null {
             if (!isEmoji(this.emojiPronounsBase)) {
                 return null;
             }
-            return `${this.$base + (this.$config.pronouns.prefix || '')}/${this.emojiPronounsBase}`;
+            return `${this.$base + (this.config.pronouns.prefix || '')}/${this.emojiPronounsBase}`;
         },
     },
     methods: {

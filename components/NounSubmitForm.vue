@@ -13,7 +13,7 @@
         </div>
         <form v-else @submit.prevent="submit">
             <div class="row">
-                <div v-if="$config.nouns.plurals" class="col-12 col-md text-nowrap mt-md-4">
+                <div v-if="config.nouns.plurals" class="col-12 col-md text-nowrap mt-md-4">
                     <label><strong>⋅ <T>nouns.singular</T></strong></label>
                 </div>
                 <div v-for="gender in genders" :key="gender" class="col-6 col-sm">
@@ -25,7 +25,7 @@
                     />
                 </div>
             </div>
-            <div v-if="$config.nouns.plurals" class="row">
+            <div v-if="config.nouns.plurals" class="row">
                 <div class="col-12 col-md text-nowrap">
                     <label><strong>⁖ <T>nouns.plural</T></strong></label>
                 </div>
@@ -34,7 +34,7 @@
                     <ListInput
                         v-model="form[`${gender}Pl`]"
                         :maxlength="36"
-                        :minitems="$config.nouns.pluralsRequired ? 1 : 0"
+                        :minitems="config.nouns.pluralsRequired ? 1 : 0"
                     />
                 </div>
             </div>
@@ -50,7 +50,7 @@
                 </button>
             </div>
 
-            <template v-if="$config.nouns.templates?.enabled">
+            <template v-if="config.nouns.templates?.enabled">
                 <a v-if="!templateVisible" href="#" class="btn btn-outline-primary w-100 mb-3" @click.prevent="templateVisible = true">
                     <Icon v="copy" />
                     <T>nouns.template.header</T>
@@ -71,7 +71,7 @@
                                 autofocus
                                 :placeholder="$t('nouns.template.root')"
                             >
-                            <template v-if="$config.nouns.templates.filter">
+                            <template v-if="config.nouns.templates.filter">
                                 <span class="input-group-text">
                                     <Icon v="filter" />
                                 </span>
@@ -136,9 +136,10 @@
 </template>
 
 <script lang="ts">
-import { defineComponent } from 'vue';
+import { defineComponent, ref } from 'vue';
 import { abbreviations } from '../src/data.ts';
 import { genders } from '../src/classes.ts';
+import useConfig from '../composables/useConfig.ts';
 import type { Noun, MinimalNoun } from '../src/classes.ts';
 import type { Config } from '../locale/config.ts';
 
@@ -160,9 +161,15 @@ const emptyForm = (config: Config): MinimalNoun => {
 };
 
 export default defineComponent({
+    setup() {
+        const config = useConfig();
+        return {
+            config,
+            form: ref(emptyForm(config)),
+        };
+    },
     data() {
         return {
-            form: emptyForm(this.$config),
             submitting: false,
             afterSubmit: false,
             templateBase: '',
@@ -179,7 +186,7 @@ export default defineComponent({
     },
     methods: {
         async applyTemplate(template: MinimalNoun): Promise<void> {
-            if (JSON.stringify(this.form) !== JSON.stringify(emptyForm(this.$config))) {
+            if (JSON.stringify(this.form) !== JSON.stringify(emptyForm(this.config))) {
                 await this.$confirm(this.$t('nouns.template.overwrite'));
             }
             this.form = template;
@@ -194,7 +201,7 @@ export default defineComponent({
                 await this.$post('/nouns/submit', this.form);
 
                 this.afterSubmit = true;
-                this.form = emptyForm(this.$config);
+                this.form = emptyForm(this.config);
                 this.templateVisible = false;
                 this.templateBase = '';
             } finally {

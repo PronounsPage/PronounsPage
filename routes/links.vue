@@ -1,8 +1,8 @@
 <template>
-    <Page v-if="$config.links.enabled">
+    <Page v-if="config.links.enabled">
         <LinksNav />
 
-        <section v-if="$config.links.blog && !$config.links.splitBlog">
+        <section v-if="config.links.blog && !config.links.splitBlog">
             <h2 class="mb-3">
                 <Icon v="pen-nib" />
                 <T>links.blog</T>
@@ -12,8 +12,8 @@
         <Endorsements />
         <AdPlaceholder :phkey="['content-0', 'content-mobile-0']" />
         <Links />
-        <AcademicLinks v-if="!$config.links.split && Object.keys($config.links.academic).length > 0" />
-        <Media v-if="$config.links.mediaGuests.length + $config.links.mediaMentions.length > 0 && (!$config.links.split || $config.links.mediaGuests.length + $config.links.mediaMentions.length <= 2)" />
+        <AcademicLinks v-if="!config.links.split && Object.keys(config.links.academic).length > 0" />
+        <Media v-if="config.links.mediaGuests.length + config.links.mediaMentions.length > 0 && (!config.links.split || config.links.mediaGuests.length + config.links.mediaMentions.length <= 2)" />
         <AdPlaceholder :phkey="['content-1', 'content-mobile-1']" />
         <Recommended />
         <Socials />
@@ -36,8 +36,14 @@
 <script lang="ts">
 import { defineComponent } from 'vue';
 import { head } from '../src/helpers.ts';
+import useConfig from '../composables/useConfig.ts';
 
 export default defineComponent({
+    setup() {
+        return {
+            config: useConfig(),
+        };
+    },
     async asyncData({ app }) {
         return {
             posts: await app.$axios.$get('/blog'),

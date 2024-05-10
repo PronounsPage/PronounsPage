@@ -23,7 +23,7 @@
                 </div>
 
                 <ol>
-                    <template v-for="(question, i) in $config.census.questions">
+                    <template v-for="(question, i) in config.census.questions">
                         <li
                             v-if="!hideEmpty || queue.next.writins[i.toString()] || queue.next.answers[i.toString()] && question.type === 'textarea'"
                             :key="i"
@@ -60,7 +60,14 @@
 </template>
 
 <script>
+import useConfig from '../composables/useConfig.ts';
+
 export default {
+    setup() {
+        return {
+            config: useConfig(),
+        };
+    },
     data() {
         return {
             queue: undefined,

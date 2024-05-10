@@ -1,5 +1,5 @@
 <template>
-    <nuxt-link v-if="locale === $config.locale" :to="link">
+    <nuxt-link v-if="locale === config.locale" :to="link">
         <slot></slot>
     </nuxt-link>
     <a v-else-if="locale === 'external'" :href="link" target="_blank" rel="noopener">
@@ -11,10 +11,17 @@
 </template>
 
 <script>
+import useConfig from '../composables/useConfig.ts';
+
 export default {
     props: {
         link: { required: true },
         locale: { required: true },
+    },
+    setup() {
+        return {
+            config: useConfig(),
+        };
     },
     data() {
         return {

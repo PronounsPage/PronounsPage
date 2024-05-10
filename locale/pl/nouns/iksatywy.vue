@@ -204,6 +204,7 @@ import { Noun, NounDeclension, SourceLibrary } from '~/src/classes.ts';
 import { head } from '~/src/helpers.ts';
 import NounsNav from './NounsNav.vue';
 import templates from './iksatywy.tsv';
+import useConfig from '~/composables/useConfig.ts';
 
 const xDeclension = new NounDeclension({
     M: 'x',
@@ -224,10 +225,15 @@ const xDeclension = new NounDeclension({
 
 export default {
     components: { NounsNav },
+    setup() {
+        return {
+            config: useConfig(),
+        };
+    },
     data() {
         return {
             xNouns: [
-                new Noun(this.$config, {
+                new Noun(this.config, {
                     id: 'astronauta',
                     masc: 'astronauta',
                     fem: 'astronautka',
@@ -237,7 +243,7 @@ export default {
                     neutrPl: 'astronautxx',
                     declension: xDeclension,
                 }),
-                new Noun(this.$config, {
+                new Noun(this.config, {
                     id: 'Europejczyk',
                     masc: 'Europejczyk',
                     fem: 'Europejka',
@@ -247,7 +253,7 @@ export default {
                     neutrPl: 'Europejkxx',
                     declension: xDeclension,
                 }),
-                new Noun(this.$config, {
+                new Noun(this.config, {
                     id: 'przyjaciel',
                     masc: 'przyjaciel',
                     fem: 'przyjaciółka',
@@ -257,7 +263,7 @@ export default {
                     neutrPl: 'przyjaciołxx',
                     declension: xDeclension,
                 }),
-                new Noun(this.$config, {
+                new Noun(this.config, {
                     id: 'twórca',
                     masc: 'twórca',
                     fem: 'twórczyni',
@@ -267,7 +273,7 @@ export default {
                     neutrPl: 'twórcxx',
                     declension: xDeclension,
                 }),
-                new Noun(this.$config, {
+                new Noun(this.config, {
                     id: 'radny',
                     masc: 'radny',
                     fem: 'radna',
@@ -348,13 +354,13 @@ export default {
 
             result.declension = xDeclension;
 
-            return new Noun(this.$config, result);
+            return new Noun(this.config, result);
         },
     },
     async mounted() {
         const rawSources = await this.$axios.$get('/sources?pronoun=iksatywy');
         this.sources = {
-            '': new SourceLibrary(this.$config, rawSources).getForPronoun('iksatywy'),
+            '': new SourceLibrary(this.config, rawSources).getForPronoun('iksatywy'),
         };
     },
 };

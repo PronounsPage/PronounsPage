@@ -19,7 +19,7 @@
                         <li>{{ countResponses.nonbinary }} <T>census.repliesNonbinary</T></li>
                         <li>{{ countResponses.usable }} <T>census.repliesUsable</T></li>
                         <li>
-                            <nuxt-link :to="`/${$config.census.route}/admin`">
+                            <nuxt-link :to="`/${config.census.route}/admin`">
                                 {{ countResponses.awaiting }} <T>census.repliesAwaiting</T>
                             </nuxt-link>
                         </li>
@@ -35,8 +35,8 @@
                         v-if="open"
                         :params="{
                             questions: questions.length,
-                            start: start.setLocale($config.locale).toLocaleString(DateTime.DATE_SHORT),
-                            end: end.setLocale($config.locale).toLocaleString(DateTime.DATE_SHORT),
+                            start: start.setLocale(config.locale).toLocaleString(DateTime.DATE_SHORT),
+                            end: end.setLocale(config.locale).toLocaleString(DateTime.DATE_SHORT),
                         }"
                     >
                         census.descriptionOpen
@@ -44,9 +44,9 @@
                     <T v-else>census.descriptionClosed</T>
                 </div>
                 <div class="col-12 col-lg-6">
-                    <div v-if="Object.keys($config.census.results).length > 0" class="alert alert-info">
+                    <div v-if="Object.keys(config.census.results).length > 0" class="alert alert-info">
                         <ul class="list-unstyled mb-0">
-                            <li v-for="(text, link) in $config.census.results" class="h5 m-3">
+                            <li v-for="(text, link) in config.census.results" class="h5 m-3">
                                 <router-link v-if="typeof text === 'string'" :to="`/blog/${link}`">
                                     <Icon v="file-chart-line" />
                                     {{ text }}
@@ -229,6 +229,7 @@
 <script>
 import { buildDict, head, shuffle } from '../src/helpers.ts';
 import { DateTime } from 'luxon';
+import useConfig from '../composables/useConfig.ts';
 
 export default {
     async beforeRouteLeave(to, from, next) {
@@ -243,6 +244,11 @@ export default {
 
         next();
     },
+    setup() {
+        return {
+            config: useConfig(),
+        };
+    },
     async asyncData({ app }) {
         const finished = await app.$axios.$get('/census/finished');
         const countResponses = await app.$axios.$get('/census/count');
@@ -253,7 +259,7 @@ export default {
         };
     },
     data() {
-        const questions = this.$config.census.questions.map((q) => {
+        const questions = this.config.census.questions.map((q) => {
             q.optionsSorted = q.randomise
                 ? [
                     ...q.optionsFirst || [],
@@ -325,17 +331,17 @@ export default {
             return true;
         },
         start() {
-            return DateTime.fromISO(this.$config.census.start).toLocal();
+            return DateTime.fromISO(this.config.census.start).toLocal();
         },
         end() {
-            return DateTime.fromISO(this.$config.census.end).toLocal();
+            return DateTime.fromISO(this.config.census.end).toLocal();
         },
         open() {
-            const now = DateTime.utc().setZone(this.$config.format.timezone);
+            const now = DateTime.utc().setZone(this.config.format.timezone);
             return now >= this.start && now <= this.end;
         },
         finishedEditionKey() {
-            return `census-${this.$config.census.edition}-finished`;
+            return `census-${this.config.census.edition}-finished`;
         },
     },
     watch: {
@@ -362,7 +368,7 @@ export default {
                     writins: JSON.stringify(this.writins),
                 });
                 this.finished = true;
-                window.localStorage.setItem(this.finishedEditionKey, `${this.$config.census.edition}`);
+                window.localStorage.setItem(this.finishedEditionKey, `${this.config.census.edition}`);
             }
             this.$nextTick(() => {
                 if (this.$refs.questionform) {
@@ -374,7 +380,7 @@ export default {
     async mounted() {
         if (process.client && !this.$user()) {
             const finishedEdition = window.localStorage.getItem(this.finishedEditionKey) || 0;
-            this.finished = parseInt(finishedEdition) === parseInt(this.$config.census.edition);
+            this.finished = parseInt(finishedEdition) === parseInt(this.config.census.edition);
             if (!this.finished) {
                 this.finished = await this.$axios.$get('/census/finished');
             }

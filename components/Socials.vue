@@ -21,11 +21,17 @@
 import { defineComponent } from 'vue';
 import { getSocialLinks } from '../src/contact.js';
 import { groupBy } from '../src/helpers.ts';
+import useConfig from '../composables/useConfig.ts';
 
 export default defineComponent({
+    setup() {
+        return {
+            config: useConfig(),
+        };
+    },
     data() {
         return {
-            socials: groupBy([...getSocialLinks(this.$config)], (l) => l.group),
+            socials: groupBy([...getSocialLinks(this.config)], (l) => l.group),
         };
     },
 });

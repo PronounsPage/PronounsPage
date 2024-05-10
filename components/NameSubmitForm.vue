@@ -34,12 +34,12 @@
                         <input v-model="form.usage" class="form-control">
                     </div>
 
-                    <div v-if="$config.names.legally" class="form-group">
+                    <div v-if="config.names.legally" class="form-group">
                         <label><strong><T>names.legally</T><T>quotation.colon</T></strong></label>
                         <input v-model="form.legally" class="form-control">
                     </div>
 
-                    <template v-if="$config.names.namedays">
+                    <template v-if="config.names.namedays">
                         <div class="form-group">
                             <label><strong><T>names.namedays</T><T>quotation.colon</T></strong></label>
                             <ListInput v-slot="s" v-model="form.namedays">
@@ -108,7 +108,14 @@
 </template>
 
 <script>
+import useConfig from '../composables/useConfig.ts';
+
 export default {
+    setup() {
+        return {
+            config: useConfig(),
+        };
+    },
     data() {
         return {
             form: {

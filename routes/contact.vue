@@ -96,12 +96,18 @@
 import { defineComponent } from 'vue';
 import { head, groupBy } from '../src/helpers.ts';
 import { getContactLinks, getSocialLinks } from '../src/contact.js';
+import useConfig from '../composables/useConfig.ts';
 
 export default defineComponent({
+    setup() {
+        return {
+            config: useConfig(),
+        };
+    },
     data() {
         return {
             links: groupBy(
-                [...getContactLinks(this.$config, this.$translator), ...getSocialLinks(this.$config)],
+                [...getContactLinks(this.config, this.$translator), ...getSocialLinks(this.config)],
                 (l) => l.group,
             ),
         };

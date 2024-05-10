@@ -71,8 +71,14 @@
 import { examples, pronouns, pronounLibrary } from '../src/data.ts';
 import { head } from '../src/helpers.ts';
 import { ExampleCategory } from '../src/classes.ts';
+import useConfig from '../composables/useConfig.ts';
 
 export default {
+    setup() {
+        return {
+            config: useConfig(),
+        };
+    },
     data() {
         const groupKey = this.$route.params.group;
         let pronounGroups = [];
@@ -86,7 +92,7 @@ export default {
         }
 
         return {
-            exampleCategories: ExampleCategory.from(examples, this.$config),
+            exampleCategories: ExampleCategory.from(examples, this.config),
             short,
             pronounGroups,
         };
@@ -100,7 +106,7 @@ export default {
     computed: {
         comprehensive: {
             get() {
-                return Object.hasOwn(this.$route.query, this.$config.pronouns.comprehensive);
+                return Object.hasOwn(this.$route.query, this.config.pronouns.comprehensive);
             },
             set(value) {
                 if (value === this.comprehensive) {
@@ -109,9 +115,9 @@ export default {
                 }
                 const query = structuredClone(this.$route.query);
                 if (value) {
-                    query[this.$config.pronouns.comprehensive] = null;
+                    query[this.config.pronouns.comprehensive] = null;
                 } else {
-                    delete query[this.$config.pronouns.comprehensive];
+                    delete query[this.config.pronouns.comprehensive];
                 }
                 this.$router.replace({ query });
             },

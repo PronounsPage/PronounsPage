@@ -5,12 +5,18 @@ import Icon from './Icon.vue';
 import spelling from '../plugins/spelling.ts';
 import { escapeHtml } from '../src/helpers.ts';
 import type { VNode } from 'vue';
+import useConfig from '../composables/useConfig.ts';
 
 export default defineComponent({
     props: {
         text: { default: '', type: String },
         noicons: { type: Boolean },
         escape: { type: Boolean },
+    },
+    setup() {
+        return {
+            config: useConfig(),
+        };
     },
     render() {
         let text = this.text;
@@ -66,7 +72,7 @@ export default defineComponent({
 
             return h(
                 NuxtLink,
-                { to: linkBuffer || `/${this.$config.nouns.route}#${this.handleSpelling(buffer)}` },
+                { to: linkBuffer || `/${this.config.nouns.route}#${this.handleSpelling(buffer)}` },
                 () => [bufferNode],
             );
         };

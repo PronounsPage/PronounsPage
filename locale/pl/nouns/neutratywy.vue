@@ -93,6 +93,7 @@ import hash from '~/plugins/hash.ts';
 import { head } from '~/src/helpers.ts';
 import NounsNav from './NounsNav.vue';
 import type Dictionary from '~/components/Dictionary.vue';
+import useConfig from '~/composables/useConfig.ts';
 
 interface Refs {
     dictionary: InstanceType<typeof Dictionary> | undefined;
@@ -100,6 +101,11 @@ interface Refs {
 
 export default defineComponent({
     components: { NounsNav },
+    setup() {
+        return {
+            config: useConfig(),
+        };
+    },
     data() {
         return {
             neuterExtendedDeclension: new NounDeclension({
@@ -226,7 +232,7 @@ export default defineComponent({
         },
     },
     mounted() {
-        this.handleHash(this.$config.nouns.hashNamespace || '', (filter) => {
+        this.handleHash(this.config.nouns.hashNamespace || '', (filter) => {
             this.$tRefs.dictionary?.setFilter(filter);
         });
     },

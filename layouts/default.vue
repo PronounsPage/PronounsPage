@@ -44,6 +44,7 @@ import { longtimeCookieSetting } from '../src/cookieSettings.ts';
 import { LoadScriptError } from '../src/errors.ts';
 import type { default as dialogueBox, DialogueMessage } from '../components/DialogueBox.vue';
 import type { Color } from '../src/bootstrap.ts';
+import useConfig from '../composables/useConfig.ts';
 
 type DialogueBox = InstanceType<typeof dialogueBox>;
 
@@ -73,6 +74,11 @@ declare module 'vue/types/vue' {
 }
 
 export default defineComponent({
+    setup() {
+        return {
+            config: useConfig(),
+        };
+    },
     data(): { testerPassword: string, testerPasswordCookie: string } {
         return {
             testerPassword: '',
@@ -88,11 +94,11 @@ export default defineComponent({
                 }
             }
 
-            return !!this.$config.ads?.enabled && process.env.NODE_ENV !== 'development';
+            return !!this.config.ads?.enabled && process.env.NODE_ENV !== 'development';
         },
         requiresLogin(): boolean {
             return process.env.ENV === 'test' ||
-                this.$config.locale !== '_' && !this.$locales[this.$config.locale]?.published;
+                this.config.locale !== '_' && !this.$locales[this.config.locale]?.published;
         },
         testerPasswordValid(): boolean {
             return !!this.testerPasswordCookie && md5(this.testerPasswordCookie) === TESTER_PASSWORD_HASH;

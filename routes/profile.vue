@@ -214,7 +214,7 @@
                             :key="locale"
                             :locale="locale"
                             :link="`/@${user.username}`"
-                            :class="['list-group-item list-group-item-action list-group-item-hoverable small', locale === $config.locale ? 'list-group-item-active' : '']"
+                            :class="['list-group-item list-group-item-action list-group-item-hoverable small', locale === config.locale ? 'list-group-item-active' : '']"
                         >
                             {{ options.name }}
                         </LocaleLink>
@@ -290,11 +290,17 @@ import { buildFlags } from '../src/flags.ts';
 import { head, sleep } from '../src/helpers.ts';
 import opinions from '../src/opinions.ts';
 import mainPronoun from '../plugins/mainPronoun.ts';
+import useConfig from '../composables/useConfig.ts';
 
 export default defineComponent({
+    setup() {
+        return {
+            config: useConfig(),
+        };
+    },
     async asyncData({ app, route }) {
         return {
-            user: await app.$axios.$get(`/profile/get/${encodeURIComponent(route.params.pathMatch)}?version=2&props=pronouns,flags,opinions&lprops[${app.$config.locale}]=all`),
+            user: await app.$axios.$get(`/profile/get/${encodeURIComponent(route.params.pathMatch)}?version=2&props=pronouns,flags,opinions&lprops[${app.config.locale}]=all`),
         };
     },
     data() {
@@ -314,7 +320,7 @@ export default defineComponent({
         };
     },
     head() {
-        const flags = buildFlags(this.$config.locale);
+        const flags = buildFlags(this.config.locale);
         return head({
             title: `@${this.username}`,
             description: this.profile ? this.profile.description : null,
@@ -328,7 +334,7 @@ export default defineComponent({
     computed: {
         profile() {
             for (const locale in this.user.profiles) {
-                if (locale === this.$config.locale) {
+                if (locale === this.config.locale) {
                     return this.user.profiles[locale];
                 }
             }
@@ -362,7 +368,7 @@ export default defineComponent({
                 .flat())];
         },
         icsLink() {
-            return `${process.env.BASE_URL}/api/queer-calendar-${this.$config.locale}-@${this.username}.ics`;
+            return `${process.env.BASE_URL}/api/queer-calendar-${this.config.locale}-@${this.username}.ics`;
         },
     },
     watch: {
@@ -371,7 +377,7 @@ export default defineComponent({
         },
     },
     async mounted() {
-        if (this.$config.terminology.enabled) {
+        if (this.config.terminology.enabled) {
             if (this.$isSafari()) {
                 await sleep(500); // spread out less important requests, it seems to cause issues on safari
             }
@@ -432,7 +438,7 @@ export default defineComponent({
             const { token } = await this.$axios.$get(`/admin/impersonate/${encodeURIComponent(this.username)}`);
             this.$cookies.set('impersonator', this.$cookies.get('token'), longtimeCookieSetting);
             this.$cookies.set('token', token, longtimeCookieSetting);
-            await this.$router.push(`/${this.$config.user.route}`);
+            await this.$router.push(`/${this.config.user.route}`);
             setTimeout(() => window.location.reload(), 500);
         },
         authenticatorIcon(type) {

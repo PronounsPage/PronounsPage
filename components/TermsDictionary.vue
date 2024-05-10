@@ -23,7 +23,7 @@
             </div>
             <div class="btn-group mb-3 d-none d-md-flex bg-white category-filter">
                 <button
-                    v-for="category in $config.terminology.categories"
+                    v-for="category in config.terminology.categories"
                     :class="['btn btn-sm', filter === `:${category}` ? 'btn-primary' : 'btn-outline-primary']"
                     @click="filter = filter === `:${category}` ? '' : `:${category}`"
                 >
@@ -133,6 +133,7 @@ import hash from '../plugins/hash.ts';
 import { calendar } from '../src/calendar/calendar.ts';
 import type TermsSubmitForm from './TermsSubmitForm.vue';
 import type Table from './Table.vue';
+import useConfig from '../composables/useConfig.ts';
 
 interface Refs {
     filter: HTMLInputElement | undefined;
@@ -144,6 +145,11 @@ export default defineComponent({
     mixins: [hash],
     props: {
         load: { type: Boolean },
+    },
+    setup() {
+        return {
+            config: useConfig(),
+        };
     },
     data() {
         return {

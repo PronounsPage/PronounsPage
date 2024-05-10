@@ -3,6 +3,7 @@ import { defineNuxtPlugin } from 'nuxt/app';
 import { isGrantedForUser, parseUserJwt } from '../src/helpers.ts';
 import { longtimeCookieSetting } from '../src/cookieSettings.ts';
 import type { User } from '../src/user.ts';
+import useConfig from '../composables/useConfig.ts';
 
 declare module 'vue' {
     interface ComponentCustomProperties {
@@ -15,6 +16,8 @@ declare module 'vue' {
 }
 
 export default defineNuxtPlugin((nuxtApp) => {
+    const config = useConfig();
+
     const token = nuxtApp.$cookies.get('token');
     if (token) {
         store.commit('setToken', token);
@@ -27,7 +30,7 @@ export default defineNuxtPlugin((nuxtApp) => {
     const isGranted = (area = '', locale = null): boolean => {
         return !!store.state.user &&
             !!store.state.user.authenticated &&
-            isGrantedForUser(store.state.user, locale || app.$config.locale, area)
+            isGrantedForUser(store.state.user, locale || config.locale, area)
         ;
     };
 

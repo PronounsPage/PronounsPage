@@ -32,12 +32,12 @@ export default Vue.extend({
                     continue;
                 }
 
-                if (!link.startsWith(':') && this.$config.locale !== 'tok') {
+                if (!link.startsWith(':') && this.config.locale !== 'tok') {
                     link = link.toLowerCase();
                 }
 
                 const linkNorm = link.toLowerCase();
-                if (linkNorm === this.$config.pronouns.any) {
+                if (linkNorm === this.config.pronouns.any) {
                     pronounOpinions.push({
                         link,
                         pronoun: this.$t('pronouns.any.short'),
@@ -46,7 +46,7 @@ export default Vue.extend({
                     continue;
                 }
 
-                const prefix = `${this.$config.pronouns.any}:`;
+                const prefix = `${this.config.pronouns.any}:`;
                 if (linkNorm.startsWith(prefix)) {
                     const merged = pronounLibrary.byKey()[linkNorm.substring(prefix.length)];
                     if (merged) {
@@ -59,8 +59,8 @@ export default Vue.extend({
                     }
                 }
 
-                if (this.$config.pronouns.null && this.$config.pronouns.null.routes && this.$config.pronouns.null.routes.includes(linkNorm) ||
-                    this.$config.pronouns.mirror && this.$config.pronouns.mirror.route === linkNorm
+                if (this.config.pronouns.null && this.config.pronouns.null.routes && this.config.pronouns.null.routes.includes(linkNorm) ||
+                    this.config.pronouns.mirror && this.config.pronouns.mirror.route === linkNorm
                 ) {
                     pronounOpinions.push({
                         link,
@@ -70,7 +70,7 @@ export default Vue.extend({
                     continue;
                 }
 
-                const pronounEntity = buildPronoun(pronouns, link, this.$config, this.$translator);
+                const pronounEntity = buildPronoun(pronouns, link, this.config, this.$translator);
 
                 if (pronounEntity) {
                     pronounOpinions.push({
@@ -83,10 +83,10 @@ export default Vue.extend({
             return pronounOpinions;
         },
         mainPronoun(): Pronoun | null {
-            if (!this.$config.profile.editorEnabled || !this.$config.profile.flags?.defaultPronoun) {
+            if (!this.config.profile.editorEnabled || !this.config.profile.flags?.defaultPronoun) {
                 return null;
             }
-            let mainPronoun = buildPronoun(pronouns, this.$config.profile.flags?.defaultPronoun, this.$config, this.$translator);
+            let mainPronoun = buildPronoun(pronouns, this.config.profile.flags?.defaultPronoun, this.config, this.$translator);
             let mainOpinion = -1;
             for (const { pronoun, opinion } of this.pronounOpinions) {
                 if (typeof pronoun === 'string') {

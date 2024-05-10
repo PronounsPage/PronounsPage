@@ -133,8 +133,14 @@
 import { longtimeCookieSetting } from '../src/cookieSettings.ts';
 import { head } from '../src/helpers.ts';
 import { socialProviders } from '../src/socialProviders.ts';
+import useConfig from '../composables/useConfig.ts';
 
 export default {
+    setup() {
+        return {
+            config: useConfig(),
+        };
+    },
     async asyncData({ app }) {
         return {
             stats: await app.$axios.$get('/admin/stats'),
@@ -187,7 +193,7 @@ export default {
             const { token } = await this.$axios.$get(`/admin/impersonate/${encodeURIComponent(email)}`);
             this.$cookies.set('impersonator', this.$cookies.get('token'), longtimeCookieSetting);
             this.$cookies.set('token', token, longtimeCookieSetting);
-            await this.$router.push(`/${this.$config.user.route}`);
+            await this.$router.push(`/${this.config.user.route}`);
             setTimeout(() => window.location.reload(), 500);
         },
         async erasure(id, email) {

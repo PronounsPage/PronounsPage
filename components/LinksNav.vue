@@ -1,50 +1,56 @@
 <template>
     <Submenu
-        v-if="$config.links.split"
+        v-if="config.links.split"
         :links="[{
             name: 'links.links',
-            route: $config.links.route,
+            route: config.links.route,
             icon: 'bookmark',
-            condition: $config.links.links.length > 0,
+            condition: config.links.links.length > 0,
         }, {
             name: 'links.academic.header',
-            route: $config.links.academicRoute,
+            route: config.links.academicRoute,
             icon: 'vial',
-            condition: Object.keys($config.links.academic).length > 0,
+            condition: Object.keys(config.links.academic).length > 0,
         }, {
             name: 'links.translinguistics.header',
-            route: $config.links.translinguisticsRoute,
+            route: config.links.translinguisticsRoute,
             icon: 'head-side-brain',
-            condition: ($config.links.translinguisticsRoute || []).length > 0,
+            condition: (config.links.translinguisticsRoute || []).length > 0,
         }, {
             name: 'links.zine.header',
-            route: $config.links.zine.route,
+            route: config.links.zine.route,
             icon: 'zine.svg',
             iconInverse: darkMode,
-            condition: $config.links.zine && $config.links.zine.enabled,
+            condition: config.links.zine && config.links.zine.enabled,
         }, {
             name: 'links.mediaShort',
-            route: $config.links.mediaRoute,
+            route: config.links.mediaRoute,
             icon: 'tv',
-            condition: $config.links.mediaGuests.length > 1 || $config.links.mediaMentions.length > 1,
+            condition: config.links.mediaGuests.length > 1 || config.links.mediaMentions.length > 1,
         }, {
             name: 'faq.header',
-            route: $config.faq.route,
+            route: config.faq.route,
             icon: 'map-marker-question',
-            condition: $config.faq.enabled,
+            condition: config.faq.enabled,
         }, {
             name: 'english.header',
-            route: $config.english.route,
+            route: config.english.route,
             icon: 'globe-americas',
-            condition: $config.english.enabled,
+            condition: config.english.enabled,
         }]"
     />
 </template>
 
 <script>
 import { mapState } from 'vuex';
+import useConfig from '../composables/useConfig.ts';
 
 export default {
+    setup() {
+        return {
+            config: useConfig(),
+        };
+    },
     computed: {
         ...mapState([
             'darkMode',

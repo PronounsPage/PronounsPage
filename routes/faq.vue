@@ -1,6 +1,6 @@
 <template>
     <Page>
-        <LinksNav v-if="$config.links.enabled" />
+        <LinksNav v-if="config.links.enabled" />
 
         <h2 class="mb-4">
             <Icon v="map-marker-question" />
@@ -54,8 +54,14 @@
 import { defineComponent } from 'vue';
 import { head } from '../src/helpers.ts';
 import hash from '../plugins/hash.ts';
+import useConfig from '../composables/useConfig.ts';
 
 export default defineComponent({
+    setup() {
+        return {
+            config: useConfig(),
+        };
+    },
     data() {
         return {
             filter: '',

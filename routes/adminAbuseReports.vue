@@ -76,8 +76,14 @@
 
 <script>
 import { head } from '../src/helpers.ts';
+import useConfig from '../composables/useConfig.ts';
 
 export default {
+    setup() {
+        return {
+            config: useConfig(),
+        };
+    },
     async asyncData({ app }) {
         const abuseReports = await app.$axios.$get('/admin/reports');
         let keywords = new Set();
@@ -103,7 +109,7 @@ export default {
             filterAutomatic: undefined,
             filterKeyword: undefined,
             filterIsHandled: false,
-            filterLocale: this.$config.locale,
+            filterLocale: this.config.locale,
         };
     },
     head() {

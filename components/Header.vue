@@ -1,5 +1,5 @@
 <template>
-    <div v-if="$config.header" class="mb-lg-4">
+    <div v-if="config.header" class="mb-lg-4">
         <header @mouseleave="hoverItem = null">
             <div class="d-none d-lg-flex justify-content-between align-items-center flex-row nav-custom btn-group mb-0">
                 <template v-for="link in links">
@@ -76,25 +76,25 @@
                 </div>
             </div>
             <NounsNav
-                v-if="hoverItem && hoverItem.link === `/${$config.nouns?.route}`"
+                v-if="hoverItem && hoverItem.link === `/${config.nouns?.route}`"
                 class="mb-0 container py-5 hide-if-empty"
             />
             <LinksNav
-                v-if="hoverItem && hoverItem.link === `/${$config.links?.route}`"
+                v-if="hoverItem && hoverItem.link === `/${config.links?.route}`"
                 class="mb-0 container py-5 hide-if-empty"
             />
             <CommunityNav
-                v-if="hoverItem && hoverItem.link === `/${$config.community?.route}`"
+                v-if="hoverItem && hoverItem.link === `/${config.community?.route}`"
                 class="mb-0 container py-5 hide-if-empty"
             />
             <AccountSwitch
-                v-if="hoverItem && hoverItem.link === `/${$config.user?.route}`"
+                v-if="hoverItem && hoverItem.link === `/${config.user?.route}`"
                 class="container py-5 hide-if-empty"
                 :minimum-count="1"
             />
         </header>
         <div
-            v-if="$config.locale === 'zh' && new Date() < new Date(2022, 0, 1, 0, 0, 0) && $route.path === '/'"
+            v-if="config.locale === 'zh' && new Date() < new Date(2022, 0, 1, 0, 0, 0) && $route.path === '/'"
             class="container"
         >
             <div class="alert alert-info my-3">
@@ -113,7 +113,7 @@
             </div>
         </div>
         <div
-            v-if="$config.locale === 'pl' && new Date() < new Date(2022, 3, 12, 19, 0, 0) && $route.path === '/'"
+            v-if="config.locale === 'pl' && new Date() < new Date(2022, 3, 12, 19, 0, 0) && $route.path === '/'"
             class="container"
         >
             <div class="alert alert-info my-3">
@@ -133,19 +133,19 @@
             </div>
         </div>
         <div
-            v-if="$config.locale === 'en' && new Date() < new Date(2024, 8, 1, 0, 0, 0) && $route.path === '/'"
+            v-if="config.locale === 'en' && new Date() < new Date(2024, 8, 1, 0, 0, 0) && $route.path === '/'"
             class="container"
         >
             <a href="https://discord.pronouns.page" target="_blank" rel="noopener">
                 <img src="/img-local/blog/community-discord-banner.png" class="w-100 shadow" alt="We've launched a community server! discord.pronouns.page">
             </a>
         </div>
-        <div v-if="$locales[$config.locale].published === false" class="alert alert-warning mb-0 mx-5 text-center">
+        <div v-if="$locales[config.locale].published === false" class="alert alert-warning mb-0 mx-5 text-center">
             <Icon v="exclamation-triangle" />
             This language version is still under construction!
         </div>
         <div v-if="showCensus" class="container position-relative">
-            <nuxt-link :to="`/${$config.census.route}`">
+            <nuxt-link :to="`/${config.census.route}`">
                 <img
                     src="/img-local/census/census-banner-horizontal.png"
                     alt="Na tle flagi osób niebinarnych (cztery poziome pasy: żółty, biały, fioletowy, czarny) tekst: Trwa trzecia edycja największego badania języka osób niebinarnych! Jakich form używamy? Jak unikamy upłciowionego języka? Jak nasz język rozwija się i zmienia? Wypełnij naszą ankietę, by pomóc nam to zbadać! Niebinarny Spis Powszechny 2023; zaimki.pl/spis"
@@ -166,7 +166,7 @@
             </a>
         </div>
         <div
-            v-if="$config.locale === 'pl' && new Date() < new Date(2023, 4, 1, 0, 0, 0) && ['/', '/spis'].includes($route.path)"
+            v-if="config.locale === 'pl' && new Date() < new Date(2023, 4, 1, 0, 0, 0) && ['/', '/spis'].includes($route.path)"
             class="container position-relative"
         >
             <nuxt-link to="/blog/spis-2023">
@@ -223,9 +223,15 @@ import { mapState } from 'vuex';
 import { DateTime } from 'luxon';
 import forbidden from '../src/forbidden.js';
 import NounsNav from '../data/nouns/NounsNav.vue';
+import useConfig from '../composables/useConfig.ts';
 
 export default {
     components: { NounsNav },
+    setup() {
+        return {
+            config: useConfig(),
+        };
+    },
     data() {
         return {
             hamburgerActive: false,
@@ -251,23 +257,23 @@ export default {
                 textLong: this.$t('home.link'),
             });
 
-            if (this.$config.pronouns.enabled) {
+            if (this.config.pronouns.enabled) {
                 const extra = ['all'];
-                const prefixes = [...this.$config.pronouns.sentence ? this.$config.pronouns.sentence.prefixes : [], ''];
+                const prefixes = [...this.config.pronouns.sentence ? this.config.pronouns.sentence.prefixes : [], ''];
                 for (const prefix of prefixes) {
-                    extra.push(`${prefix}/${this.$config.pronouns.any}`);
-                    extra.push(`${prefix}/${this.$config.pronouns.any}:`);
-                    if (this.$config.pronouns.null && this.$config.pronouns.null.routes) {
-                        for (const route of this.$config.pronouns.null.routes) {
+                    extra.push(`${prefix}/${this.config.pronouns.any}`);
+                    extra.push(`${prefix}/${this.config.pronouns.any}:`);
+                    if (this.config.pronouns.null && this.config.pronouns.null.routes) {
+                        for (const route of this.config.pronouns.null.routes) {
                             extra.push(`${prefix}/${route}`);
                         }
                     }
-                    if (this.$config.pronouns.mirror) {
-                        extra.push(`${prefix}/${this.$config.pronouns.mirror.route}`);
+                    if (this.config.pronouns.mirror) {
+                        extra.push(`${prefix}/${this.config.pronouns.mirror.route}`);
                     }
                 }
                 links.push({
-                    link: `/${this.$config.pronouns.route}`,
+                    link: `/${this.config.pronouns.route}`,
                     icon: 'tags',
                     text: this.$t('pronouns.header'),
                     textLong: this.$t('pronouns.headerLong').replace(/(<([^>]+)>)/ig, ''),
@@ -275,13 +281,13 @@ export default {
                 });
             }
 
-            if (this.$config.nouns.enabled) {
+            if (this.config.nouns.enabled) {
                 const extras = [];
-                for (const subroute of this.$config.nouns.subroutes || []) {
+                for (const subroute of this.config.nouns.subroutes || []) {
                     extras.push(`/${subroute}`);
                 }
                 links.push({
-                    link: `/${this.$config.nouns.route}`,
+                    link: `/${this.config.nouns.route}`,
                     icon: 'book',
                     text: this.$t('nouns.header'),
                     textLong: this.$t('nouns.headerLong'),
@@ -289,46 +295,46 @@ export default {
                 });
             }
 
-            if (this.$config.sources.enabled) {
+            if (this.config.sources.enabled) {
                 links.push({
-                    link: `/${this.$config.sources.route}`,
+                    link: `/${this.config.sources.route}`,
                     icon: 'books',
                     text: this.$t('sources.header'),
                     textLong: this.$t('sources.headerLong'),
                 });
             }
 
-            if (this.$config.faq.enabled && !this.$config.links.split) {
+            if (this.config.faq.enabled && !this.config.links.split) {
                 links.push({
-                    link: `/${this.$config.faq.route}`,
+                    link: `/${this.config.faq.route}`,
                     icon: 'map-marker-question',
                     text: this.$t('faq.header'),
                     textLong: this.$t('faq.headerLong'),
                 });
             }
 
-            if (this.$config.links.enabled) {
+            if (this.config.links.enabled) {
                 links.push({
-                    link: `/${this.$config.links.route}`,
+                    link: `/${this.config.links.route}`,
                     icon: 'bookmark',
                     text: this.$t('links.header'),
                     textLong: this.$t('links.headerLong'),
                     extra: [
-                        this.$config.links.academicRoute ? `/${this.$config.links.academicRoute}` : '',
-                        this.$config.links.translinguisticsRoute ? `/${this.$config.links.translinguisticsRoute}` : '',
-                        this.$config.links.splitBlog ? '' : 'blog',
-                        this.$config.links.splitBlog ? '' : 'blogEntry',
-                        this.$config.links.splitBlog ? '' : 'blogEntryShortcut',
-                        this.$config.links.mediaRoute ? `/${this.$config.links.mediaRoute}` : '',
-                        this.$config.links.split ? `/${this.$config.faq.route}` : '',
-                        this.$config.english && this.$config.english.enabled ? `/${this.$config.english.route}` : '',
-                        this.$config.links.zine && this.$config.links.zine.enabled ? `/${this.$config.links.zine.route}` : '',
+                        this.config.links.academicRoute ? `/${this.config.links.academicRoute}` : '',
+                        this.config.links.translinguisticsRoute ? `/${this.config.links.translinguisticsRoute}` : '',
+                        this.config.links.splitBlog ? '' : 'blog',
+                        this.config.links.splitBlog ? '' : 'blogEntry',
+                        this.config.links.splitBlog ? '' : 'blogEntryShortcut',
+                        this.config.links.mediaRoute ? `/${this.config.links.mediaRoute}` : '',
+                        this.config.links.split ? `/${this.config.faq.route}` : '',
+                        this.config.english && this.config.english.enabled ? `/${this.config.english.route}` : '',
+                        this.config.links.zine && this.config.links.zine.enabled ? `/${this.config.links.zine.route}` : '',
                     ],
                 });
 
-                if (this.$config.links.blog && this.$config.links.splitBlog) {
+                if (this.config.links.blog && this.config.links.splitBlog) {
                     links.push({
-                        link: `/${this.$config.links.blogRoute}`,
+                        link: `/${this.config.links.blogRoute}`,
                         icon: 'pen-nib',
                         text: this.$t('links.blog'),
                         extra: ['blogEntry', 'blogEntryShortcut'],
@@ -336,35 +342,35 @@ export default {
                 }
             }
 
-            if (this.$config.terminology.enabled && this.$config.terminology.published ||
-                    this.$config.calendar && this.$config.calendar.enabled ||
-                    this.$config.census && this.$config.census.enabled ||
-                    this.$config.inclusive && this.$config.inclusive.enabled ||
-                    this.$config.people && this.$config.people.enabled ||
-                    this.$config.contact && this.$config.contact.team && this.$config.contact.team.enabled
+            if (this.config.terminology.enabled && this.config.terminology.published ||
+                    this.config.calendar && this.config.calendar.enabled ||
+                    this.config.census && this.config.census.enabled ||
+                    this.config.inclusive && this.config.inclusive.enabled ||
+                    this.config.people && this.config.people.enabled ||
+                    this.config.contact && this.config.contact.team && this.config.contact.team.enabled
             ) {
                 const extra = [
-                    this.$config.terminology && this.$config.terminology.enabled && this.$config.terminology.published ? `/${this.$config.terminology.route}` : '',
-                    this.$config.calendar && this.$config.calendar.enabled ? `/${this.$config.calendar.route}` : '',
-                    this.$config.census && this.$config.census.enabled ? `/${this.$config.census.route}` : '',
-                    this.$config.inclusive && this.$config.inclusive.enabled ? `/${this.$config.inclusive.route}` : '',
-                    this.$config.names && this.$config.names.enabled && this.$config.names.published ? `/${this.$config.names.route}` : '',
-                    this.$config.people && this.$config.people.enabled ? `/${this.$config.people.route}` : '',
-                    `/${this.$config.contact.team.route}`,
-                    this.$config.workshops && this.$config.workshops.enabled ? `/${this.$config.workshops.route}` : '',
+                    this.config.terminology && this.config.terminology.enabled && this.config.terminology.published ? `/${this.config.terminology.route}` : '',
+                    this.config.calendar && this.config.calendar.enabled ? `/${this.config.calendar.route}` : '',
+                    this.config.census && this.config.census.enabled ? `/${this.config.census.route}` : '',
+                    this.config.inclusive && this.config.inclusive.enabled ? `/${this.config.inclusive.route}` : '',
+                    this.config.names && this.config.names.enabled && this.config.names.published ? `/${this.config.names.route}` : '',
+                    this.config.people && this.config.people.enabled ? `/${this.config.people.route}` : '',
+                    `/${this.config.contact.team.route}`,
+                    this.config.workshops && this.config.workshops.enabled ? `/${this.config.workshops.route}` : '',
                 ];
 
-                if (this.$config.community) {
+                if (this.config.community) {
                     links.push({
-                        link: `/${this.$config.community.route}`,
+                        link: `/${this.config.community.route}`,
                         icon: 'users',
                         text: this.$t('community.header'),
                         textLong: this.$t('community.headerLong'),
                         extra,
                     });
-                } else if (this.$config.calendar && this.$config.calendar.enabled) {
+                } else if (this.config.calendar && this.config.calendar.enabled) {
                     links.push({
-                        link: `/${this.$config.calendar.route}`,
+                        link: `/${this.config.calendar.route}`,
                         icon: 'calendar-star',
                         text: this.$t('calendar.header'),
                         textLong: this.$t('calendar.headerLong'),
@@ -373,9 +379,9 @@ export default {
                 }
             }
 
-            if (this.$config.contact.enabled) {
+            if (this.config.contact.enabled) {
                 links.push({
-                    link: `/${this.$config.contact.route}`,
+                    link: `/${this.config.contact.route}`,
                     icon: 'comment-alt-smile',
                     text: this.$t('contact.header'),
                 });
@@ -388,9 +394,9 @@ export default {
                 desktop: false,
             });
 
-            if (this.$config.user.enabled) {
+            if (this.config.user.enabled) {
                 links.push({
-                    link: `/${this.$config.user.route}`,
+                    link: `/${this.config.user.route}`,
                     avatar: this.$user(),
                     icon: 'user',
                     text: this.user ? `@${this.user.username}` : this.$t('user.header'),
@@ -423,16 +429,16 @@ export default {
             if (!process.client) {
                 return false;
             }
-            const finished = !!parseInt(window.localStorage.getItem(`census-${this.$config.census.edition}-finished`) || 0);
-            const dismissed = !!parseInt(window.localStorage.getItem(`census-${this.$config.census.edition}-dismissed`) || 0);
-            const alreadyIn = this.$route.path === `/${this.$config.census.route}`;
+            const finished = !!parseInt(window.localStorage.getItem(`census-${this.config.census.edition}-finished`) || 0);
+            const dismissed = !!parseInt(window.localStorage.getItem(`census-${this.config.census.edition}-dismissed`) || 0);
+            const alreadyIn = this.$route.path === `/${this.config.census.route}`;
             const isHomepage = this.$route.path === '/';
-            if (!this.$config.census.enabled || !isHomepage && (finished || dismissed) || this.censusDismissed || alreadyIn) {
+            if (!this.config.census.enabled || !isHomepage && (finished || dismissed) || this.censusDismissed || alreadyIn) {
                 return false;
             }
-            const start = DateTime.fromISO(this.$config.census.start).toLocal();
-            const end = DateTime.fromISO(this.$config.census.end).toLocal();
-            const now = DateTime.utc().setZone(this.$config.format.timezone);
+            const start = DateTime.fromISO(this.config.census.start).toLocal();
+            const end = DateTime.fromISO(this.config.census.end).toLocal();
+            const now = DateTime.utc().setZone(this.config.format.timezone);
             return now >= start && now <= end;
         },
     },
@@ -466,7 +472,7 @@ export default {
             this.hamburgerShown = st > 300;
         },
         dismissCensus() {
-            window.localStorage.setItem(`census-${this.$config.census.edition}-dismissed`, '1');
+            window.localStorage.setItem(`census-${this.config.census.edition}-dismissed`, '1');
             this.censusDismissed = true;
         },
     },

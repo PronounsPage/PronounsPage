@@ -25,6 +25,11 @@ export default defineComponent({
             },
         },
     },
+    setup() {
+        return {
+            linkUtils: useLinkUtils(),
+        };
+    },
     computed: {
         linkTrimmed(): string {
             return this.link.trim();

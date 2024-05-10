@@ -5,6 +5,7 @@
 <script lang="ts">
 import { defineComponent } from 'vue';
 import dark from '../plugins/dark.ts';
+import useConfig from '../composables/useConfig.ts';
 
 interface Turnstile {
     render(
@@ -23,10 +24,15 @@ export default defineComponent({
     props: {
         value: {},
     },
+    setup() {
+        return {
+            config: useConfig(),
+        };
+    },
     async mounted() {
         await this.$loadScript(
             'turnstile',
-            `https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&language=${this.$config.locale}`,
+            `https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&language=${this.config.locale}`,
         );
         setTimeout(() => {
             this.render();
@@ -40,7 +46,7 @@ export default defineComponent({
             window.turnstile.render(this.$el, {
                 sitekey: process.env.TURNSTILE_SITEKEY!,
                 theme: this.detectDark() ? 'dark' : 'light',
-                language: this.$config.locale,
+                language: this.config.locale,
                 callback: this.solved,
             });
         },

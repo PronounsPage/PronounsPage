@@ -11,16 +11,16 @@
             <T>english.intro</T>
         </div>
 
-        <template v-if="$config.english.links">
+        <template v-if="config.english.links">
             <Separator icon="link" />
             <ul class="list-unstyled">
-                <LinkEntry v-for="link in $config.english.links" :key="link.url" :link="link" />
+                <LinkEntry v-for="link in config.english.links" :key="link.url" :link="link" />
             </ul>
         </template>
 
         <Separator icon="list" />
 
-        <section v-for="pronounGroup in $config.english.pronounGroups">
+        <section v-for="pronounGroup in config.english.pronounGroups">
             <h3>
                 {{ pronounGroup.name }}
             </h3>
@@ -36,9 +36,15 @@
 import { defineComponent } from 'vue';
 import EnglishTable from '../data/pronouns/EnglishTable.vue';
 import { head } from '../src/helpers.ts';
+import useConfig from '../composables/useConfig.ts';
 
 export default defineComponent({
     components: { EnglishTable },
+    setup() {
+        return {
+            config: useConfig(),
+        };
+    },
     head() {
         return head({
             title: this.$t('english.headerLonger'),

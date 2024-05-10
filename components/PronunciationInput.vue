@@ -23,10 +23,16 @@ import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
 
 import { escapePronunciationString, unescapePronunciationString } from '../src/helpers.ts';
+import useConfig from '../composables/useConfig.ts';
 
 export default defineComponent({
     props: {
         value: { default: null, type: String as PropType<string | null> },
+    },
+    setup() {
+        return {
+            config: useConfig(),
+        };
     },
     computed: {
         rawPronunciation: {
@@ -50,8 +56,8 @@ export default defineComponent({
             },
         },
         voices(): string[] {
-            if (this.$config.pronunciation?.enabled) {
-                return Object.keys(this.$config.pronunciation.voices);
+            if (this.config.pronunciation?.enabled) {
+                return Object.keys(this.config.pronunciation.voices);
             } else {
                 return [];
             }

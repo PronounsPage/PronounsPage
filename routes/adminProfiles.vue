@@ -14,7 +14,7 @@
             </h2>
 
             <section>
-                <ChartSet :name="`profiles (${$config.locale})`" :data="chart" init="cumulative" />
+                <ChartSet :name="`profiles (${config.locale})`" :data="chart" init="cumulative" />
             </section>
         </div>
     </Page>
@@ -23,11 +23,17 @@
 <script lang="ts">
 import { defineComponent } from 'vue';
 import { head } from '../src/helpers.ts';
+import useConfig from '../composables/useConfig.ts';
 
 export default defineComponent({
+    setup() {
+        return {
+            config: useConfig(),
+        };
+    },
     async asyncData({ app }) {
         return {
-            chart: await app.$axios.$get(`/admin/stats/users-chart/${app.$config.locale}`),
+            chart: await app.$axios.$get(`/admin/stats/users-chart/${app.config.locale}`),
         };
     },
     head() {

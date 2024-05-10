@@ -25,12 +25,18 @@ import { defineComponent } from 'vue';
 import { head } from '../src/helpers.ts';
 import hash from '../plugins/hash.ts';
 import type TermsDictionary from '../components/TermsDictionary.vue';
+import useConfig from '../composables/useConfig.ts';
 
 interface Refs {
     termsdictionary: InstanceType<typeof TermsDictionary> | undefined;
 }
 
 export default defineComponent({
+    setup() {
+        return {
+            config: useConfig(),
+        };
+    },
     head() {
         return head({
             title: this.$t('terminology.headerLong'),
@@ -43,7 +49,7 @@ export default defineComponent({
         },
     },
     mounted() {
-        this.handleHash(this.$config.terminology.hashNamespace || '', (filter) => {
+        this.handleHash(this.config.terminology.hashNamespace || '', (filter) => {
             this.$tRefs.termsdictionary?.setFilter(filter);
         });
     },

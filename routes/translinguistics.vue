@@ -58,13 +58,19 @@
 
 <script>
 import { head } from '../src/helpers.ts';
+import useConfig from '../composables/useConfig.ts';
 
 export default {
+    setup() {
+        return {
+            config: useConfig(),
+        };
+    },
     data() {
-        const tags = [...new Set(this.$config.links.translinguistics.flatMap((entry) => entry.tags))]
+        const tags = [...new Set(this.config.links.translinguistics.flatMap((entry) => entry.tags))]
             .sort((a, b) => a.localeCompare(b));
 
-        const entriesSorted = [...this.$config.links.translinguistics].sort((a, b) => {
+        const entriesSorted = [...this.config.links.translinguistics].sort((a, b) => {
             if (b.year - a.year !== 0) {
                 return b.year - a.year;
             }

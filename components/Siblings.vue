@@ -19,7 +19,7 @@
             </a>
         </li>
         <li class="mb-2">
-            <a v-if="$config.locale === 'pl'" href="https://isjp.pl/" target="_blank" rel="noopener">
+            <a v-if="config.locale === 'pl'" href="https://isjp.pl/" target="_blank" rel="noopener">
                 <Icon v="isjp.svg" />
                 Inkluzywny Słownik Języka Polskiego
             </a>
@@ -42,3 +42,16 @@
         </li>
     </ul>
 </template>
+
+<script lang="ts">
+import { defineComponent } from 'vue';
+import useConfig from '../composables/useConfig.ts';
+
+export default defineComponent({
+    setup() {
+        return {
+            config: useConfig(),
+        };
+    },
+});
+</script>

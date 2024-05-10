@@ -34,11 +34,17 @@
 <script>
 import { mapState } from 'vuex';
 import * as Sentry from '@sentry/vue';
+import useConfig from '../composables/useConfig.ts';
 
 export default {
     props: {
         minimumCount: { type: Number, default: null },
         helper: { type: Boolean },
+    },
+    setup() {
+        return {
+            config: useConfig(),
+        };
     },
     computed: {
         ...mapState([
@@ -59,7 +65,7 @@ export default {
         },
         addAccount() {
             this.$setToken(null);
-            this.$router.push(`/${this.$config.user.route}`);
+            this.$router.push(`/${this.config.user.route}`);
             setTimeout(() => window.location.reload(), 300);
         },
         async validateAccounts() {
