@@ -6,15 +6,20 @@ import fs from 'fs';
 import path from 'path';
 import rtlcss from 'rtlcss';
 import { defineNuxtConfig } from 'nuxt/config';
+import { nodePolyfills } from 'vite-plugin-node-polyfills';
+import replacePlugin from '@rollup/plugin-replace';
+import yamlPlugin from '@rollup/plugin-yaml';
 import type { IncomingMessage } from 'connect';
 import type { ServerResponse } from 'http';
 import type { Plugin as PostcssPlugin } from 'postcss';
 import { buildList } from './src/helpers.ts';
 import buildLocaleList from './src/buildLocaleList.ts';
 import formatError from './src/error.ts';
-import { tsvParseConfig } from './src/tsv.ts';
 import type { Config } from './locale/config.ts';
 import type { Translations } from './locale/translations.ts';
+import mdPlugin from './plugins/rollup/md.ts';
+import sumlPlugin from './plugins/rollup/suml.ts';
+import tsvPlugin from './plugins/rollup/tsv.ts';
 
 const config = loadSuml('config') as Config;
 const translations = loadSuml('translations') as Translations;
@@ -250,11 +255,53 @@ export default defineNuxtConfig({
             enableAutoPageviews: false, // see comment on nuxtConfig.plausible.enableAutoPageviews
         },
     },
-    watch: ['data/config.suml'],
-    watchers: {
-        webpack: {
-            aggregateTimeout: 300,
-            poll: 1000,
+    vue: {
+        transformAssetUrls: {
+            // disable transforming on <img src> because components/Header.vue has optional
+            // /img-local/census/census-banner-horizontal.png and /img-local/census/census-banner-horizontal-mobile.png
+            img: [],
+        },
+    },
+    vite: {
+        plugins: [
+            mdPlugin(),
+            sumlPlugin(),
+            tsvPlugin(),
+            yamlPlugin(),
+            nodePolyfills({ include: ['crypto', 'stream', 'util'] }),
+            replacePlugin({
+                preventAssignment: false,
+                sourceMap: true,
+                delimiters: ['', ''],
+                values: Object.fromEntries([
+                    // workaround for crypto polyfill not working in production mode
+                    // https://github.com/davidmyersdev/vite-plugin-node-polyfills/issues/92#issuecomment-2228168969
+                    [`if ((crypto && crypto.getRandomValues) || !process.browser) {
+  exports.randomFill = randomFill
+  exports.randomFillSync = randomFillSync
+} else {
+  exports.randomFill = oldBrowser
+  exports.randomFillSync = oldBrowser
+}`,
+                    `exports.randomFill = randomFill
+exports.randomFillSync = randomFillSync`],
+                ]),
+            }),
+        ],
+        resolve: {
+            alias: {
+                '~@fortawesome': path.resolve(__dirname, 'node_modules/@fortawesome'),
+                '~avris-sorter': path.resolve(__dirname, 'node_modules/avris-sorter'),
+                '~bootstrap': path.resolve(__dirname, 'node_modules/bootstrap'),
+            },
+        },
+    },
+    nitro: {
+        rollupConfig: {
+            external: [
+                'canvas',
+                'sharp',
+            ],
         },
     },
     build: {
@@ -263,54 +310,6 @@ export default defineNuxtConfig({
                 plugins: postCssPlugins,
             },
         },
-        optimization: {
-            splitChunks: {
-                maxSize: 250_000,
-            },
-        },
-        extend(config) {
-            config.module!.rules.push({
-                test: /\.csv|\.tsv$/,
-                loader: 'csv-loader',
-                options: tsvParseConfig,
-            });
-            config.module!.rules.push({
-                test: /\.suml$/,
-                loader: 'suml-loader',
-            });
-            config.module!.rules.push({
-                test: /\.md$/,
-                use: ['html-loader', 'markdown-loader'],
-            });
-            config.module!.rules.push({
-                test: /\.ya?ml$/,
-                use: 'yaml-loader',
-            });
-            config.module!.rules.push({
-                test: /\.js|\.ts$/,
-                loader: 'string-replace-loader',
-                options: {
-                    // To load .json files inside of .js files of type module in a node environment,
-                    // one has to either load from the filesystem or via a created require().
-                    // While a load via filesystem is very unfriendly to webpack,
-                    // the explicit creation of a require() function can be removed.
-                    // This probably gets replaced in the future by a `import from with { type: 'json' }`
-                    // statement, which is currently (2023-12) experimental in node and not well supported in webpack.
-                    // https://nodejs.org/api/esm.html#json-modules
-                    multiple: [
-                        {
-                            search: 'import { createRequire } from \'module\';',
-                            replace: '',
-                        },
-                        {
-                            search: /(?:const|var) require = createRequire\(import.meta.url\);/,
-                            replace: '',
-                        },
-                    ],
-                },
-            });
-        },
-        transpile: ['markdown-it'],
     },
     env: {
         ENV: process.env.ENV!,
