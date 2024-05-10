@@ -32,14 +32,16 @@
 </template>
 
 <script>
-import { mapState } from 'vuex';
+import { mapState } from 'pinia';
 import Suml from 'suml';
 import useConfig from '../composables/useConfig.ts';
+import { useMainStore } from '../store/index.ts';
 
 export default {
     setup() {
         return {
             config: useConfig(),
+            store: useMainStore(),
         };
     },
     data() {
@@ -48,19 +50,19 @@ export default {
     },
     mounted() {
         if (this.$isGranted('translations')) {
-            this.$store.commit('showTranslationMode');
+            this.store.showTranslationMode();
         }
     },
     methods: {
         startTranslating() {
-            this.$store.commit('translationInit');
+            this.store.translationInit();
         },
         async commitChanges() {
             await this.$confirm(`Do you want to commit ${this.changesCount} changes?`, 'success');
             await this.$post('/translations/propose', {
                 changes: this.translationChanges,
             });
-            this.$store.commit('translationCommit');
+            this.store.translationCommit();
             this.$cookies.remove('translations');
 
             setTimeout(
@@ -72,7 +74,7 @@ export default {
             if (this.changesCount) {
                 await this.$confirm(`Do you want to revert ${this.changesCount} changes?`, 'danger');
             }
-            this.$store.commit('translationAbort');
+            this.store.translationAbort();
             this.$cookies.remove('translations');
         },
         async showChanges() {
@@ -84,11 +86,11 @@ export default {
             }, 'info');
         },
         async pause() {
-            this.$store.commit('translationPause');
+            this.store.translationPause();
         },
     },
     computed: {
-        ...mapState([
+        ...mapState(useMainStore, [
             'translationModeVisible',
             'translationMode',
             'translationChanges',

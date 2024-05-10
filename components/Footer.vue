@@ -66,7 +66,7 @@
                             </a>
                         </li>
                         <li v-if="config.ads && config.ads.enabled && $isGranted('*')" class="mb-2">
-                            <a href="#" @click.prevent="$store.commit('toggleAdPlaceholdersVisible')">
+                            <a href="#" @click.prevent="store.toggleAdPlaceholdersVisible()">
                                 <Icon v="ad" />
                                 [admins]
                                 Toggle ad placeholder visibility
@@ -193,11 +193,13 @@ import { getContactLinks, getSocialLinks, getSupportLinks } from '../src/contact
 import { sessionCookieSetting } from '../src/cookieSettings.ts';
 import { groupBy } from '../src/helpers.ts';
 import useConfig from '../composables/useConfig.ts';
+import { useMainStore } from '../store/index.ts';
 
 export default {
     setup() {
         return {
             config: useConfig(),
+            store: useMainStore(),
         };
     },
     data() {
@@ -223,7 +225,7 @@ export default {
                 return;
             }
             await this.$alert(this.$t('translationMode.welcome'));
-            this.$store.commit('showTranslationMode');
+            this.store.showTranslationMode();
             this.$cookies.set('translationModeVisible', true, sessionCookieSetting);
         },
         async toggleAds() {

@@ -26,6 +26,7 @@
 <script lang="ts">
 import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
+import { useMainStore } from '../store/index.ts';
 
 interface Data {
     allShown: boolean;
@@ -42,6 +43,11 @@ export default defineComponent({
         expand: { type: Boolean },
         itemClass: { default: undefined, type: String as PropType<string | undefined> },
     },
+    setup() {
+        return {
+            store: useMainStore(),
+        };
+    },
     data(): Data {
         return {
             allShown: false,
@@ -51,7 +57,7 @@ export default defineComponent({
     },
     computed: {
         reducedItems() {
-            return this.$store.state.reducedItems;
+            return this.store.reducedItems;
         },
         visibleValues(): string[] {
             if (this.allShown) {

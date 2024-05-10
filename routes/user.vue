@@ -17,8 +17,14 @@
 <script lang="ts">
 import { defineComponent } from 'vue';
 import { head } from '../src/helpers.ts';
+import { useMainStore } from '../store/index.ts';
 
 export default defineComponent({
+    setup() {
+        return {
+            store: useMainStore(),
+        };
+    },
     head() {
         return head({
             title: this.$t('user.headerLong'),
@@ -26,7 +32,7 @@ export default defineComponent({
     },
     computed: {
         preToken(): string | null {
-            return this.$store.state.preToken;
+            return this.store.preToken;
         },
     },
 });

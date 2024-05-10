@@ -343,9 +343,10 @@ import { ExampleCategory, ExamplePart, Pronoun } from '../src/classes.ts';
 import { isEmoji } from '../src/helpers.ts';
 import Compressor from '../src/compressor.ts';
 import MORPHEMES from '../data/pronouns/morphemes.ts';
-import { mapState } from 'vuex';
+import { mapState } from 'pinia';
 import Suggested from '../data/pronouns/Suggested.vue';
 import useConfig from '../composables/useConfig.ts';
+import { useMainStore } from '../store/index.ts';
 
 export default defineComponent({
     components: { Suggested },
@@ -394,7 +395,7 @@ export default defineComponent({
         };
     },
     computed: {
-        ...mapState([
+        ...mapState(useMainStore, [
             'user',
         ]),
         usedBase(): string | null {

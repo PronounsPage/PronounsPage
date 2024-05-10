@@ -39,9 +39,10 @@
 </template>
 
 <script>
-import { mapState } from 'vuex';
+import { mapState } from 'pinia';
 import { longtimeCookieSetting } from '../src/cookieSettings.ts';
 import useConfig from '../composables/useConfig.ts';
+import { useMainStore } from '../store/index.ts';
 
 const konami = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
 
@@ -74,6 +75,7 @@ export default {
     setup() {
         return {
             config: useConfig(),
+            store: useMainStore(),
         };
     },
     data() {
@@ -102,12 +104,12 @@ export default {
             }
         },
         setSpelling(spelling) {
-            this.$store.commit('setSpelling', spelling);
-            this.$cookies.set('spelling', this.$store.state.spelling, longtimeCookieSetting);
+            this.store.setSpelling(spelling);
+            this.$cookies.set('spelling', this.store.spelling, longtimeCookieSetting);
         },
     },
     computed: {
-        ...mapState([
+        ...mapState(useMainStore, [
             'spelling',
         ]),
     },

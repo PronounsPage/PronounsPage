@@ -11,13 +11,19 @@
 </template>
 
 <script>
-import { mapState } from 'vuex';
+import { mapState } from 'pinia';
 import { sessionCookieSetting } from '../src/cookieSettings.ts';
+import { useMainStore } from '../store/index.ts';
 
 export default {
     props: {
         params: {},
         icon: {},
+    },
+    setup() {
+        return {
+            store: useMainStore(),
+        };
     },
     data() {
         return {
@@ -25,7 +31,7 @@ export default {
         };
     },
     computed: {
-        ...mapState([
+        ...mapState(useMainStore, [
             'translationMode',
             'translationChanges',
         ]),
@@ -69,8 +75,8 @@ export default {
             );
 
             if (newValue !== undefined) {
-                this.$store.commit('translate', { translator: this.$translator, key: this.key, newValue });
-                this.$cookies.set('translations', this.$store.state.translationChanges, sessionCookieSetting);
+                this.store.translate({ translator: this.$translator, key: this.key, newValue });
+                this.$cookies.set('translations', this.store.translationChanges, sessionCookieSetting);
             }
         },
     },

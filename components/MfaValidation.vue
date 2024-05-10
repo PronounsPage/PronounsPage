@@ -58,9 +58,15 @@
 </template>
 
 <script>
-import { mapState } from 'vuex';
+import { mapState } from 'pinia';
+import { useMainStore } from '../store/index.ts';
 
 export default {
+    setup() {
+        return {
+            store: useMainStore(),
+        };
+    },
     data() {
         return {
             code: '',
@@ -103,7 +109,7 @@ export default {
             }
         },
         cancel() {
-            this.$store.commit('cancelMfa');
+            this.store.cancelMfa();
         },
         recoverySwitch() {
             this.recovery = !this.recovery;
@@ -116,7 +122,7 @@ export default {
         },
     },
     computed: {
-        ...mapState([
+        ...mapState(useMainStore, [
             'preToken',
         ]),
     },

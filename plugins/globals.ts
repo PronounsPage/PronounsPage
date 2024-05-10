@@ -1,4 +1,5 @@
 import { defineNuxtPlugin, useRouter } from 'nuxt/app';
+import type { Pinia } from 'pinia';
 import Vue from 'vue';
 import { Translator } from '../src/translator.ts';
 import { buildDict } from '../src/helpers.ts';
@@ -12,6 +13,7 @@ import translations from '../data/translations.suml';
 import baseTranslations from '../locale/_base/translations.suml';
 import { LoadScriptError } from '../src/errors.ts';
 import buildLocaleList from '../src/buildLocaleList.ts';
+import { useMainStore } from '../store/index.ts';
 
 declare global {
     interface Window {
@@ -87,10 +89,11 @@ export default defineNuxtPlugin((nuxtApp) => {
         }
     });
 
-    store.commit('setSpelling', nuxtApp.$cookies.get('spelling'));
-    store.commit('restoreTranslations', nuxtApp.$cookies.get('translations'));
+    const store = useMainStore(nuxtApp.$pinia as Pinia);
+    store.setSpelling(nuxtApp.$cookies.get('spelling'));
+    store.restoreTranslations(nuxtApp.$cookies.get('translations'));
     if (nuxtApp.$cookies.get('translationModeVisible')) {
-        store.commit('showTranslationMode');
+        store.showTranslationMode();
     }
 
     const awaitLoadedClass = (node: Element): Promise<void> => {

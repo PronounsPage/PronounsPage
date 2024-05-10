@@ -117,8 +117,9 @@
 </template>
 
 <script>
-import { mapState } from 'vuex';
+import { mapState } from 'pinia';
 import useConfig from '../composables/useConfig.ts';
+import { useMainStore } from '../store/index.ts';
 
 export default {
     setup() {
@@ -127,7 +128,7 @@ export default {
         };
     },
     computed: {
-        ...mapState([
+        ...mapState(useMainStore, [
             'user',
         ]),
     },

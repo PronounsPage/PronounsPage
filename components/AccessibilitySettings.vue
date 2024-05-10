@@ -19,7 +19,14 @@
 </template>
 
 <script>
+import { useMainStore } from '../store/index.ts';
+
 export default {
+    setup() {
+        return {
+            store: useMainStore(),
+        };
+    },
     data() {
         return {
             reducedColours: false,
@@ -33,13 +40,13 @@ export default {
         },
         reducedItems(v) {
             localStorage.setItem('reducedItems', v);
-            this.$store.commit('setReducedItems', this.reducedItems);
+            this.store.setReducedItems(this.reducedItems);
         },
     },
     mounted() {
         this.reducedColours = localStorage.getItem('reducedColours') === 'true';
         this.reducedItems = localStorage.getItem('reducedItems') === 'true';
-        this.$store.commit('setReducedItems', this.reducedItems);
+        this.store.setReducedItems(this.reducedItems);
     },
 };
 </script>

@@ -251,11 +251,13 @@
 import { longtimeCookieSetting } from '../src/cookieSettings.ts';
 import { head } from '../src/helpers.ts';
 import useConfig from '../composables/useConfig.ts';
+import { useMainStore } from '../store/index.ts';
 
 export default {
     setup() {
         return {
             config: useConfig(),
+            store: useMainStore(),
         };
     },
     async asyncData({ app }) {
@@ -285,7 +287,7 @@ export default {
     watch: {
         async adminNotifications() {
             const res = await this.$axios.$post('/admin/set-notification-frequency', { frequency: parseInt(this.adminNotifications) });
-            this.$store.commit('setToken', res.token);
+            this.store.setToken(res.token);
         },
     },
     methods: {

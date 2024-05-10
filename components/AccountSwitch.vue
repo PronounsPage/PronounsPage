@@ -32,9 +32,10 @@
 </template>
 
 <script>
-import { mapState } from 'vuex';
+import { mapState } from 'pinia';
 import * as Sentry from '@sentry/vue';
 import useConfig from '../composables/useConfig.ts';
+import { useMainStore } from '../store/index.ts';
 
 export default {
     props: {
@@ -47,7 +48,7 @@ export default {
         };
     },
     computed: {
-        ...mapState([
+        ...mapState(useMainStore, [
             'accounts',
         ]),
     },

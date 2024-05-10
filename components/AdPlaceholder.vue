@@ -39,9 +39,10 @@
 <script>
 import adPlaceholders from '../src/adPlaceholders.js';
 import getAdsInternal from '../src/adsInternal.js';
-import { mapState } from 'vuex';
+import { mapState } from 'pinia';
 import { randomItemWeighted } from '../src/helpers.ts';
 import useConfig from '../composables/useConfig.ts';
+import { useMainStore } from '../store/index.ts';
 
 const MOBILE_BREAKPOINT = 992;
 
@@ -131,8 +132,7 @@ export default {
 
             return possibilities;
         },
-        // adPlaceholdersVisible: () => true,
-        ...mapState([
+        ...mapState(useMainStore, [
             'adPlaceholdersVisible',
         ]),
     },

@@ -11,6 +11,7 @@ import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
 import { Pronoun } from '../src/classes.ts';
 import { intersection } from '../src/sets.ts';
+import { useMainStore } from '../store/index.ts';
 
 export default defineComponent({
     props: {
@@ -30,14 +31,19 @@ export default defineComponent({
             type: Set as PropType<Set<string>>,
         },
     },
+    setup() {
+        return {
+            store: useMainStore(),
+        };
+    },
     computed: {
         isHighlighted(): boolean {
-            return intersection(this.highlightsMorphemes, this.$store.state.highlightedMorphemes).size > 0;
+            return intersection(this.highlightsMorphemes, this.store.highlightedMorphemes).size > 0;
         },
     },
     methods: {
         highlightMorphemes(morphemes: Set<string>): void {
-            this.$store.commit('highlightMorphemes', morphemes);
+            this.store.highlightMorphemes(morphemes);
         },
     },
 });

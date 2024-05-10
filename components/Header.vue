@@ -219,11 +219,12 @@
 </template>
 
 <script>
-import { mapState } from 'vuex';
+import { mapState } from 'pinia';
 import { DateTime } from 'luxon';
 import forbidden from '../src/forbidden.js';
 import NounsNav from '../data/nouns/NounsNav.vue';
 import useConfig from '../composables/useConfig.ts';
+import { useMainStore } from '../store/index.ts';
 
 export default {
     components: { NounsNav },
@@ -242,7 +243,7 @@ export default {
         };
     },
     computed: {
-        ...mapState([
+        ...mapState(useMainStore, [
             'user',
             'darkMode',
         ]),

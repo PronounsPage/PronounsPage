@@ -147,6 +147,7 @@ export default defineNuxtConfig({
         },
     },
     modules: [
+        '@pinia/nuxt',
         '@privyid/nuxt-csrf',
         '@nuxtjs/pwa',
         '@nuxtjs/axios',

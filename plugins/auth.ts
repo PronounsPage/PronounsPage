@@ -1,9 +1,11 @@
 import type { JwtPayload } from 'jsonwebtoken';
 import { defineNuxtPlugin } from 'nuxt/app';
+import type { Pinia } from 'pinia';
 import { isGrantedForUser, parseUserJwt } from '../src/helpers.ts';
 import { longtimeCookieSetting } from '../src/cookieSettings.ts';
 import type { User } from '../src/user.ts';
 import useConfig from '../composables/useConfig.ts';
+import { useMainStore } from '../store/index.ts';
 
 declare module 'vue' {
     interface ComponentCustomProperties {
@@ -17,20 +19,21 @@ declare module 'vue' {
 
 export default defineNuxtPlugin((nuxtApp) => {
     const config = useConfig();
+    const store = useMainStore(nuxtApp.$pinia as Pinia);
 
     const token = nuxtApp.$cookies.get('token');
     if (token) {
-        store.commit('setToken', token);
-        if (!store.state.token) {
+        store.setToken(token);
+        if (!store.token) {
             nuxtApp.$cookies.removeAll();
         }
     }
 
-    const user = () => store.state.user;
+    const user = () => store.user;
     const isGranted = (area = '', locale = null): boolean => {
-        return !!store.state.user &&
-            !!store.state.user.authenticated &&
-            isGrantedForUser(store.state.user, locale || config.locale, area)
+        return !!store.user &&
+            !!store.user.authenticated &&
+            isGrantedForUser(store.user, locale || config.locale, area)
         ;
     };
 
@@ -46,32 +49,32 @@ export default defineNuxtPlugin((nuxtApp) => {
         return accounts;
     };
     const saveAccounts = (accounts: Record<string, JwtPayload>): void => {
-        store.commit('setAccounts', accounts);
+        store.setAccounts(accounts);
         window.localStorage.setItem('account-tokens', Object.values(accounts).map((x) => x.token)
             .join('|'));
     };
 
     const accounts = (): void => {
-        saveAccounts(getAccounts(store.state.token));
+        saveAccounts(getAccounts(store.token));
     };
     const setToken = (token: string): void => {
         const accounts = getAccounts();
 
-        const usernameBefore = store.state.user?.username;
+        const usernameBefore = store.user?.username;
 
-        store.commit('setToken', token);
+        store.setToken(token);
         if (token) {
             const account = parseUserJwt(token) as JwtPayload;
             if (account.username && account.authenticated) {
                 accounts[account.username] = { token, account };
             }
-            app.$cookies.set('token', store.state.token, longtimeCookieSetting);
+            app.$cookies.set('token', store.token, longtimeCookieSetting);
         } else {
             app.$cookies.remove('token');
         }
         saveAccounts(accounts);
 
-        const usernameAfter = store.state.user?.username;
+        const usernameAfter = store.user?.username;
 
         if (usernameBefore !== usernameAfter) {
             const bc = new BroadcastChannel('account_switch');
@@ -82,16 +85,16 @@ export default defineNuxtPlugin((nuxtApp) => {
     const removeToken = (username: string | null = null): void => {
         const accounts = getAccounts();
 
-        if (store.state.user) {
-            delete accounts[username || store.state.user.username];
+        if (store.user) {
+            delete accounts[username || store.user.username];
         }
         if (!username) {
             if (Object.keys(accounts).length === 0) {
-                store.commit('setToken', null);
+                store.setToken(null);
                 app.$cookies.removeAll();
             } else {
-                store.commit('setToken', Object.values(accounts)[0].token);
-                app.$cookies.set('token', store.state.token, longtimeCookieSetting);
+                store.setToken(Object.values(accounts)[0].token);
+                app.$cookies.set('token', store.token, longtimeCookieSetting);
             }
         }
         saveAccounts(accounts);
