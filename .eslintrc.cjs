@@ -183,6 +183,7 @@ module.exports = {
         {
             files: ['*.ts', '*.vue'],
             rules: {
+                'no-undef': 'off',
                 // rules which require type information need to be listed separately
                 '@typescript-eslint/await-thenable': 'error',
                 '@typescript-eslint/adjacent-overload-signatures': 'warn',
