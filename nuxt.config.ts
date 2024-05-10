@@ -329,7 +329,12 @@ exports.randomFillSync = randomFillSync`],
     },
     serverMiddleware: [
         '~/server/no-ssr.ts',
-        '~/server/index.ts',
+    ],
+    serverHandlers: [
+        {
+            route: '/api/**',
+            handler: '~/server/index.ts',
+        },
     ],
     axios: {
         baseURL: `${process.env.BASE_URL}/api`,

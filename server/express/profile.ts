@@ -176,15 +176,9 @@ export class ProfileOptions {
 
         if (locales != null) {
             for (const locale of Object.values(locales)) {
-                const key = locale.code.toLowerCase(); // i'm purely paranoid here
-                const lprops_obj = query_obj.lprops;
-                let props;
-                if (typeof lprops_obj === 'object') {
-                    props = (lprops_obj as ParsedQs)[key];
-                } else {
-                    props = query_obj[`lprops.${key}`];
-                }
-                if (props != null) {
+                const key = locale.code.toLowerCase();
+                const props = query_obj[`lprops[${key}]`];
+                if (props !== undefined) {
                     this.locale_specific_props[key] = ProfileOptions._parse_props(props as string | string[] | ParsedQs);
                 }
             }

@@ -477,7 +477,7 @@ router.post('/user/init', handleErrorAsync(async (req, res) => {
     if (user) {
         const { block } = await fetchLoginAttempts(req.db, user.id);
         if (block) {
-            await auditLog({ ...req, user }, 'auth/login_too_many_attempts');
+            await auditLog({ db: req.db, user }, 'auth/login_too_many_attempts');
             return res.json({ error: 'user.tooManyAttempts' });
         }
     }
@@ -489,12 +489,12 @@ router.post('/user/init', handleErrorAsync(async (req, res) => {
     };
 
     if (!await validateEmail(payload.email)) {
-        await auditLog({ ...req, user }, 'auth/email_invalid', { email: payload.email });
+        await auditLog({ db: req.db, user }, 'auth/email_invalid', { email: payload.email });
         return res.json({ error: 'user.account.changeEmail.invalid' });
     }
 
     if (!user && await lookupBanArchive(req.db, 'email', payload)) {
-        await auditLog({ ...req, user }, 'auth/blocked_archive_ban');
+        await auditLog({ db: req.db, user }, 'auth/blocked_archive_ban');
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
@@ -510,12 +510,12 @@ router.post('/user/init', handleErrorAsync(async (req, res) => {
 
                 mailer(payload.email, 'confirmCode', { code: payload.code });
 
-                await auditLog({ ...req, user }, 'auth/requested_email_code', { email: payload.email });
+                await auditLog({ db: req.db, user }, 'auth/requested_email_code', { email: payload.email });
             },
             async () => {
                 const auth = await findLatestEmailAuthenticator(req.db, payload.email, 'email');
                 codeKey = auth ? auth.id : null;
-                await auditLog({ ...req, user }, 'auth/requested_email_code_duplicate', { email: payload.email });
+                await auditLog({ db: req.db, user }, 'auth/requested_email_code_duplicate', { email: payload.email });
             },
         );
     }

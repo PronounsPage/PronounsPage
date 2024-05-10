@@ -42,6 +42,7 @@
         "feed": "^4.2.2",
         "generic-diff": "^1.0.1",
         "grant": "^5.4.22",
+        "h3-express": "https://github.com/pixunil/h3-express#built",
         "he-date": "^1.2.2",
         "html2canvas": "^1.4.1",
         "ics": "^2.31.0",
