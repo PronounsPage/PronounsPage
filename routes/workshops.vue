@@ -26,19 +26,19 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import { head } from '../src/helpers.ts';
+import { useNuxtApp } from 'nuxt/app';
+import useSimpleHead from '../composables/useSimpleHead.ts';
 import useConfig from '../composables/useConfig.ts';
 
 export default defineComponent({
     setup() {
+        const { $translator: translator } = useNuxtApp();
+        useSimpleHead({
+            title: translator.translate('workshops.headerLong'),
+        }, translator);
         return {
             config: useConfig(),
         };
-    },
-    head() {
-        return head({
-            title: this.$t('workshops.headerLong'),
-        }, this.$translator);
     },
 });
 </script>

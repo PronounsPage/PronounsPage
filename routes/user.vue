@@ -16,19 +16,19 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import { head } from '../src/helpers.ts';
+import { useNuxtApp } from 'nuxt/app';
+import useSimpleHead from '../composables/useSimpleHead.ts';
 import { useMainStore } from '../store/index.ts';
 
 export default defineComponent({
     setup() {
+        const { $translator: translator } = useNuxtApp();
+        useSimpleHead({
+            title: translator.translate('user.headerLong'),
+        }, translator);
         return {
             store: useMainStore(),
         };
-    },
-    head() {
-        return head({
-            title: this.$t('user.headerLong'),
-        }, this.$translator);
     },
     computed: {
         preToken(): string | null {

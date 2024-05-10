@@ -41,8 +41,9 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import { head } from '../src/helpers.ts';
+import { useNuxtApp } from 'nuxt/app';
 import useConfig from '../composables/useConfig.ts';
+import useSimpleHead from '../composables/useSimpleHead.ts';
 
 interface Group {
     enabled: boolean | undefined;
@@ -62,6 +63,10 @@ function getProfile(routePart: string, param: string): Endpoint {
 
 export default defineComponent({
     setup() {
+        const { $translator: translator } = useNuxtApp();
+        useSimpleHead({
+            title: translator.translate('api.header'),
+        }, translator);
         return {
             config: useConfig(),
         };
@@ -130,11 +135,6 @@ export default defineComponent({
                 },
             }];
         },
-    },
-    head() {
-        return head({
-            title: this.$t('api.header'),
-        }, this.$translator);
     },
 });
 </script>

@@ -5,10 +5,8 @@ import jwt from 'jsonwebtoken';
 import * as Sentry from '@sentry/browser';
 import type { Request, Response, NextFunction } from 'express';
 import type { JwtPayload } from 'jsonwebtoken';
-import type { MetaInfo } from 'vue-meta';
 import type { User } from './user.ts';
 import type { Database } from '../server/db.ts';
-import type { Translator } from './translator.ts';
 
 export const buildDict = <K extends string | number | symbol, V, Args extends unknown[]>(
     fn: GeneratorFunc<[K, V], Args>, ...args: Args
@@ -51,59 +49,6 @@ export function* deepListKeys(obj: object): Generator<string> {
         }
     }
 }
-
-export interface HeadParams {
-    title?: string | null;
-    description?: string | null;
-    banner?: string | null;
-    noindex?: boolean;
-    keywords?: string[];
-}
-export const head = (
-    { title, description, banner, noindex = false, keywords }: HeadParams,
-    translator: Translator,
-): MetaInfo => {
-    const meta: MetaInfo & { meta: unknown[] } = { meta: [] };
-
-    if (title) {
-        title = title.replace(/&#39;/g, '\'');
-        title = title.replace(/<\/?[^>]+(>|$)/g, ''); // html tags
-        title = clearLinkedText(title, false);
-        title += ` • ${translator.translate('title')}`;
-        meta.title = title;
-        meta.meta.push({ hid: 'og:title', property: 'og:title', content: title });
-        meta.meta.push({ hid: 'twitter:title', property: 'twitter:title', content: title });
-    }
-
-    if (description) {
-        description = clearLinkedText(description);
-        description = `${description.split(' ').slice(0, 24)
-            .join(' ')}…`;
-        meta.meta.push({ hid: 'description', name: 'description', content: description });
-        meta.meta.push({ hid: 'og:description', property: 'og:description', content: description });
-        meta.meta.push({ hid: 'twitter:description', property: 'twitter:description', content: description });
-    }
-
-    if (banner) {
-        banner = banner.replace(/^\//, '');
-        if (!banner.startsWith('https://')) {
-            banner = `${process.env.BASE_URL}/${banner}`;
-        }
-        meta.meta.push({ hid: 'og:image', property: 'og:image', content: banner });
-        meta.meta.push({ hid: 'twitter:image', property: 'twitter:image', content: banner });
-    }
-
-    if (noindex) {
-        meta.meta.push({ hid: 'robots', name: 'robots', content: 'noindex' });
-    }
-
-    if (keywords) {
-        const mergedKeywords = (translator.get<string[]>('seo.keywords', false, false, false) || []).concat(keywords);
-        meta.meta.push({ hid: 'keywords', name: 'keywords', content: mergedKeywords.join(', ') });
-    }
-
-    return meta;
-};
 
 export const clearUrl = (url: string): string => {
     url = url.trim()

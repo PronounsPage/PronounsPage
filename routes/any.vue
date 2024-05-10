@@ -69,39 +69,36 @@
 
 <script>
 import { examples, pronouns, pronounLibrary } from '../src/data.ts';
-import { head } from '../src/helpers.ts';
+import { useNuxtApp } from 'nuxt/app';
+import useSimpleHead from '../composables/useSimpleHead.ts';
 import { ExampleCategory } from '../src/classes.ts';
 import useConfig from '../composables/useConfig.ts';
 
 export default {
     setup() {
-        return {
-            config: useConfig(),
-        };
-    },
-    data() {
-        const groupKey = this.$route.params.group;
+        const { $translator: translator } = useNuxtApp();
+        const route = useRoute();
+        const config = useConfig();
+        const groupKey = route.params.group;
         let pronounGroups = [];
         let short;
         if (groupKey) {
             const merged = pronounLibrary.byKey()[groupKey];
             pronounGroups = merged.groups;
-            short = merged.short(this.$translator);
+            short = merged.short(translator);
         } else {
-            short = this.$t('pronouns.any.short');
+            short = translator.translate('pronouns.any.short');
         }
-
+        useSimpleHead({
+            title: `${translator.translate('pronouns.intro')}: ${short}`.trim(),
+            banner: `api/banner/${translator.translate('pronouns.any.short')}.png`,
+        }, translator);
         return {
-            exampleCategories: ExampleCategory.from(examples, this.config),
+            config,
             short,
             pronounGroups,
+            exampleCategories: ExampleCategory.from(examples, config),
         };
-    },
-    head() {
-        return head({
-            title: `${this.$t('pronouns.intro')}: ${this.short}`.trim(),
-            banner: `api/banner/${this.$t('pronouns.any.short')}.png`,
-        }, this.$translator);
     },
     computed: {
         comprehensive: {

@@ -94,12 +94,18 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import { head, groupBy } from '../src/helpers.ts';
+import { useNuxtApp } from 'nuxt/app';
+import { groupBy } from '../src/helpers.ts';
 import { getContactLinks, getSocialLinks } from '../src/contact.js';
 import useConfig from '../composables/useConfig.ts';
+import useSimpleHead from '../composables/useSimpleHead.ts';
 
 export default defineComponent({
     setup() {
+        const { $translator: translator } = useNuxtApp();
+        useSimpleHead({
+            title: translator.translate('contact.header'),
+        }, translator);
         return {
             config: useConfig(),
         };
@@ -111,11 +117,6 @@ export default defineComponent({
                 (l) => l.group,
             ),
         };
-    },
-    head() {
-        return head({
-            title: this.$t('contact.header'),
-        }, this.$translator);
     },
 });
 </script>

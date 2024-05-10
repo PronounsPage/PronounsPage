@@ -57,11 +57,17 @@
 </template>
 
 <script>
-import { head } from '../src/helpers.ts';
+import { useNuxtApp } from 'nuxt/app';
+import useSimpleHead from '../composables/useSimpleHead.ts';
 import useConfig from '../composables/useConfig.ts';
 
 export default {
     setup() {
+        const { $translator: translator } = useNuxtApp();
+        useSimpleHead({
+            title: translator.translate('links.translinguistics.headerLong'),
+            banner: 'img-local/trans-linguistics.png',
+        }, translator);
         return {
             config: useConfig(),
         };
@@ -82,12 +88,6 @@ export default {
             tags,
             selectedTag: null,
         };
-    },
-    head() {
-        return head({
-            title: this.$t('links.translinguistics.headerLong'),
-            banner: 'img-local/trans-linguistics.png',
-        }, this.$translator);
     },
     computed: {
         visibleEntriesByYear() {

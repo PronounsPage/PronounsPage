@@ -23,13 +23,15 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import { head } from '../src/helpers.ts';
+import { useNuxtApp } from 'nuxt/app';
+import useSimpleHead from '../composables/useSimpleHead.ts';
 
 export default defineComponent({
-    head() {
-        return head({
-            title: `${this.$t('admin.header')} • Moderation rules`,
-        }, this.$translator);
+    setup() {
+        const { $translator: translator } = useNuxtApp();
+        useSimpleHead({
+            title: `${translator.translate('admin.header')} • Moderation rules`,
+        }, translator);
     },
 });
 </script>

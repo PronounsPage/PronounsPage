@@ -23,18 +23,20 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import { head } from '../src/helpers.ts';
+import { useNuxtApp } from 'nuxt/app';
+import useSimpleHead from '../composables/useSimpleHead.ts';
 
 export default defineComponent({
+    setup() {
+        const { $translator: translator } = useNuxtApp();
+        useSimpleHead({
+            title: translator.translate('links.blog'),
+        }, translator);
+    },
     async asyncData({ app }) {
         return {
             posts: await app.$axios.$get('/blog'),
         };
-    },
-    head() {
-        return head({
-            title: this.$t('links.blog'),
-        }, this.$translator);
     },
 });
 </script>

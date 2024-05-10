@@ -20,7 +20,8 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import { head } from '../src/helpers.ts';
+import { useNuxtApp } from 'nuxt/app';
+import useSimpleHead from '../composables/useSimpleHead.ts';
 import type InclusiveDictionary from '../components/InclusiveDictionary.vue';
 import useConfig from '../composables/useConfig.ts';
 import useHash from '../composables/useHash.ts';
@@ -31,17 +32,16 @@ interface Refs {
 
 export default defineComponent({
     setup() {
+        const { $translator: translator } = useNuxtApp();
+        useSimpleHead({
+            title: translator.translate('inclusive.headerLong'),
+            description: translator.translate('inclusive.info')[0],
+        }, translator);
         const { handleHash } = useHash();
         return {
             config: useConfig(),
             handleHash,
         };
-    },
-    head() {
-        return head({
-            title: this.$t('inclusive.headerLong'),
-            description: this.$t('inclusive.info')[0],
-        }, this.$translator);
     },
     computed: {
         $tRefs(): Refs {

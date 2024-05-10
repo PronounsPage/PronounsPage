@@ -97,7 +97,8 @@
 </template>
 
 <script>
-import { head } from '../src/helpers.ts';
+import { useNuxtApp } from 'nuxt/app';
+import useSimpleHead from '../composables/useSimpleHead.ts';
 import { DateTime } from 'luxon';
 import { min, max, MONTHS, PERIODS } from '../src/timesheets.js';
 
@@ -108,6 +109,12 @@ function* range(start, end) {
 }
 
 export default {
+    setup() {
+        const { $translator: translator } = useNuxtApp();
+        useSimpleHead({
+            title: `${translator.translate('admin.header')} • Timesheets overview`,
+        }, translator);
+    },
     async asyncData({ app }) {
         return {
             timesheets: await app.$axios.$get('/admin/timesheets'),
@@ -125,11 +132,6 @@ export default {
             endMonth,
             years: [...range(min.year, max.year)],
         };
-    },
-    head() {
-        return head({
-            title: `${this.$t('admin.header')} • Timesheets overview`,
-        }, this.$translator);
     },
     computed: {
         hoursSummary() {

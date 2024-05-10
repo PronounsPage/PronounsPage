@@ -143,10 +143,12 @@
 </template>
 
 <script lang="ts">
+import { useNuxtApp } from 'nuxt/app';
 import { defineComponent } from 'vue';
 
-import { deepSet, head } from '../src/helpers.ts';
+import { deepSet } from '../src/helpers.ts';
 import Suml from 'suml';
+import useSimpleHead from '../composables/useSimpleHead.ts';
 
 interface TranslationProposal {
     id: string;
@@ -163,16 +165,17 @@ interface Contributor {
 }
 
 export default defineComponent({
+    setup() {
+        const { $translator: translator } = useNuxtApp();
+        useSimpleHead({
+            title: `${translator.translate('admin.header')} • Translation proposals`,
+        }, translator);
+    },
     async asyncData({ app }) {
         return {
             translationProposals: await app.$axios.$get<TranslationProposal[]>('/translations/proposals'),
             contributors: await app.$axios.$get<Contributor[]>('/translations/contributors'),
         };
-    },
-    head() {
-        return head({
-            title: `${this.$t('admin.header')} • Translation proposals`,
-        }, this.$translator);
     },
     computed: {
         translationsProposalsSuml(): string {

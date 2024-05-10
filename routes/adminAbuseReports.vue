@@ -75,11 +75,16 @@
 </template>
 
 <script>
-import { head } from '../src/helpers.ts';
+import { useNuxtApp } from 'nuxt/app';
 import useConfig from '../composables/useConfig.ts';
+import useSimpleHead from '../composables/useSimpleHead.ts';
 
 export default {
     setup() {
+        const { $translator: translator } = useNuxtApp();
+        useSimpleHead({
+            title: `${translator.translate('admin.header')} • Abuse reports`,
+        }, translator);
         return {
             config: useConfig(),
         };
@@ -111,11 +116,6 @@ export default {
             filterIsHandled: false,
             filterLocale: this.config.locale,
         };
-    },
-    head() {
-        return head({
-            title: `${this.$t('admin.header')} • Abuse reports`,
-        }, this.$translator);
     },
     computed: {
         abuseReportsActiveCount() {

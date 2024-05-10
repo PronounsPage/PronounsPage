@@ -93,14 +93,19 @@
 </template>
 
 <script>
+import { useNuxtApp } from 'nuxt/app';
 import { Noun, SourceLibrary } from '~/src/classes.ts';
-import { head } from '~/src/helpers.ts';
 import NounsNav from './NounsNav.vue';
 import useConfig from '~/composables/useConfig.ts';
 
 export default {
     components: { NounsNav },
     setup() {
+        const { $translator: translator } = useNuxtApp();
+        useSimpleHead({
+            title: translator.translate('nouns.personNouns.header'),
+            description: translator.translate('nouns.personNouns.info')[0],
+        }, translator);
         return {
             config: useConfig(),
         };
@@ -156,12 +161,6 @@ export default {
             ],
             sources: undefined,
         };
-    },
-    head() {
-        return head({
-            title: this.$t('nouns.personNouns.header'),
-            description: this.$t('nouns.personNouns.info')[0],
-        }, this.$translator);
     },
     async mounted() {
         const rawSources = await this.$axios.$get('/sources?pronoun=osobatywy');

@@ -28,13 +28,20 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import { head } from '../src/helpers.ts';
+import { useNuxtApp } from 'nuxt/app';
+import useSimpleHead from '../composables/useSimpleHead.ts';
 import parseMarkdown from '../src/parseMarkdown.ts';
 import Columnist from 'avris-columnist';
 import useConfig from '../composables/useConfig.ts';
 
 export default defineComponent({
     setup() {
+        const { $translator: translator } = useNuxtApp();
+        useSimpleHead({
+            title: this.title,
+            description: this.intro,
+            banner: this.img,
+        }, translator);
         return {
             config: useConfig(),
         };
@@ -52,13 +59,6 @@ export default defineComponent({
         return {
             selGroup: 'general',
         };
-    },
-    head() {
-        return head({
-            title: this.title,
-            description: this.intro,
-            banner: this.img,
-        }, this.$translator);
     },
     async mounted() {
         if (!this.content) {

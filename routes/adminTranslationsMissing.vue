@@ -43,18 +43,20 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import { head } from '../src/helpers.ts';
+import { useNuxtApp } from 'nuxt/app';
+import useSimpleHead from '../composables/useSimpleHead.ts';
 
 export default defineComponent({
+    setup() {
+        const { $translator: translator } = useNuxtApp();
+        useSimpleHead({
+            title: `${translator.translate('admin.header')} • Missing translations`,
+        }, translator);
+    },
     data() {
         return {
             missingTranslations: this.$translator.listMissingTranslations(),
         };
-    },
-    head() {
-        return head({
-            title: `${this.$t('admin.header')} • Missing translations`,
-        }, this.$translator);
     },
 });
 </script>

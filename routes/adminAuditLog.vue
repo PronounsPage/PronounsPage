@@ -72,9 +72,16 @@
 </template>
 
 <script>
-import { head } from '../src/helpers.ts';
+import { useNuxtApp } from 'nuxt/app';
+import useSimpleHead from '../composables/useSimpleHead.ts';
 
 export default {
+    setup() {
+        const { $translator: translator } = useNuxtApp();
+        useSimpleHead({
+            title: `${translator.translate('admin.header')} • Audit log`,
+        }, translator);
+    },
     async asyncData({ app, route }) {
         return {
             username: route.params.username,
@@ -86,11 +93,6 @@ export default {
         return {
             categoryFilter: null,
         };
-    },
-    head() {
-        return head({
-            title: `${this.$t('admin.header')} • Audit log`,
-        }, this.$translator);
     },
     computed: {
         visibleLogEntries() {

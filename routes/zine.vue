@@ -81,15 +81,24 @@
 </template>
 
 <script>
-import { head } from '../src/helpers.ts';
+import { useNuxtApp } from 'nuxt/app';
+import useSimpleHead from '../composables/useSimpleHead.ts';
 import { mapState } from 'pinia';
 import useConfig from '../composables/useConfig.ts';
 import { useMainStore } from '../store/index.ts';
 
 export default {
     setup() {
+        const { $translator: translator } = useNuxtApp();
+        const config = useConfig();
+        useSimpleHead({
+            title: translator.translate('links.zine.headerLong'),
+            banner: config.links.zine.releases.length
+                ? `img-local/zine/${config.links.zine.releases[0].banner}`
+                : null,
+        }, translator);
         return {
-            config: useConfig(),
+            config,
         };
     },
     async asyncData({ app }) {
@@ -120,14 +129,6 @@ export default {
             }
             return count;
         },
-    },
-    head() {
-        return head({
-            title: this.$t('links.zine.headerLong'),
-            banner: this.config.links.zine.releases.length
-                ? `img-local/zine/${this.config.links.zine.releases[0].banner}`
-                : null,
-        }, this.$translator);
     },
 };
 </script>

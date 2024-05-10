@@ -50,19 +50,21 @@
 </template>
 
 <script>
-import { head } from '../src/helpers.ts';
+import { useNuxtApp } from 'nuxt/app';
+import useSimpleHead from '../composables/useSimpleHead.ts';
 
 export default {
+    setup() {
+        const { $translator: translator } = useNuxtApp();
+        useSimpleHead({
+            title: `${translator.translate('admin.header')} • Pending bans`,
+        }, translator);
+    },
     async asyncData({ app }) {
         return {
             banProposals: await app.$axios.$get('/admin/ban-proposals'),
             allLocales: await app.$axios.$get('/admin/all-locales'),
         };
-    },
-    head() {
-        return head({
-            title: `${this.$t('admin.header')} • Pending bans`,
-        }, this.$translator);
     },
 };
 </script>

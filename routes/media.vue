@@ -15,13 +15,15 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import { head } from '../src/helpers.ts';
+import { useNuxtApp } from 'nuxt/app';
+import useSimpleHead from '../composables/useSimpleHead.ts';
 
 export default defineComponent({
-    head() {
-        return head({
-            title: this.$t('links.media'),
-        }, this.$translator);
+    setup() {
+        const { $translator: translator } = useNuxtApp();
+        useSimpleHead({
+            title: translator.translate('links.media'),
+        }, translator);
     },
 });
 </script>

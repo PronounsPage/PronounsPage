@@ -19,25 +19,27 @@
 </template>
 
 <script>
-import { head, clearLinkedText } from '../src/helpers.ts';
+import { useNuxtApp } from 'nuxt/app';
+import { clearLinkedText } from '../src/helpers.ts';
 import useConfig from '../composables/useConfig.ts';
+import useSimpleHead from '../composables/useSimpleHead.ts';
 
 export default {
     setup() {
+        const { $translator: translator } = useNuxtApp();
+        const config = useConfig();
+        useSimpleHead({
+            title: config.pronouns.mirror.name,
+            description: config.pronouns.mirror.description,
+        }, translator);
         return {
-            config: useConfig(),
+            config,
         };
     },
     data() {
         return {
             clearLinkedText,
         };
-    },
-    head() {
-        return head({
-            title: this.config.pronouns.mirror.name,
-            description: this.config.pronouns.mirror.description,
-        }, this.$translator);
     },
 };
 </script>

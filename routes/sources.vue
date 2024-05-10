@@ -159,10 +159,11 @@
 </template>
 
 <script lang="ts">
+import { useNuxtApp } from 'nuxt/app';
 import { defineComponent } from 'vue';
 import { pronouns, pronounLibrary } from '../src/data.ts';
 import { Source, SourceLibrary } from '../src/classes.ts';
-import { head } from '../src/helpers.ts';
+import useSimpleHead from '../composables/useSimpleHead.ts';
 import type { SourceRaw } from '../src/classes.ts';
 import type SourceSubmitForm from '../components/SourceSubmitForm.vue';
 import useConfig from '../composables/useConfig.ts';
@@ -175,6 +176,11 @@ interface Refs {
 
 export default defineComponent({
     setup() {
+        const { $translator: translator } = useNuxtApp();
+        useSimpleHead({
+            title: translator.translate('sources.headerLonger'),
+            description: translator.translate('sources.subheader'),
+        }, translator);
         const { handleHash, setHash } = useHash();
         return {
             config: useConfig(),
@@ -195,12 +201,6 @@ export default defineComponent({
             sources: undefined as SourceRaw[] | undefined,
             sourceLibrary: undefined as SourceLibrary | undefined,
         };
-    },
-    head() {
-        return head({
-            title: this.$t('sources.headerLonger'),
-            description: this.$t('sources.subheader'),
-        }, this.$translator);
     },
     computed: {
         $tRefs(): Refs {

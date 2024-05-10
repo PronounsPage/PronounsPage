@@ -87,12 +87,13 @@
 </template>
 
 <script lang="ts">
+import { useNuxtApp } from 'nuxt/app';
 import { defineComponent } from 'vue';
 import { NounDeclension } from '~/src/classes.ts';
-import { head } from '~/src/helpers.ts';
 import NounsNav from './NounsNav.vue';
 import type Dictionary from '~/components/Dictionary.vue';
 import useConfig from '~/composables/useConfig.ts';
+import useSimpleHead from '~/composables/useSimpleHead.ts';
 import useHash from '~/composables/useHash.ts';
 
 interface Refs {
@@ -102,6 +103,12 @@ interface Refs {
 export default defineComponent({
     components: { NounsNav },
     setup() {
+        const { $translator: translator } = useNuxtApp();
+        useSimpleHead({
+            title: translator.translate('nouns.neuterNouns.header'),
+            banner: 'img-local/flags/łoś.jpg',
+            description: translator.translate('nouns.neuterNouns.info')[0],
+        }, translator);
         const { handleHash } = useHash();
         return {
             config: useConfig(),
@@ -220,13 +227,6 @@ export default defineComponent({
                 ],
             },
         };
-    },
-    head() {
-        return head({
-            title: this.$t('nouns.neuterNouns.header'),
-            banner: 'img-local/flags/łoś.jpg',
-            description: this.$t('nouns.neuterNouns.info')[0],
-        }, this.$translator);
     },
     computed: {
         $tRefs(): Refs {

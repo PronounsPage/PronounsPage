@@ -22,11 +22,16 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import { head } from '../src/helpers.ts';
+import { useNuxtApp } from 'nuxt/app';
+import useSimpleHead from '../composables/useSimpleHead.ts';
 import useConfig from '../composables/useConfig.ts';
 
 export default defineComponent({
     setup() {
+        const { $translator: translator } = useNuxtApp();
+        useSimpleHead({
+            title: `${translator.translate('admin.header')} • Profiles`,
+        }, translator);
         return {
             config: useConfig(),
         };
@@ -35,11 +40,6 @@ export default defineComponent({
         return {
             chart: await app.$axios.$get(`/admin/stats/users-chart/${app.config.locale}`),
         };
-    },
-    head() {
-        return head({
-            title: `${this.$t('admin.header')} • Profiles`,
-        }, this.$translator);
     },
 });
 </script>

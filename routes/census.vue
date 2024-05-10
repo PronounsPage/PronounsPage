@@ -227,7 +227,7 @@
 </template>
 
 <script>
-import { buildDict, head, shuffle } from '../src/helpers.ts';
+import { buildDict, shuffle } from '../src/helpers.ts';
 import { DateTime } from 'luxon';
 import useConfig from '../composables/useConfig.ts';
 
@@ -245,6 +245,12 @@ export default {
         next();
     },
     setup() {
+        const { $translator: translator } = useNuxtApp();
+        useSimpleHead({
+            title: translator.translate('census.headerLong'),
+            description: translator.translate('census.description')[0],
+            banner: 'img-local/census/census-banner.png',
+        }, translator);
         return {
             config: useConfig(),
         };
@@ -290,13 +296,6 @@ export default {
             DateTime,
             cw: false,
         };
-    },
-    head() {
-        return head({
-            title: this.$t('census.headerLong'),
-            description: this.$t('census.description')[0],
-            banner: 'img-local/census/census-banner.png',
-        }, this.$translator);
     },
     computed: {
         progress() {

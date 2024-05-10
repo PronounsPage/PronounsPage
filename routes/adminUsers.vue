@@ -131,12 +131,17 @@
 
 <script>
 import { longtimeCookieSetting } from '../src/cookieSettings.ts';
-import { head } from '../src/helpers.ts';
+import { useNuxtApp } from 'nuxt/app';
+import useSimpleHead from '../composables/useSimpleHead.ts';
 import { socialProviders } from '../src/socialProviders.ts';
 import useConfig from '../composables/useConfig.ts';
 
 export default {
     setup() {
+        const { $translator: translator } = useNuxtApp();
+        useSimpleHead({
+            title: `${translator.translate('admin.header')} • Users`,
+        }, translator);
         return {
             config: useConfig(),
         };
@@ -157,11 +162,6 @@ export default {
             localeFilter: true,
             adminsFilter: false,
         };
-    },
-    head() {
-        return head({
-            title: `${this.$t('admin.header')} • Users`,
-        }, this.$translator);
     },
     computed: {
         profilesByLocale() {

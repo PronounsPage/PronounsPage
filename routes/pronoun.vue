@@ -124,7 +124,8 @@
 <script>
 import { examples, pronouns, pronounLibrary } from '../src/data.ts';
 import { buildPronoun } from '../src/buildPronoun.ts';
-import { head } from '../src/helpers.ts';
+import { useNuxtApp } from 'nuxt/app';
+import useSimpleHead from '../composables/useSimpleHead.ts';
 import GrammarTables from '../data/pronouns/GrammarTables.vue';
 import LinkedText from '../components/LinkedText.vue';
 import { ExampleCategory, SourceLibrary } from '../src/classes.ts';
@@ -133,8 +134,44 @@ import useConfig from '../composables/useConfig.ts';
 export default {
     components: { LinkedText, GrammarTables },
     setup() {
+        const { $translator: translator } = useNuxtApp();
+        const route = useRoute();
+        const config = useConfig();
+
+        const key = computed(() => {
+            let url = route.path;
+            if (config.pronouns.prefix) {
+                if (!url.startsWith(config.pronouns.prefix)) {
+                    return null;
+                }
+                url = url.substring(config.pronouns.prefix.length);
+            }
+            return decodeURIComponent(url.substr(1).replace(/\/$/, ''));
+        });
+
+        const selectedPronoun = config.pronouns.enabled && key
+            ? buildPronoun(pronouns, key.value, config, translator)
+            : null;
+
+        const glue = ` ${translator.translate('pronouns.or')} `;
+
+        if (selectedPronoun) {
+            useSimpleHead({
+                title: `${translator.translate('pronouns.intro')}: ${selectedPronoun.name(glue)}`,
+                description: [
+                    translator.translate('pronouns.examples.header', {}, false),
+                    translator.translate('pronouns.grammarTable', {}, false),
+                    translator.translate('sources.headerLong', {}, false),
+                ].filter((x) => !!x).join(', '),
+                banner: `api/banner${route.path.replace(/\/$/, '')}.png`,
+            }, translator);
+        }
+
         return {
-            config: useConfig(),
+            config,
+            glue,
+            selectedPronoun,
+            isNull: key.value?.startsWith(':'),
         };
     },
     async asyncData({ app }) {
@@ -143,40 +180,16 @@ export default {
         };
     },
     data() {
-        const key = this.getPronounKeyFromUrl();
-
-        const selectedPronoun = this.config.pronouns.enabled && key
-            ? buildPronoun(pronouns, key, this.config, this.$translator)
-            : null;
-
         return {
             exampleCategories: ExampleCategory.from(examples, this.config),
             pronouns,
-            glue: ` ${this.$t('pronouns.or')} `,
-
-            selectedPronoun,
-            nameOptions: selectedPronoun ? selectedPronoun.nameOptions() : [],
-            pronounGroup: pronounLibrary.find(selectedPronoun),
+            nameOptions: this.selectedPronoun ? this.selectedPronoun.nameOptions() : [],
+            pronounGroup: pronounLibrary.find(this.selectedPronoun),
 
             counter: 0,
             counterHandle: null,
             counterSpeed: 1000,
-
-            isNull: key && key.startsWith(':'),
         };
-    },
-    head() {
-        return this.selectedPronoun
-            ? head({
-                title: `${this.$t('pronouns.intro')}: ${this.selectedPronoun.name(this.glue)}`,
-                description: [
-                    this.$t('pronouns.examples.header', {}, false),
-                    this.$t('pronouns.grammarTable', {}, false),
-                    this.$t('sources.headerLong', {}, false),
-                ].filter((x) => !!x).join(', '),
-                banner: `api/banner${this.$route.path.replace(/\/$/, '')}.png`,
-            }, this.$translator)
-            : {};
     },
     computed: {
         comprehensive: {
@@ -218,16 +231,6 @@ export default {
         }
     },
     methods: {
-        getPronounKeyFromUrl() {
-            let url = this.$route.path;
-            if (this.config.pronouns.prefix) {
-                if (!url.startsWith(this.config.pronouns.prefix)) {
-                    return null;
-                }
-                url = url.substring(this.config.pronouns.prefix.length);
-            }
-            return decodeURIComponent(url.substr(1).replace(/\/$/, ''));
-        },
         addSlash(link) {
             return link + (['*', '\''].includes(link.substr(link.length - 1)) ? '/' : '');
         },

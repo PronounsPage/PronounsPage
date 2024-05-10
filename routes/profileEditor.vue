@@ -375,7 +375,8 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import { head, buildList, isValidLink } from '../src/helpers.ts';
+import { useNuxtApp } from 'nuxt/app';
+import { buildList, isValidLink } from '../src/helpers.ts';
 import { pronouns, pronounLibrary } from '../src/data.ts';
 import { buildPronoun } from '../src/buildPronoun.ts';
 import { buildFlags } from '../src/flags.ts';
@@ -390,6 +391,7 @@ import type { Opinion } from '../src/opinions.ts';
 import type { OpinionFormValue, Profile, SaveProfilePayload, WordCategory } from '../src/profile.ts';
 import useConfig from '../composables/useConfig.ts';
 import useLinkUtils from '../composables/useLinkUtils.ts';
+import useSimpleHead from '../composables/useSimpleHead.ts';
 
 interface ProfileFormValue extends Omit<Profile, 'birthday' | 'linksMetadata' | 'verifiedLinks' | 'opinions' |
         'card' | 'cardDark' | 'lastUpdate'> {
@@ -547,6 +549,10 @@ export default defineComponent({
         },
     },
     setup() {
+        const { $translator: translator } = useNuxtApp();
+        useSimpleHead({
+            title: translator.translate('profile.editor.header'),
+        }, translator);
         const { recommendedLinkProviders } = useLinkUtils();
         return {
             config: useConfig(),
@@ -583,11 +589,6 @@ export default defineComponent({
             isValidLink,
             year: calendar.getCurrentYear(),
         };
-    },
-    head() {
-        return head({
-            title: this.$t('profile.editor.header'),
-        }, this.$translator);
     },
     computed: {
         mainPronoun(): Pronoun | null {

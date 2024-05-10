@@ -95,9 +95,16 @@
 </template>
 
 <script>
-import { head } from '../src/helpers.ts';
+import { useNuxtApp } from 'nuxt/app';
+import useSimpleHead from '../composables/useSimpleHead.ts';
 
 export default {
+    setup() {
+        const { $translator: translator } = useNuxtApp();
+        useSimpleHead({
+            title: translator.translate('contact.contribute.design.header'),
+        }, translator);
+    },
     data() {
         return {
             graphColours: ['#c71585', '#8b0f7a', '#15c79c'],
@@ -164,11 +171,6 @@ export default {
                 },
             ],
         };
-    },
-    head() {
-        return head({
-            title: this.$t('contact.contribute.design.header'),
-        }, this.$translator);
     },
     mounted() {
         if (!process.client) {

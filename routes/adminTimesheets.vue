@@ -139,13 +139,20 @@
 </template>
 
 <script>
-import { head } from '../src/helpers.ts';
+import { useNuxtApp } from 'nuxt/app';
+import useSimpleHead from '../composables/useSimpleHead.ts';
 import { DateTime } from 'luxon';
 import gm from 'avris-generator';
 import { min, max, closed, MONTHS, AREAS, TRANSFER_METHODS } from '../src/timesheets.js';
 
 
 export default {
+    setup() {
+        const { $translator: translator } = useNuxtApp();
+        useSimpleHead({
+            title: `${translator.translate('admin.header')} • Volunteering timesheets`,
+        }, translator);
+    },
     async asyncData({ app }) {
         const persistent = await app.$axios.$get('/admin/timesheet');
 
@@ -197,11 +204,6 @@ export default {
             focusMonth: null,
             focusArea: null,
         };
-    },
-    head() {
-        return head({
-            title: `${this.$t('admin.header')} • Volunteering timesheets`,
-        }, this.$translator);
     },
     watch: {
         year() {

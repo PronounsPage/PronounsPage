@@ -35,21 +35,21 @@
 <script lang="ts">
 import { defineComponent } from 'vue';
 import EnglishTable from '../data/pronouns/EnglishTable.vue';
-import { head } from '../src/helpers.ts';
+import { useNuxtApp } from 'nuxt/app';
+import useSimpleHead from '../composables/useSimpleHead.ts';
 import useConfig from '../composables/useConfig.ts';
 
 export default defineComponent({
     components: { EnglishTable },
     setup() {
+        const { $translator: translator } = useNuxtApp();
+        useSimpleHead({
+            title: translator.translate('english.headerLonger'),
+            description: translator.translate('english.description'),
+        }, translator);
         return {
             config: useConfig(),
         };
-    },
-    head() {
-        return head({
-            title: this.$t('english.headerLonger'),
-            description: this.$t('english.description'),
-        }, this.$translator);
     },
 });
 </script>

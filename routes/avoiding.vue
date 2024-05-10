@@ -17,25 +17,25 @@
 </template>
 
 <script>
-import { head, clearLinkedText } from '../src/helpers.ts';
+import { useNuxtApp } from 'nuxt/app';
+import { clearLinkedText } from '../src/helpers.ts';
 import useConfig from '../composables/useConfig.ts';
+import useSimpleHead from '../composables/useSimpleHead.ts';
 
 export default {
     setup() {
+        const { $translator: translator } = useNuxtApp();
+        const config = useConfig();
+
+        useSimpleHead({
+            title: config.pronouns.null.description,
+            description: config.pronouns.null.history,
+        }, translator);
+
         return {
-            config: useConfig(),
-        };
-    },
-    data() {
-        return {
+            config,
             clearLinkedText,
         };
-    },
-    head() {
-        return head({
-            title: this.config.pronouns.null.description,
-            description: this.config.pronouns.null.history,
-        }, this.$translator);
     },
 };
 </script>

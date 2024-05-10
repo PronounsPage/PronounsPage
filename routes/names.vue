@@ -116,13 +116,20 @@
 
 <script>
 import { defineComponent } from 'vue';
-import { head, buildDict } from '../src/helpers.ts';
+import { useNuxtApp } from 'nuxt/app';
+import { buildDict } from '../src/helpers.ts';
 import { Name } from '../src/classes.ts';
 import useConfig from '../composables/useConfig.ts';
 import useHash from '../composables/useHash.ts';
+import useSimpleHead from '../composables/useSimpleHead.ts';
 
 export default defineComponent({
     setup() {
+        const { $translator: translator } = useNuxtApp();
+        useSimpleHead({
+            title: translator.translate('names.headerLong'),
+            description: translator.translate('names.description'),
+        }, translator);
         const { handleHash, setHash } = useHash();
         return {
             config: useConfig(),
@@ -135,12 +142,6 @@ export default defineComponent({
             namesRaw: undefined,
             filter: '',
         };
-    },
-    head() {
-        return head({
-            title: this.$t('names.headerLong'),
-            description: this.$t('names.description'),
-        }, this.$translator);
     },
     computed: {
         names() {

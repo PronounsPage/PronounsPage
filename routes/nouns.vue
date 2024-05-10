@@ -34,7 +34,8 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import { head } from '../src/helpers.ts';
+import { useNuxtApp } from 'nuxt/app';
+import useSimpleHead from '../composables/useSimpleHead.ts';
 import NounsNav from '../data/nouns/NounsNav.vue';
 import NounsExtra from '../data/nouns/NounsExtra.vue';
 import type Dictionary from '../components/Dictionary.vue';
@@ -50,17 +51,16 @@ interface Refs {
 export default defineComponent({
     components: { NounsNav, NounsExtra },
     setup() {
+        const { $translator: translator } = useNuxtApp();
+        useSimpleHead({
+            title: translator.translate('nouns.headerLonger'),
+            description: translator.translate('nouns.description'),
+        }, translator);
         const { handleHash } = useHash();
         return {
             config: useConfig(),
             handleHash,
         };
-    },
-    head() {
-        return head({
-            title: this.$t('nouns.headerLonger'),
-            description: this.$t('nouns.description'),
-        }, this.$translator);
     },
     computed: {
         $tRefs(): Refs {

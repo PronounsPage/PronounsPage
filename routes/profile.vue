@@ -285,19 +285,65 @@
 
 <script>
 import { defineComponent } from 'vue';
+import { useNuxtApp } from 'nuxt/app';
 import { longtimeCookieSetting } from '../src/cookieSettings.ts';
 import { buildFlags } from '../src/flags.ts';
-import { head, sleep } from '../src/helpers.ts';
+import { sleep } from '../src/helpers.ts';
 import opinions from '../src/opinions.ts';
 import useConfig from '../composables/useConfig.ts';
 import useMainPronoun from '../composables/useMainPronoun.ts';
+import useSimpleHead from '../composables/useSimpleHead.ts';
 
 export default defineComponent({
-    setup() {
-        const { mainPronoun } = useMainPronoun(this.profile, this.$translator);
+    async setup() {
+        const { $translator: translator, $translateForPronoun: translateForPronoun } = useNuxtApp();
+        const route = useRoute();
+        const config = useConfig();
+
+        const profile = computed(() => {
+            for (const locale in this.user.profiles) {
+                if (locale === config.locale) {
+                    return this.user.profiles[locale];
+                }
+            }
+
+            return null;
+        });
+        const username = computed(() => {
+            const base = route.params.username;
+
+            if (!profile.value) {
+                return base;
+            }
+
+            if (this.user.username !== base && process.client) {
+                history.pushState(
+                    '',
+                    document.title,
+                    `/@${this.user.username}`,
+                );
+            }
+
+            return this.user.username;
+        });
+
+        const { mainPronoun } = useMainPronoun(profile.value, translator);
+        const flags = buildFlags(config.locale);
+        useSimpleHead({
+            title: `@${username.value}`,
+            description: profile.value ? profile.value.description : null,
+            banner: `api/banner/@${username.value}.png`,
+            noindex: true,
+            keywords: profile.value
+                ? profile.value.flags.map((flag) => translateForPronoun(flags[flag].display, mainPronoun.value))
+                : undefined,
+        }, translator);
+
         return {
-            config: useConfig(),
+            config,
             mainPronoun,
+            username,
+            profile,
         };
     },
     async asyncData({ app, route }) {
@@ -321,49 +367,11 @@ export default defineComponent({
             showExpiredAuthenticators: false,
         };
     },
-    head() {
-        const flags = buildFlags(this.config.locale);
-        return head({
-            title: `@${this.username}`,
-            description: this.profile ? this.profile.description : null,
-            banner: `api/banner/@${this.username}.png`,
-            noindex: true,
-            keywords: this.profile
-                ? this.profile.flags.map((flag) => this.$translateForPronoun(flags[flag].display, this.mainPronoun))
-                : undefined,
-        }, this.$translator);
-    },
     computed: {
-        profile() {
-            for (const locale in this.user.profiles) {
-                if (locale === this.config.locale) {
-                    return this.user.profiles[locale];
-                }
-            }
-
-            return null;
-        },
         allProfiles() {
             return Object.fromEntries(Object.entries(this.$locales).filter(([locale, _]) => {
                 return this.user.profiles[locale] !== undefined;
             }));
-        },
-        username() {
-            const base = this.$route.params.pathMatch;
-
-            if (!this.profile) {
-                return base;
-            }
-
-            if (this.user.username !== base && process.client) {
-                history.pushState(
-                    '',
-                    document.title,
-                    `/@${this.user.username}`,
-                );
-            }
-
-            return this.user.username;
         },
         verifiedLinks() {
             return [...new Set(Object.values(this.user.profiles).map((p) => Object.keys(p.verifiedLinks || {}))
@@ -383,10 +391,10 @@ export default defineComponent({
             if (this.$isSafari()) {
                 await sleep(500); // spread out less important requests, it seems to cause issues on safari
             }
-            this.terms = await this.$axios.$get('/terms');
+            this.terms = await $fetch('/api/terms');
         }
         if (this.$isGranted('*') || this.$isGranted('community')) {
-            this.authenticators = await this.$axios.$get(`/admin/authenticators/${this.user.id}`);
+            this.authenticators = await $fetch(`/api/admin/authenticators/${this.user.id}`);
         }
     },
     methods: {

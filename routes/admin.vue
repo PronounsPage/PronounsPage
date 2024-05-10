@@ -248,13 +248,18 @@
 </template>
 
 <script>
+import { useNuxtApp } from 'nuxt/app';
 import { longtimeCookieSetting } from '../src/cookieSettings.ts';
-import { head } from '../src/helpers.ts';
 import useConfig from '../composables/useConfig.ts';
+import useSimpleHead from '../composables/useSimpleHead.ts';
 import { useMainStore } from '../store/index.ts';
 
 export default {
     setup() {
+        const { $translator: translator } = useNuxtApp();
+        useSimpleHead({
+            title: translator.translate('admin.header'),
+        }, translator);
         return {
             config: useConfig(),
             store: useMainStore(),
@@ -271,11 +276,6 @@ export default {
             adminNotifications: this.$user() ? this.$user().adminNotifications ?? 7 : 7,
             filterAttention: false,
         };
-    },
-    head() {
-        return head({
-            title: this.$t('admin.header'),
-        }, this.$translator);
     },
     computed: {
         visibleLocales() {

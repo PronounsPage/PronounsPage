@@ -52,12 +52,17 @@
 
 <script>
 import { defineComponent } from 'vue';
-import { head } from '../src/helpers.ts';
+import { useNuxtApp } from 'nuxt/app';
+import useSimpleHead from '../composables/useSimpleHead.ts';
 import useConfig from '../composables/useConfig.ts';
 import useHash from '../composables/useHash.ts';
 
 export default defineComponent({
     setup() {
+        const { $translator: translator } = useNuxtApp();
+        useSimpleHead({
+            title: translator.translate('faq.headerLong'),
+        }, translator);
         const { handleHash, setHash } = useHash();
         return {
             config: useConfig(),
@@ -69,11 +74,6 @@ export default defineComponent({
         return {
             filter: '',
         };
-    },
-    head() {
-        return head({
-            title: this.$t('faq.headerLong'),
-        }, this.$translator);
     },
     mounted() {
         this.handleHash('', (hash) => {

@@ -81,7 +81,8 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import { head } from '../src/helpers.ts';
+import { useNuxtApp, useRoute } from 'nuxt/app';
+import useSimpleHead from '../composables/useSimpleHead.ts';
 import { calendar } from '../src/calendar/calendar.ts';
 import { Day } from '../src/calendar/helpers.ts';
 import useConfig from '../composables/useConfig.ts';
@@ -91,28 +92,31 @@ export default defineComponent({
         return route.query.layout === 'basic' ? 'basic' : 'default';
     },
     setup() {
+        const { $translator: translator } = useNuxtApp();
+        const route = useRoute();
+        const config = useConfig();
+
+        const year = route.params.year
+            ? calendar.getYear(parseInt(route.params.year as string))
+            : calendar.getCurrentYear();
+
+        if (year) {
+            useSimpleHead({
+                title: translator.translate('calendar.headerLong'),
+                banner: `calendar/${year.year}-overview.png`,
+            }, translator);
+        }
         return {
-            config: useConfig(),
+            config,
+            year,
         };
     },
     data() {
         return {
-            year: this.$route.params.year
-                ? calendar.getYear(parseInt(this.$route.params.year))
-                : calendar.getCurrentYear(),
             today: Day.today(),
             basic: this.$route.query.layout === 'basic',
             labels: this.$route.query.labels === 'true',
         };
-    },
-    head() {
-        if (!this.year) {
-            return {};
-        }
-        return head({
-            title: this.$t('calendar.headerLong'),
-            banner: `calendar/${this.year.year}-overview.png`,
-        }, this.$translator);
     },
 });
 </script>

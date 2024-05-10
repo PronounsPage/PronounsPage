@@ -32,9 +32,10 @@
 </template>
 
 <script lang="ts">
+import { useNuxtApp } from 'nuxt/app';
 import { defineComponent } from 'vue';
-import { head } from '../src/helpers.ts';
 import useConfig from '../composables/useConfig.ts';
+import useSimpleHead from '../composables/useSimpleHead.ts';
 
 interface Refs {
     filter: HTMLInputElement | undefined;
@@ -42,6 +43,12 @@ interface Refs {
 
 export default defineComponent({
     setup() {
+        const { $translator: translator } = useNuxtApp();
+        useSimpleHead({
+            title: translator.translate('nouns.headerLonger'),
+            description: translator.translate('nouns.description'),
+        }, translator);
+
         return {
             config: useConfig(),
         };
@@ -50,12 +57,6 @@ export default defineComponent({
         return {
             filter: '',
         };
-    },
-    head() {
-        return head({
-            title: this.$t('nouns.headerLonger'),
-            description: this.$t('nouns.description'),
-        }, this.$translator);
     },
     computed: {
         $tRefs(): Refs {

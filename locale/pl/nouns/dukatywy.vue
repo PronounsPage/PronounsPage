@@ -200,8 +200,8 @@
 </template>
 
 <script>
+import { useNuxtApp } from 'nuxt/app';
 import { Noun, NounDeclension, SourceLibrary } from '~/src/classes.ts';
-import { head } from '~/src/helpers.ts';
 import NounsNav from './NounsNav.vue';
 import templates from './dukatywy.tsv';
 import useConfig from '~/composables/useConfig.ts';
@@ -258,6 +258,12 @@ const dukajIDeclension = new NounDeclension({
 export default {
     components: { NounsNav },
     setup() {
+        const { $translator: translator } = useNuxtApp();
+        useSimpleHead({
+            title: translator.translate('nouns.dukajNouns.header'),
+            banner: 'img-local/flags/dukaizmy.jpg',
+            description: translator.translate('nouns.dukajNouns.info')[0],
+        }, translator);
         return {
             config: useConfig(),
         };
@@ -358,13 +364,6 @@ export default {
             templates,
             generatorWord: 'fotograf',
         };
-    },
-    head() {
-        return head({
-            title: this.$t('nouns.dukajNouns.header'),
-            banner: 'img-local/flags/dukaizmy.jpg',
-            description: this.$t('nouns.dukajNouns.info')[0],
-        }, this.$translator);
     },
     computed: {
         template() {

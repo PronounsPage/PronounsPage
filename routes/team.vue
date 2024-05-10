@@ -135,7 +135,8 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import { head } from '../src/helpers.ts';
+import { useNuxtApp } from 'nuxt/app';
+import useSimpleHead from '../composables/useSimpleHead.ts';
 import useConfig from '../composables/useConfig.ts';
 import useSpelling from '../composables/useSpelling.ts';
 
@@ -154,6 +155,11 @@ interface AsyncData {
 
 export default defineComponent({
     setup() {
+        const { $translator: translator } = useNuxtApp();
+        useSimpleHead({
+            title: translator.translate('contact.team.name'),
+            description: translator.translate('contact.team.description'),
+        }, translator);
         const { convertName } = useSpelling();
         return {
             config: useConfig(),
@@ -167,12 +173,6 @@ export default defineComponent({
                 return members.length > 0;
             })),
         };
-    },
-    head() {
-        return head({
-            title: this.$t('contact.team.name'),
-            description: this.$t('contact.team.description'),
-        }, this.$translator);
     },
     computed: {
         credentials(): Admin[] {

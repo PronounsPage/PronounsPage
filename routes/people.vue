@@ -42,12 +42,18 @@
 <script lang="ts">
 import { defineComponent } from 'vue';
 import { people } from '../src/data.ts';
-import { head } from '../src/helpers.ts';
+import { useNuxtApp } from 'nuxt/app';
+import useSimpleHead from '../composables/useSimpleHead.ts';
 import { SourceLibrary } from '../src/classes.ts';
 import useConfig from '../composables/useConfig.ts';
 
 export default defineComponent({
     setup() {
+        const { $translator: translator } = useNuxtApp();
+        useSimpleHead({
+            title: translator.translate('people.headerLonger'),
+            description: translator.translate('people.description'),
+        }, translator);
         return {
             config: useConfig(),
         };
@@ -61,12 +67,6 @@ export default defineComponent({
         return {
             people,
         };
-    },
-    head() {
-        return head({
-            title: this.$t('people.headerLonger'),
-            description: this.$t('people.description'),
-        }, this.$translator);
     },
     computed: {
         sourceLibrary() {
