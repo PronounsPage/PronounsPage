@@ -14,13 +14,22 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import dark from '../plugins/dark.ts';
-import type { Mode } from '../plugins/dark.ts';
+import useDark from '../composables/useDark.ts';
+import type { Mode } from '../composables/useDark.ts';
 
 export default defineComponent({
+    setup() {
+        const { detectDark, isDark, getMode, setMode } = useDark();
+        return {
+            detectDark,
+            isDark,
+            getMode,
+            setMode,
+        };
+    },
     data() {
         return {
-            mode: 'automatic',
+            mode: 'automatic' as Mode,
             modes: {
                 light: 'sun',
                 automatic: 'eclipse',

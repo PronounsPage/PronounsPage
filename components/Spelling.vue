@@ -1,14 +1,20 @@
 <script lang="ts">
 import { defineComponent, h } from 'vue';
-import spelling from '../plugins/spelling.ts';
 import { escapeHtml } from '../src/helpers.ts';
 import { safeInlineMarkdown } from '../src/simpleMarkdown.ts';
+import useSpelling from '../composables/useSpelling.ts';
 
 export default defineComponent({
     props: {
         text: { default: '', type: String },
         escape: { type: Boolean },
         markdown: { type: Boolean },
+    },
+    setup() {
+        const { handleSpelling } = useSpelling();
+        return {
+            handleSpelling,
+        };
     },
     render() {
         let text = this.text;

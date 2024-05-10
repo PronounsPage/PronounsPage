@@ -30,11 +30,11 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import timezone from '../plugins/timezone.ts';
+import useTimezone from '../composables/useTimezone.ts';
 import { DateTime } from 'luxon';
 import type { PropType } from 'vue';
 import type { Timezone } from '../src/profile.ts';
-import type { TimezoneInfo } from '../plugins/timezone.ts';
+import type { TimezoneInfo } from '../composables/useTimezone.ts';
 
 interface Data {
     timezone: TimezoneInfo | null;
@@ -46,6 +46,12 @@ export default defineComponent({
     props: {
         value: { type: Object as PropType<Timezone> },
         isStatic: { type: Boolean },
+    },
+    setup() {
+        const { getTimezoneInfo } = useTimezone();
+        return {
+            getTimezoneInfo,
+        };
     },
     data(): Data {
         return {

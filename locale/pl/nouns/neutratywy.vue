@@ -89,11 +89,11 @@
 <script lang="ts">
 import { defineComponent } from 'vue';
 import { NounDeclension } from '~/src/classes.ts';
-import hash from '~/plugins/hash.ts';
 import { head } from '~/src/helpers.ts';
 import NounsNav from './NounsNav.vue';
 import type Dictionary from '~/components/Dictionary.vue';
 import useConfig from '~/composables/useConfig.ts';
+import useHash from '~/composables/useHash.ts';
 
 interface Refs {
     dictionary: InstanceType<typeof Dictionary> | undefined;
@@ -102,8 +102,10 @@ interface Refs {
 export default defineComponent({
     components: { NounsNav },
     setup() {
+        const { handleHash } = useHash();
         return {
             config: useConfig(),
+            handleHash,
         };
     },
     data() {

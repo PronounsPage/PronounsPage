@@ -36,7 +36,6 @@
 <script lang="ts">
 import { defineComponent } from 'vue';
 import type { AxiosRequestConfig } from 'axios';
-import dark from '../plugins/dark.ts';
 import sorter from 'avris-sorter';
 import { sleep } from '../src/helpers.ts';
 import md5 from 'js-md5';
@@ -45,6 +44,7 @@ import { LoadScriptError } from '../src/errors.ts';
 import type { default as dialogueBox, DialogueMessage } from '../components/DialogueBox.vue';
 import type { Color } from '../src/bootstrap.ts';
 import useConfig from '../composables/useConfig.ts';
+import useDark from '../composables/useDark.ts';
 
 type DialogueBox = InstanceType<typeof dialogueBox>;
 
@@ -75,6 +75,7 @@ declare module 'vue/types/vue' {
 
 export default defineComponent({
     setup() {
+        useDark();
         return {
             config: useConfig(),
         };

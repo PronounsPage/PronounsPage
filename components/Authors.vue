@@ -41,9 +41,9 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import spelling from '../plugins/spelling.ts';
 import type { ContactAuthor } from '../locale/config.ts';
 import useConfig from '../composables/useConfig.ts';
+import useSpelling from '../composables/useSpelling.ts';
 
 interface Data {
     authors: ContactAuthor[] | undefined;
@@ -54,8 +54,10 @@ export default defineComponent({
         bigteam: { type: Boolean },
     },
     setup() {
+        const { convertName } = useSpelling();
         return {
             config: useConfig(),
+            convertName,
         };
     },
     data(): Data {

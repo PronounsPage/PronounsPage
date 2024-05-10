@@ -225,7 +225,12 @@
                         <p class="small text-muted mb-0">
                             <Icon v="ad" />
                             <T>profile.linksRecommended</T>
-                            <a v-for="provider in recommendedLinkProviders()" :href="provider.homepage" target="_blank" rel="noopener">
+                            <a
+                                v-for="provider in recommendedLinkProviders"
+                                :href="provider.homepage"
+                                target="_blank"
+                                rel="noopener"
+                            >
                                 <Icon :v="provider.icon" :set="provider.iconSet || 'l'" />
                                 {{ provider.name }}
                             </a>
@@ -374,7 +379,6 @@ import { head, buildList, isValidLink } from '../src/helpers.ts';
 import { pronouns, pronounLibrary } from '../src/data.ts';
 import { buildPronoun } from '../src/buildPronoun.ts';
 import { buildFlags } from '../src/flags.ts';
-import link from '../plugins/link.ts';
 import { birthdateRange, formatDate, parseDate } from '../src/birthdate.ts';
 import opinions from '../src/opinions.ts';
 import { calendar } from '../src/calendar/calendar.ts';
@@ -385,6 +389,7 @@ import type { Flag } from '../src/flags.ts';
 import type { Opinion } from '../src/opinions.ts';
 import type { OpinionFormValue, Profile, SaveProfilePayload, WordCategory } from '../src/profile.ts';
 import useConfig from '../composables/useConfig.ts';
+import useLinkUtils from '../composables/useLinkUtils.ts';
 
 interface ProfileFormValue extends Omit<Profile, 'birthday' | 'linksMetadata' | 'verifiedLinks' | 'opinions' |
         'card' | 'cardDark' | 'lastUpdate'> {
@@ -542,8 +547,10 @@ export default defineComponent({
         },
     },
     setup() {
+        const { recommendedLinkProviders } = useLinkUtils();
         return {
             config: useConfig(),
+            recommendedLinkProviders,
         };
     },
     async asyncData({ app, store }): Promise<AsyncData> {

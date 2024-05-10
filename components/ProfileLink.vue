@@ -11,7 +11,8 @@
 <script lang="ts">
 import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
-import type { Metadata, NiceLink } from '../plugins/link.ts';
+import useLinkUtils from '../composables/useLinkUtils.ts';
+import type { Metadata, NiceLink } from '../composables/useLinkUtils.ts';
 
 export default defineComponent({
     props: {
@@ -26,8 +27,9 @@ export default defineComponent({
         },
     },
     setup() {
+        const { beautifyLink } = useLinkUtils();
         return {
-            linkUtils: useLinkUtils(),
+            beautifyLink,
         };
     },
     computed: {

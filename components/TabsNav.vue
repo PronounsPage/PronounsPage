@@ -25,7 +25,7 @@
 
 <script>
 import { defineComponent } from 'vue';
-import hash from '../plugins/hash.ts';
+import useHash from '../composables/useHash.ts';
 
 export default defineComponent({
     props: {
@@ -35,6 +35,13 @@ export default defineComponent({
         showheaders: { type: Boolean },
         navclass: { default: 'nav-tabs' },
         anchors: { type: Boolean },
+    },
+    setup() {
+        const { handleHash, setHash } = useHash();
+        return {
+            handleHash,
+            setHash,
+        };
     },
     data() {
         return {

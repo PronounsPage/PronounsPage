@@ -53,13 +53,16 @@
 <script>
 import { defineComponent } from 'vue';
 import { head } from '../src/helpers.ts';
-import hash from '../plugins/hash.ts';
 import useConfig from '../composables/useConfig.ts';
+import useHash from '../composables/useHash.ts';
 
 export default defineComponent({
     setup() {
+        const { handleHash, setHash } = useHash();
         return {
             config: useConfig(),
+            handleHash,
+            setHash,
         };
     },
     data() {

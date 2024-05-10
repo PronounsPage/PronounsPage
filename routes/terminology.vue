@@ -23,9 +23,9 @@
 <script lang="ts">
 import { defineComponent } from 'vue';
 import { head } from '../src/helpers.ts';
-import hash from '../plugins/hash.ts';
 import type TermsDictionary from '../components/TermsDictionary.vue';
 import useConfig from '../composables/useConfig.ts';
+import useHash from '../composables/useHash.ts';
 
 interface Refs {
     termsdictionary: InstanceType<typeof TermsDictionary> | undefined;
@@ -33,8 +33,10 @@ interface Refs {
 
 export default defineComponent({
     setup() {
+        const { handleHash } = useHash();
         return {
             config: useConfig(),
+            handleHash,
         };
     },
     head() {

@@ -289,13 +289,15 @@ import { longtimeCookieSetting } from '../src/cookieSettings.ts';
 import { buildFlags } from '../src/flags.ts';
 import { head, sleep } from '../src/helpers.ts';
 import opinions from '../src/opinions.ts';
-import mainPronoun from '../plugins/mainPronoun.ts';
 import useConfig from '../composables/useConfig.ts';
+import useMainPronoun from '../composables/useMainPronoun.ts';
 
 export default defineComponent({
     setup() {
+        const { mainPronoun } = useMainPronoun(this.profile, this.$translator);
         return {
             config: useConfig(),
+            mainPronoun,
         };
     },
     async asyncData({ app, route }) {

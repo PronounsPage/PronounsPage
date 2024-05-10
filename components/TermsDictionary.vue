@@ -129,11 +129,11 @@ import { defineComponent } from 'vue';
 import type { TermsEntryRaw } from '../src/classes.ts';
 import { TermsEntry } from '../src/classes.ts';
 import { buildDict, clearUrl, clearLinkedText } from '../src/helpers.ts';
-import hash from '../plugins/hash.ts';
 import { calendar } from '../src/calendar/calendar.ts';
 import type TermsSubmitForm from './TermsSubmitForm.vue';
 import type Table from './Table.vue';
 import useConfig from '../composables/useConfig.ts';
+import useHash from '../composables/useHash.ts';
 
 interface Refs {
     filter: HTMLInputElement | undefined;
@@ -142,13 +142,14 @@ interface Refs {
 }
 
 export default defineComponent({
-    mixins: [hash],
     props: {
         load: { type: Boolean },
     },
     setup() {
+        const { setHash } = useHash();
         return {
             config: useConfig(),
+            setHash,
         };
     },
     data() {

@@ -241,11 +241,11 @@
 import { defineComponent } from 'vue';
 import { InclusiveEntry } from '../src/classes.ts';
 import { buildDict, clearUrl, clearLinkedText } from '../src/helpers.ts';
-import hash from '../plugins/hash.ts';
 import type { InclusiveEntryRaw } from '../src/classes.ts';
 import type InclusiveSubmitForm from './InclusiveSubmitForm.vue';
 import type Table from './Table.vue';
 import useConfig from '../composables/useConfig.ts';
+import useHash from '../composables/useHash.ts';
 
 interface Data {
     filter: string,
@@ -264,8 +264,10 @@ export default defineComponent({
         load: { type: Boolean },
     },
     setup() {
+        const { setHash } = useHash();
         return {
             config: useConfig(),
+            setHash,
         };
     },
     data(): Data {

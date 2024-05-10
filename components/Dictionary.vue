@@ -155,11 +155,11 @@
 import { defineComponent } from 'vue';
 import { Noun, genders } from '../src/classes.ts';
 import { buildDict } from '../src/helpers.ts';
-import hash from '../plugins/hash.ts';
 import type { NounRaw } from '../src/classes.ts';
 import type NounSubmitForm from './NounSubmitForm.vue';
 import type Table from './Table.vue';
 import useConfig from '../composables/useConfig.ts';
+import useHash from '../composables/useHash.ts';
 
 interface Refs {
     filter: HTMLInputElement | undefined;
@@ -178,8 +178,10 @@ export default defineComponent({
         load: { type: Boolean },
     },
     setup() {
+        const { setHash } = useHash();
         return {
             config: useConfig(),
+            setHash,
         };
     },
     data(): Data {

@@ -2,10 +2,10 @@
 import { NuxtLink } from '#components';
 import { defineComponent, h } from 'vue';
 import Icon from './Icon.vue';
-import spelling from '../plugins/spelling.ts';
 import { escapeHtml } from '../src/helpers.ts';
 import type { VNode } from 'vue';
 import useConfig from '../composables/useConfig.ts';
+import useSpelling from '../composables/useSpelling.ts';
 
 export default defineComponent({
     props: {
@@ -14,8 +14,10 @@ export default defineComponent({
         escape: { type: Boolean },
     },
     setup() {
+        const { handleSpelling } = useSpelling();
         return {
             config: useConfig(),
+            handleSpelling,
         };
     },
     render() {

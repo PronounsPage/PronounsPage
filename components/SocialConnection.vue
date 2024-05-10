@@ -76,18 +76,20 @@
 </template>
 
 <script>
-import social from '../plugins/social.ts';
 import useConfig from '../composables/useConfig.ts';
+import useSocial from '../composables/useSocial.ts';
 
-export default social.extend({
+export default {
     props: {
         provider: { required: true },
         providerOptions: { required: true },
         connection: {},
     },
     setup() {
+        const { buildSocialLoginConnectLink } = useSocial();
         return {
             config: useConfig(),
+            buildSocialLoginConnectLink,
         };
     },
     data() {
@@ -115,5 +117,5 @@ export default social.extend({
             await this.$alert(this.$t('user.login.brokenNotice'), 'warning');
         },
     },
-});
+};
 </script>

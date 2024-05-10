@@ -205,13 +205,14 @@
 </template>
 
 <script>
+import { useNuxtApp } from 'nuxt/app';
 import { defineComponent } from 'vue';
-import spelling from '../plugins/spelling.ts';
-import mainPronoun from '../plugins/mainPronoun.ts';
 import { calendar } from '../src/calendar/calendar.ts';
 import { buildFlags } from '../src/flags.ts';
 import { buildImageUrl } from '../src/helpers.ts';
 import useConfig from '../composables/useConfig.ts';
+import useSpelling from '../composables/useSpelling.ts';
+import useMainPronoun from '../composables/useMainPronoun.ts';
 
 export default defineComponent({
     props: {
@@ -221,9 +222,13 @@ export default defineComponent({
         isStatic: { type: Boolean },
         expandLinks: { type: Boolean },
     },
-    setup() {
+    setup(props) {
+        const { $translator: translator } = useNuxtApp();
+        const { convertName } = useSpelling();
         return {
             config: useConfig(),
+            convertName,
+            ...useMainPronoun(props.profile, translator),
         };
     },
     data() {

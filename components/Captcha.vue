@@ -4,8 +4,8 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import dark from '../plugins/dark.ts';
 import useConfig from '../composables/useConfig.ts';
+import useDark from '../composables/useDark.ts';
 
 interface Turnstile {
     render(
@@ -25,8 +25,10 @@ export default defineComponent({
         value: {},
     },
     setup() {
+        const { detectDark } = useDark();
         return {
             config: useConfig(),
+            detectDark,
         };
     },
     async mounted() {

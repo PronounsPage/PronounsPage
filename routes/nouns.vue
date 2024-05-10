@@ -37,9 +37,9 @@ import { defineComponent } from 'vue';
 import { head } from '../src/helpers.ts';
 import NounsNav from '../data/nouns/NounsNav.vue';
 import NounsExtra from '../data/nouns/NounsExtra.vue';
-import hash from '../plugins/hash.ts';
 import type Dictionary from '../components/Dictionary.vue';
 import useConfig from '../composables/useConfig.ts';
+import useHash from '../composables/useHash.ts';
 
 interface Refs {
     dictionarywrapper: HTMLDetailsElement | undefined;
@@ -50,8 +50,10 @@ interface Refs {
 export default defineComponent({
     components: { NounsNav, NounsExtra },
     setup() {
+        const { handleHash } = useHash();
         return {
             config: useConfig(),
+            handleHash,
         };
     },
     head() {

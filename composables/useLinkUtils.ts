@@ -1,4 +1,3 @@
-import Vue from 'vue';
 import { clearUrl } from '../src/helpers.ts';
 
 interface LinkProvider {
@@ -99,44 +98,49 @@ export interface NiceLink extends Omit<LinkProvider, 'icon'> {
     text: string;
 }
 
-export default Vue.extend({
-    methods: {
-        linkProviders() {
-            return LINK_PROVIDERS;
-        },
-        recommendedLinkProviders() {
-            return {
-                cake: LINK_PROVIDERS.cake,
-            };
-        },
-        beautifyLink(
-            link: string,
-            expand: boolean = false,
-            verifiedBy: string | undefined = undefined,
-            metadata: Metadata | undefined = undefined,
-        ): NiceLink {
-            for (const [name, provider] of Object.entries(LINK_PROVIDERS)) {
-                if (provider.regex) {
-                    const m = link.match(provider.regex);
-                    if (m) {
-                        return {
-                            ...provider,
-                            text: expand ? clearUrl(link) : m[1],
-                        };
-                    }
-                }
-                if (verifiedBy === name) {
+interface LinkComposable {
+    linkProviders: Record<string, LinkProvider>,
+    recommendedLinkProviders: Record<string, LinkProvider>,
+    beautifyLink(
+        link: string,
+        expand?: boolean,
+        verifiedBy?: string | undefined,
+        metadata?: Metadata | undefined,
+    ): NiceLink;
+}
+
+export default (): LinkComposable => ({
+    linkProviders: LINK_PROVIDERS,
+    recommendedLinkProviders: {
+        cake: LINK_PROVIDERS.cake,
+    },
+    beautifyLink(
+        link,
+        expand = false,
+        verifiedBy = undefined,
+        metadata = undefined,
+    ): NiceLink {
+        for (const [name, provider] of Object.entries(LINK_PROVIDERS)) {
+            if (provider.regex) {
+                const m = link.match(provider.regex);
+                if (m) {
                     return {
                         ...provider,
-                        text: clearUrl(link),
+                        text: expand ? clearUrl(link) : m[1],
                     };
                 }
             }
+            if (verifiedBy === name) {
+                return {
+                    ...provider,
+                    text: clearUrl(link),
+                };
+            }
+        }
 
-            return {
-                icon: [metadata?.favicon, 'globe-europe'],
-                text: clearUrl(link),
-            };
-        },
+        return {
+            icon: [metadata?.favicon, 'globe-europe'],
+            text: clearUrl(link),
+        };
     },
 });

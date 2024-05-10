@@ -69,17 +69,19 @@
 </template>
 
 <script>
-import social from '../plugins/social.ts';
 import useConfig from '../composables/useConfig.ts';
+import useSocial from '../composables/useSocial.ts';
 
-export default social.extend({
+export default {
     props: {
         provider: { required: true },
         options: { required: true },
     },
     setup() {
+        const { buildSocialLoginConnectLink } = useSocial();
         return {
             config: useConfig(),
+            buildSocialLoginConnectLink,
         };
     },
     data() {
@@ -111,5 +113,5 @@ export default social.extend({
             window.location.href = this.link;
         },
     },
-});
+};
 </script>

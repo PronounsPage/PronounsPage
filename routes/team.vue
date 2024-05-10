@@ -136,8 +136,8 @@
 <script lang="ts">
 import { defineComponent } from 'vue';
 import { head } from '../src/helpers.ts';
-import spelling from '../plugins/spelling.ts';
 import useConfig from '../composables/useConfig.ts';
+import useSpelling from '../composables/useSpelling.ts';
 
 interface Admin {
     username: string;
@@ -154,8 +154,10 @@ interface AsyncData {
 
 export default defineComponent({
     setup() {
+        const { convertName } = useSpelling();
         return {
             config: useConfig(),
+            convertName,
         };
     },
     async asyncData({ app }): Promise<AsyncData> {

@@ -163,10 +163,10 @@ import { defineComponent } from 'vue';
 import { pronouns, pronounLibrary } from '../src/data.ts';
 import { Source, SourceLibrary } from '../src/classes.ts';
 import { head } from '../src/helpers.ts';
-import hash from '../plugins/hash.ts';
 import type { SourceRaw } from '../src/classes.ts';
 import type SourceSubmitForm from '../components/SourceSubmitForm.vue';
 import useConfig from '../composables/useConfig.ts';
+import useHash from '../composables/useHash.ts';
 
 interface Refs {
     form: InstanceType<typeof SourceSubmitForm> | undefined;
@@ -175,8 +175,11 @@ interface Refs {
 
 export default defineComponent({
     setup() {
+        const { handleHash, setHash } = useHash();
         return {
             config: useConfig(),
+            handleHash,
+            setHash,
         };
     },
     data() {

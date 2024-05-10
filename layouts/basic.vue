@@ -6,7 +6,11 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import dark from '../plugins/dark.ts';
+import useDark from '../composables/useDark.ts';
 
-export default defineComponent({});
+export default defineComponent({
+    setup() {
+        useDark();
+    },
+});
 </script>
