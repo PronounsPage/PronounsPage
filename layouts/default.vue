@@ -23,7 +23,7 @@
     <div v-else class="body">
         <div class="flex-grow-1 vh">
             <Header />
-            <Nuxt />
+            <slot></slot>
             <TranslationMode />
             <ScrollButton />
         </div>

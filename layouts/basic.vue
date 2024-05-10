@@ -1,6 +1,6 @@
 <template>
     <main class="container vh-100">
-        <Nuxt />
+        <slot></slot>
     </main>
 </template>
 
