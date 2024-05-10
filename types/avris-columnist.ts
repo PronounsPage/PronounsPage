@@ -2,7 +2,7 @@ declare module 'avris-columnist' {
     class Columnist {
         constructor(element: Element);
 
-        start();
+        start(): void;
     }
     export default Columnist;
 }

@@ -4,5 +4,6 @@ declare module 'avris-futurus' {
 
         futuriseText(text: string): string;
     }
-    export default new Futurus();
+    const futurus: Futurus;
+    export default futurus;
 }
