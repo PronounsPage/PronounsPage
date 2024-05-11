@@ -6,17 +6,17 @@
                 <T>user.login.oauthError</T>
             </div>
         </div>
-        <Homepage v-if="$config.header" />
-        <SelectVersion v-else />
+        <HomepageRoute v-if="$config.header" />
+        <SelectVersionRoute v-else />
     </div>
 </template>
 
 <script lang="ts">
 import Vue from 'vue';
-import Homepage from '../routes/homepage.vue';
-import SelectVersion from '../routes/select.vue';
+import HomepageRoute from '../routes/homepage.vue';
+import SelectVersionRoute from '../routes/select.vue';
 
 export default Vue.extend({
-    components: { Homepage, SelectVersion },
+    components: { HomepageRoute, SelectVersionRoute },
 });
 </script>
