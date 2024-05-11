@@ -19,10 +19,17 @@ module.exports = {
         '@stylistic/ts',
     ],
     ignorePatterns: ['cache', 'census', 'data', 'dist', 'keys', 'new', 'public', 'pnpm-lock.yaml'],
+    parser: '@babel/eslint-parser',
     parserOptions: {
         ecmaVersion: 'latest',
         sourceType: 'module',
         extraFileExtensions: ['.vue'],
+        requireConfigFile: false,
+        babelOptions: {
+            plugins: [
+                '@babel/plugin-syntax-import-assertions',
+            ],
+        },
     },
     settings: {
         'import/resolver': {

@@ -60,6 +60,12 @@ const allVersionsUrls = buildList(function*() {
 });
 process.env.ALL_LOCALES_URLS = allVersionsUrls.join(',');
 
+const esBuildOptions = {
+    supported: {
+        'top-level-await': true,
+    },
+};
+
 const postCssPlugins: PostcssPlugin[] = [
     autoprefixer(),
 ];
@@ -261,6 +267,7 @@ exports.randomFillSync = randomFillSync`],
                 '~bootstrap': path.resolve(__dirname, 'node_modules/bootstrap'),
             },
         },
+        esbuild: esBuildOptions,
     },
     nitro: {
         rollupConfig: {
@@ -268,6 +275,9 @@ exports.randomFillSync = randomFillSync`],
                 'canvas',
                 'sharp',
             ],
+        },
+        esbuild: {
+            options: esBuildOptions,
         },
     },
     build: {

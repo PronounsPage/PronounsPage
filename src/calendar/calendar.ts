@@ -1,11 +1,8 @@
-import { createRequire } from 'module';
-
 import { Calendar, Event, EventLevel, day } from './helpers.ts';
 import internationalEvents from '../../locale/_/calendar/events.ts';
 import localEvents from '../../data/calendar/events.ts';
 
-const require = createRequire(import.meta.url);
-const rawNamedays = require('../../data/names/namedays.json');
+import rawNamedays from '../../data/names/namedays.json' with { type: 'json' };
 
 const namedays = [];
 for (const name in rawNamedays) {

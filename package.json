@@ -88,6 +88,8 @@
         "zh_cn_zh_tw": "^1.0.7"
     },
     "devDependencies": {
+        "@babel/eslint-parser": "^7.24.5",
+        "@babel/plugin-syntax-import-assertions": "^7.24.1",
         "@fortawesome/fontawesome-pro": "git+ssh://git@gitlab.com:Avris/FontAwesomePro.git",
         "@jest/globals": "^29.7.0",
         "@nuxtjs/sentry": "^8.0.7",
