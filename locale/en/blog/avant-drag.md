@@ -4,6 +4,8 @@
 
 ![Title sequence of the movie: text “Avant-Drag! – Radical performers re-imagine Athens” on a sparkly background](/img-local/blog/avant-drag/avant-drag.png)
 
+**Content warnings for the movie:** flashing lights, blood, self-harm, abuse, queerphobia, xenophobia, hate, murder, cops, medical issues, drugs.
+
 It’s a rough world out there, especially for queers. Luckily for us, there are always part of our community ready to fight and able to overcome fear.
 
 We had the pleasure to talk with [Thanasis McMorait](https://www.instagram.com/mcmorait), one of the performers portrayed in the documentary.
