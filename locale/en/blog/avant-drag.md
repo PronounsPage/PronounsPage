@@ -4,15 +4,20 @@
 
 ![Title sequence of the movie: text “Avant-Drag! – Radical performers re-imagine Athens” on a sparkly background](/img-local/blog/avant-drag/avant-drag.png)
 
-**Content warnings for the movie:** flashing lights, blood, self-harm, abuse, queerphobia, xenophobia, hate, murder, cops, medical issues, drugs.
+<div class="alert alert-warning">
+    <span class="fal fa-exclamation-triangle"></span>
+    <strong>Content warnings for the movie:</strong>
+    flashing lights, blood, self-harm, abuse, queerphobia, xenophobia,
+    hate, murder, cops, medical issues, drugs.
+</div>
 
-It’s a rough world out there, especially for queers. Luckily for us, there are always part of our community ready to fight and able to overcome fear.
+It’s a rough world out there, especially for the queers. Luckily for us, there are always part of our community ready to fight and able to overcome fear.
 
-We had the pleasure to talk with [Thanasis McMorait](https://www.instagram.com/mcmorait), one of the performers portrayed in the documentary.
-They are brave political queen from Thessaloniki, famous for shows with heavy punk-anarchist commentary. 
+We had the pleasure to talk with [Thanasis McMorait](https://www.instagram.com/mcmorait), one of the performers portrayed in the documentary Avant-Drag!.
+They are a brave political queen from Thessaloniki, famous for their shows with heavy punk-anarchist commentary. 
 We've learned a lot and will share their thoughts intertwined within this review.
 
-Avant-Drag! is a Greek production that showcases 10 underground drag artists from Greece with all the beautiful and the ugly, no filter.
+Avant-Drag! is a Greek production that showcases ten underground drag artists from Greece with all the beautiful and the ugly, no filter.
 In the movie we get to know them through varying expressions and stories, their actions, political statements;
 they are ready to be punk and to demand from the society their worth in gold.
 Each distinctively unique, yet going in one direction: the future. The future that is queer.
@@ -22,7 +27,7 @@ and not who their grand grand grand grandmother _could have been_ potentially”
 
 In the movie we can see the underground scene of Greek drag. The one that is often unheard of internationally,
 less accessed by tourists, less Instagram-worthy, less algorithm friendly, more brave, messy, silly, imperfect, human, not doll.
-We learn of community that's rough and quirky at first, but one that supports each other. 
+We learn of a community that's rough and quirky at first, but one that supports each other. 
 There is competition for gigs and opportunities, but there is also sisterhood. McMorait talks about their community as warm, welcoming –
 this allows new performers to improve their acts and gives a sense of belonging and motivation to be better.
 
@@ -33,12 +38,14 @@ something that is endemic for many, many countries in Europe and all around the 
 Of hussars and kings, of heroes of world wars and of the independence struggle?
 We cling to the old times in search for glory, and we don’t recognize that new times call for new archetypes.
 
-In the movie we hear how Greek patriotism and patriarchate is upholding mechanisms of oppression,
+![](/img-local/blog/avant-drag/avant-drag-2-er-libido.png)
+
+In the movie we hear how Greek patriotism and patriarchy are upholding mechanisms of oppression,
 how ancient glory is being used to radicalize people today. The heroines of the movie take this old radicalism and put a mirror to its face.
 They are not afraid to put on traditionally religious elements together with sexual symbolism and go out on the streets to praise abortion.
 Why? To make you think. To question the authority that is deemed as unquestionable.
 They are brave enough to go out and scream to no audience about social justice, daring to take aim at conservatism, patriarchy,
-racism, and sexism, mock xenophobia and sometimes just says the quiet part out loud.
+racism, and sexism, mock xenophobia and sometimes simply says the quiet part out loud.
 We see their acts being performed in the streets, them claiming their space and being proud of who they are. Authentically.
 
 Watching Avant-Drag! reminded me of my time and reality in Poland a few years ago.
@@ -46,12 +53,12 @@ In Szczecin, I remember going to a memorial of a killed gay from my community,
 I saw the suffering and the struggles of my community, the hopelessness that accompanied it all.
 I remember fearing the vast queer world out there. Not because it’s scary or wrong, but because if such a small deviation from the societal
 cishet-normative narrative as being gay was enough to get killed, how to tap to even wider, often less accepted,
-queer world full of beautiful and unique identities? And then I met local drag queens, misfits who were trying to make a change.
-My local equivalent of Avant-Drag!'s Cast. Clumsy in their steps, with intrinsic motivation to live free,
+queer world full of beautiful and unique identities? And then I met local drag queens, misfits who were trying to make a change –
+my local equivalent of Avant-Drag!'s cast. Clumsy in their steps, with intrinsic motivation to live free,
 getting stumped on and stopped by external factors, they also took to the streets, sometimes alone. On the same fight for survival.
 
-Here I need to mention name Zak Kostopoulos – Zackie Oh – a Greek drag queen murdered on Athen street in 2018.
-In the movie McMorait is using a lot of their platform to tell story of grief and pain and loss.
+Here I need to mention name Zak Kostopoulos – Zackie Oh – a Greek drag queen murdered on an Athens street in 2018.
+In the movie McMorait is using a lot of their platform to tell a story of grief and pain and loss.
 6 years later, court cases are still happening. 4 years after murder two civilians involved got their sentences – but not the two cops.
 
 Avant-Drag! shows us that queer struggles are universal in the European civilization.
@@ -59,6 +66,8 @@ That no matter if an Orthodox, a Catholic, or a Protestant country, we all deal 
 That can’t compartmentalize ourselves in little pastures – because we’re plenty and uniquely beautiful in our authentic selves.
 No matter, Poland or Greece or the Dutch Bible Belt, we deal with the same indifference from moral figures and authorities.
 In our streets we scream and protest for recognition of our rights. We have different backgrounds, but our struggle unites us.
+
+![](/img-local/blog/avant-drag/avant-drag-5-mcmorait-murder-site.png)
 
 It's a struggle the creators of this documentary face first-hand.
 McMorait told us about a very warm welcome that the movie received from the queer community,
@@ -68,7 +77,6 @@ and the lack of allyship from the festival's organizers.
 McMorait is now looking for happiness and safety living outside of Greece – and we wish them all the best in the Netherlands!
 Yet we've never gotten an impression that they regret telling their story in the movie, quite the opposite.
 The truth and reality can be frightening, not many have courage to tell bitter stories of life.
-They won't be at DAG in Warsaw, but you may catch them during Xposed Queer Film Festival Berlin.
 
 Before we signed off, after hearing the story of struggle, we asked McMorait what gives them power to go on?
 how do they find strength to continue the struggle despite adversity?
@@ -105,17 +113,17 @@ We got three beautiful pillars of support, and we think they may be a good found
 
 > So sisterhood, communities, intersectionality. Yes.
 
-We all have each other. Avant-Drag! is reminding us of it in the most avant-garde way possible, through 10 stories and many artistic expressions.
+We all have each other. Avant-Drag! is reminding us of it in the most avant-garde way possible, through ten stories and many artistic expressions.
 
 I want to finish this article with a chant created during protests after Zackie's murder, a chant that really stuck with us:
 “Greece shall die, so that we can live”.
 
-Old archetypes that don’t fit our modern understanding must be replaced. They helped us in the past times – now they are hurting us.
+Old archetypes that don’t fit our modern understanding must be replaced. They helped us in the past times – but now they are hurting us.
 This reminds me of another quote, from Willem De Kooning, displayed on his academy in Rotterdam:
-“I have to change to stay the same”. We have to adapt to new time to stay ourselves.
+“I have to change to stay the same”. We have to adapt to new times to stay ourselves.
 
 We wholeheartedly recommend Avant-Drag! It shows real emotions entwined with angst for the future and appreciation of the community.
-You can see the documentary during [DAG festival Warsaw](https://mdag.pl/21/pl/warszawa/movie/Avant-Drag%2521)] and during Xposed Queer Film Festival Berlin.
+You can see the documentary during [DAG festival Warsaw](https://mdag.pl/21/pl/warszawa/movie/Avant-Drag%2521) and during Xposed Queer Film Festival Berlin.
 
 <a href="https://mdag.pl/21/pl/warszawa/movie/Avant-Drag%2521" target="_blank" rel="noopener" class="btn btn-outline-primary d-block-force mt-5">
     <span class="fal fa-ticket-alt"></span>
