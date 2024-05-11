@@ -24,6 +24,7 @@ import { defineComponent } from 'vue';
 import { Day } from '../src/calendar/helpers.ts';
 import { calendar } from '../src/calendar/calendar.ts';
 import { ImmutableArray } from '../src/helpers.ts';
+import logoSvg from '../public/logo/logo.svg?raw';
 
 interface Data {
     svg: string;
@@ -45,7 +46,7 @@ export default defineComponent({
     },
     data(): Data {
         return {
-            svg: process.env.LOGO!,
+            svg: logoSvg.replace('/></svg>', 'fill="currentColor"/></svg>'),
             flagName: null,
             d: this.day,
             forceShowFlagDyn: false,

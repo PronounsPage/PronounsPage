@@ -36,8 +36,6 @@ if (process.platform === 'win32') {
     __dirname = __dirname.slice(1);
 }
 
-const logo = fs.readFileSync(`${__dirname}/public/logo/logo.svg`).toString('utf-8')
-    .replace('/></svg>', 'fill="currentColor"/></svg>');
 const versionFile = `${__dirname}/cache/version`;
 const version = fs.existsSync(versionFile) ? fs.readFileSync(versionFile).toString('utf-8') : null;
 
@@ -296,7 +294,6 @@ exports.randomFillSync = randomFillSync`],
         CLOUDFRONT: process.env.CLOUDFRONT!,
         TURNSTILE_SITEKEY: process.env.TURNSTILE_SITEKEY!,
         ALL_LOCALES_URLS: process.env.ALL_LOCALES_URLS,
-        LOGO: logo,
         JSONS: JSON.stringify(jsons),
         PLAUSIBLE_API_HOST: process.env.PLAUSIBLE_API_HOST!,
         HEARTBEAT_LINK: process.env.HEARTBEAT_LINK!,
