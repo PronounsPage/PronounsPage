@@ -41,11 +41,11 @@ export default defineComponent({
         append: { default: '', type: String },
         appendPr: { default: '', type: String },
         highlightsMorphemes: {
-            default() {
-                if (this.morpheme.startsWith('\'')) {
-                    return new Set([this.morpheme.substring(1)]);
+            default(props: { morpheme: string }) {
+                if (props.morpheme.startsWith('\'')) {
+                    return new Set([props.morpheme.substring(1)]);
                 }
-                return new Set([this.morpheme]);
+                return new Set([props.morpheme]);
             },
             type: Set as PropType<Set<string>>,
         },
