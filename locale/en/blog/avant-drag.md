@@ -59,7 +59,7 @@ getting stumped on and stopped by external factors, they also took to the street
 
 Here I need to mention name Zak Kostopoulos – Zackie Oh – a Greek drag queen murdered on an Athens street in 2018.
 In the movie McMorait is using a lot of their platform to tell a story of grief and pain and loss.
-6 years later, court cases are still happening. 4 years after murder two civilians involved got their sentences – but not the two cops.
+6 years later, court cases are still happening. 4 years after murder two civilians involved got their sentences – but not the four cops.
 
 Avant-Drag! shows us that queer struggles are universal in the European civilization.
 That no matter if an Orthodox, a Catholic, or a Protestant country, we all deal with the same religion that doesn’t want us.

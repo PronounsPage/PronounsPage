@@ -62,7 +62,7 @@ tłumione i zatrzymywane przez zewnętrzne czynniki, również wychodziły na ul
 
 Tu muszę wspomnieć imię Zaka Kostopoulosa – Zackie Oh – greckiej drag queen zamordowanej na ulicy w Atenach w 2018 roku.
 W filmie McMorait korzysta z dużo swojej platformy, aby opowiedzieć historię żalu, bólu i straty.
-6 lat później wciąż toczą się procesy sądowe. 4 lata po morderstwie dwóch cywilów otrzymało wyroki – ale nie dwóch policjantów.
+6 lat później wciąż toczą się procesy sądowe. 4 lata po morderstwie dwóch cywilów otrzymało wyroki – ale nie czterech policjantów.
 
 Avant-Drag! pokazuje, że walka społeczności queerowej jest uniwersalna w cywilizacji europejskiej.
 Nie ma znaczenia, czy to kraj prawosławny, katolicki czy protestancki, wszyscy mamy do czynienia z tą samą religią, która nas nie chce.
