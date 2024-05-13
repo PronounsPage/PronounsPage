@@ -61,7 +61,8 @@ home:
 pronouns:
     header: 'Pronume'
     headerLong: 'Listă cu pronume'
-    examples: 'Utilizarea pronumelor în propoziții'
+    examples:
+        header: 'Utilizarea pronumelor în propoziții'
     plural: 'Plural'
     intro: 'Pronumele mele sunt'
     normative: 'Normativ'

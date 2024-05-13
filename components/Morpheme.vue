@@ -1,42 +1,46 @@
 <template>
     <span
-        :class="['morpheme', 'rounded', highlightedMorpheme == baseMorpheme ? 'bg-primary text-white' : '']"
-        @mouseenter="highlightMorpheme(baseMorpheme)"
-        @mouseleave="highlightMorpheme(null)"
-        @touchstart="highlightMorpheme(highlightedMorpheme == baseMorpheme ? null : baseMorpheme)"
+        :class="['morpheme', 'rounded', isHighlighted ? 'text-bg-primary' : '']"
+        @mouseenter="highlightMorphemes(highlightsMorphemes)"
+        @mouseleave="highlightMorphemes(new Set())"
     ><Spelling escape :text="prepend + pronoun.getMorpheme(morpheme, counter) + append" /></span>
 </template>
 
-<script>
-import { mapState } from 'vuex';
+<script lang="ts">
+import Vue from 'vue';
+import type { PropType } from 'vue';
+import { Pronoun } from '../src/classes.ts';
+import { intersection } from '../src/sets.ts';
 
-export default {
+export default Vue.extend({
     props: {
-        pronoun: { required: true },
-        morpheme: { required: true },
-        counter: { default: 0 },
+        pronoun: { required: true, type: Pronoun },
+        morpheme: { required: true, type: String },
+        counter: { default: 0, type: Number },
 
-        prepend: { default: '' },
-        append: { default: '' },
+        prepend: { default: '', type: String },
+        append: { default: '', type: String },
+        highlightsMorphemes: {
+            default() {
+                if (this.morpheme.startsWith('\'')) {
+                    return new Set([this.morpheme.substring(1)]);
+                }
+                return new Set([this.morpheme]);
+            },
+            type: Set as PropType<Set<string>>,
+        },
     },
     computed: {
-        baseMorpheme: {
-            get() {
-                if (this.morpheme[0] == '\'') {
-                    return this.morpheme.substring(1);
-                } else {
-                    return this.morpheme;
-                }
-            },
+        isHighlighted(): boolean {
+            return intersection(this.highlightsMorphemes, this.$store.state.highlightedMorphemes).size > 0;
         },
-        ...mapState(['highlightedMorpheme']),
     },
     methods: {
-        highlightMorpheme(morpheme) {
-            this.$store.commit('highlightMorpheme', morpheme);
+        highlightMorphemes(morphemes: Set<string>): void {
+            this.$store.commit('highlightMorphemes', morphemes);
         },
     },
-};
+});
 </script>
 
 <style>

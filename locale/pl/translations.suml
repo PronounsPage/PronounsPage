@@ -74,7 +74,8 @@ home:
 pronouns:
     header: 'Zaimki'
     headerLong: 'Niebinarne zaimki<br/> i inne formy'
-    examples: 'Przykłady użycia w zdaniu'
+    examples:
+        header: 'Przykłady użycia w zdaniu'
     plural: 'Liczba mnoga'
     intro: 'Moje zaimki to'
     normative: 'Normatywne'
@@ -282,7 +283,8 @@ nouns:
                     Słownik Neutratywów podaje odmianę pasującą do {/ono=„ono/jego”},
                     lecz możliwa jest też odmiana zgodna z pozostałymi opcjami:
 
-    examples: 'Przykłady'
+    examples:
+        header: 'Przykłady'
     dictionary: 'Słownik Neutratywów'
 
     approved: 'wpisów zatwierdzonych'

@@ -63,7 +63,8 @@ home:
 pronouns:
     header: 'Pronomen'
     headerLong: 'Pronomen'
-    examples: 'Exempel på användningar i meningar'
+    examples:
+        header: 'Exempel på användningar i meningar'
     plural: 'Plural'
     intro: 'Mina pronomen är'
     normative: 'Normativ'

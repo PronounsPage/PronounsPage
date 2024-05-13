@@ -56,7 +56,8 @@ home:
 pronouns:
     header: 'Asesõnad'
     headerLong: 'Asesõnad'
-    examples: 'Kasutuse näide lausetes'
+    examples:
+        header: 'Kasutuse näide lausetes'
     plural: 'Mitmus'
     intro: 'Minu asesõnad on'
     normative: 'Normatiivne'

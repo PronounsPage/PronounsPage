@@ -61,7 +61,8 @@ home:
 pronouns:
     header: '대명사'
     headerLong: '대명사'
-    examples: '문장안에 예'
+    examples:
+        header: '문장안에 예'
     plural: '복유의'
     intro: '나의 대명사는'
     normative: '규범적'

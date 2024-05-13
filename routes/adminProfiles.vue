@@ -20,10 +20,11 @@
     </Page>
 </template>
 
-<script>
+<script lang="ts">
+import Vue from 'vue';
 import { head } from '../src/helpers.ts';
 
-export default {
+export default Vue.extend({
     async asyncData({ app }) {
         return {
             chart: await app.$axios.$get(`/admin/stats/users-chart/${process.env.LOCALE}`),
@@ -34,5 +35,5 @@ export default {
             title: `${this.$t('admin.header')} • Profiles`,
         });
     },
-};
+});
 </script>

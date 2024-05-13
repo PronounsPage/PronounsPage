@@ -21,21 +21,41 @@ const translator = new Translator(translations, translations, []);
 
 const { default: pronouns, generated: generatedPronouns } = await import('./fixtures/pronouns.ts');
 
-describe('required morphemes for an example', () => {
-    const exampleParts = [
-        new ExamplePart(false, 'This house is '),
-        new ExamplePart(true, 'possessive_pronoun'),
-    ];
-    const example = new Example(exampleParts, exampleParts);
+const inlineMorphemeExampleParts = [
+    new ExamplePart(false, 'This house is '),
+    new ExamplePart(true, 'possessive_pronoun'),
+];
+const inlineMorphemeExample = new Example(inlineMorphemeExampleParts, inlineMorphemeExampleParts);
 
+const capitalizedMorphemeExampleParts = [
+    new ExamplePart(true, '\'pronoun_subject'),
+    new ExamplePart(false, ' is very nice.'),
+];
+const capitalizedMorphemeExample = new Example(capitalizedMorphemeExampleParts, capitalizedMorphemeExampleParts);
+
+describe('morphemes of examples', () => {
+    test('are contained when present as variable', () => {
+        expect(inlineMorphemeExample.hasMorpheme('possessive_pronoun')).toBe(true);
+    });
+    test('are contained when present as capitalized variable', () => {
+        expect(capitalizedMorphemeExample.hasMorpheme('pronoun_subject')).toBe(true);
+    });
+    test('are not contained when missing as variable', () => {
+        expect(inlineMorphemeExample.hasMorpheme('pronoun_subject')).toBe(false);
+    });
+});
+
+describe('required morphemes for an example', () => {
     test('are present if all morphemes are present', () => {
-        expect(example.requiredMorphemesPresent(pronouns.they)).toBe(true);
+        expect(inlineMorphemeExample.requiredMorphemesPresent(pronouns.they)).toBe(true);
     });
     test('are present even if one morpheme is empty', () => {
-        expect(example.requiredMorphemesPresent(generatedPronouns.aerWithEmptyPossessivePronoun)).toBe(true);
+        expect(inlineMorphemeExample.requiredMorphemesPresent(generatedPronouns.aerWithEmptyPossessivePronoun))
+            .toBe(true);
     });
     test('are missing if one morpheme is null', () => {
-        expect(example.requiredMorphemesPresent(generatedPronouns.aerWithUnsetPossessivePronoun)).toBe(false);
+        expect(inlineMorphemeExample.requiredMorphemesPresent(generatedPronouns.aerWithUnsetPossessivePronoun))
+            .toBe(false);
     });
 });
 

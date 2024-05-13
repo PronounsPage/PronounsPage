@@ -53,7 +53,8 @@ home:
 pronouns:
     header: 'Pronomen'
     headerLong: 'Pronomen'
-    examples: 'Eksempler i setninger'
+    examples:
+        header: 'Eksempler i setninger'
     plural: 'Flertall'
     intro: 'Mine pronomen er'
     normative: 'Normativ'

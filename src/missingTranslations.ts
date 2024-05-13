@@ -82,6 +82,10 @@ export function listMissingTranslations(
             return false;
         }
 
+        if (!config.pronouns.exampleCategories && keyMatches('pronouns.examples.shuffleNamed')) {
+            return false;
+        }
+
         if (!config.pronouns.slashes && keyMatches('pronouns.slashes.')) {
             return false;
         }

@@ -19,13 +19,11 @@ export class Example {
     singularParts: ExamplePart[];
     pluralParts: ExamplePart[];
     isHonorific: boolean;
-    comprehensive: boolean;
 
-    constructor(singularParts: ExamplePart[], pluralParts: ExamplePart[], isHonorific = false, comprehensive = false) {
+    constructor(singularParts: ExamplePart[], pluralParts: ExamplePart[], isHonorific = false) {
         this.singularParts = singularParts;
         this.pluralParts = pluralParts;
         this.isHonorific = isHonorific;
-        this.comprehensive = comprehensive;
     }
 
     static parse(str: string): ExamplePart[] {
@@ -55,6 +53,12 @@ export class Example {
     parts(pronoun: Pronoun, counter = 0): ExamplePart[] {
         const plural = this.isHonorific ? pronoun.isPluralHonorific(counter) : pronoun.isPlural(counter);
         return this[plural ? 'pluralParts' : 'singularParts'];
+    }
+
+    hasMorpheme(morpheme: string): boolean {
+        return this.singularParts.filter((part) => part.variable).some((part) => {
+            return part.str.replace(/^'/, '') === morpheme;
+        });
     }
 
     requiredMorphemesPresent(pronoun: Pronoun, counter = 0): boolean {
@@ -113,6 +117,30 @@ export class Example {
             this.pluralParts.map((part) => part.variable ? `{${part.str}}` : part.str).join('')
         }|${
             this.isHonorific ? '1' : '0'}`;
+    }
+}
+
+export class ExampleCategory {
+    name: string | undefined;
+    examples: Example[];
+    comprehensive: boolean;
+
+    constructor(name: string | undefined, examples: Example[], comprehensive: boolean = false) {
+        this.name = name;
+        this.examples = examples;
+        this.comprehensive = comprehensive;
+    }
+
+    static from(examples: Example[], config: Config): ExampleCategory[] {
+        if (!config.pronouns.exampleCategories) {
+            return examples.map((example) => new ExampleCategory(undefined, [example]));
+        }
+        return config.pronouns.exampleCategories.map((exampleCategory) => {
+            const matchingExamples = examples.filter((example) => {
+                return exampleCategory.morphemes.some((morpheme) => example.hasMorpheme(morpheme));
+            });
+            return new ExampleCategory(exampleCategory.name, matchingExamples, exampleCategory.comprehensive);
+        });
     }
 }
 

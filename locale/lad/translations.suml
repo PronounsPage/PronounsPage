@@ -61,7 +61,8 @@ home:
 pronouns:
     header: 'Pronombres'
     headerLong: 'Pronombres'
-    examples: 'Enshemplos de uzo en frazas'
+    examples:
+        header: 'Enshemplos de uzo en frazas'
     plural: 'Plural'
     intro: 'Mis pronombres son'
     normative: 'Normativo'

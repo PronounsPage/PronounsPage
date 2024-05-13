@@ -61,7 +61,10 @@ home:
 pronouns:
     header: 'Pronomen'
     headerLong: 'Pronomen'
-    examples: 'Beispielsätze'
+    examples:
+        header: 'Beispielsätze'
+        shuffle: 'Anderen Beispielsatz anzeigen'
+        shuffleNamed: 'Anderen Beispielsatz für %category% anzeigen'
     plural: 'Plural'
     intro: 'Meine Pronomen sind'
     normative: 'Normativ'
@@ -93,6 +96,9 @@ pronouns:
     othersRaw: 'andere'
     or: 'oder'
     grammarTable: 'Tabelle'
+
+pronunciation:
+    play: 'Hörbeispiel abspielen'
 
 sources:
     header: 'Quellen'

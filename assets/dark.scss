@@ -21,7 +21,8 @@ body[data-theme="dark"] {
 
     /* BUTTONS */
 
-    .btn-link { color: #fff; }
+    .btn-link { color: $primary-dark; }
+    .btn-link:hover { color: lighten($primary-dark, 10%); }
     .btn-close { filter: invert(1) grayscale(100%) brightness(200%); }
     .btn-dark { color: #000; background-color: #f8f9fa; border-color: #f8f9fa; }
     .btn-dark:hover { color: #000; background-color: #f9fafb; border-color: #f9fafb; }

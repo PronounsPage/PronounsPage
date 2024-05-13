@@ -63,7 +63,8 @@ home:
 pronouns:
     header: 'Các danh xưng'
     headerLong: 'Các danh xưng'
-    examples: 'Ví dụ trong câu'
+    examples:
+        header: 'Ví dụ trong câu'
     plural: 'Số nhiều'
     intro: 'Tôi dùng các danh xưng'
     normative: 'Chuẩn mực'

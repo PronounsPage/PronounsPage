@@ -59,7 +59,8 @@ home:
 pronouns:
     header: 'Voornaamwoorden'
     headerLong: 'Voornaamwoorden'
-    examples: 'Gebruiksvoorbeelden in zinnen'
+    examples:
+        header: 'Gebruiksvoorbeelden in zinnen'
     plural: 'Meervoud'
     intro: 'Mijn voornaamwoorden zijn'
     normative: 'Normatief'

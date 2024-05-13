@@ -1,13 +1,15 @@
 <template>
-    <a
-        :class="['mr-2', !pronunciation ? 'disabled' : '']"
-        dir="ltr"
-        :href="pronunciationLink"
-        target="_blank"
-        @click.prevent="pronounce"
-    >
-        <Icon :v="icon" /><sub v-if="name">{{ name }}</sub>
-    </a>
+    <Tooltip :text="$t('pronunciation.play')">
+        <a
+            :class="['btn', 'btn-sm', 'btn-link', 'p-1', !pronunciation ? 'disabled' : '']"
+            dir="ltr"
+            :href="pronunciationLink"
+            target="_blank"
+            @click.prevent="pronounce"
+        >
+            <Icon :v="icon" /><sub v-if="name">{{ name }}</sub>
+        </a>
+    </Tooltip>
 </template>
 
 

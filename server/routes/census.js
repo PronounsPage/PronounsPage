@@ -4,7 +4,7 @@ import sha1 from 'sha1';
 import { ulid } from 'ulid';
 import Papa from 'papaparse';
 import { groupBy, handleErrorAsync } from '../../src/helpers.ts';
-import { intersection, difference } from '../../src/sets.js';
+import { intersection, difference } from '../../src/sets.ts';
 import { buildChart } from '../../src/stats.ts';
 import auditLog from '../audit.ts';
 
