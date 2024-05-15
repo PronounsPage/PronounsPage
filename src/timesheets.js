@@ -22,6 +22,9 @@ export const AREAS = [
     'blog',
     'census',
     'workshops',
+    'merch',
+    'documentation',
+    'community',
     'other',
 ];
 
