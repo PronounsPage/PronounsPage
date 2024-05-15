@@ -38,7 +38,7 @@
         "express": "^4.17.1",
         "express-session": "^1.17.1",
         "generic-diff": "^1.0.1",
-        "grant": "^5.4.21",
+        "grant": "^5.4.22",
         "he-date": "^1.2.2",
         "html2canvas": "^1.4.1",
         "ics": "^2.31.0",
