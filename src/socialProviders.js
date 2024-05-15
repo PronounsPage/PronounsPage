@@ -28,7 +28,7 @@ export const socialProviders = {
         name: 'Apple',
         redirectViaHome: true,
         avatars: true,
-        broken: true,
+        // broken: true,
     },
     twitter: {
         name: 'Twitter',
