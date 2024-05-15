@@ -11,6 +11,10 @@
                 <Icon v="exclamation-triangle" />
                 <T>user.login.deprecated</T>
             </button>
+            <button v-if="providerOptions.broken" class="badge bg-light text-dark border border-warning" @click="brokenNotice()">
+                <Icon v="exclamation-triangle" />
+                <T>user.login.broken</T>
+            </button>
         </span>
         <span v-if="connection === undefined">
             <template v-if="providerOptions.instanceRequired">
@@ -99,6 +103,9 @@ export default {
         },
         async depreciationNotice(link) {
             await this.$alert(this.$t('user.login.depreciationNotice', { link }), 'warning');
+        },
+        async brokenNotice() {
+            await this.$alert(this.$t('user.login.brokenNotice'), 'warning');
         },
     },
 };

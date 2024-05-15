@@ -48,6 +48,15 @@
         {{ options.name }}
     </a>
     <a
+        v-else-if="options.broken"
+        :href="link"
+        class="btn btn-outline-secondary btn-sm"
+        @click.prevent="brokenNotice"
+    >
+        <Icon :v="options.icon || provider" set="b" />
+        {{ options.name }}
+    </a>
+    <a
         v-else
         :href="link"
         class="btn btn-outline-primary"
@@ -87,6 +96,10 @@ export default {
         },
         async depreciationNotice(link) {
             await this.$confirm(this.$t('user.login.depreciationNotice', { link }), 'warning');
+            window.location.href = this.link;
+        },
+        async brokenNotice() {
+            await this.$confirm(this.$t('user.login.brokenNotice'), 'warning');
             window.location.href = this.link;
         },
     },

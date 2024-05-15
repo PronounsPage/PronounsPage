@@ -19,15 +19,16 @@ export const socialProviders = {
         redirectViaHome: true,
         avatars: true,
     },
-    apple: {
-        name: 'Apple',
-        redirectViaHome: true,
-        avatars: true,
-    },
     google: {
         name: 'Google',
         redirectViaHome: true,
         avatars: true,
+    },
+    apple: {
+        name: 'Apple',
+        redirectViaHome: true,
+        avatars: true,
+        broken: true,
     },
     twitter: {
         name: 'Twitter',

@@ -575,6 +575,10 @@ user:
             This is not a reliable authentication provider.
             <a href="%link%" target="_blank" rel="noopener">Check out this link for more details</a>.
             We highly recommend making sure that you have a different login method available.
+        broken: 'Broken 😢'
+        brokenNotice: >
+            We're having technical problems with the authentication method…
+            If it doesn't work for you, please log in with email (or another method).
     code:
         action: 'Validate'
         invalid: 'Invalid code.'
