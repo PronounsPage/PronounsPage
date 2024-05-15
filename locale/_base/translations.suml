@@ -579,6 +579,8 @@ user:
         brokenNotice: >
             We're having technical problems with the authentication method…
             If it doesn't work for you, please log in with email (or another method).
+        oauthError: >
+            An error occurred when trying to authenticate… Please try again or use a different authentication method.
     code:
         action: 'Validate'
         invalid: 'Invalid code.'
