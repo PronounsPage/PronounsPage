@@ -357,6 +357,10 @@ links:
             headline: 'Vor- und Nachteile Gängiger Schreibweisen'
             extra: ' – GeschicktGendern.de'
         -
+            icon: 'atlas'
+            url: 'https://www.genderleicht.de/'
+            headline: 'Genderleicht & Bildermächtig'
+        -
             icon: 'file-alt'
             url: 'https://www.frumble.de/blog/2021/03/26/ueberlegungen-zu-einer-genderneutralen-deutschen-grammatik'
             headline: 'Überlegungen zu einer genderneutralen deutschen Grammatik'
