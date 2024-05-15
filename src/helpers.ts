@@ -232,6 +232,24 @@ export const shuffle = <T>(array: T[]): T[] => {
 
 export const randomItem = <T>(array: T[]): T => array[Math.floor(Math.random() * array.length)];
 
+interface WeightedItem {
+    chance?: number;
+}
+
+export const randomItemWeighted = <T extends WeightedItem>(array: T[]): T => {
+    const totalChance = array.reduce((sum, obj) => sum + (obj.chance ?? 1), 0);
+    let randomChance = Math.random() * totalChance;
+
+    for (const el of array) {
+        randomChance -= el.chance ?? 1;
+        if (randomChance <= 0) {
+            return el;
+        }
+    }
+
+    return array[array.length - 1];
+}
+
 export const randomNumber = (min: number, max: number): number => Math.floor(Math.random() * (max - min + 1)) + min;
 
 

@@ -40,7 +40,7 @@
 import adPlaceholders from '../src/adPlaceholders.js';
 import getAdsInternal from '../src/adsInternal.js';
 import { mapState } from 'vuex';
-import { randomItem } from '../src/helpers.ts';
+import { randomItemWeighted } from '../src/helpers.ts';
 
 const MOBILE_BREAKPOINT = 992;
 
@@ -90,12 +90,12 @@ export default {
                 (this.adsInternal[this.currentKey] || adPlaceholders[this.currentKey]);
         },
         adConfig() {
-            if (!this.externalAdsEnabled && Math.random() < 0.5) {
+            if (!this.externalAdsEnabled && Math.random() < 0.3) {
                 return { active: false };
             }
 
             return this.adConfigPossibilities.length
-                ? { active: true, ...randomItem(this.adConfigPossibilities) }
+                ? { active: true, ...randomItemWeighted(this.adConfigPossibilities) }
                 : { active: false };
         },
         adConfigPossibilities() {
@@ -112,6 +112,7 @@ export default {
             if (this.externalAdsEnabled) {
                 const { slotId, adFormat, adLayout = null, responsive = false, video = false, sticky = false } = adPlaceholders[this.currentKey];
                 possibilities.push({
+                    chance: 1,
                     fuse: true,
                     slotId,
                     adFormat,

@@ -74,6 +74,8 @@
             </div>
         </section>
 
+        <AdPlaceholder :phkey="['content-0', 'content-mobile-0']" />
+
         <section>
             <h3 class="mb-3">
                 <Icon v="users" />
