@@ -373,7 +373,7 @@ export default {
             }
 
             links.push({
-                link: `https://shop.pronouns.page`,
+                link: 'https://shop.pronouns.page',
                 icon: 'shopping-bag',
                 text: this.$t('contact.groups.shop'),
                 desktop: false,

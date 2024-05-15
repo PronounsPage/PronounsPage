@@ -248,7 +248,7 @@ export const randomItemWeighted = <T extends WeightedItem>(array: T[]): T => {
     }
 
     return array[array.length - 1];
-}
+};
 
 export const randomNumber = (min: number, max: number): number => Math.floor(Math.random() * (max - min + 1)) + min;
 

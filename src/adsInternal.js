@@ -83,7 +83,7 @@ export default (locale) => {
             if (!adsInternalPerPlaceholder.hasOwnProperty(placeholder)) {
                 adsInternalPerPlaceholder[placeholder] = [];
             }
-            adsInternalPerPlaceholder[placeholder].push({chance: 0.25, ...ad});
+            adsInternalPerPlaceholder[placeholder].push({ chance: 0.25, ...ad });
         }
     }
 
