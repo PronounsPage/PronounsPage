@@ -1,25 +1,69 @@
 <template>
-    <span v-if="pronoun.getMorpheme(morpheme, counter)">
-        <Morpheme :pronoun="pronoun" :morpheme="morpheme" :counter="counter" :prepend="prepend" :append="append" />
-        <Pronunciation
-            v-if="pronoun.pronounceable && pronoun.getPronunciation(morpheme, counter) && !pronoun.getPronunciation(morpheme, counter).startsWith('=')"
-            :pronunciation="`/${prependPr}${pronoun.getPronunciation(morpheme, counter)}${appendPr}/`"
-            text
+    <Popover v-if="pronoun.getMorpheme(morpheme, counter)" resize>
+        <Morpheme
+            :pronoun="pronoun"
+            :morpheme="morpheme"
+            :counter="counter"
+            :prepend="prepend"
+            :append="append"
+            :highlights-morphemes="highlightsMorphemes"
         />
-    </span>
+        <Pronunciation v-if="pronunciation" :pronunciation="pronunciation" text />
+        <template v-if="examples.length > 0" #content>
+            <ul class="my-0 ps-3">
+                <li v-for="example in examples" class="my-1">
+                    <Example
+                        :example="example"
+                        :pronoun="pronoun"
+                        :counter="counter"
+                    />
+                </li>
+            </ul>
+        </template>
+    </Popover>
 </template>
 
-<script>
-export default {
-    props: {
-        pronoun: { required: true },
-        morpheme: { required: true },
-        counter: { default: 0 },
+<script lang="ts">
+import Vue from 'vue';
+import type { PropType } from 'vue';
+import { Pronoun } from '../src/classes.ts';
+import { examples } from '../src/data.js';
+import type { Example } from '../src/classes.ts';
 
-        prepend: { default: '' },
-        prependPr: { default: '' },
-        append: { default: '' },
-        appendPr: { default: '' },
+export default Vue.extend({
+    props: {
+        pronoun: { required: true, type: Pronoun },
+        morpheme: { required: true, type: String },
+        counter: { default: 0, type: Number },
+
+        prepend: { default: '', type: String },
+        prependPr: { default: '', type: String },
+        append: { default: '', type: String },
+        appendPr: { default: '', type: String },
+        highlightsMorphemes: {
+            default() {
+                if (this.morpheme.startsWith('\'')) {
+                    return new Set([this.morpheme.substring(1)]);
+                }
+                return new Set([this.morpheme]);
+            },
+            type: Set as PropType<Set<string>>,
+        },
     },
-};
+    computed: {
+        examples(): Example[] {
+            return examples.filter((example) => {
+                return example.requiredMorphemesPresent(this.pronoun, this.counter) &&
+                    [...this.highlightsMorphemes.values()].some((morpheme) => example.hasMorpheme(morpheme));
+            });
+        },
+        pronunciation(): string | null {
+            const pronunciation = this.pronoun.getPronunciation(this.morpheme, this.counter);
+            if (!this.pronoun.pronounceable || !pronunciation || pronunciation.startsWith('=')) {
+                return null;
+            }
+            return `/${this.prependPr}${this.pronoun.getPronunciation(this.morpheme, this.counter)}${this.appendPr}/`;
+        },
+    },
+});
 </script>

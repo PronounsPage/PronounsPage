@@ -54,7 +54,8 @@ home:
 pronouns:
     header: 'Займенники'
     headerLong: 'Займенники та інші форми'
-    examples: 'Приклади використання у реченнях'
+    examples:
+        header: 'Приклади використання у реченнях'
     plural: 'Множина'
     intro: 'Мої займенники'
     normative: 'Нормативне'

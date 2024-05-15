@@ -63,7 +63,10 @@ home:
 pronouns:
     header: 'Pronouns'
     headerLong: 'Pronouns'
-    examples: 'Example usage in sentences'
+    examples:
+        header: 'Example usage in sentences'
+        shuffle: 'Show different example'
+        shuffleNamed: 'Show different example for %category%'
     plural: 'Plural'
     intro: 'My pronouns are'
     normative: 'Normative'
@@ -88,6 +91,9 @@ pronouns:
     grammarTable: 'Table'
     sentence: >
         You can modify the default links so that the URL reads like a sentence; for example:
+
+pronunciation:
+    play: 'Play audio sample'
 
 sources:
     header: 'Sources'

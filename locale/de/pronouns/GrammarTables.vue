@@ -49,10 +49,11 @@
                                     </th>
                                 </template>
                             </template>
-                            <td v-for="morpheme in variant.morphemes" :key="morpheme">
+                            <td v-for="morphemeCell in variant.morphemeCells" :key="morphemeCell.morpheme">
                                 <MorphemeWithPronunciation
                                     :pronoun="selectedPronoun"
-                                    :morpheme="morpheme"
+                                    :morpheme="morphemeCell.morpheme"
+                                    :highlights-morphemes="morphemeCell.highlightsMorphemes"
                                     :counter="counter"
                                 />
                             </td>
@@ -121,7 +122,22 @@ interface Header {
 
 interface SectionDefinition {
     header?: Header;
-    variants: PronounVariant[] | { base: string, type: string };
+    variants: PronounVariantDefinition[] | PronounVariantsFromDeclensionDefinition;
+}
+
+interface PronounVariantDefinition {
+    name?: string;
+    morphemeCells: (string | MorphemeCellDefinition)[];
+}
+
+interface PronounVariantsFromDeclensionDefinition {
+    base: string;
+    type: string;
+}
+
+interface MorphemeCellDefinition {
+    morpheme: string;
+    highlightsMorphemes: string[];
 }
 
 const grammarTablesDefinitions: Record<'simple' | 'comprehensive', GrammarTableDefinition[]> = {
@@ -149,7 +165,21 @@ const grammarTablesDefinitions: Record<'simple' | 'comprehensive', GrammarTableD
                 {
                     variants: [
                         {
-                            morphemes: ['pronoun_n', 'possessive_determiner_m_n', 'pronoun_d', 'pronoun_a'],
+                            morphemeCells: [
+                                'pronoun_n',
+                                {
+                                    morpheme: 'possessive_determiner_m_n',
+                                    highlightsMorphemes: ['determiner', 'pronoun'].flatMap((possessiveKind) => {
+                                        return ['f', 'm', 'n', 'x', 'pl'].flatMap((genus) => {
+                                            return cases.flatMap((casus) => {
+                                                return `possessive_${possessiveKind}_${genus}_${casus}`;
+                                            });
+                                        });
+                                    }),
+                                },
+                                'pronoun_d',
+                                'pronoun_a',
+                            ],
                         },
                     ],
                 },
@@ -245,11 +275,11 @@ const grammarTablesDefinitions: Record<'simple' | 'comprehensive', GrammarTableD
                     variants: [
                         {
                             name: 'gleicher Art',
-                            morphemes: ['pronoun_equal'],
+                            morphemeCells: ['pronoun_equal'],
                         },
                         {
                             name: 'zugehörig',
-                            morphemes: ['possessive_pronoun_substantivized'],
+                            morphemeCells: ['possessive_pronoun_substantivized'],
                         },
                     ],
                 },
@@ -261,15 +291,15 @@ const grammarTablesDefinitions: Record<'simple' | 'comprehensive', GrammarTableD
                     variants: [
                         {
                             name: 'wegen',
-                            morphemes: ['adverb_because'],
+                            morphemeCells: ['adverb_because'],
                         },
                         {
                             name: 'damals',
-                            morphemes: ['adverb_back_then'],
+                            morphemeCells: ['adverb_back_then'],
                         },
                         {
                             name: 'von',
-                            morphemes: ['adverb_by'],
+                            morphemeCells: ['adverb_by'],
                         },
                     ],
                 },
@@ -280,7 +310,7 @@ const grammarTablesDefinitions: Record<'simple' | 'comprehensive', GrammarTableD
                     },
                     variants: [
                         {
-                            morphemes: ['adjective_back_then'],
+                            morphemeCells: ['adjective_back_then'],
                         },
                     ],
                 },
@@ -289,8 +319,8 @@ const grammarTablesDefinitions: Record<'simple' | 'comprehensive', GrammarTableD
     ],
 };
 
-const morphemesByCase = (morphemeBase: string): string[] => {
-    return cases.map((caseAbbreviation) => `${morphemeBase}_${caseAbbreviation}`);
+const morphemesByCase = (morphemeBase: string): MorphemeCell[] => {
+    return cases.map((caseAbbreviation) => ({ morpheme: `${morphemeBase}_${caseAbbreviation}` }));
 };
 
 interface GrammarTable {
@@ -308,23 +338,36 @@ interface PronounVariant {
     name?: string;
     numerus?: 'singular' | 'plural';
     icon?: string;
-    morphemes: string[];
+    morphemeCells: MorphemeCell[];
+}
+
+interface MorphemeCell {
+    morpheme: string;
+    highlightsMorphemes?: Set<string>;
 }
 
 const expandVariantsForSection = (sectionVariants: SectionDefinition['variants']): PronounVariant[] => {
     if (Array.isArray(sectionVariants)) {
-        return sectionVariants;
+        return sectionVariants.map((sectionVariant) => {
+            const morphemeCells = sectionVariant.morphemeCells.map((morphemeCell) => {
+                if (typeof morphemeCell === 'string') {
+                    return { morpheme: morphemeCell };
+                }
+                return { ...morphemeCell, highlightsMorphemes: new Set(morphemeCell.highlightsMorphemes) };
+            });
+            return { ...sectionVariant, morphemeCells };
+        });
     } else {
         const morphemeBase = sectionVariants.base;
         switch (sectionVariants.type) {
             case 'case':
-                return [{ morphemes: morphemesByCase(morphemeBase) }];
+                return [{ morphemeCells: morphemesByCase(morphemeBase) }];
             case 'declension-with-case':
                 return declensions.map((declension) => ({
                     name: declension.name,
                     numerus: declension.numerus,
                     icon: declension.icon,
-                    morphemes: morphemesByCase(`${morphemeBase}_${declension.abbreviation}`),
+                    morphemeCells: morphemesByCase(`${morphemeBase}_${declension.abbreviation}`),
                 }));
             default:
                 throw new Error(`variant type ${sectionVariants.type} is unknown`);
@@ -338,7 +381,9 @@ const buildVariantsForSection = (
     counter: number,
 ): PronounVariant[] => {
     return expandVariantsForSection(sectionVariants).filter((variant) => {
-        return variant.morphemes.some((morpheme) => pronoun.getMorpheme(morpheme, counter) !== null);
+        return variant.morphemeCells.some((morphemeCell) => {
+            return pronoun.getMorpheme(morphemeCell.morpheme, counter) !== null;
+        });
     });
 };
 

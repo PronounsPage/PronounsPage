@@ -58,7 +58,8 @@ home:
 pronouns:
     header: 'الضمائر'
     headerLong: 'الضمائر'
-    examples: 'تُستعمل في الجمل كالآتي'
+    examples:
+        header: 'تُستعمل في الجمل كالآتي'
     plural: 'صيغة الجمع'
     intro: 'ضمائري هي'
     normative: 'المعياريه '

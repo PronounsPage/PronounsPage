@@ -90,6 +90,10 @@ export interface PronounsConfig {
      * whether pronouns exists which are considered honorifics and thus alter example sentences
      */
     honorifics: boolean;
+    /**
+     * how to group example sentences. if not present, all example sentences are shown
+     */
+    exampleCategories?: ExampleCategory[];
     multiple: MultiplePronounsConfig;
     /**
      * whether null pronouns are explained or can be generated.
@@ -141,6 +145,22 @@ export interface PronounsConfig {
      * @default false
      */
     disableDisclaimer?: boolean;
+}
+
+interface ExampleCategory {
+    /**
+     * short description of the category (translated)
+     */
+    name: string;
+    /**
+     * which morphemes belong to this category. visible example sentences will contain at least one listed morpheme
+     */
+    morphemes: string[];
+    /**
+     * whether this category is only shown in comprehensive view
+     * @default false
+     */
+    comprehensive?: boolean;
 }
 
 interface MultiplePronounsConfig {

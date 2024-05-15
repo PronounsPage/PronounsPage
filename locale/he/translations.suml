@@ -62,7 +62,8 @@ home:
 pronouns:
     header: 'Pronouns'
     headerLong: 'Pronouns'
-    examples: 'Example usage in sentences'
+    examples:
+        header: 'Example usage in sentences'
     plural: 'Plural'
     intro: 'My pronouns are'
     normative: 'Normative'

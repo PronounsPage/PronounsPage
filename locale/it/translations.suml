@@ -60,7 +60,8 @@ home:
 pronouns:
     header: 'Pronomi'
     headerLong: 'Pronomi'
-    examples: 'Esempi pratici di utilizzo'
+    examples:
+        header: 'Esempi pratici di utilizzo'
     plural: 'Plurale'
     intro: 'I miei pronomi sono'
     normative: 'Normative'

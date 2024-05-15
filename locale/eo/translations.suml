@@ -50,7 +50,8 @@ home:
 pronouns:
     header: 'Pronomoj'
     headerLong: 'Pronomoj'
-    examples: 'Ekzempla uzado en frazoj'
+    examples:
+        header: 'Ekzempla uzado en frazoj'
     plural: 'Pluralo'
     intro: 'Miaj pronomoj estas'
     normative: 'Norma'

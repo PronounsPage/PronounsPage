@@ -7,7 +7,7 @@
                     <Icon v="tag" />
                     <T>pronouns.intro</T><T>quotation.colon</T>
                 </span>
-                <ComprehensiveSwitch @update:comprehensive="updated => comprehensive = updated" />
+                <ComprehensiveSwitch v-model="comprehensive" />
             </h2>
 
             <section>
@@ -29,14 +29,17 @@
             <section>
                 <h2 class="h4">
                     <Icon v="file-signature" />
-                    <T>pronouns.examples</T><T>quotation.colon</T>
+                    <T>pronouns.examples.header</T><T>quotation.colon</T>
                 </h2>
 
                 <ul>
-                    <template v-for="example in examples">
-                        <li v-if="!example.comprehensive || comprehensive" class="my-1">
-                            <Example :example="example" :pronoun="randomPronounForExample(example)" link />
-                        </li>
+                    <template v-for="exampleCategory in exampleCategories">
+                        <ExampleCategory
+                            v-if="!exampleCategory.comprehensive || comprehensive"
+                            :example-category="exampleCategory"
+                            :pronouns-choice="pronounsChoice"
+                            link
+                        />
                     </template>
                 </ul>
             </section>
@@ -67,6 +70,7 @@
 <script>
 import { examples, pronouns, pronounLibrary } from '../src/data.js';
 import { head } from '../src/helpers.ts';
+import { ExampleCategory } from '../src/classes.ts';
 
 export default {
     data() {
@@ -82,11 +86,9 @@ export default {
         }
 
         return {
-            examples,
+            exampleCategories: ExampleCategory.from(examples, this.$config),
             short,
             pronounGroups,
-
-            comprehensive: false,
         };
     },
     head() {
@@ -96,23 +98,34 @@ export default {
         });
     },
     computed: {
+        comprehensive: {
+            get() {
+                return Object.hasOwn(this.$route.query, this.$config.pronouns.comprehensive);
+            },
+            set(value) {
+                if (value === this.comprehensive) {
+                    // prevent warning that $router.replace has no effect
+                    return;
+                }
+                const query = structuredClone(this.$route.query);
+                if (value) {
+                    query[this.$config.pronouns.comprehensive] = null;
+                } else {
+                    delete query[this.$config.pronouns.comprehensive];
+                }
+                this.$router.replace({ query });
+            },
+        },
         pronounsChoice() {
             if (!this.pronounGroups.length) {
-                return pronouns;
+                return Object.values(pronouns);
             }
 
             let choice = {};
             for (const pronounGroup of this.pronounGroups) {
                 choice = { ...choice, ...pronounGroup.groupPronouns };
             }
-            return choice;
-        },
-    },
-    methods: {
-        randomPronounForExample(example) {
-            const suitablePronouns = Object.values(this.pronounsChoice)
-                .filter((pronoun) => example.requiredMorphemesPresent(pronoun));
-            return suitablePronouns[suitablePronouns.length * Math.random() << 0];
+            return Object.values(choice);
         },
     },
 };

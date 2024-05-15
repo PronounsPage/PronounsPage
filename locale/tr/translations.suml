@@ -50,7 +50,8 @@ home:
 pronouns:
     header: 'Zamirler'
     headerLong: 'Zamirler'
-    examples: 'Cumlede nasil gözükeceğini anlamak icin örnek kullanım'
+    examples:
+        header: 'Cumlede nasil gözükeceğini anlamak icin örnek kullanım'
     plural: 'Birden Çok'
     intro: 'Benim zamirlerim'
     normative: 'Genel Zamirler'

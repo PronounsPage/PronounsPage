@@ -65,7 +65,8 @@ home:
 pronouns:
     header: 'Pronomes'
     headerLong: 'Pronomes'
-    examples: 'Exemplos de uso em frases'
+    examples:
+        header: 'Exemplos de uso em frases'
     plural: 'Plural'
     intro: 'Meu conjunto é'
     normative: 'Normativo'

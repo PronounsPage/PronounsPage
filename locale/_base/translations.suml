@@ -63,7 +63,10 @@ home:
 pronouns:
     header: 'Pronouns'
     headerLong: 'Pronouns'
-    examples: 'Example usage in sentences'
+    examples:
+        header: 'Example usage in sentences'
+        shuffle: 'Show different example'
+        shuffleNamed: 'Show different example for %category%'
     plural: 'Plural'
     intro: 'My pronouns are'
     normative: 'Normative'
@@ -90,6 +93,9 @@ pronouns:
     othersRaw: 'other'
     or: 'or'
     grammarTable: 'Table'
+
+pronunciation:
+    play: 'Play audio sample'
 
 sources:
     header: 'Sources'

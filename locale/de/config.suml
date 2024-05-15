@@ -10,6 +10,79 @@ pronouns:
     comprehensive: 'erweitert'
     plurals: true
     honorifics: false
+    exampleCategories:
+        -
+            name: 'Personalpronomen im Nominativ'
+            morphemes: ['pronoun_n']
+        -
+            name: 'Possessiv'
+            morphemes:
+                - 'possessive_determiner_f_n'
+                - 'possessive_determiner_f_g'
+                - 'possessive_determiner_f_a'
+                - 'possessive_determiner_f_d'
+                - 'possessive_determiner_m_n'
+                - 'possessive_determiner_m_g'
+                - 'possessive_determiner_m_a'
+                - 'possessive_determiner_m_d'
+                - 'possessive_determiner_n_n'
+                - 'possessive_determiner_n_g'
+                - 'possessive_determiner_n_a'
+                - 'possessive_determiner_n_d'
+                - 'possessive_determiner_x_n'
+                - 'possessive_determiner_x_g'
+                - 'possessive_determiner_x_a'
+                - 'possessive_determiner_x_d'
+                - 'possessive_determiner_pl_n'
+                - 'possessive_determiner_pl_g'
+                - 'possessive_determiner_pl_a'
+                - 'possessive_determiner_pl_d'
+                - 'possessive_pronoun_f_n'
+                - 'possessive_pronoun_f_g'
+                - 'possessive_pronoun_f_a'
+                - 'possessive_pronoun_f_d'
+                - 'possessive_pronoun_m_n'
+                - 'possessive_pronoun_m_g'
+                - 'possessive_pronoun_m_a'
+                - 'possessive_pronoun_m_d'
+                - 'possessive_pronoun_n_n'
+                - 'possessive_pronoun_n_g'
+                - 'possessive_pronoun_n_a'
+                - 'possessive_pronoun_n_d'
+                - 'possessive_pronoun_x_n'
+                - 'possessive_pronoun_x_g'
+                - 'possessive_pronoun_x_a'
+                - 'possessive_pronoun_x_d'
+                - 'possessive_pronoun_pl_n'
+                - 'possessive_pronoun_pl_g'
+                - 'possessive_pronoun_pl_a'
+                - 'possessive_pronoun_pl_d'
+        -
+            name: 'Personalpronomen im Dativ'
+            morphemes: ['pronoun_d']
+        -
+            name: 'Personalpronomen im Akkusativ'
+            morphemes: ['pronoun_a']
+        -
+            name: 'Personalpronomen im Genitiv'
+            morphemes: ['pronoun_g']
+            comprehensive: true
+        -
+            name: 'Relativpronomen'
+            morphemes: ['relative_n', 'relative_g', 'relative_d', 'relative_a']
+            comprehensive: true
+        -
+            name: 'Demonstrativpronomen'
+            morphemes: ['demonstrative_n', 'demonstrative_g', 'demonstrative_d', 'demonstrative_a']
+            comprehensive: true
+        -
+            name: 'weitere Pronomen und Adjektive'
+            morphemes: ['pronoun_equal', 'possessive_pronoun_substantivized', 'adjective_back_then']
+            comprehensive: true
+        -
+            name: 'Adverbien'
+            morphemes: ['adverb_because', 'adverb_back_then', 'adverb_by']
+            comprehensive: true
     multiple:
         name: 'Austauschbare Pronomen'
         description: 'Einige nichtbinäre Menschen nutzen mehr als eine Form von Pronomen und sind damit einverstanden, mit irgendwelchen dieser Pronomen angesprochen zu werden.'
@@ -283,6 +356,10 @@ links:
             url: 'https://geschicktgendern.de/schreibweisen/'
             headline: 'Vor- und Nachteile Gängiger Schreibweisen'
             extra: ' – GeschicktGendern.de'
+        -
+            icon: 'atlas'
+            url: 'https://www.genderleicht.de/'
+            headline: 'Genderleicht & Bildermächtig'
         -
             icon: 'file-alt'
             url: 'https://www.frumble.de/blog/2021/03/26/ueberlegungen-zu-einer-genderneutralen-deutschen-grammatik'

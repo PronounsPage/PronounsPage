@@ -14,14 +14,17 @@
     </span>
 </template>
 
-<script>
-export default {
+<script lang="ts">
+import Vue from 'vue';
+import { Example, Pronoun } from '../src/classes.ts';
+
+export default Vue.extend({
     props: {
-        example: { required: true },
-        pronoun: { required: true },
-        counter: { default: 0 },
+        example: { required: true, type: Example },
+        pronoun: { required: true, type: Pronoun },
+        counter: { default: 0, type: Number },
         link: { type: Boolean },
         pronunciation: { type: Boolean },
     },
-};
+});
 </script>
