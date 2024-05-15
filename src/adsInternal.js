@@ -75,7 +75,8 @@ export const adsInternal = [
 export default (locale) => {
     const adsInternalPerPlaceholder = {};
     for (const ad of adsInternal) {
-        if (ad.enabled === false || (ad.locale !== null && ad.locale !== locale)) {
+        const rightLocale = ad.locale === null || ad.locale === locale;
+        if (ad.enabled === false || !rightLocale) {
             continue;
         }
 
