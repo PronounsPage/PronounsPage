@@ -1,7 +1,7 @@
 <template>
     <Tooltip :text="$t('pronunciation.play')">
         <a
-            :class="['btn', 'btn-sm', 'btn-link', 'p-1', !pronunciation ? 'disabled' : '']"
+            :class="['btn', 'btn-sm', 'btn-link', 'px-1', 'py-0', !pronunciation ? 'disabled' : '']"
             dir="ltr"
             :href="pronunciationLink"
             target="_blank"

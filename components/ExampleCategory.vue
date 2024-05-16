@@ -1,11 +1,11 @@
 <template>
-    <li v-if="pronoun">
+    <li v-if="pronoun" class="my-1">
         <Example :example="example" :pronoun="pronoun" :counter="counter" :link="link" :pronunciation="pronunciation" />
         <Tooltip :text="tooltipText">
             <button
                 v-if="hasDifferentExample"
                 type="button"
-                class="btn btn-sm btn-link p-1"
+                class="btn btn-sm btn-link px-1 py-0"
                 @click="selectDifferentExample()"
             >
                 <Icon v="random" />
