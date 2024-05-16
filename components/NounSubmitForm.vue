@@ -133,7 +133,7 @@
 
 <script class="ts">
 import Vue from 'vue';
-import { nounTemplates, abbreviations } from '../src/data.js';
+import { nounTemplates, abbreviations } from '../src/data.ts';
 
 export default Vue.extend({
     data() {

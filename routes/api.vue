@@ -1,5 +1,5 @@
 <template>
-    <Page>
+    <Page v-if="$config.api">
         <h2>
             <Icon v="laptop-code" />
             <T>api.header</T>
@@ -39,18 +39,32 @@
     </Page>
 </template>
 
-<script>
+<script lang="ts">
+import Vue from 'vue';
 import { head } from '../src/helpers.ts';
 
-function get_profile(route_part, param) {
-    return ['GET', `/api/profile/${route_part}/{${param}}?version=2`, {
+interface Data {
+    groups: Group[];
+}
+
+interface Group {
+    enabled: boolean | undefined;
+    header: string;
+    icon: string;
+    endpoints: Record<string, Endpoint>;
+}
+
+type Endpoint = [string, string, Record<string, string>?, string[]?];
+
+function getProfile(routePart: string, param: string): Endpoint {
+    return ['GET', `/api/profile/${routePart}/{${param}}?version=2`, {
         props: 'Specify what properties that the response should include. How to specify them is described <a href=\'https://gitlab.com/PronounsPage/PronounsPage/-/merge_requests/345#table-of-keys\'> here.',
         'lprops[<locale>]': 'Same as the <code>props</code> parameter, but only for specific locales. Replace <code>&lt;locale&gt;</code> with the locale you wish to override the filter for.',
     }, ['Note that the <code>birthday</code> field will only be available when querying your own account; otherwise only the calculated <code>age</code> might be available (if the person has filled out their birthday)']];
 }
 
-export default {
-    data() {
+export default Vue.extend({
+    data(): Data {
         return {
             groups: [{
                 enabled: this.$config.pronouns.enabled,
@@ -100,12 +114,12 @@ export default {
                 header: 'profile.header',
                 icon: 'id-card',
                 endpoints: {
-                    profile_get: get_profile('get', 'username'),
-                    profile_get_by_id: get_profile('get-id', 'id'),
+                    profile_get: getProfile('get', 'username'),
+                    profile_get_by_id: getProfile('get-id', 'id'),
                     user_socialLookup: ['GET', '/api/user/social-lookup/{provider}/{identifier}', undefined],
                 },
             }, {
-                enabled: this.$config.calendar.enabled,
+                enabled: this.$config.calendar?.enabled,
                 header: 'calendar.header',
                 icon: 'calendar-star',
                 endpoints: {
@@ -118,7 +132,7 @@ export default {
     head() {
         return head({
             title: this.$t('api.header'),
-        });
+        }, this.$translator);
     },
-};
+});
 </script>

@@ -290,7 +290,7 @@ export default {
             title: this.$t('census.headerLong'),
             description: this.$t('census.description')[0],
             banner: 'img-local/census/census-banner.png',
-        });
+        }, this.$translator);
     },
     computed: {
         progress() {

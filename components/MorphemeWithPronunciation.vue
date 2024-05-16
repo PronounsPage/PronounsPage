@@ -27,7 +27,7 @@
 import Vue from 'vue';
 import type { PropType } from 'vue';
 import { Pronoun } from '../src/classes.ts';
-import { examples } from '../src/data.js';
+import { examples } from '../src/data.ts';
 import type { Example } from '../src/classes.ts';
 
 export default Vue.extend({

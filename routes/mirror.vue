@@ -31,7 +31,7 @@ export default {
         return head({
             title: this.$config.pronouns.mirror.name,
             description: this.$config.pronouns.mirror.description,
-        });
+        }, this.$translator);
     },
 };
 </script>

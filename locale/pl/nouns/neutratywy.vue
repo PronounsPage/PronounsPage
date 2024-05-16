@@ -222,7 +222,7 @@ export default hash.extend({
             title: this.$t('nouns.neuterNouns.header'),
             banner: 'img-local/flags/łoś.jpg',
             description: this.$t('nouns.neuterNouns.info')[0],
-        });
+        }, this.$translator);
     },
     mounted() {
         this.handleHash(this.$config.nouns.hashNamespace || '', (filter) => {

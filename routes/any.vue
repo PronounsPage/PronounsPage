@@ -68,7 +68,7 @@
 </template>
 
 <script>
-import { examples, pronouns, pronounLibrary } from '../src/data.js';
+import { examples, pronouns, pronounLibrary } from '../src/data.ts';
 import { head } from '../src/helpers.ts';
 import { ExampleCategory } from '../src/classes.ts';
 
@@ -95,7 +95,7 @@ export default {
         return head({
             title: `${this.$t('pronouns.intro')}: ${this.short}`.trim(),
             banner: `api/banner/${this.$t('pronouns.any.short')}.png`,
-        });
+        }, this.$translator);
     },
     computed: {
         comprehensive: {

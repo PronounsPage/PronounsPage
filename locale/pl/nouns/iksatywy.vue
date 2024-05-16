@@ -227,7 +227,7 @@ export default {
     data() {
         return {
             xNouns: [
-                new Noun({
+                new Noun(this.$config, {
                     id: 'astronauta',
                     masc: 'astronauta',
                     fem: 'astronautka',
@@ -237,7 +237,7 @@ export default {
                     neutrPl: 'astronautxx',
                     declension: xDeclension,
                 }),
-                new Noun({
+                new Noun(this.$config, {
                     id: 'Europejczyk',
                     masc: 'Europejczyk',
                     fem: 'Europejka',
@@ -247,7 +247,7 @@ export default {
                     neutrPl: 'Europejkxx',
                     declension: xDeclension,
                 }),
-                new Noun({
+                new Noun(this.$config, {
                     id: 'przyjaciel',
                     masc: 'przyjaciel',
                     fem: 'przyjaciółka',
@@ -257,7 +257,7 @@ export default {
                     neutrPl: 'przyjaciołxx',
                     declension: xDeclension,
                 }),
-                new Noun({
+                new Noun(this.$config, {
                     id: 'twórca',
                     masc: 'twórca',
                     fem: 'twórczyni',
@@ -267,7 +267,7 @@ export default {
                     neutrPl: 'twórcxx',
                     declension: xDeclension,
                 }),
-                new Noun({
+                new Noun(this.$config, {
                     id: 'radny',
                     masc: 'radny',
                     fem: 'radna',
@@ -306,7 +306,7 @@ export default {
             title: this.$t('nouns.xNouns.header'),
             banner: 'img-local/flags/iksatywy.png',
             description: this.$t('nouns.xNouns.info')[0],
-        });
+        }, this.$translator);
     },
     computed: {
         template() {
@@ -348,7 +348,7 @@ export default {
 
             result.declension = xDeclension;
 
-            return new Noun(result);
+            return new Noun(this.$config, result);
         },
     },
     async mounted() {

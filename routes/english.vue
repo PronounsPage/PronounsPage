@@ -32,17 +32,18 @@
     </Page>
 </template>
 
-<script>
+<script lang="ts">
+import Vue from 'vue';
 import EnglishTable from '../data/pronouns/EnglishTable.vue';
 import { head } from '../src/helpers.ts';
 
-export default {
+export default Vue.extend({
     components: { EnglishTable },
     head() {
         return head({
             title: this.$t('english.headerLonger'),
             description: this.$t('english.description'),
-        });
+        }, this.$translator);
     },
-};
+});
 </script>

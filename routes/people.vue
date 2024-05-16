@@ -39,12 +39,13 @@
     </Page>
 </template>
 
-<script>
-import { people } from '../src/data.js';
+<script lang="ts">
+import Vue from 'vue';
+import { people } from '../src/data.ts';
 import { head } from '../src/helpers.ts';
 import { SourceLibrary } from '../src/classes.ts';
 
-export default {
+export default Vue.extend({
     async asyncData({ app }) {
         return {
             sources: await app.$axios.$get('/sources'),
@@ -59,12 +60,12 @@ export default {
         return head({
             title: this.$t('people.headerLonger'),
             description: this.$t('people.description'),
-        });
+        }, this.$translator);
     },
     computed: {
         sourceLibrary() {
-            return new SourceLibrary(this.sources);
+            return new SourceLibrary(this.$config, this.sources);
         },
     },
-};
+});
 </script>

@@ -58,6 +58,7 @@ router.get('/pronouns/:pronoun*', handleErrorAsync(async (req, res) => {
     const pronoun = buildPronoun(
         parsePronouns(loadTsv('pronouns/pronouns')),
         req.params.pronoun + req.params[0],
+        global.config,
         translator,
     );
     if (pronoun) {
@@ -71,6 +72,7 @@ router.get('/pronouns-name/:pronoun*', handleErrorAsync(async (req, res) => {
     const pronoun = buildPronoun(
         parsePronouns(loadTsv('pronouns/pronouns')),
         (req.params.pronoun + req.params[0]).toLowerCase(),
+        global.config,
         translator,
     );
     if (!pronoun) {

@@ -1,9 +1,10 @@
 import { Example, NounTemplate, PronounGroup, PronounLibrary, Person, NounDeclension } from './classes.ts';
 import { buildDict, buildList } from './helpers.ts';
 import { parsePronouns } from './buildPronoun.ts';
+import config from '../data/config.suml';
 
 import pronounsRaw from '../data/pronouns/pronouns.tsv';
-export const pronouns = parsePronouns(pronounsRaw);
+export const pronouns = parsePronouns(config, pronounsRaw);
 
 import examplesRaw from '../data/pronouns/examples.tsv';
 export const examples = buildList(function* () {
@@ -42,7 +43,7 @@ export const pronounGroups = buildList(function* () {
     }
 });
 
-export const pronounLibrary = new PronounLibrary(pronounGroups, pronouns);
+export const pronounLibrary = new PronounLibrary(config, pronounGroups, pronouns);
 
 import peopleRaw from '../data/people/people.tsv';
 export const people = buildList(function* () {

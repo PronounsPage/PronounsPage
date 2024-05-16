@@ -111,7 +111,7 @@
 </template>
 
 <script>
-import { pronounLibrary } from '../src/data.js';
+import { pronounLibrary } from '../src/data.ts';
 import LazyHydrate from 'vue-lazy-hydration';
 
 export default {

@@ -11,21 +11,22 @@
     <NotFound v-else />
 </template>
 
-<script>
+<script lang="ts">
+import Vue from 'vue';
 import { head } from '../src/helpers.ts';
 
-export default {
+export default Vue.extend({
     layout: 'basic',
     async asyncData({ app, route }) {
         return {
-            user: await app.$axios.$get(`/profile/get/${encodeURIComponent(route.params.pathMatch)}?version=2&lprops[${app.context.env.LOCALE}]=all`),
+            user: await app.$axios.$get(`/profile/get/${encodeURIComponent(route.params.pathMatch)}?version=2&lprops[${app.$config.locale}]=all`),
         };
     },
     head() {
         return head({
             title: `@${this.$route.params.pathMatch}`,
             banner: `api/banner/@${this.$route.params.pathMatch}.png`,
-        });
+        }, this.$translator);
     },
     computed: {
         profile() {
@@ -38,5 +39,5 @@ export default {
             return null;
         },
     },
-};
+});
 </script>

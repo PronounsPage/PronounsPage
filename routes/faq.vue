@@ -63,7 +63,7 @@ export default hash.extend({
     head() {
         return head({
             title: this.$t('faq.headerLong'),
-        });
+        }, this.$translator);
     },
     mounted() {
         this.handleHash('', (hash) => {

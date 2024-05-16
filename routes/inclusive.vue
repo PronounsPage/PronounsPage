@@ -32,7 +32,7 @@ export default hash.extend({
         return head({
             title: this.$t('inclusive.headerLong'),
             description: this.$t('inclusive.info')[0],
-        });
+        }, this.$translator);
     },
     computed: {
         $tRefs(): Refs {

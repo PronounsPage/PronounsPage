@@ -34,7 +34,7 @@ export default hash.extend({
         return head({
             title: this.$t('terminology.headerLong'),
             description: this.$t('terminology.info')[0],
-        });
+        }, this.$translator);
     },
     computed: {
         $tRefs(): Refs {

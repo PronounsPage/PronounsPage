@@ -46,7 +46,7 @@ export default {
             title: this.title,
             description: this.intro,
             banner: this.img,
-        });
+        }, this.$translator);
     },
     async mounted() {
         if (this.content.includes('twitter-tweet')) {

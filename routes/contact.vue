@@ -92,11 +92,12 @@
     </Page>
 </template>
 
-<script>
+<script lang="ts">
+import Vue from 'vue';
 import { head, groupBy } from '../src/helpers.ts';
 import { getContactLinks, getSocialLinks } from '../src/contact.js';
 
-export default {
+export default Vue.extend({
     data() {
         return {
             links: groupBy(
@@ -108,7 +109,7 @@ export default {
     head() {
         return head({
             title: this.$t('contact.header'),
-        });
+        }, this.$translator);
     },
-};
+});
 </script>

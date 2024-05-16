@@ -266,7 +266,7 @@
 
 <script lang="ts">
 import Vue from 'vue';
-import { examples, pronouns, pronounLibrary } from '../src/data.js';
+import { examples, pronouns, pronounLibrary } from '../src/data.ts';
 import { ExampleCategory, ExamplePart, Pronoun } from '../src/classes.ts';
 import Compressor from '../src/compressor.js';
 import MORPHEMES from '../data/pronouns/morphemes.js';

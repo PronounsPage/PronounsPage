@@ -38,7 +38,7 @@ export default {
         }
         const key = this.$config.pronouns.null.routes[0];
         this.sources = {
-            '': new SourceLibrary(await this.$axios.$get(`/sources?pronoun=${key}`)).getForPronoun(key),
+            '': new SourceLibrary(this.$config, await this.$axios.$get(`/sources?pronoun=${key}`)).getForPronoun(key),
         };
     },
 };

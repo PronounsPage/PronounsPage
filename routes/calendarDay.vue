@@ -1,5 +1,5 @@
 <template>
-    <component :is="basic ? 'div' : 'Page'">
+    <component :is="basic ? 'div' : 'Page'" v-if="$config.calendar?.enabled">
         <div v-if="year.eventsByDate[day.toString()] || basic" :class="basic ? 'py-5' : ''">
             <CommunityNav v-if="!basic" />
 
@@ -56,12 +56,13 @@
     </component>
 </template>
 
-<script>
+<script lang="ts">
+import Vue from 'vue';
 import { head } from '../src/helpers.ts';
 import { calendar } from '../src/calendar/calendar.js';
 import { Day } from '../src/calendar/helpers.js';
 
-export default {
+export default Vue.extend({
     layout({ route }) {
         return route.query.layout === 'basic' ? 'basic' : 'default';
     },
@@ -82,9 +83,9 @@ export default {
         return head({
             title: this.$t('calendar.headerLong'),
             banner: `calendar/${this.day}.png`,
-        });
+        }, this.$translator);
     },
-};
+});
 </script>
 
 <style lang="scss" scoped>

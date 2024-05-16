@@ -90,7 +90,7 @@ export default {
     head() {
         return head({
             title: `${this.$t('admin.header')} • Audit log`,
-        });
+        }, this.$translator);
     },
     computed: {
         visibleLogEntries() {

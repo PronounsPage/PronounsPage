@@ -1,8 +1,15 @@
-const today = new Date();
-export const minBirthdate = new Date(1900, 0, 1);
-export const maxBirthdate = new Date(today.getFullYear() - parseInt(process.env.MIN_AGE), today.getMonth(), today.getDate());
+import type { Config } from '../locale/config.ts';
 
-export const formatDate = (bd) => {
+const today = new Date();
+
+export const birthdateRange = (config: Config): { from: Date, to: Date } => {
+    return {
+        from: new Date(1900, 0, 1),
+        to: new Date(today.getFullYear() - (config.ageLimit || 13), today.getMonth(), today.getDate()),
+    };
+};
+
+export const formatDate = (bd: Date | string | null): string | null => {
     if (!bd) {
         return null;
     }
@@ -12,7 +19,7 @@ export const formatDate = (bd) => {
     return `${bd.getFullYear()}-${`0${bd.getMonth() + 1}`.slice(-2)}-${`0${bd.getDate()}`.slice(-2)}`;
 };
 
-export const parseDate = (bd) => {
+export const parseDate = (bd: Date | string | null): Date | null => {
     if (typeof bd !== 'string') {
         return bd;
     }

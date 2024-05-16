@@ -130,7 +130,7 @@ export default hash.extend({
         return head({
             title: this.$t('names.headerLong'),
             description: this.$t('names.description'),
-        });
+        }, this.$translator);
     },
     computed: {
         names() {

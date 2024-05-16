@@ -81,7 +81,7 @@ export default {
         return head({
             title: this.$t('links.translinguistics.headerLong'),
             banner: 'img-local/trans-linguistics.png',
-        });
+        }, this.$translator);
     },
     computed: {
         visibleEntriesByYear() {

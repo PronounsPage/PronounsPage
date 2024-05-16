@@ -9,7 +9,7 @@ import type { NuxtConfig } from '@nuxt/types';
 import type { IncomingMessage } from 'connect';
 import type { ServerResponse } from 'http';
 import type { Plugin as PostcssPlugin } from 'postcss';
-import { buildDict, buildList } from './src/helpers.ts';
+import { buildList } from './src/helpers.ts';
 import buildLocaleList from './src/buildLocaleList.ts';
 import formatError from './src/error.js';
 import type { Config } from './locale/config.ts';
@@ -37,11 +37,6 @@ const logo = fs.readFileSync(`${__dirname}/static/logo/logo.svg`).toString('utf-
 const versionFile = `${__dirname}/cache/version`;
 const version = fs.existsSync(versionFile) ? fs.readFileSync(versionFile).toString('utf-8') : null;
 
-process.env.LOCALE = locale;
-if (process.env.ENV) {
-    process.env.NODE_ENV = process.env.ENV;
-}
-
 const applePrivateKeyFile = `${__dirname}/keys/AuthKey_${process.env.APPLE_KEY_ID}.p8`;
 process.env.APPLE_PRIVATE_KEY = fs.existsSync(applePrivateKeyFile) ? fs.readFileSync(applePrivateKeyFile).toString('utf-8') : '';
 
@@ -60,42 +55,6 @@ const allVersionsUrls = buildList(function*() {
     }
 });
 process.env.ALL_LOCALES_URLS = allVersionsUrls.join(',');
-
-const buildFlags = (): Record<string, string> => {
-    const flags: [string, string][] = [];
-    for (const flag of fs.readdirSync(`${__dirname}/static/flags/`)) {
-        let flagDisplay = flag
-            .replace(new RegExp('\.png$'), '')
-            .replace(new RegExp('_', 'g'), '')
-            .trim();
-
-        if (flag.startsWith('.') || flag.startsWith('_')) {
-            continue;
-        }
-
-        if (flag.startsWith('-')) {
-            const tell = `-${config.locale}-`;
-            if (flag.startsWith(tell)) {
-                flagDisplay = flagDisplay.substring(tell.length);
-            } else {
-                continue;
-            }
-        }
-
-        flags.push([
-            flag.replace(new RegExp('\.png$'), ''),
-            flagDisplay,
-        ]);
-    }
-
-    flags.sort((a, b) => a[1].localeCompare(b[1]));
-
-    return buildDict(function *() {
-        for (const [key, display] of flags) {
-            yield [key, display];
-        }
-    });
-};
 
 const postCssPlugins: PostcssPlugin[] = [
     autoprefixer(),
@@ -234,10 +193,6 @@ const nuxtConfig: NuxtConfig = {
         config: {
             environment: process.env.NODE_ENV === 'production' ? config.locale : process.env.NODE_ENV!,
             attachStacktrace: true,
-            initialScope(scope) {
-                scope.setTag('locale', process.env.LOCALE);
-                return scope;
-            },
             beforeSend(event) {
                 const denyUrls = [
                     'chrome-extension://',
@@ -363,33 +318,18 @@ const nuxtConfig: NuxtConfig = {
         transpile: ['markdown-it'],
     },
     env: {
-        ENV: process.env.ENV!,
         BASE_URL: process.env.BASE_URL!,
         HOME_URL: process.env.HOME_URL || 'https://pronouns.page',
-        TITLE: title,
         PUBLIC_KEY: fs.readFileSync(`${__dirname}/keys/public.pem`).toString(),
-        // @ts-expect-error: Nuxt checks for string, but object works fine
-        CONFIG: config,
-        LOCALE: config.locale,
-        // @ts-expect-error: Nuxt checks for string, but object works fine
-        LOCALES: locales,
-        // @ts-expect-error: Nuxt checks for string, but object works fine
-        FLAGS: buildFlags(),
-        // @ts-expect-error: Nuxt checks for string, but string[] works fine
-        FLAGS_ASTERISK: ['Heteroromantic', 'Heterosexual', 'Monoamorous', 'Monogamous', 'Cis Ally', 'Straight Ally'],
         BUCKET: `https://${process.env.AWS_S3_BUCKET}.s3-${process.env.AWS_REGION}.amazonaws.com`,
         CLOUDFRONT: process.env.CLOUDFRONT!,
-        STATS_FILE: process.env.STATS_FILE!,
         TURNSTILE_SITEKEY: process.env.TURNSTILE_SITEKEY!,
         ALL_LOCALES_URLS: process.env.ALL_LOCALES_URLS,
         LOGO: logo,
-        // @ts-expect-error: Nuxt checks for string, but number works fine
-        MIN_AGE: config.ageLimit || 13,
         JSONS: JSON.stringify(jsons),
         PLAUSIBLE_API_HOST: process.env.PLAUSIBLE_API_HOST!,
         HEARTBEAT_LINK: process.env.HEARTBEAT_LINK!,
         VERSION: version!,
-        KEYWORDS: keywords,
     },
     serverMiddleware: [
         '~/server/no-ssr.ts',

@@ -254,6 +254,7 @@
 
 <script>
 import { longtimeCookieSetting } from '../src/cookieSettings.ts';
+import { buildFlags } from '../src/flags.ts';
 import { head, sleep } from '../src/helpers.ts';
 import opinions from '../src/opinions.ts';
 import mainPronoun from '../plugins/mainPronoun.ts';
@@ -261,7 +262,7 @@ import mainPronoun from '../plugins/mainPronoun.ts';
 export default mainPronoun.extend({
     async asyncData({ app, route }) {
         return {
-            user: await app.$axios.$get(`/profile/get/${encodeURIComponent(route.params.pathMatch)}?version=2&props=pronouns,flags,opinions&lprops[${app.context.env.LOCALE}]=all`),
+            user: await app.$axios.$get(`/profile/get/${encodeURIComponent(route.params.pathMatch)}?version=2&props=pronouns,flags,opinions&lprops[${app.$config.locale}]=all`),
         };
     },
     data() {
@@ -278,22 +279,16 @@ export default mainPronoun.extend({
         };
     },
     head() {
+        const flags = buildFlags(this.$config.locale);
         return head({
             title: `@${this.username}`,
             description: this.profile ? this.profile.description : null,
             banner: `api/banner/@${this.username}.png`,
             noindex: true,
             keywords: this.profile
-                ? this.profile.flags.map((flag) => {
-                    const flagName = process.env.FLAGS[flag];
-                    return flag.startsWith('-')
-                        ? flagName
-                        : this.mainPronoun
-                            ? this.mainPronoun.format(this.$t(`flags.${flagName.replace(/ /g, '_').replace(/'/g, '*')}`, {}, false) || flagName)
-                            : flagName;
-                })
+                ? this.profile.flags.map((flag) => this.$translateForPronoun(flags[flag].display, this.mainPronoun))
                 : undefined,
-        });
+        }, this.$translator);
     },
     computed: {
         profile() {

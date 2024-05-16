@@ -1,5 +1,5 @@
 <template>
-    <Page>
+    <Page v-if="$config.workshops?.enabled">
         <h2>
             <Icon v="chalkboard-teacher" />
             <T>workshops.headerLong</T>
@@ -24,14 +24,15 @@
     </Page>
 </template>
 
-<script>
+<script lang="ts">
+import Vue from 'vue';
 import { head } from '../src/helpers.ts';
 
-export default {
+export default Vue.extend({
     head() {
         return head({
             title: this.$t('workshops.headerLong'),
-        });
+        }, this.$translator);
     },
-};
+});
 </script>

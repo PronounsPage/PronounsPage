@@ -28,7 +28,7 @@
 
 <script lang="ts">
 import Vue from 'vue';
-import { pronouns } from '../src/data.js';
+import { pronouns } from '../src/data.ts';
 import { getPronoun } from '../src/buildPronoun.ts';
 import type { PropType } from 'vue';
 import type { Source } from '../src/classes.ts';

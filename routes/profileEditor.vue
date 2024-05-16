@@ -174,12 +174,12 @@
                         <p class="small text-muted mb-0">
                             <T>profile.flagsInfo</T>
                         </p>
-                        <ButtonList v-slot="s" v-model="flags" :options="allFlags">
+                        <ButtonList v-slot="s" v-model="flags" :options="allFlagsOptions">
                             <Flag
                                 :name="s.desc.split('|')[0]"
                                 :alt="s.desc.split('|')[1]"
                                 :img="`/flags/${s.v}.png`"
-                                :asterisk="flagsAsterisk.includes(s.v)"
+                                :asterisk="allFlags[s.v].asterisk"
                             />
                         </ButtonList>
                         <PropagateCheckbox v-if="otherProfiles > 0" field="flags" :before="beforeChanges.flags" :after="flags" @change="propagateChanged" />
@@ -369,16 +369,18 @@
 </template>
 
 <script lang="ts">
-import { head, buildList, buildDict, isValidLink } from '../src/helpers.ts';
-import { pronouns, pronounLibrary } from '../src/data.js';
+import { head, buildList, isValidLink } from '../src/helpers.ts';
+import { pronouns, pronounLibrary } from '../src/data.ts';
 import { buildPronoun } from '../src/buildPronoun.ts';
+import { buildFlags } from '../src/flags.ts';
 import link from '../plugins/link.ts';
-import { minBirthdate, maxBirthdate, formatDate, parseDate } from '../src/birthdate.js';
+import { birthdateRange, formatDate, parseDate } from '../src/birthdate.ts';
 import opinions from '../src/opinions.ts';
 import { calendar } from '../src/calendar/calendar.js';
 import type { Config } from '../locale/config.ts';
 import type { Translator } from '../src/translator.js';
 import type { Pronoun } from '../src/classes.ts';
+import type { Flag } from '../src/flags.ts';
 import type { Opinion } from '../src/opinions.ts';
 import type { Profile, WordCategory } from '../src/profile.ts';
 
@@ -440,7 +442,6 @@ const opinionsToForm = (
 
 const buildProfile = (
     profiles: Record<string, Profile>,
-    currentLocale: string,
     config: Config,
     translator: Translator,
 ): ProfileFormValue => {
@@ -449,7 +450,7 @@ const buildProfile = (
         if (!profiles.hasOwnProperty(locale)) {
             continue;
         }
-        if (locale === currentLocale) {
+        if (locale === config.locale) {
             const profile = profiles[locale];
             return {
                 names: profile.names,
@@ -550,29 +551,23 @@ export default link.extend({
             return {};
         }
 
-        const currentLocale = app.context.env.LOCALE;
-
-        const profiles = (await app.$axios.$get(`/profile/get/${encodeURIComponent(store.state.user.username)}?version=2&props=flags,pronouns,names,age,timezone,links,customFlags,team,opinions,circle&lprops[${currentLocale}]=all`, { headers: {
+        const profiles = (await app.$axios.$get(`/profile/get/${encodeURIComponent(store.state.user.username)}?version=2&props=flags,pronouns,names,age,timezone,links,customFlags,team,opinions,circle&lprops[${app.$config.locale}]=all`, { headers: {
             authorization: `Bearer ${store.state.token}`,
         } })).profiles;
 
-        const profile = buildProfile(profiles, currentLocale, app.$config, app.$translator);
+        const profile = buildProfile(profiles, app.$config, app.$translator);
 
         return {
             ...profile,
             beforeChanges: JSON.parse(JSON.stringify(profile)),
-            otherProfiles: Object.keys(profiles).filter((l) => l !== app.context.env.LOCALE).length,
+            otherProfiles: Object.keys(profiles).filter((locale) => locale !== app.$config.locale).length,
         };
     },
     data() {
         return {
             saving: false,
-            disabledDates: {
-                to: minBirthdate,
-                from: maxBirthdate,
-            },
+            disabledDates: birthdateRange(this.$config),
             propagate: [] as string[],
-            flagsAsterisk: process.env.FLAGS_ASTERISK!,
             defaultOpinions: opinionsToForm(opinions, this.$translator),
             isValidLink,
             year: calendar.getCurrentYear(),
@@ -581,14 +576,14 @@ export default link.extend({
     head() {
         return head({
             title: this.$t('profile.editor.header'),
-        });
+        }, this.$translator);
     },
     computed: {
         mainPronoun(): Pronoun | null {
             if (!this.$config.profile.editorEnabled || !this.$config.profile.flags?.defaultPronoun) {
                 return null;
             }
-            let mainPronoun = buildPronoun(pronouns, this.$config.profile.flags?.defaultPronoun, this.$translator);
+            let mainPronoun = buildPronoun(pronouns, this.$config.profile.flags?.defaultPronoun, this.$config, this.$translator);
             let mainOpinion = -1;
             for (const { value: pronoun, opinion } of this.pronouns) {
                 const opinionValue = opinions[opinion]?.value || 0;
@@ -603,24 +598,15 @@ export default link.extend({
 
             return mainPronoun;
         },
-        allFlags(): Record<string, string> {
-            const that = this;
-            const flags = buildList(function*() {
-                for (const [key, flag] of Object.entries(process.env.FLAGS as unknown as Record<string, string>)) {
-                    yield [
-                        key,
-                        `${key.startsWith('-') ? flag : that.$translateForPronoun(flag, that.mainPronoun)}|${flag}`,
-                    ];
-                }
+        allFlags(): Record<string, Flag> {
+            return buildFlags(this.$config.locale);
+        },
+        allFlagsOptions(): Record<string, string> {
+            const entries = Object.entries(this.allFlags).map(([flagName, flag]) => {
+                return [flagName, `${this.$translateForPronoun(flag.display, this.mainPronoun)}|${flag.display}`];
             });
-
-            flags.sort((a, b) => a[1].localeCompare(b[1]));
-
-            return buildDict(function *() {
-                for (const [key, display] of flags) {
-                    yield [key, display];
-                }
-            });
+            entries.sort((a, b) => a[1].localeCompare(b[1]));
+            return Object.fromEntries(entries);
         },
     },
     mounted() {
@@ -679,7 +665,7 @@ export default link.extend({
             }
         },
         normaliseAndBuildPronoun(pronoun: string): Pronoun | null {
-            return buildPronoun(pronouns, this.normalisePronoun(pronoun), this.$translator);
+            return buildPronoun(pronouns, this.normalisePronoun(pronoun), this.$config, this.$translator);
         },
         validatePronoun(pronoun: string): string | null {
             const normalisedPronoun = this.normalisePronoun(pronoun);
@@ -689,7 +675,7 @@ export default link.extend({
             return this.validateAnyPronoun(normalisedPronoun) ||
                     this.$config.pronouns.null && this.$config.pronouns.null.routes && this.$config.pronouns.null.routes.includes(normalisedPronoun) ||
                     this.$config.pronouns.mirror && this.$config.pronouns.mirror.route === normalisedPronoun ||
-                    buildPronoun(pronouns, normalisedPronoun, this.$translator)
+                    buildPronoun(pronouns, normalisedPronoun, this.$config, this.$translator)
                 ? null
                 : 'profile.pronounsNotFound';
         },

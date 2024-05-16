@@ -175,7 +175,7 @@
 
 <script lang="ts">
 import Vue from 'vue';
-import { pronounLibrary } from '../src/data.js';
+import { pronounLibrary } from '../src/data.ts';
 import type { PronounLibrary } from '../src/classes.ts';
 import { Source } from '../src/classes.ts';
 
