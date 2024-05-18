@@ -12,8 +12,8 @@
 
 <script lang="ts">
 import Vue from 'vue';
-import { Day } from '../src/calendar/helpers.js';
-import { calendar } from '../src/calendar/calendar.js';
+import { Day } from '../src/calendar/helpers.ts';
+import { calendar } from '../src/calendar/calendar.ts';
 import { ImmutableArray } from '../src/helpers.ts';
 
 interface Data {
@@ -50,7 +50,7 @@ export default Vue.extend({
     },
     methods: {
         selectFlag(): string | null {
-            const events = calendar.getCurrentYear().eventsByDate[(this.d || this.day).toString()];
+            const events = calendar.getCurrentYear()!.eventsByDate[(this.d || this.day).toString()];
             if (!events) {
                 return null;
             }

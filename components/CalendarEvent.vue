@@ -39,7 +39,7 @@
 
 <script lang="ts">
 import Vue from 'vue';
-import { Event, EventLevel } from '../src/calendar/helpers.js';
+import { Event, EventLevel } from '../src/calendar/helpers.ts';
 import type { Day } from '../src/calendar/helpers.js';
 
 export default Vue.extend({

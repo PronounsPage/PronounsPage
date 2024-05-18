@@ -376,7 +376,7 @@ import { buildFlags } from '../src/flags.ts';
 import link from '../plugins/link.ts';
 import { birthdateRange, formatDate, parseDate } from '../src/birthdate.ts';
 import opinions from '../src/opinions.ts';
-import { calendar } from '../src/calendar/calendar.js';
+import { calendar } from '../src/calendar/calendar.ts';
 import type { Config } from '../locale/config.ts';
 import type { Translator } from '../src/translator.js';
 import type { Pronoun } from '../src/classes.ts';

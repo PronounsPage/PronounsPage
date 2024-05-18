@@ -1,6 +1,6 @@
 <template>
     <component :is="basic ? 'div' : 'Page'" v-if="$config.calendar?.enabled">
-        <div v-if="year.eventsByDate[day.toString()] || basic" :class="basic ? 'py-5' : ''">
+        <div v-if="year && year.eventsByDate[day.toString()] || basic" :class="basic ? 'py-5' : ''">
             <CommunityNav v-if="!basic" />
 
             <h2 class="d-flex justify-content-between">
@@ -32,8 +32,9 @@
                             <DateWords :day="day" />
                         </h3>
                         <ul class="list-unstyled mb-0">
+                            <!-- @vue-ignore -->
                             <li v-for="event in year.eventsByDate[day.toString()]" class="mb-2">
-                                <CalendarEvent :key="event.name" :event="event" :year="year.year" ics />
+                                <CalendarEvent :key="event.name" :event="event" :year="/* @ts-ignore */ year.year" ics />
                             </li>
                         </ul>
                     </div>
@@ -59,8 +60,8 @@
 <script lang="ts">
 import Vue from 'vue';
 import { head } from '../src/helpers.ts';
-import { calendar } from '../src/calendar/calendar.js';
-import { Day } from '../src/calendar/helpers.js';
+import { calendar } from '../src/calendar/calendar.ts';
+import { Day } from '../src/calendar/helpers.ts';
 
 export default Vue.extend({
     layout({ route }) {
@@ -68,9 +69,9 @@ export default Vue.extend({
     },
     data() {
         const day = new Day(
-            this.$route.params.year,
-            this.$route.params.month,
-            this.$route.params.day,
+            parseInt(this.$route.params.year),
+            parseInt(this.$route.params.month),
+            parseInt(this.$route.params.day),
         );
 
         return {

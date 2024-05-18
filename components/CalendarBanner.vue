@@ -24,19 +24,20 @@
     </section>
 </template>
 
-<script>
-import { calendar } from '../src/calendar/calendar.js';
-import { Day } from '../src/calendar/helpers.js';
+<script lang="ts">
+import Vue from 'vue';
+import { calendar } from '../src/calendar/calendar.ts';
+import { Day } from '../src/calendar/helpers.ts';
 
-export default {
+export default Vue.extend({
     props: {
-        day: { default: () => Day.today() },
+        day: { default: () => Day.today(), type: Day },
         link: { type: Boolean },
     },
     data() {
         return {
-            events: calendar.getCurrentYear().eventsByDate[this.day.toString()],
+            events: calendar.getCurrentYear()!.eventsByDate[this.day.toString()],
         };
     },
-};
+});
 </script>

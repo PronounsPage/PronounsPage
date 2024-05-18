@@ -3,6 +3,7 @@
         <div v-for="columnEventObjects in eventObjectsColumns" class="col-md-6">
             <ul class="list-unstyled small">
                 <li v-for="event in columnEventObjects" :key="event.name" class="mb-2">
+                    <!-- @vue-ignore -->
                     <CalendarEvent
                         :event="event"
                         :year="year.year"
@@ -21,21 +22,24 @@
     </div>
 </template>
 
-<script>
-import { Calendar } from '../src/calendar/helpers.js';
+<script lang="ts">
+import Vue from 'vue';
+import type { PropType } from 'vue';
+import { Calendar, Year } from '../src/calendar/helpers.ts';
+import type { Event, CustomEvent } from '../src/calendar/helpers.ts';
 
-export default {
+export default Vue.extend({
     props: {
-        year: { required: true },
-        events: { required: true },
+        year: { required: true, type: Year },
+        events: { required: true, type: Array as PropType<(string | CustomEvent)[]> },
         removeButton: { type: Boolean },
-        maxitems: { default: null },
+        maxitems: { default: null, type: Number as PropType<number | null> },
     },
     computed: {
-        eventObjects() {
+        eventObjects(): Event[] {
             return Calendar.generatePersonalCalendarEvents(this.events, this.year);
         },
-        eventObjectsColumns() {
+        eventObjectsColumns(): Event[][] {
             if (this.eventObjects.length < 8) {
                 return [this.eventObjects];
             }
@@ -48,5 +52,5 @@ export default {
             ];
         },
     },
-};
+});
 </script>

@@ -1,4 +1,4 @@
-import { Event, day, week, month, dayYear, EventLevel, Day } from '../../../src/calendar/helpers.js';
+import { Event, day, week, month, dayYear, EventLevel, Day } from '../../../src/calendar/helpers.ts';
 
 export default [
     // --- months ---
@@ -42,14 +42,14 @@ export default [
 
     // Nov 24 - Dec 1
     new Event('Semaine de sensibilité à l\'épidémie de sida (Canada)', '_red-ribbon', 11, function* (monthDays) {
-        let lastDay = null;
+        let lastDay: Day | null = null;
         for (const d of monthDays) {
             if (d.day >= 24) {
                 yield d;
             }
             lastDay = d;
         }
-        yield new Day(lastDay.year, 12, 1);
+        yield new Day(lastDay!.year, 12, 1);
     }, EventLevel.Week, ['aids']),
 
     // one-off events

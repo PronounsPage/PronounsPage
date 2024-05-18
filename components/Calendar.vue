@@ -1,5 +1,5 @@
 <template>
-    <div class="calendar">
+    <div v-if="$config.calendar?.enabled" class="calendar">
         <div v-for="i in (startingDayOfWeek - 1)" :key="i"></div>
         <component
             :is="tooltips || getDayClass(d) === 'day' ? 'div' : 'nuxt-link'"
@@ -41,17 +41,24 @@
     </div>
 </template>
 
-<script>
-import { Day, iterateMonth, EventLevel } from '../src/calendar/helpers.js';
+<script lang="ts">
+import Vue from 'vue';
+import type { PropType } from 'vue';
+import { Day, iterateMonth, EventLevel, Year } from '../src/calendar/helpers.ts';
 
-export default {
+interface Data {
+    iterateMonth: typeof iterateMonth;
+    selectedDay: Day | null;
+}
+
+export default Vue.extend({
     props: {
-        year: { required: true },
-        month: { required: true },
-        mark: { },
+        year: { required: true, type: Year },
+        month: { required: true, type: Number },
+        mark: { default: null, type: Day as PropType<Day | null> },
         tooltips: { type: Boolean },
     },
-    data() {
+    data(): Data {
         return {
             iterateMonth,
             selectedDay: null,
@@ -63,7 +70,7 @@ export default {
         },
     },
     mounted() {
-        this.$eventHub.$on('calendar-select', (selectedDay) => {
+        this.$eventHub.$on('calendar-select', (selectedDay: Day) => {
             if (this.selectedDay && !this.selectedDay.equals(selectedDay)) {
                 this.selectedDay = null;
             }
@@ -80,7 +87,7 @@ export default {
         }
     },
     methods: {
-        getDayClass(d) {
+        getDayClass(d: Day): string {
             if (this.year.eventsByDate[d.toString()] === undefined) {
                 return 'day';
             }
@@ -94,19 +101,19 @@ export default {
 
             return `day day-event day-event-${maxLevel}`;
         },
-        getDayFlag(d) {
+        getDayFlag(d: Day): string | null {
             for (const event of (this.year.eventsByDate[d.toString()] || []).filter((e) => e.level === EventLevel.Day && e.flag)) {
                 return `/flags/${event.flag}.png`;
             }
             return null;
         },
-        documentClicked() {
+        documentClicked(): void {
             if (this.selectedDay) {
                 this.selectedDay = null;
                 this.$eventHub.$emit('calendar-select', this.selectedDay);
             }
         },
-        selectDay(d) {
+        selectDay(d: Day): void {
             if (!this.tooltips) {
                 return;
             }
@@ -118,7 +125,7 @@ export default {
             this.$eventHub.$emit('calendar-select', this.selectedDay);
         },
     },
-};
+});
 </script>
 
 <style lang="scss" scoped>

@@ -129,7 +129,7 @@ import type { TermsEntryRaw } from '../src/classes.ts';
 import { TermsEntry } from '../src/classes.ts';
 import { buildDict, clearUrl, clearLinkedText } from '../src/helpers.ts';
 import hash from '../plugins/hash.ts';
-import { calendar } from '../src/calendar/calendar.js';
+import { calendar } from '../src/calendar/calendar.ts';
 import type TermsSubmitForm from './TermsSubmitForm.vue';
 import type Table from './Table.vue';
 
@@ -148,7 +148,7 @@ export default hash.extend({
             filter: '',
             entriesRaw: undefined as TermsEntryRaw[] | undefined,
             clearUrl,
-            year: calendar.getCurrentYear(),
+            year: calendar.getCurrentYear()!,
         };
     },
     computed: {

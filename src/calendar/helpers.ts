@@ -1,54 +1,60 @@
 import md5 from 'js-md5';
 import { v5 as uuid5 } from 'uuid';
 import nepali from 'nepali-calendar-js';
+import type { Translations } from '../../locale/translations.ts';
 
 export class Day {
-    constructor(year, month, day, dayOfWeek) {
-        this.year = parseInt(year);
-        this.month = parseInt(month);
-        this.day = parseInt(day);
-        this.dayOfWeek = dayOfWeek ? parseInt(dayOfWeek) : new Date(this.year, this.month - 1, this.day).getDay() || 7;
+    year: number;
+    month: number;
+    day: number;
+    dayOfWeek: number;
+
+    constructor(year: number, month: number, day: number, dayOfWeek?: number | null) {
+        this.year = year;
+        this.month = month;
+        this.day = day;
+        this.dayOfWeek = dayOfWeek ? dayOfWeek : new Date(this.year, this.month - 1, this.day).getDay() || 7;
     }
 
-    static fromDate(date) {
+    static fromDate(date: Date): Day {
         return new Day(date.getFullYear(), date.getMonth() + 1, date.getDate());
     }
 
-    static today() {
+    static today(): Day {
         return Day.fromDate(new Date());
     }
 
-    toDate() {
+    toDate(): Date {
         return new Date(this.year, this.month - 1, this.day);
     }
 
-    equals(other) {
-        return other && this.year === other.year && this.month === other.month && this.day === other.day;
+    equals(other: Day | null): boolean {
+        return !!other && this.year === other.year && this.month === other.month && this.day === other.day;
     }
 
-    toString() {
+    toString(): string {
         return `${this.year}-${this.month.toString().padStart(2, '0')}-${this.day.toString().padStart(2, '0')}`;
     }
 
     // for comparisons
-    toInt() {
+    toInt(): number {
         return parseInt(`${this.year}${this.month.toString().padStart(2, '0')}${this.day.toString().padStart(2, '0')}`);
     }
 
-    next() {
+    next(): Day {
         const d = this.toDate();
         d.setDate(d.getDate() + 1);
         return Day.fromDate(d);
     }
 
-    prev() {
+    prev(): Day {
         const d = this.toDate();
         d.setDate(d.getDate() - 1);
         return Day.fromDate(d);
     }
 }
 
-export function* iterateMonth(year, month) {
+export function* iterateMonth(year: number, month: number): Generator<Day, void> {
     for (let day = 1; day <= 31; day++) {
         const d = new Date(year, month - 1, day);
         if (d.getDate() !== day) {
@@ -64,10 +70,33 @@ export const EventLevel = {
     Nameday: 2,
     Day: 3,
     CustomDay: 4,
-};
+} as const;
+
+type EventLevelValue = typeof EventLevel[keyof typeof EventLevel];
 
 export class Event {
-    constructor(name, flag, month, generator, level, terms = [], timeDescription = null, localCalendar = null, yearCondition = null) {
+    name: string;
+    flag: string | null;
+    month: number;
+    generator: (monthDays: Generator<Day, void>) => Generator<Day, void>;
+    level: EventLevelValue;
+    terms: string[];
+    timeDescription: string | null;
+    localCalendar: string | null;
+    yearCondition: ((year: number) => boolean) | null;
+    daysMemoise: Record<number, Day[]>;
+
+    constructor(
+        name: string,
+        flag: string | null,
+        month: number,
+        generator: (monthDays: Generator<Day, void>) => Generator<Day, void>,
+        level: EventLevelValue,
+        terms: string[] = [],
+        timeDescription: string | null = null,
+        localCalendar: string | null = null,
+        yearCondition: ((year: number) => boolean) | null = null,
+    ) {
         this.name = name;
         this.flag = flag;
         this.month = month;
@@ -80,9 +109,7 @@ export class Event {
         this.daysMemoise = {};
     }
 
-    getDays(year) {
-        year = parseInt(year);
-
+    getDays(year: number): Day[] {
         if (this.yearCondition && !this.yearCondition(year)) {
             return [];
         }
@@ -99,11 +126,11 @@ export class Event {
         return this.daysMemoise[year];
     }
 
-    length() {
+    length(): number {
         return [...this.getDays(2021)].length;
     }
 
-    getRange(year) {
+    getRange(year?: number): number | string {
         if (year === undefined) {
             year = Day.today().year;
         }
@@ -115,15 +142,23 @@ export class Event {
         return `${days[0].day} – ${days[days.length - 1].day}`;
     }
 
-    isFirstDay(day) {
+    isFirstDay(day: Day): boolean {
         return this.getDays(day.year)[0].equals(day);
     }
 
-    getUuid() {
+    getUuid(): string {
         return uuid5(`${process.env.BASE_URL}/calendar/event/${this.name}`, uuid5.URL);
     }
 
-    toIcs(year, translations, fallbackTranslations, clearLinkedText, sequence = 1, onlyFirstDays = false, calNameExtra = '') {
+    toIcs(
+        year: number,
+        translations: Translations,
+        fallbackTranslations: Translations,
+        clearLinkedText: (text: string, quotes?: boolean) => string,
+        sequence: number = 1,
+        onlyFirstDays: boolean = false,
+        calNameExtra: string = '',
+    ) {
         const days = this.getDays(year);
         if (!days.length) {
             return null;
@@ -157,7 +192,7 @@ export class Event {
         };
     }
 
-    static fromCustom(customSettings) {
+    static fromCustom(customSettings: CustomEvent): Event {
         return new Event(
             customSettings.name,
             null,
@@ -168,8 +203,20 @@ export class Event {
     }
 }
 
-class NepaliDay extends Day {
-    constructor(gYear, gMonth, gDay, gDayOfWeek, nYear, nMonth, nDay) {
+export class NepaliDay extends Day {
+    nYear: number;
+    nMonth: number;
+    nDay: number;
+
+    constructor(
+        gYear: number,
+        gMonth: number,
+        gDay: number,
+        gDayOfWeek: number | null,
+        nYear: number,
+        nMonth: number,
+        nDay: number,
+    ) {
         super(gYear, gMonth, gDay, gDayOfWeek);
         this.nYear = nYear;
         this.nMonth = nMonth;
@@ -178,9 +225,7 @@ class NepaliDay extends Day {
 }
 
 export class NepaliEvent extends Event {
-    getDays(year) {
-        year = parseInt(year);
-
+    getDays(year: number): Day[] {
         if (this.daysMemoise === undefined) {
             // shouldn't happen, but somehow does, but only on prod?
             this.daysMemoise = {};
@@ -193,7 +238,7 @@ export class NepaliEvent extends Event {
         return this.daysMemoise[year];
     }
 
-    *_iterateNepaliMonth(gYear, nMonth) {
+    *_iterateNepaliMonth(gYear: number, nMonth: number): Generator<NepaliDay, void> {
         for (const possibleYearOffset of [56, 57]) {
             const daysInMonth = nepali.nepaliMonthLength(gYear + possibleYearOffset, nMonth);
             for (let nDay = 1; nDay <= daysInMonth; nDay++) {
@@ -206,8 +251,8 @@ export class NepaliEvent extends Event {
     }
 }
 
-export function day(dayOfMonth) {
-    function *internal(monthDays) {
+export function day(dayOfMonth: number): (monthDays: Generator<Day, void>) => Generator<Day, void> {
+    function *internal(monthDays: Generator<Day, void>): Generator<Day, void> {
         for (const d of monthDays) {
             if (d.day === dayOfMonth) {
                 yield d;
@@ -218,14 +263,16 @@ export function day(dayOfMonth) {
     return internal;
 }
 
-export function* month(monthDays) {
+export function* month(monthDays: Generator<Day, void>): Generator<Day, void> {
     for (const d of monthDays) {
         yield d;
     }
 }
 
-export function week(generator) {
-    function *internal(monthDays) {
+export function week(
+    generator: (monthDays: Generator<Day, void>) => Generator<Day, void>,
+): (monthDays: Generator<Day, void>) => Generator<Day, void> {
+    function *internal(monthDays: Generator<Day, void>): Generator<Day, void> {
         let count = 0;
         for (const d of generator(monthDays)) {
             yield d;
@@ -239,8 +286,8 @@ export function week(generator) {
     return internal;
 }
 
-export function weekStarting(start) {
-    function *internal(monthDays) {
+export function weekStarting(start: number): (monthDays: Generator<Day, void>) => Generator<Day, void> {
+    function *internal(monthDays: Generator<Day, void>): Generator<Day, void> {
         let count = 0;
         for (const d of monthDays) {
             if (d.day >= start && count < 7) {
@@ -253,8 +300,8 @@ export function weekStarting(start) {
     return internal;
 }
 
-export function dayYear(day, year) {
-    function *internal(monthDays) {
+export function dayYear(day: number, year: number): (monthDays: Generator<Day, void>) => Generator<Day, void> {
+    function *internal(monthDays: Generator<Day, void>): Generator<Day, void> {
         for (const d of monthDays) {
             if (d.day === day && d.year === year) {
                 yield d;
@@ -265,8 +312,28 @@ export function dayYear(day, year) {
     return internal;
 }
 
+export interface CustomEvent {
+    month: number;
+    day: number;
+    name: string;
+    comment: string;
+}
+
+export interface MiastamaszerujaceEvent {
+    name: string;
+    date: Day;
+    link: string | null;
+}
+
 export class Year {
-    constructor(year, events) {
+    year: number;
+    events: Event[];
+    eventsByDate: Record<string, Event[]>;
+    eventsByTerm: Record<string, Event[]>;
+    eventsByUuid: Record<string, Event>;
+    eventsByName: Record<string, Event>;
+
+    constructor(year: number, events: Event[]) {
         this.year = year;
         this.events = events;
 
@@ -316,21 +383,25 @@ export class Year {
         }
     }
 
-    isCurrent() {
+    isCurrent(): boolean {
         return this.year === Day.today().year;
     }
 }
 
 export class Calendar {
-    constructor(events, minYear = 0, maxYear = 9999) {
+    _events: Event[];
+    _minYear: number;
+    _maxYear: number;
+    _years: Record<number, Year>;
+
+    constructor(events: Event[], minYear: number = 0, maxYear: number = 9999) {
         this._events = events;
         this._minYear = minYear;
         this._maxYear = maxYear;
         this._years = {};
     }
 
-    getYear(year) {
-        year = parseInt(year);
+    getYear(year: number): Year | null {
         if (year < this._minYear || year > this._maxYear || Number.isNaN(year)) {
             return null;
         }
@@ -342,18 +413,18 @@ export class Calendar {
         return this._years[year];
     }
 
-    getCurrentYear() {
+    getCurrentYear(): Year | null {
         return this.getYear(Day.today().year);
     }
 
-    *getAllYears() {
+    *getAllYears(): Generator<Year, void> {
         for (let y = this._minYear; y <= this._maxYear; y++) {
-            yield this.getYear(y);
+            yield this.getYear(y)!;
         }
     }
 
-    buildSummary() {
-        const summary = {};
+    buildSummary(): Record<string, string> {
+        const summary: Record<string, string> = {};
         for (const year of this.getAllYears()) {
             for (let month = 1; month <= 12; month++) {
                 for (const day of iterateMonth(year.year, month)) {
@@ -368,7 +439,7 @@ export class Calendar {
         return summary;
     }
 
-    static generatePersonalCalendarEvents(events, year) {
+    static generatePersonalCalendarEvents(events: (string | CustomEvent)[], year: Year): Event[] {
         return [...new Set(events)]
             .map((event) => typeof event === 'string'
                 ? year.eventsByName[event]

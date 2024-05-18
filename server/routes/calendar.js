@@ -2,9 +2,9 @@ import { Router } from 'express';
 import * as Sentry from '@sentry/node';
 import { handleErrorAsync, clearLinkedText } from '../../src/helpers.ts';
 import { createEvents } from 'ics';
-import { calendar } from '../../src/calendar/calendar.js';
+import { calendar } from '../../src/calendar/calendar.ts';
 import { loadSuml, loadSumlFromBase } from '../loader.ts';
-import { Calendar, Day } from '../../src/calendar/helpers.js';
+import { Calendar, Day } from '../../src/calendar/helpers.ts';
 import SQL from 'sql-template-strings';
 import { normalise } from './user.js';
 
@@ -162,7 +162,7 @@ router.get(generateURIEncodedPathAlternative(`${routeBase}-@:username.ics`), han
 }));
 
 router.get(`${routeBase}-:year-:uuid.ics`, handleErrorAsync(async (req, res) => {
-    const year = calendar.getYear(req.params.year);
+    const year = calendar.getYear(parseInt(req.params.year));
     if (!year) {
         return res.status(404).json({ error: 'Not found' });
     }
@@ -171,7 +171,7 @@ router.get(`${routeBase}-:year-:uuid.ics`, handleErrorAsync(async (req, res) => 
 }));
 
 router.get(`${routeBase}-:year.ics`, handleErrorAsync(async (req, res) => {
-    const year = calendar.getYear(req.params.year);
+    const year = calendar.getYear(parseInt(req.params.year));
     if (!year) {
         return res.status(404).json({ error: 'Not found' });
     }

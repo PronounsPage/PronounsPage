@@ -1,5 +1,5 @@
 <template>
-    <div ref="wrapper" :class="['lightbox-wrapper', currentUrl === null ? 'd-none' : '']" @click.self="hide">
+    <div ref="wrapper" :class="['lightbox-wrapper', currentUrl === undefined ? 'd-none' : '']" @click.self="hide">
         <div ref="inner" :class="['lightbox-inner', 'align-items-center']" @click.self="hide">
             <img ref="image" class="lightbox-image" :src="currentUrl">
         </div>
@@ -9,12 +9,27 @@
     </div>
 </template>
 
-<script>
-export default {
-    data() {
+<script lang="ts">
+import Vue from 'vue';
+
+interface Data {
+    currentUrl: string | undefined;
+}
+
+interface Refs {
+    inner: HTMLDataElement;
+}
+
+export default Vue.extend({
+    data(): Data {
         return {
-            currentUrl: null,
+            currentUrl: undefined,
         };
+    },
+    computed: {
+        $tRefs(): Refs {
+            return this.$refs as unknown as Refs;
+        },
     },
     mounted() {
         this.$eventHub.$on('lightbox', this.show);
@@ -33,16 +48,16 @@ export default {
         });
     },
     methods: {
-        show(url) {
+        show(url: string): void {
             this.currentUrl = url;
-            this.$refs.inner.focus();
+            this.$tRefs.inner.focus();
         },
-        hide() {
-            this.currentUrl = null;
-            this.$refs.inner.blur();
+        hide(): void {
+            this.currentUrl = undefined;
+            this.$tRefs.inner.blur();
         },
     },
-};
+});
 </script>
 
 <style lang="scss" scoped>

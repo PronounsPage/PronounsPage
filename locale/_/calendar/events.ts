@@ -1,4 +1,4 @@
-import { Event, Day, day, week, month, EventLevel, weekStarting, dayYear } from '../../../src/calendar/helpers.js';
+import { Event, Day, day, week, month, EventLevel, weekStarting, dayYear } from '../../../src/calendar/helpers.ts';
 
 export default [
     // --- months ---
@@ -231,8 +231,8 @@ export default [
 
     // Mon-Fri in the last week of March
     new Event('health_week', 'LGBTQ', 3, week(function* (monthDays) {
-        let prevBuffer = [];
-        let buffer = [];
+        let prevBuffer: Day[] = [];
+        let buffer: Day[] = [];
         for (const d of monthDays) {
             if (d.dayOfWeek <= 5) {
                 buffer.push(d);
@@ -283,7 +283,7 @@ export default [
 
     // third week of February
     new Event('black_queer_week', 'Progress Pride', 2, week(function* (monthDays) {
-        const weeks = [];
+        const weeks: Day[][] = [];
         for (const d of monthDays) {
             if (d.dayOfWeek === 1) {
                 weeks.push([]);
@@ -337,8 +337,8 @@ export default [
 
     // last full week (Monday - Friday) in January
     new Event('transition_week', 'Transgender', 1, function* (monthDays) {
-        let lastFullWeek = [];
-        let currentWeek = [];
+        let lastFullWeek: Day[] = [];
+        let currentWeek: Day[] = [];
         for (const d of monthDays) {
             if (d.dayOfWeek === 1) {
                 lastFullWeek = currentWeek;
@@ -387,6 +387,26 @@ export default [
 
     new Event('equal_pay_day', '_hrc', 6, dayYear(16, 2021), EventLevel.Day),
     new Event('equal_pay_day', '_hrc', 6, dayYear(15, 2022), EventLevel.Day),
-    new Event('spring_testing_week', '_red-ribbon', 5, weekStarting(16, 2022), EventLevel.Week, ['aids']),
-    new Event('autumn_testing_week', '_red-ribbon', 11, weekStarting(21, 2022), EventLevel.Week, ['aids']),
+    new Event(
+        'spring_testing_week',
+        '_red-ribbon',
+        5,
+        weekStarting(16),
+        EventLevel.Week,
+        ['aids'],
+        null,
+        null,
+        (year) => year >= 2022,
+    ),
+    new Event(
+        'autumn_testing_week',
+        '_red-ribbon',
+        11,
+        weekStarting(21),
+        EventLevel.Week,
+        ['aids'],
+        null,
+        null,
+        (year) => year >= 2022,
+    ),
 ];
