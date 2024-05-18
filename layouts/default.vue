@@ -34,6 +34,7 @@
 </template>
 
 <script lang="ts">
+import { useCookie } from 'nuxt/app';
 import { defineComponent } from 'vue';
 import type { AxiosRequestConfig } from 'axios';
 import sorter from 'avris-sorter';
@@ -49,7 +50,6 @@ import useDark from '../composables/useDark.ts';
 type DialogueBox = InstanceType<typeof dialogueBox>;
 
 // no need to be super secure, just a sign that the page is not public
-const TESTER_PASSWORD_COOKIE_KEY = 'tester-password';
 const TESTER_PASSWORD_HASH = '82feeb96d60170e714df8fb062301e90';
 
 declare global {
@@ -76,14 +76,15 @@ declare module 'vue/types/vue' {
 export default defineComponent({
     setup() {
         useDark();
+        const testerPasswordCookie = useCookie('tester-password', longtimeCookieSetting);
         return {
             config: useConfig(),
+            testerPasswordCookie,
         };
     },
-    data(): { testerPassword: string, testerPasswordCookie: string } {
+    data(): { testerPassword: string } {
         return {
             testerPassword: '',
-            testerPasswordCookie: this.$cookies.get(TESTER_PASSWORD_COOKIE_KEY),
         };
     },
     computed: {
@@ -248,7 +249,6 @@ export default defineComponent({
             gtag('config', 'G-TDJEP12Q3M');
         },
         checkTesterPassword(): void {
-            this.$cookies.set(TESTER_PASSWORD_COOKIE_KEY, this.testerPassword, longtimeCookieSetting);
             this.testerPasswordCookie = this.testerPassword;
         },
     },

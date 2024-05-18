@@ -197,9 +197,11 @@ import { useMainStore } from '../store/index.ts';
 
 export default {
     setup() {
+        const translationModeVisibleCookie = useCookie('translationModeVisible', sessionCookieSetting);
         return {
             config: useConfig(),
             store: useMainStore(),
+            translationModeVisibleCookie,
         };
     },
     data() {
@@ -226,7 +228,7 @@ export default {
             }
             await this.$alert(this.$t('translationMode.welcome'));
             this.store.showTranslationMode();
-            this.$cookies.set('translationModeVisible', true, sessionCookieSetting);
+            this.translationModeVisibleCookie = 'true';
         },
         async toggleAds() {
             if (!this.$isGranted()) {

@@ -124,7 +124,6 @@ export default defineNuxtConfig({
             rules: config.redirects,
         }],
         '@nuxtjs/sentry',
-        'cookie-universal-nuxt',
         'vue-plausible',
     ],
     pwa: {

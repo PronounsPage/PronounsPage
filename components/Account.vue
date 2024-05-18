@@ -281,7 +281,7 @@
         <div>
             <iframe
                 v-for="domain in universalDomains"
-                :src="`${domain}/api/user/init-universal/${$cookies.get('token')}`"
+                :src="`${domain}/api/user/init-universal/${tokenCookie}`"
                 style="width: 1px; height: 1px; opacity: .01"
             >
             </iframe>
@@ -290,6 +290,7 @@
 </template>
 
 <script>
+import { useCookie } from 'nuxt/app';
 import { longtimeCookieSetting } from '../src/cookieSettings.ts';
 import { socialProviders } from '../src/socialProviders.ts';
 import { gravatar } from '../src/helpers.ts';
@@ -300,8 +301,15 @@ import { useMainStore } from '../store/index.ts';
 
 export default {
     setup() {
+        const tokenCookie = useCookie('token', longtimeCookieSetting);
+        const impersonatorCookie = useCookie('impersonator');
+        const termsUpdateDismissed3Cookie = useCookie('termsUpdateDismissed3', longtimeCookieSetting);
+
         return {
             config: useConfig(),
+            tokenCookie,
+            impersonatorCookie,
+            termsUpdateDismissed3Cookie,
         };
     },
     data() {
@@ -333,10 +341,8 @@ export default {
 
             logoutInProgress: false,
 
-            impersonationActive: !!this.$cookies.get('impersonator'),
-
             showTermsUpdate: new Date() < new Date(2023, 3, 6) &&
-                    !this.$cookies.get('termsUpdateDismissed3'),
+                    !this.termsUpdateDismissed3Cookie,
 
             socialLookup: this.$user().socialLookup,
         };
@@ -465,12 +471,12 @@ export default {
         },
         async stopImpersonation() {
             this.$removeToken(this.$user().username);
-            this.$cookies.set('token', this.$cookies.get('impersonator'), longtimeCookieSetting);
-            this.$cookies.remove('impersonator');
+            this.tokenCookie = this.impersonatorCookie;
+            this.impersonatorCookie = null;
             setTimeout(() => window.location.reload(), 300);
         },
         dismissTermsUpdate() {
-            this.$cookies.set('termsUpdateDismissed3', true, longtimeCookieSetting);
+            this.termsUpdateDismissed3Cookie = 'true';
             this.showTermsUpdate = false;
         },
         addBrackets(str) {
@@ -482,6 +488,9 @@ export default {
             'user',
             'accounts',
         ]),
+        impersonationActive() {
+            return !!this.impersonatorCookie;
+        },
         canChangeEmail() {
             return this.email && this.captchaToken;
         },

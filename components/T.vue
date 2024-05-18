@@ -21,8 +21,10 @@ export default {
         icon: {},
     },
     setup() {
+        const translationsCookie = useCookie('translations', sessionCookieSetting);
         return {
             store: useMainStore(),
+            translationsCookie,
         };
     },
     data() {
@@ -76,7 +78,7 @@ export default {
 
             if (newValue !== undefined) {
                 this.store.translate({ translator: this.$translator, key: this.key, newValue });
-                this.$cookies.set('translations', this.store.translationChanges, sessionCookieSetting);
+                this.translationsCookie = this.store.translationChanges;
             }
         },
     },

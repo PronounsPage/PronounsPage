@@ -1,5 +1,5 @@
 import type { JwtPayload } from 'jsonwebtoken';
-import { defineNuxtPlugin } from 'nuxt/app';
+import { defineNuxtPlugin, useCookie } from 'nuxt/app';
 import type { Pinia } from 'pinia';
 import { isGrantedForUser, parseUserJwt } from '../src/helpers.ts';
 import { longtimeCookieSetting } from '../src/cookieSettings.ts';
@@ -21,11 +21,11 @@ export default defineNuxtPlugin((nuxtApp) => {
     const config = useConfig();
     const store = useMainStore(nuxtApp.$pinia as Pinia);
 
-    const token = nuxtApp.$cookies.get('token');
-    if (token) {
-        store.setToken(token);
+    const tokenCookie = useCookie('token', longtimeCookieSetting);
+    if (tokenCookie.value) {
+        store.setToken(tokenCookie.value);
         if (!store.token) {
-            nuxtApp.$cookies.removeAll();
+            tokenCookie.value = null;
         }
     }
 
@@ -68,9 +68,9 @@ export default defineNuxtPlugin((nuxtApp) => {
             if (account.username && account.authenticated) {
                 accounts[account.username] = { token, account };
             }
-            app.$cookies.set('token', store.token, longtimeCookieSetting);
+            tokenCookie.value = store.token;
         } else {
-            app.$cookies.remove('token');
+            tokenCookie.value = null;
         }
         saveAccounts(accounts);
 
@@ -91,10 +91,10 @@ export default defineNuxtPlugin((nuxtApp) => {
         if (!username) {
             if (Object.keys(accounts).length === 0) {
                 store.setToken(null);
-                app.$cookies.removeAll();
+                tokenCookie.value = null;
             } else {
                 store.setToken(Object.values(accounts)[0].token);
-                app.$cookies.set('token', store.token, longtimeCookieSetting);
+                tokenCookie.value = store.token;
             }
         }
         saveAccounts(accounts);

@@ -1,3 +1,4 @@
+import { useCookie } from 'nuxt/app';
 import zhConverter from 'zh_cn_zh_tw';
 import futurus from 'avris-futurus';
 import { longtimeCookieSetting } from '../src/cookieSettings.ts';
@@ -14,6 +15,7 @@ declare global {
 export default () => {
     const config = useConfig();
     const store = useMainStore();
+    const spellingCookie = useCookie('spelling', longtimeCookieSetting);
 
     return {
         handleSpelling(str: string): string {
@@ -66,7 +68,7 @@ export default () => {
         },
         setSpelling(spelling: string): void {
             store.setSpelling(spelling);
-            this.$cookies.set('spelling', store.spelling, longtimeCookieSetting);
+            spellingCookie.value = store.spelling;
         },
     };
 };

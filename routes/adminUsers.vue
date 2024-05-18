@@ -142,8 +142,14 @@ export default {
         useSimpleHead({
             title: `${translator.translate('admin.header')} • Users`,
         }, translator);
+
+        const tokenCookie = useCookie('token', longtimeCookieSetting);
+        const impersonatorCookie = useCookie('impersonator', longtimeCookieSetting);
+
         return {
             config: useConfig(),
+            tokenCookie,
+            impersonatorCookie,
         };
     },
     async asyncData({ app }) {
@@ -191,8 +197,8 @@ export default {
     methods: {
         async impersonate(email) {
             const { token } = await this.$axios.$get(`/admin/impersonate/${encodeURIComponent(email)}`);
-            this.$cookies.set('impersonator', this.$cookies.get('token'), longtimeCookieSetting);
-            this.$cookies.set('token', token, longtimeCookieSetting);
+            this.impersonatorCookie = this.tokenCookie;
+            this.tokenCookie = token;
             await this.$router.push(`/${this.config.user.route}`);
             setTimeout(() => window.location.reload(), 500);
         },

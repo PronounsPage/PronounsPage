@@ -68,9 +68,6 @@ dependencies:
   cookie-parser:
     specifier: ^1.4.5
     version: 1.4.6
-  cookie-universal-nuxt:
-    specifier: ^2.1.4
-    version: 2.2.2
   dotenv:
     specifier: ^16.4.5
     version: 16.4.5
@@ -4694,10 +4691,6 @@ packages:
       '@types/express': 4.17.21
     dev: true
 
-  /@types/cookie@0.3.3:
-    resolution: {integrity: sha512-LKVP3cgXBT9RYj+t+9FDKwS5tdI+rPBXaNSkma7hvqy35lc7mAokC2zsqWJH0LaqIt3B962nuYI77hsJoT1gow==}
-    dev: false
-
   /@types/estree@1.0.5:
     resolution: {integrity: sha512-/kYRxGDLWzHOB7q+wtSUQlFrtcdUccpfy+X+9iMBpHK8QLLhx2wIPYuS5DYtR9Wa/YlZAbIovy7qVdB1Aq6Lyw==}
 
@@ -7145,20 +7138,6 @@ packages:
     requiresBuild: true
     dev: false
     optional: true
-
-  /cookie-universal-nuxt@2.2.2:
-    resolution: {integrity: sha512-Pr6P5UCzl1EAvPh7z7jFkknBw0KTdykm6gFmPHrH4LV9s3flVmAH0ZP/ZqUXcp6b0SKZfizkn+XR1cO+QinGhQ==}
-    dependencies:
-      '@types/cookie': 0.3.3
-      cookie-universal: 2.2.2
-    dev: false
-
-  /cookie-universal@2.2.2:
-    resolution: {integrity: sha512-nUXF6HH2YKbn8vGcdSzWJhjRkDHbnbekuVu2nsRu00zYsX7o/H3xGJRlPVoM4wX/8cpJYpyi9nDt+boER0Wjug==}
-    dependencies:
-      '@types/cookie': 0.3.3
-      cookie: 0.4.2
-    dev: false
 
   /cookie@0.4.0:
     resolution: {integrity: sha512-+Hp8fLp57wnUSt0tY0tHEXh4voZRDnoIrZPqlo3DPiI4y9lwg/jqx+1Om94/W6ZaPDOUbnjOt/99w66zk+l1Xg==}

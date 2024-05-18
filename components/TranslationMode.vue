@@ -39,9 +39,11 @@ import { useMainStore } from '../store/index.ts';
 
 export default {
     setup() {
+        const translationsCookie = useCookie('translations');
         return {
             config: useConfig(),
             store: useMainStore(),
+            translationsCookie,
         };
     },
     data() {
@@ -63,7 +65,7 @@ export default {
                 changes: this.translationChanges,
             });
             this.store.translationCommit();
-            this.$cookies.remove('translations');
+            this.translationsCookie = null;
 
             setTimeout(
                 () => this.$alert({ header: 'Your translation proposals were saved', message: 'Thank you for contributing!' }, 'success'),
@@ -75,7 +77,7 @@ export default {
                 await this.$confirm(`Do you want to revert ${this.changesCount} changes?`, 'danger');
             }
             this.store.translationAbort();
-            this.$cookies.remove('translations');
+            this.translationsCookie = null;
         },
         async showChanges() {
             await this.$alert({

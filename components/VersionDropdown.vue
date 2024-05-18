@@ -64,9 +64,11 @@ export default {
         end: { type: Boolean },
     },
     setup() {
+        const spellingCookie = useCookie('spelling', longtimeCookieSetting);
         return {
             config: useConfig(),
             store: useMainStore(),
+            spellingCookie,
         };
     },
     data() {
@@ -87,7 +89,7 @@ export default {
         },
         setSpelling(spelling) {
             this.store.setSpelling(spelling);
-            this.$cookies.set('spelling', this.store.spelling, longtimeCookieSetting);
+            this.spellingCookie = this.store.spelling;
         },
     },
     computed: {

@@ -300,6 +300,9 @@ export default defineComponent({
         const route = useRoute();
         const config = useConfig();
 
+        const tokenCookie = useCookie('token', longtimeCookieSetting);
+        const impersonatorCookie = useCookie('impersonator', longtimeCookieSetting);
+
         const profile = computed(() => {
             for (const locale in this.user.profiles) {
                 if (locale === config.locale) {
@@ -341,6 +344,8 @@ export default defineComponent({
 
         return {
             config,
+            tokenCookie,
+            impersonatorCookie,
             mainPronoun,
             username,
             profile,
@@ -446,8 +451,8 @@ export default defineComponent({
         },
         async impersonate() {
             const { token } = await this.$axios.$get(`/admin/impersonate/${encodeURIComponent(this.username)}`);
-            this.$cookies.set('impersonator', this.$cookies.get('token'), longtimeCookieSetting);
-            this.$cookies.set('token', token, longtimeCookieSetting);
+            this.impersonatorCookie = this.tokenCookie;
+            this.tokenCookie = token;
             await this.$router.push(`/${this.config.user.route}`);
             setTimeout(() => window.location.reload(), 500);
         },

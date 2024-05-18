@@ -1,4 +1,4 @@
-import { defineNuxtPlugin, useRouter } from 'nuxt/app';
+import { defineNuxtPlugin, useCookie, useRouter } from 'nuxt/app';
 import type { Pinia } from 'pinia';
 import Vue from 'vue';
 import { Translator } from '../src/translator.ts';
@@ -90,9 +90,12 @@ export default defineNuxtPlugin((nuxtApp) => {
     });
 
     const store = useMainStore(nuxtApp.$pinia as Pinia);
-    store.setSpelling(nuxtApp.$cookies.get('spelling'));
-    store.restoreTranslations(nuxtApp.$cookies.get('translations'));
-    if (nuxtApp.$cookies.get('translationModeVisible')) {
+    const spellingCookie = useCookie('spelling');
+    store.setSpelling(spellingCookie.value ?? null);
+    const translationsCookie = useCookie<Record<string, string>>('translations');
+    store.restoreTranslations(translationsCookie.value);
+    const translationModeVisibleCookie = useCookie('translationModeVisible');
+    if (translationModeVisibleCookie.value) {
         store.showTranslationMode();
     }
 
