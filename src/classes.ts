@@ -466,7 +466,7 @@ export class Pronoun {
         return [...options];
     }
 
-    name(glue: string): string {
+    name(glue?: string): string {
         return this.nameOptions().join(glue);
     }
 

@@ -1,7 +1,7 @@
 import SQL from 'sql-template-strings';
 import { config as socialLoginConfig } from './social.ts';
 import type { Database } from './db.ts';
-import type { User } from '../src/user.ts';
+import type { AuthenticatorRow, UserRow } from './routes/user.ts';
 
 const upsertBanArchive = async (db: Database, type: string, value: string): Promise<void> => {
     await db.get(SQL`INSERT INTO bans (type, value) VALUES (${type}, ${value}) ON CONFLICT DO NOTHING`);
@@ -18,8 +18,8 @@ const normaliseEmail = (email: string): string => {
     return `${username}@${domain}`.toLowerCase();
 };
 
-export const archiveBan = async (db: Database, user: User) => {
-    for (const auth of await db.all<any>(SQL`SELECT * FROM authenticators WHERE userId = ${user.id}`)) {
+export const archiveBan = async (db: Database, user: Pick<UserRow, 'id'>) => {
+    for (const auth of await db.all<AuthenticatorRow>(SQL`SELECT * FROM authenticators WHERE userId = ${user.id}`)) {
         const p = JSON.parse(auth.payload);
         if (auth.type === 'email') {
             await upsertBanArchive(db, 'email', normaliseEmail(p.email));
@@ -32,8 +32,8 @@ export const archiveBan = async (db: Database, user: User) => {
     }
 };
 
-export const liftBan = async (db: Database, user: User): Promise<void> => {
-    for (const auth of await db.all<any>(SQL`SELECT * FROM authenticators WHERE userId = ${user.id}`)) {
+export const liftBan = async (db: Database, user: Pick<UserRow, 'id'>): Promise<void> => {
+    for (const auth of await db.all<AuthenticatorRow>(SQL`SELECT * FROM authenticators WHERE userId = ${user.id}`)) {
         const p = JSON.parse(auth.payload);
         if (auth.type === 'email') {
             await removeBanArchive(db, 'email', normaliseEmail(p.email));
@@ -49,11 +49,11 @@ export const liftBan = async (db: Database, user: User): Promise<void> => {
 export const lookupBanArchive = async (
     db: Database,
     type: string,
-    value: { email: string, id: string },
+    value: { email?: string, id?: string },
 ): Promise<boolean> => {
     let resultValue;
     if (type === 'email') {
-        resultValue = normaliseEmail(value.email);
+        resultValue = normaliseEmail(value.email!);
     } else {
         resultValue = value.id;
     }

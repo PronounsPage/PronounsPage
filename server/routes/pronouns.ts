@@ -5,22 +5,24 @@ import { buildList, handleErrorAsync } from '../../src/helpers.ts';
 import { Example } from '../../src/classes.ts';
 import { caches } from '../../src/cache.ts';
 import { Translator } from '../../src/translator.ts';
+import type { Pronoun } from '../../src/classes.ts';
 import md5 from 'js-md5';
 import assert from 'assert';
 import fetch from 'node-fetch';
+import type { PronounExamplesData } from '../../locale/data.ts';
 
 const translations = loadSuml('translations');
 const baseTranslations = loadSumlFromBase('locale/_base/translations');
 
 const translator = new Translator(translations, baseTranslations, global.config);
 
-const buildExample = (e) => new Example(
+const buildExample = (e: PronounExamplesData): Example => new Example(
     Example.parse(e.singular),
     Example.parse(e.plural || e.singular),
     e.isHonorific,
 );
 
-const requestExamples = (r) => {
+const requestExamples = (r: string[] | undefined): PronounExamplesData[] => {
     if (!r || !r.length) {
         return loadTsv('pronouns/examples');
     }
@@ -33,7 +35,7 @@ const requestExamples = (r) => {
     });
 };
 
-const addExamples = (pronoun, examples) => {
+const addExamples = (pronoun: Pronoun, examples: PronounExamplesData[]): string[] => {
     return buildList(function* () {
         for (const example of examples) {
             yield buildExample(example).format(pronoun);
@@ -41,17 +43,18 @@ const addExamples = (pronoun, examples) => {
     });
 };
 
-const modifyPronoun = (pronoun, examples) => {
-    pronoun.examples = addExamples(pronoun, requestExamples(examples));
-    pronoun.name = pronoun.name();
-    delete pronoun.config;
-    delete pronoun.hidden;
+const modifyPronoun = (pronoun: Pronoun, examples: string[] | undefined) => {
+    const modifiedPronoun: any = pronoun;
+    modifiedPronoun.examples = addExamples(pronoun, requestExamples(examples));
+    modifiedPronoun.name = pronoun.name();
+    delete modifiedPronoun.config;
+    delete modifiedPronoun.hidden;
 };
 
 const router = Router();
 
 router.get('/pronouns', handleErrorAsync(async (req, res) => {
-    const pronouns = {};
+    const pronouns: Record<string, Pronoun> = {};
     for (const [name, pronoun] of Object.entries(parsePronouns(global.config, loadTsv('pronouns/pronouns')))) {
         if (pronoun.hidden) {
             continue;
@@ -59,7 +62,7 @@ router.get('/pronouns', handleErrorAsync(async (req, res) => {
         pronouns[name] = pronoun;
     }
     for (const pronoun of Object.values(pronouns)) {
-        modifyPronoun(pronoun, req.query.examples);
+        modifyPronoun(pronoun, req.query.examples as string[] | undefined);
     }
     return res.json(pronouns);
 }));
@@ -72,7 +75,7 @@ router.get('/pronouns/:pronoun*', handleErrorAsync(async (req, res) => {
         translator,
     );
     if (pronoun) {
-        modifyPronoun(pronoun, req.query.examples);
+        modifyPronoun(pronoun, req.query.examples as string[] | undefined);
     }
     return res.json(pronoun);
 }));

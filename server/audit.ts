@@ -1,10 +1,11 @@
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
-import type { Request } from 'express';
 import * as Sentry from '@sentry/node';
+import type { Database } from './db.ts';
+import type { UserRow } from './routes/user.ts';
 
 export default async (
-    req: Pick<Request, 'db' | 'user' | 'rawUser'>,
+    req: { db: Database, user?: Pick<UserRow, 'id' | 'username'> | null, rawUser?: Pick<UserRow, 'id' | 'username'> | undefined },
     event: string,
     payload: object | null = null,
 ): Promise<void> => {

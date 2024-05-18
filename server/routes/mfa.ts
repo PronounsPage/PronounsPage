@@ -9,26 +9,32 @@ import {
     normalise,
     fetchLoginAttempts,
     saveLoginAttempts,
-} from './user.js';
+} from './user.ts';
 import { longtimeCookieSetting } from '../../src/cookieSettings.ts';
 import auditLog from '../audit.ts';
+import type { Database } from '../db.ts';
+import type { UserRow } from './user.ts';
 
-
-export const addMfaInfo = async (db, user, guard = false) => {
-    const auths = await findAuthenticatorsByUser(db, user, 'mfa_secret');
-    if (auths.length) {
-        user.mfa = true;
-        if (guard) {
-            user.mfaRequired = true;
-            user.authenticated = false;
-        }
-    } else {
-        user.mfa = false;
-    }
-    return user;
+export type UserMfa<T> = T & {
+    mfa: boolean;
+    mfaRequired?: boolean;
+    authenticated?: boolean;
 };
 
-const disableMfa = async (db, user) => {
+export const addMfaInfo = async <T extends Pick<UserRow, 'id'>>(db: Database, user: T, guard = false): Promise<UserMfa<T>> => {
+    const auths = await findAuthenticatorsByUser(db, user, 'mfa_secret');
+    const userMfa: UserMfa<T> = {
+        ...user,
+        mfa: auths.length > 0,
+    };
+    if (auths.length && guard) {
+        userMfa.mfaRequired = true;
+        userMfa.authenticated = false;
+    }
+    return userMfa;
+};
+
+const disableMfa = async (db: Database, user: Pick<UserRow, 'id'>) => {
     for (const authenticator of [
         ...await findAuthenticatorsByUser(db, user, 'mfa_secret'),
         ...await findAuthenticatorsByUser(db, user, 'mfa_recovery'),
@@ -106,7 +112,7 @@ router.post('/mfa/validate', handleErrorAsync(async (req, res) => {
 
     const authenticator = (await findAuthenticatorsByUser(req.db, req.rawUser, 'mfa_secret'))[0];
 
-    const { attemptCount, firstAttemptAt, block } = await fetchLoginAttempts(req.db, authenticator.userId);
+    const { attemptCount, firstAttemptAt, block } = await fetchLoginAttempts(req.db, authenticator.userId!);
     if (block) {
         await auditLog(req, 'auth/mfa_too_many_attempts');
         return res.json({ error: 'user.tooManyAttempts' });
@@ -124,7 +130,7 @@ router.post('/mfa/validate', handleErrorAsync(async (req, res) => {
     }
 
     if (!tokenValidates) {
-        await saveLoginAttempts(req.db, authenticator.userId, attemptCount + 1, firstAttemptAt || new Date());
+        await saveLoginAttempts(req.db, authenticator.userId!, attemptCount + 1, firstAttemptAt || new Date());
 
         await auditLog(req, 'auth/mfa_validation_failed');
         return res.json({ error: 'user.code.invalid' });

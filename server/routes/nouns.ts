@@ -1,3 +1,4 @@
+import type { Request } from 'express';
 import { Router } from 'express';
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
@@ -7,11 +8,34 @@ import { clearKey, handleErrorAsync, isTroll } from '../../src/helpers.ts';
 import { caches } from '../../src/cache.ts';
 import { registerLocaleFont } from '../localeFont.ts';
 import auditLog from '../audit.ts';
+import type { Database } from '../db.ts';
+import type { Translations } from '../../locale/translations.ts';
+import type { SourceRow } from './sources.ts';
+import type { UserRow } from './user.ts';
+import type { User } from '../../src/user.ts';
 
-const translations = loadSuml('translations');
+const translations = loadSuml('translations') as Translations;
 
-const approve = async (db, id) => {
-    const { base_id } = await db.get(SQL`SELECT base_id FROM nouns WHERE id=${id}`);
+interface NounRow {
+    id: string;
+    masc: string;
+    fem: string;
+    neutr: string;
+    mascPl: string;
+    femPl: string;
+    neutrPl: string;
+    approved: number;
+    base_id: string | null;
+    locale: string;
+    author_id: string | null;
+    deleted: number;
+    sources: string | null;
+}
+
+type NounRowWithAuthor = NounRow & { author: User['username'] };
+
+const approve = async (db: Database, id: string) => {
+    const { base_id } = (await db.get<Pick<NounRow, 'base_id'>>(SQL`SELECT base_id FROM nouns WHERE id=${id}`))!;
     if (base_id) {
         await db.get(SQL`
             UPDATE nouns
@@ -27,12 +51,12 @@ const approve = async (db, id) => {
     await caches.nouns.invalidate();
 };
 
-const addVersions = async (req, nouns) => {
+const addVersions = async (req: Request, nouns: NounRowWithAuthor[]) => {
     const keys = new Set();
     nouns.filter((s) => !!s && s.sources)
-        .forEach((s) => s.sources.split(',').forEach((k) => keys.add(`'${clearKey(k.split('#')[0])}'`)));
+        .forEach((s) => s.sources!.split(',').forEach((k) => keys.add(`'${clearKey(k.split('#')[0])}'`)));
 
-    const sources = await req.db.all(SQL`
+    const sources = await req.db.all<SourceRow & Pick<UserRow, 'username'>>(SQL`
         SELECT s.*, u.username AS submitter FROM sources s
         LEFT JOIN users u ON s.submitter_id = u.id
         WHERE s.locale == ${global.config.locale}
@@ -41,16 +65,16 @@ const addVersions = async (req, nouns) => {
         AND s.key IN (`.append([...keys].join(',')).append(SQL`)
     `));
 
-    const sourcesMap = {};
-    sources.forEach((s) => sourcesMap[s.key] = s);
+    const sourcesMap: Record<string, SourceRow> = {};
+    sources.forEach((s) => sourcesMap[s.key!] = s);
 
-    return nouns.map((n) => {
-        n.sourcesData = (n.sources ? n.sources.split(',') : []).map((s) => selectFragment(sourcesMap, s));
-        return n;
-    });
+    return nouns.map((n) => ({
+        ...n,
+        sourcesData: (n.sources ? n.sources.split(',') : []).map((s) => selectFragment(sourcesMap, s)),
+    }));
 };
 
-const selectFragment = (sourcesMap, keyAndFragment) => {
+const selectFragment = (sourcesMap: Record<string, SourceRow>, keyAndFragment: string) => {
     const [key, fragment] = keyAndFragment.split('#');
     if (sourcesMap[key] === undefined) {
         return undefined;
@@ -75,7 +99,7 @@ const router = Router();
 
 router.get('/nouns', handleErrorAsync(async (req, res) => {
     return res.json(await caches.nouns.fetch(async () => {
-        return await addVersions(req, await req.db.all(SQL`
+        return await addVersions(req, await req.db.all<NounRowWithAuthor>(SQL`
             SELECT n.*, u.username AS author FROM nouns n
             LEFT JOIN users u ON n.author_id = u.id
             WHERE n.locale = ${global.config.locale}
@@ -178,7 +202,7 @@ router.post('/nouns/remove/:id', handleErrorAsync(async (req, res) => {
 }));
 
 router.get('/nouns/:id.png', async (req, res) => {
-    const noun = await req.db.get(SQL`
+    const noun = await req.db.get<NounRow>(SQL`
         SELECT * FROM nouns
         WHERE locale = ${global.config.locale}
         AND id = ${req.params.id}
@@ -191,10 +215,10 @@ router.get('/nouns/:id.png', async (req, res) => {
     }
 
     let maxItems = 0;
-    ['masc', 'fem', 'neutr'].forEach((form) => {
+    (['masc', 'fem', 'neutr'] as const).forEach((form) => {
         let items = 0;
-        for (const key of ['', 'Pl']) {
-            items += noun[form + key].split('|').filter((x) => x.length).length;
+        for (const key of ['', 'Pl'] as const) {
+            items += noun[`${form}${key}`].split('|').filter((x) => x.length).length;
         }
         if (items > maxItems) {
             maxItems = items;
@@ -217,7 +241,7 @@ router.get('/nouns/:id.png', async (req, res) => {
 
     context.font = `bold 64pt '${fontName}'`;
 
-    for (const [column, key, icon] of [[0, 'masculine', '\uf222'], [1, 'feminine', '\uf221'], [2, 'neuter', '\uf22c']]) {
+    for (const [column, key, icon] of [[0, 'masculine', '\uf222'], [1, 'feminine', '\uf221'], [2, 'neuter', '\uf22c']] as const) {
         context.font = 'regular 24pt FontAwesome';
         context.fillText(icon, column * (width - 2 * padding) / 3 + padding, padding * 1.5);
 
@@ -226,10 +250,10 @@ router.get('/nouns/:id.png', async (req, res) => {
     }
 
     context.font = `regular 24pt '${fontName}'`;
-    ['masc', 'fem', 'neutr'].forEach((form, column) => {
+    (['masc', 'fem', 'neutr'] as const).forEach((form, column) => {
         let i = 0;
-        for (const [key, symbol] of [['', '⋅'], ['Pl', '⁖']]) {
-            noun[form + key].split('|').filter((x) => x.length)
+        for (const [key, symbol] of [['', '⋅'], ['Pl', '⁖']] as const) {
+            noun[`${form}${key}`].split('|').filter((x) => x.length)
                 .forEach((part) => {
                     context.fillText(`${symbol} ${part}`, column * (width - 2 * padding) / 3 + padding, padding * 2.5 + i * 48);
                     i++;

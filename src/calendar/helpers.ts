@@ -1,6 +1,7 @@
 import md5 from 'js-md5';
 import { v5 as uuid5 } from 'uuid';
 import nepali from 'nepali-calendar-js';
+import type { EventAttributes } from 'ics';
 import type { Translations } from '../../locale/translations.ts';
 
 export class Day {
@@ -84,7 +85,7 @@ export class Event {
     timeDescription: string | null;
     localCalendar: string | null;
     yearCondition: ((year: number) => boolean) | null;
-    daysMemoise: Record<number, Day[]>;
+    daysMemoise?: Record<number, Day[]>;
 
     constructor(
         name: string,
@@ -158,7 +159,7 @@ export class Event {
         sequence: number = 1,
         onlyFirstDays: boolean = false,
         calNameExtra: string = '',
-    ) {
+    ): EventAttributes | null {
         const days = this.getDays(year);
         if (!days.length) {
             return null;

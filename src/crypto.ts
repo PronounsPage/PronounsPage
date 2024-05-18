@@ -1,6 +1,6 @@
 import crypto from 'crypto';
 import fs from 'fs';
-import type { KeyObject } from 'crypto';
+import type { KeyObject, BinaryLike } from 'crypto';
 
 const __dirname = new URL('.', import.meta.url).pathname;
 
@@ -13,13 +13,13 @@ class Crypto {
         this.publicKey = crypto.createPublicKey(fs.readFileSync(publicKey));
     }
 
-    sign(payload: Buffer): string {
+    sign(payload: BinaryLike): string {
         const sign = crypto.createSign('SHA256');
         sign.update(payload);
         return sign.sign(this.privateKey, 'hex');
     }
 
-    validate(payload: Buffer, signature: string): boolean {
+    validate(payload: BinaryLike, signature: string): boolean {
         const verify = crypto.createVerify('SHA256');
         verify.update(payload);
         return verify.verify(this.publicKey, signature, 'hex');

@@ -3,12 +3,20 @@ import { handleErrorAsync } from '../../src/helpers.ts';
 import fs from 'fs';
 import { caches } from '../../src/cache.ts';
 
+interface Post {
+    slug: string;
+    title: string;
+    date: string;
+    authors: string[];
+    hero: string | null;
+}
+
 const router = Router();
 
 router.get('/blog', handleErrorAsync(async (req, res) => {
     const posts = await caches.blog.fetch(async () => {
         const dir = `${__dirname}/../../data/blog`;
-        const posts = [];
+        const posts: Post[] = [];
         fs.readdirSync(dir).forEach((file) => {
             if (!file.endsWith('.md')) {
                 return;
@@ -27,13 +35,13 @@ router.get('/blog', handleErrorAsync(async (req, res) => {
                 hero = null;
 
             try {
-                title = content[0].match(/^# (.*)$/)[1];
+                title = content[0].match(/^# (.*)$/)![1];
             } catch {
                 return;
             }
 
             try {
-                [, date, authorsRaw] = content[1].match(/^<small>(\d\d\d\d-\d\d-\d\d) \| ([^|]*).*<\/small>$/);
+                [, date, authorsRaw] = content[1].match(/^<small>(\d\d\d\d-\d\d-\d\d) \| ([^|]*).*<\/small>$/)!;
                 authors = authorsRaw.split(',').map((a) => {
                     a = a.trim();
                     const m = a.match(/^\[([^\]]+)]/);
@@ -49,13 +57,13 @@ router.get('/blog', handleErrorAsync(async (req, res) => {
             try {
                 const classHeroImages = content.map((x) => x.match(/<img src="([^"]+)" class="hero/)).filter((x) => !!x);
                 if (classHeroImages.length) {
-                    hero = classHeroImages[0][1];
+                    hero = classHeroImages[0]![1];
                     throw 'continue';
                 }
 
                 const images = content.map((x) => x.match(/^!\[[^\]]*]\(([^)]+)\)$/)).filter((x) => !!x);
                 if (images.length) {
-                    hero = images[0][1];
+                    hero = images[0]![1];
                 }
             } catch {
             }

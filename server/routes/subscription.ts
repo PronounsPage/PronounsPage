@@ -2,7 +2,7 @@ import { Router } from 'express';
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 import { handleErrorAsync } from '../../src/helpers.ts';
-import { validateEmail } from './user.js';
+import { validateEmail } from './user.ts';
 import auditLog from '../audit.ts';
 
 const router = Router();
@@ -13,9 +13,9 @@ router.post('/subscription/subscribe', handleErrorAsync(async (req, res) => {
         return res.status(400).json({ error: 'Bad request' });
     }
 
-    const existing = await req.db.get(SQL`SELECT COUNT(*) as c FROM subscriptions WHERE email = ${email}`);
+    const existing = await req.db.get<{ c: number }>(SQL`SELECT COUNT(*) as c FROM subscriptions WHERE email = ${email}`);
 
-    if (existing.c === 0) {
+    if (existing!.c === 0) {
         await req.db.get(SQL`INSERT INTO subscriptions (id, locale, type, email) VALUES
             (${ulid()}, ${global.config.locale}, ${req.body.type}, ${email})`);
         await auditLog(req, 'subscription/subscribed', {

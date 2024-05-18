@@ -1,8 +1,10 @@
+import type { Request, Response } from 'express';
 import { Router } from 'express';
 import SQL from 'sql-template-strings';
 import md5 from 'js-md5';
 import { ulid } from 'ulid';
 import * as Sentry from '@sentry/node';
+import type { ParsedQs } from 'qs';
 import avatar from '../avatar.ts';
 import { handleErrorAsync, now, isValidLink } from '../../src/helpers.ts';
 import { caches } from '../../src/cache.ts';
@@ -13,29 +15,90 @@ import { downgradeToV1, upgradeToV2 } from '../profileV2.ts';
 import { colours, styles } from '../../src/styling.ts';
 import { normaliseUrl } from '../../src/links.ts';
 import allLocales from '../../locale/locales.ts';
+import type { LocaleDescription } from '../../locale/locales.ts';
 import auditLog from '../audit.ts';
 import crypto from '../../src/crypto.ts';
 import { awsConfig, awsParams } from '../aws.ts';
 import { S3, NoSuchKey } from '@aws-sdk/client-s3';
 import zlib from 'zlib';
 import multer from 'multer';
+import type { Database } from '../db.ts';
+import type { AuthenticatorRow, UserRow } from './user.ts';
+import type {
+    LinkMetadata,
+    OpinionFormValue,
+    Profile,
+    ProfileV1,
+    RelatedPerson,
+    SaveProfilePayload,
+    ValueOpinion,
+} from '../../src/profile.ts';
+import type { Opinion } from '../../src/opinions.ts';
 
 const __dirname = new URL('.', import.meta.url).pathname;
 
-const normalise = (s) => decodeURIComponent(s.trim().toLowerCase());
-const normaliseWithLink = (s) => normalise(s.replace(/^@/, '').replace(new RegExp('^https://.*?/@'), ''));
+interface LinkRow {
+    url: string | null;
+    expiresAt: number | null;
+    favicon: string | null;
+    faviconCache: string | null;
+    relMe: string | null;
+    nodeinfo: string | null;
+}
 
-const calcAge = (birthday) => {
+interface ProfileRow {
+    id: string;
+    userId: string;
+    locale: string;
+    names: string;
+    pronouns: string;
+    description: string;
+    birthday: string | null;
+    links: string;
+    flags: string;
+    words: string;
+    active: number;
+    teamName: string | null;
+    footerName: string | null;
+    footerAreas: string | null;
+    customFlags: string;
+    card: string | null;
+    credentials: string | null;
+    credentialsLevel: number | null;
+    credentialsName: number | null;
+    cardDark: string | null;
+    opinions: string;
+    timezone: string | null;
+    sensitive: string;
+    markdown: number | null;
+    events: string | null;
+    customEvents: string | null;
+    lastUpdate: string | null;
+}
+
+interface UserConnectionRow {
+    id: string;
+    from_profileId: string;
+    to_userId: string;
+    relationship: string;
+}
+
+const normalise = (s: string): string => decodeURIComponent(s.trim().toLowerCase());
+const normaliseWithLink = (s: string): string => {
+    return normalise(s.replace(/^@/, '').replace(new RegExp('^https://.*?/@'), ''));
+};
+
+const calcAge = (birthday: string): number | null => {
     if (!birthday) {
         return null;
     }
 
     const now = new Date();
-    const birth = parseDate(birthday);
+    const birth = parseDate(birthday)!;
 
     const diff = now.getTime() - birth.getTime();
 
-    return parseInt(Math.floor(diff / 1000 / 60 / 60 / 24 / 365.25));
+    return Math.floor(diff / 1000 / 60 / 60 / 24 / 365.25);
 };
 
 const providersWithLinks = Object.keys(socialProviders)
@@ -43,8 +106,13 @@ const providersWithLinks = Object.keys(socialProviders)
 
 const domains = ['https://pronouns.page', ...allLocales.map((l) => l.url)];
 
-const verifyLinks = (links, authenticators, username, linksMetadata) => {
-    const verifiedLinks = {};
+const verifyLinks = (
+    links: string[],
+    authenticators: Pick<AuthenticatorRow, 'type' | 'payload'>[],
+    username: string,
+    linksMetadata: Record<string, LinkMetadata>,
+): Record<string, string> => {
+    const verifiedLinks: Record<string, string> = {};
     for (const link of links) {
         const linkMetadata = linksMetadata[link];
         if (!linkMetadata || !linkMetadata.relMe) {
@@ -73,7 +141,7 @@ const verifyLinks = (links, authenticators, username, linksMetadata) => {
             if (a.type !== provider) {
                 continue;
             }
-            const regex = new RegExp(socialProviders[a.type].linkRegex(JSON.parse(a.payload)), 'i');
+            const regex = new RegExp(socialProviders[a.type].linkRegex!(JSON.parse(a.payload)), 'i');
             for (const link of links) {
                 if (link.match(regex)) {
                     verifiedLinks[link] = provider;
@@ -85,20 +153,26 @@ const verifyLinks = (links, authenticators, username, linksMetadata) => {
     return verifiedLinks;
 };
 
+interface ProfileProps {
+    enabled: boolean;
+    default_value: boolean;
+    [property: string]: boolean;
+}
+
 export class ProfileOptions {
-    default_props = {
+    default_props: ProfileProps = {
         enabled: true,
         default_value: true,
     };
-    locale_specific_props = {};
+    locale_specific_props: Record<string, ProfileProps> = {};
 
-    constructor(query_obj, locales) {
+    constructor(query_obj: ParsedQs, locales?: Record<string, LocaleDescription>) {
         if (query_obj == null) {
             return;
         }
 
         const default_props = query_obj.props;
-        this.default_props = ProfileOptions._parse_props(default_props);
+        this.default_props = ProfileOptions._parse_props(default_props! as string | string[] | ParsedQs);
 
         if (locales != null) {
             for (const locale of Object.values(locales)) {
@@ -106,12 +180,12 @@ export class ProfileOptions {
                 const lprops_obj = query_obj.lprops;
                 let props;
                 if (typeof lprops_obj === 'object') {
-                    props = lprops_obj[key];
+                    props = (lprops_obj as ParsedQs)[key];
                 } else {
                     props = query_obj[`lprops.${key}`];
                 }
                 if (props != null) {
-                    this.locale_specific_props[key] = ProfileOptions._parse_props(props);
+                    this.locale_specific_props[key] = ProfileOptions._parse_props(props as string | string[] | ParsedQs);
                 }
             }
         } else {
@@ -119,17 +193,16 @@ export class ProfileOptions {
         }
     }
 
-    static _parse_props(raw_param) {
+    static _parse_props(raw_param: string | string[] | ParsedQs) {
         if (raw_param == null) {
             return {
                 enabled: true,
                 default_value: true,
             };
         }
-        /** @type {Array<string>} */
-        let properties;
+        let properties: string[] = [];
         const default_value = false;
-        const obj = {};
+        const obj: Record<string, boolean> = {};
         if (Array.isArray(raw_param)) {
             properties = raw_param;
         } else if (typeof raw_param === 'object') {
@@ -175,27 +248,18 @@ export class ProfileOptions {
     }
 
 
-    _data_for(locale) {
+    _data_for(locale: string) {
         if (typeof locale !== 'string') {
             throw new Error('Locale must be string');
         }
         return this.locale_specific_props[locale] ?? this.default_props;
     }
 
-    /**
-     * @param {string} locale
-     * @return {boolean}
-     */
-    show_at_all(locale) {
+    show_at_all(locale: string): boolean {
         return this._data_for(locale).enabled ?? true;
     }
 
-    /**
-     * @param {string} locale
-     * @param {string} property
-     * @return {boolean}
-     */
-    prop(locale, property) {
+    prop(locale: string, property: string): boolean {
         if (!this.show_at_all(locale)) {
             return false;
         }
@@ -205,15 +269,8 @@ export class ProfileOptions {
         return data[property] ?? data.default_value ?? true;
     }
 
-    /**
-     * @template T
-     * @param {string} locale
-     * @param {string} property
-     * @param {() => T} value
-     * @return {T | undefined}
-     */
-    propv(locale, property, value) {
-        if (this.prop(locale, property) === true) {
+    propv<T>(locale: string, property: string, value: () => T): T | undefined {
+        if (this.prop(locale, property)) {
             return value();
         } else {
             return undefined;
@@ -221,28 +278,26 @@ export class ProfileOptions {
     }
 }
 
-/**
- * @param db
- * @param {string} username
- * @param {boolean} self
- * @param {ProfileOptions | null} opts
- * @return {Promise<{}>}
- */
-const fetchProfiles = async (db, username, self, opts = undefined) => {
-    opts = opts ?? new ProfileOptions({}); // This is a backup in-case it isn't specified (even though it should be)
-    const user = await db.get(SQL`SELECT id FROM users WHERE usernameNorm = ${normalise(username)}`);
+const fetchProfiles = async (
+    db: Database,
+    username: string,
+    self: boolean,
+    optsArg: ProfileOptions | undefined = undefined,
+): Promise<Record<string, Partial<Profile>>> => {
+    const opts = optsArg ?? new ProfileOptions({});
+    const user = await db.get<Pick<UserRow, 'id'>>(SQL`SELECT id FROM users WHERE usernameNorm = ${normalise(username)}`);
     if (!user) {
         return {};
     }
 
-    const profiles = await db.all(SQL`
+    const profiles = await db.all<ProfileRow>(SQL`
         SELECT profiles.*
         FROM profiles
         WHERE userId = ${user.id}
         ORDER BY profiles.locale
     `);
 
-    const linkAuthenticators = await db.all(SQL`
+    const linkAuthenticators = await db.all<Pick<AuthenticatorRow, 'type' | 'payload'>>(SQL`
         SELECT a.type, a.payload
         FROM authenticators a
         WHERE a.userId = ${user.id}
@@ -250,37 +305,40 @@ const fetchProfiles = async (db, username, self, opts = undefined) => {
         AND (a.validUntil IS NULL OR a.validUntil > ${now()})
     `));
 
-    const p = {};
+    const p: Record<string, Partial<Profile>> = {};
     for (const profile of profiles) {
         if (!opts.show_at_all(profile.locale)) {
             continue;
         }
-        const propv = (property, value) => opts.propv(profile.locale, property, value);
+        const propv = <T>(property: string, value: () => T): T | undefined => {
+            return opts.propv(profile.locale, property, value);
+        };
 
-        const link_data = await propv('links', async () => {
-            const links = JSON.parse(profile.links).filter((l) => !!normaliseUrl(l));
-            const linksMetadata = {};
-            for (const link of await db.all(SQL`SELECT * FROM links WHERE url IN (`.append(links.map((k) => `'${k.replace(/'/g, '\'\'')}'`).join(',')).append(SQL`)`))) {
-                linksMetadata[link.url] = {
+        type LinkData = Partial<{ links: string[], linksMetadata: Record<string, LinkMetadata>, verifiedLinks: Record<string, string> }>;
+        const link_data: LinkData = await propv('links', async () => {
+            const links = (JSON.parse(profile.links) as string[]).filter((l) => !!normaliseUrl(l));
+            const linksMetadata: Record<string, LinkMetadata> = {};
+            for (const link of await db.all<LinkRow>(SQL`SELECT * FROM links WHERE url IN (`.append(links.map((k) => `'${k.replace(/'/g, '\'\'')}'`).join(',')).append(SQL`)`))) {
+                linksMetadata[link.url!] = {
                     favicon: link.faviconCache || link.favicon,
-                    relMe: JSON.parse(link.relMe),
-                    nodeinfo: JSON.parse(link.nodeinfo),
+                    relMe: JSON.parse(link.relMe!),
+                    nodeinfo: JSON.parse(link.nodeinfo!),
                 };
             }
             const verifyLinksResult = verifyLinks(links, linkAuthenticators, username, linksMetadata);
             return { links, linksMetadata, verifiedLinks: verifyLinksResult };
         }) ?? {};
 
-        const profile_obj = {
+        const profile_obj: Partial<Profile> = {
             opinions: propv('opinions', () => JSON.parse(profile.opinions)),
             names: propv('names', () => {
-                return JSON.parse(profile.names).map((name) => {
+                return JSON.parse(profile.names).map((name: ValueOpinion) => {
                     return { pronunciation: null, ...name };
                 });
             }),
             pronouns: propv('pronouns', () => JSON.parse(profile.pronouns)),
             description: propv('description', () => profile.description),
-            age: propv('age', () => calcAge(profile.birthday)),
+            age: propv('age', () => calcAge(profile.birthday!)),
             links: link_data.links,
             linksMetadata: link_data.linksMetadata,
             verifiedLinks: link_data.verifiedLinks,
@@ -309,7 +367,11 @@ const fetchProfiles = async (db, username, self, opts = undefined) => {
     return p;
 };
 
-export const profilesSnapshot = async (db, username, opts = undefined) => {
+export const profilesSnapshot = async (
+    db: Database,
+    username: string,
+    opts: ProfileOptions | undefined = undefined,
+): Promise<string> => {
     return JSON.stringify(await fetchProfiles(db, username, true, opts), null, 4);
 };
 
@@ -317,7 +379,7 @@ const susRegexes = fs.readFileSync(`${__dirname}/../../moderation/sus.txt`).toSt
     .split('\n')
     .filter((x) => !!x);
 
-function* isSuspicious(profile) {
+function* isSuspicious(profile: SaveProfilePayload) {
     for (let s of [
         profile.description,
         JSON.stringify(profile.customFlags),
@@ -345,17 +407,17 @@ const mildSus = [
     'kys',
 ];
 
-const hasAutomatedReports = async (db, id) => {
-    return (await db.get(SQL`SELECT COUNT(*) AS c FROM reports WHERE userId = ${id} AND isAutomatic = 1`)).c > 0;
+const hasAutomatedReports = async (db: Database, id: string): Promise<boolean> => {
+    return (await db.get<{ c: number }>(SQL`SELECT COUNT(*) AS c FROM reports WHERE userId = ${id} AND isAutomatic = 1`))!.c > 0;
 };
 
-const usernamesToIds = async (db, usernames) => {
-    const users = await db.all(SQL`
+const usernamesToIds = async (db: Database, usernames: string[]): Promise<Record<string, string>> => {
+    const users = await db.all<Pick<UserRow, 'id' | 'usernameNorm'>>(SQL`
         SELECT id, usernameNorm
         FROM users
         WHERE users.usernameNorm IN (`.append(usernames.map((k) => `'${normaliseWithLink(k)}'`).join(',')).append(SQL`)`));
 
-    const idMap = {};
+    const idMap: Record<string, string> = {};
     for (const username of usernames) {
         for (const { id, usernameNorm } of users) {
             if (normaliseWithLink(username) === usernameNorm) {
@@ -367,7 +429,7 @@ const usernamesToIds = async (db, usernames) => {
     return idMap;
 };
 
-const selectBestLocale = (availableLocales) => {
+const selectBestLocale = (availableLocales: string[]): string => {
     if (availableLocales.length === 1) {
         return availableLocales[0];
     }
@@ -379,8 +441,9 @@ const selectBestLocale = (availableLocales) => {
     return '_';
 };
 
-const fetchCircles = async (db, profileId, userId) => {
-    const connections = await db.all(SQL`
+const fetchCircles = async (db: Database, profileId: string, userId: string): Promise<RelatedPerson[]> => {
+    type QueryResult = Pick<UserRow, 'id' | 'username' | 'avatarSource' | 'email'> & Pick<ProfileRow, 'locale'> & Pick<UserConnectionRow, 'relationship'>;
+    const connections = await db.all<QueryResult>(SQL`
         SELECT u.id, u.username, u.avatarSource, u.email, p.locale, c.relationship
         FROM user_connections c
             LEFT JOIN users u ON u.id = c.to_userId
@@ -392,7 +455,7 @@ const fetchCircles = async (db, profileId, userId) => {
 
     const mentions = await findCircleMentions(db, userId);
 
-    const circle = {};
+    const circle: Record<string, Omit<RelatedPerson, 'locale'> & { locale: string[] }> = {};
 
     for (const connection of connections) {
         if (!circle.hasOwnProperty(connection.username)) {
@@ -407,25 +470,16 @@ const fetchCircles = async (db, profileId, userId) => {
         circle[connection.username].locale.push(connection.locale);
     }
 
-    for (const id in circle) {
-        if (!circle.hasOwnProperty(id)) {
-            continue;
-        }
-        circle[id].locale = selectBestLocale(circle[id].locale);
-    }
-
-    return Object.values(circle);
+    return Object.values(circle).map((relatedPerson) => ({
+        ...relatedPerson,
+        locale: selectBestLocale(relatedPerson.locale),
+    }));
 };
 
 const router = Router();
 
-/**
- * @param {import('express').Request} req
- * @param {import('express').Response} res
- * @param {any} user
- */
-const fetchProfilesRoute = async (req, res, user) => {
-    const isSelf = req.user && req.user.username === req.params.username;
+const fetchProfilesRoute = async (req: Request, res: Response, user: any): Promise<Response> => {
+    const isSelf = !!req.user && req.user.username === req.params.username;
     const isAdmin = req.isGranted('users') || req.isGranted('community');
     const opts = new ProfileOptions(req.query, req.locales);
 
@@ -441,10 +495,10 @@ const fetchProfilesRoute = async (req, res, user) => {
 
     user.bannedTerms = user.bannedTerms ? user.bannedTerms.split(',') : [];
 
-    const profiles = await fetchProfiles(req.db, user.username, isSelf, opts);
+    const profiles: Record<string, Partial<Profile | ProfileV1>> = await fetchProfiles(req.db, user.username, isSelf, opts);
     if (req.query.version !== '2') {
         for (const [locale, profile] of Object.entries(profiles)) {
-            profiles[locale] = downgradeToV1(profile);
+            profiles[locale] = downgradeToV1(profile as Partial<Profile>);
         }
     }
 
@@ -491,7 +545,7 @@ router.get('/profile/get-id/:id', handleErrorAsync(async (req, res) => {
 }));
 
 router.get('/profile/versions/:username', handleErrorAsync(async (req, res) => {
-    return res.json((await req.db.all(SQL`
+    return res.json((await req.db.all<Pick<ProfileRow, 'locale'>>(SQL`
         SELECT
             profiles.locale
         FROM users
@@ -500,8 +554,9 @@ router.get('/profile/versions/:username', handleErrorAsync(async (req, res) => {
     `)).map((x) => x.locale));
 }));
 
-const findCircleMentions = async (db, userId) => {
-    const mentionsRaw = await db.all(SQL`
+const findCircleMentions = async (db: Database, userId: string) => {
+    type QueryResult = Pick<UserRow, 'username'> & Pick<ProfileRow, 'locale'> & Pick<UserConnectionRow, 'relationship'>;
+    const mentionsRaw = await db.all<QueryResult>(SQL`
         SELECT
             u.username, p.locale, c.relationship
         FROM user_connections c
@@ -510,7 +565,7 @@ const findCircleMentions = async (db, userId) => {
         WHERE c.to_userId = ${userId}
     `);
 
-    const mentionsGrouped = {};
+    const mentionsGrouped: Record<string, Record<string, string>> = {};
     for (const { username, locale, relationship } of mentionsRaw) {
         if (!mentionsGrouped.hasOwnProperty(username)) {
             mentionsGrouped[username] = {};
@@ -530,7 +585,7 @@ router.get('/profile/my-circle-mentions', handleErrorAsync(async (req, res) => {
     return res.json(await findCircleMentions(req.db, req.user.id));
 }));
 
-const cleanupBirthday = (bd) => {
+const cleanupBirthday = (bd: string | null): string | null => {
     if (!bd) {
         return null;
     }
@@ -539,16 +594,16 @@ const cleanupBirthday = (bd) => {
         return null;
     }
 
-    bd = new Date(parseInt(match[1]), parseInt(match[2]) - 1, parseInt(match[3]));
-    if (bd < birthdateRange(global.config).min || bd > birthdateRange(global.config).max) {
+    const date = new Date(parseInt(match[1]), parseInt(match[2]) - 1, parseInt(match[3]));
+    if (date < birthdateRange(global.config).min || date > birthdateRange(global.config).max) {
         return null;
     }
 
-    return formatDate(bd);
+    return formatDate(date);
 };
 
-const cleanupOpinions = (opinions) => {
-    const cleanOpinions = {};
+const cleanupOpinions = (opinions: OpinionFormValue[]) => {
+    const cleanOpinions: Record<string, Opinion> = {};
     for (const opinion of opinions) {
         if (!opinion.icon || !opinion.description) {
             continue;
@@ -563,13 +618,18 @@ const cleanupOpinions = (opinions) => {
     return cleanOpinions;
 };
 
-const saveProfile = async (req, locale, {
+type SaveProfile = Omit<Profile, 'linksMetadata' | 'verifiedLinks' | 'footerAreas' | 'credentials' |
+        'card' | 'cardDark' | 'circle' | 'markdown' | 'events' | 'customEvents' | 'lastUpdate'>
+    & Partial<Pick<Profile, 'markdown' | 'events' | 'customEvents'>>
+    & Pick<ProfileRow, 'footerAreas' | 'credentials'>;
+
+const saveProfile = async (req: Request, locale: string, {
     opinions, names, pronouns, description, birthday, timezone, links, flags, customFlags, words, sensitive,
     teamName, footerName, footerAreas, credentials, credentialsLevel, credentialsName,
     markdown = false, events = [], customEvents = [],
-}) => {
+}: SaveProfile) => {
     // TODO just make it a transaction...
-    const ids = (await req.db.all(SQL`SELECT * FROM profiles WHERE userId = ${req.user.id} AND locale = ${locale}`)).map((row) => row.id);
+    const ids = (await req.db.all<ProfileRow>(SQL`SELECT * FROM profiles WHERE userId = ${req.user!.id} AND locale = ${locale}`)).map((row) => row.id);
     let profileId;
     if (ids.length) {
         profileId = ids[0];
@@ -603,7 +663,7 @@ const saveProfile = async (req, locale, {
     } else {
         profileId = ulid();
         await req.db.get(SQL`INSERT INTO profiles (id, userId, locale, opinions, names, pronouns, description, birthday, timezone, links, flags, customFlags, words, sensitive, markdown, events, customEvents, active, teamName, footerName, footerAreas, lastUpdate)
-            VALUES (${profileId}, ${req.user.id}, ${locale},
+            VALUES (${profileId}, ${req.user!.id}, ${locale},
                     ${JSON.stringify(opinions)},
                     ${JSON.stringify(names)},
                     ${JSON.stringify(pronouns)},
@@ -649,32 +709,35 @@ router.post('/profile/save', handleErrorAsync(async (req, res) => {
         req.body.customFlags = Object.values(req.body.customFlags);
     }
 
-    if (req.body.opinions.length > 10 ||
-        req.body.names.length > 128 ||
-        req.body.pronouns.length > 128 ||
-        req.body.links.length > 128 ||
-        req.body.customFlags.length > 128 ||
-        req.body.circle.length > 16 ||
-        req.body.words.filter((c) => c.values.length > 64).length > 0 ||
-        req.body.sensitive.length > 16 ||
-        req.body.events.length > 100 ||
-        req.body.customEvents.length > 100
+    const profile: SaveProfilePayload = req.body;
+
+    if (profile.opinions.length > 10 ||
+        profile.names.length > 128 ||
+        profile.pronouns.length > 128 ||
+        profile.links.length > 128 ||
+        profile.customFlags.length > 128 ||
+        profile.circle.length > 16 ||
+        profile.words.filter((c) => c.values.length > 64).length > 0 ||
+        profile.sensitive.length > 16 ||
+        profile.events.length > 100 ||
+        profile.customEvents.length > 100
     ) {
         await auditLog(req, 'profile/form_validation_failed', { ...req.body });
         return res.status(400).json({ error: 'crud.validation.genericForm' });
     }
 
-    const opinions = cleanupOpinions(req.body.opinions);
-    const names = req.body.names.map((p) => {
-        return { ...p, value: p.value.substring(0, global.config.profile.longNames ? 256 : 32) };
+    const opinions = cleanupOpinions(profile.opinions);
+    const nameMaxLength = global.config.profile.editorEnabled && global.config.profile.longNames ? 256 : 32;
+    const names = profile.names.map((p) => {
+        return { ...p, value: p.value.substring(0, nameMaxLength) };
     });
-    const pronouns = req.body.pronouns.map((p) => {
+    const pronouns = profile.pronouns.map((p) => {
         return { ...p, value: p.value.substring(0, 192) };
     });
-    const description = req.body.description.substring(0, 1024);
-    const birthday = cleanupBirthday(req.body.birthday || null);
-    const links = req.body.links.filter((x) => !!x && isValidLink(x));
-    const customFlags = req.body.customFlags.filter((x) => x.name && (!x.link || isValidLink(x.link))).map((x) => {
+    const description = profile.description.substring(0, 1024);
+    const birthday = cleanupBirthday(profile.birthday || null);
+    const links = profile.links.filter((x) => !!x && isValidLink(x));
+    const customFlags = profile.customFlags.filter((x) => x.name && (!x.link || isValidLink(x.link))).map((x) => {
         return {
             value: x.value,
             name: x.name.substring(0, 24),
@@ -683,23 +746,23 @@ router.post('/profile/save', handleErrorAsync(async (req, res) => {
             link: x.link ? normaliseUrl(x.link) : null,
         };
     });
-    const words = req.body.words.map((c) => {
+    const words = profile.words.map((c) => {
         return { ...c,
             values: c.values.map((p) => {
                 return { ...p, value: p.value.substring(0, 32) };
             }) };
     });
-    const sensitive = req.body.sensitive.filter((x) => !!x).map((x) => x.substring(0, 64));
-    const timezone = req.body.timezone
+    const sensitive = profile.sensitive.filter((x) => !!x).map((x) => x.substring(0, 64));
+    const timezone = profile.timezone
         ? {
-            tz: req.body.timezone.tz,
-            area: req.body.timezone.area,
-            loc: req.body.timezone.loc,
+            tz: profile.timezone.tz,
+            area: profile.timezone.area,
+            loc: profile.timezone.loc,
         }
         : null;
-    const markdown = !!req.body.markdown;
-    const events = req.body.events.filter((x) => !!x && x.length < 256);
-    const customEvents = req.body.customEvents.filter((x) => {
+    const markdown = !!profile.markdown;
+    const events = profile.events.filter((x) => !!x && x.length < 256);
+    const customEvents = profile.customEvents.filter((x) => {
         return x.name && x.name.length <= 24 &&
             x.month && x.day &&
             (x.comment || '').length <= 128;
@@ -715,22 +778,22 @@ router.post('/profile/save', handleErrorAsync(async (req, res) => {
         links,
         events,
         customEvents,
-        flags: req.body.flags,
+        flags: profile.flags,
         customFlags,
         words,
         sensitive,
         markdown,
-        teamName: req.body.teamName,
-        footerName: req.body.footerName,
-        footerAreas: (req.body.footerAreas || []).join(','),
-        credentials: (req.body.credentials || []).join('|'),
-        credentialsLevel: req.body.credentialsLevel,
-        credentialsName: req.body.credentialsName,
+        teamName: profile.teamName,
+        footerName: profile.footerName,
+        footerAreas: (profile.footerAreas || []).join(','),
+        credentials: (profile.credentials || []).join('|'),
+        credentialsLevel: profile.credentialsLevel,
+        credentialsName: profile.credentialsName,
     });
 
     await req.db.get(SQL`DELETE FROM user_connections WHERE from_profileId = ${profileId}`);
-    const usernameIdMap = await usernamesToIds(req.db, req.body.circle.map((r) => r.username));
-    for (const connection of req.body.circle) {
+    const usernameIdMap = await usernamesToIds(req.db, profile.circle.map((r) => r.username));
+    for (const connection of profile.circle) {
         const toUserId = usernameIdMap[normaliseWithLink(connection.username)];
         const relationship = connection.relationship.substring(0, 64).trim();
         if (toUserId === undefined || !relationship) {
@@ -744,85 +807,85 @@ router.post('/profile/save', handleErrorAsync(async (req, res) => {
         )`);
     }
 
-    if ((req.body.propagate || []).includes('teamName')) {
+    if ((profile.propagate || []).includes('teamName')) {
         await req.db.get(SQL`UPDATE profiles
-            SET teamName = ${req.isGranted() ? req.body.teamName || null : ''}
+            SET teamName = ${req.isGranted() ? profile.teamName || null : ''}
             WHERE userId = ${req.user.id} AND teamName != '' AND teamName IS NOT NULL;
         `);
     }
 
-    if ((req.body.propagate || []).includes('footerName')) {
+    if ((profile.propagate || []).includes('footerName')) {
         await req.db.get(SQL`UPDATE profiles
-            SET footerName = ${req.isGranted() ? req.body.footerName || null : ''}
+            SET footerName = ${req.isGranted() ? profile.footerName || null : ''}
             WHERE userId = ${req.user.id} AND footerName != '' AND footerName IS NOT NULL;
         `);
     }
 
-    if ((req.body.propagate || []).includes('names')) {
+    if ((profile.propagate || []).includes('names')) {
         await req.db.get(SQL`UPDATE profiles
-            SET names = ${JSON.stringify(req.body.names)}
+            SET names = ${JSON.stringify(profile.names)}
             WHERE userId = ${req.user.id};
         `);
     }
 
-    if ((req.body.propagate || []).includes('flags')) {
+    if ((profile.propagate || []).includes('flags')) {
         await req.db.get(SQL`UPDATE profiles
-            SET flags = ${JSON.stringify(req.body.flags)}
+            SET flags = ${JSON.stringify(profile.flags)}
             WHERE userId = ${req.user.id};
         `);
     }
 
-    if ((req.body.propagate || []).includes('customFlags')) {
+    if ((profile.propagate || []).includes('customFlags')) {
         await req.db.get(SQL`UPDATE profiles
-            SET customFlags = ${JSON.stringify(req.body.customFlags)}
+            SET customFlags = ${JSON.stringify(profile.customFlags)}
             WHERE userId = ${req.user.id};
         `);
     }
 
-    if ((req.body.propagate || []).includes('links')) {
+    if ((profile.propagate || []).includes('links')) {
         await req.db.get(SQL`UPDATE profiles
-            SET links = ${JSON.stringify(req.body.links.filter((x) => !!x))}
+            SET links = ${JSON.stringify(profile.links.filter((x) => !!x))}
             WHERE userId = ${req.user.id};
         `);
     }
 
-    if ((req.body.propagate || []).includes('links')) {
+    if ((profile.propagate || []).includes('links')) {
         await req.db.get(SQL`UPDATE profiles
-            SET links = ${JSON.stringify(req.body.links.filter((x) => !!x))}
+            SET links = ${JSON.stringify(profile.links.filter((x) => !!x))}
             WHERE userId = ${req.user.id};
         `);
     }
 
-    if ((req.body.propagate || []).includes('birthday')) {
+    if ((profile.propagate || []).includes('birthday')) {
         await req.db.get(SQL`UPDATE profiles
-            SET birthday = ${cleanupBirthday(req.body.birthday || null)}
+            SET birthday = ${cleanupBirthday(profile.birthday || null)}
             WHERE userId = ${req.user.id};
         `);
     }
 
-    if ((req.body.propagate || []).includes('timezone')) {
+    if ((profile.propagate || []).includes('timezone')) {
         await req.db.get(SQL`UPDATE profiles
             SET timezone = ${JSON.stringify(timezone)}
             WHERE userId = ${req.user.id};
         `);
     }
 
-    if ((req.body.propagate || []).includes('events')) {
+    if ((profile.propagate || []).includes('events')) {
         await req.db.get(SQL`UPDATE profiles
             SET events = ${JSON.stringify(events)}
             WHERE userId = ${req.user.id};
         `);
     }
 
-    for (let url of links) {
-        url = normaliseUrl(url);
-        if (!url) {
+    for (const url of links) {
+        const normalizedUrl = normaliseUrl(url);
+        if (!normalizedUrl) {
             continue;
         }
-        await req.db.get(SQL`INSERT INTO links (url) VALUES (${url}) ON CONFLICT (url) DO UPDATE SET expiresAt = null`);
+        await req.db.get(SQL`INSERT INTO links (url) VALUES (${normalizedUrl}) ON CONFLICT (url) DO UPDATE SET expiresAt = null`);
     }
 
-    let sus = [...isSuspicious(req.body)];
+    let sus = [...isSuspicious(profile)];
     // keywords with a lot of false positives should only trigger when accompanied by at least one other keyword
     if (sus.length === 1 && mildSus.filter((k) => sus[0].startsWith(`${k} (`)).length > 0) {
         sus = [];
@@ -835,7 +898,7 @@ router.post('/profile/save', handleErrorAsync(async (req, res) => {
         await auditLog(req, 'profile/triggered_report', { ...req.body });
     }
 
-    if (req.body.teamName) {
+    if (profile.teamName) {
         await caches.admins.invalidate();
         await caches.adminsFooter.invalidate();
     }
@@ -860,7 +923,7 @@ router.post('/profile/delete/:locale', handleErrorAsync(async (req, res) => {
 }));
 
 router.post('/profile/report/:username', handleErrorAsync(async (req, res) => {
-    const user = await req.db.get(SQL`SELECT id FROM users WHERE usernameNorm = ${normalise(req.params.username)}`);
+    const user = await req.db.get<Pick<UserRow, 'id'>>(SQL`SELECT id FROM users WHERE usernameNorm = ${normalise(req.params.username)}`);
     if (!user) {
         return res.status(400).json({ error: 'Missing user' });
     }
@@ -870,7 +933,7 @@ router.post('/profile/report/:username', handleErrorAsync(async (req, res) => {
 
     await req.db.get(SQL`
         INSERT INTO reports (id, userId, reporterId, isAutomatic, comment, isHandled, snapshot)
-        VALUES (${ulid()}, ${user.id}, ${req.user.id}, 0, ${req.body.comment}, 0, ${await profilesSnapshot(req.db, normalise(req.params.username))});
+        VALUES (${ulid()}, ${user.id}, ${req.user!.id}, 0, ${req.body.comment}, 0, ${await profilesSnapshot(req.db, normalise(req.params.username))});
     `);
 
     await auditLog(req, 'mod/reported', {
@@ -924,7 +987,7 @@ router.post('/profile/remove-self-circle/:username', handleErrorAsync(async (req
     if (!req.user) {
         return res.status(401).json({ error: 'Unauthorised' });
     }
-    const user = await req.db.get(SQL`SELECT id FROM users WHERE usernameNorm = ${normalise(req.params.username)}`);
+    const user = await req.db.get<Pick<UserRow, 'id'>>(SQL`SELECT id FROM users WHERE usernameNorm = ${normalise(req.params.username)}`);
     if (!user) {
         return res.status(400).json({ error: 'Missing user' });
     }
@@ -943,15 +1006,25 @@ router.post('/profile/remove-self-circle/:username', handleErrorAsync(async (req
     return res.json('OK');
 }));
 
-router.get('/profile/export', handleErrorAsync(async (req, res) => {
+interface ProfileExportData {
+    version: 1;
+    profiles: Record<string, ProfileExportProfile>;
+    images: Record<string, { flag: string }>;
+}
+
+type ProfileExportProfile = Omit<Profile, 'linksMetadata' | 'verifiedLinks' | 'footerAreas' | 'credentials' |
+        'card' | 'cardDark' | 'circle' | 'lastUpdate'>
+    & Pick<ProfileRow, 'footerAreas' | 'credentials'>;
+
+router.get('/profile/export', handleErrorAsync(async (req: Request, res: Response) => {
     if (!req.user || req.user.bannedReason) {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
-    const profiles = {};
-    const customFlagIds = new Set();
-    for (const profile of await req.db.all(SQL`SELECT * FROM profiles WHERE userId = ${req.user.id}`)) {
-        const exportProfile = {
+    const profiles: ProfileExportData['profiles'] = {};
+    const customFlagIds: Set<string> = new Set();
+    for (const profile of await req.db.all<ProfileRow>(SQL`SELECT * FROM profiles WHERE userId = ${req.user.id}`)) {
+        const exportProfile: ProfileExportProfile = {
             names: JSON.parse(profile.names),
             pronouns: JSON.parse(profile.pronouns),
             description: profile.description,
@@ -961,7 +1034,7 @@ router.get('/profile/export', handleErrorAsync(async (req, res) => {
             words: JSON.parse(profile.words),
             customFlags: JSON.parse(profile.customFlags),
             opinions: JSON.parse(profile.opinions),
-            timezone: JSON.parse(profile.timezone),
+            timezone: JSON.parse(profile.timezone!),
             sensitive: JSON.parse(profile.sensitive),
             teamName: profile.teamName,
             footerName: profile.footerName,
@@ -979,7 +1052,7 @@ router.get('/profile/export', handleErrorAsync(async (req, res) => {
     }
 
     const s3 = new S3(awsConfig);
-    const images = {};
+    const images: ProfileExportData['images'] = {};
     for (const id of customFlagIds) {
         try {
             const data = await s3.getObject({
@@ -987,7 +1060,7 @@ router.get('/profile/export', handleErrorAsync(async (req, res) => {
                 ...awsParams,
             });
             images[id] = {
-                flag: data.Body.toString('base64'),
+                flag: data.Body!.toString('base64'),
             };
         } catch (error) {
             Sentry.captureException(error);
@@ -1002,7 +1075,7 @@ router.get('/profile/export', handleErrorAsync(async (req, res) => {
         version: 1,
         profiles,
         images,
-    })).toString('base64');
+    } satisfies ProfileExportData)).toString('base64');
 
     const signature = crypto.sign(payload);
 
@@ -1021,7 +1094,7 @@ router.post('/profile/import', multer({ limits: { fileSize: 10 * 1024 * 1024 } }
         return res.status(401).json({ error: 'One file expected' });
     }
 
-    const contentParts = zlib.gunzipSync(req.files[0].buffer).toString('utf-8')
+    const contentParts = zlib.gunzipSync((req.files as Express.Multer.File[])[0].buffer).toString('utf-8')
         .split('\n');
     if (contentParts.length !== 2) {
         return res.status(401).json({ error: 'profile.backup.error.signature' });
@@ -1033,7 +1106,7 @@ router.post('/profile/import', multer({ limits: { fileSize: 10 * 1024 * 1024 } }
         return res.status(400).json({ error: 'profile.backup.error.signature' });
     }
 
-    const { profiles, images } = JSON.parse(Buffer.from(payload, 'base64').toString('utf-8'));
+    const { profiles, images } = JSON.parse(Buffer.from(payload, 'base64').toString('utf-8')) as ProfileExportData;
 
     const s3 = new S3(awsConfig);
     for (const [id, sizes] of Object.entries(images)) {

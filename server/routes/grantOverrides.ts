@@ -5,8 +5,9 @@ import { Router } from 'express';
 import fetch from 'node-fetch';
 import assert from 'assert';
 import { handleErrorAsync } from '../../src/helpers.ts';
+import type { Database } from '../db.ts';
 
-const normalizeDomainName = (domain) => {
+const normalizeDomainName = (domain: string): string => {
     const url = new URL(`https://${domain.replace(/^https?:\/\//, '')}`);
     assert(url.port === '');
     return url.hostname;
@@ -28,7 +29,7 @@ const config = {
 
 const router = Router();
 
-const mastodonGetOAuthKeys = async (db, instance) => {
+const mastodonGetOAuthKeys = async (db: Database, instance: string) => {
     // TODO figure out why it doesn't work
     // const existingKeys = await db.get(SQL`
     //     SELECT client_id, client_secret
@@ -45,7 +46,7 @@ const mastodonGetOAuthKeys = async (db, instance) => {
             client_name: 'pronouns.page',
             redirect_uris: config.mastodon.redirect_uri,
             scopes: config.mastodon.scopes.join(' '),
-            website: process.env.HOME_URL,
+            website: process.env.HOME_URL!,
         }).toString(),
         headers: {
             'Content-Type': 'application/x-www-form-urlencoded',
@@ -63,7 +64,7 @@ const mastodonGetOAuthKeys = async (db, instance) => {
 
 router.get('/connect/mastodon', handleErrorAsync(async (req, res) => {
     assert(req.query.instance);
-    const instance = normalizeDomainName(req.query.instance);
+    const instance = normalizeDomainName(req.query.instance as string);
     const { client_id, client_secret } = await mastodonGetOAuthKeys(req.db, instance);
     req.session.grant = { instance, client_id, client_secret };
     res.redirect(`https://${instance}/oauth/authorize?${new URLSearchParams({
@@ -84,11 +85,11 @@ router.get('/user/social/mastodon', handleErrorAsync(async (req, res, next) => {
         method: 'POST',
         body: new URLSearchParams({
             grant_type: 'authorization_code',
-            client_id,
-            client_secret,
+            client_id: client_id!,
+            client_secret: client_secret!,
             redirect_uri: config.mastodon.redirect_uri,
             scope: config.mastodon.scopes.join(' '),
-            code: req.query.code,
+            code: req.query.code as string,
         }).toString(),
         headers: {
             'Content-Type': 'application/x-www-form-urlencoded',
@@ -113,7 +114,7 @@ router.get('/user/social/mastodon', handleErrorAsync(async (req, res, next) => {
 
 router.get('/connect/indieauth', handleErrorAsync(async (req, res) => {
     assert(req.query.instance);
-    const instance = normalizeDomainName(req.query.instance);
+    const instance = normalizeDomainName(req.query.instance as string);
     req.session.grant = { instance };
     res.redirect(`${config.indieauth.server_uri}?${new URLSearchParams({
         me: `https://${instance}`,
@@ -124,13 +125,14 @@ router.get('/connect/indieauth', handleErrorAsync(async (req, res) => {
 
 router.get('/user/social/indieauth', handleErrorAsync(async (req, res, next) => {
     if (!req.session.grant || !req.session.grant.instance || !req.query.code) {
-        next(); return;
+        next();
+        return;
     }
 
     const response = await fetch(config.indieauth.server_uri, {
         method: 'POST',
         body: new URLSearchParams({
-            code: req.query.code,
+            code: req.query.code as string,
             client_id: config.indieauth.client_id,
             redirect_uri: config.indieauth.redirect_uri,
         }).toString(),
@@ -143,7 +145,8 @@ router.get('/user/social/indieauth', handleErrorAsync(async (req, res, next) => 
     const profile = JSON.parse(response);
 
     if (!profile || !profile.me) {
-        next(); return;
+        next();
+        return;
     }
 
     profile.domain = normalizeDomainName(profile.me);

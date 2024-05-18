@@ -1,7 +1,7 @@
 import { fallbackAvatar, gravatar, now } from '../src/helpers.ts';
 import SQL from 'sql-template-strings';
 import type { Database } from './db.ts';
-import type { User } from '../src/user.ts';
+import type { UserRow } from './routes/user.ts';
 
 
 const fromPayload = (payloadJson: string): string => {
@@ -9,7 +9,10 @@ const fromPayload = (payloadJson: string): string => {
     return payload.avatarCopy || payload.avatar;
 };
 
-export default async (db: Database, user: User): Promise<string> => {
+export default async (
+    db: Database,
+    user: Pick<UserRow, 'id' | 'username' | 'email' | 'avatarSource'> & { payload?: string },
+): Promise<string> => {
     if (user.avatarSource && user.avatarSource.startsWith('https://')) {
         return user.avatarSource;
     } else if (user.avatarSource === 'gravatar') {

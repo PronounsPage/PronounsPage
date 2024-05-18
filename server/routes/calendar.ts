@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import type { Response } from 'express';
 import * as Sentry from '@sentry/node';
 import { handleErrorAsync, clearLinkedText } from '../../src/helpers.ts';
 import { createEvents } from 'ics';
@@ -6,14 +7,17 @@ import { calendar } from '../../src/calendar/calendar.ts';
 import { loadSuml, loadSumlFromBase } from '../loader.ts';
 import { Calendar, Day } from '../../src/calendar/helpers.ts';
 import SQL from 'sql-template-strings';
-import { normalise } from './user.js';
+import { normalise } from './user.ts';
+import type { Translations } from '../../locale/translations.ts';
+import type { Event } from '../../src/calendar/helpers.ts';
+import type { LocaleDescription } from '../../locale/locales.ts';
 
 // TODO caching? // import { caches } from "../../src/cache";
 
-const translations = loadSuml('translations');
-const fallbackTranslations = loadSumlFromBase('locale/_base/translations');
+const translations = loadSuml('translations') as Translations;
+const fallbackTranslations = loadSumlFromBase('locale/_base/translations') as Translations;
 
-const renderEvents = (yearEvents, res, onlyFirstDays = false, calNameExtra = '') => {
+const renderEvents = (yearEvents: Record<number, Event[]>, res: Response, onlyFirstDays: boolean = false, calNameExtra: string = '') => {
     const events = [];
     let i = 1;
     for (const year in yearEvents) {
@@ -50,13 +54,13 @@ const renderEvents = (yearEvents, res, onlyFirstDays = false, calNameExtra = '')
     );
 };
 
-const getEventName = (name) => {
+const getEventName = (name: string): string => {
     name = translations.calendar.events[name] || fallbackTranslations.calendar.events[name] || name;
     name = name.replace(/{.*?=(.*?)}/g, '$1');
     return name;
 };
 
-const buildMessage = (events, locale, day, link) => {
+const buildMessage = (events: string[], locale: LocaleDescription, day: Day, link: string): string | null => {
     if (events.length === 0) {
         return null;
     }
@@ -70,10 +74,10 @@ const buildMessage = (events, locale, day, link) => {
     return message;
 };
 
-const eventsSummary = (day, locale) => {
-    const eventsRaw = calendar.getCurrentYear().eventsByDate[day.toString()];
+const eventsSummary = (day: Day, locale: LocaleDescription) => {
+    const eventsRaw = calendar.getCurrentYear()!.eventsByDate[day.toString()];
 
-    const link = `${locale.url}/${encodeURIComponent(global.config.calendar.route)}/${day}`;
+    const link = `${locale.url}/${encodeURIComponent(global.config.calendar!.route!)}/${day}`;
     const image = `${locale.url}/calendar/${day}.png`;
 
     let message = null;
@@ -105,9 +109,14 @@ const eventsSummary = (day, locale) => {
     };
 };
 
-const generateURIEncodedPathAlternative = (path) => {
+const generateURIEncodedPathAlternative = (path: string): string[] => {
     return [path, path.replace('@', encodeURIComponent('@'))];
 };
+
+interface ProfileRaw {
+    events: string;
+    customEvents: string;
+}
 
 const router = Router();
 
@@ -128,7 +137,7 @@ router.get('/calendar/:year-:month-:day', handleErrorAsync(async (req, res) => {
 const routeBase = `/queer-calendar-${global.config.locale}`;
 
 router.get(`${routeBase}.ics`, handleErrorAsync(async (req, res) => {
-    const events = {};
+    const events: Record<number, Event[]> = {};
     for (const year of calendar.getAllYears()) {
         events[year.year] = year.events;
     }
@@ -137,7 +146,7 @@ router.get(`${routeBase}.ics`, handleErrorAsync(async (req, res) => {
 }));
 
 router.get(generateURIEncodedPathAlternative(`${routeBase}-@:username.ics`), handleErrorAsync(async (req, res) => {
-    const profiles = await req.db.all(SQL`
+    const profiles = await req.db.all<Pick<ProfileRaw, 'events' | 'customEvents'>>(SQL`
         SELECT events, customEvents FROM profiles p
         LEFT JOIN users u ON p.userId = u.id
         WHERE u.usernameNorm = ${normalise(req.params.username)}
@@ -151,9 +160,9 @@ router.get(generateURIEncodedPathAlternative(`${routeBase}-@:username.ics`), han
     const events = Calendar.generatePersonalCalendarEvents([
         ...JSON.parse(profiles[0].events),
         ...JSON.parse(profiles[0].customEvents),
-    ], calendar.getCurrentYear());
+    ], calendar.getCurrentYear()!);
 
-    const groupedEvents = {};
+    const groupedEvents: Record<number, Event[]> = {};
     for (const year of calendar.getAllYears()) {
         groupedEvents[year.year] = events;
     }

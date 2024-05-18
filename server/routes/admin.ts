@@ -1,25 +1,52 @@
 import { Router } from 'express';
+import type { Request } from 'express';
 import SQL from 'sql-template-strings';
 import avatar from '../avatar.ts';
 import { buildDict, now, shuffle, handleErrorAsync, filterObjectKeys } from '../../src/helpers.ts';
+import type { LocaleDescription } from '../../locale/locales.ts';
 import allLocales from '../../locale/locales.ts';
 import fs from 'fs';
 import { caches } from '../../src/cache.ts';
 import mailer from '../../src/mailer.ts';
-import { profilesSnapshot } from './profile.js';
+import { profilesSnapshot } from './profile.ts';
 import { archiveBan, liftBan } from '../ban.ts';
 import marked from 'marked';
-import { loadCurrentUser } from './user.js';
+import { loadCurrentUser } from './user.ts';
 import { encodeTime, decodeTime, ulid } from 'ulid';
 import Suml from 'suml';
 import buildLocaleList from '../../src/buildLocaleList.ts';
 import auditLog from '../audit.ts';
+import type { UserRow } from './user.ts';
+import type { Database } from '../db.ts';
+import type { Config } from '../../locale/config.ts';
+
+interface BanProposalRow {
+    id: string;
+    userId: string;
+    bannedBy: string;
+    bannedTerms: string;
+    bannedReason: string;
+}
+
+interface StatRow {
+    id: string;
+    locale: string;
+    users: number;
+    data: string;
+}
+
+interface UserMessageRow {
+    id: string;
+    userId: string;
+    adminId: string;
+    message: string;
+}
 
 const router = Router();
 
 router.get('/admin/list', handleErrorAsync(async (req, res) => {
     return res.json(await caches.admins.fetch(async () => {
-        const admins = await req.db.all(SQL`
+        const admins = await req.db.all<any>(SQL`
             SELECT u.username, p.teamName, p.locale, u.id, u.email, u.avatarSource, p.credentials, p.credentialsLevel, p.credentialsName, a.payload
             FROM users u
                 LEFT JOIN profiles p ON p.userId = u.id
@@ -31,7 +58,7 @@ router.get('/admin/list', handleErrorAsync(async (req, res) => {
             ORDER BY RANDOM()
         `);
 
-        const adminsGroupped = buildDict(function* () {
+        const adminsGroupped: Record<string, any[]> = buildDict(function* () {
             yield [global.config.locale, []];
             for (const { code, published } of allLocales) {
                 if (code !== global.config.locale && published) {
@@ -90,7 +117,7 @@ router.get('/admin/users', handleErrorAsync(async (req, res) => {
         LEFT JOIN profiles p ON p.userId = u.id
     `;
 
-    if (req.query.filter) {
+    if (typeof req.query.filter === 'string') {
         conditions.push(SQL`(lower(u.username) LIKE ${`%${req.query.filter.toLowerCase()}%`} OR lower(u.email) LIKE ${`%${req.query.filter.toLowerCase()}%`})`);
     }
     if (req.query.localeFilter) {
@@ -111,23 +138,25 @@ router.get('/admin/users', handleErrorAsync(async (req, res) => {
     sql = sql.append(conditionsSql).append(SQL`
         GROUP BY u.id
         ORDER BY u.id DESC
-        LIMIT ${parseInt(req.query.limit || 100)}
-        OFFSET ${parseInt(req.query.offset || 0)}
+        LIMIT ${req.query.limit ? parseInt(req.query.limit as string) : 100}
+        OFFSET ${req.query.offset ? parseInt(req.query.offset as string) : 0}
     `);
 
     const countSql = SQL`SELECT COUNT(*) AS c FROM (SELECT u.id FROM users u LEFT JOIN profiles p ON p.userId = u.id`.append(conditionsSql).append(' GROUP BY u.id)');
 
     return res.json({
-        count: (await req.db.get(countSql)).c,
-        data: (await req.db.all(sql)).map((u) => {
-            u.profiles = u.profiles ? u.profiles.split(',') : [];
-            return u;
+        count: (await req.db.get<{ c: number }>(countSql))!.c,
+        data: (await req.db.all<Pick<UserRow, 'id' | 'username' | 'email' | 'roles' | 'avatarSource'> & { profiles: string }>(sql)).map((u) => {
+            return {
+                ...u,
+                profiles: u.profiles ? u.profiles.split(',') : [],
+            };
         }),
     });
 }));
 
-const fetchStats = async (req) => {
-    const maxId = (await req.db.get('SELECT MAX(id) AS maxId FROM stats')).maxId;
+const fetchStats = async (req: Request): Promise<any> => {
+    const maxId = (await req.db.get<{ maxId: StatRow['id'] | null }>('SELECT MAX(id) AS maxId FROM stats'))!.maxId;
 
     if (maxId == null) {
         return {
@@ -135,11 +164,11 @@ const fetchStats = async (req) => {
         };
     }
 
-    const stats = {
+    const stats: any = {
         calculatedAt: decodeTime(maxId) / 1000,
     };
 
-    for (const statsRow of await req.db.all(SQL`SELECT locale, users, data FROM stats WHERE id = ${maxId}`)) {
+    for (const statsRow of await req.db.all<Pick<StatRow, 'locale' | 'users' | 'data'>>(SQL`SELECT locale, users, data FROM stats WHERE id = ${maxId}`)) {
         stats[statsRow.locale] = {
             users: statsRow.users,
             ...JSON.parse(statsRow.data),
@@ -169,10 +198,27 @@ router.get('/admin/stats', handleErrorAsync(async (req, res) => {
     return res.json(stats);
 }));
 
+interface Stats {
+    calculatedAt: number;
+    overall: LocaleStats;
+    current: Partial<LocaleStats>;
+}
+
+interface LocaleStats {
+    users: number;
+    cards: number;
+    pageViews?: number;
+    visitors?: number;
+    online?: number;
+    visitDuration?: number;
+    uptime?: number;
+    responseTime?: number;
+}
+
 router.get('/admin/stats-public', handleErrorAsync(async (req, res) => {
     const statsAll = await fetchStats(req);
 
-    const stats = {
+    const stats: Stats = {
         calculatedAt: statsAll.calculatedAt,
         overall: {
             users: statsAll._.users,
@@ -184,7 +230,7 @@ router.get('/admin/stats-public', handleErrorAsync(async (req, res) => {
         current: {},
     };
 
-    for (const [locale, localeStats] of Object.entries(statsAll)) {
+    for (const [locale, localeStats] of Object.entries(statsAll) as any) {
         if (locale === '_' || locale === 'calculatedAt') {
             continue;
         }
@@ -220,16 +266,19 @@ router.get('/admin/stats/users-chart/:locale', handleErrorAsync(async (req, res)
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
-    const formatDate = (d) => `${d.getFullYear()}-${(d.getMonth() + 1).toString().padStart(2, '0')}-${d.getDate().toString()
+    const formatDate = (d: Date) => `${d.getFullYear()}-${(d.getMonth() + 1).toString().padStart(2, '0')}-${d.getDate().toString()
         .padStart(2, '0')}`;
 
-    const stats = {};
-    await req.db.each(SQL`SELECT id, users FROM stats WHERE locale = ${req.params.locale} ORDER BY id ASC`, (_err, { id, users }) => {
-        const date = formatDate(new Date(decodeTime(id)));
-        stats[date] = users; // overwrite with the latest one for the day
-    });
+    const stats: Record<string, number> = {};
+    await req.db.each<Pick<StatRow, 'id' | 'users'>>(
+        SQL`SELECT id, users FROM stats WHERE locale = ${req.params.locale} ORDER BY id ASC`,
+        (_err, { id, users }) => {
+            const date = formatDate(new Date(decodeTime(id)));
+            stats[date] = users; // overwrite with the latest one for the day
+        },
+    );
 
-    const incrementsChart = {};
+    const incrementsChart: Record<string, number> = {};
     let prevUsers = null;
     for (const [date, users] of Object.entries(stats)) {
         incrementsChart[date] = prevUsers === null
@@ -242,29 +291,31 @@ router.get('/admin/stats/users-chart/:locale', handleErrorAsync(async (req, res)
     return res.json(incrementsChart);
 }));
 
+type LocalDescriptionWithConfig = LocaleDescription & { config?: Config };
+
 router.get('/admin/all-locales', handleErrorAsync(async (req, res) => {
     if (!req.isGranted('panel')) {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
-    const locales = buildLocaleList(global.config.locale, true);
+    const locales: Record<string, LocalDescriptionWithConfig> = buildLocaleList(global.config.locale, true);
     for (const locale in locales) {
         if (!locales.hasOwnProperty(locale)) {
             continue;
         }
-        locales[locale].config = new Suml().parse(fs.readFileSync(`./locale/${locale}/config.suml`).toString());
+        locales[locale].config = new Suml().parse(fs.readFileSync(`./locale/${locale}/config.suml`).toString()) as Config;
     }
 
     return res.json(locales);
 }));
 
-const normalise = (s) => s.trim().toLowerCase();
+const normalise = (s: string): string => s.trim().toLowerCase();
 
-const fetchUserByUsername = async (db, username) => {
-    return await db.get(SQL`SELECT id, email FROM users WHERE usernameNorm = ${normalise(username)}`);
+const fetchUserByUsername = async (db: Database, username: string) => {
+    return await db.get<Pick<UserRow, 'id' | 'email'>>(SQL`SELECT id, email FROM users WHERE usernameNorm = ${normalise(username)}`);
 };
 
-const fetchBanProposals = async (db, userId) => {
+const fetchBanProposals = async (db: Database, userId: string) => {
     return await db.all(SQL`
         SELECT p.*, a.username AS bannedByUsername
         FROM ban_proposals p
@@ -278,7 +329,7 @@ router.get('/admin/ban-snapshot/:id', handleErrorAsync(async (req, res) => {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
-    const row = await req.db.get(SQL`
+    const row = await req.db.get<{ banSnapshot: string }>(SQL`
         SELECT banSnapshot
         FROM users
         WHERE users.id = ${req.params.id}
@@ -335,12 +386,12 @@ router.post('/admin/propose-ban/:username', handleErrorAsync(async (req, res) =>
         }
         await req.db.get(SQL`
             DELETE FROM ban_proposals
-            WHERE userId = ${user.id} AND bannedBy = ${req.user.id}
+            WHERE userId = ${user.id} AND bannedBy = ${req.user!.id}
         `);
         await req.db.get(SQL`
             INSERT INTO ban_proposals (id, userId, bannedBy, bannedTerms, bannedReason) VALUES (
                 ${ulid()}, ${user.id},
-                ${req.user.id}, ${req.body.terms.join(',')}, ${req.body.reason}
+                ${req.user!.id}, ${req.body.terms.join(',')}, ${req.body.reason}
             )`);
         await auditLog(req, 'mod/proposed_ban', {
             userId: user.id,
@@ -351,7 +402,7 @@ router.post('/admin/propose-ban/:username', handleErrorAsync(async (req, res) =>
     } else {
         await req.db.get(SQL`
             DELETE FROM ban_proposals
-            WHERE userId = ${user.id} AND bannedBy = ${req.user.id}
+            WHERE userId = ${user.id} AND bannedBy = ${req.user!.id}
         `);
         await auditLog(req, 'mod/cancelled_ban_proposal', {
             userId: user.id,
@@ -378,7 +429,7 @@ router.post('/admin/apply-ban/:username/:id', handleErrorAsync(async (req, res) 
         if (!req.isGranted('*') && proposals.length < 2) {
             return res.status(401).json({ error: 'Unauthorised' });
         }
-        const proposal = await req.db.get(SQL`SELECT * FROM ban_proposals WHERE id = ${req.params.id}`);
+        const proposal = await req.db.get<BanProposalRow>(SQL`SELECT * FROM ban_proposals WHERE id = ${req.params.id}`);
         if (!proposal || proposal.userId !== user.id) {
             return res.status(400).json({ error: 'Invalid ban proposal id' });
         }
@@ -386,7 +437,7 @@ router.post('/admin/apply-ban/:username/:id', handleErrorAsync(async (req, res) 
             UPDATE users
             SET bannedReason = ${proposal.bannedReason},
                 bannedTerms = ${proposal.bannedTerms},
-                bannedBy = ${req.user.id},
+                bannedBy = ${req.user!.id},
                 banSnapshot = ${await profilesSnapshot(req.db, normalise(req.params.username))}
             WHERE id = ${user.id}
         `);
@@ -402,7 +453,7 @@ router.post('/admin/apply-ban/:username/:id', handleErrorAsync(async (req, res) 
         await req.db.get(SQL`
             UPDATE users
             SET bannedReason = null,
-               bannedBy = ${req.user.id}
+               bannedBy = ${req.user!.id}
             WHERE id = ${user.id}
         `);
         await auditLog(req, 'mod/unbanned', {
@@ -474,8 +525,8 @@ router.post('/admin/reports/handle/:id', handleErrorAsync(async (req, res) => {
     return res.json(true);
 }));
 
-const fetchModMessages = async (db, user) => {
-    return db.all(SQL`
+const fetchModMessages = async (db: Database, user: Pick<UserRow, 'id'>) => {
+    return db.all<Pick<UserMessageRow, 'id' | 'message'> & { adminUsername: UserRow['username'] }>(SQL`
         SELECT m.id, a.username as adminUsername, m.message
         FROM user_messages m
             LEFT JOIN users a ON m.adminId = a.id
@@ -501,14 +552,14 @@ router.post('/admin/mod-message/:username', handleErrorAsync(async (req, res) =>
     await req.db.get(SQL`INSERT INTO user_messages (id, userId, adminId, message) VALUES (
         ${ulid()},
         ${user.id},
-        ${req.user.id},
+        ${req.user!.id},
         ${req.body.message}
     )`);
 
     mailer(user.email, 'modMessage', {
         message: req.body.message,
         username: req.params.username,
-        modUsername: req.user.username,
+        modUsername: req.user!.username,
     });
 
     await auditLog(req, 'mod/sent_mod_message', {
@@ -555,7 +606,7 @@ router.post('/admin/overwrite-sensitive/:username', handleErrorAsync(async (req,
         mailer(user.email, 'sensitiveApplied', {
             warnings: req.body.sensitive.join('; '),
             username: req.params.username,
-            modUsername: req.user.username,
+            modUsername: req.user!.username,
         });
     }
 
@@ -595,7 +646,7 @@ router.post('/admin/set-notification-frequency', handleErrorAsync(async (req, re
         return res.status(400).json({ error: 'Bad request' });
     }
 
-    await req.db.get(SQL`UPDATE users SET adminNotifications = ${req.body.frequency} WHERE id = ${req.user.id}`);
+    await req.db.get(SQL`UPDATE users SET adminNotifications = ${req.body.frequency} WHERE id = ${req.user!.id}`);
 
     await auditLog(req, 'team/changed_notification_frequency', {
         frequency: req.body.frequency,
@@ -609,7 +660,7 @@ router.get('/admin/timesheet', handleErrorAsync(async (req, res) => {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
-    const ts = (await req.db.get(SQL`SELECT timesheets FROM users WHERE id = ${req.user.id}`)).timesheets;
+    const ts = (await req.db.get<{ timesheets: string }>(SQL`SELECT timesheets FROM users WHERE id = ${req.user!.id}`))!.timesheets;
 
     return res.json(ts ? JSON.parse(ts) : null);
 }));
@@ -619,7 +670,7 @@ router.post('/admin/timesheet', handleErrorAsync(async (req, res) => {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
-    await req.db.get(SQL`UPDATE users SET timesheets = ${JSON.stringify(req.body.timesheets)} WHERE id = ${req.user.id}`);
+    await req.db.get(SQL`UPDATE users SET timesheets = ${JSON.stringify(req.body.timesheets)} WHERE id = ${req.user!.id}`);
 
     await auditLog(req, 'team/updated_timesheets', {
         timesheets: req.body.timesheets,
@@ -633,8 +684,8 @@ router.get('/admin/timesheets', handleErrorAsync(async (req, res) => {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
-    const timesheetsByUsername = {};
-    for (let { username, timesheets } of await req.db.all(SQL`SELECT username, timesheets FROM users WHERE timesheets IS NOT NULL`)) {
+    const timesheetsByUsername: Record<string, string> = {};
+    for (let { username, timesheets } of await req.db.all<{ username: string, timesheets: any }>(SQL`SELECT username, timesheets FROM users WHERE timesheets IS NOT NULL`)) {
         timesheets = JSON.parse(timesheets);
         if (!req.isGranted('org')) {
             delete timesheets.details;
@@ -662,7 +713,7 @@ router.get('/admin/authenticators/:id', handleErrorAsync(async (req, res) => {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
-    const authenticators = (await req.db.all(SQL`
+    const authenticators = (await req.db.all<any>(SQL`
         SELECT * FROM authenticators
         WHERE userId = ${req.params.id}
         ORDER BY id DESC

@@ -149,12 +149,12 @@ export const makeId = (
     return result;
 };
 
-export const fallbackAvatar = (user: User, size: number = 240): string => {
+export const fallbackAvatar = (user: Pick<User, 'username'>, size: number = 240): string => {
     return `https://avi.avris.it/shape-${size}/${Base64.encode(user.username).replace(/\+/g, '-')
         .replace(/\//g, '_')}.png`;
 };
 
-export const gravatar = (user: User, size: number = 240): string => {
+export const gravatar = (user: Pick<User, 'username' | 'email'> & { emailHash?: string }, size: number = 240): string => {
     return `https://www.gravatar.com/avatar/${user.emailHash || md5(user.email)}?d=${encodeURIComponent(fallbackAvatar(user, size))}&s=${size}`;
 };
 
@@ -281,7 +281,7 @@ export const isGranted = (user: Pick<User, 'roles'>, locale: string | null, area
     return false;
 };
 
-type ErrorAsyncFunction = (req: Request, res: Response, next?: NextFunction) => Promise<unknown>;
+type ErrorAsyncFunction = (req: Request, res: Response, next: NextFunction) => Promise<unknown>;
 export const handleErrorAsync = (func: ErrorAsyncFunction) => {
     return (req: Request, res: Response, next: NextFunction): void => {
         func(req, res, next).catch((error: unknown) => next(error));
@@ -302,7 +302,7 @@ export const clearLinkedText = (text: string, quotes: boolean = true): string =>
     return text;
 };
 
-export const sortClearedLinkedText = <K extends string>(items: Record<K, string>[], key: K): Record<K, string>[] => {
+export const sortClearedLinkedText = <T extends Record<K, string>, K extends string>(items: T[], key: K): T[] => {
     items.sort((a, b) => clearLinkedText(a[key].toLowerCase()).localeCompare(clearLinkedText(b[key].toLowerCase())));
     return items;
 };

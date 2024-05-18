@@ -5,12 +5,15 @@ export interface Profile {
     names: NameOpinion[];
     pronouns: ValueOpinion[];
     description: string;
+    age?: number | null;
     /**
      * @format date
      */
     birthday: string | null;
     timezone: Timezone | null;
     links: string[];
+    linksMetadata: Record<string, LinkMetadata>,
+    verifiedLinks: Record<string, string>,
     flags: string[];
     customFlags: CustomFlag[];
     words: WordCategory[];
@@ -19,13 +22,19 @@ export interface Profile {
     footerAreas: string[];
     credentials: string[];
     credentialsLevel: number | null;
-    credentialsName: string | null;
+    credentialsName: number | null;
+    card: string | null;
+    cardDark: string | null;
     opinions: Record<string, Opinion>;
     circle: RelatedPerson[];
     sensitive: string[];
     markdown: boolean;
     events: string[];
     customEvents: CustomEvent[];
+    /**
+     * @format ulid
+     */
+    lastUpdate: string | null;
 }
 
 export interface ValueOpinion {
@@ -43,6 +52,12 @@ export interface Timezone {
     loc: boolean;
 }
 
+export interface LinkMetadata {
+    favicon: string | null;
+    relMe: string[];
+    nodeinfo: unknown | null;
+}
+
 export interface WordCategory {
     header: string | null;
     values: ValueOpinion[];
@@ -56,10 +71,32 @@ export interface CustomFlag {
     link: string | null;
 }
 
-interface RelatedPerson {
+export interface RelatedPerson {
     avatar: string;
     circleMutual: boolean;
     locale: string;
     relationship: string;
     username: string;
+}
+
+export interface ProfileV1 extends Omit<Profile, 'names' | 'pronouns' | 'words' | 'customFlags'> {
+    names: Record<string, number>;
+    pronouns: Record<string, number>;
+    words: Record<string, number>[];
+    customFlags: Record<string, string>;
+}
+
+export interface SaveProfilePayload extends Omit<Profile, 'linksMetadata' | 'verifiedLinks' | 'opinions' |
+        'card' | 'cardDark' | 'lastUpdate'> {
+    username: string;
+    opinions: OpinionFormValue[];
+    propagate: string[];
+}
+
+export interface OpinionFormValue {
+    key: string;
+    icon: string;
+    description: string;
+    colour: string;
+    style: string;
 }

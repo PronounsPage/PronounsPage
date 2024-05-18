@@ -1,11 +1,4 @@
-import type { Profile, ValueOpinion, NameOpinion, CustomFlag } from '../src/profile.ts';
-
-interface ProfileV1 extends Omit<Profile, 'names' | 'pronouns' | 'words' | 'customFlags'> {
-    names: Record<string, number>;
-    pronouns: Record<string, number>;
-    words: Record<string, number>[];
-    customFlags: Record<string, string>;
-}
+import type { Profile, ProfileV1, ValueOpinion, NameOpinion, CustomFlag } from '../src/profile.ts';
 
 const opinions: Record<string, number> = {
     yes: 1,
@@ -67,7 +60,7 @@ export const upgradeToV2 = (profileV1: ProfileV1): Profile => {
     };
 };
 
-export const downgradeToV1 = (profileV2: Profile): ProfileV1 => {
+export const downgradeToV1 = (profileV2: Partial<Profile>): Partial<ProfileV1> => {
     return {
         ...profileV2,
         names: downgradeOpinionsListToV1(profileV2.names)!,

@@ -1,3 +1,4 @@
+import type { Request } from 'express';
 import { Router } from 'express';
 import SQL from 'sql-template-strings';
 import sha1 from 'sha1';
@@ -7,22 +8,38 @@ import { groupBy, handleErrorAsync } from '../../src/helpers.ts';
 import { intersection, difference } from '../../src/sets.ts';
 import { buildChart } from '../../src/stats.ts';
 import auditLog from '../audit.ts';
+import type { Aggregate } from '../../locale/config.ts';
 
-const getIp = (req) => {
+interface CensusRow {
+    id: string;
+    locale: string;
+    edition: string;
+    userId: string | null;
+    fingerprint: string | null;
+    answers: string;
+    writins: string;
+    ip: string | null;
+    userAgent: string | null;
+    suspicious: number;
+    troll: number | null;
+    relevant: number | null;
+}
+
+const getIp = (req: Request): string | undefined => {
     try {
-        return req.headers['x-forwarded-for'] || req.connection.remoteAddress || req.ips.join(',') || req.ip;
+        return req.headers['x-forwarded-for'] as string || req.connection.remoteAddress || req.ips.join(',') || req.ip;
     } catch {
         return '';
     }
 };
 
-const buildFingerprint = (req) => sha1(`
+const buildFingerprint = (req: Request): string => sha1(`
     ${getIp(req)}
     ${req.headers['user-agent']}
     ${req.headers['accept-language']}
 `);
 
-const hasFinished = async (req) => {
+const hasFinished = async (req: Request): Promise<boolean> => {
     if (req.user) {
         const byUser = await req.db.get(SQL`
             SELECT * FROM census_deduplication
@@ -44,25 +61,26 @@ const hasFinished = async (req) => {
     return !!byFingerprint;
 };
 
-const isRelevant = (answers) => {
-    return global.config.census.relevant.includes(answers['0']);
+const isRelevant = (answers: Record<string, string>): boolean => {
+    return global.config.census.relevant!.includes(answers['0']);
 };
 
-const isTroll = (answers, writins) => {
+const isTroll = (answers: Record<string, string>, writins: Record<string, string>): boolean | null => {
     if (Object.values(writins).filter((x) => !!x).length) {
         return null; // unknown, send to moderation
     }
 
-    for (const i in global.config.census.questions) {
-        if (global.config.census.questions[i].type === 'textarea' && answers[i.toString()]) {
-            return null; // unknown, send to moderation
-        }
+    const hasAnswersToTextAnswers = global.config.census.questions!.some((question, index) => {
+        return question.type === 'textarea' && answers[index.toString()];
+    });
+    if (hasAnswersToTextAnswers) {
+        return null; // unknown, send to moderation
     }
 
     return false; // no free-text provided
 };
 
-const boolToInt = (value) => {
+const boolToInt = (value: unknown): number | null => {
     if (value === null) {
         return null;
     }
@@ -109,8 +127,8 @@ router.post('/census/submit', handleErrorAsync(async (req, res) => {
     return res.json(id);
 }));
 
-const normaliseCensusGraph = (graph) => {
-    const newGraph = {};
+const normaliseCensusGraph = (graph: Record<string, number>): Record<string, number> => {
+    const newGraph: Record<string, number> = {};
     Object.entries(graph).forEach(([date, count]) => {
         date = date.substring(5); // remove year
         if (date.startsWith('02')) { // only accept February (other months might appear because of a timezone bug, dismiss them)
@@ -119,6 +137,10 @@ const normaliseCensusGraph = (graph) => {
     });
     return newGraph;
 };
+
+interface Count {
+    c: number;
+}
 
 router.get('/census/count', handleErrorAsync(async (req, res) => {
     if (!req.isGranted('census')) {
@@ -134,32 +156,32 @@ router.get('/census/count', handleErrorAsync(async (req, res) => {
     // duplication reason: https://github.com/felixfbecker/node-sql-template-strings/issues/71
 
     return res.json({
-        all: (await req.db.get(SQL`
+        all: (await req.db.get<Count>(SQL`
             SELECT COUNT(*) as c FROM census
             WHERE locale = ${global.config.locale}
               AND edition = ${global.config.census.edition}
-        `)).c,
-        nonbinary: (await req.db.get(SQL`
+        `))!.c,
+        nonbinary: (await req.db.get<Count>(SQL`
             SELECT COUNT(*) as c FROM census
             WHERE locale = ${global.config.locale}
               AND edition = ${global.config.census.edition}
               AND relevant = 1
-        `)).c,
-        usable: (await req.db.get(SQL`
+        `))!.c,
+        usable: (await req.db.get<Count>(SQL`
             SELECT COUNT(*) as c FROM census
             WHERE locale = ${global.config.locale}
               AND edition = ${global.config.census.edition}
               AND relevant = 1
               AND troll = 0
-        `)).c,
-        awaiting: (await req.db.get(SQL`
+        `))!.c,
+        awaiting: (await req.db.get<Count>(SQL`
             SELECT COUNT(*) as c FROM census
             WHERE locale = ${global.config.locale}
               AND edition = ${global.config.census.edition}
               AND troll IS NULL
-        `)).c,
+        `))!.c,
         graphs: Object.fromEntries(Object.entries(groupBy(
-            await req.db.all(SQL`
+            await req.db.all<Pick<CensusRow, 'edition' | 'id'>>(SQL`
                         SELECT edition, id
                         FROM census
                         WHERE locale = ${global.config.locale}
@@ -173,7 +195,7 @@ router.get('/census/count', handleErrorAsync(async (req, res) => {
     });
 }));
 
-const calculateAggregate = (config, answer) => {
+const calculateAggregate = (config: Aggregate, answer: Set<number | string>): boolean => {
     const expected = new Set(config.values);
     if (config.exclusive && difference(answer, expected).size > 0) {
         return false;
@@ -194,7 +216,7 @@ router.get('/census/export', handleErrorAsync(async (req, res) => {
     }
 
     const report = [];
-    for (let { answers, writins } of await req.db.all(SQL`
+    for (const { answers: answersRaw, writins: writinsRaw } of await req.db.all<Pick<CensusRow, 'answers' | 'writins'>>(SQL`
         SELECT answers, writins FROM census
         WHERE locale = ${global.config.locale}
           AND edition = ${global.config.census.edition}
@@ -202,34 +224,28 @@ router.get('/census/export', handleErrorAsync(async (req, res) => {
           AND troll = 0
           AND relevant = 1
     `)) {
-        answers = JSON.parse(answers);
-        writins = JSON.parse(writins);
+        const answers = JSON.parse(answersRaw) as Record<string, string>;
+        const writins = JSON.parse(writinsRaw);
 
-        const answer = {};
+        const answer: Record<string, number | string> = {};
         let i = 0;
-        for (const question of global.config.census.questions) {
+        for (const question of global.config.census.questions!) {
             if (question.type === 'checkbox') {
-                const answerForAggregate = new Set();
+                const answerForAggregate: Set<string> = new Set();
                 for (const [option, _comment] of question.options) {
-                    const checked = (answers[i.toString()] || []).includes(option);
+                    const checked = (answers[i.toString()] || [] as string[]).includes(option);
                     answer[`${i}_${option}`] = checked ? 1 : '';
                     if (checked) {
                         answerForAggregate.add(option);
                     }
                 }
-                for (const aggr in question.aggregates || {}) {
-                    if (!question.aggregates.hasOwnProperty(aggr)) {
-                        continue;
-                    }
-                    answer[`${i}_aggr_${aggr}`] = calculateAggregate(question.aggregates[aggr], answerForAggregate) ? 1 : '';
+                for (const [key, aggr] of Object.entries(question.aggregates || {})) {
+                    answer[`${i}_aggr_${key}`] = calculateAggregate(aggr, answerForAggregate) ? 1 : '';
                 }
             } else {
                 answer[`${i}_`] = (answers[i.toString()] || '').replace(/\n/g, ' | ');
-                for (const aggr in question.aggregates || {}) {
-                    if (!question.aggregates.hasOwnProperty(aggr)) {
-                        continue;
-                    }
-                    answer[`${i}_aggr_${aggr}`] = calculateAggregate(question.aggregates[aggr], new Set([answer[`${i}_`]])) ? 1 : '';
+                for (const [key, aggr] of Object.entries(question.aggregates || {})) {
+                    answer[`${i}_aggr_${key}`] = calculateAggregate(aggr, new Set([answer[`${i}_`]])) ? 1 : '';
                 }
             }
             if (question.writein) {

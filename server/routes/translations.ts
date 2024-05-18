@@ -2,7 +2,7 @@ import { Router } from 'express';
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 import { findAdmins, handleErrorAsync } from '../../src/helpers.ts';
-import { deduplicateEmailPreset } from './user.js';
+import { deduplicateEmailPreset } from './user.ts';
 import auditLog from '../audit.ts';
 
 const router = Router();

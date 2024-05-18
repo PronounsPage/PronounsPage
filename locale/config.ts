@@ -899,7 +899,7 @@ interface CensusNumberQuestion extends CensusBaseQuestion {
 
 type CensusQuestion = CensusOptionsQuestion | CensusTextQuestion | CensusNumberQuestion;
 
-interface Aggregate {
+export interface Aggregate {
     operation: 'OR' | 'AND';
     values: string[];
     exclusive?: boolean;

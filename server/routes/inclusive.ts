@@ -4,9 +4,28 @@ import { ulid } from 'ulid';
 import { isTroll, handleErrorAsync, sortClearedLinkedText } from '../../src/helpers.ts';
 import { caches } from '../../src/cache.ts';
 import auditLog from '../audit.ts';
+import type { Database } from '../db.ts';
+import type { User } from '../../src/user.ts';
 
-const approve = async (db, id) => {
-    const { base_id } = await db.get(SQL`SELECT base_id FROM inclusive WHERE id=${id}`);
+interface InclusiveRow {
+    id: string;
+    insteadOf: string;
+    say: string | null;
+    because: string | null;
+    locale: string;
+    approved: number | null;
+    base_id: string | null;
+    author_id: string | null;
+    categories: string | null;
+    links: string | null;
+    deleted: number | null;
+    clarification: string | null;
+}
+
+type InclusiveRowWithAuthor = InclusiveRow & { author: User['username'] };
+
+const approve = async (db: Database, id: string) => {
+    const { base_id } = await db.get(SQL`SELECT base_id FROM inclusive WHERE id=${id}`) as Pick<InclusiveRow, 'base_id'>;
     if (base_id) {
         await db.get(SQL`
             UPDATE inclusive
@@ -26,7 +45,7 @@ const router = Router();
 
 router.get('/inclusive', handleErrorAsync(async (req, res) => {
     return res.json(await caches.inclusive.fetch(async () => {
-        return sortClearedLinkedText(await req.db.all(SQL`
+        return sortClearedLinkedText(await req.db.all<InclusiveRowWithAuthor>(SQL`
             SELECT i.*, u.username AS author FROM inclusive i
             LEFT JOIN users u ON i.author_id = u.id
             WHERE i.locale = ${global.config.locale}
@@ -38,7 +57,7 @@ router.get('/inclusive', handleErrorAsync(async (req, res) => {
 
 router.get('/inclusive/search/:term', handleErrorAsync(async (req, res) => {
     const term = `%${req.params.term}%`;
-    return res.json(sortClearedLinkedText(await req.db.all(SQL`
+    return res.json(sortClearedLinkedText(await req.db.all<InclusiveRowWithAuthor>(SQL`
         SELECT i.*, u.username AS author FROM inclusive i
         LEFT JOIN users u ON i.author_id = u.id
         WHERE i.locale = ${global.config.locale}

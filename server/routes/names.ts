@@ -4,9 +4,30 @@ import { ulid } from 'ulid';
 import { handleErrorAsync, isTroll } from '../../src/helpers.ts';
 import { caches } from '../../src/cache.ts';
 import auditLog from '../audit.ts';
+import type { Database } from '../db.ts';
 
-const approve = async (db, id) => {
-    const { base_id } = await db.get(SQL`SELECT base_id FROM names WHERE id=${id}`);
+interface NameRow {
+    id: string;
+    name: string;
+    locale: string;
+    origin: string | null;
+    meaning: string | null;
+    usage: string | null;
+    legally: string | null;
+    pros: string | null;
+    cons: string | null;
+    notablePeople: string | null;
+    links: string | null;
+    namedays: string | null;
+    namedaysComment: string | null;
+    deleted: number;
+    approved: number;
+    base_id: string | null;
+    author_id: string | null;
+}
+
+const approve = async (db: Database, id: string) => {
+    const { base_id } = (await db.get<Pick<NameRow, 'base_id'>>(SQL`SELECT base_id FROM names WHERE id=${id}`))!;
     if (base_id) {
         await db.get(SQL`
             UPDATE names

@@ -1,11 +1,34 @@
 import { Router } from 'express';
+import type { Request } from 'express';
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 import { clearKey, handleErrorAsync } from '../../src/helpers.ts';
 import auditLog from '../audit.ts';
+import type { Database } from '../db.ts';
 
-const approve = async (db, id) => {
-    const { base_id } = await db.get(SQL`SELECT base_id FROM sources WHERE id=${id}`);
+export interface SourceRow {
+    id: string;
+    locale: string;
+    pronouns: string;
+    type: string;
+    author: string | null;
+    title: string;
+    extra: string | null;
+    year: number | null;
+    fragments: string;
+    comment: string | null;
+    link: string | null;
+    submitter_id: string | null;
+    approved: number | null;
+    deleted: number | null;
+    base_id: string | null;
+    key: string | null;
+    images: string | null;
+    spoiler: string;
+}
+
+const approve = async (db: Database, id: string) => {
+    const { base_id } = (await db.get<Pick<SourceRow, 'base_id'>>(SQL`SELECT base_id FROM sources WHERE id=${id}`))!;
     if (base_id) {
         await db.get(SQL`
             UPDATE sources
@@ -20,12 +43,12 @@ const approve = async (db, id) => {
     `);
 };
 
-const keyGetMain = (key) => {
+const keyGetMain = (key: string): string => {
     return key.split('/')[0];
 };
 
-const linkOtherVersions = async (req, sources) => {
-    const keys = new Set(sources.filter((s) => !!s && s.key).map((s) => keyGetMain(clearKey(s.key))));
+const linkOtherVersions = async (req: Request, sources: SourceRow[]) => {
+    const keys = new Set(sources.filter((s) => !!s && s.key).map((s) => keyGetMain(clearKey(s.key)!)));
 
     let sql = SQL`
         SELECT s.*, u.username AS submitter FROM sources s
@@ -39,21 +62,21 @@ const linkOtherVersions = async (req, sources) => {
     }
     sql = sql.append(SQL`0=1)`);
 
-    const otherVersions = await req.db.all(sql);
+    const otherVersions = await req.db.all<SourceRow>(sql);
 
-    const otherVersionsMap = {};
+    const otherVersionsMap: Record<string, SourceRow[]> = {};
     otherVersions.forEach((version) => {
-        const k = keyGetMain(version.key);
+        const k = keyGetMain(version.key!);
         if (otherVersionsMap[k] === undefined) {
             otherVersionsMap[k] = [];
         }
         otherVersionsMap[k].push(version);
     });
 
-    return sources.map((s) => {
-        s.versions = s.key ? otherVersionsMap[keyGetMain(s.key)] || [] : [];
-        return s;
-    });
+    return sources.map((s) => ({
+        ...s,
+        versions: s.key ? otherVersionsMap[keyGetMain(s.key)] || [] : [],
+    }));
 };
 
 const router = Router();

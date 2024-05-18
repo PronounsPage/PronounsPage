@@ -1,12 +1,33 @@
+import type { Request } from 'express';
 import { Router } from 'express';
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 import { isTroll, handleErrorAsync, sortClearedLinkedText, clearKey } from '../../src/helpers.ts';
 import { caches } from '../../src/cache.ts';
 import auditLog from '../audit.ts';
+import type { Database } from '../db.ts';
+import type { User } from '../../src/user.ts';
 
-const approve = async (db, id) => {
-    const { base_id } = await db.get(SQL`SELECT base_id FROM terms WHERE id=${id}`);
+interface TermDb {
+    id: string;
+    term: string;
+    original: string | null;
+    definition: string;
+    locale: string;
+    approved: number;
+    base_id: string;
+    author_id: string | null;
+    deleted: number;
+    flags: string;
+    category: string | null;
+    images: string;
+    key: string | null;
+}
+
+type TermWithUsername = TermDb & Pick<User, 'username'>;
+
+const approve = async (db: Database, id: string) => {
+    const { base_id } = (await db.get<Pick<TermDb, 'base_id'>>(SQL`SELECT base_id FROM terms WHERE id=${id}`))!;
     if (base_id) {
         await db.get(SQL`
             UPDATE terms
@@ -22,10 +43,10 @@ const approve = async (db, id) => {
     await caches.terms.invalidate();
 };
 
-const linkOtherVersions = async (req, terms) => {
+const linkOtherVersions = async (req: Request, terms: TermWithUsername[]) => {
     const keys = new Set(terms.filter((s) => !!s && s.key).map((s) => `'${clearKey(s.key)}'`));
 
-    const otherVersions = await req.db.all(SQL`
+    const otherVersions = await req.db.all<TermWithUsername & { key: string }>(SQL`
         SELECT t.*, u.username AS author FROM terms t
         LEFT JOIN users u ON t.author_id = u.id
         WHERE t.locale != ${global.config.locale}
@@ -34,7 +55,7 @@ const linkOtherVersions = async (req, terms) => {
         AND t.key IN (`.append([...keys].join(',')).append(SQL`)
     `));
 
-    const otherVersionsMap = {};
+    const otherVersionsMap: Record<string, TermWithUsername[]> = {};
     otherVersions.forEach((version) => {
         if (otherVersionsMap[version.key] === undefined) {
             otherVersionsMap[version.key] = [];
@@ -42,10 +63,10 @@ const linkOtherVersions = async (req, terms) => {
         otherVersionsMap[version.key].push(version);
     });
 
-    return terms.map((t) => {
-        t.versions = t.key ? otherVersionsMap[t.key] || [] : [];
-        return t;
-    });
+    return terms.map((t) => ({
+        ...t,
+        versions: t.key ? otherVersionsMap[t.key] || [] : [],
+    }));
 };
 
 const router = Router();
@@ -54,7 +75,7 @@ router.get('/terms', handleErrorAsync(async (req, res) => {
     return res.json(await caches.terms.fetch(async () => {
         return await linkOtherVersions(
             req,
-            sortClearedLinkedText(await req.db.all(SQL`
+            sortClearedLinkedText(await req.db.all<TermWithUsername>(SQL`
                 SELECT i.*, u.username AS author FROM terms i
                 LEFT JOIN users u ON i.author_id = u.id
                 WHERE i.locale = ${global.config.locale}
@@ -69,7 +90,7 @@ router.get('/terms/search/:term', handleErrorAsync(async (req, res) => {
     const term = `%${req.params.term}%`;
     return res.json(await linkOtherVersions(
         req,
-        sortClearedLinkedText(await req.db.all(SQL`
+        sortClearedLinkedText(await req.db.all<TermWithUsername>(SQL`
                 SELECT i.*, u.username AS author FROM terms i
                 LEFT JOIN users u ON i.author_id = u.id
                 WHERE i.locale = ${global.config.locale}
