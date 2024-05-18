@@ -1,5 +1,5 @@
 <template>
-    <span>
+    <span v-if="$config.calendar?.enabled">
         <component
             :is="event.level === EventLevel.CustomDay ? 'span' : 'nuxt-link'"
             v-if="range"
@@ -37,13 +37,15 @@
     </span>
 </template>
 
-<script>
-import { EventLevel } from '../src/calendar/helpers.js';
+<script lang="ts">
+import Vue from 'vue';
+import { Event, EventLevel } from '../src/calendar/helpers.js';
+import type { Day } from '../src/calendar/helpers.js';
 
-export default {
+export default Vue.extend({
     props: {
-        event: { required: true },
-        year: { default: () => new Date().getFullYear() },
+        event: { required: true, type: Event },
+        year: { default: () => new Date().getFullYear(), type: Number },
         range: { type: Boolean },
         ics: { type: Boolean },
         addButton: { type: Boolean },
@@ -56,15 +58,15 @@ export default {
         };
     },
     computed: {
-        eventDays() {
+        eventDays(): Day[] {
             return this.event.getDays(this.year);
         },
-        eventName() {
+        eventName(): string {
             return this.event.name.split('$')[0];
         },
-        eventParam() {
+        eventParam(): string | null {
             return this.event.name.split('$')[1] || null;
         },
     },
-};
+});
 </script>
