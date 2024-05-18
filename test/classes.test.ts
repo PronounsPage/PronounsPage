@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, test } from '@jest/globals';
 
 import { Example, ExamplePart, MergedPronounGroup, PronounGroup, PronounLibrary } from '../src/classes.ts';
-import { Translator } from '../src/translator.js';
+import { Translator } from '../src/translator.ts';
 import type { Translations } from '../locale/translations.ts';
 
 import { configWithPronouns } from './fixtures/config.ts';
@@ -18,7 +18,7 @@ const translations: Translations = {
         },
     },
 };
-const translator = new Translator(translations, translations, []);
+const translator = new Translator(translations, translations, configWithPronouns);
 
 const { default: pronounsFactory, generated: generatedPronouns } = await import('./fixtures/pronouns.ts');
 

@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, jest, test } from '@jest/globals';
-import { Translator } from '../src/translator.js';
+import { Translator } from '../src/translator.ts';
 import type { NullPronounsConfig } from '../locale/config.ts';
 
 import { configWithPronouns } from './fixtures/config.ts';
@@ -13,7 +13,7 @@ const translations = {
         },
     },
 };
-const translator = new Translator(translations, translations, []);
+const translator = new Translator(translations, translations, configWithPronouns);
 
 // workaround to be independent of the current selected locale
 jest.unstable_mockModule('../data/pronouns/morphemes.ts', () => {

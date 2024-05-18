@@ -13,12 +13,12 @@ import { validateCaptcha } from '../captcha.ts';
 import assert from 'assert';
 import { addMfaInfo } from './mfa.js';
 import buildLocaleList from '../../src/buildLocaleList.ts';
-import { lookupBanArchive } from '../ban.js';
+import { lookupBanArchive } from '../ban.ts';
 import copyImage from '../imageCopy.ts';
 import { usernameRegex, usernameUnsafeRegex } from '../../src/username.ts';
 const config = loadSuml('config');
 import auditLog from '../audit.ts';
-import { CacheObject } from '../../src/cache.js';
+import { CacheObject } from '../../src/cache.ts';
 
 export const normalise = (s) => s.trim().toLowerCase();
 

@@ -2,7 +2,7 @@ import { Router } from 'express';
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 import { isTroll, handleErrorAsync, sortClearedLinkedText, clearKey } from '../../src/helpers.ts';
-import { caches } from '../../src/cache.js';
+import { caches } from '../../src/cache.ts';
 import auditLog from '../audit.ts';
 
 const approve = async (db, id) => {

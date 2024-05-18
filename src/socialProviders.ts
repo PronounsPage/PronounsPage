@@ -1,8 +1,22 @@
-export const socialProviders = {
+interface SocialProvider {
+    name: string;
+    instanceRequired?: boolean;
+    linkRegex?: (p: { name: string }) => string;
+    domain?: boolean;
+    icon?: string;
+    iconMargin?: boolean;
+    redirectViaHome?: boolean;
+    avatars: boolean;
+    deprecated?: string;
+}
+
+export const socialProviders: Record<string, SocialProvider> = {
     mastodon: {
         name: 'Mastodon',
         instanceRequired: true,
-        linkRegex: (p) => `^https?://(?:www.)?${p.name.split('@')[1]}/(?:(?:web/)?@|users/)?${p.name.split('@')[0]}/?$`,
+        linkRegex: (p) => {
+            return `^https?://(?:www.)?${p.name.split('@')[1]}/(?:(?:web/)?@|users/)?${p.name.split('@')[0]}/?$`;
+        },
         avatars: true,
     },
     indieauth: {

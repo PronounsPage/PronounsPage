@@ -1,9 +1,9 @@
 import { Pronoun } from './classes.ts';
-import Compressor from './compressor.js';
+import Compressor from './compressor.ts';
 import { buildDict, isEmoji, unescapeControlSymbols } from './helpers.ts';
 import MORPHEMES from '../data/pronouns/morphemes.ts';
 import type { Config, NullPronounsConfig } from '../locale/config.ts';
-import type { Translator } from './translator.js';
+import type { Translator } from './translator.ts';
 import type { PronounData } from '../locale/data.ts';
 
 export const addAliasesToPronouns = (pronouns: Record<string, Pronoun>): Record<string, Pronoun> => {
@@ -187,10 +187,10 @@ export const buildPronoun = (
 
     const pronounsWithAliases = addAliasesToPronouns(pronouns);
 
-    let pronounStr = path.split(',');
+    let pronounStr: (string | null)[] = path.split(',');
 
     let base: Pronoun | null | undefined = null;
-    for (const option of pronounStr[0].split('&')) {
+    for (const option of pronounStr[0]!.split('&')) {
         if (!base) {
             base = pronounsWithAliases[option] ?? null;
         } else if (pronounsWithAliases[option]) {
@@ -199,7 +199,7 @@ export const buildPronoun = (
     }
     let baseArray = base ? base.toArray() : null;
     // i know, it's ugly… didn't think about BC much and now it's a huge mess…
-    const pronounStrLen = pronounStr.map((x) => x.startsWith('!') ? parseInt(x.substring(1)) : 1).reduce((c, a) => c + a, 0);
+    const pronounStrLen = pronounStr.map((x) => x!.startsWith('!') ? parseInt(x!.substring(1)) : 1).reduce((c, a) => c + a, 0);
     if (config.locale === 'de') {
         // only migrate the four original morphemes as the generator has not supported more morphemes
         const oldMorphemeVersions = [

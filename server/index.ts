@@ -14,12 +14,12 @@ import { isGranted } from '../src/helpers.ts';
 import buildLocaleList from '../src/buildLocaleList.ts';
 import { longtimeCookieSetting } from '../src/cookieSettings.ts';
 import SQL from 'sql-template-strings';
-import formatError from '../src/error.js';
+import formatError from '../src/error.ts';
 import type { User } from '../src/user.ts';
 import session from 'express-session';
 import memorystore from 'memorystore';
 
-import './globals.js';
+import './globals.ts';
 import { config } from './social.ts';
 import grantOverridesRoute from './routes/grantOverrides.js';
 import homeRoute from './routes/home.js';
@@ -182,7 +182,7 @@ app.use(discord);
 
 app.use(Sentry.Handlers.errorHandler());
 
-app.use((err: unknown, req: Request, res: Response, _next: NextFunction) => {
+app.use((err: Error, req: Request, res: Response, _next: NextFunction) => {
     console.error(formatError(err, req));
     res.status(500).send('Unexpected server error');
     req.db.close();

@@ -28,15 +28,13 @@ export interface Profile {
     customEvents: CustomEvent[];
 }
 
-interface ValueOpinion {
+export interface ValueOpinion {
     value: string;
     opinion: string;
 }
 
-interface NameOpinion extends ValueOpinion {
-    value: string;
+export interface NameOpinion extends ValueOpinion {
     pronunciation: string;
-    opinion: string;
 }
 
 export interface Timezone {
@@ -50,7 +48,7 @@ export interface WordCategory {
     values: ValueOpinion[];
 }
 
-interface CustomFlag {
+export interface CustomFlag {
     value: string;
     name: string;
     description: string | null;

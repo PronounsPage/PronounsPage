@@ -6,8 +6,8 @@ import avatar from '../avatar.ts';
 import { buildPronoun, parsePronouns } from '../../src/buildPronoun.ts';
 import { loadTsv } from '../../src/tsv.ts';
 import { handleErrorAsync } from '../../src/helpers.ts';
-import { Translator } from '../../src/translator.js';
-import { CacheObject } from '../../src/cache.js';
+import { Translator } from '../../src/translator.ts';
+import { CacheObject } from '../../src/cache.ts';
 import { registerLocaleFont } from '../localeFont.ts';
 
 const translations = loadSuml('translations');

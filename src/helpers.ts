@@ -8,7 +8,7 @@ import type { JwtPayload } from 'jsonwebtoken';
 import type { MetaInfo } from 'vue-meta';
 import type { User } from './user.ts';
 import type { Database } from '../server/db.ts';
-import type { Translator } from './translator';
+import type { Translator } from './translator.ts';
 
 export const buildDict = <K extends string | number | symbol, V, Args extends unknown[]>(
     fn: GeneratorFunc<[K, V], Args>, ...args: Args
@@ -98,7 +98,7 @@ export const head = (
     }
 
     if (keywords) {
-        const mergedKeywords = (translator.get('seo.keywords', false, false, false) || []).concat(keywords);
+        const mergedKeywords = (translator.get<string[]>('seo.keywords', false, false, false) || []).concat(keywords);
         meta.meta.push({ hid: 'keywords', name: 'keywords', content: mergedKeywords.join(', ') });
     }
 

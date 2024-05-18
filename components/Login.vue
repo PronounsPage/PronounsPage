@@ -99,7 +99,7 @@
 
 <script>
 import jwt from 'jsonwebtoken';
-import { socialProviders } from '../src/socialProviders.js';
+import { socialProviders } from '../src/socialProviders.ts';
 
 export default {
     data() {

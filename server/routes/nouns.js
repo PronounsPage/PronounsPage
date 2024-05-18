@@ -4,7 +4,7 @@ import { ulid } from 'ulid';
 import { createCanvas, loadImage, registerFont } from 'canvas';
 import { loadSuml } from '../loader.ts';
 import { clearKey, handleErrorAsync, isTroll } from '../../src/helpers.ts';
-import { caches } from '../../src/cache.js';
+import { caches } from '../../src/cache.ts';
 import { registerLocaleFont } from '../localeFont.ts';
 import auditLog from '../audit.ts';
 

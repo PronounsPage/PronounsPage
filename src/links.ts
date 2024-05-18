@@ -1,9 +1,8 @@
 import AbortController from 'abort-controller';
 import fetch from 'node-fetch';
-import { JSDOM } from 'jsdom';
-import VirtualConsole from 'jsdom/lib/jsdom/virtual-console.js';
+import { JSDOM, VirtualConsole } from 'jsdom';
 
-export const normaliseUrl = (url) => {
+export const normaliseUrl = (url: string): string | null => {
     try {
         return new URL(url).toString();
     } catch {
@@ -12,12 +11,13 @@ export const normaliseUrl = (url) => {
 };
 
 export class LinkAnalyser {
-    async analyse(url) {
-        url = new URL(url);
+    async analyse(urlString: string) {
+        const url = new URL(urlString);
         let $document;
         try {
             const controller = new AbortController();
             setTimeout(() => controller.abort(), 10000);
+            // @ts-expect-error: signal does not validate
             const htmlString = await (await fetch(url, { signal: controller.signal })).text();
             $document = new JSDOM(htmlString, { virtualConsole: new VirtualConsole() });
         } catch (e) {
@@ -37,12 +37,13 @@ export class LinkAnalyser {
         };
     }
 
-    async _findRelMe($document) {
+    async _findRelMe($document: JSDOM) {
         const links = new Set();
         for (const $el of $document.window.document.querySelectorAll('[rel=me]')) {
             if (!['A', 'LINK'].includes($el.tagName)) {
                 continue;
             }
+            // @ts-expect-error: attributes does not validate
             const link = ($el.attributes.value || $el.attributes.href)?.value;
             if (!link) {
                 continue;
@@ -53,8 +54,9 @@ export class LinkAnalyser {
         return [...links];
     }
 
-    async _findFavicon(url, $document) {
+    async _findFavicon(url: URL, $document: JSDOM): Promise<URL | null> {
         for (const $el of $document.window.document.querySelectorAll('link[rel="icon"], link[rel="shortcut icon"], link[rel="mask-icon"]')) {
+            // @ts-expect-error: attributes does not validate
             const link = $el.attributes.href?.value;
             if (!link) {
                 continue;
@@ -67,6 +69,7 @@ export class LinkAnalyser {
             const fallback = new URL('/favicon.ico', url);
             const controller = new AbortController();
             setTimeout(() => controller.abort(), 1000);
+            // @ts-expect-error: signal does not validate
             const res = await fetch(fallback, { signal: controller.signal });
             if (res.ok) {
                 return fallback;
@@ -76,7 +79,7 @@ export class LinkAnalyser {
         return null;
     }
 
-    async _fetchNodeInfo(url) {
+    async _fetchNodeInfo(url: URL) {
         try {
             const res = await fetch(new URL('/.well-known/nodeinfo', url));
             if (res.status !== 200) {
