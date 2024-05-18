@@ -1,6 +1,6 @@
 import { createRequire } from 'module';
-import { Event, day, month, dayYear, EventLevel, Day } from '../../../src/calendar/helpers.ts';
-import type { MiastamaszerujaceEvent } from '../../../src/calendar/helpers.ts';
+import { Event, day, month, dayYear, EventLevel, Day } from '~/src/calendar/helpers.ts';
+import type { MiastamaszerujaceEvent } from '~/src/calendar/helpers.ts';
 
 const require = createRequire(import.meta.url);
 

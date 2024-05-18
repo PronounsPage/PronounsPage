@@ -415,6 +415,9 @@ devDependencies:
   ts-json-schema-generator:
     specifier: ^1.5.0
     version: 1.5.0
+  tsconfig-paths:
+    specifier: 3.14.2
+    version: 3.14.2
   typescript:
     specifier: ^5.3.3
     version: 5.3.3

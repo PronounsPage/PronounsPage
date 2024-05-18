@@ -68,7 +68,7 @@
 <script lang="ts">
 import Vue from 'vue';
 import type { PropType } from 'vue';
-import type { Pronoun } from '../../../src/classes.ts';
+import type { Pronoun } from '~/src/classes.ts';
 
 interface Declension {
     name: string;
