@@ -410,8 +410,9 @@ export default {
         },
     },
     async mounted() {
+        const rawSources = await this.$axios.$get('/sources?pronoun=dukatywy');
         this.sources = {
-            '': new SourceLibrary(await this.$axios.$get('/sources?pronoun=dukatywy')).getForPronoun('dukatywy'),
+            '': new SourceLibrary(this.$config, rawSources).getForPronoun('dukatywy'),
         };
     },
 };

@@ -158,8 +158,9 @@ export default {
         }, this.$translator);
     },
     async mounted() {
+        const rawSources = await this.$axios.$get('/sources?pronoun=osobatywy');
         this.sources = {
-            '': new SourceLibrary(this.$config, await this.$axios.$get('/sources?pronoun=osobatywy')).getForPronoun('osobatywy'),
+            '': new SourceLibrary(this.$config, rawSources).getForPronoun('osobatywy'),
         };
     },
 };

@@ -352,8 +352,9 @@ export default {
         },
     },
     async mounted() {
+        const rawSources = await this.$axios.$get('/sources?pronoun=iksatywy');
         this.sources = {
-            '': new SourceLibrary(await this.$axios.$get('/sources?pronoun=iksatywy')).getForPronoun('iksatywy'),
+            '': new SourceLibrary(this.$config, rawSources).getForPronoun('iksatywy'),
         };
     },
 };
