@@ -169,7 +169,7 @@ export default {
                     this.$t('sources.headerLong', {}, false),
                 ].filter((x) => !!x).join(', '),
                 banner: `api/banner${this.$route.path.replace(/\/$/, '')}.png`,
-            })
+            }, this.$translator)
             : {};
     },
     computed: {
