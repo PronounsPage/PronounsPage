@@ -331,6 +331,34 @@ export default {
                     //     N_pl: 'meine besten LehrerInnen', G_pl: 'meiner besten LehrerInnen', D_pl: 'meinen besten LehrerInnen', A_pl: 'meine besten LehrerInnen',
                     // }),
                 },
+                Diminuitiv: {
+                    warning: `
+                        Die Verniedlichungsform benutzt zwar das Neutrum und ist damit eine normativ neutrale Form,
+                        jedoch zeichnet diese Form üblicherweise kleine und junge Nomen aus.
+                        Daher solltest du vorsichtig sein und diese Substantive nur gebrauchen,
+                        wenn die entsprechende Person es sich ausdrücklich wünscht.
+                    `,
+                    declension: new NounDeclension({
+                        N: 'das Arbeiterchen',
+                        G: 'des Arbeiterchens',
+                        D: 'dem Arbeiterchen',
+                        A: 'das Arbeiterchen',
+                        N_pl: 'die Arbeiterchen',
+                        G_pl: 'der Arbeiterchen',
+                        D_pl: 'den Arbeiterchen',
+                        A_pl: 'die Arbeiterchen',
+                    }),
+                    extendedDeclension: new NounDeclension({
+                        N: 'mein bestes Lehrerchen',
+                        G: 'meines besten Lehrerchens',
+                        D: 'meinem besten Lehrerchen',
+                        A: 'mein bestes Lehrerchen',
+                        N_pl: 'meine besten Lehrerchen',
+                        G_pl: 'meiner besten Lehrerchen',
+                        D_pl: 'meinen besten Lehrerchen',
+                        A_pl: 'meine besten Lehrerchen',
+                    }),
+                },
             },
         };
     },
