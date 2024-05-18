@@ -252,15 +252,21 @@
                             <T>profile.birthdayInfo</T>
                         </p>
                         <div class="input-group mb-3">
-                            <ClientOnly>
-                                <datepicker
-                                    v-model="formData.birthday"
-                                    inline
-                                    :disabled-dates="disabledDates"
-                                    :open-date="disabledDates.from"
-                                    :initial-view="formData.birthday !== null ? 'day' : 'year'"
-                                />
-                            </ClientOnly>
+                            <datepicker
+                                v-model="formData.birthday"
+                                inline
+                                auto-apply
+                                :enable-time-picker="false"
+                                :flow="formData.birthday !== null ? [] : ['year', 'month', 'calendar']"
+                                :start-date="birthdateRange.max"
+                                :min-date="birthdateRange.min"
+                                :max-date="birthdateRange.max"
+                                prevent-min-max-navigation
+                                no-today
+                                vertical
+                                :dark="isDark"
+                                :locale="config.locale"
+                            />
                         </div>
                         <PropagateCheckbox v-if="otherProfiles > 0" field="birthday" :before="beforeChanges.birthday" :after="formData.birthday" @change="propagateChanged" />
                         <button v-if="formData.birthday !== null" type="button" class="btn btn-outline-danger btn-sm" @click="formData.birthday = null">
@@ -376,6 +382,7 @@
 <script lang="ts">
 import { defineComponent, ref } from 'vue';
 import { useFetch, useNuxtApp } from 'nuxt/app';
+import datepicker from '@vuepic/vue-datepicker';
 import { buildList, isValidLink } from '../src/helpers.ts';
 import { pronouns, pronounLibrary } from '../src/data.ts';
 import { buildPronoun } from '../src/buildPronoun.ts';
@@ -390,6 +397,7 @@ import type { Flag } from '../src/flags.ts';
 import type { Opinion } from '../src/opinions.ts';
 import type { OpinionFormValue, Profile, SaveProfilePayload, WordCategory } from '../src/profile.ts';
 import useConfig from '../composables/useConfig.ts';
+import useDark from '../composables/useDark.ts';
 import useLinkUtils from '../composables/useLinkUtils.ts';
 import useSimpleHead from '../composables/useSimpleHead.ts';
 import { useMainStore } from '../store/index.ts';
@@ -539,14 +547,7 @@ const buildProfile = (
 };
 
 export default defineComponent({
-    components: {
-        datepicker: () => {
-            if (!process.client) {
-                return null;
-            }
-            return import('vuejs-datepicker');
-        },
-    },
+    components: { datepicker },
     async setup() {
         const { $translator: translator } = useNuxtApp();
 
@@ -556,6 +557,7 @@ export default defineComponent({
         useSimpleHead({
             title: translator.translate('profile.editor.header'),
         }, translator);
+        const { isDark } = useDark();
         const { recommendedLinkProviders } = useLinkUtils();
 
         let profilesData;
@@ -581,20 +583,17 @@ export default defineComponent({
 
         return {
             config,
+            isDark,
             recommendedLinkProviders,
             formData,
             beforeChanges: JSON.parse(JSON.stringify(formData.value)),
             otherProfiles,
+            birthdateRange: birthdateRange(config),
         };
     },
     data() {
-        const bdayRange = birthdateRange(this.config);
         return {
             saving: false,
-            disabledDates: {
-                to: bdayRange.min,
-                from: bdayRange.max,
-            },
             propagate: [] as string[],
             defaultOpinions: opinionsToForm(opinions, this.$translator),
             isValidLink,
@@ -721,6 +720,15 @@ export default defineComponent({
     },
 });
 </script>
+
+<style lang="scss">
+@import "assets/variables";
+@import '~@vuepic/vue-datepicker/dist/main';
+
+.dp__theme_light, .dp__theme_dark {
+    --dp-primary-color: #{$primary};
+}
+</style>
 
 <style lang="scss" scoped>
     .avatar {

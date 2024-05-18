@@ -259,6 +259,7 @@ exports.randomFillSync = randomFillSync`],
         resolve: {
             alias: {
                 '~@fortawesome': path.resolve(__dirname, 'node_modules/@fortawesome'),
+                '~@vuepic': path.resolve(__dirname, 'node_modules/@vuepic'),
                 '~avris-sorter': path.resolve(__dirname, 'node_modules/avris-sorter'),
                 '~bootstrap': path.resolve(__dirname, 'node_modules/bootstrap'),
             },
