@@ -21,15 +21,16 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
+import { storeToRefs } from 'pinia';
 import { Day } from '../src/calendar/helpers.ts';
 import { calendar } from '../src/calendar/calendar.ts';
 import { ImmutableArray } from '../src/helpers.ts';
+import { useMainStore } from '../store/index.ts';
 import logoSvg from '../public/logo/logo.svg?raw';
 
 interface Data {
     svg: string;
     flagName: string | null;
-    d: Day | null;
     forceShowFlagDyn: boolean;
     celebrate1M: boolean;
 }
@@ -44,11 +45,15 @@ export default defineComponent({
         forceShowFlag: { type: Boolean },
         day: { default: () => Day.today(), type: Day },
     },
+    setup() {
+        return {
+            selectedDay: storeToRefs(useMainStore()).selectedDay,
+        };
+    },
     data(): Data {
         return {
             svg: logoSvg.replace('/></svg>', 'fill="currentColor"/></svg>'),
             flagName: null,
-            d: this.day,
             forceShowFlagDyn: false,
             celebrate1M: false,
         };
@@ -58,17 +63,17 @@ export default defineComponent({
             return this.$refs as unknown as Refs;
         },
     },
-    async mounted() {
-        this.flagName = this.selectFlag();
-        this.$eventHub.$on('calendar-select', (d: Day | null) => {
-            this.forceShowFlagDyn = !!d;
-            this.d = d;
-            // changing the flag is deferred until the transition has finished so that it does not suddenly change
-            if (d !== null) {
+    watch: {
+        selectedDay() {
+            this.forceShowFlagDyn = !!this.selectedDay;
+            // removing the flag from the selected day is deferred until the transition has finished
+            // so that it does not suddenly change
+            if (this.selectedDay !== null) {
                 this.flagName = this.selectFlag();
             }
-        });
-
+        },
+    },
+    async mounted() {
         const stats = await this.$axios.$get('/admin/stats-public');
         if (stats && stats.overall.users >= 1_000_000 && stats.overall.users < 1_005_000) {
             this.celebrate1M = true;
@@ -105,7 +110,7 @@ export default defineComponent({
             });
         },
         selectFlag(): string | null {
-            const events = calendar.getCurrentYear()!.eventsByDate[(this.d || this.day).toString()];
+            const events = calendar.getCurrentYear()!.eventsByDate[(this.selectedDay || this.day).toString()];
             if (!events) {
                 return null;
             }
@@ -118,7 +123,7 @@ export default defineComponent({
                 .randomElement();
         },
         resetFlagIfNotOverwritten(): void {
-            if (this.d === null) {
+            if (this.selectedDay === null) {
                 this.flagName = this.selectFlag();
             }
         },

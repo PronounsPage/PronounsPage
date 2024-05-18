@@ -1,6 +1,5 @@
 import { defineNuxtPlugin, useCookie, useRouter } from 'nuxt/app';
 import type { Pinia } from 'pinia';
-import Vue from 'vue';
 import { Translator } from '../src/translator.ts';
 import { buildDict } from '../src/helpers.ts';
 import { DateTime, Settings } from 'luxon';
@@ -23,7 +22,6 @@ declare global {
 
 declare module '#app' {
     interface NuxtApp {
-        $eventHub: Vue;
         $base: string;
         $translator: Translator;
         $t(key: string, params?: Record<string, string>, warn?: boolean): string;
@@ -40,7 +38,6 @@ declare module '#app' {
 
 declare module 'vue' {
     interface ComponentCustomProperties {
-        $eventHub: Vue;
         $base: string;
         $translator: Translator;
         $t(key: string, params?: Record<string, string>, warn?: boolean): string;
@@ -56,8 +53,6 @@ declare module 'vue' {
 }
 
 export default defineNuxtPlugin((nuxtApp) => {
-    const eventHub = new Vue();
-
     const translator = new Translator(translations, baseTranslations, config);
     const t = (key: string, params = {}, warn = false): string => translator.translate(key, params, warn);
     const te = (key: string, fallback = false): boolean => {
@@ -211,7 +206,6 @@ export default defineNuxtPlugin((nuxtApp) => {
 
     return {
         provide: {
-            eventHub,
             base: process.env.BASE_URL,
             translator,
             t,

@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia';
 import { buildDict, parseUserJwt } from '../src/helpers.ts';
+import type { Day } from '../src/calendar/helpers.ts';
 import type { User } from '../src/user.ts';
 import type { Translator } from '../src/translator';
 
@@ -9,6 +10,8 @@ export interface RootState {
     preToken: string | null;
     spelling: string | null;
     highlightedMorphemes: Set<string>;
+    lightboxUrl: string | null;
+    selectedDay: Day | null,
     darkMode: boolean;
     translationModeVisible: boolean;
     translationMode: boolean;
@@ -25,6 +28,8 @@ export const useMainStore = defineStore('main', {
         preToken: null,
         spelling: null,
         highlightedMorphemes: new Set(),
+        lightboxUrl: null,
+        selectedDay: null,
         darkMode: false,
         translationModeVisible: false,
         translationMode: false,
