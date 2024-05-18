@@ -44,7 +44,7 @@ const addExamples = (pronoun, examples) => {
 const router = Router();
 
 router.get('/pronouns', handleErrorAsync(async (req, res) => {
-    const pronouns = parsePronouns(loadTsv('pronouns/pronouns'));
+    const pronouns = parsePronouns(global.config, loadTsv('pronouns/pronouns'));
     for (const pronoun in pronouns) {
         if (!pronouns.hasOwnProperty(pronoun)) {
             continue;
@@ -56,7 +56,7 @@ router.get('/pronouns', handleErrorAsync(async (req, res) => {
 
 router.get('/pronouns/:pronoun*', handleErrorAsync(async (req, res) => {
     const pronoun = buildPronoun(
-        parsePronouns(loadTsv('pronouns/pronouns')),
+        parsePronouns(global.config, loadTsv('pronouns/pronouns')),
         req.params.pronoun + req.params[0],
         global.config,
         translator,
@@ -70,7 +70,7 @@ router.get('/pronouns/:pronoun*', handleErrorAsync(async (req, res) => {
 
 router.get('/pronouns-name/:pronoun*', handleErrorAsync(async (req, res) => {
     const pronoun = buildPronoun(
-        parsePronouns(loadTsv('pronouns/pronouns')),
+        parsePronouns(global.config, loadTsv('pronouns/pronouns')),
         (req.params.pronoun + req.params[0]).toLowerCase(),
         global.config,
         translator,
