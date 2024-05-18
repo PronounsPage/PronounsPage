@@ -283,8 +283,7 @@ nouns:
                     Słownik Neutratywów podaje odmianę pasującą do {/ono=„ono/jego”},
                     lecz możliwa jest też odmiana zgodna z pozostałymi opcjami:
 
-    examples:
-        header: 'Przykłady'
+    examples: 'Przykłady'
     dictionary: 'Słownik Neutratywów'
 
     approved: 'wpisów zatwierdzonych'
