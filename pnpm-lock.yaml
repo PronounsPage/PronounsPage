@@ -104,6 +104,9 @@ dependencies:
   lodash:
     specifier: ^4.17.21
     version: 4.17.21
+  lucide-vue:
+    specifier: ^0.378.0
+    version: 0.378.0(vue@2.7.16)
   luxon:
     specifier: ^1.28.1
     version: 1.28.1
@@ -11607,6 +11610,14 @@ packages:
     engines: {node: '>=10'}
     dependencies:
       yallist: 4.0.0
+
+  /lucide-vue@0.378.0(vue@2.7.16):
+    resolution: {integrity: sha512-veIH4ZKNnw4DQYelnVyqgYekrM4Nm6PsPqptXDChR8IHlBv7d7IcK4b8HDXVT9GkUaCT6yFA/flKp6eG7sGhIg==}
+    peerDependencies:
+      vue: ^2.6.12
+    dependencies:
+      vue: 2.7.16
+    dev: false
 
   /luxon@1.28.1:
     resolution: {integrity: sha512-gYHAa180mKrNIUJCbwpmD0aTu9kV0dREDrwNnuyFAsO1Wt0EVYSZelPnJlbj9HplzXX/YWXHFTL45kvZ53M0pw==}
