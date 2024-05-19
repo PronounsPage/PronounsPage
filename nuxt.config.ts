@@ -622,6 +622,9 @@ const nuxtConfig: NuxtConfig = {
                 routes.push({ path: '/api', component: resolve(__dirname, 'routes/api.vue') });
             }
 
+            // FIXME temporary
+            routes.push({ path: '/icons', component: resolve(__dirname, 'routes/icons.vue') });
+
             routes.push({ name: 'all', path: '*', component: resolve(__dirname, 'routes/pronoun.vue') });
         },
     },
