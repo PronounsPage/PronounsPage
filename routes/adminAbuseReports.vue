@@ -75,38 +75,22 @@
 </template>
 
 <script>
-import { useNuxtApp } from 'nuxt/app';
+import { useNuxtApp, useFetch } from 'nuxt/app';
 import useConfig from '../composables/useConfig.ts';
 import useSimpleHead from '../composables/useSimpleHead.ts';
 
 export default {
-    setup() {
+    async setup() {
         const { $translator: translator } = useNuxtApp();
         useSimpleHead({
             title: `${translator.translate('admin.header')} • Abuse reports`,
         }, translator);
+
+        const { data: abuseReports } = await useFetch('/api/admin/reports', { lazy: true });
+
         return {
             config: useConfig(),
-        };
-    },
-    async asyncData({ app }) {
-        const abuseReports = await app.$axios.$get('/admin/reports');
-        let keywords = new Set();
-
-        for (const report of abuseReports) {
-            if (!report.isAutomatic || report.comment.indexOf(' (') < 0) {
-                continue;
-            }
-            for (const keyword of report.comment.split(', ')) {
-                keywords.add(keyword.substring(0, keyword.indexOf(' (')));
-            }
-        }
-
-        keywords = [...keywords].sort();
-
-        return {
             abuseReports,
-            keywords,
         };
     },
     data() {
@@ -118,6 +102,20 @@ export default {
         };
     },
     computed: {
+        keywords() {
+            const keywords = new Set();
+
+            for (const report of this.abuseReports) {
+                if (!report.isAutomatic || report.comment.indexOf(' (') < 0) {
+                    continue;
+                }
+                for (const keyword of report.comment.split(', ')) {
+                    keywords.add(keyword.substring(0, keyword.indexOf(' (')));
+                }
+            }
+
+            return [...keywords].sort();
+        },
         abuseReportsActiveCount() {
             return this.abuseReports ? this.abuseReports.filter((r) => !r.isHandled).length : '–';
         },

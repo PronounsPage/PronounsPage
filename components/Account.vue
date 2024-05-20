@@ -290,7 +290,7 @@
 </template>
 
 <script>
-import { useCookie } from 'nuxt/app';
+import { useNuxtApp, useCookie, useFetch } from 'nuxt/app';
 import { longtimeCookieSetting } from '../src/cookieSettings.ts';
 import { socialProviders } from '../src/socialProviders.ts';
 import { gravatar } from '../src/helpers.ts';
@@ -300,16 +300,27 @@ import useConfig from '../composables/useConfig.ts';
 import { useMainStore } from '../store/index.ts';
 
 export default {
-    setup() {
+    async setup() {
+        const { $user } = useNuxtApp();
+
         const tokenCookie = useCookie('token', longtimeCookieSetting);
         const impersonatorCookie = useCookie('impersonator');
         const termsUpdateDismissed3Cookie = useCookie('termsUpdateDismissed3', longtimeCookieSetting);
+
+        const { data: profilesData } = useFetch(`/api/profile/get/${$user().username}?version=2&props=hide`, {
+            lazy: true,
+        });
+        const { data: socialConnections } = useFetch('/api/user/social-connections', {
+            lazy: true,
+        });
 
         return {
             config: useConfig(),
             tokenCookie,
             impersonatorCookie,
             termsUpdateDismissed3Cookie,
+            profilesData,
+            socialConnections,
         };
     },
     data() {
@@ -324,10 +335,7 @@ export default {
             changeEmailAuthId: null,
             code: '',
 
-            profiles: undefined,
-
             socialProviders,
-            socialConnections: undefined,
 
             savingUsername: false,
             savingEmail: false,
@@ -348,9 +356,7 @@ export default {
         };
     },
     async mounted() {
-        this.profiles = (await this.$axios.$get(`/profile/get/${this.$user().username}?version=2&props=hide`)).profiles;
-        this.socialConnections = await this.$axios.$get('/user/social-connections');
-        const user = await this.$axios.$get('/user/current');
+        const user = await $fetch('/api/user/current');
         if (user) {
             this.$setToken(user.token);
         }
@@ -488,6 +494,9 @@ export default {
             'user',
             'accounts',
         ]),
+        profiles() {
+            return this.profilesData?.profiles;
+        },
         impersonationActive() {
             return !!this.impersonatorCookie;
         },

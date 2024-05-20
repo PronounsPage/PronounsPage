@@ -244,22 +244,20 @@ export default {
 
         next();
     },
-    setup() {
+    async setup() {
         const { $translator: translator } = useNuxtApp();
         useSimpleHead({
             title: translator.translate('census.headerLong'),
             description: translator.translate('census.description')[0],
             banner: 'img-local/census/census-banner.png',
         }, translator);
-        return {
-            config: useConfig(),
-        };
-    },
-    async asyncData({ app }) {
-        const finished = await app.$axios.$get('/census/finished');
-        const countResponses = await app.$axios.$get('/census/count');
+
+        const { data: finished } = useFetch('/api/census/finished');
+        const { data: countResponses } = useFetch('/api/census/count');
+        await Promise.all([finished, countResponses]);
 
         return {
+            config: useConfig(),
             finished,
             countResponses,
         };
@@ -381,7 +379,7 @@ export default {
             const finishedEdition = window.localStorage.getItem(this.finishedEditionKey) || 0;
             this.finished = parseInt(finishedEdition) === parseInt(this.config.census.edition);
             if (!this.finished) {
-                this.finished = await this.$axios.$get('/census/finished');
+                this.finished = await $fetch('/api/census/finished');
             }
         }
     },

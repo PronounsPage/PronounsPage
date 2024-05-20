@@ -124,13 +124,15 @@ interface Data {
     };
     submitting: boolean;
     afterSubmit: boolean;
-    keys: Record<string, string>,
 }
 
 export default defineComponent({
-    setup() {
+    async setup() {
+        const { data: keys } = await useFetch('/api/terms/keys');
+
         return {
             config: useConfig(),
+            keys,
         };
     },
     data(): Data {
@@ -147,11 +149,7 @@ export default defineComponent({
             },
             submitting: false,
             afterSubmit: false,
-            keys: {},
         };
-    },
-    async mounted() {
-        this.keys = await this.$axios.$get('/terms/keys');
     },
     methods: {
         async submit(): Promise<void> {

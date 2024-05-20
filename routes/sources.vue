@@ -159,8 +159,8 @@
 </template>
 
 <script lang="ts">
-import { useNuxtApp } from 'nuxt/app';
-import { defineComponent } from 'vue';
+import { useNuxtApp, useFetch } from 'nuxt/app';
+import { defineComponent, computed } from 'vue';
 import { pronouns, pronounLibrary } from '../src/data.ts';
 import { Source, SourceLibrary } from '../src/classes.ts';
 import useSimpleHead from '../composables/useSimpleHead.ts';
@@ -175,17 +175,29 @@ interface Refs {
 }
 
 export default defineComponent({
-    setup() {
+    async setup() {
         const { $translator: translator } = useNuxtApp();
+        const config = useConfig();
         useSimpleHead({
             title: translator.translate('sources.headerLonger'),
             description: translator.translate('sources.subheader'),
         }, translator);
         const { handleHash, setHash } = useHash();
+
+        const { data: sources } = await useFetch<SourceRaw[]>('/api/sources', { lazy: true });
+        const sourceLibrary = computed(() => {
+            if (sources.value === null) {
+                return undefined;
+            }
+            return new SourceLibrary(config, sources.value);
+        });
+
         return {
-            config: useConfig(),
+            config,
             handleHash,
             setHash,
+            sources,
+            sourceLibrary,
         };
     },
     data() {
@@ -198,8 +210,6 @@ export default defineComponent({
             filterType: '',
             glue: ` ${this.$t('pronouns.or')} `,
             submitShown: false,
-            sources: undefined as SourceRaw[] | undefined,
-            sourceLibrary: undefined as SourceLibrary | undefined,
         };
     },
     computed: {
@@ -228,8 +238,6 @@ export default defineComponent({
                 this.$tRefs.filter?.scrollIntoView();
             }
         });
-        this.sources = await this.$axios.$get('/sources');
-        this.sourceLibrary = new SourceLibrary(this.config, this.sources!);
     },
     methods: {
         toId(str: string): string {

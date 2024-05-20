@@ -285,7 +285,7 @@
 
 <script>
 import { defineComponent } from 'vue';
-import { useNuxtApp } from 'nuxt/app';
+import { useNuxtApp, useFetch } from 'nuxt/app';
 import { longtimeCookieSetting } from '../src/cookieSettings.ts';
 import { buildFlags } from '../src/flags.ts';
 import { sleep } from '../src/helpers.ts';
@@ -303,10 +303,11 @@ export default defineComponent({
         const tokenCookie = useCookie('token', longtimeCookieSetting);
         const impersonatorCookie = useCookie('impersonator', longtimeCookieSetting);
 
+        const user = useFetch(`/api/profile/get/${encodeURIComponent(route.params.username)}?version=2&props=pronouns,flags,opinions&lprops[${config.locale}]=all`);
         const profile = computed(() => {
-            for (const locale in this.user.profiles) {
+            for (const locale in (user.data.value ?? {}).profiles) {
                 if (locale === config.locale) {
-                    return this.user.profiles[locale];
+                    return user.data.value.profiles[locale];
                 }
             }
 
@@ -319,15 +320,15 @@ export default defineComponent({
                 return base;
             }
 
-            if (this.user.username !== base && process.client) {
+            if (user.data.value.username !== base && process.client) {
                 history.pushState(
                     '',
                     document.title,
-                    `/@${this.user.username}`,
+                    `/@${user.data.value.username}`,
                 );
             }
 
-            return this.user.username;
+            return user.data.value.username;
         });
 
         const { mainPronoun } = useMainPronoun(profile.value, translator);
@@ -342,18 +343,16 @@ export default defineComponent({
                 : undefined,
         }, translator);
 
+        await user;
+
         return {
             config,
             tokenCookie,
             impersonatorCookie,
             mainPronoun,
+            user: user.data,
             username,
             profile,
-        };
-    },
-    async asyncData({ app, route }) {
-        return {
-            user: await app.$axios.$get(`/profile/get/${encodeURIComponent(route.params.pathMatch)}?version=2&props=pronouns,flags,opinions&lprops[${app.config.locale}]=all`),
         };
     },
     data() {
@@ -388,7 +387,9 @@ export default defineComponent({
     },
     watch: {
         profile() {
-            this.startCheckingForCard();
+            if (process.client) {
+                this.startCheckingForCard();
+            }
         },
     },
     async mounted() {
@@ -404,7 +405,7 @@ export default defineComponent({
     },
     methods: {
         async generateCard(dark) {
-            await this.$axios.$post(`/profile/request-card?dark=${dark ? '1' : '0'}`);
+            await $fetch(`/api/profile/request-card?dark=${dark ? '1' : '0'}`, { method: 'POST' });
             this.profile[dark ? 'cardDark' : 'card'] = '';
             this.startCheckingForCard();
         },
@@ -416,7 +417,7 @@ export default defineComponent({
         },
         async checkForCard() {
             try {
-                const card = await this.$axios.$get('/profile/has-card');
+                const card = await $fetch('/api/profile/has-card');
                 if (card.card !== '' && card.cardDark !== '') {
                     this.profile.card = card.card;
                     this.profile.cardDark = card.cardDark;
@@ -450,7 +451,7 @@ export default defineComponent({
             return best.slice(0, 3);
         },
         async impersonate() {
-            const { token } = await this.$axios.$get(`/admin/impersonate/${encodeURIComponent(this.username)}`);
+            const { token } = await $fetch(`/api/admin/impersonate/${encodeURIComponent(this.username)}`);
             this.impersonatorCookie = this.tokenCookie;
             this.tokenCookie = token;
             await this.$router.push(`/${this.config.user.route}`);

@@ -135,7 +135,7 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import { useNuxtApp } from 'nuxt/app';
+import { useNuxtApp, useAsyncData } from 'nuxt/app';
 import useSimpleHead from '../composables/useSimpleHead.ts';
 import useConfig from '../composables/useConfig.ts';
 import useSpelling from '../composables/useSpelling.ts';
@@ -149,10 +149,6 @@ interface Admin {
     credentialsName: string;
 }
 
-interface AsyncData {
-    membersByLocale: Record<string, Admin[]>;
-}
-
 export default defineComponent({
     setup() {
         const { $translator: translator } = useNuxtApp();
@@ -161,17 +157,18 @@ export default defineComponent({
             description: translator.translate('contact.team.description'),
         }, translator);
         const { convertName } = useSpelling();
+
+        const { data: membersByLocale } = useAsyncData(async () => {
+            const membersByLocaleRaw = await $fetch<Record<string, Admin[]>>('/api/admin/list');
+            return Object.fromEntries(Object.entries(membersByLocaleRaw).filter(([_, members]) => {
+                return members.length > 0;
+            }));
+        });
+
         return {
             config: useConfig(),
             convertName,
-        };
-    },
-    async asyncData({ app }): Promise<AsyncData> {
-        const membersByLocaleRaw: Record<string, Admin[]> = await app.$axios.$get('/admin/list');
-        return {
-            membersByLocale: Object.fromEntries(Object.entries(membersByLocaleRaw).filter(([_, members]) => {
-                return members.length > 0;
-            })),
+            membersByLocale,
         };
     },
     computed: {

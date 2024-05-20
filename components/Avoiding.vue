@@ -29,22 +29,22 @@ import useConfig from '../composables/useConfig.ts';
 
 export default {
     setup() {
+        const config = useConfig();
+
+        const { data: sources } = useAsyncData(async () => {
+            if (!this.config.pronouns.null.routes) {
+                return;
+            }
+            const key = this.config.pronouns.null.routes[0];
+            const sourcesRaw = await $fetch(`/api/sources?pronoun=${key}`);
+            return {
+                '': new SourceLibrary(this.config, sourcesRaw).getForPronoun(key),
+            };
+        });
+
         return {
-            config: useConfig(),
-        };
-    },
-    data() {
-        return {
-            sources: undefined,
-        };
-    },
-    async mounted() {
-        if (!this.config.pronouns.null.routes) {
-            return;
-        }
-        const key = this.config.pronouns.null.routes[0];
-        this.sources = {
-            '': new SourceLibrary(this.config, await this.$axios.$get(`/sources?pronoun=${key}`)).getForPronoun(key),
+            config,
+            sources,
         };
     },
 };

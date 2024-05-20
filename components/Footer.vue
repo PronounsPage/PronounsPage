@@ -97,7 +97,8 @@
                         <T>footer.version</T>
                         <VersionCommitLink :hash="versionFrontend" />
                         /
-                        <Spinner v-if="versionBackend === undefined" /><span v-else><VersionCommitLink :hash="versionBackend" /></span>
+                        <Spinner v-if="versionBackend.status.value !== 'success'" />
+                        <VersionCommitLink v-else :hash="versionBackend.data.value" />
                     </p>
 
                 <!--
@@ -189,6 +190,7 @@
 </template>
 
 <script>
+import { useFetch } from 'nuxt/app';
 import { getContactLinks, getSocialLinks, getSupportLinks } from '../src/contact.js';
 import { sessionCookieSetting } from '../src/cookieSettings.ts';
 import { groupBy } from '../src/helpers.ts';
@@ -198,10 +200,12 @@ import { useMainStore } from '../store/index.ts';
 export default {
     setup() {
         const translationModeVisibleCookie = useCookie('translationModeVisible', sessionCookieSetting);
+        const versionBackend = useFetch('/api/version', { server: false });
         return {
             config: useConfig(),
             store: useMainStore(),
             translationModeVisibleCookie,
+            versionBackend,
         };
     },
     data() {
@@ -212,12 +216,10 @@ export default {
             ),
             supportLinks: [...getSupportLinks(this.$translator)],
             versionFrontend: process.env.VERSION,
-            versionBackend: undefined,
             adsVisible: false,
         };
     },
     async mounted() {
-        this.versionBackend = await this.$axios.$get('/version');
         this.adsVisible = parseInt(localStorage.getItem('adsVisible') || '0') === 1;
     },
     methods: {

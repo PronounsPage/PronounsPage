@@ -201,13 +201,15 @@ interface Data {
     submitting: boolean;
     afterSubmit: boolean;
     pronounLibrary: PronounLibrary;
-    keys: Record<string, string>;
 }
 
 export default defineComponent({
-    setup() {
+    async setup() {
+        const { data: keys } = await useFetch('/api/sources/keys');
+
         return {
             config: useConfig(),
+            keys,
         };
     },
     data(): Data {
@@ -234,12 +236,7 @@ export default defineComponent({
             afterSubmit: false,
 
             pronounLibrary,
-
-            keys: {},
         };
-    },
-    async mounted() {
-        this.keys = await this.$axios.$get('/sources/keys');
     },
     methods: {
         async submit(): Promise<void> {

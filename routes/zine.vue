@@ -97,17 +97,13 @@ export default {
                 ? `img-local/zine/${config.links.zine.releases[0].banner}`
                 : null,
         }, translator);
-        return {
-            config,
-        };
-    },
-    async asyncData({ app }) {
-        let stats = {};
-        try {
-            stats = await app.$axios.$get('/downloads');
-        } catch {}
+
+        const { data: stats } = useFetch('/api/downloads', {
+            default: () => ({}),
+        });
 
         return {
+            config,
             stats,
         };
     },

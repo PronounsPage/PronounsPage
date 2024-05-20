@@ -109,15 +109,16 @@ function* range(start, end) {
 }
 
 export default {
-    setup() {
+    async setup() {
         const { $translator: translator } = useNuxtApp();
         useSimpleHead({
             title: `${translator.translate('admin.header')} • Timesheets overview`,
         }, translator);
-    },
-    async asyncData({ app }) {
+
+        const { data: timesheets } = await useFetch('/api/admin/timesheets');
+
         return {
-            timesheets: await app.$axios.$get('/admin/timesheets'),
+            timesheets,
         };
     },
     data() {

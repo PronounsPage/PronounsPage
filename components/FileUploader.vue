@@ -66,7 +66,9 @@ export default {
             this.uploading = true;
             this.errorMessage = '';
             try {
-                const ids = await this.$axios.$post(this.url, formData, {
+                const ids = await $fetch(this.url, {
+                    method: 'POST',
+                    body: formData,
                     headers: {
                         'Content-Type': 'multipart/form-data',
                     },

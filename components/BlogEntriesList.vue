@@ -39,9 +39,24 @@ export default {
         posts: { required: true },
         details: { type: Boolean },
     },
-    setup() {
+    setup(props) {
+        const { data: postsFull } = useAsyncData(`posts-${JSON.stringify(props.posts)}`, async () => {
+            if (!props.posts.length) {
+                return [];
+            }
+            if (typeof props.posts[0] === 'object') {
+                return props.posts;
+            }
+            return await $fetch('/api/blog', {
+                params: {
+                    slugs: props.posts,
+                },
+            });
+        });
+
         return {
             config: useConfig(),
+            postsFull,
         };
     },
     data() {
@@ -57,29 +72,13 @@ export default {
 
         return {
             shortcuts,
-            postsFull: [],
         };
     },
     async mounted() {
-        this.postsFull = await this.loadFullPosts(this.posts);
-
         const columnist = new Columnist(this.$el);
         columnist.start();
     },
     methods: {
-        async loadFullPosts(posts) {
-            if (!posts.length) {
-                return [];
-            }
-            if (typeof posts[0] === 'object') {
-                return posts;
-            }
-            return await this.$axios.$get('/blog', {
-                params: {
-                    slugs: posts,
-                },
-            });
-        },
         generateLink(slug) {
             return this.shortcuts[slug] !== undefined && !(this.config.blog.keepFullPath || []).includes(slug)
                 ? `/${this.shortcuts[slug]}`

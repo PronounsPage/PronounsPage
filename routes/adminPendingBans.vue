@@ -50,20 +50,23 @@
 </template>
 
 <script>
-import { useNuxtApp } from 'nuxt/app';
+import { useNuxtApp, useFetch } from 'nuxt/app';
 import useSimpleHead from '../composables/useSimpleHead.ts';
 
 export default {
-    setup() {
+    async setup() {
         const { $translator: translator } = useNuxtApp();
         useSimpleHead({
             title: `${translator.translate('admin.header')} • Pending bans`,
         }, translator);
-    },
-    async asyncData({ app }) {
+
+        const banProposals = useFetch('/api/admin/ban-proposals');
+        const allLocales = useFetch('/api/admin/all-locales');
+        await Promise.all([banProposals, allLocales]);
+
         return {
-            banProposals: await app.$axios.$get('/admin/ban-proposals'),
-            allLocales: await app.$axios.$get('/admin/all-locales'),
+            banProposals: banProposals.data.value,
+            allLocales: allLocales.data.value,
         };
     },
 };

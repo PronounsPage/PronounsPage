@@ -119,7 +119,6 @@ export default defineNuxtConfig({
         '@pinia/nuxt',
         '@privyid/nuxt-csrf',
         '@nuxtjs/pwa',
-        '@nuxtjs/axios',
         ['@nuxtjs/redirect-module', {
             rules: config.redirects,
         }],
@@ -308,9 +307,6 @@ exports.randomFillSync = randomFillSync`],
             handler: '~/server/index.ts',
         },
     ],
-    axios: {
-        baseURL: `${process.env.BASE_URL}/api`,
-    },
     hooks: {
         'pages:extend'(routes) {
             if (config.pronouns.enabled) {

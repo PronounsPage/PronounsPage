@@ -163,7 +163,7 @@ export default {
         };
     },
     async mounted() {
-        const rawSources = await this.$axios.$get('/sources?pronoun=osobatywy');
+        const rawSources = await $fetch('/api/sources?pronoun=osobatywy');
         this.sources = {
             '': new SourceLibrary(this.config, rawSources).getForPronoun('osobatywy'),
         };

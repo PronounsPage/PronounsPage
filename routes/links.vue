@@ -35,7 +35,7 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import { useNuxtApp } from 'nuxt/app';
+import { useNuxtApp, useFetch } from 'nuxt/app';
 import useSimpleHead from '../composables/useSimpleHead.ts';
 import useConfig from '../composables/useConfig.ts';
 
@@ -45,13 +45,12 @@ export default defineComponent({
         useSimpleHead({
             title: translator.translate('links.headerLong'),
         }, translator);
+
+        const { data: posts } = useFetch('/api/blog');
+
         return {
             config: useConfig(),
-        };
-    },
-    async asyncData({ app }) {
-        return {
-            posts: await app.$axios.$get('/blog'),
+            posts,
         };
     },
 });

@@ -147,42 +147,19 @@ import { min, max, closed, MONTHS, AREAS, TRANSFER_METHODS } from '../src/timesh
 
 
 export default {
-    setup() {
+    async setup() {
         const { $translator: translator } = useNuxtApp();
         useSimpleHead({
             title: `${translator.translate('admin.header')} • Volunteering timesheets`,
         }, translator);
-    },
-    async asyncData({ app }) {
-        const persistent = await app.$axios.$get('/admin/timesheet');
 
-        const timesheet = {};
-        for (let y = min.year; y <= max.year; y++) {
-            timesheet[y] = {};
-            for (const m in MONTHS) {
-                if (!MONTHS.hasOwnProperty(m)) {
-                    continue;
-                }
-                timesheet[y][m] = {};
-                for (const area of AREAS) {
-                    timesheet[y][m][area] = persistent?.timesheet?.[y]?.[m]?.[area] || 0;
-                }
-            }
-        }
+        const persistent = useFetch('/api/admin/timesheet');
+        const moderation = useFetch('/api/admin/moderation');
+        await Promise.all([persistent, moderation]);
 
         return {
-            moderation: await app.$axios.$get('/admin/moderation'),
-            timesheet,
-            transferMethod: persistent?.transfer || '',
-            transferDetails: {
-                bank_name: persistent?.details?.bank_name || '',
-                bank_iban: persistent?.details?.bank_iban || '',
-                bank_bic: persistent?.details?.bank_bic || '',
-                paypal_email: persistent?.details?.paypal_email || '',
-                charity_name: persistent?.details?.charity_name || '',
-                charity_url: persistent?.details?.charity_url || '',
-                notes: persistent?.details?.notes || '',
-            },
+            persistent: persistent.data.value,
+            moderation: moderation.data.value,
         };
     },
     data() {
@@ -204,6 +181,38 @@ export default {
             focusMonth: null,
             focusArea: null,
         };
+    },
+    computed: {
+        timesheet() {
+            const timesheet = {};
+            for (let y = min.year; y <= max.year; y++) {
+                timesheet[y] = {};
+                for (const m in MONTHS) {
+                    if (!MONTHS.hasOwnProperty(m)) {
+                        continue;
+                    }
+                    timesheet[y][m] = {};
+                    for (const area of AREAS) {
+                        timesheet[y][m][area] = this.persistent?.timesheet?.[y]?.[m]?.[area] || 0;
+                    }
+                }
+            }
+            return timesheet;
+        },
+        transferMethod() {
+            return this.persistent?.transfer || '';
+        },
+        transferDetails() {
+            return {
+                bank_name: this.persistent?.details?.bank_name || '',
+                bank_iban: this.persistent?.details?.bank_iban || '',
+                bank_bic: this.persistent?.details?.bank_bic || '',
+                paypal_email: this.persistent?.details?.paypal_email || '',
+                charity_name: this.persistent?.details?.charity_name || '',
+                charity_url: this.persistent?.details?.charity_url || '',
+                notes: this.persistent?.details?.notes || '',
+            };
+        },
     },
     watch: {
         year() {

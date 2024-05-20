@@ -40,27 +40,27 @@
 </template>
 
 <script lang="ts">
+import { useFetch, useNuxtApp } from 'nuxt/app';
 import { defineComponent } from 'vue';
 import { people } from '../src/data.ts';
-import { useNuxtApp } from 'nuxt/app';
 import useSimpleHead from '../composables/useSimpleHead.ts';
 import { SourceLibrary } from '../src/classes.ts';
+import type { SourceRaw } from '../src/classes.ts';
 import useConfig from '../composables/useConfig.ts';
 
 export default defineComponent({
-    setup() {
+    async setup() {
         const { $translator: translator } = useNuxtApp();
         useSimpleHead({
             title: translator.translate('people.headerLonger'),
             description: translator.translate('people.description'),
         }, translator);
+
+        const { data: sources } = await useFetch<SourceRaw[]>('/api/sources');
+
         return {
             config: useConfig(),
-        };
-    },
-    async asyncData({ app }) {
-        return {
-            sources: await app.$axios.$get('/sources'),
+            sources: sources.value!,
         };
     },
     data() {

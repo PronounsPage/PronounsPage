@@ -13,27 +13,27 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import { useNuxtApp, useRoute } from 'nuxt/app';
+import { useNuxtApp, useRoute, useFetch } from 'nuxt/app';
 import useSimpleHead from '../composables/useSimpleHead.ts';
 import useConfig from '../composables/useConfig.ts';
 
 export default defineComponent({
     layout: 'basic',
-    setup() {
+    async setup() {
         const { $translator: translator } = useNuxtApp();
         const route = useRoute();
+        const config = useConfig();
         const username = route.params.pathMatch;
         useSimpleHead({
             title: `@${username}`,
             banner: `api/banner/@${username}.png`,
         }, translator);
+
+        const { data: user } = await useFetch(`/api/profile/get/${encodeURIComponent(username)}?version=2&lprops[${config.locale}]=all`);
+
         return {
-            config: useConfig(),
-        };
-    },
-    async asyncData({ app, route }) {
-        return {
-            user: await app.$axios.$get(`/profile/get/${encodeURIComponent(route.params.pathMatch)}?version=2&lprops[${app.config.locale}]=all`),
+            config,
+            user,
         };
     },
     computed: {

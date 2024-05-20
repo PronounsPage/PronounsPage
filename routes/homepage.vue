@@ -73,7 +73,7 @@
 
         <AdPlaceholder :phkey="['content-1', 'content-mobile-1']" />
 
-        <template v-if="latestPosts.length">
+        <template v-if="latestPosts?.length">
             <Separator icon="pen-nib" class="mb-5" />
             <h2 class="mb-3">
                 <Icon v="pen-nib" />
@@ -101,7 +101,7 @@
             </div>
         </section>
 
-        <template v-if="featuredPosts.length">
+        <template v-if="featuredPosts?.length">
             <Separator icon="pen-nib" class="mb-5" />
             <section>
                 <BlogEntriesList :posts="featuredPosts" />
@@ -123,8 +123,25 @@ import { useMainStore } from '../store/index.ts';
 
 export default {
     setup() {
+        const config = useConfig();
+
+        const { data: latestPosts } = useAsyncData('latest-posts', async () => {
+            if (!config.blog) {
+                return [];
+            }
+            return (await $fetch('/api/blog')).slice(0, 9);
+        });
+        const { data: featuredPosts } = useAsyncData('featured-posts', async () => {
+            if (!config.blog?.shortcuts) {
+                return [];
+            }
+            return await $fetch('/api/blog?shortcuts');
+        });
+
         return {
-            config: useConfig(),
+            config,
+            latestPosts,
+            featuredPosts,
         };
     },
     computed: {
@@ -165,17 +182,7 @@ export default {
 
         return {
             mainLinks,
-            latestPosts: [],
-            featuredPosts: [],
         };
-    },
-    async mounted() {
-        if (this.config.blog) {
-            this.latestPosts = (await this.$axios.$get('/blog')).slice(0, 9);
-            if (this.config.blog.shortcuts) {
-                this.featuredPosts = await this.$axios.$get('/blog?shortcuts');
-            }
-        }
     },
 };
 </script>

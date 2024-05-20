@@ -38,7 +38,7 @@
             </section>
 
             <section>
-                <Loading :value="namesRaw">
+                <Loading :value="namesAsyncData.data.value">
                     <ul class="list-group small">
                         <template v-if="visibleNames().length">
                             <li v-for="name in visibleNames()" :class="['list-group-item', name.approved ? '' : 'marked']">
@@ -131,26 +131,12 @@ export default defineComponent({
             description: translator.translate('names.description'),
         }, translator);
         const { handleHash, setHash } = useHash();
-        return {
-            config: useConfig(),
-            handleHash,
-            setHash,
-        };
-    },
-    data() {
-        return {
-            namesRaw: undefined,
-            filter: '',
-        };
-    },
-    computed: {
-        names() {
-            if (this.namesRaw === undefined) {
-                return {};
-            }
 
-            return buildDict(function* (that) {
-                const sorted = that.namesRaw.sort((a, b) => {
+        const namesAsyncData = useAsyncData(async () => {
+            const namesRaw = await $fetch('/api/names');
+
+            return buildDict(function* () {
+                const sorted = namesRaw.sort((a, b) => {
                     if (a.approved && !b.approved) {
                         return 1;
                     }
@@ -162,7 +148,29 @@ export default defineComponent({
                 for (const n of sorted) {
                     yield [n.id, new Name(n)];
                 }
-            }, this);
+            });
+        }, {
+            server: false,
+        });
+
+        return {
+            config: useConfig(),
+            handleHash,
+            setHash,
+            namesAsyncData,
+        };
+    },
+    data() {
+        return {
+            filter: '',
+        };
+    },
+    computed: {
+        names() {
+            if (this.namesAsyncData.status.value !== 'success') {
+                return {};
+            }
+            return this.namesAsyncData.data.value;
         },
     },
     watch: {
@@ -171,7 +179,6 @@ export default defineComponent({
         },
     },
     async mounted() {
-        this.namesRaw = await this.$axios.$get('/names');
         this.handleHash('', (filter) => {
             this.filter = filter;
             if (filter) {
@@ -197,19 +204,16 @@ export default defineComponent({
             }
             name.approved = true;
             name.base = null;
-            this.$forceUpdate();
         },
         async hide(name) {
             await this.$post(`/names/hide/${name.id}`);
             name.approved = false;
-            this.$forceUpdate();
         },
         async remove(name) {
             await this.$confirm(this.$t('crud.removeConfirm'), 'danger');
 
             await this.$post(`/names/remove/${name.id}`);
             delete this.names[name.id];
-            this.$forceUpdate();
         },
 
         // those must be methods, not computed, because when modified, they don't get updated in the view for some reason

@@ -255,7 +255,7 @@ import useSimpleHead from '../composables/useSimpleHead.ts';
 import { useMainStore } from '../store/index.ts';
 
 export default {
-    setup() {
+    async setup() {
         const { $translator: translator } = useNuxtApp();
         useSimpleHead({
             title: translator.translate('admin.header'),
@@ -264,17 +264,18 @@ export default {
         const tokenCookie = useCookie('token', longtimeCookieSetting);
         const impersonatorCookie = useCookie('impersonator', longtimeCookieSetting);
 
+
+        const stats = useFetch('/api/admin/stats');
+        const allLocales = useFetch('/api/admin/all-locales');
+        await Promise.all([stats, allLocales]);
+
         return {
             config: useConfig(),
             store: useMainStore(),
             tokenCookie,
             impersonatorCookie,
-        };
-    },
-    async asyncData({ app }) {
-        return {
-            stats: await app.$axios.$get('/admin/stats'),
-            allLocales: await app.$axios.$get('/admin/all-locales'),
+            stats: stats.data.value,
+            allLocales: allLocales.data.value,
         };
     },
     data() {
@@ -292,13 +293,16 @@ export default {
     },
     watch: {
         async adminNotifications() {
-            const res = await this.$axios.$post('/admin/set-notification-frequency', { frequency: parseInt(this.adminNotifications) });
+            const res = await $fetch('/api/admin/set-notification-frequency', {
+                method: 'POST',
+                body: { frequency: parseInt(this.adminNotifications) },
+            });
             this.store.setToken(res.token);
         },
     },
     methods: {
         async impersonate(email) {
-            const { token } = await this.$axios.$get(`/admin/impersonate/${encodeURIComponent(email)}`);
+            const { token } = await $fetch(`/api/admin/impersonate/${encodeURIComponent(email)}`);
             this.impersonatorCookie = this.tokenCookie;
             this.tokenCookie = token;
             await this.$router.push(`/${this.config.user.route}`);

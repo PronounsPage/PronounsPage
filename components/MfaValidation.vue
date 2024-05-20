@@ -87,10 +87,12 @@ export default {
             this.error = '';
             this.saving = true;
             try {
-                const res = await this.$axios.$post('/mfa/validate', {
-                    code: this.recovery ? this.recoveryCode : this.code,
-                    recovery: this.recovery,
-                }, {
+                const res = await $fetch('/api/mfa/validate', {
+                    method: 'POST',
+                    body: {
+                        code: this.recovery ? this.recoveryCode : this.code,
+                        recovery: this.recovery,
+                    },
                     headers: {
                         authorization: `Bearer ${this.preToken}`,
                     },

@@ -72,7 +72,7 @@ export default {
         async validateAccounts() {
             for (const [username, { token }] of Object.entries(this.accounts)) {
                 try {
-                    const user = await this.$axios.$get('/user/current?no_cookie', {
+                    const user = await $fetch('/api/user/current?no_cookie', {
                         headers: {
                             authorization: `Bearer ${token}`,
                         },

@@ -1,5 +1,5 @@
 <template>
-    <Loading :value="entriesRaw">
+    <Loading :value="entriesAsyncData.data.value">
         <section v-if="$isGranted('inclusive')" class="px-3">
             <div class="alert alert-info">
                 <strong>{{ entriesCountApproved() }}</strong> <T>nouns.approved</T>,
@@ -249,7 +249,6 @@ import useHash from '../composables/useHash.ts';
 
 interface Data {
     filter: string,
-    entriesRaw: InclusiveEntryRaw[] | undefined,
     clearUrl: typeof clearUrl,
 }
 
@@ -265,29 +264,12 @@ export default defineComponent({
     },
     setup() {
         const { setHash } = useHash();
-        return {
-            config: useConfig(),
-            setHash,
-        };
-    },
-    data(): Data {
-        return {
-            filter: '',
-            entriesRaw: undefined,
-            clearUrl,
-        };
-    },
-    computed: {
-        $tRefs(): Refs {
-            return this.$refs as unknown as Refs;
-        },
-        entries() {
-            if (this.entriesRaw === undefined) {
-                return {};
-            }
 
-            return buildDict(function* (that) {
-                const sorted = that.entriesRaw!.sort((a, b) => {
+        const entriesAsyncData = useAsyncData(async () => {
+            const entriesRaw = await $fetch<InclusiveEntryRaw[]>('/api/inclusive');
+
+            return buildDict(function* () {
+                const sorted = entriesRaw.sort((a, b) => {
                     if (a.approved && !b.approved) {
                         return 1;
                     }
@@ -299,7 +281,32 @@ export default defineComponent({
                 for (const w of sorted) {
                     yield [w.id, new InclusiveEntry(w)];
                 }
-            }, this);
+            });
+        }, {
+            immediate: false,
+        });
+
+        return {
+            config: useConfig(),
+            setHash,
+            entriesAsyncData,
+        };
+    },
+    data(): Data {
+        return {
+            filter: '',
+            clearUrl,
+        };
+    },
+    computed: {
+        $tRefs(): Refs {
+            return this.$refs as unknown as Refs;
+        },
+        entries() {
+            if (this.entriesAsyncData.status.value !== 'success') {
+                return {};
+            }
+            return this.entriesAsyncData.data.value!;
         },
     },
     watch: {
@@ -318,10 +325,10 @@ export default defineComponent({
     },
     methods: {
         async loadEntries(): Promise<void> {
-            if (this.entriesRaw !== undefined) {
+            if (this.entriesAsyncData.data.value !== null) {
                 return;
             }
-            this.entriesRaw = await this.$axios.$get('/inclusive');
+            await this.entriesAsyncData.execute();
         },
         async setFilter(filter: string): Promise<void> {
             this.filter = filter;
@@ -347,19 +354,16 @@ export default defineComponent({
             }
             entry.approved = true;
             entry.base = null;
-            this.$forceUpdate();
         },
         async hide(entry: InclusiveEntry): Promise<void> {
             await this.$post(`/inclusive/hide/${entry.id}`);
             entry.approved = false;
-            this.$forceUpdate();
         },
         async remove(entry: InclusiveEntry): Promise<void> {
             await this.$confirm(this.$t('crud.removeConfirm'), 'danger');
 
             await this.$post(`/inclusive/remove/${entry.id}`);
             delete this.entries[entry.id];
-            this.$forceUpdate();
         },
 
         // those must be methods, not computed, because when modified, they don't get updated in the view for some reason

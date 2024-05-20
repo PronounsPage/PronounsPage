@@ -37,7 +37,7 @@
                             </button>
                         </div>
                         <ServerTable
-                            endpoint="/admin/users"
+                            endpoint="/api/admin/users"
                             :query="{ filter: userFilterDelayed || undefined, localeFilter: localeFilter || undefined, adminsFilter: adminsFilter || undefined }"
                             :columns="5"
                             count
@@ -137,7 +137,7 @@ import { socialProviders } from '../src/socialProviders.ts';
 import useConfig from '../composables/useConfig.ts';
 
 export default {
-    setup() {
+    async setup() {
         const { $translator: translator } = useNuxtApp();
         useSimpleHead({
             title: `${translator.translate('admin.header')} • Users`,
@@ -146,16 +146,17 @@ export default {
         const tokenCookie = useCookie('token', longtimeCookieSetting);
         const impersonatorCookie = useCookie('impersonator', longtimeCookieSetting);
 
+
+        const stats = useFetch('/api/admin/stats');
+        const chart = useFetch('/api/admin/stats/users-chart/_');
+        await Promise.all([stats, chart]);
+
         return {
             config: useConfig(),
             tokenCookie,
             impersonatorCookie,
-        };
-    },
-    async asyncData({ app }) {
-        return {
-            stats: await app.$axios.$get('/admin/stats'),
-            chart: await app.$axios.$get('/admin/stats/users-chart/_'),
+            stats: stats.data.value,
+            chart: chart.data.value,
         };
     },
     data() {
@@ -196,7 +197,7 @@ export default {
     },
     methods: {
         async impersonate(email) {
-            const { token } = await this.$axios.$get(`/admin/impersonate/${encodeURIComponent(email)}`);
+            const { token } = await this.$fetch(`/api/admin/impersonate/${encodeURIComponent(email)}`);
             this.impersonatorCookie = this.tokenCookie;
             this.tokenCookie = token;
             await this.$router.push(`/${this.config.user.route}`);
@@ -208,7 +209,7 @@ export default {
                 'an explicit GPDR request directly from the user, ' +
                 'or having proof that owner is not yet 13 years old.', 'danger');
 
-            if (await this.$axios.$post(`/user/data-erasure/${id}`)) {
+            if (await $fetch(`/api/user/data-erasure/${id}`, { method: 'POST' })) {
                 await this.$alert(`Account ${email} removed successfully`, 'success');
             } else {
                 await this.$alert(this.$t('error.generic', 'danger'));

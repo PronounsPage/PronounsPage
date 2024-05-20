@@ -1,5 +1,5 @@
 <template>
-    <Loading :value="nounsRaw">
+    <Loading :value="nounsAsyncData.data.value">
         <section v-if="$isGranted('nouns')" class="px-3">
             <div class="alert alert-info">
                 <strong>{{ nounsCountApproved() }}</strong> <T>nouns.approved</T>,
@@ -167,43 +167,18 @@ interface Refs {
     form: InstanceType<typeof NounSubmitForm> | undefined;
 }
 
-interface Data {
-    filter: string;
-    nounsRaw: NounRaw[] | undefined;
-    genders: typeof genders;
-}
-
 export default defineComponent({
     props: {
         load: { type: Boolean },
     },
     setup() {
+        const config = useConfig();
         const { setHash } = useHash();
-        return {
-            config: useConfig(),
-            setHash,
-        };
-    },
-    data(): Data {
-        return {
-            filter: '',
-            nounsRaw: undefined,
-            genders,
-        };
-    },
-    computed: {
-        $tRefs(): Refs {
-            return this.$refs as unknown as Refs;
-        },
-        nouns() {
-            if (this.nounsRaw === undefined) {
-                return {};
-            }
+        const nounsAsyncData = useAsyncData(async () => {
+            const nounsRaw = await $fetch<NounRaw[]>('/api/nouns');
 
-            const config = this.config;
-
-            return buildDict(function* (that) {
-                const sorted = that.nounsRaw!.sort((a, b) => {
+            return buildDict(function* () {
+                const sorted = nounsRaw.sort((a, b) => {
                     if (a.approved && !b.approved) {
                         return 1;
                     }
@@ -215,7 +190,31 @@ export default defineComponent({
                 for (const w of sorted) {
                     yield [w.id, new Noun(config, w)];
                 }
-            }, this);
+            });
+        }, {
+            immediate: false,
+        });
+        return {
+            config,
+            setHash,
+            nounsAsyncData,
+        };
+    },
+    data() {
+        return {
+            filter: '',
+            genders,
+        };
+    },
+    computed: {
+        $tRefs(): Refs {
+            return this.$refs as unknown as Refs;
+        },
+        nouns() {
+            if (this.nounsAsyncData.status.value !== 'success') {
+                return {};
+            }
+            return this.nounsAsyncData.data.value!;
         },
     },
     watch: {
@@ -234,10 +233,10 @@ export default defineComponent({
     },
     methods: {
         async loadNouns(): Promise<void> {
-            if (this.nounsRaw !== undefined) {
+            if (this.nounsAsyncData.data.value !== null) {
                 return;
             }
-            this.nounsRaw = await this.$axios.$get('/nouns');
+            await this.nounsAsyncData.execute();
         },
         async setFilter(filter: string): Promise<void> {
             this.filter = filter;
@@ -263,19 +262,16 @@ export default defineComponent({
             }
             noun.approved = true;
             noun.base = null;
-            this.$forceUpdate();
         },
         async hide(noun: Noun): Promise<void> {
             await this.$post(`/nouns/hide/${noun.id}`);
             noun.approved = false;
-            this.$forceUpdate();
         },
         async remove(noun: Noun): Promise<void> {
             await this.$confirm(this.$t('crud.removeConfirm'), 'danger');
 
             await this.$post(`/nouns/remove/${noun.id}`);
             delete this.nouns[noun.id];
-            this.$forceUpdate();
         },
 
         // those must be methods, not computed, because when modified, they don't get updated in the view for some reason

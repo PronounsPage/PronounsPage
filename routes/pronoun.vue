@@ -167,16 +167,14 @@ export default {
             }, translator);
         }
 
+        const { data: sources } = useFetch('/api/sources');
+
         return {
             config,
             glue,
             selectedPronoun,
             isNull: key.value?.startsWith(':'),
-        };
-    },
-    async asyncData({ app }) {
-        return {
-            sources: await app.$axios.$get('/sources'),
+            sources,
         };
     },
     data() {
@@ -211,10 +209,13 @@ export default {
             },
         },
         sourceLibrary() {
+            if (this.sources === null) {
+                return null;
+            }
             return new SourceLibrary(this.config, this.sources);
         },
         groupedSources() {
-            if (this.$route.query.hasOwnProperty('nosources')) {
+            if (this.sourceLibrary === null || this.$route.query.hasOwnProperty('nosources')) {
                 return {};
             }
 

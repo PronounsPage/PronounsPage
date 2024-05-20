@@ -1,6 +1,6 @@
 <template>
     <FileUploader
-        :url="`/images/upload?sizes=${sizes}`"
+        :url="`/api/images/upload?sizes=${sizes}`"
         :multiple="multiple"
         mime="image/*"
         :name="name"

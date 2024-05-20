@@ -96,7 +96,7 @@ export default {
                 return;
             }
             this.validateUserHandle = setTimeout(async () => {
-                let res = await this.$axios.$get(`/profile/versions/${encodeURIComponent(normaliseWithLink(v))}`);
+                let res = await $fetch(`/api/profile/versions/${encodeURIComponent(normaliseWithLink(v))}`);
                 if (!Array.isArray(res)) {
                     console.error(res);
                     res = [];

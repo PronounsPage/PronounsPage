@@ -374,8 +374,8 @@
 </template>
 
 <script lang="ts">
-import { defineComponent } from 'vue';
-import { useNuxtApp } from 'nuxt/app';
+import { defineComponent, ref } from 'vue';
+import { useFetch, useNuxtApp } from 'nuxt/app';
 import { buildList, isValidLink } from '../src/helpers.ts';
 import { pronouns, pronounLibrary } from '../src/data.ts';
 import { buildPronoun } from '../src/buildPronoun.ts';
@@ -392,8 +392,9 @@ import type { OpinionFormValue, Profile, SaveProfilePayload, WordCategory } from
 import useConfig from '../composables/useConfig.ts';
 import useLinkUtils from '../composables/useLinkUtils.ts';
 import useSimpleHead from '../composables/useSimpleHead.ts';
+import { useMainStore } from '../store/index.ts';
 
-interface ProfileFormValue extends Omit<Profile, 'birthday' | 'linksMetadata' | 'verifiedLinks' | 'opinions' |
+interface ProfileFormData extends Omit<Profile, 'birthday' | 'linksMetadata' | 'verifiedLinks' | 'opinions' |
         'card' | 'cardDark' | 'lastUpdate'> {
     birthday: Date | null;
     opinions: OpinionFormValue[];
@@ -446,7 +447,7 @@ const buildProfile = (
     profiles: Record<string, Profile>,
     config: Config,
     translator: Translator,
-): ProfileFormValue => {
+): ProfileFormData => {
     // card in this locale exists
     for (const locale in profiles) {
         if (!profiles.hasOwnProperty(locale)) {
@@ -537,8 +538,6 @@ const buildProfile = (
     };
 };
 
-type AsyncData = { formData: ProfileFormValue, beforeChanges: ProfileFormValue, otherProfiles: number } | Record<string, never>;
-
 export default defineComponent({
     components: {
         datepicker: () => {
@@ -548,32 +547,44 @@ export default defineComponent({
             return import('vuejs-datepicker');
         },
     },
-    setup() {
+    async setup() {
         const { $translator: translator } = useNuxtApp();
+
+        const config = useConfig();
+        const store = useMainStore();
+
         useSimpleHead({
             title: translator.translate('profile.editor.header'),
         }, translator);
         const { recommendedLinkProviders } = useLinkUtils();
-        return {
-            config: useConfig(),
-            recommendedLinkProviders,
-        };
-    },
-    async asyncData({ app, store }): Promise<AsyncData> {
-        if (!store.state.user) {
-            return {};
+
+        let profilesData;
+        if (store.user) {
+            profilesData = (await useFetch<{
+                profiles: Record<string, Profile>
+            }>(`/api/profile/get/${encodeURIComponent(store.user.username)}`, {
+                params: {
+                    version: 2,
+                    props: 'flags,pronouns,names,age,timezone,links,customFlags,team,opinions,circle',
+                    [`lprops[${config.locale}]`]: 'all',
+                },
+                headers: {
+                    authorization: `Bearer ${store.token}`,
+                },
+            })).data;
+        } else {
+            profilesData = ref({ profiles: {} });
         }
-
-        const profiles = (await app.$axios.$get(`/profile/get/${encodeURIComponent(store.state.user.username)}?version=2&props=flags,pronouns,names,age,timezone,links,customFlags,team,opinions,circle&lprops[${app.config.locale}]=all`, { headers: {
-            authorization: `Bearer ${store.state.token}`,
-        } })).profiles;
-
-        const formData = buildProfile(profiles, app.config, app.$translator);
+        const formData = ref(buildProfile(profilesData.value!.profiles, config, translator));
+        const otherProfiles = Object.keys(profilesData.value!.profiles)
+            .filter((locale) => locale !== config.locale).length;
 
         return {
+            config,
+            recommendedLinkProviders,
             formData,
-            beforeChanges: JSON.parse(JSON.stringify(formData)),
-            otherProfiles: Object.keys(profiles).filter((locale) => locale !== app.config.locale).length,
+            beforeChanges: JSON.parse(JSON.stringify(formData.value)),
+            otherProfiles,
         };
     },
     data() {

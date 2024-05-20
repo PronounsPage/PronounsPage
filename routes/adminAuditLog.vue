@@ -72,21 +72,23 @@
 </template>
 
 <script>
-import { useNuxtApp } from 'nuxt/app';
+import { useNuxtApp, useRoute, useFetch } from 'nuxt/app';
 import useSimpleHead from '../composables/useSimpleHead.ts';
 
 export default {
-    setup() {
+    async setup() {
         const { $translator: translator } = useNuxtApp();
         useSimpleHead({
             title: `${translator.translate('admin.header')} • Audit log`,
         }, translator);
-    },
-    async asyncData({ app, route }) {
+
+        const route = useRoute();
+        const { data: logEntries } = await useFetch(`/api/admin/audit-log/${route.params.username}/${route.params.id}`);
+
         return {
             username: route.params.username,
             userId: route.params.id,
-            logEntries: await app.$axios.$get(`/admin/audit-log/${route.params.username}/${route.params.id}`),
+            logEntries,
         };
     },
     data() {

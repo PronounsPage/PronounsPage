@@ -43,14 +43,14 @@
 </template>
 
 <script>
+import { useFetch } from 'nuxt/app';
+
 export default {
-    data() {
+    setup() {
+        const { data: circleMentions } = useFetch('/api/profile/my-circle-mentions', { lazy: true });
         return {
-            circleMentions: undefined,
+            circleMentions,
         };
-    },
-    async mounted() {
-        this.circleMentions = await this.$axios.$get('/profile/my-circle-mentions');
     },
     methods: {
         async removeSelf(username) {

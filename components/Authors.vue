@@ -11,7 +11,7 @@
             <br>
             <small><T>contact.team.description</T></small>
         </li>
-        <li v-if="authors === undefined">
+        <li v-if="authors === null">
             <Spinner />
         </li>
         <template v-else>
@@ -40,14 +40,11 @@
 </template>
 
 <script lang="ts">
+import { useFetch } from 'nuxt/app';
 import { defineComponent } from 'vue';
 import type { ContactAuthor } from '../locale/config.ts';
 import useConfig from '../composables/useConfig.ts';
 import useSpelling from '../composables/useSpelling.ts';
-
-interface Data {
-    authors: ContactAuthor[] | undefined;
-}
 
 export default defineComponent({
     props: {
@@ -55,18 +52,12 @@ export default defineComponent({
     },
     setup() {
         const { convertName } = useSpelling();
+        const { data: authors } = useFetch<ContactAuthor[]>('/api/admin/list/footer');
         return {
             config: useConfig(),
             convertName,
+            authors,
         };
-    },
-    data(): Data {
-        return {
-            authors: undefined,
-        };
-    },
-    async mounted() {
-        this.authors = await this.$axios.$get('/admin/list/footer');
     },
 });
 </script>

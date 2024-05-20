@@ -21,24 +21,24 @@
 </template>
 
 <script lang="ts">
+import { useFetch, useNuxtApp } from 'nuxt/app';
 import { defineComponent } from 'vue';
-import { useNuxtApp } from 'nuxt/app';
 import useSimpleHead from '../composables/useSimpleHead.ts';
 import useConfig from '../composables/useConfig.ts';
 
 export default defineComponent({
-    setup() {
+    async setup() {
         const { $translator: translator } = useNuxtApp();
+        const config = useConfig();
         useSimpleHead({
             title: `${translator.translate('admin.header')} • Profiles`,
         }, translator);
+
+        const { data: chart } = await useFetch(`/api/admin/stats/users-chart/${config.locale}`);
+
         return {
             config: useConfig(),
-        };
-    },
-    async asyncData({ app }) {
-        return {
-            chart: await app.$axios.$get(`/admin/stats/users-chart/${app.config.locale}`),
+            chart,
         };
     },
 });

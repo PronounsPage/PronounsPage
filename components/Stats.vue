@@ -1,5 +1,5 @@
 <template>
-    <div v-if="stats">
+    <div v-if="stats !== null">
         <p class="h6 mb-2">
             <T>footer.stats.header</T><T>quotation.colon</T>
         </p>
@@ -70,9 +70,14 @@
 
 <script>
 export default {
+    setup() {
+        const { data: stats } = useFetch('/api/admin/stats-public');
+        return {
+            stats,
+        };
+    },
     data() {
         return {
-            stats: undefined,
             plausibleHost: process.env.PLAUSIBLE_API_HOST,
             heartbeatHost: process.env.HEARTBEAT_LINK,
             overall: true,
@@ -80,7 +85,7 @@ export default {
     },
     computed: {
         activeStats() {
-            if (this.stats === undefined) {
+            if (this.stats === null) {
                 return undefined;
             }
 
@@ -88,9 +93,6 @@ export default {
                 ? this.stats.overall
                 : this.stats.current || {};
         },
-    },
-    async mounted() {
-        this.stats = await this.$axios.$get('/admin/stats-public');
     },
     methods: {
         formatNumber(number) {

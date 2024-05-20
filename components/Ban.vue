@@ -296,22 +296,22 @@ Unfortunately, I need to remove your account.
         if (this.$isSafari()) {
             await sleep(500); // spread out less important requests, it seems to cause issues on safari
         }
-        this.abuseReports = await this.$axios.$get(`/admin/reports/${this.user.id}`);
+        this.abuseReports = await $fetch(`/api/admin/reports/${this.user.id}`);
         if (this.$isSafari()) {
             await sleep(500);
         }
-        this.banProposals = await this.$axios.$get(`/admin/ban-proposals/${encodeURIComponent(this.user.username)}`);
+        this.banProposals = await $fetch(`/api/admin/ban-proposals/${encodeURIComponent(this.user.username)}`);
         if (this.$isSafari()) {
             await sleep(500);
         }
-        this.banSnapshot = await this.$axios.$get(`/admin/ban-snapshot/${this.user.id}`);
+        this.banSnapshot = await $fetch(`/api/admin/ban-snapshot/${this.user.id}`);
         if (this.banProposals.length > 0) {
             this.showBanForm = true;
         }
         if (this.$isSafari()) {
             await sleep(500);
         }
-        this.messages = await this.$axios.$get(`/admin/mod-messages/${encodeURIComponent(this.user.username)}`);
+        this.messages = await $fetch(`/api/admin/mod-messages/${encodeURIComponent(this.user.username)}`);
         if (this.messages.length > 0) {
             this.showMessages = true;
         }

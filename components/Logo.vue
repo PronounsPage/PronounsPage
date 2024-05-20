@@ -20,6 +20,7 @@
 </template>
 
 <script lang="ts">
+import { useFetch } from 'nuxt/app';
 import { defineComponent } from 'vue';
 import { storeToRefs } from 'pinia';
 import { Day } from '../src/calendar/helpers.ts';
@@ -32,7 +33,6 @@ interface Data {
     svg: string;
     flagName: string | null;
     forceShowFlagDyn: boolean;
-    celebrate1M: boolean;
 }
 
 interface Refs {
@@ -45,9 +45,12 @@ export default defineComponent({
         forceShowFlag: { type: Boolean },
         day: { default: () => Day.today(), type: Day },
     },
-    setup() {
+    async setup() {
+        const { data: stats } = await useFetch<{ overall: { users: number } }>('/api/admin/stats-public');
+
         return {
             selectedDay: storeToRefs(useMainStore()).selectedDay,
+            celebrate1M: stats.value && stats.value.overall.users >= 1_000_000 && stats.value.overall.users < 1_005_000,
         };
     },
     data(): Data {
@@ -55,7 +58,6 @@ export default defineComponent({
             svg: logoSvg.replace('/></svg>', 'fill="currentColor"/></svg>'),
             flagName: null,
             forceShowFlagDyn: false,
-            celebrate1M: false,
         };
     },
     computed: {
@@ -73,11 +75,7 @@ export default defineComponent({
             }
         },
     },
-    async mounted() {
-        const stats = await this.$axios.$get('/admin/stats-public');
-        if (stats && stats.overall.users >= 1_000_000 && stats.overall.users < 1_005_000) {
-            this.celebrate1M = true;
-        }
+    mounted() {
         setTimeout(() => this.fireConfetti(), 1000);
     },
     methods: {

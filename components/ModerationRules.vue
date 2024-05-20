@@ -17,22 +17,19 @@
 </template>
 
 <script>
+import { useFetch } from 'nuxt/app';
+
 export default {
     props: {
         type: { required: true },
         label: { default: 'Moderation rules' },
         emphasise: { type: Boolean },
     },
-    data() {
+    async setup() {
+        const { data: moderation } = await useFetch('/api/admin/moderation', { server: false });
         return {
-            moderation: null,
+            moderation,
         };
-    },
-    async mounted() {
-        if (!this.$isGranted('users') && !this.$isGranted('community')) {
-            return;
-        }
-        this.moderation = await this.$axios.$get('/admin/moderation');
     },
 };
 </script>

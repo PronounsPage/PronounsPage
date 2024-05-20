@@ -88,15 +88,18 @@ export default {
     methods: {
         async getLink() {
             this.requesting = true;
-            this.secret = await this.$axios.$get('/mfa/get-url');
+            this.secret = await $fetch('/api/mfa/get-url');
             this.requesting = false;
         },
         async init() {
             this.requesting = true;
             try {
-                this.recoveryCodes = await this.$axios.$post('/mfa/init', {
-                    secret: this.secret.base32,
-                    token: this.code,
+                this.recoveryCodes = await $fetch('/api/mfa/init', {
+                    method: 'POST',
+                    body: {
+                        secret: this.secret.base32,
+                        token: this.code,
+                    },
                 });
             } catch {
                 await this.$alert(this.$t('user.code.invalid'), 'danger');

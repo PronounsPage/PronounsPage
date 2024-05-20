@@ -79,7 +79,7 @@ export default {
     },
     methods: {
         async fetch() {
-            this.queue = await this.$axios.$get('/census/moderation/queue');
+            this.queue = await $fetch('/api/census/moderation/queue');
             if (this.queue.next) {
                 this.queue.next.answers = JSON.parse(this.queue.next.answers);
                 this.queue.next.writins = JSON.parse(this.queue.next.writins);

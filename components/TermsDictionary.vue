@@ -1,5 +1,5 @@
 <template>
-    <Loading :value="entriesRaw">
+    <Loading :value="entriesAsyncData.data.value">
         <section v-if="$isGranted('terms')" class="px-3">
             <div class="alert alert-info">
                 <strong>{{ entriesCountApproved() }}</strong> <T>nouns.approved</T>,
@@ -147,30 +147,12 @@ export default defineComponent({
     },
     setup() {
         const { setHash } = useHash();
-        return {
-            config: useConfig(),
-            setHash,
-        };
-    },
-    data() {
-        return {
-            filter: '',
-            entriesRaw: undefined as TermsEntryRaw[] | undefined,
-            clearUrl,
-            year: calendar.getCurrentYear()!,
-        };
-    },
-    computed: {
-        $tRefs(): Refs {
-            return this.$refs as unknown as Refs;
-        },
-        entries(): Record<string, TermsEntry> {
-            if (this.entriesRaw === undefined) {
-                return {};
-            }
 
-            return buildDict(function* (that) {
-                const sorted = that.entriesRaw!.sort((a, b) => {
+        const entriesAsyncData = useAsyncData(async () => {
+            const entriesRaw = await $fetch<TermsEntryRaw[]>('/api/terms');
+
+            return buildDict(function* () {
+                const sorted = entriesRaw.sort((a, b) => {
                     if (a.approved && !b.approved) {
                         return 1;
                     }
@@ -182,7 +164,33 @@ export default defineComponent({
                 for (const w of sorted) {
                     yield [w.id, new TermsEntry(w)];
                 }
-            }, this);
+            });
+        }, {
+            immediate: false,
+        });
+
+        return {
+            config: useConfig(),
+            setHash,
+            entriesAsyncData,
+        };
+    },
+    data() {
+        return {
+            filter: '',
+            clearUrl,
+            year: calendar.getCurrentYear()!,
+        };
+    },
+    computed: {
+        $tRefs(): Refs {
+            return this.$refs as unknown as Refs;
+        },
+        entries(): Record<string, TermsEntry> {
+            if (this.entriesAsyncData.status.value !== 'success') {
+                return {};
+            }
+            return this.entriesAsyncData.data.value!;
         },
     },
     watch: {
@@ -201,10 +209,10 @@ export default defineComponent({
     },
     methods: {
         async loadEntries(): Promise<void> {
-            if (this.entriesRaw !== undefined) {
+            if (this.entriesAsyncData.data.value !== null) {
                 return;
             }
-            this.entriesRaw = await this.$axios.$get('/terms');
+            await this.entriesAsyncData.execute();
         },
         async setFilter(filter: string): Promise<void> {
             this.filter = filter;
@@ -230,19 +238,16 @@ export default defineComponent({
             }
             entry.approved = true;
             entry.base = null;
-            this.$forceUpdate();
         },
         async hide(entry: TermsEntry): Promise<void> {
             await this.$post(`/terms/hide/${entry.id}`);
             entry.approved = false;
-            this.$forceUpdate();
         },
         async remove(entry: TermsEntry): Promise<void> {
             await this.$confirm(this.$t('crud.removeConfirm'), 'danger');
 
             await this.$post(`/terms/remove/${entry.id}`);
             delete this.entries[entry.id];
-            this.$forceUpdate();
         },
 
         // those must be methods, not computed, because when modified, they don't get updated in the view for some reason
