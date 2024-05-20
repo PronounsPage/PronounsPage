@@ -41,15 +41,18 @@ const addExamples = (pronoun, examples) => {
     });
 };
 
+const modifyPronoun = (pronoun, examples) => {
+    pronoun.examples = addExamples(pronoun, requestExamples(examples));
+    pronoun.name = pronoun.name();
+    delete pronoun.config;
+};
+
 const router = Router();
 
 router.get('/pronouns', handleErrorAsync(async (req, res) => {
     const pronouns = parsePronouns(global.config, loadTsv('pronouns/pronouns'));
-    for (const pronoun in pronouns) {
-        if (!pronouns.hasOwnProperty(pronoun)) {
-            continue;
-        }
-        pronouns[pronoun].examples = addExamples(pronouns[pronoun], requestExamples(req.query.examples));
+    for (const pronoun of Object.values(pronouns)) {
+        modifyPronoun(pronoun);
     }
     return res.json(pronouns);
 }));
@@ -62,8 +65,7 @@ router.get('/pronouns/:pronoun*', handleErrorAsync(async (req, res) => {
         translator,
     );
     if (pronoun) {
-        pronoun.examples = addExamples(pronoun, requestExamples(req.query.examples));
-        pronoun.name = pronoun.name();
+        modifyPronoun(pronoun);
     }
     return res.json(pronoun);
 }));
