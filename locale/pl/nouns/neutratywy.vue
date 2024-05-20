@@ -87,11 +87,11 @@
 </template>
 
 <script lang="ts">
-import { NounDeclension } from '../../../src/classes.ts';
-import hash from '../../../plugins/hash.ts';
-import { head } from '../../../src/helpers.ts';
+import { NounDeclension } from '~/src/classes.ts';
+import hash from '~/plugins/hash.ts';
+import { head } from '~/src/helpers.ts';
 import NounsNav from './NounsNav.vue';
-import type Dictionary from '../../../components/Dictionary.vue';
+import type Dictionary from '~/components/Dictionary.vue';
 
 interface Refs {
     dictionary: InstanceType<typeof Dictionary> | undefined;

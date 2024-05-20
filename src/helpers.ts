@@ -413,9 +413,9 @@ export class ImmutableArray<T> extends Array<T> {
         return this[Math.floor(Math.random() * this.length)];
     }
 
-    groupBy(m: (element: T) => string): ImmutableArray<[string, ImmutableArray<T>]> {
-        const keys: Record<string, number> = {};
-        const grouped: ImmutableArray<[string, ImmutableArray<T>]> = new ImmutableArray();
+    groupBy(m: (element: T) => string | number): ImmutableArray<[string | number, ImmutableArray<T>]> {
+        const keys: Record<string | number, number> = {};
+        const grouped: ImmutableArray<[string | number, ImmutableArray<T>]> = new ImmutableArray();
         for (const el of this) {
             const key = m(el);
             if (!keys.hasOwnProperty(key)) {

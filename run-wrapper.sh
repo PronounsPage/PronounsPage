@@ -9,7 +9,7 @@ export PATH=$nvm_bin:$PATH
 bin_file=./node_modules/.bin/"$1"
 if [ -f "$bin_file" ]; then
     # directly call bin files when possible to have no pnpm startup cost
-    exec "$bin_file" "${@:2}"
+    NODE_OPTIONS="-r tsconfig-paths/register" exec "$bin_file" "${@:2}"
 else
     # call through pnpm in other cases
     exec pnpm "$@"

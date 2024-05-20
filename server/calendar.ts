@@ -4,18 +4,19 @@ import Pageres from 'pageres';
 import fs from 'fs';
 import dbConnection from './db.ts';
 import Suml from 'suml';
-import { calendar } from '../src/calendar/calendar.js';
+import { calendar } from '../src/calendar/calendar.ts';
+import type { Config } from '../locale/config.ts';
 
 const __dirname = new URL('.', import.meta.url).pathname;
 
-const loadSuml = (name) => new Suml().parse(fs.readFileSync(`${__dirname}/../data/${name}.suml`).toString());
-const config = loadSuml('config');
+const loadSuml = (name: string): unknown => new Suml().parse(fs.readFileSync(`${__dirname}/../data/${name}.suml`).toString());
+const config = loadSuml('config') as Config;
 
 const dir = `${__dirname}/../static/calendar`;
 
 const force = process.argv[2] === '-f' || process.argv[2] === '--force';
 
-const shoot = async (url, filename) => {
+const shoot = async (url: string, filename: string): Promise<void> => {
     const pr = new Pageres({
         delay: 3,
         scale: 2,
@@ -29,7 +30,7 @@ const shoot = async (url, filename) => {
     }
 };
 
-const dumpNameDays = async () => {
+const dumpNameDays = async (): Promise<void> => {
     if (!config.names || !config.names.enabled || !config.names.namedays) {
         return;
     }
@@ -41,16 +42,20 @@ const dumpNameDays = async () => {
           AND approved = 1
           AND deleted = 0
     `);
-    const output = {};
+    const output: Record<string, string[]> = {};
     for (const { name, namedays } of names) {
         output[name] = namedays.split('|');
     }
     fs.writeFileSync(`${__dirname}/../data/names/namedays.json`, JSON.stringify(output));
 };
 
-(async () => {
+(async (): Promise<void> => {
+    if (!config.calendar?.enabled) {
+        return;
+    }
+
     const prevPath = `${__dirname}/../cache/calendar.json`;
-    const prev = fs.existsSync(prevPath) ? JSON.parse(fs.readFileSync(prevPath)) : {};
+    const prev = fs.existsSync(prevPath) ? JSON.parse(fs.readFileSync(prevPath, 'utf-8')) : {};
 
     const current = calendar.buildSummary();
     const changedYears = new Set();

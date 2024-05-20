@@ -10,16 +10,17 @@
     </a>
 </template>
 
-<script>
+<script lang="ts">
+import Vue from 'vue';
 import { buildImageUrl } from '../src/helpers.ts';
 
-export default {
+export default Vue.extend({
     props: {
-        id: { required: true },
-        smallSize: { default: 'thumb' },
-        bigSize: { default: 'big' },
-        size: { default: 'auto' },
+        id: { required: true, type: String },
+        smallSize: { default: 'thumb', type: String },
+        bigSize: { default: 'big', type: String },
+        size: { default: 'auto', type: String },
     },
     methods: { buildImageUrl },
-};
+});
 </script>

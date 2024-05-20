@@ -1,4 +1,4 @@
-import { Event, day, EventLevel } from '../../../src/calendar/helpers.js';
+import { Event, day, EventLevel } from '~/src/calendar/helpers.ts';
 
 export default [
     // --- static date ---

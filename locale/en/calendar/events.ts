@@ -1,4 +1,5 @@
-import { Event, NepaliEvent, day, week, month, dayYear, EventLevel, Day } from '../../../src/calendar/helpers.js';
+import { Event, NepaliEvent, day, week, month, dayYear, EventLevel, Day } from '~/src/calendar/helpers.ts';
+import type { NepaliDay } from '~/src/calendar/helpers.ts';
 
 export default [
     // --- months ---
@@ -405,13 +406,13 @@ export default [
 
     // last Friday of August
     new Event('Wear it Purple Day (Australia)', null, 8, function* (monthDays) {
-        let lastFriday = null;
+        let lastFriday: Day | null = null;
         for (const d of monthDays) {
             if (d.dayOfWeek === 5) {
                 lastFriday = d;
             }
         }
-        yield lastFriday;
+        yield lastFriday!;
     }, EventLevel.Day),
 
     // third Thursday of October
@@ -430,24 +431,24 @@ export default [
 
     // last Friday of February
     new Event('Purple Friday (UK)', null, 2, function* (monthDays) {
-        let lastFriday = null;
+        let lastFriday: Day | null = null;
         for (const d of monthDays) {
             if (d.dayOfWeek === 5) {
                 lastFriday = d;
             }
         }
-        yield lastFriday;
+        yield lastFriday!;
     }, EventLevel.Day),
 
     // last Friday of October
     new Event('Rainbow Friday (Poland)', 'LGBTQ', 10, function* (monthDays) {
-        let lastFriday = null;
+        let lastFriday: Day | null = null;
         for (const d of monthDays) {
             if (d.dayOfWeek === 5) {
                 lastFriday = d;
             }
         }
-        yield lastFriday;
+        yield lastFriday!;
     }, EventLevel.Day),
 
     // second Friday of December
@@ -492,14 +493,14 @@ export default [
 
     // Nov 24 - Dec 1
     new Event('AIDS Awareness Week (Canada)', '_red-ribbon', 11, function* (monthDays) {
-        let lastDay = null;
+        let lastDay: Day | null = null;
         for (const d of monthDays) {
             if (d.day >= 24) {
                 yield d;
             }
             lastDay = d;
         }
-        yield new Day(lastDay.year, 12, 1);
+        yield new Day(lastDay!.year, 12, 1);
     }, EventLevel.Week, ['aids']),
 
     // second Thursday of September
@@ -518,20 +519,20 @@ export default [
 
     // Sep 24 - Oct 1
     new Event('{https://www.facebook.com/voicecelebration/=Iranian Queer Voice Celebration Week}', 'Progress Pride', 9, function* (monthDays) {
-        let lastDay = null;
+        let lastDay: Day | null = null;
         for (const d of monthDays) {
             if (d.day >= 24) {
                 yield d;
             }
             lastDay = d;
         }
-        yield new Day(lastDay.year, 10, 1);
+        yield new Day(lastDay!.year, 10, 1);
     }, EventLevel.Week),
 
     // Paush 6 (Bikram Sambat)
     new NepaliEvent('{https://en.wikipedia.org/wiki/National_Gender_and_Sexual_Minorities%27_Day_(Nepal)=National Gender and Sexual Minorities\' Day} (Nepal)', 'LGBTQ', 9, function* (monthDays) {
         for (const d of monthDays) {
-            if (d.nDay === 6) {
+            if ((d as NepaliDay).nDay === 6) {
                 yield d;
             }
         }

@@ -54,7 +54,7 @@
 </template>
 
 <script>
-import { NounDeclension } from '../../../src/classes.ts';
+import { NounDeclension } from '~/src/classes.ts';
 
 export default {
     data() {

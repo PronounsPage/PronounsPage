@@ -29,7 +29,7 @@
             <img v-for="image in term.images" :src="buildImageUrl(image, 'flag')" class="flag m-1" loading="lazy">
         </p>
 
-        <div v-if="$config.calendar.enabled && events && events.length" class="alert">
+        <div v-if="$config.calendar?.enabled && events && events.length" class="alert">
             <p class="mb-2">
                 <Icon v="calendar-star" />
                 <nuxt-link :to="`/${$config.calendar.route}`">
@@ -101,25 +101,29 @@
     </div>
 </template>
 
-<script>
-import { EventLevel } from '../src/calendar/helpers.js';
+<script lang="ts">
+import Vue from 'vue';
+import type { PropType } from 'vue';
+import { EventLevel } from '../src/calendar/helpers.ts';
 import { buildImageUrl } from '../src/helpers.ts';
+import { TermsEntry } from '../src/classes.ts';
+import type { Event } from '../src/calendar/helpers.ts';
 
-export default {
+export default Vue.extend({
     props: {
-        term: { required: true },
+        term: { required: true, type: TermsEntry },
         categoryLink: { type: Boolean },
         flags: { type: Boolean },
         versions: { type: Boolean },
-        events: { default: undefined },
+        events: { default: undefined, type: Array as PropType<Event[] | undefined> },
     },
     data() {
         return {
             versionsShown: false,
             EventLevel,
-            censusKeys: new Set([this.term.key, ...this.term.term].filter((x) => !!x).map((x) => x.toLowerCase().replace(/ość$/, '_'))),
+            censusKeys: new Set([this.term.key, ...this.term.term].filter((x) => !!x).map((x) => x!.toLowerCase().replace(/ość$/, '_'))),
         };
     },
     methods: { buildImageUrl },
-};
+});
 </script>

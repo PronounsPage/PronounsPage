@@ -1,11 +1,12 @@
 import { createRequire } from 'module';
-import { Event, day, month, dayYear, EventLevel, Day } from '../../../src/calendar/helpers.js';
+import { Event, day, month, dayYear, EventLevel, Day } from '~/src/calendar/helpers.ts';
+import type { MiastamaszerujaceEvent } from '~/src/calendar/helpers.ts';
 
 const require = createRequire(import.meta.url);
 
-const loadMiastaMaszerujace = (filename) => {
+const loadMiastaMaszerujace = (filename: string): Event[] => {
     try {
-        return require(`../../../static/calendar/${filename}`).map((e) => {
+        return require(`../../../static/calendar/${filename}`).map((e: MiastamaszerujaceEvent) => {
             return new Event(
                 e.link ? `{${e.link}=${e.name}}` : e.name,
                 'LGBTQ',
@@ -113,35 +114,35 @@ export default [
 
     // last Friday of October
     new Event('{https://pl.wikipedia.org/wiki/T%C4%99czowy_Pi%C4%85tek=Tęczowy Piątek}', 'LGBTQ', 10, function* (monthDays) {
-        let lastFriday = null;
+        let lastFriday: Day | null = null;
         for (const d of monthDays) {
             if (d.dayOfWeek === 5) {
                 lastFriday = d;
             }
         }
-        yield lastFriday;
+        yield lastFriday!;
     }, EventLevel.Day),
 
     // last Friday of August
     new Event('Fioletowy Piątek (Australia)', null, 8, function* (monthDays) {
-        let lastFriday = null;
+        let lastFriday: Day | null = null;
         for (const d of monthDays) {
             if (d.dayOfWeek === 5) {
                 lastFriday = d;
             }
         }
-        yield lastFriday;
+        yield lastFriday!;
     }, EventLevel.Day),
 
     // last Friday of February
     new Event('Fioletowy Piątek (UK)', null, 2, function* (monthDays) {
-        let lastFriday = null;
+        let lastFriday: Day | null = null;
         for (const d of monthDays) {
             if (d.dayOfWeek === 5) {
                 lastFriday = d;
             }
         }
-        yield lastFriday;
+        yield lastFriday!;
     }, EventLevel.Day),
 
     // second Friday of December
@@ -160,13 +161,13 @@ export default [
 
     // Sep 24 - Oct 1
     new Event('{https://www.facebook.com/voicecelebration/=Tydzień Głosu Osób Queerowych w Iranie}', 'Progress Pride', 9, function* (monthDays) {
-        let lastDay = null;
+        let lastDay: Day | null = null;
         for (const d of monthDays) {
             if (d.day >= 24) {
                 yield d;
             }
             lastDay = d;
         }
-        yield new Day(lastDay.year, 10, 1);
+        yield new Day(lastDay!.year, 10, 1);
     }, EventLevel.Week),
 ];

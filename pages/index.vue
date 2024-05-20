@@ -11,11 +11,12 @@
     </div>
 </template>
 
-<script>
+<script lang="ts">
+import Vue from 'vue';
 import Homepage from '../routes/homepage.vue';
 import SelectVersion from '../routes/select.vue';
 
-export default {
+export default Vue.extend({
     components: { Homepage, SelectVersion },
-};
+});
 </script>

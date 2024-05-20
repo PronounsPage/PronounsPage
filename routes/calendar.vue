@@ -82,8 +82,8 @@
 <script lang="ts">
 import Vue from 'vue';
 import { head } from '../src/helpers.ts';
-import { calendar } from '../src/calendar/calendar.js';
-import { Day } from '../src/calendar/helpers.js';
+import { calendar } from '../src/calendar/calendar.ts';
+import { Day } from '../src/calendar/helpers.ts';
 
 export default Vue.extend({
     layout({ route }) {
@@ -92,7 +92,7 @@ export default Vue.extend({
     data() {
         return {
             year: this.$route.params.year
-                ? calendar.getYear(this.$route.params.year)
+                ? calendar.getYear(parseInt(this.$route.params.year))
                 : calendar.getCurrentYear(),
             today: Day.today(),
             basic: this.$route.query.layout === 'basic',

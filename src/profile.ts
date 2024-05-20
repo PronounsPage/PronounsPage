@@ -1,3 +1,4 @@
+import type { CustomEvent } from './calendar/helpers.ts';
 import type { Opinion } from './opinions.ts';
 
 export interface Profile {
@@ -63,11 +64,4 @@ interface RelatedPerson {
     locale: string;
     relationship: string;
     username: string;
-}
-
-interface CustomEvent {
-    month: number;
-    day: number;
-    name: string;
-    comment: string;
 }

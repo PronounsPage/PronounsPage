@@ -292,7 +292,7 @@ const nuxtConfig: NuxtConfig = {
                 use: 'yaml-loader',
             });
             config.module!.rules.push({
-                test: /\.js$/,
+                test: /\.js|\.ts$/,
                 loader: 'string-replace-loader',
                 options: {
                     // To load .json files inside of .js files of type module in a node environment,
@@ -308,7 +308,7 @@ const nuxtConfig: NuxtConfig = {
                             replace: '',
                         },
                         {
-                            search: 'const require = createRequire(import.meta.url);',
+                            search: /(?:const|var) require = createRequire\(import.meta.url\);/,
                             replace: '',
                         },
                     ],
