@@ -163,7 +163,7 @@ export default Vue.extend({
 .popover {
     position: absolute;
     top: 0;
-    /* rtl:ignore: popovers are always positioned absolutely from the upper-left corner */
+    /*! rtl:ignore: popovers are always positioned absolutely from the upper-left corner */
     left: 0;
     font-weight: normal;
     font-style: normal;
