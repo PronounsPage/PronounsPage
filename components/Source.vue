@@ -1,5 +1,5 @@
 <template>
-    <LazyHydrate when-visible>
+    <LazyHydrationWrapper when-visible>
         <div v-if="!deleted" class="my-2 clearfix">
             <h3 class="h6">
                 <Icon :v="source.icon()" />
@@ -107,16 +107,16 @@
                 </ul>
             </div>
         </div>
-    </LazyHydrate>
+    </LazyHydrationWrapper>
 </template>
 
 <script>
 import { pronounLibrary } from '../src/data.ts';
-import LazyHydrate from 'vue-lazy-hydration';
+import { LazyHydrationWrapper } from 'vue3-lazy-hydration';
 import useConfig from '../composables/useConfig.ts';
 
 export default {
-    components: { LazyHydrate },
+    components: { LazyHydrationWrapper },
     props: {
         source: { required: true },
         manage: { type: Boolean },

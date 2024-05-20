@@ -1,5 +1,5 @@
 <template>
-    <LazyHydrate when-visible>
+    <LazyHydrationWrapper when-visible>
         <div>
             <div class="d-flex justify-content-between">
                 <h3>{{ name.name }}</h3>
@@ -61,16 +61,16 @@
                 </ul>
             </div>
         </div>
-    </LazyHydrate>
+    </LazyHydrationWrapper>
 </template>
 
 <script>
 import { clearUrl } from '../src/helpers.ts';
-import LazyHydrate from 'vue-lazy-hydration';
+import { LazyHydrationWrapper } from 'vue3-lazy-hydration';
 import useConfig from '../composables/useConfig.ts';
 
 export default {
-    components: { LazyHydrate },
+    components: { LazyHydrationWrapper },
     props: {
         name: { required: true },
     },
