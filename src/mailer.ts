@@ -23,19 +23,21 @@ let transport: string | StreamTransport.Options = process.env.MAILER_TRANSPORT!;
 if (!transport && process.env.NODE_ENV === 'development') {
     transport = { streamTransport: true };
 }
-const transporter = nodemailer.createTransport(transport, { from: process.env.MAILER_FROM });
+const transporter = nodemailer.createTransport(transport);
 
 const sendEmail = (
     to: string,
     subject: string,
     text: string | undefined = undefined,
     html: string | undefined = undefined,
+    from: string | undefined = undefined,
 ): void => {
     transporter.sendMail({
         to,
         subject,
         text,
         html,
+        from: from || process.env.MAILER_FROM,
     }, function (err, info) {
         if (process.env.NODE_ENV === 'development') {
             const streamInfo = info as StreamTransport.SentMessageInfo;
@@ -72,6 +74,7 @@ interface Template {
     subject: string;
     text: string;
     html: string;
+    from?: string;
 }
 
 const templates: Record<string, Template> = {
@@ -117,6 +120,7 @@ const templates: Record<string, Template> = {
             <p style="font-size: 14px;">[[ban.appealEmail]]</p>
             <p style="color: #999; font-size: 10px;">@{{username}}</p>
         `,
+        from: process.env.MAILER_FROM_MODERATION,
     },
     inactivityWarning: {
         subject: '[[user.removeInactive.email.subject]]',
@@ -146,11 +150,13 @@ const templates: Record<string, Template> = {
         subject: '[{{locale}}] New translations proposed',
         text: 'Check them out here: https://[[domain]]/admin',
         html: '<p>Check them out here: <a href="https://[[domain]]/admin/translations/awaiting" target="_blank" rel="noopener">[[domain]]/admin/translations/awaiting</a></p>',
+        from: process.env.MAILER_FROM_LOCALISATION,
     },
     translationToMerge: {
         subject: '[{{locale}}] New translations ready to be merged',
         text: 'Check them out here: https://[[domain]]/admin',
         html: '<p>Check them out here: <a href="https://[[domain]]/admin/translations/awaiting" target="_blank" rel="noopener">[[domain]]/admin/translations/awaiting</a></p>',
+        from: process.env.MAILER_FROM_LOCALISATION,
     },
     modMessage: {
         subject: '[[user.modMessage.subject]]',
@@ -161,6 +167,7 @@ const templates: Record<string, Template> = {
             <p>[[user.modMessage.respond]]</p>
             <p style="color: #999; font-size: 10px;">@{{modUsername}} → @{{username}}</p>
         `,
+        from: process.env.MAILER_FROM_MODERATION,
     },
     sensitiveApplied: {
         subject: '[[profile.sensitive.email.subject]]',
@@ -169,6 +176,7 @@ const templates: Record<string, Template> = {
             <p>[[profile.sensitive.email.content]] <strong>{{warnings}}</strong></p>
             <p style="color: #999; font-size: 10px;">@{{modUsername}} → @{{username}}</p>
         `,
+        from: process.env.MAILER_FROM_MODERATION,
     },
     miastamaszerujace: {
         subject: 'miastamaszerujace.pl – zmiana treści',
@@ -189,15 +197,12 @@ const templates: Record<string, Template> = {
 };
 
 const applyTemplate = (
-    template: string | Template,
+    template: Template,
     context: 'subject' | 'text' | 'html',
     params: Record<string, string | string[] | Record<string, string>>,
 ): string => {
     if (!params.maxwidth) {
         params.maxwidth = '480px';
-    }
-    if (typeof template === 'string') {
-        template = templates[template];
     }
     let templateText = template[context];
 
@@ -240,10 +245,15 @@ const applyTemplate = (
 };
 
 export default (to: string, template: string | Template, params = {}): void => {
+    if (typeof template === 'string') {
+        template = templates[template];
+    }
+
     sendEmail(
         process.env.MAILER_OVERWRITE || to,
         applyTemplate(template, 'subject', params),
         applyTemplate(template, 'text', params),
         applyTemplate(template, 'html', params),
+        template.from,
     );
 };

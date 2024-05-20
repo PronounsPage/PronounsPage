@@ -8,7 +8,7 @@ So you're interested in helping us extend the platform to your native language? 
 
 But how do I do that, you ask?
 
-First, please [contact us](/contact).
+First, please contact us as [localisation@pronouns.page](mailto:localisation@pronouns.page).
 Maybe someone already started working on that language?
 It would be useful to coordinate before you put work into it.
 We'll invite you to our Discord server and offer support.

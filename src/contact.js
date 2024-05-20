@@ -1,5 +1,20 @@
 export const contact = {
     all: {
+        email_community: {
+            icon: 'envelope',
+            url: 'mailto:support@pronouns.page',
+            headline: 'support@pronouns.page',
+        },
+        email_technical: {
+            icon: 'envelope',
+            url: 'mailto:technical@pronouns.page',
+            headline: 'technical@pronouns.page',
+        },
+        email_localisation: {
+            icon: 'envelope',
+            url: 'mailto:localisation@pronouns.page',
+            headline: 'localisation@pronouns.page',
+        },
         email: {
             icon: 'envelope',
             url: 'mailto:contact@pronouns.page',
@@ -11,6 +26,11 @@ export const contact = {
             icon: 'envelope',
             url: 'mailto:kontakt@zaimki.pl',
             headline: 'kontakt@zaimki.pl',
+        },
+        email_science: {
+            icon: 'envelope',
+            url: 'mailto:nauka@zaimki.pl',
+            headline: 'nauka@zaimki.pl',
         },
     },
 };
@@ -153,7 +173,7 @@ function* getLink(links, group) {
             ...featureLinks[key],
             group,
             avatar,
-            colour: COLOURS[key] || '#cc3aa3',
+            colour: COLOURS[key.split('_')[0]] || '#cc3aa3',
         };
     }
 }
