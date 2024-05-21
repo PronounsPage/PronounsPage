@@ -119,22 +119,17 @@ sources:
 nouns:
     header: 'Substantivoj'
     headerLong: 'Vortaro de neŭtralaj substantivoj'
-    headerLonger: 'Vortaro de of genroneŭtrala lingvo'
+    headerLonger: 'Vortaro de genroneŭtrala lingvo'
     description: 'Ne nur temas pri pronomoj! Rigardu nian vortaron de genroneŭtralaj substantivoj.'
     intro:
         - >
-            Inclusive and gender neutral is not just respecting someone's pronouns.
-            It's also describing their job, position, relationship etc.
-            in a way that doesn't assume their gender.
-            Not all firefighters are “firemen”. Not every spouse is a “husband” or a “wife”.
+            Inkluziva kaj genre-neŭtrala ne nur temas pri respekto de ies pronomoj. Tio ankaŭ estas pri nomi rian oficon,
+            pozicion, rilaton ktp. ne supozante ties genron. Ne ĉiu gesinjoro estas “sinjoro”. Ne ĉiu spozo estas
+            “edz(iĉ)o” aŭ “edzino”.
         - >
-            When referring to someone whose gender you don't know,
-            to a group of people of mixed gender,
-            and especially to nonbinary people who explicitly prefer them,
-            use the neutral forms.
-        - >
-            Below we present a dictionary of the words to watch out for.
-            You can contribute to it and add your suggestions.
+            Parolante pri la homo kies genro estas nekonata, al mult-genra grupo, kaj specife al neduumuloj kiuj malferme
+            preferas ilin, uzu la formojn neŭtralajn. [*enmeti iun aldonon pri -ip- sufikso]
+        - 'Sube estas la vortaro de neŭtralaĵoj. Vi povas kontribui al ĝi kaj aldoni viajn proponojn.'
 
     approved: 'approved entries'
     pending: 'awaiting moderation'
@@ -454,6 +449,12 @@ contact:
         intro: >
             Pronouns.page estas malfermfonta projekto kreita de volontuloj. Vi ankaŭ povas aldoni vian kontribuon! Jen
             kelkaj areoj kie ni farus dankas vian helpon. Aktivaj kontribuantoj estos invititaj aliĝi al nia teamo.
+        translations:
+            header: 'Aldoni aŭ korekti tradukojn'
+        version:
+            header: 'Krei la novan lingvan version '
+        technical:
+            footer: 'Teknikaj tasksoj'
 
 support:
     header: 'Support'
@@ -531,6 +532,15 @@ user:
         enable: 'Enable MFA'
         disable: 'Disable MFA'
         disableConfirm: 'Are you sure you want to disable MFA?'
+    qr:
+        header: 'QR-kodo'
+        download: 'Elŝuti QR-kodon'
+    modMessage:
+        subject: 'Mesaĝo de moderiganto'
+        intro: 'Sal! Unu el niaj moderigantoj sendis al vi ĉi tiun mesaĝon:'
+    socialLookupWhy: '(uzeblas por integrado, discordaj botoj, retumilaj ekstencoj, …)'
+    accountSwitch:
+        add: 'Aldoni konton'
 
 profile:
     description: 'Priskribo'
@@ -549,6 +559,8 @@ profile:
     words: 'Vortoj'
     birthday: 'Aĝo'
     birthdayInfo: 'Ni ne publikgas vian naskiĝtagon, nur la kalkulitan aĝon.'
+    timezone:
+        header: 'Horzono'
     flags: 'Flagoj'
     flagsInfo: 'Drag & drop your pride flags into this frame.'
     flagsCustom: 'Alŝutu kutimajn flagojn'
@@ -643,7 +655,7 @@ privacy:
     header: 'Privacy Policy' # TODO
 
 admin:
-    header: 'Team panel'
+    header: 'Administrado'
     user:
         user: 'User'
         createdAt: 'Registration date'
