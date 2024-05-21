@@ -526,6 +526,14 @@ user:
             Dieser Authentifizierungsanbieter ist nicht zuverlässig.
             <a href="%link%" target="_blank" rel="noopener">Mehr Infos findest du unter folgendem Link</a>.
             Wir empfehlen dringend eine andere Authentifizierungsmethode zu aktivieren.
+        broken: 'Defekt 😢'
+        brokenNotice: >
+            Zur Zeit haben wir technische Probleme bei dieser Authentifizierungsmethode…
+            Wenn diese nicht funktioniert, versuche bitte die Anmeldung mit Mail
+            (oder eine andere Authentifizierungsmethode)
+        oauthError: >
+            Während der Anmeldung gab es einen Authentifizierungsfehler…
+            Bitte versuche es erneut oder verwende eine andere Authentifizierungsmethode.
     code:
         action: 'Validieren'
         invalid: 'Ungültiger Code.'
