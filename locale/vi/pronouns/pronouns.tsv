@@ -15,5 +15,5 @@ cháu,cháu ấy	trung tính	TRUE	cháu ấy	cháu	FALSE	FALSE	TRUE
 đồng chí,đồng chí ấy	trung tính	FALSE	đồng chí ấy	đồng chí	FALSE	FALSE	TRUE
 họ	trung tính	TRUE	họ	bạn|=cậu	FALSE	FALSE	TRUE
 bro	trung tính	FALSE	bro	bro	FALSE	FALSE	TRUE	
-họ	trung tính	TRUE	họ	họ	TRUE	FALSE	TRUE	
+họ	trung tính	TRUE	họ	họ	FALSE	FALSE	TRUE	
 sis	trung tính	FALSE	sis	sis	FALSE	FALSE	TRUE	

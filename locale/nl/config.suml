@@ -7,7 +7,7 @@ pronouns:
     route: 'voornaamwoorden'
     default: 'hij'
     any: 'elk'
-    plurals: true
+    plurals: false
     honorifics: false
     generator:
         enabled: true

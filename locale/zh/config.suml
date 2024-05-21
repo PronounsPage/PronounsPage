@@ -7,7 +7,7 @@ pronouns:
     route: 'pronouns'
     default: '他'
     any: '任何'
-    plurals: true
+    plurals: false
     honorifics: false
     generator:
         enabled: true

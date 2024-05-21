@@ -7,7 +7,7 @@ pronouns:
     route: 'pronomen'
     default: 'han'
     any: 'alle'
-    plurals: true
+    plurals: false
     honorifics: false
     generator:
         enabled: true
