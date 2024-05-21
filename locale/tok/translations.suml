@@ -288,6 +288,9 @@ profile:
             duplicateDescription: 'toki sona o sama toki sona ante ala'
             invalidOpinion: 'sitelen ni li lon ala kulupu pi sitelen pilin sina'
         custom: 'ni li pilin sin tan jan ni:'
+    expendableList:
+        show: '(o lukin)'
+        more: '… ijo ante %count% kin'
     list: 'lipu nimi sina'
     init: 'o pali e lipu'
     show: 'o lukin'
@@ -579,6 +582,9 @@ localise:
 images:
     upload:
         instructionShort: 'o pana e sitelen'
+
+error:
+    invalidImage: 'ijo ni li pona ala. ona o sitelen. kin la ona o lili tawa 10 MB.'
 
 captcha:
     reason: 'sina ilo ala ilo? mi wile sona tan ni: ilo mute li lukin jaki mute e lipu ni.'
