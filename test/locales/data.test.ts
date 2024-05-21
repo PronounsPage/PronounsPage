@@ -60,6 +60,22 @@ describe.each(allLocales)('data files of $code', ({ code }) => {
         expect(actual).toEqual(expect.arrayContaining(required));
         expect([...required, ...optional]).toEqual(expect.arrayContaining(actual));
     });
+    test('pronouns/examples.tsv match schema', () => {
+        if (examples.length === 0) {
+            return;
+        }
+        const required = [
+            'singular',
+        ];
+        if (config.pronouns.plurals) {
+            required.push('plural');
+        }
+        if (config.pronouns.honorifics) {
+            required.push('isHonorific');
+        }
+        const actual = Object.keys(examples[0]);
+        expect(actual).toEqual(required);
+    });
     test('pronouns/examples.tsv contain valid morphemes', async () => {
         const { default: MORPHEMES } = await import(`../../locale/${code}/pronouns/morphemes.js`);
         for (const example of examples) {
