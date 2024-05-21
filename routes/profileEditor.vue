@@ -564,9 +564,13 @@ export default link.extend({
         };
     },
     data() {
+        const bdayRange = birthdateRange(this.$config);
         return {
             saving: false,
-            disabledDates: birthdateRange(this.$config),
+            disabledDates: {
+                to: bdayRange.min,
+                from: bdayRange.max,
+            },
             propagate: [] as string[],
             defaultOpinions: opinionsToForm(opinions, this.$translator),
             isValidLink,

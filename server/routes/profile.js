@@ -539,7 +539,7 @@ const cleanupBirthday = (bd) => {
     }
 
     bd = new Date(parseInt(match[1]), parseInt(match[2]) - 1, parseInt(match[3]));
-    if (bd < birthdateRange(global.config).from || bd > birthdateRange(global.config).to) {
+    if (bd < birthdateRange(global.config).min || bd > birthdateRange(global.config).max) {
         return null;
     }
 

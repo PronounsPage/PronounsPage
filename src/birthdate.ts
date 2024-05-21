@@ -2,10 +2,10 @@ import type { Config } from '../locale/config.ts';
 
 const today = new Date();
 
-export const birthdateRange = (config: Config): { from: Date, to: Date } => {
+export const birthdateRange = (config: Config): { min: Date, max: Date } => {
     return {
-        from: new Date(1900, 0, 1),
-        to: new Date(today.getFullYear() - (config.ageLimit || 13), today.getMonth(), today.getDate()),
+        min: new Date(1900, 0, 1),
+        max: new Date(today.getFullYear() - (config.ageLimit || 13), today.getMonth(), today.getDate()),
     };
 };
 
