@@ -309,6 +309,7 @@ export const parsePronouns = (
                     t.thirdForm,
                     t.smallForm,
                     t.sourcesInfo,
+                    t.hidden ?? false,
                 ),
             ];
         }

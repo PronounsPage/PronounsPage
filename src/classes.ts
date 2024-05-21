@@ -389,6 +389,7 @@ export class Pronoun {
     thirdForm: string | null;
     smallForm: string | null;
     sourcesInfo: Record<keyof any, string> | null;
+    hidden: boolean;
     static DESCRIPTION_MAXLENGTH = 64;
 
     constructor(
@@ -405,6 +406,7 @@ export class Pronoun {
         thirdForm: string | null = null,
         smallForm: string | null = null,
         sourcesInfo = null,
+        hidden: boolean = false,
     ) {
         this.config = config;
         this.canonicalName = canonicalName;
@@ -425,6 +427,7 @@ export class Pronoun {
         this.thirdForm = thirdForm;
         this.smallForm = smallForm;
         this.sourcesInfo = sourcesInfo;
+        this.hidden = hidden;
     }
 
     pronoun(): string | null {
@@ -723,12 +726,20 @@ export class PronounGroup {
     pronouns: string[];
     description: string | null;
     key: string | null;
+    hidden: boolean;
 
-    constructor(name: string, pronouns: string[], description: string | null = null, key: string | null = null) {
+    constructor(
+        name: string,
+        pronouns: string[],
+        description: string | null = null,
+        key: string | null = null,
+        hidden: boolean = false,
+    ) {
         this.name = name;
         this.pronouns = pronouns;
         this.description = description;
         this.key = key;
+        this.hidden = hidden;
     }
 }
 

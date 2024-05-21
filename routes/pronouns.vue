@@ -22,16 +22,18 @@
             <AdPlaceholder :phkey="['content-0', 'content-mobile-0']" />
 
             <ul class="list-group mt-4">
-                <li v-for="[group, groupPronouns] in pronounLibrary.split()" class="list-group-item">
-                    <p class="h5">
-                        <Spelling :text="group.name" />
-                    </p>
-                    <div v-if="group.description" class="small my-1">
-                        <Icon v="info-circle" />
-                        <LinkedText :text="group.description" />
-                    </div>
-                    <SimplePronounList :pronouns="groupPronouns" />
-                </li>
+                <template v-for="[group, groupPronouns] in pronounLibrary.split()">
+                    <li v-if="!group.hidden" class="list-group-item">
+                        <p class="h5">
+                            <Spelling :text="group.name" />
+                        </p>
+                        <div v-if="group.description" class="small my-1">
+                            <Icon v="info-circle" />
+                            <LinkedText :text="group.description" />
+                        </div>
+                        <SimplePronounList :pronouns="groupPronouns" />
+                    </li>
+                </template>
                 <li id="generator" class="list-group-item">
                     <p class="h5">
                         <T>home.generator.header</T>
