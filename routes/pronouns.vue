@@ -54,21 +54,25 @@
                             <div class="card-title border-bottom pb-3">
                                 <p><strong><T>home.generator.base</T><T>quotation.colon</T></strong></p>
                                 <ul class="list-unstyled">
-                                    <li v-for="[group, groupPronouns] in pronounLibrary.split()">
-                                        <ul class="list-inline">
-                                            <li class="list-inline-item">
-                                                <Spelling :text="group.name" />
-                                            </li>
-                                            <li v-for="pronoun in deduplicatePronounGroup(groupPronouns)" class="list-inline-item">
-                                                <button
-                                                    :class="['btn', pronoun.name(glue) === selectedPronoun.name(glue) ? 'btn-primary' : 'btn-outline-primary', 'btn-sm', 'my-1']"
-                                                    @click="selectedPronoun = pronoun.clone(true)"
-                                                >
-                                                    <Spelling :text="pronoun.name(glue)" />
-                                                </button>
-                                            </li>
-                                        </ul>
-                                    </li>
+                                    <template v-for="[group, groupPronouns] in pronounLibrary.split()">
+                                        <li v-if="!group.hidden">
+                                            <ul class="list-inline">
+                                                <li class="list-inline-item">
+                                                    <Spelling :text="group.name" />
+                                                </li>
+                                                <template v-for="pronoun in deduplicatePronounGroup(groupPronouns)">
+                                                    <li v-if="!pronoun.hidden" class="list-inline-item">
+                                                        <button
+                                                            :class="['btn', pronoun.name(glue) === selectedPronoun.name(glue) ? 'btn-primary' : 'btn-outline-primary', 'btn-sm', 'my-1']"
+                                                            @click="selectedPronoun = pronoun.clone(true)"
+                                                        >
+                                                            <Spelling :text="pronoun.name(glue)" />
+                                                        </button>
+                                                    </li>
+                                                </template>
+                                            </ul>
+                                        </li>
+                                    </template>
                                 </ul>
                             </div>
                             <div class="alert alert-primary">
@@ -173,14 +177,16 @@
                         <div class="card-body">
                             <div class="card-title">
                                 <ul class="list-inline d-inline mb-0">
-                                    <li v-for="(pronoun, pronounName) in pronouns" class="list-inline-item">
-                                        <button
-                                            :class="['btn', multiple.includes(pronounName) ? 'btn-primary' : 'btn-outline-primary', 'btn-sm', 'my-1']"
-                                            @click="toggleMultiple(pronounName)"
-                                        >
-                                            <Spelling :text="pronoun.name('')" />
-                                        </button>
-                                    </li>
+                                    <template v-for="(pronoun, pronounName) in pronouns">
+                                        <li v-if="!pronoun.hidden" class="list-inline-item">
+                                            <button
+                                                :class="['btn', multiple.includes(pronounName) ? 'btn-primary' : 'btn-outline-primary', 'btn-sm', 'my-1']"
+                                                @click="toggleMultiple(pronounName)"
+                                            >
+                                                <Spelling :text="pronoun.name('')" />
+                                            </button>
+                                        </li>
+                                    </template>
                                 </ul>
                             </div>
                         </div>
