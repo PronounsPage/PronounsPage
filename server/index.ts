@@ -41,6 +41,7 @@ import blogRoute from './routes/blog.js';
 import calendarRoute from './routes/calendar.js';
 import translationsRoute from './routes/translations.ts';
 import subscriptionRoute from './routes/subscription.js';
+import discord from './routes/discord.js';
 
 const MemoryStore = memorystore(session);
 
@@ -172,6 +173,7 @@ app.use(blogRoute);
 app.use(calendarRoute);
 app.use(translationsRoute);
 app.use(subscriptionRoute);
+app.use(discord);
 
 app.use(Sentry.Handlers.errorHandler());
 
