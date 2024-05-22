@@ -45,6 +45,7 @@ const modifyPronoun = (pronoun, examples) => {
     pronoun.examples = addExamples(pronoun, requestExamples(examples));
     pronoun.name = pronoun.name();
     delete pronoun.config;
+    delete pronoun.hidden;
 };
 
 const router = Router();
