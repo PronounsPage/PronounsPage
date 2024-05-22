@@ -34,7 +34,7 @@ const isSpam = (email) => {
 
 const replaceExtension = (username) => username
     .replace(/\.(txt|jpg|jpeg|png|pdf|gif|bmp|doc|docx|csv|js|css|html|mp3|mp4|wav)$/i, '_$1') // nuxt tries to serve those requests as files, not pages
-    .replace(/\.$/, '_') // trailing dots get ignored by autolinkers on external pages
+    .replace(/\.$/, '_') // trailing dots get ignored by auto-linkers on external pages
 ;
 
 export const saveAuthenticator = async (db, type, user, payload, validForMinutes = null) => {
@@ -144,7 +144,6 @@ const fetchOrCreateUser = async (db, user, avatarSource = 'gravatar') => {
     let dbUser = user.email
         ? await db.get(SQL`SELECT * FROM users WHERE email = ${normalise(user.email)}`)
         : await db.get(SQL`SELECT * FROM users WHERE usernameNorm = ${normalise(user.username)}`);
-
     if (!dbUser) {
         dbUser = {
             id: ulid(),
