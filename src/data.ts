@@ -39,6 +39,7 @@ export const pronounGroups = buildList(function* () {
             g.pronouns ? g.pronouns.replace(/،/g, ',').split(',') : [],
             g.description,
             g.key || null,
+            g.hidden ?? false,
         );
     }
 });

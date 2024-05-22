@@ -49,7 +49,7 @@ describe.each(allLocales)('data files of $code', ({ code }) => {
             'pronounceable',
             ...MORPHEMES,
         ];
-        const optional = ['history', 'thirdForm', 'smallForm', 'sourcesInfo'];
+        const optional = ['history', 'thirdForm', 'smallForm', 'sourcesInfo', 'hidden'];
         const actual = Object.keys(pronouns[0]);
         expect(actual).toEqual(expect.arrayContaining(required));
         expect([...required, ...optional]).toEqual(expect.arrayContaining(actual));

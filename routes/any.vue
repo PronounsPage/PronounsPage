@@ -118,14 +118,14 @@ export default {
         },
         pronounsChoice() {
             if (!this.pronounGroups.length) {
-                return Object.values(pronouns);
+                return Object.values(pronouns).filter((p) => !p.hidden);
             }
 
             let choice = {};
             for (const pronounGroup of this.pronounGroups) {
                 choice = { ...choice, ...pronounGroup.groupPronouns };
             }
-            return Object.values(choice);
+            return Object.values(choice).filter((p) => !p.hidden);
         },
     },
 };

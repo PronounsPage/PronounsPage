@@ -45,12 +45,19 @@ const modifyPronoun = (pronoun, examples) => {
     pronoun.examples = addExamples(pronoun, requestExamples(examples));
     pronoun.name = pronoun.name();
     delete pronoun.config;
+    delete pronoun.hidden;
 };
 
 const router = Router();
 
 router.get('/pronouns', handleErrorAsync(async (req, res) => {
-    const pronouns = parsePronouns(global.config, loadTsv('pronouns/pronouns'));
+    const pronouns = {};
+    for (const [name, pronoun] of Object.entries(parsePronouns(global.config, loadTsv('pronouns/pronouns')))) {
+        if (pronoun.hidden) {
+            continue;
+        }
+        pronouns[name] = pronoun;
+    }
     for (const pronoun of Object.values(pronouns)) {
         modifyPronoun(pronoun);
     }
