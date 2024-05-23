@@ -142,7 +142,7 @@ module.exports = {
         'vue/multi-word-component-names': 'off',
         'vue/no-mutating-props': 'warn',
         'vue/require-v-for-key': 'warn',
-        'vue/singleline-html-element-content-newline': ['warn', { externalIgnores: ['T'] }],
+        'vue/singleline-html-element-content-newline': ['warn', { externalIgnores: ['T', 'nuxt-link'] }],
         'vue/valid-template-root': 'warn',
         'vue/valid-v-for': 'warn',
         'vue/array-bracket-newline': ['warn', 'consistent'],
