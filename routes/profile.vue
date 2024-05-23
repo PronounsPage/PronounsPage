@@ -165,7 +165,7 @@
                         </nuxt-link>
                         <div class="list-group-item pt-3">
                             <h6>
-                                <Icon v="key"/> Authenticators
+                                <Icon v="key" /> Authenticators
                             </h6>
                             <Loading :value="authenticators">
                                 <p>
@@ -175,10 +175,12 @@
                                 </p>
                                 <ul>
                                     <template v-for="authenticator in authenticators">
-                                        <li v-if="showExpiredAuthenticators || authenticator.validUntil === null"
-                                            :class="authenticator.validUntil === null ? '' : 'small text-muted'">
+                                        <li
+                                            v-if="showExpiredAuthenticators || authenticator.validUntil === null"
+                                            :class="authenticator.validUntil === null ? '' : 'small text-muted'"
+                                        >
                                             <Tooltip :text="authenticator.type">
-                                                <Icon :v="authenticatorIcon(authenticator.type)"/>
+                                                <Icon :v="authenticatorIcon(authenticator.type)" />
                                             </Tooltip>
                                             {{ $datetime($ulidTime(authenticator.id)) }}
                                             <pre><code>{{ authenticator.payload }}</code></pre>
@@ -440,9 +442,9 @@ export default mainPronoun.extend({
                 case 'mfa_recovery':
                     return 'mobile';
                 default:
-                    return 'b:' + type;
+                    return `b:${type}`;
             }
-        }
+        },
     },
 });
 </script>

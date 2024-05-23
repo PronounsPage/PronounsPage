@@ -503,11 +503,11 @@ export const parseUserJwt = (token: string): string | JwtPayload | null => {
     }
 };
 
-export const filterObjectKeys = (obj: Record<string, any>, keysToKeep: Array<string>) => {
-    return Object.keys(obj).reduce((filteredObj: Record<string, any>, key) => {
-        if (keysToKeep.includes(key)) {
+export const filterObjectKeys = <T extends Record<string, any>, K extends keyof T>(obj: T, keysToKeep: K[]): Pick<T, K> => {
+    return keysToKeep.reduce((filteredObj, key) => {
+        if (key in obj) {
             filteredObj[key] = obj[key];
         }
         return filteredObj;
-    }, {});
-}
+    }, {} as Pick<T, K>);
+};

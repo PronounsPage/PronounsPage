@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import SQL from 'sql-template-strings';
 import avatar from '../avatar.ts';
-import {buildDict, now, shuffle, handleErrorAsync, filterObjectKeys} from '../../src/helpers.ts';
+import { buildDict, now, shuffle, handleErrorAsync, filterObjectKeys } from '../../src/helpers.ts';
 import allLocales from '../../locale/locales.ts';
 import fs from 'fs';
 import { caches } from '../../src/cache.js';
@@ -666,16 +666,16 @@ router.get('/admin/authenticators/:id', handleErrorAsync(async (req, res) => {
         SELECT * FROM authenticators
         WHERE userId = ${req.params.id}
         ORDER BY id DESC
-    `)).map(auth => {
+    `)).map((auth) => {
         delete auth.userId;
 
-        let payload = JSON.parse(auth.payload);
-        auth.payload = typeof(payload) === 'string'
+        const payload = JSON.parse(auth.payload);
+        auth.payload = typeof payload === 'string'
             ? null
             : filterObjectKeys(payload, ['id', 'email', 'name', 'instance', 'username']);
 
         return auth;
-    })
+    });
 
     return res.json(authenticators);
 }));
