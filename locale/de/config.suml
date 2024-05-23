@@ -83,6 +83,9 @@ pronouns:
             name: 'Adverbien'
             morphemes: ['adverb_because', 'adverb_back_then', 'adverb_by']
             comprehensive: true
+    generator:
+        enabled: true
+        slashes: ['pronoun_n', 'possessive_determiner_m_n', 'pronoun_d', 'pronoun_a']
     multiple:
         name: 'Austauschbare Pronomen'
         description: 'Einige nichtbinäre Menschen nutzen mehr als eine Form von Pronomen und sind damit einverstanden, mit irgendwelchen dieser Pronomen angesprochen zu werden.'
@@ -256,7 +259,6 @@ pronouns:
                 Person D benutzt keine Pronomen, wenn Person D über Person A spricht,
                 wird der Name von Person A verwendet oder die Sätze so umformuliert,
                 dass keine geschlechtsspezifischen Pronomen auftreten.
-    slashes: ['pronoun_n', 'possessive_determiner_m_n', 'pronoun_d', 'pronoun_a']
     others: 'Andere Pronomen'
 
 pronunciation:

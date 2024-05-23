@@ -9,13 +9,15 @@ pronouns:
     any: 'any'
     plurals: false
     honorifics: false
+    generator:
+        enabled: true
+        slashes: false
     multiple:
         name: 'Formas intercambiáveis'
         description: 'Muitas pessoas não binárias usam mais de uma forma intercambiavelmente e se sentem cómodas com qualquer das opções.'
         examples: ['ele&ela', 'ele&elu', 'ela&elu']
     null: false
     emoji: false
-    slashes: false
     others: 'Outros pronomes'
     threeForms: true
 

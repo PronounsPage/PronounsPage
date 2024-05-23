@@ -27,6 +27,9 @@ pronouns:
         -
             name: 'reflexive pronoun'
             morphemes: ['reflexive']
+    generator:
+        enabled: true
+        slashes: true
     multiple:
         name: 'Interchangeable forms'
         description: >
@@ -109,7 +112,6 @@ pronouns:
             - 'Person A uses mirror pronouns.'
             - 'Person B uses {/she=she/her}, so when she talks about person A, she uses “she/her” to refer to her.'
             - 'Person C uses {/ze=ze/hir} interchangeably with {/fae=fæ/fær}, so when ze talks about person A, fæ uses either ze/hir or fæ/fær to refer to fær.'
-    slashes: true
     others: 'Other pronouns'
     sentence:
         subdomains: ['my', 'our']

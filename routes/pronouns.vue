@@ -34,7 +34,7 @@
                         <SimplePronounList :pronouns="groupPronouns" />
                     </li>
                 </template>
-                <li id="generator" class="list-group-item">
+                <li v-if="$config.pronouns.generator.enabled" id="generator" class="list-group-item">
                     <p class="h5">
                         <T>home.generator.header</T>
                     </p>
@@ -78,7 +78,7 @@
                             <div class="alert alert-primary">
                                 <p class="h3 mb-0 text-center">
                                     <Spelling escape :text="selectedPronoun.name(glue)" />
-                                    <template v-if="!$config.pronouns.disableDescriptions">
+                                    <template v-if="$config.pronouns.generator.description ?? true">
                                         <br>
                                         <input
                                             v-model="selectedPronoun.description"
@@ -146,7 +146,10 @@
                                 <T>home.generator.pronunciation</T>
                             </p>
                             -->
-                            <div v-if="!usedBaseEquals && !$config.pronouns.disableDisclaimer" class="alert alert-warning">
+                            <div
+                                v-if="!usedBaseEquals && ($config.pronouns.generator.disclaimer ?? true)"
+                                class="alert alert-warning"
+                            >
                                 <Icon v="exclamation-triangle" />
                                 <T>pronouns.generated</T>
                             </div>
@@ -322,7 +325,7 @@ export default Vue.extend({
             customiseMultiple: false,
             multiple: this.$config.pronouns.multiple ? this.$config.pronouns.multiple.examples[0].split('&') : [],
 
-            customise: this.$config.pronouns.autoOpenGenerator || false,
+            customise: this.$config.pronouns.generator.autoOpen ?? false,
 
             glue: ` ${this.$t('pronouns.or')} `,
 

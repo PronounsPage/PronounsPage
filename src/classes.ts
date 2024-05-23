@@ -583,13 +583,13 @@ export class Pronoun {
     }
 
     toStringSlashes(translator: Translator): string | null {
-        if (!this.config.pronouns.slashes) {
+        if (!this.config.pronouns.generator?.enabled || !this.config.pronouns.generator.slashes) {
             return null;
         }
 
         let chunks;
-        if (Array.isArray(this.config.pronouns.slashes)) {
-            chunks = this.config.pronouns.slashes.map((m: string) => this.morphemes[m]);
+        if (Array.isArray(this.config.pronouns.generator.slashes)) {
+            chunks = this.config.pronouns.generator.slashes.map((m: string) => this.morphemes[m]);
         } else {
             chunks = Object.values(this.morphemes);
         }

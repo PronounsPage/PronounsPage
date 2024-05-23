@@ -9,6 +9,9 @@ pronouns:
     any: 'elk'
     plurals: true
     honorifics: false
+    generator:
+        enabled: true
+        slashes: true
     multiple:
         name: 'Uitwisselbare vormen'
         description: 'Veel non-binaire personen gebruiken afwisselend meer dan een vorm en vinden het prima dat je beiden gebruikt.'
@@ -35,7 +38,6 @@ pronouns:
             reflexive: '#zelf'
         examples: ['💫', '💙']
         template: 'Open een van de voorbeelden en vervang de emoji in de URL met jouw eigen emoji.'
-    slashes: true
     others: 'Andere voornaamwoorden'
     threeForms: true
 

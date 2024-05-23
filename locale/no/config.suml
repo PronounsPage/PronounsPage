@@ -9,6 +9,9 @@ pronouns:
     any: 'alle'
     plurals: true
     honorifics: false
+    generator:
+        enabled: true
+        slashes: true
     multiple:
         name: 'Utskiftbare former'
         description: >
@@ -17,7 +20,6 @@ pronouns:
         examples: ['han&hun', 'han&hen', 'hun&hen']
     null: false
     emoji: false
-    slashes: true
     others: 'Andre pronomen'
 
 pronunciation:

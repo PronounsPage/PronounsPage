@@ -94,6 +94,13 @@ export interface PronounsConfig {
      * how to group example sentences. if not present, all example sentences are shown
      */
     exampleCategories?: ExampleCategory[];
+    /**
+     * configuration for generated pronouns
+     */
+    generator: Toggable<PronounsGeneratorConfig>;
+    /**
+     * configuration for multiple pronouns
+     */
     multiple: MultiplePronounsConfig;
     /**
      * whether null pronouns are explained or can be generated.
@@ -111,14 +118,6 @@ export interface PronounsConfig {
      */
     mirror?: MirrorPronounsConfig | false;
     /**
-     * whether pronouns can be generated via passing morphemes seperated by slashes.
-     * `false` means that generation is disabled.
-     * `true` means that all morphemes of this locale are used in their declared order.
-     * `string[]` means that only the configured morphemes can be used, enabling to reorder and exclude some morphemes.
-     * @default false
-     */
-    slashes?: boolean | string[];
-    /**
      * group name for pronouns which have no assigned group (translated)
      */
     others?: string;
@@ -130,21 +129,6 @@ export interface PronounsConfig {
      * configure subdomains and paths so that the link reads like a sentence
      */
     sentence?: PronounsSentenceConfig;
-    /**
-     * whether the generator is opened by default on the pronouns list page
-     * @default false
-     */
-    autoOpenGenerator?: boolean;
-    /**
-     * whether descriptions for generated pronouns are hidden
-     * @default false
-     */
-    disableDescriptions?: boolean;
-    /**
-     * whether the disclaimer for generated pronouns is hidden
-     * @default false
-     */
-    disableDisclaimer?: boolean;
 }
 
 interface ExampleCategory {
@@ -161,6 +145,32 @@ interface ExampleCategory {
      * @default false
      */
     comprehensive?: boolean;
+}
+
+interface PronounsGeneratorConfig {
+    /**
+     * whether pronouns can be generated via passing morphemes seperated by slashes.
+     * `false` means that generation is disabled.
+     * `true` means that all morphemes of this locale are used in their declared order.
+     * `string[]` means that only the configured morphemes can be used, enabling to reorder and exclude some morphemes.
+     * @default false
+     */
+    slashes: boolean | string[];
+    /**
+     * whether the generator is opened by default on the pronouns list page
+     * @default false
+     */
+    autoOpen?: boolean;
+    /**
+     * whether descriptions for generated pronouns are displayed
+     * @default true
+     */
+    description?: boolean;
+    /**
+     * whether the disclaimer for generated pronouns is displayed
+     * @default true
+     */
+    disclaimer?: boolean;
 }
 
 interface MultiplePronounsConfig {

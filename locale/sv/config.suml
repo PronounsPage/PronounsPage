@@ -9,6 +9,9 @@ pronouns:
     any: 'alla'
     plurals: true
     honorifics: false
+    generator:
+        enabled: true
+        slashes: true
     multiple:
         name: 'Omväxlande former'
         description: >
@@ -18,7 +21,6 @@ pronouns:
         examples: ['hon&han', 'han&hen', 'hon&hen']
     null: false
     emoji: false
-    slashes: true
     others: 'Andra pronomen'
 
 pronunciation:

@@ -76,7 +76,7 @@ describe('formatting a pronoun with slashes', () => {
     });
     describe('when configured that slashes contain all morphemes', () => {
         beforeEach(() => {
-            config.pronouns.slashes = true;
+            config.pronouns.generator!.slashes = true;
         });
 
         test('chunks contain all morphemes', () => {
@@ -118,7 +118,8 @@ describe('formatting a pronoun with slashes', () => {
     });
     describe('when configured that slashes contain some morphemes', () => {
         beforeEach(() => {
-            config.pronouns.slashes = ['pronoun_subject', 'pronoun_object', 'possessive_determiner', 'reflexive'];
+            config.pronouns.generator!.slashes =
+                ['pronoun_subject', 'pronoun_object', 'possessive_determiner', 'reflexive'];
         });
 
         test('chunks contain configured morphemes', () => {
