@@ -33,20 +33,18 @@ class Request {
     }
 }
 
-const getOAuthUrl = () => {
-    const url = new URL('/oauth2/authorize', BASE_DISCORD_URI);
-    url.search = new URLSearchParams({
+const getOAuthUrl = () => Object.assign(new URL('/oauth2/authorize', BASE_DISCORD_URI), {
+    search: new URLSearchParams({
         client_id: configs.get('DiscordClientId'),
         redirect_uri: configs.get('DiscordRedirectUri'),
         response_type: 'code',
         scope: [
             'role_connections.write',
             'identify',
-        ].join(''),
+        ].join(' '),
         prompt: 'consent',
-    }).toString();
-    return url.toString();
-};
+    }).toString(),
+}).toString();
 
 const getOAuthTokens = async (accessCode) => new TokenSet(
     await fetch(`${BASE_DISCORD_URI}/oauth2/token`, {
