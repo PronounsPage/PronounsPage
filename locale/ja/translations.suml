@@ -752,15 +752,6 @@ ban:
     header: '誰もあなたのプロフィールを見ることはできません。'
     banned: '誰もあなたのプロフィールを見ることはできません。'
     termsIntro: '私たちの{/利用規約=利用規約}によって'
-    # TODO
-    appeal: >
-        Moderation is a complex and delicate subject. It's being done by volunteers who might not always agree with each other
-        or be aware of some issues. If you think your account didn't breach our {/利用規約=Terms of Service},
-        please contact us at {mailto:contact@pronouns.page=contact@pronouns.page} and we might get another look in a bigger group.
-    appealEmail: >
-        Moderation is a complex and delicate subject. It's being done by volunteers who might not always agree with each other
-        or be aware of some issues. If you think your account didn't breach our Terms of Service,
-        please respond to this email and we might get another look in a bigger group.
 
 report:
     action: '不正使用の報告'
@@ -973,33 +964,16 @@ calendar:
         omnisexual_day: '{/用語#オムニセクシャル=オムニセクシャル} デー'
         unlabeled_day: '{/用語#ラベルなし=ラベルなし} 啓発デー'
         trans_youth_day: '{/用語#トランスジェンダー=トランスジェンダー}の子供と若者デー'
-        hiv_long_term_survivors_day: 'HIV Long-Term Survivors Awareness Day' # TODO
-        women_hiv_awareness_day: 'Women and Girls HIV/AIDS Awareness Day' # TODO
-        youth_hiv_awareness_day: 'Youth HIV/AIDS Awareness Day' # TODO
-        gay_hiv_awareness_day: 'Gay Men''s HIV/AIDS Awareness Day' # TODO
-        black_hiv_awareness_day: 'Black HIV/AIDS Awareness Day' # TODO
-        hiv_aging_awareness_day: 'HIV/AIDS and Aging Awareness Day' # TODO
-        trans_hiv_testing_day: 'Transgender HIV Testing Day' # TODO
         mspec_lesbian_day: 'MSPEC{/用語#レズビアン=レズビアン} 啓発デー'
         mspec_lesbian_week: 'MSPEC{/用語#レズビアン=レズビアン} 啓発週間'
         mspec_gay_day: 'MSPEC{/用語#ゲイ=ゲイ} 啓発デー'
         mspec_gay_week: 'MSPEC{/用語#ゲイ=ゲイ} 啓発週間'
-        spring_testing_week: 'Spring European HIV Testing Week' # TODO
-        autumn_testing_week: 'Autumn European HIV Testing Week' # TODO
         sex_worker_day: '世界性労働者デー'
-        equal_pay_day: 'LGBTQIA+ Equal Pay Awareness Day' # TODO
         sex_worker_pride: '性労働者プライド'
-        sex_worker_rights_day: 'International Sex Workers'' Rights Day' # TODO
-        sex_worker_violence_day: 'International Day to End Violence Against Sex Workers' # TODO
-        omnisexual_omniromantic_day: 'Omnisexual and Omniromantic Pride and Visibility Day' # TODO
         omnisexual_awareness_day: '{/用語#オムニセクシャル=オムニセクシャル 啓発デー'
-        hiv_is_not_a_crime: 'HIV Is Not A Crime Day' # TODO
         trans_flag_day: 'トランス・フラグ・デー'
         alan_turing_day: 'アラン・チューリングの日'
         nonbinary_kids_day: 'ノンバイナリー子供の日'
-        masc_lesbian_week: 'Masculine Lesbian Visibility and Awareness Week' # TODO
-        masc_lesbian_day: 'Masculine Lesbian Visibility and Awareness Day' # TODO
-        trans_history_month: 'Transgender History Month' # TODO
         transition_week: '性転換週間'
         bi_creators_day: 'バイセクシャルクリエイターデー'
         wrath_month: 'クィア怒り月間'

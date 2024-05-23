@@ -157,7 +157,6 @@ nouns:
         moderation: 'Inzendingen zullen moeten worden goedgekeurd alvorens te worden gepubliceerd.'
 
     template: 'Gebruik een sjabloon'
-    root: 'Root'
 
     masculine: 'mannelijk'
     masculineShort: 'mann.'
@@ -519,7 +518,6 @@ profile:
     list: 'Jouw kaarten'
     init: 'Creëer een kaart'
     show: 'Laat kaart zien'
-    edit: 'Edit'
     delete: 'Verwijder'
     deleteConfirm: 'Weet je zeker dat je deze kaart wilt verwijderen?'
     editor:
@@ -600,7 +598,6 @@ crud:
     hide: 'Verberg'
     remove: 'Verwijder'
     removeConfirm: 'Weet je zeker dat je dit item wilt verwijderen?'
-    edit: 'Edit'
     add: 'Toevoegen'
     filter: 'Filter'
     filterLong: 'Filter de lijst…'
@@ -641,9 +638,6 @@ terms:
     lastUpdate: 'Laatst bijgewerkt'
     consent: 'Door te registreren accepteer je de {/voorwaarden=gebruiksvoorwaarden}.'
 
-privacy:
-    header: 'Privacy Policy' # TODO
-
 admin:
     header: 'Administratie paneel'
     user:
@@ -664,7 +658,6 @@ table:
 api:
     header: 'Openbare API'
     example: 'Voorbeeld'
-    query: 'Query string parameters'
 
 quotation:
     start: '“'
@@ -704,15 +697,6 @@ ban:
     header: 'Jouw profiel zal onzichtbaar zijn.'
     banned: 'Jouw profiel zal onzichtbaar zijn.'
     termsIntro: 'Volgens onze {/voorwaarden=gebruiksvoorwaarden}'
-    # TODO
-    appeal: >
-        Moderation is a complex and delicate subject. It's being done by volunteers who might not always agree with each other
-        or be aware of some issues. If you think your account didn't breach our {/voorwaarden=Terms of Service},
-        please contact us at {mailto:contact@pronouns.page=contact@pronouns.page} and we might get another look in a bigger group.
-    appealEmail: >
-        Moderation is a complex and delicate subject. It's being done by volunteers who might not always agree with each other
-        or be aware of some issues. If you think your account didn't breach our Terms of Service,
-        please respond to this email and we might get another look in a bigger group.
 
 report:
     action: 'Rapporteer misbruik'
@@ -946,38 +930,6 @@ calendar:
         queer_youth_day: 'Dag van de queer jongeren'
         omnisexual_day: 'Dag van de aandacht voor omniseksuele personen'
         unlabeled_day: 'Dag van de aandacht voor ongelabelde personen'
-        trans_youth_day: 'Trans Children and Youth Visibility Day' # TODO
-        hiv_long_term_survivors_day: 'HIV Long-Term Survivors Awareness Day' # TODO
-        women_hiv_awareness_day: 'Women and Girls HIV/AIDS Awareness Day' # TODO
-        youth_hiv_awareness_day: 'Youth HIV/AIDS Awareness Day' # TODO
-        gay_hiv_awareness_day: 'Gay Men''s HIV/AIDS Awareness Day' # TODO
-        black_hiv_awareness_day: 'Black HIV/AIDS Awareness Day' # TODO
-        hiv_aging_awareness_day: 'HIV/AIDS and Aging Awareness Day' # TODO
-        trans_hiv_testing_day: 'Transgender HIV Testing Day' # TODO
-        mspec_lesbian_day: 'Mspec Lesbian Visbility & Awareness Day' # TODO
-        mspec_lesbian_week: 'Mspec Lesbian Visbility & Awareness Week' # TODO
-        mspec_gay_day: 'Mspec Gay Visbility & Awareness Day' # TODO
-        mspec_gay_week: 'Mspec Gay Visbility & Awareness Week' # TODO
-        spring_testing_week: 'Spring European HIV Testing Week' # TODO
-        autumn_testing_week: 'Autumn European HIV Testing Week' # TODO
-        sex_worker_day: 'International Sex Worker Day' # TODO
-        equal_pay_day: 'LGBTQIA+ Equal Pay Awareness Day' # TODO
-        sex_worker_pride: 'Sex Worker Pride' # TODO
-        sex_worker_rights_day: 'International Sex Workers'' Rights Day' # TODO
-        sex_worker_violence_day: 'International Day to End Violence Against Sex Workers' # TODO
-        omnisexual_omniromantic_day: 'Omnisexual and Omniromantic Pride and Visibility Day' # TODO
-        omnisexual_awareness_day: 'Omnisexual Awareness Day' # TODO
-        hiv_is_not_a_crime: 'HIV Is Not A Crime Day' # TODO
-        trans_flag_day: 'Trans Flag Day' # TODO
-        alan_turing_day: 'Alan Turing Day' # TODO
-        nonbinary_kids_day: 'Nonbinary Kids'' Day' # TODO
-        masc_lesbian_week: 'Masculine Lesbian Visibility and Awareness Week' # TODO
-        masc_lesbian_day: 'Masculine Lesbian Visibility and Awareness Day' # TODO
-        trans_history_month: 'Transgender History Month' # TODO
-        transition_week: 'Transition Week' # TODO
-        bi_creators_day: 'Bisexual Creators Day' # TODO
-        wrath_month: 'Queer Wrath Month' # TODO
-        lesbian_aunts_day: 'Lesbian Aunts Day' # TODO
     banner: 'Vandaag op de kalender'
     celebrating_custom: 'wordt gevierd op:'
     celebrating_day: 'wordt gevierd op:'

@@ -611,7 +611,6 @@ support:
     description: >
         Якщо ви хочете скинути гроші на сервер, домени, стікери та інше, або просто купити нам пива,
         перейдіть по одному з посилань:
-    bankAccount: 'Bank transfer' # TODO
 
 user:
     header: 'Акаунт'
@@ -631,12 +630,7 @@ user:
             Реєстрація дозволяє вам управляти своїми акаунтами/картками ({/@exemple=як, наприклад, цією}).
         passwordless: 'Сайт не зберігає паролі. {https://avris.it/blog/passwords-are-passé=Більше інформації}'
         instancePlaceholder: 'інстанція'
-        domainPlaceholder: 'Domain'
         deprecated: 'Застаріло'
-        depreciationNotice: >
-            This is not a reliable authentication provider.
-            <a href="%link%" target="_blank" rel="noopener">Check out this link for more details</a>.
-            We highly recommend making sure that you have a different login method available.
     code:
         action: 'Підтвердити'
         invalid: 'Невірний код.'
@@ -715,7 +709,6 @@ profile:
     flagsInfo: 'Перетягніть ваші прайд-прапори в цю рамку.'
     flagsCustom: 'Завантажити користувацький прайд-прапор'
     flagsCustomWarning: 'Цей прайд-прапор був доданий користувач_кою. Команда pronouns.page не несе відповідальності за це.'
-    flagsAsterisk: 'This is not a queer identity, but we include it for people who are queer in other ways (eg. straight trans people).' # TODO
     links: 'Посилання'
     linksRecommended: 'Рекомендуємо перейти за цими посиланням'
     timezone:
@@ -977,8 +970,6 @@ confirm:
     yes: 'Так'
     no: 'Ні, скасувати'
     ok: 'Ок'
-    save: 'Save' # TODO
-    dismiss: 'Dismiss' # TODO
 
 terms:
     header: 'Умови використання'
@@ -1199,15 +1190,6 @@ ban:
     header: 'Ваш профіль не відображатиметься на сайті.'
     banned: 'Ваш профіль не відображатиметься на сайті.'
     termsIntro: 'Відповідно до наших {/terms=Умов надання послуг}'
-    # TODO
-    appeal: >
-        Moderation is a complex and delicate subject. It's being done by volunteers who might not always agree with each other
-        or be aware of some issues. If you think your account didn't breach our {/terms=Terms of Service},
-        please contact us at {mailto:contact@pronouns.page=contact@pronouns.page} and we might get another look in a bigger group.
-    appealEmail: >
-        Moderation is a complex and delicate subject. It's being done by volunteers who might not always agree with each other
-        or be aware of some issues. If you think your account didn't breach our Terms of Service,
-        please respond to this email and we might get another look in a bigger group.
     confirmUnban: >
         Ви дійсно хочете зняти заборону (пропозиції) з @%username%? Майте на увазі, що такі випадки, ймовірно, варто
         обговорити в Discord
@@ -1443,8 +1425,6 @@ calendar:
         sexual_health_day: 'День обізнаності про сексуальне и репродуктивне здоровʼя'
         world_sexual_health_day: 'Всесвітній день сексуального здоровʼя'
         hiv_long_term_survivors_day: 'День обізнаності про людей, які довго живуть з ВІЛ'
-        equal_pay_day: 'LGBTQIA+ Equal Pay Awareness Day' # TODO
-        omnisexual_awareness_day: 'Omnisexual Awareness Day' # TODO
         trans_history_month: 'Місяць трансгендерної історії'
         aplatonic_visibility_day: 'День видимості аплатонічних'
         aromantic_visibility_day: 'День видимості аромантичних'
