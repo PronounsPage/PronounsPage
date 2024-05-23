@@ -26,14 +26,20 @@
     </Page>
 </template>
 
-<script>
+<script lang="ts">
+import Vue from 'vue';
 import { head } from '../src/helpers.ts';
 import parseMarkdown from '../src/parseMarkdown.js';
 import Columnist from 'avris-columnist';
 
-export default {
+export default Vue.extend({
     async asyncData({ route, app }) {
-        const content = (await import(`../data/blog/${route.params.slug || route.meta[0].slug}.md`)).default;
+        let content;
+        try {
+            content = (await import(`../data/blog/${route.params.slug || route.meta?.[0].slug}.md`)).default;
+        } catch (error) {
+            return { title: null, img: null, intro: null, content: null };
+        }
         return parseMarkdown(content, app.$translator);
     },
     data() {
@@ -49,6 +55,9 @@ export default {
         }, this.$translator);
     },
     async mounted() {
+        if (!this.content) {
+            return;
+        }
         if (this.content.includes('twitter-tweet')) {
             await this.$loadScript('twitter', 'https://platform.twitter.com/widgets.js');
         }
@@ -66,7 +75,7 @@ export default {
             columnist.start();
         }
     },
-};
+});
 </script>
 
 <style lang="scss">

@@ -32,7 +32,7 @@ declare module 'vue/types/vue' {
         $te(key: string, fallback?: boolean): boolean;
         $translateForPronoun(str: string, pronoun: Pronoun | null): string;
         $locales: Record<string, LocaleDescription>;
-        $loadScript(name: string, src: string): Promise<unknown>;
+        $loadScript(name: string, src: string, nonce?: string): Promise<unknown>;
     }
 }
 
