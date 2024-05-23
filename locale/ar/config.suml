@@ -8,7 +8,7 @@ pronouns:
     route: 'الضمائر'
     default: 'هو'
     any: 'أيّ ضمائر'
-    plurals: true
+    plurals: false
     honorifics: false
     multiple:
         name: 'الضمائر القابلة للتبديل'
