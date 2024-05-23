@@ -258,7 +258,7 @@ export const randomItemWeighted = <T extends WeightedItem>(array: T[]): T => {
 export const randomNumber = (min: number, max: number): number => Math.floor(Math.random() * (max - min + 1)) + min;
 
 
-const RESTRICTED_AREAS = ['code', 'org', 'impersonate'];
+const RESTRICTED_AREAS = ['code', 'org', 'impersonate', 'community'];
 
 export const isGranted = (user: Pick<User, 'roles'>, locale: string | null, area: string = ''): boolean => {
     if (area === '*') {
@@ -501,4 +501,13 @@ export const parseUserJwt = (token: string): string | JwtPayload | null => {
         Sentry.captureException(error);
         return null;
     }
+};
+
+export const filterObjectKeys = <T extends Record<string, any>, K extends keyof T>(obj: T, keysToKeep: K[]): Pick<T, K> => {
+    return keysToKeep.reduce((filteredObj, key) => {
+        if (key in obj) {
+            filteredObj[key] = obj[key];
+        }
+        return filteredObj;
+    }, {} as Pick<T, K>);
 };
