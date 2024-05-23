@@ -258,7 +258,7 @@ export const randomItemWeighted = <T extends WeightedItem>(array: T[]): T => {
 export const randomNumber = (min: number, max: number): number => Math.floor(Math.random() * (max - min + 1)) + min;
 
 
-const RESTRICTED_AREAS = ['code', 'org', 'impersonate'];
+const RESTRICTED_AREAS = ['code', 'org', 'impersonate', 'community'];
 
 export const isGranted = (user: Pick<User, 'roles'>, locale: string | null, area: string = ''): boolean => {
     if (area === '*') {
@@ -502,3 +502,12 @@ export const parseUserJwt = (token: string): string | JwtPayload | null => {
         return null;
     }
 };
+
+export const filterObjectKeys = (obj: Record<string, any>, keysToKeep: Array<string>) => {
+    return Object.keys(obj).reduce((filteredObj: Record<string, any>, key) => {
+        if (keysToKeep.includes(key)) {
+            filteredObj[key] = obj[key];
+        }
+        return filteredObj;
+    }, {});
+}

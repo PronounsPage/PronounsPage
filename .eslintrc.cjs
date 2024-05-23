@@ -74,9 +74,9 @@ module.exports = {
         '@stylistic/keyword-spacing': 'warn',
         '@stylistic/linebreak-style': 'warn',
         '@stylistic/lines-between-class-members': ['warn', { enforce: [
-            { blankLine: 'never', prev: 'field', next: 'field' },
-            { blankLine: 'always', prev: '*', next: 'method' },
-        ] }],
+                { blankLine: 'never', prev: 'field', next: 'field' },
+                { blankLine: 'always', prev: '*', next: 'method' },
+            ] }],
         '@stylistic/max-len': ['warn', { code: 120 }],
         '@stylistic/max-statements-per-line': 'warn',
         '@stylistic/multiline-ternary': ['warn', 'always-multiline'],

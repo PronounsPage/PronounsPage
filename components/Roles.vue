@@ -59,6 +59,7 @@ export default {
                 'code',
                 'org',
                 'impersonate',
+                'community',
             ],
         };
     },

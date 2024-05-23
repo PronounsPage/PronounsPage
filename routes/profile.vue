@@ -142,7 +142,7 @@
                         </template>
                     </div>
 
-                    <div v-if="$isGranted('*')" class="list-group list-group-flare mt-3">
+                    <div v-if="$isGranted('*') || $isGranted('community')" class="list-group list-group-flare mt-3">
                         <div class="list-group-item pt-3">
                             <h5>
                                 <Icon v="user-cog" />
@@ -150,17 +150,43 @@
                             </h5>
                         </div>
                         <a
+                            v-if="$isGranted('*')"
                             href="#"
                             class="list-group-item list-group-item-action list-group-item-hoverable small"
                             @click.prevent="impersonate()"
                         ><Icon v="user-secret" /> Impersonate
                         </a>
                         <nuxt-link
+                            v-if="$isGranted('*')"
                             :to="`/admin/audit-log/${user.username}/${user.id}`"
                             class="list-group-item list-group-item-action list-group-item-hoverable small"
                         >
                             <Icon v="file-search" /> Audit log
                         </nuxt-link>
+                        <div class="list-group-item pt-3">
+                            <h6>
+                                <Icon v="key"/> Authenticators
+                            </h6>
+                            <Loading :value="authenticators">
+                                <p>
+                                    <a v-if="!showExpiredAuthenticators" href="#" @click.prevent="showExpiredAuthenticators = true">
+                                        Include expired ones
+                                    </a>
+                                </p>
+                                <ul>
+                                    <template v-for="authenticator in authenticators">
+                                        <li v-if="showExpiredAuthenticators || authenticator.validUntil === null"
+                                            :class="authenticator.validUntil === null ? '' : 'small text-muted'">
+                                            <Tooltip :text="authenticator.type">
+                                                <Icon :v="authenticatorIcon(authenticator.type)"/>
+                                            </Tooltip>
+                                            {{ $datetime($ulidTime(authenticator.id)) }}
+                                            <pre><code>{{ authenticator.payload }}</code></pre>
+                                        </li>
+                                    </template>
+                                </ul>
+                            </Loading>
+                        </div>
                     </div>
                 </div>
 
@@ -276,6 +302,9 @@ export default mainPronoun.extend({
             hasSus: false,
 
             contentWarningDismissed: false,
+
+            authenticators: undefined,
+            showExpiredAuthenticators: false,
         };
     },
     head() {
@@ -342,6 +371,9 @@ export default mainPronoun.extend({
             }
             this.terms = await this.$axios.$get('/terms');
         }
+        if (this.$isGranted('*') || this.$isGranted('community')) {
+            this.authenticators = await this.$axios.$get(`/admin/authenticators/${this.user.id}`);
+        }
     },
     methods: {
         async generateCard(dark) {
@@ -397,6 +429,20 @@ export default mainPronoun.extend({
             await this.$router.push(`/${this.$config.user.route}`);
             setTimeout(() => window.location.reload(), 500);
         },
+        authenticatorIcon(type) {
+            switch (type) {
+                case 'email':
+                case 'changedEmail':
+                    return 'envelope';
+                case 'indieauth':
+                    return 'indieauth.png';
+                case 'mfa_secret':
+                case 'mfa_recovery':
+                    return 'mobile';
+                default:
+                    return 'b:' + type;
+            }
+        }
     },
 });
 </script>

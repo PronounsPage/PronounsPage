@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import SQL from 'sql-template-strings';
 import avatar from '../avatar.ts';
-import { buildDict, now, shuffle, handleErrorAsync } from '../../src/helpers.ts';
+import {buildDict, now, shuffle, handleErrorAsync, filterObjectKeys} from '../../src/helpers.ts';
 import allLocales from '../../locale/locales.ts';
 import fs from 'fs';
 import { caches } from '../../src/cache.js';
@@ -655,6 +655,29 @@ router.get('/admin/audit-log/:username/:id', handleErrorAsync(async (req, res) =
         WHERE username = ${req.params.username} OR userId = ${req.params.id}
         ORDER BY id DESC
     `));
+}));
+
+router.get('/admin/authenticators/:id', handleErrorAsync(async (req, res) => {
+    if (!req.isGranted('community') && !req.isGranted('*')) {
+        return res.status(401).json({ error: 'Unauthorised' });
+    }
+
+    const authenticators = (await req.db.all(SQL`
+        SELECT * FROM authenticators
+        WHERE userId = ${req.params.id}
+        ORDER BY id DESC
+    `)).map(auth => {
+        delete auth.userId;
+
+        let payload = JSON.parse(auth.payload);
+        auth.payload = typeof(payload) === 'string'
+            ? null
+            : filterObjectKeys(payload, ['id', 'email', 'name', 'instance', 'username']);
+
+        return auth;
+    })
+
+    return res.json(authenticators);
 }));
 
 export default router;
