@@ -191,7 +191,7 @@ export const buildPronoun = (
     let base: Pronoun | null | undefined = null;
     for (const option of pronounStr[0].split('&')) {
         if (!base) {
-            base = pronounsWithAliases[option];
+            base = pronounsWithAliases[option] ?? null;
         } else if (pronounsWithAliases[option]) {
             base = base.merge(pronounsWithAliases[option]);
         }

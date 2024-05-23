@@ -285,7 +285,7 @@ describe('when configured that slashes cannot contain morphemes', () => {
     test.each([3, 4, 5, 6])('builds nothing if %d morphemes are given', (count) => {
         const path = pathBase.split('/').slice(0, count)
             .join('/');
-        expect(buildPronoun(pronouns, path.slice(0, count), config, translator)).toBeUndefined();
+        expect(buildPronoun(pronouns, path.slice(0, count), config, translator)).toBeNull();
     });
 });
 
