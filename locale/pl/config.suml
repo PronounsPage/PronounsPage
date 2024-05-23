@@ -12,6 +12,9 @@ pronouns:
     any: 'dowolne'
     plurals: true
     honorifics: true
+    generator:
+        enabled: true
+        slashes: false
     multiple:
         name: 'Formy wymienne'
         description: >

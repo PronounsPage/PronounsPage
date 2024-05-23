@@ -9,14 +9,16 @@ pronouns:
     any: false
     plurals: false
     honorifics: false
+    generator:
+        enabled: false
+        slashes: true
+        autoOpen: true
+        description: false
+        disclaimer: false
     null: false
     emoji: false
     mirror: false
-    slashes: true
     prefix: '/li'
-    autoOpenGenerator: true
-    disableDescriptions: true
-    disableDisclaimer: true
 
 pronunciation:
     enabled: false

@@ -9,6 +9,9 @@ pronouns:
     any: 'bất-kì'
     plurals: true
     honorifics: false
+    generator:
+        enabled: true
+        slashes: false
     multiple:
         name: 'Danh xưng hoán đổi'
         description: >
@@ -75,7 +78,6 @@ pronouns:
             - 'Bạn A dùng danh xưng nhất dạng.'
             - 'Bạn B dùng {/cô ấy=cô ấy}, khi B nhắc đến A, B cũng dùng “cô ấy” để nhắc tới cô ấy (A).'
             - 'Bạn C dùng {/anh ấy=anh ấy} song song với {/họ=họ}, vì vậy, khi C nhắc đến A, C dùng “anh ấy” hoặc “họ” để nói tới họ (A).'
-    slashes: false
     others: 'Các danh xưng khác'
 
 pronunciation:

@@ -76,7 +76,7 @@
             <section v-if="selectedPronoun.history">
                 <template v-for="part in selectedPronoun.history.replace(/\\@/g, '###').split('@')">
                     <template v-if="part === '__generator__'">
-                        <div v-if="!$config.pronouns.disableDisclaimer" class="alert alert-warning">
+                        <div v-if="$config.pronouns.generator?.disclaimer ?? true" class="alert alert-warning">
                             <Icon v="exclamation-triangle" />
                             <T>pronouns.generated</T>
                         </div>

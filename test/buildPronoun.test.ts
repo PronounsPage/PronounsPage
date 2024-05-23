@@ -184,7 +184,7 @@ describe('when configured that null pronouns are available', () => {
 describe('when configured that slashes contain all morphemes', () => {
     beforeEach(() => {
         config.pronouns.honorifics = true;
-        config.pronouns.slashes = true;
+        config.pronouns.generator!.slashes = true;
     });
 
     test('builds generated pronoun from all morphemes', () => {
@@ -259,7 +259,8 @@ describe('when configured that slashes contain all morphemes', () => {
 });
 describe('when configured that slashes contain some morphemes', () => {
     beforeEach(() => {
-        config.pronouns.slashes = ['pronoun_subject', 'pronoun_object', 'possessive_determiner', 'reflexive'];
+        config.pronouns.generator!.slashes =
+            ['pronoun_subject', 'pronoun_object', 'possessive_determiner', 'reflexive'];
     });
 
     test('builds generated pronoun from all required morphemes', () => {
@@ -276,7 +277,7 @@ describe('when configured that slashes contain some morphemes', () => {
 });
 describe('when configured that slashes cannot contain morphemes', () => {
     beforeEach(() => {
-        config.pronouns.slashes = false;
+        config.pronouns.generator!.slashes = false;
     });
 
     const pathBase = 'ae/aer/aer/aers/aerself/aer';
@@ -284,7 +285,7 @@ describe('when configured that slashes cannot contain morphemes', () => {
     test.each([3, 4, 5, 6])('builds nothing if %d morphemes are given', (count) => {
         const path = pathBase.split('/').slice(0, count)
             .join('/');
-        expect(buildPronoun(pronouns, path.slice(0, count), config, translator)).toBeUndefined();
+        expect(buildPronoun(pronouns, path.slice(0, count), config, translator)).toBeNull();
     });
 });
 

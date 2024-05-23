@@ -9,6 +9,9 @@ pronouns:
     any: 'いずれ'
     plurals: true
     honorifics: false
+    generator:
+        enabled: true
+        slashes: true
     multiple:
         name: '交換可能な三人称代名詞'
         description: >
@@ -33,7 +36,6 @@ pronouns:
             - 'Bさんは{彼}と呼ばれたいので、Aさんに対しても{彼}と呼びます。'
             - 'Cさんは{あの人}と呼ばれたいので、Aさんに対しても{あの人}と呼びます。'
             - 'Dさんは{彼女}または{/ジ,0,ネオプロノウン=ジ}と呼ばれたいので、Aさんに対しても{彼女}または{/ジ,0,ネオプロノウン=ジ}と呼びます。'
-    slashes: true
     others: '他の三人称代名詞'
 
 pronunciation:

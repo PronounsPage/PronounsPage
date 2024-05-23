@@ -107,6 +107,9 @@ const extractModifierValue = (chunk: string, key: string, translator: Translator
 };
 
 const buildPronounFromSlashes = (config: Config, path: string, translator: Translator): Pronoun | null => {
+    if (!config.pronouns.generator?.enabled) {
+        return null;
+    }
     const chunks = splitSlashes(path);
     let plural = false;
     let pluralHonorific = false;
@@ -139,9 +142,9 @@ const buildPronounFromSlashes = (config: Config, path: string, translator: Trans
     if (description.length > Pronoun.DESCRIPTION_MAXLENGTH) {
         return null;
     }
-    const slashMorphemes = config.pronouns.slashes === true
+    const slashMorphemes = config.pronouns.generator.slashes === true
         ? MORPHEMES
-        : config.pronouns.slashes;
+        : config.pronouns.generator.slashes;
     if (slashMorphemes && morphemeChunks.length === slashMorphemes.length) {
         return new Pronoun(
             config,
@@ -188,7 +191,7 @@ export const buildPronoun = (
     let base: Pronoun | null | undefined = null;
     for (const option of pronounStr[0].split('&')) {
         if (!base) {
-            base = pronounsWithAliases[option];
+            base = pronounsWithAliases[option] ?? null;
         } else if (pronounsWithAliases[option]) {
             base = base.merge(pronounsWithAliases[option]);
         }
@@ -262,7 +265,7 @@ export const buildPronoun = (
         pronoun = buildPronounFromTemplate(config, path.substring(1), template);
     }
 
-    if (!pronoun && config.pronouns.slashes !== false) {
+    if (!pronoun && config.pronouns.generator.slashes !== false) {
         return buildPronounFromSlashes(config, path, translator);
     }
 

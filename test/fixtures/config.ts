@@ -10,6 +10,10 @@ export const configWithPronouns: Config = {
         any: 'any',
         plurals: true,
         honorifics: false,
+        generator: {
+            enabled: true,
+            slashes: false,
+        },
         multiple: {
             name: 'Interchangeable forms',
             description: '…',

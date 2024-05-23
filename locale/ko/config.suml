@@ -9,6 +9,9 @@ pronouns:
     any: 'any'
     plurals: true
     honorifics: false
+    generator:
+        enabled: true
+        slashes: true
     multiple:
         name: '교환 가능한 형태'
         description: >
@@ -38,7 +41,6 @@ pronouns:
             reflexive: '#자기'
         examples: ['💫', '💙']
         template: '예제 중 하나를 열고 URL의 이모티콘을 자신의 이모티콘으로 바꾸면 됩니다.'
-    slashes: true
     others: '기타 대명사'
 
 pronunciation:

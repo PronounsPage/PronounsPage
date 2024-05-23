@@ -10,6 +10,9 @@ pronouns:
     any: 'any'
     plurals: true
     honorifics: false
+    generator:
+        enabled: true
+        slashes: true
     multiple:
         name: 'Interchangeable forms'
         description: 'Many nonbinary people use more than one form interchangeably and are fine with being called either of them.'
@@ -26,7 +29,6 @@ pronouns:
         examples: [':Andrea', ':S']
         template: 'Open one of the examples and simply replace the name/initial in the URL with your own.'
     emoji: false
-    slashes: true
     others: 'Other pronouns'
 
 pronunciation:

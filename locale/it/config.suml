@@ -9,6 +9,9 @@ pronouns:
     any: 'qualsiasi'
     plurals: true
     honorifics: false
+    generator:
+        enabled: true
+        slashes: true
     multiple:
         name: 'Forme intercambiabili'
         description: >
@@ -90,7 +93,6 @@ pronouns:
             - 'Persona A usa i pronomi specchio'
             - 'Persona B usa {/she=she/her}, quindi quando persona A parla con persona B, persona A userà i pronomi She/Her per riferirsi a se stessa.'
             - 'Person C usa {/ze=ze/hir} in modo intercambiabile con {/fae=fæ/fær}, quindi quando persona A parla con ze, persona A può usare sia ze/hir che fæ/fær per riferirsi a færstessa.'
-    slashes: true
     others: 'Altri pronomi'
 
 pronunciation:

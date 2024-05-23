@@ -9,6 +9,9 @@ pronouns:
     any: 'cualquiera'
     plurals: false
     honorifics: false
+    generator:
+        enabled: true
+        slashes: false
     multiple:
         name: 'Formas intercambiables'
         description: 'Muchas personas no binarias usan más de una forma intercambiablemente y se sienten cómodas con cualquiera de las opciones.'
@@ -63,7 +66,6 @@ pronouns:
             - 'La Persona A usa pronouns.'
             - 'La persona B usa {/ella=ella/la}, así que cuando ella habla sobre la persona A, ella usara “ella/la” para hablar de ella.'
             - 'La persona C usa {/elli=elli/li} junto con {/ellæ=ellæ/læ} indistintamente, así que cuando elli habla sobre la persona A, ellæ usará elli/li o ellæ/læ para hablar de ellæ.'
-    slashes: false
     others: 'Otros pronombres'
     sentence:
         subdomains: ['mis', 'nuestros']

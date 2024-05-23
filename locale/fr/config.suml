@@ -9,6 +9,9 @@ pronouns:
     any: 'n-importe'
     plurals: true
     honorifics: false
+    generator:
+        enabled: true
+        slashes: true
     multiple:
         name: 'Formes interchangeables'
         description: >
@@ -18,7 +21,6 @@ pronouns:
         examples: ['il&elle', 'il&iel', 'elle&iel']
     null: false
     emoji: false
-    slashes: true
     others: 'Autres pronoms'
     sentence:
         subdomains: ['mes', 'nos']
