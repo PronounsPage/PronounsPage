@@ -59,7 +59,7 @@ router.get('/pronouns', handleErrorAsync(async (req, res) => {
         pronouns[name] = pronoun;
     }
     for (const pronoun of Object.values(pronouns)) {
-        modifyPronoun(pronoun);
+        modifyPronoun(pronoun, req.query.examples);
     }
     return res.json(pronouns);
 }));
@@ -72,7 +72,7 @@ router.get('/pronouns/:pronoun*', handleErrorAsync(async (req, res) => {
         translator,
     );
     if (pronoun) {
-        modifyPronoun(pronoun);
+        modifyPronoun(pronoun, req.query.examples);
     }
     return res.json(pronoun);
 }));
