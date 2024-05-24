@@ -8,7 +8,7 @@ import { loadTsv } from '../../src/tsv.js';
 import { handleErrorAsync } from '../../src/helpers.ts';
 import { Translator } from '../../src/translator.js';
 import { CacheObject } from '../../src/cache.js';
-import { registerLocaleFont } from '../localeFont.js';
+import { registerLocaleFont } from '../localeFont.ts';
 
 const translations = loadSuml('translations');
 const baseTranslations = loadSumlFromBase('locale/_base/translations');
