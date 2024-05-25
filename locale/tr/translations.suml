@@ -66,11 +66,11 @@ pronouns:
         description: >
             Bazı kişiler için hangi cinsiyet olduğunu belirten kelimeler önemli olsa bile, bazıları bu belirtmeleri çok umursamaz ve hepsini uygun bulurlar—
             tabii, kiminle konuşulduğunu konuşan anlatabilirse.
-options: 'Diğer seçeneklere de göz atın [share]{/pronouns=burada}.'
-others: 'Diger Turler'
-othersRaw: 'diger'
-or: 'veya'
-grammarTable: 'Dilbilgisi Tablosu'
+        options: 'Diğer seçeneklere de göz atın [share]{/pronouns=burada}.'
+    others: 'Diger Turler'
+    othersRaw: 'diger'
+    or: 'veya'
+    grammarTable: 'Dilbilgisi Tablosu'
 
 sources:
     header: 'Kaynaklar'
