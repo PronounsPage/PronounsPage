@@ -534,9 +534,6 @@ english:
     headerLong: 'An overview in English'
     headerLonger: 'An overview of Italian nonbinary pronouns'
     description: 'If you don''t speak Italian, yet still are interested in how this language tries to cope with the omnipresent binaries, we''ve prepared a short overview of those ideas in English.'
-    intro:
-        - >
-            A summary in English…
 
 contact:
     header: 'Contatti'

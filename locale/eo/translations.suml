@@ -32,20 +32,6 @@ home:
         alt: 'Ankaŭ vi povas enigi interŝanĝeblajn formojn en ĉiu kampo aparte, ekz. <code>li&ŝi</code> = «li» aŭ «ŝi».'
         pronunciation: ~
     whatisit: 'Pri kio temas ĉiuj ĉi pronomoj?'
-    mission:
-        header: 'Our mission'
-        summary: 'We fight for freedom, respect and inclusivity in language.'
-        freedom: >
-            <strong>Freedom</strong>
-            – so that everyone can use <em>for themselves</em>
-            whatever pronouns they feel describe them best.
-        respect: >
-            <strong>Respect</strong>
-            – so that <em>other people's</em> pronouns are respected.
-        inclusivity: >
-            <strong>Inclusivity</strong>
-            – so that when we're referring to a person we don't know or a group of people,
-            we don't assume their gender and don't exclude them for any reason.
 
 pronouns:
     header: 'Pronomoj'
@@ -99,7 +85,6 @@ sources:
         extra: 'Aldonaj informaĵoj (tradukinto, nomo de ĵurnalo, …)'
         year: 'Eldonjaro (de la anglalingva versio)'
         fragments: 'Fragmentoj'
-        fragmentsInfo: 'You can mark the relevant pronouns using square brackets: “Then \[\[they]] saw how \[\[they]] did all of that to \[\[themselves]].”'
         comment: 'Komento'
         link: 'Ligilo al la enhavo'
         thanks: 'Dankon pro kontribui!'
@@ -108,7 +93,6 @@ sources:
         key: 'Ŝlosilo'
         keyInfo: 'Identigilo por ligi fontojn inter lingvoversiojn kaj ligado al la vortaro'
         images: 'Bildoj'
-        spoiler: 'Spoiler' # TODO
     otherVersions: 'En aliaj lingvoj'
     referenced: 'Ekzemploj de uzo'
 
@@ -130,21 +114,6 @@ nouns:
             Parolante pri la homo kies genro estas nekonata, al mult-genra grupo, kaj specife al neduumuloj kiuj malferme
             preferas ilin, uzu la formojn neŭtralajn. [*enmeti iun aldonon pri -ip- sufikso]
         - 'Sube estas la vortaro de neŭtralaĵoj. Vi povas kontribui al ĝi kaj aldoni viajn proponojn.'
-
-    approved: 'approved entries'
-    pending: 'awaiting moderation'
-    edit: 'Propose a change'
-    edited: 'Proposed change of'
-    editing: 'You''re editing an existing entry'
-    empty: 'No words found that match your criteria.'
-
-    submit:
-        action: 'Submit'
-        actionLong: 'Submit a word'
-        thanks: 'Thank you for contributing!'
-        another: 'Submit another one'
-        moderation: 'Submissions will have to get approved before getting published.'
-
     template: 'Uzi ŝablonon'
     root: 'Radiko'
 
@@ -161,25 +130,6 @@ nouns:
     pluralShort: 'plur.'
 
     image: 'Bildo'
-
-community:
-    header: 'Community'
-    headerLong: 'Queer community'
-
-terminology:
-    header: 'Terminology'
-    headerLong: 'Dictionary of queer terminology'
-    info:
-        - >
-            Many of the terms and phrases related to the LGBTQ+ community
-            are used as English inserts into <your language> texts.
-            We'd like to present a glossary of those terms, describe their meaning,
-            and propose their <your language> translations.
-    term: 'Term'
-    original: 'Etymology'
-    category: 'Category'
-    images: 'Additional images, from outside the flag catalogue'
-    definition: 'Definition'
 
 faq:
     header: 'Oftaj demandoj'
@@ -366,81 +316,19 @@ links:
     header: 'Ligiloj'
     headerLong: 'Pliaj ligiloj'
     recommended: 'Ni rekomendas'
-    blog: 'Blog'
-    mediaShort: 'Media'
-    media: 'Pronouns.page in the media'
-
-    social: 'Social media'
 
     languageVersions: 'Alilingvaj versioj'
 
 people: ~
 
-# optional, but would be nice to have
-english:
-    header: 'English'
-    headerLong: 'An overview in English'
-    headerLonger: 'An overview of <language> nonbinary pronouns'
-    description: 'If you don''t speak <language>, yet still are interested in how this language tries to cope with the omnipresent binaries, we''ve prepared a short overview of those ideas in English.'
-    intro:
-        - >
-            A summary in English…
-
 contact:
-    header: 'Contact'
     authors: 'Aŭtoroj de la retejo'
-    faq: >
-        Before you write, check out our {/faq=FAQ} – maybe the answer to your question is already there.
-    technical: >
-        Do you have a technical issue or question? Please include your username and as many details as possible
-        (what does the error message say? are you on your phone or a desktop? which browser do you use?
-        what steps can we do to reproduce the issue? can you attach a screenshot or a screen recording? etc.)
-    hate: >
-        Wanna send us queerphobic hate mail?
-        Just give it up, we're not discussing with trolls.
-        It takes us less time to mute you and put your message in the spam folder than it took you to write it.
     team:
         name: 'La kolektivo “Konsilistaro pri Neŭtrala Lingvaĵo”'
         nameShort: 'La kolektivo'
-        description: >
-            We are a queer collective dedicated to assembling, researching, shaping and promoting
-            gender neutral and nonbinary language.
-            We also support actions towards equality and social justice.
         extra: []
-        logo: 'Logo of the collective is a combination of the transgender symbol and a speech bubble that symbolises language.' # TODO
         members: 'Nunaj membroj'
-        member: 'Member of the collective'
         blog: 'Blogo'
-        upcoming: 'Upcoming language versions'
-        join:
-            header: 'Join us!'
-            encouragement: >
-                Do you care about non-binary and gender-neutral language?
-                Do you want to help our collective in promoting it? Cool!
-                Extra help is very welcome!
-            areasIntro: 'Areas in which you might be able to help are for example:'
-            areas:
-                - 'expanding and moderating dictionaries and glossaries,'
-                - 'expanding and moderating the list of sources,'
-                - 'creating graphics and social media posts,'
-                - 'replying to direct messages,'
-                - 'moderating profiles,'
-                - 'creating a new language version,'
-                - 'translating,'
-                - 'coordinating the process of adding language versions,'
-                - 'writing blog posts,'
-                - 'programming,'
-                - '…'
-            allies: >
-                Some of those things require a perspective of a nonbinary person, others not necessarily.
-                That's why we also invite binary allies.
-            how: 'How to join? Send us and email to {mailto:contact@pronouns.page=contact@pronouns.page}, in which you:'
-            application:
-                - 'introduce yourself,'
-                - 'link to your pronouns.page profile,'
-                - 'link to your social media,'
-                - 'say, if you have some experience in activist work,'
-                - 'say, what would you like to help with.'
     language: >
         Ni estas internacia teamo - la homoj kiuj kreis specifan lingvoversion eble ne estas la samaj homoj, kiuj legos
         vian mesaĝon. Do, se eble, ni dankus se vi kontaktis nin <strong>angle aŭ pola.
@@ -456,41 +344,13 @@ contact:
         technical:
             footer: 'Teknikaj tasksoj'
 
-support:
-    header: 'Support'
-    description: >
-        If you want to chip in for the server, domains, stickers etc., or simply buy the authors a beer,
-        you can use the links below:
-    bankAccount: 'Bank transfer' # TODO
-
 user:
     header: 'Konto'
     headerLong: 'Via konto'
-    tokenExpired: 'Token has expired. Please refresh the website and try again.'
     login:
-        methods: 'Login methods'
-        help: 'To log in or create an account you can either use the social media buttons or enter your email in the field below and then confirm the code you will have received in your mailbox.'
-        placeholder: 'Email (or username, if you''re already registered)'
         action: 'Ensaluti'
-        emailSent: 'We''ve sent you <strong>%email%</strong> an email with a 6-digit code. Enter it here. The code is single-use and stays valid for 15 minutes.'
         userNotFound: 'Konto ne trovita.'
-        email:
-            subject: 'Your login code is {{code}}'
-            instruction: 'To confirm your email address, enter the following single-use code on the website:'
-            extra: 'If you didn''t order this code, simply ignore this message.'
-        why: >
-            Registering lets you manage your cards ({/@example=like this one}).
-        passwordless: 'The website doesn''t store any passwords. {https://avris.it/blog/passwords-are-passé=More info.}'
-        instancePlaceholder: 'Instance'
-        # TODO
-        domainPlaceholder: 'Domain'
-        deprecated: 'Deprecated'
-        depreciationNotice: >
-            This is not a reliable authentication provider.
-            <a href="%link%" target="_blank" rel="noopener">Check out this link for more details</a>.
-            We highly recommend making sure that you have a different login method available.
     code:
-        action: 'Validate'
         invalid: 'Nevalida kodo.'
     account:
         changeUsername:
@@ -505,33 +365,9 @@ user:
             taken: 'La retpoŝtadreso jam estas uzata.'
     logout: 'Elsaluti'
     avatar:
-        header: 'Avatar'
         change: 'Ŝanĝi'
     deleteAccount: 'Forigi la konton'
     deleteAccountConfirm: 'Ĉu vi certas, ke vi volas forigi vian konton? Vi ne povos malfari ĉi tion!'
-    socialConnection:
-        list: 'Social media connections'
-        connect: 'Connect'
-        refresh: 'Refresh'
-        disconnect: 'Disconnect'
-        disconnectConfirm: 'Are you sure you want to remove this connection? (You can always log in using email %email%)'
-    mfa:
-        header: 'Multi-factor authentication'
-        init: >
-            Scan this QR code (or enter the text code below) in your TOTP authenticator app (eg. {https://authy.com/=Authy})
-            and then enter the initial token that gets generated.
-        recovery:
-            header: 'Recovery code'
-            save: >
-                Save the following recovery codes in a safe place.
-                You'll be able to use them to bypass MFA in case you ever lose your authentication device.
-            saved: 'OK, I''ve saved them!'
-            enter: 'Enter recovery code'
-        cancel: 'Cancel login'
-        enabled: 'Enabled'
-        enable: 'Enable MFA'
-        disable: 'Disable MFA'
-        disableConfirm: 'Are you sure you want to disable MFA?'
     qr:
         header: 'QR-kodo'
         download: 'Elŝuti QR-kodon'
@@ -546,15 +382,6 @@ profile:
     description: 'Priskribo'
     names: 'Nomoj'
     pronouns: 'Pronomoj'
-    pronounsInfo: >
-        You can enter a <strong>pronoun</strong> (eg. “they” or “she/her”)
-        or a <strong>link</strong> (eg. “https://en.pronouns.page/e”)
-        or the custom five forms (eg. “ze/zem/zir/zirs/zirself”).
-        Keep in mind that <strong>all five forms</strong> are required in that case,
-        otherwise the app can only guess what exactly do you mean.
-        You can also use {/pronouns#generator=<strong>the generator</strong>} to fill out sentences with custom forms.
-        If your pronouns follow the {/pronouns#nameself=<strong>nameself pattern</strong>},
-        you can also use a colon shorthand (eg. “:star”).
     pronounsNotFound: 'Ni ne povas trovi ligilon al la pronomo!'
     words: 'Vortoj'
     birthday: 'Aĝo'
@@ -562,12 +389,8 @@ profile:
     timezone:
         header: 'Horzono'
     flags: 'Flagoj'
-    flagsInfo: 'Drag & drop your pride flags into this frame.'
     flagsCustom: 'Alŝutu kutimajn flagojn'
-    flagsCustomWarning: 'This flag has been uploaded by a user. The team of pronouns.page is not responsible for it.'
-    flagsAsterisk: 'This is not a queer identity, but we include it for people who are queer in other ways (eg. straight trans people).' # TODO
     links: 'Ligiloj'
-    linksRecommended: 'We recommend linking to'
     column: 'Kolumno'
 
     header: 'Kartoj'
@@ -580,28 +403,12 @@ profile:
     editor:
         header: 'Kartoredaktilo'
         save: 'Konigi vian karton'
-        defaults: 'Restore defaults'
         propagate: 'Disvastigu ĉi tiun ŝanĝon al siaj kartoj en ĉiuj lingvoj'
     opinion:
         yes: 'Jes'
         jokingly: 'Ŝerce'
-        close: 'Only if we''re close'
         meh: 'Eble'
         no: 'Ne'
-    card:
-        link: 'Card picture'
-        generate: 'Generate'
-        generating: 'Generation in progress… It could take a few minutes.'
-    empty: 'This person hasn''t created any cards yet.'
-    # TODO
-    personal:
-        header: 'Personal'
-        description: 'Only you can see this section'
-    language:
-        header: 'Language'
-        description: '@%username%''s card is also available in the following languages'
-        # if your language has declension and it's hard to fit the username in that sentence,
-        # just make is 'This card is…'
 
 share: 'Konigi'
 
@@ -616,120 +423,30 @@ crud:
     filterLong: 'Filter the list…'
     search: 'Serĉi…'
     author: 'Aldonita de'
-    saved: 'Changes saved successfully!'
-    loginRequired: '{/account=Log in} to submit an entry'
-    copy: 'Copy link'
-    download: 'Download'
-
-footer:
-    license: >
-        {https://gitlab.com/PronounsPage/PronounsPage=Source code} and content are licensed under {/license=OQL}.
-    links: 'Contact, social media'
-    legal: 'Legal'
-    financial: 'Financial transparency' # TODO
-    technical: 'Technical'
-    sibling: 'Sibling projects' # TODO
-
-notFound:
-    message: 'Page was not found'
-    back: 'Go back to the homepage'
-
-authRequired:
-    message: 'You must log in to see this site'
-    go: 'Go to the login form'
 
 confirm:
     header: 'Ĉu vi certas?'
     yes: 'Jes, mi certas'
     no: 'Ne, mi volas reveni'
-    ok: 'OK'
-    save: 'Save' # TODO
-    dismiss: 'Dismiss' # TODO
-
-terms:
-    header: 'Terms of Service'
-    lastUpdate: 'Last Updated'
-    consent: 'By registering you''re accepting the {/terms=Terms of Service}.'
-
-privacy:
-    header: 'Privacy Policy' # TODO
 
 admin:
     header: 'Administrado'
-    user:
-        user: 'User'
-        createdAt: 'Registration date'
-        email: 'Email'
-        roles: 'Permissions'
-        profiles: 'Profiles'
-        confirmRole: 'Are you sure you want to switch @%username%''s role to "%role%"?'
-
-table:
-    empty: 'Empty…'
-    count: 'Count'
-    sort: 'Drag to sort'
-    scrollUp: 'Scroll to the top'
-    more: 'Show more'
 
 api:
     header: 'Publika API'
     example: 'Ekzemplo'
-    query: 'Query string parameters'
 
 quotation:
     start: '“'
     end: '”'
     colon: ':'
 
-localise:
-    shorter: 'Add more'
-    short: 'Adding language versions'
-    long: 'Want to create a new language version? Awesome! Please check out'
-    longLink: 'this manual!'
-
 images:
     upload:
-        instruction: 'Click here or drag your pics here'
         instructionShort: 'Alŝutu'
 
 error:
     generic: 'Io fuŝiĝis, bonvolu reprovi ...'
-
-captcha:
-    reason: 'Please prove you''re not a bot to mitigate spam and DDoS attacks.'
-    invalid: 'Invalid CAPTCHA, please try again'
-
-mode:
-    light: 'Light mode'
-    automatic: 'Automatic'
-    dark: 'Dark mode'
-
-ban:
-    reason: 'Ban reason'
-    visible: '(this will be visible to the user)'
-    terms: 'Terms rules broken (required)'
-    action: 'Ban this person'
-    confirm: 'Are you sure you want to ban @%username%?'
-    header: 'Your profile will not be shown to anyone.'
-    banned: 'Profile not published'
-    termsIntro: 'According to our {/terms=Terms of Service}'
-    # TODO
-    appeal: >
-        Moderation is a complex and delicate subject. It's being done by volunteers who might not always agree with each other
-        or be aware of some issues. If you think your account didn't breach our {/terms=Terms of Service},
-        please contact us at {mailto:contact@pronouns.page=contact@pronouns.page} and we might get another look in a bigger group.
-    appealEmail: >
-        Moderation is a complex and delicate subject. It's being done by volunteers who might not always agree with each other
-        or be aware of some issues. If you think your account didn't breach our Terms of Service,
-        please respond to this email and we might get another look in a bigger group.
-
-report:
-    action: 'Report abuse'
-    comment: 'Please explain briefly what''s wrong with this profile'
-    confirm: 'Are you sure you want to report @%username%?'
-    sent: 'Your report has been sent. Thanks for your help!'
-    terms: 'Keep in mind what''s forbidden according to our {/terms=Terms of Service}' # TODO
-    hoarding: 'Please don''t report for “username hoarding”. We automatically remove accounts without cards after a period of inactivity. Your report will not make it faster.' # TODO
 
 translationMode:
     header: 'Reĝimo de tradukado'
@@ -747,40 +464,31 @@ translationMode:
 
 flags:
     Abroromantic: 'Abrorrománti{inflection_c}'
-    Abrosexual: 'Abrosexual'
     Achillean: 'Aquilean{inflection}'
     Alloromantic_Asexual: 'Alorrománti{inflection_c} asexual'
     Agender: 'Agénero'
     Ambiamorous: 'Ambiamoros{inflection}'
     Anarcha-Queer: 'Anarco-queer'
     Androgyne: 'Andrógin{inflection}'
-    Androsexual: 'Androsexual'
     Aporagender: 'Aporagénero'
     Archaeopronouns: 'Arqueopronombres'
     Aroace: 'Arro-as'
     Aromantic: 'Arrománti{inflection_c}'
     Aromantic_Allosexual: 'Arrománti{inflection_c} alosexual'
-    Asexual: 'Asexual'
     Autigender: 'Autisgénero'
     Bear: 'Oso'
     Bicurious: 'Bicurios{inflection}'
     Bigender: 'Bigénero'
     Biromantic: 'Birrománti{inflection_c}'
-    Bisexual: 'Bisexual'
-    Butch: 'Butch'
     Ceteroromantic: 'Ceterorrománti{inflection_c}'
-    Ceterosexual: 'Ceterosexual'
     Cis_Ally: 'Aliad{inflection} cis'
     Demiboy: 'Demichico'
     Demigender: 'Demigénero'
     Demigirl: 'Demichica'
     Demiromantic: 'Demirrománti{inflection_c}'
-    Demisexual: 'Demisexual'
     Diamoric: 'Diamóri{inflection_c}'
     Enbian: 'Nobian{inflection}'
-    Fa*afafine: 'Fa''afafine'
     Femme: 'Afeminad{inflection}'
-    Gay: 'Gay'
     Gender_Questioning: 'Cuestionándose el género'
     Genderfae: 'Hadagénero'
     Genderfaun: 'Faunogénero'
@@ -790,36 +498,26 @@ flags:
     Greyasexual: 'Grisexual'
     Greyaromantic: 'Grisrrománti{inflection_c}'
     Gynesexual: 'Ginosexual'
-    Heteroflexible: 'Heteroflexible'
     Heteroromantic: 'Heterorrománti{inflection_c}'
-    Heterosexual: 'Heterosexual'
-    Hijra: 'Hijra'
-    Homoflexible: 'Homoflexible'
     Homoromantic: 'Homorrománti{inflection_c}'
     Intersex: 'Intersexual'
-    LGBTQ: 'LGBTQ'
     Leather_Pride: 'Orgullo de cuero'
     Lesbian: 'Lesbiana'
     Lesbiromantic: 'Lesbirrománti{inflection_c}'
-    Maverique: 'Maverique'
     Monoamorous: 'Monoamoros{inflection}'
     Monogamous: 'Monógam{inflection}'
-    Muxe: 'Muxe'
     Nebularomantic: 'Nebulosarrománti{inflection_c}'
     Neopronouns: 'Neopronombres'
     Neutrois: 'Neutrés'
     Nonbinary: 'No binari{inflection}'
-    Omnisexual: 'Omnisexual'
     Omniromantic: 'Omnirrománti{inflection_c}'
     Oriented_Aroace: 'Arro-as orientad{inflection}'
     Pangender: 'Pangénero'
     Panromantic: 'Panrrománti{inflection_c}'
-    Pansexual: 'Pansexual'
     Polyamorous: 'Poliamoros{inflection}'
     Polyromantic: 'Polirrománti{inflection_c}'
     Polysexual: 'Polisexual'
     Pomoromantic: 'Pomorrománti{inflection_c}'
-    Pomosexual: 'Pomosexual'
     Progress_Pride: 'Orgullo progresivo'
     Queer: 'Queer (cuir)'
     Queerian: 'Queerian{inflection}'
@@ -839,132 +537,8 @@ flags:
     Xenogender: 'Xenogénero'
 
 calendar:
-    header: 'Calendar'
-    headerLong: 'Queer Calendar'
-    date: '%date% %year%'
-    months:
-        1: 'January'
-        2: 'February'
-        3: 'March'
-        4: 'April'
-        5: 'May'
-        6: 'June'
-        7: 'July'
-        8: 'August'
-        9: 'September'
-        10: 'October'
-        11: 'November'
-        12: 'December'
-    dates:
-        1: 'January %day%'
-        2: 'February %day%'
-        3: 'March %day%'
-        4: 'April %day%'
-        5: 'May %day%'
-        6: 'June %day%'
-        7: 'July %day%'
-        8: 'August %day%'
-        9: 'September %day%'
-        10: 'October %day%'
-        11: 'November %day%'
-        12: 'December %day%'
     events:
-        pride_month: '{/terminology#pride=Pride} Month'
-        trans_month: 'International {/terminology#transgender=Trans Awareness} Month'
-        zaimki_birthday: 'Birthday of Pronouns.page'
-        agender_day: '{/terminology#agender=Agender} Pride Day'
-        asexuality_day: 'International {/terminology#asexual=Asexuality} Day'
-        bisexuality_day: 'Celebrate {/terminology#bisexual=Bisexuality} Day'
-        drag_day: '{/terminology#drag=Drag} Day'
-        idahobit: 'International Day Against {/terminology#homophobia=Homophobia}, {/terminology#transphobia=Transphobia} and {/terminology#biphobia=Biphobia}'
-        intersex_day: '{/terminology#intersex=Intersex} Awareness Day'
-        intersex_remembrance_day: '{/terminology#intersex=Intersex} Day of Remembrance'
-        lesbian_day: 'International {/terminology#lesbian=Lesbian} Day'
-        lesbian_visibility_day: 'International {/terminology#lesbian=Lesbian} Visibility Day'
-        coming_out_day: '{/terminology#coming%20out=Coming Out} Day'
-        nonbinary_day: 'International {/terminology#nonbinary=Nonbinary People''s} Day'
-        pan_day: '{/terminology#pansexual=Pansexual} & {/terminology#panromantic=Panromantic} Awareness Day'
-        trans_remembrance_day: '{/terminology#transgender=Transgender} Day of Remembrance'
-        trans_visibility_day: 'International {/terminology#transgender=Trans} Day of Visibility'
-        zero_discrimination_day: 'Zero Discrimination Day'
-        arospec_week: '{/terminology#aromantic%20spectrum=Aromantic Spectrum} Awareness Week'
-        asexual_week: '{/terminology#asexual=Asexual} Awareness Week' # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
-        bisexual_week: '{/terminology#bisexual=Bisexual} Awareness Week'
-        pronouns_day: 'Pronouns Day'
-        trans_week: '{/terminology#transgender=Trans} Awareness Week'
-        trans_parent_day: '{/terminology#transgender=Trans} Parent Day'
-        nonbinary_week: '{/terminology#nonbinary=Nonbinary} Awareness Week'
-        nonbinary_week___timeDescription: 'in the week (Mon-Sun) surrounding July 14'
-        polyamory_day: '{/terminology#polyamory=Polyamory} Day'
-        homophobia_sport: 'International Day Against {/terminology#homophobia=Homophobia} in Sports'
-        gay_uncles_day: '{/terminology#gay=Gay} Uncles Day'
-        lgbtq_stem: '{https://prideinstem.org/lgbtstemday/=LGBTQ+ STEM Day}'
-        trans_depathologization: '{https://tgeu.org/stop-trans-pathologisation/=International Day of Action for Trans Depathologization}'
-        lgbti_book_day: '{https://creacuervos.com/dia-internacional-del-libro-de-tematica-lgbti/=International LGBTI Book Day}'
-        human_rights_day: '{https://en.wikipedia.org/wiki/Human_Rights_Day=Human Rights Day}'
-        nonbinary_parents_day: '{/terminology#nonbinary=Nonbinary} Parents Day'
-        trans_prisoner: '{/terminology#transgender=Transgender} Prisoner Day of Action and Solidarity'
-        xenogender_day: '{https://nonbinary.wiki/wiki/Xenogender=Xenogender} Visibility Day'
-        genderqueer_day: '{/terminology#genderqueer=Genderqueer} Visibility Day'
-        genderfluid_day: '{/terminology#genderfluid=Genderfluid} Visibility Day'
-        aids_day: 'World AIDS Day'
-        tolerance_day: 'International Day of Tolerance'
-        social_justice_day: 'World Day of Social Justice'
-        stonewall_day: 'Anniversary of Stonewall Riots'
-        domestic_violence: 'LGBTQ Domestic Violence Awareness Day'
-        polysexual_day: '{/terminology#polysexual=Polysexual} & {/terminology#polyromantic=Polyromantic} Visibility Day'
-        orlando_day: 'Pulse Night of Remembrance'
-        aids_memorial: 'International AIDS Candlelight Memorial'
-        health_week: 'LGBT Health Awareness Week'
-        lesbian_visibility_week: '{/terminology#lesbian=Lesbian} Visibility Week'
-        demigender_day: '{/terminology#demigender=Demigender} Awareness Day'
-        pan_pride_day: '{/terminology#pansexual=Pansexual} Pride Day'
-        transmasculine_day: '{/terminology#transmasculine=Transmasculine} People''s Day'
-        asexual_visibility_day: '{/terminology#asexual=Asexual} Visibility Day'
-        bi_health_month: '{/terminology#bisexual=Bisexual} Health Awareness Month'
-        holocaust_remembrance_day: 'International Holocaust Remembrance Day'
-        family_equality_day: 'International Family Equality Day'
-        aro_month: '{/terminology#aromantic=Aromantic} Awareness Month'
-        black_ribbon_day: 'Black Ribbon Day'
-        black_queer_week: 'Black {/terminology#queer=Queer} History Week'
-        mena_lesbian_day: '{https://cihrs.org/%E2%80%8Efirst-annual-mena-lesbian-and-queer-womens-pride-day-in-honor-of-sarah-hegazi/?lang=en=Middle Eastern and North African} {/terminology#lesbian=Lesbian} and {/terminology#queer=Queer} Women''s Pride Day'
-        hate_crime_awareness_week: 'Hate Crime Awareness Week'
-        deaf_awareness_week: 'Deaf LGBTQ Awareness Week'
-        suicide_prevention_day: 'World Suicide Prevention Day'
-        suicide_prevention_month: 'Suicide Prevention Month'
-        aids_awareness_month: 'AIDS Awareness Month'
-        genderfluid_week: '{/terminology#genderfluid=Genderfluid} Awareness Week'
-        pan_week: '{https://posi-pan.tumblr.com/panweek=Pan Week}'
-        parents_day: 'Gender Expansive Parents'' Day'
-        hiv_testing_day: 'International HIV Testing Day'
-        freedressing_day: 'Freedressing Awareness Day'
-        sexual_health_day: 'Sexual and Reproductive Health Awareness Day' # TODO
-        world_sexual_health_day: 'World Sexual Health Day' # TODO
-        aids_vaccine_day: 'World AIDS Vaccine Day' # TODO
-        queer_youth_day: 'Queer Youth Day' # TODO
-        ominsexual_day: 'Omnisexual Visibility Day' # TODO
-        unlabeled_day: 'Unlabeled Visibility Day' # TODO
-        trans_youth_day: 'Trans Children and Youth Visibility Day' # TODO
-        hiv_long_term_survivors_day: 'HIV Long-Term Survivors Awareness Day' # TODO
-        women_hiv_awareness_day: 'Women and Girls HIV/AIDS Awareness Day' # TODO
-        youth_hiv_awareness_day: 'Youth HIV/AIDS Awareness Day' # TODO
-        gay_hiv_awareness_day: 'Gay Men''s HIV/AIDS Awareness Day' # TODO
-        black_hiv_awareness_day: 'Black HIV/AIDS Awareness Day' # TODO
-        hiv_aging_awareness_day: 'HIV/AIDS and Aging Awareness Day' # TODO
-        trans_hiv_testing_day: 'Transgender HIV Testing Day' # TODO
         mspec_lesbian_day: 'Spektro de multobla-altiro lesbaninx tago de videbleco kaj konscio'
         mspec_lesbian_week: 'Spektro de multobla-altiro lesbaninx semajno de videbleco kaj konscio '
         masc_lesbian_day: 'Vira lesba tago de videbleco kaj konscio'
         masc_lesbian_week: 'Vira lesba semajno de videbleco kaj konscio'
-    banner: 'We''re celebrating'
-    celebrating_custom: 'is celebrated'
-    celebrating_day: 'is celebrated on'
-    celebrating_week: 'is celebrated on'
-    celebrating_month: 'is celebrated in'
-    image:
-        header: 'Download an image'
-    view:
-        grid: 'Grid view'
-        list: 'Events list'
-    link: 'Link'
-    full: 'Full calendar'

@@ -118,7 +118,6 @@ sources:
         thanks: 'Merci de votre contribution !'
         another: 'Soumettre un autre exemple'
         moderation: 'Les soumissions devront être approuvées avant d’être publiées.'
-        key: 'Key'
         keyInfo: 'Identifiant pour relier les sources entre les versions linguistiques et établir des liens avec le dictionnaire'
         images: 'Images'
         spoiler: 'Spoiler'
@@ -161,7 +160,6 @@ nouns:
         moderation: 'Les soumissions devront être approuvées avant d’être publiées.'
 
     template: 'Utiliser un template'
-    root: 'Root'
 
     masculine: 'masculin'
     masculineShort: 'masc.'
@@ -1040,11 +1038,6 @@ calendar:
         nonbinary_kids_day: 'Journée des enfants non-binaires'
         masc_lesbian_week: '{https://twitter.com/MascLesWeek=Masculine Lesbian Visibility and Awareness Week}'
         masc_lesbian_day: '{https://twitter.com/MascLesWeek=Masculine Lesbian Visibility and Awareness Day}'
-        trans_history_month: 'Transgender History Month' # TODO
-        transition_week: 'Transition Week' # TODO
-        bi_creators_day: 'Bisexual Creators Day' # TODO
-        wrath_month: 'Queer Wrath Month' # TODO
-        lesbian_aunts_day: 'Lesbian Aunts Day' # TODO
     banner: 'Nous célébrons '
     celebrating_custom: 'est célébrée'
     celebrating_day: 'est fêté le'

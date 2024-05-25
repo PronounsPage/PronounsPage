@@ -401,9 +401,6 @@ english:
     headerLong: 'An overview in English'
     headerLonger: 'An overview of Korean nonbinary pronouns'
     description: 'If you don''t speak Korean, yet still are interested in how this language tries to cope with the omnipresent binaries, we''ve prepared a short overview of those ideas in English.'
-    intro:
-        - >
-            A summary in English…
 
 contact:
     header: '연락'
@@ -511,13 +508,6 @@ user:
             등록하면 카드를 ({/@example=이렇게}) 관리할 수 있습니다.
         passwordless: '웹사이트는 비밀번호를 저장하지 않습니다. {https://avris.it/blog/passwords-are-passé=추가 정보.}'
         instancePlaceholder: '사례'
-        # TODO
-        domainPlaceholder: 'Domain'
-        deprecated: 'Deprecated'
-        depreciationNotice: >
-            This is not a reliable authentication provider.
-            <a href="%link%" target="_blank" rel="noopener">Check out this link for more details</a>.
-            We highly recommend making sure that you have a different login method available.
     code:
         action: '확인'
         invalid: '유효하지 않은 코드'
@@ -588,7 +578,6 @@ profile:
     flagsInfo: '이 프레임에 프라이드 플래그를 끌어다 놓세요.'
     flagsCustom: '맞춤 플래그 업로드'
     flagsCustomWarning: '이 플래그는 사용자가 업로드했습니다. pronouns.page 팀은 이에 대한 책임을 지지 않습니다.'
-    flagsAsterisk: 'This is not a queer identity, but we include it for people who are queer in other ways (eg. straight trans people).' # TODO
     links: '링크'
     linksRecommended: '여기 연결하는 것이 좋습니다.'
     column: '열'
@@ -610,11 +599,6 @@ profile:
             action: '자신을 제거할'
     verifiedLinks:
         header: '확인한 링크'
-        info: > # TODO
-            The links that one puts publicly in one's profile will be marked with the shield icon,
-            if they are verified by logging in using the given authentication provider,
-            or (under construction) by a <code>rel="me"</code> tag pointing back to the card.
-            Our links also include a <code>rel="me"</code> tag, so that external websites can verify your card the other way round too.
     header: '카드'
     list: '나의 카드'
     init: '카드 만들기'
@@ -811,7 +795,6 @@ terms:
                 ableism: '장애 차별'
                 harassment: '괴롭힘'
                 impersonation: '인격화'
-                selfHarm: 'encouraging self-harm and/or suicide' # TODO
                 childPornography: '아동 포르노'
                 unlawfulConduct: '불법 행위'
                 misinformation: '오보'
@@ -820,10 +803,6 @@ terms:
                 trolling: '트롤링'
                 advertisement: '광고'
                 copyright: '저작권 또는 상표권 침해'
-            # TODO
-            violationsStrict: >
-                We reserve the right to interpret as hate-speech all instances of non-obvious, concealed hate speech
-                (eg. telling some people to “DNI” because of their queer identity, transphobic dogwhistles like “superstraight” or “semibisexual”, etc.).
             responsibility: >
                 귀하는 서비스에 게시된 모든 콘텐츠에 대한 책임이 있습니다.
                 귀하가 본 서비스 약관을 위반하는 경우 당사는 사전 통지 없이 귀하의 콘텐츠를 제거하고 서비스 사용에 대한 귀하의 라이센스를 취소할 수 있습니다.
@@ -839,13 +818,6 @@ terms:
 privacy:
     header: '개인 정보 정책'
     content:
-        intro: >
-            This Privacy Policy describes how the Service provided on the website
-            <strong>pronouns.page</strong> and related subdomains and domains
-            manages your personal data.
-            The Service is operated by the “Neutral Language Council” collective
-            and Nero Network (NL, KVK 88409120)
-            who can be contacted via email:
         effort: >
             당사는 귀하의 데이터를 안전하게 저장하고 당사가 저장하는 모든 비공개 데이터가
             아래에 설명된 신뢰할 수 있는 당사자를 제외하고 제3자에 의해 압수되거나 양도되지 않습니다.
@@ -866,10 +838,6 @@ privacy:
         arc: >
             우리는 광고를 도입하지 않고 웹사이트 유지 관리 비용을 충당하기 위해 arc.io를 사용합니다.
             당신은 그들과 그들의 개인 정보 보호 정책에 대해 {https://arc.io/faq=여기}에 더 읽을 수 있습니다
-        turnstile: >
-            We use <strong>Cloudflare Turnstile</strong> to filter out bots and prevent DDoS attacks.
-            You can read their privacy policy
-            {https://www.cloudflare.com/privacypolicy=here}.
         logsBackups: >
             로그 및 백업은 18개월 이상 저장되지 않습니다.
         gdpr: >
@@ -880,7 +848,6 @@ admin:
     header: '관리자 패널'
     user:
         user: '유저'
-        createdAt: 'Registration date'
         email: '이메일'
         roles: '권한'
         profiles: '프로필'
@@ -936,15 +903,6 @@ ban:
     header: '당신은 금지되었습니다. 프로필은 누구에게도 표시되지 않습니다.'
     banned: '금지'
     termsIntro: '{/terms=서비스 약관}에 따르면:'
-    # TODO
-    appeal: >
-        Moderation is a complex and delicate subject. It's being done by volunteers who might not always agree with each other
-        or be aware of some issues. If you think your account didn't breach our {/terms=Terms of Service},
-        please contact us at {mailto:contact@pronouns.page=contact@pronouns.page} and we might get another look in a bigger group.
-    appealEmail: >
-        Moderation is a complex and delicate subject. It's being done by volunteers who might not always agree with each other
-        or be aware of some issues. If you think your account didn't breach our Terms of Service,
-        please respond to this email and we might get another look in a bigger group.
 
 report:
     action: '남용 신고'
@@ -1156,23 +1114,6 @@ calendar:
         aids_awareness_month: '에이즈 인식의 달'
         genderfluid_week: '{/terminology#genderfluid=젠더플루이드} 인식 주간'
         pan_week: '{https://posi-pan.tumblr.com/panweek=Pan Week}'
-        parents_day: 'Gender Expansive Parents'' Day'
-        hiv_testing_day: 'International HIV Testing Day'
-        freedressing_day: 'Freedressing Awareness Day'
-        sexual_health_day: 'Sexual and Reproductive Health Awareness Day' # TODO
-        world_sexual_health_day: 'World Sexual Health Day' # TODO
-        aids_vaccine_day: 'World AIDS Vaccine Day' # TODO
-        queer_youth_day: 'Queer Youth Day' # TODO
-        ominsexual_day: 'Omnisexual Visibility Day' # TODO
-        unlabeled_day: 'Unlabeled Visibility Day' # TODO
-        trans_youth_day: 'Trans Children and Youth Visibility Day' # TODO
-        hiv_long_term_survivors_day: 'HIV Long-Term Survivors Awareness Day' # TODO
-        women_hiv_awareness_day: 'Women and Girls HIV/AIDS Awareness Day' # TODO
-        youth_hiv_awareness_day: 'Youth HIV/AIDS Awareness Day' # TODO
-        gay_hiv_awareness_day: 'Gay Men''s HIV/AIDS Awareness Day' # TODO
-        black_hiv_awareness_day: 'Black HIV/AIDS Awareness Day' # TODO
-        hiv_aging_awareness_day: 'HIV/AIDS and Aging Awareness Day' # TODO
-        trans_hiv_testing_day: 'Transgender HIV Testing Day' # TODO
         mspec_lesbian_day: '엠스펙 (Mspec) 레즈비언 가시성 및 인식의 날'
         mspec_lesbian_week: '엠스펙 (Mspec) 레즈비언 가시성 및 인식의 주'
         mspec_gay_day: '엠스펙 (Mspec) 게이 가시성 및 인식의 날'
@@ -1195,5 +1136,3 @@ supportBanners:
     ukraine:
         header: '우린 우크라이나와 함께합니다.'
         link: '{https://supportukrainenow.org/translate-and-share-this/local-versions/kr=당신이 도울 수 있는 방법.}'
-    gaza:
-        header: 'We condemn Israeli war crimes in Gaza.'

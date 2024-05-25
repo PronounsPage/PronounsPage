@@ -385,7 +385,6 @@ support:
     description: >
         Se você quiser de doar para o servidor, os domínios, stickers etc., ou simplemente comprar uma cerveja para ês autores,
         podem usar as ligações seguintes:
-    bankAccount: 'Bank transfer' # TODO
 
 user:
     header: 'Conta'
@@ -405,14 +404,6 @@ user:
         why: >
             Registrar-se te permite dirigir os cartões ({/@example=como esta}).
         passwordless: 'O site não grava qualquer senha. {https://avris.it/blog/passwords-are-passé=More info.}'
-        instancePlaceholder: 'Instance' # TODO
-        # TODO
-        domainPlaceholder: 'Domain'
-        deprecated: 'Deprecated'
-        depreciationNotice: >
-            This is not a reliable authentication provider.
-            <a href="%link%" target="_blank" rel="noopener">Check out this link for more details</a>.
-            We highly recommend making sure that you have a different login method available.
     code:
         action: 'Validar'
         invalid: 'Código inválido.'
@@ -439,24 +430,6 @@ user:
         refresh: 'Atualizar'
         disconnect: 'Desconectar'
         disconnectConfirm: 'Confirma que quer excluir esta conexão? (Sempre pode iniciar sessão usando seu endereço %email%)'
-    # TODO
-    mfa:
-        header: 'Multi-factor authentication'
-        init: >
-            Scan this QR code (or enter the text code below) in your TOTP authenticator app (eg. {https://authy.com/=Authy})
-            and then enter the initial token that gets generated.
-        recovery:
-            header: 'Recovery code'
-            save: >
-                Save the following recovery codes in a safe place.
-                You'll be able to use them to bypass MFA in case you ever lose your authentication device.
-            saved: 'OK, I''ve saved them!'
-            enter: 'Enter recovery code'
-        cancel: 'Cancel login'
-        enabled: 'Enabled'
-        enable: 'Enable MFA'
-        disable: 'Disable MFA'
-        disableConfirm: 'Are you sure you want to disable MFA?'
 
 profile:
     description: 'Descrição'
@@ -474,8 +447,6 @@ profile:
     flagsInfo: 'Arrasta as bandeiras de orgulho para este ponto.'
     flagsCustom: 'Enviar bandeira personalizada'
     flagsCustomWarning: 'Esta bandeira foi enviada por ume usuárie. O time da pronouns.page não é responsável por este conteúdo.'
-    flagsAsterisk: 'This is not a queer identity, but we include it for people who are queer in other ways (eg. straight trans people).' # TODO
-    links: 'Links'
     linksRecommended: 'Recomendamos linkar com'
     column: 'Coluna'
 
@@ -489,7 +460,6 @@ profile:
         header: 'Editor de cartões'
         save: 'Salve o cartão'
         defaults: 'Restaurar valores padrão'
-        propagate: 'Propagate this change to your cards in all languages' # TODO
     opinion:
         yes: 'Sim'
         jokingly: 'É brincadeira'
@@ -508,15 +478,6 @@ profile:
         generate: 'Gerar'
         generating: 'Gerando a imagem…'
     empty: 'Essa pessoa ainda não especificou suas informações pessoais'
-    # TODO
-    personal:
-        header: 'Personal'
-        description: 'Only you can see this section'
-    language:
-        header: 'Language'
-        description: '@%username%''s card is also available in the following languages'
-        # if your language has declension and it's hard to fit the username in that sentence,
-        # just make is 'This card is…'
 
 share: 'Compartilhar'
 
@@ -540,10 +501,6 @@ footer:
     license: >
         {https://gitlab.com/PronounsPage/PronounsPage=O código-fonte} e o conteúdo são licenciados sob a licença {/license=OQL}.
     links: 'Contato, redes sociais'
-    legal: 'Legal' # TODO
-    financial: 'Financial transparency' # TODO
-    technical: 'Technical' # TODO
-    sibling: 'Sibling projects' # TODO
 
 notFound:
     message: 'Página não encontrada'
@@ -558,22 +515,16 @@ confirm:
     yes: 'Sim'
     no: 'Não, cancelar'
     ok: 'OK'
-    save: 'Save' # TODO
-    dismiss: 'Dismiss' # TODO
 
 terms:
     header: 'Termos de Serviço'
     lastUpdate: 'Atualizados pela última vez em'
     consent: 'Ao se registrar, você aceita os {/terinos=Termos de Serviço}.'
 
-privacy:
-    header: 'Privacy Policy' # TODO
-
 admin:
     header: 'Panel de Admins'
     user:
         user: 'Usuárie'
-        createdAt: 'Registration date' # TODO
         email: 'E-mail'
         roles: 'Rol'
         profiles: 'Perfis'
@@ -587,9 +538,7 @@ table:
     more: 'Mostrar mais'
 
 api:
-    header: 'Public API'
     example: 'Exemplo'
-    query: 'Query string parameters'
 
 quotation:
     start: '“'
@@ -616,7 +565,6 @@ captcha:
 
 mode:
     light: 'Modo claro'
-    automatic: 'Automatic' # TODO
     dark: 'Modo escuro'
 
 ban:
@@ -628,23 +576,12 @@ ban:
     header: 'Seu perfil não mais aparecerá em nosso site.'
     banned: 'Seu perfil não mais aparecerá em nosso site.'
     termsIntro: 'De acordo com nossos {/termos=termos de uso}'
-    # TODO
-    appeal: >
-        Moderation is a complex and delicate subject. It's being done by volunteers who might not always agree with each other
-        or be aware of some issues. If you think your account didn't breach our {/terms=Terms of Service},
-        please contact us at {mailto:contact@pronouns.page=contact@pronouns.page} and we might get another look in a bigger group.
-    appealEmail: >
-        Moderation is a complex and delicate subject. It's being done by volunteers who might not always agree with each other
-        or be aware of some issues. If you think your account didn't breach our Terms of Service,
-        please respond to this email and we might get another look in a bigger group.
 
 report:
     action: 'Reportar abuso'
     comment: 'por favor, explique brevemente o que há de errado com esse perfil'
     confirm: 'Você tem certeza de que deseja reportar @%username%?'
     sent: 'Sua reportação foi enviada. Agradecemos pela colaboração!'
-    terms: 'Keep in mind what''s forbidden according to our {/terms=Terms of Service}' # TODO
-    hoarding: 'Please don''t report for “username hoarding”. We automatically remove accounts without cards after a period of inactivity. Your report will not make it faster.' # TODO
 
 flags:
     Abroromantic: 'Abrorromânti{inflection_c}'
@@ -855,9 +792,5 @@ calendar:
     celebrating_month: 'celebra-se em'
     image:
         header: 'Baixar uma imagem'
-    # TODO
-    view:
-        grid: 'Grid view'
-        list: 'Events list'
     link: 'Link'
     full: 'calendário completo'

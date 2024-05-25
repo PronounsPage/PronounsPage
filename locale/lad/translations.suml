@@ -374,7 +374,6 @@ contact:
         members: 'Miembros aktuales de la taifa'
         member: 'Miembro de la kooperativa'
         upcoming: 'Futuras versiones en otras linguas'
-        # TODO join: …
 
 support:
     header: 'Arrimanos'
@@ -584,9 +583,7 @@ table:
     more: 'Amostrar mas'
 
 api:
-    header: 'Public API'
     example: 'Enshemplo'
-    query: 'Query string parameters'
 
 quotation:
     start: '“'
@@ -859,24 +856,13 @@ calendar:
         mspec_gay_week: 'Semana de la Vizibilidad de los Alegres del Espektro Multiseksual'
         spring_testing_week: 'Semana Europea de la Prueva de HIV en Primavera'
         autumn_testing_week: 'Semana Europea de la Prueva de HIV en Otonyo'
-        sex_worker_day: 'International Sex Worker Day' # TODO
-        equal_pay_day: 'LGBTQIA+ Equal Pay Awareness Day' # TODO
-        sex_worker_pride: 'Sex Worker Pride' # TODO
-        sex_worker_rights_day: 'International Sex Workers'' Rights Day' # TODO
-        sex_worker_violence_day: 'International Day to End Violence Against Sex Workers' # TODO
         omnisexual_omniromantic_day: 'Dia de la Vizibilidad Omniseksuala i Omniromantika'
         omnisexual_awareness_day: 'Dia de la Konsensya Omniseksuala'
         hiv_is_not_a_crime: 'El HIV No Es Un Krimen'
         trans_flag_day: 'Dia de la Bandiera Trans'
         alan_turing_day: 'Dia de Alan Turing'
         nonbinary_kids_day: 'Dia de las Kriaturas i les Manseves No Binaries'
-        masc_lesbian_week: 'Masculine Lesbian Visibility and Awareness Week' # TODO
-        masc_lesbian_day: 'Masculine Lesbian Visibility and Awareness Day' # TODO
-        trans_history_month: 'Transgender History Month' # TODO
         transition_week: 'Semana de la tranzision'
-        bi_creators_day: 'Bisexual Creators Day' # TODO
-        wrath_month: 'Queer Wrath Month' # TODO
-        lesbian_aunts_day: 'Lesbian Aunts Day' # TODO
     banner: 'Oy selebramos'
     celebrating_custom: 'se selebra'
     celebrating_day: 'se selebra el'

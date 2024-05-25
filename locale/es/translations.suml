@@ -954,7 +954,6 @@ terms:
                 misogyny: 'misoginia'
                 harassment: 'acoso'
                 impersonation: 'suplantación de identidad'
-                selfHarm: 'encouraging self-harm and/or suicide' # TODO
                 childPornography: 'pornografía infantil'
                 unlawfulConduct: 'conducta ilegal'
                 misinformation: 'desinformación'
@@ -963,10 +962,6 @@ terms:
                 trolling: 'troleo'
                 advertisement: 'publicidad'
                 copyright: 'violaciones de copyright o marcas registradas'
-            # TODO
-            violationsStrict: >
-                We reserve the right to interpret as hate-speech all instances of non-obvious, concealed hate speech
-                (eg. telling some people to “DNI” because of their queer identity, transphobic dogwhistles like “superstraight” or “semibisexual”, etc.).
             responsibility: >
                 Eres responsable de cualquier Contenido publicado en el Servicio.
                 Si violas estos Términos de Servicio, nosotrxs removeremos tu Contenido sin previo aviso y podremos revocar tu licencia para tu uso del Servicio.
@@ -1032,7 +1027,6 @@ table:
 api:
     header: 'API pública'
     example: 'Ejemplo'
-    query: 'Query string parameters'
 
 quotation:
     start: '“'
