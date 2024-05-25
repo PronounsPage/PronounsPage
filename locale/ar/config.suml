@@ -46,7 +46,7 @@ pronunciation:
             engine: 'neural'
 
 sources:
-    enabled: true
+    enabled: false
     route: 'المصادر'
     submit: true
     mergePronouns: {}
@@ -60,7 +60,7 @@ nouns:
     pluralsRequired: false
     declension: false
     submit: true
-    templates: true
+    templates: false
 
 community:
     route: 'المصطلحات'
@@ -70,7 +70,7 @@ inclusive:
 
 terminology:
     enabled: true
-    published: true
+    published: false
     categories:
         - 'التوجه الجنسي'
         - 'التوجه الرومانسي'

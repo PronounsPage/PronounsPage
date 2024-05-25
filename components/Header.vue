@@ -335,7 +335,7 @@ export default {
                     this.$config.contact && this.$config.contact.team && this.$config.contact.team.enabled
             ) {
                 const extra = [
-                    this.$config.terminology && this.$config.terminology.enabled ? `/${this.$config.terminology.route}` : '',
+                    this.$config.terminology && this.$config.terminology.enabled && this.$config.terminology.published ? `/${this.$config.terminology.route}` : '',
                     this.$config.calendar && this.$config.calendar.enabled ? `/${this.$config.calendar.route}` : '',
                     this.$config.census && this.$config.census.enabled ? `/${this.$config.census.route}` : '',
                     this.$config.inclusive && this.$config.inclusive.enabled ? `/${this.$config.inclusive.route}` : '',

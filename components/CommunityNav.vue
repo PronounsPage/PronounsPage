@@ -5,7 +5,7 @@
             name: 'terminology.header',
             route: $config.terminology.route,
             icon: 'flag',
-            condition: $config.terminology.enabled,
+            condition: $config.terminology.enabled && ($config.terminology.published || $isGranted('terminology')),
         }, {
             name: 'inclusive.header',
             route: $config.inclusive.route,
