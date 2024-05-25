@@ -1,6 +1,6 @@
 title: 'Pronouns.page'
 domain: 'ar.pronouns.page'
-description: '.أمثلة على استخدام الضمائر الشخصية واللغة المحايدة بين الجنسين'
+description: 'أمثلة على استخدام الضمائر الشخصية واللغة المحايدة للجنس.'
 
 home:
     link: 'الصفحة الرئيسية '
@@ -164,7 +164,7 @@ nouns:
     masculineShort: 'ذكري'
     feminine: 'مؤنث'
     feminineShort: 'أُنثوي'
-    neuter: 'محايد للجنس'
+    neuter: 'محايد'
     neuterShort: 'محايد'
 
     singular: 'مفرد'
