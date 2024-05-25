@@ -79,7 +79,7 @@ pronouns:
         description: >
             Mặc dù đối với nhiều người, việc mọi người sử dụng danh xưng cụ thể để nói về họ là rất quan trọng,
             có những người không phiền khi được xưng bằng bất cứ cách nào – miễn là người nói nói rõ mình đang đề cập đến ai.
-        options: 'Xem tùy chọn [chia sẻ]{/danh-xưng=tại đây}.'
+        options: 'Xem tùy chọn [share]{/danh-xưng=tại đây}.'
     others: 'Các từ khác'
     othersRaw: 'khác'
     or: 'hoặc'
