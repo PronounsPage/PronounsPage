@@ -103,9 +103,7 @@ const plugin: Plugin = ({ app, store }, inject) => {
         });
     });
 
-    inject('loadStylesheet', (name: string, src: string, nonce: string | undefined = undefined): Promise<void> => {
-        // <link rel="stylesheet" href="h"
-
+    inject('loadStylesheet', (name: string, src: string): Promise<void> => {
         if (!process.client || document.querySelectorAll(`link.${name}-stylesheet`).length > 0) {
             return new Promise((resolve) => {
                 resolve();
@@ -117,7 +115,7 @@ const plugin: Plugin = ({ app, store }, inject) => {
             link.setAttribute('rel', 'stylesheet');
             link.setAttribute('href', src);
             link.classList.add(`${name}-stylesheet`);
-            // script.crossOrigin = 'true'; TODO proper fix (adding it breaks publift)
+            script.crossOrigin = 'true';
             link.addEventListener('load', () => resolve());
             link.addEventListener('error', (event) => {
                 reject(new LoadScriptError(name, src, typeof event === 'string' ? event : event.type));
