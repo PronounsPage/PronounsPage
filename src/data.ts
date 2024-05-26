@@ -20,14 +20,7 @@ export const examples = buildList(function* () {
 import nounTemplatesRaw from '../data/nouns/nounTemplates.tsv';
 export const nounTemplates = buildList(function* () {
     for (const t of nounTemplatesRaw) {
-        yield new NounTemplate(
-            t.masc.replace(/-/g, '').split('/'),
-            t.fem.replace(/-/g, '').split('/'),
-            t.neutr.replace(/-/g, '').split('/'),
-            t.mascPl.replace(/-/g, '').split('/'),
-            t.femPl.replace(/-/g, '').split('/'),
-            t.neutrPl.replace(/-/g, '').split('/'),
-        );
+        yield NounTemplate.from(t);
     }
 });
 

@@ -875,6 +875,8 @@ export interface NounRaw {
     declension: unknown;
 }
 
+const gendersWithNumerus = ['masc', 'fem', 'neutr', 'mascPl', 'femPl', 'neutrPl'] as const;
+
 export class Noun {
     id: string;
     masc: string[];
@@ -914,7 +916,7 @@ export class Noun {
             return true;
         }
 
-        for (const field of ['masc', 'fem', 'neutr', 'mascPl', 'femPl', 'neutrPl'] as const) {
+        for (const field of gendersWithNumerus) {
             for (const value of this[field]) {
                 const v = value.toLowerCase();
                 if (filter.startsWith('-') && v.endsWith(filter.substring(1))) {
@@ -947,21 +949,32 @@ export class NounTemplate {
         this.neutrPl = neutrPl;
     }
 
+    static from(data: Record<typeof gendersWithNumerus[number], string>): NounTemplate {
+        return new NounTemplate(
+            data.masc.split('/'),
+            data.fem.split('/'),
+            data.neutr.split('/'),
+            data.mascPl.split('/'),
+            data.femPl.split('/'),
+            data.neutrPl.split('/'),
+        );
+    }
+
     fill(stem: string) {
         return {
-            masc: this.masc.map((e) => stem + e),
-            fem: this.fem.map((e) => stem + e),
-            neutr: this.neutr.map((e) => stem + e),
-            mascPl: this.mascPl.map((e) => stem + e),
-            femPl: this.femPl.map((e) => stem + e),
-            neutrPl: this.neutrPl.map((e) => stem + e),
+            masc: this.masc.map((e) => e.replace('-', stem)),
+            fem: this.fem.map((e) => e.replace('-', stem)),
+            neutr: this.neutr.map((e) => e.replace('-', stem)),
+            mascPl: this.mascPl.map((e) => e.replace('-', stem)),
+            femPl: this.femPl.map((e) => e.replace('-', stem)),
+            neutrPl: this.neutrPl.map((e) => e.replace('-', stem)),
             base: null,
         };
     }
 
     toString(): string {
         return [this.masc, this.fem, this.neutr, this.mascPl, this.femPl, this.neutrPl]
-            .map((es) => es.map((e) => `-${e}`).join('/'))
+            .map((es) => es.join('/'))
             .join(', ')
         ;
     }
