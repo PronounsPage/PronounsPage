@@ -159,8 +159,9 @@ nouns:
         another: '더 추가하기'
         moderation: '제출물은 게시되기 전에 승인을 받아야 합니다.'
 
-    template: '템플릿 쓰기'
-    root: '룻'
+    template:
+        header: '템플릿 쓰기'
+        root: '룻'
 
     masculine: '남성 명사'
     masculineShort: '남성'

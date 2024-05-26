@@ -875,6 +875,7 @@ export interface NounRaw {
     declension: unknown;
 }
 
+export const genders = ['masc', 'fem', 'neutr'] as const;
 const gendersWithNumerus = ['masc', 'fem', 'neutr', 'mascPl', 'femPl', 'neutrPl'] as const;
 
 export class Noun {
@@ -932,6 +933,8 @@ export class Noun {
     }
 }
 
+export type MinimalNoun = Pick<Noun, typeof gendersWithNumerus[number] | 'sources' | 'base'>;
+
 export class NounTemplate {
     masc: string[];
     fem: string[];
@@ -960,7 +963,7 @@ export class NounTemplate {
         );
     }
 
-    fill(stem: string) {
+    fill(stem: string): MinimalNoun {
         return {
             masc: this.masc.map((e) => e.replace('-', stem)),
             fem: this.fem.map((e) => e.replace('-', stem)),
@@ -968,6 +971,7 @@ export class NounTemplate {
             mascPl: this.mascPl.map((e) => e.replace('-', stem)),
             femPl: this.femPl.map((e) => e.replace('-', stem)),
             neutrPl: this.neutrPl.map((e) => e.replace('-', stem)),
+            sources: [],
             base: null,
         };
     }

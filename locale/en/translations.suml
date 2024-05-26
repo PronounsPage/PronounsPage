@@ -175,8 +175,11 @@ nouns:
         another: 'Submit another one'
         moderation: 'Submissions will have to get approved before getting published.'
 
-    template: 'Use a template'
-    root: 'Root'
+    template:
+        header: 'Use a template'
+        root: 'Root'
+        apply: 'Apply template'
+        overwrite: 'Are you sure you want to apply this template? This will replace previous inputs'
 
     masculine: 'masculine'
     masculineShort: 'masc.'

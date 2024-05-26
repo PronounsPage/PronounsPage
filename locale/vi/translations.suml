@@ -165,7 +165,8 @@ nouns:
         another: 'Gửi thêm'
         moderation: 'Các từ sẽ phải được phê duyệt trước khi được thêm vào.'
 
-    template: 'Sử dụng một mẫu'
+    template:
+        header: 'Sử dụng một mẫu'
 
     masculine: 'nam tính'
     masculineShort: 'nam'

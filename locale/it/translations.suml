@@ -157,8 +157,9 @@ nouns:
         another: 'Inviane un’altra'
         moderation: 'Le proposte dovranno essere approvate prima di essere pubblicate.'
 
-    template: 'usa un template'
-    root: 'Radice'
+    template:
+        header: 'usa un template'
+        root: 'Radice'
 
     masculine: 'maschile'
     masculineShort: 'masc.'

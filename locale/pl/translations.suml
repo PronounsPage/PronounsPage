@@ -300,8 +300,9 @@ nouns:
         another: 'Zgłoś kolejne słowo'
         moderation: 'Propozycje będą musiały zostać zatwierdzone przed opublikowaniem.'
 
-    template: 'Użyj szablonu'
-    root: 'Rdzeń rzeczownika'
+    template:
+        header: 'Użyj szablonu'
+        root: 'Rdzeń rzeczownika'
 
     masculine: 'maskulatyw'
     masculineShort: 'mask.'

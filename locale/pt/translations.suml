@@ -168,8 +168,9 @@ nouns:
         another: 'Enviar outra'
         moderation: 'Os envios devem ser aprovados antes de serem publicados.'
 
-    template: 'Usar um modelo'
-    root: 'Radical'
+    template:
+        header: 'Usar um modelo'
+        root: 'Radical'
 
     masculine: 'masculino'
     masculineShort: 'masc.'

@@ -114,8 +114,9 @@ nouns:
             Parolante pri la homo kies genro estas nekonata, al mult-genra grupo, kaj specife al neduumuloj kiuj malferme
             preferas ilin, uzu la formojn neŭtralajn. [*enmeti iun aldonon pri -ip- sufikso]
         - 'Sube estas la vortaro de neŭtralaĵoj. Vi povas kontribui al ĝi kaj aldoni viajn proponojn.'
-    template: 'Uzi ŝablonon'
-    root: 'Radiko'
+    template:
+        header: 'Uzi ŝablonon'
+        root: 'Radiko'
 
     masculine: 'vira'
     masculineShort: 'vira'

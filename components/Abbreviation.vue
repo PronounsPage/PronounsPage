@@ -4,26 +4,35 @@
     </span>
 </template>
 
-<script>
+<script lang="ts">
+import Vue from 'vue';
 import { abbreviations } from '../src/data.ts';
 
-export default {
+export default Vue.extend({
     props: {
-        v: { required: true },
+        v: { required: true, type: String },
     },
-    data() {
-        const abbrs = {};
-        let word = this.v.trim();
-        let m = null;
-        while ((m = word.match(/^(\w+\.?) /)) !== null) {
-            const abbr = m[1];
-            abbrs[abbr] = abbreviations[abbr] || null;
-            word = word.substring(abbr.length + 1).trim();
-        }
+    computed: {
+        dissectedWord(): { abbrs: Record<string, string | null>, word: string } {
+            const abbrs: Record<string, string | null> = {};
+            let word = this.v.trim();
+            let m = null;
+            while ((m = word.match(/^(\w+\.?) /)) !== null) {
+                const abbr = m[1];
+                abbrs[abbr] = abbreviations[abbr] || null;
+                word = word.substring(abbr.length + 1).trim();
+            }
 
-        return { abbrs, word };
+            return { abbrs, word };
+        },
+        abbrs(): Record<string, string | null> {
+            return this.dissectedWord.abbrs;
+        },
+        word(): string {
+            return this.dissectedWord.word;
+        },
     },
-};
+});
 </script>
 
 <style lang="scss" scoped>

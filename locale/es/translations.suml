@@ -164,8 +164,9 @@ nouns:
         another: 'Enviar otra'
         moderation: 'Los envíos deben ser aprobados antes de ser publicados.'
 
-    template: 'Usar una plantilla'
-    root: 'Raíz'
+    template:
+        header: 'Usar una plantilla'
+        root: 'Raíz'
 
     masculine: 'masculino'
     masculineShort: 'masc.'

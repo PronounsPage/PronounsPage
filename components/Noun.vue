@@ -29,11 +29,15 @@
     </div>
 </template>
 
-<script>
-export default {
+<script lang="ts">
+import Vue from 'vue';
+import type { PropType } from 'vue';
+import type { genders, MinimalNoun } from '../src/classes.ts';
+
+export default Vue.extend({
     props: {
-        noun: { required: true },
-        gender: { required: true },
+        noun: { required: true, type: Object as PropType<MinimalNoun> },
+        gender: { required: true, type: String as PropType<typeof genders[number]> },
     },
-};
+});
 </script>

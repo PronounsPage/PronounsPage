@@ -148,8 +148,9 @@ nouns:
         another: '提交另一個'
         moderation: '提交的內容必須先批准才能發布。'
 
-    template: '使用模板'
-    root: '根'
+    template:
+        header: '使用模板'
+        root: '根'
 
     # TODO: 陽剛 and 陰柔 sounds waaay better than (translated) men-ish and woman-ish
     # but i'm not exactly sure about the implications and how other people see them

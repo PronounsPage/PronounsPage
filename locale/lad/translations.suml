@@ -157,8 +157,9 @@ nouns:
         another: 'Embiar otruno'
         moderation: 'Los embios deven ser aseptados antes de ser publikados.'
 
-    template: 'Uzar una plantiya'
-    root: 'Rais'
+    template:
+        header: 'Uzar una plantiya'
+        root: 'Rais'
 
     masculine: 'maskulino'
     masculineShort: 'mask.'

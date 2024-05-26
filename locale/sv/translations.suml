@@ -163,8 +163,9 @@ nouns:
         another: 'Skicka in en till'
         moderation: 'Bidragen måste godkännas innan de publiceras.'
 
-    template: 'Använd en mall'
-    root: 'Rot'
+    template:
+        header: 'Använd en mall'
+        root: 'Rot'
 
     masculine: 'maskulin'
     masculineShort: 'mask.'
