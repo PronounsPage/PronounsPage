@@ -2,7 +2,7 @@
     <Page>
         <div class="row flex-md-row-reverse">
             <div class="col-12 col-md-6">
-                <LanguageMap class="my-4"/>
+                <LanguageMap class="my-4" />
             </div>
             <div class="col-12 col-md-6">
                 <div class="list-group my-4">
@@ -24,6 +24,8 @@
     </Page>
 </template>
 
+<script setup lang="ts">
+</script>
 <style lang="scss" scoped>
     @import "assets/variables";
 
@@ -35,5 +37,3 @@
         }
     }
 </style>
-<script setup lang="ts">
-</script>

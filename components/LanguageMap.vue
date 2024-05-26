@@ -1,15 +1,15 @@
 <template>
     <div>
-        <div id="map"></div>
+        <div id="map" :class="isDark ? 'dark' : ''"></div>
     </div>
 </template>
 
 
 <script>
-import Vue from "vue";
-import walsLanguages from "../assets/languages.csv"
-import locales from "../locale/locales.ts";
-import { clearUrl } from "~/src/helpers.ts";
+import dark from '../plugins/dark.ts';
+import walsLanguages from '../assets/languages.csv';
+import locales from '../locale/locales.ts';
+import { clearUrl } from '~/src/helpers.ts';
 
 const localesByWalsCode = locales.reduce((acc, language) => {
     if (language.walsCode && language.published) {
@@ -18,7 +18,7 @@ const localesByWalsCode = locales.reduce((acc, language) => {
     return acc;
 }, {});
 
-export default Vue.extend({
+export default dark.extend({
     async mounted() {
         await this.$loadStylesheet(
             'leaflet',
@@ -40,12 +40,12 @@ export default Vue.extend({
         //     ? [45, 15]
         //     : [40, 65],
 
-        L.control.attribution({ position: 'bottomright'})
+        L.control.attribution({ position: 'bottomright' })
             .addAttribution('&copy; <a href="https://doi.org/10.5281/zenodo.7385533" title="Dryer, Matthew S. & Haspelmath, Martin (eds.) 2013. The World Atlas of Language Structures Online. Leipzig: Max Planck Institute for Evolutionary Anthropology.">WALS</a>')
             .addAttribution('<a href="https://wals.info">wals.info</a>')
             .addTo(map);
 
-        new L.GridLayer.TinyWorld({maxZoom: 19}).addTo(map);
+        new L.GridLayer.TinyWorld({ maxZoom: 19 }).addTo(map);
 
         for (const walsLanguage of walsLanguages) {
             if (!localesByWalsCode.hasOwnProperty(walsLanguage.id)) {
@@ -79,5 +79,16 @@ export default Vue.extend({
 #map {
     height: 500px;
     z-index: 0;
+    &.dark {
+        .leaflet-layer,
+        .leaflet-control-zoom-in,
+        .leaflet-control-zoom-out,
+        .leaflet-control-attribution {
+            filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
+            svg, img {
+                filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
+            }
+        }
+    }
 }
 </style>
