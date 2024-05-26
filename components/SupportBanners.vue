@@ -42,5 +42,3 @@ body[data-theme="dark"] .border-ukraine a {
     text-decoration: underline;
 }
 </style>
-<script setup lang="ts">
-</script>
