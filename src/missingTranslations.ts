@@ -144,6 +144,10 @@ export function listMissingTranslations(
             return false;
         }
 
+        if (!config.english.enabled && keyMatches('english.')) {
+            return false;
+        }
+
         return true;
     });
 }
