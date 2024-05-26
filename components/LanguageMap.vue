@@ -53,7 +53,7 @@ export default dark.extend({
                 color: '#971064',
                 fillColor: '#c71585',
                 fillOpacity: 0.5,
-                radius: 300000 * Math.cos(walsLanguage.latitude * Math.PI / 180),  // compensate for Mercator projection
+                radius: 300000 * Math.cos(walsLanguage.latitude * Math.PI / 180), // compensate for Mercator projection
             }).addTo(map);
             circle.bindTooltip(`<strong>${locale.name}</strong><br/>${clearUrl(locale.url)}`);
             circle.on('click', () => {
