@@ -2,6 +2,8 @@
     <div>
         <div class="p-2 border border-primary-subtle bg-white mb-2">
             <strong><T>supportBanners.gaza.header</T></strong>
+            <br class="d-md-none">
+            <T>supportBanners.gaza.link</T>
         </div>
         <div class="p-2 border border-primary-subtle bg-white mb-2">
             <strong><T>supportBanners.ukraine.header</T></strong>
@@ -40,3 +42,5 @@ body[data-theme="dark"] .border-ukraine a {
     text-decoration: underline;
 }
 </style>
+<script setup lang="ts">
+</script>
