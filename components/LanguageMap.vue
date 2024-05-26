@@ -12,7 +12,7 @@ import locales from "../locale/locales.ts";
 import { clearUrl } from "~/src/helpers.ts";
 
 const localesByWalsCode = locales.reduce((acc, language) => {
-    if (language.walsCode) {
+    if (language.walsCode && language.published) {
         acc[language.walsCode] = language;
     }
     return acc;
