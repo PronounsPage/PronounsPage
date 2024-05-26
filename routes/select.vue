@@ -1,26 +1,24 @@
 <template>
     <Page>
-        <div class="row flex-md-row-reverse">
-            <div class="col-12 col-md-6">
-                <LanguageMap class="my-4" />
-            </div>
-            <div class="col-12 col-md-6">
-                <div class="list-group my-4">
-                    <a
-                        v-for="(options, locale) in $locales"
-                        :key="locale"
-                        :href="options.url"
-                        class="list-group-item list-group-item-action list-group-item-hoverable"
-                    >
-                        <div class="h3">
-                            <LocaleIcon :locale="options" class="mx-2" />
-                            {{ options.name }}
-                            <small v-if="options.extra" class="text-muted">({{ options.extra }})</small>
-                        </div>
-                    </a>
-                </div>
+        <div class="flex-md-row-reverse">
+            <div class="list-group d-flex flex-wrap flex-row">
+                <a
+                    v-for="(options, locale) in $locales"
+                    :key="locale"
+                    :href="options.url"
+                    class="list-group-item list-group-item-action list-group-item-hoverable w-md-50"
+                >
+                    <div class="h3">
+                        <LocaleIcon :locale="options" class="mx-2" />
+                        {{ options.name }}
+                        <small v-if="options.extra" class="text-muted">({{ options.extra }})</small>
+                    </div>
+                </a>
             </div>
         </div>
+        <template #below>
+            <LanguageMap />
+        </template>
     </Page>
 </template>
 

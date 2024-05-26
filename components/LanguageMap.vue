@@ -11,6 +11,8 @@ import walsLanguages from '../assets/languages.csv';
 import locales from '../locale/locales.ts';
 import { clearUrl } from '~/src/helpers.ts';
 
+const MOBILE_BREAKPOINT = 992;
+
 const localesByWalsCode = locales.reduce((acc, language) => {
     if (language.walsCode && language.published) {
         acc[language.walsCode] = language;
@@ -33,12 +35,8 @@ export default dark.extend({
             'https://tinyworldmap.com/dist/v3/tiny-world-borders.js',
         );
 
-        var map = window.L.map('map', { attributionControl: false }).setView([45, 15], 3);
-
-        // alternatively, for full-width map:
-        // typeof(window) !== 'undefined' && window.innerWidth < MOBILE_BREAKPOINT
-        //     ? [45, 15]
-        //     : [40, 65],
+        const pos = window.innerWidth < MOBILE_BREAKPOINT ? [45, 15] : [40, 65];
+        const map = window.L.map('map', { attributionControl: false }).setView(pos, 3);
 
         window.L.control.attribution({ position: 'bottomright' })
             .addAttribution('&copy; <a href="https://doi.org/10.5281/zenodo.7385533" target="_blank" title="Dryer, Matthew S. & Haspelmath, Martin (eds.) 2013. The World Atlas of Language Structures Online. Leipzig: Max Planck Institute for Evolutionary Anthropology.">WALS</a>')
