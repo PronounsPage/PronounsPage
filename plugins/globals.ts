@@ -33,6 +33,7 @@ declare module 'vue/types/vue' {
         $translateForPronoun(str: string, pronoun: Pronoun | null): string;
         $locales: Record<string, LocaleDescription>;
         $loadScript(name: string, src: string, nonce?: string): Promise<unknown>;
+        $loadStylesheet(name: string, src: string): Promise<unknown>;
     }
 }
 
@@ -99,6 +100,27 @@ const plugin: Plugin = ({ app, store }, inject) => {
                 reject(new LoadScriptError(name, src, typeof event === 'string' ? event : event.type));
             });
             document.body.appendChild(script);
+        });
+    });
+
+    inject('loadStylesheet', (name: string, src: string): Promise<void> => {
+        if (!process.client || document.querySelectorAll(`link.${name}-stylesheet`).length > 0) {
+            return new Promise((resolve) => {
+                resolve();
+            });
+        }
+
+        return new Promise((resolve, reject) => {
+            const link = document.createElement('link');
+            link.setAttribute('rel', 'stylesheet');
+            link.setAttribute('href', src);
+            link.classList.add(`${name}-stylesheet`);
+            link.crossOrigin = 'true';
+            link.addEventListener('load', () => resolve());
+            link.addEventListener('error', (event) => {
+                reject(new LoadScriptError(name, src, typeof event === 'string' ? event : event.type));
+            });
+            document.body.appendChild(link);
         });
     });
 
