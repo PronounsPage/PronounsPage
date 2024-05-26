@@ -1638,7 +1638,6 @@ calendar:
         stonewall_day: 'Aniversarea Revoltelor Stonwall'
         domestic_violence: 'Ziua Conștientizării Violenței Domestice LGBTQ'
         polysexual_day: 'Ziua Vizibilității a {/terminologie#polysexual=Polysexualității} & a {/terminologie#polyromantic=Polyromantismului}'
-        orlando_day: 'Pulse Night of Remembrance' # TODO
         aids_memorial: 'Ziua Internațională Memorială a Luminii Lumânorilor SIDA'
         aids_memorial___timeDescription: 'în a treia Duminică din Mai'
         health_week: 'Săptămâna Conștientizării Sănătății LGBT'

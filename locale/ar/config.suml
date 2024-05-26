@@ -46,7 +46,7 @@ pronunciation:
             engine: 'neural'
 
 sources:
-    enabled: true
+    enabled: false
     route: 'المصادر'
     submit: true
     mergePronouns: {}
@@ -60,7 +60,7 @@ nouns:
     pluralsRequired: false
     declension: false
     submit: true
-    templates: true
+    templates: false
 
 community:
     route: 'المصطلحات'
@@ -70,7 +70,7 @@ inclusive:
 
 terminology:
     enabled: true
-    published: true
+    published: false
     categories:
         - 'التوجه الجنسي'
         - 'التوجه الرومانسي'
@@ -111,6 +111,12 @@ links:
             url: 'https://web.archive.org/web/20220928213020/http://pronoun.is/'
             headline: 'Pronoun.is'
             extra: '- مصدر إلهام هذا الموقع'
+        -
+            icon: 'file-alt'
+            url: 'https://doi.org/10.20378/irb-50040'
+            lang: ['de']
+            headline: 'Geschlechtergerechte Sprache im Arabischen'
+            extra: 'حياد الجنس في اللغة العربية'
     academic: {}
     mediaGuests: []
     mediaMentions: []

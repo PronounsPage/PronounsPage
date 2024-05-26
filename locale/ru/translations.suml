@@ -71,7 +71,7 @@ pronouns:
         description: >
             Для многих людей очень важно, чтобы по отношению к ним употребляли конкретные местоимения.
             А другим людям не мешает или даже приятно, когда к ним обращаются с помощью любых местоимений, если из контекста известно, о ком идёт речь.
-        options: 'Просмотреть варианты [поделиться]{/=тут}.'
+        options: 'Просмотреть варианты [share]{/pronouns=тут}.'
     others: 'Другие формы'
     othersRaw: 'другие'
     or: 'или'
@@ -518,7 +518,7 @@ contact:
                 людьми, работающими над тем же, что и вы.
         technical:
             header: 'Отправить запрос на изменения'
-            footer: 'Технические задачи	'
+            footer: 'Технические задачи'
             description: >
                 Технические задания перечислены {https://gitlab.com/PronounsPage/PronounsPage/-/boards=здесь}. Просто
                 выберите невыполненные задания в списке “To Do” и займитесь ими. Не стесняйтесь задавать вопросы!
@@ -887,7 +887,7 @@ footer:
         current: 'только эта версия'
         overall: 'все языковые версии'
         keys:
-            visitDuration: 'Средняя продолжительность посещения	'
+            visitDuration: 'Средняя продолжительность посещения'
             responseTime: 'Среднее время ответа'
             pageviews: 'Просмотры страницы'
             realTimeVisitors: 'Сейчас онлайн'
@@ -1005,7 +1005,6 @@ terms:
 privacy:
     header: 'Политика конфиденциальности'
     content:
-        # TODO intro
         effort: >
             Мы прилагаем все усилия, чтобы надёжно хранить ваши данные и быть уверенными в том, что они
             не будут переданы третьим лицам, кроме ниже перечисленных.
@@ -1088,7 +1087,7 @@ mode:
     dark: 'Тёмная тема'
     reducedColours: 'Убрать цвета'
     accessibility: 'Специальные возможности'
-    reducedItems: 'Уменьшить количество отображаемых элементов	'
+    reducedItems: 'Уменьшить количество отображаемых элементов'
 
 ban:
     reason: 'Причина блокировки'
@@ -1099,15 +1098,6 @@ ban:
     header: 'Ваш профиль не будет отображаться на сайте.'
     banned: 'Ваш профиль не будет отображаться на сайте.'
     termsIntro: 'В соответствии с нашими {/terms=Условиями предоставления услуг}'
-    # TODO
-    appeal: >
-        Moderation is a complex and delicate subject. It's being done by volunteers who might not always agree with each other
-        or be aware of some issues. If you think your account didn't breach our {/terms=Terms of Service},
-        please contact us at {mailto:contact@pronouns.page=contact@pronouns.page} and we might get another look in a bigger group.
-    appealEmail: >
-        Moderation is a complex and delicate subject. It's being done by volunteers who might not always agree with each other
-        or be aware of some issues. If you think your account didn't breach our Terms of Service,
-        please respond to this email and we might get another look in a bigger group.
     confirmUnban: >
         Вы уверены, что хотите снять бан (или предложения по нему) с @%username%? Имейте в виду, что подобные случаи,
         вероятно, лучше обсуждать в Discord.
@@ -1334,7 +1324,6 @@ calendar:
         world_sexual_health_day: 'Всемирный день сексуального здоровья'
         unlabeled_day: 'День видимости тех, кто не пользуется ярлыками'
         sex_worker_violence_day: 'Международный день борьбы с насилием в отношении секс-работникс'
-        omnisexual_awareness_day: 'Omnisexual Awareness Day' # TODO
         alan_turing_day: 'День Алана Тьюринга'
         nonbinary_kids_day: 'День небинарных детей'
         mspec_lesbian_day: 'День видимости м-спек лесбиянок'

@@ -66,11 +66,11 @@ pronouns:
         description: >
             Bazı kişiler için hangi cinsiyet olduğunu belirten kelimeler önemli olsa bile, bazıları bu belirtmeleri çok umursamaz ve hepsini uygun bulurlar—
             tabii, kiminle konuşulduğunu konuşan anlatabilirse.
-options: 'Diğer seçeneklere de göz atın [paylaş]{/pronouns=burada}.'
-others: 'Diger Turler'
-othersRaw: 'diger'
-or: 'veya'
-grammarTable: 'Dilbilgisi Tablosu'
+        options: 'Diğer seçeneklere de göz atın [share]{/pronouns=burada}.'
+    others: 'Diger Turler'
+    othersRaw: 'diger'
+    or: 'veya'
+    grammarTable: 'Dilbilgisi Tablosu'
 
 sources:
     header: 'Kaynaklar'
@@ -387,10 +387,6 @@ user:
             action: 'Değiştir'
             invalid: 'Kullanıcı adı 4-16 karakter uzunluğunda olmalı ve yalnızca sayılar, harfler, nokta, tire ve alt tire içermelidir.'
             taken: 'Bu kullanıcı adı alınmış.'
-            # TODO
-            nonascii: >
-                Warning: if you decide for a username that contains non-ASCII characters,
-                keep in mind that in some contexts the link to your profile will be encoded as a less friendly string: “@%encoded%”.
         changeEmail:
             header: 'E-posta Adresi'
             action: 'Değiştirme'
@@ -455,10 +451,6 @@ profile:
     timezone:
         header: 'Saat dilimi'
         placeholder: 'Saat diliminizi seçin'
-        # TODO
-        info: >
-            If you fill out this field, your card will tell people <strong>what time it is where you live</strong>.
-            Optionally, you can also chose to publish your approximate location.
         detect: 'Tespit etmek'
         publishArea: 'Kıtayı kartınızda yayınlayın'
         publishLocation: 'Alanı kartınızda yayınlayın'
@@ -479,25 +471,12 @@ profile:
     flagsInfo: 'Onur bayraklarınızı bu çerçeveye tutup bırakın.'
     flagsCustom: 'Kendi bayrağını yükle'
     flagsCustomWarning: 'Bu bayrak bir kullanıcı tarafından yüklenmiştir. pronouns.page takımı bundan sorumle değildir.'
-    flagsAsterisk: 'This is not a queer identity, but we include it for people who are queer in other ways (eg. straight trans people).' # TODO
-    flagsCustomForm:
-        label: 'Label name'
-        description: '(optional) A short description of the label'
-        link: '(optional) Link to more info'
-        alt: '(optional) Alternative text describing the appearance of the flag (see below)'
-        altExample: 'An example of how the alternative text might be phrased'
     links: 'Linkler'
     linksRecommended: 'Buralara bağlamanızı tavsiye ediyoruz'
     verifiedLinks:
         header: 'Doğrulanmış bağlantılar'
-        info: >
-            The links that one puts publicly in one's profile will be marked with the shield icon,
-            if they are verified by logging in using the given authentication provider,
-            or by a <code>rel="me"</code> tag pointing back to the card.
-            Our links also include a <code>rel="me"</code> tag, so that external websites can verify your card the other way round too.
     column: 'Kolon'
     opinions:
-        header: 'Legend/opinions' # TODO
         description: 'Açıklama…'
         colours:
             _: '(Yazı rengi…)'
@@ -518,7 +497,6 @@ profile:
             missingDescription: 'Açıklama gerekli'
             duplicateIcon: 'Simge benzersiz olmalıdır'
             duplicateDescription: 'Açıklama benzersiz olmalıdır'
-            invalidOpinion: 'Selected icon was not found in the legend above'
         custom: 'Özel:'
     expendableList:
         more: '… ve %count% ürün daha'
@@ -557,33 +535,8 @@ profile:
     language:
         header: 'Dil'
         description: '@%username%''in kartı aşağıdaki dillerde de mevcuttur'
-    circles:
-        header: 'My circle'
-        info: >
-            In this field you can tag the <strong>people closest to you</strong>, along with information
-            which (non-)gendered words you refer to them with (eg. “spouse” vs. “wife” vs. “husband”).
-            We're not a social medium, this is <strong>not a friends/followers list</strong>,
-            that's why the length of this field is pretty limited.
-            Keep in mind that people that you tag here <strong>will be able to see that</strong>
-            – and might report you for harassment, if you decide to put in negative things about them.
-            If a connection in your circle is mutual, it will be marked with [s:shield-check].
-        relationship: 'Relationship (eg. “partner”, “best friend”)'
-        mutual: 'This connection goes both ways'
-        yourMentions:
-            header: 'Your circles mentions'
-            description: >
-                Here's the list of people who added you to their circles.
-                If you add them back, a checkmark [s:shield-check] will appear in both your cards.
-        validation:
-            userNotFound: 'Such user doesn''t exist'
-            required: 'Relationship is a required field'
     sensitive:
         header: 'İçerik Uyarısı'
-        info: >
-            Some content might be allowed by our {/terms=Terms of Service},
-            but still not be appropriate for minors, be potentially triggering for people with traumas, etc.
-            Please be respectful to people visiting your card and warn them in advance.
-            Examples of CW could be “mention of alcohol”, “sexual innuendos”, “mention of a queerphobic situation”…
         display: 'Karta devam et'
         hide: 'Kartı bulanıklaştır'
         email:
@@ -624,18 +577,6 @@ footer:
     sibling: 'Kardeş projeler'
     stats:
         header: 'İstatistikler'
-        overall: 'all language versions'
-        current: 'only this version'
-        keys:
-            users: 'Registered users'
-            cards: 'Cards'
-            visitors: 'Unique visitors'
-            pageviews: 'Page views'
-            realTimeVisitors: 'Currently online'
-            visitDuration: 'Avg visit duration'
-            uptime: 'Uptime'
-            responseTime: 'Avg response time'
-        month: 'month'
 
 notFound:
     message: 'Sayfa bulunamadı'
@@ -650,8 +591,6 @@ confirm:
     yes: 'Evet, eminim.'
     no: 'Hayır, iptal.'
     ok: 'Tamam.'
-    save: 'Save'
-    dismiss: 'Dismiss'
 
 terms:
     header: 'Kullanım Şartları'
@@ -665,8 +604,6 @@ admin:
     # header: 'Admin Paneli'
     user:
         user: 'Kullanıcı'
-        createdAt: 'Registration date'
-        email: 'Email'
         roles: 'Yetkiler'
         profiles: 'Profiller'
         confirmRole: ' @%username%''nın rolünü "%role%" olarak değiştirmek istediğine emin misin?'
@@ -709,8 +646,6 @@ captcha:
 mode:
     dark: 'Karanlık mod'
     light: 'Aydınlık Mod'
-    automatic: 'Automatic'
-    reducedColours: 'Reduced colours'
 
 ban:
     reason: 'Ban sebebi'
@@ -721,14 +656,6 @@ ban:
     header: 'Banlandın. Profilin kimseye gözükmeyecek.'
     banned: 'Banlandı.'
     termsIntro: ' {/terms=Kullanım Şartlarımız}:a göre'
-    appeal: >
-        Moderation is a complex and delicate subject. It's being done by volunteers who might not always agree with each other
-        or be aware of some issues. If you think your account didn't breach our {/terms=Terms of Service},
-        please contact us at {mailto:contact@pronouns.page=contact@pronouns.page} and we might get another look in a bigger group.
-    appealEmail: >
-        Moderation is a complex and delicate subject. It's being done by volunteers who might not always agree with each other
-        or be aware of some issues. If you think your account didn't breach our Terms of Service,
-        please respond to this email and we might get another look in a bigger group.
 
 report:
     action: 'suistimal raporla'
@@ -737,21 +664,6 @@ report:
     sent: 'Raporun gönderildi, yardımın için teşekkürler!'
     terms: '{/terms=Kullanım Şartları}''na göre neyin yasak olduğunu aklına tut.'
     hoarding: 'Lütfen “kullanıcı adı istifleme” için rapor gönderme. Biz zaten otomatik olarak kartı olmayan profilleri belli bir zaman geçtikten sonra aktif olmadıklarından kaldırıyoruz. Gönderdiğin rapor bu işi daha hızlı hale getirmeyecek.'
-
-translationMode:
-    header: 'Translation Mode'
-    action: 'Propose translations'
-    welcome: >
-        Is there a translation missing or an existing one needs a correction?
-        You can click on the blue button in the bottom right corner to turn the Translation Mode on and off.
-        In this mode clicking on a bordered piece of text will open a dialogue box,
-        in which you can modify the translation and compare it to the English text.
-        Remember to click on the button “Commit changes” once you're done.
-    logIn: 'You need to be logged in to propose translations'
-    changes: 'Changes'
-    commit: 'Commit changes'
-    revert: 'Revert changes'
-    pause: 'Pause Translation Mode'
 
 flags:
     Abroromantic: 'Abroromantik'
@@ -942,10 +854,6 @@ calendar:
         suicide_prevention_month: 'İntihar Önleme Ayı'
         aids_awareness_month: 'AIDS Farkındalık Ayı'
         genderfluid_week: '{/terminology#genderfluid=Genderfluid} Farkındalık Haftası'
-        pan_week: 'Pan Week'
-        parents_day: 'Gender Expansive Parents'' Day'
-        hiv_testing_day: 'International HIV Testing Day'
-        freedressing_day: 'Freedressing Awareness Day'
         sexual_health_day: 'Cinsel ve Üreme Sağlığı Farkındalık Günü'
         world_sexual_health_day: 'Dünya Cinsel Sağlık Günü'
         aids_vaccine_day: 'Dünya AIDS Aşısı Günü'
@@ -960,30 +868,6 @@ calendar:
         black_hiv_awareness_day: 'Siyah HIV/AIDS Farkındalık Günü'
         hiv_aging_awareness_day: 'HIV/AIDS'
         trans_hiv_testing_day: 'Trans HIV/AIDS Test Yaptırma Günü'
-        mspec_lesbian_day: 'Mspec Lesbian Visibility & Awareness Day'
-        mspec_lesbian_week: 'Mspec Lesbian Visibility & Awareness Week'
-        mspec_gay_day: 'Mspec Gay Visibility & Awareness Day'
-        mspec_gay_week: 'Mspec Gay Visibility & Awareness Week'
-        spring_testing_week: 'Spring European HIV Testing Week'
-        autumn_testing_week: 'Autumn European HIV Testing Week'
-        sex_worker_day: 'International Sex Worker Day'
-        equal_pay_day: 'LGBTQIA+ Equal Pay Awareness Day'
-        sex_worker_pride: 'Sex Worker Pride'
-        sex_worker_rights_day: 'International Sex Workers'' Rights Day'
-        sex_worker_violence_day: 'International Day to End Violence Against Sex Workers'
-        omnisexual_omniromantic_day: 'Omnisexual and Omniromantic Pride and Visibility Day'
-        omnisexual_awareness_day: 'Omnisexual Awareness Day'
-        hiv_is_not_a_crime: 'HIV Is Not A Crime Day'
-        trans_flag_day: 'Trans Flag Day'
-        alan_turing_day: 'Alan Turing Day'
-        nonbinary_kids_day: 'Nonbinary Kids'' Day'
-        masc_lesbian_week: 'Masculine Lesbian Visibility and Awareness Week'
-        masc_lesbian_day: 'Masculine Lesbian Visibility and Awareness Day'
-        trans_history_month: 'Transgender History Month'
-        transition_week: 'Transition Week'
-        bi_creators_day: 'Bisexual Creators Day'
-        wrath_month: 'Queer Wrath Month'
-        lesbian_aunts_day: 'Lesbian Aunts Day'
     banner: 'Kutluyoruz'
     celebrating_custom: 'Şu XZ kutlanır'
     celebrating_day: 'Bu gün kutlanır'
@@ -993,8 +877,5 @@ calendar:
         header: 'Bir görüntü indir'
         overview: 'Genel bakış'
         labels: 'Sınıflandırma'
-    view:
-        grid: 'Grid view'
-        list: 'Events list'
     link: 'Bağlantı'
     full: 'Tam Takvim'

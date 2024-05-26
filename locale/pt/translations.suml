@@ -1250,24 +1250,14 @@ calendar:
         mspec_gay_week: 'Semana da Visibilidade dos Gays do Espectro Multissexual'
         spring_testing_week: 'Semana Europeia do Teste de HIV/VIH na Primavera'
         autumn_testing_week: 'Semana Europeia do Teste de HIV/VIH no Outono'
-        sex_worker_day: 'International Sex Worker Day' # TODO
-        equal_pay_day: 'LGBTQIA+ Equal Pay Awareness Day' # TODO
-        sex_worker_pride: 'Sex Worker Pride' # TODO
-        sex_worker_rights_day: 'International Sex Workers'' Rights Day' # TODO
-        sex_worker_violence_day: 'International Day to End Violence Against Sex Workers' # TODO
         omnisexual_omniromantic_day: 'Dia do Orgulho Omnissexual e Omniromântico'
         omnisexual_awareness_day: 'Dia da Consciência Omnissexual'
-        hiv_is_not_a_crime: 'HIV Is Not A Crime Day' # TODO
-        trans_flag_day: 'Trans Flag Day' # TODO
         alan_turing_day: 'Dia de Alan Turing'
         nonbinary_kids_day: 'Dia da Visibilidade de Crianças e Adolescentes Não-Bináries'
         masc_lesbian_week: 'Semana da Visibilidade e Consciência de Lésbicas Masculinas'
         masc_lesbian_day: 'Dia da Visibilidade e Consciência de Lésbicas Masculinas'
-        trans_history_month: 'Transgender History Month' # TODO
         transition_week: 'Semana da Transição'
-        bi_creators_day: 'Bisexual Creators Day' # TODO
         wrath_month: 'Mês da Ira Queer'
-        lesbian_aunts_day: 'Lesbian Aunts Day' # TODO
         aplatonic_visibility_day: 'Dia da Visibilidade Aplatônica'
         aromantic_visibility_day: 'Dia da Visibilidade Arromântica'
         nonmonogamy_visibility_day: '{https://www.dayofvisibility.com/=Dia da Visibilidade para a Não-monogamia}'
