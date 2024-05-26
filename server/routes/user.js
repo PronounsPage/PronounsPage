@@ -568,7 +568,7 @@ router.post('/user/delete', handleErrorAsync(async (req, res) => {
 }));
 
 router.post('/user/data-erasure/:id', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted('*')) {
+    if (!req.isGranted('*') && !req.isGranted('community')) {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
