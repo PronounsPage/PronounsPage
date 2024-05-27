@@ -41,6 +41,8 @@ export default dark.extend({
             attributionControl: false,
             center: window.innerWidth < MOBILE_BREAKPOINT ? [45, 15] : [40, 65],
             zoom: 3,
+            minZoom: 2,
+            maxZoom: 5,
         });
 
         L.control.attribution({ position: 'bottomright' })
@@ -49,8 +51,6 @@ export default dark.extend({
             .addTo(map);
 
         new L.GridLayer.TinyWorld({
-            minZoom: 1,
-            maxZoom: 5,
             render: {
                 country_borders: {
                     style: {
