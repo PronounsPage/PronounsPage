@@ -10,6 +10,7 @@
 import dark from '../plugins/dark.ts';
 import walsLanguages from '~/assets/languages.csv';
 import polygons from '~/assets/shapes.json';
+import newMexicoPolygon from '~/assets/de.json';
 import locales from '../locale/locales.ts';
 import { clearUrl } from '~/src/helpers.ts';
 import type { LocaleDescription } from '../locale/locales.ts';
@@ -40,7 +41,7 @@ export default dark.extend({
             inputCurve: null as any,
             curve: null as any,
             controls: [],
-            polygons,
+            polygons: newMexicoPolygon,
         };
     },
     watch: {
@@ -60,7 +61,7 @@ export default dark.extend({
                     inputPath.push('L', polygon[i]);
                 }
                 inputPath.push('Z');
-                const middleOf = (a: [number, number], b: [number, number]) => {
+                /*const middleOf = (a: [number, number], b: [number, number]) => {
                     return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
                 };
 
@@ -74,10 +75,10 @@ export default dark.extend({
 
                     polygonPath.push('T', middleOf(polygon[polygon.length - 1], polygon[0]));
                     polygonPath.push('T', middleOf(polygon[0], polygon[1]));
-                }
+                }*/
             }
             // this.inputCurve.setPath(inputPath);
-            this.curve.setPath(polygonPath);
+            this.curve.setPath(inputPath);
         },
     },
     async mounted() {
@@ -95,9 +96,9 @@ export default dark.extend({
             attributionControl: false,
             worldCopyJump: true,
             center: [50, 12.8],
-            zoom: 5,
+            zoom: 6,
             minZoom: 2,
-            maxZoom: 5,
+            maxZoom: 6,
             maxBounds: [[-75, Number.NEGATIVE_INFINITY], [85, Number.POSITIVE_INFINITY]],
         });
 
@@ -166,7 +167,7 @@ export default dark.extend({
             }
         }*/
 
-        for (const walsLanguage of walsLanguages) {
+        /*for (const walsLanguage of walsLanguages) {
             if (!localesByWalsCode.hasOwnProperty(walsLanguage.id)) {
                 continue;
             }
@@ -184,7 +185,7 @@ export default dark.extend({
                     window.open(locale.url);
                 });
             }
-        }
+        }*/
         this.update();
     },
 });
