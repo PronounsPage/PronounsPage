@@ -11,6 +11,9 @@ dependencies:
   '@aws-sdk/client-s3':
     specifier: ^3.525.0
     version: 3.536.0
+  '@elfalem/leaflet-curve':
+    specifier: ^0.9.2
+    version: 0.9.2(leaflet@1.9.4)
   '@floating-ui/dom':
     specifier: ^1.6.3
     version: 1.6.3
@@ -2872,6 +2875,16 @@ packages:
     engines: {node: '>=10.0.0'}
     dev: false
 
+  /@elfalem/leaflet-curve@0.9.2(leaflet@1.9.4):
+    resolution: {integrity: sha512-vHhJZvkTHHQsOeEPRnTYpKjmWZ7DEKVJ7rHh1xeksTi/maoxK3dCd6o59LoT3Uk6kNIvmzwrOFMHN3T+WfsbwA==}
+    peerDependencies:
+      leaflet: ^1.1.0
+    dependencies:
+      leaflet: 1.9.4
+    optionalDependencies:
+      '@tweenjs/tween.js': 17.6.0
+    dev: false
+
   /@eslint-community/eslint-utils@4.4.0(eslint@8.55.0):
     resolution: {integrity: sha512-1/sA4dwrzBAyeUoQ6oxahHKmrZvsnLCg4RfxW3ZFGGmQkSNQPFNLV9CUEFQP1x9EYXHTo5p6xdhZM1Ne9p/AfA==}
     engines: {node: ^12.22.0 || ^14.17.0 || >=16.0.0}
@@ -4676,6 +4689,12 @@ packages:
 
   /@tsconfig/node16@1.0.4:
     resolution: {integrity: sha512-vxhUy4J8lyeyinH7Azl1pdd43GJhZH/tP2weN8TntQblOY+A0XbT8DJk1/oCPuOOyg/Ja757rG0CgHcWC8OfMA==}
+
+  /@tweenjs/tween.js@17.6.0:
+    resolution: {integrity: sha512-utSXj0WHi4qr/iyfFHGMJBaL+ixQ2N7BAmx1R5g8jBqykJfjBUQ0hKWwXf767hbALC3zOoOIofKYSDWu5n04JQ==}
+    requiresBuild: true
+    dev: false
+    optional: true
 
   /@types/autoprefixer@10.2.0(postcss@8.4.38):
     resolution: {integrity: sha512-ClU0uw3HhUra890K4xcf2IQxD6w0WOjPIaKb8jrRXYPHvvUW1P5dGufPlDtTo5gtWPWH+4L6tSBAoAKVf93uBQ==}
