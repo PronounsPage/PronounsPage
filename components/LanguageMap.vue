@@ -39,10 +39,12 @@ export default dark.extend({
 
         const map = L.map('map', {
             attributionControl: false,
+            worldCopyJump: true,
             center: window.innerWidth < MOBILE_BREAKPOINT ? [45, 15] : [40, 65],
             zoom: 3,
             minZoom: 2,
             maxZoom: 5,
+            maxBounds: [[-75, Number.NEGATIVE_INFINITY], [85, Number.POSITIVE_INFINITY]],
         });
 
         L.control.attribution({ position: 'bottomright' })
@@ -74,16 +76,18 @@ export default dark.extend({
             }
             const locale = localesByWalsCode[walsLanguage.id];
 
-            const circle = L.circle([walsLanguage.latitude, walsLanguage.longitude], {
-                color: '#971064',
-                fillColor: '#c71585',
-                fillOpacity: 0.5,
-                radius: 300000 * Math.cos(walsLanguage.latitude * Math.PI / 180), // compensate for Mercator projection
-            }).addTo(map);
-            circle.bindTooltip(`<strong>${locale.name}</strong><br/>${clearUrl(locale.url)}`, { opacity: 1 });
-            circle.on('click', () => {
-                window.open(locale.url);
-            });
+            for (const lonOffset of [-360, 0]) {
+                const circle = L.circle([walsLanguage.latitude, walsLanguage.longitude + lonOffset], {
+                    color: '#971064',
+                    fillColor: '#c71585',
+                    fillOpacity: 0.5,
+                    radius: 300000 * Math.cos(walsLanguage.latitude * Math.PI / 180), // compensate for Mercator projection
+                }).addTo(map);
+                circle.bindTooltip(`<strong>${locale.name}</strong><br/>${clearUrl(locale.url)}`, { opacity: 1 });
+                circle.on('click', () => {
+                    window.open(locale.url);
+                });
+            }
         }
     },
 });
