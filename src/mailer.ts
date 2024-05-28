@@ -140,11 +140,13 @@ const templates: Record<string, Template> = {
         subject: 'Cards queue is getting long',
         text: 'There\'s {{count}} cards in the queue!',
         html: '<p>There\'s {{count}} cards in the queue!</p>',
+        from: process.env.MAILER_FROM_TECHNICAL,
     },
     linksWarning: {
         subject: 'Links queue is getting long',
         text: 'There\'s {{count}} links in the queue!',
         html: '<p>There\'s {{count}} links in the queue!</p>',
+        from: process.env.MAILER_FROM_TECHNICAL,
     },
     translationProposed: {
         subject: '[{{locale}}] New translations proposed',

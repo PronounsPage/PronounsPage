@@ -144,11 +144,11 @@ export const calculateStats = async (
 
     const cardsQueue = (await db.get('SELECT count(*) as c FROM profiles WHERE card = \'\' OR cardDark = \'\'') as { c: number }).c;
     if (cardsQueue > 64 && deduplicateAdminMail(projectDir, 'cards', 60 * 60)) {
-        mailer('contact@pronouns.page', 'cardsWarning', { count: cardsQueue });
+        mailer('technical@pronouns.page', 'cardsWarning', { count: cardsQueue });
     }
     const linksQueue = (await db.get(`SELECT count(*) as c FROM links WHERE (expiresAt IS NULL OR expiresAt <= ${new Date().getTime() / 1000})`) as { c: number }).c;
     if (linksQueue > 256 && deduplicateAdminMail(projectDir, 'links', 60 * 60)) {
-        mailer('contact@pronouns.page', 'linksWarning', { count: linksQueue });
+        mailer('technical@pronouns.page', 'linksWarning', { count: linksQueue });
     }
 
     const stats = [];
