@@ -1,8 +1,10 @@
 # The Gender Accelerationist Manifesto
 
-<small>2024-05-25 | [@andrea](/@andrea)</small>
+<small>2024-05-29 | [@andrea](/@andrea)</small>
 
 ![Cover of the book: split into a pink part on top and black on bottom, with a silhouette of a person carrying a machine gun over their head; title “Gender Accelerationist Manifesto” on top, and names of authors, Eme Flores & Vikky Storm, on the bottom](/img-local/blog/gender-accelerationist-manifesto.png)
+
+**Content warning:** mentions of violence, including sexual.
 
 I read something this week that made my brain very happy. It showed me a beautiful new perspective, a kind of unified theory of class struggle.
 I might not _entirely_ agree with its content, I'll get to that later, but oh my, do I need to share this gem with more people!
@@ -24,7 +26,7 @@ In this post I will introduce you to the content of the manifesto, but of course
 </a>
 
 So… What is gender _really_ about? The authors of the Manifesto claim that it's actually no different from our other social systems, like capitalism:
-it's also about **labour**.
+it's also about… **labour**.
 
 > Gender is produced primarily by the division of reproductive labor.
 > Reproductive labor is any labor that helps to produce the next generation, including sex, birth, childcare, and homemaking,
@@ -108,15 +110,17 @@ and appreciate how this simplification can be useful for understanding the world
 
 But anyways… Eme & Vikky continue on to cover their bases by addressing a concern that a lot of people
 probably have about their vision of the world: if I like being my gender, why would you take that away from me?
+Gender identity is _obviously_ important for many people, including trans people,
+and especially those who experience strong gender dysphoria (or euphoria).
 They explain that abandoning a system that produces the need to divide ourselves into genders
-will not remove anyone's identity – it will just make it optional as opposed to enforced.
+will not remove anyone's identity – **it will just make it optional as opposed to enforced**.
 
 I would say: imagine you end up living on a planet where you are provided with literally everything you could possibly need;
 the scarcity of resources doesn't limit you, you're free to do whatever you want without ever worrying about money again!
 Would you _really_ miss the concept of money in such a world?
 And in a world where you're free to be as feminine or masculine as you want, to be attracted to people of any body type,
 to be in a consensual relationship of any kind you want – would you _really_ miss the fact
-that your genitals were used to assign you a category that determines what you're allowed to wear,
+that your genitals at birth were used to assign you a category that determines what you're allowed to wear,
 how to behave and who you're allowed to be with? 
 
 Authors then proceed to a section titled “No Future” – and I'd like to simply quote it in full, because it's just beautiful
@@ -157,6 +161,8 @@ And well… I sure _hope_ they're wrong. Maybe it's hopefulness, maybe it's naï
 The far-right might be on the rise in the West, but we live in a vastly different world
 from the one in which Hitler or Mussolini came to power.
 The patriarchy might still be holding strong, but our liberation is looking more achievable than ever before.
+There are horrible atrocities happening in the world, but compared the violent history of our species,
+we're being surprisingly peaceful nowadays<sup>[[src]](https://ourworldindata.org/war-and-peace)</sup>.
 At the time of the Russian Revolution only one in three men and boys could read and write, and among women and girls it was one in eight<sup>[[src]](https://web.archive.org/web/20120313183610/http://www.russia.by/russia.by/print.php?subaction=showfull&id=1190296667&archive=&start_from=&ucat=22&)</sup>.
 Today we have magic rectangles in our pockets that give us access to all of humanity's knowledge, 
 that connect us to people across the world in real time, and that expose us to diverse people and opinions.
@@ -194,7 +200,9 @@ We need to be able to navigate and improve the system while it's still imposed o
 but if I'm wrong and this scary world isn't redeemable after all, then we do need to be ready for a revolution.
 
 Anyways… I'm sooooo glad that I stumbled upon this Manifesto – and I wish more people read it.
-Whether it inspires you to start a revolution or not, it will hopefully give you an amazing perspective on gender and queerness.
+Whether you share the authors' predictions for the future, or feel more optimistic about what's coming,
+whether it inspires you to start a revolution or not, 
+it will hopefully give you an amazing perspective on gender and queerness.
 In a way, the Manifesto glorifies transness – but not as in “transing the cis”, but: **empowering the trans**.
 We need to feel our power. We need to share a vision of a better world where the oppressive systems are history.
 Every little bit helps: the normalisation, the representation, the courage of going out on a street wearing something
