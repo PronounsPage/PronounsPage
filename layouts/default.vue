@@ -73,14 +73,8 @@ declare module 'vue/types/vue' {
 }
 
 export default dark.extend({
-    data(): { requiresLogin: boolean, testerPassword: string, testerPasswordCookie: string } {
+    data(): { testerPassword: string, testerPasswordCookie: string } {
         return {
-            requiresLogin: this.$config.locale !== '_' && (
-                !this.$locales[this.$config.locale] ||
-                    !this.$locales[this.$config.locale].published ||
-                    process.env.NODE_ENV === 'test' ||
-                    process.env.BASE_URL!.includes('test.pronouns.page')
-            ),
             testerPassword: '',
             testerPasswordCookie: this.$cookies.get(TESTER_PASSWORD_COOKIE_KEY),
         };
@@ -95,6 +89,9 @@ export default dark.extend({
             }
 
             return !!this.$config.ads?.enabled && process.env.NODE_ENV !== 'development';
+        },
+        requiresLogin(): boolean {
+            return process.env.ENV === 'test' || !this.$locales[this.$config.locale]?.published;
         },
         testerPasswordValid(): boolean {
             return !!this.testerPasswordCookie && md5(this.testerPasswordCookie) === TESTER_PASSWORD_HASH;
