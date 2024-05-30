@@ -9,6 +9,7 @@
 
 
 <script lang="ts">
+import type { PropType } from 'vue';
 import dark from '../plugins/dark.ts';
 import walsLanguages from '~/assets/languages.csv';
 import polygonsByLocale from '~/assets/map.json';
@@ -37,10 +38,22 @@ declare module 'leaflet' {
 }
 
 export default dark.extend({
+    props: {
+        highlightedLocale: { default: null, type: String as PropType<string | null> },
+    },
     data() {
         return {
             polygons: {} as Record<string, L.Polygon[]>,
         };
+    },
+    watch: {
+        highlightedLocale() {
+            for (const [locale, polygons] of Object.entries(this.polygons)) {
+                for (const polygon of polygons) {
+                    polygon.setStyle({ fillOpacity: locale === this.highlightedLocale ? 1 : 0.2 });
+                }
+            }
+        },
     },
     async mounted() {
         const { default: L } = await import('leaflet');
@@ -129,10 +142,10 @@ export default dark.extend({
                 }).addTo(map);
                 circle.bindTooltip(`<strong>${locale.name}</strong><br/>${clearUrl(locale.url)}`, { opacity: 1 });
                 circle.on('mouseover', () => {
-                    this.polygons[locale.code].map((polygon) => polygon.setStyle({ fillOpacity: 1 }));
+                    this.$emit('update', locale.code);
                 });
                 circle.on('mouseout', () => {
-                    this.polygons[locale.code].map((polygon) => polygon.setStyle({ fillOpacity: 0.2 }));
+                    this.$emit('update', null);
                 });
                 circle.on('click', () => {
                     window.open(locale.url);
