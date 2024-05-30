@@ -36,6 +36,7 @@ interface GeoJSONSubset {
     features: {
         properties: {
             shapeISO: string;
+            shapeName: string;
         }
         geometry: PolygonGeometry | MultiPolygonGeometry
     }[]
@@ -55,16 +56,18 @@ class CoordinatesFetcher {
     adm1: Record<string, string> = {};
     adm2: Record<string, string> = {};
     coordinatesByCode: Record<string, Record<string, MultiPolygon>> = {};
+    coordinatesByName: Record<string, Record<string, MultiPolygon>> = {};
 
-    async prime(codes: Record<string, Record<string, string[]>>) {
+    async prime(codes: Record<string, Record<string, (string | { level: 0 | 1 | 2, name: string })[]>>) {
         const neededLevelsByCountryCode: Record<string, Set<0 | 1 | 2>> = {};
         for (const a of Object.values(codes)) {
             for (const [countryCode, regionCodes] of Object.entries(a)) {
                 if (!Object.hasOwn(neededLevelsByCountryCode, countryCode)) {
                     neededLevelsByCountryCode[countryCode] = new Set();
                 }
-                for (const regionCode of regionCodes) {
-                    neededLevelsByCountryCode[countryCode].add(getLevel(regionCode));
+                for (const region of regionCodes) {
+                    const level = typeof region === 'string' ? getLevel(region) : region.level;
+                    neededLevelsByCountryCode[countryCode].add(level);
                 }
             }
         }
@@ -73,7 +76,7 @@ class CoordinatesFetcher {
         }));
     }
 
-    async getGeoJSONLink(code: string, level: number): Promise<string> {
+    async getGeoJSONLink(code: string, level: 0 | 1 | 2): Promise<string | undefined> {
         if (level === 0) {
             if (Object.keys(this.adm0).length === 0) {
                 this.adm0 = await getGeoJSONLinkByBoundaryISO(0);
@@ -92,14 +95,19 @@ class CoordinatesFetcher {
         }
     }
 
-    async fetchCoordinates(countryCode: string, level: 0 | 1 | 2 | 3) {
+    async fetchCoordinates(countryCode: string, level: 0 | 1 | 2) {
         const path = getFilePath(countryCode, level);
         if (!fs.existsSync(path)) {
-            const response = await fetch(await this.getGeoJSONLink(countryCode, level));
+            const geoJSONLink = await this.getGeoJSONLink(countryCode, level);
+            if (geoJSONLink === undefined) {
+                throw new Error(`Cannot find link to ${countryCode} ${level}`);
+            }
+            process.stdout.write(`fetching ${geoJSONLink}\n`);
+            const response = await fetch(geoJSONLink);
             await fs.promises.writeFile(path, await response.text());
         }
         const data = JSON.parse(await fs.promises.readFile(path, 'utf-8')) as GeoJSONSubset;
-        const entries = data.features.map((feature) => {
+        const polygons = data.features.map((feature) => {
             let coordinates;
             switch (feature.geometry.type) {
                 case 'Polygon':
@@ -111,29 +119,39 @@ class CoordinatesFetcher {
                 default:
                     throw new Error(`Unknown type ${countryCode}`);
             }
-            return [feature.properties.shapeISO, coordinates] as const;
+            return { coordinates, regionCode: feature.properties.shapeISO, name: feature.properties.shapeName } as const;
         });
         if (!Object.hasOwn(this.coordinatesByCode, countryCode)) {
             this.coordinatesByCode[countryCode] = {};
         }
-        for (const [regionCode, coordinates] of entries) {
+        if (!Object.hasOwn(this.coordinatesByName, countryCode)) {
+            this.coordinatesByName[countryCode] = {};
+        }
+        for (const { coordinates, regionCode, name } of polygons) {
             this.coordinatesByCode[countryCode][regionCode] = coordinates;
+            this.coordinatesByName[countryCode][name] = coordinates;
         }
     }
 
-    getCoordinates(countryCode: string, regionCode: string): MultiPolygon {
-        if (regionCode === 'ALL') {
-            regionCode = countryCode;
+    getCoordinates(countryCode: string, region: string | { level: number, name: string }): MultiPolygon {
+        if (region === 'ALL') {
+            region = countryCode;
         }
-        const coordinates = this.coordinatesByCode[countryCode][regionCode];
+        let coordinates;
+        if (typeof region === 'string') {
+            coordinates = this.coordinatesByCode[countryCode][region];
+        } else {
+            coordinates = this.coordinatesByName[countryCode][region.name];
+        }
         if (coordinates === undefined) {
-            throw new Error(`Cannot find ${countryCode} ${regionCode}`);
+            throw new Error(`Cannot find ${countryCode} ${region}`);
         }
         return coordinates;
     }
 }
 
 const round = (value: number): number => {
+    // retain only three decimal digits to reduce payload size
     const granularity = 100;
     return Math.round(value * granularity) / granularity;
 };
@@ -142,11 +160,11 @@ const transformCoordinate = (coordinate: [number, number]): [number, number] => 
     return [round(coordinate[1]), round(coordinate[0])];
 };
 
-const countCoordinates = (polygons: MultiPolygon): number => {
+/* const countCoordinates = (polygons: MultiPolygon): number => {
     return polygons.flatMap((polygon) => polygon).reduce((count, ring) => count + ring.length, 0);
-};
+};*/
 
-const makePolygons = (fetcher: CoordinatesFetcher, countryCode: string, regionCode: string): Polygon => {
+const makePolygons = (fetcher: CoordinatesFetcher, countryCode: string, regionCode: string | { level: number, name: string }): MultiPolygon => {
     const original = fetcher.getCoordinates(countryCode, regionCode);
     const transformed = original.map((polygon) => {
         return polygon.map((ring) => ring.map(transformCoordinate));
@@ -172,7 +190,7 @@ const makePolygons = (fetcher: CoordinatesFetcher, countryCode: string, regionCo
     return transformed;
 };
 
-const pointEquals = (pointA: [number, number] | undefined, pointB: [number, number] | undefined): boolean => {
+/* const pointEquals = (pointA: [number, number] | undefined, pointB: [number, number] | undefined): boolean => {
     return pointA !== undefined && pointB !== undefined && pointA[0] === pointB[0] && pointA[1] === pointB[1];
 };
 
@@ -199,13 +217,13 @@ const tryMergePolygons = (polygonA: [number, number][], polygonB: [number, numbe
                         k++;
                     }
                     console.log(`length ${k}`);
-                    /* console.log(`neighbors A: ${JSON.stringify(polygonA.slice(i - 2, i + 1))} ${JSON.stringify(polygonB.slice(j, j + 3))}`);
+                    console.log(`neighbors A: ${JSON.stringify(polygonA.slice(i - 2, i + 1))} ${JSON.stringify(polygonB.slice(j, j + 3))}`);
                     console.log(`neighbors B: ${JSON.stringify(polygonB.slice(j - k + 2, j - k + 1))} ${JSON.stringify(polygonA.slice(i + k - 1, i + k + 2))}`);
 
                     console.log(polygonA.slice(0, i));
                     console.log(polygonB.slice(j, polygonB.length));
                     console.log(polygonB.slice(j - k + 5, j - k));
-                    console.log(polygonA.slice(i + k - 1, i + k + 4));*/
+                    console.log(polygonA.slice(i + k - 1, i + k + 4));
                     return [
                         ...polygonA.slice(0, i),
                         ...polygonB.slice(j, polygonB.length),
@@ -216,7 +234,7 @@ const tryMergePolygons = (polygonA: [number, number][], polygonB: [number, numbe
             }
         }
     }
-};
+};*/
 
 /* const mergePolygons = (polygons: MultiPolygon): MultiPolygon=> {
     return union(polygons);
@@ -266,19 +284,35 @@ const tidyPolygon = (polygon: [number, number][]) => {
 };
  */
 
-const simplifyPolygon = (polygon: Polygon): Ring => {
-    const ring = polygon[0].map(([x, y]) => ({ x, y }));
-    const simplified = simplify(ring, 0.05);
-    return simplified.map(({ x, y }) => [x, y]);
+const isLargeEnough = (ring: Ring): boolean => {
+    const boundingBox = ring.reduce(({ minX, minY, maxX, maxY }, coordinate) => {
+        return {
+            minX: Math.min(minX, coordinate[0]),
+            minY: Math.min(minY, coordinate[1]),
+            maxX: Math.max(maxX, coordinate[0]),
+            maxY: Math.max(maxY, coordinate[1]),
+        };
+    }, { minX: Infinity, minY: Infinity, maxX: -Infinity, maxY: -Infinity });
+    return (boundingBox.maxX - boundingBox.minX) * (boundingBox.maxY - boundingBox.minY) >= 0.025;
 };
 
-const writePolygons = async (fetcher: CoordinatesFetcher, locales: Record<string, Record<string, string[]>>): Promise<void> => {
+const simplifyPolygon = (multiPolygon: MultiPolygon): Polygon => {
+    return multiPolygon
+        .map((polygon) => polygon[0])
+        .filter(isLargeEnough)
+        .map((ring) => {
+            const simplified = simplify(ring.map(([x, y]) => ({ x, y })), 0.05);
+            return simplified.map(({ x, y }) => [x, y]);
+        });
+};
+
+const writePolygons = async (fetcher: CoordinatesFetcher, locales: Record<string, Record<string, (string | { level: 0 | 1 | 2, name: string })[]>>): Promise<void> => {
     const entries = Object.entries(locales).map(([locale, codes]) => {
-        let polygons = Object.entries(codes)
+        const polygons = Object.entries(codes)
             .flatMap(([code, regions]) => regions.flatMap((region) => makePolygons(fetcher, code, region)));
-        polygons = polygonClipping.union(polygons).map(simplifyPolygon);
+        const rings = simplifyPolygon(polygonClipping.union(polygons));
         // polygons = polygonClipping.union(polygons).map(simplifyPolygon);
-        return [locale, polygons];
+        return [locale, rings];
     });
     fs.writeFileSync(`${__dirname}/../assets/map.json`, JSON.stringify(Object.fromEntries(entries)));
 };
@@ -288,7 +322,33 @@ const main = async (): Promise<void> => {
         fs.mkdirSync(`${__dirname}/../assets/geo/`);
     }
     const fetcher = new CoordinatesFetcher();
-    const codes = {
+    const codes: Record<string, Record<string, (string | { level: 0 | 1 | 2, name: string })[]>> = {
+        ar: {
+            ARE: ['ALL'],
+            BHR: ['ALL'],
+            COM: ['ALL'],
+            DJI: ['ALL'],
+            DZA: ['ALL'],
+            EGY: ['ALL'],
+            IRQ: ['ALL'],
+            ISR: ['ALL'],
+            JOR: ['ALL'],
+            KWT: ['ALL'],
+            LBN: ['ALL'],
+            LBY: ['ALL'],
+            MAR: ['ALL'],
+            MRT: ['ALL'],
+            OMN: ['ALL'],
+            PSE: ['ALL'],
+            QAT: ['ALL'],
+            SAU: ['ALL'],
+            SDN: ['ALL'],
+            SOM: ['ALL'],
+            SYR: ['ALL'],
+            TCD: ['ALL'],
+            TUN: ['ALL'],
+            YEM: ['ALL'],
+        },
         de: {
             AUT: ['ALL'],
             BEL: ['BE-WLG'],
@@ -298,29 +358,80 @@ const main = async (): Promise<void> => {
             CHE: ['CH-AG', 'CH-AR', 'CH-AI', 'CH-BL', 'CH-BS', 'CH-BE', 'CH-FR', 'CH-GL', 'CH-GR', 'CH-LU', 'CH-NW', 'CH-OW', 'CH-SG', 'CH-SH', 'CH-SO', 'CH-SZ', 'CH-TG', 'CH-UR', 'CH-VS', 'CH-ZG', 'CH-ZH'],
         },
         en: {
+            // TODO
             AUS: ['ALL'],
+            CAN: ['ALL'],
             GBR: ['ALL'],
             IRL: ['ALL'],
             USA: ['ALL'],
         },
         es: {
+            // TODO
             ESP: ['ALL'],
         },
+        et: {
+            EST: ['ALL'],
+        },
         fr: {
+            // TODO
             BEL: ['BRU', 'WAL'],
+            CAN: ['ALL'],
             CHE: ['CH-BE', 'CH-FR', 'CH-GE', 'CH-JU', 'CH-NE', 'CH-VS', 'CH-VD'],
             FRA: ['ALL'],
             LUX: ['ALL'],
+            TCD: ['ALL'],
+        },
+        ja: {
+            JPN: ['ALL'],
+            PLW: [{ level: 1, name: 'Angaur' }],
         },
         nl: {
             BEL: ['BRU', 'VLG'],
             NLD: ['ALL'],
+            SUR: ['ALL'],
+        },
+        no: {
+            NOR: ['ALL'],
         },
         pl: {
             POL: ['ALL'],
         },
+        pt: {
+            AGO: ['ALL'],
+            BRA: ['ALL'],
+            CHN: [{ level: 1, name: 'Macau Special Administrative Region' }],
+            CPV: ['ALL'],
+            GNB: ['ALL'],
+            GNQ: ['ALL'],
+            MOZ: ['ALL'],
+            PRT: ['ALL'],
+            STP: ['ALL'],
+            TLS: ['ALL'],
+        },
+        ro: {
+            MDA: ['ALL'],
+            ROU: ['ALL'],
+        },
+        sv: {
+            FIN: ['ALL'],
+            SWE: ['ALL'],
+        },
+        ua: {
+            // Moldova? Transnistria?
+            UKR: ['ALL'],
+        },
+        vi: {
+            VNM: ['ALL'],
+        },
+        zh: {
+            CHN: [{ level: 0, name: 'China' }],
+            // CXR: ['ALL'], Christmas Island
+            SGP: ['ALL'],
+            TWN: ['ALL'],
+        },
     };
     await fetcher.prime(codes);
+    await fetcher.fetchCoordinates('PLW', 1);
     await writePolygons(fetcher, codes);
 };
 
