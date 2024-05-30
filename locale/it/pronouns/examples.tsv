@@ -1,9 +1,9 @@
-singular	plural	isHonorific
-{'article} volontar{noun_i} è molto vantaggios{adjective}.	{'article} volontar{noun_i} sono molto vantaggios{adjective}.	FALSE
-Sono stanc{h}{adjective}, ma molto felice.	Siamo stanc{h}{adjective}, ma molto felice.	FALSE
-{'pronoun_n} è arrivat{past_participle}.	{'pronoun_n} sono arrivat{past_participle}	FALSE
-Sei stat{past_participle} a casa?	Siete stat{past_participle} a casa?	FALSE
-Ho visto {article_indefinite} ragazz{noun} bell{adjective}.		FALSE
-{'pronoun_n} canta a {possessive} amic{h}{noun}.	{'pronoun_n} cantano a {possessive} amic{h}{noun}.	FALSE
-{'pronoun_d} parlai per un'ora intera.		FALSE
-{'pronoun_a} vedo.		FALSE
+singular	plural
+{'article} volontar{noun_i} è molto vantaggios{adjective}.	{'article} volontar{noun_i} sono molto vantaggios{adjective}.
+Sono stanc{h}{adjective}, ma molto felice.	Siamo stanc{h}{adjective}, ma molto felice.
+{'pronoun_n} è arrivat{past_participle}.	{'pronoun_n} sono arrivat{past_participle}
+Sei stat{past_participle} a casa?	Siete stat{past_participle} a casa?
+Ho visto {article_indefinite} ragazz{noun} bell{adjective}.	
+{'pronoun_n} canta a {possessive} amic{h}{noun}.	{'pronoun_n} cantano a {possessive} amic{h}{noun}.
+{'pronoun_d} parlai per un'ora intera.	
+{'pronoun_a} vedo.	

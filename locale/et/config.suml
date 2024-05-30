@@ -7,7 +7,7 @@ pronouns:
     route: 'pronouns'
     default: 'tema'
     any: 'mistahes'
-    plurals: true
+    plurals: false
     honorifics: false
     generator:
         enabled: true

@@ -1,5 +1,5 @@
-singular	plural	isHonorific
-Jag tycker att {pronoun_nominative} är väldigt snäll.		FALSE
-Jag frågade {pronoun_object} om jag fick låna {possessive} penna.		FALSE
-{'pronoun_nominative} sa att huset är {possessive}.		FALSE
-{'pronoun_nominative} sa att {pronoun_nominative} hellre ville göra det själv.		FALSE
+singular
+Jag tycker att {pronoun_nominative} är väldigt snäll.
+Jag frågade {pronoun_object} om jag fick låna {possessive} penna.
+{'pronoun_nominative} sa att huset är {possessive}.
+{'pronoun_nominative} sa att {pronoun_nominative} hellre ville göra det själv.

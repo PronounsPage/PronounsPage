@@ -7,7 +7,7 @@ pronouns:
     route: 'pronouns'
     default: 'he'
     any: 'any'
-    plurals: true
+    plurals: false
     honorifics: false
     generator:
         enabled: true
