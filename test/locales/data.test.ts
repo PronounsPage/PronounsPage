@@ -1,11 +1,12 @@
 import { describe, expect, test } from '@jest/globals';
 
 import allLocales from '../../locale/locales.ts';
-import { loadTsv } from '../../src/tsv.js';
+import { loadTsv } from '../../src/tsv.ts';
 import { Example } from '../../src/classes.ts';
 import type { ExpectationResult } from 'expect';
 import { loadSumlFromBase } from '../../server/loader.ts';
 import type { Config } from '../../locale/config.ts';
+import type { PronounExamplesData, PronounsData } from '../../plugins/data';
 
 const __dirname = new URL('.', import.meta.url).pathname;
 
@@ -38,11 +39,11 @@ expect.extend({ toHaveValidMorphemes });
 describe.each(allLocales)('data files of $code', ({ code }) => {
     const config = loadSumlFromBase(`locale/${code}/config`) as Config;
 
-    const examples = loadTsv(`${__dirname}/../../locale/${code}/pronouns/examples.tsv`);
+    const examples = loadTsv<PronounExamplesData>(`${__dirname}/../../locale/${code}/pronouns/examples.tsv`);
 
     test('pronouns/pronouns.tsv match schema', async () => {
         const { default: MORPHEMES } = await import(`../../locale/${code}/pronouns/morphemes.js`);
-        const pronouns = loadTsv(`${__dirname}/../../locale/${code}/pronouns/pronouns.tsv`);
+        const pronouns = loadTsv<PronounsData<string[]>>(`${__dirname}/../../locale/${code}/pronouns/pronouns.tsv`);
         if (pronouns.length === 0) {
             return;
         }

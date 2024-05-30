@@ -12,6 +12,7 @@ import type { Plugin as PostcssPlugin } from 'postcss';
 import { buildList } from './src/helpers.ts';
 import buildLocaleList from './src/buildLocaleList.ts';
 import formatError from './src/error.js';
+import { tsvParseConfig } from './src/tsv.ts';
 import type { Config } from './locale/config.ts';
 import type { Translations } from './locale/translations.ts';
 
@@ -272,12 +273,7 @@ const nuxtConfig: NuxtConfig = {
             config.module!.rules.push({
                 test: /\.csv|\.tsv$/,
                 loader: 'csv-loader',
-                options: {
-                    dynamicTyping: true,
-                    header: true,
-                    skipEmptyLines: true,
-                    delimiter: '\t',
-                },
+                options: tsvParseConfig,
             });
             config.module!.rules.push({
                 test: /\.suml$/,
