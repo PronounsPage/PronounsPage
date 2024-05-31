@@ -91,7 +91,7 @@ export default dark.extend({
             return !!this.$config.ads?.enabled && process.env.NODE_ENV !== 'development';
         },
         requiresLogin(): boolean {
-            return process.env.ENV === 'test' || !this.$locales[this.$config.locale]?.published;
+            return process.env.ENV === 'test' || (this.$config.locale !== '_' && !this.$locales[this.$config.locale]?.published);
         },
         testerPasswordValid(): boolean {
             return !!this.testerPasswordCookie && md5(this.testerPasswordCookie) === TESTER_PASSWORD_HASH;
