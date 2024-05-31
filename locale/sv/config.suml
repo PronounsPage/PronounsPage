@@ -148,7 +148,7 @@ profile:
             values: ['vän', 'partner', 'pojkvän', 'flickvän', 'make', 'fru', 'pusskamrat', 'käresta', 'älskling']
         -
             header: ~
-            values: ['']
+            values: []
     flags:
         defaultPronoun: 'hen'
 
