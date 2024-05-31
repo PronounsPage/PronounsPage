@@ -14,6 +14,7 @@
                 </div>
             </a>
         </div>
+        <!--
         <template #below>
             <LanguageMap />
             <p class="small text-muted my-3">
@@ -23,6 +24,7 @@
                 <a href="https://wals.info/" target="_blank">The World Atlas of Language Structures</a>.
             </p>
         </template>
+        -->
     </Page>
 </template>
 
