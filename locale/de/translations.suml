@@ -1630,3 +1630,6 @@ supportBanners:
     gaza:
         header: >
             Die Sicherheit der israelischen und palästinensischen Bevölkerung sind untrennbar miteinander verbunden.
+        link: >
+            {https://www.humanrightscareers.com/issues/charities-helping-civilians-in-palestine/=Hier ist eine Liste
+            von vertrauenswürdigen Hilfsorganisationen, welche du unterstützen kannst.}
