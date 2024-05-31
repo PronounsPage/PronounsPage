@@ -35,8 +35,8 @@ const plugin: Plugin = ({ app, store }, inject) => {
         const tokens = (window.localStorage.getItem('account-tokens') || fallback || '').split('|').filter((x) => !!x);
         const accounts: Record<string, JwtPayload> = {};
         for (const token of tokens) {
-            const account = parseUserJwt(token) as JwtPayload;
-            if (account.username && account.authenticated) {
+            const account = parseUserJwt(token);
+            if (account !== null && typeof account !== 'string' && account.username && account.authenticated) {
                 accounts[account.username] = { token, account };
             }
         }
