@@ -378,7 +378,32 @@ links:
             icon: 'users'
             url: 'https://www.facebook.com/minas.offiziell'
             headline: 'MinaS – Verein für Menschen im nichtbinären und agender Spektrum'
-    academic: {}
+    academic:
+        generic:
+            name: ~
+            entries:
+                -
+                    icon: 'book'
+                    headline: 'Genderlinguistik: eine Einführung in Sprache, Gespräch und Geschlecht'
+                    extra: >
+                        – Helga Kotthoff, Damaris Nübling, Claudia Schmidt (2018). Narr Francke Attempto.
+                        ISBN: 978-3-8233-6913-4
+                -
+                    icon: 'book'
+                    headline: >
+                        Wie schreibe ich divers? Wie spreche ich gendergerecht?
+                        ein Praxis-Handbuch zu Gender und Sprache
+                    extra: >
+                        – Lann Hornscheidt, Ja’n Sammla (2021). w_orten & meer.
+                        ISBN: 978-3-945644-21-8
+                -
+                    icon: 'book'
+                    headline: >
+                        Genus und Geschlecht:
+                        zum Zusammenhang von grammatischer, biologischer und sozialer Kategorisierung
+                    extra: >
+                        – Damaris Nübling (2020). Akademie der Wissenschaften und der Literatur, Mainz.
+                        ISBN: 978-3-515-12679-3
     mediaGuests: []
     mediaMentions: []
     recommended:

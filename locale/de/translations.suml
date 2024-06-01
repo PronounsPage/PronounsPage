@@ -389,6 +389,8 @@ links:
     header: 'Links'
     headerLong: 'Extra Links'
     recommended: 'Wir empfehlen'
+    academic:
+        header: 'Fachliteratur'
 
     blog: 'Blog'
 
