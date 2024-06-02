@@ -194,11 +194,9 @@ faq:
                     Some people give multiple pronouns, eg. “{/he&she=he/she}” or “{/they&he=they/he}”.
                     That means they like all of those forms. Usually, the first one is the preferred one.
         who-uses-it:
-            question: 'Does anyone even use that?'
+            question: 'Ĉu iu ajn uzas tion?'
             answer:
-                - >
-                    Yes! Millions of enbies all around the world.
-                    Every pronoun listed here has someone that actually uses it in everyday life.
+                - 'Ja! Milionoj da neduumuloj tutmonde. Ĉiu pronomon montritan ĉi tie iu uzas en sia ĉiutaga vivo.'
         authority:
             question: 'Are those nonbinary pronouns approved by some kind of authority?'
             answer:
@@ -239,12 +237,12 @@ faq:
                     It makes us feel more comfortable, safe and welcome
                     {https://avris.it/blog/why-everyone-should-have-pronouns-in-their-bio=(more reasons here).}
         change:
-            question: 'Can I change my pronouns?'
+            question: 'Ĉu mi povas ŝanĝi miajn pronomojn?'
             answer:
                 - >
-                    Of course! Nobody is surprised when someone changes their views, style, hobbies…
-                    So why would it be strange that they discovered a part of their identity,
-                    stopped liking their name, discovered a label that fits them well, etc.?
+                    Certe! Neniu surpriziĝos kiam iu ŝanĝas siajn mondrigardon, stilon, hobiojn… Do kial estus strange se
+                    iu malkovras parton de sia identeco, komencas malŝati sian nomon, trovas la etikedon kiu bone
+                    priskribas rin ktp..?
         get-used-to:
             question: 'Is it strange that I can''t get used to <em>my own</em> new pronouns?'
             answer:
@@ -350,6 +348,7 @@ user:
     login:
         action: 'Ensaluti'
         userNotFound: 'Konto ne trovita.'
+        broken: 'Rompite 😢'
     code:
         invalid: 'Nevalida kodo.'
     account:
