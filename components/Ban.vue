@@ -37,7 +37,7 @@
                 <T>report.sent</T>
             </div>
         </section>
-        <section v-if="$isGranted('users') || !$isGranted('community')">
+        <section v-if="$isGranted('users') || $isGranted('community')">
             <div v-if="banSnapshot" class="my-3">
                 <a
                     href="#"
@@ -131,7 +131,7 @@
             </div>
             <AbuseReports v-if="abuseReports.length" :abuse-reports="abuseReports" allow-resolving />
         </section>
-        <section v-if="$isGranted('users') || !$isGranted('community')">
+        <section v-if="$isGranted('users') || $isGranted('community')">
             <a v-if="!showMessages" href="#" class="small" @click.prevent="showMessages = true">
                 <Icon v="comment-exclamation" />
                 Mod messages
@@ -179,7 +179,7 @@
                 </ul>
             </div>
         </section>
-        <section v-if="($isGranted('users') || !$isGranted('community')) && profile">
+        <section v-if="($isGranted('users') || $isGranted('community')) && profile">
             <a v-if="!showSensitive" href="#" class="small" @click.prevent="showSensitive = true">
                 <Icon v="engine-warning" />
                 Content warning
@@ -196,7 +196,7 @@
                 </button>
             </div>
         </section>
-        <ModerationRules v-if="$isGranted('users') || !$isGranted('community')" type="rulesUsers" class="mt-4" />
+        <ModerationRules v-if="$isGranted('users') || $isGranted('community')" type="rulesUsers" class="mt-4" />
         <div v-if="moderationQueueCaret === user.username" class="btn-group w-100">
             <button
                 class="btn btn-outline-primary"
