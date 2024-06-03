@@ -1,6 +1,7 @@
 <template>
     <span>
-        <span v-show="(!$isGranted('users') && !$isGranted('community')) || !hasSus" ref="original">
+        <!-- eslint-disable-next-line -->
+        <span v-show="!$isGranted('users') && !$isGranted('community') || !hasSus" ref="original">
             <slot ref="original"></slot>
         </span>
         <span v-show="($isGranted('users') || $isGranted('community')) && hasSus" ref="marked"></span>
