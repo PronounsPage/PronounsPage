@@ -274,7 +274,7 @@ const fetchBanProposals = async (db, userId) => {
 };
 
 router.get('/admin/ban-snapshot/:id', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted('users')) {
+    if (!req.isGranted('users') && !req.isGranted('community')) {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
@@ -288,7 +288,7 @@ router.get('/admin/ban-snapshot/:id', handleErrorAsync(async (req, res) => {
 }));
 
 router.get('/admin/ban-proposals', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted('users')) {
+    if (!req.isGranted('users') && !req.isGranted('community')) {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
@@ -306,7 +306,7 @@ router.get('/admin/ban-proposals', handleErrorAsync(async (req, res) => {
 }));
 
 router.get('/admin/ban-proposals/:username', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted('users')) {
+    if (!req.isGranted('users') && !req.isGranted('community')) {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
@@ -320,7 +320,7 @@ router.get('/admin/ban-proposals/:username', handleErrorAsync(async (req, res) =
 }));
 
 router.post('/admin/propose-ban/:username', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted('users')) {
+    if (!req.isGranted('users') && !req.isGranted('community')) {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
@@ -363,7 +363,7 @@ router.post('/admin/propose-ban/:username', handleErrorAsync(async (req, res) =>
 }));
 
 router.post('/admin/apply-ban/:username/:id', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted('users')) {
+    if (!req.isGranted('users') && !req.isGranted('community')) {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
@@ -422,7 +422,7 @@ router.post('/admin/apply-ban/:username/:id', handleErrorAsync(async (req, res) 
 }));
 
 router.get('/admin/reports', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted('users')) {
+    if (!req.isGranted('users') && !req.isGranted('community')) {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
@@ -442,7 +442,7 @@ router.get('/admin/reports', handleErrorAsync(async (req, res) => {
 }));
 
 router.get('/admin/reports/:id', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted('users')) {
+    if (!req.isGranted('users') && !req.isGranted('community')) {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
@@ -457,7 +457,7 @@ router.get('/admin/reports/:id', handleErrorAsync(async (req, res) => {
 }));
 
 router.post('/admin/reports/handle/:id', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted('users')) {
+    if (!req.isGranted('users') && !req.isGranted('community')) {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
@@ -484,7 +484,7 @@ const fetchModMessages = async (db, user) => {
 };
 
 router.post('/admin/mod-message/:username', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted('users')) {
+    if (!req.isGranted('users') && !req.isGranted('community')) {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
@@ -521,7 +521,7 @@ router.post('/admin/mod-message/:username', handleErrorAsync(async (req, res) =>
 }));
 
 router.get('/admin/mod-messages/:username', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted('users')) {
+    if (!req.isGranted('users') && !req.isGranted('community')) {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
@@ -535,7 +535,7 @@ router.get('/admin/mod-messages/:username', handleErrorAsync(async (req, res) =>
 }));
 
 router.post('/admin/overwrite-sensitive/:username', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted('users')) {
+    if (!req.isGranted('users') && !req.isGranted('community')) {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 

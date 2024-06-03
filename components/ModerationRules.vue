@@ -29,7 +29,7 @@ export default {
         };
     },
     async mounted() {
-        if (!this.$isGranted('users')) {
+        if (!this.$isGranted('users') && !this.$isGranted('community')) {
             return;
         }
         this.moderation = await this.$axios.$get('/admin/moderation');

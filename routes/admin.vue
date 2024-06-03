@@ -31,7 +31,7 @@
 
             <div class="row mb-4">
                 <AdminDashboardCard
-                    v-if="$isGranted('users')"
+                    v-if="$isGranted('users') || $isGranted('community')"
                     v-show="!filterAttention"
                     icon="users"
                     header="Users"
@@ -42,7 +42,7 @@
                     ]"
                 />
                 <AdminDashboardCard
-                    v-if="$isGranted('users')"
+                    v-if="$isGranted('users') || $isGranted('community')"
                     v-show="!filterAttention || stats._.bansPending"
                     icon="ban"
                     header="Pending bans"
@@ -52,7 +52,7 @@
                     ]"
                 />
                 <AdminDashboardCard
-                    v-if="$isGranted('users')"
+                    v-if="$isGranted('users') || $isGranted('community')"
                     v-show="!filterAttention || stats._.userReports"
                     icon="siren-on"
                     header="Abuse reports"
@@ -104,7 +104,7 @@
                 </AdminDashboardCard>
                 <AdminDashboardCard
                     v-show="!filterAttention"
-                    v-if="$isGranted('users')"
+                    v-if="$isGranted('users') || $isGranted('community')"
                     icon="user-secret"
                     header="@example"
                 >

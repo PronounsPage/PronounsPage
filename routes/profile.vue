@@ -1,6 +1,6 @@
 <template>
     <Page v-if="profile">
-        <section v-if="$isGranted('users') && user.bannedReason">
+        <section v-if="($isGranted('users') || $isGranted('community')) && user.bannedReason">
             <div class="alert alert-warning">
                 <p class="h4">
                     <Icon v="ban" />

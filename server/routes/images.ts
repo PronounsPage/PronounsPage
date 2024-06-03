@@ -121,7 +121,7 @@ router.get('/download/:filename*', handleErrorAsync(async (req, res) => {
 }));
 
 router.get('/downloads', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted('users')) {
+    if (!req.isGranted('users') && !req.isGranted('community')) {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 

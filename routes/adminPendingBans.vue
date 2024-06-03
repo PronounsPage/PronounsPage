@@ -1,6 +1,6 @@
 <template>
     <Page>
-        <NotFound v-if="!$isGranted('users')" />
+        <NotFound v-if="!$isGranted('users') && !$isGranted('community')" />
         <div v-else>
             <p>
                 <nuxt-link to="/admin">

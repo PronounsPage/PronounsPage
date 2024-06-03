@@ -425,7 +425,7 @@ const router = Router();
  */
 const fetchProfilesRoute = async (req, res, user) => {
     const isSelf = req.user && req.user.username === req.params.username;
-    const isAdmin = req.isGranted('users');
+    const isAdmin = req.isGranted('users') || req.isGranted('community');
     const opts = new ProfileOptions(req.query, req.locales);
 
     if (!user || user.bannedReason !== null && !isAdmin && !isSelf) {

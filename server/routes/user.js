@@ -759,7 +759,7 @@ router.get('/user/logout-universal', handleErrorAsync(async (req, res) => {
 
 const canImpersonate = (req) => {
     return req.isGranted('*') || req.isGranted('impersonate') ||
-        req.isGranted('users') && ['example@pronouns.page'].includes(req.params.email)
+        (req.isGranted('users') || req.isGranted('community')) && ['example@pronouns.page'].includes(req.params.email)
     ;
 };
 

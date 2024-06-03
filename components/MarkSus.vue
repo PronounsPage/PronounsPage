@@ -1,9 +1,10 @@
 <template>
     <span>
-        <span v-show="!$isGranted('users') || !hasSus" ref="original">
+        <!-- eslint-disable-next-line -->
+        <span v-show="!$isGranted('users') && !$isGranted('community') || !hasSus" ref="original">
             <slot ref="original"></slot>
         </span>
-        <span v-show="$isGranted('users') && hasSus" ref="marked"></span>
+        <span v-show="($isGranted('users') || $isGranted('community')) && hasSus" ref="marked"></span>
     </span>
 </template>
 
@@ -16,7 +17,7 @@ export default {
         };
     },
     async mounted() {
-        if (!this.$isGranted('users')) {
+        if (!this.$isGranted('users') && !this.$isGranted('community')) {
             return;
         }
         this.moderation = await this.$axios.$get('/admin/moderation');

@@ -37,7 +37,7 @@
                 <T>report.sent</T>
             </div>
         </section>
-        <section v-if="$isGranted('users')">
+        <section v-if="$isGranted('users') || $isGranted('community')">
             <div v-if="banSnapshot" class="my-3">
                 <a
                     href="#"
@@ -131,7 +131,7 @@
             </div>
             <AbuseReports v-if="abuseReports.length" :abuse-reports="abuseReports" allow-resolving />
         </section>
-        <section v-if="$isGranted('users')">
+        <section v-if="$isGranted('users') || $isGranted('community')">
             <a v-if="!showMessages" href="#" class="small" @click.prevent="showMessages = true">
                 <Icon v="comment-exclamation" />
                 Mod messages
@@ -179,7 +179,7 @@
                 </ul>
             </div>
         </section>
-        <section v-if="$isGranted('users') && profile">
+        <section v-if="($isGranted('users') || $isGranted('community')) && profile">
             <a v-if="!showSensitive" href="#" class="small" @click.prevent="showSensitive = true">
                 <Icon v="engine-warning" />
                 Content warning
@@ -196,7 +196,7 @@
                 </button>
             </div>
         </section>
-        <ModerationRules v-if="$isGranted('users')" type="rulesUsers" class="mt-4" />
+        <ModerationRules v-if="$isGranted('users') || $isGranted('community')" type="rulesUsers" class="mt-4" />
         <div v-if="moderationQueueCaret === user.username" class="btn-group w-100">
             <button
                 class="btn btn-outline-primary"
@@ -286,11 +286,11 @@ Unfortunately, I need to remove your account.
     },
     computed: {
         canApplyBan() {
-            return !this.isBanned && this.$isGranted('users') && (this.banProposals.length >= 2 || this.$isGranted('*'));
+            return !this.isBanned && (this.$isGranted('users') || this.$isGranted('community')) && (this.banProposals.length >= 2 || this.$isGranted('*'));
         },
     },
     async mounted() {
-        if (!this.$isGranted('users')) {
+        if (!this.$isGranted('users') && !this.$isGranted('community')) {
             return;
         }
         if (this.$isSafari()) {
