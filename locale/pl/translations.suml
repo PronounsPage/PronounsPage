@@ -1451,6 +1451,7 @@ user:
             invalid: 'Nieprawidłowy adres email.'
             taken: 'Ten adres jest zajęty.'
     logout: 'Wyloguj'
+    logoutAll: 'Wyloguj ze wszystkich kont'
     avatar:
         header: 'Avatar'
         change: 'Zmień avatar'
