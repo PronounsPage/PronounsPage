@@ -121,6 +121,14 @@ export const invalidateAuthenticator = async (db, id) => {
     `);
 };
 
+export const invalidateAuthenticatorsOfType = async (db, userId, type) => {
+    await db.get(SQL`UPDATE authenticators
+        SET validUntil = ${now()}
+        WHERE userId = ${userId}
+          AND type = ${type}
+    `);
+};
+
 const defaultUsername = async (db, email) => {
     const base = normalise(replaceExtension(email.substring(0, email.includes('@') ? email.indexOf('@') : email.length)
         .padEnd(4, '0')
@@ -638,9 +646,9 @@ router.get('/user/social/:provider', handleErrorAsync(async (req, res) => {
 
     const token = await issueAuthentication(req.db, dbUser, false, true);
 
-    if (auth) {
-        await invalidateAuthenticator(req.db, auth.id);
-    }
+    // invalidate older authenticators of the same type
+    await invalidateAuthenticatorsOfType(req.db, user.id, req.params.provider);
+
     if (!payload.avatarCopy && payload.avatar) {
         payload.avatarCopy = await copyAvatar(req.params.provider, payload.avatar);
     }
