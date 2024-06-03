@@ -156,7 +156,8 @@ nouns:
         another: 'Dien nog een woord in'
         moderation: 'Inzendingen zullen moeten worden goedgekeurd alvorens te worden gepubliceerd.'
 
-    template: 'Gebruik een sjabloon'
+    template:
+        header: 'Gebruik een sjabloon'
 
     masculine: 'mannelijk'
     masculineShort: 'mann.'

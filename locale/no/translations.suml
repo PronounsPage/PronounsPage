@@ -151,8 +151,9 @@ nouns:
         another: 'Legg til en annen'
         moderation: 'Bidrag må bli vurdert før de blir lagt ut.'
 
-    template: 'Bruk en mal'
-    root: 'Rot'
+    template:
+        header: 'Bruk en mal'
+        root: 'Rot'
 
     masculine: 'maskulin'
     masculineShort: 'mask.'

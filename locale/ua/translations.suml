@@ -188,8 +188,9 @@ nouns:
         another: 'Додати ще'
         moderation: 'Пропозиції мають бути схвалені перед публікацією.'
 
-    template: 'Використати шаблон'
-    root: 'Корінь'
+    template:
+        header: 'Використати шаблон'
+        root: 'Корінь'
 
     masculine: 'чоловічий'
     masculineShort: 'ч.'

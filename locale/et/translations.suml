@@ -142,8 +142,9 @@ nouns:
         another: 'Esita veel üks'
         moderation: 'Pakkumised kinnitatakse enne avaldamist moderaatori poolt.'
 
-    template: 'Kasuta malli'
-    root: 'Juur'
+    template:
+        header: 'Kasuta malli'
+        root: 'Juur'
 
     masculine: 'mehelik'
     masculineShort: 'meh.'

@@ -156,8 +156,9 @@ nouns:
         another: 'إرسال المزيد'
         moderation: 'يجب أن يتم الموافقة على التقديمات المطروحة قبل إتمام نشرها.'
 
-    template: 'استخدام نموذج'
-    root: 'الجذر'
+    template:
+        header: 'استخدام نموذج'
+        root: 'الجذر'
 
     masculine: 'مذكر'
     masculineShort: 'ذكري'

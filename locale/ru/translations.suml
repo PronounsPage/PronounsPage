@@ -183,8 +183,9 @@ nouns:
         another: 'Добавить ещё'
         moderation: 'Предложения должны быть одобрены перед публикацией.'
 
-    template: 'Использовать шаблон'
-    root: 'Корень'
+    template:
+        header: 'Использовать шаблон'
+        root: 'Корень'
 
     masculine: 'мужской'
     masculineShort: 'м.'

@@ -150,7 +150,8 @@ nouns:
 
     submit:
         moderation: '公開前に管理者による承認が必要です。'
-    template: 'テンプレートを使う'
+    template:
+        header: 'テンプレートを使う'
 
 community:
     header: 'コミュニティ'

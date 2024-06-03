@@ -161,8 +161,9 @@ nouns:
         another: 'Trimite încă unul'
         moderation: 'Contribuțiile trebuie să fie aprobate înainte de a apărea.'
 
-    template: 'Folosește un șablon'
-    root: 'Rădăcină'
+    template:
+        header: 'Folosește un șablon'
+        root: 'Rădăcină'
 
     masculine: 'masculin'
     masculineShort: 'masc.'

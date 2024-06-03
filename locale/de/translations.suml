@@ -177,8 +177,11 @@ nouns:
         another: 'Einen weiteren Eintrag einreichen'
         moderation: 'Einreichungen müssen erst genehmigt werden, bevor sie veröffentlicht werden.'
 
-    template: 'Eine Vorlage nutzen.'
-    root: 'Wurzel'
+    template:
+        header: 'Eine Vorlage nutzen'
+        root: 'Wurzel'
+        apply: 'Vorlage anwenden'
+        overwrite: 'Bist du sicher, dass du diese Vorlage anwenden möchtest? Sie ersetzt die vorherigen Eingaben'
 
     masculine: 'Maskulin'
     masculineShort: 'Mask.'

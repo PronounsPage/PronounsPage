@@ -147,8 +147,9 @@ nouns:
         another: 'Başka bir kelime gönder'
         moderation: 'Gönderimlerin yayınlanmadan önce onaylanması gerekecektir.'
 
-    template: 'Şablon kullan'
-    root: 'Kökü'
+    template:
+        header: 'Şablon kullan'
+        root: 'Kökü'
 
     masculine: 'maskülen'
     masculineShort: 'mask.'

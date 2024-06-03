@@ -159,7 +159,8 @@ nouns:
         another: 'Soumettre un autre mot'
         moderation: 'Les soumissions devront être approuvées avant d’être publiées.'
 
-    template: 'Utiliser un template'
+    template:
+        header: 'Utiliser un template'
 
     masculine: 'masculin'
     masculineShort: 'masc.'
