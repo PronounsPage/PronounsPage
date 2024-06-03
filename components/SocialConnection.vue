@@ -20,7 +20,7 @@
             <template v-if="providerOptions.instanceRequired">
                 <form
                     v-if="formShown"
-                    :action="providerOptions.redirectViaHome ? `${homeUrl}/api/user/social-redirect/${provider}/${$config.locale}` : `/api/connect/${provider}`"
+                    :action="buildSocialLoginConnectLink($config.locale, provider, providerOptions)"
                     class="input-group input-group-sm"
                 >
                     <input
@@ -42,7 +42,7 @@
             </template>
             <a
                 v-else
-                :href="providerOptions.redirectViaHome ? `${homeUrl}/api/user/social-redirect/${provider}/${$config.locale}` : `/api/connect/${provider}`"
+                :href="buildSocialLoginConnectLink($config.locale, provider, providerOptions)"
                 class="badge badge-lg bg-light text-dark border"
             >
                 <Icon v="link" />
@@ -60,7 +60,7 @@
             </span>
             <br class="d-md-none">
             <a
-                :href="(providerOptions.redirectViaHome ? `${homeUrl}/api/user/social-redirect/${provider}/${$config.locale}` : `/api/connect/${provider}`) + (providerOptions.instanceRequired ? `?instance=${connection.name.split('@').slice(-1)[0]}` : '')"
+                :href="buildSocialLoginConnectLink($config.locale, provider, providerOptions, connection.name.split('@').slice(-1)[0])"
                 class="badge badge-lg bg-light text-dark border"
             >
                 <Icon v="sync" />
@@ -76,7 +76,9 @@
 </template>
 
 <script>
-export default {
+import social from '../plugins/social.ts';
+
+export default social.extend({
     props: {
         provider: { required: true },
         providerOptions: { required: true },
@@ -85,7 +87,6 @@ export default {
     data() {
         return {
             disconnecting: false,
-            homeUrl: process.env.HOME_URL,
             formShown: false,
         };
     },
@@ -108,5 +109,5 @@ export default {
             await this.$alert(this.$t('user.login.brokenNotice'), 'warning');
         },
     },
-};
+});
 </script>

@@ -179,6 +179,16 @@
                         @{{ $user().username }}
                     </a>
 
+                    <a
+                        v-if="accounts && Object.keys(accounts).length > 1"
+                        href="#"
+                        class="btn btn-outline-danger"
+                        @click.prevent="logoutAll"
+                    >
+                        <Icon v="sign-out" />
+                        <T>user.logoutAll</T>
+                    </a>
+
                     <a href="#" class="btn btn-outline-danger" @click.prevent="deleteAccount">
                         <Icon v="trash-alt" />
                         <T>user.deleteAccount</T>
@@ -412,6 +422,10 @@ export default {
             this.logoutInProgress = true;
             setTimeout(this.doLogout, 3000);
         },
+        logoutAll() {
+            window.localStorage.removeItem('account-tokens');
+            this.logout();
+        },
         doLogout() {
             this.$removeToken();
             this.logoutInProgress = false;
@@ -456,6 +470,7 @@ export default {
     computed: {
         ...mapState([
             'user',
+            'accounts',
         ]),
         canChangeEmail() {
             return this.email && this.captchaToken;

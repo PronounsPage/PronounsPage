@@ -608,6 +608,7 @@ user:
             invalid: 'Invalid email address.'
             taken: 'This address is taken.'
     logout: 'Log out'
+    logoutAll: 'Log out from all accounts'
     avatar:
         header: 'Avatar'
         change: 'Change your avatar'

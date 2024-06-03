@@ -69,7 +69,9 @@
 </template>
 
 <script>
-export default {
+import social from '../plugins/social.ts';
+
+export default social.extend({
     props: {
         provider: { required: true },
         options: { required: true },
@@ -82,11 +84,11 @@ export default {
     },
     computed: {
         link() {
-            if (this.options.redirectViaHome) {
-                return `${this.homeUrl}/api/user/social-redirect/${this.provider}/${this.$config.locale}`;
-            } else {
-                return `/api/connect/${this.provider}`;
-            }
+            return this.buildSocialLoginConnectLink(
+                this.$config.locale,
+                this.provider,
+                this.options,
+            );
         },
     },
     methods: {
@@ -103,5 +105,5 @@ export default {
             window.location.href = this.link;
         },
     },
-};
+});
 </script>
