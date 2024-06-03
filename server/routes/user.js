@@ -604,6 +604,9 @@ router.post('/user/:id/set-roles', handleErrorAsync(async (req, res) => {
 router.get('/user/social-redirect/:provider/:locale', handleErrorAsync(async (req, res) => {
     assert(req.locales.hasOwnProperty(req.params.locale));
     req.session.socialRedirect = req.params.locale;
+    if (req.query.token) {
+        res.cookie('token', req.query.token, longtimeCookieSetting);
+    }
     return res.redirect(`/api/connect/${req.params.provider}?${new URLSearchParams({
         instance: req.query.instance || undefined,
     })}`);
