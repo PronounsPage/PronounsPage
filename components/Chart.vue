@@ -49,6 +49,7 @@ export default {
                     ? this.accumulate(Object.values(data))
                     : Object.values(data),
                 fill: false,
+                backgroundColor: colour,
                 borderColor: colour,
             };
         },
