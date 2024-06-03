@@ -6,7 +6,7 @@ export default Vue.extend({
             locale: string,
             provider: string,
             providerOptions: Record<string, any>,
-            instance: string | null = null
+            instance: string | null = null,
         ): string {
             const url = providerOptions.redirectViaHome
                 ? new URL(`/api/user/social-redirect/${provider}/${locale}`, process.env.HOME_URL)

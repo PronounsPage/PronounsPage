@@ -179,10 +179,12 @@
                         @{{ $user().username }}
                     </a>
 
-                    <a v-if="accounts && Object.keys(accounts).length > 1"
-                       href="#"
-                       class="btn btn-outline-danger"
-                       @click.prevent="logoutAll">
+                    <a
+                        v-if="accounts && Object.keys(accounts).length > 1"
+                        href="#"
+                        class="btn btn-outline-danger"
+                        @click.prevent="logoutAll"
+                    >
                         <Icon v="sign-out" />
                         <T>user.logoutAll</T>
                     </a>
