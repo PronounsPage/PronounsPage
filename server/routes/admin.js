@@ -78,7 +78,7 @@ router.get('/admin/list/footer', handleErrorAsync(async (req, res) => {
 }));
 
 router.get('/admin/users', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted('users')) {
+    if (!req.isGranted('users') && !req.isGranted('community')) {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
@@ -216,7 +216,7 @@ router.get('/admin/stats-public', handleErrorAsync(async (req, res) => {
 }));
 
 router.get('/admin/stats/users-chart/:locale', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted('users')) {
+    if (!req.isGranted('users') && !req.isGranted('community')) {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
