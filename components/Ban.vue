@@ -286,7 +286,7 @@ Unfortunately, I need to remove your account.
     },
     computed: {
         canApplyBan() {
-            return !this.isBanned && (this.$isGranted('users') || $isGranted('community')) && (this.banProposals.length >= 2 || this.$isGranted('*'));
+            return !this.isBanned && (this.$isGranted('users') || this.$isGranted('community')) && (this.banProposals.length >= 2 || this.$isGranted('*'));
         },
     },
     async mounted() {
