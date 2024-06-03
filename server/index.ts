@@ -108,6 +108,11 @@ export class LazyDatabase implements Database {
         return Sentry.startSpan(this.buildSpanOptions(sql), () => this.db!.get(sql, ...args));
     }
 
+    async each<T = unknown>(sql: SQLQuery, callback: (err: unknown, row: T) => void): Promise<number> {
+        await this.init();
+        return Sentry.startSpan(this.buildSpanOptions(sql), () => this.db!.each(sql, callback));
+    }
+
     async all<T = unknown>(sql: SQLQuery, ...args: unknown[]): Promise<T[]> {
         await this.init();
         return Sentry.startSpan(this.buildSpanOptions(sql), () => this.db!.all(sql, ...args));

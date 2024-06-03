@@ -6,6 +6,7 @@ const __dirname = new URL('.', import.meta.url).pathname;
 export type SQLQuery = sqlite.ISqlite.SqlType;
 export interface Database {
     get<T = unknown>(sql: SQLQuery, ...args: unknown[]): Promise<T | undefined>;
+    each<T = unknown>(sql: SQLQuery, callback: (err: unknown, row: T) => void): Promise<number>;
     all<T = unknown>(sql: SQLQuery, ...args: unknown[]): Promise<T[]>;
     close(): Promise<void>;
 }

@@ -224,10 +224,10 @@ router.get('/admin/stats/users-chart/:locale', handleErrorAsync(async (req, res)
         .padStart(2, '0')}`;
 
     const stats = {};
-    for (const { id, users } of await req.db.all(SQL`SELECT id, users FROM stats WHERE locale = ${req.params.locale} ORDER BY id ASC`)) {
+    await req.db.each(SQL`SELECT id, users FROM stats WHERE locale = ${req.params.locale} ORDER BY id ASC`, (_err, { id, users }) => {
         const date = formatDate(new Date(decodeTime(id)));
         stats[date] = users; // overwrite with the latest one for the day
-    }
+    });
 
     const incrementsChart = {};
     let prevUsers = null;
