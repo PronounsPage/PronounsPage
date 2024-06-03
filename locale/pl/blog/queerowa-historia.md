@@ -50,6 +50,11 @@ Jest wreszcie Jan – i zagubienie jego ojca, ponieważ Jan przyszedł na świat
 
 Interpłciowość oczywiście nie jest oczywiście niebinarnością, natomiast niezwykłe są zapisy z „Summa decretorum” – pokazujące, że ma znaczenie, czy dana osoba żyje jak mężczyzna czy jak kobieta. O ileż to bardziej postępowe niż okaleczanie interpłciowych dzieci po narodzeniu, by na siłę wpasować je w określoną płeć, z którym spotykamy się dziś! (Prawami osób interpłciowych zajmuje się [Fundacja Interakcja](https://www.interakcja.org.pl/o-nas/).)
 
+{gallery={
+    "/img-local/blog/summa-artis-notariae.png": "! Pierwsza strona „Summa artis notariae” Rolandusa Passagerii",
+}}
+
+
 Niebinarności może natomiast dotyczyć zapis z XIII wieku, w którym dowiadujemy się o osobach, które są „hermafrodytami doskonałymi”. Oczywiście mogą to być osoby, które były po prostu biseksualne, ale istnienie pomiędzy płciami lub poza płcią mogło dotyczyć też innej strony ich tożsamości. Biskup sprowadzał tę kwestię do korzystania z konkretnego zestawu genitaliów, więc nie dowiemy się, jak żyły te osoby – i jak żyłyby, gdyby mogły robić to po swojemu.
 
 Przeprowadzając [wywiad z Anną Brzezińską](https://niestatystyczny.pl/2024/04/15/literatura-powinna-byc-przygoda-radoscia-i-intelektualnym-wyzwaniem-wywiad-z-anna-brzezinska-autorka-mgly/) po premierze książki „Mgła”, zapytałom o jej działalność publicystyczną. 
