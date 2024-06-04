@@ -1275,14 +1275,24 @@ calendar:
         mspec_gay_week: 'Semana da Visibilidade dos Gays do Espectro Multissexual'
         spring_testing_week: 'Semana Europeia do Teste de HIV/VIH na Primavera'
         autumn_testing_week: 'Semana Europeia do Teste de HIV/VIH no Outono'
+        sex_worker_day: 'Dia Internacional des Trabalhadores do Sexo'
+        equal_pay_day: 'Dia de Conscientização sobre Igualdade Salarial LGBTQIA+'
+        sex_worker_pride: 'Orgulho des Trabalhadores do Sexo'
+        sex_worker_rights_day: 'Dia Internacional dos Direitos des Trabalhadores do Sexo'
+        sex_worker_violence_day: 'Dia Internacional pelo Fim da Violência Contra Trabalhadores do Sexo'
         omnisexual_omniromantic_day: 'Dia do Orgulho Omnissexual e Omniromântico'
         omnisexual_awareness_day: 'Dia da Consciência Omnissexual'
+        hiv_is_not_a_crime: 'Dia do HIV Não É Um Crime'
+        trans_flag_day: 'Dia da Bandeira Trans'
         alan_turing_day: 'Dia de Alan Turing'
         nonbinary_kids_day: 'Dia da Visibilidade de Crianças e Adolescentes Não-Bináries'
         masc_lesbian_week: 'Semana da Visibilidade e Consciência de Lésbicas Masculinas'
         masc_lesbian_day: 'Dia da Visibilidade e Consciência de Lésbicas Masculinas'
+        trans_history_month: 'Mês da História Trans'
         transition_week: 'Semana da Transição'
+        bi_creators_day: 'Dia dos Criadores Bissexuais'
         wrath_month: 'Mês da Ira Queer'
+        lesbian_aunts_day: 'Dia das Tias Lésbicas'
         aplatonic_visibility_day: 'Dia da Visibilidade Aplatônica'
         aromantic_visibility_day: 'Dia da Visibilidade Arromântica'
         nonmonogamy_visibility_day: '{https://www.dayofvisibility.com/=Dia da Visibilidade para a Não-monogamia}'
@@ -1307,3 +1317,6 @@ supportBanners:
         link: '{https://supportukrainenow.org/translate-and-share-this/portuguese=Aqui você pode saber como ajudar o povo ucraniano também.}'
     gaza:
         header: 'Nós condenamos os crimes de guerra israelenses na Faixa de Gaza. '
+        link: >
+            {https://www.humanrightscareers.com/issues/charities-helping-civilians-in-palestine/=Encontre aqui uma lista
+            de instituições de caridade confiáveis que você pode apoiar.}
