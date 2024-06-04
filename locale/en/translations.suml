@@ -783,14 +783,14 @@ user:
             action: 'Change email'
             invalid: 'Invalid email address.'
             taken: 'This address is taken.'
-    logout: 'Log out'
+    logout: 'Log out @%username%'
     logoutAll: 'Log out from all accounts'
     avatar:
         header: 'Avatar'
         change: 'Change your avatar'
         failed: 'Please reconnect your social media to fix the missing avatar.'
         social: 'You can also copy an avatar from your connected social media accounts – just click on it in the list below.'
-    deleteAccount: 'Delete account'
+    deleteAccount: 'Delete account @%username%'
     deleteAccountConfirm: 'Are you sure you want to remove your account? This will be irreversible!'
     socialConnection:
         header: 'Login methods'

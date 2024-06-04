@@ -422,11 +422,11 @@ user:
             action: 'Trokar adreso de posta'
             invalid: 'Adreso de posta enfirmo.'
             taken: 'Este adreso ya esta en uzo.'
-    logout: 'Salir'
+    logout: 'Salir @%username%'
     avatar:
         header: 'Avatar'
         change: 'Trokar'
-    deleteAccount: 'Kitar kuento'
+    deleteAccount: 'Kitar kuento @%username%'
     deleteAccountConfirm: 'Konfirmas ke keres kitar tu kuento? Esto va ser irreversible!'
     socialConnection:
         list: 'Koneksiones de redes sosyalas'

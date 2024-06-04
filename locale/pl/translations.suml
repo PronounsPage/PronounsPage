@@ -1451,14 +1451,14 @@ user:
             action: 'Zmień email'
             invalid: 'Nieprawidłowy adres email.'
             taken: 'Ten adres jest zajęty.'
-    logout: 'Wyloguj'
+    logout: 'Wyloguj @%username%'
     logoutAll: 'Wyloguj ze wszystkich kont'
     avatar:
         header: 'Avatar'
         change: 'Zmień avatar'
         failed: 'Odśwież połączenie z social media, by naprawić brakujący avatar.'
         social: 'Możesz też przekopiować avatar z połączonego konta – po prostu kliknij na niego na liście socialek poniżej.'
-    deleteAccount: 'Usuń konto'
+    deleteAccount: 'Usuń konto @%username%'
     deleteAccountConfirm: 'Czy na pewno chcesz usunąć swoje konto? Ta operacja jest nieodwracalna!'
     socialConnection:
         header: 'Metody logowania'

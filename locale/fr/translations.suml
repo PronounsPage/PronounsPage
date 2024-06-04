@@ -485,11 +485,11 @@ user:
             action: 'Changer d''email'
             invalid: 'Adresse mail invalide.'
             taken: 'Cette adresse est déjà utilisée.'
-    logout: 'Se déconnecter'
+    logout: 'Se déconnecter @%username%'
     avatar:
         header: 'Avatar'
         change: 'Changer'
-    deleteAccount: 'Supprimer votre compte'
+    deleteAccount: 'Supprimer votre compte @%username%'
     deleteAccountConfirm: 'Êtes-vous sûr·e de vouloir supprimer votre compte ? Cette action est irréversible.'
     socialConnection:
         list: 'Connexions aux réseaux sociaux'

@@ -457,12 +457,12 @@ user:
             action: 'メールアドレスを変更'
             invalid: '無効なメールアドレス'
             taken: 'このメールアドレスは利用できません。'
-    logout: 'ログアウト'
+    logout: 'ログアウト @%username%'
     avatar:
         header: 'プロフィール写真'
         change: '変更'
         failed: 'プロフィール画像のエラーを修正するにはソーシャルメディアを再接続してください。'
-    deleteAccount: 'アカウントを削除'
+    deleteAccount: 'アカウントを削除 @%username%'
     deleteAccountConfirm: 'アカウトを削除してもよろしいですか？これは元に戻すことができません！'
     socialConnection:
         list: 'ソーシャルメディアの接続'

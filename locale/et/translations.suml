@@ -510,12 +510,12 @@ user:
             taken: 'See aadress on võetud.'
     accountSwitch:
         add: 'Lisa konto'
-    logout: 'Logi välja'
+    logout: 'Logi välja @%username%'
     avatar:
         header: 'Avatar'
         change: 'Muuda teenuses'
         failed: 'Puuduva profiilipildi parandamiseks palun taasühenda sotsiaalmeedia.'
-    deleteAccount: 'Kustuta konto'
+    deleteAccount: 'Kustuta konto @%username%'
     deleteAccountConfirm: 'Kas soovid kindlasti oma konto kustutada? Seda ei saa tagasi võtta!'
     socialConnection:
         header: 'Sisselogimismeetodid'

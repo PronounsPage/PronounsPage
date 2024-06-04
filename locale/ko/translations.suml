@@ -524,12 +524,12 @@ user:
             invalid: '잘못된 이메일 주소.'
             taken: '이 주소는 이미 가졌습니다.'
         admin: '관리자'
-    logout: '로그 아웃'
+    logout: '로그 아웃 @%username%'
     avatar:
         header: '아바타'
         change: '변하기'
         failed: '누락된 아바타를 수정하려면 소셜 미디어를 다시 연결해 주세요.'
-    deleteAccount: '어카운트 삭제'
+    deleteAccount: '어카운트 삭제 @%username%'
     deleteAccountConfirm: '어카운트을 삭제하고 싶습니까? 이것은 되돌릴 수 없습니다!'
     socialConnection:
         list: '소셜 미디어 연결'

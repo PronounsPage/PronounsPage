@@ -649,7 +649,7 @@ user:
             action: 'Змінити' # TODO more explicitly "Change email"
             invalid: 'Невірна адреса електронної пошти.'
             taken: 'Адреса цієї електронної пошти вже зайнята.'
-    logout: 'Вихід'
+    logout: 'Вихід @%username%'
     qr:
         download: 'Завантажити QR код'
         header: 'QR код'
@@ -657,7 +657,7 @@ user:
         header: 'Світлина профиля'
         change: 'Змінити'
         failed: 'Будь ласка повторно підключіть вашу соціальну мережу щоб полагодити відсутній аватар.'
-    deleteAccount: 'Видалити акаунт'
+    deleteAccount: 'Видалити акаунт @%username%'
     deleteAccountConfirm: 'Ви впевнені, що хочите видатили Ваш акаунт? Це не можна буде скасувати!'
     socialConnection:
         list: 'Прив’язати до соціальних мереж'
