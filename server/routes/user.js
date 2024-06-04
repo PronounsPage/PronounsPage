@@ -650,7 +650,7 @@ router.get('/user/social/:provider', handleErrorAsync(async (req, res) => {
     const token = await issueAuthentication(req.db, dbUser, false, true);
 
     // invalidate older authenticators of the same type
-    await invalidateAuthenticatorsOfType(req.db, user.id, req.params.provider);
+    await invalidateAuthenticatorsOfType(req.db, dbUser.id, req.params.provider);
 
     if (!payload.avatarCopy && payload.avatar) {
         payload.avatarCopy = await copyAvatar(req.params.provider, payload.avatar);
