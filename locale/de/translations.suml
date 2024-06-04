@@ -557,6 +557,7 @@ user:
             invalid: 'Ungültige Mailadresse.'
             taken: 'Diese Mailadresse ist vergeben.'
     logout: 'Ausloggen'
+    logoutAll: 'von allen Accounts ausloggen'
     avatar:
         header: 'Avatar'
         change: 'Ändern'
