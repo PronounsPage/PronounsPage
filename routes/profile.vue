@@ -47,9 +47,14 @@
             </div>
         </div>
 
-        <AdPlaceholder :phkey="['content-0', 'content-mobile-0']" />
+        <Separator icon="heart" />
+        <section>
+            <ShopifyEmbed />
+        </section>
 
         <CardsBanner />
+
+        <AdPlaceholder :phkey="['content-0', 'content-mobile-0']" />
 
         <template #aside-left>
             <ProfileShare :user="user" class="d-none d-xxl-block" :main-pronoun="mainPronoun" />
@@ -224,8 +229,6 @@
 
         <template #below>
             <Ban :user="user" :profile="profile" />
-            <Separator icon="heart" />
-            <Support />
             <div class="text-center my-4 small">
                 <AccessibilitySettings />
             </div>
