@@ -1,0 +1,50 @@
+<template>
+    <section v-show="products">
+        <div class="row columnist-wall" ref="columnist">
+            <div v-for="product in products" class="col-6 col-md-3 pb-3 columnist-column">
+                <a :href="product.onlineStoreUrl" target="_blank" rel="noopener" class="card hover-shadow text-decoration-none">
+                    <img :src="product.images[0].src" :alt="product.title" class="card-img-top">
+                    <div class="card-footer text-center small">
+                        {{ product.title }}
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="text-center">
+            <a href="https://shop.pronouns.page" target="_blank" rel="noopener" class="btn btn-primary">
+                <Icon v="shopping-bag" />
+                shop.pronouns.page
+            </a>
+        </div>
+    </section>
+</template>
+
+<script>
+import Columnist from 'avris-columnist';
+
+export default {
+    data() {
+        return {
+            products: undefined,
+        }
+    },
+    async mounted() {
+        await this.$loadScript('shopify', 'https://sdks.shopifycdn.com/js-buy-sdk/v2/latest/index.umd.min.js');
+
+        const client = ShopifyBuy.buildClient({
+            domain: 'shop.pronouns.page',
+            storefrontAccessToken: process.env.SHOPIFY_STOREFRONT_TOKEN,
+        });
+
+        client.product.fetchAll().then(products => {
+            this.products = products
+                .filter(product => product.availableForSale)
+                .sort(() => 0.5 - Math.random())
+                .slice(0, 4);
+        });
+
+        const columnist = new Columnist(this.$el.querySelector('.columnist-wall'));
+        columnist.start();
+    }
+}
+</script>

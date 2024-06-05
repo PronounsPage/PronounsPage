@@ -331,6 +331,7 @@ const nuxtConfig: NuxtConfig = {
         PLAUSIBLE_API_HOST: process.env.PLAUSIBLE_API_HOST!,
         HEARTBEAT_LINK: process.env.HEARTBEAT_LINK!,
         VERSION: version!,
+        SHOPIFY_STOREFRONT_TOKEN: process.env.SHOPIFY_STOREFRONT_TOKEN ?? '',
     },
     serverMiddleware: [
         '~/server/no-ssr.ts',

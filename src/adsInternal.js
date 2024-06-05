@@ -53,23 +53,23 @@ export const adsInternal = [
     //     display: 'd-block d-md-none',
     //     alt: 'We offer training and workshops for companies and organisations.',
     // },
-    {
-        enabled: true,
-        locale: null,
-        image: 'merch-1.png',
-        placeholders: ['content-0', 'content-mobile-0'],
-        link: 'https://shop.pronouns.page',
-        alt: 'Show off your pride and support the project – shop.pronouns.page',
-    },
-    {
-        enabled: true,
-        locale: null,
-        image: 'merch-1.png',
-        placeholders: ['header'],
-        link: 'https://shop.pronouns.page',
-        alt: 'Show off your pride and support the project – shop.pronouns.page',
-        chance: 0.1,
-    },
+    // {
+    //     enabled: true,
+    //     locale: null,
+    //     image: 'merch-1.png',
+    //     placeholders: ['content-0', 'content-mobile-0'],
+    //     link: 'https://shop.pronouns.page',
+    //     alt: 'Show off your pride and support the project – shop.pronouns.page',
+    // },
+    // {
+    //     enabled: true,
+    //     locale: null,
+    //     image: 'merch-1.png',
+    //     placeholders: ['header'],
+    //     link: 'https://shop.pronouns.page',
+    //     alt: 'Show off your pride and support the project – shop.pronouns.page',
+    //     chance: 0.1,
+    // },
 ];
 
 export default (locale) => {

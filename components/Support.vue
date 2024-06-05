@@ -1,5 +1,11 @@
 <template>
-    <AdPlaceholder phkey="content-footer" />
+    <div>
+        <AdPlaceholder phkey="content-footer" />
+        <section>
+            <ShopifyEmbed />
+        </section>
+    </div>
+
     <!--
     <section>
         <h3>
