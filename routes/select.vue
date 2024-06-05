@@ -14,7 +14,7 @@
                     <Icon v="filter" />
                 </span>
                 <input ref="filter" v-model="filter" class="form-control" autofocus :placeholder="$t('crud.filterLong')">
-                <button v-if="filter" class="btn btn-outline-danger" @click="filter = ''; $refs.filter.focus()">
+                <button v-if="filter" class="btn btn-outline-danger" @click="filter = ''; $tRefs.filter?.focus()">
                     <Icon v="times" />
                 </button>
             </div>
@@ -38,6 +38,10 @@
 <script lang="ts">
 import type { LocaleDescription } from '~/locale/locales.ts';
 
+interface Refs {
+    filter: HTMLInputElement | undefined;
+}
+
 export default {
     data() {
         return {
@@ -45,15 +49,21 @@ export default {
             suggestedLocales: {} as Record<string, LocaleDescription>,
         };
     },
+    computed: {
+        $tRefs(): Refs {
+            return this.$refs as unknown as Refs;
+        },
+    },
     mounted() {
-        const browserLocales = window.navigator.languages || [window.navigator.language || window.navigator.userLanguage];
+        const browserLocales = window.navigator.languages || [window.navigator.language || (window.navigator as any).userLanguage];
 
         const supportedLocaleCodes = browserLocales
             .map((code) => code.includes('-') ? code.split('-')[0] : code)
             .filter((code) => this.$locales.hasOwnProperty(code));
 
         this.suggestedLocales = Object.fromEntries(
-            new Set([...supportedLocaleCodes]).map((code: string) => [code, this.$locales[code]]),
+            Array.from(new Set(supportedLocaleCodes))
+                .map((code: string) => [code, this.$locales[code]]),
         );
     },
 };
