@@ -574,6 +574,7 @@ user:
             invalid: 'Dirección de correo inválida.'
             taken: 'Esta dirección ya está en uso.'
     logout: 'Cerrar sesión @%username%'
+    logoutAll: 'Cerrar sesión en todas las cuentas'
     avatar:
         header: 'Avatar'
         change: 'Cambiar'
