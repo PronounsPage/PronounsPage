@@ -1,18 +1,32 @@
 <template>
     <Page>
+        <section>
+            <div class="input-group mb-3 bg-white">
+                <span class="input-group-text">
+                    <Icon v="filter" />
+                </span>
+                <input ref="filter" v-model="filter" class="form-control" autofocus :placeholder="$t('crud.filterLong')">
+                <button v-if="filter" class="btn btn-outline-danger" @click="filter = ''; $refs.filter.focus()">
+                    <Icon v="times" />
+                </button>
+            </div>
+        </section>
+
         <div class="list-group d-flex flex-wrap flex-row my-4">
-            <a
-                v-for="(options, locale) in $locales"
-                :key="locale"
-                :href="options.url"
-                class="list-group-item list-group-item-action list-group-item-hoverable w-md-50"
-            >
-                <div class="h3">
-                    <LocaleIcon :locale="options" class="mx-2" />
-                    {{ options.name }}
-                    <small v-if="options.extra" class="text-muted">({{ options.extra }})</small>
-                </div>
-            </a>
+            <template v-for="(options, locale) in $locales">
+                <a
+                    v-if="filter === '' || options.matches(filter)"
+                    :key="locale"
+                    :href="options.url"
+                    class="list-group-item list-group-item-action list-group-item-hoverable w-md-50"
+                >
+                    <div class="h3">
+                        <LocaleIcon :locale="options" class="mx-2" />
+                        {{ options.name }}
+                        <small v-if="options.extra" class="text-muted">({{ options.extra }})</small>
+                    </div>
+                </a>
+            </template>
         </div>
         <!--
         <template #below>
@@ -28,8 +42,16 @@
     </Page>
 </template>
 
-<script setup lang="ts">
+<script lang="ts">
+export default {
+    data() {
+        return {
+            filter: '',
+        };
+    },
+};
 </script>
+
 <style lang="scss" scoped>
     @import "assets/variables";
 
