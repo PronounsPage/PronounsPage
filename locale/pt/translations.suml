@@ -1314,7 +1314,7 @@ calendar:
 supportBanners:
     ukraine:
         header: 'Nós estamos com a Ucrânia.'
-        link: {https://supportukrainenow.org/translate-and-share-this/portuguese=Saiba como ajudar o povo ucraniano também.}
+        link: '{https://supportukrainenow.org/translate-and-share-this/portuguese=Saiba como ajudar o povo ucraniano também.}'
     gaza:
         header: 'Nós condenamos os crimes de guerra israelenses na Faixa de Gaza. '
         link: >
