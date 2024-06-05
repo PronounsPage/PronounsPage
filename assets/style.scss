@@ -239,8 +239,8 @@ form[disabled] {
 .list-group-item-hoverable {
     &:hover {
         color: $primary;
-        border-inline-start: 3px solid $primary;
-        padding-inline-start: calc(#{$list-group-item-padding-x} - 2px);
+        border-inline-start: 3px solid $primary !important;
+        padding-inline-start: calc(#{$list-group-item-padding-x} - 2px) !important;
     }
 }
 .list-group-item-active {
