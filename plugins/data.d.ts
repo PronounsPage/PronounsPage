@@ -22,6 +22,15 @@ export interface PronounExamplesData {
     isHonorific?: boolean;
 }
 
+export interface NounTemplatesData {
+    masc: string;
+    fem: string;
+    neutr: string;
+    mascPl: string;
+    femPl: string;
+    neutrPl: string;
+}
+
 declare namespace Data {
     declare module '*/config.suml' {
         declare const config: Config;
@@ -40,6 +49,11 @@ declare namespace Data {
 
     declare module '*/pronouns/examples.tsv' {
         declare const data: PronounExamplesData[];
+        export default data;
+    }
+
+    declare module '*/nouns/nounTemplates.tsv' {
+        declare const data: NounTemplatesData[];
         export default data;
     }
 
