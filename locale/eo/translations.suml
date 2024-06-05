@@ -363,10 +363,10 @@ user:
             action: 'Ŝanĝi' # TODO more explicitly "Change email"
             invalid: 'Nevalida retpoŝtadreso.'
             taken: 'La retpoŝtadreso jam estas uzata.'
-    logout: 'Elsaluti'
+    logout: 'Elsaluti @%username%'
     avatar:
         change: 'Ŝanĝi'
-    deleteAccount: 'Forigi la konton'
+    deleteAccount: 'Forigi la konton @%username%'
     deleteAccountConfirm: 'Ĉu vi certas, ke vi volas forigi vian konton? Vi ne povos malfari ĉi tion!'
     qr:
         header: 'QR-kodo'

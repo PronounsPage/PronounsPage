@@ -535,7 +535,7 @@ user:
             action: 'Mude o endreço de e-mail'
             invalid: 'Endereço de e-mail inválido.'
             taken: 'Este endereço já está em uso.'
-    logout: 'Sair'
+    logout: 'Sair @%username%'
     avatar:
         header: 'Avatar'
         change: 'Alterar avatar:'
@@ -543,7 +543,7 @@ user:
         social: >
             Você também pode copiar ume avatar de suas contas de mídia social conectadas – basta clicar nelu na lista
             abaixo.
-    deleteAccount: 'Excluir'
+    deleteAccount: 'Excluir @%username%'
     deleteAccountConfirm: 'Confirma que quer eliminar a conta? Isso será irreversível!'
     socialConnection:
         header: 'Métodos de Acesso'

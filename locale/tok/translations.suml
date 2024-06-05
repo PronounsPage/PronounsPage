@@ -199,11 +199,11 @@ user:
         changeEmail:
             header: 'ilo Email la nimi sina'
             action: 'o ante e nimi pi ilo Email'
-    logout: 'o weka tan ilo'
+    logout: 'o weka tan ilo @%username%'
     avatar:
         header: 'sitelen'
         change: 'o ante e sitelen'
-    deleteAccount: 'o moli e sijelo mi'
+    deleteAccount: 'o moli e sijelo mi @%username%'
     socialConnection:
         list: 'sijelo sina pi ilo ante'
         connect: 'o pana e ni'

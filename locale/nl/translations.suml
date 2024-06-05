@@ -454,11 +454,11 @@ user:
             action: 'E-mail wijzigen'
             invalid: 'Ongeldig e-mailadres.'
             taken: 'Dit adres is al in gebruik.'
-    logout: 'Uitloggen'
+    logout: 'Uitloggen @%username%'
     avatar:
         header: 'Avatar'
         change: 'Verander'
-    deleteAccount: 'Verwijder je account'
+    deleteAccount: 'Verwijder je account @%username%'
     deleteAccountConfirm: 'Weet je zeker dat je jouw account wil verwijderen? Dit is onomkeerbaar!'
     socialConnection:
         list: 'Sociale media-verbindingen'

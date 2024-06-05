@@ -432,12 +432,12 @@ user:
             action: '更改電郵地址'
             invalid: '無效電子郵件'
             taken: '這個電子郵件已被使用。'
-    logout: '登出'
+    logout: '登出 @%username%'
     avatar:
         header: '頭像'
         change: '更改'
         failed: '請重新連接社交媒體以還原頭像。'
-    deleteAccount: '刪除帳戶'
+    deleteAccount: '刪除帳戶 @%username%'
     deleteAccountConfirm: '確定要刪除您的帳戶嗎？這是不可逆轉的！'
     socialConnection:
         list: '社交媒體'

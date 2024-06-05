@@ -675,12 +675,12 @@ user:
             invalid: 'Indirizzo e-mail invalido.'
             taken: 'Questa e-mail è già in uso'
         admin: 'Admin'
-    logout: 'Disconnettiti'
+    logout: 'Disconnettiti @%username%'
     avatar:
         header: 'Avatar'
         change: 'Cambia'
         failed: 'Se il tuo avatar è mancante, riconnetti i tuoi account social.'
-    deleteAccount: 'Elimina Account'
+    deleteAccount: 'Elimina Account @%username%'
     deleteAccountConfirm: 'Sei sicurx di voler eliminare l’account? Questa azione è irreversibile!'
     socialConnection:
         list: 'Collegamenti social media'

@@ -464,12 +464,12 @@ user:
             action: 'Endre e-post'
             invalid: 'Ugyldig e-postaddresse.'
             taken: 'Denne adressen er tatt.'
-    logout: 'Logg ut'
+    logout: 'Logg ut @%username%'
     avatar:
         header: 'Avatar'
         change: 'Endre'
         failed: 'Vennligst koble til denne applikasjonen på nytt for å fikse avataren.'
-    deleteAccount: 'Slett bruker'
+    deleteAccount: 'Slett bruker @%username%'
     deleteAccountConfirm: 'Er du sikker på at du vil slette brukeren din? Dette kan du ikke angre på!'
     socialConnection:
         list: 'Sosiale medie-lenker'

@@ -571,12 +571,12 @@ user:
             action: 'Thay đổi email'
             invalid: 'Email không hợp lệ.'
             taken: 'Địa chỉ này đã được sử dụng.'
-    logout: 'Đăng xuất'
+    logout: 'Đăng xuất @%username%'
     avatar:
         header: 'Ảnh đại diện'
         change: 'Thay đổi'
         failed: 'Vui lòng kết nối lại với mạng xã hội của bạn để sửa lại hình đại diện bị mất.'
-    deleteAccount: 'Xóa tài khoản'
+    deleteAccount: 'Xóa tài khoản @%username%'
     deleteAccountConfirm: 'Bạn có chắc chắn muốn xóa tài khoản của mình không? Thao tác này sẽ không thể được hủy.'
     socialConnection:
         list: 'Kết nối mạng xã hội'

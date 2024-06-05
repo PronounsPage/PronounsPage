@@ -533,7 +533,7 @@ user:
             action: 'Ändra e-postadress'
             invalid: 'Ogiltig e-postadress.'
             taken: 'Den här e-postadressen är tagen.'
-    logout: 'Logga ut'
+    logout: 'Logga ut @%username%'
     avatar:
         header: 'Avatar'
         change: 'Ändra'
@@ -541,7 +541,7 @@ user:
         social: >
             Du kan också kopiera en avatar från dina anslutna sociala medier – det gäller bara att klicka på den i den
             följande listan.
-    deleteAccount: 'Radera konto'
+    deleteAccount: 'Radera konto @%username%'
     deleteAccountConfirm: 'Är du säker på att du vill ta bort ditt konto? Detta kommer att vara permanent!'
     socialConnection:
         header: 'Inloggningsmetoder'

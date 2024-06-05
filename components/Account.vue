@@ -175,8 +175,7 @@
                 <section class="mt-5">
                     <a href="#" class="btn btn-outline-danger" @click.prevent="logout">
                         <Icon v="sign-out" />
-                        <T>user.logout</T>
-                        @{{ $user().username }}
+                        <T :params="{ username: $user().username }">user.logout</T>
                     </a>
 
                     <a
@@ -191,8 +190,7 @@
 
                     <a href="#" class="btn btn-outline-danger" @click.prevent="deleteAccount">
                         <Icon v="trash-alt" />
-                        <T>user.deleteAccount</T>
-                        @{{ $user().username }}
+                        <T :params="{ username: $user().username }">user.deleteAccount</T>
                     </a>
 
                     <a v-if="impersonationActive" href="#" class="btn btn-outline-primary" @click.prevent="stopImpersonation">

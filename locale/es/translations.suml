@@ -573,7 +573,7 @@ user:
             action: 'Cambiar dirección de correo'
             invalid: 'Dirección de correo inválida.'
             taken: 'Esta dirección ya está en uso.'
-    logout: 'Cerrar sesión'
+    logout: 'Cerrar sesión @%username%'
     avatar:
         header: 'Avatar'
         change: 'Cambiar'
@@ -581,7 +581,7 @@ user:
         social: >
             También puedes copiar un avatar de tus cuentas de redes sociales conectadas - sólo haz click en él en la
             siguiente lista.
-    deleteAccount: 'Eliminar cuenta'
+    deleteAccount: 'Eliminar cuenta @%username%'
     deleteAccountConfirm: '¿Confirmas que quieres eliminar tu cuenta? ¡Esto será irreversible!'
     socialConnection:
         list: 'Conexiones de redes sociales'

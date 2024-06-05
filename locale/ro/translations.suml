@@ -714,12 +714,12 @@ user:
             action: 'Schimbă emailul'
             invalid: 'Adresa de email nu este validă.'
             taken: 'Această adresă de email este deja folosită.'
-    logout: 'Deconectează-te'
+    logout: 'Deconectează-te @%username%'
     avatar:
         header: 'Avatar'
         change: 'Schimbă'
         failed: 'Te rog reconectează-ți contul de social media pentru a-ți repara avatarul.'
-    deleteAccount: 'Șterge-ți contul'
+    deleteAccount: 'Șterge-ți contul @%username%'
     deleteAccountConfirm: 'Ești sigurix că dorești să îți ștergi contul definitiv? Această acțiune este ireversibilă!'
     socialConnection:
         list: 'Conexiuni cu rețele de socializare'

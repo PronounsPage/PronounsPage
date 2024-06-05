@@ -393,12 +393,12 @@ user:
             action: 'Değiştirme'
             invalid: 'Geçersiz e-posta adresi.'
             taken: 'Bu e-posta adresi alınmış.'
-    logout: 'Çıkış yap'
+    logout: 'Çıkış yap @%username%'
     avatar:
         header: 'Avatar'
         change: 'Değiştir'
         failed: 'Eksik avatarı düzeltmek için lütfen sosyal medyanızı yeniden bağlayın.'
-    deleteAccount: 'Hesabı sil'
+    deleteAccount: 'Hesabı sil @%username%'
     deleteAccountConfirm: 'Hesabını kaldırmak istediğinden emin misin? Bunun geri dönüşü olmayacak!'
     socialConnection:
         list: 'Sosyal medya bağlantıları'
