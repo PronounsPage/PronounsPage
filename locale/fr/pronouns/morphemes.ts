@@ -7,4 +7,4 @@ export default [
     'inflection_x',
     'inflection_e',
     'inflection_n',
-];
+] as const;

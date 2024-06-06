@@ -6,4 +6,4 @@ export default [
     'article_n',
     'article_d',
     'article_a',
-];
+] as const;

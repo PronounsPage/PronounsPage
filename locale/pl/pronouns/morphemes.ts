@@ -27,4 +27,4 @@ export default [
     'verb_go',
     'verb_o',
     'honorific',
-];
+] as const;

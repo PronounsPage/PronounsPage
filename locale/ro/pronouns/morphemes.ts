@@ -4,4 +4,4 @@ export default [
     'strengthening',
     'first_article',
     'second_article',
-];
+] as const;

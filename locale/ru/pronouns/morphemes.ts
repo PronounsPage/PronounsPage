@@ -13,4 +13,4 @@ export default [
     'adjective',
     'possessive',
     'definitive',
-];
+] as const;

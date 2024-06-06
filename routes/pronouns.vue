@@ -280,7 +280,7 @@ import Vue from 'vue';
 import { examples, pronouns, pronounLibrary } from '../src/data.ts';
 import { ExampleCategory, ExamplePart, Pronoun } from '../src/classes.ts';
 import Compressor from '../src/compressor.js';
-import MORPHEMES from '../data/pronouns/morphemes.js';
+import MORPHEMES from '../data/pronouns/morphemes.ts';
 import { mapState } from 'vuex';
 import Suggested from '../data/pronouns/Suggested.vue';
 import type { PronounLibrary, Example } from '../src/classes.ts';

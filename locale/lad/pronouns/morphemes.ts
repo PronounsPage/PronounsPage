@@ -9,4 +9,4 @@ export default [
     'plural_direct_object_pronoun',
     'inflection',
     'inflection_l',
-];
+] as const;

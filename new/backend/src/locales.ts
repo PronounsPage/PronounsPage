@@ -369,7 +369,7 @@ export class Locale {
             text: "data:image/svg+xml," + encodeURIComponent(logoSource.text),
         };
 
-        this._morphemes = (await this.importFile(["pronouns/morphemes.js"]))
+        this._morphemes = (await this.importFile(["pronouns/morphemes.ts"]))
             .default as string[];
         this._pronouns = [];
         this._pronounsByAlias = {};

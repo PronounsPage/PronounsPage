@@ -4,4 +4,4 @@ export default [
     'pronominal_poss',
     'predicative_poss',
     'dative',
-];
+] as const;

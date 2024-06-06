@@ -10,4 +10,4 @@ export default [
     'adjective',
     'past_participle',
     'h',
-];
+] as const;

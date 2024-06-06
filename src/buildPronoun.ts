@@ -1,9 +1,10 @@
 import { Pronoun } from './classes.ts';
 import Compressor from './compressor.js';
 import { buildDict, isEmoji, unescapeControlSymbols } from './helpers.ts';
-import MORPHEMES from '../data/pronouns/morphemes.js';
+import MORPHEMES from '../data/pronouns/morphemes.ts';
 import type { Config, NullPronounsConfig } from '../locale/config.ts';
 import type { Translator } from './translator.js';
+import type { PronounData } from '../locale/data.ts';
 
 export const addAliasesToPronouns = (pronouns: Record<string, Pronoun>): Record<string, Pronoun> => {
     const pronounsWithAliases: Record<string, Pronoun> = {};
@@ -274,7 +275,7 @@ export const buildPronoun = (
 
 export const parsePronouns = (
     config: Config,
-    pronounsRaw: Record<string, any>[],
+    pronounsRaw: PronounData<string>[],
 ): Record<string, Pronoun> => {
     return buildDict(function* () {
         for (const t of pronounsRaw) {

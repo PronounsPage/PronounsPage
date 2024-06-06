@@ -1,5 +1,5 @@
 import { buildDict, buildList, capitalise, escapeControlSymbols, escapePronunciationString } from './helpers.ts';
-import MORPHEMES from '../data/pronouns/morphemes.js';
+import MORPHEMES from '../data/pronouns/morphemes.ts';
 import type { Translator } from './translator.js';
 import type { Config } from '../locale/config.ts';
 
@@ -388,7 +388,7 @@ export class Pronoun {
     pronounceable: boolean;
     thirdForm: string | null;
     smallForm: string | null;
-    sourcesInfo: Record<keyof any, string> | null;
+    sourcesInfo: string | null;
     hidden: boolean;
     static DESCRIPTION_MAXLENGTH = 64;
 
@@ -405,7 +405,7 @@ export class Pronoun {
         pronounceable: boolean = true,
         thirdForm: string | null = null,
         smallForm: string | null = null,
-        sourcesInfo = null,
+        sourcesInfo: string | null = null,
         hidden: boolean = false,
     ) {
         this.config = config;
@@ -437,7 +437,7 @@ export class Pronoun {
     nameOptions(): string[] {
         const options: Set<string> = new Set();
         const optionsN = (this.morphemes[MORPHEMES[0]] || '').split('&');
-        if (MORPHEMES.length === 1) {
+        if (MORPHEMES.length as number === 1) {
             return optionsN;
         }
         const optionsG: string[] = (this.morphemes[MORPHEMES[1]] || '').split('&');

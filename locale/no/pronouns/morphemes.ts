@@ -1,5 +1,6 @@
 export default [
-    'pronoun_nominative',
+    'pronoun_subject',
     'pronoun_object',
     'possessive',
-];
+    'reflexive',
+] as const;

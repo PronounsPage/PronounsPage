@@ -16,7 +16,7 @@ const translations = {
 const translator = new Translator(translations, translations, []);
 
 // workaround to be independent of the current selected locale
-jest.unstable_mockModule('../data/pronouns/morphemes.js', () => {
+jest.unstable_mockModule('../data/pronouns/morphemes.ts', () => {
     return {
         default: ['pronoun_subject', 'pronoun_object', 'possessive_determiner', 'possessive_pronoun', 'reflexive'],
     };

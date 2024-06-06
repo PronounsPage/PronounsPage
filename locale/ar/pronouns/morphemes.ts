@@ -11,4 +11,4 @@ export default [
     'future',
     'order',
     'noun_end',
-];
+] as const;
