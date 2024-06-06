@@ -20,12 +20,14 @@
 </template>
 
 <script lang="ts">
+import Vue from 'vue';
+import type { PropType } from 'vue';
 import type { LocaleDescription } from '~/locale/locales.ts';
 
-export default {
+export default Vue.extend({
     props: {
-        locales: { required: true, type: Object as () => Record<string, LocaleDescription> },
+        locales: { required: true, type: Object as PropType<Record<string, LocaleDescription>> },
         filter: { default: '', type: String },
     },
-};
+});
 </script>

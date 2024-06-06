@@ -36,13 +36,14 @@
 </template>
 
 <script lang="ts">
+import Vue from 'vue';
 import type { LocaleDescription } from '~/locale/locales.ts';
 
 interface Refs {
     filter: HTMLInputElement | undefined;
 }
 
-export default {
+export default Vue.extend({
     data() {
         return {
             filter: '',
@@ -66,7 +67,7 @@ export default {
                 .map((code: string) => [code, this.$locales[code]]),
         );
     },
-};
+});
 </script>
 
 <style lang="scss" scoped>
