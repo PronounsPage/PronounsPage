@@ -226,6 +226,7 @@ nouns:
     submit: true
     templates:
         enabled: true
+        filter: true
     subroutes:
         - 'neutratywy'
         - 'dukatywy'

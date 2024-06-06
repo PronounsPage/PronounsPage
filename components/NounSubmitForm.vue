@@ -91,9 +91,36 @@
                         <T>nouns.template.header</T>
                     </a>
                     <div class="card-body">
-                        <T>nouns.template.root</T><T>quotation.colon</T>
-                        <input v-model="templateBase" class="form-control form-control-sm d-inline-block w-auto" autofocus>
-                        <NounTemplatesTable :template-base="templateBase">
+                        <div class="input-group mb-3 bg-white">
+                            <span class="input-group-text">
+                                <Icon v="scroll-old" />
+                            </span>
+                            <input
+                                v-model="templateBase"
+                                class="form-control form-control-sm border-primary"
+                                autofocus
+                                :placeholder="$t('nouns.template.root')"
+                            >
+                            <template v-if="$config.nouns.templates.filter">
+                                <span class="input-group-text">
+                                    <Icon v="filter" />
+                                </span>
+                                <input
+                                    ref="templateFilter"
+                                    v-model="templateFilter"
+                                    class="form-control form-control-sm border-primary"
+                                    :placeholder="$t('crud.filterLong')"
+                                >
+                                <button
+                                    v-if="templateFilter"
+                                    class="btn btn-sm btn-outline-danger"
+                                    @click="templateFilter = ''; $tRefs.templateFilter?.focus()"
+                                >
+                                    <Icon v="times" />
+                                </button>
+                            </template>
+                        </div>
+                        <NounTemplatesTable :template-base="templateBase" :filter="templateFilter">
                             <template #buttons="{ template }">
                                 <li>
                                     <button
@@ -144,6 +171,10 @@ import { abbreviations } from '../src/data.ts';
 import type { Noun, MinimalNoun } from '../src/classes.ts';
 import type { Config } from '../locale/config.ts';
 
+interface Refs {
+    templateFilter: HTMLInputElement | undefined;
+}
+
 const emptyForm = (config: Config): MinimalNoun => {
     return {
         masc: [''],
@@ -164,9 +195,15 @@ export default Vue.extend({
             submitting: false,
             afterSubmit: false,
             templateBase: '',
+            templateFilter: '',
             templateVisible: false,
             abbreviations,
         };
+    },
+    computed: {
+        $tRefs(): Refs {
+            return this.$refs as unknown as Refs;
+        },
     },
     methods: {
         async applyTemplate(template: MinimalNoun): Promise<void> {
