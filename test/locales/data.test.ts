@@ -108,6 +108,6 @@ describe.each(allLocales)('data files of $code', ({ code }) => {
         expect(actual).toEqual(required);
     });
     test('nouns/nounTemplates.tsv contains templates when templates are enabled', () => {
-        expect(nounTemplates.length > 0).toBe(config.nouns.templates);
+        expect(nounTemplates.length > 0).toBe(config.nouns.templates?.enabled);
     });
 });

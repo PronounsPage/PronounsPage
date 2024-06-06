@@ -224,7 +224,8 @@ nouns:
     pluralsRequired: true
     declension: true
     submit: true
-    templates: true
+    templates:
+        enabled: true
     subroutes:
         - 'neutratywy'
         - 'dukatywy'

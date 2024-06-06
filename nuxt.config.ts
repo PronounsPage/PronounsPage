@@ -363,6 +363,12 @@ const nuxtConfig: NuxtConfig = {
                         component: resolve(__dirname, `data/nouns/${subroute}.vue`),
                     });
                 }
+                if (config.nouns.templates.enabled && config.nouns.templates.route) {
+                    routes.push({
+                        path: `/${encodeURIComponent(config.nouns.templates.route)}`,
+                        component: resolve(__dirname, 'routes/nounTemplates.vue'),
+                    });
+                }
             }
 
             if (config.inclusive.enabled) {

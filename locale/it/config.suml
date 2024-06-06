@@ -118,7 +118,8 @@ nouns:
     pluralsRequired: false
     declension: false
     submit: true
-    templates: false
+    templates:
+        enabled: false
 
 community:
     route: 'Terminologia'
