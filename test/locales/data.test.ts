@@ -2,7 +2,7 @@ import { describe, expect, test } from '@jest/globals';
 
 import allLocales from '../../locale/locales.ts';
 import { loadTsv } from '../../src/tsv.ts';
-import { Example } from '../../src/classes.ts';
+import { Example, gendersWithNumerus } from '../../src/classes.ts';
 import type { ExpectationResult } from 'expect';
 import { loadSumlFromBase } from '../../server/loader.ts';
 import type { Config } from '../../locale/config.ts';
@@ -109,5 +109,12 @@ describe.each(allLocales)('data files of $code', ({ code }) => {
     });
     test('nouns/nounTemplates.tsv contains templates when templates are enabled', () => {
         expect(nounTemplates.length > 0).toBe(config.nouns.templates?.enabled);
+    });
+    test('nouns/nounTemplates.tsv have exactly one hyphen as placeholder for root', () => {
+        for (const template of nounTemplates) {
+            for (const genderWithNumerus of gendersWithNumerus) {
+                expect(template[genderWithNumerus]).toMatch(/^(?:[^-]*-[^-]*(?:\/|$))+/);
+            }
+        }
     });
 });
