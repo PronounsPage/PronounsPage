@@ -8,7 +8,7 @@ pronouns:
     default: '그'
     any: 'any'
     plurals: true
-    honorifics: false
+    honorifics: true
     generator:
         enabled: true
         slashes: true

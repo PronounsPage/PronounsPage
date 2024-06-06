@@ -7,7 +7,7 @@ pronouns:
     route: 'danh-xưng'
     default: 'anh'
     any: 'bất-kì'
-    plurals: true
+    plurals: false
     honorifics: false
     generator:
         enabled: true

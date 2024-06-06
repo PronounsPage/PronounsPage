@@ -7,7 +7,7 @@ pronouns:
     route: '三人称代名詞'
     default: '彼'
     any: 'いずれ'
-    plurals: true
+    plurals: false
     honorifics: false
     generator:
         enabled: true

@@ -4,7 +4,7 @@ import { createCanvas, loadImage } from 'canvas';
 import { loadSuml, loadSumlFromBase } from '../loader.ts';
 import avatar from '../avatar.ts';
 import { buildPronoun, parsePronouns } from '../../src/buildPronoun.ts';
-import { loadTsv } from '../../src/tsv.js';
+import { loadTsv } from '../../src/tsv.ts';
 import { handleErrorAsync } from '../../src/helpers.ts';
 import { Translator } from '../../src/translator.js';
 import { CacheObject } from '../../src/cache.js';
