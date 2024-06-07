@@ -6,15 +6,18 @@
             handle="img"
             ghost-class="ghost"
             class="list-unstyled"
+            :item-key="(element) => element"
             @end="$emit('input', images)"
         >
-            <li v-for="image in images" class="mb-4">
-                <ImageThumb :id="image" :small-size="smallSize" :big-size="bigSize" />
-                <a href="#" class="small" @click.prevent="removeFile(image)">
-                    <Icon v="trash" />
-                    <T>crud.remove</T>
-                </a>
-            </li>
+            <template #item="{ element }">
+                <li class="mb-4">
+                    <ImageThumb :id="element" :small-size="smallSize" :big-size="bigSize" />
+                    <a href="#" class="small" @click.prevent="removeFile(element)">
+                        <Icon v="trash" />
+                        <T>crud.remove</T>
+                    </a>
+                </li>
+            </template>
         </draggable>
         <ImageUploader :multiple="multiple" :name="name" form :sizes="sizes" @uploaded="addFiles" />
     </div>
