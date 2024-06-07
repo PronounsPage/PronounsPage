@@ -7,7 +7,7 @@
             ghost-class="ghost"
             class="list-unstyled"
             :item-key="(element) => element"
-            @end="$emit('input', images)"
+            @end="$emit('update:modelValue', images)"
         >
             <template #item="{ element }">
                 <li class="mb-4">
@@ -31,30 +31,31 @@ export default {
         draggable,
     },
     props: {
-        value: {},
+        modelValue: {},
         multiple: { type: Boolean },
         name: { default: 'images' },
         sizes: { default: 'all' },
         smallSize: { default: 'thumb' },
         bigSize: { default: 'big' },
     },
+    emits: ['update:modelValue'],
     data() {
         return {
-            images: this.value,
+            images: this.modelValue,
         };
     },
     watch: {
-        value() {
-            this.images = this.value;
+        modelValue() {
+            this.images = this.modelValue;
         },
     },
     methods: {
         addFiles(files) {
-            this.$emit('input', [...this.images, ...files]);
+            this.$emit('update:modelValue', [...this.images, ...files]);
         },
         async removeFile(id) {
             await this.$confirm(this.$t('crud.removeConfirm'), 'danger');
-            this.$emit('input', this.images.filter((i) => i !== id));
+            this.$emit('update:modelValue', this.images.filter((i) => i !== id));
         },
     },
 };

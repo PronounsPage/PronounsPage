@@ -48,7 +48,7 @@ import opinions from '../src/opinions.ts';
 
 export default {
     props: {
-        value: {},
+        modelValue: {},
         prototype: { default: () => {
             return { value: '', opinion: 'meh' };
         } },
@@ -60,18 +60,19 @@ export default {
         maxlength: { default: 32 },
         maxitems: { default: null },
     },
+    emits: ['update:modelValue'],
     data() {
         return {
-            v: this.value,
+            v: this.modelValue,
             showOpinionSelector: false,
             opinions,
         };
     },
     watch: {
         v() {
-            this.$emit('input', this.v);
+            this.$emit('update:modelValue', this.v);
         },
-        value(v) {
+        modelValue(v) {
             this.v = v;
         },
     },

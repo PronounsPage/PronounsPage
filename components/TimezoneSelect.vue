@@ -53,8 +53,9 @@ interface Data {
 
 export default defineComponent({
     props: {
-        value: { type: Object as PropType<Timezone> },
+        modelValue: { type: Object as PropType<Timezone> },
     },
+    emits: ['update:modelValue'],
     setup() {
         const { getTimezoneInfo, timezoneDisplayName, detectBrowserTimezone } = useTimezone();
         return {
@@ -66,9 +67,9 @@ export default defineComponent({
     data(): Data {
         return {
             timezones: {},
-            timezone: this.value?.tz,
-            publishArea: !!this.value?.area,
-            publishLocation: !!this.value?.loc,
+            timezone: this.modelValue?.tz,
+            publishArea: !!this.modelValue?.area,
+            publishLocation: !!this.modelValue?.loc,
         };
     },
     computed: {
@@ -97,7 +98,7 @@ export default defineComponent({
             this.timezone = this.detectBrowserTimezone();
         },
         update(): void {
-            this.$emit('input', this.timezone
+            this.$emit('update:modelValue', this.timezone
                 ? {
                     tz: this.timezone,
                     area: this.publishArea,

@@ -27,12 +27,13 @@
 <script lang="ts">
 export default defineComponent({
     props: {
-        value: { required: true, type: Object },
+        modelValue: { required: true, type: Object },
         uid: { required: true, type: String },
     },
+    emits: ['update:modelValue', 'submit'],
     data() {
         return {
-            originalValue: JSON.stringify(this.value),
+            originalValue: JSON.stringify(this.modelValue),
             storageKey: `persistent-form-draft--${this.uid}`,
             storedDraft: undefined as { draft: any, savedAt: number } | undefined,
             draftSaved: null as number | null,
@@ -63,7 +64,7 @@ export default defineComponent({
             if (!this.storedDraft) {
                 return;
             }
-            this.$emit('input', this.storedDraft.draft);
+            this.$emit('update:modelValue', this.storedDraft.draft);
             this.storedDraft = undefined;
         },
         abandon() {

@@ -43,19 +43,20 @@ const normaliseWithLink = (s) => normalise(s.replace(/^@/, '').replace(new RegEx
 
 export default {
     props: {
-        value: {},
+        modelValue: {},
         group: {},
         readonly: { type: Boolean },
         maxitems: { default: null },
     },
+    emits: ['update:modelValue'],
     data() {
         const validateUserCache = {};
-        for (const connection of this.value) {
+        for (const connection of this.modelValue) {
             validateUserCache[connection.username] = [connection.locale];
         }
 
         return {
-            v: this.value,
+            v: this.modelValue,
             validateUserHandle: undefined,
             validateUserCache,
             updateKey: 0,
@@ -63,9 +64,9 @@ export default {
     },
     watch: {
         v() {
-            this.$emit('input', this.v);
+            this.$emit('update:modelValue', this.v);
         },
-        value(v) {
+        modelValue(v) {
             this.v = v;
         },
     },

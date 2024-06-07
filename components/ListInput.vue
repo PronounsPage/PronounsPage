@@ -8,8 +8,8 @@
         class="list-unstyled"
         :item-key="(element) => iVal.indexOf(element)"
         :group="group"
-        @end="$emit('input', iVal)"
-        @add="$emit('input', iVal)"
+        @end="$emit('update:modelValue', iVal)"
+        @add="$emit('update:modelValue', iVal)"
     >
         <template #item="{ element, index }">
             <li>
@@ -78,7 +78,7 @@ export default {
         draggable,
     },
     props: {
-        value: {},
+        modelValue: {},
         prototype: { default: '' },
         group: {},
         readonly: { type: Boolean },
@@ -87,36 +87,37 @@ export default {
         maxitems: { default: null, type: Number },
         disableSorting: { type: Boolean },
     },
+    emits: ['update:modelValue'],
     data() {
         return {
-            iVal: this.value,
+            iVal: this.modelValue,
             curry,
         };
     },
     watch: {
-        value() {
-            this.iVal = this.value;
+        modelValue() {
+            this.iVal = this.modelValue;
         },
     },
     methods: {
         remove(i) {
-            const v = [...this.value];
+            const v = [...this.modelValue];
             v.splice(i, 1);
-            this.$emit('input', v);
+            this.$emit('update:modelValue', v);
         },
         add() {
             // create a deep copy of the prototype
             const addedItem = JSON.parse(JSON.stringify(this.prototype));
-            this.$emit('input', [...this.value, addedItem]);
+            this.$emit('update:modelValue', [...this.modelValue, addedItem]);
             this.$nextTick((_) => {
                 const items = this.$refs.draggable.$el.querySelectorAll('[data-draggable]');
                 items[items.length - 1].querySelector('input,textarea,select').focus();
             });
         },
         update(i, val) {
-            const v = [...this.value];
+            const v = [...this.modelValue];
             v[i] = val;
-            this.$emit('input', v);
+            this.$emit('update:modelValue', v);
         },
     },
 };

@@ -26,20 +26,21 @@
 <script>
 export default {
     props: {
-        value: { required: true },
+        modelValue: { required: true },
     },
+    emits: ['update:modelValue'],
     data() {
         return {
             examples: false,
-            enabled: this.value,
+            enabled: this.modelValue,
         };
     },
     watch: {
         enabled() {
-            this.$emit('input', this.enabled);
+            this.$emit('update:modelValue', this.enabled);
         },
-        value() {
-            this.enabled = this.value;
+        modelValue() {
+            this.enabled = this.modelValue;
         },
     },
 };

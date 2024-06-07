@@ -22,8 +22,9 @@ declare global {
 
 export default defineComponent({
     props: {
-        value: {},
+        modelValue: { default: '', type: String },
     },
+    emits: ['update:modelValue'],
     setup() {
         const { detectDark } = useDark();
         return {
@@ -53,7 +54,7 @@ export default defineComponent({
             });
         },
         solved(token: string) {
-            this.$emit('input', token);
+            this.$emit('update:modelValue', token);
         },
     },
 });

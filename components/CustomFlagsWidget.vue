@@ -7,7 +7,7 @@
             ghost-class="ghost"
             class="list-unstyled"
             item-key="value"
-            @end="$emit('input', images)"
+            @end="$emit('update:modelValue', images)"
         >
             <template #item="{ element }">
                 <li class="mb-4">
@@ -75,7 +75,7 @@
             <template #footer>
                 <li>
                     <ImageUploader
-                        v-if="maxitems === null || value.length < maxitems"
+                        v-if="maxitems === null || modelValue.length < maxitems"
                         multiple
                         :name="name"
                         form
@@ -94,7 +94,7 @@
                     </div>
                 </li>
             </template>
-            <li v-if="maxitems && value.length > maxitems" class="alert alert-danger">
+            <li v-if="maxitems && modelValue.length > maxitems" class="alert alert-danger">
                 <Icon v="exclamation-triangle" />
                 <T :params="{ maxlength: maxitems }" class="ml-1">crud.validation.listMaxLength</T>
             </li>
@@ -111,36 +111,37 @@ export default {
         draggable,
     },
     props: {
-        value: {},
+        modelValue: { required: true, type: Array },
         name: { default: 'images' },
         maxLength: { default: 24 },
         sizes: { default: 'all' },
         maxitems: { default: null },
     },
+    emits: ['update:modelValue'],
     data() {
         return {
-            images: this.value,
+            images: this.modelValue,
             curry,
             isValidLink,
         };
     },
     watch: {
-        value() {
-            this.images = this.value;
+        modelValue() {
+            this.images = this.modelValue;
         },
     },
     methods: {
         addFiles(fileIds) {
-            this.$emit('input', [...this.images, ...fileIds.map((id) => {
+            this.$emit('update:modelValue', [...this.images, ...fileIds.map((id) => {
                 return { value: id, name: '', description: '', link: '', alt: '' };
             })]);
         },
         async removeFile(id) {
             await this.$confirm(this.$t('crud.removeConfirm'), 'danger');
-            this.$emit('input', this.images.filter((i) => i.value !== id));
+            this.$emit('update:modelValue', this.images.filter((i) => i.value !== id));
         },
         update() {
-            this.$emit('input', this.images);
+            this.$emit('update:modelValue', this.images);
         },
     },
 };

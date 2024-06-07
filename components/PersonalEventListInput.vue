@@ -59,14 +59,15 @@
 
 export default {
     props: {
-        value: {},
+        modelValue: { required: true, type: Array },
         group: {},
         readonly: { type: Boolean },
         maxitems: { default: null },
     },
+    emits: ['update:modelValue'],
     data() {
         return {
-            v: this.value,
+            v: this.modelValue,
             maxDaysInMonths: {
                 1: 31,
                 2: 29,
@@ -85,9 +86,9 @@ export default {
     },
     watch: {
         v() {
-            this.$emit('input', this.v);
+            this.$emit('update:modelValue', this.v);
         },
-        value(v) {
+        modelValue(v) {
             this.v = v;
         },
     },

@@ -53,14 +53,15 @@ import opinions from '../src/opinions.ts';
 
 export default {
     props: {
-        value: {},
+        modelValue: {},
         group: {},
         readonly: { type: Boolean },
         maxitems: { default: null },
     },
+    emits: ['update:modelValue'],
     data() {
         return {
-            v: this.value,
+            v: this.modelValue,
             showIconSelector: false,
             colours,
             styles,
@@ -69,9 +70,9 @@ export default {
     },
     watch: {
         v() {
-            this.$emit('input', this.v);
+            this.$emit('update:modelValue', this.v);
         },
-        value(v) {
+        modelValue(v) {
             this.v = v;
         },
     },
@@ -82,7 +83,7 @@ export default {
         setIcon(icon) {
             this.v.icon = icon;
             this.showIconSelector = false;
-            this.$emit('input', this.v);
+            this.$emit('update:modelValue', this.v);
         },
         validation(v) {
             if (JSON.stringify(v) === JSON.stringify(this.prototype())) {

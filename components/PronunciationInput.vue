@@ -12,7 +12,7 @@
             v-for="voice in voices"
             :key="voice"
             class="btn btn-outline-secondary"
-            :pronunciation="value"
+            :pronunciation="modelValue"
             :voice="voice"
         />
     </div>
@@ -27,8 +27,9 @@ import useConfig from '../composables/useConfig.ts';
 
 export default defineComponent({
     props: {
-        value: { default: null, type: String as PropType<string | null> },
+        modelValue: { default: null, type: String as PropType<string | null> },
     },
+    emits: ['update:modelValue'],
     setup() {
         return {
             config: useConfig(),
@@ -37,8 +38,8 @@ export default defineComponent({
     computed: {
         rawPronunciation: {
             get(): string {
-                if (this.value) {
-                    const phonemes = this.value.substring(1, this.value.length - 1);
+                if (this.modelValue) {
+                    const phonemes = this.modelValue.substring(1, this.modelValue.length - 1);
                     return unescapePronunciationString(phonemes);
                 } else {
                     return '';
@@ -52,7 +53,7 @@ export default defineComponent({
                     pronunciation = null;
                 }
 
-                this.$emit('input', pronunciation);
+                this.$emit('update:modelValue', pronunciation);
             },
         },
         voices(): string[] {

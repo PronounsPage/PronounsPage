@@ -43,7 +43,7 @@
                         <div class="form-group">
                             <label><strong><T>names.namedays</T><T>quotation.colon</T></strong></label>
                             <ListInput v-slot="s" v-model="form.namedays">
-                                <DayMonth v-model="s.val" @input="s.update(s.val)" />
+                                <DayMonth v-model="s.val" @update:model-value="s.update(s.val)" />
                             </ListInput>
                         </div>
 

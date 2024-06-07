@@ -28,13 +28,14 @@
 export default {
     inheritAttrs: false,
     props: {
-        value: {},
+        modelValue: { required: true, type: String },
         options: { required: true },
         freeform: { type: Boolean },
     },
+    emits: ['update:modelValue'],
     data() {
         return {
-            filter: this.options[this.value] || this.value || '',
+            filter: this.options[this.modelValue] || this.modelValue || '',
             shown: false,
             highlighted: -1,
         };
@@ -45,19 +46,19 @@ export default {
         },
     },
     watch: {
-        value() {
-            this.filter = this.options[this.value] || this.value;
+        modelValue() {
+            this.filter = this.options[this.modelValue] || this.modelValue;
             this.highlighted = -1;
         },
         filter() {
             if (this.freeform) {
-                this.$emit('input', this.filter);
+                this.$emit('update:modelValue', this.filter);
             }
         },
     },
     methods: {
         select(option) {
-            this.$emit('input', option);
+            this.$emit('update:modelValue', option);
             this.hide();
             this.highlighted = -1;
         },
