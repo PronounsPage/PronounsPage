@@ -56,22 +56,22 @@
                 <div class="col-12 col-lg-6">
                     <div class="form-group">
                         <label><strong><T>names.pros</T><T>quotation.colon</T></strong></label>
-                        <ListInput v-model="form.pros" />
+                        <ListInput v-model="form.pros" maxlength="128" />
                     </div>
 
                     <div class="form-group">
                         <label><strong><T>names.cons</T><T>quotation.colon</T></strong></label>
-                        <ListInput v-model="form.cons" />
+                        <ListInput v-model="form.cons" maxlength="128" />
                     </div>
 
                     <div class="form-group">
                         <label><strong><T>names.notablePeople</T><T>quotation.colon</T></strong></label>
-                        <ListInput v-model="form.notablePeople" />
+                        <ListInput v-model="form.notablePeople" maxlength="128" />
                     </div>
 
                     <div class="form-group">
                         <label><strong><T>names.links</T><T>quotation.colon</T></strong></label>
-                        <ListInput v-slot="s" v-model="form.links">
+                        <ListInput v-slot="s" v-model="form.links" maxlength="128">
                             <input v-model="s.val" type="url" class="form-control" required @keyup="s.update(s.val)">
                         </ListInput>
                     </div>
