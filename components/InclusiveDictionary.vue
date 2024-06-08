@@ -245,6 +245,7 @@ import type { InclusiveEntryRaw } from '../src/classes.ts';
 import type InclusiveSubmitForm from './InclusiveSubmitForm.vue';
 import type Table from './Table.vue';
 import useConfig from '../composables/useConfig.ts';
+import useDialogue from '../composables/useDialogue.ts';
 import useHash from '../composables/useHash.ts';
 
 interface Data {
@@ -288,6 +289,7 @@ export default defineComponent({
 
         return {
             config: useConfig(),
+            dialogue: useDialogue(),
             setHash,
             entriesAsyncData,
         };
@@ -348,7 +350,7 @@ export default defineComponent({
             this.$tRefs.form?.edit(entry);
         },
         async approve(entry: InclusiveEntry): Promise<void> {
-            await this.$post(`/inclusive/approve/${entry.id}`);
+            await this.dialogue.postWithAlertOnError(`/api/inclusive/approve/${entry.id}`);
             if (entry.base) {
                 delete this.entries[entry.base];
             }
@@ -356,13 +358,13 @@ export default defineComponent({
             entry.base = null;
         },
         async hide(entry: InclusiveEntry): Promise<void> {
-            await this.$post(`/inclusive/hide/${entry.id}`);
+            await this.dialogue.postWithAlertOnError(`/api/inclusive/hide/${entry.id}`);
             entry.approved = false;
         },
         async remove(entry: InclusiveEntry): Promise<void> {
-            await this.$confirm(this.$t('crud.removeConfirm'), 'danger');
+            await this.dialogue.confirm(this.$t('crud.removeConfirm'), 'danger');
 
-            await this.$post(`/inclusive/remove/${entry.id}`);
+            await this.dialogue.postWithAlertOnError(`/api/inclusive/remove/${entry.id}`);
             delete this.entries[entry.id];
         },
 

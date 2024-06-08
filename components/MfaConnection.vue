@@ -75,7 +75,14 @@
 </template>
 
 <script>
+import useDialogue from '../composables/useDialogue.ts';
+
 export default {
+    setup() {
+        return {
+            dialogue: useDialogue(),
+        };
+    },
     data() {
         return {
             secret: null,
@@ -102,15 +109,15 @@ export default {
                     },
                 });
             } catch {
-                await this.$alert(this.$t('user.code.invalid'), 'danger');
+                await this.dialogue.alert(this.$t('user.code.invalid'), 'danger');
             } finally {
                 this.requesting = false;
                 this.code = '';
             }
         },
         async disable() {
-            await this.$confirm(this.$t('user.mfa.disableConfirm'), 'danger');
-            await this.$post('/mfa/disable');
+            await this.dialogue.confirm(this.$t('user.mfa.disableConfirm'), 'danger');
+            await this.dialogue.postWithAlertOnError('/api/mfa/disable');
             window.location.reload();
         },
     },

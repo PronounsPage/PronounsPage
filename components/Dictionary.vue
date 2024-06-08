@@ -159,6 +159,7 @@ import type { NounRaw } from '../src/classes.ts';
 import type NounSubmitForm from './NounSubmitForm.vue';
 import type Table from './Table.vue';
 import useConfig from '../composables/useConfig.ts';
+import useDialogue from '../composables/useDialogue.ts';
 import useHash from '../composables/useHash.ts';
 
 interface Refs {
@@ -196,6 +197,7 @@ export default defineComponent({
         });
         return {
             config,
+            dialogue: useDialogue(),
             setHash,
             nounsAsyncData,
         };
@@ -256,7 +258,7 @@ export default defineComponent({
             this.$tRefs.form?.edit(noun);
         },
         async approve(noun: Noun): Promise<void> {
-            await this.$post(`/nouns/approve/${noun.id}`);
+            await this.dialogue.postWithAlertOnError(`/api/nouns/approve/${noun.id}`);
             if (noun.base) {
                 delete this.nouns[noun.base];
             }
@@ -264,13 +266,13 @@ export default defineComponent({
             noun.base = null;
         },
         async hide(noun: Noun): Promise<void> {
-            await this.$post(`/nouns/hide/${noun.id}`);
+            await this.dialogue.postWithAlertOnError(`/api/nouns/hide/${noun.id}`);
             noun.approved = false;
         },
         async remove(noun: Noun): Promise<void> {
-            await this.$confirm(this.$t('crud.removeConfirm'), 'danger');
+            await this.dialogue.confirm(this.$t('crud.removeConfirm'), 'danger');
 
-            await this.$post(`/nouns/remove/${noun.id}`);
+            await this.dialogue.postWithAlertOnError(`/api/nouns/remove/${noun.id}`);
             delete this.nouns[noun.id];
         },
 

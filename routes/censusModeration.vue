@@ -61,11 +61,13 @@
 
 <script>
 import useConfig from '../composables/useConfig.ts';
+import useDialogue from '../composables/useDialogue.ts';
 
 export default {
     setup() {
         return {
             config: useConfig(),
+            dialogue: useDialogue(),
         };
     },
     data() {
@@ -88,7 +90,7 @@ export default {
         async decide(decision) {
             const id = this.queue.next.id;
             this.queue = undefined;
-            await this.$post('/census/moderation/decide', {
+            await this.dialogue.postWithAlertOnError('/api/census/moderation/decide', {
                 id,
                 decision: decision ? 1 : 0,
             });

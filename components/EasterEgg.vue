@@ -42,6 +42,7 @@
 import { mapState } from 'pinia';
 import { longtimeCookieSetting } from '../src/cookieSettings.ts';
 import useConfig from '../composables/useConfig.ts';
+import useDialogue from '../composables/useDialogue.ts';
 import { useMainStore } from '../store/index.ts';
 
 const konami = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
@@ -77,6 +78,7 @@ export default {
         return {
             config: useConfig(),
             store: useMainStore(),
+            dialogue: useDialogue(),
             spellingCookie,
         };
     },
@@ -101,7 +103,7 @@ export default {
             this.lastCharacters = [...this.lastCharacters.slice(-9), e.key];
             if (this.lastCharacters.join(',') === konami.join(',')) {
                 await (this.egg.init || async function () {})();
-                await this.$alert(this.egg.message);
+                await this.dialogue.alert(this.egg.message);
                 this.setSpelling(this.egg.spelling);
             }
         },

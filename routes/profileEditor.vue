@@ -398,6 +398,7 @@ import type { Opinion } from '../src/opinions.ts';
 import type { OpinionFormValue, Profile, SaveProfilePayload, WordCategory } from '../src/profile.ts';
 import useConfig from '../composables/useConfig.ts';
 import useDark from '../composables/useDark.ts';
+import useDialogue from '../composables/useDialogue.ts';
 import useLinkUtils from '../composables/useLinkUtils.ts';
 import useSimpleHead from '../composables/useSimpleHead.ts';
 import { useMainStore } from '../store/index.ts';
@@ -552,6 +553,7 @@ export default defineComponent({
         const { $translator: translator } = useNuxtApp();
 
         const config = useConfig();
+        const dialogue = useDialogue();
         const store = useMainStore();
 
         useSimpleHead({
@@ -584,6 +586,7 @@ export default defineComponent({
         return {
             config,
             isDark,
+            dialogue,
             recommendedLinkProviders,
             formData,
             beforeChanges: JSON.parse(JSON.stringify(formData.value)),
@@ -641,7 +644,7 @@ export default defineComponent({
         async save(): Promise<void> {
             this.saving = true;
             try {
-                await this.$post('/profile/save', {
+                await this.dialogue.postWithAlertOnError('/api/profile/save', {
                     username: this.$user()!.username,
 
                     opinions: this.formData.opinions,
@@ -707,7 +710,7 @@ export default defineComponent({
                     pronoun.startsWith(prefix) && !!pronounLibrary.byKey()[pronoun.substring(prefix.length)];
         },
         async resetWords(): Promise<void> {
-            await this.$confirm();
+            await this.dialogue.confirm();
 
             this.formData.words = [...defaultWords(this.config)];
         },

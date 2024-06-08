@@ -120,6 +120,7 @@ import { useNuxtApp } from 'nuxt/app';
 import { buildDict } from '../src/helpers.ts';
 import { Name } from '../src/classes.ts';
 import useConfig from '../composables/useConfig.ts';
+import useDialogue from '../composables/useDialogue.ts';
 import useHash from '../composables/useHash.ts';
 import useSimpleHead from '../composables/useSimpleHead.ts';
 
@@ -155,6 +156,7 @@ export default defineComponent({
 
         return {
             config: useConfig(),
+            dialogue: useDialogue(),
             handleHash,
             setHash,
             namesAsyncData,
@@ -198,7 +200,7 @@ export default defineComponent({
             this.$refs.form.edit(name);
         },
         async approve(name) {
-            await this.$post(`/names/approve/${name.id}`);
+            await this.dialogue.postWithAlertOnError(`/api/names/approve/${name.id}`);
             if (name.base) {
                 delete this.names[name.base];
             }
@@ -206,13 +208,13 @@ export default defineComponent({
             name.base = null;
         },
         async hide(name) {
-            await this.$post(`/names/hide/${name.id}`);
+            await this.dialogue.postWithAlertOnError(`/api/names/hide/${name.id}`);
             name.approved = false;
         },
         async remove(name) {
-            await this.$confirm(this.$t('crud.removeConfirm'), 'danger');
+            await this.dialogue.confirm(this.$t('crud.removeConfirm'), 'danger');
 
-            await this.$post(`/names/remove/${name.id}`);
+            await this.dialogue.postWithAlertOnError(`/api/names/remove/${name.id}`);
             delete this.names[name.id];
         },
 

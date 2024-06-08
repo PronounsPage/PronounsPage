@@ -101,6 +101,7 @@
 import { defineComponent } from 'vue';
 import type { InclusiveEntry } from '../src/classes.ts';
 import useConfig from '../composables/useConfig.ts';
+import useDialogue from '../composables/useDialogue.ts';
 
 interface Data {
     form: {
@@ -121,6 +122,7 @@ export default defineComponent({
     setup() {
         return {
             config: useConfig(),
+            dialogue: useDialogue(),
         };
     },
     data(): Data {
@@ -154,7 +156,7 @@ export default defineComponent({
         async submit(): Promise<void> {
             this.submitting = true;
             try {
-                await this.$post('/inclusive/submit', this.form);
+                await this.dialogue.postWithAlertOnError('/api/inclusive/submit', this.form);
                 this.afterSubmit = true;
                 this.form = {
                     insteadOf: [''],

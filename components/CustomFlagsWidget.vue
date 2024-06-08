@@ -105,6 +105,7 @@
 <script>
 import draggable from 'vuedraggable';
 import { curry, isValidLink } from '../src/helpers.ts';
+import useDialogue from '../composables/useDialogue.ts';
 
 export default {
     components: {
@@ -118,6 +119,11 @@ export default {
         maxitems: { default: null },
     },
     emits: ['update:modelValue'],
+    setup() {
+        return {
+            dialogue: useDialogue(),
+        };
+    },
     data() {
         return {
             images: this.modelValue,
@@ -137,7 +143,7 @@ export default {
             })]);
         },
         async removeFile(id) {
-            await this.$confirm(this.$t('crud.removeConfirm'), 'danger');
+            await this.dialogue.confirm(this.$t('crud.removeConfirm'), 'danger');
             this.$emit('update:modelValue', this.images.filter((i) => i.value !== id));
         },
         update() {

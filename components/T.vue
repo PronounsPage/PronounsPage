@@ -13,6 +13,7 @@
 <script>
 import { mapState } from 'pinia';
 import { sessionCookieSetting } from '../src/cookieSettings.ts';
+import useDialogue from '../composables/useDialogue.ts';
 import { useMainStore } from '../store/index.ts';
 
 export default {
@@ -24,6 +25,7 @@ export default {
         const translationsCookie = useCookie('translations', sessionCookieSetting);
         return {
             store: useMainStore(),
+            dialogue: useDialogue(),
             translationsCookie,
         };
     },
@@ -57,7 +59,7 @@ export default {
 
             const base = this.$translator.get(this.key, false, true);
 
-            const newValue = await this.$editor(
+            const newValue = await this.dialogue.editor(
                 this.modified
                     ? this.translationChanges[this.key]
                     : this.$translator.get(this.key),

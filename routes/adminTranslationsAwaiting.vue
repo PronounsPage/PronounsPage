@@ -148,6 +148,7 @@ import { defineComponent } from 'vue';
 
 import { deepSet } from '../src/helpers.ts';
 import Suml from 'suml';
+import useDialogue from '../composables/useDialogue.ts';
 import useSimpleHead from '../composables/useSimpleHead.ts';
 
 interface TranslationProposal {
@@ -175,6 +176,7 @@ export default defineComponent({
         const { data: contributors } = await useFetch<Contributor[]>('/api/translations/contributors');
 
         return {
+            dialogue: useDialogue(),
             translationProposals: translationProposals.value!,
             contributors: contributors.value!,
         };
@@ -192,8 +194,8 @@ export default defineComponent({
     },
     methods: {
         async acceptTranslationProposal(id: string): Promise<void> {
-            // await this.$confirm('Do you want to accept this translation proposal?', 'success');
-            await this.$post('/translations/accept-proposal', { id });
+            // await this.dialogue.confirm('Do you want to accept this translation proposal?', 'success');
+            await this.dialogue.postWithAlertOnError('/api/translations/accept-proposal', { id });
             this.translationProposals = this.translationProposals.map((tp) => {
                 if (tp.id === id) {
                     tp.status = 1;
@@ -203,13 +205,13 @@ export default defineComponent({
             this.$forceUpdate();
         },
         async rejectTranslationProposal(id: string): Promise<void> {
-            await this.$confirm('Do you want to reject this translation proposal?', 'danger');
-            await this.$post('/translations/reject-proposal', { id });
+            await this.dialogue.confirm('Do you want to reject this translation proposal?', 'danger');
+            await this.dialogue.postWithAlertOnError('/api/translations/reject-proposal', { id });
             this.translationProposals = this.translationProposals.filter((tp) => tp.id !== id);
         },
         async unapproveTranslationProposal(id: string): Promise<void> {
-            await this.$confirm('Do you want to unmark this translation proposal as approved?', 'danger');
-            await this.$post('/translations/unapprove-proposal', { id });
+            await this.dialogue.confirm('Do you want to unmark this translation proposal as approved?', 'danger');
+            await this.dialogue.postWithAlertOnError('/api/translations/unapprove-proposal', { id });
             this.translationProposals = this.translationProposals.map((tp) => {
                 if (tp.id === id) {
                     tp.status = 0;
@@ -218,11 +220,11 @@ export default defineComponent({
             });
         },
         async markTranslationProposalsDone(): Promise<void> {
-            await this.$confirm(`This will mark all approved translations as done and they'll disappear from here –
+            await this.dialogue.confirm(`This will mark all approved translations as done and they'll disappear from here –
                 but they'll only actually show up on production if they are added to the <code>translations.suml</code> file
                 and merged to the <code>main</code> branch.
                 Do you confirm that those translations are present in the <code>main</code> branch?`, 'success');
-            await this.$post('/translations/proposals-done');
+            await this.dialogue.postWithAlertOnError('/api/translations/proposals-done');
             this.translationProposals = this.translationProposals.filter((tp) => tp.status === 1);
         },
     },

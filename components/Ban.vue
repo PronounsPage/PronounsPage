@@ -42,7 +42,7 @@
                 <a
                     href="#"
                     class="badge bg-info"
-                    @click.prevent="$alertRaw(banSnapshot)"
+                    @click.prevent="dialogue.alertRaw(banSnapshot)"
                 >
                     <Icon v="camera-polaroid" />
                     Show snapshot at the time of banning
@@ -221,11 +221,17 @@
 <script>
 import forbidden from '../src/forbidden.js';
 import { sleep } from '../src/helpers.ts';
+import useDialogue from '../composables/useDialogue.ts';
 
 export default {
     props: {
         user: { required: true },
         profile: {},
+    },
+    setup() {
+        return {
+            dialogue: useDialogue(),
+        };
     },
     data() {
         return {
@@ -334,10 +340,10 @@ Unfortunately, I need to remove your account.
     },
     methods: {
         async ban() {
-            await this.$confirm(this.$t('ban.confirm', { username: this.user.username }), 'danger');
+            await this.dialogue.confirm(this.$t('ban.confirm', { username: this.user.username }), 'danger');
             this.saving = true;
             try {
-                await this.$post(`/admin/propose-ban/${encodeURIComponent(this.user.username)}`, {
+                await this.dialogue.postWithAlertOnError(`/api/admin/propose-ban/${encodeURIComponent(this.user.username)}`, {
                     reason: this.user.bannedReason,
                     terms: this.user.bannedTerms,
                 });
@@ -347,10 +353,10 @@ Unfortunately, I need to remove your account.
             }
         },
         async applyBan(proposalId) {
-            await this.$confirm(this.$t(proposalId ? 'ban.confirm' : 'ban.confirmUnban', { username: this.user.username }), 'danger');
+            await this.dialogue.confirm(this.$t(proposalId ? 'ban.confirm' : 'ban.confirmUnban', { username: this.user.username }), 'danger');
             this.saving = true;
             try {
-                await this.$post(`/admin/apply-ban/${encodeURIComponent(this.user.username)}/${proposalId}`);
+                await this.dialogue.postWithAlertOnError(`/api/admin/apply-ban/${encodeURIComponent(this.user.username)}/${proposalId}`);
                 window.location.reload();
             } finally {
                 this.saving = false;
@@ -360,10 +366,10 @@ Unfortunately, I need to remove your account.
             if (!this.reportComment) {
                 return;
             }
-            await this.$confirm(this.$t('report.confirm', { username: this.user.username }), 'danger');
+            await this.dialogue.confirm(this.$t('report.confirm', { username: this.user.username }), 'danger');
             this.saving = true;
             try {
-                await this.$post(`/profile/report/${encodeURIComponent(this.user.username)}`, {
+                await this.dialogue.postWithAlertOnError(`/api/profile/report/${encodeURIComponent(this.user.username)}`, {
                     comment: this.reportComment,
                 });
                 this.reported = true;
@@ -379,10 +385,10 @@ Unfortunately, I need to remove your account.
             if (!this.message) {
                 return;
             }
-            await this.$confirm(`<strong>Please proof-read and confirm sending:</strong><br/><br/><div class="text-start">${this.nl2br(this.message)}</div>`, 'danger');
+            await this.dialogue.confirm(`<strong>Please proof-read and confirm sending:</strong><br/><br/><div class="text-start">${this.nl2br(this.message)}</div>`, 'danger');
             this.saving = true;
             try {
-                this.messages = await this.$post(`/admin/mod-message/${encodeURIComponent(this.user.username)}`, {
+                this.messages = await this.dialogue.postWithAlertOnError(`/api/admin/mod-message/${encodeURIComponent(this.user.username)}`, {
                     message: this.message,
                 });
                 this.message = '';
@@ -391,10 +397,10 @@ Unfortunately, I need to remove your account.
             }
         },
         async saveSensitive() {
-            await this.$confirm('Are you sure?', 'danger');
+            await this.dialogue.confirm('Are you sure?', 'danger');
             this.saving = true;
             try {
-                await this.$post(`/admin/overwrite-sensitive/${encodeURIComponent(this.user.username)}`, {
+                await this.dialogue.postWithAlertOnError(`/api/admin/overwrite-sensitive/${encodeURIComponent(this.user.username)}`, {
                     sensitive: this.sensitive,
                 });
                 window.location.reload();

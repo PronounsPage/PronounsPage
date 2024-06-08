@@ -133,6 +133,7 @@ import { calendar } from '../src/calendar/calendar.ts';
 import type TermsSubmitForm from './TermsSubmitForm.vue';
 import type Table from './Table.vue';
 import useConfig from '../composables/useConfig.ts';
+import useDialogue from '../composables/useDialogue.ts';
 import useHash from '../composables/useHash.ts';
 
 interface Refs {
@@ -171,6 +172,7 @@ export default defineComponent({
 
         return {
             config: useConfig(),
+            dialogue: useDialogue(),
             setHash,
             entriesAsyncData,
         };
@@ -232,7 +234,7 @@ export default defineComponent({
             this.$tRefs.form?.edit(entry);
         },
         async approve(entry: TermsEntry): Promise<void> {
-            await this.$post(`/terms/approve/${entry.id}`);
+            await this.dialogue.postWithAlertOnError(`/api/terms/approve/${entry.id}`);
             if (entry.base) {
                 delete this.entries[entry.base];
             }
@@ -240,13 +242,13 @@ export default defineComponent({
             entry.base = null;
         },
         async hide(entry: TermsEntry): Promise<void> {
-            await this.$post(`/terms/hide/${entry.id}`);
+            await this.dialogue.postWithAlertOnError(`/api/terms/hide/${entry.id}`);
             entry.approved = false;
         },
         async remove(entry: TermsEntry): Promise<void> {
-            await this.$confirm(this.$t('crud.removeConfirm'), 'danger');
+            await this.dialogue.confirm(this.$t('crud.removeConfirm'), 'danger');
 
-            await this.$post(`/terms/remove/${entry.id}`);
+            await this.dialogue.postWithAlertOnError(`/api/terms/remove/${entry.id}`);
             delete this.entries[entry.id];
         },
 

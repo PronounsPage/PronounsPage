@@ -109,11 +109,13 @@
 
 <script>
 import useConfig from '../composables/useConfig.ts';
+import useDialogue from '../composables/useDialogue.ts';
 
 export default {
     setup() {
         return {
             config: useConfig(),
+            dialogue: useDialogue(),
         };
     },
     data() {
@@ -140,7 +142,7 @@ export default {
         async submit() {
             this.submitting = true;
             try {
-                await this.$post('/names/submit', this.form);
+                await this.dialogue.postWithAlertOnError('/api/names/submit', this.form);
 
                 this.afterSubmit = true;
                 this.form = {

@@ -142,6 +142,7 @@ import { genders } from '../src/classes.ts';
 import useConfig from '../composables/useConfig.ts';
 import type { Noun, MinimalNoun } from '../src/classes.ts';
 import type { Config } from '../locale/config.ts';
+import useDialogue from '../composables/useDialogue.ts';
 
 interface Refs {
     templateFilter: HTMLInputElement | undefined;
@@ -165,6 +166,7 @@ export default defineComponent({
         const config = useConfig();
         return {
             config,
+            dialogue: useDialogue(),
             form: ref(emptyForm(config)),
         };
     },
@@ -187,7 +189,7 @@ export default defineComponent({
     methods: {
         async applyTemplate(template: MinimalNoun): Promise<void> {
             if (JSON.stringify(this.form) !== JSON.stringify(emptyForm(this.config))) {
-                await this.$confirm(this.$t('nouns.template.overwrite'));
+                await this.dialogue.confirm(this.$t('nouns.template.overwrite'));
             }
             this.form = template;
             this.templateVisible = false;
@@ -198,7 +200,7 @@ export default defineComponent({
         async submit() {
             this.submitting = true;
             try {
-                await this.$post('/nouns/submit', this.form);
+                await this.dialogue.postWithAlertOnError('/api/nouns/submit', this.form);
 
                 this.afterSubmit = true;
                 this.form = emptyForm(this.config);

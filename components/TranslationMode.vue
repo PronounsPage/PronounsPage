@@ -35,6 +35,7 @@
 import { mapState } from 'pinia';
 import Suml from 'suml';
 import useConfig from '../composables/useConfig.ts';
+import useDialogue from '../composables/useDialogue.ts';
 import { useMainStore } from '../store/index.ts';
 
 export default {
@@ -43,6 +44,7 @@ export default {
         return {
             config: useConfig(),
             store: useMainStore(),
+            dialogue: useDialogue(),
             translationsCookie,
         };
     },
@@ -60,27 +62,27 @@ export default {
             this.store.translationInit();
         },
         async commitChanges() {
-            await this.$confirm(`Do you want to commit ${this.changesCount} changes?`, 'success');
-            await this.$post('/translations/propose', {
+            await this.dialogue.confirm(`Do you want to commit ${this.changesCount} changes?`, 'success');
+            await this.dialogue.postWithAlertOnError('/api/translations/propose', {
                 changes: this.translationChanges,
             });
             this.store.translationCommit();
             this.translationsCookie = null;
 
             setTimeout(
-                () => this.$alert({ header: 'Your translation proposals were saved', message: 'Thank you for contributing!' }, 'success'),
+                () => this.dialogue.alert({ header: 'Your translation proposals were saved', message: 'Thank you for contributing!' }, 'success'),
                 500,
             );
         },
         async revertChanges() {
             if (this.changesCount) {
-                await this.$confirm(`Do you want to revert ${this.changesCount} changes?`, 'danger');
+                await this.dialogue.confirm(`Do you want to revert ${this.changesCount} changes?`, 'danger');
             }
             this.store.translationAbort();
             this.translationsCookie = null;
         },
         async showChanges() {
-            await this.$alert({
+            await this.dialogue.alert({
                 header: 'Changes overview',
                 message: `<pre>${new Suml().dump(this.translationChanges)}</pre>`,
                 margin: false,

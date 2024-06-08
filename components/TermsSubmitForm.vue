@@ -110,6 +110,7 @@
 import { defineComponent } from 'vue';
 import type { TermsEntry } from '../src/classes.ts';
 import useConfig from '../composables/useConfig.ts';
+import useDialogue from '../composables/useDialogue.ts';
 
 interface Data {
     form: {
@@ -128,10 +129,12 @@ interface Data {
 
 export default defineComponent({
     async setup() {
+        const dialogue = useDialogue();
         const { data: keys } = await useFetch('/api/terms/keys');
 
         return {
             config: useConfig(),
+            dialogue,
             keys,
         };
     },
@@ -155,7 +158,7 @@ export default defineComponent({
         async submit(): Promise<void> {
             this.submitting = true;
             try {
-                await this.$post('/terms/submit', this.form);
+                await this.dialogue.postWithAlertOnError('/api/terms/submit', this.form);
 
                 this.afterSubmit = true;
                 this.form = {

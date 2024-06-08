@@ -195,6 +195,7 @@ import { getContactLinks, getSocialLinks, getSupportLinks } from '../src/contact
 import { sessionCookieSetting } from '../src/cookieSettings.ts';
 import { groupBy } from '../src/helpers.ts';
 import useConfig from '../composables/useConfig.ts';
+import useDialogue from '../composables/useDialogue.ts';
 import { useMainStore } from '../store/index.ts';
 
 export default {
@@ -204,6 +205,7 @@ export default {
         return {
             config: useConfig(),
             store: useMainStore(),
+            dialogue: useDialogue(),
             translationModeVisibleCookie,
             versionBackend,
         };
@@ -225,10 +227,10 @@ export default {
     methods: {
         async translationMode() {
             if (!this.$user()) {
-                await this.$alert(this.$t('translationMode.logIn'));
+                await this.dialogue.alert(this.$t('translationMode.logIn'));
                 return;
             }
-            await this.$alert(this.$t('translationMode.welcome'));
+            await this.dialogue.alert(this.$t('translationMode.welcome'));
             this.store.showTranslationMode();
             this.translationModeVisibleCookie = 'true';
         },

@@ -230,12 +230,13 @@
 import { buildDict, shuffle } from '../src/helpers.ts';
 import { DateTime } from 'luxon';
 import useConfig from '../composables/useConfig.ts';
+import useDialogue from '../composables/useDialogue.ts';
 
 export default {
     async beforeRouteLeave(to, from, next) {
         if (this.q !== null && this.q < this.questions.length) {
             try {
-                await this.$confirm(this.$t('census.leave'));
+                await this.dialogue.confirm(this.$t('census.leave'));
             } catch {
                 next(false);
                 return;
@@ -246,6 +247,7 @@ export default {
     },
     async setup() {
         const { $translator: translator } = useNuxtApp();
+        const dialogue = useDialogue();
         useSimpleHead({
             title: translator.translate('census.headerLong'),
             description: translator.translate('census.description')[0],
@@ -258,6 +260,7 @@ export default {
 
         return {
             config: useConfig(),
+            dialogue: dialogue,
             finished,
             countResponses,
         };
@@ -360,7 +363,7 @@ export default {
             }
 
             if (this.q === this.questions.length) {
-                await this.$post('/census/submit', {
+                await this.dialogue.postWithAlertOnError('/api/census/submit', {
                     answers: JSON.stringify(this.answers),
                     writins: JSON.stringify(this.writins),
                 });

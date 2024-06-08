@@ -70,6 +70,7 @@
 
 <script>
 import useConfig from '../composables/useConfig.ts';
+import useDialogue from '../composables/useDialogue.ts';
 import useSocial from '../composables/useSocial.ts';
 
 export default {
@@ -81,6 +82,7 @@ export default {
         const { buildSocialLoginConnectLink } = useSocial();
         return {
             config: useConfig(),
+            dialogue: useDialogue(),
             buildSocialLoginConnectLink,
         };
     },
@@ -105,11 +107,11 @@ export default {
             this.$nextTick(() => this.$refs.instance.focus());
         },
         async depreciationNotice(link) {
-            await this.$confirm(this.$t('user.login.depreciationNotice', { link }), 'warning');
+            await this.dialogue.confirm(this.$t('user.login.depreciationNotice', { link }), 'warning');
             window.location.href = this.link;
         },
         async brokenNotice() {
-            await this.$confirm(this.$t('user.login.brokenNotice'), 'warning');
+            await this.dialogue.confirm(this.$t('user.login.brokenNotice'), 'warning');
             window.location.href = this.link;
         },
     },

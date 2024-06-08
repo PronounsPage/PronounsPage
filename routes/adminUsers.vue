@@ -135,10 +135,12 @@ import { useNuxtApp } from 'nuxt/app';
 import useSimpleHead from '../composables/useSimpleHead.ts';
 import { socialProviders } from '../src/socialProviders.ts';
 import useConfig from '../composables/useConfig.ts';
+import useDialogue from '../composables/useDialogue.ts';
 
 export default {
     async setup() {
         const { $translator: translator } = useNuxtApp();
+        const dialogue = useDialogue();
         useSimpleHead({
             title: `${translator.translate('admin.header')} • Users`,
         }, translator);
@@ -153,6 +155,7 @@ export default {
 
         return {
             config: useConfig(),
+            dialogue,
             tokenCookie,
             impersonatorCookie,
             stats: stats.data.value,
@@ -204,15 +207,15 @@ export default {
             setTimeout(() => window.location.reload(), 500);
         },
         async erasure(id, email) {
-            await this.$confirm(`Are you sure you want to remove this account (${email})? ` +
+            await this.dialogue.confirm(`Are you sure you want to remove this account (${email})? ` +
                 'This should only be done in two cases: ' +
                 'an explicit GPDR request directly from the user, ' +
                 'or having proof that owner is not yet 13 years old.', 'danger');
 
             if (await $fetch(`/api/user/data-erasure/${id}`, { method: 'POST' })) {
-                await this.$alert(`Account ${email} removed successfully`, 'success');
+                await this.dialogue.alert(`Account ${email} removed successfully`, 'success');
             } else {
-                await this.$alert(this.$t('error.generic', 'danger'));
+                await this.dialogue.alert(this.$t('error.generic', 'danger'));
             }
         },
     },

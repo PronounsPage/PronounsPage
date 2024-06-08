@@ -67,7 +67,7 @@
                     <a
                         href="#"
                         class="badge bg-info"
-                        @click.prevent="$alertRaw(s.el.snapshot)"
+                        @click.prevent="dialogue.alertRaw(s.el.snapshot)"
                     >
                         <Icon v="camera-polaroid" />
                         Snapshot
@@ -80,6 +80,7 @@
 
 <script>
 import useConfig from '../composables/useConfig.ts';
+import useDialogue from '../composables/useDialogue.ts';
 
 export default {
     props: {
@@ -90,6 +91,7 @@ export default {
     setup() {
         return {
             config: useConfig(),
+            dialogue: useDialogue(),
         };
     },
     methods: {
@@ -100,8 +102,8 @@ export default {
                 .join(', ');
         },
         async handleReport(id) {
-            // await this.$confirm('Are you sure you want to mark this report as handled?', 'success');
-            await this.$post(`/admin/reports/handle/${id}`);
+            // await this.dialogue.confirm('Are you sure you want to mark this report as handled?', 'success');
+            await this.dialogue.postWithAlertOnError(`/api/admin/reports/handle/${id}`);
             this.abuseReports = this.abuseReports.map((r) => {
                 if (r.id === id) {
                     r.isHandled = true;

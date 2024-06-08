@@ -11,6 +11,7 @@
 <script lang="ts">
 import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
+import useDialogue from '../composables/useDialogue.ts';
 import useLinkUtils from '../composables/useLinkUtils.ts';
 import type { Metadata, NiceLink } from '../composables/useLinkUtils.ts';
 
@@ -29,6 +30,7 @@ export default defineComponent({
     setup() {
         const { beautifyLink } = useLinkUtils();
         return {
+            dialogue: useDialogue(),
             beautifyLink,
         };
     },
@@ -45,7 +47,7 @@ export default defineComponent({
     },
     methods: {
         async verificationInfo() {
-            await this.$alert({
+            await this.dialogue.alert({
                 icon: 'shield-check',
                 header: this.$t('profile.verifiedLinks.header'),
                 message: this.$t('profile.verifiedLinks.info'),

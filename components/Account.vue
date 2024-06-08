@@ -297,11 +297,13 @@ import { gravatar } from '../src/helpers.ts';
 import { mapState } from 'pinia';
 import { usernameRegex } from '../src/username.ts';
 import useConfig from '../composables/useConfig.ts';
+import useDialogue from '../composables/useDialogue.ts';
 import { useMainStore } from '../store/index.ts';
 
 export default {
     async setup() {
         const { $user } = useNuxtApp();
+        const dialogue = useDialogue();
 
         const tokenCookie = useCookie('token', longtimeCookieSetting);
         const impersonatorCookie = useCookie('impersonator');
@@ -316,6 +318,7 @@ export default {
 
         return {
             config: useConfig(),
+            dialogue,
             tokenCookie,
             impersonatorCookie,
             termsUpdateDismissed3Cookie,
@@ -376,7 +379,7 @@ export default {
             }
             this.savingUsername = true;
             try {
-                const response = await this.$post('/user/change-username', {
+                const response = await this.dialogue.postWithAlertOnError('/api/user/change-username', {
                     username: this.username,
                 });
 
@@ -404,7 +407,7 @@ export default {
             }
             this.savingEmail = true;
             try {
-                const response = await this.$post('/user/change-email', {
+                const response = await this.dialogue.postWithAlertOnError('/api/user/change-email', {
                     email: this.email,
                     authId: this.changeEmailAuthId,
                     code: this.code,
@@ -457,9 +460,9 @@ export default {
             this.profiles = profiles;
         },
         async deleteAccount() {
-            await this.$confirm(this.$t('user.deleteAccountConfirm'), 'danger');
+            await this.dialogue.confirm(this.$t('user.deleteAccountConfirm'), 'danger');
 
-            await this.$post('/user/delete');
+            await this.dialogue.postWithAlertOnError('/api/user/delete');
 
             if (this.impersonationActive) {
                 this.stopImpersonation();
@@ -468,7 +471,7 @@ export default {
             }
         },
         async setAvatar(source) {
-            const response = await this.$post('/user/set-avatar', { source });
+            const response = await this.dialogue.postWithAlertOnError('/api/user/set-avatar', { source });
 
             this.$setToken(response.token);
         },
@@ -520,7 +523,7 @@ export default {
             }
         },
         async socialLookup(v) {
-            const response = await this.$post('/user/set-social-lookup', { socialLookup: v });
+            const response = await this.dialogue.postWithAlertOnError('/api/user/set-social-lookup', { socialLookup: v });
 
             this.$setToken(response.token);
         },

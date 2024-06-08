@@ -140,6 +140,7 @@
 
 <script>
 import { useNuxtApp } from 'nuxt/app';
+import useDialogue from '../composables/useDialogue.ts';
 import useSimpleHead from '../composables/useSimpleHead.ts';
 import { DateTime } from 'luxon';
 import gm from 'avris-generator';
@@ -149,6 +150,7 @@ import { min, max, closed, MONTHS, AREAS, TRANSFER_METHODS } from '../src/timesh
 export default {
     async setup() {
         const { $translator: translator } = useNuxtApp();
+        const dialogue = useDialogue();
         useSimpleHead({
             title: `${translator.translate('admin.header')} • Volunteering timesheets`,
         }, translator);
@@ -158,6 +160,7 @@ export default {
         await Promise.all([persistent, moderation]);
 
         return {
+            dialogue,
             persistent: persistent.data.value,
             moderation: moderation.data.value,
         };
@@ -243,14 +246,14 @@ export default {
                 : 'is-invalid';
         },
         async save() {
-            await this.$post('/admin/timesheet', {
+            await this.dialogue.postWithAlertOnError('/api/admin/timesheet', {
                 timesheets: {
                     timesheet: this.timesheet,
                     transfer: this.transferMethod,
                     details: this.transferDetails,
                 },
             });
-            await this.$alert('Saved successfully', 'success');
+            await this.dialogue.alert('Saved successfully', 'success');
         },
         cellKeydown(e) {
             let newFocusMonth = this.focusMonth;

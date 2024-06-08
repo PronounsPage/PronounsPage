@@ -28,7 +28,6 @@
             <ScrollButton />
         </div>
         <Footer />
-        <DialogueBox ref="dialogue" />
         <Lightbox />
     </div>
 </template>
@@ -36,18 +35,13 @@
 <script lang="ts">
 import { useCookie } from 'nuxt/app';
 import { defineComponent } from 'vue';
-import type { AxiosRequestConfig } from 'axios';
 import sorter from 'avris-sorter';
-import { sleep } from '../src/helpers.ts';
 import md5 from 'js-md5';
 import { longtimeCookieSetting } from '../src/cookieSettings.ts';
 import { LoadScriptError } from '../src/errors.ts';
-import type { default as dialogueBox, DialogueMessage } from '../components/DialogueBox.vue';
-import type { Color } from '../src/bootstrap.ts';
 import useConfig from '../composables/useConfig.ts';
+import useDialogue from '../composables/useDialogue.ts';
 import useDark from '../composables/useDark.ts';
-
-type DialogueBox = InstanceType<typeof dialogueBox>;
 
 // no need to be super secure, just a sign that the page is not public
 const TESTER_PASSWORD_HASH = '82feeb96d60170e714df8fb062301e90';
@@ -58,27 +52,13 @@ declare global {
     }
 }
 
-declare module 'vue/types/vue' {
-    interface Vue {
-        $alert(message: string | DialogueMessage, color?: Color): Promise<string | string[] | undefined>;
-        $confirm(message?: string | DialogueMessage, color?: Color): Promise<string | string[] | undefined>;
-        $editor(
-            value: string | string[],
-            message?: string | DialogueMessage,
-            color?: Color,
-        ): Promise<string | string[] | undefined>;
-        $alertRaw(message: string | DialogueMessage, color?: Color): Promise<string | string[] | undefined>;
-
-        $post<T = unknown>(url: string, data?: unknown, options?: AxiosRequestConfig, timeout?: number): Promise<T>;
-    }
-}
-
 export default defineComponent({
     setup() {
         useDark();
         const testerPasswordCookie = useCookie('tester-password', longtimeCookieSetting);
         return {
             config: useConfig(),
+            dialogue: useDialogue(),
             testerPasswordCookie,
         };
     },
@@ -105,76 +85,8 @@ export default defineComponent({
         testerPasswordValid(): boolean {
             return !!this.testerPasswordCookie && md5(this.testerPasswordCookie) === TESTER_PASSWORD_HASH;
         },
-        dialogue(): DialogueBox {
-            return this.$refs.dialogue as DialogueBox;
-        },
     },
     mounted() {
-        Vue.prototype.$alert = (
-            message: string | DialogueMessage,
-            color: Color = 'primary',
-        ): Promise<string | string[] | undefined> => {
-            return new Promise((resolve, reject) => {
-                this.dialogue.show(false, message, color, undefined, undefined, resolve, reject);
-            });
-        };
-        Vue.prototype.$confirm = (
-            message: string | DialogueMessage = '',
-            color: Color = 'primary',
-        ): Promise<string | string[] | undefined> => {
-            return new Promise((resolve, reject) => {
-                this.dialogue.show(true, message, color, undefined, undefined, resolve, reject);
-            });
-        };
-        Vue.prototype.$editor = (
-            value: string | string[],
-            message: string | DialogueMessage = '',
-            color: Color = 'primary',
-        ): Promise<string | string[] | undefined> => {
-            return new Promise((resolve, reject) => {
-                this.dialogue.show(false, message, color, value, 'lg', resolve, reject);
-            });
-        };
-        Vue.prototype.$alertRaw = (
-            message: string | DialogueMessage,
-            color: Color = 'primary',
-        ): Promise<string | string[] | undefined> => {
-            return new Promise((resolve, reject) => {
-                this.dialogue.show(
-                    false,
-                    `<pre class="text-start"><code>${message}</code></pre>`,
-                    color,
-                    undefined,
-                    'lg',
-                    resolve,
-                    reject,
-                );
-            });
-        };
-        Vue.prototype.$post = <T = unknown>(
-            url: string,
-            data: unknown = undefined,
-            options: AxiosRequestConfig = {},
-            timeout = 30000,
-        ): Promise<T> => {
-            return new Promise((resolve, reject) => {
-                this.$axios.$post(url, data, { ...options, timeout })
-                    .then((data) => resolve(data))
-                    .catch(async (error) => {
-                        let errorMessage = this.$t('error.generic');
-                        if (typeof error.response?.data?.error === 'string') {
-                            errorMessage = this.$t(error.response?.data?.error);
-                            // in case no translatable key was provided
-                            if (errorMessage === undefined) {
-                                errorMessage = error.response?.data?.error;
-                            }
-                        }
-                        await this.$alert(errorMessage, 'danger');
-                        reject(new Error(`POST to ${url} failed: ${error.response?.data?.error || 'unknown error'}`));
-                    });
-            });
-        };
-
         sorter();
 
         this.confirmAge();
@@ -206,10 +118,7 @@ export default defineComponent({
                 return;
             }
 
-            while (this.$refs.dialogue === undefined) {
-                await sleep(100);
-            }
-            await this.$alert(this.$t('footer.ageLimit'));
+            await this.dialogue.alert(this.$t('footer.ageLimit'));
 
             localStorage.setItem('ageConfirmed', '1');
         },

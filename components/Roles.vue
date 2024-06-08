@@ -26,6 +26,7 @@
 <script>
 import allLocalesRaw from '../locale/locales.ts';
 import useConfig from '../composables/useConfig.ts';
+import useDialogue from '../composables/useDialogue.ts';
 const allLocales = ['*'];
 for (const { code } of allLocalesRaw) {
     allLocales.push(code);
@@ -38,6 +39,7 @@ export default {
     setup() {
         return {
             config: useConfig(),
+            dialogue: useDialogue(),
         };
     },
     data() {
@@ -78,9 +80,9 @@ export default {
                 return `${r.locale}-${r.area}`;
             }).join('|');
 
-            await this.$confirm(this.$t('admin.user.confirmRole', { username: this.user.username, role: roles }));
+            await this.dialogue.confirm(this.$t('admin.user.confirmRole', { username: this.user.username, role: roles }));
 
-            await this.$post(`/user/${this.user.id}/set-roles`, { roles });
+            await this.dialogue.postWithAlertOnError(`/api/user/${this.user.id}/set-roles`, { roles });
 
             this.user.roles = roles;
         },

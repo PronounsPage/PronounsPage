@@ -114,6 +114,7 @@
 import { pronounLibrary } from '../src/data.ts';
 import { LazyHydrationWrapper } from 'vue3-lazy-hydration';
 import useConfig from '../composables/useConfig.ts';
+import useDialogue from '../composables/useDialogue.ts';
 
 export default {
     components: { LazyHydrationWrapper },
@@ -124,6 +125,7 @@ export default {
     setup() {
         return {
             config: useConfig(),
+            dialogue: useDialogue(),
         };
     },
     data() {
@@ -136,20 +138,20 @@ export default {
     },
     methods: {
         async approve() {
-            await this.$post(`/sources/approve/${this.source.id}`);
+            await this.dialogue.postWithAlertOnError(`/api/sources/approve/${this.source.id}`);
             this.source.approved = true;
             this.source.base = null;
             this.$forceUpdate();
         },
         async hide() {
-            await this.$post(`/sources/hide/${this.source.id}`);
+            await this.dialogue.postWithAlertOnError(`/api/sources/hide/${this.source.id}`);
             this.source.approved = false;
             this.$forceUpdate();
         },
         async remove() {
-            await this.$confirm(this.$t('crud.removeConfirm'), 'danger');
+            await this.dialogue.confirm(this.$t('crud.removeConfirm'), 'danger');
 
-            await this.$post(`/sources/remove/${this.source.id}`);
+            await this.dialogue.postWithAlertOnError(`/api/sources/remove/${this.source.id}`);
             this.deleted = true;
             this.$forceUpdate();
         },

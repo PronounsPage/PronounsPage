@@ -119,7 +119,6 @@
         "@typescript-eslint/eslint-plugin": "^7.14.1",
         "@typescript-eslint/parser": "^7.14.1",
         "avris-daemonise": "^0.0.2",
-        "axios": "^0.21.4",
         "bootstrap": "^5.3.1",
         "clipboard": "^2.0.6",
         "eslint": "^8.56.0",

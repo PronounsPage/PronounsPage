@@ -77,6 +77,7 @@
 
 <script>
 import useConfig from '../composables/useConfig.ts';
+import useDialogue from '../composables/useDialogue.ts';
 import useSocial from '../composables/useSocial.ts';
 
 export default {
@@ -89,6 +90,7 @@ export default {
         const { buildSocialLoginConnectLink } = useSocial();
         return {
             config: useConfig(),
+            dialogue: useDialogue(),
             buildSocialLoginConnectLink,
         };
     },
@@ -100,21 +102,21 @@ export default {
     },
     methods: {
         async disconnect() {
-            await this.$confirm(this.$t('user.socialConnection.disconnectConfirm', { email: this.$user().email }), 'danger');
+            await this.dialogue.confirm(this.$t('user.socialConnection.disconnectConfirm', { email: this.$user().email }), 'danger');
 
             this.disconnecting = true;
             try {
-                const response = await this.$post(`/user/social-connection/${this.provider}/disconnect`);
+                const response = await this.dialogue.postWithAlertOnError(`/api/user/social-connection/${this.provider}/disconnect`);
                 this.$emit('disconnected', response);
             } finally {
                 this.disconnecting = false;
             }
         },
         async depreciationNotice(link) {
-            await this.$alert(this.$t('user.login.depreciationNotice', { link }), 'warning');
+            await this.dialogue.alert(this.$t('user.login.depreciationNotice', { link }), 'warning');
         },
         async brokenNotice() {
-            await this.$alert(this.$t('user.login.brokenNotice'), 'warning');
+            await this.dialogue.alert(this.$t('user.login.brokenNotice'), 'warning');
         },
     },
 };

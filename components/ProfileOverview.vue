@@ -25,11 +25,18 @@
 </template>
 
 <script>
+import useDialogue from '../composables/useDialogue.ts';
+
 export default {
     props: {
         username: { required: true },
         profile: { required: true },
         locale: { required: true },
+    },
+    setup() {
+        return {
+            dialogue: useDialogue(),
+        };
     },
     data() {
         return {
@@ -38,11 +45,11 @@ export default {
     },
     methods: {
         async removeProfile(locale) {
-            await this.$confirm(this.$t('profile.deleteConfirm'), 'danger');
+            await this.dialogue.confirm(this.$t('profile.deleteConfirm'), 'danger');
 
             this.deleting = true;
             try {
-                const response = await this.$post(`/profile/delete/${locale}`);
+                const response = await this.dialogue.postWithAlertOnError(`/api/profile/delete/${locale}`);
                 this.$emit('update', response);
             } finally {
                 this.deleting = false;
