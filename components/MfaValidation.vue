@@ -8,7 +8,7 @@
                     <Icon v="mobile" />
                     <T>user.mfa.header</T>
                 </p>
-                <form :disabled="saving" @submit.prevent="validate">
+                <form :inert="saving" @submit.prevent="validate">
                     <div class="input-group mb-3">
                         <input
                             v-if="!recovery"

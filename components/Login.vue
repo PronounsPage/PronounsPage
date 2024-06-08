@@ -21,7 +21,7 @@
                             </div>
                         </div>
                         <div class="col-12 col-md-8">
-                            <form :disabled="saving" class="mb-4 mb-md-0" @submit.prevent="login">
+                            <form :inert="saving" class="mb-4 mb-md-0" @submit.prevent="login">
                                 <input
                                     v-model="usernameOrEmail"
                                     type="text"
@@ -55,7 +55,7 @@
                         </p>
                     </div>
 
-                    <form :disabled="saving" @submit.prevent="validate">
+                    <form :inert="saving" @submit.prevent="validate">
                         <div class="input-group mb-3">
                             <input
                                 ref="code"
