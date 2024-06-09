@@ -31,6 +31,10 @@ export default {
     async mounted() {
         await this.$loadScript('shopify', 'https://sdks.shopifycdn.com/js-buy-sdk/v2/latest/index.umd.min.js');
 
+        if (typeof window.ShopifyBuy === 'undefined') {
+            return;
+        }
+
         const client = window.ShopifyBuy.buildClient({
             domain: 'shop.pronouns.page',
             storefrontAccessToken: process.env.SHOPIFY_STOREFRONT_TOKEN,
