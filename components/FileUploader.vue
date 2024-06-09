@@ -42,6 +42,7 @@ export default {
         form: { type: Boolean },
         classes: { default: 'btn btn-outline-primary btn-sm' },
     },
+    emits: ['uploaded'],
     data() {
         return {
             uploading: false,

@@ -14,6 +14,7 @@ export default {
         before: { required: true },
         after: { required: true },
     },
+    emits: ['change'],
     data() {
         return {
             propagate: false,

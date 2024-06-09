@@ -86,6 +86,7 @@ export default {
         providerOptions: { required: true },
         connection: {},
     },
+    emits: ['setAvatar', 'disconnected'],
     setup() {
         const { buildSocialLoginConnectLink } = useSocial();
         return {

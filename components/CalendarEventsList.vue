@@ -25,6 +25,7 @@ export default {
         year: { required: true },
         addButton: { type: Boolean },
     },
+    emits: ['add'],
     data() {
         return {
             filter: '',

@@ -53,6 +53,7 @@ export default defineComponent({
         removeButton: { type: Boolean },
         month: { type: Boolean },
     },
+    emits: ['add', 'delete'],
     setup() {
         return {
             config: useConfig(),

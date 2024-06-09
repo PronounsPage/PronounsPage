@@ -118,6 +118,7 @@ export default defineComponent({
         versions: { type: Boolean },
         events: { default: undefined, type: Array as PropType<Event[] | undefined> },
     },
+    emits: ['filter'],
     setup() {
         return {
             config: useConfig(),

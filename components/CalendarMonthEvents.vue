@@ -26,6 +26,7 @@ export default defineComponent({
         filter: { default: '', type: String },
         addButton: { type: Boolean },
     },
+    emits: ['add'],
     computed: {
         events(): TranslatedEvent[] {
             const events = [];

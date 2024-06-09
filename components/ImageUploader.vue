@@ -21,6 +21,7 @@ export default {
         small: { type: Boolean },
         sizes: { default: 'all' },
     },
+    emits: ['uploaded'],
     methods: {
         uploaded(ids) {
             this.$emit('uploaded', ids);

@@ -27,6 +27,7 @@ export default {
         styles: { default: () => ['light'] },
         skipIcons: { default: () => [] },
     },
+    emits: ['change'],
     data() {
         return {
             icons,

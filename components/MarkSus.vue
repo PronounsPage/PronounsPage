@@ -10,6 +10,7 @@
 
 <script>
 export default {
+    emits: ['hasSus'],
     data() {
         return {
             moderation: null,

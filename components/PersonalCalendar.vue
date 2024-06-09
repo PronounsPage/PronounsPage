@@ -35,6 +35,7 @@ export default defineComponent({
         removeButton: { type: Boolean },
         maxitems: { default: null, type: Number as PropType<number | null> },
     },
+    emits: ['delete'],
     computed: {
         eventObjects(): Event[] {
             return Calendar.generatePersonalCalendarEvents(this.events, this.year);

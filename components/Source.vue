@@ -122,6 +122,7 @@ export default {
         source: { required: true },
         manage: { type: Boolean },
     },
+    emits: ['edit-source'],
     setup() {
         return {
             config: useConfig(),

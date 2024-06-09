@@ -33,6 +33,7 @@ export default {
         profile: { required: true },
         locale: { required: true },
     },
+    emits: ['update'],
     setup() {
         return {
             dialogue: useDialogue(),

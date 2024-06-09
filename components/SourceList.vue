@@ -25,6 +25,7 @@ export default {
         filterType: { default: '' },
         manage: { type: Boolean },
     },
+    emits: ['edit-source'],
     data() {
         const sourcesMap = {};
         for (const source of this.sources) {
