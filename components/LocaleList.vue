@@ -1,5 +1,5 @@
 <template>
-    <div class="border rounded overflow-hidden">
+    <div class="border rounded overflow-hidden list-group-item-bg">
         <div class="list-group d-flex flex-wrap flex-row list-group-flush">
             <template v-for="(options, locale) in locales">
                 <a

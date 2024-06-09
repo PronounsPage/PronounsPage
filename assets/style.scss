@@ -249,6 +249,10 @@ form[disabled] {
     padding-inline-start: calc(#{$list-group-item-padding-x} - 2px);
 }
 
+.list-group-item-bg {
+    background-color: $white;
+}
+
 .bold {
     font-weight: bold;
 }
