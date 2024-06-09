@@ -956,7 +956,7 @@ terms:
             violations: >
                 Se tiene prohibido publicar en el Servicio cualquier Contenido que pueda romper la ley o violar normas sociales,
                 incluyendo, pero sin limitación a:
-            violationsExamples: 
+            violationsExamples:
                 ableism: 'capacitismo'
                 miscellaneous: 'misceláneo'
                 pedophilia: 'apología de la pedofilia entendida de manera general'
