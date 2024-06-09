@@ -1,19 +1,26 @@
 <template>
     <Page>
-        <div class="list-group d-flex flex-wrap flex-row my-4">
-            <a
-                v-for="(options, locale) in $locales"
-                :key="locale"
-                :href="options.url"
-                class="list-group-item list-group-item-action list-group-item-hoverable w-md-50"
-            >
-                <div class="h3">
-                    <LocaleIcon :locale="options" class="mx-2" />
-                    {{ options.name }}
-                    <small v-if="options.extra" class="text-muted">({{ options.extra }})</small>
-                </div>
-            </a>
-        </div>
+        <section v-if="Object.keys(suggestedLocales).length > 0">
+            <p class="mb-2">
+                <Icon v="lightbulb" />
+                Suggested languages, based on your browser settings:
+            </p>
+            <LocaleList :locales="suggestedLocales" />
+        </section>
+
+        <section>
+            <div class="input-group bg-white mb-2">
+                <span class="input-group-text">
+                    <Icon v="filter" />
+                </span>
+                <input ref="filter" v-model="filter" class="form-control" autofocus :placeholder="$t('crud.filterLong')">
+                <button v-if="filter" class="btn btn-outline-danger" @click="filter = ''; $tRefs.filter?.focus()">
+                    <Icon v="times" />
+                </button>
+            </div>
+            <LocaleList :locales="$locales" :filter="filter" />
+        </section>
+
         <!--
         <template #below>
             <LanguageMap />
@@ -28,8 +35,41 @@
     </Page>
 </template>
 
-<script setup lang="ts">
+<script lang="ts">
+import Vue from 'vue';
+import type { LocaleDescription } from '~/locale/locales.ts';
+
+interface Refs {
+    filter: HTMLInputElement | undefined;
+}
+
+export default Vue.extend({
+    data() {
+        return {
+            filter: '',
+            suggestedLocales: {} as Record<string, LocaleDescription>,
+        };
+    },
+    computed: {
+        $tRefs(): Refs {
+            return this.$refs as unknown as Refs;
+        },
+    },
+    mounted() {
+        const browserLocales = window.navigator.languages || [window.navigator.language || (window.navigator as any).userLanguage];
+
+        const supportedLocaleCodes = browserLocales
+            .map((code) => code.includes('-') ? code.split('-')[0] : code)
+            .filter((code) => this.$locales.hasOwnProperty(code));
+
+        this.suggestedLocales = Object.fromEntries(
+            Array.from(new Set(supportedLocaleCodes))
+                .map((code: string) => [code, this.$locales[code]]),
+        );
+    },
+});
 </script>
+
 <style lang="scss" scoped>
     @import "assets/variables";
 
