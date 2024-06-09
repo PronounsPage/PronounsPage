@@ -327,6 +327,11 @@ links:
             icon: 'play-circle'
             url: 'https://youtu.be/UjqKcvu3Ycs'
             headline: 'How Queer Communities Created Secret Languages'
+        -
+            icon: 'podcast'
+            url: 'https://gender.libsyn.com/episode-13-kirby-conrod'
+            headline: 'Gender Reveal – Episode 13: Kirby Conrod'
+            extra: ' – Episode about the usage of {/they=they/them} pronouns with a PhD candidate in linguistics'
         - # TODO might be moved to academic whenever we have more of those
             icon: 'link'
             url: 'https://www.nyu.edu/life/global-inclusion-and-diversity/learning-and-development/toolkits/pronouns.html#resources'
@@ -389,6 +394,13 @@ links:
             url: 'https://genders.wtf/'
             headline: 'Genders.WTF'
             extra: ' – a collection of forms asking users for their gender in a hilariously wrong way'
+        -
+            icon: 'code'
+            url: 'https://github.com/amwmedia/eslint-plugin-woke'
+            headline: 'eslint-plugin-woke'
+            extra: >
+                – ESLint plugin to promote diversity and inclusion in codebases,
+                regarding racism, profanity, gender and LGBTQ
 
     zine:
         enabled: false
