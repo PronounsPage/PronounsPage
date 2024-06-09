@@ -6,12 +6,15 @@ home:
     link: 'Startseite'
     header: 'Pronomen'
     headerLong: 'Liste von Pronomen'
+    welcome: 'Willkommen zu pronouns.page!'
+    intro: >
+        Wir sind eine Informationsquelle über nichtbinäre und geschlechtsneutrale Sprache.
     why: 'Warum sind Pronomen wichtig?'
     about:
         - >
             Wir alle benutzen Pronomen. Wir benutzen sie, wenn wir eine Person erwähnen, ohne den Namen der Person zu verwenden.
             Die meisten Menschen nutzen entweder {/sie=„sie“} oder {/er=„er“}, und wir schließen aus deren Aussehen und Namen, welches der beiden zu verwenden ist.
-            Aber in Wahrheit ist es nicht so einfach …
+            Aber in Wahrheit ist es nicht so einfach…
         - >
             Das Konzept von Geschlecht ist kompliziert. Manche Menschen „sehen nicht aus“ wie ihr Geschlecht.
             Manche bevorzugen es, mit einem anderen Pronomen angesprochen zu werden als zuerst vermutet, und
@@ -473,7 +476,7 @@ contact:
         entries:
             header: 'Einträge hinzufügen'
             description: >
-                Viele Bereiche der Website (Substantive, queere Terminologie, inklusives Wörterbuch …) haben die
+                Viele Bereiche der Website (Substantive, queere Terminologie, inklusives Wörterbuch…) haben die
                 Möglichkeit, Einträge hinzuzufügen und zu bearbeiten. Wenn du der Meinung bist, dass etwas fehlt oder
                 falsch ist, zögere nicht, deinen Beitrag einzureichen.
         version:
