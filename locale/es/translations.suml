@@ -739,7 +739,7 @@ profile:
             Indian: 'India'
         header: 'Zona horaria'
         placeholder: 'Selecciona tu zona horaria'
-        approximate: 'Es solo una locación aproximada'
+        approximate: 'Es sólo una ubicación aproximada'
 
     sensitive:
         header: 'Advertencia de contenido'
@@ -799,7 +799,7 @@ profile:
     share:
         pronouns: 'Incluir pronombres'
         atAlternative: 'Usa la notación /u/'
-        local: 'Enlace a esta versión de idioma'
+        local: 'Enlace a la versión en este idioma'
         customise: 'Personalizar el enlace'
     markdown:
         enable: 'Habilite la sintaxis de Markdown en su tarjeta.'
