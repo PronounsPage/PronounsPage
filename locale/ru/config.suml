@@ -92,7 +92,7 @@ sources:
     route: 'sources'
     submit: true
     mergePronouns: {}
-    extraTypes: []
+    extraTypes: ['avoiding']
 
 nouns:
     enabled: true
