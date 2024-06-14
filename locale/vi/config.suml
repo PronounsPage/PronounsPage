@@ -98,7 +98,8 @@ nouns:
     pluralsRequired: false
     declension: false
     submit: true
-    templates: true
+    templates:
+        enabled: false
 
 community:
     route: 'thuật-ngữ'

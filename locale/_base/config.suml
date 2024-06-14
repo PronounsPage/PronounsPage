@@ -120,7 +120,8 @@ nouns:
     pluralsRequired: false
     declension: false
     submit: true
-    templates: true
+    templates:
+        enabled: true
 
 community:
     route: 'terminology'

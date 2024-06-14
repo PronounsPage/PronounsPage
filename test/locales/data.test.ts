@@ -2,11 +2,11 @@ import { describe, expect, test } from '@jest/globals';
 
 import allLocales from '../../locale/locales.ts';
 import { loadTsv } from '../../src/tsv.ts';
-import { Example } from '../../src/classes.ts';
+import { Example, gendersWithNumerus } from '../../src/classes.ts';
 import type { ExpectationResult } from 'expect';
 import { loadSumlFromBase } from '../../server/loader.ts';
 import type { Config } from '../../locale/config.ts';
-import type { PronounExamplesData, PronounsData } from '../../plugins/data';
+import type { NounTemplatesData, PronounExamplesData, PronounsData } from '../../plugins/data';
 
 const __dirname = new URL('.', import.meta.url).pathname;
 
@@ -40,6 +40,8 @@ describe.each(allLocales)('data files of $code', ({ code }) => {
     const config = loadSumlFromBase(`locale/${code}/config`) as Config;
 
     const examples = loadTsv<PronounExamplesData>(`${__dirname}/../../locale/${code}/pronouns/examples.tsv`);
+
+    const nounTemplates = loadTsv<NounTemplatesData>(`${__dirname}/../../locale/${code}/nouns/nounTemplates.tsv`);
 
     test('pronouns/pronouns.tsv match schema', async () => {
         const { default: MORPHEMES } = await import(`../../locale/${code}/pronouns/morphemes.js`);
@@ -95,5 +97,24 @@ describe.each(allLocales)('data files of $code', ({ code }) => {
     test('pronouns/examples.tsv contains honorific examples when language has honorifics', () => {
         const hasExamplesWithHonorifics = examples.some((example) => example.isHonorific);
         expect(hasExamplesWithHonorifics).toBe(!!config.pronouns.honorifics);
+    });
+
+    test('nouns/nounTemplates.tsv match schema', () => {
+        if (nounTemplates.length === 0) {
+            return;
+        }
+        const required = ['masc', 'fem', 'neutr', 'mascPl', 'femPl', 'neutrPl'];
+        const actual = Object.keys(nounTemplates[0]);
+        expect(actual).toEqual(required);
+    });
+    test('nouns/nounTemplates.tsv contains templates when templates are enabled', () => {
+        expect(nounTemplates.length > 0).toBe(config.nouns.templates?.enabled);
+    });
+    test('nouns/nounTemplates.tsv have exactly one hyphen as placeholder for root', () => {
+        for (const template of nounTemplates) {
+            for (const genderWithNumerus of gendersWithNumerus) {
+                expect(template[genderWithNumerus]).toMatch(/^(?:[^-]*-[^-]*(?:\/|$))+/);
+            }
+        }
     });
 });

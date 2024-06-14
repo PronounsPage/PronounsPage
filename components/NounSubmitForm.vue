@@ -80,7 +80,7 @@
                 </button>
             </div>
 
-            <template v-if="$config.nouns.templates">
+            <template v-if="$config.nouns.templates?.enabled">
                 <a v-if="!templateVisible" href="#" class="btn btn-outline-primary w-100 mb-3" @click.prevent="templateVisible = true">
                     <Icon v="copy" />
                     <T>nouns.template.header</T>
@@ -91,58 +91,50 @@
                         <T>nouns.template.header</T>
                     </a>
                     <div class="card-body">
-                        <T>nouns.template.root</T><T>quotation.colon</T>
-                        <input v-model="templateBase" class="form-control form-control-sm d-inline-block w-auto" autofocus>
-                        <table class="table table-striped table-hover table-fixed-3 mt-2">
-                            <thead>
-                                <tr>
-                                    <th class="text-nowrap">
-                                        <Icon v="mars" />
-                                        <span class="d-none d-md-inline"><T>nouns.masculine</T></span>
-                                        <span class="d-md-none"><T>nouns.masculineShort</T></span>
-                                    </th>
-                                    <th class="text-nowrap">
-                                        <Icon v="venus" />
-                                        <span class="d-none d-md-inline"><T>nouns.feminine</T></span>
-                                        <span class="d-md-none"><T>nouns.feminineShort</T></span>
-                                    </th>
-                                    <th class="text-nowrap">
-                                        <Icon v="neuter" />
-                                        <span class="d-none d-md-inline"><T>nouns.neuter</T></span>
-                                        <span class="d-md-none"><T>nouns.neuterShort</T></span>
-                                    </th>
-                                    <th></th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr v-for="(template, i) in templates" :key="i">
-                                    <td>
-                                        <Noun :noun="template" gender="masc" />
-                                    </td>
-                                    <td>
-                                        <Noun :noun="template" gender="fem" />
-                                    </td>
-                                    <td>
-                                        <Noun :noun="template" gender="neutr" />
-                                    </td>
-                                    <th>
-                                        <ul class="list-unstyled list-btn-concise">
-                                            <li>
-                                                <button
-                                                    type="button"
-                                                    class="btn btn-concise btn-outline-primary btn-sm"
-                                                    :disabled="!templateBase"
-                                                    @click="applyTemplate(template)"
-                                                >
-                                                    <Icon v="copy" />
-                                                    <span class="btn-label"><T>nouns.template.apply</T></span>
-                                                </button>
-                                            </li>
-                                        </ul>
-                                    </th>
-                                </tr>
-                            </tbody>
-                        </table>
+                        <div class="input-group mb-3 bg-white">
+                            <span class="input-group-text">
+                                <Icon v="scroll-old" />
+                            </span>
+                            <input
+                                v-model="templateBase"
+                                class="form-control form-control-sm border-primary"
+                                autofocus
+                                :placeholder="$t('nouns.template.root')"
+                            >
+                            <template v-if="$config.nouns.templates.filter">
+                                <span class="input-group-text">
+                                    <Icon v="filter" />
+                                </span>
+                                <input
+                                    ref="templateFilter"
+                                    v-model="templateFilter"
+                                    class="form-control form-control-sm border-primary"
+                                    :placeholder="$t('crud.filterLong')"
+                                >
+                                <button
+                                    v-if="templateFilter"
+                                    class="btn btn-sm btn-outline-danger"
+                                    @click="templateFilter = ''; $tRefs.templateFilter?.focus()"
+                                >
+                                    <Icon v="times" />
+                                </button>
+                            </template>
+                        </div>
+                        <NounTemplatesTable :template-base="templateBase" :filter="templateFilter">
+                            <template #buttons="{ template }">
+                                <li>
+                                    <button
+                                        type="button"
+                                        class="btn btn-concise btn-outline-primary btn-sm"
+                                        :disabled="!templateBase"
+                                        @click="applyTemplate(template)"
+                                    >
+                                        <Icon v="copy" />
+                                        <span class="btn-label"><T>nouns.template.apply</T></span>
+                                    </button>
+                                </li>
+                            </template>
+                        </NounTemplatesTable>
                     </div>
                 </div>
             </template>
@@ -175,9 +167,13 @@
 
 <script lang="ts">
 import Vue from 'vue';
-import { nounTemplates, abbreviations } from '../src/data.ts';
+import { abbreviations } from '../src/data.ts';
 import type { Noun, MinimalNoun } from '../src/classes.ts';
 import type { Config } from '../locale/config.ts';
+
+interface Refs {
+    templateFilter: HTMLInputElement | undefined;
+}
 
 const emptyForm = (config: Config): MinimalNoun => {
     return {
@@ -199,15 +195,14 @@ export default Vue.extend({
             submitting: false,
             afterSubmit: false,
             templateBase: '',
+            templateFilter: '',
             templateVisible: false,
             abbreviations,
         };
     },
     computed: {
-        templates() {
-            return nounTemplates.map((template) => {
-                return template.fill(this.templateBase || '-');
-            });
+        $tRefs(): Refs {
+            return this.$refs as unknown as Refs;
         },
     },
     methods: {

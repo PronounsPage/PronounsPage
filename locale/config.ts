@@ -381,7 +381,19 @@ interface NounsConfig {
     /**
      * whether the configured locale uses noun templates in `nouns/nounTemplates.tsv`
      */
-    templates: boolean;
+    templates: Toggable<NounTemplatesConfig>;
+}
+
+interface NounTemplatesConfig {
+    /**
+     * route path for noun templates (translated)
+     */
+    route?: string;
+    /**
+     * whether a filter is shown for templates, useful when the language has several templates
+     * @default false
+     */
+    filter?: boolean;
 }
 
 interface CommunityConfig {

@@ -49,7 +49,8 @@ nouns:
     pluralsRequired: false
     declension: false
     submit: true
-    templates: true
+    templates:
+        enabled: false
 
 inclusive:
     enabled: false

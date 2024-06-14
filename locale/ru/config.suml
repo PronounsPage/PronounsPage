@@ -102,7 +102,10 @@ nouns:
     pluralsRequired: false
     declension: false
     submit: true
-    templates: true
+    templates:
+        enabled: true
+        route: 'endings'
+        filter: true
 
 community:
     route: 'terminology'

@@ -876,7 +876,7 @@ export interface NounRaw {
 }
 
 export const genders = ['masc', 'fem', 'neutr'] as const;
-const gendersWithNumerus = ['masc', 'fem', 'neutr', 'mascPl', 'femPl', 'neutrPl'] as const;
+export const gendersWithNumerus = ['masc', 'fem', 'neutr', 'mascPl', 'femPl', 'neutrPl'] as const;
 
 export class Noun {
     id: string;
