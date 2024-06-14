@@ -14,7 +14,7 @@ import assert from 'assert';
 import { addMfaInfo } from './mfa.js';
 import buildLocaleList from '../../src/buildLocaleList.ts';
 import { lookupBanArchive } from '../ban.js';
-import copyAvatar from '../avatarCopy.ts';
+import copyImage from '../imageCopy.ts';
 import { usernameRegex, usernameUnsafeRegex } from '../../src/username.ts';
 const config = loadSuml('config');
 import auditLog from '../audit.ts';
@@ -653,7 +653,7 @@ router.get('/user/social/:provider', handleErrorAsync(async (req, res) => {
     await invalidateAuthenticatorsOfType(req.db, dbUser.id, req.params.provider);
 
     if (!payload.avatarCopy && payload.avatar) {
-        payload.avatarCopy = await copyAvatar(req.params.provider, payload.avatar);
+        payload.avatarCopy = await copyImage(`images-copy/${req.params.provider}`, payload.avatar);
     }
 
     await saveAuthenticator(req.db, req.params.provider, dbUser, payload);
