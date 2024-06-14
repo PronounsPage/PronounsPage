@@ -152,7 +152,7 @@ router.get('/discord/linked-role', async (req, res) => {
 router.get('/discord/oauth2', handleErrorAsync(async (req, res) => {
     const { code } = req.query;
     if (!code) {
-        return res.status(400).send("missing state");
+        return res.status(400).send('missing state');
     }
     const
         token = await getOAuthTokens(code),
