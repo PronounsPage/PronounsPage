@@ -24,14 +24,16 @@ const fetchEvents = async (): Promise<MiastamaszerujaceEvent[]> => {
     const eventsImgs = dom.window.document.querySelectorAll('img[src="https://miastamaszerujace.pl/wp-content/uploads/2021/11/Zasob-6@4x.png"]');
     for (const eventImg of eventsImgs) {
         const p = eventImg.closest('p')!;
-        if (p.textContent!.includes('Daty kolejnych')) {
+        if (p.textContent!.includes('Daty kolejnych') || p.textContent!.includes('Marsz organizowany przez grupę współpracującą')) {
             continue;
         }
 
         const [day, month] = p.querySelector('b,strong')!.textContent!.trim().split('/');
         const date = new Day(year, parseInt(month), parseInt(day));
 
-        const name = [...p.childNodes].filter((c) => c.nodeType === 3 /* text node */).map((c) => c.textContent!.trim())
+        const name = [...p.childNodes]
+            .filter((c) => c.nodeType === 3 /* text node */ || c.nodeName === 'A')
+            .map((c) => c.textContent!.trim())
             .filter((t) => !!t)
             .join(' ');
 
@@ -61,7 +63,7 @@ const fetchEvents = async (): Promise<MiastamaszerujaceEvent[]> => {
     const previous = fs.existsSync(path) ? JSON.parse(fs.readFileSync(path).toString('utf-8')) : [];
     if (JSON.stringify(events) !== JSON.stringify(previous)) {
         console.log('wykryto zmiany, wysyłam maila');
-        mailer('andrea@pronouns.page', 'miastamaszerujace', {
+        mailer('kontakt@zaimki.pl', 'miastamaszerujace', {
             before: JSON.stringify(previous, null, 4),
             after: JSON.stringify(events, null, 4),
             maxwidth: '100%',
