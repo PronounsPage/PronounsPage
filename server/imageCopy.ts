@@ -24,9 +24,9 @@ export default async (prefix: string, url: string, ttlDays: number | null = null
     const key = `${prefix}/${md5(url)}.${isSvg ? 'svg' : 'png'}`;
 
     try {
-        const metadata = await s3.headObject({ Key: key, ...awsParams }) as any;
+        const metadata = await s3.headObject({ Key: key, ...awsParams });
 
-        if (ttlDays !== null && metadata!.LastModified < new Date(new Date().setDate(new Date().getDate() - ttlDays))) {
+        if (ttlDays !== null && metadata.LastModified! < new Date(new Date().setDate(new Date().getDate() - ttlDays))) {
             throw 'force refresh';
         }
 
