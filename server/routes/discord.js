@@ -134,9 +134,9 @@ const updateMetadata = async (req, res) => {
             },
             body: JSON.stringify({
                 platform_name: 'Pronouns.Page',
-                metadata: Object.fromEntries(metaData.entries().map(
+                metadata: Object.fromEntries(metaData.entries()).map(
                     ([key, value]) => [key.toLowerCase(), value],
-                )),
+                ),
             }),
         },
     );
@@ -151,6 +151,9 @@ router.get('/discord/linked-role', async (req, res) => {
 
 router.get('/discord/oauth2', handleErrorAsync(async (req, res) => {
     const { code } = req.query;
+    if (!code) {
+        return res.status(400).send('missing state');
+    }
     const
         token = await getOAuthTokens(code),
         userData = await getUserData(token);
