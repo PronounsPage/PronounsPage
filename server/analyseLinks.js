@@ -3,6 +3,7 @@ import './setup.ts';
 import dbConnection from './db.ts';
 import SQL from 'sql-template-strings';
 import { LinkAnalyser } from '../src/links.js';
+import copyImage from './imageCopy.ts';
 
 const timer = (ms) => new Promise((res) => setTimeout(res, ms));
 
@@ -17,7 +18,12 @@ const timer = (ms) => new Promise((res) => setTimeout(res, ms));
             continue;
         }
         const results = await Promise.all(chunk.map(({ url }) => Promise.race([
-            analyser.analyse(url),
+            analyser.analyse(url).then(async (result) => {
+                if (result.favicon) {
+                    result.faviconCache = await copyImage('favicon-cache', result.favicon, 30);
+                }
+                return result;
+            }),
             new Promise((resolve) => setTimeout(() => resolve({ url, error: new Error('timeout') }), 12000)),
         ])));
         for (const result of results) {
@@ -30,6 +36,7 @@ const timer = (ms) => new Promise((res) => setTimeout(res, ms));
                 await db.get(SQL`UPDATE links
                     SET expiresAt = ${expireAt},
                         favicon = ${result.favicon},
+                        faviconCache = ${result.faviconCache},
                         relMe = ${JSON.stringify(result.relMe)},
                         nodeinfo = ${JSON.stringify(result.nodeinfo)}
                     WHERE url=${result.url}`);

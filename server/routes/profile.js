@@ -262,7 +262,7 @@ const fetchProfiles = async (db, username, self, opts = undefined) => {
             const linksMetadata = {};
             for (const link of await db.all(SQL`SELECT * FROM links WHERE url IN (`.append(links.map((k) => `'${k.replace(/'/g, '\'\'')}'`).join(',')).append(SQL`)`))) {
                 linksMetadata[link.url] = {
-                    favicon: link.favicon,
+                    favicon: link.faviconCache || link.favicon,
                     relMe: JSON.parse(link.relMe),
                     nodeinfo: JSON.parse(link.nodeinfo),
                 };
