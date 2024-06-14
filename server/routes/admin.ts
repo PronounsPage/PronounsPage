@@ -10,7 +10,7 @@ import { caches } from '../../src/cache.ts';
 import mailer from '../../src/mailer.ts';
 import { profilesSnapshot } from './profile.ts';
 import { archiveBan, liftBan } from '../ban.ts';
-import marked from 'marked';
+import markdownit from 'markdown-it';
 import { loadCurrentUser } from './user.ts';
 import { encodeTime, decodeTime, ulid } from 'ulid';
 import Suml from 'suml';
@@ -619,6 +619,8 @@ router.post('/admin/overwrite-sensitive/:username', handleErrorAsync(async (req,
     return res.json(req.body.sensitive);
 }));
 
+const md = markdownit({ html: true });
+
 router.get('/admin/moderation', handleErrorAsync(async (req, res) => {
     if (!req.isGranted('panel')) {
         return res.status(401).json({ error: 'Unauthorised' });
@@ -630,10 +632,10 @@ router.get('/admin/moderation', handleErrorAsync(async (req, res) => {
         susRegexes: fs.readFileSync(`${dir}/sus.txt`).toString('utf-8')
             .split('\n')
             .filter((x) => !!x && !x.startsWith('#')),
-        rulesUsers: marked(fs.readFileSync(`${dir}/rules-users.md`).toString('utf-8')),
-        rulesTerminology: marked(fs.readFileSync(`${dir}/rules-terminology.md`).toString('utf-8')),
-        rulesSources: marked(fs.readFileSync(`${dir}/rules-sources.md`).toString('utf-8')),
-        timesheets: marked(fs.readFileSync(`${dir}/timesheets.md`).toString('utf-8')),
+        rulesUsers: md.render(fs.readFileSync(`${dir}/rules-users.md`).toString('utf-8')),
+        rulesTerminology: md.render(fs.readFileSync(`${dir}/rules-terminology.md`).toString('utf-8')),
+        rulesSources: md.render(fs.readFileSync(`${dir}/rules-sources.md`).toString('utf-8')),
+        timesheets: md.render(fs.readFileSync(`${dir}/timesheets.md`).toString('utf-8')),
     });
 }));
 

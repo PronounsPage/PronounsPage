@@ -15,4 +15,4 @@ const md = markdownit('zero')
     .use(sup)
     .use(mark);
 
-export const safeInlineMarkdown = (text) => md.renderInline(text);
+export const safeInlineMarkdown = (text: string): string => md.renderInline(text);
