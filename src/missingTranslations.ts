@@ -128,7 +128,7 @@ export function listMissingTranslations(
             return false;
         }
 
-        if (!config.nouns.templates && keyMatches('nouns.template.')) {
+        if (!config.nouns.templates?.enabled && keyMatches('nouns.template.')) {
             return false;
         }
 
