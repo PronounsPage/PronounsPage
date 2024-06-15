@@ -2,7 +2,7 @@
 
 <small>2021-11-25 | [@andrea](/@andrea)</small>
 
-![Logo of the collective](/img-local/logo/logo-full.png)
+![Logo of the collective](/img-local/blog/team-logo-en.png)
 
 For Polish speakers the name of our collective is a very clear reference – but not necessarily to anyone else.
 So here's a short explanation, if you're interested:
