@@ -379,6 +379,11 @@ links:
             icon: 'users'
             url: 'https://www.facebook.com/minas.offiziell'
             headline: 'MinaS – Verein für Menschen im nichtbinären und agender Spektrum'
+        -
+            lang: ['en']
+            icon: 'play-circle'
+            url: 'https://youtu.be/8eIm8lUsdUY'
+            headline: 'Gendersternchen – This Asterisk Is Shaping German Politics'
     academic:
         generic:
             name: ~

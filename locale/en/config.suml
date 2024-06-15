@@ -342,6 +342,10 @@ links:
             url: 'https://docs.google.com/document/d/1cJx7R7iagUZp0r2tO6qVFcMGjtwHUbDbiVcfI_SenPI/edit'
             headline: 'Trans Language Bibliography'
             extra: ' – Maintained by UCSB Trans Research in Linguistics Lab'
+        -
+            icon: 'play-circle'
+            url: 'https://youtu.be/8eIm8lUsdUY'
+            headline: 'Gendersternchen – This Asterisk Is Shaping German Politics'
     academic: {}
     mediaGuests:
         -
