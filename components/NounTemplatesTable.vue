@@ -1,17 +1,8 @@
 <template>
     <Table :data="templates" :columns="3" fixed>
         <template #header>
-            <th class="text-nowrap">
-                <Icon v="mars" />
-                <T>nouns.masculine</T>
-            </th>
-            <th class="text-nowrap">
-                <Icon v="venus" />
-                <T>nouns.feminine</T>
-            </th>
-            <th class="text-nowrap">
-                <Icon v="neuter" />
-                <T>nouns.neuter</T>
+            <th v-for="gender in genders" :key="gender" class="text-nowrap">
+                <NounGenderLabel :gender="gender" />
             </th>
             <th></th>
         </template>
@@ -41,14 +32,19 @@
 
 <script lang="ts">
 import Vue from 'vue';
+import { genders, gendersWithNumerus } from '../src/classes.ts';
 import type { MinimalNoun } from '../src/classes.ts';
-import { gendersWithNumerus } from '../src/classes.ts';
 import { nounTemplates } from '../src/data.ts';
 
 export default Vue.extend({
     props: {
         templateBase: { default: '', type: String },
         filter: { default: '', type: String },
+    },
+    data() {
+        return {
+            genders,
+        };
     },
     computed: {
         templates(): MinimalNoun[] {
