@@ -41,7 +41,7 @@ import blogRoute from './routes/blog.js';
 import calendarRoute from './routes/calendar.js';
 import translationsRoute from './routes/translations.ts';
 import subscriptionRoute from './routes/subscription.js';
-import discord from './routes/discord.js';
+import discord from './routes/discord.ts';
 
 const MemoryStore = memorystore(session);
 
