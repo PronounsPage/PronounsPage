@@ -184,6 +184,9 @@ export default Vue.extend({
             }
             this.form = template;
             this.templateVisible = false;
+            this.$nextTick(() => {
+                this.$el.scrollIntoView();
+            });
         },
         async submit() {
             this.submitting = true;
