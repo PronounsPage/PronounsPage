@@ -25,7 +25,14 @@
                             :maxlength="maxlength"
                         >
                     </slot>
-                    <button :class="['btn', readonly ? 'btn-light border' : 'btn-outline-danger']" type="button" :aria-label="$t('crud.remove')" :disabled="readonly" @click.prevent="remove(i)">
+                    <button
+                        v-if="i >= minitems"
+                        :class="['btn', readonly ? 'btn-light border' : 'btn-outline-danger']"
+                        type="button"
+                        :aria-label="$t('crud.remove')"
+                        :disabled="readonly"
+                        @click.prevent="remove(i)"
+                    >
                         <Icon v="times" />
                     </button>
                 </div>
@@ -64,8 +71,9 @@ export default {
         prototype: { default: '' },
         group: {},
         readonly: { type: Boolean },
-        maxlength: { default: 32 },
-        maxitems: { default: null },
+        maxlength: { default: 32, type: Number },
+        minitems: { default: 0, type: Number },
+        maxitems: { default: null, type: Number },
         disableSorting: { type: Boolean },
     },
     data() {

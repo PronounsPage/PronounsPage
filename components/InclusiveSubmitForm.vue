@@ -19,7 +19,7 @@
                             <Icon v="comment-times" />
                             <T>inclusive.insteadOf</T>
                         </strong></label>
-                        <NounForm v-model="form.insteadOf" maxlength="128" />
+                        <ListInput v-model="form.insteadOf" :maxlength="128" />
 
                         <div class="mt-2">
                             <label>
@@ -36,7 +36,7 @@
                             <Icon v="comment-check" />
                             <T>inclusive.say</T>
                         </strong></label>
-                        <NounForm v-model="form.say" maxlength="128" />
+                        <ListInput v-model="form.say" :maxlength="128" />
                     </div>
                 </div>
             </div>

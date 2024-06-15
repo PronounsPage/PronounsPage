@@ -18,7 +18,7 @@
                         <label class="text-nowrap"><strong>
                             <T>terminology.term</T>
                         </strong></label>
-                        <NounForm v-model="form.term" required maxlength="128" />
+                        <ListInput v-model="form.term" :maxlength="128" :minitems="1" />
                     </div>
                 </div>
                 <div class="col-12 col-lg-6">
@@ -26,7 +26,7 @@
                         <label class="text-nowrap"><strong>
                             <T>terminology.original</T>
                         </strong></label>
-                        <NounForm v-model="form.original" maxlength="1024" />
+                        <ListInput v-model="form.original" :maxlength="1024" />
                     </div>
                 </div>
             </div>

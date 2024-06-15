@@ -40,14 +40,12 @@
                                 <span class="d-none d-md-inline">⋅ <T>nouns.singular</T></span>
                                 <span class="d-md-none">⋅ <T>nouns.singularShort</T></span>
                             </th>
-                            <td>
-                                <NounForm v-model="form.masc" required />
-                            </td>
-                            <td>
-                                <NounForm v-model="form.fem" required />
-                            </td>
-                            <td>
-                                <NounForm v-model="form.neutr" required />
+                            <td v-for="gender in genders" :key="gender">
+                                <ListInput
+                                    v-model="form[gender]"
+                                    :maxlength="36"
+                                    :minitems="1"
+                                />
                             </td>
                         </tr>
                         <tr v-if="$config.nouns.plurals">
@@ -55,14 +53,12 @@
                                 <span class="d-none d-md-inline">⁖ <T>nouns.plural</T></span>
                                 <span class="d-md-none">⁖ <T>nouns.pluralShort</T></span>
                             </th>
-                            <td>
-                                <NounForm v-model="form.mascPl" :required="$config.nouns.pluralsRequired" />
-                            </td>
-                            <td>
-                                <NounForm v-model="form.femPl" :required="$config.nouns.pluralsRequired" />
-                            </td>
-                            <td>
-                                <NounForm v-model="form.neutrPl" :required="$config.nouns.pluralsRequired" />
+                            <td v-for="gender in genders" :key="gender">
+                                <ListInput
+                                    v-model="form[`${gender}Pl`]"
+                                    :maxlength="36"
+                                    :minitems="$config.nouns.pluralsRequired ? 1 : 0"
+                                />
                             </td>
                         </tr>
                     </tbody>
@@ -168,6 +164,7 @@
 <script lang="ts">
 import Vue from 'vue';
 import { abbreviations } from '../src/data.ts';
+import { genders } from '../src/classes.ts';
 import type { Noun, MinimalNoun } from '../src/classes.ts';
 import type { Config } from '../locale/config.ts';
 
@@ -198,6 +195,7 @@ export default Vue.extend({
             templateFilter: '',
             templateVisible: false,
             abbreviations,
+            genders,
         };
     },
     computed: {
