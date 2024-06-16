@@ -1083,7 +1083,7 @@ router.get('/profile/export', handleErrorAsync(async (req: Request, res: Respons
         signature}`));
 }));
 
-router.post('/profile/import', multer({ limits: { fileSize: 10 * 1024 * 1024 } }).any('files[]', 1), handleErrorAsync(async (req, res) => {
+router.post('/profile/import', multer({ limits: { fileSize: 10 * 1024 * 1024 } }).array('files', 1), handleErrorAsync(async (req, res) => {
     if (!req.user) {
         return res.status(401).json({ error: 'Unauthorised' });
     }
