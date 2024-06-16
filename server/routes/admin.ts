@@ -395,7 +395,6 @@ router.post('/admin/propose-ban/:username', handleErrorAsync(async (req, res) =>
             )`);
         await auditLog(req, 'mod/proposed_ban', {
             userId: user.id,
-            username: user.username,
             terms: req.body.terms,
             reason: req.body.reason,
         });
@@ -406,7 +405,6 @@ router.post('/admin/propose-ban/:username', handleErrorAsync(async (req, res) =>
         `);
         await auditLog(req, 'mod/cancelled_ban_proposal', {
             userId: user.id,
-            username: user.username,
         });
     }
 
@@ -445,7 +443,6 @@ router.post('/admin/apply-ban/:username/:id', handleErrorAsync(async (req, res) 
         mailer(user.email, 'ban', { reason: proposal.bannedReason, username: normalise(req.params.username) });
         await auditLog(req, 'mod/banned', {
             userId: user.id,
-            username: user.username,
             terms: proposal.bannedTerms,
             reason: proposal.bannedReason,
         });
@@ -458,7 +455,6 @@ router.post('/admin/apply-ban/:username/:id', handleErrorAsync(async (req, res) 
         `);
         await auditLog(req, 'mod/unbanned', {
             userId: user.id,
-            username: user.username,
         });
         await liftBan(req.db, user);
     }
@@ -564,7 +560,6 @@ router.post('/admin/mod-message/:username', handleErrorAsync(async (req, res) =>
 
     await auditLog(req, 'mod/sent_mod_message', {
         userId: user.id,
-        username: user.username,
         message: req.body.message,
     });
 
@@ -612,7 +607,6 @@ router.post('/admin/overwrite-sensitive/:username', handleErrorAsync(async (req,
 
     await auditLog(req, 'mod/overwrote_content_warnings', {
         userId: user.id,
-        username: user.username,
         warnings: req.body.sensitive,
     });
 

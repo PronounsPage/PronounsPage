@@ -938,7 +938,6 @@ router.post('/profile/report/:username', handleErrorAsync(async (req, res) => {
 
     await auditLog(req, 'mod/reported', {
         userId: user.id,
-        username: user.username,
         comment: req.body.comment,
     });
 
@@ -1000,7 +999,6 @@ router.post('/profile/remove-self-circle/:username', handleErrorAsync(async (req
 
     await auditLog(req, 'profile/removed_self_from_circle', {
         userId: user.id,
-        username: user.username,
     });
 
     return res.json('OK');
