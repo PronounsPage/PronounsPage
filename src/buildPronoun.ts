@@ -1,10 +1,10 @@
-import { Pronoun } from './classes.ts';
+import { Pronoun, PronounGroup } from './classes.ts';
 import Compressor from './compressor.ts';
-import { buildDict, isEmoji, unescapeControlSymbols } from './helpers.ts';
+import { buildDict, buildList, isEmoji, unescapeControlSymbols } from './helpers.ts';
 import MORPHEMES from '../data/pronouns/morphemes.ts';
 import type { Config, NullPronounsConfig } from '../locale/config.ts';
 import type { Translator } from './translator.ts';
-import type { PronounData } from '../locale/data.ts';
+import type { PronounData, PronounGroupsData } from '../locale/data.ts';
 
 export const addAliasesToPronouns = (pronouns: Record<string, Pronoun>): Record<string, Pronoun> => {
     const pronounsWithAliases: Record<string, Pronoun> = {};
@@ -316,6 +316,20 @@ export const parsePronouns = (
                     t.hidden ?? false,
                 ),
             ];
+        }
+    });
+};
+
+export const parsePronounGroups = (pronounGroupsRaw: PronounGroupsData[]): PronounGroup[] => {
+    return buildList(function* () {
+        for (const g of pronounGroupsRaw) {
+            yield new PronounGroup(
+                g.name,
+                g.pronouns ? g.pronouns.replace(/،/g, ',').split(',') : [],
+                g.description,
+                g.key || null,
+                g.hidden ?? false,
+            );
         }
     });
 };
