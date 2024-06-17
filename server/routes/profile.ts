@@ -1040,6 +1040,9 @@ router.get('/profile/export', handleErrorAsync(async (req: Request, res: Respons
             credentials: profile.credentials,
             credentialsLevel: profile.credentialsLevel,
             credentialsName: profile.credentialsName,
+            markdown: !!profile.markdown,
+            events: JSON.parse(profile.events || '[]'),
+            customEvents: JSON.parse(profile.customEvents || '[]'),
         };
 
         for (const customFlag of exportProfile.customFlags) {
@@ -1058,7 +1061,7 @@ router.get('/profile/export', handleErrorAsync(async (req: Request, res: Respons
                 ...awsParams,
             });
             images[id] = {
-                flag: data.Body!.toString('base64'),
+                flag: await data.Body!.transformToString('base64'),
             };
         } catch (error) {
             Sentry.captureException(error);
