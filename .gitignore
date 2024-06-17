@@ -27,6 +27,8 @@ dedup-*
 
 /locale/*/docs/*/write_ins/
 
+/tmp
+
 # Created by .ignore support plugin (hsz.mobi)
 ### Node template
 # Logs
