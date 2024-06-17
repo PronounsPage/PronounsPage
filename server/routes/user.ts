@@ -715,7 +715,7 @@ router.get('/user/social/:provider', handleErrorAsync(async (req, res) => {
     const payload: SocialProfilePayload = socialLoginHandlers[req.params.provider](req.session.grant.response);
 
     if (payload.id === undefined) {
-        console.error('Social login failed, payload has no id.', req.params.provider, req.payload);
+        console.error('Social login failed, payload has no id.', req.params.provider, payload);
         return res.status(400).json({ error: 'Something went wrong… Please try again.' });
     }
 
