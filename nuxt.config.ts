@@ -628,6 +628,7 @@ const nuxtConfig: NuxtConfig = {
 
             routes.push({ name: 'all', path: '*', component: resolve(__dirname, 'routes/pronoun.vue') });
         },
+        middleware: 'atom',
     },
     hooks: {
         render: {

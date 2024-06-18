@@ -1,8 +1,16 @@
 <template>
     <Page>
-        <h2>
-            <Icon v="pen-nib" />
-            <T>links.blog</T>
+        <h2 class="d-flex justify-content-between">
+            <span>
+                <Icon v="pen-nib" />
+                <T>links.blog</T>
+            </span>
+            <span>
+                <a href="/blog.atom" target="_blank" rel="noopener" class="btn btn-sm btn-outline-primary">
+                    <Icon v="rss" />
+                    Feed
+                </a>
+            </span>
         </h2>
         <AdPlaceholder :phkey="['content-0', 'content-mobile-0']" />
         <BlogEntriesList :posts="posts" details />
