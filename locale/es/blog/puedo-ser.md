@@ -13,7 +13,7 @@ Aquí unos pocos ejemplos (traducidos) de sólo uno de ellos ([r/Nonbinary](http
  - _“¿Puedo ser de [género fluido](https://pronombr.es/terminologia#g%C3%A9nero%20fluido) y ser no binarie?”_
  - _“¿Puedo ser no binarie pero aún así disfrutar mucho mi apariencia masculina? Soy nueve en esto 😅”_
 
-Cuando leo un título como estos, Whenever I read a headline like that, sencillamente giro los ojos y pienso: _¡Por supuesto que puedes, tonte!_ 😉
+Cuando leo un título como estos, sencillamente giro los ojos y pienso: _¡Por supuesto que puedes, tonte!_ 😉
 
 Entiendo de dónde vienen esas preguntas. Vivimos en una sociedad patriarcal, alocisheteronormativa.
 Hay esquemas qué seguir. Reglas qué obedecer. Permisos que otorgar.
