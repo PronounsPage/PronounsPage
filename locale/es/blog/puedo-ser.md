@@ -1,6 +1,6 @@
 # ¿Puedo ser...
 
-<small>Escrito el 19-11-2022 por [@andrea](/@andrea). Traducido el 18-06-2024 por [@Kaix0](/@Kaix0)</small>
+<small>2022-11-19 | [@andrea](/@andrea), traducido el 18-06-2024 por [@Kaix0](/@Kaix0)</small>
 
 ![Capturas de pantalla de títulos de las publicaciones en reddit (en inglés), todas citadas abajo](/img-local/blog/can-i-be.png)
 
