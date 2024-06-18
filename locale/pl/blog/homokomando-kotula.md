@@ -32,4 +32,4 @@ Nasza społeczność. Tęczowe rodziny, które boją się o dobrostan swoich dzi
 
 Trudno uznać mi publikację Homokomanda za cokolwiek innego niż świadome sabotowanie negocjacji, a co za tym idzie – sabotowanie naszej wspólnej walki.
 
-— Anna Tess Gołębiowska
+— [Anna Tess Gołębiowska (ono/jego)](/@Tess)
