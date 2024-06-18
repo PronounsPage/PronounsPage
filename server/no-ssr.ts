@@ -16,7 +16,7 @@ const isBrowser = (userAgent: string | undefined): boolean => {
 };
 
 export default function (req: Request, res: Response, next: NextFunction): void {
-    if (process.env.NODE_ENV === 'production' && !req.url.startsWith('/card/@')) {
+    if (process.env.NODE_ENV === 'production' && !req.url.startsWith('/card/@') && !req.url.startsWith('/blog.atom')) {
         res.spa = isBrowser(req.headers['user-agent']) || isHighLoadTime(global.config.locale);
     }
     next();
