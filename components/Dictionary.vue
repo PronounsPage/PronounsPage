@@ -25,17 +25,8 @@
 
         <Table ref="dictionarytable" :data="visibleNouns()" :columns="3" :marked="/* @ts-ignore */ (el) => !el.approved" fixed>
             <template #header>
-                <th class="text-nowrap">
-                    <Icon v="mars" />
-                    <T>nouns.masculine</T>
-                </th>
-                <th class="text-nowrap">
-                    <Icon v="venus" />
-                    <T>nouns.feminine</T>
-                </th>
-                <th class="text-nowrap">
-                    <Icon v="neuter" />
-                    <T>nouns.neuter</T>
+                <th v-for="gender in genders" :key="gender" class="text-nowrap">
+                    <NounGenderLabel :gender="gender" />
                 </th>
                 <th></th>
             </template>
@@ -161,7 +152,7 @@
 </template>
 
 <script lang="ts">
-import { Noun } from '../src/classes.ts';
+import { Noun, genders } from '../src/classes.ts';
 import { buildDict } from '../src/helpers.ts';
 import hash from '../plugins/hash.ts';
 import type { NounRaw } from '../src/classes.ts';
@@ -177,6 +168,7 @@ interface Refs {
 interface Data {
     filter: string;
     nounsRaw: NounRaw[] | undefined;
+    genders: typeof genders;
 }
 
 export default hash.extend({
@@ -187,6 +179,7 @@ export default hash.extend({
         return {
             filter: '',
             nounsRaw: undefined,
+            genders,
         };
     },
     computed: {

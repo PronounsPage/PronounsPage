@@ -189,7 +189,7 @@
                     <Icon v="engine-warning" />
                     Content warning
                 </h5>
-                <ListInput v-model="sensitive" maxlength="64" maxitems="16" />
+                <ListInput v-model="sensitive" :maxlength="64" :maxitems="16" />
                 <button class="btn btn-danger d-block-force w-100 mt-2" :disabled="saving" @click="saveSensitive">
                     <Icon v="engine-warning" />
                     Overwrite CWs and notify user

@@ -280,6 +280,8 @@ sources:
 nouns:
     enabled: true
     route: 'substantive' # worterbuch
+    subroutes:
+        - 'deklinationsmuster'
     collapsable: false
     plurals: true
     pluralsRequired: false
@@ -287,6 +289,7 @@ nouns:
     submit: true
     templates:
         enabled: true
+        filter: true
 
 community:
     route: 'kalender'

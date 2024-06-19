@@ -12,61 +12,31 @@
             </p>
         </div>
         <form v-else @submit.prevent="submit">
-            <div class="table-responsive">
-                <table :class="`table table-borderless table-sm table-fixed-${$config.nouns.plurals ? '4' : '3'}`">
-                    <thead>
-                        <tr>
-                            <th v-if="$config.nouns.plurals"></th>
-                            <th class="text-nowrap">
-                                <Icon v="mars" />
-                                <span class="d-none d-md-inline"><T>nouns.masculine</T></span>
-                                <span class="d-md-none"><T>nouns.masculineShort</T></span>
-                            </th>
-                            <th class="text-nowrap">
-                                <Icon v="venus" />
-                                <span class="d-none d-md-inline"><T>nouns.feminine</T></span>
-                                <span class="d-md-none"><T>nouns.feminineShort</T></span>
-                            </th>
-                            <th class="text-nowrap">
-                                <Icon v="neuter" />
-                                <span class="d-none d-md-inline"><T>nouns.neuter</T></span>
-                                <span class="d-md-none"><T>nouns.neuterShort</T></span>
-                            </th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <th v-if="$config.nouns.plurals" class="text-nowrap">
-                                <span class="d-none d-md-inline">⋅ <T>nouns.singular</T></span>
-                                <span class="d-md-none">⋅ <T>nouns.singularShort</T></span>
-                            </th>
-                            <td>
-                                <NounForm v-model="form.masc" required />
-                            </td>
-                            <td>
-                                <NounForm v-model="form.fem" required />
-                            </td>
-                            <td>
-                                <NounForm v-model="form.neutr" required />
-                            </td>
-                        </tr>
-                        <tr v-if="$config.nouns.plurals">
-                            <th class="text-nowrap">
-                                <span class="d-none d-md-inline">⁖ <T>nouns.plural</T></span>
-                                <span class="d-md-none">⁖ <T>nouns.pluralShort</T></span>
-                            </th>
-                            <td>
-                                <NounForm v-model="form.mascPl" :required="$config.nouns.pluralsRequired" />
-                            </td>
-                            <td>
-                                <NounForm v-model="form.femPl" :required="$config.nouns.pluralsRequired" />
-                            </td>
-                            <td>
-                                <NounForm v-model="form.neutrPl" :required="$config.nouns.pluralsRequired" />
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
+            <div class="row">
+                <div v-if="$config.nouns.plurals" class="col-12 col-md text-nowrap mt-md-4">
+                    <label><strong>⋅ <T>nouns.singular</T></strong></label>
+                </div>
+                <div v-for="gender in genders" :key="gender" class="col-6 col-sm">
+                    <label><strong><NounGenderLabel :gender="gender" /></strong></label>
+                    <ListInput
+                        v-model="form[gender]"
+                        :maxlength="36"
+                        :minitems="1"
+                    />
+                </div>
+            </div>
+            <div v-if="$config.nouns.plurals" class="row">
+                <div class="col-12 col-md text-nowrap">
+                    <label><strong>⁖ <T>nouns.plural</T></strong></label>
+                </div>
+                <div v-for="gender in genders" :key="gender" class="col-6 col-sm">
+                    <label class="d-md-none"><strong><NounGenderLabel :gender="gender" /></strong></label>
+                    <ListInput
+                        v-model="form[`${gender}Pl`]"
+                        :maxlength="36"
+                        :minitems="$config.nouns.pluralsRequired ? 1 : 0"
+                    />
+                </div>
             </div>
             <div v-if="$isGranted('sources')" class="form-group">
                 <label><strong><T>sources.referenced</T><T>quotation.colon</T></strong></label>
@@ -168,6 +138,7 @@
 <script lang="ts">
 import Vue from 'vue';
 import { abbreviations } from '../src/data.ts';
+import { genders } from '../src/classes.ts';
 import type { Noun, MinimalNoun } from '../src/classes.ts';
 import type { Config } from '../locale/config.ts';
 
@@ -198,6 +169,7 @@ export default Vue.extend({
             templateFilter: '',
             templateVisible: false,
             abbreviations,
+            genders,
         };
     },
     computed: {
@@ -212,6 +184,9 @@ export default Vue.extend({
             }
             this.form = template;
             this.templateVisible = false;
+            this.$nextTick(() => {
+                this.$el.scrollIntoView();
+            });
         },
         async submit() {
             this.submitting = true;

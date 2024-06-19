@@ -316,7 +316,7 @@
                             <T>profile.sensitive.info</T>
                         </p>
 
-                        <ListInput v-model="sensitive" maxlength="64" maxitems="16" />
+                        <ListInput v-model="sensitive" :maxlength="64" :maxitems="16" />
                     </template>
 
                     <template #calendar-header>
