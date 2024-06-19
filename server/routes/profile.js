@@ -272,6 +272,7 @@ const fetchProfiles = async (db, username, self, opts = undefined) => {
         }) ?? {};
 
         const profile_obj = {
+            id: propv('id', () => profile.id),
             opinions: propv('opinions', () => JSON.parse(profile.opinions)),
             names: propv('names', () => {
                 return JSON.parse(profile.names).map((name) => {

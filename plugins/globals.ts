@@ -95,7 +95,10 @@ const plugin: Plugin = ({ app, store }, inject) => {
             }
             script.classList.add(`${name}-script`);
             // script.crossOrigin = 'true'; TODO proper fix (adding it breaks publift)
-            script.addEventListener('load', () => resolve());
+            script.addEventListener('load', () => {
+                script.classList.add('loaded');
+                resolve();
+            });
             script.addEventListener('error', (event) => {
                 reject(new LoadScriptError(name, src, typeof event === 'string' ? event : event.type));
             });
@@ -134,6 +137,11 @@ const plugin: Plugin = ({ app, store }, inject) => {
     inject('datetime', (timestamp: number): string => {
         const dt = DateTime.fromSeconds(timestamp);
         return dt.toFormat('y-MM-dd HH:mm');
+    });
+
+    inject('date', (timestamp: number): string => {
+        const dt = DateTime.fromSeconds(timestamp);
+        return dt.toFormat('y-MM-dd');
     });
 
     inject('ulidTime', (ulid: string): number => {
