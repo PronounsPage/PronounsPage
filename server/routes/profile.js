@@ -272,7 +272,6 @@ const fetchProfiles = async (db, username, self, opts = undefined) => {
         }) ?? {};
 
         const profile_obj = {
-            id: propv('id', () => profile.id),
             opinions: propv('opinions', () => JSON.parse(profile.opinions)),
             names: propv('names', () => {
                 return JSON.parse(profile.names).map((name) => {
@@ -303,6 +302,7 @@ const fetchProfiles = async (db, username, self, opts = undefined) => {
             markdown: propv('markdown', () => !!profile.markdown),
             events: propv('sensitive', () => JSON.parse(profile.events || '[]')),
             customEvents: propv('sensitive', () => JSON.parse(profile.customEvents || '[]')),
+            lastUpdate: propv('lastUpdate', () => profile.lastUpdate),
         };
         p[profile.locale] = profile_obj;
     }
@@ -596,12 +596,13 @@ const saveProfile = async (req, locale, {
                 credentialsLevel = ${req.isGranted() ? credentialsLevel || null : null},
                 credentialsName = ${req.isGranted() ? credentialsName || null : null},
                 card = NULL,
-                cardDark = NULL
+                cardDark = NULL,
+                lastUpdate = ${ulid()}
             WHERE id = ${profileId}
         `);
     } else {
         profileId = ulid();
-        await req.db.get(SQL`INSERT INTO profiles (id, userId, locale, opinions, names, pronouns, description, birthday, timezone, links, flags, customFlags, words, sensitive, markdown, events, customEvents, active, teamName, footerName, footerAreas)
+        await req.db.get(SQL`INSERT INTO profiles (id, userId, locale, opinions, names, pronouns, description, birthday, timezone, links, flags, customFlags, words, sensitive, markdown, events, customEvents, active, teamName, footerName, footerAreas, lastUpdate)
             VALUES (${profileId}, ${req.user.id}, ${locale},
                     ${JSON.stringify(opinions)},
                     ${JSON.stringify(names)},
@@ -620,7 +621,8 @@ const saveProfile = async (req, locale, {
                     1,
                     ${req.isGranted() ? teamName || null : ''},
                     ${req.isGranted() ? footerName || null : ''},
-                    ${req.isGranted() ? footerAreas || null : ''}
+                    ${req.isGranted() ? footerAreas || null : ''},
+                    ${ulid()}
         )`);
     }
 

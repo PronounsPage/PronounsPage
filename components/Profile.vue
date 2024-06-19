@@ -196,9 +196,9 @@
 
         <section>
             <OpinionLegend :custom="profile.opinions" :used="usedOpinions" />
-            <p v-if="!isStatic" class="text-muted small text-center">
+            <p v-if="!isStatic && profile.lastUpdate" class="text-muted small text-center">
                 <T>profile.lastUpdate</T><T>quotation.colon</T>
-                {{ $date($ulidTime(profile.id)) }}
+                {{ $date($ulidTime(profile.lastUpdate)) }}
             </p>
         </section>
     </div>
