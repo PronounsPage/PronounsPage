@@ -196,6 +196,10 @@
 
         <section>
             <OpinionLegend :custom="profile.opinions" :used="usedOpinions" />
+            <p v-if="!isStatic" class="text-muted small text-center">
+                <T>profile.lastUpdate</T><T>quotation.colon</T>
+                {{ $date($ulidTime(profile.id)) }}
+            </p>
         </section>
     </div>
 </template>

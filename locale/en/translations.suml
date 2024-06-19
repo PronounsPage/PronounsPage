@@ -1064,6 +1064,7 @@ profile:
                 invalidDate: 'Provided date is not valid'
         publicEvents:
             header: 'Events from the Queer Calendar'
+    lastUpdate: 'Card last updated'
 
 share: 'Share'
 

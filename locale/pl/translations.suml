@@ -1714,6 +1714,7 @@ profile:
                 invalidDate: 'Podana data nie jest poprawna'
         publicEvents:
             header: 'Wydarzenia z Kalendarza Queerowego'
+    lastUpdate: 'Ostatnia aktualizacja wizytówki'
 
 census:
     header: 'Spis'
