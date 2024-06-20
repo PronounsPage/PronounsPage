@@ -1,5 +1,5 @@
 <template>
-    <component :is="basic ? 'div' : 'Page'" v-if="config.calendar?.enabled">
+    <component :is="basic ? 'div' : Page" v-if="config.calendar?.enabled">
         <div v-if="year" :class="basic ? 'py-5' : ''">
             <CommunityNav v-if="!basic" />
 
@@ -86,6 +86,7 @@ import useSimpleHead from '../composables/useSimpleHead.ts';
 import { buildCalendar } from '../src/calendar/calendar.ts';
 import { Day } from '../src/calendar/helpers.ts';
 import useConfig from '../composables/useConfig.ts';
+import Page from '../components/Page.vue';
 
 export default defineComponent({
     layout({ route }) {
@@ -111,6 +112,7 @@ export default defineComponent({
         return {
             config,
             year,
+            Page,
         };
     },
     data() {
