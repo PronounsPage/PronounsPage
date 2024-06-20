@@ -830,6 +830,7 @@ profile:
                 invalidDate: 'Datum ist ungültig'
         publicEvents:
             header: 'Ereignisse aus dem Queeren Kalender'
+    lastUpdate: 'Visitenkarte zuletzt aktualisiert am'
 
 share: 'Teilen'
 
