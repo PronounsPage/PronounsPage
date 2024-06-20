@@ -1,5 +1,5 @@
 import type { JwtPayload } from 'jsonwebtoken';
-import { defineNuxtPlugin, useCookie } from 'nuxt/app';
+import { defineNuxtPlugin, useCookie, useRuntimeConfig } from 'nuxt/app';
 import type { Pinia } from 'pinia';
 import { isGrantedForUser, parseUserJwt } from '../src/helpers.ts';
 import { longtimeCookieSetting } from '../src/cookieSettings.ts';
@@ -18,6 +18,7 @@ declare module 'vue' {
 }
 
 export default defineNuxtPlugin((nuxtApp) => {
+    const runtimeConfig = useRuntimeConfig();
     const config = useConfig();
     const store = useMainStore(nuxtApp.$pinia as Pinia);
 
@@ -41,7 +42,7 @@ export default defineNuxtPlugin((nuxtApp) => {
         const tokens = (window.localStorage.getItem('account-tokens') || fallback || '').split('|').filter((x) => !!x);
         const accounts: Record<string, JwtPayload> = {};
         for (const token of tokens) {
-            const account = parseUserJwt(token);
+            const account = parseUserJwt(token, runtimeConfig.public.publicKey, runtimeConfig.public.allLocalesUrls);
             if (account !== null && typeof account !== 'string' && account.username && account.authenticated) {
                 accounts[account.username] = { token, account };
             }
@@ -64,7 +65,7 @@ export default defineNuxtPlugin((nuxtApp) => {
 
         store.setToken(token);
         if (token) {
-            const account = parseUserJwt(token) as JwtPayload;
+            const account = parseUserJwt(token, runtimeConfig.public.publicKey, runtimeConfig.public.allLocalesUrls) as JwtPayload;
             if (account.username && account.authenticated) {
                 accounts[account.username] = { token, account };
             }

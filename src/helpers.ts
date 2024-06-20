@@ -77,8 +77,8 @@ export const clearUrl = (url: string): string => {
     return url;
 };
 
-export const buildImageUrl = (imageId: string, size: string): string => {
-    return `${process.env.CLOUDFRONT}/images/${imageId}-${size}.png`;
+export const buildImageUrl = (cloudfrontUrl: string, imageId: string, size: string): string => {
+    return `${cloudfrontUrl}/images/${imageId}-${size}.png`;
 };
 
 export const makeId = (
@@ -431,12 +431,12 @@ export const isValidLink = (url: string | URL): boolean => {
     }
 };
 
-export const parseUserJwt = (token: string): string | JwtPayload | null => {
+export const parseUserJwt = (token: string, publicKey: string, allLocalesUrls: string[]): string | JwtPayload | null => {
     try {
-        return jwt.verify(token, process.env.PUBLIC_KEY!, {
+        return jwt.verify(token, publicKey, {
             algorithms: ['RS256'],
-            audience: process.env.ALL_LOCALES_URLS!.split(','),
-            issuer: process.env.ALL_LOCALES_URLS!.split(','),
+            audience: allLocalesUrls,
+            issuer: allLocalesUrls,
         });
     } catch (error) {
         Sentry.captureException(error);

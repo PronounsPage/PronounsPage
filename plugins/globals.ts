@@ -22,7 +22,6 @@ declare global {
 
 declare module '#app' {
     interface NuxtApp {
-        $base: string;
         $translator: Translator;
         $t(key: string, params?: Record<string, string>, warn?: boolean): string;
         $te(key: string, fallback?: boolean): boolean;
@@ -38,7 +37,6 @@ declare module '#app' {
 
 declare module 'vue' {
     interface ComponentCustomProperties {
-        $base: string;
         $translator: Translator;
         $t(key: string, params?: Record<string, string>, warn?: boolean): string;
         $te(key: string, fallback?: boolean): boolean;
@@ -206,7 +204,6 @@ export default defineNuxtPlugin((nuxtApp) => {
 
     return {
         provide: {
-            base: process.env.BASE_URL,
             translator,
             t,
             te,

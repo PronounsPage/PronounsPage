@@ -78,8 +78,8 @@ export default {
     },
     data() {
         return {
-            plausibleHost: process.env.PLAUSIBLE_API_HOST,
-            heartbeatHost: process.env.HEARTBEAT_LINK,
+            plausibleHost: this.$config.public.plausibleHost,
+            heartbeatHost: this.$config.public.heartbeatHost,
             overall: true,
         };
     },

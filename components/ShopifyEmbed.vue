@@ -37,7 +37,7 @@ export default {
 
         const client = window.ShopifyBuy.buildClient({
             domain: 'shop.pronouns.page',
-            storefrontAccessToken: process.env.SHOPIFY_STOREFRONT_TOKEN,
+            storefrontAccessToken: this.$config.public.shopifyStorefrontToken,
         });
 
         client.product.fetchAll().then((products) => {

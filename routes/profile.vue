@@ -382,7 +382,7 @@ export default defineComponent({
                 .flat())];
         },
         icsLink() {
-            return `${process.env.BASE_URL}/api/queer-calendar-${this.config.locale}-@${this.username}.ics`;
+            return `${this.$config.public.baseUrl}/api/queer-calendar-${this.config.locale}-@${this.username}.ics`;
         },
     },
     watch: {

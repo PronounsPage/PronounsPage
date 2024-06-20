@@ -15,8 +15,11 @@ for (const name in rawNamedays) {
     }
 }
 
-export const calendar = new Calendar(
-    [...internationalEvents, ...localEvents], // TODO , ...namedays
-    2021,
-    2024,
-);
+export const buildCalendar = (baseUrl: string) => {
+    return new Calendar(
+        [...internationalEvents, ...localEvents], // TODO , ...namedays
+        baseUrl,
+        2021,
+        2024,
+    );
+};

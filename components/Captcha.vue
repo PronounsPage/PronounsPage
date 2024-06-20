@@ -3,6 +3,7 @@
 </template>
 
 <script lang="ts">
+import { useRuntimeConfig } from 'nuxt/app';
 import { defineComponent } from 'vue';
 import useConfig from '../composables/useConfig.ts';
 import useDark from '../composables/useDark.ts';
@@ -28,6 +29,7 @@ export default defineComponent({
     setup() {
         const { detectDark } = useDark();
         return {
+            runtimeConfig: useRuntimeConfig(),
             config: useConfig(),
             detectDark,
         };
@@ -47,7 +49,7 @@ export default defineComponent({
                 return;
             }
             window.turnstile.render(this.$el, {
-                sitekey: process.env.TURNSTILE_SITEKEY!,
+                sitekey: this.runtimeConfig.public.turnstileSiteKey,
                 theme: this.detectDark() ? 'dark' : 'light',
                 language: this.config.locale,
                 callback: this.solved,

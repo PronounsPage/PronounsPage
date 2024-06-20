@@ -83,7 +83,7 @@
 import { defineComponent } from 'vue';
 import { useNuxtApp, useRoute } from 'nuxt/app';
 import useSimpleHead from '../composables/useSimpleHead.ts';
-import { calendar } from '../src/calendar/calendar.ts';
+import { buildCalendar } from '../src/calendar/calendar.ts';
 import { Day } from '../src/calendar/helpers.ts';
 import useConfig from '../composables/useConfig.ts';
 
@@ -93,9 +93,11 @@ export default defineComponent({
     },
     setup() {
         const { $translator: translator } = useNuxtApp();
+        const runtimeConfig = useRuntimeConfig();
         const route = useRoute();
         const config = useConfig();
 
+        const calendar = buildCalendar(runtimeConfig.public.baseUrl);
         const year = route.params.year
             ? calendar.getYear(parseInt(route.params.year as string))
             : calendar.getCurrentYear();

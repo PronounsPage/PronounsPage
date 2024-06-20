@@ -3,7 +3,7 @@ import type { Response } from 'express';
 import * as Sentry from '@sentry/node';
 import { handleErrorAsync, clearLinkedText } from '../../src/helpers.ts';
 import { createEvents } from 'ics';
-import { calendar } from '../../src/calendar/calendar.ts';
+import { buildCalendar } from '../../src/calendar/calendar.ts';
 import { loadSuml, loadSumlFromBase } from '../loader.ts';
 import { Calendar, Day } from '../../src/calendar/helpers.ts';
 import SQL from 'sql-template-strings';
@@ -16,6 +16,8 @@ import type { LocaleDescription } from '../../locale/locales.ts';
 
 const translations = loadSuml('translations') as Translations;
 const fallbackTranslations = loadSumlFromBase('locale/_base/translations') as Translations;
+
+const calendar = buildCalendar(process.env.BASE_URL!);
 
 const renderEvents = (yearEvents: Record<number, Event[]>, res: Response, onlyFirstDays: boolean = false, calNameExtra: string = '') => {
     const events = [];

@@ -4,7 +4,7 @@ import Pageres from 'pageres';
 import fs from 'fs';
 import dbConnection from './db.ts';
 import Suml from 'suml';
-import { calendar } from '../src/calendar/calendar.ts';
+import { buildCalendar } from '../src/calendar/calendar.ts';
 import type { Config } from '../locale/config.ts';
 
 const __dirname = new URL('.', import.meta.url).pathname;
@@ -57,7 +57,7 @@ const dumpNameDays = async (): Promise<void> => {
     const prevPath = `${__dirname}/../cache/calendar.json`;
     const prev = fs.existsSync(prevPath) ? JSON.parse(fs.readFileSync(prevPath, 'utf-8')) : {};
 
-    const current = calendar.buildSummary();
+    const current = buildCalendar(process.env.BASE_URL!).buildSummary();
     const changedYears = new Set();
     for (const day in current) {
         if (!current.hasOwnProperty(day)) {

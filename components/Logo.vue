@@ -24,7 +24,7 @@ import { useFetch } from 'nuxt/app';
 import { defineComponent } from 'vue';
 import { storeToRefs } from 'pinia';
 import { Day } from '../src/calendar/helpers.ts';
-import { calendar } from '../src/calendar/calendar.ts';
+import { buildCalendar } from '../src/calendar/calendar.ts';
 import { ImmutableArray } from '../src/helpers.ts';
 import { useMainStore } from '../store/index.ts';
 import logoSvg from '../public/logo/logo.svg?raw';
@@ -46,11 +46,14 @@ export default defineComponent({
         day: { default: () => Day.today(), type: Day },
     },
     async setup() {
+        const runtimeConfig = useRuntimeConfig();
+
         const { data: stats } = await useFetch<{ overall: { users: number } }>('/api/admin/stats-public');
 
         return {
             selectedDay: storeToRefs(useMainStore()).selectedDay,
             celebrate1M: stats.value && stats.value.overall.users >= 1_000_000 && stats.value.overall.users < 1_005_000,
+            calendar: buildCalendar(runtimeConfig.public.baseUrl),
         };
     },
     data(): Data {
@@ -108,7 +111,7 @@ export default defineComponent({
             });
         },
         selectFlag(): string | null {
-            const events = calendar.getCurrentYear()!.eventsByDate[(this.selectedDay || this.day).toString()];
+            const events = this.calendar.getCurrentYear()!.eventsByDate[(this.selectedDay || this.day).toString()];
             if (!events) {
                 return null;
             }

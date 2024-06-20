@@ -1,3 +1,4 @@
+import { useRuntimeConfig } from 'nuxt/app';
 import { computed } from 'vue';
 import { pronounLibrary, pronouns } from '../src/data.ts';
 import { buildPronoun } from '../src/buildPronoun.ts';
@@ -14,6 +15,7 @@ export interface PronounOpinion {
 }
 
 export default (profile: Profile, translator: Translator) => {
+    const runtimeConfig = useRuntimeConfig();
     const config = useConfig();
     const pronounOpinions = computed((): PronounOpinion[] => {
         const pronounOpinions: PronounOpinion[] = [];
@@ -23,8 +25,8 @@ export default (profile: Profile, translator: Translator) => {
         for (const { value: pronoun, opinion } of profile.pronouns) {
             let link = pronoun
                 .trim()
-                .replace(new RegExp(`^${this.$base}`), '')
-                .replace(new RegExp(`^${this.$base.replace(/^https?:\/\//, '')}`), '')
+                .replace(new RegExp(`^${runtimeConfig.public.baseUrl}`), '')
+                .replace(new RegExp(`^${runtimeConfig.public.baseUrl.replace(/^https?:\/\//, '')}`), '')
                 .replace(new RegExp('^/'), '');
 
             try {

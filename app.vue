@@ -41,7 +41,7 @@ useSeoMeta({
     twitterCard: 'summary_large_image',
     twitterTitle: title,
     twitterDescription: description,
-    twitterSite: process.env.BASE_URL,
+    twitterSite: runtimeConfig.public.baseUrl,
     twitterImage: banner,
 });
 </script>

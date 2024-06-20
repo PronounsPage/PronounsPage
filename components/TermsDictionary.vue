@@ -129,7 +129,7 @@ import { defineComponent } from 'vue';
 import type { TermsEntryRaw } from '../src/classes.ts';
 import { TermsEntry } from '../src/classes.ts';
 import { buildDict, clearUrl, clearLinkedText } from '../src/helpers.ts';
-import { calendar } from '../src/calendar/calendar.ts';
+import { buildCalendar } from '../src/calendar/calendar.ts';
 import type TermsSubmitForm from './TermsSubmitForm.vue';
 import type Table from './Table.vue';
 import useConfig from '../composables/useConfig.ts';
@@ -181,7 +181,7 @@ export default defineComponent({
         return {
             filter: '',
             clearUrl,
-            year: calendar.getCurrentYear()!,
+            year: buildCalendar(this.$config.public.baseUrl).getCurrentYear()!,
         };
     },
     computed: {

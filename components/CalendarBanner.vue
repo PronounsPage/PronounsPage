@@ -26,7 +26,7 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import { calendar } from '../src/calendar/calendar.ts';
+import { buildCalendar } from '../src/calendar/calendar.ts';
 import { Day } from '../src/calendar/helpers.ts';
 import useConfig from '../composables/useConfig.ts';
 
@@ -35,14 +35,12 @@ export default defineComponent({
         day: { default: () => Day.today(), type: Day },
         link: { type: Boolean },
     },
-    setup() {
+    setup(props) {
+        const runtimeConfig = useRuntimeConfig();
+
         return {
             config: useConfig(),
-        };
-    },
-    data() {
-        return {
-            events: calendar.getCurrentYear()!.eventsByDate[this.day.toString()],
+            events: buildCalendar(runtimeConfig.public.baseUrl).getCurrentYear()!.eventsByDate[props.day.toString()],
         };
     },
 });

@@ -37,18 +37,25 @@ if (process.platform === 'win32') {
 }
 
 const versionFile = `${__dirname}/cache/version`;
-const version = fs.existsSync(versionFile) ? fs.readFileSync(versionFile).toString('utf-8') : null;
+const version = fs.existsSync(versionFile) ? fs.readFileSync(versionFile).toString('utf-8') : undefined;
+
+const publicKeyFile = `${__dirname}/keys/public.pem`;
+const publicKey = fs.existsSync(publicKeyFile) ? fs.readFileSync(publicKeyFile).toString('utf-8') : undefined;
 
 const applePrivateKeyFile = `${__dirname}/keys/AuthKey_${process.env.APPLE_KEY_ID}.p8`;
 process.env.APPLE_PRIVATE_KEY = fs.existsSync(applePrivateKeyFile) ? fs.readFileSync(applePrivateKeyFile).toString('utf-8') : '';
 
-const allVersionsUrls = buildList(function*() {
+const allLocalesUrls = buildList(function*() {
     if (process.env.NODE_ENV === 'development') {
-        yield process.env.BASE_URL;
+        if (process.env.BASE_URL) {
+            yield process.env.BASE_URL;
+        }
         yield 'http://pronouns.test:3000';
         yield 'http://localhost:3000';
     } else if (process.env.ENV === 'test') {
-        yield process.env.BASE_URL;
+        if (process.env.BASE_URL) {
+            yield process.env.BASE_URL;
+        }
     } else {
         yield 'https://pronouns.page';
         for (const localeDescription of Object.values(locales)) {
@@ -56,7 +63,7 @@ const allVersionsUrls = buildList(function*() {
         }
     }
 });
-process.env.ALL_LOCALES_URLS = allVersionsUrls.join(',');
+process.env.ALL_LOCALES_URLS = allLocalesUrls.join(',');
 
 const esBuildOptions = {
     supported: {
@@ -216,11 +223,23 @@ export default defineNuxtConfig({
             tunnel: '/api/sentry/tunnel',
         },
     },
-    publicRuntimeConfig: {
-        plausible: {
-            domain: process.env.PLAUSIBLE_DOMAIN || translations.domain,
-            apiHost: process.env.PLAUSIBLE_API_HOST,
-            enableAutoPageviews: false, // see comment on nuxtConfig.plausible.enableAutoPageviews
+    runtimeConfig: {
+        public: {
+            env: process.env.ENV,
+            baseUrl: process.env.BASE_URL,
+            homeUrl: process.env.HOME_URL || 'https://pronouns.page',
+            allLocalesUrls,
+            version,
+            publicKey,
+            turnstileSiteKey: process.env.TURNSTILE_SITEKEY,
+            cloudfront: process.env.CLOUDFRONT,
+            heartbeatLink: process.env.HEARTBEAT_LINK!,
+            shopifyStorefrontToken: process.env.SHOPIFY_STOREFRONT_TOKEN ?? '',
+            plausible: {
+                domain: process.env.PLAUSIBLE_DOMAIN || translations.domain,
+                apiHost: process.env.PLAUSIBLE_API_HOST,
+                enableAutoPageviews: false, // see comment on nuxtConfig.plausible.enableAutoPageviews
+            },
         },
     },
     vue: {
@@ -285,19 +304,7 @@ exports.randomFillSync = randomFillSync`],
         },
     },
     env: {
-        ENV: process.env.ENV!,
-        BASE_URL: process.env.BASE_URL!,
-        HOME_URL: process.env.HOME_URL || 'https://pronouns.page',
-        PUBLIC_KEY: fs.readFileSync(`${__dirname}/keys/public.pem`).toString(),
-        BUCKET: `https://${process.env.AWS_S3_BUCKET}.s3-${process.env.AWS_REGION}.amazonaws.com`,
-        CLOUDFRONT: process.env.CLOUDFRONT!,
-        TURNSTILE_SITEKEY: process.env.TURNSTILE_SITEKEY!,
-        ALL_LOCALES_URLS: process.env.ALL_LOCALES_URLS,
         JSONS: JSON.stringify(jsons),
-        PLAUSIBLE_API_HOST: process.env.PLAUSIBLE_API_HOST!,
-        HEARTBEAT_LINK: process.env.HEARTBEAT_LINK!,
-        VERSION: version!,
-        SHOPIFY_STOREFRONT_TOKEN: process.env.SHOPIFY_STOREFRONT_TOKEN ?? '',
     },
     serverMiddleware: [
         '~/server/no-ssr.ts',

@@ -444,26 +444,26 @@ export default defineComponent({
                 link = this.longLink;
             }
 
-            return this.addSlash(`${this.$base + (this.config.pronouns.prefix || '')}/${link}`);
+            return this.addSlash(`${this.$config.public.baseUrl + (this.config.pronouns.prefix || '')}/${link}`);
         },
         linkMultiple(): string | null {
             if (!this.multiple.length) {
                 return null;
             }
 
-            return this.addSlash(`${this.$base + (this.config.pronouns.prefix || '')}/${this.multiple.join('&')}`);
+            return this.addSlash(`${this.$config.public.baseUrl + (this.config.pronouns.prefix || '')}/${this.multiple.join('&')}`);
         },
         nullPronounsLink(): string | null {
             if (!this.nullPronounsBase) {
                 return null;
             }
-            return `${this.$base + (this.config.pronouns.prefix || '')}/:${this.nullPronounsBase}`;
+            return `${this.$config.public.baseUrl + (this.config.pronouns.prefix || '')}/:${this.nullPronounsBase}`;
         },
         emojiPronounsLink(): string | null {
             if (!isEmoji(this.emojiPronounsBase)) {
                 return null;
             }
-            return `${this.$base + (this.config.pronouns.prefix || '')}/${this.emojiPronounsBase}`;
+            return `${this.$config.public.baseUrl + (this.config.pronouns.prefix || '')}/${this.emojiPronounsBase}`;
         },
     },
     methods: {

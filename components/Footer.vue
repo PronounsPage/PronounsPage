@@ -217,7 +217,7 @@ export default {
                 (l) => l.group,
             ),
             supportLinks: [...getSupportLinks(this.$translator)],
-            versionFrontend: process.env.VERSION,
+            versionFrontend: this.$config.public.version,
             adsVisible: false,
         };
     },

@@ -25,7 +25,7 @@ export default {
     },
     data() {
         return {
-            homeLink: process.env.HOME_URL,
+            homeLink: this.$config.public.home,
         };
     },
 };

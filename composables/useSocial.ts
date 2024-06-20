@@ -1,6 +1,8 @@
+import { useRuntimeConfig } from 'nuxt/app';
 import { useMainStore } from '../store/index.ts';
 
 export default () => {
+    const runtimeConfig = useRuntimeConfig();
     const store = useMainStore();
 
     const buildSocialLoginConnectLink = (
@@ -10,8 +12,8 @@ export default () => {
         instance: string | null = null,
     ): string => {
         const url = providerOptions.redirectViaHome
-            ? new URL(`/api/user/social-redirect/${provider}/${locale}`, process.env.HOME_URL)
-            : new URL(`/api/connect/${provider}`, process.env.BASE_URL);
+            ? new URL(`/api/user/social-redirect/${provider}/${locale}`, runtimeConfig.public.homeUrl)
+            : new URL(`/api/connect/${provider}`, runtimeConfig.public.baseUrl);
 
         if (providerOptions.instanceRequired && instance) {
             url.searchParams.append('instance', instance ?? '');

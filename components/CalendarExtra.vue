@@ -92,7 +92,7 @@ export default {
     computed: {
         icsLink() {
             const yearSuffix = this.year.year === new Date().getFullYear() ? '' : `-${this.year.year}`;
-            return `${process.env.BASE_URL}/api/queer-calendar-${this.config.locale}${yearSuffix}.ics`;
+            return `${this.$config.public.baseUrl}/api/queer-calendar-${this.config.locale}${yearSuffix}.ics`;
         },
     },
 };

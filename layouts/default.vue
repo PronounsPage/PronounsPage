@@ -79,7 +79,7 @@ export default defineComponent({
             return !!this.config.ads?.enabled && process.env.NODE_ENV !== 'development';
         },
         requiresLogin(): boolean {
-            return process.env.ENV === 'test' ||
+            return this.$config.public.env === 'test' ||
                 this.config.locale !== '_' && !this.$locales[this.config.locale]?.published;
         },
         testerPasswordValid(): boolean {

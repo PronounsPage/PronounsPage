@@ -63,7 +63,7 @@
                                 :termkey="s.el.name"
                                 :name="s.el.name"
                                 :alt="s.el.alt || ''"
-                                :img="buildImageUrl(s.el.value, 'flag')"
+                                :img="buildImageUrl($config.public.cloudfront, s.el.value, 'flag')"
                                 :terms="terms || []"
                                 custom
                                 :description="s.el.description"
@@ -207,7 +207,7 @@
 <script>
 import { useNuxtApp } from 'nuxt/app';
 import { defineComponent } from 'vue';
-import { calendar } from '../src/calendar/calendar.ts';
+import { buildCalendar } from '../src/calendar/calendar.ts';
 import { buildFlags } from '../src/flags.ts';
 import { buildImageUrl } from '../src/helpers.ts';
 import useConfig from '../composables/useConfig.ts';
@@ -243,7 +243,7 @@ export default defineComponent({
                     return null;
                 }
             },
-            year: calendar.getCurrentYear(),
+            year: buildCalendar(this.$config.public.baseUrl).getCurrentYear(),
         };
     },
     computed: {

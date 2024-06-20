@@ -1,3 +1,4 @@
+import { useRuntimeConfig } from 'nuxt/app';
 import { unref } from 'vue';
 import { useSeoMeta } from '@unhead/vue';
 import type { MaybeRef } from 'vue';
@@ -16,6 +17,7 @@ export default (
     { title, description, banner, noindex = false, keywords }: HeadParams,
     translator: Translator,
 ): void => {
+    const runtimeConfig = useRuntimeConfig();
     const seo: UseSeoMetaInput = {};
 
     const seoTitle = () => {
@@ -54,7 +56,7 @@ export default (
         }
         bannerUnwrapped = bannerUnwrapped.replace(/^\//, '');
         if (!bannerUnwrapped.startsWith('https://')) {
-            bannerUnwrapped = `${process.env.BASE_URL}/${bannerUnwrapped}`;
+            bannerUnwrapped = `${runtimeConfig.public.baseUrl}/${bannerUnwrapped}`;
         }
         return bannerUnwrapped;
     };

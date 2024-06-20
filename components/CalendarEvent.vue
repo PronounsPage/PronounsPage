@@ -20,7 +20,7 @@
         <LinkedText v-else :text="eventName" />
         <a
             v-if="ics && event.level !== EventLevel.CustomDay"
-            :href="`/api/queer-calendar-${config.locale}-${year}-${event.getUuid()}.ics`"
+            :href="`/api/queer-calendar-${config.locale}-${year}-${event.getUuid($config.public.baseUrl)}.ics`"
             class="small"
             :aria-label="`${$t('crud.download')} .ics`"
             :title="`${$t('crud.download')} .ics`"

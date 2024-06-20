@@ -1,12 +1,17 @@
 <template>
     <a
-        :href="buildImageUrl(id, bigSize)"
+        :href="buildImageUrl($config.public.cloudfront, id, bigSize)"
         target="_blank"
         rel="noopener"
         class="d-inline-block"
-        @click.prevent="store.lightboxUrl = buildImageUrl(id, bigSize)"
+        @click.prevent="store.lightboxUrl = buildImageUrl($config.public.cloudfront, id, bigSize)"
     >
-        <img :src="buildImageUrl(id, smallSize)" class="border rounded-2" :style="`height: ${size}; width: auto;`" loading="lazy">
+        <img
+            :src="buildImageUrl($config.public.cloudfront, id, smallSize)"
+            class="border rounded-2"
+            :style="`height: ${size}; width: auto;`"
+            loading="lazy"
+        >
     </a>
 </template>
 

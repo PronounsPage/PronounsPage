@@ -128,10 +128,10 @@ export default {
 
             this.$setToken(this.token);
 
-            return jwt.verify(this.token, process.env.PUBLIC_KEY, {
+            return jwt.verify(this.token, this.$config.public.publicKey, {
                 algorithm: 'RS256',
-                audience: this.$base,
-                issuer: this.$base,
+                audience: this.$config.public.baseUrl,
+                issuer: this.$config.public.baseUrl,
             });
         },
         canInit() {

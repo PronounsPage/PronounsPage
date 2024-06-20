@@ -389,7 +389,7 @@ import { buildPronoun } from '../src/buildPronoun.ts';
 import { buildFlags } from '../src/flags.ts';
 import { birthdateRange, formatDate, parseDate } from '../src/birthdate.ts';
 import opinions from '../src/opinions.ts';
-import { calendar } from '../src/calendar/calendar.ts';
+import { buildCalendar } from '../src/calendar/calendar.ts';
 import type { Config } from '../locale/config.ts';
 import type { Translator } from '../src/translator.ts';
 import type { Pronoun } from '../src/classes.ts';
@@ -600,7 +600,7 @@ export default defineComponent({
             propagate: [] as string[],
             defaultOpinions: opinionsToForm(opinions, this.$translator),
             isValidLink,
-            year: calendar.getCurrentYear(),
+            year: buildCalendar(this.$config.public.baseUrl).getCurrentYear(),
         };
     },
     computed: {
@@ -682,8 +682,8 @@ export default defineComponent({
                 return decodeURIComponent(pronoun
                     .toLowerCase()
                     .trim()
-                    .replace(new RegExp(`^${this.$base}`), '')
-                    .replace(new RegExp(`^${this.$base.replace(/^https?:\/\//, '')}`), '')
+                    .replace(new RegExp(`^${this.$config.public.baseUrl}`), '')
+                    .replace(new RegExp(`^${this.$config.public.baseUrl.replace(/^https?:\/\//, '')}`), '')
                     .replace(new RegExp('^/'), ''));
             } catch {
                 return null;

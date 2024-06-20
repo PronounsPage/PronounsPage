@@ -88,7 +88,6 @@ export default {
     },
     data() {
         return {
-            homeUrl: process.env.HOME_URL,
             formShown: false,
         };
     },

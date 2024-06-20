@@ -99,7 +99,7 @@ export default {
     computed: {
         preset() {
             return {
-                url: this.url || this.$base + this.$route.path,
+                url: this.url || this.$config.public.baseUrl + this.$route.path,
                 title: this.title,
                 extra: {
                     media: '',

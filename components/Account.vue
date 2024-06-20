@@ -348,7 +348,7 @@ export default {
             showCaptcha: false,
             captchaToken: null,
 
-            universalDomains: process.env.ALL_LOCALES_URLS.split(',').filter((x) => x !== process.env.BASE_URL),
+            universalDomains: this.$config.public.allLocalesUrls.filter((x) => x !== this.$config.public.baseUrl),
 
             logoutInProgress: false,
 
@@ -476,7 +476,7 @@ export default {
             this.$setToken(response.token);
         },
         async uploaded(ids) {
-            await this.setAvatar(`${process.env.CLOUDFRONT}/images/${ids[0]}-avatar.png`);
+            await this.setAvatar(`${this.$config.public.cloudfront}/images/${ids[0]}-avatar.png`);
         },
         async stopImpersonation() {
             this.$removeToken(this.$user().username);
