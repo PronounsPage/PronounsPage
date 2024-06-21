@@ -2544,6 +2544,14 @@ links:
             extra: ' – esej techniczny o tworzeniu inkluzywnych i dostępnych stron internetowych (również od strony językowej)'
     names:
         -
+            icon: 'info-circle'
+            url: 'https://tranzycja.pl/krok-po-kroku/zmiana-imienia-usc/'
+            headline: 'Zmiana imienia w USC – poradnik od Tranzycja.pl'
+        -
+            icon: 'info-circle'
+            url: 'https://docs.google.com/document/d/1xkX0LE1EiwGqRyVFsMImmY2XnsO7f8jFUjUbUC77r6Y/edit'
+            headline: 'Poradnik, jak urzędowo zmienić imię w Polsce'
+        -
             icon: 'pen-nib'
             url: '/blog/imiona-unisex-pesel'
             headline: 'Imiona „unisex” w rejestrze PESEL'
@@ -2553,10 +2561,6 @@ links:
                  – Andrea - jeśli patrzymy tylko na pierwsze imiona,
                  – Dominique – z imponującym balansem 0.494, choć niezbyt popularne.
                 Najważniejszy wniosek jednak jest taki, że już teraz urzędy uznają całą masę imion za zgodne z ustawą niezależnie od płci metrykalnej 😉
-        -
-            icon: 'info-circle'
-            url: 'https://docs.google.com/document/d/1xkX0LE1EiwGqRyVFsMImmY2XnsO7f8jFUjUbUC77r6Y/edit'
-            headline: 'Poradnik, jak urzędowo zmienić imię w Polsce'
         -
             icon: 'newspaper'
             url: 'https://wyborcza.pl/7,75410,26361697,prof-klosinska-dzban-to-slowo-nacechowane-pejoratywnie.html?disableRedirects=true'
