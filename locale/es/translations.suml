@@ -839,6 +839,7 @@ profile:
     example: 'Ver una tarjeta @example'
     pronunciation:
         ipa: 'Pronunciación usando el AFI'
+    lastUpdate: 'Última actualización de la tarjeta'
 
 share: 'Compartir'
 
