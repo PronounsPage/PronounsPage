@@ -6,12 +6,12 @@
 
 Wraz z 43 organizacjami LGBT+ podpisałośmy przygotowane przez zespół Tranzycja.pl oświadczenie skierowane do redakcji „Polityki” będące odpowiedzią na publikację pełnego przekłamań artykułu Łukasza Sakowskiego i Dominiki Tworek.
 
-<a href="https://tranzycja.pl/publikacje/polityka-dezinformacji-sakowski-tworek/" target="_blank" rel="noopener" class="btn btn-primary d-block-force my-4">
+<a href="https://tranzycja.pl/publikacje/oswiadczenie-organizacji-lgbt-tygodnik-polityka/" target="_blank" rel="noopener" class="btn btn-primary d-block-force my-4">
     <span class="fal fa-file-alt"></span>
     Treść oświadczenia
 </a>
 
-<a href="https://tranzycja.pl/publikacje/oswiadczenie-organizacji-lgbt-tygodnik-polityka/" target="_blank" rel="noopener" class="btn btn-outline-primary d-block-force my-4">
+<a href="https://tranzycja.pl/publikacje/polityka-dezinformacji-sakowski-tworek/" target="_blank" rel="noopener" class="btn btn-outline-primary d-block-force my-4">
     <span class="fal fa-pencil"></span>
     Szczegółowa odpowiedź Tranzycja.pl na artykuł Sakowskiego i Tworek
 </a>
@@ -63,4 +63,4 @@ W obecnej sytuacji trudno nam uwierzyć, że redakcji „Polityki” chodzi o to
 
 – Zespół Tranzycja.pl wykonał TYTANICZNĄ pracę, bite dwie doby siedząc nad tym debunkiem. Opowiadanie kłamstw jest łatwe, prostowanie ich to ogromny wysiłek. DZIĘKUJĘ – napisała Maja Heban, a my możemy się pod tym tylko podpisać.
 
-A do wszystkich osób czytających nas zwracamy się z apelem – udostępniajcie [artykuł zespołu Tranzycja.pl](https://tranzycja.pl/publikacje/oswiadczenie-organizacji-lgbt-tygodnik-polityka/) i wszelkie informacje na ten temat, tagujcie „Politykę”, wysyłajcie do niej listy. Skoro zabrakło przyzwoitości, niech zadziała nacisk. 
+A do wszystkich osób czytających nas zwracamy się z apelem – udostępniajcie [artykuł zespołu Tranzycja.pl](https://tranzycja.pl/publikacje/polityka-dezinformacji-sakowski-tworek/) i wszelkie informacje na ten temat, tagujcie „Politykę”, wysyłajcie do niej listy. Skoro zabrakło przyzwoitości, niech zadziała nacisk. 
