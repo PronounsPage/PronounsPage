@@ -90,7 +90,7 @@ export default {
                 (this.adsInternal[this.currentKey] || adPlaceholders[this.currentKey]);
         },
         adConfig() {
-            if (!this.externalAdsEnabled && Math.random() < 0.3) {
+            if (!this.externalAdsEnabled && Math.random() < 0.9) {
                 return { active: false };
             }
 
