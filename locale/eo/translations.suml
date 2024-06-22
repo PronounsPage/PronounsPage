@@ -103,25 +103,39 @@ sources:
 nouns:
     header: 'Substantivoj'
     headerLong: 'Vortaro de neŭtralaj substantivoj'
-    headerLonger: 'Vortaro de genroneŭtrala lingvo'
+    headerLonger: 'Vortaro de genre neŭtrala lingvo'
     description: 'Ne nur temas pri pronomoj! Rigardu nian vortaron de genroneŭtralaj substantivoj.'
     intro:
         - >
-            Inkluziva kaj genre-neŭtrala ne nur temas pri respekto de ies pronomoj. Tio ankaŭ estas pri nomi rian oficon,
-            pozicion, rilaton ktp. ne supozante ties genron. Ne ĉiu gesinjoro estas “sinjoro”. Ne ĉiu spozo estas
-            “edz(iĉ)o” aŭ “edzino”.
+            Inkluziveco kaj genra neŭtraleco temas ne nur pri respektado de oniaj pronomoj. Temas ankaŭ pri parolado pri
+            onia ofico, pozicio, rilato ktp. ne supozante onian genron. Ne ĉiu gesinjoro estas “sinjoro”. Ne ĉiu spozo
+            estas «edz(iĉ)o» aŭ «edzino».
+            - >
+            Uzu neŭtalajn formojn referante al personoj, kies genro ne estas konata, al grupoj de personoj havantaj
+            diversajn genrojn kaj al genre neduumaj homoj, kiuj tiajn formojn preferas. Krom tio en Esperanto neoficiale
+            ekzistas formoj nur por la lasta grupo.
+        - 'Ĉi-sube estas vortaro de atentinndaj vortoj. Vi povas kontribui al ĝi aldonante viajn sugestojn.'
         - >
-            Parolante pri la homo kies genro estas nekonata, al mult-genra grupo, kaj specife al neduumuloj kiuj malferme
-            preferas ilin, uzu la formojn neŭtralajn. [*enmeti iun aldonon pri -ip- sufikso]
-        - 'Sube estas la vortaro de neŭtralaĵoj. Vi povas kontribui al ĝi kaj aldoni viajn proponojn.'
+            Memoru, ke la vortaro havas nur ideojn kaj proponojn. Ne ĉiuj prezantataj sube formoj havos sencon en ĉiu
+            kunteksto. Ne ĉiuj el ili estas vere neŭtralaj (tamen povas esti uzataj de iuj neduumuloj por esprimi sin ekster
+            la genra duumeco) kaj ne ĉiuj povas esti uzataj por ĉiu genre neduuma persono. Simple demadu, kiel oni
+            preferas esti priparolataj.
     template:
         header: 'Uzi ŝablonon'
         root: 'Radiko'
 
-    masculine: 'vira'
-    masculineShort: 'vira'
-    feminine: 'ina'
-    feminineShort: 'ina'
+    approved: 'aprobitaj enskribaĵoj'
+    pending: 'atendas moderigon'
+
+    submit:
+        actionLong: 'Proponi la vorton'
+        moderation: 'Proponoj devas esti aprobitaj antaŭ publikiĝo'
+        action: 'Proponi'
+
+    masculine: 'maskla'
+    masculineShort: 'mask.'
+    feminine: 'femala'
+    feminineShort: 'fem.'
     neuter: 'neŭtrala'
     neuterShort: 'neŭt.'
 
@@ -322,9 +336,16 @@ people: ~
 
 contact:
     authors: 'Aŭtoroj de la retejo'
+    groups:
+        all: ''
+        calendar: 'Roboto Kvira Kalendaro'
+        shop: 'Aĉeteblaĵoj'
     team:
-        name: 'La kolektivo “Konsilistaro pri Neŭtrala Lingvaĵo”'
+        name: 'La kolektivo «Konsilistaro pri Neŭtrala Lingvaĵo»'
         nameShort: 'La kolektivo'
+        description: >
+            Ni estas kvira kolektivo dediĉanta sin por konstruado [kion oni celas per assembling?], pristudado, formado
+            kaj propagado de genre neŭtala kaj neduuma lingvo. Ni subtenas ankaŭ agadon por egaleco kaj socia justeco.
         extra: []
         members: 'Nunaj membroj'
         blog: 'Blogo'
@@ -410,7 +431,7 @@ profile:
         meh: 'Eble'
         no: 'Ne'
 
-share: 'Konigi'
+share: 'Diskonigi'
 
 crud:
     approve: 'Aprobi'
@@ -424,10 +445,39 @@ crud:
     search: 'Serĉi…'
     author: 'Aldonita de'
 
+footer:
+    license: >
+        {https://gitlab.com/PronounsPage/PronounsPage=La fontkodo} kaj enhavoj estas licenitaj de TRADUKO KONTROLINDA
+        {/license=OQL}.
+    using: >
+        La retejo uzas {https://www.gradientmagic.com/=gradientmagic.com} kaj
+        {https://fonts.google.com/noto/specimen/Noto+Color+Emoji=Noto Color Emoji}
+    legal: 'Leĝaĵoj'
+    technical: 'Teknikalaĵoj'
+    sibling: 'Ĝemelaj projektoj'
+    stats:
+        header: 'Statistikoj'
+        overall: 'ĉiuj lingvaj versioj'
+        current: 'nur ĉi tiu versio'
+        keys:
+            users: 'Registritaj uzantoj'
+            cards: 'Kartoj'
+            pageviews: 'Paĝvidoj'
+            realTimeVisitors: 'Nun enrete'
+        month: 'monato'
+    version: 'Versio:'
+    source: 'Fontkodo'
+
 confirm:
     header: 'Ĉu vi certas?'
     yes: 'Jes, mi certas'
     no: 'Ne, mi volas reveni'
+
+terms:
+    header: 'Uzkondiĉoj'
+
+privacy:
+    header: 'Politiko pri privateco'
 
 admin:
     header: 'Administrado'
@@ -542,3 +592,10 @@ calendar:
         mspec_lesbian_week: 'Spektro de multobla-altiro lesbaninx semajno de videbleco kaj konscio '
         masc_lesbian_day: 'Vira lesba tago de videbleco kaj konscio'
         masc_lesbian_week: 'Vira lesba semajno de videbleco kaj konscio'
+
+supportBanners:
+    ukraine:
+        header: 'Ni subtenas Ukrainion.'
+        link: '{https://supportukrainenow.org=Jen kiel vi povas apogi ĝin.}'
+    gaza:
+        header: 'Ni kondamnas militkrimojn de Izraelo en Gazao.'
