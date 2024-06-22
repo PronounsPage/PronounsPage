@@ -176,6 +176,8 @@ pronouns:
                 normative: true
                 examples:
                     - ['psa się cieszy że wróciłom', 'psa się cieszy, że jestem z powrotem w domu']
+                    - ['nie chodź samemu', 'nie chodź samotnie']
+                    - ['nigdy nie będziesz szło samo', 'nigdy nie będziesz iść samotnie']
     mirror:
         route: 'lustrzane'
         name: 'Zaimki lustrzane'
