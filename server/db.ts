@@ -1,7 +1,6 @@
 import * as sqlite from 'sqlite';
 import sqlite3 from 'sqlite3';
-
-const __dirname = new URL('.', import.meta.url).pathname;
+import { rootDir } from './paths.ts';
 
 export type SQLQuery = sqlite.ISqlite.SqlType;
 export interface Database {
@@ -12,6 +11,6 @@ export interface Database {
 }
 
 export default (): Promise<sqlite.Database> => sqlite.open({
-    filename: `${__dirname}/../db.sqlite`,
+    filename: `${rootDir}/db.sqlite`,
     driver: sqlite3.Database,
 });

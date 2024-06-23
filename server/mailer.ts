@@ -1,23 +1,19 @@
 import nodemailer from 'nodemailer';
 import fs from 'fs';
-import Suml from 'suml';
 import * as Sentry from '@sentry/node';
 import type StreamTransport from 'nodemailer/lib/stream-transport/index.d.ts';
 import type { Readable } from 'stream';
+import { loadSuml, loadSumlFromBase } from './loader.ts';
+import { rootDir } from './paths.ts';
 
 import type { Translations } from '../locale/translations.ts';
 
-const __dirname = new URL('.', import.meta.url).pathname;
-
 const color = '#C71585';
-const logo = fs.readFileSync(`${__dirname}/../public/logo/logo-primary.svg`).toString('utf-8');
+const logo = fs.readFileSync(`${rootDir}/public/logo/logo-primary.svg`).toString('utf-8');
 const logoEncoded = `data:image/svg+xml,${encodeURIComponent(logo)}`;
 
-const loadSuml = (name: string): unknown => {
-    return new Suml().parse(fs.readFileSync(`${__dirname}/../${name}.suml`).toString());
-};
-const translations = loadSuml('data/translations') as Translations;
-const fallbackTranslations = loadSuml('locale/_base/translations') as Translations;
+const translations = loadSuml('translations') as Translations;
+const fallbackTranslations = loadSumlFromBase('locale/_base/translations') as Translations;
 
 let transport: string | StreamTransport.Options = process.env.MAILER_TRANSPORT!;
 if (!transport && process.env.NODE_ENV === 'development') {

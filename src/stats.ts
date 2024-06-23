@@ -1,5 +1,5 @@
 import { decodeTime, ulid } from 'ulid';
-import mailer from './mailer.ts';
+import mailer from '../server/mailer.ts';
 import Plausible from 'plausible-api';
 import fetch from 'node-fetch';
 import { listMissingTranslations } from './missingTranslations.ts';

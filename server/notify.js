@@ -1,7 +1,7 @@
 import './setup.ts';
 
 import dbConnection from './db.ts';
-import mailer from '../src/mailer.ts';
+import mailer from './mailer.ts';
 import { isGrantedForUser } from '../src/helpers.ts';
 
 const shouldNotify = (frequency) => {

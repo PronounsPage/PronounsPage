@@ -1,6 +1,6 @@
 import jwt from './jwt.ts';
 import type { Request } from 'express';
-import type { User } from './user.ts';
+import type { User } from '../src/user.ts';
 
 export default ({ cookies, headers }: Request): User | undefined => {
     if (headers.authorization && headers.authorization.startsWith('Bearer ')) {

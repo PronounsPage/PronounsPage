@@ -8,6 +8,7 @@ import sharp from 'sharp';
 import fs from 'fs';
 import SQL from 'sql-template-strings';
 import path from 'path';
+import { rootDir } from '../paths.ts';
 import auditLog from '../audit.ts';
 
 import { awsConfig, awsParams } from '../aws.ts';
@@ -109,7 +110,7 @@ router.post('/images/upload', multer({ limits: { fileSize: 10 * 1024 * 1024 } })
 router.get('/download/:filename*', handleErrorAsync(async (req, res) => {
     const filename = req.params.filename + req.params[0];
 
-    const filepath = `${__dirname}/../../locale/${global.config.locale}/files/${filename}`;
+    const filepath = `${rootDir}/locale/${global.config.locale}/files/${filename}`;
 
     if (!fs.existsSync(filepath)) {
         return res.status(404).json({ error: 'Not found' });

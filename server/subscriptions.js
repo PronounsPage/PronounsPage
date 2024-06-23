@@ -3,7 +3,7 @@ import './setup.ts';
 import dbConnection from './db.ts';
 import SQL from 'sql-template-strings';
 import { ulid, decodeTime } from 'ulid';
-import mailer from '../src/mailer.ts';
+import mailer from './mailer.ts';
 
 const CAMPAIGNS = [
     {

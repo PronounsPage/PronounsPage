@@ -5,6 +5,7 @@ import md5 from 'js-md5';
 import { ulid } from 'ulid';
 import * as Sentry from '@sentry/node';
 import type { ParsedQs } from 'qs';
+import { rootDir } from '../paths.ts';
 import avatar from '../avatar.ts';
 import { handleErrorAsync, now, isValidLink } from '../../src/helpers.ts';
 import { caches } from '../../src/cache.ts';
@@ -17,7 +18,7 @@ import { normaliseUrl } from '../../src/links.ts';
 import allLocales from '../../locale/locales.ts';
 import type { LocaleDescription } from '../../locale/locales.ts';
 import auditLog from '../audit.ts';
-import crypto from '../../src/crypto.ts';
+import crypto from '../crypto.ts';
 import { awsConfig, awsParams } from '../aws.ts';
 import { S3, NoSuchKey } from '@aws-sdk/client-s3';
 import zlib from 'zlib';
@@ -34,8 +35,6 @@ import type {
     ValueOpinion,
 } from '../../src/profile.ts';
 import type { Opinion } from '../../src/opinions.ts';
-
-const __dirname = new URL('.', import.meta.url).pathname;
 
 interface LinkRow {
     url: string | null;
@@ -369,7 +368,7 @@ export const profilesSnapshot = async (
     return JSON.stringify(await fetchProfiles(db, username, true, opts), null, 4);
 };
 
-const susRegexes = fs.readFileSync(`${__dirname}/../../moderation/sus.txt`).toString('utf-8')
+const susRegexes = fs.readFileSync(`${rootDir}/moderation/sus.txt`).toString('utf-8')
     .split('\n')
     .filter((x) => !!x);
 

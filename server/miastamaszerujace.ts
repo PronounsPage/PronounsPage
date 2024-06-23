@@ -5,7 +5,7 @@ import { JSDOM } from 'jsdom';
 import * as Sentry from '@sentry/node';
 import { Day } from '../src/calendar/helpers.ts';
 import fs from 'fs';
-import mailer from '../src/mailer.ts';
+import mailer from './mailer.ts';
 import type { MiastamaszerujaceEvent } from '../src/calendar/helpers.ts';
 import { createEvents } from 'ics';
 

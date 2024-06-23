@@ -2,6 +2,7 @@ import jwt from 'jsonwebtoken';
 import fs from 'fs';
 import type { JwtPayload } from 'jsonwebtoken';
 import * as Sentry from '@sentry/node';
+import { rootDir } from './paths.ts';
 
 const __dirname = new URL('.', import.meta.url).pathname;
 
@@ -36,4 +37,4 @@ class Jwt {
     }
 }
 
-export default new Jwt(`${__dirname}/../keys/private.pem`, `${__dirname}/../keys/public.pem`);
+export default new Jwt(`${rootDir}/keys/private.pem`, `${rootDir}/keys/public.pem`);

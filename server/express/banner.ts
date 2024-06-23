@@ -2,6 +2,7 @@ import { Router } from 'express';
 import SQL from 'sql-template-strings';
 import { createCanvas, loadImage } from 'canvas';
 import type { CanvasRenderingContext2D, Image } from 'canvas';
+import { rootDir } from '../paths.ts';
 import { loadSuml, loadSumlFromBase } from '../loader.ts';
 import avatar from '../avatar.ts';
 import { buildPronoun, parsePronounGroups, parsePronouns } from '../../src/buildPronoun.ts';
@@ -19,8 +20,8 @@ const baseTranslations = loadSumlFromBase('locale/_base/translations') as Transl
 
 const translator = new Translator(translations, baseTranslations, global.config);
 
-const pronouns = parsePronouns(global.config, loadTsv(`${__dirname}/../../data/pronouns/pronouns.tsv`));
-const pronounGroups = parsePronounGroups(loadTsv(`${__dirname}/../../data/pronouns/pronounGroups.tsv`));
+const pronouns = parsePronouns(global.config, loadTsv(`${rootDir}/data/pronouns/pronouns.tsv`));
+const pronounGroups = parsePronounGroups(loadTsv(`${rootDir}/data/pronouns/pronounGroups.tsv`));
 const pronounLibrary = new PronounLibrary(global.config, pronounGroups, pronouns);
 
 const drawCircle = (context: CanvasRenderingContext2D, image: Image, x: number, y: number, size: number): void => {

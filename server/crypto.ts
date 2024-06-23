@@ -1,8 +1,7 @@
 import crypto from 'crypto';
 import fs from 'fs';
 import type { KeyObject, BinaryLike } from 'crypto';
-
-const __dirname = new URL('.', import.meta.url).pathname;
+import { rootDir } from './paths.ts';
 
 class Crypto {
     privateKey: KeyObject;
@@ -26,4 +25,4 @@ class Crypto {
     }
 }
 
-export default new Crypto(`${__dirname}/../keys/private.pem`, `${__dirname}/../keys/public.pem`);
+export default new Crypto(`${rootDir}/keys/private.pem`, `${rootDir}/keys/public.pem`);

@@ -1,11 +1,10 @@
 import { registerFont } from 'canvas';
 import fs from 'fs';
-
-const __dirname = new URL('.', import.meta.url).pathname;
+import { rootDir } from './paths.ts';
 
 const vars: Record<string, string> = {};
 
-for (const [, name, value] of fs.readFileSync(`${__dirname}/../data/variables.scss`).toString('utf-8')
+for (const [, name, value] of fs.readFileSync(`${rootDir}/data/variables.scss`).toString('utf-8')
     .matchAll(/^\$([^:]+): '([^']+)'(?:, '[^']+')*;$/gm)) {
     vars[name] = value;
 }

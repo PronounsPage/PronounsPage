@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { rootDir } from '../paths.ts';
 import { handleErrorAsync } from '../../src/helpers.ts';
 import fs from 'fs';
 import { caches } from '../../src/cache.ts';
@@ -15,7 +16,7 @@ const router = Router();
 
 router.get('/blog', handleErrorAsync(async (req, res) => {
     const posts = await caches.blog.fetch(async () => {
-        const dir = `${__dirname}/../../data/blog`;
+        const dir = `${rootDir}/data/blog`;
         const posts: Post[] = [];
         fs.readdirSync(dir).forEach((file) => {
             if (!file.endsWith('.md')) {

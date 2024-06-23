@@ -7,7 +7,7 @@ import type { LocaleDescription } from '../../locale/locales.ts';
 import allLocales from '../../locale/locales.ts';
 import fs from 'fs';
 import { caches } from '../../src/cache.ts';
-import mailer from '../../src/mailer.ts';
+import mailer from '../mailer.ts';
 import { profilesSnapshot } from './profile.ts';
 import { archiveBan, liftBan } from '../ban.ts';
 import markdownit from 'markdown-it';
@@ -16,6 +16,7 @@ import { encodeTime, decodeTime, ulid } from 'ulid';
 import Suml from 'suml';
 import buildLocaleList from '../../src/buildLocaleList.ts';
 import auditLog from '../audit.ts';
+import { rootDir } from '../paths.ts';
 import type { UserRow } from './user.ts';
 import type { Database } from '../db.ts';
 import type { Config } from '../../locale/config.ts';
@@ -620,7 +621,7 @@ router.get('/admin/moderation', handleErrorAsync(async (req, res) => {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
-    const dir = `${__dirname}/../../moderation`;
+    const dir = `${rootDir}/moderation`;
 
     return res.json({
         susRegexes: fs.readFileSync(`${dir}/sus.txt`).toString('utf-8')

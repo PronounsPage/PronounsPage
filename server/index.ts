@@ -6,7 +6,7 @@ import { useBase } from 'h3';
 import { defineExpressHandler } from 'h3-express';
 import * as Sentry from '@sentry/node';
 import type { StartSpanOptions } from '@sentry/types';
-import authenticate from '../src/authenticate.ts';
+import authenticate from './authenticate.ts';
 import dbConnection from './db.ts';
 import type { Database, SQLQuery } from './db.ts';
 import grant from 'grant';
