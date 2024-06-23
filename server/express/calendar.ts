@@ -8,6 +8,7 @@ import { loadSuml, loadSumlFromBase } from '../loader.ts';
 import { Calendar, Day } from '../../src/calendar/helpers.ts';
 import SQL from 'sql-template-strings';
 import { normalise } from './user.ts';
+import { config } from '../globals.ts';
 import type { Translations } from '../../locale/translations.ts';
 import type { Event } from '../../src/calendar/helpers.ts';
 import type { LocaleDescription } from '../../locale/locales.ts';
@@ -79,7 +80,7 @@ const buildMessage = (events: string[], locale: LocaleDescription, day: Day, lin
 const eventsSummary = (day: Day, locale: LocaleDescription) => {
     const eventsRaw = calendar.getCurrentYear()!.eventsByDate[day.toString()];
 
-    const link = `${locale.url}/${encodeURIComponent(global.config.calendar!.route!)}/${day}`;
+    const link = `${locale.url}/${encodeURIComponent(config.calendar!.route!)}/${day}`;
     const image = `${locale.url}/calendar/${day}.png`;
 
     let message = null;
@@ -125,18 +126,18 @@ const router = Router();
 router.get('/calendar/today', handleErrorAsync(async (req, res) => {
     return res.json(eventsSummary(
         Day.today(),
-        req.locales[global.config.locale],
+        req.locales[config.locale],
     ));
 }));
 
 router.get('/calendar/:year-:month-:day', handleErrorAsync(async (req, res) => {
     return res.json(eventsSummary(
         new Day(parseInt(req.params.year), parseInt(req.params.month), parseInt(req.params.day)),
-        req.locales[global.config.locale],
+        req.locales[config.locale],
     ));
 }));
 
-const routeBase = `/queer-calendar-${global.config.locale}`;
+const routeBase = `/queer-calendar-${config.locale}`;
 
 router.get(`${routeBase}.ics`, handleErrorAsync(async (req, res) => {
     const events: Record<number, Event[]> = {};
@@ -152,7 +153,7 @@ router.get(generateURIEncodedPathAlternative(`${routeBase}-@:username.ics`), han
         SELECT events, customEvents FROM profiles p
         LEFT JOIN users u ON p.userId = u.id
         WHERE u.usernameNorm = ${normalise(req.params.username)}
-          AND p.locale = ${global.config.locale}
+          AND p.locale = ${config.locale}
     `);
 
     if (!profiles.length) {
