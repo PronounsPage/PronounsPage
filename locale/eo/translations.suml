@@ -462,6 +462,7 @@ footer:
         keys:
             users: 'Registritaj uzantoj'
             cards: 'Kartoj'
+            visitors: 'Unikaj vizitantoj'
             pageviews: 'Paĝvidoj'
             realTimeVisitors: 'Nun enrete'
         month: 'monato'
@@ -497,6 +498,10 @@ images:
 
 error:
     generic: 'Io fuŝiĝis, bonvolu reprovi ...'
+
+mode:
+    light: 'Hela etoso'
+    dark: 'Malhela etoso'
 
 translationMode:
     header: 'Reĝimo de tradukado'
