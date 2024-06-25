@@ -195,6 +195,10 @@ export default {
             return new SourceLibrary(this.$config, this.sources);
         },
         groupedSources() {
+            if (this.$route.query.hasOwnProperty('nosources')) {
+                return {};
+            }
+
             let key = this.selectedPronoun.canonicalName;
             if (this.$config.sources.mergePronouns[key] !== undefined) {
                 key = this.$config.sources.mergePronouns[key];
