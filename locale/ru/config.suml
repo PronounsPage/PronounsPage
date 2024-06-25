@@ -248,7 +248,7 @@ links:
     academicRoute: 'science'
     mediaRoute: 'media'
 
-    blog: false
+    blog: true
     links:
         -
             icon: 'globe-europe'
