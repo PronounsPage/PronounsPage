@@ -107,29 +107,15 @@ const buildUserNotFoundResponse = (res: Response) => {
 };
 
 const updateMetadata = async (req: Request, res: Response, data: { uid: string, email: string }) => {
-    const connectedUser = await req.db.get<Pick<User, 'username'>>(
+    const user = await req.db.get(
         SQL`
-        SELECT users.username FROM social_lookup LEFT JOIN users on social_lookup.userId = users.id
-        WHERE social_lookup.provider = 'discord' AND social_lookup.identifier = ${data.uid};
-        `,
-    );
-    if (!connectedUser) {
-        return buildUserNotFoundResponse(res);
-    }
-    const user = await req.db.get<Pick<User, 'username' | 'roles'>>(
-        SQL`
-        SELECT username, roles FROM users
-        WHERE username = ${normalise(connectedUser.username)} OR email = ${data.email}
-        LIMIT 1;
-        `,
-    );
+        SELECT users.username, users.roles FROM social_lookup
+        LEFT JOIN users on social_lookup.userId = users.id
+        WHERE social_lookup.provider = 'discord' AND social_lookup.identifier = ${data.uid};`,
+    ) as Pick<User, 'username' | 'roles'>;
     if (!user) {
         return buildUserNotFoundResponse(res);
     }
-    const metadata = {
-        isteam: user.roles !== '',
-        isuser: true,
-    };
     await fetch(
         `${BASE_DISCORD_URI}/users/@me/applications/${configs.discordClientId}/role-connection`,
         {
@@ -141,7 +127,10 @@ const updateMetadata = async (req: Request, res: Response, data: { uid: string, 
             body: JSON.stringify({
                 platform_name: 'Pronouns.Page',
                 platform_username: user.username,
-                metadata,
+                metadata: {
+                    isteam: user.roles !== '',
+                    isuser: true,
+                }
             }),
         },
     );
@@ -150,7 +139,7 @@ const updateMetadata = async (req: Request, res: Response, data: { uid: string, 
 
 const router = Router();
 
-router.get('/discord/linked-role', async (req, res) => {
+router.get('/discord/linked-role', async (_req: Request, res: Response) => {
     res.redirect(OAUTH_URL);
 });
 
