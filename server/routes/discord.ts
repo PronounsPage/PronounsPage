@@ -99,14 +99,12 @@ const updateMetadata = async (req: Request, res: Response, data: { uid: string, 
     if (!user) {
         const error = {
             code: 404,
-            step: 1,
             error: 'User not found',
             hint: [
-                'Try linking your Discord account to your Pronouns.Page account first.\n\n',
-                'After that, on your account settings, select "Login Methods", and ensure the slider saying:',
-                '"Allow getting my profile looked up by social media handles / identifiers',
-                '(it\'s useful for integrations, discord bots, browser extensions, …)" is enabled.\n\n',
-                'If the issue persists, please contact support at support@pronouns.page',
+                'We are unable to locate your account using the information provided to us by Discord.',
+                'Please insure you have COMPLETELY followed all of the steps shown in the verification channel.',
+                'If you are still having an issue after confirming the above,',
+                'please contact the Modmail bot for further assistance.'
             ].join(' '),
         };
         return res.status(error.code).json(error);
