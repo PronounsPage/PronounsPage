@@ -104,7 +104,7 @@ const updateMetadata = async (req: Request, res: Response, data: { uid: string, 
                 'We are unable to locate your account using the information provided to us by Discord.',
                 'Please insure you have COMPLETELY followed all of the steps shown in the verification channel.',
                 'If you are still having an issue after confirming the above,',
-                'please contact the Modmail bot for further assistance.'
+                'please contact the Modmail bot for further assistance.',
             ].join(' '),
         };
         return res.status(error.code).json(error);
@@ -123,7 +123,7 @@ const updateMetadata = async (req: Request, res: Response, data: { uid: string, 
                 metadata: {
                     isteam: user.roles !== '',
                     isuser: true,
-                }
+                },
             }),
         },
     );
