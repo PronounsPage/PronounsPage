@@ -286,7 +286,7 @@
 
 <script>
 import { longtimeCookieSetting } from '../src/cookieSettings.ts';
-import { socialProviders } from '../src/socialProviders.js';
+import { socialProviders } from '../src/socialProviders.ts';
 import { gravatar } from '../src/helpers.ts';
 import { mapState } from 'vuex';
 import { usernameRegex } from '../src/username.ts';

@@ -8,7 +8,7 @@ import type { JwtPayload } from 'jsonwebtoken';
 import type { MetaInfo } from 'vue-meta';
 import type { User } from './user.ts';
 import type { Database } from '../server/db.ts';
-import type { Translator } from './translator';
+import type { Translator } from './translator.ts';
 
 export const buildDict = <K extends string | number | symbol, V, Args extends unknown[]>(
     fn: GeneratorFunc<[K, V], Args>, ...args: Args
@@ -98,7 +98,7 @@ export const head = (
     }
 
     if (keywords) {
-        const mergedKeywords = (translator.get('seo.keywords', false, false, false) || []).concat(keywords);
+        const mergedKeywords = (translator.get<string[]>('seo.keywords', false, false, false) || []).concat(keywords);
         meta.meta.push({ hid: 'keywords', name: 'keywords', content: mergedKeywords.join(', ') });
     }
 
@@ -149,12 +149,12 @@ export const makeId = (
     return result;
 };
 
-export const fallbackAvatar = (user: User, size: number = 240): string => {
+export const fallbackAvatar = (user: Pick<User, 'username'>, size: number = 240): string => {
     return `https://avi.avris.it/shape-${size}/${Base64.encode(user.username).replace(/\+/g, '-')
         .replace(/\//g, '_')}.png`;
 };
 
-export const gravatar = (user: User, size: number = 240): string => {
+export const gravatar = (user: Pick<User, 'username' | 'email'> & { emailHash?: string }, size: number = 240): string => {
     return `https://www.gravatar.com/avatar/${user.emailHash || md5(user.email)}?d=${encodeURIComponent(fallbackAvatar(user, size))}&s=${size}`;
 };
 
@@ -209,10 +209,6 @@ export const now = (): number => {
 
 export const isEmoji = (char: string): boolean => {
     return _.toArray(char).length === 1 && !!char.trim().match(/(?:[\u2700-\u27bf]|(?:\ud83c[\udde6-\uddff]){2}|[\ud800-\udbff][\udc00-\udfff]|[\u0023-\u0039]\ufe0f?\u20e3|\u3299|\u3297|\u303d|\u3030|\u24c2|\ud83c[\udd70-\udd71]|\ud83c[\udd7e-\udd7f]|\ud83c\udd8e|\ud83c[\udd91-\udd9a]|\ud83c[\udde6-\uddff]|\ud83c[\ude01-\ude02]|\ud83c\ude1a|\ud83c\ude2f|\ud83c[\ude32-\ude3a]|\ud83c[\ude50-\ude51]|\u203c|\u2049|[\u25aa-\u25ab]|\u25b6|\u25c0|[\u25fb-\u25fe]|\u00a9|\u00ae|\u2122|\u2139|\ud83c\udc04|[\u2600-\u26FF]|\u2b05|\u2b06|\u2b07|\u2b1b|\u2b1c|\u2b50|\u2b55|\u231a|\u231b|\u2328|\u23cf|[\u23e9-\u23f3]|[\u23f8-\u23fa]|\ud83c\udccf|\u2934|\u2935|[\u2190-\u21ff])/);
-};
-
-export const isTroll = (body: string): boolean => {
-    return ['cipeusz', 'feminazi', 'bruksela', 'zboczeń'].some((t) => body.indexOf(t) > -1);
 };
 
 export function zip<K extends keyof unknown, V>(list: [K, V][], reverse: false): Record<K, V>;
@@ -281,7 +277,7 @@ export const isGranted = (user: Pick<User, 'roles'>, locale: string | null, area
     return false;
 };
 
-type ErrorAsyncFunction = (req: Request, res: Response, next?: NextFunction) => Promise<unknown>;
+type ErrorAsyncFunction = (req: Request, res: Response, next: NextFunction) => Promise<unknown>;
 export const handleErrorAsync = (func: ErrorAsyncFunction) => {
     return (req: Request, res: Response, next: NextFunction): void => {
         func(req, res, next).catch((error: unknown) => next(error));
@@ -302,7 +298,7 @@ export const clearLinkedText = (text: string, quotes: boolean = true): string =>
     return text;
 };
 
-export const sortClearedLinkedText = <K extends string>(items: Record<K, string>[], key: K): Record<K, string>[] => {
+export const sortClearedLinkedText = <T extends Record<K, string>, K extends string>(items: T[], key: K): T[] => {
     items.sort((a, b) => clearLinkedText(a[key].toLowerCase()).localeCompare(clearLinkedText(b[key].toLowerCase())));
     return items;
 };

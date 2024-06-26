@@ -6,7 +6,7 @@ import { Example, gendersWithNumerus } from '../../src/classes.ts';
 import type { ExpectationResult } from 'expect';
 import { loadSumlFromBase } from '../../server/loader.ts';
 import type { Config } from '../../locale/config.ts';
-import type { NounTemplatesData, PronounExamplesData, PronounsData } from '../../plugins/data';
+import type { NounTemplatesData, PronounExamplesData, PronounData } from '../../locale/data.ts';
 
 const __dirname = new URL('.', import.meta.url).pathname;
 
@@ -44,8 +44,8 @@ describe.each(allLocales)('data files of $code', ({ code }) => {
     const nounTemplates = loadTsv<NounTemplatesData>(`${__dirname}/../../locale/${code}/nouns/nounTemplates.tsv`);
 
     test('pronouns/pronouns.tsv match schema', async () => {
-        const { default: MORPHEMES } = await import(`../../locale/${code}/pronouns/morphemes.js`);
-        const pronouns = loadTsv<PronounsData<string[]>>(`${__dirname}/../../locale/${code}/pronouns/pronouns.tsv`);
+        const { default: MORPHEMES } = await import(`../../locale/${code}/pronouns/morphemes.ts`);
+        const pronouns = loadTsv<PronounData<string>>(`${__dirname}/../../locale/${code}/pronouns/pronouns.tsv`);
         if (pronouns.length === 0) {
             return;
         }
@@ -80,7 +80,7 @@ describe.each(allLocales)('data files of $code', ({ code }) => {
         expect(actual).toEqual(required);
     });
     test('pronouns/examples.tsv contain valid morphemes', async () => {
-        const { default: MORPHEMES } = await import(`../../locale/${code}/pronouns/morphemes.js`);
+        const { default: MORPHEMES } = await import(`../../locale/${code}/pronouns/morphemes.ts`);
         for (const example of examples) {
             expect(example.singular).toHaveValidMorphemes(MORPHEMES);
             if (example.plural) {

@@ -48,7 +48,7 @@
 </template>
 
 <script>
-import { colours, styles } from '../src/styling.js';
+import { colours, styles } from '../src/styling.ts';
 import opinions from '../src/opinions.ts';
 
 export default {

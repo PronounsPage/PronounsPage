@@ -1,6 +1,6 @@
 import Vue from 'vue';
 import type { Plugin } from '@nuxt/types';
-import { Translator } from '../src/translator.js';
+import { Translator } from '../src/translator.ts';
 import { buildDict } from '../src/helpers.ts';
 import { DateTime, Settings } from 'luxon';
 import { decodeTime } from 'ulid';

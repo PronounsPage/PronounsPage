@@ -1,8 +1,8 @@
 export interface Opinion {
-    value: number;
+    value?: number;
     icon: string;
     description?: string;
-    emoji: string;
+    emoji?: string;
     colour?: string;
     style?: string;
 }

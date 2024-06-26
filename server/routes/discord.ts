@@ -2,7 +2,7 @@ import { Router } from 'express';
 import type { Request, Response } from 'express';
 import { handleErrorAsync } from '../../src/helpers.ts';
 import SQL from 'sql-template-strings';
-import type { User } from '../../src/user.ts';
+import type { UserRow } from './user.ts';
 
 const configs = {
     discordToken: process.env.DISCORD_TOKEN!,
@@ -90,12 +90,12 @@ const getUserData = async (token: TokenSet) => {
 };
 
 const updateMetadata = async (req: Request, res: Response, data: { uid: string, email: string }) => {
-    const user = await req.db.get(
+    const user = await req.db.get<Pick<UserRow, 'username' | 'roles'>>(
         SQL`
         SELECT users.username, users.roles FROM social_lookup
         LEFT JOIN users on social_lookup.userId = users.id
         WHERE social_lookup.provider = 'discord' AND social_lookup.identifier = ${data.uid};`,
-    ) as Pick<User, 'username' | 'roles'>;
+    );
     if (!user) {
         const error = {
             code: 404,

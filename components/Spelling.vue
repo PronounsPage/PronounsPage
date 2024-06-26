@@ -1,7 +1,7 @@
 <script lang="ts">
 import spelling from '../plugins/spelling.ts';
 import { escapeHtml } from '../src/helpers.ts';
-import { safeInlineMarkdown } from '../src/simpleMarkdown.js';
+import { safeInlineMarkdown } from '../src/simpleMarkdown.ts';
 
 export default spelling.extend({
     props: {
