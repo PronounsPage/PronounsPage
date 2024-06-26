@@ -2,7 +2,6 @@ import { Router } from 'express';
 import type { Request, Response } from 'express';
 import { handleErrorAsync } from '../../src/helpers.ts';
 import SQL from 'sql-template-strings';
-import { normalise } from './user.js';
 import type { User } from '../../src/user.ts';
 
 const configs = {
@@ -90,46 +89,26 @@ const getUserData = async (token: TokenSet) => {
     };
 };
 
-const buildUserNotFoundResponse = (res: Response) => {
-    const error = {
-        code: 404,
-        step: 1,
-        error: 'User not found',
-        hint: [
-            'Try linking your Discord account to your Pronouns.Page account first.\n\n',
-            'After that, on your account settings, select "Login Methods", and ensure the slider saying:',
-            '"Allow getting my profile looked up by social media handles / identifiers',
-            '(it\'s useful for integrations, discord bots, browser extensions, …)" is enabled.\n\n',
-            'If the issue persists, please contact support at support@pronouns.page',
-        ].join(' '),
-    };
-    return res.status(error.code).json(error);
-};
-
 const updateMetadata = async (req: Request, res: Response, data: { uid: string, email: string }) => {
-    const connectedUser = await req.db.get<Pick<User, 'username'>>(
+    const user = await req.db.get(
         SQL`
-        SELECT users.username FROM social_lookup LEFT JOIN users on social_lookup.userId = users.id
-        WHERE social_lookup.provider = 'discord' AND social_lookup.identifier = ${data.uid};
-        `,
-    );
-    if (!connectedUser) {
-        return buildUserNotFoundResponse(res);
-    }
-    const user = await req.db.get<Pick<User, 'username' | 'roles'>>(
-        SQL`
-        SELECT username, roles FROM users
-        WHERE username = ${normalise(connectedUser.username)} OR email = ${data.email}
-        LIMIT 1;
-        `,
-    );
+        SELECT users.username, users.roles FROM social_lookup
+        LEFT JOIN users on social_lookup.userId = users.id
+        WHERE social_lookup.provider = 'discord' AND social_lookup.identifier = ${data.uid};`,
+    ) as Pick<User, 'username' | 'roles'>;
     if (!user) {
-        return buildUserNotFoundResponse(res);
+        const error = {
+            code: 404,
+            error: 'User not found',
+            hint: [
+                'We are unable to locate your account using the information provided to us by Discord.',
+                'Please insure you have COMPLETELY followed all of the steps shown in the verification channel.',
+                'If you are still having an issue after confirming the above,',
+                'please contact the Modmail bot for further assistance.',
+            ].join(' '),
+        };
+        return res.status(error.code).json(error);
     }
-    const metadata = {
-        isteam: user.roles !== '',
-        isuser: true,
-    };
     await fetch(
         `${BASE_DISCORD_URI}/users/@me/applications/${configs.discordClientId}/role-connection`,
         {
@@ -141,7 +120,10 @@ const updateMetadata = async (req: Request, res: Response, data: { uid: string, 
             body: JSON.stringify({
                 platform_name: 'Pronouns.Page',
                 platform_username: user.username,
-                metadata,
+                metadata: {
+                    isteam: user.roles !== '',
+                    isuser: true,
+                },
             }),
         },
     );
@@ -150,7 +132,7 @@ const updateMetadata = async (req: Request, res: Response, data: { uid: string, 
 
 const router = Router();
 
-router.get('/discord/linked-role', async (req, res) => {
+router.get('/discord/linked-role', async (_req: Request, res: Response) => {
     res.redirect(OAUTH_URL);
 });
 
