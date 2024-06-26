@@ -4,7 +4,7 @@ import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 import { createCanvas, loadImage, registerFont } from 'canvas';
 import { loadSuml } from '../loader.ts';
-import { clearKey, handleErrorAsync, isTroll } from '../../src/helpers.ts';
+import { clearKey, handleErrorAsync } from '../../src/helpers.ts';
 import { caches } from '../../src/cache.ts';
 import { registerLocaleFont } from '../localeFont.ts';
 import auditLog from '../audit.ts';
@@ -126,10 +126,6 @@ router.get('/nouns/search/:term', handleErrorAsync(async (req, res) => {
 router.post('/nouns/submit', handleErrorAsync(async (req, res) => {
     if (!req.user || !await req.isUserAllowedToPost()) {
         return res.status(401).json({ error: 'Unauthorised' });
-    }
-
-    if (!(req.user && req.user.admin) && isTroll(JSON.stringify(req.body))) {
-        return res.json('ok');
     }
 
     const id = ulid();

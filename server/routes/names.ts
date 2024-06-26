@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
-import { handleErrorAsync, isTroll } from '../../src/helpers.ts';
+import { handleErrorAsync } from '../../src/helpers.ts';
 import { caches } from '../../src/cache.ts';
 import auditLog from '../audit.ts';
 import type { Database } from '../db.ts';
@@ -61,10 +61,6 @@ router.get('/names', handleErrorAsync(async (req, res) => {
 router.post('/names/submit', handleErrorAsync(async (req, res) => {
     if (!req.user || !await req.isUserAllowedToPost()) {
         return res.status(401).json({ error: 'Unauthorised' });
-    }
-
-    if (!(req.user && req.user.admin) && isTroll(JSON.stringify(req.body))) {
-        return res.json('ok');
     }
 
     const id = ulid();
