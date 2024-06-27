@@ -5,7 +5,7 @@
             <T>links.recommended</T>
         </h2>
         <ul class="list-unstyled">
-            <Link v-for="link in $config.links.recommended" :key="link.url" :link="link" />
+            <LinkEntry v-for="link in $config.links.recommended" :key="link.url" :link="link" />
         </ul>
     </section>
 </template>

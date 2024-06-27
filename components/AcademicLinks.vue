@@ -13,7 +13,7 @@
                 {{ section.name }}
             </h3>
             <ul class="list-unstyled">
-                <Link v-for="link in section.entries" :key="link.url" :link="link" />
+                <LinkEntry v-for="link in section.entries" :key="link.url" :link="link" />
             </ul>
         </section>
     </section>

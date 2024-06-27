@@ -29,10 +29,14 @@
     </li>
 </template>
 
-<script>
-export default {
+<script lang="ts">
+import Vue from 'vue';
+import type { PropType } from 'vue';
+import type { Link } from '~/locale/config.ts';
+
+export default Vue.extend({
     props: {
-        link: { required: true },
+        link: { required: true, type: Object as PropType<Link> },
     },
-};
+});
 </script>
