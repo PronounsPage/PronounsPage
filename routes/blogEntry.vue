@@ -27,33 +27,39 @@
 </template>
 
 <script lang="ts">
-import { defineComponent } from 'vue';
-import { useNuxtApp } from 'nuxt/app';
+import { computed, defineComponent, ref } from 'vue';
+import { useNuxtApp, useRoute } from 'nuxt/app';
 import useSimpleHead from '../composables/useSimpleHead.ts';
 import parseMarkdown from '../src/parseMarkdown.ts';
 import Columnist from 'avris-columnist';
 import useConfig from '../composables/useConfig.ts';
+import type { MarkdownInfo } from '../src/parseMarkdown.ts';
 
 export default defineComponent({
-    setup() {
+    async setup() {
         const { $translator: translator } = useNuxtApp();
+        const route = useRoute();
+
+        const blogEntry = ref<MarkdownInfo>({ title: null, img: null, intro: null, content: null });
+
         useSimpleHead({
-            title: this.title,
-            description: this.intro,
-            banner: this.img,
+            title: computed(() => blogEntry.value.title),
+            description: computed(() => blogEntry.value.intro),
+            banner: computed(() => blogEntry.value.img),
         }, translator);
+
+        try {
+            const markdown = (await import(`../data/blog/${route.params.slug ?? route.meta.slug}.md`)).default;
+            blogEntry.value = await parseMarkdown(markdown, translator);
+        } catch (error) {
+            // import failed
+        }
+
         return {
             config: useConfig(),
+            title: blogEntry.value.title,
+            content: blogEntry.value.content,
         };
-    },
-    async asyncData({ route, app }) {
-        let content;
-        try {
-            content = (await import(`../data/blog/${route.params.slug || route.meta?.[0].slug}.md`)).default;
-        } catch (error) {
-            return { title: null, img: null, intro: null, content: null };
-        }
-        return parseMarkdown(content, app.$translator);
     },
     data() {
         return {

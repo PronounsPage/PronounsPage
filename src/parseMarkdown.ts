@@ -93,7 +93,14 @@ const generateGallery = (_: string, itemsString: string) => {
     return `<div class="row columnist-wall--disabled">${cells.join('')}</div>`;
 };
 
-export default async function parseMarkdown(markdown: string, translator: Translator) {
+export interface MarkdownInfo {
+    title: string | null;
+    img: string | null;
+    intro: string | null;
+    content: string | null;
+}
+
+export default async function parseMarkdown(markdown: string, translator: Translator): Promise<MarkdownInfo> {
     let content = `<div>${
         markdown
             .replace(/<table>(.+?)<\/table>/gs, '<div class="table-responsive"><table class="table table-striped small">$1</table></div>')
