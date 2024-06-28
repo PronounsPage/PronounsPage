@@ -28,8 +28,6 @@ const locale = config.locale;
 const locales = buildLocaleList(locale);
 const title = translations.title;
 const description = translations.description;
-const keywords = (translations?.seo?.keywords || []).join(', ');
-const banner = `${process.env.BASE_URL}/api/banner/zaimki.png`;
 const colour = '#C71585';
 
 let __dirname = new URL('.', import.meta.url).pathname;
@@ -100,40 +98,6 @@ export default defineNuxtConfig({
     },
     devtools: {
         enabled: true,
-    },
-    app: {
-        head: {
-            htmlAttrs: {
-                dir: config.dir || 'ltr',
-            },
-            title,
-            meta: [
-                { charset: 'utf-8' },
-
-                { name: 'description', content: description },
-
-                { name: 'keywords', content: keywords },
-
-                { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-                { name: 'apple-mobile-web-app-title', content: title },
-                { name: 'theme-color', content: colour },
-
-                { property: 'og:type', content: 'article' },
-                { property: 'og:title', content: title },
-                { property: 'og:description', content: description },
-                { property: 'og:site_name', content: title },
-                { property: 'og:image', content: banner },
-
-                { property: 'twitter:card', content: 'summary_large_image' },
-                { property: 'twitter:title', content: title },
-                { property: 'twitter:description', content: description },
-                { property: 'twitter:site', content: process.env.BASE_URL },
-                { property: 'twitter:image', content: banner },
-            ],
-            link: [
-                { rel: 'icon', type: 'image/svg', href: '/logo/logo-primary.svg' },
-            ],
-        },
     },
     css: [
         '~/assets/style.scss',
