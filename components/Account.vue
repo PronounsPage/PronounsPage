@@ -95,7 +95,7 @@
                                 </p>
                             </div>
 
-                            <form :disabled="savingUsername" @submit.prevent="changeUsername">
+                            <form :inert="savingUsername" @submit.prevent="changeUsername">
                                 <h3 class="h6">
                                     <T>user.account.changeUsername.header</T>
                                 </h3>
@@ -125,7 +125,7 @@
 
                             <hr>
 
-                            <form :disabled="savingEmail" @submit.prevent="changeEmail">
+                            <form :inert="savingEmail" @submit.prevent="changeEmail">
                                 <h3 class="h6">
                                     <T>user.account.changeEmail.header</T>
                                 </h3>

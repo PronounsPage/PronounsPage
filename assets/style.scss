@@ -163,7 +163,7 @@ strike, .text-strike {
     text-decoration: line-through;
 }
 
-form[disabled] {
+form[inert] {
     opacity: .5;
 }
 

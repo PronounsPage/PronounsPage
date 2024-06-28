@@ -559,7 +559,7 @@ interface LinkCategory {
     entries: Link[];
 }
 
-interface Link {
+export interface Link {
     /**
      * locale codes of the linked resource, e.g. when the source talks in a different locale about the configured locale
      */

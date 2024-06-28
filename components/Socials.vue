@@ -11,21 +11,22 @@
                         <T>contact.groups.{{ group }}</T><T>quotation.colon</T>
                     </p>
                 </li>
-                <Link v-for="link in groupLinks" :key="link.url" :link="link" />
+                <LinkEntry v-for="link in groupLinks" :key="link.url" :link="link" />
             </template>
         </ul>
     </section>
 </template>
 
-<script>
+<script lang="ts">
+import Vue from 'vue';
 import { getSocialLinks } from '../src/contact.js';
 import { groupBy } from '../src/helpers.ts';
 
-export default {
+export default Vue.extend({
     data() {
         return {
             socials: groupBy([...getSocialLinks(this.$config)], (l) => l.group),
         };
     },
-};
+});
 </script>
