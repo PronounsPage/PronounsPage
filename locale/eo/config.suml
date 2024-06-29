@@ -31,7 +31,6 @@ pronouns:
         morphemes:
             pronoun_subject: '#'
         examples: [':Andrea', ':S']
-        template: 'Open one of the examples and simply replace the name/initial in the URL with your own.'
         routes: ['avoiding']
         ideas:
             -
@@ -76,7 +75,6 @@ pronouns:
         morphemes:
             pronoun_subject: '#'
         examples: ['💫', '💙']
-        template: 'Open one of the examples and simply replace the emoji in the URL with your own.'
     mirror:
         route: 'mirror'
         name: 'Mirror pronouns / Mirrorpronominal'

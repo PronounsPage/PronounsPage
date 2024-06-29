@@ -48,7 +48,6 @@ pronouns:
             verb_o: 'o'
             honorific: '#'
         examples: ['💫', '💙', '🐿']
-        template: 'Otwórz dowolny z przykładów i podmień emoji w URLu na swoje.'
     null:
         description: '{/unikanie=Unikanie form nacechowanych płciowo}'
         history: >

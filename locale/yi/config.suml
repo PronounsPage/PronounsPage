@@ -27,7 +27,6 @@ pronouns:
             possessive_pronoun: '#''s'
             reflexive: '#self'
         examples: [':Andrea', ':S']
-        template: 'Open one of the examples and simply replace the name/initial in the URL with your own.'
     emoji: false
     others: 'Other pronouns'
 

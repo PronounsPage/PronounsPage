@@ -68,7 +68,7 @@ const buildPronounFromTemplate = (config: Config, key: string, template: Pronoun
     );
 };
 
-const NULL_PRONOUNS_MAXLENGTH = 32;
+export const NULL_PRONOUNS_MAXLENGTH = 32;
 
 const splitSlashes = (path: string): string[] => {
     const chunks = [];

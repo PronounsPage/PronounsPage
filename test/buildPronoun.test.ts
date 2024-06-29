@@ -59,7 +59,6 @@ describe('when configured that emojiself pronouns are available', () => {
                 reflexive: '#self',
             },
             examples: ['💫', '💙'],
-            template: '…',
         };
     });
 
@@ -99,7 +98,6 @@ describe('when configured that null pronouns are available', () => {
             reflexive: '#self',
         },
         examples: [':S'],
-        template: '…',
     };
 
     beforeEach(() => {

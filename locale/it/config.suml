@@ -34,7 +34,6 @@ pronouns:
             possessive_pronoun: 'di''#'
             reflexive: '#self'
         examples: [':Di', ':Andrea']
-        template: 'Apri uno degli esempi e scrivi semplicemente il tuo nome.'
         routes: ['Evitare']
         ideas:
             -
@@ -83,7 +82,6 @@ pronouns:
             possessive_pronoun: 'di''#'
             reflexive: '#stesso'
         examples: ['💫', '💙']
-        template: 'Apri uno degli esempi e piazza semplicemente la tua emoji nell’URL.'
     mirror:
         route: 'specchio'
         name: 'Pronomi specchio'
