@@ -68,6 +68,8 @@ const buildPronounFromTemplate = (config: Config, key: string, template: Pronoun
     );
 };
 
+const NULL_PRONOUNS_MAXLENGTH = 32;
+
 const splitSlashes = (path: string): string[] => {
     const chunks = [];
     let escape = false;
@@ -261,7 +263,8 @@ export const buildPronoun = (
         pronoun = buildPronounFromTemplate(config, path, config.pronouns.emoji);
     }
 
-    if (!pronoun && config.pronouns.null && config.pronouns.null.morphemes && path.startsWith(':') && path.length < 12) {
+    if (!pronoun && config.pronouns.null && config.pronouns.null.morphemes && path.startsWith(':') &&
+        path.length <= NULL_PRONOUNS_MAXLENGTH + 1) {
         const template = config.pronouns.null as NullPronounsConfig & { morphemes: Record<string, string> };
         pronoun = buildPronounFromTemplate(config, path.substring(1), template);
     }
