@@ -46,7 +46,7 @@ const allVersionsUrls = buildList(function*() {
         yield process.env.BASE_URL;
         yield 'http://pronouns.test:3000';
         yield 'http://localhost:3000';
-    } else if (process.env.ENV === 'test') {
+    } else if (process.env.NODE_ENV === 'test') {
         yield process.env.BASE_URL;
     } else {
         yield 'https://pronouns.page';
@@ -314,7 +314,7 @@ const nuxtConfig: NuxtConfig = {
         transpile: ['markdown-it'],
     },
     env: {
-        ENV: process.env.ENV!,
+        NODE_ENV: process.env.NODE_ENV!,
         BASE_URL: process.env.BASE_URL!,
         HOME_URL: process.env.HOME_URL || 'https://pronouns.page',
         PUBLIC_KEY: fs.readFileSync(`${__dirname}/keys/public.pem`).toString(),

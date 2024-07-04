@@ -753,7 +753,7 @@ router.get('/user/social/:provider', handleErrorAsync(async (req, res) => {
         if (!req.session.socialRedirect) {
             return `/${config.user.route}`;
         }
-        const host = process.env.NODE_ENV === 'development' || process.env.ENV === 'test'
+        const host = process.env.NODE_ENV === 'development' || process.env.NODE_ENV === 'test'
             ? ''
             : buildLocaleList(config.locale, true)[req.session.socialRedirect].url;
         delete req.session.socialRedirect;
