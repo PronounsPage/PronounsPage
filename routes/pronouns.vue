@@ -146,6 +146,9 @@
                                 <T>home.generator.pronunciation</T>
                             </p>
                             -->
+                        </div>
+                        <div v-if="link" class="card-footer">
+                            <LinkInput :link="link" />
                             <div
                                 v-if="!usedBaseEquals && ($config.pronouns.generator.disclaimer ?? true)"
                                 class="alert alert-warning"
@@ -153,9 +156,6 @@
                                 <Icon v="exclamation-triangle" />
                                 <T>pronouns.generated</T>
                             </div>
-                        </div>
-                        <div v-if="link" class="card-footer">
-                            <LinkInput :link="link" />
                         </div>
                     </div>
                 </li>
@@ -175,7 +175,7 @@
                     <div v-else class="card">
                         <div class="card-header">
                             <Icon v="sliders-h-square" />
-                            <T>pronouns.alt.header</T><T>quotation.colon</T>
+                            <T>pronouns.alt.button</T><T>quotation.colon</T>
                         </div>
                         <div class="card-body">
                             <div class="card-title">
@@ -207,10 +207,40 @@
                         <Icon v="info-circle" />
                         <LinkedText :text="$config.pronouns.null.history" />
                     </div>
-                    <div class="small my-1">
-                        <LinkedText :text="$config.pronouns.null.template" />
-                    </div>
                     <SimplePronounList :pronouns="$config.pronouns.null.examples" class="mb-3" />
+                    <button
+                        v-if="!customiseNullPronouns"
+                        type="button"
+                        class="btn btn-outline-primary w-100"
+                        @click.prevent="customiseNullPronouns = true"
+                    >
+                        <Icon v="sliders-h-square" />
+                        <T>pronouns.null.button</T>
+                    </button>
+                    <div v-else class="card">
+                        <div class="card-header">
+                            <Icon v="sliders-h-square" />
+                            <T>pronouns.null.button</T><T>quotation.colon</T>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label for="nullPronounsBase"><T>pronouns.null.base</T></label>
+                                <input
+                                    id="nullPronounsBase"
+                                    v-model="nullPronounsBase"
+                                    class="form-control"
+                                    :maxlength="NULL_PRONOUNS_MAXLENGTH"
+                                >
+                            </div>
+                        </div>
+                        <div v-if="nullPronounsLink" class="card-footer">
+                            <LinkInput :link="nullPronounsLink" />
+                            <div v-if="$config.pronouns.generator.disclaimer ?? true" class="alert alert-warning">
+                                <Icon v="exclamation-triangle" />
+                                <T>pronouns.generated</T>
+                            </div>
+                        </div>
+                    </div>
                 </li>
                 <li v-if="$config.pronouns.emoji !== false" class="list-group-item">
                     <p class="h5">
@@ -220,10 +250,39 @@
                         <Icon v="info-circle" />
                         <LinkedText :text="$config.pronouns.emoji.history" />
                     </div>
-                    <div class="small my-1">
-                        <LinkedText :text="$config.pronouns.emoji.template" />
-                    </div>
                     <SimplePronounList :pronouns="$config.pronouns.emoji.examples" class="mb-3" />
+                    <button
+                        v-if="!customiseEmojiPronouns"
+                        type="button"
+                        class="btn btn-outline-primary w-100"
+                        @click.prevent="customiseEmojiPronouns = true"
+                    >
+                        <Icon v="sliders-h-square" />
+                        <T>pronouns.emoji.button</T>
+                    </button>
+                    <div v-else class="card">
+                        <div class="card-header">
+                            <Icon v="sliders-h-square" />
+                            <T>pronouns.emoji.button</T><T>quotation.colon</T>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label for="emojiPronounsBase"><T>pronouns.emoji.base</T></label>
+                                <input
+                                    id="emojiPronounsBase"
+                                    v-model="emojiPronounsBase"
+                                    class="form-control"
+                                >
+                            </div>
+                        </div>
+                        <div v-if="emojiPronounsLink" class="card-footer">
+                            <LinkInput :link="emojiPronounsLink" />
+                            <div v-if="$config.pronouns.generator.disclaimer ?? true" class="alert alert-warning">
+                                <Icon v="exclamation-triangle" />
+                                <T>pronouns.generated</T>
+                            </div>
+                        </div>
+                    </div>
                 </li>
                 <li v-if="$config.pronouns.mirror" id="mirror" class="list-group-item">
                     <p class="h5">
@@ -278,7 +337,9 @@
 <script lang="ts">
 import Vue from 'vue';
 import { examples, pronouns, pronounLibrary } from '../src/data.ts';
+import { NULL_PRONOUNS_MAXLENGTH } from '../src/buildPronoun.ts';
 import { ExampleCategory, ExamplePart, Pronoun } from '../src/classes.ts';
+import { isEmoji } from '../src/helpers.ts';
 import Compressor from '../src/compressor.ts';
 import MORPHEMES from '../data/pronouns/morphemes.ts';
 import { mapState } from 'vuex';
@@ -294,8 +355,13 @@ interface PronounsData {
     customiseMultiple: boolean;
     multiple: string[];
     customise: boolean;
+    customiseNullPronouns: boolean;
+    nullPronounsBase: string;
+    customiseEmojiPronouns: boolean;
+    emojiPronounsBase: string;
     glue: string;
     DESCRIPTION_MAXLENGTH: number;
+    NULL_PRONOUNS_MAXLENGTH: number;
 }
 
 export default Vue.extend({
@@ -327,9 +393,16 @@ export default Vue.extend({
 
             customise: this.$config.pronouns.generator.autoOpen ?? false,
 
+            customiseNullPronouns: false,
+            nullPronounsBase: '',
+
+            customiseEmojiPronouns: false,
+            emojiPronounsBase: '',
+
             glue: ` ${this.$t('pronouns.or')} `,
 
             DESCRIPTION_MAXLENGTH: Pronoun.DESCRIPTION_MAXLENGTH,
+            NULL_PRONOUNS_MAXLENGTH,
         };
     },
     computed: {
@@ -390,6 +463,18 @@ export default Vue.extend({
             }
 
             return this.addSlash(`${this.$base + (this.$config.pronouns.prefix || '')}/${this.multiple.join('&')}`);
+        },
+        nullPronounsLink(): string | null {
+            if (!this.nullPronounsBase) {
+                return null;
+            }
+            return `${this.$base + (this.$config.pronouns.prefix || '')}/:${this.nullPronounsBase}`;
+        },
+        emojiPronounsLink(): string | null {
+            if (!isEmoji(this.emojiPronounsBase)) {
+                return null;
+            }
+            return `${this.$base + (this.$config.pronouns.prefix || '')}/${this.emojiPronounsBase}`;
         },
     },
     methods: {

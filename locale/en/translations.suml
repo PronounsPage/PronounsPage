@@ -74,6 +74,12 @@ pronouns:
         button: 'Generate a link to interchangeable forms'
         header: 'Interchangeable forms'
         raw: 'interchangeable'
+    null:
+        button: 'Generate a link with a name or initial'
+        base: 'Name or initial'
+    emoji:
+        button: 'Generate a link with an emoji'
+        base: 'Emoji (remember to switch to the emoji keyboard of your device)'
     generated: 'Those pronouns have been created using a generator. The team of pronouns.page is not responsible for it.'
     any:
         header: 'Any pronouns'

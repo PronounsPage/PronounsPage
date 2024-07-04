@@ -59,7 +59,6 @@ describe('when configured that emojiself pronouns are available', () => {
                 reflexive: '#self',
             },
             examples: ['💫', '💙'],
-            template: '…',
         };
     });
 
@@ -99,7 +98,6 @@ describe('when configured that null pronouns are available', () => {
             reflexive: '#self',
         },
         examples: [':S'],
-        template: '…',
     };
 
     beforeEach(() => {
@@ -129,7 +127,7 @@ describe('when configured that null pronouns are available', () => {
         ));
     });
     test('builds nothing if name too long', () => {
-        expect(buildPronoun(pronouns, ':Abcdefghijklmnopqrstuvwxyz', config, translator)).toBeNull();
+        expect(buildPronoun(pronouns, ':Abcdefghijklmnopqrstuvwxyz0123456', config, translator)).toBeNull();
     });
 
     describe('with conditional placeholders', () => {

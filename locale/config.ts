@@ -217,10 +217,6 @@ export type NullPronounsConfig = {
      * examples for null pronouns, typically names or initials prefixed with `:`
      */
     examples: string[];
-    /**
-     * description for template usage (translated)
-     */
-    template: string;
 } | Record<string, never>);
 
 interface NullPronounsIdea {
@@ -261,10 +257,6 @@ interface EmojiPronounsConfig {
      * examples for emoji pronouns, each has to be a single emoji character
      */
     examples: string[];
-    /**
-     * description for template usage (translated)
-     */
-    template: string;
 }
 
 interface MirrorPronounsConfig {
