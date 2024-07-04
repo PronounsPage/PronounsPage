@@ -1,9 +1,9 @@
 <template>
     <Tooltip v-if="celebrate1M" :text="$t('home.million')">
         <span
-              class="bg-primary logo-wrapper rounded-circle d-inline-flex justify-content-center align-items-center"
-              ref="confettiLogo"
-              @mouseenter="fireConfetti"
+            ref="confettiLogo"
+            class="bg-primary logo-wrapper rounded-circle d-inline-flex justify-content-center align-items-center"
+            @mouseenter="fireConfetti"
         >
             <span class="logo" v-html="svg.replace(`<path `, `<path style='fill: #fff' `)"></span>
         </span>
@@ -78,17 +78,20 @@ export default Vue.extend({
             const waitForConfetti = async () => {
                 return new Promise((resolve) => {
                     const interval = setInterval(() => {
+                        // @ts-ignore
                         if (window.confetti !== undefined) {
                             clearInterval(interval);
-                            resolve();
+                            resolve(true);
                         }
                     }, 100);
                 });
-            }
+            };
             await waitForConfetti();
 
             setTimeout(() => {
+                // @ts-ignore
                 const logoPos = this.$refs.confettiLogo!.getBoundingClientRect();
+                // @ts-ignore
                 window.confetti({
                     angle: -45,
                     spread: 90,
@@ -97,7 +100,7 @@ export default Vue.extend({
                     origin: {
                         x: logoPos.x + logoPos.width / 2,
                         y: logoPos.y + logoPos.height / 2,
-                    }
+                    },
                 });
             }, 1000);
         },
