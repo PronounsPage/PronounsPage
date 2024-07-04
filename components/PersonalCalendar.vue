@@ -3,14 +3,13 @@
         <div v-for="columnEventObjects in eventObjectsColumns" class="col-md-6">
             <ul class="list-unstyled small">
                 <li v-for="event in columnEventObjects" :key="event.name" class="mb-2">
-                    <!-- @vue-ignore -->
                     <CalendarEvent
                         :event="event"
                         :year="year.year"
                         range
                         month
                         :remove-button="removeButton"
-                        @delete="(e) => $emit('delete', e)"
+                        @delete="(e: string) => $emit('delete', e)"
                     />
                 </li>
             </ul>

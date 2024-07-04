@@ -32,7 +32,7 @@
             </div>
         </section>
 
-        <Table ref="dictionarytable" :data="visibleEntries()" :columns="3" :marked="/* @ts-ignore */ (el) => !el.approved" fixed>
+        <Table ref="dictionarytable" :data="visibleEntries()" :columns="3" :marked="(el: InclusiveEntry) => !el.approved" fixed>
             <template #header>
                 <th class="text-nowrap">
                     <Icon v="comment-times" />

@@ -32,9 +32,8 @@
                             <DateWords :day="day" />
                         </h3>
                         <ul class="list-unstyled mb-0">
-                            <!-- @vue-ignore -->
-                            <li v-for="event in year.eventsByDate[day.toString()]" class="mb-2">
-                                <CalendarEvent :key="event.name" :event="event" :year="/* @ts-ignore */ year.year" ics />
+                            <li v-for="event in year!.eventsByDate[day.toString()]" class="mb-2">
+                                <CalendarEvent :key="event.name" :event="event" :year="year!.year" ics />
                             </li>
                         </ul>
                     </div>

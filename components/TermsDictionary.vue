@@ -32,7 +32,7 @@
             </div>
         </section>
 
-        <Table ref="dictionarytable" :data="visibleEntries()" :columns="1" fixed :marked="/*@ts-ignore*/ (el) => !el.approved">
+        <Table ref="dictionarytable" :data="visibleEntries()" :columns="1" fixed :marked="(el: TermsEntry) => !el.approved">
             <template #header>
                 <th class="cell-wide"></th>
                 <th></th>

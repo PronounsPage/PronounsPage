@@ -23,7 +23,7 @@
             </div>
         </section>
 
-        <Table ref="dictionarytable" :data="visibleNouns()" :columns="3" :marked="/* @ts-ignore */ (el) => !el.approved" fixed>
+        <Table ref="dictionarytable" :data="visibleNouns()" :columns="3" :marked="(el: Noun) => !el.approved" fixed>
             <template #header>
                 <th v-for="gender in genders" :key="gender" class="text-nowrap">
                     <NounGenderLabel :gender="gender" />

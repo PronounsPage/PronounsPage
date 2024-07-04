@@ -4,8 +4,13 @@
             —
         </li>
         <li v-for="event in events" v-show="visible(event)" :key="event.name" class="mb-2">
-            <!-- @vue-ignore -->
-            <CalendarEvent :event="event" :year="year.year" range :add-button="addButton" @add="(e) => $emit('add', e)" />
+            <CalendarEvent
+                :event="event"
+                :year="year.year"
+                range
+                :add-button="addButton"
+                @add="(e: string) => $emit('add', e)"
+            />
         </li>
     </ul>
 </template>

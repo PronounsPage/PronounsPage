@@ -9,7 +9,7 @@
                     @{{ $user()?.username }}
                 </h2>
                 <div>
-                    <nuxt-link :to="/* @ts-ignore */ `/@${$user().username}`" class="btn btn-outline-primary btn-sm">
+                    <nuxt-link :to="`/@${$user()!.username}`" class="btn btn-outline-primary btn-sm">
                         <Icon v="id-card" />
                         <T>profile.show</T>
                     </nuxt-link>
@@ -351,18 +351,16 @@
                             <p class="h5">
                                 <T>profile.calendar.publicEvents.header</T><T>quotation.colon</T>
                             </p>
-                            <!-- @vue-ignore -->
                             <PersonalCalendar
                                 :year="year"
                                 :events="formData.events"
                                 class="my-3"
                                 remove-button
                                 :maxitems="100"
-                                @delete="(d) => formData.events = formData.events.filter(e => e !== d)"
+                                @delete="(d: string) => formData.events = formData.events.filter(e => e !== d)"
                             />
                             <PropagateCheckbox v-if="otherProfiles > 0" field="events" :before="beforeChanges.events" :after="formData.events" @change="propagateChanged" />
-                            <!-- @vue-ignore -->
-                            <CalendarEventsList :year="year" add-button @add="(e) => formData.events.push(e)" />
+                            <CalendarEventsList :year="year" add-button @add="(e: string) => formData.events.push(e)" />
                         </section>
                     </template>
                 </TabsNav>
