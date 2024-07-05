@@ -98,6 +98,12 @@ pronouns:
     sentence: >
         Oprócz domyślnych linków możesz też podlinkować do swoich zaimków tak,
         aby URL czytało się niemal jak zdanie; na przykład:
+    null:
+        button: 'Wygeneruj link z imieniem albo inicjałem'
+        base: 'Imię lub inicjał'
+    emoji:
+        button: 'Wygeneruj link z emoji'
+        base: 'Emoji (pamiętaj włączyć klawiaturę emoji na swoim urządzeniu)'
 
 sources:
     header: 'Teksty kultury'
