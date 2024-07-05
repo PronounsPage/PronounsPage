@@ -58,7 +58,7 @@
         "mastodon": "^1.2.2",
         "memorystore": "^1.6.7",
         "multer": "^1.4.5-lts.1",
-        "nepali-calendar-js": "^1.0.4",
+        "nepali-calendar-js": "https://github.com/pixunil/nepali-calendar-js",
         "node-fetch": "^2.6.12",
         "nodemailer": "^6.7.8",
         "nuxt": "^3.13.1",

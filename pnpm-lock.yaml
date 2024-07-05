@@ -135,8 +135,8 @@ dependencies:
     specifier: ^1.4.5-lts.1
     version: 1.4.5-lts.1
   nepali-calendar-js:
-    specifier: ^1.0.4
-    version: 1.0.4
+    specifier: https://github.com/pixunil/nepali-calendar-js
+    version: github.com/pixunil/nepali-calendar-js/a6e12cb1db54c508c49dc0c619cef0674e7c1cde
   node-fetch:
     specifier: ^2.6.12
     version: 2.6.13
@@ -12222,10 +12222,6 @@ packages:
     resolution: {integrity: sha512-Yd3UES5mWCSqR+qNT93S3UoYUkqAZ9lLg8a7g9rimsWmYGK8cVToA4/sF3RrshdyV3sAGMXVUmpMYOw+dLpOuw==}
     dev: true
 
-  /nepali-calendar-js@1.0.4:
-    resolution: {integrity: sha512-ZuXX0hSlCiIzcR7nIGd5OcwzHW6GlFD+eJLUfV2dJnRuJ19lyffCZPJ4KoYDWwuO/soLM0V9LMgVm+b1118Ezg==}
-    dev: false
-
   /nice-try@1.0.5:
     resolution: {integrity: sha512-1nh45deeb5olNY7eX82BkPO7SSxR5SSYJiPTrTdFUVYwAl8CKMA5N9PjTYkHiRjisVcxcQ1HXdLhx2qxxJzLNQ==}
     dev: true
@@ -16966,4 +16962,10 @@ packages:
     version: 1.0.1
     dependencies:
       node-fetch: 2.6.1
+    dev: false
+
+  github.com/pixunil/nepali-calendar-js/a6e12cb1db54c508c49dc0c619cef0674e7c1cde:
+    resolution: {tarball: https://codeload.github.com/pixunil/nepali-calendar-js/tar.gz/a6e12cb1db54c508c49dc0c619cef0674e7c1cde}
+    name: nepali-calendar-js
+    version: 1.0.3
     dev: false
