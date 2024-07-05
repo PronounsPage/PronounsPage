@@ -1,5 +1,5 @@
 import { Feed } from 'feed';
-import parseMarkdown from '../src/parseMarkdown.js';
+import parseMarkdown from '../src/parseMarkdown.ts';
 import fetch from 'node-fetch';
 
 export default async function ({ app, route, res }) {
