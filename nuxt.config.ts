@@ -223,6 +223,9 @@ export default defineNuxtConfig({
         },
     },
     vue: {
+        compilerOptions: {
+            whitespace: 'preserve',
+        },
         transformAssetUrls: {
             // disable transforming on <img src> because components/Header.vue has optional
             // /img-local/census/census-banner-horizontal.png and /img-local/census/census-banner-horizontal-mobile.png
