@@ -1,4 +1,4 @@
-import { fetchJson } from './fetchJson.js';
+import { fetchJson } from './fetchJson.ts';
 import type { Translator } from './translator.ts';
 
 let census_groups: Record<string, string> = {};
@@ -27,6 +27,12 @@ const mainPlusDetails = (dict: Record<string, string>, wide: boolean) => (_: str
         .join('\n')
 }</div>`;
 };
+
+async function replaceAsync(str: string, regex: RegExp, asyncFn: (...args: string[]) => Promise<string>): Promise<string> {
+    const promises = [...str.matchAll(regex)].map((match) => asyncFn(...match));
+    const data = await Promise.all(promises);
+    return str.replace(regex, () => data.shift()!);
+}
 
 const generateToC = (content: string, translator: Translator) => (_: string) => {
     const tags = [];
@@ -118,21 +124,20 @@ export default async function parseMarkdown(markdown: string, translator: Transl
             })
             .replace(/<p>{census_groups(:.+?)?}<\/p>(.+?)<p>{\/census_groups}<\/p>/gms, mainPlusDetails(census_groups, false))
             .replace(/<p>{census_comparisons(:.+?)?}<\/p>(.+?)<p>{\/census_comparisons}<\/p>/gms, mainPlusDetails(census_comparisons, true))
-
-            .replace(/{json=([^=}]+)=([^=}]+)}/g, (_, filename, key) => {
-                try {
-                    return fetchJson(filename, key);
-                } catch (e) {
-                    // console.error(e);
-                    return `<span class="badge bg-danger text-white">${e}</span>`;
-                }
-            })
             .replace(/<h1 id="🏳️🌈-/g, '<h1 id="') // license header
             .replace(/ id=""/g, '')
             .replace(/<p>{wide_table}<\/p>/g, '<div class="table-wide table-responsive my-5 headers-nowrap">')
             .replace(/<p>{\/wide_table}<\/p>/g, '</div>')
             .replace(/<p>{gallery={(.*?)}}<\/p>/gms, generateGallery)
     }</div>`;
+
+    content = await replaceAsync(content, /{json=([^=}]+)=([^=}]+)}/g, async (_, filename, key) => {
+        try {
+            return await fetchJson(filename, key);
+        } catch (error) {
+            return `<span class="badge bg-danger text-white">${error}</span>`;
+        }
+    });
 
     content = content.replace(/<p>{table_of_contents}<\/p>/g, generateToC(content, translator));
 

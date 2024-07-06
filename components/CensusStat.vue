@@ -1,49 +1,46 @@
 <template>
-    <div v-if="enabled" :class="`alert alert-${colour}`">
+    <div v-if="percentage !== null" :class="`alert alert-${colour}`">
         <Icon v="user-chart" />
         <T :params="{ item, percentage: `${percentage}%` }">census.stats.{{ type }}</T>
         <br>
-        <small><T :params="{ edition, year: edition.slice(-4) }">census.stats.source</T></small>
+        <small><T :params="{ edition, year: edition!.slice(-4) }">census.stats.source</T></small>
     </div>
 </template>
 
-<script>
-import { fetchJson } from '../src/fetchJson.js';
+<script lang="ts">
+import { useAsyncData } from 'nuxt/app';
+import { defineComponent } from 'vue';
+import { fetchJson } from '../src/fetchJson.ts';
 import useConfig from '../composables/useConfig.ts';
 
-export default {
+export default defineComponent({
     props: {
-        type: { required: true },
-        item: { required: true },
-        colour: { default: 'light' },
+        type: { required: true, type: String },
+        item: { required: true, type: String },
+        colour: { default: 'light', type: String },
     },
-    setup() {
+    setup(props) {
+        const config = useConfig();
+
+        const { data: percentage } = useAsyncData(async () => {
+            if (!config.census.enabled || !config.census.latestResults) {
+                return null;
+            }
+            try {
+                return await fetchJson(
+                    `${config.census.latestResults}/general/stats.json`,
+                    `${props.type}.${props.item}`,
+                );
+            } catch (error) {
+                console.error(error);
+                return null;
+            }
+        });
+
         return {
-            config: useConfig(),
+            edition: config.census.latestResults,
+            percentage,
         };
     },
-    data() {
-        if (!this.config.census.enabled || !this.config.census.latestResults) {
-            return {
-                enabled: false,
-            };
-        }
-
-        try {
-            return {
-                enabled: true,
-                edition: this.config.census.latestResults,
-                percentage: fetchJson(
-                    `${this.config.census.latestResults}/general/stats.json`,
-                    `${this.type}.${this.item}`,
-                ),
-            };
-        } catch (e) {
-            console.error(e);
-            return {
-                enabled: false,
-            };
-        }
-    },
-};
+});
 </script>

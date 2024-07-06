@@ -79,26 +79,6 @@ if (config.dir === 'rtl') {
     postCssPlugins.push(rtlcss() as PostcssPlugin);
 }
 
-const getAllFiles = (dirPath: string, arrayOfFiles: string[] = []): string[] => {
-    fs.readdirSync(dirPath).forEach(function (file) {
-        if (fs.statSync(`${dirPath}/${file}`).isDirectory()) {
-            arrayOfFiles = getAllFiles(`${dirPath}/${file}`, arrayOfFiles);
-        } else {
-            arrayOfFiles.push(path.join(dirPath, '/', file));
-        }
-    });
-
-    return arrayOfFiles;
-};
-const jsons: Record<string, unknown> = {};
-for (const file of getAllFiles(`${__dirname}/data/docs`)) {
-    if (!file.endsWith('.json')) {
-        continue;
-    }
-    jsons[path.relative(`${__dirname}/data/docs`, file)] = JSON.parse(fs.readFileSync(file).toString());
-}
-
-
 const hostname = process.env.HOST ?? '0.0.0.0';
 const port = parseInt(process.env.PORT ?? '3000');
 export default defineNuxtConfig({
@@ -302,9 +282,6 @@ exports.randomFillSync = randomFillSync`],
                 plugins: postCssPlugins,
             },
         },
-    },
-    env: {
-        JSONS: JSON.stringify(jsons),
     },
     serverMiddleware: [
         '~/server/no-ssr.ts',

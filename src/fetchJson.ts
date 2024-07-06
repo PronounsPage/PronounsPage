@@ -1,10 +1,11 @@
-let jsons_cache = undefined;
-
-export const fetchJson = (filename, key) => {
-    if (jsons_cache === undefined) {
-        jsons_cache = JSON.parse(process.env.JSONS);
+export const fetchJson = async (filename: string, key: string) => {
+    // due to limitations of dynamic imports, the path must be exactly two levels deep
+    // https://github.com/rollup/plugins/tree/master/packages/dynamic-import-vars#limitations
+    const match = filename.match(/([^/]+)\/([^/]+)\/([^/]+)\.json/);
+    if (!match) {
+        throw new Error(`unknown json ${filename}`);
     }
-    let c = jsons_cache[filename];
+    let c = (await import(`../data/docs/${match[1]}/${match[2]}/${match[3]}.json`)).default;
     // terrible conventions, i know… i'm so tired…
     let explicitSign = false;
     let absolute = false;
