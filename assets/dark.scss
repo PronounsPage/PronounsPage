@@ -15,6 +15,7 @@ body[data-theme="dark"] {
     a:hover { color: lighten($primary-dark, 10%); }
     .text-dark { color: $light !important; }
     .btn-primary { color: $light; }
+    .btn-primary:hover { color: darken($white, 10%); }
     .btn-outline-primary { color: $light; &:hover {color: $light;}}
     .btn-outline-success { color: lighten($success, 20%); &:hover {color: $light;} }
     .alert-info { background-color: darken($info, 35%); border-color: darken($info, 25%); color: $light; }
@@ -135,7 +136,8 @@ body[data-theme="dark"] {
 
     /* BACKGROUNDS */
 
-    .bg-light { background-color: #212529 !important; }
+    .bg-light { background-color: #31363d !important; }
+    .badge.bg-light { background-color: #000 !important; }
     .bg-dark { background-color: #f8f9fa !important; }
     .bg-white { background-color: #000 !important; }
     .bg-white.text-white,
