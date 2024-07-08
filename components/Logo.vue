@@ -1,6 +1,15 @@
 <template>
+    <Tooltip v-if="celebrate1M" :text="$t('home.million')">
+        <span
+            ref="confettiLogo"
+            class="bg-primary logo-wrapper rounded-circle d-inline-flex justify-content-center align-items-center"
+            @mouseenter="fireConfetti"
+        >
+            <span class="logo" v-html="svg.replace(`<path `, `<path style='fill: #fff' `)"></span>
+        </span>
+    </Tooltip>
     <span
-        v-if="flag"
+        v-else-if="flag"
         :class="['logo-wrapper rounded-circle d-inline-flex justify-content-center align-items-center', forceShowFlag || forceShowFlagDyn ? 'logo-flag-forced' : '', flagName ? 'logo-has-flag' : '']"
         :style="flagName ? `--flag: url('/flags/${flagName}.png')` : ''"
         @transitionend="resetFlagIfNotOverwritten"
@@ -21,6 +30,11 @@ interface Data {
     flagName: string | null;
     d: Day | null;
     forceShowFlagDyn: boolean;
+    celebrate1M: boolean;
+}
+
+interface Refs {
+    confettiLogo: HTMLSpanElement | undefined;
 }
 
 export default Vue.extend({
@@ -35,9 +49,15 @@ export default Vue.extend({
             flagName: null,
             d: this.day,
             forceShowFlagDyn: false,
+            celebrate1M: false,
         };
     },
-    mounted() {
+    computed: {
+        $tRefs(): Refs {
+            return this.$refs as unknown as Refs;
+        },
+    },
+    async mounted() {
         this.flagName = this.selectFlag();
         this.$eventHub.$on('calendar-select', (d: Day | null) => {
             this.forceShowFlagDyn = !!d;
@@ -47,8 +67,42 @@ export default Vue.extend({
                 this.flagName = this.selectFlag();
             }
         });
+
+        const stats = await this.$axios.$get('/admin/stats-public');
+        if (stats && stats.overall.users >= 1_000_000 && stats.overall.users < 1_005_000) {
+            this.celebrate1M = true;
+        }
+        setTimeout(() => this.fireConfetti(), 1000);
     },
     methods: {
+        async fireConfetti() {
+            await this.$nextTick();
+            if (!this.$tRefs.confettiLogo?.offsetParent) {
+                return;
+            }
+
+            const confetti = (await import('canvas-confetti')).default;
+
+            const origin = {
+                x: (this.$tRefs.confettiLogo.offsetLeft + this.$tRefs.confettiLogo.offsetWidth) / window.innerWidth,
+                y: (this.$tRefs.confettiLogo.offsetTop + this.$tRefs.confettiLogo.offsetHeight) / window.innerHeight,
+            };
+
+            const centre = { x: 0.5, y: 0.5 };
+
+            const angleRadians = -Math.atan((centre.y - origin.y) / (centre.x - origin.x));
+            const angleDegrees = angleRadians * (180 / Math.PI);
+
+            await confetti({
+                particleCount: 200,
+                angle: angleDegrees,
+                spread: 120,
+                shapes: ['star'],
+                origin,
+                scalar: 0.8,
+                decay: 0.9,
+            });
+        },
         selectFlag(): string | null {
             const events = calendar.getCurrentYear()!.eventsByDate[(this.d || this.day).toString()];
             if (!events) {
