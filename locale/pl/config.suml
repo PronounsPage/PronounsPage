@@ -1896,18 +1896,18 @@ links:
         -
             icon: 'podium'
             headline: 'Proud Sunday'
-            extra: 'Udział Szymona Miśka udział w wydarzeniu poświęconemu komunikacji w marketingu w ramach festiwalu “Queerowy Maj” w Krakowie - prelekcja nt. inkluzywnośći płciowej w komunikacji'
+            extra: ' – Udział Szymona Miśka udział w wydarzeniu poświęconemu komunikacji w marketingu w ramach festiwalu “Queerowy Maj” w Krakowie - prelekcja nt. inkluzywnośći płciowej w komunikacji'
             # 21.05.2023
         -
             icon: 'podium'
             headline: 'Jak queer z cisem'
-            extra: 'Udział Szymona Miśka w panelu w ramach cyklu wydarzeń “Queerowisko” w Warszawie - dyskusja nt. sytuacji społecznej osób trans'
+            extra: ' – Udział Szymona Miśka w panelu w ramach cyklu wydarzeń “Queerowisko” w Warszawie - dyskusja nt. sytuacji społecznej osób trans'
             # 31.01.2023
         -
             icon: 'play-circle'
             url: 'https://www.youtube.com/watch?v=2KPcNNkQPqI'
             headline: 'Hej! My też tu jesteśmy! Tęczowa debata Czwórki'
-            extra: 'Szymon Misiek w Radiowej Czwórce'
+            extra: ' – Szymon Misiek w Radiowej Czwórce'
             # 22.06.2024
     mediaMentions:
         -
