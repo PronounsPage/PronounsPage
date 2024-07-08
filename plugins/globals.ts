@@ -80,11 +80,36 @@ const plugin: Plugin = ({ app, store }, inject) => {
         store.commit('showTranslationMode');
     }
 
+    const awaitLoadedClass = (node: Element): Promise<void> => {
+        return new Promise((resolve) => {
+            if (node.classList.contains('loaded')) {
+                resolve();
+            } else {
+                const observer = new MutationObserver((mutations) => {
+                    mutations.forEach((mutation) => {
+                        const target = mutation.target as Element;
+                        if (target.classList.contains('loaded')) {
+                            observer.disconnect();
+                            resolve();
+                        }
+                    });
+                });
+
+                observer.observe(node, { attributes: true, attributeFilter: ['class'] });
+            }
+        });
+    };
+
     inject('loadScript', (name: string, src: string, nonce: string | undefined = undefined): Promise<void> => {
-        if (!process.client || document.querySelectorAll(`script.${name}-script`).length > 0) {
+        if (!process.client) {
             return new Promise((resolve) => {
                 resolve();
             });
+        }
+
+        const existingScriptNode = document.querySelector(`script.${name}-script`);
+        if (existingScriptNode) {
+            return awaitLoadedClass(existingScriptNode);
         }
 
         return new Promise((resolve, reject) => {
@@ -107,10 +132,15 @@ const plugin: Plugin = ({ app, store }, inject) => {
     });
 
     inject('loadStylesheet', (name: string, src: string): Promise<void> => {
-        if (!process.client || document.querySelectorAll(`link.${name}-stylesheet`).length > 0) {
+        if (!process.client) {
             return new Promise((resolve) => {
                 resolve();
             });
+        }
+
+        const existingLinkNode = document.querySelector(`link.${name}-stylesheet`);
+        if (existingLinkNode) {
+            return awaitLoadedClass(existingLinkNode);
         }
 
         return new Promise((resolve, reject) => {
