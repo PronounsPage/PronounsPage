@@ -60,6 +60,7 @@ home:
             <strong>Inklusivität</strong>
             – dass wir keine Annahmen treffen über die Geschlechter von Personen,
             die wir nicht kennen, und sie dadurch ausschließen.
+    million: 'Wir feiern 1 Million registrierte Konten! Herzlichen Dank euch allen!'
 
 pronouns:
     header: 'Pronomen'
@@ -105,7 +106,6 @@ pronouns:
     othersRaw: 'andere'
     or: 'oder'
     grammarTable: 'Tabelle'
-    million: 'Wir feiern 1 Million registrierte Konten! Herzlichen Dank euch allen!'
 
 pronunciation:
     play: 'Hörbeispiel abspielen'
