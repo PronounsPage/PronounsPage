@@ -61,6 +61,7 @@ home:
         inclusivity: >
             <strong>Inclusão</strong>
             – para que não se presuma a identidade de gênero ou o conjunto de linguagem quando estamos nos referindo a uma pessoa desconhecida ou um grupo de pessoas.
+    million: 'Estamos comemorando a marca de 1 milhão de contas registradas! Valeu, gente!'
 
 pronouns:
     header: 'Pronomes'
@@ -158,7 +159,7 @@ nouns:
     pending: 'esperando moderação'
     edit: 'Propor uma mudança'
     edited: 'Mudança proposta'
-    editing: 'Está editando uma entrada existente'
+    editing: 'Você está editando uma entrada existente'
     empty: 'Não encontramos palavras que coincidam com a busca'
 
     submit:
