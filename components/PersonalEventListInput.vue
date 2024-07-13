@@ -108,7 +108,7 @@ export default {
             if (!v.month || !v.day) {
                 return 'profile.calendar.customEvents.validation.missingDate';
             }
-            if (parseInt(v.day) < 1 || parseInt(v.day) > this.maxDaysInMonths[parseInt(this.month)]) {
+            if (parseInt(v.day) < 1 || parseInt(v.day) > this.maxDaysInMonths[parseInt(v.month)]) {
                 return 'profile.calendar.customEvents.validation.invalidDate';
             }
 
