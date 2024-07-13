@@ -15,14 +15,16 @@ export const normalizeUrl = (page: URL): URL => {
     return page;
 };
 
-export default defineNuxtPlugin((nuxtApp) => {
+export default defineNuxtPlugin(() => {
     const router = useRouter();
     router.afterEach((to) => {
         try {
             const url = normalizeUrl(new URL(to.fullPath, window.location.href));
             console.debug('[analytics] tracking page view:', url.toString());
-            nuxtApp.$plausible.trackPageview({
-                url: url.toString(),
+            useTrackPageview({
+                data: {
+                    url: url.toString(),
+                },
             });
         } catch (error) {
             Sentry.captureException(error);

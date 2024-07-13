@@ -105,12 +105,12 @@ export default defineNuxtConfig({
     modules: [
         '@pinia/nuxt',
         '@privyid/nuxt-csrf',
+        '@nuxtjs/plausible',
         '@nuxtjs/pwa',
         ['@nuxtjs/redirect-module', {
             rules: config.redirects,
         }],
         '@nuxtjs/sentry',
-        'vue-plausible',
     ],
     pwa: {
         manifest: {
@@ -129,13 +129,6 @@ export default defineNuxtConfig({
                 },
             ],
         },
-    },
-    plausible: {
-        domain: process.env.PLAUSIBLE_DOMAIN || translations.domain,
-        // NOTE(privacy): Disables automatic tracking of page views, meaning we have to do it manually
-        //                If it's not done manually, a privacy issue occurs, which we *do not want*
-        //                - tecc
-        enableAutoPageviews: false,
     },
     sentry: {
         disabled: !process.env.SENTRY_DSN,
@@ -216,9 +209,12 @@ export default defineNuxtConfig({
             heartbeatLink: process.env.HEARTBEAT_LINK!,
             shopifyStorefrontToken: process.env.SHOPIFY_STOREFRONT_TOKEN ?? '',
             plausible: {
+                enabled: !!process.env.PLAUSIBLE_API_HOST,
                 domain: process.env.PLAUSIBLE_DOMAIN || translations.domain,
                 apiHost: process.env.PLAUSIBLE_API_HOST,
-                enableAutoPageviews: false, // see comment on nuxtConfig.plausible.enableAutoPageviews
+                // Disables automatic tracking of page views, meaning we have to do it manually
+                // If it's not done manually, a privacy issue occurs, which we *do not want*
+                autoPageviews: false,
             },
         },
     },
