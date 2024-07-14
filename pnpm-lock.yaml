@@ -20,9 +20,6 @@ dependencies:
   '@nuxtjs/pwa':
     specifier: 3.3.5
     version: 3.3.5
-  '@nuxtjs/redirect-module':
-    specifier: ^0.3.1
-    version: 0.3.1
   '@pinia/nuxt':
     specifier: ^0.5.1
     version: 0.5.4(rollup@4.21.0)(typescript@5.5.2)(vue@3.5.3)
@@ -3360,10 +3357,6 @@ packages:
       workbox-cdn: 5.1.4
     transitivePeerDependencies:
       - supports-color
-    dev: false
-
-  /@nuxtjs/redirect-module@0.3.1:
-    resolution: {integrity: sha512-yL2unrYfUSqs+4cUtkQvEQMsuTeCOlQd+Y5sTqMZzWBadF8h01tCVDG95zmOTNIiCupb+sQho2Tixwl1f826aw==}
     dev: false
 
   /@parcel/watcher-android-arm64@2.4.1:

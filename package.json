@@ -20,7 +20,6 @@
         "@floating-ui/dom": "^1.6.3",
         "@nuxtjs/plausible": "^1.0.0",
         "@nuxtjs/pwa": "3.3.5",
-        "@nuxtjs/redirect-module": "^0.3.1",
         "@pinia/nuxt": "^0.5.1",
         "@privyid/nuxt-csrf": "^1.0.0",
         "@sentry/browser": "^7.109.0",

@@ -108,9 +108,6 @@ export default defineNuxtConfig({
         '@privyid/nuxt-csrf',
         '@nuxtjs/plausible',
         '@nuxtjs/pwa',
-        ['@nuxtjs/redirect-module', {
-            rules: config.redirects,
-        }],
     ],
     pwa: {
         manifest: {
