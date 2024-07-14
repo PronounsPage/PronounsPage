@@ -4,7 +4,7 @@ import { handleErrorAsync } from '../../src/helpers.ts';
 import fs from 'fs';
 import { caches } from '../../src/cache.ts';
 
-interface Post {
+export interface Post {
     slug: string;
     title: string;
     date: string;

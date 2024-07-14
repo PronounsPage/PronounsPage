@@ -534,7 +534,6 @@ exports.randomFillSync = randomFillSync`],
             }
         },
     },
-    middleware: 'atom',
     loadingIndicator: {
         name: 'views/loading.html',
     },
