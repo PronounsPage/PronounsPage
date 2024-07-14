@@ -42,6 +42,7 @@ home:
         base: 'Basato su'
         alt: 'Puoi anche inserire forme intercambiabili separatamente in ogni casella, ad es. <code>lui&lei</code> = “lui” o “lei”.'
         pronunciation: 'Puoi anche specificare la pronuncia dopo un carattere “pipe”, utilizzando le convenzioni IPA, ad es. <code>faerself|fɛɹsɛlf</code> = “faerself”, pronunciato /fɛɹsɛlf/.'
+        compressedAlternative: 'Utilizza l''alternativa di formattazione compressa'
     whatisit: 'Quindi, cosa sono questi famosi pronomi?'
     mission:
         header: 'La nostra missione'
@@ -52,16 +53,16 @@ home:
         respect: >
             <strong>Rispettoso</strong>
             – perché i pronomi delle altre persone siano rispettati.
-        inclusiveness: >
-            <strong>Inclusivo</strong>
-            – in modo che  quando ci riferiamo a qualcuno che non conosciamo, o a un gruppo di persone,
-            non ne presumiamo il genere e non li escludiamo per alcun motivo.
+        inclusivity: >
+            <strong>Inclusività</strong> – in modo che quando ci riferiamo a una persona che non conosciamo o a un gruppo
+            di persone, non assumiamo il loro genere e non li escludiamo per nessun motivo.
 
 pronouns:
     header: 'Pronomi'
     headerLong: 'Pronomi'
     examples:
         header: 'Esempi pratici di utilizzo'
+        shuffle: 'Mostra un esempio diverso'
     plural: 'Plurale'
     intro: 'I miei pronomi sono'
     normative: 'Normative'
@@ -81,6 +82,9 @@ pronouns:
     othersRaw: 'altro'
     or: 'o'
     grammarTable: 'Tavole'
+    slashes:
+        plural: 'plurale'
+        description: 'descrizione'
 
 sources:
     header: 'Fonti'
@@ -160,6 +164,8 @@ nouns:
     template:
         header: 'usa un template'
         root: 'Radice'
+        apply: 'Applica modello'
+        overwrite: 'Sei sicuro di voler applicare questo modello? Questo sostituirà gli input precedenti'
 
     masculine: 'maschile'
     masculineShort: 'masc.'
@@ -627,6 +633,10 @@ contact:
                 Scegli un'attività non assegnata nella colonna "To Do", assegnala a te stessx e inizia a lavorarci.
                 Non esitare a fare domande!
             footer: 'Attività tecniche'
+        design:
+            header: 'Linee guida e risorse di progettazione'
+    groups:
+        calendar: 'Bot del Calendario Queer'
 
 support:
     header: 'Supportaci'
@@ -660,6 +670,13 @@ user:
             Questo non è un provider di autenticazione affidabile.
             <a href="%link%" target="_blank" rel="noopener">Dai un’occhiata a questo link per i dettagli</a>.
             È raccomandato  che tu abbia anche un metodo diverso di login.
+        broken: 'Rotto 😢'
+        brokenNotice: >
+            Stiamo riscontrando problemi tecnici con il metodo di autenticazione... Se non funziona per te, accedi
+            tramite email (o un altro metodo).
+        oauthError: >
+            Si è verificato un errore durante il tentativo di autenticazione... Riprova o utilizza un metodo di
+            autenticazione diverso.
     code:
         action: 'Convalida'
         invalid: 'Codice non valido.'
@@ -680,9 +697,13 @@ user:
         header: 'Avatar'
         change: 'Cambia'
         failed: 'Se il tuo avatar è mancante, riconnetti i tuoi account social.'
+        social: >
+            Puoi anche copiare un avatar dai tuoi account di social media collegati: basta fare clic su di esso
+            nell'elenco seguente.
     deleteAccount: 'Elimina Account @%username%'
     deleteAccountConfirm: 'Sei sicurx di voler eliminare l’account? Questa azione è irreversibile!'
     socialConnection:
+        header: 'Metodi di accesso'
         list: 'Collegamenti social media'
         connect: 'Connetti'
         refresh: 'Ricarica'
@@ -710,6 +731,15 @@ user:
         download: 'Scarica il QR code'
     socialLookup: 'Permetti che il mio profilo sia ricercabile tramite il nome dei profili social media'
     socialLookupWhy: '(è utile per integrazioni, bot di discord, estensioni del browser...)'
+    tooManyAttempts: 'Troppi tentativi. L''accesso al tuo account è stato temporaneamente bloccato. Per favore riprova più tardi.'
+    logoutAll: 'Esci da tutti gli account'
+    accountSwitch:
+        add: 'Aggiungi account'
+    modMessage:
+        respond: 'Se vuoi rispondere, puoi semplicemente rispondere a questa email.'
+        intro: 'Ciao! Uno dei nostri moderatori ti ha inviato il seguente messaggio:'
+        subject: 'Un messaggio da un moderatore'
+
 
 profile:
     description: 'Descrizione'
@@ -805,12 +835,17 @@ profile:
             green: 'Verde'
             blue: 'Blu'
             grey: 'Grigio'
+            purple: 'Viola'
+            yellow: 'Giallo'
+            brown: 'Marrone'
+            teal: 'Verde acqua'
             _: '(Colore del font…)'
         styles:
             _: '(Stile…)'
             bold: 'Grassetto'
             italics: 'Corsivo'
             small: 'Piccolo'
+            bold-italics: 'Grassetto & corsivo'
         validation:
             missingIcon: 'È necessario aggiungere un''icona'
             missingDescription: 'È necessario aggiungere una descrizione'
@@ -865,9 +900,47 @@ profile:
         Puoi usare questo sito per creare una card personale a multilingua con i tuoi nomi, pronomi, termini con cui ti
         identitichi, bandiere ecc. - così da poter inserire un link alla card stessa nella sua bio o nell'intestazione
         finale delle email. È un modo semplice di far sapere alle persone come rifersi a te correttamente!
-
+    calendar:
+        customEvents:
+            month: 'Mese'
+            day: 'Giorno'
+            validation:
+                invalidDate: 'La data fornita non è valida'
+                missingDate: 'La data è obbligatoria'
+                missingName: 'Il nome dell''evento è obbligatorio'
+            comment: 'Commento (facoltativo)'
+            disclaimer: 'Questo è un evento personalizzato aggiunto dal proprietario della carta'
+            name: 'Nome dell''evento (es. “HRT avviata”)'
+            header: 'Eventi personalizzati/personali'
+        publicEvents:
+            header: 'Eventi dal Calendario Queer'
+        header: 'Calendario'
+    share:
+        pronouns: 'Includi pronomi'
+        atAlternative: 'Utilizza la notazione /u/'
+        local: 'Collegamento a questa versione in lingua'
+        customise: 'Personalizza il collegamento'
+    example: 'Visualizza una scheda @esempio'
+    backup:
+        header: 'Backup delle carte'
+        headerShort: 'Backup delle carte'
+        export:
+            action: 'Genera backup'
+            success: 'È in corso la generazione di un file di backup, il download dovrebbe iniziare a breve'
+        import:
+            action: 'Ripristinare il backup'
+            success: 'Il tuo backup è stato ripristinato con successo! La pagina verrà aggiornata ora.'
+    markdown:
+        features: 'Fai clic per mostrare le funzionalità Markdown supportate'
+    pronunciation:
+        ipa: 'Pronuncia utilizzando IPA'
+    expendableList:
+        show: '(clicca per mostrare)'
 
 share: 'Condividi'
+
+pronunciation:
+    play: 'Riproduci campione audio'
 
 crud:
     approve: 'Approva'
@@ -1258,6 +1331,13 @@ flags:
     Two_Spirit: 'Due_Spiriti'
     Xenogender: 'Xenogenere'
 
+flags_alt:
+    _black-ribbon: 'Un nastro nero'
+    _red-ribbon: 'Un nastro rosso'
+    _sex-work: 'Un ombrello rosso aperto'
+    _yellow-ribbon: 'Un nastro giallo'
+    _law: 'Un simbolo di paragrafo: “§”'
+
 calendar:
     header: 'Calendario'
     headerLong: 'Calendario queer'
@@ -1398,6 +1478,8 @@ calendar:
         lesbian_aunts_day: 'Giornata delle Zie Lesbiche'
         aromantic_visibility_day: 'Giornata per la visibilità delle persone aromantiche'
         nonmonogamy_visibility_day: '{https://www.dayofvisibility.com/=Giornata per la visibilità della non-monogamia (in inglese)}'
+        aplatonic_visibility_day: 'Giornata della visibilità aplatonica'
+        omnisexual_day: 'Giornata della visibilità onnisessuale'
     banner: 'Stiamo celebrando'
     celebrating_custom: 'si celebra'
     celebrating_day: 'si celebra il'
@@ -1417,3 +1499,8 @@ supportBanners:
     ukraine:
         header: 'Noi siamo dalla parte dell’Ucraina.'
         link: '{https://supportukrainenow.org=Ecco come puoi supportarla.}'
+    gaza:
+        header: 'Condanniamo i crimini di guerra Israeliani a Gaza.'
+        link: >
+            {https://www.humanrightscareers.com/issues/charities-helping-civilians-in-palestine/=Ecco un elenco di enti
+            di beneficenza affidabili che puoi supportare.}
