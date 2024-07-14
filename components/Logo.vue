@@ -2,7 +2,7 @@
     <Tooltip v-if="celebrate1M" :text="$t('home.million')">
         <span
             ref="confettiLogo"
-            class="bg-primary logo-wrapper rounded-circle d-inline-flex justify-content-center align-items-center"
+            :class="['bg-primary logo-wrapper rounded-circle d-inline-flex justify-content-center align-items-center', $attrs.class]"
             @mouseenter="fireConfetti"
         >
             <span class="logo" v-html="svg.replace(`<path `, `<path style='fill: #fff' `)"></span>
@@ -10,13 +10,13 @@
     </Tooltip>
     <span
         v-else-if="flag"
-        :class="['logo-wrapper rounded-circle d-inline-flex justify-content-center align-items-center', forceShowFlag || forceShowFlagDyn ? 'logo-flag-forced' : '', flagName ? 'logo-has-flag' : '']"
+        :class="['logo-wrapper rounded-circle d-inline-flex justify-content-center align-items-center', forceShowFlag || forceShowFlagDyn ? 'logo-flag-forced' : '', flagName ? 'logo-has-flag' : '', $attrs.class]"
         :style="flagName ? `--flag: url('/flags/${flagName}.png')` : ''"
         @transitionend="resetFlagIfNotOverwritten"
     >
         <span class="logo" v-html="svg"></span>
     </span>
-    <span v-else class="logo" v-html="svg"></span>
+    <span v-else :class="['logo', $attrs.class]" v-html="svg"></span>
 </template>
 
 <script lang="ts">

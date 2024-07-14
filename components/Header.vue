@@ -494,7 +494,7 @@ export default {
         }
 
         .nav-custom {
-            .btn {
+            :deep(.btn) {
                 border: none;
                 border-inline-start: 1px solid $gray-500;
                 border-radius: 0;

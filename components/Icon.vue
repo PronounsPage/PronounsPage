@@ -4,7 +4,7 @@
         :src="iconSource"
         :style="`height: ${size}em; width: ${size}em; display: inline;`"
         alt=""
-        class="icon"
+        :class="['icon', $attrs.class]"
         @error="fallBack"
     >
     <span v-else :class="[`fa${iconSet}`, `fa-${icon}`, 'fa-fw', hover ? 'fa-hover' : '']" :style="style"></span>
