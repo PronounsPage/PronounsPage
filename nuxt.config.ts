@@ -9,6 +9,7 @@ import { defineNuxtConfig } from 'nuxt/config';
 import { nodePolyfills } from 'vite-plugin-node-polyfills';
 import replacePlugin from '@rollup/plugin-replace';
 import yamlPlugin from '@rollup/plugin-yaml';
+import { sentryVitePlugin } from '@sentry/vite-plugin';
 import type { IncomingMessage } from 'connect';
 import type { ServerResponse } from 'http';
 import type { Plugin as PostcssPlugin } from 'postcss';
@@ -110,7 +111,6 @@ export default defineNuxtConfig({
         ['@nuxtjs/redirect-module', {
             rules: config.redirects,
         }],
-        '@nuxtjs/sentry',
     ],
     pwa: {
         manifest: {
@@ -128,72 +128,6 @@ export default defineNuxtConfig({
                     handler: 'NetworkFirst',
                 },
             ],
-        },
-    },
-    sentry: {
-        disabled: !process.env.SENTRY_DSN,
-        tracing: {
-            tracesSampleRate: 0.1,
-            browserTracing: {
-                enableInp: true,
-            },
-        },
-        publishRelease: {
-            telemetry: false,
-        },
-        config: {
-            environment: process.env.NODE_ENV === 'production' ? config.locale : process.env.NODE_ENV!,
-            attachStacktrace: true,
-            beforeSend(event) {
-                const denyUrls = [
-                    'chrome-extension://',
-                    'moz-extension://',
-                    'webkit-masked-url://',
-                    'https://s0.2mdn.net',
-                    'https://j.adlooxtracking.com',
-                    'https://c.amazon-adsystem.com',
-                    'https://assets.a-mo.net',
-                    'https://btloader.com',
-                    'https://challenges.cloudflare.com',
-                    'https://static.criteo.net',
-                    'https://securepubads.g.doubleclick.net',
-                    'https://cdn.flashtalking.com',
-                    'https://ajs-assets.ftstatic.com',
-                    'https://cdn.fuseplatform.net',
-                    'https://cmp.inmobi.com',
-                    'https://cdn.js7k.com',
-                    'https://z.moatads.com',
-                    'https://ced-ns.sascdn.com',
-                    'https://a.teads.tv',
-                    'https://s.yimg.com',
-                ];
-
-                // filter out exceptions originating from third party
-                for (const exception of event.exception?.values || []) {
-                    for (const frame of exception.stacktrace?.frames || []) {
-                        const originatingFromThirdParty = denyUrls.some((denyUrl) => {
-                            return frame.abs_path?.startsWith(denyUrl) || frame.filename?.startsWith(denyUrl);
-                        });
-                        if (originatingFromThirdParty) {
-                            return null;
-                        }
-                    }
-                }
-
-                // do not send user information as Sentry somehow automatically detects username, email and user id
-                // https://docs.sentry.io/platforms/javascript/data-management/sensitive-data/
-                delete event.user;
-
-                return event;
-            },
-            beforeSendTransaction(event) {
-                // see comment on nuxtConfig.sentry.config.beforeSend
-                delete event.user;
-                return event;
-            },
-        },
-        clientConfig: {
-            tunnel: '/api/sentry/tunnel',
         },
     },
     runtimeConfig: {
@@ -216,8 +150,12 @@ export default defineNuxtConfig({
                 // If it's not done manually, a privacy issue occurs, which we *do not want*
                 autoPageviews: false,
             },
+            sentry: {
+                dsn: process.env.SENTRY_DSN,
+            },
         },
     },
+    sourcemap: true,
     vue: {
         compilerOptions: {
             whitespace: 'preserve',
@@ -252,6 +190,13 @@ export default defineNuxtConfig({
                     `exports.randomFill = randomFill
 exports.randomFillSync = randomFillSync`],
                 ]),
+            }),
+            sentryVitePlugin({
+                disable: !process.env.SENTRY_AUTH_TOKEN,
+                telemetry: false,
+                org: process.env.SENTRY_ORG,
+                project: process.env.SENTRY_PROJECT,
+                authToken: process.env.SENTRY_AUTH_TOKEN,
             }),
         ],
         resolve: {

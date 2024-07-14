@@ -48,9 +48,6 @@ const MemoryStore = memorystore(session);
 
 const router = express.Router();
 
-router.use(Sentry.Handlers.requestHandler());
-router.use(Sentry.Handlers.tracingHandler());
-
 router.use(session({
     secret: process.env.SECRET!,
     cookie: { ...longtimeCookieSetting, sameSite: undefined }, // somehow, sameSite=lax breaks sign-in with apple 🙄
@@ -172,8 +169,6 @@ router.use(translationsRoute);
 router.use(subscriptionRoute);
 router.use(discord);
 router.use(sentryRoute);
-
-router.use(Sentry.Handlers.errorHandler());
 
 router.use((err: Error, req: Request, res: Response, _next: NextFunction) => {
     console.error(formatError(err, req));
