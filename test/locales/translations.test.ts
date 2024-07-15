@@ -1,22 +1,23 @@
-import { afterEach, beforeEach, describe, expect, jest, test } from '@jest/globals';
+import { beforeEach, describe, expect, test, vi } from 'vitest';
 import pathToRegexp from 'path-to-regexp';
-import type { ExpectationResult, MatcherUtils } from 'expect';
+import type { NuxtPage } from '@nuxt/schema';
+import type { SyncExpectationResult, MatcherState } from '@vitest/expect';
 
 import { loadSumlFromBase } from '../../server/loader.ts';
 import allLocales from '../../locale/locales.ts';
 import { deepGet, deepListKeys } from '../../src/helpers.ts';
 import type { Translations } from '../../locale/translations.ts';
-import type { NuxtConfig } from '@nuxt/types';
-import type { NuxtRouteConfig } from '@nuxt/types/config/router';
 
 const baseTranslations = loadSumlFromBase('locale/_base/translations') as Translations;
 const typeFlexibleKeys = new Set(['home.generator.alt']);
 
-declare module 'expect' {
-    interface Matchers<R> {
-        toMatchBaseTranslationSchema(): R;
-        toBeValidPath(paths: RegExp[], key: string): R;
-    }
+interface CustomMatchers<R> {
+    toMatchBaseTranslationSchema(): R;
+    toBeValidPath(paths: RegExp[], key: string): R;
+}
+
+declare module 'vitest' {
+    interface Assertion<T> extends CustomMatchers<T> {}
 }
 
 function specificTypeOf(value: unknown): string | null {
@@ -33,7 +34,7 @@ function specificTypeOf(value: unknown): string | null {
     }
 }
 
-function toMatchBaseTranslationSchema(actual: Translations): ExpectationResult {
+function toMatchBaseTranslationSchema(actual: Translations): SyncExpectationResult {
     const messages = recursivelyValidateSchema(actual, baseTranslations);
     if (messages.length > 0) {
         return {
@@ -65,7 +66,7 @@ function recursivelyValidateSchema(actual: Translations, base: Translations, par
     return messages;
 }
 
-function toBeValidPath(this: MatcherUtils, actual: string, paths: RegExp[], key: string): ExpectationResult {
+function toBeValidPath(this: MatcherState, actual: string, paths: RegExp[], key: string): SyncExpectationResult {
     const encoded = encodeURI(actual);
     const pass = paths.some((matcher) => encoded.match(matcher));
     if (pass) {
@@ -90,7 +91,7 @@ describe.each(allLocales)('translations for $code', ({ code, published }) => {
     const translations = loadSumlFromBase(`locale/${code}/translations`) as Translations;
 
     beforeEach(() => {
-        jest.unstable_mockModule('../../server/loader.js', () => {
+        vi.doMock('../../server/loader.ts', () => {
             return {
                 loadSuml(name: string): unknown {
                     if (name === 'config') {
@@ -103,10 +104,6 @@ describe.each(allLocales)('translations for $code', ({ code, published }) => {
         });
     });
 
-    afterEach(() => {
-        jest.resetModules();
-    });
-
     test('match schema of base translations', () => {
         expect(translations).toMatchBaseTranslationSchema();
     });
@@ -117,11 +114,11 @@ describe.each(allLocales)('translations for $code', ({ code, published }) => {
             return;
         }
 
-        // use query string to force reload
-        const { default: nuxtConfig }: { default: NuxtConfig } = await import(`../../nuxt.config.js?${code}`);
+        vi.resetModules();
+        const { default: nuxtConfig } = await import('../../nuxt.config.ts');
 
-        const routes: NuxtRouteConfig[] = [];
-        nuxtConfig.router!.extendRoutes!(routes, () => '');
+        const routes: NuxtPage[] = [];
+        nuxtConfig.hooks!['pages:extend']!(routes);
         const paths = routes.filter((route) => route.name !== 'all').map((route) => pathToRegexp(route.path));
 
         for (const key of deepListKeys(translations)) {

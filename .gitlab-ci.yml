@@ -46,9 +46,7 @@ check:
 
         - start_section "Unit Tests"
         - >
-            pnpm run test --ci --reporters=default --reporters=jest-junit
-            --coverage --collect-coverage-from="./{plugins,server,src,store}/**"
-            --coverage-reporters=text --coverage-reporters=cobertura || record_failure
+            pnpm vitest --reporter=default --reporter=junit --outputFile=junit.xml --coverage || record_failure
         - end_section
 
         - start_section "Check linting rules"

@@ -108,6 +108,7 @@ export default defineNuxtConfig({
         '@privyid/nuxt-csrf',
         '@nuxtjs/plausible',
         '@nuxtjs/pwa',
+        '@nuxt/test-utils/module',
     ],
     pwa: {
         manifest: {

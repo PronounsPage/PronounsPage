@@ -1,16 +1,16 @@
-import { describe, expect, test } from '@jest/globals';
+import { describe, expect, test } from 'vitest';
 
 import allLocales from '../../locale/locales.ts';
 import { loadTsv } from '../../src/tsv.ts';
 import { Example, gendersWithNumerus } from '../../src/classes.ts';
-import type { ExpectationResult } from 'expect';
+import type { SyncExpectationResult } from '@vitest/expect';
 import { loadSumlFromBase } from '../../server/loader.ts';
 import type { Config } from '../../locale/config.ts';
 import type { NounTemplatesData, PronounExamplesData, PronounData } from '../../locale/data.ts';
 
 const __dirname = new URL('.', import.meta.url).pathname;
 
-function toHaveValidMorphemes(actual: string, morphemes: string[]): ExpectationResult {
+function toHaveValidMorphemes(actual: string, morphemes: string[]): SyncExpectationResult {
     const containedMorphemes = Example.parse(actual).filter((part) => part.variable)
         .map((part) => part.str.replace(/^'/, ''));
     const unknownMorphemes = containedMorphemes.filter((morpheme) => !morphemes.includes(morpheme));
@@ -28,10 +28,12 @@ function toHaveValidMorphemes(actual: string, morphemes: string[]): ExpectationR
     }
 }
 
-declare module 'expect' {
-    interface Matchers<R> {
-        toHaveValidMorphemes(morphemes: string[]): R;
-    }
+interface CustomMatchers<R> {
+    toHaveValidMorphemes(morphemes: string[]): R;
+}
+
+declare module 'vitest' {
+    interface Assertion<T> extends CustomMatchers<T> {}
 }
 
 expect.extend({ toHaveValidMorphemes });

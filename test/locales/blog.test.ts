@@ -1,6 +1,6 @@
 import fs from 'fs';
-import { describe, expect, test } from '@jest/globals';
-import type { AsyncExpectationResult } from 'expect';
+import { describe, expect, test } from 'vitest';
+import type { AsyncExpectationResult } from '@vitest/expect';
 import { HtmlValidate } from 'html-validate/node';
 import type { Result } from 'html-validate/node';
 import marked from 'marked';
@@ -50,17 +50,19 @@ async function toBeValidHTML(actual: string): AsyncExpectationResult {
     }
 }
 
-declare module 'expect' {
-    interface Matchers<R> {
-        toBeValidHTML(): Promise<R>;
-    }
+interface CustomMatchers<R> {
+    toBeValidHTML(): Promise<R>;
+}
+
+declare module 'vitest' {
+    interface Assertion<T> extends CustomMatchers<T> {}
 }
 
 expect.extend({ toBeValidHTML });
 
 const baseTranslations = loadSumlFromBase('locale/_base/translations') as Translations;
 
-describe.each(allLocales)('blog in $code', ({ code }) => {
+describe.each(allLocales)('blog in $code', async ({ code }) => {
     const config = loadSumlFromBase(`locale/${code}/config`) as Config;
     const translations = loadSumlFromBase(`locale/${code}/translations`) as Translations;
 
@@ -68,13 +70,15 @@ describe.each(allLocales)('blog in $code', ({ code }) => {
 
     const blogDirectory = `locale/${code}/blog`;
     const outputDirectory = `test/output/locale/${code}/blog`;
-    const slugs = fs.readdirSync(blogDirectory)
+    const slugs = (await fs.promises.readdir(blogDirectory))
         .filter((file) => file.endsWith('.md'))
         .map((file) => file.replace(/\.md$/, ''));
 
-    if (slugs.length === 0) {
-        return;
-    }
+    test('contains posts when enabled', () => {
+        if (config.links.blog) {
+            expect(slugs).not.toHaveLength(0);
+        }
+    });
 
     describe.each(slugs)('post %s', (slug) => {
         test('is valid HTML', async () => {

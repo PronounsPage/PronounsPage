@@ -1,8 +1,6 @@
-/**
- * @jest-environment jsdom
- */
+// @vitest-environment jsdom
 
-import { beforeAll, describe, expect, jest, test } from '@jest/globals';
+import { beforeAll, describe, expect, test, vi } from 'vitest';
 import { DateTime } from 'luxon';
 
 import useTimezone from '../../composables/useTimezone.ts';
@@ -11,7 +9,7 @@ describe('timezone info', () => {
     const { getTimezoneInfo } = useTimezone();
 
     beforeAll(() => {
-        jest.spyOn(DateTime, 'local').mockReturnValue(DateTime.fromISO('2024-01-01T10:00:00'));
+        vi.spyOn(DateTime, 'local').mockReturnValue(DateTime.fromISO('2024-01-01T10:00:00'));
     });
 
     test('for known timezone displays offset', () => {
