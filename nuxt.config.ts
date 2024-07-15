@@ -224,9 +224,6 @@ exports.randomFillSync = randomFillSync`],
             },
         },
     },
-    serverMiddleware: [
-        '~/server/no-ssr.ts',
-    ],
     serverHandlers: [
         {
             route: '/api/**',

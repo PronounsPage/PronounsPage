@@ -1,6 +1,5 @@
-import type { Request, Response, NextFunction } from 'express';
-
-import isHighLoadTime from './overload.js';
+import { getHeader } from 'h3';
+import isHighLoadTime from '../overload.js';
 
 const USER_AGENT_BOTS = /bot|crawler|baiduspider|80legs|ia_archiver|voyager|curl|wget|yahoo! slurp|mediapartners-google|facebookexternalhit|twitterbot|whatsapp|php|python|mastodon/;
 const USER_AGENT_BROWSERS = /mozilla|msie|gecko|firefox|edge|opera|safari|netscape|konqueror|android/;
@@ -15,9 +14,10 @@ const isBrowser = (userAgent: string | undefined): boolean => {
     return isProbablyBrowser && !isProbablyBot;
 };
 
-export default function (req: Request, res: Response, next: NextFunction): void {
-    if (process.env.NODE_ENV === 'production' && !req.url.startsWith('/card/@') && !req.url.startsWith('/blog.atom')) {
-        res.spa = isBrowser(req.headers['user-agent']) || isHighLoadTime(global.config.locale);
+export default defineEventHandler((event) => {
+    if (process.env.NODE_ENV === 'production' &&
+        !event.path.startsWith('/card/@') && !event.path.startsWith('/blog.atom')) {
+        event.context.nuxt = event.context.nuxt ?? {};
+        event.context.nuxt.noSSR = isBrowser(getHeader(event, 'user-agent')) || isHighLoadTime(global.config.locale);
     }
-    next();
-}
+});
