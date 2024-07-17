@@ -34,7 +34,7 @@ Sure, they're useful tools to communicate ideas, to approximate meanings –
 but at the end of the day your labels are _yours_.
 
 Yes, you can be a nonbinary dude. Even if somebody tells you that you can't, their opinion won't stop you from being a nonbinary dude.
-You can be a feminine <abbr title="assinged female at borth">AFAB</abbr> enby. You can be straight and nonbinary. You can be a man and a woman at the same time.
+You can be a feminine <abbr title="assinged female at birth">AFAB</abbr> enby. You can be straight and nonbinary. You can be a man and a woman at the same time.
 You know best who you are, what your relationship with gender is like, who you're attracted to…
 You found the words that best describe what you feel – so feel free to… use those words to describe what you feel.
 That's what they're for!
