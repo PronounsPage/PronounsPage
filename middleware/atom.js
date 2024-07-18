@@ -37,7 +37,7 @@ export default async function ({ app, route, res }) {
                 link: author.startsWith('@') ? `${process.env.BASE_URL}/${author}` : undefined,
             })),
             date: new Date(post.date),
-            image: post.hero ? `${process.env.BASE_URL}${post.hero}` : undefined,
+            image: post.hero ? `${process.env.BASE_URL}${post.hero.src}` : undefined,
         });
     }
 

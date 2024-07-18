@@ -8,7 +8,7 @@ interface Post {
     title: string;
     date: string;
     authors: string[];
-    hero: string | null;
+    hero: { src: string, alt: string, class: string } | null;
 }
 
 const router = Router();
@@ -55,15 +55,23 @@ router.get('/blog', handleErrorAsync(async (req, res) => {
             }
 
             try {
-                const classHeroImages = content.map((x) => x.match(/<img src="([^"]+)" class="hero/)).filter((x) => !!x);
+                const classHeroImages = content.map((x) => x.match(/<img src="([^"]+)" class="hero([^"]*)" alt="([^"]*)"/)).filter((x) => !!x);
                 if (classHeroImages.length) {
-                    hero = classHeroImages[0][1];
+                    hero = {
+                        src: classHeroImages[0][1],
+                        alt: classHeroImages[0][3],
+                        class: classHeroImages[0][2].replace('d-none', ''),
+                    };
                     throw 'continue';
                 }
 
-                const images = content.map((x) => x.match(/^!\[[^\]]*]\(([^)]+)\)$/)).filter((x) => !!x);
+                const images = content.map((x) => x.match(/^!\[([^\]]*)]\(([^)]+)\)$/)).filter((x) => !!x);
                 if (images.length) {
-                    hero = images[0][1];
+                    hero = {
+                        src: images[0][2],
+                        alt: images[0][1],
+                        class: '',
+                    };
                 }
             } catch {
             }
