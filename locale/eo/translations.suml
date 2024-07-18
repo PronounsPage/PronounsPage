@@ -153,6 +153,9 @@ nouns:
 
     image: 'Bildo'
 
+terminology:
+    header: 'Terminaro'
+
 faq:
     header: 'Oftaj demandoj'
     headerLong: 'Oftaj demandoj'
@@ -451,6 +454,7 @@ crud:
     filterLong: 'Filter the list…'
     search: 'Serĉi…'
     author: 'Aldonita de'
+    download: 'Elŝuti'
 
 footer:
     license: >
@@ -604,6 +608,7 @@ flags:
     Xenogender: 'Xenogénero'
 
 calendar:
+    header: 'Kalendaro'
     events:
         mspec_lesbian_day: 'Spektro de multobla-altiro lesbaninx tago de videbleco kaj konscio'
         mspec_lesbian_week: 'Spektro de multobla-altiro lesbaninx semajno de videbleco kaj konscio '
