@@ -1652,6 +1652,7 @@ profile:
         removeSelf:
             action: 'Usuń się'
             confirm: 'Czy na pewno chcesz usunąć link do swojej wizytówki z kręgów osoby @%username%?'
+        add: 'Dodaj osoby do swojego kręgu'
     sensitive:
         header: 'Ostrzeżenie o zawartości'
         info: >

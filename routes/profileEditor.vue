@@ -22,6 +22,7 @@
                     pills
                     showheaders
                     navclass="mb-3 border-bottom-0"
+                    anchors
                 >
                     <template #admin-header>
                         <Icon v="user-cog" />

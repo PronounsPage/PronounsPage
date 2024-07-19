@@ -24,13 +24,16 @@
 </template>
 
 <script>
-export default {
+import hash from '../plugins/hash.ts';
+
+export default hash.extend({
     props: {
         tabs: { required: true },
         active: {},
         pills: { type: Boolean },
         showheaders: { type: Boolean },
         navclass: { default: 'nav-tabs' },
+        anchors: { type: Boolean },
     },
     data() {
         return {
@@ -38,5 +41,25 @@ export default {
             activeTab: this.active || this.tabs[0],
         };
     },
-};
+    mounted() {
+        if (!this.anchors) {
+            return;
+        }
+
+        this.handleHash('', (hash) => {
+            if (!this.visibleTabs.includes(hash)) {
+                return;
+            }
+            this.activeTab = hash;
+        }, false);
+    },
+    watch: {
+        activeTab() {
+            if (!this.anchors) {
+                return;
+            }
+            this.setHash('', this.activeTab);
+        },
+    },
+});
 </script>

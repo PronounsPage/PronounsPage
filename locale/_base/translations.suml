@@ -814,6 +814,7 @@ profile:
         removeSelf:
             action: 'Remove yourself'
             confirm: 'Are you sure you want to remove your profile from @%username%''s circle?'
+        add: 'Add people to your circle'
     sensitive:
         header: 'Content warning'
         info: >

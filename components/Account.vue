@@ -39,6 +39,7 @@
             pills
             showheaders
             navclass="mb-3 border-bottom-0"
+            anchors
         >
             <template #general-header>
                 <Icon v="user" />
@@ -260,6 +261,10 @@
             <template #circles>
                 <h5><T>profile.circles.yourMentions.header</T><T>quotation.colon</T></h5>
                 <CircleMentions />
+                <nuxt-link to="/editor#circle" class="btn btn-primary">
+                    <Icon v="user-plus" />
+                    <T>profile.circles.add</T>
+                </nuxt-link>
             </template>
 
             <template #backup-header>
