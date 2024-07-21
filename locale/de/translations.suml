@@ -743,6 +743,7 @@ profile:
         removeSelf:
             action: 'Entferne dich selber'
             confirm: 'Bist du sicher, dass du dein Profil von dem Umfeld von @%username% entfernen möchtest?'
+        add: 'Personen zu deinem Umfeld hinzufügen'
     timezone:
         header: 'Zeitzone'
         placeholder: 'Wähle deine Zeitzone'
