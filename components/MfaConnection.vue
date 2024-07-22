@@ -101,7 +101,7 @@ export default {
         async init() {
             this.requesting = true;
             try {
-                this.recoveryCodes = await $fetch('/api/mfa/init', {
+                this.recoveryCodes = await this.$csrfFetch('/api/mfa/init', {
                     method: 'POST',
                     body: {
                         secret: this.secret.base32,

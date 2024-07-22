@@ -87,7 +87,7 @@ export default {
             this.error = '';
             this.saving = true;
             try {
-                const res = await $fetch('/api/mfa/validate', {
+                const res = await this.$csrfFetch('/api/mfa/validate', {
                     method: 'POST',
                     body: {
                         code: this.recovery ? this.recoveryCode : this.code,

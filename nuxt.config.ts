@@ -103,7 +103,7 @@ export default defineNuxtConfig({
     },
     modules: [
         '@pinia/nuxt',
-        '@privyid/nuxt-csrf',
+        'nuxt-csurf',
         '@nuxtjs/plausible',
         '@vite-pwa/nuxt',
         '@nuxt/test-utils/module',
@@ -254,6 +254,14 @@ exports.randomFillSync = randomFillSync`],
             handler: '~/server/index.ts',
         },
     ],
+    routeRules: {
+        '/api/connect/apple/callback': {
+            csurf: false,
+        },
+        '/api/sentry/tunnel': {
+            csurf: false,
+        },
+    },
     hooks: {
         'pages:extend'(routes) {
             if (config.pronouns.enabled) {

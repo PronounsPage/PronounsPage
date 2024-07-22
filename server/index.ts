@@ -57,8 +57,6 @@ router.use(session({
         checkPeriod: 86400000, // 24h
     }),
 }));
-// router.use(csurf({ cookie: true }));
-// router.use(csrfHandleError())
 
 export class LazyDatabase implements Database {
     db: Database | null;

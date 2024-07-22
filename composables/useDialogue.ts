@@ -6,7 +6,7 @@ import type { DialogueMessage } from '../components/DialogueBox.vue';
 import type { Color, ModalSize } from '../src/bootstrap.ts';
 
 export default (to: string = 'body') => {
-    const { $translator: translator } = useNuxtApp();
+    const { $csrfFetch, $translator: translator } = useNuxtApp();
 
     const self = getCurrentInstance()!;
 
@@ -83,10 +83,10 @@ export default (to: string = 'body') => {
     const postWithAlertOnError = async <T = unknown>(
         url: string,
         data: BodyInit | Record<string, unknown> | null | undefined = undefined,
-        options: Omit<FetchOptions, 'method' | 'data' | 'timeout'> = {},
+        options: Omit<FetchOptions<'json'>, 'method' | 'data' | 'timeout'> = {},
         timeout = 30000,
     ): Promise<T> => {
-        return $fetch<T>(url, {
+        return $csrfFetch<T>(url, {
             method: 'POST',
             body: data,
             timeout,
@@ -94,6 +94,10 @@ export default (to: string = 'body') => {
         })
             .catch(async (error) => {
                 let errorMessage = translator.translate('error.generic');
+                if (error.data?.statusMessage === 'CSRF Token Mismatch') {
+                    // access error message from csurf
+                    error.data.error = error.data.message;
+                }
                 if (typeof error.data?.error === 'string') {
                     errorMessage = translator.translate(error.data?.error);
                     // in case no translatable key was provided

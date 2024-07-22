@@ -293,7 +293,7 @@ export default {
     },
     watch: {
         async adminNotifications() {
-            const res = await $fetch('/api/admin/set-notification-frequency', {
+            const res = await this.$csrfFetch('/api/admin/set-notification-frequency', {
                 method: 'POST',
                 body: { frequency: parseInt(this.adminNotifications) },
             });

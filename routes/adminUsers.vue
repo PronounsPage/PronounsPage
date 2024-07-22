@@ -212,7 +212,7 @@ export default {
                 'an explicit GPDR request directly from the user, ' +
                 'or having proof that owner is not yet 13 years old.', 'danger');
 
-            if (await $fetch(`/api/user/data-erasure/${id}`, { method: 'POST' })) {
+            if (await this.$csrfFetch(`/api/user/data-erasure/${id}`, { method: 'POST' })) {
                 await this.dialogue.alert(`Account ${email} removed successfully`, 'success');
             } else {
                 await this.dialogue.alert(this.$t('error.generic', 'danger'));
