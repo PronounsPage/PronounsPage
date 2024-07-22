@@ -105,17 +105,43 @@ export default defineNuxtConfig({
         '@pinia/nuxt',
         '@privyid/nuxt-csrf',
         '@nuxtjs/plausible',
-        '@nuxtjs/pwa',
+        '@vite-pwa/nuxt',
         '@nuxt/test-utils/module',
     ],
     pwa: {
+        registerType: 'autoUpdate',
         manifest: {
             name: title,
             short_name: title,
             description,
+            lang: locale,
             background_color: '#ffffff',
             theme_color: colour,
-            lang: locale,
+            // icons generated via `pwa-assets-generator --preset minimal-2023 public/logo/logo-primary.svg`
+            // see https://vite-pwa-org.netlify.app/assets-generator/cli
+            icons: [
+                {
+                    src: 'pwa-64x64.png',
+                    sizes: '64x64',
+                    type: 'image/png',
+                },
+                {
+                    src: 'pwa-192x192.png',
+                    sizes: '192x192',
+                    type: 'image/png',
+                },
+                {
+                    src: 'pwa-512x512.png',
+                    sizes: '512x512',
+                    type: 'image/png',
+                },
+                {
+                    src: 'maskable-icon-512x512.png',
+                    sizes: '512x512',
+                    type: 'image/png',
+                    purpose: 'maskable',
+                },
+            ],
         },
         workbox: {
             runtimeCaching: [
@@ -124,6 +150,9 @@ export default defineNuxtConfig({
                     handler: 'NetworkFirst',
                 },
             ],
+        },
+        devOptions: {
+            enabled: true,
         },
     },
     runtimeConfig: {

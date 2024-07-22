@@ -19,7 +19,9 @@ useHead({
         lang: config.locale,
     },
     link: [
-        { rel: 'icon', type: 'image/svg', href: '/logo/logo-primary.svg' },
+        { rel: 'icon', sizes: '48x48', href: '/favicon.ico' },
+        { rel: 'icon', sizes: 'any', type: 'image/svg', href: '/logo/logo-primary.svg' },
+        { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon-180x180.png' },
     ],
 });
 
@@ -47,6 +49,7 @@ useSeoMeta({
 </script>
 
 <template>
+    <NuxtPwaManifest />
     <NuxtLoadingIndicator color="#C71585" error-color="#dc3545" />
     <NuxtLayout>
         <NuxtPage />
