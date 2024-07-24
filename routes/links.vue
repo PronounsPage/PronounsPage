@@ -2,7 +2,7 @@
     <Page v-if="$config.links.enabled">
         <LinksNav />
 
-        <section v-if="$config.links.blog && !$config.links.split">
+        <section v-if="$config.links.blog && !$config.links.splitBlog">
             <h2 class="mb-3">
                 <Icon v="pen-nib" />
                 <T>links.blog</T>

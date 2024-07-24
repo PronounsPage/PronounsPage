@@ -104,6 +104,7 @@ faq:
 links:
     enabled: true
     split: false
+    splitBlog: true
     route: 'الروابط'
     blogRoute: 'المدونة'
     links:
@@ -125,6 +126,9 @@ links:
     blog: true
     zine:
         enabled: false
+
+blog:
+    shortcuts: {}
 
 contact:
     enabled: true

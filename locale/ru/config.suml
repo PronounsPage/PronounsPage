@@ -263,6 +263,9 @@ links:
         enabled: false
         route: 'zin'
 
+blog:
+    shortcuts: {}
+
 contact:
     enabled: true
     route: 'contact'

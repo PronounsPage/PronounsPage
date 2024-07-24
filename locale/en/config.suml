@@ -187,6 +187,7 @@ faq:
 links:
     enabled: true
     split: true
+    splitBlog: true
     route: 'links'
     blogRoute: 'blog'
     links:

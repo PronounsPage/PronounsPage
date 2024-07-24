@@ -529,6 +529,7 @@ interface LinksConfig {
      * @default false
      */
     split?: boolean;
+    splitBlog?: boolean;
     links: Link[];
     academic: Record<string, LinkCategory>;
     mediaGuests: Link[];

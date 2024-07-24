@@ -317,7 +317,7 @@ export default {
                     ],
                 });
 
-                if (this.$config.links.blog && this.$config.links.split) {
+                if (this.$config.links.blog && this.$config.links.splitBlog) {
                     links.push({
                         link: `/${this.$config.links.blogRoute}`,
                         icon: 'pen-nib',
