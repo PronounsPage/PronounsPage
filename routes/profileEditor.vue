@@ -22,6 +22,7 @@
                     pills
                     showheaders
                     navclass="mb-3 border-bottom-0"
+                    anchors
                 >
                     <template #admin-header>
                         <Icon v="user-cog" />
@@ -378,23 +379,16 @@ import { birthdateRange, formatDate, parseDate } from '../src/birthdate.ts';
 import opinions from '../src/opinions.ts';
 import { calendar } from '../src/calendar/calendar.ts';
 import type { Config } from '../locale/config.ts';
-import type { Translator } from '../src/translator.js';
+import type { Translator } from '../src/translator.ts';
 import type { Pronoun } from '../src/classes.ts';
 import type { Flag } from '../src/flags.ts';
 import type { Opinion } from '../src/opinions.ts';
-import type { Profile, WordCategory } from '../src/profile.ts';
+import type { OpinionFormValue, Profile, SaveProfilePayload, WordCategory } from '../src/profile.ts';
 
-interface ProfileFormValue extends Omit<Profile, 'birthday' | 'opinions'> {
+interface ProfileFormValue extends Omit<Profile, 'birthday' | 'linksMetadata' | 'verifiedLinks' | 'opinions' |
+        'card' | 'cardDark' | 'lastUpdate'> {
     birthday: Date | null;
     opinions: OpinionFormValue[];
-}
-
-interface OpinionFormValue {
-    key: string;
-    icon: string;
-    description: string;
-    colour: string;
-    style: string;
 }
 
 const defaultWords = (config: Config): WordCategory[] => {
@@ -650,7 +644,7 @@ export default link.extend({
                     credentialsName: this.credentialsName,
 
                     propagate: this.propagate,
-                });
+                } satisfies SaveProfilePayload);
                 this.$router.push(`/@${this.$user()!.username}`);
             } finally {
                 this.saving = false;

@@ -2,7 +2,7 @@
 
 <small>2021-08-15 | [@andrea](/@andrea)</small>
 
-![Logo RJN](/img-local/blog/team-logo-pl.png)
+<img src="/img-local/logo/logo-full.png" class="hero invertible my-4" alt="Logo RJN">
 
 Nie jest tajemnicą ani zagadką, że nazwa [naszego kolektywu](/kolektyw-rjn) nawiązuje do
 [Rady Języka Polskiego przy Polskiej Akademii Nauk](https://pl.wikipedia.org/wiki/Rada_J%C4%99zyka_Polskiego).

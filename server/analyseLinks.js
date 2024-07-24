@@ -2,7 +2,7 @@ import './setup.ts';
 
 import dbConnection from './db.ts';
 import SQL from 'sql-template-strings';
-import { LinkAnalyser } from '../src/links.js';
+import { LinkAnalyser } from '../src/links.ts';
 import copyImage from './imageCopy.ts';
 
 const timer = (ms) => new Promise((res) => setTimeout(res, ms));

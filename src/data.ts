@@ -1,6 +1,6 @@
-import { Example, NounTemplate, PronounGroup, PronounLibrary, Person, NounDeclension } from './classes.ts';
+import { Example, NounTemplate, PronounLibrary, Person, NounDeclension } from './classes.ts';
 import { buildDict, buildList } from './helpers.ts';
-import { parsePronouns } from './buildPronoun.ts';
+import { parsePronouns, parsePronounGroups } from './buildPronoun.ts';
 import config from '../data/config.suml';
 
 import pronounsRaw from '../data/pronouns/pronouns.tsv';
@@ -25,17 +25,7 @@ export const nounTemplates = buildList(function* () {
 });
 
 import pronounGroupsRaw from '../data/pronouns/pronounGroups.tsv';
-export const pronounGroups = buildList(function* () {
-    for (const g of pronounGroupsRaw) {
-        yield new PronounGroup(
-            g.name,
-            g.pronouns ? g.pronouns.replace(/،/g, ',').split(',') : [],
-            g.description,
-            g.key || null,
-            g.hidden ?? false,
-        );
-    }
-});
+export const pronounGroups = parsePronounGroups(pronounGroupsRaw);
 
 export const pronounLibrary = new PronounLibrary(config, pronounGroups, pronouns);
 

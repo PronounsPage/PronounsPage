@@ -1,6 +1,6 @@
 import { buildDict, buildList, capitalise, escapeControlSymbols, escapePronunciationString } from './helpers.ts';
-import MORPHEMES from '../data/pronouns/morphemes.js';
-import type { Translator } from './translator.js';
+import MORPHEMES from '../data/pronouns/morphemes.ts';
+import type { Translator } from './translator.ts';
 import type { Config } from '../locale/config.ts';
 
 export class ExamplePart {
@@ -388,7 +388,7 @@ export class Pronoun {
     pronounceable: boolean;
     thirdForm: string | null;
     smallForm: string | null;
-    sourcesInfo: Record<keyof any, string> | null;
+    sourcesInfo: string | null;
     hidden: boolean;
     static DESCRIPTION_MAXLENGTH = 64;
 
@@ -405,7 +405,7 @@ export class Pronoun {
         pronounceable: boolean = true,
         thirdForm: string | null = null,
         smallForm: string | null = null,
-        sourcesInfo = null,
+        sourcesInfo: string | null = null,
         hidden: boolean = false,
     ) {
         this.config = config;
@@ -437,7 +437,7 @@ export class Pronoun {
     nameOptions(): string[] {
         const options: Set<string> = new Set();
         const optionsN = (this.morphemes[MORPHEMES[0]] || '').split('&');
-        if (MORPHEMES.length === 1) {
+        if (MORPHEMES.length as number === 1) {
             return optionsN;
         }
         const optionsG: string[] = (this.morphemes[MORPHEMES[1]] || '').split('&');
@@ -466,7 +466,7 @@ export class Pronoun {
         return [...options];
     }
 
-    name(glue: string): string {
+    name(glue?: string): string {
         return this.nameOptions().join(glue);
     }
 
@@ -619,7 +619,7 @@ export class Pronoun {
         return chunks.join('/').replace(/ $/, encodeURI(' '));
     }
 
-    static from(data: string[], config: Config): Pronoun | null {
+    static from(data: (string | null)[], config: Config): Pronoun | null {
         if (!data) {
             return null;
         }
@@ -628,7 +628,7 @@ export class Pronoun {
 
         if (config.locale === 'pl') {
             try {
-                if (['0', '1'].includes(data[data.length - 1])) {
+                if (['0', '1'].includes(data[data.length - 1]!)) {
                     data.push(''); // description
                 }
 
@@ -650,15 +650,15 @@ export class Pronoun {
                         // g
                         data[2],
                         data[1],
-                        data[1].replace(/^je/, 'nie'),
+                        data[1]!.replace(/^je/, 'nie'),
                         // d
-                        data[4].replace(/^je/, ''),
+                        data[4]!.replace(/^je/, ''),
                         data[4],
-                        data[4].replace(/^je/, 'nie'),
+                        data[4]!.replace(/^je/, 'nie'),
                         // a
-                        data[5].replace(/^je/, ''),
+                        data[5]!.replace(/^je/, ''),
                         data[5],
-                        data[5].replace(/^je/, 'nie'),
+                        data[5]!.replace(/^je/, 'nie'),
                         // rest
                         ...data.slice(6),
                     ];
@@ -678,12 +678,12 @@ export class Pronoun {
 
         if (config.pronouns.plurals) {
             extraFields += 1;
-            if (![0, 1].includes(parseInt(data[MORPHEMES.length]))) {
+            if (![0, 1].includes(parseInt(data[MORPHEMES.length]!))) {
                 return null;
             }
             if (config.pronouns.honorifics) {
                 extraFields += 1;
-                if (![0, 1].includes(parseInt(data[MORPHEMES.length + 1]))) {
+                if (![0, 1].includes(parseInt(data[MORPHEMES.length + 1]!))) {
                     return null;
                 }
             }
@@ -694,26 +694,26 @@ export class Pronoun {
         }
 
         if (data.length !== MORPHEMES.length + extraFields ||
-            data[0].length === 0 ||
-            data[data.length - 1].length > Pronoun.DESCRIPTION_MAXLENGTH ||
-            data.slice(1, data.length - extraFields).filter((s) => s?.length > 24).length
+            data[0]!.length === 0 ||
+            data[data.length - 1]!.length > Pronoun.DESCRIPTION_MAXLENGTH ||
+            data.slice(1, data.length - extraFields).filter((s) => s !== null && s.length > 24).length
         ) {
             return null;
         }
 
         const m: Record<string, string> = {};
         for (const i in MORPHEMES) {
-            m[MORPHEMES[parseInt(i)]] = data[parseInt(i)];
+            m[MORPHEMES[parseInt(i)]] = data[parseInt(i)]!;
         }
 
         return new Pronoun(
             config,
             `${m[MORPHEMES[0]]}/${m[MORPHEMES[1]]}`,
-            data[data.length - 1],
+            data[data.length - 1]!,
             false,
             m,
-            config.pronouns.plurals ? data[MORPHEMES.length].split('').map((p) => parseInt(p) === 1) : [false],
-            config.pronouns.honorifics ? data[MORPHEMES.length + 1].split('').map((p) => parseInt(p) === 1) : [false],
+            config.pronouns.plurals ? data[MORPHEMES.length]!.split('').map((p) => parseInt(p) === 1) : [false],
+            config.pronouns.honorifics ? data[MORPHEMES.length + 1]!.split('').map((p) => parseInt(p) === 1) : [false],
             [],
             '__generator__',
             false,

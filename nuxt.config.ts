@@ -11,7 +11,7 @@ import type { ServerResponse } from 'http';
 import type { Plugin as PostcssPlugin } from 'postcss';
 import { buildList } from './src/helpers.ts';
 import buildLocaleList from './src/buildLocaleList.ts';
-import formatError from './src/error.js';
+import formatError from './src/error.ts';
 import { tsvParseConfig } from './src/tsv.ts';
 import type { Config } from './locale/config.ts';
 import type { Translations } from './locale/translations.ts';
@@ -633,7 +633,7 @@ const nuxtConfig: NuxtConfig = {
     hooks: {
         render: {
             errorMiddleware(app) {
-                app.use((err: unknown, req: IncomingMessage, res: ServerResponse, next: (err?: unknown) => void) => {
+                app.use((err: Error, req: IncomingMessage, res: ServerResponse, next: (err?: unknown) => void) => {
                     if (err) {
                         console.error(formatError(err, req));
                     }

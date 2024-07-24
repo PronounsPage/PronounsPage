@@ -34,7 +34,6 @@ pronouns:
             first_article: 'L-am'
             second_article: ''
         examples: [':Andrea', ':S']
-        template: 'Deschide unul dintre exemple și înlocuiește numele/inițiala din URL cu a ta.'
         routes: ['evitare', 'fara-pronume', 'nume']
         ideas:
             -
@@ -80,7 +79,6 @@ pronouns:
             first_article: 'L-am'
             second_article: ''
         examples: ['💫', '💙']
-        template: 'Deschide unul dintre exemple și înlocuiește emojiul din URL cu al tău.'
     mirror:
         route: 'mirror'
         name: 'Pronume-oglindă / Oglindă-pronominal'

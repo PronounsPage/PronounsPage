@@ -24,7 +24,6 @@ pronouns:
             3rd_person: '#'
             2nd_person: '#'
         examples: ['💫', '💙']
-        template: '打開一個例句，用自己的表情符號代替位址裏面的表情符號。'
     others: 'Other pronouns'
 
 pronunciation:

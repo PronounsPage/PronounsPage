@@ -29,7 +29,6 @@ pronouns:
             possessive_pronoun: '#꺼'
             reflexive: '#자기'
         examples: [':안드레아', ':S']
-        template: '예제 중 하나를 열고 URL의 이름/이니셜을 자신의 것으로 바꾸세요.'
     emoji:
         description: '이모티콘 자체 대명사'
         history: '{https://lgbta.wikia.org/wiki/Emojiself_Pronouns=이모티콘 자체 대명사}는 온라인 커뮤니케이션을 위한 것이며 발음해서는 안 됩니다.'
@@ -40,7 +39,6 @@ pronouns:
             possessive_pronoun: '#꺼'
             reflexive: '#자기'
         examples: ['💫', '💙']
-        template: '예제 중 하나를 열고 URL의 이모티콘을 자신의 이모티콘으로 바꾸면 됩니다.'
     others: '기타 대명사'
 
 pronunciation:

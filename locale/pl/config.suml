@@ -48,7 +48,6 @@ pronouns:
             verb_o: 'o'
             honorific: '#'
         examples: ['💫', '💙', '🐿']
-        template: 'Otwórz dowolny z przykładów i podmień emoji w URLu na swoje.'
     null:
         description: '{/unikanie=Unikanie form nacechowanych płciowo}'
         history: >
@@ -1889,6 +1888,27 @@ links:
                 w rodzaju neutralnym, to są one dużo mniej popularne (w zeszłorocznej edycji używanie ich deklarowało
                 11,7 proc. osób respondenckich). Być może wynika to z tego, że często nie mamy pewności, jak je tworzyć:
                 <em>ministrze, ministrzę, ministro, ministrum</em>?
+        -
+            icon: 'podium'
+            headline: 'Ono, onu, they, xe'
+            extra: 'Szymon Misiek był gościem wydarzenia “Ono, onu, they, xe” w ramach Dni Humana na Uniwersytecie Warmińsko-Mazurskim w Olsztynie'
+            # 08.05.2024
+        -
+            icon: 'podium'
+            headline: 'Proud Sunday'
+            extra: ' – Udział Szymona Miśka udział w wydarzeniu poświęconemu komunikacji w marketingu w ramach festiwalu “Queerowy Maj” w Krakowie - prelekcja nt. inkluzywnośći płciowej w komunikacji'
+            # 21.05.2023
+        -
+            icon: 'podium'
+            headline: 'Jak queer z cisem'
+            extra: ' – Udział Szymona Miśka w panelu w ramach cyklu wydarzeń “Queerowisko” w Warszawie - dyskusja nt. sytuacji społecznej osób trans'
+            # 31.01.2023
+        -
+            icon: 'play-circle'
+            url: 'https://www.youtube.com/watch?v=2KPcNNkQPqI'
+            headline: 'Hej! My też tu jesteśmy! Tęczowa debata Czwórki'
+            extra: ' – Szymon Misiek w Radiowej Czwórce'
+            # 22.06.2024
     mediaMentions:
         -
             icon: 'newspaper'
@@ -1942,7 +1962,7 @@ links:
             icon: 'newspaper'
             url: 'https://przekroj.pl/kultura/od-zjarania-swiata-rozmowa-z-marcelim-szpakiem-maciej-stroinski'
             headline: 'Od zjarania świata.'
-            extra: 'Rozmowa Macieja Stroińskiego z tłumaczem Marcelim Szapkiem w <strong>Przekroju</strong> (28.12.2020)'
+            extra: 'Rozmowa Macieja Stroińskiego z tłumaczem Marcelim Szpakiem w <strong>Przekroju</strong> (28.12.2020)'
             quote: >
                 Drugi ogromny poligon neopolszczyzny to wszelkiej maści queerowe i gender-benderowe fora, grupy i strony,
                 \[…] tam wykuwa się całkowicie nowa forma języka, dostosowana do opisywania zjawisk dotychczas

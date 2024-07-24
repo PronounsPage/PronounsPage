@@ -111,7 +111,11 @@ interface SocialProfile {
     instance?: string;
 }
 
-export const handlers = {
+export interface SocialProfilePayload extends SocialProfile {
+    avatarCopy?: string | null;
+}
+
+export const handlers: Record<string, (r: GrantResponse) => SocialProfile> = {
     twitter(r: GrantResponse): SocialProfile {
         return {
             id: r.profile.id_str,
@@ -184,7 +188,7 @@ export const handlers = {
     },
 };
 
-export const lookup: Record<string, string[]> = {
+export const lookup: Record<string, ('id' | 'username' | 'name' | 'instance')[]> = {
     discord: ['username', 'id'],
     facebook: ['id'],
     google: ['id'],

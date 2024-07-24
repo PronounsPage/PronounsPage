@@ -25,3 +25,15 @@ declare global {
     var config: Config;
     var translations: Translations;
 }
+
+declare module 'express-session' {
+    interface SessionData {
+        socialRedirect: string;
+        grant: {
+            instance: string;
+            client_id?: string;
+            client_secret?: string;
+            response?: any;
+        }
+    }
+}

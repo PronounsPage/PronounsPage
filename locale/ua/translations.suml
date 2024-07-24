@@ -76,6 +76,12 @@ pronouns:
     othersRaw: 'інші'
     or: 'або'
     grammarTable: 'Таблиця'
+    null:
+        button: 'Згенерувати посилання з іменем або ініціалом'
+        base: 'Імʼя або ініціал'
+    emoji:
+        button: 'Згенерувати посилання з емоджі'
+        base: 'Емоджі (не забудьте переключитися на клавіатуру емоджі свого пристрою)'
 
 pronunciation:
     play: 'Прослухати аудіоприклад'
@@ -667,6 +673,7 @@ user:
             invalid: 'Невірна адреса електронної пошти.'
             taken: 'Адреса цієї електронної пошти вже зайнята.'
     logout: 'Вихід @%username%'
+    logoutAll: 'Вийти з усіх аккаунтів'
     qr:
         download: 'Завантажити QR код'
         header: 'QR код'
@@ -930,6 +937,8 @@ profile:
     example: 'Подивитися картку-приклад: @example'
     pronunciation:
         ipa: 'Вимова за стандартом IPA'
+
+    lastUpdate: 'Картку востаннє оновлено'
 
 share: 'Поділитися'
 
@@ -1837,3 +1846,6 @@ supportBanners:
         link: '{https://dou.ua/lenta/articles/stand-with-ukraine/=Ось як Ви можете допомогти!}'
     gaza:
         header: 'Ми засуджуємо воєнні злочини Ізраїлю в Газі.'
+        link: >
+            {https://www.humanrightscareers.com/issues/charities-helping-civilians-in-palestine/=Ось список надійних
+            благотворчих фондів, які ви можете підтримати.}

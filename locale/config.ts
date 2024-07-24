@@ -217,10 +217,6 @@ export type NullPronounsConfig = {
      * examples for null pronouns, typically names or initials prefixed with `:`
      */
     examples: string[];
-    /**
-     * description for template usage (translated)
-     */
-    template: string;
 } | Record<string, never>);
 
 interface NullPronounsIdea {
@@ -261,10 +257,6 @@ interface EmojiPronounsConfig {
      * examples for emoji pronouns, each has to be a single emoji character
      */
     examples: string[];
-    /**
-     * description for template usage (translated)
-     */
-    template: string;
 }
 
 interface MirrorPronounsConfig {
@@ -559,7 +551,7 @@ interface LinkCategory {
     entries: Link[];
 }
 
-interface Link {
+export interface Link {
     /**
      * locale codes of the linked resource, e.g. when the source talks in a different locale about the configured locale
      */
@@ -899,7 +891,7 @@ interface CensusNumberQuestion extends CensusBaseQuestion {
 
 type CensusQuestion = CensusOptionsQuestion | CensusTextQuestion | CensusNumberQuestion;
 
-interface Aggregate {
+export interface Aggregate {
     operation: 'OR' | 'AND';
     values: string[];
     exclusive?: boolean;

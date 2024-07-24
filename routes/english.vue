@@ -14,7 +14,7 @@
         <template v-if="$config.english.links">
             <Separator icon="link" />
             <ul class="list-unstyled">
-                <Link v-for="link in $config.english.links" :key="link.url" :link="link" />
+                <LinkEntry v-for="link in $config.english.links" :key="link.url" :link="link" />
             </ul>
         </template>
 

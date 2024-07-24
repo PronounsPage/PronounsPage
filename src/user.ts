@@ -6,6 +6,7 @@ export interface User {
     roles: string;
     avatarSource: string;
     bannedReason: string;
+    usernameNorm: string;
     bannedBy: string;
     lastActive: number;
     banSnapshot: string;
@@ -18,4 +19,6 @@ export interface User {
     mfa?: boolean;
     mfaRequired?: boolean;
     authenticated?: boolean;
+    code?: null;
+    codeKey?: string | null;
 }

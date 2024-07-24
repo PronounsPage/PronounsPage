@@ -12,6 +12,7 @@ export default [
     new Event('{/terminology#lesbian=Lesbian} Visibility Month (Brazil)', 'Lesbian', 8, month, EventLevel.Month, ['lesbian']),
     new Event('Diversity Month (Uruguay)', 'LGBTQ', 9, month, EventLevel.Month),
     new Event('{/terminology#asexual=Asexual} Visibility Month (Brazil)', 'Asexual', 10, month, EventLevel.Month, ['asexual', 'asexual spectrum']),
+    new Event('Disability Pride Month', '_Disability', 7, month, EventLevel.Month),
 
     // --- static date ---
     new Event('Harvey Milk Day', null, 5, day(22), EventLevel.Day),

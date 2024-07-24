@@ -70,6 +70,7 @@ home:
             <strong>Inkluzywność</strong>
             – by mówiąc o osobie nieznanej lub o grupie osób,
             nie zakładać ich płci i {/inkluzywny=nie wykluczać}.
+    million: 'Świętujemy milion zarejestrowanych kont! Dziękujemy!'
 
 pronouns:
     header: 'Zaimki'
@@ -98,6 +99,12 @@ pronouns:
     sentence: >
         Oprócz domyślnych linków możesz też podlinkować do swoich zaimków tak,
         aby URL czytało się niemal jak zdanie; na przykład:
+    null:
+        button: 'Wygeneruj link z imieniem albo inicjałem'
+        base: 'Imię lub inicjał'
+    emoji:
+        button: 'Wygeneruj link z emoji'
+        base: 'Emoji (pamiętaj włączyć klawiaturę emoji na swoim urządzeniu)'
 
 sources:
     header: 'Teksty kultury'
@@ -1645,6 +1652,7 @@ profile:
         removeSelf:
             action: 'Usuń się'
             confirm: 'Czy na pewno chcesz usunąć link do swojej wizytówki z kręgów osoby @%username%?'
+        add: 'Dodaj osoby do swojego kręgu'
     sensitive:
         header: 'Ostrzeżenie o zawartości'
         info: >

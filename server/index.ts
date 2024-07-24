@@ -9,38 +9,38 @@ import dbConnection from './db.ts';
 import type { Database, SQLQuery } from './db.ts';
 import cookieParser from 'cookie-parser';
 import grant from 'grant';
-import router from './routes/user.js';
+import router from './routes/user.ts';
 import { isGranted } from '../src/helpers.ts';
 import buildLocaleList from '../src/buildLocaleList.ts';
 import { longtimeCookieSetting } from '../src/cookieSettings.ts';
 import SQL from 'sql-template-strings';
-import formatError from '../src/error.js';
+import formatError from '../src/error.ts';
 import type { User } from '../src/user.ts';
 import session from 'express-session';
 import memorystore from 'memorystore';
 
-import './globals.js';
+import './globals.ts';
 import { config } from './social.ts';
-import grantOverridesRoute from './routes/grantOverrides.js';
-import homeRoute from './routes/home.js';
-import bannerRoute from './routes/banner.js';
-import userRoute from './routes/user.js';
-import profileRoute from './routes/profile.js';
-import adminRoute from './routes/admin.js';
-import mfaRoute from './routes/mfa.js';
-import pronounsRoute from './routes/pronouns.js';
-import sourcesRoute from './routes/sources.js';
-import nounsRoute from './routes/nouns.js';
-import inclusiveRoute from './routes/inclusive.js';
-import termsRoute from './routes/terms.js';
+import grantOverridesRoute from './routes/grantOverrides.ts';
+import homeRoute from './routes/home.ts';
+import bannerRoute from './routes/banner.ts';
+import userRoute from './routes/user.ts';
+import profileRoute from './routes/profile.ts';
+import adminRoute from './routes/admin.ts';
+import mfaRoute from './routes/mfa.ts';
+import pronounsRoute from './routes/pronouns.ts';
+import sourcesRoute from './routes/sources.ts';
+import nounsRoute from './routes/nouns.ts';
+import inclusiveRoute from './routes/inclusive.ts';
+import termsRoute from './routes/terms.ts';
 import pronounceRoute from './routes/pronounce.ts';
-import censusRoute from './routes/census.js';
-import namesRoute from './routes/names.js';
+import censusRoute from './routes/census.ts';
+import namesRoute from './routes/names.ts';
 import imagesRoute from './routes/images.ts';
-import blogRoute from './routes/blog.js';
-import calendarRoute from './routes/calendar.js';
+import blogRoute from './routes/blog.ts';
+import calendarRoute from './routes/calendar.ts';
 import translationsRoute from './routes/translations.ts';
-import subscriptionRoute from './routes/subscription.js';
+import subscriptionRoute from './routes/subscription.ts';
 import discord from './routes/discord.ts';
 
 const MemoryStore = memorystore(session);
@@ -182,7 +182,7 @@ app.use(discord);
 
 app.use(Sentry.Handlers.errorHandler());
 
-app.use((err: unknown, req: Request, res: Response, _next: NextFunction) => {
+app.use((err: Error, req: Request, res: Response, _next: NextFunction) => {
     console.error(formatError(err, req));
     res.status(500).send('Unexpected server error');
     req.db.close();

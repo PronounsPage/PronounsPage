@@ -26,7 +26,6 @@ pronouns:
             predicative_poss: '#e'
             reflexive: '#zelf'
         examples: [':Andrea', ':S']
-        template: 'Open een van de voorbeelden en vervang de naam/initialen in de URL met jouw eigen naam of initialen.'
     emoji:
         description: 'Emojizelf voornaamwoorden'
         history: '{https://lgbta.wikia.org/wiki/Emojiself_Pronouns=Emojizelf} voornaamwoorden zijn bedoeld voor online communicatie en niet bedoeld om uitgesproken te worden.'
@@ -37,7 +36,6 @@ pronouns:
             predicative_poss: '#e'
             reflexive: '#zelf'
         examples: ['💫', '💙']
-        template: 'Open een van de voorbeelden en vervang de emoji in de URL met jouw eigen emoji.'
     others: 'Andere voornaamwoorden'
     threeForms: true
 

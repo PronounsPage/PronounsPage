@@ -29,7 +29,6 @@ pronouns:
             3rd_person: '#'
             2nd_person: '#'
         examples: [':Vanh', ':A']
-        template: 'Bạn chỉ cần mở một trong các ví dụ trên và thay thế tên/tên tắt ở link bằng tên bạn.'
         routes: ['tránh', 'bỏ-danh-xưng', 'tên']
         ideas:
             -

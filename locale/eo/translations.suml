@@ -32,6 +32,15 @@ home:
         alt: 'Ankaŭ vi povas enigi interŝanĝeblajn formojn en ĉiu kampo aparte, ekz. <code>li&ŝi</code> = «li» aŭ «ŝi».'
         pronunciation: ~
     whatisit: 'Pri kio temas ĉiuj ĉi pronomoj?'
+    mission:
+        header: 'Niaj celoj'
+        freedom: >
+            <strong>Libereco</strong> – por ke oni povu uzi <u>por si</u> iujn ajn pronomojn, kiujn oni sentas plej bonaj
+            por si.
+        respect: '<strong>Respekto</strong> – por ke pronomoj de <u>aliaj personoj<u> estu respektataj.'
+        inclusivity: >
+            <strong>Inkluziveco</strong> – por ke parolante pri nekonata persono aŭ grupo ni ne supozu onian genron kaj
+            nenial eksludu iun ajn.
 
 pronouns:
     header: 'Pronomoj'
@@ -61,18 +70,19 @@ pronouns:
 sources:
     header: 'Fontoj'
     headerLong: 'Ekzemploj el kulturaj tekstoj'
-    headerLonger: 'Genroneŭtrala lingvo en kulturaj tekstoj'
-    subheader: 'Tekstkorpo de genroneŭtrala lingvo'
+    headerLonger: 'Genre neduuma kaj neŭtrala lingvo en kulturo'
+    subheader: 'Tekstaro de genre neduuma kaj neŭtrala lingvo'
     toc: 'Montri enhavtabelon'
     type:
         All: 'Ĉio'
         Book: 'Libroj'
         Article: 'Artikoloj'
+        Comics: 'Bildrakotnoj'
         Movie: 'Filmoj'
         Series: 'Serioj'
         Song: 'Muziko'
         Poetry: 'Poezio'
-        Game: 'Ludo'
+        Game: 'Videoludoj'
         Other: 'Alia'
     submit:
         header: 'Alsendi aldonindan ekzemplon'
@@ -96,7 +106,6 @@ sources:
     otherVersions: 'En aliaj lingvoj'
     referenced: 'Ekzemploj de uzo'
 
-
 # <Maybe not as necessary for Esperanto? Profession names are usually neutral by default>
 #    -> still, the masc/”neutral” -o vs. fem -ino is very androcentric… IMO we should put there a summary of https://en.wikipedia.org/wiki/Gender_reform_in_Esperanto, promote less androcentric options, and show a few examples
 #    -> like, even the word for “woman”, “virino” is literally “a female man” (my random rant: https://twitter.com/AvrisIT/status/1431239864230498310)
@@ -109,16 +118,14 @@ nouns:
         - >
             Inkluziveco kaj genra neŭtraleco temas ne nur pri respektado de oniaj pronomoj. Temas ankaŭ pri parolado pri
             onia ofico, pozicio, rilato ktp. ne supozante onian genron. Ne ĉiu gesinjoro estas “sinjoro”. Ne ĉiu spozo
-            estas «edz(iĉ)o» aŭ «edzino».
-            - >
-            Uzu neŭtalajn formojn referante al personoj, kies genro ne estas konata, al grupoj de personoj havantaj
-            diversajn genrojn kaj al genre neduumaj homoj, kiuj tiajn formojn preferas. Krom tio en Esperanto neoficiale
-            ekzistas formoj nur por la lasta grupo.
-        - 'Ĉi-sube estas vortaro de atentinndaj vortoj. Vi povas kontribui al ĝi aldonante viajn sugestojn.'
+            estas «edz(iĉ)o» aŭ «edzino». Uzu neŭtalajn formojn parolante pri personoj, kies genro ne estas konata, al
+            grupoj de personoj havantaj diversajn genrojn kaj al genre neduumaj homoj, kiuj tiajn formojn preferas. Krom
+            tio en Esperanto neoficiale ekzistas formoj nur por la lasta grupo.
+        - 'Ĉi-sube estas vortaro de atentindaj vortoj. Vi povas kontribui al ĝi aldonante viajn sugestojn.'
         - >
             Memoru, ke la vortaro havas nur ideojn kaj proponojn. Ne ĉiuj prezantataj sube formoj havos sencon en ĉiu
-            kunteksto. Ne ĉiuj el ili estas vere neŭtralaj (tamen povas esti uzataj de iuj neduumuloj por esprimi sin ekster
-            la genra duumeco) kaj ne ĉiuj povas esti uzataj por ĉiu genre neduuma persono. Simple demadu, kiel oni
+            kunteksto. Ne ĉiuj el ili estas vere neŭtralaj (tamen povas esti uzataj de iuj neduumuloj por esprimi sin
+            ekster la genra duumeco) kaj ne ĉiuj povas esti uzataj por ĉiu genre neduuma persono. Simple demadu, kiel oni
             preferas esti priparolataj.
     template:
         header: 'Uzi ŝablonon'
@@ -129,7 +136,7 @@ nouns:
 
     submit:
         actionLong: 'Proponi la vorton'
-        moderation: 'Proponoj devas esti aprobitaj antaŭ publikiĝo'
+        moderation: 'Proponoj devas esti aprobitaj antaŭ publikigo'
         action: 'Proponi'
 
     masculine: 'maskla'
@@ -145,6 +152,9 @@ nouns:
     pluralShort: 'plur.'
 
     image: 'Bildo'
+
+terminology:
+    header: 'Terminaro'
 
 faq:
     header: 'Oftaj demandoj'
@@ -231,26 +241,23 @@ faq:
                     You can also read some {https://scholar.google.com/scholar?hl=en&q=neopronouns=academic papers}
                     on neopronouns.
         bio:
-            question: 'Why should I put my pronouns in bio on social media?'
+            question: 'Kial mi metu miajn pronomojn en priskribojn de miaj sociretejaj profiloj?'
             answer:
                 - >
-                    If you're cis (= not trans) and you use “{/he=he}” or “{/she=she}” matching your gender,
-                    you might think that your pronouns are <em>obvious</em>.
-                    And yeah, maybe that's true – as long as your name is mentioned in the profile (and is traditionally male of female)
-                    or if you have your picture as avatar.
-                    Many people don't – so it's hard to guess how they want to be called.
+                    Se vi estas cisgenra (= ne transgenra) kaj uzas “{/li=li}” aŭ “{/ŝi=ŝi}”, vi eble pensas, ke via
+                    genro estas <em>evindenta</em>. Kaj tio ja povas esti vero, se via tradicie maskla aŭ femala nomo
+                    estas menciita en la profilo aŭ se via vizaĝo estas en la profilbildo. Tamen ofte ne estas tiel kaj
+                    estas malfacile diveni, kiel oni volas esti nomata.
                 - >
-                    But it's mostly about something more than that: your pronouns might be “obvious”,
-                    but there are people whose pronouns are not.
-                    They want to be addressed correctly, whether or not they “pass” as their gender,
-                    whether or not they have transitioned (or if they want to transition at all).
-                    Nonbinary people usually “don't look nonbinary”, we don't owe anyone androgyny.
+                    Tamen temas pri io pli: via genro povas ŝajni <em>evindenta</em>, sed estas homoj kies genroj ne
+                    estas evidentaj. Ili volas esti ĝuste priparolataj malgraŭ tio, ĉu laŭ aliuloj ili aspektas kiel sia
+                    genro aŭ ne kaj malgraŭ tio, ĉu ili havis (aŭ eĉ volas havi) genran transiron. Plej multaj neduumuloj
+                    ne <em>daspektas neduumece</em>”, ni ne devigu iun ajn esti androgina.
                 - >
-                    Sharing our pronouns is very important for trans, nonbinary and gender nonconforming people.
-                    Alas, it also exposes and singles us out.
-                    But if cis people do the same, it means the world for us.
-                    It makes us feel more comfortable, safe and welcome
-                    {https://avris.it/blog/why-everyone-should-have-pronouns-in-their-bio=(more reasons here).}
+                    Kunhavigado de pronomoj estas tre grava al transuloj. Bedaŭrinde, tio tre distingas nin de aliaj
+                    uzantoj. Tial ni treege aprezus, se cisuloj komencus fari la samon. Tiel ni sentus pli sekuraj kaj
+                    bonvenaj. {https://avris.it/blog/why-everyone-should-have-pronouns-in-their-bio=Legu pri pli da
+                    kialoj (angla kaj pole).}
         change:
             question: 'Ĉu mi povas ŝanĝi miajn pronomojn?'
             answer:
@@ -259,7 +266,7 @@ faq:
                     iu malkovras parton de sia identeco, komencas malŝati sian nomon, trovas la etikedon kiu bone
                     priskribas rin ktp..?
         get-used-to:
-            question: 'Is it strange that I can''t get used to <em>my own</em> new pronouns?'
+            question: 'Ĉu estas strange, ke mi ne povas alkutimiĝi al <u>miaj propraj</u> novaj pronomoj?'
             answer:
                 - >
                     Not at all! After many years of using pronouns congruent with one's gender assigned at birth
@@ -269,25 +276,27 @@ faq:
                     Your gender won't drastically change just because you got confused once when someone called you “them”.
                     Don't worry. Experiment. See what fits you best.
         preferred-pronouns:
-            question: 'Why shouldn''t I say “preferred pronouns”?'
+            question: 'Kial mi ne diru «preferataj pronomoj»?'
             answer:
                 - >
-                    Because this phrase suggests that someone's pronouns are just a whim.
-                    If someone just “prefers” to be called she, he won't _really_ feel bad, if I call him a “he”, right?
-                    They look like a guy, after all, so it's gonna be easier for me!
+                    Ĉar tio sugestas, ke ies pronomoj estas nur ties kaprico. Se iu nur <em>preferas,/em> esti nomata
+                    «ŝi», tiu ne vere malbonsentus, se mi nomus lin «li», ĉu ne?
                 - >
-                    No! It's our pronouns. Not our “preferred pronouns”. It's our names, not our “preferred names”.
-                    If you care about your trans and nonbinary friends and loved ones, then call them the right way.
+                    Ne! Ili estas niaj pronomoj kaj ne «perefataj pronomoj » same kiel niaj nomoj ne estas nur
+                    «preferataj nomoj». Se vi zorgas pri viaj transgenraj kaj neduumaj amikoj kaj amatoj, nomu ilin
+                    ĝuste.
         gender-pronouns:
-            question: 'Why shouldn''t I say “gender pronouns”?'
+            question: 'Kial mi ne diru «genraj pronomoj»?'
             answer:
                 - >
-                    Because gender ≠ pronouns. Pronouns are just grammar.
-                    Neduumuloj povas uzi duumajn pronomojn, iuj lesboj uzas {/li=“li”} pro kulturaj kialoj, ktp.
-                - >
-                    Simply say “pronouns”.
+                    Because gender ≠ pronouns. Pronouns are just grammar. Neduumuloj povas uzi duumajn pronomojn, iuj
+                    lesboj uzas {/li=“li”} pro kulturaj kialoj, ktp.
+                - |
+                    Ĉar genro ≠ pronomoj. Pronomoj estas gramatika afero. Neduumuloj povas uzi duumajn pronomojn, iuj lesbianoj uzas “li” pro kulturaj kialoj ktp.
+
+                    Diru simple «pronomoj» aŭ genraj «pronomoj».
         flags:
-            question: 'Can you add this flag? Can you remove that flag?'
+            question: 'Ĉu vi povus aldoni ĉi tiun flagon? Ĉu vi povus forigi tiun flagon?'
             answer:
                 - >
                     No.
@@ -317,7 +326,7 @@ faq:
                     If your flag is missing, just upload it
                     (it will be marked as user-generated to mitigate vandalism).
         custom-pronouns:
-            question: 'My pronouns aren''t listed'
+            question: 'Miaj pronomoj ne estas enlistigitaj'
             answer:
                 - >
                     There's a generator on the homepage, you can use it to create a link to any pronoun set you like.
@@ -335,6 +344,7 @@ links:
 people: ~
 
 contact:
+    header: 'Kontakto'
     authors: 'Aŭtoroj de la retejo'
     groups:
         all: ''
@@ -350,8 +360,8 @@ contact:
         members: 'Nunaj membroj'
         blog: 'Blogo'
     language: >
-        Ni estas internacia teamo - la homoj kiuj kreis specifan lingvoversion eble ne estas la samaj homoj, kiuj legos
-        vian mesaĝon. Do, se eble, ni dankus se vi kontaktis nin <strong>angle aŭ pola.
+        Ni estas internacia teamo – la homoj kiuj kreis specifan lingvoversion eble ne estas la samaj homoj, kiuj legos
+        vian mesaĝon. Do, se eblas, ni estus dankemaj se vi kontaktus nin en <strong>la angla aŭ la pola</strong>.
     contribute:
         header: 'Kontribuu'
         intro: >
@@ -444,6 +454,7 @@ crud:
     filterLong: 'Filter the list…'
     search: 'Serĉi…'
     author: 'Aldonita de'
+    download: 'Elŝuti'
 
 footer:
     license: >
@@ -462,7 +473,7 @@ footer:
         keys:
             users: 'Registritaj uzantoj'
             cards: 'Kartoj'
-            visitors: 'Unikaj vizitantoj'
+            visitors: 'Unuopaj vizitanoj'
             pageviews: 'Paĝvidoj'
             realTimeVisitors: 'Nun enrete'
         month: 'monato'
@@ -492,6 +503,10 @@ quotation:
     end: '”'
     colon: ':'
 
+localise:
+    long: 'Ĉu vi ŝatus krei novan lingvan version? Bonege! Bonvolu legi'
+    longLink: 'ĉi tiun anglalingvan gvidilon!'
+
 images:
     upload:
         instructionShort: 'Alŝutu'
@@ -501,6 +516,7 @@ error:
 
 mode:
     light: 'Hela etoso'
+    automatic: 'Aŭtomata'
     dark: 'Malhela etoso'
 
 translationMode:
@@ -592,6 +608,7 @@ flags:
     Xenogender: 'Xenogénero'
 
 calendar:
+    header: 'Kalendaro'
     events:
         mspec_lesbian_day: 'Spektro de multobla-altiro lesbaninx tago de videbleco kaj konscio'
         mspec_lesbian_week: 'Spektro de multobla-altiro lesbaninx semajno de videbleco kaj konscio '
@@ -604,3 +621,6 @@ supportBanners:
         link: '{https://supportukrainenow.org=Jen kiel vi povas apogi ĝin.}'
     gaza:
         header: 'Ni kondamnas militkrimojn de Izraelo en Gazao.'
+        link: >
+            {https://www.humanrightscareers.com/issues/charities-helping-civilians-in-palestine/=Jen listo de fidindaj
+            karitataj organizaĵoj, kiujn vi povas subteni.}

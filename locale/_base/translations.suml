@@ -59,6 +59,7 @@ home:
             <strong>Inclusivity</strong>
             – so that when we're referring to a person we don't know or a group of people,
             we don't assume their gender and don't exclude them for any reason.
+    million: 'We’re celebrating 1 million registered accounts! Thanks, y’all!'
 
 pronouns:
     header: 'Pronouns'
@@ -74,6 +75,12 @@ pronouns:
         button: 'Generate a link to interchangeable forms'
         header: 'Interchangeable forms'
         raw: 'interchangeable'
+    null:
+        button: 'Generate a link with a name or initial'
+        base: 'Name or initial'
+    emoji:
+        button: 'Generate a link with an emoji'
+        base: 'Emoji (remember to switch to the emoji keyboard of your device)'
     generated: 'Those pronouns have been created using a generator. The team of pronouns.page is not responsible for it.'
     any:
         header: 'Any pronouns'
@@ -369,7 +376,7 @@ faq:
                     Because gender ≠ pronouns. Pronouns are just grammar.
                     Nonbinary folks can use binary pronouns, some lesbians use {/he=he/him} for cultural reasons, etc.
                 - >
-                    Simply say “pronouns”.
+                    Simply say “pronouns” or “personal pronouns”.
         bigger-problems:
             question: 'Aren''t there bigger problems to solve? Shouldn''t we focus on world hunger instead of some pronouns?'
             answer:
@@ -807,6 +814,7 @@ profile:
         removeSelf:
             action: 'Remove yourself'
             confirm: 'Are you sure you want to remove your profile from @%username%''s circle?'
+        add: 'Add people to your circle'
     sensitive:
         header: 'Content warning'
         info: >

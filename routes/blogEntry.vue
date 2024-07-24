@@ -29,7 +29,7 @@
 <script lang="ts">
 import Vue from 'vue';
 import { head } from '../src/helpers.ts';
-import parseMarkdown from '../src/parseMarkdown.js';
+import parseMarkdown from '../src/parseMarkdown.ts';
 import Columnist from 'avris-columnist';
 
 export default Vue.extend({

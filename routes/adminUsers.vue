@@ -132,7 +132,7 @@
 <script>
 import { longtimeCookieSetting } from '../src/cookieSettings.ts';
 import { head } from '../src/helpers.ts';
-import { socialProviders } from '../src/socialProviders.js';
+import { socialProviders } from '../src/socialProviders.ts';
 
 export default {
     async asyncData({ app }) {

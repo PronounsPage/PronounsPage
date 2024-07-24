@@ -15,7 +15,7 @@
 <script lang="ts">
 import Vue from 'vue';
 import { head } from '../src/helpers.ts';
-import parseMarkdown from '../src/parseMarkdown.js';
+import parseMarkdown from '../src/parseMarkdown.ts';
 
 export default Vue.extend({
     async asyncData({ app }) {

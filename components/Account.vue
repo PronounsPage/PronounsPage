@@ -39,6 +39,7 @@
             pills
             showheaders
             navclass="mb-3 border-bottom-0"
+            anchors
         >
             <template #general-header>
                 <Icon v="user" />
@@ -95,7 +96,7 @@
                                 </p>
                             </div>
 
-                            <form :disabled="savingUsername" @submit.prevent="changeUsername">
+                            <form :inert="savingUsername" @submit.prevent="changeUsername">
                                 <h3 class="h6">
                                     <T>user.account.changeUsername.header</T>
                                 </h3>
@@ -125,7 +126,7 @@
 
                             <hr>
 
-                            <form :disabled="savingEmail" @submit.prevent="changeEmail">
+                            <form :inert="savingEmail" @submit.prevent="changeEmail">
                                 <h3 class="h6">
                                     <T>user.account.changeEmail.header</T>
                                 </h3>
@@ -260,6 +261,10 @@
             <template #circles>
                 <h5><T>profile.circles.yourMentions.header</T><T>quotation.colon</T></h5>
                 <CircleMentions />
+                <nuxt-link to="/editor#circle" class="btn btn-primary">
+                    <Icon v="user-plus" />
+                    <T>profile.circles.add</T>
+                </nuxt-link>
             </template>
 
             <template #backup-header>
@@ -286,7 +291,7 @@
 
 <script>
 import { longtimeCookieSetting } from '../src/cookieSettings.ts';
-import { socialProviders } from '../src/socialProviders.js';
+import { socialProviders } from '../src/socialProviders.ts';
 import { gravatar } from '../src/helpers.ts';
 import { mapState } from 'vuex';
 import { usernameRegex } from '../src/username.ts';

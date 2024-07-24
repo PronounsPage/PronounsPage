@@ -57,6 +57,7 @@ home:
             <strong>Inclusividad</strong>
             – para que cuando nos refiramos a una persona que no conocemos o a un grupo de gente
             no presupongamos su género y no les excluyamos por ninguna razón
+    million: '¡Estamos celebrando un millón de cuentas registradas! ¡Gracias a todes ustedes!'
 
 
 pronouns:
@@ -86,6 +87,12 @@ pronouns:
     grammarTable: 'Tabla'
     sentence: >
         Puedes modificar los links predeterminados para que la URL se lea como esta frase; por ejemplo:
+    null:
+        button: 'Generar un enlace con un nombre o una inicial'
+        base: 'Nombre o inicial'
+    emoji:
+        button: 'Generar un enlace con un emoji'
+        base: 'Emoji (recuerda cambiar al teclado de emojis en tu dispositivo)'
 
 sources:
     header: 'Fuentes'

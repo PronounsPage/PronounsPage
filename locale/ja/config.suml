@@ -26,7 +26,6 @@ pronouns:
         morphemes:
             base_pronoun: '#'
         examples: ['💫', '💙']
-        template: 'こちらの例をクリックして、URLの絵文字を自分の絵文字に置き換えるだけです！'
     mirror:
         route: 'ミラー'
         name: 'ミラープロナウン'

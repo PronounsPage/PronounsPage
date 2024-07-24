@@ -60,6 +60,7 @@ home:
             <strong>Inklusivität</strong>
             – dass wir keine Annahmen treffen über die Geschlechter von Personen,
             die wir nicht kennen, und sie dadurch ausschließen.
+    million: 'Wir feiern 1 Million registrierte Konten! Herzlichen Dank euch allen!'
 
 pronouns:
     header: 'Pronomen'
@@ -75,6 +76,12 @@ pronouns:
         button: 'Generiere einen Link zu austauschbaren Formen'
         header: 'Austauschbare Formen'
         raw: 'austauschbar'
+    null:
+        button: 'Generiere einen Link mit einem Namen oder einer Initiale'
+        base: 'Name oder Initiale'
+    emoji:
+        button: 'Generiere einen Link mit einem Emoji'
+        base: 'Emoji (wechsle zu der Emoji-Tastatur auf deinem Gerät)'
     generated: 'Diese Pronomen wurden mit Hilfe eines Generators erstellt. Das Team von pronouns.page ist nicht verantwortlich für diese.'
     any:
         header: 'Alle Pronomen/beliebige Pronomen'
@@ -736,6 +743,7 @@ profile:
         removeSelf:
             action: 'Entferne dich selber'
             confirm: 'Bist du sicher, dass du dein Profil von dem Umfeld von @%username% entfernen möchtest?'
+        add: 'Personen zu deinem Umfeld hinzufügen'
     timezone:
         header: 'Zeitzone'
         placeholder: 'Wähle deine Zeitzone'

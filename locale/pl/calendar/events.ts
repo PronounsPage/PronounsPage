@@ -108,9 +108,6 @@ export default [
     // new Event('{https://www.paradarownosci.pl/=Parada Równości w Warszawie} (Fundacja Wolontariat Równości)', 'LGBTQ', 6, dayYear(15, 2024), EventLevel.Day),
     // new Event('Parada Równości w Warszawie', 'LGBTQ', 6, dayYear(22, 2024), EventLevel.Day),
 
-    // potential duplicate:
-    new Event('{https://www.facebook.com/slubice.frankfurt.pride=Słubice-Frankfurt-PRIDE}', 'LGBTQ', 9, dayYear(14, 2024), EventLevel.Day),
-
     new Event('{https://dzientrans.pl/=Drugi Ogólnopolski Dzień Widoczności Osób Transpłciowych}', 'Transgender', 4, dayYear(13, 2024), EventLevel.Day),
 
     // --- dynamic date ---

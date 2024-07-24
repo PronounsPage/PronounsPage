@@ -144,8 +144,6 @@ pronouns:
             possessive_pronoun_pl_d: '#/[sxzß]$/i#’|#s'
             adverb_because: 'wegen #'
         examples: [':Andrea', ':A', ':S']
-        template: >
-            Öffne eines der Beispiele und ersetze einfach den Namen oder Initiale in der URL durch deinen eigenen.
         routes: ['name', 'initialen', 'keine-pronomen', 'vermeiden']
         ideas:
             -
@@ -238,7 +236,6 @@ pronouns:
             adverb_back_then: '#zeit'
             adverb_by: '#seits'
         examples: ['💫', '💙', '🦄']
-        template: 'Öffne eines der Beispiele und ersetze einfach das Emoji in der URL durch eines deiner Wahl.'
     mirror:
         route: 'spiegelpronomen'
         name: 'Spiegelpronomen / Mirror Pronouns'

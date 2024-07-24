@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, jest, test } from '@jest/globals';
-import { Translator } from '../src/translator.js';
+import { Translator } from '../src/translator.ts';
 import type { NullPronounsConfig } from '../locale/config.ts';
 
 import { configWithPronouns } from './fixtures/config.ts';
@@ -13,10 +13,10 @@ const translations = {
         },
     },
 };
-const translator = new Translator(translations, translations, []);
+const translator = new Translator(translations, translations, configWithPronouns);
 
 // workaround to be independent of the current selected locale
-jest.unstable_mockModule('../data/pronouns/morphemes.js', () => {
+jest.unstable_mockModule('../data/pronouns/morphemes.ts', () => {
     return {
         default: ['pronoun_subject', 'pronoun_object', 'possessive_determiner', 'possessive_pronoun', 'reflexive'],
     };
@@ -59,7 +59,6 @@ describe('when configured that emojiself pronouns are available', () => {
                 reflexive: '#self',
             },
             examples: ['💫', '💙'],
-            template: '…',
         };
     });
 
@@ -99,7 +98,6 @@ describe('when configured that null pronouns are available', () => {
             reflexive: '#self',
         },
         examples: [':S'],
-        template: '…',
     };
 
     beforeEach(() => {
@@ -129,7 +127,7 @@ describe('when configured that null pronouns are available', () => {
         ));
     });
     test('builds nothing if name too long', () => {
-        expect(buildPronoun(pronouns, ':Abcdefghijklmnopqrstuvwxyz', config, translator)).toBeNull();
+        expect(buildPronoun(pronouns, ':Abcdefghijklmnopqrstuvwxyz0123456', config, translator)).toBeNull();
     });
 
     describe('with conditional placeholders', () => {
