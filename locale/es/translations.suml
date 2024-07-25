@@ -789,6 +789,7 @@ profile:
             reportarte por acoso si tu decides agregar cosas negativas sobre ellxs. Si la conexión de tu círculo es
             mutua, este será marcado con [s:shield-check].
         relationship: 'Relación (p. ej. "pareja", "mejor amigx")'
+        add: 'Añade gente a tu círculo'
     backup:
         header: 'Copia de seguridad de tarjetas'
         headerShort: 'Copia'
