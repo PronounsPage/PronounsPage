@@ -44,6 +44,10 @@ router.get('/blog', handleErrorAsync(async (req, res) => {
                 [, date, authorsRaw] = content[1].match(/^<small>(\d\d\d\d-\d\d-\d\d) \| ([^|]*).*<\/small>$/)!;
                 authors = authorsRaw.split(',').map((a) => {
                     a = a.trim();
+                    const teamName = global.config.contact.team?.route;
+                    if (teamName && a.startsWith(teamName)) {
+                        return teamName;
+                    }
                     const m = a.match(/^\[([^\]]+)]/);
                     if (m) {
                         return m[1];
