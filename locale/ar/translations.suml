@@ -377,6 +377,8 @@ links:
     headerLong: 'الروابط الإضافية'
     recommended: 'نحن ننصح'
     blog: 'المدونة'
+    blogLatest: 'أحدث إدخالات المدونة'
+    blogFeed: 'التلقيم'
     mediaShort: 'وسائل الإعلام'
     media: 'موقعنا في وسائل الإعلام'
 
@@ -729,6 +731,7 @@ profile:
         removeSelf:
             action: 'إزالة نفسك'
             confirm: 'هل أنت متأكد من أنك تريد إزالة نفسك من دائرة %@username%؟'
+        add: 'إضافة أشخاص إلى الدائرة'
     sensitive:
         header: 'التحذير من المحتوى'
         info: >
