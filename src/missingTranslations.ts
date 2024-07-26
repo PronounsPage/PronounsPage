@@ -148,7 +148,7 @@ export function listMissingTranslations(
             return false;
         }
 
-        if (!config.blog && keyMatches('links.blogLatest')) {
+        if (!config.blog && keyMatches('links.blogLatest', 'links.blogFeed')) {
             return false;
         }
 

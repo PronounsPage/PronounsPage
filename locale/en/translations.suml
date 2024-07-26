@@ -595,6 +595,7 @@ links:
     blog: 'Blog'
     blogTOC: 'Table of contents'
     blogLatest: 'Latest blog entries'
+    blogFeed: 'Feed'
     mediaShort: 'Media'
     media: 'Pronouns.page in the media'
 

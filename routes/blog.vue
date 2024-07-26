@@ -7,8 +7,7 @@
             </span>
             <span>
                 <a href="/blog.atom" target="_blank" rel="noopener" class="btn btn-sm btn-outline-primary">
-                    <Icon v="rss" />
-                    Feed
+                    <T icon="rss">links.blogFeed</T>
                 </a>
             </span>
         </h2>
