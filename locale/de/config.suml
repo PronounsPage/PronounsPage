@@ -273,6 +273,7 @@ sources:
     mergePronouns:
         dey/denen/dem: 'dey'
         dey/denen/demm: 'dey'
+    extraTypes: ['name', 'initialen', 'keine-pronomen', 'vermeiden']
 
 nouns:
     enabled: true
