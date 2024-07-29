@@ -114,7 +114,11 @@ sources:
     header: 'Quellen'
     headerLong: 'Beispiele aus Kulturtexten'
     headerLonger: 'Geschlechtsneutrale Sprache in Kulturtexten'
-    subheader: 'Textkorpus der geschlechtsneutralen Sprache'
+    subheader: >
+        Textkorpus der geschlechtsneutralen Sprache.
+        Einige Beispiele sind mit Genehmigung von Illi Anna Heger
+        ({https://www.annaheger.de/darunterdarueber/=»they« Pronomen in Filmen/Serien übersetzen} und
+        {https://www.annaheger.de/pronomentexte/=Xier Pronomen in Texten, Serien, Filmen und Video Games}) übernommen.
     toc: 'Inhaltsverzeichnis anzeigen'
     type:
         All: 'Alle'
