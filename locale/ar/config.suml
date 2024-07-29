@@ -71,7 +71,7 @@ inclusive:
 
 terminology:
     enabled: true
-    published: false
+    published: true
     categories:
         - 'التوجه الجنسي'
         - 'التوجه الرومانسي'
