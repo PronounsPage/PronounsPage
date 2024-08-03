@@ -560,7 +560,4 @@ exports.randomFillSync = randomFillSync`],
             }
         },
     },
-    loadingIndicator: {
-        name: 'views/loading.html',
-    },
 });
