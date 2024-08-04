@@ -1,5 +1,5 @@
 <template>
-    <section v-show="products">
+    <section v-show="products.length > 0">
         <div ref="columnist" class="row columnist-wall">
             <div v-for="product in products" class="col-6 col-md-3 pb-3 columnist-column">
                 <a :href="product.onlineStoreUrl" target="_blank" rel="noopener" class="card hover-shadow text-decoration-none">
@@ -21,11 +21,14 @@
 
 <script>
 import Columnist from 'avris-columnist';
+import { shallowRef } from 'vue';
 
 export default {
-    data() {
+    setup() {
         return {
-            products: undefined,
+            // use shallowRef because the Spotify API returns some proxy itself which does not work well when
+            // Vue wraps it into another proxy
+            products: shallowRef([]),
         };
     },
     async mounted() {
