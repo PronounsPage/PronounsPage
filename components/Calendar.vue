@@ -75,10 +75,8 @@ export default defineComponent({
             return new Day(this.year.year, this.month, 1).dayOfWeek;
         },
     },
-    created() {
-        if (process.client) {
-            document.addEventListener('click', this.documentClicked);
-        }
+    mounted() {
+        document.addEventListener('click', this.documentClicked);
     },
     unmounted() {
         document.removeEventListener('click', this.documentClicked);

@@ -27,11 +27,9 @@ export default {
             shown: false,
         };
     },
-    created() {
-        if (process.client) {
-            this.updateShown();
-            window.addEventListener('scroll', this.updateShown);
-        }
+    mounted() {
+        this.updateShown();
+        window.addEventListener('scroll', this.updateShown);
     },
     unmounted() {
         document.removeEventListener('scroll', this.updateShown);

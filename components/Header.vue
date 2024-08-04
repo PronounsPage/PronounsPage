@@ -443,12 +443,10 @@ export default {
             return now >= start && now <= end;
         },
     },
-    created() {
-        if (process.client) {
-            document.addEventListener('click', this.documentClicked);
-            this.updateShown();
-            window.addEventListener('scroll', this.updateShown);
-        }
+    mounted() {
+        document.addEventListener('click', this.documentClicked);
+        this.updateShown();
+        window.addEventListener('scroll', this.updateShown);
     },
     unmounted() {
         document.removeEventListener('click', this.documentClicked);
