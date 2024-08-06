@@ -19,7 +19,7 @@
                 <Separator icon="heart" />
                 <Support />
                 <section>
-                    <Share :title="title" />
+                    <Share :title="title ?? undefined" />
                 </section>
             </div>
         </div>

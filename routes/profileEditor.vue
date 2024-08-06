@@ -352,7 +352,7 @@
                                 <T>profile.calendar.publicEvents.header</T><T>quotation.colon</T>
                             </p>
                             <PersonalCalendar
-                                :year="year"
+                                :year="year!"
                                 :events="formData.events"
                                 class="my-3"
                                 remove-button

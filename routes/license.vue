@@ -7,7 +7,7 @@
             <Support />
 
             <section>
-                <Share :title="title" />
+                <Share :title="title ?? undefined" />
             </section>
         </div>
     </Page>

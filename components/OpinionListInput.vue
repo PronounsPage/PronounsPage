@@ -49,16 +49,22 @@ import opinions from '../src/opinions.ts';
 export default {
     props: {
         modelValue: {},
-        prototype: { default: () => {
-            return { value: '', opinion: 'meh' };
-        } },
+        prototype: {
+            default: () => {
+                return { value: '', opinion: 'meh' };
+            },
+            type: Object,
+        },
         group: {},
         validation: {},
-        customOpinions: { default: () => {
-            return [];
-        } },
+        customOpinions: {
+            default: () => {
+                return [];
+            },
+            type: Array,
+        },
         maxlength: { default: 32 },
-        maxitems: { default: null },
+        maxitems: { default: null, type: Number },
     },
     emits: ['update:modelValue'],
     data() {

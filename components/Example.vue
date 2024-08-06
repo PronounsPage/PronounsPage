@@ -15,7 +15,7 @@
         </small>
         <Pronunciation
             v-if="pronunciation && pronoun.pronounceable && example.toPronunciationString(pronoun)"
-            :pronunciation="example.toPronunciationString(pronoun)"
+            :pronunciation="example.toPronunciationString(pronoun) as string"
         />
     </span>
 </template>

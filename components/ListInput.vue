@@ -79,7 +79,7 @@ export default {
     },
     props: {
         modelValue: {},
-        prototype: { default: '' },
+        prototype: { default: '', type: [String, Object] },
         group: {},
         readonly: { type: Boolean },
         maxlength: { default: 32, type: Number },

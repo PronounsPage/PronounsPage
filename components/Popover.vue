@@ -19,11 +19,10 @@
 </template>
 
 <script lang="ts">
-import type { PropType } from 'vue';
 import { arrow, autoUpdate, computePosition, flip, offset, shift, size } from '@floating-ui/dom';
 import { defineComponent } from 'vue';
-import type { CSSProperties } from 'vue/types/jsx';
 import type { ComputePositionReturn, Placement } from '@floating-ui/dom';
+import type { CSSProperties, PropType } from 'vue';
 
 const getDPR = (element: Element): number => {
     if (typeof window === 'undefined') {

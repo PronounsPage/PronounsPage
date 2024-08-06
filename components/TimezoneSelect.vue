@@ -53,7 +53,7 @@ interface Data {
 
 export default defineComponent({
     props: {
-        modelValue: { type: Object as PropType<Timezone> },
+        modelValue: { required: true, type: Object as PropType<Timezone | null> },
     },
     emits: ['update:modelValue'],
     setup() {
@@ -67,7 +67,7 @@ export default defineComponent({
     data(): Data {
         return {
             timezones: {},
-            timezone: this.modelValue?.tz,
+            timezone: this.modelValue?.tz ?? null,
             publishArea: !!this.modelValue?.area,
             publishLocation: !!this.modelValue?.loc,
         };

@@ -226,7 +226,7 @@ export class NepaliDay extends Day {
 }
 
 export class NepaliEvent extends Event {
-    getDays(year: number): Day[] {
+    override getDays(year: number): Day[] {
         if (this.daysMemoise === undefined) {
             // shouldn't happen, but somehow does, but only on prod?
             this.daysMemoise = {};

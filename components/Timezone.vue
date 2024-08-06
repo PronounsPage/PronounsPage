@@ -44,7 +44,7 @@ interface Data {
 
 export default defineComponent({
     props: {
-        value: { type: Object as PropType<Timezone> },
+        value: { required: true, type: Object as PropType<Timezone> },
         isStatic: { type: Boolean },
     },
     setup() {

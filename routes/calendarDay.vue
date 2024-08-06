@@ -25,7 +25,7 @@
                         <h3 class="text-center">
                             <T>calendar.months.{{ day.month }}</T>
                         </h3>
-                        <Calendar :year="year" :month="day.month" :mark="day" />
+                        <Calendar :year="year!" :month="day.month" :mark="day" />
                     </div>
                     <div class="calendar-events my-3">
                         <h3>

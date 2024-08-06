@@ -3,7 +3,7 @@ import type { RuntimeConfig } from 'nuxt/schema';
 import { defineStore } from 'pinia';
 import { buildDict, parseUserJwt } from '../src/helpers.ts';
 import type { Day } from '../src/calendar/helpers.ts';
-import type { User } from '../src/user.ts';
+import type { Account, User } from '../src/user.ts';
 import type { Translator } from '../src/translator';
 
 export interface RootState {
@@ -20,7 +20,7 @@ export interface RootState {
     translationChanges: Record<string, string>;
     adPlaceholdersVisible: boolean;
     reducedItems: boolean;
-    accounts: Record<string, string>;
+    accounts: Record<string, Account>;
     runtimeConfig: RuntimeConfig;
 }
 
@@ -51,7 +51,7 @@ export const useMainStore = defineStore('main', {
             }
 
             const publicKey = this.runtimeConfig.public.publicKey;
-            const user = parseUserJwt(token, publicKey, this.runtimeConfig.public.allLocalesUrls) as User | null;
+            const user = parseUserJwt(token, publicKey, this.runtimeConfig.public.allLocalesUrls);
 
             if (user && user.mfaRequired) {
                 this.preToken = token;
@@ -129,7 +129,7 @@ export const useMainStore = defineStore('main', {
         setReducedItems(value: boolean) {
             this.reducedItems = value;
         },
-        setAccounts(accounts: Record<string, string>) {
+        setAccounts(accounts: Record<string, Account>) {
             this.accounts = accounts;
         },
     },

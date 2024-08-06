@@ -116,7 +116,7 @@ export default {
         name: { default: 'images' },
         maxLength: { default: 24 },
         sizes: { default: 'all' },
-        maxitems: { default: null },
+        maxitems: { default: null, type: Number },
     },
     emits: ['update:modelValue'],
     setup() {

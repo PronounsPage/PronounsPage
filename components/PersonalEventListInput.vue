@@ -49,23 +49,31 @@
         <template #validation="s">
             <p v-if="validation(s.val)" class="small text-danger">
                 <Icon v="exclamation-triangle" />
-                <span class="ml-1">{{ $t(validation(s.val)) }}</span>
+                <span class="ml-1">{{ $t(validation(s.val)!) }}</span>
             </p>
         </template>
     </ListInput>
 </template>
 
-<script>
+<script lang="ts">
+import { defineComponent } from 'vue';
+import type { PropType } from 'vue';
+import type { CustomEvent } from '~/src/calendar/helpers.ts';
 
-export default {
+interface Data {
+    v: CustomEvent[],
+    maxDaysInMonths: Record<number, number>;
+}
+
+export default defineComponent({
     props: {
-        modelValue: { required: true, type: Array },
+        modelValue: { required: true, type: Array as PropType<CustomEvent[]> },
         group: {},
         readonly: { type: Boolean },
-        maxitems: { default: null },
+        maxitems: { default: null, type: Number },
     },
     emits: ['update:modelValue'],
-    data() {
+    data(): Data {
         return {
             v: this.modelValue,
             maxDaysInMonths: {
@@ -96,8 +104,7 @@ export default {
         prototype() {
             return { name: '', month: '', day: '', comment: '' };
         },
-
-        validation(v) {
+        validation(v: CustomEvent): string | null {
             if (JSON.stringify(v) === JSON.stringify(this.prototype())) {
                 return null;
             }
@@ -108,12 +115,12 @@ export default {
             if (!v.month || !v.day) {
                 return 'profile.calendar.customEvents.validation.missingDate';
             }
-            if (parseInt(v.day) < 1 || parseInt(v.day) > this.maxDaysInMonths[parseInt(v.month)]) {
+            if (v.day < 1 || v.day > this.maxDaysInMonths[v.month]) {
                 return 'profile.calendar.customEvents.validation.invalidDate';
             }
 
             return null;
         },
     },
-};
+});
 </script>

@@ -4,7 +4,6 @@ import _ from 'lodash';
 import jwt from 'jsonwebtoken';
 import * as Sentry from '@sentry/browser';
 import type { Request, Response, NextFunction } from 'express';
-import type { JwtPayload } from 'jsonwebtoken';
 import type { User } from './user.ts';
 import type { Database } from '../server/db.ts';
 
@@ -338,11 +337,11 @@ export const convertPronunciationStringToSsml = (pronunciationString: string): s
 };
 
 export class ImmutableArray<T> extends Array<T> {
-    map<U>(callbackFn: (value: T, index: number, array: T[]) => U): ImmutableArray<U> {
+    override map<U>(callbackFn: (value: T, index: number, array: T[]) => U): ImmutableArray<U> {
         return super.map(callbackFn) as ImmutableArray<U>;
     }
 
-    filter(predicate: (value: T, index: number, array: T[]) => unknown): ImmutableArray<T> {
+    override filter(predicate: (value: T, index: number, array: T[]) => unknown): ImmutableArray<T> {
         return super.filter(predicate) as ImmutableArray<T>;
     }
 
@@ -431,13 +430,17 @@ export const isValidLink = (url: string | URL): boolean => {
     }
 };
 
-export const parseUserJwt = (token: string, publicKey: string, allLocalesUrls: string[]): string | JwtPayload | null => {
+export const parseUserJwt = (token: string, publicKey: string, allLocalesUrls: string[]): User | null => {
     try {
-        return jwt.verify(token, publicKey, {
+        const parsed = jwt.verify(token, publicKey, {
             algorithms: ['RS256'],
             audience: allLocalesUrls,
             issuer: allLocalesUrls,
         });
+        if (typeof parsed === 'string') {
+            return null;
+        }
+        return parsed as User;
     } catch (error) {
         Sentry.captureException(error);
         return null;

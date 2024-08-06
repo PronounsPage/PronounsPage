@@ -56,7 +56,7 @@ export default {
         modelValue: {},
         group: {},
         readonly: { type: Boolean },
-        maxitems: { default: null },
+        maxitems: { default: null, type: Number },
     },
     emits: ['update:modelValue'],
     data() {

@@ -23,13 +23,13 @@ export default defineComponent({
         const { $translator: translator } = useNuxtApp();
         const route = useRoute();
         const config = useConfig();
-        const username = route.params.pathMatch;
+        const username = route.params.pathMatch as string;
         useSimpleHead({
             title: `@${username}`,
             banner: `api/banner/@${username}.png`,
         }, translator);
 
-        const { data: user } = await useFetch(`/api/profile/get/${encodeURIComponent(username)}?version=2&lprops[${config.locale}]=all`);
+        const { data: user } = await useFetch<any>(`/api/profile/get/${encodeURIComponent(username)}?version=2&lprops[${config.locale}]=all`);
 
         return {
             config,

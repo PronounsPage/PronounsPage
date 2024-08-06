@@ -1,9 +1,8 @@
-import type { JwtPayload } from 'jsonwebtoken';
 import { defineNuxtPlugin, useCookie, useRuntimeConfig } from 'nuxt/app';
 import type { Pinia } from 'pinia';
 import { isGrantedForUser, parseUserJwt } from '../src/helpers.ts';
 import { longtimeCookieSetting } from '../src/cookieSettings.ts';
-import type { User } from '../src/user.ts';
+import type { Account, User } from '../src/user.ts';
 import useConfig from '../composables/useConfig.ts';
 import { useMainStore } from '../store/index.ts';
 
@@ -38,18 +37,18 @@ export default defineNuxtPlugin((nuxtApp) => {
         ;
     };
 
-    const getAccounts = (fallback: string | null = null): Record<string, JwtPayload> => {
+    const getAccounts = (fallback: string | null = null): Record<string, Account> => {
         const tokens = (window.localStorage.getItem('account-tokens') || fallback || '').split('|').filter((x) => !!x);
-        const accounts: Record<string, JwtPayload> = {};
+        const accounts: Record<string, Account> = {};
         for (const token of tokens) {
             const account = parseUserJwt(token, runtimeConfig.public.publicKey, runtimeConfig.public.allLocalesUrls);
-            if (account !== null && typeof account !== 'string' && account.username && account.authenticated) {
+            if (account !== null && account.username && account.authenticated) {
                 accounts[account.username] = { token, account };
             }
         }
         return accounts;
     };
-    const saveAccounts = (accounts: Record<string, JwtPayload>): void => {
+    const saveAccounts = (accounts: Record<string, Account>): void => {
         store.setAccounts(accounts);
         window.localStorage.setItem('account-tokens', Object.values(accounts).map((x) => x.token)
             .join('|'));
@@ -65,8 +64,8 @@ export default defineNuxtPlugin((nuxtApp) => {
 
         store.setToken(token);
         if (token) {
-            const account = parseUserJwt(token, runtimeConfig.public.publicKey, runtimeConfig.public.allLocalesUrls) as JwtPayload;
-            if (account.username && account.authenticated) {
+            const account = parseUserJwt(token, runtimeConfig.public.publicKey, runtimeConfig.public.allLocalesUrls);
+            if (account !== null && account.username && account.authenticated) {
                 accounts[account.username] = { token, account };
             }
             tokenCookie.value = store.token;
