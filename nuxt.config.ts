@@ -8,11 +8,8 @@ import { nodePolyfills } from 'vite-plugin-node-polyfills';
 import replacePlugin from '@rollup/plugin-replace';
 import yamlPlugin from '@rollup/plugin-yaml';
 import { sentryVitePlugin } from '@sentry/vite-plugin';
-import type { IncomingMessage } from 'connect';
-import type { ServerResponse } from 'http';
 import { buildList } from './src/helpers.ts';
 import buildLocaleList from './src/buildLocaleList.ts';
-import formatError from './src/error.ts';
 import type { Config } from './locale/config.ts';
 import type { Translations } from './locale/translations.ts';
 import mdPlugin from './plugins/rollup/md.ts';
@@ -542,22 +539,6 @@ exports.randomFillSync = randomFillSync`],
             }
 
             routes.push({ name: 'all', path: '/:path(.*)', file: '~/routes/pronoun.vue' });
-        },
-        render: {
-            errorMiddleware(app) {
-                app.use((err: Error, req: IncomingMessage, res: ServerResponse, next: (err?: unknown) => void) => {
-                    if (err) {
-                        console.error(formatError(err, req));
-                    }
-                    next(err);
-                });
-            },
-        },
-        listen(_server, { port }) {
-            if (version) {
-                process.stderr.write(`[${new Date().toISOString()}] ` +
-                    `Listening on port ${port} with version ${version}\n`);
-            }
         },
     },
 });

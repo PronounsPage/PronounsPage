@@ -1,6 +1,7 @@
 import * as Sentry from '@sentry/node';
 import { H3Error } from 'h3';
 import { defineNitroPlugin, useRuntimeConfig } from 'nitropack/runtime';
+import formatError from '../../src/error.ts';
 
 export default defineNitroPlugin((nitroApp) => {
     const { public: { env, sentry } } = useRuntimeConfig();
@@ -16,7 +17,7 @@ export default defineNitroPlugin((nitroApp) => {
         attachStacktrace: true,
     });
 
-    nitroApp.hooks.hook('error', (error) => {
+    nitroApp.hooks.hook('error', (error, { event }) => {
         if (error instanceof H3Error) {
             if (error.statusCode === 404 || error.statusCode === 422) {
                 return;
@@ -24,6 +25,7 @@ export default defineNitroPlugin((nitroApp) => {
         }
 
         Sentry.captureException(error);
+        console.error(formatError(error, event?.node.req));
     });
 
     nitroApp.hooks.hookOnce('close', async () => {
