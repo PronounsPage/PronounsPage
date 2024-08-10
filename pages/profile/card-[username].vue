@@ -18,7 +18,6 @@ import useSimpleHead from '~/composables/useSimpleHead.ts';
 import useConfig from '~/composables/useConfig.ts';
 
 export default defineComponent({
-    layout: 'basic',
     async setup() {
         definePageMeta({
             translatedPaths: (config) => {
@@ -27,6 +26,7 @@ export default defineComponent({
                 }
                 return ['/card/@:username'];
             },
+            layout: 'basic',
         });
         const { $translator: translator } = useNuxtApp();
         const route = useRoute();

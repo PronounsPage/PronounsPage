@@ -66,9 +66,6 @@ import useConfig from '~/composables/useConfig.ts';
 import Page from '~/components/Page.vue';
 
 export default defineComponent({
-    layout({ route }) {
-        return route.query.layout === 'basic' ? 'basic' : 'default';
-    },
     setup() {
         definePageMeta({
             name: 'calendarDay',
@@ -78,6 +75,7 @@ export default defineComponent({
                 }
                 return [`/${encodeURIComponent(config.calendar.route)}/:year(\\d\\d\\d\\d)-:month(\\d\\d)-:day(\\d\\d)`];
             },
+            middleware: 'layout-from-query',
         });
 
         const { $translator: translator } = useNuxtApp();
