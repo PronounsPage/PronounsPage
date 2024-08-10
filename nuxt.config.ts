@@ -8,6 +8,7 @@ import { nodePolyfills } from 'vite-plugin-node-polyfills';
 import replacePlugin from '@rollup/plugin-replace';
 import yamlPlugin from '@rollup/plugin-yaml';
 import { sentryVitePlugin } from '@sentry/vite-plugin';
+import type { RouteMeta } from 'vue-router';
 import { buildList } from './src/helpers.ts';
 import buildLocaleList from './src/buildLocaleList.ts';
 import type { Config } from './locale/config.ts';
@@ -15,6 +16,17 @@ import type { Translations } from './locale/translations.ts';
 import mdPlugin from './plugins/rollup/md.ts';
 import sumlPlugin from './plugins/rollup/suml.ts';
 import tsvPlugin from './plugins/rollup/tsv.ts';
+
+interface TranslatedRoute {
+    paths: string[];
+    meta?: RouteMeta;
+}
+
+declare module 'nuxt/app' {
+    interface PageMeta {
+        translatedPaths?: (config: Config) => string[] | Record<string, TranslatedRoute>;
+    }
+}
 
 const config = loadSuml('config') as Config;
 const translations = loadSuml('translations') as Translations;
@@ -258,287 +270,14 @@ exports.randomFillSync = randomFillSync`],
     },
     hooks: {
         'pages:extend'(routes) {
-            if (config.pronouns.enabled) {
-                routes.push({
-                    path: `/${encodeURIComponent(config.pronouns.route)}`,
-                    file: '~/routes/pronouns.vue',
-                });
-            }
-
-            if (config.sources.enabled) {
-                routes.push({
-                    path: `/${encodeURIComponent(config.sources.route)}`,
-                    file: '~/routes/sources.vue',
-                });
-            }
-
             if (config.nouns.enabled) {
-                routes.push({
-                    path: `/${encodeURIComponent(config.nouns.route)}`,
-                    file: '~/routes/nouns.vue',
-                });
                 for (const subroute of config.nouns.subroutes || []) {
                     routes.push({
                         path: `/${encodeURIComponent(subroute)}`,
                         file: `~/data/nouns/${subroute}.vue`,
                     });
                 }
-                if (config.nouns.templates.enabled && config.nouns.templates.route) {
-                    routes.push({
-                        path: `/${encodeURIComponent(config.nouns.templates.route)}`,
-                        file: '~/routes/nounTemplates.vue',
-                    });
-                }
             }
-
-            if (config.inclusive.enabled) {
-                routes.push({
-                    path: `/${encodeURIComponent(config.inclusive.route)}`,
-                    file: '~/routes/inclusive.vue',
-                });
-            }
-            if (config.terminology.enabled) {
-                routes.push({
-                    path: `/${encodeURIComponent(config.terminology.route)}`,
-                    file: '~/routes/terminology.vue',
-                });
-            }
-
-            if (config.names.enabled) {
-                routes.push({
-                    path: `/${encodeURIComponent(config.names.route)}`,
-                    file: '~/routes/names.vue',
-                });
-            }
-
-            if (config.faq.enabled) {
-                routes.push({
-                    path: `/${encodeURIComponent(config.faq.route)}`,
-                    file: '~/routes/faq.vue',
-                });
-            }
-
-            if (config.links.enabled) {
-                routes.push({
-                    path: `/${encodeURIComponent(config.links.route)}`,
-                    file: '~/routes/links.vue',
-                });
-                if (config.links.academicRoute) {
-                    routes.push({
-                        path: `/${encodeURIComponent(config.links.academicRoute)}`,
-                        file: '~/routes/academic.vue',
-                    });
-                }
-                if (config.links.mediaRoute) {
-                    routes.push({
-                        path: `/${encodeURIComponent(config.links.mediaRoute)}`,
-                        file: '~/routes/media.vue',
-                    });
-                }
-                if (config.links.translinguisticsRoute) {
-                    routes.push({
-                        path: `/${encodeURIComponent(config.links.translinguisticsRoute)}`,
-                        file: '~/routes/translinguistics.vue',
-                    });
-                }
-            }
-
-            if (config.links.enabled && config.links.blog) {
-                routes.push({
-                    path: `/${encodeURIComponent(config.links.blogRoute)}`,
-                    file: '~/routes/blog.vue',
-                    name: 'blog',
-                });
-                routes.push({
-                    path: `/${encodeURIComponent(config.links.blogRoute)}/:slug`,
-                    file: '~/routes/blogEntry.vue',
-                    name: 'blogEntry',
-                });
-                if (config.blog && config.blog.shortcuts) {
-                    for (const shortcut in config.blog.shortcuts) {
-                        if (!config.blog.shortcuts.hasOwnProperty(shortcut)) {
-                            continue;
-                        }
-                        const slug = config.blog.shortcuts[shortcut];
-                        if ((config.blog.keepFullPath || []).includes(slug)) {
-                            continue;
-                        }
-                        routes.push({
-                            path: `/${encodeURIComponent(shortcut)}`,
-                            file: '~/routes/blogEntry.vue',
-                            meta: { slug },
-                            name: `blogEntryShortcut:${shortcut}`,
-                        });
-                    }
-                }
-            }
-
-            if (config.links.zine && config.links.zine.enabled) {
-                routes.push({
-                    path: `/${encodeURIComponent(config.links.zine.route)}`,
-                    file: '~/routes/zine.vue',
-                });
-            }
-
-            if (config.people.enabled) {
-                routes.push({
-                    path: `/${encodeURIComponent(config.people.route)}`,
-                    file: '~/routes/people.vue',
-                });
-            }
-
-            if (config.english.enabled) {
-                routes.push({
-                    path: `/${encodeURIComponent(config.english.route)}`,
-                    file: '~/routes/english.vue',
-                });
-            }
-
-            if (config.contact.enabled) {
-                routes.push({
-                    path: `/${encodeURIComponent(config.contact.route)}`,
-                    file: '~/routes/contact.vue',
-                });
-
-                if (config.contact.team.enabled) {
-                    routes.push({
-                        path: `/${encodeURIComponent(config.contact.team.route)}`,
-                        file: '~/routes/team.vue',
-                    });
-                }
-            }
-
-            if (config.census.enabled) {
-                routes.push({
-                    path: `/${encodeURIComponent(config.census.route)}`,
-                    file: '~/routes/census.vue',
-                });
-                routes.push({
-                    path: `/${encodeURIComponent(config.census.route)}/admin`,
-                    file: '~/routes/censusModeration.vue',
-                });
-            }
-
-            if (config.user.enabled) {
-                routes.push({
-                    path: `/${encodeURIComponent(config.user.route)}`,
-                    file: '~/routes/user.vue',
-                });
-                routes.push({
-                    path: `/${encodeURIComponent(config.user.termsRoute)}`,
-                    file: '~/routes/terms.vue',
-                });
-                routes.push({
-                    path: `/${encodeURIComponent(config.user.privacyRoute)}`,
-                    file: '~/routes/privacy.vue',
-                });
-            }
-            routes.push({ path: '/license', file: '~/routes/license.vue' });
-            routes.push({ path: '/design', file: '~/routes/design.vue' });
-
-            routes.push({ path: '/admin', file: '~/routes/admin.vue' });
-
-            routes.push({ path: '/admin/users', file: '~/routes/adminUsers.vue' });
-            routes.push({ path: '/admin/profiles', file: '~/routes/adminProfiles.vue' });
-            routes.push({
-                path: '/admin/audit-log/:username/:id',
-                file: '~/routes/adminAuditLog.vue',
-            });
-
-            routes.push({
-                path: '/admin/timesheets',
-                file: '~/routes/adminTimesheets.vue',
-            });
-            routes.push({
-                path: '/admin/timesheets/overview',
-                file: '~/routes/adminTimesheetsOverview.vue',
-            });
-
-            routes.push({
-                path: '/admin/moderation',
-                file: '~/routes/adminModeration.vue',
-            });
-            routes.push({
-                path: '/admin/abuse-reports',
-                file: '~/routes/adminAbuseReports.vue',
-            });
-            routes.push({
-                path: '/admin/pending-bans',
-                file: '~/routes/adminPendingBans.vue',
-            });
-
-            routes.push({
-                path: '/admin/translations/missing',
-                file: '~/routes/adminTranslationsMissing.vue',
-            });
-            routes.push({
-                path: '/admin/translations/awaiting',
-                file: '~/routes/adminTranslationsAwaiting.vue',
-            });
-
-            if (config.profile.enabled) {
-                routes.push({ path: '/u/:username', file: '~/routes/profile.vue' });
-                routes.push({ path: '/@:username', file: '~/routes/profile.vue' });
-                routes.push({ path: '/card/@:username', file: '~/routes/profileCard.vue' });
-                if (config.profile.editorEnabled) {
-                    routes.push({ path: '/editor', file: '~/routes/profileEditor.vue' });
-                }
-            }
-
-            if (config.pronouns.enabled) {
-                for (const prefix of [...config.pronouns?.sentence?.prefixes || [], config.pronouns?.prefix || '']) {
-                    routes.push({
-                        path: `${prefix}/${encodeURIComponent(config.pronouns.any)}`,
-                        file: '~/routes/any.vue',
-                    });
-                    routes.push({
-                        path: `${prefix}/${encodeURIComponent(config.pronouns.any)}::group`,
-                        file: '~/routes/any.vue',
-                    });
-                    if (config.pronouns.null && config.pronouns.null.routes) {
-                        for (const route of config.pronouns.null.routes) {
-                            routes.push({
-                                path: `${prefix}/${encodeURIComponent(route)}`,
-                                file: '~/routes/avoiding.vue',
-                            });
-                        }
-                    }
-                    if (config.pronouns.mirror) {
-                        routes.push({
-                            path: `${prefix}/${encodeURIComponent(config.pronouns.mirror.route)}`,
-                            file: '~/routes/mirror.vue',
-                        });
-                    }
-                }
-            }
-
-            if (config.calendar && config.calendar.enabled) {
-                routes.push({
-                    path: `/${encodeURIComponent(config.calendar.route)}`,
-                    file: '~/routes/calendar.vue',
-                });
-                routes.push({
-                    path: `/${encodeURIComponent(config.calendar.route)}/:year(\\d\\d\\d\\d)`,
-                    file: '~/routes/calendar.vue',
-                });
-                routes.push({
-                    path: `/${encodeURIComponent(config.calendar.route)}/:year(\\d\\d\\d\\d)-:month(\\d\\d)-:day(\\d\\d)`,
-                    file: '~/routes/calendarDay.vue',
-                });
-            }
-
-            if (config.workshops && config.workshops.enabled) {
-                routes.push({
-                    path: `/${encodeURIComponent(config.workshops.route)}`,
-                    file: '~/routes/workshops.vue',
-                });
-            }
-
-            if (config.api !== null) {
-                routes.push({ path: '/api', file: '~/routes/api.vue' });
-            }
-
-            routes.push({ name: 'all', path: '/:path(.*)', file: '~/routes/pronoun.vue' });
         },
     },
 });
