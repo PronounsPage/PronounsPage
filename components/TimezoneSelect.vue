@@ -5,7 +5,7 @@
                 <Icon v="location" />
                 <T>profile.timezone.detect</T>
             </button>
-            <AutocompleteSelect v-model="timezone" :options="timezones" />
+            <AutocompleteSelect v-model="timezone" :options="timezones" :placeholder="$t('profile.timezone.placeholder')"/>
             <button v-if="timezone" class="btn btn-outline-danger" type="button" @click="timezone = null">
                 <Icon v="times" />
             </button>

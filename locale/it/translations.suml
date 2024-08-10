@@ -128,7 +128,7 @@ sources:
         another: 'Inviane un altro'
         moderation: 'Il materiale  deve essere approvato prima della sua pubblicazione.'
         key: 'Chiave'
-        keyInfo: 'Identificativo per collegare fonti tra lingue diverse e collegarle con il dizionario'
+        keyInfo: 'Identificativo per collegare fonti tra lingue diverse e collegarle con il dizionario.'
         images: 'Immagini'
     otherVersions: 'In altre lingue'
     referenced: 'Esempi di utilizzo'

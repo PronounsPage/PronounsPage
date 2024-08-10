@@ -140,15 +140,16 @@
                 </div>
                 <div v-if="$isGranted('sources')" class="form-group">
                     <label for="key"><T>sources.submit.key</T></label>
-                    <input
+                    <AutocompleteSelect
                         id="key"
                         v-model="form.key"
-                        type="text"
-                        class="form-control"
                         maxlength="255"
-                    >
+                        :options="keys"
+                        freeform
+                    />
                     <p class="small text-muted">
                         <T>sources.submit.keyInfo</T>
+                        <T>sources.submit.keyInfoConvention</T>
                     </p>
                 </div>
                 <div v-if="form.base" class="alert alert-info">
@@ -199,6 +200,7 @@ interface Data {
     submitting: boolean;
     afterSubmit: boolean;
     pronounLibrary: PronounLibrary;
+    keys: Record<string, string>;
 }
 
 export default Vue.extend({
@@ -226,6 +228,8 @@ export default Vue.extend({
             afterSubmit: false,
 
             pronounLibrary,
+
+            keys: {},
         };
     },
     methods: {
@@ -273,6 +277,9 @@ export default Vue.extend({
             this.afterSubmit = false;
             this.$el.scrollIntoView();
         },
+    },
+    async mounted() {
+        this.keys = await this.$axios.$get('/sources/keys');
     },
 });
 </script>

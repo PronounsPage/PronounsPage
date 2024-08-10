@@ -101,7 +101,7 @@ sources:
         another: 'Alsendi pluan'
         moderation: 'Alsendaĵoj estas aprobendaj antaŭ ol publikigo.'
         key: 'Ŝlosilo'
-        keyInfo: 'Identigilo por ligi fontojn inter lingvoversiojn kaj ligado al la vortaro'
+        keyInfo: 'Identigilo por ligi fontojn inter lingvoversiojn kaj ligado al la vortaro.'
         images: 'Bildoj'
     otherVersions: 'En aliaj lingvoj'
     referenced: 'Ekzemploj de uzo'

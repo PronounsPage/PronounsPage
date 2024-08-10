@@ -174,4 +174,20 @@ router.post('/terms/remove/:id', handleErrorAsync(async (req, res) => {
     return res.json('ok');
 }));
 
+router.get('/terms/keys', handleErrorAsync(async (req, res) => {
+    const keys = await req.db.all<{key: string}>(SQL`
+        SELECT trim(key) AS key
+        FROM terms
+        WHERE key IS NOT NULL
+          AND deleted = 0
+          AND approved = 1
+        GROUP BY key
+        ORDER BY key
+    `);
+
+    return res.json(
+        Object.fromEntries(keys.map((k) => [k.key, k.key])),
+    );
+}));
+
 export default router;

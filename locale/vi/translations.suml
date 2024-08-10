@@ -128,7 +128,7 @@ sources:
         another: 'Gửi thêm'
         moderation: 'Các ví dụ sẽ phải được phê duyệt trước khi được thêm vào.'
         key: 'Mã định danh'
-        keyInfo: 'Mã định danh để liên kết các nguồn ở các phiên bản ngôn ngữ khác và liên kết với từ điển'
+        keyInfo: 'Mã định danh để liên kết các nguồn ở các phiên bản ngôn ngữ khác và liên kết với từ điển.'
         images: 'Ảnh'
         spoiler: 'Spoiler'
     otherVersions: 'Trong các ngôn ngữ khác'

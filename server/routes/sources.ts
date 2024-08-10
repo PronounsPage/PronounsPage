@@ -95,17 +95,6 @@ router.get('/sources', handleErrorAsync(async (req, res) => {
     return res.json(await linkOtherVersions(req, await req.db.all(sql)));
 }));
 
-router.get('/sources/:id', handleErrorAsync(async (req, res) => {
-    return res.json(await linkOtherVersions(req, await req.db.all(SQL`
-        SELECT s.*, u.username AS submitter FROM sources s
-        LEFT JOIN users u ON s.submitter_id = u.id
-        WHERE s.locale = ${global.config.locale}
-        AND s.deleted = 0
-        AND s.approved >= ${req.isGranted('sources') ? 0 : 1}
-        AND s.id = ${req.params.id}
-    `)));
-}));
-
 router.post('/sources/submit', handleErrorAsync(async (req, res) => {
     if (!req.user || !await req.isUserAllowedToPost()) {
         return res.status(401).json({ error: 'Unauthorised' });
@@ -174,6 +163,33 @@ router.post('/sources/remove/:id', handleErrorAsync(async (req, res) => {
     await auditLog(req, 'sources/removed', { id: req.params.id });
 
     return res.json('ok');
+}));
+
+router.get('/sources/keys', handleErrorAsync(async (req, res) => {
+    const keys = await req.db.all<{key: string}>(SQL`
+        SELECT trim(key) AS key
+        FROM sources
+        WHERE key IS NOT NULL
+          AND deleted = 0
+          AND approved = 1
+        GROUP BY key
+        ORDER BY key
+    `);
+
+    return res.json(
+        Object.fromEntries(keys.map((k) => [k.key, k.key])),
+    );
+}));
+
+router.get('/sources/:id', handleErrorAsync(async (req, res) => {
+    return res.json(await linkOtherVersions(req, await req.db.all(SQL`
+        SELECT s.*, u.username AS submitter FROM sources s
+        LEFT JOIN users u ON s.submitter_id = u.id
+        WHERE s.locale = ${global.config.locale}
+        AND s.deleted = 0
+        AND s.approved >= ${req.isGranted('sources') ? 0 : 1}
+        AND s.id = ${req.params.id}
+    `)));
 }));
 
 export default router;

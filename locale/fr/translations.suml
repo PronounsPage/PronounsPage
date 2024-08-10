@@ -118,7 +118,7 @@ sources:
         thanks: 'Merci de votre contribution !'
         another: 'Soumettre un autre exemple'
         moderation: 'Les soumissions devront être approuvées avant d’être publiées.'
-        keyInfo: 'Identifiant pour relier les sources entre les versions linguistiques et établir des liens avec le dictionnaire'
+        keyInfo: 'Identifiant pour relier les sources entre les versions linguistiques et établir des liens avec le dictionnaire.'
         images: 'Images'
         spoiler: 'Spoiler'
     otherVersions: 'Dans d’autres langues'

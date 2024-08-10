@@ -118,7 +118,7 @@ sources:
         another: '제출 더하기'
         moderation: '제출물은 먼저 승인받아야합니다.'
         key: '키'
-        keyInfo: '언어 버전 간 소스 연결 및 사전 연결 식별자'
+        keyInfo: '언어 버전 간 소스 연결 및 사전 연결 식별자.'
         images: '이미지'
         spoiler: '스포주의'
     otherVersions: '다른 언어'

@@ -53,9 +53,10 @@
             <div class="row">
                 <div class="col-12 col-lg-4">
                     <label for="key"><strong><T>sources.submit.key</T></strong></label>
-                    <input id="key" v-model="form.key" type="text" class="form-control" maxlength="255">
+                    <AutocompleteSelect v-model="form.key" :options="keys" maxlength="255" freeform/>
                     <p class="small text-muted">
                         <T>sources.submit.keyInfo</T>
+                        <T>sources.submit.keyInfoConvention</T>
                     </p>
                 </div>
                 <div class="col-12 col-lg-4">
@@ -122,6 +123,7 @@ interface Data {
     };
     submitting: boolean;
     afterSubmit: boolean;
+    keys: Record<string, string>,
 }
 
 export default Vue.extend({
@@ -139,6 +141,7 @@ export default Vue.extend({
             },
             submitting: false,
             afterSubmit: false,
+            keys: {},
         };
     },
     methods: {
@@ -176,6 +179,9 @@ export default Vue.extend({
             this.afterSubmit = false;
             this.$el.scrollIntoView();
         },
+    },
+    async mounted() {
+        this.keys = await this.$axios.$get('/terms/keys');
     },
 });
 </script>

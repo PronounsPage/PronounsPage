@@ -5,7 +5,7 @@
             v-model="filter"
             type="text"
             class="form-control"
-            :placeholder="$t('profile.timezone.placeholder')"
+            v-bind="$attrs"
             @focus="show"
             @blur="hide"
             @keydown="filterKeydown"
@@ -26,9 +26,11 @@
 <script>
 
 export default {
+    inheritAttrs: false,
     props: {
         value: {},
         options: { required: true },
+        freeform: { type: Boolean }
     },
     data() {
         return {
@@ -47,6 +49,11 @@ export default {
             this.filter = this.options[this.value] || this.value;
             this.highlighted = -1;
         },
+        filter() {
+            if (this.freeform) {
+                this.$emit('input', this.filter);
+            }
+        }
     },
     methods: {
         select(option) {
