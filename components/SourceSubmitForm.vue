@@ -232,6 +232,9 @@ export default Vue.extend({
             keys: {},
         };
     },
+    async mounted() {
+        this.keys = await this.$axios.$get('/sources/keys');
+    },
     methods: {
         async submit(): Promise<void> {
             this.submitting = true;
@@ -277,9 +280,6 @@ export default Vue.extend({
             this.afterSubmit = false;
             this.$el.scrollIntoView();
         },
-    },
-    async mounted() {
-        this.keys = await this.$axios.$get('/sources/keys');
     },
 });
 </script>

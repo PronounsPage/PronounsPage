@@ -30,7 +30,7 @@ export default {
     props: {
         value: {},
         options: { required: true },
-        freeform: { type: Boolean }
+        freeform: { type: Boolean },
     },
     data() {
         return {
@@ -53,7 +53,7 @@ export default {
             if (this.freeform) {
                 this.$emit('input', this.filter);
             }
-        }
+        },
     },
     methods: {
         select(option) {

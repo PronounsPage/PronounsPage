@@ -166,7 +166,7 @@ router.post('/sources/remove/:id', handleErrorAsync(async (req, res) => {
 }));
 
 router.get('/sources/keys', handleErrorAsync(async (req, res) => {
-    const keys = await req.db.all<{key: string}>(SQL`
+    const keys = await req.db.all<{ key: string }>(SQL`
         SELECT trim(key) AS key
         FROM sources
         WHERE key IS NOT NULL

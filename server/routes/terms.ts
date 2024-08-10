@@ -175,7 +175,7 @@ router.post('/terms/remove/:id', handleErrorAsync(async (req, res) => {
 }));
 
 router.get('/terms/keys', handleErrorAsync(async (req, res) => {
-    const keys = await req.db.all<{key: string}>(SQL`
+    const keys = await req.db.all<{ key: string }>(SQL`
         SELECT trim(key) AS key
         FROM terms
         WHERE key IS NOT NULL

@@ -53,7 +53,7 @@
             <div class="row">
                 <div class="col-12 col-lg-4">
                     <label for="key"><strong><T>sources.submit.key</T></strong></label>
-                    <AutocompleteSelect v-model="form.key" :options="keys" maxlength="255" freeform/>
+                    <AutocompleteSelect v-model="form.key" :options="keys" maxlength="255" freeform />
                     <p class="small text-muted">
                         <T>sources.submit.keyInfo</T>
                         <T>sources.submit.keyInfoConvention</T>
@@ -144,6 +144,9 @@ export default Vue.extend({
             keys: {},
         };
     },
+    async mounted() {
+        this.keys = await this.$axios.$get('/terms/keys');
+    },
     methods: {
         async submit(): Promise<void> {
             this.submitting = true;
@@ -179,9 +182,6 @@ export default Vue.extend({
             this.afterSubmit = false;
             this.$el.scrollIntoView();
         },
-    },
-    async mounted() {
-        this.keys = await this.$axios.$get('/terms/keys');
     },
 });
 </script>
