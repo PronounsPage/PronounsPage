@@ -34,6 +34,31 @@ const declensionPatterns: Record<string, DeclensionPattern> = {
             A_pl: 'meine besten Lehrys',
         }),
     },
+    'I-Formen': {
+        info: `
+            Verwendet u.a. in den Romanen „Hinter den Laboren“ und „Suizidalien“.
+        `,
+        declension: new NounDeclension({
+            N: 'das Arbeiti',
+            G: 'des Arbeitis',
+            D: 'dem Arbeiti',
+            A: 'das Arbeiti',
+            N_pl: 'die Arbeitis',
+            G_pl: 'der Arbeitis',
+            D_pl: 'den Arbeitis',
+            A_pl: 'die Arbeitis',
+        }),
+        extendedDeclension: new NounDeclension({
+            N: 'mein bestes Lehry',
+            G: 'meines besten Lehrys',
+            D: 'meinem besten Lehry',
+            A: 'mein bestes Lehry',
+            N_pl: 'meine besten Lehrys',
+            G_pl: 'meiner besten Lehrys',
+            D_pl: 'meinen besten Lehrys',
+            A_pl: 'meine besten Lehrys',
+        }),
+    },
     Inklusivum: {
         info: `
             Formen vorgestellt vom {https://geschlechtsneutral.net/=Verein für geschlechtsneutrales Deutsch}.<br/><br/>
