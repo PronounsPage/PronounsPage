@@ -152,6 +152,7 @@ sources:
         moderation: 'Einreichungen müssen erst genehmigt werden, bevor sie veröffentlicht werden.'
         key: 'Schlüssel'
         keyInfo: 'Kennzeichen, um Quellen zwischen Sprachversionen und dem Wörterbuch zu verbinden.'
+        keyInfoConvention: 'Idealerweise der kleingeschriebene, einfachste Begriff im Englischen.'
         images: 'Bilder'
         spoiler: 'Spoiler'
     otherVersions: 'In anderen Sprachen'
