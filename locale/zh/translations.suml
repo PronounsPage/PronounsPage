@@ -119,7 +119,7 @@ sources:
         another: '提交另一個'
         moderation: '提交的內容必須先獲得批准才能發布。'
         key: '鍵' # TODO
-        keyInfo: '用於在語言版本之間連接源並與字典連接的標誌符'
+        keyInfo: '用於在語言版本之間連接源並與字典連接的標誌符。'
         images: '意象'
         spoiler: '劇透內容'
     otherVersions: '在其他語言'

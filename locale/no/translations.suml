@@ -110,7 +110,7 @@ sources:
         another: 'Legg til en til'
         moderation: 'Bidrag må bli vurdert og godtatt før de blir lagt ut.'
         key: 'Nøkkel'
-        keyInfo: 'identifiserer for å linke kilder mellom språkversjoner og linker med ordboken'
+        keyInfo: 'identifiserer for å linke kilder mellom språkversjoner og linker med ordboken.'
         images: 'Bilder'
         spoiler: 'Sladd'
     otherVersions: 'På andre språk'

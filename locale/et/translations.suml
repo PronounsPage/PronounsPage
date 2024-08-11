@@ -100,7 +100,7 @@ sources:
         another: 'Esita veel üks'
         moderation: 'Esitatud viited kinnitatakse enne avaldamist moderaatori poolt.'
         key: 'Võti'
-        keyInfo: 'Identifikaator allikate sidumiseks keeleversioonide vahel ning sõnastikuga'
+        keyInfo: 'Identifikaator allikate sidumiseks keeleversioonide vahel ning sõnastikuga.'
         images: 'Pildid'
         spoiler: 'Spoiler'
     otherVersions: 'Teistes keeltes'

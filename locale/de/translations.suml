@@ -151,7 +151,7 @@ sources:
         another: 'Ein weiteres Beispiel einreichen'
         moderation: 'Einreichungen müssen erst genehmigt werden, bevor sie veröffentlicht werden.'
         key: 'Schlüssel'
-        keyInfo: 'Kennzeichen, um Quellen zwischen Sprachversionen und dem Wörterbuch zu verbinden'
+        keyInfo: 'Kennzeichen, um Quellen zwischen Sprachversionen und dem Wörterbuch zu verbinden.'
         images: 'Bilder'
         spoiler: 'Spoiler'
     otherVersions: 'In anderen Sprachen'

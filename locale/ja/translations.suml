@@ -101,7 +101,7 @@ sources:
         another: 'もう一つ送信'
         moderation: '承認されるまで投稿は公開されません。'
         key: 'キー'
-        keyInfo: '言語間、及び辞書とリンクするのための識別子'
+        keyInfo: '言語間、及び辞書とリンクするのための識別子。'
         images: '画像'
         spoiler: 'ネタバレ'
     otherVersions: '他の言語で'

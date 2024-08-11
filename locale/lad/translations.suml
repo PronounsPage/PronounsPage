@@ -117,7 +117,7 @@ sources:
         another: 'Embiar otruno'
         moderation: 'Los embios deven ser aseptados antes de ser publikados.'
         key: 'Yave'
-        keyInfo: 'Identifiador para atar manaderos entre versiones en varias linguas i atarlas kon el diksionaryo'
+        keyInfo: 'Identifiador para atar manaderos entre versiones en varias linguas i atarlas kon el diksionaryo.'
         images: 'Imajes'
         spoiler: 'Spoiler'
     otherVersions: 'En otras linguas'

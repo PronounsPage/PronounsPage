@@ -126,7 +126,7 @@ sources:
         another: 'Enviar outro'
         moderation: 'Os envios devem ser aprovados antes de serem publicados.'
         key: 'Chave'
-        keyInfo: 'Identificador para conectar fontes entre versões e conectar com dicionário'
+        keyInfo: 'Identificador para conectar fontes entre versões e conectar com dicionário.'
         images: 'Imagens'
         spoiler: 'Spoiler'
         fragmentsInfo: >

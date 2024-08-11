@@ -116,7 +116,7 @@ sources:
         another: 'Dien nog een voorbeeld in'
         moderation: 'Inzendingen zullen moeten worden goedgekeurd alvorens te worden gepubliceerd.'
         key: 'Sleutel'
-        keyInfo: 'Identifier om bronnen te linken tussen verschillende vertalingen van de website en om met het woordenboek te linken'
+        keyInfo: 'Identifier om bronnen te linken tussen verschillende vertalingen van de website en om met het woordenboek te linken.'
         images: 'Afbeeldingen'
         spoiler: 'Spoiler'
     otherVersions: 'In andere talen'

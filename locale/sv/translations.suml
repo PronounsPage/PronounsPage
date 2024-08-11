@@ -122,7 +122,7 @@ sources:
         another: 'Skicka in en till'
         moderation: 'Bidragen måste godkännas innan de publiceras.'
         key: 'Nyckel'
-        keyInfo: 'Identifierare för att länka källor mellan språkversioner och länka till ordbok'
+        keyInfo: 'Identifierare för att länka källor mellan språkversioner och länka till ordbok.'
         images: 'Bilder'
         spoiler: 'Spoiler' # Swedish just takes the word spoiler directly
     otherVersions: 'På andra språk'
