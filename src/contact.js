@@ -1,5 +1,10 @@
 export const contact = {
     all: {
+        discord_community: {
+            icon: 'b:discord',
+            url: 'https://discord.gg/nvrA4Gcxve',
+            headline: 'Community Discord',
+        },
         email_community: {
             icon: 'envelope',
             url: 'mailto:support@pronouns.page',

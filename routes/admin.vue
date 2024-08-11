@@ -115,7 +115,7 @@
                 <AdminDashboardCard
                     v-show="!filterAttention"
                     icon="b:discord"
-                    link="https://discord.gg/PNDumDjvnP"
+                    link="https://team-discord.pronouns.page"
                     header="Team Discord"
                 />
                 <AdminDashboardCard
