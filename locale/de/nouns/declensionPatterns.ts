@@ -36,10 +36,11 @@ const declensionPatterns: Record<string, DeclensionPattern> = {
     },
     'I-Formen': {
         info: `
-            Verwendet u.a. in den Romanen „Hinter den Laboren“ und „Suizidalien“.
             Entstanden in aktivistischen Kontexten. Ursprünglich ist {https://uebers-klima-reden.de/aktivisti/=das -i Suffix ein geschlechtsneutraler Pluralmarker},
             medial hat sich jedoch {https://uebers-klima-reden.de/aus-aktivisti-werden-aktivistis/=das -i Suffix als Singularmarker und -is als Pluralmarker}
-            entwickelt. Im Singular wird als Artikel das Neutrum verwendet.
+            entwickelt.<br><br>
+            Verwendet u.a. in den Romanen „Hinter den Laboren“ und „Suizidalien“.<br><br>
+            Im Singular wird als Artikel das Neutrum verwendet.
         `,
         declension: new NounDeclension({
             N: 'das Arbeiti',
