@@ -7,5 +7,10 @@ export default defineVitestConfig({
             include: ['plugins/**', 'server/**', 'src/**', 'store/**'],
             reporter: ['text', 'cobertura'],
         },
+        environmentOptions: {
+            nuxt: {
+                domEnvironment: 'jsdom',
+            },
+        },
     },
 });

@@ -1,7 +1,7 @@
 import './src/dotenv.ts';
 
 import { loadSuml } from './server/loader.ts';
-import fs from 'fs';
+import fs from 'node:fs';
 import path from 'path';
 import { defineNuxtConfig } from 'nuxt/config';
 import { nodePolyfills } from 'vite-plugin-node-polyfills';

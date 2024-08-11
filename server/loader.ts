@@ -1,4 +1,4 @@
-import fs from 'fs';
+import fs from 'node:fs';
 import Suml from 'suml';
 
 import { loadTsv as baseLoadTsv } from '../src/tsv.ts';
