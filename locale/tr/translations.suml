@@ -449,14 +449,16 @@ user:
         respond: 'Yanıt vermek istiyorsanız, bu e-postayı yanıtlamanız yeterlidir.'
     socialLookup: >
             Profilimin sosyal medya tanıtıcıları/tanımlayıcıları tarafından aranmasına izin ver
-        socialLookupWhy: >
-            (entegrasyonlar, discord botları, tarayıcı uzantıları vb. için kullanışlı)
-        accountSwitch:
-            add: 'Hesap ekle'
-            helper: >
-                Tek bir hesap altında her dil için bir kart oluşturabilirsin ve bu kartlar ortak @kullanıcı altında bağlantılıdır.
-                Ama birbirinden bağımsız birden fazla hesap oluşturabilirsin. Örnek olarak iş e-postanın altında bulunması için farklı, arkadaşların için farklı hesap oluşturabilirsin.
-                Eğer hesaplarını burda eklersen, aralarında hızlıca geçiş yapabilirsin
+    socialLookupWhy: >
+        (entegrasyonlar, discord botları, tarayıcı uzantıları vb. için kullanışlı)
+    accountSwitch:
+        add: 'Hesap ekle'
+        helper: >
+            Tek bir hesap altında her dil için bir kart oluşturabilirsin
+            ve bu kartlar ortak @kullanıcı altında bağlantılıdır.
+            Ama birbirinden bağımsız birden fazla hesap oluşturabilirsin.
+            Örnek olarak iş e-postanın altında bulunması için farklı, arkadaşların için farklı hesap oluşturabilirsin.
+            Eğer hesaplarını burda eklersen, aralarında hızlıca geçiş yapabilirsin
 
 profile:
     description: 'Açıklama'
