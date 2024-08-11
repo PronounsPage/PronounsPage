@@ -37,6 +37,9 @@ const declensionPatterns: Record<string, DeclensionPattern> = {
     'I-Formen': {
         info: `
             Verwendet u.a. in den Romanen „Hinter den Laboren“ und „Suizidalien“.
+            Entstanden in aktivistischen Kontexten. Ursprünglich ist {https://uebers-klima-reden.de/aktivisti/=das -i Suffix ein geschlechtsneutraler Pluralmarker},
+            medial hat sich jedoch {https://uebers-klima-reden.de/aus-aktivisti-werden-aktivistis/=das -i Suffix als Singularmarker und -is als Pluralmarker}
+            entwickelt. Im Singular wird als Artikel das Neutrum verwendet.
         `,
         declension: new NounDeclension({
             N: 'das Arbeiti',
@@ -49,14 +52,14 @@ const declensionPatterns: Record<string, DeclensionPattern> = {
             A_pl: 'die Arbeitis',
         }),
         extendedDeclension: new NounDeclension({
-            N: 'mein bestes Lehry',
-            G: 'meines besten Lehrys',
-            D: 'meinem besten Lehry',
-            A: 'mein bestes Lehry',
-            N_pl: 'meine besten Lehrys',
-            G_pl: 'meiner besten Lehrys',
-            D_pl: 'meinen besten Lehrys',
-            A_pl: 'meine besten Lehrys',
+            N: 'mein bestes Lehri',
+            G: 'meines besten Lehris',
+            D: 'meinem besten Lehri',
+            A: 'mein bestes Lehri',
+            N_pl: 'meine besten Lehris',
+            G_pl: 'meiner besten Lehris',
+            D_pl: 'meinen besten Lehris',
+            A_pl: 'meine besten Lehris',
         }),
     },
     Inklusivum: {
