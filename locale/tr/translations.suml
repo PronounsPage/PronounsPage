@@ -648,11 +648,11 @@ profile:
         calendar:
             header: 'Takvim'
             info:
-                 - >
+                - >
                     Bu kısımda kartında ve takvim uygulamanda gözükecek kendi takvmini oluşturabilirsin.
                 - >
-                Queer takviminde herkes tarafından kutlanan/​hatırlanan olayları seçebilir veya kendi kişisel queer kutlamalarınızı ekleyebilirsiniz:
-                dolaptan çıkma gününüz, HRT'ye başlamanız, adınızı değiştirmeniz, ilişkilerinizin yıl dönümü vb.
+                    Queer takviminde herkes tarafından kutlanan/​hatırlanan olayları seçebilir veya kendi kişisel queer kutlamalarınızı ekleyebilirsiniz:
+                    dolaptan çıkma gününüz, HRT'ye başlamanız, adınızı değiştirmeniz, ilişkilerinizin yıl dönümü vb.
         customEvents:
             header: 'Özel/​kişisel etkinlikler'
             disclaimer: 'Bu kart sahibi tarafından eklenen özel bir etkinlik.'
@@ -704,7 +704,7 @@ footer:
     sibling: 'Kardeş projeler'
     stats:
         header: 'İstatistikler'
-    overall: 'bütün dil versiyonları'
+        overall: 'bütün dil versiyonları'
         current: 'sadece bu versiyon'
         keys:
             users: 'Kayıtşı Üyeler'
