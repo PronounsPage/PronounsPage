@@ -506,7 +506,7 @@ profile:
     flagsInfo: 'Onur bayraklarınızı bu çerçeveye tutup bırakın.'
     flagsCustom: 'Kendi bayrağını yükle'
     flagsCustomWarning: 'Bu bayrak bir kullanıcı tarafından yüklenmiştir. pronouns.page takımı bundan sorumle değildir.'
-    flagAsterisk: 'Bu bir queer kimliği değil ama farklı türlerde queer olan insanlar için dahil ediyoruz (ör. düz trans insanlar).'
+    flagsAsterisk: 'Bu bir queer kimliği değil ama farklı türlerde queer olan insanlar için dahil ediyoruz (ör. düz trans insanlar).'
     flagsCustomForm:
         label: 'Bayrak adı'
         description: '(isteğe bağlı) Bayrağın kısa açıklaması'
@@ -609,13 +609,13 @@ profile:
             description: >
                 Seni çevresine eklemiş insanların listesi.
                 Eğer onları geri eklersen, bir onay işareti [s:shield-check] ikinizinde kartında belirecek
-            validation:
-                userNotFound: 'Bu kullanıcı bulunamadı'
-                required: 'İlişkiler kısmı zorunludur'
-            removeSelf:
-                action: 'Kendini kaldır'
-                confirm: 'Kendi profilini @%username% kullanıcısının çevresinden kaldırmak istediğine emin misin?'
-            add: 'Çevrene kişiler ekle'
+        validation:
+            userNotFound: 'Bu kullanıcı bulunamadı'
+            required: 'İlişkiler kısmı zorunludur'
+        removeSelf:
+            action: 'Kendini kaldır'
+            confirm: 'Kendi profilini @%username% kullanıcısının çevresinden kaldırmak istediğine emin misin?'
+        add: 'Çevrene kişiler ekle'
     example: '@örnek kart gör'
     share:
         customise: 'Linki özelleştir'
@@ -633,26 +633,26 @@ profile:
             success: 'Yedeklemen başarılı bir şekilde geri yüklendi! Sayfa şimdi yenilenecek'
         error:
             signature: 'Geçersiz imza, dosya bütünlüğü doğrulanamıyor'
-        markdown:
-            enable: 'İşaretleme sözdizimini kartında aç'
-            features: 'Tıklayarak desteklenen işaretleme sözdiminlerini göt'
-            examples:
-                - '**kalın** yazı'
-                - '_eğik_ yazı'
-                - '`kod` parçası'
-                - '~~üstü çizili~~ yazı'
-                - '==vurgulanmış== yazı'
-                - '^üst simge^'
-                - '~alt simge~'
-                - 'ters eğik çizgi kullanarak sözdiziminden \_kaç\_'
-        calendar:
-            header: 'Takvim'
-            info:
-                - >
-                    Bu kısımda kartında ve takvim uygulamanda gözükecek kendi takvmini oluşturabilirsin.
-                - >
-                    Queer takviminde herkes tarafından kutlanan/​hatırlanan olayları seçebilir veya kendi kişisel queer kutlamalarınızı ekleyebilirsiniz:
-                    dolaptan çıkma gününüz, HRT'ye başlamanız, adınızı değiştirmeniz, ilişkilerinizin yıl dönümü vb.
+    markdown:
+        enable: 'İşaretleme sözdizimini kartında aç'
+        features: 'Tıklayarak desteklenen işaretleme sözdiminlerini göt'
+        examples:
+            - '**kalın** yazı'
+            - '_eğik_ yazı'
+            - '`kod` parçası'
+            - '~~üstü çizili~~ yazı'
+            - '==vurgulanmış== yazı'
+            - '^üst simge^'
+            - '~alt simge~'
+            - 'ters eğik çizgi kullanarak sözdiziminden \_kaç\_'
+    calendar:
+        header: 'Takvim'
+        info:
+            - >
+                Bu kısımda kartında ve takvim uygulamanda gözükecek kendi takvmini oluşturabilirsin.
+            - >
+                Queer takviminde herkes tarafından kutlanan/​hatırlanan olayları seçebilir veya kendi kişisel queer kutlamalarınızı ekleyebilirsiniz:
+                dolaptan çıkma gününüz, HRT'ye başlamanız, adınızı değiştirmeniz, ilişkilerinizin yıl dönümü vb.
         customEvents:
             header: 'Özel/​kişisel etkinlikler'
             disclaimer: 'Bu kart sahibi tarafından eklenen özel bir etkinlik.'
@@ -764,16 +764,16 @@ terms:
                 veya herhangi bir sorumluluk üstlenmeksizin hesabınızı derhal feshedebilir veya askıya alabiliriz.
             inactivity: >
                 Bir kartı ve son 30 gündür aktifliği olmayan hesaplar kaldırılacak ve kullanıcı isimleri boşa çıkacaktır.
-            content:
-                header: 'İçerik'
-                ownership: >
-                    Hizmette yayınladığınız İçerik size aittir.
-                    Bunu yayınlayarak, bize söz konusu İçeriği herhangi bir şekilde
-                    kullanma, kopyalama, çoğaltma, işleme, uyarlama, değiştirme, yayınlama, iletme, görüntüleme ve dağıtma konusunda dünya çapında,
-                    telifsiz bir lisans vermiş olursunuz.
-                liability: >
-                    Hizmetin diğer kullanıcıları tarafından yayınlanan İçeriğin ve özellikle de
-                    harici web sitelerine verilen bağlantıların doğruluğunu veya güvenliğini onaylamıyor veya garanti etmiyoruz.
+        content:
+            header: 'İçerik'
+            ownership: >
+                Hizmette yayınladığınız İçerik size aittir.
+                Bunu yayınlayarak, bize söz konusu İçeriği herhangi bir şekilde
+                kullanma, kopyalama, çoğaltma, işleme, uyarlama, değiştirme, yayınlama, iletme, görüntüleme ve dağıtma konusunda dünya çapında,
+                telifsiz bir lisans vermiş olursunuz.
+            liability: >
+                Hizmetin diğer kullanıcıları tarafından yayınlanan İçeriğin ve özellikle de
+                harici web sitelerine verilen bağlantıların doğruluğunu veya güvenliğini onaylamıyor veya garanti etmiyoruz.
             violations: >
                 Aşağıdakiler dahil ancak bunlarla sınırlı olmamak üzere,
                 yasayı çiğneyebilecek veya sosyal normları ihlal edebilecek herhangi bir İçeriğin Hizmette yayınlanması yasaktır:
@@ -835,7 +835,7 @@ privacy:
             hesabınıza bağlı hiçbir ek özel veri Hizmet tarafından saklanmaz veya işlenmez.
         editRemoval: >
             Hizmette paylaştığın herhangi bir içeriği düzenleyebilir ya da kaldırabilirsin.
-        contant: >
+        contact: >
             Bize e-posta ile ulaştığın zaman yanıt vermek ve tamamlayıcı sorular sormak adına e-posta adresini saklıyoruz
         cookies: >
             Oturumunuzu açık tutmak ve tercihlerinizi kaydetmek için yalnızca birinci taraf çerezleri ve yerel depolamayı kullanırız.
@@ -857,28 +857,28 @@ privacy:
             Hataları ve performans sıkıntılarını gözlemlemek için <strong>Sentry</strong> kullanıyoruz.
             İletilen verilerin, ziyaret edilen URL'nin içinde yer almadığı sürece kullanıcı adınızla hiçbir ilişkisi yoktur
             ve IP'niz saklanmaz.
-        logsBackup: >
+        logsBackups: >
             Günlükler ve yedeklemeler 18 aydan uzun süre saklanmaz.
         gdpr: >
             Kişisel verileriniz GDPR tarafından korunmaktadır;
             bu, hakkınızda sakladığımız verileri görme, düzeltme, güncelleme ve kaldırma hakkına sahip olduğunuz anlamına gelir
-        consent:
-            header: 'Çerez onayı'
-            required:
-                header: 'Gerekli çerezler'
-                description: >
-                    Tercihlerinizi kaydetmek için çerezler ve yerel depolama kullanıyoruz (örn. karanlık mod) ve
-                    kendi çerezlerini saklayabilen gizlilik dostu üçüncü taraf araçları (Cloudflare Turnstile, Plausible) kullanıyoruz.
-                details: 'Daha fazlasını {/privacy=Gizlilik Politikasında} okuyabilirsin.'
-            optional:
-                header: 'İsteğe bağlı çerezler'
-                description: >
-                    Projeyi finanse etmek için reklamlar gösteriyoruz.
-                    İstatistik toplamak ve reklamları kişiselleştirmek amacıyla ilgili üçüncü tarafların hakkınızda bilgi saklamasını kabul edebilirsiniz.
-                details: 'Ezoic''in {https://g.ezoic.net/privacy/pronouns.page=Gizlilik Politikasında} daha fazlasını okuyabilirsin.'
-            accept: 'Kabul et'
-            reject: 'Reddet'
-            revoke: 'Kişiselleştirilmiş reklam iznini iptal edin'
+    consent:
+        header: 'Çerez onayı'
+        required:
+            header: 'Gerekli çerezler'
+            description: >
+                Tercihlerinizi kaydetmek için çerezler ve yerel depolama kullanıyoruz (örn. karanlık mod) ve
+                kendi çerezlerini saklayabilen gizlilik dostu üçüncü taraf araçları (Cloudflare Turnstile, Plausible) kullanıyoruz.
+            details: 'Daha fazlasını {/privacy=Gizlilik Politikasında} okuyabilirsin.'
+        optional:
+            header: 'İsteğe bağlı çerezler'
+            description: >
+                Projeyi finanse etmek için reklamlar gösteriyoruz.
+                İstatistik toplamak ve reklamları kişiselleştirmek amacıyla ilgili üçüncü tarafların hakkınızda bilgi saklamasını kabul edebilirsiniz.
+            details: 'Ezoic''in {https://g.ezoic.net/privacy/pronouns.page=Gizlilik Politikasında} daha fazlasını okuyabilirsin.'
+        accept: 'Kabul et'
+        reject: 'Reddet'
+        revoke: 'Kişiselleştirilmiş reklam iznini iptal edin'
 
 admin:
     # header: 'Admin Paneli'
@@ -1142,7 +1142,7 @@ calendar:
         world_sexual_health_day: 'Dünya Cinsel Sağlık Günü'
         aids_vaccine_day: 'Dünya AIDS Aşısı Günü'
         queer_youth_day: 'Queer Gençlik Günü'
-        ominsexual_day: 'Omniseksüel Görünürlük Günü'
+        omnisexual_day: 'Omniseksüel Görünürlük Günü'
         unlabeled_day: 'Etiketsiz Farkındalık Günü'
         trans_youth_day: 'Trans Genç ve Çocuk Farkındalık Günü'
         hiv_long_term_survivors_day: 'HIV Uzun Süreli Hayatta Kalanlar İçin Farkındalık Günü'
