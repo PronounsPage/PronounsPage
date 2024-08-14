@@ -1,6 +1,8 @@
 import * as Sentry from '@sentry/node';
 
-import '../src/dotenv.ts';
+import dotenv from './dotenv.ts';
+
+dotenv();
 
 Sentry.init({
     dsn: process.env.SENTRY_DSN,

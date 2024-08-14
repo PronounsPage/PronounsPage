@@ -1,5 +1,4 @@
-import './src/dotenv.ts';
-
+import dotenv from './server/dotenv.ts';
 import { loadSuml } from './server/loader.ts';
 import fs from 'node:fs';
 import path from 'path';
@@ -9,8 +8,6 @@ import replacePlugin from '@rollup/plugin-replace';
 import yamlPlugin from '@rollup/plugin-yaml';
 import { sentryVitePlugin } from '@sentry/vite-plugin';
 import type { RouteMeta } from 'vue-router';
-import { buildList } from './src/helpers.ts';
-import buildLocaleList from './src/buildLocaleList.ts';
 import type { Config } from './locale/config.ts';
 import type { Translations } from './locale/translations.ts';
 import mdPlugin from './plugins/rollup/md.ts';
@@ -28,11 +25,12 @@ declare module 'nuxt/app' {
     }
 }
 
+dotenv();
+
 const config = loadSuml('config') as Config;
 const translations = loadSuml('translations') as Translations;
 
 const locale = config.locale;
-const locales = buildLocaleList(locale);
 const title = translations.title;
 const description = translations.description;
 const colour = '#C71585';
@@ -48,26 +46,6 @@ const version = fs.existsSync(versionFile) ? fs.readFileSync(versionFile).toStri
 
 const publicKeyFile = `${__dirname}/keys/public.pem`;
 const publicKey = fs.existsSync(publicKeyFile) ? fs.readFileSync(publicKeyFile).toString('utf-8') : undefined;
-
-const allLocalesUrls = buildList(function*() {
-    if (process.env.NODE_ENV === 'development') {
-        if (process.env.BASE_URL) {
-            yield process.env.BASE_URL;
-        }
-        yield 'http://pronouns.test:3000';
-        yield 'http://localhost:3000';
-    } else if (process.env.ENV === 'test') {
-        if (process.env.BASE_URL) {
-            yield process.env.BASE_URL;
-        }
-    } else {
-        yield 'https://pronouns.page';
-        for (const localeDescription of Object.values(locales)) {
-            yield localeDescription.url;
-        }
-    }
-});
-process.env.ALL_LOCALES_URLS = allLocalesUrls.join(',');
 
 const esBuildOptions = {
     supported: {
@@ -166,7 +144,7 @@ export default defineNuxtConfig({
             env: process.env.ENV,
             baseUrl: process.env.BASE_URL,
             homeUrl: process.env.HOME_URL || 'https://pronouns.page',
-            allLocalesUrls,
+            allLocalesUrls: process.env.ALL_LOCALES_URLS!.split(','),
             version,
             publicKey,
             turnstileSiteKey: process.env.TURNSTILE_SITEKEY,

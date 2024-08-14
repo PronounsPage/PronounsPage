@@ -1,5 +1,3 @@
-import './setup.ts';
-
 import express from 'express';
 import type { Request, Response, NextFunction } from 'express';
 import { useBase } from 'h3';
