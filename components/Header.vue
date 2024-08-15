@@ -137,7 +137,7 @@
             class="container"
         >
             <a href="https://discord.pronouns.page" target="_blank" rel="noopener">
-                <img src="/img-local/blog/community-discord-banner.png" class="w-100 shadow" alt="We've launched a community server! discord.pronouns.page"/>
+                <img src="/img-local/blog/community-discord-banner.png" class="w-100 shadow" alt="We've launched a community server! discord.pronouns.page">
             </a>
         </div>
         <div v-if="$locales[$config.locale].published === false" class="alert alert-warning mb-0 mx-5 text-center">
