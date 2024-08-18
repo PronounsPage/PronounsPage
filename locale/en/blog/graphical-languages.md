@@ -1,6 +1,6 @@
 # Graphical representation of languages?
 
-<small>2024-08-17 | [[@andrea](/@andrea)</small>
+<small>2024-08-18 | [[@andrea](/@andrea)</small>
 
 ![A collage of a bunch of methods mentioned later in the article (list of languages with graphemes, a map, Duolingo's flags, combined flags…)](/img-local/blog/graphical-languages/graphical-languages.png)
 
@@ -12,18 +12,18 @@ it makes the work on the project! I can easily navigate *any* language version w
 just because I remember which icons are marking which button.
 
 It's also a reason why many user interfaces put flags next to language names. Is it really a good approach, though?
-After all, flags represent countries, not languages – any if the ideological and political complications
+After all, flags represent countries, not languages – and if the ideological and political complications
 of mixing up those two concepts don't convince you,
 the practical issues hopefully will: languages simply cannot be mapped one-to-one with countries.
 
 First example that comes to mind: which flag should represent English?
-It originated in 🏴󠁧󠁢󠁥󠁮󠁧󠁿 England, but it's also spoken / official  in the rest of 🇬🇧 United Kingdom,
-in 🇺🇸 United States, 🇦🇺 Australia, 🇨🇦 Canada, 🇮🇳 India, and many others.
-Why would we pick one over another? If we go with place of origin, would people even recognise the flag of England?
+It originated in 🏴󠁧󠁢󠁥󠁮󠁧󠁿 England, but it's also spoken / official  in the rest of the 🇬🇧 United Kingdom,
+in the 🇺🇸 United States, 🇦🇺 Australia, 🇨🇦 Canada, 🇮🇳 India, and many others.
+Why would we pick one over another? If we go with place of origin, would most people even recognise the flag of England?
 If we go by population size, wouldn't the flag of India make people think of Hindi rather than English?
 Similar issues arise with other languages. Which flag should represent Spanish? 🇪🇸 Spain, 🇲🇽 Mexico, 🇦🇷 Argentina, 🇨🇴 Colombia?
 Which flag should represent Portuguese? 🇵🇹 Portugal, 🇧🇷 Brazil? Which flag should represent Arabic?
-🇸🇦 Saudi Arabia, 🇪🇬 Egypt, 🇮🇶 Iraq, 🇮🇷 Iran?
+🇸🇦 Saudi Arabia, 🇪🇬 Egypt, 🇮🇶 Iraq, 🇱🇧 Lebanon?
 
 Many languages aren't recognised as official languages of any country. Some groups of speakers, like Silesians or Basques,
 have a flag for their region, but others, like Ladino speakers, don't – they don't even occupy a single region.
@@ -48,7 +48,7 @@ like Germanic, Romance or Slavic, respectively.
 This approach is not ideal either. It's still a very arbitrary choice: why not use `ł` for Polish? Should Swedish get `å`, or should Norwegian?
 The English alphabet is quite boring, should we just pick a random Latin letter, or maybe take a risk of not being understood and use historical `þ`?
 Those graphemes are admittedly less recognisable than the flags we're used to seeing representing languages –
-while it might be a good idea in a long run, it doesn't really help much short-term.
+while it might be a good idea in a long run, it doesn't really help much in the short term.
 
 Another approach we've been looking into was using a map. While speakers of any language might be located literally anywhere,
 it is generally possible to mark a general area where the language is commonly spoken.
@@ -69,7 +69,7 @@ that's a very difficult thing to do (and also not our job). The map was supposed
 the page and seeing an ever-growing list of languages without any graphical helpers (like flags).
 It would allow some users to immediately find the language they're looking for by just glancing on a map – 
 while others could still fall back to the simple list of languages.
-But ultimately, we decided that this approach is too far from good to actually put on the website.
+But ultimately, we decided that this approach is too far from good to be actually put on the website.
 
 What we ended up implementing on the main homepage at [pronouns.page](https://pronouns.page),
 is simply adding a few helpers to the existing “raw” list of languages.
@@ -82,8 +82,22 @@ one can just start typing the name of the language they're looking for
 ![Screenshot of the language selector: on the top a few suggestions based on browser headers, lower the full list with a filter field](/img-local/blog/graphical-languages/filtering.png)
 
 The list isn't perfect either. How do you even sort languages alphabetically if they use different scripts?
-We've settled on a pretty eurocentric approach, due to the composition of the list of languages currently present,
-but there's no ideal answer…
+You could use the romanisation of their names, like Wikipedia does, but it's still a bit eurocentric
+and doesn't account for languages with multiple romanisations like Thai.
+We could sort the languages by popularity (eg. number of cards in our database),
+but while it would make it _more likely_ to easily find your language for more people on average,
+it wouldn't actually make it easy to find in general.
+For now, we've been treating Latin and non-Latin scripts differently, 
+due to the composition and popularity of the languages currently present,
+but that's likely to change with more versions coming.
+
+![Screenshot of wikipedia.org: the languages list is first grouped by number of articles (1,000,000+, 100,000+, etc.), and then sorted by romanisation (eg. Azərbaycanca, Български, 閩南語 / Bân-lâm-gú, বাংলা, Беларуская, Català)](/img-local/blog/graphical-languages/wikipedia.png)
+
+Of course, we're nowhere near Wikipedia. With 18 language versions of Pronouns.page currently published,
+all of that is not a _massive_ problem, people can easily scan the whole list and find what they're looking for.
+But considering that there are also 47 language channels on our Discord server, in various stages of completion,
+the question will become more pressing with time. But even if it doesn't – 
+isn't it fun to explore and discuss all of those ideas?
 
 So, what do y'all think about this issue? Do you have better ideas?
 Is there an approach that would solve all the issues and become a useful standard for listing languages in user interfaces?
