@@ -1,6 +1,6 @@
 # Graphical representation of languages?
 
-<small>2024-08-18 | [[@andrea](/@andrea)</small>
+<small>2024-08-18 | [@andrea](/@andrea)</small>
 
 ![A collage of a bunch of methods mentioned later in the article (list of languages with graphemes, a map, Duolingo's flags, combined flags…)](/img-local/blog/graphical-languages/graphical-languages.png)
 
