@@ -32,6 +32,18 @@ home:
             Belki doğum sertifikasında "Yaren" ismi <em>olabilir</em>
             Ama o, bu isimden nefret edip “Zeynep” ismini tercih edebilir. Çok acayip bir durum değil.
             Tabii ki bu olay cinsiyet bazlı dillerde daha komplike bir sorun. Ve dilimizde bu sorunu aşmaya çalışmak oldukça önemli. Bir insanın isim, zamir, cinsiyet ve cinsiyet belirten sıfatlardaki tercihlerini önemsemek ve bunlara saygı duymak, ahlak seviyemizi gösterir ve dilimiz de diğer diller kadar önemlidir.
+    pronouns: 'Popüler zamirlerin listesi'
+    generator:
+        header: 'Jeneratör'
+        description: >
+            Aynı zamanda cümlelerdeki boşlukları doldurup,başkalarıyla paylaşmaya hazır
+            bir bağlantı oluşturabileceğiniz bu aracı siz de kullanabilirsiniz.
+        button: 'Jeneratörü göster'
+        header2: 'Link oluştur'
+        base: 'Temel alınarak'
+        alt: 'Ayrıca her alana ayrı ayrı değiştirilebilir formlar da girebilirsiniz, ör. <code>him&her</code> = "him" ya da "her".'
+        pronounciation: 'Ayrıca, IPA kullanarak bir karakterden sonra telaffuzu da belirtebilirsiniz, ör. <code>faerself|fɛɹsɛlf</code> = “faerself” telaffuzu /fɛɹsɛlf/'
+        compressedAlternative: 'Sıkıştırılmış biçimlendirme alternatifini kullanın'
     mission:
         header: 'Bizim Vazifemiz'
         summary: 'Her dilde herkes için saygı, özgürlük ve kapsayıcılık için savaşıyoruz.'
@@ -46,20 +58,29 @@ home:
             <strong>Dahil Olmak, ve Dahil Etmek</strong>
             – çünkü bilmediğimiz insanlarin zamirleri tahmin edilemez ve tahmin edilmemelidir.
     whatisit: 'Zamirlerin Olayı Ne?'
+    million: 'Kayıtlı 1 milyon hesabı kutluyoruz! Hepinize teşekkürler!'
 
 pronouns:
     header: 'Zamirler'
     headerLong: 'Zamirler'
     examples:
         header: 'Cümlede nasil gözükeceğini anlamak icin örnek kullanım'
+        shuffle: 'Farklı örnek göster'
+        shuffleNamed: '%category% için farklı örnek göster'
     plural: 'Birden Çok'
     intro: 'Benim zamirlerim'
     normative: 'Genel Zamirler'
     alt:
-        button: 'Değiştirilebilir formlar için bir bağlantı yaratin'
+        button: 'Değiştirilebilir formlar için bir bağlantı yaratın'
         header: 'Değiştirilebilir Formlar'
         raw: 'Değiştirilebilir'
-    generated: 'Bu cinsiyet belirten kelimeler bir jeneratör ile olusturulmustur.'
+    null:
+        button: 'Bir isim veya baş harf kullanarak bağlantı oluşturun'
+        base: 'İsim ya da baş harf'
+    emoji:
+        button: 'Emoji ile bir link oluşturun'
+        base: 'Emoji (Cihazınızda emoji klavyesine geçmeyi unutmayın)'
+    generated: 'Bu cinsiyet belirten kelimeler bir jeneratör ile oluşturulmuştur.'
     any:
         header: 'Bütün Cinsiyet Belirten Kelimeler Uygundur'
         short: 'hepsi'
@@ -71,6 +92,14 @@ pronouns:
     othersRaw: 'diğer'
     or: 'veya'
     grammarTable: 'Dilbilgisi Tablosu'
+    slashes:
+        plurual: 'çoğul'
+        description: 'açıklama'
+    sentence: >
+        Varsayılan bağlantıları, URL'nin bir cümle gibi okunması için değiştirebilirsiniz; örneğin:
+
+pronounciation:
+    play: 'Örnek sesi dinle'
 
 sources:
     header: 'Kaynaklar'
@@ -86,7 +115,8 @@ sources:
         Series: 'Diziler'
         Song: 'Müzik'
         Poetry: 'Şiirler'
-        Game: 'Oyun'
+        Comics: 'Çizgi Romanlar'
+        Game: 'Oyunlar'
         Other: 'Diğer'
     submit:
         header: 'Başka bir örnek eklemek için gönder.'
@@ -132,6 +162,10 @@ nouns:
         - >
             Aşağıda dikkat edilmesi gereken kelimelerin bir sözlüğünü sunuyoruz.
             Buna katkıda bulunabilir ve önerilerinizi ekleyebilirsiniz.
+        - >
+            Bunun bir fikir ve öneri sözlüğü olduğunu unutmayın. Alıntılanan tüm biçimler her bağlamda anlam ifade etmeyecektir,hepsi tamamen cinsiyet açısından nötr
+            değildir (ancak bazı ikili olmayan kişiler tarafından cinsiyet ikiliğinin dışında kendilerini ifade etmek için kullanılırlar)
+            ve buradaki her kelime herhangi bir ikili olmayan kişi için kullanılamaz - sadece nasıl çağrılmayı tercih ettiklerini sorun.
 
     approved: 'onaylanan sözler'
     pending: 'moderasyon bekliyor'
@@ -150,6 +184,8 @@ nouns:
     template:
         header: 'Şablon kullan'
         root: 'Kökü'
+        apply: 'Şablonu uygula'
+        overwrite: 'Bu şablonu uygulamak istediğine emin misin? Bu, önceki girdilerin yerini alacak'
 
     masculine: 'maskülen'
     masculineShort: 'mask.'
@@ -169,17 +205,69 @@ community:
     header: 'Topluluk'
     headerLong: 'Queer Topluluk'
 
+inclusive:
+    header: 'Kapsayıcılık'
+    headerLong: 'Kapsayıcı dil sözlüğü'
+    insteadOf: 'Bunun Yerine'
+    say: 'Bunu söyle'
+    because: 'Çünkü'
+    info:
+        - >
+            Dil, düşüncenin, kültürün taşıyıcısıdır, iletişimin temelidir. Düşüncelerimizi ve eylemlerimizi etkiler.
+            Çeşitliliğe açık ve farklılığı kabul eden bir toplum inşa etmek istiyorsak, dilimizin de kapsayıcı olması gerekir.
+        - >
+            Bu web sitesinde çoğunlukla cinsiyet ve cinsellik konularına odaklansak da, kapsayıcı dil bundan çok daha fazlasıdır.
+            Aşağıda, neden kaçınılması gerektiğine dair bir açıklama ve bunların yerine ne kullanılabileceğine dair bir açıklama da dahil olmak üzere,
+            bir topluluk olarak kaçınılması gereken ifadelerin bir listesini oluşturmak için çalışıyoruz.
+    categories: 'Kategoriler'
+    sources: 'Kaynaklar'
+    clarification: 'Bir açıklama ekleyin'
+    clarificationDefault: 'Elbette ki, onu aşağılayıcı anlamda kullanmaktan kaçınmaktan bahsediyoruz, tamamen kullanmayı bırakmaktan değil.'
+
 terminology:
     header: 'Terminoloji'
     headerLong: 'Queer terminoloji sözlüğü'
     info:
         - >
             LGBTQ+ topluluğuyla ilgili terimler sözlüğü.
+        - >
+            Kimlik etiketlerinin doğası gereği öznel ve esnek olduğunu unutmayın. Bu sözlük, queer terimlerinin en yaygın kabul gören tanımlarını bulmak için bir
+            topluluk çabasıdır, ancak konu hakkında herhangi bir otorite olarak ele alınmamalıdır.
+            Birinin kimliği ve onu en iyi tanımlayan kelimeler konusunda tek otorite... o kişinin kendisidir.
     term: 'Terim'
     original: 'Etimoloji'
     category: 'Kategori'
     images: 'Ek görseller (bayraklar dışında)'
     definition: 'Anlamı'
+    categories:
+        sexual_orientation:
+            name: 'Cinsel yönelim'
+            description: 'Bir kişi (eğer varsa) kime cinsel çekim duyuyor'
+        romantic_orientation:
+            name: 'Romantik yönelim'
+            description: 'Bir kişi (eğer varsa) kime romantik ilgi duyuyor'
+        # tertiary_orientation:
+        attraction:
+            name: 'Cazibe'
+            description: 'Bir kişi (eğer varsa) kime başka şekillerde ilgi duyuyor'
+        gender:
+            name: 'Cinsiyet'
+            description: 'Bir kişinin kim olduğu'
+        gender_expression:
+            name: 'Cinsiyet ifadesi'
+            description: 'Birinin cinsiyetinin başkalarına gösterilme şekli'
+        relationship_model:
+            name: 'İlişki modeli'
+            description: 'Bir kişinin ilişkileri nasıl görünür'
+        language:
+            name: 'Dil'
+            description: 'Queerlikle ilgili diğer dil'
+        politics:
+            name: 'Siyaset'
+            description: 'Queer özgürleşme mücadelesine ilişkin terimler'
+        prejudice:
+            name: 'Önyargı'
+            description: 'Eşcinsel kişilere yönelik nefret ve ayrımcılıkla ilgili terimler'
 
 faq:
     header: 'SSS'
@@ -253,10 +341,14 @@ faq:
                     bize bir iyilik yapıyorsun. Senin üzerinden para kazanıyor değiliz.
                     Dışlayıcı ve queerfobikler burada hoş karşılanmaz.
 links:
-    header: 'Linkler'
-    headerLong: 'Fazla linkler'
+    header: 'Referanslar'
+    headerLong: 'Ek referanslar'
+    links: 'Ek linkler'
     recommended: 'Öneririz'
     blog: 'Blog'
+    blogTOC: 'İçindekiler'
+    blogLatest: 'Son blog yazıları'
+    blogFeed: 'Feed'
     mediaShort: 'Medya'
     media: 'Pronouns.page medyada'
 
@@ -271,6 +363,10 @@ english: ~
 contact:
     header: 'İletişim'
     authors: 'Websitenin yazarları'
+    groups:
+        all: ''
+        calendar: 'Queer Takvim Botu'
+        shop: 'Mağaza'
     faq: >
         Yazmadan önce, {/faq=Sık sorulan sorular}’ı kontrol etmeyi unutma – belki de sorunun cevabı orada mevcuttur.
     technical: >
@@ -352,6 +448,29 @@ contact:
                 "To Do" sütunundan görevlendirilmemiş bir görev seç ve kendini görevlendirip çalışmaya başla.
                 Soru sormaktan çekinme.
             footer: 'Teknik görevler'
+        design:
+            header: 'Tasarım yönergeleri ve varlıklar'
+
+workshops:
+    header: 'Atölyeler'
+    headerLong: 'Eğitim ve Atölyeler'
+    content:
+        - >
+            Eşit haklar, kapsayıcılık, saygı ve çeşitlilik gibi değerlerin önemini takdir ediyor musunuz ve bunları şirketinizde, kurumunuzda veya kuruluşunuzda
+            teşvik etmek mi istiyorsunuz? Çevrenizdeki insanların kapsayıcılık konusunda eğitim almasına yardımcı olmak mı istiyorsunuz?
+        - >
+            {/team=Kolektifimizin} ekip üyeleri kapsayıcı, <strong>ikili olmayan ve cinsiyetten bağımsız dil alanında eğitim ve atölyeler düzenliyor ve
+            DEI alanında danışmanlık hizmeti sunuyor</strong>. Daha geniş bir kapsamda iş birliğine de açığız, örneğin transgender hakları,
+            feminizm veya daha geniş anlamda LGBTQIAP+ topluluğunun hakları ve ihtiyaçları gibi konuları dikkate alarak belirli ihtiyaçlara
+            göre uyarlanmış bir ders hazırlayabiliriz.
+        - >
+            Şu anda Polonya, Hollanda ve İngiltere'de (seyahat masraflarının karşılanması koşuluyla) hem <strong>çevrimiçi</strong>
+            hem de yüz yüze İngilizce ve Lehçe dillerinde eğitim ve atölyeler sunuyoruz.
+        - >
+            Eğer ilgileniyorsanız <strong>{mailto:workshops@pronouns.page=workshops@pronouns.page}</strong> adresine e-posta gönderebilir, organizasyon türü, yer, tercih edilen tarih ve form,
+            beklenen katılımcı sayısı, hangi konulara odaklanmak istediğiniz vb. gibi bilgileri vermeyi unutmayın.
+        - >
+            Kâr amacı gütmeyen kuruluşlar için ücretlendirmeden feragat edebiliriz.
 
 support:
     header: 'Destek'
@@ -364,7 +483,9 @@ user:
     header: 'Hesap'
     headerLong: 'Hesabın'
     tokenExpired: 'Tokenin süresi doldu. Lütfen sayfayı yenileyip tekrar deneyin.'
+    tooManyAttempts: 'Çok fazla deneme. Hesabınıza erişim geçici olarak kilitlendi. Lütfen daha sonra tekrar deneyin.'
     login:
+        help: 'Giriş yapmak veya hesap oluşturmak için sosyal medya butonlarını kullanabilir veya aşağıdaki alana e-postanızı girip gelen kutunuzda gelen kodu onaylayabilirsiniz.'
         placeholder: 'E-posta (ya da kullanıcı adı, zaten kayıt olduysan)'
         action: 'Giriş yap'
         emailSent: 'Sana <strong>%email%</strong> 6 haneli bir e-posta gönderdik. Buraya gir. Kod sadece tek kullanımlık ve 15 dakikalık süre zarfında geçerlidir.'
@@ -440,6 +561,18 @@ user:
         enable: 'MFA''yı etkinleştir'
         disable: 'MFA''yı devre dışı bırak'
         disableConfirm: 'MFA''yı devre dışı bırakmak istediğinizden emin misiniz?'
+    removeInactive:
+        email:
+            subject: 'Pronouns.page hesabınız etkin değil ve yakında kaldırılacak'
+            content: >
+                Merhaba! Kullanılmayan kullanıcı adlarını boşaltmak için veritabanımızı düzenli olarak temizliyoruz.
+                Dikkat: Görünüşe göre herhangi bir kart oluşturmadınız ve bir süredir oturum açmadınız.
+                Bir kart oluşturarak hesabınızı koruyabilirsiniz, aksi takdirde bir hafta içinde silinecektir.
+                Hesabınızı tutmak istemiyorsanız, hiçbir şey yapmanıza gerek yok.
+            clarification: >
+                Bu e-posta sizi şaşırttıysa çünkü zaten bir kartınız varsa, bir noktada iki hesap oluşturmuş ve birini unutmuş olabilirsiniz.
+                Bu e-posta şu konuyla ilgilidir:
+            cta: 'Kart oluştur'
     qr:
         header: 'QR kod'
         download: 'QR kodunu indir'
@@ -467,13 +600,13 @@ profile:
         ipa: 'IPA''yı kullanarak telaffuz'
     pronouns: 'Zamirler'
     pronounsInfo: >
-        Hir <strong>pronoun</strong> (Örn. “they” ya da “she/her”) girebilirsin
-        Ya da <strong>link</strong> (eg. “https://en.pronouns.page/e”)
-        Veya özel 5 form yapabilirsin (eg. “ze/zem/zir/zirs/zirself”).
+        Bir <strong>zamir</strong> (Örn. “they” ya da “she/her”) girebilirsin
+        ya da <strong>link</strong> (eg. “https://en.pronouns.page/e”)
+        veya özel 5 form yapabilirsin (eg. “ze/zem/zir/zirs/zirself”).
         Unutma ki <strong>beş form da</strong> gereklidir,
         diğer türlü uygulama sadece neyi anlatmaya çalıştığını tahmin edebilr.
         Ayrıca cümleleri kendi formlarınla doldurmak için {/pronouns#generator=<strong>Jeneratörûmüzü</strong>} de kullanabilirsin.
-         Eğer zamirlerin{/pronouns#nameself=<strong>nameself desenini</strong>} kullanıyorsa,
+        Eğer zamirlerin{/pronouns#nameself=<strong>nameself desenini</strong>} kullanıyorsa,
         çift nokta da kullanabilirsin (eg. “:star”).
     pronounsNotFound: 'Bilinmeyen format. Lütfen yukarıdaki talimatları okuyun.'
     words: 'Kelimeler'
@@ -517,6 +650,10 @@ profile:
     linksRecommended: 'Buralara bağlamanızı tavsiye ediyoruz'
     verifiedLinks:
         header: 'Doğrulanmış bağlantılar'
+        info: >
+            Profilinize herkese açık olarak koyduğunuz bağlantılar, verilen kimlik doğrulama sağlayıcısını kullanarak oturum
+            açarak veya karta geri işaret eden bir <code>rel="me"</code> etiketiyle doğrulanırsa kalkan simgesiyle işaretlenir.
+            Bağlantılarımız ayrıca bir <code>rel="me"</code> etiketi içerir, böylece harici web siteleri de kartınızı tam tersi şekilde doğrulayabilir.
     column: 'Kolon'
     opinions:
         header: 'Kitabe/görüşler'
@@ -545,6 +682,7 @@ profile:
             duplicateIcon: 'Simge benzersiz olmalıdır'
             duplicateDescription: 'Açıklama benzersiz olmalıdır'
             invalidOpinion: 'Seçili ikon yukarıdaki kitabede bulunamadı'
+            kys: 'Hizmet Şartlarımız, kendine zarar vermeyi ve/veya intiharı teşvik etmeyi yasaklamaktadır.'
         custom: 'Özel:'
     expendableList:
         more: '… ve %count% ürün daha'
