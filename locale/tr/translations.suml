@@ -1058,7 +1058,7 @@ images:
 
 error:
     generic: 'Bir hata oluştu, lütfen tekrar deneyin.'
-    invalidImage: 'Bu dosya doğru görünmüyor. 10 MB'ın altında geçerli bir resim olduğundan emin olun.'
+    invalidImage: 'Bu dosya doğru görünmüyor. 10 MB''ın altında geçerli bir resim olduğundan emin olun.'
 
 captcha:
     reason: 'Lütfen spam ve DDoS saldırılarını engellemek için bot olmadığınızı kanıtlayın.'
