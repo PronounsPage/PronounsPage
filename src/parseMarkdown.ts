@@ -90,9 +90,10 @@ const generateGallery = (_: string, itemsString: string) => {
 export default async function parseMarkdown(markdown: string, translator: Translator) {
     let content = `<div>${
         markdown
-            .replace(/<table>/g, '<div class="table-responsive"><table class="table table-striped small">')
-            .replace(/<\/table>/g, '</table></div>')
-            .replace(/<a href="http/g, '<a target="_blank" rel="noopener" href="http')
+            .replace(/<table>(.+?)<\/table>/gs, '<div class="table-responsive"><table class="table table-striped small">$1</table></div>')
+            .replace(/<a (href="http[^>]+)>/g, (_match, attributes) => {
+                return `<a ${attributes.includes('target=') ? '' : 'target="_blank" '}${attributes.includes('rel=') ? '' : 'rel="noopener" '}${attributes}>`;
+            })
             .replace(/<p>{details=(.+?)}<\/p>(.+?)<p>{\/details}<\/p>/gms, '<details class="border mb-3"><summary class="bg-light p-3">$1</summary><div class="border-top p-3 bg-white">$2</div></details>')
             .replace(/<img (.*?)>/g, (_, attrs) => {
                 let classNames = 'border';
@@ -127,6 +128,7 @@ export default async function parseMarkdown(markdown: string, translator: Transl
                 }
             })
             .replace(/<h1 id="🏳️🌈-/g, '<h1 id="') // license header
+            .replace(/ id=""/g, '')
             .replace(/{wide_table}/g, '<div class="table-wide table-responsive my-5 headers-nowrap">')
             .replace(/{\/wide_table}/g, '</div>')
             .replace(/{gallery={(.*?)}}/gms, generateGallery)

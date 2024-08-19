@@ -41,7 +41,7 @@ Mam nadzieję, że teraz ruszą. Chcę namawiać do spróbowania osoby, które i
         </div>
     </div>
     <div class="card-footer small">
-        <p class="mb-0">* na podstawie rozmów z Mileną Adamczewską-Stachurą z inicjatywy Prawo Nie Wyklucza, specjalizującej w prawie antydyskryminacyjnym i ochronie praw człowieka<p></p>
+        <p class="mb-0">* na podstawie rozmów z Mileną Adamczewską-Stachurą z inicjatywy Prawo Nie Wyklucza, specjalizującej w prawie antydyskryminacyjnym i ochronie praw człowieka</p>
     </div>
 </aside>
 

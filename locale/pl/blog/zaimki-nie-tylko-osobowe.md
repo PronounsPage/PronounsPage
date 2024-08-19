@@ -4,7 +4,7 @@
 
 ![napis „ktosio” na tle rozmytej flagi osób niebinarnych](/img-local/blog/ktosio.png)
 
-Język polski jest na tyle <strike>skomplikowany</strike> bogaty, że chcąc stworzyć stronę
+Język polski jest na tyle ~~skomplikowany~~ bogaty, że chcąc stworzyć stronę
 o formach nacechowanych płciowo musiałośmy skupić się na początku tylko na najważniejszych aspektach.
 
 Z czasem pojawiły się jednak kolejne pytania warte zaadresowania.
