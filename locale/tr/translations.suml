@@ -1505,7 +1505,7 @@ calendar:
         trans_parent_day: '{/terminology#transgender=Trans} Ebeveyn Günü'
         trans_parent_day___timeDescription: 'Kasım ayının ilk pazar günü'
         nonbinary_week: '{/terminology#nonbinary=Nonbinary} Farkındalık Haftası'
-        nonbinary_week___timeDescription: '14 Temmuz’'a Karşılık Gelen Hafta (Pazar-Pazartesi)'
+        nonbinary_week___timeDescription: '14 Temmuz’a Karşılık Gelen Hafta (Pazar-Pazartesi)'
         polyamory_day: '{/terminology#polyamory=Polyamory} Günü'
         homophobia_sport: 'Uluslararası Sporda {/terminology#homophobia=Homofobi} Karşıtlık Günü'
         gay_uncles_day: '{/terminology#gay=Gay} Amcalar Günü'
