@@ -21,6 +21,8 @@
 /static/docs-local
 /static/calendar
 
+/test/output
+
 moderation/*
 
 dedup-*
