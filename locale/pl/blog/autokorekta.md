@@ -40,7 +40,7 @@ please check out the website [zaimki.pl](https://zaimki.pl) and don’t hesitate
 
 {/details}
 
-<p class="text-center"><img src="/img-local/blog/autokorekta.png" class="hero border" alt="Google Docs zaznaczający rzekome „błędy” w zdaniu „Czy sprawdziłoś już to, o co Cię prosiłom?”"/></p>
+<p class="text-center"><img src="/img-local/blog/autokorekta.png" class="hero border" alt="Google Docs zaznaczający rzekome „błędy” w zdaniu „Czy sprawdziłoś już to, o co Cię prosiłom?”"></p>
 
 Język polski ma w liczbie pojedynczej trzy normatywne rodzaje gramatyczne: męski, żeński i ~~nijaki~~ [neutralny](/pytania#nijaki).
 Niestety, programy sprawdzające i autokorygujące pisownię zdają się ten fakt zupełnie ignorować,
@@ -78,9 +78,9 @@ zapraszamy na [zaimki.pl](https://zaimki.pl) oraz do kontaktu mailowego na adres
 — [Rada Języka Neutralnego](/kolektyw-rjn)
 
 <section class="alert alert-success d-flex">
-    <img src="/img/isjp.svg" alt="Logo ISJP: biało-czerwone serce" class="mx-3" style="height: 3em"/>
+    <img src="/img/isjp.svg" alt="Logo ISJP: biało-czerwone serce" class="mx-3" style="height: 3em">
     <p class="mb-0">
-        <strong>Aktualizacja</strong>: wzięłośmy sprawę we własne ręce i zaczęłośmy pracę nad inkluzywnym słownikiem.<br/>
+        <strong>Aktualizacja</strong>: wzięłośmy sprawę we własne ręce i zaczęłośmy pracę nad inkluzywnym słownikiem.<br>
         Zapraszamy na <a href="https://isjp.pl" target="_blank" rel="noopener"><strong>isjp.pl</strong></a>!
     </p>
 </section>

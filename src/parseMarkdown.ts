@@ -78,7 +78,7 @@ const generateGallery = (_: string, itemsString: string) => {
     const cells = Object.entries(items).map(([src, alt]) => `
         <div class="col-6 col-lg-4 columnist-column mb-3">
             <a href="${src}" target="_blank" rel="noopener">
-                <img src="${src}" alt="${alt.startsWith('! ') ? alt.substring(2) : alt}"/>
+                <img src="${src}" alt="${alt.startsWith('! ') ? alt.substring(2) : alt}">
             </a>
             ${label(alt)}
         </div>
@@ -103,7 +103,7 @@ export default async function parseMarkdown(markdown: string, translator: Transl
                 }
                 return `<div class="text-center"><img ${attrs} class="${classNames}" loading="lazy"></div>`;
             })
-            .replace(/{favicon=(.+?)}/g, '<img src="https://$1" alt="Favicon" style="width: 1em; height: 1em;"/>')
+            .replace(/{favicon=(.+?)}/g, '<img src="https://$1" alt="Favicon" style="width: 1em; height: 1em;">')
             .replace(/{embed=\/\/(.+?)=(.+?)}/g, '<div style="position: relative;height: 0;padding-bottom: 56.25%;"><iframe src="https://$1" title="$2" allowfullscreen sandbox="allow-same-origin allow-scripts allow-popups" style="position: absolute;top: 0; left: 0;width: 100%;height: 100%;border:0;"></iframe></div>')
             .replace(/{graph=([^}]+)}/g, '<iframe class="graph" src="$1.html" loading="lazy"></iframe>')
 

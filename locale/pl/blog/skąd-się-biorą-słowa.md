@@ -23,7 +23,7 @@ nie wszystkim się podoba:
 > To, że dwie osoby z waszego środowiska go używają, niczego nie dowodzi.
 > Chodzi o użycie powszechne, w przestrzeni publicznej, mediach, instytucjach, środowiskach zawodowych, rodzinach.
 > Uzus danego słowa właśnie tak się kształtuje, a nie w niszowej bańce światopoglądowej na TT.
-> <br/><small>— [@lukasz_kasper na Twitterze](https://twitter.com/lukasz_kasper/status/1454772862779338752)</small>
+> <br><small>— [@lukasz_kasper na Twitterze](https://twitter.com/lukasz_kasper/status/1454772862779338752)</small>
 
 Jak takie osoby wyobrażają sobie proces kształtowania słownictwa w języku?
 Danego słowa nie ma, nie ma, nie ma, po czym nagle jak wyciągnięte z kapelusza pojawia się w powszechnym użyciu,
