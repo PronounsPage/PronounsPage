@@ -1938,6 +1938,12 @@ links:
             headline: 'Hej! My też tu jesteśmy! Tęczowa debata Czwórki'
             extra: ' – Szymon Misiek w Radiowej Czwórce'
             # 22.06.2024
+        -
+            icon: 'play-circle'
+            url: 'https://open.spotify.com/episode/7klvslgFUKrGRBPMYZKWOh?nd=1&dlsi=8704092ea60b4969'
+            headline: 'Niebinarność dla opornych'
+            extra: ' – Archie Pałka w podkaście „Geje chcą mnie zabić”'
+            # 19.08.2024
     mediaMentions:
         -
             icon: 'newspaper'
