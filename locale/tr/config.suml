@@ -77,161 +77,16 @@ links:
     links:
         -
             icon: 'globe-europe'
+            lang: ['en']
             url: 'https://web.archive.org/web/20220928213020/http://pronoun.is/'
             headline: 'Pronoun.is'
             extra: '– bu websitenin ilhamı.'
-        -
-            icon: 'chart-pie'
-            url: 'https://gendercensus.com/'
-            headline: 'Cinsiyet Anketi'
-            extra: '– ikili olmayan insanların kullandığı dil hakkında yıllık anket.'
-        -
-            icon: 'comment-alt-edit'
-            url: 'https://avris.it/blog/why-everyone-should-have-pronouns-in-their-bio'
-            headline: 'Neden tüm cis müttefiklerin biyografilerinde zamirler olmalı'
-        -
-            icon: 'book-open'
-            url: 'https://www.glsen.org/activity/pronouns-guide-glsen'
-            headline: 'Zamir Rehberi – GLSEN''den'
-        -
-            icon: 'book-open'
-            url: 'https://www.merriam-webster.com/words-at-play/singular-nonbinary-they'
-            headline: 'Merriam Webster, ikili olmayan bir zamir olarak tekil "onlar" hakkında'
-        -
-            icon: 'atlas'
-            url: 'https://pronouns.org/'
-            headline: 'Pronouns.org'
-        -
-            icon: 'wikipedia-w'
-            iconSet: 'b'
-            url: 'https://lgbta.wikia.org/wiki/Neopronouns'
-            headline: 'Neopronouns''ta LGBTA Wiki'
-        -
-            icon: 'book-open'
-            url: 'https://scholar.google.com/scholar?hl=en&q=neopronouns'
-            headline: 'Neopronounlar üzerine akademik makaleler'
-        -
-            icon: 'newspaper'
-            url: 'https://www.nytimes.com/2020/01/21/books/review/whats-your-pronoun-dennis-baron.html'
-            headline: 'English’s Pronoun Problem Is Centuries Old'
-            extra: '– The New York Times'
-        -
-            icon: 'user-edit'
-            url: 'http://faculty.las.illinois.edu/debaron/'
-            headline: 'Dennis Baron'
-            extra: '– “Zamiriniz nedir?” kitabının yazarı, yaklaşık 40 yıldır cinsiyet tarafsızlığı üzerine araştırma yapıyor'
-        -
-            icon: 'book-open'
-            url: 'https://ojs.lib.uwo.ca/index.php/wpl_clw/article/download/966/456'
-            headline: 'Dil İkiliğine Karşı Çıkmak: İngilizce, İsveççe, Fransızca ve Almanca''da Cinsiyetsiz Dil'
-            extra: '– Levi C. R. Hord'
-        -
-            icon: 'book-open'
-            url: 'https://s.qiouyi.lu/course/introduction-to-neopronouns/'
-            headline: 'Neopronounlara Giriş'
-            extra: '– S. Qiouyi Lu''nun kursu (CC BY-SA)'
-        -
-            icon: 'twitch'
-            iconSet: 'b'
-            url: 'https://pronouns.alejo.io/'
-            headline: 'Twitch Sohbetinde zamirleri göster'
-        -
-            icon: 'book-open'
-            url: 'https://www.merriam-webster.com/words-at-play/words-were-watching-nibling'
-            headline: 'Merriam Webster – İzlediğimiz Kelimeler: “Nibling”'
-        -
-            icon: 'sticky-note'
-            url: 'https://www.consilium.europa.eu/media/54276/2021_058_accessibility-inclusive-communication-in-the-gsc_en_acces.pdf'
-            headline: 'Avrupa Birliği Konseyi Genel Sekreterliğinde kapsayıcı iletişim'
-            quote: >
-                İletişim güçlü bir araçtır. Tutumlarımızı, algılarımızı ve davranışlarımızı şekillendirmek için bir araçtır ve yaşamayı ve
-                çalışmayı arzuladığımız dünyayı yansıtır. Bu nedenle kelimeler ve resimler önemlidir, çünkü kullandığımız dili ve
-                görselleri etkileyen varsayımları dikkate almazsak iletişim ayrımcı hale gelebilir. Dil her zaman değişir: kelimeler gelişir ve
-                onları nasıl kullandığımız da buna paralel olarak gelişmelidir. Cinsiyetten bağımsız ve önyargısız bir dil kullanmak,
-                erkekler, kadınlar, engelli kişiler ve toplumdaki diğer insan grupları hakkındaki modası geçmiş algılardan uzaklaşmanın bir yoludur.
-        -
-            icon: 'book-open'
-            url: 'https://www.psychiatry.org/psychiatrists/cultural-competency/education/transgender-and-gender-nonconforming-patients/definitions-and-pronoun-usage'
-            headline: 'Amerikan Psikiyatri Birliği – Cinsiyet, Seks ve Cinsel Yönelim Tanımları ve Zamir Kullanımı'
-        -
-            icon: 'chart-pie'
-            url: 'https://www150.statcan.gc.ca/n1/daily-quotidien/220427/dq220427b-eng.htm'
-            headline: 'Kanada, transgender ve ikili olmayan kişiler hakkında nüfus sayımı verilerini sağlayan ilk ülkedir'
-        -
-            icon: 'map-marked-alt'
-            url: 'https://www.pbs.org/independentlens/content/two-spirits_map-html/'
-            headline: 'Cinsiyet çeşitliliğine sahip kültürlerin haritası'
-            quote: >
-                Neredeyse her kıtada ve kayıtlı tarihin tamamında, gelişen kültürler iki cinsiyetten fazlasını tanımış, saygı göstermiş ve bütünleştirmiştir.
-        -
-            icon: 'book-open'
-            url: 'https://www.genderspecialist.com/blog/gender-neutral-family-language'
-            headline: 'Cinsiyetsiz Aile Terimleri ve Unvanları'
-        -
-            icon: 'play-circle'
-            url: 'https://youtu.be/UjqKcvu3Ycs'
-            headline: 'Queer Topluluklar Gizli Dilleri Nasıl Yarattı'
 
     academic: {}
-    mediaGuests:
-        -
-            icon: 'newspaper'
-            url: 'https://silver-langevin.medium.com/pronouns-page-one-of-the-most-important-queer-websites-out-d324b2479ef7'
-            headline: 'Pronouns Page — En Önemli Queer Web Sitelerinden Biri'
-            extra: ' – Silver Langevin'
+    mediaGuests: {}
     mediaMentions: []
-    recommended:
-        -
-            icon: 'cogs'
-            url: 'https://omg.lol/'
-            headline: 'OMG.LOL'
-            extra: ' – kullanıcı profillerinde Pronouns.Page API''sini kullanan alan adı sağlayıcısı'
-        -
-            icon: 'cogs'
-            url: 'https://oengus.io/'
-            headline: 'Oengus.io'
-            extra: ' – kullanıcı profillerinde Pronouns.Page API''sini kullanır'
-        -
-            icon: 'cogs'
-            url: 'https://github.com/katacarbix/pronouns.js'
-            headline: 'pronouns.js'
-            extra: ' – zamirleri ayrıştırmak için bir JavaScript kütüphanesi'
-        -
-            icon: 'cogs'
-            url: 'https://pronoundb.org/'
-            headline: 'PronounDB'
-            extra: ' – çeşitli platformlarda insanların zamirlerini görüntüleyen tarayıcı uzantıları'
-        -
-            icon: 'sticky-note'
-            url: 'https://leapsports.org/files/4225-Non-Binary%20Inclusion%20in%20sport%20Booklet.pdf'
-            headline: 'Sporda ikili olmayan kapsayıcılık'
-        -
-            icon: 'cogs'
-            url: 'https://stats.fm/user/me'
-            headline: 'Stats.fm'
-            extra: ' – Spotify istatistikleri için zamir alanı için API''mizi kullanan bir araç'
-        -
-            icon: 'browser'
-            url: 'https://transsocial.me/'
-            headline: 'TransSocial'
-            extra: ' – PronounsPage kartlarına bağlantılar entegre eden bir sosyal medya platformu'
-        -
-            icon: 'phone-volume'
-            url: 'https://www.genderlessvoice.com/'
-            headline: 'Q – GenderLess Voice'
-            extra: '– Q, cinsiyetsiz bir ses asistanıdır ve cinsiyet açısından nötr bir ses üretebilir. Bu, yalnızca dünyamızın çeşitliliğini yansıtmakla kalmaz, aynı zamanda cinsiyet ayrımcılığını da azaltır.'
-        -
-            icon: 'laugh-squint'
-            url: 'https://genders.wtf/'
-            headline: 'Genders.WTF'
-            extra: ' – kullanıcıların cinsiyetlerini gülünç derecede yanlış bir şekilde soran bir dizi form'
-        -
-            icon: 'code'
-            url: 'https://github.com/amwmedia/eslint-plugin-woke'
-            headline: 'eslint-plugin-woke'
-            extra: >
-                – Irkçılık, küfür, cinsiyet ve LGBTQ ile ilgili olarak kod tabanlarında çeşitliliği ve kapsayıcılığı teşvik etmek için ESLint eklentisi
-    blog: true
+    recommended: {}
+    blog: false
     zine:
         enabled: false
 
@@ -282,43 +137,29 @@ calendar:
 census:
     enabled: false
 
-blog:
-    shortcuts:
-        name: 'why-the-name'
-        history: 'project-history'
-        logo: 'new-logo'
-        new-version: 'creating-new-language-version'
-        polish-revolution: 'polish-revolution'
-
 ads:
-    enabled: true
+    enabled: false
 
-redirects:
-    - { from: '^/blog/neutral-language-council$', to: '/ekip' }
+redirects: []
+
 
 api:
     examples:
-        pronouns_all: ['/api/pronouns']
-        pronouns_one:
-            - '/api/pronouns/she/her'
-            - '/api/pronouns/she/her?examples[]=Did%20you%20ask%20%7Bpronoun_object%7D%20to%20join%20us%3F'
-        pronouns_banner: ['/api/banner/they.png']
 
         sources_all: ['/api/sources']
         sources_one: ['/api/sources/01ERQRCV0V4QVMNKCENF724A08']
 
         nouns_all: ['/api/nouns']
-        nouns_search: ['/api/nouns/search/person']
+        nouns_search: ['/api/nouns/search/kişi']
 
         inclusive_all: ['/api/inclusive']
-        inclusive_search: ['/api/inclusive/search/retard']
+        inclusive_search: ['/api/inclusive/search/gerizekalı']
 
         terms_all: ['/api/terms']
-        terms_search: ['/api/terms/search/agender']
+        terms_search: ['/api/terms/search/cinsiyetsiz']
 
         profile_get: ['/api/profile/get/andrea?version=2']
         user_socialLookup: ['/api/user/social-lookup/twitter/AvrisIT']
 
         calendar_today: ['/api/calendar/today']
         calendar_day: ['/api/calendar/2022-11-23']
-
