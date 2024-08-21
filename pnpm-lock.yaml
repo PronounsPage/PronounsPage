@@ -183,8 +183,8 @@ dependencies:
     specifier: ^5.1.6
     version: 5.1.6
   suml:
-    specifier: ^0.2.2
-    version: 0.2.2
+    specifier: ^0.2.3
+    version: 0.2.3
   ts-node:
     specifier: ^10.9.2
     version: 10.9.2(@types/node@20.11.5)(typescript@5.5.2)
@@ -15905,11 +15905,11 @@ packages:
   /suml-loader@0.1.2:
     resolution: {integrity: sha512-VCykGx2ZxoGmF+jhY/pVws66jOSoo3UFHYW2zEEzTm53Ol18ilIR4pQrirUGjFmmfyMQs0AXIGrXXHgUg0GqGw==}
     dependencies:
-      suml: 0.2.2
+      suml: 0.2.3
     dev: true
 
-  /suml@0.2.2:
-    resolution: {integrity: sha512-wsRkNkpwSKPfGxykX3+63ID2vxuAFqgl8lZdUh4fHDp0KAETYhmPZw8mjZoNRvfgjQH2jwPBixOaOm4eF79NXw==}
+  /suml@0.2.3:
+    resolution: {integrity: sha512-3GGYGWdScUYCpQe8/4WRpongSIfvzI8WZft2PAmXi8wNxSQ9RMsLQUSCdU9QLNbkOuFIVBImHSxOwyLI12Ttdw==}
 
   /supports-color@5.5.0:
     resolution: {integrity: sha512-QjVjwdXIt408MIiAqCX4oUKsgU2EqAGzs2Ppkm4aQYbjm+ZEWEcW4SfFNTr4uMNZma0ey4f5lgLrkB0aX0QMow==}

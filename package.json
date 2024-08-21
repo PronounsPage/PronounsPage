@@ -73,7 +73,7 @@
         "sql-template-strings": "^2.2.2",
         "sqlite": "^4.0.12",
         "sqlite3": "^5.1.6",
-        "suml": "^0.2.2",
+        "suml": "^0.2.3",
         "ts-node": "^10.9.2",
         "twitter": "^1.7.1",
         "ulid": "^2.3.0",
