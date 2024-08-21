@@ -10,7 +10,7 @@ interface DeclensionPattern {
 const declensionPatterns: Record<string, DeclensionPattern> = {
     'Y-Formen': {
         info: `
-            Bekannt als {https://www.bpb.de/shop/zeitschriften/apuz/geschlechtergerechte-sprache-2022/346085/entgendern-nach-phettberg/=Entgendern nach Phettberg}.<br/><br/>
+            Bekannt als {https://www.bpb.de/shop/zeitschriften/apuz/geschlechtergerechte-sprache-2022/346085/entgendern-nach-phettberg/=Entgendern nach Phettberg}.<br><br>
             Im Singular wird als Artikel das Neutrum verwendet.
         `,
         declension: new NounDeclension({
@@ -66,7 +66,7 @@ const declensionPatterns: Record<string, DeclensionPattern> = {
     },
     Inklusivum: {
         info: `
-            Formen vorgestellt vom {https://geschlechtsneutral.net/=Verein für geschlechtsneutrales Deutsch}.<br/><br/>
+            Formen vorgestellt vom {https://geschlechtsneutral.net/=Verein für geschlechtsneutrales Deutsch}.<br><br>
             Siehe auch: {/en/em=Neopronomen „en“}.
         `,
         declension: new NounDeclension({
@@ -92,7 +92,7 @@ const declensionPatterns: Record<string, DeclensionPattern> = {
     },
     Indefinitivum: {
         info: `
-            Formen vorgestellt von {https://www.geschlechtsneutral.com/lit/Liminalis-2008-Sylvain-Balzer.pdf=Cabala de Sylvain und Carsten Balzer}.<br/><br/>
+            Formen vorgestellt von {https://www.geschlechtsneutral.com/lit/Liminalis-2008-Sylvain-Balzer.pdf=Cabala de Sylvain und Carsten Balzer}.<br><br>
             Siehe auch: {/nin=Neopronomen „nin/nim“}.
         `,
         declension: new NounDeclension({
@@ -118,8 +118,8 @@ const declensionPatterns: Record<string, DeclensionPattern> = {
     },
     'ens-Formen': {
         info: `
-            Formen vorgestellt von Lann Hornscheidt.<br/><br/>
-            Siehe auch: {/ens=Neopronomen „ens“}.<br/><br/>
+            Formen vorgestellt von Lann Hornscheidt.<br><br>
+            Siehe auch: {/ens=Neopronomen „ens“}.<br><br>
             „ens“ ist dabei dem Mittelteil aus „Mensch“ entnommen.
         `,
         declension: new NounDeclension({
@@ -145,8 +145,8 @@ const declensionPatterns: Record<string, DeclensionPattern> = {
     },
     'ex-Formen': {
         info: `
-            Formen vorgestellt von {https://www.lannhornscheidt.com/w_ortungen/nonbinare-w_ortungen/=Lann Hornscheidt und Lio Oppenländer}.<br/><br/>
-            Siehe auch: {/ex=Neopronomen „ex“}.<br/><br/>
+            Formen vorgestellt von {https://www.lannhornscheidt.com/w_ortungen/nonbinare-w_ortungen/=Lann Hornscheidt und Lio Oppenländer}.<br><br>
+            Siehe auch: {/ex=Neopronomen „ex“}.<br><br>
             „ex“ steht für Exit Gender und soll in Abgrenzung zu anderen Formen
             explizit beschreiben, dass sich eine Person nicht über Gender versteht.
         `,
@@ -159,8 +159,8 @@ const declensionPatterns: Record<string, DeclensionPattern> = {
     },
     Ojum: {
         info: `
-            Formen vorgestellt von {https://www.frumble.de/blog/2021/03/26/ueberlegungen-zu-einer-genderneutralen-deutschen-grammatik=Frumble}.<br/><br/>
-            Siehe auch: {/oj=Neopronomen „oj/ojm“}.<br/><br/>
+            Formen vorgestellt von {https://www.frumble.de/blog/2021/03/26/ueberlegungen-zu-einer-genderneutralen-deutschen-grammatik=Frumble}.<br><br>
+            Siehe auch: {/oj=Neopronomen „oj/ojm“}.<br><br>
             Die Idee ist, die theoretisch unspezifischen Formen auf -t, -ent, -ant und -or
             im Singular nicht durchzugendern:
             Wird das Ojum bei -er statt des generischen Maskulinums der Standard,

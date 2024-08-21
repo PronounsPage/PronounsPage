@@ -7,7 +7,7 @@ A presentation prepared by Andrea for workshops with employees of a large tech c
 
 <p>
     <a href="/docs-local/Inclusive language.pdf" target="_blank">
-        <img src="/img-local/blog/inclusive-language.png" class="hero" alt="First slide, click to download"/>
+        <img src="/img-local/blog/inclusive-language.png" class="hero" alt="First slide, click to download">
     </a>
 </p>
 

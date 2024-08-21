@@ -58,9 +58,9 @@ Sybil Grzybowskie
 ---
 
 <small>
-    [1] wciąż niemiło jednak słuchać o “obu płciach”<br/>
-    [2] WIELKI NAPIS ŻART dla osób, które nie rozumieją żartów tak jak ja<br/>
-    [3] tak na marginesie, z powodu naturalnej żeńskości nimf m.in. nazwy konkretnych drzew czy krzewów po starogrecku są rodzaju żeńskiego mimo typowo męskich końcówek wyrazów jak np.φηγός (fegos) - dąb czy θάψος (thapsos) - perukowiec podolski. Na polskim gruncie równie dobrze mogłybyśmy mieć driada Świerka i wszystko byłoby cacy.<br/> 
-    [4] tu musiałem dodać słowo elfki do słownika, bo podkreślało z sugestią na elfy. <br/>
+    [1] wciąż niemiło jednak słuchać o “obu płciach”<br>
+    [2] WIELKI NAPIS ŻART dla osób, które nie rozumieją żartów tak jak ja<br>
+    [3] tak na marginesie, z powodu naturalnej żeńskości nimf m.in. nazwy konkretnych drzew czy krzewów po starogrecku są rodzaju żeńskiego mimo typowo męskich końcówek wyrazów jak np.φηγός (fegos) - dąb czy θάψος (thapsos) - perukowiec podolski. Na polskim gruncie równie dobrze mogłybyśmy mieć driada Świerka i wszystko byłoby cacy.<br>
+    [4] tu musiałem dodać słowo elfki do słownika, bo podkreślało z sugestią na elfy. <br>
     [5] celowo jedynie maskulatyw. Słyszałyście kiedyś o homoseksualistkach chcących uczyć wasze dzieci masturbacji? Nie, to zawsze ci źli homoseksualiści! I co najwyżej złe lesby, ale one nie uczą dzieci masturbacji, bo kobieca masturbacja nie istnieje w przestrzeni publicznej, jak to na ogół bywa z przyjemnością seksualną u osób z waginami.
 </small>

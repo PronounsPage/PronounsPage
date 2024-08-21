@@ -44,7 +44,7 @@ module.exports = {
         'object-shorthand': 'warn',
         'prefer-const': 'warn',
         'prefer-template': 'warn',
-        'import/extensions': ['error', 'always'],
+        'import/extensions': ['error', 'ignorePackages'],
         'import/consistent-type-specifier-style': ['warn', 'prefer-top-level'],
         'import/no-cycle': 'warn',
         'import/no-self-import': 'error',

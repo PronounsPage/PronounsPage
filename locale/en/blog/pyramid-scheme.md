@@ -2,7 +2,7 @@
 
 <small>2022-11-03 | [@andrea](/@andrea)</small>
 
-<img src="/img-local/blog/alpha-males.png" class="d-none" alt="Screenshot of a tweet quoted below. A meme with a muscular doge labeled “Trans Guys – I am a man, in spite of a society that insisted otherwise from birth” and a sad doge labeled “Alpha Males – To be a man, I have to do arbitrary performative nonsense perfectly or my card will be revoked!”"/>
+<img src="/img-local/blog/alpha-males.png" class="d-none" alt="Screenshot of a tweet quoted below. A meme with a muscular doge labeled “Trans Guys – I am a man, in spite of a society that insisted otherwise from birth” and a sad doge labeled “Alpha Males – To be a man, I have to do arbitrary performative nonsense perfectly or my card will be revoked!”">
 
 <div class="alert alert-warning"><span class="fal fa-exclamation-triangle"></span> CW: homophobic slur</div>
 

@@ -31,8 +31,8 @@ Dlatego chcemy tu zebrać tabelki z postpłciowymi zaimkami – nie tylko osobow
     <tr><th>Dopełniacz <small>kogo? czego?</small></th><td>mojenu</td><td>twojenu</td><td>naszenu</td><td>waszenu</td></tr>
     <tr><th>Celownik <small>komu? czemu?</small></th><td>mojewu</td><td>twojewu</td><td>naszewu</td><td>waszewu</td></tr>
     <tr><th>Biernik <small>kogo? co?</small></th><td>moju</td><td>twoju</td><td>naszu</td><td>waszu</td></tr>
-    <tr><th>Narzędnik <small>z kim? z czym?</small><td>mojum</td><td>twojum</td><td>naszum</td><td>waszum</td></tr>
-    <tr><th>Miejscownik <small>o kim? o czym?</small><td>mojum</td><td>twojum</td><td>naszum</td><td>waszum</td></tr>
+    <tr><th>Narzędnik <small>z kim? z czym?</small></th><td>mojum</td><td>twojum</td><td>naszum</td><td>waszum</td></tr>
+    <tr><th>Miejscownik <small>o kim? o czym?</small></th><td>mojum</td><td>twojum</td><td>naszum</td><td>waszum</td></tr>
     <tr><th>Wołacz <small>o!</small></th><td>moju</td><td>twoju</td><td>naszu</td><td>waszu</td></tr>
 </table>
 
@@ -44,8 +44,8 @@ Dlatego chcemy tu zebrać tabelki z postpłciowymi zaimkami – nie tylko osobow
     <tr><th>Dopełniacz <small>kogo? czego?</small></th><td>tenu</td><td>tamtenu</td><td>owenu</td><td>tenych</td><td>tamtenych</td><td>owenych</td></tr>
     <tr><th>Celownik <small>komu? czemu?</small></th><td>tewu</td><td>tamtewu</td><td>owewu</td><td>tenym</td><td>tamtenym</td><td>owenym</td></tr>
     <tr><th>Biernik <small>kogo? co?</small></th><td>tenu</td><td>tamtenu</td><td>owenu</td><td>teny</td><td>tamteny</td><td>oweny</td></tr>
-    <tr><th>Narzędnik <small>z kim? z czym?</small><td>tum</td><td>tamtum</td><td>owum</td><td>tumy</td><td>tamtumy</td><td>owumy</td></tr>
-    <tr><th>Miejscownik <small>o kim? o czym?</small><td>tum</td><td>tamtum</td><td>owum</td><td>tumych</td><td>tamtumych</td><td>owumych</td></tr>
+    <tr><th>Narzędnik <small>z kim? z czym?</small></th><td>tum</td><td>tamtum</td><td>owum</td><td>tumy</td><td>tamtumy</td><td>owumy</td></tr>
+    <tr><th>Miejscownik <small>o kim? o czym?</small></th><td>tum</td><td>tamtum</td><td>owum</td><td>tumych</td><td>tamtumych</td><td>owumych</td></tr>
 </table>
 
 ## Pytajacy, względny
@@ -55,8 +55,8 @@ Dlatego chcemy tu zebrać tabelki z postpłciowymi zaimkami – nie tylko osobow
     <tr><th>Dopełniacz <small>kogo? czego?</small></th><td>którenu?</td></tr>
     <tr><th>Celownik <small>komu? czemu?</small></th><td>którewu?</td></tr>
     <tr><th>Biernik <small>kogo? co?</small></th><td>któru?</td></tr>
-    <tr><th>Narzędnik <small>z kim? z czym?</small><td>którum?</td></tr>
-    <tr><th>Miejscownik <small>o kim? o czym?</small><td>którum?</td></tr>
+    <tr><th>Narzędnik <small>z kim? z czym?</small></th><td>którum?</td></tr>
+    <tr><th>Miejscownik <small>o kim? o czym?</small></th><td>którum?</td></tr>
 </table>
 
 ## Nieokreślony
@@ -66,8 +66,8 @@ Dlatego chcemy tu zebrać tabelki z postpłciowymi zaimkami – nie tylko osobow
     <tr><th>Dopełniacz <small>kogo? czego?</small></th><td>ktosienu</td></tr>
     <tr><th>Celownik <small>komu? czemu?</small></th><td>ktosiewu</td></tr>
     <tr><th>Biernik <small>kogo? co?</small></th><td>ktosiu</td></tr>
-    <tr><th>Narzędnik <small>z kim? z czym?</small><td>ktosium</td></tr>
-    <tr><th>Miejscownik <small>o kim? o czym?</small><td>ktosium</td></tr>
+    <tr><th>Narzędnik <small>z kim? z czym?</small></th><td>ktosium</td></tr>
+    <tr><th>Miejscownik <small>o kim? o czym?</small></th><td>ktosium</td></tr>
 </table>
 
 ## Przeczące
@@ -77,6 +77,6 @@ Dlatego chcemy tu zebrać tabelki z postpłciowymi zaimkami – nie tylko osobow
     <tr><th>Dopełniacz <small>kogo? czego?</small></th><td>niktenu</td></tr>
     <tr><th>Celownik <small>komu? czemu?</small></th><td>niktewu</td></tr>
     <tr><th>Biernik <small>kogo? co?</small></th><td>niktu</td></tr>
-    <tr><th>Narzędnik <small>z kim? z czym?</small><td>niktum</td></tr>
-    <tr><th>Miejscownik <small>o kim? o czym?</small><td>niktum</td></tr>
+    <tr><th>Narzędnik <small>z kim? z czym?</small></th><td>niktum</td></tr>
+    <tr><th>Miejscownik <small>o kim? o czym?</small></th><td>niktum</td></tr>
 </table>

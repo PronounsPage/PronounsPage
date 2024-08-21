@@ -25,7 +25,7 @@ Mam nadzieję, że teraz ruszą. Chcę namawiać do spróbowania osoby, które i
 <aside class="card card-primary w-lg-50 float-lg-end m-3">
     <div class="card-header">
         <p class="h4 mb-0">
-            Diagnostyka i tranzycja<br/>
+            Diagnostyka i tranzycja<br>
             <small> – poradnik Hanny*</small>
         </p>
     </div>
@@ -41,7 +41,7 @@ Mam nadzieję, że teraz ruszą. Chcę namawiać do spróbowania osoby, które i
         </div>
     </div>
     <div class="card-footer small">
-        <p class="mb-0">* na podstawie rozmów z Mileną Adamczewską-Stachurą z inicjatywy Prawo Nie Wyklucza, specjalizującej w prawie antydyskryminacyjnym i ochronie praw człowieka<p></p>
+        <p class="mb-0">* na podstawie rozmów z Mileną Adamczewską-Stachurą z inicjatywy Prawo Nie Wyklucza, specjalizującej w prawie antydyskryminacyjnym i ochronie praw człowieka</p>
     </div>
 </aside>
 

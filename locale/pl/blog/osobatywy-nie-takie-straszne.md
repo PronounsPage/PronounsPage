@@ -52,12 +52,12 @@ tak więc mamy do czynienia z trzema możliwościami zapisu „osoby z Monako”
 Należy pamiętać że w przypadku osobatywów od wyrazów pisanych z dużej również <u>oba wyrazy</u>
 piszemy z dużej litery – tak jak „Morze Bałtyckie”.
 
-<hr/>
-<small>
+<hr>
+<div class="small">
 <sup>[1]</sup> Zaleca się używanie liczebników zbiorowych mówiąc o grupach mieszanych lub nieznanych płciowo, a więc przy osobatywach:
 <ul>
     <li><u>cztery</u> kucharki,</li>
     <li><u>czterej</u> kucharze <em>lub</em> <u>czterech</u> kucharzy,</li>
     <li><u>czworo</u> osób kucharskich.</li>
 </ul>
-</small>
+</div>

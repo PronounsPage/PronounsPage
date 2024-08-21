@@ -8,7 +8,7 @@
         To jest wpis gościnny.
     </p>
     <p>
-        Drogie Osoby,<br/>
+        Drogie Osoby,<br>
         w porozumieniu ze społecznością grupy <a href="https://www.facebook.com/groups/aseksualni.polska/" target="_blank" rel="noopener">Aseksualni Polska</a> publikujemy list otwarty
         do <a href="https://czarne.com.pl/" target="_blank" rel="noopener">Wydawnictwa Czarne</a>, które opublikowało polską edycję książki 
         <a href="https://czarne.com.pl/katalog/ksiazki/asy" target="_blank" rel="noopener">„Asy. Czego może nauczyć nas aseksualność”</a> Angeli Chen

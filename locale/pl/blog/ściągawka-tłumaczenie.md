@@ -188,7 +188,7 @@ Oto kilka naszych propozycji:
 ### [thon/thons](https://en.pronouns.page/thon) → [ta/tej](/ta)
 
 > Znana os. piosenkarska wyoutowała się jako niebinarna.  
-> – Co Cię do tego skłoniło? (_unikanie_) _lub_: – Dlaczego to zrobiłaś, osobo? (_podkreślenie osobatywu_)<br/>
+> – Co Cię do tego skłoniło? (_unikanie_) _lub_: – Dlaczego to zrobiłaś, osobo? (_podkreślenie osobatywu_)<br>
 > – Chciałam żyć ze sobą w zgodzie – ta osoba odpowiada, a na tej twarzy pojawia się uśmiech.
 
 ### [void/voids/voidself](https://en.pronouns.page/void) → void/void, byłovm zmęczonovm

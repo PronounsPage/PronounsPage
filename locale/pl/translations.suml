@@ -74,7 +74,7 @@ home:
 
 pronouns:
     header: 'Zaimki'
-    headerLong: 'Niebinarne zaimki<br/> i inne formy'
+    headerLong: 'Niebinarne zaimki<br> i inne formy'
     examples:
         header: 'Przykłady użycia w zdaniu'
     plural: 'Liczba mnoga'
@@ -1313,7 +1313,7 @@ contact:
             Wspieramy również działania na rzecz równości i sprawiedliwości społecznej.
         extra:
             - '{/blog/skąd-nazwa-kolektywu=Skąd nazwa kolektywu?}'
-            - 'Formy używane przez nas jako grupę: {/ona/ich=ona/ich/-łośmy}<br/>(np. „zrobiłośmy”, „ogłosiłoście”)'
+            - 'Formy używane przez nas jako grupę: {/ona/ich=ona/ich/-łośmy}<br>(np. „zrobiłośmy”, „ogłosiłoście”)'
         logo: 'Logo kolektywu to połączenie symbolu transpłciowości z chmurką dialogową symbolizującą język.'
         members: 'Obecny skład'
         member: 'Osoba członkowska kolektywu'

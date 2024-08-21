@@ -7,7 +7,7 @@
 Podesłano mi dzisiaj [link do fragmentu wykładu](https://www.facebook.com/watch/?v=1253316215424540)
 prof. Jerzego Bralczyka z komentarzem Macieja Kaweckiego:
 
-<p class="text-center"><iframe src="https://www.facebook.com/plugins/video.php?height=314&href=https%3A%2F%2Fwww.facebook.com%2Fkawecki.maciej%2Fvideos%2F1253316215424540%2F&show_text=true&width=560&t=0" style="max-width: 100%; width: 560px; height: 429px" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowFullScreen="true"></iframe></p>
+<p class="text-center"><iframe src="https://www.facebook.com/plugins/video.php?height=314&href=https%3A%2F%2Fwww.facebook.com%2Fkawecki.maciej%2Fvideos%2F1253316215424540%2F&show_text=true&width=560&t=0" style="max-width: 100%; width: 560px; height: 429px; border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe></p>
 
 I choć niezbyt mnie dziwi konserwatywne podejście starszej osoby,
 [która już wcześniej w podobnym tonie się wypowiadała](https://ksiazki.wp.pl/w-tvp-wysmiewali-osoby-niebinarne-profesor-bralczyk-rozumie-dlaczego-6616979703601760a),
