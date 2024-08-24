@@ -15,7 +15,7 @@ Wielu osobatywów używamy w powszechnej mowie i nie widzimy w nich nic złego: 
 Zatem choć wiele osobatywów jest niewątpliwie formami rzadkimi i nietypowymi, to ciężko je nazwać „niepoprawnymi”.
 
 Aby zapisy regulaminu były wiążące, muszą być zrozumiałe, precyzyjne i zgodne z przepisami prawa.
-Naszym zdaniem, intencja tekstu prawnego użyawjącego osobatywy jest jasna i jednoznaczna.
+Naszym zdaniem, intencja tekstu prawnego używającego osobatywy jest jasna i jednoznaczna.
 Ciężko nam sobie wyobrazić, żeby osoba dobrze znająca język polski i działająca w dobrej wierze
 rzeczywiście nie miała pojęcia, co może oznaczać zapis „osoby wolontariackie są zobowiazane do XYZ”…
 Jest to tym bardziej prawdziwe, jeśli chodzi o dokument sporządony przez organizację queerową lub sojuszniczą
