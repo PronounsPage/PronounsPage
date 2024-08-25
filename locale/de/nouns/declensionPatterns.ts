@@ -36,7 +36,8 @@ const declensionPatterns: Record<string, DeclensionPattern> = {
     },
     'I-Formen': {
         info: `
-            Verwendet u.a. in den Romanen „Hinter den Laboren“ und „Suizidalien“,
+            Verwendet u.a. in den Romanen „{https://projektwerkstatt.de/media/text/ebooks_hinter_den_laboren.pdf=Hinter den Laboren}“
+            und „{https://projektwerkstatt.de/media/text/ebooks_suizidalien.pdf=Suizidalien}“,
             sowie bekannt in aktivistischen Kontexten.<br><br>
             Eine Variante benutzt {https://uebers-klima-reden.de/aktivisti/=das -i Suffix als geschlechtsneutralen Pluralmarker},
             medial ist jedoch {https://uebers-klima-reden.de/aus-aktivisti-werden-aktivistis/=das -i Suffix als Singularmarker und -is als Pluralmarker} etabliert.
