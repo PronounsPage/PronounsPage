@@ -3738,6 +3738,7 @@ redirects:
     - { from: '^/s%C5%82ownik$', to: '/rzeczowniki' }
     - { from: '^/s%C5%82owniki$', to: '/rzeczowniki' }
     - { from: '^/słownik$', to: '/rzeczowniki' }
+    - { from: '^/rzeczowniki/terminologia', to: '/terminologia' }
     - { from: '^/literatura$', to: '/korpus' }
     - { from: '^/cenzus', to: '/spis' }
     - { from: '^/blog/rada-j%C4%99zyka-neutralnego$', to: '/kolektyw-rjn' }

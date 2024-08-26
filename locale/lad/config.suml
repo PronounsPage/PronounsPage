@@ -139,6 +139,7 @@ calendar:
 census:
     enabled: false
 
-redirects: []
+redirects:
+    - { from: '^/diksionaryo/terminolojia', to: '/terminolojia' }
 
 api: ~

@@ -503,6 +503,7 @@ calendar:
 census:
     enabled: false
 
-redirects: []
+redirects:
+    - { from: '^/substantive/terminologie', to: '/terminologie' }
 
 api: ~
