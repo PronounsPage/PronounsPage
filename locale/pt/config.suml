@@ -166,6 +166,7 @@ calendar:
 census:
     enabled: false
 
-redirects: []
+redirects:
+    - { from: '^/dicionario/terminologia', to: '/terminologia' }
 
 api: ~

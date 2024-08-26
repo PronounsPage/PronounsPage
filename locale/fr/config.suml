@@ -153,6 +153,6 @@ census:
     enabled: false
 
 redirects:
-    - { from: '^/blog/neutral-language-council$', to: '/team' }
+    - { from: '^/dictionnaire/terminologie', to: '/terminologie' }
 
 api: ~

@@ -471,6 +471,7 @@ ads:
 
 redirects:
     - { from: '^/blog/neutral-language-council$', to: '/team' }
+    - { from: '^/dictionary/terminology', to: '/terminology' }
 
 api:
     examples:

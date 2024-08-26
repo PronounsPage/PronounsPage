@@ -160,6 +160,7 @@ calendar:
 census:
     enabled: false
 
-redirects: []
+redirects:
+    - { from: '^/ordbok/terminologi', to: '/terminologi' }
 
 api: ~

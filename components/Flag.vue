@@ -2,7 +2,7 @@
     <span class="flag-wrapper">
         <a
             v-if="link"
-            :href="link.startsWith('http') ? link : `/${$config.nouns.route}/${$config.terminology.route}#${link.toLowerCase()}`"
+            :href="link.startsWith('http') ? link : `/${$config.terminology.route}#${link.toLowerCase()}`"
             target="_blank"
             rel="noopener"
             :title="alt"

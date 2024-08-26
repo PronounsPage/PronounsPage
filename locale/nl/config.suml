@@ -153,6 +153,7 @@ calendar:
 census:
     enabled: false
 
-redirects: []
+redirects:
+    - { from: '^/woordenboek/terminologie', to: '/terminologie' }
 
 api: ~

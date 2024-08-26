@@ -382,14 +382,6 @@ const nuxtConfig: NuxtConfig = {
                     path: `/${encodeURIComponent(config.terminology.route)}`,
                     component: resolve(__dirname, 'routes/terminology.vue'),
                 });
-
-                if (config.nouns.enabled) {
-                    // TODO remove later
-                    routes.push({
-                        path: `/${encodeURIComponent(config.nouns.route)}/${encodeURIComponent(config.terminology.route)}`,
-                        component: resolve(__dirname, 'routes/terminology.vue'),
-                    });
-                }
             }
 
             if (config.names.enabled) {

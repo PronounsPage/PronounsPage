@@ -283,6 +283,7 @@ calendar:
 census:
     enabled: false
 
-redirects: []
+redirects:
+    - { from: '^/dictionary/terminology', to: '/terminology' }
 
 api: ~
