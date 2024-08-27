@@ -45,10 +45,16 @@ export default {
                 .filter((product) => product.availableForSale)
                 .sort(() => 0.5 - Math.random())
                 .slice(0, 4);
-        });
 
-        const columnist = new Columnist(this.$el.querySelector('.columnist-wall'));
-        columnist.start();
+            const columnist = new Columnist(this.$el.querySelector('.columnist-wall'));
+            columnist.start();
+        });
     },
 };
 </script>
+
+<style lang="scss" scoped>
+section {
+    overflow: hidden;
+}
+</style>
