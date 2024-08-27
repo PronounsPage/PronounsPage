@@ -42,6 +42,7 @@ import calendarRoute from './routes/calendar.ts';
 import translationsRoute from './routes/translations.ts';
 import subscriptionRoute from './routes/subscription.ts';
 import discord from './routes/discord.ts';
+import sentryRoute from './routes/sentry.ts';
 
 const MemoryStore = memorystore(session);
 
@@ -60,6 +61,10 @@ app.use(express.json({
     },
 }));
 app.use(express.urlencoded({ extended: true }));
+app.use(express.raw({
+    limit: '10 MB',
+    type: 'text/plain',
+}));
 app.use(cookieParser());
 app.use(session({
     secret: process.env.SECRET!,
@@ -179,6 +184,7 @@ app.use(calendarRoute);
 app.use(translationsRoute);
 app.use(subscriptionRoute);
 app.use(discord);
+app.use(sentryRoute);
 
 app.use(Sentry.Handlers.errorHandler());
 
