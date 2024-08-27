@@ -90,7 +90,7 @@ export default [
     new Event('bi_creators_day', 'Bisexual', 4, day(15), EventLevel.Day, ['bisexual']),
     new Event('aplatonic_visibility_day', '_Aplatonic', 5, day(4), EventLevel.Day, ['aplatonic', 'aplatonic spectrum']),
     new Event('aromantic_visibility_day', 'Aromantic', 6, day(5), EventLevel.Day, ['aromantic', 'aromantic spectrum']),
-    new Event('aromantic_visibility_day', 'Aromantic', 8, day(25), EventLevel.Day, ['aromantic', 'aromantic spectrum']),
+    new Event('aromantic_spectrum_visibility_day', 'Aromantic', 8, day(25), EventLevel.Day, ['aromantic', 'aromantic spectrum']),
     new Event('nonmonogamy_visibility_day', '_non-monogamy', 7, day(15), EventLevel.Day, ['non-monogamy']),
 
     // --- dynamic date ---

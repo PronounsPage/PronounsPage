@@ -1519,7 +1519,7 @@ calendar:
         bi_creators_day: 'Giornata dei Creatori Bisessuali'
         wrath_month: 'Mese dell’Ira Queer'
         lesbian_aunts_day: 'Giornata delle Zie Lesbiche'
-        aromantic_visibility_day: 'Giornata per la visibilità delle persone aromantiche'
+        aromantic_visibility_day: '{https://aromanticvisibilityday.org/=Giornata per la visibilità delle persone aromantiche}'
         nonmonogamy_visibility_day: '{https://www.dayofvisibility.com/=Giornata per la visibilità della non-monogamia (in inglese)}'
         aplatonic_visibility_day: 'Giornata della visibilità aplatonica'
         omnisexual_day: 'Giornata della visibilità onnisessuale'

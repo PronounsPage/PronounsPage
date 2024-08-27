@@ -1811,7 +1811,7 @@ calendar:
         wrath_month: 'Queer Öfke Ayı'
         lesbian_aunts_day: '{/terminoloji#lesbian=Lezbiyen} Teyzeler Günü'
         aplatonic_visibility_day: '{/terminoloji#aplatonic=Aplatonik} Görünürlük Günü'
-        aromantic_visibility_day: '{/terminoloji#aromantic=Aromantik} Görünürlük Günü'
+        aromantic_visibility_day: '{/terminoloji#aromantic=Aromantik} {https://aromanticvisibilityday.org/=Görünürlük Günü}'
         nonmonogamy_visibility_day: '{https://www.dayofvisibility.com/=Çok eşliliğin görünürlüğünün sağlandığı gün}'
     banner: 'Kutluyoruz'
     celebrating_custom: 'Şu XZ kutlanır'

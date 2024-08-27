@@ -1679,7 +1679,7 @@ calendar:
         wrath_month: 'Mes de la Ira'
         lesbian_aunts_day: 'Día de les tíes lesbianes'
         aplatonic_visibility_day: 'Día de la Visibilidad Aplatónica'
-        aromantic_visibility_day: 'Día de la Visibilidad Arromántica'
+        aromantic_visibility_day: '{https://aromanticvisibilityday.org/=Día de la Visibilidad Arromántica}'
         nonmonogamy_visibility_day: '{https://www.dayofvisibility.com/=Día de la Visibilidad de la No Monogamia}'
         nonbinary_week___timeDescription: 'en la semana (lun-dom) alrededor del 14 de julio'
     banner: 'Hoy celebramos'

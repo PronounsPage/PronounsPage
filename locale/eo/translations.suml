@@ -691,7 +691,7 @@ calendar:
         transition_week: 'Semajno de Transgenra Transiro'
         wrath_month: 'Kolermonato'
         lesbian_aunts_day: 'Tago de Lesbaj Onklinoj'
-        aromantic_visibility_day: 'Tego de Videbleco de Senromantikemuloj'
+        aromantic_visibility_day: '{https://aromanticvisibilityday.org/=Tego de Videbleco de Senromantikemuloj}'
         black_ribbon_day: 'Tago de Nigra Rubando'
         sex_worker_pride: 'Fiertago de Sekslaboristoj'
         aids_day: 'Monda Tago de Aidoso'

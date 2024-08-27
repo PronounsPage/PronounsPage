@@ -1710,7 +1710,7 @@ calendar:
         wrath_month: 'Luna Mâniei Queer'
         lesbian_aunts_day: 'Ziua Mătușei {/terminologie#lesbiană=Lesbiene}'
         aplatonic_visibility_day: 'Ziua Vizibilității persoanelor Aplatonice'
-        aromantic_visibility_day: 'Ziua Vizibilității persoanelor {/terminologie#aromantic=Aromantice}'
+        aromantic_visibility_day: '{https://aromanticvisibilityday.org/=Ziua Vizibilității} persoanelor {/terminologie#aromantic=Aromantice}'
         nonmonogamy_visibility_day: '{https://www.dayofvisibility.com/=Ziua Vizibilității Non-monogamiei}'
         omnisexual_day: 'Ziua Vizibilității Omnisexualității'
     banner: 'Celebrăm/Comemorăm'

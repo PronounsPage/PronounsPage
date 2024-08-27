@@ -1297,7 +1297,7 @@ calendar:
         wrath_month: 'Mês da Ira Queer'
         lesbian_aunts_day: 'Dia das Tias Lésbicas'
         aplatonic_visibility_day: 'Dia da Visibilidade Aplatônica'
-        aromantic_visibility_day: 'Dia da Visibilidade Arromântica'
+        aromantic_visibility_day: '{https://aromanticvisibilityday.org/=Dia da Visibilidade Arromântica}'
         nonmonogamy_visibility_day: '{https://www.dayofvisibility.com/=Dia da Visibilidade para a Não-monogamia}'
     banner: 'Hoje celebramos/comemoramos'
     celebrating_custom: 'celebra-se'

@@ -1462,7 +1462,7 @@ calendar:
         bi_creators_day: 'Ngày Người Sáng tạo Nội dung Song tinh'
         wrath_month: 'Tháng Thịnh nộ của Người Đồng tính'
         lesbian_aunts_day: 'Ngày Các dì Đồng tính'
-        aromantic_visibility_day: 'Ngày Hiện diện Người Phi ái'
+        aromantic_visibility_day: '{https://aromanticvisibilityday.org/=Ngày Hiện diện Người Phi ái}'
         nonmonogamy_visibility_day: '{https://www.dayofvisibility.com/=Ngày Hiện diện người phi đơn ái}'
         aplatonic_visibility_day: 'Ngày Hiện diện Người Phi ái'
     banner: 'Chúng tôi đang kỉ niệm hoặc tưởng nhớ'

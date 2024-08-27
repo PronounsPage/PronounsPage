@@ -1475,7 +1475,7 @@ calendar:
         hiv_long_term_survivors_day: 'День обізнаності про людей, які довго живуть з ВІЛ'
         trans_history_month: 'Місяць трансгендерної історії'
         aplatonic_visibility_day: 'День видимості аплатонічних'
-        aromantic_visibility_day: 'День видимості аромантичних'
+        aromantic_visibility_day: '{https://aromanticvisibilityday.org/=День видимості аромантичних}'
         unlabeled_day: 'День видимості людей без ярликів'
         transition_week: 'Тиждень трансгендерного переходу'
         black_hiv_awareness_day: 'День обізнаності про ВІЛ та СНІД у темношкірих людей'

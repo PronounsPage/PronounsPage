@@ -1417,7 +1417,7 @@ calendar:
         autumn_testing_week: 'Неделя осеннего тестирования на ВИЧ в Европе'
         hiv_aging_awareness_day: 'День осведомленности о ВИЧ/СПИДе при старении'
         aplatonic_visibility_day: 'День видимости аплатоничных'
-        aromantic_visibility_day: 'День видимости аромантичных'
+        aromantic_visibility_day: '{https://aromanticvisibilityday.org/=День видимости аромантичных}'
         nonmonogamy_visibility_day: '{https://www.dayofvisibility.com/=День видимости немоногамии}'
     banner: 'Мы празднуем'
     celebrating_custom: 'празднуется'
