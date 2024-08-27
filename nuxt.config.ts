@@ -242,6 +242,9 @@ const nuxtConfig: NuxtConfig = {
                 return event;
             },
         },
+        clientConfig: {
+            tunnel: '/api/sentry/tunnel',
+        },
     },
     publicRuntimeConfig: {
         ...config,
