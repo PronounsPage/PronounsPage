@@ -667,27 +667,6 @@ contact:
         design:
             header: 'Tasarım yönergeleri ve varlıklar'
 
-workshops:
-    header: 'Atölyeler'
-    headerLong: 'Eğitim ve Atölyeler'
-    content:
-        - >
-            Eşit haklar, kapsayıcılık, saygı ve çeşitlilik gibi değerlerin önemini takdir ediyor musunuz ve bunları şirketinizde, kurumunuzda veya kuruluşunuzda
-            teşvik etmek mi istiyorsunuz? Çevrenizdeki insanların kapsayıcılık konusunda eğitim almasına yardımcı olmak mı istiyorsunuz?
-        - >
-            {/ekip=Kolektifimizin} ekip üyeleri kapsayıcı, <strong>ikili olmayan ve cinsiyetten bağımsız dil alanında eğitim ve atölyeler düzenliyor ve
-            DEI alanında danışmanlık hizmeti sunuyor</strong>. Daha geniş bir kapsamda iş birliğine de açığız, örneğin transgender hakları,
-            feminizm veya daha geniş anlamda LGBTQIAP+ topluluğunun hakları ve ihtiyaçları gibi konuları dikkate alarak belirli ihtiyaçlara
-            göre uyarlanmış bir ders hazırlayabiliriz.
-        - >
-            Şu anda Polonya, Hollanda ve İngiltere'de (seyahat masraflarının karşılanması koşuluyla) hem <strong>çevrimiçi</strong>
-            hem de yüz yüze İngilizce ve Lehçe dillerinde eğitim ve atölyeler sunuyoruz.
-        - >
-            Eğer ilgileniyorsanız <strong>{mailto:workshops@pronouns.page=workshops@pronouns.page}</strong> adresine e-posta gönderebilir, organizasyon türü, yer, tercih edilen tarih ve form,
-            beklenen katılımcı sayısı, hangi konulara odaklanmak istediğiniz vb. gibi bilgileri vermeyi unutmayın.
-        - >
-            Kâr amacı gütmeyen kuruluşlar için ücretlendirmeden feragat edebiliriz.
-
 support:
     header: 'Destek'
     description: >

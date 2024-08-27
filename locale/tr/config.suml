@@ -98,7 +98,7 @@ contact:
         route: 'ekip'
 
 workshops:
-    enabled: true
+    enabled: false
     route: 'atölyeler'
     email: 'workshops@pronouns.page'
 
