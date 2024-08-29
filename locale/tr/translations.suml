@@ -87,7 +87,7 @@ pronouns:
         description: >
             Bazı kişiler için hangi cinsiyet olduğunu belirten kelimeler önemli olsa bile, bazıları bu belirtmeleri çok umursamaz ve hepsini uygun bulurlar—
             tabii, kiminle konuşulduğunu konuşan anlatabilirse.
-        options: 'Diğer seçeneklere de göz atın [share]{/pronouns=burada}.'
+        # options: 'Diğer seçeneklere de göz atın [share]{/pronouns=burada}.'
     others: 'Diğer Türler'
     othersRaw: 'diğer'
     or: 'veya'
@@ -599,10 +599,9 @@ contact:
         description: >
             Bizler cinsiyetsiz ve cinsiyetten bağımsız dili araştırıp şekillendirip tanıtmaya çalışan queer bir kolektifiz.
             Bizler ayrıca sosyal adalet ve eşitlik çerçevesindeki hareketleri destekliyoruz.
-
-        extra:
-            - '{/blog/project-history=Projenin kısa tarihi}'
-            - '{/blog/why-the-name=Neden bu isim?}'
+        # extra:
+            # - '{/blog/project-history=Projenin kısa tarihi}'
+            # - '{/blog/why-the-name=Neden bu isim?}'
         logo: 'Kolektifin logosu, trans sembolü ve ili sembolize eden konuşma balonunun bir araya gelmiş halidir.'
         members: 'Mevcut üyeler'
         member: 'Kolektif üyesi'
@@ -794,15 +793,15 @@ profile:
     pronunciation:
         ipa: 'IPA''yı kullanarak telaffuz'
     pronouns: 'Zamirler'
-    pronounsInfo: >
-        Bir <strong>zamir</strong> (Örn. “they” ya da “she/her”) girebilirsin
-        ya da <strong>link</strong> (eg. “https://en.pronouns.page/e”)
-        veya özel 5 form yapabilirsin (eg. “ze/zem/zir/zirs/zirself”).
-        Unutma ki <strong>beş form da</strong> gereklidir,
-        diğer türlü uygulama sadece neyi anlatmaya çalıştığını tahmin edebilr.
-        Ayrıca cümleleri kendi formlarınla doldurmak için {/pronouns#generator=<strong>Jeneratörûmüzü</strong>} de kullanabilirsin.
-        Eğer zamirlerin{/pronouns#nameself=<strong>nameself desenini</strong>} kullanıyorsa,
-        çift nokta da kullanabilirsin (eg. “:star”).
+    # pronounsInfo: >
+        # Bir <strong>zamir</strong> (Örn. “they” ya da “she/her”) girebilirsin
+        # ya da <strong>link</strong> (eg. “https://en.pronouns.page/e”)
+        # veya özel 5 form yapabilirsin (eg. “ze/zem/zir/zirs/zirself”).
+        # Unutma ki <strong>beş form da</strong> gereklidir,
+        # diğer türlü uygulama sadece neyi anlatmaya çalıştığını tahmin edebilr.
+        # Ayrıca cümleleri kendi formlarınla doldurmak için {/pronouns#generator=<strong>Jeneratörûmüzü</strong>} de kullanabilirsin.
+        # Eğer zamirlerin{/pronouns#nameself=<strong>nameself desenini</strong>} kullanıyorsa,
+        # çift nokta da kullanabilirsin (eg. “:star”).
     pronounsNotFound: 'Bilinmeyen format. Lütfen yukarıdaki talimatları okuyun.'
     words: 'Kelimeler'
     wordsColumnHeader: 'Sütun başlığı'
@@ -1015,7 +1014,7 @@ crud:
     search: 'Ara…'
     author: 'Tarafından eklendi'
     saved: 'Değişiklikler başarıyla kaydedildi!'
-    loginRequired: 'Bir girdi açmak için {/account=Kayıt ol}'
+    loginRequired: 'Bir girdi açmak için {/hesap=Kayıt ol}'
     copy: 'Bağlantı kopyala'
     download: 'İndir'
     loadAll: 'Hepsini yükle…'
@@ -1678,16 +1677,16 @@ calendar:
         asexuality_day: '{https://internationalasexualityday.org/tr/=Uluslararası Aseksüel Günü}'
         bisexuality_day: 'Uluslararası {/terminoloji#bisexual=Biseksüel} Günü'
         drag_day: '{/terminoloji#drag=Drag} Day'
-        idahobit: 'Uluslararası {/terminoloji#homophobia=Homofobi}, {/terminoloji#transphobia=Transfobi} and {/terminology#biphobia=Bifobi} Karşıtlık Günü'
+        idahobit: 'Uluslararası {/terminoloji#homophobia=Homofobi}, {/terminoloji#transphobia=Transfobi} and {/terminoloji#biphobia=Bifobi} Karşıtlık Günü'
         intersex_day: '{/terminoloji#intersex=Intersex} Farkındalık Günü'
         intersex_remembrance_day: '{/terminoloji#intersex=Interseks} Anma Günü'
         lesbian_day: 'Uluslararası {/terminoloji#lesbian=Lezbiyen} Günü'
         lesbian_visibility_day: 'Uluslararası {/terminoloji#lesbian=Lezbiyen} Görünürlük Günü'
         coming_out_day: '{/terminoloji#coming%20out=Açılma} Günü'
         nonbinary_day: 'Uluslararası {/terminoloji#nonbinary=Nonbinary İnsanlar}ın Günü'
-        pan_day: '{/terminoloji#pansexual=Panseksüell} & {/terminology#panromantic=Panromantik} Farkındalık Günü'
+        pan_day: '{/terminoloji#pansexual=Panseksüell} & {/terminoloji#panromantic=Panromantik} Farkındalık Günü'
         trans_remembrance_day: '{/terminoloji#transgender=Trans} Anma Günü'
-        trans_visibility_day: 'International {/terminology#transgender=Trans} Görünürlük Günü'
+        trans_visibility_day: 'International {/terminoloji#transgender=Trans} Görünürlük Günü'
         zero_discrimination_day: 'Sıfır Ayrımcılık Günü'
         arospec_week: '{/terminoloji#aromantic%20spectrum=Aromantik Spektrum} Farkındalık Haftası'
         arospec_week___timeDescription: 'Sevgililer Günü''nü takip eden Pazar gününden itibaren tam hafta'
@@ -1702,7 +1701,7 @@ calendar:
         nonbinary_week: '{/terminoloji#nonbinary=Nonbinary} Farkındalık Haftası'
         nonbinary_week___timeDescription: '14 Temmuz’a Karşılık Gelen Hafta (Pazar-Pazartesi)'
         polyamory_day: '{/terminoloji#polyamory=Polyamory} Günü'
-        homophobia_sport: 'Uluslararası Sporda {/terminology#homophobia=Homofobi} Karşıtlık Günü'
+        homophobia_sport: 'Uluslararası Sporda {/terminoloji#homophobia=Homofobi} Karşıtlık Günü'
         gay_uncles_day: '{/terminoloji#gay=Gay} Amcalar Günü'
         gay_uncles_day___timeDescription: 'Ağustos ayının ikinci pazar günü'
         lgbtq_stem: '{https://prideinstem.org/lgbtstemday/=LGBTQ+ STEM Günü}'
@@ -1719,7 +1718,7 @@ calendar:
         social_justice_day: 'Dünya Sosyal Adalet Günü'
         stonewall_day: 'Stonewall İsyanlarının Yıldönümü'
         domestic_violence: 'LGBTQ Ailevi Şiddet Farkındalık Günü'
-        polysexual_day: '{/terminoloji#polysexual=Polyseksüel} & {/terminology#polyromantic=Polyromantik} Görünürlük Günü'
+        polysexual_day: '{/terminoloji#polysexual=Polyseksüel} & {/terminoloji#polyromantic=Polyromantik} Görünürlük Günü'
         orlando_day: 'Pulse Anma Haftası'
         aids_memorial: 'Uluslararası AIDS Mum Işığı Anıtı'
         aids_memorial___timeDescription: 'Mayıs ayının üçüncü pazar günü'
@@ -1734,11 +1733,11 @@ calendar:
         holocaust_remembrance_day: 'Uluslararası Holokost Anma Günü'
         family_equality_day: 'Uluslararası Aile Eşitliği Günü'
         family_equality_day___timeDescription: 'Mayıs ayının ilk pazar günü'
-        aro_month: '{/terminology#aromantic=Aromantik} Farkındalık Haftası'
+        aro_month: '{/terminoloji#aromantic=Aromantik} Farkındalık Haftası'
         black_ribbon_day: 'Siyah kurdele günü'
         black_queer_week: 'Siyahi {/terminoloji#queer=Queer} Tarihi Haftası'
         black_queer_week___timeDescription: 'Şubat ayının 3. haftası'
-        mena_lesbian_day: '{https://cihrs.org/%E2%80%8Efirst-annual-mena-lesbian-and-queer-womens-pride-day-in-honor-of-sarah-hegazi/?lang=en=Middle Eastern and North African} {/terminology#lesbian=Lezbiyen} ve {/terminology#queer=Queer} Kadınlarının Onur Günü'
+        mena_lesbian_day: '{https://cihrs.org/%E2%80%8Efirst-annual-mena-lesbian-and-queer-womens-pride-day-in-honor-of-sarah-hegazi/?lang=en=Middle Eastern and North African} {/terminoloji#lesbian=Lezbiyen} ve {/terminoloji#queer=Queer} Kadınlarının Onur Günü'
         hate_crime_awareness_week: 'Nefret Suçu Farkındalık Haftası'
         hate_crime_awareness_week___timeDescription: 'Ekim ayının ikinci ile üçüncü cumartesi günleri (her iki cumartesi dahil)'
         deaf_awareness_week: 'Sağır LGBTQ Farkındalık Haftası'
@@ -1776,7 +1775,7 @@ calendar:
         sex_worker_pride: '{https://www.nswp.org/event/sex-worker-pride=Seks İşçisi Gururu}'
         sex_worker_rights_day: '{https://www.nswp.org/event/international-sex-workers-rights-day=Uluslararası Seks İşçileri Hakları Günü}'
         sex_worker_violence_day: '{https://www.nswp.org/event/international-day-end-violence-against-sex-workers-6=Seks İşçilerine Yönelik Şiddete Son Verme Uluslararası Günü}'
-        omnisexual_omniromantic_day: '{/terminoloji#omnisexual=Omniseksüel} ve {/terminology#omniromantic=Omniromantik} Gurur ve Görünürlük Günü'
+        omnisexual_omniromantic_day: '{/terminoloji#omnisexual=Omniseksüel} ve {/terminoloji#omniromantic=Omniromantik} Gurur ve Görünürlük Günü'
         omnisexual_awareness_day: '{/terminoloji#omnisexual=Omniseksüel} Farkındalık Günü'
         hiv_is_not_a_crime: '{https://www.hivisnotacrime-etaf.org/=HIV Suç Değildir Farkındalık Günü}'
         trans_flag_day: '{https://twitter.com/hrc/status/1296122309036650497=Trans Bayrak Günü}'
