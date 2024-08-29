@@ -384,11 +384,6 @@ links:
             headline: 'Stats.fm'
             extra: ' – a tool for Spotify stats that uses our API for the pronouns field'
         -
-            icon: 'browser'
-            url: 'https://transsocial.me/'
-            headline: 'TransSocial'
-            extra: ' – a social media platform that integrates links to PronounsPage cards'
-        -
             icon: 'phone-volume'
             url: 'https://www.genderlessvoice.com/'
             headline: 'Q – GenderLess Voice'
