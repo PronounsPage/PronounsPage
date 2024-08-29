@@ -14,7 +14,7 @@ pronunciation:
             engine: 'standard'
 
 sources:
-    enabled: true
+    enabled: false
     route: 'kaynaklar'
     submit: true
     mergePronouns: {}
