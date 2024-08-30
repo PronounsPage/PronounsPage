@@ -1728,13 +1728,6 @@ calendar:
     onlyFirstDays: 'versiune doar cu primele zile ale evenimentelor lungi marcate'
     start: 'început'
 
-supportBanners:
-    ukraine:
-        header: 'Ținem cu Ucraina.'
-        link: '{https://supportukrainenow.org/translate-and-share-this/romanian=Iată cum o poți ajuta.}'
-    gaza:
-        header: 'Condamnăm crimele Israeliene de război din Gaza.'
-
 seo:
     keywords:
         - 'pronume'

@@ -1646,14 +1646,9 @@ calendar:
     onlyFirstDays: 'Version, bei der bei langen Ereignissen nur der jeweils erste Tag eingetragen ist'
     start: 'Beginn'
 
-supportBanners:
-    ukraine:
-        header: 'Wir stehen der Ukraine bei.'
-        link: >
-            {https://supportukrainenow.org/translate-and-share-this/konkrete-mglichkeiten-wie-man-der-ukraine-als-auslnder-helfen-kann=Wie du mithelfen kannst.}
-    gaza:
-        header: >
-            Die Sicherheit der israelischen und palästinensischen Bevölkerung sind untrennbar miteinander verbunden.
-        link: >
-            {https://www.humanrightscareers.com/issues/charities-helping-civilians-in-palestine/=Hier ist eine Liste
-            von vertrauenswürdigen Hilfsorganisationen, welche du unterstützen kannst.}
+supportBanner:
+    statement: 'Wir verurteilen Kriegsverbrechen auf das Schärfste.'
+    links: >
+        Erfahre mehr, wie du unschuldigen Betroffenen {https://supportukrainenow.org/new-de=in der Ukraine},
+        {https://www.humanrightscareers.com/issues/charities-helping-civilians-in-palestine/=in Gaza}
+        und {https://donate.unhcr.org/int/en/general](https://www.uno-fluechtlingshilfe.de/spenden-helfen/online-spenden=in anderen militärischen Konfliktregionen} helfen kannst.

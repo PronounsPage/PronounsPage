@@ -1056,10 +1056,3 @@ translationMode:
     action: 'Proposer des traductions'
     changes: 'Changements'
     logIn: 'Vous devez être connecté·e pour proposer des traductions'
-
-supportBanners:
-    ukraine:
-        header: 'Nous soutenons l''Ukraine.'
-        link: '{https://supportukrainenow.org/translate-and-share-this/comment-aider-lukraine-en-tant-qutranger=Voici comment aider.}'
-    gaza:
-        header: 'On condamne les crimes de guerres israéliens à Gaza'

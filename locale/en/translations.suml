@@ -1964,13 +1964,12 @@ calendar:
     onlyFirstDays: 'version with only the first days of long events marked'
     start: 'start'
 
-supportBanners:
-    ukraine:
-        header: 'We stand with Ukraine.'
-        link: '{https://supportukrainenow.org=Here''s how you can support them.}'
-    gaza:
-        header: 'We condemn Israeli war crimes in Gaza.'
-        link: '{https://www.humanrightscareers.com/issues/charities-helping-civilians-in-palestine/=Here''s a list of trusted charities you can support.}'
+supportBanner:
+    statement: 'We condemn war crimes.'
+    links: >
+        Here's how you can help innocent people {https://supportukrainenow.org=in Ukraine},
+        {https://www.humanrightscareers.com/issues/charities-helping-civilians-in-palestine/=in Gaza}
+        and {https://donate.unhcr.org/int/en/general=in other areas of military conflict}.
 
 seo:
     keywords:

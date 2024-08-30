@@ -1000,10 +1000,3 @@ calendar:
     celebrating_week: 'tähistatakse'
     celebrating_month: 'tähistatakse'
     link: 'Link'
-
-supportBanners:
-    ukraine:
-        header: 'Oleme Ukraina poolt.'
-        link: '{https://supportukrainenow.org=Siit näed, kuidas neid toetada.}'
-    gaza:
-        header: 'Mõistame hukka Iisraeli sõjakuriteod Gazas.'

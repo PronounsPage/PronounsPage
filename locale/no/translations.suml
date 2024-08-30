@@ -918,8 +918,3 @@ calendar:
         list: 'Liste over begivenheter'
     link: 'Lenke'
     full: 'Full kalender'
-
-supportBanners:
-    ukraine:
-        header: 'Vi står sammen med det ukrainske folket.'
-        link: '{https://supportukrainenow.org/=Slik kan du bidra.}'

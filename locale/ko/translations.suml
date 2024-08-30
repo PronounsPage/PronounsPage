@@ -1132,8 +1132,3 @@ calendar:
         labels: '라벨'
     link: '링크'
     full: '전체 캘린더'
-
-supportBanners:
-    ukraine:
-        header: '우린 우크라이나와 함께합니다.'
-        link: '{https://supportukrainenow.org/translate-and-share-this/local-versions/kr=당신이 도울 수 있는 방법.}'

@@ -746,12 +746,3 @@ calendar:
     headerLong: 'Kvirkalendaro'
     banner: 'Hodiaŭ estas jenaj celebrindaj aŭ memorindaj okazaĵoj'
 
-supportBanners:
-    ukraine:
-        header: 'Ni subtenas Ukrainion.'
-        link: '{https://supportukrainenow.org=Jen kiel vi povas apogi ĝin.}'
-    gaza:
-        header: 'Ni kondamnas militkrimojn de Izraelo en Gazao.'
-        link: >
-            {https://www.humanrightscareers.com/issues/charities-helping-civilians-in-palestine/=Jen listo de fidindaj
-            karitataj organizaĵoj, kiujn vi povas subteni.}

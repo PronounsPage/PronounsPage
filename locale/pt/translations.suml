@@ -1313,13 +1313,3 @@ calendar:
     full: 'Calendário completo'
     onlyFirstDays: 'versão somente com os primeiros dias de longos eventos marcados'
     start: 'começo'
-
-supportBanners:
-    ukraine:
-        header: 'Nós estamos com a Ucrânia.'
-        link: '{https://supportukrainenow.org/translate-and-share-this/portuguese=Saiba como ajudar o povo ucraniano também.}'
-    gaza:
-        header: 'Nós condenamos os crimes de guerra israelenses na Faixa de Gaza. '
-        link: >
-            {https://www.humanrightscareers.com/issues/charities-helping-civilians-in-palestine/=Encontre aqui uma lista
-            de instituições de caridade confiáveis que você pode apoiar.}

@@ -876,8 +876,3 @@ calendar:
         list: 'Lista de afitos'
     link: 'Atadijo'
     full: 'Kalendario kompleto'
-
-supportBanners:
-    ukraine:
-        header: 'Somos solidaries kon Ukrania.'
-        link: '{https://supportukrainenow.org/translate-and-share-this/formas-reales-de-ayudar-a-ucrania-como-extranjero=Aki puedes ver komo arrimar.}'

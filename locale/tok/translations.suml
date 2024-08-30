@@ -612,10 +612,3 @@ translationMode:
 
 flags_alt:
     Progress_Pride_: 'sitelen kule leko la palisa kule supa luka wan li lon li kule ni:. loje en loje jelo en jelo en laso jelo en laso en laso loje. poka open la leko suli pi poka tu wan li lon li ni tawa lukin: ona li tawa tan poka open tawa poka pini. ona la palisa kule mute li lon li kule ni tan poka open: jelo en walo en loje walo en laso walo en kule ma pimeja en pimeja. jelo la sike laso loje lili li lon insa.'
-
-supportBanners:
-    ukraine:
-        header: 'ma Ukawina o wawa.'
-        link: '{https://supportukrainenow.org=o wawa e ona.}'
-    gaza:
-        header: 'ma Isale li jaki lon ma Kasa. ni li ike tawa mi.'

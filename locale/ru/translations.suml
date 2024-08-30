@@ -1434,12 +1434,9 @@ calendar:
     start: 'начинать'
     onlyFirstDays: 'версия с отмеченными только первыми днями длинных событий'
 
-supportBanners:
-    ukraine:
-        header: '24 февраля 2022 года российские войска вошли в Украину. Сейчас там гибнут люди.'
-        link: '{https://taplink.cc/nstsi=Узнайте, чем вы можете помочь!}'
-    gaza:
-        header: 'Мы против военных преступлений Израиля в секторе Газа.'
-        link: >
-            {https://www.humanrightscareers.com/issues/charities-helping-civilians-in-palestine/=Вот список доверяемых
-            благотворительных организаций, которые вы можете поддержать.}
+supportBanner:
+    statement: 'Мы осуждаем военные преступления.'
+    links: >
+        Вот ссылки через которые вы можете помочь мирным жителям {https://taplink.cc/nstsi=Украины},
+        {https://www.humanrightscareers.com/issues/charities-helping-civilians-in-palestine/=Сектора Газа}
+        и {https://donate.unhcr.org/int/en/general=других зон военных действий}.

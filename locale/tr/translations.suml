@@ -1809,13 +1809,12 @@ calendar:
     onlyFirstDays: 'Uzun olayların yalnızca ilk günlerinin işaretlendiği sürüm'
     start: 'Başlangıç'
 
-supportBanners:
-    ukraine:
-        header: 'Biz Ukrayna''nın yanındayız.'
-        link: '{https://supportukrainenow.org=İşte onları nasıl destekleyebileceğiniz.}'
-    gaza:
-        header: 'İsrail''in Gazze''deki savaş suçlarını kınıyoruz.'
-        link: '{https://www.humanrightscareers.com/issues/charities-helping-civilians-in-palestine/=İşte destekleyebileceğiniz güvenilir hayır kurumlarının listesi.}'
+supportBanner:
+    statement: 'Savaş suçlarını kınıyoruz'
+    links: >
+        İşte {{https://supportukrainenow.org/new-tu=Ukrayna'daki} masum insanlara nasıl yardım edebileceğiniz,
+        {https://ihh.org.tr/filistin-gazze=Gazze}
+        and {https://www.unhcr.org/tr/=diğer askeri çatışma alanlarında}.
 
 seo:
     keywords:

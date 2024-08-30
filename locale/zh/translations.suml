@@ -936,10 +936,3 @@ calendar:
     start: '开始'
     onlyFirstDays: '仅标记了长事件的第一天的版本'
 
-supportBanners:
-    ukraine:
-        header: '我們支持烏克蘭。'
-        link: '{https://supportukrainenow.org/translate-and-share-this/local-versions/tw=點擊獲得援助信息}'
-    gaza:
-        header: '我們對以色列在加沙作出的戰爭罪行予以強烈的譴責。'
-        link: '{https://www.humanrightscareers.com/issues/charities-helping-civilians-in-palestine/=点击获得援助慈善机构名单}'

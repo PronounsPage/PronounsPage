@@ -943,8 +943,3 @@ calendar:
         list: 'Evenementenlijst'
     link: 'Link'
     full: 'Volledige kalender'
-
-supportBanners:
-    ukraine:
-        header: 'Wij staan met Oekraïne.'
-        link: '{https://supportukrainenow.org/translate-and-share-this/praktische-manieren-waarop-jij-als-buitenlander-oekrane-kan-helpen=Hier is hoe je kunt helpen.}'

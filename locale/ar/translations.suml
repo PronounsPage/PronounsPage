@@ -1562,13 +1562,3 @@ calendar:
     full: 'اليومية الكاملة'
     onlyFirstDays: 'الإصدار الذي يحتوي على الأيام الأولى فقط من الأحداث الطويلة على اليومية'
     start: 'البدء'
-
-supportBanners:
-    ukraine:
-        header: 'نحن نقف مع أوكرانيا.'
-        link: '{https://supportukrainenow.org=يمكنك تقديم الدعم هنا.}'
-    gaza:
-        header: 'إننا ندين جرائم الحرب الإسرائيلية على الفلسطينيين.'
-        link: >
-            {https://www.humanrightscareers.com/issues/charities-helping-civilians-in-palestine/=هذه قائمة بالجمعيات
-            الخيرية الموثوقة التي يمكنك دعمها.}

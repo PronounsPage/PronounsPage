@@ -1036,10 +1036,3 @@ calendar:
         list: 'イベントのリスト'
     link: 'リンク'
     full: 'カレンダー全体を見る'
-
-supportBanners:
-    ukraine:
-        header: '私たちはウクライナを支援しています。'
-        link: '{https://supportukrainenow.org/translate-and-share-this/local-versions/jp=支援をする方法はこちら}'
-    gaza:
-        header: '私たちはガザにおけるイスラエル戦争の反対をしています。'

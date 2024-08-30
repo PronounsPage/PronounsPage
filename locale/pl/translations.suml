@@ -2353,13 +2353,13 @@ calendar:
     onlyFirstDays: 'wersja, gdzie zaznaczony jest tylko pierwszy dzień długich wydarzeń'
     start: 'pierwszy dzień'
 
-supportBanners:
-    ukraine:
-        header: 'Solidaryzujemy się z Ukrainą.'
-        link: '{https://supportukrainenow.org/translate-and-share-this/jak-pomc-ukrainie-znajdujc-si-poza-jej-granicami=Tutaj znajdziesz informacje, jak ją wesprzeć.}'
-    gaza:
-        header: 'Potępiamy izraelskie zbrodnie wojenne w Gazie.'
-        link: '{https://www.humanrightscareers.com/issues/charities-helping-civilians-in-palestine/=Tu znajdziesz listę zaufanych organizacji charytatywnych wartych wsparcia.}'
+supportBanner:
+    statement: 'Potępiamy zbrodnie wojenne.'
+    links: >
+        Pod następującymi linkami możesz pomóc niewynnym ofiarom
+        {https://supportukrainenow.org/translate-and-share-this/jak-pomc-ukrainie-znajdujc-si-poza-jej-granicami=w Ukrainie},
+        {https://www.humanrightscareers.com/issues/charities-helping-civilians-in-palestine/=w Gazie}
+        i {https://donate.unhcr.org/int/pl/general=innych obszarach ogarniętych konfliktami zbrojnymi}.
 
 isjp:
     header: 'Inkluzywny Słownik Języka Polskiego'

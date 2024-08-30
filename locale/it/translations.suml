@@ -1537,13 +1537,3 @@ calendar:
     full: 'Calendario completo'
     onlyFirstDays: 'versione con solo i primi giorni di eventi lunghi segnalati'
     start: 'inizio'
-
-supportBanners:
-    ukraine:
-        header: 'Noi siamo dalla parte dell’Ucraina.'
-        link: '{https://supportukrainenow.org=Ecco come puoi supportarla.}'
-    gaza:
-        header: 'Condanniamo i crimini di guerra Israeliani a Gaza.'
-        link: >
-            {https://www.humanrightscareers.com/issues/charities-helping-civilians-in-palestine/=Ecco un elenco di enti
-            di beneficenza affidabili che puoi supportare.}

@@ -1710,13 +1710,3 @@ translationMode:
         con el texto en inglés. Recuerde hacer clic en el botón "Confirmar cambios" una vez que haya terminado.
     logIn: 'Debes iniciar sesión para proponer traducciones.'
     commit: 'Cometer cambios'
-
-supportBanners:
-    ukraine:
-        header: 'Somos solidaries con Ucrania.'
-        link: '{https://supportukrainenow.org/translate-and-share-this/formas-reales-de-ayudar-a-ucrania-como-extranjero=Aquí puedes ver cómo apoyar.}'
-    gaza:
-        header: 'Condenamos los crímenes de guerra Israelíes en Gaza.'
-        link: >
-            {https://www.humanrightscareers.com/issues/charities-helping-civilians-in-palestine/=Aquí hay una lista de
-            beneficencias de confianza a las que puedes dar tu apoyo.}
