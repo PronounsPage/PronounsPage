@@ -129,6 +129,7 @@ sources:
         moderation: 'Los envíos deben ser aprobados antes de ser publicados.'
         key: 'Clave'
         keyInfo: 'Identificador para vincular fuentes entre versiones en varios idiomas y vincularlas con el diccionario.'
+        keyInfoConvention: 'Idealmente: La forma más sencilla del término, en inglés, en minúsculas.'
         images: 'Imágenes'
         spoiler: 'Spoiler'
         fragmentsInfo: >
@@ -1680,6 +1681,8 @@ calendar:
         lesbian_aunts_day: 'Día de les tíes lesbianes'
         aplatonic_visibility_day: 'Día de la Visibilidad Aplatónica'
         aromantic_visibility_day: '{https://aromanticvisibilityday.org/=Día de la Visibilidad Arromántica}'
+        aromantic_spectrum_visibility_day: >
+            {https://aromanticspectrumday.net/en/home-english=Día de la visibilidad del espectro arromántico (en inglés)}
         nonmonogamy_visibility_day: '{https://www.dayofvisibility.com/=Día de la Visibilidad de la No Monogamia}'
         nonbinary_week___timeDescription: 'en la semana (lun-dom) alrededor del 14 de julio'
     banner: 'Hoy celebramos'
