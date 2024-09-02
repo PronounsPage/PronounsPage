@@ -27,7 +27,7 @@
         "@sentry/vue": "^7.109.0",
         "abort-controller": "^3.0.0",
         "autoprefixer": "^10.4.5",
-        "avris-columnist": "^0.3.1",
+        "avris-columnist": "^0.3.3",
         "avris-futurus": "^1.0.2",
         "avris-generator": "^0.8.2",
         "avris-sorter": "^0.0.3",
