@@ -17,7 +17,7 @@ import { makeId } from '../src/helpers.ts';
 
 const primary = '#C71585';
 const primaryDark = '#810e57';
-const primaryLight = '#ff95bb';
+const primaryLight = '#ff63cb';
 const light = '#F8F9FA';
 const dark = '#212529';
 
