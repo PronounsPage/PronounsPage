@@ -45,8 +45,8 @@ dependencies:
     specifier: ^10.4.5
     version: 10.4.19(postcss@8.4.38)
   avris-columnist:
-    specifier: ^0.3.3
-    version: 0.3.3
+    specifier: ^0.3.4
+    version: 0.3.4
   avris-futurus:
     specifier: ^1.0.2
     version: 1.0.2
@@ -6303,8 +6303,8 @@ packages:
     resolution: {integrity: sha512-DMD0KiN46eipeziST1LPP/STfDU0sufISXmjSgvVsoU2tqxctQeASejWcfNtxYKqETM1UxQ8sp2OrSBWpHY6sw==}
     engines: {node: '>= 0.4'}
 
-  /avris-columnist@0.3.3:
-    resolution: {integrity: sha512-LdFmx0iEzAnkiuY4TmJBSCB8ET9sOMGHqXS72KItKmt4y+KEXmQoBkTZDlcYYmkmdOrzzqZXmMPqjcJR+Y9SZQ==}
+  /avris-columnist@0.3.4:
+    resolution: {integrity: sha512-0lnVm0GD6iccUguiTMmFZrf47oECOgQ0u1Y1ukLimbUx4gTxA1TmuUqIqMhpOWGrRCpO1Xgw7DhmVjNxXjosBg==}
     dev: false
 
   /avris-daemonise@0.0.2:
