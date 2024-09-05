@@ -2364,3 +2364,13 @@ supportBanner:
 isjp:
     header: 'Inkluzywny Słownik Języka Polskiego'
     homepage: '<strong>isjp.pl</strong> – inkluzywny słownik autokorekty'
+
+form:
+    persistent:
+        present:
+            question: >
+                Wygląda na to, że opuściłxś edytor bez zapisywania zmian.
+                Na twoim urządzeniu jest zapisany szkic z %time%. Czy chcesz go załadować?
+            load: 'Załaduj szkic'
+            abandon: 'Porzuć szkic'
+        saved: 'Szkic zapisany w twojej przeglądarce o %time%'

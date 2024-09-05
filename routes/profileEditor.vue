@@ -16,7 +16,7 @@
                 </div>
             </div>
 
-            <form :class="[saving ? 'saving' : '']" @submit.prevent="save">
+            <PersistentForm v-model="formData" uid="profile" :class="[saving ? 'saving' : '']" @submit.prevent="save">
                 <TabsNav
                     :tabs="['opinions', 'names', $config.pronouns.enabled ? 'pronouns' : undefined, 'description', 'flags', 'links', 'birthday', 'timezone', 'words', 'circle', 'calendar', 'sensitive', $isGranted() ? 'admin' : undefined]"
                     pills
@@ -38,8 +38,8 @@
 
                         <div class="form-group">
                             <label for="teamName">Team page display name:</label>
-                            <input v-model="teamName" class="form-control" name="teamName" maxlength="64">
-                            <PropagateCheckbox v-if="otherProfiles > 0" field="teamName" :before="beforeChanges.teamName" :after="teamName" @change="propagateChanged" />
+                            <input v-model="formData.teamName" class="form-control" name="teamName" maxlength="64">
+                            <PropagateCheckbox v-if="otherProfiles > 0" field="teamName" :before="beforeChanges.teamName" :after="formData.teamName" @change="propagateChanged" />
                         </div>
 
                         <hr>
@@ -54,13 +54,13 @@
 
                         <div class="form-group">
                             <label for="footerName">Footer display name:</label>
-                            <input v-model="footerName" class="form-control" name="footerName" maxlength="64">
-                            <PropagateCheckbox v-if="otherProfiles > 0" field="footerName" :before="beforeChanges.footerName" :after="footerName" @change="propagateChanged" />
+                            <input v-model="formData.footerName" class="form-control" name="footerName" maxlength="64">
+                            <PropagateCheckbox v-if="otherProfiles > 0" field="footerName" :before="beforeChanges.footerName" :after="formData.footerName" @change="propagateChanged" />
                         </div>
 
                         <div class="form-group">
                             <label for="footerAreas">Areas responsible for / contributing to:</label>
-                            <ListInput v-model="footerAreas" />
+                            <ListInput v-model="formData.footerAreas" />
                         </div>
 
                         <template v-if="$te('contact.team.credentials')">
@@ -74,12 +74,12 @@
 
                             <div class="form-group">
                                 <label for="credentials">Credentials:</label>
-                                <ListInput v-model="credentials" />
+                                <ListInput v-model="formData.credentials" />
                             </div>
 
                             <div class="form-group">
                                 <label for="credentials">Credentials level:</label>
-                                <select v-model="credentialsLevel" class="form-select">
+                                <select v-model="formData.credentialsLevel" class="form-select">
                                     <option :value="null"></option>
                                     <option :value="1">
                                         Higher education, but irrelevant field
@@ -107,7 +107,7 @@
 
                             <div class="form-group">
                                 <label for="credentials">Name for credentials:</label>
-                                <input v-model="credentialsName" class="form-control" placeholder="(not required)">
+                                <input v-model="formData.credentialsName" class="form-control" placeholder="(not required)">
                             </div>
                         </template>
                     </template>
@@ -118,7 +118,7 @@
                     </template>
                     <template #opinions>
                         <LegendOpinionListInput v-model="defaultOpinions" readonly class="mb-0" />
-                        <LegendOpinionListInput v-model="opinions" :maxitems="10" />
+                        <LegendOpinionListInput v-model="formData.opinions" :maxitems="10" />
                     </template>
 
                     <template #names-header>
@@ -130,9 +130,9 @@
                             <T>profile.namesInfo</T>
                         </p>
                         <OpinionListInput
-                            v-model="names"
+                            v-model="formData.names"
                             :prototype="{ value: '', opinion: 'meh', pronunciation: null }"
-                            :custom-opinions="opinions"
+                            :custom-opinions="formData.opinions"
                             :maxitems="128"
                             :maxlength="$config.profile.longNames ? 255 : 32"
                         >
@@ -140,8 +140,8 @@
                                 <PronunciationInput v-model="s.val.pronunciation" />
                             </template>
                         </OpinionListInput>
-                        <InlineMarkdownInstructions v-model="markdown" />
-                        <PropagateCheckbox v-if="otherProfiles > 0" field="names" :before="beforeChanges.names" :after="names" @change="propagateChanged" />
+                        <InlineMarkdownInstructions v-model="formData.markdown" />
+                        <PropagateCheckbox v-if="otherProfiles > 0" field="names" :before="beforeChanges.names" :after="formData.names" @change="propagateChanged" />
                     </template>
 
                     <template #pronouns-header>
@@ -155,7 +155,7 @@
                                 <T>profile.pronounsInfo</T>
                             </p>
                         </div>
-                        <OpinionListInput v-model="pronouns" :validation="validatePronoun" :custom-opinions="opinions" :maxitems="128" :maxlength="192" />
+                        <OpinionListInput v-model="formData.pronouns" :validation="validatePronoun" :custom-opinions="formData.opinions" :maxitems="128" :maxlength="192" />
                     </template>
 
                     <template #description-header>
@@ -163,8 +163,8 @@
                         <T>profile.description</T>
                     </template>
                     <template #description>
-                        <textarea v-model="description" class="form-control form-control-sm" maxlength="1024" rows="8"></textarea>
-                        <InlineMarkdownInstructions v-model="markdown" />
+                        <textarea v-model="formData.description" class="form-control form-control-sm" maxlength="1024" rows="8"></textarea>
+                        <InlineMarkdownInstructions v-model="formData.markdown" />
                     </template>
 
                     <template #flags-header>
@@ -175,7 +175,7 @@
                         <p class="small text-muted mb-0">
                             <T>profile.flagsInfo</T>
                         </p>
-                        <ButtonList v-slot="s" v-model="flags" :options="allFlagsOptions">
+                        <ButtonList v-slot="s" v-model="formData.flags" :options="allFlagsOptions">
                             <Flag
                                 :name="s.desc.split('|')[0]"
                                 :alt="s.desc.split('|')[1]"
@@ -183,17 +183,17 @@
                                 :asterisk="allFlags[s.v].asterisk"
                             />
                         </ButtonList>
-                        <PropagateCheckbox v-if="otherProfiles > 0" field="flags" :before="beforeChanges.flags" :after="flags" @change="propagateChanged" />
+                        <PropagateCheckbox v-if="otherProfiles > 0" field="flags" :before="beforeChanges.flags" :after="formData.flags" @change="propagateChanged" />
 
-                        <details class="form-group border rounded" :open="customFlags.length > 0">
+                        <details class="form-group border rounded" :open="formData.customFlags.length > 0">
                             <summary class="px-3 py-2">
                                 <T>profile.flagsCustom</T>
                             </summary>
                             <div class="border-top">
-                                <CustomFlagsWidget v-model="customFlags" sizes="flag" :maxitems="128" />
+                                <CustomFlagsWidget v-model="formData.customFlags" sizes="flag" :maxitems="128" />
                             </div>
                         </details>
-                        <PropagateCheckbox v-if="otherProfiles > 0" field="customFlags" :before="beforeChanges.customFlags" :after="customFlags" @change="propagateChanged" />
+                        <PropagateCheckbox v-if="otherProfiles > 0" field="customFlags" :before="beforeChanges.customFlags" :after="formData.customFlags" @change="propagateChanged" />
                         <Answer question="flags" small />
                     </template>
 
@@ -202,7 +202,7 @@
                         <T>profile.links</T>
                     </template>
                     <template #links>
-                        <ListInput v-model="links" :maxitems="128">
+                        <ListInput v-model="formData.links" :maxitems="128">
                             <template #default="s">
                                 <input
                                     v-model="s.val"
@@ -221,7 +221,7 @@
                                 </p>
                             </template>
                         </ListInput>
-                        <PropagateCheckbox v-if="otherProfiles > 0" field="links" :before="beforeChanges.links" :after="links" @change="propagateChanged" />
+                        <PropagateCheckbox v-if="otherProfiles > 0" field="links" :before="beforeChanges.links" :after="formData.links" @change="propagateChanged" />
                         <p class="small text-muted mb-0">
                             <Icon v="ad" />
                             <T>profile.linksRecommended</T>
@@ -249,16 +249,16 @@
                         <div class="input-group mb-3">
                             <ClientOnly>
                                 <datepicker
-                                    v-model="birthday"
+                                    v-model="formData.birthday"
                                     inline
                                     :disabled-dates="disabledDates"
                                     :open-date="disabledDates.from"
-                                    :initial-view="birthday !== null ? 'day' : 'year'"
+                                    :initial-view="formData.birthday !== null ? 'day' : 'year'"
                                 />
                             </ClientOnly>
                         </div>
-                        <PropagateCheckbox v-if="otherProfiles > 0" field="birthday" :before="beforeChanges.birthday" :after="birthday" @change="propagateChanged" />
-                        <button v-if="birthday !== null" type="button" class="btn btn-outline-danger btn-sm" @click="birthday = null">
+                        <PropagateCheckbox v-if="otherProfiles > 0" field="birthday" :before="beforeChanges.birthday" :after="formData.birthday" @change="propagateChanged" />
+                        <button v-if="formData.birthday !== null" type="button" class="btn btn-outline-danger btn-sm" @click="formData.birthday = null">
                             <Icon v="times" />
                             <T>crud.remove</T>
                         </button>
@@ -272,8 +272,8 @@
                         <p class="small text-muted">
                             <T>profile.timezone.info</T>
                         </p>
-                        <TimezoneSelect v-model="timezone" />
-                        <PropagateCheckbox v-if="otherProfiles > 0" field="timezone" :before="beforeChanges.timezone" :after="timezone" @change="propagateChanged" />
+                        <TimezoneSelect v-model="formData.timezone" />
+                        <PropagateCheckbox v-if="otherProfiles > 0" field="timezone" :before="beforeChanges.timezone" :after="formData.timezone" @change="propagateChanged" />
                     </template>
 
                     <template #words-header>
@@ -285,13 +285,13 @@
                             <h4 class="h5">
                                 <T>profile.column</T> {{ i + 1 }}
                             </h4>
-                            <input v-model="words[i].header" class="form-control form-control-sm mb-2" :placeholder="$t('profile.wordsColumnHeader')" maxlength="36">
-                            <OpinionListInput v-model="words[i].values" group="words" :custom-opinions="opinions" :maxitems="128" />
+                            <input v-model="formData.words[i].header" class="form-control form-control-sm mb-2" :placeholder="$t('profile.wordsColumnHeader')" maxlength="36">
+                            <OpinionListInput v-model="formData.words[i].values" group="words" :custom-opinions="formData.opinions" :maxitems="128" />
                         </template>
                         <button type="button" class="btn btn-outline-warning btn-sm" @click.prevent="resetWords">
                             <T>profile.editor.defaults</T>
                         </button>
-                        <InlineMarkdownInstructions v-model="markdown" />
+                        <InlineMarkdownInstructions v-model="formData.markdown" />
                     </template>
 
                     <template #circle-header>
@@ -303,7 +303,7 @@
                             <T>profile.circles.info</T>
                         </p>
 
-                        <CircleListInput v-model="circle" :maxitems="16" />
+                        <CircleListInput v-model="formData.circle" :maxitems="16" />
 
                         <CircleMentions />
                     </template>
@@ -317,7 +317,7 @@
                             <T>profile.sensitive.info</T>
                         </p>
 
-                        <ListInput v-model="sensitive" :maxlength="64" :maxitems="16" />
+                        <ListInput v-model="formData.sensitive" :maxlength="64" :maxitems="16" />
                     </template>
 
                     <template #calendar-header>
@@ -333,7 +333,7 @@
                             <p class="h5">
                                 <T>profile.calendar.customEvents.header</T><T>quotation.colon</T>
                             </p>
-                            <PersonalEventListInput v-model="customEvents" :maxitems="100" />
+                            <PersonalEventListInput v-model="formData.customEvents" :maxitems="100" />
                         </section>
 
                         <section class="my-5">
@@ -343,13 +343,13 @@
                             <!-- @vue-ignore -->
                             <PersonalCalendar
                                 :year="year"
-                                :events="events"
+                                :events="formData.events"
                                 class="my-3"
                                 remove-button
                                 :maxitems="100"
                                 @delete="(d) => events = events.filter(e => e !== d)"
                             />
-                            <PropagateCheckbox v-if="otherProfiles > 0" field="events" :before="beforeChanges.events" :after="events" @change="propagateChanged" />
+                            <PropagateCheckbox v-if="otherProfiles > 0" field="events" :before="beforeChanges.events" :after="formData.events" @change="propagateChanged" />
                             <!-- @vue-ignore -->
                             <CalendarEventsList :year="year" add-button @add="(e) => events.push(e)" />
                         </section>
@@ -364,7 +364,7 @@
                 </section>
 
                 <AdPlaceholder :phkey="['content-1', 'content-mobile-1']" />
-            </form>
+            </PersistentForm>
         </div>
     </Page>
 </template>
@@ -529,7 +529,7 @@ const buildProfile = (
     };
 };
 
-type AsyncData = ProfileFormValue & { beforeChanges: ProfileFormValue, otherProfiles: number } | Record<string, never>;
+type AsyncData = { formData: ProfileFormValue, beforeChanges: ProfileFormValue, otherProfiles: number } | Record<string, never>;
 
 export default link.extend({
     components: {
@@ -549,11 +549,11 @@ export default link.extend({
             authorization: `Bearer ${store.state.token}`,
         } })).profiles;
 
-        const profile = buildProfile(profiles, app.$config, app.$translator);
+        const formData = buildProfile(profiles, app.$config, app.$translator);
 
         return {
-            ...profile,
-            beforeChanges: JSON.parse(JSON.stringify(profile)),
+            formData,
+            beforeChanges: JSON.parse(JSON.stringify(formData)),
             otherProfiles: Object.keys(profiles).filter((locale) => locale !== app.$config.locale).length,
         };
     },
@@ -583,7 +583,7 @@ export default link.extend({
             }
             let mainPronoun = buildPronoun(pronouns, this.$config.profile.flags?.defaultPronoun, this.$config, this.$translator);
             let mainOpinion = -1;
-            for (const { value: pronoun, opinion } of this.pronouns) {
+            for (const { value: pronoun, opinion } of this.formData.pronouns) {
                 const opinionValue = opinions[opinion]?.value || 0;
                 if (opinionValue > mainOpinion) {
                     const p = this.normaliseAndBuildPronoun(pronoun);
@@ -620,28 +620,28 @@ export default link.extend({
                 await this.$post('/profile/save', {
                     username: this.$user()!.username,
 
-                    opinions: this.opinions,
-                    names: this.names,
-                    pronouns: this.pronouns,
-                    description: this.description,
-                    birthday: formatDate(this.birthday),
-                    timezone: this.timezone,
-                    links: [...this.links],
-                    flags: [...this.flags],
-                    customFlags: [...fixArrayObject(this.customFlags)],
-                    words: this.words,
-                    circle: this.circle,
-                    sensitive: this.sensitive,
-                    markdown: this.markdown,
-                    events: this.events,
-                    customEvents: this.customEvents,
+                    opinions: this.formData.opinions,
+                    names: this.formData.names,
+                    pronouns: this.formData.pronouns,
+                    description: this.formData.description,
+                    birthday: formatDate(this.formData.birthday),
+                    timezone: this.formData.timezone,
+                    links: [...this.formData.links],
+                    flags: [...this.formData.flags],
+                    customFlags: [...fixArrayObject(this.formData.customFlags)],
+                    words: this.formData.words,
+                    circle: this.formData.circle,
+                    sensitive: this.formData.sensitive,
+                    markdown: this.formData.markdown,
+                    events: this.formData.events,
+                    customEvents: this.formData.customEvents,
 
-                    teamName: this.teamName,
-                    footerName: this.footerName,
-                    footerAreas: this.footerAreas,
-                    credentials: this.credentials,
-                    credentialsLevel: this.credentialsLevel,
-                    credentialsName: this.credentialsName,
+                    teamName: this.formData.teamName,
+                    footerName: this.formData.footerName,
+                    footerAreas: this.formData.footerAreas,
+                    credentials: this.formData.credentials,
+                    credentialsLevel: this.formData.credentialsLevel,
+                    credentialsName: this.formData.credentialsName,
 
                     propagate: this.propagate,
                 } satisfies SaveProfilePayload);
@@ -685,7 +685,7 @@ export default link.extend({
         async resetWords(): Promise<void> {
             await this.$confirm();
 
-            this.words = [...defaultWords(this.$config)];
+            this.formData.words = [...defaultWords(this.$config)];
         },
         propagateChanged(field: string, checked: boolean): void {
             this.propagate = this.propagate.filter((f) => f !== field);

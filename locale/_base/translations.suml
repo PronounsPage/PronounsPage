@@ -1778,3 +1778,13 @@ supportBanner:
         Here's how you can help innocent people {https://supportukrainenow.org=in Ukraine},
         {https://www.humanrightscareers.com/issues/charities-helping-civilians-in-palestine/=in Gaza}
         and {https://donate.unhcr.org/int/en/general=in other areas of military conflict}.
+
+form:
+    persistent:
+        present:
+            question: >
+                It looks like you've left the editor without saving your changes.
+                There's a draft saved on your device on %time%. Would you like to load it?
+            load: 'Load draft'
+            abandon: 'Abandon draft'
+        saved: 'Draft saved in your browser at %time%'
