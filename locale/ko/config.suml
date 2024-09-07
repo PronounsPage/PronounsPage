@@ -77,17 +77,36 @@ terminology:
     enabled: true
     published: true
     categories:
-        - '성적 지향'
-        - '로맨틱 오리엔테이션'
-        - '3차 오리엔테이션'
-        - '성별'
-        - '성별 표현'
-        - '관계 모델'
-        - '언어'
-        - '매력'
-        - '정치'
-        - '편견'
-
+        -
+            key: '성적 지향'
+            text: '성적 지향'
+        -
+            key: '로맨틱 오리엔테이션'
+            text: '로맨틱 오리엔테이션'
+        -
+            key: '3차 오리엔테이션'
+            text: '3차 오리엔테이션'
+        -
+            key: '성별'
+            text: '성별'
+        -
+            key: '성별 표현'
+            text: '성별 표현'
+        -
+            key: '관계 모델'
+            text: '관계 모델'
+        -
+            key: '언어'
+            text: '언어'
+        -
+            key: '매력'
+            text: '매력'
+        -
+            key: '정치'
+            text: '정치'
+        -
+            key: '편견'
+            text: '편견'
     route: '술어'
 
 names:

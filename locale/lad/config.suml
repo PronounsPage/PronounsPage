@@ -51,16 +51,36 @@ terminology:
     enabled: true
     published: true
     categories:
-        - 'orientasion seksuala'
-        - 'orientasion romantika'
-        - 'orientasion tertiaria'
-        - 'djenero'
-        - 'ekspresion de djenero'
-        - 'model de relasion'
-        - 'lingua'
-        - 'atraksion'
-        - 'politika'
-        - 'predjudisio'
+        -
+            key: 'orientasion seksuala'
+            text: 'orientasion seksuala'
+        -
+            key: 'orientasion romantika'
+            text: 'orientasion romantika'
+        -
+            key: 'orientasion tertiaria'
+            text: 'orientasion tertiaria'
+        -
+            key: 'djenero'
+            text: 'djenero'
+        -
+            key: 'ekspresion de djenero'
+            text: 'ekspresion de djenero'
+        -
+            key: 'model de relasion'
+            text: 'model de relasion'
+        -
+            key: 'lingua'
+            text: 'lingua'
+        -
+            key: 'atraksion'
+            text: 'atraksion'
+        -
+            key: 'politika'
+            text: 'politika'
+        -
+            key: 'predjudisio'
+            text: 'predjudisio'
     route: 'terminolojia'
 
 names:

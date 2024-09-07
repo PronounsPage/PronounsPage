@@ -132,17 +132,36 @@ terminology:
     enabled: true
     published: true
     categories:
-        - 'sexual orientation'
-        - 'romantic orientation'
-        - 'tertiary orientation'
-        - 'gender'
-        - 'gender expression'
-        - 'relationship model'
-        - 'language'
-        - 'attraction'
-        - 'politics'
-        - 'prejudice'
-
+        -
+            key: 'sexual orientation'
+            text: 'sexual orientation'
+        -
+            key: 'romantic orientation'
+            text: 'romantic orientation'
+        -
+            key: 'tertiary orientation'
+            text: 'tertiary orientation'
+        -
+            key: 'gender'
+            text: 'gender'
+        -
+            key: 'gender expression'
+            text: 'gender expression'
+        -
+            key: 'relationship model'
+            text: 'relationship model'
+        -
+            key: 'language'
+            text: 'language'
+        -
+            key: 'attraction'
+            text: 'attraction'
+        -
+            key: 'politics'
+            text: 'politics'
+        -
+            key: 'prejudice'
+            text: 'prejudice'
     route: 'terminology'
 
 names:

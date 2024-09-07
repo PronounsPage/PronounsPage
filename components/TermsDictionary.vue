@@ -10,7 +10,7 @@
         <FilterBar
             v-model="filter.text"
             v-model:category="filter.category"
-            :categories="categories"
+            :categories="config.terminology.categories"
             submit-button
             @submit-clicked="form?.$el.scrollIntoView({ block: 'center' })"
         />
@@ -109,7 +109,7 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import type { Category, TermsEntryRaw } from '../src/classes.ts';
+import type { TermsEntryRaw } from '../src/classes.ts';
 import { TermsEntry } from '../src/classes.ts';
 import { buildDict, clearUrl, clearLinkedText } from '../src/helpers.ts';
 import { buildCalendar } from '../src/calendar/calendar.ts';
@@ -175,12 +175,6 @@ export default defineComponent({
         };
     },
     computed: {
-        categories(): Category[] {
-            return this.config.terminology.categories?.map((category) => ({
-                key: category,
-                text: category,
-            })) ?? [];
-        },
         entries(): Record<string, TermsEntry> {
             if (this.entriesAsyncData.status.value !== 'success') {
                 return {};

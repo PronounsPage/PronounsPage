@@ -10,7 +10,7 @@
         <FilterBar
             v-model="filter.text"
             v-model:category="filter.category"
-            :categories="categories"
+            :categories="config.nouns.categories"
             submit-button
             @submit-clicked="form?.$el.scrollIntoView({ block: 'center' })"
         />
@@ -147,7 +147,7 @@
 import { defineComponent } from 'vue';
 import { Noun, genders } from '../src/classes.ts';
 import { buildDict } from '../src/helpers.ts';
-import type { Category, NounRaw } from '../src/classes.ts';
+import type { NounRaw } from '../src/classes.ts';
 import type NounSubmitForm from './NounSubmitForm.vue';
 import type Table from './Table.vue';
 import useConfig from '../composables/useConfig.ts';
@@ -209,12 +209,6 @@ export default defineComponent({
         };
     },
     computed: {
-        categories(): Category[] {
-            return this.config.nouns.categories?.map((category) => ({
-                key: category,
-                text: category,
-            })) ?? [];
-        },
         nouns() {
             if (this.nounsAsyncData.status.value !== 'success') {
                 return {};

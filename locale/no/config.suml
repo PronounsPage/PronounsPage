@@ -56,17 +56,36 @@ terminology:
     enabled: true
     published: true
     categories:
-        - 'seksuell legning'
-        - 'romantisk legning'
-        - 'tertiær legning'
-        - 'kjønn'
-        - 'kjønns uttrykk'
-        - 'forholds modell'
-        - 'språk'
-        - 'attraksjon'
-        - 'politikk'
-        - 'fordom'
-
+        -
+            key: 'seksuell legning'
+            text: 'seksuell legning'
+        -
+            key: 'romantisk legning'
+            text: 'romantisk legning'
+        -
+            key: 'tertiær legning'
+            text: 'tertiær legning'
+        -
+            key: 'kjønn'
+            text: 'kjønn'
+        -
+            key: 'kjønns uttrykk'
+            text: 'kjønns uttrykk'
+        -
+            key: 'forholds modell'
+            text: 'forholds modell'
+        -
+            key: 'språk'
+            text: 'språk'
+        -
+            key: 'attraksjon'
+            text: 'attraksjon'
+        -
+            key: 'politikk'
+            text: 'politikk'
+        -
+            key: 'fordom'
+            text: 'fordom'
     route: 'terminologi'
 
 

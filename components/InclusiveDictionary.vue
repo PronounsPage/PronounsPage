@@ -10,7 +10,7 @@
         <FilterBar
             v-model="filter.text"
             v-model:category="filter.category"
-            :categories="categories"
+            :categories="config.inclusive.categories"
             submit-button
             @submit-clicked="form?.$el.scrollIntoView({ block: 'center' })"
         />
@@ -228,7 +228,7 @@
 import { defineComponent } from 'vue';
 import { InclusiveEntry } from '../src/classes.ts';
 import { buildDict, clearUrl, clearLinkedText } from '../src/helpers.ts';
-import type { Category, InclusiveEntryRaw } from '../src/classes.ts';
+import type { InclusiveEntryRaw } from '../src/classes.ts';
 import type InclusiveSubmitForm from './InclusiveSubmitForm.vue';
 import type Table from './Table.vue';
 import useConfig from '../composables/useConfig.ts';
@@ -294,12 +294,6 @@ export default defineComponent({
         };
     },
     computed: {
-        categories(): Category[] {
-            return this.config.inclusive.categories?.map((category) => ({
-                key: category,
-                text: category,
-            })) ?? [];
-        },
         entries() {
             if (this.entriesAsyncData.status.value !== 'success') {
                 return {};

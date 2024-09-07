@@ -60,16 +60,36 @@ terminology:
     enabled: true
     published: true
     categories:
-        - 'sexuella läggningar'
-        - 'romantiska läggningar'
-        - 'tertiära läggningar'
-        - 'kön'
-        - 'könsuttryck'
-        - 'relationsmodell'
-        - 'språk'
-        - 'attraktion'
-        - 'politik'
-        - 'fördomar'
+        -
+            key: 'sexuella läggningar'
+            text: 'sexuella läggningar'
+        -
+            key: 'romantiska läggningar'
+            text: 'romantiska läggningar'
+        -
+            key: 'tertiära läggningar'
+            text: 'tertiära läggningar'
+        -
+            key: 'kön'
+            text: 'kön'
+        -
+            key: 'könsuttryck'
+            text: 'könsuttryck'
+        -
+            key: 'relationsmodell'
+            text: 'relationsmodell'
+        -
+            key: 'språk'
+            text: 'språk'
+        -
+            key: 'attraktion'
+            text: 'attraktion'
+        -
+            key: 'politik'
+            text: 'politik'
+        -
+            key: 'fördomar'
+            text: 'fördomar'
 
     route: 'terminologi'
 

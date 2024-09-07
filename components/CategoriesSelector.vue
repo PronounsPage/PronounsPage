@@ -1,9 +1,11 @@
 <script setup lang="ts">
+import type { Category } from '~/src/classes.ts';
+
 const modelValue = defineModel<string[]>({ required: true });
 
 defineProps<{
     label: string;
-    categories: string[];
+    categories: Category[];
 }>();
 
 const toggleCategory = (category: string) => {
@@ -18,13 +20,14 @@ const toggleCategory = (category: string) => {
         <label><strong><Spelling :text="label" /><T>quotation.colon</T></strong></label>
         <button
             v-for="category in categories"
-            :key="category"
+            :key="category.key"
             type="button"
             :class="['badge border mx-1 text-decoration-none',
-                     modelValue.includes(category) ? 'bg-primary text-white' : 'bg-light text-primary']"
-            @click.prevent="toggleCategory(category)"
+                     modelValue.includes(category.key) ? 'bg-primary text-white' : 'bg-light text-primary']"
+            @click.prevent="toggleCategory(category.key)"
         >
-            <Spelling :text="category" />
+            <Icon v-if="category.icon" :v="category.icon" />
+            <Spelling :text="category.text" />
         </button>
     </div>
 </template>

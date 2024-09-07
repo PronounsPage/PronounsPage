@@ -284,12 +284,30 @@ nouns:
     plurals: true
     pluralsRequired: false
     categories:
-        - 'Bezeichnung'
-        - 'Beziehung'
-        - 'Tätigkeit'
-        - 'Nationalität'
-        - 'Adjektiv'
-        - 'Grammatik'
+        -
+            key: 'Bezeichnung'
+            text: 'Bezeichnung'
+            icon: 'user'
+        -
+            key: 'Beziehung'
+            text: 'Beziehung'
+            icon: 'user-friends'
+        -
+            key: 'Tätigkeit'
+            text: 'Tätigkeit'
+            icon: 'suitcase'
+        -
+            key: 'Nationalität'
+            text: 'Nationalität'
+            icon: 'passport'
+        -
+            key: 'Adjektiv'
+            text: 'Adjektiv'
+            icon: 'stream'
+        -
+            key: 'Grammatik'
+            text: 'Grammatik'
+            icon: 'spell-check'
     declension: false
     submit: true
     templates:
@@ -306,16 +324,36 @@ terminology:
     enabled: true
     published: true
     categories:
-        - 'sexuelle Orientierung'
-        - 'romantische Orientierung'
-        - 'tertiäre Orientierung'
-        - 'Geschlecht'
-        - 'Geschlechtsausdruck'
-        - 'Beziehungsmodell'
-        - 'Sprache'
-        - 'Anziehung'
-        - 'Politik'
-        - 'Vorurteil'
+        -
+            key: 'sexuelle Orientierung'
+            text: 'sexuelle Orientierung'
+        -
+            key: 'romantische Orientierung'
+            text: 'romantische Orientierung'
+        -
+            key: 'tertiäre Orientierung'
+            text: 'tertiäre Orientierung'
+        -
+            key: 'Geschlecht'
+            text: 'Geschlecht'
+        -
+            key: 'Geschlechtsausdruck'
+            text: 'Geschlechtsausdruck'
+        -
+            key: 'Beziehungsmodell'
+            text: 'Beziehungsmodell'
+        -
+            key: 'Sprache'
+            text: 'Sprache'
+        -
+            key: 'Anziehung'
+            text: 'Anziehung'
+        -
+            key: 'Politik'
+            text: 'Politik'
+        -
+            key: 'Vorurteil'
+            text: 'Vorurteil'
     route: 'terminologie'
 
 names:

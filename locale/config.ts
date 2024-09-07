@@ -1,4 +1,5 @@
 import type { Engine, LanguageCode, VoiceId } from '@aws-sdk/client-polly';
+import type { Category } from '~/src/classes.ts';
 
 export type Toggable<T> = ({ enabled: true } & T) | { enabled: false } & Partial<T>;
 
@@ -365,7 +366,7 @@ interface NounsConfig {
     /**
      * categories for nouns
      */
-    categories: string[];
+    categories: Category[];
     /**
      * whether nouns have different declension depending on case
      */
@@ -408,7 +409,7 @@ interface InclusiveConfig {
     /**
      * categories for inclusive terms (translated)
      */
-    categories: string[];
+    categories: Category[];
 }
 
 interface TerminologyConfig {
@@ -424,7 +425,7 @@ interface TerminologyConfig {
     /**
      * categories for terminology (translated)
      */
-    categories: string[];
+    categories: Category[];
 }
 
 interface NamesConfig {
