@@ -7,17 +7,7 @@
             <T>faq.headerLong</T>
         </h2>
 
-        <section>
-            <div class="input-group mb-3 bg-white">
-                <span class="input-group-text">
-                    <Icon v="filter" />
-                </span>
-                <input ref="filter" v-model="filter" class="form-control border-primary" :placeholder="$t('crud.filterLong')">
-                <button v-if="filter" class="btn btn-outline-danger" @click="filter = ''; $refs.filter.focus()">
-                    <Icon v="times" />
-                </button>
-            </div>
-        </section>
+        <FilterBar v-model="filter" />
 
         <details v-show="!filter || $t('home.mission.header').toLowerCase().includes(filter.toLowerCase())" class="border mb-3" open>
             <summary class="d-none"></summary>

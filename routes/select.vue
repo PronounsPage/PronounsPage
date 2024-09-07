@@ -9,15 +9,7 @@
         </section>
 
         <section>
-            <div class="input-group bg-white mb-2">
-                <span class="input-group-text">
-                    <Icon v="filter" />
-                </span>
-                <input ref="filter" v-model="filter" class="form-control" autofocus :placeholder="$t('crud.filterLong')">
-                <button v-if="filter" class="btn btn-outline-danger" @click="filter = ''; $tRefs.filter?.focus()">
-                    <Icon v="times" />
-                </button>
-            </div>
+            <FilterBar v-model="filter" />
             <LocaleList :locales="$locales" :filter="filter" />
         </section>
 

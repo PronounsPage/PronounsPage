@@ -7,21 +7,12 @@
             </div>
         </section>
 
-        <section class="sticky-top">
-            <div class="input-group mb-3 bg-white">
-                <span class="input-group-text">
-                    <Icon v="filter" />
-                </span>
-                <input ref="filter" v-model="filter" class="form-control border-primary" :placeholder="$t('crud.filterLong')">
-                <button v-if="filter" class="btn btn-outline-danger" @click="filter = ''; $tRefs.filter?.focus()">
-                    <Icon v="times" />
-                </button>
-                <button class="btn btn-success" @click="$tRefs.form?.$el.scrollIntoView({ block: 'center' })">
-                    <Icon v="plus-circle" />
-                    <T>nouns.submit.action</T>
-                </button>
-            </div>
-        </section>
+        <FilterBar
+            v-model="filter"
+            :categories="config.nouns.categories"
+            submit-button
+            @submit-clicked="form?.$el.scrollIntoView({ block: 'center' })"
+        />
 
         <Table ref="dictionarytable" :data="visibleNouns()" :columns="3" :marked="(el: Noun) => !el.approved" fixed>
             <template #header>
@@ -162,12 +153,6 @@ import useConfig from '../composables/useConfig.ts';
 import useDialogue from '../composables/useDialogue.ts';
 import useHash from '../composables/useHash.ts';
 
-interface Refs {
-    filter: HTMLInputElement | undefined;
-    dictionarytable: InstanceType<typeof Table> | undefined;
-    form: InstanceType<typeof NounSubmitForm> | undefined;
-}
-
 export default defineComponent({
     props: {
         load: { type: Boolean },
@@ -200,6 +185,8 @@ export default defineComponent({
             dialogue: useDialogue(),
             setHash,
             nounsAsyncData,
+            dictionarytable: useTemplateRef<InstanceType<typeof Table>>('dictionarytable'),
+            form: useTemplateRef<InstanceType<typeof NounSubmitForm>>('form'),
         };
     },
     data() {
@@ -209,9 +196,6 @@ export default defineComponent({
         };
     },
     computed: {
-        $tRefs(): Refs {
-            return this.$refs as unknown as Refs;
-        },
         nouns() {
             if (this.nounsAsyncData.status.value !== 'success') {
                 return {};
@@ -222,9 +206,9 @@ export default defineComponent({
     watch: {
         filter() {
             this.setHash('', this.filter);
-            if (this.$tRefs.dictionarytable) {
-                this.$tRefs.dictionarytable.reset();
-                this.$tRefs.dictionarytable.focus();
+            if (this.dictionarytable) {
+                this.dictionarytable.reset();
+                this.dictionarytable.focus();
             }
         },
     },
@@ -255,7 +239,7 @@ export default defineComponent({
             }, 1000);
         },
         edit(noun: Noun): void {
-            this.$tRefs.form?.edit(noun);
+            this.form?.edit(noun);
         },
         async approve(noun: Noun): Promise<void> {
             await this.dialogue.postWithAlertOnError(`/api/nouns/approve/${noun.id}`);

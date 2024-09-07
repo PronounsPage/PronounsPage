@@ -7,30 +7,12 @@
             </div>
         </section>
 
-        <section class="sticky-top">
-            <div class="input-group bg-white text-filter">
-                <span class="input-group-text">
-                    <Icon v="filter" />
-                </span>
-                <input ref="filter" v-model="filter" class="form-control border-primary" :placeholder="$t('crud.filterLong')">
-                <button v-if="filter" class="btn btn-outline-danger" @click="filter = ''; $tRefs.filter?.focus()">
-                    <Icon v="times" />
-                </button>
-                <button class="btn btn-success" @click="$tRefs.form?.$el.scrollIntoView({ block: 'center' })">
-                    <Icon v="plus-circle" />
-                    <T>nouns.submit.action</T>
-                </button>
-            </div>
-            <div class="btn-group mb-3 d-none d-md-flex bg-white category-filter">
-                <button
-                    v-for="category in config.terminology.categories"
-                    :class="['btn btn-sm', filter === `:${category}` ? 'btn-primary' : 'btn-outline-primary']"
-                    @click="filter = filter === `:${category}` ? '' : `:${category}`"
-                >
-                    <small><Spelling :text="category" /></small>
-                </button>
-            </div>
-        </section>
+        <FilterBar
+            v-model="filter"
+            :categories="config.terminology.categories"
+            submit-button
+            @submit-clicked="form?.$el.scrollIntoView({ block: 'center' })"
+        />
 
         <Table ref="dictionarytable" :data="visibleEntries()" :columns="1" fixed :marked="(el: TermsEntry) => !el.approved">
             <template #header>
@@ -136,12 +118,6 @@ import useConfig from '../composables/useConfig.ts';
 import useDialogue from '../composables/useDialogue.ts';
 import useHash from '../composables/useHash.ts';
 
-interface Refs {
-    filter: HTMLInputElement | undefined;
-    dictionarytable: InstanceType<typeof Table> | undefined;
-    form: InstanceType<typeof TermsSubmitForm> | undefined;
-}
-
 export default defineComponent({
     props: {
         load: { type: Boolean },
@@ -175,6 +151,8 @@ export default defineComponent({
             dialogue: useDialogue(),
             setHash,
             entriesAsyncData,
+            dictionarytable: useTemplateRef<InstanceType<typeof Table>>('dictionarytable'),
+            form: useTemplateRef<InstanceType<typeof TermsSubmitForm>>('form'),
         };
     },
     data() {
@@ -185,9 +163,6 @@ export default defineComponent({
         };
     },
     computed: {
-        $tRefs(): Refs {
-            return this.$refs as unknown as Refs;
-        },
         entries(): Record<string, TermsEntry> {
             if (this.entriesAsyncData.status.value !== 'success') {
                 return {};
@@ -198,9 +173,9 @@ export default defineComponent({
     watch: {
         filter() {
             this.setHash('', this.filter);
-            if (this.$tRefs.dictionarytable) {
-                this.$tRefs.dictionarytable.reset();
-                this.$tRefs.dictionarytable.focus();
+            if (this.dictionarytable) {
+                this.dictionarytable.reset();
+                this.dictionarytable.focus();
             }
         },
     },
@@ -231,7 +206,7 @@ export default defineComponent({
             }, 1000);
         },
         edit(entry: TermsEntry): void {
-            this.$tRefs.form?.edit(entry);
+            this.form?.edit(entry);
         },
         async approve(entry: TermsEntry): Promise<void> {
             await this.dialogue.postWithAlertOnError(`/api/terms/approve/${entry.id}`);
@@ -327,21 +302,5 @@ export default defineComponent({
 
     .flag {
         height: 96px;
-    }
-
-    @include media-breakpoint-up('md', $grid-breakpoints) {
-        .text-filter {
-            * {
-                border-bottom-left-radius: 0;
-                border-bottom-right-radius: 0;
-            }
-        }
-    }
-    .category-filter {
-        margin-top: -1px;
-        .btn {
-            border-top-left-radius: 0;
-            border-top-right-radius: 0;
-        }
     }
 </style>

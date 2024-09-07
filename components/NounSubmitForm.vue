@@ -38,6 +38,11 @@
                     />
                 </div>
             </div>
+            <CategoriesSelector
+                v-model="form.categories"
+                :label="$t('nouns.categories')"
+                :categories="config.nouns.categories"
+            />
             <div v-if="$isGranted('sources')" class="form-group">
                 <label><strong><T>sources.referenced</T><T>quotation.colon</T></strong></label>
                 <ListInput v-model="form.sources" />
