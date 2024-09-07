@@ -1,5 +1,5 @@
 <template>
-    <section v-if="$user()">
+    <section v-if="config.inclusive.enabled && $user()">
         <div v-if="afterSubmit" class="alert alert-success text-center">
             <p>
                 <T>nouns.submit.thanks</T>
@@ -49,17 +49,11 @@
                 <textarea v-model="form.because" class="form-control form-control-sm" required rows="6"></textarea>
             </div>
 
-            <div class="form-group">
-                <label><strong><T>inclusive.categories</T><T>quotation.colon</T></strong></label>
-                <a
-                    v-for="category in config.inclusive.categories"
-                    href="#"
-                    :class="['badge border mx-1 text-decoration-none', form.categories.includes(category) ? 'bg-primary text-white' : 'bg-light text-primary']"
-                    @click.prevent="form.categories = form.categories.includes(category) ? form.categories.filter(c => c !== category) : [...form.categories, category]"
-                >
-                    {{ category }}
-                </a>
-            </div>
+            <CategoriesSelector
+                v-model="form.categories"
+                :label="$t('inclusive.categories')"
+                :categories="config.inclusive.categories"
+            />
 
             <div class="form-group">
                 <label><strong><T>inclusive.sources</T><T>quotation.colon</T></strong></label>
