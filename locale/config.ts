@@ -363,6 +363,10 @@ interface NounsConfig {
      */
     pluralsRequired: boolean;
     /**
+     * categories for nouns
+     */
+    categories: string[];
+    /**
      * whether nouns have different declension depending on case
      */
     declension: boolean;

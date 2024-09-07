@@ -1,5 +1,5 @@
 <template>
-    <section v-if="$user()">
+    <section v-if="config.nouns.enabled && $user()">
         <div v-if="afterSubmit" class="alert alert-success text-center">
             <p>
                 <T>nouns.submit.thanks</T>
@@ -161,6 +161,7 @@ const emptyForm = (config: Config): MinimalNoun => {
         mascPl: config.nouns.pluralsRequired ? [''] : [],
         femPl: config.nouns.pluralsRequired ? [''] : [],
         neutrPl: config.nouns.pluralsRequired ? [''] : [],
+        categories: [],
         sources: [],
         base: null,
     };
@@ -223,6 +224,7 @@ export default defineComponent({
                 mascPl: word.mascPl,
                 femPl: word.femPl,
                 neutrPl: word.neutrPl,
+                categories: word.categories,
                 sources: word.sources,
                 base: word.id,
             };

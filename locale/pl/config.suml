@@ -223,6 +223,7 @@ nouns:
     collapsable: false
     plurals: true
     pluralsRequired: true
+    categories: []
     declension: true
     submit: true
     templates:

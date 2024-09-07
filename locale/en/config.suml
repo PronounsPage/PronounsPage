@@ -141,6 +141,11 @@ nouns:
     collapsable: false
     plurals: true
     pluralsRequired: false
+    categories:
+        - 'determiner'
+        - 'relationship'
+        - 'occupation'
+        - 'adjective'
     declension: false
     submit: true
     templates:

@@ -867,6 +867,7 @@ export interface NounRaw {
     mascPl: string;
     femPl: string;
     neutrPl: string;
+    categories?: string | null;
     sources?: string | null;
     sourcesData?: SourceRaw[];
     approved?: boolean;
@@ -886,6 +887,7 @@ export class Noun {
     mascPl: string[];
     femPl: string[];
     neutrPl: string[];
+    categories: string[];
     sources: string[];
     sourcesData: Source[];
     approved: boolean;
@@ -894,8 +896,8 @@ export class Noun {
     declension: unknown;
 
     constructor(config: Config, {
-        id, masc, fem, neutr, mascPl, femPl, neutrPl, sources = null, sourcesData = [], approved = true,
-        base_id = null, author = null, declension = null,
+        id, masc, fem, neutr, mascPl, femPl, neutrPl, categories = null, sources = null, sourcesData = [],
+        approved = true, base_id = null, author = null, declension = null,
     }: NounRaw) {
         this.id = id;
         this.masc = masc.split('|');
@@ -904,6 +906,7 @@ export class Noun {
         this.mascPl = mascPl ? mascPl.split('|') : [];
         this.femPl = femPl ? femPl.split('|') : [];
         this.neutrPl = neutrPl ? neutrPl.split('|') : [];
+        this.categories = categories?.split('|') ?? [];
         this.sources = sources ? sources.split(',') : [];
         this.sourcesData = sourcesData.filter((s) => !!s).map((s) => new Source(config, s));
         this.approved = !!approved;
@@ -915,6 +918,10 @@ export class Noun {
     matches(filter: string): boolean {
         if (!filter) {
             return true;
+        }
+
+        if (filter.startsWith(':')) {
+            return this.categories.includes(filter.substring(1));
         }
 
         for (const field of gendersWithNumerus) {
@@ -933,7 +940,7 @@ export class Noun {
     }
 }
 
-export type MinimalNoun = Pick<Noun, typeof gendersWithNumerus[number] | 'sources' | 'base'>;
+export type MinimalNoun = Pick<Noun, typeof gendersWithNumerus[number] | 'categories' | 'sources' | 'base'>;
 
 export class NounTemplate {
     masc: string[];
@@ -971,6 +978,7 @@ export class NounTemplate {
             mascPl: this.mascPl.map((e) => e.replace('-', stem)),
             femPl: this.femPl.map((e) => e.replace('-', stem)),
             neutrPl: this.neutrPl.map((e) => e.replace('-', stem)),
+            categories: [],
             sources: [],
             base: null,
         };

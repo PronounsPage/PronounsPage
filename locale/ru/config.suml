@@ -100,6 +100,12 @@ nouns:
     collapsable: false
     plurals: true
     pluralsRequired: false
+    categories:
+        - 'Определяющие слова'
+        - 'Родные и близкие'
+        - 'Деятельность'
+        - 'Население'
+        - 'Имена'
     declension: false
     submit: true
     templates:

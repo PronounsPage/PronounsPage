@@ -99,6 +99,7 @@ nouns:
     collapsable: false
     plurals: false
     pluralsRequired: false
+    categories: []
     declension: false
     submit: true
     templates:

@@ -283,6 +283,13 @@ nouns:
     collapsable: false
     plurals: true
     pluralsRequired: false
+    categories:
+        - 'Bezeichnung'
+        - 'Beziehung'
+        - 'Tätigkeit'
+        - 'Nationalität'
+        - 'Adjektiv'
+        - 'Grammatik'
     declension: false
     submit: true
     templates:

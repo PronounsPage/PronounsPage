@@ -210,6 +210,8 @@ nouns:
     plural: 'Plural'
     pluralShort: 'Pl.'
 
+    categories: 'Kategorie'
+
     image: 'Bild'
 
 community:

@@ -201,6 +201,8 @@ nouns:
     plural: 'plural'
     pluralShort: 'pl.'
 
+    categories: 'Category'
+
     image: 'Picture'
 
 community:
