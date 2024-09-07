@@ -1,9 +1,12 @@
 <script setup lang="ts">
+import type { Category } from '~/src/classes.ts';
+
 const filter = defineModel<string>();
+const filterCategory = defineModel<string>('category');
 
 defineProps<{
-    categories?: string[];
-    submitButton: boolean;
+    categories?: Category[] | undefined;
+    submitButton?: boolean;
 }>();
 
 const emit = defineEmits<{
@@ -11,6 +14,9 @@ const emit = defineEmits<{
 }>();
 
 const filterInput = useTemplateRef<HTMLInputElement>('filterInput');
+
+const { $translator: translator } = useNuxtApp();
+const allCategory: Category = { key: '', text: translator.translate('crud.all'), icon: 'clipboard-list' };
 </script>
 
 <template>
@@ -40,16 +46,17 @@ const filterInput = useTemplateRef<HTMLInputElement>('filterInput');
         </div>
         <div v-if="categories" class="btn-group d-flex flex-wrap flex-md-nowrap pt-1 bg-white">
             <button
-                v-for="category of categories"
-                :key="category"
+                v-for="category of [allCategory, ...categories]"
+                :key="category.text"
                 :class="[
                     'btn btn-sm',
-                    filter === `:${category}` ? 'btn-primary' : 'btn-outline-primary',
+                    filterCategory === category.key ? 'btn-primary' : 'btn-outline-primary',
                     'd-flex justify-content-center align-items-center gap-1',
                 ]"
-                @click="filter = filter === `:${category}` ? '' : `:${category}`"
+                @click="filterCategory = category.key"
             >
-                <Spelling :text="category" />
+                <Icon v-if="category.icon" :v="category.icon" />
+                <Spelling :text="category.text" />
             </button>
         </div>
     </section>

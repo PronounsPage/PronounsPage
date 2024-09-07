@@ -8,8 +8,9 @@
         </section>
 
         <FilterBar
-            v-model="filter"
-            :categories="config.inclusive.categories"
+            v-model="filter.text"
+            v-model:category="filter.category"
+            :categories="categories"
             submit-button
             @submit-clicked="form?.$el.scrollIntoView({ block: 'center' })"
         />
@@ -45,8 +46,12 @@
                         </div>
 
                         <ul class="list-inline">
-                            <li v-for="category in s.el.categories" class="list-inline-item">
-                                <a :href="`#:${category}`" class="badge bg-primary text-white" @click.prevent="filter = `:${category}`">
+                            <li v-for="category in s.el.categories" :key="category" class="list-inline-item">
+                                <a
+                                    :href="`#:${category}`"
+                                    class="badge bg-primary text-white"
+                                    @click.prevent="filter.category = category"
+                                >
                                     {{ category }}
                                 </a>
                             </li>
@@ -223,7 +228,7 @@
 import { defineComponent } from 'vue';
 import { InclusiveEntry } from '../src/classes.ts';
 import { buildDict, clearUrl, clearLinkedText } from '../src/helpers.ts';
-import type { InclusiveEntryRaw } from '../src/classes.ts';
+import type { Category, InclusiveEntryRaw } from '../src/classes.ts';
 import type InclusiveSubmitForm from './InclusiveSubmitForm.vue';
 import type Table from './Table.vue';
 import useConfig from '../composables/useConfig.ts';
@@ -231,7 +236,6 @@ import useDialogue from '../composables/useDialogue.ts';
 import useHash from '../composables/useHash.ts';
 
 interface Data {
-    filter: string,
     clearUrl: typeof clearUrl,
 }
 
@@ -241,6 +245,17 @@ export default defineComponent({
     },
     setup() {
         const { setHash } = useHash();
+        const hash = ref('');
+        const filter = useFilterWithCategory(hash);
+
+        const dictionarytable = useTemplateRef<InstanceType<typeof Table>>('dictionarytable');
+        watch(hash, () => {
+            setHash('', hash.value);
+            if (dictionarytable.value) {
+                dictionarytable.value.reset();
+                dictionarytable.value.focus();
+            }
+        });
 
         const entriesAsyncData = useAsyncData(async () => {
             const entriesRaw = await $fetch<InclusiveEntryRaw[]>('/api/inclusive');
@@ -266,33 +281,30 @@ export default defineComponent({
         return {
             config: useConfig(),
             dialogue: useDialogue(),
-            setHash,
+            hash,
+            filter,
             entriesAsyncData,
-            dictionarytable: useTemplateRef<InstanceType<typeof Table>>('dictionarytable'),
+            dictionarytable,
             form: useTemplateRef<InstanceType<typeof InclusiveSubmitForm>>('form'),
         };
     },
     data(): Data {
         return {
-            filter: '',
             clearUrl,
         };
     },
     computed: {
+        categories(): Category[] {
+            return this.config.inclusive.categories?.map((category) => ({
+                key: category,
+                text: category,
+            })) ?? [];
+        },
         entries() {
             if (this.entriesAsyncData.status.value !== 'success') {
                 return {};
             }
             return this.entriesAsyncData.data.value!;
-        },
-    },
-    watch: {
-        filter() {
-            this.setHash('', this.filter);
-            if (this.dictionarytable) {
-                this.dictionarytable.reset();
-                this.dictionarytable.focus();
-            }
         },
     },
     mounted() {
@@ -308,7 +320,7 @@ export default defineComponent({
             await this.entriesAsyncData.execute();
         },
         async setFilter(filter: string): Promise<void> {
-            this.filter = filter;
+            this.hash = filter;
             await this.loadEntries();
             if (filter) {
                 this.focus();

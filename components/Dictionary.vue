@@ -8,13 +8,14 @@
         </section>
 
         <FilterBar
-            v-model="filter"
-            :categories="config.nouns.categories"
+            v-model="filter.text"
+            v-model:category="filter.category"
+            :categories="categories"
             submit-button
             @submit-clicked="form?.$el.scrollIntoView({ block: 'center' })"
         />
 
-        <Table ref="dictionarytable" :data="visibleNouns()" :columns="3" :marked="(el: Noun) => !el.approved" fixed>
+        <Table ref="dictionarytable" :data="visibleNouns" :columns="3" :marked="(el: Noun) => !el.approved" fixed>
             <template #header>
                 <th v-for="gender in genders" :key="gender" class="text-nowrap">
                     <NounGenderLabel :gender="gender" />
@@ -146,7 +147,7 @@
 import { defineComponent } from 'vue';
 import { Noun, genders } from '../src/classes.ts';
 import { buildDict } from '../src/helpers.ts';
-import type { NounRaw } from '../src/classes.ts';
+import type { Category, NounRaw } from '../src/classes.ts';
 import type NounSubmitForm from './NounSubmitForm.vue';
 import type Table from './Table.vue';
 import useConfig from '../composables/useConfig.ts';
@@ -160,6 +161,18 @@ export default defineComponent({
     setup() {
         const config = useConfig();
         const { setHash } = useHash();
+        const hash = ref('');
+        const filter = useFilterWithCategory(hash);
+
+        const dictionarytable = useTemplateRef<InstanceType<typeof Table>>('dictionarytable');
+        watch(hash, () => {
+            setHash('', hash.value);
+            if (dictionarytable.value) {
+                dictionarytable.value.reset();
+                dictionarytable.value.focus();
+            }
+        });
+
         const nounsAsyncData = useAsyncData(async () => {
             const nounsRaw = await $fetch<NounRaw[]>('/api/nouns');
 
@@ -183,33 +196,33 @@ export default defineComponent({
         return {
             config,
             dialogue: useDialogue(),
-            setHash,
+            hash,
+            filter,
             nounsAsyncData,
-            dictionarytable: useTemplateRef<InstanceType<typeof Table>>('dictionarytable'),
+            dictionarytable,
             form: useTemplateRef<InstanceType<typeof NounSubmitForm>>('form'),
         };
     },
     data() {
         return {
-            filter: '',
             genders,
         };
     },
     computed: {
+        categories(): Category[] {
+            return this.config.nouns.categories?.map((category) => ({
+                key: category,
+                text: category,
+            })) ?? [];
+        },
         nouns() {
             if (this.nounsAsyncData.status.value !== 'success') {
                 return {};
             }
             return this.nounsAsyncData.data.value!;
         },
-    },
-    watch: {
-        filter() {
-            this.setHash('', this.filter);
-            if (this.dictionarytable) {
-                this.dictionarytable.reset();
-                this.dictionarytable.focus();
-            }
+        visibleNouns() {
+            return Object.values(this.nouns).filter((n) => n.matches(this.filter));
         },
     },
     mounted() {
@@ -225,7 +238,7 @@ export default defineComponent({
             await this.nounsAsyncData.execute();
         },
         async setFilter(filter: string): Promise<void> {
-            this.filter = filter;
+            this.hash = filter;
             await this.loadNouns();
             if (filter) {
                 this.focus();
@@ -261,9 +274,6 @@ export default defineComponent({
         },
 
         // those must be methods, not computed, because when modified, they don't get updated in the view for some reason
-        visibleNouns(): Noun[] {
-            return Object.values(this.nouns).filter((n) => n.matches(this.filter));
-        },
         nounsCountApproved(): number {
             return Object.values(this.nouns).filter((n) => n.approved).length;
         },

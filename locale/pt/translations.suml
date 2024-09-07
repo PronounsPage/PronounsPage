@@ -99,7 +99,6 @@ sources:
     subheader: 'Corpus de texto de gênero neutro'
     toc: 'Mostrar tabela de conteúdos'
     type:
-        All: 'Tudo'
         Book: 'Livros'
         Article: 'Artigos'
         Movie: 'Filmes'
@@ -804,6 +803,7 @@ crud:
     filter: 'Filtrar'
     filterLong: 'Filtrar a lista…'
     search: 'Buscar…'
+    all: 'Tudo'
     author: 'Adicionado por'
     saved: 'Alterações salvas com sucesso!'
     loginRequired: 'Faça {/conta=login} para participar do nosso banco de dados'

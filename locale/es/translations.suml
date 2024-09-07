@@ -101,7 +101,6 @@ sources:
     subheader: 'Corpus de texto de género neutro'
     toc: 'Mostrar tabla de contenidos'
     type:
-        All: 'Todo'
         Book: 'Libros'
         Article: 'Artículos'
         Movie: 'Películas'
@@ -863,6 +862,7 @@ crud:
     filter: 'Filtrar'
     filterLong: 'Filtrar la lista…'
     search: 'Buscar…'
+    all: 'Todo'
     author: 'Añadido por'
     saved: 'Los cambios se guardaron exitosamente!'
     loginRequired: '{/cuenta=Iniciar sesión} para enviar un ítem'

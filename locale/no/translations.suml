@@ -82,7 +82,6 @@ sources:
     subheader: 'Tekst corpus av nøytralt språk'
     toc: 'Vis innhold'
     type:
-        All: 'Alle'
         Book: 'Bøker'
         Article: 'Artikler'
         Movie: 'Filmer'
@@ -646,6 +645,7 @@ crud:
     filter: 'Filter'
     filterLong: 'Filter listen…'
     search: 'Søk…'
+    all: 'Alle'
     author: 'Lagt til av'
     saved: 'Endringer er lagret!'
     loginRequired: '{/bruker=Log in} for å'

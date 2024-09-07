@@ -100,7 +100,6 @@ sources:
     subheader: 'Corpus di testo di linguaggio neutro'
     toc: 'Mostra indice dei contenuti'
     type:
-        All: 'Tutto'
         Book: 'Libri'
         Article: 'Articoli'
         Movie: 'Film'
@@ -992,6 +991,7 @@ crud:
     filter: 'Filtra'
     filterLong: 'Filtra la lista…'
     search: 'Cerca…'
+    all: 'Tutto'
     author: 'Aggiunto da'
     saved: 'Modifiche salvate con successo!'
     loginRequired: '{/account=Log in} per inviare una proposta'

@@ -74,7 +74,6 @@ sources:
     subheader: 'Tekstaro de genre neduuma kaj neŭtrala lingvo'
     toc: 'Montri enhavtabelon'
     type:
-        All: 'Ĉio'
         Book: 'Libroj'
         Article: 'Artikoloj'
         Comics: 'Bildrakotnoj'
@@ -483,6 +482,7 @@ crud:
     filter: 'Filter'
     filterLong: 'Filter the list…'
     search: 'Serĉi…'
+    all: 'Ĉio'
     author: 'Aldonita de'
     download: 'Elŝuti'
     copy: 'Kopii ligilon'

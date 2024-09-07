@@ -150,6 +150,18 @@ function clone<T extends object>(mainObject: T): T {
     return objectCopy;
 }
 
+export interface Category {
+    key: string;
+    text: string;
+    icon?: string;
+}
+
+export interface Filter {
+    text: string;
+    /** {@link Category.key} */
+    category: string;
+}
+
 type SourceType = '' | 'Book' | 'Article' | 'Movie' | 'Series' | 'Song' | 'Poetry' | 'Comics' | 'Game' | 'Other';
 
 export interface SourceRaw {
@@ -915,13 +927,13 @@ export class Noun {
         this.declension = declension;
     }
 
-    matches(filter: string): boolean {
+    matches(filter: Filter) {
+        return this.matchesText(filter.text) && (!filter.category || this.categories.includes(filter.category));
+    }
+
+    matchesText(filter: string): boolean {
         if (!filter) {
             return true;
-        }
-
-        if (filter.startsWith(':')) {
-            return this.categories.includes(filter.substring(1));
         }
 
         for (const field of gendersWithNumerus) {
@@ -1093,13 +1105,13 @@ export class InclusiveEntry {
         this.clarification = clarification || null;
     }
 
-    matches(filter: string): boolean {
+    matches(filter: Filter) {
+        return this.matchesText(filter.text) && (!filter.category || this.categories.includes(filter.category));
+    }
+
+    matchesText(filter: string): boolean {
         if (!filter) {
             return true;
-        }
-
-        if (filter.startsWith(':')) {
-            return this.categories.includes(filter.substring(1));
         }
 
         for (const field of ['insteadOf', 'say'] as const) {
@@ -1163,13 +1175,13 @@ export class TermsEntry {
         this.versions = versions.map((v) => new TermsEntry(v));
     }
 
-    matches(filter: string): boolean {
+    matches(filter: Filter) {
+        return this.matchesText(filter.text) && (!filter.category || this.categories.includes(filter.category));
+    }
+
+    matchesText(filter: string): boolean {
         if (!filter) {
             return true;
-        }
-
-        if (filter.startsWith(':')) {
-            return this.categories.includes(filter.substring(1));
         }
 
         if (this.key && this.key.toLowerCase().indexOf(filter.toLowerCase()) > -1) {

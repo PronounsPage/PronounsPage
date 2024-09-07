@@ -8,13 +8,14 @@
         </section>
 
         <FilterBar
-            v-model="filter"
-            :categories="config.terminology.categories"
+            v-model="filter.text"
+            v-model:category="filter.category"
+            :categories="categories"
             submit-button
             @submit-clicked="form?.$el.scrollIntoView({ block: 'center' })"
         />
 
-        <Table ref="dictionarytable" :data="visibleEntries()" :columns="1" fixed :marked="(el: TermsEntry) => !el.approved">
+        <Table ref="dictionarytable" :data="visibleEntries" :columns="1" fixed :marked="(el: TermsEntry) => !el.approved">
             <template #header>
                 <th class="cell-wide"></th>
                 <th></th>
@@ -108,7 +109,7 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import type { TermsEntryRaw } from '../src/classes.ts';
+import type { Category, TermsEntryRaw } from '../src/classes.ts';
 import { TermsEntry } from '../src/classes.ts';
 import { buildDict, clearUrl, clearLinkedText } from '../src/helpers.ts';
 import { buildCalendar } from '../src/calendar/calendar.ts';
@@ -124,6 +125,17 @@ export default defineComponent({
     },
     setup() {
         const { setHash } = useHash();
+        const hash = ref('');
+        const filter = useFilterWithCategory(hash);
+
+        const dictionarytable = useTemplateRef<InstanceType<typeof Table>>('dictionarytable');
+        watch(hash, () => {
+            setHash('', hash.value);
+            if (dictionarytable.value) {
+                dictionarytable.value.reset();
+                dictionarytable.value.focus();
+            }
+        });
 
         const entriesAsyncData = useAsyncData(async () => {
             const entriesRaw = await $fetch<TermsEntryRaw[]>('/api/terms');
@@ -149,34 +161,52 @@ export default defineComponent({
         return {
             config: useConfig(),
             dialogue: useDialogue(),
-            setHash,
+            hash,
+            filter,
             entriesAsyncData,
-            dictionarytable: useTemplateRef<InstanceType<typeof Table>>('dictionarytable'),
+            dictionarytable,
             form: useTemplateRef<InstanceType<typeof TermsSubmitForm>>('form'),
         };
     },
     data() {
         return {
-            filter: '',
             clearUrl,
             year: buildCalendar(this.$config.public.baseUrl).getCurrentYear()!,
         };
     },
     computed: {
+        categories(): Category[] {
+            return this.config.terminology.categories?.map((category) => ({
+                key: category,
+                text: category,
+            })) ?? [];
+        },
         entries(): Record<string, TermsEntry> {
             if (this.entriesAsyncData.status.value !== 'success') {
                 return {};
             }
             return this.entriesAsyncData.data.value!;
         },
-    },
-    watch: {
-        filter() {
-            this.setHash('', this.filter);
-            if (this.dictionarytable) {
-                this.dictionarytable.reset();
-                this.dictionarytable.focus();
+        visibleEntries(): TermsEntry[] {
+            const values = Object.values(this.entries).filter((n) => n.matches(this.filter));
+            if (this.filter.text) {
+                return values.sort((a, b) => {
+                    if (a.key && a.key.toLowerCase() === this.filter.text.toLowerCase()) {
+                        return -1;
+                    }
+                    if (b.key && b.key.toLowerCase() === this.filter.text.toLowerCase()) {
+                        return 1;
+                    }
+                    if (a.term[0].toLowerCase() === this.filter.text.toLowerCase()) {
+                        return -1;
+                    }
+                    if (b.term[0].toLowerCase() === this.filter.text.toLowerCase()) {
+                        return 1;
+                    }
+                    return a.term[0].localeCompare(b.term[0]);
+                });
             }
+            return values;
         },
     },
     mounted() {
@@ -192,7 +222,7 @@ export default defineComponent({
             await this.entriesAsyncData.execute();
         },
         async setFilter(filter: string): Promise<void> {
-            this.filter = filter;
+            this.hash = filter;
             await this.loadEntries();
             if (filter) {
                 this.focus();
@@ -228,27 +258,6 @@ export default defineComponent({
         },
 
         // those must be methods, not computed, because when modified, they don't get updated in the view for some reason
-        visibleEntries(): TermsEntry[] {
-            const values = Object.values(this.entries).filter((n) => n.matches(this.filter));
-            if (this.filter) {
-                return values.sort((a, b) => {
-                    if (a.key && a.key.toLowerCase() === this.filter.toLowerCase()) {
-                        return -1;
-                    }
-                    if (b.key && b.key.toLowerCase() === this.filter.toLowerCase()) {
-                        return 1;
-                    }
-                    if (a.term[0].toLowerCase() === this.filter.toLowerCase()) {
-                        return -1;
-                    }
-                    if (b.term[0].toLowerCase() === this.filter.toLowerCase()) {
-                        return 1;
-                    }
-                    return a.term[0].localeCompare(b.term[0]);
-                });
-            }
-            return values;
-        },
         entriesCountApproved(): number {
             return Object.values(this.entries).filter((n) => n.approved).length;
         },

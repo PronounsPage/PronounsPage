@@ -1,5 +1,5 @@
 <template>
-    <Page>
+    <Page v-if="config.sources.enabled">
         <h2>
             <Icon v="books" />
             <T>sources.headerLonger</T>
@@ -77,7 +77,7 @@
                 <section v-if="$isGranted('sources')" class="px-3">
                     <div class="alert alert-info">
                         <strong>{{ sourceLibrary.countApproved }}</strong> <T>nouns.approved</T>,
-                        <a href="#" @click.prevent="filter = '__awaiting__'">
+                        <a href="#" @click.prevent="filter.text = '__awaiting__'">
                             <strong>{{ sourceLibrary.countPending }}</strong> <T>nouns.pending</T>.
                         </a>
                     </div>
@@ -85,38 +85,19 @@
 
                 <ModerationRules type="rulesSources" emphasise />
 
-                <section class="sticky-top bg-white">
-                    <div class="input-group mb-1 bg-white">
-                        <span class="input-group-text">
-                            <Icon v="filter" />
-                        </span>
-                        <input ref="filter" v-model="filter" class="form-control border-primary" :placeholder="$t('crud.filterLong')">
-                        <button v-if="filter" class="btn btn-outline-danger" @click="filter = ''; $tRefs.filter?.focus()">
-                            <Icon v="times" />
-                        </button>
-                    </div>
-
-                    <div class="btn-group w-100">
-                        <button
-                            v-for="(icon, type) in sourceTypes"
-                            :class="['btn btn-sm', type === filterType ? 'btn-primary' : 'btn-outline-primary']"
-                            @click="filterType = type"
-                        >
-                            <Icon :v="icon" />
-                            <span class="d-none d-md-inline">
-                                <T>sources.type.{{ type || 'All' }}</T>
-                            </span>
-                        </button>
-                    </div>
-                </section>
+                <FilterBar
+                    v-model="filter.text"
+                    v-model:category="filter.category"
+                    :categories="categories"
+                />
 
                 <template v-for="pronoun in pronouns">
                     <section v-if="config.sources.mergePronouns?.[pronoun.canonicalName] === undefined && sourceLibrary.getForPronoun(pronoun.canonicalName).length">
                         <SourceList
                             :sources="sourceLibrary.getForPronoun(pronoun.canonicalName)"
                             :pronoun="pronoun"
-                            :filter="filter"
-                            :filter-type="filterType"
+                            :filter="filter.text"
+                            :filter-type="filter.category"
                             manage
                             @edit-source="edit"
                         >
@@ -133,7 +114,13 @@
                 <a :id="$t('pronouns.alt.raw')"></a>
                 <template v-for="multiple in sourceLibrary.multiple">
                     <section v-if="sourceLibrary.getForPronoun(multiple).length">
-                        <SourceList :sources="sourceLibrary.getForPronoun(multiple)" :filter="filter" :filter-type="filterType" manage @edit-source="edit">
+                        <SourceList
+                            :sources="sourceLibrary.getForPronoun(multiple)"
+                            :filter="filter.text"
+                            :filter-type="filter.category"
+                            manage
+                            @edit-source="edit"
+                        >
                             <h2 :id="toId(multiple)" class="h4">
                                 <nuxt-link :to="`/${multiple}`">
                                     <T>pronouns.alt.header</T>
@@ -145,7 +132,13 @@
                 </template>
 
                 <section v-if="sourceLibrary.getForPronoun('', pronounLibrary)">
-                    <SourceList :sources="sourceLibrary.getForPronoun('', pronounLibrary)" :filter="filter" :filter-type="filterType" manage @edit-source="edit">
+                    <SourceList
+                        :sources="sourceLibrary.getForPronoun('', pronounLibrary)"
+                        :filter="filter.text"
+                        :filter-type="filter.category"
+                        manage
+                        @edit-source="edit"
+                    >
                         <h2 :id="$t('pronouns.othersRaw')" class="h4">
                             <T>pronouns.others</T>
                         </h2>
@@ -171,7 +164,6 @@ import useHash from '../composables/useHash.ts';
 
 interface Refs {
     form: InstanceType<typeof SourceSubmitForm> | undefined;
-    filter: HTMLInputElement | undefined;
 }
 
 export default defineComponent({
@@ -187,6 +179,8 @@ export default defineComponent({
             description: translator.translate('sources.subheader'),
         }, translator);
         const { handleHash, setHash } = useHash();
+        const hash = ref('');
+        const filter = useFilterWithCategory(hash);
 
         const { data: sources } = await useFetch<SourceRaw[]>('/api/sources', { lazy: true });
         const sourceLibrary = computed(() => {
@@ -200,6 +194,8 @@ export default defineComponent({
             config,
             handleHash,
             setHash,
+            hash,
+            filter,
             sources,
             sourceLibrary,
         };
@@ -210,8 +206,6 @@ export default defineComponent({
             pronounLibrary,
             tocShown: false,
             sourceTypes: Source.TYPES,
-            filter: '',
-            filterType: '',
             glue: ` ${this.$t('pronouns.or')} `,
             submitShown: false,
         };
@@ -229,18 +223,24 @@ export default defineComponent({
             }, false);
             return [...pronounGroups].filter(([_, groupPronouns]) => groupPronouns.length > 0);
         },
+        categories() {
+            return Object.entries(Source.TYPES)
+                .filter(([type]) => type)
+                .map(([type, icon]) => ({
+                    key: type,
+                    text: this.$t(`sources.type.${type}`),
+                    icon,
+                }));
+        },
     },
     watch: {
-        filter() {
-            this.setHash('', this.filter);
+        hash() {
+            this.setHash('', this.hash);
         },
     },
     async mounted() {
-        this.handleHash('', (filter) => {
-            this.filter = filter;
-            if (filter) {
-                this.$tRefs.filter?.scrollIntoView();
-            }
+        this.handleHash('', (hash) => {
+            this.hash = hash;
         });
     },
     methods: {

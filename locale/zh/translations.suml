@@ -78,7 +78,6 @@ sources:
     subheader: '性別中立語言的文本語料庫'
     toc: '顯示目錄'
     type:
-        All: '所有'
         Book: '書籍'
         Article: '文章'
         Movie: '電影'
@@ -632,6 +631,7 @@ crud:
     filter: '篩選'
     filterLong: '篩選清單…'
     search: '搜索'
+    all: '所有'
     author: '提交者'
     saved: '更改保存成功'
     loginRequired: '提交項目前請先{/account=登入}'

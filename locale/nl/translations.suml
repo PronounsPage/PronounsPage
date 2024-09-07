@@ -89,7 +89,6 @@ sources:
     subheader: 'Tekstcorpus van genderneutrale taal'
     toc: 'Laat inhoudsopgave zien'
     type:
-        All: 'Alle'
         Book: 'Boeken'
         Article: 'Artikelen'
         Movie: 'Films'
@@ -603,6 +602,7 @@ crud:
     filter: 'Filter'
     filterLong: 'Filter de lijst…'
     search: 'Zoek…'
+    all: 'Alle'
     author: 'Toegevoegd door'
     saved: 'Veranderingen succesvol opgeslagen!'
     loginRequired: '{/account=Login} om een toevoeging in te dienen'

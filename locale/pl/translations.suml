@@ -113,7 +113,6 @@ sources:
     subheader: 'Korpus językowy niebinarnej polszczyzny'
     toc: 'Pokaż spis treści'
     type:
-        All: 'Wszystkie'
         Book: 'Książki'
         Article: 'Prasa'
         Movie: 'Filmy'
@@ -1820,6 +1819,7 @@ crud:
     filter: 'Filtruj'
     filterLong: 'Filtruj listę…'
     search: 'Szukaj…'
+    all: 'Wszystkie'
     author: 'Dodane przez'
     saved: 'Zmiany zapisane!'
     loginRequired: '{/konto=Zaloguj się}, aby zgłosić wpis'

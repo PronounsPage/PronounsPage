@@ -94,7 +94,6 @@ sources:
     subheader: 'Textkorpus av könsneutralt språk'
     toc: 'Visa innehållsförteckning'
     type:
-        All: 'Allt'
         Book: 'Bok'
         Article: 'Artikel'
         Movie: 'Film'
@@ -771,6 +770,7 @@ crud:
     filter: 'Filtrera'
     filterLong: 'Filtrera listan…'
     search: 'Sök…'
+    all: 'Allt'
     author: 'Tillagd av'
     saved: 'Ändringarna har sparats!'
     loginRequired: '{/konto=Logga in} För att skicka in ett nytt inlägg'

@@ -90,7 +90,6 @@ sources:
     subheader: 'Korpus de teksto de djenero neutro'
     toc: 'Amostrar tabla de kontenidos'
     type:
-        All: 'Todo'
         Book: 'Livros'
         Article: 'Artikolos'
         Movie: 'Filmos'
@@ -530,6 +529,7 @@ crud:
     filter: 'Filtrar'
     filterLong: 'Filtrar la lista…'
     search: 'Bushkar…'
+    all: 'Todo'
     author: 'Adisyonado por'
     saved: 'Los trokamientos se guadraron kon sukseso!'
     loginRequired: '{/kuento=Konektarte} para embiar una propozision'
