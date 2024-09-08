@@ -50,10 +50,6 @@ export default Vue.extend({
         },
     },
     async mounted() {
-        if (!process.browser) {
-            return;
-        }
-
         const storedRaw = localStorage.getItem(this.storageKey);
         if (!storedRaw) {
             return;

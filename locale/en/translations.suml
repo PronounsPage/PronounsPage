@@ -2003,8 +2003,9 @@ form:
     persistent:
         present:
             question: >
-                It looks like you've left the editor without saving your changes.
-                There's a draft saved on your device on %time%. Would you like to load it?
-            load: 'Load draft'
+                It looks like you have unsaved changes.
+                There’s a draft saved on your device on %time%.
+                Would you like to restore it?
+            load: 'Restore draft'
             abandon: 'Abandon draft'
         saved: 'Draft saved in your browser at %time%'
