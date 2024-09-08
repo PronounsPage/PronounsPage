@@ -362,7 +362,6 @@
                         <T>profile.editor.save</T>
                     </button>
                 </section>
-
             </PersistentForm>
         </div>
         <AdPlaceholder :phkey="['content-1', 'content-mobile-1']" />

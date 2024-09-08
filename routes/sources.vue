@@ -219,7 +219,7 @@ export default hash.extend({
             }
         });
         this.sources = await this.$axios.$get('/sources');
-        this.sourceLibrary = new SourceLibrary(this.$config, this.sources!);
+        this.sourceLibrary = new SourceLibrary(this.$config, this.sources);
     },
     methods: {
         toId(str: string): string {
