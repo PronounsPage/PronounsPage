@@ -34,6 +34,9 @@ declare module 'vue/types/vue' {
         $locales: Record<string, LocaleDescription>;
         $loadScript(name: string, src: string, nonce?: string): Promise<unknown>;
         $loadStylesheet(name: string, src: string): Promise<unknown>;
+        $datetime(timestamp: number): string;
+        $date(timestamp: number): string;
+        $ulidTime(ulid: string): number;
     }
 }
 
