@@ -363,9 +363,9 @@
                     </button>
                 </section>
 
-                <AdPlaceholder :phkey="['content-1', 'content-mobile-1']" />
             </PersistentForm>
         </div>
+        <AdPlaceholder :phkey="['content-1', 'content-mobile-1']" />
     </Page>
 </template>
 
