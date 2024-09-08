@@ -258,4 +258,6 @@ exports.randomFillSync = randomFillSync`],
             }
         },
     },
+    // effectively disabling the feature, see: https://nuxt.com/docs/api/nuxt-config#ignoreprefix
+    ignorePrefix: 'IGNORE',
 });
