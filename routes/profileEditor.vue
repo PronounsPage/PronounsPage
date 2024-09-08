@@ -2,7 +2,7 @@
     <Page v-if="$config.profile.editorEnabled">
         <MustLogin v-if="!$user()" />
         <div v-else>
-            <AdPlaceholder :phkey="['header', null]" />
+            <!--<AdPlaceholder :phkey="['header', null]" />-->
             <div class="mb-3 d-flex justify-content-between flex-column flex-md-row">
                 <h2 class="text-nowrap">
                     <Avatar :user="$user()" />
