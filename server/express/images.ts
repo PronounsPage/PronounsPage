@@ -1,6 +1,6 @@
 import { Router } from 'express';
+import { getH3Event } from 'h3-express';
 import { ulid } from 'ulid';
-import multer from 'multer';
 import { loadImage, createCanvas } from 'canvas';
 import type { Canvas } from 'canvas';
 import { handleErrorAsync } from '../../src/helpers.ts';
@@ -58,7 +58,12 @@ const scaleDownTo = (image: Canvas, size: number): Canvas => {
 
 const router = Router();
 
-router.post('/images/upload', multer({ limits: { fileSize: 10 * 1024 * 1024 } }).any(), handleErrorAsync(async (req, res) => {
+router.post('/images/upload', handleErrorAsync(async (req, res) => {
+    const files = await readMultipartFormData(getH3Event(req));
+    if (!files) {
+        return res.status(400);
+    }
+
     const s3 = new S3(awsConfig);
 
     const requestedSizes = req.query.sizes === undefined || req.query.sizes === 'all'
@@ -66,11 +71,11 @@ router.post('/images/upload', multer({ limits: { fileSize: 10 * 1024 * 1024 } })
         : (req.query.sizes as string).split(',');
 
     const ids = [];
-    for (const file of req.files as Express.Multer.File[]) {
+    for (const file of files) {
         const id = ulid();
         let image;
         try {
-            image = await loadImage(await sharp(file.buffer).png()
+            image = await loadImage(await sharp(file.data).png()
                 .toBuffer());
         } catch {
             return res.status(400).json({ error: 'error.invalidImage' });

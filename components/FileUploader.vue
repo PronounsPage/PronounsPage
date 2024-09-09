@@ -70,9 +70,6 @@ export default {
                 const ids = await this.$csrfFetch(this.url, {
                     method: 'POST',
                     body: formData,
-                    headers: {
-                        'Content-Type': 'multipart/form-data',
-                    },
                 });
                 this.$emit('uploaded', ids);
             } catch (e) {

@@ -1,5 +1,6 @@
 import type { Request, Response } from 'express';
 import { Router } from 'express';
+import { getH3Event } from 'h3-express';
 import SQL from 'sql-template-strings';
 import md5 from 'js-md5';
 import { ulid } from 'ulid';
@@ -22,7 +23,6 @@ import crypto from '../crypto.ts';
 import { awsConfig, awsParams } from '../aws.ts';
 import { S3, NoSuchKey } from '@aws-sdk/client-s3';
 import zlib from 'zlib';
-import multer from 'multer';
 import type { Database } from '../db.ts';
 import type { AuthenticatorRow, UserRow } from './user.ts';
 import type {
@@ -1079,16 +1079,18 @@ router.get('/profile/export', handleErrorAsync(async (req: Request, res: Respons
         signature}`));
 }));
 
-router.post('/profile/import', multer({ limits: { fileSize: 10 * 1024 * 1024 } }).array('files', 1), handleErrorAsync(async (req, res) => {
+router.post('/profile/import', handleErrorAsync(async (req, res) => {
     if (!req.user) {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
-    if (req.files.length !== 1) {
+    const files = await readMultipartFormData(getH3Event(req));
+
+    if (!files || files.length !== 1) {
         return res.status(401).json({ error: 'One file expected' });
     }
 
-    const contentParts = zlib.gunzipSync((req.files as Express.Multer.File[])[0].buffer).toString('utf-8')
+    const contentParts = zlib.gunzipSync(files[0].data).toString('utf-8')
         .split('\n');
     if (contentParts.length !== 2) {
         return res.status(401).json({ error: 'profile.backup.error.signature' });
