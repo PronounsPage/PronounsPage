@@ -217,6 +217,31 @@ exports.randomFillSync = randomFillSync`],
             },
         },
         esbuild: esBuildOptions,
+        optimizeDeps: {
+            include: [
+                // list dependencies which trigger “optimized dependencies changed. reloading”
+                // https://github.com/nuxt/nuxt/discussions/27700
+                '@floating-ui/dom',
+                'avris-columnist',
+                'avris-futurus',
+                'avris-sorter',
+                'canvas-confetti',
+                'clipboard',
+                'generic-diff',
+                'html2canvas',
+                'markdown-it',
+                'markdown-it-mark',
+                'markdown-it-sub',
+                'markdown-it-sup',
+                'nepali-calendar-js',
+                'qr-code-styling',
+                'suml',
+                'uuid',
+                'vue3-lazy-hydration',
+                'vuedraggable',
+                'zh_cn_zh_tw',
+            ],
+        },
     },
     nitro: {
         rollupConfig: {
