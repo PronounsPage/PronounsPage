@@ -1500,6 +1500,7 @@ flags:
     Trigender: 'Trigender'
     Trixic: 'Trixic'
     Two_Spirit: 'Two Spirit'
+    Unlabeled: 'Unlabeled'
     Xenogender: 'Xenogender'
 
 flags_alt:
@@ -1519,7 +1520,7 @@ flags_alt:
         A rectangular flag with five equal-width horizontal stripes: light pink, magenta, purple, blue, teal
     _red-ribbon: 'A red ribbon'
     _sex-work: 'An open red umbrella'
-    _Unlabelled: >
+    Unlabeled: >
         A rectangular flag with four equal-width horizontal stripes: light green, white, light blue, light orange
     _yellow-ribbon: 'A yellow ribbon'
     _zaimki: 'Logo of pronouns.page: two stylised letters “P”, first one rotated by 180°'
@@ -1912,7 +1913,7 @@ calendar:
         aids_vaccine_day: 'World AIDS Vaccine Day'
         queer_youth_day: '{/terminology#queer=Queer} Youth Day'
         omnisexual_day: '{/terminology#omnisexual=Omnisexual} Visibility Day'
-        unlabeled_day: '{https://unlabeledidentity.carrd.co/=Unlabelled Visibility Day}'
+        unlabeled_day: '{https://unlabeledidentity.carrd.co/=Unlabeled Visibility Day}'
         trans_youth_day: '{https://elmarplatense.com/2021/05/14/se-conmemoro-el-primer-dia-de-la-visibilidad-de-las-nineces-y-adolescencias-trans-en-general-pueyrredon/=Trans Children and Youth Visibility Day}'
         hiv_long_term_survivors_day: '{https://www.hiv.gov/events/awareness-days/hiv-long-term-survivors-day=HIV Long-Term Survivors Awareness Day}'
         women_hiv_awareness_day: '{https://www.cdc.gov/hiv/library/awareness/nwghaad.html=Women and Girls HIV/AIDS Awareness Day}'
