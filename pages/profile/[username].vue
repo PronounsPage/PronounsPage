@@ -344,12 +344,12 @@ export default defineComponent({
         const flags = buildFlags(config.locale);
         useSimpleHead({
             title: `@${username.value}`,
-            description: profile.value ? profile.value.description : null,
+            description: computed(() => profile.value ? profile.value.description : null),
             banner: `api/banner/@${username.value}.png`,
             noindex: true,
-            keywords: profile.value
+            keywords: computed(() => profile.value
                 ? profile.value.flags.map((flag) => translateForPronoun(flags[flag].display, mainPronoun.value))
-                : undefined,
+                : undefined),
         }, translator);
 
         await user;

@@ -19,7 +19,7 @@ export interface HeadParams {
     description?: MaybeRef<string | null>;
     banner?: MaybeRef<string | null>;
     noindex?: boolean;
-    keywords?: string[];
+    keywords?: MaybeRef<string[]>;
 }
 
 export default (
@@ -77,10 +77,11 @@ export default (
         seo.robots = 'noindex';
     }
 
-    if (keywords) {
-        const mergedKeywords = defaultSeo.keywords.split(', ').concat(keywords);
-        seo.keywords = mergedKeywords.join(', ');
-    }
+    seo.keywords = () => {
+        const keywordsUnwrapped = unref(keywords) ?? [];
+        const mergedKeywords = defaultSeo.keywords.split(', ').concat(keywordsUnwrapped);
+        return mergedKeywords.join(', ');
+    };
 
     useSeoMeta(seo);
 };
