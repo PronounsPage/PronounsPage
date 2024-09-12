@@ -16,26 +16,32 @@
 <script>
 export default {
     props: {
-        value: { required: true },
+        modelValue: { required: true, type: String },
     },
+    emits: ['update:modelValue'],
     data() {
-        const [month, day] = this.value ? this.value.split('-') : ['1', '1'];
+        const [month, day] = this.modelValue ? this.modelValue.split('-') : ['1', '1'];
         return {
             month: parseInt(month),
             day: parseInt(day),
         };
     },
+    computed: {
+        dayMonth() {
+            return `${this.month.toString().padStart(2, '0')}-${this.day.toString().padStart(2, '0')}`;
+        },
+    },
     watch: {
-        value() {
-            const [month, day] = this.value ? this.value.split('-') : ['1', '1'];
+        modelValue() {
+            const [month, day] = this.modelValue ? this.modelValue.split('-') : ['1', '1'];
             this.month = parseInt(month);
             this.day = parseInt(day);
         },
         month() {
-            this.$emit('input', `${this.month.toString().padStart(2, '0')}-${this.day.toString().padStart(2, '0')}`);
+            this.$emit('update:modelValue', this.dayMonth);
         },
         day() {
-            this.$emit('input', `${this.month.toString().padStart(2, '0')}-${this.day.toString().padStart(2, '0')}`);
+            this.$emit('update:modelValue', this.dayMonth);
         },
     },
 };

@@ -1,12 +1,12 @@
 <template>
-    <div v-if="$config.calendar?.enabled" class="calendar">
+    <div v-if="config.calendar?.enabled" class="calendar">
         <div v-for="i in (startingDayOfWeek - 1)" :key="i"></div>
         <component
             :is="tooltips || getDayClass(d) === 'day' ? 'div' : 'nuxt-link'"
             v-for="d in iterateMonth(year.year, month)"
             :key="d.toString()"
-            :to="`/${$config.calendar.route}/${d}`"
-            :class="['rounded-circle', getDayClass(d), mark && d.equals(mark) ? 'day-today' : '', d.equals(selectedDay) ? 'day-selected' : '']"
+            :to="`/${config.calendar.route}/${d}`"
+            :class="['rounded-circle', getDayClass(d), mark && d.equals(mark) ? 'day-today' : '', d.equals(store.selectedDay) ? 'day-selected' : '']"
             :data-flag="getDayFlag(d)"
             :style="getDayFlag(d) ? `background-image: url('${getDayFlag(d)}')` : ''"
             @click.stop="selectDay(d)"
@@ -14,17 +14,17 @@
             <div class="day-number">
                 {{ d.day }}
             </div>
-            <div v-if="tooltips && year.eventsByDate[d.toString()] !== undefined && d.equals(selectedDay)" class="day-tooltip card text-dark shadow">
+            <div v-if="tooltips && year.eventsByDate[d.toString()] !== undefined && d.equals(store.selectedDay)" class="day-tooltip card text-dark shadow">
                 <div class="card-header d-flex justify-content-between">
                     <p class="h5 mb-0">
                         <DateWords :day="d" />
                     </p>
                     <span>
-                        <nuxt-link :to="`/${$config.calendar.route}/${d}`">
+                        <nuxt-link :to="`/${config.calendar.route}/${d}`">
                             <Icon v="link" />
                             <T>calendar.link</T>
                         </nuxt-link>
-                        <button class="btn btn-sm py-0" @clik="selectedDay = null">
+                        <button class="btn btn-sm py-0" @clik="store.selectedDay = null">
                             <Icon v="times" />
                         </button>
                     </span>
@@ -42,26 +42,32 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
 import { Day, iterateMonth, EventLevel, Year } from '../src/calendar/helpers.ts';
+import useConfig from '../composables/useConfig.ts';
+import { useMainStore } from '../store/index.ts';
 
 interface Data {
     iterateMonth: typeof iterateMonth;
-    selectedDay: Day | null;
 }
 
-export default Vue.extend({
+export default defineComponent({
     props: {
         year: { required: true, type: Year },
         month: { required: true, type: Number },
         mark: { default: null, type: Day as PropType<Day | null> },
         tooltips: { type: Boolean },
     },
+    setup() {
+        return {
+            config: useConfig(),
+            store: useMainStore(),
+        };
+    },
     data(): Data {
         return {
             iterateMonth,
-            selectedDay: null,
         };
     },
     computed: {
@@ -70,21 +76,10 @@ export default Vue.extend({
         },
     },
     mounted() {
-        this.$eventHub.$on('calendar-select', (selectedDay: Day) => {
-            if (this.selectedDay && !this.selectedDay.equals(selectedDay)) {
-                this.selectedDay = null;
-            }
-        });
+        document.addEventListener('click', this.documentClicked);
     },
-    created() {
-        if (process.client) {
-            document.addEventListener('click', this.documentClicked);
-        }
-    },
-    destroyed() {
-        if (process.client) {
-            document.removeEventListener('click', this.documentClicked);
-        }
+    unmounted() {
+        document.removeEventListener('click', this.documentClicked);
     },
     methods: {
         getDayClass(d: Day): string {
@@ -108,21 +103,17 @@ export default Vue.extend({
             return null;
         },
         documentClicked(): void {
-            if (this.selectedDay) {
-                this.selectedDay = null;
-                this.$eventHub.$emit('calendar-select', this.selectedDay);
-            }
+            this.store.selectedDay = null;
         },
         selectDay(d: Day): void {
             if (!this.tooltips) {
                 return;
             }
-            if (d.equals(this.selectedDay)) {
-                this.selectedDay = null;
+            if (d.equals(this.store.selectedDay)) {
+                this.store.selectedDay = null;
             } else {
-                this.selectedDay = d;
+                this.store.selectedDay = d;
             }
-            this.$eventHub.$emit('calendar-select', this.selectedDay);
         },
     },
 });

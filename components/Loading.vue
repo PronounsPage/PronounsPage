@@ -18,7 +18,7 @@ export default {
     },
     computed: {
         isLoaded() {
-            return this.value !== undefined;
+            return this.value !== undefined && this.value !== null;
         },
     },
 };

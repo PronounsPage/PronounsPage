@@ -23,5 +23,6 @@ export default {
         small: { type: Boolean },
         base: { default: 'faq.questions' },
     },
+    emits: ['click'],
 };
 </script>

@@ -1,5 +1,5 @@
 <template>
-    <section v-if="$config.links.enabled && Object.keys($config.links.academic).length">
+    <section v-if="config.links.enabled && Object.keys(config.links.academic).length">
         <h2 class="mb-3">
             <Icon v="vial" />
             <T>links.academic.header</T>
@@ -8,7 +8,7 @@
             <T>links.academic.intro</T>
             <Separator icon="list" />
         </section>
-        <section v-for="section in $config.links.academic">
+        <section v-for="section in config.links.academic">
             <h3 v-if="section.name">
                 {{ section.name }}
             </h3>
@@ -18,3 +18,16 @@
         </section>
     </section>
 </template>
+
+<script lang="ts">
+import { defineComponent } from 'vue';
+import useConfig from '../composables/useConfig.ts';
+
+export default defineComponent({
+    setup() {
+        return {
+            config: useConfig(),
+        };
+    },
+});
+</script>

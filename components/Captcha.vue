@@ -3,7 +3,10 @@
 </template>
 
 <script lang="ts">
-import dark from '../plugins/dark.ts';
+import { useRuntimeConfig } from 'nuxt/app';
+import { defineComponent } from 'vue';
+import useConfig from '../composables/useConfig.ts';
+import useDark from '../composables/useDark.ts';
 
 interface Turnstile {
     render(
@@ -18,14 +21,23 @@ declare global {
     }
 }
 
-export default dark.extend({
+export default defineComponent({
     props: {
-        value: {},
+        modelValue: { default: '', type: String },
+    },
+    emits: ['update:modelValue'],
+    setup() {
+        const { detectDark } = useDark();
+        return {
+            runtimeConfig: useRuntimeConfig(),
+            config: useConfig(),
+            detectDark,
+        };
     },
     async mounted() {
         await this.$loadScript(
             'turnstile',
-            `https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&language=${this.$config.locale}`,
+            `https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&language=${this.config.locale}`,
         );
         setTimeout(() => {
             this.render();
@@ -37,14 +49,14 @@ export default dark.extend({
                 return;
             }
             window.turnstile.render(this.$el, {
-                sitekey: process.env.TURNSTILE_SITEKEY!,
+                sitekey: this.runtimeConfig.public.turnstileSiteKey,
                 theme: this.detectDark() ? 'dark' : 'light',
-                language: this.$config.locale,
+                language: this.config.locale,
                 callback: this.solved,
             });
         },
         solved(token: string) {
-            this.$emit('input', token);
+            this.$emit('update:modelValue', token);
         },
     },
 });

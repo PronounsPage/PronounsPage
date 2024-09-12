@@ -4,10 +4,11 @@
 
 
 <script>
-import dark from '../plugins/dark.ts';
+import { defineComponent } from 'vue';
 import walsLanguages from '../assets/languages.csv';
 import locales from '../locale/locales.ts';
 import { clearUrl } from '~/src/helpers.ts';
+import useDark from '~/composables/useDark.ts';
 
 const MOBILE_BREAKPOINT = 992;
 
@@ -18,7 +19,10 @@ const localesByWalsCode = locales.reduce((acc, language) => {
     return acc;
 }, {});
 
-export default dark.extend({
+export default defineComponent({
+    setup() {
+        useDark();
+    },
     async mounted() {
         await this.$loadStylesheet(
             'leaflet',

@@ -15,17 +15,23 @@
 
 <script lang="ts">
 import { Base64 } from 'js-base64';
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
+import useConfig from '../composables/useConfig.ts';
 
 const STATE_IDLE = 'idle';
 const STATE_LOADING = 'loading';
 const STATE_PLAYING = 'playing';
 
-export default Vue.extend({
+export default defineComponent({
     props: {
         pronunciation: { default: null, type: String as PropType<string | null> },
         voice: { required: true, type: String },
+    },
+    setup() {
+        return {
+            config: useConfig(),
+        };
     },
     data(): { state: 'idle' | 'loading' | 'playing', sound: HTMLAudioElement | null } {
         return {
@@ -42,11 +48,11 @@ export default Vue.extend({
             return `/api/pronounce/${this.voice}/${Base64.encodeURI(this.pronunciation)}`;
         },
         name(): string | null {
-            if (!this.$config.pronunciation?.enabled) {
+            if (!this.config.pronunciation?.enabled) {
                 return this.voice;
             }
 
-            const voices = Object.keys(this.$config.pronunciation.voices);
+            const voices = Object.keys(this.config.pronunciation.voices);
             if (voices.length === 1 && this.voice === voices[0]) {
                 // don’t show voice name if it is considered the main voice for this locale
                 return null;

@@ -26,5 +26,6 @@ export default {
         warnings: { required: true },
         dismissed: { type: Boolean },
     },
+    emits: ['dismiss', 'blur'],
 };
 </script>

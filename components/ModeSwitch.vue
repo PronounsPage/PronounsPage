@@ -13,10 +13,19 @@
 </template>
 
 <script lang="ts">
-import dark from '../plugins/dark.ts';
-import type { Mode } from '../plugins/dark.ts';
+import { defineComponent } from 'vue';
+import useDark from '../composables/useDark.ts';
 
-export default dark.extend({
+export default defineComponent({
+    setup() {
+        const { detectDark, isDark, getMode, setMode } = useDark();
+        return {
+            detectDark,
+            isDark,
+            getMode,
+            setMode,
+        };
+    },
     data() {
         return {
             mode: 'automatic' as Mode,
@@ -29,7 +38,6 @@ export default dark.extend({
     },
     watch: {
         mode() {
-            this.$eventHub.$emit('mode-changed', this.mode);
             this.setMode(this.mode);
             this.isDark = this.detectDark();
         },
@@ -38,12 +46,6 @@ export default dark.extend({
         this.mode = this.getMode();
 
         window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => this.isDark = this.detectDark());
-
-        this.$eventHub.$on('mode-changed', (mode: Mode) => {
-            if (mode !== this.mode) {
-                this.mode = mode;
-            }
-        });
     },
 });
 </script>

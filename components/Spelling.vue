@@ -1,15 +1,22 @@
 <script lang="ts">
-import spelling from '../plugins/spelling.ts';
+import { defineComponent, h } from 'vue';
 import { escapeHtml } from '../src/helpers.ts';
 import { safeInlineMarkdown } from '../src/simpleMarkdown.ts';
+import useSpelling from '../composables/useSpelling.ts';
 
-export default spelling.extend({
+export default defineComponent({
     props: {
         text: { default: '', type: String },
         escape: { type: Boolean },
         markdown: { type: Boolean },
     },
-    render(h) {
+    setup() {
+        const { handleSpelling } = useSpelling();
+        return {
+            handleSpelling,
+        };
+    },
+    render() {
         let text = this.text;
         text = text.replace('<script', '');
         if (this.escape) {
@@ -19,7 +26,7 @@ export default spelling.extend({
             text = safeInlineMarkdown(text);
         }
 
-        return h('span', { domProps: { innerHTML: this.handleSpelling(text) } });
+        return h('span', { innerHTML: this.handleSpelling(text) });
     },
 });
 </script>

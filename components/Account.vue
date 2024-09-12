@@ -211,7 +211,7 @@
                         <li
                             v-for="locale in Object.keys($locales)"
                             :key="locale"
-                            :class="['list-group-item', locale === $config.locale ? 'profile-current' : '']"
+                            :class="['list-group-item', locale === config.locale ? 'profile-current' : '']"
                         >
                             <ProfileOverview :username="username" :profile="profiles[locale]" :locale="locale" @update="setProfiles" />
                         </li>
@@ -244,7 +244,7 @@
                                 :provider-options="providerOptions"
                                 :connection="socialConnections[provider]"
                                 @disconnected="socialConnections[provider] = undefined"
-                                @setAvatar="setAvatar"
+                                @set-avatar="setAvatar"
                             />
                         </li>
                         <li :class="['list-group-item', $user().mfa ? 'profile-current' : '']">
@@ -281,7 +281,7 @@
         <div>
             <iframe
                 v-for="domain in universalDomains"
-                :src="`${domain}/api/user/init-universal/${$cookies.get('token')}`"
+                :src="`${domain}/api/user/init-universal/${tokenCookie}`"
                 style="width: 1px; height: 1px; opacity: .01"
             >
             </iframe>
@@ -290,13 +290,42 @@
 </template>
 
 <script>
+import { useNuxtApp, useCookie, useFetch } from 'nuxt/app';
 import { longtimeCookieSetting } from '../src/cookieSettings.ts';
 import { socialProviders } from '../src/socialProviders.ts';
 import { gravatar } from '../src/helpers.ts';
-import { mapState } from 'vuex';
+import { mapState } from 'pinia';
 import { usernameRegex } from '../src/username.ts';
+import useConfig from '../composables/useConfig.ts';
+import useDialogue from '../composables/useDialogue.ts';
+import { useMainStore } from '../store/index.ts';
 
 export default {
+    async setup() {
+        const { $user } = useNuxtApp();
+        const dialogue = useDialogue();
+
+        const tokenCookie = useCookie('token', longtimeCookieSetting);
+        const impersonatorCookie = useCookie('impersonator');
+        const termsUpdateDismissed3Cookie = useCookie('termsUpdateDismissed3', longtimeCookieSetting);
+
+        const { data: profilesData } = useFetch(`/api/profile/get/${$user().username}?version=2&props=hide`, {
+            lazy: true,
+        });
+        const { data: socialConnections } = useFetch('/api/user/social-connections', {
+            lazy: true,
+        });
+
+        return {
+            config: useConfig(),
+            dialogue,
+            tokenCookie,
+            impersonatorCookie,
+            termsUpdateDismissed3Cookie,
+            profilesData,
+            socialConnections,
+        };
+    },
     data() {
         return {
             username: this.$user().username,
@@ -309,10 +338,7 @@ export default {
             changeEmailAuthId: null,
             code: '',
 
-            profiles: undefined,
-
             socialProviders,
-            socialConnections: undefined,
 
             savingUsername: false,
             savingEmail: false,
@@ -322,22 +348,18 @@ export default {
             showCaptcha: false,
             captchaToken: null,
 
-            universalDomains: process.env.ALL_LOCALES_URLS.split(',').filter((x) => x !== process.env.BASE_URL),
+            universalDomains: this.$config.public.allLocalesUrls.filter((x) => x !== this.$config.public.baseUrl),
 
             logoutInProgress: false,
 
-            impersonationActive: !!this.$cookies.get('impersonator'),
-
             showTermsUpdate: new Date() < new Date(2023, 3, 6) &&
-                    !this.$cookies.get('termsUpdateDismissed3'),
+                    !this.termsUpdateDismissed3Cookie,
 
             socialLookup: this.$user().socialLookup,
         };
     },
     async mounted() {
-        this.profiles = (await this.$axios.$get(`/profile/get/${this.$user().username}?version=2&props=hide`)).profiles;
-        this.socialConnections = await this.$axios.$get('/user/social-connections');
-        const user = await this.$axios.$get('/user/current');
+        const user = await $fetch('/api/user/current');
         if (user) {
             this.$setToken(user.token);
         }
@@ -357,7 +379,7 @@ export default {
             }
             this.savingUsername = true;
             try {
-                const response = await this.$post('/user/change-username', {
+                const response = await this.dialogue.postWithAlertOnError('/api/user/change-username', {
                     username: this.username,
                 });
 
@@ -385,7 +407,7 @@ export default {
             }
             this.savingEmail = true;
             try {
-                const response = await this.$post('/user/change-email', {
+                const response = await this.dialogue.postWithAlertOnError('/api/user/change-email', {
                     email: this.email,
                     authId: this.changeEmailAuthId,
                     code: this.code,
@@ -438,9 +460,9 @@ export default {
             this.profiles = profiles;
         },
         async deleteAccount() {
-            await this.$confirm(this.$t('user.deleteAccountConfirm'), 'danger');
+            await this.dialogue.confirm(this.$t('user.deleteAccountConfirm'), 'danger');
 
-            await this.$post('/user/delete');
+            await this.dialogue.postWithAlertOnError('/api/user/delete');
 
             if (this.impersonationActive) {
                 this.stopImpersonation();
@@ -449,21 +471,21 @@ export default {
             }
         },
         async setAvatar(source) {
-            const response = await this.$post('/user/set-avatar', { source });
+            const response = await this.dialogue.postWithAlertOnError('/api/user/set-avatar', { source });
 
             this.$setToken(response.token);
         },
         async uploaded(ids) {
-            await this.setAvatar(`${process.env.CLOUDFRONT}/images/${ids[0]}-avatar.png`);
+            await this.setAvatar(`${this.$config.public.cloudfront}/images/${ids[0]}-avatar.png`);
         },
         async stopImpersonation() {
             this.$removeToken(this.$user().username);
-            this.$cookies.set('token', this.$cookies.get('impersonator'), longtimeCookieSetting);
-            this.$cookies.remove('impersonator');
+            this.tokenCookie = this.impersonatorCookie;
+            this.impersonatorCookie = null;
             setTimeout(() => window.location.reload(), 300);
         },
         dismissTermsUpdate() {
-            this.$cookies.set('termsUpdateDismissed3', true, longtimeCookieSetting);
+            this.termsUpdateDismissed3Cookie = 'true';
             this.showTermsUpdate = false;
         },
         addBrackets(str) {
@@ -471,10 +493,16 @@ export default {
         },
     },
     computed: {
-        ...mapState([
+        ...mapState(useMainStore, [
             'user',
             'accounts',
         ]),
+        profiles() {
+            return this.profilesData?.profiles;
+        },
+        impersonationActive() {
+            return !!this.impersonatorCookie;
+        },
         canChangeEmail() {
             return this.email && this.captchaToken;
         },
@@ -495,7 +523,7 @@ export default {
             }
         },
         async socialLookup(v) {
-            const response = await this.$post('/user/set-social-lookup', { socialLookup: v });
+            const response = await this.dialogue.postWithAlertOnError('/api/user/set-social-lookup', { socialLookup: v });
 
             this.$setToken(response.token);
         },

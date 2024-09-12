@@ -3,14 +3,13 @@
         <div v-for="columnEventObjects in eventObjectsColumns" class="col-md-6">
             <ul class="list-unstyled small">
                 <li v-for="event in columnEventObjects" :key="event.name" class="mb-2">
-                    <!-- @vue-ignore -->
                     <CalendarEvent
                         :event="event"
                         :year="year.year"
                         range
                         month
                         :remove-button="removeButton"
-                        @delete="(e) => $emit('delete', e)"
+                        @delete="(e: string) => $emit('delete', e)"
                     />
                 </li>
             </ul>
@@ -23,18 +22,19 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
 import { Calendar, Year } from '../src/calendar/helpers.ts';
 import type { Event, CustomEvent } from '../src/calendar/helpers.ts';
 
-export default Vue.extend({
+export default defineComponent({
     props: {
         year: { required: true, type: Year },
         events: { required: true, type: Array as PropType<(string | CustomEvent)[]> },
         removeButton: { type: Boolean },
         maxitems: { default: null, type: Number as PropType<number | null> },
     },
+    emits: ['delete'],
     computed: {
         eventObjects(): Event[] {
             return Calendar.generatePersonalCalendarEvents(this.events, this.year);

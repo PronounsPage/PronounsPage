@@ -1,11 +1,10 @@
 import { registerFont } from 'canvas';
 import fs from 'fs';
-
-const __dirname = new URL('.', import.meta.url).pathname;
+import { rootDir } from './paths.ts';
 
 const vars: Record<string, string> = {};
 
-for (const [, name, value] of fs.readFileSync(`${__dirname}/../data/variables.scss`).toString('utf-8')
+for (const [, name, value] of fs.readFileSync(`${rootDir}/data/variables.scss`).toString('utf-8')
     .matchAll(/^\$([^:]+): '([^']+)'(?:, '[^']+')*;$/gm)) {
     vars[name] = value;
 }
@@ -26,7 +25,7 @@ export const registerLocaleFont = (v: string, weights: string[] = ['regular']): 
     const family = vars[v];
     const source = fontSources[family];
     for (const weight of weights) {
-        registerFont(`static/fonts/${source.replace('{weight}', weightsValues[weight] || weight)}`, { family, weight });
+        registerFont(`public/fonts/${source.replace('{weight}', weightsValues[weight] || weight)}`, { family, weight });
     }
     return family;
 };

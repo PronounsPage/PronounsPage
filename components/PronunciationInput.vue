@@ -12,27 +12,34 @@
             v-for="voice in voices"
             :key="voice"
             class="btn btn-outline-secondary"
-            :pronunciation="value"
+            :pronunciation="modelValue"
             :voice="voice"
         />
     </div>
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
 
 import { escapePronunciationString, unescapePronunciationString } from '../src/helpers.ts';
+import useConfig from '../composables/useConfig.ts';
 
-export default Vue.extend({
+export default defineComponent({
     props: {
-        value: { default: null, type: String as PropType<string | null> },
+        modelValue: { default: null, type: String as PropType<string | null> },
+    },
+    emits: ['update:modelValue'],
+    setup() {
+        return {
+            config: useConfig(),
+        };
     },
     computed: {
         rawPronunciation: {
             get(): string {
-                if (this.value) {
-                    const phonemes = this.value.substring(1, this.value.length - 1);
+                if (this.modelValue) {
+                    const phonemes = this.modelValue.substring(1, this.modelValue.length - 1);
                     return unescapePronunciationString(phonemes);
                 } else {
                     return '';
@@ -46,12 +53,12 @@ export default Vue.extend({
                     pronunciation = null;
                 }
 
-                this.$emit('input', pronunciation);
+                this.$emit('update:modelValue', pronunciation);
             },
         },
         voices(): string[] {
-            if (this.$config.pronunciation?.enabled) {
-                return Object.keys(this.$config.pronunciation.voices);
+            if (this.config.pronunciation?.enabled) {
+                return Object.keys(this.config.pronunciation.voices);
             } else {
                 return [];
             }

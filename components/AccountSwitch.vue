@@ -32,16 +32,23 @@
 </template>
 
 <script>
-import { mapState } from 'vuex';
+import { mapState } from 'pinia';
 import * as Sentry from '@sentry/vue';
+import useConfig from '../composables/useConfig.ts';
+import { useMainStore } from '../store/index.ts';
 
 export default {
     props: {
         minimumCount: { type: Number, default: null },
         helper: { type: Boolean },
     },
+    setup() {
+        return {
+            config: useConfig(),
+        };
+    },
     computed: {
-        ...mapState([
+        ...mapState(useMainStore, [
             'accounts',
         ]),
     },
@@ -59,13 +66,13 @@ export default {
         },
         addAccount() {
             this.$setToken(null);
-            this.$router.push(`/${this.$config.user.route}`);
+            this.$router.push(`/${this.config.user.route}`);
             setTimeout(() => window.location.reload(), 300);
         },
         async validateAccounts() {
             for (const [username, { token }] of Object.entries(this.accounts)) {
                 try {
-                    const user = await this.$axios.$get('/user/current?no_cookie', {
+                    const user = await $fetch('/api/user/current?no_cookie', {
                         headers: {
                             authorization: `Bearer ${token}`,
                         },

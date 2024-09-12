@@ -1,16 +1,14 @@
-import './setup.ts';
-
 import express from 'express';
 import type { Request, Response, NextFunction } from 'express';
+import { useBase } from 'h3';
+import { defineExpressHandler } from 'h3-express';
 import * as Sentry from '@sentry/node';
 import type { StartSpanOptions } from '@sentry/types';
-import authenticate from '../src/authenticate.ts';
+import authenticate from './authenticate.ts';
 import dbConnection from './db.ts';
 import type { Database, SQLQuery } from './db.ts';
-import cookieParser from 'cookie-parser';
 import grant from 'grant';
-import router from './routes/user.ts';
-import { isGranted } from '../src/helpers.ts';
+import { isGrantedForUser } from '../src/helpers.ts';
 import buildLocaleList from '../src/buildLocaleList.ts';
 import { longtimeCookieSetting } from '../src/cookieSettings.ts';
 import SQL from 'sql-template-strings';
@@ -21,52 +19,34 @@ import memorystore from 'memorystore';
 
 import './globals.ts';
 import { config } from './social.ts';
-import grantOverridesRoute from './routes/grantOverrides.ts';
-import homeRoute from './routes/home.ts';
-import bannerRoute from './routes/banner.ts';
-import userRoute from './routes/user.ts';
-import profileRoute from './routes/profile.ts';
-import adminRoute from './routes/admin.ts';
-import mfaRoute from './routes/mfa.ts';
-import pronounsRoute from './routes/pronouns.ts';
-import sourcesRoute from './routes/sources.ts';
-import nounsRoute from './routes/nouns.ts';
-import inclusiveRoute from './routes/inclusive.ts';
-import termsRoute from './routes/terms.ts';
-import pronounceRoute from './routes/pronounce.ts';
-import censusRoute from './routes/census.ts';
-import namesRoute from './routes/names.ts';
-import imagesRoute from './routes/images.ts';
-import blogRoute from './routes/blog.ts';
-import calendarRoute from './routes/calendar.ts';
-import translationsRoute from './routes/translations.ts';
-import subscriptionRoute from './routes/subscription.ts';
-import discord from './routes/discord.ts';
-import sentryRoute from './routes/sentry.ts';
+import grantOverridesRoute from './express/grantOverrides.ts';
+import homeRoute from './express/home.ts';
+import bannerRoute from './express/banner.ts';
+import userRoute from './express/user.ts';
+import profileRoute from './express/profile.ts';
+import adminRoute from './express/admin.ts';
+import mfaRoute from './express/mfa.ts';
+import pronounsRoute from './express/pronouns.ts';
+import sourcesRoute from './express/sources.ts';
+import nounsRoute from './express/nouns.ts';
+import inclusiveRoute from './express/inclusive.ts';
+import termsRoute from './express/terms.ts';
+import pronounceRoute from './express/pronounce.ts';
+import censusRoute from './express/census.ts';
+import namesRoute from './express/names.ts';
+import imagesRoute from './express/images.ts';
+import blogRoute from './express/blog.ts';
+import calendarRoute from './express/calendar.ts';
+import translationsRoute from './express/translations.ts';
+import subscriptionRoute from './express/subscription.ts';
+import discord from './express/discord.ts';
+import sentryRoute from './express/sentry.ts';
 
 const MemoryStore = memorystore(session);
 
-const app = express();
-app.enable('trust proxy');
+const router = express.Router();
 
-app.use(Sentry.Handlers.requestHandler());
-app.use(Sentry.Handlers.tracingHandler());
-
-app.use(express.json({
-    verify: (req, res, buf) => {
-        if (buf.includes(Buffer.from('narodowcy.net', 'utf-8'))) {
-            req.socket.end();
-            throw 'fuck off';
-        }
-    },
-}));
-app.use(express.urlencoded({ extended: true }));
-app.use(express.raw({
-    limit: '10 MB',
-    type: 'text/plain',
-}));
-app.use(cookieParser());
-app.use(session({
+router.use(session({
     secret: process.env.SECRET!,
     cookie: { ...longtimeCookieSetting, sameSite: undefined }, // somehow, sameSite=lax breaks sign-in with apple 🙄
     resave: false,
@@ -75,8 +55,6 @@ app.use(session({
         checkPeriod: 86400000, // 24h
     }),
 }));
-// app.use(csurf({ cookie: true }));
-// app.use(csrfHandleError())
 
 export class LazyDatabase implements Database {
     db: Database | null;
@@ -134,12 +112,12 @@ export class LazyDatabase implements Database {
     }
 }
 
-app.use(async function (req, res, next) {
+router.use(async function (req, res, next) {
     try {
         req.rawUser = authenticate(req);
         req.user = req.rawUser && req.rawUser.authenticated ? req.rawUser : null;
         req.isGranted = (area: string = '', locale = global.config.locale): boolean => {
-            return !!req.user && isGranted(req.user, locale, area);
+            return !!req.user && isGrantedForUser(req.user, locale, area);
         };
         req.locales = buildLocaleList(global.config.locale, global.config.locale === '_');
         req.db = new LazyDatabase();
@@ -155,46 +133,43 @@ app.use(async function (req, res, next) {
         });
         res.set('Access-Control-Allow-Origin', '*');
         res.set('Access-Control-Allow-Headers', 'authorization,content-type');
+        // necessary for grant and not added by h3-express
+        res.locals ??= {};
         next();
     } catch (err) {
         next(err);
     }
 });
 
-app.use(grantOverridesRoute);
+router.use(grantOverridesRoute);
 router.use(grant.express()(config));
 
-app.use(homeRoute);
-app.use(bannerRoute);
-app.use(userRoute);
-app.use(profileRoute);
-app.use(adminRoute);
-app.use(mfaRoute);
-app.use(pronounsRoute);
-app.use(sourcesRoute);
-app.use(nounsRoute);
-app.use(inclusiveRoute);
-app.use(termsRoute);
-app.use(pronounceRoute);
-app.use(censusRoute);
-app.use(namesRoute);
-app.use(imagesRoute);
-app.use(blogRoute);
-app.use(calendarRoute);
-app.use(translationsRoute);
-app.use(subscriptionRoute);
-app.use(discord);
-app.use(sentryRoute);
+router.use(homeRoute);
+router.use(bannerRoute);
+router.use(userRoute);
+router.use(profileRoute);
+router.use(adminRoute);
+router.use(mfaRoute);
+router.use(pronounsRoute);
+router.use(sourcesRoute);
+router.use(nounsRoute);
+router.use(inclusiveRoute);
+router.use(termsRoute);
+router.use(pronounceRoute);
+router.use(censusRoute);
+router.use(namesRoute);
+router.use(imagesRoute);
+router.use(blogRoute);
+router.use(calendarRoute);
+router.use(translationsRoute);
+router.use(subscriptionRoute);
+router.use(discord);
+router.use(sentryRoute);
 
-app.use(Sentry.Handlers.errorHandler());
-
-app.use((err: Error, req: Request, res: Response, _next: NextFunction) => {
+router.use((err: Error, req: Request, res: Response, _next: NextFunction) => {
     console.error(formatError(err, req));
     res.status(500).send('Unexpected server error');
     req.db.close();
 });
 
-export default {
-    path: '/api',
-    handler: app,
-};
+export default useBase('/api', defineExpressHandler(router));

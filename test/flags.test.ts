@@ -1,11 +1,11 @@
-import { expect, test } from '@jest/globals';
+import { expect, test } from 'vitest';
 import fs from 'fs';
 import { buildFlags, flags } from '../src/flags.ts';
 
 const __dirname = new URL('.', import.meta.url).pathname;
 
 test('flags correspond to static image files', () => {
-    const expectedFlagNames = fs.readdirSync(`${__dirname}/../static/flags/`)
+    const expectedFlagNames = fs.readdirSync(`${__dirname}/../public/flags/`)
         .filter((flagName) => {
             return !flagName.startsWith('.') && !flagName.startsWith('_');
         })

@@ -1,13 +1,13 @@
 <template>
     <ul>
         <template v-for="version in versions">
-            <li v-for="(ordinalDesc, ordinal) in $config.names.countOrdinal" class="my-1">
+            <li v-for="(ordinalDesc, ordinal) in config.names.countOrdinal" class="my-1">
                 <strong>
                     {{ version }}
                     <small v-if="ordinalDesc">({{ ordinalDesc }})</small>:
                 </strong>
                 <span
-                    v-for="(icon, key) in $config.names.countSex"
+                    v-for="(icon, key) in config.names.countSex"
                     :key="key"
                     class="badge bg-light text-dark badge-big border mx-1"
                 >
@@ -21,10 +21,16 @@
 
 <script>
 import nameCount from '../data/names/nameCount.js';
+import useConfig from '../composables/useConfig.ts';
 
 export default {
     props: {
         name: { required: true },
+    },
+    setup() {
+        return {
+            config: useConfig(),
+        };
     },
     computed: {
         versions() {

@@ -5,7 +5,7 @@
                 <p class="h5">
                     <T>calendar.full</T><T>quotation.colon</T>
                 </p>
-                <nuxt-link :to="`/${$config.calendar.route}/${day.year}`" class="btn btn-outline-primary m-1">
+                <nuxt-link :to="`/${config.calendar.route}/${day.year}`" class="btn btn-outline-primary m-1">
                     <Icon v="calendar-star" />
                     {{ day.year }}
                 </nuxt-link>
@@ -49,13 +49,13 @@
                 </p>
             </div>
         </div>
-        <section v-if="($config.calendar.sources || []).length">
+        <section v-if="(config.calendar.sources || []).length">
             <h3>
                 <Icon v="link" />
                 <T>profile.links</T>
             </h3>
             <ul>
-                <li v-for="source in $config.calendar.sources">
+                <li v-for="source in config.calendar.sources">
                     <a :href="source" target="_blank" rel="noopener">
                         {{ clearUrl(source) }}
                     </a>
@@ -68,11 +68,17 @@
 <script>
 import { socialLinks } from '../src/contact.js';
 import { clearUrl } from '../src/helpers.ts';
+import useConfig from '../composables/useConfig.ts';
 
 export default {
     props: {
         day: {},
         year: {},
+    },
+    setup() {
+        return {
+            config: useConfig(),
+        };
     },
     data() {
         return {
@@ -86,7 +92,7 @@ export default {
     computed: {
         icsLink() {
             const yearSuffix = this.year.year === new Date().getFullYear() ? '' : `-${this.year.year}`;
-            return `${process.env.BASE_URL}/api/queer-calendar-${this.$config.locale}${yearSuffix}.ics`;
+            return `${this.$config.public.baseUrl}/api/queer-calendar-${this.config.locale}${yearSuffix}.ics`;
         },
     },
 };

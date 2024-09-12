@@ -36,14 +36,14 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import type { LocaleDescription } from '~/locale/locales.ts';
 
 interface Refs {
     filter: HTMLInputElement | undefined;
 }
 
-export default Vue.extend({
+export default defineComponent({
     data() {
         return {
             filter: '',

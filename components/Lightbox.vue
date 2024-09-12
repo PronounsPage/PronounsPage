@@ -1,5 +1,5 @@
 <template>
-    <div ref="wrapper" :class="['lightbox-wrapper', currentUrl === undefined ? 'd-none' : '']" @click.self="hide">
+    <div v-if="currentUrl" class="lightbox-wrapper" @click.self="hide">
         <div ref="inner" :class="['lightbox-inner', 'align-items-center']" @click.self="hide">
             <img ref="image" class="lightbox-image" :src="currentUrl">
         </div>
@@ -10,30 +10,17 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
+import { storeToRefs } from 'pinia';
+import { useMainStore } from '../store/index.ts';
 
-interface Data {
-    currentUrl: string | undefined;
-}
-
-interface Refs {
-    inner: HTMLDataElement;
-}
-
-export default Vue.extend({
-    data(): Data {
+export default defineComponent({
+    setup() {
         return {
-            currentUrl: undefined,
+            currentUrl: storeToRefs(useMainStore()).lightboxUrl,
         };
     },
-    computed: {
-        $tRefs(): Refs {
-            return this.$refs as unknown as Refs;
-        },
-    },
     mounted() {
-        this.$eventHub.$on('lightbox', this.show);
-
         document.body.addEventListener('keyup', (e) => {
             if (!this.currentUrl) {
                 return;
@@ -48,13 +35,8 @@ export default Vue.extend({
         });
     },
     methods: {
-        show(url: string): void {
-            this.currentUrl = url;
-            this.$tRefs.inner.focus();
-        },
         hide(): void {
-            this.currentUrl = undefined;
-            this.$tRefs.inner.blur();
+            this.currentUrl = null;
         },
     },
 });

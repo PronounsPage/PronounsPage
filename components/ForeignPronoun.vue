@@ -32,7 +32,7 @@ export default {
     },
     async mounted() {
         try {
-            const pronounName = await this.$axios.$get(`/remote-pronouns-name/${this.locale}/${this.pronounWithoutDomain}`);
+            const pronounName = await $fetch(`/api/remote-pronouns-name/${this.locale}/${this.pronounWithoutDomain}`);
             if (!pronounName.startsWith('<!doctype') && pronounName.length < 36) {
                 this.pronounName = pronounName.toLowerCase();
             }

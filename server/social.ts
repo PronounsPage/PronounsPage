@@ -1,5 +1,7 @@
+import fs from 'fs';
 import jwt from 'jsonwebtoken';
 import type { GrantConfig, GrantResponse } from 'grant';
+import { rootDir } from './paths.ts';
 
 const getAppleClientSecret = (): string => {
     const headers = {
@@ -12,7 +14,9 @@ const getAppleClientSecret = (): string => {
         aud: 'https://appleid.apple.com',
         sub: process.env.APPLE_CLIENT_ID,
     };
-    return jwt.sign(claims, process.env.APPLE_PRIVATE_KEY!, {
+    const applePrivateKeyFile = `${rootDir}/keys/AuthKey_${process.env.APPLE_KEY_ID}.p8`;
+    const privateKey = fs.existsSync(applePrivateKeyFile) ? fs.readFileSync(applePrivateKeyFile).toString('utf-8') : '';
+    return jwt.sign(claims, privateKey, {
         algorithm: 'ES256',
         header: headers,
         expiresIn: '180d',

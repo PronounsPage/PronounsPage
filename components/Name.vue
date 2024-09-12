@@ -1,5 +1,5 @@
 <template>
-    <LazyHydrate when-visible>
+    <LazyHydrationWrapper when-visible>
         <div>
             <div class="d-flex justify-content-between">
                 <h3>{{ name.name }}</h3>
@@ -22,17 +22,17 @@
                         <strong><T>names.usage</T><T>quotation.colon</T></strong>
                         {{ name.usage }}
                     </li>
-                    <li v-if="$config.names.legally && name.legally" class="mb-2">
+                    <li v-if="config.names.legally && name.legally" class="mb-2">
                         <Icon v="file-contract" />
                         <strong><T>names.legally</T><T>quotation.colon</T></strong>
                         {{ name.legally }}
                     </li>
-                    <li v-if="$config.names.count" class="mb-2">
+                    <li v-if="config.names.count" class="mb-2">
                         <Icon v="users" />
                         <strong><T>names.count</T><T>quotation.colon</T></strong>
                         <NameCount :name="name.name" />
                     </li>
-                    <li v-if="$config.names.namedays && name.namedays.length">
+                    <li v-if="config.names.namedays && name.namedays.length">
                         <Icon v="glass-cheers" />
                         <strong><T>names.namedays</T><T>quotation.colon</T></strong>
                         {{ namedaysString(name) }}
@@ -61,17 +61,23 @@
                 </ul>
             </div>
         </div>
-    </LazyHydrate>
+    </LazyHydrationWrapper>
 </template>
 
 <script>
 import { clearUrl } from '../src/helpers.ts';
-import LazyHydrate from 'vue-lazy-hydration';
+import { LazyHydrationWrapper } from 'vue3-lazy-hydration';
+import useConfig from '../composables/useConfig.ts';
 
 export default {
-    components: { LazyHydrate },
+    components: { LazyHydrationWrapper },
     props: {
         name: { required: true },
+    },
+    setup() {
+        return {
+            config: useConfig(),
+        };
     },
     data() {
         return {

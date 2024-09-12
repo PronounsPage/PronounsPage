@@ -147,8 +147,8 @@ export class Event {
         return this.getDays(day.year)[0].equals(day);
     }
 
-    getUuid(): string {
-        return uuid5(`${process.env.BASE_URL}/calendar/event/${this.name}`, uuid5.URL);
+    getUuid(baseUrl: string): string {
+        return uuid5(`${baseUrl}/calendar/event/${this.name}`, uuid5.URL);
     }
 
     toIcs(
@@ -226,7 +226,7 @@ export class NepaliDay extends Day {
 }
 
 export class NepaliEvent extends Event {
-    getDays(year: number): Day[] {
+    override getDays(year: number): Day[] {
         if (this.daysMemoise === undefined) {
             // shouldn't happen, but somehow does, but only on prod?
             this.daysMemoise = {};
@@ -334,7 +334,7 @@ export class Year {
     eventsByUuid: Record<string, Event>;
     eventsByName: Record<string, Event>;
 
-    constructor(year: number, events: Event[]) {
+    constructor(year: number, events: Event[], baseUrl: string) {
         this.year = year;
         this.events = events;
 
@@ -375,7 +375,7 @@ export class Year {
 
         this.eventsByUuid = {};
         for (const event of events) {
-            this.eventsByUuid[event.getUuid()] = event;
+            this.eventsByUuid[event.getUuid(baseUrl)] = event;
         }
 
         this.eventsByName = {};
@@ -391,12 +391,14 @@ export class Year {
 
 export class Calendar {
     _events: Event[];
+    _baseUrl: string;
     _minYear: number;
     _maxYear: number;
     _years: Record<number, Year>;
 
-    constructor(events: Event[], minYear: number = 0, maxYear: number = 9999) {
+    constructor(events: Event[], baseUrl: string, minYear: number = 0, maxYear: number = 9999) {
         this._events = events;
+        this._baseUrl = baseUrl;
         this._minYear = minYear;
         this._maxYear = maxYear;
         this._years = {};
@@ -408,7 +410,7 @@ export class Calendar {
         }
 
         if (this._years[year] === undefined) {
-            this._years[year] = new Year(year, this._events);
+            this._years[year] = new Year(year, this._events, this._baseUrl);
         }
 
         return this._years[year];

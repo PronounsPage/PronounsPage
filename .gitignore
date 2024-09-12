@@ -16,10 +16,10 @@
 /locale/*.schema.json
 
 /cache
-/static/card
-/static/img-local
-/static/docs-local
-/static/calendar
+/public/card
+/public/img-local
+/public/docs-local
+/public/calendar
 
 /test/output
 
@@ -101,6 +101,7 @@ typings/
 
 # nuxt.js build output
 .nuxt
+.output
 
 # Nuxt generate
 dist

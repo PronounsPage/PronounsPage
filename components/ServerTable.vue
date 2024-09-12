@@ -75,6 +75,8 @@
 </template>
 
 <script>
+import { ref } from 'vue';
+
 export default {
     props: {
         endpoint: { required: true },
@@ -88,11 +90,21 @@ export default {
         fixed: { type: Boolean },
         count: { type: Boolean },
     },
-    data() {
+    setup(props) {
+        const page = ref(0);
+
+        const tableData = useFetch(props.endpoint, {
+            params: computed(() => ({
+                ...props.query,
+                limit: props.perPage,
+                offset: page.value * props.perPage,
+            })),
+        });
+
         return {
-            page: 0,
-            rowsCount: 0,
-            dataPage: undefined,
+            page,
+            dataPage: computed(() => tableData.data.value?.data),
+            rowsCount: computed(() => tableData.data.value?.count),
         };
     },
     computed: {
@@ -116,35 +128,17 @@ export default {
         },
     },
     watch: {
-        async endpoint() {
+        endpoint() {
             this.page = 0;
-            await this.loadData();
         },
-        async query(after, before) {
+        query(after, before) {
             if (JSON.stringify(after) === JSON.stringify(before)) {
                 return;
             }
             this.page = 0;
-            await this.loadData();
         },
-        async page() {
-            await this.loadData();
-        },
-    },
-    async mounted() {
-        await this.loadData();
     },
     methods: {
-        async loadData() {
-            this.dataPage = undefined;
-            const res = await this.$axios.$get(this.endpoint, { params: {
-                ...this.query,
-                limit: this.perPage,
-                offset: this.page * this.perPage,
-            } });
-            this.dataPage = res.data;
-            this.rowsCount = res.count;
-        },
         reset() {
             this.page = 0;
         },

@@ -23,18 +23,21 @@
     </div>
 </template>
 
-<script>
+<script lang="ts">
+import { defineComponent } from 'vue';
+import type { PropType } from 'vue';
 
-export default {
+export default defineComponent({
     inheritAttrs: false,
     props: {
-        value: {},
-        options: { required: true },
+        modelValue: { required: true, type: String as PropType<string | null> },
+        options: { required: true, type: Object as PropType<Record<string, string>> },
         freeform: { type: Boolean },
     },
+    emits: ['update:modelValue'],
     data() {
         return {
-            filter: this.options[this.value] || this.value || '',
+            filter: this.options[this.modelValue!] || this.modelValue || null,
             shown: false,
             highlighted: -1,
         };
@@ -45,19 +48,19 @@ export default {
         },
     },
     watch: {
-        value() {
-            this.filter = this.options[this.value] || this.value;
+        modelValue() {
+            this.filter = this.options[this.modelValue!] || this.modelValue;
             this.highlighted = -1;
         },
         filter() {
             if (this.freeform) {
-                this.$emit('input', this.filter);
+                this.$emit('update:modelValue', this.filter);
             }
         },
     },
     methods: {
-        select(option) {
-            this.$emit('input', option);
+        select(option: string) {
+            this.$emit('update:modelValue', option);
             this.hide();
             this.highlighted = -1;
         },
@@ -69,7 +72,7 @@ export default {
                 this.shown = false;
             }, 100);
         },
-        filterKeydown(e) {
+        filterKeydown(e: KeyboardEvent) {
             if (!this.shown) {
                 this.show();
             }
@@ -96,7 +99,7 @@ export default {
                     break;
             }
         },
-        visibleOptions() {
+        visibleOptions(): Record<string, string> {
             return Object.fromEntries(Object.entries(this.options).filter(([option, display]) => {
                 return !this.filter ||
                     option.toLowerCase().includes(this.filter.toLowerCase()) ||
@@ -104,7 +107,7 @@ export default {
             }));
         },
     },
-};
+});
 </script>
 
 <style lang="scss" scoped>

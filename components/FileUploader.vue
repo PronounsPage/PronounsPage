@@ -42,6 +42,7 @@ export default {
         form: { type: Boolean },
         classes: { default: 'btn btn-outline-primary btn-sm' },
     },
+    emits: ['uploaded'],
     data() {
         return {
             uploading: false,
@@ -66,10 +67,9 @@ export default {
             this.uploading = true;
             this.errorMessage = '';
             try {
-                const ids = await this.$axios.$post(this.url, formData, {
-                    headers: {
-                        'Content-Type': 'multipart/form-data',
-                    },
+                const ids = await this.$csrfFetch(this.url, {
+                    method: 'POST',
+                    body: formData,
                 });
                 this.$emit('uploaded', ids);
             } catch (e) {

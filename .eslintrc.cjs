@@ -12,16 +12,24 @@ module.exports = {
         'plugin:jsonc/recommended-with-json',
         'plugin:json-schema-validator/recommended',
         'plugin:yml/standard',
-        'plugin:vue/recommended',
+        'plugin:vue/vue3-recommended',
     ],
     plugins: [
         '@stylistic',
         '@stylistic/ts',
     ],
-    ignorePatterns: ['cache', 'census', 'data', 'dist', 'keys', 'new', 'static', 'pnpm-lock.yaml'],
+    ignorePatterns: ['cache', 'census', 'data', 'dist', 'keys', 'new', 'public', 'pnpm-lock.yaml'],
+    parser: '@babel/eslint-parser',
     parserOptions: {
         ecmaVersion: 'latest',
         sourceType: 'module',
+        extraFileExtensions: ['.vue'],
+        requireConfigFile: false,
+        babelOptions: {
+            plugins: [
+                '@babel/plugin-syntax-import-assertions',
+            ],
+        },
     },
     settings: {
         'import/resolver': {
@@ -182,6 +190,7 @@ module.exports = {
         {
             files: ['*.ts', '*.vue'],
             rules: {
+                'no-undef': 'off',
                 // rules which require type information need to be listed separately
                 '@typescript-eslint/await-thenable': 'error',
                 '@typescript-eslint/adjacent-overload-signatures': 'warn',
@@ -234,7 +243,6 @@ module.exports = {
             parser: 'vue-eslint-parser',
             parserOptions: {
                 parser: '@typescript-eslint/parser',
-                extraFileExtensions: ['.vue'],
             },
         },
     ],

@@ -3,7 +3,7 @@
         <Separator icon="smile-wink" />
         <div class="row my-5">
             <div class="col-12 col-md-6 offset-md-3">
-                <div v-if="$config.locale === 'pl'" class="alert alert-warning">
+                <div v-if="config.locale === 'pl'" class="alert alert-warning">
                     <p>
                         <Spelling text="Gratulacje! Udało Ci się odblokować" /> <a href="https://www.webopedia.com/definitions/easter-egg/" target="_blank" rel="noopener">easter egga</a>!
                     </p>
@@ -18,7 +18,7 @@
                         </button>
                     </p>
                 </div>
-                <div v-else-if="$config.locale === 'en'" class="alert alert-warning">
+                <div v-else-if="config.locale === 'en'" class="alert alert-warning">
                     <p>
                         <Spelling text="Congrats! You've discovered" /> <a href="https://www.webopedia.com/definitions/easter-egg/" target="_blank" rel="noopener">an easter egg</a>!
                     </p>
@@ -39,8 +39,11 @@
 </template>
 
 <script>
-import { mapState } from 'vuex';
+import { mapState } from 'pinia';
 import { longtimeCookieSetting } from '../src/cookieSettings.ts';
+import useConfig from '../composables/useConfig.ts';
+import useDialogue from '../composables/useDialogue.ts';
+import { useMainStore } from '../store/index.ts';
 
 const konami = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
 
@@ -70,10 +73,19 @@ const EGGS_BY_LOCALE = {
 };
 
 export default {
+    setup() {
+        const spellingCookie = useCookie('spelling', longtimeCookieSetting);
+        return {
+            config: useConfig(),
+            store: useMainStore(),
+            dialogue: useDialogue(),
+            spellingCookie,
+        };
+    },
     data() {
         return {
             lastCharacters: [],
-            egg: EGGS_BY_LOCALE[this.$config.locale],
+            egg: EGGS_BY_LOCALE[this.config.locale],
         };
     },
     mounted() {
@@ -91,17 +103,17 @@ export default {
             this.lastCharacters = [...this.lastCharacters.slice(-9), e.key];
             if (this.lastCharacters.join(',') === konami.join(',')) {
                 await (this.egg.init || async function () {})();
-                await this.$alert(this.egg.message);
+                await this.dialogue.alert(this.egg.message);
                 this.setSpelling(this.egg.spelling);
             }
         },
         setSpelling(spelling) {
-            this.$store.commit('setSpelling', spelling);
-            this.$cookies.set('spelling', this.$store.state.spelling, longtimeCookieSetting);
+            this.store.setSpelling(spelling);
+            this.spellingCookie = this.store.spelling;
         },
     },
     computed: {
-        ...mapState([
+        ...mapState(useMainStore, [
             'spelling',
         ]),
     },

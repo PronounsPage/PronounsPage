@@ -1,6 +1,6 @@
 <template>
     <FileUploader
-        :url="`/images/upload?sizes=${sizes}`"
+        :url="`/api/images/upload?sizes=${sizes}`"
         :multiple="multiple"
         mime="image/*"
         :name="name"
@@ -21,6 +21,7 @@ export default {
         small: { type: Boolean },
         sizes: { default: 'all' },
     },
+    emits: ['uploaded'],
     methods: {
         uploaded(ids) {
             this.$emit('uploaded', ids);

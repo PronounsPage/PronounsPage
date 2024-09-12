@@ -105,7 +105,7 @@
                         </template>
                         <template #validation="s">
                             <p
-                                v-if="s.val && !pronounLibrary.isCanonical(s.val) && !($config.sources.extraTypes || []).includes(s.val)"
+                                v-if="s.val && !pronounLibrary.isCanonical(s.val) && !(config.sources.extraTypes || []).includes(s.val)"
                                 class="small text-danger"
                             >
                                 <Icon v="exclamation-triangle" />
@@ -175,10 +175,12 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import { pronounLibrary } from '../src/data.ts';
 import type { PronounLibrary } from '../src/classes.ts';
 import { Source } from '../src/classes.ts';
+import useConfig from '../composables/useConfig.ts';
+import useDialogue from '../composables/useDialogue.ts';
 
 interface Data {
     form: {
@@ -200,10 +202,19 @@ interface Data {
     submitting: boolean;
     afterSubmit: boolean;
     pronounLibrary: PronounLibrary;
-    keys: Record<string, string>;
 }
 
-export default Vue.extend({
+export default defineComponent({
+    async setup() {
+        const dialogue = useDialogue();
+        const { data: keys } = await useFetch('/api/sources/keys');
+
+        return {
+            config: useConfig(),
+            dialogue,
+            keys,
+        };
+    },
     data(): Data {
         return {
             form: {
@@ -228,18 +239,13 @@ export default Vue.extend({
             afterSubmit: false,
 
             pronounLibrary,
-
-            keys: {},
         };
-    },
-    async mounted() {
-        this.keys = await this.$axios.$get('/sources/keys');
     },
     methods: {
         async submit(): Promise<void> {
             this.submitting = true;
             try {
-                await this.$post('/sources/submit', this.form);
+                await this.dialogue.postWithAlertOnError('/api/sources/submit', this.form);
 
                 this.afterSubmit = true;
                 this.form = {

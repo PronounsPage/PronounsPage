@@ -4,14 +4,19 @@
             —
         </li>
         <li v-for="event in events" v-show="visible(event)" :key="event.name" class="mb-2">
-            <!-- @vue-ignore -->
-            <CalendarEvent :event="event" :year="year.year" range :add-button="addButton" @add="(e) => $emit('add', e)" />
+            <CalendarEvent
+                :event="event"
+                :year="year.year"
+                range
+                :add-button="addButton"
+                @add="(e: string) => $emit('add', e)"
+            />
         </li>
     </ul>
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import { Year, iterateMonth } from '../src/calendar/helpers.ts';
 import type { Event } from '../src/calendar/helpers.ts';
 
@@ -19,13 +24,14 @@ interface TranslatedEvent extends Event {
     translatedName: string;
 }
 
-export default Vue.extend({
+export default defineComponent({
     props: {
         year: { required: true, type: Year },
         month: { required: true, type: Number },
         filter: { default: '', type: String },
         addButton: { type: Boolean },
     },
+    emits: ['add'],
     computed: {
         events(): TranslatedEvent[] {
             const events = [];

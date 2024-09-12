@@ -43,19 +43,21 @@
 </template>
 
 <script>
+import { useFetch } from 'nuxt/app';
+import useDialogue from '../composables/useDialogue.ts';
+
 export default {
-    data() {
+    setup() {
+        const { data: circleMentions } = useFetch('/api/profile/my-circle-mentions', { lazy: true });
         return {
-            circleMentions: undefined,
+            circleMentions,
+            dialogue: useDialogue(),
         };
-    },
-    async mounted() {
-        this.circleMentions = await this.$axios.$get('/profile/my-circle-mentions');
     },
     methods: {
         async removeSelf(username) {
-            await this.$confirm(this.$t('profile.circles.removeSelf.confirm', { username }), 'warning');
-            await this.$post(`/profile/remove-self-circle/${encodeURIComponent(username)}`);
+            await this.dialogue.confirm(this.$t('profile.circles.removeSelf.confirm', { username }), 'warning');
+            await this.dialogue.postWithAlertOnError(`/api/profile/remove-self-circle/${encodeURIComponent(username)}`);
             window.location.reload();
         },
     },

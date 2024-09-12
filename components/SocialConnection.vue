@@ -20,7 +20,7 @@
             <template v-if="providerOptions.instanceRequired">
                 <form
                     v-if="formShown"
-                    :action="buildSocialLoginConnectLink($config.locale, provider, providerOptions)"
+                    :action="buildSocialLoginConnectLink(config.locale, provider, providerOptions)"
                     class="input-group input-group-sm"
                 >
                     <input
@@ -42,7 +42,7 @@
             </template>
             <a
                 v-else
-                :href="buildSocialLoginConnectLink($config.locale, provider, providerOptions)"
+                :href="buildSocialLoginConnectLink(config.locale, provider, providerOptions)"
                 class="badge badge-lg bg-light text-dark border"
             >
                 <Icon v="link" />
@@ -60,7 +60,7 @@
             </span>
             <br class="d-md-none">
             <a
-                :href="buildSocialLoginConnectLink($config.locale, provider, providerOptions, connection.name.split('@').slice(-1)[0])"
+                :href="buildSocialLoginConnectLink(config.locale, provider, providerOptions, connection.name.split('@').slice(-1)[0])"
                 class="badge badge-lg bg-light text-dark border"
             >
                 <Icon v="sync" />
@@ -76,13 +76,24 @@
 </template>
 
 <script>
-import social from '../plugins/social.ts';
+import useConfig from '../composables/useConfig.ts';
+import useDialogue from '../composables/useDialogue.ts';
+import useSocial from '../composables/useSocial.ts';
 
-export default social.extend({
+export default {
     props: {
         provider: { required: true },
         providerOptions: { required: true },
         connection: {},
+    },
+    emits: ['setAvatar', 'disconnected'],
+    setup() {
+        const { buildSocialLoginConnectLink } = useSocial();
+        return {
+            config: useConfig(),
+            dialogue: useDialogue(),
+            buildSocialLoginConnectLink,
+        };
     },
     data() {
         return {
@@ -92,22 +103,22 @@ export default social.extend({
     },
     methods: {
         async disconnect() {
-            await this.$confirm(this.$t('user.socialConnection.disconnectConfirm', { email: this.$user().email }), 'danger');
+            await this.dialogue.confirm(this.$t('user.socialConnection.disconnectConfirm', { email: this.$user().email }), 'danger');
 
             this.disconnecting = true;
             try {
-                const response = await this.$post(`/user/social-connection/${this.provider}/disconnect`);
+                const response = await this.dialogue.postWithAlertOnError(`/api/user/social-connection/${this.provider}/disconnect`);
                 this.$emit('disconnected', response);
             } finally {
                 this.disconnecting = false;
             }
         },
         async depreciationNotice(link) {
-            await this.$alert(this.$t('user.login.depreciationNotice', { link }), 'warning');
+            await this.dialogue.alert(this.$t('user.login.depreciationNotice', { link }), 'warning');
         },
         async brokenNotice() {
-            await this.$alert(this.$t('user.login.brokenNotice'), 'warning');
+            await this.dialogue.alert(this.$t('user.login.brokenNotice'), 'warning');
         },
     },
-});
+};
 </script>

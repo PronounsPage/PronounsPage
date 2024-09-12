@@ -68,7 +68,7 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 
 interface Refs {
     thead: HTMLTableSectionElement | undefined;
@@ -84,7 +84,7 @@ type VPage = {
     enabled: false;
 };
 
-export default Vue.extend({
+export default defineComponent({
     props: {
         data: { required: true, type: Array },
         columns: { required: true, type: Number },

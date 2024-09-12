@@ -1,7 +1,7 @@
 <template>
-    <div v-if="$config.sources.enabled && Object.keys(visibleSources).length">
+    <div v-if="config.sources.enabled && Object.keys(visibleSources).length">
         <h2 class="h4">
-            <nuxt-link :to="`/${$config.sources.route}`">
+            <nuxt-link :to="`/${config.sources.route}`">
                 <Icon v="books" />
                 <T>sources.headerLong</T><T>quotation.colon</T>
             </nuxt-link>
@@ -27,16 +27,22 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import { pronouns } from '../src/data.ts';
 import { getPronoun } from '../src/buildPronoun.ts';
 import type { PropType } from 'vue';
 import type { Source } from '../src/classes.ts';
+import useConfig from '../composables/useConfig.ts';
 
-export default Vue.extend({
+export default defineComponent({
     props: {
         pronoun: { },
         sources: { required: true, type: Object as PropType<Record<string, Source[]>> },
+    },
+    setup() {
+        return {
+            config: useConfig(),
+        };
     },
     data() {
         return {

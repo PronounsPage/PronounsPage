@@ -1,7 +1,7 @@
 <template>
     <div
-        v-if="translationModeVisible && $user() && !$config.disableTranslationProposals"
-        :class="['scroll-btn', 'd-print-none', 'd-flex', 'align-items-center', $config.ads && $config.ads.enabled ? 'higher' : '']"
+        v-if="translationModeVisible && $user() && !config.disableTranslationProposals"
+        :class="['scroll-btn', 'd-print-none', 'd-flex', 'align-items-center', config.ads && config.ads.enabled ? 'higher' : '']"
     >
         <template v-if="translationMode">
             <button class="btn btn-info btn-sm m-1 px-3 py-1 d-flex justify-content-center align-items-center" @click="showChanges">
@@ -32,45 +32,57 @@
 </template>
 
 <script>
-import { mapState } from 'vuex';
+import { mapState } from 'pinia';
 import Suml from 'suml';
+import useConfig from '../composables/useConfig.ts';
+import useDialogue from '../composables/useDialogue.ts';
+import { useMainStore } from '../store/index.ts';
 
 export default {
+    setup() {
+        const translationsCookie = useCookie('translations');
+        return {
+            config: useConfig(),
+            store: useMainStore(),
+            dialogue: useDialogue(),
+            translationsCookie,
+        };
+    },
     data() {
         return {
         };
     },
     mounted() {
         if (this.$isGranted('translations')) {
-            this.$store.commit('showTranslationMode');
+            this.store.showTranslationMode();
         }
     },
     methods: {
         startTranslating() {
-            this.$store.commit('translationInit');
+            this.store.translationInit();
         },
         async commitChanges() {
-            await this.$confirm(`Do you want to commit ${this.changesCount} changes?`, 'success');
-            await this.$post('/translations/propose', {
+            await this.dialogue.confirm(`Do you want to commit ${this.changesCount} changes?`, 'success');
+            await this.dialogue.postWithAlertOnError('/api/translations/propose', {
                 changes: this.translationChanges,
             });
-            this.$store.commit('translationCommit');
-            this.$cookies.remove('translations');
+            this.store.translationCommit();
+            this.translationsCookie = null;
 
             setTimeout(
-                () => this.$alert({ header: 'Your translation proposals were saved', message: 'Thank you for contributing!' }, 'success'),
+                () => this.dialogue.alert({ header: 'Your translation proposals were saved', message: 'Thank you for contributing!' }, 'success'),
                 500,
             );
         },
         async revertChanges() {
             if (this.changesCount) {
-                await this.$confirm(`Do you want to revert ${this.changesCount} changes?`, 'danger');
+                await this.dialogue.confirm(`Do you want to revert ${this.changesCount} changes?`, 'danger');
             }
-            this.$store.commit('translationAbort');
-            this.$cookies.remove('translations');
+            this.store.translationAbort();
+            this.translationsCookie = null;
         },
         async showChanges() {
-            await this.$alert({
+            await this.dialogue.alert({
                 header: 'Changes overview',
                 message: `<pre>${new Suml().dump(this.translationChanges)}</pre>`,
                 margin: false,
@@ -78,11 +90,11 @@ export default {
             }, 'info');
         },
         async pause() {
-            this.$store.commit('translationPause');
+            this.store.translationPause();
         },
     },
     computed: {
-        ...mapState([
+        ...mapState(useMainStore, [
             'translationModeVisible',
             'translationMode',
             'translationChanges',

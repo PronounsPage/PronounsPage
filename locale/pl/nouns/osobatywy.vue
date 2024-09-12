@@ -93,16 +93,27 @@
 </template>
 
 <script>
+import { useNuxtApp } from 'nuxt/app';
 import { Noun, SourceLibrary } from '~/src/classes.ts';
-import { head } from '~/src/helpers.ts';
 import NounsNav from './NounsNav.vue';
+import useConfig from '~/composables/useConfig.ts';
 
 export default {
     components: { NounsNav },
+    setup() {
+        const { $translator: translator } = useNuxtApp();
+        useSimpleHead({
+            title: translator.translate('nouns.personNouns.header'),
+            description: translator.translate('nouns.personNouns.info')[0],
+        }, translator);
+        return {
+            config: useConfig(),
+        };
+    },
     data() {
         return {
             personNouns: [
-                new Noun(this.$config, {
+                new Noun(this.config, {
                     id: 'kandydat',
                     masc: 'kandydat',
                     fem: 'kandydatka',
@@ -111,7 +122,7 @@ export default {
                     femPl: 'kandydatki',
                     neutrPl: 'osoby kandydujące',
                 }),
-                new Noun(this.$config, {
+                new Noun(this.config, {
                     id: 'kucharz',
                     masc: 'kucharz',
                     fem: 'kucharka',
@@ -120,7 +131,7 @@ export default {
                     femPl: 'kucharki',
                     neutrPl: 'osoby gotujące|osoby kucharskie',
                 }),
-                new Noun(this.$config, {
+                new Noun(this.config, {
                     id: 'mężczyzna',
                     masc: 'mężczyzna',
                     fem: 'kobieta',
@@ -129,7 +140,7 @@ export default {
                     femPl: 'kobiety',
                     neutrPl: 'osoby|osoby niebinarne',
                 }),
-                new Noun(this.$config, {
+                new Noun(this.config, {
                     id: 'partner',
                     masc: 'partner',
                     fem: 'partnerka',
@@ -138,7 +149,7 @@ export default {
                     femPl: 'partnerki',
                     neutrPl: 'osoby partnerskie',
                 }),
-                new Noun(this.$config, {
+                new Noun(this.config, {
                     id: 'prezes',
                     masc: 'prezes',
                     fem: 'prezeska',
@@ -151,16 +162,10 @@ export default {
             sources: undefined,
         };
     },
-    head() {
-        return head({
-            title: this.$t('nouns.personNouns.header'),
-            description: this.$t('nouns.personNouns.info')[0],
-        }, this.$translator);
-    },
     async mounted() {
-        const rawSources = await this.$axios.$get('/sources?pronoun=osobatywy');
+        const rawSources = await $fetch('/api/sources?pronoun=osobatywy');
         this.sources = {
-            '': new SourceLibrary(this.$config, rawSources).getForPronoun('osobatywy'),
+            '': new SourceLibrary(this.config, rawSources).getForPronoun('osobatywy'),
         };
     },
 };

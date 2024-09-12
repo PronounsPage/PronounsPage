@@ -20,11 +20,11 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
 import type { LocaleDescription } from '~/locale/locales.ts';
 
-export default Vue.extend({
+export default defineComponent({
     props: {
         locales: { required: true, type: Object as PropType<Record<string, LocaleDescription>> },
         filter: { default: '', type: String },

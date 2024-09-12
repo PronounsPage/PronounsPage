@@ -200,10 +200,11 @@
 </template>
 
 <script>
+import { useNuxtApp } from 'nuxt/app';
 import { Noun, NounDeclension, SourceLibrary } from '~/src/classes.ts';
-import { head } from '~/src/helpers.ts';
 import NounsNav from './NounsNav.vue';
 import templates from './dukatywy.tsv';
+import useConfig from '~/composables/useConfig.ts';
 
 const dukajDeclension = new NounDeclension({
     M: 'u',
@@ -256,10 +257,21 @@ const dukajIDeclension = new NounDeclension({
 
 export default {
     components: { NounsNav },
+    setup() {
+        const { $translator: translator } = useNuxtApp();
+        useSimpleHead({
+            title: translator.translate('nouns.dukajNouns.header'),
+            banner: 'img-local/flags/dukaizmy.jpg',
+            description: translator.translate('nouns.dukajNouns.info')[0],
+        }, translator);
+        return {
+            config: useConfig(),
+        };
+    },
     data() {
         return {
             dukajNouns: [
-                new Noun(this.$config, {
+                new Noun(this.config, {
                     id: 'astronauta',
                     masc: 'astronauta',
                     fem: 'astronautka',
@@ -269,7 +281,7 @@ export default {
                     neutrPl: 'astronauty',
                     declension: dukajDeclension,
                 }),
-                new Noun(this.$config, {
+                new Noun(this.config, {
                     id: 'przyjaciel',
                     masc: 'przyjaciel',
                     fem: 'przyjaciółka',
@@ -279,7 +291,7 @@ export default {
                     neutrPl: 'przyjacioły',
                     declension: dukajDeclension,
                 }),
-                new Noun(this.$config, {
+                new Noun(this.config, {
                     id: 'twórca',
                     masc: 'twórca',
                     fem: 'twórczyni',
@@ -289,7 +301,7 @@ export default {
                     neutrPl: 'twórcy',
                     declension: dukajDeclension,
                 }),
-                new Noun(this.$config, {
+                new Noun(this.config, {
                     id: 'radny',
                     masc: 'radny',
                     fem: 'radna',
@@ -299,7 +311,7 @@ export default {
                     neutrPl: 'radny',
                     declension: dukajAdjectiveDeclension,
                 }),
-                new Noun(this.$config, {
+                new Noun(this.config, {
                     id: 'jegomość',
                     masc: 'jegomość',
                     fem: 'jejmość',
@@ -353,13 +365,6 @@ export default {
             generatorWord: 'fotograf',
         };
     },
-    head() {
-        return head({
-            title: this.$t('nouns.dukajNouns.header'),
-            banner: 'img-local/flags/dukaizmy.jpg',
-            description: this.$t('nouns.dukajNouns.info')[0],
-        }, this.$translator);
-    },
     computed: {
         template() {
             let longestMatch = 0;
@@ -406,13 +411,13 @@ export default {
                 result.declension = dukajIDeclension;
             }
 
-            return new Noun(this.$config, result);
+            return new Noun(this.config, result);
         },
     },
     async mounted() {
-        const rawSources = await this.$axios.$get('/sources?pronoun=dukatywy');
+        const rawSources = await $fetch('/api/sources?pronoun=dukatywy');
         this.sources = {
-            '': new SourceLibrary(this.$config, rawSources).getForPronoun('dukatywy'),
+            '': new SourceLibrary(this.config, rawSources).getForPronoun('dukatywy'),
         };
     },
 };

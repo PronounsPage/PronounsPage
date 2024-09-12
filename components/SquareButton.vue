@@ -36,11 +36,11 @@ export default {
             text-decoration: none;
         }
 
-        img {
+        :slotted(img) {
             width: 1em;
         }
 
-        .fa-fw {
+        :slotted(.fa-fw) {
             position: relative;
             top: .2em;
         }

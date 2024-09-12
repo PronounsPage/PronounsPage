@@ -66,7 +66,7 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
 import type { Pronoun } from '~/src/classes.ts';
 
@@ -413,7 +413,7 @@ const buildGrammarTable = (
     return { columnHeader: grammarTableDefinition.columnHeader, sections, rowHeaderCount };
 };
 
-export default Vue.extend({
+export default defineComponent({
     props: {
         selectedPronoun: { required: true, type: Object as PropType<Pronoun> },
         comprehensive: { required: true, type: Boolean },

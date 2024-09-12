@@ -1,11 +1,16 @@
 <template>
     <main class="container vh-100">
-        <Nuxt />
+        <slot></slot>
     </main>
 </template>
 
 <script lang="ts">
-import dark from '../plugins/dark.ts';
+import { defineComponent } from 'vue';
+import useDark from '../composables/useDark.ts';
 
-export default dark.extend({});
+export default defineComponent({
+    setup() {
+        useDark();
+    },
+});
 </script>

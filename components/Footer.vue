@@ -1,5 +1,5 @@
 <template>
-    <footer v-if="$config.header" class="bg-light border-top shadow mt-5">
+    <footer v-if="config.header" class="bg-light border-top shadow mt-5">
         <div class="container-wide py-5">
             <AdPlaceholder phkey="footer" class="mb-3" />
             <div class="row">
@@ -33,7 +33,7 @@
                         <T>contact.contribute.header</T><T>quotation.colon</T>
                     </p>
                     <ul class="list-unstyled mb-4">
-                        <li v-if="!$config.disableTranslationProposals" class="mb-2">
+                        <li v-if="!config.disableTranslationProposals" class="mb-2">
                             <a href="#" @click.prevent="translationMode">
                                 <Icon v="language" />
                                 <T>translationMode.action</T>
@@ -57,7 +57,7 @@
                                 <T>contact.contribute.design.header</T>
                             </nuxt-link>
                         </li>
-                        <li v-if="$config.ads && $config.ads.enabled && $isGranted()" class="mb-2">
+                        <li v-if="config.ads && config.ads.enabled && $isGranted()" class="mb-2">
                             <a href="#" @click.prevent="toggleAds">
                                 <Icon v="ad" />
                                 [admins]
@@ -65,8 +65,8 @@
                                 <span v-else>Enable ads</span>
                             </a>
                         </li>
-                        <li v-if="$config.ads && $config.ads.enabled && $isGranted('*')" class="mb-2">
-                            <a href="#" @click.prevent="$store.commit('toggleAdPlaceholdersVisible')">
+                        <li v-if="config.ads && config.ads.enabled && $isGranted('*')" class="mb-2">
+                            <a href="#" @click.prevent="store.toggleAdPlaceholdersVisible()">
                                 <Icon v="ad" />
                                 [admins]
                                 Toggle ad placeholder visibility
@@ -97,7 +97,8 @@
                         <T>footer.version</T>
                         <VersionCommitLink :hash="versionFrontend" />
                         /
-                        <Spinner v-if="versionBackend === undefined" /><span v-else><VersionCommitLink :hash="versionBackend" /></span>
+                        <Spinner v-if="versionBackend.status.value !== 'success'" />
+                        <VersionCommitLink v-else :hash="versionBackend.data.value" />
                     </p>
 
                 <!--
@@ -120,13 +121,13 @@
                     </p>
                     <ul class="list-unstyled mb-4">
                         <li class="mb-2">
-                            <nuxt-link :to="`/${$config.user.termsRoute}`">
+                            <nuxt-link :to="`/${config.user.termsRoute}`">
                                 <Icon v="gavel" />
                                 <T>terms.header</T>
                             </nuxt-link>
                         </li>
                         <li class="mb-2">
-                            <nuxt-link :to="`/${$config.user.privacyRoute}`">
+                            <nuxt-link :to="`/${config.user.privacyRoute}`">
                                 <Icon v="user-secret" />
                                 <T>privacy.header</T>
                             </nuxt-link>
@@ -146,7 +147,7 @@
                     </p>
                     <ul class="list-unstyled mb-4">
                         <li class="mb-2">
-                            <nuxt-link v-if="$config.api !== null" to="/api">
+                            <nuxt-link v-if="config.api !== null" to="/api">
                                 <Icon v="laptop-code" />
                                 <T>api.header</T>
                             </nuxt-link>
@@ -189,36 +190,49 @@
 </template>
 
 <script>
+import { useFetch } from 'nuxt/app';
 import { getContactLinks, getSocialLinks, getSupportLinks } from '../src/contact.js';
 import { sessionCookieSetting } from '../src/cookieSettings.ts';
 import { groupBy } from '../src/helpers.ts';
+import useConfig from '../composables/useConfig.ts';
+import useDialogue from '../composables/useDialogue.ts';
+import { useMainStore } from '../store/index.ts';
 
 export default {
+    setup() {
+        const translationModeVisibleCookie = useCookie('translationModeVisible', sessionCookieSetting);
+        const versionBackend = useFetch('/api/version', { server: false });
+        return {
+            config: useConfig(),
+            store: useMainStore(),
+            dialogue: useDialogue(),
+            translationModeVisibleCookie,
+            versionBackend,
+        };
+    },
     data() {
         return {
             links: groupBy(
-                [...getContactLinks(this.$config, this.$translator), ...getSocialLinks(this.$config)],
+                [...getContactLinks(this.config, this.$translator), ...getSocialLinks(this.config)],
                 (l) => l.group,
             ),
             supportLinks: [...getSupportLinks(this.$translator)],
-            versionFrontend: process.env.VERSION,
-            versionBackend: undefined,
+            versionFrontend: this.$config.public.version,
             adsVisible: false,
         };
     },
     async mounted() {
-        this.versionBackend = await this.$axios.$get('/version');
         this.adsVisible = parseInt(localStorage.getItem('adsVisible') || '0') === 1;
     },
     methods: {
         async translationMode() {
             if (!this.$user()) {
-                await this.$alert(this.$t('translationMode.logIn'));
+                await this.dialogue.alert(this.$t('translationMode.logIn'));
                 return;
             }
-            await this.$alert(this.$t('translationMode.welcome'));
-            this.$store.commit('showTranslationMode');
-            this.$cookies.set('translationModeVisible', true, sessionCookieSetting);
+            await this.dialogue.alert(this.$t('translationMode.welcome'));
+            this.store.showTranslationMode();
+            this.translationModeVisibleCookie = 'true';
         },
         async toggleAds() {
             if (!this.$isGranted()) {

@@ -21,12 +21,12 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import opinions from '../src/opinions.ts';
 import type { PropType } from 'vue';
 import type { Opinion } from '../src/opinions.ts';
 
-export default Vue.extend({
+export default defineComponent({
     props: {
         custom: {
             default: () => {

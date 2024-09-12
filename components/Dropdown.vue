@@ -30,15 +30,11 @@ export default {
             shown: false,
         };
     },
-    created() {
-        if (process.client) {
-            document.addEventListener('click', this.documentClicked);
-        }
+    mounted() {
+        document.addEventListener('click', this.documentClicked);
     },
-    destroyed() {
-        if (process.client) {
-            document.removeEventListener('click', this.documentClicked);
-        }
+    unmounted() {
+        document.removeEventListener('click', this.documentClicked);
     },
     methods: {
         documentClicked() {

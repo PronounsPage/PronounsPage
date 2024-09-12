@@ -9,11 +9,13 @@
 </template>
 
 <script lang="ts">
-import link from '../plugins/link.ts';
+import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
-import type { Metadata, NiceLink } from '../plugins/link.ts';
+import useDialogue from '../composables/useDialogue.ts';
+import useLinkUtils from '../composables/useLinkUtils.ts';
+import type { Metadata, NiceLink } from '../composables/useLinkUtils.ts';
 
-export default link.extend({
+export default defineComponent({
     props: {
         link: { required: true, type: String },
         metadata: { type: Object as PropType<Metadata> },
@@ -24,6 +26,13 @@ export default link.extend({
                 return {};
             },
         },
+    },
+    setup() {
+        const { beautifyLink } = useLinkUtils();
+        return {
+            dialogue: useDialogue(),
+            beautifyLink,
+        };
     },
     computed: {
         linkTrimmed(): string {
@@ -38,7 +47,7 @@ export default link.extend({
     },
     methods: {
         async verificationInfo() {
-            await this.$alert({
+            await this.dialogue.alert({
                 icon: 'shield-check',
                 header: this.$t('profile.verifiedLinks.header'),
                 message: this.$t('profile.verifiedLinks.info'),

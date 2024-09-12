@@ -19,6 +19,10 @@ check:
                 echo -e "\033[0;31m$name failed with exit code $exit_code\033[0m"; failures+=("$name");
             };
     script:
+        - start_section "Setup language version"
+        - make switch LANG=en
+        - end_section
+
         - start_section "Install Dependencies"
         # temporarily replace FontAwesomePro dependency with its fake version as the CI can’t access it
         # the name needs to be changed in both package.json and pnpm-lock.yaml
@@ -30,22 +34,19 @@ check:
         - pnpm install || record_failure
         - end_section
 
-        - start_section "Setup"
-        - make install
+        - start_section "Setup environment"
+        - make install || record_failure
         # revert the changes for the FontAwesomePro dependency only now because `make install` calls `pnpm install`
         - git restore package.json pnpm-lock.yaml
-        - make switch LANG=en
         - end_section
 
         - start_section "Type checking"
-        - pnpm vue-tsc || record_failure
+        - pnpm nuxi typecheck || record_failure
         - end_section
 
         - start_section "Unit Tests"
         - >
-            pnpm run test --ci --reporters=default --reporters=jest-junit
-            --coverage --collect-coverage-from="./{plugins,server,src,store}/**"
-            --coverage-reporters=text --coverage-reporters=cobertura || record_failure
+            pnpm vitest --reporter=default --reporter=junit --outputFile=junit.xml --coverage || record_failure
         - end_section
 
         - start_section "Check linting rules"

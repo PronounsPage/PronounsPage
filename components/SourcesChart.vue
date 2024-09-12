@@ -28,7 +28,7 @@ export default {
     },
     computed: {
         publishDates() {
-            if (this.sources === undefined) {
+            if (this.sources === null) {
                 return null;
             }
             const dates = {};

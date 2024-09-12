@@ -1,11 +1,13 @@
-import type { JwtPayload } from 'jsonwebtoken';
-import type { Plugin } from '@nuxt/types';
-import { isGranted, parseUserJwt } from '../src/helpers.ts';
+import { defineNuxtPlugin, useCookie, useRuntimeConfig } from 'nuxt/app';
+import type { Pinia } from 'pinia';
+import { isGrantedForUser, parseUserJwt } from '../src/helpers.ts';
 import { longtimeCookieSetting } from '../src/cookieSettings.ts';
-import type { User } from '../src/user.ts';
+import type { Account, User } from '../src/user.ts';
+import useConfig from '../composables/useConfig.ts';
+import { useMainStore } from '../store/index.ts';
 
-declare module 'vue/types/vue' {
-    interface Vue {
+declare module 'vue' {
+    interface ComponentCustomProperties {
         $user(): User | null;
         $isGranted(area?: string, locale?: string | null): boolean;
         $accounts(): void;
@@ -14,85 +16,96 @@ declare module 'vue/types/vue' {
     }
 }
 
-const plugin: Plugin = ({ app, store }, inject) => {
-    const token = app.$cookies.get('token');
-    if (token) {
-        store.commit('setToken', token);
-        if (!store.state.token) {
-            app.$cookies.removeAll();
+export default defineNuxtPlugin((nuxtApp) => {
+    const runtimeConfig = useRuntimeConfig();
+    const config = useConfig();
+    const store = useMainStore(nuxtApp.$pinia as Pinia);
+
+    const tokenCookie = useCookie('token', longtimeCookieSetting);
+    if (tokenCookie.value) {
+        store.setToken(tokenCookie.value);
+        if (!store.token) {
+            tokenCookie.value = null;
         }
     }
 
-    inject('user', (): User | null => store.state.user);
-    inject('isGranted', (area = '', locale = null): boolean => {
-        return !!store.state.user &&
-            !!store.state.user.authenticated &&
-            isGranted(store.state.user, locale || app.$config.locale, area)
+    const user = () => store.user;
+    const isGranted = (area = '', locale = null): boolean => {
+        return !!store.user &&
+            !!store.user.authenticated &&
+            isGrantedForUser(store.user, locale || config.locale, area)
         ;
-    });
+    };
 
-    const getAccounts = (fallback: string | null = null): Record<string, JwtPayload> => {
+    const getAccounts = (fallback: string | null = null): Record<string, Account> => {
         const tokens = (window.localStorage.getItem('account-tokens') || fallback || '').split('|').filter((x) => !!x);
-        const accounts: Record<string, JwtPayload> = {};
+        const accounts: Record<string, Account> = {};
         for (const token of tokens) {
-            const account = parseUserJwt(token);
-            if (account !== null && typeof account !== 'string' && account.username && account.authenticated) {
+            const account = parseUserJwt(token, runtimeConfig.public.publicKey, runtimeConfig.public.allLocalesUrls);
+            if (account !== null && account.username && account.authenticated) {
                 accounts[account.username] = { token, account };
             }
         }
         return accounts;
     };
-    const saveAccounts = (accounts: Record<string, JwtPayload>): void => {
-        store.commit('setAccounts', accounts);
+    const saveAccounts = (accounts: Record<string, Account>): void => {
+        store.setAccounts(accounts);
         window.localStorage.setItem('account-tokens', Object.values(accounts).map((x) => x.token)
             .join('|'));
     };
 
-    inject('accounts', (): void => {
-        saveAccounts(getAccounts(store.state.token));
-    });
-    inject('setToken', (token: string): void => {
+    const accounts = (): void => {
+        saveAccounts(getAccounts(store.token));
+    };
+    const setToken = (token: string): void => {
         const accounts = getAccounts();
 
-        const usernameBefore = store.state.user?.username;
+        const usernameBefore = store.user?.username;
 
-        store.commit('setToken', token);
+        store.setToken(token);
         if (token) {
-            const account = parseUserJwt(token) as JwtPayload;
-            if (account.username && account.authenticated) {
+            const account = parseUserJwt(token, runtimeConfig.public.publicKey, runtimeConfig.public.allLocalesUrls);
+            if (account !== null && account.username && account.authenticated) {
                 accounts[account.username] = { token, account };
             }
-            app.$cookies.set('token', store.state.token, longtimeCookieSetting);
+            tokenCookie.value = store.token;
         } else {
-            app.$cookies.remove('token');
+            tokenCookie.value = null;
         }
         saveAccounts(accounts);
 
-        const usernameAfter = store.state.user?.username;
+        const usernameAfter = store.user?.username;
 
         if (usernameBefore !== usernameAfter) {
             const bc = new BroadcastChannel('account_switch');
             bc.postMessage(usernameAfter);
             bc.close();
         }
-    });
-    inject('removeToken', (username: string | null = null): void => {
+    };
+    const removeToken = (username: string | null = null): void => {
         const accounts = getAccounts();
 
-        if (store.state.user) {
-            delete accounts[username || store.state.user.username];
+        if (store.user) {
+            delete accounts[username || store.user.username];
         }
         if (!username) {
             if (Object.keys(accounts).length === 0) {
-                store.commit('setToken', null);
-                app.$cookies.removeAll();
+                store.setToken(null);
+                tokenCookie.value = null;
             } else {
-                store.commit('setToken', Object.values(accounts)[0].token);
-                app.$cookies.set('token', store.state.token, longtimeCookieSetting);
+                store.setToken(Object.values(accounts)[0].token);
+                tokenCookie.value = store.token;
             }
         }
         saveAccounts(accounts);
-    });
-};
-
-export default plugin;
+    };
+    return {
+        provide: {
+            user,
+            isGranted,
+            accounts,
+            setToken,
+            removeToken,
+        },
+    };
+});

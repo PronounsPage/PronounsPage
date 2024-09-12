@@ -48,10 +48,10 @@ export default {
     },
     computed: {
         exportLink() {
-            return `${process.env.BASE_URL}/api/profile/export`;
+            return `${this.$config.public.baseUrl}/api/profile/export`;
         },
         importLink() {
-            return `${process.env.BASE_URL}/api/profile/import`;
+            return `${this.$config.public.baseUrl}/api/profile/import`;
         },
     },
     methods: {

@@ -34,16 +34,16 @@
                         <input v-model="form.usage" class="form-control">
                     </div>
 
-                    <div v-if="$config.names.legally" class="form-group">
+                    <div v-if="config.names.legally" class="form-group">
                         <label><strong><T>names.legally</T><T>quotation.colon</T></strong></label>
                         <input v-model="form.legally" class="form-control">
                     </div>
 
-                    <template v-if="$config.names.namedays">
+                    <template v-if="config.names.namedays">
                         <div class="form-group">
                             <label><strong><T>names.namedays</T><T>quotation.colon</T></strong></label>
                             <ListInput v-slot="s" v-model="form.namedays">
-                                <DayMonth v-model="s.val" @input="s.update(s.val)" />
+                                <DayMonth v-model="s.val" @update:model-value="s.update(s.val)" />
                             </ListInput>
                         </div>
 
@@ -108,7 +108,16 @@
 </template>
 
 <script>
+import useConfig from '../composables/useConfig.ts';
+import useDialogue from '../composables/useDialogue.ts';
+
 export default {
+    setup() {
+        return {
+            config: useConfig(),
+            dialogue: useDialogue(),
+        };
+    },
     data() {
         return {
             form: {
@@ -133,7 +142,7 @@ export default {
         async submit() {
             this.submitting = true;
             try {
-                await this.$post('/names/submit', this.form);
+                await this.dialogue.postWithAlertOnError('/api/names/submit', this.form);
 
                 this.afterSubmit = true;
                 this.form = {

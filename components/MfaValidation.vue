@@ -58,9 +58,15 @@
 </template>
 
 <script>
-import { mapState } from 'vuex';
+import { mapState } from 'pinia';
+import { useMainStore } from '../store/index.ts';
 
 export default {
+    setup() {
+        return {
+            store: useMainStore(),
+        };
+    },
     data() {
         return {
             code: '',
@@ -81,10 +87,12 @@ export default {
             this.error = '';
             this.saving = true;
             try {
-                const res = await this.$axios.$post('/mfa/validate', {
-                    code: this.recovery ? this.recoveryCode : this.code,
-                    recovery: this.recovery,
-                }, {
+                const res = await this.$csrfFetch('/api/mfa/validate', {
+                    method: 'POST',
+                    body: {
+                        code: this.recovery ? this.recoveryCode : this.code,
+                        recovery: this.recovery,
+                    },
                     headers: {
                         authorization: `Bearer ${this.preToken}`,
                     },
@@ -103,7 +111,7 @@ export default {
             }
         },
         cancel() {
-            this.$store.commit('cancelMfa');
+            this.store.cancelMfa();
         },
         recoverySwitch() {
             this.recovery = !this.recovery;
@@ -116,7 +124,7 @@ export default {
         },
     },
     computed: {
-        ...mapState([
+        ...mapState(useMainStore, [
             'preToken',
         ]),
     },

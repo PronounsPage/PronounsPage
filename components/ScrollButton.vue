@@ -1,6 +1,6 @@
 <template>
     <div
-        :class="['scroll-btn', 'd-print-none', $config.ads && $config.ads.enabled ? 'higher' : '']"
+        :class="['scroll-btn', 'd-print-none', config.ads && config.ads.enabled ? 'higher' : '']"
         :style="`opacity: ${shown ? 1 : 0}`"
         @click.prevent="scroll"
     >
@@ -11,25 +11,28 @@
 </template>
 
 <script>
+import useConfig from '../composables/useConfig.ts';
+
 export default {
     props: {
         colour: { default: 'primary' },
+    },
+    setup() {
+        return {
+            config: useConfig(),
+        };
     },
     data() {
         return {
             shown: false,
         };
     },
-    created() {
-        if (process.client) {
-            this.updateShown();
-            window.addEventListener('scroll', this.updateShown);
-        }
+    mounted() {
+        this.updateShown();
+        window.addEventListener('scroll', this.updateShown);
     },
-    destroyed() {
-        if (process.client) {
-            document.removeEventListener('scroll', this.updateShown);
-        }
+    unmounted() {
+        document.removeEventListener('scroll', this.updateShown);
     },
     methods: {
         scroll() {

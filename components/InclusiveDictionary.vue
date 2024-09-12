@@ -1,5 +1,5 @@
 <template>
-    <Loading :value="entriesRaw">
+    <Loading :value="entriesAsyncData.data.value">
         <section v-if="$isGranted('inclusive')" class="px-3">
             <div class="alert alert-info">
                 <strong>{{ entriesCountApproved() }}</strong> <T>nouns.approved</T>,
@@ -23,7 +23,7 @@
             </div>
             <div class="btn-group mb-3 d-none d-md-flex bg-white category-filter">
                 <button
-                    v-for="category in $config.inclusive.categories"
+                    v-for="category in config.inclusive.categories"
                     :class="['btn btn-sm', filter === `:${category}` ? 'btn-primary' : 'btn-outline-primary']"
                     @click="filter = filter === `:${category}` ? '' : `:${category}`"
                 >
@@ -32,7 +32,7 @@
             </div>
         </section>
 
-        <Table ref="dictionarytable" :data="visibleEntries()" :columns="3" :marked="/* @ts-ignore */ (el) => !el.approved" fixed>
+        <Table ref="dictionarytable" :data="visibleEntries()" :columns="3" :marked="(el: InclusiveEntry) => !el.approved" fixed>
             <template #header>
                 <th class="text-nowrap">
                     <Icon v="comment-times" />
@@ -238,16 +238,18 @@
 </template>
 
 <script lang="ts">
+import { defineComponent } from 'vue';
 import { InclusiveEntry } from '../src/classes.ts';
 import { buildDict, clearUrl, clearLinkedText } from '../src/helpers.ts';
-import hash from '../plugins/hash.ts';
 import type { InclusiveEntryRaw } from '../src/classes.ts';
 import type InclusiveSubmitForm from './InclusiveSubmitForm.vue';
 import type Table from './Table.vue';
+import useConfig from '../composables/useConfig.ts';
+import useDialogue from '../composables/useDialogue.ts';
+import useHash from '../composables/useHash.ts';
 
 interface Data {
     filter: string,
-    entriesRaw: InclusiveEntryRaw[] | undefined,
     clearUrl: typeof clearUrl,
 }
 
@@ -257,28 +259,18 @@ interface Refs {
     form: InstanceType<typeof InclusiveSubmitForm> | undefined;
 }
 
-export default hash.extend({
+export default defineComponent({
     props: {
         load: { type: Boolean },
     },
-    data(): Data {
-        return {
-            filter: '',
-            entriesRaw: undefined,
-            clearUrl,
-        };
-    },
-    computed: {
-        $tRefs(): Refs {
-            return this.$refs as unknown as Refs;
-        },
-        entries() {
-            if (this.entriesRaw === undefined) {
-                return {};
-            }
+    setup() {
+        const { setHash } = useHash();
 
-            return buildDict(function* (that) {
-                const sorted = that.entriesRaw!.sort((a, b) => {
+        const entriesAsyncData = useAsyncData(async () => {
+            const entriesRaw = await $fetch<InclusiveEntryRaw[]>('/api/inclusive');
+
+            return buildDict(function* () {
+                const sorted = entriesRaw.sort((a, b) => {
                     if (a.approved && !b.approved) {
                         return 1;
                     }
@@ -290,7 +282,33 @@ export default hash.extend({
                 for (const w of sorted) {
                     yield [w.id, new InclusiveEntry(w)];
                 }
-            }, this);
+            });
+        }, {
+            immediate: false,
+        });
+
+        return {
+            config: useConfig(),
+            dialogue: useDialogue(),
+            setHash,
+            entriesAsyncData,
+        };
+    },
+    data(): Data {
+        return {
+            filter: '',
+            clearUrl,
+        };
+    },
+    computed: {
+        $tRefs(): Refs {
+            return this.$refs as unknown as Refs;
+        },
+        entries() {
+            if (this.entriesAsyncData.status.value !== 'success') {
+                return {};
+            }
+            return this.entriesAsyncData.data.value!;
         },
     },
     watch: {
@@ -309,10 +327,10 @@ export default hash.extend({
     },
     methods: {
         async loadEntries(): Promise<void> {
-            if (this.entriesRaw !== undefined) {
+            if (this.entriesAsyncData.data.value !== null) {
                 return;
             }
-            this.entriesRaw = await this.$axios.$get('/inclusive');
+            await this.entriesAsyncData.execute();
         },
         async setFilter(filter: string): Promise<void> {
             this.filter = filter;
@@ -332,25 +350,22 @@ export default hash.extend({
             this.$tRefs.form?.edit(entry);
         },
         async approve(entry: InclusiveEntry): Promise<void> {
-            await this.$post(`/inclusive/approve/${entry.id}`);
+            await this.dialogue.postWithAlertOnError(`/api/inclusive/approve/${entry.id}`);
             if (entry.base) {
                 delete this.entries[entry.base];
             }
             entry.approved = true;
             entry.base = null;
-            this.$forceUpdate();
         },
         async hide(entry: InclusiveEntry): Promise<void> {
-            await this.$post(`/inclusive/hide/${entry.id}`);
+            await this.dialogue.postWithAlertOnError(`/api/inclusive/hide/${entry.id}`);
             entry.approved = false;
-            this.$forceUpdate();
         },
         async remove(entry: InclusiveEntry): Promise<void> {
-            await this.$confirm(this.$t('crud.removeConfirm'), 'danger');
+            await this.dialogue.confirm(this.$t('crud.removeConfirm'), 'danger');
 
-            await this.$post(`/inclusive/remove/${entry.id}`);
+            await this.dialogue.postWithAlertOnError(`/api/inclusive/remove/${entry.id}`);
             delete this.entries[entry.id];
-            this.$forceUpdate();
         },
 
         // those must be methods, not computed, because when modified, they don't get updated in the view for some reason

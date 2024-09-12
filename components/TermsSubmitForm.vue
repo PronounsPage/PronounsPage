@@ -41,7 +41,7 @@
             <div class="form-group">
                 <label><strong><T>terminology.category</T><T>quotation.colon</T></strong></label>
                 <a
-                    v-for="category in $config.terminology.categories"
+                    v-for="category in config.terminology.categories"
                     href="#"
                     :class="['badge border mx-1 text-decoration-none', form.categories.includes(category) ? 'bg-primary text-white' : 'bg-light text-primary']"
                     @click.prevent="form.categories = form.categories.includes(category) ? form.categories.filter(c => c !== category) : [...form.categories, category]"
@@ -107,8 +107,10 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import type { TermsEntry } from '../src/classes.ts';
+import useConfig from '../composables/useConfig.ts';
+import useDialogue from '../composables/useDialogue.ts';
 
 interface Data {
     form: {
@@ -123,10 +125,19 @@ interface Data {
     };
     submitting: boolean;
     afterSubmit: boolean;
-    keys: Record<string, string>,
 }
 
-export default Vue.extend({
+export default defineComponent({
+    async setup() {
+        const dialogue = useDialogue();
+        const { data: keys } = await useFetch('/api/terms/keys');
+
+        return {
+            config: useConfig(),
+            dialogue,
+            keys,
+        };
+    },
     data(): Data {
         return {
             form: {
@@ -141,17 +152,13 @@ export default Vue.extend({
             },
             submitting: false,
             afterSubmit: false,
-            keys: {},
         };
-    },
-    async mounted() {
-        this.keys = await this.$axios.$get('/terms/keys');
     },
     methods: {
         async submit(): Promise<void> {
             this.submitting = true;
             try {
-                await this.$post('/terms/submit', this.form);
+                await this.dialogue.postWithAlertOnError('/api/terms/submit', this.form);
 
                 this.afterSubmit = true;
                 this.form = {

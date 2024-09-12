@@ -24,9 +24,10 @@
 </template>
 
 <script>
-import hash from '../plugins/hash.ts';
+import { defineComponent } from 'vue';
+import useHash from '../composables/useHash.ts';
 
-export default hash.extend({
+export default defineComponent({
     props: {
         tabs: { required: true },
         active: {},
@@ -35,11 +36,26 @@ export default hash.extend({
         navclass: { default: 'nav-tabs' },
         anchors: { type: Boolean },
     },
+    setup() {
+        const { handleHash, setHash } = useHash();
+        return {
+            handleHash,
+            setHash,
+        };
+    },
     data() {
         return {
             visibleTabs: this.tabs.filter((x) => x !== undefined),
             activeTab: this.active || this.tabs[0],
         };
+    },
+    watch: {
+        activeTab() {
+            if (!this.anchors) {
+                return;
+            }
+            this.setHash('', this.activeTab);
+        },
     },
     mounted() {
         if (!this.anchors) {
@@ -52,14 +68,6 @@ export default hash.extend({
             }
             this.activeTab = hash;
         }, false);
-    },
-    watch: {
-        activeTab() {
-            if (!this.anchors) {
-                return;
-            }
-            this.setHash('', this.activeTab);
-        },
     },
 });
 </script>

@@ -6,15 +6,18 @@
             handle="img"
             ghost-class="ghost"
             class="list-unstyled"
-            @end="$emit('input', images)"
+            :item-key="(element) => element"
+            @end="$emit('update:modelValue', images)"
         >
-            <li v-for="image in images" class="mb-4">
-                <ImageThumb :id="image" :small-size="smallSize" :big-size="bigSize" />
-                <a href="#" class="small" @click.prevent="removeFile(image)">
-                    <Icon v="trash" />
-                    <T>crud.remove</T>
-                </a>
-            </li>
+            <template #item="{ element }">
+                <li class="mb-4">
+                    <ImageThumb :id="element" :small-size="smallSize" :big-size="bigSize" />
+                    <a href="#" class="small" @click.prevent="removeFile(element)">
+                        <Icon v="trash" />
+                        <T>crud.remove</T>
+                    </a>
+                </li>
+            </template>
         </draggable>
         <ImageUploader :multiple="multiple" :name="name" form :sizes="sizes" @uploaded="addFiles" />
     </div>
@@ -22,36 +25,43 @@
 
 <script>
 import draggable from 'vuedraggable';
+import useDialogue from '../composables/useDialogue.ts';
 
 export default {
     components: {
         draggable,
     },
     props: {
-        value: {},
+        modelValue: {},
         multiple: { type: Boolean },
         name: { default: 'images' },
         sizes: { default: 'all' },
         smallSize: { default: 'thumb' },
         bigSize: { default: 'big' },
     },
+    emits: ['update:modelValue'],
+    setup() {
+        return {
+            dialogue: useDialogue(),
+        };
+    },
     data() {
         return {
-            images: this.value,
+            images: this.modelValue,
         };
     },
     watch: {
-        value() {
-            this.images = this.value;
+        modelValue() {
+            this.images = this.modelValue;
         },
     },
     methods: {
         addFiles(files) {
-            this.$emit('input', [...this.images, ...files]);
+            this.$emit('update:modelValue', [...this.images, ...files]);
         },
         async removeFile(id) {
-            await this.$confirm(this.$t('crud.removeConfirm'), 'danger');
-            this.$emit('input', this.images.filter((i) => i !== id));
+            await this.dialogue.confirm(this.$t('crud.removeConfirm'), 'danger');
+            this.$emit('update:modelValue', this.images.filter((i) => i !== id));
         },
     },
 };

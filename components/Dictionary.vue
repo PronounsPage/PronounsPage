@@ -1,5 +1,5 @@
 <template>
-    <Loading :value="nounsRaw">
+    <Loading :value="nounsAsyncData.data.value">
         <section v-if="$isGranted('nouns')" class="px-3">
             <div class="alert alert-info">
                 <strong>{{ nounsCountApproved() }}</strong> <T>nouns.approved</T>,
@@ -23,7 +23,7 @@
             </div>
         </section>
 
-        <Table ref="dictionarytable" :data="visibleNouns()" :columns="3" :marked="/* @ts-ignore */ (el) => !el.approved" fixed>
+        <Table ref="dictionarytable" :data="visibleNouns()" :columns="3" :marked="(el: Noun) => !el.approved" fixed>
             <template #header>
                 <th v-for="gender in genders" :key="gender" class="text-nowrap">
                     <NounGenderLabel :gender="gender" />
@@ -141,7 +141,7 @@
 
         <AdPlaceholder :phkey="['content-1', 'content-mobile-1']" />
 
-        <template v-if="$config.nouns.submit">
+        <template v-if="config.nouns.submit">
             <Separator icon="plus" />
 
             <div class="px-3">
@@ -152,12 +152,15 @@
 </template>
 
 <script lang="ts">
+import { defineComponent } from 'vue';
 import { Noun, genders } from '../src/classes.ts';
 import { buildDict } from '../src/helpers.ts';
-import hash from '../plugins/hash.ts';
 import type { NounRaw } from '../src/classes.ts';
 import type NounSubmitForm from './NounSubmitForm.vue';
 import type Table from './Table.vue';
+import useConfig from '../composables/useConfig.ts';
+import useDialogue from '../composables/useDialogue.ts';
+import useHash from '../composables/useHash.ts';
 
 interface Refs {
     filter: HTMLInputElement | undefined;
@@ -165,36 +168,18 @@ interface Refs {
     form: InstanceType<typeof NounSubmitForm> | undefined;
 }
 
-interface Data {
-    filter: string;
-    nounsRaw: NounRaw[] | undefined;
-    genders: typeof genders;
-}
-
-export default hash.extend({
+export default defineComponent({
     props: {
         load: { type: Boolean },
     },
-    data(): Data {
-        return {
-            filter: '',
-            nounsRaw: undefined,
-            genders,
-        };
-    },
-    computed: {
-        $tRefs(): Refs {
-            return this.$refs as unknown as Refs;
-        },
-        nouns() {
-            if (this.nounsRaw === undefined) {
-                return {};
-            }
+    setup() {
+        const config = useConfig();
+        const { setHash } = useHash();
+        const nounsAsyncData = useAsyncData(async () => {
+            const nounsRaw = await $fetch<NounRaw[]>('/api/nouns');
 
-            const config = this.$config;
-
-            return buildDict(function* (that) {
-                const sorted = that.nounsRaw!.sort((a, b) => {
+            return buildDict(function* () {
+                const sorted = nounsRaw.sort((a, b) => {
                     if (a.approved && !b.approved) {
                         return 1;
                     }
@@ -206,7 +191,32 @@ export default hash.extend({
                 for (const w of sorted) {
                     yield [w.id, new Noun(config, w)];
                 }
-            }, this);
+            });
+        }, {
+            immediate: false,
+        });
+        return {
+            config,
+            dialogue: useDialogue(),
+            setHash,
+            nounsAsyncData,
+        };
+    },
+    data() {
+        return {
+            filter: '',
+            genders,
+        };
+    },
+    computed: {
+        $tRefs(): Refs {
+            return this.$refs as unknown as Refs;
+        },
+        nouns() {
+            if (this.nounsAsyncData.status.value !== 'success') {
+                return {};
+            }
+            return this.nounsAsyncData.data.value!;
         },
     },
     watch: {
@@ -225,10 +235,10 @@ export default hash.extend({
     },
     methods: {
         async loadNouns(): Promise<void> {
-            if (this.nounsRaw !== undefined) {
+            if (this.nounsAsyncData.data.value !== null) {
                 return;
             }
-            this.nounsRaw = await this.$axios.$get('/nouns');
+            await this.nounsAsyncData.execute();
         },
         async setFilter(filter: string): Promise<void> {
             this.filter = filter;
@@ -248,25 +258,22 @@ export default hash.extend({
             this.$tRefs.form?.edit(noun);
         },
         async approve(noun: Noun): Promise<void> {
-            await this.$post(`/nouns/approve/${noun.id}`);
+            await this.dialogue.postWithAlertOnError(`/api/nouns/approve/${noun.id}`);
             if (noun.base) {
                 delete this.nouns[noun.base];
             }
             noun.approved = true;
             noun.base = null;
-            this.$forceUpdate();
         },
         async hide(noun: Noun): Promise<void> {
-            await this.$post(`/nouns/hide/${noun.id}`);
+            await this.dialogue.postWithAlertOnError(`/api/nouns/hide/${noun.id}`);
             noun.approved = false;
-            this.$forceUpdate();
         },
         async remove(noun: Noun): Promise<void> {
-            await this.$confirm(this.$t('crud.removeConfirm'), 'danger');
+            await this.dialogue.confirm(this.$t('crud.removeConfirm'), 'danger');
 
-            await this.$post(`/nouns/remove/${noun.id}`);
+            await this.dialogue.postWithAlertOnError(`/api/nouns/remove/${noun.id}`);
             delete this.nouns[noun.id];
-            this.$forceUpdate();
         },
 
         // those must be methods, not computed, because when modified, they don't get updated in the view for some reason

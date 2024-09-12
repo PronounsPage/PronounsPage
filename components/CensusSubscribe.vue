@@ -22,7 +22,14 @@
 </template>
 
 <script>
+import useDialogue from '../composables/useDialogue.ts';
+
 export default {
+    setup() {
+        return {
+            dialogue: useDialogue(),
+        };
+    },
     data() {
         return {
             email: '',
@@ -34,7 +41,7 @@ export default {
         async subscribe() {
             this.saving = true;
             try {
-                await this.$post('/subscription/subscribe', {
+                await this.dialogue.postWithAlertOnError('/api/subscription/subscribe', {
                     type: 'census',
                     email: this.email,
                 });

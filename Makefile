@@ -13,7 +13,6 @@ install:
 	touch moderation/sus.txt moderation/rules-users.md moderation/rules-terminology.md moderation/rules-sources.md moderation/timesheets.md
 	pnpm install
 	pnpm run-file server/migrate.ts
-	pnpm run-file locale/generateSchemas.ts
 
 lint:
 	pnpm lint
@@ -35,15 +34,13 @@ deploy: install
 	git log -n 1 --pretty=format:"%H" > ./cache/version
 	pnpm build
 	pnpm run-file server/migrate.ts
-	ln -sfn ../data/img ./static/img-local
-	ln -sfn ../data/docs ./static/docs-local
 	-pnpm run-file server/sentry.ts
 
 switch:
 	rm -rf cache
 	ln -sfn ./locale/${LANG} ./data
-	ln -sfn ../locale/${LANG}/img ./static/img-local
-	ln -sfn ../locale/${LANG}/docs ./static/docs-local
+	ln -sfn ../locale/${LANG}/img ./public/img-local
+	ln -sfn ../locale/${LANG}/docs ./public/docs-local
 	if [ -d ./locale/${LANG}/img/logo ]; then echo ""; else ln -s ../../_/img/logo ./locale/${LANG}/img/logo; fi
 
 migrate:

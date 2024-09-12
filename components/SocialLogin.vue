@@ -69,23 +69,32 @@
 </template>
 
 <script>
-import social from '../plugins/social.ts';
+import useConfig from '../composables/useConfig.ts';
+import useDialogue from '../composables/useDialogue.ts';
+import useSocial from '../composables/useSocial.ts';
 
-export default social.extend({
+export default {
     props: {
         provider: { required: true },
         options: { required: true },
     },
+    setup() {
+        const { buildSocialLoginConnectLink } = useSocial();
+        return {
+            config: useConfig(),
+            dialogue: useDialogue(),
+            buildSocialLoginConnectLink,
+        };
+    },
     data() {
         return {
-            homeUrl: process.env.HOME_URL,
             formShown: false,
         };
     },
     computed: {
         link() {
             return this.buildSocialLoginConnectLink(
-                this.$config.locale,
+                this.config.locale,
                 this.provider,
                 this.options,
             );
@@ -97,13 +106,13 @@ export default social.extend({
             this.$nextTick(() => this.$refs.instance.focus());
         },
         async depreciationNotice(link) {
-            await this.$confirm(this.$t('user.login.depreciationNotice', { link }), 'warning');
+            await this.dialogue.confirm(this.$t('user.login.depreciationNotice', { link }), 'warning');
             window.location.href = this.link;
         },
         async brokenNotice() {
-            await this.$confirm(this.$t('user.login.brokenNotice'), 'warning');
+            await this.dialogue.confirm(this.$t('user.login.brokenNotice'), 'warning');
             window.location.href = this.link;
         },
     },
-});
+};
 </script>

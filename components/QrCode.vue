@@ -12,8 +12,9 @@
 </template>
 
 <script>
-import { mapState } from 'vuex';
+import { mapState } from 'pinia';
 import { makeId } from '../src/helpers.ts';
+import { useMainStore } from '../store/index.ts';
 
 const primary = '#C71585';
 const primaryDark = '#810e57';
@@ -105,7 +106,7 @@ export default {
         },
     },
     computed: {
-        ...mapState([
+        ...mapState(useMainStore, [
             'darkMode',
         ]),
     },

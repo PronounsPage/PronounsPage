@@ -4,17 +4,17 @@
         :src="iconSource"
         :style="`height: ${size}em; width: ${size}em; display: inline;`"
         alt=""
-        class="icon"
+        :class="['icon', $attrs.class]"
         @error="fallBack"
     >
     <span v-else :class="[`fa${iconSet}`, `fa-${icon}`, 'fa-fw', hover ? 'fa-hover' : '']" :style="style"></span>
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
 
-const buildQueue = (v: string | string[]): { value: string, fallbacks: string[] } => {
+const buildQueue = (v: string | (string | undefined)[]): { value: string, fallbacks: (string | undefined)[] } => {
     let values = Array.isArray(v) ? v : [v];
     values = values.filter((x) => !!x);
 
@@ -28,9 +28,9 @@ const buildQueue = (v: string | string[]): { value: string, fallbacks: string[] 
     };
 };
 
-export default Vue.extend({
+export default defineComponent({
     props: {
-        v: { required: true, type: [String, Array] as PropType<string | string[]> },
+        v: { required: true, type: [String, Array] as PropType<string | (string | undefined)[]> },
         set: { default: 'l', type: String as PropType<'l' | 's' | 'b'> },
         size: { default: 1, type: Number },
         inverse: { type: Boolean },

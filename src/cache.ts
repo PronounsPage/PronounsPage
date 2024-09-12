@@ -1,13 +1,13 @@
 import fs from 'fs';
 
-const __dirname = new URL('.', import.meta.url).pathname;
+import { rootDir } from '../server/paths.ts';
 
 export class CacheObject {
     path: string;
     maxAgeMinutes: number;
 
     constructor(dir: string, filename: string, maxAgeMinutes: number) {
-        const cacheDir = `${__dirname}/../cache/${dir}`;
+        const cacheDir = `${rootDir}/cache/${dir}`;
         if (filename.includes('..')) {
             throw 'Insecure';
         }

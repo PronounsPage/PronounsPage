@@ -20,9 +20,9 @@ export class Translator {
         key: string,
         params: Record<string, string> = {},
         warn: boolean = false,
-    ): T {
+    ): NoInfer<T> {
         return this.applyParams(
-            this.get(key, warn),
+            this.get<T>(key, warn),
             params,
         );
     }
@@ -32,7 +32,7 @@ export class Translator {
         warn: boolean = false,
         base: boolean = false,
         useFallback: boolean = true,
-    ): T {
+    ): NoInfer<T> {
         const translations = base ? this.baseTranslations : this.translations;
         const value = deepGet(translations, key);
         if (value === undefined) {
@@ -40,7 +40,7 @@ export class Translator {
                 Sentry.captureMessage(`Cannot find translation: ${key}`, 'warning');
             }
             if (!base && useFallback) {
-                return this.get(key, warn, true);
+                return this.get(key, warn, true) as T;
             }
         }
         return value as T;

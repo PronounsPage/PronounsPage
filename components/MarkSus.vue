@@ -10,6 +10,7 @@
 
 <script>
 export default {
+    emits: ['hasSus'],
     data() {
         return {
             moderation: null,
@@ -20,7 +21,7 @@ export default {
         if (!this.$isGranted('users') && !this.$isGranted('community')) {
             return;
         }
-        this.moderation = await this.$axios.$get('/admin/moderation');
+        this.moderation = await $fetch('/api/admin/moderation');
 
         this.update();
 

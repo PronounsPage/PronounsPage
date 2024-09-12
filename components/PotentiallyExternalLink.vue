@@ -1,5 +1,5 @@
 <template>
-    <a v-if="isExternal" :href="to" target="_blank" rel="noopener"><slot></slot></a>
+    <a v-if="isExternal" :href="to" target="_blank" rel="noopener" :class="$attrs.class"><slot></slot></a>
     <nuxt-link v-else :to="to">
         <slot></slot>
     </nuxt-link>

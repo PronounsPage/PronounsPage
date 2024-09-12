@@ -49,24 +49,33 @@
         <template #validation="s">
             <p v-if="validation(s.val)" class="small text-danger">
                 <Icon v="exclamation-triangle" />
-                <span class="ml-1">{{ $t(validation(s.val)) }}</span>
+                <span class="ml-1">{{ $t(validation(s.val)!) }}</span>
             </p>
         </template>
     </ListInput>
 </template>
 
-<script>
+<script lang="ts">
+import { defineComponent } from 'vue';
+import type { PropType } from 'vue';
+import type { CustomEvent } from '~/src/calendar/helpers.ts';
 
-export default {
+interface Data {
+    v: CustomEvent[],
+    maxDaysInMonths: Record<number, number>;
+}
+
+export default defineComponent({
     props: {
-        value: {},
+        modelValue: { required: true, type: Array as PropType<CustomEvent[]> },
         group: {},
         readonly: { type: Boolean },
-        maxitems: { default: null },
+        maxitems: { default: null, type: Number },
     },
-    data() {
+    emits: ['update:modelValue'],
+    data(): Data {
         return {
-            v: this.value,
+            v: this.modelValue,
             maxDaysInMonths: {
                 1: 31,
                 2: 29,
@@ -85,9 +94,9 @@ export default {
     },
     watch: {
         v() {
-            this.$emit('input', this.v);
+            this.$emit('update:modelValue', this.v);
         },
-        value(v) {
+        modelValue(v) {
             this.v = v;
         },
     },
@@ -95,8 +104,7 @@ export default {
         prototype() {
             return { name: '', month: '', day: '', comment: '' };
         },
-
-        validation(v) {
+        validation(v: CustomEvent): string | null {
             if (JSON.stringify(v) === JSON.stringify(this.prototype())) {
                 return null;
             }
@@ -107,12 +115,12 @@ export default {
             if (!v.month || !v.day) {
                 return 'profile.calendar.customEvents.validation.missingDate';
             }
-            if (parseInt(v.day) < 1 || parseInt(v.day) > this.maxDaysInMonths[parseInt(this.month)]) {
+            if (v.day < 1 || v.day > this.maxDaysInMonths[v.month]) {
                 return 'profile.calendar.customEvents.validation.invalidDate';
             }
 
             return null;
         },
     },
-};
+});
 </script>

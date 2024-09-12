@@ -2,7 +2,7 @@
     <span class="flag-wrapper">
         <a
             v-if="link"
-            :href="link.startsWith('http') ? link : `/${$config.terminology.route}#${link.toLowerCase()}`"
+            :href="link.startsWith('http') ? link : `/${config.terminology.route}#${link.toLowerCase()}`"
             target="_blank"
             rel="noopener"
             :title="alt"
@@ -35,6 +35,7 @@
 
 <script>
 import { randomNumber, sleep } from '../src/helpers.ts';
+import useConfig from '../composables/useConfig.ts';
 
 export default {
     props: {
@@ -48,6 +49,11 @@ export default {
         custom: { type: Boolean },
         asterisk: { type: Boolean },
     },
+    setup() {
+        return {
+            config: useConfig(),
+        };
+    },
     data() {
         return {
             missing: false,
@@ -60,8 +66,8 @@ export default {
                 return this.customlink;
             }
 
-            if (!this.$config.terminology.enabled ||
-                !(this.$config.terminology.published || this.$isGranted('terms'))) {
+            if (!this.config.terminology.enabled ||
+                !(this.config.terminology.published || this.$isGranted('terms'))) {
                 return null;
             }
 

@@ -39,9 +39,10 @@
 </template>
 
 <script lang="ts">
-import timezone from '../plugins/timezone.ts';
-import type { Timezone } from '../src/profile.ts';
+import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
+import type { Timezone } from '../src/profile.ts';
+import useTimezone from '../composables/useTimezone.ts';
 
 interface Data {
     timezones: Record<string, string>;
@@ -50,16 +51,25 @@ interface Data {
     publishLocation: boolean;
 }
 
-export default timezone.extend({
+export default defineComponent({
     props: {
-        value: { type: Object as PropType<Timezone> },
+        modelValue: { required: true, type: Object as PropType<Timezone | null> },
+    },
+    emits: ['update:modelValue'],
+    setup() {
+        const { getTimezoneInfo, timezoneDisplayName, detectBrowserTimezone } = useTimezone();
+        return {
+            getTimezoneInfo,
+            timezoneDisplayName,
+            detectBrowserTimezone,
+        };
     },
     data(): Data {
         return {
             timezones: {},
-            timezone: this.value?.tz,
-            publishArea: !!this.value?.area,
-            publishLocation: !!this.value?.loc,
+            timezone: this.modelValue?.tz ?? null,
+            publishArea: !!this.modelValue?.area,
+            publishLocation: !!this.modelValue?.loc,
         };
     },
     computed: {
@@ -88,7 +98,7 @@ export default timezone.extend({
             this.timezone = this.detectBrowserTimezone();
         },
         update(): void {
-            this.$emit('input', this.timezone
+            this.$emit('update:modelValue', this.timezone
                 ? {
                     tz: this.timezone,
                     area: this.publishArea,

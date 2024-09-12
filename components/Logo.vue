@@ -2,7 +2,7 @@
     <Tooltip v-if="celebrate1M" :text="$t('home.million')">
         <span
             ref="confettiLogo"
-            class="bg-primary logo-wrapper rounded-circle d-inline-flex justify-content-center align-items-center"
+            :class="['bg-primary logo-wrapper rounded-circle d-inline-flex justify-content-center align-items-center', $attrs.class]"
             @mouseenter="fireConfetti"
         >
             <span class="logo" v-html="svg.replace(`<path `, `<path style='fill: #fff' `)"></span>
@@ -10,46 +10,57 @@
     </Tooltip>
     <span
         v-else-if="flag"
-        :class="['logo-wrapper rounded-circle d-inline-flex justify-content-center align-items-center', forceShowFlag || forceShowFlagDyn ? 'logo-flag-forced' : '', flagName ? 'logo-has-flag' : '']"
+        :class="['logo-wrapper rounded-circle d-inline-flex justify-content-center align-items-center', forceShowFlag || forceShowFlagDyn ? 'logo-flag-forced' : '', flagName ? 'logo-has-flag' : '', $attrs.class]"
         :style="flagName ? `--flag: url('/flags/${flagName}.png')` : ''"
         @transitionend="resetFlagIfNotOverwritten"
     >
         <span class="logo" v-html="svg"></span>
     </span>
-    <span v-else class="logo" v-html="svg"></span>
+    <span v-else :class="['logo', $attrs.class]" v-html="svg"></span>
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { useFetch } from 'nuxt/app';
+import { defineComponent } from 'vue';
+import { storeToRefs } from 'pinia';
 import { Day } from '../src/calendar/helpers.ts';
-import { calendar } from '../src/calendar/calendar.ts';
+import { buildCalendar } from '../src/calendar/calendar.ts';
 import { ImmutableArray } from '../src/helpers.ts';
+import { useMainStore } from '../store/index.ts';
+import logoSvg from '../public/logo/logo.svg?raw';
 
 interface Data {
     svg: string;
     flagName: string | null;
-    d: Day | null;
     forceShowFlagDyn: boolean;
-    celebrate1M: boolean;
 }
 
 interface Refs {
     confettiLogo: HTMLSpanElement | undefined;
 }
 
-export default Vue.extend({
+export default defineComponent({
     props: {
         flag: { type: Boolean },
         forceShowFlag: { type: Boolean },
         day: { default: () => Day.today(), type: Day },
     },
+    async setup() {
+        const runtimeConfig = useRuntimeConfig();
+
+        const { data: stats } = await useFetch<{ overall: { users: number } }>('/api/admin/stats-public');
+
+        return {
+            selectedDay: storeToRefs(useMainStore()).selectedDay,
+            celebrate1M: stats.value && stats.value.overall.users >= 1_000_000 && stats.value.overall.users < 1_005_000,
+            calendar: buildCalendar(runtimeConfig.public.baseUrl),
+        };
+    },
     data(): Data {
         return {
-            svg: process.env.LOGO!,
+            svg: logoSvg.replace('/></svg>', 'fill="currentColor"/></svg>'),
             flagName: null,
-            d: this.day,
             forceShowFlagDyn: false,
-            celebrate1M: false,
         };
     },
     computed: {
@@ -57,21 +68,17 @@ export default Vue.extend({
             return this.$refs as unknown as Refs;
         },
     },
-    async mounted() {
-        this.flagName = this.selectFlag();
-        this.$eventHub.$on('calendar-select', (d: Day | null) => {
-            this.forceShowFlagDyn = !!d;
-            this.d = d;
-            // changing the flag is deferred until the transition has finished so that it does not suddenly change
-            if (d !== null) {
+    watch: {
+        selectedDay() {
+            this.forceShowFlagDyn = !!this.selectedDay;
+            // removing the flag from the selected day is deferred until the transition has finished
+            // so that it does not suddenly change
+            if (this.selectedDay !== null) {
                 this.flagName = this.selectFlag();
             }
-        });
-
-        const stats = await this.$axios.$get('/admin/stats-public');
-        if (stats && stats.overall.users >= 1_000_000 && stats.overall.users < 1_005_000) {
-            this.celebrate1M = true;
-        }
+        },
+    },
+    mounted() {
         setTimeout(() => this.fireConfetti(), 1000);
     },
     methods: {
@@ -104,7 +111,7 @@ export default Vue.extend({
             });
         },
         selectFlag(): string | null {
-            const events = calendar.getCurrentYear()!.eventsByDate[(this.d || this.day).toString()];
+            const events = this.calendar.getCurrentYear()!.eventsByDate[(this.selectedDay || this.day).toString()];
             if (!events) {
                 return null;
             }
@@ -117,7 +124,7 @@ export default Vue.extend({
                 .randomElement();
         },
         resetFlagIfNotOverwritten(): void {
-            if (this.d === null) {
+            if (this.selectedDay === null) {
                 this.flagName = this.selectFlag();
             }
         },

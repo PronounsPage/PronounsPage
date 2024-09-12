@@ -52,7 +52,7 @@
             <div class="form-group">
                 <label><strong><T>inclusive.categories</T><T>quotation.colon</T></strong></label>
                 <a
-                    v-for="category in $config.inclusive.categories"
+                    v-for="category in config.inclusive.categories"
                     href="#"
                     :class="['badge border mx-1 text-decoration-none', form.categories.includes(category) ? 'bg-primary text-white' : 'bg-light text-primary']"
                     @click.prevent="form.categories = form.categories.includes(category) ? form.categories.filter(c => c !== category) : [...form.categories, category]"
@@ -98,8 +98,10 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import type { InclusiveEntry } from '../src/classes.ts';
+import useConfig from '../composables/useConfig.ts';
+import useDialogue from '../composables/useDialogue.ts';
 
 interface Data {
     form: {
@@ -116,7 +118,13 @@ interface Data {
     clarification: boolean;
 }
 
-export default Vue.extend({
+export default defineComponent({
+    setup() {
+        return {
+            config: useConfig(),
+            dialogue: useDialogue(),
+        };
+    },
     data(): Data {
         return {
             form: {
@@ -148,7 +156,7 @@ export default Vue.extend({
         async submit(): Promise<void> {
             this.submitting = true;
             try {
-                await this.$post('/inclusive/submit', this.form);
+                await this.dialogue.postWithAlertOnError('/api/inclusive/submit', this.form);
                 this.afterSubmit = true;
                 this.form = {
                     insteadOf: [''],

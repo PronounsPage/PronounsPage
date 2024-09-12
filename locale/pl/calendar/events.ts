@@ -1,24 +1,24 @@
-import { createRequire } from 'module';
 import { Event, day, month, dayYear, EventLevel, Day } from '~/src/calendar/helpers.ts';
 import type { MiastamaszerujaceEvent } from '~/src/calendar/helpers.ts';
 
-const require = createRequire(import.meta.url);
 
-const loadMiastaMaszerujace = (filename: string): Event[] => {
+const loadMiastaMaszerujace = async (year: number): Promise<Event[]> => {
+    let miastamaszerujaceEvents;
     try {
-        return require(`../../../static/calendar/${filename}`).map((e: MiastamaszerujaceEvent) => {
-            return new Event(
-                e.link ? `{${e.link}=${e.name}}` : e.name,
-                'LGBTQ',
-                e.date.month,
-                dayYear(e.date.day, e.date.year),
-                EventLevel.Day,
-            );
-        });
-    } catch (e) {
-        console.warn(e);
+        miastamaszerujaceEvents = (await import(`../../../public/calendar/miastamaszerujace-${year}.json`)).default;
+    } catch (error) {
+        console.warn(`cannot load miastamaszerujace-${year}.json`);
         return [];
     }
+    return miastamaszerujaceEvents.map((e: MiastamaszerujaceEvent) => {
+        return new Event(
+            e.link ? `{${e.link}=${e.name}}` : e.name,
+            'LGBTQ',
+            e.date.month,
+            dayYear(e.date.day, e.date.year),
+            EventLevel.Day,
+        );
+    });
 };
 
 export default [
@@ -98,10 +98,10 @@ export default [
     new Event('{https://www.facebook.com/events/1062699238014633=IV Marsz Równości w Częstochowie}', 'LGBTQ', 7, dayYear(16, 2022), EventLevel.Day),
 
     // marsze 2023
-    ...loadMiastaMaszerujace('miastamaszerujace-2023.json'),
+    ...await loadMiastaMaszerujace(2023),
 
     // marsze i eventy 2024
-    ...loadMiastaMaszerujace('miastamaszerujace-2024.json'),
+    ...await loadMiastaMaszerujace(2024),
 
     new Event('{https://www.facebook.com/events/977716850062577=Parada Równości w Warszawie} (kolektyw Praga Równości)', 'LGBTQ', 6, dayYear(8, 2024), EventLevel.Day),
     // already included in miastamaszerujace

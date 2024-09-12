@@ -2,7 +2,7 @@
     <ul class="list-unstyled">
         <li class="mb-2">
             <nuxt-link
-                :to="`/${$config.contact.team?.route}`"
+                :to="`/${config.contact.team?.route}`"
                 :class="bigteam ? 'btn btn-outline-primary border m-1' : ''"
             >
                 <Icon v="collective-logo.svg" :class="['invertible', bigteam ? 'hover-invertible' : '']" />
@@ -11,7 +11,7 @@
             <br>
             <small><T>contact.team.description</T></small>
         </li>
-        <li v-if="authors === undefined">
+        <li v-if="authors === null">
             <Spinner />
         </li>
         <template v-else>
@@ -40,24 +40,24 @@
 </template>
 
 <script lang="ts">
-import spelling from '../plugins/spelling.ts';
+import { useFetch } from 'nuxt/app';
+import { defineComponent } from 'vue';
 import type { ContactAuthor } from '../locale/config.ts';
+import useConfig from '../composables/useConfig.ts';
+import useSpelling from '../composables/useSpelling.ts';
 
-interface Data {
-    authors: ContactAuthor[] | undefined;
-}
-
-export default spelling.extend({
+export default defineComponent({
     props: {
         bigteam: { type: Boolean },
     },
-    data(): Data {
+    setup() {
+        const { convertName } = useSpelling();
+        const { data: authors } = useFetch<ContactAuthor[]>('/api/admin/list/footer');
         return {
-            authors: undefined,
+            config: useConfig(),
+            convertName,
+            authors,
         };
-    },
-    async mounted() {
-        this.authors = await this.$axios.$get('/admin/list/footer');
     },
 });
 </script>

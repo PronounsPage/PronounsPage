@@ -3,7 +3,7 @@ import './setup.ts';
 import * as Sentry from '@sentry/node';
 
 import dbConnection from './db.ts';
-import mailer from '../src/mailer.ts';
+import mailer from './mailer.ts';
 
 const execute = process.env.EXECUTE === '1';
 console.log(execute ? 'WILL EXECUTE!' : 'Dry run');

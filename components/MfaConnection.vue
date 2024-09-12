@@ -75,7 +75,14 @@
 </template>
 
 <script>
+import useDialogue from '../composables/useDialogue.ts';
+
 export default {
+    setup() {
+        return {
+            dialogue: useDialogue(),
+        };
+    },
     data() {
         return {
             secret: null,
@@ -88,26 +95,29 @@ export default {
     methods: {
         async getLink() {
             this.requesting = true;
-            this.secret = await this.$axios.$get('/mfa/get-url');
+            this.secret = await $fetch('/api/mfa/get-url');
             this.requesting = false;
         },
         async init() {
             this.requesting = true;
             try {
-                this.recoveryCodes = await this.$axios.$post('/mfa/init', {
-                    secret: this.secret.base32,
-                    token: this.code,
+                this.recoveryCodes = await this.$csrfFetch('/api/mfa/init', {
+                    method: 'POST',
+                    body: {
+                        secret: this.secret.base32,
+                        token: this.code,
+                    },
                 });
             } catch {
-                await this.$alert(this.$t('user.code.invalid'), 'danger');
+                await this.dialogue.alert(this.$t('user.code.invalid'), 'danger');
             } finally {
                 this.requesting = false;
                 this.code = '';
             }
         },
         async disable() {
-            await this.$confirm(this.$t('user.mfa.disableConfirm'), 'danger');
-            await this.$post('/mfa/disable');
+            await this.dialogue.confirm(this.$t('user.mfa.disableConfirm'), 'danger');
+            await this.dialogue.postWithAlertOnError('/api/mfa/disable');
             window.location.reload();
         },
     },

@@ -19,11 +19,10 @@
 </template>
 
 <script lang="ts">
-import type { PropType } from 'vue';
 import { arrow, autoUpdate, computePosition, flip, offset, shift, size } from '@floating-ui/dom';
-import Vue from 'vue';
-import type { CSSProperties } from 'vue/types/jsx';
+import { defineComponent } from 'vue';
 import type { ComputePositionReturn, Placement } from '@floating-ui/dom';
+import type { CSSProperties, PropType } from 'vue';
 
 const getDPR = (element: Element): number => {
     if (typeof window === 'undefined') {
@@ -55,7 +54,7 @@ interface Refs {
     arrow: HTMLSpanElement | undefined;
 }
 
-export default Vue.extend({
+export default defineComponent({
     props: {
         placement: { default: 'bottom', type: String as PropType<Placement> },
         resize: { type: Boolean },
@@ -72,7 +71,7 @@ export default Vue.extend({
             return this.$refs as unknown as Refs;
         },
         hasContent(): boolean {
-            return !!this.$slots.content?.[0];
+            return !!this.$slots.content?.()[0];
         },
         floatingStyles(): CSSProperties | undefined {
             if (!this.position || !this.$tRefs.floating) {
@@ -108,7 +107,7 @@ export default Vue.extend({
             };
         },
     },
-    beforeDestroy() {
+    beforeUnmount() {
         this.hide();
     },
     methods: {
@@ -152,7 +151,7 @@ export default Vue.extend({
 
             this.position = await computePosition(this.$tRefs.reference, this.$tRefs.floating, {
                 middleware,
-                placement: this.placement as Placement,
+                placement: this.placement,
             });
         },
     },

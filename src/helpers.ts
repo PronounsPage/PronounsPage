@@ -4,11 +4,8 @@ import _ from 'lodash';
 import jwt from 'jsonwebtoken';
 import * as Sentry from '@sentry/browser';
 import type { Request, Response, NextFunction } from 'express';
-import type { JwtPayload } from 'jsonwebtoken';
-import type { MetaInfo } from 'vue-meta';
 import type { User } from './user.ts';
 import type { Database } from '../server/db.ts';
-import type { Translator } from './translator.ts';
 
 export const buildDict = <K extends string | number | symbol, V, Args extends unknown[]>(
     fn: GeneratorFunc<[K, V], Args>, ...args: Args
@@ -52,59 +49,6 @@ export function* deepListKeys(obj: object): Generator<string> {
     }
 }
 
-export interface HeadParams {
-    title?: string | null;
-    description?: string | null;
-    banner?: string | null;
-    noindex?: boolean;
-    keywords?: string[];
-}
-export const head = (
-    { title, description, banner, noindex = false, keywords }: HeadParams,
-    translator: Translator,
-): MetaInfo => {
-    const meta: MetaInfo & { meta: unknown[] } = { meta: [] };
-
-    if (title) {
-        title = title.replace(/&#39;/g, '\'');
-        title = title.replace(/<\/?[^>]+(>|$)/g, ''); // html tags
-        title = clearLinkedText(title, false);
-        title += ` • ${translator.translate('title')}`;
-        meta.title = title;
-        meta.meta.push({ hid: 'og:title', property: 'og:title', content: title });
-        meta.meta.push({ hid: 'twitter:title', property: 'twitter:title', content: title });
-    }
-
-    if (description) {
-        description = clearLinkedText(description);
-        description = `${description.split(' ').slice(0, 24)
-            .join(' ')}…`;
-        meta.meta.push({ hid: 'description', name: 'description', content: description });
-        meta.meta.push({ hid: 'og:description', property: 'og:description', content: description });
-        meta.meta.push({ hid: 'twitter:description', property: 'twitter:description', content: description });
-    }
-
-    if (banner) {
-        banner = banner.replace(/^\//, '');
-        if (!banner.startsWith('https://')) {
-            banner = `${process.env.BASE_URL}/${banner}`;
-        }
-        meta.meta.push({ hid: 'og:image', property: 'og:image', content: banner });
-        meta.meta.push({ hid: 'twitter:image', property: 'twitter:image', content: banner });
-    }
-
-    if (noindex) {
-        meta.meta.push({ hid: 'robots', name: 'robots', content: 'noindex' });
-    }
-
-    if (keywords) {
-        const mergedKeywords = (translator.get<string[]>('seo.keywords', false, false, false) || []).concat(keywords);
-        meta.meta.push({ hid: 'keywords', name: 'keywords', content: mergedKeywords.join(', ') });
-    }
-
-    return meta;
-};
-
 export const clearUrl = (url: string): string => {
     url = url.trim()
         .replace('http://www.', '')
@@ -132,8 +76,8 @@ export const clearUrl = (url: string): string => {
     return url;
 };
 
-export const buildImageUrl = (imageId: string, size: string): string => {
-    return `${process.env.CLOUDFRONT}/images/${imageId}-${size}.png`;
+export const buildImageUrl = (cloudfrontUrl: string, imageId: string, size: string): string => {
+    return `${cloudfrontUrl}/images/${imageId}-${size}.png`;
 };
 
 export const makeId = (
@@ -256,7 +200,7 @@ export const randomNumber = (min: number, max: number): number => Math.floor(Mat
 
 const RESTRICTED_AREAS = ['code', 'org', 'impersonate', 'community'];
 
-export const isGranted = (user: Pick<User, 'roles'>, locale: string | null, area: string = ''): boolean => {
+export const isGrantedForUser = (user: Pick<User, 'roles'>, locale: string | null, area: string = ''): boolean => {
     if (area === '*') {
         return user.roles.split('|').includes('*');
     }
@@ -393,11 +337,11 @@ export const convertPronunciationStringToSsml = (pronunciationString: string): s
 };
 
 export class ImmutableArray<T> extends Array<T> {
-    map<U>(callbackFn: (value: T, index: number, array: T[]) => U): ImmutableArray<U> {
+    override map<U>(callbackFn: (value: T, index: number, array: T[]) => U): ImmutableArray<U> {
         return super.map(callbackFn) as ImmutableArray<U>;
     }
 
-    filter(predicate: (value: T, index: number, array: T[]) => unknown): ImmutableArray<T> {
+    override filter(predicate: (value: T, index: number, array: T[]) => unknown): ImmutableArray<T> {
         return super.filter(predicate) as ImmutableArray<T>;
     }
 
@@ -474,7 +418,7 @@ type AdminUser = Pick<User, 'username' | 'email' | 'roles' | 'adminNotifications
 
 export const findAdmins = async (db: Database, locale: string, area: string): Promise<AdminUser[]> => {
     const admins = await db.all<AdminUser>('SELECT username, email, roles, adminNotifications FROM users WHERE roles != \'\'');
-    return admins.filter((admin) => isGranted(admin, locale, area));
+    return admins.filter((admin) => isGrantedForUser(admin, locale, area));
 };
 
 export const isValidLink = (url: string | URL): boolean => {
@@ -486,13 +430,17 @@ export const isValidLink = (url: string | URL): boolean => {
     }
 };
 
-export const parseUserJwt = (token: string): string | JwtPayload | null => {
+export const parseUserJwt = (token: string, publicKey: string, allLocalesUrls: string[]): User | null => {
     try {
-        return jwt.verify(token, process.env.PUBLIC_KEY!, {
+        const parsed = jwt.verify(token, publicKey, {
             algorithms: ['RS256'],
-            audience: process.env.ALL_LOCALES_URLS!.split(','),
-            issuer: process.env.ALL_LOCALES_URLS!.split(','),
+            audience: allLocalesUrls,
+            issuer: allLocalesUrls,
         });
+        if (typeof parsed === 'string') {
+            return null;
+        }
+        return parsed as User;
     } catch (error) {
         Sentry.captureException(error);
         return null;

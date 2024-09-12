@@ -24,8 +24,9 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
+import { useMainStore } from '../store/index.ts';
 
 interface Data {
     allShown: boolean;
@@ -33,7 +34,7 @@ interface Data {
     hiddenCount: number;
 }
 
-export default Vue.extend({
+export default defineComponent({
     props: {
         values: { required: true, type: Array as PropType<string[]> },
         limit: { required: true, type: Number },
@@ -41,6 +42,11 @@ export default Vue.extend({
         isStatic: { type: Boolean },
         expand: { type: Boolean },
         itemClass: { default: undefined, type: String as PropType<string | undefined> },
+    },
+    setup() {
+        return {
+            store: useMainStore(),
+        };
     },
     data(): Data {
         return {
@@ -51,7 +57,7 @@ export default Vue.extend({
     },
     computed: {
         reducedItems() {
-            return this.$store.state.reducedItems;
+            return this.store.reducedItems;
         },
         visibleValues(): string[] {
             if (this.allShown) {

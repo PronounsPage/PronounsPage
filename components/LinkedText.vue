@@ -1,16 +1,26 @@
 <script lang="ts">
+import { NuxtLink } from '#components';
+import { defineComponent, h } from 'vue';
 import Icon from './Icon.vue';
-import spelling from '../plugins/spelling.ts';
 import { escapeHtml } from '../src/helpers.ts';
 import type { VNode } from 'vue';
+import useConfig from '../composables/useConfig.ts';
+import useSpelling from '../composables/useSpelling.ts';
 
-export default spelling.extend({
+export default defineComponent({
     props: {
         text: { default: '', type: String },
         noicons: { type: Boolean },
         escape: { type: Boolean },
     },
-    render(h) {
+    setup() {
+        const { handleSpelling } = useSpelling();
+        return {
+            config: useConfig(),
+            handleSpelling,
+        };
+    },
+    render() {
         let text = this.text;
         if (this.escape) {
             text = escapeHtml(text);
@@ -27,10 +37,10 @@ export default spelling.extend({
         const children: VNode[] = [];
         const buildLink = (): VNode => {
             if (isIcon) {
-                return h(Icon, { props: { v: buffer } });
+                return h(Icon, { v: buffer });
             }
 
-            const bufferNode = h('span', { domProps: { innerHTML: this.handleSpelling(buffer) } });
+            const bufferNode = h('span', { innerHTML: this.handleSpelling(buffer) });
 
             if (!isLink) {
                 return bufferNode;
@@ -49,7 +59,7 @@ export default spelling.extend({
             ) {
                 return h(
                     'a',
-                    { domProps: { href: linkBuffer, target: '_blank', rel: 'noopener' } },
+                    { href: linkBuffer, target: '_blank', rel: 'noopener' },
                     [bufferNode],
                 );
             }
@@ -57,15 +67,15 @@ export default spelling.extend({
             if (linkBuffer.indexOf('#') === 0) {
                 return h(
                     'a',
-                    { domProps: { href: linkBuffer } },
+                    { href: linkBuffer },
                     [bufferNode],
                 );
             }
 
             return h(
-                'nuxt-link',
-                { props: { to: linkBuffer || `/${this.$config.nouns.route}#${this.handleSpelling(buffer)}` } },
-                [bufferNode],
+                NuxtLink,
+                { to: linkBuffer || `/${this.config.nouns.route}#${this.handleSpelling(buffer)}` },
+                () => [bufferNode],
             );
         };
         const addChild = (): void => {

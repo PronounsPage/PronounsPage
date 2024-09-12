@@ -32,52 +32,57 @@
 
 <script>
 import Columnist from 'avris-columnist';
+import useConfig from '../composables/useConfig.ts';
 
 export default {
     props: {
         posts: { required: true },
         details: { type: Boolean },
     },
+    setup(props) {
+        const { data: postsFull } = useAsyncData(`posts-${JSON.stringify(props.posts)}`, async () => {
+            if (!props.posts.length) {
+                return [];
+            }
+            if (typeof props.posts[0] === 'object') {
+                return props.posts;
+            }
+            return await $fetch('/api/blog', {
+                params: {
+                    slugs: props.posts,
+                },
+            });
+        });
+
+        return {
+            config: useConfig(),
+            postsFull,
+        };
+    },
     data() {
         const shortcuts = {};
-        if (this.$config.blog && this.$config.blog.shortcuts) {
-            for (const shortcut in this.$config.blog.shortcuts) {
-                if (!this.$config.blog.shortcuts.hasOwnProperty(shortcut)) {
+        if (this.config.blog && this.config.blog.shortcuts) {
+            for (const shortcut in this.config.blog.shortcuts) {
+                if (!this.config.blog.shortcuts.hasOwnProperty(shortcut)) {
                     continue;
                 }
-                shortcuts[this.$config.blog.shortcuts[shortcut]] = shortcut;
+                shortcuts[this.config.blog.shortcuts[shortcut]] = shortcut;
             }
         }
 
         return {
             shortcuts,
-            postsFull: [],
         };
     },
     async mounted() {
-        this.postsFull = await this.loadFullPosts(this.posts);
-
         const columnist = new Columnist(this.$el);
         columnist.start();
     },
     methods: {
-        async loadFullPosts(posts) {
-            if (!posts.length) {
-                return [];
-            }
-            if (typeof posts[0] === 'object') {
-                return posts;
-            }
-            return await this.$axios.$get('/blog', {
-                params: {
-                    slugs: posts,
-                },
-            });
-        },
         generateLink(slug) {
-            return this.shortcuts[slug] !== undefined && !(this.$config.blog.keepFullPath || []).includes(slug)
+            return this.shortcuts[slug] !== undefined && !(this.config.blog.keepFullPath || []).includes(slug)
                 ? `/${this.shortcuts[slug]}`
-                : `/${this.$config.links.blogRoute}/${slug}`;
+                : `/${this.config.links.blogRoute}/${slug}`;
         },
     },
 };

@@ -27,7 +27,7 @@
 
 <script lang="ts">
 import type { PropType } from 'vue';
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 
 interface Count {
     name?: string;
@@ -38,7 +38,7 @@ interface Count {
     enabled?: boolean;
 }
 
-export default Vue.extend({
+export default defineComponent({
     props: {
         baseUrl: { default: '', type: String },
         icon: { required: true, type: String },

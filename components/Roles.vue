@@ -1,6 +1,6 @@
 <template>
     <form v-if="$isGranted('*')">
-        <ListInput v-slot="s" v-model="roles" :prototype="{ locale: $config.locale, area: '*' }">
+        <ListInput v-slot="s" v-model="roles" :prototype="{ locale: config.locale, area: '*' }">
             <select v-model="s.val.locale" class="form-control">
                 <option v-for="l in allLocales" :value="l">
                     {{ l }}
@@ -25,6 +25,8 @@
 
 <script>
 import allLocalesRaw from '../locale/locales.ts';
+import useConfig from '../composables/useConfig.ts';
+import useDialogue from '../composables/useDialogue.ts';
 const allLocales = ['*'];
 for (const { code } of allLocalesRaw) {
     allLocales.push(code);
@@ -33,6 +35,12 @@ for (const { code } of allLocalesRaw) {
 export default {
     props: {
         user: { required: true },
+    },
+    setup() {
+        return {
+            config: useConfig(),
+            dialogue: useDialogue(),
+        };
     },
     data() {
         return {
@@ -72,9 +80,9 @@ export default {
                 return `${r.locale}-${r.area}`;
             }).join('|');
 
-            await this.$confirm(this.$t('admin.user.confirmRole', { username: this.user.username, role: roles }));
+            await this.dialogue.confirm(this.$t('admin.user.confirmRole', { username: this.user.username, role: roles }));
 
-            await this.$post(`/user/${this.user.id}/set-roles`, { roles });
+            await this.dialogue.postWithAlertOnError(`/api/user/${this.user.id}/set-roles`, { roles });
 
             this.user.roles = roles;
         },

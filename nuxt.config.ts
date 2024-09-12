@@ -1,30 +1,38 @@
-import './src/dotenv.ts';
-
+import dotenv from './server/dotenv.ts';
 import { loadSuml } from './server/loader.ts';
-import autoprefixer from 'autoprefixer';
-import fs from 'fs';
+import fs from 'node:fs';
 import path from 'path';
-import rtlcss from 'rtlcss';
-import type { NuxtConfig } from '@nuxt/types';
-import type { IncomingMessage } from 'connect';
-import type { ServerResponse } from 'http';
-import type { Plugin as PostcssPlugin } from 'postcss';
-import { buildList } from './src/helpers.ts';
-import buildLocaleList from './src/buildLocaleList.ts';
-import formatError from './src/error.ts';
-import { tsvParseConfig } from './src/tsv.ts';
+import { defineNuxtConfig } from 'nuxt/config';
+import { nodePolyfills } from 'vite-plugin-node-polyfills';
+import replacePlugin from '@rollup/plugin-replace';
+import yamlPlugin from '@rollup/plugin-yaml';
+import { sentryVitePlugin } from '@sentry/vite-plugin';
+import type { RouteMeta } from 'vue-router';
 import type { Config } from './locale/config.ts';
 import type { Translations } from './locale/translations.ts';
+import mdPlugin from './plugins/rollup/md.ts';
+import sumlPlugin from './plugins/rollup/suml.ts';
+import tsvPlugin from './plugins/rollup/tsv.ts';
+
+interface TranslatedRoute {
+    paths: string[];
+    meta?: RouteMeta;
+}
+
+declare module 'nuxt/app' {
+    interface PageMeta {
+        translatedPaths?: (config: Config) => string[] | Record<string, TranslatedRoute>;
+    }
+}
+
+dotenv();
 
 const config = loadSuml('config') as Config;
 const translations = loadSuml('translations') as Translations;
 
 const locale = config.locale;
-const locales = buildLocaleList(locale);
 const title = translations.title;
 const description = translations.description;
-const keywords = (translations?.seo?.keywords || []).join(', ');
-const banner = `${process.env.BASE_URL}/api/banner/zaimki.png`;
 const colour = '#C71585';
 
 let __dirname = new URL('.', import.meta.url).pathname;
@@ -33,136 +41,91 @@ if (process.platform === 'win32') {
     __dirname = __dirname.slice(1);
 }
 
-const logo = fs.readFileSync(`${__dirname}/static/logo/logo.svg`).toString('utf-8')
-    .replace('/></svg>', 'fill="currentColor"/></svg>');
 const versionFile = `${__dirname}/cache/version`;
-const version = fs.existsSync(versionFile) ? fs.readFileSync(versionFile).toString('utf-8') : null;
+const version = fs.existsSync(versionFile) ? fs.readFileSync(versionFile).toString('utf-8') : undefined;
 
-const applePrivateKeyFile = `${__dirname}/keys/AuthKey_${process.env.APPLE_KEY_ID}.p8`;
-process.env.APPLE_PRIVATE_KEY = fs.existsSync(applePrivateKeyFile) ? fs.readFileSync(applePrivateKeyFile).toString('utf-8') : '';
+const publicKeyFile = `${__dirname}/keys/public.pem`;
+const publicKey = fs.existsSync(publicKeyFile) ? fs.readFileSync(publicKeyFile).toString('utf-8') : undefined;
 
-const allVersionsUrls = buildList(function*() {
-    if (process.env.NODE_ENV === 'development') {
-        yield process.env.BASE_URL;
-        yield 'http://pronouns.test:3000';
-        yield 'http://localhost:3000';
-    } else if (process.env.ENV === 'test') {
-        yield process.env.BASE_URL;
-    } else {
-        yield 'https://pronouns.page';
-        for (const localeDescription of Object.values(locales)) {
-            yield localeDescription.url;
-        }
-    }
-});
-process.env.ALL_LOCALES_URLS = allVersionsUrls.join(',');
+const esBuildOptions = {
+    supported: {
+        'top-level-await': true,
+    },
+};
 
-const postCssPlugins: PostcssPlugin[] = [
-    autoprefixer(),
-];
+const postCssPlugins: Record<string, object> = {
+    autoprefixer: {},
+    cssnano: {},
+};
 
 if (config.dir === 'rtl') {
-    postCssPlugins.push(rtlcss() as PostcssPlugin);
+    postCssPlugins.rtlcss = {};
 }
-
-const getAllFiles = (dirPath: string, arrayOfFiles: string[] = []): string[] => {
-    fs.readdirSync(dirPath).forEach(function (file) {
-        if (fs.statSync(`${dirPath}/${file}`).isDirectory()) {
-            arrayOfFiles = getAllFiles(`${dirPath}/${file}`, arrayOfFiles);
-        } else {
-            arrayOfFiles.push(path.join(dirPath, '/', file));
-        }
-    });
-
-    return arrayOfFiles;
-};
-const jsons: Record<string, unknown> = {};
-for (const file of getAllFiles(`${__dirname}/data/docs`)) {
-    if (!file.endsWith('.json')) {
-        continue;
-    }
-    jsons[path.relative(`${__dirname}/data/docs`, file)] = JSON.parse(fs.readFileSync(file).toString());
-}
-
 
 const hostname = process.env.HOST ?? '0.0.0.0';
 const port = parseInt(process.env.PORT ?? '3000');
-const nuxtConfig: NuxtConfig = {
-    server: {
+export default defineNuxtConfig({
+    compatibilityDate: '2024-07-06',
+    devServer: {
         host: hostname, // listen on any host name
         port,
     },
-    target: 'server',
-    head: {
-        htmlAttrs: {
-            dir: config.dir || 'ltr',
-        },
-        title,
-        meta: [
-            { charset: 'utf-8' },
-
-            { hid: 'description', name: 'description', content: description },
-
-            { hid: 'keywords', name: 'keywords', content: keywords },
-
-            { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-            { hid: 'apple-mobile-web-app-title', name: 'apple-mobile-web-app-title', content: title },
-            { hid: 'theme-color', name: 'theme-color', content: colour },
-
-            { hid: 'og:type', property: 'og:type', content: 'article' },
-            { hid: 'og:title', property: 'og:title', content: title },
-            { hid: 'og:description', property: 'og:description', content: description },
-            { hid: 'og:site_name', property: 'og:site_name', content: title },
-            { hid: 'og:image', property: 'og:image', content: banner },
-
-            { hid: 'twitter:card', property: 'twitter:card', content: 'summary_large_image' },
-            { hid: 'twitter:title', property: 'twitter:title', content: title },
-            { hid: 'twitter:description', property: 'twitter:description', content: description },
-            { hid: 'twitter:site', property: 'twitter:site', content: process.env.BASE_URL },
-            { hid: 'twitter:image', property: 'twitter:image', content: banner },
-        ],
-        link: [
-            { rel: 'icon', type: 'image/svg', href: '/logo/logo-primary.svg' },
-        ],
+    devtools: {
+        enabled: true,
     },
-
     css: [
         '~/assets/style.scss',
     ],
-    plugins: [
-        { src: '~/plugins/polyfill.ts', mode: 'client' },
-        { src: '~/plugins/axios.ts' },
-        { src: '~/plugins/globals.ts' },
-        { src: '~/plugins/auth.ts' },
-        { src: '~/plugins/track.ts', mode: 'client' },
-        { src: '~/plugins/browserDetect.ts' },
-    ],
-    components: true,
-    buildModules: [
-        '@nuxt/typescript-build',
-    ],
     typescript: {
         typeCheck: process.env.NODE_ENV !== 'production',
+        tsConfig: {
+            compilerOptions: {
+                baseUrl: './',
+                allowImportingTsExtensions: true,
+            },
+        },
     },
     modules: [
-        '@privyid/nuxt-csrf',
-        '@nuxtjs/pwa',
-        '@nuxtjs/axios',
-        ['@nuxtjs/redirect-module', {
-            rules: config.redirects,
-        }],
-        '@nuxtjs/sentry',
-        'cookie-universal-nuxt',
-        'vue-plausible',
+        '@pinia/nuxt',
+        'nuxt-csurf',
+        '@nuxtjs/plausible',
+        '@vite-pwa/nuxt',
+        '@nuxt/test-utils/module',
     ],
     pwa: {
+        registerType: 'autoUpdate',
         manifest: {
             name: title,
             short_name: title,
             description,
+            lang: locale,
             background_color: '#ffffff',
             theme_color: colour,
-            lang: locale,
+            // icons generated via `pwa-assets-generator --preset minimal-2023 public/logo/logo-primary.svg`
+            // see https://vite-pwa-org.netlify.app/assets-generator/cli
+            icons: [
+                {
+                    src: 'pwa-64x64.png',
+                    sizes: '64x64',
+                    type: 'image/png',
+                },
+                {
+                    src: 'pwa-192x192.png',
+                    sizes: '192x192',
+                    type: 'image/png',
+                },
+                {
+                    src: 'pwa-512x512.png',
+                    sizes: '512x512',
+                    type: 'image/png',
+                },
+                {
+                    src: 'maskable-icon-512x512.png',
+                    sizes: '512x512',
+                    type: 'image/png',
+                    purpose: 'maskable',
+                },
+            ],
         },
         workbox: {
             runtimeCaching: [
@@ -172,480 +135,154 @@ const nuxtConfig: NuxtConfig = {
                 },
             ],
         },
+        devOptions: {
+            enabled: true,
+        },
     },
-    plausible: {
-        domain: process.env.PLAUSIBLE_DOMAIN || translations.domain,
-        // NOTE(privacy): Disables automatic tracking of page views, meaning we have to do it manually
-        //                If it's not done manually, a privacy issue occurs, which we *do not want*
-        //                - tecc
-        enableAutoPageviews: false,
-    },
-    sentry: {
-        disabled: !process.env.SENTRY_DSN,
-        tracing: {
-            tracesSampleRate: 0.1,
-            browserTracing: {
-                enableInp: true,
+    runtimeConfig: {
+        public: {
+            env: process.env.ENV,
+            baseUrl: process.env.BASE_URL,
+            homeUrl: process.env.HOME_URL || 'https://pronouns.page',
+            allLocalesUrls: process.env.ALL_LOCALES_URLS!.split(','),
+            version,
+            publicKey,
+            turnstileSiteKey: process.env.TURNSTILE_SITEKEY,
+            cloudfront: process.env.CLOUDFRONT,
+            heartbeatLink: process.env.HEARTBEAT_LINK!,
+            shopifyStorefrontToken: process.env.SHOPIFY_STOREFRONT_TOKEN ?? '',
+            plausible: {
+                enabled: !!process.env.PLAUSIBLE_API_HOST,
+                domain: process.env.PLAUSIBLE_DOMAIN || translations.domain,
+                apiHost: process.env.PLAUSIBLE_API_HOST,
+                // Disables automatic tracking of page views, meaning we have to do it manually
+                // If it's not done manually, a privacy issue occurs, which we *do not want*
+                autoPageviews: false,
+            },
+            sentry: {
+                dsn: process.env.SENTRY_DSN,
             },
         },
-        publishRelease: {
-            telemetry: false,
+    },
+    sourcemap: true,
+    vue: {
+        compilerOptions: {
+            whitespace: 'preserve',
         },
-        config: {
-            environment: process.env.NODE_ENV === 'production' ? config.locale : process.env.NODE_ENV!,
-            attachStacktrace: true,
-            beforeSend(event) {
-                const denyUrls = [
-                    'chrome-extension://',
-                    'moz-extension://',
-                    'webkit-masked-url://',
-                    'https://s0.2mdn.net',
-                    'https://j.adlooxtracking.com',
-                    'https://c.amazon-adsystem.com',
-                    'https://assets.a-mo.net',
-                    'https://btloader.com',
-                    'https://challenges.cloudflare.com',
-                    'https://static.criteo.net',
-                    'https://securepubads.g.doubleclick.net',
-                    'https://cdn.flashtalking.com',
-                    'https://ajs-assets.ftstatic.com',
-                    'https://cdn.fuseplatform.net',
-                    'https://cmp.inmobi.com',
-                    'https://cdn.js7k.com',
-                    'https://z.moatads.com',
-                    'https://ced-ns.sascdn.com',
-                    'https://a.teads.tv',
-                    'https://s.yimg.com',
-                ];
-
-                // filter out exceptions originating from third party
-                for (const exception of event.exception?.values || []) {
-                    for (const frame of exception.stacktrace?.frames || []) {
-                        const originatingFromThirdParty = denyUrls.some((denyUrl) => {
-                            return frame.abs_path?.startsWith(denyUrl) || frame.filename?.startsWith(denyUrl);
-                        });
-                        if (originatingFromThirdParty) {
-                            return null;
-                        }
-                    }
-                }
-
-                // do not send user information as Sentry somehow automatically detects username, email and user id
-                // https://docs.sentry.io/platforms/javascript/data-management/sensitive-data/
-                delete event.user;
-
-                return event;
-            },
-            beforeSendTransaction(event) {
-                // see comment on nuxtConfig.sentry.config.beforeSend
-                delete event.user;
-                return event;
-            },
-        },
-        clientConfig: {
-            tunnel: '/api/sentry/tunnel',
+        transformAssetUrls: {
+            // disable transforming on <img src> because components/Header.vue has optional
+            // /img-local/census/census-banner-horizontal.png and /img-local/census/census-banner-horizontal-mobile.png
+            img: [],
         },
     },
-    publicRuntimeConfig: {
-        ...config,
-        plausible: {
-            domain: process.env.PLAUSIBLE_DOMAIN || translations.domain,
-            apiHost: process.env.PLAUSIBLE_API_HOST,
-            enableAutoPageviews: false, // see comment on nuxtConfig.plausible.enableAutoPageviews
-        },
-    },
-    watch: ['data/config.suml'],
-    watchers: {
-        webpack: {
-            aggregateTimeout: 300,
-            poll: 1000,
-        },
-    },
-    build: {
-        postcss: {
-            postcssOptions: {
-                plugins: postCssPlugins,
+    vite: {
+        plugins: [
+            mdPlugin(),
+            sumlPlugin(),
+            tsvPlugin(),
+            yamlPlugin(),
+            nodePolyfills({ include: ['crypto', 'stream', 'util'] }),
+            replacePlugin({
+                preventAssignment: false,
+                sourceMap: true,
+                delimiters: ['', ''],
+                values: Object.fromEntries([
+                    // workaround for crypto polyfill not working in production mode
+                    // https://github.com/davidmyersdev/vite-plugin-node-polyfills/issues/92#issuecomment-2228168969
+                    [`if ((crypto && crypto.getRandomValues) || !process.browser) {
+  exports.randomFill = randomFill
+  exports.randomFillSync = randomFillSync
+} else {
+  exports.randomFill = oldBrowser
+  exports.randomFillSync = oldBrowser
+}`,
+                    `exports.randomFill = randomFill
+exports.randomFillSync = randomFillSync`],
+                ]),
+            }),
+            sentryVitePlugin({
+                disable: !process.env.SENTRY_AUTH_TOKEN,
+                telemetry: false,
+                org: process.env.SENTRY_ORG,
+                project: process.env.SENTRY_PROJECT,
+                authToken: process.env.SENTRY_AUTH_TOKEN,
+            }),
+        ],
+        resolve: {
+            alias: {
+                '~@fortawesome': path.resolve(__dirname, 'node_modules/@fortawesome'),
+                '~@vuepic': path.resolve(__dirname, 'node_modules/@vuepic'),
+                '~avris-sorter': path.resolve(__dirname, 'node_modules/avris-sorter'),
+                '~bootstrap': path.resolve(__dirname, 'node_modules/bootstrap'),
             },
         },
-        optimization: {
-            splitChunks: {
-                maxSize: 250_000,
-            },
+        esbuild: esBuildOptions,
+        optimizeDeps: {
+            include: [
+                // list dependencies which trigger “optimized dependencies changed. reloading”
+                // https://github.com/nuxt/nuxt/discussions/27700
+                '@floating-ui/dom',
+                'avris-columnist',
+                'avris-futurus',
+                'avris-sorter',
+                'canvas-confetti',
+                'clipboard',
+                'generic-diff',
+                'html2canvas',
+                'markdown-it',
+                'markdown-it-mark',
+                'markdown-it-sub',
+                'markdown-it-sup',
+                'nepali-calendar-js',
+                'qr-code-styling',
+                'suml',
+                'uuid',
+                'vue3-lazy-hydration',
+                'vuedraggable',
+                'zh_cn_zh_tw',
+            ],
         },
-        extend(config) {
-            config.module!.rules.push({
-                test: /\.csv|\.tsv$/,
-                loader: 'csv-loader',
-                options: tsvParseConfig,
-            });
-            config.module!.rules.push({
-                test: /\.suml$/,
-                loader: 'suml-loader',
-            });
-            config.module!.rules.push({
-                test: /\.md$/,
-                use: ['html-loader', 'markdown-loader'],
-            });
-            config.module!.rules.push({
-                test: /\.ya?ml$/,
-                use: 'yaml-loader',
-            });
-            config.module!.rules.push({
-                test: /\.js|\.ts$/,
-                loader: 'string-replace-loader',
-                options: {
-                    // To load .json files inside of .js files of type module in a node environment,
-                    // one has to either load from the filesystem or via a created require().
-                    // While a load via filesystem is very unfriendly to webpack,
-                    // the explicit creation of a require() function can be removed.
-                    // This probably gets replaced in the future by a `import from with { type: 'json' }`
-                    // statement, which is currently (2023-12) experimental in node and not well supported in webpack.
-                    // https://nodejs.org/api/esm.html#json-modules
-                    multiple: [
-                        {
-                            search: 'import { createRequire } from \'module\';',
-                            replace: '',
-                        },
-                        {
-                            search: /(?:const|var) require = createRequire\(import.meta.url\);/,
-                            replace: '',
-                        },
-                    ],
-                },
-            });
+    },
+    nitro: {
+        rollupConfig: {
+            external: [
+                'canvas',
+                'sharp',
+            ],
         },
-        transpile: ['markdown-it'],
+        esbuild: {
+            options: esBuildOptions,
+        },
     },
-    env: {
-        ENV: process.env.ENV!,
-        BASE_URL: process.env.BASE_URL!,
-        HOME_URL: process.env.HOME_URL || 'https://pronouns.page',
-        PUBLIC_KEY: fs.readFileSync(`${__dirname}/keys/public.pem`).toString(),
-        BUCKET: `https://${process.env.AWS_S3_BUCKET}.s3-${process.env.AWS_REGION}.amazonaws.com`,
-        CLOUDFRONT: process.env.CLOUDFRONT!,
-        TURNSTILE_SITEKEY: process.env.TURNSTILE_SITEKEY!,
-        ALL_LOCALES_URLS: process.env.ALL_LOCALES_URLS,
-        LOGO: logo,
-        JSONS: JSON.stringify(jsons),
-        PLAUSIBLE_API_HOST: process.env.PLAUSIBLE_API_HOST!,
-        HEARTBEAT_LINK: process.env.HEARTBEAT_LINK!,
-        VERSION: version!,
-        SHOPIFY_STOREFRONT_TOKEN: process.env.SHOPIFY_STOREFRONT_TOKEN ?? '',
+    postcss: {
+        plugins: postCssPlugins,
     },
-    serverMiddleware: [
-        '~/server/no-ssr.ts',
-        '~/server/index.ts',
+    serverHandlers: [
+        {
+            route: '/api/**',
+            handler: '~/server/index.ts',
+        },
     ],
-    axios: {
-        baseURL: `${process.env.BASE_URL}/api`,
+    routeRules: {
+        '/api/connect/apple/callback': {
+            csurf: false,
+        },
+        '/api/sentry/tunnel': {
+            csurf: false,
+        },
     },
-    router: {
-        extendRoutes(routes, resolve) {
-            if (config.pronouns.enabled) {
-                routes.push({
-                    path: `/${encodeURIComponent(config.pronouns.route)}`,
-                    component: resolve(__dirname, 'routes/pronouns.vue'),
-                });
-            }
-
-            if (config.sources.enabled) {
-                routes.push({
-                    path: `/${encodeURIComponent(config.sources.route)}`,
-                    component: resolve(__dirname, 'routes/sources.vue'),
-                });
-            }
-
+    hooks: {
+        'pages:extend'(routes) {
             if (config.nouns.enabled) {
-                routes.push({
-                    path: `/${encodeURIComponent(config.nouns.route)}`,
-                    component: resolve(__dirname, 'routes/nouns.vue'),
-                });
                 for (const subroute of config.nouns.subroutes || []) {
                     routes.push({
                         path: `/${encodeURIComponent(subroute)}`,
-                        component: resolve(__dirname, `data/nouns/${subroute}.vue`),
+                        file: `~/data/nouns/${subroute}.vue`,
                     });
                 }
-                if (config.nouns.templates.enabled && config.nouns.templates.route) {
-                    routes.push({
-                        path: `/${encodeURIComponent(config.nouns.templates.route)}`,
-                        component: resolve(__dirname, 'routes/nounTemplates.vue'),
-                    });
-                }
-            }
-
-            if (config.inclusive.enabled) {
-                routes.push({
-                    path: `/${encodeURIComponent(config.inclusive.route)}`,
-                    component: resolve(__dirname, 'routes/inclusive.vue'),
-                });
-            }
-            if (config.terminology.enabled) {
-                routes.push({
-                    path: `/${encodeURIComponent(config.terminology.route)}`,
-                    component: resolve(__dirname, 'routes/terminology.vue'),
-                });
-            }
-
-            if (config.names.enabled) {
-                routes.push({
-                    path: `/${encodeURIComponent(config.names.route)}`,
-                    component: resolve(__dirname, 'routes/names.vue'),
-                });
-            }
-
-            if (config.faq.enabled) {
-                routes.push({
-                    path: `/${encodeURIComponent(config.faq.route)}`,
-                    component: resolve(__dirname, 'routes/faq.vue'),
-                });
-            }
-
-            if (config.links.enabled) {
-                routes.push({
-                    path: `/${encodeURIComponent(config.links.route)}`,
-                    component: resolve(__dirname, 'routes/links.vue'),
-                });
-                if (config.links.academicRoute) {
-                    routes.push({
-                        path: `/${encodeURIComponent(config.links.academicRoute)}`,
-                        component: resolve(__dirname, 'routes/academic.vue'),
-                    });
-                }
-                if (config.links.mediaRoute) {
-                    routes.push({
-                        path: `/${encodeURIComponent(config.links.mediaRoute)}`,
-                        component: resolve(__dirname, 'routes/media.vue'),
-                    });
-                }
-                if (config.links.translinguisticsRoute) {
-                    routes.push({
-                        path: `/${encodeURIComponent(config.links.translinguisticsRoute)}`,
-                        component: resolve(__dirname, 'routes/translinguistics.vue'),
-                    });
-                }
-            }
-
-            if (config.links.enabled && config.links.blog) {
-                routes.push({
-                    path: `/${encodeURIComponent(config.links.blogRoute)}`,
-                    component: resolve(__dirname, 'routes/blog.vue'),
-                    name: 'blog',
-                });
-                routes.push({
-                    path: `/${encodeURIComponent(config.links.blogRoute)}/:slug`,
-                    component: resolve(__dirname, 'routes/blogEntry.vue'),
-                    name: 'blogEntry',
-                });
-                if (config.blog && config.blog.shortcuts) {
-                    for (const shortcut in config.blog.shortcuts) {
-                        if (!config.blog.shortcuts.hasOwnProperty(shortcut)) {
-                            continue;
-                        }
-                        const slug = config.blog.shortcuts[shortcut];
-                        if ((config.blog.keepFullPath || []).includes(slug)) {
-                            continue;
-                        }
-                        routes.push({
-                            path: `/${encodeURIComponent(shortcut)}`,
-                            component: resolve(__dirname, 'routes/blogEntry.vue'),
-                            meta: { slug },
-                            name: `blogEntryShortcut:${shortcut}`,
-                        });
-                    }
-                }
-            }
-
-            if (config.links.zine && config.links.zine.enabled) {
-                routes.push({
-                    path: `/${encodeURIComponent(config.links.zine.route)}`,
-                    component: resolve(__dirname, 'routes/zine.vue'),
-                });
-            }
-
-            if (config.people.enabled) {
-                routes.push({
-                    path: `/${encodeURIComponent(config.people.route)}`,
-                    component: resolve(__dirname, 'routes/people.vue'),
-                });
-            }
-
-            if (config.english.enabled) {
-                routes.push({
-                    path: `/${encodeURIComponent(config.english.route)}`,
-                    component: resolve(__dirname, 'routes/english.vue'),
-                });
-            }
-
-            if (config.contact.enabled) {
-                routes.push({
-                    path: `/${encodeURIComponent(config.contact.route)}`,
-                    component: resolve(__dirname, 'routes/contact.vue'),
-                });
-
-                if (config.contact.team.enabled) {
-                    routes.push({
-                        path: `/${encodeURIComponent(config.contact.team.route)}`,
-                        component: resolve(__dirname, 'routes/team.vue'),
-                    });
-                }
-            }
-
-            if (config.census.enabled) {
-                routes.push({
-                    path: `/${encodeURIComponent(config.census.route)}`,
-                    component: resolve(__dirname, 'routes/census.vue'),
-                });
-                routes.push({
-                    path: `/${encodeURIComponent(config.census.route)}/admin`,
-                    component: resolve(__dirname, 'routes/censusModeration.vue'),
-                });
-            }
-
-            if (config.user.enabled) {
-                routes.push({
-                    path: `/${encodeURIComponent(config.user.route)}`,
-                    component: resolve(__dirname, 'routes/user.vue'),
-                });
-                routes.push({
-                    path: `/${encodeURIComponent(config.user.termsRoute)}`,
-                    component: resolve(__dirname, 'routes/terms.vue'),
-                });
-                routes.push({
-                    path: `/${encodeURIComponent(config.user.privacyRoute)}`,
-                    component: resolve(__dirname, 'routes/privacy.vue'),
-                });
-            }
-            routes.push({ path: '/license', component: resolve(__dirname, 'routes/license.vue') });
-            routes.push({ path: '/design', component: resolve(__dirname, 'routes/design.vue') });
-
-            routes.push({ path: '/admin', component: resolve(__dirname, 'routes/admin.vue') });
-
-            routes.push({ path: '/admin/users', component: resolve(__dirname, 'routes/adminUsers.vue') });
-            routes.push({ path: '/admin/profiles', component: resolve(__dirname, 'routes/adminProfiles.vue') });
-            routes.push({
-                path: '/admin/audit-log/:username/:id',
-                component: resolve(__dirname, 'routes/adminAuditLog.vue'),
-            });
-
-            routes.push({
-                path: '/admin/timesheets',
-                component: resolve(__dirname, 'routes/adminTimesheets.vue'),
-            });
-            routes.push({
-                path: '/admin/timesheets/overview',
-                component: resolve(__dirname, 'routes/adminTimesheetsOverview.vue'),
-            });
-
-            routes.push({
-                path: '/admin/moderation',
-                component: resolve(__dirname, 'routes/adminModeration.vue'),
-            });
-            routes.push({
-                path: '/admin/abuse-reports',
-                component: resolve(__dirname, 'routes/adminAbuseReports.vue'),
-            });
-            routes.push({
-                path: '/admin/pending-bans',
-                component: resolve(__dirname, 'routes/adminPendingBans.vue'),
-            });
-
-            routes.push({
-                path: '/admin/translations/missing',
-                component: resolve(__dirname, 'routes/adminTranslationsMissing.vue'),
-            });
-            routes.push({
-                path: '/admin/translations/awaiting',
-                component: resolve(__dirname, 'routes/adminTranslationsAwaiting.vue'),
-            });
-
-            if (config.profile.enabled) {
-                routes.push({ path: '/u/*', component: resolve(__dirname, 'routes/profile.vue') });
-                routes.push({ path: '/@*', component: resolve(__dirname, 'routes/profile.vue') });
-                routes.push({ path: '/card/@*', component: resolve(__dirname, 'routes/profileCard.vue') });
-                if (config.profile.editorEnabled) {
-                    routes.push({ path: '/editor', component: resolve(__dirname, 'routes/profileEditor.vue') });
-                }
-            }
-
-            if (config.pronouns.enabled) {
-                for (const prefix of [...config.pronouns?.sentence?.prefixes || [], config.pronouns?.prefix || '']) {
-                    routes.push({
-                        path: `${prefix}/${encodeURIComponent(config.pronouns.any)}`,
-                        component: resolve(__dirname, 'routes/any.vue'),
-                    });
-                    routes.push({
-                        path: `${prefix}/${encodeURIComponent(config.pronouns.any)}::group`,
-                        component: resolve(__dirname, 'routes/any.vue'),
-                    });
-                    if (config.pronouns.null && config.pronouns.null.routes) {
-                        for (const route of config.pronouns.null.routes) {
-                            routes.push({
-                                path: `${prefix}/${encodeURIComponent(route)}`,
-                                component: resolve(__dirname, 'routes/avoiding.vue'),
-                            });
-                        }
-                    }
-                    if (config.pronouns.mirror) {
-                        routes.push({
-                            path: `${prefix}/${encodeURIComponent(config.pronouns.mirror.route)}`,
-                            component: resolve(__dirname, 'routes/mirror.vue'),
-                        });
-                    }
-                }
-            }
-
-            if (config.calendar && config.calendar.enabled) {
-                routes.push({
-                    path: `/${encodeURIComponent(config.calendar.route)}`,
-                    component: resolve(__dirname, 'routes/calendar.vue'),
-                });
-                routes.push({
-                    path: `/${encodeURIComponent(config.calendar.route)}/:year(\\d\\d\\d\\d)`,
-                    component: resolve(__dirname, 'routes/calendar.vue'),
-                });
-                routes.push({
-                    path: `/${encodeURIComponent(config.calendar.route)}/:year(\\d\\d\\d\\d)-:month(\\d\\d)-:day(\\d\\d)`,
-                    component: resolve(__dirname, 'routes/calendarDay.vue'),
-                });
-            }
-
-            if (config.workshops && config.workshops.enabled) {
-                routes.push({
-                    path: `/${encodeURIComponent(config.workshops.route)}`,
-                    component: resolve(__dirname, 'routes/workshops.vue'),
-                });
-            }
-
-            if (config.api !== null) {
-                routes.push({ path: '/api', component: resolve(__dirname, 'routes/api.vue') });
-            }
-
-            routes.push({ name: 'all', path: '*', component: resolve(__dirname, 'routes/pronoun.vue') });
-        },
-        middleware: 'atom',
-    },
-    hooks: {
-        render: {
-            errorMiddleware(app) {
-                app.use((err: Error, req: IncomingMessage, res: ServerResponse, next: (err?: unknown) => void) => {
-                    if (err) {
-                        console.error(formatError(err, req));
-                    }
-                    next(err);
-                });
-            },
-        },
-        listen(_server, { port }) {
-            if (version) {
-                process.stderr.write(`[${new Date().toISOString()}] ` +
-                    `Listening on port ${port} with version ${version}\n`);
             }
         },
     },
-    loadingIndicator: {
-        name: 'views/loading.html',
-    },
-};
-
-export default nuxtConfig;
+    // effectively disabling the feature, see: https://nuxt.com/docs/api/nuxt-config#ignoreprefix
+    ignorePrefix: 'IGNORE',
+});

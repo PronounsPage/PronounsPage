@@ -100,10 +100,13 @@
 <script>
 import jwt from 'jsonwebtoken';
 import { socialProviders } from '../src/socialProviders.ts';
+import useDialogue from '../composables/useDialogue.ts';
 
 export default {
     data() {
         return {
+            dialogue: useDialogue(),
+
             token: null,
             usernameOrEmail: '',
             code: '',
@@ -125,10 +128,10 @@ export default {
 
             this.$setToken(this.token);
 
-            return jwt.verify(this.token, process.env.PUBLIC_KEY, {
+            return jwt.verify(this.token, this.$config.public.publicKey, {
                 algorithm: 'RS256',
-                audience: this.$base,
-                issuer: this.$base,
+                audience: this.$config.public.baseUrl,
+                issuer: this.$config.public.baseUrl,
             });
         },
         canInit() {
@@ -142,7 +145,7 @@ export default {
             }
             this.saving = true;
             try {
-                await this.post('/user/init', {
+                await this.post('/api/user/init', {
                     usernameOrEmail: this.usernameOrEmail,
                     captchaToken: this.captchaToken,
                 });
@@ -156,7 +159,7 @@ export default {
             }
             this.saving = true;
             try {
-                await this.post('/user/validate', {
+                await this.post('/api/user/validate', {
                     code: this.code,
                 }, {
                     headers: {
@@ -170,7 +173,7 @@ export default {
         async post(url, data, options = {}) {
             this.error = '';
 
-            const response = await this.$post(url, data, options);
+            const response = await this.dialogue.postWithAlertOnError(url, data, options);
 
             this.usernameOrEmail = '';
             this.code = '';

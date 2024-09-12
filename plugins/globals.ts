@@ -1,5 +1,5 @@
-import Vue from 'vue';
-import type { Plugin } from '@nuxt/types';
+import { defineNuxtPlugin, useCookie, useRouter } from 'nuxt/app';
+import type { Pinia } from 'pinia';
 import { Translator } from '../src/translator.ts';
 import { buildDict } from '../src/helpers.ts';
 import { DateTime, Settings } from 'luxon';
@@ -7,11 +7,12 @@ import { decodeTime } from 'ulid';
 import type { Pronoun } from '../src/classes.ts';
 import type { LocaleDescription } from '../locale/locales.ts';
 
+import config from '../data/config.suml';
 import translations from '../data/translations.suml';
 import baseTranslations from '../locale/_base/translations.suml';
 import { LoadScriptError } from '../src/errors.ts';
-import type { Config } from '../locale/config.ts';
 import buildLocaleList from '../src/buildLocaleList.ts';
+import { useMainStore } from '../store/index.ts';
 
 declare global {
     interface Window {
@@ -19,36 +20,40 @@ declare global {
     }
 }
 
-declare module '@nuxt/types/config/runtime' {
-    interface NuxtRuntimeConfig extends Config { }
-}
-
-declare module 'vue/types/vue' {
-    interface Vue {
-        $eventHub: Vue;
-        $base: string;
+declare module '#app' {
+    interface NuxtApp {
         $translator: Translator;
         $t(key: string, params?: Record<string, string>, warn?: boolean): string;
         $te(key: string, fallback?: boolean): boolean;
         $translateForPronoun(str: string, pronoun: Pronoun | null): string;
         $locales: Record<string, LocaleDescription>;
-        $loadScript(name: string, src: string, nonce?: string): Promise<unknown>;
-        $loadStylesheet(name: string, src: string): Promise<unknown>;
+        $loadScript(name: string, src: string, nonce?: string): Promise<void>;
+        $loadStylesheet(name: string, src: string): Promise<void>;
         $datetime(timestamp: number): string;
         $date(timestamp: number): string;
         $ulidTime(ulid: string): number;
     }
 }
 
-const plugin: Plugin = ({ app, store }, inject) => {
-    inject('eventHub', new Vue());
+declare module 'vue' {
+    interface ComponentCustomProperties {
+        $translator: Translator;
+        $t(key: string, params?: Record<string, string>, warn?: boolean): string;
+        $te(key: string, fallback?: boolean): boolean;
+        $translateForPronoun(str: string, pronoun: Pronoun | null): string;
+        $locales: Record<string, LocaleDescription>;
+        $loadScript(name: string, src: string, nonce?: string): Promise<void>;
+        $loadStylesheet(name: string, src: string): Promise<void>;
+        $datetime(timestamp: number): string;
+        $date(timestamp: number): string;
+        $ulidTime(ulid: string): number;
+    }
+}
 
-    inject('base', process.env.BASE_URL);
-
-    const translator = new Translator(translations, baseTranslations, app.$config);
-    inject('translator', translator);
-    inject('t', (key: string, params = {}, warn = false): string => translator.translate(key, params, warn));
-    inject('te', (key: string, fallback = false): boolean => {
+export default defineNuxtPlugin((nuxtApp) => {
+    const translator = new Translator(translations, baseTranslations, config);
+    const t = (key: string, params = {}, warn = false): string => translator.translate(key, params, warn);
+    const te = (key: string, fallback = false): boolean => {
         if (translator.has(key)) {
             return true;
         }
@@ -56,31 +61,35 @@ const plugin: Plugin = ({ app, store }, inject) => {
             return true;
         }
         return false;
-    });
-    inject('translateForPronoun', (str: string, pronoun: Pronoun | null): string => {
+    };
+    const translateForPronoun = (str: string, pronoun: Pronoun | null): string => {
         let translation = translator.translate(`flags.${str.replace(/ /g, '_').replace(/'/g, '*')}`, {}, false) || str;
         if (pronoun) {
             translation = pronoun.format(translation);
         }
         return translation;
-    });
+    };
 
-    inject('locales', buildDict(function* () {
-        const locales = buildLocaleList(app.$config.locale);
-        if (app.$config.locale !== '_') {
-            yield [app.$config.locale, locales[app.$config.locale]];
+    const locales = buildDict(function* () {
+        const locales = buildLocaleList(config.locale);
+        if (config.locale !== '_') {
+            yield [config.locale, locales[config.locale]];
         }
         for (const [locale, localeDescription] of Object.entries(locales)) {
-            if (locale !== app.$config.locale) {
+            if (locale !== config.locale) {
                 yield [locale, localeDescription];
             }
         }
-    }));
+    });
 
-    store.commit('setSpelling', app.$cookies.get('spelling'));
-    store.commit('restoreTranslations', app.$cookies.get('translations'));
-    if (app.$cookies.get('translationModeVisible')) {
-        store.commit('showTranslationMode');
+    const store = useMainStore(nuxtApp.$pinia as Pinia);
+    const spellingCookie = useCookie('spelling');
+    store.setSpelling(spellingCookie.value ?? null);
+    const translationsCookie = useCookie<Record<string, string>>('translations');
+    store.restoreTranslations(translationsCookie.value);
+    const translationModeVisibleCookie = useCookie('translationModeVisible');
+    if (translationModeVisibleCookie.value) {
+        store.showTranslationMode();
     }
 
     const awaitLoadedClass = (node: Element): Promise<void> => {
@@ -103,7 +112,7 @@ const plugin: Plugin = ({ app, store }, inject) => {
         });
     };
 
-    inject('loadScript', (name: string, src: string, nonce: string | undefined = undefined): Promise<void> => {
+    const loadScript = (name: string, src: string, nonce: string | undefined = undefined): Promise<void> => {
         if (!process.client) {
             return new Promise((resolve) => {
                 resolve();
@@ -133,9 +142,9 @@ const plugin: Plugin = ({ app, store }, inject) => {
             });
             document.body.appendChild(script);
         });
-    });
+    };
 
-    inject('loadStylesheet', (name: string, src: string): Promise<void> => {
+    const loadStylesheet = (name: string, src: string): Promise<void> => {
         if (!process.client) {
             return new Promise((resolve) => {
                 resolve();
@@ -163,34 +172,48 @@ const plugin: Plugin = ({ app, store }, inject) => {
             });
             document.body.appendChild(link);
         });
-    });
+    };
 
     try {
-        Settings.defaultLocale = app.$config.intlLocale || app.$config.locale;
+        Settings.defaultLocale = config.intlLocale || config.locale;
         DateTime.now().toFormat('y-MM-dd HH:mm'); // test if locale is supported by luxon
     } catch {
         Settings.defaultLocale = 'en';
     }
 
-    inject('datetime', (timestamp: number): string => {
+    const datetime = (timestamp: number): string => {
         const dt = DateTime.fromSeconds(timestamp);
         return dt.toFormat('y-MM-dd HH:mm');
-    });
+    };
 
-    inject('date', (timestamp: number): string => {
+    const date = (timestamp: number): string => {
         const dt = DateTime.fromSeconds(timestamp);
         return dt.toFormat('y-MM-dd');
-    });
+    };
 
-    inject('ulidTime', (ulid: string): number => {
+    const ulidTime = (ulid: string): number => {
         return decodeTime(ulid) / 1000;
-    });
+    };
 
-    app.router?.afterEach(() => {
+    const router = useRouter();
+    router.afterEach(() => {
         if (typeof window !== 'undefined' && window.fusetag && window.fusetag.pageInit) {
             window.fusetag.pageInit();
         }
     });
-};
 
-export default plugin;
+    return {
+        provide: {
+            translator,
+            t,
+            te,
+            translateForPronoun,
+            locales,
+            loadScript,
+            loadStylesheet,
+            datetime,
+            date,
+            ulidTime,
+        },
+    };
+});

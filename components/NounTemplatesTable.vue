@@ -31,12 +31,12 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import { genders, gendersWithNumerus } from '../src/classes.ts';
 import type { MinimalNoun } from '../src/classes.ts';
 import { nounTemplates } from '../src/data.ts';
 
-export default Vue.extend({
+export default defineComponent({
     props: {
         templateBase: { default: '', type: String },
         filter: { default: '', type: String },

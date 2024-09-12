@@ -11,21 +11,31 @@
 </template>
 
 <script>
-import { mapState } from 'vuex';
+import { mapState } from 'pinia';
 import { sessionCookieSetting } from '../src/cookieSettings.ts';
+import useDialogue from '../composables/useDialogue.ts';
+import { useMainStore } from '../store/index.ts';
 
 export default {
     props: {
         params: {},
         icon: {},
     },
+    setup() {
+        const translationsCookie = useCookie('translations', sessionCookieSetting);
+        return {
+            store: useMainStore(),
+            dialogue: useDialogue(),
+            translationsCookie,
+        };
+    },
     data() {
         return {
-            key: (this.$slots.default[0].text || '').trim(),
+            key: (this.$slots.default()[0].children || '').trim(),
         };
     },
     computed: {
-        ...mapState([
+        ...mapState(useMainStore, [
             'translationMode',
             'translationChanges',
         ]),
@@ -49,7 +59,7 @@ export default {
 
             const base = this.$translator.get(this.key, false, true);
 
-            const newValue = await this.$editor(
+            const newValue = await this.dialogue.editor(
                 this.modified
                     ? this.translationChanges[this.key]
                     : this.$translator.get(this.key),
@@ -69,8 +79,8 @@ export default {
             );
 
             if (newValue !== undefined) {
-                this.$store.commit('translate', { translator: this.$translator, key: this.key, newValue });
-                this.$cookies.set('translations', this.$store.state.translationChanges, sessionCookieSetting);
+                this.store.translate({ translator: this.$translator, key: this.key, newValue });
+                this.translationsCookie = this.store.translationChanges;
             }
         },
     },

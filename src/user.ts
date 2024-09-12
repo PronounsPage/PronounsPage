@@ -22,3 +22,8 @@ export interface User {
     code?: null;
     codeKey?: string | null;
 }
+
+export interface Account {
+    token: string;
+    account: User;
+}

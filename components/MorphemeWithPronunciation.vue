@@ -24,13 +24,13 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
 import { Pronoun } from '../src/classes.ts';
 import { examples } from '../src/data.ts';
 import type { Example } from '../src/classes.ts';
 
-export default Vue.extend({
+export default defineComponent({
     props: {
         pronoun: { required: true, type: Pronoun },
         morpheme: { required: true, type: String },
@@ -41,11 +41,11 @@ export default Vue.extend({
         append: { default: '', type: String },
         appendPr: { default: '', type: String },
         highlightsMorphemes: {
-            default() {
-                if (this.morpheme.startsWith('\'')) {
-                    return new Set([this.morpheme.substring(1)]);
+            default(props: { morpheme: string }) {
+                if (props.morpheme.startsWith('\'')) {
+                    return new Set([props.morpheme.substring(1)]);
                 }
-                return new Set([this.morpheme]);
+                return new Set([props.morpheme]);
             },
             type: Set as PropType<Set<string>>,
         },

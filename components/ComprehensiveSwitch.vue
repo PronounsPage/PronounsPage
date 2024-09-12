@@ -1,14 +1,14 @@
 <template>
-    <div v-if="$config.pronouns.comprehensive" class="btn-group" role="group">
+    <div v-if="config.pronouns.comprehensive" class="btn-group" role="group">
         <button
-            :class="['btn btn-sm', !value ? 'btn-primary' : 'btn-outline-primary']"
-            @click="$emit('input', false)"
+            :class="['btn btn-sm', !modelValue ? 'btn-primary' : 'btn-outline-primary']"
+            @click="$emit('update:modelValue', false)"
         >
             <T>pronouns.comprehensive.simple</T>
         </button>
         <button
-            :class="['btn btn-sm', value ? 'btn-primary' : 'btn-outline-primary']"
-            @click="$emit('input', true)"
+            :class="['btn btn-sm', modelValue ? 'btn-primary' : 'btn-outline-primary']"
+            @click="$emit('update:modelValue', true)"
         >
             <T>pronouns.comprehensive.comprehensive</T>
         </button>
@@ -16,11 +16,18 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
+import useConfig from '../composables/useConfig.ts';
 
-export default Vue.extend({
+export default defineComponent({
     props: {
-        value: { default: false, type: Boolean },
+        modelValue: { default: false, type: Boolean },
+    },
+    emits: ['update:modelValue'],
+    setup() {
+        return {
+            config: useConfig(),
+        };
     },
 });
 </script>
