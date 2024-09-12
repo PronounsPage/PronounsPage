@@ -22,6 +22,8 @@ export interface HeadParams {
     keywords?: MaybeRef<string[]>;
 }
 
+const DESCRIPTION_MAX_WORDCOUNT = 24;
+
 export default (
     { title, description, banner, noindex = false, keywords }: HeadParams,
     translator: Translator,
@@ -51,8 +53,11 @@ export default (
             return defaultSeo.description;
         }
         descriptionUnwrapped = clearLinkedText(descriptionUnwrapped);
-        descriptionUnwrapped = `${descriptionUnwrapped.split(' ').slice(0, 24)
-            .join(' ')}…`;
+        const words = descriptionUnwrapped.split(' ');
+        if (words.length > DESCRIPTION_MAX_WORDCOUNT) {
+            descriptionUnwrapped = `${words.slice(0, DESCRIPTION_MAX_WORDCOUNT)
+                .join(' ')}…`;
+        }
         return descriptionUnwrapped;
     };
     seo.description = seoDescription;
