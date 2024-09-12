@@ -1,7 +1,12 @@
 import { Router } from 'express';
 import { rootDir } from '../paths.ts';
+import { reactionOptions } from '~/src/blog/reactions.ts';
 import { handleErrorAsync } from '../../src/helpers.ts';
 import fs from 'fs';
+import SQL from 'sql-template-strings';
+import { ulid } from 'ulid';
+import type { Database } from '~/server/db.ts';
+import type { UserRow } from '~/server/express/user.ts';
 import { caches } from '../../src/cache.ts';
 
 export interface Post {
@@ -117,6 +122,52 @@ router.get('/blog', handleErrorAsync(async (req, res) => {
 
         return true;
     }));
+}));
+
+export interface BlogReactions {
+    total: Record<string, number>;
+    user?: string[];
+}
+
+const getReactions = async (db: Database, slug: string, userId: UserRow['id'] | undefined): Promise<BlogReactions> => {
+    const totalReactions = await db.all<{ c: number, emoji: string }>(SQL`SELECT COUNT(*) as c, emoji
+        FROM blog_reactions
+        WHERE locale = ${global.config.locale} AND slug = ${slug}
+        GROUP BY emoji`);
+
+    const reactions: BlogReactions = {
+        total: Object.fromEntries(totalReactions.map((row) => [row.emoji, row.c])),
+    };
+
+    if (userId !== undefined) {
+        const userReactions = await db.all<{ emoji: string }>(SQL`SELECT emoji FROM blog_reactions
+            WHERE locale = ${global.config.locale} AND slug = ${slug} AND user_id = ${userId}`);
+        reactions.user = userReactions.map((row) => row.emoji);
+    }
+
+    return reactions;
+};
+
+router.get('/blog/:slug/reactions', handleErrorAsync(async (req, res) => {
+    return res.json(await getReactions(req.db, req.params.slug, req.user?.id));
+}));
+
+router.post('/blog/:slug/reactions', handleErrorAsync(async (req, res) => {
+    if (!req.user) {
+        return res.status(401).json({ error: 'Unauthorised' });
+    }
+    const emoji = req.body.emoji;
+    if (!reactionOptions.includes(emoji)) {
+        return res.status(400).json({ error: 'Invalid emoji' });
+    }
+    const slug = req.params.slug;
+    await req.db.get(SQL`DELETE FROM blog_reactions
+       WHERE locale = ${global.config.locale} AND slug = ${slug} AND user_id = ${req.user.id} AND emoji = ${emoji}`);
+    if (req.body.reaction) {
+        await req.db.get(SQL`INSERT INTO blog_reactions (id, locale, slug, emoji, user_id)
+            VALUES (${ulid()}, ${global.config.locale}, ${slug}, ${emoji}, ${req.user.id})`);
+    }
+    return res.json(await getReactions(req.db, slug, req.user.id));
 }));
 
 export default router;

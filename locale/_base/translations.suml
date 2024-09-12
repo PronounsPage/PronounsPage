@@ -445,6 +445,7 @@ links:
     blog: 'Blog'
     blogLatest: 'Latest blog entries'
     blogFeed: 'Feed'
+    blogReact: 'React'
     mediaShort: 'Media'
     media: 'Pronouns.page in the media'
 
