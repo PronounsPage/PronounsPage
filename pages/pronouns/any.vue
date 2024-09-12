@@ -107,7 +107,7 @@ export default {
         }
         useSimpleHead({
             title: `${translator.translate('pronouns.intro')}: ${short}`.trim(),
-            banner: `api/banner/${translator.translate('pronouns.any.short')}.png`,
+            banner: `api/banner${route.path.replace(/\/$/, '')}.png`,
         }, translator);
         return {
             config,

@@ -26,7 +26,7 @@ export default defineComponent({
             text = safeInlineMarkdown(text);
         }
 
-        return h('span', { innerHTML: this.handleSpelling(text) });
+        return h('span', { ...this.$attrs, innerHTML: this.handleSpelling(text) });
     },
 });
 </script>

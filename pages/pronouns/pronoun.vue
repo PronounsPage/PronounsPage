@@ -172,7 +172,7 @@ export default {
             }, translator);
         }
 
-        const { data: sources } = useFetch('/api/sources');
+        const { data: sources } = useFetch('/api/sources', { lazy: true });
 
         return {
             config,

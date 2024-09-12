@@ -48,11 +48,14 @@ export default defineComponent({
     async setup() {
         const runtimeConfig = useRuntimeConfig();
 
-        const { data: stats } = await useFetch<{ overall: { users: number } }>('/api/admin/stats-public');
+        const { data: stats } = await useFetch<{ overall: { users: number } }>(
+            '/api/admin/stats-public',
+            { lazy: true },
+        );
 
         return {
+            stats,
             selectedDay: storeToRefs(useMainStore()).selectedDay,
-            celebrate1M: stats.value && stats.value.overall.users >= 1_000_000 && stats.value.overall.users < 1_005_000,
             calendar: buildCalendar(runtimeConfig.public.baseUrl),
         };
     },
@@ -66,6 +69,9 @@ export default defineComponent({
     computed: {
         $tRefs(): Refs {
             return this.$refs as unknown as Refs;
+        },
+        celebrate1M(): boolean {
+            return this.stats !== null && this.stats.overall.users >= 1_000_000 && this.stats.overall.users < 1_005_000;
         },
     },
     watch: {

@@ -52,7 +52,7 @@ export default defineComponent({
     },
     setup() {
         const { convertName } = useSpelling();
-        const { data: authors } = useFetch<ContactAuthor[]>('/api/admin/list/footer');
+        const { data: authors } = useFetch<ContactAuthor[]>('/api/admin/list/footer', { lazy: true });
         return {
             config: useConfig(),
             convertName,

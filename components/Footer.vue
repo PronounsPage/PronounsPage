@@ -201,7 +201,7 @@ import { useMainStore } from '../store/index.ts';
 export default {
     setup() {
         const translationModeVisibleCookie = useCookie('translationModeVisible', sessionCookieSetting);
-        const versionBackend = useFetch('/api/version', { server: false });
+        const versionBackend = useFetch('/api/version', { server: false, lazy: true });
         return {
             config: useConfig(),
             store: useMainStore(),

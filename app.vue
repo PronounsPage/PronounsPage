@@ -2,15 +2,13 @@
 import { useNuxtApp, useRuntimeConfig } from 'nuxt/app';
 import { useHead, useSeoMeta } from '@unhead/vue';
 import useConfig from '~/composables/useConfig.ts';
+import { getDefaultSeo } from '~/composables/useSimpleHead.ts';
 
 const { $translator: translator } = useNuxtApp();
 const runtimeConfig = useRuntimeConfig();
 const config = useConfig();
 
-const title = translator.translate('title');
-const description = translator.translate('description');
-const keywords = (translator.translate<string[]>('seo.keywords') || []).join(', ');
-const banner = `${runtimeConfig.public.baseUrl}/api/banner/zaimki.png`;
+const defaultSeo = getDefaultSeo(translator, runtimeConfig);
 const colour = '#C71585';
 
 useHead({
@@ -26,25 +24,25 @@ useHead({
 });
 
 useSeoMeta({
-    title,
+    title: defaultSeo.title,
     charset: 'utf-8',
-    description,
-    keywords,
+    description: defaultSeo.description,
+    keywords: defaultSeo.keywords,
     viewport: 'width=device-width, initial-scale=1',
-    appleMobileWebAppTitle: title,
+    appleMobileWebAppTitle: defaultSeo.title,
     themeColor: colour,
 
     ogType: 'article',
-    ogTitle: title,
-    ogDescription: description,
-    ogSiteName: title,
-    ogImage: banner,
+    ogTitle: defaultSeo.title,
+    ogDescription: defaultSeo.description,
+    ogSiteName: defaultSeo.title,
+    ogImage: defaultSeo.banner,
 
     twitterCard: 'summary_large_image',
-    twitterTitle: title,
-    twitterDescription: description,
+    twitterTitle: defaultSeo.title,
+    twitterDescription: defaultSeo.description,
     twitterSite: runtimeConfig.public.baseUrl,
-    twitterImage: banner,
+    twitterImage: defaultSeo.banner,
 });
 </script>
 

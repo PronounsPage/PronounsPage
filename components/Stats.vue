@@ -71,7 +71,7 @@
 <script>
 export default {
     setup() {
-        const { data: stats } = useFetch('/api/admin/stats-public');
+        const { data: stats } = useFetch('/api/admin/stats-public', { lazy: true });
         return {
             stats,
         };

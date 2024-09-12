@@ -1,14 +1,12 @@
 <template>
-    <div>
-        <div ref="svg" :class="border ? 'border' : ''" v-html="svg"></div>
-        <button v-if="download && svg" class="btn btn-outline-primary btn-sm m-3" :disabled="generating" @click.prevent="generateDownload">
-            <Spinner v-if="generating" />
-            <template v-else>
-                <Icon v="download" />
-                <T>user.qr.download</T>
-            </template>
-        </button>
-    </div>
+    <div ref="svg" :class="border ? 'border' : ''" v-bind="$attrs" v-html="svg"></div>
+    <button v-if="download && svg" class="btn btn-outline-primary btn-sm m-3" :disabled="generating" @click.prevent="generateDownload">
+        <Spinner v-if="generating" />
+        <template v-else>
+            <Icon v="download" />
+            <T>user.qr.download</T>
+        </template>
+    </button>
 </template>
 
 <script>

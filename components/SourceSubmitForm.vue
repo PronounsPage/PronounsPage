@@ -207,7 +207,7 @@ interface Data {
 export default defineComponent({
     async setup() {
         const dialogue = useDialogue();
-        const { data: keys } = await useFetch('/api/sources/keys');
+        const { data: keys } = await useFetch('/api/sources/keys', { lazy: true, default: () => [] });
 
         return {
             config: useConfig(),

@@ -26,7 +26,7 @@ export default defineComponent({
             text = escapeHtml(text);
         }
         if (!text) {
-            return h('span');
+            return h('span', this.$attrs);
         }
 
         let isLink = false;
@@ -40,10 +40,10 @@ export default defineComponent({
                 return h(Icon, { v: buffer });
             }
 
-            const bufferNode = h('span', { innerHTML: this.handleSpelling(buffer) });
+            const attrs = { ...this.$attrs, innerHTML: this.handleSpelling(buffer) };
 
             if (!isLink) {
-                return bufferNode;
+                return h('span', attrs);
             }
 
             linkBuffer = linkBuffer.replace(/≡/g, '='); // meh workaround, i know…
@@ -59,23 +59,17 @@ export default defineComponent({
             ) {
                 return h(
                     'a',
-                    { href: linkBuffer, target: '_blank', rel: 'noopener' },
-                    [bufferNode],
+                    { ...attrs, href: linkBuffer, target: '_blank', rel: 'noopener' },
                 );
             }
 
             if (linkBuffer.indexOf('#') === 0) {
-                return h(
-                    'a',
-                    { href: linkBuffer },
-                    [bufferNode],
-                );
+                return h('a', { ...attrs, href: linkBuffer });
             }
 
             return h(
                 NuxtLink,
-                { to: linkBuffer || `/${this.config.nouns.route}#${this.handleSpelling(buffer)}` },
-                () => [bufferNode],
+                { ...attrs, to: linkBuffer || `/${this.config.nouns.route}#${this.handleSpelling(buffer)}` },
             );
         };
         const addChild = (): void => {
@@ -127,7 +121,7 @@ export default defineComponent({
         }
         addChild();
 
-        return h('span', children);
+        return children;
     },
 });
 </script>
