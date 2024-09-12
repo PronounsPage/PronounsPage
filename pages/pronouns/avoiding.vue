@@ -35,11 +35,13 @@ export default {
         });
 
         const { $translator: translator } = useNuxtApp();
+        const route = useRoute();
         const config = useConfig();
 
         useSimpleHead({
             title: config.pronouns.null.description,
             description: config.pronouns.null.history,
+            banner: `api/banner${route.path.replace(/\/$/, '')}.png`,
         }, translator);
 
         return {

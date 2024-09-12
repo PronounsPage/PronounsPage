@@ -36,10 +36,12 @@ export default {
         });
 
         const { $translator: translator } = useNuxtApp();
+        const route = useRoute();
         const config = useConfig();
         useSimpleHead({
             title: config.pronouns.mirror.name,
             description: config.pronouns.mirror.description,
+            banner: `api/banner${route.path.replace(/\/$/, '')}.png`,
         }, translator);
         return {
             config,
