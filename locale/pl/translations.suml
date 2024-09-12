@@ -2180,6 +2180,7 @@ flags:
     Trigender: 'Tripłciow{adjective_n}' # Trójpłciow{adjective_n}
     Trixic: 'Triksyjs{adjective_n_k}'
     Two_Spirit: 'Dwie dusze'
+    Unlabeled: 'Bez eytkiety'
     Xenogender: 'Ksenopłciow{adjective_n}'
 
 calendar:

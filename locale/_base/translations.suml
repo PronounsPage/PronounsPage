@@ -1308,6 +1308,7 @@ flags:
     Trigender: 'Trigender'
     Trixic: 'Trixic'
     Two_Spirit: 'Two Spirit'
+    Unlabeled: 'Unlabeled'
     Xenogender: 'Xenogender'
 
 flags_alt:
@@ -1338,7 +1339,7 @@ flags_alt:
         A rectangular flag with five equal-width horizontal stripes: light pink, magenta, purple, blue, teal
     _red-ribbon: 'A red ribbon'
     _sex-work: 'An open red umbrella'
-    _Unlabelled: >
+    Unlabeled: >
         A rectangular flag with four equal-width horizontal stripes: light green, white, light blue, light orange
     _yellow-ribbon: 'A yellow ribbon'
     _zaimki: 'Logo of pronouns.page: two stylised letters “P”, first one rotated by 180°'

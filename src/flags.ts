@@ -116,6 +116,7 @@ export const flags: Record<string, Flag> = {
     Trixic: { display: 'Trixic' },
     'Two Spirit': { display: 'Two Spirit' },
     'Two Spirit_': { display: 'Two Spirit' },
+    Unlabeled: { display: 'Unlabeled' },
     Xenogender: { display: 'Xenogender' },
 };
 

@@ -1244,7 +1244,7 @@ flags_alt:
         verde azulado.
     _red-ribbon: 'Un listón rojo'
     _sex-work: 'Un paraguas rojo abierto'
-    _Unlabelled: >
+    Unlabeled: >
         Una bandera rectangular con cuatro franjas horizontales del mismo ancho: Verde claro, blanco, azul claro, naranja
         claro
     _yellow-ribbon: 'Un listón amarillo'
