@@ -1114,6 +1114,7 @@ flags:
     Trigender: 'Dreigeschlechtig'
     Trixic: 'Trixisch'
     Two_Spirit: 'Two-Spirit'
+    Unlabeled: 'kein Label'
     Xenogender: 'Xenogeschlechtlich'
 
 flags_alt:
@@ -1631,7 +1632,7 @@ calendar:
         aromantic_visibility_day: '{https://aromanticvisibilityday.org/=Aromantischer Sichtbarkeitstag}'
         aromantic_spectrum_visibility_day: '{https://aromanticspectrumday.net/=Tag des aromantischen Spektrums}'
         nonmonogamy_visibility_day: '{https://www.dayofvisibility.com/=Nicht-Monogamer Sichtbarkeitstag}'
-    banner: 'Heute feiern wir'
+    banner: 'Heute feiern / gedenken wir'
     celebrating_custom: 'wird gefeiert'
     celebrating_day: 'wird gefeiert am'
     celebrating_week: 'wird gefeiert am'
@@ -1652,3 +1653,14 @@ supportBanner:
         Erfahre mehr, wie du unschuldigen Betroffenen {https://supportukrainenow.org/new-de=in der Ukraine},
         {https://www.humanrightscareers.com/issues/charities-helping-civilians-in-palestine/=in Gaza}
         und {https://www.uno-fluechtlingshilfe.de/spenden-helfen/online-spenden=in anderen militärischen Konfliktregionen} helfen kannst.
+
+form:
+    persistent:
+        present:
+            question: >
+                Du hast ungespeicherte Änderungen.
+                Ein Entwurf wurde um %time% auf deinem Gerät gespeichert.
+                Möchtest du diesen wiederherstellen?
+            load: 'Entwurf wiederherstellen'
+            abandon: 'Entwurf verwerfen'
+        saved: 'Entwurf wurde um %time% auf deinem Gerät gespeichert'
