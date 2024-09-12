@@ -1,10 +1,18 @@
 import { useRuntimeConfig } from 'nuxt/app';
+import type { RuntimeConfig } from 'nuxt/schema';
 import { unref } from 'vue';
 import { useSeoMeta } from '@unhead/vue';
 import type { MaybeRef } from 'vue';
 import type { UseSeoMetaInput } from '@unhead/vue';
 import { clearLinkedText } from '../src/helpers.ts';
 import type { Translator } from '../src/translator';
+
+export const getDefaultSeo = (translator: Translator, runtimeConfig: RuntimeConfig) => ({
+    title: translator.translate('title'),
+    description: translator.translate('description'),
+    keywords: (translator.translate<string[]>('seo.keywords') || []).join(', '),
+    banner: `${runtimeConfig.public.baseUrl}/api/banner/zaimki.png`,
+});
 
 export interface HeadParams {
     title?: MaybeRef<string | null>;
@@ -13,17 +21,19 @@ export interface HeadParams {
     noindex?: boolean;
     keywords?: string[];
 }
+
 export default (
     { title, description, banner, noindex = false, keywords }: HeadParams,
     translator: Translator,
 ): void => {
     const runtimeConfig = useRuntimeConfig();
+    const defaultSeo = getDefaultSeo(translator, runtimeConfig);
     const seo: UseSeoMetaInput = {};
 
     const seoTitle = () => {
         let titleUnwrapped = unref(title);
         if (!titleUnwrapped) {
-            return translator.translate('title');
+            return defaultSeo.title;
         }
         titleUnwrapped = titleUnwrapped.replace(/&#39;/g, '\'');
         titleUnwrapped = titleUnwrapped.replace(/<\/?[^>]+(>|$)/g, ''); // html tags
@@ -38,7 +48,7 @@ export default (
     const seoDescription = () => {
         let descriptionUnwrapped = unref(description);
         if (!descriptionUnwrapped) {
-            return undefined;
+            return defaultSeo.description;
         }
         descriptionUnwrapped = clearLinkedText(descriptionUnwrapped);
         descriptionUnwrapped = `${descriptionUnwrapped.split(' ').slice(0, 24)
@@ -52,7 +62,7 @@ export default (
     const seoImage = () => {
         let bannerUnwrapped = unref(banner);
         if (!bannerUnwrapped) {
-            return undefined;
+            return defaultSeo.banner;
         }
         bannerUnwrapped = bannerUnwrapped.replace(/^\//, '');
         if (!bannerUnwrapped.startsWith('https://')) {
@@ -68,7 +78,7 @@ export default (
     }
 
     if (keywords) {
-        const mergedKeywords = (translator.get<string[]>('seo.keywords', false, false, false) || []).concat(keywords);
+        const mergedKeywords = defaultSeo.keywords.split(', ').concat(keywords);
         seo.keywords = mergedKeywords.join(', ');
     }
 
