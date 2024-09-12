@@ -1,13 +1,14 @@
 <template>
-    <component :is="Array.isArray(txt) ? 'div' : 'span'" :class="[translationMode ? 't-translation-mode' : '', modified ? 't-modified' : '']" @click="clicked">
-        <template v-if="Array.isArray(txt)">
-            <p v-for="p in txt">
-                <Icon v-if="icon" :v="icon" /><LinkedText :text="p" />
+    <template v-if="Array.isArray(txt)">
+        <div :class="classes" @click="clicked">
+            <p v-for="(paragraph, i) in txt" :key="i">
+                <Icon v-if="icon" :v="icon" /><LinkedText :text="paragraph" />
             </p>
-        </template><template v-else>
-            <Icon v-if="icon" :v="icon" /><LinkedText :text="txt" />
-        </template>
-    </component>
+        </div>
+    </template>
+    <template v-else>
+        <Icon v-if="icon" :v="icon" /><LinkedText :text="txt" :class="classes" @click="clicked" />
+    </template>
 </template>
 
 <script>
@@ -46,6 +47,9 @@ export default {
             return this.modified
                 ? this.$translator.applyParams(this.translationChanges[this.key], this.params || {})
                 : this.$translator.translate(this.key, this.params || {});
+        },
+        classes() {
+            return [this.translationMode ? 't-translation-mode' : '', this.modified ? 't-modified' : ''];
         },
     },
     methods: {
@@ -87,7 +91,7 @@ export default {
 };
 </script>
 
-<style lang="scss" scoped>
+<style lang="scss">
 @import "assets/variables";
 
 .t-translation-mode {

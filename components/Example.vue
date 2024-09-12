@@ -1,23 +1,21 @@
 <template>
-    <span>
-        <span v-for="(part, index) in exampleParts">
-            <strong v-if="part.variable"><Morpheme
-                :pronoun="pronoun"
-                :morpheme="part.str"
-                :counter="counter"
-                :prepend="getPrepend(index)"
-                :append="getAppend(index)"
-            /></strong>
-            <span v-else><Spelling :text="getPrepend(index) + part.str + getAppend(index)" /></span>
-        </span>
-        <small v-if="link">
-            (<nuxt-link :to="`/${pronoun.canonicalName}`"><Spelling escape :text="pronoun.canonicalName" /></nuxt-link>)
-        </small>
-        <Pronunciation
-            v-if="pronunciation && pronoun.pronounceable && example.toPronunciationString(pronoun)"
-            :pronunciation="example.toPronunciationString(pronoun) as string"
-        />
-    </span>
+    <template v-for="(part, index) in exampleParts" :key="index">
+        <strong v-if="part.variable"><Morpheme
+            :pronoun="pronoun"
+            :morpheme="part.str"
+            :counter="counter"
+            :prepend="getPrepend(index)"
+            :append="getAppend(index)"
+        /></strong>
+        <Spelling v-else :text="getPrepend(index) + part.str + getAppend(index)" />
+    </template>
+    <small v-if="link">
+        (<nuxt-link :to="`/${pronoun.canonicalName}`"><Spelling escape :text="pronoun.canonicalName" /></nuxt-link>)
+    </small>
+    <Pronunciation
+        v-if="pronunciation && pronoun.pronounceable && example.toPronunciationString(pronoun)"
+        :pronunciation="example.toPronunciationString(pronoun) as string"
+    />
 </template>
 
 <script lang="ts">

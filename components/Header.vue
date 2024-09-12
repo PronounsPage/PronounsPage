@@ -18,7 +18,7 @@
                             <Avatar v-if="link.avatar" :user="link.avatar" dsize="1.6rem" />
                             <Icon v-else :v="link.icon" :size="1.6" />
                             <br>
-                            <span class="text-nowrap"><Spelling :text="link.text" /></span>
+                            <Spelling class="text-nowrap" :text="link.text" />
                         </template>
                     </PotentiallyExternalLink>
                 </template>
