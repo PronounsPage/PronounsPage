@@ -26,7 +26,7 @@ export default {
         emphasise: { type: Boolean },
     },
     async setup() {
-        const { data: moderation } = await useFetch('/api/admin/moderation', { server: false });
+        const { data: moderation } = await useFetch('/api/admin/moderation', { server: false, lazy: true });
         return {
             moderation,
         };
