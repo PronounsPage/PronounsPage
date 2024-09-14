@@ -67,7 +67,7 @@ export default {
             this.uploading = true;
             this.errorMessage = '';
             try {
-                const ids = await this.$csrfFetch(this.url, {
+                const ids = await $fetch(this.url, {
                     method: 'POST',
                     body: formData,
                 });

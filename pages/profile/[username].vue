@@ -414,7 +414,7 @@ export default defineComponent({
     },
     methods: {
         async generateCard(dark) {
-            await this.$csrfFetch(`/api/profile/request-card?dark=${dark ? '1' : '0'}`, { method: 'POST' });
+            await $fetch(`/api/profile/request-card?dark=${dark ? '1' : '0'}`, { method: 'POST' });
             this.profile[dark ? 'cardDark' : 'card'] = '';
             this.startCheckingForCard();
         },
