@@ -11,9 +11,7 @@
                     text="Choć nie narzucamy i nie wartościujemy żadnych spośród propozycji niebinarnego i neutralnego płciowo języka,
                     to dostrzegamy też potrzebę zasugerowania, które formy zdają się według naszych obserwacji i"
                 />
-                <nuxt-link to="/blog/spis-2022">
-                    badań
-                </nuxt-link>
+                <nuxt-link to="/blog/spis-2022">badań</nuxt-link>
                 <Spelling text="mieć największy potencjał, by stać się „domyślnymi”, normatywnymi formami gramatycznymi. Szczegóły w naszym Manifeście:" />
             </p>
 

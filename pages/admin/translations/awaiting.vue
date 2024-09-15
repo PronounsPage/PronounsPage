@@ -32,9 +32,7 @@
                                 <td>{{ $te(tp.tKey) ? $t(tp.tKey) : '' }}</td>
                                 <td>{{ tp.tValue }}</td>
                                 <td>
-                                    <nuxt-link :to="`/@${tp.author}`">
-                                        @{{ tp.author }}
-                                    </nuxt-link>
+                                    <nuxt-link :to="`/@${tp.author}`">@{{ tp.author }}</nuxt-link>
                                     <br>
                                     <template v-if="tp.status === 0">
                                         <span class="badge bg-warning text-white">Awaiting approval</span>
@@ -87,9 +85,7 @@
                         </button>
                         <p v-else>
                             If you know Git and YAML/SUML, you can create a pull request for these changes.
-                            You can also ask <nuxt-link to="/@andrea">
-                                @andrea
-                            </nuxt-link> for `code` permissions
+                            You can also ask <nuxt-link to="/@andrea">@andrea</nuxt-link> for `code` permissions
                             – `code` access means you'll be getting notifications about new translations awaiting merging
                             and will be able to mark them as merged in the database.
                         </p>
@@ -113,9 +109,7 @@
                             <tbody>
                                 <tr v-for="{ username, isMember, count } in contributors">
                                     <td>
-                                        <nuxt-link :to="`/@${username}`">
-                                            @{{ username }}
-                                        </nuxt-link>
+                                        <nuxt-link :to="`/@${username}`">@{{ username }}</nuxt-link>
                                         <span v-if="isMember" class="badge bg-primary text-white">
                                             <Icon v="collective-logo.svg" class="inverted" />
                                             <T>contact.team.member</T>
