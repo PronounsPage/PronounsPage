@@ -6,12 +6,20 @@ const props = defineProps<{
 
 const text = useTemplateRef<HTMLSpanElement>('text');
 
-onMounted(() => {
+const updateText = () => {
     if (!text.value) {
         return;
     }
     text.value.innerHTML = props.format(getComputedStyle(text.value.parentElement!).getPropertyValue(props.property));
+};
+
+
+onMounted(() => {
+    updateText();
 });
+
+const { isDark } = useDark();
+watch(isDark, updateText);
 </script>
 
 <template>
