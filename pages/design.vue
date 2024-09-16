@@ -1,23 +1,103 @@
+<script setup lang="ts">
+import { useNuxtApp } from 'nuxt/app';
+import PropertyDisplay from '~/components/PropertyDisplay.vue';
+import useSimpleHead from '../composables/useSimpleHead.ts';
+import { colours } from '@/src/styling.ts';
+
+const fonts = [
+    {
+        label: 'Headings',
+        class: 'h5',
+    },
+    {
+        label: 'Text',
+        class: '',
+    },
+];
+
+const formatFont = (value: string): string => value.split(',')[0].replaceAll('"', '');
+
+const graphColours = ['#c71585', '#8b0f7a', '#15c79c'];
+const accentColours = ['primary', 'secondary', 'success', 'info', 'warning', 'danger', 'dark', 'light'];
+
+const formatHex = (value: string): string => {
+    return parseInt(value.trim()).toString(16)
+        .padStart(2, '0');
+};
+
+const rgbToHex = (rgb: string): string => {
+    if (!rgb.startsWith('rgb(')) {
+        return rgb;
+    }
+    const [r, g, b] = rgb.replace(/^rgb\(/, '').replace(/\)$/, '')
+        .split(',');
+    return `#${formatHex(r)}${formatHex(g)}${formatHex(b)}`;
+};
+
+interface Image {
+    label: string;
+    links: string | Record<string, string>;
+    warning?: string;
+}
+
+const images: Image[] = [
+    {
+        label: 'Project logo',
+        links: {
+            '/logo/logo-primary.svg': 'Magenta',
+            '/logo/logo.svg': 'Black',
+            '/logo/logo-light.svg': 'White',
+        },
+    },
+    {
+        label: 'Team logo',
+        links: {
+            '/img-local/logo/logo-full-path.svg': 'SVG',
+            '/img-local/logo/logo-full.png': 'PNG',
+        },
+        warning: 'This logo might be different in other language versions.',
+    },
+    {
+        label: 'Background',
+        links: '/bg.png',
+    },
+];
+
+const { $translator: translator } = useNuxtApp();
+useSimpleHead({
+    title: translator.translate('contact.contribute.design.header'),
+}, translator);
+
+const getLinks = (rawLinks: string | Record<string, string>) => {
+    if (typeof rawLinks === 'string') {
+        return Object.fromEntries([[rawLinks, translator.translate('crud.download')]]);
+    }
+    return rawLinks;
+};
+
+const getPrimaryUri = (links: string | Record<string, string>) => {
+    links = getLinks(links);
+    return Object.entries(links)[0][0];
+};
+</script>
+
 <template>
-    <Page>
+    <Page ref="page">
         <h2>
             <Icon v="palette" />
             <T>contact.contribute.design.header</T>
         </h2>
 
         <p>
-            If you're a contributor creating some kind of visual content for the project, here's a bunch of information and assets that you might find useful:
+            If you're a contributor creating some kind of visual content for the project,
+            here's a bunch of information and assets that you might find useful:
         </p>
 
         <h3>Fonts</h3>
         <ul>
-            <li class="h5">
-                <strong>Headings:</strong>
-                <span class="font"></span>
-            </li>
-            <li>
-                <strong>Text:</strong>
-                <span class="font"></span>
+            <li v-for="font in fonts" :key="font.label" :class="font.class">
+                <strong>{{ font.label }}:</strong>
+                <PropertyDisplay property="font-family" :format="formatFont" />
             </li>
             <li class="small">
                 ⚠️
@@ -46,35 +126,58 @@
         <div class="d-flex border rounded mb-3">
             <div
                 v-for="colour in graphColours"
-                :class="['text-center', 'p-2', 'flex-grow-1', 'text-white']"
+                :key="colour"
+                class="text-center p-2 flex-grow-1 text-white"
                 :style="`background-color: ${colour}`"
             >
                 {{ colour }}
             </div>
         </div>
+        <div ref="accentColoursElement" class="d-flex border rounded mb-3">
+            <div
+                v-for="name in accentColours"
+                :key="name"
+                :class="['text-center', 'p-2', 'flex-grow-1', `text-bg-${name}`]"
+            >
+                <strong>{{ name }}</strong>
+                <br>
+                <PropertyDisplay property="background-color" :format="rgbToHex" />
+            </div>
+        </div>
         <div class="d-flex border rounded mb-3">
             <div
-                v-for="colour in accentColours"
-                :class="['text-center', 'p-2', 'flex-grow-1']"
-                :style="`background-color: ${colour.colour}; color: ${colour.darkText ? '#212529' : '#f8f9fa'}`"
+                v-for="name in colours"
+                :key="name"
+                :class="['text-center', 'p-2', 'flex-grow-1', `colour-${name}`]"
             >
-                <strong>{{ colour.name }}</strong>
+                <strong>{{ name || 'default' }}</strong>
                 <br>
-                <span class="colour">{{ colour.colour }}</span>
+                <PropertyDisplay property="color" :format="rgbToHex" />
             </div>
+        </div>
+
+        Colours might differ between light and dark mode to ensure appropriate contrast.
+        <div class="text-center">
+            <ModeSwitch />
         </div>
 
         <h3>Images</h3>
         <div class="row">
-            <div v-for="{ label, links, warning } in images" class="col-6 col-lg-4 mb-3">
+            <div v-for="{ label, links, warning } in images" :key="label" class="col-6 col-lg-4 mb-3">
                 <div class="card">
-                    <img :src="getPrimaryUri(links)" class="w-100 card-img-top" style="background-color: #f8f9fa;" :alt="label">
+                    <img
+                        :src="getPrimaryUri(links)"
+                        class="w-100 card-img-top"
+                        style="background-color: #f8f9fa;"
+                        :alt="label"
+                    >
                     <div class="card-body">
                         <p class="h5">
                             {{ label }}
                         </p>
                         <a
                             v-for="(linkLabel, uri) in getLinks(links)"
+                            :key="linkLabel"
                             :href="uri"
                             target="_blank"
                             rel="noopener"
@@ -93,109 +196,3 @@
         </div>
     </Page>
 </template>
-
-<script>
-import { useNuxtApp } from 'nuxt/app';
-import useSimpleHead from '../composables/useSimpleHead.ts';
-
-export default {
-    setup() {
-        const { $translator: translator } = useNuxtApp();
-        useSimpleHead({
-            title: translator.translate('contact.contribute.design.header'),
-        }, translator);
-    },
-    data() {
-        return {
-            graphColours: ['#c71585', '#8b0f7a', '#15c79c'],
-            // {'primary': null, 'secondary': null, 'success': null, 'info': null, 'warning': null, 'danger': null, 'light': 'background', 'dark': 'text'}
-            accentColours: [
-                {
-                    name: 'primary',
-                    colour: '#c71585',
-                },
-                {
-                    name: 'secondary',
-                    colour: '#6c757d',
-                    // darkText: true
-                },
-                {
-                    name: 'success',
-                    colour: '#198754',
-                },
-                {
-                    name: 'info',
-                    colour: '#0dcaf0',
-                    darkText: true,
-                },
-                {
-                    name: 'warning',
-                    colour: '#ffc107',
-                    darkText: true,
-                },
-                {
-                    name: 'danger',
-                    colour: '#dc3545',
-                    // darkText: true
-                },
-                {
-                    name: 'dark',
-                    colour: '#212529',
-                },
-                {
-                    name: 'light',
-                    colour: '#f8f9fa',
-                    darkText: true,
-                },
-            ],
-            images: [
-                {
-                    label: 'Project logo',
-                    links: {
-                        '/logo/logo-primary.svg': 'Magenta',
-                        '/logo/logo.svg': 'Black',
-                        '/logo/logo-light.svg': 'White',
-                    },
-                },
-                {
-                    label: 'Team logo',
-                    links: {
-                        '/img-local/logo/logo-full-path.svg': 'SVG',
-                        '/img-local/logo/logo-full.png': 'PNG',
-                    },
-                    warning: 'This logo might be different in other language versions.',
-                },
-                {
-                    label: 'Background',
-                    links: '/bg.png',
-                },
-            ],
-        };
-    },
-    mounted() {
-        if (!process.client) {
-            return;
-        }
-        /* this.$el.querySelectorAll('.colour').forEach(el => {
-            el.innerHTML = rgbToHex(getComputedStyle(el.parentElement).getPropertyValue('background-color'));
-        });*/
-        this.$el.querySelectorAll('.font').forEach((el) => {
-            el.innerHTML = getComputedStyle(el.parentElement).getPropertyValue('font-family')
-                .split(',')[0].replaceAll('"', '');
-        });
-    },
-    methods: {
-        getLinks(rawLinks) {
-            if (typeof rawLinks === 'string') {
-                return Object.fromEntries([[rawLinks, this.$t('crud.download')]]);
-            }
-            return rawLinks;
-        },
-        getPrimaryUri(links) {
-            links = this.getLinks(links);
-
-            return Object.entries(links)[0][0];
-        },
-    },
-};
-</script>

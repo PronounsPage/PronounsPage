@@ -11,7 +11,7 @@
         <PronunciationSpeaker
             v-for="voice in voices"
             :key="voice"
-            class="btn btn-outline-secondary"
+            class="btn btn-sm rounded-start-0 btn-outline-secondary"
             :pronunciation="modelValue"
             :voice="voice"
         />

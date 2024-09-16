@@ -53,7 +53,7 @@
             </div>
             <div :class="['hamburger-menu']" :style="`opacity: ${hamburgerShown ? 1 : 0}`">
                 <button
-                    :class="['btn btn-outline-secondary btn-hamburger', hamburgerActive ? 'active' : '']"
+                    :class="['btn btn-outline-secondary', hamburgerActive ? 'text-bg-secondary' : 'text-bg-light']"
                     @click.stop="hamburgerActive = !hamburgerActive"
                 >
                     <Icon v="bars" />
@@ -509,20 +509,12 @@ export default {
 
         .hamburger-menu {
             position: fixed;
-            top: $spacer;
+            top: 0;
             left: $spacer;
             z-index: 1030;
             transition: all .5s ease-in-out;
             .bg {
                 background-color: rgba($white, .9)
-            }
-            .btn-hamburger {
-                &:not(:active):not(:hover):not(:focus):not(.active) {
-                    background-color: $white;
-                }
-                &.active {
-                    background-color: $secondary;
-                }
             }
         }
     }

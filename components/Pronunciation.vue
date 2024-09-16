@@ -8,6 +8,7 @@
             :key="voice"
             :pronunciation="pronunciation"
             :voice="voice"
+            class="btn btn-sm btn-link px-1 py-0"
         />
     </span>
 </template>
