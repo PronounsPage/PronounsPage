@@ -1,3 +1,9 @@
+<script setup lang="ts">
+defineProps<{
+    text: string;
+}>();
+</script>
+
 <template>
     <Popover
         :title="text"
@@ -10,13 +16,3 @@
         </template>
     </Popover>
 </template>
-
-<script lang="ts">
-import { defineComponent } from 'vue';
-
-export default defineComponent({
-    props: {
-        text: { required: true, type: String },
-    },
-});
-</script>
