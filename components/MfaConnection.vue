@@ -1,23 +1,23 @@
 <template>
-    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center">
-        <span class="my-2 me-3 text-nowrap">
+    <div class="d-md-flex justify-content-between align-items-center">
+        <h4 class="my-md-0">
             <Icon v="mobile" />
             <T>user.mfa.header</T>
-        </span>
+        </h4>
         <Spinner v-if="requesting" size="2rem" />
         <template v-else>
             <div v-if="$user().mfa">
-                <span class="badge badge-lg bg-success">
+                <span class="badge bg-success fs-6">
                     <Icon v="shield-check" />
                     <T>user.mfa.enabled</T>
                 </span>
-                <button class="badge badge-lg bg-light text-dark border" @click.prevent="disable">
+                <button class="btn btn-light border" @click.prevent="disable">
                     <Icon v="unlink" />
                     <T>user.mfa.disable</T>
                 </button>
             </div>
             <div v-else-if="!secret">
-                <button class="badge badge-lg bg-light text-dark border" @click="getLink">
+                <button class="btn btn-light border" @click="getLink">
                     <Icon v="link" />
                     <T>user.mfa.enable</T>
                 </button>
