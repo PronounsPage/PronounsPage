@@ -14,9 +14,9 @@
 import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
 
-const buildQueue = (v: string | (string | undefined)[]): { value: string, fallbacks: (string | undefined)[] } => {
-    let values = Array.isArray(v) ? v : [v];
-    values = values.filter((x) => !!x);
+const buildQueue = (v: string | (string | undefined)[] | null): { value: string, fallbacks: string[] } => {
+    const rawValues = Array.isArray(v) ? v : [v];
+    let values = rawValues.filter((x) => !!x) as string[];
 
     if (!values.length) {
         values = ['spacer'];
@@ -30,7 +30,7 @@ const buildQueue = (v: string | (string | undefined)[]): { value: string, fallba
 
 export default defineComponent({
     props: {
-        v: { required: true, type: [String, Array] as PropType<string | (string | undefined)[]> },
+        v: { required: true, type: [String, Array] as PropType<string | (string | undefined)[] | null> },
         set: { default: 'l', type: String as PropType<'l' | 's' | 'b'> },
         size: { default: 1, type: Number },
         inverse: { type: Boolean },

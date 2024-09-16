@@ -56,13 +56,13 @@
                                 </nuxt-link>
                             </p>
                             <p class="mb-0">
-                                <Avatar :user="$user()" validate />
+                                <Avatar :user="user" validate />
                             </p>
                             <div>
                                 <p class="mt-3 mb-1">
                                     <strong><T>user.avatar.change</T><T>quotation.colon</T></strong>
                                 </p>
-                                <div v-if="$user().avatarSource === 'gravatar'" class="mt-3">
+                                <div v-if="user.avatarSource === 'gravatar'" class="mt-3">
                                     <a href="https://gravatar.com" target="_blank" rel="noopener" class="small">
                                         <Icon v="external-link" />
                                         Gravatar
@@ -71,10 +71,10 @@
                                 <div v-else class="mt-3">
                                     Gravatar:
                                     <a href="#" @click.prevent="setAvatar('gravatar')">
-                                        <Avatar :user="$user()" :src="gravatar($user())" dsize="2rem" />
+                                        <Avatar :user="user" :src="gravatar(user)" dsize="2rem" />
                                     </a>
                                 </div>
-                                <div v-if="$user().avatarSource">
+                                <div v-if="user.avatarSource">
                                     <a href="#" class="small" @click.prevent="setAvatar(null)">
                                         <Icon v="trash" />
                                         <T>crud.remove</T>
@@ -176,7 +176,7 @@
                 <section class="mt-5">
                     <a href="#" class="btn btn-outline-danger" @click.prevent="logout">
                         <Icon v="sign-out" />
-                        <T :params="{ username: $user().username }">user.logout</T>
+                        <T :params="{ username: user.username }">user.logout</T>
                     </a>
 
                     <a
@@ -191,7 +191,7 @@
 
                     <a href="#" class="btn btn-outline-danger" @click.prevent="deleteAccount">
                         <Icon v="trash-alt" />
-                        <T :params="{ username: $user().username }">user.deleteAccount</T>
+                        <T :params="{ username: user.username }">user.deleteAccount</T>
                     </a>
 
                     <a v-if="impersonationActive" href="#" class="btn btn-outline-primary" @click.prevent="stopImpersonation">
@@ -247,7 +247,7 @@
                                 @set-avatar="setAvatar"
                             />
                         </li>
-                        <li :class="['list-group-item', $user().mfa ? 'profile-current' : '']">
+                        <li :class="['list-group-item', user.mfa ? 'profile-current' : '']">
                             <MfaConnection />
                         </li>
                     </ul>
@@ -272,7 +272,7 @@
                 <T>profile.backup.headerShort</T>
             </template>
             <template #backup>
-                <CardsBackup v-if="!$user().bannedReason" />
+                <CardsBackup v-if="!user.bannedReason" />
             </template>
         </TabsNav>
 
@@ -289,27 +289,32 @@
     </section>
 </template>
 
-<script>
-import { useNuxtApp, useCookie, useFetch } from 'nuxt/app';
+<script lang="ts">
+import { useCookie, useFetch } from 'nuxt/app';
 import { longtimeCookieSetting } from '../src/cookieSettings.ts';
 import { socialProviders } from '../src/socialProviders.ts';
 import { gravatar } from '../src/helpers.ts';
-import { mapState } from 'pinia';
 import { usernameRegex } from '../src/username.ts';
 import useConfig from '../composables/useConfig.ts';
 import useDialogue from '../composables/useDialogue.ts';
 import { useMainStore } from '../store/index.ts';
+import type { Profile } from '~/src/profile.ts';
 
-export default {
+export default defineComponent({
     async setup() {
-        const { $user } = useNuxtApp();
         const dialogue = useDialogue();
+        const store = useMainStore();
+
+        const user = store.user;
+        if (user === null) {
+            throw 'no user';
+        }
 
         const tokenCookie = useCookie('token', longtimeCookieSetting);
         const impersonatorCookie = useCookie('impersonator');
         const termsUpdateDismissed3Cookie = useCookie('termsUpdateDismissed3', longtimeCookieSetting);
 
-        const { data: profilesData } = useFetch(`/api/profile/get/${$user().username}?version=2&props=hide`, {
+        const { data: profilesData } = useFetch(`/api/profile/get/${user.username}?version=2&props=hide`, {
             lazy: true,
         });
         const { data: socialConnections } = useFetch('/api/user/social-connections', {
@@ -319,6 +324,11 @@ export default {
         return {
             config: useConfig(),
             dialogue,
+            user,
+            username: ref(user.username),
+            email: ref(user.email),
+            socialLookup: ref(user.socialLookup),
+            accounts: store.accounts,
             tokenCookie,
             impersonatorCookie,
             termsUpdateDismissed3Cookie,
@@ -328,15 +338,12 @@ export default {
     },
     data() {
         return {
-            username: this.$user().username,
-            email: this.$user().email,
-
             message: '',
             messageParams: {},
-            messageIcon: null,
+            messageIcon: null as string | null,
             error: '',
             changeEmailAuthId: null,
-            code: '',
+            code: '' as string | null,
 
             socialProviders,
 
@@ -354,9 +361,39 @@ export default {
 
             showTermsUpdate: new Date() < new Date(2023, 3, 6) &&
                     !this.termsUpdateDismissed3Cookie,
-
-            socialLookup: this.$user().socialLookup,
         };
+    },
+    computed: {
+        profiles() {
+            return this.profilesData?.profiles;
+        },
+        impersonationActive() {
+            return !!this.impersonatorCookie;
+        },
+        canChangeEmail() {
+            return this.email && this.captchaToken;
+        },
+        usernameError() {
+            if (!this.username.match(usernameRegex)) {
+                return this.$t('user.account.changeUsername.invalid');
+            }
+            if (this.username !== encodeURIComponent(this.username)) {
+                return this.$t('user.account.changeUsername.nonascii', { encoded: encodeURIComponent(this.username) });
+            }
+            return null;
+        },
+    },
+    watch: {
+        email(v) {
+            if (v !== this.user.email) {
+                this.showCaptcha = true;
+            }
+        },
+        async socialLookup(v) {
+            const response = await this.dialogue.postWithAlertOnError<any>('/api/user/set-social-lookup', { socialLookup: v });
+
+            this.$setToken(response.token);
+        },
     },
     async mounted() {
         const user = await $fetch('/api/user/current');
@@ -365,7 +402,7 @@ export default {
         }
 
         const redirectTo = window.sessionStorage.getItem('after-login');
-        if (this.$user() && redirectTo) {
+        if (this.user && redirectTo) {
             window.sessionStorage.removeItem('after-login');
             await this.$router.push(redirectTo);
         }
@@ -379,7 +416,7 @@ export default {
             }
             this.savingUsername = true;
             try {
-                const response = await this.dialogue.postWithAlertOnError('/api/user/change-username', {
+                const response = await this.dialogue.postWithAlertOnError<any>('/api/user/change-username', {
                     username: this.username,
                 });
 
@@ -388,9 +425,9 @@ export default {
                     return;
                 }
 
-                this.$removeToken(this.$user().username);
+                this.$removeToken(this.user.username);
                 this.$setToken(response.token);
-                this.username = this.$user().username;
+                this.username = this.user.username;
                 this.message = 'crud.saved';
                 this.messageParams = {};
                 this.messageIcon = 'check-circle';
@@ -407,7 +444,7 @@ export default {
             }
             this.savingEmail = true;
             try {
-                const response = await this.dialogue.postWithAlertOnError('/api/user/change-email', {
+                const response = await this.dialogue.postWithAlertOnError<any>('/api/user/change-email', {
                     email: this.email,
                     authId: this.changeEmailAuthId,
                     code: this.code,
@@ -424,8 +461,8 @@ export default {
                     this.message = 'user.login.emailSent';
                     this.messageParams = { email: this.addBrackets(this.email) };
                     this.messageIcon = 'envelope-open-text';
-                    this.$nextTick((_) => {
-                        this.$refs.code.focus();
+                    this.$nextTick(() => {
+                        (this.$refs.code as HTMLInputElement).focus();
                     });
                 } else {
                     this.changeEmailAuthId = null;
@@ -456,7 +493,7 @@ export default {
             this.logoutInProgress = false;
             setTimeout(() => window.location.reload(), 300);
         },
-        setProfiles(profiles) {
+        setProfiles(profiles: Record<string, Partial<Profile>>) {
             this.profiles = profiles;
         },
         async deleteAccount() {
@@ -470,16 +507,16 @@ export default {
                 this.logout();
             }
         },
-        async setAvatar(source) {
-            const response = await this.dialogue.postWithAlertOnError('/api/user/set-avatar', { source });
+        async setAvatar(source: string | null) {
+            const response = await this.dialogue.postWithAlertOnError<any>('/api/user/set-avatar', { source });
 
             this.$setToken(response.token);
         },
-        async uploaded(ids) {
+        async uploaded(ids: string[]) {
             await this.setAvatar(`${this.$config.public.cloudfront}/images/${ids[0]}-avatar.png`);
         },
         async stopImpersonation() {
-            this.$removeToken(this.$user().username);
+            this.$removeToken(this.user.username);
             this.tokenCookie = this.impersonatorCookie;
             this.impersonatorCookie = null;
             setTimeout(() => window.location.reload(), 300);
@@ -488,47 +525,11 @@ export default {
             this.termsUpdateDismissed3Cookie = 'true';
             this.showTermsUpdate = false;
         },
-        addBrackets(str) {
+        addBrackets(str: string): string {
             return str ? `(${str})` : '';
         },
     },
-    computed: {
-        ...mapState(useMainStore, [
-            'user',
-            'accounts',
-        ]),
-        profiles() {
-            return this.profilesData?.profiles;
-        },
-        impersonationActive() {
-            return !!this.impersonatorCookie;
-        },
-        canChangeEmail() {
-            return this.email && this.captchaToken;
-        },
-        usernameError() {
-            if (!this.username.match(usernameRegex)) {
-                return this.$t('user.account.changeUsername.invalid');
-            }
-            if (this.username !== encodeURIComponent(this.username)) {
-                return this.$t('user.account.changeUsername.nonascii', { encoded: encodeURIComponent(this.username) });
-            }
-            return null;
-        },
-    },
-    watch: {
-        email(v) {
-            if (v !== this.$user().email) {
-                this.showCaptcha = true;
-            }
-        },
-        async socialLookup(v) {
-            const response = await this.dialogue.postWithAlertOnError('/api/user/set-social-lookup', { socialLookup: v });
-
-            this.$setToken(response.token);
-        },
-    },
-};
+});
 </script>
 
 <style lang="scss" scoped>
