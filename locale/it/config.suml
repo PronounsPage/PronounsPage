@@ -28,11 +28,10 @@ pronouns:
             Guarda: {https://twitter.com/lypomania/status/1290274971642544128=Guida di lypomania},
             {https://lgbta.wikia.org/wiki/Nullpronominal=”Senza il pronominale” su wiki LGBTQIA+}
         morphemes:
-            pronoun_subject: '#'
-            pronoun_object: '#'
-            possessive_determiner: 'di''#'
-            possessive_pronoun: 'di''#'
-            reflexive: '#self'
+            pronoun_n: '#'
+            pronoun_d: '#'
+            pronoun_a: '#'
+            possessive: 'di #'
         examples: [':Di', ':Andrea']
         routes: ['Evitare']
         ideas:
@@ -76,11 +75,15 @@ pronouns:
         description: 'Pronomi con le emoji'
         history: '{https://lgbta.wikia.org/wiki/Emojiself_Pronouns=Emojiself} pronouns are intended for online communication and not supposed to be pronounced.'
         morphemes:
-            pronoun_subject: '#'
-            pronoun_object: '#'
-            possessive_determiner: 'di''#'
-            possessive_pronoun: 'di''#'
-            reflexive: '#stesso'
+            pronoun_n: '#'
+            pronoun_d: '#'
+            pronoun_a: '#'
+            possessive: 'di #'
+            noun: '#'
+            noun_i: 'i#'
+            adjective: '#'
+            past_participle: '#'
+            h: ''
         examples: ['💫', '💙']
     mirror:
         route: 'specchio'
