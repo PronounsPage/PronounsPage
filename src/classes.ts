@@ -519,7 +519,7 @@ export class Pronoun {
         }
 
         const value = this.morphemes[morpheme];
-        if (value === null) {
+        if (value === null || value === undefined) {
             return null;
         }
 
