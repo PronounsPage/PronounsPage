@@ -2,7 +2,10 @@
     <Page>
         <NotFound v-if="pronounGroups === undefined" />
         <div v-else>
-            <h2 class="d-flex justify-content-between">
+            <h2
+                class="d-flex justify-content-between align-items-start align-items-md-center
+                    flex-column flex-md-row gap-2"
+            >
                 <span>
                     <Icon v="tag" />
                     <T>pronouns.intro</T><T>quotation.colon</T>
