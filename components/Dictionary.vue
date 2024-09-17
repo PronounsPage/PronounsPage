@@ -152,7 +152,6 @@ import type NounSubmitForm from './NounSubmitForm.vue';
 import type Table from './Table.vue';
 import useConfig from '../composables/useConfig.ts';
 import useDialogue from '../composables/useDialogue.ts';
-import useHash from '../composables/useHash.ts';
 
 export default defineComponent({
     props: {
@@ -160,13 +159,10 @@ export default defineComponent({
     },
     setup() {
         const config = useConfig();
-        const { setHash } = useHash();
-        const hash = ref('');
-        const filter = useFilterWithCategory(hash);
+        const filter = useFilterWithCategory();
 
         const dictionarytable = useTemplateRef<InstanceType<typeof Table>>('dictionarytable');
-        watch(hash, () => {
-            setHash('', hash.value);
+        watch(filter, () => {
             if (dictionarytable.value) {
                 dictionarytable.value.reset();
                 dictionarytable.value.focus();
@@ -196,7 +192,6 @@ export default defineComponent({
         return {
             config,
             dialogue: useDialogue(),
-            hash,
             filter,
             nounsAsyncData,
             dictionarytable,
@@ -230,20 +225,6 @@ export default defineComponent({
                 return;
             }
             await this.nounsAsyncData.execute();
-        },
-        async setFilter(filter: string): Promise<void> {
-            this.hash = filter;
-            await this.loadNouns();
-            if (filter) {
-                this.focus();
-            }
-        },
-        focus(): void {
-            (this.$el as HTMLElement).focus();
-            this.$el.scrollIntoView();
-            setTimeout((_) => {
-                this.$el.scrollIntoView();
-            }, 1000);
         },
         edit(noun: Noun): void {
             this.form?.edit(noun);

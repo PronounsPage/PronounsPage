@@ -1,27 +1,46 @@
 import type { Ref } from 'vue';
-import { escapeControlSymbols, splitSlashes, unescapeControlSymbols } from '~/src/helpers.ts';
+import type { LocationQueryValue } from 'vue-router';
 import type { Filter } from '~/src/classes.ts';
 
-export default (hash: Ref<string>) => {
+const convertQueryToSingleString = (query: LocationQueryValue | LocationQueryValue[]): string => {
+    if (Array.isArray(query)) {
+        return query.join('');
+    }
+    return query ?? '';
+};
+
+export default () => {
+    const route = useRoute();
+    const router = useRouter();
+
     const filter: Ref<Filter> = ref({ text: '', category: '' });
 
-    watchEffect(() => {
-        let chunks = splitSlashes(hash.value);
-        if (chunks.length === 1) {
-            chunks = chunks[0].startsWith(':') ? [chunks[0], ''] : ['', chunks[0]];
+    onBeforeRouteUpdate((to) => {
+        if (to.hash) {
+            return { query: { filter: to.hash.substring(1).replace(/=$/, '') }, replace: true };
         }
+    });
+
+    watchEffect(() => {
         filter.value = {
-            text: unescapeControlSymbols(chunks[1]) ?? '',
-            category: unescapeControlSymbols(chunks[0].slice(1)) ?? '',
+            text: convertQueryToSingleString(route.query.filter),
+            category: convertQueryToSingleString(route.query.category),
         };
     });
 
-    watch(filter, () => {
-        const chunks = [
-            filter.value.category ? `:${escapeControlSymbols(filter.value.category)}` : null,
-            escapeControlSymbols(filter.value.text),
-        ];
-        hash.value = chunks.filter((chunk) => chunk).join('/');
+    watch(filter, async () => {
+        const query = structuredClone(route.query);
+        delete query.filter;
+        delete query.category;
+        if (filter.value.text) {
+            query.filter = filter.value.text;
+        }
+        if (filter.value.category) {
+            query.category = filter.value.category;
+        }
+        if (JSON.stringify(query) !== JSON.stringify(route.query)) {
+            await router.replace({ query });
+        }
     }, {
         deep: true,
     });

@@ -16,7 +16,7 @@
 
         <AdPlaceholder :phkey="['content-0', 'content-mobile-0']" />
 
-        <TermsDictionary ref="termsdictionary" load />
+        <TermsDictionary load />
     </Page>
 </template>
 
@@ -24,13 +24,7 @@
 import { defineComponent } from 'vue';
 import { useNuxtApp } from 'nuxt/app';
 import useSimpleHead from '../composables/useSimpleHead.ts';
-import type TermsDictionary from '../components/TermsDictionary.vue';
 import useConfig from '../composables/useConfig.ts';
-import useHash from '../composables/useHash.ts';
-
-interface Refs {
-    termsdictionary: InstanceType<typeof TermsDictionary> | undefined;
-}
 
 export default defineComponent({
     setup() {
@@ -43,21 +37,9 @@ export default defineComponent({
             title: translator.translate('terminology.headerLong'),
             description: translator.translate('terminology.info')[0],
         }, translator);
-        const { handleHash } = useHash();
         return {
             config: useConfig(),
-            handleHash,
         };
-    },
-    computed: {
-        $tRefs(): Refs {
-            return this.$refs as unknown as Refs;
-        },
-    },
-    mounted() {
-        this.handleHash(this.config.terminology.hashNamespace || '', (filter) => {
-            this.$tRefs.termsdictionary?.setFilter(filter);
-        });
     },
 });
 </script>

@@ -233,7 +233,6 @@ import type InclusiveSubmitForm from './InclusiveSubmitForm.vue';
 import type Table from './Table.vue';
 import useConfig from '../composables/useConfig.ts';
 import useDialogue from '../composables/useDialogue.ts';
-import useHash from '../composables/useHash.ts';
 
 interface Data {
     clearUrl: typeof clearUrl,
@@ -244,13 +243,10 @@ export default defineComponent({
         load: { type: Boolean },
     },
     setup() {
-        const { setHash } = useHash();
-        const hash = ref('');
-        const filter = useFilterWithCategory(hash);
+        const filter = useFilterWithCategory();
 
         const dictionarytable = useTemplateRef<InstanceType<typeof Table>>('dictionarytable');
-        watch(hash, () => {
-            setHash('', hash.value);
+        watch(filter, () => {
             if (dictionarytable.value) {
                 dictionarytable.value.reset();
                 dictionarytable.value.focus();
@@ -281,7 +277,6 @@ export default defineComponent({
         return {
             config: useConfig(),
             dialogue: useDialogue(),
-            hash,
             filter,
             entriesAsyncData,
             dictionarytable,
@@ -312,20 +307,6 @@ export default defineComponent({
                 return;
             }
             await this.entriesAsyncData.execute();
-        },
-        async setFilter(filter: string): Promise<void> {
-            this.hash = filter;
-            await this.loadEntries();
-            if (filter) {
-                this.focus();
-            }
-        },
-        focus(): void {
-            (this.$el as HTMLElement).focus();
-            this.$el.scrollIntoView();
-            setTimeout((_) => {
-                this.$el.scrollIntoView();
-            }, 1000);
         },
         edit(entry: InclusiveEntry) {
             this.form?.edit(entry);

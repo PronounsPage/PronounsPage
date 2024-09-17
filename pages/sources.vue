@@ -160,7 +160,6 @@ import useSimpleHead from '../composables/useSimpleHead.ts';
 import type { SourceRaw } from '../src/classes.ts';
 import type SourceSubmitForm from '../components/SourceSubmitForm.vue';
 import useConfig from '../composables/useConfig.ts';
-import useHash from '../composables/useHash.ts';
 
 interface Refs {
     form: InstanceType<typeof SourceSubmitForm> | undefined;
@@ -178,9 +177,8 @@ export default defineComponent({
             title: translator.translate('sources.headerLonger'),
             description: translator.translate('sources.subheader'),
         }, translator);
-        const { handleHash, setHash } = useHash();
-        const hash = ref('');
-        const filter = useFilterWithCategory(hash);
+
+        const filter = useFilterWithCategory();
 
         const { data: sources } = await useFetch<SourceRaw[]>('/api/sources', { lazy: true });
         const sourceLibrary = computed(() => {
@@ -192,9 +190,6 @@ export default defineComponent({
 
         return {
             config,
-            handleHash,
-            setHash,
-            hash,
             filter,
             sources,
             sourceLibrary,
@@ -232,16 +227,6 @@ export default defineComponent({
                     icon,
                 }));
         },
-    },
-    watch: {
-        hash() {
-            this.setHash('', this.hash);
-        },
-    },
-    async mounted() {
-        this.handleHash('', (hash) => {
-            this.hash = hash;
-        });
     },
     methods: {
         toId(str: string): string {
