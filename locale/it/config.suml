@@ -178,6 +178,10 @@ links:
             url: 'https://pronoun.is/'
             headline: 'Pronoun.is'
             extra: '– ispirazione per questo sito.'
+        -
+            icon: 'atlas'
+            url: 'https://italianoinclusivo.it/'
+            headline: 'Italiano Inclusivo'
     academic: {}
     mediaGuests: []
     mediaMentions: []
