@@ -1,5 +1,5 @@
 <template>
-    <section ref="section" class="table-responsive">
+    <section ref="section" class="table-responsive scroll-mt-7">
         <table :class="['table table-striped table-hover', fixed ? `table-fixed-${columns}` : '']">
             <thead>
                 <tr>
