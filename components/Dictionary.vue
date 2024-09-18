@@ -12,7 +12,7 @@
             v-model:category="filter.category"
             :categories="config.nouns.categories"
             submit-button
-            @submit-clicked="form?.$el.scrollIntoView({ block: 'center' })"
+            @submit-clicked="form?.focus()"
         />
 
         <Table ref="dictionarytable" :data="visibleNouns" :columns="3" :marked="(el: Noun) => !el.approved" fixed>
@@ -137,7 +137,7 @@
             <Separator icon="plus" />
 
             <div class="px-3">
-                <NounSubmitForm ref="form" style="scroll-padding-top: 2rem;" />
+                <NounSubmitForm ref="form" @submit="reloadNouns()" />
             </div>
         </template>
     </Loading>
@@ -225,6 +225,10 @@ export default defineComponent({
                 return;
             }
             await this.nounsAsyncData.execute();
+        },
+        async reloadNouns(): Promise<void> {
+            await this.nounsAsyncData.execute();
+            this.form?.focus(false);
         },
         edit(noun: Noun): void {
             this.form?.edit(noun);

@@ -12,7 +12,7 @@
             v-model:category="filter.category"
             :categories="config.inclusive.categories"
             submit-button
-            @submit-clicked="form?.$el.scrollIntoView({ block: 'center' })"
+            @submit-clicked="form?.focus()"
         />
 
         <Table ref="dictionarytable" :data="visibleEntries()" :columns="3" :marked="(el: InclusiveEntry) => !el.approved" fixed>
@@ -219,7 +219,7 @@
         <Separator icon="plus" />
 
         <div class="px-3">
-            <InclusiveSubmitForm ref="form" />
+            <InclusiveSubmitForm ref="form" @submit="reloadEntries()" />
         </div>
     </Loading>
 </template>
@@ -307,6 +307,10 @@ export default defineComponent({
                 return;
             }
             await this.entriesAsyncData.execute();
+        },
+        async reloadEntries(): Promise<void> {
+            await this.entriesAsyncData.execute();
+            this.form?.focus(false);
         },
         edit(entry: InclusiveEntry) {
             this.form?.edit(entry);

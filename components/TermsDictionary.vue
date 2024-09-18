@@ -12,7 +12,7 @@
             v-model:category="filter.category"
             :categories="config.terminology.categories"
             submit-button
-            @submit-clicked="form?.$el.scrollIntoView({ block: 'center' })"
+            @submit-clicked="form?.focus()"
         />
 
         <Table ref="dictionarytable" :data="visibleEntries" :columns="1" fixed :marked="(el: TermsEntry) => !el.approved">
@@ -102,7 +102,7 @@
         <Separator icon="plus" />
 
         <div class="px-3">
-            <TermsSubmitForm ref="form" />
+            <TermsSubmitForm ref="form" @submit="reloadEntries()" />
         </div>
     </Loading>
 </template>
@@ -209,6 +209,10 @@ export default defineComponent({
                 return;
             }
             await this.entriesAsyncData.execute();
+        },
+        async reloadEntries(): Promise<void> {
+            await this.entriesAsyncData.execute();
+            this.form?.focus(false);
         },
         edit(entry: TermsEntry): void {
             this.form?.edit(entry);

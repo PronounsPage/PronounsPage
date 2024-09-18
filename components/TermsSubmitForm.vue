@@ -1,11 +1,11 @@
 <template>
-    <section v-if="config.terminology.enabled && $user()">
+    <section v-if="config.terminology.enabled && $user()" ref="section" class="scroll-mt-7">
         <div v-if="afterSubmit" class="alert alert-success text-center">
             <p>
                 <T>nouns.submit.thanks</T>
             </p>
             <p>
-                <button class="btn btn-success" @click="afterSubmit = false">
+                <button class="btn btn-success" @click="focus()">
                     <Icon v="plus" />
                     <T>nouns.submit.another</T>
                 </button>
@@ -122,13 +122,16 @@ interface Data {
 }
 
 export default defineComponent({
+    emits: ['submit'],
     async setup() {
         const dialogue = useDialogue();
+        const section = useTemplateRef<HTMLElement>('section');
         const { data: keys } = await useFetch('/api/terms/keys', { lazy: true, default: () => [] });
 
         return {
             config: useConfig(),
             dialogue,
+            section,
             keys,
         };
     },
@@ -165,6 +168,8 @@ export default defineComponent({
                     images: [],
                     base: null,
                 };
+                this.focus(false);
+                this.$emit('submit');
             } finally {
                 this.submitting = false;
             }
@@ -180,8 +185,13 @@ export default defineComponent({
                 images: word.images,
                 base: word.id,
             };
-            this.afterSubmit = false;
-            this.$el.scrollIntoView();
+            this.focus();
+        },
+        focus(editable = true): void {
+            if (editable) {
+                this.afterSubmit = false;
+            }
+            this.section?.scrollIntoView();
         },
     },
 });

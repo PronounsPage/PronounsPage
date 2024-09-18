@@ -1,11 +1,11 @@
 <template>
-    <section v-if="config.nouns.enabled && $user()">
+    <section v-if="config.nouns.enabled && $user()" ref="section" class="scroll-mt-7">
         <div v-if="afterSubmit" class="alert alert-success text-center">
             <p>
                 <T>nouns.submit.thanks</T>
             </p>
             <p>
-                <button class="btn btn-success" @click="afterSubmit = false">
+                <button class="btn btn-success" @click="focus()">
                     <Icon v="plus" />
                     <T>nouns.submit.another</T>
                 </button>
@@ -168,11 +168,14 @@ const emptyForm = (config: Config): MinimalNoun => {
 };
 
 export default defineComponent({
+    emits: ['submit'],
     setup() {
         const config = useConfig();
+        const section = useTemplateRef<HTMLElement>('section');
         return {
             config,
             dialogue: useDialogue(),
+            section,
             form: ref(emptyForm(config)),
         };
     },
@@ -212,6 +215,8 @@ export default defineComponent({
                 this.form = emptyForm(this.config);
                 this.templateVisible = false;
                 this.templateBase = '';
+                this.focus(false);
+                this.$emit('submit');
             } finally {
                 this.submitting = false;
             }
@@ -228,8 +233,13 @@ export default defineComponent({
                 sources: word.sources,
                 base: word.id,
             };
-            this.afterSubmit = false;
-            this.$el.scrollIntoView();
+            this.focus();
+        },
+        focus(editable = true): void {
+            if (editable) {
+                this.afterSubmit = false;
+            }
+            this.section?.scrollIntoView();
         },
     },
 });
