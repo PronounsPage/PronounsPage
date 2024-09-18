@@ -58,7 +58,7 @@
                         <label class="text-nowrap"><strong>
                             <T>profile.flags</T>
                         </strong></label>
-                        <ListInput v-model="form.flags" />
+                        <FlagList v-model="form.flags" />
                     </div>
                 </div>
                 <div class="col-12 col-lg-4">
