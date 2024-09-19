@@ -285,27 +285,27 @@ nouns:
     pluralsRequired: false
     categories:
         -
-            key: 'Bezeichnung'
+            key: 'bezeichnung'
             text: 'Bezeichnung'
             icon: 'user'
         -
-            key: 'Beziehung'
+            key: 'beziehung'
             text: 'Beziehung'
             icon: 'user-friends'
         -
-            key: 'Tätigkeit'
+            key: 'tätigkeit'
             text: 'Tätigkeit'
             icon: 'suitcase'
         -
-            key: 'Nationalität'
+            key: 'nationalität'
             text: 'Nationalität'
             icon: 'passport'
         -
-            key: 'Adjektiv'
+            key: 'adjektiv'
             text: 'Adjektiv'
             icon: 'stream'
         -
-            key: 'Grammatik'
+            key: 'grammatik'
             text: 'Grammatik'
             icon: 'spell-check'
     declension: false
