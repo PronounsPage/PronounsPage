@@ -9,18 +9,22 @@ home:
     why: 'Pri kio temas ĉiuj ĉi pronomoj?'
     about:
         - >
-            Ni ĉiuj havas pronomojn. Ili estas tiuj vortoj, kiujn ni uzas anstataŭ nomi iun laŭ ties nomo ĉiufoje, kiam ni mencias rin.
-            Plej multaj homoj uzas {/li=“li”} kaj {/ŝi=“ŝi”}, do oni ofte tuj konjektas ies genron laŭ ties aspekto. Sed fakte ne estas tiel simple...
+            Ni ĉiuj havas pronomojn. Ili estas tiuj vortoj, kiujn ni uzas anstataŭ uzi ies nomo ĉiufoje, kiam ni mencias
+            rin. Plej multaj homoj uzas la pronomojn «{/li=li}» kaj «{/ŝi=ŝi}», do oni ofte tuj konjektas ies genron laŭ
+            ties aspekto. Sed fakte ne estas tiel simple…
         - >
-            Genro estas malsimpla. Iuj homoj «ne aspektas» kiel sia genro. Iuj preferas esti nomitaj alimaniere ol tiel, kiel vi eble supozus. Por iuj
-            homoj ne taŭgas epitetoj «vira» aŭ «ina», kaj preferas pli neŭtralan lingvon.
+            Genro estas malsimpla. Iuj homoj <em>ne aspektas</em> kiel sia genro. Iuj preferas esti priparolataj
+            alimaniere ol tiel, kiel aliaj povus supozi. Por iuj homoj taŭgas nek la kategorio «maskla» (iĉa, vira) nek
+            «femala» (ina, virina). Ili preferas aliajn formojn aŭ pli neŭtralan lingvon.
         - >
-            Ĉi tiu ilo ebligas disvastigi ligilon al viaj pronomoj, kun ekzemplaj frazoj, por ke vi montru al homoj tiel, kiel vi volas priparoliĝi.
+            Ĉi tiu ilo ebligas disvastigi ligilon al viaj pronomoj, kun ekzemplaj frazoj, por ke vi montru al homoj, kiel
+            vi volas esti priparolata.
         - >
-            Kial tio gravas? Pro simpla homa deco. Vi ne nomu Aŝlejon «Samanto» nur ĉar vi pli ŝatas tiun nomon, aŭ ĉar «ŝi aspektas kiel Samanto al vi»,
-            aŭ eĉ se ŝi havas la nomon «Samanto» en sia naskiĝatestilo sed absolute malamas ĝin kaj preferas uzi «Aŝlejo»n. Kaj estas same,
-            teme pri pronomoj – se vi ne volas malĝentili kontraŭ iu, bonvolu alparoli rin ĝuste. La sola malsameco estas, ke oni kutime scias la nomojn, sed
-            ne la pronomojn. Oni prezentas sin per nomo, sed ne per pronomo. Ni ŝanĝu tion!
+            Kial tio gravas? Pro simpla homa deco. Vi ne nomus Karolinon «Viktorino», nur ĉar vi pli ŝatas tiun nomon, aŭ
+            ĉar al vi ŝi <em>aspektas kiel Viktorino<em>, aŭ eĉ ŝi estus nomita Viktorino de ŝiaj gepatroj, tamen ŝi
+            tutege malamas la nomon kaj pli ŝatas esti Katrino. Kaj same estas pri pronomoj – se vi ne volas esti
+            malĝentila al iu, bonvolu alparoli rin ĝuste. La sola malsamo estas, ke ni kutime scias oniajn nomojn, sed ne
+            oniajn pronomojn. Ni prezentas sin per nomo, sed ne per pronomo. Ni ŝanĝu tion!
     pronouns: 'Listo de popularaj pronomoj'
     generator:
         header: 'Generilo'
@@ -193,34 +197,36 @@ faq:
                     Neduumuloj ne ĉiam devas esti androginecaj, uzi neŭtralajn pronomojn, ktp.
                     Temas pri esti libera de genroroloj, ne pri krei novajn.
         why-respect:
-            question: 'Kial mi respektu tiajn <em>strangajn</em> pronomojn?'
+            question: 'Kial mi respektu tiajn «strangaj pronomoj»?'
             answer:
                 - >
-                    Ĉar adresi homojn tiel, kiel ili volas adresiĝi, estas la bazo de sociaj rilatoj.
-                    Vi ne nomus Aŝlejon «Samanto», vi ne forlasus «sinjoro»/«sinjorino» dum adresi la superulojn, ktp.
-                    Kaj estas homoj, kiuj ne volas nomiĝi aŭ «{/li=li}» aŭ «{/ŝi=ŝi}».
-                    Se vi ne akceptas tion, tio nur <em>vin</em> montras fie.
-                - >
-                    «Strangaj pronomoj» simple estas afero kutimiĝenda.
+                    Ĉar adresi homojn laŭ ties preferoj estas la bazo de sociaj rilatoj. Oni ne nomas Karolinon «Lidja»
+                    kaj oni adresas gravulon aŭ sian superulon «sinjor(iĉ)o» aŭ «sinjorino», se tiu tiel volas, ktp. Kaj
+                    estas homoj, kiuj ne volas esti nomataj nek «{/li=li}» nek «{/ŝi=ŝi}». Se vi ne akceptas tion, tio
+                    igas <em>vin</em> malĝentila.
+                - 'Oni simple devas alkutimiĝi al la «strangaj pronomoj».'
         how-to-know:
-            question: 'Kiel mi sciu manieron de adresi iun?'
+            question: 'Kiel mi eksciu, kiel paroli pri iu?'
             answer:
                 - >
-                    Vi povas simple demandi! Jes, eble estas iom malgracie, sed ju pli oni tiel faras, des malpli malgracia
-                    fariĝas tio. Se oni povas simple peti ies nomon, kial ne ties pronomon?
+                    Vi povas simple demandi! Jes, eble tio ŝajnas iom malgracia, sed ju pli oni tion faros, des malpli
+                    malgracia tio iĝos. Se oni povas demandi pri ies nomo, kial ne ankaŭ pri ties pronomo?
                 - >
-                    (Sed bonvolu ne frazigu tion: «ĉu vi estas viro aŭ virino?».
-                    Tiu demando implicas, ke nur estas du ĝustaj respondoj,
-                    kaj sugestas nesanan scivolemon pri ies seksorganoj.
-                    Anstataŭe, vi povas simple demandi: «kiuj estas viaj pronomoj?» aŭ «kiel mi adresu vin?».)
+                    (Tamen bonvolu ne demendi pri tio jene: «ĉu vi estas uliĉo aŭ ulino?». Tiu demando implicas, ke
+                    ekzistas nur du ĝustaj respondoj kaj sugestas netaŭgan scivolemon pri ies seksorganoj. Anstataŭ tio
+                    vi povas simple demandi: «kiuj estas viaj pronomoj?»)
                 - >
-                    Ĝi ankaŭ gravas normaligi simple diri al homoj viaj pronomoj
-                    “Saluton, Mi estas Michæl, {/li=li/lin}”. Ĝi ne malfacilas – sed por transgenruloj kaj nebinaruloj, ĝi signifas tiom.
-                    Ĝi eĉ estas farata pli facile rete: simple meti viajn promomojn (aŭ ligilo al ekzemploj de nia retejo) al via bio.
+                    Gravas ankaŭ normaligi simple tion, ke oni diru siajn pronomojn dum sinprezentoado. «Saluton, mi
+                    nomiĝas Miĉjo, mia pronomo estas «{li}»». Tio ne estas malfacila – tamen tre grava al transgenruloj
+                    kaj neduumuloj! Kaj tio eĉ pli simplas interrete: simple metu viaj(n) pronomo(j)n (aŭ ligilon al
+                    ekzemploj ĉe nia retejo) en priskribon de socireteja konto. En Esperanto sufiĉas nur la nominativa
+                    formo, ekzemple «{ri}», ĉar oni scias, kiel aldoni finaĵojn por fari aliajn formojn (rin, ria, rian,
+                    riaj, riajn).
                 - >
-                    Memoru ke multaj homoj eble uzas malsaman nomon kaj a malsamajn pronomoj dependante sur la situacio.
-                    They might not be out among friends or coworkers yet, but among friends be comfortable living their truth.
-                    Be mindful. You might for instance ask them “which pronouns should I use in front of your boss?”, etc.
+                    Memoru ke multaj homoj eble uzas malsaman nomon kaj a malsamajn pronomoj dependante de situacio.
+                    Zorgu pri tio, ke ne ĉiu estas plene elŝrankiĝinta, iu povas kaŝi sian veron identecon de siaj
+                    familianoj kaj komforte vivi laŭ ĝi en ties amika rondo. Eblas demandi ekzemple «kiel mi priparolu
+                    vin antaŭ via ĉefo?».
                 - >
                     Some people give multiple pronouns, eg. “{/he&she=he/she}” or “{/they&he=they/he}”.
                     That means they like all of those forms. Usually, the first one is the preferred one.
@@ -295,12 +301,10 @@ faq:
             question: 'Kial mi ne diru «genraj pronomoj»?'
             answer:
                 - >
-                    Because gender ≠ pronouns. Pronouns are just grammar. Neduumuloj povas uzi duumajn pronomojn, iuj
-                    lesboj uzas {/li=“li”} pro kulturaj kialoj, ktp.
-                - |
-                    Ĉar genro ≠ pronomoj. Pronomoj estas gramatika afero. Neduumuloj povas uzi duumajn pronomojn, iuj lesbianoj uzas “li” pro kulturaj kialoj ktp.
-
-                    Diru simple «pronomoj» aŭ genraj «pronomoj».
+                    Ĉar genro ≠ pronomoj. Pronomoj estas nur gramatika afero. Neduumuloj povas uzi duumajn pronomojn, iuj
+                    lesbaninoj uzas {/li=«li»} pro kulturaj kialoj ktp.", "Diru simple «pronomoj» aŭ personaj «pronomoj».
+                - >
+                    Diru simple «pronomoj» aŭ personaj «pronomoj»
         flags:
             question: 'Ĉu vi povus aldoni ĉi tiun flagon? Ĉu vi povus forigi tiun flagon?'
             answer:
@@ -378,6 +382,8 @@ contact:
         intro: >
             Pronouns.page estas malfermfonta projekto kreita de volontuloj. Vi ankaŭ povas aldoni vian kontribuon! Jen
             kelkaj areoj kie ni farus dankas vian helpon. Aktivaj kontribuantoj estos invititaj aliĝi al nia teamo.
+        entries:
+            header: 'Aldonu enhavojn'
         translations:
             header: 'Aldonu aŭ korektu tradukojn'
             description: >
@@ -419,7 +425,7 @@ user:
     avatar:
         change: 'Ŝanĝi'
         social: >
-            Vi ankaŭ povas kopii profilbildon de via konektita soci-reteja konto – simple alklaku ĝin en la listo sube.
+            Vi povas ankaŭ kopii profilbildon el via konektita socireteja konto – simple alklaku ĝin en la listo sube.
     deleteAccount: 'Forigi la konton @%username%'
     deleteAccountConfirm: 'Ĉu vi certas, ke vi volas forigi vian konton? Vi ne povos malfari ĉi tion!'
     socialConnection:
@@ -536,6 +542,7 @@ quotation:
     colon: ':'
 
 localise:
+    shorter: 'Aldoni pli'
     short: 'Aldonado de novaj lingvoversioj'
     long: 'Ĉu vi ŝatus krei novan lingvan version? Bonege! Bonvolu legi'
     longLink: 'ĉi tiun anglalingvan gvidilon!'
@@ -543,7 +550,7 @@ localise:
 images:
     upload:
         instruction: 'Alklaku ĉi tie aŭ tiru ĉi tien viajn bildojn'
-        instructionShort: 'Alŝutu'
+        instructionShort: 'Alŝuti'
 
 error:
     generic: 'Io fuŝiĝis, bonvolu reprovi ...'
