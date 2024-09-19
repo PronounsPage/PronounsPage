@@ -1,6 +1,6 @@
 import { Pronoun, PronounGroup } from './classes.ts';
 import Compressor from './compressor.ts';
-import { buildDict, buildList, isEmoji, unescapeControlSymbols } from './helpers.ts';
+import { buildDict, buildList, isEmoji, splitSlashes, unescapeControlSymbols } from './helpers.ts';
 import MORPHEMES from '../data/pronouns/morphemes.ts';
 import type { Config, NullPronounsConfig } from '../locale/config.ts';
 import type { Translator } from './translator.ts';
@@ -69,29 +69,6 @@ const buildPronounFromTemplate = (config: Config, key: string, template: Pronoun
 };
 
 export const NULL_PRONOUNS_MAXLENGTH = 32;
-
-const splitSlashes = (path: string): string[] => {
-    const chunks = [];
-    let escape = false;
-    let currentChunk = '';
-    for (const character of path) {
-        if (escape) {
-            currentChunk += `\`${character}`;
-            escape = false;
-        } else {
-            if (character === '`') {
-                escape = true;
-            } else if (character === '/') {
-                chunks.push(currentChunk);
-                currentChunk = '';
-            } else {
-                currentChunk += character;
-            }
-        }
-    }
-    chunks.push(currentChunk);
-    return chunks;
-};
 
 const isModifier = (chunk: string, key: string, translator: Translator): boolean => {
     // use both locale and base translations to ensure backwards compatibility if key gets translated

@@ -327,3 +327,7 @@ body:not(.reduced-colours) {
     --bs-badge-font-size: 0.95em;
     //--bs-badge-font-weight: normal;
 }
+
+.scroll-mt-7 {
+    scroll-margin-top: 6 * $spacer;
+}

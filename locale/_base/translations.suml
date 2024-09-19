@@ -111,7 +111,6 @@ sources:
     subheader: 'Text corpus of nonbinary and gender neutral language'
     toc: 'Show table of contents'
     type:
-        All: 'All'
         Book: 'Books'
         Article: 'Articles'
         Movie: 'Movies'
@@ -202,6 +201,8 @@ nouns:
     singularShort: 'sing.'
     plural: 'plural'
     pluralShort: 'pl.'
+
+    categories: 'Category'
 
     image: 'Picture'
 
@@ -899,6 +900,7 @@ crud:
     filter: 'Search…'
     filterLong: 'Search…'
     search: 'Search…'
+    all: 'All'
     author: 'Added by'
     saved: 'Changes saved successfully!'
     loginRequired: '{/account=Log in} to submit an entry'

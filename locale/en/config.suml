@@ -141,6 +141,23 @@ nouns:
     collapsable: false
     plurals: true
     pluralsRequired: false
+    categories:
+        -
+            key: 'determiner'
+            text: 'Determiner'
+            icon: 'user'
+        -
+            key: 'relationship'
+            text: 'Relationship'
+            icon: 'user-friends'
+        -
+            key: 'occupation'
+            text: 'Occupation'
+            icon: 'suitcase'
+        -
+            key: 'adjective'
+            text: 'Adjective'
+            icon: 'stream'
     declension: false
     submit: true
     templates:
@@ -151,24 +168,67 @@ community:
 
 inclusive:
     enabled: true
-    categories: ['non-heteronormativity', 'transgender', 'intersex', 'feminism', 'disability and neurodiversity', 'race and nationality', 'poverty', 'mental health']
+    categories:
+        -
+            key: 'non-heteronormativity'
+            text: 'non-heteronormativity'
+        -
+            key: 'transgender'
+            text: 'transgender'
+        -
+            key: 'intersex'
+            text: 'intersex'
+        -
+            key: 'feminism'
+            text: 'feminism'
+        -
+            key: 'disability and neurodiversity'
+            text: 'disability and neurodiversity'
+        -
+            key: 'race and nationality'
+            text: 'race and nationality'
+        -
+            key: 'poverty'
+            text: 'poverty'
+        -
+            key: 'mental health'
+            text: 'mental health'
     route: 'inclusive'
 
 terminology:
     enabled: true
     published: true
     categories:
-        - 'sexual orientation'
-        - 'romantic orientation'
-        - 'tertiary orientation'
-        - 'gender'
-        - 'gender expression'
-        - 'relationship model'
-        - 'language'
-        - 'attraction'
-        - 'politics'
-        - 'prejudice'
-
+        -
+            key: 'sexual orientation'
+            text: 'sexual orientation'
+        -
+            key: 'romantic orientation'
+            text: 'romantic orientation'
+        -
+            key: 'tertiary orientation'
+            text: 'tertiary orientation'
+        -
+            key: 'gender'
+            text: 'gender'
+        -
+            key: 'gender expression'
+            text: 'gender expression'
+        -
+            key: 'relationship model'
+            text: 'relationship model'
+        -
+            key: 'language'
+            text: 'language'
+        -
+            key: 'attraction'
+            text: 'attraction'
+        -
+            key: 'politics'
+            text: 'politics'
+        -
+            key: 'prejudice'
+            text: 'prejudice'
     route: 'terminology'
 
 names:

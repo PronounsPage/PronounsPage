@@ -55,6 +55,7 @@ nouns:
     collapsable: false
     plurals: true
     pluralsRequired: false
+    categories: []
     declension: false
     submit: true
     templates:
@@ -70,16 +71,36 @@ terminology:
     enabled: true
     published: true
     categories:
-        - 'orientation sexuelle'
-        - 'orientation romantique'
-        - 'orientation tertiaire'
-        - 'genre'
-        - 'expression du genre'
-        - 'modèle de relation'
-        - 'langage'
-        - 'attirance'
-        - 'politique'
-        - 'préjugé'
+        -
+            key: 'orientation sexuelle'
+            text: 'orientation sexuelle'
+        -
+            key: 'orientation romantique'
+            text: 'orientation romantique'
+        -
+            key: 'orientation tertiaire'
+            text: 'orientation tertiaire'
+        -
+            key: 'genre'
+            text: 'genre'
+        -
+            key: 'expression du genre'
+            text: 'expression du genre'
+        -
+            key: 'modèle de relation'
+            text: 'modèle de relation'
+        -
+            key: 'langage'
+            text: 'langage'
+        -
+            key: 'attirance'
+            text: 'attirance'
+        -
+            key: 'politique'
+            text: 'politique'
+        -
+            key: 'préjugé'
+            text: 'préjugé'
     route: 'terminologie'
 
 names:

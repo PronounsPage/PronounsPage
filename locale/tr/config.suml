@@ -26,6 +26,7 @@ nouns:
     collapsable: false
     plurals: true
     pluralsRequired: false
+    categories: []
     declension: false
     submit: true
     templates:
@@ -36,24 +37,67 @@ community:
 
 inclusive:
     enabled: true
-    categories: ['heteronormativite dışı', 'transseksüel', 'interseks', 'feminizm', 'engellilik ve nöroçeşitlilik', 'ırk ve milliyet', 'yoksulluk', 'akıl sağlığı']
+    categories:
+        -
+            key: 'heteronormativite dışı'
+            text: 'heteronormativite dışı'
+        -
+            key: 'transseksüel'
+            text: 'transseksüel'
+        -
+            key: 'interseks'
+            text: 'interseks'
+        -
+            key: 'feminizm'
+            text: 'feminizm'
+        -
+            key: 'engellilik ve nöroçeşitlilik'
+            text: 'engellilik ve nöroçeşitlilik'
+        -
+            key: 'ırk ve milliyet'
+            text: 'ırk ve milliyet'
+        -
+            key: 'yoksulluk'
+            text: 'yoksulluk'
+        -
+            key: 'akıl sağlığı'
+            text: 'akıl sağlığı'
     route: 'kapsayıcılık'
 
 terminology:
     enabled: true
     published: true
     categories:
-        - 'cinsel yönelim'
-        - 'romantik yönelim'
-        - 'üçüncül yönelim'
-        - 'cinsiyet'
-        - 'cinsiyet ifadesi'
-        - 'ilişki modeli'
-        - 'dil'
-        - 'çekim'
-        - 'politika'
-        - 'ön yargı'
-
+        -
+            key: 'cinsel yönelim'
+            text: 'cinsel yönelim'
+        -
+            key: 'romantik yönelim'
+            text: 'romantik yönelim'
+        -
+            key: 'üçüncül yönelim'
+            text: 'üçüncül yönelim'
+        -
+            key: 'cinsiyet'
+            text: 'cinsiyet'
+        -
+            key: 'cinsiyet ifadesi'
+            text: 'cinsiyet ifadesi'
+        -
+            key: 'ilişki modeli'
+            text: 'ilişki modeli'
+        -
+            key: 'dil'
+            text: 'dil'
+        -
+            key: 'çekim'
+            text: 'çekim'
+        -
+            key: 'politika'
+            text: 'politika'
+        -
+            key: 'ön yargı'
+            text: 'ön yargı'
     route: 'terminoloji'
 
 names:

@@ -11,19 +11,25 @@ export const normalizeUrl = (page: URL): URL => {
     if (USER_SUBPAGE.test(page.pathname)) {
         page.pathname = page.pathname.replace(USER_SUBPAGE, '/$1/--redacted--');
     }
+    page.search = '';
     page.hash = '';
     return page;
 };
 
 export default defineNuxtPlugin(() => {
     const router = useRouter();
-    router.afterEach((to) => {
+    router.afterEach((to, from) => {
         try {
-            const url = normalizeUrl(new URL(to.fullPath, window.location.href));
-            console.debug('[analytics] tracking page view:', url.toString());
+            const toUrl = normalizeUrl(new URL(to.fullPath, window.location.href));
+            const fromUrl = normalizeUrl(new URL(from.fullPath, window.location.href));
+            if (toUrl.toString() === fromUrl.toString()) {
+                // same page, but different search param
+                return;
+            }
+            console.debug('[analytics] tracking page view:', toUrl.toString());
             useTrackPageview({
                 data: {
-                    url: url.toString(),
+                    url: toUrl.toString(),
                 },
             });
         } catch (error) {

@@ -1,7 +1,7 @@
 <template>
-    <section class="table-responsive">
+    <section ref="section" class="table-responsive scroll-mt-7">
         <table :class="['table table-striped table-hover', fixed ? `table-fixed-${columns}` : '']">
-            <thead ref="thead">
+            <thead>
                 <tr>
                     <td :colspan="columns">
                         <nav v-if="pages > 1">
@@ -70,10 +70,6 @@
 <script lang="ts">
 import { defineComponent } from 'vue';
 
-interface Refs {
-    thead: HTMLTableSectionElement | undefined;
-}
-
 type VPage = {
     page: number;
     text: string | number;
@@ -94,15 +90,13 @@ export default defineComponent({
         fixed: { type: Boolean },
         count: { type: Boolean },
     },
-    data() {
+    setup() {
         return {
-            page: 0,
+            section: useTemplateRef<HTMLElement>('section'),
+            page: ref(0),
         };
     },
     computed: {
-        $tRefs(): Refs {
-            return this.$refs as unknown as Refs;
-        },
         dataPage(): unknown {
             return this.data.slice(this.page * this.perPage, (this.page + 1) * this.perPage);
         },
@@ -130,9 +124,7 @@ export default defineComponent({
             this.page = 0;
         },
         focus() {
-            setTimeout((_) => {
-                this.$tRefs.thead?.scrollIntoView();
-            }, 300);
+            this.section?.scrollIntoView();
         },
     },
 });

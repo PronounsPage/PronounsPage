@@ -223,6 +223,7 @@ nouns:
     collapsable: false
     plurals: true
     pluralsRequired: true
+    categories: []
     declension: true
     submit: true
     templates:
@@ -239,23 +240,67 @@ community:
 
 inclusive:
     enabled: true
-    categories: ['nieheteronormatywność', 'transpłciowość', 'interpłciowość', 'feminizm', 'niepełnosprawność i neuroróżnorodność', 'rasa i narodowość', 'ubóstwo', 'zdrowie psychiczne']
+    categories:
+        -
+            key: 'nieheteronormatywność'
+            text: 'nieheteronormatywność'
+        -
+            key: 'transpłciowość'
+            text: 'transpłciowość'
+        -
+            key: 'interpłciowość'
+            text: 'interpłciowość'
+        -
+            key: 'feminizm'
+            text: 'feminizm'
+        -
+            key: 'niepełnosprawność i neuroróżnorodność'
+            text: 'niepełnosprawność i neuroróżnorodność'
+        -
+            key: 'rasa i narodowość'
+            text: 'rasa i narodowość'
+        -
+            key: 'ubóstwo'
+            text: 'ubóstwo'
+        -
+            key: 'zdrowie psychiczne'
+            text: 'zdrowie psychiczne'
     route: 'inkluzywny'
 
 terminology:
     enabled: true
     published: true
     categories:
-        - 'orientacja seksualna'
-        - 'orientacja romantyczna'
-        - 'orientacja tertiarna'
-        - 'płeć'
-        - 'ekspresja płciowa'
-        - 'model relacji'
-        - 'język'
-        - 'pociąg'
-        - 'polityka'
-        - 'uprzedzenia'
+        -
+            key: 'orientacja seksualna'
+            text: 'orientacja seksualna'
+        -
+            key: 'orientacja romantyczna'
+            text: 'orientacja romantyczna'
+        -
+            key: 'orientacja tertiarna'
+            text: 'orientacja tertiarna'
+        -
+            key: 'płeć'
+            text: 'płeć'
+        -
+            key: 'ekspresja płciowa'
+            text: 'ekspresja płciowa'
+        -
+            key: 'model relacji'
+            text: 'model relacji'
+        -
+            key: 'język'
+            text: 'język'
+        -
+            key: 'pociąg'
+            text: 'pociąg'
+        -
+            key: 'polityka'
+            text: 'polityka'
+        -
+            key: 'uprzedzenia'
+            text: 'uprzedzenia'
     route: 'terminologia'
 
 names:

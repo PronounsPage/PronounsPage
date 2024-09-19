@@ -258,6 +258,29 @@ export const sleep = (milliseconds: number): Promise<void> => {
     return new Promise((resolve) => setTimeout(resolve, milliseconds));
 };
 
+export const splitSlashes = (path: string): string[] => {
+    const chunks = [];
+    let escape = false;
+    let currentChunk = '';
+    for (const character of path) {
+        if (escape) {
+            currentChunk += `\`${character}`;
+            escape = false;
+        } else {
+            if (character === '`') {
+                escape = true;
+            } else if (character === '/') {
+                chunks.push(currentChunk);
+                currentChunk = '';
+            } else {
+                currentChunk += character;
+            }
+        }
+    }
+    chunks.push(currentChunk);
+    return chunks;
+};
+
 const escapeChars = {
     '&': '&amp;',
     '<': '&lt;',
@@ -278,7 +301,7 @@ export const escapeControlSymbols = (text: string | null): string | null => {
     }
     // a backtick is used because browsers replace backslashes
     // with forward slashes if they are not url-encoded
-    return text.replaceAll(/[`&/|,]/g, '`$&');
+    return text.replaceAll(/[`&/|,:]/g, '`$&');
 };
 
 export const unescapeControlSymbols = (text: string | null): string | null => {

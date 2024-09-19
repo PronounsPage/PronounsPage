@@ -60,6 +60,7 @@ nouns:
     collapsable: false
     plurals: true
     pluralsRequired: false
+    categories: []
     declension: false
     submit: true
     templates:
@@ -75,17 +76,36 @@ terminology:
     enabled: true
     published: true
     categories:
-        - 'seksuele geaardheid'
-        - 'romantische geaardheid'
-        - 'tertiaire geaardheid'
-        - 'gender'
-        - 'gender expressie'
-        - 'relatiemodel'
-        - 'taal'
-        - 'aantrekking'
-        - 'politiek'
-        - 'vooroordeel'
-
+        -
+            key: 'seksuele geaardheid'
+            text: 'seksuele geaardheid'
+        -
+            key: 'romantische geaardheid'
+            text: 'romantische geaardheid'
+        -
+            key: 'tertiaire geaardheid'
+            text: 'tertiaire geaardheid'
+        -
+            key: 'gender'
+            text: 'gender'
+        -
+            key: 'gender expressie'
+            text: 'gender expressie'
+        -
+            key: 'relatiemodel'
+            text: 'relatiemodel'
+        -
+            key: 'taal'
+            text: 'taal'
+        -
+            key: 'aantrekking'
+            text: 'aantrekking'
+        -
+            key: 'politiek'
+            text: 'politiek'
+        -
+            key: 'vooroordeel'
+            text: 'vooroordeel'
     route: 'terminologie'
 
 names:

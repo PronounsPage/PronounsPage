@@ -92,7 +92,6 @@ sources:
     subheader: 'Corpus de textes en langage neutre'
     toc: 'Voir la table des matières'
     type:
-        All: 'Tout'
         Book: 'Livres'
         Article: 'Articles'
         Movie: 'Films'
@@ -669,6 +668,7 @@ crud:
     filter: 'Filtrer'
     filterLong: 'Filtrer la liste…'
     search: 'Chercher…'
+    all: 'Tout'
     author: 'Ajouté par'
     saved: 'Modifications enregistrées !'
     loginRequired: '{/compte=Connectez-vous} pour proposer un mot'

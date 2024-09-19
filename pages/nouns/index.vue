@@ -17,7 +17,7 @@
 
         <NounsExtra>
             <details v-if="config.nouns.collapsable" ref="dictionarywrapper" class="border mb-3">
-                <summary class="bg-light p-3" @click="$tRefs.collapsabledictionary?.loadNouns()">
+                <summary class="bg-light p-3" @click="collapsabledictionary?.loadNouns()">
                     <h4 class="h5 d-inline">
                         <Icon v="book" />
                         <T>nouns.dictionary</T>
@@ -27,7 +27,7 @@
                     <Dictionary ref="collapsabledictionary" />
                 </div>
             </details>
-            <Dictionary v-else ref="dictionary" load />
+            <Dictionary v-else load />
         </NounsExtra>
     </Page>
 </template>
@@ -40,13 +40,6 @@ import NounsNav from '~/data/nouns/NounsNav.vue';
 import NounsExtra from '~/data/nouns/NounsExtra.vue';
 import type Dictionary from '~/components/Dictionary.vue';
 import useConfig from '~/composables/useConfig.ts';
-import useHash from '~/composables/useHash.ts';
-
-interface Refs {
-    dictionarywrapper: HTMLDetailsElement | undefined;
-    collapsabledictionary: InstanceType<typeof Dictionary> | undefined;
-    dictionary: InstanceType<typeof Dictionary> | undefined;
-}
 
 export default defineComponent({
     components: { NounsNav, NounsExtra },
@@ -60,26 +53,22 @@ export default defineComponent({
             title: translator.translate('nouns.headerLonger'),
             description: translator.translate('nouns.description'),
         }, translator);
-        const { handleHash } = useHash();
-        return {
-            config: useConfig(),
-            handleHash,
-        };
-    },
-    computed: {
-        $tRefs(): Refs {
-            return this.$refs as unknown as Refs;
-        },
-    },
-    mounted() {
-        this.handleHash(this.config.nouns.hashNamespace || '', (filter) => {
-            if (this.$tRefs.dictionarywrapper) {
-                this.$tRefs.dictionarywrapper.open = true;
-                this.$tRefs.collapsabledictionary?.setFilter(filter);
-            } else {
-                this.$tRefs.dictionary?.setFilter(filter);
+
+        const filter = useFilterWithCategory();
+        const dictionarywrapper = useTemplateRef<HTMLDetailsElement>('dictionarywrapper');
+        const collapsabledictionary = useTemplateRef<InstanceType<typeof Dictionary>>('collapsabledictionary');
+        watchEffect(() => {
+            if (filter.value.text && dictionarywrapper.value) {
+                dictionarywrapper.value.open = true;
+                collapsabledictionary.value?.loadNouns();
             }
         });
+
+        return {
+            config: useConfig(),
+            filter,
+            collapsabledictionary,
+        };
     },
 });
 </script>

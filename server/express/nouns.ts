@@ -30,6 +30,7 @@ interface NounRow {
     author_id: string | null;
     deleted: number;
     sources: string | null;
+    categories: string | null;
 }
 
 type NounRowWithAuthor = NounRow & { author: User['username'] };
@@ -130,11 +131,12 @@ router.post('/nouns/submit', handleErrorAsync(async (req, res) => {
 
     const id = ulid();
     await req.db.get(SQL`
-        INSERT INTO nouns (id, masc, fem, neutr, mascPl, femPl, neutrPl, sources, approved, base_id, locale, author_id)
+        INSERT INTO nouns (id, masc, fem, neutr, mascPl, femPl, neutrPl, categories, sources, approved, base_id, locale, author_id)
         VALUES (
             ${id},
             ${req.body.masc.join('|')}, ${req.body.fem.join('|')}, ${req.body.neutr.join('|')},
             ${req.body.mascPl.join('|')}, ${req.body.femPl.join('|')}, ${req.body.neutrPl.join('|')},
+            ${req.body.categories.join('|')},
             ${req.body.sources ? req.body.sources.join(',') : null},
             0, ${req.body.base}, ${global.config.locale}, ${req.user ? req.user.id : null}
         )

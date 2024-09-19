@@ -7,30 +7,13 @@
             </div>
         </section>
 
-        <section class="sticky-top">
-            <div class="input-group bg-white text-filter">
-                <span class="input-group-text">
-                    <Icon v="filter" />
-                </span>
-                <input ref="filter" v-model="filter" class="form-control border-primary" :placeholder="$t('crud.filterLong')">
-                <button v-if="filter" class="btn btn-outline-danger" @click="filter = ''; $tRefs.filter?.focus()">
-                    <Icon v="times" />
-                </button>
-                <button class="btn btn-success" @click="$tRefs.form?.$el.scrollIntoView({ block: 'center' })">
-                    <Icon v="plus-circle" />
-                    <T>nouns.submit.action</T>
-                </button>
-            </div>
-            <div class="btn-group mb-3 d-none d-md-flex bg-white category-filter">
-                <button
-                    v-for="category in config.inclusive.categories"
-                    :class="['btn btn-sm', filter === `:${category}` ? 'btn-primary' : 'btn-outline-primary']"
-                    @click="filter = filter === `:${category}` ? '' : `:${category}`"
-                >
-                    {{ category }}
-                </button>
-            </div>
-        </section>
+        <FilterBar
+            v-model="filter.text"
+            v-model:category="filter.category"
+            :categories="config.inclusive.categories"
+            submit-button
+            @submit-clicked="form?.focus()"
+        />
 
         <Table ref="dictionarytable" :data="visibleEntries()" :columns="3" :marked="(el: InclusiveEntry) => !el.approved" fixed>
             <template #header>
@@ -63,8 +46,12 @@
                         </div>
 
                         <ul class="list-inline">
-                            <li v-for="category in s.el.categories" class="list-inline-item">
-                                <a :href="`#:${category}`" class="badge bg-primary text-white" @click.prevent="filter = `:${category}`">
+                            <li v-for="category in s.el.categories" :key="category" class="list-inline-item">
+                                <a
+                                    :href="`#:${category}`"
+                                    class="badge bg-primary text-white"
+                                    @click.prevent="filter.category = category"
+                                >
                                     {{ category }}
                                 </a>
                             </li>
@@ -232,7 +219,7 @@
         <Separator icon="plus" />
 
         <div class="px-3">
-            <InclusiveSubmitForm ref="form" />
+            <InclusiveSubmitForm ref="form" @submit="reloadEntries()" />
         </div>
     </Loading>
 </template>
@@ -246,17 +233,9 @@ import type InclusiveSubmitForm from './InclusiveSubmitForm.vue';
 import type Table from './Table.vue';
 import useConfig from '../composables/useConfig.ts';
 import useDialogue from '../composables/useDialogue.ts';
-import useHash from '../composables/useHash.ts';
 
 interface Data {
-    filter: string,
     clearUrl: typeof clearUrl,
-}
-
-interface Refs {
-    filter: HTMLInputElement | undefined;
-    dictionarytable: InstanceType<typeof Table> | undefined;
-    form: InstanceType<typeof InclusiveSubmitForm> | undefined;
 }
 
 export default defineComponent({
@@ -264,7 +243,15 @@ export default defineComponent({
         load: { type: Boolean },
     },
     setup() {
-        const { setHash } = useHash();
+        const filter = useFilterWithCategory();
+
+        const dictionarytable = useTemplateRef<InstanceType<typeof Table>>('dictionarytable');
+        watch(filter, () => {
+            if (dictionarytable.value) {
+                dictionarytable.value.reset();
+                dictionarytable.value.focus();
+            }
+        });
 
         const entriesAsyncData = useAsyncData(async () => {
             const entriesRaw = await $fetch<InclusiveEntryRaw[]>('/api/inclusive');
@@ -290,34 +277,23 @@ export default defineComponent({
         return {
             config: useConfig(),
             dialogue: useDialogue(),
-            setHash,
+            filter,
             entriesAsyncData,
+            dictionarytable,
+            form: useTemplateRef<InstanceType<typeof InclusiveSubmitForm>>('form'),
         };
     },
     data(): Data {
         return {
-            filter: '',
             clearUrl,
         };
     },
     computed: {
-        $tRefs(): Refs {
-            return this.$refs as unknown as Refs;
-        },
         entries() {
             if (this.entriesAsyncData.status.value !== 'success') {
                 return {};
             }
             return this.entriesAsyncData.data.value!;
-        },
-    },
-    watch: {
-        filter() {
-            this.setHash('', this.filter);
-            if (this.$tRefs.dictionarytable) {
-                this.$tRefs.dictionarytable.reset();
-                this.$tRefs.dictionarytable.focus();
-            }
         },
     },
     mounted() {
@@ -332,22 +308,12 @@ export default defineComponent({
             }
             await this.entriesAsyncData.execute();
         },
-        async setFilter(filter: string): Promise<void> {
-            this.filter = filter;
-            await this.loadEntries();
-            if (filter) {
-                this.focus();
-            }
-        },
-        focus(): void {
-            (this.$el as HTMLElement).focus();
-            this.$el.scrollIntoView();
-            setTimeout((_) => {
-                this.$el.scrollIntoView();
-            }, 1000);
+        async reloadEntries(): Promise<void> {
+            await this.entriesAsyncData.execute();
+            this.form?.focus(false);
         },
         edit(entry: InclusiveEntry) {
-            this.$tRefs.form?.edit(entry);
+            this.form?.edit(entry);
         },
         async approve(entry: InclusiveEntry): Promise<void> {
             await this.dialogue.postWithAlertOnError(`/api/inclusive/approve/${entry.id}`);
@@ -415,22 +381,6 @@ export default defineComponent({
             &:hover .btn-label {
                 display: inline;
             }
-        }
-    }
-
-    @include media-breakpoint-up('md', $grid-breakpoints) {
-        .text-filter {
-            * {
-                border-bottom-left-radius: 0;
-                border-bottom-right-radius: 0;
-            }
-        }
-    }
-    .category-filter {
-        margin-top: -1px;
-        .btn {
-            border-top-left-radius: 0;
-            border-top-right-radius: 0;
         }
     }
 </style>

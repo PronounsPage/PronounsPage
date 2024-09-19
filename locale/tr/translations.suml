@@ -108,7 +108,6 @@ sources:
     subheader: 'Non-binary Text Corpus' # TODO
     toc: 'İçerikler'
     type:
-        All: 'Bütün Seçenekler'
         Book: 'Kitaplar'
         Article: 'Literatür ve Makaleler'
         Movie: 'Filmler'
@@ -1012,6 +1011,7 @@ crud:
     filter: 'Filtre'
     filterLong: 'Listeyi Filtrele…'
     search: 'Ara…'
+    all: 'Bütün Seçenekler'
     author: 'Tarafından eklendi'
     saved: 'Değişiklikler başarıyla kaydedildi!'
     loginRequired: 'Bir girdi açmak için {/hesap=Kayıt ol}'

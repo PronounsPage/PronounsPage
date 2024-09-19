@@ -112,6 +112,7 @@ nouns:
     collapsable: false
     plurals: true
     pluralsRequired: false
+    categories: []
     declension: false
     submit: true
     templates:
@@ -127,15 +128,33 @@ terminology:
     enabled: true
     published: true
     categories:
-        - 'orientare sexuală'
-        - 'orientare romantică'
-        - 'orientare terțiară'
-        - 'gen'
-        - 'expresia genului'
-        - 'modelul de relație'
-        - 'limbaj'
-        - 'atracție'
-        - 'politică'
+        -
+            key: 'orientare sexuală'
+            text: 'orientare sexuală'
+        -
+            key: 'orientare romantică'
+            text: 'orientare romantică'
+        -
+            key: 'orientare terțiară'
+            text: 'orientare terțiară'
+        -
+            key: 'gen'
+            text: 'gen'
+        -
+            key: 'expresia genului'
+            text: 'expresia genului'
+        -
+            key: 'modelul de relație'
+            text: 'modelul de relație'
+        -
+            key: 'limbaj'
+            text: 'limbaj'
+        -
+            key: 'atracție'
+            text: 'atracție'
+        -
+            key: 'politică'
+            text: 'politică'
         - 'prejudiciu'
 
     route: 'terminologie'

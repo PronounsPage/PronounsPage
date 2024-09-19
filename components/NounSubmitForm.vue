@@ -1,11 +1,11 @@
 <template>
-    <section v-if="$user()">
+    <section v-if="config.nouns.enabled && $user()" ref="section" class="scroll-mt-7">
         <div v-if="afterSubmit" class="alert alert-success text-center">
             <p>
                 <T>nouns.submit.thanks</T>
             </p>
             <p>
-                <button class="btn btn-success" @click="afterSubmit = false">
+                <button class="btn btn-success" @click="focus()">
                     <Icon v="plus" />
                     <T>nouns.submit.another</T>
                 </button>
@@ -38,6 +38,11 @@
                     />
                 </div>
             </div>
+            <CategoriesSelector
+                v-model="form.categories"
+                :label="$t('nouns.categories')"
+                :categories="config.nouns.categories"
+            />
             <div v-if="$isGranted('sources')" class="form-group">
                 <label><strong><T>sources.referenced</T><T>quotation.colon</T></strong></label>
                 <ListInput v-model="form.sources" />
@@ -156,17 +161,21 @@ const emptyForm = (config: Config): MinimalNoun => {
         mascPl: config.nouns.pluralsRequired ? [''] : [],
         femPl: config.nouns.pluralsRequired ? [''] : [],
         neutrPl: config.nouns.pluralsRequired ? [''] : [],
+        categories: [],
         sources: [],
         base: null,
     };
 };
 
 export default defineComponent({
+    emits: ['submit'],
     setup() {
         const config = useConfig();
+        const section = useTemplateRef<HTMLElement>('section');
         return {
             config,
             dialogue: useDialogue(),
+            section,
             form: ref(emptyForm(config)),
         };
     },
@@ -206,6 +215,8 @@ export default defineComponent({
                 this.form = emptyForm(this.config);
                 this.templateVisible = false;
                 this.templateBase = '';
+                this.focus(false);
+                this.$emit('submit');
             } finally {
                 this.submitting = false;
             }
@@ -218,11 +229,17 @@ export default defineComponent({
                 mascPl: word.mascPl,
                 femPl: word.femPl,
                 neutrPl: word.neutrPl,
+                categories: word.categories,
                 sources: word.sources,
                 base: word.id,
             };
-            this.afterSubmit = false;
-            this.$el.scrollIntoView();
+            this.focus();
+        },
+        focus(editable = true): void {
+            if (editable) {
+                this.afterSubmit = false;
+            }
+            this.section?.scrollIntoView();
         },
     },
 });

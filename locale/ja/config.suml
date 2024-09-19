@@ -57,6 +57,7 @@ nouns:
     collapsable: false
     plurals: true
     pluralsRequired: false
+    categories: []
     declension: false
     submit: true
     templates:
@@ -72,15 +73,33 @@ terminology:
     enabled: true
     published: true
     categories:
-        - '性的指向'
-        - 'ロマンティック・オリエンテーション'
-        - 'ノンセクシュアルやノンロマンティックタイプ'
-        - 'ジェンダー'
-        - 'ジェンダー表現'
-        - 'リレーションシップタイプ'
-        - '言語'
-        - '魅力のタイプ'
-        - '政治'
+        -
+            key: '性的指向'
+            text: '性的指向'
+        -
+            key: 'ロマンティック・オリエンテーション'
+            text: 'ロマンティック・オリエンテーション'
+        -
+            key: 'ノンセクシュアルやノンロマンティックタイプ'
+            text: 'ノンセクシュアルやノンロマンティックタイプ'
+        -
+            key: 'ジェンダー'
+            text: 'ジェンダー'
+        -
+            key: 'ジェンダー表現'
+            text: 'ジェンダー表現'
+        -
+            key: 'リレーションシップタイプ'
+            text: 'リレーションシップタイプ'
+        -
+            key: '言語'
+            text: '言語'
+        -
+            key: '魅力のタイプ'
+            text: '魅力のタイプ'
+        -
+            key: '政治'
+            text: '政治'
     route: '用語'
 
 names:

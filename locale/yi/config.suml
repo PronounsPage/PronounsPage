@@ -47,6 +47,7 @@ nouns:
     collapsable: false
     plurals: true
     pluralsRequired: false
+    categories: []
     declension: false
     submit: true
     templates:
@@ -59,15 +60,33 @@ terminology:
     enabled: true
     published: true
     categories:
-        - 'orientacja seksualna'
-        - 'orientacja romantyczna'
-        - 'orientacja tertiarna'
-        - 'określenie orientacji romantycznej i seksualnej'
-        - 'płeć'
-        - 'ekspresja płciowa'
-        - 'model relacji'
-        - 'język'
-        - 'pociąg'
+        -
+            key: 'orientacja seksualna'
+            text: 'orientacja seksualna'
+        -
+            key: 'orientacja romantyczna'
+            text: 'orientacja romantyczna'
+        -
+            key: 'orientacja tertiarna'
+            text: 'orientacja tertiarna'
+        -
+            key: 'określenie orientacji romantycznej i seksualnej'
+            text: 'określenie orientacji romantycznej i seksualnej'
+        -
+            key: 'płeć'
+            text: 'płeć'
+        -
+            key: 'ekspresja płciowa'
+            text: 'ekspresja płciowa'
+        -
+            key: 'model relacji'
+            text: 'model relacji'
+        -
+            key: 'język'
+            text: 'język'
+        -
+            key: 'pociąg'
+            text: 'pociąg'
     route: 'terminology'
 
 names:

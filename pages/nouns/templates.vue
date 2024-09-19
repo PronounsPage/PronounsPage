@@ -15,17 +15,7 @@
 
         <AdPlaceholder :phkey="['content-0', 'content-mobile-0']" />
 
-        <section v-if="config.nouns.templates?.filter" class="sticky-top">
-            <div class="input-group mb-3 bg-white">
-                <span class="input-group-text">
-                    <Icon v="filter" />
-                </span>
-                <input ref="filter" v-model="filter" class="form-control border-primary" :placeholder="$t('crud.filterLong')">
-                <button v-if="filter" class="btn btn-outline-danger" @click="filter = ''; $tRefs.filter?.focus()">
-                    <Icon v="times" />
-                </button>
-            </div>
-        </section>
+        <FilterBar v-if="config.nouns.templates?.filter" v-model="filter" />
 
         <NounTemplatesTable :filter="filter" />
     </Page>

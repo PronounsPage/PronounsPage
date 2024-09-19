@@ -95,6 +95,7 @@ nouns:
     collapsable: false
     plurals: true
     pluralsRequired: false
+    categories: []
     declension: false
     submit: true
     templates:
@@ -110,17 +111,36 @@ terminology:
     enabled: true
     published: true
     categories:
-        - 'xu hướng tính dục'
-        - 'xu hướng cảm xúc'
-        - 'xu hướng thứ ba'
-        - 'giới tính'
-        - 'bản dạng giới'
-        - 'mối quan hệ'
-        - 'ngôn ngữ'
-        - 'sự thu hút'
-        - 'chính trị'
-        - 'định kiến'
-
+        -
+            key: 'xu hướng tính dục'
+            text: 'xu hướng tính dục'
+        -
+            key: 'xu hướng cảm xúc'
+            text: 'xu hướng cảm xúc'
+        -
+            key: 'xu hướng thứ ba'
+            text: 'xu hướng thứ ba'
+        -
+            key: 'giới tính'
+            text: 'giới tính'
+        -
+            key: 'bản dạng giới'
+            text: 'bản dạng giới'
+        -
+            key: 'mối quan hệ'
+            text: 'mối quan hệ'
+        -
+            key: 'ngôn ngữ'
+            text: 'ngôn ngữ'
+        -
+            key: 'sự thu hút'
+            text: 'sự thu hút'
+        -
+            key: 'chính trị'
+            text: 'chính trị'
+        -
+            key: 'định kiến'
+            text: 'định kiến'
     route: 'thuật-ngữ'
 
 names:

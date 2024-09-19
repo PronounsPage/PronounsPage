@@ -7,23 +7,15 @@
             </div>
         </section>
 
-        <section class="sticky-top">
-            <div class="input-group mb-3 bg-white">
-                <span class="input-group-text">
-                    <Icon v="filter" />
-                </span>
-                <input ref="filter" v-model="filter" class="form-control border-primary" :placeholder="$t('crud.filterLong')">
-                <button v-if="filter" class="btn btn-outline-danger" @click="filter = ''; $tRefs.filter?.focus()">
-                    <Icon v="times" />
-                </button>
-                <button class="btn btn-success" @click="$tRefs.form?.$el.scrollIntoView({ block: 'center' })">
-                    <Icon v="plus-circle" />
-                    <T>nouns.submit.action</T>
-                </button>
-            </div>
-        </section>
+        <FilterBar
+            v-model="filter.text"
+            v-model:category="filter.category"
+            :categories="config.nouns.categories"
+            submit-button
+            @submit-clicked="form?.focus()"
+        />
 
-        <Table ref="dictionarytable" :data="visibleNouns()" :columns="3" :marked="(el: Noun) => !el.approved" fixed>
+        <Table ref="dictionarytable" :data="visibleNouns" :columns="3" :marked="(el: Noun) => !el.approved" fixed>
             <template #header>
                 <th v-for="gender in genders" :key="gender" class="text-nowrap">
                     <NounGenderLabel :gender="gender" />
@@ -145,7 +137,7 @@
             <Separator icon="plus" />
 
             <div class="px-3">
-                <NounSubmitForm ref="form" style="scroll-padding-top: 2rem;" />
+                <NounSubmitForm ref="form" @submit="reloadNouns()" />
             </div>
         </template>
     </Loading>
@@ -160,13 +152,6 @@ import type NounSubmitForm from './NounSubmitForm.vue';
 import type Table from './Table.vue';
 import useConfig from '../composables/useConfig.ts';
 import useDialogue from '../composables/useDialogue.ts';
-import useHash from '../composables/useHash.ts';
-
-interface Refs {
-    filter: HTMLInputElement | undefined;
-    dictionarytable: InstanceType<typeof Table> | undefined;
-    form: InstanceType<typeof NounSubmitForm> | undefined;
-}
 
 export default defineComponent({
     props: {
@@ -174,7 +159,16 @@ export default defineComponent({
     },
     setup() {
         const config = useConfig();
-        const { setHash } = useHash();
+        const filter = useFilterWithCategory();
+
+        const dictionarytable = useTemplateRef<InstanceType<typeof Table>>('dictionarytable');
+        watch(filter, () => {
+            if (dictionarytable.value) {
+                dictionarytable.value.reset();
+                dictionarytable.value.focus();
+            }
+        });
+
         const nounsAsyncData = useAsyncData(async () => {
             const nounsRaw = await $fetch<NounRaw[]>('/api/nouns');
 
@@ -198,34 +192,26 @@ export default defineComponent({
         return {
             config,
             dialogue: useDialogue(),
-            setHash,
+            filter,
             nounsAsyncData,
+            dictionarytable,
+            form: useTemplateRef<InstanceType<typeof NounSubmitForm>>('form'),
         };
     },
     data() {
         return {
-            filter: '',
             genders,
         };
     },
     computed: {
-        $tRefs(): Refs {
-            return this.$refs as unknown as Refs;
-        },
         nouns() {
             if (this.nounsAsyncData.status.value !== 'success') {
                 return {};
             }
             return this.nounsAsyncData.data.value!;
         },
-    },
-    watch: {
-        filter() {
-            this.setHash('', this.filter);
-            if (this.$tRefs.dictionarytable) {
-                this.$tRefs.dictionarytable.reset();
-                this.$tRefs.dictionarytable.focus();
-            }
+        visibleNouns() {
+            return Object.values(this.nouns).filter((n) => n.matches(this.filter));
         },
     },
     mounted() {
@@ -240,22 +226,12 @@ export default defineComponent({
             }
             await this.nounsAsyncData.execute();
         },
-        async setFilter(filter: string): Promise<void> {
-            this.filter = filter;
-            await this.loadNouns();
-            if (filter) {
-                this.focus();
-            }
-        },
-        focus(): void {
-            (this.$el as HTMLElement).focus();
-            this.$el.scrollIntoView();
-            setTimeout((_) => {
-                this.$el.scrollIntoView();
-            }, 1000);
+        async reloadNouns(): Promise<void> {
+            await this.nounsAsyncData.execute();
+            this.form?.focus(false);
         },
         edit(noun: Noun): void {
-            this.$tRefs.form?.edit(noun);
+            this.form?.edit(noun);
         },
         async approve(noun: Noun): Promise<void> {
             await this.dialogue.postWithAlertOnError(`/api/nouns/approve/${noun.id}`);
@@ -277,9 +253,6 @@ export default defineComponent({
         },
 
         // those must be methods, not computed, because when modified, they don't get updated in the view for some reason
-        visibleNouns(): Noun[] {
-            return Object.values(this.nouns).filter((n) => n.matches(this.filter));
-        },
         nounsCountApproved(): number {
             return Object.values(this.nouns).filter((n) => n.approved).length;
         },

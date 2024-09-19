@@ -7,32 +7,15 @@
             </div>
         </section>
 
-        <section class="sticky-top">
-            <div class="input-group bg-white text-filter">
-                <span class="input-group-text">
-                    <Icon v="filter" />
-                </span>
-                <input ref="filter" v-model="filter" class="form-control border-primary" :placeholder="$t('crud.filterLong')">
-                <button v-if="filter" class="btn btn-outline-danger" @click="filter = ''; $tRefs.filter?.focus()">
-                    <Icon v="times" />
-                </button>
-                <button class="btn btn-success" @click="$tRefs.form?.$el.scrollIntoView({ block: 'center' })">
-                    <Icon v="plus-circle" />
-                    <T>nouns.submit.action</T>
-                </button>
-            </div>
-            <div class="btn-group mb-3 d-none d-md-flex bg-white category-filter">
-                <button
-                    v-for="category in config.terminology.categories"
-                    :class="['btn btn-sm', filter === `:${category}` ? 'btn-primary' : 'btn-outline-primary']"
-                    @click="filter = filter === `:${category}` ? '' : `:${category}`"
-                >
-                    <small><Spelling :text="category" /></small>
-                </button>
-            </div>
-        </section>
+        <FilterBar
+            v-model="filter.text"
+            v-model:category="filter.category"
+            :categories="config.terminology.categories"
+            submit-button
+            @submit-clicked="form?.focus()"
+        />
 
-        <Table ref="dictionarytable" :data="visibleEntries()" :columns="1" fixed :marked="(el: TermsEntry) => !el.approved">
+        <Table ref="dictionarytable" :data="visibleEntries" :columns="1" fixed :marked="(el: TermsEntry) => !el.approved">
             <template #header>
                 <th class="cell-wide"></th>
                 <th></th>
@@ -47,7 +30,7 @@
                             flags
                             versions
                             :events="year.eventsByTerm[s.el.key]"
-                            @filter="setFilter"
+                            @filter="(category) => filter = { text: '', category }"
                         />
 
                         <div v-if="s.el.base && entries[s.el.base]" class="small">
@@ -119,7 +102,7 @@
         <Separator icon="plus" />
 
         <div class="px-3">
-            <TermsSubmitForm ref="form" />
+            <TermsSubmitForm ref="form" @submit="reloadEntries()" />
         </div>
     </Loading>
 </template>
@@ -134,20 +117,21 @@ import type TermsSubmitForm from './TermsSubmitForm.vue';
 import type Table from './Table.vue';
 import useConfig from '../composables/useConfig.ts';
 import useDialogue from '../composables/useDialogue.ts';
-import useHash from '../composables/useHash.ts';
-
-interface Refs {
-    filter: HTMLInputElement | undefined;
-    dictionarytable: InstanceType<typeof Table> | undefined;
-    form: InstanceType<typeof TermsSubmitForm> | undefined;
-}
 
 export default defineComponent({
     props: {
         load: { type: Boolean },
     },
     setup() {
-        const { setHash } = useHash();
+        const filter = useFilterWithCategory();
+
+        const dictionarytable = useTemplateRef<InstanceType<typeof Table>>('dictionarytable');
+        watch(filter, () => {
+            if (dictionarytable.value) {
+                dictionarytable.value.reset();
+                dictionarytable.value.focus();
+            }
+        });
 
         const entriesAsyncData = useAsyncData(async () => {
             const entriesRaw = await $fetch<TermsEntryRaw[]>('/api/terms');
@@ -173,35 +157,45 @@ export default defineComponent({
         return {
             config: useConfig(),
             dialogue: useDialogue(),
-            setHash,
+            filter,
             entriesAsyncData,
+            dictionarytable,
+            form: useTemplateRef<InstanceType<typeof TermsSubmitForm>>('form'),
         };
     },
     data() {
         return {
-            filter: '',
             clearUrl,
             year: buildCalendar(this.$config.public.baseUrl).getCurrentYear()!,
         };
     },
     computed: {
-        $tRefs(): Refs {
-            return this.$refs as unknown as Refs;
-        },
         entries(): Record<string, TermsEntry> {
             if (this.entriesAsyncData.status.value !== 'success') {
                 return {};
             }
             return this.entriesAsyncData.data.value!;
         },
-    },
-    watch: {
-        filter() {
-            this.setHash('', this.filter);
-            if (this.$tRefs.dictionarytable) {
-                this.$tRefs.dictionarytable.reset();
-                this.$tRefs.dictionarytable.focus();
+        visibleEntries(): TermsEntry[] {
+            const values = Object.values(this.entries).filter((n) => n.matches(this.filter));
+            if (this.filter.text) {
+                return values.sort((a, b) => {
+                    if (a.key && a.key.toLowerCase() === this.filter.text.toLowerCase()) {
+                        return -1;
+                    }
+                    if (b.key && b.key.toLowerCase() === this.filter.text.toLowerCase()) {
+                        return 1;
+                    }
+                    if (a.term[0].toLowerCase() === this.filter.text.toLowerCase()) {
+                        return -1;
+                    }
+                    if (b.term[0].toLowerCase() === this.filter.text.toLowerCase()) {
+                        return 1;
+                    }
+                    return a.term[0].localeCompare(b.term[0]);
+                });
             }
+            return values;
         },
     },
     mounted() {
@@ -216,22 +210,12 @@ export default defineComponent({
             }
             await this.entriesAsyncData.execute();
         },
-        async setFilter(filter: string): Promise<void> {
-            this.filter = filter;
-            await this.loadEntries();
-            if (filter) {
-                this.focus();
-            }
-        },
-        focus(): void {
-            (this.$el as HTMLElement).focus();
-            this.$el.scrollIntoView();
-            setTimeout((_) => {
-                this.$el.scrollIntoView();
-            }, 1000);
+        async reloadEntries(): Promise<void> {
+            await this.entriesAsyncData.execute();
+            this.form?.focus(false);
         },
         edit(entry: TermsEntry): void {
-            this.$tRefs.form?.edit(entry);
+            this.form?.edit(entry);
         },
         async approve(entry: TermsEntry): Promise<void> {
             await this.dialogue.postWithAlertOnError(`/api/terms/approve/${entry.id}`);
@@ -253,27 +237,6 @@ export default defineComponent({
         },
 
         // those must be methods, not computed, because when modified, they don't get updated in the view for some reason
-        visibleEntries(): TermsEntry[] {
-            const values = Object.values(this.entries).filter((n) => n.matches(this.filter));
-            if (this.filter) {
-                return values.sort((a, b) => {
-                    if (a.key && a.key.toLowerCase() === this.filter.toLowerCase()) {
-                        return -1;
-                    }
-                    if (b.key && b.key.toLowerCase() === this.filter.toLowerCase()) {
-                        return 1;
-                    }
-                    if (a.term[0].toLowerCase() === this.filter.toLowerCase()) {
-                        return -1;
-                    }
-                    if (b.term[0].toLowerCase() === this.filter.toLowerCase()) {
-                        return 1;
-                    }
-                    return a.term[0].localeCompare(b.term[0]);
-                });
-            }
-            return values;
-        },
         entriesCountApproved(): number {
             return Object.values(this.entries).filter((n) => n.approved).length;
         },
@@ -327,21 +290,5 @@ export default defineComponent({
 
     .flag {
         height: 96px;
-    }
-
-    @include media-breakpoint-up('md', $grid-breakpoints) {
-        .text-filter {
-            * {
-                border-bottom-left-radius: 0;
-                border-bottom-right-radius: 0;
-            }
-        }
-    }
-    .category-filter {
-        margin-top: -1px;
-        .btn {
-            border-top-left-radius: 0;
-            border-top-right-radius: 0;
-        }
     }
 </style>

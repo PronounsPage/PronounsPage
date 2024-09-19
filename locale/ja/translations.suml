@@ -73,7 +73,6 @@ sources:
     subheader: 'ジェンダーニュートラルな言葉の例文集'
     toc: '目次を見る'
     type:
-        All: 'すべて'
         Book: '本'
         Article: '記事'
         Movie: '映画'
@@ -676,6 +675,7 @@ crud:
     filter: 'フィルター'
     filterLong: 'リストをフィルタリング'
     search: '検索...'
+    all: 'すべて'
     author: 'によって追加'
     saved: '変更の保存に成功しました！'
     loginRequired: '記入を送信するには、{/アカウント=ログイン}する必要があります。'

@@ -90,7 +90,6 @@ sources:
     subheader: '성 중립 언어의 텍스트 코퍼스'
     toc: '목차 표시'
     type:
-        All: '모두'
         Book: '책'
         Article: '조항'
         Movie: '영화'
@@ -689,6 +688,7 @@ crud:
     filter: '필터'
     filterLong: '목록 필터링…'
     search: '검색중…'
+    all: '모두'
     author: '추가한 사람'
     saved: '저장 성공!'
     loginRequired: '{/account=로그인}하고 항목 제출하세요'

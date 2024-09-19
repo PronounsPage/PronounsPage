@@ -72,7 +72,6 @@ sources:
     subheader: 'Mittebinaarse ja sooneutraalse keele tekstikorpus'
     toc: 'Peida see nupp'
     type:
-        All: 'Kõik'
         Book: 'Raamatud'
         Article: 'Artiklid'
         Movie: 'Filmid'
@@ -747,6 +746,7 @@ crud:
     filter: 'Otsi…'
     filterLong: 'Otsi…'
     search: 'Otsi…'
+    all: 'Kõik'
     author: 'Lisas'
     saved: 'Muudatused edukalt salvestatud!'
     loginRequired: 'Kirjete esitamiseks {/account=logi sisse}'

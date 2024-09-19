@@ -100,7 +100,6 @@ sources:
     subheader: 'Tổng hợp văn bản của ngôn ngữ phi giới tính'
     toc: 'Hiển thị mục lục'
     type:
-        All: 'Tất cả'
         Book: 'Sách'
         Article: 'Báo'
         Movie: 'Phim'
@@ -852,6 +851,7 @@ crud:
     filter: 'Tìm kiếm…'
     filterLong: 'Tìm kiếm…'
     search: 'Tìm kiếm…'
+    all: 'Tất cả'
     author: 'Đã được thêm bởi'
     saved: 'Đã lưu thay đổi thành công!'
     loginRequired: '{/tài-khoản=Đăng nhập} để gửi mục'

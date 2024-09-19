@@ -18,7 +18,13 @@ describe('when tracking', () => {
         expect(normalizeUrl(new URL(given, base))).toEqual(new URL(expected, base));
     });
     test.each([
-        { given: '/terminology#queer', expected: '/terminology' },
+        { given: '/terminology?filter=queer', expected: '/terminology' },
+        { given: '/@example?layout=basic', expected: '/@--redacted--' },
+    ])('search params are stripped', ({ given, expected }) => {
+        expect(normalizeUrl(new URL(given, base))).toEqual(new URL(expected, base));
+    });
+    test.each([
+        { given: '/faq#nonbinary', expected: '/faq' },
         { given: '/@example#they/them', expected: '/@--redacted--' },
     ])('hashes are stripped', ({ given, expected }) => {
         expect(normalizeUrl(new URL(given, base))).toEqual(new URL(expected, base));

@@ -1,11 +1,11 @@
 <template>
-    <section v-if="$user()">
+    <section v-if="config.terminology.enabled && $user()" ref="section" class="scroll-mt-7">
         <div v-if="afterSubmit" class="alert alert-success text-center">
             <p>
                 <T>nouns.submit.thanks</T>
             </p>
             <p>
-                <button class="btn btn-success" @click="afterSubmit = false">
+                <button class="btn btn-success" @click="focus()">
                     <Icon v="plus" />
                     <T>nouns.submit.another</T>
                 </button>
@@ -38,17 +38,11 @@
                 <textarea v-model="form.definition" class="form-control form-control-sm" required rows="6"></textarea>
             </div>
 
-            <div class="form-group">
-                <label><strong><T>terminology.category</T><T>quotation.colon</T></strong></label>
-                <a
-                    v-for="category in config.terminology.categories"
-                    href="#"
-                    :class="['badge border mx-1 text-decoration-none', form.categories.includes(category) ? 'bg-primary text-white' : 'bg-light text-primary']"
-                    @click.prevent="form.categories = form.categories.includes(category) ? form.categories.filter(c => c !== category) : [...form.categories, category]"
-                >
-                    {{ category }}
-                </a>
-            </div>
+            <CategoriesSelector
+                v-model="form.categories"
+                :label="$t('terminology.category')"
+                :categories="config.terminology.categories"
+            />
 
             <div class="row">
                 <div class="col-12 col-lg-4">
@@ -64,7 +58,7 @@
                         <label class="text-nowrap"><strong>
                             <T>profile.flags</T>
                         </strong></label>
-                        <ListInput v-model="form.flags" />
+                        <FlagList v-model="form.flags" />
                     </div>
                 </div>
                 <div class="col-12 col-lg-4">
@@ -128,13 +122,16 @@ interface Data {
 }
 
 export default defineComponent({
+    emits: ['submit'],
     async setup() {
         const dialogue = useDialogue();
+        const section = useTemplateRef<HTMLElement>('section');
         const { data: keys } = await useFetch('/api/terms/keys', { lazy: true, default: () => [] });
 
         return {
             config: useConfig(),
             dialogue,
+            section,
             keys,
         };
     },
@@ -171,6 +168,8 @@ export default defineComponent({
                     images: [],
                     base: null,
                 };
+                this.focus(false);
+                this.$emit('submit');
             } finally {
                 this.submitting = false;
             }
@@ -186,8 +185,13 @@ export default defineComponent({
                 images: word.images,
                 base: word.id,
             };
-            this.afterSubmit = false;
-            this.$el.scrollIntoView();
+            this.focus();
+        },
+        focus(editable = true): void {
+            if (editable) {
+                this.afterSubmit = false;
+            }
+            this.section?.scrollIntoView();
         },
     },
 });

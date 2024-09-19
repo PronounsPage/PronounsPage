@@ -175,14 +175,7 @@
                         <p class="small text-muted mb-0">
                             <T>profile.flagsInfo</T>
                         </p>
-                        <ButtonList v-slot="s" v-model="formData.flags" :options="allFlagsOptions">
-                            <Flag
-                                :name="s.desc.split('|')[0]"
-                                :alt="s.desc.split('|')[1]"
-                                :img="`/flags/${s.v}.png`"
-                                :asterisk="allFlags[s.v].asterisk"
-                            />
-                        </ButtonList>
+                        <FlagList v-model="formData.flags" />
                         <PropagateCheckbox v-if="otherProfiles > 0" field="flags" :before="beforeChanges.flags" :after="formData.flags" @change="propagateChanged" />
 
                         <details class="form-group border rounded" :open="formData.customFlags.length > 0">
@@ -384,14 +377,12 @@ import datepicker from '@vuepic/vue-datepicker';
 import { buildList, isValidLink } from '~/src/helpers.ts';
 import { pronouns, pronounLibrary } from '~/src/data.ts';
 import { buildPronoun } from '~/src/buildPronoun.ts';
-import { buildFlags } from '~/src/flags.ts';
 import { birthdateRange, formatDate, parseDate } from '~/src/birthdate.ts';
 import opinions from '~/src/opinions.ts';
 import { buildCalendar } from '~/src/calendar/calendar.ts';
 import type { Config } from '~/locale/config.ts';
 import type { Translator } from '~/src/translator.ts';
 import type { Pronoun } from '~/src/classes.ts';
-import type { Flag } from '~/src/flags.ts';
 import type { Opinion } from '~/src/opinions.ts';
 import type { OpinionFormValue, Profile, SaveProfilePayload, WordCategory } from '~/src/profile.ts';
 import useConfig from '~/composables/useConfig.ts';
@@ -629,16 +620,6 @@ export default defineComponent({
             }
 
             return mainPronoun;
-        },
-        allFlags(): Record<string, Flag> {
-            return buildFlags(this.config.locale);
-        },
-        allFlagsOptions(): Record<string, string> {
-            const entries = Object.entries(this.allFlags).map(([flagName, flag]) => {
-                return [flagName, `${this.$translateForPronoun(flag.display, this.mainPronoun)}|${flag.display}`];
-            });
-            entries.sort((a, b) => a[1].localeCompare(b[1]));
-            return Object.fromEntries(entries);
         },
     },
     mounted() {

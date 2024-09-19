@@ -94,7 +94,6 @@ import NounsNav from './NounsNav.vue';
 import type Dictionary from '~/components/Dictionary.vue';
 import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
-import useHash from '~/composables/useHash.ts';
 
 interface Refs {
     dictionary: InstanceType<typeof Dictionary> | undefined;
@@ -109,10 +108,8 @@ export default defineComponent({
             banner: 'img-local/flags/łoś.jpg',
             description: translator.translate('nouns.neuterNouns.info')[0],
         }, translator);
-        const { handleHash } = useHash();
         return {
             config: useConfig(),
-            handleHash,
         };
     },
     data() {
@@ -232,11 +229,6 @@ export default defineComponent({
         $tRefs(): Refs {
             return this.$refs as unknown as Refs;
         },
-    },
-    mounted() {
-        this.handleHash(this.config.nouns.hashNamespace || '', (filter) => {
-            this.$tRefs.dictionary?.setFilter(filter);
-        });
     },
 });
 </script>

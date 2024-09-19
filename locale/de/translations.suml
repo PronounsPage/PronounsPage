@@ -121,7 +121,6 @@ sources:
         {https://www.annaheger.de/pronomentexte/=Xier Pronomen in Texten, Serien, Filmen und Video Games}) übernommen.
     toc: 'Inhaltsverzeichnis anzeigen'
     type:
-        All: 'Alle'
         Book: 'Bücher'
         Article: 'Artikel'
         Movie: 'Filme'
@@ -209,6 +208,8 @@ nouns:
     singularShort: 'Sing.'
     plural: 'Plural'
     pluralShort: 'Pl.'
+
+    categories: 'Kategorie'
 
     image: 'Bild'
 
@@ -857,6 +858,7 @@ crud:
     filter: 'Filter'
     filterLong: 'Liste filtern...'
     search: 'Suchen…'
+    all: 'Alle'
     author: 'Hinzugefügt von'
     saved: 'Änderungen erfolgreich gespeichert!'
     loginRequired: '{/account=Log dich ein} um Eintrag einzureichen'

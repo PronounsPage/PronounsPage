@@ -150,6 +150,18 @@ function clone<T extends object>(mainObject: T): T {
     return objectCopy;
 }
 
+export interface Category {
+    key: string;
+    text: string;
+    icon?: string;
+}
+
+export interface Filter {
+    text: string;
+    /** {@link Category.key} */
+    category: string;
+}
+
 type SourceType = '' | 'Book' | 'Article' | 'Movie' | 'Series' | 'Song' | 'Poetry' | 'Comics' | 'Game' | 'Other';
 
 export interface SourceRaw {
@@ -867,6 +879,7 @@ export interface NounRaw {
     mascPl: string;
     femPl: string;
     neutrPl: string;
+    categories?: string | null;
     sources?: string | null;
     sourcesData?: SourceRaw[];
     approved?: boolean;
@@ -886,6 +899,7 @@ export class Noun {
     mascPl: string[];
     femPl: string[];
     neutrPl: string[];
+    categories: string[];
     sources: string[];
     sourcesData: Source[];
     approved: boolean;
@@ -894,8 +908,8 @@ export class Noun {
     declension: unknown;
 
     constructor(config: Config, {
-        id, masc, fem, neutr, mascPl, femPl, neutrPl, sources = null, sourcesData = [], approved = true,
-        base_id = null, author = null, declension = null,
+        id, masc, fem, neutr, mascPl, femPl, neutrPl, categories = null, sources = null, sourcesData = [],
+        approved = true, base_id = null, author = null, declension = null,
     }: NounRaw) {
         this.id = id;
         this.masc = masc.split('|');
@@ -904,6 +918,7 @@ export class Noun {
         this.mascPl = mascPl ? mascPl.split('|') : [];
         this.femPl = femPl ? femPl.split('|') : [];
         this.neutrPl = neutrPl ? neutrPl.split('|') : [];
+        this.categories = categories?.split('|') ?? [];
         this.sources = sources ? sources.split(',') : [];
         this.sourcesData = sourcesData.filter((s) => !!s).map((s) => new Source(config, s));
         this.approved = !!approved;
@@ -912,7 +927,11 @@ export class Noun {
         this.declension = declension;
     }
 
-    matches(filter: string): boolean {
+    matches(filter: Filter) {
+        return this.matchesText(filter.text) && (!filter.category || this.categories.includes(filter.category));
+    }
+
+    matchesText(filter: string): boolean {
         if (!filter) {
             return true;
         }
@@ -933,7 +952,7 @@ export class Noun {
     }
 }
 
-export type MinimalNoun = Pick<Noun, typeof gendersWithNumerus[number] | 'sources' | 'base'>;
+export type MinimalNoun = Pick<Noun, typeof gendersWithNumerus[number] | 'categories' | 'sources' | 'base'>;
 
 export class NounTemplate {
     masc: string[];
@@ -971,6 +990,7 @@ export class NounTemplate {
             mascPl: this.mascPl.map((e) => e.replace('-', stem)),
             femPl: this.femPl.map((e) => e.replace('-', stem)),
             neutrPl: this.neutrPl.map((e) => e.replace('-', stem)),
+            categories: [],
             sources: [],
             base: null,
         };
@@ -1085,13 +1105,13 @@ export class InclusiveEntry {
         this.clarification = clarification || null;
     }
 
-    matches(filter: string): boolean {
+    matches(filter: Filter) {
+        return this.matchesText(filter.text) && (!filter.category || this.categories.includes(filter.category));
+    }
+
+    matchesText(filter: string): boolean {
         if (!filter) {
             return true;
-        }
-
-        if (filter.startsWith(':')) {
-            return this.categories.includes(filter.substring(1));
         }
 
         for (const field of ['insteadOf', 'say'] as const) {
@@ -1155,13 +1175,13 @@ export class TermsEntry {
         this.versions = versions.map((v) => new TermsEntry(v));
     }
 
-    matches(filter: string): boolean {
+    matches(filter: Filter) {
+        return this.matchesText(filter.text) && (!filter.category || this.categories.includes(filter.category));
+    }
+
+    matchesText(filter: string): boolean {
         if (!filter) {
             return true;
-        }
-
-        if (filter.startsWith(':')) {
-            return this.categories.includes(filter.substring(1));
         }
 
         if (this.key && this.key.toLowerCase().indexOf(filter.toLowerCase()) > -1) {

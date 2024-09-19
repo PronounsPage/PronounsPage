@@ -58,16 +58,36 @@ terminology:
     enabled: true
     published: false # TODO
     categories:
-        - '性吸引倾向'
-        - '浪漫（吸引）倾向'
-        - '第三吸引倾向'
-        - '性别'
-        - '性别表达'
-        - '关系模型'
-        - '语言'
-        - '吸引'
-        - '政治'
-        - '偏见'
+        -
+            key: '性吸引倾向'
+            text: '性吸引倾向'
+        -
+            key: '浪漫（吸引）倾向'
+            text: '浪漫（吸引）倾向'
+        -
+            key: '第三吸引倾向'
+            text: '第三吸引倾向'
+        -
+            key: '性别'
+            text: '性别'
+        -
+            key: '性别表达'
+            text: '性别表达'
+        -
+            key: '关系模型'
+            text: '关系模型'
+        -
+            key: '语言'
+            text: '语言'
+        -
+            key: '吸引'
+            text: '吸引'
+        -
+            key: '政治'
+            text: '政治'
+        -
+            key: '偏见'
+            text: '偏见'
     route: '术语'
 
 names:

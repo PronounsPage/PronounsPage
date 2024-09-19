@@ -14,7 +14,7 @@
 
         <AdPlaceholder :phkey="['content-0', 'content-mobile-0']" />
 
-        <InclusiveDictionary ref="inclusivedictionary" load />
+        <InclusiveDictionary load />
     </Page>
 </template>
 
@@ -22,13 +22,7 @@
 import { defineComponent } from 'vue';
 import { useNuxtApp } from 'nuxt/app';
 import useSimpleHead from '../composables/useSimpleHead.ts';
-import type InclusiveDictionary from '../components/InclusiveDictionary.vue';
 import useConfig from '../composables/useConfig.ts';
-import useHash from '../composables/useHash.ts';
-
-interface Refs {
-    inclusivedictionary: InstanceType<typeof InclusiveDictionary> | undefined;
-}
 
 export default defineComponent({
     setup() {
@@ -41,21 +35,9 @@ export default defineComponent({
             title: translator.translate('inclusive.headerLong'),
             description: translator.translate('inclusive.info')[0],
         }, translator);
-        const { handleHash } = useHash();
         return {
             config: useConfig(),
-            handleHash,
         };
-    },
-    computed: {
-        $tRefs(): Refs {
-            return this.$refs as unknown as Refs;
-        },
-    },
-    mounted() {
-        this.handleHash(this.config.inclusive.hashNamespace || '', (filter) => {
-            this.$tRefs.inclusivedictionary?.setFilter(filter);
-        });
     },
 });
 </script>
