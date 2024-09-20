@@ -2,13 +2,15 @@
     <Page v-if="config.links.enabled">
         <LinksNav />
 
-        <section v-if="config.links.blog && !config.links.splitBlog">
-            <h2 class="mb-3">
-                <Icon v="pen-nib" />
-                <T>links.blog</T>
-            </h2>
+        <Loading v-if="blogShown" :value="posts">
+            <template #header>
+                <h2 class="mb-3">
+                    <Icon v="pen-nib" />
+                    <T>links.blog</T>
+                </h2>
+            </template>
             <BlogEntriesList :posts="posts" details />
-        </section>
+        </Loading>
         <Endorsements />
         <AdPlaceholder :phkey="['content-0', 'content-mobile-0']" />
         <Links />
@@ -35,7 +37,7 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import { useNuxtApp, useFetch } from 'nuxt/app';
+import { useNuxtApp } from 'nuxt/app';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 import useConfig from '~/composables/useConfig.ts';
 
@@ -46,14 +48,24 @@ export default defineComponent({
         });
 
         const { $translator: translator } = useNuxtApp();
+        const config = useConfig();
         useSimpleHead({
             title: translator.translate('links.headerLong'),
         }, translator);
 
-        const { data: posts } = useFetch('/api/blog');
+        const blogShown = config.links.blog && !config.links.splitBlog;
+        const { data: posts } = useAsyncData(async () => {
+            if (!blogShown) {
+                return [];
+            }
+            return await $fetch('/api/blog');
+        }, {
+            lazy: true,
+        });
 
         return {
-            config: useConfig(),
+            config,
+            blogShown,
             posts,
         };
     },

@@ -12,7 +12,9 @@
             </span>
         </h2>
         <AdPlaceholder :phkey="['content-0', 'content-mobile-0']" />
-        <BlogEntriesList :posts="posts" details />
+        <Loading :value="posts">
+            <BlogEntriesList :posts="posts" details />
+        </Loading>
         <Separator icon="heart" />
         <Support />
         <section>
@@ -42,7 +44,7 @@ export default defineComponent({
             title: translator.translate('links.blog'),
         }, translator);
 
-        const { data: posts } = await useFetch('/api/blog');
+        const { data: posts } = useFetch('/api/blog', { lazy: true });
 
         return {
             posts,

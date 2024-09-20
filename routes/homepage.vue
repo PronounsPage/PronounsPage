@@ -73,16 +73,16 @@
 
         <AdPlaceholder :phkey="['content-1', 'content-mobile-1']" />
 
-        <template v-if="latestPosts?.length">
-            <Separator icon="pen-nib" class="mb-5" />
-            <h2 class="mb-3">
-                <Icon v="pen-nib" />
-                <T>links.blogLatest</T>
-            </h2>
-            <section>
-                <BlogEntriesList :posts="latestPosts" />
-            </section>
-        </template>
+        <Loading v-if="config.blog" :value="latestPosts">
+            <template #header>
+                <Separator icon="pen-nib" class="mb-5" />
+                <h2 class="mb-3">
+                    <Icon v="pen-nib" />
+                    <T>links.blogLatest</T>
+                </h2>
+            </template>
+            <BlogEntriesList :posts="latestPosts" />
+        </Loading>
 
         <Separator icon="bookmark" />
 
@@ -101,12 +101,12 @@
             </div>
         </section>
 
-        <template v-if="featuredPosts?.length">
-            <Separator icon="pen-nib" class="mb-5" />
-            <section>
-                <BlogEntriesList :posts="featuredPosts" />
-            </section>
-        </template>
+        <Loading v-if="config.blog?.shortcuts" :value="featuredPosts">
+            <template #header>
+                <Separator icon="pen-nib" class="mb-5" />
+            </template>
+            <BlogEntriesList :posts="featuredPosts" />
+        </Loading>
 
         <Separator icon="heart" />
         <section>
@@ -130,12 +130,16 @@ export default {
                 return [];
             }
             return (await $fetch('/api/blog')).slice(0, 9);
+        }, {
+            lazy: true,
         });
         const { data: featuredPosts } = useAsyncData('featured-posts', async () => {
             if (!config.blog?.shortcuts) {
                 return [];
             }
             return await $fetch('/api/blog?shortcuts');
+        }, {
+            lazy: true,
         });
 
         return {
