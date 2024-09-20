@@ -121,6 +121,14 @@ nouns:
             key: 'name'
             text: 'Имена'
             icon: 'signature'
+        -
+            key: 'phrases'
+            text: 'Фразы'
+            icon: 'comment-alt-lines'
+        -
+            key: 'grammar'
+            text: 'Грамматика'
+            icon: 'spell-check'
     declension: false
     submit: true
     templates:
