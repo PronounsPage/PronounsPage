@@ -2,8 +2,8 @@
 const { data: stats } = useFetch('/api/admin/stats-public', { lazy: true });
 
 const runtimeConfig = useRuntimeConfig();
-const plausibleHost = runtimeConfig.public.plausibleHost;
-const heartbeatHost = runtimeConfig.public.heartbeatHost;
+const plausibleHost = runtimeConfig.public.plausible.apiHost;
+const heartbeatHost = runtimeConfig.public.heartbeatLink;
 
 const overall = ref(true);
 
