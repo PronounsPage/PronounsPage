@@ -17,7 +17,7 @@
                 <CalendarEvent :key="event.name" :event="event" />
             </li>
         </ul>
-        <nuxt-link v-if="link" :to="`/${config.calendar.route}`" class="small">
+        <nuxt-link v-if="link" :to="{ name: 'calendar' }" class="small">
             <Icon v="angle-right" />
             <T>calendar.headerLong</T>
         </nuxt-link>

@@ -5,7 +5,7 @@
                 <p class="h5">
                     <T>calendar.full</T><T>quotation.colon</T>
                 </p>
-                <nuxt-link :to="`/${config.calendar.route}/${day.year}`" class="btn btn-outline-primary m-1">
+                <nuxt-link :to="{ name: 'calendar', params: { year: day.year } }" class="btn btn-outline-primary m-1">
                     <Icon v="calendar-star" />
                     {{ day.year }}
                 </nuxt-link>

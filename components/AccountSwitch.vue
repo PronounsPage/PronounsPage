@@ -66,7 +66,7 @@ export default {
         },
         addAccount() {
             this.$setToken(null);
-            this.$router.push(`/${this.config.user.route}`);
+            this.$router.push({ name: 'user' });
             setTimeout(() => window.location.reload(), 300);
         },
         async validateAccounts() {

@@ -5,7 +5,7 @@
             :is="tooltips || getDayClass(d) === 'day' ? 'div' : 'nuxt-link'"
             v-for="d in iterateMonth(year.year, month)"
             :key="d.toString()"
-            :to="`/${config.calendar.route}/${d}`"
+            :to="calendarDayRoute(d)"
             :class="['rounded-circle', getDayClass(d), mark && d.equals(mark) ? 'day-today' : '', d.equals(store.selectedDay) ? 'day-selected' : '']"
             :data-flag="getDayFlag(d)"
             :style="getDayFlag(d) ? `background-image: url('${getDayFlag(d)}')` : ''"
@@ -20,7 +20,7 @@
                         <DateWords :day="d" />
                     </p>
                     <span>
-                        <nuxt-link :to="`/${config.calendar.route}/${d}`">
+                        <nuxt-link :to="calendarDayRoute(d)">
                             <Icon v="link" />
                             <T>calendar.link</T>
                         </nuxt-link>

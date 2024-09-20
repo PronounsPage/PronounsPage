@@ -2,7 +2,7 @@
     <ul class="list-unstyled">
         <li class="mb-2">
             <nuxt-link
-                :to="`/${config.contact.team?.route}`"
+                :to="{ name: 'team' }"
                 :class="bigteam ? 'btn btn-outline-primary border m-1' : ''"
             >
                 <Icon v="collective-logo.svg" :class="['invertible', bigteam ? 'hover-invertible' : '']" />

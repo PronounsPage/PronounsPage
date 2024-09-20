@@ -268,6 +268,7 @@ exports.randomFillSync = randomFillSync`],
                 for (const subroute of config.nouns.subroutes || []) {
                     routes.push({
                         path: `/${encodeURIComponent(subroute)}`,
+                        name: `nouns-${subroute}`,
                         file: `~/data/nouns/${subroute}.vue`,
                     });
                 }

@@ -13,7 +13,7 @@
                     <SimplePronounList :pronouns="pronounGroup.groupPronouns" />
                 </ul>
             </li>
-            <nuxt-link :to="`/${config.pronouns.route}`" class="list-group-item list-group-item-action text-center">
+            <nuxt-link :to="{ name: 'pronouns' }" class="list-group-item list-group-item-action text-center">
                 <Icon v="ellipsis-h-alt" />
             </nuxt-link>
         </ul>
@@ -21,16 +21,9 @@
 </template>
 
 <script>
-import useConfig from '../composables/useConfig.ts';
-
 export default {
     props: {
         pronounGroup: {},
-    },
-    setup() {
-        return {
-            config: useConfig(),
-        };
     },
     data() {
         return {

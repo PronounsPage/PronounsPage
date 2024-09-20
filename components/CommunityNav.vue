@@ -11,43 +11,44 @@ const darkMode = store.darkMode;
     <Submenu
         v-if="config.community"
         :links="[{
-            name: 'terminology.header',
-            route: config.terminology.route,
+            header: 'terminology.header',
+            name: 'terminology',
             icon: 'flag',
             condition: config.terminology.enabled && (config.terminology.published || $isGranted('terminology')),
         }, {
-            name: 'inclusive.header',
-            route: config.inclusive.route,
+            header: 'inclusive.header',
+            name: 'inclusive',
             icon: 'book-heart',
             condition: config.inclusive.enabled,
         }, {
-            name: 'calendar.header',
-            route: config.calendar.route,
+            header: 'calendar.header',
+            name: 'calendar',
+            namesExtra: ['calendarDay'],
             icon: 'calendar-star',
             condition: config.calendar && config.calendar.enabled,
         }, {
-            name: 'names.header',
-            route: config.names.route,
+            header: 'names.header',
+            name: 'names',
             icon: 'signature',
             condition: config.names && config.names.enabled && (config.names.published || $isGranted('names')),
         }, {
-            name: 'census.header',
-            route: config.census.route,
+            header: 'census.header',
+            name: 'census',
             icon: 'user-chart',
             condition: config.census.enabled,
         }, {
-            name: 'people.header',
-            route: config.people.route,
+            header: 'people.header',
+            name: 'people',
             icon: 'user-friends',
             condition: config.people.enabled,
         }, {
-            name: 'contact.team.nameShort',
-            route: config.contact.team.route,
+            header: 'contact.team.nameShort',
+            name: 'team',
             icon: 'collective-logo.svg',
             iconInverse: darkMode,
         }, {
-            name: 'workshops.header',
-            route: config.workshops?.route,
+            header: 'workshops.header',
+            name: 'workshops',
             icon: 'chalkboard-teacher',
             condition: config.workshops?.enabled ?? false,
         }]"

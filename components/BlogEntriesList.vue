@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import Columnist from 'avris-columnist';
+import type { RouteLocationRaw } from 'vue-router';
 import type { Post } from '~/server/express/blog.ts';
 import useConfig from '../composables/useConfig.ts';
 
@@ -34,11 +35,11 @@ if (config.blog && config.blog.shortcuts) {
     }
 }
 
-const generateLink = (slug: string): string => {
+const generateLink = (slug: string): RouteLocationRaw => {
     const keepFullPath = config.blog?.keepFullPath || [];
     return shortcuts[slug] !== undefined && !keepFullPath.includes(slug)
         ? `/${shortcuts[slug]}`
-        : `/${config.links.blogRoute}/${slug}`;
+        : { name: 'blogEntry', params: { slug } };
 };
 
 const entries = useTemplateRef<HTMLDivElement>('entries');

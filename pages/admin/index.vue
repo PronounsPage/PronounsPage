@@ -305,7 +305,7 @@ export default {
             const { token } = await $fetch(`/api/admin/impersonate/${encodeURIComponent(email)}`);
             this.impersonatorCookie = this.tokenCookie;
             this.tokenCookie = token;
-            await this.$router.push(`/${this.config.user.route}`);
+            await this.$router.push({ name: 'user' });
             setTimeout(() => window.location.reload(), 500);
         },
     },

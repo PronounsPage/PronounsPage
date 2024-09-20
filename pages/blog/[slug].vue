@@ -3,10 +3,10 @@
         <NotFound v-if="!content" />
         <div v-else ref="post" class="blog-post">
             <p v-if="!config.links.split">
-                <router-link v-if="config.links.blog" :to="`/${config.links.blogRoute}`">
+                <nuxt-link v-if="config.links.blog" :to="{ name: 'blog' }">
                     <Icon v="pen-nib" />
                     <T>links.blog</T>
-                </router-link>
+                </nuxt-link>
             </p>
 
             <AdPlaceholder :phkey="['content-0', 'content-mobile-0']" />

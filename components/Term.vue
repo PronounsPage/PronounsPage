@@ -37,7 +37,7 @@
         <div v-if="config.calendar?.enabled && events && events.length" class="alert">
             <p class="mb-2">
                 <Icon v="calendar-star" />
-                <nuxt-link :to="`/${config.calendar.route}`">
+                <nuxt-link :to="{ name: 'calendar' }">
                     <T>calendar.headerLong</T>
                 </nuxt-link>:
             </p>

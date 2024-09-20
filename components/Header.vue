@@ -5,8 +5,8 @@
                 <template v-for="link in links">
                     <PotentiallyExternalLink
                         v-if="link.desktop === undefined || link.desktop === true"
-                        :key="link.link"
-                        :to="link.link"
+                        :key="link.name ?? link.link"
+                        :to="buildRoute(link)"
                         :class="`nav-item btn btn-sm ${link.header ? 'nav-header' : ''} ${isActiveRoute(link) ? 'active' : ''} ${link.header ? 'flex-grow-0' : ''}`"
                         @mouseenter="hoverItem = link"
                     >
@@ -40,8 +40,8 @@
                     <template v-for="link in links">
                         <PotentiallyExternalLink
                             v-if="link.mobile === undefined || link.mobile === true"
-                            :key="link.link"
-                            :to="link.link"
+                            :key="link.name ?? link.link"
+                            :to="buildRoute(link)"
                             :class="`btn btn-sm ${isActiveRoute(link) ? 'active' : ''}`"
                         >
                             <Avatar v-if="link.avatar" :user="link.avatar" dsize="1rem" />
@@ -63,8 +63,8 @@
                         <template v-for="link in links">
                             <PotentiallyExternalLink
                                 v-if="link.mobile === undefined || link.mobile === true"
-                                :key="link.link"
-                                :to="link.link"
+                                :key="link.name ?? link.link"
+                                :to="buildRoute(link)"
                                 :class="`btn btn-sm ${isActiveRoute(link) ? 'active' : ''}`"
                             >
                                 <Avatar v-if="link.avatar" :user="link.avatar" dsize="1rem" />
@@ -76,19 +76,19 @@
                 </div>
             </div>
             <NounsNav
-                v-if="hoverItem && hoverItem.link === `/${config.nouns?.route}`"
+                v-if="hoverItem?.name === 'nouns'"
                 class="mb-0 container py-5 hide-if-empty"
             />
             <LinksNav
-                v-if="hoverItem && hoverItem.link === `/${config.links?.route}`"
+                v-if="hoverItem?.name === 'links'"
                 class="mb-0 container py-5 hide-if-empty"
             />
             <CommunityNav
-                v-if="hoverItem && hoverItem.link === `/${config.community?.route}`"
+                v-if="config.community && hoverItem?.link === `/${encodeURIComponent(config.community.route)}`"
                 class="mb-0 container py-5 hide-if-empty"
             />
             <AccountSwitch
-                v-if="hoverItem && hoverItem.link === `/${config.user?.route}`"
+                v-if="hoverItem?.name === 'user'"
                 class="container py-5 hide-if-empty"
                 :minimum-count="1"
             />
@@ -145,7 +145,7 @@
             This language version is still under construction!
         </div>
         <div v-if="showCensus" class="container position-relative">
-            <nuxt-link :to="`/${config.census.route}`">
+            <nuxt-link :to="{ name: 'census' }">
                 <img
                     src="/img-local/census/census-banner-horizontal.png"
                     alt="Na tle flagi osób niebinarnych (cztery poziome pasy: żółty, biały, fioletowy, czarny) tekst: Trwa trzecia edycja największego badania języka osób niebinarnych! Jakich form używamy? Jak unikamy upłciowionego języka? Jak nasz język rozwija się i zmienia? Wypełnij naszą ankietę, by pomóc nam to zbadać! Niebinarny Spis Powszechny 2023; zaimki.pl/spis"
@@ -221,15 +221,17 @@
 <script lang="ts">
 import { mapState } from 'pinia';
 import { DateTime } from 'luxon';
+import type { RouteLocationRaw } from 'vue-router';
 import forbidden from '../src/forbidden.ts';
 import NounsNav from '../data/nouns/NounsNav.vue';
 import useConfig from '../composables/useConfig.ts';
 import { useMainStore } from '../store/index.ts';
 import type { User } from '../src/user.ts';
 
-interface HeaderLink {
+type HeaderTo = { link: string, name?: never } | { name: string, link?: never };
+
+type HeaderLink = HeaderTo & {
     header?: boolean;
-    link: string;
     avatar?: User | null;
     icon: string;
     text: string;
@@ -237,7 +239,7 @@ interface HeaderLink {
     extra?: (string | null)[];
     desktop?: boolean;
     mobile?: boolean;
-}
+};
 
 export default defineComponent({
     components: { NounsNav },
@@ -266,7 +268,7 @@ export default defineComponent({
 
             links.push({
                 header: true,
-                link: '/',
+                name: 'index',
                 icon: 'home',
                 text: this.$t('home.header'),
                 textLong: this.$t('home.link'),
@@ -288,7 +290,7 @@ export default defineComponent({
                     }
                 }
                 links.push({
-                    link: `/${this.config.pronouns.route}`,
+                    name: 'pronouns',
                     icon: 'tags',
                     text: this.$t('pronouns.header'),
                     textLong: this.$t('pronouns.headerLong').replace(/(<([^>]+)>)/ig, ''),
@@ -302,7 +304,7 @@ export default defineComponent({
                     extras.push(`/${subroute}`);
                 }
                 links.push({
-                    link: `/${this.config.nouns.route}`,
+                    name: 'nouns',
                     icon: 'book',
                     text: this.$t('nouns.header'),
                     textLong: this.$t('nouns.headerLong'),
@@ -312,7 +314,7 @@ export default defineComponent({
 
             if (this.config.sources.enabled) {
                 links.push({
-                    link: `/${this.config.sources.route}`,
+                    name: 'sources',
                     icon: 'books',
                     text: this.$t('sources.header'),
                     textLong: this.$t('sources.headerLong'),
@@ -321,7 +323,7 @@ export default defineComponent({
 
             if (this.config.faq.enabled && !this.config.links.split) {
                 links.push({
-                    link: `/${this.config.faq.route}`,
+                    name: 'faq',
                     icon: 'map-marker-question',
                     text: this.$t('faq.header'),
                     textLong: this.$t('faq.headerLong'),
@@ -330,7 +332,7 @@ export default defineComponent({
 
             if (this.config.links.enabled) {
                 links.push({
-                    link: `/${this.config.links.route}`,
+                    name: 'links',
                     icon: 'bookmark',
                     text: this.$t('links.header'),
                     textLong: this.$t('links.headerLong'),
@@ -341,15 +343,15 @@ export default defineComponent({
                         this.config.links.splitBlog ? '' : 'blogEntry',
                         this.config.links.splitBlog ? '' : 'blogEntryShortcut',
                         this.config.links.mediaRoute ? `/${this.config.links.mediaRoute}` : '',
-                        this.config.links.split ? `/${this.config.faq.route}` : '',
-                        this.config.english && this.config.english.enabled ? `/${this.config.english.route}` : '',
+                        this.config.links.split ? 'faq' : '',
+                        this.config.english && this.config.english.enabled ? 'english' : '',
                         this.config.links.zine && this.config.links.zine.enabled ? `/${this.config.links.zine.route}` : '',
                     ],
                 });
 
                 if (this.config.links.blog && this.config.links.splitBlog) {
                     links.push({
-                        link: `/${this.config.links.blogRoute}`,
+                        name: 'blog',
                         icon: 'pen-nib',
                         text: this.$t('links.blog'),
                         extra: ['blogEntry', 'blogEntryShortcut'],
@@ -365,19 +367,20 @@ export default defineComponent({
                     this.config.contact && this.config.contact.team && this.config.contact.team.enabled
             ) {
                 const extra = [
-                    this.config.terminology.enabled && this.config.terminology.published ? `/${this.config.terminology.route}` : '',
-                    this.config.calendar?.enabled ? `/${this.config.calendar.route}` : '',
-                    this.config.census.enabled ? `/${this.config.census.route}` : '',
-                    this.config.inclusive.enabled ? `/${this.config.inclusive.route}` : '',
-                    this.config.names.enabled && this.config.names.published ? `/${this.config.names.route}` : '',
-                    this.config.people.enabled ? `/${this.config.people.route}` : '',
-                    this.config.contact.enabled ? `/${this.config.contact.team.route}` : '',
-                    this.config.workshops?.enabled ? `/${this.config.workshops.route}` : '',
+                    this.config.terminology.enabled && this.config.terminology.published ? 'terminology' : '',
+                    this.config.calendar?.enabled ? 'calendar' : '',
+                    this.config.calendar?.enabled ? 'calendarDay' : '',
+                    this.config.census.enabled ? 'census' : '',
+                    this.config.inclusive.enabled ? 'inclusive' : '',
+                    this.config.names.enabled && this.config.names.published ? 'names' : '',
+                    this.config.people.enabled ? 'people' : '',
+                    this.config.contact.enabled ? 'team' : '',
+                    this.config.workshops?.enabled ? 'workshops' : '',
                 ];
 
                 if (this.config.community) {
                     links.push({
-                        link: `/${this.config.community.route}`,
+                        link: `/${encodeURIComponent(this.config.community.route)}`,
                         icon: 'users',
                         text: this.$t('community.header'),
                         textLong: this.$t('community.headerLong'),
@@ -385,7 +388,7 @@ export default defineComponent({
                     });
                 } else if (this.config.calendar && this.config.calendar.enabled) {
                     links.push({
-                        link: `/${this.config.calendar.route}`,
+                        name: 'calendar',
                         icon: 'calendar-star',
                         text: this.$t('calendar.header'),
                         textLong: this.$t('calendar.headerLong'),
@@ -396,7 +399,7 @@ export default defineComponent({
 
             if (this.config.contact.enabled) {
                 links.push({
-                    link: `/${this.config.contact.route}`,
+                    name: 'contact',
                     icon: 'comment-alt-smile',
                     text: this.$t('contact.header'),
                 });
@@ -412,7 +415,7 @@ export default defineComponent({
             if (this.config.user.enabled) {
                 const user = this.$user();
                 links.push({
-                    link: `/${this.config.user.route}`,
+                    name: 'user',
                     avatar: this.$user(),
                     icon: 'user',
                     text: this.user ? `@${this.user.username}` : this.$t('user.header'),
@@ -421,7 +424,7 @@ export default defineComponent({
                 });
                 if (this.$isGranted('panel')) {
                     links.push({
-                        link: '/admin',
+                        name: 'admin',
                         icon: 'user-cog',
                         text: this.$t('admin.header'),
                         textLong: this.$t('admin.header'),
@@ -447,8 +450,8 @@ export default defineComponent({
             }
             const finished = !!parseInt(window.localStorage.getItem(`census-${this.config.census.edition}-finished`) || '0');
             const dismissed = !!parseInt(window.localStorage.getItem(`census-${this.config.census.edition}-dismissed`) || '0');
-            const alreadyIn = this.$route.path === `/${this.config.census.route}`;
-            const isHomepage = this.$route.path === '/';
+            const alreadyIn = this.$route.name === 'census';
+            const isHomepage = this.$route.name === 'index';
             if (!this.config.census.enabled || !isHomepage && (finished || dismissed) || this.censusDismissed || alreadyIn) {
                 return false;
             }
@@ -468,8 +471,14 @@ export default defineComponent({
         document.removeEventListener('scroll', this.updateShown);
     },
     methods: {
+        buildRoute(link: HeaderLink): RouteLocationRaw {
+            if (link.name !== undefined) {
+                return { name: link.name };
+            }
+            return link.link;
+        },
         isActiveRoute(link: HeaderLink) {
-            return decodeURIComponent(this.$route.path) === link.link ||
+            return this.$route.name === link.name ||
                     link.extra && this.$route.name && link.extra.includes((this.$route.name as string).split(':')[0]) ||
                     (link.extra || []).includes(decodeURIComponent(this.$route.path)) ||
                     (link.extra || []).filter((x) => x && (

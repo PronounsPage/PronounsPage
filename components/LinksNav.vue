@@ -11,39 +11,39 @@ const darkMode = store.darkMode;
     <Submenu
         v-if="config.links.enabled && config.links.split"
         :links="[{
-            name: 'links.links',
-            route: config.links.route,
+            header: 'links.links',
+            name: 'links',
             icon: 'bookmark',
             condition: config.links.links.length > 0,
         }, {
-            name: 'links.academic.header',
-            route: config.links.academicRoute,
+            header: 'links.academic.header',
+            name: 'links-academic',
             icon: 'vial',
             condition: Object.keys(config.links.academic).length > 0,
         }, {
-            name: 'links.translinguistics.header',
-            route: config.links.translinguisticsRoute,
+            header: 'links.translinguistics.header',
+            name: 'links-translinguistics',
             icon: 'head-side-brain',
             condition: (config.links.translinguisticsRoute || []).length > 0,
         }, {
-            name: 'links.zine.header',
-            route: config.links.zine.route,
+            header: 'links.zine.header',
+            name: 'links-zine',
             icon: 'zine.svg',
             iconInverse: darkMode,
             condition: config.links.zine && config.links.zine.enabled,
         }, {
-            name: 'links.mediaShort',
-            route: config.links.mediaRoute,
+            header: 'links.mediaShort',
+            name: 'links-media',
             icon: 'tv',
             condition: config.links.mediaGuests.length > 1 || config.links.mediaMentions.length > 1,
         }, {
-            name: 'faq.header',
-            route: config.faq.route,
+            header: 'faq.header',
+            name: 'faq',
             icon: 'map-marker-question',
             condition: config.faq.enabled,
         }, {
-            name: 'english.header',
-            route: config.english.route,
+            header: 'english.header',
+            name: 'english',
             icon: 'globe-americas',
             condition: config.english.enabled,
         }]"

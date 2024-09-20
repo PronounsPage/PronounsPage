@@ -2,7 +2,7 @@
     <component
         :is="event.level === EventLevel.CustomDay ? 'span' : 'nuxt-link'"
         v-if="range"
-        :to="`/${config.calendar?.route}/${eventDays[0]}`"
+        :to="calendarDayRoute(eventDays[0])"
         class="badge bg-primary text-white"
     >
         <T v-if="month" :params="{ day: event.getRange(year) }">calendar.dates.{{ eventDays[0].month }}</T>

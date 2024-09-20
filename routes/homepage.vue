@@ -4,7 +4,7 @@ const config = useConfig();
 interface Link {
     icon: string;
     header: string;
-    route: string;
+    name: string;
 }
 
 const mainLinks: Link[] = [];
@@ -12,21 +12,21 @@ if (config.pronouns.enabled) {
     mainLinks.push({
         icon: 'tags',
         header: 'pronouns.headerLong',
-        route: config.pronouns.route,
+        name: 'pronouns',
     });
 }
 if (config.nouns.enabled) {
     mainLinks.push({
         icon: 'book',
         header: 'nouns.headerLong',
-        route: config.nouns.route,
+        name: 'nouns',
     });
 }
 if (config.user.enabled) {
     mainLinks.push({
         icon: 'id-card',
         header: 'profile.bannerButton',
-        route: config.user.route,
+        name: 'user',
     });
 }
 
@@ -63,11 +63,11 @@ const { data: featuredPosts } = useAsyncData('featured-posts', async () => {
 
                 <div class="row">
                     <div
-                        v-for="{ icon, header, route } in mainLinks"
+                        v-for="{ icon, header, name } in mainLinks"
                         :key="header"
                         :class="[mainLinks.length > 3 ? 'col-6 col-lg-3' : 'col', 'my-4', 'text-center']"
                     >
-                        <LocaleLink :link="route" :locale="config.locale">
+                        <nuxt-link :to="{ name }">
                             <p>
                                 <Icon :v="icon" :size="2" class="d-inline-block d-lg-none" />
                                 <Icon :v="icon" :size="3" class="d-none d-lg-inline-block" />
@@ -75,7 +75,7 @@ const { data: featuredPosts } = useAsyncData('featured-posts', async () => {
                             <p class="h5">
                                 <Spelling :text="$t(header)" />
                             </p>
-                        </LocaleLink>
+                        </nuxt-link>
                     </div>
                 </div>
                 <CalendarBanner link />

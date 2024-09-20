@@ -1,69 +1,53 @@
 <script setup lang="ts">
 interface Link {
+    header: string;
     name: string;
-    route: string;
     icon: string;
     iconInverse?: boolean;
-    routesExtra?: string[];
+    namesExtra?: string[];
     condition?: boolean;
 }
 
-const props = withDefaults(defineProps<{
-    prefix?: string;
+const props = defineProps<{
     links: Link[];
-    extraClass?: string;
-}>(), {
-    prefix: '',
-    extraClass: '',
-});
+}>();
 
 const visibleLinks = computed((): Link[] => {
     return props.links.filter((l) => l.condition === undefined || l.condition);
 });
 
-const buildRoute = (route: string): string => {
-    return `${props.prefix}/${route}`;
-};
-
 const route = useRoute();
-const isActiveRoute = (path: string, routesExtra?: string[]): boolean => {
-    if (routesExtra && route.name && routesExtra.includes((route.name as string).split(':')[0])) {
+const isActiveRoute = (name: string, namesExtra?: string[]): boolean => {
+    if (namesExtra && route.name && namesExtra.includes((route.name as string).split(':')[0])) {
         return true;
     }
-
-    let current = decodeURIComponent(route.fullPath).replace(/\/$/, '');
-    if (current.includes('#')) {
-        current = current.substring(0, current.indexOf('#'));
-    }
-    const expected = buildRoute(path).replace(/\/$/, '');
-
-    return current === expected || current.startsWith(`${expected}/`);
+    return route.name === name;
 };
 </script>
 
 <template>
     <section v-if="visibleLinks.length" class="mt-4 mt-lg-0 d-print-none">
         <div class="d-none d-md-inline-flex btn-group btn-block mb-2 w-100">
-            <router-link
-                v-for="{ name, icon, iconInverse, route, routesExtra } in visibleLinks"
+            <nuxt-link
+                v-for="{ header, name, icon, iconInverse, namesExtra } in visibleLinks"
                 :key="name"
-                :to="buildRoute(route)"
-                :class="['btn', isActiveRoute(route, routesExtra) ? 'btn-primary' : 'btn-outline-primary']"
+                :to="{ name }"
+                :class="['btn', isActiveRoute(name, namesExtra) ? 'btn-primary' : 'btn-outline-primary']"
             >
-                <Icon :v="icon" :inverse="iconInverse === undefined ? false : iconInverse || isActiveRoute(route)" />
-                <T>{{ name }}</T>
-            </router-link>
+                <Icon :v="icon" :inverse="iconInverse === undefined ? false : iconInverse || isActiveRoute(name)" />
+                <T>{{ header }}</T>
+            </nuxt-link>
         </div>
         <div class="d-block-force d-md-none btn-group-vertical btn-block mb-2 w-100">
-            <router-link
-                v-for="{ name, icon, iconInverse, route, routesExtra } in visibleLinks"
+            <nuxt-link
+                v-for="{ header, name, icon, iconInverse, namesExtra } in visibleLinks"
                 :key="name"
-                :to="buildRoute(route)"
-                :class="['btn', isActiveRoute(route, routesExtra) ? 'btn-primary' : 'btn-outline-primary']"
+                :to="{ name }"
+                :class="['btn', isActiveRoute(name, namesExtra) ? 'btn-primary' : 'btn-outline-primary']"
             >
-                <Icon :v="icon" :inverse="iconInverse === undefined ? false : iconInverse || isActiveRoute(route)" />
-                <T>{{ name }}</T>
-            </router-link>
+                <Icon :v="icon" :inverse="iconInverse === undefined ? false : iconInverse || isActiveRoute(name)" />
+                <T>{{ header }}</T>
+            </nuxt-link>
         </div>
     </section>
 </template>
