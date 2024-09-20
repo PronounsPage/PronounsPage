@@ -60,7 +60,7 @@
         "nepali-calendar-js": "https://github.com/pixunil/nepali-calendar-js",
         "node-fetch": "^2.6.12",
         "nodemailer": "^6.7.8",
-        "nuxt": "^3.13.1",
+        "nuxt": "^3.13.2",
         "pageres": "^6.3.1",
         "papaparse": "^5.4.1",
         "plausible-api": "https://github.com/avo7/plausible-api.git#main",
