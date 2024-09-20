@@ -32,6 +32,10 @@ export default {
         };
     },
     async mounted() {
+        if (!this.$config.public.shopifyStorefrontToken) {
+            return;
+        }
+
         await this.$loadScript('shopify', 'https://sdks.shopifycdn.com/js-buy-sdk/v2/latest/index.umd.min.js');
 
         if (typeof window.ShopifyBuy === 'undefined') {
