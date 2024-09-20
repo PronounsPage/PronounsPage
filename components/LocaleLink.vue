@@ -1,3 +1,15 @@
+<script setup lang="ts">
+defineProps<{
+    link: string;
+    locale: string;
+}>();
+
+const config = useConfig();
+
+const runtimeConfig = useRuntimeConfig();
+const homeLink = runtimeConfig.public.homeUrl;
+</script>
+
 <template>
     <nuxt-link v-if="locale === config.locale" :to="link" :class="$attrs.class">
         <slot></slot>
@@ -9,24 +21,3 @@
         <slot></slot>
     </a>
 </template>
-
-<script>
-import useConfig from '../composables/useConfig.ts';
-
-export default {
-    props: {
-        link: { required: true },
-        locale: { required: true },
-    },
-    setup() {
-        return {
-            config: useConfig(),
-        };
-    },
-    data() {
-        return {
-            homeLink: this.$config.public.home,
-        };
-    },
-};
-</script>

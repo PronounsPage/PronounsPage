@@ -1,3 +1,46 @@
+<script setup lang="ts">
+const { data: stats } = useFetch('/api/admin/stats-public', { lazy: true });
+
+const runtimeConfig = useRuntimeConfig();
+const plausibleHost = runtimeConfig.public.plausibleHost;
+const heartbeatHost = runtimeConfig.public.heartbeatHost;
+
+const overall = ref(true);
+
+const activeStats = computed(() => {
+    if (stats.value === null) {
+        return undefined;
+    }
+
+    return overall
+        ? stats.value.overall
+        : stats.value.current || {};
+});
+
+const formatNumber = (number: number): string => {
+    if (number > 1000000) {
+        return `${Math.round(10 * number / 1000000) / 10}M`;
+    }
+    if (number > 1000) {
+        return `${Math.round(10 * number / 1000) / 10}k`;
+    }
+    return number.toString();
+};
+
+const formatDuration = (secondsCount: number): string => {
+    const minutes = Math.floor(secondsCount / 60);
+    const seconds = secondsCount % 60;
+    const res = [];
+    if (minutes > 0) {
+        res.push(`${minutes}m`);
+    }
+    if (seconds > 0) {
+        res.push(`${seconds}s`);
+    }
+    return res.join(' ');
+};
+</script>
+
 <template>
     <div v-if="stats !== null">
         <p class="h6 mb-2">
@@ -13,7 +56,7 @@
             |
             <strong><T>footer.stats.current</T></strong>
         </p>
-        <ul :key="overall" class="list-unstyled">
+        <ul :key="`${overall}`" class="list-unstyled">
             <li v-if="activeStats.cards" class="mb-2">
                 <Icon v="id-card" />
                 <T>footer.stats.keys.cards</T><T>quotation.colon</T>
@@ -67,55 +110,3 @@
         </ul>
     </div>
 </template>
-
-<script>
-export default {
-    setup() {
-        const { data: stats } = useFetch('/api/admin/stats-public', { lazy: true });
-        return {
-            stats,
-        };
-    },
-    data() {
-        return {
-            plausibleHost: this.$config.public.plausibleHost,
-            heartbeatHost: this.$config.public.heartbeatHost,
-            overall: true,
-        };
-    },
-    computed: {
-        activeStats() {
-            if (this.stats === null) {
-                return undefined;
-            }
-
-            return this.overall
-                ? this.stats.overall
-                : this.stats.current || {};
-        },
-    },
-    methods: {
-        formatNumber(number) {
-            if (number > 1000000) {
-                return `${Math.round(10 * number / 1000000) / 10}M`;
-            }
-            if (number > 1000) {
-                return `${Math.round(10 * number / 1000) / 10}k`;
-            }
-            return number;
-        },
-        formatDuration(secondsCount) {
-            const minutes = Math.floor(secondsCount / 60);
-            const seconds = secondsCount % 60;
-            const res = [];
-            if (minutes > 0) {
-                res.push(`${minutes}m`);
-            }
-            if (seconds > 0) {
-                res.push(`${seconds}s`);
-            }
-            return res.join(' ');
-        },
-    },
-};
-</script>

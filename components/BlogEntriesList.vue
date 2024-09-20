@@ -1,5 +1,57 @@
+<script setup lang="ts">
+import Columnist from 'avris-columnist';
+import type { Post } from '~/server/express/blog.ts';
+import useConfig from '../composables/useConfig.ts';
+
+const props = defineProps<{
+    posts: string[] | Post[];
+    details?: boolean;
+}>();
+
+const { data: postsFull } = useAsyncData(`posts-${JSON.stringify(props.posts)}`, async () => {
+    if (!props.posts.length) {
+        return [];
+    }
+    if (typeof props.posts[0] === 'object') {
+        return props.posts;
+    }
+    return await $fetch('/api/blog', {
+        params: {
+            slugs: props.posts,
+        },
+    });
+});
+
+const config = useConfig();
+
+const shortcuts: Record<string, string | undefined> = {};
+if (config.blog && config.blog.shortcuts) {
+    for (const shortcut in config.blog.shortcuts) {
+        if (!config.blog.shortcuts.hasOwnProperty(shortcut)) {
+            continue;
+        }
+        shortcuts[config.blog.shortcuts[shortcut]] = shortcut;
+    }
+}
+
+const generateLink = (slug: string): string => {
+    const keepFullPath = config.blog?.keepFullPath || [];
+    return shortcuts[slug] !== undefined && !keepFullPath.includes(slug)
+        ? `/${shortcuts[slug]}`
+        : `/${config.links.blogRoute}/${slug}`;
+};
+
+const entries = useTemplateRef<HTMLDivElement>('entries');
+onMounted(async () => {
+    if (entries.value) {
+        const columnist = new Columnist(entries.value);
+        columnist.start();
+    }
+});
+</script>
+
 <template>
-    <div class="columnist-wall row">
+    <div ref="entries" class="columnist-wall row">
         <div v-for="post in postsFull" class="columnist-column col-12 col-sm-6 col-md-4 mb-3">
             <div class="card shadow">
                 <nuxt-link v-if="post.hero" :to="generateLink(post.slug)">
@@ -29,64 +81,6 @@
         </div>
     </div>
 </template>
-
-<script>
-import Columnist from 'avris-columnist';
-import useConfig from '../composables/useConfig.ts';
-
-export default {
-    props: {
-        posts: { required: true },
-        details: { type: Boolean },
-    },
-    setup(props) {
-        const { data: postsFull } = useAsyncData(`posts-${JSON.stringify(props.posts)}`, async () => {
-            if (!props.posts.length) {
-                return [];
-            }
-            if (typeof props.posts[0] === 'object') {
-                return props.posts;
-            }
-            return await $fetch('/api/blog', {
-                params: {
-                    slugs: props.posts,
-                },
-            });
-        });
-
-        return {
-            config: useConfig(),
-            postsFull,
-        };
-    },
-    data() {
-        const shortcuts = {};
-        if (this.config.blog && this.config.blog.shortcuts) {
-            for (const shortcut in this.config.blog.shortcuts) {
-                if (!this.config.blog.shortcuts.hasOwnProperty(shortcut)) {
-                    continue;
-                }
-                shortcuts[this.config.blog.shortcuts[shortcut]] = shortcut;
-            }
-        }
-
-        return {
-            shortcuts,
-        };
-    },
-    async mounted() {
-        const columnist = new Columnist(this.$el);
-        columnist.start();
-    },
-    methods: {
-        generateLink(slug) {
-            return this.shortcuts[slug] !== undefined && !(this.config.blog.keepFullPath || []).includes(slug)
-                ? `/${this.shortcuts[slug]}`
-                : `/${this.config.links.blogRoute}/${slug}`;
-        },
-    },
-};
-</script>
 
 <style lang="scss" scoped>
     .columnist-wall > .columnist-column {

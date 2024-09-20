@@ -185,14 +185,14 @@
         <!--<div class="container">
             <SafariWarning dismissable />
         </div>-->
-        <div v-if="$user() && $user().bannedReason" class="alert alert-danger mb-0 container">
+        <div v-if="$user() && $user()!.bannedReason" class="alert alert-danger mb-0 container">
             <p class="h4 mb-2">
                 <Icon v="ban" />
                 <T>ban.header</T>
             </p>
             <p>
                 <T>ban.reason</T><T>quotation.colon</T>
-                {{ $user().bannedReason }}
+                {{ $user()!.bannedReason }}
             </p>
             <p>
                 <T>ban.termsIntro</T><T>quotation.colon</T>
@@ -200,7 +200,7 @@
             <blockquote class="small">
                 <T>terms.content.content.violations</T>
                 <template v-for="(violation, i) in forbidden">
-                    <T :class="[$user().bannedTerms.includes(violation) ? 'fw-bold' : '']">terms.content.content.violationsExamples.{{ violation }}</T><template v-if="i !== forbidden.length - 1">
+                    <T :class="[$user()!.bannedTerms?.includes(violation) ? 'fw-bold' : '']">terms.content.content.violationsExamples.{{ violation }}</T><template v-if="i !== forbidden.length - 1">
                         ,
                     </template>
                 </template>.
@@ -218,19 +218,34 @@
     </header>
 </template>
 
-<script>
+<script lang="ts">
 import { mapState } from 'pinia';
 import { DateTime } from 'luxon';
-import forbidden from '../src/forbidden.js';
+import forbidden from '../src/forbidden.ts';
 import NounsNav from '../data/nouns/NounsNav.vue';
 import useConfig from '../composables/useConfig.ts';
 import { useMainStore } from '../store/index.ts';
+import type { User } from '../src/user.ts';
 
-export default {
+interface HeaderLink {
+    header?: boolean;
+    link: string;
+    avatar?: User | null;
+    icon: string;
+    text: string;
+    textLong?: string;
+    extra?: (string | null)[];
+    desktop?: boolean;
+    mobile?: boolean;
+}
+
+export default defineComponent({
     components: { NounsNav },
     setup() {
+        const hoverItem = ref<HeaderLink | null>(null);
         return {
             config: useConfig(),
+            hoverItem,
         };
     },
     data() {
@@ -239,7 +254,6 @@ export default {
             hamburgerShown: false,
             censusDismissed: false,
             forbidden,
-            hoverItem: null,
         };
     },
     computed: {
@@ -247,8 +261,8 @@ export default {
             'user',
             'darkMode',
         ]),
-        links() {
-            const links = [];
+        links(): HeaderLink[] {
+            const links: HeaderLink[] = [];
 
             links.push({
                 header: true,
@@ -351,14 +365,14 @@ export default {
                     this.config.contact && this.config.contact.team && this.config.contact.team.enabled
             ) {
                 const extra = [
-                    this.config.terminology && this.config.terminology.enabled && this.config.terminology.published ? `/${this.config.terminology.route}` : '',
-                    this.config.calendar && this.config.calendar.enabled ? `/${this.config.calendar.route}` : '',
-                    this.config.census && this.config.census.enabled ? `/${this.config.census.route}` : '',
-                    this.config.inclusive && this.config.inclusive.enabled ? `/${this.config.inclusive.route}` : '',
-                    this.config.names && this.config.names.enabled && this.config.names.published ? `/${this.config.names.route}` : '',
-                    this.config.people && this.config.people.enabled ? `/${this.config.people.route}` : '',
-                    `/${this.config.contact.team.route}`,
-                    this.config.workshops && this.config.workshops.enabled ? `/${this.config.workshops.route}` : '',
+                    this.config.terminology.enabled && this.config.terminology.published ? `/${this.config.terminology.route}` : '',
+                    this.config.calendar?.enabled ? `/${this.config.calendar.route}` : '',
+                    this.config.census.enabled ? `/${this.config.census.route}` : '',
+                    this.config.inclusive.enabled ? `/${this.config.inclusive.route}` : '',
+                    this.config.names.enabled && this.config.names.published ? `/${this.config.names.route}` : '',
+                    this.config.people.enabled ? `/${this.config.people.route}` : '',
+                    this.config.contact.enabled ? `/${this.config.contact.team.route}` : '',
+                    this.config.workshops?.enabled ? `/${this.config.workshops.route}` : '',
                 ];
 
                 if (this.config.community) {
@@ -396,13 +410,14 @@ export default {
             });
 
             if (this.config.user.enabled) {
+                const user = this.$user();
                 links.push({
                     link: `/${this.config.user.route}`,
                     avatar: this.$user(),
                     icon: 'user',
                     text: this.user ? `@${this.user.username}` : this.$t('user.header'),
                     textLong: this.user ? `@${this.user.username}` : this.$t('user.headerLong'),
-                    extra: ['/editor', this.$user() ? `/@${this.$user().username}` : null],
+                    extra: ['/editor', user ? `/@${user.username}` : null],
                 });
                 if (this.$isGranted('panel')) {
                     links.push({
@@ -426,12 +441,12 @@ export default {
 
             return links;
         },
-        showCensus() {
+        showCensus(): boolean {
             if (!process.client) {
                 return false;
             }
-            const finished = !!parseInt(window.localStorage.getItem(`census-${this.config.census.edition}-finished`) || 0);
-            const dismissed = !!parseInt(window.localStorage.getItem(`census-${this.config.census.edition}-dismissed`) || 0);
+            const finished = !!parseInt(window.localStorage.getItem(`census-${this.config.census.edition}-finished`) || '0');
+            const dismissed = !!parseInt(window.localStorage.getItem(`census-${this.config.census.edition}-dismissed`) || '0');
             const alreadyIn = this.$route.path === `/${this.config.census.route}`;
             const isHomepage = this.$route.path === '/';
             if (!this.config.census.enabled || !isHomepage && (finished || dismissed) || this.censusDismissed || alreadyIn) {
@@ -439,7 +454,7 @@ export default {
             }
             const start = DateTime.fromISO(this.config.census.start).toLocal();
             const end = DateTime.fromISO(this.config.census.end).toLocal();
-            const now = DateTime.utc().setZone(this.config.format.timezone);
+            const now = DateTime.utc().setZone(this.config.format?.timezone ?? 'utc');
             return now >= start && now <= end;
         },
     },
@@ -453,29 +468,29 @@ export default {
         document.removeEventListener('scroll', this.updateShown);
     },
     methods: {
-        isActiveRoute(link) {
+        isActiveRoute(link: HeaderLink) {
             return decodeURIComponent(this.$route.path) === link.link ||
-                    link.extra && this.$route.name && link.extra.includes(this.$route.name.split(':')[0]) ||
+                    link.extra && this.$route.name && link.extra.includes((this.$route.name as string).split(':')[0]) ||
                     (link.extra || []).includes(decodeURIComponent(this.$route.path)) ||
                     (link.extra || []).filter((x) => x && (
                         decodeURIComponent(this.$route.path).startsWith(`${x}/`) ||
                         decodeURIComponent(this.$route.path).startsWith(`${x}:`))).length;
         },
-        documentClicked() {
+        documentClicked(): void {
             if (this.hamburgerActive) {
                 this.hamburgerActive = false;
             }
         },
-        updateShown() {
-            const st = document.body.scrollTop || document.querySelector('html').scrollTop;
+        updateShown(): void {
+            const st = document.body.scrollTop || document.querySelector('html')!.scrollTop;
             this.hamburgerShown = st > 300;
         },
-        dismissCensus() {
+        dismissCensus(): void {
             window.localStorage.setItem(`census-${this.config.census.edition}-dismissed`, '1');
             this.censusDismissed = true;
         },
     },
-};
+});
 </script>
 
 <style lang="scss" scoped>

@@ -1,6 +1,15 @@
+<script setup lang="ts">
+import { useMainStore } from '../store/index.ts';
+
+const config = useConfig();
+
+const store = useMainStore();
+const darkMode = store.darkMode;
+</script>
+
 <template>
     <Submenu
-        v-if="config.links.split"
+        v-if="config.links.enabled && config.links.split"
         :links="[{
             name: 'links.links',
             route: config.links.route,
@@ -40,22 +49,3 @@
         }]"
     />
 </template>
-
-<script>
-import { mapState } from 'pinia';
-import useConfig from '../composables/useConfig.ts';
-import { useMainStore } from '../store/index.ts';
-
-export default {
-    setup() {
-        return {
-            config: useConfig(),
-        };
-    },
-    computed: {
-        ...mapState(useMainStore, [
-            'darkMode',
-        ]),
-    },
-};
-</script>

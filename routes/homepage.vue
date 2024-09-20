@@ -1,3 +1,53 @@
+<script setup lang="ts">
+const config = useConfig();
+
+interface Link {
+    icon: string;
+    header: string;
+    route: string;
+}
+
+const mainLinks: Link[] = [];
+if (config.pronouns.enabled) {
+    mainLinks.push({
+        icon: 'tags',
+        header: 'pronouns.headerLong',
+        route: config.pronouns.route,
+    });
+}
+if (config.nouns.enabled) {
+    mainLinks.push({
+        icon: 'book',
+        header: 'nouns.headerLong',
+        route: config.nouns.route,
+    });
+}
+if (config.user.enabled) {
+    mainLinks.push({
+        icon: 'id-card',
+        header: 'profile.bannerButton',
+        route: config.user.route,
+    });
+}
+
+const { data: latestPosts } = useAsyncData('latest-posts', async () => {
+    if (!config.blog) {
+        return [];
+    }
+    return (await $fetch('/api/blog')).slice(0, 9);
+}, {
+    lazy: true,
+});
+const { data: featuredPosts } = useAsyncData('featured-posts', async () => {
+    if (!config.blog?.shortcuts) {
+        return [];
+    }
+    return await $fetch('/api/blog?shortcuts');
+}, {
+    lazy: true,
+});
+</script>
+
 <template>
     <Page>
         <AdPlaceholder :phkey="['header', null]" />
@@ -12,8 +62,12 @@
                 </p>
 
                 <div class="row">
-                    <div v-for="{ icon, header, route, link } in mainLinks" :class="[mainLinks.length > 3 ? 'col-6 col-lg-3' : 'col', 'my-4', 'text-center']">
-                        <LocaleLink :link="link || route" :locale="link ? 'external' : config.locale">
+                    <div
+                        v-for="{ icon, header, route } in mainLinks"
+                        :key="header"
+                        :class="[mainLinks.length > 3 ? 'col-6 col-lg-3' : 'col', 'my-4', 'text-center']"
+                    >
+                        <LocaleLink :link="route" :locale="config.locale">
                             <p>
                                 <Icon :v="icon" :size="2" class="d-inline-block d-lg-none" />
                                 <Icon :v="icon" :size="3" class="d-none d-lg-inline-block" />
@@ -115,78 +169,3 @@
         </section>
     </Page>
 </template>
-
-<script>
-import { mapState } from 'pinia';
-import useConfig from '../composables/useConfig.ts';
-import { useMainStore } from '../store/index.ts';
-
-export default {
-    setup() {
-        const config = useConfig();
-
-        const { data: latestPosts } = useAsyncData('latest-posts', async () => {
-            if (!config.blog) {
-                return [];
-            }
-            return (await $fetch('/api/blog')).slice(0, 9);
-        }, {
-            lazy: true,
-        });
-        const { data: featuredPosts } = useAsyncData('featured-posts', async () => {
-            if (!config.blog?.shortcuts) {
-                return [];
-            }
-            return await $fetch('/api/blog?shortcuts');
-        }, {
-            lazy: true,
-        });
-
-        return {
-            config,
-            latestPosts,
-            featuredPosts,
-        };
-    },
-    computed: {
-        ...mapState(useMainStore, [
-            'user',
-        ]),
-    },
-    data() {
-        const mainLinks = [];
-        if (this.config.pronouns.enabled) {
-            mainLinks.push({
-                icon: 'tags',
-                header: 'pronouns.headerLong',
-                route: this.config.pronouns.route,
-            });
-        }
-        if (this.config.nouns.enabled) {
-            mainLinks.push({
-                icon: 'book',
-                header: 'nouns.headerLong',
-                route: this.config.nouns.route,
-            });
-        }
-        if (this.config.user.enabled) {
-            mainLinks.push({
-                icon: 'id-card',
-                header: 'profile.bannerButton',
-                route: this.config.user.route,
-            });
-        }
-        // if (this.config.locale === 'pl') {
-        //     mainLinks.push({
-        //         icon: 'isjp.svg',
-        //         header: 'isjp.homepage',
-        //         link: 'https://isjp.pl',
-        //     })
-        // }
-
-        return {
-            mainLinks,
-        };
-    },
-};
-</script>

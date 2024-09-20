@@ -7,6 +7,7 @@ export interface User {
     avatarSource: string;
     bannedReason: string;
     usernameNorm: string;
+    bannedTerms?: string;
     bannedBy: string;
     lastActive: number;
     banSnapshot: string;

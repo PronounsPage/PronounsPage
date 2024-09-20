@@ -1,3 +1,16 @@
+<script setup lang="ts">
+import forbidden from '../src/forbidden.ts';
+
+definePageMeta({
+    translatedPaths: (config) => {
+        if (!config.user.enabled) {
+            return [];
+        }
+        return [`/${encodeURIComponent(config.user.termsRoute)}`];
+    },
+});
+</script>
+
 <template>
     <Page>
         <h2>
@@ -49,25 +62,3 @@
         <p><T>terms.content.closing.changes</T></p>
     </Page>
 </template>
-
-<script>
-import forbidden from '../src/forbidden.js';
-
-export default {
-    setup() {
-        definePageMeta({
-            translatedPaths: (config) => {
-                if (!config.user.enabled) {
-                    return [];
-                }
-                return [`/${encodeURIComponent(config.user.termsRoute)}`];
-            },
-        });
-    },
-    data() {
-        return {
-            forbidden,
-        };
-    },
-};
-</script>
