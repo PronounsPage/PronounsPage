@@ -52,7 +52,11 @@
                             </td>
                             <td>
                                 {{ logEntry.userId }}
-                                <template v-if="logEntry.userId !== userId">
+                                <template v-if="logEntry.aboutUserId !== null">
+                                    <br>
+                                    about: {{ logEntry.aboutUserId }}
+                                </template>
+                                <template v-else-if="logEntry.userId !== userId">
                                     <br>
                                     <span class="badge bg-warning">ID mismatch</span>
                                 </template>

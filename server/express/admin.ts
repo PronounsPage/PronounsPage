@@ -700,7 +700,7 @@ router.get('/admin/audit-log/:username/:id', handleErrorAsync(async (req, res) =
 
     return res.json(await req.db.all(SQL`
         SELECT * FROM audit_log
-        WHERE username = ${req.params.username} OR userId = ${req.params.id}
+        WHERE username = ${req.params.username} OR userId = ${req.params.id} OR aboutUserId = ${req.params.id}
         ORDER BY id DESC
     `));
 }));
