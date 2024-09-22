@@ -188,6 +188,7 @@ nouns:
     pluralShort: 'pl.'
 
     image: 'Imagen'
+    categories: 'Categoría'
 
 community:
     header: 'Comunidad'
