@@ -17,11 +17,11 @@
 
             <div class="d-print-none">
                 <Separator icon="heart" />
-                <Support />
                 <BlogReactionSection :slug="slug" />
-                <section class="d-flex align-items-start gap-2">
+                <section>
                     <Share :title="title ?? undefined" />
                 </section>
+                <Support />
             </div>
         </div>
     </Page>
