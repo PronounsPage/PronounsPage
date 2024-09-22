@@ -17,10 +17,11 @@
 
             <div class="d-print-none">
                 <Separator icon="heart" />
-                <Support />
+                <BlogReactionSection :slug="slug" />
                 <section>
                     <Share :title="title ?? undefined" />
                 </section>
+                <Support />
             </div>
         </div>
     </Page>
@@ -57,6 +58,7 @@ export default defineComponent({
 
         const { $translator: translator } = useNuxtApp();
         const route = useRoute();
+        const slug = (route.params.slug ?? route.meta.slug) as string;
 
         const blogEntry = ref<MarkdownInfo>({ title: null, img: null, intro: null, content: null });
 
@@ -69,7 +71,7 @@ export default defineComponent({
         const post = useTemplateRef<HTMLDivElement>('post');
 
         try {
-            const markdown = (await import(`~/data/blog/${route.params.slug ?? route.meta.slug}.md`)).default;
+            const markdown = (await import(`~/data/blog/${slug}.md`)).default;
             blogEntry.value = await parseMarkdown(markdown, translator);
         } catch (error) {
             // import failed
@@ -77,6 +79,7 @@ export default defineComponent({
 
         return {
             config: useConfig(),
+            slug,
             title: blogEntry.value.title,
             content: blogEntry.value.content,
             post,
