@@ -44,7 +44,7 @@ home:
         respect: '<strong>Respekto</strong> – por ke pronomoj de <u>aliaj personoj<u> estu respektataj.'
         inclusivity: >
             <strong>Inkluziveco</strong> – por ke parolante pri nekonata persono aŭ grupo ni ne supozu onian genron kaj
-            nenial eksludu iun ajn.
+            nenial ekskludu iun ajn.
 
 pronouns:
     header: 'Pronomoj'
@@ -160,6 +160,7 @@ nouns:
 
 terminology:
     header: 'Terminaro'
+    headerLong: 'Vortaro de kviraj terminoj'
     term: 'Termino'
     original: 'Etimologio'
     category: 'Kategorio'
