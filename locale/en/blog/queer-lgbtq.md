@@ -3,7 +3,7 @@
 <small>2024-09-22 | [@andrea](/@andrea)</small>
 
 ![Two flags waving in the wind on a blue sky background: progress pride and anarcha queer](/img-local/blog/queer-lgbtq.png)
-<p style="margin-top: -.75rem"><small class="text-muted">Flags waving effect made with <a href="https://krikienoid.github.io/flagwaver/" target="_blank" rel="noopener">Flagwaver</a>. Background hoto by <a href="https://unsplash.com/@sklepacki?utm_content=creditCopyText&utm_medium=referral&utm_source=unsplash">Stephanie Klepacki</a> on <a href="https://unsplash.com/photos/white-clouds-and-blue-sky-gXG_2TpSBOch" target="_blank" rel="noopener">Unsplash</a></small></p>
+<p style="margin-top: -.75rem"><small class="text-muted">Flag waving effect made with <a href="https://krikienoid.github.io/flagwaver/" target="_blank" rel="noopener">Flagwaver</a>. Background photo by <a href="https://unsplash.com/@sklepacki">Stephanie Klepacki</a> on <a href="https://unsplash.com/photos/white-clouds-and-blue-sky-gXG_2TpSBOch" target="_blank" rel="noopener">Unsplash</a></small></p>
 
 I've realised that it's been a while since I called myself “a member of the LGBTQIA+” community – instead, I would just call myself “queer”.
 And sure, part of the reason why is how much easier the word rolls of the tongue compared to spelling out the acronym;
