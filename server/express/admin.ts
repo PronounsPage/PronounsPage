@@ -631,6 +631,7 @@ router.get('/admin/moderation', handleErrorAsync(async (req, res) => {
         rulesTerminology: md.render(fs.readFileSync(`${dir}/rules-terminology.md`).toString('utf-8')),
         rulesSources: md.render(fs.readFileSync(`${dir}/rules-sources.md`).toString('utf-8')),
         timesheets: md.render(fs.readFileSync(`${dir}/timesheets.md`).toString('utf-8')),
+        expenses: md.render(fs.readFileSync(`${dir}/expenses.md`).toString('utf-8')),
     });
 }));
 

@@ -7,11 +7,18 @@
                     <Icon v="user-cog" />
                     <T>admin.header</T>
                 </nuxt-link>
-                <nuxt-link to="/admin/timesheets">
-                    <Icon v="file-spreadsheet" />
-                    Fill out yours
-                </nuxt-link>
-            </p>        <h2>
+                <span>
+                    <nuxt-link to="/admin/timesheets">
+                        <Icon v="file-spreadsheet" />
+                        Fill out your timesheet
+                    </nuxt-link>
+                    <nuxt-link to="/admin/timesheets/expenses">
+                        <Icon v="file-spreadsheet" />
+                        Declare expenses
+                    </nuxt-link>
+                </span>
+            </p>
+            <h2>
                 <Icon v="file-spreadsheet" />
                 Timesheets overview
             </h2>
