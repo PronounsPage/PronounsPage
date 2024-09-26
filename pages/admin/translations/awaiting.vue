@@ -225,7 +225,7 @@ export default defineComponent({
                 and merged to the <code>main</code> branch.
                 Do you confirm that those translations are present in the <code>main</code> branch?`, 'success');
             await this.dialogue.postWithAlertOnError('/api/translations/proposals-done');
-            this.translationProposals = this.translationProposals.filter((tp) => tp.status === 1);
+            this.translationProposals = this.translationProposals.filter((tp) => tp.status !== 1);
         },
     },
 });
