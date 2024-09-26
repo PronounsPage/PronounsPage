@@ -16,7 +16,7 @@ const toggleCategory = (category: string) => {
 </script>
 
 <template>
-    <div v-if="categories" class="form-group">
+    <div v-if="categories.length > 0" class="form-group">
         <label><strong><Spelling :text="label" /><T>quotation.colon</T></strong></label>
         <button
             v-for="category in categories"

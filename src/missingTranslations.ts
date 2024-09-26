@@ -136,6 +136,10 @@ export function listMissingTranslations(
             return false;
         }
 
+        if (config.nouns.categories?.length === 0 && keyMatches('nouns.categories')) {
+            return false;
+        }
+
         if (!config.nouns.templates?.enabled && keyMatches('nouns.template.')) {
             return false;
         }

@@ -44,7 +44,7 @@ const allCategory: Category = { key: '', text: translator.translate('crud.all'),
                 <T>nouns.submit.action</T>
             </button>
         </div>
-        <div v-if="categories" class="btn-group d-flex flex-wrap flex-md-nowrap pt-1 bg-white">
+        <div v-if="categories && categories.length > 0" class="btn-group d-flex flex-wrap flex-md-nowrap pt-1 bg-white">
             <button
                 v-for="category of [allCategory, ...categories]"
                 :key="category.text"
