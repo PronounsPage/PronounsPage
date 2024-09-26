@@ -13,9 +13,9 @@
                 Profiles
             </h2>
 
-            <section>
+            <Loading :value="chart">
                 <ChartSet :name="`profiles (${config.locale})`" :data="chart" init="cumulative" />
-            </section>
+            </Loading>
         </div>
     </Page>
 </template>
@@ -34,7 +34,10 @@ export default defineComponent({
             title: `${translator.translate('admin.header')} • Profiles`,
         }, translator);
 
-        const { data: chart } = await useFetch(`/api/admin/stats/users-chart/${config.locale}`);
+        const { data: chart } = await useFetch(
+            `/api/admin/stats/users-chart/${config.locale}`,
+            { server: false, lazy: true },
+        );
 
         return {
             config: useConfig(),

@@ -107,7 +107,15 @@
             </section>
 
             <section>
-                <ChartSet name="users" :data="chart" init="cumulative" />
+                <details class="border" @toggle="fetchChart()">
+                    <summary class="bg-light p-3">
+                        <Icon v="chart-line" />
+                        Chart
+                    </summary>
+                    <Loading :value="chartAsyncData.data.value" class="m-0">
+                        <ChartSet name="users" :data="chartAsyncData.data.value" init="cumulative" />
+                    </Loading>
+                </details>
             </section>
 
             <section>
@@ -149,17 +157,17 @@ export default {
         const impersonatorCookie = useCookie('impersonator', longtimeCookieSetting);
 
 
-        const stats = useFetch('/api/admin/stats');
-        const chart = useFetch('/api/admin/stats/users-chart/_');
-        await Promise.all([stats, chart]);
+        const statsAsyncData = useFetch('/api/admin/stats');
+        const chartAsyncData = useFetch('/api/admin/stats/users-chart/_', { immediate: false });
+        await statsAsyncData;
 
         return {
             config: useConfig(),
             dialogue,
             tokenCookie,
             impersonatorCookie,
-            stats: stats.data.value,
-            chart: chart.data.value,
+            stats: statsAsyncData.data.value,
+            chartAsyncData,
         };
     },
     data() {
@@ -216,6 +224,11 @@ export default {
                 await this.dialogue.alert(`Account ${email} removed successfully`, 'success');
             } else {
                 await this.dialogue.alert(this.$t('error.generic', 'danger'));
+            }
+        },
+        fetchChart() {
+            if (this.chartAsyncData.status.value === 'idle') {
+                this.chartAsyncData.execute();
             }
         },
     },
