@@ -1,26 +1,26 @@
 <template>
-    <div class="d-flex justify-content-between align-items-center">
-        {{ $locales[locale].name }}
-        <span v-if="profile">
-            <LocaleLink :locale="locale" :link="`/@${username}`" class="badge badge-lg bg-primary text-white text-white">
+    <div class="d-md-flex justify-content-between align-items-center">
+        <h4 class="my-md-0">
+            {{ $locales[locale].name }}
+        </h4>
+        <div v-if="profile" class="d-flex gap-2">
+            <LocaleLink :locale="locale" :link="`/@${username}`" class="btn btn-primary">
                 <Icon v="id-card" />
                 <T>profile.show</T>
             </LocaleLink>
-            <LocaleLink :locale="locale" link="/editor" class="badge badge-lg bg-light text-dark border">
+            <LocaleLink :locale="locale" link="/editor" class="btn btn-light border">
                 <Icon v="edit" />
                 <T>profile.edit</T>
             </LocaleLink>
             <Spinner v-if="deleting" />
-            <a v-else href="#" class="badge badge-lg bg-light text-dark" :aria-label="$t('profile.delete')" @click.prevent="removeProfile(locale)">
+            <a v-else href="#" class="btn btn-outline-danger" :aria-label="$t('profile.delete')" @click.prevent="removeProfile(locale)">
                 <Icon v="trash-alt" />
             </a>
-        </span>
-        <span v-else>
-            <LocaleLink :locale="locale" link="/editor" class="badge badge-lg bg-light text-dark border">
-                <Icon v="plus-circle" />
-                <T>profile.init</T>
-            </LocaleLink>
-        </span>
+        </div>
+        <LocaleLink v-else :locale="locale" link="/editor" class="btn btn-light border">
+            <Icon v="plus-circle" />
+            <T>profile.init</T>
+        </LocaleLink>
     </div>
 </template>
 

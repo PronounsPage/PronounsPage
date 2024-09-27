@@ -2,7 +2,10 @@
     <Page>
         <NotFound v-if="!selectedPronoun" />
         <div v-else>
-            <h2 class="d-md-flex justify-content-between">
+            <h2
+                class="d-flex justify-content-between align-items-start align-items-md-center
+                    flex-column flex-md-row gap-2"
+            >
                 <div>
                     <Icon v="tag" />
                     <T>pronouns.intro</T><T>quotation.colon</T>

@@ -3,17 +3,18 @@
         <div v-if="year" :class="basic ? 'py-5' : ''">
             <CommunityNav v-if="!basic" />
 
-            <h2 class="d-flex justify-content-between flex-column flex-md-row">
+            <h2
+                class="d-flex justify-content-between align-items-start align-items-md-center
+                    flex-column flex-md-row gap-2"
+            >
                 <span>
                     <Icon v="calendar-star" />
                     <T>calendar.headerLong</T> <small class="text-muted">({{ year.year }})</small>
                 </span>
-                <span v-if="basic" class="h4 mt-2">
-                    <nuxt-link :to="{ name: 'calendar' }">
-                        <Logo />
-                        <T>domain</T>/{{ config.calendar.route }}
-                    </nuxt-link>
-                </span>
+                <nuxt-link v-if="basic" :to="{ name: 'calendar' }" class="fs-4">
+                    <Logo />
+                    <T>domain</T>/{{ config.calendar.route }}
+                </nuxt-link>
                 <span v-else class="btn-group">
                     <button :class="['btn', labels ? 'btn-outline-primary' : 'btn-primary']" @click="labels = false">
                         <Icon v="table" />
@@ -41,7 +42,7 @@
                 </section>
 
                 <section v-else class="row pb-4">
-                    <div v-for="i in 12" class="col-12 col-lg-3 py-3">
+                    <div v-for="i in 12" class="col-12 col-sm-6 col-lg-3 py-3">
                         <h3 class="text-center">
                             <T>calendar.months.{{ i }}</T>
                         </h3>

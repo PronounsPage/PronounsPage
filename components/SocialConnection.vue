@@ -1,21 +1,21 @@
 <template>
-    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center">
-        <span class="my-2">
+    <div class="d-md-flex justify-content-between align-items-center">
+        <h4 class="my-md-0 d-flex align-items-center gap-2">
             <Icon
                 :v="providerOptions.icon || provider"
                 set="b"
                 :class="[providerOptions.icon && providerOptions.icon.endsWith('.png') ? 'mx-1 invertible' : '']"
             />
             {{ providerOptions.name }}
-            <button v-if="providerOptions.deprecated" class="badge bg-light text-dark border border-warning" @click="depreciationNotice(providerOptions.deprecated)">
+            <button v-if="providerOptions.deprecated" class="badge badge-sm text-bg-light border border-warning" @click="depreciationNotice(providerOptions.deprecated)">
                 <Icon v="exclamation-triangle" />
                 <T>user.login.deprecated</T>
             </button>
-            <button v-if="providerOptions.broken" class="badge bg-light text-dark border border-warning" @click="brokenNotice()">
+            <button v-if="providerOptions.broken" class="badge badge-sm text-bg-light border border-warning" @click="brokenNotice()">
                 <Icon v="exclamation-triangle" />
                 <T>user.login.broken</T>
             </button>
-        </span>
+        </h4>
         <span v-if="connection === undefined">
             <template v-if="providerOptions.instanceRequired">
                 <form
@@ -35,7 +35,7 @@
                         <Icon v="link" />
                     </button>
                 </form>
-                <button v-else class="badge badge-lg bg-light text-dark border" @click="formShown = true">
+                <button v-else class="btn btn-light border" @click="formShown = true">
                     <Icon v="link" />
                     <T>user.socialConnection.connect</T>
                 </button>
@@ -43,7 +43,7 @@
             <a
                 v-else
                 :href="buildSocialLoginConnectLink(config.locale, provider, providerOptions)"
-                class="badge badge-lg bg-light text-dark border"
+                class="btn btn-light border"
             >
                 <Icon v="link" />
                 <T>user.socialConnection.connect</T>
@@ -61,13 +61,13 @@
             <br class="d-md-none">
             <a
                 :href="buildSocialLoginConnectLink(config.locale, provider, providerOptions, connection.name.split('@').slice(-1)[0])"
-                class="badge badge-lg bg-light text-dark border"
+                class="btn btn-light border"
             >
                 <Icon v="sync" />
                 <T>user.socialConnection.refresh</T>
             </a>
             <Spinner v-if="disconnecting" />
-            <a v-else href="#" class="badge badge-lg bg-light text-dark" @click.prevent="disconnect">
+            <a v-else href="#" class="btn btn-light border" @click.prevent="disconnect">
                 <Icon v="unlink" />
                 <T>user.socialConnection.disconnect</T>
             </a>

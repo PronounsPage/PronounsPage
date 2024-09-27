@@ -5,6 +5,7 @@
 <script lang="ts">
 import { useRuntimeConfig } from 'nuxt/app';
 import { defineComponent } from 'vue';
+import type { PropType } from 'vue';
 import useConfig from '../composables/useConfig.ts';
 import useDark from '../composables/useDark.ts';
 
@@ -23,7 +24,7 @@ declare global {
 
 export default defineComponent({
     props: {
-        modelValue: { default: '', type: String },
+        modelValue: { default: '', type: String as PropType<string | null> },
     },
     emits: ['update:modelValue'],
     setup() {

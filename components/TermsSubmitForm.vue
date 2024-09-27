@@ -63,9 +63,9 @@
                 </div>
                 <div class="col-12 col-lg-4">
                     <div class="form-group">
-                        <label class="text-nowrap"><strong>
-                            <T>terminology.images</T>
-                        </strong></label>
+                        <label>
+                            <strong><T>terminology.images</T></strong>
+                        </label>
                         <ImageWidget v-model="form.images" multiple sizes="flag" small-size="flag" big-size="flag" />
                     </div>
                 </div>

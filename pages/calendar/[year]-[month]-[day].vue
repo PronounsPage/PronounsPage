@@ -3,18 +3,19 @@
         <div v-if="year && year.eventsByDate[day.toString()] || basic" :class="basic ? 'py-5' : ''">
             <CommunityNav v-if="!basic" />
 
-            <h2 class="d-flex justify-content-between">
+            <h2
+                class="d-flex justify-content-between align-items-start align-items-md-center
+                    flex-column flex-md-row gap-2"
+            >
                 <span>
                     <Icon v="calendar-star" />
                     <nuxt-link :to="{ name: 'calendar' }"><T>calendar.headerLong</T></nuxt-link>
                     <small class="text-muted">({{ day }})</small>
                 </span>
-                <span v-if="basic" class="h4 mt-2">
-                    <nuxt-link :to="{ name: 'calendar' }">
-                        <Logo />
-                        <T>domain</T>/{{ config.calendar.route }}
-                    </nuxt-link>
-                </span>
+                <nuxt-link v-if="basic" :to="{ name: 'calendar' }" class="fs-4">
+                    <Logo />
+                    <T>domain</T>/{{ config.calendar.route }}
+                </nuxt-link>
             </h2>
 
             <AdPlaceholder v-if="!basic" phkey="main-0" />

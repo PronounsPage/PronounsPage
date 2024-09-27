@@ -323,9 +323,8 @@ body:not(.reduced-colours) {
     }
 }
 
-.badge-lg {
-    --bs-badge-font-size: 0.95em;
-    //--bs-badge-font-weight: normal;
+.badge-sm {
+    --bs-badge-font-size: 0.75rem;
 }
 
 .scroll-mt-7 {

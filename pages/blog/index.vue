@@ -1,15 +1,16 @@
 <template>
     <Page>
-        <h2 class="d-flex justify-content-between">
+        <h2
+            class="d-flex justify-content-between align-items-start align-items-md-center
+                flex-column flex-md-row gap-2"
+        >
             <span>
                 <Icon v="pen-nib" />
                 <T>links.blog</T>
             </span>
-            <span>
-                <a href="/blog.atom" target="_blank" rel="noopener" class="btn btn-sm btn-outline-primary">
-                    <T icon="rss">links.blogFeed</T>
-                </a>
-            </span>
+            <a href="/blog.atom" target="_blank" rel="noopener" class="btn btn-sm btn-outline-primary">
+                <T icon="rss">links.blogFeed</T>
+            </a>
         </h2>
         <AdPlaceholder :phkey="['content-0', 'content-mobile-0']" />
         <Loading :value="posts">
