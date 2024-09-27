@@ -54,7 +54,6 @@ module.exports = {
         'prefer-template': 'warn',
         'import/extensions': ['error', 'ignorePackages'],
         'import/consistent-type-specifier-style': ['warn', 'prefer-top-level'],
-        'import/no-cycle': 'warn',
         'import/no-self-import': 'error',
         'import/no-useless-path-segments': 'error',
         '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
