@@ -3,7 +3,7 @@
         <h4 class="my-md-0">
             {{ $locales[locale].name }}
         </h4>
-        <span v-if="profile">
+        <div v-if="profile" class="d-flex gap-2">
             <LocaleLink :locale="locale" :link="`/@${username}`" class="btn btn-primary">
                 <Icon v="id-card" />
                 <T>profile.show</T>
@@ -16,13 +16,11 @@
             <a v-else href="#" class="btn btn-outline-danger" :aria-label="$t('profile.delete')" @click.prevent="removeProfile(locale)">
                 <Icon v="trash-alt" />
             </a>
-        </span>
-        <span v-else>
-            <LocaleLink :locale="locale" link="/editor" class="btn btn-light border">
-                <Icon v="plus-circle" />
-                <T>profile.init</T>
-            </LocaleLink>
-        </span>
+        </div>
+        <LocaleLink v-else :locale="locale" link="/editor" class="btn btn-light border">
+            <Icon v="plus-circle" />
+            <T>profile.init</T>
+        </LocaleLink>
     </div>
 </template>
 
