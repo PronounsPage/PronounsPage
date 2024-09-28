@@ -489,6 +489,7 @@ profile:
         header: 'Mia ĉirkaŭularo'
     opinions:
         colours:
+            _: '(Tiparkoloro...)'
     backup:
         headerShort: 'Karta sekurkopiado'
         export:
