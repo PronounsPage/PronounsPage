@@ -353,6 +353,7 @@ links:
     social: 'Sociaj retejoj'
 
     languageVersions: 'Alilingvaj versioj'
+    blog: 'Blogo'
 
 people: ~
 
@@ -374,6 +375,7 @@ contact:
             La logotipo de la kolektivo estas kombinaĵo de la simbolo de transgenreco kaj parola veziko,
             kiu reprezentas lingvon.
         members: 'Nunaj membroj'
+        member: 'Konsiliano'
         blog: 'Blogo'
     language: >
         Ni estas internacia teamo – la homoj kiuj kreis specifan lingvoversion eble ne estas la samaj homoj, kiuj legos
@@ -451,6 +453,17 @@ profile:
     birthdayInfo: 'Ni ne publikgas vian naskiĝtagon, nur la kalkulitan aĝon.'
     timezone:
         header: 'Horzono'
+        detect: 'Detekti'
+        areas:
+            Africa: 'Afriko'
+            America: 'Ameriko'
+            Antarctica: 'Antarkto'
+            Arctic: 'Arkto'
+            Asia: 'Azio'
+            Atlantic: 'Atlantiko'
+            Australia: 'Aŭstralio'
+            Europe: 'Eŭropo'
+            Pacific: 'Pacifiko'
     flags: 'Flagoj'
     flagsCustom: 'Alŝutu kutimajn flagojn'
     links: 'Ligiloj'
@@ -474,8 +487,16 @@ profile:
         no: 'Ne'
     circles:
         header: 'Mia ĉirkaŭularo'
+    opinions:
+        colours:
     backup:
         headerShort: 'Karta sekurkopiado'
+        export:
+            action: 'Generi sekurkopion'
+            success: 'Sekurkopi-dosiero estas generata, elŝuto devas eki baldaŭ'
+        import:
+            action: 'Restaŭri sekurkopion'
+            success: 'Via sekurkopio estis sukcese restaŭrita! Ĉi-paĝo estos aktualigita nun.'
 
 share: 'Diskonigi'
 
