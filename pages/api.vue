@@ -71,7 +71,7 @@ export default defineComponent({
     setup() {
         definePageMeta({
             translatedPaths: (config) => {
-                if (config.api !== null) {
+                if (config.api === null) {
                     return [];
                 }
                 return ['/api'];
