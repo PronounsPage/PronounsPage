@@ -448,6 +448,7 @@ links:
     languageVersions: 'Версии на других языках'
     blog: 'Блог'
     blogLatest: 'Недавние публикации в {/blog=Блог}'
+    blogReact: 'Оставить реакции'
 
 people: ~
 
@@ -1422,6 +1423,8 @@ calendar:
         hiv_aging_awareness_day: 'День осведомленности о ВИЧ/СПИДе при старении'
         aplatonic_visibility_day: 'День видимости аплатоничных'
         aromantic_visibility_day: '{https://aromanticvisibilityday.org/=День видимости аромантичных}'
+        aromantic_spectrum_visibility_day: >
+            {https://aromanticspectrumday.net/en/home-english=День Видимости Людей на Аромантическом Спектре}
         nonmonogamy_visibility_day: '{https://www.dayofvisibility.com/=День видимости немоногамии}'
     banner: 'Мы празднуем/вспоминаем'
     celebrating_custom: 'празднуется'
@@ -1444,3 +1447,13 @@ supportBanner:
         Вот ссылки через которые вы можете помочь мирным жителям {https://taplink.cc/nstsi=Украины},
         {https://www.humanrightscareers.com/issues/charities-helping-civilians-in-palestine/=Сектора Газа}
         и {https://donate.unhcr.org/int/en/general=других зон военных действий}.
+
+form:
+    persistent:
+        present:
+            question: >
+                Кажется у вас есть несохранённые изменения. На вашем устройстве присутствует черновик от %time%. Вы
+                хотите восстановить его?
+            load: 'Восстановить черновик'
+            abandon: 'Не применять черновик'
+        saved: 'Ваш черновик сохранён в браузере. Время — %time%'
