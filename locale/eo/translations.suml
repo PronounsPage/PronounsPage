@@ -38,6 +38,7 @@ home:
     whatisit: 'Pri kio temas ĉiuj ĉi pronomoj?'
     mission:
         header: 'Niaj celoj'
+        summary: 'Ni luktas por libereco, respekto kaj lingva inkluziveco.'
         freedom: >
             <strong>Libereco</strong> – por ke oni povu uzi <u>por si</u> iujn ajn pronomojn, kiujn oni sentas plej bonaj
             por si.
@@ -218,19 +219,19 @@ faq:
                     vi povas simple demandi: «kiuj estas viaj pronomoj?»)
                 - >
                     Gravas ankaŭ normaligi simple tion, ke oni diru siajn pronomojn dum sinprezentoado. «Saluton, mi
-                    nomiĝas Miĉjo, mia pronomo estas «{li}»». Tio ne estas malfacila – tamen tre grava al transgenruloj
-                    kaj neduumuloj! Kaj tio eĉ pli simplas interrete: simple metu viaj(n) pronomo(j)n (aŭ ligilon al
-                    ekzemploj ĉe nia retejo) en priskribon de socireteja konto. En Esperanto sufiĉas nur la nominativa
-                    formo, ekzemple «{ri}», ĉar oni scias, kiel aldoni finaĵojn por fari aliajn formojn (rin, ria, rian,
-                    riaj, riajn).
+                    nomiĝas Miĉjo, mia pronomo estas «{li}». Tio ne estas malfacila – tamen tre grava al transgenruloj
+                    kaj neduumuloj! Kaj tio eĉ pli facilas interrete: simple metu viaj(n) pronomo(j)n (aŭ ligilon al
+                    ekzemploj ĉe nia retejo) en priskribon de via socireteja konto. En Esperanto sufiĉas nur la
+                    nominativa formo, ekzemple «{ri}», ĉar oni scias, kiel aldoni finaĵojn por fari aliajn formojn (rin,
+                    ria, rian, riaj, riajn).
                 - >
-                    Memoru ke multaj homoj eble uzas malsaman nomon kaj a malsamajn pronomoj dependante de situacio.
-                    Zorgu pri tio, ke ne ĉiu estas plene elŝrankiĝinta, iu povas kaŝi sian veron identecon de siaj
-                    familianoj kaj komforte vivi laŭ ĝi en ties amika rondo. Eblas demandi ekzemple «kiel mi priparolu
-                    vin antaŭ via ĉefo?».
+                    Memoru ke iuj homoj povas uzi malsamajn nomon kaj pronomojn depende de situacio. Zorgu pri tio, ke ne
+                    ĉiu estas plene elŝrankiĝinta, iu povas kaŝi sian veran identecon de siaj familianoj kaj komforte
+                    vivi laŭ ĝi en sia amika rondo. Eblas demandi ekzemple «kiel mi priparolu vin antaŭ via ĉefo?» por
+                    eviti malagrablan situacion.
                 - >
-                    Some people give multiple pronouns, eg. “{/he&she=he/she}” or “{/they&he=they/he}”.
-                    That means they like all of those forms. Usually, the first one is the preferred one.
+                    Iuj homoj havas unu pronomon kaj aliaj havas pli, ekzemple «{li&ŝi=li/ŝi}» aŭ {ri&li&ĝi=ri/li/ĝi}.
+                    Tio signifas, ke ili ŝatas ĉiujn el tiuj pronomoj. Kutime la unua estas la plej preferata.
         who-uses-it:
             question: 'Ĉu iu ajn uzas tion?'
             answer:
@@ -368,8 +369,8 @@ contact:
         name: 'La kolektivo «Konsilio pri Neŭtrala Lingvo»'
         nameShort: 'La kolektivo'
         description: >
-            Ni estas kvira kolektivo dediĉanta sin por konstruado [kion oni celas per assembling?], pristudado, formado
-            kaj propagado de genre neŭtala kaj neduuma lingvo. Ni subtenas ankaŭ agadon por egaleco kaj socia justeco.
+            Ni estas kvira kolektivo dediĉanta sin al kolektado, pristudado, formado kaj propagado de genre neŭtrala kaj
+            neduuma lingvo. Ni ankaŭ subtenas agadojn por egaleco kaj socia justo.
         extra: []
         logo: >
             La logotipo de la kolektivo estas kombinaĵo de la simbolo de transgenreco kaj parola veziko,
@@ -387,6 +388,9 @@ contact:
             kelkaj areoj kie ni farus dankas vian helpon. Aktivaj kontribuantoj estos invititaj aliĝi al nia teamo.
         entries:
             header: 'Aldonu enhavojn'
+            description: >
+                Multaj sekcioj de la retejo (substantivvortaro, kvira terminaro…) havas la opcion aldoni kaj redakti
+                enhavojn. Se vi pensas ke io malestas aŭ malĝustas, ne hezitu fari vian proponon.
         translations:
             header: 'Aldonu aŭ korektu tradukojn'
             description: >
@@ -410,6 +414,7 @@ user:
     login:
         action: 'Ensaluti'
         userNotFound: 'Konto ne trovita.'
+        deprecated: 'Evitinda'
         broken: 'Rompite 😢'
     code:
         invalid: 'Nevalida kodo.'
@@ -433,15 +438,26 @@ user:
     deleteAccountConfirm: 'Ĉu vi certas, ke vi volas forigi vian konton? Vi ne povos malfari ĉi tion!'
     socialConnection:
         header: 'Ensalutmetodoj'
+        connect: 'Konekti'
+        refresh: 'Aktualigi'
+        disconnect: 'Malkonekti'
+    mfa:
+        header: 'Plurpaŝa aŭtentigo'
+        enable: 'Ebligi PlAŭ-on'
     qr:
         header: 'QR-kodo'
         download: 'Elŝuti QR-kodon'
     modMessage:
         subject: 'Mesaĝo de moderiganto'
         intro: 'Sal! Unu el niaj moderigantoj sendis al vi ĉi tiun mesaĝon:'
+    socialLookup: 'Ebligi mian profilon esti elserĉata per soci-retejaj traktiloj / identigiloj'
     socialLookupWhy: '(uzeblas por integrado, discordaj botoj, retumilaj ekstencoj, …)'
     accountSwitch:
         add: 'Aldoni konton'
+        helper: >
+            Unukonte vi povas havi nur unu karton po lingvo, kaj tiuj kartoj estas ligitaj per la komuna @uzantnomo. Sed
+            vi eble ankaŭ volus krei multajn sendependajn kontojn, ekzemple unu por laboro kaj alia aparta por via
+            amikaro. Se vi aldonos la kontojn ĉi tien, vi estos kapabla rapide komutiĝi inter ili.
 
 profile:
     description: 'Priskribo'
@@ -465,10 +481,27 @@ profile:
             Europe: 'Eŭropo'
             Pacific: 'Pacifiko'
     flags: 'Flagoj'
+    flagsInfo: 'Ŝovu kaj demetu viajn fierflagojn en ĉi tiun kadron.'
     flagsCustom: 'Alŝutu kutimajn flagojn'
+    flagsCustomWarning: 'Ĉi tiu flago estis aldonita de uzanto. La teamo de pronomejo.net ne portas respondecon pri ĝi.'
     links: 'Ligiloj'
+    verifiedLinks:
+        header: 'Aprobitaj ligiloj'
     column: 'Kolumno'
-
+    opinions:
+        header: 'Klarigo/opinisignoj'
+        colours:
+            _: '(Tiparkoloro...)'
+            pink: 'Roza'
+            red: 'Ruĝa'
+            orange: 'Oranĝa'
+            yellow: 'Flava'
+            teal: 'Turkisa'
+            green: 'Verda'
+            blue: 'Blua'
+            purple: 'Viola'
+            brown: 'Bruna'
+            grey: 'Griza'
     header: 'Kartoj'
     list: 'Viaj kartoj'
     init: 'Krei karton'
@@ -478,18 +511,29 @@ profile:
     deleteConfirm: 'Ĉu vi certas, ke vi volas forigi la karton?'
     editor:
         header: 'Kartoredaktilo'
-        save: 'Konigi vian karton'
+        save: 'Konservi la ŝanĝojn'
         propagate: 'Disvastigu ĉi tiun ŝanĝon al siaj kartoj en ĉiuj lingvoj'
     opinion:
         yes: 'Jes'
         jokingly: 'Ŝerce'
         meh: 'Eble'
         no: 'Ne'
+    language:
+        header: 'Lingvo'
     circles:
         header: 'Mia ĉirkaŭularo'
-    opinions:
-        colours:
-            _: '(Tiparkoloro...)'
+        yourMentions:
+            header: 'Via ĉirkaŭularo mencias je'
+            description: >
+                Jen la listo de uzantoj aldonintaj vin al sia ĉirkaŭularo. Se vi aldonos ilin reciproke, aprobsigneto
+                [s:shield-check] aperos en ambaŭ viaj kartoj.
+        add: 'Aldoni uzantojn al via ĉirkaŭularo'
+    sensitive:
+        hide: 'Svagigi la karton'
+        email:
+            content: 'Moderiganto aplikis la sekvajn enhavavertojn al via karto:'
+    share:
+        pronouns: 'Enhavigi pronomojn'
     backup:
         headerShort: 'Karta sekurkopiado'
         export:
@@ -498,6 +542,19 @@ profile:
         import:
             action: 'Restaŭri sekurkopion'
             success: 'Via sekurkopio estis sukcese restaŭrita! Ĉi-paĝo estos aktualigita nun.'
+    calendar:
+        header: 'Kalendaro'
+        info:
+            - >
+                Ĉi-sekcie vi povas krei vian propran kalendaron kiu videblos en via karto kaj povas esti aldonita al via
+                kalendara apo.
+            - >
+                Elprenu el la publike festataj/memorataj eventoj de la Kvira Kalendaro, aŭ memaldonu viajn personajn
+                kvirajn datojn; ekz. tago de elŝrankiĝo, komenco de hormonterapio, nomŝanĝo, jubileo de amrilatoj ktp.
+        customEvents:
+            header: 'Memaldonitaj eventoj'
+        publicEvents:
+            header: 'Eventoj de la Kvira Kalendaro'
 
 share: 'Diskonigi'
 
@@ -514,6 +571,7 @@ crud:
     all: 'Ĉio'
     author: 'Aldonita de'
     download: 'Elŝuti'
+    loadAll: 'Ŝargi ĉion…'
     copy: 'Kopii ligilon'
     alt: 'Alternativa teksto'
 
@@ -524,6 +582,7 @@ footer:
     using: >
         La retejo uzas {https://www.gradientmagic.com/=gradientmagic.com} kaj
         {https://fonts.google.com/noto/specimen/Noto+Color+Emoji=Noto Color Emoji}
+    links: 'Kontakti, sociretejoj'
     legal: 'Leĝaĵoj'
     technical: 'Teknikalaĵoj'
     sibling: 'Ĝemelaj projektoj'
@@ -554,6 +613,9 @@ privacy:
 
 admin:
     header: 'Administrado'
+
+table:
+    empty: 'Neniu…'
 
 api:
     header: 'Publika API'
@@ -690,6 +752,7 @@ calendar:
         pride_month: 'Fiermonato'
         zaimki_birthday: 'Naskiĝtago de Pronomejo (Pronouns.page)'
         drag_day: 'Drag-Tago'
+        idahobit: 'Internacia Tago Kontraŭ Homofobio, Transfobio kaj Ambaŭemfobio'
         lesbian_visibility_day: 'Internacia Tago de Videbleco de Lesbaninoj'
         coming_out_day: 'Elŝarankiĝ-Tago'
         nonbinary_day: 'Internacia Tago de Neduumuloj'
