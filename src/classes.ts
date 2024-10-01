@@ -165,11 +165,24 @@ export interface Filter {
 type SourceType = '' | 'Book' | 'Article' | 'Movie' | 'Series' | 'Song' | 'Poetry' | 'Comics' | 'Game' | 'Other';
 
 export interface SourceRaw {
-    id: string; pronouns: string, type: SourceType, author: string, title: string, extra: string, year: number,
-    fragments?: string, comment?: string | null, link?: string | null, spoiler?: boolean,
-    submitter?: string | null, approved: boolean, base_id?: string | null,
-    key?: string | null, versions?: SourceRaw[], locale?: string,
-    images?: string | null
+    id: string;
+    pronouns: string;
+    type: SourceType;
+    author: string;
+    title: string;
+    extra: string;
+    year: number;
+    fragments?: string;
+    comment?: string | null;
+    link?: string | null;
+    spoiler?: boolean;
+    submitter?: string | null;
+    approved: boolean;
+    base_id?: string | null;
+    key?: string | null;
+    versions?: SourceRaw[];
+    locale?: string;
+    images?: string | null;
 }
 
 export class Source {
