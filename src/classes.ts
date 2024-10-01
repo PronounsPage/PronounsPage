@@ -399,6 +399,11 @@ const escape = (s: string[] | string | null): string => {
         .replace(/\?/g, '%3F');
 };
 
+export interface PronounUsage {
+    short: string;
+    pronoun?: Pronoun;
+}
+
 export class Pronoun {
     config: Config;
     canonicalName: string;

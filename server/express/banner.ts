@@ -40,7 +40,7 @@ const drawCircle = (context: CanvasRenderingContext2D, image: Image, x: number, 
     context.restore();
 };
 
-// TODO combine logic with mainPronoun.ts
+// TODO combine logic with buildPronounUsage
 const getPronounNameOptions = (pronounName: string): string[] | undefined => {
     if (global.config.pronouns.any && pronounName === global.config.pronouns.any) {
         return [translator.translate('pronouns.any.short')];
