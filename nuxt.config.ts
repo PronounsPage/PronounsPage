@@ -241,6 +241,11 @@ exports.randomFillSync = randomFillSync`],
                 'zh_cn_zh_tw',
             ],
         },
+        server: {
+            watch: {
+                ignored: ['**/test/output/**'],
+            },
+        },
     },
     nitro: {
         rollupConfig: {
