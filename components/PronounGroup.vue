@@ -1,3 +1,11 @@
+<script setup lang="ts">
+import type { PronounGroup, Pronoun } from '~/src/classes.ts';
+
+defineProps<{
+    pronounGroup: { group: PronounGroup, groupPronouns: Pronoun[] };
+}>();
+</script>
+
 <template>
     <section v-if="pronounGroup && pronounGroup.group.name">
         <ul class="list-group mt-4">
@@ -19,21 +27,3 @@
         </ul>
     </section>
 </template>
-
-<script>
-export default {
-    props: {
-        pronounGroup: {},
-    },
-    data() {
-        return {
-            glue: ` ${this.$t('pronouns.or')} `,
-        };
-    },
-    methods: {
-        addSlash(link) {
-            return link + (['*', '\''].includes(link.substr(link.length - 1)) ? '/' : '');
-        },
-    },
-};
-</script>

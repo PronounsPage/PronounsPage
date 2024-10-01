@@ -207,7 +207,7 @@
                         <Icon v="info-circle" />
                         <LinkedText :text="config.pronouns.null.history" />
                     </div>
-                    <SimplePronounList :pronouns="config.pronouns.null.examples" class="mb-3" />
+                    <SimplePronounList :pronouns="config.pronouns.null.examples ?? []" class="mb-3" />
                     <button
                         v-if="!customiseNullPronouns"
                         type="button"
