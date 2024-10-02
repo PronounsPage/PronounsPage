@@ -71,6 +71,14 @@ pronouns:
     othersRaw: 'aliaj'
     or: 'aŭ'
     grammarTable: 'Tabelo'
+    null:
+        button: 'Generi ligilon kun nomo aŭ inicialo'
+        base: 'Nomo aŭ inicialo'
+    emoji:
+        button: 'Generi ligilon kun emoĝio'
+
+pronunciation:
+    play: 'Ludi sonpecon'
 
 sources:
     header: 'Fontoj'
@@ -92,7 +100,7 @@ sources:
         header: 'Alsendi aldonindan ekzemplon'
         action: 'Alsendi'
         pronouns: 'Kiuj pronomoj estas uzitaj?'
-        pronounsInfo: 'Enigu la plej simplan formon de la pronomo, tiel kiel en la ligilo, np. «ri», «li&ŝi»'
+        pronounsInfo: 'Enigu la plej simplan formon de la pronomo, tiel kiel en la ligilo, ekz. «ri», «li&ŝi»'
         type: 'Tipo de fonto'
         author: 'Aŭtoro'
         title: 'Titolo'
@@ -108,6 +116,7 @@ sources:
         keyInfo: 'Identigilo por ligi fontojn inter lingvoversioj kaj por ligado al la vortaro.'
         keyInfoConvention: 'Prefere: la plej simpla formo de la termino en la angla, minuskle.'
         images: 'Bildoj'
+        spoiler: 'Uzi kaŝilon'
     otherVersions: 'En aliaj lingvoj'
     referenced: 'Ekzemploj de uzo'
 
@@ -158,6 +167,8 @@ nouns:
     pluralShort: 'plur.'
 
     image: 'Bildo'
+
+    edit: 'Proponi ŝanĝon'
 
 terminology:
     header: 'Terminaro'
@@ -273,12 +284,11 @@ faq:
                     bonvenaj. {https://avris.it/blog/why-everyone-should-have-pronouns-in-their-bio=Legu pri pli da
                     kialoj (angla kaj pole).}
         change:
-            question: 'Ĉu mi povas ŝanĝi miajn pronomojn?'
             answer:
                 - >
-                    Certe! Neniu surpriziĝos kiam iu ŝanĝas siajn mondrigardon, stilon, hobiojn… Do kial estus strange se
-                    iu malkovras parton de sia identeco, komencas malŝati sian nomon, trovas la etikedon kiu bone
-                    priskribas rin ktp..?
+                    Certe! Neniu surpriziĝas, kiam iu ŝanĝas siajn mondrigardon, stilon, hobiojn… Do kial estu strange,
+                    se iu malkovras parton de sia identeco, komencas malŝati sian nomon, trovas etikedon, kiu bone
+                    priskribas rin ktp.?
         get-used-to:
             question: 'Ĉu estas strange, ke mi ne povas alkutimiĝi al <u>miaj propraj</u> novaj pronomoj?'
             answer:
@@ -290,23 +300,19 @@ faq:
                     Your gender won't drastically change just because you got confused once when someone called you “them”.
                     Don't worry. Experiment. See what fits you best.
         preferred-pronouns:
-            question: 'Kial mi ne diru «preferataj pronomoj»?'
             answer:
                 - >
-                    Ĉar tio sugestas, ke ies pronomoj estas nur ties kaprico. Se iu nur <em>preferas,/em> esti nomata
+                    Ĉar tio sugestas, ke ies pronomoj estas nur ties kaprico. Se iu nur <em>preferas</em> esti nomata
                     «ŝi», tiu ne vere malbonsentus, se mi nomus lin «li», ĉu ne?
                 - >
-                    Ne! Ili estas niaj pronomoj kaj ne «perefataj pronomoj » same kiel niaj nomoj ne estas nur
-                    «preferataj nomoj». Se vi zorgas pri viaj transgenraj kaj neduumaj amikoj kaj amatoj, nomu ilin
-                    ĝuste.
+                    Ne! Ili estas niaj pronomoj kaj ne «perefataj pronomoj» same kiel niaj nomoj ne estas nur «preferataj
+                    nomoj». Se vi zorgas pri viaj transgenraj kaj neduumaj amikoj kaj amatoj, nomu ilin ĝuste.
         gender-pronouns:
-            question: 'Kial mi ne diru «genraj pronomoj»?'
             answer:
                 - >
                     Ĉar genro ≠ pronomoj. Pronomoj estas nur gramatika afero. Neduumuloj povas uzi duumajn pronomojn, iuj
-                    lesbaninoj uzas {/li=«li»} pro kulturaj kialoj ktp.", "Diru simple «pronomoj» aŭ personaj «pronomoj».
-                - >
-                    Diru simple «pronomoj» aŭ personaj «pronomoj»
+                    lesbaninoj uzas {/li=«li»} pro kulturaj kialoj ktp.
+                - 'Diru simple «pronomoj» aŭ «personaj pronomoj»'
         flags:
             question: 'Ĉu vi povus aldoni ĉi tiun flagon? Ĉu vi povus forigi tiun flagon?'
             answer:
@@ -357,6 +363,10 @@ links:
     blog: 'Blogo'
 
 people: ~
+
+community:
+    header: 'Komunumo'
+    headerLong: 'Kvira komunumo'
 
 contact:
     header: 'Kontakto'
@@ -553,8 +563,12 @@ profile:
                 kvirajn datojn; ekz. tago de elŝrankiĝo, komenco de hormonterapio, nomŝanĝo, jubileo de amrilatoj ktp.
         customEvents:
             header: 'Memaldonitaj eventoj'
+            day: 'Tago'
+            month: 'Monato'
         publicEvents:
             header: 'Eventoj de la Kvira Kalendaro'
+    card:
+        generate: 'Generi'
 
 share: 'Diskonigi'
 
@@ -577,8 +591,8 @@ crud:
 
 footer:
     license: >
-        {https://gitlab.com/PronounsPage/PronounsPage=La fontkodo} kaj enhavoj estas licenitaj de TRADUKO KONTROLINDA
-        {/license=OQL}.
+        {https://gitlab.com/PronounsPage/PronounsPage=La fontkodo} kaj la enhavoj estas licenitaj per {/license=la
+        licenco OQL}.
     using: >
         La retejo uzas {https://www.gradientmagic.com/=gradientmagic.com} kaj
         {https://fonts.google.com/noto/specimen/Noto+Color+Emoji=Noto Color Emoji}
@@ -600,10 +614,15 @@ footer:
     version: 'Versio:'
     source: 'Fontkodo'
 
+report:
+    action: 'Raporti misuzon'
+
 confirm:
     header: 'Ĉu vi certas?'
     yes: 'Jes, mi certas'
     no: 'Ne, mi volas reveni'
+    dismiss: 'Rezigni'
+    save: 'Konservi'
 
 terms:
     header: 'Uzkondiĉoj'
@@ -613,9 +632,12 @@ privacy:
 
 admin:
     header: 'Administrado'
+    user:
+        user: 'Uzanto'
 
 table:
     empty: 'Neniu…'
+    more: 'Montri pli'
 
 api:
     header: 'Publika API'
@@ -748,6 +770,20 @@ calendar:
         10: 'Oktobro'
         11: 'Novembro'
         12: 'Decembro'
+    dates:
+        1: '%day%-a de Januaro'
+        2: '%day%-a de Februaro'
+        3: '%day%-a de Marto'
+        4: '%day%-a de Aprilo'
+        5: '%day%-a de Majo'
+        6: '%day%-a de Junio'
+        7: '%day%-a de Julio'
+        8: '%day%-a de Aŭgusto'
+        9: '%day%-a de Septembro'
+        10: '%day%-a de Oktobro'
+        11: '%day%-a de Novembro'
+        12: '%day%-a de Decembro'
+    date: '%date%, %year%'
     events:
         pride_month: 'Fiermonato'
         zaimki_birthday: 'Naskiĝtago de Pronomejo (Pronouns.page)'
@@ -859,6 +895,9 @@ calendar:
     onlyFirstDays: 'versio kun markitaj nur la unuaj tagoj de longdaŭraj eventoj'
     headerLong: 'Kvirkalendaro'
     banner: 'Hodiaŭ estas jenaj celebrindaj aŭ memorindaj okazaĵoj'
+    celebrating_month: 'okazas en'
+    celebrating_day: 'okazas je la'
+    link: 'Ligilo'
 
 supportBanner:
     statement: 'Ni kondamnas militkrimojn.'
