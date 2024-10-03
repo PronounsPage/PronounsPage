@@ -265,10 +265,14 @@ export const buildPronounUsage = (
     }
 
     if (config.pronouns.null && config.pronouns.null.routes?.includes(path)) {
-        return { short: { options: [path] } };
+        const specificTranslationKey = `pronouns.null.short.${path}`;
+        const short = translator.has(specificTranslationKey) ? translator.translate(specificTranslationKey) : path;
+        return { short: { options: [short] } };
     }
     if (config.pronouns.mirror && config.pronouns.mirror.route === path) {
-        return { short: { options: [path] } };
+        const specificTranslationKey = 'pronouns.mirror.short';
+        const short = translator.has(specificTranslationKey) ? translator.translate(specificTranslationKey) : path;
+        return { short: { options: [short] } };
     }
     if (config.pronouns.any) {
         if (config.pronouns.any === path) {

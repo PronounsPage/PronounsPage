@@ -405,15 +405,29 @@ describe('building the short of a pronoun usage', () => {
         const actual = buildPronounUsage(pronounLibrary, ':A', config, translator);
         expect(actual).toMatchObject({ short: { options: ['A/A\'s'], glue: ' or ' } });
     });
-    test('of null route', () => {
-        config.pronouns.null = {
-            description: nullPronounsConfig.description,
-            history: nullPronounsConfig.history,
-            routes: ['avoiding', 'no-pronouns', 'null', 'pronounless', 'nullpronominal', 'nameself'],
-        };
+    describe('of null route without specific translation', () => {
+        beforeEach(() => {
+            config.pronouns.null = {
+                description: nullPronounsConfig.description,
+                history: nullPronounsConfig.history,
+                routes: ['avoiding', 'no-pronouns', 'null', 'pronounless', 'nullpronominal', 'nameself'],
+            };
+        });
 
-        const actual = buildPronounUsage(pronounLibrary, 'avoiding', config, translator);
-        expect(actual).toEqual({ short: { options: ['avoiding'] } });
+        test('without specific translation', () => {
+            const actual = buildPronounUsage(pronounLibrary, 'avoiding', config, translator);
+            expect(actual).toEqual({ short: { options: ['avoiding'] } });
+        });
+        test('with specific translation', () => {
+            translations.pronouns.null = {
+                short: {
+                    'no-pronouns': 'no pronouns',
+                },
+            };
+
+            const actual = buildPronounUsage(pronounLibrary, 'no-pronouns', config, translator);
+            expect(actual).toEqual({ short: { options: ['no pronouns'] } });
+        });
     });
     test('of emojiself', () => {
         config.pronouns.emoji = emojiPronounsConfig;
@@ -421,20 +435,31 @@ describe('building the short of a pronoun usage', () => {
         const actual = buildPronounUsage(pronounLibrary, '💫', config, translator);
         expect(actual).toMatchObject({ short: { options: ['💫/💫\'s'] } });
     });
-    test('of mirrorpronouns', () => {
-        config.pronouns.mirror = {
-            route: 'mirror',
-            name: 'Mirror pronouns / Mirrorpronominal',
-            description: 'A person who uses mirror pronouns wants to be referred to with the same pronouns as the person talking.',
-            example: [
-                'Person A uses mirror pronouns.',
-                'Person B uses {/she=she/her}, so when she talks about person A, she uses “she/her” to refer to her.',
-                'Person C uses {/ze=ze/hir} interchangeably with {/fae=fæ/fær}, so when ze talks about person A, fæ uses either ze/hir or fæ/fær to refer to fær.',
-            ],
-        };
+    describe('of mirror pronouns', () => {
+        beforeEach(() => {
+            config.pronouns.mirror = {
+                route: 'mirror',
+                name: 'Mirror pronouns / Mirrorpronominal',
+                description: 'A person who uses mirror pronouns wants to be referred to with the same pronouns as the person talking.',
+                example: [
+                    'Person A uses mirror pronouns.',
+                    'Person B uses {/she=she/her}, so when she talks about person A, she uses “she/her” to refer to her.',
+                    'Person C uses {/ze=ze/hir} interchangeably with {/fae=fæ/fær}, so when ze talks about person A, fæ uses either ze/hir or fæ/fær to refer to fær.',
+                ],
+            };
+        });
 
-        const actual = buildPronounUsage(pronounLibrary, 'mirror', config, translator);
-        expect(actual).toEqual({ short: { options: ['mirror'] } });
+        test('without specific translation', () => {
+            const actual = buildPronounUsage(pronounLibrary, 'mirror', config, translator);
+            expect(actual).toEqual({ short: { options: ['mirror'] } });
+        });
+        test('with specific translation', () => {
+            translations.pronouns.mirror = {
+                short: 'mirror pronouns',
+            };
+            const actual = buildPronounUsage(pronounLibrary, 'mirror', config, translator);
+            expect(actual).toEqual({ short: { options: ['mirror pronouns'] } });
+        });
     });
     test('of any route', () => {
         const actual = buildPronounUsage(pronounLibrary, 'any', config, translator);

@@ -77,11 +77,18 @@ pronouns:
         header: 'Austauschbare Formen'
         raw: 'austauschbar'
     null:
+        short:
+            name: 'Name'
+            initialen: 'Initialen'
+            keine-pronomen: 'keine Pronomen'
+            vermeiden: 'Pronomen vermeiden'
         button: 'Generiere einen Link mit einem Namen oder einer Initiale'
         base: 'Name oder Initiale'
     emoji:
         button: 'Generiere einen Link mit einem Emoji'
         base: 'Emoji (wechsle zu der Emoji-Tastatur auf deinem Gerät)'
+    mirror:
+        short: 'Spiegelpronomen'
     generated: 'Diese Pronomen wurden mit Hilfe eines Generators erstellt. Das Team von pronouns.page ist nicht verantwortlich für diese.'
     any:
         header: 'Alle Pronomen/beliebige Pronomen'
