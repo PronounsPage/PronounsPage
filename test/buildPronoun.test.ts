@@ -386,24 +386,24 @@ describe('building the short of a pronoun usage', () => {
 
     test('of a canonical pronoun', () => {
         const actual = buildPronounUsage(pronounLibrary, 'she', config, translator);
-        expect(actual).toEqual({ short: 'she/her', pronoun: pronouns.she });
+        expect(actual).toEqual({ short: { options: ['she/her'], glue: ' or ' }, pronoun: pronouns.she });
     });
     test('of a generated pronoun in slash format', () => {
         config.pronouns.honorifics = true;
         config.pronouns.generator!.slashes = true;
 
         const actual = buildPronounUsage(pronounLibrary, 'ae/aer/aer/aers/aerself', config, translator);
-        expect(actual).toEqual({ short: 'ae/aer', pronoun: generatedPronouns.aer(config) });
+        expect(actual).toEqual({ short: { options: ['ae/aer'], glue: ' or ' }, pronoun: generatedPronouns.aer(config) });
     });
     test('of interchangeable', () => {
         const actual = buildPronounUsage(pronounLibrary, 'he&they', config, translator);
-        expect(actual).toMatchObject({ short: 'he/him or they/them' });
+        expect(actual).toMatchObject({ short: { options: ['he/him', 'they/them'], glue: ' or ' } });
     });
     test('of null pronoun', () => {
         config.pronouns.null = nullPronounsConfig;
 
         const actual = buildPronounUsage(pronounLibrary, ':A', config, translator);
-        expect(actual).toMatchObject({ short: 'A/A\'s' });
+        expect(actual).toMatchObject({ short: { options: ['A/A\'s'], glue: ' or ' } });
     });
     test('of null route', () => {
         config.pronouns.null = {
@@ -413,13 +413,13 @@ describe('building the short of a pronoun usage', () => {
         };
 
         const actual = buildPronounUsage(pronounLibrary, 'avoiding', config, translator);
-        expect(actual).toEqual({ short: 'avoiding' });
+        expect(actual).toEqual({ short: { options: ['avoiding'] } });
     });
     test('of emojiself', () => {
         config.pronouns.emoji = emojiPronounsConfig;
 
         const actual = buildPronounUsage(pronounLibrary, '💫', config, translator);
-        expect(actual).toMatchObject({ short: '💫/💫\'s' });
+        expect(actual).toMatchObject({ short: { options: ['💫/💫\'s'] } });
     });
     test('of mirrorpronouns', () => {
         config.pronouns.mirror = {
@@ -434,15 +434,15 @@ describe('building the short of a pronoun usage', () => {
         };
 
         const actual = buildPronounUsage(pronounLibrary, 'mirror', config, translator);
-        expect(actual).toEqual({ short: 'mirror' });
+        expect(actual).toEqual({ short: { options: ['mirror'] } });
     });
     test('of any route', () => {
         const actual = buildPronounUsage(pronounLibrary, 'any', config, translator);
-        expect(actual).toEqual({ short: 'any' });
+        expect(actual).toEqual({ short: { options: ['any'] } });
     });
     test('of any group without specific translation', () => {
         const actual = buildPronounUsage(pronounLibrary, 'any:normative', config, translator);
-        expect(actual).toEqual({ short: 'any normative' });
+        expect(actual).toEqual({ short: { options: ['any normative'] } });
     });
     test('of any group with specific translation', () => {
         translations.pronouns.any.group = {
@@ -452,6 +452,6 @@ describe('building the short of a pronoun usage', () => {
         };
 
         const actual = buildPronounUsage(pronounLibrary, 'any:normative', config, translator);
-        expect(actual).toEqual({ short: 'both binaries' });
+        expect(actual).toEqual({ short: { options: ['both binaries'] } });
     });
 });

@@ -400,7 +400,7 @@ const escape = (s: string[] | string | null): string => {
 };
 
 export interface PronounUsage {
-    short: string;
+    short: { options: string[], glue?: string };
     pronoun?: Pronoun;
 }
 

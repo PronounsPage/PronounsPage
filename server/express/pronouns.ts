@@ -94,7 +94,7 @@ router.get('/pronouns-name/:pronoun*', handleErrorAsync(async (req, res) => {
     if (usage === null) {
         return res.status(404).json({ error: 'Not found' });
     }
-    return res.json(usage.short);
+    return res.json(usage.short.options.join(usage.short.glue));
 }));
 
 router.get('/remote-pronouns-name/:locale/:pronoun*', handleErrorAsync(async (req, res) => {

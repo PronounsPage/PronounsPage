@@ -265,27 +265,27 @@ export const buildPronounUsage = (
     }
 
     if (config.pronouns.null && config.pronouns.null.routes?.includes(path)) {
-        return { short: path };
+        return { short: { options: [path] } };
     }
     if (config.pronouns.mirror && config.pronouns.mirror.route === path) {
-        return { short: path };
+        return { short: { options: [path] } };
     }
     if (config.pronouns.any) {
         if (config.pronouns.any === path) {
-            return { short: translator.translate('pronouns.any.short') };
+            return { short: { options: [translator.translate('pronouns.any.short')] } };
         }
         const prefix = `${config.pronouns.any}:`;
         if (path.startsWith(prefix)) {
             const merged = pronounLibrary.byKey()[path.substring(prefix.length)];
             if (merged) {
-                return { short: merged.short(translator) };
+                return { short: { options: [merged.short(translator)] } };
             }
         }
     }
 
     const pronoun = buildPronoun(pronounLibrary.pronouns, path, config, translator);
     if (pronoun) {
-        return { short: pronoun.name(` ${translator.translate('pronouns.or')} `), pronoun };
+        return { short: { options: pronoun.nameOptions(), glue: ` ${translator.translate('pronouns.or')} ` }, pronoun };
     }
     return null;
 };

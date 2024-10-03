@@ -5,7 +5,7 @@ import type { CanvasRenderingContext2D, Image } from 'canvas';
 import { rootDir } from '../paths.ts';
 import { loadSuml, loadSumlFromBase } from '../loader.ts';
 import avatar from '../avatar.ts';
-import { buildPronoun, parsePronounGroups, parsePronouns } from '../../src/buildPronoun.ts';
+import { buildPronounUsage, parsePronounGroups, parsePronouns } from '../../src/buildPronoun.ts';
 import { PronounLibrary } from '../../src/classes.ts';
 import { loadTsv } from '../../src/tsv.ts';
 import { handleErrorAsync } from '../../src/helpers.ts';
@@ -38,36 +38,6 @@ const drawCircle = (context: CanvasRenderingContext2D, image: Image, x: number, 
     context.clip();
     context.closePath();
     context.restore();
-};
-
-// TODO combine logic with buildPronounUsage
-const getPronounNameOptions = (pronounName: string): string[] | undefined => {
-    if (global.config.pronouns.any && pronounName === global.config.pronouns.any) {
-        return [translator.translate('pronouns.any.short')];
-    }
-
-    const prefix = `${global.config.pronouns.any}:`;
-    if (global.config.pronouns.any && pronounName.startsWith(prefix)) {
-        const merged = pronounLibrary.byKey()[pronounName.substring(prefix.length)];
-        if (merged) {
-            return [merged.short(translator)];
-        }
-    }
-
-    if (global.config.pronouns.null && global.config.pronouns.null.routes?.includes(pronounName)) {
-        return [pronounName];
-    }
-
-    if (global.config.pronouns.mirror && pronounName === global.config.pronouns.mirror.route) {
-        return [global.config.pronouns.mirror.name];
-    }
-
-    return buildPronoun(
-        pronouns,
-        pronounName,
-        global.config,
-        translator,
-    )?.nameOptions();
 };
 
 const router = Router();
@@ -124,8 +94,8 @@ router.get('/banner/:pronounName*.png', handleErrorAsync(async (req, res) => {
             return canvas.toBuffer(mime);
         }
 
-        const pronounNameOptions = getPronounNameOptions(pronounName);
-        if (pronounName === 'zaimki' || pronounNameOptions === undefined) {
+        const usage = buildPronounUsage(pronounLibrary, pronounName, config, translator);
+        if (pronounName === 'zaimki' || usage === null) {
             await fallback();
             return canvas.toBuffer(mime);
         }
@@ -134,11 +104,11 @@ router.get('/banner/:pronounName*.png', handleErrorAsync(async (req, res) => {
         context.font = `regular 48pt '${fontName}'`;
         context.fillText(`${translations.pronouns.intro}:`, width / leftRatio + imageSize / 1.5, height / 2 - 36);
 
-        context.font = `bold ${pronounNameOptions.length <= 2 ? '70' : '36'}pt '${fontName}'`;
+        context.font = `bold ${usage.short.options.length <= 2 ? '70' : '36'}pt '${fontName}'`;
         context.fillText(
-            pronounNameOptions.map((o) => o.replace(/ ?\[[^\]]+] ?/g, '').trim()).join('\n'),
+            usage.short.options.map((o) => o.replace(/ ?\[[^\]]+] ?/g, '').trim()).join('\n'),
             width / leftRatio + imageSize / 1.5,
-            height / 2 + (pronounNameOptions.length <= 2 ? 72 : 24),
+            height / 2 + (usage.short.options.length <= 2 ? 72 : 24),
         );
 
         return canvas.toBuffer(mime);
