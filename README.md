@@ -51,7 +51,7 @@ $ make run
 
 # build for production and launch server
 $ make deploy
-$ nuxt start
+$ ./run-wrapper.sh start
 ```
 
 ## Copyright
@@ -100,7 +100,8 @@ git config blame.ignoreRevsFile .git-blame-ignore-revs
 [Nuxt Devtools](https://devtools.nuxt.com/) are enabled by default so you can access a toolbox directly in the browser.
 To open files directly in your favorite editor,
 you can add `LAUNCH_EDITOR={editor}` (e.g. `webstorm`, `phpstorm`, …) to your `.env`.
-Additionally, you can install [Vue Devtools](https://vuejs.org/guide/scaling-up/tooling.html#browser-devtools).
+Additionally, you can install [Vue Devtools](https://vuejs.org/guide/scaling-up/tooling.html#browser-devtools)
+in your browser.
 
 ### Linting
 
@@ -150,18 +151,8 @@ A non-comprehensive list of things to look out during development and review:
 - Check that changes work in a differently configured locale (especially for optionally configurable features)
 - Add new translations to `_base/translations.suml` and if applicable add a condition to `missingTranslations.js`
 - Consider backwards-compatibility (e.g. links to pronouns in their profile or mail signature shouldn’t break)
-- If you changed code related to those scripts, check that they keep running:
-  - `server/analyseLinks.js`
-  - `server/calendar.js`
-  - `server/calendarBot.js` (with arguments `en,pl,es,pt,de,nl,fr,ja,ru,sv,lad,ua,vi twitter,mastodon`)
-  - `server/cards.js`
-  - `server/cleanupAccounts.js`
-  - `server/cleanupImages.js`
-  - `server/miastamaszerujace.js` (pl locale only)
-  - `server/migrate.ts`
-  - `server/notify.js`
-  - `server/stats.ts`
-  - `server/subscriptions.js`
+- If you changed code related to server scripts, check that they keep running –
+  there are some non-exhaustive smoke tests in the pipeline
 
 ### Integrations
 
@@ -187,18 +178,10 @@ so to test them, you have to build a production build (`make deploy` and `nuxt s
 
 ### Troubleshooting
 
-#### Hot Module Replacement in Nuxt development mode
-If you're having issues with [HMR](https://webpack.js.org/concepts/hot-module-replacement/) not reloading automatically:
-- The modules within `package.json` are matching the repo's `package.json`.
-- `nuxt.config.ts` has the following option:
-  ```js
-  watchers: {
-      webpack: {
-          aggregateTimeout: 300,
-          poll: 1000
-      }
-  }
-  ```
+#### Module did not self-register
+
+If you encounter an error `Module did not self-register`, triggered by the `canvas` dependency,
+restart the development server.
 
 #### Out-of-Memory in Nuxt development mode
 If you experience a `JavaScript heap out of memory` error, it may help to disable typechecking (you can still typecheck via your editor or `pnpm vue-ts`):
