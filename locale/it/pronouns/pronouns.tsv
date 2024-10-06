@@ -1,8 +1,25 @@
-key	description	normative	pronoun_n	pronoun_d	pronoun_a	possessive	article	article_indefinite	noun	noun_i	adjective	past_participle	h	plural	pluralHonorific	pronounceable	history	thirdForm	smallForm	sourcesInfo
-lui,lui/lo	Maschile	TRUE	lui	gli	lo	suo	il	un	o	io	o	o		FALSE	FALSE	TRUE
-lei,lei/la	Femminile	TRUE	lei	le	la	sua	la	una	a	io	a	a		FALSE	FALSE	TRUE
-loro,loro/li	Maschile plurale	TRUE	loro	loro	li	suoi	i		i	i	i	i	h	TRUE	TRUE	TRUE
-loro/le	Femminile plurale	TRUE	loro	loro	le	suoi	le		i	i	i	i	h	TRUE	TRUE	TRUE
-loi,loi/lu	Inclusivo	FALSE	loi	lu	lu	su	ilu	unu	u	iu	u	u		FALSE	FALSE	TRUE	Forme proposte da {/\@andrea=&#64;andrea}
-loie,loie/lie	Inclusivo plurale	FALSE	loie	loro	lie	suoie	ilie		ie	ie	ie	ie	h	TRUE	TRUE	TRUE	Forme proposte da {/\@andrea=&#64;andrea}
-ləi,ləi/lə	Forme con schwa	FALSE	ləi	lə	lə	suə	lə	unə	ə	iə	ə	ə		FALSE	FALSE	TRUE
+key	description	normative	pronoun_n	pronoun_d	pronoun_a	inflection	plural_inflection	article	article_v	plural_article	plural_article_v	indefinite_article	indefinite_article_v	articled_preposition	articled_preposition_v	plural_articled_prep	plural_articled_prep_v	possessive	plural_possessive	possessive_m	plural_possessive_m	l	h	i	plural	pluralHonorific	pronounceable	history	thirdForm	smallForm	sourcesInfo
+lui,lui/gli	Maschile	TRUE	lui	gli	lo	o	i	il	lo	i	gli	uno	un	l	llo	i	gli	uo	uoi	io	iei			i	FALSE	FALSE	TRUE				
+lei,lei/le	Femminile	TRUE	lei	le	la	a	e	la	la	le	le	una	un’	la	la	la	la	ua	ue	ia	ie	l		i	FALSE	FALSE	TRUE				
+loro,loro/gli	Maschile plurale	TRUE	loro	loro	li	i	i	i	gli	i	gli	degli	dei	i	gli	i	gli	uoi	uoi	iei	iei		h		TRUE	FALSE	TRUE				
+loro/le	Femminile plurale	TRUE	loro	loro	le	e	e	le	le	le	le	delle	delle	le	le	le	le	ue	ue	ie	ie	l	h	i	TRUE	FALSE	TRUE				
+ləi,ləi/lɜ	Inclusivo con schwa (ləi)	FALSE	ləi	lɜ	lə	ə	ɜ	lə	lə	lɜ	lɜ	unə	un*	lə	lə	lɜ	lə	uə	uɜ	iə	iɜ	l		i	FALSE	FALSE	TRUE	Forme proposte da {https://www.italianoinclusivo.it=Italiano Inclusivo}			
+lai,lai/lɜ	Inclusivo con schwa (lai)	FALSE	lai	lɜ	lə	ə	ɜ	lə	lə	lɜ	lɜ	unə	un*	lə	lə	lɜ	lə 	uə	uɜ	iə	iɜ	l		i	FALSE	FALSE	TRUE				
+loi,loi/lɜ	Inclusivo con schwa (loi)	FALSE	loi	lɜ	lə	ə	ɜ	lə	lə	lɜ	lɜ	unə	un*	lə	lə	lɜ	lə	uə	uɜ	iə	iɜ	l		i	FALSE	FALSE	TRUE				
+loro/li/li	Inclusivo in -i (loro)	FALSE	loro	li	li	i	i	i	li	i	li	uni	uni	li	li	li	li	uoi	uoi	iei	iei		h		TRUE	FALSE	TRUE				
+loi/li	Inclusivo in -i (loi)	FALSE	loi	li	li	i	i	i	li	i	li	uni	uni	li	li	li	li	uoi	uoi	iei	iei		h		TRUE	FALSE	TRUE				
+lai/li	Inclusivo in -i (lai)	FALSE	lai	li	li	i	i	i	li	i	li	uni	uni	li	li	li	li	ui	ui	ii	ii		h		FALSE	FALSE	TRUE				
+loro/le	Inclusivo in -e (loro)	FALSE	loro	le	le	e	e	le	le	le	le	une	une	le	le	le	le	ue	ue	ie	ie	l	h	i	TRUE	FALSE	TRUE				
+loi/le	Inclusivo in -e (loi)	FALSE	loi	le	le	e	e	le	le	le	le	une	une	le	le	le	le	ue	ue	ie	ie	l	h	i	TRUE	FALSE	TRUE				
+lai/le	Inclusivo in -e (lai)	FALSE	lai	le	le	e	e	le	le	le	le	une	une	le	le	le	le	ue	ue	ie	ie	l	h	i	TRUE	FALSE	TRUE				
+loi/ilu	Inclusivo con articolo ilu	FALSE	loi	lu	lu	u	u	ilu	ilu	ilu	ilu	unu	unu	lu	lu	lu	lu	u	u	iu	iu				TRUE	FALSE	TRUE	Forme proposte da {/@andrea=@andrea}			
+loi/lu	Inclusivo in -u (loi)	FALSE	lai	lu	lu	u	u	lu	lu	lu	lu	unu	unu	lu	lu	lu	lu	u	u	iu	iu	l			TRUE	FALSE	TRUE				
+lai/lu	Inclusivo in -u (lai)	FALSE	lai	lu	lu	u	u	lu	lu	lu	lu	unu	unu	lu	lu	lu	lu	u	u	iu	iu	l			TRUE	FALSE	TRUE				
+loie,loie/lie	Inclusivo plurale	FALSE	loie	loro	lie	ie	ie	ilie	ilie	ilie	ilie	unie	unie	lie	lie	lie	lie	uoie	uoie	ieie	ieie		h	i	TRUE	FALSE	TRUE	Forme proposte da {/@andrea=@andrea}			
+lai/l	Forme troncate (lai)	FALSE	lai	l	l			l	l	l	l	un	un	l	l	l	l	u	u	i	i	l			FALSE	FALSE	TRUE				
+loi/l	Forme troncate (loi)	FALSE	loi	l	l			l	l	l	l	un	un	l	l	l	l	uu	u	i	i	l			FALSE	FALSE	TRUE				
+lxi,lxi/lx	Forme con la x	FALSE	lxi	lx	lx	x	x	lx	lx	lx	lx	unx	unx	lx	lx	lx	lx	ux	ux	ix	ix	l		i	FALSE	FALSE	FALSE				
+l*i,l*i/l*	Forme con l'asterisco	FALSE	l*i	l*	l*	*	*	l*	lx	l*	l*	un*	un*	l*	l*	l*	l*	u*	u*	i*	i*	l		i	FALSE	FALSE	FALSE				
+l_i,l_i,l_	Forme con il trattino basso	FALSE	l_i	l_	l_	_	_	l_	l_	l_	l_	un_	un_	l_	l_	l_	l_	u_	u_	i_	i_	l		i	FALSE	FALSE	FALSE				
+l’i,l’i/l’	Forme con l'apostrofo	FALSE	l’i	l’	l’	’	’	l’	l’	l’	l’	un’	un’	l’	l’	l’	l’	u’	u’	i’	i’	l		i	FALSE	FALSE	FALSE				
+l@i,l@i/l@	Forme con la chiocciola	FALSE	l@i	l@	l@	@	@	l@	l@	l@ 	l@	un@	un@	l@	l@	l@	l@	u@	u@	i@	i@	l		i	FALSE	FALSE	FALSE				

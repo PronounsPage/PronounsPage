@@ -1,9 +1,15 @@
 singular	plural
-{'article} volontar{noun_i} è molto vantaggios{adjective}.	{'article} volontar{noun_i} sono molto vantaggios{adjective}.
-Sono stanc{h}{adjective}, ma molto felice.	Siamo stanc{h}{adjective}, ma molto felice.
-{'pronoun_n} è arrivat{past_participle}.	{'pronoun_n} sono arrivat{past_participle}
-Sei stat{past_participle} a casa?	Siete stat{past_participle} a casa?
-Ho visto {article_indefinite} ragazz{noun} bell{adjective}.	
-{'pronoun_n} canta a {possessive} amic{h}{noun}.	{'pronoun_n} cantano a {possessive} amic{h}{noun}.
+{'article} volontar{i}{inflection} è molto soddisfatt{inflection}.	{'article} volontar{i}{inflection} sono molto soddisfatt{inflection}.
+Sono stanc{h}{inflection}, ma molto felice.	Siamo stanc{h}{inflection}, ma molto felici.
+{'pronoun_n} è arrivat{inflection}.	{'pronoun_n} sono arrivat{inflection}.
+{'article} m{possessive_m} bambin{inflection} ha due anni; {article} t{possessive}?	{'plural_article} m{plural_possessive_m} bambin{plural_inflection} hanno due anni; {plural_article} t{plural_possessive}?
+Sei stat{inflection} a casa?	Siete stat{inflection} a casa?
+Ho visto {indefinite_article} ragazz{inflection} bell{inflection}.
+Sono {indefinite_article_v}artista.	Siamo de{l}{articled_preposition} artist{plural_inflection}.
+Ale è andat{inflection} da Andrea e Giò, {plural_article} s{plural_possessive} cugin{plural_inflection}
+{'pronoun_n} canta a{l}{articled_preposition} s{possessive} amic{h}{inflection}.	{'pronoun_n} cantano a{l}{plural_articled_prep} loro amic{h}{plural_inflection}.
 {'pronoun_d} parlai per un'ora intera.	
 {'pronoun_a} vedo.	
+Chiama{pronoun_a} e di{l}{pronoun_d} di venire qui.	Chiama{pronoun_a} e di' {pronoun_d} di venire qui.
+{'article_v} psicanalista da cui vado è molto brav{inflection}.	{'plural_article_v} psicanalist{plural_inflection} da cui vado sono molto brav{plural_inflection}.
+Fiore ha chiesto a{l}{articled_preposition_v} zi{inflection} di Sole di aiutar{pronoun_a}.	Fiore e Max hanno chiesto a{l}{plural_articled_prep_v} zi{plural_inflection} di Sole di aiutarl{plural_inflection}.
