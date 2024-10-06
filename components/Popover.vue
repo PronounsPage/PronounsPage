@@ -4,9 +4,11 @@ import type { Placement } from '@floating-ui/vue';
 import type { CSSProperties } from 'vue';
 
 const props = withDefaults(defineProps<{
+    tag?: string;
     placement?: Placement,
     resize?: boolean;
 }>(), {
+    tag: 'span',
     placement: 'bottom',
 });
 
@@ -87,11 +89,15 @@ onMounted(() => {
 </script>
 
 <template>
-    <span
+    <component
+        :is="tag"
+        v-bind="$attrs"
         ref="reference"
         @mouseenter="onEnter()"
         @mouseleave="onLeave()"
-    ><slot></slot></span>
+    >
+        <slot></slot>
+    </component>
     <Teleport to="#teleports">
         <div
             v-if="visible && hasContent"

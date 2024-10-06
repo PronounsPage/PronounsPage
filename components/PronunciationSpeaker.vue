@@ -72,16 +72,15 @@ const name = computed((): string | null => {
 </script>
 
 <template>
-    <Tooltip :text="$t('pronunciation.play')">
-        <a
-            v-bind="$attrs"
-            :class="!pronunciation ? 'disabled' : ''"
-            dir="ltr"
-            :href="pronunciationLink"
-            target="_blank"
-            @click.prevent="pronounce"
-        >
-            <Icon :v="icon" /><sub v-if="name">{{ name }}</sub>
-        </a>
+    <Tooltip
+        tag="a"
+        :text="$t('pronunciation.play')"
+        :class="!pronunciation ? 'disabled' : ''"
+        dir="ltr"
+        :href="pronunciationLink"
+        target="_blank"
+        @click.prevent="pronounce"
+    >
+        <Icon :v="icon" /><sub v-if="name">{{ name }}</sub>
     </Tooltip>
 </template>
