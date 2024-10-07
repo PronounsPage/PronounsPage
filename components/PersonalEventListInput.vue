@@ -1,9 +1,16 @@
 <script setup lang="ts">
+import datepicker from '@vuepic/vue-datepicker';
 import type { CustomEvent } from '~/src/calendar/helpers.ts';
 
 defineProps<{
     maxitems: number,
 }>();
+
+const { $translator: translator } = useNuxtApp();
+const config = useConfig();
+const { isDark } = useDark();
+
+const today = new Date();
 
 const modelValue = defineModel<CustomEvent[]>();
 
@@ -20,6 +27,10 @@ const maxDaysInMonths: Record<number, number> = {
     10: 31,
     11: 30,
     12: 31,
+};
+
+const formatDate = (date: Date): string => {
+    return translator.translate(`calendar.dates.${date.getMonth() + 1}`, { day: date.getDate().toString() });
 };
 
 const prototype = () => {
@@ -53,6 +64,22 @@ const validation = (v: CustomEvent): string | null => {
         disable-sorting
     >
         <template #default="s">
+            <datepicker
+                class="form-control p-0"
+                :model-value="new Date(today.getFullYear(), s.val.month - 1, s.val.day)"
+                :format="formatDate"
+                auto-apply
+                :enable-time-picker="false"
+                :clearable="false"
+                no-today
+                vertical
+                :dark="isDark"
+                :locale="config.locale"
+                @update:model-value="(date: Date) => {
+                    s.val.month = date.getMonth() + 1;
+                    s.val.day = date.getDate();
+                }"
+            />
             <input
                 v-model="s.val.name"
                 class="form-control"
@@ -63,22 +90,6 @@ const validation = (v: CustomEvent): string | null => {
                 @paste="$nextTick(() => s.update(s.val))"
                 @change="s.update(s.val)"
             >
-            <select v-model="s.val.month" class="form-control" @change="s.update(s.val)">
-                <option value="">
-                    {{ $t('profile.calendar.customEvents.month') }}
-                </option>
-                <option v-for="i in 12" :key="i" :value="i">
-                    {{ $t(`calendar.months.${i}`) }}
-                </option>
-            </select>
-            <select v-model="s.val.day" class="form-control" @change="s.update(s.val)">
-                <option value="">
-                    {{ $t('profile.calendar.customEvents.day') }}
-                </option>
-                <option v-for="i in maxDaysInMonths[s.val.month] || 0" :key="i" :value="i">
-                    {{ i }}
-                </option>
-            </select>
             <input
                 v-model="s.val.comment"
                 class="form-control"
