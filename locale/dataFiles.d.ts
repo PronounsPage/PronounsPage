@@ -17,8 +17,8 @@ declare module '*/pronouns/pronouns.tsv' {
 }
 
 declare module '*/pronouns/pronounGroups.tsv' {
-    import type { PronounGroupsData } from '~/locale/data.ts';
-    const data: PronounGroupsData[];
+    import type { PronounGroupData } from '~/locale/data.ts';
+    const data: PronounGroupData[];
     export default data;
 }
 

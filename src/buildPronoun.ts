@@ -4,7 +4,7 @@ import { buildDict, buildList, isEmoji, splitSlashes, unescapeControlSymbols } f
 import MORPHEMES from '../data/pronouns/morphemes.ts';
 import type { Config, NullPronounsConfig } from '../locale/config.ts';
 import type { Translator } from './translator.ts';
-import type { PronounData, PronounGroupsData } from '../locale/data.ts';
+import type { PronounData, PronounGroupData } from '../locale/data.ts';
 
 export const addAliasesToPronouns = (pronouns: Record<string, Pronoun>): Record<string, Pronoun> => {
     const pronounsWithAliases: Record<string, Pronoun> = {};
@@ -300,7 +300,7 @@ export const parsePronouns = (
     });
 };
 
-export const parsePronounGroups = (pronounGroupsRaw: PronounGroupsData[]): PronounGroup[] => {
+export const parsePronounGroups = (pronounGroupsRaw: PronounGroupData[]): PronounGroup[] => {
     return buildList(function* () {
         for (const g of pronounGroupsRaw) {
             yield new PronounGroup(

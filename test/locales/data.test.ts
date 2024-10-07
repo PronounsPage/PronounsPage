@@ -6,7 +6,7 @@ import { Example, gendersWithNumerus } from '../../src/classes.ts';
 import type { SyncExpectationResult } from '@vitest/expect';
 import { loadSumlFromBase } from '../../server/loader.ts';
 import type { Config } from '../../locale/config.ts';
-import type { NounTemplatesData, PronounExamplesData, PronounData } from '../../locale/data.ts';
+import type { NounTemplatesData, PronounGroupData, PronounExamplesData, PronounData } from '../../locale/data.ts';
 
 const __dirname = new URL('.', import.meta.url).pathname;
 
@@ -42,6 +42,7 @@ describe.each(allLocales)('data files of $code', ({ code }) => {
     const config = loadSumlFromBase(`locale/${code}/config`) as Config;
 
     const pronouns = loadTsv<PronounData<string>>(`${__dirname}/../../locale/${code}/pronouns/pronouns.tsv`);
+    const pronounGroups = loadTsv<PronounGroupData>(`${__dirname}/../../locale/${code}/pronouns/pronounGroups.tsv`);
     const examples = loadTsv<PronounExamplesData>(`${__dirname}/../../locale/${code}/pronouns/examples.tsv`);
 
     const nounTemplates = loadTsv<NounTemplatesData>(`${__dirname}/../../locale/${code}/nouns/nounTemplates.tsv`);
@@ -74,6 +75,16 @@ describe.each(allLocales)('data files of $code', ({ code }) => {
                 keys.add(key);
             }
         }
+    });
+    test('pronouns/pronounGroups.tsv match schema', () => {
+        if (pronounGroups.length === 0) {
+            return;
+        }
+        const required = ['name', 'pronouns'];
+        const optional = ['key', 'description', 'hidden'];
+        const actual = Object.keys(pronounGroups[0]);
+        expect(actual).toEqual(expect.arrayContaining(required));
+        expect([...required, ...optional]).toEqual(expect.arrayContaining(actual));
     });
     test('pronouns/examples.tsv match schema', () => {
         if (examples.length === 0) {
