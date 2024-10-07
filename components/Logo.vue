@@ -122,11 +122,11 @@ export default defineComponent({
                 return null;
             }
             return new ImmutableArray(...events)
-                .filter((e) => e.flag && !e.flag.startsWith('_'))
+                .filter((e) => e.display.type === 'flag' && !e.display.name.startsWith('_'))
                 .sorted((a, b) => b.level - a.level)
                 .groupBy((e) => e.level)
                 .indexOrFallback(0, ['0', new ImmutableArray()])[1]
-                .map((e) => e.flag)
+                .map((e) => e.display.name)
                 .randomElement();
         },
         resetFlagIfNotOverwritten(): void {

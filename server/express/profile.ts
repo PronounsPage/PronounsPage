@@ -352,7 +352,11 @@ const fetchProfiles = async (
             sensitive: propv('sensitive', () => JSON.parse(profile.sensitive)),
             markdown: propv('markdown', () => !!profile.markdown),
             events: propv('sensitive', () => JSON.parse(profile.events || '[]')),
-            customEvents: propv('sensitive', () => JSON.parse(profile.customEvents || '[]')),
+            customEvents: propv('sensitive', () => {
+                return JSON.parse(profile.customEvents || '[]').map((customEvent: Partial<CustomEvent>) => {
+                    return { icon: 'user', ...customEvent };
+                });
+            }),
             lastUpdate: propv('lastUpdate', () => profile.lastUpdate),
         };
         p[profile.locale] = profile_obj;

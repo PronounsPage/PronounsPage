@@ -14,6 +14,8 @@ const today = new Date();
 
 const modelValue = defineModel<CustomEvent[]>();
 
+const showIconSelector = ref<number | false>(false);
+
 const maxDaysInMonths: Record<number, number> = {
     1: 31,
     2: 29,
@@ -79,6 +81,13 @@ const validation = (v: CustomEvent): string | null => {
                     s.val.day = date.getDate();
                 }"
             />
+            <button
+                type="button"
+                :class="['btn', 'btn-outline-secondary', showIconSelector === s.i ? 'btn-secondary text-white border' : '']"
+                @click="showIconSelector = showIconSelector === s.i ? false : s.i"
+            >
+                <Icon :v="s.val.icon" />
+            </button>
             <input
                 v-model="s.val.name"
                 class="form-control"
@@ -98,6 +107,12 @@ const validation = (v: CustomEvent): string | null => {
                 @paste="$nextTick(() => s.update(s.val))"
                 @change="s.update(s.val)"
             >
+
+            <IconSelector
+                v-if="showIconSelector === s.i"
+                class="hanging shadow shadow-lg border"
+                @change="s.update({ ...s.val, icon: $event }); showIconSelector = false"
+            />
         </template>
         <template #validation="s">
             <p v-if="validation(s.val)" class="small text-danger">
@@ -107,3 +122,14 @@ const validation = (v: CustomEvent): string | null => {
         </template>
     </ListInput>
 </template>
+
+<style lang="scss" scoped>
+.hanging {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    max-width: 500px;
+    z-index: 5000;
+}
+</style>
