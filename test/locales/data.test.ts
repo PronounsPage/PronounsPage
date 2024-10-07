@@ -86,6 +86,17 @@ describe.each(allLocales)('data files of $code', ({ code }) => {
         expect(actual).toEqual(expect.arrayContaining(required));
         expect([...required, ...optional]).toEqual(expect.arrayContaining(actual));
     });
+    test('pronouns/pronounGroups.tsv reference pronouns by canonical name', () => {
+        const knownPronounNames = pronouns.map((pronoun) => {
+            return pronoun.key.replace(/،/g, ',').split(',')[0];
+        });
+        for (const pronounGroup of pronounGroups) {
+            const pronounNames = pronounGroup.pronouns?.replace(/،/g, ',').split(',') ?? [];
+            for (const pronounName of pronounNames) {
+                expect(knownPronounNames).toContain(pronounName);
+            }
+        }
+    });
     test('pronouns/examples.tsv match schema', () => {
         if (examples.length === 0) {
             return;
