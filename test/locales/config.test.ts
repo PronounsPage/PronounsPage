@@ -14,4 +14,10 @@ describe.each(allLocales)('config for $code', async ({ code }) => {
         }
         expect(morphemes).toEqual(expect.arrayContaining(Object.keys(config.pronouns.null.morphemes)));
     });
+    test('pronouns.null.emoji contain valid morphemes', () => {
+        if (!config.pronouns.emoji) {
+            return;
+        }
+        expect(morphemes).toEqual(expect.arrayContaining(Object.keys(config.pronouns.emoji.morphemes)));
+    });
 });

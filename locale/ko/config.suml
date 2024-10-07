@@ -29,11 +29,7 @@ pronouns:
         description: '이모티콘 자체 대명사'
         history: '{https://lgbta.wikia.org/wiki/Emojiself_Pronouns=이모티콘 자체 대명사}는 온라인 커뮤니케이션을 위한 것이며 발음해서는 안 됩니다.'
         morphemes:
-            pronoun_subject: '#'
-            pronoun_object: '#'
-            possessive_determiner: '#것'
-            possessive_pronoun: '#꺼'
-            reflexive: '#자기'
+            pronoun: '#'
         examples: ['💫', '💙']
     others: '기타 대명사'
 
