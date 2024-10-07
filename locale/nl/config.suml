@@ -24,7 +24,6 @@ pronouns:
             accusative: '#'
             pronominal_poss: '#'
             predicative_poss: '#e'
-            reflexive: '#zelf'
         examples: [':Andrea', ':S']
     emoji:
         description: 'Emojizelf voornaamwoorden'
@@ -34,7 +33,6 @@ pronouns:
             accusative: '#'
             pronominal_poss: '#'
             predicative_poss: '#e'
-            reflexive: '#zelf'
         examples: ['💫', '💙']
     others: 'Andere voornaamwoorden'
     threeForms: true

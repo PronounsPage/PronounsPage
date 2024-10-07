@@ -20,12 +20,6 @@ pronouns:
     null:
         description: 'No pronouns / null pronouns / pronounless / nameself'
         history: 'Some people prefer not using any pronouns, instead being referred by name, initial, or by omitting pronouns with passive voice, see: {https://web.archive.org/web/20230326021305/https://www.lgbtqia.wiki/wiki/Nullpronominal=nullpronominal}.'
-        morphemes:
-            pronoun_subject: '#'
-            pronoun_object: '#'
-            possessive_determiner: '#''s'
-            possessive_pronoun: '#''s'
-            reflexive: '#self'
         examples: [':Andrea', ':S']
     emoji: false
     others: 'Other pronouns'
