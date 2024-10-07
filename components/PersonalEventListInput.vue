@@ -65,7 +65,6 @@ const validation = (v: CustomEvent): string | null => {
     >
         <template #default="s">
             <datepicker
-                class="form-control p-0"
                 :model-value="new Date(today.getFullYear(), s.val.month - 1, s.val.day)"
                 :format="formatDate"
                 auto-apply
