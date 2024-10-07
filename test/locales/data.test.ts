@@ -41,13 +41,13 @@ expect.extend({ toHaveValidMorphemes });
 describe.each(allLocales)('data files of $code', ({ code }) => {
     const config = loadSumlFromBase(`locale/${code}/config`) as Config;
 
+    const pronouns = loadTsv<PronounData<string>>(`${__dirname}/../../locale/${code}/pronouns/pronouns.tsv`);
     const examples = loadTsv<PronounExamplesData>(`${__dirname}/../../locale/${code}/pronouns/examples.tsv`);
 
     const nounTemplates = loadTsv<NounTemplatesData>(`${__dirname}/../../locale/${code}/nouns/nounTemplates.tsv`);
 
     test('pronouns/pronouns.tsv match schema', async () => {
         const { default: MORPHEMES } = await import(`../../locale/${code}/pronouns/morphemes.ts`);
-        const pronouns = loadTsv<PronounData<string>>(`${__dirname}/../../locale/${code}/pronouns/pronouns.tsv`);
         if (pronouns.length === 0) {
             return;
         }
@@ -64,6 +64,16 @@ describe.each(allLocales)('data files of $code', ({ code }) => {
         const actual = Object.keys(pronouns[0]);
         expect(actual).toEqual(expect.arrayContaining(required));
         expect([...required, ...optional]).toEqual(expect.arrayContaining(actual));
+    });
+    test('pronouns/pronouns.tsv have unique keys', () => {
+        const keys = new Set();
+        for (const pronoun of pronouns) {
+            const pronounKeys = pronoun.key.replace(/،/g, ',').split(',');
+            for (const key of pronounKeys) {
+                expect(keys).not.toContain(key);
+                keys.add(key);
+            }
+        }
     });
     test('pronouns/examples.tsv match schema', () => {
         if (examples.length === 0) {
