@@ -9,7 +9,7 @@ home:
     why: 'Pri kio temas ĉiuj ĉi pronomoj?'
     about:
         - >
-            Ni ĉiuj havas pronomojn. Ili estas tiuj vortoj, kiujn ni uzas anstataŭ uzi ies nomo ĉiufoje, kiam ni mencias
+            Ni ĉiuj havas pronomojn. Ili estas tiuj vortoj, kiujn ni uzas anstataŭ uzi ies nomon ĉiufoje, kiam ni mencias
             rin. Plej multaj homoj uzas la pronomojn «{/li=li}» kaj «{/ŝi=ŝi}», do oni ofte tuj konjektas ies genron laŭ
             ties aspekto. Sed fakte ne estas tiel simple…
         - >
@@ -21,7 +21,7 @@ home:
             vi volas esti priparolata.
         - >
             Kial tio gravas? Pro simpla homa deco. Vi ne nomus Karolinon «Viktorino», nur ĉar vi pli ŝatas tiun nomon, aŭ
-            ĉar al vi ŝi <em>aspektas kiel Viktorino<em>, aŭ eĉ ŝi estus nomita Viktorino de ŝiaj gepatroj, tamen ŝi
+            ĉar al vi ŝi <em>aspektas kiel Viktorino</em>, aŭ eĉ ŝi estus nomita Viktorino de ŝiaj gepatroj, tamen ŝi
             tutege malamas la nomon kaj pli ŝatas esti Katrino. Kaj same estas pri pronomoj – se vi ne volas esti
             malĝentila al iu, bonvolu alparoli rin ĝuste. La sola malsamo estas, ke ni kutime scias oniajn nomojn, sed ne
             oniajn pronomojn. Ni prezentas sin per nomo, sed ne per pronomo. Ni ŝanĝu tion!
@@ -52,6 +52,7 @@ pronouns:
     headerLong: 'Pronomoj'
     examples:
         header: 'Ekzempla uzado en frazoj'
+        shuffle: 'Montri alian ekzemplon'
     plural: 'Pluralo'
     intro: 'Miaj pronomoj estas'
     normative: 'Norma'
@@ -67,6 +68,8 @@ pronouns:
             Kvankam por multaj homoj estas tre grave, ke oni uzu specifajn pronomojn priparolante ilin, por aliaj homoj
             tute egalas ajnaj pronomoj - se estas klare pri kiu oni parolas.
         options: 'check out the options [share]{/=here}.'
+    slashes:
+        description: 'priskribo'
     others: 'Aliaj formoj'
     othersRaw: 'aliaj'
     or: 'aŭ'
@@ -150,10 +153,12 @@ nouns:
 
     approved: 'aprobitaj enskribaĵoj'
     pending: 'atendas moderigon'
+    editing: 'Vi redaktas ekzistantan enigaĵon'
     empty: 'Ne troveblis vortoj kongruantaj kun via serĉo.'
 
     submit:
         actionLong: 'Proponi la vorton'
+        thanks: 'Dankon por via kontribuo!'
         moderation: 'Proponoj devas esti aprobitaj antaŭ publikigo'
         action: 'Proponi'
 
@@ -391,6 +396,7 @@ contact:
             kiu reprezentas lingvon.
         members: 'Nunaj membroj'
         member: 'Konsiliano'
+        upcoming: 'Baldaŭaj lingvaj versioj'
         blog: 'Blogo'
     language: >
         Ni estas internacia teamo – la homoj kiuj kreis specifan lingvoversion eble ne estas la samaj homoj, kiuj legos
@@ -422,12 +428,30 @@ contact:
         design:
             header: 'Objektoj kaj gvidilo por projektado'
 
+support:
+    header: 'Subteno'
+    bankAccount: 'Banka ĝiro'
+
 user:
     header: 'Konto'
     headerLong: 'Via konto'
+    tokenExpired: 'Ĵetono eksvalidiĝis. Bonvolu reŝargi la retejon kaj reprovi.'
+    tooManyAttempts: >
+        Vi malsukcesis tro multajn fojojn. Aliro al via konto estas portempe blokita. Bonvolu reprovi poste.
     login:
+        placeholder: 'Retpoŝtadreso (aŭ uzantonomo, se vi jam registriĝis)'
         action: 'Ensaluti'
+        emailSent: >
+            Ni sendis al vi <strong>%email%</strong> retpoŝtmesaĝon kun 6-cifera kodo. Enigu ĝin ĉi tien. La kodo estas
+            uzebla nur unu fojon kaj validas dum 15 minutoj.
         userNotFound: 'Konto ne trovita.'
+        email:
+            subject: 'Via kodo por ensaluti estas {{code}}'
+            instruction: 'Por konfirmi vian retpoŝtadreson, enigu jenan unufojan kodon ĉe la retejo:'
+            extra: 'Se vi ne petis ĉi tiun kodon, simple ignoru ĉi tiun mesaĝon.'
+        why: 'Registriĝinte vi povos prizorgi viajn kartojn ({/@example=similajn al ĉi tiu}).'
+        passwordless: >
+            La retejo konservas neniujn pasvortojn. {https://avris.it/blog/passwords-are-passé=Pli da informoj.}
         deprecated: 'Evitinda'
         broken: 'Aj ve, kara! Rompite 😢'
     code:
@@ -438,26 +462,38 @@ user:
             action: 'Ŝanĝi' # TODO more explicitly "Change username"
             invalid: 'Username must be between 4 and 16 characters long and can only contain numbers, letters, dots, hyphens and underscore.'
             taken: 'La uzantnomo jam estas uzata.'
+            nonascii: >
+                Averto: se vi elektos uzantonomon enhavantan ne-askiajn signojn, memoru, ke en kelkaj kuntekstoj la
+                ligilo al via profilo estos kodita per malpli agrabla signoĉeno: «@%encoded%».
         changeEmail:
             header: 'Retpoŝtadreso'
             action: 'Ŝanĝi' # TODO more explicitly "Change email"
             invalid: 'Nevalida retpoŝtadreso.'
             taken: 'La retpoŝtadreso jam estas uzata.'
     logout: 'Elsaluti @%username%'
+    logoutAll: 'Elsaluti el ĉiuj kontoj.'
     avatar:
+        header: 'Profilbildo'
         change: 'Ŝanĝi'
+        failed: 'Por ripari la mankon de profilbildo, bonvolu rekonekti al viaj sociaj retejoj.'
         social: >
             Vi povas ankaŭ kopii profilbildon el via konektita socireteja konto – simple alklaku ĝin en la listo sube.
     deleteAccount: 'Forigi la konton @%username%'
     deleteAccountConfirm: 'Ĉu vi certas, ke vi volas forigi vian konton? Vi ne povos malfari ĉi tion!'
     socialConnection:
         header: 'Ensalutmetodoj'
+        list: 'Konekto al sociaj retejoj'
         connect: 'Konekti'
         refresh: 'Aktualigi'
         disconnect: 'Malkonekti'
+        disconnectConfirm: >
+            Ĉu vi certas, ke vi volas forigi ĉi tiun konekton? (Vi ĉiam povos ensaluti per retpoŝtadreso %email%)
     mfa:
         header: 'Plurpaŝa aŭtentigo'
         enable: 'Ebligi PlAŭ-on'
+        recovery:
+            header: 'Realira kodo'
+            enter: 'Enigu realiran kodon'
     qr:
         header: 'QR-kodo'
         download: 'Elŝuti QR-kodon'
@@ -476,6 +512,8 @@ user:
 profile:
     description: 'Priskribo'
     names: 'Nomoj'
+    pronunciation:
+        ipa: 'Elparolo en IFA'
     pronouns: 'Pronomoj'
     pronounsNotFound: 'Ni ne povas trovi ligilon al la pronomo!'
     words: 'Vortoj'
@@ -483,7 +521,9 @@ profile:
     birthdayInfo: 'Ni ne publikgas vian naskiĝtagon, nur la kalkulitan aĝon.'
     timezone:
         header: 'Horzono'
+        placeholder: 'Elekti vian horzonon'
         detect: 'Detekti'
+        time: 'En mia horzono estas %time%, %weekday%'
         areas:
             Africa: 'Afriko'
             America: 'Ameriko'
@@ -533,8 +573,12 @@ profile:
         jokingly: 'Ŝerce'
         meh: 'Eble'
         no: 'Ne'
+    personal:
+        header: 'Personaĵoj'
+        description: 'Nur vi povas vidi ĉi tiun sekcion'
     language:
         header: 'Lingvo'
+        description: '@%username% havas kartojn ankaŭ en jenaj lingvoj'
     circles:
         header: 'Mia ĉirkaŭularo'
         yourMentions:
@@ -568,14 +612,20 @@ profile:
                 kvirajn datojn; ekz. tago de elŝrankiĝo, komenco de hormonterapio, nomŝanĝo, jubileo de amrilatoj ktp.
         customEvents:
             header: 'Memaldonitaj eventoj'
+            disclaimer: 'Ĉi tiu evento estas kreita de la posedanto de la karto'
+            name: 'Nomo de la evento (ekz. «komenco de hormonterapio»)'
             day: 'Tago'
             month: 'Monato'
+            comment: 'Komento (nedeviga)'
+            validation:
+                missingName: 'Nomo de la evento estas deviga'
+                missingDate: 'Dato estas deviga'
+                invalidDate: 'Enigita dato malĝustas'
         publicEvents:
             header: 'Eventoj de la Kvira Kalendaro'
     card:
+        link: 'Bildo de la karto'
         generate: 'Generi'
-    personal:
-        header: 'Persona'
 
 share: 'Diskonigi'
 
@@ -591,6 +641,8 @@ crud:
     search: 'Serĉi…'
     all: 'Ĉio'
     author: 'Aldonita de'
+    saved: 'Ŝanĝoj sukcese konserviĝis!'
+    loginRequired: '{/account=Ensalutu} por sendi enigaĵon'
     download: 'Elŝuti'
     loadAll: 'Ŝargi ĉion…'
     copy: 'Kopii ligilon'
@@ -679,10 +731,25 @@ images:
 error:
     generic: 'Aj ve, kara! Io fuŝiĝis, bonvolu reprovi ...'
 
+captcha:
+    invalid: 'Nevalida CAPTCHA, bonvolu reprovi'
+
 mode:
     light: 'Hela etoso'
     automatic: 'Aŭtomata'
     dark: 'Malhela etoso'
+    accessibility: 'Alireblecaj agordoj'
+    reducedColours: 'Reduktitaj koloroj'
+    reducedItems: 'Reduktita nombro de montrataj objektoj'
+
+ban:
+    action: 'Forbari ĉi tiun personon'
+    confirm: 'Ĉu vi certas, ke vi volas forbari la uzanton @%username%?'
+    confirmUnban: >
+        Ĉu vi certas, ke vi volas forigi forbaron aŭ proponojn de forbaro de la uzanto @%username%? Memoru, ke probable
+        indas priaroli tiajn aferojn ĉe Discord
+    header: 'Via profilo ne plu estas publika.'
+    banned: 'Profilo ne publikigita'
 
 translationMode:
     header: 'Reĝimo de tradukado'
