@@ -37,7 +37,7 @@ pronouns:
             reflexive: '#zelf'
         examples: ['💫', '💙']
     others: 'Andere voornaamwoorden'
-    threeForms: true
+    shortMorphemes: 3
 
 pronunciation:
     enabled: true

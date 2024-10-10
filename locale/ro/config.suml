@@ -89,7 +89,7 @@ pronouns:
             - 'Persoana B folosește {/ea=ea/ei}, deci când ea vorbește despre persoana A, ea folosește „ea/ei” să se refere la ea.'
             - 'Persoana C folosește {/ze/hir/însuși=ze/hir} substituibil cu {/fæ/fær/însăși=fæ/fær}, deci când ze vorbește despre persoana A, fæ folosește ori ze/hir or fæ/fær să se refere la fæ.'
     others: 'Alte pronume'
-    threeForms: true
+    shortMorphemes: 3
 
 pronunciation:
     enabled: true

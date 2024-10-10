@@ -77,7 +77,7 @@ pronouns:
                     - ['Гліб Сірко', 'Г. Сірко']
                     - ['Іван Іванович Іванов', 'І. І. Іванов']
     others: 'Інші займенники'
-    threeForms: true
+    shortMorphemes: 3
 
 pronunciation:
     enabled: false

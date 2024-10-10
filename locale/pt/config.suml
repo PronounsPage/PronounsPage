@@ -19,7 +19,7 @@ pronouns:
     null: false
     emoji: false
     others: 'Outros pronomes'
-    threeForms: true
+    shortMorphemes: 3
 
 pronunciation:
     enabled: true

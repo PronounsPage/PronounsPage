@@ -77,7 +77,7 @@ pronouns:
                     - ['Екатерина Новосельских', 'Е. Новосельских']
                     - ['Иван Иванович Иванов', 'И. И. Иванов']
     others: 'Другие местоимения'
-    threeForms: true
+    shortMorphemes: 3
 
 pronunciation:
     enabled: true

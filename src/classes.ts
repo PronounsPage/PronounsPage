@@ -449,7 +449,7 @@ export class Pronoun {
     nameOptions(): string[] {
         const options: Set<string> = new Set();
         const optionsN = (this.morphemes[MORPHEMES[0]] || '').split('&');
-        if (MORPHEMES.length as number === 1) {
+        if (MORPHEMES.length as number === 1 || this.config.pronouns.shortMorphemes === 1) {
             return optionsN;
         }
         const optionsG: string[] = (this.morphemes[MORPHEMES[1]] || '').split('&');
@@ -458,11 +458,11 @@ export class Pronoun {
         for (let i = 0; i < optionsN.length; i++) {
             const optionN = optionsN[i];
             let optionG = optionsG[i < optionsG.length - 1 ? i : optionsG.length - 1];
-            if (optionN === optionG && optionsGAlt.length && !this.config.pronouns.threeForms) {
+            if (optionN === optionG && optionsGAlt.length && this.config.pronouns.shortMorphemes !== 3) {
                 optionG = optionsGAlt[i < optionsGAlt.length - 1 ? i : optionsGAlt.length - 1];
             }
             let nameOption = `${optionN}/${optionG}`;
-            if (this.config.pronouns.threeForms) {
+            if (this.config.pronouns.shortMorphemes === 3) {
                 let thirdForms = (this.morphemes[MORPHEMES[2]] || '').split('&');
                 if (this.config.locale === 'ru' || this.config.locale === 'ua') {
                     thirdForms = thirdForms.map((x) => `[-${x}]`);

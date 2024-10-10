@@ -123,9 +123,10 @@ export interface PronounsConfig {
      */
     others?: string;
     /**
-     * display three morphemes for a pronoun by default
+     * overwrites number of morphemes displayed in the pronoun short
+     * @default 2
      */
-    threeForms?: boolean;
+    shortMorphemes?: number;
     /**
      * configure subdomains and paths so that the link reads like a sentence
      */
