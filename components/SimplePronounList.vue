@@ -16,6 +16,7 @@ const visiblePronouns = computed(() => {
             if (typeof pronoun === 'string') {
                 const parsed = buildPronoun(pronounsData, pronoun, config, translator);
                 if (parsed) {
+                    parsed.canonicalName = pronoun;
                     parsed.description = '';
                     return parsed;
                 }
