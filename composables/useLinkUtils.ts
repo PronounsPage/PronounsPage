@@ -68,7 +68,7 @@ const LINK_PROVIDERS: Record<string, LinkProvider> = {
     },
     linktree: {
         regex: '^https?://(?:www.)?linktr.ee/([^/]+)',
-        icon: 'https://website.linktr.ee/favicon-32x32.png',
+        icon: 'https://linktr.ee/favicon.ico',
     },
     blogger: {
         regex: '^https?://([^/]+).(?:blogger|blogspot).com',
