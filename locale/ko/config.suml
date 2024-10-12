@@ -23,21 +23,13 @@ pronouns:
         description: '대명사 없음 / 무효 대명사 / 자기 이름'
         history: '어떤 사람들은 대명사를 사용하지 않고 대신 이름, 이니셜 또는 수동태로 대명사를 생략하는 것을 선호합니다({https://web.archive.org/web/20230326021305/https://www.lgbtqia.wiki/wiki/Nullpronominal=널 의례적인}.'
         morphemes:
-            pronoun_subject: '#'
-            pronoun_object: '#'
-            possessive_determiner: '#것'
-            possessive_pronoun: '#꺼'
-            reflexive: '#자기'
+            pronoun: '#'
         examples: [':안드레아', ':S']
     emoji:
         description: '이모티콘 자체 대명사'
         history: '{https://lgbta.wikia.org/wiki/Emojiself_Pronouns=이모티콘 자체 대명사}는 온라인 커뮤니케이션을 위한 것이며 발음해서는 안 됩니다.'
         morphemes:
-            pronoun_subject: '#'
-            pronoun_object: '#'
-            possessive_determiner: '#것'
-            possessive_pronoun: '#꺼'
-            reflexive: '#자기'
+            pronoun: '#'
         examples: ['💫', '💙']
     others: '기타 대명사'
 

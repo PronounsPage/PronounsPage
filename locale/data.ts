@@ -12,11 +12,11 @@ export type PronounData<M extends string> = {
     hidden?: boolean;
 } & { [morpheme in M]: string | null };
 
-export interface PronounGroupsData {
+export interface PronounGroupData {
     key?: string;
     name: string;
-    pronouns?: string;
-    description: string;
+    pronouns: string;
+    description?: string;
     hidden?: boolean;
 }
 

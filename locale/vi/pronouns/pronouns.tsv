@@ -13,7 +13,7 @@ em,em ấy	nữ tính/trung tính	TRUE	em ấy	em	FALSE	FALSE	TRUE
 con,con đấy	trung tính	TRUE	con đấy	em|=bạn	FALSE	FALSE	TRUE	
 cháu,cháu ấy	trung tính	TRUE	cháu ấy	cháu	FALSE	FALSE	TRUE
 đồng chí,đồng chí ấy	trung tính	FALSE	đồng chí ấy	đồng chí	FALSE	FALSE	TRUE
-họ	trung tính	TRUE	họ	bạn|=cậu	FALSE	FALSE	TRUE
+họ,họ/bạn	trung tính	TRUE	họ	bạn|=cậu	FALSE	FALSE	TRUE
 bro	trung tính	FALSE	bro	bro	FALSE	FALSE	TRUE	
-họ	trung tính	TRUE	họ	họ	FALSE	FALSE	TRUE	
+họ/họ	trung tính	TRUE	họ	họ	FALSE	FALSE	TRUE	
 sis	trung tính	FALSE	sis	sis	FALSE	FALSE	TRUE	
