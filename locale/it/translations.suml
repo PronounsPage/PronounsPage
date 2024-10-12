@@ -1006,8 +1006,6 @@ profile:
                 le tue celebrazioni queer personali: cose come l'anniversario del coming out, l'inizio della TOS, il
                 cambio del tuo nome, anniversari di relazioni, ecc.
         customEvents:
-            month: 'Mese'
-            day: 'Giorno'
             validation:
                 invalidDate: 'La data fornita non è valida'
                 missingDate: 'La data è obbligatoria'

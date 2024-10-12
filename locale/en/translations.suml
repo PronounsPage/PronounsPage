@@ -1069,8 +1069,6 @@ profile:
             header: 'Custom/​personal events'
             disclaimer: 'This is a custom event added by the card owner'
             name: 'Event name (eg. “started HRT”)'
-            month: 'Month'
-            day: 'Day'
             note: 'Note (not published)'
             validation:
                 missingName: 'Event name is required'

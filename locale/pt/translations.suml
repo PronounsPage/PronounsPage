@@ -776,8 +776,6 @@ profile:
         customEvents:
             header: 'Eventos pessoais/customizados'
             disclaimer: 'Evento personalizado adicionado pelo proprietário do cartão'
-            month: 'Mês '
-            day: 'Dia'
             validation:
                 missingName: 'O nome do evento é obrigatório'
                 missingDate: 'A data é obrigatória '

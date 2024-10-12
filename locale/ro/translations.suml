@@ -977,8 +977,6 @@ profile:
             header: 'Evenimente personale'
             disclaimer: 'Acesta este un eveniment personal adăugat de către autor'
             name: 'Numele evenimentului (ex: „mi-am schimbat numele”)'
-            month: 'Lună'
-            day: 'Zi'
             validation:
                 missingName: 'Numele evenimentului este necesar'
                 missingDate: 'Data este necesară'

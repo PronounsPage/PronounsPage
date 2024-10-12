@@ -837,8 +837,6 @@ profile:
             header: 'Eventos personalizados/personales'
             disclaimer: 'Este es un evento personalizado agregado por el propietario de la tarjeta'
             name: 'Nombre del evento (p. ej. “TRH iniciada”)'
-            month: 'Mes'
-            day: 'Día '
             validation:
                 missingName: 'Nombre del evento es requerido'
                 missingDate: 'Se requiere fecha'

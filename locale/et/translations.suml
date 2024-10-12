@@ -722,8 +722,6 @@ profile:
         header: 'Kalender'
         customEvents:
             header: 'Kohandatud/isiklikud üritused'
-            month: 'Kuu'
-            day: 'Päev'
             name: 'Ürituse nimi (nt "alustasin HRT-ga")'
             validation:
                 missingName: 'Ürituse nimi on kohustuslik'

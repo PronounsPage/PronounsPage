@@ -614,8 +614,6 @@ profile:
             header: 'Memaldonitaj eventoj'
             disclaimer: 'Ĉi tiu evento estas kreita de la posedanto de la karto'
             name: 'Nomo de la evento (ekz. «komenco de hormonterapio»)'
-            day: 'Tago'
-            month: 'Monato'
             comment: 'Komento (nedeviga)'
             validation:
                 missingName: 'Nomo de la evento estas deviga'
