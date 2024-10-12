@@ -256,6 +256,8 @@ pronouns:
                 Person D benutzt keine Pronomen, wenn Person D über Person A spricht,
                 wird der Name von Person A verwendet oder die Sätze so umformuliert,
                 dass keine geschlechtsspezifischen Pronomen auftreten.
+    ask:
+        routes: ['nachfragen', 'frage-mich']
     others: 'Andere Pronomen'
 
 pronunciation:

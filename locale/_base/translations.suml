@@ -89,6 +89,18 @@ pronouns:
             Even though for many people it's incredibly important that people use specific pronouns to talk about them,
             others don't mind being addressed in any way – as long as the context is clear as to who one talks about.
         options: 'check out the options [share]{/pronouns=here}.'
+    ask:
+        description: >
+            Some people prefer to be asked after pronouns regularly,
+            as they might change depending on situation, time or fluidity of gender identity.
+        examples:
+            - >
+                Person A wants to be asked about pronouns.
+            - >
+                Person B meets person A.
+                Before using gendered forms for person A, person B asks “What are your pronouns?”
+            - >
+                Person A responds “{/they=they/them}, but please ask me again tomorrow.”
     comprehensive:
         simple: 'simple'
         comprehensive: 'comprehensive'

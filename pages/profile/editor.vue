@@ -376,7 +376,7 @@ import { useFetch, useNuxtApp } from 'nuxt/app';
 import datepicker from '@vuepic/vue-datepicker';
 import { buildList, isValidLink } from '~/src/helpers.ts';
 import { pronouns, pronounLibrary } from '~/src/data.ts';
-import { buildPronoun } from '~/src/buildPronoun.ts';
+import { buildPronoun, buildPronounUsage } from '~/src/buildPronoun.ts';
 import { birthdateRange, formatDate, parseDate } from '~/src/birthdate.ts';
 import opinions from '~/src/opinions.ts';
 import { buildCalendar } from '~/src/calendar/calendar.ts';
@@ -685,10 +685,7 @@ export default defineComponent({
             if (!normalisedPronoun) {
                 return 'profile.pronounsNotFound';
             }
-            return this.validateAnyPronoun(normalisedPronoun) ||
-                    this.config.pronouns.null && this.config.pronouns.null.routes && this.config.pronouns.null.routes.includes(normalisedPronoun) ||
-                    this.config.pronouns.mirror && this.config.pronouns.mirror.route === normalisedPronoun ||
-                    buildPronoun(pronouns, normalisedPronoun, this.config, this.$translator)
+            return buildPronounUsage(pronounLibrary, pronoun, this.config, this.$translator) !== null
                 ? null
                 : 'profile.pronounsNotFound';
         },

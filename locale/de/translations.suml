@@ -103,6 +103,24 @@ pronouns:
                 short: 'alle Neopronomen'
             sonderzeichen:
                 short: 'alle mit Sonderzeichen'
+    ask:
+        header:
+            nachfragen: 'Pronomen nachfragen'
+            frage-mich: 'Frage mich'
+        short:
+            nachfragen: 'nachfragen'
+            frage-mich: 'frage mich'
+        description: >
+            Einige Leute ziehen es vor nach den Pronomen regelmäßig gefragt zu werden,
+            da sie sich abhängig von Situation, Zeit oder Geschlechtsfluidität möglicherweise ändern.
+        examples:
+            - >
+                Person A möchte nach Pronomen gefragt werden.
+            - >
+                Person B trifft Person A.
+                Bevor geschlechtsspezifische für Person A verwendet werden, fragt Person B „Was sind deine Pronomen?“
+            - >
+                Person A antwortet „{/dey=dey/denen}, aber bitte frage mich morgen erneut.“
     comprehensive:
         simple: 'häufige'
         comprehensive: 'erweitert'
