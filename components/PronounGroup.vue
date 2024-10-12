@@ -1,9 +1,16 @@
 <script setup lang="ts">
 import type { PronounGroup, Pronoun } from '~/src/classes.ts';
 
-defineProps<{
-    pronounGroup: { group: PronounGroup, groupPronouns: Pronoun[] };
+const props = defineProps<{
+    pronounGroup: { group: PronounGroup, groupPronouns: Record<string, Pronoun> | Pronoun[] };
 }>();
+
+const pronouns = computed(() => {
+    if (Array.isArray(props.pronounGroup.groupPronouns)) {
+        return props.pronounGroup.groupPronouns;
+    }
+    return Object.values(props.pronounGroup.groupPronouns);
+});
 </script>
 
 <template>
@@ -18,7 +25,7 @@ defineProps<{
                     <em><LinkedText :text="pronounGroup.group.description" /></em>
                 </div>
                 <ul class="list-unstyled">
-                    <SimplePronounList :pronouns="pronounGroup.groupPronouns" />
+                    <SimplePronounList :pronouns="pronouns" />
                 </ul>
             </li>
             <nuxt-link :to="{ name: 'pronouns' }" class="list-group-item list-group-item-action text-center">
