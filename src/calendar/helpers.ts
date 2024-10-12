@@ -77,7 +77,7 @@ type EventLevelValue = typeof EventLevel[keyof typeof EventLevel];
 
 export class Event {
     name: string;
-    flag: string | null;
+    display: { type: 'flag' | 'icon', name: string };
     month: number;
     generator: (monthDays: Generator<Day, void>) => Generator<Day, void>;
     level: EventLevelValue;
@@ -89,7 +89,7 @@ export class Event {
 
     constructor(
         name: string,
-        flag: string | null,
+        display: { type: 'flag' | 'icon', name: string } | string | null,
         month: number,
         generator: (monthDays: Generator<Day, void>) => Generator<Day, void>,
         level: EventLevelValue,
@@ -99,7 +99,13 @@ export class Event {
         yearCondition: ((year: number) => boolean) | null = null,
     ) {
         this.name = name;
-        this.flag = flag;
+        if (typeof display === 'string') {
+            this.display = { type: 'flag', name: display };
+        } else if (display === null) {
+            this.display = { type: 'icon', name: 'arrow-circle-right' };
+        } else {
+            this.display = display;
+        }
         this.month = month;
         this.generator = generator;
         this.level = level;
@@ -196,7 +202,7 @@ export class Event {
     static fromCustom(customSettings: CustomEvent): Event {
         return new Event(
             customSettings.name,
-            null,
+            { type: 'icon', name: customSettings.icon },
             customSettings.month,
             day(customSettings.day),
             EventLevel.CustomDay,
@@ -316,6 +322,7 @@ export function dayYear(day: number, year: number): (monthDays: Generator<Day, v
 export interface CustomEvent {
     month: number;
     day: number;
+    icon: string;
     name: string;
     comment: string;
 }

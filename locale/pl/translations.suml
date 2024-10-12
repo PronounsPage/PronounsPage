@@ -1713,9 +1713,6 @@ profile:
             header: 'Osobiste wydarzenia'
             disclaimer: 'To wydarzenie zostało dodane przez osobę, do której należy ta wizytówka'
             name: 'Nazwa wydarzenia (np. „zaczęcie hormonów”)'
-            month: 'Miesiąc'
-            day: 'Dzień'
-            comment: 'Komentarz (nieobowiązkowe)'
             validation:
                 missingName: 'Nazwa wydarzenia jest wymagana'
                 missingDate: 'Data jest wymagana'
