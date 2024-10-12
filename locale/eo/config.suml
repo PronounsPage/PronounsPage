@@ -29,7 +29,8 @@ pronouns:
             See: {https://web.archive.org/web/20211214214513/https://twitter.com/lypomania/status/1290274971642544128=lypomania's guide},
             {https://web.archive.org/web/20230326021305/https://www.lgbtqia.wiki/wiki/Nullpronominal=Nullpronominal on LGBTA Wiki}
         morphemes:
-            pronoun_subject: '#'
+            pronoun_n: '#'
+            pronoun_a: '#'
         examples: [':Andrea', ':S']
         routes: ['avoiding']
         ideas:
@@ -73,7 +74,12 @@ pronouns:
         description: 'Emojiself pronouns'
         history: '{https://lgbta.wikia.org/wiki/Emojiself_Pronouns=Emojiself} pronouns are intended for online communication and not supposed to be pronounced.'
         morphemes:
-            pronoun_subject: '#'
+            pronoun_n: '#'
+            pronoun_a: '#n'
+            possessive_s_n: '#a'
+            possessive_s_a: '#an'
+            possessive_pl_n: '#aj'
+            possessive_pl_a: '#ajn'
         examples: ['💫', '💙']
     mirror:
         route: 'mirror'
