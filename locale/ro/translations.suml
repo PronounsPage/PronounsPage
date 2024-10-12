@@ -979,7 +979,6 @@ profile:
             name: 'Numele evenimentului (ex: „mi-am schimbat numele”)'
             month: 'Lună'
             day: 'Zi'
-            comment: 'Comentariu (opțional)'
             validation:
                 missingName: 'Numele evenimentului este necesar'
                 missingDate: 'Data este necesară'

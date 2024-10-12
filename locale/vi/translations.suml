@@ -830,7 +830,6 @@ profile:
             name: 'Tên sự kiện (ví dụ: “ngày come-out”)'
             month: 'Tháng'
             day: 'Ngày'
-            comment: 'Chú giải (không bắt buộc)'
             validation:
                 missingName: 'Bắt buộc có tên sự kiện'
                 missingDate: 'Bắt buộc có ngày sự kiện'

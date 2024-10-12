@@ -758,7 +758,6 @@ profile:
             header: 'الأحداث الشخصية'
             month: 'الشهر'
             day: 'اليوم'
-            comment: 'التعليق (اختياري)'
             validation:
                 missingName: 'اسم الحدث مطلوب'
                 missingDate: 'التاريخ مطلوب'

@@ -102,7 +102,7 @@ const validation = (v: CustomEvent): string | null => {
                 v-model="s.val.comment"
                 class="form-control"
                 maxlength="128"
-                :placeholder="$t('profile.calendar.customEvents.comment')"
+                :placeholder="$t('profile.calendar.customEvents.note')"
                 @keyup="s.update(s.val)"
                 @paste="$nextTick(() => s.update(s.val))"
                 @change="s.update(s.val)"

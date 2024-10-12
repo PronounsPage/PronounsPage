@@ -990,7 +990,6 @@ profile:
             name: 'Etkinlik adı (ör. “HRT''ye başladı”)'
             month: 'Ay'
             day: 'Gün'
-            comment: 'Yorum (isteğe bağlı)'
             validation:
                 missingName: 'Etkinlik adı gerekli'
                 missingDate: 'Tarih gerekli'

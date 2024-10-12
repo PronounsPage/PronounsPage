@@ -755,7 +755,6 @@ profile:
         customEvents:
             month: 'Månad'
             day: 'Dag'
-            comment: 'Kommentar (frivillig)'
 
 share: 'Dela'
 

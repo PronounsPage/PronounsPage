@@ -1012,7 +1012,6 @@ profile:
                 invalidDate: 'La data fornita non è valida'
                 missingDate: 'La data è obbligatoria'
                 missingName: 'Il nome dell''evento è obbligatorio'
-            comment: 'Commento (facoltativo)'
             disclaimer: 'Questo è un evento personalizzato aggiunto dal proprietario della carta'
             name: 'Nome dell''evento (es. “TOS avviata”)'
             header: 'Eventi personalizzati/personali'

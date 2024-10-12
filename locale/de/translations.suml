@@ -844,7 +844,7 @@ profile:
             name: 'Ereignisname (z.B. „HRT begonnen“)'
             month: 'Monat'
             day: 'Tag'
-            comment: 'Kommentar (optional)'
+            note: 'Notiz (nicht veröffentlicht)'
             validation:
                 missingName: 'Ereignisname ist erforderlich'
                 missingDate: 'Datum ist erforderlich'

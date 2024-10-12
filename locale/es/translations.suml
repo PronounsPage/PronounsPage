@@ -839,7 +839,6 @@ profile:
             name: 'Nombre del evento (p. ej. “TRH iniciada”)'
             month: 'Mes'
             day: 'Día '
-            comment: 'Comentario (opcional)'
             validation:
                 missingName: 'Nombre del evento es requerido'
                 missingDate: 'Se requiere fecha'
