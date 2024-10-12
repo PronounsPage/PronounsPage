@@ -1,4 +1,5 @@
 import { Pronoun, PronounGroup } from './classes.ts';
+import type { PronounLibrary, PronounUsage } from './classes.ts';
 import Compressor from './compressor.ts';
 import { buildDict, buildList, isEmoji, splitSlashes, unescapeControlSymbols } from './helpers.ts';
 import MORPHEMES from '../data/pronouns/morphemes.ts';
@@ -251,6 +252,46 @@ export const buildPronoun = (
     }
 
     return pronoun;
+};
+
+export const buildPronounUsage = (
+    pronounLibrary: PronounLibrary,
+    path: string,
+    config: Config,
+    translator: Translator,
+): PronounUsage | null => {
+    if (!path.startsWith(':') && config.locale !== 'tok') {
+        path = path.toLowerCase();
+    }
+
+    if (config.pronouns.null && config.pronouns.null.routes?.includes(path)) {
+        const specificTranslationKey = `pronouns.null.short.${path}`;
+        const short = translator.has(specificTranslationKey) ? translator.translate(specificTranslationKey) : path;
+        return { short: { options: [short] } };
+    }
+    if (config.pronouns.mirror && config.pronouns.mirror.route === path) {
+        const specificTranslationKey = 'pronouns.mirror.short';
+        const short = translator.has(specificTranslationKey) ? translator.translate(specificTranslationKey) : path;
+        return { short: { options: [short] } };
+    }
+    if (config.pronouns.any) {
+        if (config.pronouns.any === path) {
+            return { short: { options: [translator.translate('pronouns.any.short')] } };
+        }
+        const prefix = `${config.pronouns.any}:`;
+        if (path.startsWith(prefix)) {
+            const merged = pronounLibrary.byKey()[path.substring(prefix.length)];
+            if (merged) {
+                return { short: { options: [merged.short(translator)] } };
+            }
+        }
+    }
+
+    const pronoun = buildPronoun(pronounLibrary.pronouns, path, config, translator);
+    if (pronoun) {
+        return { short: { options: pronoun.nameOptions(), glue: ` ${translator.translate('pronouns.or')} ` }, pronoun };
+    }
+    return null;
 };
 
 export const parsePronouns = (

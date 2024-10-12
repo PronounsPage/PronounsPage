@@ -76,6 +76,8 @@ pronouns:
         header: 'Interchangeable forms'
         raw: 'interchangeable'
     null:
+        short:
+            no-pronouns: 'no pronouns'
         button: 'Generate a link with a name or initial'
         base: 'Name or initial'
     emoji:

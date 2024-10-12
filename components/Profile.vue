@@ -108,7 +108,7 @@
                 <ExpandableList :values="pronounOpinions" :limit="16" class="list-unstyled" :is-static="isStatic" :expand="expandLinks">
                     <template #default="s">
                         <Opinion
-                            :word="typeof s.el.pronoun === 'string' ? s.el.pronoun : s.el.pronoun.name(glue)"
+                            :word="s.el.short.options.join(s.el.short.glue)"
                             :opinion="s.el.opinion"
                             :link="`${config.pronouns.prefix || ''}/${s.el.link}`"
                             :custom-opinions="profile.opinions"
