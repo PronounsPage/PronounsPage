@@ -46,7 +46,7 @@ export class LocaleDescription {
 export default [
     new LocaleDescription('de', 'ger', 'Deutsch',     'German',            'https://de.pronouns.page',  true, 'ß', 'germanic'),
     new LocaleDescription('es', 'spa', 'Español',     'Spanish',           'https://pronombr.es',       true, 'ñ', 'romance'),
-    new LocaleDescription('eo', null,  'Esperanto',   'Esperanto',         'https://eo.pronouns.page',  false, 'ĥ', 'constructed'),
+    new LocaleDescription('eo', null,  'Esperanto',   'Esperanto',         'https://pronomejo.net',     false, 'ĥ', 'constructed'),
     new LocaleDescription('en', 'eng', 'English',     'English',           'https://en.pronouns.page',  true, 'þ', 'germanic'),
     new LocaleDescription('et', 'est', 'Eesti keel',  'Estoanian',         'https://et.pronouns.page',  true, 'õ', 'finnish'),
     new LocaleDescription('fr', 'fre', 'Français',    'French',            'https://pronoms.fr',        true, 'ç', 'romance'),
