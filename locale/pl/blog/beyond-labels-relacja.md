@@ -49,4 +49,5 @@ Wspomnę też jeszcze o lokalizacji. Klaster Innowacji Społeczno-Gospodarczych 
     "/img-local/blog/beyond-labels/beyond-labels-6.jpg": "",
     "/img-local/blog/beyond-labels/beyond-labels-7.jpg": "",
     "/img-local/blog/beyond-labels/beyond-labels-8.jpg": "",
+    "/img-local/blog/beyond-labels/beyond-labels-9.jpg": "",
 }}
