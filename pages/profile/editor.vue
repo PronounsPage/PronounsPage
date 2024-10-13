@@ -714,10 +714,38 @@ export default defineComponent({
 
 <style lang="scss">
 @import "assets/variables";
+@import "~bootstrap/scss/variables";
 @import '~@vuepic/vue-datepicker/dist/main';
 
 .dp__theme_light, .dp__theme_dark {
     --dp-primary-color: #{$primary};
+    --dp-border-color: var(--bs-border-color);
+    --dp-border-color-hover: var(--bs-border-color);
+    --dp-border-color-focus: #{$input-focus-border-color};
+    --dp-font-family: var(--bs-body-font-family);
+
+    .input-group-sm & {
+        --dp-font-size: 0.875rem;
+        width: auto;
+    }
+}
+
+.input-group-sm .dp__input {
+    border-radius: var(--bs-border-radius-sm);
+    border-bottom-right-radius: 0;
+    border-top-right-radius: 0;
+}
+
+.dp__input_wrap:has(> .dp__input_focus) {
+    z-index: 5;
+}
+
+.dp__input_focus {
+    box-shadow: $input-focus-box-shadow;
+}
+
+.dp__theme_dark {
+    --dp-background-color: #333;
 }
 </style>
 

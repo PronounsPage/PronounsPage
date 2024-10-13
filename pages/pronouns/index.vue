@@ -207,7 +207,7 @@
                         <Icon v="info-circle" />
                         <LinkedText :text="config.pronouns.null.history" />
                     </div>
-                    <SimplePronounList :pronouns="config.pronouns.null.examples" class="mb-3" />
+                    <SimplePronounList :pronouns="config.pronouns.null.examples ?? []" class="mb-3" />
                     <button
                         v-if="!customiseNullPronouns"
                         type="button"
@@ -286,7 +286,7 @@
                 </li>
                 <li v-if="config.pronouns.mirror" id="mirror" class="list-group-item">
                     <p class="h5">
-                        <nuxt-link :to="`/${config.pronouns.mirror.route}`">
+                        <nuxt-link :to="{ name: 'pronouns-mirror' }">
                             <LinkedText :text="config.pronouns.mirror.name" />
                         </nuxt-link>
                     </p>
@@ -297,7 +297,7 @@
                 </li>
                 <li v-if="config.pronouns.any" class="list-group-item">
                     <p class="h5">
-                        <nuxt-link :to="`/${config.pronouns.any}`">
+                        <nuxt-link :to="{ name: 'pronouns-any' }">
                             <T>pronouns.any.header</T>
                         </nuxt-link>
                     </p>
@@ -306,12 +306,12 @@
                     </p>
                     <ul v-if="Object.keys(pronounLibrary.byKey()).length" class="small">
                         <li>
-                            <nuxt-link :to="`/${config.pronouns.any}`">
+                            <nuxt-link :to="{ name: 'pronouns-any' }">
                                 <T>pronouns.any.short</T>
                             </nuxt-link>
                         </li>
                         <li v-for="(merged, key) in pronounLibrary.byKey()" :key="key">
-                            <nuxt-link :to="`/${config.pronouns.any}:${key}`">
+                            <nuxt-link :to="{ name: 'pronouns-any-group', params: { group: key } }">
                                 <Spelling :text="merged.short($translator)" />
                             </nuxt-link>
                         </li>

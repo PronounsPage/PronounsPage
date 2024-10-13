@@ -75,7 +75,7 @@ pronouns:
         morphemes:
             pronoun_n: '#'
             pronoun_dg: 'lui #'
-            strenghtening: 'însuși'
+            strengthening: 'însuși'
             first_article: 'L-am'
             second_article: ''
         examples: ['💫', '💙']

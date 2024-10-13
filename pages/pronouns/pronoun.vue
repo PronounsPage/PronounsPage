@@ -63,7 +63,7 @@
 
                 <ul>
                     <template v-for="exampleCategory in exampleCategories">
-                        <ExampleCategory
+                        <ExampleCategoryListItem
                             v-if="!exampleCategory.comprehensive || comprehensive"
                             :example-category="exampleCategory"
                             :pronouns-choice="[selectedPronoun]"

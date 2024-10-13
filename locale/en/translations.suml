@@ -76,6 +76,8 @@ pronouns:
         header: 'Interchangeable forms'
         raw: 'interchangeable'
     null:
+        short:
+            no-pronouns: 'no pronouns'
         button: 'Generate a link with a name or initial'
         base: 'Name or initial'
     emoji:
@@ -1067,9 +1069,7 @@ profile:
             header: 'Custom/​personal events'
             disclaimer: 'This is a custom event added by the card owner'
             name: 'Event name (eg. “started HRT”)'
-            month: 'Month'
-            day: 'Day'
-            comment: 'Comment (optional)'
+            note: 'Note (not published)'
             validation:
                 missingName: 'Event name is required'
                 missingDate: 'Date is required'

@@ -1,3 +1,18 @@
+<script setup lang="ts">
+import type { PronounGroup, Pronoun } from '~/src/classes.ts';
+
+const props = defineProps<{
+    pronounGroup: { group: PronounGroup, groupPronouns: Record<string, Pronoun> | Pronoun[] };
+}>();
+
+const pronouns = computed(() => {
+    if (Array.isArray(props.pronounGroup.groupPronouns)) {
+        return props.pronounGroup.groupPronouns;
+    }
+    return Object.values(props.pronounGroup.groupPronouns);
+});
+</script>
+
 <template>
     <section v-if="pronounGroup && pronounGroup.group.name">
         <ul class="list-group mt-4">
@@ -10,7 +25,7 @@
                     <em><LinkedText :text="pronounGroup.group.description" /></em>
                 </div>
                 <ul class="list-unstyled">
-                    <SimplePronounList :pronouns="pronounGroup.groupPronouns" />
+                    <SimplePronounList :pronouns="pronouns" />
                 </ul>
             </li>
             <nuxt-link :to="{ name: 'pronouns' }" class="list-group-item list-group-item-action text-center">
@@ -19,21 +34,3 @@
         </ul>
     </section>
 </template>
-
-<script>
-export default {
-    props: {
-        pronounGroup: {},
-    },
-    data() {
-        return {
-            glue: ` ${this.$t('pronouns.or')} `,
-        };
-    },
-    methods: {
-        addSlash(link) {
-            return link + (['*', '\''].includes(link.substr(link.length - 1)) ? '/' : '');
-        },
-    },
-};
-</script>

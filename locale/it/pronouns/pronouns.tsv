@@ -9,7 +9,7 @@ loi,loi/lɜ	Inclusivo con schwa (loi)	FALSE	loi	lɜ	lə	ə	ɜ	lə	lə	lɜ	lɜ	un
 loro/li/li	Inclusivo in -i (loro)	FALSE	loro	li	li	i	i	i	li	i	li	uni	uni	li	li	li	li	uoi	uoi	iei	iei		h		TRUE	FALSE	TRUE				
 loi/li	Inclusivo in -i (loi)	FALSE	loi	li	li	i	i	i	li	i	li	uni	uni	li	li	li	li	uoi	uoi	iei	iei		h		TRUE	FALSE	TRUE				
 lai/li	Inclusivo in -i (lai)	FALSE	lai	li	li	i	i	i	li	i	li	uni	uni	li	li	li	li	ui	ui	ii	ii		h		FALSE	FALSE	TRUE				
-loro/le	Inclusivo in -e (loro)	FALSE	loro	le	le	e	e	le	le	le	le	une	une	le	le	le	le	ue	ue	ie	ie	l	h	i	TRUE	FALSE	TRUE				
+loro/le/le	Inclusivo in -e (loro)	FALSE	loro	le	le	e	e	le	le	le	le	une	une	le	le	le	le	ue	ue	ie	ie	l	h	i	TRUE	FALSE	TRUE			pronoun_a	
 loi/le	Inclusivo in -e (loi)	FALSE	loi	le	le	e	e	le	le	le	le	une	une	le	le	le	le	ue	ue	ie	ie	l	h	i	TRUE	FALSE	TRUE				
 lai/le	Inclusivo in -e (lai)	FALSE	lai	le	le	e	e	le	le	le	le	une	une	le	le	le	le	ue	ue	ie	ie	l	h	i	TRUE	FALSE	TRUE				
 loi/ilu	Inclusivo con articolo ilu	FALSE	loi	lu	lu	u	u	ilu	ilu	ilu	ilu	unu	unu	lu	lu	lu	lu	u	u	iu	iu				TRUE	FALSE	TRUE	Forme proposte da {/@andrea=@andrea}			
@@ -20,6 +20,6 @@ lai/l	Forme troncate (lai)	FALSE	lai	l	l			l	l	l	l	un	un	l	l	l	l	u	u	i	i	l			FAL
 loi/l	Forme troncate (loi)	FALSE	loi	l	l			l	l	l	l	un	un	l	l	l	l	uu	u	i	i	l			FALSE	FALSE	TRUE				
 lxi,lxi/lx	Forme con la x	FALSE	lxi	lx	lx	x	x	lx	lx	lx	lx	unx	unx	lx	lx	lx	lx	ux	ux	ix	ix	l		i	FALSE	FALSE	FALSE				
 l*i,l*i/l*	Forme con l'asterisco	FALSE	l*i	l*	l*	*	*	l*	lx	l*	l*	un*	un*	l*	l*	l*	l*	u*	u*	i*	i*	l		i	FALSE	FALSE	FALSE				
-l_i,l_i,l_	Forme con il trattino basso	FALSE	l_i	l_	l_	_	_	l_	l_	l_	l_	un_	un_	l_	l_	l_	l_	u_	u_	i_	i_	l		i	FALSE	FALSE	FALSE				
+l_i,l_i/l_	Forme con il trattino basso	FALSE	l_i	l_	l_	_	_	l_	l_	l_	l_	un_	un_	l_	l_	l_	l_	u_	u_	i_	i_	l		i	FALSE	FALSE	FALSE				
 l’i,l’i/l’	Forme con l'apostrofo	FALSE	l’i	l’	l’	’	’	l’	l’	l’	l’	un’	un’	l’	l’	l’	l’	u’	u’	i’	i’	l		i	FALSE	FALSE	FALSE				
 l@i,l@i/l@	Forme con la chiocciola	FALSE	l@i	l@	l@	@	@	l@	l@	l@ 	l@	un@	un@	l@	l@	l@	l@	u@	u@	i@	i@	l		i	FALSE	FALSE	FALSE				

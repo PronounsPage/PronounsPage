@@ -752,10 +752,6 @@ profile:
             signature: 'Dålig signatur, kan inte verifiera säkerhetskopians integritet'
     calendar:
         header: 'Kalender'
-        customEvents:
-            month: 'Månad'
-            day: 'Dag'
-            comment: 'Kommentar (frivillig)'
 
 share: 'Dela'
 

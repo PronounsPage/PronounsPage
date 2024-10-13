@@ -6,7 +6,7 @@ import { Example, gendersWithNumerus } from '../../src/classes.ts';
 import type { SyncExpectationResult } from '@vitest/expect';
 import { loadSumlFromBase } from '../../server/loader.ts';
 import type { Config } from '../../locale/config.ts';
-import type { NounTemplatesData, PronounExamplesData, PronounData } from '../../locale/data.ts';
+import type { NounTemplatesData, PronounGroupData, PronounExamplesData, PronounData } from '../../locale/data.ts';
 
 const __dirname = new URL('.', import.meta.url).pathname;
 
@@ -41,13 +41,14 @@ expect.extend({ toHaveValidMorphemes });
 describe.each(allLocales)('data files of $code', ({ code }) => {
     const config = loadSumlFromBase(`locale/${code}/config`) as Config;
 
+    const pronouns = loadTsv<PronounData<string>>(`${__dirname}/../../locale/${code}/pronouns/pronouns.tsv`);
+    const pronounGroups = loadTsv<PronounGroupData>(`${__dirname}/../../locale/${code}/pronouns/pronounGroups.tsv`);
     const examples = loadTsv<PronounExamplesData>(`${__dirname}/../../locale/${code}/pronouns/examples.tsv`);
 
     const nounTemplates = loadTsv<NounTemplatesData>(`${__dirname}/../../locale/${code}/nouns/nounTemplates.tsv`);
 
     test('pronouns/pronouns.tsv match schema', async () => {
         const { default: MORPHEMES } = await import(`../../locale/${code}/pronouns/morphemes.ts`);
-        const pronouns = loadTsv<PronounData<string>>(`${__dirname}/../../locale/${code}/pronouns/pronouns.tsv`);
         if (pronouns.length === 0) {
             return;
         }
@@ -64,6 +65,37 @@ describe.each(allLocales)('data files of $code', ({ code }) => {
         const actual = Object.keys(pronouns[0]);
         expect(actual).toEqual(expect.arrayContaining(required));
         expect([...required, ...optional]).toEqual(expect.arrayContaining(actual));
+    });
+    test('pronouns/pronouns.tsv have unique keys', () => {
+        const keys = new Set();
+        for (const pronoun of pronouns) {
+            const pronounKeys = pronoun.key.replace(/،/g, ',').split(',');
+            for (const key of pronounKeys) {
+                expect(keys).not.toContain(key);
+                keys.add(key);
+            }
+        }
+    });
+    test('pronouns/pronounGroups.tsv match schema', () => {
+        if (pronounGroups.length === 0) {
+            return;
+        }
+        const required = ['name', 'pronouns'];
+        const optional = ['key', 'description', 'hidden'];
+        const actual = Object.keys(pronounGroups[0]);
+        expect(actual).toEqual(expect.arrayContaining(required));
+        expect([...required, ...optional]).toEqual(expect.arrayContaining(actual));
+    });
+    test('pronouns/pronounGroups.tsv reference pronouns by canonical name', () => {
+        const knownPronounNames = pronouns.map((pronoun) => {
+            return pronoun.key.replace(/،/g, ',').split(',')[0];
+        });
+        for (const pronounGroup of pronounGroups) {
+            const pronounNames = pronounGroup.pronouns?.replace(/،/g, ',').split(',') ?? [];
+            for (const pronounName of pronounNames) {
+                expect(knownPronounNames).toContain(pronounName);
+            }
+        }
     });
     test('pronouns/examples.tsv match schema', () => {
         if (examples.length === 0) {

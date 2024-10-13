@@ -11,11 +11,15 @@
         </template>
     </component>
     <Tooltip v-if="event.level === EventLevel.CustomDay" :text="$t('profile.calendar.customEvents.disclaimer')">
-        <Icon v="user" />
+        <Icon :v="event.display.name" />
     </Tooltip>
     <template v-else>
-        <Flag v-if="event.flag" :alt="$t(`flags_alt.${event.flag.replace(/'/g, '*').replace(/ /g, '_')}`) || ''" :img="`/flags/${event.flag}.png`" />
-        <Icon v-else v="arrow-circle-right" />
+        <Flag
+            v-if="event.display.type === 'flag'"
+            :alt="$t(`flags_alt.${event.display.name.replace(/'/g, '*').replace(/ /g, '_')}`) || ''"
+            :img="`/flags/${event.display.name}.png`"
+        />
+        <Icon v-else :v="event.display.name" />
     </template>
     <T v-if="$te(`calendar.events.${eventName}`, true)" :params="{ param: eventParam }">calendar.events.{{ eventName }}</T>
     <LinkedText v-else :text="eventName" />

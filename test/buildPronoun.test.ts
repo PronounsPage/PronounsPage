@@ -1,16 +1,22 @@
 import { beforeEach, describe, expect, test, vi } from 'vitest';
+import { PronounGroup } from '~/src/classes.ts';
 import { Translator } from '../src/translator.ts';
 import type { NullPronounsConfig } from '../locale/config.ts';
+import type { Translations } from '~/locale/translations.ts';
 
 import { configWithPronouns } from './fixtures/config.ts';
 
-const translations = {
+const translations: Translations = {
     pronouns: {
+        any: {
+            short: 'any',
+        },
         slashes: {
             plural: 'plural',
             pluralHonorific: 'plural-honorific',
             description: 'description',
         },
+        or: 'or',
     },
 };
 const translator = new Translator(translations, translations, configWithPronouns);
@@ -22,8 +28,8 @@ vi.mock('../data/pronouns/morphemes.ts', () => {
     };
 });
 
-const { Pronoun } = await import('../src/classes.ts');
-const { buildPronoun } = await import('../src/buildPronoun.ts');
+const { Pronoun, PronounLibrary } = await import('../src/classes.ts');
+const { buildPronoun, buildPronounUsage } = await import('../src/buildPronoun.ts');
 const { default: pronounsFactory, generated: generatedPronouns } = await import('./fixtures/pronouns.ts');
 
 let config = structuredClone(configWithPronouns);
@@ -46,20 +52,22 @@ test('finds pronouns by alias', () => {
     expect(actual).toBe(pronouns.they);
 });
 
+const emojiPronounsConfig = {
+    description: 'Emojiself pronouns',
+    history: 'Emojiself pronouns are intended for online communication and not supposed to be pronounced',
+    morphemes: {
+        pronoun_subject: '#',
+        pronoun_object: '#',
+        possessive_determiner: '#\'s',
+        possessive_pronoun: '#\'s',
+        reflexive: '#self',
+    },
+    examples: ['💫', '💙'],
+};
+
 describe('when configured that emojiself pronouns are available', () => {
     beforeEach(() => {
-        config.pronouns.emoji = {
-            description: 'Emojiself pronouns',
-            history: 'Emojiself pronouns are intended for online communication and not supposed to be pronounced',
-            morphemes: {
-                pronoun_subject: '#',
-                pronoun_object: '#',
-                possessive_determiner: '#\'s',
-                possessive_pronoun: '#\'s',
-                reflexive: '#self',
-            },
-            examples: ['💫', '💙'],
-        };
+        config.pronouns.emoji = emojiPronounsConfig;
     });
 
     test('builds pronouns from emoji', () => {
@@ -85,20 +93,20 @@ describe('when configured that emojiself pronouns are available', () => {
     });
 });
 
-describe('when configured that null pronouns are available', () => {
-    const nullPronounsConfig: NullPronounsConfig = {
-        description: 'Avoiding gendered forms',
-        history: 'Some people prefer not using any pronouns',
-        morphemes: {
-            pronoun_subject: '#',
-            pronoun_object: '#',
-            possessive_determiner: '#\'s',
-            possessive_pronoun: '#\'s',
-            reflexive: '#self',
-        },
-        examples: [':S'],
-    };
+const nullPronounsConfig: NullPronounsConfig = {
+    description: 'Avoiding gendered forms',
+    history: 'Some people prefer not using any pronouns',
+    morphemes: {
+        pronoun_subject: '#',
+        pronoun_object: '#',
+        possessive_determiner: '#\'s',
+        possessive_pronoun: '#\'s',
+        reflexive: '#self',
+    },
+    examples: [':S'],
+};
 
+describe('when configured that null pronouns are available', () => {
     beforeEach(() => {
         config.pronouns.null = nullPronounsConfig;
     });
@@ -369,5 +377,106 @@ describe('builds interchangeable pronouns from ampersand', () => {
             '',
             false,
         ));
+    });
+});
+
+describe('building the short of a pronoun usage', () => {
+    const pronounGroups = [new PronounGroup('Binary forms', ['he', 'she'], null, 'normative')];
+    const pronounLibrary = new PronounLibrary(config, pronounGroups, pronouns);
+
+    test('of a canonical pronoun', () => {
+        const actual = buildPronounUsage(pronounLibrary, 'she', config, translator);
+        expect(actual).toEqual({ short: { options: ['she/her'], glue: ' or ' }, pronoun: pronouns.she });
+    });
+    test('of a generated pronoun in slash format', () => {
+        config.pronouns.honorifics = true;
+        config.pronouns.generator!.slashes = true;
+
+        const actual = buildPronounUsage(pronounLibrary, 'ae/aer/aer/aers/aerself', config, translator);
+        expect(actual).toEqual({ short: { options: ['ae/aer'], glue: ' or ' }, pronoun: generatedPronouns.aer(config) });
+    });
+    test('of interchangeable', () => {
+        const actual = buildPronounUsage(pronounLibrary, 'he&they', config, translator);
+        expect(actual).toMatchObject({ short: { options: ['he/him', 'they/them'], glue: ' or ' } });
+    });
+    test('of null pronoun', () => {
+        config.pronouns.null = nullPronounsConfig;
+
+        const actual = buildPronounUsage(pronounLibrary, ':A', config, translator);
+        expect(actual).toMatchObject({ short: { options: ['A/A\'s'], glue: ' or ' } });
+    });
+    describe('of null route without specific translation', () => {
+        beforeEach(() => {
+            config.pronouns.null = {
+                description: nullPronounsConfig.description,
+                history: nullPronounsConfig.history,
+                routes: ['avoiding', 'no-pronouns', 'null', 'pronounless', 'nullpronominal', 'nameself'],
+            };
+        });
+
+        test('without specific translation', () => {
+            const actual = buildPronounUsage(pronounLibrary, 'avoiding', config, translator);
+            expect(actual).toEqual({ short: { options: ['avoiding'] } });
+        });
+        test('with specific translation', () => {
+            translations.pronouns.null = {
+                short: {
+                    'no-pronouns': 'no pronouns',
+                },
+            };
+
+            const actual = buildPronounUsage(pronounLibrary, 'no-pronouns', config, translator);
+            expect(actual).toEqual({ short: { options: ['no pronouns'] } });
+        });
+    });
+    test('of emojiself', () => {
+        config.pronouns.emoji = emojiPronounsConfig;
+
+        const actual = buildPronounUsage(pronounLibrary, '💫', config, translator);
+        expect(actual).toMatchObject({ short: { options: ['💫/💫\'s'] } });
+    });
+    describe('of mirror pronouns', () => {
+        beforeEach(() => {
+            config.pronouns.mirror = {
+                route: 'mirror',
+                name: 'Mirror pronouns / Mirrorpronominal',
+                description: 'A person who uses mirror pronouns wants to be referred to with the same pronouns as the person talking.',
+                example: [
+                    'Person A uses mirror pronouns.',
+                    'Person B uses {/she=she/her}, so when she talks about person A, she uses “she/her” to refer to her.',
+                    'Person C uses {/ze=ze/hir} interchangeably with {/fae=fæ/fær}, so when ze talks about person A, fæ uses either ze/hir or fæ/fær to refer to fær.',
+                ],
+            };
+        });
+
+        test('without specific translation', () => {
+            const actual = buildPronounUsage(pronounLibrary, 'mirror', config, translator);
+            expect(actual).toEqual({ short: { options: ['mirror'] } });
+        });
+        test('with specific translation', () => {
+            translations.pronouns.mirror = {
+                short: 'mirror pronouns',
+            };
+            const actual = buildPronounUsage(pronounLibrary, 'mirror', config, translator);
+            expect(actual).toEqual({ short: { options: ['mirror pronouns'] } });
+        });
+    });
+    test('of any route', () => {
+        const actual = buildPronounUsage(pronounLibrary, 'any', config, translator);
+        expect(actual).toEqual({ short: { options: ['any'] } });
+    });
+    test('of any group without specific translation', () => {
+        const actual = buildPronounUsage(pronounLibrary, 'any:normative', config, translator);
+        expect(actual).toEqual({ short: { options: ['any normative'] } });
+    });
+    test('of any group with specific translation', () => {
+        translations.pronouns.any.group = {
+            normative: {
+                short: 'both binaries',
+            },
+        };
+
+        const actual = buildPronounUsage(pronounLibrary, 'any:normative', config, translator);
+        expect(actual).toEqual({ short: { options: ['both binaries'] } });
     });
 });

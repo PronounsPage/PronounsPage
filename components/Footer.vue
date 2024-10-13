@@ -121,13 +121,13 @@
                     </p>
                     <ul class="list-unstyled mb-4">
                         <li class="mb-2">
-                            <nuxt-link :to="`/${config.user.termsRoute}`">
+                            <nuxt-link :to="{ name: 'terms' }">
                                 <Icon v="gavel" />
                                 <T>terms.header</T>
                             </nuxt-link>
                         </li>
                         <li class="mb-2">
-                            <nuxt-link :to="`/${config.user.privacyRoute}`">
+                            <nuxt-link :to="{ name: 'privacy' }">
                                 <Icon v="user-secret" />
                                 <T>privacy.header</T>
                             </nuxt-link>

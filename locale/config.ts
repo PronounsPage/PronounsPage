@@ -219,7 +219,10 @@ export type NullPronounsConfig = {
      * examples for null pronouns, typically names or initials prefixed with `:`
      */
     examples: string[];
-} | Record<string, never>);
+} | {
+    morphemes?: never;
+    examples?: never;
+});
 
 interface NullPronounsIdea {
     /**

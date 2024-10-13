@@ -97,8 +97,8 @@ export default defineComponent({
             return `day day-event day-event-${maxLevel}`;
         },
         getDayFlag(d: Day): string | null {
-            for (const event of (this.year.eventsByDate[d.toString()] || []).filter((e) => e.level === EventLevel.Day && e.flag)) {
-                return `/flags/${event.flag}.png`;
+            for (const event of (this.year.eventsByDate[d.toString()] || []).filter((e) => e.level === EventLevel.Day && e.display.type === 'flag')) {
+                return `/flags/${event.display.name}.png`;
             }
             return null;
         },
