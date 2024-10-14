@@ -6,10 +6,8 @@
 </template>
 
 <script>
-import DateLocal from '../data/calendar/DateLocal.vue';
-
 export default {
-    components: { DateLocal },
+    components: { DateLocal: useLocaleComponent('calendar', 'DateLocal') },
     props: {
         day: { required: true },
         inline: { type: Boolean },
