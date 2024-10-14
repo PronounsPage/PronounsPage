@@ -56,28 +56,6 @@
                     <h3>Język neutralny płciowo</h3>
                     <ul>
                         <li>
-                            <nuxt-link to="/onx">
-                                <strong>Formy z iksem</strong>
-                            </nuxt-link>
-                            <br>
-                            <small>
-                                („chciałxbyś”, „przyszłxś”, „samx”, „miłx”…)
-                                <br>
-                                przy zwrotach do osób osób, których płci nie znamy
-                            </small>
-                        </li>
-                        <li>
-                            <nuxt-link to="/ona/ich">
-                                <strong>Mnogi rodzaj neutralny</strong>
-                            </nuxt-link>
-                            <br>
-                            <small>
-                                („zrobiłośmy”, „powiedziałoście”, „miłe”…)
-                                <br>
-                                w przypadku grup, niezależnie od płci osób
-                            </small>
-                        </li>
-                        <li>
                             <nuxt-link to="/osobatywy">
                                 <strong>Osobatywy</strong>
                             </nuxt-link>
@@ -87,18 +65,22 @@
                             </small>
                         </li>
                         <li>
-                            <nuxt-link to="/ktosio">
-                                <strong>Inne neutralne zaimki</strong>
-                            </nuxt-link>
-                            <br>
-                            <small>
-                                („ktosio”, „nikto”…)
-                            </small>
-                        </li>
-                        <li>
                             <nuxt-link to="/unikanie">
                                 <strong>Unikanie form nacechowanych płciowo</strong>
                             </nuxt-link>
+                        </li>
+                        <li>
+                            <nuxt-link to="/onx">
+                                <strong>Formy z iksem</strong>
+                            </nuxt-link>
+                            <br>
+                            <small>
+                                („chciałxbyś”, „przyszłxś”, „samx”, „miłx”…)
+                                <br>
+                                przy zwrotach do osób osób, których płci nie znamy
+                                <br>
+                                (na hasła, plakaty itp., natomiast niezbyt do długich tekstów)
+                            </small>
                         </li>
                     </ul>
                 </div>
