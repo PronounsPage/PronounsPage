@@ -493,8 +493,6 @@ export class Pronoun {
             options.add(nameOption);
         }
 
-        console.log(options)
-
         return [...options];
     }
 
