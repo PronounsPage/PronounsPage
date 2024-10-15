@@ -260,10 +260,21 @@ export const buildPronounUsage = (
     config: Config,
     translator: Translator,
 ): PronounUsage | null => {
-    if (!path.startsWith(':') && config.locale !== 'tok') {
-        path = path.toLowerCase();
+    let pronoun = buildPronounUsageInternal(pronounLibrary, path, config, translator);
+
+    if (!pronoun && !path.startsWith(':') && config.locale !== 'tok') {
+        pronoun = buildPronounUsageInternal(pronounLibrary, path.toLowerCase(), config, translator);
     }
 
+    return pronoun;
+};
+
+const buildPronounUsageInternal = (
+    pronounLibrary: PronounLibrary,
+    path: string,
+    config: Config,
+    translator: Translator,
+): PronounUsage | null => {
     if (config.pronouns.null && config.pronouns.null.routes?.includes(path)) {
         const specificTranslationKey = `pronouns.null.short.${path}`;
         const short = translator.has(specificTranslationKey) ? translator.translate(specificTranslationKey) : path;
