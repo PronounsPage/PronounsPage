@@ -756,6 +756,7 @@ profile:
                 السنوية للعلاقات وما إلى ذلك.
         customEvents:
             header: 'الأحداث الشخصية'
+            comment: 'التعليق (اختياري)'
             validation:
                 missingName: 'اسم الحدث مطلوب'
                 missingDate: 'التاريخ مطلوب'

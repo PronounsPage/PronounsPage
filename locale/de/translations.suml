@@ -860,7 +860,7 @@ profile:
             header: 'Persönliche Ereignisse'
             disclaimer: 'Dieses Ereignis ist ein persönliches Ereignis, welches von der Person dieser Visitenkarte erstellt wurde'
             name: 'Ereignisname (z.B. „HRT begonnen“)'
-            note: 'Notiz (nicht veröffentlicht)'
+            comment: 'Kommentar (optional)'
             validation:
                 missingName: 'Ereignisname ist erforderlich'
                 missingDate: 'Datum ist erforderlich'

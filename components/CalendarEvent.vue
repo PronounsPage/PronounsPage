@@ -33,6 +33,7 @@
         <Icon v="calendar-plus" />
     </a>
     <small v-if="event.localCalendar">({{ event.localCalendar }})</small>
+    <small v-if="event.comment" class="text-muted">{{ event.comment }}</small>
     <a v-if="addButton" href="#" class="text-success" @click.prevent="$emit('add', eventName)">
         <Icon v="plus-circle" hover />
     </a>

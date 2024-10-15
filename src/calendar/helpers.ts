@@ -86,6 +86,7 @@ export class Event {
     localCalendar: string | null;
     yearCondition: ((year: number) => boolean) | null;
     daysMemoise?: Record<number, Day[]>;
+    comment: string | null;
 
     constructor(
         name: string,
@@ -97,6 +98,7 @@ export class Event {
         timeDescription: string | null = null,
         localCalendar: string | null = null,
         yearCondition: ((year: number) => boolean) | null = null,
+        comment: string | null = null,
     ) {
         this.name = name;
         if (typeof display === 'string') {
@@ -114,6 +116,7 @@ export class Event {
         this.localCalendar = localCalendar;
         this.yearCondition = yearCondition;
         this.daysMemoise = {};
+        this.comment = comment;
     }
 
     getDays(year: number): Day[] {
@@ -206,6 +209,11 @@ export class Event {
             customSettings.month,
             day(customSettings.day),
             EventLevel.CustomDay,
+            [],
+            null,
+            null,
+            null,
+            customSettings.comment,
         );
     }
 }
