@@ -90,6 +90,11 @@ export default defineComponent({
     },
     mounted() {
         for (const tz of Intl.supportedValuesOf('timeZone')) {
+            if (!tz.includes('/')) {
+                // some browsers (Firefox) include timezones like "UTC" or "MST7MDT", while others (Chrome) don't
+                // we assume a <continent>/<city> format, so we skip these
+                continue;
+            }
             this.timezones[tz] = this.timezoneDisplayName(tz);
         }
     },
