@@ -110,6 +110,10 @@ export function listMissingTranslations(
             return false;
         }
 
+        if (!config.pronouns.ask && keyMatches('pronouns.ask.')) {
+            return false;
+        }
+
         // locale specific flags
         const match = k.match(localeSpecificFlagAlt);
         if (match && match[1] !== config.locale) {

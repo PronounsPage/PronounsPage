@@ -27,10 +27,10 @@
                         <p class="h5">
                             <Spelling :text="group.name" />
                         </p>
-                        <div v-if="group.description" class="small my-1">
+                        <p v-if="group.description" class="small my-1">
                             <Icon v="info-circle" />
                             <LinkedText :text="group.description" />
-                        </div>
+                        </p>
                         <SimplePronounList :pronouns="groupPronouns" />
                     </li>
                 </template>
@@ -163,10 +163,10 @@
                     <p class="h5">
                         <Spelling :text="config.pronouns.multiple.name" />
                     </p>
-                    <div v-if="config.pronouns.multiple.description" class="small my-1">
+                    <p v-if="config.pronouns.multiple.description" class="small my-1">
                         <Icon v="info-circle" />
-                        <em><Spelling :text="config.pronouns.multiple.description" /></em>
-                    </div>
+                        <LinkedText :text="config.pronouns.multiple.description" />
+                    </p>
                     <SimplePronounList :pronouns="config.pronouns.multiple.examples" class="mb-3" />
                     <a v-if="!customiseMultiple" href="#" class="btn btn-outline-primary w-100" @click.prevent="customiseMultiple = true">
                         <Icon v="sliders-h-square" />
@@ -203,10 +203,10 @@
                         <LinkedText :text="config.pronouns.null.description" />
                         <NormativeBadge />
                     </p>
-                    <div v-if="config.pronouns.null.history" class="small my-1">
+                    <p v-if="config.pronouns.null.history" class="small my-1">
                         <Icon v="info-circle" />
                         <LinkedText :text="config.pronouns.null.history" />
-                    </div>
+                    </p>
                     <SimplePronounList :pronouns="config.pronouns.null.examples ?? []" class="mb-3" />
                     <button
                         v-if="!customiseNullPronouns"
@@ -290,10 +290,10 @@
                             <LinkedText :text="config.pronouns.mirror.name" />
                         </nuxt-link>
                     </p>
-                    <div v-if="config.pronouns.mirror.description" class="small my-1">
+                    <p v-if="config.pronouns.mirror.description" class="small my-1">
                         <Icon v="info-circle" />
                         <LinkedText :text="config.pronouns.mirror.description" />
-                    </div>
+                    </p>
                 </li>
                 <li v-if="config.pronouns.any" class="list-group-item">
                     <p class="h5">
@@ -301,7 +301,8 @@
                             <T>pronouns.any.header</T>
                         </nuxt-link>
                     </p>
-                    <p>
+                    <p class="small my-1">
+                        <Icon v="info-circle" />
                         <T>pronouns.any.description</T>
                     </p>
                     <ul v-if="Object.keys(pronounLibrary.byKey()).length" class="small">
@@ -316,6 +317,20 @@
                             </nuxt-link>
                         </li>
                     </ul>
+                </li>
+                <li v-if="config.pronouns.ask" class="list-group-item">
+                    <p class="h5">
+                        <template v-for="(variant, i) in config.pronouns.ask.routes" :key="variant">
+                            {{ i === 0 ? '' : ' / ' }}
+                            <nuxt-link :to="{ name: `pronouns-${variant}` }">
+                                <T>pronouns.ask.header.{{ variant }}</T>
+                            </nuxt-link>
+                        </template>
+                    </p>
+                    <p class="small my-1">
+                        <Icon v="info-circle" />
+                        <T>pronouns.ask.description</T>
+                    </p>
                 </li>
             </ul>
         </section>

@@ -11,6 +11,7 @@ import routerOptions from '../../app/router.options.ts';
 import { loadSumlFromBase } from '../../server/loader.ts';
 import allLocales from '../../locale/locales.ts';
 import { deepGet, deepListKeys } from '../../src/helpers.ts';
+import type { Config } from '~/locale/config.ts';
 import type { Translations } from '../../locale/translations.ts';
 
 const baseTranslations = loadSumlFromBase('locale/_base/translations') as Translations;
@@ -98,7 +99,7 @@ mockNuxtImport('useConfig', () => useConfigMock);
 const pathRegex = /\{(\/[^}]+?)(?:#[^}]+)?=[^}]+\}/g;
 
 describe.each(allLocales)('translations for $code', ({ code, published }) => {
-    const config = loadSumlFromBase(`locale/${code}/config`);
+    const config = loadSumlFromBase(`locale/${code}/config`) as Config;
     const translations = loadSumlFromBase(`locale/${code}/translations`) as Translations;
 
     beforeAll(() => {
@@ -145,6 +146,17 @@ describe.each(allLocales)('translations for $code', ({ code, published }) => {
             for (const match of translation.matchAll(pathRegex)) {
                 expect(match[1]).toBeValidPath(paths, key);
             }
+        }
+    });
+
+    test('pronouns.ask.header contains translations for every config.pronouns.ask.routes', () => {
+        if (config.pronouns.ask) {
+            expect(Object.keys(deepGet(translations, 'pronouns.ask.header') ?? {})).toEqual(config.pronouns.ask.routes);
+        }
+    });
+    test('pronouns.ask.short contains translations for every config.pronouns.ask.routes', () => {
+        if (config.pronouns.ask) {
+            expect(Object.keys(deepGet(translations, 'pronouns.ask.short') ?? {})).toEqual(config.pronouns.ask.routes);
         }
     });
 });

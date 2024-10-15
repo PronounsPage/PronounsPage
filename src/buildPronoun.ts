@@ -297,6 +297,10 @@ const buildPronounUsageInternal = (
             }
         }
     }
+    if (config.pronouns.ask && config.pronouns.ask.routes.includes(path)) {
+        const short = translator.translate(`pronouns.ask.short.${path}`);
+        return { short: { options: [short] } };
+    }
 
     const pronoun = buildPronoun(pronounLibrary.pronouns, path, config, translator);
     if (pronoun) {

@@ -20,10 +20,10 @@ const pronouns = computed(() => {
                 <p class="h5">
                     <Spelling :text="pronounGroup.group.name" />
                 </p>
-                <div v-if="pronounGroup.group.description" class="small my-1">
+                <p v-if="pronounGroup.group.description" class="small my-1">
                     <Icon v="info-circle" />
-                    <em><LinkedText :text="pronounGroup.group.description" /></em>
-                </div>
+                    <LinkedText :text="pronounGroup.group.description" />
+                </p>
                 <ul class="list-unstyled">
                     <SimplePronounList :pronouns="pronouns" />
                 </ul>

@@ -119,6 +119,11 @@ export interface PronounsConfig {
      */
     mirror?: MirrorPronounsConfig | false;
     /**
+     * whether asking for pronouns are explained.
+     * `false` or absent means that explanation is disabled
+     */
+    ask?: AskPronounsConfig | false;
+    /**
      * group name for pronouns which have no assigned group (translated)
      */
     others?: string;
@@ -281,6 +286,13 @@ interface MirrorPronounsConfig {
      * example for mirror pronoun usage, typically a short story with several persons
      */
     example: string[];
+}
+
+interface AskPronounsConfig {
+    /**
+     * route paths for ask pronouns usage (translated)
+     */
+    routes: string[];
 }
 
 interface PronounsSentenceConfig {

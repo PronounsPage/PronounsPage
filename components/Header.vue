@@ -288,6 +288,11 @@ export default defineComponent({
                     if (this.config.pronouns.mirror) {
                         extra.push(`${prefix}/${this.config.pronouns.mirror.route}`);
                     }
+                    if (this.config.pronouns.ask) {
+                        for (const route of this.config.pronouns.ask.routes) {
+                            extra.push(`pronouns-${route}`);
+                        }
+                    }
                 }
                 links.push({
                     name: 'pronouns',
