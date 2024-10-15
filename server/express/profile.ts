@@ -750,7 +750,7 @@ router.post('/profile/save', handleErrorAsync(async (req, res) => {
             }) };
     });
     const sensitive = profile.sensitive.filter((x) => !!x).map((x) => x.substring(0, 64));
-    const timezone = profile.timezone
+    const timezone = profile.timezone && profile.timezone.tz && profile.timezone.area && profile.timezone.loc
         ? {
             tz: profile.timezone.tz,
             area: profile.timezone.area,

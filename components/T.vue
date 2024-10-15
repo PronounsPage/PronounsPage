@@ -30,16 +30,14 @@ export default {
             translationsCookie,
         };
     },
-    data() {
-        return {
-            key: (this.$slots.default()[0].children || '').trim(),
-        };
-    },
     computed: {
         ...mapState(useMainStore, [
             'translationMode',
             'translationChanges',
         ]),
+        key() {
+            return (this.$slots.default()[0].children || '').trim();
+        },
         modified() {
             return this.translationMode && this.translationChanges.hasOwnProperty(this.key);
         },

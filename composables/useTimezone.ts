@@ -62,7 +62,7 @@ export default () => {
         };
     };
     const timezoneDisplayName = (timezone: string): string => {
-        return timezoneOverrides[timezone] || timezone;
+        return (timezoneOverrides[timezone] || timezone).replaceAll('_', ' ');
     };
     return {
         detectBrowserTimezone,
