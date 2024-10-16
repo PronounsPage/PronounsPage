@@ -32,7 +32,7 @@ const config = useConfig();
 
             <AdPlaceholder :phkey="['content-0', 'content-mobile-0']" />
 
-            <PronounsIndex />
+            <PronounsIndex examples />
         </section>
 
         <AdPlaceholder :phkey="['content-1', 'content-mobile-1']" />

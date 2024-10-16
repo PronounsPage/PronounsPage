@@ -35,22 +35,18 @@ const visiblePronouns = computed(() => {
         })
         .filter((entry) => entry !== undefined);
 });
-
-const addSlash = (link: string): string => {
-    return link + (['*', '\''].includes(link.substring(link.length - 1)) ? '/' : '');
-};
 </script>
 
 <template>
     <ul>
         <li v-for="pronoun in visiblePronouns" :key="pronoun.path">
-            <nuxt-link :to="addSlash(`${config.pronouns.prefix || ''}/${pronoun.path}`)">
+            <PronounsIndexLink :path="pronoun.path">
                 <strong><Spelling :text="pronoun.short" /></strong><small v-if="pronoun.smallForm">/<Spelling :text="pronoun.smallForm" /></small>
                 <template v-if="pronoun.description">
                     –
                     <small><Spelling :text="pronoun.description as string" /></small>
                 </template>
-            </nuxt-link>
+            </PronounsIndexLink>
             <NormativeBadge v-if="pronoun.normative" />
         </li>
     </ul>

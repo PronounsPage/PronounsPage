@@ -2,6 +2,10 @@
 import { headerForVariant } from '~/src/buildPronoun.ts';
 import { pronounLibrary } from '~/src/data.ts';
 
+defineProps<{
+    examples?: boolean;
+}>();
+
 const config = useConfig();
 </script>
 
@@ -36,16 +40,16 @@ const config = useConfig();
                 <Icon v="info-circle" />
                 <LinkedText :text="config.pronouns.multiple.description" />
             </p>
-            <SimplePronounList :pronouns="config.pronouns.multiple.examples" class="mb-3" />
+            <SimplePronounList v-if="examples" :pronouns="config.pronouns.multiple.examples" class="mb-3" />
             <PronounsMultipleGenerator />
         </li>
         <li v-if="config.pronouns.null !== false" id="nameself" class="list-group-item">
             <p class="h5">
                 <template v-for="(variant, i) in config.pronouns.null.routes" :key="variant">
                     {{ i === 0 ? '' : ' / ' }}
-                    <nuxt-link :to="{ name: `pronouns-${variant}` }">
+                    <PronounsIndexLink :path="variant">
                         <Spelling :text="headerForVariant('null', variant, $translator)" />
-                    </nuxt-link>
+                    </PronounsIndexLink>
                 </template>
                 <NormativeBadge />
             </p>
@@ -53,7 +57,7 @@ const config = useConfig();
                 <Icon v="info-circle" />
                 <T>pronouns.null.description</T>
             </p>
-            <SimplePronounList :pronouns="config.pronouns.null.examples ?? []" class="mb-3" />
+            <SimplePronounList v-if="examples" :pronouns="config.pronouns.null.examples ?? []" class="mb-3" />
             <PronounsNullGenerator />
         </li>
         <li v-if="config.pronouns.emoji !== false" class="list-group-item">
@@ -64,14 +68,14 @@ const config = useConfig();
                 <Icon v="info-circle" />
                 <LinkedText :text="config.pronouns.emoji.history" />
             </div>
-            <SimplePronounList :pronouns="config.pronouns.emoji.examples" class="mb-3" />
+            <SimplePronounList v-if="examples" :pronouns="config.pronouns.emoji.examples" class="mb-3" />
             <PronounsEmojiGenerator />
         </li>
         <li v-if="config.pronouns.mirror" id="mirror" class="list-group-item">
             <p class="h5">
-                <nuxt-link :to="{ name: 'pronouns-mirror' }">
+                <PronounsIndexLink :path="config.pronouns.mirror.route">
                     <LinkedText :text="config.pronouns.mirror.name" />
-                </nuxt-link>
+                </PronounsIndexLink>
             </p>
             <p v-if="config.pronouns.mirror.description" class="small my-1">
                 <Icon v="info-circle" />
@@ -80,9 +84,9 @@ const config = useConfig();
         </li>
         <li v-if="config.pronouns.any" class="list-group-item">
             <p class="h5">
-                <nuxt-link :to="{ name: 'pronouns-any' }">
+                <PronounsIndexLink :path="config.pronouns.any">
                     <T>pronouns.any.header</T>
-                </nuxt-link>
+                </PronounsIndexLink>
             </p>
             <p class="small my-1">
                 <Icon v="info-circle" />
@@ -90,14 +94,14 @@ const config = useConfig();
             </p>
             <ul v-if="Object.keys(pronounLibrary.byKey()).length" class="small">
                 <li>
-                    <nuxt-link :to="{ name: 'pronouns-any' }">
+                    <PronounsIndexLink :path="config.pronouns.any">
                         <T>pronouns.any.short</T>
-                    </nuxt-link>
+                    </PronounsIndexLink>
                 </li>
                 <li v-for="(merged, key) in pronounLibrary.byKey()" :key="key">
-                    <nuxt-link :to="{ name: 'pronouns-any-group', params: { group: key } }">
+                    <PronounsIndexLink :path="`${config.pronouns.any}:${key}`">
                         <Spelling :text="merged.short($translator)" />
-                    </nuxt-link>
+                    </PronounsIndexLink>
                 </li>
             </ul>
         </li>
@@ -105,9 +109,9 @@ const config = useConfig();
             <p class="h5">
                 <template v-for="(variant, i) in config.pronouns.ask.routes" :key="variant">
                     {{ i === 0 ? '' : ' / ' }}
-                    <nuxt-link :to="{ name: `pronouns-${variant}` }">
+                    <PronounsIndexLink :path="variant">
                         <Spelling :text="headerForVariant('ask', variant, $translator)" />
-                    </nuxt-link>
+                    </PronounsIndexLink>
                 </template>
             </p>
             <p class="small my-1">

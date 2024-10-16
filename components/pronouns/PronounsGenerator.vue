@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { addSlash } from '~/src/helpers.ts';
+import { addPronounInjectionKey } from '~/src/injectionKeys.ts';
 
 const props = defineProps<{
     type: 'generator' | 'alt' | 'null' | 'emoji';
@@ -7,6 +8,8 @@ const props = defineProps<{
     disclaimer?: boolean;
     initiallyOpen?: boolean;
 }>();
+
+const addPronoun = inject(addPronounInjectionKey, undefined);
 
 const runtimeConfig = useRuntimeConfig();
 const config = useConfig();
@@ -39,8 +42,18 @@ const link = computed((): string | null => {
         <div class="card-body">
             <slot></slot>
         </div>
-        <div v-if="link" class="card-footer">
-            <LinkInput :link="link" />
+        <div v-if="path" class="card-footer">
+            <LinkInput v-if="addPronoun === undefined" :link="link" />
+            <div v-else class="input-group my-2">
+                <input class="form-control" readonly :value="path">
+                <button
+                    type="button"
+                    class="btn btn-outline-success"
+                    @click="addPronoun(path)"
+                >
+                    <Icon v="plus-circle" />
+                </button>
+            </div>
             <div v-if="disclaimer && (config.pronouns.generator?.disclaimer ?? true)" class="alert alert-warning">
                 <Icon v="exclamation-triangle" />
                 <T>pronouns.generated</T>
