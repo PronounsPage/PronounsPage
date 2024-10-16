@@ -17,10 +17,7 @@ pronouns:
         name: 'Interchangeable forms'
         description: 'Many nonbinary people use more than one form interchangeably and are fine with being called either of them.'
         examples: ['ער&זי', 'זי&זיי', 'ער&זיי']
-    null:
-        description: 'No pronouns / null pronouns / pronounless / nameself'
-        history: 'Some people prefer not using any pronouns, instead being referred by name, initial, or by omitting pronouns with passive voice, see: {https://web.archive.org/web/20230326021305/https://www.lgbtqia.wiki/wiki/Nullpronominal=nullpronominal}.'
-        examples: [':Andrea', ':S']
+    null: false
     emoji: false
     others: 'Other pronouns'
 
