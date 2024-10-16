@@ -21,7 +21,6 @@ definePageMeta({
 
 const { $translator: translator } = useNuxtApp();
 const route = useRoute();
-const router = useRouter();
 const config = useConfig();
 const groupKey = route.params.group as string;
 
@@ -43,24 +42,8 @@ useSimpleHead({
 }, translator);
 
 
-const comprehensive = computed({
-    get() {
-        return config.pronouns.comprehensive ? Object.hasOwn(route.query, config.pronouns.comprehensive) : false;
-    },
-    set(value) {
-        if (value === comprehensive.value || !config.pronouns.comprehensive) {
-            // prevent warning that $router.replace has no effect
-            return;
-        }
-        const query = structuredClone(route.query);
-        if (value) {
-            query[config.pronouns.comprehensive] = null;
-        } else {
-            delete query[config.pronouns.comprehensive];
-        }
-        router.replace({ query });
-    },
-});
+const comprehensive = useComprehensive();
+
 const pronounsChoice = computed(() => {
     if (!pronounGroups.length) {
         return Object.values(pronouns).filter((p) => !p.hidden);
