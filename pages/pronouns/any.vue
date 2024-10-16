@@ -3,7 +3,6 @@ import { ExampleCategory } from '~/src/classes.ts';
 import { examples, pronouns, pronounLibrary } from '~/src/data.ts';
 import type { Pronoun, MergedPronounGroup } from '~/src/classes.ts';
 
-
 definePageMeta({
     translatedPaths: (config) => {
         if (!config.pronouns.enabled || !config.pronouns.any) {
@@ -73,6 +72,16 @@ const pronounsChoice = computed(() => {
     }
     return Object.values(choice).filter((p) => !p.hidden);
 });
+
+const anyPronouns = computed(() => {
+    const anyPronouns = [config.pronouns.any];
+
+    for (const key of Object.keys(pronounLibrary.byKey())) {
+        anyPronouns.push(`${config.pronouns.any}:${key}`);
+    }
+
+    return anyPronouns;
+});
 </script>
 
 <template>
@@ -97,12 +106,6 @@ const pronounsChoice = computed(() => {
                             <Spelling :text="short" />
                         </strong>
                     </h2>
-                    <p class="h6 small text-center mb-0 mt-2">
-                        <em>
-                            <T>pronouns.any.description</T>
-                            (<T>pronouns.any.options</T>)
-                        </em>
-                    </p>
                 </div>
             </section>
 
@@ -124,6 +127,14 @@ const pronounsChoice = computed(() => {
                 </ul>
             </section>
 
+            <section>
+                <div class="alert alert-light">
+                    <Icon v="info-circle" />
+                    <T>pronouns.any.description</T>
+                    <em>(<T>pronouns.any.options</T>)</em>
+                </div>
+            </section>
+
             <PronounGroup
                 v-for="pronounGroup in pronounGroups"
                 :key="pronounGroup.group.name"
@@ -132,6 +143,8 @@ const pronounsChoice = computed(() => {
             />
 
             <AdPlaceholder :phkey="['content-0', 'content-mobile-0']" />
+
+            <PronounGroup :pronouns="anyPronouns" />
 
             <section>
                 <Share :title="`${$t('pronouns.intro')}: ${$t('pronouns.any.short')}`" />
