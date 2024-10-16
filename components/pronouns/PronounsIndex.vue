@@ -27,7 +27,8 @@ const config = useConfig();
             <p class="h5">
                 <T>home.generator.header</T>
             </p>
-            <p>
+            <p class="small my-1">
+                <Icon v="info-circle" />
                 <T>home.generator.description</T>
             </p>
             <PronounsCustomGenerator />
