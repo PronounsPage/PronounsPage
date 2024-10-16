@@ -80,38 +80,7 @@
                         <LinkedText :text="config.pronouns.emoji.history" />
                     </div>
                     <SimplePronounList :pronouns="config.pronouns.emoji.examples" class="mb-3" />
-                    <button
-                        v-if="!customiseEmojiPronouns"
-                        type="button"
-                        class="btn btn-outline-primary w-100"
-                        @click.prevent="customiseEmojiPronouns = true"
-                    >
-                        <Icon v="sliders-h-square" />
-                        <T>pronouns.emoji.button</T>
-                    </button>
-                    <div v-else class="card">
-                        <div class="card-header">
-                            <Icon v="sliders-h-square" />
-                            <T>pronouns.emoji.button</T><T>quotation.colon</T>
-                        </div>
-                        <div class="card-body">
-                            <div class="form-group">
-                                <label for="emojiPronounsBase"><T>pronouns.emoji.base</T></label>
-                                <input
-                                    id="emojiPronounsBase"
-                                    v-model="emojiPronounsBase"
-                                    class="form-control"
-                                >
-                            </div>
-                        </div>
-                        <div v-if="emojiPronounsLink" class="card-footer">
-                            <LinkInput :link="emojiPronounsLink" />
-                            <div v-if="config.pronouns.generator.disclaimer ?? true" class="alert alert-warning">
-                                <Icon v="exclamation-triangle" />
-                                <T>pronouns.generated</T>
-                            </div>
-                        </div>
-                    </div>
+                    <PronounsEmojiGenerator />
                 </li>
                 <li v-if="config.pronouns.mirror" id="mirror" class="list-group-item">
                     <p class="h5">
@@ -179,10 +148,9 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, ref } from 'vue';
+import { defineComponent } from 'vue';
 import { pronounLibrary } from '~/src/data.ts';
 import { headerForVariant } from '~/src/buildPronoun.ts';
-import { isEmoji } from '~/src/helpers.ts';
 import { mapState } from 'pinia';
 import Suggested from '~/data/pronouns/Suggested.vue';
 import useConfig from '~/composables/useConfig.ts';
@@ -201,21 +169,12 @@ export default defineComponent({
             config,
 
             pronounLibrary,
-
-            customiseEmojiPronouns: false,
-            emojiPronounsBase: ref(''),
         };
     },
     computed: {
         ...mapState(useMainStore, [
             'user',
         ]),
-        emojiPronounsLink(): string | null {
-            if (!isEmoji(this.emojiPronounsBase)) {
-                return null;
-            }
-            return `${this.$config.public.baseUrl + (this.config.pronouns.prefix || '')}/${this.emojiPronounsBase}`;
-        },
     },
     methods: {
         headerForVariant,
