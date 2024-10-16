@@ -30,19 +30,49 @@ useSimpleHead({
 </script>
 
 <template>
-    <Page v-if="config.pronouns.enabled && config.pronouns.null">
+    <Page v-if="config.pronouns.enabled && config.pronouns.null && config.pronouns.null.routes">
         <h2>
-            {{ clearLinkedText(config.pronouns.null.description) }}
+            <Icon v="tag" />
+            <T>pronouns.intro</T><T>quotation.colon</T>
         </h2>
 
-        <p>
-            <LinkedText :text="config.pronouns.null.history" />
-        </p>
+        <section>
+            <div class="alert alert-primary">
+                <h2 class="text-center mb-0">
+                    <strong>
+                        {{ clearLinkedText(config.pronouns.null.description) }}
+                    </strong>
+                </h2>
+            </div>
+        </section>
+
+        <section>
+            <div class="alert alert-light">
+                <Icon v="info-circle" />
+                <LinkedText :text="config.pronouns.null.history" />
+            </div>
+        </section>
 
         <AdPlaceholder :phkey="['content-0', 'content-mobile-0']" />
 
         <Avoiding />
 
+        <PronounGroup :pronouns="config.pronouns.null.routes" />
+
+        <section>
+            <Share :title="`${$t('pronouns.intro')}: ${clearLinkedText(config.pronouns.null.description)}`" />
+        </section>
+
         <AdPlaceholder :phkey="['content-1', 'content-mobile-1']" />
+
+        <Separator icon="info" />
+        <section class="mb-0">
+            <h2 class="h4">
+                <Icon v="info-circle" />
+                <T>home.whatisit</T>
+            </h2>
+            <T>home.about</T>
+            <Homepage align="center" />
+        </section>
     </Page>
 </template>
