@@ -17,11 +17,6 @@ pronouns:
         description: 'Muchas personas no binarias usan más de una forma intercambiablemente y se sienten cómodas con cualquiera de las opciones.'
         examples: ['él&ella', 'él&elle', 'ella&elle']
     null:
-        description: >
-            {/evitar=Evitar formas de género}
-        history: >
-            Algunas personas prefieren no usar pronombres, sino ser referidas por su nombre, por su inicial,
-            omitir oraciones en voz activa o reestructurar la frase.
         routes: ['evitar']
         ideas:
             -

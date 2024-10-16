@@ -1,21 +1,21 @@
 <script setup lang="ts">
 import { useNuxtApp } from 'nuxt/app';
-import { clearLinkedText } from '~/src/helpers.ts';
 import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
+import { shortForVariant } from '~/src/buildPronoun.ts';
 
 definePageMeta({
     translatedPaths: (config) => {
         if (!config.pronouns.enabled || !config.pronouns.null || !config.pronouns.null.routes) {
             return [];
         }
-        const nullPaths = config.pronouns.null.routes.map((route) => `/${encodeURIComponent(route)}`);
-        return withPronounPrefixes(config, nullPaths);
+        return withPronounPrefixesWithVariant(config, config.pronouns.null.routes);
     },
 });
 
 const { $translator: translator } = useNuxtApp();
 const route = useRoute();
+const variant = route.meta.variant as string;
 const config = useConfig();
 
 if (!config.pronouns.enabled || !config.pronouns.null) {
@@ -23,8 +23,8 @@ if (!config.pronouns.enabled || !config.pronouns.null) {
 }
 
 useSimpleHead({
-    title: config.pronouns.null.description,
-    description: config.pronouns.null.history,
+    title: `${translator.translate('pronouns.intro')}: ${shortForVariant('null', variant, translator)}`,
+    description: translator.translate('pronouns.null.description'),
     banner: `api/banner${route.path.replace(/\/$/, '')}.png`,
 }, translator);
 </script>
@@ -40,7 +40,7 @@ useSimpleHead({
             <div class="alert alert-primary">
                 <h2 class="text-center mb-0">
                     <strong>
-                        {{ clearLinkedText(config.pronouns.null.description) }}
+                        <Spelling :text="shortForVariant('null', variant, translator)" />
                     </strong>
                 </h2>
             </div>
@@ -49,7 +49,7 @@ useSimpleHead({
         <section>
             <div class="alert alert-light">
                 <Icon v="info-circle" />
-                <LinkedText :text="config.pronouns.null.history" />
+                <T>pronouns.null.description</T>
             </div>
         </section>
 
@@ -60,7 +60,7 @@ useSimpleHead({
         <PronounGroup :pronouns="config.pronouns.null.routes" />
 
         <section>
-            <Share :title="`${$t('pronouns.intro')}: ${clearLinkedText(config.pronouns.null.description)}`" />
+            <Share :title="`${$t('pronouns.intro')}: ${shortForVariant('null', variant, translator)}`" />
         </section>
 
         <AdPlaceholder :phkey="['content-1', 'content-mobile-1']" />

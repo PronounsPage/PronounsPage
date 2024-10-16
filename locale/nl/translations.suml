@@ -77,6 +77,14 @@ pronouns:
             vinden anderen het geen probleem om op wat voor manier dan ook aangesproken te worden
             - zolang de context duidelijk maakt wie hiermee wordt gerefereerd.
         options: 'bekijk de mogelijkheden [share]{/voornaamwoorden=hier}.'
+    null:
+        header:
+            geen-voornaamwoorden: 'Geen voornaamwoorden'
+        short:
+            geen-voornaamwoorden: 'geen voornaamwoorden'
+        description: >
+            Sommige mensen gebruiken liever geen enkel voornaamwoord, en worden liever aangesproken met
+            hun naam, initialen, of willen liever dat je voornaamwoorden ontwijkt door passieve zinnen te maken.
     others: 'Andere vormen'
     othersRaw: 'andere'
     or: 'of'

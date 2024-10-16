@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { shortForVariant } from '~/src/buildPronoun.ts';
+
 definePageMeta({
     translatedPaths: (config) => {
         if (!config.pronouns.enabled || !config.pronouns.ask) {
@@ -15,10 +17,10 @@ if (!config.pronouns.enabled || !config.pronouns.ask) {
 
 const { $translator: translator } = useNuxtApp();
 const route = useRoute();
-const variant = route.meta.variant;
+const variant = route.meta.variant as string;
 
 useSimpleHead({
-    title: `${translator.translate('pronouns.intro')}: ${translator.translate(`pronouns.ask.short.${variant}`)}`,
+    title: `${translator.translate('pronouns.intro')}: ${shortForVariant('ask', variant, translator)}`,
     description: translator.translate('pronouns.ask.description'),
     banner: `api/banner/${variant}.png`,
 }, translator);
@@ -34,7 +36,7 @@ useSimpleHead({
         <section>
             <div class="alert alert-primary">
                 <h2 class="text-center mb-0">
-                    <strong><T>pronouns.ask.short.{{ variant }}</T></strong>
+                    <strong><Spelling :text="shortForVariant('ask', variant, translator)" /></strong>
                 </h2>
             </div>
         </section>
@@ -63,7 +65,7 @@ useSimpleHead({
         <PronounGroup :pronouns="config.pronouns.ask.routes" />
 
         <section>
-            <Share :title="`${$t('pronouns.intro')}: ${$t(`pronouns.ask.short.${variant}`)}`" />
+            <Share :title="`${$t('pronouns.intro')}: ${shortForVariant('ask', variant, translator)}`" />
         </section>
 
         <Separator icon="info" />

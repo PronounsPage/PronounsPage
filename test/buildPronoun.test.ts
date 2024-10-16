@@ -94,8 +94,7 @@ describe('when configured that emojiself pronouns are available', () => {
 });
 
 const nullPronounsConfig: NullPronounsConfig = {
-    description: 'Avoiding gendered forms',
-    history: 'Some people prefer not using any pronouns',
+    routes: ['avoiding', 'no-pronouns', 'null', 'pronounless', 'nullpronominal', 'nameself'],
     morphemes: {
         pronoun_subject: '#',
         pronoun_object: '#',
@@ -109,14 +108,20 @@ const nullPronounsConfig: NullPronounsConfig = {
 describe('when configured that null pronouns are available', () => {
     beforeEach(() => {
         config.pronouns.null = nullPronounsConfig;
+        translations.pronouns.null = {
+            description: 'Some people prefer not using any pronouns',
+        };
     });
+
+    const expectedDescription = '{/avoiding=avoiding} / {/no-pronouns=no-pronouns} / {/null=null} / ' +
+        '{/pronounless=pronounless} / {/nullpronominal=nullpronominal} / {/nameself=nameself}';
 
     test('builds pronouns from name', () => {
         const actual = buildPronoun(pronouns, ':S', config, translator);
         expect(actual).toEqual(new Pronoun(
             config,
             'S',
-            'Avoiding gendered forms',
+            expectedDescription,
             false,
             {
                 pronoun_subject: 'S',
@@ -165,7 +170,7 @@ describe('when configured that null pronouns are available', () => {
             expect(actual).toEqual(new Pronoun(
                 config,
                 'S',
-                'Avoiding gendered forms',
+                expectedDescription,
                 false,
                 {
                     pronoun_subject: 'S',
@@ -407,11 +412,7 @@ describe('building the short of a pronoun usage', () => {
     });
     describe('of null route without specific translation', () => {
         beforeEach(() => {
-            config.pronouns.null = {
-                description: nullPronounsConfig.description,
-                history: nullPronounsConfig.history,
-                routes: ['avoiding', 'no-pronouns', 'null', 'pronounless', 'nullpronominal', 'nameself'],
-            };
+            config.pronouns.null = nullPronounsConfig;
         });
 
         test('without specific translation', () => {

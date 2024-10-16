@@ -22,19 +22,12 @@ pronouns:
             alternando fra queste.
         examples: ['lui&lei', 'lui&ləi', 'lei&ləi']
     null:
-        description: >
-            {/avoiding=Evitare sostantivi che siano “genderati”} / {/no-pronouns=Niente pronomi} / {/null=Nessun pronome} / {/nameself=Il proprio nome}
-        history: >
-            Alcune persone preferiscono non usare pronomi, preferiscono invece essere chiamate col proprio nome, l’iniziale,
-            omettendo pronomi con voce passiva o ristrutturando la frase.
-            Guarda: {https://twitter.com/lypomania/status/1290274971642544128=Guida di lypomania},
-            {https://lgbta.wikia.org/wiki/Nullpronominal=”Senza pronomi” su wiki LGBTQIA+}
+        routes: ['evitare', 'niente-pronomi', 'nessun-pronome', 'nome']
         morphemes:
             pronoun_n: '#'
             pronoun_d: 'a(d) #'
             pronoun_a: '#'
         examples: [':Di', ':Andrea']
-        routes: ['Evitare']
         ideas:
             -
                 header: 'Usare nomi o iniziali invece che i pronomi'

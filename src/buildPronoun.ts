@@ -3,7 +3,7 @@ import type { PronounLibrary, PronounUsage } from './classes.ts';
 import Compressor from './compressor.ts';
 import { buildDict, buildList, isEmoji, splitSlashes, unescapeControlSymbols } from './helpers.ts';
 import MORPHEMES from '../data/pronouns/morphemes.ts';
-import type { Config, NullPronounsConfig } from '../locale/config.ts';
+import type { Config } from '../locale/config.ts';
 import type { Translator } from './translator.ts';
 import type { PronounData, PronounGroupData } from '../locale/data.ts';
 
@@ -243,8 +243,13 @@ export const buildPronoun = (
 
     if (!pronoun && config.pronouns.null && config.pronouns.null.morphemes && path.startsWith(':') &&
         path.length <= NULL_PRONOUNS_MAXLENGTH + 1) {
-        const template = config.pronouns.null as NullPronounsConfig & { morphemes: Record<string, string> };
-        pronoun = buildPronounFromTemplate(config, path.substring(1), template);
+        pronoun = buildPronounFromTemplate(config, path.substring(1), {
+            description: config.pronouns.null.routes.map((variant) => {
+                return `{/${variant}=${headerForVariant('null', variant, translator)}}`;
+            }).join(' / '),
+            history: translator.translate('pronouns.null.description'),
+            morphemes: config.pronouns.null.morphemes,
+        });
     }
 
     if (!pronoun && config.pronouns.generator.slashes !== false) {
@@ -276,9 +281,7 @@ const buildPronounUsageInternal = (
     translator: Translator,
 ): PronounUsage | null => {
     if (config.pronouns.null && config.pronouns.null.routes?.includes(path)) {
-        const specificTranslationKey = `pronouns.null.short.${path}`;
-        const short = translator.has(specificTranslationKey) ? translator.translate(specificTranslationKey) : path;
-        return { short: { options: [short] } };
+        return { short: { options: [shortForVariant('null', path, translator)] } };
     }
     if (config.pronouns.mirror && config.pronouns.mirror.route === path) {
         const specificTranslationKey = 'pronouns.mirror.short';
@@ -298,8 +301,7 @@ const buildPronounUsageInternal = (
         }
     }
     if (config.pronouns.ask && config.pronouns.ask.routes.includes(path)) {
-        const short = translator.translate(`pronouns.ask.short.${path}`);
-        return { short: { options: [short] } };
+        return { short: { options: [shortForVariant('ask', path, translator)] } };
     }
 
     const pronoun = buildPronoun(pronounLibrary.pronouns, path, config, translator);
@@ -307,6 +309,16 @@ const buildPronounUsageInternal = (
         return { short: { options: pronoun.nameOptions(), glue: ` ${translator.translate('pronouns.or')} ` }, pronoun };
     }
     return null;
+};
+
+export const headerForVariant = (usage: 'null' | 'ask', variant: string, translator: Translator) => {
+    const specificTranslationKey = `pronouns.${usage}.header.${variant}`;
+    return translator.has(specificTranslationKey) ? translator.translate(specificTranslationKey) : variant;
+};
+
+export const shortForVariant = (usage: 'null' | 'ask', variant: string, translator: Translator) => {
+    const specificTranslationKey = `pronouns.${usage}.short.${variant}`;
+    return translator.has(specificTranslationKey) ? translator.translate(specificTranslationKey) : variant;
 };
 
 export const parsePronouns = (

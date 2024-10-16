@@ -20,16 +20,11 @@ pronouns:
             Một vài người lại muốn người khác dùng đan xen các danh xưng khi đang nói về họ.
         examples: ['anh&cô', 'anh&họ', 'cô&họ']
     null:
-        description: >
-            {/tránh=Tránh các từ chỉ giới tính} / {/bỏ-danh-xưng=không dùng danh xưng} / {/tên=danh xưng là tên}
-        history: >
-            Có người không muốn dùng bất cứ danh xưng nào, thay vào đó là tên, tên viết tắt/kí hiệu,
-            việc lược bỏ danh xưng bằng cấu trúc câu bị động, hoặc thay đổi cấu trúc câu nói.
+        routes: ['tránh', 'bỏ-danh-xưng', 'tên']
         morphemes:
             3rd_person: '#'
             2nd_person: '#'
         examples: [':Vanh', ':A']
-        routes: ['tránh', 'bỏ-danh-xưng', 'tên']
         ideas:
             -
                 header: 'Dùng tên hoặc kí hiệu thay cho danh xưng'

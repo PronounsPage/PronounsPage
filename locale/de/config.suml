@@ -91,12 +91,7 @@ pronouns:
         description: 'Einige nichtbinäre Menschen nutzen mehr als eine Form von Pronomen und sind damit einverstanden, mit irgendwelchen dieser Pronomen angesprochen zu werden.'
         examples: ['er&sie', 'er&dey', 'sie&xier']
     null:
-        description: >
-            {/name=Name} / {/initialen=Initialen} / {/keine-pronomen=keine Pronomen} / {/vermeiden=Pronomen vermeiden}
-        history: >
-            Einige Leute ziehen es vor, keine Pronomen zu verwenden.
-            Stattdessen wird der Name oder der Initiale verwendet
-            oder Sätze so umformuliert, dass diese keine geschlechtsspezifischen Pronomen enthalten.
+        routes: ['name', 'initialen', 'keine-pronomen', 'vermeiden']
         morphemes:
             pronoun_n: '#'
             pronoun_d: '#'
@@ -144,7 +139,6 @@ pronouns:
             possessive_pronoun_pl_d: '#/[sxzß]$/i#’|#s'
             adverb_because: 'wegen #'
         examples: [':Andrea', ':A', ':S']
-        routes: ['name', 'initialen', 'keine-pronomen', 'vermeiden']
         ideas:
             -
                 header: 'Name oder Initialen anstelle von Pronomen'

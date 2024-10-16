@@ -72,6 +72,20 @@ pronouns:
         header: 'forme intercambiabili'
         raw: 'intercambiabile'
     null:
+        header:
+            evitare: 'Evitare sostantivi che siano “genderati”'
+            niente-pronomi: 'Niente pronomi'
+            nessun-pronome: 'Nessun pronome'
+            nome: 'Il proprio nome'
+        short:
+            niente-pronomi: 'niente pronomi'
+            nessun-pronome: 'nessun pronome'
+            nome: 'nome'
+        description: >
+            Alcune persone preferiscono non usare pronomi, preferiscono invece essere chiamate col proprio nome,
+            l’iniziale, omettendo pronomi con voce passiva o ristrutturando la frase.
+            Guarda: {https://twitter.com/lypomania/status/1290274971642544128=Guida di lypomania},
+            {https://lgbta.wikia.org/wiki/Nullpronominal=”Senza pronomi” su wiki LGBTQIA+}
         button: 'Genera un collegamento con un nome o un''iniziale'
         base: 'Nome o iniziale'
     emoji:

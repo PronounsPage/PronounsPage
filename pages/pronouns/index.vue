@@ -200,12 +200,17 @@
                 </li>
                 <li v-if="config.pronouns.null !== false" id="nameself" class="list-group-item">
                     <p class="h5">
-                        <LinkedText :text="config.pronouns.null.description" />
+                        <template v-for="(variant, i) in config.pronouns.null.routes" :key="variant">
+                            {{ i === 0 ? '' : ' / ' }}
+                            <nuxt-link :to="{ name: `pronouns-${variant}` }">
+                                <Spelling :text="headerForVariant('null', variant, $translator)" />
+                            </nuxt-link>
+                        </template>
                         <NormativeBadge />
                     </p>
-                    <p v-if="config.pronouns.null.history" class="small my-1">
+                    <p class="small my-1">
                         <Icon v="info-circle" />
-                        <LinkedText :text="config.pronouns.null.history" />
+                        <T>pronouns.null.description</T>
                     </p>
                     <SimplePronounList :pronouns="config.pronouns.null.examples ?? []" class="mb-3" />
                     <button
@@ -323,7 +328,7 @@
                         <template v-for="(variant, i) in config.pronouns.ask.routes" :key="variant">
                             {{ i === 0 ? '' : ' / ' }}
                             <nuxt-link :to="{ name: `pronouns-${variant}` }">
-                                <T>pronouns.ask.header.{{ variant }}</T>
+                                <Spelling :text="headerForVariant('ask', variant, $translator)" />
                             </nuxt-link>
                         </template>
                     </p>
@@ -353,7 +358,7 @@
 import { useNuxtApp } from 'nuxt/app';
 import { defineComponent, ref } from 'vue';
 import { examples, pronouns, pronounLibrary } from '~/src/data.ts';
-import { NULL_PRONOUNS_MAXLENGTH } from '~/src/buildPronoun.ts';
+import { headerForVariant, NULL_PRONOUNS_MAXLENGTH } from '~/src/buildPronoun.ts';
 import { ExampleCategory, ExamplePart, Pronoun } from '~/src/classes.ts';
 import { isEmoji } from '~/src/helpers.ts';
 import Compressor from '~/src/compressor.ts';
@@ -486,6 +491,7 @@ export default defineComponent({
         },
     },
     methods: {
+        headerForVariant,
         toggleMultiple(name: string): void {
             const index = this.multiple.indexOf(name);
             if (index > -1) {

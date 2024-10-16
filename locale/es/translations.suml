@@ -88,6 +88,11 @@ pronouns:
     sentence: >
         Puedes modificar los links predeterminados para que la URL se lea como esta frase; por ejemplo:
     null:
+        header:
+            evitar: 'Evitar formas de género'
+        description: >
+            Algunas personas prefieren no usar pronombres, sino ser referidas por su nombre, por su inicial,
+            omitir oraciones en voz activa o reestructurar la frase.
         button: 'Generar un enlace con un nombre o una inicial'
         base: 'Nombre o inicial'
     emoji:
