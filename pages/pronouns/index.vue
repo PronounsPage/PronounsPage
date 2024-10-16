@@ -213,39 +213,7 @@
                         <T>pronouns.null.description</T>
                     </p>
                     <SimplePronounList :pronouns="config.pronouns.null.examples ?? []" class="mb-3" />
-                    <button
-                        v-if="!customiseNullPronouns"
-                        type="button"
-                        class="btn btn-outline-primary w-100"
-                        @click.prevent="customiseNullPronouns = true"
-                    >
-                        <Icon v="sliders-h-square" />
-                        <T>pronouns.null.button</T>
-                    </button>
-                    <div v-else class="card">
-                        <div class="card-header">
-                            <Icon v="sliders-h-square" />
-                            <T>pronouns.null.button</T><T>quotation.colon</T>
-                        </div>
-                        <div class="card-body">
-                            <div class="form-group">
-                                <label for="nullPronounsBase"><T>pronouns.null.base</T></label>
-                                <input
-                                    id="nullPronounsBase"
-                                    v-model="nullPronounsBase"
-                                    class="form-control"
-                                    :maxlength="NULL_PRONOUNS_MAXLENGTH"
-                                >
-                            </div>
-                        </div>
-                        <div v-if="nullPronounsLink" class="card-footer">
-                            <LinkInput :link="nullPronounsLink" />
-                            <div v-if="config.pronouns.generator.disclaimer ?? true" class="alert alert-warning">
-                                <Icon v="exclamation-triangle" />
-                                <T>pronouns.generated</T>
-                            </div>
-                        </div>
-                    </div>
+                    <PronounsNullGenerator />
                 </li>
                 <li v-if="config.pronouns.emoji !== false" class="list-group-item">
                     <p class="h5">
@@ -358,7 +326,7 @@
 import { useNuxtApp } from 'nuxt/app';
 import { defineComponent, ref } from 'vue';
 import { examples, pronouns, pronounLibrary } from '~/src/data.ts';
-import { headerForVariant, NULL_PRONOUNS_MAXLENGTH } from '~/src/buildPronoun.ts';
+import { headerForVariant } from '~/src/buildPronoun.ts';
 import { ExampleCategory, ExamplePart, Pronoun } from '~/src/classes.ts';
 import { isEmoji } from '~/src/helpers.ts';
 import Compressor from '~/src/compressor.ts';
@@ -406,16 +374,12 @@ export default defineComponent({
 
             customise: ref(config.pronouns.generator.autoOpen ?? false),
 
-            customiseNullPronouns: ref(false),
-            nullPronounsBase: ref(''),
-
             customiseEmojiPronouns: false,
             emojiPronounsBase: ref(''),
 
             glue: ` ${translator.translate('pronouns.or')} `,
 
             DESCRIPTION_MAXLENGTH: Pronoun.DESCRIPTION_MAXLENGTH,
-            NULL_PRONOUNS_MAXLENGTH,
         };
     },
     computed: {
@@ -476,12 +440,6 @@ export default defineComponent({
             }
 
             return this.addSlash(`${this.$config.public.baseUrl + (this.config.pronouns.prefix || '')}/${this.multiple.join('&')}`);
-        },
-        nullPronounsLink(): string | null {
-            if (!this.nullPronounsBase) {
-                return null;
-            }
-            return `${this.$config.public.baseUrl + (this.config.pronouns.prefix || '')}/:${this.nullPronounsBase}`;
         },
         emojiPronounsLink(): string | null {
             if (!isEmoji(this.emojiPronounsBase)) {

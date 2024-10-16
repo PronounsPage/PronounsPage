@@ -55,6 +55,10 @@ useSimpleHead({
 
         <AdPlaceholder :phkey="['content-0', 'content-mobile-0']" />
 
+        <section>
+            <PronounsNullGenerator />
+        </section>
+
         <Avoiding />
 
         <PronounGroup :pronouns="config.pronouns.null.routes" />
