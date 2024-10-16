@@ -52,35 +52,7 @@
                         <LinkedText :text="config.pronouns.multiple.description" />
                     </p>
                     <SimplePronounList :pronouns="config.pronouns.multiple.examples" class="mb-3" />
-                    <a v-if="!customiseMultiple" href="#" class="btn btn-outline-primary w-100" @click.prevent="customiseMultiple = true">
-                        <Icon v="sliders-h-square" />
-                        <T>pronouns.alt.button</T>
-                    </a>
-                    <div v-else class="card">
-                        <div class="card-header">
-                            <Icon v="sliders-h-square" />
-                            <T>pronouns.alt.button</T><T>quotation.colon</T>
-                        </div>
-                        <div class="card-body">
-                            <div class="card-title">
-                                <ul class="list-inline d-inline mb-0">
-                                    <template v-for="(pronoun, pronounName) in pronouns">
-                                        <li v-if="!pronoun.hidden" class="list-inline-item">
-                                            <button
-                                                :class="['btn', multiple.includes(pronounName) ? 'btn-primary' : 'btn-outline-primary', 'btn-sm', 'my-1']"
-                                                @click="toggleMultiple(pronounName)"
-                                            >
-                                                <Spelling :text="pronoun.name('')" />
-                                            </button>
-                                        </li>
-                                    </template>
-                                </ul>
-                            </div>
-                        </div>
-                        <div v-if="linkMultiple" class="card-footer">
-                            <LinkInput :link="linkMultiple" />
-                        </div>
-                    </div>
+                    <PronounsMultipleGenerator />
                 </li>
                 <li v-if="config.pronouns.null !== false" id="nameself" class="list-group-item">
                     <p class="h5">
@@ -207,9 +179,8 @@
 </template>
 
 <script lang="ts">
-import { useNuxtApp } from 'nuxt/app';
 import { defineComponent, ref } from 'vue';
-import { pronouns, pronounLibrary } from '~/src/data.ts';
+import { pronounLibrary } from '~/src/data.ts';
 import { headerForVariant } from '~/src/buildPronoun.ts';
 import { isEmoji } from '~/src/helpers.ts';
 import { mapState } from 'pinia';
@@ -224,39 +195,21 @@ export default defineComponent({
             translatedPaths: (config) => translatedPathByConfigModule(config.pronouns),
         });
 
-        const { $translator: translator } = useNuxtApp();
         const config = useConfig();
-
-        if (!config.pronouns.enabled) {
-            throw null;
-        }
 
         return {
             config,
 
-            pronouns,
             pronounLibrary,
-
-            customiseMultiple: ref(false),
-            multiple: ref(config.pronouns.multiple ? config.pronouns.multiple.examples[0].split('&') : []),
 
             customiseEmojiPronouns: false,
             emojiPronounsBase: ref(''),
-
-            glue: ` ${translator.translate('pronouns.or')} `,
         };
     },
     computed: {
         ...mapState(useMainStore, [
             'user',
         ]),
-        linkMultiple(): string | null {
-            if (!this.multiple.length) {
-                return null;
-            }
-
-            return this.addSlash(`${this.$config.public.baseUrl + (this.config.pronouns.prefix || '')}/${this.multiple.join('&')}`);
-        },
         emojiPronounsLink(): string | null {
             if (!isEmoji(this.emojiPronounsBase)) {
                 return null;
@@ -266,17 +219,6 @@ export default defineComponent({
     },
     methods: {
         headerForVariant,
-        toggleMultiple(name: string): void {
-            const index = this.multiple.indexOf(name);
-            if (index > -1) {
-                this.multiple.splice(index, 1);
-            } else {
-                this.multiple.push(name);
-            }
-        },
-        addSlash(link: string): string {
-            return link + (['*', '\''].includes(link.substr(link.length - 1)) ? '/' : '');
-        },
     },
 });
 </script>
