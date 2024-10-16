@@ -127,7 +127,8 @@ const pronounsChoice = computed(() => {
             <PronounGroup
                 v-for="pronounGroup in pronounGroups"
                 :key="pronounGroup.group.name"
-                :pronoun-group="pronounGroup"
+                :pronoun-group="pronounGroup.group"
+                :pronouns="pronounGroup.groupPronouns"
             />
 
             <AdPlaceholder :phkey="['content-0', 'content-mobile-0']" />

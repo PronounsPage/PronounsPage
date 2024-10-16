@@ -57,22 +57,7 @@ useSimpleHead({
 
         <AdPlaceholder :phkey="['content-0', 'content-mobile-0']" />
 
-        <section>
-            <ul class="list-group mt-4">
-                <li class="list-group-item">
-                    <ul>
-                        <li v-for="otherVariant in config.pronouns.ask.routes" :key="otherVariant">
-                            <nuxt-link :to="{ name: `pronouns-${otherVariant}` }">
-                                <strong><T>pronouns.ask.short.{{ otherVariant }}</T></strong>
-                            </nuxt-link>
-                        </li>
-                    </ul>
-                </li>
-                <nuxt-link :to="{ name: 'pronouns' }" class="list-group-item list-group-item-action text-center">
-                    <Icon v="ellipsis-h-alt" />
-                </nuxt-link>
-            </ul>
-        </section>
+        <PronounGroup :pronouns="config.pronouns.ask.routes" />
 
         <section>
             <Share :title="`${$t('pronouns.intro')}: ${$t('pronouns.ask.description')}`" />

@@ -97,7 +97,11 @@
 
             <AdPlaceholder :phkey="['content-1', 'content-mobile-1']" />
 
-            <PronounGroup :pronoun-group="pronounGroup" />
+            <PronounGroup
+                v-if="pronounGroup"
+                :pronoun-group="pronounGroup.group"
+                :pronouns="pronounGroup.groupPronouns"
+            />
 
             <Avoiding v-if="isNull" />
 
