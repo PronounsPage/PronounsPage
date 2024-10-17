@@ -321,6 +321,14 @@ export const shortForVariant = (usage: 'null' | 'ask', variant: string, translat
     return translator.has(specificTranslationKey) ? translator.translate(specificTranslationKey) : variant;
 };
 
+export const buildAnyPronounsList = (config: Config, pronounLibrary: PronounLibrary): string[] => {
+    if (!config.pronouns.any) {
+        return [];
+    }
+
+    return [config.pronouns.any, ...Object.keys(pronounLibrary.byKey()).map((key) => `${config.pronouns.any}:${key}`)];
+};
+
 export const parsePronouns = (
     config: Config,
     pronounsRaw: PronounData<string>[],

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { headerForVariant } from '~/src/buildPronoun.ts';
+import { buildAnyPronounsList, headerForVariant } from '~/src/buildPronoun.ts';
 import { pronounLibrary } from '~/src/data.ts';
 
 defineProps<{
@@ -7,6 +7,8 @@ defineProps<{
 }>();
 
 const config = useConfig();
+
+const anyPronouns = buildAnyPronounsList(config, pronounLibrary);
 </script>
 
 <template>
@@ -93,18 +95,7 @@ const config = useConfig();
                 <Icon v="info-circle" />
                 <T>pronouns.any.description</T>
             </p>
-            <ul v-if="Object.keys(pronounLibrary.byKey()).length" class="small">
-                <li>
-                    <PronounsIndexLink :path="config.pronouns.any">
-                        <T>pronouns.any.short</T>
-                    </PronounsIndexLink>
-                </li>
-                <li v-for="(merged, key) in pronounLibrary.byKey()" :key="key">
-                    <PronounsIndexLink :path="`${config.pronouns.any}:${key}`">
-                        <Spelling :text="merged.short($translator)" />
-                    </PronounsIndexLink>
-                </li>
-            </ul>
+            <SimplePronounList :pronouns="anyPronouns" />
         </li>
         <li v-if="config.pronouns.ask" class="list-group-item">
             <p class="h5">

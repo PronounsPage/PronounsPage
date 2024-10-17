@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { buildAnyPronounsList } from '~/src/buildPronoun.ts';
 import { ExampleCategory } from '~/src/classes.ts';
 import { examples, pronouns, pronounLibrary } from '~/src/data.ts';
 import type { Pronoun, MergedPronounGroup } from '~/src/classes.ts';
@@ -56,15 +57,7 @@ const pronounsChoice = computed(() => {
     return Object.values(choice).filter((p) => !p.hidden);
 });
 
-const anyPronouns = computed(() => {
-    const anyPronouns = [config.pronouns.any];
-
-    for (const key of Object.keys(pronounLibrary.byKey())) {
-        anyPronouns.push(`${config.pronouns.any}:${key}`);
-    }
-
-    return anyPronouns;
-});
+const anyPronouns = buildAnyPronounsList(config, pronounLibrary);
 </script>
 
 <template>
