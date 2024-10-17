@@ -353,7 +353,11 @@
                                 @delete="(d: string) => formData.events = formData.events.filter(e => e !== d)"
                             />
                             <PropagateCheckbox v-if="otherProfiles > 0" field="events" :before="beforeChanges.events" :after="formData.events" @change="propagateChanged" />
-                            <CalendarEventsList :year="year" add-button @add="(e: string) => formData.events.push(e)" />
+                            <CalendarEventsList
+                                :year="year!"
+                                add-button
+                                @add="(event: string) => formData.events.push(event)"
+                            />
                         </section>
                     </template>
                 </TabsNav>

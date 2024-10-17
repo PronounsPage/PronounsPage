@@ -1,3 +1,37 @@
+<script setup lang="ts">
+import type { Event, Day } from '../src/calendar/helpers.ts';
+import { EventLevel } from '../src/calendar/helpers.ts';
+
+const props = withDefaults(defineProps<{
+    event: Event,
+    year?: number,
+    range?: boolean,
+    ics?: boolean,
+    addButton?: boolean,
+    removeButton?: boolean,
+    month?: boolean,
+}>(), {
+    year: () => new Date().getFullYear(),
+});
+
+const emit = defineEmits< {
+    add: [event: string],
+    delete: [event: string],
+}>();
+
+const config = useConfig();
+
+const eventDays = computed((): Day[] => {
+    return props.event.getDays(props.year);
+});
+const eventName = computed((): string => {
+    return props.event.name.split('$')[0];
+});
+const eventParam = computed((): string | null => {
+    return props.event.name.split('$')[1] || null;
+});
+</script>
+
 <template>
     <component
         :is="event.level === EventLevel.CustomDay ? 'span' : 'nuxt-link'"
@@ -34,51 +68,10 @@
     </a>
     <small v-if="event.localCalendar">({{ event.localCalendar }})</small>
     <small v-if="event.comment" class="text-muted">{{ event.comment }}</small>
-    <a v-if="addButton" href="#" class="text-success" @click.prevent="$emit('add', eventName)">
+    <a v-if="addButton" href="#" class="text-success" @click.prevent="emit('add', eventName)">
         <Icon v="plus-circle" hover />
     </a>
-    <a v-if="removeButton" href="#" class="text-danger" @click.prevent="$emit('delete', eventName)">
+    <a v-if="removeButton" href="#" class="text-danger" @click.prevent="emit('delete', eventName)">
         <Icon v="minus-circle" hover />
     </a>
 </template>
-
-<script lang="ts">
-import { defineComponent } from 'vue';
-import useConfig from '../composables/useConfig.ts';
-import { Event, EventLevel } from '../src/calendar/helpers.ts';
-import type { Day } from '../src/calendar/helpers.js';
-
-export default defineComponent({
-    props: {
-        event: { required: true, type: Event },
-        year: { default: () => new Date().getFullYear(), type: Number },
-        range: { type: Boolean },
-        ics: { type: Boolean },
-        addButton: { type: Boolean },
-        removeButton: { type: Boolean },
-        month: { type: Boolean },
-    },
-    emits: ['add', 'delete'],
-    setup() {
-        return {
-            config: useConfig(),
-        };
-    },
-    data() {
-        return {
-            EventLevel,
-        };
-    },
-    computed: {
-        eventDays(): Day[] {
-            return this.event.getDays(this.year);
-        },
-        eventName(): string {
-            return this.event.name.split('$')[0];
-        },
-        eventParam(): string | null {
-            return this.event.name.split('$')[1] || null;
-        },
-    },
-});
-</script>

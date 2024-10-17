@@ -1,3 +1,49 @@
+<script setup lang="ts">
+import { iterateMonth } from '../src/calendar/helpers.ts';
+import type { Event, Year } from '../src/calendar/helpers.ts';
+
+interface TranslatedEvent extends Event {
+    translatedName: string;
+}
+
+const props = defineProps<{
+    year: Year,
+    month: number;
+    filter?: string;
+    addButton?: boolean;
+}>();
+
+
+const emit = defineEmits<{
+    add: [event: string];
+}>();
+
+const { $t, $te } = useNuxtApp();
+
+const translateName = (event: Event): string => {
+    const [name, param] = event.name.split('$');
+    return $te(`calendar.events.${name}`, true) ? $t(`calendar.events.${name}`, { param }) : name;
+};
+
+const events = computed((): TranslatedEvent[] => {
+    const events = [];
+    for (const day of iterateMonth(props.year.year, props.month)) {
+        for (const event of props.year.eventsByDate[day.toString()] as TranslatedEvent[] || []) {
+            if (event.isFirstDay(day)) {
+                event.translatedName = translateName(event);
+                events.push(event);
+            }
+        }
+    }
+    return events;
+});
+
+
+const visible = (event: TranslatedEvent): boolean => {
+    return !props.filter || event.translatedName.toLowerCase().includes(props.filter.toLowerCase());
+};
+</script>
+
 <template>
     <ul class="list-unstyled mb-0">
         <li v-show="events.filter(e => visible(e)).length === 0" class="text-center">
@@ -9,51 +55,8 @@
                 :year="year.year"
                 range
                 :add-button="addButton"
-                @add="(e: string) => $emit('add', e)"
+                @add="(event: string) => emit('add', event)"
             />
         </li>
     </ul>
 </template>
-
-<script lang="ts">
-import { defineComponent } from 'vue';
-import { Year, iterateMonth } from '../src/calendar/helpers.ts';
-import type { Event } from '../src/calendar/helpers.ts';
-
-interface TranslatedEvent extends Event {
-    translatedName: string;
-}
-
-export default defineComponent({
-    props: {
-        year: { required: true, type: Year },
-        month: { required: true, type: Number },
-        filter: { default: '', type: String },
-        addButton: { type: Boolean },
-    },
-    emits: ['add'],
-    computed: {
-        events(): TranslatedEvent[] {
-            const events = [];
-            for (const day of iterateMonth(this.year.year, this.month)) {
-                for (const event of this.year.eventsByDate[day.toString()] as TranslatedEvent[] || []) {
-                    if (event.isFirstDay(day)) {
-                        event.translatedName = this.translateName(event);
-                        events.push(event);
-                    }
-                }
-            }
-            return events;
-        },
-    },
-    methods: {
-        translateName(event: Event): string {
-            const [name, param] = event.name.split('$');
-            return this.$te(`calendar.events.${name}`, true) ? this.$t(`calendar.events.${name}`, { param }) : name;
-        },
-        visible(event: TranslatedEvent): boolean {
-            return !this.filter || event.translatedName.toLowerCase().includes(this.filter.toLowerCase());
-        },
-    },
-});
-</script>
