@@ -1,6 +1,6 @@
 <template>
     <div class="bg-light border rounded">
-        <input ref="filter" v-model="filter" class="form-control mb-1" :placeholder="$t('crud.search')">
+        <FilterBar ref="filterBar" v-model="filter" />
         <ul class="list-unstyled icons-list p-2 text-center">
             <li
                 v-for="icon in visibleIcons"
@@ -42,7 +42,7 @@ export default {
         },
     },
     mounted() {
-        this.$refs.filter.focus();
+        this.$refs.filterBar.focus();
     },
     methods: {
         matches(icon) {

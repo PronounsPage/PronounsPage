@@ -15,7 +15,7 @@ const filter = ref('');
 
 <template>
     <div>
-        <input v-model="filter" type="text" :placeholder="$t('crud.filterLong')" class="form-control form-control-sm">
+        <FilterBar v-model="filter" />
         <div class="columns-3">
             <div v-for="i in 12" :key="i" class="py-3">
                 <h3 class="text-center">

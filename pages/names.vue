@@ -21,21 +21,11 @@
                 </div>
             </section>
 
-            <section class="sticky-top">
-                <div class="input-group mb-3 bg-white">
-                    <span class="input-group-text">
-                        <Icon v="filter" />
-                    </span>
-                    <input ref="filter" v-model="filter" class="form-control border-primary" :placeholder="$t('crud.filterLong')">
-                    <button v-if="filter" class="btn btn-outline-danger" @click="filter = ''; $refs.filter.focus()">
-                        <Icon v="times" />
-                    </button>
-                    <button class="btn btn-success" @click="$refs.form.$el.scrollIntoView({ block: 'center' })">
-                        <Icon v="plus-circle" />
-                        <T>nouns.submit.action</T>
-                    </button>
-                </div>
-            </section>
+            <FilterBar
+                v-model="filter"
+                submit-button
+                @submit-clicked="$refs.form.$el.scrollIntoView({ block: 'center' })"
+            />
 
             <section>
                 <Loading :value="namesAsyncData.data.value">
