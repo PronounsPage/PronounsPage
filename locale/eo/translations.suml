@@ -557,6 +557,16 @@ profile:
             purple: 'Viola'
             brown: 'Bruna'
             grey: 'Griza'
+        styles:
+            bold: 'Grasa'
+            italics: 'Kursivo'
+        validation:
+            missingIcon: 'Piktogramo necesas'
+            missingDescription: 'Priskribo necesas'
+            duplicateDescription: 'Priskribo devas esti unika'
+        custom: 'propra, kreita de la uzanto:'
+    expendableList:
+        show: '(montri pli)'
     header: 'Kartoj'
     list: 'Viaj kartoj'
     init: 'Krei karton'
@@ -567,12 +577,15 @@ profile:
     editor:
         header: 'Kartoredaktilo'
         save: 'Konservi la ŝanĝojn'
+        defaults: 'Restaŭri defaŭltojn'
         propagate: 'Disvastigu ĉi tiun ŝanĝon al siaj kartoj en ĉiuj lingvoj'
     opinion:
         yes: 'Jes'
         jokingly: 'Ŝerce'
+        close: 'Nur se ni estas proksime'
         meh: 'Eble'
         no: 'Ne'
+    bannerButton: 'Krei karton'
     personal:
         header: 'Personaĵoj'
         description: 'Nur vi povas vidi ĉi tiun sekcion'
@@ -581,16 +594,25 @@ profile:
         description: '@%username% havas kartojn ankaŭ en jenaj lingvoj'
     circles:
         header: 'Mia ĉirkaŭularo'
+        relationship: 'Rilato (ekz. «amato», «plej bona amiko»)'
+        mutual: 'Ĉi tiu konekto estas reciproka'
         yourMentions:
             header: 'Via ĉirkaŭularo mencias je'
             description: >
                 Jen la listo de uzantoj aldonintaj vin al sia ĉirkaŭularo. Se vi aldonos ilin reciproke, aprobsigneto
                 [s:shield-check] aperos en ambaŭ viaj kartoj.
+        validation:
+            userNotFound: 'Ne ekzistas tia uzanto'
+            required: 'La kampo «Rilato» estas deviga'
+        removeSelf:
+            action: 'Forigi vin'
+            confirm: 'Ĉu vi certas, ke vi volas forigi vin el la rondo de @%username%?'
         add: 'Aldoni uzantojn al via ĉirkaŭularo'
     sensitive:
         hide: 'Svagigi la karton'
         email:
             content: 'Moderiganto aplikis la sekvajn enhavavertojn al via karto:'
+    example: 'Vidu ekzemplan karton: @example'
     share:
         pronouns: 'Enhavigi pronomojn'
     backup:
@@ -601,6 +623,9 @@ profile:
         import:
             action: 'Restaŭri sekurkopion'
             success: 'Via sekurkopio estis sukcese restaŭrita! Ĉi-paĝo estos aktualigita nun.'
+    markdown:
+        enable: 'Ŝalti la lingvokodon Markdown por via karto.'
+        features: 'Montri subtenatajn Markdown-funkciojn.'
     calendar:
         header: 'Kalendaro'
         info:
@@ -621,9 +646,12 @@ profile:
                 invalidDate: 'Enigita dato malĝustas'
         publicEvents:
             header: 'Eventoj de la Kvira Kalendaro'
+    lastUpdate: 'Karto laste ŝanĝita je'
     card:
         link: 'Bildo de la karto'
         generate: 'Generi'
+        generating: 'Generado progresas… tio povas daŭri kelkajn minutojn.'
+    empty: 'Ĉi tiu persono ankoraŭ ne kreis ajnan karton.'
 
 share: 'Diskonigi'
 
@@ -643,6 +671,9 @@ crud:
     loginRequired: '{/account=Ensalutu} por sendi enigaĵon'
     download: 'Elŝuti'
     loadAll: 'Ŝargi ĉion…'
+    validation:
+        listMaxLength: 'La maksimuma kvanto de elementoj en ĉi tiu listo estas %maxlength%.'
+        invalidLink: 'Nevalida URL-aranĝo'
     copy: 'Kopii ligilon'
     alt: 'Alternativa teksto'
 
@@ -952,6 +983,8 @@ calendar:
         wrath_month: 'Kolermonato'
         lesbian_aunts_day: 'Tago de Lesbaj Onklinoj'
         aromantic_visibility_day: '{https://aromanticvisibilityday.org/=Tego de Videbleco de Neromantikemuloj}'
+        aromantic_spectrum_visibility_day: '{https://aromanticspectrumday.net/en/home-english=Tago de Videbleco de la Neromantikema Spektro}'
+        nonmonogamy_visibility_day: '{https://www.dayofvisibility.com/=Tago de Videbleco de Ne-monogamio}'
         black_ribbon_day: 'Tago de Nigra Rubando'
         sex_worker_pride: 'Fiertago de Sekslaboristoj'
         aids_day: 'Monda Tago de Aidoso'
@@ -1005,14 +1038,16 @@ calendar:
         list: 'Eventlisto'
     image:
         header: 'Elŝutu bildon'
-    onlyFirstDays: 'versio kun markitaj nur la unuaj tagoj de longdaŭraj eventoj'
     headerLong: 'Kvirkalendaro'
     banner: 'Hodiaŭ estas jenaj celebrindaj aŭ memorindaj okazaĵoj'
+    celebrating_custom: 'okazas'
     celebrating_day: 'okazas je la'
     celebrating_week: 'okazas inter la'
     celebrating_month: 'okazas en'
     link: 'Ligilo'
     full: 'Plena kalendaro'
+    onlyFirstDays: 'versio kun markitaj nur la unuaj tagoj de longdaŭraj eventoj'
+    start: 'komenco'
 
 supportBanner:
     statement: 'Ni kondamnas militkrimojn.'
@@ -1027,4 +1062,6 @@ form:
             question: >
                 Ŝajnas. ke vi havas nekonservitajn ŝanĝojn. Estas malneto konservita ĉe via aparato je %time%. Ĉu vi
                 ŝatus restarigi ĝin?
+            load: 'Restaŭri malneton'
             abandon: 'Forlasi malneton'
+        saved: 'Malneto konserviĝis en via retumilo ĉe %time%'
