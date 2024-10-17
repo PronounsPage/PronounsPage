@@ -106,6 +106,11 @@ export function listMissingTranslations(
             return false;
         }
 
+        if ((!config.pronouns.null || !config.pronouns.null.morphemes) &&
+            keyMatches('pronouns.null.button', 'pronouns.null.base')) {
+            return false;
+        }
+
         if (!config.pronouns.emoji && keyMatches('pronouns.emoji.')) {
             return false;
         }
