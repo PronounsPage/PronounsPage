@@ -965,6 +965,11 @@ links:
             url: 'http://www.cichatecza.pl/leksykon-pjm-lgbt.php'
             headline: 'Leksykon PJM LGBT+'
             extra: ' – Fundacja Cicha Tęcza'
+        -
+            icon: 'sticky-note'
+            url: 'https://www.facebook.com/neutratywy/posts/854362353516080'
+            headline: 'Jak używać prawidłowych zaimków? Porady dla organizacji pozarządowych'
+            extra: ' – współpraca RJN i KPH'
 
     translinguisticsRoute: 'trans-lingwistyka'
     translinguistics:
