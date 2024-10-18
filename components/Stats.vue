@@ -12,7 +12,7 @@ const activeStats = computed(() => {
         return undefined;
     }
 
-    return overall
+    return overall.value
         ? stats.value.overall
         : stats.value.current || {};
 });
