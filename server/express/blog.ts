@@ -7,7 +7,6 @@ import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 import type { Database } from '~/server/db.ts';
 import type { UserRow } from '~/server/express/user.ts';
-import { caches } from '../../src/cache.ts';
 
 export interface Post {
     slug: string;
@@ -19,88 +18,94 @@ export interface Post {
 
 const router = Router();
 
-router.get('/blog', handleErrorAsync(async (req, res) => {
-    const posts = await caches.blog.fetch(async () => {
-        const dir = `${rootDir}/data/blog`;
-        const posts: Post[] = [];
-        fs.readdirSync(dir).forEach((file) => {
-            if (!file.endsWith('.md')) {
-                return;
-            }
+const getPosts = defineCachedFunction(async () => {
+    const dir = `${rootDir}/data/blog`;
+    const posts: Post[] = [];
+    fs.readdirSync(dir).forEach((file) => {
+        if (!file.endsWith('.md')) {
+            return;
+        }
 
-            const slug = file.substring(0, file.length - 3);
-            const content = fs.readFileSync(`${dir}/${file}`)
-                .toString('utf-8')
-                .split('\n')
-                .filter((l) => !!l);
+        const slug = file.substring(0, file.length - 3);
+        const content = fs.readFileSync(`${dir}/${file}`)
+            .toString('utf-8')
+            .split('\n')
+            .filter((l) => !!l);
 
-            let title = '',
-                date = '',
-                authorsRaw = '',
-                authors = [],
-                hero = null;
+        let title = '',
+            date = '',
+            authorsRaw = '',
+            authors = [],
+            hero = null;
 
-            try {
-                title = content[0].match(/^# (.*)$/)![1];
-            } catch {
-                return;
-            }
+        try {
+            title = content[0].match(/^# (.*)$/)![1];
+        } catch {
+            return;
+        }
 
-            try {
-                [, date, authorsRaw] = content[1].match(/^<small>(\d\d\d\d-\d\d-\d\d) \| ([^|]*).*<\/small>$/)!;
-                authors = authorsRaw.split(',').map((a) => {
-                    a = a.trim();
-                    const teamName = global.config.contact.team?.route;
-                    if (teamName && a.startsWith(teamName)) {
-                        return teamName;
-                    }
-                    const m = a.match(/^\[([^\]]+)]/);
-                    if (m) {
-                        return m[1];
-                    }
-                    return a;
-                });
-            } catch {
-                return;
-            }
-
-            try {
-                const classHeroImages = content.map((x) => x.match(/<img src="([^"]+)" class="hero([^"]*)" alt="([^"]*)"/)).filter((x) => !!x);
-                if (classHeroImages.length) {
-                    hero = {
-                        src: classHeroImages[0][1],
-                        alt: classHeroImages[0][3],
-                        class: classHeroImages[0][2].replace('d-none', ''),
-                    };
-                    throw 'continue';
+        try {
+            [, date, authorsRaw] = content[1].match(/^<small>(\d\d\d\d-\d\d-\d\d) \| ([^|]*).*<\/small>$/)!;
+            authors = authorsRaw.split(',').map((a) => {
+                a = a.trim();
+                const teamName = global.config.contact.team?.route;
+                if (teamName && a.startsWith(teamName)) {
+                    return teamName;
                 }
-
-                const images = content.map((x) => x.match(/^!\[([^\]]*)]\(([^)]+)\)$/)).filter((x) => !!x);
-                if (images.length) {
-                    hero = {
-                        src: images[0][2],
-                        alt: images[0][1],
-                        class: '',
-                    };
+                const m = a.match(/^\[([^\]]+)]/);
+                if (m) {
+                    return m[1];
                 }
-            } catch {
+                return a;
+            });
+        } catch {
+            return;
+        }
+
+        try {
+            const classHeroImages = content.map((x) => x.match(/<img src="([^"]+)" class="hero([^"]*)" alt="([^"]*)"/)).filter((x) => !!x);
+            if (classHeroImages.length) {
+                hero = {
+                    src: classHeroImages[0][1],
+                    alt: classHeroImages[0][3],
+                    class: classHeroImages[0][2].replace('d-none', ''),
+                };
+                throw 'continue';
             }
 
-            posts.push({ slug, title, date, authors, hero });
-        });
-
-        posts.sort((a, b) => {
-            if (a.date < b.date) {
-                return 1;
+            const images = content.map((x) => x.match(/^!\[([^\]]*)]\(([^)]+)\)$/)).filter((x) => !!x);
+            if (images.length) {
+                hero = {
+                    src: images[0][2],
+                    alt: images[0][1],
+                    class: '',
+                };
             }
-            if (a.date > b.date) {
-                return -1;
-            }
-            return 0;
-        });
+        } catch {
+        }
 
-        return posts;
+        posts.push({ slug, title, date, authors, hero });
     });
+
+    posts.sort((a, b) => {
+        if (a.date < b.date) {
+            return 1;
+        }
+        if (a.date > b.date) {
+            return -1;
+        }
+        return 0;
+    });
+
+    return posts;
+}, {
+    name: 'blog',
+    getKey: () => 'default',
+    maxAge: Infinity,
+});
+
+router.get('/blog', handleErrorAsync(async (req, res) => {
+    const posts = await getPosts();
 
     return res.json(posts.filter((post) => {
         if (req.query.shortcuts !== undefined) {

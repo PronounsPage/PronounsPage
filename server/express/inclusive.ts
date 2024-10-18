@@ -1,8 +1,8 @@
 import { Router } from 'express';
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
+import type { Request } from 'express';
 import { handleErrorAsync, sortClearedLinkedText } from '../../src/helpers.ts';
-import { caches } from '../../src/cache.ts';
 import auditLog from '../audit.ts';
 import type { Database } from '../db.ts';
 import type { User } from '../../src/user.ts';
@@ -38,21 +38,28 @@ const approve = async (db: Database, id: string) => {
         SET approved = 1, base_id = NULL
         WHERE id = ${id}
     `);
-    await caches.inclusive.invalidate();
+    await invalidateCache('inclusive');
 };
 
 const router = Router();
 
-router.get('/inclusive', handleErrorAsync(async (req, res) => {
-    return res.json(await caches.inclusive.fetch(async () => {
-        return sortClearedLinkedText(await req.db.all<InclusiveRowWithAuthor>(SQL`
+const getInclusiveEntries = defineCachedFunction(async (db: Database, isGranted: Request['isGranted']) => {
+    return sortClearedLinkedText(await db.all<InclusiveRowWithAuthor>(SQL`
             SELECT i.*, u.username AS author FROM inclusive i
             LEFT JOIN users u ON i.author_id = u.id
             WHERE i.locale = ${global.config.locale}
-            AND i.approved >= ${req.isGranted('inclusive') ? 0 : 1}
+            AND i.approved >= ${isGranted('inclusive') ? 0 : 1}
             AND i.deleted = 0
         `), 'insteadOf');
-    }, !req.isGranted('inclusive')));
+}, {
+    name: 'inclusive',
+    getKey: () => 'default',
+    shouldBypassCache: (db, isGranted) => isGranted('inclusive'),
+    maxAge: 24 * 60 * 60,
+});
+
+router.get('/inclusive', handleErrorAsync(async (req, res) => {
+    return res.json(await getInclusiveEntries(req.db, req.isGranted));
 }));
 
 router.get('/inclusive/search/:term', handleErrorAsync(async (req, res) => {
@@ -106,7 +113,7 @@ router.post('/inclusive/hide/:id', handleErrorAsync(async (req, res) => {
 
     await auditLog(req, 'inclusive/hidden', { id: req.params.id });
 
-    await caches.inclusive.invalidate();
+    await invalidateCache('inclusive');
 
     return res.json('ok');
 }));
@@ -134,7 +141,7 @@ router.post('/inclusive/remove/:id', handleErrorAsync(async (req, res) => {
         WHERE id = ${req.params.id}
     `);
 
-    await caches.inclusive.invalidate();
+    await invalidateCache('inclusive');
 
     await auditLog(req, 'inclusive/removed', { id: req.params.id });
 

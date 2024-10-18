@@ -1,14 +1,13 @@
 import { Router } from 'express';
+import type { LocaleDescription } from '~/locale/locales.ts';
 import { rootDir } from '~/server/paths.ts';
 import { loadSuml, loadSumlFromBase } from '../loader.ts';
 import { buildPronoun, buildPronounUsage, parsePronounGroups, parsePronouns } from '../../src/buildPronoun.ts';
 import { buildList, handleErrorAsync } from '../../src/helpers.ts';
 import { Example, PronounLibrary } from '../../src/classes.ts';
-import { caches } from '../../src/cache.ts';
 import { Translator } from '../../src/translator.ts';
 import type { Pronoun } from '../../src/classes.ts';
 import { loadTsv } from '../../src/tsv.ts';
-import md5 from 'js-md5';
 import assert from 'assert';
 import fetch from 'node-fetch';
 import type { PronounExamplesData } from '../../locale/data.ts';
@@ -97,21 +96,29 @@ router.get('/pronouns-name/:pronoun*', handleErrorAsync(async (req, res) => {
     return res.json(usage.short.options.join(usage.short.glue));
 }));
 
-router.get('/remote-pronouns-name/:locale/:pronoun*', handleErrorAsync(async (req, res) => {
-    assert(req.locales.hasOwnProperty(req.params.locale));
-    const pronoun = req.params.pronoun + req.params[0];
-    const name = await caches.pronounNames(`${req.params.locale}/${md5(pronoun)}.txt`).fetch(async () => {
-        const encodedPronoun = pronoun.split('/')
-            .map((p) => encodeURIComponent(p))
-            .join('/');
-        const res = await (await fetch(`${req.locales[req.params.locale].url}/api/pronouns-name/${encodedPronoun}`)).json();
-        if (typeof res === 'object' && res.error) {
-            return pronoun;
-        }
-        return res;
-    });
+const getPronounName = defineCachedFunction(async (
+    locale: string,
+    pronoun: string,
+    locales: Record<string, LocaleDescription>,
+) => {
+    const encodedPronoun = pronoun.split('/')
+        .map((p) => encodeURIComponent(p))
+        .join('/');
+    const res = await (await fetch(`${locales[locale].url}/api/pronouns-name/${encodedPronoun}`)).json();
+    if (typeof res === 'object' && res.error) {
+        return pronoun;
+    }
+    return res;
+}, {
+    name: 'pronouns-name',
+    getKey: (locale, pronoun) => `${locale}:${pronoun}`,
+    maxAge: 24 * 60 * 60,
+});
 
-    return res.json(name);
+router.get('/remote-pronouns-name/:locale/:pronoun*', handleErrorAsync(async (req, res) => {
+    assert(Object.hasOwn(req.locales, req.params.locale));
+    const pronoun = req.params.pronoun + req.params[0];
+    return res.json(await getPronounName(req.params.locale, pronoun, req.locales));
 }));
 
 export default router;

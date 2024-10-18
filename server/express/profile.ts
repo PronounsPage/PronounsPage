@@ -9,7 +9,6 @@ import type { ParsedQs } from 'qs';
 import { rootDir } from '../paths.ts';
 import avatar from '../avatar.ts';
 import { handleErrorAsync, now, isValidLink } from '../../src/helpers.ts';
-import { caches } from '../../src/cache.ts';
 import fs from 'fs';
 import { birthdateRange, formatDate, parseDate } from '../../src/birthdate.ts';
 import { socialProviders } from '../../src/socialProviders.ts';
@@ -896,8 +895,8 @@ router.post('/profile/save', handleErrorAsync(async (req, res) => {
     }
 
     if (profile.teamName) {
-        await caches.admins.invalidate();
-        await caches.adminsFooter.invalidate();
+        await invalidateCache('admin-list');
+        await invalidateCache('admin-footer');
     }
 
     await req.db.get(SQL`UPDATE users SET inactiveWarning = null WHERE id = ${req.user.id}`);

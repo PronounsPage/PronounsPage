@@ -6,7 +6,6 @@ import { buildDict, now, shuffle, handleErrorAsync, filterObjectKeys } from '../
 import type { LocaleDescription } from '../../locale/locales.ts';
 import allLocales from '../../locale/locales.ts';
 import fs from 'fs';
-import { caches } from '../../src/cache.ts';
 import mailer from '../mailer.ts';
 import { profilesSnapshot } from './profile.ts';
 import { archiveBan, liftBan } from '../ban.ts';
@@ -45,9 +44,8 @@ interface UserMessageRow {
 
 const router = Router();
 
-router.get('/admin/list', handleErrorAsync(async (req, res) => {
-    return res.json(await caches.admins.fetch(async () => {
-        const admins = await req.db.all<any>(SQL`
+const getAdminList = defineCachedFunction(async (db: Database) => {
+    const admins = await db.all<any>(SQL`
             SELECT u.username, p.teamName, p.locale, u.id, u.email, u.avatarSource, p.credentials, p.credentialsLevel, p.credentialsName, a.payload
             FROM users u
                 LEFT JOIN profiles p ON p.userId = u.id
@@ -59,38 +57,44 @@ router.get('/admin/list', handleErrorAsync(async (req, res) => {
             ORDER BY RANDOM()
         `);
 
-        const adminsGroupped: Record<string, any[]> = buildDict(function* () {
-            yield [global.config.locale, []];
-            for (const { code, published } of allLocales) {
-                if (code !== global.config.locale && published) {
-                    yield [code, []];
-                }
-            }
-            yield ['', []];
-        });
-        for (const admin of admins) {
-            admin.avatar = await avatar(req.db, admin);
-            delete admin.id;
-            delete admin.email;
-            delete admin.payload;
-            if (admin.credentials) {
-                admin.credentials = admin.credentials.split('|');
-            }
-
-            if (adminsGroupped[admin.locale] !== undefined) {
-                adminsGroupped[admin.locale].push(admin);
-            } else {
-                adminsGroupped[''].push(admin);
+    const adminsGroupped: Record<string, any[]> = buildDict(function* () {
+        yield [global.config.locale, []];
+        for (const { code, published } of allLocales) {
+            if (code !== global.config.locale && published) {
+                yield [code, []];
             }
         }
+        yield ['', []];
+    });
+    for (const admin of admins) {
+        admin.avatar = await avatar(db, admin);
+        delete admin.id;
+        delete admin.email;
+        delete admin.payload;
+        if (admin.credentials) {
+            admin.credentials = admin.credentials.split('|');
+        }
 
-        return adminsGroupped;
-    }));
+        if (adminsGroupped[admin.locale] !== undefined) {
+            adminsGroupped[admin.locale].push(admin);
+        } else {
+            adminsGroupped[''].push(admin);
+        }
+    }
+
+    return adminsGroupped;
+}, {
+    name: 'admin-list',
+    getKey: () => 'default',
+    maxAge: 24 * 60 * 60,
+});
+
+router.get('/admin/list', handleErrorAsync(async (req, res) => {
+    return res.json(await getAdminList(req.db));
 }));
 
-router.get('/admin/list/footer', handleErrorAsync(async (req, res) => {
-    return res.json(shuffle(await caches.adminsFooter.fetch(async () => {
-        const fromDb = await req.db.all(SQL`
+const getAdminsFooter = defineCachedFunction(async (db: Database) => {
+    const fromDb = await db.all(SQL`
             SELECT u.username, p.footerName, p.footerAreas, p.locale
             FROM users u
             LEFT JOIN profiles p ON p.userId = u.id
@@ -99,10 +103,17 @@ router.get('/admin/list/footer', handleErrorAsync(async (req, res) => {
               AND p.footerAreas IS NOT NULL AND p.footerAreas != ''
         `);
 
-        const fromConfig = global.config.contact.authors || [];
+    const fromConfig = global.config.contact.authors || [];
 
-        return [...fromDb, ...fromConfig];
-    })));
+    return [...fromDb, ...fromConfig];
+}, {
+    name: 'admin-footer',
+    getKey: () => 'default',
+    maxAge: 24 * 60 * 60,
+});
+
+router.get('/admin/list/footer', handleErrorAsync(async (req, res) => {
+    return res.json(shuffle(await getAdminsFooter(req.db)));
 }));
 
 router.get('/admin/users', handleErrorAsync(async (req, res) => {
