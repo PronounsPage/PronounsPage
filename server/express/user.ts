@@ -23,7 +23,6 @@ import { lookupBanArchive } from '../ban.ts';
 import copyImage from '../imageCopy.ts';
 import { usernameRegex, usernameUnsafeRegex } from '../../src/username.ts';
 import auditLog from '../audit.ts';
-import { CacheObject } from '../../src/cache.ts';
 import type { Config } from '../../locale/config.ts';
 import type { Database } from '../db.ts';
 import type { User } from '../../src/user.ts';
@@ -827,7 +826,7 @@ router.post('/user/set-avatar', handleErrorAsync(async (req, res) => {
 
     await resetCards(req.db, req.user.id);
 
-    await new CacheObject('banner', `@${req.user.username}.png`, 24 * 60).invalidate();
+    await invalidateCache('banner', `@${req.user.username}`);
 
     await auditLog(req, 'auth/changed_avatar', { source: req.body.source });
 

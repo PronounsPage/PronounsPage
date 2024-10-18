@@ -100,6 +100,7 @@ typings/
 .next
 
 # nuxt.js build output
+.data
 .nuxt
 .output
 
