@@ -97,9 +97,14 @@ const rowHeaderCount = computed(() => {
                                 :pronoun="pronoun"
                                 :morpheme="morphemeCell.morpheme"
                                 :highlights-morphemes="morphemeCell.highlightsMorphemes"
+                                :prepend="morphemeCell.prepend"
                                 :counter="counter"
                             />
                         </td>
+                        <td
+                            v-if="grammarTable.columnHeader.length > variant.morphemeCells.length"
+                            :colspan="grammarTable.columnHeader.length - variant.morphemeCells.length"
+                        ></td>
                     </tr>
                 </template>
             </tbody>

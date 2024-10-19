@@ -25,7 +25,8 @@ export interface PronounVariantsFromDeclensionDefinition {
 
 export interface MorphemeCellDefinition {
     morpheme: string;
-    highlightsMorphemes: string[];
+    highlightsMorphemes?: string[];
+    prepend?: string;
 }
 
 export interface PronounVariant {
@@ -38,4 +39,5 @@ export interface PronounVariant {
 export interface MorphemeCell {
     morpheme: string;
     highlightsMorphemes?: Set<string>;
+    prepend?: string;
 }
