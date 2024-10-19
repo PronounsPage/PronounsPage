@@ -31,6 +31,7 @@
                             </button>
                             <button
                                 :class="['btn', localeFilter ? 'btn-secondary' : 'btn-outline-secondary']"
+                                :disabled="!$isGranted('users', '*') && !$isGranted('community', '*')"
                                 @click="localeFilter = !localeFilter"
                             >
                                 Only this version

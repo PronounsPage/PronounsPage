@@ -106,7 +106,8 @@ router.get('/admin/list/footer', handleErrorAsync(async (req, res) => {
 }));
 
 router.get('/admin/users', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted('users') && !req.isGranted('community')) {
+    const checkLocale = req.query.localeFilter ? global.config.locale : '*';
+    if (!req.isGranted('users', checkLocale) && !req.isGranted('community', checkLocale)) {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
