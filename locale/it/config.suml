@@ -91,6 +91,7 @@ pronouns:
             - 'B usa {/lei=lei/le}, quindi quando A parla con B, A userà i pronomi lei/le per riferirsi a se stessa.'
             - 'C usa {/ləi=ləi/lɜ} in modo intercambiabile con {/loi=loi/lu}, quindi quando A parla con ləi, A può usare sia ləi/lɜ che loi/lu per riferirsi a se stessu.'
     others: 'Altri pronomi'
+    shortMorphemes: 3
 
 pronunciation:
     enabled: true
