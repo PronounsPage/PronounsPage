@@ -38,7 +38,7 @@ Tożsamością, której nie ma, bo – kurwa! – nie istnieje.
 
 Czyż to nie symboliczne? W czasach nagonki na społeczność queerową zwolnić realne osoby, żeby wygenerowany program kradnący treści stworzone przez inne osoby dziennikarskie (przecież Alex niczego nie wymyśli samodzielnie, może tylko powielać rzeczy wyczytane w sieci), żeby udawać, że przecież nikogo się nie wyklucza. Parytet idealny: mężczyzna, kobieta, osoba niebinarna. Koszt: zero złotych. Zakwaterowanie: dysk twardy „redaktora” „naczelnego”.
 
-Ta żenująca parodia inkluzywności nas po prostu obraża. MMarcin Pulit mógł nazwać swoje wytwory na przykład: Bot21, Bot37 oraz Bot69 – nadal zastępowanie nimi ludzi byłoby obraźliwe i szkodliwe, ale przynajmniej nie byłoby szyderą z wykluczenia.
+Ta żenująca parodia inkluzywności nas po prostu obraża. Marcin Pulit mógł nazwać swoje wytwory na przykład: Bot21, Bot37 oraz Bot69 – nadal zastępowanie nimi ludzi byłoby obraźliwe i szkodliwe, ale przynajmniej nie byłoby szyderą z wykluczenia.
 
 [Mateusz Demski przygotował list otwarty kierowany m.in. do Krajowej Rady Radiofonii i Telewizji oraz Rady Etyki Mediów. Zachęcamy do podpisania jego apelu.](https://www.petycjeonline.com/apel_rodowiska_kultury_i_mediow_w_sprawie_sytuacji_w_off_radiu_krakow_i_zastpienia_pracownikow_sztuczn_inteligencj)
 
