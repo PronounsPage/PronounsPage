@@ -1,5 +1,7 @@
 check:
     stage: test
+    rules:
+        - if: $CI_COMMIT_BRANCH
     image: node:20.12.2
     before_script:
         - set -o pipefail
@@ -87,3 +89,21 @@ check:
 #     - template: Security/Dependency-Scanning.gitlab-ci.yml
 #
 # Pending resolution of: https://gitlab.com/PronounsPage/PronounsPage/-/merge_requests/453#note_1911466136
+
+deploy:
+    rules:
+        - if: $CI_COMMIT_TAG =~ /^deploy-.*/
+    image: node:20.12.2
+    before_script:
+        # see https://docs.gitlab.com/ee/ci/jobs/ssh_keys.html#ssh-keys-when-using-the-docker-executor
+        - 'command -v ssh-agent >/dev/null || ( apt-get update -y && apt-get install openssh-client -y )'
+        - eval $(ssh-agent -s)
+        - chmod 400 "$SSH_PRIVATE_KEY"
+        - ssh-add "$SSH_PRIVATE_KEY"
+        - mkdir -p ~/.ssh
+        - chmod 700 ~/.ssh
+        # see https://docs.gitlab.com/ee/ci/jobs/ssh_keys.html#verifying-the-ssh-host-keys
+        - cp "$SSH_KNOWN_HOSTS" ~/.ssh/known_hosts
+        - chmod 644 ~/.ssh/known_hosts
+    script:
+        - ssh $SSH_USER@$SSH_HOST "~/www/deploy.py $CI_COMMIT_TAG_MESSAGE $CI_COMMIT_REF_NAME"
