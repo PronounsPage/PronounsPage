@@ -126,6 +126,7 @@ sources:
         moderation: 'Os envios devem ser aprovados antes de serem publicados.'
         key: 'Chave'
         keyInfo: 'Identificador para conectar fontes entre versões e conectar com dicionário.'
+        keyInfoConvention: 'Idealmente: a forma mais simples do termo, em português, em letras minúsculas. '
         images: 'Imagens'
         spoiler: 'Spoiler'
         fragmentsInfo: >
@@ -609,6 +610,7 @@ profile:
         removeSelf:
             confirm: 'Você tem certeza de que quer remover seu perfil do círculo de @%username%?'
             action: 'Remover-se'
+        add: 'Adicionar pessoas ao seu círculo'
     description: 'Descrição'
     names: 'Nomes'
     pronouns: 'Pronomes'
@@ -1122,6 +1124,7 @@ flags:
     Trigender: 'Trigênero'
     Trixic: 'Tríxi{inflection_c}'
     Two_Spirit: 'Dois-espíritos'
+    Unlabeled: 'Sem rótulos '
     Xenogender: 'Xenogênero'
 
 flags_alt:
@@ -1296,6 +1299,7 @@ calendar:
         lesbian_aunts_day: 'Dia das Tias Lésbicas'
         aplatonic_visibility_day: 'Dia da Visibilidade Aplatônica'
         aromantic_visibility_day: '{https://aromanticvisibilityday.org/=Dia da Visibilidade Arromântica}'
+        aromantic_spectrum_visibility_day: '{https://aromanticspectrumday.net/en/home-english=Dia da Visibilidade da Arromanticidade}'
         nonmonogamy_visibility_day: '{https://www.dayofvisibility.com/=Dia da Visibilidade para a Não-monogamia}'
     banner: 'Hoje celebramos/comemoramos'
     celebrating_custom: 'celebra-se'
@@ -1311,3 +1315,18 @@ calendar:
     full: 'Calendário completo'
     onlyFirstDays: 'versão somente com os primeiros dias de longos eventos marcados'
     start: 'começo'
+supportBanner:
+    statement: 'Nós condenamos crimes de guerra.'
+    links: >
+        Saiba como você pode ajudar vítimas inocentes afetadas {https://supportukrainenow.org=na Ucrânia},
+        {https://www.humanrightscareers.com/issues/charities-helping-civilians-in-palestine/=na Faixa de Gaza} e
+        {https://donate.unhcr.org/int/en/general=noutras localidades envolvidas em conflitos militares}.
+form:
+    persistent:
+        present:
+            question: >
+                Existem alterações não salvas. Há um rascunho salvo no seu dispositivo em %time%. Você gostaria de
+                restaurar?
+            load: 'Restaurar rascunho'
+            abandon: 'Abandonar rascunho'
+        saved: 'Rascunho salvo no seu navegador em %time%'
