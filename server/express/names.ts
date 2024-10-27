@@ -1,8 +1,8 @@
 import { Router } from 'express';
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
+import type { Request } from 'express';
 import { handleErrorAsync } from '../../src/helpers.ts';
-import { caches } from '../../src/cache.ts';
 import auditLog from '../audit.ts';
 import type { Database } from '../db.ts';
 
@@ -40,22 +40,29 @@ const approve = async (db: Database, id: string) => {
         SET approved = 1, base_id = NULL
         WHERE id = ${id}
     `);
-    await caches.names.invalidate();
+    await invalidateCache('names');
 };
 
 const router = Router();
 
-router.get('/names', handleErrorAsync(async (req, res) => {
-    return res.json(await caches.names.fetch(async () => {
-        return await req.db.all(SQL`
+const getNames = defineCachedFunction(async (db: Database, isGranted: Request['isGranted']) => {
+    return await db.all(SQL`
             SELECT n.*, u.username AS author FROM names n
             LEFT JOIN users u ON n.author_id = u.id
             WHERE n.locale = ${global.config.locale}
             AND n.deleted = 0
-            AND n.approved >= ${req.isGranted('names') ? 0 : 1}
+            AND n.approved >= ${isGranted('names') ? 0 : 1}
             ORDER BY n.approved, n.name
         `);
-    }, !req.isGranted('names')));
+}, {
+    name: 'names',
+    getKey: () => 'default',
+    shouldBypassCache: (db, isGranted) => isGranted('names'),
+    maxAge: 24 * 60 * 60,
+});
+
+router.get('/names', handleErrorAsync(async (req, res) => {
+    return res.json(await getNames(req.db, req.isGranted));
 }));
 
 router.post('/names/submit', handleErrorAsync(async (req, res) => {
@@ -97,7 +104,7 @@ router.post('/names/hide/:id', handleErrorAsync(async (req, res) => {
         WHERE id = ${req.params.id}
     `);
 
-    await caches.names.invalidate();
+    await invalidateCache('names');
 
     await auditLog(req, 'names/hidden', { id: req.params.id });
 
@@ -127,7 +134,7 @@ router.post('/names/remove/:id', handleErrorAsync(async (req, res) => {
         WHERE id = ${req.params.id}
     `);
 
-    await caches.names.invalidate();
+    await invalidateCache('names');
 
     await auditLog(req, 'names/removed', { id: req.params.id });
 
