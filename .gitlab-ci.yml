@@ -99,12 +99,13 @@ check:
 
 deploy:
     stage: deploy
+    tags: ['deploy']
     needs: []
     rules:
         -
             if: $DEPLOY_TARGET
         -
-            if: $CI_COMMIT_REF_NAME == 'gitlab-deploy-job'
+            if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
             when: manual
             variables:
                 DEPLOY_TARGET: 'live'
