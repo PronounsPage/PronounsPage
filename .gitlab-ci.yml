@@ -97,22 +97,17 @@ check:
 #
 # Pending resolution of: https://gitlab.com/PronounsPage/PronounsPage/-/merge_requests/453#note_1911466136
 
-deploy:
+generate-deploy-jobs:
     stage: deploy
     tags: ['deploy']
     needs: []
     rules:
         -
-            if: $DEPLOY_TARGET
-        -
-            if: $CI_COMMIT_REF_NAME == 'gitlab-deploy-job'
-            when: manual
-            variables:
-                DEPLOY_TARGET: 'live'
-        -
             if: $CI_COMMIT_TAG =~ /^deploy-.*/
             variables:
                 DEPLOY_TARGET: $CI_COMMIT_TAG_MESSAGE
+        -
+            when: always
     image: node:20.12.2
     before_script:
         # see https://docs.gitlab.com/ee/ci/jobs/ssh_keys.html#ssh-keys-when-using-the-docker-executor
@@ -126,5 +121,18 @@ deploy:
         - cp "$SSH_KNOWN_HOSTS" ~/.ssh/known_hosts
         - chmod 644 ~/.ssh/known_hosts
     script:
-        - ssh $SSH_USER@$SSH_HOST "~/www/deploy.py $DEPLOY_TARGET $CI_COMMIT_REF_NAME"
-    timeout: 3h
+        - >
+            ssh $SSH_USER@$SSH_HOST "php ~/www/generate-deploy-jobs.php \"$DEPLOY_TARGET\" \"$CI_COMMIT_REF_NAME\""
+            > deploy-jobs.gitlab-ci.yml
+    artifacts:
+        paths:
+            - deploy-jobs.gitlab-ci.yml
+    timeout: 1m
+
+trigger-deploy-jobs:
+    stage: deploy
+    trigger:
+        include:
+            -
+                job: generate-deploy-jobs
+                artifact: deploy-jobs.gitlab-ci.yml
