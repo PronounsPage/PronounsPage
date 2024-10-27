@@ -197,19 +197,11 @@ interface MultiplePronounsConfig {
 
 export type NullPronounsConfig = {
     /**
-     * short description in the header (translated)
-     */
-    description: string;
-    /**
-     * longer description as text (translated)
-     */
-    history: string;
-    /**
      * route paths for null pronoun usage (translated).
      * when empty, disables page
      * @default []
      */
-    routes?: string[];
+    routes: string[];
     /**
      * different strategies of avoiding pronouns
      */

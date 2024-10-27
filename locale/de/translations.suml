@@ -77,11 +77,20 @@ pronouns:
         header: 'Austauschbare Formen'
         raw: 'austauschbar'
     null:
+        header:
+            name: 'Name'
+            initialen: 'Initialen'
+            keine-pronomen: 'keine Pronomen'
+            vermeiden: 'Pronomen vermeiden'
         short:
             name: 'Name'
             initialen: 'Initialen'
             keine-pronomen: 'keine Pronomen'
             vermeiden: 'Pronomen vermeiden'
+        description: >
+            Einige Leute ziehen es vor, keine Pronomen zu verwenden.
+            Stattdessen wird der Name oder der Initiale verwendet
+            oder Sätze so umformuliert, dass diese keine geschlechtsspezifischen Pronomen enthalten.
         button: 'Generiere einen Link mit einem Namen oder einer Initiale'
         base: 'Name oder Initiale'
     emoji:

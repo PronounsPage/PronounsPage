@@ -20,13 +20,7 @@ pronouns:
             Unora le place când alții alternează între aceste forme.
         examples: ['el&ea', 'el&ei', 'ea&ei']
     null:
-        description: >
-            {/evitare=Evitarea pronumelor cu gen} / {/fara-pronume=fără pronume} / {/nume=doar nume}
-        history: >
-            Unele persoane preferă să nu folosească niciun pronume, fiind referiți după nume, după inițială sau
-            evitând pronumele folosind voce pasivă sau restructurând propozițiile.
-            Vezi: {https://web.archive.org/web/20211214214513/https://twitter.com/lypomania/status/1290274971642544128=ghidul lui lypomania (în lb. engleză)},
-            {https://web.archive.org/web/20230326021305/https://www.lgbtqia.wiki/wiki/Nullpronominal=Nul-pronominal pe LGBTA Wiki (în lb. engleză)}
+        routes: ['evitare', 'fara-pronume', 'nume']
         morphemes:
             pronoun_n: '#'
             pronoun_dg: 'lui #'
@@ -34,7 +28,6 @@ pronouns:
             first_article: 'L-am'
             second_article: ''
         examples: [':Andrea', ':S']
-        routes: ['evitare', 'fara-pronume', 'nume']
         ideas:
             -
                 header: 'Folosește nume sau inițiale în loc de pronume'

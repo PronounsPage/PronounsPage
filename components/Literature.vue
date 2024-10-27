@@ -36,7 +36,7 @@ import type { Source } from '../src/classes.ts';
 export default defineComponent({
     props: {
         pronoun: { },
-        sources: { required: true, type: Object as PropType<Record<string, Source[]>> },
+        sources: { required: true, type: Object as PropType<Record<string, Source[] | undefined>> },
     },
     data() {
         return {
@@ -47,7 +47,9 @@ export default defineComponent({
     },
     computed: {
         visibleSources(): Record<string, Source[]> {
-            return Object.fromEntries(Object.entries(this.sources).filter(([_, sources]) => sources));
+            return Object.fromEntries(
+                Object.entries(this.sources).filter(([_, sources]) => sources),
+            ) as Record<string, Source[]>;
         },
     },
 });

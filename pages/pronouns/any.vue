@@ -1,8 +1,8 @@
 <script setup lang="ts">
+import { buildAnyPronounsList } from '~/src/buildPronoun.ts';
 import { ExampleCategory } from '~/src/classes.ts';
 import { examples, pronouns, pronounLibrary } from '~/src/data.ts';
 import type { Pronoun, MergedPronounGroup } from '~/src/classes.ts';
-
 
 definePageMeta({
     translatedPaths: (config) => {
@@ -22,7 +22,6 @@ definePageMeta({
 
 const { $translator: translator } = useNuxtApp();
 const route = useRoute();
-const router = useRouter();
 const config = useConfig();
 const groupKey = route.params.group as string;
 
@@ -44,24 +43,8 @@ useSimpleHead({
 }, translator);
 
 
-const comprehensive = computed({
-    get() {
-        return config.pronouns.comprehensive ? Object.hasOwn(route.query, config.pronouns.comprehensive) : false;
-    },
-    set(value) {
-        if (value === comprehensive.value || !config.pronouns.comprehensive) {
-            // prevent warning that $router.replace has no effect
-            return;
-        }
-        const query = structuredClone(route.query);
-        if (value) {
-            query[config.pronouns.comprehensive] = null;
-        } else {
-            delete query[config.pronouns.comprehensive];
-        }
-        router.replace({ query });
-    },
-});
+const comprehensive = useComprehensive();
+
 const pronounsChoice = computed(() => {
     if (!pronounGroups.length) {
         return Object.values(pronouns).filter((p) => !p.hidden);
@@ -73,6 +56,8 @@ const pronounsChoice = computed(() => {
     }
     return Object.values(choice).filter((p) => !p.hidden);
 });
+
+const anyPronouns = buildAnyPronounsList(config, pronounLibrary);
 </script>
 
 <template>
@@ -97,12 +82,6 @@ const pronounsChoice = computed(() => {
                             <Spelling :text="short" />
                         </strong>
                     </h2>
-                    <p class="h6 small text-center mb-0 mt-2">
-                        <em>
-                            <T>pronouns.any.description</T>
-                            (<T>pronouns.any.options</T>)
-                        </em>
-                    </p>
                 </div>
             </section>
 
@@ -124,13 +103,24 @@ const pronounsChoice = computed(() => {
                 </ul>
             </section>
 
+            <section>
+                <div class="alert alert-light">
+                    <Icon v="info-circle" />
+                    <T>pronouns.any.description</T>
+                    <em>(<T>pronouns.any.options</T>)</em>
+                </div>
+            </section>
+
             <PronounGroup
                 v-for="pronounGroup in pronounGroups"
                 :key="pronounGroup.group.name"
-                :pronoun-group="pronounGroup"
+                :pronoun-group="pronounGroup.group"
+                :pronouns="pronounGroup.groupPronouns"
             />
 
             <AdPlaceholder :phkey="['content-0', 'content-mobile-0']" />
+
+            <PronounGroup :pronouns="anyPronouns" />
 
             <section>
                 <Share :title="`${$t('pronouns.intro')}: ${$t('pronouns.any.short')}`" />

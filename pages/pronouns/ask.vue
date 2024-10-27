@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { shortForVariant } from '~/src/buildPronoun.ts';
+
 definePageMeta({
     translatedPaths: (config) => {
         if (!config.pronouns.enabled || !config.pronouns.ask) {
@@ -15,10 +17,10 @@ if (!config.pronouns.enabled || !config.pronouns.ask) {
 
 const { $translator: translator } = useNuxtApp();
 const route = useRoute();
-const variant = route.meta.variant;
+const variant = route.meta.variant as string;
 
 useSimpleHead({
-    title: translator.translate(`pronouns.ask.header.${variant}`),
+    title: `${translator.translate('pronouns.intro')}: ${shortForVariant('ask', variant, translator)}`,
     description: translator.translate('pronouns.ask.description'),
     banner: `api/banner/${variant}.png`,
 }, translator);
@@ -34,12 +36,8 @@ useSimpleHead({
         <section>
             <div class="alert alert-primary">
                 <h2 class="text-center mb-0">
-                    <strong><T>pronouns.ask.header.{{ variant }}</T></strong>
+                    <strong><Spelling :text="shortForVariant('ask', variant, translator)" /></strong>
                 </h2>
-            </div>
-            <div class="alert alert-light">
-                <Icon v="info-circle" />
-                <T>pronouns.ask.description</T>
             </div>
         </section>
 
@@ -55,27 +53,19 @@ useSimpleHead({
             </ul>
         </section>
 
-        <AdPlaceholder :phkey="['content-0', 'content-mobile-0']" />
-
         <section>
-            <ul class="list-group mt-4">
-                <li class="list-group-item">
-                    <ul>
-                        <li v-for="otherVariant in config.pronouns.ask.routes" :key="otherVariant">
-                            <nuxt-link :to="{ name: `pronouns-${otherVariant}` }">
-                                <strong><T>pronouns.ask.short.{{ otherVariant }}</T></strong>
-                            </nuxt-link>
-                        </li>
-                    </ul>
-                </li>
-                <nuxt-link :to="{ name: 'pronouns' }" class="list-group-item list-group-item-action text-center">
-                    <Icon v="ellipsis-h-alt" />
-                </nuxt-link>
-            </ul>
+            <div class="alert alert-light">
+                <Icon v="info-circle" />
+                <T>pronouns.ask.description</T>
+            </div>
         </section>
 
+        <AdPlaceholder :phkey="['content-0', 'content-mobile-0']" />
+
+        <PronounGroup :pronouns="config.pronouns.ask.routes" />
+
         <section>
-            <Share :title="`${$t('pronouns.intro')}: ${$t('pronouns.ask.description')}`" />
+            <Share :title="`${$t('pronouns.intro')}: ${shortForVariant('ask', variant, translator)}`" />
         </section>
 
         <Separator icon="info" />

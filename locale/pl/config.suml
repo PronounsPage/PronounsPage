@@ -48,14 +48,6 @@ pronouns:
             honorific: '#'
         examples: ['💫', '💙', '🐿']
     null:
-        description: '{/unikanie=Unikanie form nacechowanych płciowo}'
-        history: >
-            Niektóre osoby niebinarne preferują używanie form unikających precyzowania płci
-            zamiast tych nacechowanych czy to binarnie czy niebinarnie.
-            Warto też używać ich mówiąc o osobach, których płci nie znamy.
-            Choć w silnie zgenderyzowanym języku polskim jest to względnie trudne do zrobienia
-            i może lekko zmieniać znaczenie zdania,
-            to jednak wcale nie jest niemożliwe.
         routes: ['unikanie']
         ideas:
             -

@@ -20,19 +20,11 @@ pronouns:
             Some like when others alternate between those forms when talking about them.
         examples: ['li&ŝi', 'li&ĝi', 'ĝi&ri']
     null:
-        description: >
-            {/avoiding=Avoiding gendered forms} / {/no-pronouns=no pronouns} / {/null=null pronouns} /
-            {/pronounless=pronounless} / {/nullpronominal=nullpronominal} / {/nameself=nameself}
-        history: >
-            Some people prefer not using any pronouns, instead being referred by name, initial,
-            omitting pronouns with passive voice, or restructuring the sentence.
-            See: {https://web.archive.org/web/20211214214513/https://twitter.com/lypomania/status/1290274971642544128=lypomania's guide},
-            {https://web.archive.org/web/20230326021305/https://www.lgbtqia.wiki/wiki/Nullpronominal=Nullpronominal on LGBTA Wiki}
+        routes: ['avoiding']
         morphemes:
             pronoun_n: '#'
             pronoun_a: '#'
         examples: [':Andrea', ':S']
-        routes: ['avoiding']
         ideas:
             -
                 header: 'Use names or initials instead of pronouns'

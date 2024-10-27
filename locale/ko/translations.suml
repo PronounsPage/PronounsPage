@@ -78,6 +78,12 @@ pronouns:
             많은 사람들한테는 똑바로 쓴 대명사가 중요하는데,
             어떤 사람들은 아무 대명사가 괜찮습니다.
         options: '옵션을 확인하세요. [share]{/pronouns=here}.'
+    null:
+        header:
+            avoiding: '대명사 없음 / 무효 대명사 / 자기 이름'
+        description: >
+            어떤 사람들은 대명사를 사용하지 않고 대신 이름, 이니셜 또는 수동태로 대명사를 생략하는 것을 선호합니다
+            ({https://web.archive.org/web/20230326021305/https://www.lgbtqia.wiki/wiki/Nullpronominal=널 의례적인}.
     others: '기타 양식'
     othersRaw: '기타'
     or: '아님'

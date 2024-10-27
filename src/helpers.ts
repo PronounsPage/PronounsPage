@@ -453,6 +453,10 @@ export const isValidLink = (url: string | URL): boolean => {
     }
 };
 
+export const addSlash = (link: string): string => {
+    return link + (['*', '\''].includes(link.substring(link.length - 1)) ? '/' : '');
+};
+
 export const parseUserJwt = (token: string, publicKey: string, allLocalesUrls: string[]): User | null => {
     try {
         const parsed = jwt.verify(token, publicKey, {

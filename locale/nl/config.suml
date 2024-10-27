@@ -17,8 +17,7 @@ pronouns:
         description: 'Veel non-binaire personen gebruiken afwisselend meer dan een vorm en vinden het prima dat je beiden gebruikt.'
         examples: ['hij&zij', 'hij&hen', 'zij&hen']
     null:
-        description: 'Geen voornaamwoorden'
-        history: 'Sommige mensen gebruiken liever geen enkel voornaamwoord, en worden liever aangesproken met hun naam, initialen, of willen liever dat je voornaamwoorden ontwijkt door passieve zinnen te maken.'
+        routes: ['geen-voornaamwoorden']
         morphemes:
             nominative: '#'
             accusative: '#'

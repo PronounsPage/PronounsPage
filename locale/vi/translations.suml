@@ -75,6 +75,15 @@ pronouns:
         header: 'Danh xưng hoán đổi'
         raw: 'hoán đổi'
     null:
+        header:
+            tránh: 'Tránh các từ chỉ giới tính'
+            bỏ-danh-xưng: 'không dùng danh xưng'
+            tên: 'danh xưng là tên'
+        short:
+            bỏ-danh-xưng: 'bỏ danh xưng'
+        description: >
+            Có người không muốn dùng bất cứ danh xưng nào, thay vào đó là tên, tên viết tắt/kí hiệu,
+            việc lược bỏ danh xưng bằng cấu trúc câu bị động, hoặc thay đổi cấu trúc câu nói.
         button: 'Tạo đường link với tên hoặc tên viết tắt'
         base: 'Tên hoặc tên viết tắt'
     generated: 'Những danh xưng này đã được tạo bằng trình tạo danh xưng. Tập thể pronouns.page không chịu bất kì trách nhiệm gì về những danh xưng này.'

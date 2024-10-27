@@ -79,6 +79,18 @@ pronouns:
             pentru ei, pe alții nu îi deranjează să le fie adresați în orice fel – atâta timp cât îți poți da seama din
             context despre cine se vorbește.
         options: 'vezi pronumele [share]{/pronume=aici}.'
+    null:
+        header:
+            evitare: 'Evitarea pronumelor cu gen'
+            fara-pronume: 'fără pronume'
+            nume: 'doar nume'
+        short:
+            fara-pronume: 'fără pronume'
+        description: >
+            Unele persoane preferă să nu folosească niciun pronume, fiind referiți după nume, după inițială sau
+            evitând pronumele folosind voce pasivă sau restructurând propozițiile.
+            Vezi: {https://web.archive.org/web/20211214214513/https://twitter.com/lypomania/status/1290274971642544128=ghidul lui lypomania (în lb. engleză)},
+            {https://web.archive.org/web/20230326021305/https://www.lgbtqia.wiki/wiki/Nullpronominal=Nul-pronominal pe LGBTA Wiki (în lb. engleză)}
     others: 'Alte forme'
     othersRaw: 'altele'
     or: 'sau'

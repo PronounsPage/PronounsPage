@@ -1,3 +1,111 @@
+<script setup lang="ts">
+import { examples, pronouns, pronounLibrary } from '~/src/data.ts';
+import { buildPronoun } from '~/src/buildPronoun.ts';
+import { useNuxtApp } from 'nuxt/app';
+import useSimpleHead from '~/composables/useSimpleHead.ts';
+import GrammarTables from '~/data/pronouns/GrammarTables.vue';
+import LinkedText from '~/components/LinkedText.vue';
+import { ExampleCategory, SourceLibrary } from '~/src/classes.ts';
+import useConfig from '~/composables/useConfig.ts';
+
+definePageMeta({
+    name: 'all',
+    path: '/:path(.*)',
+});
+
+const { $translator: translator } = useNuxtApp();
+const route = useRoute();
+const config = useConfig();
+
+const key = computed(() => {
+    let url = route.path;
+    if (config.pronouns.prefix) {
+        if (!url.startsWith(config.pronouns.prefix)) {
+            return null;
+        }
+        url = url.substring(config.pronouns.prefix.length);
+    }
+    return decodeURIComponent(url.substr(1).replace(/\/$/, ''));
+});
+
+const selectedPronoun = config.pronouns.enabled && key
+    ? buildPronoun(pronouns, key.value, config, translator)
+    : null;
+
+const glue = ` ${translator.translate('pronouns.or')} `;
+
+if (selectedPronoun) {
+    useSimpleHead({
+        title: `${translator.translate('pronouns.intro')}: ${selectedPronoun.name(glue)}`,
+        description: [
+            translator.translate('pronouns.examples.header', {}, false),
+            translator.translate('pronouns.grammarTable', {}, false),
+            translator.translate('sources.headerLong', {}, false),
+        ].filter((x) => !!x).join(', '),
+        banner: `api/banner${route.path.replace(/\/$/, '')}.png`,
+    }, translator);
+}
+
+const { data: sources } = useFetch('/api/sources', { lazy: true });
+
+const isNull = key.value?.startsWith(':');
+
+const exampleCategories = ExampleCategory.from(examples, config);
+const nameOptions = selectedPronoun ? selectedPronoun.nameOptions() : [];
+const pronounGroup = pronounLibrary.find(selectedPronoun);
+
+const comprehensive = useComprehensive();
+
+const sourceLibrary = computed(() => {
+    if (sources.value === null) {
+        return null;
+    }
+    return new SourceLibrary(config, sources.value);
+});
+const groupedSources = computed(() => {
+    if (!selectedPronoun || sourceLibrary.value === null || Object.hasOwn(route.query, 'nosources')) {
+        return {};
+    }
+
+    let key = selectedPronoun.canonicalName;
+    if (config.sources.enabled && config.sources.mergePronouns[key] !== undefined) {
+        key = config.sources.mergePronouns[key];
+    }
+    return sourceLibrary.value.getForPronounExtended(key);
+});
+
+const addSlash = (link: string) => {
+    return link + (['*', '\''].includes(link.substr(link.length - 1)) ? '/' : '');
+};
+
+const counter = ref(0);
+const counterHandle = ref<number | undefined>();
+const counterSpeed = ref(3000);
+
+const setCounterInterval = () => {
+    if (counterHandle.value) {
+        clearInterval(counterHandle.value);
+    }
+    if (counterSpeed.value > 0) {
+        counter.value++;
+        counterHandle.value = setInterval((_) => counter.value++, counterSpeed.value);
+    }
+};
+
+watch(counterSpeed, () => setCounterInterval());
+onMounted(() => setCounterInterval());
+
+const counterPause = () => {
+    counterSpeed.value = 0;
+};
+const counterSlow = () => {
+    counterSpeed.value = 3000;
+};
+const counterFast = () => {
+    counterSpeed.value = 1000;
+};
+</script>
+
 <template>
     <Page>
         <NotFound v-if="!selectedPronoun" />
@@ -28,7 +136,7 @@
                 <div class="alert alert-primary">
                     <h2 class="text-center mb-0">
                         <template v-if="nameOptions.length === 1">
-                            <strong><Spelling escape :text="selectedPronoun.name(glue)" /></strong><small v-if="selectedPronoun.smallForm">/<Spelling :text="selectedPronoun.morphemes[selectedPronoun.smallForm]" /></small>
+                            <strong><Spelling escape :text="selectedPronoun.name(glue)" /></strong><small v-if="selectedPronoun.smallForm">/<Spelling :text="selectedPronoun.morphemes[selectedPronoun.smallForm] ?? ''" /></small>
                         </template>
                         <template v-else>
                             <template v-for="(nameOption, i) in nameOptions">
@@ -97,7 +205,11 @@
 
             <AdPlaceholder :phkey="['content-1', 'content-mobile-1']" />
 
-            <PronounGroup :pronoun-group="pronounGroup" />
+            <PronounGroup
+                v-if="pronounGroup"
+                :pronoun-group="pronounGroup.group"
+                :pronouns="pronounGroup.groupPronouns"
+            />
 
             <Avoiding v-if="isNull" />
 
@@ -123,147 +235,3 @@
         </div>
     </Page>
 </template>
-
-<script>
-import { examples, pronouns, pronounLibrary } from '~/src/data.ts';
-import { buildPronoun } from '~/src/buildPronoun.ts';
-import { useNuxtApp } from 'nuxt/app';
-import useSimpleHead from '~/composables/useSimpleHead.ts';
-import GrammarTables from '~/data/pronouns/GrammarTables.vue';
-import LinkedText from '~/components/LinkedText.vue';
-import { ExampleCategory, SourceLibrary } from '~/src/classes.ts';
-import useConfig from '~/composables/useConfig.ts';
-
-export default {
-    components: { LinkedText, GrammarTables },
-    setup() {
-        definePageMeta({
-            name: 'all',
-            path: '/:path(.*)',
-        });
-
-        const { $translator: translator } = useNuxtApp();
-        const route = useRoute();
-        const config = useConfig();
-
-        const key = computed(() => {
-            let url = route.path;
-            if (config.pronouns.prefix) {
-                if (!url.startsWith(config.pronouns.prefix)) {
-                    return null;
-                }
-                url = url.substring(config.pronouns.prefix.length);
-            }
-            return decodeURIComponent(url.substr(1).replace(/\/$/, ''));
-        });
-
-        const selectedPronoun = config.pronouns.enabled && key
-            ? buildPronoun(pronouns, key.value, config, translator)
-            : null;
-
-        const glue = ` ${translator.translate('pronouns.or')} `;
-
-        if (selectedPronoun) {
-            useSimpleHead({
-                title: `${translator.translate('pronouns.intro')}: ${selectedPronoun.name(glue)}`,
-                description: [
-                    translator.translate('pronouns.examples.header', {}, false),
-                    translator.translate('pronouns.grammarTable', {}, false),
-                    translator.translate('sources.headerLong', {}, false),
-                ].filter((x) => !!x).join(', '),
-                banner: `api/banner${route.path.replace(/\/$/, '')}.png`,
-            }, translator);
-        }
-
-        const { data: sources } = useFetch('/api/sources', { lazy: true });
-
-        return {
-            config,
-            glue,
-            selectedPronoun,
-            isNull: key.value?.startsWith(':'),
-            sources,
-        };
-    },
-    data() {
-        return {
-            exampleCategories: ExampleCategory.from(examples, this.config),
-            pronouns,
-            nameOptions: this.selectedPronoun ? this.selectedPronoun.nameOptions() : [],
-            pronounGroup: pronounLibrary.find(this.selectedPronoun),
-
-            counter: 0,
-            counterHandle: null,
-            counterSpeed: 1000,
-        };
-    },
-    computed: {
-        comprehensive: {
-            get() {
-                return Object.hasOwn(this.$route.query, this.config.pronouns.comprehensive);
-            },
-            set(value) {
-                if (value === this.comprehensive) {
-                    // prevent warning that $router.replace has no effect
-                    return;
-                }
-                const query = structuredClone(this.$route.query);
-                if (value) {
-                    query[this.config.pronouns.comprehensive] = null;
-                } else {
-                    delete query[this.config.pronouns.comprehensive];
-                }
-                this.$router.replace({ query });
-            },
-        },
-        sourceLibrary() {
-            if (this.sources === null) {
-                return null;
-            }
-            return new SourceLibrary(this.config, this.sources);
-        },
-        groupedSources() {
-            if (this.sourceLibrary === null || this.$route.query.hasOwnProperty('nosources')) {
-                return {};
-            }
-
-            let key = this.selectedPronoun.canonicalName;
-            if (this.config.sources.mergePronouns[key] !== undefined) {
-                key = this.config.sources.mergePronouns[key];
-            }
-            return this.sourceLibrary.getForPronounExtended(key);
-        },
-    },
-    mounted() {
-        if (process.client) {
-            this.counterSlow();
-        }
-    },
-    methods: {
-        addSlash(link) {
-            return link + (['*', '\''].includes(link.substr(link.length - 1)) ? '/' : '');
-        },
-        counterClear() {
-            if (this.counterHandle) {
-                clearInterval(this.counterHandle);
-            }
-        },
-        counterPause() {
-            this.counterSpeed = 0;
-            this.counterClear();
-        },
-        counterSlow() {
-            this.counterSpeed = 3000;
-            this.counterClear();
-            this.counter++;
-            this.counterHandle = setInterval((_) => this.counter++, this.counterSpeed);
-        },
-        counterFast() {
-            this.counterSpeed = 1000;
-            this.counterClear();
-            this.counter++;
-            this.counterHandle = setInterval((_) => this.counter++, this.counterSpeed);
-        },
-    },
-};
-</script>

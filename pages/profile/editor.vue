@@ -156,6 +156,7 @@
                             </p>
                         </div>
                         <OpinionListInput v-model="formData.pronouns" :validation="validatePronoun" :custom-opinions="formData.opinions" :maxitems="128" :maxlength="192" />
+                        <PronounsIndex />
                     </template>
 
                     <template #description-header>
@@ -382,6 +383,7 @@ import { buildList, isValidLink } from '~/src/helpers.ts';
 import { pronouns, pronounLibrary } from '~/src/data.ts';
 import { buildPronoun, buildPronounUsage } from '~/src/buildPronoun.ts';
 import { birthdateRange, formatDate, parseDate } from '~/src/birthdate.ts';
+import { addPronounInjectionKey } from '~/src/injectionKeys.ts';
 import opinions from '~/src/opinions.ts';
 import { buildCalendar } from '~/src/calendar/calendar.ts';
 import type { Config } from '~/locale/config.ts';
@@ -563,6 +565,10 @@ export default defineComponent({
         }, translator);
         const { isDark } = useDark();
         const { recommendedLinkProviders } = useLinkUtils();
+
+        provide(addPronounInjectionKey, (pronoun) => {
+            formData.value.pronouns.push({ value: pronoun, opinion: 'meh' });
+        });
 
         let profilesData;
         if (store.user) {
