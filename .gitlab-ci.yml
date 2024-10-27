@@ -91,6 +91,7 @@ check:
                 coverage_format: cobertura
                 path: coverage/cobertura-coverage.xml
             codequality: gl-codequality.json
+    timeout: 20m
 # include:
 #     - template: Security/Dependency-Scanning.gitlab-ci.yml
 #
@@ -125,3 +126,4 @@ deploy:
         - chmod 644 ~/.ssh/known_hosts
     script:
         - ssh $SSH_USER@$SSH_HOST "~/www/deploy.py $DEPLOY_TARGET $CI_COMMIT_REF_NAME"
+    timeout: 3h
