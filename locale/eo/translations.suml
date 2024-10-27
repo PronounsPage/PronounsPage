@@ -295,6 +295,7 @@ faq:
                     bonvenaj. {https://avris.it/blog/why-everyone-should-have-pronouns-in-their-bio=Legu pri pli da
                     kialoj (angla kaj pole).}
         change:
+            question: 'Ĉu mi povas ŝanĝi miajn pronomojn?'
             answer:
                 - >
                     Certe! Neniu surpriziĝas, kiam iu ŝanĝas siajn mondrigardon, stilon, hobiojn… Do kial estu strange,
@@ -311,6 +312,7 @@ faq:
                     Your gender won't drastically change just because you got confused once when someone called you “them”.
                     Don't worry. Experiment. See what fits you best.
         preferred-pronouns:
+            question: 'Kial mi ne diru «preferataj pronomoj»?'
             answer:
                 - >
                     Ĉar tio sugestas, ke ies pronomoj estas nur ties kaprico. Se iu nur <em>preferas</em> esti nomata
@@ -319,6 +321,7 @@ faq:
                     Ne! Ili estas niaj pronomoj kaj ne «perefataj pronomoj» same kiel niaj nomoj ne estas nur «preferataj
                     nomoj». Se vi zorgas pri viaj transgenraj kaj neduumaj amikoj kaj amatoj, nomu ilin ĝuste.
         gender-pronouns:
+            question: 'Kial mi ne diru «genraj pronomoj»?'
             answer:
                 - >
                     Ĉar genro ≠ pronomoj. Pronomoj estas nur gramatika afero. Neduumuloj povas uzi duumajn pronomojn, iuj
@@ -372,6 +375,8 @@ links:
 
     languageVersions: 'Alilingvaj versioj'
     blog: 'Blogo'
+    mediaShort: 'Sociaj retejoj'
+    media: 'Pronomejo.net (Pronouns.page) ĉe sociaj retejoj'
 
 people: ~
 
@@ -457,6 +462,7 @@ user:
         deprecated: 'Evitinda'
         broken: 'Aj ve, kara! Rompite 😢'
     code:
+        action: 'Validigi'
         invalid: 'Nevalida kodo.'
     account:
         changeUsername:
@@ -503,14 +509,13 @@ user:
         subject: 'Mesaĝo de moderiganto'
         intro: 'Sal! Unu el niaj moderigantoj sendis al vi ĉi tiun mesaĝon:'
     socialLookup: 'Ebligi mian profilon esti elserĉata per soci-retejaj traktiloj / identigiloj'
-    socialLookupWhy: '(uzeblas por integrado, discordaj botoj, retumilaj ekstencoj, …)'
+    socialLookupWhy: '(tio taŭgas por integrado, Discord-aj robotoj, retumilaj etendoj, …)'
     accountSwitch:
         add: 'Aldoni konton'
         helper: >
-            Unukonte vi povas havi nur unu karton po lingvo, kaj tiuj kartoj estas ligitaj per la komuna @uzantnomo. Sed
-            vi eble ankaŭ volus krei multajn sendependajn kontojn, ekzemple unu por laboro kaj alia aparta por via
-            amikaro. Se vi aldonos la kontojn ĉi tien, vi estos kapabla rapide komutiĝi inter ili.
-
+            Unukonte vi povas havi nur unu karton po lingvo kaj tiuj kartoj estas ligitaj per la komuna @uzantnomo. Tamen
+            eble vi volus krei ankaŭ multajn sendependajn kontojn, ekzemple unu por laboro kaj alian apartan por via
+            amikaro. Se vi aldonos la kontojn ĉi tien, vi povos rapide ŝanĝadi inter ili.
 profile:
     description: 'Priskribo'
     names: 'Nomoj'
@@ -541,12 +546,20 @@ profile:
     flagsInfo: 'Ŝovu kaj demetu viajn fierflagojn en ĉi tiun kadron.'
     flagsCustom: 'Alŝuti viajn flagojn'
     flagsCustomWarning: 'Ĉi tiu flago estis aldonita de uzanto. La teamo de pronomejo.net ne respondecas pri ĝi.'
+    flagsCustomForm:
+        label: 'Nomo de etikedo'
+        description: '(nedeviga) Mallonga priskribo de la etikedo'
+        link: '(nedeviga) Ligilo al pli da infromoj'
+        alt: '(nedeviga) Alternativa teksto priskribanta la aspekton de la flago (vidu malsupre)'
+        altExample: 'Jen ekzemplo de alternativa teksto'
     links: 'Ligiloj'
+    linksRecommended: 'Ni rekomendas ligi al'
     verifiedLinks:
         header: 'Aprobitaj ligiloj'
     column: 'Kolumno'
     opinions:
         header: 'Klarigo/opinisignoj'
+        description: 'Priskribo…'
         colours:
             _: '(Tiparkoloro...)'
             pink: 'Roza'
@@ -624,7 +637,8 @@ profile:
         atAlternative: 'Uzi ligilon kun /u/'
         customise: 'Agordi la ligilon'
     backup:
-        headerShort: 'Karta sekurkopiado'
+        header: 'Sekurkopiado de kartoj'
+        headerShort: 'Sekurkopiado'
         export:
             action: 'Generi sekurkopion'
             success: 'Sekurkopi-dosiero estas generata, elŝuto devas eki baldaŭ'
@@ -748,9 +762,12 @@ admin:
         user: 'Uzanto'
         createdAt: 'Dato de registriĝo'
         email: 'Retpoŝto'
+        roles: 'Permesoj'
+        profiles: 'Profiloj'
 
 table:
     empty: 'Neniu…'
+    count: 'Kvanto'
     scrollUp: 'Rulumi supren'
     more: 'Montri pli'
 
@@ -943,7 +960,7 @@ calendar:
         drag_day: 'Drag-Tago'
         idahobit: 'Internacia Tago Kontraŭ Homofobio, Transfobio kaj Ambaŭemfobio'
         lesbian_visibility_day: 'Internacia Tago de Videbleco de Lesboj'
-        coming_out_day: 'Elŝarankiĝ-Tago'
+        coming_out_day: 'Elŝrankiĝ-Tago'
         nonbinary_day: 'Internacia Tago de Neduumuloj'
         trans_remembrance_day: 'Tago de Memoro pri Transgenruloj'
         trans_visibility_day: 'Internacia Tago de Videbleco de Transgenruloj'
