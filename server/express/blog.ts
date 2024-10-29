@@ -1,19 +1,22 @@
-import { Router } from 'express';
-import { rootDir } from '../paths.ts';
-import { reactionOptions } from '~/src/blog/reactions.ts';
-import { handleErrorAsync } from '../../src/helpers.ts';
 import fs from 'fs';
+
+import { Router } from 'express';
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
+
+import { handleErrorAsync } from '../../src/helpers.ts';
+import { rootDir } from '../paths.ts';
+
 import type { Database } from '~/server/db.ts';
 import type { UserRow } from '~/server/express/user.ts';
+import { reactionOptions } from '~/src/blog/reactions.ts';
 
 export interface Post {
     slug: string;
     title: string;
     date: string;
     authors: string[];
-    hero: { src: string, alt: string, class: string } | null;
+    hero: { src: string; alt: string; class: string } | null;
 }
 
 const router = Router();
@@ -135,7 +138,7 @@ export interface BlogReactions {
 }
 
 const getReactions = async (db: Database, slug: string, userId: UserRow['id'] | undefined): Promise<BlogReactions> => {
-    const totalReactions = await db.all<{ c: number, emoji: string }>(SQL`SELECT COUNT(*) as c, emoji
+    const totalReactions = await db.all<{ c: number; emoji: string }>(SQL`SELECT COUNT(*) as c, emoji
         FROM blog_reactions
         WHERE locale = ${global.config.locale} AND slug = ${slug}
         GROUP BY emoji`);

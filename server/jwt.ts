@@ -1,7 +1,9 @@
-import jwt from 'jsonwebtoken';
 import fs from 'fs';
-import type { JwtPayload } from 'jsonwebtoken';
+
 import * as Sentry from '@sentry/node';
+import jwt from 'jsonwebtoken';
+import type { JwtPayload } from 'jsonwebtoken';
+
 import { rootDir } from './paths.ts';
 
 const __dirname = new URL('.', import.meta.url).pathname;

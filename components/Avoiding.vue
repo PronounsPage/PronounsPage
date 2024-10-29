@@ -24,8 +24,8 @@
 </template>
 
 <script>
-import { SourceLibrary } from '../src/classes.ts';
 import useConfig from '../composables/useConfig.ts';
+import { SourceLibrary } from '../src/classes.ts';
 
 export default {
     setup() {

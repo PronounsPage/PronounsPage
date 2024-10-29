@@ -1,9 +1,10 @@
 import * as Sentry from '@sentry/browser';
 
+import type { Config } from '../locale/config.ts';
+import type { Translations } from '../locale/translations.ts';
+
 import { deepGet } from './helpers.ts';
 import { listMissingTranslations } from './missingTranslations.ts';
-import type { Translations } from '../locale/translations.ts';
-import type { Config } from '../locale/config.ts';
 
 export class Translator {
     translations: Translations;

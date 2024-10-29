@@ -42,11 +42,12 @@
 <script lang="ts">
 import { useFetch, useNuxtApp } from 'nuxt/app';
 import { defineComponent } from 'vue';
-import { people } from '../src/data.ts';
+
+import useConfig from '../composables/useConfig.ts';
 import useSimpleHead from '../composables/useSimpleHead.ts';
 import { SourceLibrary } from '../src/classes.ts';
 import type { SourceRaw } from '../src/classes.ts';
-import useConfig from '../composables/useConfig.ts';
+import { people } from '../src/data.ts';
 
 export default defineComponent({
     async setup() {

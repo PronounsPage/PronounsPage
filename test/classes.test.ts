@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, test } from 'vitest';
 
+import type { Translations } from '../locale/translations.ts';
 import { Example, ExamplePart, MergedPronounGroup, PronounGroup, PronounLibrary } from '../src/classes.ts';
 import { Translator } from '../src/translator.ts';
-import type { Translations } from '../locale/translations.ts';
 
 import { configWithPronouns } from './fixtures/config.ts';
 
@@ -144,7 +144,7 @@ describe('when merging pronoun groups by key', () => {
         ];
         const library = new PronounLibrary(config, groups, pronouns);
         expect(library.byKey()).toEqual({
-            normative: new MergedPronounGroup('normative', [
+            'normative': new MergedPronounGroup('normative', [
                 {
                     group: groups[0],
                     groupPronouns: { he: pronouns.he, she: pronouns.she },

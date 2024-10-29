@@ -23,8 +23,9 @@
 <script lang="ts">
 import { useFetch, useNuxtApp } from 'nuxt/app';
 import { defineComponent } from 'vue';
-import useSimpleHead from '~/composables/useSimpleHead.ts';
+
 import useConfig from '~/composables/useConfig.ts';
+import useSimpleHead from '~/composables/useSimpleHead.ts';
 
 export default defineComponent({
     async setup() {

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import Suggested from '~/data/pronouns/Suggested.vue';
 import useConfig from '~/composables/useConfig.ts';
+import Suggested from '~/data/pronouns/Suggested.vue';
 
 definePageMeta({
     translatedPaths: (config) => translatedPathByConfigModule(config.pronouns),

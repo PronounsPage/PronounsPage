@@ -11,7 +11,7 @@
                 profile.timezone.time
             </T>
             <small class="text-muted">(UTC{{ timezone.offset ? timezone.offsetFormatted : '' }})</small>
-            <!--(<Tooltip :text="timezone.long">{{timezone.short}}</Tooltip>)-->
+            <!-- (<Tooltip :text="timezone.long">{{timezone.short}}</Tooltip>) -->
         </p>
         <p v-if="value.area || value.loc">
             <template v-if="value.area">
@@ -29,12 +29,13 @@
 </template>
 
 <script lang="ts">
-import { defineComponent } from 'vue';
-import useTimezone from '../composables/useTimezone.ts';
 import { DateTime } from 'luxon';
+import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
-import type { Timezone } from '../src/profile.ts';
+
+import useTimezone from '../composables/useTimezone.ts';
 import type { TimezoneInfo } from '../composables/useTimezone.ts';
+import type { Timezone } from '../src/profile.ts';
 
 interface Data {
     timezone: TimezoneInfo | null;

@@ -134,10 +134,11 @@
 </template>
 
 <script lang="ts">
-import { defineComponent } from 'vue';
 import { useNuxtApp, useAsyncData } from 'nuxt/app';
-import useSimpleHead from '../composables/useSimpleHead.ts';
+import { defineComponent } from 'vue';
+
 import useConfig from '../composables/useConfig.ts';
+import useSimpleHead from '../composables/useSimpleHead.ts';
 import useSpelling from '../composables/useSpelling.ts';
 
 interface Admin {

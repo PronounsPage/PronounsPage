@@ -1,8 +1,8 @@
 <script setup lang="ts">
+import MORPHEMES from '~/data/pronouns/morphemes.ts';
 import { ExampleCategory, ExamplePart, Pronoun } from '~/src/classes.ts';
 import Compressor from '~/src/compressor.ts';
 import { examples, pronounLibrary, pronouns } from '~/src/data.ts';
-import MORPHEMES from '~/data/pronouns/morphemes.ts';
 
 const config = useConfig();
 if (!config.pronouns.enabled || !config.pronouns.generator.enabled) {

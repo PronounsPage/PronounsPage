@@ -13,8 +13,9 @@
 
 <script>
 import { mapState } from 'pinia';
-import { sessionCookieSetting } from '../src/cookieSettings.ts';
+
 import useDialogue from '../composables/useDialogue.ts';
+import { sessionCookieSetting } from '../src/cookieSettings.ts';
 import { useMainStore } from '../store/index.ts';
 
 export default {

@@ -15,7 +15,7 @@
             </div>
             <figure>
                 <img src="/img-local/flags/iksatywy.png" :alt="$t('nouns.xNouns.flag.alt')">
-                <!--<figcaption><T>nouns.xNouns.flag.caption</T></figcaption>-->
+                <!-- <figcaption><T>nouns.xNouns.flag.caption</T></figcaption> -->
             </figure>
         </div>
 
@@ -201,10 +201,12 @@
 
 <script>
 import { useNuxtApp } from 'nuxt/app';
-import { Noun, NounDeclension, SourceLibrary } from '~/src/classes.ts';
+
 import NounsNav from './NounsNav.vue';
 import templates from './iksatywy.tsv';
+
 import useConfig from '~/composables/useConfig.ts';
+import { Noun, NounDeclension, SourceLibrary } from '~/src/classes.ts';
 
 const xDeclension = new NounDeclension({
     M: 'x',

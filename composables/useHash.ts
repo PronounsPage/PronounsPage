@@ -1,13 +1,13 @@
 export default () => {
     const getHash = (): string | null => {
-        if (!process.client) {
+        if (!import.meta.client) {
             return null;
         }
 
         return decodeURIComponent(window.location.hash.substring(1).replace(/=$/, ''));
     };
     const handleHash = (namespace: string, callback: (anchor: string) => void, checkAnchor = true): void => {
-        if (!process.client) {
+        if (!import.meta.client) {
             return;
         }
 
@@ -34,7 +34,7 @@ export default () => {
         }, 500);
     };
     const setHash = (namespace: string, value: string): void => {
-        if (!process.client) {
+        if (!import.meta.client) {
             return;
         }
         const current = getHash();
@@ -48,7 +48,7 @@ export default () => {
             '',
             document.title,
             window.location.pathname + window.location.search +
-                    (value ? `#${fullValue}` : ''),
+            (value ? `#${fullValue}` : ''),
         );
 
         if (typeof window !== 'undefined' && window.fusetag && window.fusetag.refreshSlots) {

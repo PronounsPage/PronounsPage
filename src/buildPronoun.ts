@@ -1,11 +1,12 @@
+import MORPHEMES from '../data/pronouns/morphemes.ts';
+import type { Config } from '../locale/config.ts';
+import type { PronounData, PronounGroupData } from '../locale/data.ts';
+
 import { Pronoun, PronounGroup } from './classes.ts';
 import type { PronounLibrary, PronounUsage } from './classes.ts';
 import Compressor from './compressor.ts';
 import { buildDict, buildList, isEmoji, splitSlashes, unescapeControlSymbols } from './helpers.ts';
-import MORPHEMES from '../data/pronouns/morphemes.ts';
-import type { Config } from '../locale/config.ts';
 import type { Translator } from './translator.ts';
-import type { PronounData, PronounGroupData } from '../locale/data.ts';
 
 export const addAliasesToPronouns = (pronouns: Record<string, Pronoun>): Record<string, Pronoun> => {
     const pronounsWithAliases: Record<string, Pronoun> = {};

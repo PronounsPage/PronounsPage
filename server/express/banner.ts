@@ -1,20 +1,22 @@
-import { Router } from 'express';
-import SQL from 'sql-template-strings';
 import { createCanvas, loadImage } from 'canvas';
 import type { CanvasRenderingContext2D, Image } from 'canvas';
-import type { Database } from '~/server/db.ts';
-import { rootDir } from '../paths.ts';
-import { loadSuml, loadSumlFromBase } from '../loader.ts';
-import avatar from '../avatar.ts';
+import { Router } from 'express';
+import SQL from 'sql-template-strings';
+
+import type { Translations } from '../../locale/translations.ts';
 import { buildPronounUsage, parsePronounGroups, parsePronouns } from '../../src/buildPronoun.ts';
-import type { PronounUsage } from '../../src/classes.ts';
 import { PronounLibrary } from '../../src/classes.ts';
-import { loadTsv } from '../../src/tsv.ts';
+import type { PronounUsage } from '../../src/classes.ts';
 import { handleErrorAsync } from '../../src/helpers.ts';
 import { Translator } from '../../src/translator.ts';
-import { registerLocaleFont } from '../localeFont.ts';
-import type { Translations } from '../../locale/translations.ts';
+import { loadTsv } from '../../src/tsv.ts';
 import type { User } from '../../src/user.ts';
+import avatar from '../avatar.ts';
+import { loadSuml, loadSumlFromBase } from '../loader.ts';
+import { registerLocaleFont } from '../localeFont.ts';
+import { rootDir } from '../paths.ts';
+
+import type { Database } from '~/server/db.ts';
 
 const translations = loadSuml('translations') as Translations;
 const baseTranslations = loadSumlFromBase('locale/_base/translations') as Translations;
@@ -54,7 +56,6 @@ const getBannerKey = defineCachedFunction(async (path: string, db: Database) => 
 
     const canvas = createCanvas(width, height);
     const context = canvas.getContext('2d');
-
 
     const bg = await loadImage('public/bg.png');
     context.drawImage(bg, 0, 0, width, height);

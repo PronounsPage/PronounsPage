@@ -82,9 +82,10 @@
 
 <script>
 import { useNuxtApp } from 'nuxt/app';
-import useSimpleHead from '~/composables/useSimpleHead.ts';
 import { mapState } from 'pinia';
+
 import useConfig from '~/composables/useConfig.ts';
+import useSimpleHead from '~/composables/useSimpleHead.ts';
 import { useMainStore } from '~/store/index.ts';
 
 export default {

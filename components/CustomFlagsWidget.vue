@@ -104,8 +104,9 @@
 
 <script>
 import draggable from 'vuedraggable';
-import { curry, isValidLink } from '../src/helpers.ts';
+
 import useDialogue from '../composables/useDialogue.ts';
+import { curry, isValidLink } from '../src/helpers.ts';
 
 export default {
     components: {

@@ -182,9 +182,9 @@
                 >
             </nuxt-link>
         </div>
-        <!--<div class="container">
+        <!-- <div class="container">
             <SafariWarning dismissable />
-        </div>-->
+        </div> -->
         <div v-if="$user() && $user()!.bannedReason" class="alert alert-danger mb-0 container">
             <p class="h4 mb-2">
                 <Icon v="ban" />
@@ -219,16 +219,17 @@
 </template>
 
 <script lang="ts">
-import { mapState } from 'pinia';
 import { DateTime } from 'luxon';
+import { mapState } from 'pinia';
 import type { RouteLocationRaw } from 'vue-router';
-import forbidden from '../src/forbidden.ts';
-import NounsNav from '../data/nouns/NounsNav.vue';
-import useConfig from '../composables/useConfig.ts';
-import { useMainStore } from '../store/index.ts';
-import type { User } from '../src/user.ts';
 
-type HeaderTo = { link: string, name?: never } | { name: string, link?: never };
+import useConfig from '../composables/useConfig.ts';
+import NounsNav from '../data/nouns/NounsNav.vue';
+import forbidden from '../src/forbidden.ts';
+import type { User } from '../src/user.ts';
+import { useMainStore } from '../store/index.ts';
+
+type HeaderTo = { link: string; name?: never } | { name: string; link?: never };
 
 type HeaderLink = HeaderTo & {
     header?: boolean;
@@ -365,11 +366,11 @@ export default defineComponent({
             }
 
             if (this.config.terminology.enabled && this.config.terminology.published ||
-                    this.config.calendar && this.config.calendar.enabled ||
-                    this.config.census && this.config.census.enabled ||
-                    this.config.inclusive && this.config.inclusive.enabled ||
-                    this.config.people && this.config.people.enabled ||
-                    this.config.contact && this.config.contact.team && this.config.contact.team.enabled
+                this.config.calendar && this.config.calendar.enabled ||
+                this.config.census && this.config.census.enabled ||
+                this.config.inclusive && this.config.inclusive.enabled ||
+                this.config.people && this.config.people.enabled ||
+                this.config.contact && this.config.contact.team && this.config.contact.team.enabled
             ) {
                 const extra = [
                     this.config.terminology.enabled && this.config.terminology.published ? 'terminology' : '',
@@ -450,7 +451,7 @@ export default defineComponent({
             return links;
         },
         showCensus(): boolean {
-            if (!process.client) {
+            if (!import.meta.client) {
                 return false;
             }
             const finished = !!parseInt(window.localStorage.getItem(`census-${this.config.census.edition}-finished`) || '0');
@@ -484,11 +485,11 @@ export default defineComponent({
         },
         isActiveRoute(link: HeaderLink) {
             return this.$route.name === link.name ||
-                    link.extra && this.$route.name && link.extra.includes((this.$route.name as string).split(':')[0]) ||
-                    (link.extra || []).includes(decodeURIComponent(this.$route.path)) ||
-                    (link.extra || []).filter((x) => x && (
-                        decodeURIComponent(this.$route.path).startsWith(`${x}/`) ||
-                        decodeURIComponent(this.$route.path).startsWith(`${x}:`))).length;
+                link.extra && this.$route.name && link.extra.includes((this.$route.name as string).split(':')[0]) ||
+                (link.extra || []).includes(decodeURIComponent(this.$route.path)) ||
+                (link.extra || []).filter((x) => x && (
+                    decodeURIComponent(this.$route.path).startsWith(`${x}/`) ||
+                    decodeURIComponent(this.$route.path).startsWith(`${x}:`))).length;
         },
         documentClicked(): void {
             if (this.hamburgerActive) {

@@ -1,6 +1,7 @@
 import crypto from 'crypto';
-import fs from 'fs';
 import type { KeyObject, BinaryLike } from 'crypto';
+import fs from 'fs';
+
 import { rootDir } from './paths.ts';
 
 class Crypto {

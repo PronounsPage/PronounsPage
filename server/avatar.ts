@@ -1,8 +1,9 @@
-import { fallbackAvatar, gravatar, now } from '../src/helpers.ts';
 import SQL from 'sql-template-strings';
+
+import { fallbackAvatar, gravatar, now } from '../src/helpers.ts';
+
 import type { Database } from './db.ts';
 import type { UserRow } from './express/user.ts';
-
 
 const fromPayload = (payloadJson: string): string => {
     const payload = JSON.parse(payloadJson);

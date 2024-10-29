@@ -40,9 +40,10 @@
 
 <script>
 import { mapState } from 'pinia';
-import { longtimeCookieSetting } from '../src/cookieSettings.ts';
+
 import useConfig from '../composables/useConfig.ts';
 import useDialogue from '../composables/useDialogue.ts';
+import { longtimeCookieSetting } from '../src/cookieSettings.ts';
 import { useMainStore } from '../store/index.ts';
 
 const konami = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];

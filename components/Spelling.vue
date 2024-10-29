@@ -1,8 +1,9 @@
 <script lang="ts">
 import { defineComponent, h } from 'vue';
+
+import useSpelling from '../composables/useSpelling.ts';
 import { escapeHtml } from '../src/helpers.ts';
 import { safeInlineMarkdown } from '../src/simpleMarkdown.ts';
-import useSpelling from '../composables/useSpelling.ts';
 
 export default defineComponent({
     props: {

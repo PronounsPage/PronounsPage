@@ -25,6 +25,7 @@
 
 <script>
 import { defineComponent } from 'vue';
+
 import useHash from '../composables/useHash.ts';
 
 export default defineComponent({

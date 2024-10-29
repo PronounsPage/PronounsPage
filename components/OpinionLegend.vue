@@ -22,8 +22,9 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import opinions from '../src/opinions.ts';
 import type { PropType } from 'vue';
+
+import opinions from '../src/opinions.ts';
 import type { Opinion } from '../src/opinions.ts';
 
 export default defineComponent({

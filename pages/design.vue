@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { useNuxtApp } from 'nuxt/app';
-import PropertyDisplay from '~/components/PropertyDisplay.vue';
+
 import useSimpleHead from '../composables/useSimpleHead.ts';
+
 import { colours } from '@/src/styling.ts';
+import PropertyDisplay from '~/components/PropertyDisplay.vue';
 
 const fonts = [
     {

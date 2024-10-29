@@ -1,4 +1,5 @@
 import { defineNuxtRouteMiddleware, navigateTo } from 'nuxt/app';
+
 import useConfig from '../composables/useConfig.ts';
 
 export default defineNuxtRouteMiddleware((to) => {

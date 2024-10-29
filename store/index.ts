@@ -1,10 +1,11 @@
 import { useRuntimeConfig } from 'nuxt/app';
 import type { RuntimeConfig } from 'nuxt/schema';
 import { defineStore } from 'pinia';
-import { buildDict, parseUserJwt } from '../src/helpers.ts';
+
 import type { Day } from '../src/calendar/helpers.ts';
-import type { Account, User } from '../src/user.ts';
+import { buildDict, parseUserJwt } from '../src/helpers.ts';
 import type { Translator } from '../src/translator';
+import type { Account, User } from '../src/user.ts';
 
 export interface RootState {
     token: string | null;
@@ -13,7 +14,7 @@ export interface RootState {
     spelling: string | null;
     highlightedMorphemes: Set<string>;
     lightboxUrl: string | null;
-    selectedDay: Day | null,
+    selectedDay: Day | null;
     darkMode: boolean;
     translationModeVisible: boolean;
     translationMode: boolean;
@@ -96,7 +97,7 @@ export const useMainStore = defineStore('main', {
         translationPause() {
             this.translationMode = false;
         },
-        translate({ translator, key, newValue }: { translator: Translator, key: string, newValue: string }) {
+        translate({ translator, key, newValue }: { translator: Translator; key: string; newValue: string }) {
             if (newValue !== translator.get(key, false, false, false)) {
                 const translationChanges = { ...this.translationChanges };
                 translationChanges[key] = newValue;

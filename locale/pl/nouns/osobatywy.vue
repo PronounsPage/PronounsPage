@@ -94,9 +94,11 @@
 
 <script>
 import { useNuxtApp } from 'nuxt/app';
-import { Noun, SourceLibrary } from '~/src/classes.ts';
+
 import NounsNav from './NounsNav.vue';
+
 import useConfig from '~/composables/useConfig.ts';
+import { Noun, SourceLibrary } from '~/src/classes.ts';
 
 export default {
     components: { NounsNav },

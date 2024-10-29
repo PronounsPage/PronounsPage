@@ -111,10 +111,11 @@
 </template>
 
 <script>
-import { pronounLibrary } from '../src/data.ts';
 import { LazyHydrationWrapper } from 'vue3-lazy-hydration';
+
 import useConfig from '../composables/useConfig.ts';
 import useDialogue from '../composables/useDialogue.ts';
+import { pronounLibrary } from '../src/data.ts';
 
 export default {
     components: { LazyHydrationWrapper },

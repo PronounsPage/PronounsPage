@@ -54,8 +54,8 @@
 </template>
 
 <script>
-import { pronouns } from '~/src/data.ts';
 import { getPronoun } from '~/src/buildPronoun.ts';
+import { pronouns } from '~/src/data.ts';
 import { buildDict } from '~/src/helpers.ts';
 
 export default {

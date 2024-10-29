@@ -1,16 +1,17 @@
 import './setup.ts';
 
-import type { Screenshot } from 'pageres';
-import Pageres from 'pageres';
+import { S3 } from '@aws-sdk/client-s3';
 import * as Sentry from '@sentry/node';
-import isHighLoadTime from './overload.js';
-import type { Database } from './db.ts';
-import dbConnection from './db.ts';
-import allLocales from '../locale/locales.ts';
+import Pageres from 'pageres';
+import type { Screenshot } from 'pageres';
 import { ulid } from 'ulid';
 
+import allLocales from '../locale/locales.ts';
+
 import { awsConfig, awsParams } from './aws.ts';
-import { S3 } from '@aws-sdk/client-s3';
+import dbConnection from './db.ts';
+import type { Database } from './db.ts';
+import isHighLoadTime from './overload.js';
 
 const s3 = new S3(awsConfig);
 
@@ -28,7 +29,7 @@ const sleep = (ms: number): Promise<void> => new Promise((res) => setTimeout(res
 const modes = ['light', 'dark'] as const;
 
 const shoot = async (db: Database, mode: 'light' | 'dark'): Promise<void> => {
-    const profiles = (await db.all<{ id: string, locale: string, username: string }>(`
+    const profiles = (await db.all<{ id: string; locale: string; username: string }>(`
             SELECT profiles.id, profiles.locale, users.username
             FROM profiles
             LEFT JOIN users on profiles.userId = users.id

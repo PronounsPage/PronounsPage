@@ -17,6 +17,7 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
+
 import { buildImageUrl } from '../src/helpers.ts';
 import { useMainStore } from '../store/index.ts';
 

@@ -28,6 +28,7 @@
 
 <script>
 import ClipboardJS from 'clipboard';
+
 import { COLOURS } from '../src/contact.js';
 
 // adapted from https://shareon.js.org (MIT)

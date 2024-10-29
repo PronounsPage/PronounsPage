@@ -1,8 +1,10 @@
-import { Router } from 'express';
-import { rootDir } from '../paths.ts';
-import { handleErrorAsync } from '../../src/helpers.ts';
-import buildLocaleList from '../../src/buildLocaleList.ts';
 import fs from 'fs';
+
+import { Router } from 'express';
+
+import buildLocaleList from '../../src/buildLocaleList.ts';
+import { handleErrorAsync } from '../../src/helpers.ts';
+import { rootDir } from '../paths.ts';
 
 const router = Router();
 

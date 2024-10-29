@@ -21,13 +21,14 @@
 
 <script lang="ts">
 import { useFetch } from 'nuxt/app';
-import { defineComponent } from 'vue';
 import { storeToRefs } from 'pinia';
-import { Day } from '../src/calendar/helpers.ts';
+import { defineComponent } from 'vue';
+
+import logoSvg from '../public/logo/logo.svg?raw';
 import { buildCalendar } from '../src/calendar/calendar.ts';
+import { Day } from '../src/calendar/helpers.ts';
 import { ImmutableArray } from '../src/helpers.ts';
 import { useMainStore } from '../store/index.ts';
-import logoSvg from '../public/logo/logo.svg?raw';
 
 interface Data {
     svg: string;

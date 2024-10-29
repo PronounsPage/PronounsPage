@@ -1,4 +1,5 @@
 import fs from 'fs';
+
 import { createGenerator } from 'ts-json-schema-generator';
 
 const __dirname = new URL('.', import.meta.url).pathname;

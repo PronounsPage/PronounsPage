@@ -32,6 +32,7 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
+
 import { genders, gendersWithNumerus } from '../src/classes.ts';
 import type { MinimalNoun } from '../src/classes.ts';
 import { nounTemplates } from '../src/data.ts';

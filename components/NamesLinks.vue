@@ -6,6 +6,7 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
+
 import useConfig from '../composables/useConfig.ts';
 
 export default defineComponent({

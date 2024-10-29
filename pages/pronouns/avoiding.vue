@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useNuxtApp } from 'nuxt/app';
+
 import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 import { shortForVariant } from '~/src/buildPronoun.ts';

@@ -19,9 +19,10 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
+
+import useConfig from '../composables/useConfig.ts';
 import { getSocialLinks } from '../src/contact.js';
 import { groupBy } from '../src/helpers.ts';
-import useConfig from '../composables/useConfig.ts';
 
 export default defineComponent({
     setup() {

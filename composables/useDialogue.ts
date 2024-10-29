@@ -1,6 +1,7 @@
 import { useNuxtApp } from 'nuxt/app';
-import { getCurrentInstance, h, render } from 'vue';
 import type { FetchOptions } from 'ofetch';
+import { getCurrentInstance, h, render } from 'vue';
+
 import DialogueBox from '../components/DialogueBox.vue';
 import type { DialogueMessage } from '../components/DialogueBox.vue';
 import type { Color, ModalSize } from '../src/bootstrap.ts';
@@ -63,7 +64,6 @@ export default (to: string = 'body') => {
     ): Promise<void> => {
         return show(true, message, colour, undefined, undefined).then(() => undefined);
     };
-
 
     const editor = (
         value: string | string[],

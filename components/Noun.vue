@@ -32,9 +32,9 @@
 <script lang="ts">
 import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
-import type { genders, MinimalNoun } from '../src/classes.ts';
 
 import useConfig from '../composables/useConfig.ts';
+import type { genders, MinimalNoun } from '../src/classes.ts';
 
 export default defineComponent({
     props: {

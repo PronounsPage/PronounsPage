@@ -55,7 +55,6 @@ home:
             مجموعة من أشخاص لا نعرفهم.
     million: 'نحن نحتفل بمليون حساب مسجل! شكرًا لكم جميعا!'
 
-
 pronouns:
     header: 'الضمائر'
     headerLong: 'الضمائر'
@@ -131,7 +130,6 @@ sources:
     otherVersions: 'في لغات أخرى'
     referenced: 'أمثلة على الاستخدام'
 
-
 nouns:
     header: 'القاموس'
     headerLong: 'قاموس الأسماء المحايدة للجنس'
@@ -198,7 +196,6 @@ terminology:
     category: 'الفئة'
     images: 'صور إضافية، من خارج مجموعة الأعلام'
     definition: 'التعريف'
-
 
 faq:
     header: 'الأسئلة الشائعة'
@@ -487,7 +484,6 @@ contact:
             footer: 'المهام الفنية والتقنية'
         design:
             header: 'إرشادات التصاميم والموارد'
-
 
 support:
     header: 'المساعدة'

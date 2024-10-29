@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'vitest';
+
 import type { Config } from '~/locale/config.ts';
 import allLocales from '~/locale/locales.ts';
 import { loadSumlFromBase } from '~/server/loader.ts';

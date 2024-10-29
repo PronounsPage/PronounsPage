@@ -76,6 +76,7 @@
 
 <script>
 import { useNuxtApp, useFetch } from 'nuxt/app';
+
 import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 

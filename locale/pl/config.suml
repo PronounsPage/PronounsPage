@@ -2974,7 +2974,6 @@ english:
                 - >
                     Many nonbinary people use more than one form interchangeably and are fine with being called either of them.
 
-
 contact:
     enabled: true
     route: 'kontakt'

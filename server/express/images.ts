@@ -1,18 +1,19 @@
-import { Router } from 'express';
-import { getH3Event } from 'h3-express';
-import { ulid } from 'ulid';
+import fs from 'fs';
+import path from 'path';
+
+import { S3 } from '@aws-sdk/client-s3';
 import { loadImage, createCanvas } from 'canvas';
 import type { Canvas } from 'canvas';
-import { handleErrorAsync } from '../../src/helpers.ts';
+import { Router } from 'express';
+import { getH3Event } from 'h3-express';
 import sharp from 'sharp';
-import fs from 'fs';
 import SQL from 'sql-template-strings';
-import path from 'path';
-import { rootDir } from '../paths.ts';
-import auditLog from '../audit.ts';
+import { ulid } from 'ulid';
 
+import { handleErrorAsync } from '../../src/helpers.ts';
+import auditLog from '../audit.ts';
 import { awsConfig, awsParams } from '../aws.ts';
-import { S3 } from '@aws-sdk/client-s3';
+import { rootDir } from '../paths.ts';
 
 const sizes = {
     big: [1200, false],
@@ -133,7 +134,7 @@ router.get('/downloads', handleErrorAsync(async (req, res) => {
 
     const stats: Record<string, number> = {};
 
-    const downloads = await req.db.all<{ filename: string, c: number }>(SQL`
+    const downloads = await req.db.all<{ filename: string; c: number }>(SQL`
         SELECT filename, count(*) as c FROM downloads WHERE locale = ${global.config.locale} GROUP BY filename;
     `);
     for (const { filename, c } of downloads) {

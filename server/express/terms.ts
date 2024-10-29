@@ -1,11 +1,12 @@
-import type { Request } from 'express';
 import { Router } from 'express';
+import type { Request } from 'express';
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
+
 import { handleErrorAsync, sortClearedLinkedText, clearKey } from '../../src/helpers.ts';
+import type { User } from '../../src/user.ts';
 import auditLog from '../audit.ts';
 import type { Database } from '../db.ts';
-import type { User } from '../../src/user.ts';
 
 interface TermDb {
     id: string;

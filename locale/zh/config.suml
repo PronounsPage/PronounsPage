@@ -136,7 +136,6 @@ contact:
         enabled: true
         route: 'team' # TODO
 
-
 support:
     enabled: true
 

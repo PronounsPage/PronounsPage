@@ -65,7 +65,7 @@ const declensionPatterns: Record<string, DeclensionPattern> = {
             A_pl: 'meine besten Lehris',
         }),
     },
-    Inklusivum: {
+    'Inklusivum': {
         info: `
             Formen vorgestellt vom {https://geschlechtsneutral.net/=Verein für geschlechtsneutrales Deutsch}.<br><br>
             Siehe auch: {/en/em=Neopronomen „en“}.
@@ -91,7 +91,7 @@ const declensionPatterns: Record<string, DeclensionPattern> = {
             A_pl: 'meine besten Lehrerne',
         }),
     },
-    Indefinitivum: {
+    'Indefinitivum': {
         info: `
             Formen vorgestellt von {https://www.geschlechtsneutral.com/lit/Liminalis-2008-Sylvain-Balzer.pdf=Cabala de Sylvain und Carsten Balzer}.<br><br>
             Siehe auch: {/nin=Neopronomen „nin/nim“}.
@@ -158,7 +158,7 @@ const declensionPatterns: Record<string, DeclensionPattern> = {
             A: 'Arbeitex',
         }),
     },
-    Ojum: {
+    'Ojum': {
         info: `
             Formen vorgestellt von {https://www.frumble.de/blog/2021/03/26/ueberlegungen-zu-einer-genderneutralen-deutschen-grammatik=Frumble}.<br><br>
             Siehe auch: {/oj=Neopronomen „oj/ojm“}.<br><br>
@@ -329,7 +329,7 @@ const declensionPatterns: Record<string, DeclensionPattern> = {
             A_pl: 'meine besten LehrerInnen',
         }),
     },
-    Diminuitiv: {
+    'Diminuitiv': {
         warning: `
             Die Verniedlichungsform benutzt zwar das Neutrum und ist damit eine normativ neutrale Form,
             jedoch zeichnet diese Form üblicherweise kleine und junge Nomen aus.

@@ -10,8 +10,9 @@
 <script lang="ts">
 import { useAsyncData } from 'nuxt/app';
 import { defineComponent } from 'vue';
-import { fetchJson } from '../src/fetchJson.ts';
+
 import useConfig from '../composables/useConfig.ts';
+import { fetchJson } from '../src/fetchJson.ts';
 
 export default defineComponent({
     props: {

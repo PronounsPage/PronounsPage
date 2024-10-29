@@ -9,6 +9,7 @@
 <script lang="ts">
 import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
+
 import { Pronoun } from '../src/classes.ts';
 import { intersection } from '../src/sets.ts';
 import { useMainStore } from '../store/index.ts';

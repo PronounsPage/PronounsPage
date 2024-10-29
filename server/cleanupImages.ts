@@ -1,9 +1,10 @@
 import './setup.ts';
 
-import dbConnection from './db.ts';
-import { awsConfig, awsParams } from './aws.ts';
 import { S3 } from '@aws-sdk/client-s3';
 import type { ListObjectsV2Output, ObjectIdentifier, _Object } from '@aws-sdk/client-s3';
+
+import { awsConfig, awsParams } from './aws.ts';
+import dbConnection from './db.ts';
 
 const execute = process.env.EXECUTE === '1';
 

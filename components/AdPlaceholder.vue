@@ -37,11 +37,12 @@
 </template>
 
 <script>
+import { mapState } from 'pinia';
+
+import useConfig from '../composables/useConfig.ts';
 import adPlaceholders from '../src/adPlaceholders.js';
 import getAdsInternal from '../src/adsInternal.js';
-import { mapState } from 'pinia';
 import { randomItemWeighted } from '../src/helpers.ts';
-import useConfig from '../composables/useConfig.ts';
 import { useMainStore } from '../store/index.ts';
 
 const MOBILE_BREAKPOINT = 992;

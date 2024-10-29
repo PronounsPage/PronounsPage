@@ -176,27 +176,28 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import { pronounLibrary } from '../src/data.ts';
-import type { PronounLibrary } from '../src/classes.ts';
-import { Source } from '../src/classes.ts';
+
 import useConfig from '../composables/useConfig.ts';
 import useDialogue from '../composables/useDialogue.ts';
+import { Source } from '../src/classes.ts';
+import type { PronounLibrary } from '../src/classes.ts';
+import { pronounLibrary } from '../src/data.ts';
 
 interface Data {
     form: {
-        pronouns: string[],
-        type: string,
-        author: string,
-        title: string,
-        extra: string,
-        year: number | null,
-        fragments: string[],
-        comment: string | null,
-        images: string[],
-        link: string | null,
-        spoiler: boolean,
-        key: string | null,
-        base: string | null,
+        pronouns: string[];
+        type: string;
+        author: string;
+        title: string;
+        extra: string;
+        year: number | null;
+        fragments: string[];
+        comment: string | null;
+        images: string[];
+        link: string | null;
+        spoiler: boolean;
+        key: string | null;
+        base: string | null;
     };
     sourceTypes: typeof Source.TYPES;
     submitting: boolean;

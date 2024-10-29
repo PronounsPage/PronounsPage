@@ -1,10 +1,12 @@
+import futurus from 'avris-futurus';
 import { useCookie } from 'nuxt/app';
 import zhConverter from 'zh_cn_zh_tw';
-import futurus from 'avris-futurus';
+
 import { longtimeCookieSetting } from '../src/cookieSettings.ts';
 import { escapeHtml } from '../src/helpers.ts';
-import useConfig from './useConfig.ts';
 import { useMainStore } from '../store/index.ts';
+
+import useConfig from './useConfig.ts';
 
 declare global {
     interface Window {

@@ -34,6 +34,7 @@
 <script>
 import { mapState } from 'pinia';
 import Suml from 'suml';
+
 import useConfig from '../composables/useConfig.ts';
 import useDialogue from '../composables/useDialogue.ts';
 import { useMainStore } from '../store/index.ts';

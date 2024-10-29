@@ -1,7 +1,7 @@
 <script setup lang="ts">
+import type { BlogReactions } from '~/server/express/blog.ts';
 import { reactionOptions } from '~/src/blog/reactions.ts';
 import { useMainStore } from '~/store/index.ts';
-import type { BlogReactions } from '~/server/express/blog.ts';
 
 const props = defineProps<{
     slug: string;

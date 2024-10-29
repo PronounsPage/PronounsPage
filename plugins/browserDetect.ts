@@ -6,11 +6,11 @@ export default defineNuxtPlugin(() => {
     const headers = useRequestHeaders();
 
     const isSafari = () => {
-        if (process.server && headers && headers['user-agent']) {
+        if (import.meta.server && headers && headers['user-agent']) {
             return SAFARI_REGEX.test(headers['user-agent']);
         }
 
-        if (process.client) {
+        if (import.meta.client) {
             return SAFARI_REGEX.test(window.navigator.userAgent);
         }
 

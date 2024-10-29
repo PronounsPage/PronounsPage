@@ -1,7 +1,6 @@
 import { Event, day, month, dayYear, EventLevel, Day } from '~/src/calendar/helpers.ts';
 import type { MiastamaszerujaceEvent } from '~/src/calendar/helpers.ts';
 
-
 const loadMiastaMaszerujace = async (year: number): Promise<Event[]> => {
     let miastamaszerujaceEvents;
     try {

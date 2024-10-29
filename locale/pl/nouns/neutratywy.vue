@@ -89,11 +89,13 @@
 <script lang="ts">
 import { useNuxtApp } from 'nuxt/app';
 import { defineComponent } from 'vue';
-import { NounDeclension } from '~/src/classes.ts';
+
 import NounsNav from './NounsNav.vue';
+
 import type Dictionary from '~/components/Dictionary.vue';
 import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
+import { NounDeclension } from '~/src/classes.ts';
 
 interface Refs {
     dictionary: InstanceType<typeof Dictionary> | undefined;

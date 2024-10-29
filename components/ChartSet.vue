@@ -5,7 +5,7 @@
                 <strong>{{ header }}</strong>
             </p>
             <div
-                v-for="(desc, m) in { '': 'Hide chart', daily: 'Daily change chart', cumulative: 'Cumulative chart' }"
+                v-for="(desc, m) in { '': 'Hide chart', 'daily': 'Daily change chart', 'cumulative': 'Cumulative chart' }"
                 class="form-check form-check-inline"
             >
                 <label class="form-check-label">

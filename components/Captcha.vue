@@ -6,13 +6,14 @@
 import { useRuntimeConfig } from 'nuxt/app';
 import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
+
 import useConfig from '../composables/useConfig.ts';
 import useDark from '../composables/useDark.ts';
 
 interface Turnstile {
     render(
         element: Element,
-        config: { sitekey: string, theme: 'dark' | 'light', language: string, callback: (token: string) => void },
+        config: { sitekey: string; theme: 'dark' | 'light'; language: string; callback: (token: string) => void },
     ): void;
 }
 

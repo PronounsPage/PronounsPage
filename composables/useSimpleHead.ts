@@ -1,9 +1,10 @@
+import { useSeoMeta } from '@unhead/vue';
+import type { UseSeoMetaInput } from '@unhead/vue';
 import { useRuntimeConfig } from 'nuxt/app';
 import type { RuntimeConfig } from 'nuxt/schema';
 import { unref } from 'vue';
-import { useSeoMeta } from '@unhead/vue';
 import type { MaybeRef } from 'vue';
-import type { UseSeoMetaInput } from '@unhead/vue';
+
 import { clearLinkedText } from '../src/helpers.ts';
 import type { Translator } from '../src/translator';
 

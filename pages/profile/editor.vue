@@ -2,7 +2,7 @@
     <Page v-if="config.profile.editorEnabled">
         <MustLogin v-if="!$user()" />
         <div v-else>
-            <!--<AdPlaceholder :phkey="['header', null]" />-->
+            <!-- <AdPlaceholder :phkey="['header', null]" /> -->
             <div class="mb-3 d-flex justify-content-between flex-column flex-md-row">
                 <h2 class="text-nowrap">
                     <Avatar :user="$user()" />
@@ -376,30 +376,31 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, ref } from 'vue';
-import { useFetch, useNuxtApp } from 'nuxt/app';
 import datepicker from '@vuepic/vue-datepicker';
-import { buildList, isValidLink } from '~/src/helpers.ts';
-import { pronouns, pronounLibrary } from '~/src/data.ts';
-import { buildPronoun, buildPronounUsage } from '~/src/buildPronoun.ts';
-import { birthdateRange, formatDate, parseDate } from '~/src/birthdate.ts';
-import { addPronounInjectionKey } from '~/src/injectionKeys.ts';
-import opinions from '~/src/opinions.ts';
-import { buildCalendar } from '~/src/calendar/calendar.ts';
-import type { Config } from '~/locale/config.ts';
-import type { Translator } from '~/src/translator.ts';
-import type { Pronoun } from '~/src/classes.ts';
-import type { Opinion } from '~/src/opinions.ts';
-import type { OpinionFormValue, Profile, SaveProfilePayload, WordCategory } from '~/src/profile.ts';
+import { useFetch, useNuxtApp } from 'nuxt/app';
+import { defineComponent, ref } from 'vue';
+
 import useConfig from '~/composables/useConfig.ts';
 import useDark from '~/composables/useDark.ts';
 import useDialogue from '~/composables/useDialogue.ts';
 import useLinkUtils from '~/composables/useLinkUtils.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
+import type { Config } from '~/locale/config.ts';
+import { birthdateRange, formatDate, parseDate } from '~/src/birthdate.ts';
+import { buildPronoun, buildPronounUsage } from '~/src/buildPronoun.ts';
+import { buildCalendar } from '~/src/calendar/calendar.ts';
+import type { Pronoun } from '~/src/classes.ts';
+import { pronouns, pronounLibrary } from '~/src/data.ts';
+import { buildList, isValidLink } from '~/src/helpers.ts';
+import { addPronounInjectionKey } from '~/src/injectionKeys.ts';
+import opinions from '~/src/opinions.ts';
+import type { Opinion } from '~/src/opinions.ts';
+import type { OpinionFormValue, Profile, SaveProfilePayload, WordCategory } from '~/src/profile.ts';
+import type { Translator } from '~/src/translator.ts';
 import { useMainStore } from '~/store/index.ts';
 
 interface ProfileFormData extends Omit<Profile, 'birthday' | 'linksMetadata' | 'verifiedLinks' | 'opinions' |
-        'card' | 'cardDark' | 'lastUpdate'> {
+    'card' | 'cardDark' | 'lastUpdate'> {
     birthday: Date | null;
     opinions: OpinionFormValue[];
 }
@@ -573,7 +574,7 @@ export default defineComponent({
         let profilesData;
         if (store.user) {
             profilesData = (await useFetch<{
-                profiles: Record<string, Profile>
+                profiles: Record<string, Profile>;
             }>(`/api/profile/get/${encodeURIComponent(store.user.username)}`, {
                 params: {
                     version: 2,
@@ -633,7 +634,7 @@ export default defineComponent({
         },
     },
     mounted() {
-        if (process.client && !this.$user()) {
+        if (import.meta.client && !this.$user()) {
             window.sessionStorage.setItem('after-login', window.location.pathname);
             this.$router.push(`/${this.config.user.route}`);
         }
@@ -702,7 +703,7 @@ export default defineComponent({
         validateAnyPronoun(pronoun: string): boolean {
             const prefix = `${this.config.pronouns.any}:`;
             return pronoun === this.config.pronouns.any ||
-                    pronoun.startsWith(prefix) && !!pronounLibrary.byKey()[pronoun.substring(prefix.length)];
+                pronoun.startsWith(prefix) && !!pronounLibrary.byKey()[pronoun.substring(prefix.length)];
         },
         async resetWords(): Promise<void> {
             await this.dialogue.confirm();

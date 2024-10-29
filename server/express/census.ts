@@ -1,14 +1,15 @@
-import type { Request } from 'express';
 import { Router } from 'express';
-import SQL from 'sql-template-strings';
-import sha1 from 'sha1';
-import { ulid } from 'ulid';
+import type { Request } from 'express';
 import Papa from 'papaparse';
+import sha1 from 'sha1';
+import SQL from 'sql-template-strings';
+import { ulid } from 'ulid';
+
+import type { Aggregate } from '../../locale/config.ts';
 import { groupBy, handleErrorAsync } from '../../src/helpers.ts';
 import { intersection, difference } from '../../src/sets.ts';
 import { buildChart } from '../../src/stats.ts';
 import auditLog from '../audit.ts';
-import type { Aggregate } from '../../locale/config.ts';
 
 interface CensusRow {
     id: string;

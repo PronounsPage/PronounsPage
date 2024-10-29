@@ -58,8 +58,9 @@
 
 <script>
 import draggable from 'vuedraggable';
-import { curry } from '../src/helpers.ts';
+
 import useDialogue from '../composables/useDialogue.ts';
+import { curry } from '../src/helpers.ts';
 
 export default {
     components: {

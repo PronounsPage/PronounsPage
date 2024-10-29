@@ -255,4 +255,3 @@ deploy test/purple:
         ENVIRONMENT_INSTANCE: 'purple'
         ENVIRONMENT_DOMAIN: 'test-purple.pronouns.page'
         ENVIRONMENT_PATTERN: '/(^|,)(test/purple|staging)(,|$)/'
-

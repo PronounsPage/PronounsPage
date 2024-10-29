@@ -28,10 +28,11 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import { pronouns } from '../src/data.ts';
-import { getPronoun } from '../src/buildPronoun.ts';
 import type { PropType } from 'vue';
+
+import { getPronoun } from '../src/buildPronoun.ts';
 import type { Source } from '../src/classes.ts';
+import { pronouns } from '../src/data.ts';
 
 export default defineComponent({
     props: {

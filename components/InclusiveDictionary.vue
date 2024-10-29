@@ -226,16 +226,18 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import { InclusiveEntry } from '../src/classes.ts';
-import { buildDict, clearUrl, clearLinkedText } from '../src/helpers.ts';
-import type { InclusiveEntryRaw } from '../src/classes.ts';
-import type InclusiveSubmitForm from './InclusiveSubmitForm.vue';
-import type Table from './Table.vue';
+
 import useConfig from '../composables/useConfig.ts';
 import useDialogue from '../composables/useDialogue.ts';
+import { InclusiveEntry } from '../src/classes.ts';
+import type { InclusiveEntryRaw } from '../src/classes.ts';
+import { buildDict, clearUrl, clearLinkedText } from '../src/helpers.ts';
+
+import type InclusiveSubmitForm from './InclusiveSubmitForm.vue';
+import type Table from './Table.vue';
 
 interface Data {
-    clearUrl: typeof clearUrl,
+    clearUrl: typeof clearUrl;
 }
 
 export default defineComponent({

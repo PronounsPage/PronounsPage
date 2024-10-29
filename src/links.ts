@@ -1,6 +1,6 @@
 import AbortController from 'abort-controller';
-import fetch from 'node-fetch';
 import { JSDOM, VirtualConsole } from 'jsdom';
+import fetch from 'node-fetch';
 
 export const normaliseUrl = (url: string): string | null => {
     try {

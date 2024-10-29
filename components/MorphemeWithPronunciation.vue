@@ -26,9 +26,10 @@
 <script lang="ts">
 import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
+
 import { Pronoun } from '../src/classes.ts';
-import { examples } from '../src/data.ts';
 import type { Example } from '../src/classes.ts';
+import { examples } from '../src/data.ts';
 
 export default defineComponent({
     props: {

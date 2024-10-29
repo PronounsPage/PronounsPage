@@ -1,11 +1,14 @@
 import './setup.ts';
 
-import Pageres from 'pageres';
 import fs from 'fs';
-import dbConnection from './db.ts';
+
+import Pageres from 'pageres';
 import Suml from 'suml';
-import { buildCalendar } from '../src/calendar/calendar.ts';
+
 import type { Config } from '../locale/config.ts';
+import { buildCalendar } from '../src/calendar/calendar.ts';
+
+import dbConnection from './db.ts';
 
 const __dirname = new URL('.', import.meta.url).pathname;
 

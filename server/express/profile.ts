@@ -1,29 +1,22 @@
-import type { Request, Response } from 'express';
-import { Router } from 'express';
-import { getH3Event } from 'h3-express';
-import SQL from 'sql-template-strings';
-import md5 from 'js-md5';
-import { ulid } from 'ulid';
-import * as Sentry from '@sentry/node';
-import type { ParsedQs } from 'qs';
-import { rootDir } from '../paths.ts';
-import avatar from '../avatar.ts';
-import { handleErrorAsync, now, isValidLink } from '../../src/helpers.ts';
 import fs from 'fs';
-import { birthdateRange, formatDate, parseDate } from '../../src/birthdate.ts';
-import { socialProviders } from '../../src/socialProviders.ts';
-import { downgradeToV1, upgradeToV2 } from '../profileV2.ts';
-import { colours, styles } from '../../src/styling.ts';
-import { normaliseUrl } from '../../src/links.ts';
+import zlib from 'zlib';
+
+import { S3, NoSuchKey } from '@aws-sdk/client-s3';
+import * as Sentry from '@sentry/node';
+import { Router } from 'express';
+import type { Request, Response } from 'express';
+import { getH3Event } from 'h3-express';
+import md5 from 'js-md5';
+import type { ParsedQs } from 'qs';
+import SQL from 'sql-template-strings';
+import { ulid } from 'ulid';
+
 import allLocales from '../../locale/locales.ts';
 import type { LocaleDescription } from '../../locale/locales.ts';
-import auditLog from '../audit.ts';
-import crypto from '../crypto.ts';
-import { awsConfig, awsParams } from '../aws.ts';
-import { S3, NoSuchKey } from '@aws-sdk/client-s3';
-import zlib from 'zlib';
-import type { Database } from '../db.ts';
-import type { AuthenticatorRow, UserRow } from './user.ts';
+import { birthdateRange, formatDate, parseDate } from '../../src/birthdate.ts';
+import { handleErrorAsync, now, isValidLink } from '../../src/helpers.ts';
+import { normaliseUrl } from '../../src/links.ts';
+import type { Opinion } from '../../src/opinions.ts';
 import type {
     LinkMetadata,
     OpinionFormValue,
@@ -33,7 +26,17 @@ import type {
     SaveProfilePayload,
     ValueOpinion,
 } from '../../src/profile.ts';
-import type { Opinion } from '../../src/opinions.ts';
+import { socialProviders } from '../../src/socialProviders.ts';
+import { colours, styles } from '../../src/styling.ts';
+import auditLog from '../audit.ts';
+import avatar from '../avatar.ts';
+import { awsConfig, awsParams } from '../aws.ts';
+import crypto from '../crypto.ts';
+import type { Database } from '../db.ts';
+import { rootDir } from '../paths.ts';
+import { downgradeToV1, upgradeToV2 } from '../profileV2.ts';
+
+import type { AuthenticatorRow, UserRow } from './user.ts';
 
 interface LinkRow {
     url: string | null;
@@ -162,6 +165,7 @@ export class ProfileOptions {
         enabled: true,
         default_value: true,
     };
+
     locale_specific_props: Record<string, ProfileProps> = {};
 
     constructor(query_obj: ParsedQs, locales?: Record<string, LocaleDescription>) {
@@ -239,7 +243,6 @@ export class ProfileOptions {
         };
     }
 
-
     _data_for(locale: string) {
         if (typeof locale !== 'string') {
             throw new Error('Locale must be string');
@@ -306,7 +309,7 @@ const fetchProfiles = async (
             return opts.propv(profile.locale, property, value);
         };
 
-        type LinkData = Partial<{ links: string[], linksMetadata: Record<string, LinkMetadata>, verifiedLinks: Record<string, string> }>;
+        type LinkData = Partial<{ links: string[]; linksMetadata: Record<string, LinkMetadata>; verifiedLinks: Record<string, string> }>;
         const link_data: LinkData = await propv('links', async () => {
             const links = (JSON.parse(profile.links) as string[]).filter((l) => !!normaliseUrl(l));
             const linksMetadata: Record<string, LinkMetadata> = {};
@@ -615,9 +618,9 @@ const cleanupOpinions = (opinions: OpinionFormValue[]) => {
 };
 
 type SaveProfile = Omit<Profile, 'linksMetadata' | 'verifiedLinks' | 'footerAreas' | 'credentials' |
-        'card' | 'cardDark' | 'circle' | 'markdown' | 'events' | 'customEvents' | 'lastUpdate'>
-    & Partial<Pick<Profile, 'markdown' | 'events' | 'customEvents'>>
-    & Pick<ProfileRow, 'footerAreas' | 'credentials'>;
+'card' | 'cardDark' | 'circle' | 'markdown' | 'events' | 'customEvents' | 'lastUpdate'>
+& Partial<Pick<Profile, 'markdown' | 'events' | 'customEvents'>>
+& Pick<ProfileRow, 'footerAreas' | 'credentials'>;
 
 const saveProfile = async (req: Request, locale: string, {
     opinions, names, pronouns, description, birthday, timezone, links, flags, customFlags, words, sensitive,
@@ -751,10 +754,10 @@ router.post('/profile/save', handleErrorAsync(async (req, res) => {
     const sensitive = profile.sensitive.filter((x) => !!x).map((x) => x.substring(0, 64));
     const timezone = profile.timezone && profile.timezone.tz && profile.timezone.area && profile.timezone.loc
         ? {
-            tz: profile.timezone.tz,
-            area: profile.timezone.area,
-            loc: profile.timezone.loc,
-        }
+                tz: profile.timezone.tz,
+                area: profile.timezone.area,
+                loc: profile.timezone.loc,
+            }
         : null;
     const markdown = !!profile.markdown;
     const events = profile.events.filter((x) => !!x && x.length < 256);
@@ -1007,8 +1010,8 @@ interface ProfileExportData {
 }
 
 type ProfileExportProfile = Omit<Profile, 'linksMetadata' | 'verifiedLinks' | 'footerAreas' | 'credentials' |
-        'card' | 'cardDark' | 'circle' | 'lastUpdate'>
-    & Pick<ProfileRow, 'footerAreas' | 'credentials'>;
+'card' | 'cardDark' | 'circle' | 'lastUpdate'>
+& Pick<ProfileRow, 'footerAreas' | 'credentials'>;
 
 router.get('/profile/export', handleErrorAsync(async (req: Request, res: Response) => {
     if (!req.user || req.user.bannedReason) {

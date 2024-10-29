@@ -1,24 +1,27 @@
+import fs from 'fs';
+
 import { Router } from 'express';
 import type { Request } from 'express';
-import SQL from 'sql-template-strings';
-import avatar from '../avatar.ts';
-import { buildDict, now, shuffle, handleErrorAsync, filterObjectKeys } from '../../src/helpers.ts';
-import type { LocaleDescription } from '../../locale/locales.ts';
-import allLocales from '../../locale/locales.ts';
-import fs from 'fs';
-import mailer from '../mailer.ts';
-import { profilesSnapshot } from './profile.ts';
-import { archiveBan, liftBan } from '../ban.ts';
 import markdownit from 'markdown-it';
-import { loadCurrentUser } from './user.ts';
-import { encodeTime, decodeTime, ulid } from 'ulid';
+import SQL from 'sql-template-strings';
 import Suml from 'suml';
-import buildLocaleList from '../../src/buildLocaleList.ts';
-import auditLog from '../audit.ts';
-import { rootDir } from '../paths.ts';
-import type { UserRow } from './user.ts';
-import type { Database } from '../db.ts';
+import { encodeTime, decodeTime, ulid } from 'ulid';
+
 import type { Config } from '../../locale/config.ts';
+import allLocales from '../../locale/locales.ts';
+import type { LocaleDescription } from '../../locale/locales.ts';
+import buildLocaleList from '../../src/buildLocaleList.ts';
+import { buildDict, now, shuffle, handleErrorAsync, filterObjectKeys } from '../../src/helpers.ts';
+import auditLog from '../audit.ts';
+import avatar from '../avatar.ts';
+import { archiveBan, liftBan } from '../ban.ts';
+import type { Database } from '../db.ts';
+import mailer from '../mailer.ts';
+import { rootDir } from '../paths.ts';
+
+import { profilesSnapshot } from './profile.ts';
+import { loadCurrentUser } from './user.ts';
+import type { UserRow } from './user.ts';
 
 interface BanProposalRow {
     id: string;
@@ -695,7 +698,7 @@ router.get('/admin/timesheets', handleErrorAsync(async (req, res) => {
     }
 
     const timesheetsByUsername: Record<string, string> = {};
-    for (let { username, timesheets } of await req.db.all<{ username: string, timesheets: any }>(SQL`SELECT username, timesheets FROM users WHERE timesheets IS NOT NULL`)) {
+    for (let { username, timesheets } of await req.db.all<{ username: string; timesheets: any }>(SQL`SELECT username, timesheets FROM users WHERE timesheets IS NOT NULL`)) {
         timesheets = JSON.parse(timesheets);
         if (!req.isGranted('org')) {
             delete timesheets.details;

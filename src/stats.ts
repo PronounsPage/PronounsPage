@@ -1,14 +1,17 @@
-import { decodeTime, ulid } from 'ulid';
-import mailer from '../server/mailer.ts';
-import Plausible from 'plausible-api';
-import fetch from 'node-fetch';
-import { listMissingTranslations } from './missingTranslations.ts';
 import fs from 'fs';
-import { loadSumlFromBase } from '../server/loader.ts';
-import type { Database } from '../server/db.ts';
+
+import fetch from 'node-fetch';
+import Plausible from 'plausible-api';
+import { decodeTime, ulid } from 'ulid';
+
 import type { Config } from '../locale/config.ts';
 import type { LocaleDescription } from '../locale/locales.ts';
 import type { Translations } from '../locale/translations.ts';
+import type { Database } from '../server/db.ts';
+import { loadSumlFromBase } from '../server/loader.ts';
+import mailer from '../server/mailer.ts';
+
+import { listMissingTranslations } from './missingTranslations.ts';
 
 const formatDate = (d: Date): string => {
     return `${d.getFullYear()}-${(d.getMonth() + 1).toString().padStart(2, '0')}-${d.getDate().toString()
@@ -69,11 +72,11 @@ const checkPlausible = async (url: string): Promise<PlausibleData | undefined> =
     }
 };
 
-const checkHeartbeat = async (): Promise<Record<string, { uptime: number, avgResponseTime: number }>> => {
-    const heartbeat: Record<string, { uptime: number, avgResponseTime: number }> = {};
+const checkHeartbeat = async (): Promise<Record<string, { uptime: number; avgResponseTime: number }>> => {
+    const heartbeat: Record<string, { uptime: number; avgResponseTime: number }> = {};
     try {
         const payload = (await (await fetch(`${process.env.HEARTBEAT_LINK}/30d.json`)).json()).pages as
-            Record<string, { uptime: number, avgResponseTime: number }>;
+            Record<string, { uptime: number; avgResponseTime: number }>;
         for (const [page, pageStats] of Object.entries(payload)) {
             if (page.startsWith('dns-')) {
                 continue;
@@ -116,20 +119,20 @@ interface OverallStatsData {
     admins: number;
     userReports: number;
     bansPending: number;
-    heartbeat: { uptime: number, avgResponseTime: number };
+    heartbeat: { uptime: number; avgResponseTime: number };
     plausible: PlausibleData | undefined;
     cardsQueue: number;
     linksQueue: number;
 }
 
 interface LocaleStatsData {
-    nouns: { approved: number, awaiting: number };
-    inclusive: { approved: number, awaiting: number };
-    terms: { approved: number, awaiting: number };
-    sources: { approved: number, awaiting: number };
-    names: { approved: number, awaiting: number };
-    translations: { missing: number, awaitingApproval: number, awaitingMerge: number };
-    heartbeat: { uptime: number, avgResponseTime: number };
+    nouns: { approved: number; awaiting: number };
+    inclusive: { approved: number; awaiting: number };
+    terms: { approved: number; awaiting: number };
+    sources: { approved: number; awaiting: number };
+    names: { approved: number; awaiting: number };
+    translations: { missing: number; awaitingApproval: number; awaitingMerge: number };
+    heartbeat: { uptime: number; avgResponseTime: number };
     plausible: PlausibleData | undefined;
 }
 

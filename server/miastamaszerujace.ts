@@ -1,13 +1,16 @@
 import './setup.ts';
 
-import fetch from 'node-fetch';
-import { JSDOM } from 'jsdom';
-import * as Sentry from '@sentry/node';
-import { Day } from '../src/calendar/helpers.ts';
 import fs from 'fs';
-import mailer from './mailer.ts';
-import type { MiastamaszerujaceEvent } from '../src/calendar/helpers.ts';
+
+import * as Sentry from '@sentry/node';
 import { createEvents } from 'ics';
+import { JSDOM } from 'jsdom';
+import fetch from 'node-fetch';
+
+import { Day } from '../src/calendar/helpers.ts';
+import type { MiastamaszerujaceEvent } from '../src/calendar/helpers.ts';
+
+import mailer from './mailer.ts';
 
 const __dirname = new URL('.', import.meta.url).pathname;
 

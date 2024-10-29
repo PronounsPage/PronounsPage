@@ -8,6 +8,7 @@
 <script lang="ts">
 import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
+
 import type { genders } from '../src/classes.ts';
 
 export default defineComponent({

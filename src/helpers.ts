@@ -1,11 +1,13 @@
-import md5 from 'js-md5';
-import { Base64 } from 'js-base64';
-import _ from 'lodash';
-import jwt from 'jsonwebtoken';
 import * as Sentry from '@sentry/browser';
 import type { Request, Response, NextFunction } from 'express';
-import type { User } from './user.ts';
+import { Base64 } from 'js-base64';
+import md5 from 'js-md5';
+import jwt from 'jsonwebtoken';
+import _ from 'lodash';
+
 import type { Database } from '../server/db.ts';
+
+import type { User } from './user.ts';
 
 export const buildDict = <K extends string | number | symbol, V, Args extends unknown[]>(
     fn: GeneratorFunc<[K, V], Args>, ...args: Args
@@ -196,7 +198,6 @@ export const randomItemWeighted = <T extends WeightedItem>(array: T[]): T => {
 };
 
 export const randomNumber = (min: number, max: number): number => Math.floor(Math.random() * (max - min + 1)) + min;
-
 
 const RESTRICTED_AREAS = ['code', 'org', 'impersonate', 'community'];
 

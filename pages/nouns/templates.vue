@@ -24,6 +24,7 @@
 <script lang="ts">
 import { useNuxtApp } from 'nuxt/app';
 import { defineComponent } from 'vue';
+
 import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 

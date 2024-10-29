@@ -24,9 +24,10 @@
 </template>
 
 <script>
-import allLocalesRaw from '../locale/locales.ts';
 import useConfig from '../composables/useConfig.ts';
 import useDialogue from '../composables/useDialogue.ts';
+import allLocalesRaw from '../locale/locales.ts';
+
 const allLocales = ['*'];
 for (const { code } of allLocalesRaw) {
     allLocales.push(code);

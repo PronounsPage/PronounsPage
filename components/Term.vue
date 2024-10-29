@@ -109,11 +109,12 @@
 <script lang="ts">
 import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
-import { EventLevel } from '../src/calendar/helpers.ts';
-import { buildImageUrl } from '../src/helpers.ts';
-import { TermsEntry } from '../src/classes.ts';
-import type { Event } from '../src/calendar/helpers.ts';
+
 import useConfig from '../composables/useConfig.ts';
+import { EventLevel } from '../src/calendar/helpers.ts';
+import type { Event } from '../src/calendar/helpers.ts';
+import { TermsEntry } from '../src/classes.ts';
+import { buildImageUrl } from '../src/helpers.ts';
 
 export default defineComponent({
     props: {

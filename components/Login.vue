@@ -99,8 +99,9 @@
 
 <script>
 import jwt from 'jsonwebtoken';
-import { socialProviders } from '../src/socialProviders.ts';
+
 import useDialogue from '../composables/useDialogue.ts';
+import { socialProviders } from '../src/socialProviders.ts';
 
 export default {
     data() {

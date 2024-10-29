@@ -201,10 +201,12 @@
 
 <script>
 import { useNuxtApp } from 'nuxt/app';
-import { Noun, NounDeclension, SourceLibrary } from '~/src/classes.ts';
+
 import NounsNav from './NounsNav.vue';
 import templates from './dukatywy.tsv';
+
 import useConfig from '~/composables/useConfig.ts';
+import { Noun, NounDeclension, SourceLibrary } from '~/src/classes.ts';
 
 const dukajDeclension = new NounDeclension({
     M: 'u',

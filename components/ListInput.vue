@@ -70,8 +70,9 @@
 </template>
 
 <script>
-import { curry } from '../src/helpers.ts';
 import draggable from 'vuedraggable';
+
+import { curry } from '../src/helpers.ts';
 
 export default {
     components: {

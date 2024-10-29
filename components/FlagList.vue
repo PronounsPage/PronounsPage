@@ -1,7 +1,7 @@
 <script setup lang="ts">
+import type { Pronoun } from '~/src/classes.ts';
 import { buildFlags } from '~/src/flags.ts';
 import type { Flag } from '~/src/flags.ts';
-import type { Pronoun } from '~/src/classes.ts';
 
 const props = withDefaults(defineProps<{
     mainPronoun?: Pronoun | null;

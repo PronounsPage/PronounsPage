@@ -123,7 +123,6 @@ sources:
     otherVersions: 'Dans d’autres langues'
     referenced: 'Exemples d’usage'
 
-
 nouns:
     header: 'Dictionnaire'
     headerLong: 'Dictionnaire de noms communs neutres'

@@ -28,14 +28,14 @@
             </MarkSus>
             -->
 
-            <!--<ClientOnly>-->
+            <!-- <ClientOnly> -->
             <Profile :user="user" :profile="profile" :terms="terms" />
-            <!--<template #placeholder>
+            <!-- <template #placeholder>
                     <div class="text-center" style="min-height: 400px">
                         <Spinner size="5rem" />
                     </div>
                 </template>
-            </ClientOnly>-->
+            </ClientOnly> -->
 
             <div v-if="profile.sensitive.length && contentWarningDismissed" class="text-center">
                 <ContentWarning
@@ -284,15 +284,16 @@
 </template>
 
 <script>
-import { defineComponent } from 'vue';
 import { useNuxtApp, useFetch } from 'nuxt/app';
+import { defineComponent } from 'vue';
+
+import useConfig from '~/composables/useConfig.ts';
+import useMainPronoun from '~/composables/useMainPronoun.ts';
+import useSimpleHead from '~/composables/useSimpleHead.ts';
 import { longtimeCookieSetting } from '~/src/cookieSettings.ts';
 import { buildFlags } from '~/src/flags.ts';
 import { sleep } from '~/src/helpers.ts';
 import opinions from '~/src/opinions.ts';
-import useConfig from '~/composables/useConfig.ts';
-import useMainPronoun from '~/composables/useMainPronoun.ts';
-import useSimpleHead from '~/composables/useSimpleHead.ts';
 
 export default defineComponent({
     async setup() {
@@ -329,7 +330,7 @@ export default defineComponent({
                 return base;
             }
 
-            if (user.data.value.username !== base && process.client) {
+            if (user.data.value.username !== base && import.meta.client) {
                 history.pushState(
                     '',
                     document.title,
@@ -396,7 +397,7 @@ export default defineComponent({
     },
     watch: {
         profile() {
-            if (process.client) {
+            if (import.meta.client) {
                 this.startCheckingForCard();
             }
         },

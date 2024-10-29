@@ -77,6 +77,7 @@
 
 <script>
 import { useNuxtApp, useRoute, useFetch } from 'nuxt/app';
+
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 
 export default {

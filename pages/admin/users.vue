@@ -139,12 +139,13 @@
 </template>
 
 <script>
-import { longtimeCookieSetting } from '~/src/cookieSettings.ts';
 import { useNuxtApp } from 'nuxt/app';
-import useSimpleHead from '~/composables/useSimpleHead.ts';
-import { socialProviders } from '~/src/socialProviders.ts';
+
 import useConfig from '~/composables/useConfig.ts';
 import useDialogue from '~/composables/useDialogue.ts';
+import useSimpleHead from '~/composables/useSimpleHead.ts';
+import { longtimeCookieSetting } from '~/src/cookieSettings.ts';
+import { socialProviders } from '~/src/socialProviders.ts';
 
 export default {
     async setup() {
@@ -156,7 +157,6 @@ export default {
 
         const tokenCookie = useCookie('token', longtimeCookieSetting);
         const impersonatorCookie = useCookie('impersonator', longtimeCookieSetting);
-
 
         const statsAsyncData = useFetch('/api/admin/stats');
         const chartAsyncData = useFetch('/api/admin/stats/users-chart/_', { immediate: false });
