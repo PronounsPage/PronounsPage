@@ -144,7 +144,7 @@ export default async function parseMarkdown(markdown: string, translator: Transl
             .replace(/<p>{\/wide_table}<\/p>/g, '</div>')
             .replace(/<p>{gallery={(.*?)}}<\/p>/gms, generateGallery)
             .replace(/!!(.*?)!!/gms, (_: string, spoilerString: string): string => {
-                return `<span class="spoiler">${spoilerString}</span>`
+                return `<span class="spoiler">${spoilerString}</span>`;
             })
     }</div>`;
 
