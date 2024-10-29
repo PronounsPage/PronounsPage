@@ -90,7 +90,18 @@ export default defineNuxtConfig({
         '@nuxtjs/plausible',
         '@vite-pwa/nuxt',
         '@nuxt/test-utils/module',
+        '@nuxt/eslint',
     ],
+    eslint: {
+        config: {
+            stylistic: {
+                indent: 4,
+                semi: true,
+                braceStyle: '1tbs',
+                arrowParens: true,
+            },
+        },
+    },
     pwa: {
         registerType: 'autoUpdate',
         manifest: {
