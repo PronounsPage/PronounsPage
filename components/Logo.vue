@@ -95,6 +95,10 @@ export default defineComponent({
                 return;
             }
 
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                return;
+            }
+
             const confetti = (await import('canvas-confetti')).default;
 
             const origin = {
