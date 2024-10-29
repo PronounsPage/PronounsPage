@@ -41,10 +41,14 @@ const generateToC = (content: string, translator: Translator) => (_: string) => 
     for (const [, levelString, id, title] of content.matchAll(/<h([2-6]) id="([^"]+)">([^<]+)<\/h\1>/g)) {
         const level = parseInt(levelString);
         while (level < curentLevel) {
-            tags.push('</li>'); tags.push('</ul>'); curentLevel--;
+            tags.push('</li>');
+            tags.push('</ul>');
+            curentLevel--;
         }
         while (level > curentLevel) {
-            tags.push('<ul>'); curentLevel++; needsClosing = false;
+            tags.push('<ul>');
+            curentLevel++;
+            needsClosing = false;
         }
         if (needsClosing) {
             tags.push('</li>');
@@ -56,7 +60,10 @@ const generateToC = (content: string, translator: Translator) => (_: string) => 
         needsClosing = true;
     }
     while (curentLevel < 2) {
-        tags.push('</li>'); tags.push('</ul>'); curentLevel--; needsClosing = false;
+        tags.push('</li>');
+        tags.push('</ul>');
+        curentLevel--;
+        needsClosing = false;
     }
     if (needsClosing) {
         tags.push('</li>');
