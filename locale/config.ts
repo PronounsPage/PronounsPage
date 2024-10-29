@@ -744,6 +744,7 @@ interface WorkshopsConfig {
 }
 
 interface SupportConfig {
+    enabled: boolean;
 }
 
 interface UserConfig {
@@ -927,6 +928,7 @@ interface BlogConfig {
 }
 
 interface AdsConfig {
+    enabled: boolean;
 }
 
 interface RedirectConfig {
