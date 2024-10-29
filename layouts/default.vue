@@ -153,8 +153,8 @@ export default defineComponent({
             }
 
             window.dataLayer = window.dataLayer || [];
-            function gtag(..._args: unknown[]): void {
-                window.dataLayer.push(arguments);
+            function gtag(...args: unknown[]): void {
+                window.dataLayer.push(args);
             }
             gtag('js', new Date());
             gtag('config', 'G-TDJEP12Q3M');
