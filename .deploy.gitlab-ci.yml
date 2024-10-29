@@ -21,6 +21,7 @@
         - chmod 644 ~/.ssh/known_hosts
     script:
         - ssh $SSH_USER@$SSH_HOST "cd ~/www/$ENVIRONMENT_DOMAIN; deployer deploy $CI_COMMIT_SHA"
+    allow_failure: true
     timeout: 10m
 
 .deploy-staging: &deploy-staging
