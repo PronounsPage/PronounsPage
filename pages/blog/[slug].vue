@@ -166,4 +166,16 @@ export default defineComponent({
    .columnist-wall > .columnist-column {
        transition: margin-top .2s ease-in-out;
    }
+
+   .spoiler {
+           background-color: $dark;
+           color: $dark;
+           padding: map-get($spacers, 1);
+           border-radius: $border-radius;
+           cursor: pointer;
+           transition: background-color .2s ease-in-out;
+           &:hover {
+               background-color: $light;
+           }
+       }
 </style>

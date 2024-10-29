@@ -326,4 +326,12 @@ body[data-theme="dark"] {
             }
         }
     }
+
+    .spoiler {
+        background-color: $light;
+        color: $light;
+        &:hover {
+            background-color: $dark;
+        }
+    }
 }
