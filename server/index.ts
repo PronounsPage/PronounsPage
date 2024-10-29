@@ -15,11 +15,10 @@ import formatError from '../src/error.ts';
 import { isGrantedForUser } from '../src/helpers.ts';
 import type { User } from '../src/user.ts';
 
+import './globals.ts';
 import authenticate from './authenticate.ts';
 import dbConnection from './db.ts';
 import type { Database, SQLQuery } from './db.ts';
-
-import './globals.ts';
 import adminRoute from './express/admin.ts';
 import bannerRoute from './express/banner.ts';
 import blogRoute from './express/blog.ts';
