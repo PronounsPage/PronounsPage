@@ -1,9 +1,10 @@
 import { defineNuxtPlugin, useCookie, useRuntimeConfig } from 'nuxt/app';
 import type { Pinia } from 'pinia';
-import { isGrantedForUser, parseUserJwt } from '../src/helpers.ts';
-import { longtimeCookieSetting } from '../src/cookieSettings.ts';
-import type { Account, User } from '../src/user.ts';
+
 import useConfig from '../composables/useConfig.ts';
+import { longtimeCookieSetting } from '../src/cookieSettings.ts';
+import { isGrantedForUser, parseUserJwt } from '../src/helpers.ts';
+import type { Account, User } from '../src/user.ts';
 import { useMainStore } from '../store/index.ts';
 
 declare module 'vue' {

@@ -1,16 +1,19 @@
+import assert from 'assert';
+
 import { Router } from 'express';
+import fetch from 'node-fetch';
+
+import type { PronounExamplesData } from '../../locale/data.ts';
+import { buildPronoun, buildPronounUsage, parsePronounGroups, parsePronouns } from '../../src/buildPronoun.ts';
+import { Example, PronounLibrary } from '../../src/classes.ts';
+import type { Pronoun } from '../../src/classes.ts';
+import { buildList, handleErrorAsync } from '../../src/helpers.ts';
+import { Translator } from '../../src/translator.ts';
+import { loadTsv } from '../../src/tsv.ts';
+import { loadSuml, loadSumlFromBase } from '../loader.ts';
+
 import type { LocaleDescription } from '~/locale/locales.ts';
 import { rootDir } from '~/server/paths.ts';
-import { loadSuml, loadSumlFromBase } from '../loader.ts';
-import { buildPronoun, buildPronounUsage, parsePronounGroups, parsePronouns } from '../../src/buildPronoun.ts';
-import { buildList, handleErrorAsync } from '../../src/helpers.ts';
-import { Example, PronounLibrary } from '../../src/classes.ts';
-import { Translator } from '../../src/translator.ts';
-import type { Pronoun } from '../../src/classes.ts';
-import { loadTsv } from '../../src/tsv.ts';
-import assert from 'assert';
-import fetch from 'node-fetch';
-import type { PronounExamplesData } from '../../locale/data.ts';
 
 const translations = loadSuml('translations');
 const baseTranslations = loadSumlFromBase('locale/_base/translations');

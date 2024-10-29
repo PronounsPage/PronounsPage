@@ -1,18 +1,20 @@
-import dotenv from './server/dotenv.ts';
-import { loadSuml } from './server/loader.ts';
 import fs from 'node:fs';
 import path from 'path';
-import { defineNuxtConfig } from 'nuxt/config';
-import { nodePolyfills } from 'vite-plugin-node-polyfills';
+
 import replacePlugin from '@rollup/plugin-replace';
 import yamlPlugin from '@rollup/plugin-yaml';
 import { sentryVitePlugin } from '@sentry/vite-plugin';
+import { defineNuxtConfig } from 'nuxt/config';
+import { nodePolyfills } from 'vite-plugin-node-polyfills';
 import type { RouteMeta } from 'vue-router';
+
 import type { Config } from './locale/config.ts';
 import type { Translations } from './locale/translations.ts';
 import mdPlugin from './plugins/rollup/md.ts';
 import sumlPlugin from './plugins/rollup/suml.ts';
 import tsvPlugin from './plugins/rollup/tsv.ts';
+import dotenv from './server/dotenv.ts';
+import { loadSuml } from './server/loader.ts';
 
 interface TranslatedRoute {
     paths: string[];
@@ -65,77 +67,27 @@ if (config.dir === 'rtl') {
 const hostname = process.env.HOST ?? '0.0.0.0';
 const port = parseInt(process.env.PORT ?? '3000');
 export default defineNuxtConfig({
-    compatibilityDate: '2024-07-06',
-    devServer: {
-        host: hostname, // listen on any host name
-        port,
-    },
+    modules: [
+        '@pinia/nuxt',
+        '@nuxtjs/plausible',
+        '@vite-pwa/nuxt',
+        '@nuxt/test-utils/module',
+        '@nuxt/eslint',
+    ],
     devtools: {
         enabled: true,
     },
     css: [
         '~/assets/style.scss',
     ],
-    typescript: {
-        typeCheck: process.env.NODE_ENV !== 'production',
-        tsConfig: {
-            compilerOptions: {
-                baseUrl: './',
-                allowImportingTsExtensions: true,
-            },
+    vue: {
+        compilerOptions: {
+            whitespace: 'preserve',
         },
-    },
-    modules: [
-        '@pinia/nuxt',
-        '@nuxtjs/plausible',
-        '@vite-pwa/nuxt',
-        '@nuxt/test-utils/module',
-    ],
-    pwa: {
-        registerType: 'autoUpdate',
-        manifest: {
-            name: title,
-            short_name: title,
-            description,
-            lang: locale,
-            background_color: '#ffffff',
-            theme_color: colour,
-            // icons generated via `pwa-assets-generator --preset minimal-2023 public/logo/logo-primary.svg`
-            // see https://vite-pwa-org.netlify.app/assets-generator/cli
-            icons: [
-                {
-                    src: 'pwa-64x64.png',
-                    sizes: '64x64',
-                    type: 'image/png',
-                },
-                {
-                    src: 'pwa-192x192.png',
-                    sizes: '192x192',
-                    type: 'image/png',
-                },
-                {
-                    src: 'pwa-512x512.png',
-                    sizes: '512x512',
-                    type: 'image/png',
-                },
-                {
-                    src: 'maskable-icon-512x512.png',
-                    sizes: '512x512',
-                    type: 'image/png',
-                    purpose: 'maskable',
-                },
-            ],
-        },
-        workbox: {
-            runtimeCaching: [
-                {
-                    urlPattern: /^\/@/,
-                    handler: 'NetworkFirst',
-                },
-            ],
-        },
-        devOptions: {
-            enabled: true,
+        transformAssetUrls: {
+            // disable transforming on <img src> because components/Header.vue has optional
+            // /img-local/census/census-banner-horizontal.png and /img-local/census/census-banner-horizontal-mobile.png
+            img: [],
         },
     },
     runtimeConfig: {
@@ -163,17 +115,31 @@ export default defineNuxtConfig({
             },
         },
     },
+    // effectively disabling the feature, see: https://nuxt.com/docs/api/nuxt-config#ignoreprefix
+    ignorePrefix: 'IGNORE',
     sourcemap: true,
-    vue: {
-        compilerOptions: {
-            whitespace: 'preserve',
+    devServer: {
+        host: hostname, // listen on any host name
+        port,
+    },
+    compatibilityDate: '2024-07-06',
+    nitro: {
+        rollupConfig: {
+            external: [
+                'canvas',
+                'sharp',
+            ],
         },
-        transformAssetUrls: {
-            // disable transforming on <img src> because components/Header.vue has optional
-            // /img-local/census/census-banner-horizontal.png and /img-local/census/census-banner-horizontal-mobile.png
-            img: [],
+        esbuild: {
+            options: esBuildOptions,
         },
     },
+    serverHandlers: [
+        {
+            route: '/api/**',
+            handler: '~/server/index.ts',
+        },
+    ],
     vite: {
         plugins: [
             mdPlugin(),
@@ -247,26 +213,18 @@ exports.randomFillSync = randomFillSync`],
             },
         },
     },
-    nitro: {
-        rollupConfig: {
-            external: [
-                'canvas',
-                'sharp',
-            ],
-        },
-        esbuild: {
-            options: esBuildOptions,
+    typescript: {
+        typeCheck: process.env.NODE_ENV !== 'production',
+        tsConfig: {
+            compilerOptions: {
+                baseUrl: './',
+                allowImportingTsExtensions: true,
+            },
         },
     },
     postcss: {
         plugins: postCssPlugins,
     },
-    serverHandlers: [
-        {
-            route: '/api/**',
-            handler: '~/server/index.ts',
-        },
-    ],
     hooks: {
         'pages:extend'(routes) {
             if (config.nouns.enabled) {
@@ -280,6 +238,61 @@ exports.randomFillSync = randomFillSync`],
             }
         },
     },
-    // effectively disabling the feature, see: https://nuxt.com/docs/api/nuxt-config#ignoreprefix
-    ignorePrefix: 'IGNORE',
+    eslint: {
+        config: {
+            stylistic: {
+                indent: 4,
+                semi: true,
+                braceStyle: '1tbs',
+                arrowParens: true,
+            },
+        },
+    },
+    pwa: {
+        registerType: 'autoUpdate',
+        manifest: {
+            name: title,
+            short_name: title,
+            description,
+            lang: locale,
+            background_color: '#ffffff',
+            theme_color: colour,
+            // icons generated via `pwa-assets-generator --preset minimal-2023 public/logo/logo-primary.svg`
+            // see https://vite-pwa-org.netlify.app/assets-generator/cli
+            icons: [
+                {
+                    src: 'pwa-64x64.png',
+                    sizes: '64x64',
+                    type: 'image/png',
+                },
+                {
+                    src: 'pwa-192x192.png',
+                    sizes: '192x192',
+                    type: 'image/png',
+                },
+                {
+                    src: 'pwa-512x512.png',
+                    sizes: '512x512',
+                    type: 'image/png',
+                },
+                {
+                    src: 'maskable-icon-512x512.png',
+                    sizes: '512x512',
+                    type: 'image/png',
+                    purpose: 'maskable',
+                },
+            ],
+        },
+        workbox: {
+            runtimeCaching: [
+                {
+                    urlPattern: /^\/@/,
+                    handler: 'NetworkFirst',
+                },
+            ],
+        },
+        devOptions: {
+            enabled: true,
+        },
+    },
 });

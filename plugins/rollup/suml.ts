@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 
-import Suml from 'suml';
 import type { TransformResult, Plugin } from 'rollup';
+import Suml from 'suml';
 
 const replacer = (key: string, value: unknown): unknown => {
     if (value === Infinity) {

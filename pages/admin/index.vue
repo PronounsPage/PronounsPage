@@ -249,9 +249,10 @@
 
 <script>
 import { useNuxtApp } from 'nuxt/app';
-import { longtimeCookieSetting } from '~/src/cookieSettings.ts';
+
 import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
+import { longtimeCookieSetting } from '~/src/cookieSettings.ts';
 import { useMainStore } from '~/store/index.ts';
 
 export default {
@@ -263,7 +264,6 @@ export default {
 
         const tokenCookie = useCookie('token', longtimeCookieSetting);
         const impersonatorCookie = useCookie('impersonator', longtimeCookieSetting);
-
 
         const stats = useFetch('/api/admin/stats');
         const allLocales = useFetch('/api/admin/all-locales');

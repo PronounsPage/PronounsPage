@@ -138,12 +138,12 @@
 
 <script lang="ts">
 import { useNuxtApp, useFetch } from 'nuxt/app';
+import Suml from 'suml';
 import { defineComponent } from 'vue';
 
-import { deepSet } from '~/src/helpers.ts';
-import Suml from 'suml';
 import useDialogue from '~/composables/useDialogue.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
+import { deepSet } from '~/src/helpers.ts';
 
 interface TranslationProposal {
     id: string;

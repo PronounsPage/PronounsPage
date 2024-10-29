@@ -1,16 +1,17 @@
 import fs from 'fs';
-import { describe, expect, test } from 'vitest';
+
 import type { AsyncExpectationResult } from '@vitest/expect';
 import { HtmlValidate } from 'html-validate/node';
 import type { Result } from 'html-validate/node';
 import marked from 'marked';
+import { describe, expect, test } from 'vitest';
 
+import type { Config } from '../../locale/config.ts';
 import allLocales from '../../locale/locales.ts';
+import type { Translations } from '../../locale/translations.ts';
+import { loadSumlFromBase } from '../../server/loader.ts';
 import parseMarkdown from '../../src/parseMarkdown.ts';
 import { Translator } from '../../src/translator.ts';
-import { loadSumlFromBase } from '../../server/loader.ts';
-import type { Config } from '../../locale/config.ts';
-import type { Translations } from '../../locale/translations.ts';
 
 const validator = new HtmlValidate({
     extends: [

@@ -66,9 +66,9 @@
 </template>
 
 <script>
+import useConfig from '../composables/useConfig.ts';
 import { socialLinks } from '../src/contact.js';
 import { clearUrl } from '../src/helpers.ts';
-import useConfig from '../composables/useConfig.ts';
 
 export default {
     props: {

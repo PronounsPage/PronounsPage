@@ -1,10 +1,12 @@
 import './setup.ts';
 
-import Twitter from 'twitter';
+import fs from 'fs';
+
+import * as Sentry from '@sentry/node';
 import Mastodon from 'mastodon';
 import fetch from 'node-fetch';
-import fs from 'fs';
-import * as Sentry from '@sentry/node';
+import Twitter from 'twitter';
+
 import buildLocaleList from '../src/buildLocaleList.ts';
 
 const __dirname = new URL('.', import.meta.url).pathname;

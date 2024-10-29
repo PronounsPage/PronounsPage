@@ -1,6 +1,7 @@
-import { deepGet, deepListKeys } from './helpers.ts';
 import type { Config } from '../locale/config.ts';
 import type { Translations } from '../locale/translations.ts';
+
+import { deepGet, deepListKeys } from './helpers.ts';
 
 const localeSpecificFlagAlt = /flags_alt\.-(.+)-/;
 

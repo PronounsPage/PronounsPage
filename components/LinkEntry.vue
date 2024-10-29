@@ -32,6 +32,7 @@
 <script lang="ts">
 import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
+
 import type { Link } from '~/locale/config.ts';
 
 export default defineComponent({

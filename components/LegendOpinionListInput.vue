@@ -48,8 +48,8 @@
 </template>
 
 <script>
-import { colours, styles } from '../src/styling.ts';
 import opinions from '../src/opinions.ts';
+import { colours, styles } from '../src/styling.ts';
 
 export default {
     props: {
@@ -128,5 +128,4 @@ select > option.small {
     max-width: 500px;
     z-index: 5000;
 }
-
 </style>

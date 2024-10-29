@@ -1,22 +1,22 @@
 <script setup lang="ts">
-import type { Event, Day } from '../src/calendar/helpers.ts';
 import { EventLevel } from '../src/calendar/helpers.ts';
+import type { Event, Day } from '../src/calendar/helpers.ts';
 
 const props = withDefaults(defineProps<{
-    event: Event,
-    year?: number,
-    range?: boolean,
-    ics?: boolean,
-    addButton?: boolean,
-    removeButton?: boolean,
-    month?: boolean,
+    event: Event;
+    year?: number;
+    range?: boolean;
+    ics?: boolean;
+    addButton?: boolean;
+    removeButton?: boolean;
+    month?: boolean;
 }>(), {
     year: () => new Date().getFullYear(),
 });
 
 const emit = defineEmits< {
-    add: [event: string],
-    delete: [event: string],
+    add: [event: string];
+    delete: [event: string];
 }>();
 
 const config = useConfig();

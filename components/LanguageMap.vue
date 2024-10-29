@@ -2,13 +2,14 @@
     <div id="map" :class="isDark ? 'dark' : ''"></div>
 </template>
 
-
 <script>
 import { defineComponent } from 'vue';
+
 import walsLanguages from '../assets/languages.csv';
 import locales from '../locale/locales.ts';
-import { clearUrl } from '~/src/helpers.ts';
+
 import useDark from '~/composables/useDark.ts';
+import { clearUrl } from '~/src/helpers.ts';
 
 const MOBILE_BREAKPOINT = 992;
 

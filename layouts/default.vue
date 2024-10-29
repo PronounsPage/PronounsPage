@@ -33,15 +33,16 @@
 </template>
 
 <script lang="ts">
-import { useCookie } from 'nuxt/app';
-import { defineComponent } from 'vue';
 import sorter from 'avris-sorter';
 import md5 from 'js-md5';
+import { useCookie } from 'nuxt/app';
+import { defineComponent } from 'vue';
+
+import useConfig from '../composables/useConfig.ts';
+import useDark from '../composables/useDark.ts';
+import useDialogue from '../composables/useDialogue.ts';
 import { longtimeCookieSetting } from '../src/cookieSettings.ts';
 import { LoadScriptError } from '../src/errors.ts';
-import useConfig from '../composables/useConfig.ts';
-import useDialogue from '../composables/useDialogue.ts';
-import useDark from '../composables/useDark.ts';
 
 // no need to be super secure, just a sign that the page is not public
 const TESTER_PASSWORD_HASH = '82feeb96d60170e714df8fb062301e90';
@@ -152,8 +153,8 @@ export default defineComponent({
             }
 
             window.dataLayer = window.dataLayer || [];
-            function gtag(..._args: unknown[]): void {
-                window.dataLayer.push(arguments);
+            function gtag(...args: unknown[]): void {
+                window.dataLayer.push(args);
             }
             gtag('js', new Date());
             gtag('config', 'G-TDJEP12Q3M');

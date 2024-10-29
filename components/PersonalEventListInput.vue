@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import datepicker from '@vuepic/vue-datepicker';
+
 import type { CustomEvent } from '~/src/calendar/helpers.ts';
 
 defineProps<{
-    maxitems: number,
+    maxitems: number;
 }>();
 
 const { $translator: translator } = useNuxtApp();

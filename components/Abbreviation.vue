@@ -6,6 +6,7 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
+
 import { abbreviations } from '../src/data.ts';
 
 export default defineComponent({
@@ -13,7 +14,7 @@ export default defineComponent({
         v: { required: true, type: String },
     },
     computed: {
-        dissectedWord(): { abbrs: Record<string, string | null>, word: string } {
+        dissectedWord(): { abbrs: Record<string, string | null>; word: string } {
             const abbrs: Record<string, string | null> = {};
             let word = this.v.trim();
             let m = null;

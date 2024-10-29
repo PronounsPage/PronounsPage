@@ -12,9 +12,11 @@
         </div>
     </Page>
 </template>
+
 <script lang="ts">
-import { computed, defineComponent } from 'vue';
 import { useAsyncData, useNuxtApp } from 'nuxt/app';
+import { computed, defineComponent } from 'vue';
+
 import useSimpleHead from '../composables/useSimpleHead.ts';
 import parseMarkdown from '../src/parseMarkdown.ts';
 

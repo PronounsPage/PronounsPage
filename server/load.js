@@ -1,6 +1,7 @@
+import { pathToFileURL } from 'url';
+
 import { resolve as resolveTs } from 'ts-node/esm.mjs';
 import { loadConfig, createMatchPath } from 'tsconfig-paths';
-import { pathToFileURL } from 'url';
 
 const { absoluteBaseUrl, paths } = loadConfig('.nuxt');
 const matchPath = createMatchPath(absoluteBaseUrl, paths);

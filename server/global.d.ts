@@ -1,8 +1,9 @@
-import type { Database } from './db.ts';
 import type { Config } from '../locale/config.ts';
 import type { LocaleDescription } from '../locale/locales.ts';
 import type { Translations } from '../locale/translations.ts';
 import type { User } from '../src/user.ts';
+
+import type { Database } from './db.ts';
 
 declare global {
     type GeneratorFunc<R, Args extends unknown[]> = (...args: Args) => Generator<R>;
@@ -34,6 +35,6 @@ declare module 'express-session' {
             client_id?: string;
             client_secret?: string;
             response?: any;
-        }
+        };
     }
 }

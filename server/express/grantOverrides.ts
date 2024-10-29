@@ -1,9 +1,11 @@
 // grant doesn't care about the specifics of some services,
 // so for some services we don't care about grant :))))
 
+import assert from 'assert';
+
 import { Router } from 'express';
 import fetch from 'node-fetch';
-import assert from 'assert';
+
 import { handleErrorAsync } from '../../src/helpers.ts';
 import type { Database } from '../db.ts';
 
@@ -102,7 +104,7 @@ router.get('/user/social/mastodon', handleErrorAsync(async (req, res, next) => {
     }
     const profile = await fetch(`https://${instance}/api/v1/accounts/verify_credentials`, {
         headers: {
-            Authorization: `Bearer ${response.access_token}`,
+            'Authorization': `Bearer ${response.access_token}`,
             'User-Agent': 'pronouns.page',
         },
     }).then((res) => res.json());

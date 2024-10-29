@@ -1,7 +1,9 @@
 import { Router } from 'express';
 import type { Request, Response } from 'express';
-import { handleErrorAsync } from '../../src/helpers.ts';
 import SQL from 'sql-template-strings';
+
+import { handleErrorAsync } from '../../src/helpers.ts';
+
 import type { UserRow } from './user.ts';
 
 const configs = {
@@ -89,7 +91,7 @@ const getUserData = async (token: TokenSet) => {
     };
 };
 
-const updateMetadata = async (req: Request, res: Response, data: { uid: string, email: string }) => {
+const updateMetadata = async (req: Request, res: Response, data: { uid: string; email: string }) => {
     const user = await req.db.get<Pick<UserRow, 'username' | 'roles'>>(
         SQL`
         SELECT users.username, users.roles FROM social_lookup
@@ -114,7 +116,7 @@ const updateMetadata = async (req: Request, res: Response, data: { uid: string, 
         {
             method: 'PUT',
             headers: {
-                Authorization: `Bearer ${await getAccessToken(data.uid)}`,
+                'Authorization': `Bearer ${await getAccessToken(data.uid)}`,
                 'Content-Type': 'application/json',
             },
             body: JSON.stringify({

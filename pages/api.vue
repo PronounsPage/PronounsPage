@@ -46,8 +46,9 @@
 </template>
 
 <script lang="ts">
-import { defineComponent } from 'vue';
 import { useNuxtApp } from 'nuxt/app';
+import { defineComponent } from 'vue';
+
 import useConfig from '../composables/useConfig.ts';
 import useSimpleHead from '../composables/useSimpleHead.ts';
 
@@ -62,7 +63,7 @@ type Endpoint = [string, string, Record<string, string>?, string[]?];
 
 function getProfile(routePart: string, param: string): Endpoint {
     return ['GET', `/api/profile/${routePart}/{${param}}?version=2`, {
-        props: 'Specify what properties that the response should include. How to specify them is described <a href=\'https://gitlab.com/PronounsPage/PronounsPage/-/merge_requests/345#table-of-keys\'> here.',
+        'props': 'Specify what properties that the response should include. How to specify them is described <a href=\'https://gitlab.com/PronounsPage/PronounsPage/-/merge_requests/345#table-of-keys\'> here.',
         'lprops[<locale>]': 'Same as the <code>props</code> parameter, but only for specific locales. Replace <code>&lt;locale&gt;</code> with the locale you wish to override the filter for.',
     }, ['Note that the <code>birthday</code> field will only be available when querying your own account; otherwise only the calculated <code>age</code> might be available (if the person has filled out their birthday)']];
 }

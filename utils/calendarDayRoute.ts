@@ -1,4 +1,5 @@
 import type { RouteLocationRaw } from 'vue-router';
+
 import type { Day } from '~/src/calendar/helpers.ts';
 
 export default (day: Day): RouteLocationRaw => ({

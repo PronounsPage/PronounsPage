@@ -3,9 +3,10 @@ import fs from 'fs';
 import SentryCli from '@sentry/cli';
 
 import './setup.ts';
-import { loadSuml } from './loader.ts';
-import allLocales from '../locale/locales.ts';
 import type { Config } from '../locale/config.ts';
+import allLocales from '../locale/locales.ts';
+
+import { loadSuml } from './loader.ts';
 
 const __dirname = new URL('.', import.meta.url).pathname;
 

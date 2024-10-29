@@ -1,8 +1,9 @@
-import fetch from 'node-fetch';
 import { S3 } from '@aws-sdk/client-s3';
-import { awsConfig, awsParams } from './aws.ts';
-import md5 from 'js-md5';
 import { loadImage, createCanvas } from 'canvas';
+import md5 from 'js-md5';
+import fetch from 'node-fetch';
+
+import { awsConfig, awsParams } from './aws.ts';
 
 const s3 = new S3(awsConfig);
 

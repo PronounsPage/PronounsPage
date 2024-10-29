@@ -1,18 +1,19 @@
 // @vitest-environment nuxt
 
-import { mockNuxtImport } from '@nuxt/test-utils/runtime';
-import { beforeAll, describe, expect, test, vi } from 'vitest';
-import pathToRegexp from 'path-to-regexp';
 import type { NuxtPage } from '@nuxt/schema';
+import { mockNuxtImport } from '@nuxt/test-utils/runtime';
 import type { SyncExpectationResult, MatcherState } from '@vitest/expect';
+import pathToRegexp from 'path-to-regexp';
+import { beforeAll, describe, expect, test, vi } from 'vitest';
 import type { RouteRecordRaw } from 'vue-router';
 
 import routerOptions from '../../app/router.options.ts';
-import { loadSumlFromBase } from '../../server/loader.ts';
 import allLocales from '../../locale/locales.ts';
-import { deepGet, deepListKeys } from '../../src/helpers.ts';
-import type { Config } from '~/locale/config.ts';
 import type { Translations } from '../../locale/translations.ts';
+import { loadSumlFromBase } from '../../server/loader.ts';
+import { deepGet, deepListKeys } from '../../src/helpers.ts';
+
+import type { Config } from '~/locale/config.ts';
 
 const baseTranslations = loadSumlFromBase('locale/_base/translations') as Translations;
 const typeFlexibleKeys = new Set(['home.generator.alt']);

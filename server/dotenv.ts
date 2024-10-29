@@ -1,9 +1,11 @@
 import dotenv from 'dotenv';
+
+import type { Config } from '../locale/config.ts';
 import buildLocaleList from '../src/buildLocaleList.ts';
 import { buildList } from '../src/helpers.ts';
-import type { Config } from '../locale/config.ts';
-import { rootDir } from './paths.ts';
+
 import { loadSuml } from './loader.ts';
+import { rootDir } from './paths.ts';
 
 export default () => {
     dotenv.config({ path: `${rootDir}/.env` });

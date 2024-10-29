@@ -1,10 +1,12 @@
 import { beforeEach, describe, expect, test, vi } from 'vitest';
-import { PronounGroup } from '~/src/classes.ts';
-import { Translator } from '../src/translator.ts';
+
 import type { NullPronounsConfig } from '../locale/config.ts';
-import type { Translations } from '~/locale/translations.ts';
+import { Translator } from '../src/translator.ts';
 
 import { configWithPronouns } from './fixtures/config.ts';
+
+import type { Translations } from '~/locale/translations.ts';
+import { PronounGroup } from '~/src/classes.ts';
 
 const translations: Translations = {
     pronouns: {

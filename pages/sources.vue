@@ -154,12 +154,13 @@
 <script lang="ts">
 import { useNuxtApp, useFetch } from 'nuxt/app';
 import { defineComponent, computed } from 'vue';
-import { pronouns, pronounLibrary } from '../src/data.ts';
-import { Source, SourceLibrary } from '../src/classes.ts';
-import useSimpleHead from '../composables/useSimpleHead.ts';
-import type { SourceRaw } from '../src/classes.ts';
+
 import type SourceSubmitForm from '../components/SourceSubmitForm.vue';
 import useConfig from '../composables/useConfig.ts';
+import useSimpleHead from '../composables/useSimpleHead.ts';
+import { Source, SourceLibrary } from '../src/classes.ts';
+import type { SourceRaw } from '../src/classes.ts';
+import { pronouns, pronounLibrary } from '../src/data.ts';
 
 interface Refs {
     form: InstanceType<typeof SourceSubmitForm> | undefined;

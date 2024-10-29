@@ -1,5 +1,5 @@
 export default {
-    header: { slotId: '22990353741', name: '71161633/PRNNSPG_pronounspage/header' },
+    'header': { slotId: '22990353741', name: '71161633/PRNNSPG_pronounspage/header' },
 
     'content-0': { slotId: '22990470028', name: '71161633/PRNNSPG_pronounspage/incontent_1' },
     'content-1': { slotId: '22990353738', name: '71161633/PRNNSPG_pronounspage/incontent_2' },
@@ -11,5 +11,5 @@ export default {
     'aside-left': { slotId: '22990470034', name: '71161633/PRNNSPG_pronounspage/vrec_lhs', sticky: true },
     'aside-right': { slotId: '22990470031', name: '71161633/PRNNSPG_pronounspage/vrec_rhs', sticky: true },
 
-    footer: { slotId: '22990470037', name: '71161633/PRNNSPG_pronounspage/footer' },
+    'footer': { slotId: '22990470037', name: '71161633/PRNNSPG_pronounspage/footer' },
 };

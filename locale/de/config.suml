@@ -469,7 +469,6 @@ contact:
         enabled: true
         route: 'kollektiv'
 
-
 support:
     enabled: true
 

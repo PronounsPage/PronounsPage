@@ -29,6 +29,7 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
+
 import type { LocaleDescription } from '~/locale/locales.ts';
 
 interface Refs {

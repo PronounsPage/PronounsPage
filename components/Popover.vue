@@ -5,7 +5,7 @@ import type { CSSProperties } from 'vue';
 
 const props = withDefaults(defineProps<{
     tag?: string;
-    placement?: Placement,
+    placement?: Placement;
     resize?: boolean;
 }>(), {
     tag: 'span',

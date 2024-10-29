@@ -25,6 +25,7 @@
 
 <script>
 import draggable from 'vuedraggable';
+
 import useDialogue from '../composables/useDialogue.ts';
 
 export default {

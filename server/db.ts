@@ -1,5 +1,6 @@
 import * as sqlite from 'sqlite';
 import sqlite3 from 'sqlite3';
+
 import { rootDir } from './paths.ts';
 
 export type SQLQuery = sqlite.ISqlite.SqlType;

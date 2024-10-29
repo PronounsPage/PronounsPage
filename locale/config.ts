@@ -1,4 +1,5 @@
 import type { Engine, LanguageCode, VoiceId } from '@aws-sdk/client-polly';
+
 import type { Category } from '~/src/classes.ts';
 
 export type Toggable<T> = ({ enabled: true } & T) | { enabled: false } & Partial<T>;
@@ -743,6 +744,7 @@ interface WorkshopsConfig {
 }
 
 interface SupportConfig {
+    enabled: boolean;
 }
 
 interface UserConfig {
@@ -926,6 +928,7 @@ interface BlogConfig {
 }
 
 interface AdsConfig {
+    enabled: boolean;
 }
 
 interface RedirectConfig {

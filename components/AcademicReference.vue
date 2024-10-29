@@ -39,7 +39,6 @@ export default {
 };
 </script>
 
-
 <style lang="scss">
 $reference-indent: 3rem;
 .reference {

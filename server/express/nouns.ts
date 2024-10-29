@@ -1,17 +1,19 @@
-import type { Request } from 'express';
+import { createCanvas, loadImage, registerFont } from 'canvas';
 import { Router } from 'express';
+import type { Request } from 'express';
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
-import { createCanvas, loadImage, registerFont } from 'canvas';
-import { loadSuml } from '../loader.ts';
+
+import type { Translations } from '../../locale/translations.ts';
 import { clearKey, handleErrorAsync } from '../../src/helpers.ts';
-import { registerLocaleFont } from '../localeFont.ts';
+import type { User } from '../../src/user.ts';
 import auditLog from '../audit.ts';
 import type { Database } from '../db.ts';
-import type { Translations } from '../../locale/translations.ts';
+import { loadSuml } from '../loader.ts';
+import { registerLocaleFont } from '../localeFont.ts';
+
 import type { SourceRow } from './sources.ts';
 import type { UserRow } from './user.ts';
-import type { User } from '../../src/user.ts';
 
 const translations = loadSuml('translations') as Translations;
 

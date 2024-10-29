@@ -24,6 +24,7 @@
 <script lang="ts">
 import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
+
 import { Calendar, Year } from '../src/calendar/helpers.ts';
 import type { Event, CustomEvent } from '../src/calendar/helpers.ts';
 

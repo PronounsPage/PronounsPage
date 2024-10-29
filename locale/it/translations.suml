@@ -147,7 +147,6 @@ sources:
     otherVersions: 'In altre lingue'
     referenced: 'Esempi di utilizzo'
 
-
 nouns:
     header: 'Dizionario'
     headerLong: 'Dizionario di nomi neutri'
@@ -848,7 +847,6 @@ user:
         respond: 'Se vuoi rispondere, puoi semplicemente rispondere a questa email.'
         intro: 'Ciao! Unə dellɜ nostrɜ moderatorɜ ti ha inviato il seguente messaggio:'
         subject: 'Un messaggio da unə moderatorə'
-
 
 profile:
     description: 'Descrizione'

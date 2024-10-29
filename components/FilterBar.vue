@@ -10,7 +10,7 @@ defineProps<{
 }>();
 
 const emit = defineEmits<{
-    submitClicked: [],
+    submitClicked: [];
 }>();
 
 const filterInput = useTemplateRef<HTMLInputElement>('filterInput');

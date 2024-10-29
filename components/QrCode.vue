@@ -11,6 +11,7 @@
 
 <script>
 import { mapState } from 'pinia';
+
 import { makeId } from '../src/helpers.ts';
 import { useMainStore } from '../store/index.ts';
 

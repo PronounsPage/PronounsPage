@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { buildAnyPronounsList } from '~/src/buildPronoun.ts';
 import { ExampleCategory } from '~/src/classes.ts';
-import { examples, pronouns, pronounLibrary } from '~/src/data.ts';
 import type { Pronoun, MergedPronounGroup } from '~/src/classes.ts';
+import { examples, pronouns, pronounLibrary } from '~/src/data.ts';
 
 definePageMeta({
     translatedPaths: (config) => {
@@ -41,7 +41,6 @@ useSimpleHead({
     title: `${translator.translate('pronouns.intro')}: ${short}`.trim(),
     banner: `api/banner${route.path.replace(/\/$/, '')}.png`,
 }, translator);
-
 
 const comprehensive = useComprehensive();
 

@@ -1,17 +1,17 @@
+import { DateTime, Settings } from 'luxon';
 import { defineNuxtPlugin, useCookie, useRouter } from 'nuxt/app';
 import type { Pinia } from 'pinia';
-import { Translator } from '../src/translator.ts';
-import { buildDict } from '../src/helpers.ts';
-import { DateTime, Settings } from 'luxon';
 import { decodeTime } from 'ulid';
-import type { Pronoun } from '../src/classes.ts';
-import type { LocaleDescription } from '../locale/locales.ts';
 
 import config from '../data/config.suml';
 import translations from '../data/translations.suml';
 import baseTranslations from '../locale/_base/translations.suml';
-import { LoadScriptError } from '../src/errors.ts';
+import type { LocaleDescription } from '../locale/locales.ts';
 import buildLocaleList from '../src/buildLocaleList.ts';
+import type { Pronoun } from '../src/classes.ts';
+import { LoadScriptError } from '../src/errors.ts';
+import { buildDict } from '../src/helpers.ts';
+import { Translator } from '../src/translator.ts';
 import { useMainStore } from '../store/index.ts';
 
 declare global {
@@ -113,7 +113,7 @@ export default defineNuxtPlugin((nuxtApp) => {
     };
 
     const loadScript = (name: string, src: string, nonce: string | undefined = undefined): Promise<void> => {
-        if (!process.client) {
+        if (!import.meta.client) {
             return new Promise((resolve) => {
                 resolve();
             });
@@ -145,7 +145,7 @@ export default defineNuxtPlugin((nuxtApp) => {
     };
 
     const loadStylesheet = (name: string, src: string): Promise<void> => {
-        if (!process.client) {
+        if (!import.meta.client) {
             return new Promise((resolve) => {
                 resolve();
             });

@@ -1,31 +1,34 @@
+import assert from 'assert';
 import { promises as dnsPromises } from 'dns';
+
 import { Router } from 'express';
 import type { NextFunction, Request, Response } from 'express';
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
+
+import type { Config } from '../../locale/config.ts';
+import buildLocaleList from '../../src/buildLocaleList.ts';
+import { longtimeCookieSetting } from '../../src/cookieSettings.ts';
 import { buildDict, makeId, now, handleErrorAsync, obfuscateEmail } from '../../src/helpers.ts';
-import jwt from '../jwt.ts';
-import mailer from '../mailer.ts';
-import { loadSuml } from '../loader.ts';
+import type { User } from '../../src/user.ts';
+import { usernameRegex, usernameUnsafeRegex } from '../../src/username.ts';
+import auditLog from '../audit.ts';
 import avatar from '../avatar.ts';
-import type { SocialProfilePayload } from '../social.ts';
+import { lookupBanArchive } from '../ban.ts';
+import { validateCaptcha } from '../captcha.ts';
+import type { Database } from '../db.ts';
+import copyImage from '../imageCopy.ts';
+import jwt from '../jwt.ts';
+import { loadSuml } from '../loader.ts';
+import mailer from '../mailer.ts';
 import {
     config as socialLoginConfig,
     handlers as socialLoginHandlers,
     lookup as socialLookup,
 } from '../social.ts';
-import { longtimeCookieSetting } from '../../src/cookieSettings.ts';
-import { validateCaptcha } from '../captcha.ts';
-import assert from 'assert';
+import type { SocialProfilePayload } from '../social.ts';
+
 import { addMfaInfo } from './mfa.ts';
-import buildLocaleList from '../../src/buildLocaleList.ts';
-import { lookupBanArchive } from '../ban.ts';
-import copyImage from '../imageCopy.ts';
-import { usernameRegex, usernameUnsafeRegex } from '../../src/username.ts';
-import auditLog from '../audit.ts';
-import type { Config } from '../../locale/config.ts';
-import type { Database } from '../db.ts';
-import type { User } from '../../src/user.ts';
 
 const config = loadSuml('config') as Config;
 
@@ -211,7 +214,7 @@ const defaultUsername = async (db: Database, email: string) => {
 
 const fetchOrCreateUser = async (
     db: Database,
-    user: Pick<UserRow, 'email'> & { name?: string, username?: string },
+    user: Pick<UserRow, 'email'> & { name?: string; username?: string },
     avatarSource = 'gravatar',
 ) => {
     let dbUser: any = user.email
@@ -233,7 +236,6 @@ const fetchOrCreateUser = async (
 
     return dbUser;
 };
-
 
 export const issueAuthentication = async (
     db: Database,

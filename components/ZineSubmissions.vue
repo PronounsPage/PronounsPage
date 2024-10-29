@@ -23,11 +23,12 @@
         </p>
     </div>
 </template>
+
 <script lang="ts">
 import { defineComponent } from 'vue';
 
 interface SubmissionRule {
-    icon: string, label: string, content: string | string[]
+    icon: string; label: string; content: string | string[];
 }
 
 export default defineComponent({

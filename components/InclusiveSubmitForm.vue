@@ -93,9 +93,10 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import type { InclusiveEntry } from '../src/classes.ts';
+
 import useConfig from '../composables/useConfig.ts';
 import useDialogue from '../composables/useDialogue.ts';
+import type { InclusiveEntry } from '../src/classes.ts';
 
 interface Data {
     form: {

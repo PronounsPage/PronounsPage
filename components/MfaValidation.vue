@@ -59,6 +59,7 @@
 
 <script>
 import { mapState } from 'pinia';
+
 import { useMainStore } from '../store/index.ts';
 
 export default {

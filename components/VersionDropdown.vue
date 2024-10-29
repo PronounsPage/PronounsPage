@@ -55,8 +55,9 @@
 
 <script>
 import { mapState } from 'pinia';
-import { longtimeCookieSetting } from '../src/cookieSettings.ts';
+
 import useConfig from '../composables/useConfig.ts';
+import { longtimeCookieSetting } from '../src/cookieSettings.ts';
 import { useMainStore } from '../store/index.ts';
 
 export default {

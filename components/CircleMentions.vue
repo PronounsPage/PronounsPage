@@ -44,6 +44,7 @@
 
 <script>
 import { useFetch } from 'nuxt/app';
+
 import useDialogue from '../composables/useDialogue.ts';
 
 export default {

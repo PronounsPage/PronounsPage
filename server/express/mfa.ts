@@ -1,6 +1,11 @@
 import { Router } from 'express';
-import { handleErrorAsync } from '../../src/helpers.ts';
 import speakeasy from 'speakeasy';
+
+import { longtimeCookieSetting } from '../../src/cookieSettings.ts';
+import { handleErrorAsync } from '../../src/helpers.ts';
+import auditLog from '../audit.ts';
+import type { Database } from '../db.ts';
+
 import {
     saveAuthenticator,
     findAuthenticatorsByUser,
@@ -10,9 +15,6 @@ import {
     fetchLoginAttempts,
     saveLoginAttempts,
 } from './user.ts';
-import { longtimeCookieSetting } from '../../src/cookieSettings.ts';
-import auditLog from '../audit.ts';
-import type { Database } from '../db.ts';
 import type { UserRow } from './user.ts';
 
 export type UserMfa<T> = T & {

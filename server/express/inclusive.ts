@@ -1,11 +1,12 @@
 import { Router } from 'express';
+import type { Request } from 'express';
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
-import type { Request } from 'express';
+
 import { handleErrorAsync, sortClearedLinkedText } from '../../src/helpers.ts';
+import type { User } from '../../src/user.ts';
 import auditLog from '../audit.ts';
 import type { Database } from '../db.ts';
-import type { User } from '../../src/user.ts';
 
 interface InclusiveRow {
     id: string;

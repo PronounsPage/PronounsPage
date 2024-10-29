@@ -140,7 +140,6 @@ sources:
     otherVersions: 'Diğer Diller'
     referenced: 'Kullanımları İçin Örnekler'
 
-
 nouns:
     header: 'Sözlük'
     headerLong: 'Cinsiyet Bakımından Nötr İsimler Sözlüğü'

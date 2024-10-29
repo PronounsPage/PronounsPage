@@ -36,10 +36,11 @@
 </template>
 
 <script lang="ts">
-import { defineComponent } from 'vue';
 import { useNuxtApp } from 'nuxt/app';
-import useSimpleHead from '~/composables/useSimpleHead.ts';
+import { defineComponent } from 'vue';
+
 import useConfig from '~/composables/useConfig.ts';
+import useSimpleHead from '~/composables/useSimpleHead.ts';
 
 export default defineComponent({
     setup() {

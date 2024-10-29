@@ -28,12 +28,13 @@
 </template>
 
 <script lang="ts">
-import { computed, defineComponent, ref } from 'vue';
+import Columnist from 'avris-columnist';
 import { useNuxtApp, useRoute } from 'nuxt/app';
+import { computed, defineComponent, ref } from 'vue';
+
+import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 import parseMarkdown from '~/src/parseMarkdown.ts';
-import Columnist from 'avris-columnist';
-import useConfig from '~/composables/useConfig.ts';
 import type { MarkdownInfo } from '~/src/parseMarkdown.ts';
 
 export default defineComponent({
@@ -99,7 +100,7 @@ export default defineComponent({
         }
 
         if (this.content.includes('fb-post')) {
-            var divElement = document.createElement('div');
+            const divElement = document.createElement('div');
             divElement.id = 'fb-root';
             document.body.appendChild(divElement);
 

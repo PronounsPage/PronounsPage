@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { useNuxtApp, useRuntimeConfig } from 'nuxt/app';
 import { useHead, useSeoMeta } from '@unhead/vue';
+import { useNuxtApp, useRuntimeConfig } from 'nuxt/app';
+
 import useConfig from '~/composables/useConfig.ts';
 import { getDefaultSeo } from '~/composables/useSimpleHead.ts';
 

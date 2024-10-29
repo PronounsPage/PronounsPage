@@ -1,5 +1,7 @@
-import { registerFont } from 'canvas';
 import fs from 'fs';
+
+import { registerFont } from 'canvas';
+
 import { rootDir } from './paths.ts';
 
 const vars: Record<string, string> = {};
@@ -12,8 +14,8 @@ for (const [, name, value] of fs.readFileSync(`${rootDir}/data/variables.scss`).
 const fontSources: Record<string, string> = {
     'Baloo Bhaijaan 2': 'baloo-bhaijaan-2-v19-arabic_latin-{weight}.ttf',
     'Nanum Gothic': 'nanum-gothic-v17-latin_korean-{weight}.ttf',
-    Nunito: 'nunito-v16-latin-ext_latin_cyrillic-ext_cyrillic-{weight}.ttf',
-    Quicksand: 'quicksand-v21-latin-ext_latin-{weight}.ttf',
+    'Nunito': 'nunito-v16-latin-ext_latin_cyrillic-ext_cyrillic-{weight}.ttf',
+    'Quicksand': 'quicksand-v21-latin-ext_latin-{weight}.ttf',
     'Zen Maru Gothic': 'zen-maru-gothic-v4-latin_japanese-{weight}.ttf',
 };
 

@@ -146,13 +146,13 @@
 </template>
 
 <script>
+import gm from 'avris-generator';
+import { DateTime } from 'luxon';
 import { useNuxtApp } from 'nuxt/app';
+
 import useDialogue from '~/composables/useDialogue.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
-import { DateTime } from 'luxon';
-import gm from 'avris-generator';
 import { min, max, closed, MONTHS, AREAS, TRANSFER_METHODS } from '~/src/timesheets.js';
-
 
 export default {
     async setup() {

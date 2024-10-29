@@ -1,12 +1,13 @@
 <script setup lang="ts">
-import { examples, pronouns, pronounLibrary } from '~/src/data.ts';
-import { buildPronoun } from '~/src/buildPronoun.ts';
 import { useNuxtApp } from 'nuxt/app';
+
+import LinkedText from '~/components/LinkedText.vue';
+import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 import GrammarTables from '~/data/pronouns/GrammarTables.vue';
-import LinkedText from '~/components/LinkedText.vue';
+import { buildPronoun } from '~/src/buildPronoun.ts';
 import { ExampleCategory, SourceLibrary } from '~/src/classes.ts';
-import useConfig from '~/composables/useConfig.ts';
+import { examples, pronouns, pronounLibrary } from '~/src/data.ts';
 
 definePageMeta({
     name: 'all',

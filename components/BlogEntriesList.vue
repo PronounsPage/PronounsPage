@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import Columnist from 'avris-columnist';
 import type { RouteLocationRaw } from 'vue-router';
-import type { Post } from '~/server/express/blog.ts';
+
 import useConfig from '../composables/useConfig.ts';
+
+import type { Post } from '~/server/express/blog.ts';
 
 const props = defineProps<{
     posts: string[] | Post[];

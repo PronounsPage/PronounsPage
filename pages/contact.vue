@@ -93,12 +93,13 @@
 </template>
 
 <script lang="ts">
-import { defineComponent } from 'vue';
 import { useNuxtApp } from 'nuxt/app';
-import { groupBy } from '../src/helpers.ts';
-import { getContactLinks, getSocialLinks } from '../src/contact.js';
+import { defineComponent } from 'vue';
+
 import useConfig from '../composables/useConfig.ts';
 import useSimpleHead from '../composables/useSimpleHead.ts';
+import { getContactLinks, getSocialLinks } from '../src/contact.js';
+import { groupBy } from '../src/helpers.ts';
 
 export default defineComponent({
     setup() {

@@ -8,7 +8,7 @@
             <li v-for="(options, locale) in otherLocales" :key="locale" class="mb-1">
                 <a :href="options.url">
                     <Icon :v="config.dir === 'rtl' ? 'long-arrow-left' : 'long-arrow-right'" />
-                    <!--<LocaleIcon :locale="options" class="me-1"/>-->
+                    <!-- <LocaleIcon :locale="options" class="me-1"/> -->
                     {{ options.name }}
                     <small v-if="options.extra" class="text-muted">({{ options.extra }})</small>
                 </a>
@@ -22,10 +22,12 @@
         </ul>
     </section>
 </template>
+
 <script lang="ts">
 import { defineComponent } from 'vue';
-import type { LocaleDescription } from '../locale/locales.ts';
+
 import useConfig from '../composables/useConfig.ts';
+import type { LocaleDescription } from '../locale/locales.ts';
 
 export default defineComponent({
     setup() {

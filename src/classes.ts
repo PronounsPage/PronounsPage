@@ -1,7 +1,8 @@
-import { buildDict, buildList, capitalise, escapeControlSymbols, escapePronunciationString } from './helpers.ts';
 import MORPHEMES from '../data/pronouns/morphemes.ts';
-import type { Translator } from './translator.ts';
 import type { Config } from '../locale/config.ts';
+
+import { buildDict, buildList, capitalise, escapeControlSymbols, escapePronunciationString } from './helpers.ts';
+import type { Translator } from './translator.ts';
 
 export class ExamplePart {
     variable: boolean;
@@ -242,30 +243,30 @@ export class Source {
     static get TYPES(): Record<SourceType, string> {
         return {
             '': 'clipboard-list',
-            Book: 'book-open',
-            Article: 'newspaper',
-            Movie: 'film',
-            Series: 'tv',
-            Song: 'music',
-            Poetry: 'scroll',
-            Comics: 'file-image',
-            Game: 'gamepad-alt',
-            Other: 'comment-alt-lines',
+            'Book': 'book-open',
+            'Article': 'newspaper',
+            'Movie': 'film',
+            'Series': 'tv',
+            'Song': 'music',
+            'Poetry': 'scroll',
+            'Comics': 'file-image',
+            'Game': 'gamepad-alt',
+            'Other': 'comment-alt-lines',
         };
     }
 
     static get TYPES_PRIORITIES(): Record<SourceType, number> {
         return {
             '': 4,
-            Book: 1,
-            Article: 2,
-            Movie: 3,
-            Series: 3,
-            Song: 0,
-            Poetry: 0,
-            Comics: 4,
-            Game: 4,
-            Other: 4,
+            'Book': 1,
+            'Article': 2,
+            'Movie': 3,
+            'Series': 3,
+            'Song': 0,
+            'Poetry': 0,
+            'Comics': 4,
+            'Game': 4,
+            'Other': 4,
         };
     }
 
@@ -273,7 +274,6 @@ export class Source {
         return Source.TYPES[this.type];
     }
 }
-
 
 export class SourceLibrary {
     sources: Source[];
@@ -385,7 +385,6 @@ export class SourceLibrary {
     }
 }
 
-
 const escape = (s: string[] | string | null): string => {
     if (Array.isArray(s)) {
         s = s.join('&');
@@ -400,7 +399,7 @@ const escape = (s: string[] | string | null): string => {
 };
 
 export interface PronounUsage {
-    short: { options: string[], glue?: string };
+    short: { options: string[]; glue?: string };
     pronoun?: Pronoun;
 }
 
@@ -775,9 +774,9 @@ export class PronounGroup {
 
 export class MergedPronounGroup {
     key: string;
-    groups: { group: PronounGroup, groupPronouns: Record<string, Pronoun> }[];
+    groups: { group: PronounGroup; groupPronouns: Record<string, Pronoun> }[];
 
-    constructor(key: string, groups: { group: PronounGroup, groupPronouns: Record<string, Pronoun> }[]) {
+    constructor(key: string, groups: { group: PronounGroup; groupPronouns: Record<string, Pronoun> }[]) {
         this.key = key;
         this.groups = groups;
     }
@@ -864,7 +863,7 @@ export class PronounLibrary {
         return ret;
     }
 
-    find(pronoun: Pronoun | null): { group: PronounGroup, groupPronouns: Pronoun[] } | null {
+    find(pronoun: Pronoun | null): { group: PronounGroup; groupPronouns: Pronoun[] } | null {
         if (!pronoun) {
             return null;
         }
@@ -1021,7 +1020,6 @@ export class NounTemplate {
         ;
     }
 }
-
 
 export class NounDeclension {
     singular: Record<string, string[] | null>;
@@ -1291,7 +1289,7 @@ export class Name {
 export class Person {
     name: string;
     description: string;
-    pronouns: Record<string, { display: string, link: string }[]>;
+    pronouns: Record<string, { display: string; link: string }[]>;
     sources: string[];
 
     constructor(name: string, description: string, pronouns: string[], sources: string[] = []) {

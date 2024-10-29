@@ -12,8 +12,8 @@ export interface Profile {
     birthday: string | null;
     timezone: Timezone | null;
     links: string[];
-    linksMetadata: Record<string, LinkMetadata>,
-    verifiedLinks: Record<string, string>,
+    linksMetadata: Record<string, LinkMetadata>;
+    verifiedLinks: Record<string, string>;
     flags: string[];
     customFlags: CustomFlag[];
     words: WordCategory[];
@@ -87,7 +87,7 @@ export interface ProfileV1 extends Omit<Profile, 'names' | 'pronouns' | 'words' 
 }
 
 export interface SaveProfilePayload extends Omit<Profile, 'linksMetadata' | 'verifiedLinks' | 'opinions' |
-        'card' | 'cardDark' | 'lastUpdate'> {
+    'card' | 'cardDark' | 'lastUpdate'> {
     username: string;
     opinions: OpinionFormValue[];
     propagate: string[];

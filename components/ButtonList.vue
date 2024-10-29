@@ -70,10 +70,10 @@
 </template>
 
 <script lang="ts">
-import type { PropType } from 'vue';
-import { defineComponent } from 'vue';
-import draggable from 'vuedraggable';
 import { ulid } from 'ulid';
+import { defineComponent } from 'vue';
+import type { PropType } from 'vue';
+import draggable from 'vuedraggable';
 
 export default defineComponent({
     components: {
@@ -117,7 +117,6 @@ export default defineComponent({
     },
 });
 </script>
-
 
 <style lang="scss" scoped>
     .ghost {

@@ -1,11 +1,14 @@
 <script lang="ts">
-import { NuxtLink } from '#components';
 import { defineComponent, h } from 'vue';
-import Icon from './Icon.vue';
-import { escapeHtml } from '../src/helpers.ts';
 import type { VNode } from 'vue';
+
 import useConfig from '../composables/useConfig.ts';
 import useSpelling from '../composables/useSpelling.ts';
+import { escapeHtml } from '../src/helpers.ts';
+
+import Icon from './Icon.vue';
+
+import { NuxtLink } from '#components';
 
 export default defineComponent({
     props: {
@@ -53,9 +56,9 @@ export default defineComponent({
             }
 
             if (linkBuffer.startsWith('https://') ||
-                    linkBuffer.startsWith('http://') ||
-                    linkBuffer.startsWith('mailto:') ||
-                    linkBuffer.endsWith('.pdf')
+                linkBuffer.startsWith('http://') ||
+                linkBuffer.startsWith('mailto:') ||
+                linkBuffer.endsWith('.pdf')
             ) {
                 return h(
                     'a',

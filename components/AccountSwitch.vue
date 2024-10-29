@@ -32,8 +32,9 @@
 </template>
 
 <script>
-import { mapState } from 'pinia';
 import * as Sentry from '@sentry/vue';
+import { mapState } from 'pinia';
+
 import useConfig from '../composables/useConfig.ts';
 import { useMainStore } from '../store/index.ts';
 

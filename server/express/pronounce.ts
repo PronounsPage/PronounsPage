@@ -1,12 +1,12 @@
-import { Router } from 'express';
-import sha1 from 'sha1';
-import { convertPronunciationStringToSsml, handleErrorAsync } from '../../src/helpers.ts';
-import { Base64 } from 'js-base64';
-
-import { awsConfig, awsParams } from '../aws.ts';
 import { Polly } from '@aws-sdk/client-polly';
 import { S3, NoSuchKey } from '@aws-sdk/client-s3';
 import type { NodeJsClient } from '@smithy/types';
+import { Router } from 'express';
+import { Base64 } from 'js-base64';
+import sha1 from 'sha1';
+
+import { convertPronunciationStringToSsml, handleErrorAsync } from '../../src/helpers.ts';
+import { awsConfig, awsParams } from '../aws.ts';
 
 const router = Router();
 

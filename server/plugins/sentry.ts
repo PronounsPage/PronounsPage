@@ -1,6 +1,7 @@
 import * as Sentry from '@sentry/node';
 import { H3Error } from 'h3';
 import { defineNitroPlugin, useRuntimeConfig } from 'nitropack/runtime';
+
 import formatError from '../../src/error.ts';
 
 export default defineNitroPlugin((nitroApp) => {

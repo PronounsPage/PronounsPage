@@ -1,12 +1,14 @@
-import nodemailer from 'nodemailer';
 import fs from 'fs';
-import * as Sentry from '@sentry/node';
-import type StreamTransport from 'nodemailer/lib/stream-transport/index.d.ts';
 import type { Readable } from 'stream';
-import { loadSuml, loadSumlFromBase } from './loader.ts';
-import { rootDir } from './paths.ts';
+
+import * as Sentry from '@sentry/node';
+import nodemailer from 'nodemailer';
+import type StreamTransport from 'nodemailer/lib/stream-transport/index.d.ts';
 
 import type { Translations } from '../locale/translations.ts';
+
+import { loadSuml, loadSumlFromBase } from './loader.ts';
+import { rootDir } from './paths.ts';
 
 const color = '#C71585';
 const logo = fs.readFileSync(`${rootDir}/public/logo/logo-primary.svg`).toString('utf-8');

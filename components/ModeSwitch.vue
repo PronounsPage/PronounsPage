@@ -14,6 +14,7 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
+
 import useDark from '../composables/useDark.ts';
 
 export default defineComponent({

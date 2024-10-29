@@ -1,7 +1,8 @@
-import md5 from 'js-md5';
-import { v5 as uuid5 } from 'uuid';
-import nepali from 'nepali-calendar-js';
 import type { EventAttributes } from 'ics';
+import md5 from 'js-md5';
+import nepali from 'nepali-calendar-js';
+import { v5 as uuid5 } from 'uuid';
+
 import type { Translations } from '../../locale/translations.ts';
 
 export class Day {
@@ -77,7 +78,7 @@ type EventLevelValue = typeof EventLevel[keyof typeof EventLevel];
 
 export class Event {
     name: string;
-    display: { type: 'flag' | 'icon', name: string };
+    display: { type: 'flag' | 'icon'; name: string };
     month: number;
     generator: (monthDays: Generator<Day, void>) => Generator<Day, void>;
     level: EventLevelValue;
@@ -90,7 +91,7 @@ export class Event {
 
     constructor(
         name: string,
-        display: { type: 'flag' | 'icon', name: string } | string | null,
+        display: { type: 'flag' | 'icon'; name: string } | string | null,
         month: number,
         generator: (monthDays: Generator<Day, void>) => Generator<Day, void>,
         level: EventLevelValue,

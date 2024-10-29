@@ -109,14 +109,16 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import type { TermsEntryRaw } from '../src/classes.ts';
-import { TermsEntry } from '../src/classes.ts';
-import { buildDict, clearUrl, clearLinkedText } from '../src/helpers.ts';
-import { buildCalendar } from '../src/calendar/calendar.ts';
-import type TermsSubmitForm from './TermsSubmitForm.vue';
-import type Table from './Table.vue';
+
 import useConfig from '../composables/useConfig.ts';
 import useDialogue from '../composables/useDialogue.ts';
+import { buildCalendar } from '../src/calendar/calendar.ts';
+import { TermsEntry } from '../src/classes.ts';
+import type { TermsEntryRaw } from '../src/classes.ts';
+import { buildDict, clearUrl, clearLinkedText } from '../src/helpers.ts';
+
+import type Table from './Table.vue';
+import type TermsSubmitForm from './TermsSubmitForm.vue';
 
 export default defineComponent({
     props: {

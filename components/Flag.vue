@@ -34,8 +34,8 @@
 </template>
 
 <script>
-import { randomNumber, sleep } from '../src/helpers.ts';
 import useConfig from '../composables/useConfig.ts';
+import { randomNumber, sleep } from '../src/helpers.ts';
 
 export default {
     props: {
@@ -97,8 +97,8 @@ export default {
                     // fallback
                     for (const key of keys) {
                         if (key.toLowerCase().includes(option.toLowerCase()) &&
-                                !key.includes('+') && // joined identities are likely to be a false match
-                                (fallback === null || key.length < fallback.length) // take shortest matching
+                            !key.includes('+') && // joined identities are likely to be a false match
+                            (fallback === null || key.length < fallback.length) // take shortest matching
                         ) {
                             fallback = key;
                         }

@@ -17,6 +17,7 @@
 <script lang="ts">
 import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
+
 import { ExampleCategory } from '../src/classes.ts';
 import type { Example, Pronoun } from '../src/classes.ts';
 import { randomItem } from '../src/helpers.ts';

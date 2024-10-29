@@ -1,4 +1,5 @@
 import { useRuntimeConfig } from 'nuxt/app';
+
 import { useMainStore } from '../store/index.ts';
 
 export default () => {

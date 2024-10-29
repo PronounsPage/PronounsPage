@@ -26,9 +26,10 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
+
+import useConfig from '../composables/useConfig.ts';
 import { buildCalendar } from '../src/calendar/calendar.ts';
 import { Day } from '../src/calendar/helpers.ts';
-import useConfig from '../composables/useConfig.ts';
 
 export default defineComponent({
     props: {

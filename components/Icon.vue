@@ -14,7 +14,7 @@
 import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
 
-const buildQueue = (v: string | (string | undefined)[] | null): { value: string, fallbacks: string[] } => {
+const buildQueue = (v: string | (string | undefined)[] | null): { value: string; fallbacks: string[] } => {
     const rawValues = Array.isArray(v) ? v : [v];
     let values = rawValues.filter((x) => !!x) as string[];
 

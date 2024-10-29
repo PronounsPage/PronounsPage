@@ -145,13 +145,15 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import { Noun, genders } from '../src/classes.ts';
-import { buildDict } from '../src/helpers.ts';
-import type { NounRaw } from '../src/classes.ts';
-import type NounSubmitForm from './NounSubmitForm.vue';
-import type Table from './Table.vue';
+
 import useConfig from '../composables/useConfig.ts';
 import useDialogue from '../composables/useDialogue.ts';
+import { Noun, genders } from '../src/classes.ts';
+import type { NounRaw } from '../src/classes.ts';
+import { buildDict } from '../src/helpers.ts';
+
+import type NounSubmitForm from './NounSubmitForm.vue';
+import type Table from './Table.vue';
 
 export default defineComponent({
     props: {

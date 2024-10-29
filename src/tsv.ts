@@ -1,5 +1,6 @@
-import Papa from 'papaparse';
 import fs from 'node:fs';
+
+import Papa from 'papaparse';
 
 export const tsvParseConfig = {
     dynamicTyping: true,

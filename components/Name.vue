@@ -65,9 +65,10 @@
 </template>
 
 <script>
-import { clearUrl } from '../src/helpers.ts';
 import { LazyHydrationWrapper } from 'vue3-lazy-hydration';
+
 import useConfig from '../composables/useConfig.ts';
+import { clearUrl } from '../src/helpers.ts';
 
 export default {
     components: { LazyHydrationWrapper },

@@ -26,6 +26,7 @@
 <script lang="ts">
 import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
+
 import { useMainStore } from '../store/index.ts';
 
 interface Data {

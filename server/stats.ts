@@ -1,9 +1,11 @@
 import './setup.ts';
 
-import dbConnection from './db.ts';
-import { calculateStats } from '../src/stats.ts';
-import buildLocaleList from '../src/buildLocaleList.ts';
 import util from 'util';
+
+import buildLocaleList from '../src/buildLocaleList.ts';
+import { calculateStats } from '../src/stats.ts';
+
+import dbConnection from './db.ts';
 
 const __dirname = new URL('.', import.meta.url).pathname;
 

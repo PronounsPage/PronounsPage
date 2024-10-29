@@ -10,8 +10,9 @@
 </template>
 
 <script lang="ts">
-import { defineComponent } from 'vue';
 import { storeToRefs } from 'pinia';
+import { defineComponent } from 'vue';
+
 import { useMainStore } from '../store/index.ts';
 
 export default defineComponent({

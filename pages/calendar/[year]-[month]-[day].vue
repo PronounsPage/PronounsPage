@@ -58,13 +58,14 @@
 </template>
 
 <script lang="ts">
-import { defineComponent } from 'vue';
 import { useNuxtApp, useRoute } from 'nuxt/app';
+import { defineComponent } from 'vue';
+
+import Page from '~/components/Page.vue';
+import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 import { buildCalendar } from '~/src/calendar/calendar.ts';
 import { Day } from '~/src/calendar/helpers.ts';
-import useConfig from '~/composables/useConfig.ts';
-import Page from '~/components/Page.vue';
 
 export default defineComponent({
     setup() {

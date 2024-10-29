@@ -129,7 +129,6 @@ sources:
     otherVersions: '다른 언어'
     referenced: '사용 예'
 
-
 nouns:
     header: '사전'
     headerLong: '중립 명사 사전'

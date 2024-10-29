@@ -1,5 +1,6 @@
-import Papa from 'papaparse';
 import fs from 'fs';
+
+import Papa from 'papaparse';
 
 const loadTsv = (name) => Papa.parse(fs.readFileSync(name).toString(), {
     dynamicTyping: true,

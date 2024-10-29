@@ -202,23 +202,23 @@ export function* getContactLinks(config, translator) {
             colour: COLOURS.workshops,
         };
     }
-    yield* getLink(contact, 'all');
+    yield * getLink(contact, 'all');
     if (config.locale === 'pl') {
-        yield* getLink(contact, 'polish');
+        yield * getLink(contact, 'polish');
     }
 }
 
 export function* getSocialLinks(config) {
-    yield* getLink(socialLinks, 'all');
+    yield * getLink(socialLinks, 'all');
     if (config.locale === 'pl') {
-        yield* getLink(socialLinks, 'polish');
+        yield * getLink(socialLinks, 'polish');
     }
     if (config.calendar && config.calendar.enabled) {
-        yield* getLink(socialLinks, 'calendar');
+        yield * getLink(socialLinks, 'calendar');
     }
-    yield* getLink(socialLinks, 'shop');
+    yield * getLink(socialLinks, 'shop');
 }
 
 export function* getSupportLinks(translator) {
-    yield* getLink(supportLinks(translator), 'all');
+    yield * getLink(supportLinks(translator), 'all');
 }

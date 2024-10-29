@@ -99,8 +99,8 @@ export interface NiceLink extends Omit<LinkProvider, 'icon'> {
 }
 
 interface LinkComposable {
-    linkProviders: Record<string, LinkProvider>,
-    recommendedLinkProviders: Record<string, LinkProvider>,
+    linkProviders: Record<string, LinkProvider>;
+    recommendedLinkProviders: Record<string, LinkProvider>;
     beautifyLink(
         link: string,
         expand?: boolean,

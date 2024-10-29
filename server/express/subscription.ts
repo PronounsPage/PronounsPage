@@ -1,9 +1,11 @@
 import { Router } from 'express';
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
+
 import { handleErrorAsync } from '../../src/helpers.ts';
-import { validateEmail } from './user.ts';
 import auditLog from '../audit.ts';
+
+import { validateEmail } from './user.ts';
 
 const router = Router();
 

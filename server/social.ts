@@ -1,6 +1,8 @@
 import fs from 'fs';
-import jwt from 'jsonwebtoken';
+
 import type { GrantConfig, GrantResponse } from 'grant';
+import jwt from 'jsonwebtoken';
+
 import { rootDir } from './paths.ts';
 
 const getAppleClientSecret = (): string => {

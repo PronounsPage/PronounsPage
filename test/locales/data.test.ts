@@ -1,12 +1,12 @@
+import type { SyncExpectationResult } from '@vitest/expect';
 import { describe, expect, test } from 'vitest';
 
-import allLocales from '../../locale/locales.ts';
-import { loadTsv } from '../../src/tsv.ts';
-import { Example, gendersWithNumerus } from '../../src/classes.ts';
-import type { SyncExpectationResult } from '@vitest/expect';
-import { loadSumlFromBase } from '../../server/loader.ts';
 import type { Config } from '../../locale/config.ts';
 import type { NounTemplatesData, PronounGroupData, PronounExamplesData, PronounData } from '../../locale/data.ts';
+import allLocales from '../../locale/locales.ts';
+import { loadSumlFromBase } from '../../server/loader.ts';
+import { Example, gendersWithNumerus } from '../../src/classes.ts';
+import { loadTsv } from '../../src/tsv.ts';
 
 const __dirname = new URL('.', import.meta.url).pathname;
 

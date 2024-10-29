@@ -1,17 +1,19 @@
+import * as Sentry from '@sentry/node';
 import { Router } from 'express';
 import type { Response } from 'express';
-import * as Sentry from '@sentry/node';
-import { handleErrorAsync, clearLinkedText } from '../../src/helpers.ts';
 import { createEvents } from 'ics';
-import { buildCalendar } from '../../src/calendar/calendar.ts';
-import { loadSuml, loadSumlFromBase } from '../loader.ts';
-import { Calendar, Day } from '../../src/calendar/helpers.ts';
 import SQL from 'sql-template-strings';
-import { normalise } from './user.ts';
-import { config } from '../globals.ts';
-import type { Translations } from '../../locale/translations.ts';
-import type { Event } from '../../src/calendar/helpers.ts';
+
 import type { LocaleDescription } from '../../locale/locales.ts';
+import type { Translations } from '../../locale/translations.ts';
+import { buildCalendar } from '../../src/calendar/calendar.ts';
+import { Calendar, Day } from '../../src/calendar/helpers.ts';
+import type { Event } from '../../src/calendar/helpers.ts';
+import { handleErrorAsync, clearLinkedText } from '../../src/helpers.ts';
+import { config } from '../globals.ts';
+import { loadSuml, loadSumlFromBase } from '../loader.ts';
+
+import { normalise } from './user.ts';
 
 // TODO caching? // import { caches } from "../../src/cache";
 

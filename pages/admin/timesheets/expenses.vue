@@ -25,6 +25,7 @@
 
 <script>
 import { useNuxtApp } from 'nuxt/app';
+
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 
 export default {

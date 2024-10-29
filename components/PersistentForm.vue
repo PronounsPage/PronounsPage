@@ -35,7 +35,7 @@ export default defineComponent({
         return {
             originalValue: JSON.stringify(this.modelValue),
             storageKey: `persistent-form-draft--${this.uid}`,
-            storedDraft: undefined as { draft: any, savedAt: number } | undefined,
+            storedDraft: undefined as { draft: any; savedAt: number } | undefined,
             draftSaved: null as number | null,
         };
     },

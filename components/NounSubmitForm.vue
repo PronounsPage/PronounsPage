@@ -142,12 +142,13 @@
 
 <script lang="ts">
 import { defineComponent, ref } from 'vue';
-import { abbreviations } from '../src/data.ts';
-import { genders } from '../src/classes.ts';
+
 import useConfig from '../composables/useConfig.ts';
-import type { Noun, MinimalNoun } from '../src/classes.ts';
-import type { Config } from '../locale/config.ts';
 import useDialogue from '../composables/useDialogue.ts';
+import type { Config } from '../locale/config.ts';
+import { genders } from '../src/classes.ts';
+import type { Noun, MinimalNoun } from '../src/classes.ts';
+import { abbreviations } from '../src/data.ts';
 
 interface Refs {
     templateFilter: HTMLInputElement | undefined;

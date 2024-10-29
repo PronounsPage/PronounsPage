@@ -33,13 +33,14 @@
 </template>
 
 <script lang="ts">
-import { defineComponent } from 'vue';
 import { useNuxtApp } from 'nuxt/app';
-import useSimpleHead from '~/composables/useSimpleHead.ts';
-import NounsNav from '~/data/nouns/NounsNav.vue';
-import NounsExtra from '~/data/nouns/NounsExtra.vue';
+import { defineComponent } from 'vue';
+
 import type Dictionary from '~/components/Dictionary.vue';
 import useConfig from '~/composables/useConfig.ts';
+import useSimpleHead from '~/composables/useSimpleHead.ts';
+import NounsExtra from '~/data/nouns/NounsExtra.vue';
+import NounsNav from '~/data/nouns/NounsNav.vue';
 
 export default defineComponent({
     components: { NounsNav, NounsExtra },

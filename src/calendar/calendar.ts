@@ -1,8 +1,8 @@
-import { Calendar, Event, EventLevel, day } from './helpers.ts';
-import internationalEvents from '../../locale/_/calendar/events.ts';
 import localEvents from '../../data/calendar/events.ts';
-
 import rawNamedays from '../../data/names/namedays.json' with { type: 'json' };
+import internationalEvents from '../../locale/_/calendar/events.ts';
+
+import { Calendar, Event, EventLevel, day } from './helpers.ts';
 
 const _namedays = Object.entries(rawNamedays as Record<string, string[]>)
     .flatMap(([name, namedays]) => {

@@ -20,8 +20,8 @@
 </template>
 
 <script>
-import nameCount from '../data/names/nameCount.js';
 import useConfig from '../composables/useConfig.ts';
+import nameCount from '../data/names/nameCount.js';
 
 export default {
     props: {

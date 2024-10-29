@@ -75,7 +75,6 @@
                 </div>
             </section>
 
-
             <section v-if="open">
                 <div v-if="finished" class="alert alert-success">
                     <Icon v="badge-check" :size="2" class="float-start me-2 mt-2" />
@@ -227,10 +226,11 @@
 </template>
 
 <script>
-import { buildDict, shuffle } from '~/src/helpers.ts';
 import { DateTime } from 'luxon';
+
 import useConfig from '~/composables/useConfig.ts';
 import useDialogue from '~/composables/useDialogue.ts';
+import { buildDict, shuffle } from '~/src/helpers.ts';
 
 export default {
     async beforeRouteLeave(to, from, next) {
@@ -263,7 +263,7 @@ export default {
 
         return {
             config: useConfig(),
-            dialogue: dialogue,
+            dialogue,
             finished,
             countResponses,
         };
@@ -272,10 +272,10 @@ export default {
         const questions = this.config.census.questions.map((q) => {
             q.optionsSorted = q.randomise
                 ? [
-                    ...q.optionsFirst || [],
-                    ...shuffle(q.options),
-                    ...q.optionsLast || [],
-                ]
+                        ...q.optionsFirst || [],
+                        ...shuffle(q.options),
+                        ...q.optionsLast || [],
+                    ]
                 : q.options;
             return q;
         });
@@ -381,7 +381,7 @@ export default {
         },
     },
     async mounted() {
-        if (process.client && !this.$user()) {
+        if (import.meta.client && !this.$user()) {
             const finishedEdition = window.localStorage.getItem(this.finishedEditionKey) || 0;
             this.finished = parseInt(finishedEdition) === parseInt(this.config.census.edition);
             if (!this.finished) {

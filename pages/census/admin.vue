@@ -72,7 +72,7 @@ export default {
                 }
                 return [`/${encodeURIComponent(config.census.route)}/admin`];
             },
-        }); 
+        });
 
         return {
             config: useConfig(),

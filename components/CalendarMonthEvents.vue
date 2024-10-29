@@ -7,12 +7,11 @@ interface TranslatedEvent extends Event {
 }
 
 const props = defineProps<{
-    year: Year,
+    year: Year;
     month: number;
     filter?: string;
     addButton?: boolean;
 }>();
-
 
 const emit = defineEmits<{
     add: [event: string];
@@ -37,7 +36,6 @@ const events = computed((): TranslatedEvent[] => {
     }
     return events;
 });
-
 
 const visible = (event: TranslatedEvent): boolean => {
     return !props.filter || event.translatedName.toLowerCase().includes(props.filter.toLowerCase());

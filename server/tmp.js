@@ -1,7 +1,8 @@
 import './setup.ts';
-import { decodeTime } from 'ulid';
-import dbConnection from './db.ts';
 import SQL from 'sql-template-strings';
+import { decodeTime } from 'ulid';
+
+import dbConnection from './db.ts';
 
 (async () => {
     const db = await dbConnection();

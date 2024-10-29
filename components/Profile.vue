@@ -207,12 +207,13 @@
 <script>
 import { useNuxtApp } from 'nuxt/app';
 import { defineComponent } from 'vue';
+
+import useConfig from '../composables/useConfig.ts';
+import useMainPronoun from '../composables/useMainPronoun.ts';
+import useSpelling from '../composables/useSpelling.ts';
 import { buildCalendar } from '../src/calendar/calendar.ts';
 import { buildFlags } from '../src/flags.ts';
 import { buildImageUrl } from '../src/helpers.ts';
-import useConfig from '../composables/useConfig.ts';
-import useSpelling from '../composables/useSpelling.ts';
-import useMainPronoun from '../composables/useMainPronoun.ts';
 
 export default defineComponent({
     props: {
@@ -255,9 +256,9 @@ export default defineComponent({
         },
         hasDescriptionColumn() {
             return this.profile.age && this.profile.age > this.minAge ||
-                    this.profile.description.trim().length ||
-                    this.profile.team ||
-                    this.profile.timezone
+                this.profile.description.trim().length ||
+                this.profile.team ||
+                this.profile.timezone
             ;
         },
         mainRowCount() {

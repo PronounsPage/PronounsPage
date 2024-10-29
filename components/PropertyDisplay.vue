@@ -13,7 +13,6 @@ const updateText = () => {
     text.value.innerHTML = props.format(getComputedStyle(text.value.parentElement!).getPropertyValue(props.property));
 };
 
-
 onMounted(() => {
     updateText();
 });

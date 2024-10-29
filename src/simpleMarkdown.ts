@@ -1,7 +1,7 @@
 import markdownit from 'markdown-it';
+import mark from 'markdown-it-mark';
 import sub from 'markdown-it-sub';
 import sup from 'markdown-it-sup';
-import mark from 'markdown-it-mark';
 
 const md = markdownit('zero')
     .enable([

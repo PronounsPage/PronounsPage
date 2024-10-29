@@ -115,7 +115,6 @@ sources:
     otherVersions: 'På andre språk'
     referenced: 'Eksempler på bruk i setninger'
 
-
 nouns:
     header: 'Ordbok'
     headerLong: 'Ordbok'
@@ -445,7 +444,7 @@ user:
         domainPlaceholder: 'Domene'
         deprecated: 'Avviklet '
         depreciationNotice: >
-            available.	Dette er ikke en pålitelig autentiserings måte.
+            Dette er ikke en pålitelig autentiserings måte.
             <a href="%link%" target="_blank" rel="noopener">Sjekk ut denne linken for flere detaljer</a>.
             Vi vil sterkt anbefale at du har en annen form
             for å logge inn tilgjengelig.

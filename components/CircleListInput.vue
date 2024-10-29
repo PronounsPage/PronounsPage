@@ -34,9 +34,7 @@
     </ListInput>
 </template>
 
-
 <script>
-
 // TODO remove duplication
 const normalise = (s) => decodeURIComponent(s.trim().toLowerCase());
 const normaliseWithLink = (s) => normalise(s.replace(/^@/, '').replace(new RegExp('^https://.*?/@'), ''));

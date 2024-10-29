@@ -219,9 +219,9 @@
 </template>
 
 <script>
+import useDialogue from '../composables/useDialogue.ts';
 import forbidden from '../src/forbidden.ts';
 import { sleep } from '../src/helpers.ts';
-import useDialogue from '../composables/useDialogue.ts';
 
 export default {
     props: {

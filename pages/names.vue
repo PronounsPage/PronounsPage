@@ -105,14 +105,15 @@
 </template>
 
 <script>
-import { defineComponent } from 'vue';
 import { useNuxtApp } from 'nuxt/app';
-import { buildDict } from '../src/helpers.ts';
-import { Name } from '../src/classes.ts';
+import { defineComponent } from 'vue';
+
 import useConfig from '../composables/useConfig.ts';
 import useDialogue from '../composables/useDialogue.ts';
 import useHash from '../composables/useHash.ts';
 import useSimpleHead from '../composables/useSimpleHead.ts';
+import { Name } from '../src/classes.ts';
+import { buildDict } from '../src/helpers.ts';
 
 export default defineComponent({
     setup() {

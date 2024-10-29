@@ -1,8 +1,9 @@
 import { Feed } from 'feed';
 import { defineNuxtRouteMiddleware, useNuxtApp, useRuntimeConfig } from 'nuxt/app';
-import parseMarkdown from '~/src/parseMarkdown.ts';
+
 import useConfig from '~/composables/useConfig.ts';
 import type { Post } from '~/server/express/blog.ts';
+import parseMarkdown from '~/src/parseMarkdown.ts';
 
 export default defineNuxtRouteMiddleware(async (to) => {
     const { $translator: translator, ssrContext } = useNuxtApp();

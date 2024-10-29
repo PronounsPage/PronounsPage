@@ -13,6 +13,7 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
+
 import useConfig from '../composables/useConfig.ts';
 import HomepageRoute from '../routes/homepage.vue';
 import SelectVersionRoute from '../routes/select.vue';

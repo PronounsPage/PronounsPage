@@ -20,6 +20,7 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
+
 import { Example, Pronoun } from '../src/classes.ts';
 import type { ExamplePart } from '../src/classes.ts';
 
@@ -49,7 +50,7 @@ export default defineComponent({
         },
         getPrepend(index: number): string {
             if (this.getContent(index)?.match(startsWithArabicLetter) &&
-              index > 0 && this.getContent(index - 1)?.match(endsWithArabicLetter)) {
+                index > 0 && this.getContent(index - 1)?.match(endsWithArabicLetter)) {
                 return zeroWidthJoiner;
             }
             return '';

@@ -41,8 +41,9 @@
 <script lang="ts">
 import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
-import type { Timezone } from '../src/profile.ts';
+
 import useTimezone from '../composables/useTimezone.ts';
+import type { Timezone } from '../src/profile.ts';
 
 interface Data {
     timezones: Record<string, string>;
@@ -105,10 +106,10 @@ export default defineComponent({
         update(): void {
             this.$emit('update:modelValue', this.timezone
                 ? {
-                    tz: this.timezone,
-                    area: this.publishArea,
-                    loc: this.publishLocation,
-                }
+                        tz: this.timezone,
+                        area: this.publishArea,
+                        loc: this.publishLocation,
+                    }
                 : null);
         },
     },

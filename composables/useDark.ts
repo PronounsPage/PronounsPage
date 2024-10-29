@@ -1,6 +1,7 @@
-import { useCookie } from 'nuxt/app';
 import { useHead } from '@unhead/vue';
+import { useCookie } from 'nuxt/app';
 import { computed, onMounted } from 'vue';
+
 import { sessionCookieSetting } from '../src/cookieSettings.ts';
 import { useMainStore } from '../store/index.ts';
 
@@ -35,14 +36,14 @@ export default () => {
     });
 
     const getMode = (): Mode => {
-        if (!process.client) {
+        if (!import.meta.client) {
             return 'automatic';
         }
 
         return localStorage.getItem('mode') as Mode | null || 'automatic';
     };
     const setMode = (mode: Mode): void => {
-        if (!process.client) {
+        if (!import.meta.client) {
             return;
         }
 
@@ -50,7 +51,7 @@ export default () => {
     };
 
     const detectDark = (): boolean => {
-        if (!process.client) {
+        if (!import.meta.client) {
             return false;
         }
 

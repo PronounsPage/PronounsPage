@@ -1,12 +1,14 @@
 import { useRuntimeConfig } from 'nuxt/app';
 import { computed } from 'vue';
-import { pronounLibrary, pronouns } from '../src/data.ts';
+
 import { buildPronoun, buildPronounUsage } from '../src/buildPronoun.ts';
-import opinions from '../src/opinions.ts';
 import type { Pronoun, PronounUsage } from '../src/classes.ts';
+import { pronounLibrary, pronouns } from '../src/data.ts';
+import opinions from '../src/opinions.ts';
 import type { Profile } from '../src/profile.ts';
-import useConfig from './useConfig.ts';
 import type { Translator } from '../src/translator';
+
+import useConfig from './useConfig.ts';
 
 export interface PronounOpinion extends PronounUsage {
     link: string;

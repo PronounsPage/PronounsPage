@@ -127,7 +127,6 @@ sources:
     otherVersions: 'På andra språk'
     referenced: 'Exempel på användning'
 
-
 nouns:
     header: 'Ordbok'
     headerLong: 'Ordbok med neutrala substantiv'
@@ -482,7 +481,6 @@ contact:
             footer: 'Tekniska sysslor'
         design:
             header: 'Designriktlinjer & tillgångar'
-
 
 support:
     header: 'Stödja'
