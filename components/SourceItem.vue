@@ -1,3 +1,48 @@
+<script setup lang="ts">
+import { LazyHydrationWrapper } from 'vue3-lazy-hydration';
+
+import type { Source } from '~/src/classes.ts';
+import { pronounLibrary } from '~/src/data.ts';
+
+const props = defineProps<{
+    source: Source;
+    manage?: boolean;
+}>();
+
+const emit = defineEmits<{
+    'edit-source': [Source];
+}>();
+
+const { $translator: translator } = useNuxtApp();
+
+const config = useConfig();
+const dialogue = useDialogue();
+
+const deleted = ref(false);
+const versionsShown = ref(false);
+const showSpoiler = ref(false);
+
+const approve = async () => {
+    await dialogue.postWithAlertOnError(`/api/sources/approve/${props.source.id}`);
+    props.source.approved = true;
+    props.source.base_id = null;
+};
+const hide = async () => {
+    await dialogue.postWithAlertOnError(`/api/sources/hide/${props.source.id}`);
+    props.source.approved = false;
+};
+const remove = async () => {
+    await dialogue.confirm(translator.translate('crud.removeConfirm'), 'danger');
+
+    await dialogue.postWithAlertOnError(`/api/sources/remove/${props.source.id}`);
+    deleted.value = true;
+};
+
+const addMarks = (t: string) => {
+    return t.replace(/\[\[/g, '<mark>').replace(/]]/g, '</mark>');
+};
+</script>
+
 <template>
     <LazyHydrationWrapper when-visible>
         <div v-if="!deleted" class="my-2 clearfix">
@@ -44,7 +89,7 @@
                     </a>
                 </li>
                 <li class="list-inline-item">
-                    <a href="#" class="badge bg-light text-dark border border-primary btn-sm m-1" @click.prevent="$emit('edit-source', source)">
+                    <a href="#" class="badge bg-light text-dark border border-primary btn-sm m-1" @click.prevent="emit('edit-source', source)">
                         <Icon v="pen" />
                         <span class="btn-label">
                             <T>crud.edit</T>
@@ -101,7 +146,7 @@
                                     >{{ $locales[version.locale].name }}</a>:
                                 </strong>
                             </h4>
-                            <Source :source="version" />
+                            <SourceItem :source="version" />
                         </li>
                     </template>
                 </ul>
@@ -109,60 +154,6 @@
         </div>
     </LazyHydrationWrapper>
 </template>
-
-<script>
-import { LazyHydrationWrapper } from 'vue3-lazy-hydration';
-
-import useConfig from '../composables/useConfig.ts';
-import useDialogue from '../composables/useDialogue.ts';
-import { pronounLibrary } from '../src/data.ts';
-
-export default {
-    components: { LazyHydrationWrapper },
-    props: {
-        source: { required: true },
-        manage: { type: Boolean },
-    },
-    emits: ['edit-source'],
-    setup() {
-        return {
-            config: useConfig(),
-            dialogue: useDialogue(),
-        };
-    },
-    data() {
-        return {
-            pronounLibrary,
-            deleted: false,
-            versionsShown: false,
-            showSpoiler: false,
-        };
-    },
-    methods: {
-        async approve() {
-            await this.dialogue.postWithAlertOnError(`/api/sources/approve/${this.source.id}`);
-            this.source.approved = true;
-            this.source.base = null;
-            this.$forceUpdate();
-        },
-        async hide() {
-            await this.dialogue.postWithAlertOnError(`/api/sources/hide/${this.source.id}`);
-            this.source.approved = false;
-            this.$forceUpdate();
-        },
-        async remove() {
-            await this.dialogue.confirm(this.$t('crud.removeConfirm'), 'danger');
-
-            await this.dialogue.postWithAlertOnError(`/api/sources/remove/${this.source.id}`);
-            this.deleted = true;
-            this.$forceUpdate();
-        },
-        addMarks(t) {
-            return t.replace(/\[\[/g, '<mark>').replace(/]]/g, '</mark>');
-        },
-    },
-};
-</script>
 
 <style lang="scss" scoped>
     @import "assets/variables";

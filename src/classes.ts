@@ -273,6 +273,11 @@ export class Source {
     icon(): string {
         return Source.TYPES[this.type];
     }
+
+    matches(filter: Filter) {
+        return (!filter.text || !!this.index?.includes(filter.text.toLowerCase())) &&
+            (!filter.category || this.type === filter.category);
+    }
 }
 
 export class SourceLibrary {
