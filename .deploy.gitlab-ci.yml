@@ -3,9 +3,9 @@
     needs: []
     rules:
         -
-            if: $CI_COMMIT_REF_PROTECTED && $DEPLOY_TARGET =~ $ENVIRONMENT_PATTERN
+            if: $CI_COMMIT_REF_PROTECTED == 'true' && $DEPLOY_TARGET =~ $ENVIRONMENT_PATTERN
         -
-            if: $CI_COMMIT_REF_PROTECTED
+            if: $CI_COMMIT_REF_PROTECTED == 'true'
             when: manual
     image: node:20.12.2
     before_script:
