@@ -1,10 +1,8 @@
 <template>
-    <div>
-        <AdPlaceholder phkey="content-footer" />
-        <section>
-            <ShopifyEmbed />
-        </section>
-    </div>
+    <AdPlaceholder phkey="content-footer" />
+    <section v-bind="$attrs">
+        <ShopifyEmbed />
+    </section>
 
     <!--
     <section>
