@@ -96,8 +96,7 @@
                         <SourceList
                             :sources="sourceLibrary.getForPronoun(pronoun.canonicalName)"
                             :pronoun="pronoun"
-                            :filter="filter.text"
-                            :filter-type="filter.category"
+                            :filter="filter"
                             manage
                             @edit-source="edit"
                         >
@@ -116,8 +115,7 @@
                     <section v-if="sourceLibrary.getForPronoun(multiple).length">
                         <SourceList
                             :sources="sourceLibrary.getForPronoun(multiple)"
-                            :filter="filter.text"
-                            :filter-type="filter.category"
+                            :filter="filter"
                             manage
                             @edit-source="edit"
                         >
@@ -134,8 +132,7 @@
                 <section v-if="sourceLibrary.getForPronoun('', pronounLibrary)">
                     <SourceList
                         :sources="sourceLibrary.getForPronoun('', pronounLibrary)"
-                        :filter="filter.text"
-                        :filter-type="filter.category"
+                        :filter="filter"
                         manage
                         @edit-source="edit"
                     >

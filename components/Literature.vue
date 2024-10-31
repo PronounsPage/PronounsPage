@@ -1,3 +1,24 @@
+<script setup lang="ts">
+import { getPronoun } from '~/src/buildPronoun.ts';
+import type { Pronoun, Source } from '~/src/classes.ts';
+import { pronouns } from '~/src/data.ts';
+
+const props = defineProps<{
+    pronoun?: Pronoun;
+    sources: Record<string, Source[] | undefined>;
+}>();
+
+const { $translator: translator } = useNuxtApp();
+
+const glue = ` ${translator.translate('pronouns.or')} `;
+
+const visibleSources = computed((): Record<string, Source[]> => {
+    return Object.fromEntries(
+        Object.entries(props.sources).filter(([_, sources]) => sources),
+    ) as Record<string, Source[]>;
+});
+</script>
+
 <template>
     <div v-if="Object.keys(visibleSources).length">
         <h2 class="h4">
@@ -25,33 +46,3 @@
         </section>
     </div>
 </template>
-
-<script lang="ts">
-import { defineComponent } from 'vue';
-import type { PropType } from 'vue';
-
-import { getPronoun } from '../src/buildPronoun.ts';
-import type { Source } from '../src/classes.ts';
-import { pronouns } from '../src/data.ts';
-
-export default defineComponent({
-    props: {
-        pronoun: { },
-        sources: { required: true, type: Object as PropType<Record<string, Source[] | undefined>> },
-    },
-    data() {
-        return {
-            pronouns,
-            getPronoun,
-            glue: ` ${this.$t('pronouns.or')} `,
-        };
-    },
-    computed: {
-        visibleSources(): Record<string, Source[]> {
-            return Object.fromEntries(
-                Object.entries(this.sources).filter(([_, sources]) => sources),
-            ) as Record<string, Source[]>;
-        },
-    },
-});
-</script>

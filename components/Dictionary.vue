@@ -62,7 +62,7 @@
                             <p><strong><T>sources.referenced</T><T>quotation.colon</T></strong></p>
                             <ul class="list-unstyled">
                                 <li v-for="source in s.el.sourcesData">
-                                    <Source :source="source" />
+                                    <SourceItem :source="source" />
                                 </li>
                             </ul>
                         </div>
