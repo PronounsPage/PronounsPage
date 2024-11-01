@@ -11,6 +11,7 @@ export default (): Plugin => {
                 const source = await fs.promises.readFile(id, 'utf8');
                 return {
                     code: `export default ${JSON.stringify(marked(source))}`,
+                    map: { mappings: '' },
                 };
             }
             return null;
