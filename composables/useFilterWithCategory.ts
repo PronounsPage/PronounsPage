@@ -14,7 +14,7 @@ export default () => {
     const route = useRoute();
     const router = useRouter();
 
-    const filter: Ref<Filter> = ref({ text: '', category: '' });
+    const filter: Ref<Filter> = ref({ text: '', category: '', moderation: undefined });
 
     onBeforeRouteUpdate((to) => {
         if (to.hash) {
@@ -24,6 +24,7 @@ export default () => {
 
     watchEffect(() => {
         filter.value = {
+            ...filter.value,
             text: convertQueryToSingleString(route.query.filter),
             category: convertQueryToSingleString(route.query.category),
         };
