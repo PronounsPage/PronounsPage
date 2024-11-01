@@ -157,10 +157,20 @@ export interface Category {
     icon?: string;
 }
 
+export const moderationFilters = ['unapproved', 'no key', 'no image', 'no category'] as const;
+
 export interface Filter {
     text: string;
     /** {@link Category.key} */
     category: string;
+    moderation: typeof moderationFilters[number] | undefined;
+}
+
+export interface Entry {
+    id: string;
+    approved: boolean;
+
+    matches(filter: Filter): boolean;
 }
 
 type SourceType = '' | 'Book' | 'Article' | 'Movie' | 'Series' | 'Song' | 'Poetry' | 'Comics' | 'Game' | 'Other';
@@ -186,7 +196,7 @@ export interface SourceRaw {
     images?: string | null;
 }
 
-export class Source {
+export class Source implements Entry {
     id: string;
     pronouns: string[];
     type: SourceType;
@@ -276,7 +286,21 @@ export class Source {
 
     matches(filter: Filter) {
         return (!filter.text || !!this.index?.includes(filter.text.toLowerCase())) &&
-            (!filter.category || this.type === filter.category);
+            (!filter.category || this.type === filter.category) &&
+            this.matchesModeration(filter.moderation);
+    }
+
+    matchesModeration(moderationFilter: Filter['moderation']) {
+        switch (moderationFilter) {
+            case undefined:
+                return true;
+            case 'unapproved':
+                return !this.approved;
+            case 'no key':
+                return !this.key;
+            default:
+                return false;
+        }
     }
 }
 
@@ -382,7 +406,6 @@ export class SourceLibrary {
             ...source.fragments,
             source.comment,
             source.link,
-            source.approved ? '' : '__awaiting__',
         ].join(' ').toLowerCase()
             .replace(/<\/?[^>]+(>|$)/g, '');
 
@@ -913,7 +936,7 @@ export interface NounRaw {
 export const genders = ['masc', 'fem', 'neutr'] as const;
 export const gendersWithNumerus = ['masc', 'fem', 'neutr', 'mascPl', 'femPl', 'neutrPl'] as const;
 
-export class Noun {
+export class Noun implements Entry {
     id: string;
     masc: string[];
     fem: string[];
@@ -950,7 +973,9 @@ export class Noun {
     }
 
     matches(filter: Filter) {
-        return this.matchesText(filter.text) && (!filter.category || this.categories.includes(filter.category));
+        return this.matchesText(filter.text) &&
+            (!filter.category || this.categories.includes(filter.category)) &&
+            this.matchesModeration(filter.moderation);
     }
 
     matchesText(filter: string): boolean {
@@ -971,6 +996,19 @@ export class Noun {
             }
         }
         return false;
+    }
+
+    matchesModeration(moderationFilter: Filter['moderation']) {
+        switch (moderationFilter) {
+            case undefined:
+                return true;
+            case 'unapproved':
+                return !this.approved;
+            case 'no category':
+                return this.categories.length === 0;
+            default:
+                return false;
+        }
     }
 }
 
@@ -1098,7 +1136,7 @@ export interface InclusiveEntryRaw {
     clarification?: string | null;
 }
 
-export class InclusiveEntry {
+export class InclusiveEntry implements Entry {
     id: string;
     insteadOf: string[];
     say: string[];
@@ -1127,7 +1165,9 @@ export class InclusiveEntry {
     }
 
     matches(filter: Filter) {
-        return this.matchesText(filter.text) && (!filter.category || this.categories.includes(filter.category));
+        return this.matchesText(filter.text) &&
+            (!filter.category || this.categories.includes(filter.category)) &&
+            this.matchesModeration(filter.moderation);
     }
 
     matchesText(filter: string): boolean {
@@ -1143,6 +1183,19 @@ export class InclusiveEntry {
             }
         }
         return false;
+    }
+
+    matchesModeration(moderationFilter: Filter['moderation']) {
+        switch (moderationFilter) {
+            case undefined:
+                return true;
+            case 'unapproved':
+                return !this.approved;
+            case 'no category':
+                return this.categories.length === 0;
+            default:
+                return false;
+        }
     }
 }
 
@@ -1162,7 +1215,7 @@ export interface TermsEntryRaw {
     versions?: TermsEntryRaw[];
 }
 
-export class TermsEntry {
+export class TermsEntry implements Entry {
     id: string;
     term: string[];
     original: string[];
@@ -1197,7 +1250,9 @@ export class TermsEntry {
     }
 
     matches(filter: Filter) {
-        return this.matchesText(filter.text) && (!filter.category || this.categories.includes(filter.category));
+        return this.matchesText(filter.text) &&
+            (!filter.category || this.categories.includes(filter.category)) &&
+            this.matchesModeration(filter.moderation);
     }
 
     matchesText(filter: string): boolean {
@@ -1217,6 +1272,23 @@ export class TermsEntry {
             }
         }
         return false;
+    }
+
+    matchesModeration(moderationFilter: Filter['moderation']) {
+        switch (moderationFilter) {
+            case undefined:
+                return true;
+            case 'unapproved':
+                return !this.approved;
+            case 'no key':
+                return !this.key;
+            case 'no image':
+                return this.flags.length === 0 && this.images.length === 0;
+            case 'no category':
+                return this.categories.length === 0;
+            default:
+                return false;
+        }
     }
 }
 

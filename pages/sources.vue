@@ -168,14 +168,12 @@ provide(changeSourceInjectionKey, {
                     </ul>
                 </section>
 
-                <section v-if="$isGranted('sources')" class="px-3">
-                    <div class="alert alert-info">
-                        <strong>{{ sourceLibrary.countApproved }}</strong> <T>nouns.approved</T>,
-                        <a href="#" @click.prevent="filter.text = '__awaiting__'">
-                            <strong>{{ sourceLibrary.countPending }}</strong> <T>nouns.pending</T>.
-                        </a>
-                    </div>
-                </section>
+                <ModerationSection
+                    v-model="filter.moderation"
+                    kind="sources"
+                    :moderation-filters="['unapproved', 'no key']"
+                    :entries="sourceLibrary.sources"
+                />
 
                 <ModerationRules type="rulesSources" emphasise />
 
