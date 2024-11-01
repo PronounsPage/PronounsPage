@@ -6,11 +6,6 @@ const props = defineProps<{
     sources: Source[];
     pronoun?: Pronoun;
     filter?: Filter;
-    manage?: boolean;
-}>();
-
-const emit = defineEmits< {
-    'edit-source': [Source];
 }>();
 
 const sourcesUnique = computed(() => {
@@ -20,11 +15,6 @@ const sourcesUnique = computed(() => {
     }
     return Object.values(sourcesMap);
 });
-
-const edit = (source: Source) => {
-    // TODO it should be possible to do it nicer
-    emit('edit-source', source);
-};
 
 const visibleSources = computed(() => {
     return sourcesUnique.value.filter((source) => !props.filter || source.matches(props.filter));
@@ -47,7 +37,7 @@ const listId = makeId(6);
         <SourcesChart :sources="sources" :label="pronoun ? pronoun.name() : ''" />
         <ul class="list-unstyled">
             <li v-for="source in visibleSources" :key="`${source.id}-${listId}`" class="my-2 clearfix">
-                <SourceItem :source="source" :manage="manage" @edit-source="edit" />
+                <SourceItem :source="source" />
             </li>
         </ul>
     </div>
