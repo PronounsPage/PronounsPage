@@ -3,6 +3,7 @@ import type SourceSubmitForm from '~/components/SourceSubmitForm.vue';
 import { Source, SourceLibrary } from '~/src/classes.ts';
 import type { SourceRaw } from '~/src/classes.ts';
 import { pronouns, pronounLibrary } from '~/src/data.ts';
+import { changeSourceInjectionKey } from '~/src/injectionKeys.ts';
 
 definePageMeta({
     translatedPaths: (config) => translatedPathByConfigModule(config.sources),
@@ -17,12 +18,12 @@ useSimpleHead({
 
 const filter = useFilterWithCategory();
 
-const { data: sources } = await useFetch<SourceRaw[]>('/api/sources', { lazy: true });
+const { data: rawSources } = await useFetch<SourceRaw[]>('/api/sources', { lazy: true });
 const sourceLibrary = computed(() => {
-    if (sources.value === null) {
+    if (rawSources.value === null) {
         return undefined;
     }
-    return new SourceLibrary(config, sources.value);
+    return new SourceLibrary(config, rawSources.value);
 });
 
 const tocShown = ref(false);
@@ -55,12 +56,40 @@ const toId = (str: string): string => {
 
 const form = useTemplateRef<InstanceType<typeof SourceSubmitForm>>('form');
 
-const edit = (source: Source) => {
-    submitShown.value = true;
-    nextTick(() => {
-        form.value?.edit(source);
-    });
-};
+const dialogue = useDialogue();
+
+provide(changeSourceInjectionKey, {
+    async approve(source: Source) {
+        await dialogue.postWithAlertOnError(`/api/sources/approve/${source.id}`);
+        rawSources.value = (rawSources.value ?? []).map((sourceRaw) => {
+            if (sourceRaw.id !== source.id) {
+                return sourceRaw;
+            }
+            return { ...sourceRaw, approved: true, base_id: null };
+        });
+    },
+    async hide(source: Source) {
+        await dialogue.postWithAlertOnError(`/api/sources/hide/${source.id}`);
+        rawSources.value = (rawSources.value ?? []).map((sourceRaw) => {
+            if (sourceRaw.id !== source.id) {
+                return sourceRaw;
+            }
+            return { ...sourceRaw, approved: false };
+        });
+    },
+    async remove(source: Source) {
+        await dialogue.confirm(translator.translate('crud.removeConfirm'), 'danger');
+
+        await dialogue.postWithAlertOnError(`/api/sources/remove/${source.id}`);
+        rawSources.value = (rawSources.value ?? []).filter((sourceRaw) => sourceRaw.id !== source.id);
+    },
+    edit(source: Source) {
+        submitShown.value = true;
+        nextTick(() => {
+            form.value?.edit(source);
+        });
+    },
+});
 </script>
 
 <template>
@@ -80,7 +109,7 @@ const edit = (source: Source) => {
 
         <AdPlaceholder :phkey="['content-0', 'content-mobile-0']" />
 
-        <SourcesChart :sources="sources" label="all pronouns" />
+        <SourcesChart :sources="rawSources" label="all pronouns" />
 
         <Loading :value="sourceLibrary" size="5rem">
             <template v-if="sourceLibrary !== undefined">
@@ -162,8 +191,6 @@ const edit = (source: Source) => {
                             :sources="sourceLibrary.getForPronoun(pronoun.canonicalName)"
                             :pronoun="pronoun"
                             :filter="filter"
-                            manage
-                            @edit-source="edit"
                         >
                             <h2 :id="toId(pronoun.name(glue))" class="h4">
                                 <nuxt-link :to="`/${pronoun.canonicalName}`">
@@ -181,8 +208,6 @@ const edit = (source: Source) => {
                         <SourceList
                             :sources="sourceLibrary.getForPronoun(multiple)"
                             :filter="filter"
-                            manage
-                            @edit-source="edit"
                         >
                             <h2 :id="toId(multiple)" class="h4">
                                 <nuxt-link :to="`/${multiple}`">
@@ -198,8 +223,6 @@ const edit = (source: Source) => {
                     <SourceList
                         :sources="sourceLibrary.getForPronoun('', pronounLibrary)"
                         :filter="filter"
-                        manage
-                        @edit-source="edit"
                     >
                         <h2 :id="$t('pronouns.othersRaw')" class="h4">
                             <T>pronouns.others</T>
