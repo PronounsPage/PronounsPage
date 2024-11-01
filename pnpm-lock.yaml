@@ -113,9 +113,6 @@ importers:
       jsonwebtoken:
         specifier: ^8.5.1
         version: 8.5.1
-      lodash:
-        specifier: ^4.17.21
-        version: 4.17.21
       luxon:
         specifier: ^1.28.1
         version: 1.28.1
@@ -264,9 +261,6 @@ importers:
       '@types/jsonwebtoken':
         specifier: ^8.5.9
         version: 8.5.9
-      '@types/lodash':
-        specifier: ^4.14.197
-        version: 4.17.7
       '@types/luxon':
         specifier: ^1.27.1
         version: 1.27.1
@@ -2877,9 +2871,6 @@ packages:
 
   '@types/linkify-it@5.0.0':
     resolution: {integrity: sha512-sVDA58zAw4eWAffKOaQH5/5j3XeayukzDk+ewSsnv3p4yJEZHCCzMDiZM8e0OUrRvmpGZ85jf4yDHkHsgBNr9Q==}
-
-  '@types/lodash@4.17.7':
-    resolution: {integrity: sha512-8wTvZawATi/lsmNu10/j2hk1KEP0IvjubqPE3cu1Xz7xfXXt5oCq3SNUz4fMIP4XGF9Ky+Ue2tBA3hcS7LSBlA==}
 
   '@types/luxon@1.27.1':
     resolution: {integrity: sha512-cPiXpOvPFDr2edMnOXlz3UBDApwUfR+cpizvxCy0n3vp9bz/qe8BWzHPIEFcy+ogUOyjKuCISgyq77ELZPmkkg==}
@@ -11753,8 +11744,6 @@ snapshots:
       '@types/node': 20.16.5
 
   '@types/linkify-it@5.0.0': {}
-
-  '@types/lodash@4.17.7': {}
 
   '@types/luxon@1.27.1': {}
 
