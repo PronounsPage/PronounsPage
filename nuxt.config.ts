@@ -4,7 +4,6 @@ import path from 'path';
 import yamlPlugin from '@rollup/plugin-yaml';
 import { sentryVitePlugin } from '@sentry/vite-plugin';
 import { defineNuxtConfig } from 'nuxt/config';
-import { nodePolyfills } from 'vite-plugin-node-polyfills';
 import type { RouteMeta } from 'vue-router';
 
 import type { Config } from './locale/config.ts';
@@ -145,7 +144,6 @@ export default defineNuxtConfig({
             sumlPlugin(),
             tsvPlugin(),
             yamlPlugin(),
-            nodePolyfills({ include: ['stream', 'util'] }),
             sentryVitePlugin({
                 disable: !process.env.SENTRY_AUTH_TOKEN,
                 telemetry: false,
