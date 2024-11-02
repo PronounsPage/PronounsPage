@@ -16,7 +16,7 @@ const isBrowser = (userAgent: string | undefined): boolean => {
 };
 
 export default defineEventHandler((event) => {
-    if (process.env.NODE_ENV === 'production' &&
+    if (process.env.DISABLE_SSR &&
         !event.path.startsWith('/card/@') && !event.path.startsWith('/blog.atom')) {
         event.context.nuxt = event.context.nuxt ?? {};
         event.context.nuxt.noSSR = isBrowser(getHeader(event, 'user-agent')) || isHighLoadTime(global.config.locale);

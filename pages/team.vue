@@ -46,13 +46,13 @@
             <T>contact.team.credentials.description</T>
 
             <ul>
-                <li v-for="credential in credentials">
+                <li v-for="credential in credentials" :key="credential.username">
                     <Spelling :text="convertName(credential.credentialsName || credential.teamName)" />
                     <a :href="`https://pronouns.page/@${credential.username}`" class="badge bg-light text-dark border">
                         @{{ credential.username }}
                     </a>
                     <ul>
-                        <li v-for="item in credential.credentials">
+                        <li v-for="item in credential.credentials" :key="item">
                             <ProfileLink v-if="item.startsWith('https://') || item.startsWith('http://')" :link="item" />
                             <LinkedText v-else :text="item" />
                         </li>
@@ -145,9 +145,9 @@ interface Admin {
     username: string;
     teamName: string;
     locale: string;
-    credentials: string[];
-    credentialsLevel: number;
-    credentialsName: string;
+    credentials: string[] | null;
+    credentialsLevel: number | null;
+    credentialsName: string | null;
 }
 
 export default defineComponent({
@@ -162,50 +162,42 @@ export default defineComponent({
         });
 
         const { $translator: translator } = useNuxtApp();
+        const config = useConfig();
+
         useSimpleHead({
             title: translator.translate('contact.team.name'),
             description: translator.translate('contact.team.description'),
         }, translator);
         const { convertName } = useSpelling();
 
-        const { data: membersByLocale } = useAsyncData(async () => {
+        const teamAsyncData = useAsyncData(async () => {
             const membersByLocaleRaw = await $fetch<Record<string, Admin[]>>('/api/admin/list');
-            return Object.fromEntries(Object.entries(membersByLocaleRaw).filter(([_, members]) => {
+            const membersByLocale = Object.fromEntries(Object.entries(membersByLocaleRaw).filter(([_, members]) => {
                 return members.length > 0;
             }));
+
+            const credentials = membersByLocale[config.locale]
+                .filter((member) => member.credentials !== null)
+                .toSorted((a, b) => {
+                    if (a.credentialsLevel! > b.credentialsLevel!) {
+                        return -1;
+                    }
+                    if (a.credentialsLevel! < b.credentialsLevel!) {
+                        return 1;
+                    }
+
+                    return Math.random() > 0.5 ? 1 : -1;
+                });
+
+            return { membersByLocale, credentials };
         });
 
         return {
-            config: useConfig(),
+            config,
             convertName,
-            membersByLocale,
+            membersByLocale: computed(() => teamAsyncData.data.value?.membersByLocale),
+            credentials: computed(() => teamAsyncData.data.value?.credentials),
         };
-    },
-    computed: {
-        credentials(): Admin[] {
-            const r = [];
-            for (const locale in this.membersByLocale) {
-                if (!this.membersByLocale.hasOwnProperty(locale)) {
-                    continue;
-                }
-                for (const member of this.membersByLocale[locale]) {
-                    if (member.locale === this.config.locale && member.credentials !== null) {
-                        r.push(member);
-                    }
-                }
-            }
-
-            return r.sort((a, b) => {
-                if (a.credentialsLevel > b.credentialsLevel) {
-                    return -1;
-                }
-                if (a.credentialsLevel < b.credentialsLevel) {
-                    return 1;
-                }
-
-                return Math.random() > 0.5 ? 1 : -1;
-            });
-        },
     },
 });
 </script>

@@ -35,7 +35,7 @@ const formattedPronounName = computed(() => {
 </script>
 
 <template>
-    <a :href="`${base}/${pronounWithoutDomain}`" class="badge bg-primary text-white mx-1">
+    <span class="badge bg-primary text-white mx-1">
         {{ formattedPronounName }}
-    </a>
+    </span>
 </template>

@@ -40,10 +40,9 @@ import type Dictionary from '~/components/Dictionary.vue';
 import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 import NounsExtra from '~/data/nouns/NounsExtra.vue';
-import NounsNav from '~/data/nouns/NounsNav.vue';
 
 export default defineComponent({
-    components: { NounsNav, NounsExtra },
+    components: { NounsNav: useLocaleComponent('nouns', 'NounsNav'), NounsExtra },
     setup() {
         definePageMeta({
             translatedPaths: (config) => translatedPathByConfigModule(config.nouns),

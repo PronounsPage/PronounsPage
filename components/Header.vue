@@ -224,7 +224,6 @@ import { mapState } from 'pinia';
 import type { RouteLocationRaw } from 'vue-router';
 
 import useConfig from '../composables/useConfig.ts';
-import NounsNav from '../data/nouns/NounsNav.vue';
 import forbidden from '../src/forbidden.ts';
 import type { User } from '../src/user.ts';
 import { useMainStore } from '../store/index.ts';
@@ -243,7 +242,7 @@ type HeaderLink = HeaderTo & {
 };
 
 export default defineComponent({
-    components: { NounsNav },
+    components: { NounsNav: useLocaleComponent('nouns', 'NounsNav') },
     setup() {
         const hoverItem = ref<HeaderLink | null>(null);
         return {
