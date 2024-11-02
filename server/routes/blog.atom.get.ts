@@ -1,22 +1,26 @@
+import fs from 'node:fs/promises';
+
 import { Feed } from 'feed';
-import { defineNuxtRouteMiddleware, useNuxtApp, useRuntimeConfig } from 'nuxt/app';
+import marked from 'marked';
 
-import useConfig from '~/composables/useConfig.ts';
-import type { Post } from '~/server/express/blog.ts';
+import type { Translations } from '~/locale/translations.ts';
+import { getPosts } from '~/server/express/blog.ts';
+import { loadSuml, loadSumlFromBase } from '~/server/loader.ts';
+import { rootDir } from '~/server/paths.ts';
 import parseMarkdown from '~/src/parseMarkdown.ts';
+import { Translator } from '~/src/translator.ts';
 
-export default defineNuxtRouteMiddleware(async (to) => {
-    const { $translator: translator, ssrContext } = useNuxtApp();
-    const res = ssrContext?.event.node.res;
+const config = global.config;
 
-    if (!res || to.path !== '/blog.atom') {
-        return;
-    }
+const translations = loadSuml('translations') as Translations;
+const baseTranslations = loadSumlFromBase('locale/_base/translations') as Translations;
 
-    const config = useConfig();
+const translator = new Translator(translations, baseTranslations, config);
+
+export default defineCachedEventHandler(async () => {
     const runtimeConfig = useRuntimeConfig();
 
-    const posts = await $fetch<Post[]>('/api/blog');
+    const posts = await getPosts();
 
     const feed = new Feed({
         title: `${translator.translate('title')} • ${translator.translate('links.blog')}`,
@@ -31,7 +35,8 @@ export default defineNuxtRouteMiddleware(async (to) => {
     });
 
     for (const post of posts) {
-        const markdown = (await import(`../data/blog/${post.slug}.md`)).default;
+        const markdownContent = await fs.readFile(`${rootDir}/data/blog/${post.slug}.md`, 'utf-8');
+        const markdown = marked(markdownContent);
         const parsed = await parseMarkdown(markdown, translator);
 
         feed.addItem({
@@ -49,8 +54,11 @@ export default defineNuxtRouteMiddleware(async (to) => {
         });
     }
 
-    res.setHeader('Content-Type', 'application/rss+xml; charset=utf-8');
-    res.end(feed.atom1());
-
-    return new Promise(() => {}); // halt execution
+    return new Response(feed.atom1(), {
+        headers: {
+            'Content-Type': 'application/rss+xml; charset=utf-8',
+        },
+    });
+}, {
+    maxAge: Infinity,
 });

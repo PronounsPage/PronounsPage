@@ -21,7 +21,7 @@ export interface Post {
 
 const router = Router();
 
-const getPosts = defineCachedFunction(async () => {
+export const getPosts = defineCachedFunction(async () => {
     const dir = `${rootDir}/data/blog`;
     const posts: Post[] = [];
     fs.readdirSync(dir).forEach((file) => {
