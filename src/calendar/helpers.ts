@@ -260,6 +260,7 @@ export class NepaliEvent extends Event {
             for (let nDay = 1; nDay <= daysInMonth; nDay++) {
                 const { gy, gm, gd } = nepali.toGregorian(gYear + possibleYearOffset, nMonth, nDay);
                 if (gy === gYear) {
+                    console.log(new NepaliDay(gy, gm, gd, null, gYear + possibleYearOffset, nMonth, nDay));
                     yield new NepaliDay(gy, gm, gd, null, gYear + possibleYearOffset, nMonth, nDay);
                 }
             }
@@ -464,6 +465,7 @@ export class Calendar {
                 ? year.eventsByName[event]
                 : Event.fromCustom(event))
             .filter((e) => !!e)
+            .filter((e) => e.getDays(year.year).length > 0)
             .sort((a, b) => {
                 const aFirstDay = a.getDays(year.year)[0];
                 const bFirstDay = b.getDays(year.year)[0];
