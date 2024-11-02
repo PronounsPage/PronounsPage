@@ -135,7 +135,6 @@
         "tsconfig-paths": "3.14.2",
         "typescript": "^5.5.2",
         "vite": "^5.3.5",
-        "vite-plugin-node-polyfills": "^0.22.0",
         "vitest": "^2.0.3",
         "vue-meta": "^2.4.0",
         "vue-tsc": "^2.1.6"
