@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import jwt from 'jsonwebtoken';
+import { importPKCS8, jwtVerify } from 'jose';
 import type { FetchOptions } from 'ofetch';
 
 import { socialProviders } from '~/src/socialProviders.ts';
@@ -18,18 +18,23 @@ const saving = ref(false);
 
 const captchaToken = ref<string | null>(null);
 
-const payload = computed(() => {
+const payload = ref<User | null>(null);
+
+watchEffect(async () => {
     if (!token.value) {
         return null;
     }
 
     setToken(token.value);
 
-    return jwt.verify(token.value, runtimeConfig.public.publicKey, {
+    const importedPublicKey = await importPKCS8(runtimeConfig.public.publicKey, 'RS256');
+
+    const result = await jwtVerify<User>(token.value, importedPublicKey, {
         algorithms: ['RS256'],
         audience: runtimeConfig.public.baseUrl,
         issuer: runtimeConfig.public.baseUrl,
-    }) as User;
+    });
+    payload.value = result.payload;
 });
 
 const canInit = computed(() => {
@@ -161,7 +166,7 @@ const addBrackets = (str: string) => {
                     <form :inert="saving" @submit.prevent="validate">
                         <div class="input-group mb-3">
                             <input
-                                ref="code"
+                                ref="codeInput"
                                 v-model="code"
                                 type="text"
                                 class="form-control text-center"

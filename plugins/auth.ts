@@ -17,14 +17,14 @@ declare module 'vue' {
     }
 }
 
-export default defineNuxtPlugin((nuxtApp) => {
+export default defineNuxtPlugin(async (nuxtApp) => {
     const runtimeConfig = useRuntimeConfig();
     const config = useConfig();
     const store = useMainStore(nuxtApp.$pinia as Pinia);
 
     const tokenCookie = useCookie('token', longtimeCookieSetting);
     if (tokenCookie.value) {
-        store.setToken(tokenCookie.value);
+        await store.setToken(tokenCookie.value);
         if (!store.token) {
             tokenCookie.value = null;
         }
@@ -38,11 +38,11 @@ export default defineNuxtPlugin((nuxtApp) => {
         ;
     };
 
-    const getAccounts = (fallback: string | null = null): Record<string, Account> => {
+    const getAccounts = async (fallback: string | null = null): Promise<Record<string, Account>> => {
         const tokens = (window.localStorage.getItem('account-tokens') || fallback || '').split('|').filter((x) => !!x);
         const accounts: Record<string, Account> = {};
         for (const token of tokens) {
-            const account = parseUserJwt(token, runtimeConfig.public.publicKey, runtimeConfig.public.allLocalesUrls);
+            const account = await parseUserJwt(token, runtimeConfig.public.publicKey, runtimeConfig.public.allLocalesUrls);
             if (account !== null && account.username && account.authenticated) {
                 accounts[account.username] = { token, account };
             }
@@ -55,17 +55,17 @@ export default defineNuxtPlugin((nuxtApp) => {
             .join('|'));
     };
 
-    const accounts = (): void => {
-        saveAccounts(getAccounts(store.token));
+    const accounts = async (): Promise<void> => {
+        saveAccounts(await getAccounts(store.token));
     };
-    const setToken = (token: string): void => {
-        const accounts = getAccounts();
+    const setToken = async (token: string): Promise<void> => {
+        const accounts = await getAccounts();
 
         const usernameBefore = store.user?.username;
 
-        store.setToken(token);
+        await store.setToken(token);
         if (token) {
-            const account = parseUserJwt(token, runtimeConfig.public.publicKey, runtimeConfig.public.allLocalesUrls);
+            const account = await parseUserJwt(token, runtimeConfig.public.publicKey, runtimeConfig.public.allLocalesUrls);
             if (account !== null && account.username && account.authenticated) {
                 accounts[account.username] = { token, account };
             }
@@ -83,18 +83,18 @@ export default defineNuxtPlugin((nuxtApp) => {
             bc.close();
         }
     };
-    const removeToken = (username: string | null = null): void => {
-        const accounts = getAccounts();
+    const removeToken = async (username: string | null = null): Promise<void> => {
+        const accounts = await getAccounts();
 
         if (store.user) {
             delete accounts[username || store.user.username];
         }
         if (!username) {
             if (Object.keys(accounts).length === 0) {
-                store.setToken(null);
+                await store.setToken(null);
                 tokenCookie.value = null;
             } else {
-                store.setToken(Object.values(accounts)[0].token);
+                await store.setToken(Object.values(accounts)[0].token);
                 tokenCookie.value = store.token;
             }
         }

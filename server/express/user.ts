@@ -372,8 +372,8 @@ const reloadUser = async (req: Request, res: Response, next: NextFunction) => {
     ) {
         const token = await issueAuthentication(req.db, dbUserWithMfa, false);
         res.cookie('token', token, longtimeCookieSetting);
-        req.rawUser = jwt.validate(token) as User;
-        req.user = req.rawUser;
+        req.rawUser = await jwt.validate<User>(token);
+        req.user = req.rawUser!;
     }
     next();
 };
@@ -436,8 +436,8 @@ export const loadCurrentUser = async (req: Request, res: Response) => {
     if (req.query.no_cookie === undefined) {
         res.cookie('token', token, longtimeCookieSetting);
     }
-    req.rawUser = jwt.validate(token) as User;
-    req.user = req.rawUser;
+    req.rawUser = await jwt.validate<User>(token);
+    req.user = req.rawUser!;
 
     return res.json({ ...req.user, token });
 };

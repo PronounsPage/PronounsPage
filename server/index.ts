@@ -115,7 +115,7 @@ export class LazyDatabase implements Database {
 
 router.use(async function (req, res, next) {
     try {
-        req.rawUser = authenticate(req);
+        req.rawUser = await authenticate(req);
         req.user = req.rawUser && req.rawUser.authenticated ? req.rawUser : null;
         req.isGranted = (area: string = '', locale = global.config.locale): boolean => {
             return !!req.user && isGrantedForUser(req.user, locale, area);
