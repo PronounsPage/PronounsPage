@@ -394,13 +394,13 @@ export default defineComponent({
         async socialLookup(v) {
             const response = await this.dialogue.postWithAlertOnError<any>('/api/user/set-social-lookup', { socialLookup: v });
 
-            this.$setToken(response.token);
+            await this.$setToken(response.token);
         },
     },
     async mounted() {
         const user = await $fetch('/api/user/current');
         if (user) {
-            this.$setToken(user.token);
+            await this.$setToken(user.token);
         }
 
         const redirectTo = window.sessionStorage.getItem('after-login');
@@ -427,8 +427,8 @@ export default defineComponent({
                     return;
                 }
 
-                this.$removeToken(this.user.username);
-                this.$setToken(response.token);
+                await this.$removeToken(this.user.username);
+                await this.$setToken(response.token);
                 this.username = this.user.username;
                 this.message = 'crud.saved';
                 this.messageParams = {};
@@ -472,7 +472,7 @@ export default defineComponent({
                     this.messageParams = {};
                     this.code = null;
 
-                    this.$setToken(response.token);
+                    await this.$setToken(response.token);
                     this.message = 'crud.saved';
                     this.messageParams = {};
                     this.messageIcon = 'check-circle';
@@ -490,8 +490,8 @@ export default defineComponent({
             window.localStorage.removeItem('account-tokens');
             this.logout();
         },
-        doLogout() {
-            this.$removeToken();
+        async doLogout() {
+            await this.$removeToken();
             this.logoutInProgress = false;
             setTimeout(() => window.location.reload(), 300);
         },
@@ -512,13 +512,13 @@ export default defineComponent({
         async setAvatar(source: string | null) {
             const response = await this.dialogue.postWithAlertOnError<any>('/api/user/set-avatar', { source });
 
-            this.$setToken(response.token);
+            await this.$setToken(response.token);
         },
         async uploaded(ids: string[]) {
             await this.setAvatar(`${this.$config.public.cloudfront}/images/${ids[0]}-avatar.png`);
         },
         async stopImpersonation() {
-            this.$removeToken(this.user.username);
+            await this.$removeToken(this.user.username);
             this.tokenCookie = this.impersonatorCookie;
             this.impersonatorCookie = null;
             setTimeout(() => window.location.reload(), 300);
