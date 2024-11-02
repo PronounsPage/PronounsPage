@@ -297,7 +297,7 @@ export default {
                 method: 'POST',
                 body: { frequency: parseInt(this.adminNotifications) },
             });
-            this.store.setToken(res.token);
+            await this.store.setToken(res.token);
         },
     },
     methods: {
