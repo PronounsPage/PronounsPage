@@ -1,42 +1,45 @@
-import fs from 'fs';
+import type { PathLike } from 'node:fs';
+import fs from 'node:fs/promises';
 
 import * as Sentry from '@sentry/node';
-import jwt from 'jsonwebtoken';
-import type { JwtPayload } from 'jsonwebtoken';
+import { importPKCS8, importSPKI, jwtVerify, SignJWT } from 'jose';
+import type { KeyLike, JWTPayload } from 'jose';
 
 import { rootDir } from './paths.ts';
 
-const __dirname = new URL('.', import.meta.url).pathname;
-
 class Jwt {
-    private readonly privateKey: Buffer;
-    private readonly publicKey: Buffer;
+    constructor(private privateKey: KeyLike, private publicKey: KeyLike) {}
 
-    constructor(privateKey: fs.PathOrFileDescriptor, publicKey: fs.PathOrFileDescriptor) {
-        this.privateKey = fs.readFileSync(privateKey);
-        this.publicKey = fs.readFileSync(publicKey);
+    static async from(privateKeyPath: PathLike, publicKeyPath: PathLike) {
+        const privateKeyPromise = fs.readFile(privateKeyPath, 'utf-8')
+            .then((privateKeyContent) => importPKCS8(privateKeyContent, 'RS256'));
+        const publicKeyPromise = fs.readFile(publicKeyPath, 'utf-8')
+            .then((publicKeyContent) => importSPKI(publicKeyContent, 'RS256'));
+        const [privateKey, publicKey] = await Promise.all([privateKeyPromise, publicKeyPromise]);
+        return new Jwt(privateKey, publicKey);
     }
 
-    sign(payload: string | object, expiresIn = '365d'): string {
-        return jwt.sign(payload, this.privateKey, {
-            expiresIn,
-            algorithm: 'RS256',
-            audience: process.env.ALL_LOCALES_URLS!.split(','),
-            issuer: process.env.BASE_URL,
-        });
+    async sign(payload: JWTPayload, expiresIn = '365d'): Promise<string> {
+        return await new SignJWT(payload)
+            .setProtectedHeader({ alg: 'RS256' })
+            .setExpirationTime(expiresIn)
+            .setAudience(process.env.ALL_LOCALES_URLS!.split(','))
+            .setIssuer(process.env.BASE_URL!)
+            .sign(this.privateKey);
     }
 
-    validate(token: string): JwtPayload | string | undefined {
+    async validate<PayloadType = JWTPayload>(token: string): Promise<PayloadType | undefined> {
         try {
-            return jwt.verify(token, this.publicKey, {
+            const { payload } = await jwtVerify<PayloadType>(token, this.publicKey, {
                 algorithms: ['RS256'],
                 audience: process.env.ALL_LOCALES_URLS!.split(','),
                 issuer: process.env.ALL_LOCALES_URLS!.split(','),
             });
+            return payload;
         } catch (error) {
             Sentry.captureException(error);
         }
     }
 }
 
-export default new Jwt(`${rootDir}/keys/private.pem`, `${rootDir}/keys/public.pem`);
+export default await Jwt.from(`${rootDir}/keys/private.pem`, `${rootDir}/keys/public.pem`);

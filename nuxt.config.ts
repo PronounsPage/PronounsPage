@@ -1,7 +1,6 @@
 import fs from 'node:fs';
 import path from 'path';
 
-import replacePlugin from '@rollup/plugin-replace';
 import yamlPlugin from '@rollup/plugin-yaml';
 import { sentryVitePlugin } from '@sentry/vite-plugin';
 import { defineNuxtConfig } from 'nuxt/config';
@@ -146,25 +145,7 @@ export default defineNuxtConfig({
             sumlPlugin(),
             tsvPlugin(),
             yamlPlugin(),
-            nodePolyfills({ include: ['crypto', 'stream', 'util'] }),
-            replacePlugin({
-                preventAssignment: false,
-                sourceMap: true,
-                delimiters: ['', ''],
-                values: Object.fromEntries([
-                    // workaround for crypto polyfill not working in production mode
-                    // https://github.com/davidmyersdev/vite-plugin-node-polyfills/issues/92#issuecomment-2228168969
-                    [`if ((crypto && crypto.getRandomValues) || !process.browser) {
-  exports.randomFill = randomFill
-  exports.randomFillSync = randomFillSync
-} else {
-  exports.randomFill = oldBrowser
-  exports.randomFillSync = oldBrowser
-}`,
-                    `exports.randomFill = randomFill
-exports.randomFillSync = randomFillSync`],
-                ]),
-            }),
+            nodePolyfills({ include: ['stream', 'util'] }),
             sentryVitePlugin({
                 disable: !process.env.SENTRY_AUTH_TOKEN,
                 telemetry: false,

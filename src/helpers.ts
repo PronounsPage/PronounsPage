@@ -1,8 +1,8 @@
 import * as Sentry from '@sentry/browser';
 import type { Request, Response, NextFunction } from 'express';
+import { importSPKI, jwtVerify } from 'jose';
 import { Base64 } from 'js-base64';
 import md5 from 'js-md5';
-import jwt from 'jsonwebtoken';
 
 import type { Database } from '../server/db.ts';
 
@@ -457,17 +457,19 @@ export const addSlash = (link: string): string => {
     return link + (['*', '\''].includes(link.substring(link.length - 1)) ? '/' : '');
 };
 
-export const parseUserJwt = (token: string, publicKey: string, allLocalesUrls: string[]): User | null => {
+export const parseUserJwt = async (
+    token: string,
+    publicKey: string,
+    allLocalesUrls: string[],
+): Promise<User | null> => {
     try {
-        const parsed = jwt.verify(token, publicKey, {
+        const importedPublicKey = await importSPKI(publicKey, 'RS256');
+        const { payload: user } = await jwtVerify<User>(token, importedPublicKey, {
             algorithms: ['RS256'],
             audience: allLocalesUrls,
             issuer: allLocalesUrls,
         });
-        if (typeof parsed === 'string') {
-            return null;
-        }
-        return parsed as User;
+        return user;
     } catch (error) {
         Sentry.captureException(error);
         return null;

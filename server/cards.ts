@@ -59,7 +59,7 @@ const shoot = async (db: Database, mode: 'light' | 'dark'): Promise<void> => {
         });
 
         for (const { locale, username } of profiles) {
-            const token = jwt.sign(
+            const token = await jwt.sign(
                 {
                     username: 'example',
                     email: 'example@pronouns.page',
