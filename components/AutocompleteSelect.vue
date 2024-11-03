@@ -1,114 +1,109 @@
+<script setup lang="ts">
+defineOptions({
+    inheritAttrs: false,
+});
+
+const props = defineProps<{
+    options: Record<string, string>;
+    freeform?: boolean;
+}>();
+
+const modelValue = defineModel<string | null>({ required: true });
+
+const filter = ref((modelValue.value !== null ? props.options[modelValue.value] : null) ?? modelValue.value);
+const shown = ref(false);
+const highlighted = ref(-1);
+
+const visibleOptions = computed((): Record<string, string> => {
+    return Object.fromEntries(Object.entries(props.options).filter(([option, display]) => {
+        return !filter.value ||
+            option.toLowerCase().includes(filter.value.toLowerCase()) ||
+            display.toLowerCase().includes(filter.value.toLowerCase());
+    }));
+});
+
+const highlightedOption = computed(() => {
+    return Object.keys(visibleOptions.value)[highlighted.value];
+});
+
+watch(modelValue, () => {
+    filter.value = (modelValue.value !== null ? props.options[modelValue.value] : null) ?? modelValue.value;
+    highlighted.value = -1;
+});
+
+watch(filter, () => {
+    if (props.freeform) {
+        modelValue.value = filter.value;
+    }
+});
+
+const select = (option: string) => {
+    modelValue.value = option;
+    hide();
+    highlighted.value = -1;
+};
+const show = () => {
+    shown.value = true;
+};
+const hide = () => {
+    setTimeout(() => {
+        shown.value = false;
+    }, 100);
+};
+const filterKeydown = (event: KeyboardEvent) => {
+    if (!shown.value) {
+        show();
+    }
+
+    switch (event.key) {
+        case 'ArrowUp':
+            highlighted.value--;
+            event.preventDefault();
+            event.stopPropagation();
+            break;
+        case 'ArrowDown':
+            highlighted.value++;
+            event.preventDefault();
+            event.stopPropagation();
+            break;
+        case 'Enter':
+            if (highlightedOption.value) {
+                select(highlightedOption.value);
+                event.preventDefault();
+                event.stopPropagation();
+            }
+            break;
+        default:
+            break;
+    }
+};
+</script>
+
 <template>
     <div class="select flex-grow-1">
         <input
-            ref="filter"
             v-model="filter"
             type="text"
             class="form-control"
+            autocomplete="off"
             v-bind="$attrs"
             @focus="show"
             @blur="hide"
             @keydown="filterKeydown"
         >
         <div v-show="shown" class="list-group shadow">
-            <a
-                v-for="(display, option) in visibleOptions()"
+            <button
+                v-for="(display, option) in visibleOptions"
+                :key="option"
+                type="button"
                 :class="['list-group-item', 'list-group-item-action', highlightedOption === option ? 'active' : '']"
-                href="#"
                 @click.prevent="select(option)"
             >
                 {{ display }}
-            </a>
+            </button>
         </div>
     </div>
 </template>
-
-<script lang="ts">
-import { defineComponent } from 'vue';
-import type { PropType } from 'vue';
-
-export default defineComponent({
-    inheritAttrs: false,
-    props: {
-        modelValue: { required: true, type: String as PropType<string | null> },
-        options: { required: true, type: Object as PropType<Record<string, string>> },
-        freeform: { type: Boolean },
-    },
-    emits: ['update:modelValue'],
-    data() {
-        return {
-            filter: this.options[this.modelValue!] || this.modelValue || null,
-            shown: false,
-            highlighted: -1,
-        };
-    },
-    computed: {
-        highlightedOption() {
-            return Object.keys(this.visibleOptions())[this.highlighted];
-        },
-    },
-    watch: {
-        modelValue() {
-            this.filter = this.options[this.modelValue!] || this.modelValue;
-            this.highlighted = -1;
-        },
-        filter() {
-            if (this.freeform) {
-                this.$emit('update:modelValue', this.filter);
-            }
-        },
-    },
-    methods: {
-        select(option: string) {
-            this.$emit('update:modelValue', option);
-            this.hide();
-            this.highlighted = -1;
-        },
-        show() {
-            this.shown = true;
-        },
-        hide() {
-            setTimeout(() => {
-                this.shown = false;
-            }, 100);
-        },
-        filterKeydown(e: KeyboardEvent) {
-            if (!this.shown) {
-                this.show();
-            }
-
-            switch (e.key) {
-                case 'ArrowUp':
-                    this.highlighted--;
-                    e.preventDefault();
-                    e.stopPropagation();
-                    break;
-                case 'ArrowDown':
-                    this.highlighted++;
-                    e.preventDefault();
-                    e.stopPropagation();
-                    break;
-                case 'Enter':
-                    if (this.highlightedOption) {
-                        this.select(this.highlightedOption);
-                        e.preventDefault();
-                        e.stopPropagation();
-                    }
-                    break;
-                default:
-                    break;
-            }
-        },
-        visibleOptions(): Record<string, string> {
-            return Object.fromEntries(Object.entries(this.options).filter(([option, display]) => {
-                return !this.filter ||
-                    option.toLowerCase().includes(this.filter.toLowerCase()) ||
-                    display.toLowerCase().includes(this.filter.toLowerCase());
-            }));
-        },
-    },
-});
-</script>
 
 <style lang="scss" scoped>
 .select {
