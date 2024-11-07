@@ -1,3 +1,97 @@
+<script setup lang="ts">
+import type SourceSubmitForm from '~/components/SourceSubmitForm.vue';
+import { Source, SourceLibrary } from '~/src/classes.ts';
+import type { SourceRaw } from '~/src/classes.ts';
+import { pronouns, pronounLibrary } from '~/src/data.ts';
+import { changeSourceInjectionKey } from '~/src/injectionKeys.ts';
+
+definePageMeta({
+    translatedPaths: (config) => translatedPathByConfigModule(config.sources),
+});
+
+const { $translator: translator } = useNuxtApp();
+const config = useConfig();
+useSimpleHead({
+    title: translator.translate('sources.headerLonger'),
+    description: translator.translate('sources.subheader'),
+}, translator);
+
+const filter = useFilterWithCategory();
+
+const { data: rawSources } = await useFetch<SourceRaw[]>('/api/sources', { lazy: true });
+const sourceLibrary = computed(() => {
+    if (rawSources.value === null) {
+        return undefined;
+    }
+    return new SourceLibrary(config, rawSources.value);
+});
+
+const tocShown = ref(false);
+const glue = ` ${translator.translate('pronouns.or')} `;
+const submitShown = ref(false);
+
+const tocPronounGroups = computed(() => {
+    const pronounGroups = pronounLibrary.split((pronoun) => {
+        if (sourceLibrary.value === undefined) {
+            return false;
+        }
+        return sourceLibrary.value.getForPronoun(pronoun.canonicalName).length > 0;
+    }, false);
+    return [...pronounGroups].filter(([_, groupPronouns]) => groupPronouns.length > 0);
+});
+
+const categories = computed(() => {
+    return Object.entries(Source.TYPES)
+        .filter(([type]) => type)
+        .map(([type, icon]) => ({
+            key: type,
+            text: translator.translate(`sources.type.${type}`),
+            icon,
+        }));
+});
+
+const toId = (str: string): string => {
+    return str.replace(/\//g, '-').replace(/&/g, '_');
+};
+
+const form = useTemplateRef<InstanceType<typeof SourceSubmitForm>>('form');
+
+const dialogue = useDialogue();
+
+provide(changeSourceInjectionKey, {
+    async approve(source: Source) {
+        await dialogue.postWithAlertOnError(`/api/sources/approve/${source.id}`);
+        rawSources.value = (rawSources.value ?? []).map((sourceRaw) => {
+            if (sourceRaw.id !== source.id) {
+                return sourceRaw;
+            }
+            return { ...sourceRaw, approved: true, base_id: null };
+        });
+    },
+    async hide(source: Source) {
+        await dialogue.postWithAlertOnError(`/api/sources/hide/${source.id}`);
+        rawSources.value = (rawSources.value ?? []).map((sourceRaw) => {
+            if (sourceRaw.id !== source.id) {
+                return sourceRaw;
+            }
+            return { ...sourceRaw, approved: false };
+        });
+    },
+    async remove(source: Source) {
+        await dialogue.confirm(translator.translate('crud.removeConfirm'), 'danger');
+
+        await dialogue.postWithAlertOnError(`/api/sources/remove/${source.id}`);
+        rawSources.value = (rawSources.value ?? []).filter((sourceRaw) => sourceRaw.id !== source.id);
+    },
+    edit(source: Source) {
+        submitShown.value = true;
+        nextTick(() => {
+            form.value?.edit(source);
+        });
+    },
+});
+</script>
+
 <template>
     <Page v-if="config.sources.enabled">
         <h2>
@@ -15,7 +109,7 @@
 
         <AdPlaceholder :phkey="['content-0', 'content-mobile-0']" />
 
-        <SourcesChart :sources="sources" label="all pronouns" />
+        <SourcesChart :sources="rawSources" label="all pronouns" />
 
         <Loading :value="sourceLibrary" size="5rem">
             <template v-if="sourceLibrary !== undefined">
@@ -74,14 +168,12 @@
                     </ul>
                 </section>
 
-                <section v-if="$isGranted('sources')" class="px-3">
-                    <div class="alert alert-info">
-                        <strong>{{ sourceLibrary.countApproved }}</strong> <T>nouns.approved</T>,
-                        <a href="#" @click.prevent="filter.text = '__awaiting__'">
-                            <strong>{{ sourceLibrary.countPending }}</strong> <T>nouns.pending</T>.
-                        </a>
-                    </div>
-                </section>
+                <ModerationSection
+                    v-model="filter.moderation"
+                    kind="sources"
+                    :moderation-filters="['unapproved', 'no key']"
+                    :entries="sourceLibrary.sources"
+                />
 
                 <ModerationRules type="rulesSources" emphasise />
 
@@ -96,10 +188,7 @@
                         <SourceList
                             :sources="sourceLibrary.getForPronoun(pronoun.canonicalName)"
                             :pronoun="pronoun"
-                            :filter="filter.text"
-                            :filter-type="filter.category"
-                            manage
-                            @edit-source="edit"
+                            :filter="filter"
                         >
                             <h2 :id="toId(pronoun.name(glue))" class="h4">
                                 <nuxt-link :to="`/${pronoun.canonicalName}`">
@@ -116,10 +205,7 @@
                     <section v-if="sourceLibrary.getForPronoun(multiple).length">
                         <SourceList
                             :sources="sourceLibrary.getForPronoun(multiple)"
-                            :filter="filter.text"
-                            :filter-type="filter.category"
-                            manage
-                            @edit-source="edit"
+                            :filter="filter"
                         >
                             <h2 :id="toId(multiple)" class="h4">
                                 <nuxt-link :to="`/${multiple}`">
@@ -134,10 +220,7 @@
                 <section v-if="sourceLibrary.getForPronoun('', pronounLibrary)">
                     <SourceList
                         :sources="sourceLibrary.getForPronoun('', pronounLibrary)"
-                        :filter="filter.text"
-                        :filter-type="filter.category"
-                        manage
-                        @edit-source="edit"
+                        :filter="filter"
                     >
                         <h2 :id="$t('pronouns.othersRaw')" class="h4">
                             <T>pronouns.others</T>
@@ -150,95 +233,3 @@
         <AdPlaceholder :phkey="['content-1', 'content-mobile-1']" />
     </Page>
 </template>
-
-<script lang="ts">
-import { useNuxtApp, useFetch } from 'nuxt/app';
-import { defineComponent, computed } from 'vue';
-
-import type SourceSubmitForm from '../components/SourceSubmitForm.vue';
-import useConfig from '../composables/useConfig.ts';
-import useSimpleHead from '../composables/useSimpleHead.ts';
-import { Source, SourceLibrary } from '../src/classes.ts';
-import type { SourceRaw } from '../src/classes.ts';
-import { pronouns, pronounLibrary } from '../src/data.ts';
-
-interface Refs {
-    form: InstanceType<typeof SourceSubmitForm> | undefined;
-}
-
-export default defineComponent({
-    async setup() {
-        definePageMeta({
-            translatedPaths: (config) => translatedPathByConfigModule(config.sources),
-        });
-
-        const { $translator: translator } = useNuxtApp();
-        const config = useConfig();
-        useSimpleHead({
-            title: translator.translate('sources.headerLonger'),
-            description: translator.translate('sources.subheader'),
-        }, translator);
-
-        const filter = useFilterWithCategory();
-
-        const { data: sources } = await useFetch<SourceRaw[]>('/api/sources', { lazy: true });
-        const sourceLibrary = computed(() => {
-            if (sources.value === null) {
-                return undefined;
-            }
-            return new SourceLibrary(config, sources.value);
-        });
-
-        return {
-            config,
-            filter,
-            sources,
-            sourceLibrary,
-        };
-    },
-    data() {
-        return {
-            pronouns,
-            pronounLibrary,
-            tocShown: false,
-            sourceTypes: Source.TYPES,
-            glue: ` ${this.$t('pronouns.or')} `,
-            submitShown: false,
-        };
-    },
-    computed: {
-        $tRefs(): Refs {
-            return this.$refs as unknown as Refs;
-        },
-        tocPronounGroups() {
-            const pronounGroups = this.pronounLibrary.split((pronoun) => {
-                if (this.sourceLibrary === undefined) {
-                    return false;
-                }
-                return this.sourceLibrary.getForPronoun(pronoun.canonicalName).length > 0;
-            }, false);
-            return [...pronounGroups].filter(([_, groupPronouns]) => groupPronouns.length > 0);
-        },
-        categories() {
-            return Object.entries(Source.TYPES)
-                .filter(([type]) => type)
-                .map(([type, icon]) => ({
-                    key: type,
-                    text: this.$t(`sources.type.${type}`),
-                    icon,
-                }));
-        },
-    },
-    methods: {
-        toId(str: string): string {
-            return str.replace(/\//g, '-').replace(/&/g, '_');
-        },
-        edit(source: Source) {
-            this.submitShown = true;
-            this.$nextTick(() => {
-                this.$tRefs.form?.edit(source);
-            });
-        },
-    },
-});
-</script>

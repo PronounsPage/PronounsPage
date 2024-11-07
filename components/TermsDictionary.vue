@@ -1,11 +1,11 @@
 <template>
     <Loading :value="entriesAsyncData.data.value">
-        <section v-if="$isGranted('terms')" class="px-3">
-            <div class="alert alert-info">
-                <strong>{{ entriesCountApproved() }}</strong> <T>nouns.approved</T>,
-                <strong>{{ entriesCountPending() }}</strong> <T>nouns.pending</T>.
-            </div>
-        </section>
+        <ModerationSection
+            v-model="filter.moderation"
+            kind="terms"
+            :moderation-filters="['unapproved', 'no key', 'no image', 'no category']"
+            :entries="Object.values(entries)"
+        />
 
         <FilterBar
             v-model="filter.text"
@@ -30,7 +30,7 @@
                             flags
                             versions
                             :events="year.eventsByTerm[s.el.key]"
-                            @filter="(category) => filter = { text: '', category }"
+                            @filter="(category) => filter = { text: '', category, moderation: undefined }"
                         />
 
                         <div v-if="s.el.base && entries[s.el.base]" class="small">
@@ -236,14 +236,6 @@ export default defineComponent({
 
             await this.dialogue.postWithAlertOnError(`/api/terms/remove/${entry.id}`);
             delete this.entries[entry.id];
-        },
-
-        // those must be methods, not computed, because when modified, they don't get updated in the view for some reason
-        entriesCountApproved(): number {
-            return Object.values(this.entries).filter((n) => n.approved).length;
-        },
-        entriesCountPending(): number {
-            return Object.values(this.entries).filter((n) => !n.approved).length;
         },
     },
 });

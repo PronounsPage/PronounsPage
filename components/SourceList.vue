@@ -1,3 +1,32 @@
+<script setup lang="ts">
+import type { Source, Filter, Pronoun } from '~/src/classes.ts';
+import { makeId } from '~/src/helpers.ts';
+
+const props = defineProps<{
+    sources: Source[];
+    pronoun?: Pronoun;
+    filter?: Filter;
+}>();
+
+const sourcesUnique = computed(() => {
+    const sourcesMap: Record<string, Source> = {};
+    for (const source of props.sources) {
+        sourcesMap[source.id] = source;
+    }
+    return Object.values(sourcesMap);
+});
+
+const visibleSources = computed(() => {
+    return sourcesUnique.value.filter((source) => !props.filter || source.matches(props.filter));
+});
+
+const notEmpty = computed(() => {
+    return visibleSources.value.length > 0;
+});
+
+const listId = makeId(6);
+</script>
+
 <template>
     <div v-if="notEmpty">
         <slot></slot>
@@ -8,59 +37,8 @@
         <SourcesChart :sources="sources" :label="pronoun ? pronoun.name() : ''" />
         <ul class="list-unstyled">
             <li v-for="source in visibleSources" :key="`${source.id}-${listId}`" class="my-2 clearfix">
-                <Source :source="source" :manage="manage" @edit-source="edit" />
+                <SourceItem :source="source" />
             </li>
         </ul>
     </div>
 </template>
-
-<script>
-import { makeId } from '../src/helpers.ts';
-
-export default {
-    props: {
-        sources: { required: true },
-        pronoun: { },
-        filter: { default: '' },
-        filterType: { default: '' },
-        manage: { type: Boolean },
-    },
-    emits: ['edit-source'],
-    data() {
-        const sourcesMap = {};
-        for (const source of this.sources) {
-            sourcesMap[source.id] = source;
-        }
-
-        return {
-            listId: makeId(6),
-            sourcesUnique: Object.values(sourcesMap),
-        };
-    },
-    computed: {
-        visibleSources() {
-            return this.sourcesUnique.filter(this.isVisible);
-        },
-        notEmpty() {
-            return this.visibleSources.length > 0;
-        },
-    },
-    methods: {
-        isVisible(source) {
-            if (this.filterType && this.filterType !== source.type) {
-                return false;
-            }
-
-            if (this.filter) {
-                return source.index.includes(this.filter.toLowerCase());
-            }
-
-            return true;
-        },
-        edit(source) {
-            // TODO it should be possible to do it nicer
-            this.$emit('edit-source', source);
-        },
-    },
-};
-</script>
