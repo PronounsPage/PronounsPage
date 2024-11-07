@@ -11,6 +11,8 @@ body[data-theme="dark"] {
     background-color: $dark !important;
     color: $light;
 
+    --bs-border-color: rgba(66, 70, 73, 0.5);
+
     a { color: $primary-dark; }
     a:hover { color: lighten($primary-dark, 10%); }
     .text-primary { color: $primary-dark !important; }
@@ -146,14 +148,6 @@ body[data-theme="dark"] {
     .bg-dark.text-white,
     .bg-warning.text-dark,
     .bg-info.text-dark { color: #212529 !important; }
-
-    /* BORDERS */
-
-    .border,
-    .border-top,
-    .border-end,
-    .border-bottom,
-    .border-start { border-color: rgba(66, 70, 73, 0.5) !important; }
 
     /* BREADCRUMB */
 

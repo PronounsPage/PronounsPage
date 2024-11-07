@@ -181,8 +181,14 @@ form[inert] {
         margin-left: calc(-50vw + 50% + 3rem);
         margin-right: calc(-50vw + 50% + 3rem);
     }
+}
+
+@include media-breakpoint-up('lg', $grid-breakpoints) {
+    .body {
+        margin-top: $header-margin;
+    }
     .sticky-top {
-        top: 83px;
+        top: $header-height + 3px;
     }
 }
 
