@@ -120,6 +120,9 @@ export default defineNuxtConfig({
         host: hostname, // listen on any host name
         port,
     },
+    features: {
+        inlineStyles: false,
+    },
     compatibilityDate: '2024-07-06',
     nitro: {
         rollupConfig: {
