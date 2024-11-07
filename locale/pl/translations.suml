@@ -1729,6 +1729,20 @@ profile:
         publicEvents:
             header: 'Wydarzenia z Kalendarza Queerowego'
     lastUpdate: 'Ostatnia aktualizacja wizytówki'
+    visibility:
+        header: 'Widoczność profilu'
+        options:
+            Public:
+                header: 'Publiczny'
+                description: 'Każda osoba znająca link może zobaczyć Twoją wizytówkę.'
+            InternalBots:
+                header: 'Wewnętrzny + boty'
+                description: 'Tylko zalogowane osoby mogą zobaczyć Twoją wizytówkę na stronie, ale boty i inne integracje mogą pobrać dane przez API.'
+            Internal:
+                header: 'Wewnętrzny'
+                description: 'Tylko zalogowane osoby mogą zobaczyć Twoją wizytówkę.'
+        always: 'Twoja nazwa użytkownicza, awatar i zaimki pozostaną widoczne niezależnie od ustawień widocznośći.'
+        accessDenied: 'Ta wizytówka jest widoczna wyłącznie dla zalogowanych osób.'
 
 census:
     header: 'Spis'

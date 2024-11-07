@@ -903,6 +903,20 @@ profile:
         publicEvents:
             header: 'Events from the Queer Calendar'
     lastUpdate: 'Card last updated'
+    visibility:
+        header: 'Visibility'
+        options:
+            Public:
+                header: 'Public'
+                description: 'Anyone with a link can see your card.'
+            InternalBots:
+                header: 'Internal + bots'
+                description: 'Only logged in users can see your card on the website, bots and other integrations can fetch your data via the API.'
+            Internal:
+                header: 'Internal'
+                description: 'Only logged in users can see your card.'
+        always: 'Your username, avatar and pronouns will remain public regardless of the visibility settings.'
+        accessDenied: 'This card is only visible to logged in users.'
 
 share: 'Share'
 

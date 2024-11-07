@@ -18,7 +18,22 @@
 
             <PersistentForm v-model="formData" uid="profile" :class="[saving ? 'saving' : '']" @submit.prevent="save">
                 <TabsNav
-                    :tabs="['opinions', 'names', config.pronouns.enabled ? 'pronouns' : undefined, 'description', 'flags', 'links', 'birthday', 'timezone', 'words', 'circle', 'calendar', 'sensitive', $isGranted() ? 'admin' : undefined]"
+                    :tabs="[
+                        'opinions',
+                        'names',
+                        config.pronouns.enabled ? 'pronouns' : undefined,
+                        'description',
+                        'flags',
+                        'links',
+                        'birthday',
+                        'timezone',
+                        'words',
+                        'circle',
+                        'calendar',
+                        'sensitive',
+                        'visibility',
+                        $isGranted() ? 'admin' : undefined
+                    ]"
                     pills
                     showheaders
                     navclass="mb-3 border-bottom-0"
@@ -325,6 +340,29 @@
                         <ListInput v-model="formData.sensitive" :maxlength="64" :maxitems="16" />
                     </template>
 
+                    <template #visibility-header>
+                        <Icon v="user-secret" />
+                        <T>profile.visibility.header</T>
+                    </template>
+                    <template #visibility>
+                        <ul class="list-unstyled ms-2">
+                            <li v-for="[k, v] in Object.entries(ProfileVisibility).filter(([_, k]) => Number.isInteger(k))" class="mb-2">
+                                <label class="form-check-label">
+                                    <input type="radio" v-model="formData.visibility" :value="v" class="form-check-input">
+                                    <Icon :v="visibilityIcons[v as ProfileVisibility]" class="ms-2 "/>
+                                    <T>profile.visibility.options.{{k}}.header</T>
+                                    <br/>
+                                    <small class="text-muted"><T>profile.visibility.options.{{k}}.description</T></small>
+                                </label>
+                            </li>
+                        </ul>
+                        <p class="text-muted small">
+                            <Icon v="info-circle"/>
+                            <T>profile.visibility.always</T>
+                        </p>
+                        <PropagateCheckbox v-if="otherProfiles > 0" field="visibility" :before="beforeChanges.visibility" :after="formData.visibility" @change="propagateChanged" />
+                    </template>
+
                     <template #calendar-header>
                         <Icon v="calendar" />
                         <T>profile.calendar.header</T>
@@ -398,9 +436,10 @@ import type { Opinion } from '~/src/opinions.ts';
 import type { OpinionFormValue, Profile, SaveProfilePayload, WordCategory } from '~/src/profile.ts';
 import type { Translator } from '~/src/translator.ts';
 import { useMainStore } from '~/store/index.ts';
+import { ProfileVisibility } from '~/src/profile.ts';
 
 interface ProfileFormData extends Omit<Profile, 'birthday' | 'linksMetadata' | 'verifiedLinks' | 'opinions' |
-    'card' | 'cardDark' | 'lastUpdate'> {
+    'card' | 'cardDark' | 'lastUpdate' | 'access'> {
     birthday: Date | null;
     opinions: OpinionFormValue[];
 }
@@ -482,6 +521,7 @@ const buildProfile = (
                 markdown: profile.markdown,
                 events: profile.events,
                 customEvents: profile.customEvents,
+                visibility: profile.visibility,
             };
         }
     }
@@ -514,6 +554,7 @@ const buildProfile = (
             markdown: profile.markdown,
             events: [],
             customEvents: [],
+            visibility: profile.visibility,
         };
     }
 
@@ -540,6 +581,7 @@ const buildProfile = (
         markdown: false,
         events: [],
         customEvents: [],
+        visibility: ProfileVisibility.Public,
     };
 };
 
@@ -601,6 +643,12 @@ export default defineComponent({
             beforeChanges: JSON.parse(JSON.stringify(formData.value)),
             otherProfiles,
             birthdateRange: birthdateRange(config),
+            ProfileVisibility,
+            visibilityIcons: {
+                [ProfileVisibility.Public]: 'globe-africa',
+                [ProfileVisibility.InternalBots]: 'user-robot',
+                [ProfileVisibility.Internal]: 'user-lock',
+            } as Record<ProfileVisibility, string>,
         };
     },
     data() {
@@ -668,6 +716,8 @@ export default defineComponent({
                     credentials: this.formData.credentials,
                     credentialsLevel: this.formData.credentialsLevel,
                     credentialsName: this.formData.credentialsName,
+
+                    visibility: this.formData.visibility,
 
                     propagate: this.propagate,
                 } satisfies SaveProfilePayload);
