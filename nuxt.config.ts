@@ -168,7 +168,7 @@ export default defineNuxtConfig({
             include: [
                 // list dependencies which trigger “optimized dependencies changed. reloading”
                 // https://github.com/nuxt/nuxt/discussions/27700
-                '@floating-ui/dom',
+                '@floating-ui/vue',
                 'avris-columnist',
                 'avris-futurus',
                 'avris-sorter',
