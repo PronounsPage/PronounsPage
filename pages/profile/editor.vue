@@ -32,7 +32,7 @@
                         'calendar',
                         'sensitive',
                         'visibility',
-                        $isGranted() ? 'admin' : undefined
+                        $isGranted() ? 'admin' : undefined,
                     ]"
                     pills
                     showheaders
@@ -348,16 +348,16 @@
                         <ul class="list-unstyled ms-2">
                             <li v-for="[k, v] in Object.entries(ProfileVisibility).filter(([_, k]) => Number.isInteger(k))" class="mb-2">
                                 <label class="form-check-label">
-                                    <input type="radio" v-model="formData.visibility" :value="v" class="form-check-input">
-                                    <Icon :v="visibilityIcons[v as ProfileVisibility]" class="ms-2 "/>
-                                    <T>profile.visibility.options.{{k}}.header</T>
-                                    <br/>
-                                    <small class="text-muted"><T>profile.visibility.options.{{k}}.description</T></small>
+                                    <input v-model="formData.visibility" type="radio" :value="v" class="form-check-input">
+                                    <Icon :v="visibilityIcons[v as ProfileVisibility]" class="ms-2 " />
+                                    <T>profile.visibility.options.{{ k }}.header</T>
+                                    <br>
+                                    <small class="text-muted"><T>profile.visibility.options.{{ k }}.description</T></small>
                                 </label>
                             </li>
                         </ul>
                         <p class="text-muted small">
-                            <Icon v="info-circle"/>
+                            <Icon v="info-circle" />
                             <T>profile.visibility.always</T>
                         </p>
                         <PropagateCheckbox v-if="otherProfiles > 0" field="visibility" :before="beforeChanges.visibility" :after="formData.visibility" @change="propagateChanged" />
@@ -433,10 +433,10 @@ import { buildList, isValidLink } from '~/src/helpers.ts';
 import { addPronounInjectionKey } from '~/src/injectionKeys.ts';
 import opinions from '~/src/opinions.ts';
 import type { Opinion } from '~/src/opinions.ts';
+import { ProfileVisibility } from '~/src/profile.ts';
 import type { OpinionFormValue, Profile, SaveProfilePayload, WordCategory } from '~/src/profile.ts';
 import type { Translator } from '~/src/translator.ts';
 import { useMainStore } from '~/store/index.ts';
-import { ProfileVisibility } from '~/src/profile.ts';
 
 interface ProfileFormData extends Omit<Profile, 'birthday' | 'linksMetadata' | 'verifiedLinks' | 'opinions' |
     'card' | 'cardDark' | 'lastUpdate' | 'access'> {

@@ -1,6 +1,6 @@
 import type { CustomEvent } from './calendar/helpers.ts';
 import type { Opinion } from './opinions.ts';
-import type { User } from "./user.ts";
+import type { User } from './user.ts';
 
 export interface Profile {
     names: NameOpinion[];
@@ -120,7 +120,7 @@ const denyAccessToProfile = (profile: Partial<Profile>): Partial<Profile> => {
         }
         return [key, undefined];
     }));
-}
+};
 
 export const applyProfileVisibilityRules = (visitor: User | null, profile: Partial<Profile>, allowBots: boolean): Partial<Profile> => {
     if (visitor) {
@@ -139,4 +139,4 @@ export const applyProfileVisibilityRules = (visitor: User | null, profile: Parti
         default:
             throw new Error(`Unknown visibility value: ${profile.visibility}`);
     }
-}
+};

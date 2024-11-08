@@ -206,18 +206,17 @@
         <section v-else class="py-5">
             <div class="alert alert-info text-center">
                 <p class="h5">
-                    <Icon v="info-circle"/>
+                    <Icon v="info-circle" />
                     <T>profile.visibility.accessDenied</T>
                 </p>
                 <p class="mb-0 pt-2">
-                    <nuxt-link :to="{name: 'user'}" class="btn btn-primary">
+                    <nuxt-link :to="{ name: 'user' }" class="btn btn-primary">
                         <Icon v="sign-in-alt" />
                         <T>user.login.action</T>
                     </nuxt-link>
                 </p>
             </div>
         </section>
-
     </div>
 </template>
 

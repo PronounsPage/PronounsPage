@@ -17,6 +17,7 @@ import { birthdateRange, formatDate, parseDate } from '../../src/birthdate.ts';
 import { handleErrorAsync, now, isValidLink } from '../../src/helpers.ts';
 import { normaliseUrl } from '../../src/links.ts';
 import type { Opinion } from '../../src/opinions.ts';
+import { ProfileVisibility, applyProfileVisibilityRules } from '../../src/profile.ts';
 import type {
     LinkMetadata,
     OpinionFormValue,
@@ -35,8 +36,8 @@ import crypto from '../crypto.ts';
 import type { Database } from '../db.ts';
 import { rootDir } from '../paths.ts';
 import { downgradeToV1, upgradeToV2 } from '../profileV2.ts';
+
 import type { AuthenticatorRow, UserRow } from './user.ts';
-import { ProfileVisibility, applyProfileVisibilityRules } from "../../src/profile.ts";
 
 interface LinkRow {
     url: string | null;
