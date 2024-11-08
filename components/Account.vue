@@ -305,10 +305,9 @@ import type { Profile } from '~/src/profile.ts';
 export default defineComponent({
     async setup() {
         const dialogue = useDialogue();
-        const store = useMainStore();
+        const { accounts, user } = storeToRefs(useMainStore());
 
-        const user = store.user;
-        if (user === null) {
+        if (user.value === null) {
             throw 'no user';
         }
 
@@ -316,7 +315,7 @@ export default defineComponent({
         const impersonatorCookie = useCookie('impersonator');
         const termsUpdateDismissed3Cookie = useCookie('termsUpdateDismissed3', longtimeCookieSetting);
 
-        const { data: profilesData } = useFetch(`/api/profile/get/${user.username}?version=2&props=hide`, {
+        const { data: profilesData } = useFetch(`/api/profile/get/${user.value.username}?version=2&props=hide`, {
             lazy: true,
         });
         const { data: socialConnections } = useFetch('/api/user/social-connections', {
@@ -326,11 +325,11 @@ export default defineComponent({
         return {
             config: useConfig(),
             dialogue,
-            user,
-            username: ref(user.username),
-            email: ref(user.email),
-            socialLookup: ref(user.socialLookup),
-            accounts: store.accounts,
+            user: user.value,
+            username: ref(user.value.username),
+            email: ref(user.value.email),
+            socialLookup: ref(user.value.socialLookup),
+            accounts,
             tokenCookie,
             impersonatorCookie,
             termsUpdateDismissed3Cookie,
