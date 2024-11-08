@@ -1,7 +1,5 @@
 import './setup.ts';
 
-import fs from 'fs';
-
 import { S3 } from '@aws-sdk/client-s3';
 import * as Sentry from '@sentry/node';
 import Pageres from 'pageres';
