@@ -26,8 +26,8 @@ const getAppleClientSecret = async (): Promise<string> => {
     const privateKey = await importPKCS8(privateKeyContent, 'ES256');
 
     return await new SignJWT(claims)
-        .setExpirationTime('180d')
         .setProtectedHeader(headers)
+        .setExpirationTime('180d')
         .sign(privateKey);
 };
 

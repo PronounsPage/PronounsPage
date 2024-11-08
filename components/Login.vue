@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { importPKCS8, jwtVerify } from 'jose';
+import { importSPKI, jwtVerify } from 'jose';
 import type { FetchOptions } from 'ofetch';
 
 import { socialProviders } from '~/src/socialProviders.ts';
@@ -27,7 +27,7 @@ watchEffect(async () => {
 
     setToken(token.value);
 
-    const importedPublicKey = await importPKCS8(runtimeConfig.public.publicKey, 'RS256');
+    const importedPublicKey = await importSPKI(runtimeConfig.public.publicKey, 'RS256');
 
     const result = await jwtVerify<User>(token.value, importedPublicKey, {
         algorithms: ['RS256'],

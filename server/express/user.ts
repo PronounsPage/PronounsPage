@@ -267,7 +267,7 @@ export const issueAuthentication = async (
         };
     }
 
-    return jwt.sign(userAuthentication satisfies User);
+    return await jwt.sign(userAuthentication satisfies User);
 };
 
 const validateHasMxRecords = async (domain: string): Promise<boolean> => {
@@ -522,7 +522,7 @@ router.post('/user/init', handleErrorAsync(async (req, res) => {
     }
 
     return res.json({
-        token: jwt.sign(
+        token: await jwt.sign(
             {
                 ...payload,
                 email: isEmail ? payload.email : null,

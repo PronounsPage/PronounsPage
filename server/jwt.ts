@@ -21,6 +21,7 @@ class Jwt {
 
     async sign(payload: JWTPayload, expiresIn = '365d'): Promise<string> {
         return await new SignJWT(payload)
+            .setProtectedHeader({ alg: 'RS256' })
             .setExpirationTime(expiresIn)
             .setAudience(process.env.ALL_LOCALES_URLS!.split(','))
             .setIssuer(process.env.BASE_URL!)
