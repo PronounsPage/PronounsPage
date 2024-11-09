@@ -349,7 +349,7 @@
                             <li v-for="[k, v] in Object.entries(ProfileVisibility).filter(([_, k]) => Number.isInteger(k))" class="mb-2">
                                 <label class="form-check-label">
                                     <input v-model="formData.visibility" type="radio" :value="v" class="form-check-input">
-                                    <Icon :v="visibilityIcons[v as ProfileVisibility]" class="ms-2 " />
+                                    <Icon v-for="icon in visibilityIcons[v as ProfileVisibility]" :v="icon" class="ms-2 " />
                                     <T>profile.visibility.options.{{ k }}.header</T>
                                     <br>
                                     <small class="text-muted"><T>profile.visibility.options.{{ k }}.description</T></small>
@@ -645,10 +645,10 @@ export default defineComponent({
             birthdateRange: birthdateRange(config),
             ProfileVisibility,
             visibilityIcons: {
-                [ProfileVisibility.Public]: 'globe-africa',
-                [ProfileVisibility.InternalBots]: 'user-robot',
-                [ProfileVisibility.Internal]: 'user-lock',
-            } as Record<ProfileVisibility, string>,
+                [ProfileVisibility.Public]: ['globe-africa'],
+                [ProfileVisibility.InternalBots]: ['user-shield', 'user-robot'],
+                [ProfileVisibility.Internal]: ['user-shield'],
+            } as Record<ProfileVisibility, string[]>,
         };
     },
     data() {

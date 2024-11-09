@@ -908,13 +908,13 @@ profile:
         options:
             Public:
                 header: 'Public'
-                description: 'Anyone with a link can see your card.'
+                description: 'Anyone with a link can see your full card.'
             InternalBots:
                 header: 'Internal + bots'
-                description: 'Only logged in users can see your card on the website, bots and other integrations can fetch your data via the API.'
+                description: 'Only logged in users can see your full card on the website, bots and other integrations can fetch your data via the API.'
             Internal:
                 header: 'Internal'
-                description: 'Only logged in users can see your card.'
+                description: 'Only logged in users can see your full card.'
         always: 'Your username, avatar and pronouns will remain public regardless of the visibility settings.'
         accessDenied: 'This card is only visible to logged in users.'
 

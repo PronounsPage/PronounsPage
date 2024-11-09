@@ -61,7 +61,6 @@ const shoot = async (db: Database, mode: 'light' | 'dark'): Promise<void> => {
         for (const { locale, username } of profiles) {
             const token = jwt.sign(
                 {
-                    id: '01FE1FZW2HCKE2PQY63NY20XJH',
                     username: 'example',
                     email: 'example@pronouns.page',
                     roles: '',
