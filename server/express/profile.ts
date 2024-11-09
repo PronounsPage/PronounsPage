@@ -17,6 +17,7 @@ import { birthdateRange, formatDate, parseDate } from '../../src/birthdate.ts';
 import { handleErrorAsync, now, isValidLink } from '../../src/helpers.ts';
 import { normaliseUrl } from '../../src/links.ts';
 import type { Opinion } from '../../src/opinions.ts';
+import { ProfileVisibility, applyProfileVisibilityRules } from '../../src/profile.ts';
 import type {
     LinkMetadata,
     OpinionFormValue,
@@ -75,6 +76,7 @@ interface ProfileRow {
     events: string | null;
     customEvents: string | null;
     lastUpdate: string | null;
+    visibility: ProfileVisibility;
 }
 
 interface UserConnectionRow {
@@ -360,6 +362,8 @@ const fetchProfiles = async (
                     return { icon: 'user', ...customEvent };
                 });
             }),
+            visibility: profile.visibility,
+            access: true,
             lastUpdate: propv('lastUpdate', () => profile.lastUpdate),
         };
         p[profile.locale] = profile_obj;
@@ -502,6 +506,10 @@ const fetchProfilesRoute = async (req: Request, res: Response, user: any): Promi
         }
     }
 
+    for (const [locale, profile] of Object.entries(profiles)) {
+        profiles[locale] = applyProfileVisibilityRules(req.user, profile as Partial<Profile>, true);
+    }
+
     return res.json({
         ...user,
         profiles,
@@ -619,13 +627,14 @@ const cleanupOpinions = (opinions: OpinionFormValue[]) => {
 };
 
 type SaveProfile = Omit<Profile, 'linksMetadata' | 'verifiedLinks' | 'footerAreas' | 'credentials' |
-'card' | 'cardDark' | 'circle' | 'markdown' | 'events' | 'customEvents' | 'lastUpdate' | 'id'>
+'card' | 'cardDark' | 'circle' | 'markdown' | 'events' | 'customEvents' | 'lastUpdate' | 'id' | 'access'>
 & Partial<Pick<Profile, 'markdown' | 'events' | 'customEvents'>>
 & Pick<ProfileRow, 'footerAreas' | 'credentials'>;
 
 const saveProfile = async (req: Request, locale: string, {
     opinions, names, pronouns, description, birthday, timezone, links, flags, customFlags, words, sensitive,
     teamName, footerName, footerAreas, credentials, credentialsLevel, credentialsName,
+    visibility,
     markdown = false, events = [], customEvents = [],
 }: SaveProfile) => {
     // TODO just make it a transaction...
@@ -655,6 +664,7 @@ const saveProfile = async (req: Request, locale: string, {
                 credentials = ${req.isGranted() ? credentials || null : null},
                 credentialsLevel = ${req.isGranted() ? credentialsLevel || null : null},
                 credentialsName = ${req.isGranted() ? credentialsName || null : null},
+                visibility = ${visibility},
                 card = NULL,
                 cardDark = NULL,
                 lastUpdate = ${ulid()}
@@ -662,7 +672,7 @@ const saveProfile = async (req: Request, locale: string, {
         `);
     } else {
         profileId = ulid();
-        await req.db.get(SQL`INSERT INTO profiles (id, userId, locale, opinions, names, pronouns, description, birthday, timezone, links, flags, customFlags, words, sensitive, markdown, events, customEvents, active, teamName, footerName, footerAreas, lastUpdate)
+        await req.db.get(SQL`INSERT INTO profiles (id, userId, locale, opinions, names, pronouns, description, birthday, timezone, links, flags, customFlags, words, sensitive, markdown, events, customEvents, active, teamName, footerName, footerAreas, visibility, lastUpdate)
             VALUES (${profileId}, ${req.user!.id}, ${locale},
                     ${JSON.stringify(opinions)},
                     ${JSON.stringify(names)},
@@ -682,6 +692,7 @@ const saveProfile = async (req: Request, locale: string, {
                     ${req.isGranted() ? teamName || null : ''},
                     ${req.isGranted() ? footerName || null : ''},
                     ${req.isGranted() ? footerAreas || null : ''},
+                    ${visibility},
                     ${ulid()}
         )`);
     }
@@ -720,7 +731,8 @@ router.post('/profile/save', handleErrorAsync(async (req, res) => {
         profile.words.filter((c) => c.values.length > 64).length > 0 ||
         profile.sensitive.length > 16 ||
         profile.events.length > 100 ||
-        profile.customEvents.length > 100
+        profile.customEvents.length > 100 ||
+        !Object.values(ProfileVisibility).includes(profile.visibility)
     ) {
         await auditLog(req, 'profile/form_validation_failed', { ...req.body });
         return res.status(400).json({ error: 'crud.validation.genericForm' });
@@ -789,6 +801,7 @@ router.post('/profile/save', handleErrorAsync(async (req, res) => {
         credentials: (profile.credentials || []).join('|'),
         credentialsLevel: profile.credentialsLevel,
         credentialsName: profile.credentialsName,
+        visibility: profile.visibility,
     });
 
     await req.db.get(SQL`DELETE FROM user_connections WHERE from_profileId = ${profileId}`);
@@ -873,6 +886,13 @@ router.post('/profile/save', handleErrorAsync(async (req, res) => {
     if ((profile.propagate || []).includes('events')) {
         await req.db.get(SQL`UPDATE profiles
             SET events = ${JSON.stringify(events)}
+            WHERE userId = ${req.user.id};
+        `);
+    }
+
+    if ((profile.propagate || []).includes('visibility')) {
+        await req.db.get(SQL`UPDATE profiles
+            SET visibility = ${profile.visibility}
             WHERE userId = ${req.user.id};
         `);
     }
@@ -1011,7 +1031,7 @@ interface ProfileExportData {
 }
 
 type ProfileExportProfile = Omit<Profile, 'linksMetadata' | 'verifiedLinks' | 'footerAreas' | 'credentials' |
-'card' | 'cardDark' | 'circle' | 'lastUpdate' | 'id'>
+'card' | 'cardDark' | 'circle' | 'lastUpdate' | 'id' | 'access'>
 & Pick<ProfileRow, 'footerAreas' | 'credentials'>;
 
 router.get('/profile/export', handleErrorAsync(async (req: Request, res: Response) => {
@@ -1043,6 +1063,7 @@ router.get('/profile/export', handleErrorAsync(async (req: Request, res: Respons
             markdown: !!profile.markdown,
             events: JSON.parse(profile.events || '[]'),
             customEvents: JSON.parse(profile.customEvents || '[]'),
+            visibility: profile.visibility,
         };
 
         for (const customFlag of exportProfile.customFlags) {

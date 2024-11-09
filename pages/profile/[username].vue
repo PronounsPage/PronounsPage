@@ -16,7 +16,7 @@
         <AdPlaceholder :phkey="['header', null]" />
 
         <div class="position-relative">
-            <div v-if="profile.sensitive.length && !contentWarningDismissed" class="content-warning text-center">
+            <div v-if="profile.sensitive && profile.sensitive.length && !contentWarningDismissed" class="content-warning text-center">
                 <ContentWarning
                     :warnings="profile.sensitive"
                     @dismiss="contentWarningDismissed = true"
@@ -37,7 +37,7 @@
                 </template>
             </ClientOnly> -->
 
-            <div v-if="profile.sensitive.length && contentWarningDismissed" class="text-center">
+            <div v-if="profile.sensitive && profile.sensitive.length && contentWarningDismissed" class="text-center">
                 <ContentWarning
                     :warnings="profile.sensitive"
                     dismissed
@@ -294,6 +294,7 @@ import { longtimeCookieSetting } from '~/src/cookieSettings.ts';
 import { buildFlags } from '~/src/flags.ts';
 import { sleep } from '~/src/helpers.ts';
 import opinions from '~/src/opinions.ts';
+import { applyProfileVisibilityRules } from '~/src/profile.ts';
 
 export default defineComponent({
     async setup() {
@@ -306,7 +307,7 @@ export default defineComponent({
             },
         });
 
-        const { $translator: translator, $translateForPronoun: translateForPronoun } = useNuxtApp();
+        const { $translator: translator, $translateForPronoun: translateForPronoun, $user: visitor } = useNuxtApp();
         const route = useRoute();
         const config = useConfig();
 
@@ -317,7 +318,7 @@ export default defineComponent({
         const profile = computed(() => {
             for (const locale in (user.data.value ?? {}).profiles) {
                 if (locale === config.locale) {
-                    return user.data.value.profiles[locale];
+                    return applyProfileVisibilityRules(visitor(), user.data.value.profiles[locale], false);
                 }
             }
 
@@ -348,7 +349,7 @@ export default defineComponent({
             description: computed(() => profile.value ? profile.value.description : null),
             banner: `api/banner/@${username.value}.png`,
             noindex: true,
-            keywords: computed(() => profile.value
+            keywords: computed(() => profile.value && profile.value.flags
                 ? profile.value.flags.map((flag) => translateForPronoun(flags[flag].display, mainPronoun.value))
                 : undefined),
         }, translator);

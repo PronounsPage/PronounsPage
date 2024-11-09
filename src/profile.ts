@@ -1,5 +1,6 @@
 import type { CustomEvent } from './calendar/helpers.ts';
 import type { Opinion } from './opinions.ts';
+import type { User } from './user.ts';
 
 export interface Profile {
     id: string;
@@ -32,6 +33,8 @@ export interface Profile {
     markdown: boolean;
     events: string[];
     customEvents: CustomEvent[];
+    visibility: ProfileVisibility;
+    access: boolean;
     /**
      * @format ulid
      */
@@ -88,7 +91,7 @@ export interface ProfileV1 extends Omit<Profile, 'names' | 'pronouns' | 'words' 
 }
 
 export interface SaveProfilePayload extends Omit<Profile, 'linksMetadata' | 'verifiedLinks' | 'opinions' |
-    'card' | 'cardDark' | 'lastUpdate' | 'id'> {
+    'card' | 'cardDark' | 'lastUpdate' | 'id' | 'access'> {
     username: string;
     opinions: OpinionFormValue[];
     propagate: string[];
@@ -101,3 +104,40 @@ export interface OpinionFormValue {
     colour: string;
     style: string;
 }
+
+export enum ProfileVisibility {
+    Public = 0,
+    InternalBots = 1,
+    Internal = 2,
+}
+
+const denyAccessToProfile = (profile: Partial<Profile>): Partial<Profile> => {
+    return Object.fromEntries(Object.entries(profile).map(([key, value]) => {
+        if (key === 'access') {
+            return ['access', false];
+        }
+        if (['opinions', 'pronouns', 'visibility'].includes(key)) {
+            return [key, value];
+        }
+        return [key, undefined];
+    }));
+};
+
+export const applyProfileVisibilityRules = (visitor: User | null, profile: Partial<Profile>, allowBots: boolean): Partial<Profile> => {
+    if (visitor) {
+        return profile;
+    }
+
+    switch (profile.visibility) {
+        case ProfileVisibility.Internal:
+            return denyAccessToProfile(profile);
+        case ProfileVisibility.InternalBots:
+            return allowBots
+                ? profile
+                : denyAccessToProfile(profile);
+        case ProfileVisibility.Public:
+            return profile;
+        default:
+            throw new Error(`Unknown visibility value: ${profile.visibility}`);
+    }
+};

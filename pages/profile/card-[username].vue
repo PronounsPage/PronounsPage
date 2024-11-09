@@ -38,7 +38,11 @@ export default defineComponent({
             banner: `api/banner/@${username}.png`,
         }, translator);
 
-        const { data: user } = await useFetch<any>(`/api/profile/get/${encodeURIComponent(username)}?version=2&lprops[${config.locale}]=all`);
+        const { data: user } = await useFetch<any>(`/api/profile/get/${encodeURIComponent(username)}?version=2&lprops[${config.locale}]=all`, {
+            headers: {
+                authorization: `Bearer ${route.query.token}`,
+            },
+        });
 
         return {
             config,

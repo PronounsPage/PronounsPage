@@ -13,11 +13,14 @@ import dbConnection from './db.ts';
 import type { Database } from './db.ts';
 import isHighLoadTime from './overload.js';
 
+import jwt from '~/server/jwt.ts';
+
 const s3 = new S3(awsConfig);
 
 const urlBases: Record<string, string> = {};
 for (const { code, url } of allLocales) {
-    urlBases[code] = `${url}/card/@`; // 'http://localhost:3000/card/@'
+    // urlBases[code] = `http://localhost:3000/card/@`;
+    urlBases[code] = `${url}/card/@`;
 }
 const domainLocaleMap: Record<string, string> = {};
 for (const { code, url } of allLocales) {
@@ -50,15 +53,30 @@ const shoot = async (db: Database, mode: 'light' | 'dark'): Promise<void> => {
             darkMode: mode === 'dark',
             delay: 3,
             scale: 1.5,
+            // launchOptions: {
+            //     executablePath: '/opt/homebrew/bin/chromium',
+            // },
         });
 
         for (const { locale, username } of profiles) {
-            console.log(`Shooting @${username} (${locale}, ${mode})`);
-            pr.src(urlBases[locale] + username, ['1024x300']);
+            const token = jwt.sign(
+                {
+                    username: 'example',
+                    email: 'example@pronouns.page',
+                    roles: '',
+                    avatarSource: '',
+                    bannedReason: null,
+                    mfa: false,
+                    authenticated: true,
+                },
+                '15m',
+            );
+
+            pr.src(`${urlBases[locale] + username}?token=${encodeURIComponent(token)}`, ['1024x300']);
         }
 
         for (const buffer of await pr.run()) {
-            const [, domain, username] = buffer.filename.match(/(.*)!card!@(.*)-1024x300\.png/)!;
+            const [, domain, username] = buffer.filename.match(/(.*)!card!@(.*)!token=.*-1024x300\.png/)!;
             const locale = domainLocaleMap[domain];
             results[`${locale}/${username.replace(/[^A-Za-z0-9.-]/g, '_')}`] = buffer;
         }
