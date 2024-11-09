@@ -1747,19 +1747,19 @@ profile:
     creation: 'Wizytówka stworzona'
     lastUpdate: 'Ostatnia modyfikacja wizytówki'
     visibility:
-      header: 'Widoczność profilu'
-      options:
-        Public:
-          header: 'Publiczny'
-          description: 'Każda osoba znająca link może zobaczyć Twoją pełną wizytówkę.'
-        InternalBots:
-          header: 'Wewnętrzny + boty'
-          description: 'Tylko zalogowane osoby mogą zobaczyć Twoją pełną wizytówkę na stronie, ale boty i inne integracje mogą pobrać dane przez API.'
-        Internal:
-          header: 'Wewnętrzny'
-          description: 'Tylko zalogowane osoby mogą zobaczyć Twoją pełną wizytówkę.'
-      always: 'Twoja nazwa użytkownicza, awatar i zaimki pozostaną widoczne niezależnie od ustawień widoczności.'
-      accessDenied: 'Ta wizytówka jest widoczna wyłącznie dla zalogowanych osób.'
+        header: 'Widoczność profilu'
+        options:
+            Public:
+                header: 'Publiczny'
+                description: 'Każda osoba znająca link może zobaczyć Twoją pełną wizytówkę.'
+            InternalBots:
+                header: 'Wewnętrzny + boty'
+                description: 'Tylko zalogowane osoby mogą zobaczyć Twoją pełną wizytówkę na stronie, ale boty i inne integracje mogą pobrać dane przez API.'
+            Internal:
+               header: 'Wewnętrzny'
+               description: 'Tylko zalogowane osoby mogą zobaczyć Twoją pełną wizytówkę.'
+        always: 'Twoja nazwa użytkownicza, awatar i zaimki pozostaną widoczne niezależnie od ustawień widoczności.'
+        accessDenied: 'Ta wizytówka jest widoczna wyłącznie dla zalogowanych osób.'
 
 pronunciation:
     play: 'Odtwórz dźwięk'
