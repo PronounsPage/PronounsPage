@@ -704,6 +704,10 @@ router.get('/user/social-redirect/:provider/:locale', handleErrorAsync(async (re
     return res.redirect(`/api/connect/${req.params.provider}?${new URLSearchParams(searchParams)}`);
 }));
 
+// TODO remove export after deployment migration
+export const normaliseExternalId = (id: string): string => id.replace(/@/g, '_').replace(/^https?:\/\//, '')
+    .replace(new RegExp('/', 'g'), '_');
+
 // happens on home
 router.get('/user/social/:provider', handleErrorAsync(async (req, res) => {
     if (!req.session.grant || !req.session.grant.response ||
@@ -735,7 +739,7 @@ router.get('/user/social/:provider', handleErrorAsync(async (req, res) => {
         : req.user;
 
     const dbUser = await fetchOrCreateUser(req.db, user || {
-        email: payload.email || `${payload.id}@${req.params.provider}.oauth`,
+        email: payload.email || `${normaliseExternalId(payload.id)}@${req.params.provider}.oauth`,
         name: payload.name,
     }, req.params.provider);
 

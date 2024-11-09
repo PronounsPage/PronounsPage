@@ -48,7 +48,7 @@
             <template #general>
                 <div class="card mb-3">
                     <div class="card-body d-flex flex-column flex-md-row">
-                        <div class="mx-2 text-center">
+                        <div class="mx-2 text-center" style="min-width: 200px">
                             <p v-if="$isGranted('panel') || $isGranted('users') || $isGranted('community')">
                                 <nuxt-link to="/admin" class="badge bg-primary text-white">
                                     <Icon v="collective-logo.svg" class="inverted" />
@@ -125,6 +125,8 @@
                             </form>
 
                             <hr>
+
+                            <Alert v-if="$user() && $user()!.email.endsWith('.oauth')" type="warning" message="user.emailMissing" />
 
                             <form :inert="savingEmail" @submit.prevent="changeEmail">
                                 <h3 class="h6">

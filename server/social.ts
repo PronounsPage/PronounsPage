@@ -108,7 +108,7 @@ if (enableApple) {
 
 interface SocialProfile {
     id: string;
-    email: string;
+    email: string | null;
     name: string;
     username?: string;
     avatar?: string;
@@ -168,8 +168,7 @@ export const handlers: Record<string, (r: GrantResponse) => SocialProfile> = {
         const acct = `${r.profile.username}@${instance}`;
         return {
             id: acct,
-            // very possibly not really operated by the user
-            email: acct,
+            email: null,
             name: acct,
             avatar: r.profile.avatar,
             access_token: r.access_token,
@@ -179,7 +178,7 @@ export const handlers: Record<string, (r: GrantResponse) => SocialProfile> = {
     indieauth(r: GrantResponse): SocialProfile {
         return {
             id: r.profile.me,
-            email: `indieauth@${r.profile.domain}`,
+            email: null,
             name: r.profile.domain,
             instance: (r as { instance: string }).instance,
         };
