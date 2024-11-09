@@ -32,7 +32,7 @@ const buildExample = (e: PronounExamplesData): Example => new Example(
 
 const requestExamples = (r: string[] | undefined): PronounExamplesData[] => {
     if (!r || !r.length) {
-        return loadTsv('pronouns/examples');
+        return loadTsv(`${rootDir}/data/pronouns/examples.tsv`);
     }
 
     return buildList(function* () {
@@ -62,17 +62,15 @@ const modifyPronoun = (pronoun: Pronoun, examples: string[] | undefined) => {
 const router = Router();
 
 router.get('/pronouns', handleErrorAsync(async (req, res) => {
-    const pronouns: Record<string, Pronoun> = {};
+    const modifiedPronouns: Record<string, Pronoun> = {};
     for (const [name, pronoun] of Object.entries(pronouns)) {
         if (pronoun.hidden) {
             continue;
         }
-        pronouns[name] = pronoun;
+        modifiedPronouns[name] = pronoun.clone();
+        modifyPronoun(modifiedPronouns[name], req.query.examples as string[] | undefined);
     }
-    for (const pronoun of Object.values(pronouns)) {
-        modifyPronoun(pronoun, req.query.examples as string[] | undefined);
-    }
-    return res.json(pronouns);
+    return res.json(modifiedPronouns);
 }));
 
 router.get('/pronouns/:pronoun*', handleErrorAsync(async (req, res) => {
