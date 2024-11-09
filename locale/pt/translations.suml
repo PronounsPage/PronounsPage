@@ -1015,7 +1015,7 @@ ban:
     appeal: >
         Fazer moderação é complexo e delicado; ela é feita por voluntáries que nem sempre concordam entre si ou estão
         cientes acerca de determinados problemas. Se você acredita que sua conta não violou os nossos {/termos=Termos de
-        Serviço}, entre em contato conosco em {mailto:contact@pronouns.page=contact@pronouns.page} e poderemos reavaliar
+        Serviço}, entre em contato conosco em {mailto:moderation@pronouns.page=moderation@pronouns.page} e poderemos reavaliar
         o seu caso.
     appealEmail: >
         Fazer moderação é complexo e delicado; ela é feita por voluntáries que nem sempre concordam entre si ou estão

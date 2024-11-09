@@ -3,6 +3,7 @@ import type { Opinion } from './opinions.ts';
 import type { User } from './user.ts';
 
 export interface Profile {
+    id: string;
     names: NameOpinion[];
     pronouns: ValueOpinion[];
     description: string;
@@ -90,7 +91,7 @@ export interface ProfileV1 extends Omit<Profile, 'names' | 'pronouns' | 'words' 
 }
 
 export interface SaveProfilePayload extends Omit<Profile, 'linksMetadata' | 'verifiedLinks' | 'opinions' |
-    'card' | 'cardDark' | 'lastUpdate' | 'access'> {
+    'card' | 'cardDark' | 'lastUpdate' | 'id' | 'access'> {
     username: string;
     opinions: OpinionFormValue[];
     propagate: string[];

@@ -327,6 +327,7 @@ const fetchProfiles = async (
         }) ?? {};
 
         const profile_obj: Partial<Profile> = {
+            id: propv('id', () => profile.id),
             opinions: propv('opinions', () => JSON.parse(profile.opinions)),
             names: propv('names', () => {
                 return JSON.parse(profile.names).map((name: ValueOpinion) => {
@@ -626,7 +627,7 @@ const cleanupOpinions = (opinions: OpinionFormValue[]) => {
 };
 
 type SaveProfile = Omit<Profile, 'linksMetadata' | 'verifiedLinks' | 'footerAreas' | 'credentials' |
-'card' | 'cardDark' | 'circle' | 'markdown' | 'events' | 'customEvents' | 'lastUpdate' | 'access'>
+'card' | 'cardDark' | 'circle' | 'markdown' | 'events' | 'customEvents' | 'lastUpdate' | 'id' | 'access'>
 & Partial<Pick<Profile, 'markdown' | 'events' | 'customEvents'>>
 & Pick<ProfileRow, 'footerAreas' | 'credentials'>;
 
@@ -1030,7 +1031,7 @@ interface ProfileExportData {
 }
 
 type ProfileExportProfile = Omit<Profile, 'linksMetadata' | 'verifiedLinks' | 'footerAreas' | 'credentials' |
-'card' | 'cardDark' | 'circle' | 'lastUpdate' | 'access'>
+'card' | 'cardDark' | 'circle' | 'lastUpdate' | 'id' | 'access'>
 & Pick<ProfileRow, 'footerAreas' | 'credentials'>;
 
 router.get('/profile/export', handleErrorAsync(async (req: Request, res: Response) => {

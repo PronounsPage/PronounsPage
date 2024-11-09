@@ -24,8 +24,8 @@ defineExpose({
 </script>
 
 <template>
-    <section class="sticky-top pt-md-2">
-        <div class="input-group bg-white">
+    <section class="sticky-top bg-white rounded">
+        <div class="input-group">
             <span class="input-group-text">
                 <Icon v="filter" />
             </span>
@@ -48,14 +48,17 @@ defineExpose({
                 <T>nouns.submit.action</T>
             </button>
         </div>
-        <div v-if="categories && categories.length > 0" class="btn-group d-flex flex-wrap flex-md-nowrap pt-1 bg-white">
+        <div
+            v-if="categories && categories.length > 0"
+            class="d-flex flex-wrap mt-1 border border-primary rounded overflow-hidden"
+        >
             <button
                 v-for="category of [allCategory, ...categories]"
                 :key="category.text"
                 :class="[
-                    'btn btn-sm',
+                    'btn btn-sm btn-wrapped',
                     filterCategory === category.key ? 'btn-primary' : 'btn-outline-primary',
-                    'd-flex justify-content-center align-items-center gap-1',
+                    'flex-grow-1 d-flex justify-content-center align-items-center gap-1 rounded-0',
                 ]"
                 @click="filterCategory = category.key"
             >
@@ -65,3 +68,12 @@ defineExpose({
         </div>
     </section>
 </template>
+
+<style lang="scss" scoped>
+.btn-wrapped {
+    margin-block-start: calc(-1 * var(--bs-btn-border-width));
+    margin-inline-start: calc(-1 * var(--bs-btn-border-width));
+    border-block-end: none;
+    border-inline-end: none;
+}
+</style>

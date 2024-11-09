@@ -1276,7 +1276,7 @@ ban:
     appeal: >
         Moderasyon karmaşık ve hassas bir konudur. Her zaman birbirleriyle aynı fikirde olmayabilecek veya
         bazı sorunların farkında olmayabilecek gönüllüler tarafından yapılmaktadır. Hesabınızın {/koşullar=Hizmet Şartlarımızı} ihlal etmediğini düşünüyorsanız
-        lütfen {mailto:contact@pronouns.page=contact@pronouns.page} adresinden bizimle iletişime geçin ve daha büyük bir grupla tekrar gözden geçirebiliriz.
+        lütfen {mailto:moderation@pronouns.page=moderation@pronouns.page} adresinden bizimle iletişime geçin ve daha büyük bir grupla tekrar gözden geçirebiliriz.
     appealEmail: >
         Moderasyon karmaşık ve hassas bir konudur. Her zaman birbirleriyle aynı fikirde olmayabilecek veya bazı sorunların farkında olmayabilecek
         gönüllüler tarafından yapılmaktadır. Hesabınızın Hizmet Şartlarımızı ihlal etmediğini düşünüyorsanız lütfen bu e-postaya yanıt verin ve

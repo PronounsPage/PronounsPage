@@ -260,7 +260,6 @@ export class NepaliEvent extends Event {
             for (let nDay = 1; nDay <= daysInMonth; nDay++) {
                 const { gy, gm, gd } = nepali.toGregorian(gYear + possibleYearOffset, nMonth, nDay);
                 if (gy === gYear) {
-                    console.log(new NepaliDay(gy, gm, gd, null, gYear + possibleYearOffset, nMonth, nDay));
                     yield new NepaliDay(gy, gm, gd, null, gYear + possibleYearOffset, nMonth, nDay);
                 }
             }

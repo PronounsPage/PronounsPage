@@ -17,6 +17,6 @@ export const buildCalendar = (baseUrl: string) => {
         [...internationalEvents, ...localEvents], // TODO , ...namedays
         baseUrl,
         2021,
-        2024,
+        2025,
     );
 };

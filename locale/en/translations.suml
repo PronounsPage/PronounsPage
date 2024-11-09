@@ -1104,6 +1104,7 @@ profile:
                 invalidDate: 'Provided date is not valid'
         publicEvents:
             header: 'Events from the Queer Calendar'
+    creation: 'Card created'
     lastUpdate: 'Card last updated'
     visibility:
         header: 'Visibility'
@@ -1425,7 +1426,7 @@ ban:
     appeal: >
         Moderation is a complex and delicate subject. It's being done by volunteers who might not always agree with each other
         or be aware of some issues. If you think your account didn't breach our {/terms=Terms of Service},
-        please contact us at {mailto:contact@pronouns.page=contact@pronouns.page} and we might get another look in a bigger group.
+        please contact us at {mailto:moderation@pronouns.page=moderation@pronouns.page} and we might get another look in a bigger group.
     appealEmail: >
         Moderation is a complex and delicate subject. It's being done by volunteers who might not always agree with each other
         or be aware of some issues. If you think your account didn't breach our Terms of Service,

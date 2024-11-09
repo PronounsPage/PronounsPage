@@ -170,15 +170,6 @@ export default defineComponent({
     @import "assets/variables";
     @import "~avris-sorter/dist/Sorter.min.css";
 
-    @include media-breakpoint-up('lg', $grid-breakpoints) {
-        .body {
-            margin-top: $header-margin;
-        }
-        .sticky-top {
-            top: $header-height - 1px;
-        }
-    }
-
     .vh {
         min-height: calc(100vh - #{$header-height});
     }

@@ -197,10 +197,16 @@
 
             <section>
                 <OpinionLegend :custom="profile.opinions" :used="usedOpinions" />
-                <p v-if="!isStatic && profile.lastUpdate" class="text-muted small text-center">
-                    <T>profile.lastUpdate</T><T>quotation.colon</T>
-                    {{ $date($ulidTime(profile.lastUpdate)) }}
-                </p>
+                <ul v-if="!isStatic" class="list-inline text-muted small text-center">
+                    <li v-if="profile.id" class="list-inline-item">
+                        <T>profile.creation</T><T>quotation.colon</T>
+                        {{ $date($ulidTime(profile.id)) }}
+                    </li>
+                    <li v-if="profile.lastUpdate" class="list-inline-item">
+                        <T>profile.lastUpdate</T><T>quotation.colon</T>
+                        {{ $date($ulidTime(profile.lastUpdate)) }}
+                    </li>
+                </ul>
             </section>
         </template>
         <section v-else class="py-5">
