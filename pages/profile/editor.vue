@@ -400,7 +400,7 @@ import type { Translator } from '~/src/translator.ts';
 import { useMainStore } from '~/store/index.ts';
 
 interface ProfileFormData extends Omit<Profile, 'birthday' | 'linksMetadata' | 'verifiedLinks' | 'opinions' |
-    'card' | 'cardDark' | 'lastUpdate'> {
+    'card' | 'cardDark' | 'lastUpdate' | 'id'> {
     birthday: Date | null;
     opinions: OpinionFormValue[];
 }
