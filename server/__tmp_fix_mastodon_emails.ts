@@ -19,7 +19,7 @@ const fix = async (): Promise<void> => {
     `));
 
     const changes = {} as Record<string, string>;
-    // @ts-ignore
+    // @ts-expect-error ugh, whatever
     for (const { id, email, type, payload } of data) {
         let payloadId;
         try {
