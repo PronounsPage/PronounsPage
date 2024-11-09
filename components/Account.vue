@@ -189,7 +189,7 @@
                         <T>user.logoutAll</T>
                     </a>
 
-                    <a href="#" class="btn btn-outline-danger" @click.prevent="deleteAccount">
+                    <a v-if="user.username !== 'example'" href="#" class="btn btn-outline-danger" @click.prevent="deleteAccount">
                         <Icon v="trash-alt" />
                         <T :params="{ username: user.username }">user.deleteAccount</T>
                     </a>

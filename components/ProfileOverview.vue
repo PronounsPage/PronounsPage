@@ -12,10 +12,12 @@
                 <Icon v="edit" />
                 <T>profile.edit</T>
             </LocaleLink>
-            <Spinner v-if="deleting" />
-            <a v-else href="#" class="btn btn-outline-danger" :aria-label="$t('profile.delete')" @click.prevent="removeProfile(locale)">
-                <Icon v="trash-alt" />
-            </a>
+            <template v-if="username !== 'example'">
+                <Spinner v-if="deleting" />
+                <a v-else href="#" class="btn btn-outline-danger" :aria-label="$t('profile.delete')" @click.prevent="removeProfile(locale)">
+                    <Icon v="trash-alt" />
+                </a>
+            </template>
         </div>
         <LocaleLink v-else :locale="locale" link="/editor" class="btn btn-light border">
             <Icon v="plus-circle" />
