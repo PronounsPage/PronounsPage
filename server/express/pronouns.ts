@@ -51,26 +51,31 @@ const addExamples = (pronoun: Pronoun, examples: PronounExamplesData[]): string[
     });
 };
 
-const modifyPronoun = (pronoun: Pronoun, examples: string[] | undefined) => {
-    const modifiedPronoun: any = pronoun;
-    modifiedPronoun.examples = addExamples(pronoun, requestExamples(examples));
-    modifiedPronoun.name = pronoun.name();
-    delete modifiedPronoun.config;
-    delete modifiedPronoun.hidden;
+interface PublicPronoun extends Omit<Pronoun, 'config' | 'hidden' | 'name'> {
+    examples: string[];
+    name: string;
+}
+
+const makePublicPronoun = (pronoun: Pronoun, examples: string[] | undefined): PublicPronoun => {
+    const publicPronoun: any = pronoun.clone();
+    publicPronoun.examples = addExamples(pronoun, requestExamples(examples));
+    publicPronoun.name = pronoun.name();
+    delete publicPronoun.config;
+    delete publicPronoun.hidden;
+    return publicPronoun;
 };
 
 const router = Router();
 
 router.get('/pronouns', handleErrorAsync(async (req, res) => {
-    const modifiedPronouns: Record<string, Pronoun> = {};
+    const publicPronouns: Record<string, Pronoun> = {};
     for (const [name, pronoun] of Object.entries(pronouns)) {
         if (pronoun.hidden) {
             continue;
         }
-        modifiedPronouns[name] = pronoun.clone();
-        modifyPronoun(modifiedPronouns[name], req.query.examples as string[] | undefined);
+        publicPronouns[name] = makePublicPronoun(pronoun, req.query.examples as string[] | undefined);
     }
-    return res.json(modifiedPronouns);
+    return res.json(publicPronouns);
 }));
 
 router.get('/pronouns/:pronoun*', handleErrorAsync(async (req, res) => {
@@ -80,10 +85,10 @@ router.get('/pronouns/:pronoun*', handleErrorAsync(async (req, res) => {
         global.config,
         translator,
     );
-    if (pronoun) {
-        modifyPronoun(pronoun, req.query.examples as string[] | undefined);
+    if (!pronoun) {
+        return res.status(404).json({ error: 'Not found' });
     }
-    return res.json(pronoun);
+    return res.json(makePublicPronoun(pronoun, req.query.examples as string[] | undefined));
 }));
 
 router.get('/pronouns-name/:pronoun*', handleErrorAsync(async (req, res) => {
