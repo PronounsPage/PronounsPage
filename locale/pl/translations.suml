@@ -55,6 +55,7 @@ home:
         base: 'Na podstawie'
         alt: 'Możesz tu również wpisać formy wymienne w każdym polu z osobna, np. <code>jego&jej</code> = „jego” lub „jej”.'
         pronunciation: 'Możesz tu również podać wymowę używając pionowej kreski i IPA, np. <code>onø|ˈɔ̃nø</code> = „onø” z wymową /ˈɔ̃nø/.'
+        compressedAlternative: 'Użyj alternatywnego, skondensowanego formatowania'
     whatisit: 'O co chodzi w tej stronie?'
     mission:
         header: 'Nasza misja'
@@ -114,6 +115,8 @@ pronouns:
     emoji:
         button: 'Wygeneruj link z emoji'
         base: 'Emoji (pamiętaj włączyć klawiaturę emoji na swoim urządzeniu)'
+    example:
+        shuffle: 'Pokaż inny przykład'
 
 sources:
     header: 'Teksty kultury'
@@ -319,6 +322,8 @@ nouns:
     template:
         header: 'Użyj szablonu'
         root: 'Rdzeń rzeczownika'
+        apply: 'Zastosuj szablon'
+        overwrite: 'Czy na pewno chcesz zastosować ten szablon? Nadpisze to obecne dane w formularzu.'
 
     masculine: 'maskulatyw'
     masculineShort: 'mask.'
@@ -1233,6 +1238,10 @@ links:
                         (np. poprzez strony zatrudniających je instytucji) lub po prostu poproszenie o pomoc znajomych osób akademickich
                         – być może ktoś będzie w stanie podzielić się skanem lub fizyczną kopią danej pracy.
 
+
+    blogFeed: 'RSS'
+    blogReact: 'Zostaw reakcję'
+
 people:
     header: 'Znane osoby'
     headerLong: 'Zaimki znanych osób'
@@ -1452,6 +1461,11 @@ user:
             Ten dostawca uwierzytelniania nie jest godny zaufania.
             <a href="%link%" target="_blank" rel="noopener">Więcej szczegółów pod tym linkiem</a>.
             Mocno polecamy włączenie innej metody uwierzytelniania.
+        broken: 'Popsute 😢'
+        brokenNotice: >
+            Mamy problemy techniczne z tym sposobem uwierzytelniania… Jeśli w Twoim przypadku ona nie działa, spróbuj
+            użyć zamiast niej loginu przez maila (lub innej metody).
+        oauthError: 'Wystąpił błąd podczas uwierzytelniania… Prosimy, spróbuj ponownie lub użyj innej metody.'
     code:
         action: 'Sprawdź'
         invalid: 'Kod nieprawidłowy.'
@@ -1461,6 +1475,9 @@ user:
             action: 'Zmień nazwę'
             invalid: 'Nazwa użytkownicza musi mieć od 4 do 16 znaków i zawierać wyłącznie cyfry, litery, kropkę, myślnik i podłogę.'
             taken: 'Ta nazwa użytkownicza jest zajęta.'
+            nonascii: >
+                Uwaga: jeśli zdecydujesz się na nazwę użytkownicza zawierającą znaki spoza standardu ASCII, pamiętaj że
+                Twój link może być wyświetlany w mniej przyjazny sposób: “@%encoded%”.
         changeEmail:
             header: 'Adres email'
             action: 'Zmień email'
@@ -1729,6 +1746,9 @@ profile:
         publicEvents:
             header: 'Wydarzenia z Kalendarza Queerowego'
     lastUpdate: 'Ostatnia aktualizacja wizytówki'
+
+pronunciation:
+    play: 'Odtwórz dźwięk'
 
 census:
     header: 'Spis'
@@ -2071,6 +2091,19 @@ ban:
     header: 'Twoje konto jest zablokowane. Twoje profile nie są widoczne publicznie.'
     banned: 'Konto nieaktywne'
     termsIntro: 'Zgodnie z naszym {/regulamin=Regulaminem}'
+    confirmUnban: >
+        Czy na pewno chcesz usunąć (propozycję) bana dla @%username%? Pamiętaj, że może być warto przedyskutować
+        przypadek na Discordzie
+    appeal: >
+        Moderacja to skomplikowany i delikatny temat. Zajmują się nim osoby wolontariackie, które niekoniecznie muszą się
+        ze sobą nawzajem zgadzać albo być świadome wszystkich kwestii. Jeśli uważasz, że zawartość Twojego profilu nie
+        łamie naszego {/regulamin=Regulaminu}, prosimy skontaktuj się z nami pod adresem
+        {mailto:moderation@pronouns.page=moderation@pronouns.page}, wtedy możemy się przyjrzeć sprawie w większym gronie.
+    appealEmail: >
+        Moderacja to skomplikowany i delikatny temat. Zajmują się nim osoby wolontariackie, które niekoniecznie muszą się
+        ze sobą nawzajem zgadzać albo być świadome wszystkich kwestii. Jeśli uważasz, że zawartość Twojego profilu nie
+        łamie naszego Regulaminu, prosimy odpowiedz na tę wiadomość, a wtedy możemy się przyjrzeć sprawie w większym
+        gronie.
 
 report:
     action: 'Zgłoś profil'
