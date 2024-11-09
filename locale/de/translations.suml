@@ -718,7 +718,7 @@ profile:
             duplicateIcon: 'Symbol muss eindeutig sein'
             duplicateDescription: 'Beschreibung muss eindeutig sein'
             invalidOpinion: 'Ausgewähltes Symbol wurde ist nicht in der Legende definiert'
-        custom: 'Benutzerdefiniert:'
+        custom: 'benutzerdefiniert:'
     expendableList:
         more: '… und %count% weitere Einträge'
         show: '(klicke hier zum Zeigen)'
@@ -876,7 +876,26 @@ profile:
                 invalidDate: 'Datum ist ungültig'
         publicEvents:
             header: 'Ereignisse aus dem Queeren Kalender'
-    lastUpdate: 'Visitenkarte zuletzt aktualisiert am'
+    creation: 'erstellt'
+    lastUpdate: 'zuletzt aktualisiert'
+    visibility:
+        header: 'Sichtbarkeit'
+        options:
+            Public:
+                header: 'Öffentlich'
+                description: 'Alle, die den Link kennen, können deine vollständige Visitenkarte sehen.'
+            InternalBots:
+                header: 'Intern + Bots'
+                description: >
+                    Nur eingeloggte Benutzer*innen können deine vollständige Visitenkarte sehen,
+                    Bots und andere Integrationen können Daten über die API abrufen.
+            Internal:
+                header: 'Intern'
+                description: 'Nur eingeloggte Benutzer*innen können deine vollständige Visitenkarte sehen.'
+        always: >
+            Dein Username, Avatar und Pronomen sind stets öffentlich einsehbar,
+            unabhängig von den Sichtbarkeitseinstellungen.
+        accessDenied: 'Diese Visitenkarte ist nur für eingeloggte Benutzer*innen sichtbar.'
 
 share: 'Teilen'
 
@@ -923,7 +942,7 @@ footer:
             visitDuration: 'Durchschnittliche Besuchsdauer'
             responseTime: 'Durchschnittliche Antwortszeit'
             uptime: 'Betriebszeit'
-            visitors: 'Einmalige Besucher'
+            visitors: 'Einmalige Besucher*inner'
         month: 'Monat'
         header: 'Statistiken'
         current: 'Nur diese Version'
