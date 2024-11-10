@@ -39,6 +39,9 @@ export default defineNuxtPlugin(async (nuxtApp) => {
             tokenCookie.value = null;
         }
     }
+    watchEffect(() => {
+        console.debug('token cookie is', tokenCookie.value);
+    });
 
     const user = () => store.user;
     const isGranted = (area = '', locale = null): boolean => {

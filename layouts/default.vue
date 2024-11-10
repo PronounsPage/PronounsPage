@@ -102,7 +102,8 @@ export default defineComponent({
                 needsRefresh = true;
                 if (document.hasFocus()) {
                     needsRefresh = false;
-                    window.location.reload();
+                    console.debug('would refresh now');
+                    // window.location.reload();
                 }
             }
         };
