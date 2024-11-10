@@ -75,11 +75,11 @@ export default defineNuxtPlugin(async (nuxtApp) => {
 
         await store.setToken(token);
         if (token) {
+            tokenCookie.value = store.token;
             const account = await parseUserJwt(token, runtimeConfig.public.publicKey, runtimeConfig.public.allLocalesUrls);
             if (account !== null && account.username && account.authenticated) {
                 accounts[account.username] = { token, account };
             }
-            tokenCookie.value = store.token;
         } else {
             tokenCookie.value = null;
         }
