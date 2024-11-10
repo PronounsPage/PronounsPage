@@ -63,7 +63,11 @@ export default {
     methods: {
         async switchAccount(token) {
             await this.$setToken(token);
-            setTimeout(() => window.location.reload(), 300);
+            console.debug('setTimeout', document.cookie);
+            setTimeout(() => {
+                console.debug('would reload', document.cookie);
+                // window.location.reload();
+            }, 300);
         },
         async addAccount() {
             await this.$setToken(null);

@@ -40,7 +40,7 @@ export default defineNuxtPlugin(async (nuxtApp) => {
         }
     }
     watchEffect(() => {
-        console.debug('token cookie is', tokenCookie.value);
+        console.debug('token cookie is', tokenCookie.value, document.cookie);
     });
 
     const user = () => store.user;
