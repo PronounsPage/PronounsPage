@@ -99,17 +99,24 @@ const grammarTables: GrammarTable[] = [
                 },
                 variants: [
                     {
-                        name: 'come “il”',
+                        name: 'seguito da vocale o h muta',
+                        morphemeCells: [
+                            'article_v',
+                            'plural_article_vs',
+                        ],
+                    },
+                    {
+                        name: 'seguito da consonante normale',
                         morphemeCells: [
                             'article',
                             'plural_article',
                         ],
                     },
                     {
-                        name: 'come “lo”',
+                        name: 'seguito da consonante speciale',
                         morphemeCells: [
-                            'article_v',
-                            'plural_article_v',
+                            'article_s',
+                            'plural_article_vs',
                         ],
                     },
                 ],
@@ -121,51 +128,71 @@ const grammarTables: GrammarTable[] = [
                 },
                 variants: [
                     {
-                        name: 'seguito da consonante',
+                        name: 'seguito da vocale o h muta',
+                        morphemeCells: [
+                            'indefinite_article_v',
+                        ],
+                    },
+                    {
+                        name: 'seguito da consonante normale',
                         morphemeCells: [
                             'indefinite_article',
                         ],
                     },
                     {
-                        name: 'seguito da vocale o h muta',
+                        name: 'seguito da consonante speciale',
                         morphemeCells: [
-                            'indefinite_article_v',
+                            'indefinite_article_s',
                         ],
                     },
                 ],
             },
             {
                 header: {
-                    name: 'Preposizione',
-                    short: 'Preposizione',
+                    name: 'Preposizione articolata',
+                    short: 'Preposizione articolata',
                 },
                 variants: [
                     {
-                        name: 'come “del”',
-                        morphemeCells: [
-                            { morpheme: 'articled_preposition', prepend: 'de' },
-                            { morpheme: 'plural_articled_prep', prepend: 'de' },
-                        ],
-                    },
-                    {
-                        name: 'come “dello”',
+                        name: '“di” seguito da vocale o h muta',
                         morphemeCells: [
                             { morpheme: 'articled_preposition_v', prepend: 'de' },
-                            { morpheme: 'plural_articled_prep_v', prepend: 'de' },
+                            { morpheme: 'plural_articled_preposition_v', prepend: 'de' },
                         ],
                     },
                     {
-                        name: 'come “al”',
+                        name: '“di” seguito da consonante normale',
                         morphemeCells: [
-                            { morpheme: 'articled_preposition', prepend: 'a' },
-                            { morpheme: 'plural_articled_prep', prepend: 'a' },
+                            { morpheme: 'articled_preposition', prepend: 'de' },
+                            { morpheme: 'plural_articled_preposition', prepend: 'de' },
                         ],
                     },
                     {
-                        name: 'come “allo”',
+                        name: '“di” seguito da consonante speciale',
+                        morphemeCells: [
+                            { morpheme: 'articled_preposition_s', prepend: 'de' },
+                            { morpheme: 'plural_articled_preposition_s', prepend: 'de' },
+                        ],
+                    },
+                    {
+                        name: '“a” seguito da vocale o h muta',
                         morphemeCells: [
                             { morpheme: 'articled_preposition_v', prepend: 'a' },
-                            { morpheme: 'plural_articled_prep_v', prepend: 'a' },
+                            { morpheme: 'plural_articled_preposition_v', prepend: 'a' },
+                        ],
+                    },
+                    {
+                        name: '“a” seguito da consonante normale',
+                        morphemeCells: [
+                            { morpheme: 'articled_preposition', prepend: 'a' },
+                            { morpheme: 'plural_articled_preposition', prepend: 'a' },
+                        ],
+                    },
+                    {
+                        name: '“a” seguito da consonante speciale',
+                        morphemeCells: [
+                            { morpheme: 'articled_preposition_s', prepend: 'a' },
+                            { morpheme: 'plural_articled_preposition_s', prepend: 'a' },
                         ],
                     },
                 ],
