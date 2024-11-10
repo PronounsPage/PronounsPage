@@ -88,6 +88,7 @@ export default defineNuxtPlugin(async (nuxtApp) => {
         const usernameAfter = store.user?.username;
 
         if (usernameBefore !== usernameAfter) {
+            await nextTick();
             const bc = new BroadcastChannel('account_switch');
             bc.postMessage(usernameAfter);
             bc.close();
