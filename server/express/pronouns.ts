@@ -68,7 +68,7 @@ const makePublicPronoun = (pronoun: Pronoun, examples: string[] | undefined): Pu
 const router = Router();
 
 router.get('/pronouns', handleErrorAsync(async (req, res) => {
-    const publicPronouns: Record<string, Pronoun> = {};
+    const publicPronouns: Record<string, PublicPronoun> = {};
     for (const [name, pronoun] of Object.entries(pronouns)) {
         if (pronoun.hidden) {
             continue;
