@@ -704,8 +704,9 @@ router.get('/user/social-redirect/:provider/:locale', handleErrorAsync(async (re
     return res.redirect(`/api/connect/${req.params.provider}?${new URLSearchParams(searchParams)}`);
 }));
 
-// TODO remove export after deployment migration
-export const normaliseExternalId = (id: string): string => id.replace(/@/g, '_').replace(/^https?:\/\//, '')
+const normaliseExternalId = (id: string): string => id
+    .replace(/@/g, '_')
+    .replace(/^https?:\/\//, '')
     .replace(new RegExp('/', 'g'), '_');
 
 // happens on home
