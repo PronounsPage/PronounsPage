@@ -53,12 +53,12 @@ const fix = async (): Promise<void> => {
         output: process.stdout,
     });
 
-    rl.question('Do you want to persist the changes? (y/n): ', (answer) => {
+    rl.question('Do you want to persist the changes? (y/n): ', async (answer) => {
         if (answer.toLowerCase() === 'y') {
             console.log('Proceeding...');
 
             for (const [id, email] of Object.entries(changes)) {
-                db.get(`
+                await db.get(`
                     UPDATE users
                     SET email='${email}'
                     WHERE id='${id}'

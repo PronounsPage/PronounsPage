@@ -47,8 +47,8 @@
             </template>
             <template #general>
                 <div class="card mb-3">
-                    <div class="card-body d-flex flex-column flex-md-row">
-                        <div class="mx-2 text-center" style="min-width: 200px">
+                    <div class="card-body row">
+                        <div class="col-12 col-md-3 text-center">
                             <p v-if="$isGranted('panel') || $isGranted('users') || $isGranted('community')">
                                 <nuxt-link to="/admin" class="badge bg-primary text-white">
                                     <Icon v="collective-logo.svg" class="inverted" />
@@ -86,7 +86,7 @@
                                 </p>
                             </div>
                         </div>
-                        <div class="mx-2 flex-grow-1">
+                        <div class="col-12 col-md-9">
                             <Alert type="danger" :message="error" />
 
                             <div v-if="message" class="alert alert-success">
