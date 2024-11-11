@@ -1,7 +1,18 @@
+<script setup lang="ts">
+import type { genders, MinimalNoun } from '~/src/classes.ts';
+
+defineProps<{
+    noun: MinimalNoun;
+    gender: typeof genders[number];
+}>();
+
+const config = useConfig();
+</script>
+
 <template>
     <div>
         <ul class="list-singular">
-            <li v-for="w in noun[gender]">
+            <li v-for="(w, i) in noun[gender]" :key="i">
                 <Abbreviation v-slot="{ word }" :v="w">
                     <Declension
                         v-if="gender === 'neutr' && config.nouns.declension"
@@ -13,7 +24,7 @@
             </li>
         </ul>
         <ul v-if="config.nouns.plurals" class="list-plural">
-            <li v-for="w in noun[`${gender}Pl`]">
+            <li v-for="(w, i) in noun[`${gender}Pl`]" :key="i">
                 <Abbreviation v-slot="{ word }" :v="w">
                     <Declension
                         v-if="gender === 'neutr' && config.nouns.declension"
@@ -28,23 +39,3 @@
         </ul>
     </div>
 </template>
-
-<script lang="ts">
-import { defineComponent } from 'vue';
-import type { PropType } from 'vue';
-
-import useConfig from '../composables/useConfig.ts';
-import type { genders, MinimalNoun } from '../src/classes.ts';
-
-export default defineComponent({
-    props: {
-        noun: { required: true, type: Object as PropType<MinimalNoun> },
-        gender: { required: true, type: String as PropType<typeof genders[number]> },
-    },
-    setup() {
-        return {
-            config: useConfig(),
-        };
-    },
-});
-</script>

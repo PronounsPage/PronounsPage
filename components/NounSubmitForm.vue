@@ -1,3 +1,91 @@
+<script setup lang="ts">
+import type { Config } from '~/locale/config.ts';
+import { genders } from '~/src/classes.ts';
+import type { Noun, MinimalNoun } from '~/src/classes.ts';
+import { abbreviations } from '~/src/data.ts';
+
+const emptyForm = (config: Config): MinimalNoun => {
+    return {
+        masc: [''],
+        fem: [''],
+        neutr: [''],
+        mascPl: config.nouns.pluralsRequired ? [''] : [],
+        femPl: config.nouns.pluralsRequired ? [''] : [],
+        neutrPl: config.nouns.pluralsRequired ? [''] : [],
+        categories: [],
+        sources: [],
+        base: null,
+    };
+};
+
+const emit = defineEmits<{
+    submit: [];
+}>();
+
+const { $translator: translator } = useNuxtApp();
+const config = useConfig();
+
+const section = useTemplateRef<HTMLElement>('section');
+const templateFilterInput = useTemplateRef<HTMLInputElement>('templateFilterInput');
+
+const form = ref(emptyForm(config));
+
+const submitting = ref(false);
+const afterSubmit = ref(false);
+
+const templateBase = ref('');
+const templateFilter = ref('');
+const templateVisible = ref(false);
+
+const dialogue = useDialogue();
+const applyTemplate = async (template: MinimalNoun): Promise<void> => {
+    if (JSON.stringify(form.value) !== JSON.stringify(emptyForm(config))) {
+        await dialogue.confirm(translator.translate('nouns.template.overwrite'));
+    }
+    form.value = template;
+    templateVisible.value = false;
+    await nextTick();
+    section.value?.scrollIntoView();
+};
+const submit = async () => {
+    submitting.value = true;
+    try {
+        await dialogue.postWithAlertOnError('/api/nouns/submit', form.value);
+
+        afterSubmit.value = true;
+        form.value = emptyForm(config);
+        templateVisible.value = false;
+        templateBase.value = '';
+        focus(false);
+        emit('submit');
+    } finally {
+        submitting.value = false;
+    }
+};
+const edit = (word: Noun): void => {
+    form.value = {
+        masc: word.masc,
+        fem: word.fem,
+        neutr: word.neutr,
+        mascPl: word.mascPl,
+        femPl: word.femPl,
+        neutrPl: word.neutrPl,
+        categories: word.categories,
+        sources: word.sources,
+        base: word.id,
+    };
+    focus();
+};
+const focus = (editable = true): void => {
+    if (editable) {
+        afterSubmit.value = false;
+    }
+    section.value?.scrollIntoView();
+};
+
+defineExpose({ edit, focus });
+</script>
+
 <template>
     <section v-if="config.nouns.enabled && $user()" ref="section" class="scroll-mt-7">
         <div v-if="afterSubmit" class="alert alert-success text-center">
@@ -81,7 +169,7 @@
                                     <Icon v="filter" />
                                 </span>
                                 <input
-                                    ref="templateFilter"
+                                    ref="templateFilterInput"
                                     v-model="templateFilter"
                                     class="form-control form-control-sm border-primary"
                                     :placeholder="$t('crud.filterLong')"
@@ -89,7 +177,7 @@
                                 <button
                                     v-if="templateFilter"
                                     class="btn btn-sm btn-outline-danger"
-                                    @click="templateFilter = ''; $tRefs.templateFilter?.focus()"
+                                    @click="templateFilter = ''; templateFilterInput?.focus()"
                                 >
                                     <Icon v="times" />
                                 </button>
@@ -139,109 +227,3 @@
         </div>
     </section>
 </template>
-
-<script lang="ts">
-import { defineComponent, ref } from 'vue';
-
-import useConfig from '../composables/useConfig.ts';
-import useDialogue from '../composables/useDialogue.ts';
-import type { Config } from '../locale/config.ts';
-import { genders } from '../src/classes.ts';
-import type { Noun, MinimalNoun } from '../src/classes.ts';
-import { abbreviations } from '../src/data.ts';
-
-interface Refs {
-    templateFilter: HTMLInputElement | undefined;
-}
-
-const emptyForm = (config: Config): MinimalNoun => {
-    return {
-        masc: [''],
-        fem: [''],
-        neutr: [''],
-        mascPl: config.nouns.pluralsRequired ? [''] : [],
-        femPl: config.nouns.pluralsRequired ? [''] : [],
-        neutrPl: config.nouns.pluralsRequired ? [''] : [],
-        categories: [],
-        sources: [],
-        base: null,
-    };
-};
-
-export default defineComponent({
-    emits: ['submit'],
-    setup() {
-        const config = useConfig();
-        const section = useTemplateRef<HTMLElement>('section');
-        return {
-            config,
-            dialogue: useDialogue(),
-            section,
-            form: ref(emptyForm(config)),
-        };
-    },
-    data() {
-        return {
-            submitting: false,
-            afterSubmit: false,
-            templateBase: '',
-            templateFilter: '',
-            templateVisible: false,
-            abbreviations,
-            genders,
-        };
-    },
-    computed: {
-        $tRefs(): Refs {
-            return this.$refs as unknown as Refs;
-        },
-    },
-    methods: {
-        async applyTemplate(template: MinimalNoun): Promise<void> {
-            if (JSON.stringify(this.form) !== JSON.stringify(emptyForm(this.config))) {
-                await this.dialogue.confirm(this.$t('nouns.template.overwrite'));
-            }
-            this.form = template;
-            this.templateVisible = false;
-            this.$nextTick(() => {
-                this.$el.scrollIntoView();
-            });
-        },
-        async submit() {
-            this.submitting = true;
-            try {
-                await this.dialogue.postWithAlertOnError('/api/nouns/submit', this.form);
-
-                this.afterSubmit = true;
-                this.form = emptyForm(this.config);
-                this.templateVisible = false;
-                this.templateBase = '';
-                this.focus(false);
-                this.$emit('submit');
-            } finally {
-                this.submitting = false;
-            }
-        },
-        edit(word: Noun): void {
-            this.form = {
-                masc: word.masc,
-                fem: word.fem,
-                neutr: word.neutr,
-                mascPl: word.mascPl,
-                femPl: word.femPl,
-                neutrPl: word.neutrPl,
-                categories: word.categories,
-                sources: word.sources,
-                base: word.id,
-            };
-            this.focus();
-        },
-        focus(editable = true): void {
-            if (editable) {
-                this.afterSubmit = false;
-            }
-            this.section?.scrollIntoView();
-        },
-    },
-});
-</script>

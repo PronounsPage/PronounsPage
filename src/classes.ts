@@ -1084,7 +1084,7 @@ export class NounDeclension {
         }
     }
 
-    matches(word: string, plural: boolean): number {
+    matches(word: string, plural?: boolean): number {
         const plurality = plural ? 'plural' : 'singular';
         const rep = Object.keys(this[plurality])[0];
         for (const ending of this[plurality][rep] || []) {
@@ -1109,15 +1109,8 @@ export class NounDeclension {
         const options = this[plurality];
 
         return buildDict(function*() {
-            for (const k in options) {
-                if (!options.hasOwnProperty(k)) {
-                    continue;
-                }
-                yield [
-                    k,
-                    // TODO: Check whether it is sensible to include a guard clause
-                    options[k]!.map((o) => base + o),
-                ];
+            for (const [caseName, caseSuffixes] of Object.entries(options)) {
+                yield [caseName, caseSuffixes?.map((caseSuffix) => base + caseSuffix) ?? []];
             }
         });
     }
