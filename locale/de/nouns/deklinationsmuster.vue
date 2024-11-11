@@ -26,13 +26,13 @@
                             <h5 class="h6">
                                 ⋅ <T>nouns.singular</T>
                             </h5>
-                            <Declension word="" :template="declension" open />
+                            <NounsDeclension word="" :template="declension" open />
                         </div>
                         <div v-if="Object.keys(declension.plural).length > 0" class="mb-3">
                             <h5 class="h6">
                                 ⁖ <T>nouns.plural</T>
                             </h5>
-                            <Declension word="" :template="declension" open plural />
+                            <NounsDeclension word="" :template="declension" open plural />
                         </div>
                     </div>
                     <div v-if="extendedDeclension" class="col-12 col-md-8">
@@ -40,13 +40,13 @@
                             <h5 class="h6">
                                 ⋅ <T>nouns.singular</T>
                             </h5>
-                            <Declension word="" :template="extendedDeclension" open />
+                            <NounsDeclension word="" :template="extendedDeclension" open />
                         </div>
                         <div class="mb-3">
                             <h5 class="h6">
                                 ⁖ <T>nouns.plural</T>
                             </h5>
-                            <Declension word="" :template="extendedDeclension" open plural />
+                            <NounsDeclension word="" :template="extendedDeclension" open plural />
                         </div>
                     </div>
                 </div>

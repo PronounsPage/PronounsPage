@@ -33,11 +33,11 @@
                 <div class="d-flex flex-column flex-md-row">
                     <div class="p-3">
                         <h5>⋅ <T>nouns.singular</T></h5>
-                        <Declension word="" :template="neuterExtendedDeclension" open />
+                        <NounsDeclension word="" :template="neuterExtendedDeclension" open />
                     </div>
                     <div class="p-3">
                         <h5>⁖ <T>nouns.plural</T></h5>
-                        <Declension word="" :template="neuterExtendedDeclension" open plural />
+                        <NounsDeclension word="" :template="neuterExtendedDeclension" open plural />
                     </div>
                 </div>
             </div>
@@ -71,7 +71,7 @@
                         <tbody>
                             <tr v-for="(declensions, word) in neuterAltDeclension" :key="word">
                                 <td v-for="declension in declensions">
-                                    <Declension :word="word" :template="declension" open condense />
+                                    <NounsDeclension :word="word" :template="declension" open condense />
                                 </td>
                             </tr>
                         </tbody>
@@ -82,7 +82,7 @@
 
         <Separator icon="atom-alt" />
 
-        <Dictionary ref="dictionary" load />
+        <NounsDictionary ref="dictionary" load />
     </Page>
 </template>
 
@@ -92,7 +92,7 @@ import { defineComponent } from 'vue';
 
 import NounsNav from './NounsNav.vue';
 
-import type Dictionary from '~/components/Dictionary.vue';
+import type Dictionary from '~/components/nouns/NounsDictionary.vue';
 import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 import { NounDeclension } from '~/src/classes.ts';

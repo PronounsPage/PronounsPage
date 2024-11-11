@@ -14,7 +14,7 @@ const config = useConfig();
         <ul class="list-singular">
             <li v-for="(w, i) in noun[gender]" :key="i">
                 <Abbreviation v-slot="{ word }" :v="w">
-                    <Declension
+                    <NounsDeclension
                         v-if="gender === 'neutr' && config.nouns.declension"
                         :word="word"
                         tooltip
@@ -26,7 +26,7 @@ const config = useConfig();
         <ul v-if="config.nouns.plurals" class="list-plural">
             <li v-for="(w, i) in noun[`${gender}Pl`]" :key="i">
                 <Abbreviation v-slot="{ word }" :v="w">
-                    <Declension
+                    <NounsDeclension
                         v-if="gender === 'neutr' && config.nouns.declension"
                         :word="word"
                         plural

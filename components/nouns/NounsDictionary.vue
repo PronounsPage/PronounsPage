@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import type { ComponentExposed } from 'vue-component-type-helpers';
 
-import type NounSubmitForm from '~/components/NounSubmitForm.vue';
 import type Table from '~/components/Table.vue';
+import type NounsSubmitForm from '~/components/nouns/NounsSubmitForm.vue';
 import { Noun, genders } from '~/src/classes.ts';
 import type { NounRaw } from '~/src/classes.ts';
 import { buildDict } from '~/src/helpers.ts';
@@ -22,7 +22,7 @@ watch(filter, () => {
         dictionarytable.value.focus();
     }
 });
-const form = useTemplateRef<InstanceType<typeof NounSubmitForm>>('form');
+const form = useTemplateRef<InstanceType<typeof NounsSubmitForm>>('form');
 
 const nounsAsyncData = useAsyncData(async () => {
     const nounsRaw = await $fetch<NounRaw[]>('/api/nouns');
@@ -116,7 +116,7 @@ defineExpose({ loadNouns });
         <Table ref="dictionarytable" :data="visibleNouns" :columns="3" :marked="(el) => !el.approved" fixed>
             <template #header>
                 <th v-for="gender in genders" :key="gender" class="text-nowrap">
-                    <NounGenderLabel :gender="gender" />
+                    <NounsGenderLabel :gender="gender" />
                 </th>
                 <th></th>
             </template>
@@ -124,35 +124,35 @@ defineExpose({ loadNouns });
             <template #row="s">
                 <template v-if="s">
                     <td>
-                        <Noun :noun="s.el" gender="masc" />
+                        <NounsItem :noun="s.el" gender="masc" />
 
                         <small v-if="s.el.base && nouns[s.el.base]">
                             <p><strong><T>nouns.edited</T><T>quotation.colon</T></strong></p>
                             <Diff switchable>
-                                <template #before><Noun :noun="nouns[s.el.base]" gender="masc" /></template>
-                                <template #after><Noun :noun="s.el" gender="masc" /></template>
+                                <template #before><NounsItem :noun="nouns[s.el.base]" gender="masc" /></template>
+                                <template #after><NounsItem :noun="s.el" gender="masc" /></template>
                             </Diff>
                         </small>
                     </td>
                     <td>
-                        <Noun :noun="s.el" gender="fem" />
+                        <NounsItem :noun="s.el" gender="fem" />
 
                         <small v-if="s.el.base && nouns[s.el.base]">
                             <p><strong><T>nouns.edited</T><T>quotation.colon</T></strong></p>
                             <Diff switchable>
-                                <template #before><Noun :noun="nouns[s.el.base]" gender="fem" /></template>
-                                <template #after><Noun :noun="s.el" gender="fem" /></template>
+                                <template #before><NounsItem :noun="nouns[s.el.base]" gender="fem" /></template>
+                                <template #after><NounsItem :noun="s.el" gender="fem" /></template>
                             </Diff>
                         </small>
                     </td>
                     <td>
-                        <Noun :noun="s.el" gender="neutr" />
+                        <NounsItem :noun="s.el" gender="neutr" />
 
                         <small v-if="s.el.base && nouns[s.el.base]">
                             <p><strong><T>nouns.edited</T><T>quotation.colon</T></strong></p>
                             <Diff switchable>
-                                <template #before><Noun :noun="nouns[s.el.base]" gender="neutr" /></template>
-                                <template #after><Noun :noun="s.el" gender="neutr" /></template>
+                                <template #before><NounsItem :noun="nouns[s.el.base]" gender="neutr" /></template>
+                                <template #after><NounsItem :noun="s.el" gender="neutr" /></template>
                             </Diff>
                         </small>
 
@@ -235,7 +235,7 @@ defineExpose({ loadNouns });
             <Separator icon="plus" />
 
             <div class="px-3">
-                <NounSubmitForm ref="form" @submit="reloadNouns()" />
+                <NounsSubmitForm ref="form" @submit="reloadNouns()" />
             </div>
         </template>
     </Loading>

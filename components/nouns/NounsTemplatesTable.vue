@@ -33,19 +33,19 @@ const templates = computed((): (MinimalNoun & { id: string })[] => {
     <Table :data="templates" :columns="3" fixed>
         <template #header>
             <th v-for="gender in genders" :key="gender" class="text-nowrap">
-                <NounGenderLabel :gender="gender" />
+                <NounsGenderLabel :gender="gender" />
             </th>
             <th></th>
         </template>
         <template #row="{ el: template }">
             <td>
-                <Noun :noun="template" gender="masc" />
+                <NounsItem :noun="template" gender="masc" />
             </td>
             <td>
-                <Noun :noun="template" gender="fem" />
+                <NounsItem :noun="template" gender="fem" />
             </td>
             <td>
-                <Noun :noun="template" gender="neutr" />
+                <NounsItem :noun="template" gender="neutr" />
             </td>
             <th>
                 <ul class="list-unstyled list-btn-concise">
