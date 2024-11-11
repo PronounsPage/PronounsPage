@@ -108,43 +108,26 @@ const remove = async (entry: InclusiveEntry): Promise<void> => {
 
         <Table ref="dictionarytable" :data="visibleEntries" :columns="3" :marked="(el) => !el.approved" fixed>
             <template #header>
-                <th class="text-nowrap">
+                <div class="bold text-nowrap">
                     <Icon v="comment-times" />
                     <T>inclusive.insteadOf</T>
-                </th>
-                <th class="text-nowrap">
+                </div>
+                <div class="bold text-nowrap">
                     <Icon v="comment-check" />
                     <T>inclusive.say</T>
-                </th>
-                <th class="text-nowrap">
+                </div>
+                <div class="d-none d-md-block bold text-nowrap">
                     <Icon v="comment-dots" />
                     <T>inclusive.because</T>
-                </th>
-                <th></th>
+                </div>
             </template>
 
             <template #row="s">
                 <template v-if="s">
-                    <td>
-                        <ul>
+                    <div style="grid-area: insteadOf">
+                        <ul class="mb-0 ps-4">
                             <li v-for="(w, i) in s.el.insteadOf" :key="i" class="text-strike">
                                 <LinkedText :text="w" noicons />
-                            </li>
-                        </ul>
-
-                        <div v-if="s.el.clarification" class="alert alert-warning px-2 py-1 small">
-                            <LinkedText :text="s.el.clarification" />
-                        </div>
-
-                        <ul class="list-inline">
-                            <li v-for="category in s.el.categories" :key="category" class="list-inline-item">
-                                <a
-                                    :href="`#:${category}`"
-                                    class="badge bg-primary text-white"
-                                    @click.prevent="filter.category = category"
-                                >
-                                    {{ category }}
-                                </a>
                             </li>
                         </ul>
 
@@ -153,48 +136,24 @@ const remove = async (entry: InclusiveEntry): Promise<void> => {
 
                             <Diff switchable>
                                 <template #before>
-                                    <ul>
+                                    <ul class="mb-0 ps-4">
                                         <li v-for="w in entries[s.el.base].insteadOf" :key="w" class="text-strike">
                                             <LinkedText :text="w" noicons />
                                         </li>
                                     </ul>
-
-                                    <ul class="list-inline">
-                                        <li
-                                            v-for="category in entries[s.el.base].categories"
-                                            :key="category"
-                                            class="list-inline-item"
-                                        >
-                                            <span class="badge bg-primary text-white">
-                                                {{ category }}
-                                            </span>
-                                        </li>
-                                    </ul>
                                 </template>
                                 <template #after>
-                                    <ul>
+                                    <ul class="mb-0 ps-4">
                                         <li v-for="(w, i) in s.el.insteadOf" :key="i" class="text-strike">
                                             <LinkedText :text="w" noicons />
-                                        </li>
-                                    </ul>
-
-                                    <ul class="list-inline">
-                                        <li
-                                            v-for="category in s.el.categories"
-                                            :key="category"
-                                            class="list-inline-item"
-                                        >
-                                            <span class="badge bg-primary text-white">
-                                                {{ category }}
-                                            </span>
                                         </li>
                                     </ul>
                                 </template>
                             </Diff>
                         </div>
-                    </td>
-                    <td>
-                        <ul>
+                    </div>
+                    <div style="grid-area: say">
+                        <ul class="mb-0 ps-4">
                             <li v-for="(w, i) in s.el.say" :key="i">
                                 <LinkedText :text="w" noicons />
                             </li>
@@ -205,14 +164,14 @@ const remove = async (entry: InclusiveEntry): Promise<void> => {
 
                             <Diff switchable>
                                 <template #before>
-                                    <ul>
+                                    <ul class="mb-0 ps-4">
                                         <li v-for="(w, i) in entries[s.el.base].say" :key="i">
                                             <LinkedText :text="w" noicons />
                                         </li>
                                     </ul>
                                 </template>
                                 <template #after>
-                                    <ul>
+                                    <ul class="mb-0 ps-4">
                                         <li v-for="(w, i) in s.el.say" :key="i">
                                             <LinkedText :text="w" noicons />
                                         </li>
@@ -220,8 +179,8 @@ const remove = async (entry: InclusiveEntry): Promise<void> => {
                                 </template>
                             </Diff>
                         </small>
-                    </td>
-                    <td>
+                    </div>
+                    <div style="grid-area: because">
                         <p v-for="(p, i) in s.el.because.split('\n\n')" :key="i">
                             <LinkedText :text="p" noicons />
                         </p>
@@ -269,9 +228,62 @@ const remove = async (entry: InclusiveEntry): Promise<void> => {
                                 </template>
                             </Diff>
                         </small>
-                    </td>
-                    <td>
-                        <ul class="list-unstyled list-btn-concise">
+                    </div>
+                    <div
+                        v-if="s.el.clarification"
+                        class="alert alert-warning mb-0 px-2 py-1 small"
+                        style="grid-area: clarification"
+                    >
+                        <LinkedText :text="s.el.clarification" />
+                    </div>
+                    <div style="grid-area: categories">
+                        <ul class="list-inline mb-0" style="grid-area: categories">
+                            <li v-for="category in s.el.categories" :key="category" class="list-inline-item">
+                                <a
+                                    :href="`#:${category}`"
+                                    class="badge bg-primary text-white"
+                                    @click.prevent="filter.category = category"
+                                >
+                                    {{ category }}
+                                </a>
+                            </li>
+                        </ul>
+
+                        <div v-if="s.el.base && entries[s.el.base]" class="small">
+                            <p><strong><T>nouns.edited</T><T>quotation.colon</T></strong></p>
+
+                            <Diff switchable>
+                                <template #before>
+                                    <ul class="list-inline">
+                                        <li
+                                            v-for="category in entries[s.el.base].categories"
+                                            :key="category"
+                                            class="list-inline-item"
+                                        >
+                                            <span class="badge bg-primary text-white">
+                                                {{ category }}
+                                            </span>
+                                        </li>
+                                    </ul>
+                                </template>
+                                <template #after>
+                                    <ul class="list-inline">
+                                        <li
+                                            v-for="category in s.el.categories"
+                                            :key="category"
+                                            class="list-inline-item"
+                                        >
+                                            <span class="badge bg-primary text-white">
+                                                {{ category }}
+                                            </span>
+                                        </li>
+                                    </ul>
+                                </template>
+                            </Diff>
+                        </div>
+                    </div>
+                    <div style="grid-area: buttons">
+                        <ul class="d-flex flex-wrap flex-md-column list-unstyled list-btn-concise mb-0">
                             <template v-if="$isGranted('inclusive')">
                                 <li v-if="s.el.author" class="small">
                                     <nuxt-link :to="`/@${s.el.author}`" class="btn btn-concise btn-outline-dark btn-sm m-1">
@@ -311,7 +323,7 @@ const remove = async (entry: InclusiveEntry): Promise<void> => {
                                 </button>
                             </li>
                         </ul>
-                    </td>
+                    </div>
                 </template>
             </template>
 
@@ -331,15 +343,32 @@ const remove = async (entry: InclusiveEntry): Promise<void> => {
     </Loading>
 </template>
 
-<style lang="scss">
+<style scoped lang="scss">
     @import "assets/variables";
 
-    tr {
-        .hover-show {
-            opacity: 0;
+    :deep(.row-header) {
+        grid-template-columns: 1fr 1fr;
+
+        @include media-breakpoint-up('md', $grid-breakpoints) {
+            grid-template-columns: 1fr 1fr 2.5fr 3em;
         }
-        &:hover .hover-show {
-            opacity: 1;
+    }
+
+    :deep(.row-content) {
+        grid:
+            "insteadOf say"
+            "because because"
+            "clarification clarification"
+            "categories categories"
+            "buttons buttons"
+            / 1fr 1fr;
+
+        @include media-breakpoint-up('md', $grid-breakpoints) {
+            grid:
+                "insteadOf say because buttons"
+                "clarification clarification because buttons"
+                "categories categories because buttons" 1fr
+                / 1fr 1fr 2.5fr 3em;
         }
     }
 

@@ -129,14 +129,9 @@ const year = buildCalendar(runtimeConfig.public.baseUrl).getCurrentYear()!;
         />
 
         <Table ref="dictionarytable" :data="visibleEntries" :columns="1" fixed :marked="(el) => !el.approved">
-            <template #header>
-                <th class="cell-wide"></th>
-                <th></th>
-            </template>
-
             <template #row="s">
                 <template v-if="s">
-                    <td class="cell-wide">
+                    <div>
                         <Term
                             :term="s.el"
                             category-link
@@ -158,9 +153,9 @@ const year = buildCalendar(runtimeConfig.public.baseUrl).getCurrentYear()!;
                                 </template>
                             </Diff>
                         </div>
-                    </td>
-                    <td>
-                        <ul class="list-unstyled list-btn-concise">
+                    </div>
+                    <div>
+                        <ul class="d-flex flex-wrap flex-md-column list-unstyled list-btn-concise mb-0">
                             <template v-if="$isGranted('terms')">
                                 <li v-if="s.el.author" class="small">
                                     <nuxt-link :to="`/@${s.el.author}`" class="btn btn-concise btn-outline-dark btn-sm m-1">
@@ -200,7 +195,7 @@ const year = buildCalendar(runtimeConfig.public.baseUrl).getCurrentYear()!;
                                 </button>
                             </li>
                         </ul>
-                    </td>
+                    </div>
                 </template>
             </template>
 
@@ -220,7 +215,7 @@ const year = buildCalendar(runtimeConfig.public.baseUrl).getCurrentYear()!;
     </Loading>
 </template>
 
-<style lang="scss">
+<style scoped lang="scss">
     @import "assets/variables";
 
     tr {
@@ -229,6 +224,12 @@ const year = buildCalendar(runtimeConfig.public.baseUrl).getCurrentYear()!;
         }
         &:hover .hover-show {
             opacity: 1;
+        }
+    }
+
+    :deep(.row-content) {
+        @include media-breakpoint-up('md', $grid-breakpoints) {
+            grid-template-columns: 1fr 3em;
         }
     }
 

@@ -115,67 +115,52 @@ defineExpose({ loadNouns });
 
         <Table ref="dictionarytable" :data="visibleNouns" :columns="3" :marked="(el) => !el.approved" fixed>
             <template #header>
-                <th v-for="gender in genders" :key="gender" class="text-nowrap">
+                <div v-for="gender in genders" :key="gender" class="d-none d-md-block bold">
                     <NounsGenderLabel :gender="gender" />
-                </th>
-                <th></th>
+                </div>
             </template>
 
-            <template #row="s">
-                <template v-if="s">
-                    <td v-for="gender in genders" :key="gender">
-                        <NounsItem :noun="s.el" :gender="gender" />
-
-                        <small v-if="s.el.base && nouns[s.el.base]">
-                            <p><strong><T>nouns.edited</T><T>quotation.colon</T></strong></p>
-                            <Diff switchable>
-                                <template #before><NounsItem :noun="nouns[s.el.base]" :gender="gender" /></template>
-                                <template #after><NounsItem :noun="s.el" :gender="gender" /></template>
-                            </Diff>
-                        </small>
-
-                        <div v-if="gender === 'neutr' && s.el.sourcesData.length" class="div-three-columns">
-                            <p><strong><T>sources.referenced</T><T>quotation.colon</T></strong></p>
-                            <ul class="list-unstyled">
-                                <li v-for="source in s.el.sourcesData" :key="source.id">
-                                    <SourceItem :source="source" />
-                                </li>
-                            </ul>
-                        </div>
-                    </td>
-                    <td>
-                        <ul class="list-unstyled list-btn-concise">
+            <template #row="{ el: noun }">
+                <NounsDictionaryEntry
+                    :noun="noun"
+                    :base="noun.base && nouns[noun.base] ? nouns[noun.base] : undefined"
+                >
+                    <template #buttons>
+                        <ul class="d-flex flex-wrap flex-md-column list-unstyled list-btn-concise mb-0">
                             <template v-if="$isGranted('nouns')">
-                                <li v-if="s.el.author" class="small">
-                                    <nuxt-link :to="`/@${s.el.author}`" class="btn btn-concise btn-outline-dark btn-sm m-1">
+                                <li v-if="noun.author" class="small">
+                                    <nuxt-link
+                                        :to="`/@${noun.author}`"
+                                        class="btn btn-concise btn-outline-dark btn-sm m-1"
+                                    >
                                         <Icon v="user" />
                                         <span class="btn-label">
                                             <T>crud.author</T><T>quotation.colon</T>
-                                            @{{ s.el.author }}
+                                            @{{ noun.author }}
                                         </span>
                                     </nuxt-link>
                                 </li>
-                                <li v-if="!s.el.approved">
-                                    <button class="btn btn-concise btn-success btn-sm m-1" @click="approve(s.el)">
+                                <li v-if="!noun.approved">
+                                    <button class="btn btn-concise btn-success btn-sm m-1" @click="approve(noun)">
                                         <Icon v="check" />
                                         <span class="btn-label"><T>crud.approve</T></span>
                                     </button>
                                 </li>
-                                <li v-else @click="hide(s.el)">
+                                <li v-else @click="hide(noun)">
                                     <button class="btn btn-concise btn-outline-secondary btn-sm m-1">
                                         <Icon v="times" />
                                         <span class="btn-label"><T>crud.hide</T></span>
                                     </button>
                                 </li>
                                 <li>
-                                    <button class="btn btn-concise btn-outline-danger btn-sm m-1" @click="remove(s.el)">
+                                    <button class="btn btn-concise btn-outline-danger btn-sm m-1" @click="remove(noun)">
                                         <Icon v="trash" />
                                         <span class="btn-label"><T>crud.remove</T></span>
                                     </button>
                                 </li>
                             </template>
                             <li>
-                                <button class="btn btn-concise btn-outline-primary btn-sm m-1" @click="edit(s.el)">
+                                <button class="btn btn-concise btn-outline-primary btn-sm m-1" @click="edit(noun)">
                                     <Icon v="pen" />
                                     <span class="btn-label">
                                         <T v-if="$isGranted('nouns')">crud.edit</T>
@@ -185,7 +170,7 @@ defineExpose({ loadNouns });
                             </li>
                             <li>
                                 <a
-                                    :href="`/api/nouns/${s.el.id}.png`"
+                                    :href="`/api/nouns/${noun.id}.png`"
                                     target="_blank"
                                     rel="noopener"
                                     class="btn btn-concise btn-outline-primary btn-sm m-1"
@@ -197,8 +182,8 @@ defineExpose({ loadNouns });
                                 </a>
                             </li>
                         </ul>
-                    </td>
-                </template>
+                    </template>
+                </NounsDictionaryEntry>
             </template>
 
             <template #empty>
@@ -219,15 +204,28 @@ defineExpose({ loadNouns });
     </Loading>
 </template>
 
-<style lang="scss">
+<style scoped lang="scss">
     @import "assets/variables";
 
-    tr {
-        .hover-show {
-            opacity: 0;
-        }
-        &:hover .hover-show {
-            opacity: 1;
+    :deep(.row-header) {
+        grid-template-columns: 1fr 1fr 1fr 3em;
+    }
+
+    :deep(.row-content) {
+        grid:
+            "mascLabel masc mascPl"
+            "femLabel fem femPl"
+            "neutrLabel neutr neutrPl"
+            "sources sources sources"
+            "buttons buttons buttons"
+            / auto 1fr 1fr;
+
+        @include media-breakpoint-up('md', $grid-breakpoints) {
+          grid:
+                "masc fem neutr buttons"
+                "mascPl femPl neutrPl buttons"
+                "sources sources sources buttons"
+                / 1fr 1fr 1fr 3em;
         }
     }
 
@@ -253,11 +251,5 @@ defineExpose({ loadNouns });
                 display: inline;
             }
         }
-    }
-
-    .div-three-columns {
-        width: 300%;
-        position: relative;
-        left: -200%;
     }
 </style>

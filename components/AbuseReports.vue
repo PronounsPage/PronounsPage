@@ -1,26 +1,26 @@
 <template>
     <Table :data="abuseReports" :columns="abuseReports.length && abuseReports[0].snapshot ? 5 : 4">
         <template #header>
-            <th class="text-nowrap">
+            <div class="bold text-nowrap">
                 Suspicious account
-            </th>
-            <th class="text-nowrap">
+            </div>
+            <div class="bold text-nowrap">
                 Reported by
-            </th>
-            <th class="text-nowrap">
+            </div>
+            <div class="bold text-nowrap">
                 Comment
-            </th>
-            <th class="text-nowrap">
+            </div>
+            <div class="bold text-nowrap">
                 Action
-            </th>
-            <th v-if="abuseReports.length && abuseReports[0].snapshot" class="text-nowrap">
+            </div>
+            <div v-if="abuseReports.length && abuseReports[0].snapshot" class="text-nowrap">
                 Snapshot
-            </th>
+            </div>
         </template>
 
         <template #row="s">
             <template v-if="s && s.el.susUsername">
-                <td>
+                <div>
                     <a :href="`https://pronouns.page/@${s.el.susUsername}`" target="_blank" rel="noopener">@{{ s.el.susUsername }}</a>
                     <ul v-if="s.el.profiles" class="small list-inline">
                         <li v-for="locale in s.el.profiles.split(',')" class="list-inline-item mt-2">
@@ -29,16 +29,16 @@
                             </LocaleLink>
                         </li>
                     </ul>
-                </td>
-                <td>
+                </div>
+                <div>
                     <span v-if="s.el.isAutomatic" class="badge bg-info">
                         Keyword found
                     </span>
                     <a v-else :href="`https://pronouns.page/@${s.el.reporterUsername}`" target="_blank" rel="noopener">@{{ s.el.reporterUsername }}</a>
                     <small>({{ $datetime($ulidTime(s.el.id)) }})</small>
-                </td>
-                <td class="small" v-html="s.el.isAutomatic ? formatComment(s.el.comment) : s.el.comment"></td>
-                <td>
+                </div>
+                <div class="small" v-html="s.el.isAutomatic ? formatComment(s.el.comment) : s.el.comment"></div>
+                <div>
                     <span v-if="s.el.isHandled" class="badge bg-success">
                         Case closed
                     </span>
@@ -62,8 +62,8 @@
                             I checked the profile, it's OK.
                         </a>
                     </template>
-                </td>
-                <td v-if="s.el.snapshot">
+                </div>
+                <div v-if="s.el.snapshot">
                     <a
                         href="#"
                         class="badge bg-info"
@@ -72,7 +72,7 @@
                         <Icon v="camera-polaroid" />
                         Snapshot
                     </a>
-                </td>
+                </div>
             </template>
         </template>
     </Table>
@@ -122,3 +122,10 @@ export default {
     },
 };
 </script>
+
+<style scoped lang="scss">
+    :deep(.row-header), :deep(.row-content) {
+        grid-template-columns: 10em 10em 1fr 9em 4em;
+        word-wrap: break-word;
+    }
+</style>

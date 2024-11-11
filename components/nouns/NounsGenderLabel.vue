@@ -3,6 +3,7 @@ import type { genders } from '~/src/classes.ts';
 
 const props = defineProps<{
     gender: typeof genders[number];
+    concise?: boolean;
 }>();
 
 const iconName = computed((): string => {
@@ -24,7 +25,10 @@ const longIdentifier = computed((): string => {
 </script>
 
 <template>
-    <div class="text-nowrap">
+    <Tooltip v-if="concise" :text="$t(`nouns.${longIdentifier}`)">
+        <Icon :v="iconName" />
+    </Tooltip>
+    <div v-else class="text-nowrap">
         <Icon :v="iconName" />
         <span><T>nouns.{{ longIdentifier }}</T></span>
     </div>
