@@ -13,6 +13,7 @@ export default (): Plugin => {
                 const content = Papa.parse(await fs.promises.readFile(id, 'utf-8'), tsvParseConfig).data;
                 return {
                     code: `export default ${JSON.stringify(content)}`,
+                    map: { mappings: '' },
                 };
             }
             return null;

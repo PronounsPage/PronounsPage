@@ -1,3 +1,111 @@
+<script setup lang="ts">
+import { importSPKI, jwtVerify } from 'jose';
+import type { FetchOptions } from 'ofetch';
+
+import { socialProviders } from '~/src/socialProviders.ts';
+import type { User } from '~/src/user.ts';
+
+const { $setToken: setToken } = useNuxtApp();
+const runtimeConfig = useRuntimeConfig();
+
+const token = ref<string | null>(null);
+const usernameOrEmail = ref('');
+const code = ref('');
+
+const error = ref('');
+
+const saving = ref(false);
+
+const captchaToken = ref<string | null>(null);
+
+const payload = ref<User | null>(null);
+
+watchEffect(async () => {
+    if (!token.value) {
+        return null;
+    }
+
+    await setToken(token.value);
+
+    const importedPublicKey = await importSPKI(runtimeConfig.public.publicKey, 'RS256');
+
+    const result = await jwtVerify<User>(token.value, importedPublicKey, {
+        algorithms: ['RS256'],
+        audience: runtimeConfig.public.baseUrl,
+        issuer: runtimeConfig.public.baseUrl,
+    });
+    payload.value = result.payload;
+});
+
+const canInit = computed(() => {
+    return usernameOrEmail.value && captchaToken.value;
+});
+
+const login = async () => {
+    if (saving.value) {
+        return;
+    }
+    saving.value = true;
+    try {
+        await post('/api/user/init', {
+            usernameOrEmail: usernameOrEmail.value,
+            captchaToken: captchaToken.value,
+        });
+    } finally {
+        saving.value = false;
+    }
+};
+const validate = async () => {
+    if (saving.value) {
+        return;
+    }
+    saving.value = true;
+    try {
+        await post('/api/user/validate', {
+            code: code.value,
+        }, {
+            headers: {
+                authorization: `Bearer ${token.value}`,
+            },
+        });
+    } finally {
+        saving.value = false;
+    }
+};
+
+const dialogue = useDialogue();
+const codeInput = useTemplateRef('codeInput');
+const post = async (
+    url: string,
+    data: Record<string, unknown>,
+    options: Omit<FetchOptions, 'method' | 'data' | 'timeout'> = {},
+) => {
+    error.value = '';
+
+    const response = await dialogue.postWithAlertOnError<{ token: string } | { error: string }>(url, data, options);
+
+    usernameOrEmail.value = '';
+    code.value = '';
+
+    if ('error' in response) {
+        error.value = response.error;
+        return;
+    }
+
+    token.value = response.token;
+
+    await nextTick();
+    codeInput.value?.focus();
+};
+
+const getEmail = (payload: User): string => {
+    return payload.email || payload.emailObfuscated || '';
+};
+const addBrackets = (str: string) => {
+    return str ? `(${str})` : '';
+};
+</script>
+
 <template>
     <section>
         <Alert type="danger" :message="error" />
@@ -58,7 +166,7 @@
                     <form :inert="saving" @submit.prevent="validate">
                         <div class="input-group mb-3">
                             <input
-                                ref="code"
+                                ref="codeInput"
                                 v-model="code"
                                 type="text"
                                 class="form-control text-center"
@@ -96,108 +204,3 @@
         </div>
     </section>
 </template>
-
-<script>
-import jwt from 'jsonwebtoken';
-
-import useDialogue from '../composables/useDialogue.ts';
-import { socialProviders } from '../src/socialProviders.ts';
-
-export default {
-    data() {
-        return {
-            dialogue: useDialogue(),
-
-            token: null,
-            usernameOrEmail: '',
-            code: '',
-
-            error: '',
-
-            socialProviders,
-
-            saving: false,
-
-            captchaToken: null,
-        };
-    },
-    computed: {
-        payload() {
-            if (!this.token) {
-                return null;
-            }
-
-            this.$setToken(this.token);
-
-            return jwt.verify(this.token, this.$config.public.publicKey, {
-                algorithm: 'RS256',
-                audience: this.$config.public.baseUrl,
-                issuer: this.$config.public.baseUrl,
-            });
-        },
-        canInit() {
-            return this.usernameOrEmail && this.captchaToken;
-        },
-    },
-    methods: {
-        async login() {
-            if (this.saving) {
-                return;
-            }
-            this.saving = true;
-            try {
-                await this.post('/api/user/init', {
-                    usernameOrEmail: this.usernameOrEmail,
-                    captchaToken: this.captchaToken,
-                });
-            } finally {
-                this.saving = false;
-            }
-        },
-        async validate() {
-            if (this.saving) {
-                return;
-            }
-            this.saving = true;
-            try {
-                await this.post('/api/user/validate', {
-                    code: this.code,
-                }, {
-                    headers: {
-                        authorization: `Bearer ${this.token}`,
-                    },
-                });
-            } finally {
-                this.saving = false;
-            }
-        },
-        async post(url, data, options = {}) {
-            this.error = '';
-
-            const response = await this.dialogue.postWithAlertOnError(url, data, options);
-
-            this.usernameOrEmail = '';
-            this.code = '';
-
-            if (response.error) {
-                this.error = response.error;
-                return;
-            }
-
-            this.token = response.token;
-
-            this.$nextTick((_) => {
-                if (this.$refs.code) {
-                    this.$refs.code.focus();
-                }
-            });
-        },
-        getEmail(payload) {
-            return payload.email || payload.emailObfuscated || '';
-        },
-        addBrackets(str) {
-            return str ? `(${str})` : '';
-        },
-    },
-};
-</script>

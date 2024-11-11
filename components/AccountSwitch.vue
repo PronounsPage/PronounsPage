@@ -53,20 +53,20 @@ export default {
             'accounts',
         ]),
     },
-    mounted() {
-        this.$accounts();
+    async mounted() {
+        await this.$accounts();
 
         // just in case…
         setTimeout(this.validateAccounts, 1000);
         setInterval(this.validateAccounts, 60000);
     },
     methods: {
-        switchAccount(token) {
-            this.$setToken(token);
+        async switchAccount(token) {
+            await this.$setToken(token);
             setTimeout(() => window.location.reload(), 300);
         },
-        addAccount() {
-            this.$setToken(null);
+        async addAccount() {
+            await this.$setToken(null);
             this.$router.push({ name: 'user' });
             setTimeout(() => window.location.reload(), 300);
         },
@@ -79,11 +79,11 @@ export default {
                         },
                     });
                     if (!user || user.username !== username) {
-                        this.$removeToken(username);
+                        await this.$removeToken(username);
                     }
                 } catch (error) {
                     Sentry.captureException(error);
-                    this.$removeToken(username);
+                    await this.$removeToken(username);
                 }
             }
         },

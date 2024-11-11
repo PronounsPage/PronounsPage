@@ -102,7 +102,7 @@ export default {
                     this.error = res.error;
                     return;
                 }
-                this.$setToken(res.token);
+                await this.$setToken(res.token);
             } finally {
                 this.saving = false;
                 this.code = '';

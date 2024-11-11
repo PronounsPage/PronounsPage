@@ -1,9 +1,54 @@
+<script setup lang="ts">
+import opinions from '../src/opinions.ts';
+import type { Opinion } from '../src/opinions.ts';
+import { colours, styles } from '../src/styling.ts';
+
+const props = defineProps<{
+    readonly?: boolean;
+    maxitems?: number | undefined;
+}>();
+
+const modelValue = defineModel<Opinion[]>({ required: true });
+
+const showIconSelector = ref(false);
+
+const prototype = () => {
+    return { icon: '', description: '', colour: '', style: '' };
+};
+
+const skipIcons = [...Object.values(opinions).map((op) => op.icon), 'ad', 'helicopter', 'meh'];
+
+const validation = (v: Opinion) => {
+    if (JSON.stringify(v) === JSON.stringify(prototype())) {
+        return null;
+    }
+
+    if (!v.icon) {
+        return 'profile.opinions.validation.missingIcon';
+    }
+    if (!v.description) {
+        return 'profile.opinions.validation.missingDescription';
+    }
+    if (modelValue.value.filter((el) => el.icon === v.icon).length > 1) {
+        return 'profile.opinions.validation.duplicateIcon';
+    }
+    if (modelValue.value.filter((el) => el.description === v.description).length > 1) {
+        return 'profile.opinions.validation.duplicateDescription';
+    }
+    if (v.description.match(/\bkys\b/i) || v.description.match(/\bkill\b/i)) {
+        return 'profile.opinions.validation.kys';
+    }
+
+    return null;
+};
+</script>
+
 <template>
-    <ListInput v-model="v" :prototype="prototype()" :group="group" :readonly="readonly" :maxitems="maxitems">
+    <ListInput v-model="modelValue" :prototype="prototype()" :readonly="readonly" :maxitems="maxitems">
         <template #default="s">
             <button
                 type="button"
-                :class="['btn', readonly ? 'btn-light border' : 'btn-outline-secondary', showIconSelector === s.i ? 'btn-secondary text-white border' : '']"
+                :class="['btn', props.readonly ? 'btn-light border' : 'btn-outline-secondary', showIconSelector === s.i ? 'btn-secondary text-white border' : '']"
                 :disabled="readonly"
                 @click="showIconSelector = showIconSelector === s.i ? false : s.i"
             >
@@ -35,82 +80,20 @@
                 v-if="showIconSelector === s.i"
                 class="hanging shadow shadow-lg border"
                 :skip-icons="skipIcons"
-                @change="s.update({ ...s.val, icon: $event }); showIconSelector = false"
+                @change="(icon) => {
+                    s.update({ ...s.val, icon });
+                    showIconSelector = false;
+                }"
             />
         </template>
         <template #validation="s">
             <p v-if="validation(s.val)" class="small text-danger">
                 <Icon v="exclamation-triangle" />
-                <span class="ml-1">{{ $t(validation(s.val)) }}</span>
+                <span class="ml-1">{{ $t(validation(s.val)!) }}</span>
             </p>
         </template>
     </ListInput>
 </template>
-
-<script>
-import opinions from '../src/opinions.ts';
-import { colours, styles } from '../src/styling.ts';
-
-export default {
-    props: {
-        modelValue: {},
-        group: {},
-        readonly: { type: Boolean },
-        maxitems: { default: null, type: Number },
-    },
-    emits: ['update:modelValue'],
-    data() {
-        return {
-            v: this.modelValue,
-            showIconSelector: false,
-            colours,
-            styles,
-            skipIcons: [...Object.values(opinions).map((op) => op.icon), 'ad', 'helicopter', 'meh'],
-        };
-    },
-    watch: {
-        v() {
-            this.$emit('update:modelValue', this.v);
-        },
-        modelValue(v) {
-            this.v = v;
-        },
-    },
-    methods: {
-        prototype() {
-            return { icon: '', description: '', colour: '', style: '' };
-        },
-        setIcon(icon) {
-            this.v.icon = icon;
-            this.showIconSelector = false;
-            this.$emit('update:modelValue', this.v);
-        },
-        validation(v) {
-            if (JSON.stringify(v) === JSON.stringify(this.prototype())) {
-                return null;
-            }
-
-            if (!v.icon) {
-                return 'profile.opinions.validation.missingIcon';
-            }
-            if (!v.description) {
-                return 'profile.opinions.validation.missingDescription';
-            }
-            if (this.v.filter((el) => el.icon === v.icon).length > 1) {
-                return 'profile.opinions.validation.duplicateIcon';
-            }
-            if (this.v.filter((el) => el.description === v.description).length > 1) {
-                return 'profile.opinions.validation.duplicateDescription';
-            }
-            if (v.description.match(/\bkys\b/i) || v.description.match(/\bkill\b/i)) {
-                return 'profile.opinions.validation.kys';
-            }
-
-            return null;
-        },
-    },
-};
-</script>
 
 <style lang="scss" scoped>
 @import "assets/variables";
