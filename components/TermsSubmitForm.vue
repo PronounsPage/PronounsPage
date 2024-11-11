@@ -93,7 +93,7 @@
             </p>
         </form>
     </section>
-    <section v-else class="text-center">
+    <section v-else ref="section" class="text-center">
         <div class="alert alert-info">
             <T>crud.loginRequired</T>
         </div>
