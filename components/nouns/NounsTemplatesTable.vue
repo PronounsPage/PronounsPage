@@ -38,14 +38,8 @@ const templates = computed((): (MinimalNoun & { id: string })[] => {
             <th></th>
         </template>
         <template #row="{ el: template }">
-            <td>
-                <NounsItem :noun="template" gender="masc" />
-            </td>
-            <td>
-                <NounsItem :noun="template" gender="fem" />
-            </td>
-            <td>
-                <NounsItem :noun="template" gender="neutr" />
+            <td v-for="gender in genders" :key="gender">
+                <NounsItem :noun="template" :gender="gender" />
             </td>
             <th>
                 <ul class="list-unstyled list-btn-concise">
