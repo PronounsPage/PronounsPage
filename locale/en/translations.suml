@@ -888,6 +888,10 @@ user:
             Under one account you can have one card per language, and those cards are linked through the common @username.
             But you can might also want to set up multiple independent accounts, for example one for a work email footer,
             and a separate one for close friends. If you add them here, you'll be able to quickly switch between those accounts.
+    emailMissing: >
+        Your account was created with a method that didn't share a verified email address with us.
+        Please change the placeholder below to your email and confirm it with a code –
+        this way you'll have a fallback login method in case you lose access to the one you used.
 
 profile:
     description: 'Description'
