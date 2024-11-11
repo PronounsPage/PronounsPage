@@ -1,3 +1,94 @@
+<script setup lang="ts">
+import type { ComponentExposed } from 'vue-component-type-helpers';
+
+import type InclusiveSubmitForm from '~/components/InclusiveSubmitForm.vue';
+import type Table from '~/components/Table.vue';
+import { InclusiveEntry } from '~/src/classes.ts';
+import type { InclusiveEntryRaw } from '~/src/classes.ts';
+import { buildDict, clearUrl, clearLinkedText } from '~/src/helpers.ts';
+
+const props = defineProps<{
+    load?: boolean;
+}>();
+
+const { $translator: translator } = useNuxtApp();
+const config = useConfig();
+const filter = useFilterWithCategory();
+
+const dictionarytable = useTemplateRef<ComponentExposed<typeof Table>>('dictionarytable');
+watch(filter, () => {
+    if (dictionarytable.value) {
+        dictionarytable.value.reset();
+        dictionarytable.value.focus();
+    }
+});
+const form = useTemplateRef<InstanceType<typeof InclusiveSubmitForm>>('form');
+
+const entriesAsyncData = useAsyncData(async () => {
+    const entriesRaw = await $fetch<InclusiveEntryRaw[]>('/api/inclusive');
+
+    return buildDict(function* () {
+        const sorted = entriesRaw.sort((a, b) => {
+            if (a.approved && !b.approved) {
+                return 1;
+            }
+            if (!a.approved && b.approved) {
+                return -1;
+            }
+            return clearLinkedText(a.insteadOf.toLowerCase()).localeCompare(clearLinkedText(b.insteadOf.toLowerCase()));
+        });
+        for (const w of sorted) {
+            yield [w.id, new InclusiveEntry(w)];
+        }
+    });
+}, {
+    immediate: false,
+});
+
+onMounted(async () => {
+    if (props.load) {
+        await entriesAsyncData.execute();
+    }
+});
+const reloadEntries = async (): Promise<void> => {
+    await entriesAsyncData.execute();
+    form.value?.focus(false);
+};
+
+const entries = computed(() => {
+    if (entriesAsyncData.status.value !== 'success') {
+        return {};
+    }
+    return entriesAsyncData.data.value!;
+});
+const visibleEntries = computed(() => {
+    return Object.values(entries.value).filter((entry) => entry.matches(filter.value));
+});
+
+const dialogue = useDialogue();
+const edit = (entry: InclusiveEntry) => {
+    form.value?.edit(entry);
+};
+const approve = async (entry: InclusiveEntry): Promise<void> => {
+    await dialogue.postWithAlertOnError(`/api/inclusive/approve/${entry.id}`);
+    if (entry.base) {
+        delete entries.value[entry.base];
+    }
+    entry.approved = true;
+    entry.base = null;
+};
+const hide = async (entry: InclusiveEntry): Promise<void> => {
+    await dialogue.postWithAlertOnError(`/api/inclusive/hide/${entry.id}`);
+    entry.approved = false;
+};
+const remove = async (entry: InclusiveEntry): Promise<void> => {
+    await dialogue.confirm(translator.translate('crud.removeConfirm'), 'danger');
+
+    await dialogue.postWithAlertOnError(`/api/inclusive/remove/${entry.id}`);
+    delete entries.value[entry.id];
+};
+</script>
+
 <template>
     <Loading :value="entriesAsyncData.data.value">
         <ModerationSection
@@ -15,7 +106,7 @@
             @submit-clicked="form?.focus()"
         />
 
-        <Table ref="dictionarytable" :data="visibleEntries()" :columns="3" :marked="(el: InclusiveEntry) => !el.approved" fixed>
+        <Table ref="dictionarytable" :data="visibleEntries" :columns="3" :marked="(el) => !el.approved" fixed>
             <template #header>
                 <th class="text-nowrap">
                     <Icon v="comment-times" />
@@ -36,7 +127,7 @@
                 <template v-if="s">
                     <td>
                         <ul>
-                            <li v-for="w in s.el.insteadOf" class="text-strike">
+                            <li v-for="(w, i) in s.el.insteadOf" :key="i" class="text-strike">
                                 <LinkedText :text="w" noicons />
                             </li>
                         </ul>
@@ -63,13 +154,17 @@
                             <Diff switchable>
                                 <template #before>
                                     <ul>
-                                        <li v-for="w in entries[s.el.base].insteadOf" class="text-strike">
+                                        <li v-for="w in entries[s.el.base].insteadOf" :key="w" class="text-strike">
                                             <LinkedText :text="w" noicons />
                                         </li>
                                     </ul>
 
                                     <ul class="list-inline">
-                                        <li v-for="category in entries[s.el.base].categories" class="list-inline-item">
+                                        <li
+                                            v-for="category in entries[s.el.base].categories"
+                                            :key="category"
+                                            class="list-inline-item"
+                                        >
                                             <span class="badge bg-primary text-white">
                                                 {{ category }}
                                             </span>
@@ -78,13 +173,17 @@
                                 </template>
                                 <template #after>
                                     <ul>
-                                        <li v-for="w in s.el.insteadOf" class="text-strike">
+                                        <li v-for="(w, i) in s.el.insteadOf" :key="i" class="text-strike">
                                             <LinkedText :text="w" noicons />
                                         </li>
                                     </ul>
 
                                     <ul class="list-inline">
-                                        <li v-for="category in s.el.categories" class="list-inline-item">
+                                        <li
+                                            v-for="category in s.el.categories"
+                                            :key="category"
+                                            class="list-inline-item"
+                                        >
                                             <span class="badge bg-primary text-white">
                                                 {{ category }}
                                             </span>
@@ -96,7 +195,7 @@
                     </td>
                     <td>
                         <ul>
-                            <li v-for="w in s.el.say">
+                            <li v-for="(w, i) in s.el.say" :key="i">
                                 <LinkedText :text="w" noicons />
                             </li>
                         </ul>
@@ -107,24 +206,28 @@
                             <Diff switchable>
                                 <template #before>
                                     <ul>
-                                        <li v-for="w in entries[s.el.base].say"><LinkedText :text="w" noicons /></li>
+                                        <li v-for="(w, i) in entries[s.el.base].say" :key="i">
+                                            <LinkedText :text="w" noicons />
+                                        </li>
                                     </ul>
                                 </template>
                                 <template #after>
                                     <ul>
-                                        <li v-for="w in s.el.say"><LinkedText :text="w" noicons /></li>
+                                        <li v-for="(w, i) in s.el.say" :key="i">
+                                            <LinkedText :text="w" noicons />
+                                        </li>
                                     </ul>
                                 </template>
                             </Diff>
                         </small>
                     </td>
                     <td>
-                        <p v-for="p in s.el.because.split('\n\n')">
+                        <p v-for="(p, i) in s.el.because.split('\n\n')" :key="i">
                             <LinkedText :text="p" noicons />
                         </p>
 
                         <ul class="list-unstyled small">
-                            <li v-for="link in s.el.links">
+                            <li v-for="(link, i) in s.el.links" :key="i">
                                 <a :href="link" target="_blank" rel="noopener">
                                     <Icon v="external-link" />
                                     {{ clearUrl(link) }}
@@ -137,10 +240,12 @@
 
                             <Diff switchable>
                                 <template #before>
-                                    <p v-for="p in entries[s.el.base].because.split('\n\n')"><LinkedText :text="p" noicons /></p>
+                                    <p v-for="(p, i) in entries[s.el.base].because.split('\n\n')" :key="i">
+                                        <LinkedText :text="p" noicons />
+                                    </p>
 
                                     <ul class="list-unstyled small">
-                                        <li v-for="link in entries[s.el.base].links">
+                                        <li v-for="(link, i) in entries[s.el.base].links" :key="i">
                                             <a :href="link" target="_blank" rel="noopener">
                                                 <Icon v="external-link" />
                                                 {{ clearUrl(link) }}
@@ -149,10 +254,12 @@
                                     </ul>
                                 </template>
                                 <template #after>
-                                    <p v-for="p in s.el.because.split('\n\n')"><LinkedText :text="p" noicons /></p>
+                                    <p v-for="(p, i) in s.el.because.split('\n\n')" :key="i">
+                                        <LinkedText :text="p" noicons />
+                                    </p>
 
                                     <ul class="list-unstyled small">
-                                        <li v-for="link in s.el.links">
+                                        <li v-for="(link, i) in s.el.links" :key="i">
                                             <a :href="link" target="_blank" rel="noopener">
                                                 <Icon v="external-link" />
                                                 {{ clearUrl(link) }}
@@ -223,126 +330,6 @@
         </div>
     </Loading>
 </template>
-
-<script lang="ts">
-import { defineComponent } from 'vue';
-
-import useConfig from '../composables/useConfig.ts';
-import useDialogue from '../composables/useDialogue.ts';
-import { InclusiveEntry } from '../src/classes.ts';
-import type { InclusiveEntryRaw } from '../src/classes.ts';
-import { buildDict, clearUrl, clearLinkedText } from '../src/helpers.ts';
-
-import type InclusiveSubmitForm from './InclusiveSubmitForm.vue';
-import type Table from './Table.vue';
-
-interface Data {
-    clearUrl: typeof clearUrl;
-}
-
-export default defineComponent({
-    props: {
-        load: { type: Boolean },
-    },
-    setup() {
-        const filter = useFilterWithCategory();
-
-        const dictionarytable = useTemplateRef<InstanceType<typeof Table>>('dictionarytable');
-        watch(filter, () => {
-            if (dictionarytable.value) {
-                dictionarytable.value.reset();
-                dictionarytable.value.focus();
-            }
-        });
-
-        const entriesAsyncData = useAsyncData(async () => {
-            const entriesRaw = await $fetch<InclusiveEntryRaw[]>('/api/inclusive');
-
-            return buildDict(function* () {
-                const sorted = entriesRaw.sort((a, b) => {
-                    if (a.approved && !b.approved) {
-                        return 1;
-                    }
-                    if (!a.approved && b.approved) {
-                        return -1;
-                    }
-                    return clearLinkedText(a.insteadOf.toLowerCase()).localeCompare(clearLinkedText(b.insteadOf.toLowerCase()));
-                });
-                for (const w of sorted) {
-                    yield [w.id, new InclusiveEntry(w)];
-                }
-            });
-        }, {
-            immediate: false,
-        });
-
-        return {
-            config: useConfig(),
-            dialogue: useDialogue(),
-            filter,
-            entriesAsyncData,
-            dictionarytable,
-            form: useTemplateRef<InstanceType<typeof InclusiveSubmitForm>>('form'),
-        };
-    },
-    data(): Data {
-        return {
-            clearUrl,
-        };
-    },
-    computed: {
-        entries() {
-            if (this.entriesAsyncData.status.value !== 'success') {
-                return {};
-            }
-            return this.entriesAsyncData.data.value!;
-        },
-    },
-    mounted() {
-        if (this.load) {
-            this.loadEntries();
-        }
-    },
-    methods: {
-        async loadEntries(): Promise<void> {
-            if (this.entriesAsyncData.data.value !== null) {
-                return;
-            }
-            await this.entriesAsyncData.execute();
-        },
-        async reloadEntries(): Promise<void> {
-            await this.entriesAsyncData.execute();
-            this.form?.focus(false);
-        },
-        edit(entry: InclusiveEntry) {
-            this.form?.edit(entry);
-        },
-        async approve(entry: InclusiveEntry): Promise<void> {
-            await this.dialogue.postWithAlertOnError(`/api/inclusive/approve/${entry.id}`);
-            if (entry.base) {
-                delete this.entries[entry.base];
-            }
-            entry.approved = true;
-            entry.base = null;
-        },
-        async hide(entry: InclusiveEntry): Promise<void> {
-            await this.dialogue.postWithAlertOnError(`/api/inclusive/hide/${entry.id}`);
-            entry.approved = false;
-        },
-        async remove(entry: InclusiveEntry): Promise<void> {
-            await this.dialogue.confirm(this.$t('crud.removeConfirm'), 'danger');
-
-            await this.dialogue.postWithAlertOnError(`/api/inclusive/remove/${entry.id}`);
-            delete this.entries[entry.id];
-        },
-
-        // those must be methods, not computed, because when modified, they don't get updated in the view for some reason
-        visibleEntries(): InclusiveEntry[] {
-            return Object.values(this.entries).filter((n) => n.matches(this.filter));
-        },
-    },
-});
-</script>
 
 <style lang="scss">
     @import "assets/variables";

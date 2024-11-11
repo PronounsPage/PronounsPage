@@ -1,3 +1,101 @@
+<script setup lang="ts">
+import type { ComponentExposed } from 'vue-component-type-helpers';
+
+import type NounSubmitForm from '~/components/NounSubmitForm.vue';
+import type Table from '~/components/Table.vue';
+import { Noun, genders } from '~/src/classes.ts';
+import type { NounRaw } from '~/src/classes.ts';
+import { buildDict } from '~/src/helpers.ts';
+
+const props = defineProps<{
+    load?: boolean;
+}>();
+
+const { $translator: translator } = useNuxtApp();
+const config = useConfig();
+const filter = useFilterWithCategory();
+
+const dictionarytable = useTemplateRef<ComponentExposed<typeof Table>>('dictionarytable');
+watch(filter, () => {
+    if (dictionarytable.value) {
+        dictionarytable.value.reset();
+        dictionarytable.value.focus();
+    }
+});
+const form = useTemplateRef<InstanceType<typeof NounSubmitForm>>('form');
+
+const nounsAsyncData = useAsyncData(async () => {
+    const nounsRaw = await $fetch<NounRaw[]>('/api/nouns');
+
+    return buildDict(function* () {
+        const sorted = nounsRaw.sort((a, b) => {
+            if (a.approved && !b.approved) {
+                return 1;
+            }
+            if (!a.approved && b.approved) {
+                return -1;
+            }
+            return a.masc.toLowerCase().localeCompare(b.masc.toLowerCase(), config.locale);
+        });
+        for (const w of sorted) {
+            yield [w.id, new Noun(config, w)];
+        }
+    });
+}, {
+    immediate: false,
+});
+
+const loadNouns = async (): Promise<void> => {
+    if (nounsAsyncData.data.value === null) {
+        await nounsAsyncData.execute();
+    }
+};
+onMounted(async () => {
+    if (props.load) {
+        await loadNouns();
+    }
+});
+const reloadNouns = async (): Promise<void> => {
+    await nounsAsyncData.execute();
+    form.value?.focus(false);
+};
+
+const nouns = computed(() => {
+    if (nounsAsyncData.status.value !== 'success') {
+        return {};
+    }
+    return nounsAsyncData.data.value!;
+});
+const visibleNouns = computed(() => {
+    return Object.values(nouns.value).filter((n) => n.matches(filter.value));
+});
+
+const dialogue = useDialogue();
+const edit = (noun: Noun): void => {
+    form.value?.edit(noun);
+};
+const approve = async (noun: Noun): Promise<void> => {
+    await dialogue.postWithAlertOnError(`/api/nouns/approve/${noun.id}`);
+    if (noun.base) {
+        delete nouns.value[noun.base];
+    }
+    noun.approved = true;
+    noun.base = null;
+};
+const hide = async (noun: Noun): Promise<void> => {
+    await dialogue.postWithAlertOnError(`/api/nouns/hide/${noun.id}`);
+    noun.approved = false;
+};
+const remove = async (noun: Noun): Promise<void> => {
+    await dialogue.confirm(translator.translate('crud.removeConfirm'), 'danger');
+
+    await dialogue.postWithAlertOnError(`/api/nouns/remove/${noun.id}`);
+    delete nouns.value[noun.id];
+};
+
+defineExpose({ loadNouns });
+</script>
+
 <template>
     <Loading :value="nounsAsyncData.data.value">
         <ModerationSection
@@ -15,7 +113,7 @@
             @submit-clicked="form?.focus()"
         />
 
-        <Table ref="dictionarytable" :data="visibleNouns" :columns="3" :marked="(el: Noun) => !el.approved" fixed>
+        <Table ref="dictionarytable" :data="visibleNouns" :columns="3" :marked="(el) => !el.approved" fixed>
             <template #header>
                 <th v-for="gender in genders" :key="gender" class="text-nowrap">
                     <NounGenderLabel :gender="gender" />
@@ -61,7 +159,7 @@
                         <div v-if="s.el.sourcesData.length" class="div-three-columns">
                             <p><strong><T>sources.referenced</T><T>quotation.colon</T></strong></p>
                             <ul class="list-unstyled">
-                                <li v-for="source in s.el.sourcesData">
+                                <li v-for="source in s.el.sourcesData" :key="source.id">
                                     <SourceItem :source="source" />
                                 </li>
                             </ul>
@@ -142,120 +240,6 @@
         </template>
     </Loading>
 </template>
-
-<script lang="ts">
-import { defineComponent } from 'vue';
-
-import useConfig from '../composables/useConfig.ts';
-import useDialogue from '../composables/useDialogue.ts';
-import { Noun, genders } from '../src/classes.ts';
-import type { NounRaw } from '../src/classes.ts';
-import { buildDict } from '../src/helpers.ts';
-
-import type NounSubmitForm from './NounSubmitForm.vue';
-import type Table from './Table.vue';
-
-export default defineComponent({
-    props: {
-        load: { type: Boolean },
-    },
-    setup() {
-        const config = useConfig();
-        const filter = useFilterWithCategory();
-
-        const dictionarytable = useTemplateRef<InstanceType<typeof Table>>('dictionarytable');
-        watch(filter, () => {
-            if (dictionarytable.value) {
-                dictionarytable.value.reset();
-                dictionarytable.value.focus();
-            }
-        });
-
-        const nounsAsyncData = useAsyncData(async () => {
-            const nounsRaw = await $fetch<NounRaw[]>('/api/nouns');
-
-            return buildDict(function* () {
-                const sorted = nounsRaw.sort((a, b) => {
-                    if (a.approved && !b.approved) {
-                        return 1;
-                    }
-                    if (!a.approved && b.approved) {
-                        return -1;
-                    }
-                    return a.masc.toLowerCase().localeCompare(b.masc.toLowerCase(), config.locale);
-                });
-                for (const w of sorted) {
-                    yield [w.id, new Noun(config, w)];
-                }
-            });
-        }, {
-            immediate: false,
-        });
-        return {
-            config,
-            dialogue: useDialogue(),
-            filter,
-            nounsAsyncData,
-            dictionarytable,
-            form: useTemplateRef<InstanceType<typeof NounSubmitForm>>('form'),
-        };
-    },
-    data() {
-        return {
-            genders,
-        };
-    },
-    computed: {
-        nouns() {
-            if (this.nounsAsyncData.status.value !== 'success') {
-                return {};
-            }
-            return this.nounsAsyncData.data.value!;
-        },
-        visibleNouns() {
-            return Object.values(this.nouns).filter((n) => n.matches(this.filter));
-        },
-    },
-    mounted() {
-        if (this.load) {
-            this.loadNouns();
-        }
-    },
-    methods: {
-        async loadNouns(): Promise<void> {
-            if (this.nounsAsyncData.data.value !== null) {
-                return;
-            }
-            await this.nounsAsyncData.execute();
-        },
-        async reloadNouns(): Promise<void> {
-            await this.nounsAsyncData.execute();
-            this.form?.focus(false);
-        },
-        edit(noun: Noun): void {
-            this.form?.edit(noun);
-        },
-        async approve(noun: Noun): Promise<void> {
-            await this.dialogue.postWithAlertOnError(`/api/nouns/approve/${noun.id}`);
-            if (noun.base) {
-                delete this.nouns[noun.base];
-            }
-            noun.approved = true;
-            noun.base = null;
-        },
-        async hide(noun: Noun): Promise<void> {
-            await this.dialogue.postWithAlertOnError(`/api/nouns/hide/${noun.id}`);
-            noun.approved = false;
-        },
-        async remove(noun: Noun): Promise<void> {
-            await this.dialogue.confirm(this.$t('crud.removeConfirm'), 'danger');
-
-            await this.dialogue.postWithAlertOnError(`/api/nouns/remove/${noun.id}`);
-            delete this.nouns[noun.id];
-        },
-    },
-});
-</script>
 
 <style lang="scss">
     @import "assets/variables";
