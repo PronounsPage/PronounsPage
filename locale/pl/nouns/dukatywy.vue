@@ -72,12 +72,12 @@
                             <td>
                                 <ul class="list-singular">
                                     <li v-for="w in noun.neutr">
-                                        <Declension :word="w" :template="noun.declension" />
+                                        <NounsDeclension :word="w" :template="noun.declension" />
                                     </li>
                                 </ul>
                                 <ul class="list-plural">
                                     <li v-for="w in noun.neutrPl">
-                                        <Declension :word="w" plural :singular-options="noun.neutr" :template="noun.declension" />
+                                        <NounsDeclension :word="w" plural :singular-options="noun.neutr" :template="noun.declension" />
                                     </li>
                                 </ul>
                             </td>
@@ -97,11 +97,11 @@
                 <div class="d-flex flex-column flex-md-row">
                     <div class="p-3">
                         <h5>⋅ <T>nouns.singular</T></h5>
-                        <Declension word="" :template="dukajExtendedDeclension" open />
+                        <NounsDeclension word="" :template="dukajExtendedDeclension" open />
                     </div>
                     <div class="p-3">
                         <h5>⁖ <T>nouns.plural</T></h5>
-                        <Declension word="" :template="dukajExtendedDeclension" open plural />
+                        <NounsDeclension word="" :template="dukajExtendedDeclension" open plural />
                     </div>
                 </div>
             </div>
@@ -172,12 +172,12 @@
                                 <td>
                                     <ul class="list-singular">
                                         <li v-for="w in generatorResult.neutr">
-                                            <Declension :word="w" :template="generatorResult.declension" />
+                                            <NounsDeclension :word="w" :template="generatorResult.declension" />
                                         </li>
                                     </ul>
                                     <ul class="list-plural">
                                         <li v-for="w in generatorResult.neutrPl">
-                                            <Declension :word="w" :template="generatorResult.declension" plural />
+                                            <NounsDeclension :word="w" :template="generatorResult.declension" plural />
                                         </li>
                                     </ul>
                                 </td>

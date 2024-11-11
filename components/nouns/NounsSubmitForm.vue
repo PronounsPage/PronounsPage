@@ -105,7 +105,7 @@ defineExpose({ edit, focus });
                     <label><strong>⋅ <T>nouns.singular</T></strong></label>
                 </div>
                 <div v-for="gender in genders" :key="gender" class="col-6 col-sm">
-                    <label><strong><NounGenderLabel :gender="gender" /></strong></label>
+                    <label><strong><NounsGenderLabel :gender="gender" /></strong></label>
                     <ListInput
                         v-model="form[gender]"
                         :maxlength="36"
@@ -118,7 +118,7 @@ defineExpose({ edit, focus });
                     <label><strong>⁖ <T>nouns.plural</T></strong></label>
                 </div>
                 <div v-for="gender in genders" :key="gender" class="col-6 col-sm">
-                    <label class="d-md-none"><strong><NounGenderLabel :gender="gender" /></strong></label>
+                    <label class="d-md-none"><strong><NounsGenderLabel :gender="gender" /></strong></label>
                     <ListInput
                         v-model="form[`${gender}Pl`]"
                         :maxlength="36"
@@ -183,7 +183,7 @@ defineExpose({ edit, focus });
                                 </button>
                             </template>
                         </div>
-                        <NounTemplatesTable :template-base="templateBase" :filter="templateFilter">
+                        <NounsTemplatesTable :template-base="templateBase" :filter="templateFilter">
                             <template #buttons="{ template }">
                                 <li>
                                     <button
@@ -197,7 +197,7 @@ defineExpose({ edit, focus });
                                     </button>
                                 </li>
                             </template>
-                        </NounTemplatesTable>
+                        </NounsTemplatesTable>
                     </div>
                 </div>
             </template>

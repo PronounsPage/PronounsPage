@@ -17,7 +17,7 @@
 
         <FilterBar v-if="config.nouns.templates?.filter" v-model="filter" />
 
-        <NounTemplatesTable :filter="filter" />
+        <NounsTemplatesTable :filter="filter" />
     </Page>
 </template>
 
