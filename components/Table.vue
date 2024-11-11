@@ -1,3 +1,59 @@
+<script setup lang="ts" generic="T extends {id: string}">
+type VPage = {
+    page: number;
+    text: string | number;
+    enabled: boolean;
+} | {
+    page?: never;
+    text: string;
+    enabled: false;
+};
+
+const props = withDefaults(defineProps<{
+    data: T[];
+    columns: number;
+    perPage?: number;
+    marked?: (element: T) => boolean;
+    fixed?: boolean;
+    count?: boolean;
+}>(), {
+    perPage: 30,
+});
+const page = ref(0);
+
+const dataPage = computed((): T[] => {
+    return props.data.slice(page.value * props.perPage, (page.value + 1) * props.perPage);
+});
+const pages = computed((): number => {
+    return Math.ceil(props.data.length / props.perPage);
+});
+const pagesRange = computed((): VPage[] => {
+    const vPages = [];
+    vPages.push({ page: 0, text: '«', enabled: page.value > 0 });
+    vPages.push({ page: page.value - 1, text: '‹', enabled: page.value > 0 });
+    for (let i = 0; i < pages.value; i++) {
+        if (i <= 4 || (page.value - 3 <= i && i <= page.value + 3) || i >= pages.value - 3) {
+            vPages.push({ page: i, text: i + 1, enabled: true });
+        } else if (vPages[vPages.length - 1].text !== '…') {
+            vPages.push({ text: '…', enabled: false } as const);
+        }
+    }
+    vPages.push({ page: page.value + 1, text: '›', enabled: page.value < pages.value - 1 });
+    vPages.push({ page: pages.value - 1, text: '»', enabled: page.value < pages.value - 1 });
+    return vPages;
+});
+
+const section = useTemplateRef<HTMLElement>('section');
+defineExpose({
+    reset() {
+        page.value = 0;
+    },
+    focus() {
+        section.value?.scrollIntoView();
+    },
+});
+</script>
+
 <template>
     <section ref="section" class="table-responsive scroll-mt-7">
         <table :class="['table table-striped table-hover', fixed ? `table-fixed-${columns}` : '']">
@@ -6,7 +62,11 @@
                     <td :colspan="columns">
                         <nav v-if="pages > 1">
                             <ul class="pagination pagination-sm justify-content-center mb-0">
-                                <li v-for="p in pagesRange" :class="['page-item', p.page === page ? 'active' : '', p.enabled ? '' : 'disabled']">
+                                <li
+                                    v-for="p in pagesRange"
+                                    :key="p.text"
+                                    :class="['page-item', p.page === page ? 'active' : '', p.enabled ? '' : 'disabled']"
+                                >
                                     <a v-if="p.enabled" class="page-link" href="#" @click.prevent="page = p.page">
                                         {{ p.text }}
                                     </a>
@@ -30,7 +90,7 @@
             </thead>
             <tbody>
                 <template v-if="data.length">
-                    <tr v-for="el in dataPage" :key="el[rowKey]" :class="{ marked: marked ? marked(el) : false }">
+                    <tr v-for="el in dataPage" :key="el.id" :class="{ marked: marked ? marked(el) : false }">
                         <slot name="row" :el="el"></slot>
                     </tr>
                 </template>
@@ -50,7 +110,11 @@
                     <td :colspan="columns + 1">
                         <nav v-if="pages > 1">
                             <ul class="pagination pagination-sm justify-content-center">
-                                <li v-for="p in pagesRange" :class="['page-item', p.page === page ? 'active' : '', p.enabled ? '' : 'disabled']">
+                                <li
+                                    v-for="p in pagesRange"
+                                    :key="p.text"
+                                    :class="['page-item', p.page === page ? 'active' : '', p.enabled ? '' : 'disabled']"
+                                >
                                     <a v-if="p.enabled" class="page-link" href="#" @click.prevent="page = p.page">
                                         {{ p.text }}
                                     </a>
@@ -66,69 +130,6 @@
         </table>
     </section>
 </template>
-
-<script lang="ts">
-import { defineComponent } from 'vue';
-
-type VPage = {
-    page: number;
-    text: string | number;
-    enabled: boolean;
-} | {
-    page?: never;
-    text: string;
-    enabled: false;
-};
-
-export default defineComponent({
-    props: {
-        data: { required: true, type: Array },
-        columns: { required: true, type: Number },
-        perPage: { default: 30, type: Number },
-        rowKey: { default: 'id', type: String },
-        marked: { type: Function },
-        fixed: { type: Boolean },
-        count: { type: Boolean },
-    },
-    setup() {
-        return {
-            section: useTemplateRef<HTMLElement>('section'),
-            page: ref(0),
-        };
-    },
-    computed: {
-        dataPage(): unknown {
-            return this.data.slice(this.page * this.perPage, (this.page + 1) * this.perPage);
-        },
-        pages(): number {
-            return Math.ceil(this.data.length / this.perPage);
-        },
-        pagesRange(): VPage[] {
-            const vPages = [];
-            vPages.push({ page: 0, text: '«', enabled: this.page > 0 });
-            vPages.push({ page: this.page - 1, text: '‹', enabled: this.page > 0 });
-            for (let i = 0; i < this.pages; i++) {
-                if (i <= 4 || this.page - 3 <= i && i <= this.page + 3 || i >= this.pages - 3) {
-                    vPages.push({ page: i, text: i + 1, enabled: true });
-                } else if (vPages[vPages.length - 1].text !== '…') {
-                    vPages.push({ text: '…', enabled: false } as const);
-                }
-            }
-            vPages.push({ page: this.page + 1, text: '›', enabled: this.page < this.pages - 1 });
-            vPages.push({ page: this.pages - 1, text: '»', enabled: this.page < this.pages - 1 });
-            return vPages;
-        },
-    },
-    methods: {
-        reset() {
-            this.page = 0;
-        },
-        focus() {
-            this.section?.scrollIntoView();
-        },
-    },
-});
-</script>
 
 <style lang="scss">
     @import "assets/variables";

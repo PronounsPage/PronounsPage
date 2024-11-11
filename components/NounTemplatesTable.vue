@@ -1,3 +1,34 @@
+<script setup lang="ts">
+import { genders, gendersWithNumerus } from '~/src/classes.ts';
+import type { MinimalNoun } from '~/src/classes.ts';
+import { nounTemplates } from '~/src/data.ts';
+
+const props = withDefaults(defineProps<{
+    templateBase?: string;
+    filter?: string;
+}>(), {
+    templateBase: '',
+    filter: '',
+});
+
+const templates = computed((): (MinimalNoun & { id: string })[] => {
+    return nounTemplates.filter((template) => {
+        for (const field of gendersWithNumerus) {
+            for (const value of template[field]) {
+                if (value.toLowerCase().includes(props.filter)) {
+                    return true;
+                }
+            }
+        }
+    }).map((template, i) => {
+        return {
+            id: `template-${i}`,
+            ...template.fill(props.templateBase || '-'),
+        };
+    });
+});
+</script>
+
 <template>
     <Table :data="templates" :columns="3" fixed>
         <template #header>
@@ -29,38 +60,3 @@
         </template>
     </Table>
 </template>
-
-<script lang="ts">
-import { defineComponent } from 'vue';
-
-import { genders, gendersWithNumerus } from '../src/classes.ts';
-import type { MinimalNoun } from '../src/classes.ts';
-import { nounTemplates } from '../src/data.ts';
-
-export default defineComponent({
-    props: {
-        templateBase: { default: '', type: String },
-        filter: { default: '', type: String },
-    },
-    data() {
-        return {
-            genders,
-        };
-    },
-    computed: {
-        templates(): MinimalNoun[] {
-            return nounTemplates.filter((template) => {
-                for (const field of gendersWithNumerus) {
-                    for (const value of template[field]) {
-                        if (value.toLowerCase().includes(this.filter)) {
-                            return true;
-                        }
-                    }
-                }
-            }).map((template) => {
-                return template.fill(this.templateBase || '-');
-            });
-        },
-    },
-});
-</script>
