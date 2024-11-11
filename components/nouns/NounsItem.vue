@@ -10,8 +10,9 @@ const config = useConfig();
 </script>
 
 <template>
-    <div>
-        <ul class="list-singular">
+    <div class="d-flex flex-md-column gap-2 h-md-100">
+        <NounsGenderLabel class="bold d-md-none" :gender="gender" concise />
+        <ul class="list-singular col mb-0">
             <li v-for="(w, i) in noun[gender]" :key="i">
                 <Abbreviation v-slot="{ word }" :v="w">
                     <NounsDeclension
@@ -23,7 +24,7 @@ const config = useConfig();
                 </Abbreviation>
             </li>
         </ul>
-        <ul v-if="config.nouns.plurals" class="list-plural">
+        <ul v-if="config.nouns.plurals" class="list-plural col mb-0">
             <li v-for="(w, i) in noun[`${gender}Pl`]" :key="i">
                 <Abbreviation v-slot="{ word }" :v="w">
                     <NounsDeclension

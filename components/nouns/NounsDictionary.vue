@@ -115,15 +115,15 @@ defineExpose({ loadNouns });
 
         <Table ref="dictionarytable" :data="visibleNouns" :columns="3" :marked="(el) => !el.approved" fixed>
             <template #header>
-                <th v-for="gender in genders" :key="gender" class="text-nowrap">
+                <div v-for="gender in genders" :key="gender" class="d-none d-md-block col p-2 bold">
                     <NounsGenderLabel :gender="gender" />
-                </th>
-                <th></th>
+                </div>
+                <div class="col-1"></div>
             </template>
 
             <template #row="s">
                 <template v-if="s">
-                    <td v-for="gender in genders" :key="gender">
+                    <div v-for="gender in genders" :key="gender" class="col-12 col-md p-2">
                         <NounsItem :noun="s.el" :gender="gender" />
 
                         <small v-if="s.el.base && nouns[s.el.base]">
@@ -136,15 +136,15 @@ defineExpose({ loadNouns });
 
                         <div v-if="gender === 'neutr' && s.el.sourcesData.length" class="div-three-columns">
                             <p><strong><T>sources.referenced</T><T>quotation.colon</T></strong></p>
-                            <ul class="list-unstyled">
+                            <ul class="list-unstyled mb-0">
                                 <li v-for="source in s.el.sourcesData" :key="source.id">
                                     <SourceItem :source="source" />
                                 </li>
                             </ul>
                         </div>
-                    </td>
-                    <td>
-                        <ul class="list-unstyled list-btn-concise">
+                    </div>
+                    <div class="col-12 col-md-1 p-2">
+                        <ul class="d-flex flex-md-column list-unstyled list-btn-concise mb-0">
                             <template v-if="$isGranted('nouns')">
                                 <li v-if="s.el.author" class="small">
                                     <nuxt-link :to="`/@${s.el.author}`" class="btn btn-concise btn-outline-dark btn-sm m-1">
@@ -197,7 +197,7 @@ defineExpose({ loadNouns });
                                 </a>
                             </li>
                         </ul>
-                    </td>
+                    </div>
                 </template>
             </template>
 

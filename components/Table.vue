@@ -56,78 +56,68 @@ defineExpose({
 
 <template>
     <section ref="section" class="table-responsive scroll-mt-7">
-        <table :class="['table table-striped table-hover', fixed ? `table-fixed-${columns}` : '']">
-            <thead>
-                <tr>
-                    <td :colspan="columns">
-                        <nav v-if="pages > 1">
-                            <ul class="pagination pagination-sm justify-content-center mb-0">
-                                <li
-                                    v-for="p in pagesRange"
-                                    :key="p.text"
-                                    :class="['page-item', p.page === page ? 'active' : '', p.enabled ? '' : 'disabled']"
-                                >
-                                    <a v-if="p.enabled" class="page-link" href="#" @click.prevent="page = p.page">
-                                        {{ p.text }}
-                                    </a>
-                                    <span v-else class="page-link">
-                                        {{ p.text }}
-                                    </span>
-                                </li>
-                            </ul>
-                        </nav>
-                    </td>
-                </tr>
-                <tr v-if="count">
-                    <td :colspan="columns">
-                        <T>table.count</T><T>quotation.colon</T>
-                        <strong>{{ data.length }}</strong>
-                    </td>
-                </tr>
-                <tr>
-                    <slot name="header"></slot>
-                </tr>
-            </thead>
-            <tbody>
-                <template v-if="data.length">
-                    <tr v-for="el in dataPage" :key="el.id" :class="{ marked: marked ? marked(el) : false }">
-                        <slot name="row" :el="el"></slot>
-                    </tr>
-                </template>
-                <template v-else>
-                    <tr>
-                        <td :colspan="columns" class="text-center">
-                            <slot name="empty">
-                                <Icon v="search" />
-                                <T>table.empty</T>
-                            </slot>
-                        </td>
-                    </tr>
-                </template>
-            </tbody>
-            <tfoot>
-                <tr>
-                    <td :colspan="columns + 1">
-                        <nav v-if="pages > 1">
-                            <ul class="pagination pagination-sm justify-content-center">
-                                <li
-                                    v-for="p in pagesRange"
-                                    :key="p.text"
-                                    :class="['page-item', p.page === page ? 'active' : '', p.enabled ? '' : 'disabled']"
-                                >
-                                    <a v-if="p.enabled" class="page-link" href="#" @click.prevent="page = p.page">
-                                        {{ p.text }}
-                                    </a>
-                                    <span v-else class="page-link">
-                                        {{ p.text }}
-                                    </span>
-                                </li>
-                            </ul>
-                        </nav>
-                    </td>
-                </tr>
-            </tfoot>
-        </table>
+        <div class="container">
+            <nav v-if="pages > 1" class="d-flex justify-content-center p-2">
+                <ul class="pagination pagination-sm justify-content-center mb-0">
+                    <li
+                        v-for="p in pagesRange"
+                        :key="p.text"
+                        :class="['page-item', p.page === page ? 'active' : '', p.enabled ? '' : 'disabled']"
+                    >
+                        <a v-if="p.enabled" class="page-link" href="#" @click.prevent="page = p.page">
+                            {{ p.text }}
+                        </a>
+                        <span v-else class="page-link">
+                            {{ p.text }}
+                        </span>
+                    </li>
+                </ul>
+            </nav>
+            <div v-if="count" class="d-flex">
+                <div class="col">
+                    <T>table.count</T><T>quotation.colon</T>
+                    <strong>{{ data.length }}</strong>
+                </div>
+            </div>
+            <div class="d-flex border-top">
+                <slot name="header"></slot>
+            </div>
+            <template v-if="data.length">
+                <div
+                    v-for="el in dataPage"
+                    :key="el.id"
+                    :class="['d-flex flex-wrap border-top row-content', marked?.(el) ? 'marked' : '']"
+                >
+                    <slot name="row" :el="el"></slot>
+                </div>
+            </template>
+            <template v-else>
+                <div class="d-flex">
+                    <div class="text-center col">
+                        <slot name="empty">
+                            <Icon v="search" />
+                            <T>table.empty</T>
+                        </slot>
+                    </div>
+                </div>
+            </template>
+            <nav v-if="pages > 1" class="d-flex justify-content-center p-2 border-top">
+                <ul class="pagination pagination-sm justify-content-center">
+                    <li
+                        v-for="p in pagesRange"
+                        :key="p.text"
+                        :class="['page-item', p.page === page ? 'active' : '', p.enabled ? '' : 'disabled']"
+                    >
+                        <a v-if="p.enabled" class="page-link" href="#" @click.prevent="page = p.page">
+                            {{ p.text }}
+                        </a>
+                        <span v-else class="page-link">
+                            {{ p.text }}
+                        </span>
+                    </li>
+                </ul>
+            </nav>
+        </div>
     </section>
 </template>
 
@@ -136,5 +126,18 @@ defineExpose({
 
     .marked {
         border-inline-start: 3px solid $primary;
+    }
+
+    .row-content {
+        background-color: var(--bs-table-bg);
+        border-bottom-width: var(--bs-border-width);
+
+        &:nth-child(odd) {
+            background: rgba(var(--bs-emphasis-color-rgb), 0.05);
+        }
+
+        &:hover {
+            background: rgba(var(--bs-emphasis-color-rgb), 0.075);
+        }
     }
 </style>
