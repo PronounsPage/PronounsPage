@@ -4,7 +4,7 @@
 
 ![Zdjęcie slajdu prezentacji z tekstem: Związki partnerskie – założenia ustawy o rejestrowanych związkach partnerskich i ustawy wprowadzającej](/img-local/blog/kprm-2-5.jpg)
 
-_Rządowe konsultacje projektu ustawy o związkach partnerskich trwają do 15 listopada 2024 roku. Zgłaszanie uwag jest możliwe poprzez opcję „wyślij komentarz do projektu”, na portalu Rządowego Procesu Legislacyjnego. Poniżej publikujemy stanowisko przesłane przez Kolektyw „Rada Języka Neutralnego”. Wszystkie osoby, które nie wysłały jeszcze uwag, zachęcamy do przesyłania opinii – możecie skopiować nasze stanowisko lub na jego podstawie zredagować własne._
+_Rządowe konsultacje projektu ustawy o związkach partnerskich trwają do 15 listopada 2024 roku. Zgłaszanie uwag jest możliwe poprzez opcję „[wyślij komentarz do projektu](https://legislacja.rcl.gov.pl/projekt/12390651/komentarz)” na portalu Rządowego Procesu Legislacyjnego lub mejlowo, pod adresem [konsultacje.zwiazki@kprm.gov.pl](mailto:konsultacje.zwiazki@kprm.gov.pl). Poniżej publikujemy stanowisko przesłane przez Kolektyw „Rada Języka Neutralnego”. Wszystkie osoby, które nie wysłały jeszcze uwag, zachęcamy do przesyłania opinii – możecie skopiować nasze stanowisko lub na jego podstawie zredagować własne._
 
 _Możecie także skorzystać z ułatwień technologicznych, proponowanych m.in. przez [Miłość Nie Wyklucza](https://mnw.org.pl/media/konsultacje-zwiazkow-partnerskich-milosc-nie-wyklucza-zaprasza-do-pisania-do-rzadu) czy [Akcję Demokrację](https://kampania.akcjademokracja.pl/letters/zabierz-glos-w-konsultacjach-publicznych-ustawy-o-zwiazkach-partnerskich)._
 
@@ -30,4 +30,4 @@ Mamy nadzieję, że rząd naszego kraju wywiąże się z obietnic wyborczych i b
 
 Z poważaniem,  
 Kolektyw „Rada Języka Neutralnego”, prowadzący portal zaimki.pl  
-(w składzie: Anna Tess Gołębiowska-Kmieciak, Tomasz Vos-Malenkowicz, Andrea Vos, Archie Pałka, Tymoteusz Lisowski, Karolina Grenda, Sybil Grzybowski)
+(w składzie: Anna Tess Gołębiowska-Kmieciak, Tomasz Vos-Malenkowicz, Andrea Vos, Archie Pałka, Tymoteusz Lisowski, Karolina Grenda, Sybil Grzybowski, Szymon Misiek)
