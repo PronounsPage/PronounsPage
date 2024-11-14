@@ -1,3 +1,5 @@
+import type { gendersWithNumerus } from '~/src/classes.ts';
+
 export type PronounData<M extends string> = {
     key: string;
     description: string;
@@ -26,11 +28,6 @@ export interface PronounExamplesData {
     isHonorific?: boolean;
 }
 
-export interface NounTemplatesData {
-    masc: string;
-    fem: string;
-    neutr: string;
-    mascPl: string;
-    femPl: string;
-    neutrPl: string;
-}
+export type NounTemplatesData = {
+    [G in typeof gendersWithNumerus[number]]?: string;
+};
