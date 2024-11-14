@@ -4,6 +4,8 @@ import type { Config } from '../locale/config.ts';
 import { buildDict, buildList, capitalise, escapeControlSymbols, escapePronunciationString } from './helpers.ts';
 import type { Translator } from './translator.ts';
 
+import type { NounTemplatesData } from '~/locale/data.ts';
+
 export class ExamplePart {
     variable: boolean;
     str: string;
@@ -1031,14 +1033,14 @@ export class NounTemplate {
         this.neutrPl = neutrPl;
     }
 
-    static from(data: Record<typeof gendersWithNumerus[number], string>): NounTemplate {
+    static from(data: NounTemplatesData): NounTemplate {
         return new NounTemplate(
-            data.masc.split('/'),
-            data.fem.split('/'),
-            data.neutr.split('/'),
-            data.mascPl.split('/'),
-            data.femPl.split('/'),
-            data.neutrPl.split('/'),
+            data.masc?.split('/') ?? [],
+            data.fem?.split('/') ?? [],
+            data.neutr?.split('/') ?? [],
+            data.mascPl?.split('/') ?? [],
+            data.femPl?.split('/') ?? [],
+            data.neutrPl?.split('/') ?? [],
         );
     }
 
