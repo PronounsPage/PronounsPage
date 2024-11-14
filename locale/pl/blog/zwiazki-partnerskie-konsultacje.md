@@ -26,8 +26,8 @@ Druga kwestia to uregulowanie dostępu do uroczystej ceremonii zawarcia związku
 
 Ponadto uważamy, że skoro rząd nalega na utworzenie rejestrowanego związku partnerskiego jako instytucji odrębnej i różnej od małżeństwa, to związki takie powinny być formą zdecydowanie bardziej odważną i nowoczesną niż małżeństwa, a więc powinny umożliwiać sformalizowanie związku przez więcej niż dwie osoby. Osoby w relacjach poliamorycznych są niezauważane przez polski system prawny, a formuła związku innego niż małżeński pozwalałaby na dostrzeżenie ich potrzeb.
 
-Mamy nadzieję, że rząd naszego kraju wywiąże się z obietnic wyborczych i będzie pracować nad Polską, w której wszystkie osoby będą miały zagwarantowane bezpieczeństwo i równość wobec prawa.
+Mamy nadzieję, że rząd naszego kraju wywiąże się z obietnic wyborczych i będzie pracować nad Polską, w której wszystkie osoby będą miały zagwarantowane bezpieczeństwo, równość wobec prawa, godność i prawa człowieka.
 
 Z poważaniem,  
-Kolektyw „Rada Języka Polskiego”, prowadzący portal zaimki.pl  
-(w składzie: Anna Tess Gołębiowska-Kmieciak, Tomasz Vos-Malenkowicz, Andrea Vos, Archie Pałka, Tymoteusz Lisowski)
+Kolektyw „Rada Języka Neutralnego”, prowadzący portal zaimki.pl  
+(w składzie: Anna Tess Gołębiowska-Kmieciak, Tomasz Vos-Malenkowicz, Andrea Vos, Archie Pałka, Tymoteusz Lisowski, Karolina Grenda, Sybil Grzybowski)
