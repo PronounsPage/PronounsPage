@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { buildAnyPronounsList } from '~/src/buildPronoun.ts';
+import { buildAnyPronounsList, normaliseKey } from '~/src/buildPronoun.ts';
 import { ExampleCategory } from '~/src/classes.ts';
 import type { Pronoun, MergedPronounGroup } from '~/src/classes.ts';
 import { examples, pronouns, pronounLibrary } from '~/src/data.ts';
@@ -28,7 +28,7 @@ const groupKey = route.params.group as string;
 let pronounGroups: MergedPronounGroup['groups'] = [];
 let short = translator.translate('pronouns.any.short');
 if (groupKey) {
-    const merged = pronounLibrary.byKey()[groupKey];
+    const merged = pronounLibrary.byKey()[normaliseKey(groupKey)];
     pronounGroups = merged?.groups;
     short = merged?.short(translator);
 }

@@ -8,8 +8,10 @@ import { configWithPronouns } from './fixtures/config.ts';
 import type { Translations } from '~/locale/translations.ts';
 import { PronounGroup } from '~/src/classes.ts';
 
-const translations: Translations = {
-    pronouns: {
+const translations: Translations = {};
+
+beforeEach(() => {
+    translations.pronouns = {
         any: {
             short: 'any',
         },
@@ -19,8 +21,9 @@ const translations: Translations = {
             description: 'description',
         },
         or: 'or',
-    },
-};
+    };
+});
+
 const translator = new Translator(translations, translations, configWithPronouns);
 
 // workaround to be independent of the current selected locale
@@ -47,9 +50,20 @@ test('finds pronouns by canonical name', () => {
     expect(actual).toBeDefined();
     expect(actual).toBe(pronouns.they);
 });
+test('finds pronouns case insensitively by canonical name', () => {
+    const actual = buildPronoun(pronouns, 'They', config, translator);
+    expect(actual).toBeDefined();
+    expect(actual).toBe(pronouns.they);
+});
 
 test('finds pronouns by alias', () => {
     const actual = buildPronoun(pronouns, 'they/them', config, translator);
+    expect(actual).toBeDefined();
+    expect(actual).toBe(pronouns.they);
+});
+
+test('finds pronouns case insensitively by alias', () => {
+    const actual = buildPronoun(pronouns, 'They/Them', config, translator);
     expect(actual).toBeDefined();
     expect(actual).toBe(pronouns.they);
 });
@@ -412,7 +426,7 @@ describe('building the short of a pronoun usage', () => {
         const actual = buildPronounUsage(pronounLibrary, ':A', config, translator);
         expect(actual).toMatchObject({ short: { options: ['A/A\'s'], glue: ' or ' } });
     });
-    describe('of null route without specific translation', () => {
+    describe('of null route', () => {
         beforeEach(() => {
             config.pronouns.null = nullPronounsConfig;
         });
@@ -430,6 +444,10 @@ describe('building the short of a pronoun usage', () => {
 
             const actual = buildPronounUsage(pronounLibrary, 'no-pronouns', config, translator);
             expect(actual).toEqual({ short: { options: ['no pronouns'] } });
+        });
+        test('is case insensitive', () => {
+            const actual = buildPronounUsage(pronounLibrary, 'Avoiding', config, translator);
+            expect(actual).toEqual({ short: { options: ['avoiding'] } });
         });
     });
     test('of emojiself', () => {
@@ -463,23 +481,43 @@ describe('building the short of a pronoun usage', () => {
             const actual = buildPronounUsage(pronounLibrary, 'mirror', config, translator);
             expect(actual).toEqual({ short: { options: ['mirror pronouns'] } });
         });
+        test('is case insensitive', () => {
+            const actual = buildPronounUsage(pronounLibrary, 'Mirror', config, translator);
+            expect(actual).toEqual({ short: { options: ['mirror'] } });
+        });
     });
-    test('of any route', () => {
-        const actual = buildPronounUsage(pronounLibrary, 'any', config, translator);
-        expect(actual).toEqual({ short: { options: ['any'] } });
+    describe('of any route', () => {
+        test('using route name', () => {
+            const actual = buildPronounUsage(pronounLibrary, 'any', config, translator);
+            expect(actual).toEqual({ short: { options: ['any'] } });
+        });
+        test('is case insensitive', () => {
+            const actual = buildPronounUsage(pronounLibrary, 'Any', config, translator);
+            expect(actual).toEqual({ short: { options: ['any'] } });
+        });
     });
-    test('of any group without specific translation', () => {
-        const actual = buildPronounUsage(pronounLibrary, 'any:normative', config, translator);
-        expect(actual).toEqual({ short: { options: ['any normative'] } });
-    });
-    test('of any group with specific translation', () => {
-        translations.pronouns.any.group = {
-            normative: {
-                short: 'both binaries',
-            },
-        };
+    describe('of any group', () => {
+        test('without specific translation', () => {
+            const actual = buildPronounUsage(pronounLibrary, 'any:normative', config, translator);
+            expect(actual).toEqual({ short: { options: ['any normative'] } });
+        });
+        test('with specific translation', () => {
+            translations.pronouns.any.group = {
+                normative: {
+                    short: 'both binaries',
+                },
+            };
 
-        const actual = buildPronounUsage(pronounLibrary, 'any:normative', config, translator);
-        expect(actual).toEqual({ short: { options: ['both binaries'] } });
+            const actual = buildPronounUsage(pronounLibrary, 'any:normative', config, translator);
+            expect(actual).toEqual({ short: { options: ['both binaries'] } });
+        });
+        test('is case insensitive', () => {
+            const actual = buildPronounUsage(pronounLibrary, 'Any:Normative', config, translator);
+            expect(actual).toEqual({ short: { options: ['any normative'] } });
+        });
+        test('of unknown yields nothing', () => {
+            const actual = buildPronounUsage(pronounLibrary, 'any:unknown', config, translator);
+            expect(actual).toBeNull();
+        });
     });
 });
