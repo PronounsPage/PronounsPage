@@ -29,8 +29,8 @@ let pronounGroups: MergedPronounGroup['groups'] = [];
 let short = translator.translate('pronouns.any.short');
 if (groupKey) {
     const merged = pronounLibrary.byKey()[groupKey];
-    pronounGroups = merged.groups;
-    short = merged.short(translator);
+    pronounGroups = merged?.groups;
+    short = merged?.short(translator);
 }
 
 const exampleCategories = computed(() => {
