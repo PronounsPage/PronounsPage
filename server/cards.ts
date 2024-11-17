@@ -13,18 +13,26 @@ import dbConnection from './db.ts';
 import type { Database } from './db.ts';
 import isHighLoadTime from './overload.js';
 
+import type { Config } from '~/locale/config.ts';
 import jwt from '~/server/jwt.ts';
+import { loadSuml } from '~/server/loader.ts';
 
 const s3 = new S3(awsConfig);
 
 const urlBases: Record<string, string> = {};
-for (const { code, url } of allLocales) {
-    // urlBases[code] = `http://localhost:3000/card/@`;
-    urlBases[code] = `${url}/card/@`;
-}
 const domainLocaleMap: Record<string, string> = {};
-for (const { code, url } of allLocales) {
-    domainLocaleMap[url.replace(/^https?:\/\//, '')] = code;
+
+if ((process.env.NODE_ENV === 'development' || process.env.ENV === 'test') && process.env.BASE_URL) {
+    const config = loadSuml('config') as Config;
+    for (const { code } of allLocales) {
+        urlBases[code] = `${process.env.BASE_URL}/card/@`;
+    }
+    domainLocaleMap[process.env.BASE_URL.replace(/^https?:\/\//, '')] = config.locale;
+} else {
+    for (const { code, url } of allLocales) {
+        urlBases[code] = `${url}/card/@`;
+        domainLocaleMap[url.replace(/^https?:\/\//, '')] = code;
+    }
 }
 
 const sleep = (ms: number): Promise<void> => new Promise((res) => setTimeout(res, ms));
