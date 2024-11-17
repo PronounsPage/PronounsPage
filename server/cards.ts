@@ -13,25 +13,19 @@ import dbConnection from './db.ts';
 import type { Database } from './db.ts';
 import isHighLoadTime from './overload.js';
 
-import type { Config } from '~/locale/config.ts';
 import jwt from '~/server/jwt.ts';
-import { loadSuml } from '~/server/loader.ts';
 
 const s3 = new S3(awsConfig);
 
 const urlBases: Record<string, string> = {};
-const domainLocaleMap: Record<string, string> = {};
 
 if ((process.env.NODE_ENV === 'development' || process.env.ENV === 'test') && process.env.BASE_URL) {
-    const config = loadSuml('config') as Config;
     for (const { code } of allLocales) {
         urlBases[code] = `${process.env.BASE_URL}/card/@`;
     }
-    domainLocaleMap[process.env.BASE_URL.replace(/^https?:\/\//, '')] = config.locale;
 } else {
     for (const { code, url } of allLocales) {
         urlBases[code] = `${url}/card/@`;
-        domainLocaleMap[url.replace(/^https?:\/\//, '')] = code;
     }
 }
 
@@ -61,9 +55,9 @@ const shoot = async (db: Database, mode: 'light' | 'dark'): Promise<void> => {
             darkMode: mode === 'dark',
             delay: 3,
             scale: 1.5,
-            // launchOptions: {
-            //     executablePath: '/opt/homebrew/bin/chromium',
-            // },
+            launchOptions: {
+                headless: 'new',
+            },
         });
 
         for (const { locale, username } of profiles) {
@@ -80,12 +74,18 @@ const shoot = async (db: Database, mode: 'light' | 'dark'): Promise<void> => {
                 '15m',
             );
 
-            pr.src(`${urlBases[locale] + username}?token=${encodeURIComponent(token)}`, ['1024x300']);
+            pr.source(`${urlBases[locale] + username}?token=${encodeURIComponent(token)}`, ['1024x300'], {
+                filename: `${username}-${locale}`,
+            });
         }
 
         for (const buffer of await pr.run()) {
-            const [, domain, username] = buffer.filename.match(/(.*)!card!@(.*)!token=.*-1024x300\.png/)!;
-            const locale = domainLocaleMap[domain];
+            const match = buffer.filename.match(/(.+)-(\w+)\.png/);
+            if (!match) {
+                console.error('invalid filename', buffer.filename);
+                continue;
+            }
+            const [, username, locale] = match;
             results[`${locale}/${username.replace(/[^A-Za-z0-9.-]/g, '_')}`] = buffer;
         }
     } catch (error) {
