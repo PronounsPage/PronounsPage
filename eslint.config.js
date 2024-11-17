@@ -163,7 +163,9 @@ export default withNuxt(
             '@stylistic/max-len': ['warn', { code: 120 }],
             '@stylistic/newline-per-chained-call': 'warn',
             '@stylistic/no-extra-semi': 'warn',
-            '@stylistic/no-mixed-operators': 'warn',
+            '@stylistic/no-mixed-operators': ['warn', {
+                groups: [['&&', '||']],
+            }],
             '@stylistic/object-curly-newline': 'warn',
             '@stylistic/object-property-newline': ['warn', { allowAllPropertiesOnSameLine: true }],
             '@stylistic/one-var-declaration-per-line': 'warn',
@@ -190,7 +192,6 @@ export default withNuxt(
             'vue/eqeqeq': 'warn',
             'vue/multiline-ternary': ['warn', 'always-multiline'],
             'vue/no-empty-pattern': 'warn',
-            'vue/no-extra-parens': 'warn',
             'vue/no-loss-of-precision': 'warn',
             'vue/no-sparse-arrays': 'warn',
             'vue/object-curly-newline': 'warn',
