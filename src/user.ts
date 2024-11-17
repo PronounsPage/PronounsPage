@@ -3,6 +3,7 @@ export interface User {
     username: string;
     email: string;
     emailHash?: string;
+    emailObfuscated?: string;
     roles: string;
     avatarSource: string;
     bannedReason: string;

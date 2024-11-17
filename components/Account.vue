@@ -47,8 +47,8 @@
             </template>
             <template #general>
                 <div class="card mb-3">
-                    <div class="card-body d-flex flex-column flex-md-row">
-                        <div class="mx-2 text-center">
+                    <div class="card-body row">
+                        <div class="col-12 col-md-3 text-center">
                             <p v-if="$isGranted('panel') || $isGranted('users') || $isGranted('community')">
                                 <nuxt-link to="/admin" class="badge bg-primary text-white">
                                     <Icon v="collective-logo.svg" class="inverted" />
@@ -86,7 +86,7 @@
                                 </p>
                             </div>
                         </div>
-                        <div class="mx-2 flex-grow-1">
+                        <div class="col-12 col-md-9">
                             <Alert type="danger" :message="error" />
 
                             <div v-if="message" class="alert alert-success">
@@ -125,6 +125,8 @@
                             </form>
 
                             <hr>
+
+                            <Alert v-if="$user() && $user()!.email.endsWith('.oauth')" type="warning" message="user.emailMissing" />
 
                             <form :inert="savingEmail" @submit.prevent="changeEmail">
                                 <h3 class="h6">
@@ -305,10 +307,9 @@ import type { Profile } from '~/src/profile.ts';
 export default defineComponent({
     async setup() {
         const dialogue = useDialogue();
-        const store = useMainStore();
+        const { accounts, user } = storeToRefs(useMainStore());
 
-        const user = store.user;
-        if (user === null) {
+        if (user.value === null) {
             throw 'no user';
         }
 
@@ -316,7 +317,7 @@ export default defineComponent({
         const impersonatorCookie = useCookie('impersonator');
         const termsUpdateDismissed3Cookie = useCookie('termsUpdateDismissed3', longtimeCookieSetting);
 
-        const { data: profilesData } = useFetch(`/api/profile/get/${user.username}?version=2&props=hide`, {
+        const { data: profilesData } = useFetch(`/api/profile/get/${user.value.username}?version=2&props=hide`, {
             lazy: true,
         });
         const { data: socialConnections } = useFetch('/api/user/social-connections', {
@@ -326,11 +327,11 @@ export default defineComponent({
         return {
             config: useConfig(),
             dialogue,
-            user,
-            username: ref(user.username),
-            email: ref(user.email),
-            socialLookup: ref(user.socialLookup),
-            accounts: store.accounts,
+            user: user.value,
+            username: ref(user.value.username),
+            email: ref(user.value.email),
+            socialLookup: ref(user.value.socialLookup),
+            accounts,
             tokenCookie,
             impersonatorCookie,
             termsUpdateDismissed3Cookie,
@@ -394,13 +395,13 @@ export default defineComponent({
         async socialLookup(v) {
             const response = await this.dialogue.postWithAlertOnError<any>('/api/user/set-social-lookup', { socialLookup: v });
 
-            this.$setToken(response.token);
+            await this.$setToken(response.token);
         },
     },
     async mounted() {
         const user = await $fetch('/api/user/current');
         if (user) {
-            this.$setToken(user.token);
+            await this.$setToken(user.token);
         }
 
         const redirectTo = window.sessionStorage.getItem('after-login');
@@ -427,8 +428,8 @@ export default defineComponent({
                     return;
                 }
 
-                this.$removeToken(this.user.username);
-                this.$setToken(response.token);
+                await this.$removeToken(this.user.username);
+                await this.$setToken(response.token);
                 this.username = this.user.username;
                 this.message = 'crud.saved';
                 this.messageParams = {};
@@ -472,7 +473,7 @@ export default defineComponent({
                     this.messageParams = {};
                     this.code = null;
 
-                    this.$setToken(response.token);
+                    await this.$setToken(response.token);
                     this.message = 'crud.saved';
                     this.messageParams = {};
                     this.messageIcon = 'check-circle';
@@ -490,8 +491,8 @@ export default defineComponent({
             window.localStorage.removeItem('account-tokens');
             this.logout();
         },
-        doLogout() {
-            this.$removeToken();
+        async doLogout() {
+            await this.$removeToken();
             this.logoutInProgress = false;
             setTimeout(() => window.location.reload(), 300);
         },
@@ -512,13 +513,13 @@ export default defineComponent({
         async setAvatar(source: string | null) {
             const response = await this.dialogue.postWithAlertOnError<any>('/api/user/set-avatar', { source });
 
-            this.$setToken(response.token);
+            await this.$setToken(response.token);
         },
         async uploaded(ids: string[]) {
             await this.setAvatar(`${this.$config.public.cloudfront}/images/${ids[0]}-avatar.png`);
         },
         async stopImpersonation() {
-            this.$removeToken(this.user.username);
+            await this.$removeToken(this.user.username);
             this.tokenCookie = this.impersonatorCookie;
             this.impersonatorCookie = null;
             setTimeout(() => window.location.reload(), 300);

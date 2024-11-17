@@ -267,7 +267,7 @@ export const issueAuthentication = async (
         };
     }
 
-    return jwt.sign(userAuthentication satisfies User);
+    return await jwt.sign(userAuthentication satisfies User);
 };
 
 const validateHasMxRecords = async (domain: string): Promise<boolean> => {
@@ -372,8 +372,8 @@ const reloadUser = async (req: Request, res: Response, next: NextFunction) => {
     ) {
         const token = await issueAuthentication(req.db, dbUserWithMfa, false);
         res.cookie('token', token, longtimeCookieSetting);
-        req.rawUser = jwt.validate(token) as User;
-        req.user = req.rawUser;
+        req.rawUser = await jwt.validate<User>(token);
+        req.user = req.rawUser!;
     }
     next();
 };
@@ -436,8 +436,8 @@ export const loadCurrentUser = async (req: Request, res: Response) => {
     if (req.query.no_cookie === undefined) {
         res.cookie('token', token, longtimeCookieSetting);
     }
-    req.rawUser = jwt.validate(token) as User;
-    req.user = req.rawUser;
+    req.rawUser = await jwt.validate<User>(token);
+    req.user = req.rawUser!;
 
     return res.json({ ...req.user, token });
 };
@@ -522,7 +522,7 @@ router.post('/user/init', handleErrorAsync(async (req, res) => {
     }
 
     return res.json({
-        token: jwt.sign(
+        token: await jwt.sign(
             {
                 ...payload,
                 email: isEmail ? payload.email : null,
@@ -704,6 +704,11 @@ router.get('/user/social-redirect/:provider/:locale', handleErrorAsync(async (re
     return res.redirect(`/api/connect/${req.params.provider}?${new URLSearchParams(searchParams)}`);
 }));
 
+const normaliseExternalId = (id: string): string => id
+    .replace(/@/g, '_')
+    .replace(/^https?:\/\//, '')
+    .replace(new RegExp('/', 'g'), '_');
+
 // happens on home
 router.get('/user/social/:provider', handleErrorAsync(async (req, res) => {
     if (!req.session.grant || !req.session.grant.response ||
@@ -735,7 +740,7 @@ router.get('/user/social/:provider', handleErrorAsync(async (req, res) => {
         : req.user;
 
     const dbUser = await fetchOrCreateUser(req.db, user || {
-        email: payload.email || `${payload.id}@${req.params.provider}.oauth`,
+        email: payload.email || `${normaliseExternalId(payload.id)}@${req.params.provider}.oauth`,
         name: payload.name,
     }, req.params.provider);
 

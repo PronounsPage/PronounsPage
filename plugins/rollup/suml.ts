@@ -25,6 +25,7 @@ export default (): Plugin => {
                 const source = await fs.promises.readFile(id, 'utf8');
                 return {
                     code: `export default ${JSON.stringify(suml.parse(source), replacer)}`.replace(/"<<<{{{([^}]*)}}}>>>"/g, '$1'),
+                    map: { mappings: '' },
                 };
             }
             return null;

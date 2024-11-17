@@ -1,11 +1,11 @@
-import fs from 'fs';
+import fs from 'node:fs/promises';
 
 import type { GrantConfig, GrantResponse } from 'grant';
-import jwt from 'jsonwebtoken';
+import { importPKCS8, SignJWT } from 'jose';
 
 import { rootDir } from './paths.ts';
 
-const getAppleClientSecret = (): string => {
+const getAppleClientSecret = async (): Promise<string | undefined> => {
     const headers = {
         alg: 'ES256',
         kid: process.env.APPLE_KEY_ID,
@@ -17,12 +17,18 @@ const getAppleClientSecret = (): string => {
         sub: process.env.APPLE_CLIENT_ID,
     };
     const applePrivateKeyFile = `${rootDir}/keys/AuthKey_${process.env.APPLE_KEY_ID}.p8`;
-    const privateKey = fs.existsSync(applePrivateKeyFile) ? fs.readFileSync(applePrivateKeyFile).toString('utf-8') : '';
-    return jwt.sign(claims, privateKey, {
-        algorithm: 'ES256',
-        header: headers,
-        expiresIn: '180d',
-    });
+    let privateKeyContent;
+    try {
+        privateKeyContent = await fs.readFile(applePrivateKeyFile, 'utf-8');
+    } catch (error) {
+        return undefined;
+    }
+    const privateKey = await importPKCS8(privateKeyContent, 'ES256');
+
+    return await new SignJWT(claims)
+        .setProtectedHeader(headers)
+        .setExpirationTime('180d')
+        .sign(privateKey);
 };
 
 function appleIsEnabled(): boolean {
@@ -93,7 +99,7 @@ export const config: GrantConfig = {
 if (enableApple) {
     config.apple = {
         key: process.env.APPLE_CLIENT_ID,
-        secret: getAppleClientSecret(),
+        secret: await getAppleClientSecret(),
 
         callback: '/api/user/social/apple',
         scope: ['openid', 'name', 'email'],
@@ -108,7 +114,7 @@ if (enableApple) {
 
 interface SocialProfile {
     id: string;
-    email: string;
+    email: string | null;
     name: string;
     username?: string;
     avatar?: string;
@@ -168,8 +174,7 @@ export const handlers: Record<string, (r: GrantResponse) => SocialProfile> = {
         const acct = `${r.profile.username}@${instance}`;
         return {
             id: acct,
-            // very possibly not really operated by the user
-            email: acct,
+            email: null,
             name: acct,
             avatar: r.profile.avatar,
             access_token: r.access_token,
@@ -179,7 +184,7 @@ export const handlers: Record<string, (r: GrantResponse) => SocialProfile> = {
     indieauth(r: GrantResponse): SocialProfile {
         return {
             id: r.profile.me,
-            email: `indieauth@${r.profile.domain}`,
+            email: null,
             name: r.profile.domain,
             instance: (r as { instance: string }).instance,
         };

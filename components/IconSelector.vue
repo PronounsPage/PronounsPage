@@ -1,12 +1,54 @@
+<script setup lang="ts">
+import iconsMetadata from '~/src/iconsMetadata.ts';
+import type { IconMetadata } from '~/src/iconsMetadata.ts';
+
+const props = withDefaults(defineProps<{
+    styles?: IconMetadata['styles'];
+    skipIcons?: string[];
+}>(), {
+    styles: () => ['light'],
+    skipIcons: () => [],
+});
+
+const emit = defineEmits< {
+    change: [icon: string];
+}>();
+
+const filter = ref('');
+const showAll = ref(false);
+
+const displayLimit = 27;
+
+const matches = (icon: IconMetadata) => {
+    return !props.skipIcons.includes(icon.name) &&
+        icon.styles.filter((v) => props.styles.includes(v)).length > 0 &&
+        (
+            filter.value === '' ||
+            icon.searchTerms.filter((t) => t.includes(filter.value.toLowerCase())).length > 0
+        )
+    ;
+};
+
+const visibleIcons = computed(() => {
+    return iconsMetadata.filter(matches).slice(0, showAll.value ? undefined : displayLimit);
+});
+
+const filterBar = useTemplateRef('filterBar');
+onMounted(() => {
+    filterBar.value?.focus();
+});
+</script>
+
 <template>
     <div class="bg-light border rounded">
         <FilterBar ref="filterBar" v-model="filter" />
         <ul class="list-unstyled icons-list p-2 text-center">
             <li
                 v-for="icon in visibleIcons"
+                :key="icon.name"
                 class="list-inline-item"
             >
-                <button class="btn btn-outline-dark border-0 my-2" @click.prevent="$emit('change', icon.name)">
+                <button class="btn btn-outline-dark border-0 my-2" @click.prevent="emit('change', icon.name)">
                     <Icon :v="icon.name" />
                 </button>
             </li>
@@ -18,45 +60,6 @@
         </ul>
     </div>
 </template>
-
-<script>
-import icons from '../src/icons.js';
-
-export default {
-    props: {
-        styles: { default: () => ['light'] },
-        skipIcons: { default: () => [] },
-    },
-    emits: ['change'],
-    data() {
-        return {
-            icons,
-            filter: '',
-            showAll: false,
-            displayLimit: 27,
-        };
-    },
-    computed: {
-        visibleIcons() {
-            return this.icons.filter(this.matches).slice(0, this.showAll ? undefined : this.displayLimit);
-        },
-    },
-    mounted() {
-        this.$refs.filterBar.focus();
-    },
-    methods: {
-        matches(icon) {
-            return !this.skipIcons.includes(icon.name) &&
-                icon.styles.filter((v) => this.styles.includes(v)).length > 0 &&
-                (
-                    this.filter === '' ||
-                    icon.searchTerms.filter((t) => t.includes(this.filter.toLowerCase())).length > 0
-                )
-            ;
-        },
-    },
-};
-</script>
 
 <style lang="scss" scoped>
     .icons-list {

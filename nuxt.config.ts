@@ -1,11 +1,9 @@
 import fs from 'node:fs';
 import path from 'path';
 
-import replacePlugin from '@rollup/plugin-replace';
 import yamlPlugin from '@rollup/plugin-yaml';
 import { sentryVitePlugin } from '@sentry/vite-plugin';
 import { defineNuxtConfig } from 'nuxt/config';
-import { nodePolyfills } from 'vite-plugin-node-polyfills';
 import type { RouteMeta } from 'vue-router';
 
 import type { Config } from './locale/config.ts';
@@ -122,6 +120,9 @@ export default defineNuxtConfig({
         host: hostname, // listen on any host name
         port,
     },
+    features: {
+        inlineStyles: false,
+    },
     compatibilityDate: '2024-07-06',
     nitro: {
         rollupConfig: {
@@ -146,25 +147,6 @@ export default defineNuxtConfig({
             sumlPlugin(),
             tsvPlugin(),
             yamlPlugin(),
-            nodePolyfills({ include: ['crypto', 'stream', 'util'] }),
-            replacePlugin({
-                preventAssignment: false,
-                sourceMap: true,
-                delimiters: ['', ''],
-                values: Object.fromEntries([
-                    // workaround for crypto polyfill not working in production mode
-                    // https://github.com/davidmyersdev/vite-plugin-node-polyfills/issues/92#issuecomment-2228168969
-                    [`if ((crypto && crypto.getRandomValues) || !process.browser) {
-  exports.randomFill = randomFill
-  exports.randomFillSync = randomFillSync
-} else {
-  exports.randomFill = oldBrowser
-  exports.randomFillSync = oldBrowser
-}`,
-                    `exports.randomFill = randomFill
-exports.randomFillSync = randomFillSync`],
-                ]),
-            }),
             sentryVitePlugin({
                 disable: !process.env.SENTRY_AUTH_TOKEN,
                 telemetry: false,
@@ -186,7 +168,7 @@ exports.randomFillSync = randomFillSync`],
             include: [
                 // list dependencies which trigger “optimized dependencies changed. reloading”
                 // https://github.com/nuxt/nuxt/discussions/27700
-                '@floating-ui/dom',
+                '@floating-ui/vue',
                 'avris-columnist',
                 'avris-futurus',
                 'avris-sorter',
@@ -290,9 +272,6 @@ exports.randomFillSync = randomFillSync`],
                     handler: 'NetworkFirst',
                 },
             ],
-        },
-        devOptions: {
-            enabled: true,
         },
     },
 });

@@ -1532,6 +1532,10 @@ user:
             W ramach jednego konta możesz stworzyć po jednej wizytówce na język, będą one wtedy ze sobą związane poprzez wspólną @nazwę_użytkownicza.
             Ale możesz też chcieć założyć niezależne konta, na przykład jedno do stopki służbowego maila,
             a drugie dla bliskich znajomych. Jeśli dodasz je tutaj, będzie można szybko się między tymi kontami przełączać.
+    emailMissing: >
+        Twoje konto zostało utworzone z użyciem metody logowania, która nie udostępniła nam zweryfikowanego adresu email.
+        Aby mieć dostępny zapasowy sposób logowania, gdybyś straciłx dostęp do obecnego,
+        wpisz swój adres email poniżej i potwierdź go kodem.
 
 profile:
     description: 'Opis'
