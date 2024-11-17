@@ -20,6 +20,7 @@ const captchaToken = ref<string | null>(null);
 
 const payload = ref<User | null>(null);
 
+const codeInput = useTemplateRef('codeInput');
 watchEffect(async () => {
     if (!token.value) {
         return null;
@@ -35,6 +36,9 @@ watchEffect(async () => {
         issuer: runtimeConfig.public.baseUrl,
     });
     payload.value = result.payload;
+
+    await nextTick();
+    codeInput.value?.focus();
 });
 
 const canInit = computed(() => {
@@ -74,7 +78,6 @@ const validate = async () => {
 };
 
 const dialogue = useDialogue();
-const codeInput = useTemplateRef('codeInput');
 const post = async (
     url: string,
     data: Record<string, unknown>,
@@ -93,9 +96,6 @@ const post = async (
     }
 
     token.value = response.token;
-
-    await nextTick();
-    codeInput.value?.focus();
 };
 
 const getEmail = (payload: User): string => {
