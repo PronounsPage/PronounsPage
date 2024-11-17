@@ -18,13 +18,18 @@ import jwt from '~/server/jwt.ts';
 const s3 = new S3(awsConfig);
 
 const urlBases: Record<string, string> = {};
-for (const { code, url } of allLocales) {
-    // urlBases[code] = `http://localhost:3000/card/@`;
-    urlBases[code] = `${url}/card/@`;
-}
 const domainLocaleMap: Record<string, string> = {};
-for (const { code, url } of allLocales) {
-    domainLocaleMap[url.replace(/^https?:\/\//, '')] = code;
+for (const locale of allLocales) {
+    let url;
+    if (process.env.NODE_ENV === 'development') {
+        url = 'http://localhost:3000';
+    } else if (process.env.ENV === 'test') {
+        url = process.env.BASE_URL!;
+    } else {
+        url = locale.url;
+    }
+    urlBases[locale.code] = `${url}/card/@`;
+    domainLocaleMap[url.replace(/^https?:\/\//, '')] = locale.code;
 }
 
 const sleep = (ms: number): Promise<void> => new Promise((res) => setTimeout(res, ms));
