@@ -3843,7 +3843,6 @@ blog:
         rodzicielstwo: 'niebinarne-rodzicielstwo-ciąża'
         poradnik-lekarski: 'poradnik-lekarski-1'
         ile: 'ile-jest-osob-niebinarnych'
-        transcember: 'transcember'
     keepFullPath:
         - 'ile-jest-płci'
 

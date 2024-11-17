@@ -23,6 +23,7 @@ const loadMiastaMaszerujace = async (year: number): Promise<Event[]> => {
 export default [
     // --- months ---
     new Event('{/spis=Niebinarny Spis Powszechny}', 'Nonbinary', 2, month, EventLevel.Month, ['nonbinary']),
+    new Event('{https://transcember.net=Transcember – miesiąc świadomości zdrowia osób transpłciowych}', '_Transcember', 12, month, EventLevel.Month),
     new Event('Miesiąc Historii LGBTQ+ (UK/Węgry/Niderlandy)', 'Progress Pride', 2, month, EventLevel.Month),
     new Event('Miesiąc Historii LGBTQ+ (USA/Kanada/Australia)', 'Progress Pride', 10, month, EventLevel.Month),
     new Event('Miesiąc Historii LGBTQ+ (Kuba/Niemcy)', 'Progress Pride', 5, month, EventLevel.Month),
