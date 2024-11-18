@@ -959,9 +959,9 @@ export class Noun implements Entry {
         approved = true, base_id = null, author = null, declension = null,
     }: NounRaw) {
         this.id = id;
-        this.masc = masc.split('|');
-        this.fem = fem.split('|');
-        this.neutr = neutr.split('|');
+        this.masc = masc ? masc.split('|') : [];
+        this.fem = fem ? fem.split('|') : [];
+        this.neutr = neutr ? neutr.split('|') : [];
         this.mascPl = mascPl ? mascPl.split('|') : [];
         this.femPl = femPl ? femPl.split('|') : [];
         this.neutrPl = neutrPl ? neutrPl.split('|') : [];

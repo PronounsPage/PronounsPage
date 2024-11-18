@@ -37,6 +37,13 @@ const templateBase = ref('');
 const templateFilter = ref('');
 const templateVisible = ref(false);
 
+const singularCount = computed(() => {
+    return genders.reduce((count, gender) => count + form.value[gender].length, 0);
+});
+const pluralCount = computed(() => {
+    return genders.reduce((count, gender) => count + form.value[`${gender}Pl`].length, 0);
+});
+
 const dialogue = useDialogue();
 const applyTemplate = async (template: MinimalNoun): Promise<void> => {
     if (JSON.stringify(form.value) !== JSON.stringify(emptyForm(config))) {
@@ -109,7 +116,7 @@ defineExpose({ edit, focus });
                     <ListInput
                         v-model="form[gender]"
                         :maxlength="36"
-                        :minitems="1"
+                        :minitems="singularCount <= 2 ? 1 : 0"
                     />
                 </div>
             </div>
@@ -122,7 +129,7 @@ defineExpose({ edit, focus });
                     <ListInput
                         v-model="form[`${gender}Pl`]"
                         :maxlength="36"
-                        :minitems="config.nouns.pluralsRequired ? 1 : 0"
+                        :minitems="pluralCount <= 2 && config.nouns.pluralsRequired ? 1 : 0"
                     />
                 </div>
             </div>
