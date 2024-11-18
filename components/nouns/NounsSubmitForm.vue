@@ -37,6 +37,12 @@ const templateBase = ref('');
 const templateFilter = ref('');
 const templateVisible = ref(false);
 
+const canRemoveWord = (gender: typeof genders[number], plural: boolean): boolean => {
+    return genders.filter((otherGender) => {
+        return otherGender !== gender && form.value[plural ? `${otherGender}Pl` as const : otherGender].length > 0;
+    }).length > 1 || form.value[plural ? `${gender}Pl` as const : gender].length > 1;
+};
+
 const dialogue = useDialogue();
 const applyTemplate = async (template: MinimalNoun): Promise<void> => {
     if (JSON.stringify(form.value) !== JSON.stringify(emptyForm(config))) {
@@ -109,7 +115,7 @@ defineExpose({ edit, focus });
                     <ListInput
                         v-model="form[gender]"
                         :maxlength="36"
-                        :minitems="1"
+                        :minitems="canRemoveWord(gender, false) ? 0 : 1"
                     />
                 </div>
             </div>
@@ -122,7 +128,7 @@ defineExpose({ edit, focus });
                     <ListInput
                         v-model="form[`${gender}Pl`]"
                         :maxlength="36"
-                        :minitems="config.nouns.pluralsRequired ? 1 : 0"
+                        :minitems="!config.nouns.pluralsRequired || canRemoveWord(gender, true) ? 0 : 1"
                     />
                 </div>
             </div>
