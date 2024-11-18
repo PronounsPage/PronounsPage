@@ -11,6 +11,7 @@ const iconName = computed((): string => {
         masc: 'mars',
         fem: 'venus',
         neutr: 'neuter',
+        nb: 'transgender-alt',
     };
     return iconNames[props.gender];
 });
@@ -19,6 +20,7 @@ const longIdentifier = computed((): string => {
         masc: 'masculine',
         fem: 'feminine',
         neutr: 'neuter',
+        nb: 'nonbinary',
     };
     return longIdentifiers[props.gender];
 });

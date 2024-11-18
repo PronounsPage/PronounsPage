@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Config } from '~/locale/config.ts';
-import { genders } from '~/src/classes.ts';
-import type { Noun, MinimalNoun } from '~/src/classes.ts';
+import { availableGenders } from '~/src/classes.ts';
+import type { Noun, MinimalNoun, genders } from '~/src/classes.ts';
 import { abbreviations } from '~/src/data.ts';
 
 const emptyForm = (config: Config): MinimalNoun => {
@@ -9,9 +9,11 @@ const emptyForm = (config: Config): MinimalNoun => {
         masc: [''],
         fem: [''],
         neutr: [''],
+        nb: [''],
         mascPl: config.nouns.pluralsRequired ? [''] : [],
         femPl: config.nouns.pluralsRequired ? [''] : [],
         neutrPl: config.nouns.pluralsRequired ? [''] : [],
+        nbPl: config.nouns.pluralsRequired ? [''] : [],
         categories: [],
         sources: [],
         base: null,
@@ -38,7 +40,7 @@ const templateFilter = ref('');
 const templateVisible = ref(false);
 
 const canRemoveWord = (gender: typeof genders[number], plural: boolean): boolean => {
-    return genders.filter((otherGender) => {
+    return availableGenders(config).filter((otherGender) => {
         return otherGender !== gender && form.value[plural ? `${otherGender}Pl` as const : otherGender].length > 0;
     }).length > 1 || form.value[plural ? `${gender}Pl` as const : gender].length > 1;
 };
@@ -73,9 +75,11 @@ const edit = (word: Noun): void => {
         masc: word.masc,
         fem: word.fem,
         neutr: word.neutr,
+        nb: word.nb,
         mascPl: word.mascPl,
         femPl: word.femPl,
         neutrPl: word.neutrPl,
+        nbPl: word.nbPl,
         categories: word.categories,
         sources: word.sources,
         base: word.id,
@@ -109,10 +113,10 @@ const { data: sourcesKeys } = await useFetch('/api/sources/keys', { lazy: true, 
         </div>
         <form v-else @submit.prevent="submit">
             <div class="row">
-                <div v-if="config.nouns.plurals" class="col-12 col-md text-nowrap mt-md-4">
+                <div v-if="config.nouns.plurals" class="col-12 col-md-2 text-nowrap mt-md-4">
                     <label><strong>⋅ <T>nouns.singular</T></strong></label>
                 </div>
-                <div v-for="gender in genders" :key="gender" class="col-6 col-sm">
+                <div v-for="gender in availableGenders(config)" :key="gender" class="col-6 col-sm">
                     <label><strong><NounsGenderLabel :gender="gender" /></strong></label>
                     <ListInput
                         v-model="form[gender]"
@@ -122,10 +126,10 @@ const { data: sourcesKeys } = await useFetch('/api/sources/keys', { lazy: true, 
                 </div>
             </div>
             <div v-if="config.nouns.plurals" class="row">
-                <div class="col-12 col-md text-nowrap">
+                <div class="col-12 col-md-2 text-nowrap">
                     <label><strong>⁖ <T>nouns.plural</T></strong></label>
                 </div>
-                <div v-for="gender in genders" :key="gender" class="col-6 col-sm">
+                <div v-for="gender in availableGenders(config)" :key="gender" class="col-6 col-sm">
                     <label class="d-md-none"><strong><NounsGenderLabel :gender="gender" /></strong></label>
                     <ListInput
                         v-model="form[`${gender}Pl`]"

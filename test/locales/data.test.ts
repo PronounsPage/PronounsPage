@@ -152,7 +152,10 @@ describe.each(allLocales)('data files of $code', ({ code }) => {
     test('nouns/nounTemplates.tsv have exactly one hyphen as placeholder for root', () => {
         for (const template of nounTemplates) {
             for (const genderWithNumerus of gendersWithNumerus) {
-                expect(template[genderWithNumerus]).toMatch(/^(?:[^-]*-[^-]*(?:\/|$))+/);
+                const actual = template[genderWithNumerus];
+                if (typeof actual === 'string') {
+                    expect(actual).toMatch(/^(?:[^-]*-[^-]*(?:\/|$))+/);
+                }
             }
         }
     });

@@ -3,7 +3,7 @@ import type { ComponentExposed } from 'vue-component-type-helpers';
 
 import type Table from '~/components/Table.vue';
 import type NounsSubmitForm from '~/components/nouns/NounsSubmitForm.vue';
-import { Noun, genders } from '~/src/classes.ts';
+import { Noun, availableGenders } from '~/src/classes.ts';
 import type { NounRaw } from '~/src/classes.ts';
 import { buildDict } from '~/src/helpers.ts';
 
@@ -113,9 +113,16 @@ defineExpose({ loadNouns });
             @submit-clicked="form?.focus()"
         />
 
-        <Table ref="dictionarytable" :data="visibleNouns" :columns="3" :marked="(el) => !el.approved" fixed>
+        <Table
+            ref="dictionarytable"
+            :class="[config.nouns.nonbinary ? 'nouns-table-nonbinary' : '']"
+            :data="visibleNouns"
+            :columns="3"
+            :marked="(el) => !el.approved"
+            fixed
+        >
             <template #header>
-                <div v-for="gender in genders" :key="gender" class="d-none d-md-block bold">
+                <div v-for="gender in availableGenders(config)" :key="gender" class="d-none d-md-block bold">
                     <NounsGenderLabel :gender="gender" />
                 </div>
             </template>
@@ -207,6 +214,10 @@ defineExpose({ loadNouns });
 
     :deep(.row-header) {
         grid-template-columns: 1fr 1fr 1fr 3em;
+
+        .nouns-table-nonbinary & {
+            grid-template-columns: 1fr 1fr 1fr 1fr 3em;
+        }
     }
 
     :deep(.row-content) {
@@ -214,16 +225,25 @@ defineExpose({ loadNouns });
             "mascLabel masc mascPl"
             "femLabel fem femPl"
             "neutrLabel neutr neutrPl"
+            "nbLabel nb nbPl"
             "sources sources sources"
             "buttons buttons buttons"
             / auto 1fr 1fr;
 
         @include media-breakpoint-up('md', $grid-breakpoints) {
-          grid:
+            grid:
                 "masc fem neutr buttons"
                 "mascPl femPl neutrPl buttons"
                 "sources sources sources buttons"
                 / 1fr 1fr 1fr 3em;
+
+            .nouns-table-nonbinary & {
+                grid:
+                  "masc fem neutr nb buttons"
+                  "mascPl femPl neutrPl nbPl buttons"
+                  "sources sources sources sources buttons"
+                  / 1fr 1fr 1fr 1fr 3em;
+            }
         }
     }
 

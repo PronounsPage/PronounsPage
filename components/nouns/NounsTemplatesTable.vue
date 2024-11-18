@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { genders, gendersWithNumerus } from '~/src/classes.ts';
+import { availableGenders, gendersWithNumerus } from '~/src/classes.ts';
 import type { MinimalNoun } from '~/src/classes.ts';
 import { nounTemplates } from '~/src/data.ts';
 
@@ -9,6 +9,15 @@ const props = withDefaults(defineProps<{
 }>(), {
     templateBase: '',
     filter: '',
+});
+
+const config = useConfig();
+
+const numerus = computed(() => {
+    if (config.nouns.plurals) {
+        return [false, true];
+    }
+    return [false];
 });
 
 const templates = computed((): (MinimalNoun & { id: string })[] => {
@@ -32,14 +41,20 @@ const templates = computed((): (MinimalNoun & { id: string })[] => {
 <template>
     <Table :data="templates" :columns="3" fixed>
         <template #header>
-            <th v-for="gender in genders" :key="gender" class="text-nowrap">
+            <th v-for="gender in availableGenders(config)" :key="gender" class="text-nowrap">
                 <NounsGenderLabel :gender="gender" />
             </th>
             <th></th>
         </template>
         <template #row="{ el: template }">
-            <td v-for="gender in genders" :key="gender">
-                <NounsItem :noun="template" :gender="gender" />
+            <td v-for="gender in availableGenders(config)" :key="gender">
+                <NounsItem
+                    v-for="plural in numerus"
+                    :key="plural ? 'plural' : 'singular'"
+                    :noun="template"
+                    :gender
+                    :plural
+                />
             </td>
             <th>
                 <ul class="list-unstyled list-btn-concise">
