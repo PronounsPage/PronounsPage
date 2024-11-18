@@ -90,6 +90,8 @@ const focus = (editable = true): void => {
 };
 
 defineExpose({ edit, focus });
+
+const { data: sourcesKeys } = await useFetch('/api/sources/keys', { lazy: true, default: () => [] });
 </script>
 
 <template>
@@ -139,7 +141,15 @@ defineExpose({ edit, focus });
             />
             <div v-if="$isGranted('sources')" class="form-group">
                 <label><strong><T>sources.referenced</T><T>quotation.colon</T></strong></label>
-                <ListInput v-model="form.sources" />
+                <ListInput v-model="form.sources">
+                    <template #default="{ val: key, update }">
+                        <AutocompleteSelect
+                            :model-value="key"
+                            :options="sourcesKeys"
+                            @update:model-value="update"
+                        />
+                    </template>
+                </ListInput>
             </div>
             <div v-if="form.base" class="alert alert-info">
                 <Icon v="info-circle" />
