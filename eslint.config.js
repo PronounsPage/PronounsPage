@@ -146,26 +146,33 @@ export default withNuxt(
             }],
         },
     })
-    .override('nuxt/stylistic', {
+    .override('nuxt/stylistic', (config) => ({
+        ...config,
         rules: {
-            '@stylistic/array-bracket-newline': ['error', 'consistent'],
-            '@stylistic/array-element-newline': ['error', 'consistent'],
+            ...Object.fromEntries(Object.entries(config.rules ?? {}).map(([ruleName, ruleEntry]) => {
+                // @ts-ignore
+                return [ruleName, typeof ruleEntry === 'string' ? 'warn' : ['warn', ...ruleEntry.slice(1)]];
+            })),
+            '@stylistic/array-bracket-newline': ['warn', 'consistent'],
+            '@stylistic/array-element-newline': ['warn', 'consistent'],
             '@stylistic/function-call-argument-newline': ['warn', 'consistent'],
-            '@stylistic/function-call-spacing': 'error',
-            '@stylistic/function-paren-newline': ['error', 'multiline-arguments'],
-            '@stylistic/implicit-arrow-linebreak': 'error',
-            '@stylistic/linebreak-style': 'error',
+            '@stylistic/function-call-spacing': 'warn',
+            '@stylistic/function-paren-newline': ['warn', 'multiline-arguments'],
+            '@stylistic/implicit-arrow-linebreak': 'warn',
+            '@stylistic/linebreak-style': 'warn',
             '@stylistic/max-len': ['warn', { code: 120 }],
-            '@stylistic/newline-per-chained-call': 'error',
-            '@stylistic/no-extra-semi': 'error',
-            '@stylistic/no-mixed-operators': 'warn',
-            '@stylistic/object-curly-newline': 'error',
-            '@stylistic/object-property-newline': ['error', { allowAllPropertiesOnSameLine: true }],
-            '@stylistic/one-var-declaration-per-line': 'error',
-            '@stylistic/operator-linebreak': 'error',
-            '@stylistic/switch-colon-spacing': 'error',
+            '@stylistic/newline-per-chained-call': 'warn',
+            '@stylistic/no-extra-semi': 'warn',
+            '@stylistic/no-mixed-operators': ['warn', {
+                groups: [['&&', '||']],
+            }],
+            '@stylistic/object-curly-newline': 'warn',
+            '@stylistic/object-property-newline': ['warn', { allowAllPropertiesOnSameLine: true }],
+            '@stylistic/one-var-declaration-per-line': 'warn',
+            '@stylistic/operator-linebreak': 'warn',
+            '@stylistic/switch-colon-spacing': 'warn',
         },
-    })
+    }))
     .override('nuxt/vue/rules', {
         rules: {
             'vue/first-attribute-linebreak': ['warn', { singleline: 'beside' }],
@@ -185,12 +192,11 @@ export default withNuxt(
             'vue/eqeqeq': 'warn',
             'vue/multiline-ternary': ['warn', 'always-multiline'],
             'vue/no-empty-pattern': 'warn',
-            'vue/no-extra-parens': 'warn',
             'vue/no-loss-of-precision': 'warn',
             'vue/no-sparse-arrays': 'warn',
             'vue/object-curly-newline': 'warn',
             'vue/object-shorthand': 'warn',
-            'vue/operator-linebreak': 'error',
+            'vue/operator-linebreak': 'warn',
             'vue/prefer-template': 'warn',
             'vue/space-infix-ops': 'warn',
             'vue/space-unary-ops': 'warn',

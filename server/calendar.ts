@@ -24,7 +24,7 @@ const shoot = async (url: string, filename: string): Promise<void> => {
         delay: 3,
         scale: 2,
     });
-    pr.src(process.env.BASE_URL + url, ['1500x300']);
+    pr.source(process.env.BASE_URL + url, ['1500x300']);
     for (const buffer of await pr.run()) {
         fs.mkdirSync(dir, { recursive: true });
         const target = `${dir}/${filename}.png`;
