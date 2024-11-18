@@ -15,6 +15,8 @@ import { registerLocaleFont } from '../localeFont.ts';
 import type { SourceRow } from './sources.ts';
 import type { UserRow } from './user.ts';
 
+import { genders } from '~/src/classes.ts';
+
 const translations = loadSuml('translations') as Translations;
 
 interface NounRow {
@@ -22,9 +24,11 @@ interface NounRow {
     masc: string;
     fem: string;
     neutr: string;
+    nb: string;
     mascPl: string;
     femPl: string;
     neutrPl: string;
+    nbPl: string;
     approved: number;
     base_id: string | null;
     locale: string;
@@ -127,7 +131,7 @@ router.get('/nouns/search/:term', handleErrorAsync(async (req, res) => {
         WHERE n.locale = ${global.config.locale}
         AND n.approved >= ${req.isGranted('nouns') ? 0 : 1}
         AND n.deleted = 0
-        AND (n.masc like ${term} OR n.fem like ${term} OR n.neutr like ${term} OR n.mascPl like ${term} OR n.femPl like ${term} OR n.neutrPl like ${term})
+        AND (n.masc like ${term} OR n.fem like ${term} OR n.neutr like ${term} OR n.nb like ${term} OR n.mascPl like ${term} OR n.femPl like ${term} OR n.neutrPl like ${term} OR n.nbPl like ${term})
         ORDER BY n.approved, n.masc
     `)));
 }));
@@ -139,11 +143,11 @@ router.post('/nouns/submit', handleErrorAsync(async (req, res) => {
 
     const id = ulid();
     await req.db.get(SQL`
-        INSERT INTO nouns (id, masc, fem, neutr, mascPl, femPl, neutrPl, categories, sources, approved, base_id, locale, author_id)
+        INSERT INTO nouns (id, masc, fem, neutr, nb, mascPl, femPl, neutrPl, nbPl, categories, sources, approved, base_id, locale, author_id)
         VALUES (
             ${id},
-            ${req.body.masc.join('|')}, ${req.body.fem.join('|')}, ${req.body.neutr.join('|')},
-            ${req.body.mascPl.join('|')}, ${req.body.femPl.join('|')}, ${req.body.neutrPl.join('|')},
+            ${req.body.masc.join('|')}, ${req.body.fem.join('|')}, ${req.body.neutr.join('|')}, ${req.body.nb.join('|')},
+            ${req.body.mascPl.join('|')}, ${req.body.femPl.join('|')}, ${req.body.neutrPl.join('|')}, ${req.body.nbPl.join('|')},
             ${req.body.categories.join('|')},
             ${req.body.sources ? req.body.sources.join(',') : null},
             0, ${req.body.base}, ${global.config.locale}, ${req.user ? req.user.id : null}
@@ -221,7 +225,7 @@ router.get('/nouns/:id.png', async (req, res) => {
     }
 
     let maxItems = 0;
-    (['masc', 'fem', 'neutr'] as const).forEach((form) => {
+    genders.forEach((form) => {
         let items = 0;
         for (const key of ['', 'Pl'] as const) {
             items += noun[`${form}${key}`].split('|').filter((x) => x.length).length;
@@ -256,7 +260,7 @@ router.get('/nouns/:id.png', async (req, res) => {
     }
 
     context.font = `regular 24pt '${fontName}'`;
-    (['masc', 'fem', 'neutr'] as const).forEach((form, column) => {
+    genders.forEach((form, column) => {
         let i = 0;
         for (const [key, symbol] of [['', '⋅'], ['Pl', '⁖']] as const) {
             noun[`${form}${key}`].split('|').filter((x) => x.length)

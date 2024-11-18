@@ -9,9 +9,11 @@ const emptyForm = (config: Config): MinimalNoun => {
         masc: [''],
         fem: [''],
         neutr: [''],
+        nb: [''],
         mascPl: config.nouns.pluralsRequired ? [''] : [],
         femPl: config.nouns.pluralsRequired ? [''] : [],
         neutrPl: config.nouns.pluralsRequired ? [''] : [],
+        nbPl: config.nouns.pluralsRequired ? [''] : [],
         categories: [],
         sources: [],
         base: null,
@@ -78,9 +80,11 @@ const edit = (word: Noun): void => {
         masc: word.masc,
         fem: word.fem,
         neutr: word.neutr,
+        nb: word.nb,
         mascPl: word.mascPl,
         femPl: word.femPl,
         neutrPl: word.neutrPl,
+        nbPl: word.nbPl,
         categories: word.categories,
         sources: word.sources,
         base: word.id,
@@ -95,6 +99,8 @@ const focus = (editable = true): void => {
 };
 
 defineExpose({ edit, focus });
+
+const { data: sourcesKeys } = await useFetch('/api/sources/keys', { lazy: true, default: () => [] });
 </script>
 
 <template>
@@ -112,10 +118,10 @@ defineExpose({ edit, focus });
         </div>
         <form v-else @submit.prevent="submit">
             <div class="row">
-                <div v-if="config.nouns.plurals" class="col-12 col-md text-nowrap mt-md-4">
+                <div v-if="config.nouns.plurals" class="col-12 col-md-2 text-nowrap mt-md-4">
                     <label><strong>⋅ <T>nouns.singular</T></strong></label>
                 </div>
-                <div v-for="gender in genders" :key="gender" class="col-6 col-sm">
+                <div v-for="gender in visibleGenders" :key="gender" class="col-6 col-sm">
                     <label><strong><NounsGenderLabel :gender="gender" /></strong></label>
                     <ListInput
                         v-model="form[gender]"
@@ -125,10 +131,10 @@ defineExpose({ edit, focus });
                 </div>
             </div>
             <div v-if="config.nouns.plurals" class="row">
-                <div class="col-12 col-md text-nowrap">
+                <div class="col-12 col-md-2 text-nowrap">
                     <label><strong>⁖ <T>nouns.plural</T></strong></label>
                 </div>
-                <div v-for="gender in genders" :key="gender" class="col-6 col-sm">
+                <div v-for="gender in visibleGenders" :key="gender" class="col-6 col-sm">
                     <label class="d-md-none"><strong><NounsGenderLabel :gender="gender" /></strong></label>
                     <ListInput
                         v-model="form[`${gender}Pl`]"

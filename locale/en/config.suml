@@ -133,6 +133,7 @@ nouns:
     enabled: true
     route: 'dictionary'
     collapsable: false
+    nonbinary: true
     plurals: true
     pluralsRequired: false
     categories:

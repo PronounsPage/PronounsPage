@@ -218,16 +218,17 @@ defineExpose({ loadNouns });
             "mascLabel masc mascPl"
             "femLabel fem femPl"
             "neutrLabel neutr neutrPl"
+            "nbLabel nb nbPl"
             "sources sources sources"
             "buttons buttons buttons"
             / auto 1fr 1fr;
 
         @include media-breakpoint-up('md', $grid-breakpoints) {
           grid:
-                "masc fem neutr buttons"
-                "mascPl femPl neutrPl buttons"
-                "sources sources sources buttons"
-                / 1fr 1fr 1fr 3em;
+                "masc fem neutr nb buttons"
+                "mascPl femPl neutrPl nbPl buttons"
+                "sources sources sources sources buttons"
+                / 1fr 1fr 1fr 1fr 3em;
         }
     }
 

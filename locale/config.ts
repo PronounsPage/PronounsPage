@@ -365,6 +365,10 @@ interface NounsConfig {
      */
     collapsable: boolean;
     /**
+     * whether to have a nonbinary column
+     */
+    nonbinary: boolean;
+    /**
      * whether nouns have plural forms
      */
     plurals: boolean;
