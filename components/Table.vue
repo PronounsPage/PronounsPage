@@ -79,14 +79,14 @@ defineExpose({
                     <strong>{{ data.length }}</strong>
                 </div>
             </div>
-            <div class="d-flex border-top">
+            <div class="row-header p-2 gap-2 border-top">
                 <slot name="header"></slot>
             </div>
             <template v-if="data.length">
                 <div
                     v-for="el in dataPage"
                     :key="el.id"
-                    :class="['d-flex flex-wrap border-top row-content', marked?.(el) ? 'marked' : '']"
+                    :class="['row-content p-2 gap-2 border-top', marked?.(el) ? 'marked' : '']"
                 >
                     <slot name="row" :el="el"></slot>
                 </div>
