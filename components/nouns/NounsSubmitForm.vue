@@ -37,6 +37,10 @@ const templateBase = ref('');
 const templateFilter = ref('');
 const templateVisible = ref(false);
 
+const visibleGenders = computed(() => {
+    return genders.filter((gender) => gender !== 'nb' || config.nouns.nonbinary);
+});
+
 const singularCount = computed(() => {
     return genders.reduce((count, gender) => count + form.value[gender].length, 0);
 });
@@ -140,7 +144,15 @@ defineExpose({ edit, focus });
             />
             <div v-if="$isGranted('sources')" class="form-group">
                 <label><strong><T>sources.referenced</T><T>quotation.colon</T></strong></label>
-                <ListInput v-model="form.sources" />
+                <ListInput v-model="form.sources">
+                    <template #default="{ val: key, update }">
+                        <AutocompleteSelect
+                            :model-value="key"
+                            :options="sourcesKeys"
+                            @update:model-value="update"
+                        />
+                    </template>
+                </ListInput>
             </div>
             <div v-if="form.base" class="alert alert-info">
                 <Icon v="info-circle" />
