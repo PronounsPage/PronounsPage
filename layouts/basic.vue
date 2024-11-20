@@ -1,5 +1,5 @@
 <template>
-    <main class="container vh-100">
+    <main class="container pt-5 pb-3">
         <slot></slot>
     </main>
 </template>

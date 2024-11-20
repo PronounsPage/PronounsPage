@@ -406,8 +406,8 @@ contact:
         upcoming: 'Baldaŭaj lingvaj versioj'
         blog: 'Blogo'
     language: >
-        Ni estas internacia teamo – la homoj kiuj kreis specifan lingvoversion eble ne estas la samaj homoj, kiuj legos
-        vian mesaĝon. Do, se eblas, ni estus dankemaj se vi kontaktus nin en <strong>la angla aŭ la pola</strong>.
+        Ni estas internacia teamo – tiuj, kiuj legos vian mesaĝon, ne nepre estas tiuj, kiuj kreis ĉi tiun lingvoversion.
+        Do, se eblas, ni estus dankemaj, se vi kontaktus nin en <strong>la angla aŭ la pola</strong>.
     contribute:
         header: 'Kontribuu'
         intro: >
@@ -530,6 +530,7 @@ profile:
         header: 'Horzono'
         placeholder: 'Elekti vian horzonon'
         detect: 'Detekti'
+        publishArea: 'Publikigi la kontinenton en via karto'
         time: 'En mia horzono estas %time%, %weekday%'
         areas:
             Africa: 'Afriko'
@@ -546,6 +547,9 @@ profile:
     flagsInfo: 'Ŝovu kaj demetu viajn fierflagojn en ĉi tiun kadron.'
     flagsCustom: 'Alŝuti viajn flagojn'
     flagsCustomWarning: 'Ĉi tiu flago estis aldonita de uzanto. La teamo de pronomejo.net ne respondecas pri ĝi.'
+    flagsAsterisk: >
+        Ĉi tio ne estas kvira identeco, tamen ni inkludigas ĝin por homoj, kiuj estas kviraj alimaniere
+        (ekz. aliseksemaj transuloj)
     flagsCustomForm:
         label: 'Nomo de etikedo'
         description: '(nedeviga) Mallonga priskribo de la etikedo'
@@ -717,7 +721,7 @@ footer:
         {https://fonts.google.com/noto/specimen/Noto+Color+Emoji=Noto Color Emoji}
     links: 'Kontakti, sociretejoj'
     legal: 'Leĝaĵoj'
-    technical: 'Teknikalaĵoj'
+    technical: 'Teknikaĵoj'
     sibling: 'Ĝemelaj projektoj'
     stats:
         header: 'Statistikoj'
@@ -741,6 +745,8 @@ report:
 
 notFound:
     back: 'Reveni al ĉefpaĝo'
+authRequired:
+    message: 'Por vidi ĉi tiun paĝon, vi devas ensaluti'
 
 confirm:
     header: 'Ĉu vi certas?'
@@ -752,6 +758,7 @@ confirm:
 
 terms:
     header: 'Uzkondiĉoj'
+    consent: 'Registrante vi akceptas la {/terms=Uzkondiĉojn}.'
 
 privacy:
     header: 'Politiko pri privateco'
@@ -922,7 +929,19 @@ flags:
     Xenogender: 'Fremdgenra'
 
 flags_alt:
+    _black-ribbon: 'Nigra rubando'
     _law: 'Simbolo de paragrafo: «§»'
+    _red-ribbon: 'Ruĝa rubando'
+    _sex-work: 'Malfermita ruĝa ombrelo'
+    _yellow-ribbon: 'Flava rubando'
+    Aromantic: 'Rektangula flago kun kvin egale larĝaj horizontalaj strioj: verda, helverda, blanka, griza, nigra'
+    Aromantic_Allosexual: 'Rektangula flago kun kvin egale larĝaj horizontalaj strioj: verda, helverda, blanka, flava kaj oranĝa'
+    Asexual: 'Rektangula flago kun kvar egale larĝaj horizontalaj strioj: nigra, griza, blanka, viola'
+    Sapphic: 'Rektangula flago kun tri egale larĝaj horizontalaj strioj: roza, blanka, roza. En la centro estas viola floro.'
+    Sapphic_: 'Rektangula flago kun kvar egale larĝaj horizontalaj strioj: viola, roza, flava, verda'
+    Sexuality_Questioning: >
+        Rektangula flago kun horizontalaj strioj: mallarĝaj ruĝa, oranĝa kaj flava, larĝa blanka, mallarĝa turkisa,
+        helroza kaj roza
 
 calendar:
     header: 'Kalendaro'

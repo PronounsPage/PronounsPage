@@ -661,6 +661,10 @@ user:
             zum Beipiel einen für deine Mail-Signatur im Arbeitsumfeld,
             und einen weiteren für deine engen Freund*innen.
             Wenn du Accounts hier hinzufügst kannst du zwischen diesen einfach wechseln.
+    emailMissing: >
+        Dein Konto wurde mit einer Anmeldemöglichkeit erstellt, welche keine verifizierte Mailadresse übermittelt hat.
+        Bitte ersetze den Platzhalter mit deiner echten Mailadresse und verifiziere diese über den zugesendeten Code.
+        Dadurch hast du eine Rückfallanmeldemöglichkeit im Falle wenn du den Zugriff zur ursprünglichen verlierst.
 
 profile:
     description: 'Beschreibung'
