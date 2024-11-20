@@ -2,11 +2,11 @@ import './setup.ts';
 
 import fs from 'fs';
 
+import { AtpAgent, RichText } from '@atproto/api';
 import * as Sentry from '@sentry/node';
 import Mastodon from 'mastodon';
 import fetch from 'node-fetch';
 import Twitter from 'twitter';
-import {AtpAgent, RichText} from '@atproto/api';
 
 import buildLocaleList from '../src/buildLocaleList.ts';
 
@@ -90,7 +90,7 @@ const publishers = {
         try {
             const rt = new RichText({
                 text: tweet,
-            })
+            });
             await rt.detectFacets(agent);
 
             const postResponse = await agent.post({
@@ -99,14 +99,16 @@ const publishers = {
                 facets: rt.facets,
                 embed: {
                     $type: 'app.bsky.embed.images',
-                    images: media.map(blob => ({ image: blob, alt: '' })),
+                    images: media.map((blob) => ({ image: blob, alt: '' })),
                 },
-                ...previousId ? {
-                    reply: {
-                        root: rootId,
-                        parent: previousId,
-                    }
-                } : {},
+                ...previousId
+                    ? {
+                            reply: {
+                                root: rootId,
+                                parent: previousId,
+                            },
+                        }
+                    : {},
                 langs: [locale],
                 createdAt: new Date().toISOString(),
             });
@@ -114,7 +116,7 @@ const publishers = {
             return {
                 uri: postResponse.uri,
                 cid: postResponse.cid,
-            }
+            };
         } catch (error) {
             Sentry.captureException(error);
         }
