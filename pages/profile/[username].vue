@@ -509,10 +509,10 @@ export default defineComponent({
 
     .content-warning {
         position: absolute;
-        left: -2*$glassBlur;
-        top: -2*$glassBlur;
-        width: calc(100% + 4*#{$glassBlur});
-        height: calc(100% + 4*#{$glassBlur});
+        left: -2*$glass-blur;
+        top: -2*$glass-blur;
+        width: calc(100% + 4*#{$glass-blur});
+        height: calc(100% + 4*#{$glass-blur});
         background: $gray-400;
         z-index: 30;
         .alert {
