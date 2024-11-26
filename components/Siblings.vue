@@ -29,6 +29,13 @@
             </a>
         </li>
         <li class="mb-2">
+            <a href="https://transcember.net" target="_blank" rel="noopener">
+                <Icon v="transcember.svg" />
+                <span v-if="config.locale === 'pl'">Transcember – miesiąc świadomości zdrowia osób transpłciowych</span>
+                <span v-else>Transcember – transgender health awareness month</span>
+            </a>
+        </li>
+        <li class="mb-2">
             <a href="https://callmebymygender.top/" target="_blank" rel="noopener">
                 <Icon v="cmbmg.png" />
                 Call me by my gender
