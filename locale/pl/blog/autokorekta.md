@@ -81,7 +81,7 @@ zapraszamy na [zaimki.pl](https://zaimki.pl) oraz do kontaktu mailowego na adres
     <img src="/img/isjp.svg" alt="Logo ISJP: biało-czerwone serce" class="mx-3" style="height: 3em">
     <p class="mb-0">
         <strong>Aktualizacja</strong>: wzięłośmy sprawę we własne ręce i zaczęłośmy pracę nad inkluzywnym słownikiem.<br>
-        Zapraszamy na <a href="https://isjp.pl" target="_blank" rel="noopener"><strong>isjp.pl</strong></a>!
+        Zapraszamy na <a href="https://isjp.zaimki.pl" target="_blank" rel="noopener"><strong>isjp.zaimki.pl</strong></a>!
     </p>
 </section>
 

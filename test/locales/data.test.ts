@@ -8,6 +8,8 @@ import { loadSumlFromBase } from '../../server/loader.ts';
 import { Example, gendersWithNumerus } from '../../src/classes.ts';
 import { loadTsv } from '../../src/tsv.ts';
 
+import { normaliseKey } from '~/src/buildPronoun.ts';
+
 const __dirname = new URL('.', import.meta.url).pathname;
 
 function toHaveValidMorphemes(actual: string, morphemes: string[]): SyncExpectationResult {
@@ -69,7 +71,10 @@ describe.each(allLocales)('data files of $code', ({ code }) => {
     test('pronouns/pronouns.tsv have unique keys', () => {
         const keys = new Set();
         for (const pronoun of pronouns) {
-            const pronounKeys = pronoun.key.replace(/،/g, ',').split(',');
+            const pronounKeys = pronoun.key
+                .replace(/،/g, ',')
+                .split(',')
+                .map((key) => normaliseKey(key));
             for (const key of pronounKeys) {
                 expect(keys).not.toContain(key);
                 keys.add(key);

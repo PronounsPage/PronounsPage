@@ -335,7 +335,7 @@ and noted in grammar books.
 Unfortunately, so far that hasn't yielded any results… But we didn't stop there.
 I learned the basics of the Hunspell format and wrote a script that extends an open-source spellcheck dictionary
 to include the missing forms.
-The result is [ISJP](https://isjp.pl/en/) (this website is bilingual too)
+The result is [ISJP](https://isjp.zaimki.pl/en/) (this website is bilingual too)
 and  it consists of two dictionaries: normative and neological. 
 
 Unfortunately, the subject of spellchecker dictionaries isn't easy…

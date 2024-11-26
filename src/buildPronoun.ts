@@ -8,19 +8,23 @@ import Compressor from './compressor.ts';
 import { buildDict, buildList, isEmoji, splitSlashes, unescapeControlSymbols } from './helpers.ts';
 import type { Translator } from './translator.ts';
 
-export const addAliasesToPronouns = (pronouns: Record<string, Pronoun>): Record<string, Pronoun> => {
-    const pronounsWithAliases: Record<string, Pronoun> = {};
-    for (const [base, pronoun] of Object.entries(pronouns)) {
-        pronounsWithAliases[base] = pronoun;
-        for (const alias of pronoun.aliases) {
-            pronounsWithAliases[alias] = pronoun;
-        }
-    }
-    return pronounsWithAliases;
+export const normaliseKey = (key: string): string => {
+    return key.toLowerCase();
 };
 
-export const getPronoun = (pronouns: Record<string, Pronoun>, id: string): Pronoun | undefined => {
-    return addAliasesToPronouns(pronouns)[id];
+export const getPronounsByNormalisedAlias = (pronouns: Record<string, Pronoun>): Record<string, Pronoun> => {
+    const pronounsByNormalisedAlias: Record<string, Pronoun> = {};
+    for (const [base, pronoun] of Object.entries(pronouns)) {
+        pronounsByNormalisedAlias[normaliseKey(base)] = pronoun;
+        for (const alias of pronoun.aliases) {
+            pronounsByNormalisedAlias[normaliseKey(alias)] = pronoun;
+        }
+    }
+    return pronounsByNormalisedAlias;
+};
+
+export const getPronoun = (pronouns: Record<string, Pronoun>, key: string): Pronoun | undefined => {
+    return getPronounsByNormalisedAlias(pronouns)[normaliseKey(key)];
 };
 
 const conditionalKeyPlaceHolder = /#\/([^/]+)\/(\w+)?#/;
@@ -166,16 +170,17 @@ export const buildPronoun = (
         }
     }
 
-    const pronounsWithAliases = addAliasesToPronouns(pronouns);
+    const pronounsByNormalisedAlias = getPronounsByNormalisedAlias(pronouns);
 
     let pronounStr: (string | null)[] = path.split(',');
 
     let base: Pronoun | null | undefined = null;
-    for (const option of pronounStr[0]!.split('&')) {
+    for (const key of pronounStr[0]!.split('&')) {
+        const normalisedKey = normaliseKey(key);
         if (!base) {
-            base = pronounsWithAliases[option] ?? null;
-        } else if (pronounsWithAliases[option]) {
-            base = base.merge(pronounsWithAliases[option]);
+            base = pronounsByNormalisedAlias[normalisedKey] ?? null;
+        } else if (pronounsByNormalisedAlias[normalisedKey]) {
+            base = base.merge(pronounsByNormalisedAlias[normalisedKey]);
         }
     }
     let baseArray = base ? base.toArray() : null;
@@ -266,43 +271,31 @@ export const buildPronounUsage = (
     config: Config,
     translator: Translator,
 ): PronounUsage | null => {
-    let pronoun = buildPronounUsageInternal(pronounLibrary, path, config, translator);
-
-    if (!pronoun && !path.startsWith(':') && config.locale !== 'tok') {
-        pronoun = buildPronounUsageInternal(pronounLibrary, path.toLowerCase(), config, translator);
+    const normalisedPath = normaliseKey(path);
+    if (config.pronouns.null && config.pronouns.null.routes?.includes(normalisedPath)) {
+        return { short: { options: [shortForVariant('null', normalisedPath, translator)] } };
     }
-
-    return pronoun;
-};
-
-const buildPronounUsageInternal = (
-    pronounLibrary: PronounLibrary,
-    path: string,
-    config: Config,
-    translator: Translator,
-): PronounUsage | null => {
-    if (config.pronouns.null && config.pronouns.null.routes?.includes(path)) {
-        return { short: { options: [shortForVariant('null', path, translator)] } };
-    }
-    if (config.pronouns.mirror && config.pronouns.mirror.route === path) {
+    if (config.pronouns.mirror && config.pronouns.mirror.route === normalisedPath) {
         const specificTranslationKey = 'pronouns.mirror.short';
-        const short = translator.has(specificTranslationKey) ? translator.translate(specificTranslationKey) : path;
+        const short = translator.has(specificTranslationKey)
+            ? translator.translate(specificTranslationKey)
+            : normalisedPath;
         return { short: { options: [short] } };
     }
     if (config.pronouns.any) {
-        if (config.pronouns.any === path) {
+        if (config.pronouns.any === normalisedPath) {
             return { short: { options: [translator.translate('pronouns.any.short')] } };
         }
         const prefix = `${config.pronouns.any}:`;
-        if (path.startsWith(prefix)) {
-            const merged = pronounLibrary.byKey()[path.substring(prefix.length)];
+        if (normalisedPath.startsWith(prefix)) {
+            const merged = pronounLibrary.byKey()[normalisedPath.substring(prefix.length)];
             if (merged) {
                 return { short: { options: [merged.short(translator)] } };
             }
         }
     }
-    if (config.pronouns.ask && config.pronouns.ask.routes.includes(path)) {
-        return { short: { options: [shortForVariant('ask', path, translator)] } };
+    if (config.pronouns.ask && config.pronouns.ask.routes.includes(normalisedPath)) {
+        return { short: { options: [shortForVariant('ask', normalisedPath, translator)] } };
     }
 
     const pronoun = buildPronoun(pronounLibrary.pronouns, path, config, translator);

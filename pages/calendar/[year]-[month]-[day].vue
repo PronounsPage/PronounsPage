@@ -1,6 +1,6 @@
 <template>
     <component :is="basic ? 'div' : Page" v-if="config.calendar?.enabled">
-        <div v-if="year && year.eventsByDate[day.toString()] || basic" :class="basic ? 'py-5' : ''">
+        <div v-if="year && year.eventsByDate[day.toString()] || basic">
             <CommunityNav v-if="!basic" />
 
             <h2

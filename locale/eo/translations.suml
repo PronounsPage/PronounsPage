@@ -189,6 +189,22 @@ terminology:
     category: 'Kategorio'
     images: 'Aldonaj bildoj el ekster la katalogo'
     definition: 'Signifo'
+    info:
+        - >
+            En multaj lingvoj terminoj rilataj al {/terminologio?filter=glat=GLATIK+} ofte venas el la angla. En
+            Esperanto krom vortoj kiel {/terminologio?filter=gejo=gejo}, kiuj enkondukas novajn radikojn, estas ankaŭ
+            tiaj kiel {/terminologio?filter=samseksemo=samseksemo}, kiuj uzas ekzistantajn radikojn. Ĉi tiu glosaro prezentas
+            terminojn, ties difinojn kaj ekvivalentojn en aliaj lingvoj.
+        - >
+            Memoru, ke pro sia naturo identecoj estas subjektivaj kaj flekseblaj. La komunumo kolektis ĉi tie la plej
+            vaste akceptitajn difinojn de kviraj terminoj, sed la terminaro ne estu traktata kiel aŭtoritato pri la temo.
+            La sola aŭtoritato pri onia identeco kaj vortoj plej taŭge ĝin eksplikantaj estas… oni mem.
+        - >
+            Prezentataj ĉi tie esperantaj <strong>nomoj de orientiĝoj</strong>, kaj {/terminologio?filter=seksa
+            orientiĝo=seksaj} kaj {/terminologio?filter=romantika orientiĝo=romantikaj}, finiĝas per «-emo» (ekz.
+            {/terminologio?filter=neromantikemo=neromantikemo}). Ĉiam eblas el ili fari adjektivan formon («-ema», ekz.
+            neromantikema) aŭ uzi la finaĵon «-ulo» por nomi homon apartenantan al iu orientiĝo (ekz. neromantikemulo =
+            neromantikema persono).
 
 faq:
     header: 'Oftaj demandoj'
@@ -406,8 +422,8 @@ contact:
         upcoming: 'Baldaŭaj lingvaj versioj'
         blog: 'Blogo'
     language: >
-        Ni estas internacia teamo – la homoj kiuj kreis specifan lingvoversion eble ne estas la samaj homoj, kiuj legos
-        vian mesaĝon. Do, se eblas, ni estus dankemaj se vi kontaktus nin en <strong>la angla aŭ la pola</strong>.
+        Ni estas internacia teamo – tiuj, kiuj legos vian mesaĝon, ne nepre estas tiuj, kiuj kreis ĉi tiun lingvoversion.
+        Do, se eblas, ni estus dankemaj, se vi kontaktus nin en <strong>la angla aŭ la pola</strong>.
     contribute:
         header: 'Kontribuu'
         intro: >
@@ -447,6 +463,7 @@ user:
         Vi malsukcesis tro multajn fojojn. Aliro al via konto estas portempe blokita. Bonvolu reprovi poste.
     login:
         placeholder: 'Retpoŝtadreso (aŭ uzantonomo, se vi jam registriĝis)'
+        domainPlaceholder: 'Domajno'
         action: 'Ensaluti'
         emailSent: >
             Ni sendis al vi <strong>%email%</strong> retpoŝtmesaĝon kun 6-cifera kodo. Enigu ĝin ĉi tien. La kodo estas
@@ -530,6 +547,7 @@ profile:
         header: 'Horzono'
         placeholder: 'Elekti vian horzonon'
         detect: 'Detekti'
+        publishArea: 'Publikigi la kontinenton en via karto'
         time: 'En mia horzono estas %time%, %weekday%'
         areas:
             Africa: 'Afriko'
@@ -546,6 +564,9 @@ profile:
     flagsInfo: 'Ŝovu kaj demetu viajn fierflagojn en ĉi tiun kadron.'
     flagsCustom: 'Alŝuti viajn flagojn'
     flagsCustomWarning: 'Ĉi tiu flago estis aldonita de uzanto. La teamo de pronomejo.net ne respondecas pri ĝi.'
+    flagsAsterisk: >
+        Ĉi tio ne estas kvira identeco, tamen ni inkludigas ĝin por homoj, kiuj estas kviraj alimaniere
+        (ekz. aliseksemaj transuloj)
     flagsCustomForm:
         label: 'Nomo de etikedo'
         description: '(nedeviga) Mallonga priskribo de la etikedo'
@@ -573,8 +594,10 @@ profile:
             brown: 'Bruna'
             grey: 'Griza'
         styles:
+            _: '(Stilo…)'
             bold: 'Grasa'
             italics: 'Kursivo'
+            bold-italics: 'Grasa ϗ kursiva'
             small: 'Malgranda'
         validation:
             missingIcon: 'Piktogramo necesas'
@@ -717,7 +740,7 @@ footer:
         {https://fonts.google.com/noto/specimen/Noto+Color+Emoji=Noto Color Emoji}
     links: 'Kontakti, sociretejoj'
     legal: 'Leĝaĵoj'
-    technical: 'Teknikalaĵoj'
+    technical: 'Teknikaĵoj'
     sibling: 'Ĝemelaj projektoj'
     stats:
         header: 'Statistikoj'
@@ -741,6 +764,8 @@ report:
 
 notFound:
     back: 'Reveni al ĉefpaĝo'
+authRequired:
+    message: 'Por vidi ĉi tiun paĝon, vi devas ensaluti'
 
 confirm:
     header: 'Ĉu vi certas?'
@@ -752,6 +777,7 @@ confirm:
 
 terms:
     header: 'Uzkondiĉoj'
+    consent: 'Registrante vi akceptas la {/terms=Uzkondiĉojn}.'
 
 privacy:
     header: 'Politiko pri privateco'
@@ -874,6 +900,7 @@ flags:
     Greyaromantic: 'Grizromantikema'
     Gynesexual: 'Ginoseksema'
     Heteroromantic: 'Aliromantikema'
+    Heterosexual: 'Aliseksema'
     Homoromantic: 'Samromantikema'
     Heteroflexible: 'Alifleksebla'
     Hijra: 'Hiĝro'
@@ -922,7 +949,19 @@ flags:
     Xenogender: 'Fremdgenra'
 
 flags_alt:
+    _black-ribbon: 'Nigra rubando'
     _law: 'Simbolo de paragrafo: «§»'
+    _red-ribbon: 'Ruĝa rubando'
+    _sex-work: 'Malfermita ruĝa ombrelo'
+    _yellow-ribbon: 'Flava rubando'
+    Aromantic: 'Rektangula flago kun kvin egale larĝaj horizontalaj strioj: verda, helverda, blanka, griza, nigra'
+    Aromantic_Allosexual: 'Rektangula flago kun kvin egale larĝaj horizontalaj strioj: verda, helverda, blanka, flava kaj oranĝa'
+    Asexual: 'Rektangula flago kun kvar egale larĝaj horizontalaj strioj: nigra, griza, blanka, viola'
+    Sapphic: 'Rektangula flago kun tri egale larĝaj horizontalaj strioj: roza, blanka, roza. En la centro estas viola floro.'
+    Sapphic_: 'Rektangula flago kun kvar egale larĝaj horizontalaj strioj: viola, roza, flava, verda'
+    Sexuality_Questioning: >
+        Rektangula flago kun horizontalaj strioj: mallarĝaj ruĝa, oranĝa kaj flava, larĝa blanka, mallarĝa turkisa,
+        helroza kaj roza
 
 calendar:
     header: 'Kalendaro'

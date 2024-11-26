@@ -2421,7 +2421,7 @@ supportBanner:
 
 isjp:
     header: 'Inkluzywny Słownik Języka Polskiego'
-    homepage: '<strong>isjp.pl</strong> – inkluzywny słownik autokorekty'
+    homepage: '<strong>isjp.zaimki.pl</strong> – inkluzywny słownik autokorekty'
 
 form:
     persistent:

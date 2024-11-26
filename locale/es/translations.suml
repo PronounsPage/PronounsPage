@@ -203,10 +203,16 @@ terminology:
     headerLong: 'Diccionario de terminología queer'
     info:
         - >
-            Muchos de términos y frasas relacionadas con la comunidad LGBTQ+
-            se usa en español prestadas de inglés.
-            Aquí presentamos un glosario de estos términos, describimos su significado
-            y proponemos su traducción a español.
+            Muchos de los términos y frases relacionadas con la comunidad LGBTQ+
+            suelen insertarse directamente en inglés en textos en español.
+            Aquí presentamos un glosario de dichos términos, describimos sus significados, y proponemos sus traducciones al español.
+        - >
+            Ten en mente que las etiquetas identitarias son inherentemente subjetivas y flexibles.
+            Este diccionario es un esfuerzo comunitario con fin de encontrar las definiciones más ampliamente
+            aceptadas de terminología queer, pero no se supone que lo tomes como una especie de autoridad al respecto.
+            La única autoridad real sobre la identidad de una persona y las palabras para describirla es…
+            pues, esa persona en sí misma.
+
     term: 'Término'
     original: 'Etimología'
     category: 'Categoría'
@@ -641,6 +647,10 @@ user:
             del correo del trabajo, y una a parte para amigues cercanes. Si deseas añadirlas aquí, podrás cambiar
             rápidamente entre esas cuentas.
 
+    emailMissing: >
+        Tu cuenta fue creada usando un método que no nos compartía tu dirección de correo electrónico. Por favor cambia
+        el ejemplo de abajo a tu correo y confírmalo con un código. De este modo tendrás un método de inicio de sesión
+        de respaldo en caso de que pierdas acceso al que usaste originalmente.
 profile:
     description: 'Descripción'
     names: 'Nombres'
@@ -848,10 +858,29 @@ profile:
                 invalidDate: 'Datos proporcionados son invalidos'
         publicEvents:
             header: 'Eventos del Calendario Queer'
+    creation: 'Tarjeta creada'
     example: 'Ver una tarjeta @example'
     pronunciation:
         ipa: 'Pronunciación usando el AFI'
     lastUpdate: 'Última actualización de la tarjeta'
+    visibility:
+        header: 'Visibilidad'
+        options:
+            Public:
+                header: 'Público'
+                description: 'Cualquiera con un enlace puede ver tu tarjeta completa.'
+            InternalBots:
+                header: 'Interno + bots'
+                description: >
+                    Sólo les usuaries que hayan iniciado sesión pueden ver tu tarjeta completa en la página, los bots y
+                    otros elementos integrados pueden recuperar tus datos a través del API.
+            Internal:
+                header: 'Interno'
+                description: 'Sólo les usuaries que hayan iniciado sesión pueden ver tu tarjeta completa.'
+        always: >
+            Tu nombre de usuarie, avatar y pronombres permanecerán públicos independientemente de la configuración de
+            visibilidad.
+        accessDenied: 'Esta carta sólo es visible para usuaries que hayan iniciado sesión.'
 
 share: 'Compartir'
 
