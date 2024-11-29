@@ -581,6 +581,10 @@ user:
             comum. Mas você também poderá conectá-los com múltiplas contas independentes, por exemplo: um para o seu
             endereço de e-mail profissional, e outro separado para amigues próximes. Se você adicioná-les aqui,
             você será capaz de trocá-les entre essas contas.
+    emailMissing: >
+        Sua conta foi criada usando um método que não compartilha um endereço de e-mail verificado. Por favor, faça a
+        alteração do espaço reservado abaixo para seu e-mail e o confirme com um código – desta forma você terá um método
+        de login alternativa caso perca o acesso ao outro método.
     tooManyAttempts: 'Tentativas excessivas. O acesso à sua conta foi bloqueado temporariamente. Tente novamente mais tarde.'
     modMessage:
         subject: 'Uma mensagem de ume moderadore'
@@ -786,7 +790,26 @@ profile:
             name: 'Nome do evento (por exemplo: “início de TH”)'
         publicEvents:
             header: 'Eventos do Calendário Queer'
+    creation: 'Cartão criado'
     lastUpdate: 'Última atualização do cartão'
+    visibility:
+        header: 'Visibilidade'
+        options:
+            Public:
+                header: 'Público'
+                description: 'Qualquer pessoa com um link pode ver o seu cartão completo.'
+            InternalBots:
+                header: 'Interno + robôs'
+                description: >
+                    Somente usuáries logades podem ver seu cartão completo no site, robôs e outras integrações podem
+                    buscar seus dados via API.
+            Internal:
+                header: 'Interno'
+                description: 'Somente usuáries logades podem ver seu cartão completo.'
+        always: >
+            Seu nome de usuárie, avatar e pronomes permanecerão públicos independentemente das configurações de
+            visibilidade.
+        accessDenied: 'Este cartão só é visível para os usuáries registades.'
     pronunciation:
         ipa: 'Pronúncia usando IPA'
 
