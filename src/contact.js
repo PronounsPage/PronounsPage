@@ -48,12 +48,18 @@ export const socialLinks = {
             url: 'https://tech.lgbt/@PronounsPage',
             headline: '@PronounsPage@tech.lgbt',
         },
-        twitter: {
-            icon: 'twitter',
-            iconSet: 'b',
-            url: 'https://twitter.com/PronounsPage',
-            headline: '@PronounsPage',
+        bluesky: {
+            icon: 'bluesky.svg',
+            iconSet: '',
+            url: 'https://bsky.app/profile/pronouns.page',
+            headline: 'pronouns.page',
         },
+        // twitter: {
+        //     icon: 'twitter',
+        //     iconSet: 'b',
+        //     url: 'https://twitter.com/PronounsPage',
+        //     headline: '@PronounsPage',
+        // },
     },
 
     polish: {
@@ -63,12 +69,18 @@ export const socialLinks = {
             url: 'https://kolektiva.social/@neutratywy',
             headline: '@neutratywy@kolektiva.social',
         },
-        twitter: {
-            icon: 'twitter',
-            iconSet: 'b',
-            url: 'https://twitter.com/neutratywy',
-            headline: '@neutratywy',
+        bluesky: {
+            icon: 'bluesky.svg',
+            iconSet: '',
+            url: 'https://bsky.app/profile/zaimki.pl',
+            headline: 'zaimki.pl',
         },
+        // twitter: {
+        //     icon: 'twitter',
+        //     iconSet: 'b',
+        //     url: 'https://twitter.com/neutratywy',
+        //     headline: '@neutratywy',
+        // },
         instagram: {
             icon: 'instagram',
             iconSet: 'b',
@@ -96,12 +108,18 @@ export const socialLinks = {
             url: 'https://tech.lgbt/@QueerCalendar',
             headline: '@QueerCalendar@tech.lgbt',
         },
-        twitter: {
-            icon: 'twitter',
-            iconSet: 'b',
-            url: 'https://twitter.com/CalendarQueer',
-            headline: '@CalendarQueer',
+        bluesky: {
+            icon: 'bluesky.svg',
+            iconSet: '',
+            url: 'https://bsky.app/profile/calendar.pronouns.page',
+            headline: 'calendar.pronouns.page',
         },
+        // twitter: {
+        //     icon: 'twitter',
+        //     iconSet: 'b',
+        //     url: 'https://twitter.com/CalendarQueer',
+        //     headline: '@CalendarQueer',
+        // },
     },
 
     shop: {
