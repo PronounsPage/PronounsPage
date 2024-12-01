@@ -84,7 +84,7 @@ export default {
         return {
             bots: [
                 socialLinks.calendar.mastodon,
-                socialLinks.calendar.twitter,
+                socialLinks.calendar.bluesky,
             ],
             clearUrl,
         };
