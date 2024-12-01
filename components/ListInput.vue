@@ -6,12 +6,10 @@
         handle=".handle"
         ghost-class="ghost"
         class="list-unstyled"
-        :item-key="(element) => iVal.indexOf(element)"
+        item-key="index"
         :group="group"
-        @end="$emit('update:modelValue', iVal)"
-        @add="$emit('update:modelValue', iVal)"
     >
-        <template #item="{ element, index }">
+        <template #item="{ element: { value, index } }">
             <li>
                 <div>
                     <div class="input-group input-group-sm mb-1">
@@ -24,14 +22,15 @@
                         >
                             <Icon v="bars" />
                         </button>
-                        <slot :val="element" :update="curry(update)(index)" :i="index">
+                        <slot :val="value" :update="curry(update)(index)" :i="index">
                             <input
-                                v-model="iVal[index]"
+                                :value="value"
                                 type="text"
                                 class="form-control"
                                 required
                                 :readonly="readonly"
                                 :maxlength="maxlength"
+                                @input="(event) => update(index, event.target.value)"
                             >
                         </slot>
                         <button
@@ -45,7 +44,7 @@
                             <Icon v="times" />
                         </button>
                     </div>
-                    <slot name="validation" :val="element" :i="index"></slot>
+                    <slot name="validation" :val="value" :i="index"></slot>
                 </div>
             </li>
         </template>
@@ -91,13 +90,18 @@ export default {
     emits: ['update:modelValue'],
     data() {
         return {
-            iVal: this.modelValue,
             curry,
         };
     },
-    watch: {
-        modelValue() {
-            this.iVal = this.modelValue;
+    computed: {
+        iVal: {
+            get() {
+                return this.modelValue.map((value, index) => ({ value, index }));
+            },
+            set(iVal) {
+                console.log('set iVal');
+                this.$emit('update:modelValue', iVal.map(({ value }) => value));
+            },
         },
     },
     methods: {
