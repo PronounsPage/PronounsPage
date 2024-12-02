@@ -852,8 +852,7 @@ localise:
 images:
     upload:
         instruction: 'Alklaku ĉi tie aŭ tiru ĉi tien viajn bildojn'
-        instructionShort: 'Alŝuti
-        '
+        instructionShort: 'Alŝuti'
 
 error:
     generic: 'Aj ve, kara! Io fuŝiĝis, bonvolu reprovi ...'
