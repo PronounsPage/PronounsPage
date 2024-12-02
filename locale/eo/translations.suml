@@ -534,7 +534,7 @@ user:
         subject: 'Mesaĝo de moderiganto'
         intro: 'Sal! Unu el niaj moderigantoj sendis al vi ĉi tiun mesaĝon:'
     socialLookup: 'Ebligi mian profilon esti elserĉata per soci-retejaj traktiloj / identigiloj'
-    socialLookupWhy: '(tio taŭgas por integrado, Discord-aj robotoj, retumilaj etendoj, …)'
+    socialLookupWhy: '(tio taŭgas por integrado, al diskordaj robotoj, retumilaj etendoj, …)'
     accountSwitch:
         add: 'Aldoni konton'
         helper: >
@@ -852,7 +852,8 @@ localise:
 images:
     upload:
         instruction: 'Alklaku ĉi tie aŭ tiru ĉi tien viajn bildojn'
-        instructionShort: 'Alŝuti'
+        instructionShort: 'Alŝuti
+        '
 
 error:
     generic: 'Aj ve, kara! Io fuŝiĝis, bonvolu reprovi ...'
