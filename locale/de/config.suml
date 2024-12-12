@@ -253,6 +253,13 @@ pronouns:
     ask:
         routes: ['nachfragen', 'frage-mich']
     others: 'Andere Pronomen'
+    sentence:
+        subdomains: ['meine', 'unsere']
+        prefixes: ['/sind']
+        examples:
+            - 'meine.pronomen.net/sind/xier/xiem'
+            - 'meine.pronomen.net/sind/dej&sie'
+            - 'unsere.pronomen.net/sind/sie/:plural'
 
 pronunciation:
     enabled: true

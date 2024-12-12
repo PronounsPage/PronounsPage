@@ -44,7 +44,7 @@ export class LocaleDescription {
 
 /* eslint-disable */
 export default [
-    new LocaleDescription('de', 'ger', 'Deutsch',     'German',            'https://de.pronouns.page',  true, 'ß', 'germanic'),
+    new LocaleDescription('de', 'ger', 'Deutsch',     'German',            'https://pronomen.net',      true, 'ß', 'germanic'),
     new LocaleDescription('es', 'spa', 'Español',     'Spanish',           'https://pronombr.es',       true, 'ñ', 'romance'),
     new LocaleDescription('eo', null,  'Esperanto',   'Esperanto',         'https://pronomejo.net',     false, 'ĥ', 'constructed'),
     new LocaleDescription('en', 'eng', 'English',     'English',           'https://en.pronouns.page',  true, 'þ', 'germanic'),

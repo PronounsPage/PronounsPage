@@ -1,12 +1,12 @@
-title: 'Pronouns.page'
-domain: 'de.pronouns.page'
+title: 'Pronomen.net'
+domain: 'pronomen.net'
 description: 'Beispiele für die Verwendung von Personalpronomen und geschlechtsneutraler Sprache.'
 
 home:
     link: 'Startseite'
     header: 'Pronomen'
     headerLong: 'Liste von Pronomen'
-    welcome: 'Willkommen zu pronouns.page!'
+    welcome: 'Willkommen zu Pronomen.net!'
     intro: >
         Wir sind eine Informationsquelle über nichtbinäre und geschlechtsneutrale Sprache.
     why: 'Warum sind Pronomen wichtig?'
@@ -140,6 +140,8 @@ pronouns:
     othersRaw: 'andere'
     or: 'oder'
     grammarTable: 'Tabelle'
+    sentence: >
+        Du kannst alle Links so ändern, dass sich die URL wie ein Satz liest, z.B.:
 
 pronunciation:
     play: 'Hörbeispiel abspielen'
@@ -673,7 +675,7 @@ profile:
         ipa: 'Aussprache in IPA'
     pronouns: 'Pronomen'
     pronounsInfo: >
-        Du kannst entweder ein <strong>Pronomen</strong> (z.B. „sier“ oder „sie/ihr“) oder einen <strong>Link</strong> (z.B. „https://de.pronouns.page/dey“)
+        Du kannst entweder ein <strong>Pronomen</strong> (z.B. „sier“ oder „sie/ihr“) oder einen <strong>Link</strong> (z.B. „https://pronomen.net/dey“)
         oder <strong>vier benutzerdefinierten Formen</strong> (z.B. „xier/xies/xiem/xien“).
         Du kannst auch den {/pronomen#generator=<strong>Generator</strong>} verwenden, um die Sätze mit benutzerdefinierten Formen auszufüllen.
     pronounsNotFound: 'Nicht erkennbares Format. Bitte beachte die oben genannte Anweisung.'
