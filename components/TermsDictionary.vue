@@ -1,3 +1,116 @@
+<script setup lang="ts">
+import type { ComponentExposed } from 'vue-component-type-helpers';
+
+import type Table from '~/components/Table.vue';
+import type TermsSubmitForm from '~/components/TermsSubmitForm.vue';
+import { buildCalendar } from '~/src/calendar/calendar.ts';
+import { TermsEntry } from '~/src/classes.ts';
+import type { TermsEntryRaw } from '~/src/classes.ts';
+import { buildDict, clearLinkedText } from '~/src/helpers.ts';
+
+const props = defineProps<{
+    load?: boolean;
+}>();
+
+const { $translator: translator } = useNuxtApp();
+const runtimeConfig = useRuntimeConfig();
+const config = useConfig();
+const filter = useFilterWithCategory();
+
+const dictionarytable = useTemplateRef<ComponentExposed<typeof Table>>('dictionarytable');
+watch(filter, () => {
+    if (dictionarytable.value) {
+        dictionarytable.value.reset();
+        dictionarytable.value.focus();
+    }
+});
+const form = useTemplateRef<InstanceType<typeof TermsSubmitForm>>('form');
+
+const entriesAsyncData = useAsyncData(async () => {
+    const entriesRaw = await $fetch<TermsEntryRaw[]>('/api/terms');
+
+    return buildDict(function* () {
+        const sorted = entriesRaw.sort((a, b) => {
+            if (a.approved && !b.approved) {
+                return 1;
+            }
+            if (!a.approved && b.approved) {
+                return -1;
+            }
+            return clearLinkedText(a.term.toLowerCase()).localeCompare(clearLinkedText(b.term.toLowerCase()));
+        });
+        for (const w of sorted) {
+            yield [w.id, new TermsEntry(w)];
+        }
+    });
+}, {
+    immediate: false,
+});
+
+onMounted(async () => {
+    if (props.load) {
+        await entriesAsyncData.execute();
+    }
+});
+const reloadEntries = async (): Promise<void> => {
+    await entriesAsyncData.execute();
+    form.value?.focus(false);
+};
+
+const entries = computed((): Record<string, TermsEntry> => {
+    if (entriesAsyncData.status.value !== 'success') {
+        return {};
+    }
+    return entriesAsyncData.data.value!;
+});
+const visibleEntries = computed((): TermsEntry[] => {
+    const values = Object.values(entries.value).filter((n) => n.matches(filter.value));
+    if (filter.value.text) {
+        return values.sort((a, b) => {
+            if (a.key && a.key.toLowerCase() === filter.value.text.toLowerCase()) {
+                return -1;
+            }
+            if (b.key && b.key.toLowerCase() === filter.value.text.toLowerCase()) {
+                return 1;
+            }
+            if (a.term[0].toLowerCase() === filter.value.text.toLowerCase()) {
+                return -1;
+            }
+            if (b.term[0].toLowerCase() === filter.value.text.toLowerCase()) {
+                return 1;
+            }
+            return a.term[0].localeCompare(b.term[0]);
+        });
+    }
+    return values;
+});
+
+const dialogue = useDialogue();
+const edit = (entry: TermsEntry): void => {
+    form.value?.edit(entry);
+};
+const approve = async (entry: TermsEntry): Promise<void> => {
+    await dialogue.postWithAlertOnError(`/api/terms/approve/${entry.id}`);
+    if (entry.base) {
+        delete entries.value[entry.base];
+    }
+    entry.approved = true;
+    entry.base = null;
+};
+const hide = async (entry: TermsEntry): Promise<void> => {
+    await dialogue.postWithAlertOnError(`/api/terms/hide/${entry.id}`);
+    entry.approved = false;
+};
+const remove = async (entry: TermsEntry): Promise<void> => {
+    await dialogue.confirm(translator.translate('crud.removeConfirm'), 'danger');
+
+    await dialogue.postWithAlertOnError(`/api/terms/remove/${entry.id}`);
+    delete entries.value[entry.id];
+};
+
+const year = buildCalendar(runtimeConfig.public.baseUrl).getCurrentYear()!;
+</script>
+
 <template>
     <Loading :value="entriesAsyncData.data.value">
         <ModerationSection
@@ -15,21 +128,16 @@
             @submit-clicked="form?.focus()"
         />
 
-        <Table ref="dictionarytable" :data="visibleEntries" :columns="1" fixed :marked="(el: TermsEntry) => !el.approved">
-            <template #header>
-                <th class="cell-wide"></th>
-                <th></th>
-            </template>
-
+        <Table ref="dictionarytable" :data="visibleEntries" :columns="1" fixed :marked="(el) => !el.approved">
             <template #row="s">
                 <template v-if="s">
-                    <td class="cell-wide">
+                    <div>
                         <Term
                             :term="s.el"
                             category-link
                             flags
                             versions
-                            :events="year.eventsByTerm[s.el.key]"
+                            :events="s.el.key !== null ? year.eventsByTerm[s.el.key] : undefined"
                             @filter="(category) => filter = { text: '', category, moderation: undefined }"
                         />
 
@@ -45,9 +153,9 @@
                                 </template>
                             </Diff>
                         </div>
-                    </td>
-                    <td>
-                        <ul class="list-unstyled list-btn-concise">
+                    </div>
+                    <div>
+                        <ul class="d-flex flex-wrap flex-md-column list-unstyled list-btn-concise mb-0">
                             <template v-if="$isGranted('terms')">
                                 <li v-if="s.el.author" class="small">
                                     <nuxt-link :to="`/@${s.el.author}`" class="btn btn-concise btn-outline-dark btn-sm m-1">
@@ -87,7 +195,7 @@
                                 </button>
                             </li>
                         </ul>
-                    </td>
+                    </div>
                 </template>
             </template>
 
@@ -107,141 +215,7 @@
     </Loading>
 </template>
 
-<script lang="ts">
-import { defineComponent } from 'vue';
-
-import useConfig from '../composables/useConfig.ts';
-import useDialogue from '../composables/useDialogue.ts';
-import { buildCalendar } from '../src/calendar/calendar.ts';
-import { TermsEntry } from '../src/classes.ts';
-import type { TermsEntryRaw } from '../src/classes.ts';
-import { buildDict, clearUrl, clearLinkedText } from '../src/helpers.ts';
-
-import type Table from './Table.vue';
-import type TermsSubmitForm from './TermsSubmitForm.vue';
-
-export default defineComponent({
-    props: {
-        load: { type: Boolean },
-    },
-    setup() {
-        const filter = useFilterWithCategory();
-
-        const dictionarytable = useTemplateRef<InstanceType<typeof Table>>('dictionarytable');
-        watch(filter, () => {
-            if (dictionarytable.value) {
-                dictionarytable.value.reset();
-                dictionarytable.value.focus();
-            }
-        });
-
-        const entriesAsyncData = useAsyncData(async () => {
-            const entriesRaw = await $fetch<TermsEntryRaw[]>('/api/terms');
-
-            return buildDict(function* () {
-                const sorted = entriesRaw.sort((a, b) => {
-                    if (a.approved && !b.approved) {
-                        return 1;
-                    }
-                    if (!a.approved && b.approved) {
-                        return -1;
-                    }
-                    return clearLinkedText(a.term.toLowerCase()).localeCompare(clearLinkedText(b.term.toLowerCase()));
-                });
-                for (const w of sorted) {
-                    yield [w.id, new TermsEntry(w)];
-                }
-            });
-        }, {
-            immediate: false,
-        });
-
-        return {
-            config: useConfig(),
-            dialogue: useDialogue(),
-            filter,
-            entriesAsyncData,
-            dictionarytable,
-            form: useTemplateRef<InstanceType<typeof TermsSubmitForm>>('form'),
-        };
-    },
-    data() {
-        return {
-            clearUrl,
-            year: buildCalendar(this.$config.public.baseUrl).getCurrentYear()!,
-        };
-    },
-    computed: {
-        entries(): Record<string, TermsEntry> {
-            if (this.entriesAsyncData.status.value !== 'success') {
-                return {};
-            }
-            return this.entriesAsyncData.data.value!;
-        },
-        visibleEntries(): TermsEntry[] {
-            const values = Object.values(this.entries).filter((n) => n.matches(this.filter));
-            if (this.filter.text) {
-                return values.sort((a, b) => {
-                    if (a.key && a.key.toLowerCase() === this.filter.text.toLowerCase()) {
-                        return -1;
-                    }
-                    if (b.key && b.key.toLowerCase() === this.filter.text.toLowerCase()) {
-                        return 1;
-                    }
-                    if (a.term[0].toLowerCase() === this.filter.text.toLowerCase()) {
-                        return -1;
-                    }
-                    if (b.term[0].toLowerCase() === this.filter.text.toLowerCase()) {
-                        return 1;
-                    }
-                    return a.term[0].localeCompare(b.term[0]);
-                });
-            }
-            return values;
-        },
-    },
-    mounted() {
-        if (this.load) {
-            this.loadEntries();
-        }
-    },
-    methods: {
-        async loadEntries(): Promise<void> {
-            if (this.entriesAsyncData.data.value !== null) {
-                return;
-            }
-            await this.entriesAsyncData.execute();
-        },
-        async reloadEntries(): Promise<void> {
-            await this.entriesAsyncData.execute();
-            this.form?.focus(false);
-        },
-        edit(entry: TermsEntry): void {
-            this.form?.edit(entry);
-        },
-        async approve(entry: TermsEntry): Promise<void> {
-            await this.dialogue.postWithAlertOnError(`/api/terms/approve/${entry.id}`);
-            if (entry.base) {
-                delete this.entries[entry.base];
-            }
-            entry.approved = true;
-            entry.base = null;
-        },
-        async hide(entry: TermsEntry): Promise<void> {
-            await this.dialogue.postWithAlertOnError(`/api/terms/hide/${entry.id}`);
-            entry.approved = false;
-        },
-        async remove(entry: TermsEntry): Promise<void> {
-            await this.dialogue.confirm(this.$t('crud.removeConfirm'), 'danger');
-
-            await this.dialogue.postWithAlertOnError(`/api/terms/remove/${entry.id}`);
-            delete this.entries[entry.id];
-        },
-    },
-});
-</script>
-
-<style lang="scss">
+<style scoped lang="scss">
     @import "assets/variables";
 
     tr {
@@ -250,6 +224,12 @@ export default defineComponent({
         }
         &:hover .hover-show {
             opacity: 1;
+        }
+    }
+
+    :deep(.row-content) {
+        @include media-breakpoint-up('md', $grid-breakpoints) {
+            grid-template-columns: 1fr 3em;
         }
     }
 

@@ -1,3 +1,94 @@
+<script setup lang="ts">
+import type { ComponentExposed } from 'vue-component-type-helpers';
+
+import type InclusiveSubmitForm from '~/components/InclusiveSubmitForm.vue';
+import type Table from '~/components/Table.vue';
+import { InclusiveEntry } from '~/src/classes.ts';
+import type { InclusiveEntryRaw } from '~/src/classes.ts';
+import { buildDict, clearUrl, clearLinkedText } from '~/src/helpers.ts';
+
+const props = defineProps<{
+    load?: boolean;
+}>();
+
+const { $translator: translator } = useNuxtApp();
+const config = useConfig();
+const filter = useFilterWithCategory();
+
+const dictionarytable = useTemplateRef<ComponentExposed<typeof Table>>('dictionarytable');
+watch(filter, () => {
+    if (dictionarytable.value) {
+        dictionarytable.value.reset();
+        dictionarytable.value.focus();
+    }
+});
+const form = useTemplateRef<InstanceType<typeof InclusiveSubmitForm>>('form');
+
+const entriesAsyncData = useAsyncData(async () => {
+    const entriesRaw = await $fetch<InclusiveEntryRaw[]>('/api/inclusive');
+
+    return buildDict(function* () {
+        const sorted = entriesRaw.sort((a, b) => {
+            if (a.approved && !b.approved) {
+                return 1;
+            }
+            if (!a.approved && b.approved) {
+                return -1;
+            }
+            return clearLinkedText(a.insteadOf.toLowerCase()).localeCompare(clearLinkedText(b.insteadOf.toLowerCase()));
+        });
+        for (const w of sorted) {
+            yield [w.id, new InclusiveEntry(w)];
+        }
+    });
+}, {
+    immediate: false,
+});
+
+onMounted(async () => {
+    if (props.load) {
+        await entriesAsyncData.execute();
+    }
+});
+const reloadEntries = async (): Promise<void> => {
+    await entriesAsyncData.execute();
+    form.value?.focus(false);
+};
+
+const entries = computed(() => {
+    if (entriesAsyncData.status.value !== 'success') {
+        return {};
+    }
+    return entriesAsyncData.data.value!;
+});
+const visibleEntries = computed(() => {
+    return Object.values(entries.value).filter((entry) => entry.matches(filter.value));
+});
+
+const dialogue = useDialogue();
+const edit = (entry: InclusiveEntry) => {
+    form.value?.edit(entry);
+};
+const approve = async (entry: InclusiveEntry): Promise<void> => {
+    await dialogue.postWithAlertOnError(`/api/inclusive/approve/${entry.id}`);
+    if (entry.base) {
+        delete entries.value[entry.base];
+    }
+    entry.approved = true;
+    entry.base = null;
+};
+const hide = async (entry: InclusiveEntry): Promise<void> => {
+    await dialogue.postWithAlertOnError(`/api/inclusive/hide/${entry.id}`);
+    entry.approved = false;
+};
+const remove = async (entry: InclusiveEntry): Promise<void> => {
+    await dialogue.confirm(translator.translate('crud.removeConfirm'), 'danger');
+
+    await dialogue.postWithAlertOnError(`/api/inclusive/remove/${entry.id}`);
+    delete entries.value[entry.id];
+};
+</script>
+
 <template>
     <Loading :value="entriesAsyncData.data.value">
         <ModerationSection
@@ -15,37 +106,138 @@
             @submit-clicked="form?.focus()"
         />
 
-        <Table ref="dictionarytable" :data="visibleEntries()" :columns="3" :marked="(el: InclusiveEntry) => !el.approved" fixed>
+        <Table ref="dictionarytable" :data="visibleEntries" :columns="3" :marked="(el) => !el.approved" fixed>
             <template #header>
-                <th class="text-nowrap">
+                <div class="bold text-nowrap">
                     <Icon v="comment-times" />
                     <T>inclusive.insteadOf</T>
-                </th>
-                <th class="text-nowrap">
+                </div>
+                <div class="bold text-nowrap">
                     <Icon v="comment-check" />
                     <T>inclusive.say</T>
-                </th>
-                <th class="text-nowrap">
+                </div>
+                <div class="d-none d-md-block bold text-nowrap">
                     <Icon v="comment-dots" />
                     <T>inclusive.because</T>
-                </th>
-                <th></th>
+                </div>
             </template>
 
             <template #row="s">
                 <template v-if="s">
-                    <td>
-                        <ul>
-                            <li v-for="w in s.el.insteadOf" class="text-strike">
+                    <div style="grid-area: insteadOf">
+                        <ul class="mb-0 ps-4">
+                            <li v-for="(w, i) in s.el.insteadOf" :key="i" class="text-strike">
                                 <LinkedText :text="w" noicons />
                             </li>
                         </ul>
 
-                        <div v-if="s.el.clarification" class="alert alert-warning px-2 py-1 small">
-                            <LinkedText :text="s.el.clarification" />
-                        </div>
+                        <div v-if="s.el.base && entries[s.el.base]" class="small">
+                            <p><strong><T>nouns.edited</T><T>quotation.colon</T></strong></p>
 
-                        <ul class="list-inline">
+                            <Diff switchable>
+                                <template #before>
+                                    <ul class="mb-0 ps-4">
+                                        <li v-for="w in entries[s.el.base].insteadOf" :key="w" class="text-strike">
+                                            <LinkedText :text="w" noicons />
+                                        </li>
+                                    </ul>
+                                </template>
+                                <template #after>
+                                    <ul class="mb-0 ps-4">
+                                        <li v-for="(w, i) in s.el.insteadOf" :key="i" class="text-strike">
+                                            <LinkedText :text="w" noicons />
+                                        </li>
+                                    </ul>
+                                </template>
+                            </Diff>
+                        </div>
+                    </div>
+                    <div style="grid-area: say">
+                        <ul class="mb-0 ps-4">
+                            <li v-for="(w, i) in s.el.say" :key="i">
+                                <LinkedText :text="w" noicons />
+                            </li>
+                        </ul>
+
+                        <small v-if="s.el.base && entries[s.el.base]">
+                            <p><strong><T>nouns.edited</T><T>quotation.colon</T></strong></p>
+
+                            <Diff switchable>
+                                <template #before>
+                                    <ul class="mb-0 ps-4">
+                                        <li v-for="(w, i) in entries[s.el.base].say" :key="i">
+                                            <LinkedText :text="w" noicons />
+                                        </li>
+                                    </ul>
+                                </template>
+                                <template #after>
+                                    <ul class="mb-0 ps-4">
+                                        <li v-for="(w, i) in s.el.say" :key="i">
+                                            <LinkedText :text="w" noicons />
+                                        </li>
+                                    </ul>
+                                </template>
+                            </Diff>
+                        </small>
+                    </div>
+                    <div style="grid-area: because">
+                        <p v-for="(p, i) in s.el.because.split('\n\n')" :key="i">
+                            <LinkedText :text="p" noicons />
+                        </p>
+
+                        <ul class="list-unstyled small">
+                            <li v-for="(link, i) in s.el.links" :key="i">
+                                <a :href="link" target="_blank" rel="noopener">
+                                    <Icon v="external-link" />
+                                    {{ clearUrl(link) }}
+                                </a>
+                            </li>
+                        </ul>
+
+                        <small v-if="s.el.base && entries[s.el.base]">
+                            <p><strong><T>nouns.edited</T><T>quotation.colon</T></strong></p>
+
+                            <Diff switchable>
+                                <template #before>
+                                    <p v-for="(p, i) in entries[s.el.base].because.split('\n\n')" :key="i">
+                                        <LinkedText :text="p" noicons />
+                                    </p>
+
+                                    <ul class="list-unstyled small">
+                                        <li v-for="(link, i) in entries[s.el.base].links" :key="i">
+                                            <a :href="link" target="_blank" rel="noopener">
+                                                <Icon v="external-link" />
+                                                {{ clearUrl(link) }}
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </template>
+                                <template #after>
+                                    <p v-for="(p, i) in s.el.because.split('\n\n')" :key="i">
+                                        <LinkedText :text="p" noicons />
+                                    </p>
+
+                                    <ul class="list-unstyled small">
+                                        <li v-for="(link, i) in s.el.links" :key="i">
+                                            <a :href="link" target="_blank" rel="noopener">
+                                                <Icon v="external-link" />
+                                                {{ clearUrl(link) }}
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </template>
+                            </Diff>
+                        </small>
+                    </div>
+                    <div
+                        v-if="s.el.clarification"
+                        class="alert alert-warning mb-0 px-2 py-1 small"
+                        style="grid-area: clarification"
+                    >
+                        <LinkedText :text="s.el.clarification" />
+                    </div>
+                    <div style="grid-area: categories">
+                        <ul class="list-inline mb-0" style="grid-area: categories">
                             <li v-for="category in s.el.categories" :key="category" class="list-inline-item">
                                 <a
                                     :href="`#:${category}`"
@@ -62,14 +254,12 @@
 
                             <Diff switchable>
                                 <template #before>
-                                    <ul>
-                                        <li v-for="w in entries[s.el.base].insteadOf" class="text-strike">
-                                            <LinkedText :text="w" noicons />
-                                        </li>
-                                    </ul>
-
                                     <ul class="list-inline">
-                                        <li v-for="category in entries[s.el.base].categories" class="list-inline-item">
+                                        <li
+                                            v-for="category in entries[s.el.base].categories"
+                                            :key="category"
+                                            class="list-inline-item"
+                                        >
                                             <span class="badge bg-primary text-white">
                                                 {{ category }}
                                             </span>
@@ -77,14 +267,12 @@
                                     </ul>
                                 </template>
                                 <template #after>
-                                    <ul>
-                                        <li v-for="w in s.el.insteadOf" class="text-strike">
-                                            <LinkedText :text="w" noicons />
-                                        </li>
-                                    </ul>
-
                                     <ul class="list-inline">
-                                        <li v-for="category in s.el.categories" class="list-inline-item">
+                                        <li
+                                            v-for="category in s.el.categories"
+                                            :key="category"
+                                            class="list-inline-item"
+                                        >
                                             <span class="badge bg-primary text-white">
                                                 {{ category }}
                                             </span>
@@ -93,78 +281,9 @@
                                 </template>
                             </Diff>
                         </div>
-                    </td>
-                    <td>
-                        <ul>
-                            <li v-for="w in s.el.say">
-                                <LinkedText :text="w" noicons />
-                            </li>
-                        </ul>
-
-                        <small v-if="s.el.base && entries[s.el.base]">
-                            <p><strong><T>nouns.edited</T><T>quotation.colon</T></strong></p>
-
-                            <Diff switchable>
-                                <template #before>
-                                    <ul>
-                                        <li v-for="w in entries[s.el.base].say"><LinkedText :text="w" noicons /></li>
-                                    </ul>
-                                </template>
-                                <template #after>
-                                    <ul>
-                                        <li v-for="w in s.el.say"><LinkedText :text="w" noicons /></li>
-                                    </ul>
-                                </template>
-                            </Diff>
-                        </small>
-                    </td>
-                    <td>
-                        <p v-for="p in s.el.because.split('\n\n')">
-                            <LinkedText :text="p" noicons />
-                        </p>
-
-                        <ul class="list-unstyled small">
-                            <li v-for="link in s.el.links">
-                                <a :href="link" target="_blank" rel="noopener">
-                                    <Icon v="external-link" />
-                                    {{ clearUrl(link) }}
-                                </a>
-                            </li>
-                        </ul>
-
-                        <small v-if="s.el.base && entries[s.el.base]">
-                            <p><strong><T>nouns.edited</T><T>quotation.colon</T></strong></p>
-
-                            <Diff switchable>
-                                <template #before>
-                                    <p v-for="p in entries[s.el.base].because.split('\n\n')"><LinkedText :text="p" noicons /></p>
-
-                                    <ul class="list-unstyled small">
-                                        <li v-for="link in entries[s.el.base].links">
-                                            <a :href="link" target="_blank" rel="noopener">
-                                                <Icon v="external-link" />
-                                                {{ clearUrl(link) }}
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </template>
-                                <template #after>
-                                    <p v-for="p in s.el.because.split('\n\n')"><LinkedText :text="p" noicons /></p>
-
-                                    <ul class="list-unstyled small">
-                                        <li v-for="link in s.el.links">
-                                            <a :href="link" target="_blank" rel="noopener">
-                                                <Icon v="external-link" />
-                                                {{ clearUrl(link) }}
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </template>
-                            </Diff>
-                        </small>
-                    </td>
-                    <td>
-                        <ul class="list-unstyled list-btn-concise">
+                    </div>
+                    <div style="grid-area: buttons">
+                        <ul class="d-flex flex-wrap flex-md-column list-unstyled list-btn-concise mb-0">
                             <template v-if="$isGranted('inclusive')">
                                 <li v-if="s.el.author" class="small">
                                     <nuxt-link :to="`/@${s.el.author}`" class="btn btn-concise btn-outline-dark btn-sm m-1">
@@ -204,7 +323,7 @@
                                 </button>
                             </li>
                         </ul>
-                    </td>
+                    </div>
                 </template>
             </template>
 
@@ -224,135 +343,32 @@
     </Loading>
 </template>
 
-<script lang="ts">
-import { defineComponent } from 'vue';
-
-import useConfig from '../composables/useConfig.ts';
-import useDialogue from '../composables/useDialogue.ts';
-import { InclusiveEntry } from '../src/classes.ts';
-import type { InclusiveEntryRaw } from '../src/classes.ts';
-import { buildDict, clearUrl, clearLinkedText } from '../src/helpers.ts';
-
-import type InclusiveSubmitForm from './InclusiveSubmitForm.vue';
-import type Table from './Table.vue';
-
-interface Data {
-    clearUrl: typeof clearUrl;
-}
-
-export default defineComponent({
-    props: {
-        load: { type: Boolean },
-    },
-    setup() {
-        const filter = useFilterWithCategory();
-
-        const dictionarytable = useTemplateRef<InstanceType<typeof Table>>('dictionarytable');
-        watch(filter, () => {
-            if (dictionarytable.value) {
-                dictionarytable.value.reset();
-                dictionarytable.value.focus();
-            }
-        });
-
-        const entriesAsyncData = useAsyncData(async () => {
-            const entriesRaw = await $fetch<InclusiveEntryRaw[]>('/api/inclusive');
-
-            return buildDict(function* () {
-                const sorted = entriesRaw.sort((a, b) => {
-                    if (a.approved && !b.approved) {
-                        return 1;
-                    }
-                    if (!a.approved && b.approved) {
-                        return -1;
-                    }
-                    return clearLinkedText(a.insteadOf.toLowerCase()).localeCompare(clearLinkedText(b.insteadOf.toLowerCase()));
-                });
-                for (const w of sorted) {
-                    yield [w.id, new InclusiveEntry(w)];
-                }
-            });
-        }, {
-            immediate: false,
-        });
-
-        return {
-            config: useConfig(),
-            dialogue: useDialogue(),
-            filter,
-            entriesAsyncData,
-            dictionarytable,
-            form: useTemplateRef<InstanceType<typeof InclusiveSubmitForm>>('form'),
-        };
-    },
-    data(): Data {
-        return {
-            clearUrl,
-        };
-    },
-    computed: {
-        entries() {
-            if (this.entriesAsyncData.status.value !== 'success') {
-                return {};
-            }
-            return this.entriesAsyncData.data.value!;
-        },
-    },
-    mounted() {
-        if (this.load) {
-            this.loadEntries();
-        }
-    },
-    methods: {
-        async loadEntries(): Promise<void> {
-            if (this.entriesAsyncData.data.value !== null) {
-                return;
-            }
-            await this.entriesAsyncData.execute();
-        },
-        async reloadEntries(): Promise<void> {
-            await this.entriesAsyncData.execute();
-            this.form?.focus(false);
-        },
-        edit(entry: InclusiveEntry) {
-            this.form?.edit(entry);
-        },
-        async approve(entry: InclusiveEntry): Promise<void> {
-            await this.dialogue.postWithAlertOnError(`/api/inclusive/approve/${entry.id}`);
-            if (entry.base) {
-                delete this.entries[entry.base];
-            }
-            entry.approved = true;
-            entry.base = null;
-        },
-        async hide(entry: InclusiveEntry): Promise<void> {
-            await this.dialogue.postWithAlertOnError(`/api/inclusive/hide/${entry.id}`);
-            entry.approved = false;
-        },
-        async remove(entry: InclusiveEntry): Promise<void> {
-            await this.dialogue.confirm(this.$t('crud.removeConfirm'), 'danger');
-
-            await this.dialogue.postWithAlertOnError(`/api/inclusive/remove/${entry.id}`);
-            delete this.entries[entry.id];
-        },
-
-        // those must be methods, not computed, because when modified, they don't get updated in the view for some reason
-        visibleEntries(): InclusiveEntry[] {
-            return Object.values(this.entries).filter((n) => n.matches(this.filter));
-        },
-    },
-});
-</script>
-
-<style lang="scss">
+<style scoped lang="scss">
     @import "assets/variables";
 
-    tr {
-        .hover-show {
-            opacity: 0;
+    :deep(.row-header) {
+        grid-template-columns: 1fr 1fr;
+
+        @include media-breakpoint-up('md', $grid-breakpoints) {
+            grid-template-columns: 1fr 1fr 2.5fr 3em;
         }
-        &:hover .hover-show {
-            opacity: 1;
+    }
+
+    :deep(.row-content) {
+        grid:
+            "insteadOf say"
+            "because because"
+            "clarification clarification"
+            "categories categories"
+            "buttons buttons"
+            / 1fr 1fr;
+
+        @include media-breakpoint-up('md', $grid-breakpoints) {
+            grid:
+                "insteadOf say because buttons"
+                "clarification clarification because buttons"
+                "categories categories because buttons" 1fr
+                / 1fr 1fr 2.5fr 3em;
         }
     }
 

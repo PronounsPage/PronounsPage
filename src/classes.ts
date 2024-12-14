@@ -4,6 +4,8 @@ import type { Config } from '../locale/config.ts';
 import { buildDict, buildList, capitalise, escapeControlSymbols, escapePronunciationString } from './helpers.ts';
 import type { Translator } from './translator.ts';
 
+import type { NounTemplatesData } from '~/locale/data.ts';
+
 export class ExamplePart {
     variable: boolean;
     str: string;
@@ -957,9 +959,9 @@ export class Noun implements Entry {
         approved = true, base_id = null, author = null, declension = null,
     }: NounRaw) {
         this.id = id;
-        this.masc = masc.split('|');
-        this.fem = fem.split('|');
-        this.neutr = neutr.split('|');
+        this.masc = masc ? masc.split('|') : [];
+        this.fem = fem ? fem.split('|') : [];
+        this.neutr = neutr ? neutr.split('|') : [];
         this.mascPl = mascPl ? mascPl.split('|') : [];
         this.femPl = femPl ? femPl.split('|') : [];
         this.neutrPl = neutrPl ? neutrPl.split('|') : [];
@@ -1031,14 +1033,14 @@ export class NounTemplate {
         this.neutrPl = neutrPl;
     }
 
-    static from(data: Record<typeof gendersWithNumerus[number], string>): NounTemplate {
+    static from(data: NounTemplatesData): NounTemplate {
         return new NounTemplate(
-            data.masc.split('/'),
-            data.fem.split('/'),
-            data.neutr.split('/'),
-            data.mascPl.split('/'),
-            data.femPl.split('/'),
-            data.neutrPl.split('/'),
+            data.masc?.split('/') ?? [],
+            data.fem?.split('/') ?? [],
+            data.neutr?.split('/') ?? [],
+            data.mascPl?.split('/') ?? [],
+            data.femPl?.split('/') ?? [],
+            data.neutrPl?.split('/') ?? [],
         );
     }
 
@@ -1084,7 +1086,7 @@ export class NounDeclension {
         }
     }
 
-    matches(word: string, plural: boolean): number {
+    matches(word: string, plural?: boolean): number {
         const plurality = plural ? 'plural' : 'singular';
         const rep = Object.keys(this[plurality])[0];
         for (const ending of this[plurality][rep] || []) {
@@ -1109,15 +1111,8 @@ export class NounDeclension {
         const options = this[plurality];
 
         return buildDict(function*() {
-            for (const k in options) {
-                if (!options.hasOwnProperty(k)) {
-                    continue;
-                }
-                yield [
-                    k,
-                    // TODO: Check whether it is sensible to include a guard clause
-                    options[k]!.map((o) => base + o),
-                ];
+            for (const [caseName, caseSuffixes] of Object.entries(options)) {
+                yield [caseName, caseSuffixes?.map((caseSuffix) => base + caseSuffix) ?? []];
             }
         });
     }

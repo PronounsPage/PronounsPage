@@ -1,3 +1,99 @@
+<script setup lang="ts">
+import type { Config } from '~/locale/config.ts';
+import { genders } from '~/src/classes.ts';
+import type { Noun, MinimalNoun } from '~/src/classes.ts';
+import { abbreviations } from '~/src/data.ts';
+
+const emptyForm = (config: Config): MinimalNoun => {
+    return {
+        masc: [''],
+        fem: [''],
+        neutr: [''],
+        mascPl: config.nouns.pluralsRequired ? [''] : [],
+        femPl: config.nouns.pluralsRequired ? [''] : [],
+        neutrPl: config.nouns.pluralsRequired ? [''] : [],
+        categories: [],
+        sources: [],
+        base: null,
+    };
+};
+
+const emit = defineEmits<{
+    submit: [];
+}>();
+
+const { $translator: translator } = useNuxtApp();
+const config = useConfig();
+
+const section = useTemplateRef<HTMLElement>('section');
+const templateFilterInput = useTemplateRef<HTMLInputElement>('templateFilterInput');
+
+const form = ref(emptyForm(config));
+
+const submitting = ref(false);
+const afterSubmit = ref(false);
+
+const templateBase = ref('');
+const templateFilter = ref('');
+const templateVisible = ref(false);
+
+const canRemoveWord = (gender: typeof genders[number], plural: boolean): boolean => {
+    return genders.filter((otherGender) => {
+        return otherGender !== gender && form.value[plural ? `${otherGender}Pl` as const : otherGender].length > 0;
+    }).length > 1 || form.value[plural ? `${gender}Pl` as const : gender].length > 1;
+};
+
+const dialogue = useDialogue();
+const applyTemplate = async (template: MinimalNoun): Promise<void> => {
+    if (JSON.stringify(form.value) !== JSON.stringify(emptyForm(config))) {
+        await dialogue.confirm(translator.translate('nouns.template.overwrite'));
+    }
+    form.value = template;
+    templateVisible.value = false;
+    await nextTick();
+    section.value?.scrollIntoView();
+};
+const submit = async () => {
+    submitting.value = true;
+    try {
+        await dialogue.postWithAlertOnError('/api/nouns/submit', form.value);
+
+        afterSubmit.value = true;
+        form.value = emptyForm(config);
+        templateVisible.value = false;
+        templateBase.value = '';
+        focus(false);
+        emit('submit');
+    } finally {
+        submitting.value = false;
+    }
+};
+const edit = (word: Noun): void => {
+    form.value = {
+        masc: word.masc,
+        fem: word.fem,
+        neutr: word.neutr,
+        mascPl: word.mascPl,
+        femPl: word.femPl,
+        neutrPl: word.neutrPl,
+        categories: word.categories,
+        sources: word.sources,
+        base: word.id,
+    };
+    focus();
+};
+const focus = (editable = true): void => {
+    if (editable) {
+        afterSubmit.value = false;
+    }
+    section.value?.scrollIntoView();
+};
+
+defineExpose({ edit, focus });
+
+const { data: sourcesKeys } = await useFetch('/api/sources/keys', { lazy: true, default: () => [] });
+</script>
+
 <template>
     <section v-if="config.nouns.enabled && $user()" ref="section" class="scroll-mt-7">
         <div v-if="afterSubmit" class="alert alert-success text-center">
@@ -17,11 +113,11 @@
                     <label><strong>⋅ <T>nouns.singular</T></strong></label>
                 </div>
                 <div v-for="gender in genders" :key="gender" class="col-6 col-sm">
-                    <label><strong><NounGenderLabel :gender="gender" /></strong></label>
+                    <label><strong><NounsGenderLabel :gender="gender" /></strong></label>
                     <ListInput
                         v-model="form[gender]"
                         :maxlength="36"
-                        :minitems="1"
+                        :minitems="canRemoveWord(gender, false) ? 0 : 1"
                     />
                 </div>
             </div>
@@ -30,11 +126,11 @@
                     <label><strong>⁖ <T>nouns.plural</T></strong></label>
                 </div>
                 <div v-for="gender in genders" :key="gender" class="col-6 col-sm">
-                    <label class="d-md-none"><strong><NounGenderLabel :gender="gender" /></strong></label>
+                    <label class="d-md-none"><strong><NounsGenderLabel :gender="gender" /></strong></label>
                     <ListInput
                         v-model="form[`${gender}Pl`]"
                         :maxlength="36"
-                        :minitems="config.nouns.pluralsRequired ? 1 : 0"
+                        :minitems="!config.nouns.pluralsRequired || canRemoveWord(gender, true) ? 0 : 1"
                     />
                 </div>
             </div>
@@ -45,7 +141,15 @@
             />
             <div v-if="$isGranted('sources')" class="form-group">
                 <label><strong><T>sources.referenced</T><T>quotation.colon</T></strong></label>
-                <ListInput v-model="form.sources" />
+                <ListInput v-model="form.sources">
+                    <template #default="{ val: key, update }">
+                        <AutocompleteSelect
+                            :model-value="key"
+                            :options="sourcesKeys"
+                            @update:model-value="update"
+                        />
+                    </template>
+                </ListInput>
             </div>
             <div v-if="form.base" class="alert alert-info">
                 <Icon v="info-circle" />
@@ -81,7 +185,7 @@
                                     <Icon v="filter" />
                                 </span>
                                 <input
-                                    ref="templateFilter"
+                                    ref="templateFilterInput"
                                     v-model="templateFilter"
                                     class="form-control form-control-sm border-primary"
                                     :placeholder="$t('crud.filterLong')"
@@ -89,13 +193,13 @@
                                 <button
                                     v-if="templateFilter"
                                     class="btn btn-sm btn-outline-danger"
-                                    @click="templateFilter = ''; $tRefs.templateFilter?.focus()"
+                                    @click="templateFilter = ''; templateFilterInput?.focus()"
                                 >
                                     <Icon v="times" />
                                 </button>
                             </template>
                         </div>
-                        <NounTemplatesTable :template-base="templateBase" :filter="templateFilter">
+                        <NounsTemplatesTable :template-base="templateBase" :filter="templateFilter">
                             <template #buttons="{ template }">
                                 <li>
                                     <button
@@ -109,7 +213,7 @@
                                     </button>
                                 </li>
                             </template>
-                        </NounTemplatesTable>
+                        </NounsTemplatesTable>
                     </div>
                 </div>
             </template>
@@ -133,115 +237,9 @@
             </ul>
         </form>
     </section>
-    <section v-else class="text-center">
+    <section v-else ref="section" class="text-center">
         <div class="alert alert-info">
             <T>crud.loginRequired</T>
         </div>
     </section>
 </template>
-
-<script lang="ts">
-import { defineComponent, ref } from 'vue';
-
-import useConfig from '../composables/useConfig.ts';
-import useDialogue from '../composables/useDialogue.ts';
-import type { Config } from '../locale/config.ts';
-import { genders } from '../src/classes.ts';
-import type { Noun, MinimalNoun } from '../src/classes.ts';
-import { abbreviations } from '../src/data.ts';
-
-interface Refs {
-    templateFilter: HTMLInputElement | undefined;
-}
-
-const emptyForm = (config: Config): MinimalNoun => {
-    return {
-        masc: [''],
-        fem: [''],
-        neutr: [''],
-        mascPl: config.nouns.pluralsRequired ? [''] : [],
-        femPl: config.nouns.pluralsRequired ? [''] : [],
-        neutrPl: config.nouns.pluralsRequired ? [''] : [],
-        categories: [],
-        sources: [],
-        base: null,
-    };
-};
-
-export default defineComponent({
-    emits: ['submit'],
-    setup() {
-        const config = useConfig();
-        const section = useTemplateRef<HTMLElement>('section');
-        return {
-            config,
-            dialogue: useDialogue(),
-            section,
-            form: ref(emptyForm(config)),
-        };
-    },
-    data() {
-        return {
-            submitting: false,
-            afterSubmit: false,
-            templateBase: '',
-            templateFilter: '',
-            templateVisible: false,
-            abbreviations,
-            genders,
-        };
-    },
-    computed: {
-        $tRefs(): Refs {
-            return this.$refs as unknown as Refs;
-        },
-    },
-    methods: {
-        async applyTemplate(template: MinimalNoun): Promise<void> {
-            if (JSON.stringify(this.form) !== JSON.stringify(emptyForm(this.config))) {
-                await this.dialogue.confirm(this.$t('nouns.template.overwrite'));
-            }
-            this.form = template;
-            this.templateVisible = false;
-            this.$nextTick(() => {
-                this.$el.scrollIntoView();
-            });
-        },
-        async submit() {
-            this.submitting = true;
-            try {
-                await this.dialogue.postWithAlertOnError('/api/nouns/submit', this.form);
-
-                this.afterSubmit = true;
-                this.form = emptyForm(this.config);
-                this.templateVisible = false;
-                this.templateBase = '';
-                this.focus(false);
-                this.$emit('submit');
-            } finally {
-                this.submitting = false;
-            }
-        },
-        edit(word: Noun): void {
-            this.form = {
-                masc: word.masc,
-                fem: word.fem,
-                neutr: word.neutr,
-                mascPl: word.mascPl,
-                femPl: word.femPl,
-                neutrPl: word.neutrPl,
-                categories: word.categories,
-                sources: word.sources,
-                base: word.id,
-            };
-            this.focus();
-        },
-        focus(editable = true): void {
-            if (editable) {
-                this.afterSubmit = false;
-            }
-            this.section?.scrollIntoView();
-        },
-    },
-});
-</script>
