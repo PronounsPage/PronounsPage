@@ -74,7 +74,7 @@ deploy de:
     <<: *deploy-production
     variables:
         ENVIRONMENT_INSTANCE: 'de'
-        ENVIRONMENT_DOMAIN: 'de.pronouns.page'
+        ENVIRONMENT_DOMAIN: 'pronomen.net'
         ENVIRONMENT_PATTERN: '/(^|,)(de|production)(,|$)/'
 
 deploy en:

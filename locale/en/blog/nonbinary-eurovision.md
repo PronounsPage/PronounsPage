@@ -54,7 +54,7 @@ Switzerland is represented this year by rapper, singer, and musician performing 
 Nemo's career began in 2015 with the song “Clownfisch”, and in 2017 they achieved a big success with the single “Du”.
 In the following years, they were nominated for many awards in the Swiss music market. Nemo is 24 years old.
 
-Nemo uses [they/them](they) pronouns in English, but in their native German, they prefer to be referred [by name, without pronouns](https://de.pronouns.page/:Nemo).
+Nemo uses [they/them](they) pronouns in English, but in their native German, they prefer to be referred [by name, without pronouns](https://pronomen.net/:Nemo).
 
 “The Code” is a song about coming out and living as a non-binary person, about the difficulties and benefits that come with it.
 Nemo sings how coming out gave Nemo a sense of freedom to break the "code" of society, to be themselves.
