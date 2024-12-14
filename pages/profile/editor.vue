@@ -746,14 +746,9 @@ export default defineComponent({
             if (!normalisedPronoun) {
                 return 'profile.pronounsNotFound';
             }
-            return buildPronounUsage(pronounLibrary, pronoun, this.config, this.$translator) !== null
+            return buildPronounUsage(pronounLibrary, normalisedPronoun, this.config, this.$translator) !== null
                 ? null
                 : 'profile.pronounsNotFound';
-        },
-        validateAnyPronoun(pronoun: string): boolean {
-            const prefix = `${this.config.pronouns.any}:`;
-            return pronoun === this.config.pronouns.any ||
-                pronoun.startsWith(prefix) && !!pronounLibrary.byKey()[pronoun.substring(prefix.length)];
         },
         async resetWords(): Promise<void> {
             await this.dialogue.confirm();
