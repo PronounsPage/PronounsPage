@@ -9,7 +9,7 @@
                     <T>links.blog</T>
                 </h2>
             </template>
-            <BlogEntriesList :posts="posts" details />
+            <BlogEntriesList :posts="posts!" details />
         </Loading>
         <Endorsements />
         <AdPlaceholder :phkey="['content-0', 'content-mobile-0']" />

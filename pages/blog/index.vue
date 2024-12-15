@@ -14,7 +14,7 @@
         </h2>
         <AdPlaceholder :phkey="['content-0', 'content-mobile-0']" />
         <Loading :value="posts">
-            <BlogEntriesList :posts="posts" details />
+            <BlogEntriesList :posts="posts!" details />
         </Loading>
         <Separator icon="heart" />
         <Support />

@@ -94,6 +94,9 @@ export default (to: string = 'body') => {
         })
             .catch(async (error) => {
                 let errorMessage = translator.translate('error.generic');
+                if (typeof error.data?.message === 'string') {
+                    errorMessage = error.data.message;
+                }
                 if (typeof error.data?.error === 'string') {
                     errorMessage = translator.translate(error.data?.error);
                     // in case no translatable key was provided

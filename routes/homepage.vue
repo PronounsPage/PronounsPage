@@ -42,7 +42,7 @@ const { data: featuredPosts } = useAsyncData('featured-posts', async () => {
     if (!config.blog?.shortcuts) {
         return [];
     }
-    return await $fetch('/api/blog?shortcuts');
+    return $fetch('/api/blog', { query: { shortcuts: null } });
 }, {
     lazy: true,
 });
@@ -135,7 +135,7 @@ const { data: featuredPosts } = useAsyncData('featured-posts', async () => {
                     <T>links.blogLatest</T>
                 </h2>
             </template>
-            <BlogEntriesList :posts="latestPosts" />
+            <BlogEntriesList :posts="latestPosts!" />
         </Loading>
 
         <Separator icon="bookmark" />
@@ -159,7 +159,7 @@ const { data: featuredPosts } = useAsyncData('featured-posts', async () => {
             <template #header>
                 <Separator icon="pen-nib" class="mb-5" />
             </template>
-            <BlogEntriesList :posts="featuredPosts" />
+            <BlogEntriesList :posts="featuredPosts!" />
         </Loading>
 
         <Separator icon="heart" />
