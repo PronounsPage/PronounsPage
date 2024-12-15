@@ -37,14 +37,16 @@ const { data: latestPosts } = useAsyncData('latest-posts', async () => {
     return (await $fetch('/api/blog')).slice(0, 9);
 }, {
     lazy: true,
+    default: () => [],
 });
 const { data: featuredPosts } = useAsyncData('featured-posts', async () => {
     if (!config.blog?.shortcuts) {
         return [];
     }
-    return await $fetch('/api/blog?shortcuts');
+    return $fetch('/api/blog', { query: { shortcuts: null } });
 }, {
     lazy: true,
+    default: () => [],
 });
 </script>
 

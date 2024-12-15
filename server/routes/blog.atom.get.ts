@@ -4,7 +4,7 @@ import { Feed } from 'feed';
 import marked from 'marked';
 
 import type { Translations } from '~/locale/translations.ts';
-import { getPosts } from '~/server/express/blog.ts';
+import { getPosts } from '~/server/blog.ts';
 import { loadSuml, loadSumlFromBase } from '~/server/loader.ts';
 import { rootDir } from '~/server/paths.ts';
 import parseMarkdown from '~/src/parseMarkdown.ts';
