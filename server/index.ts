@@ -5,7 +5,7 @@ import type { Request, Response, NextFunction } from 'express';
 import session from 'express-session';
 import grant from 'grant';
 import { useBase } from 'h3';
-import { defineExpressHandler } from 'h3-express';
+import { defineExpressHandler, getH3Event } from 'h3-express';
 import memorystore from 'memorystore';
 import SQL from 'sql-template-strings';
 
@@ -16,12 +16,10 @@ import { isGrantedForUser } from '../src/helpers.ts';
 import type { User } from '../src/user.ts';
 
 import './globals.ts';
-import authenticate from './authenticate.ts';
 import dbConnection from './db.ts';
 import type { Database, SQLQuery } from './db.ts';
 import adminRoute from './express/admin.ts';
 import bannerRoute from './express/banner.ts';
-import blogRoute from './express/blog.ts';
 import calendarRoute from './express/calendar.ts';
 import censusRoute from './express/census.ts';
 import discord from './express/discord.ts';
@@ -42,6 +40,8 @@ import termsRoute from './express/terms.ts';
 import translationsRoute from './express/translations.ts';
 import userRoute from './express/user.ts';
 import { config } from './social.ts';
+
+import useAuthentication from '~/server/utils/useAuthentication.ts';
 
 const MemoryStore = memorystore(session);
 
@@ -115,8 +115,9 @@ export class LazyDatabase implements Database {
 
 router.use(async function (req, res, next) {
     try {
-        req.rawUser = await authenticate(req);
-        req.user = req.rawUser && req.rawUser.authenticated ? req.rawUser : null;
+        const authentication = await useAuthentication(getH3Event(req));
+        req.rawUser = authentication.rawUser;
+        req.user = authentication.user;
         req.isGranted = (area: string = '', locale = global.config.locale): boolean => {
             return !!req.user && isGrantedForUser(req.user, locale, area);
         };
@@ -160,7 +161,6 @@ router.use(pronounceRoute);
 router.use(censusRoute);
 router.use(namesRoute);
 router.use(imagesRoute);
-router.use(blogRoute);
 router.use(calendarRoute);
 router.use(translationsRoute);
 router.use(subscriptionRoute);

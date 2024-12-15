@@ -46,7 +46,7 @@ export default defineComponent({
             title: translator.translate('links.blog'),
         }, translator);
 
-        const { data: posts } = useFetch('/api/blog', { lazy: true });
+        const { data: posts } = useFetch('/api/blog', { lazy: true, default: () => [] });
 
         return {
             posts,

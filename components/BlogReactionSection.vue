@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { BlogReactions } from '~/server/express/blog.ts';
+import type { BlogReactions } from '~/server/blog.ts';
 import { reactionOptions } from '~/src/blog/reactions.ts';
 import { useMainStore } from '~/store/index.ts';
 

@@ -62,6 +62,7 @@ export default defineComponent({
             return await $fetch('/api/blog');
         }, {
             lazy: true,
+            default: () => [],
         });
 
         return {

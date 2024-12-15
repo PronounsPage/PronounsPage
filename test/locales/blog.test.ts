@@ -4,7 +4,7 @@ import type { AsyncExpectationResult } from '@vitest/expect';
 import { HtmlValidate } from 'html-validate/node';
 import type { Result } from 'html-validate/node';
 import marked from 'marked';
-import { describe, expect, test } from 'vitest';
+import { describe, expect, test, vi } from 'vitest';
 
 import type { Config } from '../../locale/config.ts';
 import allLocales from '../../locale/locales.ts';
@@ -12,6 +12,8 @@ import type { Translations } from '../../locale/translations.ts';
 import { loadSumlFromBase } from '../../server/loader.ts';
 import parseMarkdown from '../../src/parseMarkdown.ts';
 import { Translator } from '../../src/translator.ts';
+
+import { extractMetadata } from '~/server/blog.ts';
 
 const validator = new HtmlValidate({
     extends: [
@@ -61,6 +63,12 @@ declare module 'vitest' {
 
 expect.extend({ toBeValidHTML });
 
+vi.mock('nitropack/runtime', () => ({
+    defineCachedFunction: <T, ArgsT extends unknown[] = any[]>(fn: (...args: ArgsT) => T | Promise<T>) => {
+        return async (...args: ArgsT) => fn(...args);
+    },
+}));
+
 const baseTranslations = loadSumlFromBase('locale/_base/translations') as Translations;
 
 describe.each(allLocales)('blog in $code', async ({ code }) => {
@@ -82,9 +90,16 @@ describe.each(allLocales)('blog in $code', async ({ code }) => {
     });
 
     describe.each(slugs)('post %s', (slug) => {
+        test('has valid metadata', async () => {
+            const content = await fs.promises.readFile(`${blogDirectory}/${slug}.md`, 'utf-8');
+            const metadata = extractMetadata(config, content);
+            expect(metadata?.title).toBeTruthy();
+            expect(metadata?.authors.length).toBeGreaterThan(0);
+            expect(metadata?.date).toMatch(/\d\d\d\d-\d\d-\d\d/);
+        });
         test('is valid HTML', async () => {
-            const markdown = await fs.promises.readFile(`${blogDirectory}/${slug}.md`, 'utf-8');
-            const parsed = marked(markdown);
+            const content = await fs.promises.readFile(`${blogDirectory}/${slug}.md`, 'utf-8');
+            const parsed = marked(content);
             const blogEntry = await parseMarkdown(parsed, translator);
 
             await fs.promises.mkdir(outputDirectory, { recursive: true });
