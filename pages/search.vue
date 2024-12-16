@@ -31,7 +31,7 @@ const searchInput = useTemplateRef('searchInput');
         </section>
         <section>
             <ul class="list-group">
-                <li v-for="result of results.data.value" :key="result.id" class="list-group-item">
+                <li v-for="result of results.data.value" :key="result.url" class="list-group-item">
                     <nuxt-link :to="result.url" class="d-flex text-dark">
                         <div class="col-auto pt-1 pe-3">
                             <Icon v="pen-nib" class="h3" />
@@ -46,7 +46,8 @@ const searchInput = useTemplateRef('searchInput');
                             >
                         </div>
                         <div class="col ps-2">
-                            <Spelling class="h4" :text="result.title" />
+                            <Spelling class="d-block h4" :text="result.title" />
+                            <Spelling :text="result.fragment" />
                             <ul class="list-inline mb-0 small">
                                 <li class="list-inline-item small">
                                     <Icon v="calendar" />
