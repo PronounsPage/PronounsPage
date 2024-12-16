@@ -8,11 +8,12 @@ import type { MatchInfo, SearchResult } from 'minisearch';
 import type { Config } from '~/locale/config.ts';
 import { getPosts, type PostMetadata } from '~/server/blog.ts';
 import { getNounEntries } from '~/server/express/nouns.ts';
+import { getSourcesEntries } from '~/server/express/sources.ts';
 import { loadSuml, loadSumlFromBase } from '~/server/loader.ts';
 import { rootDir } from '~/server/paths.ts';
 import { parsePronouns } from '~/src/buildPronoun.ts';
 import { genders, gendersWithNumerus } from '~/src/classes.ts';
-import { clearLinkedText } from '~/src/helpers.ts';
+import { clearLinkedText, buildImageUrl } from '~/src/helpers.ts';
 import parseMarkdown from '~/src/parseMarkdown.ts';
 import { Translator } from '~/src/translator.ts';
 import { loadTsv } from '~/src/tsv.ts';
@@ -194,6 +195,86 @@ class SearchIndexNoun extends SearchIndex<SearchDocumentNoun, SearchResultNoun> 
     }
 }
 
+interface SearchDocumentSource {
+    id: number;
+    type: SearchIndexSource['TYPE'];
+    url: string;
+    title: string;
+    image: string | undefined;
+    content: string;
+}
+
+export type SearchResultSource = SearchDocumentSource;
+
+class SearchIndexSource extends SearchIndex<SearchDocumentSource, SearchResultSource> {
+    TYPE = 'source' as const;
+
+    constructor() {
+        super(['url', 'title', 'content']);
+    }
+
+    async getDocuments(config: Config): Promise<SearchDocumentSource[]> {
+        if (!config.sources.enabled) {
+            return [];
+        }
+
+        const runtimeConfig = useRuntimeConfig();
+
+        const base = encodeURIComponent(config.sources.route);
+
+        const db = useDatabase();
+        const sources = await getSourcesEntries(db, () => false, undefined);
+        return sources.map((source, id): SearchDocumentSource => {
+            let title = '';
+            if (source.author) {
+                title += `${source.author.replace('^', '')} – `;
+            }
+            title += source.title;
+            if (source.extra) {
+                title += ` (${source.extra})`;
+            }
+            title += `, ${source.year}`;
+
+            let content = '';
+            if (source.comment) {
+                content += `${source.comment} `;
+            }
+            content += source.fragments
+                .replaceAll('[[', '')
+                .replaceAll(']]', '')
+                .replaceAll('|', ' ')
+                .replaceAll(/(?<!\\)@/g, '; ');
+
+            const images = source.images ? source.images.split(',') : [];
+            const image = images.length > 0
+                ? buildImageUrl(runtimeConfig.public.cloudfront, images[0], 'thumb')
+                : undefined;
+
+            return {
+                id,
+                type: this.TYPE,
+                url: `/${base}?filter=${source.title}`,
+                title,
+                image,
+                content,
+            };
+        });
+    }
+
+    override transform(result: SearchResult): SearchResultSource {
+        const document = this.documents[result.id];
+        const termsByField = getTermsByField(result.match);
+        return {
+            id: document.id,
+            type: document.type,
+            url: document.url,
+            title: highlightMatches(document.title, termsByField.title),
+            image: document.image,
+            content: highlightMatches(document.content, termsByField.content, true),
+        };
+    }
+}
+
 interface SearchDocumentBlog extends PostMetadata {
     id: number;
     type: SearchIndexBlog['TYPE'];
@@ -260,6 +341,7 @@ export default defineEventHandler(async (event) => {
         [
             new SearchIndexPronoun(),
             new SearchIndexNoun(),
+            new SearchIndexSource(),
             new SearchIndexBlog(),
         ].map((index) => [index.TYPE, index]),
     );
