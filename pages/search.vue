@@ -34,6 +34,7 @@ const searchInput = useTemplateRef('searchInput');
                 <li v-for="result of results.data.value" :key="`${result.type}-${result.id}`" class="list-group-item">
                     <SearchItemPronoun v-if="result.type === 'pronoun'" :result="result" />
                     <SearchItemNoun v-else-if="result.type === 'noun'" :result="result" />
+                    <SearchItemSource v-else-if="result.type === 'source'" :result="result" />
                     <SearchItemBlog v-else-if="result.type === 'blog'" :result="result" />
                 </li>
             </ul>
