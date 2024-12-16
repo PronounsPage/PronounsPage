@@ -42,13 +42,14 @@ const approve = async (db: Database, id: string) => {
         SET approved = 1, base_id = NULL
         WHERE id = ${id}
     `);
+    await invalidateCache('sources');
 };
 
 const keyGetMain = (key: string): string => {
     return key.split('/')[0];
 };
 
-const linkOtherVersions = async (req: Request, sources: SourceRow[]) => {
+const linkOtherVersions = async (db: Database, isGranted: Request['isGranted'], sources: SourceRow[]) => {
     const keys = new Set(sources.filter((s) => !!s && s.key).map((s) => keyGetMain(clearKey(s.key)!)));
 
     let sql = SQL`
@@ -56,14 +57,14 @@ const linkOtherVersions = async (req: Request, sources: SourceRow[]) => {
         LEFT JOIN users u ON s.submitter_id = u.id
         WHERE s.locale != ${global.config.locale}
         AND s.deleted = 0
-        AND s.approved >= ${req.isGranted('sources') ? 0 : 1}
+        AND s.approved >= ${isGranted('sources') ? 0 : 1}
         AND (`;
     for (const key of keys) {
         sql = sql.append(SQL`s.key = ${key} OR s.key LIKE ${`${key}/%`} OR `);
     }
     sql = sql.append(SQL`0=1)`);
 
-    const otherVersions = await req.db.all<SourceRow>(sql);
+    const otherVersions = await db.all<SourceRow>(sql);
 
     const otherVersionsMap: Record<string, SourceRow[]> = {};
     otherVersions.forEach((version) => {
@@ -82,18 +83,32 @@ const linkOtherVersions = async (req: Request, sources: SourceRow[]) => {
 
 const router = Router();
 
-router.get('/sources', handleErrorAsync(async (req, res) => {
+export const getSourcesEntries = defineCachedFunction(async (
+    db: Database,
+    isGranted: Request['isGranted'],
+    pronounsFilter: string | undefined,
+) => {
     const sql = SQL`
         SELECT s.*, u.username AS submitter FROM sources s
         LEFT JOIN users u ON s.submitter_id = u.id
         WHERE s.locale = ${global.config.locale}
         AND s.deleted = 0
-        AND s.approved >= ${req.isGranted('sources') ? 0 : 1}
+        AND s.approved >= ${isGranted('sources') ? 0 : 1}
     `;
-    if (req.query.pronoun) {
-        sql.append(SQL`AND s.pronouns LIKE ${`%${req.query.pronoun}%`}`);
+    if (pronounsFilter) {
+        sql.append(SQL`AND s.pronouns LIKE ${`%${pronounsFilter}%`}`);
     }
-    return res.json(await linkOtherVersions(req, await req.db.all(sql)));
+    return await linkOtherVersions(db, isGranted, await db.all(sql));
+}, {
+    name: 'sources',
+    getKey: (db, isGranted, pronounsFilter) => pronounsFilter ? `pronouns:${pronounsFilter}` : 'default',
+    shouldBypassCache: (db, isGranted) => isGranted('sources'),
+    maxAge: 24 * 60 * 60,
+});
+
+router.get('/sources', handleErrorAsync(async (req, res) => {
+    const pronounsFilter = req.query.pronoun as string | undefined;
+    return res.json(await getSourcesEntries(req.db, req.isGranted, pronounsFilter));
 }));
 
 router.post('/sources/submit', handleErrorAsync(async (req, res) => {
@@ -183,7 +198,7 @@ router.get('/sources/keys', handleErrorAsync(async (req, res) => {
 }));
 
 router.get('/sources/:id', handleErrorAsync(async (req, res) => {
-    return res.json(await linkOtherVersions(req, await req.db.all(SQL`
+    return res.json(await linkOtherVersions(req.db, req.isGranted, await req.db.all(SQL`
         SELECT s.*, u.username AS submitter FROM sources s
         LEFT JOIN users u ON s.submitter_id = u.id
         WHERE s.locale = ${global.config.locale}
