@@ -275,6 +275,53 @@ class SearchIndexSource extends SearchIndex<SearchDocumentSource, SearchResultSo
     }
 }
 
+interface SearchDocumentLink {
+    id: number;
+    type: SearchIndexLink['TYPE'];
+    url: string;
+    title: string;
+    content: string;
+}
+
+export type SearchResultLink = SearchDocumentLink;
+
+class SearchIndexLink extends SearchIndex<SearchDocumentLink, SearchResultLink> {
+    TYPE = 'link' as const;
+
+    constructor() {
+        super(['url', 'title', 'content']);
+    }
+
+    async getDocuments(config: Config): Promise<SearchDocumentLink[]> {
+        if (!config.links.enabled) {
+            return [];
+        }
+        const base = config.links.route;
+
+        return config.links.links.map((link, id) => {
+            return {
+                id,
+                type: this.TYPE,
+                url: link.url ?? base,
+                title: link.headline ?? '',
+                content: `${link.extra ?? ''} ${link.quote ?? ''} ${link.response ?? ''}`,
+            };
+        });
+    }
+
+    override transform(result: SearchResult): SearchResultLink {
+        const document = this.documents[result.id];
+        const termsByField = getTermsByField(result.match);
+        return {
+            id: document.id,
+            type: document.type,
+            url: document.url,
+            title: highlightMatches(document.title, termsByField.title),
+            content: highlightMatches(document.content, termsByField.content, true),
+        };
+    }
+}
+
 interface SearchDocumentBlog extends PostMetadata {
     id: number;
     type: SearchIndexBlog['TYPE'];
@@ -342,6 +389,7 @@ export default defineEventHandler(async (event) => {
             new SearchIndexPronoun(),
             new SearchIndexNoun(),
             new SearchIndexSource(),
+            new SearchIndexLink(),
             new SearchIndexBlog(),
         ].map((index) => [index.TYPE, index]),
     );
