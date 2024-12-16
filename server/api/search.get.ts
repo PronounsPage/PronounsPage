@@ -322,6 +322,53 @@ class SearchIndexLink extends SearchIndex<SearchDocumentLink, SearchResultLink> 
     }
 }
 
+interface SearchDocumentFaq {
+    id: number;
+    type: SearchIndexFaq['TYPE'];
+    url: string;
+    title: string;
+    content: string;
+}
+
+export type SearchResultFaq = SearchDocumentFaq;
+
+class SearchIndexFaq extends SearchIndex<SearchDocumentFaq, SearchResultFaq> {
+    TYPE = 'faq' as const;
+
+    constructor() {
+        super(['url', 'title', 'content']);
+    }
+
+    async getDocuments(config: Config): Promise<SearchDocumentFaq[]> {
+        if (!config.faq.enabled) {
+            return [];
+        }
+
+        return Object.entries(translator.get<Record<string, { question: string; answer: string[] }>>('faq.questions'))
+            .map(([key, { question, answer }], id) => {
+                return {
+                    id,
+                    type: this.TYPE,
+                    url: `/${config.faq.route}#${key}`,
+                    title: question,
+                    content: answer.map((text) => clearLinkedText(text, false)).join(' '),
+                };
+            });
+    }
+
+    override transform(result: SearchResult): SearchResultFaq {
+        const document = this.documents[result.id];
+        const termsByField = getTermsByField(result.match);
+        return {
+            id: document.id,
+            type: document.type,
+            url: document.url,
+            title: highlightMatches(document.title, termsByField.title),
+            content: highlightMatches(document.content, termsByField.content, true),
+        };
+    }
+}
+
 interface SearchDocumentBlog extends PostMetadata {
     id: number;
     type: SearchIndexBlog['TYPE'];
@@ -390,6 +437,7 @@ export default defineEventHandler(async (event) => {
             new SearchIndexNoun(),
             new SearchIndexSource(),
             new SearchIndexLink(),
+            new SearchIndexFaq(),
             new SearchIndexBlog(),
         ].map((index) => [index.TYPE, index]),
     );
