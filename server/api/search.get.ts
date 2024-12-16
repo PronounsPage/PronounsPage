@@ -7,9 +7,11 @@ import type { MatchInfo, SearchResult } from 'minisearch';
 
 import type { Config } from '~/locale/config.ts';
 import { getPosts, type PostMetadata } from '~/server/blog.ts';
+import { getNounEntries } from '~/server/express/nouns.ts';
 import { loadSuml, loadSumlFromBase } from '~/server/loader.ts';
 import { rootDir } from '~/server/paths.ts';
 import { parsePronouns } from '~/src/buildPronoun.ts';
+import { genders, gendersWithNumerus } from '~/src/classes.ts';
 import parseMarkdown from '~/src/parseMarkdown.ts';
 import { Translator } from '~/src/translator.ts';
 import { loadTsv } from '~/src/tsv.ts';
@@ -131,6 +133,62 @@ class SearchIndexPronoun extends SearchIndex<SearchDocumentPronoun, SearchResult
     }
 }
 
+interface SearchDocumentNoun {
+    id: number;
+    type: SearchIndexNoun['TYPE'];
+    url: string;
+    title: string;
+    content: string;
+}
+
+export type SearchResultNoun = SearchDocumentNoun;
+
+class SearchIndexNoun extends SearchIndex<SearchDocumentNoun, SearchResultNoun> {
+    TYPE = 'noun' as const;
+
+    constructor() {
+        super(['url', 'title', 'content']);
+    }
+
+    async getDocuments(config: Config): Promise<SearchDocumentNoun[]> {
+        if (!config.nouns.enabled) {
+            return [];
+        }
+
+        const base = encodeURIComponent(config.nouns.route);
+
+        const db = useDatabase();
+        const nouns = await getNounEntries(db, () => false);
+        return nouns.map((noun, id): SearchDocumentNoun => {
+            const firstWords = genders
+                .filter((gender) => noun[gender])
+                .map((gender) => noun[gender].split('|')[0]);
+            return {
+                id,
+                type: this.TYPE,
+                url: `/${base}?filter=${firstWords[0]}`,
+                title: firstWords.join(' – '),
+                content: gendersWithNumerus
+                    .filter((genderWithNumerus) => noun[genderWithNumerus])
+                    .map((genderWithNumerus) => noun[genderWithNumerus].replaceAll('|', ', '))
+                    .join(' – '),
+            };
+        });
+    }
+
+    override transform(result: SearchResult): SearchResultNoun {
+        const document = this.documents[result.id];
+        const termsByField = getTermsByField(result.match);
+        return {
+            id: document.id,
+            type: document.type,
+            url: document.url,
+            title: highlightMatches(document.title, termsByField.title),
+            content: highlightMatches(document.content, termsByField.content, true),
+        };
+    }
+}
+
 interface SearchDocumentBlog extends PostMetadata {
     id: number;
     type: SearchIndexBlog['TYPE'];
@@ -196,6 +254,7 @@ export default defineEventHandler(async (event) => {
     const indices = Object.fromEntries(
         [
             new SearchIndexPronoun(),
+            new SearchIndexNoun(),
             new SearchIndexBlog(),
         ].map((index) => [index.TYPE, index]),
     );
