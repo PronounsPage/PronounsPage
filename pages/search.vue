@@ -35,6 +35,7 @@ const searchInput = useTemplateRef('searchInput');
                     <SearchItemPronoun v-if="result.type === 'pronoun'" :result="result" />
                     <SearchItemNoun v-else-if="result.type === 'noun'" :result="result" />
                     <SearchItemSource v-else-if="result.type === 'source'" :result="result" />
+                    <SearchItemLink v-else-if="result.type === 'link'" :result="result" />
                     <SearchItemBlog v-else-if="result.type === 'blog'" :result="result" />
                 </li>
             </ul>
