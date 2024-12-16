@@ -31,40 +31,9 @@ const searchInput = useTemplateRef('searchInput');
         </section>
         <section>
             <ul class="list-group">
-                <li v-for="result of results.data.value" :key="result.url" class="list-group-item">
-                    <nuxt-link :to="result.url" class="d-flex text-dark">
-                        <div class="col-auto pt-1 pe-3">
-                            <Icon v="pen-nib" class="h3" />
-                        </div>
-                        <div class="col-2">
-                            <img
-                                v-if="result.hero"
-                                :src="result.hero.src"
-                                :class="['w-100', result.hero.class]"
-                                :alt="result.hero.alt"
-                                loading="lazy"
-                            >
-                        </div>
-                        <div class="col ps-2">
-                            <Spelling class="d-block h4" :text="result.title" />
-                            <Spelling :text="result.fragment" />
-                            <ul class="list-inline mb-0 small">
-                                <li class="list-inline-item small">
-                                    <Icon v="calendar" />
-                                    {{ result.date }}
-                                </li>
-                                <li v-for="author in result.authors" :key="author" class="list-inline-item">
-                                    <span v-if="author.startsWith('@')" class="badge bg-light text-dark border">
-                                        <Icon v="collective-logo.svg" class="invertible" />
-                                        {{ author }}
-                                    </span>
-                                    <span v-else class="badge bg-light text-dark border">
-                                        {{ author }}
-                                    </span>
-                                </li>
-                            </ul>
-                        </div>
-                    </nuxt-link>
+                <li v-for="result of results.data.value" :key="`${result.type}-${result.id}`" class="list-group-item">
+                    <SearchItemPronoun v-if="result.type === 'pronoun'" :result="result" />
+                    <SearchItemBlog v-else-if="result.type === 'blog'" :result="result" />
                 </li>
             </ul>
         </section>
