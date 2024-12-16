@@ -28,7 +28,7 @@ export class Translator {
         );
     }
 
-    get<T extends string | string[] = string>(
+    get<T = string>(
         key: string,
         warn: boolean = false,
         base: boolean = false,
