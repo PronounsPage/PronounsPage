@@ -1,6 +1,6 @@
 <template>
     <div>
-        <p v-for="(p, i) in term.definition.split('\n\n')">
+        <p v-for="(p, i) in term.definition.split('\n\n')" class="mb-1">
             <template v-if="i === 0">
                 <span v-if="term.key && $isGranted('terms')" class="badge bg-primary text-white">
                     <T>sources.submit.key</T><T>quotation.colon</T>
@@ -13,7 +13,7 @@
             <LinkedText :text="p" noicons />
         </p>
 
-        <ul class="list-inline">
+        <ul class="list-inline mb-2">
             <li v-for="category in term.categories" class="list-inline-item">
                 <a v-if="categoryLink" :href="`?category=${category}`" class="badge bg-primary text-white" @click.prevent="$emit('filter', category)">
                     {{ category }}
