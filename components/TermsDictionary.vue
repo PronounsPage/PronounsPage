@@ -261,8 +261,4 @@ const year = buildCalendar(runtimeConfig.public.baseUrl).getCurrentYear()!;
             min-width: 90vw;
         }
     }
-
-    .flag {
-        height: 96px;
-    }
 </style>

@@ -140,3 +140,11 @@ export default defineComponent({
     methods: { buildImageUrl },
 });
 </script>
+
+<style scoped lang="scss">
+@import "assets/variables";
+
+.flag {
+  height: 6 * $spacer;
+}
+</style>
