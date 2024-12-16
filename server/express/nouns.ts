@@ -99,7 +99,7 @@ const selectFragment = (sourcesMap: Record<string, SourceRow>, keyAndFragment: s
 
 const router = Router();
 
-const getNounEntries = defineCachedFunction(async (db: Database, isGranted: Request['isGranted']) => {
+export const getNounEntries = defineCachedFunction(async (db: Database, isGranted: Request['isGranted']) => {
     return await addVersions(db, isGranted, await db.all<NounRowWithAuthor>(SQL`
             SELECT n.*, u.username AS author FROM nouns n
             LEFT JOIN users u ON n.author_id = u.id
