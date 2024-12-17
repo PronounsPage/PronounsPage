@@ -44,7 +44,7 @@ const approve = async (db: Database, id: string) => {
 
 const router = Router();
 
-const getInclusiveEntries = defineCachedFunction(async (db: Database, isGranted: Request['isGranted']) => {
+export const getInclusiveEntries = defineCachedFunction(async (db: Database, isGranted: Request['isGranted']) => {
     return sortClearedLinkedText(await db.all<InclusiveRowWithAuthor>(SQL`
             SELECT i.*, u.username AS author FROM inclusive i
             LEFT JOIN users u ON i.author_id = u.id
