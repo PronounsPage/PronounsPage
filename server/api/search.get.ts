@@ -9,11 +9,12 @@ import type { Config } from '~/locale/config.ts';
 import { getPosts, type PostMetadata } from '~/server/blog.ts';
 import { getNounEntries } from '~/server/express/nouns.ts';
 import { getSourcesEntries } from '~/server/express/sources.ts';
+import { getTermsEntries } from '~/server/express/terms.ts';
 import { loadSuml, loadSumlFromBase } from '~/server/loader.ts';
 import { rootDir } from '~/server/paths.ts';
 import { parsePronouns } from '~/src/buildPronoun.ts';
 import { genders, gendersWithNumerus } from '~/src/classes.ts';
-import { buildImageUrl } from '~/src/helpers.ts';
+import { buildImageUrl, clearLinkedText } from '~/src/helpers.ts';
 import parseMarkdown from '~/src/parseMarkdown.ts';
 import { Translator } from '~/src/translator.ts';
 import { loadTsv } from '~/src/tsv.ts';
@@ -425,6 +426,77 @@ class SearchIndexBlog extends SearchIndex<SearchDocumentBlog, SearchResultBlog> 
     }
 }
 
+interface SearchDocumentTerm {
+    id: number;
+    type: SearchIndexTerm['TYPE'];
+    url: string;
+    title: string;
+    image: string | undefined;
+    content: string;
+}
+
+export type SearchResultTerm = SearchDocumentTerm;
+
+class SearchIndexTerm extends SearchIndex<SearchDocumentTerm, SearchResultTerm> {
+    TYPE = 'term' as const;
+
+    constructor() {
+        super(['url', 'title', 'content']);
+    }
+
+    async getDocuments(config: Config): Promise<SearchDocumentTerm[]> {
+        if (!config.terminology.enabled) {
+            return [];
+        }
+
+        const runtimeConfig = useRuntimeConfig();
+
+        const base = encodeURIComponent(config.terminology.route);
+
+        const db = useDatabase();
+        const terms = await getTermsEntries(db, () => false);
+        return terms.map((term, id): SearchDocumentTerm => {
+            const title = term.term.replaceAll('|', ', ');
+
+            let content = '';
+            if (term.original) {
+                content += `${clearLinkedText(term.original.replaceAll('|', ';'))}`;
+            }
+            content += ` ${clearLinkedText(term.definition)}`;
+
+            let image = undefined;
+            const flags = JSON.parse(term.flags);
+            if (flags.length > 0) {
+                image = `/flags/${flags[0]}.png`;
+            } else if (term.images) {
+                image = buildImageUrl(runtimeConfig.public.cloudfront, term.images.split(',')[0], 'flag');
+            }
+
+            return {
+                id,
+                type: this.TYPE,
+                url: `/${base}?filter=${term.key}`,
+                title,
+                image,
+                content,
+            };
+        });
+    }
+
+    override transform(result: SearchResult): SearchResultTerm {
+        const document = this.documents[result.id];
+        const termsByField = getTermsByField(result.match);
+        return {
+            id: document.id,
+            type: document.type,
+            url: document.url,
+            title: highlightMatches(document.title, termsByField.title),
+            image: document.image,
+            content: highlightMatches(document.content, termsByField.content, true),
+        };
+    }
+}
+
 export default defineEventHandler(async (event) => {
     const indices = Object.fromEntries(
         [
@@ -434,6 +506,7 @@ export default defineEventHandler(async (event) => {
             new SearchIndexLink(),
             new SearchIndexFaq(),
             new SearchIndexBlog(),
+            new SearchIndexTerm(),
         ].map((index) => [index.TYPE, index]),
     );
     await Promise.all(Object.values(indices).map((index) => index.init(config)));

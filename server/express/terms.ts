@@ -71,7 +71,7 @@ const linkOtherVersions = async (db: Database, isGranted: Request['isGranted'], 
 
 const router = Router();
 
-const getTermsEntries = defineCachedFunction(async (db: Database, isGranted: Request['isGranted']) => {
+export const getTermsEntries = defineCachedFunction(async (db: Database, isGranted: Request['isGranted']) => {
     return await linkOtherVersions(
         db,
         isGranted,
