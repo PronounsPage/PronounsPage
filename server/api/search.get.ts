@@ -3,7 +3,7 @@ import fs from 'node:fs/promises';
 import { JSDOM } from 'jsdom';
 import marked from 'marked';
 import MiniSearch from 'minisearch';
-import type { MatchInfo, SearchResult } from 'minisearch';
+import type { MatchInfo, SearchResult, AsPlainObject, Options } from 'minisearch';
 
 import type { Config } from '~/locale/config.ts';
 import { getPosts } from '~/server/blog.ts';
@@ -27,6 +27,64 @@ const translations = loadSuml('translations');
 const baseTranslations = loadSumlFromBase('locale/_base/translations');
 
 const translator = new Translator(translations, baseTranslations, global.config);
+
+interface SearchKind {
+    kind: SearchDocument['kind'];
+    getDocuments(config: Config): Promise<SearchDocument[]>;
+    transformDocument?(transformed: SearchDocument, termsByField: Record<string, string[]>): void;
+}
+
+interface LoadedSearchKind {
+    kind: SearchKind;
+    documents: SearchDocument[];
+    index: MiniSearch<SearchDocument>;
+}
+
+const MINISEARCH_OPTIONS: Options<SearchDocument> = {
+    fields: ['url', 'title', 'titleSmall', 'content'],
+    storeFields: ['kind'],
+};
+
+const getSearchDocumentsAndIndex = defineCachedFunction(async (
+    kind: SearchKind,
+    config: Config,
+): Promise<{ documents: SearchDocument[]; index: MiniSearch<SearchDocument> | AsPlainObject }> => {
+    const documents = await kind.getDocuments(config);
+    const index = new MiniSearch<SearchDocument>(MINISEARCH_OPTIONS);
+    index.addAll(documents);
+    return { documents, index };
+}, {
+    name: 'search',
+    getKey: (kind) => kind.kind,
+    maxAge: 24 * 60 * 60,
+});
+
+const loadSearchDocumentsAndIndex = async (kind: SearchKind, config: Config): Promise<LoadedSearchKind> => {
+    const { documents, index } = await getSearchDocumentsAndIndex(kind, config);
+    if (!(index instanceof MiniSearch)) {
+        return { kind, documents, index: MiniSearch.loadJS(index, MINISEARCH_OPTIONS) };
+    }
+    return { kind, documents, index };
+};
+
+const loadIndices = async (
+    kinds: SearchKind[],
+    config: Config,
+): Promise<Map<SearchDocument['kind'], LoadedSearchKind>> => {
+    const promises = kinds.map((kind) => loadSearchDocumentsAndIndex(kind, config));
+    const indices = await Promise.all(promises);
+    return new Map(indices.map((loadedKind) => [loadedKind.kind.kind, loadedKind]));
+};
+
+const searchIndices = (indices: Map<SearchDocument['kind'], LoadedSearchKind>, text: string): SearchResult[] => {
+    return [...indices.values()]
+        .flatMap(({ index }) => {
+            return index.search(text, { prefix: true, fuzzy: 1 });
+        })
+        .toSorted((resultA, resultB) => {
+            return resultB.score - resultA.score;
+        });
+};
 
 const getTermsByField = (matches: MatchInfo): Record<string, string[]> => {
     const termsByField: Record<string, string[]> = {};
@@ -63,374 +121,325 @@ const highlightMatches = (field: string, terms: string[] | undefined, fragment: 
     return field.replaceAll(termsRegex, `<mark>$1</mark>`);
 };
 
-abstract class SearchIndex {
-    documents: SearchDocument[];
-    index: MiniSearch<SearchDocument>;
-
-    abstract TYPE: SearchDocument['type'];
-
-    constructor() {
-        this.documents = [];
-        this.index = new MiniSearch({
-            fields: ['url', 'title', 'titleSmall', 'content'],
-            storeFields: ['type'],
-        });
+const transformResult = (indices: Map<SearchDocument['kind'],
+    LoadedSearchKind>, result: SearchResult): SearchDocument => {
+    const { documents, kind } = indices.get(result.kind)!;
+    const document = documents[result.id];
+    const termsByField = getTermsByField(result.match);
+    const transformed = structuredClone(document);
+    transformed.title = highlightMatches(document.title, termsByField.title);
+    transformed.content = highlightMatches(document.content, termsByField.content, true);
+    if (kind.transformDocument) {
+        kind.transformDocument(transformed, termsByField);
     }
+    return transformed;
+};
 
-    async init(config: Config) {
-        this.documents = await this.getDocuments(config);
-        this.index.addAll(this.documents);
-    }
-
-    abstract getDocuments(config: Config): Promise<SearchDocument[]>;
-
-    transform(result: SearchResult): SearchDocument {
-        const document = this.documents[result.id];
-        const termsByField = getTermsByField(result.match);
-        const transformed = structuredClone(document);
-        transformed.title = highlightMatches(document.title, termsByField.title);
-        transformed.content = highlightMatches(document.content, termsByField.content, true);
-        this.transformAdditionalFields(transformed, termsByField);
-        return transformed;
-    }
-
-    transformAdditionalFields(_transformed: SearchDocument, _termsByField: Record<string, string[]>) {}
-}
-
-class SearchIndexPronoun extends SearchIndex {
-    TYPE = 'pronoun' as const;
-
-    async getDocuments(config: Config): Promise<SearchDocument[]> {
-        if (!config.pronouns.enabled) {
-            return [];
-        }
-
-        const pronouns = parsePronouns(config, loadTsv(`${rootDir}/data/pronouns/pronouns.tsv`));
-        return Object.values(pronouns).map((pronoun, id): SearchDocument => {
-            const morphemes = Object.values(pronoun.morphemes)
-                .filter((value) => value !== null)
-                .flatMap((value) => value.split('&'))
-                .join(', ');
-            const description = Array.isArray(pronoun.description) ? pronoun.description.join() : pronoun.description;
-            return {
-                id,
-                type: this.TYPE,
-                url: `/${encodeURIComponent(pronoun.canonicalName)}`,
-                title: pronoun.name(),
-                titleSmall: pronoun.smallForm ? pronoun.getMorpheme(pronoun.smallForm) ?? undefined : undefined,
-                content: `${description}: ${pronoun.history.replaceAll('@', ' ')} ${morphemes}`,
-            };
-        });
-    }
-
-    override transformAdditionalFields(transformed: SearchDocument, termsByField: Record<string, string[]>) {
-        transformed.title = `<strong>${transformed.title}</strong>`;
-        if (transformed.titleSmall) {
-            transformed.title += `/<small>${highlightMatches(transformed.titleSmall, termsByField.titleSmall)}</small>`;
-            delete transformed.titleSmall;
-        }
-    }
-}
-
-class SearchIndexNoun extends SearchIndex {
-    TYPE = 'noun' as const;
-
-    async getDocuments(config: Config): Promise<SearchDocument[]> {
-        if (!config.nouns.enabled) {
-            return [];
-        }
-
-        const base = encodeURIComponent(config.nouns.route);
-
-        const db = useDatabase();
-        const nouns = await getNounEntries(db, () => false);
-        return nouns.map((noun, id): SearchDocument => {
-            const firstWords = genders
-                .filter((gender) => noun[gender])
-                .map((gender) => noun[gender].split('|')[0]);
-            return {
-                id,
-                type: this.TYPE,
-                url: `/${base}?filter=${firstWords[0]}`,
-                title: firstWords.join(' – '),
-                content: gendersWithNumerus
-                    .filter((genderWithNumerus) => noun[genderWithNumerus])
-                    .map((genderWithNumerus) => noun[genderWithNumerus].replaceAll('|', ', '))
-                    .join(' – '),
-            };
-        });
-    }
-}
-
-class SearchIndexSource extends SearchIndex {
-    TYPE = 'source' as const;
-
-    async getDocuments(config: Config): Promise<SearchDocument[]> {
-        if (!config.sources.enabled) {
-            return [];
-        }
-
-        const runtimeConfig = useRuntimeConfig();
-
-        const base = encodeURIComponent(config.sources.route);
-
-        const db = useDatabase();
-        const sources = await getSourcesEntries(db, () => false, undefined);
-        return sources.map((source, id): SearchDocument => {
-            let title = '';
-            if (source.author) {
-                title += `${source.author.replace('^', '')} – `;
+const kinds: SearchKind[] = [
+    {
+        kind: 'pronoun',
+        async getDocuments(config: Config): Promise<SearchDocument[]> {
+            if (!config.pronouns.enabled) {
+                return [];
             }
-            title += source.title;
-            if (source.extra) {
-                title += `(${source.extra})`;
-            }
-            title += `, ${source.year}`;
 
-            let content = '';
-            if (source.comment) {
-                content += `${source.comment} `;
-            }
-            content += source.fragments
-                .replaceAll('[[', '')
-                .replaceAll(']]', '')
-                .replaceAll('|', ' ');
-
-            const images = source.images ? source.images.split(',') : [];
-            const image = images.length > 0
-                ? buildImageUrl(runtimeConfig.public.cloudfront, images[0], 'thumb')
-                : undefined;
-
-            return {
-                id,
-                type: this.TYPE,
-                url: `/${base}?filter=${source.title}`,
-                title,
-                image: image ? { src: image } : undefined,
-                content,
-            };
-        });
-    }
-}
-
-class SearchIndexLink extends SearchIndex {
-    TYPE = 'link' as const;
-
-    async getDocuments(config: Config): Promise<SearchDocument[]> {
-        if (!config.links.enabled) {
-            return [];
-        }
-        const base = config.links.route;
-
-        return config.links.links.map((link, id) => {
-            return {
-                id,
-                type: this.TYPE,
-                url: link.url ?? base,
-                title: link.headline ?? '',
-                content: `${link.extra ?? ''} ${link.quote ?? ''} ${link.response ?? ''}`,
-            };
-        });
-    }
-}
-
-class SearchIndexFaq extends SearchIndex {
-    TYPE = 'faq' as const;
-
-    async getDocuments(config: Config): Promise<SearchDocument[]> {
-        if (!config.faq.enabled) {
-            return [];
-        }
-
-        return Object.entries(translator.get<Record<string, { question: string; answer: string[] }>>('faq.questions'))
-            .map(([key, { question, answer }], id) => {
+            const pronouns = parsePronouns(config, loadTsv(`${rootDir}/data/pronouns/pronouns.tsv`));
+            return Object.values(pronouns).map((pronoun, id): SearchDocument => {
+                const morphemes = Object.values(pronoun.morphemes)
+                    .filter((value) => value !== null)
+                    .flatMap((value) => value.split('&'))
+                    .join(', ');
+                const description = Array.isArray(pronoun.description)
+                    ? pronoun.description.join()
+                    : pronoun.description;
                 return {
                     id,
-                    type: this.TYPE,
+                    kind: this.kind,
+                    url: `/${encodeURIComponent(pronoun.canonicalName)}`,
+                    title: pronoun.name(),
+                    titleSmall: pronoun.smallForm ? pronoun.getMorpheme(pronoun.smallForm) ?? undefined : undefined,
+                    content: `${description}: ${pronoun.history.replaceAll('@', ' ')} ${morphemes}`,
+                };
+            });
+        },
+        transformDocument(transformed: SearchDocument, termsByField: Record<string, string[]>) {
+            transformed.title = `<strong>${transformed.title}</strong>`;
+            if (transformed.titleSmall) {
+                const titleSmall = highlightMatches(transformed.titleSmall, termsByField.titleSmall);
+                transformed.title += `/<small>${titleSmall}</small>`;
+                delete transformed.titleSmall;
+            }
+        },
+    },
+    {
+        kind: 'noun',
+        async getDocuments(config: Config): Promise<SearchDocument[]> {
+            if (!config.nouns.enabled) {
+                return [];
+            }
+
+            const base = encodeURIComponent(config.nouns.route);
+
+            const db = useDatabase();
+            const nouns = await getNounEntries(db, () => false);
+            return nouns.map((noun, id): SearchDocument => {
+                const firstWords = genders
+                    .filter((gender) => noun[gender])
+                    .map((gender) => noun[gender].split('|')[0]);
+                return {
+                    id,
+                    kind: this.kind,
+                    url: `/${base}?filter=${firstWords[0]}`,
+                    title: firstWords.join(' – '),
+                    content: gendersWithNumerus
+                        .filter((genderWithNumerus) => noun[genderWithNumerus])
+                        .map((genderWithNumerus) => noun[genderWithNumerus].replaceAll('|', ', '))
+                        .join(' – '),
+                };
+            });
+        },
+    },
+    {
+        kind: 'source',
+        async getDocuments(config: Config): Promise<SearchDocument[]> {
+            if (!config.sources.enabled) {
+                return [];
+            }
+
+            const runtimeConfig = useRuntimeConfig();
+
+            const base = encodeURIComponent(config.sources.route);
+
+            const db = useDatabase();
+            const sources = await getSourcesEntries(db, () => false, undefined);
+            return sources.map((source, id): SearchDocument => {
+                let title = '';
+                if (source.author) {
+                    title += `${source.author.replace('^', '')} – `;
+                }
+                title += source.title;
+                if (source.extra) {
+                    title += `(${source.extra})`;
+                }
+                title += `, ${source.year}`;
+
+                let content = '';
+                if (source.comment) {
+                    content += `${source.comment} `;
+                }
+                content += source.fragments
+                    .replaceAll('[[', '')
+                    .replaceAll(']]', '')
+                    .replaceAll('|', ' ');
+
+                const images = source.images ? source.images.split(',') : [];
+                const image = images.length > 0
+                    ? buildImageUrl(runtimeConfig.public.cloudfront, images[0], 'thumb')
+                    : undefined;
+
+                return {
+                    id,
+                    kind: this.kind,
+                    url: `/${base}?filter=${source.title}`,
+                    title,
+                    image: image ? { src: image } : undefined,
+                    content,
+                };
+            });
+        },
+    },
+    {
+        kind: 'link',
+        async getDocuments(config: Config): Promise<SearchDocument[]> {
+            if (!config.links.enabled) {
+                return [];
+            }
+            const base = config.links.route;
+
+            return config.links.links.map((link, id) => {
+                return {
+                    id,
+                    kind: this.kind,
+                    url: link.url ?? base,
+                    title: link.headline ?? '',
+                    content: `${link.extra ?? ''} ${link.quote ?? ''} ${link.response ?? ''}`,
+                };
+            });
+        },
+    },
+    {
+        kind: 'faq',
+        async getDocuments(config: Config): Promise<SearchDocument[]> {
+            if (!config.faq.enabled) {
+                return [];
+            }
+
+            const faqs = translator.get<Record<string, { question: string; answer: string[] }>>('faq.questions');
+            return Object.entries(faqs).map(([key, { question, answer }], id) => {
+                return {
+                    id,
+                    kind: this.kind,
                     url: `/${config.faq.route}#${key}`,
                     title: question,
                     content: answer.join(' '),
                 };
             });
-    }
-}
-
-class SearchIndexBlog extends SearchIndex {
-    TYPE = 'blog' as const;
-
-    async getDocuments(config: Config): Promise<SearchDocument[]> {
-        if (!config.links.enabled || !config.links.blog) {
-            return [];
-        }
-
-        const documents: SearchDocument[] = [];
-        for (const post of (await getPosts())) {
-            const content = await fs.readFile(`${rootDir}/data/blog/${post.slug}.md`, 'utf-8');
-            // exclude title, date and author from searchable content
-            const lines = content.split('\n').filter((l) => !!l);
-            const markdown = marked(lines.slice(2).join('\n'));
-            const parsed = await parseMarkdown(markdown, translator);
-            const text = JSDOM.fragment(parsed.content ?? '').textContent;
-            if (text !== null && config.links.enabled && config.links.blog) {
-                documents.push({
-                    id: documents.length,
-                    type: this.TYPE,
-                    url: `/${encodeURIComponent(config.links.blogRoute)}/${post.slug}`,
-                    title: post.title,
-                    date: post.date,
-                    authors: post.authors,
-                    image: post.hero,
-                    content: text,
-                });
-            }
-        }
-        return documents;
-    }
-}
-
-class SearchIndexTerm extends SearchIndex {
-    TYPE = 'term' as const;
-
-    async getDocuments(config: Config): Promise<SearchDocument[]> {
-        if (!config.terminology.enabled) {
-            return [];
-        }
-
-        const runtimeConfig = useRuntimeConfig();
-
-        const base = encodeURIComponent(config.terminology.route);
-
-        const db = useDatabase();
-        const terms = await getTermsEntries(db, () => false);
-        return terms.map((term, id): SearchDocument => {
-            const title = term.term.replaceAll('|', ', ');
-
-            let content = '';
-            if (term.original) {
-                content += `${clearLinkedText(term.original.replaceAll('|', ';'))}`;
-            }
-            content += ` ${clearLinkedText(term.definition)}`;
-
-            let image = undefined;
-            const flags = JSON.parse(term.flags);
-            if (flags.length > 0) {
-                image = `/flags/${flags[0]}.png`;
-            } else if (term.images) {
-                image = buildImageUrl(runtimeConfig.public.cloudfront, term.images.split(',')[0], 'flag');
+        },
+    },
+    {
+        kind: 'blog',
+        async getDocuments(config: Config): Promise<SearchDocument[]> {
+            if (!config.links.enabled || !config.links.blog) {
+                return [];
             }
 
-            return {
-                id,
-                type: this.TYPE,
-                url: `/${base}?filter=${term.key}`,
-                title,
-                image: image ? { src: image } : undefined,
-                content,
-            };
-        });
-    }
-}
-
-class SearchIndexCalendar extends SearchIndex {
-    TYPE = 'calendar' as const;
-
-    async getDocuments(config: Config): Promise<SearchDocument[]> {
-        if (!config.calendar?.enabled) {
-            return [];
-        }
-        const base = config.calendar?.route;
-
-        const runtimeConfig = useRuntimeConfig();
-
-        const calendar = buildCalendar(runtimeConfig.public.baseUrl);
-        const year = Day.today().year;
-
-        return (calendar.getYear(year)?.events ?? [])
-            .map((event) => ({ event, firstEventDay: event.getDays(year)[0] }))
-            .filter(({ firstEventDay }) => firstEventDay !== undefined)
-            .map(({ event, firstEventDay }, id): SearchDocument => {
-                let eventName = event.name.split('$')[0];
-                const translationKey = `calendar.events.${eventName}`;
-                if (translator.has(translationKey)) {
-                    eventName = translator.translate(translationKey);
+            const documents: SearchDocument[] = [];
+            for (const post of (await getPosts())) {
+                const content = await fs.readFile(`${rootDir}/data/blog/${post.slug}.md`, 'utf-8');
+                // exclude title, date and author from searchable content
+                const lines = content.split('\n').filter((l) => !!l);
+                const markdown = marked(lines.slice(2).join('\n'));
+                const parsed = await parseMarkdown(markdown, translator);
+                const text = JSDOM.fragment(parsed.content ?? '').textContent;
+                if (text !== null && config.links.enabled && config.links.blog) {
+                    documents.push({
+                        id: documents.length,
+                        kind: this.kind,
+                        url: `/${encodeURIComponent(config.links.blogRoute)}/${post.slug}`,
+                        title: post.title,
+                        date: post.date,
+                        authors: post.authors,
+                        image: post.hero,
+                        content: text,
+                    });
                 }
-                eventName = clearLinkedText(eventName);
+            }
+            return documents;
+        },
+    },
+    {
+        kind: 'term',
+        async getDocuments(config: Config): Promise<SearchDocument[]> {
+            if (!config.terminology.enabled) {
+                return [];
+            }
+
+            const runtimeConfig = useRuntimeConfig();
+
+            const base = encodeURIComponent(config.terminology.route);
+
+            const db = useDatabase();
+            const terms = await getTermsEntries(db, () => false);
+            return terms.map((term, id): SearchDocument => {
+                const title = term.term.replaceAll('|', ', ');
+
+                let content = '';
+                if (term.original) {
+                    content += `${clearLinkedText(term.original.replaceAll('|', ';'))}`;
+                }
+                content += ` ${clearLinkedText(term.definition)}`;
+
+                let image = undefined;
+                const flags = JSON.parse(term.flags);
+                if (flags.length > 0) {
+                    image = `/flags/${flags[0]}.png`;
+                } else if (term.images) {
+                    image = buildImageUrl(runtimeConfig.public.cloudfront, term.images.split(',')[0], 'flag');
+                }
 
                 return {
                     id,
-                    type: this.TYPE,
-                    url: `${encodeURIComponent(base)}/${firstEventDay}`,
-                    title: eventName,
-                    image: { src: `/flags/${event.display.name}.png` },
-                    content: '',
-                    date: translator.translate(`calendar.dates.${firstEventDay.month}`, { day: event.getRange(year) }),
+                    kind: this.kind,
+                    url: `/${base}?filter=${term.key}`,
+                    title,
+                    image: image ? { src: image } : undefined,
+                    content,
                 };
             });
-    }
-}
-
-class SearchIndexInclusive extends SearchIndex {
-    TYPE = 'inclusive' as const;
-
-    async getDocuments(config: Config): Promise<SearchDocument[]> {
-        if (!config.inclusive.enabled) {
-            return [];
-        }
-
-        const base = encodeURIComponent(config.inclusive.route);
-
-        const db = useDatabase();
-        const inclusiveEntries = await getInclusiveEntries(db, () => false);
-        return inclusiveEntries.map((inclusiveEntry, id): SearchDocument => {
-            const insteadOf = inclusiveEntry.insteadOf.split('|');
-            const say = inclusiveEntry.say?.split('|') ?? [];
-            let content = `${translator.translate('inclusive.insteadOf')}: ${insteadOf.join(', ')}` +
-                ` – ${translator.translate('inclusive.say')}: ${say.join(', ')}`;
-            if (inclusiveEntry.clarification) {
-                content += `; ${inclusiveEntry.clarification}`;
+        },
+    },
+    {
+        kind: 'inclusive',
+        async getDocuments(config: Config): Promise<SearchDocument[]> {
+            if (!config.inclusive.enabled) {
+                return [];
             }
-            content += `; ${inclusiveEntry.because}`;
 
-            return {
-                id,
-                type: this.TYPE,
-                url: `/${base}?filter=${inclusiveEntry.insteadOf[0]}`,
-                title: `${insteadOf[0]} – ${say[0]}`,
-                content,
-            };
-        });
-    }
-}
+            const base = encodeURIComponent(config.inclusive.route);
+
+            const db = useDatabase();
+            const inclusiveEntries = await getInclusiveEntries(db, () => false);
+            return inclusiveEntries.map((inclusiveEntry, id): SearchDocument => {
+                const insteadOf = inclusiveEntry.insteadOf.split('|');
+                const say = inclusiveEntry.say?.split('|') ?? [];
+                let content = `${translator.translate('inclusive.insteadOf')}: ${insteadOf.join(', ')}` +
+                    ` – ${translator.translate('inclusive.say')}: ${say.join(', ')}`;
+                if (inclusiveEntry.clarification) {
+                    content += `; ${inclusiveEntry.clarification}`;
+                }
+                content += `; ${inclusiveEntry.because}`;
+
+                return {
+                    id,
+                    kind: this.kind,
+                    url: `/${base}?filter=${inclusiveEntry.insteadOf[0]}`,
+                    title: `${insteadOf[0]} – ${say[0]}`,
+                    content,
+                };
+            });
+        },
+    },
+    {
+        kind: 'calendar',
+        async getDocuments(config: Config): Promise<SearchDocument[]> {
+            if (!config.calendar?.enabled) {
+                return [];
+            }
+            const base = config.calendar?.route;
+
+            const runtimeConfig = useRuntimeConfig();
+
+            const calendar = buildCalendar(runtimeConfig.public.baseUrl);
+            const year = Day.today().year;
+
+            return (calendar.getYear(year)?.events ?? [])
+                .map((event) => ({ event, firstEventDay: event.getDays(year)[0] }))
+                .filter(({ firstEventDay }) => firstEventDay !== undefined)
+                .map(({ event, firstEventDay }, id): SearchDocument => {
+                    let eventName = event.name.split('$')[0];
+                    const translationKey = `calendar.events.${eventName}`;
+                    if (translator.has(translationKey)) {
+                        eventName = translator.translate(translationKey);
+                    }
+                    eventName = clearLinkedText(eventName);
+
+                    const date = translator.translate(
+                        `calendar.dates.${firstEventDay.month}`,
+                        { day: event.getRange(year) },
+                    );
+
+                    return {
+                        id,
+                        kind: this.kind,
+                        url: `${encodeURIComponent(base)}/${firstEventDay}`,
+                        title: eventName,
+                        image: { src: `/flags/${event.display.name}.png` },
+                        content: '',
+                        date,
+                    };
+                });
+        },
+    },
+];
 
 const SEARCH_LIMIT = 20;
 
 export default defineEventHandler(async (event) => {
-    const indices = Object.fromEntries(
-        [
-            new SearchIndexPronoun(),
-            new SearchIndexNoun(),
-            new SearchIndexSource(),
-            new SearchIndexLink(),
-            new SearchIndexFaq(),
-            new SearchIndexBlog(),
-            new SearchIndexTerm(),
-            new SearchIndexInclusive(),
-            new SearchIndexCalendar(),
-        ].map((index) => [index.TYPE, index]),
-    );
-    await Promise.all(Object.values(indices).map((index) => index.init(config)));
+    const indices = await loadIndices(kinds, global.config);
 
     const query = getQuery(event);
     const text = query.text as string;
-    return Object.values(indices)
-        .flatMap((index) => {
-            return index.index.search(text, { prefix: true, fuzzy: 1 });
-        })
-        .toSorted((resultA, resultB) => {
-            return resultB.score - resultA.score;
-        })
+    return searchIndices(indices, text)
         .slice(0, SEARCH_LIMIT)
-        .map((result) => {
-            return indices[result.type].transform(result);
-        });
+        .map((result) => transformResult(indices, result));
 });
