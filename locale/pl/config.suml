@@ -3019,6 +3019,7 @@ calendar:
     route: 'kalendarz'
     sources:
         - 'https://miastamaszerujace.pl/'
+        - 'https://unipride.pl/produkt/duma2025/'
 
 census:
     enabled: true
