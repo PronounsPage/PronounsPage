@@ -31,15 +31,12 @@ const searchInput = useTemplateRef('searchInput');
         </section>
         <section>
             <ul class="list-group">
-                <li v-for="result of results.data.value" :key="`${result.type}-${result.id}`" class="list-group-item">
-                    <SearchItemPronoun v-if="result.type === 'pronoun'" :result="result" />
-                    <SearchItemNoun v-else-if="result.type === 'noun'" :result="result" />
-                    <SearchItemSource v-else-if="result.type === 'source'" :result="result" />
-                    <SearchItemLink v-else-if="result.type === 'link'" :result="result" />
-                    <SearchItemFaq v-else-if="result.type === 'faq'" :result="result" />
-                    <SearchItemBlog v-else-if="result.type === 'blog'" :result="result" />
-                    <SearchItemTerm v-else-if="result.type === 'term'" :result="result" />
-                    <SearchItemInclusive v-else-if="result.type === 'inclusive'" :result="result" />
+                <li
+                    v-for="document of results.data.value"
+                    :key="`${document.type}-${document.id}`"
+                    class="list-group-item"
+                >
+                    <SearchItem :document="document" />
                 </li>
             </ul>
         </section>
