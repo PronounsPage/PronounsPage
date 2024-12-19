@@ -43,6 +43,7 @@ const approve = async (db: Database, id: string) => {
         WHERE id = ${id}
     `);
     await invalidateCache('sources');
+    await invalidateCache('search', 'source');
 };
 
 const keyGetMain = (key: string): string => {

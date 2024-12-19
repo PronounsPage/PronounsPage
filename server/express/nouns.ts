@@ -51,6 +51,7 @@ const approve = async (db: Database, id: string) => {
         WHERE id = ${id}
     `);
     await invalidateCache('nouns');
+    await invalidateCache('search', 'noun');
 };
 
 const addVersions = async (db: Database, isGranted: Request['isGranted'], nouns: NounRowWithAuthor[]) => {
@@ -171,6 +172,7 @@ router.post('/nouns/hide/:id', handleErrorAsync(async (req, res) => {
     `);
 
     await invalidateCache('nouns');
+    await invalidateCache('search', 'noun');
 
     await auditLog(req, 'nouns/hidden', { id: req.params.id });
 
@@ -201,6 +203,7 @@ router.post('/nouns/remove/:id', handleErrorAsync(async (req, res) => {
     `);
 
     await invalidateCache('nouns');
+    await invalidateCache('search', 'noun');
 
     await auditLog(req, 'nouns/removed', { id: req.params.id });
 
