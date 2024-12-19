@@ -14,6 +14,8 @@ import { getTermsEntries } from '~/server/express/terms.ts';
 import { loadSuml, loadSumlFromBase } from '~/server/loader.ts';
 import { rootDir } from '~/server/paths.ts';
 import { parsePronouns } from '~/src/buildPronoun.ts';
+import { buildCalendar } from '~/src/calendar/calendar.ts';
+import { Day } from '~/src/calendar/helpers.ts';
 import { genders, gendersWithNumerus } from '~/src/classes.ts';
 import { clearLinkedText, buildImageUrl } from '~/src/helpers.ts';
 import parseMarkdown from '~/src/parseMarkdown.ts';
@@ -334,6 +336,44 @@ class SearchIndexTerm extends SearchIndex {
     }
 }
 
+class SearchIndexCalendar extends SearchIndex {
+    TYPE = 'calendar' as const;
+
+    async getDocuments(config: Config): Promise<SearchDocument[]> {
+        if (!config.calendar?.enabled) {
+            return [];
+        }
+        const base = config.calendar?.route;
+
+        const runtimeConfig = useRuntimeConfig();
+
+        const calendar = buildCalendar(runtimeConfig.public.baseUrl);
+        const year = Day.today().year;
+
+        return (calendar.getYear(year)?.events ?? [])
+            .map((event) => ({ event, firstEventDay: event.getDays(year)[0] }))
+            .filter(({ firstEventDay }) => firstEventDay !== undefined)
+            .map(({ event, firstEventDay }, id): SearchDocument => {
+                let eventName = event.name.split('$')[0];
+                const translationKey = `calendar.events.${eventName}`;
+                if (translator.has(translationKey)) {
+                    eventName = translator.translate(translationKey);
+                }
+                eventName = clearLinkedText(eventName, false);
+
+                return {
+                    id,
+                    type: this.TYPE,
+                    url: `${encodeURIComponent(base)}/${firstEventDay}`,
+                    title: eventName,
+                    image: { src: `/flags/${event.display.name}.png` },
+                    content: '',
+                    date: translator.translate(`calendar.dates.${firstEventDay.month}`, { day: event.getRange(year) }),
+                };
+            });
+    }
+}
+
 class SearchIndexInclusive extends SearchIndex {
     TYPE = 'inclusive' as const;
 
@@ -378,6 +418,7 @@ export default defineEventHandler(async (event) => {
             new SearchIndexBlog(),
             new SearchIndexTerm(),
             new SearchIndexInclusive(),
+            new SearchIndexCalendar(),
         ].map((index) => [index.TYPE, index]),
     );
     await Promise.all(Object.values(indices).map((index) => index.init(config)));
