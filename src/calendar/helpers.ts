@@ -141,13 +141,13 @@ export class Event {
         return [...this.getDays(2021)].length;
     }
 
-    getRange(year?: number): number | string {
+    getRange(year?: number): string {
         if (year === undefined) {
             year = Day.today().year;
         }
         const days = this.getDays(year);
         if (days.length === 1) {
-            return days[0].day;
+            return days[0].day.toString();
         }
 
         return `${days[0].day} – ${days[days.length - 1].day}`;
