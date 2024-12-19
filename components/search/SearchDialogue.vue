@@ -81,7 +81,7 @@ defineExpose({ open, close });
         >
             <li
                 v-for="document of searchAsyncData.data.value"
-                :key="`${document.type}-${document.id}`"
+                :key="`${document.kind}-${document.id}`"
                 class="list-group-item"
             >
                 <SearchItem :document="document" />

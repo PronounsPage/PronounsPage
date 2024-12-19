@@ -5,7 +5,7 @@ const props = defineProps<{
     document: SearchDocument;
 }>();
 
-const iconBySearchDocumentType: Record<SearchDocument['type'], string> = {
+const iconBySearchKind: Record<SearchDocument['kind'], string> = {
     pronoun: 'tags',
     noun: 'book',
     source: 'books',
@@ -18,13 +18,13 @@ const iconBySearchDocumentType: Record<SearchDocument['type'], string> = {
 };
 
 const icon = computed(() => {
-    return iconBySearchDocumentType[props.document.type];
+    return iconBySearchKind[props.document.kind];
 });
 
-const searchDocumentTypesWithImage: SearchDocument['type'][] = ['source', 'blog', 'term', 'calendar'];
+const searchKindsWithImage: SearchDocument['kind'][] = ['source', 'blog', 'term', 'calendar'];
 
-const searchDocumentTypeHasImage = computed(() => {
-    return searchDocumentTypesWithImage.includes(props.document.type);
+const searchKindHasImage = computed(() => {
+    return searchKindsWithImage.includes(props.document.kind);
 });
 </script>
 
@@ -34,7 +34,7 @@ const searchDocumentTypeHasImage = computed(() => {
             <Icon :v="icon" />
             <Spelling :text="document.title" />
         </div>
-        <div v-if="searchDocumentTypeHasImage" class="d-flex">
+        <div v-if="searchKindHasImage" class="d-flex">
             <div class="col-2">
                 <img
                     v-if="document.image"
