@@ -948,6 +948,11 @@ crud:
         invalidLink: 'Invalid URL format'
     alt: 'Alt text'
 
+search:
+    header: 'Search'
+    noInput: 'Start searching by entering a search term'
+    noResults: 'No results for “%search%” found'
+
 footer:
     license: >
         {https://gitlab.com/PronounsPage/PronounsPage=Source code} and content are licensed under {/license=OQL}.

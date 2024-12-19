@@ -22,6 +22,7 @@
                         </template>
                     </PotentiallyExternalLink>
                 </template>
+                <SearchHeaderButton desktop class="nav-item" />
                 <div class="nav-item flex-grow-0" @mouseenter="hoverItem = null">
                     <VersionDropdown end />
                 </div>
@@ -49,6 +50,7 @@
                             <Spelling :text="link.textLong || link.text" />
                         </PotentiallyExternalLink>
                     </template>
+                    <SearchHeaderButton />
                 </div>
             </div>
             <div :class="['hamburger-menu']" :style="`opacity: ${hamburgerShown ? 1 : 0}`">
@@ -72,6 +74,7 @@
                                 <Spelling :text="link.textLong || link.text" />
                             </PotentiallyExternalLink>
                         </template>
+                        <SearchHeaderButton />
                     </div>
                 </div>
             </div>
@@ -575,7 +578,7 @@ export default defineComponent({
         }
 
         .nav-custom:not(.nav-custom-start) {
-            .nav-item {
+            :deep(.nav-item) {
                 border: none;
                 border-bottom: 1px solid $gray-500;
                 border-radius: 0;

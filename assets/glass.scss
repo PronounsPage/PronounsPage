@@ -11,7 +11,7 @@
         }
     }
 
-    .modal, .cc-modal-bg {
+    dialog::backdrop, .modal, .cc-modal-bg {
         backdrop-filter: blur($glass-blur);
         background-color: rgba($black, .2) !important;
     }

@@ -928,6 +928,11 @@ crud:
         invalidLink: 'Fehlerhaftes Format für eine URL'
     alt: 'Beschreibung der Flagge'
 
+search:
+    header: 'Suche'
+    noInput: 'Starte eine Suche durch Eingabe eines Suchbegriffs'
+    noResults: 'Keine Ergebnisse für „%search%“ gefunden'
+
 footer:
     license: >
         {https://gitlab.com/PronounsPage/PronounsPage=Der Quellcode} und der Inhalt sind unter der {/license=OQL} Lizenz veröffentlicht.
