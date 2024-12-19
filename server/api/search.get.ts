@@ -402,6 +402,8 @@ class SearchIndexInclusive extends SearchIndex {
     }
 }
 
+const SEARCH_LIMIT = 20;
+
 export default defineEventHandler(async (event) => {
     const indices = Object.fromEntries(
         [
@@ -427,6 +429,7 @@ export default defineEventHandler(async (event) => {
         .toSorted((resultA, resultB) => {
             return resultB.score - resultA.score;
         })
+        .slice(0, SEARCH_LIMIT)
         .map((result) => {
             return indices[result.type].transform(result);
         });
