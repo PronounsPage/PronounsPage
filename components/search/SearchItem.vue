@@ -14,13 +14,14 @@ const iconBySearchDocumentType: Record<SearchDocument['type'], string> = {
     blog: 'pen-nib',
     term: 'flag',
     inclusive: 'book-heart',
+    calendar: 'calendar-star',
 };
 
 const icon = computed(() => {
     return iconBySearchDocumentType[props.document.type];
 });
 
-const searchDocumentTypesWithImage: SearchDocument['type'][] = ['source', 'blog', 'term'];
+const searchDocumentTypesWithImage: SearchDocument['type'][] = ['source', 'blog', 'term', 'calendar'];
 
 const searchDocumentTypeHasImage = computed(() => {
     return searchDocumentTypesWithImage.includes(props.document.type);
