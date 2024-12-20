@@ -105,7 +105,9 @@ const getTermsByField = (matches: MatchInfo): Record<string, string[]> => {
 const FRAGMENT_MAX_WORDCOUNT = 24;
 
 const highlightMatches = (field: string, terms: string[] | undefined, fragment: boolean = false): string => {
-    const termsRegex = terms && terms.length > 0 ? new RegExp(`\\b(${terms.join('|')})\\b`, 'ig') : undefined;
+    const termsRegex = terms && terms.length > 0
+        ? new RegExp(`(?<!\\p{L}|\\p{N})(${terms.join('|')})(?!\\p{L}|\\p{N})`, 'iug')
+        : undefined;
 
     if (fragment) {
         const words = field.split(' ');
