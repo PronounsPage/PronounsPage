@@ -358,7 +358,7 @@ export const parsePronouns = (
                     [t.plural],
                     [t.pluralHonorific],
                     aliases.slice(1),
-                    t.history,
+                    t.history ?? '',
                     t.pronounceable,
                     t.thirdForm,
                     t.smallForm,
