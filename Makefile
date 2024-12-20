@@ -38,6 +38,7 @@ deploy: install
 
 switch:
 	rm -rf cache
+	rm -rf .nuxt/cache
 	ln -sfn ./locale/${LANG} ./data
 	ln -sfn ../locale/${LANG}/img ./public/img-local
 	ln -sfn ../locale/${LANG}/docs ./public/docs-local
