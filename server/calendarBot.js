@@ -37,8 +37,8 @@ const publishers = {
     },
     async mastodon(tweet, image, _rootId, previousId, locale) {
         const client = new Mastodon({
-            access_token: process.env.MASTODON_ACCESS_TOKEN,
-            api_url: `https://${process.env.MASTODON_INSTANCE}/api/v1/`,
+            access_token: process.env.MASTODON_CALENDAR_ACCESS_TOKEN,
+            api_url: `https://${process.env.MASTODON_CALENDAR_INSTANCE}/api/v1/`,
         });
 
         const mediaIds = [];
