@@ -4,7 +4,11 @@
 
 ![Cover of the book: split into a pink part on top and black on bottom, with a silhouette of a person carrying a machine gun over their head; title “Gender Accelerationist Manifesto” on top, and names of authors, Eme Flores & Vikky Storm, on the bottom](/img-local/blog/gender-accelerationist-manifesto.png)
 
-**Content warning:** mentions of violence, including sexual.
+<div class="alert alert-warning">
+    <span class="fal fa-exclamation-triangle"></span>
+    <strong>Content warnings:</strong>
+    mentions of violence, including sexual
+</div>
 
 I read something this week that made my brain very happy. It showed me a beautiful new perspective, a kind of unified theory of class struggle.
 I might not _entirely_ agree with its content, I'll get to that later, but oh my, do I need to share this gem with more people!

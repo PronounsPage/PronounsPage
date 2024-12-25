@@ -4,7 +4,11 @@
 
 ![](https://zaimki.pl/img-local/blog/eurovision-2024.png)
 
-_Content warning: This text contains a mention of sexual violence_
+<div class="alert alert-warning">
+    <span class="fal fa-exclamation-triangle"></span>
+    <strong>Content warnings:</strong>
+    This text contains a mention of sexual violence
+</div>
 
 The [Eurovision Song Contest](https://eurovision.tv/) has long been popular in the queer community.
 It's also full of representations of diverse queer identities: in terms of gender nonconformity,
