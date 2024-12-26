@@ -28,7 +28,7 @@ const searchAsyncData = useAsyncData('search', async () => {
 
 const isLoading = computed(() => {
     return queryValidation.value === undefined &&
-        (query.value !== debouncedQuery.value || searchAsyncData.status.value === 'pending');
+        (normalisedQuery.value !== debouncedQuery.value || searchAsyncData.status.value === 'pending');
 });
 
 const hasNoResults = computed(() => {
