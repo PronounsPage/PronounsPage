@@ -22,7 +22,11 @@
                         </template>
                     </PotentiallyExternalLink>
                 </template>
-                <SearchHeaderButton desktop class="nav-item" />
+                <span class="nav-item btn btn-sm" @click="searchDialogue?.open()">
+                    <Icon v="search" :size="1.6" />
+                    <br>
+                    <T>search.header</T>
+                </span>
                 <div class="nav-item flex-grow-0" @mouseenter="hoverItem = null">
                     <VersionDropdown end />
                 </div>
@@ -50,7 +54,10 @@
                             <Spelling :text="link.textLong || link.text" />
                         </PotentiallyExternalLink>
                     </template>
-                    <SearchHeaderButton />
+                    <span class="btn btn-sm" @click="searchDialogue?.open()">
+                        <Icon v="search" />
+                        <T>search.header</T>
+                    </span>
                 </div>
             </div>
             <div :class="['hamburger-menu']" :style="`opacity: ${hamburgerShown ? 1 : 0}`">
@@ -218,6 +225,11 @@
             </h1>
         </div>
     </header>
+    <ClientOnly>
+        <Teleport to="#teleports">
+            <SearchDialogue ref="searchDialogue" />
+        </Teleport>
+    </ClientOnly>
 </template>
 
 <script lang="ts">
@@ -229,6 +241,8 @@ import useConfig from '../composables/useConfig.ts';
 import forbidden from '../src/forbidden.ts';
 import type { User } from '../src/user.ts';
 import { useMainStore } from '../store/index.ts';
+
+import type SearchDialogue from '~/components/search/SearchDialogue.vue';
 
 type HeaderTo = { link: string; name?: never } | { name: string; link?: never };
 
@@ -250,6 +264,7 @@ export default defineComponent({
         return {
             config: useConfig(),
             hoverItem,
+            searchDialogue: useTemplateRef<typeof SearchDialogue>('searchDialogue'),
         };
     },
     data() {
