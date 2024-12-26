@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useDebounce } from '@vueuse/core';
+import { onKeyStroke, useDebounce } from '@vueuse/core';
 
 const query = ref('');
 const debouncedQuery = useDebounce(query);
@@ -37,17 +37,12 @@ const close = () => {
     dialogue.value?.close();
 };
 
-const onKeydown = (event: KeyboardEvent) => {
-    if (event.ctrlKey && event.key === 'k') {
+onKeyStroke('k', (event) => {
+    const isCtrlKeyPressed = isMac.value ? event.metaKey : event.ctrlKey;
+    if (isCtrlKeyPressed) {
         event.preventDefault();
         open();
     }
-};
-onMounted(() => {
-    document.addEventListener('keydown', onKeydown);
-});
-onUnmounted(() => {
-    document.removeEventListener('keydown', onKeydown);
 });
 
 const onMousedown = (event: MouseEvent) => {
