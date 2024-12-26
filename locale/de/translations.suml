@@ -931,7 +931,7 @@ crud:
 search:
     header: 'Suche'
     noInput: 'Starte eine Suche durch Eingabe eines Suchbegriffs'
-    noResults: 'Keine Ergebnisse für „%search%“ gefunden'
+    noResults: 'Keine Ergebnisse für „%query%“ gefunden'
 
 footer:
     license: >

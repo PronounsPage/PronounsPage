@@ -76,10 +76,10 @@ const loadIndices = async (
     return new Map(indices.map((loadedKind) => [loadedKind.kind.kind, loadedKind]));
 };
 
-const searchIndices = (indices: Map<SearchDocument['kind'], LoadedSearchKind>, text: string): SearchResult[] => {
+const searchIndices = (indices: Map<SearchDocument['kind'], LoadedSearchKind>, query: string): SearchResult[] => {
     return [...indices.values()]
         .flatMap(({ index }) => {
-            return index.search(text, { prefix: true, fuzzy: 1 });
+            return index.search(query, { prefix: true, fuzzy: 1 });
         })
         .toSorted((resultA, resultB) => {
             return resultB.score - resultA.score;
@@ -442,9 +442,8 @@ const SEARCH_LIMIT = 20;
 export default defineEventHandler(async (event) => {
     const indices = await loadIndices(kinds, global.config);
 
-    const query = getQuery(event);
-    const text = query.text as string;
-    return searchIndices(indices, text)
+    const query = getQuery(event).query as string;
+    return searchIndices(indices, query)
         .slice(0, SEARCH_LIMIT)
         .map((result) => transformResult(indices, result));
 });

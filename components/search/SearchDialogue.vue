@@ -1,31 +1,34 @@
 <script setup lang="ts">
-const search = ref('');
+import { useDebounce } from '@vueuse/core';
 
-const isSearchBlank = computed(() => {
-    return search.value.trim().length === 0;
-});
+const query = ref('');
+const debouncedQuery = useDebounce(query);
 
 const searchAsyncData = useAsyncData('search', async () => {
-    if (isSearchBlank.value) {
+    if (debouncedQuery.value.trim().length === 0) {
         return [];
     }
     return await $fetch('/api/search', {
         query: {
-            text: search.value,
+            query: debouncedQuery.value,
         },
     });
 }, {
-    watch: [search],
+    watch: [debouncedQuery],
+});
+
+const isLoading = computed(() => {
+    return query.value !== debouncedQuery.value || searchAsyncData.status.value === 'pending';
 });
 
 const hasNoResults = computed(() => {
-    return searchAsyncData.status.value !== 'pending' && searchAsyncData.data.value?.length === 0;
+    return !isLoading.value && searchAsyncData.data.value?.length === 0;
 });
 
 const dialogue = useTemplateRef('dialogue');
 
 const open = () => {
-    search.value = '';
+    query.value = '';
     searchAsyncData.clear();
     dialogue.value?.showModal();
 };
@@ -59,11 +62,11 @@ defineExpose({ open, close });
     <dialog ref="dialogue" class="container m-auto h-100 rounded border">
         <div class="input-group mb-4">
             <span class="input-group-text">
-                <Spinner v-if="searchAsyncData.status.value === 'pending'" size="1.25em" />
+                <Spinner v-if="isLoading" size="1.25em" />
                 <Icon v-else v="search" />
             </span>
             <input
-                v-model="search"
+                v-model="query"
                 type="search"
                 class="form-control border-primary"
                 :placeholder="$t('crud.filterLong')"
@@ -72,7 +75,7 @@ defineExpose({ open, close });
                 <Icon v="times" />
             </button>
         </div>
-        <div v-if="isSearchBlank" class="alert alert-info">
+        <div v-if="query.trim().length === 0" class="alert alert-info">
             <T>search.noInput</T>
         </div>
         <ul
@@ -88,7 +91,7 @@ defineExpose({ open, close });
             </li>
         </ul>
         <div v-else-if="hasNoResults" class="alert alert-info">
-            <T :params="{ search }">search.noResults</T>
+            <T :params="{ query }">search.noResults</T>
         </div>
     </dialog>
 </template>

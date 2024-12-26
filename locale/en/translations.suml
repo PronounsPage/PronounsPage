@@ -1153,7 +1153,7 @@ crud:
 search:
     header: 'Search'
     noInput: 'Start searching by entering a search term'
-    noResults: 'No results for “%search%” found'
+    noResults: 'No results for “%query%” found'
 
 footer:
     license: >
