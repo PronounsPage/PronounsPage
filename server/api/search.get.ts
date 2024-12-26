@@ -19,7 +19,7 @@ import { Day } from '~/src/calendar/helpers.ts';
 import { genders, gendersWithNumerus } from '~/src/classes.ts';
 import { clearLinkedText, buildImageUrl } from '~/src/helpers.ts';
 import parseMarkdown from '~/src/parseMarkdown.ts';
-import type { SearchDocument } from '~/src/search.ts';
+import { normaliseQuery, type SearchDocument, validateQuery } from '~/src/search.ts';
 import { Translator } from '~/src/translator.ts';
 import { loadTsv } from '~/src/tsv.ts';
 
@@ -440,10 +440,18 @@ const kinds: SearchKind[] = [
 const SEARCH_LIMIT = 20;
 
 export default defineEventHandler(async (event) => {
-    const indices = await loadIndices(kinds, global.config);
-
     const query = getQuery(event).query as string;
-    return searchIndices(indices, query)
+    const normalisedQuery = normaliseQuery(query);
+    const queryValidation = validateQuery(normalisedQuery);
+    if (queryValidation !== undefined) {
+        throw createError({
+            status: 400,
+            statusMessage: 'Bad Request',
+        });
+    }
+
+    const indices = await loadIndices(kinds, global.config);
+    return searchIndices(indices, normalisedQuery)
         .slice(0, SEARCH_LIMIT)
         .map((result) => transformResult(indices, result));
 });
