@@ -79,7 +79,7 @@ defineExpose({ open, close });
                 v-model="query"
                 type="search"
                 class="form-control border-primary"
-                :placeholder="$t('crud.filterLong')"
+                :placeholder="$t('crud.search')"
             >
             <button class="btn btn-outline-danger" @click="close()">
                 <Icon v="times" />
@@ -95,7 +95,7 @@ defineExpose({ open, close });
             <li
                 v-for="document of searchAsyncData.data.value"
                 :key="`${document.kind}-${document.id}`"
-                class="list-group-item"
+                class="list-group-item list-group-item-action py-3"
             >
                 <SearchItem :document="document" />
             </li>
