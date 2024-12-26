@@ -50,6 +50,16 @@ onUnmounted(() => {
     document.removeEventListener('keydown', onKeydown);
 });
 
+const onMousedown = (event: MouseEvent) => {
+    const rect = dialogue.value?.getBoundingClientRect();
+    if (rect && (
+        event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom)
+    ) {
+        close();
+    }
+};
+
 const router = useRouter();
 watch(router.currentRoute, () => {
     close();
@@ -59,7 +69,7 @@ defineExpose({ open, close });
 </script>
 
 <template>
-    <dialog ref="dialogue" class="container m-auto h-100 rounded border">
+    <dialog ref="dialogue" class="container m-auto h-100 rounded border" @mousedown="onMousedown">
         <div class="input-group mb-4">
             <span class="input-group-text">
                 <Spinner v-if="isLoading" size="1.25em" />
