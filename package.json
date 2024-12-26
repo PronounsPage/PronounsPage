@@ -28,6 +28,7 @@
         "@sentry/vue": "^7.109.0",
         "@vite-pwa/nuxt": "^0.10.1",
         "@vuepic/vue-datepicker": "^8.8.1",
+        "@vueuse/core": "^12.2.0",
         "abort-controller": "^3.0.0",
         "autoprefixer": "^10.4.5",
         "avris-columnist": "^0.3.4",
