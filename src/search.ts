@@ -15,3 +15,16 @@ export interface SearchDocument {
     date?: string;
     authors?: string[];
 }
+
+export const normaliseQuery = (query: string): string => {
+    return query.trim();
+};
+
+export const validateQuery = (query: string): 'tooShort' | 'tooLong' | undefined => {
+    if (query.length < 3) {
+        return 'tooShort';
+    }
+    if (query.length > 256) {
+        return 'tooLong';
+    }
+};

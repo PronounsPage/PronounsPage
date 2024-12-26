@@ -930,7 +930,8 @@ crud:
 
 search:
     header: 'Suche'
-    noInput: 'Starte eine Suche durch Eingabe eines Suchbegriffs'
+    tooShort: 'Starte eine Suche mit mindestens drei Zeichen als Suchbegriff'
+    tooLong: 'Suchbegriff darf nicht länger als 256 Zeichen lang sein'
     noResults: 'Keine Ergebnisse für „%query%“ gefunden'
 
 footer:

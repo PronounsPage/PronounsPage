@@ -1,11 +1,20 @@
 <script setup lang="ts">
 import { onKeyStroke, useDebounce } from '@vueuse/core';
 
+import { normaliseQuery, validateQuery } from '~/src/search.ts';
+
 const query = ref('');
-const debouncedQuery = useDebounce(query);
+const normalisedQuery = computed(() => {
+    return normaliseQuery(query.value);
+});
+const debouncedQuery = useDebounce(normalisedQuery);
+
+const queryValidation = computed(() => {
+    return validateQuery(normalisedQuery.value);
+});
 
 const searchAsyncData = useAsyncData('search', async () => {
-    if (debouncedQuery.value.trim().length === 0) {
+    if (queryValidation.value !== undefined) {
         return [];
     }
     return await $fetch('/api/search', {
@@ -18,7 +27,8 @@ const searchAsyncData = useAsyncData('search', async () => {
 });
 
 const isLoading = computed(() => {
-    return query.value !== debouncedQuery.value || searchAsyncData.status.value === 'pending';
+    return queryValidation.value === undefined &&
+        (normalisedQuery.value !== debouncedQuery.value || searchAsyncData.status.value === 'pending');
 });
 
 const hasNoResults = computed(() => {
@@ -80,8 +90,8 @@ defineExpose({ open, close });
                 <Icon v="times" />
             </button>
         </div>
-        <div v-if="query.trim().length === 0" class="alert alert-info">
-            <T>search.noInput</T>
+        <div v-if="queryValidation !== undefined" class="alert alert-info">
+            <T>search.{{ queryValidation }}</T>
         </div>
         <ul
             v-else-if="searchAsyncData.data.value?.length ?? 0 > 0"
