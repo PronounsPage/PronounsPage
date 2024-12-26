@@ -30,7 +30,7 @@ const searchKindHasImage = computed(() => {
 </script>
 
 <template>
-    <nuxt-link :to="document.url" class="text-dark text-decoration-none">
+    <nuxt-link :to="document.url" class="d-block p-3 text-dark text-decoration-none">
         <div class="h3 mb-3">
             <Icon :v="icon" />
             <Spelling :text="document.title" />
