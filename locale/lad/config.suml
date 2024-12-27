@@ -114,7 +114,7 @@ links:
             url: 'https://www.youtube.com/watch?v=m_6n2-ef1rw'
             headline: 'Paweł Dembowski – Lenguaje inklusivo– tambyen en Ladino // Wrocław, Polonia'
             extra: ' – Ladino 21'
-        #mediaMentions: (no separation yet, because there are too few links, but keeping the divider in the code)
+        # mediaMentions: (no separation yet, because there are too few links, but keeping the divider in the code)
         -
             icon: 'book'
             url: 'https://www.taylorfrancis.com/books/oa-mono/10.4324/9781003473664/ladino-internet-carlos-yebra-l%C3%B3pez'
