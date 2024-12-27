@@ -26,6 +26,9 @@
                     <Icon v="search" :size="1.6" />
                     <br>
                     <T>search.header</T>
+                    <ClientOnly>
+                        <kbd class="bg-light text-dark border">{{ isMac ? '⌘K' : 'Ctrl+K' }}</kbd>
+                    </ClientOnly>
                 </span>
                 <div class="nav-item flex-grow-0" @mouseenter="hoverItem = null">
                     <VersionDropdown end />
