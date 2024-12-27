@@ -147,6 +147,8 @@ const kinds: SearchKind[] = [
             },
         },
         async getDocuments(config: Config): Promise<SearchDocument[]> {
+            // remember to modify ~/components/Header.vue too
+
             const documents: SearchDocument[] = [];
             const addDocument = ({ url, title, content }: { url: string; title: string; content?: string }) => {
                 documents.push({

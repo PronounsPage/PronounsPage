@@ -288,6 +288,8 @@ export default defineComponent({
             'darkMode',
         ]),
         links(): HeaderLink[] {
+            // remember to modify ~/server/api/search.get.ts, page kind too
+
             const links: HeaderLink[] = [];
 
             links.push({
