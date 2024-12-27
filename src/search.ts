@@ -12,6 +12,7 @@ export interface SearchDocument {
     titleSmall?: string | undefined;
     image?: SearchDocumentImage | undefined;
     content: string;
+    contentHidden?: string;
     date?: string;
     authors?: string[];
 }

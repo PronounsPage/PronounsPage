@@ -42,7 +42,7 @@ interface LoadedSearchKind {
 }
 
 const DEFAULT_OPTIONS: Options<SearchDocument> = {
-    fields: ['title', 'titleSmall', 'content'],
+    fields: ['title', 'titleSmall', 'content', 'contentHidden'],
     storeFields: ['kind'],
 };
 
@@ -132,6 +132,7 @@ const transformResult = (indices: Map<SearchDocument['kind'],
     const transformed = structuredClone(document);
     transformed.title = highlightMatches(document.title, termsByField.title);
     transformed.content = highlightMatches(document.content, termsByField.content, true);
+    delete transformed.contentHidden;
     if (kind.transformDocument) {
         kind.transformDocument(transformed, termsByField);
     }
@@ -474,14 +475,20 @@ const kinds: SearchKind[] = [
                 title += `, ${source.year}`;
 
                 let content = '';
+                let contentHidden = '';
                 if (source.comment) {
                     content += `${source.comment} `;
                 }
-                content += source.fragments
+                const fragments = source.fragments
                     .replaceAll('[[', '')
                     .replaceAll(']]', '')
                     .replaceAll('|', ' ')
                     .replaceAll(/(?<!\\)@/g, '; ');
+                if (source.spoiler) {
+                    contentHidden += fragments;
+                } else {
+                    content += fragments;
+                }
 
                 const images = source.images ? source.images.split(',') : [];
                 const image = images.length > 0
@@ -495,6 +502,7 @@ const kinds: SearchKind[] = [
                     title,
                     image: image ? { src: image } : undefined,
                     content,
+                    contentHidden,
                 };
             });
         },
