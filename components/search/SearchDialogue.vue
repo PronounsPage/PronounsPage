@@ -65,11 +65,6 @@ const onMousedown = (event: MouseEvent) => {
     }
 };
 
-const router = useRouter();
-watch(router.currentRoute, () => {
-    close();
-});
-
 defineExpose({ open, close });
 </script>
 
@@ -102,7 +97,7 @@ defineExpose({ open, close });
                 :key="`${document.kind}-${document.id}`"
                 class="list-group-item list-group-item-action p-0"
             >
-                <SearchItem :document="document" />
+                <SearchItem :document="document" @click="close()" />
             </li>
         </ul>
         <div v-else-if="hasNoResults" class="alert alert-info">
