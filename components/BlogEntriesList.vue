@@ -4,7 +4,7 @@ import type { RouteLocationRaw } from 'vue-router';
 
 import useConfig from '../composables/useConfig.ts';
 
-import type { Post } from '~/server/express/blog.ts';
+import type { Post } from '~/server/blog.ts';
 
 const props = defineProps<{
     posts: string[] | Post[];
@@ -16,7 +16,7 @@ const { data: postsFull } = useAsyncData(`posts-${JSON.stringify(props.posts)}`,
         return [];
     }
     if (typeof props.posts[0] === 'object') {
-        return props.posts;
+        return props.posts as Post[];
     }
     return await $fetch('/api/blog', {
         params: {

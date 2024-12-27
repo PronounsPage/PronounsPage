@@ -22,6 +22,14 @@
                         </template>
                     </PotentiallyExternalLink>
                 </template>
+                <span class="nav-item btn btn-sm" @click="searchDialogue?.open()">
+                    <Icon v="search" :size="1.6" />
+                    <br>
+                    <T>search.header</T>
+                    <ClientOnly>
+                        <kbd class="bg-light text-dark border">{{ isMac ? '⌘K' : 'Ctrl+K' }}</kbd>
+                    </ClientOnly>
+                </span>
                 <div class="nav-item flex-grow-0" @mouseenter="hoverItem = null">
                     <VersionDropdown end />
                 </div>
@@ -49,6 +57,10 @@
                             <Spelling :text="link.textLong || link.text" />
                         </PotentiallyExternalLink>
                     </template>
+                    <span class="btn btn-sm" @click="searchDialogue?.open()">
+                        <Icon v="search" />
+                        <T>search.header</T>
+                    </span>
                 </div>
             </div>
             <div :class="['hamburger-menu']" :style="`opacity: ${hamburgerShown ? 1 : 0}`">
@@ -72,6 +84,10 @@
                                 <Spelling :text="link.textLong || link.text" />
                             </PotentiallyExternalLink>
                         </template>
+                        <span class="btn btn-sm" @click="searchDialogue?.open()">
+                            <Icon v="search" />
+                            <T>search.header</T>
+                        </span>
                     </div>
                 </div>
             </div>
@@ -216,6 +232,11 @@
             </h1>
         </div>
     </header>
+    <ClientOnly>
+        <Teleport to="#teleports">
+            <SearchDialogue ref="searchDialogue" />
+        </Teleport>
+    </ClientOnly>
 </template>
 
 <script lang="ts">
@@ -227,6 +248,8 @@ import useConfig from '../composables/useConfig.ts';
 import forbidden from '../src/forbidden.ts';
 import type { User } from '../src/user.ts';
 import { useMainStore } from '../store/index.ts';
+
+import type SearchDialogue from '~/components/search/SearchDialogue.vue';
 
 type HeaderTo = { link: string; name?: never } | { name: string; link?: never };
 
@@ -248,6 +271,7 @@ export default defineComponent({
         return {
             config: useConfig(),
             hoverItem,
+            searchDialogue: useTemplateRef<typeof SearchDialogue>('searchDialogue'),
         };
     },
     data() {
@@ -264,6 +288,8 @@ export default defineComponent({
             'darkMode',
         ]),
         links(): HeaderLink[] {
+            // remember to modify ~/server/api/search.get.ts, page kind too
+
             const links: HeaderLink[] = [];
 
             links.push({
@@ -575,7 +601,7 @@ export default defineComponent({
         }
 
         .nav-custom:not(.nav-custom-start) {
-            .nav-item {
+            :deep(.nav-item) {
                 border: none;
                 border-bottom: 1px solid $gray-500;
                 border-radius: 0;

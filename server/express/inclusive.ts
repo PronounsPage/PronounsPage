@@ -40,11 +40,12 @@ const approve = async (db: Database, id: string) => {
         WHERE id = ${id}
     `);
     await invalidateCache('inclusive');
+    await invalidateCache('search', 'inclusive');
 };
 
 const router = Router();
 
-const getInclusiveEntries = defineCachedFunction(async (db: Database, isGranted: Request['isGranted']) => {
+export const getInclusiveEntries = defineCachedFunction(async (db: Database, isGranted: Request['isGranted']) => {
     return sortClearedLinkedText(await db.all<InclusiveRowWithAuthor>(SQL`
             SELECT i.*, u.username AS author FROM inclusive i
             LEFT JOIN users u ON i.author_id = u.id
@@ -115,6 +116,7 @@ router.post('/inclusive/hide/:id', handleErrorAsync(async (req, res) => {
     await auditLog(req, 'inclusive/hidden', { id: req.params.id });
 
     await invalidateCache('inclusive');
+    await invalidateCache('search', 'inclusive');
 
     return res.json('ok');
 }));
@@ -143,6 +145,7 @@ router.post('/inclusive/remove/:id', handleErrorAsync(async (req, res) => {
     `);
 
     await invalidateCache('inclusive');
+    await invalidateCache('search', 'inclusive');
 
     await auditLog(req, 'inclusive/removed', { id: req.params.id });
 

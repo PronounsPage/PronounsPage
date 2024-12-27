@@ -336,3 +336,7 @@ body:not(.reduced-colours) {
 .scroll-mt-7 {
     scroll-margin-top: 6 * $spacer;
 }
+
+body:has(dialog[open]) {
+    overflow: hidden;
+}

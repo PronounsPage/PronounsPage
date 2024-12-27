@@ -928,6 +928,12 @@ crud:
         invalidLink: 'Fehlerhaftes Format für eine URL'
     alt: 'Beschreibung der Flagge'
 
+search:
+    header: 'Suche'
+    tooShort: 'Starte eine Suche mit mindestens drei Zeichen als Suchbegriff'
+    tooLong: 'Suchbegriff darf nicht länger als 256 Zeichen lang sein'
+    noResults: 'Keine Ergebnisse für „%query%“ gefunden'
+
 footer:
     license: >
         {https://gitlab.com/PronounsPage/PronounsPage=Der Quellcode} und der Inhalt sind unter der {/license=OQL} Lizenz veröffentlicht.

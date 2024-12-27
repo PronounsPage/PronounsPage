@@ -230,8 +230,8 @@ export const handleErrorAsync = (func: ErrorAsyncFunction) => {
 
 export const clearLinkedText = (text: string, quotes: boolean = true): string => {
     text = text
-        .replace(/{[^}=]+=([^}=]+)}/g, '$1')
-        .replace(/{([^}=]+)}/g, '$1');
+        .replace(/{[^}]+=([^}=]+)}/g, '$1')
+        .replace(/{([^}]+)}/g, '$1');
 
     if (quotes) {
         text = text.replace(/[„”"']/g, '');

@@ -1150,6 +1150,12 @@ crud:
         invalidLink: 'Invalid URL format'
     alt: 'Alt text'
 
+search:
+    header: 'Search'
+    tooShort: 'Start searching by entering at least three characters as a search term'
+    tooLong: 'Search term cannot be larger than 256 characters'
+    noResults: 'No results for “%query%” found'
+
 footer:
     license: >
         {https://gitlab.com/PronounsPage/PronounsPage=Source code} and content are licensed under {/license=OQL}.

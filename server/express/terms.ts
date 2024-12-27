@@ -41,6 +41,7 @@ const approve = async (db: Database, id: string) => {
         WHERE id = ${id}
     `);
     await invalidateCache('terms');
+    await invalidateCache('search', 'term');
 };
 
 const linkOtherVersions = async (db: Database, isGranted: Request['isGranted'], terms: TermWithUsername[]) => {
@@ -71,7 +72,7 @@ const linkOtherVersions = async (db: Database, isGranted: Request['isGranted'], 
 
 const router = Router();
 
-const getTermsEntries = defineCachedFunction(async (db: Database, isGranted: Request['isGranted']) => {
+export const getTermsEntries = defineCachedFunction(async (db: Database, isGranted: Request['isGranted']) => {
     return await linkOtherVersions(
         db,
         isGranted,
@@ -147,6 +148,7 @@ router.post('/terms/hide/:id', handleErrorAsync(async (req, res) => {
     `);
 
     await invalidateCache('terms');
+    await invalidateCache('search', 'term');
 
     await auditLog(req, 'terms/hidden', { id: req.params.id });
 
@@ -177,6 +179,7 @@ router.post('/terms/remove/:id', handleErrorAsync(async (req, res) => {
     `);
 
     await invalidateCache('terms');
+    await invalidateCache('search', 'term');
 
     await auditLog(req, 'terms/removed', { id: req.params.id });
 

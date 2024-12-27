@@ -1876,6 +1876,12 @@ crud:
         invalidLink: 'Niepoprawny format URL'
     alt: 'Opis obrazka'
 
+search:
+    header: 'Szukaj'
+    tooShort: 'Wpisz co najmniej trzy znaki, by zacząć wyszukiwanie'
+    tooLong: 'Wyszukiwana fraza nie może być dłuższa niż 256 znaków'
+    noResults: 'Brak wyników dla “%query%”'
+
 footer:
     license: >
         {https://gitlab.com/PronounsPage/PronounsPage=Kod źródłowy} oraz treści są udostępnione na licencji {/license=OQL}.
