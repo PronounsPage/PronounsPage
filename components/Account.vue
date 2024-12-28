@@ -56,7 +56,7 @@
                                 </nuxt-link>
                             </p>
                             <p class="mb-0">
-                                <Avatar :user="user" validate />
+                                <Avatar :user="userRef" validate />
                             </p>
                             <div>
                                 <p class="mt-3 mb-1">
@@ -327,6 +327,7 @@ export default defineComponent({
         return {
             config: useConfig(),
             dialogue,
+            userRef: user,
             user: user.value,
             username: ref(user.value.username),
             email: ref(user.value.email),
