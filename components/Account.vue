@@ -330,7 +330,7 @@ export default defineComponent({
             user: user.value,
             username: ref(user.value.username),
             email: ref(user.value.email),
-            socialLookup: ref(user.value.socialLookup),
+            socialLookup: ref(Boolean(user.value.socialLookup)),
             accounts,
             tokenCookie,
             impersonatorCookie,
