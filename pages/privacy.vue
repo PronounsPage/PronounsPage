@@ -1,3 +1,24 @@
+<script setup lang="ts">
+import useConfig from '../composables/useConfig.ts';
+
+definePageMeta({
+    translatedPaths: (config) => {
+        if (!config.user.enabled) {
+            return [];
+        }
+        return [`/${encodeURIComponent(config.user.privacyRoute)}`];
+    },
+});
+
+const { $translator: translator } = useNuxtApp();
+useSimpleHead({
+    title: translator.translate('privacy.header'),
+    description: translator.translate('privacy.content.intro'),
+}, translator);
+
+const config = useConfig();
+</script>
+
 <template>
     <Page>
         <h2>
@@ -39,29 +60,3 @@
         <p><T>privacy.content.gdpr</T></p>
     </Page>
 </template>
-
-<script>
-import useConfig from '../composables/useConfig.ts';
-
-export default {
-    setup() {
-        definePageMeta({
-            translatedPaths: (config) => {
-                if (!config.user.enabled) {
-                    return [];
-                }
-                return [`/${encodeURIComponent(config.user.privacyRoute)}`];
-            },
-        });
-
-        return {
-            config: useConfig(),
-        };
-    },
-    methods: {
-        revokeCookieConsent() {
-            window.googlefc.callbackQueue.push(window.googlefc.showRevocationMessage);
-        },
-    },
-};
-</script>

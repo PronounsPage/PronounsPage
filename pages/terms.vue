@@ -9,6 +9,12 @@ definePageMeta({
         return [`/${encodeURIComponent(config.user.termsRoute)}`];
     },
 });
+
+const { $translator: translator } = useNuxtApp();
+useSimpleHead({
+    title: translator.translate('terms.header'),
+    description: translator.translate('terms.content.intro'),
+}, translator);
 </script>
 
 <template>

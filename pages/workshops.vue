@@ -1,3 +1,22 @@
+<script setup lang="ts">
+import { useNuxtApp } from 'nuxt/app';
+
+import useConfig from '~/composables/useConfig.ts';
+import useSimpleHead from '~/composables/useSimpleHead.ts';
+
+definePageMeta({
+    translatedPaths: (config) => translatedPathByConfigModule(config.workshops),
+});
+
+const { $translator: translator } = useNuxtApp();
+useSimpleHead({
+    title: translator.translate('workshops.headerLong'),
+    description: translator.translate('workshops.content')[0],
+}, translator);
+
+const config = useConfig();
+</script>
+
 <template>
     <Page v-if="config.workshops?.enabled">
         <h2>
@@ -23,27 +42,3 @@
         <Mission />
     </Page>
 </template>
-
-<script lang="ts">
-import { useNuxtApp } from 'nuxt/app';
-import { defineComponent } from 'vue';
-
-import useConfig from '../composables/useConfig.ts';
-import useSimpleHead from '../composables/useSimpleHead.ts';
-
-export default defineComponent({
-    setup() {
-        definePageMeta({
-            translatedPaths: (config) => translatedPathByConfigModule(config.workshops),
-        });
-
-        const { $translator: translator } = useNuxtApp();
-        useSimpleHead({
-            title: translator.translate('workshops.headerLong'),
-        }, translator);
-        return {
-            config: useConfig(),
-        };
-    },
-});
-</script>
