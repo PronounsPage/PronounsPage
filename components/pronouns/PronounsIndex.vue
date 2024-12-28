@@ -63,7 +63,7 @@ const anyPronouns = buildAnyPronounsList(config, pronounLibrary);
             <SimplePronounList v-if="examples" :pronouns="config.pronouns.null.examples ?? []" class="mb-3" />
             <PronounsNullGenerator />
         </li>
-        <li v-if="config.pronouns.emoji !== false" class="list-group-item">
+        <li v-if="config.pronouns.emoji !== false" id="emoji" class="list-group-item">
             <p class="h5">
                 <Spelling :text="config.pronouns.emoji.description" />
             </p>
