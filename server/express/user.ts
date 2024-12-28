@@ -820,14 +820,40 @@ router.post('/user/social-connection/:provider/disconnect', handleErrorAsync(asy
     return res.json('ok');
 }));
 
+const isValidAvatarSource = (source: string | null): boolean => {
+    if (source === null) {
+        return true;
+    }
+
+    if (process.env.CLOUDFRONT && source.startsWith(process.env.CLOUDFRONT)) {
+        return true;
+    }
+
+    if (source === 'gravatar') {
+        return true;
+    }
+
+    if (Object.keys(socialLoginConfig).includes(source)) {
+        return true;
+    }
+
+    return false;
+};
+
 router.post('/user/set-avatar', handleErrorAsync(async (req, res) => {
     if (!req.user) {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
+    const source = req.body.source || null;
+
+    if (!isValidAvatarSource(source)) {
+        return res.status(400).json({ error: 'Invalid avatar source' });
+    }
+
     await req.db.get(SQL`
         UPDATE users
-        SET avatarSource = ${req.body.source || null}
+        SET avatarSource = ${source}
         WHERE id = ${req.user.id}
     `);
 

@@ -14,7 +14,7 @@ export default async (
     db: Database,
     user: Pick<UserRow, 'id' | 'username' | 'email' | 'avatarSource'> & { payload?: string },
 ): Promise<string> => {
-    if (user.avatarSource && user.avatarSource.startsWith('https://')) {
+    if (user.avatarSource && process.env.CLOUDFRONT && user.avatarSource.startsWith(process.env.CLOUDFRONT!)) {
         return user.avatarSource;
     } else if (user.avatarSource === 'gravatar') {
         return gravatar(user);
