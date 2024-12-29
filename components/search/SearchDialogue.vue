@@ -125,7 +125,7 @@ defineExpose({ open, close });
             <li
                 v-for="(document, index) of searchAsyncData.data.value"
                 :key="`${document.kind}-${document.id}`"
-                :class="['list-group-item list-group-item-action p-0', selected === index ? 'list-group-item-hover' : '']"
+                :class="['list-group-item list-group-item-action p-0', selected === index ? 'list-group-item-active' : '']"
             >
                 <SearchItem :document="document" @click="close()" />
             </li>
@@ -139,8 +139,9 @@ defineExpose({ open, close });
 <style lang="scss">
 @import "assets/variables";
 
-.list-group-item-hover {
+.list-group-item-active {
     background-color: $list-group-hover-bg !important;
     border-left: 3px solid $primary !important;
+    margin-inline-start: -2px; /** compensate for the border mark, minus 1px (regular border) */
 }
 </style>
