@@ -61,7 +61,10 @@ const images: Image[] = [
     },
     {
         label: 'Background',
-        links: '/bg.png',
+        links: {
+            '/bg.png': 'Light',
+            '/bg-dark.png': 'Dark',
+        },
     },
 ];
 
