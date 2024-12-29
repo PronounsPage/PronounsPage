@@ -1118,7 +1118,7 @@ router.post('/profile/import', handleErrorAsync(async (req, res) => {
         return res.status(401).json({ error: 'One file expected' });
     }
 
-    const contentParts = zlib.gunzipSync(files[0].data).toString('utf-8')
+    const contentParts = zlib.gunzipSync(files[0].data as zlib.InputType).toString('utf-8')
         .split('\n');
     if (contentParts.length !== 2) {
         return res.status(401).json({ error: 'profile.backup.error.signature' });
