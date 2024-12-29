@@ -825,7 +825,7 @@ const isValidAvatarSource = (source: string | null): boolean => {
         return true;
     }
 
-    if (process.env.CLOUDFRONT && source.startsWith(process.env.CLOUDFRONT + '/')) {
+    if (process.env.CLOUDFRONT && source.startsWith(`${process.env.CLOUDFRONT}/`)) {
         return true;
     }
 
