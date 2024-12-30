@@ -1,3 +1,57 @@
+<script setup lang="ts">
+import { useNuxtApp } from 'nuxt/app';
+
+import useSimpleHead from '~/composables/useSimpleHead.ts';
+import type { LocalDescriptionWithConfig } from '~/server/admin.ts';
+import { longtimeCookieSetting } from '~/src/cookieSettings.ts';
+import { useMainStore } from '~/store/index.ts';
+
+const { $translator: translator, $isGranted: isGranted } = useNuxtApp();
+useSimpleHead({
+    title: translator.translate('admin.header'),
+}, translator);
+
+const tokenCookie = useCookie('token', longtimeCookieSetting);
+const impersonatorCookie = useCookie('impersonator', longtimeCookieSetting);
+
+const statsAsyncData = useFetch('/api/admin/stats');
+const allLocalesAsyncData = useFetch('/api/admin/all-locales');
+await Promise.all([statsAsyncData, allLocalesAsyncData]);
+const stats = statsAsyncData.data;
+const allLocales = allLocalesAsyncData.data;
+
+const store = useMainStore();
+
+const adminNotifications = ref(store.user ? store.user.adminNotifications ?? 7 : 7);
+watch(adminNotifications, async () => {
+    const res = await $fetch('/api/admin/set-notification-frequency', {
+        method: 'POST',
+        body: { frequency: adminNotifications.value },
+    });
+    await store.setToken(res.token);
+});
+
+const filterAttention = ref<boolean>(false);
+
+const visibleLocales = computed((): Record<string, LocalDescriptionWithConfig> | null => {
+    if (allLocales.value === null) {
+        return null;
+    }
+    return Object.fromEntries(Object.entries(allLocales.value).filter(([locale, _]) => {
+        return isGranted('panel', locale) && statsAsyncData.data.value?.locales[locale];
+    }));
+});
+
+const router = useRouter();
+const impersonate = async (email: string) => {
+    const { token } = await $fetch(`/api/admin/impersonate/${encodeURIComponent(email)}`);
+    impersonatorCookie.value = tokenCookie.value;
+    tokenCookie.value = token;
+    await router.push({ name: 'user' });
+    setTimeout(() => window.location.reload(), 500);
+};
+</script>
+
 <template>
     <Page wide>
         <NotFound v-if="!$isGranted('panel')" />
@@ -12,7 +66,7 @@
                     <p v-if="stats" class="small">
                         <em>
                             Stats calculated at:
-                            <span :class="stats.calculatedAt < (new Date() - 24 * 60 * 60 * 1000) / 1000 ? `badge bg-danger text-white` : ''">
+                            <span :class="stats.calculatedAt < (new Date().getTime() - 24 * 60 * 60 * 1000) / 1000 ? `badge bg-danger text-white` : ''">
                                 {{ $datetime(stats.calculatedAt) }}
                             </span>
                         </em>
@@ -247,68 +301,3 @@
         </div>
     </Page>
 </template>
-
-<script>
-import { useNuxtApp } from 'nuxt/app';
-
-import useConfig from '~/composables/useConfig.ts';
-import useSimpleHead from '~/composables/useSimpleHead.ts';
-import { longtimeCookieSetting } from '~/src/cookieSettings.ts';
-import { useMainStore } from '~/store/index.ts';
-
-export default {
-    async setup() {
-        const { $translator: translator } = useNuxtApp();
-        useSimpleHead({
-            title: translator.translate('admin.header'),
-        }, translator);
-
-        const tokenCookie = useCookie('token', longtimeCookieSetting);
-        const impersonatorCookie = useCookie('impersonator', longtimeCookieSetting);
-
-        const stats = useFetch('/api/admin/stats');
-        const allLocales = useFetch('/api/admin/all-locales');
-        await Promise.all([stats, allLocales]);
-
-        return {
-            config: useConfig(),
-            store: useMainStore(),
-            tokenCookie,
-            impersonatorCookie,
-            stats: stats.data.value,
-            allLocales: allLocales.data.value,
-        };
-    },
-    data() {
-        return {
-            adminNotifications: this.$user() ? this.$user().adminNotifications ?? 7 : 7,
-            filterAttention: false,
-        };
-    },
-    computed: {
-        visibleLocales() {
-            return Object.fromEntries(Object.entries(this.allLocales).filter(([locale, _]) => {
-                return this.$isGranted('panel', locale) && this.stats[locale];
-            }));
-        },
-    },
-    watch: {
-        async adminNotifications() {
-            const res = await $fetch('/api/admin/set-notification-frequency', {
-                method: 'POST',
-                body: { frequency: parseInt(this.adminNotifications) },
-            });
-            await this.store.setToken(res.token);
-        },
-    },
-    methods: {
-        async impersonate(email) {
-            const { token } = await $fetch(`/api/admin/impersonate/${encodeURIComponent(email)}`);
-            this.impersonatorCookie = this.tokenCookie;
-            this.tokenCookie = token;
-            await this.$router.push({ name: 'user' });
-            setTimeout(() => window.location.reload(), 500);
-        },
-    },
-};
-</script>

@@ -1,8 +1,12 @@
 import SQL from 'sql-template-strings';
 import { decodeTime } from 'ulid';
 
+import type { Config } from '~/locale/config.ts';
+import type { LocaleDescription } from '~/locale/locales.ts';
 import type { Database } from '~/server/db.ts';
 import type { LocaleStatsData, OverallStatsData } from '~/src/stats.ts';
+
+export type LocalDescriptionWithConfig = Omit<LocaleDescription, 'matches'> & { config: Config };
 
 export interface StatRow {
     id: string;
