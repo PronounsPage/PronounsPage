@@ -3,13 +3,9 @@ import fs from 'fs';
 import { Router } from 'express';
 import markdownit from 'markdown-it';
 import SQL from 'sql-template-strings';
-import Suml from 'suml';
 import { encodeTime, decodeTime, ulid } from 'ulid';
 
-import type { Config } from '../../locale/config.ts';
 import allLocales from '../../locale/locales.ts';
-import type { LocaleDescription } from '../../locale/locales.ts';
-import buildLocaleList from '../../src/buildLocaleList.ts';
 import { buildDict, now, shuffle, handleErrorAsync, filterObjectKeys } from '../../src/helpers.ts';
 import auditLog from '../audit.ts';
 import avatar from '../avatar.ts';
@@ -193,24 +189,6 @@ router.get('/admin/stats/users-chart/:locale', handleErrorAsync(async (req, res)
     }
 
     return res.json(incrementsChart);
-}));
-
-type LocalDescriptionWithConfig = LocaleDescription & { config?: Config };
-
-router.get('/admin/all-locales', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted('panel')) {
-        return res.status(401).json({ error: 'Unauthorised' });
-    }
-
-    const locales: Record<string, LocalDescriptionWithConfig> = buildLocaleList(global.config.locale, true);
-    for (const locale in locales) {
-        if (!locales.hasOwnProperty(locale)) {
-            continue;
-        }
-        locales[locale].config = new Suml().parse(fs.readFileSync(`./locale/${locale}/config.suml`).toString()) as Config;
-    }
-
-    return res.json(locales);
 }));
 
 const normalise = (s: string): string => s.trim().toLowerCase();
