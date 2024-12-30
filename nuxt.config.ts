@@ -155,6 +155,13 @@ export default defineNuxtConfig({
                 authToken: process.env.SENTRY_AUTH_TOKEN,
             }),
         ],
+        css: {
+            preprocessorOptions: {
+                scss: {
+                    api: 'legacy',
+                },
+            },
+        },
         resolve: {
             alias: {
                 '~@fortawesome': path.resolve(__dirname, 'node_modules/@fortawesome'),
