@@ -9,7 +9,7 @@
                         <T>admin.header</T>
                     </h2>
 
-                    <p v-if="stats.calculatedAt != null" class="small">
+                    <p v-if="stats" class="small">
                         <em>
                             Stats calculated at:
                             <span :class="stats.calculatedAt < (new Date() - 24 * 60 * 60 * 1000) / 1000 ? `badge bg-danger text-white` : ''">
@@ -31,34 +31,34 @@
 
             <div class="row mb-4">
                 <AdminDashboardCard
-                    v-if="$isGranted('users') || $isGranted('community')"
+                    v-if="stats && ($isGranted('users') || $isGranted('community'))"
                     v-show="!filterAttention"
                     icon="users"
                     header="Users"
                     link="/admin/users"
                     :counts="[
-                        { count: stats._.users },
-                        { name: 'admins', count: stats._.admins },
+                        { count: stats.overall.users },
+                        { name: 'admins', count: stats.overall.admins },
                     ]"
                 />
                 <AdminDashboardCard
-                    v-if="$isGranted('users') || $isGranted('community')"
-                    v-show="!filterAttention || stats._.bansPending"
+                    v-if="stats && ($isGranted('users') || $isGranted('community'))"
+                    v-show="!filterAttention || stats.overall.bansPending"
                     icon="ban"
                     header="Pending bans"
                     link="/admin/pending-bans"
                     :counts="[
-                        { count: stats._.bansPending, warning: 1, danger: 16 },
+                        { count: stats.overall.bansPending, warning: 1, danger: 16 },
                     ]"
                 />
                 <AdminDashboardCard
-                    v-if="$isGranted('users') || $isGranted('community')"
-                    v-show="!filterAttention || stats._.userReports"
+                    v-if="stats && ($isGranted('users') || $isGranted('community'))"
+                    v-show="!filterAttention || stats.overall.userReports"
                     icon="siren-on"
                     header="Abuse reports"
                     link="/admin/abuse-reports"
                     :counts="[
-                        { count: stats._.userReports, warning: 1, danger: 16 },
+                        { count: stats.overall.userReports, warning: 1, danger: 16 },
                     ]"
                 />
                 <AdminDashboardCard
@@ -68,21 +68,21 @@
                     header="Moderation rules"
                 />
                 <AdminDashboardCard
-                    v-if="$isGranted('code')"
-                    v-show="!filterAttention || stats._.cardsQueue"
+                    v-if="stats && $isGranted('code')"
+                    v-show="!filterAttention || stats.overall.cardsQueue"
                     icon="id-card"
                     header="Cards queue"
                     :counts="[
-                        { count: stats._.cardsQueue, warning: 16, danger: 64 },
+                        { count: stats.overall.cardsQueue, warning: 16, danger: 64 },
                     ]"
                 />
                 <AdminDashboardCard
-                    v-if="$isGranted('code')"
-                    v-show="!filterAttention || stats._.linksQueue"
+                    v-if="stats && $isGranted('code')"
+                    v-show="!filterAttention || stats.overall.linksQueue"
                     icon="link"
                     header="Links queue"
                     :counts="[
-                        { count: stats._.linksQueue, warning: 64, danger: 256 },
+                        { count: stats.overall.linksQueue, warning: 64, danger: 256 },
                     ]"
                 />
                 <AdminDashboardCard
@@ -132,85 +132,86 @@
                 />
             </div>
 
-            <template v-for="({ name, config, url, published }, locale) in visibleLocales">
+            <template v-for="({ name, config, url, published }, locale) in visibleLocales" :key="locale">
                 <h3>
                     {{ name }}
                     <small v-if="!published" class="text-muted">(not published yet)</small>
                 </h3>
                 <div class="row mb-4">
                     <AdminDashboardCard
+                        v-if="stats"
                         v-show="!filterAttention"
                         :base-url="url"
                         icon="users"
                         header="Profiles"
                         link="/admin/profiles"
                         :counts="[
-                            { count: stats[locale].users },
+                            { count: stats.locales[locale].users },
                         ]"
                     />
                     <AdminDashboardCard
-                        v-if="config.nouns && config.nouns.enabled && $isGranted('nouns', locale) && (stats[locale].nouns.approved > 0 || stats[locale].nouns.awaiting > 0)"
-                        v-show="!filterAttention || stats[locale].nouns.awaiting"
+                        v-if="stats && config.nouns && config.nouns.enabled && $isGranted('nouns', locale) && (stats.locales[locale].nouns.approved > 0 || stats.locales[locale].nouns.awaiting > 0)"
+                        v-show="!filterAttention || stats.locales[locale].nouns.awaiting"
                         :base-url="url"
                         icon="book"
                         header="Dictionary"
                         :link="`/${config.nouns.route}`"
                         :counts="[
-                            { count: stats[locale].nouns.approved },
-                            { name: 'awaiting', count: stats[locale].nouns.awaiting, warning: 1, danger: 16 },
+                            { count: stats.locales[locale].nouns.approved },
+                            { name: 'awaiting', count: stats.locales[locale].nouns.awaiting, warning: 1, danger: 16 },
                         ]"
                     />
                     <AdminDashboardCard
-                        v-if="config.inclusive && config.inclusive.enabled && $isGranted('inclusive', locale) && (stats[locale].inclusive.approved > 0 || stats[locale].inclusive.awaiting > 0)"
-                        v-show="!filterAttention || stats[locale].inclusive.awaiting"
+                        v-if="stats && config.inclusive && config.inclusive.enabled && $isGranted('inclusive', locale) && (stats.locales[locale].inclusive.approved > 0 || stats.locales[locale].inclusive.awaiting > 0)"
+                        v-show="!filterAttention || stats.locales[locale].inclusive.awaiting"
                         :base-url="url"
                         icon="book-heart"
                         header="Inclusive"
                         :link="`/${config.inclusive.route}`"
                         :counts="[
-                            { count: stats[locale].inclusive.approved },
-                            { name: 'awaiting', count: stats[locale].inclusive.awaiting, warning: 1, danger: 16 },
+                            { count: stats.locales[locale].inclusive.approved },
+                            { name: 'awaiting', count: stats.locales[locale].inclusive.awaiting, warning: 1, danger: 16 },
                         ]"
                     />
                     <AdminDashboardCard
-                        v-if="config.terminology && config.terminology.enabled && $isGranted('terms', locale) && (stats[locale].terms.approved > 0 || stats[locale].terms.awaiting > 0)"
-                        v-show="!filterAttention || stats[locale].terms.awaiting"
+                        v-if="stats && config.terminology && config.terminology.enabled && $isGranted('terms', locale) && (stats.locales[locale].terms.approved > 0 || stats.locales[locale].terms.awaiting > 0)"
+                        v-show="!filterAttention || stats.locales[locale].terms.awaiting"
                         :base-url="url"
                         icon="flag"
                         header="Terminology"
                         :link="`/${config.terminology.route}`"
                         :counts="[
-                            { count: stats[locale].terms.approved },
-                            { name: 'awaiting', count: stats[locale].terms.awaiting, warning: 1, danger: 16 },
+                            { count: stats.locales[locale].terms.approved },
+                            { name: 'awaiting', count: stats.locales[locale].terms.awaiting, warning: 1, danger: 16 },
                         ]"
                     />
                     <AdminDashboardCard
-                        v-if="config.sources && config.sources.enabled && $isGranted('sources', locale) && (stats[locale].sources.approved > 0 || stats[locale].sources.awaiting > 0)"
-                        v-show="!filterAttention || stats[locale].sources.awaiting"
+                        v-if="stats && config.sources && config.sources.enabled && $isGranted('sources', locale) && (stats.locales[locale].sources.approved > 0 || stats.locales[locale].sources.awaiting > 0)"
+                        v-show="!filterAttention || stats.locales[locale].sources.awaiting"
                         :base-url="url"
                         icon="books"
                         header="Sources"
                         :link="`/${config.sources.route}`"
                         :counts="[
-                            { count: stats[locale].sources.approved },
-                            { name: 'awaiting', count: stats[locale].sources.awaiting, warning: 1, danger: 16 },
+                            { count: stats.locales[locale].sources.approved },
+                            { name: 'awaiting', count: stats.locales[locale].sources.awaiting, warning: 1, danger: 16 },
                         ]"
                     />
                     <AdminDashboardCard
-                        v-if="config.names && config.names.enabled && $isGranted('names', locale) && (stats[locale].names.approved > 0 || stats[locale].names.awaiting > 0)"
-                        v-show="!filterAttention || stats[locale].names.awaiting"
+                        v-if="stats && config.names && config.names.enabled && $isGranted('names', locale) && (stats.locales[locale].names.approved > 0 || stats.locales[locale].names.awaiting > 0)"
+                        v-show="!filterAttention || stats.locales[locale].names.awaiting"
                         :base-url="url"
                         icon="signature"
                         header="Names"
                         :link="`/${config.names.route}`"
                         :counts="[
-                            { count: stats[locale].names.approved },
-                            { name: 'awaiting', count: stats[locale].names.awaiting, warning: 1, danger: 16 },
+                            { count: stats.locales[locale].names.approved },
+                            { name: 'awaiting', count: stats.locales[locale].names.awaiting, warning: 1, danger: 16 },
                         ]"
                     />
                     <AdminDashboardCard
-                        v-if="$isGranted('translations', locale) && (stats[locale].translations.missing > 0 || stats[locale].translations.awaitingApproval > 0) || $isGranted('code', locale) && stats[locale].translations.awaitingMerge > 0"
-                        v-show="!filterAttention || stats[locale].translations.missing || stats[locale].translations.awaitingApproval || stats[locale].translations.awaitingMerge"
+                        v-if="stats && $isGranted('translations', locale) && (stats.locales[locale].translations.missing > 0 || stats.locales[locale].translations.awaitingApproval > 0) || stats && $isGranted('code', locale) && stats.locales[locale].translations.awaitingMerge > 0"
+                        v-show="!filterAttention || stats.locales[locale].translations.missing || stats.locales[locale].translations.awaitingApproval || stats?.locales[locale].translations.awaitingMerge"
                         :base-url="url"
                         icon="language"
                         header="Translations"
@@ -218,7 +219,7 @@
                             {
                                 name: 'missing',
                                 link: '/admin/translations/missing',
-                                count: stats[locale].translations.missing,
+                                count: stats.locales[locale].translations.missing,
                                 warning: 1,
                                 danger: 16,
                                 enabled: $isGranted('translations', locale),
@@ -226,7 +227,7 @@
                             {
                                 name: 'proposed',
                                 link: '/admin/translations/awaiting',
-                                count: stats[locale].translations.awaitingApproval,
+                                count: stats.locales[locale].translations.awaitingApproval,
                                 warning: 1,
                                 danger: 16,
                                 enabled: $isGranted('translations', locale),
@@ -234,7 +235,7 @@
                             {
                                 name: 'not merged',
                                 link: '/admin/translations/awaiting',
-                                count: stats[locale].translations.awaitingMerge,
+                                count: stats.locales[locale].translations.awaitingMerge,
                                 warning: 1,
                                 danger: 16,
                                 enabled: $isGranted('code', locale),

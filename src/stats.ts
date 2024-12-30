@@ -109,13 +109,13 @@ const deduplicateAdminMail = (projectDir: string, type: string, seconds: number)
     return true;
 };
 
-interface Stats {
+export interface LocaleStats {
     locale: string;
     users: number;
     data: OverallStatsData | LocaleStatsData;
 }
 
-interface OverallStatsData {
+export interface OverallStatsData {
     admins: number;
     userReports: number;
     bansPending: number;
@@ -125,7 +125,7 @@ interface OverallStatsData {
     linksQueue: number;
 }
 
-interface LocaleStatsData {
+export interface LocaleStatsData {
     nouns: { approved: number; awaiting: number };
     inclusive: { approved: number; awaiting: number };
     terms: { approved: number; awaiting: number };
@@ -140,7 +140,7 @@ export const calculateStats = async (
     db: Database,
     allLocales: Record<string, LocaleDescription>,
     projectDir: string,
-): Promise<Stats[]> => {
+): Promise<LocaleStats[]> => {
     const id = ulid();
 
     const heartbeat = await checkHeartbeat();

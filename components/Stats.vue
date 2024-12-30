@@ -56,7 +56,7 @@ const formatDuration = (secondsCount: number): string => {
             |
             <strong><T>footer.stats.current</T></strong>
         </p>
-        <ul :key="`${overall}`" class="list-unstyled">
+        <ul v-if="activeStats" :key="`${overall}`" class="list-unstyled">
             <li v-if="activeStats.cards" class="mb-2">
                 <Icon v="id-card" />
                 <T>footer.stats.keys.cards</T><T>quotation.colon</T>
