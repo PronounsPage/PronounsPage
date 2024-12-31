@@ -90,7 +90,7 @@ const selectFragment = (sourcesMap: Record<string, SourceRow>, keyAndFragment: s
 
     const fragments = source.fragments
         ? source.fragments.replace(/\\@/g, '###').split('@')
-            .map((x) => x.replace(/###/g, '@'))
+                .map((x) => x.replace(/###/g, '@'))
         : [];
 
     source.fragments = fragments[parseInt(fragment) - 1];
