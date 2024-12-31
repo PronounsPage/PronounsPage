@@ -951,6 +951,12 @@ crud:
     alt: 'Альтернативное описание'
     loadAll: 'Загрузка...'
 
+search:
+    header: 'Поиск'
+    tooShort: 'Чтобы начать поиск введите минимум три знака, как поисковой запрос'
+    tooLong: 'Поисковой запрос не может превышать 256 знаков'
+    noResults: 'Не найдено результатов для «%query%»'
+
 footer:
     license: >
         {https://gitlab.com/PronounsPage/PronounsPage=Исходный код} и содержимое лицензированы {/license=OQL}.
