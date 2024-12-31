@@ -66,9 +66,9 @@ const longPath = computed((): string => {
 
     return base
         ? Compressor.compress(
-            selectedPronoun.value.toArray().map((x) => x.split('|')[0]),
-            base.toArray().map((x) => x.split('|')[0]),
-        ).join(',')
+                selectedPronoun.value.toArray().map((x) => x.split('|')[0]),
+                base.toArray().map((x) => x.split('|')[0]),
+            ).join(',')
         : selectedPronoun.value.toString();
 });
 const path = computed((): string | null => {
