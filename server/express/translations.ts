@@ -3,7 +3,7 @@ import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
 import { findAdmins, handleErrorAsync } from '../../src/helpers.ts';
-import auditLog from '../audit.ts';
+import { auditLog } from '../audit.ts';
 
 import { deduplicateEmailPreset } from './user.ts';
 

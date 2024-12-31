@@ -41,6 +41,7 @@ import translationsRoute from './express/translations.ts';
 import userRoute from './express/user.ts';
 import { config } from './social.ts';
 
+import { closeAuditLogConnection } from '~/server/audit.ts';
 import useAuthentication from '~/server/utils/useAuthentication.ts';
 
 const MemoryStore = memorystore(session);
@@ -132,6 +133,7 @@ router.use(async function (req, res, next) {
         };
         res.on('finish', async () => {
             await req.db.close();
+            await closeAuditLogConnection();
         });
         res.set('Access-Control-Allow-Origin', '*');
         res.set('Access-Control-Allow-Headers', 'authorization,content-type');
@@ -171,6 +173,7 @@ router.use((err: Error, req: Request, res: Response, _next: NextFunction) => {
     console.error(formatError(err, req));
     res.status(500).send('Unexpected server error');
     req.db.close();
+    closeAuditLogConnection();
 });
 
 export default useBase('/api', defineExpressHandler(router));

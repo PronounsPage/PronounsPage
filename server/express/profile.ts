@@ -29,7 +29,7 @@ import type {
 } from '../../src/profile.ts';
 import { socialProviders } from '../../src/socialProviders.ts';
 import { colours, styles } from '../../src/styling.ts';
-import auditLog from '../audit.ts';
+import { auditLog } from '../audit.ts';
 import avatar from '../avatar.ts';
 import { awsConfig, awsParams } from '../aws.ts';
 import crypto from '../crypto.ts';

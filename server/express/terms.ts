@@ -5,7 +5,7 @@ import { ulid } from 'ulid';
 
 import { handleErrorAsync, sortClearedLinkedText, clearKey } from '../../src/helpers.ts';
 import type { User } from '../../src/user.ts';
-import auditLog from '../audit.ts';
+import { auditLog } from '../audit.ts';
 import type { Database } from '../db.ts';
 
 interface TermDb {

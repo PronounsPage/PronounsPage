@@ -12,7 +12,7 @@ import { longtimeCookieSetting } from '../../src/cookieSettings.ts';
 import { buildDict, makeId, now, handleErrorAsync, obfuscateEmail } from '../../src/helpers.ts';
 import type { User } from '../../src/user.ts';
 import { usernameRegex, usernameUnsafeRegex } from '../../src/username.ts';
-import auditLog from '../audit.ts';
+import { auditLog } from '../audit.ts';
 import avatar from '../avatar.ts';
 import { lookupBanArchive } from '../ban.ts';
 import { validateCaptcha } from '../captcha.ts';

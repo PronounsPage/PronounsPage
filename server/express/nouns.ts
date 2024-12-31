@@ -7,7 +7,7 @@ import { ulid } from 'ulid';
 import type { Translations } from '../../locale/translations.ts';
 import { clearKey, handleErrorAsync } from '../../src/helpers.ts';
 import type { User } from '../../src/user.ts';
-import auditLog from '../audit.ts';
+import { auditLog } from '../audit.ts';
 import type { Database } from '../db.ts';
 import { loadSuml } from '../loader.ts';
 import { registerLocaleFont } from '../localeFont.ts';

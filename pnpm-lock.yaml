@@ -215,13 +215,16 @@ importers:
       zh_cn_zh_tw:
         specifier: ^1.0.7
         version: 1.0.7
+      zlib:
+        specifier: ^1.0.5
+        version: 1.0.5
     devDependencies:
       '@babel/eslint-parser':
         specifier: ^7.24.5
-        version: 7.25.1(@babel/core@7.25.2)(eslint@9.13.0(jiti@2.4.0))
+        version: 7.25.1(@babel/core@7.26.0)(eslint@9.13.0(jiti@2.4.0))
       '@babel/plugin-syntax-import-assertions':
         specifier: ^7.24.1
-        version: 7.25.6(@babel/core@7.25.2)
+        version: 7.25.6(@babel/core@7.26.0)
       '@fortawesome/fontawesome-pro':
         specifier: git+ssh://git@gitlab.com:Avris/FontAwesomePro.git
         version: git+https://git@gitlab.com:Avris/FontAwesomePro.git#f00db606f659dca78b143b7bcab5671b2cb459a8
@@ -8580,6 +8583,10 @@ packages:
     resolution: {integrity: sha512-zK7YHHz4ZXpW89AHXUPbQVGKI7uvkd3hzusTdotCg1UxyaVtg0zFJSTfW/Dq5f7OBBVnq6cZIaC8Ti4hb6dtCA==}
     engines: {node: '>= 14'}
 
+  zlib@1.0.5:
+    resolution: {integrity: sha512-40fpE2II+Cd3k8HWTWONfeKE2jL+P42iWJ1zzps5W51qcTsOUKM5Q5m2PFb0CLxlmFAaUuUdJGc3OfZy947v0w==}
+    engines: {node: '>=0.2.0'}
+
   zod@3.23.8:
     resolution: {integrity: sha512-XBx9AXhXktjUqnepgTiE5flcKIYWi/rme0Eaj+5Y0lftuGBq+jyRu/md4WnuxqgP1ubdpNCsYEYPxrzVHD8d6g==}
 
@@ -9234,9 +9241,9 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@babel/eslint-parser@7.25.1(@babel/core@7.25.2)(eslint@9.13.0(jiti@2.4.0))':
+  '@babel/eslint-parser@7.25.1(@babel/core@7.26.0)(eslint@9.13.0(jiti@2.4.0))':
     dependencies:
-      '@babel/core': 7.25.2
+      '@babel/core': 7.26.0
       '@nicolo-ribaudo/eslint-scope-5-internals': 5.1.1-v1
       eslint: 9.13.0(jiti@2.4.0)
       eslint-visitor-keys: 2.1.0
@@ -9536,11 +9543,6 @@ snapshots:
   '@babel/plugin-syntax-export-namespace-from@7.8.3(@babel/core@7.26.0)':
     dependencies:
       '@babel/core': 7.26.0
-      '@babel/helper-plugin-utils': 7.24.8
-
-  '@babel/plugin-syntax-import-assertions@7.25.6(@babel/core@7.25.2)':
-    dependencies:
-      '@babel/core': 7.25.2
       '@babel/helper-plugin-utils': 7.24.8
 
   '@babel/plugin-syntax-import-assertions@7.25.6(@babel/core@7.26.0)':
@@ -18702,5 +18704,7 @@ snapshots:
       archiver-utils: 5.0.2
       compress-commons: 6.0.2
       readable-stream: 4.5.2
+
+  zlib@1.0.5: {}
 
   zod@3.23.8: {}
