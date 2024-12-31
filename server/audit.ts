@@ -66,7 +66,7 @@ export const auditLog = async (
 
     try {
         const compressedPayload = payload
-            ? await gzip(Buffer.from(JSON.stringify(payload)))
+            ? await gzip(Buffer.from(JSON.stringify(payload))as Uint8Array)
             : null;
 
         const user = req.user || req.rawUser || { id: null, username: null };

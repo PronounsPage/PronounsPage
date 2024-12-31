@@ -64,7 +64,7 @@ async function migrate(): Promise<void> {
 
         for (const entry of entries) {
             const compressedPayload = entry.payload
-                ? await gzip(Buffer.from(entry.payload))
+                ? await gzip(Buffer.from(entry.payload) as Uint8Array)
                 : null;
 
             try {
