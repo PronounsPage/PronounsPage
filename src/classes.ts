@@ -91,9 +91,9 @@ export class Example {
 
                 : pronoun.config.pronunciation?.ipa && morpheme
                     ? morpheme.split('').map((c) => [' ', ',', '.', ':', ';', '–', '-'].includes(c)
-                            ? c
-                            : `/${c}/`)
-                            .join('')
+                        ? c
+                        : `/${c}/`)
+                        .join('')
                     : morpheme
             ;
         };
@@ -237,8 +237,8 @@ export class Source implements Entry {
         this.year = year;
         this.fragments = fragments
             ? fragments.replace(/\|/g, '\n').replace(/\\@/g, '###')
-                    .split('@')
-                    .map((x) => x.replace(/###/g, '@'))
+                .split('@')
+                .map((x) => x.replace(/###/g, '@'))
             : [];
         this.comment = comment;
         this.link = link;

@@ -71,11 +71,11 @@ export default {
                 data: {
                     labels: this.isMultiDataset(this.data)
                         ? Array.from(Object.values(this.data).reduce((carry, item) => {
-                                for (const key in item) {
-                                    carry.add(key);
-                                }
-                                return carry;
-                            }, new Set()))
+                            for (const key in item) {
+                                carry.add(key);
+                            }
+                            return carry;
+                        }, new Set()))
                         : Object.keys(this.data),
                     datasets: this.isMultiDataset(this.data)
                         ? Object.entries(this.data).map(([key, data]) => this.buildDataset(data, key, COLOURS[colourIndex++ % COLOURS.length]))

@@ -227,9 +227,9 @@ const applyTemplate = (
             } else {
                 return context === 'html'
                     ? Object.keys(value).map((s) => `<li><strong>${s}:</strong> ${value[s]}</li>`)
-                            .join('')
+                        .join('')
                     : Object.keys(value).map((s) => ` - ${s}: ${value[s]}`)
-                            .join('\n');
+                        .join('\n');
             }
         }
         if (key.startsWith('nl2br:')) {
