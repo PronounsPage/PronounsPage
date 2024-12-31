@@ -44,6 +44,8 @@ async function migrate(): Promise<void> {
     const { count } = await oldDb.get(SQL`SELECT COUNT(*) as count FROM audit_log`);
     let processed = 0;
 
+    const startedAt = new Date();
+
     while (true) {
         const entries = await oldDb.all(SQL`
             SELECT *
@@ -52,7 +54,9 @@ async function migrate(): Promise<void> {
             LIMIT 10000
         `);
 
-        console.log(`[${processed}/${count} (${100 * Math.round(processed / count * 1000) / 1000}%)] Processing ${entries.length} entries…`);
+        const progress = Math.round(processed / count * 1000) / 1000;
+        const elapsedMinutes = Math.round((new Date().getTime() - startedAt.getTime()) / 1000 / 60 * 100) / 100;
+        console.log(`[Done: ${processed}/${count} (${100 * progress}%)] [Elapsed: ${elapsedMinutes} min] Processing ${entries.length} entries…`);
 
         if (entries.length === 0) {
             break;
