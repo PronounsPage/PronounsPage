@@ -14,8 +14,20 @@
                 <p><Share :title="$t('nouns.dukajNouns.header')" /></p>
             </div>
             <figure>
-                <img src="/img-local/flags/dukaizmy.png" :alt="$t('nouns.dukajNouns.flag.alt')">
+                <img src="/img-local/flags/dukatywy.svg" :alt="$t('nouns.dukajNouns.flag.alt')">
                 <figcaption><T>nouns.dukajNouns.flag.caption</T></figcaption>
+
+                <details class="small mt-3">
+                    <summary>
+                        <Icon v="user-friends" />
+                        Autorstwo
+                    </summary>
+                    <ul>
+                        <li>Projekt: <nuxt-link to="/@andrea">@andrea</nuxt-link></li>
+                        <li>Oryginalny projekt: <nuxt-link to="/@ausir">@ausir</nuxt-link></li>
+                        <li>Flaga osób niebinarych <a href="https://commons.wikimedia.org/wiki/File:Nonbinary_flag.svg" target="_blank" rel="noopener">Kye Rowan</a> (public domain)</li>
+                    </ul>
+                </details>
             </figure>
         </div>
 

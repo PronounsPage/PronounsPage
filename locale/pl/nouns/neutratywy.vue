@@ -14,8 +14,23 @@
                 <p><Share :title="$t('nouns.neuterNouns.header')" /></p>
             </div>
             <figure>
-                <img src="/img-local/flags/łoś.jpg" :alt="$t('nouns.neuterNouns.flag.alt')">
+                <img src="/img-local/flags/neutratywy.svg" :alt="$t('nouns.neuterNouns.flag.alt')">
                 <figcaption><T>nouns.neuterNouns.flag.caption</T></figcaption>
+
+                <details class="small mt-3">
+                    <summary>
+                        <Icon v="user-friends" />
+                        Autorstwo
+                    </summary>
+                    <ul>
+                        <li>Oryginalny projekt: <nuxt-link to="/@ausir">@ausir</nuxt-link></li>
+                        <li>Pomysł redesignu: <nuxt-link to="/@Śreżoga">@Śreżoga</nuxt-link></li>
+                        <li>Realizacja redesignu: <nuxt-link to="/@andrea">@andrea</nuxt-link></li>
+                        <li>Flaga osób niebinarych <a href="https://commons.wikimedia.org/wiki/File:Nonbinary_flag.svg" target="_blank" rel="noopener">Kye Rowan</a> (public domain)</li>
+                        <li>Wektor łosia: <a href="https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Ontario,_Canada.svg" target="_blank" rel="noopener">Herb Ontario</a> (public domain)</li>
+                        <li>Wektor łoma: <a href=https://www.vecteezy.com/free-vector/crowbar target="_blank" rel="noopener">Vecteezy</a></li>
+                    </ul>
+                </details>
             </figure>
         </div>
 
