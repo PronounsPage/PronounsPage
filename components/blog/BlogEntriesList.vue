@@ -2,8 +2,7 @@
 import Columnist from 'avris-columnist';
 import type { RouteLocationRaw } from 'vue-router';
 
-import useConfig from '../composables/useConfig.ts';
-
+import useConfig from '~/composables/useConfig.ts';
 import type { Post } from '~/server/blog.ts';
 
 const props = defineProps<{
