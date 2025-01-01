@@ -26,5 +26,6 @@ export default defineEventHandler(async (event) => {
         rulesSources: md.render(await fs.readFile(`${dir}/rules-sources.md`, 'utf-8')),
         timesheets: md.render(await fs.readFile(`${dir}/timesheets.md`, 'utf-8')),
         expenses: md.render(await fs.readFile(`${dir}/expenses.md`, 'utf-8')),
+        blog: md.render(await fs.readFile(`${dir}/blog.md`, 'utf-8')),
     };
 });

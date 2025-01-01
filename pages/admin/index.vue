@@ -264,6 +264,14 @@ const impersonate = async (email: string) => {
                         ]"
                     />
                     <AdminDashboardCard
+                        v-if="config.links.enabled && config.links.blog"
+                        :base-url="url"
+                        icon="pen-nib"
+                        header="Blog"
+                    >
+                        <nuxt-link :to="{ name: 'admin-blog-editor' }" class="btn btn-sm btn-secondary text-white">Editor</nuxt-link>
+                    </AdminDashboardCard>
+                    <AdminDashboardCard
                         v-if="stats && $isGranted('translations', locale) && (stats.locales[locale].translations.missing > 0 || stats.locales[locale].translations.awaitingApproval > 0) || stats && $isGranted('code', locale) && stats.locales[locale].translations.awaitingMerge > 0"
                         v-show="!filterAttention || stats.locales[locale].translations.missing || stats.locales[locale].translations.awaitingApproval || stats?.locales[locale].translations.awaitingMerge"
                         :base-url="url"

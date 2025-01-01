@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import Columnist from 'avris-columnist';
 
-import type { Post } from '~/server/blog.ts';
+import type { Post } from '~/src/blog/metadata.ts';
 
 const props = defineProps<{
     posts: string[] | Post[];
