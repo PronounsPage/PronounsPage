@@ -2,7 +2,7 @@
     <span
         v-if="v && svgs[v as string] !== undefined"
         v-html="svgs[v as string]"
-    />
+    ></span>
     <img
         v-else-if="iconSource"
         :src="iconSource"
@@ -17,11 +17,12 @@
 <script lang="ts">
 import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
+
 import BlueSky from '~/public/img/bluesky.svg';
 
-const svgDataToHtml = (svgDataString: string): string => decodeURI(svgDataString).replace(/^.*<svg /, '<svg class="icon" ')
+const svgDataToHtml = (svgDataString: string): string => decodeURI(svgDataString).replace(/^.*<svg /, '<svg class="icon" ');
 
-const buildQueue = (v: string | (string | undefined)[] | null): { value: string; fallbacks: string[], svgs: Record<string, any> } => {
+const buildQueue = (v: string | (string | undefined)[] | null): { value: string; fallbacks: string[]; svgs: Record<string, any> } => {
     const rawValues = Array.isArray(v) ? v : [v];
     let values = rawValues.filter((x) => !!x) as string[];
 
@@ -33,8 +34,8 @@ const buildQueue = (v: string | (string | undefined)[] | null): { value: string;
         value: values.shift()!,
         fallbacks: values,
         svgs: {
-            'bluesky': svgDataToHtml(BlueSky),
-        }
+            bluesky: svgDataToHtml(BlueSky),
+        },
     };
 };
 
