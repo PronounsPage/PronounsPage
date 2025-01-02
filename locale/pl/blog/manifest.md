@@ -5,7 +5,7 @@
 ![Logo naszego kolektywu z wpisaną uniesioną pięścią, na tle rozmytej flagi osób niebinarnych](/img/pl/blog/manifest-logo.png)
 
 <section>
-    <a href="/docs-local/Manifest Niebinarnej Polszczyzny.pdf" target="_blank" class="btn btn-outline-primary d-block-force">
+    <a href="/docs/pl/Manifest Niebinarnej Polszczyzny.pdf" target="_blank" class="btn btn-outline-primary d-block-force">
         <span class="fal fa-file-pdf"></span>
         Wersja do ściągnięcia
     </a>

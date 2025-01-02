@@ -40,7 +40,6 @@ switch:
 	rm -rf cache
 	rm -rf .nuxt/cache
 	ln -sfn ./locale/${LANG} ./data
-	ln -sfn ../locale/${LANG}/docs ./public/docs-local
 
 migrate:
 	pnpm run-file server/migrate.ts

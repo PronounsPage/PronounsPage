@@ -219,11 +219,15 @@ export default defineNuxtConfig({
                 nitroConfig.publicAssets = [];
             }
             const codes = ['_', ...localeDescriptions.map((localeDescription) => localeDescription.code)];
-            nitroConfig.publicAssets.push(...await Promise.all(codes.map(async (code) => ({
+            nitroConfig.publicAssets.push(...(await Promise.all(codes.map(async (code) => [{
+                baseURL: `/docs/${code}`,
+                dir: await resolvePath(`~/locale/${code}/docs`),
+                maxAge: 0,
+            }, {
                 baseURL: `/img/${code}`,
                 dir: await resolvePath(`~/locale/${code}/img`),
                 maxAge: 0,
-            }))));
+            }]))).flat());
         },
     },
     eslint: {

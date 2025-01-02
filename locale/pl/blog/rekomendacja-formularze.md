@@ -170,6 +170,6 @@ może to pomóc osobom respondenckim zapoznać się z tematem.
 <div class="alert alert-info">
     <span class="fal fa-info-circle"></span>
     Polecamy również
-    <a href="/docs-local/Praca Magisterska Magdalena Daniec.pdf" target="_blank" rel="noopener">pracę dyplomową Magdaleny Daniec</a>
+    <a href="/docs/pl/Praca Magisterska Magdalena Daniec.pdf" target="_blank" rel="noopener">pracę dyplomową Magdaleny Daniec</a>
     na ten temat.
 </div>

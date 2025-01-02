@@ -6,13 +6,13 @@ A presentation prepared by Andrea for workshops with employees of a large tech c
 (click on the image to open).
 
 <p>
-    <a href="/docs-local/Inclusive language.pdf" target="_blank">
+    <a href="/docs/en/Inclusive language.pdf" target="_blank">
         <img src="/img/en/blog/inclusive-language.png" class="hero" alt="First slide, click to download">
     </a>
 </p>
 
 <p>
-    <a href="/docs-local/Inclusive language.pdf" target="_blank" class="btn btn-primary d-block-force">
+    <a href="/docs/en/Inclusive language.pdf" target="_blank" class="btn btn-primary d-block-force">
         <span class="fal fa-file-pdf"></span>
         Slides
     </a>
