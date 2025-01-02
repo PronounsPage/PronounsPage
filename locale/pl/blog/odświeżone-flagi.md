@@ -40,7 +40,7 @@ Oto i nowe flagi!
 
 <div class="row">
     <div class="col-12 col-lg-4">
-        <h4>Neutratywy i rodzaj neutralny</h4>
+        <h5>Neutratywy i rodzaj neutralny</h5>
         <figure class="mb-0">
             <img src="/img-local/flags/neutratywy.svg" alt="Flaga osób niebinarnych z naniesionym łosiem trzymającym łom." class="mb-3 shadow">
             <figcaption>
@@ -65,7 +65,7 @@ Oto i nowe flagi!
         </div>
     </div>
     <div class="col-12 col-lg-4">
-        <h4>Dukatywy i dukaizmy</h4>
+        <h5>Dukatywy i dukaizmy</h5>
         <figure class="mb-0">
             <img src="/img-local/flags/dukatywy.svg" alt="Flaga osób niebinarnych z naniesionym duszkiem krzyczącym „-łu”." class="mb-3 shadow">
             <figcaption>
@@ -87,7 +87,7 @@ Oto i nowe flagi!
         </div>
     </div>
     <div class="col-12 col-lg-4">
-        <h4>Iksatywy</h4>
+        <h5>Iksatywy</h5>
         <figure class="mb-0">
             <img src="/img-local/flags/iksatywy.svg" alt="Flaga osób niebinarnych z naniesioną literą „x”." class="mb-3 shadow">
         </figure>
