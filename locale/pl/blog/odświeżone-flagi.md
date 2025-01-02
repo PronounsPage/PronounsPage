@@ -40,63 +40,63 @@ Oto i nowe flagi!
 
 <div class="row">
     <div class="col-12 col-lg-4">
-        <figure>
+        <figure class="mb-0">
             <img src="/img-local/flags/neutratywy.svg" alt="Flaga osób niebinarnych z naniesionym łosiem trzymającym łom." class="mb-3 shadow">
             <figcaption>
                 <p>
                     Ze względu na końcówki „-łom”, „-łoś” i „-ło”, flaga rodzaju neutralnego i neutratywów przedstawia łosia z łomem.
                 </p>
             </figcaption>
-            <div class="small">
-                <p>
-                    <span class="fal fa-user-friends"></span>
-                    Autorstwo:
-                </p>
-                <ul>
-                    <li>Oryginalny projekt: <a href="/@ausir">@ausir</a></li>
-                    <li>Pomysł redesignu: <a href="/@Śreżoga">@Śreżoga</a></li>
-                    <li>Realizacja redesignu: <a href="/@andrea">@andrea</a></li>
-                    <li>Flaga osób niebinarych <a href="https://commons.wikimedia.org/wiki/File:Nonbinary_flag.svg" target="_blank" rel="noopener">Kye Rowan</a> (public domain)</li>
-                    <li>Wektor łosia: <a href="https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Ontario,_Canada.svg" target="_blank" rel="noopener">Herb Ontario</a> (public domain)</li>
-                    <li>Wektor łoma: <a href=https://www.vecteezy.com/free-vector/crowbar target="_blank" rel="noopener">Vecteezy</a></li>
-                </ul>
-            </div>
         </figure>
+        <div class="small px-3 py-0">
+            <p class="mb-2">
+                <span class="fal fa-user-friends"></span>
+                Autorstwo:
+            </p>
+            <ul>
+                <li>Oryginalny projekt: <a href="/@ausir">@ausir</a></li>
+                <li>Pomysł redesignu: <a href="/@Śreżoga">@Śreżoga</a></li>
+                <li>Realizacja redesignu: <a href="/@andrea">@andrea</a></li>
+                <li>Flaga osób niebinarych <a href="https://commons.wikimedia.org/wiki/File:Nonbinary_flag.svg" target="_blank" rel="noopener">Kye Rowan</a> (public domain)</li>
+                <li>Wektor łosia: <a href="https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Ontario,_Canada.svg" target="_blank" rel="noopener">Herb Ontario</a> (public domain)</li>
+                <li>Wektor łoma: <a href="https://www.vecteezy.com/free-vector/crowbar" target="_blank" rel="noopener">Vecteezy</a></li>
+            </ul>
+        </div>
     </div>
     <div class="col-12 col-lg-4">
-        <figure>
+        <figure class="mb-0">
             <img src="/img-local/flags/dukatywy.svg" alt="Flaga osób niebinarnych z naniesionym duszkiem krzyczącym „-łu”." class="mb-3 shadow">
             <figcaption>
                 <p>
                     Ze względu na końcówki „-łum”, „-łuś” i „-łu”, flaga dukazimów i dukatywów przedstawia duszka krzyczącego „łu!”.
                 </p>
             </figcaption>
-            <div class="small">
-                <p>
-                    <span class="fal fa-user-friends"></span>
-                    Autorstwo:
-                </p>
-                <ul>
-                    <li>Oryginalny projekt: <a href="/@ausir">@ausir</a></li>
-                    <li>Projekt: <a href="/@andrea">@andrea</a></li>
-                    <li>Flaga osób niebinarych <a href="https://commons.wikimedia.org/wiki/File:Nonbinary_flag.svg" target="_blank" rel="noopener">Kye Rowan</a> (public domain)</li>
-                </ul>
-            </div>
         </figure>
+        <div class="small px-3 py-0">
+            <p class="mb-2">
+                <span class="fal fa-user-friends"></span>
+                Autorstwo:
+            </p>
+            <ul>
+                <li>Oryginalny projekt: <a href="/@ausir">@ausir</a></li>
+                <li>Projekt: <a href="/@andrea">@andrea</a></li>
+                <li>Flaga osób niebinarych <a href="https://commons.wikimedia.org/wiki/File:Nonbinary_flag.svg" target="_blank" rel="noopener">Kye Rowan</a> (public domain)</li>
+            </ul>
+        </div>
     </div>
     <div class="col-12 col-lg-4">
-        <figure>
+        <figure class="mb-0">
             <img src="/img-local/flags/iksatywy.svg" alt="Flaga osób niebinarnych z naniesioną literą „x”." class="mb-3 shadow">
-            <div class="small">
-                <p>
-                    <span class="fal fa-user-friends"></span>
-                    Autorstwo:
-                </p>
-                <ul>
-                    <li>Projekt: <a href="/@andrea">@andrea</a></li>
-                    <li>Flaga osób niebinarych <a href="https://commons.wikimedia.org/wiki/File:Nonbinary_flag.svg" target="_blank" rel="noopener">Kye Rowan</a> (public domain)</li>
-                </ul>
-            </div>
         </figure>
+        <div class="small px-3 py-0">
+            <p class="mb-2">
+                <span class="fal fa-user-friends"></span>
+                Autorstwo:
+            </p>
+            <ul>
+                <li>Projekt: <a href="/@andrea">@andrea</a></li>
+                <li>Flaga osób niebinarych <a href="https://commons.wikimedia.org/wiki/File:Nonbinary_flag.svg" target="_blank" rel="noopener">Kye Rowan</a> (public domain)</li>
+            </ul>
+        </div>
     </div>
 </div>
