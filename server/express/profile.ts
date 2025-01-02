@@ -1,5 +1,5 @@
 import fs from 'fs';
-import zlib from 'zlib';
+import zlib from 'node:zlib';
 
 import { S3, NoSuchKey } from '@aws-sdk/client-s3';
 import * as Sentry from '@sentry/node';

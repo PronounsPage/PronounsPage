@@ -83,8 +83,7 @@
         "uuid": "^8.3.2",
         "vue3-lazy-hydration": "^1.2.1",
         "vuedraggable": "^4.1.0",
-        "zh_cn_zh_tw": "^1.0.7",
-        "zlib": "^1.0.5"
+        "zh_cn_zh_tw": "^1.0.7"
     },
     "devDependencies": {
         "@babel/eslint-parser": "^7.24.5",
