@@ -2,7 +2,7 @@
 
 <small>2024-11-13 | [@Tess](/@Tess)</small>
 
-![Zdjęcie slajdu prezentacji z tekstem: Związki partnerskie – założenia ustawy o rejestrowanych związkach partnerskich i ustawy wprowadzającej](/img-local/blog/kprm-2-5.jpg)
+![Zdjęcie slajdu prezentacji z tekstem: Związki partnerskie – założenia ustawy o rejestrowanych związkach partnerskich i ustawy wprowadzającej](/img/pl/blog/kprm-2-5.jpg)
 
 _Rządowe konsultacje projektu ustawy o związkach partnerskich trwają do 15 listopada 2024 roku. Zgłaszanie uwag jest możliwe poprzez opcję „[wyślij komentarz do projektu](https://legislacja.rcl.gov.pl/projekt/12390651/komentarz)” na portalu Rządowego Procesu Legislacyjnego lub mejlowo, pod adresem [konsultacje.zwiazki@kprm.gov.pl](mailto:konsultacje.zwiazki@kprm.gov.pl). Poniżej publikujemy stanowisko przesłane przez Kolektyw „Rada Języka Neutralnego”. Wszystkie osoby, które nie wysłały jeszcze uwag, zachęcamy do przesyłania opinii – możecie skopiować nasze stanowisko lub na jego podstawie zredagować własne._
 

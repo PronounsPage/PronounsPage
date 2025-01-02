@@ -2,7 +2,7 @@
 
 <small>2022-09-05 | [@andrea](/@andrea)</small>
 
-![Stetoskop z nałożonymi kolorami flagi osób niebinarnych. https://unsplash.com/photos/yo01Z-9HQAw](/img-local/blog/stethoscope.jpg)
+![Stetoskop z nałożonymi kolorami flagi osób niebinarnych. https://unsplash.com/photos/yo01Z-9HQAw](/img/pl/blog/stethoscope.jpg)
 
 Osoby queerowe zmagają się w codziennym życiu z dyskryminacją i wrogością na wielu płaszczyznach.
 Jak być dla nich dobrą osobą sojuszniczą?

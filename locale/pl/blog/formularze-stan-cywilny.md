@@ -69,4 +69,4 @@ to mamy wtedy okazję to podkreślić, pytając bardziej precyzyjnie: „czy _wy
 
 Poniżej przygotowałom wersję „przed” i „po”. Czyż nie jest teraz bardziej czytelnie, a zarazem bardziej inkluzywnie? 😊
 
-![](/img-local/blog/formularze-stan-cywilny.png)
+![](/img/pl/blog/formularze-stan-cywilny.png)

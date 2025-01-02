@@ -2,7 +2,7 @@
 
 <small>2021-10-16 | [@andrea](/@andrea)</small>
 
-![Screenshot strony głównej konkursu OurSong](/img-local/blog/oursong-400.png)
+![Screenshot strony głównej konkursu OurSong](/img/pl/blog/oursong-400.png)
 
 Język neutralny płciowo to taki, w którym komunikaty nie wykluczają nikogo ze względu na płeć.
 Taki, w którym nie wychodzi się z założenia, że każda osoba słuchająca czy czytająca… jest mężczyzną.

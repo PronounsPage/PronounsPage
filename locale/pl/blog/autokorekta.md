@@ -40,7 +40,7 @@ please check out the website [zaimki.pl](https://zaimki.pl) and don’t hesitate
 
 {/details}
 
-<p class="text-center"><img src="/img-local/blog/autokorekta.png" class="hero border" alt="Google Docs zaznaczający rzekome „błędy” w zdaniu „Czy sprawdziłoś już to, o co Cię prosiłom?”"></p>
+<p class="text-center"><img src="/img/pl/blog/autokorekta.png" class="hero border" alt="Google Docs zaznaczający rzekome „błędy” w zdaniu „Czy sprawdziłoś już to, o co Cię prosiłom?”"></p>
 
 Język polski ma w liczbie pojedynczej trzy normatywne rodzaje gramatyczne: męski, żeński i ~~nijaki~~ [neutralny](/pytania#nijaki).
 Niestety, programy sprawdzające i autokorygujące pisownię zdają się ten fakt zupełnie ignorować,
@@ -134,7 +134,7 @@ Pojawi się okienko „Komentarze dotyczące sugestii”. Zarówno przy „Mój 
 chodzi jedynie o poszerzenie bazy Google’a o neutralne płciowo słowa przy sugerowaniu poprawek w tekście oraz o to,
 by program nie zaznaczał słów z końcówkami dla rodzaju neutralnego w 1. i 2. os czasu przeszłego jako błędu!
 
-![Screenshoty procesu opisanego powyżej](/img-local/blog/spellcheck-google-docs.png)
+![Screenshoty procesu opisanego powyżej](/img/pl/blog/spellcheck-google-docs.png)
 
 ---
 
@@ -148,7 +148,7 @@ W okienku z polskim tłumaczeniem obcego tekstu kliknij na przycisk „Zaproponu
 
 Możesz również kliknąć na „Send feedback” w prawym dolnym rogu, by wpisać wiadomość do ekipy Google Translate.
 
-![Screenshoty procesu opisanego powyżej](/img-local/blog/spellcheck-google-translate.png)
+![Screenshoty procesu opisanego powyżej](/img/pl/blog/spellcheck-google-translate.png)
 
 {/details}
 

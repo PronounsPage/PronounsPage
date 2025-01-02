@@ -2,7 +2,7 @@
 
 <small>2022-04-07 | [@andrea](/@andrea)</small>
 
-![](/img-local/blog/gs-afab.jpg)
+![](/img/pl/blog/gs-afab.jpg)
 
 Krótka odpowiedź brzmi: nie, ale mogą być _nadużywane_ w sposób, który dzieli, wyklucza i wzmaga dysforię.
 
@@ -70,7 +70,7 @@ Co samo w sobie brzmi jak spoko pomysł – grupy marginalizowane zasługują na
 tak aby choć trochę przeciwdziałać wiekom systemowego wykluczenia.
 Ale podzielenie społeczności osób queerowych ze względu na ich AGAB jest… najłagodniej mówiąc, nietrafionym pomysłem.
 
-![](/img-local/blog/gs-afab2.jpg)
+![](/img/pl/blog/gs-afab2.jpg)
 
 Trans mężczyźni nie chcą, by przypominano im, że są AFAB, a już tym bardziej brać udziału w evencie, gdzie ma to być celebrowane.
 Trans kobietom nie podoba się, że ich doświadczenie mizoginii jest wymazywane.

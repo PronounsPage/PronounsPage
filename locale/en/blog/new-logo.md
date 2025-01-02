@@ -10,7 +10,7 @@ came new needs, new ideas, and the talent and skills necessary to make them come
 We needed a more distinctive logo for the project.
 And today we are very proud to present it! Look how awesome it looks! 😍
 
-![The new Pronouns.page logo: two letters “P”, one rotated 180 degrees, styled so that their vertical lines form a slash](/img-local/blog/new-logo.png)
+![The new Pronouns.page logo: two letters “P”, one rotated 180 degrees, styled so that their vertical lines form a slash](/img/en/blog/new-logo.png)
 
 It was designed by [詩央 / Shio](/@shio_o). In a simple yet distinctive shape she managed to combine four important meanings:
 

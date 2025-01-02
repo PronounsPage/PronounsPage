@@ -2,7 +2,7 @@
 
 <small>2022-08-20 | [@andrea](/@andrea)</small>
 
-![Obraz akwarelowy, tłum osób namalowanych na biało-czerwono; wygenerowany przez AI Dall-e](/img-local/blog/dall-e-white-red-people.png)
+![Obraz akwarelowy, tłum osób namalowanych na biało-czerwono; wygenerowany przez AI Dall-e](/img/pl/blog/dall-e-white-red-people.png)
 
 [Osobatywy](/osobatywy) są świetnym sposobem na rzeczownikowe opisanie osoby lub grupy osób bez wskazywania na płeć.
 Użycie [epicenu](https://en.wikipedia.org/wiki/Epicenity) (np. „osoba”)

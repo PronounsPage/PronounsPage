@@ -2,7 +2,7 @@
 
 <small>2024-05-11 | [@T_Vos](/@T_Vos), [@andrea](/@andrea)</small>
 
-![Sekwencja tytułowa filmu: tekst „Avant-Drag! – Radykalne performerki reinterpretują Ateny” na lśniącym tle](/img-local/blog/avant-drag/avant-drag.png)
+![Sekwencja tytułowa filmu: tekst „Avant-Drag! – Radykalne performerki reinterpretują Ateny” na lśniącym tle](/img/pl/blog/avant-drag/avant-drag.png)
 
 <div class="alert alert-warning">
     <span class="fal fa-exclamation-triangle"></span>
@@ -26,7 +26,7 @@ Przyszłość, o którą toczy się walka na ulicach, w mediach społecznościow
 Walka toczona przez, jak to ujęło McMorait: „wiele osób queer, które zdołały być dumne z tego, kim są teraz,
 a nie kim być może potencjalnie mogła być ich praprababka”.
 
-![](/img-local/blog/avant-drag/avant-drag-2-er-libido.png)
+![](/img/pl/blog/avant-drag/avant-drag-2-er-libido.png)
 
 W filmie widzimy undergroundową scenę greckiego dragu. Tę, która często pozostaje niezauważona na arenie międzynarodowej,
 mniej dostępna dla turystów, mniej widoczna na Instagramie, mniej przyjazna algorytmom,
@@ -70,7 +70,7 @@ Nie możemy się zamknąć w małych bańkach – bo jest nas dużo i jesteśmy 
 Nieważne, czy Polska, Grecja czy niderlandzki “pas biblijny”, mamy do czynienia z tą samą obojętnością moralnych autorytetów i władz.
 Na naszych ulicach krzyczymy i protestujemy o uznanie naszych praw. Mamy różne tła, ale nasza walka nas jednoczy.
 
-![](/img-local/blog/avant-drag/avant-drag-5-mcmorait-murder-site.png)
+![](/img/pl/blog/avant-drag/avant-drag-5-mcmorait-murder-site.png)
 
 To walka, z którą osoby tworzące ten dokument zmagają się osobiście.
 McMorait opowiedziało nam o bardzo ciepłym przyjęciu, jakie film otrzymał od społeczności queerowej,
@@ -142,21 +142,21 @@ Dokument możesz zobaczyć podczas [festiwalu DAG w Warszawie](https://mdag.pl/2
 </a>
 
 {gallery={
-    "/img-local/blog/avant-drag/avant-drag-1-kangela.png":               "Kangela",
-    "/img-local/blog/avant-drag/avant-drag-1-kangela-art.png":           "Kangela",
-    "/img-local/blog/avant-drag/avant-drag-2-er-libido.png":             "Er Libido",
-    "/img-local/blog/avant-drag/avant-drag-2-er-libido-mary.png":        "Er libido",
-    "/img-local/blog/avant-drag/avant-drag-3-aurora.png":                "Aurora",
-    "/img-local/blog/avant-drag/avant-drag-3-aurora-flaga.png":          "Aurora",
-    "/img-local/blog/avant-drag/avant-drag-4-parakatyanova.png":         "Parakatyanova",
-    "/img-local/blog/avant-drag/avant-drag-4-parakatyanova-sergay.png":  "Parakatyanova & SerGay", 
-    "/img-local/blog/avant-drag/avant-drag-4-sergay.png":                "SerGay",
-    "/img-local/blog/avant-drag/avant-drag-5-mcmorait.png":              "McMorait",
-    "/img-local/blog/avant-drag/avant-drag-5-mcmorait-murder-site.png":  "McMorait",
-    "/img-local/blog/avant-drag/avant-drag-6-cotsos.png":                "Cotsos",
-    "/img-local/blog/avant-drag/avant-drag-6-cotsos-konstatntinos.png":  "Cotsos",
-    "/img-local/blog/avant-drag/avant-drag-7-lala-kolopi.png":           "Lala Kolopi",
-    "/img-local/blog/avant-drag/avant-drag-8-veronique.png":             "Veronique",
-    "/img-local/blog/avant-drag/avant-drag-interview.png":               "",
+    "/img/pl/blog/avant-drag/avant-drag-1-kangela.png":               "Kangela",
+    "/img/pl/blog/avant-drag/avant-drag-1-kangela-art.png":           "Kangela",
+    "/img/pl/blog/avant-drag/avant-drag-2-er-libido.png":             "Er Libido",
+    "/img/pl/blog/avant-drag/avant-drag-2-er-libido-mary.png":        "Er libido",
+    "/img/pl/blog/avant-drag/avant-drag-3-aurora.png":                "Aurora",
+    "/img/pl/blog/avant-drag/avant-drag-3-aurora-flaga.png":          "Aurora",
+    "/img/pl/blog/avant-drag/avant-drag-4-parakatyanova.png":         "Parakatyanova",
+    "/img/pl/blog/avant-drag/avant-drag-4-parakatyanova-sergay.png":  "Parakatyanova & SerGay", 
+    "/img/pl/blog/avant-drag/avant-drag-4-sergay.png":                "SerGay",
+    "/img/pl/blog/avant-drag/avant-drag-5-mcmorait.png":              "McMorait",
+    "/img/pl/blog/avant-drag/avant-drag-5-mcmorait-murder-site.png":  "McMorait",
+    "/img/pl/blog/avant-drag/avant-drag-6-cotsos.png":                "Cotsos",
+    "/img/pl/blog/avant-drag/avant-drag-6-cotsos-konstatntinos.png":  "Cotsos",
+    "/img/pl/blog/avant-drag/avant-drag-7-lala-kolopi.png":           "Lala Kolopi",
+    "/img/pl/blog/avant-drag/avant-drag-8-veronique.png":             "Veronique",
+    "/img/pl/blog/avant-drag/avant-drag-interview.png":               "",
 }}
 

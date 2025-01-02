@@ -13,7 +13,7 @@ rozwiązania prawne specyficzne dla osób niebinarnych po prostu nie istnieją. 
 to na tej części aktywizmu skupiamy się, tworząc projekt zaimki.pl i działając jako Rada Języka Neutralnego.
 Nasza reprezentacja w popkulturze jest znikoma – więc skoro mało kto wie, że istniejemy, tym bardziej mało kto wie, że możemy zostać rodzicami.
 
-![Zdjęcie przedstawia Tess, osobę autorską linkowanego tekstu. Na zdjęciu widoczna jest uśmiechnięta osoba prowadząca wózek dziecięcy. Wózek jest szary, zajmuje dół kadru. W centrum znajduje się osoba: ubrana w szarą czapkę z kocimi uszkami, oczami i uśmiechniętą mordką, w czarną ramoneskę oraz czarno-czerwoną bluzę z napisem „Witcher”. Na ramieniu ma szarą torbę. W tle widoczne jest drzewo i zielona trawa.](/img-local/blog/tess-wózek.jpg)
+![Zdjęcie przedstawia Tess, osobę autorską linkowanego tekstu. Na zdjęciu widoczna jest uśmiechnięta osoba prowadząca wózek dziecięcy. Wózek jest szary, zajmuje dół kadru. W centrum znajduje się osoba: ubrana w szarą czapkę z kocimi uszkami, oczami i uśmiechniętą mordką, w czarną ramoneskę oraz czarno-czerwoną bluzę z napisem „Witcher”. Na ramieniu ma szarą torbę. W tle widoczne jest drzewo i zielona trawa.](/img/pl/blog/tess-wózek.jpg)
 
 Wpisuję w wyszukiwarkę „niebinarny rodzic” i pierwszym wynikiem… jest mój tekst.
 To „Niebinarne rodzicielstwo, część I. Niebinarna ciąża”. Google podpowiada też związane z tematyką pytania.

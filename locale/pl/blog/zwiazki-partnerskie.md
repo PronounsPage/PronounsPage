@@ -2,7 +2,7 @@
 
 <small>2024-03-20 | [@Tess](/@Tess)</small>
 
-![](/img-local/blog/kprm-konsultacja.png)
+![](/img/pl/blog/kprm-konsultacja.png)
 
 Historyczny moment – spotykamy się na szczeblu ministerialnym w sprawie praw osób queerowych!
 
@@ -46,10 +46,10 @@ Tutaj mały drobiazg: catering był w całości wegetariański, w większości w
 </a>
 
 {gallery={
-    "/img-local/blog/kprm-konsultacje-1.jpg": "! Tess i Ali Kopacz (on/jego) z kolektywu Równoważni_k",
-    "/img-local/blog/kprm-konsultacje-2.jpg": "! Lu Olszewski (ona/jej) z niebinarnosc.pl, Katarzyna Kotula i Tess",
-    "/img-local/blog/kprm-konsultacje-3.jpg": "! Ministra Joanna Knapińska z Rządowego Centrum Legislacji",
-    "/img-local/blog/kprm-konsultacje-4.jpg": "! Przed Kancelarią Prezesa Rady Ministrów",
+    "/img/pl/blog/kprm-konsultacje-1.jpg": "! Tess i Ali Kopacz (on/jego) z kolektywu Równoważni_k",
+    "/img/pl/blog/kprm-konsultacje-2.jpg": "! Lu Olszewski (ona/jej) z niebinarnosc.pl, Katarzyna Kotula i Tess",
+    "/img/pl/blog/kprm-konsultacje-3.jpg": "! Ministra Joanna Knapińska z Rządowego Centrum Legislacji",
+    "/img/pl/blog/kprm-konsultacje-4.jpg": "! Przed Kancelarią Prezesa Rady Ministrów",
 }}
 
 <!--

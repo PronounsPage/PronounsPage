@@ -28,13 +28,13 @@ const xDeclension = new NounDeclension({
 });
 
 const { $translator: translator } = useNuxtApp();
+const config = useConfig();
+
 useSimpleHead({
     title: translator.translate('nouns.xNouns.header'),
-    banner: 'img-local/flags/iksatywy.png',
+    banner: `img/${config.locale}/flags/iksatywy.png`,
     description: translator.translate('nouns.xNouns.info')[0],
 }, translator);
-
-const config = useConfig();
 
 const xNouns = [
     new Noun(config, {
@@ -172,7 +172,7 @@ onMounted(async () => {
                 <p><Share :title="$t('nouns.xNouns.header')" /></p>
             </div>
             <figure>
-                <img src="/img-local/flags/iksatywy.svg" :alt="$t('nouns.xNouns.flag.alt')">
+                <img src="/img/pl/flags/iksatywy.svg" :alt="$t('nouns.xNouns.flag.alt')">
                 <!-- <figcaption><T>nouns.xNouns.flag.caption</T></figcaption> -->
 
                 <details class="small mt-3">

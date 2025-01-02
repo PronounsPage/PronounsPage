@@ -60,13 +60,13 @@ const dukajIDeclension = new NounDeclension({
 });
 
 const { $translator: translator } = useNuxtApp();
+const config = useConfig();
+
 useSimpleHead({
     title: translator.translate('nouns.dukajNouns.header'),
-    banner: 'img-local/flags/dukaizmy.jpg',
+    banner: `img/${config.locale}/flags/dukaizmy.jpg`,
     description: translator.translate('nouns.dukajNouns.info')[0],
 }, translator);
-
-const config = useConfig();
 
 const dukajNouns = [
     new Noun(config, {
@@ -230,7 +230,7 @@ onMounted(async () => {
                 <p><Share :title="$t('nouns.dukajNouns.header')" /></p>
             </div>
             <figure>
-                <img src="/img-local/flags/dukatywy.svg" :alt="$t('nouns.dukajNouns.flag.alt')">
+                <img src="/img/pl/flags/dukatywy.svg" :alt="$t('nouns.dukajNouns.flag.alt')">
                 <figcaption><T>nouns.dukajNouns.flag.caption</T></figcaption>
 
                 <details class="small mt-3">

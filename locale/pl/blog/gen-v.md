@@ -2,7 +2,7 @@
 
 <small>2023-10-31 | [@Tess](/@Tess)</small>
 
-![](/img-local/blog/gen-v-1.png)
+![](/img/pl/blog/gen-v-1.png)
 
 **Osoby niewpisujące się w binarny podział świata na (najczęściej cispłciowych) mężczyzn i kobiety rzadko pojawiają się na ekranie jako postaci pierwszoplanowe. Tym większą niespodzianką sprawił mi spin-off uwielbianego przeze mnie serialu „The Boys", czyli „Gen V".**
 
@@ -18,7 +18,7 @@ Tożsamość płciowa Jordan Li co jakiś czas przywoływana jest w fabule. Jord
 
 W przedstawieniu Jordan urzekł mnie drobny detal – przez cały czas noszą oni naszyjnik, w połowie będący metalowym łańcuchem, a w połowie sznurem pereł, pokazującym dwoistą naturę tej postaci.
 
-![](/img-local/blog/gen-v-2.png)
+![](/img/pl/blog/gen-v-2.png)
 
 Pisząc o Jordan Li po polsku, przyjmuję formę [oni/ich](https://zaimki.pl/oni), która wydaje mi się bardziej trafnym przekładem i która pojawia się w wersji z lektorem. W oryginale Jordan używają [singular they]([https://en.pronouns.page/they/them/themself](https://en.pronouns.page/they/them/themself)), choć zdarza się też [he/him](https://en.pronouns.page/he) czy [she/her]([https://en.pronouns.page/she](https://en.pronouns.page/she)) oraz [unikanie jednoznacznych form]([https://zaimki.pl/unikanie](https://zaimki.pl/unikanie)). To ostatnie sprawia, że trudno określić, czy Jordan korzystają z dowolnych zaimków, czy też ich preferowaną formą jest singular they, a pojedyncze użycia he/him czy she/her to przypadki misgenderowania bądź [automisgenderowania](https://zaimki.pl/blog/samoz%C5%82op%C5%82cenie).
 
@@ -30,7 +30,7 @@ Niestety sporo wypowiedzi Jordan lub o Jordan zawiera informacje o ważnych zwro
 
 **Trigger warning:** W serialu oraz w poniższym tekście pojawia się tematyka transfobii i samobójstwa.
 
-![](/img-local/blog/gen-v-3.png)
+![](/img/pl/blog/gen-v-3.png)
 
 Wydarzenia w serialu śledzimy z perspektywy Marie Moreau. Wychowana w domu dziecka dla osób obdarzonych mocami ma tylko jedną szansę na dobrą przyszłość i jest nią nauka na Uniwersytecie Godolkin. Jej drogi szybko przecinają się z grupką starszych osób studenckich, w tym z Jordan Li. To spotkanie jest szczególnie przykre dla Marie, ponieważ Jordan asystują profesorowi Brinkowi, na którego wykłady Marie chciałaby uczęszczać. Jordan odrzucają jej kandydaturę.
 

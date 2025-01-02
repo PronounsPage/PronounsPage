@@ -2,7 +2,7 @@
 
 <small>2024-08-18 | [@andrea](/@andrea)</small>
 
-![A collage of a bunch of methods mentioned later in the article (list of languages with graphemes, a map, Duolingo's flags, combined flags…)](/img-local/blog/graphical-languages/graphical-languages.png)
+![A collage of a bunch of methods mentioned later in the article (list of languages with graphemes, a map, Duolingo's flags, combined flags…)](/img/en/blog/graphical-languages/graphical-languages.png)
 
 Placing graphical elements next to text labels is a cool design trick – it helps your brain skip a few steps when
 navigating a user interface: instead of reading the label it can immediately know what a button is doing just by glancing at the icon.
@@ -43,7 +43,7 @@ I've created a proof-of-concept for an approach in which we pick a single graphe
 for example `ß` for German, `ñ` for Spanish or `ą` for Polish – and we put it on a background colour that represents the language family –
 like Germanic, Romance or Slavic, respectively.
 
-![Other language versions: ß Deutsch, ñ Español, õ Eesti keel, , ç Français, ny Ladino (Djudezmo), ĳ Nederlands, æ Norsk (Bokmål), ą Polski, ã Português, ă Română, å Svenska, ớ Tiếng Việt, ش العربية (الفصحى), й Русский, ї Українська, の 日本語, 人 中文](/img-local/blog/graphical-languages/graphemes.png)
+![Other language versions: ß Deutsch, ñ Español, õ Eesti keel, , ç Français, ny Ladino (Djudezmo), ĳ Nederlands, æ Norsk (Bokmål), ą Polski, ã Português, ă Română, å Svenska, ớ Tiếng Việt, ش العربية (الفصحى), й Русский, ї Українська, の 日本語, 人 中文](/img/en/blog/graphical-languages/graphemes.png)
 
 This approach is not ideal either. It's still a very arbitrary choice: why not use `ł` for Polish? Should Swedish get `å`, or should Norwegian?
 The English alphabet is quite boring, should we just pick a random Latin letter, or maybe take a risk of not being understood and use historical `þ`?
@@ -62,7 +62,7 @@ while it might help Polish speakers quickly find and click on the dot in the mid
 for users from the US it probably wouldn't be obvious to look around England.
 And where would we even put Esperanto or Toki Pona?
 
-![Map of the world with a bunch of circles representing general locations of languages](/img-local/blog/graphical-languages/map.png)
+![Map of the world with a bunch of circles representing general locations of languages](/img/en/blog/graphical-languages/map.png)
 
 This map is not supposed to be an accurate mapping of languages, the idea was not to draw out where exactly each language is spoken – 
 that's a very difficult thing to do (and also not our job). The map was supposed to be just an extra tool to help with the overwhelm when visiting
@@ -79,7 +79,7 @@ Underneath there's a full list without any extra graphical elements, but now it 
 one can just start typing the name of the language they're looking for
 (either [endonym or exonym](https://en.wikipedia.org/wiki/Endonym_and_exonym)) or its ISO code – and they'll find it right away.
 
-![Screenshot of the language selector: on the top a few suggestions based on browser headers, lower the full list with a filter field](/img-local/blog/graphical-languages/filtering.png)
+![Screenshot of the language selector: on the top a few suggestions based on browser headers, lower the full list with a filter field](/img/en/blog/graphical-languages/filtering.png)
 
 The list isn't perfect either. How do you even sort languages alphabetically if they use different scripts?
 You could use the romanisation of their names, like Wikipedia does, but it's still a bit eurocentric
@@ -91,7 +91,7 @@ For now, we've been treating Latin and non-Latin scripts differently,
 due to the composition and popularity of the languages currently present,
 but that's likely to change with more versions coming.
 
-![Screenshot of wikipedia.org: the languages list is first grouped by number of articles (1,000,000+, 100,000+, etc.), and then sorted by romanisation (eg. Azərbaycanca, Български, 閩南語 / Bân-lâm-gú, বাংলা, Беларуская, Català)](/img-local/blog/graphical-languages/wikipedia.png)
+![Screenshot of wikipedia.org: the languages list is first grouped by number of articles (1,000,000+, 100,000+, etc.), and then sorted by romanisation (eg. Azərbaycanca, Български, 閩南語 / Bân-lâm-gú, বাংলা, Беларуская, Català)](/img/en/blog/graphical-languages/wikipedia.png)
 
 Of course, we're nowhere near Wikipedia. With 18 language versions of Pronouns.page currently published,
 all of that is not a _massive_ problem, people can easily scan the whole list and find what they're looking for.

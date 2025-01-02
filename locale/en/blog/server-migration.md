@@ -2,7 +2,7 @@
 
 <small>2022-08-13 | [@andrea](/@andrea)</small>
 
-![Terminal with `ls -lah /etc/nginx/sites-enabled/` executed on the new server](/img-local/blog/server-migration.png)
+![Terminal with `ls -lah /etc/nginx/sites-enabled/` executed on the new server](/img/en/blog/server-migration.png)
 
 When it comes to [DevOps](https://en.wikipedia.org/wiki/DevOps), I'm just the “dev”.
 I write code, but I'd rather have someone else worry about making sure it keeps running as intended.

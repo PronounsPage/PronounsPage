@@ -2,7 +2,7 @@
 
 <small>2022-06-08 | [@andrea](/@andrea)</small>
 
-![Okładka recenzowanej książki](/img-local/blog/gevisser-różowa-linia.png)
+![Okładka recenzowanej książki](/img/pl/blog/gevisser-różowa-linia.png)
 
 Jeśli mam opisać „Różową linię” jednym słowem, musi to być słowo „perspektywa”.
 Gevisser daje perspektywę.

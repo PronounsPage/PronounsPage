@@ -2,7 +2,7 @@
 
 <small>2022-11-19 | [@andrea](/@andrea)</small>
 
-![Screenshot of headlines of reddit posts, all are quoted right below](/img-local/blog/can-i-be.png)
+![Screenshot of headlines of reddit posts, all are quoted right below](/img/en/blog/can-i-be.png)
 
 I've noticed recently how many posts on some subreddits I follow are basically requests for validation of one's identity. 
 Here's just a few examples from just one of them ([r/Nonbinary](https://reddit.com/r/Nonbinary)):

@@ -2,7 +2,7 @@
 
 <small>2023-01-19 | [@Tess](/@Tess)</small>
 
-![Opis poniżej](/img-local/blog/niebinarne-gwiazdy.png)
+![Opis poniżej](/img/pl/blog/niebinarne-gwiazdy.png)
 
 <p style="margin-top: -.75rem"><small class="text-muted">W nagłówku od lewej: Emma Corrin (Vogue Taiwan, CC Attribution 3.0 Unported), Emma D’Arcy (Gwydion M. Williams, CC Attribution 2.0 Generic) i Bella Ramsey (GabboT, CC Attribution 2.0 Generic); zdjęcia zostały wykadrowane i połączone w jedną grafikę.</small></p>
 

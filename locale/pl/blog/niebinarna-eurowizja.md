@@ -2,7 +2,7 @@
 
 <small>2024-03-06 | [@andrea](/@andrea), [@T_Vos](/@T_Vos)</small>
 
-![](/img-local/blog/eurovision-2024.png)
+![](/img/pl/blog/eurovision-2024.png)
 
 _Content warning: w tekście pojawia się wspomnienie o przemocy seksualnej_
 

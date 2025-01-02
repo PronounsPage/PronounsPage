@@ -2,7 +2,7 @@
 
 <small>2024-11-30 | [@Tess](/@Tess)</small>
 
-![](/img-local/blog/transcember.png)
+![](/img/pl/blog/transcember.png)
 
 <section>
     <a href="https://transcember.net" target="_blank" class="btn btn-lg btn-primary d-block-force">

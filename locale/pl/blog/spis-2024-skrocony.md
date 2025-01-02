@@ -2,7 +2,7 @@
 
 <small>2024-04-15 | [@szymon](/@szymon), [@andrea](/@andrea), [@tess](/@tess)</small>
 
-<img src="/img-local/census/spis-2024.png" class="hero d-none" alt="">
+<img src="/img/pl/census/spis-2024.png" class="hero d-none" alt="">
 
 Ponieważ raporty z kolejnych edycji Niebinarnego Spisu Powszechnego stają się coraz bardziej obszerne,
 w tym roku postanowiłośmy przygotować także skróconą wersję prezentującą skrót najważniejszych wyników.

@@ -2,7 +2,7 @@
 
 <small>2020-12-06 | [@andrea](/@andrea)</small>
 
-![Screenshot of the language menu on the top of this page, with the "+ Add more" button selected](/img-local/blog/new-version.png)
+![Screenshot of the language menu on the top of this page, with the "+ Add more" button selected](/img/en/blog/new-version.png)
 
 So you're interested in helping us extend the platform to your native language? Awesome! 🥰
 

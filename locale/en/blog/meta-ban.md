@@ -2,7 +2,7 @@
 
 <small>2023-03-27 | [@andrea](/@andrea)</small>
 
-![Screenshot of the ban message with text: Links to be removed: pronouns.page. We remove links with: – spam; – Support or praise of terrorism, organised crime, or hate groups; – solicitation of sexual services; – sale of firearms and drugs](/img-local/blog/instagram-ban.png)
+![Screenshot of the ban message with text: Links to be removed: pronouns.page. We remove links with: – spam; – Support or praise of terrorism, organised crime, or hate groups; – solicitation of sexual services; – sale of firearms and drugs](/img/en/blog/instagram-ban.png)
 
 On Sunday, March 26th, we were made aware that Instagram and Facebook started blocking links to pronouns.page and requiring users to remove them from their profile.
 

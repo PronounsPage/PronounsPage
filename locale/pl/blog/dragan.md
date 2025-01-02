@@ -2,7 +2,7 @@
 
 <small>2024-02-13 | Kolektyw RJN & Wojciech Dragan</small>
 
-![](/img-local/blog/dragan-statement.png)
+![](/img/pl/blog/dragan-statement.png)
 
 W tym miejscu znajdował się pierwotnie inny tekst, będący częścią większego sporu.
 Wojciech Dragan zaproponował nam spotkanie, abyśmy spróbowały dojść do porozumienia.

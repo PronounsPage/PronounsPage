@@ -2,7 +2,7 @@
 
 <small>2022-07-12 | [@andrea](/@andrea)</small>
 
-![{border-0}Diagram Venna. Dwa zbiory z częścią wspólną. Jeden podpisany „Język neutralny płciowo – Jak mówić, by nie zakładać, że każda osoba to mężczyzna?”, a w nim np. „szanowni państwo”, „osoby studiujące”. Drugi podpisany „Język niebinarny – Jak zwracać się do osób niebinarnych? Jak wyrażają się osoby niebinarne?” z przykładami: „poszłom”, „zrobiłuś”, „autorze”. W części wspólnej przykłady „zapomniałxm hasła”, „osoba autorska”. Całość należy do największego zbioru podpisanego „Język inkluzywny – Jak mówić, by nie wykluczać?”, a w nim (ale poza dotychczasowymi zbiorami) znajduje się: przekreślone „fala uchodźców”, przekreślone „wiocha” kontra „obciach”, przekreślone „homoseksualizm” kontra „homoseksualność”.](/img-local/blog/podzbiory.png)
+![{border-0}Diagram Venna. Dwa zbiory z częścią wspólną. Jeden podpisany „Język neutralny płciowo – Jak mówić, by nie zakładać, że każda osoba to mężczyzna?”, a w nim np. „szanowni państwo”, „osoby studiujące”. Drugi podpisany „Język niebinarny – Jak zwracać się do osób niebinarnych? Jak wyrażają się osoby niebinarne?” z przykładami: „poszłom”, „zrobiłuś”, „autorze”. W części wspólnej przykłady „zapomniałxm hasła”, „osoba autorska”. Całość należy do największego zbioru podpisanego „Język inkluzywny – Jak mówić, by nie wykluczać?”, a w nim (ale poza dotychczasowymi zbiorami) znajduje się: przekreślone „fala uchodźców”, przekreślone „wiocha” kontra „obciach”, przekreślone „homoseksualizm” kontra „homoseksualność”.](/img/pl/blog/podzbiory.png)
 
 Często słyszymy pojęcia „język inkluzywny”, „język neutralny płciowo” i „język niebinarny” mylone ze sobą i używane naprzemiennie.
 Służymy zatem diagramem wyjaśniającym, o co w tym wszystkim chodzi 😉

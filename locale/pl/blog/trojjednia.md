@@ -2,7 +2,7 @@
 
 <small>2024-04-19 | [@andrea](/@andrea)</small>
 
-![Na drewnianym biurku książka o srebrnej okładce stylizowanej na laptopa, obrócona o 90°, jak zamknięty laptop, pośrodku zamiast loga firmy produkującej – czarny garnitur/płaszcz z trzema rękawami.](/img-local/blog/nieznany-trojjednia.png)
+![Na drewnianym biurku książka o srebrnej okładce stylizowanej na laptopa, obrócona o 90°, jak zamknięty laptop, pośrodku zamiast loga firmy produkującej – czarny garnitur/płaszcz z trzema rękawami.](/img/pl/blog/nieznany-trojjednia.png)
 
 Nie wiem, jak zacząć… Kłębi mi się w głowie wiele nieuczesanych myśli na temat tej książki…
 Okay, może tak: jeśli lubicie Gombrowicza, to zapewne polubicie też autora nieznanego.
