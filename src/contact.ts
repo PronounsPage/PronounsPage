@@ -1,4 +1,16 @@
-export const contact = {
+import type { Config, Link } from '~/locale/config.ts';
+import type { Translator } from '~/src/translator.ts';
+
+interface ContactLink extends Link {
+    group: string;
+    colour: string;
+    avatar?: string | undefined;
+}
+
+type Group = 'all' | 'calendar' | 'polish' | 'shop';
+type GroupedLinks = Partial<Record<Group, Record<string, Link>>>;
+
+export const contact: GroupedLinks = {
     all: {
         discord_community: {
             icon: 'b:discord',
@@ -40,7 +52,7 @@ export const contact = {
     },
 };
 
-export const socialLinks = {
+export const socialLinks: GroupedLinks = {
     all: {
         mastodon: {
             icon: 'mastodon',
@@ -50,7 +62,6 @@ export const socialLinks = {
         },
         bluesky: {
             icon: 'bluesky',
-            iconSet: '',
             url: 'https://bsky.app/profile/pronouns.page',
             headline: 'pronouns.page',
         },
@@ -71,7 +82,6 @@ export const socialLinks = {
         },
         bluesky: {
             icon: 'bluesky',
-            iconSet: '',
             url: 'https://bsky.app/profile/zaimki.pl',
             headline: 'zaimki.pl',
         },
@@ -110,7 +120,6 @@ export const socialLinks = {
         },
         bluesky: {
             icon: 'bluesky',
-            iconSet: '',
             url: 'https://bsky.app/profile/calendar.pronouns.page',
             headline: 'calendar.pronouns.page',
         },
@@ -131,7 +140,7 @@ export const socialLinks = {
     },
 };
 
-export const COLOURS = {
+export const COLOURS: Record<string, string> = {
     mastodon: '#3188d4',
     facebook: '#1877F2',
     linkedin: '#2867B2',
@@ -152,13 +161,13 @@ export const COLOURS = {
     workshops: '#C71585',
 };
 
-const AVATARS = {
+const AVATARS: Partial<Record<Group, string>> = {
     all: 'pronounspage.png',
     polish: 'neutratywy.png',
     calendar: 'calendarqueer.png',
 };
 
-const supportLinks = (translator) => {
+const supportLinks = (translator: Translator): GroupedLinks => {
     return {
         all: {
             bank: {
@@ -182,15 +191,12 @@ const supportLinks = (translator) => {
     };
 };
 
-function* getLink(links, group) {
+function* getLink(links: GroupedLinks, group: Group): Generator<ContactLink> {
     const featureLinks = links[group] || {};
-    for (const key in featureLinks) {
-        if (!featureLinks.hasOwnProperty(key)) {
-            continue;
-        }
-        let avatar = AVATARS[group];
-        if (featureLinks[key].url.startsWith('mailto:')) {
-            avatar = null;
+    for (const [key, link] of Object.entries(featureLinks)) {
+        let avatar: string | undefined = AVATARS[group];
+        if (link.url?.startsWith('mailto:')) {
+            avatar = undefined;
         }
         yield {
             ...featureLinks[key],
@@ -201,7 +207,7 @@ function* getLink(links, group) {
     }
 }
 
-export function* getContactLinks(config, translator) {
+export function* getContactLinks(config: Config, translator: Translator): Generator<ContactLink> {
     if (config.faq.enabled) {
         yield {
             url: `/${config.faq.route}`,
@@ -226,7 +232,7 @@ export function* getContactLinks(config, translator) {
     }
 }
 
-export function* getSocialLinks(config) {
+export function* getSocialLinks(config: Config) {
     yield * getLink(socialLinks, 'all');
     if (config.locale === 'pl') {
         yield * getLink(socialLinks, 'polish');
@@ -237,6 +243,6 @@ export function* getSocialLinks(config) {
     yield * getLink(socialLinks, 'shop');
 }
 
-export function* getSupportLinks(translator) {
+export function* getSupportLinks(translator: Translator) {
     yield * getLink(supportLinks(translator), 'all');
 }

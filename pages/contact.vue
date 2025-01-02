@@ -98,7 +98,7 @@ import { defineComponent } from 'vue';
 
 import useConfig from '../composables/useConfig.ts';
 import useSimpleHead from '../composables/useSimpleHead.ts';
-import { getContactLinks, getSocialLinks } from '../src/contact.js';
+import { getContactLinks, getSocialLinks } from '../src/contact.ts';
 import { groupBy } from '../src/helpers.ts';
 
 export default defineComponent({
@@ -111,14 +111,12 @@ export default defineComponent({
         useSimpleHead({
             title: translator.translate('contact.header'),
         }, translator);
+
+        const config = useConfig();
         return {
-            config: useConfig(),
-        };
-    },
-    data() {
-        return {
+            config,
             links: groupBy(
-                [...getContactLinks(this.config, this.$translator), ...getSocialLinks(this.config)],
+                [...getContactLinks(config, translator), ...getSocialLinks(config)],
                 (l) => l.group,
             ),
         };

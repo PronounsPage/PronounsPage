@@ -108,7 +108,7 @@ import { DateTime } from 'luxon';
 import { useNuxtApp } from 'nuxt/app';
 
 import useSimpleHead from '~/composables/useSimpleHead.ts';
-import { min, max, MONTHS, PERIODS } from '~/src/timesheets.js';
+import { min, max, MONTHS, PERIODS } from '~/src/timesheets.ts';
 
 function* range(start, end) {
     for (let i = start; i <= end; i++) {

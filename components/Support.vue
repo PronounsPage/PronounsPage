@@ -29,7 +29,7 @@
 </template>
 
 <script>
-import { getSupportLinks } from '../src/contact.js';
+import { getSupportLinks } from '../src/contact.ts';
 
 export default {
     data() {

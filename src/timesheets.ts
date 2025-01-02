@@ -26,7 +26,7 @@ export const AREAS = [
     'documentation',
     'community',
     'other',
-];
+] as const;
 
 export const MONTHS = {
     1: 'Jan',
