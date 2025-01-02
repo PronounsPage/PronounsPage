@@ -50,8 +50,8 @@ async function migrate(): Promise<void> {
         const entries = await oldDb.all(SQL`
             SELECT *
             FROM audit_log
-            ORDER BY id DESC
-            LIMIT 10000
+            ORDER BY id ASC
+            LIMIT 1000
         `);
 
         const progress = Math.round(processed / count * 1000) / 1000;
@@ -62,22 +62,31 @@ async function migrate(): Promise<void> {
             break;
         }
 
-        for (const entry of entries) {
-            const compressedPayload = entry.payload
-                ? await gzip(Buffer.from(entry.payload) as Uint8Array)
-                : null;
+        const compressedPayloads = await Promise.all(
+            entries.map((entry) =>
+                entry.payload
+                    ? gzip(Buffer.from(entry.payload) as Uint8Array)
+                    : Promise.resolve(null)
+            )
+        );
 
-            try {
-                await auditDb.get(SQL`INSERT INTO audit_log (id, userId, aboutUserId, username, event, payload) VALUES (
-                    ${entry.id}, ${entry.userId}, ${entry.aboutUserId}, ${entry.username}, ${entry.event}, ${compressedPayload}
-                )`);
-            } catch (error) {
-                // likely unique constraint issue, because we can't be atomic across databases. report and ignore.
-                console.error(error);
-            }
+        const placeholders = entries.map(() => '(?, ?, ?, ?, ?, ?)').join(', ');
+        const values = entries.flatMap((entry, index) => [
+            entry.id,
+            entry.userId,
+            entry.aboutUserId,
+            entry.username,
+            entry.event,
+            compressedPayloads[index],
+        ]);
 
-            await oldDb.get(SQL`DELETE FROM audit_log WHERE id = ${entry.id}`);
-        }
+        await auditDb.run(
+            `INSERT OR IGNORE INTO audit_log (id, userId, aboutUserId, username, event, payload) VALUES ${placeholders}`,
+            values
+        );
+
+        const idsToDelete = entries.map((entry) => entry.id).join('","');
+        await oldDb.run(`DELETE FROM audit_log WHERE id IN ("${idsToDelete}")`);
 
         processed += entries.length;
     }
