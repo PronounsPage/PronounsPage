@@ -4,7 +4,7 @@ import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
 import { handleErrorAsync } from '../../src/helpers.ts';
-import auditLog from '../audit.ts';
+import { auditLog } from '../audit.ts';
 import type { Database } from '../db.ts';
 
 interface NameRow {

@@ -3,7 +3,7 @@ import speakeasy from 'speakeasy';
 
 import { longtimeCookieSetting } from '../../src/cookieSettings.ts';
 import { handleErrorAsync } from '../../src/helpers.ts';
-import auditLog from '../audit.ts';
+import { auditLog } from '../audit.ts';
 import type { Database } from '../db.ts';
 
 import {

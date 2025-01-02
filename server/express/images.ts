@@ -11,7 +11,7 @@ import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
 import { handleErrorAsync } from '../../src/helpers.ts';
-import auditLog from '../audit.ts';
+import { auditLog } from '../audit.ts';
 import { awsConfig, awsParams } from '../aws.ts';
 import { rootDir } from '../paths.ts';
 

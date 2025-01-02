@@ -9,7 +9,7 @@ import type { Aggregate } from '../../locale/config.ts';
 import { groupBy, handleErrorAsync } from '../../src/helpers.ts';
 import { intersection, difference } from '../../src/sets.ts';
 import { buildChart } from '../../src/stats.ts';
-import auditLog from '../audit.ts';
+import { auditLog } from '../audit.ts';
 
 interface CensusRow {
     id: string;

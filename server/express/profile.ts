@@ -1,5 +1,5 @@
 import fs from 'fs';
-import zlib from 'zlib';
+import zlib from 'node:zlib';
 
 import { S3, NoSuchKey } from '@aws-sdk/client-s3';
 import * as Sentry from '@sentry/node';
@@ -29,7 +29,7 @@ import type {
 } from '../../src/profile.ts';
 import { socialProviders } from '../../src/socialProviders.ts';
 import { colours, styles } from '../../src/styling.ts';
-import auditLog from '../audit.ts';
+import { auditLog } from '../audit.ts';
 import avatar from '../avatar.ts';
 import { awsConfig, awsParams } from '../aws.ts';
 import crypto from '../crypto.ts';

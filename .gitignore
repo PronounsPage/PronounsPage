@@ -6,6 +6,8 @@
 /db.sqlite-wal
 /db.sqlite-*
 
+/audit.sqlite
+
 /*.sqlite
 
 /daemonise.json

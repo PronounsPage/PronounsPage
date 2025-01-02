@@ -12,7 +12,7 @@ import allLocales from '../../locale/locales.ts';
 import type { LocaleDescription } from '../../locale/locales.ts';
 import buildLocaleList from '../../src/buildLocaleList.ts';
 import { buildDict, now, shuffle, handleErrorAsync, filterObjectKeys } from '../../src/helpers.ts';
-import auditLog from '../audit.ts';
+import { auditLog, fetchAuditLog } from '../audit.ts';
 import avatar from '../avatar.ts';
 import { archiveBan, liftBan } from '../ban.ts';
 import type { Database } from '../db.ts';
@@ -714,11 +714,7 @@ router.get('/admin/audit-log/:username/:id', handleErrorAsync(async (req, res) =
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
-    return res.json(await req.db.all(SQL`
-        SELECT * FROM audit_log
-        WHERE username = ${req.params.username} OR userId = ${req.params.id} OR aboutUserId = ${req.params.id}
-        ORDER BY id DESC
-    `));
+    return res.json(await fetchAuditLog(req.params.username, req.params.id, req.params.id));
 }));
 
 router.get('/admin/authenticators/:id', handleErrorAsync(async (req, res) => {
