@@ -6,7 +6,7 @@
 
 My queery uwielbiamy nasze flagi, no nie? 😅
 
-Odezwało się do nas ostatnio [@Śreżoga](/@Śreżoga) z propozycją odświeżenia flagi neutratywów i rodzaju neutralnego.
+Odezwało się do nas ostatnio [@Śreżoga](/@Śreżoga) z propozycją odświeżenia flagi [neutratywów i rodzaju neutralnego](/neutratywy).
 Flaga ta przedstawia łosia trzymającego łom – ze względu na końcówki czasowników w [rodzaju neutralnym](/rodzaj-neutralny): „-łom”, „-łoś” i „-ło”.
 Według rozmów z jeno znajomymi, łoś na fladze wygląda „ponuro”, „na trochę zagubionego”, „jakby szedł komuś złożyć nieprzyjemną wizytę” 😅
 Fakt, że ciężko było nam znaleźć odpowiednią grafikę, którą mogłobyśmy użyć.
@@ -40,6 +40,7 @@ Oto i nowe flagi!
 
 <div class="row">
     <div class="col-12 col-lg-4">
+        <h4>Neutratywy i rodzaj neutralny</h4>
         <figure class="mb-0">
             <img src="/img-local/flags/neutratywy.svg" alt="Flaga osób niebinarnych z naniesionym łosiem trzymającym łom." class="mb-3 shadow">
             <figcaption>
@@ -64,6 +65,7 @@ Oto i nowe flagi!
         </div>
     </div>
     <div class="col-12 col-lg-4">
+        <h4>Dukatywy i dukaizmy</h4>
         <figure class="mb-0">
             <img src="/img-local/flags/dukatywy.svg" alt="Flaga osób niebinarnych z naniesionym duszkiem krzyczącym „-łu”." class="mb-3 shadow">
             <figcaption>
@@ -85,6 +87,7 @@ Oto i nowe flagi!
         </div>
     </div>
     <div class="col-12 col-lg-4">
+        <h4>Iksatywy</h4>
         <figure class="mb-0">
             <img src="/img-local/flags/iksatywy.svg" alt="Flaga osób niebinarnych z naniesioną literą „x”." class="mb-3 shadow">
         </figure>
