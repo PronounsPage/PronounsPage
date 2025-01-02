@@ -12,7 +12,6 @@ import SQL from 'sql-template-strings';
 import buildLocaleList from '../src/buildLocaleList.ts';
 import { longtimeCookieSetting } from '../src/cookieSettings.ts';
 import formatError from '../src/error.ts';
-import { isGrantedForUser } from '../src/helpers.ts';
 import type { User } from '../src/user.ts';
 
 import './globals.ts';
@@ -119,9 +118,7 @@ router.use(async function (req, res, next) {
         const authentication = await useAuthentication(getH3Event(req));
         req.rawUser = authentication.rawUser;
         req.user = authentication.user;
-        req.isGranted = (area: string = '', locale = global.config.locale): boolean => {
-            return !!req.user && isGrantedForUser(req.user, locale, area);
-        };
+        req.isGranted = authentication.isGranted;
         req.locales = buildLocaleList(global.config.locale, global.config.locale === '_');
         req.db = new LazyDatabase();
         req.isUserAllowedToPost = async (): Promise<boolean> => {

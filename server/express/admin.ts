@@ -1,27 +1,20 @@
-import fs from 'fs';
-
 import { Router } from 'express';
-import type { Request } from 'express';
-import markdownit from 'markdown-it';
 import SQL from 'sql-template-strings';
-import Suml from 'suml';
 import { encodeTime, decodeTime, ulid } from 'ulid';
 
-import type { Config } from '../../locale/config.ts';
 import allLocales from '../../locale/locales.ts';
-import type { LocaleDescription } from '../../locale/locales.ts';
-import buildLocaleList from '../../src/buildLocaleList.ts';
 import { buildDict, now, shuffle, handleErrorAsync, filterObjectKeys } from '../../src/helpers.ts';
 import { auditLog, fetchAuditLog } from '../audit.ts';
 import avatar from '../avatar.ts';
 import { archiveBan, liftBan } from '../ban.ts';
 import type { Database } from '../db.ts';
 import mailer from '../mailer.ts';
-import { rootDir } from '../paths.ts';
 
 import { profilesSnapshot } from './profile.ts';
 import { loadCurrentUser } from './user.ts';
 import type { UserRow } from './user.ts';
+
+import type { StatRow } from '~/server/admin.ts';
 
 interface BanProposalRow {
     id: string;
@@ -29,13 +22,6 @@ interface BanProposalRow {
     bannedBy: string;
     bannedTerms: string;
     bannedReason: string;
-}
-
-interface StatRow {
-    id: string;
-    locale: string;
-    users: number;
-    data: string;
 }
 
 interface UserMessageRow {
@@ -171,112 +157,6 @@ router.get('/admin/users', handleErrorAsync(async (req, res) => {
     });
 }));
 
-const fetchStats = async (req: Request): Promise<any> => {
-    const maxId = (await req.db.get<{ maxId: StatRow['id'] | null }>('SELECT MAX(id) AS maxId FROM stats'))!.maxId;
-
-    if (maxId == null) {
-        return {
-            _: {},
-        };
-    }
-
-    const stats: any = {
-        calculatedAt: decodeTime(maxId) / 1000,
-    };
-
-    for (const statsRow of await req.db.all<Pick<StatRow, 'locale' | 'users' | 'data'>>(SQL`SELECT locale, users, data FROM stats WHERE id = ${maxId}`)) {
-        stats[statsRow.locale] = {
-            users: statsRow.users,
-            ...JSON.parse(statsRow.data),
-        };
-    }
-
-    return stats;
-};
-
-router.get('/admin/stats', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted('panel')) {
-        return res.status(401).json({ error: 'Unauthorised' });
-    }
-
-    const stats = await fetchStats(req);
-
-    for (const locale of Object.keys(stats)) {
-        if (locale === '_' || locale === 'calculatedAt') {
-            continue;
-        }
-
-        if (!req.isGranted('panel', locale)) {
-            delete stats[locale];
-        }
-    }
-
-    return res.json(stats);
-}));
-
-interface Stats {
-    calculatedAt: number;
-    overall: LocaleStats;
-    current: Partial<LocaleStats>;
-}
-
-interface LocaleStats {
-    users: number;
-    cards: number;
-    pageViews?: number;
-    visitors?: number;
-    online?: number;
-    visitDuration?: number;
-    uptime?: number;
-    responseTime?: number;
-}
-
-router.get('/admin/stats-public', handleErrorAsync(async (req, res) => {
-    const statsAll = await fetchStats(req);
-
-    const stats: Stats = {
-        calculatedAt: statsAll.calculatedAt,
-        overall: {
-            users: statsAll._.users,
-            cards: 0,
-            pageViews: statsAll._.plausible?.pageviews || 0,
-            visitors: statsAll._.plausible?.visitors || 0,
-            online: statsAll._.plausible?.realTimeVisitors || 0,
-        },
-        current: {},
-    };
-
-    for (const [locale, localeStats] of Object.entries(statsAll) as any) {
-        if (locale === '_' || locale === 'calculatedAt') {
-            continue;
-        }
-
-        stats.overall.cards += localeStats.users;
-        if (locale === global.config.locale) {
-            stats.current = {
-                cards: localeStats.users,
-            };
-        }
-        if (localeStats.plausible) {
-            stats.overall.pageViews += localeStats.plausible.pageviews;
-            stats.overall.visitors += localeStats.plausible.visitors;
-            stats.overall.online += localeStats.plausible.realTimeVisitors;
-            if (locale === global.config.locale) {
-                stats.current.pageViews = localeStats.plausible.pageviews;
-                stats.current.visitors = localeStats.plausible.visitors;
-                stats.current.online = localeStats.plausible.realTimeVisitors;
-                stats.current.visitDuration = localeStats.plausible.visit_duration;
-            }
-        }
-        if (localeStats.heartbeat && locale === global.config.locale) {
-            stats.current.uptime = localeStats.heartbeat.uptime;
-            stats.current.responseTime = localeStats.heartbeat.avgResponseTime;
-        }
-    }
-
-    return res.json(stats);
-}));
-
 router.get('/admin/stats/users-chart/:locale', handleErrorAsync(async (req, res) => {
     if (!req.isGranted('users') && !req.isGranted('community')) {
         return res.status(401).json({ error: 'Unauthorised' });
@@ -305,24 +185,6 @@ router.get('/admin/stats/users-chart/:locale', handleErrorAsync(async (req, res)
     }
 
     return res.json(incrementsChart);
-}));
-
-type LocalDescriptionWithConfig = LocaleDescription & { config?: Config };
-
-router.get('/admin/all-locales', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted('panel')) {
-        return res.status(401).json({ error: 'Unauthorised' });
-    }
-
-    const locales: Record<string, LocalDescriptionWithConfig> = buildLocaleList(global.config.locale, true);
-    for (const locale in locales) {
-        if (!locales.hasOwnProperty(locale)) {
-            continue;
-        }
-        locales[locale].config = new Suml().parse(fs.readFileSync(`./locale/${locale}/config.suml`).toString()) as Config;
-    }
-
-    return res.json(locales);
 }));
 
 const normalise = (s: string): string => s.trim().toLowerCase();
@@ -627,27 +489,6 @@ router.post('/admin/overwrite-sensitive/:username', handleErrorAsync(async (req,
     });
 
     return res.json(req.body.sensitive);
-}));
-
-const md = markdownit({ html: true });
-
-router.get('/admin/moderation', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted('panel')) {
-        return res.status(401).json({ error: 'Unauthorised' });
-    }
-
-    const dir = `${rootDir}/moderation`;
-
-    return res.json({
-        susRegexes: fs.readFileSync(`${dir}/sus.txt`).toString('utf-8')
-            .split('\n')
-            .filter((x) => !!x && !x.startsWith('#')),
-        rulesUsers: md.render(fs.readFileSync(`${dir}/rules-users.md`).toString('utf-8')),
-        rulesTerminology: md.render(fs.readFileSync(`${dir}/rules-terminology.md`).toString('utf-8')),
-        rulesSources: md.render(fs.readFileSync(`${dir}/rules-sources.md`).toString('utf-8')),
-        timesheets: md.render(fs.readFileSync(`${dir}/timesheets.md`).toString('utf-8')),
-        expenses: md.render(fs.readFileSync(`${dir}/expenses.md`).toString('utf-8')),
-    });
 }));
 
 router.post('/admin/set-notification-frequency', handleErrorAsync(async (req, res) => {
