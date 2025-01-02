@@ -44,13 +44,15 @@ const moderationAsyncData = await useFetch('/api/admin/moderation', { pick: ['bl
             </h2>
             <div v-html="moderationAsyncData.data.value?.blog"></div>
 
-            <textarea v-model="content" class="form-control"></textarea>
+            <textarea v-model="content" class="form-control" rows="10"></textarea>
             <template v-if="post">
                 <hr>
                 <BlogEntry class="col-12 col-sm-6 col-md-4" :post details />
             </template>
             <hr>
-            <Spelling v-if="parsed?.content" :text="parsed.content" />
+            <div class="blog-post">
+                <Spelling v-if="parsed?.content" :text="parsed.content" />
+            </div>
         </template>
     </Page>
 </template>
