@@ -1,7 +1,7 @@
 // pnpm run-file server/auditMigration.ts
 
-import { promisify } from 'util';
 import zlib from 'node:zlib';
+import { promisify } from 'util';
 
 import SQL from 'sql-template-strings';
 import * as sqlite from 'sqlite';

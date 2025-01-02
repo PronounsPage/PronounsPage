@@ -1,5 +1,5 @@
-import { promisify } from 'util';
 import zlib from 'node:zlib';
+import { promisify } from 'util';
 
 import * as Sentry from '@sentry/node';
 import SQL from 'sql-template-strings';
