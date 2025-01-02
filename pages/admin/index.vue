@@ -265,6 +265,7 @@ const impersonate = async (email: string) => {
                     />
                     <AdminDashboardCard
                         v-if="config.links.enabled && config.links.blog"
+                        v-show="!filterAttention"
                         :base-url="url"
                         icon="pen-nib"
                         header="Blog"
