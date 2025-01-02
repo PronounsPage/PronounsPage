@@ -87,7 +87,6 @@
             </div>
 
             <section>
-                <Debug :v="transferMethod" />
                 <p>
                     <strong>Transfer method:</strong>
                     <span v-for="(label, value) in transferMethods" class="form-check form-check-inline">
