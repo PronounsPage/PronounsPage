@@ -53,6 +53,8 @@ export const TRANSFER_METHODS = {
 export const PERIODS = {
     '2020-2022': [2020, 1, 2022, 12],
     '2023': [2023, 1, 2023, 12],
-    'previous month': [now.year, now.month, now.year, now.month],
-    'current month': [prevMonth.year, prevMonth.month, prevMonth.year, prevMonth.month],
+    '2024': [2024, 1, 2024, 12],
+    '2025': [2025, 1, 2025, 12],
+    'previous month': [prevMonth.year, prevMonth.month, prevMonth.year, prevMonth.month],
+    'current month': [now.year, now.month, now.year, now.month],
 };

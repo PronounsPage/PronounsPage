@@ -49,7 +49,7 @@ export const socialLinks = {
             headline: '@PronounsPage@tech.lgbt',
         },
         bluesky: {
-            icon: 'bluesky.svg',
+            icon: 'bluesky',
             iconSet: '',
             url: 'https://bsky.app/profile/pronouns.page',
             headline: 'pronouns.page',
@@ -70,7 +70,7 @@ export const socialLinks = {
             headline: '@neutratywy@kolektiva.social',
         },
         bluesky: {
-            icon: 'bluesky.svg',
+            icon: 'bluesky',
             iconSet: '',
             url: 'https://bsky.app/profile/zaimki.pl',
             headline: 'zaimki.pl',
@@ -109,7 +109,7 @@ export const socialLinks = {
             headline: '@QueerCalendar@tech.lgbt',
         },
         bluesky: {
-            icon: 'bluesky.svg',
+            icon: 'bluesky',
             iconSet: '',
             url: 'https://bsky.app/profile/calendar.pronouns.page',
             headline: 'calendar.pronouns.page',

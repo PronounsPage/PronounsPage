@@ -14,8 +14,19 @@
                 <p><Share :title="$t('nouns.xNouns.header')" /></p>
             </div>
             <figure>
-                <img src="/img-local/flags/iksatywy.png" :alt="$t('nouns.xNouns.flag.alt')">
+                <img src="/img-local/flags/iksatywy.svg" :alt="$t('nouns.xNouns.flag.alt')">
                 <!-- <figcaption><T>nouns.xNouns.flag.caption</T></figcaption> -->
+
+                <details class="small mt-3">
+                    <summary>
+                        <Icon v="user-friends" />
+                        Autorstwo
+                    </summary>
+                    <ul>
+                        <li>Projekt: <nuxt-link to="/@andrea">@andrea</nuxt-link></li>
+                        <li>Flaga osób niebinarych <a href="https://commons.wikimedia.org/wiki/File:Nonbinary_flag.svg" target="_blank" rel="noopener">Kye Rowan</a> (public domain)</li>
+                    </ul>
+                </details>
             </figure>
         </div>
 

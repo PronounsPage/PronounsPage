@@ -1,6 +1,10 @@
 <template>
+    <span
+        v-if="v && svgs[v as string] !== undefined"
+        v-html="svgs[v as string]"
+    ></span>
     <img
-        v-if="iconSource"
+        v-else-if="iconSource"
         :src="iconSource"
         :style="`height: ${size}em; width: ${size}em; display: inline;`"
         alt=""
@@ -14,7 +18,11 @@
 import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
 
-const buildQueue = (v: string | (string | undefined)[] | null): { value: string; fallbacks: string[] } => {
+import BlueSky from '~/public/img/bluesky.svg';
+
+const svgDataToHtml = (svgDataString: string): string => decodeURI(svgDataString).replace(/^.*<svg /, '<svg class="icon" ');
+
+const buildQueue = (v: string | (string | undefined)[] | null): { value: string; fallbacks: string[]; svgs: Record<string, any> } => {
     const rawValues = Array.isArray(v) ? v : [v];
     let values = rawValues.filter((x) => !!x) as string[];
 
@@ -25,6 +33,9 @@ const buildQueue = (v: string | (string | undefined)[] | null): { value: string;
     return {
         value: values.shift()!,
         fallbacks: values,
+        svgs: {
+            bluesky: svgDataToHtml(BlueSky),
+        },
     };
 };
 
