@@ -1,6 +1,16 @@
 <script setup lang="ts">
 const config = useConfig();
 
+definePageMeta({
+    name: 'index',
+    translatedPaths: (config) => {
+        if (config.locale === '_') {
+            return [];
+        }
+        return ['/'];
+    },
+});
+
 interface Link {
     icon: string;
     header: string;
@@ -50,6 +60,7 @@ const { data: featuredPosts } = useAsyncData('featured-posts', async () => {
 
 <template>
     <Page>
+        <OAuthError />
         <AdPlaceholder :phkey="['header', null]" />
         <template v-if="$te('home.welcome')">
             <section>
