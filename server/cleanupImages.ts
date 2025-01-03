@@ -6,6 +6,8 @@ import type { ListObjectsV2Output, ObjectIdentifier, _Object } from '@aws-sdk/cl
 import { awsConfig, awsParams } from './aws.ts';
 import dbConnection from './db.ts';
 
+const FRESH_CUTOFF = 6 * 60 * 60 * 1000; // 6 hours
+
 const execute = process.env.EXECUTE === '1';
 
 console.log(execute ? 'WILL REMOVE FILES!' : 'Dry run');
@@ -140,7 +142,7 @@ async function cleanup(): Promise<void> {
         for (const object of objects.Contents) {
             overall++;
 
-            if (object.LastModified!.getTime() > new Date().getTime() - 60 * 60 * 1000) {
+            if (object.LastModified!.getTime() > new Date().getTime() - FRESH_CUTOFF) {
                 fresh++;
                 continue;
             }
@@ -205,7 +207,7 @@ async function cleanup(): Promise<void> {
         for (const object of objects.Contents) {
             overall++;
 
-            if (object.LastModified!.getTime() > new Date().getTime() - 60 * 60 * 1000) {
+            if (object.LastModified!.getTime() > new Date().getTime() - FRESH_CUTOFF) {
                 fresh++;
                 continue;
             }
