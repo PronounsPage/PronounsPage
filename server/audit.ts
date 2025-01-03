@@ -17,7 +17,7 @@ interface Payload {
 }
 
 let connection: sqlite.Database | null = null;
-const connect = async (): Promise<sqlite.Database> => {
+export const connect = async (): Promise<sqlite.Database> => {
     if (!connection) {
         connection = await sqlite.open({
             filename: `${rootDir}/audit.sqlite`,
