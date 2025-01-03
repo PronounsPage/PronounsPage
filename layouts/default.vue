@@ -1,3 +1,132 @@
+<script setup lang="ts">
+import sorter from 'avris-sorter';
+import md5 from 'js-md5';
+import { useCookie } from 'nuxt/app';
+
+import useConfig from '~/composables/useConfig.ts';
+import useDark from '~/composables/useDark.ts';
+import useDialogue from '~/composables/useDialogue.ts';
+import { longtimeCookieSetting } from '~/src/cookieSettings.ts';
+import { LoadScriptError } from '~/src/errors.ts';
+import { useMainStore } from '~/store/index.ts';
+
+// no need to be super secure, just a sign that the page is not public
+const TESTER_PASSWORD_HASH = '82feeb96d60170e714df8fb062301e90';
+
+declare global {
+    interface Window {
+        dataLayer: unknown[];
+    }
+}
+
+const { $translator: translator, $isGranted: isGranted, $locales: locales, $loadScript: loadScript } = useNuxtApp();
+const config = useConfig();
+const runtimeConfig = useRuntimeConfig();
+
+const store = useMainStore();
+
+useDark();
+
+const testerPasswordCookie = useCookie('tester-password', longtimeCookieSetting);
+const testerPassword = ref('');
+
+const requiresLogin = computed((): boolean => {
+    return runtimeConfig.public.env === 'test' ||
+        config.locale !== '_' && !locales[config.locale]?.published;
+});
+const testerPasswordValid = computed((): boolean => {
+    return !!testerPasswordCookie.value && md5(testerPasswordCookie.value) === TESTER_PASSWORD_HASH;
+});
+const checkTesterPassword = (): void => {
+    testerPasswordCookie.value = testerPassword.value;
+};
+
+onMounted(() => {
+    sorter();
+
+    confirmAge();
+
+    loadAds();
+    loadGTM();
+
+    let needsRefresh = false;
+    const bc = new BroadcastChannel('account_switch');
+    bc.onmessage = (ev): void => {
+        if (ev.data !== store.user?.username) {
+            needsRefresh = true;
+            if (document.hasFocus()) {
+                needsRefresh = false;
+                window.location.reload();
+            }
+        }
+    };
+    window.onfocus = (): void => {
+        if (needsRefresh) {
+            needsRefresh = false;
+            window.location.reload();
+        }
+    };
+});
+
+const dialogue = useDialogue();
+const confirmAge = async (): Promise<void> => {
+    if (!translator.has('footer.ageLimit') || localStorage.getItem('ageConfirmed')) {
+        return;
+    }
+
+    await dialogue.alert(translator.translate('footer.ageLimit'));
+
+    localStorage.setItem('ageConfirmed', '1');
+};
+
+const adsEnabled = computed((): boolean => {
+    if (isGranted()) {
+        const adsVisible = parseInt(localStorage.getItem('adsVisible') || '0') === 1;
+        if (!adsVisible) {
+            return false;
+        }
+    }
+
+    return !!config.ads?.enabled && process.env.NODE_ENV !== 'development';
+});
+const loadAds = async (): Promise<void> => {
+    if (!adsEnabled.value) {
+        return;
+    }
+
+    try {
+        await loadScript('publift', 'https://cdn.fuseplatform.net/publift/tags/2/3329/fuse.js');
+        await loadScript('publift-video', 'https://live.primis.tech/live/liveView.php?s=118558&schain=1.0,1!publift.com,[01H9H7XDCTSKKX1ECPR1VWQXQ9],1');
+    } catch (error) {
+        if (error instanceof LoadScriptError) {
+            return;
+        }
+        throw error;
+    }
+};
+const loadGTM = async (): Promise<void> => {
+    if (!adsEnabled.value) {
+        return;
+    }
+
+    try {
+        await loadScript('gtm', 'https://www.googletagmanager.com/gtag/js?id=G-TDJEP12Q3M');
+    } catch (error) {
+        if (error instanceof LoadScriptError) {
+            return;
+        }
+        throw error;
+    }
+
+    window.dataLayer = window.dataLayer || [];
+    function gtag(...args: unknown[]): void {
+        window.dataLayer.push(args);
+    }
+    gtag('js', new Date());
+    gtag('config', 'G-TDJEP12Q3M');
+};
+</script>
+
 <template>
     <div v-if="requiresLogin && !testerPasswordValid" class="body">
         <div class="container">
@@ -31,140 +160,6 @@
         <Lightbox />
     </div>
 </template>
-
-<script lang="ts">
-import sorter from 'avris-sorter';
-import md5 from 'js-md5';
-import { useCookie } from 'nuxt/app';
-import { defineComponent } from 'vue';
-
-import useConfig from '../composables/useConfig.ts';
-import useDark from '../composables/useDark.ts';
-import useDialogue from '../composables/useDialogue.ts';
-import { longtimeCookieSetting } from '../src/cookieSettings.ts';
-import { LoadScriptError } from '../src/errors.ts';
-
-// no need to be super secure, just a sign that the page is not public
-const TESTER_PASSWORD_HASH = '82feeb96d60170e714df8fb062301e90';
-
-declare global {
-    interface Window {
-        dataLayer: unknown[];
-    }
-}
-
-export default defineComponent({
-    setup() {
-        useDark();
-        const testerPasswordCookie = useCookie('tester-password', longtimeCookieSetting);
-        return {
-            config: useConfig(),
-            dialogue: useDialogue(),
-            testerPasswordCookie,
-        };
-    },
-    data(): { testerPassword: string } {
-        return {
-            testerPassword: '',
-        };
-    },
-    computed: {
-        adsEnabled(): boolean {
-            if (this.$isGranted()) {
-                const adsVisible = parseInt(localStorage.getItem('adsVisible') || '0') === 1;
-                if (!adsVisible) {
-                    return false;
-                }
-            }
-
-            return !!this.config.ads?.enabled && process.env.NODE_ENV !== 'development';
-        },
-        requiresLogin(): boolean {
-            return this.$config.public.env === 'test' ||
-                this.config.locale !== '_' && !this.$locales[this.config.locale]?.published;
-        },
-        testerPasswordValid(): boolean {
-            return !!this.testerPasswordCookie && md5(this.testerPasswordCookie) === TESTER_PASSWORD_HASH;
-        },
-    },
-    mounted() {
-        sorter();
-
-        this.confirmAge();
-
-        this.loadAds();
-        this.loadGTM();
-
-        let needsRefresh = false;
-        const bc = new BroadcastChannel('account_switch');
-        bc.onmessage = (ev): void => {
-            if (ev.data !== this.$user()?.username) {
-                needsRefresh = true;
-                if (document.hasFocus()) {
-                    needsRefresh = false;
-                    window.location.reload();
-                }
-            }
-        };
-        window.onfocus = (): void => {
-            if (needsRefresh) {
-                needsRefresh = false;
-                window.location.reload();
-            }
-        };
-    },
-    methods: {
-        async confirmAge(): Promise<void> {
-            if (!this.$te('footer.ageLimit') || localStorage.getItem('ageConfirmed')) {
-                return;
-            }
-
-            await this.dialogue.alert(this.$t('footer.ageLimit'));
-
-            localStorage.setItem('ageConfirmed', '1');
-        },
-        async loadAds(): Promise<void> {
-            if (!this.adsEnabled) {
-                return;
-            }
-
-            try {
-                await this.$loadScript('publift', 'https://cdn.fuseplatform.net/publift/tags/2/3329/fuse.js');
-                await this.$loadScript('publift-video', 'https://live.primis.tech/live/liveView.php?s=118558&schain=1.0,1!publift.com,[01H9H7XDCTSKKX1ECPR1VWQXQ9],1');
-            } catch (error) {
-                if (error instanceof LoadScriptError) {
-                    return;
-                }
-                throw error;
-            }
-        },
-        async loadGTM(): Promise<void> {
-            if (!this.adsEnabled) {
-                return;
-            }
-
-            try {
-                await this.$loadScript('gtm', 'https://www.googletagmanager.com/gtag/js?id=G-TDJEP12Q3M');
-            } catch (error) {
-                if (error instanceof LoadScriptError) {
-                    return;
-                }
-                throw error;
-            }
-
-            window.dataLayer = window.dataLayer || [];
-            function gtag(...args: unknown[]): void {
-                window.dataLayer.push(args);
-            }
-            gtag('js', new Date());
-            gtag('config', 'G-TDJEP12Q3M');
-        },
-        checkTesterPassword(): void {
-            this.testerPasswordCookie = this.testerPassword;
-        },
-    },
-});
-</script>
 
 <style lang="scss">
     @import "assets/variables";
