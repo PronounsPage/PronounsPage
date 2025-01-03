@@ -1,3 +1,11 @@
+<script setup lang="ts">
+import useConfig from '~/composables/useConfig.ts';
+import HomepageRoute from '~/routes/homepage.vue';
+import SelectVersionRoute from '~/routes/select.vue';
+
+const config = useConfig();
+</script>
+
 <template>
     <div>
         <div v-if="$route.query.error" class="container pt-md-4">
@@ -10,20 +18,3 @@
         <SelectVersionRoute v-else />
     </div>
 </template>
-
-<script lang="ts">
-import { defineComponent } from 'vue';
-
-import useConfig from '../composables/useConfig.ts';
-import HomepageRoute from '../routes/homepage.vue';
-import SelectVersionRoute from '../routes/select.vue';
-
-export default defineComponent({
-    components: { HomepageRoute, SelectVersionRoute },
-    setup() {
-        return {
-            config: useConfig(),
-        };
-    },
-});
-</script>

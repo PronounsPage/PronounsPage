@@ -1,3 +1,20 @@
+<script setup lang="ts">
+import { useNuxtApp } from 'nuxt/app';
+
+import useSimpleHead from '~/composables/useSimpleHead.ts';
+import { people } from '~/src/data.ts';
+
+definePageMeta({
+    translatedPaths: (config) => translatedPathByConfigModule(config.people),
+});
+
+const { $translator: translator } = useNuxtApp();
+useSimpleHead({
+    title: translator.translate('people.headerLonger'),
+    description: translator.translate('people.description'),
+}, translator);
+</script>
+
 <template>
     <Page>
         <LinksNav />
@@ -38,45 +55,3 @@
         </ul>
     </Page>
 </template>
-
-<script lang="ts">
-import { useFetch, useNuxtApp } from 'nuxt/app';
-import { defineComponent } from 'vue';
-
-import useConfig from '../composables/useConfig.ts';
-import useSimpleHead from '../composables/useSimpleHead.ts';
-import { SourceLibrary } from '../src/classes.ts';
-import type { SourceRaw } from '../src/classes.ts';
-import { people } from '../src/data.ts';
-
-export default defineComponent({
-    async setup() {
-        definePageMeta({
-            translatedPaths: (config) => translatedPathByConfigModule(config.people),
-        });
-
-        const { $translator: translator } = useNuxtApp();
-        useSimpleHead({
-            title: translator.translate('people.headerLonger'),
-            description: translator.translate('people.description'),
-        }, translator);
-
-        const { data: sources } = await useFetch<SourceRaw[]>('/api/sources');
-
-        return {
-            config: useConfig(),
-            sources: sources.value!,
-        };
-    },
-    data() {
-        return {
-            people,
-        };
-    },
-    computed: {
-        sourceLibrary() {
-            return new SourceLibrary(this.config, this.sources);
-        },
-    },
-});
-</script>

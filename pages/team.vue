@@ -1,3 +1,63 @@
+<script setup lang="ts">
+import { useNuxtApp, useAsyncData } from 'nuxt/app';
+
+import useConfig from '../composables/useConfig.ts';
+import useSimpleHead from '../composables/useSimpleHead.ts';
+import useSpelling from '../composables/useSpelling.ts';
+
+interface Admin {
+    username: string;
+    teamName: string;
+    locale: string;
+    credentials: string[] | null;
+    credentialsLevel: number | null;
+    credentialsName: string | null;
+}
+
+definePageMeta({
+    translatedPaths: (config) => {
+        if (!config.contact.enabled) {
+            return [];
+        }
+        return translatedPathByConfigModule(config.contact.team);
+    },
+});
+
+const { $translator: translator } = useNuxtApp();
+const config = useConfig();
+
+useSimpleHead({
+    title: translator.translate('contact.team.name'),
+    description: translator.translate('contact.team.description'),
+}, translator);
+const { convertName } = useSpelling();
+
+const teamAsyncData = useAsyncData(async () => {
+    const membersByLocaleRaw = await $fetch<Record<string, Admin[]>>('/api/admin/list');
+    const membersByLocale = Object.fromEntries(Object.entries(membersByLocaleRaw).filter(([_, members]) => {
+        return members.length > 0;
+    }));
+
+    const credentials = membersByLocale[config.locale]
+        .filter((member) => member.credentials !== null)
+        .toSorted((a, b) => {
+            if (a.credentialsLevel! > b.credentialsLevel!) {
+                return -1;
+            }
+            if (a.credentialsLevel! < b.credentialsLevel!) {
+                return 1;
+            }
+
+            return Math.random() > 0.5 ? 1 : -1;
+        });
+
+    return { membersByLocale, credentials };
+});
+
+const membersByLocale = computed(() => teamAsyncData.data.value?.membersByLocale);
+const credentials = computed(() => teamAsyncData.data.value?.credentials);
+</script>
+
 <template>
     <Page>
         <CommunityNav />
@@ -132,75 +192,6 @@
         <AdPlaceholder :phkey="['content-1', 'content-mobile-1']" />
     </Page>
 </template>
-
-<script lang="ts">
-import { useNuxtApp, useAsyncData } from 'nuxt/app';
-import { defineComponent } from 'vue';
-
-import useConfig from '../composables/useConfig.ts';
-import useSimpleHead from '../composables/useSimpleHead.ts';
-import useSpelling from '../composables/useSpelling.ts';
-
-interface Admin {
-    username: string;
-    teamName: string;
-    locale: string;
-    credentials: string[] | null;
-    credentialsLevel: number | null;
-    credentialsName: string | null;
-}
-
-export default defineComponent({
-    setup() {
-        definePageMeta({
-            translatedPaths: (config) => {
-                if (!config.contact.enabled) {
-                    return [];
-                }
-                return translatedPathByConfigModule(config.contact.team);
-            },
-        });
-
-        const { $translator: translator } = useNuxtApp();
-        const config = useConfig();
-
-        useSimpleHead({
-            title: translator.translate('contact.team.name'),
-            description: translator.translate('contact.team.description'),
-        }, translator);
-        const { convertName } = useSpelling();
-
-        const teamAsyncData = useAsyncData(async () => {
-            const membersByLocaleRaw = await $fetch<Record<string, Admin[]>>('/api/admin/list');
-            const membersByLocale = Object.fromEntries(Object.entries(membersByLocaleRaw).filter(([_, members]) => {
-                return members.length > 0;
-            }));
-
-            const credentials = membersByLocale[config.locale]
-                .filter((member) => member.credentials !== null)
-                .toSorted((a, b) => {
-                    if (a.credentialsLevel! > b.credentialsLevel!) {
-                        return -1;
-                    }
-                    if (a.credentialsLevel! < b.credentialsLevel!) {
-                        return 1;
-                    }
-
-                    return Math.random() > 0.5 ? 1 : -1;
-                });
-
-            return { membersByLocale, credentials };
-        });
-
-        return {
-            config,
-            convertName,
-            membersByLocale: computed(() => teamAsyncData.data.value?.membersByLocale),
-            credentials: computed(() => teamAsyncData.data.value?.credentials),
-        };
-    },
-});
-</script>
 
 <style lang="scss" scoped>
     @import "assets/variables";

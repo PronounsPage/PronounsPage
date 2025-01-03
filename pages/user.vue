@@ -1,3 +1,21 @@
+<script setup lang="ts">
+import { useNuxtApp } from 'nuxt/app';
+
+import useSimpleHead from '~/composables/useSimpleHead.ts';
+import { useMainStore } from '~/store/index.ts';
+
+definePageMeta({
+    translatedPaths: (config) => translatedPathByConfigModule(config.user),
+});
+
+const { $translator: translator } = useNuxtApp();
+useSimpleHead({
+    title: translator.translate('user.headerLong'),
+}, translator);
+
+const store = useMainStore();
+</script>
+
 <template>
     <Page>
         <h2>
@@ -6,39 +24,10 @@
         </h2>
 
         <Account v-if="$user()" />
-        <MfaValidation v-else-if="preToken" />
+        <MfaValidation v-else-if="store.preToken" />
         <Login v-else />
 
         <!-- <Separator icon="users"/> -->
         <AccountSwitch class="my-5" helper :minimum-count="$user() ? 0 : 1" />
     </Page>
 </template>
-
-<script lang="ts">
-import { useNuxtApp } from 'nuxt/app';
-import { defineComponent } from 'vue';
-
-import useSimpleHead from '../composables/useSimpleHead.ts';
-import { useMainStore } from '../store/index.ts';
-
-export default defineComponent({
-    setup() {
-        definePageMeta({
-            translatedPaths: (config) => translatedPathByConfigModule(config.user),
-        });
-
-        const { $translator: translator } = useNuxtApp();
-        useSimpleHead({
-            title: translator.translate('user.headerLong'),
-        }, translator);
-        return {
-            store: useMainStore(),
-        };
-    },
-    computed: {
-        preToken(): string | null {
-            return this.store.preToken;
-        },
-    },
-});
-</script>

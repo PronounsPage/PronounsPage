@@ -1,3 +1,82 @@
+<script setup lang="ts">
+import { useNuxtApp } from 'nuxt/app';
+
+import useConfig from '~/composables/useConfig.ts';
+import useDialogue from '~/composables/useDialogue.ts';
+import useSimpleHead from '~/composables/useSimpleHead.ts';
+import { longtimeCookieSetting } from '~/src/cookieSettings.ts';
+
+const { $translator: translator } = useNuxtApp();
+const dialogue = useDialogue();
+useSimpleHead({
+    title: `${translator.translate('admin.header')} • Users`,
+}, translator);
+
+const tokenCookie = useCookie('token', longtimeCookieSetting);
+const impersonatorCookie = useCookie('impersonator', longtimeCookieSetting);
+
+const statsAsyncData = useFetch('/api/admin/stats');
+const chartAsyncData = useFetch('/api/admin/stats/users-chart/_', { immediate: false });
+await statsAsyncData;
+
+const config = useConfig();
+const stats = statsAsyncData.data;
+
+const showUsers = ref(false);
+const userFilter = ref('');
+const userFilterDelayed = ref('');
+const userFilterDelayHandle = ref<ReturnType<typeof setTimeout>>();
+const localeFilter = ref(true);
+const adminsFilter = ref(false);
+
+const profilesByLocale = computed(() => {
+    if (!stats.value) {
+        return {};
+    }
+    return Object.fromEntries(Object.entries(stats.value.locales)
+        .map(([locale, localeStats]) => [locale, localeStats.users] as const)
+        .sort(([_aLocale, aUsers], [_bLocale, bUsers]) => bUsers - aUsers));
+});
+
+watch(userFilter, () => {
+    if (userFilterDelayHandle.value !== undefined) {
+        clearInterval(userFilterDelayHandle.value);
+    }
+
+    userFilterDelayHandle.value = setTimeout(() => {
+        userFilterDelayed.value = userFilter.value;
+    }, 750);
+});
+
+const router = useRouter();
+const impersonate = async (email: string) => {
+    const { token } = await $fetch(`/api/admin/impersonate/${encodeURIComponent(email)}`);
+    impersonatorCookie.value = tokenCookie.value;
+    tokenCookie.value = token;
+    await router.push(`/${config.user.route}`);
+    setTimeout(() => window.location.reload(), 500);
+};
+
+const erasure = async (id: string, email: string) => {
+    await dialogue.confirm(`Are you sure you want to remove this account (${email})? ` +
+        'This should only be done in two cases: ' +
+        'an explicit GPDR request directly from the user, ' +
+        'or having proof that owner is not yet 13 years old.', 'danger');
+
+    if (await $fetch(`/api/user/data-erasure/${id}`, { method: 'POST' })) {
+        await dialogue.alert(`Account ${email} removed successfully`, 'success');
+    } else {
+        await dialogue.alert(translator.translate('error.generic'), 'danger');
+    }
+};
+
+const fetchChart = () => {
+    if (chartAsyncData.status.value === 'idle') {
+        chartAsyncData.execute();
+    }
+};
+</script>
+
 <template>
     <Page>
         <NotFound v-if="!$isGranted('users') && !$isGranted('community')" />
@@ -18,7 +97,7 @@
                     <summary class="bg-light p-3">
                         <Icon v="users" />
                         Users
-                        ({{ stats.overall.users }} overall, {{ stats.overall.admins }} admins)
+                        ({{ stats?.overall.users }} overall, {{ stats?.overall.admins }} admins)
                     </summary>
                     <div v-if="showUsers" class="border-top">
                         <div class="input-group mt-4">
@@ -137,94 +216,3 @@
         </div>
     </Page>
 </template>
-
-<script>
-import { useNuxtApp } from 'nuxt/app';
-
-import useConfig from '~/composables/useConfig.ts';
-import useDialogue from '~/composables/useDialogue.ts';
-import useSimpleHead from '~/composables/useSimpleHead.ts';
-import { longtimeCookieSetting } from '~/src/cookieSettings.ts';
-import { socialProviders } from '~/src/socialProviders.ts';
-
-export default {
-    async setup() {
-        const { $translator: translator } = useNuxtApp();
-        const dialogue = useDialogue();
-        useSimpleHead({
-            title: `${translator.translate('admin.header')} • Users`,
-        }, translator);
-
-        const tokenCookie = useCookie('token', longtimeCookieSetting);
-        const impersonatorCookie = useCookie('impersonator', longtimeCookieSetting);
-
-        const statsAsyncData = useFetch('/api/admin/stats');
-        const chartAsyncData = useFetch('/api/admin/stats/users-chart/_', { immediate: false });
-        await statsAsyncData;
-
-        return {
-            config: useConfig(),
-            dialogue,
-            tokenCookie,
-            impersonatorCookie,
-            stats: statsAsyncData.data.value,
-            chartAsyncData,
-        };
-    },
-    data() {
-        return {
-            socialProviders,
-            showUsers: false,
-            userFilter: '',
-            userFilterDelayed: '',
-            userFilterDelayHandle: undefined,
-            localeFilter: true,
-            adminsFilter: false,
-        };
-    },
-    computed: {
-        profilesByLocale() {
-            return Object.fromEntries(Object.entries(this.stats.locales)
-                .map(([locale, localeStats]) => [locale, localeStats.users])
-                .sort(([_aLocale, aUsers], [_bLocale, bUsers]) => bUsers - aUsers));
-        },
-    },
-    watch: {
-        userFilter() {
-            if (this.userFilterDelayHandle !== undefined) {
-                clearInterval(this.userFilterDelayHandle);
-            }
-
-            this.userFilterDelayHandle = setTimeout(() => {
-                this.userFilterDelayed = this.userFilter;
-            }, 750);
-        },
-    },
-    methods: {
-        async impersonate(email) {
-            const { token } = await this.$fetch(`/api/admin/impersonate/${encodeURIComponent(email)}`);
-            this.impersonatorCookie = this.tokenCookie;
-            this.tokenCookie = token;
-            await this.$router.push(`/${this.config.user.route}`);
-            setTimeout(() => window.location.reload(), 500);
-        },
-        async erasure(id, email) {
-            await this.dialogue.confirm(`Are you sure you want to remove this account (${email})? ` +
-                'This should only be done in two cases: ' +
-                'an explicit GPDR request directly from the user, ' +
-                'or having proof that owner is not yet 13 years old.', 'danger');
-
-            if (await $fetch(`/api/user/data-erasure/${id}`, { method: 'POST' })) {
-                await this.dialogue.alert(`Account ${email} removed successfully`, 'success');
-            } else {
-                await this.dialogue.alert(this.$t('error.generic', 'danger'));
-            }
-        },
-        fetchChart() {
-            if (this.chartAsyncData.status.value === 'idle') {
-                this.chartAsyncData.execute();
-            }
-        },
-    },
-};
-</script>

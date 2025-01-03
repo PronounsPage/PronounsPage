@@ -1,3 +1,16 @@
+<script setup lang="ts">
+import { useNuxtApp } from 'nuxt/app';
+
+import useSimpleHead from '~/composables/useSimpleHead.ts';
+
+const { $translator: translator } = useNuxtApp();
+useSimpleHead({
+    title: `${translator.translate('admin.header')} • Missing translations`,
+}, translator);
+
+const missingTranslations = translator.listMissingTranslations();
+</script>
+
 <template>
     <Page wide>
         <NotFound v-if="!$isGranted('translations')" />
@@ -40,24 +53,3 @@
         </div>
     </Page>
 </template>
-
-<script lang="ts">
-import { useNuxtApp } from 'nuxt/app';
-import { defineComponent } from 'vue';
-
-import useSimpleHead from '~/composables/useSimpleHead.ts';
-
-export default defineComponent({
-    setup() {
-        const { $translator: translator } = useNuxtApp();
-        useSimpleHead({
-            title: `${translator.translate('admin.header')} • Missing translations`,
-        }, translator);
-    },
-    data() {
-        return {
-            missingTranslations: this.$translator.listMissingTranslations(),
-        };
-    },
-});
-</script>

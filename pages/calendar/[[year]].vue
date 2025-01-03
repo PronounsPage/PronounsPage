@@ -1,3 +1,46 @@
+<script setup lang="ts">
+import { useNuxtApp, useRoute } from 'nuxt/app';
+
+import Page from '~/components/Page.vue';
+import useConfig from '~/composables/useConfig.ts';
+import useSimpleHead from '~/composables/useSimpleHead.ts';
+import { buildCalendar } from '~/src/calendar/calendar.ts';
+import { Day } from '~/src/calendar/helpers.ts';
+
+definePageMeta({
+    name: 'calendar',
+    translatedPaths: (config) => {
+        if (!config.calendar?.enabled) {
+            return [];
+        }
+        return [`/${encodeURIComponent(config.calendar.route)}/:year(\\d\\d\\d\\d)?`];
+    },
+    middleware: 'layout-from-query',
+});
+
+const { $translator: translator } = useNuxtApp();
+const runtimeConfig = useRuntimeConfig();
+const route = useRoute();
+const config = useConfig();
+
+const calendar = buildCalendar(runtimeConfig.public.baseUrl);
+const year = route.params.year
+    ? calendar.getYear(parseInt(route.params.year as string))
+    : calendar.getCurrentYear();
+
+if (year) {
+    useSimpleHead({
+        title: translator.translate('calendar.headerLong'),
+        banner: `calendar/${year.year}-overview.png`,
+    }, translator);
+}
+
+const today = Day.today();
+
+const basic = route.query.layout === 'basic';
+const labels = ref(route.query.labels === 'true');
+</script>
+
 <template>
     <component :is="basic ? 'div' : Page" v-if="config.calendar?.enabled">
         <div v-if="year">
@@ -79,58 +122,3 @@
         <NotFound v-else />
     </component>
 </template>
-
-<script lang="ts">
-import { useNuxtApp, useRoute } from 'nuxt/app';
-import { defineComponent } from 'vue';
-
-import Page from '~/components/Page.vue';
-import useConfig from '~/composables/useConfig.ts';
-import useSimpleHead from '~/composables/useSimpleHead.ts';
-import { buildCalendar } from '~/src/calendar/calendar.ts';
-import { Day } from '~/src/calendar/helpers.ts';
-
-export default defineComponent({
-    setup() {
-        definePageMeta({
-            name: 'calendar',
-            translatedPaths: (config) => {
-                if (!config.calendar?.enabled) {
-                    return [];
-                }
-                return [`/${encodeURIComponent(config.calendar.route)}/:year(\\d\\d\\d\\d)?`];
-            },
-            middleware: 'layout-from-query',
-        });
-
-        const { $translator: translator } = useNuxtApp();
-        const runtimeConfig = useRuntimeConfig();
-        const route = useRoute();
-        const config = useConfig();
-
-        const calendar = buildCalendar(runtimeConfig.public.baseUrl);
-        const year = route.params.year
-            ? calendar.getYear(parseInt(route.params.year as string))
-            : calendar.getCurrentYear();
-
-        if (year) {
-            useSimpleHead({
-                title: translator.translate('calendar.headerLong'),
-                banner: `calendar/${year.year}-overview.png`,
-            }, translator);
-        }
-        return {
-            config,
-            year,
-            Page,
-        };
-    },
-    data() {
-        return {
-            today: Day.today(),
-            basic: this.$route.query.layout === 'basic',
-            labels: this.$route.query.labels === 'true',
-        };
-    },
-});
-</script>

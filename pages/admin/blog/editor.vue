@@ -25,7 +25,7 @@ watch(debouncedContent, async () => {
     parsed.value = await parseMarkdown(markdown, translator);
 });
 
-const moderationAsyncData = await useFetch('/api/admin/moderation', { pick: ['blog'] });
+const { data: moderation } = await useFetch('/api/admin/moderation', { pick: ['blog'] });
 </script>
 
 <template>
@@ -42,7 +42,7 @@ const moderationAsyncData = await useFetch('/api/admin/moderation', { pick: ['bl
                 <Icon v="pen-nib" />
                 Blog editor
             </h2>
-            <div v-html="moderationAsyncData.data.value?.blog"></div>
+            <div v-html="moderation?.blog"></div>
 
             <textarea v-model="content" class="form-control" rows="10"></textarea>
             <template v-if="post">

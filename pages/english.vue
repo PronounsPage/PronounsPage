@@ -1,3 +1,23 @@
+<script setup lang="ts">
+import { useNuxtApp } from 'nuxt/app';
+
+import useConfig from '~/composables/useConfig.ts';
+import useSimpleHead from '~/composables/useSimpleHead.ts';
+import EnglishTable from '~/data/pronouns/EnglishTable.vue';
+
+definePageMeta({
+    translatedPaths: (config) => translatedPathByConfigModule(config.english),
+});
+
+const { $translator: translator } = useNuxtApp();
+useSimpleHead({
+    title: translator.translate('english.headerLonger'),
+    description: translator.translate('english.description'),
+}, translator);
+
+const config = useConfig();
+</script>
+
 <template>
     <Page>
         <LinksNav />
@@ -31,30 +51,3 @@
         </section>
     </Page>
 </template>
-
-<script lang="ts">
-import { useNuxtApp } from 'nuxt/app';
-import { defineComponent } from 'vue';
-
-import useConfig from '../composables/useConfig.ts';
-import useSimpleHead from '../composables/useSimpleHead.ts';
-import EnglishTable from '../data/pronouns/EnglishTable.vue';
-
-export default defineComponent({
-    components: { EnglishTable },
-    setup() {
-        definePageMeta({
-            translatedPaths: (config) => translatedPathByConfigModule(config.english),
-        });
-
-        const { $translator: translator } = useNuxtApp();
-        useSimpleHead({
-            title: translator.translate('english.headerLonger'),
-            description: translator.translate('english.description'),
-        }, translator);
-        return {
-            config: useConfig(),
-        };
-    },
-});
-</script>

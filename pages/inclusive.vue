@@ -1,3 +1,19 @@
+<script setup lang="ts">
+import { useNuxtApp } from 'nuxt/app';
+
+import useSimpleHead from '~/composables/useSimpleHead.ts';
+
+definePageMeta({
+    translatedPaths: (config) => translatedPathByConfigModule(config.inclusive),
+});
+
+const { $translator: translator } = useNuxtApp();
+useSimpleHead({
+    title: translator.translate('inclusive.headerLong'),
+    description: translator.translate('inclusive.info')[0],
+}, translator);
+</script>
+
 <template>
     <Page>
         <CommunityNav />
@@ -17,28 +33,3 @@
         <InclusiveDictionary load />
     </Page>
 </template>
-
-<script lang="ts">
-import { useNuxtApp } from 'nuxt/app';
-import { defineComponent } from 'vue';
-
-import useConfig from '../composables/useConfig.ts';
-import useSimpleHead from '../composables/useSimpleHead.ts';
-
-export default defineComponent({
-    setup() {
-        definePageMeta({
-            translatedPaths: (config) => translatedPathByConfigModule(config.inclusive),
-        });
-
-        const { $translator: translator } = useNuxtApp();
-        useSimpleHead({
-            title: translator.translate('inclusive.headerLong'),
-            description: translator.translate('inclusive.info')[0],
-        }, translator);
-        return {
-            config: useConfig(),
-        };
-    },
-});
-</script>

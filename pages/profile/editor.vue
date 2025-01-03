@@ -1,3 +1,314 @@
+<script setup lang="ts">
+import datepicker from '@vuepic/vue-datepicker';
+import { useFetch, useNuxtApp } from 'nuxt/app';
+
+import useConfig from '~/composables/useConfig.ts';
+import useDark from '~/composables/useDark.ts';
+import useDialogue from '~/composables/useDialogue.ts';
+import useLinkUtils from '~/composables/useLinkUtils.ts';
+import useSimpleHead from '~/composables/useSimpleHead.ts';
+import type { Config } from '~/locale/config.ts';
+import { birthdateRange, formatDate, parseDate } from '~/src/birthdate.ts';
+import { buildPronounUsage } from '~/src/buildPronoun.ts';
+import { buildCalendar } from '~/src/calendar/calendar.ts';
+import { pronounLibrary } from '~/src/data.ts';
+import { buildList, isValidLink } from '~/src/helpers.ts';
+import { addPronounInjectionKey } from '~/src/injectionKeys.ts';
+import opinions from '~/src/opinions.ts';
+import type { Opinion } from '~/src/opinions.ts';
+import { ProfileVisibility } from '~/src/profile.ts';
+import type { OpinionFormValue, Profile, SaveProfilePayload, UserWithProfiles, WordCategory } from '~/src/profile.ts';
+import type { Translator } from '~/src/translator.ts';
+import { useMainStore } from '~/store/index.ts';
+
+interface ProfileFormData extends Omit<Profile, 'birthday' | 'linksMetadata' | 'verifiedLinks' | 'opinions' |
+    'card' | 'cardDark' | 'lastUpdate' | 'id' | 'access'> {
+    birthday: Date | null;
+    opinions: OpinionFormValue[];
+}
+
+const defaultWords = (config: Config): WordCategory[] => {
+    if (!config.profile.enabled || !config.profile.editorEnabled) {
+        return [];
+    }
+    return config.profile.defaultWords.map(({ header, values }) => {
+        return {
+            header,
+            values: values.map((v) => {
+                return { value: v.replace(/"/g, '\''), opinion: 'meh' };
+            }),
+        };
+    });
+};
+
+function coerceWords(words: WordCategory[]): WordCategory[] {
+    for (let i = 0; i < 4; i++) {
+        words[i] = words[i] || {
+            header: null,
+            values: [],
+        };
+    }
+    return words;
+}
+
+function fixArrayObject<T>(arrayObject: Record<string, T> | T[]): T[] {
+    return Array.isArray(arrayObject) ? arrayObject : Object.values(arrayObject);
+}
+
+const opinionsToForm = (
+    opinions: Record<string, Opinion>,
+    translator: Translator,
+): OpinionFormValue[] => buildList(function*() {
+    for (const [key, options] of Object.entries(opinions)) {
+        yield {
+            key,
+            icon: options.icon,
+            description: options.description || translator.get(`profile.opinion.${key}`),
+            colour: options.colour || '',
+            style: options.style || '',
+        };
+    }
+});
+
+const buildProfile = (
+    profiles: Record<string, Profile>,
+    config: Config,
+    translator: Translator,
+): ProfileFormData => {
+    // card in this locale exists
+    for (const locale in profiles) {
+        if (!profiles.hasOwnProperty(locale)) {
+            continue;
+        }
+        if (locale === config.locale) {
+            const profile = profiles[locale];
+            return {
+                names: profile.names,
+                pronouns: profile.pronouns,
+                description: profile.description,
+                birthday: parseDate(profile.birthday),
+                timezone: profile.timezone,
+                links: profile.links,
+                flags: profile.flags,
+                customFlags: fixArrayObject(profile.customFlags),
+                words: coerceWords(profile.words),
+                teamName: profile.teamName,
+                footerName: profile.footerName,
+                footerAreas: profile.footerAreas,
+                credentials: profile.credentials,
+                credentialsLevel: profile.credentialsLevel,
+                credentialsName: profile.credentialsName,
+                opinions: opinionsToForm(profile.opinions || {}, translator),
+                circle: profile.circle,
+                sensitive: profile.sensitive,
+                markdown: profile.markdown,
+                events: profile.events,
+                customEvents: profile.customEvents,
+                visibility: profile.visibility,
+            };
+        }
+    }
+
+    // card in this locale doesn't exist yet, but we can copy some non-language-specific fields from another card
+    for (const locale in profiles) {
+        if (!profiles.hasOwnProperty(locale)) {
+            continue;
+        }
+        const profile = profiles[locale];
+        return {
+            names: profile.names,
+            pronouns: [],
+            description: '',
+            birthday: parseDate(profile.birthday),
+            timezone: profile.timezone,
+            links: profile.links,
+            flags: profile.flags.filter((f) => !f.startsWith('-')),
+            customFlags: fixArrayObject(profile.customFlags),
+            words: [...defaultWords(config)],
+            teamName: profile.teamName,
+            footerName: profile.footerName,
+            footerAreas: [],
+            credentials: [],
+            credentialsLevel: null,
+            credentialsName: null,
+            opinions: opinionsToForm(profile.opinions || {}, translator),
+            circle: profile.circle,
+            sensitive: [],
+            markdown: profile.markdown,
+            events: [],
+            customEvents: [],
+            visibility: profile.visibility,
+        };
+    }
+
+    // no cards in other languages available, start with a fresh one
+    return {
+        names: [],
+        pronouns: [],
+        description: '',
+        birthday: null,
+        timezone: null,
+        links: [],
+        flags: [],
+        customFlags: [],
+        words: [...defaultWords(config)],
+        teamName: '',
+        footerName: '',
+        footerAreas: [],
+        credentials: [],
+        credentialsLevel: null,
+        credentialsName: null,
+        opinions: [],
+        circle: [],
+        sensitive: [],
+        markdown: false,
+        events: [],
+        customEvents: [],
+        visibility: ProfileVisibility.Public,
+    };
+};
+
+definePageMeta({
+    translatedPaths: (config) => {
+        if (!config.profile.enabled || !config.profile.editorEnabled) {
+            return [];
+        }
+        return ['/editor'];
+    },
+});
+
+const { $translator: translator } = useNuxtApp();
+
+const config = useConfig();
+const dialogue = useDialogue();
+const store = useMainStore();
+
+useSimpleHead({
+    title: translator.translate('profile.editor.header'),
+}, translator);
+const { isDark } = useDark();
+const { recommendedLinkProviders } = useLinkUtils();
+
+provide(addPronounInjectionKey, (pronoun) => {
+    formData.value.pronouns.push({ value: pronoun, opinion: 'meh' });
+});
+
+let profilesData;
+if (store.user) {
+    profilesData = (await useFetch<UserWithProfiles>(`/api/profile/get/${encodeURIComponent(store.user.username)}`, {
+        params: {
+            version: 2,
+            props: 'flags,pronouns,names,age,timezone,links,customFlags,team,opinions,circle',
+            [`lprops[${config.locale}]`]: 'all',
+        },
+        headers: {
+            authorization: `Bearer ${store.token}`,
+        },
+    })).data;
+} else {
+    profilesData = ref({ profiles: {} });
+}
+const formData = ref(buildProfile(profilesData.value!.profiles, config, translator));
+const otherProfiles = Object.keys(profilesData.value!.profiles)
+    .filter((locale) => locale !== config.locale).length;
+
+const beforeChanges = JSON.parse(JSON.stringify(formData.value));
+const { min: minBirthdate, max: maxBirthdate } = birthdateRange(config);
+const visibilityIcons = {
+    [ProfileVisibility.Public]: ['globe-africa'],
+    [ProfileVisibility.InternalBots]: ['user-shield', 'user-robot'],
+    [ProfileVisibility.Internal]: ['user-shield'],
+} as Record<ProfileVisibility, string[]>;
+
+const runtimeConfig = useRuntimeConfig();
+const year = buildCalendar(runtimeConfig.public.baseUrl).getCurrentYear();
+
+const saving = ref(false);
+const propagate = ref([] as string[]);
+const defaultOpinions = ref(opinionsToForm(opinions, translator));
+
+const router = useRouter();
+onMounted(() => {
+    if (import.meta.client && !store.user && config.user.route) {
+        window.sessionStorage.setItem('after-login', window.location.pathname);
+        router.push(`/${encodeURIComponent(config.user.route)}`);
+    }
+});
+
+const save = async (): Promise<void> => {
+    saving.value = true;
+    try {
+        await dialogue.postWithAlertOnError('/api/profile/save', {
+            username: store.user!.username,
+
+            opinions: formData.value.opinions,
+            names: formData.value.names,
+            pronouns: formData.value.pronouns,
+            description: formData.value.description,
+            birthday: formatDate(formData.value.birthday),
+            timezone: formData.value.timezone,
+            links: [...formData.value.links],
+            flags: [...formData.value.flags],
+            customFlags: [...fixArrayObject(formData.value.customFlags)],
+            words: formData.value.words,
+            circle: formData.value.circle,
+            sensitive: formData.value.sensitive,
+            markdown: formData.value.markdown,
+            events: formData.value.events,
+            customEvents: formData.value.customEvents,
+
+            teamName: formData.value.teamName,
+            footerName: formData.value.footerName,
+            footerAreas: formData.value.footerAreas,
+            credentials: formData.value.credentials,
+            credentialsLevel: formData.value.credentialsLevel,
+            credentialsName: formData.value.credentialsName,
+
+            visibility: formData.value.visibility,
+
+            propagate: propagate.value,
+        } satisfies SaveProfilePayload);
+        router.push(`/@${store.user!.username}`);
+    } finally {
+        saving.value = false;
+    }
+};
+
+const normalisePronoun = (pronoun: string): string | null => {
+    try {
+        return decodeURIComponent(pronoun
+            .toLowerCase()
+            .trim()
+            .replace(new RegExp(`^${runtimeConfig.public.baseUrl}`), '')
+            .replace(new RegExp(`^${runtimeConfig.public.baseUrl.replace(/^https?:\/\//, '')}`), '')
+            .replace(new RegExp('^/'), ''));
+    } catch {
+        return null;
+    }
+};
+
+const validatePronoun = (pronoun: string): string | null => {
+    const normalisedPronoun = normalisePronoun(pronoun);
+    if (!normalisedPronoun) {
+        return 'profile.pronounsNotFound';
+    }
+    return buildPronounUsage(pronounLibrary, normalisedPronoun, config, translator) !== null
+        ? null
+        : 'profile.pronounsNotFound';
+};
+const resetWords = async (): Promise<void> => {
+    await dialogue.confirm();
+
+    formData.value.words = [...defaultWords(config)];
+};
+const propagateChanged = (field: string, checked: boolean): void => {
+    propagate.value = propagate.value.filter((f) => f !== field);
+    if (checked) {
+        propagate.value.push(field);
+    }
+};
+</script>
+
 <template>
     <Page v-if="config.profile.editorEnabled">
         <MustLogin v-if="!$user()" />
@@ -267,9 +578,9 @@
                                 auto-apply
                                 :enable-time-picker="false"
                                 :flow="formData.birthday !== null ? [] : ['year', 'month', 'calendar']"
-                                :start-date="birthdateRange.max"
-                                :min-date="birthdateRange.min"
-                                :max-date="birthdateRange.max"
+                                :start-date="maxBirthdate"
+                                :min-date="minBirthdate"
+                                :max-date="maxBirthdate"
                                 prevent-min-max-navigation
                                 no-today
                                 vertical
@@ -412,358 +723,6 @@
         <AdPlaceholder :phkey="['content-1', 'content-mobile-1']" />
     </Page>
 </template>
-
-<script lang="ts">
-import datepicker from '@vuepic/vue-datepicker';
-import { useFetch, useNuxtApp } from 'nuxt/app';
-import { defineComponent, ref } from 'vue';
-
-import useConfig from '~/composables/useConfig.ts';
-import useDark from '~/composables/useDark.ts';
-import useDialogue from '~/composables/useDialogue.ts';
-import useLinkUtils from '~/composables/useLinkUtils.ts';
-import useSimpleHead from '~/composables/useSimpleHead.ts';
-import type { Config } from '~/locale/config.ts';
-import { birthdateRange, formatDate, parseDate } from '~/src/birthdate.ts';
-import { buildPronoun, buildPronounUsage } from '~/src/buildPronoun.ts';
-import { buildCalendar } from '~/src/calendar/calendar.ts';
-import type { Pronoun } from '~/src/classes.ts';
-import { pronouns, pronounLibrary } from '~/src/data.ts';
-import { buildList, isValidLink } from '~/src/helpers.ts';
-import { addPronounInjectionKey } from '~/src/injectionKeys.ts';
-import opinions from '~/src/opinions.ts';
-import type { Opinion } from '~/src/opinions.ts';
-import { ProfileVisibility } from '~/src/profile.ts';
-import type { OpinionFormValue, Profile, SaveProfilePayload, WordCategory } from '~/src/profile.ts';
-import type { Translator } from '~/src/translator.ts';
-import { useMainStore } from '~/store/index.ts';
-
-interface ProfileFormData extends Omit<Profile, 'birthday' | 'linksMetadata' | 'verifiedLinks' | 'opinions' |
-    'card' | 'cardDark' | 'lastUpdate' | 'id' | 'access'> {
-    birthday: Date | null;
-    opinions: OpinionFormValue[];
-}
-
-const defaultWords = (config: Config): WordCategory[] => {
-    if (!config.profile.enabled || !config.profile.editorEnabled) {
-        return [];
-    }
-    return config.profile.defaultWords.map(({ header, values }) => {
-        return {
-            header,
-            values: values.map((v) => {
-                return { value: v.replace(/"/g, '\''), opinion: 'meh' };
-            }),
-        };
-    });
-};
-
-function coerceWords(words: WordCategory[]): WordCategory[] {
-    for (let i = 0; i < 4; i++) {
-        words[i] = words[i] || {
-            header: null,
-            values: [],
-        };
-    }
-    return words;
-}
-
-function fixArrayObject<T>(arrayObject: Record<string, T> | T[]): T[] {
-    return Array.isArray(arrayObject) ? arrayObject : Object.values(arrayObject);
-}
-
-const opinionsToForm = (
-    opinions: Record<string, Opinion>,
-    translator: Translator,
-): OpinionFormValue[] => buildList(function*() {
-    for (const [key, options] of Object.entries(opinions)) {
-        yield {
-            key,
-            icon: options.icon,
-            description: options.description || translator.get(`profile.opinion.${key}`),
-            colour: options.colour || '',
-            style: options.style || '',
-        };
-    }
-});
-
-const buildProfile = (
-    profiles: Record<string, Profile>,
-    config: Config,
-    translator: Translator,
-): ProfileFormData => {
-    // card in this locale exists
-    for (const locale in profiles) {
-        if (!profiles.hasOwnProperty(locale)) {
-            continue;
-        }
-        if (locale === config.locale) {
-            const profile = profiles[locale];
-            return {
-                names: profile.names,
-                pronouns: profile.pronouns,
-                description: profile.description,
-                birthday: parseDate(profile.birthday),
-                timezone: profile.timezone,
-                links: profile.links,
-                flags: profile.flags,
-                customFlags: fixArrayObject(profile.customFlags),
-                words: coerceWords(profile.words),
-                teamName: profile.teamName,
-                footerName: profile.footerName,
-                footerAreas: profile.footerAreas,
-                credentials: profile.credentials,
-                credentialsLevel: profile.credentialsLevel,
-                credentialsName: profile.credentialsName,
-                opinions: opinionsToForm(profile.opinions || {}, translator),
-                circle: profile.circle,
-                sensitive: profile.sensitive,
-                markdown: profile.markdown,
-                events: profile.events,
-                customEvents: profile.customEvents,
-                visibility: profile.visibility,
-            };
-        }
-    }
-
-    // card in this locale doesn't exist yet, but we can copy some non-language-specific fields from another card
-    for (const locale in profiles) {
-        if (!profiles.hasOwnProperty(locale)) {
-            continue;
-        }
-        const profile = profiles[locale];
-        return {
-            names: profile.names,
-            pronouns: [],
-            description: '',
-            birthday: parseDate(profile.birthday),
-            timezone: profile.timezone,
-            links: profile.links,
-            flags: profile.flags.filter((f) => !f.startsWith('-')),
-            customFlags: fixArrayObject(profile.customFlags),
-            words: [...defaultWords(config)],
-            teamName: profile.teamName,
-            footerName: profile.footerName,
-            footerAreas: [],
-            credentials: [],
-            credentialsLevel: null,
-            credentialsName: null,
-            opinions: opinionsToForm(profile.opinions || {}, translator),
-            circle: profile.circle,
-            sensitive: [],
-            markdown: profile.markdown,
-            events: [],
-            customEvents: [],
-            visibility: profile.visibility,
-        };
-    }
-
-    // no cards in other languages available, start with a fresh one
-    return {
-        names: [],
-        pronouns: [],
-        description: '',
-        birthday: null,
-        timezone: null,
-        links: [],
-        flags: [],
-        customFlags: [],
-        words: [...defaultWords(config)],
-        teamName: '',
-        footerName: '',
-        footerAreas: [],
-        credentials: [],
-        credentialsLevel: null,
-        credentialsName: null,
-        opinions: [],
-        circle: [],
-        sensitive: [],
-        markdown: false,
-        events: [],
-        customEvents: [],
-        visibility: ProfileVisibility.Public,
-    };
-};
-
-export default defineComponent({
-    components: { datepicker },
-    async setup() {
-        definePageMeta({
-            translatedPaths: (config) => {
-                if (!config.profile.enabled || !config.profile.editorEnabled) {
-                    return [];
-                }
-                return ['/editor'];
-            },
-        });
-
-        const { $translator: translator } = useNuxtApp();
-
-        const config = useConfig();
-        const dialogue = useDialogue();
-        const store = useMainStore();
-
-        useSimpleHead({
-            title: translator.translate('profile.editor.header'),
-        }, translator);
-        const { isDark } = useDark();
-        const { recommendedLinkProviders } = useLinkUtils();
-
-        provide(addPronounInjectionKey, (pronoun) => {
-            formData.value.pronouns.push({ value: pronoun, opinion: 'meh' });
-        });
-
-        let profilesData;
-        if (store.user) {
-            profilesData = (await useFetch<{
-                profiles: Record<string, Profile>;
-            }>(`/api/profile/get/${encodeURIComponent(store.user.username)}`, {
-                params: {
-                    version: 2,
-                    props: 'flags,pronouns,names,age,timezone,links,customFlags,team,opinions,circle',
-                    [`lprops[${config.locale}]`]: 'all',
-                },
-                headers: {
-                    authorization: `Bearer ${store.token}`,
-                },
-            })).data;
-        } else {
-            profilesData = ref({ profiles: {} });
-        }
-        const formData = ref(buildProfile(profilesData.value!.profiles, config, translator));
-        const otherProfiles = Object.keys(profilesData.value!.profiles)
-            .filter((locale) => locale !== config.locale).length;
-
-        return {
-            config,
-            isDark,
-            dialogue,
-            recommendedLinkProviders,
-            formData,
-            beforeChanges: JSON.parse(JSON.stringify(formData.value)),
-            otherProfiles,
-            birthdateRange: birthdateRange(config),
-            ProfileVisibility,
-            visibilityIcons: {
-                [ProfileVisibility.Public]: ['globe-africa'],
-                [ProfileVisibility.InternalBots]: ['user-shield', 'user-robot'],
-                [ProfileVisibility.Internal]: ['user-shield'],
-            } as Record<ProfileVisibility, string[]>,
-        };
-    },
-    data() {
-        return {
-            saving: false,
-            propagate: [] as string[],
-            defaultOpinions: opinionsToForm(opinions, this.$translator),
-            isValidLink,
-            year: buildCalendar(this.$config.public.baseUrl).getCurrentYear(),
-        };
-    },
-    computed: {
-        mainPronoun(): Pronoun | null {
-            if (!this.config.profile.editorEnabled || !this.config.profile.flags?.defaultPronoun) {
-                return null;
-            }
-            let mainPronoun = buildPronoun(pronouns, this.config.profile.flags?.defaultPronoun, this.config, this.$translator);
-            let mainOpinion = -1;
-            for (const { value: pronoun, opinion } of this.formData.pronouns) {
-                const opinionValue = opinions[opinion]?.value || 0;
-                if (opinionValue > mainOpinion) {
-                    const p = this.normaliseAndBuildPronoun(pronoun);
-                    if (p) {
-                        mainPronoun = p;
-                        mainOpinion = opinionValue;
-                    }
-                }
-            }
-
-            return mainPronoun;
-        },
-    },
-    mounted() {
-        if (import.meta.client && !this.$user()) {
-            window.sessionStorage.setItem('after-login', window.location.pathname);
-            this.$router.push(`/${this.config.user.route}`);
-        }
-    },
-    methods: {
-        async save(): Promise<void> {
-            this.saving = true;
-            try {
-                await this.dialogue.postWithAlertOnError('/api/profile/save', {
-                    username: this.$user()!.username,
-
-                    opinions: this.formData.opinions,
-                    names: this.formData.names,
-                    pronouns: this.formData.pronouns,
-                    description: this.formData.description,
-                    birthday: formatDate(this.formData.birthday),
-                    timezone: this.formData.timezone,
-                    links: [...this.formData.links],
-                    flags: [...this.formData.flags],
-                    customFlags: [...fixArrayObject(this.formData.customFlags)],
-                    words: this.formData.words,
-                    circle: this.formData.circle,
-                    sensitive: this.formData.sensitive,
-                    markdown: this.formData.markdown,
-                    events: this.formData.events,
-                    customEvents: this.formData.customEvents,
-
-                    teamName: this.formData.teamName,
-                    footerName: this.formData.footerName,
-                    footerAreas: this.formData.footerAreas,
-                    credentials: this.formData.credentials,
-                    credentialsLevel: this.formData.credentialsLevel,
-                    credentialsName: this.formData.credentialsName,
-
-                    visibility: this.formData.visibility,
-
-                    propagate: this.propagate,
-                } satisfies SaveProfilePayload);
-                this.$router.push(`/@${this.$user()!.username}`);
-            } finally {
-                this.saving = false;
-            }
-        },
-        normalisePronoun(pronoun: string): string | null {
-            try {
-                return decodeURIComponent(pronoun
-                    .toLowerCase()
-                    .trim()
-                    .replace(new RegExp(`^${this.$config.public.baseUrl}`), '')
-                    .replace(new RegExp(`^${this.$config.public.baseUrl.replace(/^https?:\/\//, '')}`), '')
-                    .replace(new RegExp('^/'), ''));
-            } catch {
-                return null;
-            }
-        },
-        normaliseAndBuildPronoun(pronoun: string): Pronoun | null {
-            return buildPronoun(pronouns, this.normalisePronoun(pronoun), this.config, this.$translator);
-        },
-        validatePronoun(pronoun: string): string | null {
-            const normalisedPronoun = this.normalisePronoun(pronoun);
-            if (!normalisedPronoun) {
-                return 'profile.pronounsNotFound';
-            }
-            return buildPronounUsage(pronounLibrary, normalisedPronoun, this.config, this.$translator) !== null
-                ? null
-                : 'profile.pronounsNotFound';
-        },
-        async resetWords(): Promise<void> {
-            await this.dialogue.confirm();
-
-            this.formData.words = [...defaultWords(this.config)];
-        },
-        propagateChanged(field: string, checked: boolean): void {
-            this.propagate = this.propagate.filter((f) => f !== field);
-            if (checked) {
-                this.propagate.push(field);
-            }
-        },
-    },
-});
-</script>
 
 <style lang="scss">
 @import "assets/variables";

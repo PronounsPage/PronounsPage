@@ -15,7 +15,7 @@ export interface PronounOpinion extends PronounUsage {
     opinion: string;
 }
 
-export default (profile: Partial<Profile>, translator: Translator) => {
+export default (profile: Partial<Profile> | null, translator: Translator) => {
     const runtimeConfig = useRuntimeConfig();
     const config = useConfig();
     const pronounOpinions = computed((): PronounOpinion[] => {

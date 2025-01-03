@@ -1,5 +1,185 @@
+<script setup lang="ts">
+import { DateTime } from 'luxon';
+
+import useConfig from '~/composables/useConfig.ts';
+import useDialogue from '~/composables/useDialogue.ts';
+import type { CensusNumberQuestion, CensusOptionsQuestion, CensusTextQuestion } from '~/locale/config.ts';
+import { buildDict, shuffle } from '~/src/helpers.ts';
+import { useMainStore } from '~/store/index.ts';
+
+definePageMeta({
+    translatedPaths: (config) => translatedPathByConfigModule(config.census),
+});
+const { $translator: translator } = useNuxtApp();
+const dialogue = useDialogue();
+useSimpleHead({
+    title: translator.translate('census.headerLong'),
+    description: translator.translate('census.description')[0],
+    banner: 'img-local/census/census-banner.png',
+}, translator);
+
+const config = useConfig();
+if (!config.census.enabled) {
+    throw new Error('config.census is disabled');
+}
+
+const finishedAsyncData = useFetch('/api/census/finished');
+const countResponsesAsyncData = useFetch('/api/census/count');
+await Promise.all([finishedAsyncData, countResponsesAsyncData]);
+
+const finished = finishedAsyncData.data;
+const countResponses = countResponsesAsyncData.data;
+
+onBeforeRouteLeave(async (to, from, next) => {
+    if (q.value !== null && q.value < questions.length) {
+        try {
+            await dialogue.confirm(translator.translate('census.leave'));
+        } catch {
+            next(false);
+            return;
+        }
+    }
+
+    next();
+});
+
+const store = useMainStore();
+const user = store.user;
+
+type SortedCensusQuestion =
+    CensusOptionsQuestion & { optionsSorted: string[][] } | CensusTextQuestion | CensusNumberQuestion;
+
+const questions = config.census.questions.map((question): SortedCensusQuestion => {
+    switch (question.type) {
+        case 'radio':
+        case 'checkbox':
+            return {
+                ...question,
+                optionsSorted: question.randomise
+                    ? [
+                            ...question.optionsFirst || [],
+                            ...shuffle(question.options),
+                            ...question.optionsLast || [],
+                        ]
+                    : question.options,
+            };
+        default:
+            return question;
+    }
+});
+
+const agreement = ref(false);
+const q = ref<number | null>(null);
+const answers = ref<Record<number, string | string[] | null>>(buildDict(function* () {
+    let i = 0;
+    for (const question of questions) {
+        yield [i, question.type === 'checkbox' ? [] : null];
+        i++;
+    }
+}));
+const writins = ref<Record<number, string>>(buildDict(function* () {
+    let i = 0;
+    for (const _question of questions) {
+        yield [i, ''];
+        i++;
+    }
+}));
+const cw = ref(false);
+
+const progress = computed(() => {
+    return Math.round(100 * (q.value || 0) / questions.length);
+});
+const question = computed(() => {
+    return q.value !== null ? questions[q.value] : null;
+});
+const stepValid = computed((): boolean => {
+    if (q.value === null || question.value === null) {
+        return false;
+    }
+    if (writins.value[q.value] !== '') {
+        return true;
+    }
+    if (question.value.optional) {
+        return true;
+    }
+    const answer = answers.value[q.value];
+    if (question.value.type === 'radio') {
+        return answer !== undefined && answer !== null;
+    }
+    if (question.value.type === 'checkbox') {
+        return Array.isArray(answer) && answer.length > 0;
+    }
+    if (question.value.type === 'number') {
+        const v = typeof answer === 'string' ? parseInt(answer) : -1;
+        return answer !== '' && v >= question.value.min && v <= question.value.max;
+    }
+    if (question.value.type === 'text' || question.value.type === 'textarea') {
+        return answer !== '';
+    }
+    return true;
+});
+
+const start = DateTime.fromISO(config.census.start).toLocal();
+const end = DateTime.fromISO(config.census.end).toLocal();
+
+const open = computed(() => {
+    const now = DateTime.utc();
+    if (config.format) {
+        now.setZone(config.format.timezone);
+    }
+    return now >= start && now <= end;
+});
+
+const finishedEditionKey = `census-${config.census.edition}-finished`;
+
+const questionform = useTemplateRef('questionform');
+watch(q, async (newValue, oldValue) => {
+    if (q.value !== null && newValue !== null && oldValue !== null && question.value && question.value.conditionalOn) {
+        const conditionAnswer = answers.value[question.value.conditionalOn];
+        const conditionFullfilled = Array.isArray(conditionAnswer)
+            ? conditionAnswer.filter((a) => question.value?.conditionalValue?.includes(a)).length > 0
+            : conditionAnswer === question.value.conditionalValue;
+
+        if (!conditionFullfilled) {
+            if (newValue > oldValue) {
+                q.value++;
+            } else {
+                q.value--;
+            }
+            return;
+        }
+    }
+
+    if (q.value === questions.length) {
+        await dialogue.postWithAlertOnError('/api/census/submit', {
+            answers: JSON.stringify(answers.value),
+            writins: JSON.stringify(writins.value),
+        });
+        finished.value = true;
+        window.localStorage.setItem(finishedEditionKey, `${config.census.edition}`);
+    }
+    await nextTick();
+    if (questionform.value) {
+        questionform.value.querySelector<HTMLElement>('input,textarea')?.focus();
+    }
+});
+
+onMounted(async () => {
+    if (import.meta.client && !user) {
+        const finishedEdition = window.localStorage.getItem(finishedEditionKey) ?? '0';
+        finished.value = config.census.edition && parseInt(finishedEdition) === parseInt(config.census.edition);
+        if (!finished.value) {
+            finished.value = await $fetch('/api/census/finished');
+        }
+    }
+});
+const startSurvey = () => {
+    q.value = 0;
+};
+</script>
+
 <template>
-    <Page>
+    <Page v-if="config.census.enabled">
         <CommunityNav />
 
         <h2>
@@ -7,7 +187,7 @@
             <T>census.headerLong</T>
         </h2>
 
-        <template v-if="q === null">
+        <template v-if="q === null || question === null">
             <section v-if="$isGranted('census')">
                 <div class="alert alert-info">
                     <a href="/api/census/export" class="btn btn-outline-secondary btn-sm float-end">
@@ -187,7 +367,7 @@
                 </button>
             </div>
 
-            <div v-if="$user() && $user().username === 'andrea'" class="mt-4 btn-group w-100">
+            <div v-if="user?.username === 'andrea'" class="mt-4 btn-group w-100">
                 <button v-for="(question, i) in questions" :class="['btn', q === i ? 'btn-primary' : 'btn-outline-primary']" :disabled="q === i" @click="q = i">
                     {{ i }}
                 </button>
@@ -224,178 +404,6 @@
         </template>
     </Page>
 </template>
-
-<script>
-import { DateTime } from 'luxon';
-
-import useConfig from '~/composables/useConfig.ts';
-import useDialogue from '~/composables/useDialogue.ts';
-import { buildDict, shuffle } from '~/src/helpers.ts';
-
-export default {
-    async beforeRouteLeave(to, from, next) {
-        if (this.q !== null && this.q < this.questions.length) {
-            try {
-                await this.dialogue.confirm(this.$t('census.leave'));
-            } catch {
-                next(false);
-                return;
-            }
-        }
-
-        next();
-    },
-    async setup() {
-        definePageMeta({
-            translatedPaths: (config) => translatedPathByConfigModule(config.census),
-        });
-        const { $translator: translator } = useNuxtApp();
-        const dialogue = useDialogue();
-        useSimpleHead({
-            title: translator.translate('census.headerLong'),
-            description: translator.translate('census.description')[0],
-            banner: 'img-local/census/census-banner.png',
-        }, translator);
-
-        const { data: finished } = useFetch('/api/census/finished');
-        const { data: countResponses } = useFetch('/api/census/count');
-        await Promise.all([finished, countResponses]);
-
-        return {
-            config: useConfig(),
-            dialogue,
-            finished,
-            countResponses,
-        };
-    },
-    data() {
-        const questions = this.config.census.questions.map((q) => {
-            q.optionsSorted = q.randomise
-                ? [
-                        ...q.optionsFirst || [],
-                        ...shuffle(q.options),
-                        ...q.optionsLast || [],
-                    ]
-                : q.options;
-            return q;
-        });
-        return {
-            agreement: false,
-            q: null,
-            questions,
-            answers: buildDict(function* () {
-                let i = 0;
-                for (const question of questions) {
-                    yield [i, question.type === 'checkbox' ? [] : null];
-                    i++;
-                }
-            }),
-            writins: buildDict(function* () {
-                let i = 0;
-                for (const _question of questions) {
-                    yield [i, ''];
-                    i++;
-                }
-            }),
-            DateTime,
-            cw: false,
-        };
-    },
-    computed: {
-        progress() {
-            return Math.round(100 * (this.q || 0) / this.questions.length);
-        },
-        question() {
-            return this.questions[this.q];
-        },
-        stepValid() {
-            if (!this.question) {
-                return false;
-            }
-            if (this.writins[this.q] !== '') {
-                return true;
-            }
-            if (this.question.optional) {
-                return true;
-            }
-            if (this.question.type === 'radio') {
-                return this.answers[this.q] !== undefined && this.answers[this.q] !== null;
-            }
-            if (this.question.type === 'checkbox') {
-                return this.answers[this.q] !== undefined && this.answers[this.q].length > 0;
-            }
-            if (this.question.type === 'number') {
-                const v = parseInt(this.answers[this.q]);
-                return this.answers[this.q] !== '' && v >= this.question.min && v <= this.question.max;
-            }
-            if (this.question.type === 'text' || this.question.type === 'textarea') {
-                return this.answers[this.q] !== '';
-            }
-            return true;
-        },
-        start() {
-            return DateTime.fromISO(this.config.census.start).toLocal();
-        },
-        end() {
-            return DateTime.fromISO(this.config.census.end).toLocal();
-        },
-        open() {
-            const now = DateTime.utc().setZone(this.config.format.timezone);
-            return now >= this.start && now <= this.end;
-        },
-        finishedEditionKey() {
-            return `census-${this.config.census.edition}-finished`;
-        },
-    },
-    watch: {
-        async q(newValue, oldValue) {
-            if (this.question && this.question.conditionalOn) {
-                const conditionAnswer = this.answers[this.question.conditionalOn];
-                const conditionFullfilled = Array.isArray(conditionAnswer)
-                    ? conditionAnswer.filter((a) => this.question.conditionalValue.includes(a)).length > 0
-                    : conditionAnswer === this.question.conditionalValue;
-
-                if (!conditionFullfilled) {
-                    if (newValue > oldValue) {
-                        this.q++;
-                    } else {
-                        this.q--;
-                    }
-                    return;
-                }
-            }
-
-            if (this.q === this.questions.length) {
-                await this.dialogue.postWithAlertOnError('/api/census/submit', {
-                    answers: JSON.stringify(this.answers),
-                    writins: JSON.stringify(this.writins),
-                });
-                this.finished = true;
-                window.localStorage.setItem(this.finishedEditionKey, `${this.config.census.edition}`);
-            }
-            this.$nextTick(() => {
-                if (this.$refs.questionform) {
-                    this.$refs.questionform.querySelector('input,textarea').focus();
-                }
-            });
-        },
-    },
-    async mounted() {
-        if (import.meta.client && !this.$user()) {
-            const finishedEdition = window.localStorage.getItem(this.finishedEditionKey) || 0;
-            this.finished = parseInt(finishedEdition) === parseInt(this.config.census.edition);
-            if (!this.finished) {
-                this.finished = await $fetch('/api/census/finished');
-            }
-        }
-    },
-    methods: {
-        startSurvey() {
-            this.q = 0;
-        },
-    },
-};
-</script>
 
 <style lang="scss">
     @import "assets/variables";

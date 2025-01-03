@@ -1,3 +1,44 @@
+<script setup lang="ts">
+import { useNuxtApp, useRoute, useFetch } from 'nuxt/app';
+
+import useConfig from '~/composables/useConfig.ts';
+import useSimpleHead from '~/composables/useSimpleHead.ts';
+
+definePageMeta({
+    translatedPaths: (config) => {
+        if (!config.profile.enabled) {
+            return [];
+        }
+        return ['/card/@:username'];
+    },
+    layout: 'basic',
+});
+const { $translator: translator } = useNuxtApp();
+const route = useRoute();
+const config = useConfig();
+const username = route.params.username as string;
+useSimpleHead({
+    title: `@${username}`,
+    banner: `api/banner/@${username}.png`,
+}, translator);
+
+const { data: user } = await useFetch<any>(`/api/profile/get/${encodeURIComponent(username)}?version=2&lprops[${config.locale}]=all`, {
+    headers: {
+        authorization: `Bearer ${route.query.token}`,
+    },
+});
+
+const profile = computed(() => {
+    for (const locale in user.value.profiles) {
+        if (locale === config.locale) {
+            return user.value.profiles[locale];
+        }
+    }
+
+    return null;
+});
+</script>
+
 <template>
     <Profile v-if="profile" :user="user" :profile="profile" is-static>
         <nuxt-link to="/">
@@ -10,55 +51,3 @@
     </Profile>
     <NotFound v-else />
 </template>
-
-<script lang="ts">
-import { useNuxtApp, useRoute, useFetch } from 'nuxt/app';
-import { defineComponent } from 'vue';
-
-import useConfig from '~/composables/useConfig.ts';
-import useSimpleHead from '~/composables/useSimpleHead.ts';
-
-export default defineComponent({
-    async setup() {
-        definePageMeta({
-            translatedPaths: (config) => {
-                if (!config.profile.enabled) {
-                    return [];
-                }
-                return ['/card/@:username'];
-            },
-            layout: 'basic',
-        });
-        const { $translator: translator } = useNuxtApp();
-        const route = useRoute();
-        const config = useConfig();
-        const username = route.params.username as string;
-        useSimpleHead({
-            title: `@${username}`,
-            banner: `api/banner/@${username}.png`,
-        }, translator);
-
-        const { data: user } = await useFetch<any>(`/api/profile/get/${encodeURIComponent(username)}?version=2&lprops[${config.locale}]=all`, {
-            headers: {
-                authorization: `Bearer ${route.query.token}`,
-            },
-        });
-
-        return {
-            config,
-            user,
-        };
-    },
-    computed: {
-        profile() {
-            for (const locale in this.user.profiles) {
-                if (locale === this.config.locale) {
-                    return this.user.profiles[locale];
-                }
-            }
-
-            return null;
-        },
-    },
-});
-</script>

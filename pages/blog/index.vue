@@ -1,3 +1,25 @@
+<script setup lang="ts">
+import { useFetch, useNuxtApp } from 'nuxt/app';
+
+import useSimpleHead from '~/composables/useSimpleHead.ts';
+
+definePageMeta({
+    translatedPaths: (config) => {
+        if (!config.links.enabled || !config.links.blog) {
+            return [];
+        }
+        return [`/${encodeURIComponent(config.links.blogRoute)}`];
+    },
+});
+
+const { $translator: translator } = useNuxtApp();
+useSimpleHead({
+    title: translator.translate('links.blog'),
+}, translator);
+
+const { data: posts } = useFetch('/api/blog', { lazy: true });
+</script>
+
 <template>
     <Page>
         <h2
@@ -23,34 +45,3 @@
         </section>
     </Page>
 </template>
-
-<script lang="ts">
-import { useFetch, useNuxtApp } from 'nuxt/app';
-import { defineComponent } from 'vue';
-
-import useSimpleHead from '~/composables/useSimpleHead.ts';
-
-export default defineComponent({
-    async setup() {
-        definePageMeta({
-            translatedPaths: (config) => {
-                if (!config.links.enabled || !config.links.blog) {
-                    return [];
-                }
-                return [`/${encodeURIComponent(config.links.blogRoute)}`];
-            },
-        });
-
-        const { $translator: translator } = useNuxtApp();
-        useSimpleHead({
-            title: translator.translate('links.blog'),
-        }, translator);
-
-        const { data: posts } = useFetch('/api/blog', { lazy: true });
-
-        return {
-            posts,
-        };
-    },
-});
-</script>
