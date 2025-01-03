@@ -32,7 +32,7 @@
                     <ul class="list-group small">
                         <template v-if="visibleNames().length">
                             <li v-for="name in visibleNames()" :class="['list-group-item', name.approved ? '' : 'marked']">
-                                <Name :name="name">
+                                <NamesEntry :name="name">
                                     <ul class="list-inline small">
                                         <template v-if="$isGranted('names')">
                                             <li v-if="name.author" class="list-inline-item small">
@@ -73,14 +73,14 @@
                                             </button>
                                         </li>
                                     </ul>
-                                </Name>
+                                </NamesEntry>
 
                                 <small v-if="name.base && names[name.base]">
                                     <hr>
                                     <p><strong><T>nouns.edited</T><T>quotation.colon</T></strong></p>
                                     <Diff switchable>
-                                        <template #before><Name :name="names[name.base]" /></template>
-                                        <template #after><Name :name="name" /></template>
+                                        <template #before><NamesEntry :name="names[name.base]" /></template>
+                                        <template #after><NamesEntry :name="name" /></template>
                                     </Diff>
                                 </small>
                             </li>

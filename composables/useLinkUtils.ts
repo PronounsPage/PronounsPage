@@ -1,5 +1,7 @@
 import { clearUrl } from '../src/helpers.ts';
 
+import type { LinkMetadata } from '~/src/profile.ts';
+
 interface LinkProvider {
     regex?: string;
     icon: string;
@@ -89,10 +91,6 @@ const LINK_PROVIDERS: Record<string, LinkProvider> = {
     },
 };
 
-export interface Metadata {
-    favicon: string;
-}
-
 export interface NiceLink extends Omit<LinkProvider, 'icon'> {
     icon: (string | undefined)[] | string;
     text: string;
@@ -105,7 +103,7 @@ interface LinkComposable {
         link: string,
         expand?: boolean,
         verifiedBy?: string | undefined,
-        metadata?: Metadata | undefined,
+        metadata?: LinkMetadata | undefined,
     ): NiceLink;
 }
 
@@ -139,7 +137,7 @@ export default (): LinkComposable => ({
         }
 
         return {
-            icon: [metadata?.favicon, 'globe-europe'],
+            icon: [metadata?.favicon ?? undefined, 'globe-europe'],
             text: clearUrl(link),
         };
     },

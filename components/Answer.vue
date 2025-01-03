@@ -1,11 +1,36 @@
+<script setup lang="ts">
+withDefaults(defineProps<{
+    question: string;
+    small?: boolean;
+    base?: string;
+}>(), {
+    base: 'faq.questions',
+});
+
+const details = useTemplateRef('details');
+const focus = () => {
+    if (!details.value) {
+        return;
+    }
+    details.value.open = true;
+    details.value.focus();
+    details.value.scrollIntoView();
+    setTimeout((_) => {
+        details.value?.scrollIntoView();
+    }, 1000);
+};
+
+defineExpose({ focus });
+</script>
+
 <template>
     <details
-        v-if="$t(`${base}.${question}`, [], false)"
+        v-if="$t(`${base}.${question}`, {}, false)"
+        ref="details"
         :class="['border mb-3', small ? 'small' : '']"
         itemscope
         itemprop="mainEntity"
         itemtype="https://schema.org/Question"
-        @click="$emit('click')"
     >
         <summary :class="['bg-light', small ? 'p-2' : 'p-3']" itemprop="name">
             <T>{{ base }}.{{ question }}.question</T>
@@ -15,14 +40,3 @@
         </div>
     </details>
 </template>
-
-<script>
-export default {
-    props: {
-        question: { required: true },
-        small: { type: Boolean },
-        base: { default: 'faq.questions' },
-    },
-    emits: ['click'],
-};
-</script>

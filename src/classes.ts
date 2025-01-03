@@ -1287,7 +1287,7 @@ export class TermsEntry implements Entry {
     }
 }
 
-interface NameConstructorParams {
+export interface NameRaw {
     id: string;
     name: string;
     origin: string;
@@ -1325,7 +1325,7 @@ export class Name {
     constructor({
         id, name, origin, meaning, usage, legally, pros, cons, notablePeople, links, namedays, namedaysComment,
         approved, base_id = null, author = null,
-    }: NameConstructorParams) {
+    }: NameRaw) {
         this.id = id;
         this.name = name;
         this.origin = origin;
