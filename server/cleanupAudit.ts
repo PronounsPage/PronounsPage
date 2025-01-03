@@ -1,8 +1,9 @@
 import './setup.ts';
 
-import { connect } from './audit.ts';
 import { DateTime } from 'luxon';
 import { ulid } from 'ulid';
+
+import { connect } from './audit.ts';
 
 const execute = process.env.EXECUTE === '1';
 

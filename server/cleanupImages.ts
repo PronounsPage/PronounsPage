@@ -10,6 +10,28 @@ const execute = process.env.EXECUTE === '1';
 
 console.log(execute ? 'WILL REMOVE FILES!' : 'Dry run');
 
+const validateIds = (type: string, data: Record<string, boolean>, expectedMinimumSize: number = 0): void => {
+    console.log(`${type}: ${Object.keys(data).length}`);
+
+    if (Object.keys(data).length <= expectedMinimumSize) {
+        throw new Error('Unexpected empty list of ids to stay!');
+    }
+
+    const invalidKeys = [];
+    for (const key of Object.keys(data)) {
+        if (!key.match(/^[A-Z0-9]{26}$/)) {
+            invalidKeys.push(key);
+        }
+    }
+
+    if (invalidKeys.length) {
+        console.warn(`${invalidKeys.length} invalid ${type} keys: ${invalidKeys.join(', ')}`);
+        if (invalidKeys.length > 10) {
+            throw new Error('Too many invalid keys');
+        }
+    }
+};
+
 async function cleanup(): Promise<void> {
     console.log('--- Fetching ids expected to stay ---');
     const db = await dbConnection();
@@ -18,7 +40,8 @@ async function cleanup(): Promise<void> {
     for (const row of await db.all(`
         SELECT avatarSource
         FROM users
-        WHERE avatarSource LIKE 'https://%/images/%'`)) {
+        WHERE avatarSource LIKE 'https://%/images/%'
+    `)) {
         avatars[row.avatarSource.match('https://[^/]+/images/(.*)-(?:thumb|avatar).png')[1]] = true;
     }
 
@@ -26,10 +49,10 @@ async function cleanup(): Promise<void> {
     for (const row of await db.all(`
         SELECT customFlags
         FROM profiles
-        WHERE customFlags != '{}'
+        WHERE customFlags != '[]'
     `)) {
-        for (const key of Object.keys(JSON.parse(row.customFlags))) {
-            flags[key] = true;
+        for (const { value } of JSON.parse(row.customFlags)) {
+            flags[value] = true;
         }
     }
 
@@ -37,7 +60,7 @@ async function cleanup(): Promise<void> {
     for (const row of await db.all(`
         SELECT images
         FROM sources
-        WHERE images is not null AND images != ''
+        WHERE images is not null AND images != '' AND deleted = 0
     `)) {
         for (const key of row.images.split(',')) {
             sources[key] = true;
@@ -76,15 +99,13 @@ async function cleanup(): Promise<void> {
         cards[m[1]] = true;
     }
 
-    console.log(`Avatars: ${Object.keys(avatars).length}`);
-    console.log(`Flags: ${Object.keys(flags).length}`);
-    console.log(`Sources: ${Object.keys(sources).length}`);
-    console.log(`Terms: ${Object.keys(terms).length}`);
-    console.log(`Cards: ${Object.keys(cards).length}`);
+    validateIds('Avatars', avatars, 500_000);
+    validateIds('Flags', flags, 500_000);
+    validateIds('Sources', sources, 200);
+    validateIds('Terms', terms, 4_000);
+    validateIds('Cards', cards, 50_000);
 
-    await db.close();
-
-    console.log('--- Cleaning up S3 ---');
+    console.log('--- Cleaning up S3: Images ---');
     const s3 = new S3(awsConfig);
     let overall = 0;
     let fresh = 0;
@@ -160,7 +181,7 @@ async function cleanup(): Promise<void> {
         }
     }
 
-    console.log('--- Cards ---');
+    console.log('--- Cleaning up S3: Cards ---');
     continuationToken = undefined;
     while (true) {
         console.log('Making a request');
