@@ -33,6 +33,8 @@ Do not commit that change!
 
 ## Build Setup
 
+The steps below can also be done in Windows Subsystem for Linux. Just make sure it's WSL v2 or later.
+
 ```bash
 # choose language version
 $ make switch LANG=pl
