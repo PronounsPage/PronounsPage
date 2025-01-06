@@ -1,3 +1,76 @@
+<script setup lang="ts">
+import { useNuxtApp } from 'nuxt/app';
+
+import NounsNav from './NounsNav.vue';
+
+import useConfig from '~/composables/useConfig.ts';
+import { Noun, type Source, SourceLibrary } from '~/src/classes.ts';
+
+const { $translator: translator } = useNuxtApp();
+useSimpleHead({
+    title: translator.translate('nouns.personNouns.header'),
+    description: translator.translate('nouns.personNouns.info')[0],
+}, translator);
+
+const config = useConfig();
+
+const personNouns = [
+    new Noun(config, {
+        id: 'kandydat',
+        masc: 'kandydat',
+        fem: 'kandydatka',
+        neutr: 'osoba kandydująca',
+        mascPl: 'kandydaci',
+        femPl: 'kandydatki',
+        neutrPl: 'osoby kandydujące',
+    }),
+    new Noun(config, {
+        id: 'kucharz',
+        masc: 'kucharz',
+        fem: 'kucharka',
+        neutr: 'osoba gotująca|osoba kucharska',
+        mascPl: 'kucharze',
+        femPl: 'kucharki',
+        neutrPl: 'osoby gotujące|osoby kucharskie',
+    }),
+    new Noun(config, {
+        id: 'mężczyzna',
+        masc: 'mężczyzna',
+        fem: 'kobieta',
+        neutr: 'osoba|osoba niebinarna',
+        mascPl: 'mężczyźni',
+        femPl: 'kobiety',
+        neutrPl: 'osoby|osoby niebinarne',
+    }),
+    new Noun(config, {
+        id: 'partner',
+        masc: 'partner',
+        fem: 'partnerka',
+        neutr: 'osoba partnerska',
+        mascPl: 'partnerzy',
+        femPl: 'partnerki',
+        neutrPl: 'osoby partnerskie',
+    }),
+    new Noun(config, {
+        id: 'prezes',
+        masc: 'prezes',
+        fem: 'prezeska',
+        neutr: 'osoba prezesująca',
+        mascPl: 'prezesi',
+        femPl: 'prezeski',
+        neutrPl: 'osoby prezesujące',
+    }),
+];
+
+const sources = ref<Record<string, Source[] | undefined>>();
+onMounted(async () => {
+    const rawSources = await $fetch('/api/sources?pronoun=osobatywy');
+    sources.value = {
+        '': new SourceLibrary(config, rawSources).getForPronoun('osobatywy'),
+    };
+});
+</script>
+
 <template>
     <Page>
         <NounsNav />
@@ -91,84 +164,3 @@
         </section>
     </Page>
 </template>
-
-<script>
-import { useNuxtApp } from 'nuxt/app';
-
-import NounsNav from './NounsNav.vue';
-
-import useConfig from '~/composables/useConfig.ts';
-import { Noun, SourceLibrary } from '~/src/classes.ts';
-
-export default {
-    components: { NounsNav },
-    setup() {
-        const { $translator: translator } = useNuxtApp();
-        useSimpleHead({
-            title: translator.translate('nouns.personNouns.header'),
-            description: translator.translate('nouns.personNouns.info')[0],
-        }, translator);
-        return {
-            config: useConfig(),
-        };
-    },
-    data() {
-        return {
-            personNouns: [
-                new Noun(this.config, {
-                    id: 'kandydat',
-                    masc: 'kandydat',
-                    fem: 'kandydatka',
-                    neutr: 'osoba kandydująca',
-                    mascPl: 'kandydaci',
-                    femPl: 'kandydatki',
-                    neutrPl: 'osoby kandydujące',
-                }),
-                new Noun(this.config, {
-                    id: 'kucharz',
-                    masc: 'kucharz',
-                    fem: 'kucharka',
-                    neutr: 'osoba gotująca|osoba kucharska',
-                    mascPl: 'kucharze',
-                    femPl: 'kucharki',
-                    neutrPl: 'osoby gotujące|osoby kucharskie',
-                }),
-                new Noun(this.config, {
-                    id: 'mężczyzna',
-                    masc: 'mężczyzna',
-                    fem: 'kobieta',
-                    neutr: 'osoba|osoba niebinarna',
-                    mascPl: 'mężczyźni',
-                    femPl: 'kobiety',
-                    neutrPl: 'osoby|osoby niebinarne',
-                }),
-                new Noun(this.config, {
-                    id: 'partner',
-                    masc: 'partner',
-                    fem: 'partnerka',
-                    neutr: 'osoba partnerska',
-                    mascPl: 'partnerzy',
-                    femPl: 'partnerki',
-                    neutrPl: 'osoby partnerskie',
-                }),
-                new Noun(this.config, {
-                    id: 'prezes',
-                    masc: 'prezes',
-                    fem: 'prezeska',
-                    neutr: 'osoba prezesująca',
-                    mascPl: 'prezesi',
-                    femPl: 'prezeski',
-                    neutrPl: 'osoby prezesujące',
-                }),
-            ],
-            sources: undefined,
-        };
-    },
-    async mounted() {
-        const rawSources = await $fetch('/api/sources?pronoun=osobatywy');
-        this.sources = {
-            '': new SourceLibrary(this.config, rawSources).getForPronoun('osobatywy'),
-        };
-    },
-};
-</script>

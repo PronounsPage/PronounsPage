@@ -932,7 +932,7 @@ export interface NounRaw {
     approved?: boolean;
     base_id?: string | null;
     author?: string | null;
-    declension: unknown;
+    declension?: NounDeclension | null;
 }
 
 export const genders = ['masc', 'fem', 'neutr'] as const;
@@ -952,7 +952,7 @@ export class Noun implements Entry {
     approved: boolean;
     base: string | null;
     author: string | null;
-    declension: unknown;
+    declension: NounDeclension | null;
 
     constructor(config: Config, {
         id, masc, fem, neutr, mascPl, femPl, neutrPl, categories = null, sources = null, sourcesData = [],

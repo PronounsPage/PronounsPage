@@ -7,7 +7,7 @@ const props = withDefaults(defineProps<{
     word: string;
     plural?: boolean;
     singularOptions?: string[];
-    template?: NounDeclension;
+    template?: NounDeclension | null;
     open?: boolean;
     condense?: boolean;
     tooltip?: boolean;
