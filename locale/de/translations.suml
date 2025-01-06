@@ -307,6 +307,16 @@ faq:
                     Wenn du das nicht akzeptieren kannst, dann zeigt <em>dich</em> das in einem schlechten Licht.
                 - >
                     „Komische Pronomen“ sind nur eine Frage der Gewöhnung.
+        made-up:
+            question: 'Diese Pronomen sind doch nur ausgedacht!'
+            answer:
+                - >
+                    Ja. Ja, sie sind einfach ausgedacht. Und so ist jedes einzelnes Wort in jeder Sprache.
+                    Einige Wörter sind nur älter als andere.
+                - >
+                    Zudem sind einige Pronomen zwar in ihrer Gesamtheit nicht in normativer Verwendung,
+                    bestehen allerdings aus bereits bekannten, normativen Wörtern,
+                    mal in einer neuen Verwendung, mal verbunden mit neuen Wörtern.
         how-to-know:
             question: 'Woher weiß ich, wie ich eine Person anreden soll?'
             answer:
@@ -410,6 +420,120 @@ faq:
                     Nicht-binäre Menschen können binäre Pronomen verwenden, einige Lesben verwenden {/er=er/ihm} aus kulturellen Gründen, etc.
                 - >
                     Sag einfach „Pronomen“.
+        bigger-problems:
+            question: >
+                Gibt es nicht größere Problem in dieser Welt? Sollten wir nicht zuerst den Hunger in der Welt beenden,
+                bevor wir uns auf Pronomenproblematiken fokussieren?'
+            answer:
+                - >
+                    Das selbe Problem erscheint möglicherweise trivial und vernachlässigbar für einige,
+                    während es übergeordnete Wichtigkeit für andere hat.
+                    Stell dir vor, dass fast jeder Satz den du über dich hörst,
+                    grammatikalisch eine Lüge über deine eigene Identität eingebaut hat.
+                    Dass dich selbst eine einfache Konversation nur wegen
+                    der verwendeten Deklinationen dysphorisch macht, unabhängig von dem eigentlichen Inhalt.
+                    The same issue might seem trivial for some while being very important to others.
+                - >
+                    Es gibt unterschiedliche Probleme auf dieser Welt,
+                    aber sie sollten nicht als Ausrede miteinander verglichen werden,
+                    jene auszublenden, die einige <em>nicht wirklich</em> lösen wollen.
+                    Es gibt mehr als acht Milliarden Menschen auf diesem Planeten –
+                    wir können an mehreren Problemen gleichzeitig arbeiten!
+                    Jede Person hat unterschiedliche Bedürfnisse und verfügbare Ressourcen.
+                - >
+                    Unser Kollektiv hat nicht die Ressourcen,
+                    um die Weltbevölkerung zu ernähren, Kriege zu beenden oder die Klimakatastrophe zu stoppen.
+                    Wir haben allerdings die Fähigkeiten, Werkzeuge und Energie,
+                    um inklusive Sprache zu entwickeln, fördern und zugänglich zu machen –
+                    also tun wir dies, anstatt aufzugeben und gar nichts zu machen.
+                - >
+                    Die Pronomen und Identitäten von anderen Menschen zu respektieren bedarf nicht viel Aufwand.
+                    Selbst wenn du eine Person bist, die den größten Herausforderungen der Menschheit begegnet,
+                    kannst du ziemlich einfach diese Arbeit auch transinklusiv bestreiten.
+        pronoun-sets:
+            question: 'Warum heißt es „Pronomen“, obwohl auch Artikel und Adjektive aufgelistet werden?'
+            answer:
+                - >
+                    Es stimmt, dass unter einem Pronomen wie „{/er=er/ihm}“
+                    nicht nur Pronomen im grammatikalischen Sinne (ein Wort, das ein Substantiv <em>ersetzt</em>),
+                    sondern auch Artikel (ein Wort, das ein Substantiv <em>begleitet</em>, also vorangesteltt ist),
+                    Adverbien (spezifizieren die Art und Weise des Prädikats)
+                    und Adjektive (spezifizieren ein Substantiv)
+                    zu finden sind.
+                    Wegen ihrer ähnlichen Problematik werden diese zusammengefasst.
+                    Schließlich ergibt es auch wenig Sinn,
+                    Possessivartikel und Possessivpronomen zu trennen,
+                    nur weil nur eins davon tatsächlich Substantive ersetzt.
+                - >
+                    Linguistisch korrekt wäre vermutlich etwas ähnliches wie „geschlechtsspezifische Wörter“.
+                    Allerdings bezöge dies auch die Substantivdeklinationen ein,
+                    also ob eine Person eher mit maskulinen, femininen oder neuen Formen referenziert werden soll.
+                - >
+                    Im Alltag hat sich „Pronomen“ als ein Art Sammelbegriff für eben jene Wortgruppen durchgesetzt,
+                    die sich auf eine Person beziehen.
+        why-two-forms:
+            question: >
+                Warum sind Pronomen üblicherweise in zwei Formen, wie „sie/ihr“ gegeben,
+                anstelle nur „sie“ oder alle Formen aufzulisten?
+            answer:
+                - >
+                    Im deutschen gibt es durch die vier Fälle,
+                    der doppelten Anpassung der Possessiva
+                    und den unterschiedlichen Einzelformen
+                    <em>zu viele</em> Formen, sodass alle aufzulisten wenig zweckdienlich ist.
+                    Selbst das Englische kennt fünf Formen von geschlechtsspezifischen Pronomen,
+                    was im Alltag bereits zu viele sind.
+                    Daher ist es sinnvoll, nur eine stellvertretende Form zu nennen,
+                    das Personalpronomen im Nominativ,
+                    also nur „sie“, „er“, „die“ oder „dey“.
+                - >
+                    Andererseits hätte die Reduktion auf nur eine Form den Nachtteil, dass zusätzlicher Kontext fehlt.
+                    Wenn eine Person nur „en“ sieht, und nicht mit dem Neopronomen „{/en/em=en/em}“ vertraut ist,
+                    würde sie vermutlich die Bedeutung von „en“ nicht erfassen können,
+                    oder es gar für einen Tippfehler halten.
+                    Es hat sich als ein Art Standard etabliert,
+                    dass mit „xxx/yyy“ ein Pronomen (bzw. Pronomenset) beschrieben wird –
+                    damit besteht eine große Chance, dass „en/em“ als eine Pronomenangabe aufgefasst wird.
+                - >
+                    Eine zweite (oder manchmal auch dritte) Form hinzuzufügen schafft auch Klarheit,
+                    wo Verwechslungsgefahr besteht.
+                    Beispielsweise zwischen {/en=en/en} und {/en/em=en/em}
+                    oder {/dey=dey/denen/dey} und {/dey/denen/demm=dey/denen/demm}.
+                    Meistens wird als zweite Form der Dativ des Personalpronomens
+                    und bei Mehrdeutigkeiten der Akkusativ des Personalpronomens eingesetzt.
+                - >
+                    Im Wesentlichen ist diese zwei-Formen-Konvention ein Kompromiss
+                    zwischen Kürze, Erkennbarkeit und Eindeutigkeit.
+                    Diese Konvention ist auch populär in anderen Sprachen
+                    (allerdings nicht zwingend, so werden im Portugiesischen  meisten drei Formen angegeben)
+                    und wir haben das <code>(   /   )</code> auch in {https://en.pronouns.page/logo=unser Logo} eingefügt.
+        missing-forms:
+            question: 'Einigen Pronomen fehlen einige Formen, wie Possessivpronomen oder Demonstrativpronomen'
+            answer:
+                - >
+                    Einige Pronomen wie „{/dey=dey/denen}“ haben
+                    keine Possessivpronomen, Demonstrativpronomen, spezielle Adverbien, etc.,
+                    da für diese entweder noch keine entwickelt oder noch nicht auf dieser Seite eingetragen sind.
+                - >
+                    Im Falle von Possessivpronomen kannst du diese
+                    durch ein Possessivartikel mit dem wiederholten Substantiv
+                    oder durch das Personalpronomen im Dativ mit einem anderen Verb ersetzen:<br>
+                    „Wir gehen eine Reihe von Häusern lang. Das rote ist (seins / ihrs / ???).“<br>
+                    „Das rote ist deren Haus.“<br>
+                    „Das rote gehört denen.“
+                - >
+                    Im Falle von Demonstrativpronomen funktioniert meistens auch das entsprechende Personalpronomen:<br>
+                    „(Den / Die / ???) muss ich noch sprechen.“<br>
+                    „Dey muss ich noch sprechen.“
+                - >
+                    Adverbien lassen sich meist leicht umschreiben:<br>
+                    „(Seinetwegen / Ihretwegen / ???) backe ich ohne Eier“<br>
+                    „Wegen denen backe ich ohne Eier“
+                - >
+                    Wenn einzelne Formen fehlen, macht dies ein Pronomen keinesfalls „weniger wert“ als andere.
+                    Sie mögen vielleicht unvollständig sein im Sinne von Grammatiktabellen,
+                    allerdings sind im Sprachgebrauch die Personalpronomen und Possessivartikel
+                    für die meisten Sätze völlig ausreichend.
         flags:
             question: 'Kann ich diese Flagge hinzufügen? Kann ich jene Flagge entfernen?'
             answer:
@@ -439,6 +563,25 @@ faq:
                 - >
                     Wenn du eine Flagge nicht magst, verwende sie einfach nicht. Wenn deine Flagge fehlt, lade sie
                     einfach hoch (sie wird dann als nutzergeneriert markiert, um Vandalismus vorzubeugen).
+        custom-pronouns:
+            question: >
+                Meine Pronomen sind nicht gelistet /
+                Wenn ich pronomen zu meiner Visitenkarte hinzufüge sehe ich „Nicht erkennbares Format“
+            answer:
+                - >
+                    Es gibt einen Generator, mit dem du einen Link aus eigenen Formen generieren lassen kannst.
+                - >
+                    Du kannst auch vier Formen mit Schrägstrichen auflisten,
+                    beispielsweise {/nin/nims/nim/nin=nin/nims/nim/nin},
+                    also Personalpronomen Nominativ, Possessivartikel,
+                    Personalpronomen Dativ und Personalpronomen Akkusativ.
+                    Es sind <strong>alle vier</strong> Formen notwendig,
+                    da sonst die Seite nur raten könnte, was du genau meinst.
+                - >
+                    Derzeit ist es leider noch nicht möglich,
+                    weitere Formen anzugeben.
+                    Die vier Formen sind zwar die häufigsten,
+                    dennoch fehlen dadurch in einigen Fällen Informationen.
 
 links:
     header: 'Links'
