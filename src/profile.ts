@@ -34,7 +34,7 @@ export interface Profile {
     credentialsName: number | null;
     card: string | null;
     cardDark: string | null;
-    opinions: Record<string, Opinion>;
+    opinions: Record<string, Opinion & { description: string }>;
     circle: RelatedPerson[];
     sensitive: string[];
     markdown: boolean;

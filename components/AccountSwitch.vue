@@ -1,11 +1,63 @@
+<script setup lang="ts">
+import * as Sentry from '@sentry/vue';
+
+import { useMainStore } from '~/store/index.ts';
+
+defineProps<{
+    minimumCount?: number;
+    helper?: boolean;
+}>();
+
+const { accounts, user } = storeToRefs(useMainStore());
+
+const { $accounts, $setToken: setToken, $removeToken: removeToken } = useNuxtApp();
+
+onMounted(async () => {
+    await $accounts();
+
+    // just in case…
+    setTimeout(validateAccounts, 1000);
+    setInterval(validateAccounts, 60000);
+});
+
+const router = useRouter();
+
+const switchAccount = async (token: string) => {
+    await setToken(token);
+    setTimeout(() => window.location.reload(), 300);
+};
+const addAccount = async () => {
+    await setToken(null);
+    await router.push({ name: 'user' });
+    setTimeout(() => window.location.reload(), 300);
+};
+const validateAccounts = async () => {
+    for (const [username, { token }] of Object.entries(accounts.value)) {
+        try {
+            const user = await $fetch('/api/user/current?no_cookie', {
+                headers: {
+                    authorization: `Bearer ${token}`,
+                },
+            });
+            if (!user || user.username !== username) {
+                await removeToken(username);
+            }
+        } catch (error) {
+            Sentry.captureException(error);
+            await removeToken(username);
+        }
+    }
+};
+</script>
+
 <template>
-    <div v-if="accounts !== undefined && (minimumCount === null || Object.keys(accounts).length >= minimumCount)">
+    <div v-if="accounts !== undefined && (minimumCount === undefined || Object.keys(accounts).length >= minimumCount)">
         <div class="card">
             <div class="card-body d-flex flex-column flex-lg-row">
                 <button
                     v-for="account in accounts"
                     class="m-1 btn btn-outline-primary border-0"
-                    :disabled="$user() && account.account.username === $user().username"
+                    :disabled="!!user && account.account.username === user.username"
                     @click="switchAccount(account.token)"
                 >
                     <Avatar :user="account.account" dsize="3rem" />
@@ -30,63 +82,3 @@
         </p>
     </div>
 </template>
-
-<script>
-import * as Sentry from '@sentry/vue';
-import { mapState } from 'pinia';
-
-import useConfig from '../composables/useConfig.ts';
-import { useMainStore } from '../store/index.ts';
-
-export default {
-    props: {
-        minimumCount: { type: Number, default: null },
-        helper: { type: Boolean },
-    },
-    setup() {
-        return {
-            config: useConfig(),
-        };
-    },
-    computed: {
-        ...mapState(useMainStore, [
-            'accounts',
-        ]),
-    },
-    async mounted() {
-        await this.$accounts();
-
-        // just in case…
-        setTimeout(this.validateAccounts, 1000);
-        setInterval(this.validateAccounts, 60000);
-    },
-    methods: {
-        async switchAccount(token) {
-            await this.$setToken(token);
-            setTimeout(() => window.location.reload(), 300);
-        },
-        async addAccount() {
-            await this.$setToken(null);
-            this.$router.push({ name: 'user' });
-            setTimeout(() => window.location.reload(), 300);
-        },
-        async validateAccounts() {
-            for (const [username, { token }] of Object.entries(this.accounts)) {
-                try {
-                    const user = await $fetch('/api/user/current?no_cookie', {
-                        headers: {
-                            authorization: `Bearer ${token}`,
-                        },
-                    });
-                    if (!user || user.username !== username) {
-                        await this.$removeToken(username);
-                    }
-                } catch (error) {
-                    Sentry.captureException(error);
-                    await this.$removeToken(username);
-                }
-            }
-        },
-    },
-};
-</script>

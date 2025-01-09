@@ -1,9 +1,69 @@
+<script setup lang="ts">
+import Suml from 'suml';
+
+import useConfig from '~/composables/useConfig.ts';
+import useDialogue from '~/composables/useDialogue.ts';
+import { useMainStore } from '~/store/index.ts';
+
+const { $isGranted: isGranted } = useNuxtApp();
+
+const config = useConfig();
+const store = useMainStore();
+
+onMounted(() => {
+    if (isGranted('translations')) {
+        store.showTranslationMode();
+    }
+});
+
+const changesCount = computed(() => {
+    return Object.keys(store.translationChanges).length;
+});
+
+const dialogue = useDialogue();
+const translationsCookie = useCookie('translations');
+const startTranslating = () => {
+    store.translationInit();
+};
+const commitChanges = async () => {
+    await dialogue.confirm(`Do you want to commit ${changesCount.value} changes?`, 'success');
+    await dialogue.postWithAlertOnError('/api/translations/propose', {
+        changes: store.translationChanges,
+    });
+    store.translationCommit();
+    translationsCookie.value = null;
+
+    setTimeout(
+        () => dialogue.alert({ header: 'Your translation proposals were saved', message: 'Thank you for contributing!' }, 'success'),
+        500,
+    );
+};
+const revertChanges = async () => {
+    if (changesCount.value) {
+        await dialogue.confirm(`Do you want to revert ${changesCount.value} changes?`, 'danger');
+    }
+    store.translationAbort();
+    translationsCookie.value = null;
+};
+const showChanges = async () => {
+    await dialogue.alert({
+        header: 'Changes overview',
+        message: `<pre>${new Suml().dump(store.translationChanges)}</pre>`,
+        margin: false,
+        size: 'lg',
+    }, 'info');
+};
+const pause = async () => {
+    store.translationPause();
+};
+</script>
+
 <template>
     <div
-        v-if="translationModeVisible && $user() && !config.disableTranslationProposals"
+        v-if="store.translationModeVisible && $user() && !config.disableTranslationProposals"
         :class="['scroll-btn', 'd-print-none', 'd-flex', 'align-items-center', config.ads && config.ads.enabled ? 'higher' : '']"
     >
-        <template v-if="translationMode">
+        <template v-if="store.translationMode">
             <button class="btn btn-info btn-sm m-1 px-3 py-1 d-flex justify-content-center align-items-center" @click="showChanges">
                 <small><T>translationMode.changes</T><T>quotation.colon</T> {{ changesCount }}</small>
             </button>
@@ -30,82 +90,6 @@
         </div>
     </div>
 </template>
-
-<script>
-import { mapState } from 'pinia';
-import Suml from 'suml';
-
-import useConfig from '../composables/useConfig.ts';
-import useDialogue from '../composables/useDialogue.ts';
-import { useMainStore } from '../store/index.ts';
-
-export default {
-    setup() {
-        const translationsCookie = useCookie('translations');
-        return {
-            config: useConfig(),
-            store: useMainStore(),
-            dialogue: useDialogue(),
-            translationsCookie,
-        };
-    },
-    data() {
-        return {
-        };
-    },
-    mounted() {
-        if (this.$isGranted('translations')) {
-            this.store.showTranslationMode();
-        }
-    },
-    methods: {
-        startTranslating() {
-            this.store.translationInit();
-        },
-        async commitChanges() {
-            await this.dialogue.confirm(`Do you want to commit ${this.changesCount} changes?`, 'success');
-            await this.dialogue.postWithAlertOnError('/api/translations/propose', {
-                changes: this.translationChanges,
-            });
-            this.store.translationCommit();
-            this.translationsCookie = null;
-
-            setTimeout(
-                () => this.dialogue.alert({ header: 'Your translation proposals were saved', message: 'Thank you for contributing!' }, 'success'),
-                500,
-            );
-        },
-        async revertChanges() {
-            if (this.changesCount) {
-                await this.dialogue.confirm(`Do you want to revert ${this.changesCount} changes?`, 'danger');
-            }
-            this.store.translationAbort();
-            this.translationsCookie = null;
-        },
-        async showChanges() {
-            await this.dialogue.alert({
-                header: 'Changes overview',
-                message: `<pre>${new Suml().dump(this.translationChanges)}</pre>`,
-                margin: false,
-                size: 'lg',
-            }, 'info');
-        },
-        async pause() {
-            this.store.translationPause();
-        },
-    },
-    computed: {
-        ...mapState(useMainStore, [
-            'translationModeVisible',
-            'translationMode',
-            'translationChanges',
-        ]),
-        changesCount() {
-            return Object.keys(this.translationChanges).length;
-        },
-    },
-};
-</script>
 
 <style lang="scss" scoped>
     @import "assets/variables";

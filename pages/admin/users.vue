@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useNuxtApp } from 'nuxt/app';
 
+import type { Dataset } from '~/components/Chart.vue';
 import useConfig from '~/composables/useConfig.ts';
 import useDialogue from '~/composables/useDialogue.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
@@ -16,7 +17,7 @@ const tokenCookie = useCookie('token', longtimeCookieSetting);
 const impersonatorCookie = useCookie('impersonator', longtimeCookieSetting);
 
 const statsAsyncData = useFetch('/api/admin/stats');
-const chartAsyncData = useFetch('/api/admin/stats/users-chart/_', { immediate: false });
+const chartAsyncData = useFetch<Dataset>('/api/admin/stats/users-chart/_', { immediate: false });
 await statsAsyncData;
 
 const config = useConfig();
@@ -193,7 +194,7 @@ const fetchChart = () => {
                         Chart
                     </summary>
                     <Loading :value="chartAsyncData.data.value" class="m-0">
-                        <ChartSet name="users" :data="chartAsyncData.data.value" init="cumulative" />
+                        <ChartSet name="users" :data="chartAsyncData.data.value!" init="cumulative" />
                     </Loading>
                 </details>
             </section>

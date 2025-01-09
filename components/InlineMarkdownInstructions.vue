@@ -1,8 +1,14 @@
+<script setup lang="ts">
+const modelValue = defineModel<boolean>();
+
+const examples = ref(false);
+</script>
+
 <template>
     <div class="small text-muted mb-2">
         <div class="form-check form-switch my-1">
             <label>
-                <input v-model="enabled" class="form-check-input" type="checkbox">
+                <input v-model="modelValue" class="form-check-input" type="checkbox">
                 <T>profile.markdown.enable</T>
             </label>
             <a href="#" @click.prevent="examples = !examples">
@@ -22,26 +28,3 @@
         </table>
     </div>
 </template>
-
-<script>
-export default {
-    props: {
-        modelValue: { required: true },
-    },
-    emits: ['update:modelValue'],
-    data() {
-        return {
-            examples: false,
-            enabled: this.modelValue,
-        };
-    },
-    watch: {
-        enabled() {
-            this.$emit('update:modelValue', this.enabled);
-        },
-        modelValue() {
-            this.enabled = this.modelValue;
-        },
-    },
-};
-</script>

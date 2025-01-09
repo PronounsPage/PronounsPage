@@ -15,7 +15,7 @@ const COLOURS = [
     '#d63384',
 ];
 
-type Dataset = Record<number | string, number>;
+export type Dataset = Record<number | string, number>;
 
 const props = withDefaults(defineProps<{
     label: string;

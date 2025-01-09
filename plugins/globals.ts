@@ -23,7 +23,7 @@ declare global {
 declare module '#app' {
     interface NuxtApp {
         $translator: Translator;
-        $t<T extends string | string[] = string>(key: string, params?: Record<string, string>, warn?: boolean): NoInfer<T>;
+        $t<T extends string | string[] = string>(key: string, params?: Record<string, string | number>, warn?: boolean): NoInfer<T>;
         $te(key: string, fallback?: boolean): boolean;
         $translateForPronoun(str: string, pronoun: Pronoun | null): string;
         $locales: Record<string, LocaleDescription>;
@@ -38,7 +38,7 @@ declare module '#app' {
 declare module 'vue' {
     interface ComponentCustomProperties {
         $translator: Translator;
-        $t<T extends string | string[] = string>(key: string, params?: Record<string, string>, warn?: boolean): NoInfer<T>;
+        $t<T extends string | string[] = string>(key: string, params?: Record<string, string | number>, warn?: boolean): NoInfer<T>;
         $te(key: string, fallback?: boolean): boolean;
         $translateForPronoun(str: string, pronoun: Pronoun | null): string;
         $locales: Record<string, LocaleDescription>;

@@ -1,3 +1,18 @@
+<script setup lang="ts">
+import type { InternalApi } from 'nitropack/types';
+import { useFetch } from 'nuxt/app';
+
+const props = withDefaults(defineProps<{
+    type: keyof InternalApi['/api/admin/moderation']['get'];
+    label?: string;
+    emphasise?: boolean;
+}>(), {
+    label: 'Moderation rules',
+});
+
+const { data: moderation } = await useFetch('/api/admin/moderation', { server: false, lazy: true, pick: [props.type] });
+</script>
+
 <template>
     <details v-if="moderation" class="border mb-3">
         <summary :class="[emphasise ? 'bg-warning' : 'bg-light', 'p-3']">
@@ -15,21 +30,3 @@
         </div>
     </details>
 </template>
-
-<script>
-import { useFetch } from 'nuxt/app';
-
-export default {
-    props: {
-        type: { required: true },
-        label: { default: 'Moderation rules' },
-        emphasise: { type: Boolean },
-    },
-    async setup() {
-        const { data: moderation } = await useFetch('/api/admin/moderation', { server: false, lazy: true });
-        return {
-            moderation,
-        };
-    },
-};
-</script>

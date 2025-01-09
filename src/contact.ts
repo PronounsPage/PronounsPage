@@ -2,13 +2,14 @@ import type { Config, Link } from '~/locale/config.ts';
 import type { Translator } from '~/src/translator.ts';
 
 interface ContactLink extends Link {
+    url: string;
     group: string;
     colour: string;
     avatar?: string | undefined;
 }
 
 type Group = 'all' | 'calendar' | 'polish' | 'shop';
-type GroupedLinks = Partial<Record<Group, Record<string, Link>>>;
+type GroupedLinks = Partial<Record<Group, Record<string, Link & { url: string }>>>;
 
 export const contact: GroupedLinks = {
     all: {

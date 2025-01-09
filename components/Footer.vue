@@ -1,3 +1,52 @@
+<script setup lang="ts">
+import { useFetch } from 'nuxt/app';
+
+import useConfig from '~/composables/useConfig.ts';
+import useDialogue from '~/composables/useDialogue.ts';
+import { getContactLinks, getSocialLinks } from '~/src/contact.ts';
+import { sessionCookieSetting } from '~/src/cookieSettings.ts';
+import { groupBy } from '~/src/helpers.ts';
+import { useMainStore } from '~/store/index.ts';
+
+const translationModeVisibleCookie = useCookie('translationModeVisible', sessionCookieSetting);
+
+const { $translator: translator, $isGranted: isGranted } = useNuxtApp();
+const config = useConfig();
+const runtimeConfig = useRuntimeConfig();
+const store = useMainStore();
+
+const links = groupBy(
+    [...getContactLinks(config, translator), ...getSocialLinks(config)],
+    (l) => l.group,
+);
+
+const versionFrontend = runtimeConfig.public.version;
+const versionBackend = useFetch('/api/version', { server: false, lazy: true });
+
+const dialogue = useDialogue();
+const translationMode = async () => {
+    if (!store.user) {
+        await dialogue.alert(translator.translate('translationMode.logIn'));
+        return;
+    }
+    await dialogue.alert(translator.translate('translationMode.welcome'));
+    store.showTranslationMode();
+    translationModeVisibleCookie.value = 'true';
+};
+
+const adsVisible = ref(false);
+onMounted(() => {
+    adsVisible.value = parseInt(localStorage.getItem('adsVisible') || '0') === 1;
+});
+const toggleAds = async () => {
+    if (!isGranted()) {
+        return;
+    }
+    localStorage.setItem('adsVisible', adsVisible.value ? '0' : '1');
+    window.location.reload();
+};
+</script>
+
 <template>
     <footer v-if="config.header" class="bg-light border-top shadow mt-5">
         <div class="container-wide py-5">
@@ -188,60 +237,3 @@
         <!-- <a v-for="link in supportLinks" :key="link.url"  :href="link.url" target="_blank" rel="me">&nbsp;</a> -->
     </div>
 </template>
-
-<script>
-import { useFetch } from 'nuxt/app';
-
-import useConfig from '../composables/useConfig.ts';
-import useDialogue from '../composables/useDialogue.ts';
-import { getContactLinks, getSocialLinks, getSupportLinks } from '../src/contact.ts';
-import { sessionCookieSetting } from '../src/cookieSettings.ts';
-import { groupBy } from '../src/helpers.ts';
-import { useMainStore } from '../store/index.ts';
-
-export default {
-    setup() {
-        const translationModeVisibleCookie = useCookie('translationModeVisible', sessionCookieSetting);
-        const versionBackend = useFetch('/api/version', { server: false, lazy: true });
-        return {
-            config: useConfig(),
-            store: useMainStore(),
-            dialogue: useDialogue(),
-            translationModeVisibleCookie,
-            versionBackend,
-        };
-    },
-    data() {
-        return {
-            links: groupBy(
-                [...getContactLinks(this.config, this.$translator), ...getSocialLinks(this.config)],
-                (l) => l.group,
-            ),
-            supportLinks: [...getSupportLinks(this.$translator)],
-            versionFrontend: this.$config.public.version,
-            adsVisible: false,
-        };
-    },
-    async mounted() {
-        this.adsVisible = parseInt(localStorage.getItem('adsVisible') || '0') === 1;
-    },
-    methods: {
-        async translationMode() {
-            if (!this.$user()) {
-                await this.dialogue.alert(this.$t('translationMode.logIn'));
-                return;
-            }
-            await this.dialogue.alert(this.$t('translationMode.welcome'));
-            this.store.showTranslationMode();
-            this.translationModeVisibleCookie = 'true';
-        },
-        async toggleAds() {
-            if (!this.$isGranted()) {
-                return;
-            }
-            localStorage.setItem('adsVisible', this.adsVisible ? '0' : '1');
-            window.location.reload();
-        },
-    },
-};
-</script>

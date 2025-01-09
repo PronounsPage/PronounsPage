@@ -1,3 +1,16 @@
+<script setup lang="ts">
+import type { Dataset } from '~/components/Chart.vue';
+
+const props = defineProps<{
+    name: string;
+    data: Dataset[] | Dataset;
+    init?: 'daily' | 'cumulative';
+    header?: string;
+}>();
+
+const mode = ref(props.init);
+</script>
+
 <template>
     <div class="card">
         <div class="card-header">
@@ -20,19 +33,3 @@
         </div>
     </div>
 </template>
-
-<script>
-export default {
-    props: {
-        name: { required: true },
-        data: { required: true },
-        init: { default: '' },
-        header: {},
-    },
-    data() {
-        return {
-            mode: this.init,
-        };
-    },
-};
-</script>

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useFetch, useNuxtApp } from 'nuxt/app';
 
+import type { Dataset } from '~/components/Chart.vue';
 import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 
@@ -10,7 +11,7 @@ useSimpleHead({
     title: `${translator.translate('admin.header')} • Profiles`,
 }, translator);
 
-const { data: chart } = await useFetch(
+const { data: chart } = await useFetch<Dataset>(
     `/api/admin/stats/users-chart/${config.locale}`,
     { server: false, lazy: true },
 );
@@ -32,7 +33,7 @@ const { data: chart } = await useFetch(
             </h2>
 
             <Loading :value="chart">
-                <ChartSet :name="`profiles (${config.locale})`" :data="chart" init="cumulative" />
+                <ChartSet :name="`profiles (${config.locale})`" :data="chart!" init="cumulative" />
             </Loading>
         </div>
     </Page>

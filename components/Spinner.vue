@@ -1,3 +1,13 @@
+<script setup lang="ts">
+// https://codepen.io/mrrocks/pen/EiplA
+
+withDefaults(defineProps<{
+    size?: string;
+}>(), {
+    size: '1rem',
+});
+</script>
+
 <template>
     <svg
         class="spinner"
@@ -18,18 +28,6 @@
         />
     </svg>
 </template>
-
-<script>
-// https://codepen.io/mrrocks/pen/EiplA
-
-export default {
-    props: {
-        size: {
-            default: '1rem',
-        },
-    },
-};
-</script>
 
 <style lang="scss" scoped>
     @import "../assets/variables";

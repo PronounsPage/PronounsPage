@@ -181,7 +181,7 @@ const { $translator: translator } = useNuxtApp();
 
 const config = useConfig();
 const dialogue = useDialogue();
-const store = useMainStore();
+const { user, token } = storeToRefs(useMainStore());
 
 useSimpleHead({
     title: translator.translate('profile.editor.header'),
@@ -194,15 +194,15 @@ provide(addPronounInjectionKey, (pronoun) => {
 });
 
 let profilesData;
-if (store.user) {
-    profilesData = (await useFetch<UserWithProfiles>(`/api/profile/get/${encodeURIComponent(store.user.username)}`, {
+if (user.value) {
+    profilesData = (await useFetch<UserWithProfiles>(`/api/profile/get/${encodeURIComponent(user.value.username)}`, {
         params: {
             version: 2,
             props: 'flags,pronouns,names,age,timezone,links,customFlags,team,opinions,circle',
             [`lprops[${config.locale}]`]: 'all',
         },
         headers: {
-            authorization: `Bearer ${store.token}`,
+            authorization: `Bearer ${token.value}`,
         },
     })).data;
 } else {
@@ -229,17 +229,20 @@ const defaultOpinions = ref(opinionsToForm(opinions, translator));
 
 const router = useRouter();
 onMounted(() => {
-    if (import.meta.client && !store.user && config.user.route) {
+    if (import.meta.client && !user && config.user.route) {
         window.sessionStorage.setItem('after-login', window.location.pathname);
         router.push(`/${encodeURIComponent(config.user.route)}`);
     }
 });
 
 const save = async (): Promise<void> => {
+    if (!user.value) {
+        return;
+    }
     saving.value = true;
     try {
         await dialogue.postWithAlertOnError('/api/profile/save', {
-            username: store.user!.username,
+            username: user.value.username,
 
             opinions: formData.value.opinions,
             names: formData.value.names,
@@ -268,7 +271,7 @@ const save = async (): Promise<void> => {
 
             propagate: propagate.value,
         } satisfies SaveProfilePayload);
-        router.push(`/@${store.user!.username}`);
+        await router.push(`/@${user.value.username}`);
     } finally {
         saving.value = false;
     }
@@ -311,16 +314,16 @@ const propagateChanged = (field: string, checked: boolean): void => {
 
 <template>
     <Page v-if="config.profile.editorEnabled">
-        <MustLogin v-if="!$user()" />
+        <MustLogin v-if="!user" />
         <div v-else>
             <!-- <AdPlaceholder :phkey="['header', null]" /> -->
             <div class="mb-3 d-flex justify-content-between flex-column flex-md-row">
                 <h2 class="text-nowrap">
-                    <Avatar :user="$user()" />
+                    <Avatar :user="user" />
                     @{{ $user()?.username }}
                 </h2>
                 <div>
-                    <nuxt-link :to="`/@${$user()!.username}`" class="btn btn-outline-primary btn-sm">
+                    <nuxt-link :to="`/@${user.username}`" class="btn btn-outline-primary btn-sm">
                         <Icon v="id-card" />
                         <T>profile.show</T>
                     </nuxt-link>

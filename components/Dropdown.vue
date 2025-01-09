@@ -1,3 +1,26 @@
+<script setup lang="ts">
+withDefaults(defineProps<{
+    btnClass?: string;
+    menuClass?: string;
+    end?: boolean;
+}>(), {
+    btnClass: 'btn-secondary',
+});
+
+const shown = ref(false);
+
+onMounted(() => {
+    document.addEventListener('click', documentClicked);
+});
+onUnmounted(() => {
+    document.removeEventListener('click', documentClicked);
+});
+
+const documentClicked = () => {
+    shown.value = false;
+};
+</script>
+
 <template>
     <div class="dropdown">
         <button
@@ -17,34 +40,6 @@
         </ul>
     </div>
 </template>
-
-<script>
-export default {
-    props: {
-        btnClass: { default: 'btn-secondary' },
-        menuClass: { default: '' },
-        end: { type: Boolean },
-    },
-    data() {
-        return {
-            shown: false,
-        };
-    },
-    mounted() {
-        document.addEventListener('click', this.documentClicked);
-    },
-    unmounted() {
-        document.removeEventListener('click', this.documentClicked);
-    },
-    methods: {
-        documentClicked() {
-            if (this.shown) {
-                this.shown = false;
-            }
-        },
-    },
-};
-</script>
 
 <style lang="scss" scoped>
     .dropdown-menu-end {
