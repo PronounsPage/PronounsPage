@@ -330,7 +330,8 @@ faq:
                     Stattdessen könntest du einfach fragen: „Was sind deine Pronomen?“ oder „Wie soll ich dich ansprechen?“)
                 - >
                     Es ist auch wichtig, es zu normalisieren, sich einfach mit seinen Pronomen vorzustellen.
-                    „Hi, Ich bin Michael, {/er=er/ihm}“. Es ist nicht schwer – aber für trans und nicht-binäre Menschen bedeutet es so viel!
+                    „Hi, Ich bin Michael, {/er=er/ihm}“.
+                    Es ist nicht schwer – aber für trans* und nicht-binäre Menschen bedeutet es so viel!
                     Online ist es noch einfacher: Füge einfach deine Pronomen (oder einen Link zu Beispielen von unserer Website) zu deiner „Bio“ hinzu.
                 - >
                     Denke auch daran, dass manche Menschen je nach Situation einen anderen Namen und andere Pronomen verwenden könnten.
@@ -367,7 +368,7 @@ faq:
             question: 'Warum sollte ich meine Pronomen in meine Social-Media-Bio schreiben?'
             answer:
                 - >
-                    Wenn du cis (= nicht trans) bist und du nutzt „{/sie=sie}“ oder „{/er=er}“ passen zu deinem Geschlecht,
+                    Wenn du cis (= nicht trans*) bist und du nutzt „{/sie=sie}“ oder „{/er=er}“ passen zu deinem Geschlecht,
                     denkst du vielleicht, dass deine Pronomen <em>eindeutig</em> sind.
                     Und ja, vielleicht stimmt das auch - solange dein Name im Profil genannt wird (und traditionell männlich oder weiblich ist)
                     oder wenn du ein Profilbild hast.
@@ -379,7 +380,7 @@ faq:
                     ob sie eine Transition hatten oder nicht (oder ob sie überhaupt eine Transition wollen).
                     Nicht-binäre Menschen sehen in der Regel nicht „nicht-binär“ aus, wir schulden niemandem Androgynität.
                 - >
-                    Das Teilen unserer Pronomen ist sehr wichtig für trans, nicht-binäre und genderqueere Menschen.
+                    Das Teilen unserer Pronomen ist sehr wichtig für trans*, nicht-binäre und genderqueere Menschen.
                     Leider werden wir dadurch auch bloßgestellt und ausgegrenzt.
                     Aber wenn cis Menschen das Gleiche tun, bedeutet das die Welt für uns.
                     Wir fühlen uns dann wohler, sicherer und willkommen.
@@ -411,7 +412,7 @@ faq:
                     Die Person sieht schließlich aus wie ein Mann, also wird es für mich einfacher sein!
                 - >
                     Nein! Es sind unsere Pronomen. Nicht unsere „bevorzugten Pronomen“. Es sind unsere Namen, nicht unsere „bevorzugten Namen“.
-                    Wenn du dich um deine trans- und nicht-binären Freunde und Lieben sorgst, dann nenne sie auf die richtige Weise.
+                    Wenn du dich um deine trans* und nicht-binären Freunde und Lieben sorgst, dann nenne sie auf die richtige Weise.
         gender-pronouns:
             question: 'Warum sollte ich nicht „Geschlechtspronomen“ sagen?'
             answer:
@@ -423,7 +424,7 @@ faq:
         bigger-problems:
             question: >
                 Gibt es nicht größere Problem in dieser Welt? Sollten wir nicht zuerst den Hunger in der Welt beenden,
-                bevor wir uns auf Pronomenproblematiken fokussieren?'
+                bevor wir uns auf Pronomenproblematiken fokussieren?
             answer:
                 - >
                     Das selbe Problem erscheint möglicherweise trivial und vernachlässigbar für einige,
@@ -552,11 +553,11 @@ faq:
                     Wir sind uns bewusst, dass einige Flaggen von einigen möglicherweise nicht gemocht werden (z. B.
                     aufgrund von Geschichten von TERFs, die versuchen, einen Begriff zu übernehmen und ihn transphob zu
                     machen, aufgrund mehrerer verwirrender Definitionen oder sogar aufgrund von Aspekten des Lebens eines
-                    Mythoscharakter's). Wir sind selbst queer und trans, und wir kümmern uns um unsere trans-Geschwister.
+                    Mythoscharakters). Wir sind selbst queer und trans*, und wir kümmern uns um unsere trans* Geschwister.
                     Leider ist es sehr schwierig, solche Entscheidungen zu treffen, wenn wir Nachrichten von
-                    Transmenschen erhalten, die darum bitten, eine Flagge hinzuzufügen, mit der sie sich ehrlich
-                    identifizieren, und auch von anderen Transmenschen, die darum bitten, sie zu entfernen, weil es
-                    Transmenschen ihrer meinung nach weh tut. Es ist nicht so, dass die Geschichte jedes Labels klar ist
+                    trans* Menschen erhalten, die darum bitten, eine Flagge hinzuzufügen, mit der sie sich ehrlich
+                    identifizieren, und auch von anderen trans* Menschen, die darum bitten, sie zu entfernen, weil es
+                    trans* Menschen ihrer meinung nach weh tut. Es ist nicht so, dass die Geschichte jedes Labels klar ist
                     oder dass es eine maßgebliche Quelle gibt, um sie nachzuschlagen. Und selbst wenn Queerphobe
                     versuchen, einige Begriffe verletzend zu machen, glauben wir an die Macht der Community, hasserfüllte
                     Begriffe zurückzuerobern.
@@ -566,7 +567,7 @@ faq:
         custom-pronouns:
             question: >
                 Meine Pronomen sind nicht gelistet /
-                Wenn ich pronomen zu meiner Visitenkarte hinzufüge sehe ich „Nicht erkennbares Format“
+                Wenn ich Pronomen zu meiner Visitenkarte hinzufüge sehe ich „Nicht erkennbares Format“
             answer:
                 - >
                     Es gibt einen Generator, mit dem du einen Link aus eigenen Formen generieren lassen kannst.
@@ -829,7 +830,7 @@ profile:
     flagsInfo: 'Ziehe deine Pride Flaggen per drag & drop in diesen Rahmen.'
     flagsCustom: 'Benutzerdefinierte Flaggen hochladen'
     flagsCustomWarning: 'Diese Flagge wurde von einer*m Nutzer*in hochgeladen. Das Team von pronouns.page ist nicht dafür verantwortlich.'
-    flagsAsterisk: 'Dies ist keine queere Identität, aber wir nehmen es für Menschen auf, die auf andere Weise queer sind (z. B. heterosexuelle trans Personen).'
+    flagsAsterisk: 'Dies ist keine queere Identität, aber wir nehmen es für Menschen auf, die auf andere Weise queer sind (z. B. heterosexuelle trans* Personen).'
     links: 'Links'
     linksRecommended: 'Wir empfehlen Verlinkung zu'
     verifiedLinks:
