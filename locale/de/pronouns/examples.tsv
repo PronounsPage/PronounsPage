@@ -1,8 +1,9 @@
 singular	plural
-{'pronoun_n} ist so süß.	{'pronoun_n} sind so süß.
+{'pronoun_n} liest gerne.	{'pronoun_n} lesen gerne.
 Ist das {possessive_determiner_m_n} Hund?	
 Ich bin {pronoun_d} erst kürzlich begegnet.	
 Ich verstehe {pronoun_a} so gut.	
+{'pronoun_n} ist so süß.	{'pronoun_n} sind so süß.
 Darum kümmert sich {pronoun_n}.	Darum kümmern sich {pronoun_n}.
 {'pronoun_n} hat das Telefon abgehoben.	{'pronoun_n} haben das Telefon abgehoben.
 {'pronoun_n} spricht während {pronoun_n} schläft.	{'pronoun_n} sprechen während {pronoun_n} schläft.
@@ -16,10 +17,13 @@ Wir haben das letzte Mal über {pronoun_a} gesprochen.
 {'pronoun_a} kenne ich schon lange.	
 Kannst du {pronoun_d} Bescheid geben, wenn {possessive_determiner_f_n} Katze aufwacht?	
 {'possessive_determiner_f_n} Abschlussfeier beginnt bald.	
+Ich bin gerne in {possessive_determiner_f_g} Stadt.	
+Ich glaube {possessive_determiner_f_d} Aussage.	
 {'pronoun_n} kümmert sich sehr gut um {possessive_determiner_f_a} Katze.	{'pronoun_n} kümmern sich sehr gut um {possessive_determiner_f_a} Katze.
 Ich habe {pronoun_a} gefragt, ob ich {possessive_determiner_m_a} Bleistift ausleihen kann.	
 Heute hat {pronoun_n} {possessive_determiner_m_a} Apfel, {possessive_determiner_f_a} Birne und {possessive_determiner_n_a} Törtchen dabei.	Heute haben {pronoun_n} {possessive_determiner_m_a} Apfel, {possessive_determiner_f_a} Birne und {possessive_determiner_n_a} Törtchen dabei.
 {'possessive_determiner_n_n} Kaninchen spielt mit {possessive_determiner_m_d} Hund.	
+Gestern fand {possessive_determiner_n_n} großes Fest statt.	
 Das ist das Ladekabel {possessive_determiner_m_g} Computers.	
 Der Stall {possessive_determiner_n_g} Pferdes wird von {pronoun_d} wöchentlich besucht.	
 Mit {possessive_determiner_n_d} Fahrrad kommt {pronoun_n} sicher ans Ziel.	Mit {possessive_determiner_n_d} Fahrrad kommen {pronoun_n} sicher ans Ziel.
@@ -55,9 +59,11 @@ Heute sind die Bücher angekommen, bitte gebe {pronoun_d} {possessive_pronoun_pl
 {‘demonstrative_n} drüben ist hübsch.	{‘demonstrative_n} drüben sind hübsch.
 Gib das einfach {demonstrative_d} da.	
 Mit {pronoun_equal} komme ich gut zurecht.	
+{'pronoun_equal} solltest du wie Goldstaub behandeln.	
 Mein Fahrrad ist schneller als das {possessive_pronoun_substantivized}.	
 {'pronoun_n} möchte nicht, dass wir nur {adverb_because} einen Umweg fahren.	{'pronoun_n} möchten nicht, dass wir nur {adverb_because} einen Umweg fahren.
 {'adverb_because} sollen wir nicht auf {pronoun_a} warten.	
 {'adverb_back_then} wurden {possessive_determiner_pl_n} Ideen kontrovers diskutiert.	
 Mit {possessive_determiner_f_d} großer Geduld reagiert {pronoun_n} {adverb_by} gelassen auf die unruhige Situation.	Mit {possessive_determiner_f_d} großer Geduld reagieren {pronoun_n} {adverb_by} gelassen auf die unruhige Situation.
+{'adverb_by} bestehen keine weiteren Einwände.	
 Das {adjective_back_then}e Motto lautete: „Wir schaffen das!“	
