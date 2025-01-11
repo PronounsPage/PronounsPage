@@ -2,20 +2,21 @@
 import { addSlash } from '~/src/helpers.ts';
 import { addPronounInjectionKey } from '~/src/injectionKeys.ts';
 
-defineProps<{
+const props = defineProps<{
     path: string;
 }>();
 
 const addPronoun = inject(addPronounInjectionKey, undefined);
 
 const config = useConfig();
+
+const link = computed(() => {
+    return addSlash(`${config.pronouns.prefix || ''}/${props.path.replaceAll(/[^\w`&/|,:]+/g, encodeURIComponent)}`);
+});
 </script>
 
 <template>
-    <nuxt-link
-        v-if="addPronoun === undefined"
-        :to="addSlash(`${config.pronouns.prefix || ''}/${encodeURIComponent(path)}`)"
-    >
+    <nuxt-link v-if="addPronoun === undefined" :to="link">
         <slot></slot>
     </nuxt-link>
     <template v-else>
