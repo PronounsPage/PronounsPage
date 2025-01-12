@@ -233,7 +233,8 @@ const toggleAds = async () => {
         </div>
     </footer>
     <div v-else>
-        <a v-for="link in links" :key="link.url" :href="link.url" target="_blank" rel="me">&nbsp;</a>
-        <!-- <a v-for="link in supportLinks" :key="link.url"  :href="link.url" target="_blank" rel="me">&nbsp;</a> -->
+        <template v-for="groupLinks in links">
+            <a v-for="link in groupLinks" :key="link.url" :href="link.url" target="_blank" rel="me">&nbsp;</a>
+        </template>
     </div>
 </template>
