@@ -1,9 +1,5 @@
-<template>
-    <canvas></canvas>
-</template>
-
-<script>
-import { sleep } from '../src/helpers.ts';
+<script setup lang="ts">
+import type { ChartDataset, ChartOptions, ChartType } from 'chart.js';
 
 const COLOURS = [
     '#C71585',
@@ -19,80 +15,82 @@ const COLOURS = [
     '#d63384',
 ];
 
-export default {
-    props: {
-        label: { required: true },
-        data: { required: true },
-        cumulative: { type: Boolean },
-        type: { default: 'line' },
-        options: { default: () => {
-            return {
-                responsive: true,
-                interaction: {
-                    intersect: false,
-                    mode: 'index',
-                },
-            };
-        } },
-    },
-    async created() {
-    },
-    async mounted() {
-        await this.$loadScript('charts', 'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.7.0/chart.min.js');
-        this.drawChart();
-    },
-    methods: {
-        buildDataset(data, label, colour) {
-            return {
-                label,
-                data: this.cumulative
-                    ? this.accumulate(Object.values(data))
-                    : Object.values(data),
-                fill: false,
-                backgroundColor: colour,
-                borderColor: colour,
-            };
-        },
-        isMultiDataset(data) {
-            return Object.values(data).length > 0 && typeof Object.values(data)[0] === 'object';
-        },
-        async drawChart() {
-            let tries = 0;
-            while (window.Chart === undefined) {
-                await sleep(100);
-                if (tries++ > 1000) {
-                    return;
-                }
-            }
+export type Dataset = Record<number | string, number>;
 
-            let colourIndex = 0;
-            new window.Chart(this.$el.getContext('2d'), {
-                type: this.type,
-                data: {
-                    labels: this.isMultiDataset(this.data)
-                        ? Array.from(Object.values(this.data).reduce((carry, item) => {
-                                for (const key in item) {
-                                    carry.add(key);
-                                }
-                                return carry;
-                            }, new Set()))
-                        : Object.keys(this.data),
-                    datasets: this.isMultiDataset(this.data)
-                        ? Object.entries(this.data).map(([key, data]) => this.buildDataset(data, key, COLOURS[colourIndex++ % COLOURS.length]))
-                        : [this.buildDataset(this.data, this.label, COLOURS[0])],
-                },
-                options: this.options,
-            });
+const props = withDefaults(defineProps<{
+    label: string;
+    data: Dataset[] | Dataset;
+    cumulative?: boolean;
+    type?: ChartType;
+    options?: ChartOptions;
+}>(), {
+    type: 'line',
+    options: () => ({
+        responsive: true,
+        interaction: {
+            intersect: false,
+            mode: 'index',
         },
-        accumulate(values) {
-            const newValues = [];
-            let acc = 0;
-            for (const v of values) {
-                acc += v;
-                newValues.push(acc);
-            }
-            return newValues;
+    }),
+});
+
+onMounted(async () => {
+    await drawChart();
+});
+
+const buildDataset = (data: Dataset, label: string, colour: string): ChartDataset => {
+    return {
+        label,
+        data: props.cumulative
+            ? accumulate(Object.values(data))
+            : Object.values(data),
+        fill: false,
+        backgroundColor: colour,
+        borderColor: colour,
+    };
+};
+const isMultiDataset = (data: Dataset[] | Dataset): data is Dataset[] => {
+    return Object.values(data).length > 0 && typeof Object.values(data)[0] === 'object';
+};
+
+const canvas = useTemplateRef<HTMLCanvasElement>('canvas');
+const drawChart = async () => {
+    if (!canvas.value) {
+        throw new Error('cannot find canvas');
+    }
+
+    let colourIndex = 0;
+    const { default: Chart } = await import('chart.js/auto');
+    new Chart(canvas.value, {
+        type: props.type,
+        data: {
+            labels: isMultiDataset(props.data)
+                ? Array.from(Object.values(props.data).reduce((carry, item) => {
+                        for (const key in item) {
+                            carry.add(key);
+                        }
+                        return carry;
+                    }, new Set()))
+                : Object.keys(props.data),
+            datasets: isMultiDataset(props.data)
+                ? Object.entries(props.data).map(([key, data]) => buildDataset(data, key, COLOURS[colourIndex++ % COLOURS.length]))
+                : [buildDataset(props.data, props.label, COLOURS[0])],
         },
-    },
+        options: props.options,
+    });
+};
+
+const accumulate = (values: number[]): number[] => {
+    const newValues = [];
+    let acc = 0;
+    for (const v of values) {
+        acc += v;
+        newValues.push(acc);
+    }
+    return newValues;
 };
 </script>
+
+<template>
+    <canvas ref="canvas"></canvas>
+</template>

@@ -1,3 +1,16 @@
+<script setup lang="ts" generic="T">
+const props = withDefaults(defineProps<{
+    value: T | undefined | null;
+    size?: string;
+}>(), {
+    size: '5rem',
+});
+
+const isLoaded = computed(() => {
+    return props.value !== undefined && props.value !== null;
+});
+</script>
+
 <template>
     <section class="w-100">
         <slot name="header"></slot>
@@ -9,17 +22,3 @@
         </p>
     </section>
 </template>
-
-<script>
-export default {
-    props: {
-        value: { required: true },
-        size: { default: '5rem' },
-    },
-    computed: {
-        isLoaded() {
-            return this.value !== undefined && this.value !== null;
-        },
-    },
-};
-</script>

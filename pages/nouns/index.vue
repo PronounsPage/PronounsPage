@@ -1,3 +1,36 @@
+<script setup lang="ts">
+import { useNuxtApp } from 'nuxt/app';
+
+import type NounsDictionary from '~/components/nouns/NounsDictionary.vue';
+import useConfig from '~/composables/useConfig.ts';
+import useSimpleHead from '~/composables/useSimpleHead.ts';
+import NounsExtra from '~/data/nouns/NounsExtra.vue';
+
+definePageMeta({
+    translatedPaths: (config) => translatedPathByConfigModule(config.nouns),
+});
+
+const NounsNav = useLocaleComponent('nouns', 'NounsNav');
+
+const { $translator: translator } = useNuxtApp();
+useSimpleHead({
+    title: translator.translate('nouns.headerLonger'),
+    description: translator.translate('nouns.description'),
+}, translator);
+
+const filter = useFilterWithCategory();
+const dictionarywrapper = useTemplateRef<HTMLDetailsElement>('dictionarywrapper');
+const collapsabledictionary = useTemplateRef<InstanceType<typeof NounsDictionary>>('collapsabledictionary');
+watchEffect(() => {
+    if (filter.value.text && dictionarywrapper.value) {
+        dictionarywrapper.value.open = true;
+        collapsabledictionary.value?.loadNouns();
+    }
+});
+
+const config = useConfig();
+</script>
+
 <template>
     <Page>
         <NounsNav />
@@ -31,44 +64,3 @@
         </NounsExtra>
     </Page>
 </template>
-
-<script lang="ts">
-import { useNuxtApp } from 'nuxt/app';
-import { defineComponent } from 'vue';
-
-import type NounsDictionary from '~/components/nouns/NounsDictionary.vue';
-import useConfig from '~/composables/useConfig.ts';
-import useSimpleHead from '~/composables/useSimpleHead.ts';
-import NounsExtra from '~/data/nouns/NounsExtra.vue';
-
-export default defineComponent({
-    components: { NounsNav: useLocaleComponent('nouns', 'NounsNav'), NounsExtra },
-    setup() {
-        definePageMeta({
-            translatedPaths: (config) => translatedPathByConfigModule(config.nouns),
-        });
-
-        const { $translator: translator } = useNuxtApp();
-        useSimpleHead({
-            title: translator.translate('nouns.headerLonger'),
-            description: translator.translate('nouns.description'),
-        }, translator);
-
-        const filter = useFilterWithCategory();
-        const dictionarywrapper = useTemplateRef<HTMLDetailsElement>('dictionarywrapper');
-        const collapsabledictionary = useTemplateRef<InstanceType<typeof NounsDictionary>>('collapsabledictionary');
-        watchEffect(() => {
-            if (filter.value.text && dictionarywrapper.value) {
-                dictionarywrapper.value.open = true;
-                collapsabledictionary.value?.loadNouns();
-            }
-        });
-
-        return {
-            config: useConfig(),
-            filter,
-            collapsabledictionary,
-        };
-    },
-});
-</script>

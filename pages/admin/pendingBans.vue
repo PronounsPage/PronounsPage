@@ -1,3 +1,25 @@
+<script setup lang="ts">
+import { useNuxtApp, useFetch } from 'nuxt/app';
+
+import useSimpleHead from '~/composables/useSimpleHead.ts';
+
+definePageMeta({
+    path: '/admin/pending-bans',
+});
+
+const { $translator: translator } = useNuxtApp();
+useSimpleHead({
+    title: `${translator.translate('admin.header')} • Pending bans`,
+}, translator);
+
+const banProposalsAsyncData = useFetch('/api/admin/ban-proposals');
+const allLocalesAsyncData = useFetch('/api/admin/all-locales');
+await Promise.all([banProposalsAsyncData, allLocalesAsyncData]);
+
+const banProposals = banProposalsAsyncData.data;
+const allLocales = allLocalesAsyncData.data;
+</script>
+
 <template>
     <Page>
         <NotFound v-if="!$isGranted('users') && !$isGranted('community')" />
@@ -28,12 +50,12 @@
                                 <a :href="`https://pronouns.page/@${proposal.username}`" target="_blank" rel="noopener">@{{ proposal.username }}</a>
                                 <ul v-if="proposal.profiles" class="small list-inline">
                                     <li
-                                        v-for="locale in proposal.profiles.split(',').filter((locale) => allLocales[locale])"
+                                        v-for="locale in proposal.profiles.split(',').filter((locale: string) => allLocales?.[locale])"
                                         :key="locale"
                                         class="list-inline-item"
                                     >
                                         <LocaleLink :link="`/@${proposal.username}`" :locale="locale">
-                                            {{ allLocales[locale].name }}
+                                            {{ allLocales?.[locale].name }}
                                         </LocaleLink>
                                     </li>
                                 </ul>
@@ -48,31 +70,3 @@
         </div>
     </Page>
 </template>
-
-<script>
-import { useNuxtApp, useFetch } from 'nuxt/app';
-
-import useSimpleHead from '~/composables/useSimpleHead.ts';
-
-export default {
-    async setup() {
-        definePageMeta({
-            path: '/admin/pending-bans',
-        });
-
-        const { $translator: translator } = useNuxtApp();
-        useSimpleHead({
-            title: `${translator.translate('admin.header')} • Pending bans`,
-        }, translator);
-
-        const banProposals = useFetch('/api/admin/ban-proposals');
-        const allLocales = useFetch('/api/admin/all-locales');
-        await Promise.all([banProposals, allLocales]);
-
-        return {
-            banProposals: banProposals.data.value,
-            allLocales: allLocales.data.value,
-        };
-    },
-};
-</script>

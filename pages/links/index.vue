@@ -1,3 +1,30 @@
+<script setup lang="ts">
+import { useNuxtApp } from 'nuxt/app';
+
+import useConfig from '~/composables/useConfig.ts';
+import useSimpleHead from '~/composables/useSimpleHead.ts';
+
+definePageMeta({
+    translatedPaths: (config) => translatedPathByConfigModule(config.links),
+});
+
+const { $translator: translator } = useNuxtApp();
+const config = useConfig();
+useSimpleHead({
+    title: translator.translate('links.headerLong'),
+}, translator);
+
+const blogShown = config.links.blog && !config.links.splitBlog;
+const { data: posts } = useAsyncData(async () => {
+    if (!blogShown) {
+        return [];
+    }
+    return await $fetch('/api/blog');
+}, {
+    lazy: true,
+});
+</script>
+
 <template>
     <Page v-if="config.links.enabled">
         <LinksNav />
@@ -34,41 +61,3 @@
         </section>
     </Page>
 </template>
-
-<script lang="ts">
-import { useNuxtApp } from 'nuxt/app';
-import { defineComponent } from 'vue';
-
-import useConfig from '~/composables/useConfig.ts';
-import useSimpleHead from '~/composables/useSimpleHead.ts';
-
-export default defineComponent({
-    setup() {
-        definePageMeta({
-            translatedPaths: (config) => translatedPathByConfigModule(config.links),
-        });
-
-        const { $translator: translator } = useNuxtApp();
-        const config = useConfig();
-        useSimpleHead({
-            title: translator.translate('links.headerLong'),
-        }, translator);
-
-        const blogShown = config.links.blog && !config.links.splitBlog;
-        const { data: posts } = useAsyncData(async () => {
-            if (!blogShown) {
-                return [];
-            }
-            return await $fetch('/api/blog');
-        }, {
-            lazy: true,
-        });
-
-        return {
-            config,
-            blogShown,
-            posts,
-        };
-    },
-});
-</script>

@@ -932,7 +932,7 @@ export interface NounRaw {
     approved?: boolean;
     base_id?: string | null;
     author?: string | null;
-    declension: unknown;
+    declension?: NounDeclension | null;
 }
 
 export const genders = ['masc', 'fem', 'neutr'] as const;
@@ -952,7 +952,7 @@ export class Noun implements Entry {
     approved: boolean;
     base: string | null;
     author: string | null;
-    declension: unknown;
+    declension: NounDeclension | null;
 
     constructor(config: Config, {
         id, masc, fem, neutr, mascPl, femPl, neutrPl, categories = null, sources = null, sourcesData = [],
@@ -1287,7 +1287,7 @@ export class TermsEntry implements Entry {
     }
 }
 
-interface NameConstructorParams {
+export interface NameRaw {
     id: string;
     name: string;
     origin: string;
@@ -1325,7 +1325,7 @@ export class Name {
     constructor({
         id, name, origin, meaning, usage, legally, pros, cons, notablePeople, links, namedays, namedaysComment,
         approved, base_id = null, author = null,
-    }: NameConstructorParams) {
+    }: NameRaw) {
         this.id = id;
         this.name = name;
         this.origin = origin;

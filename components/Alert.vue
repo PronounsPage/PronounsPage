@@ -1,3 +1,10 @@
+<script setup lang="ts">
+defineProps<{
+    type: string;
+    message?: string;
+}>();
+</script>
+
 <template>
     <div v-if="message" :class="`alert alert-${type}`">
         <p class="mb-0">
@@ -6,12 +13,3 @@
         </p>
     </div>
 </template>
-
-<script>
-export default {
-    props: {
-        type: { required: true },
-        message: {},
-    },
-};
-</script>

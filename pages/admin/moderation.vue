@@ -1,3 +1,14 @@
+<script setup lang="ts">
+import { useNuxtApp } from 'nuxt/app';
+
+import useSimpleHead from '~/composables/useSimpleHead.ts';
+
+const { $translator: translator } = useNuxtApp();
+useSimpleHead({
+    title: `${translator.translate('admin.header')} • Moderation rules`,
+}, translator);
+</script>
+
 <template>
     <Page>
         <NotFound v-if="!$isGranted('users') && !$isGranted('terms') && !$isGranted('sources') && !$isGranted('community')" />
@@ -20,19 +31,3 @@
         </div>
     </Page>
 </template>
-
-<script lang="ts">
-import { useNuxtApp } from 'nuxt/app';
-import { defineComponent } from 'vue';
-
-import useSimpleHead from '~/composables/useSimpleHead.ts';
-
-export default defineComponent({
-    setup() {
-        const { $translator: translator } = useNuxtApp();
-        useSimpleHead({
-            title: `${translator.translate('admin.header')} • Moderation rules`,
-        }, translator);
-    },
-});
-</script>

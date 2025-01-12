@@ -1,3 +1,21 @@
+<script setup lang="ts">
+import useConfig from '../composables/useConfig.ts';
+import { SourceLibrary } from '../src/classes.ts';
+
+const config = useConfig();
+
+const { data: sources } = useAsyncData(async () => {
+    if (!config.pronouns.enabled || !config.pronouns.null || !config.pronouns.null.routes) {
+        return;
+    }
+    const key = config.pronouns.null.routes[0];
+    const sourcesRaw = await $fetch(`/api/sources?pronoun=${key}`);
+    return {
+        '': new SourceLibrary(config, sourcesRaw).getForPronoun(key),
+    };
+});
+</script>
+
 <template>
     <div v-if="config.pronouns.null && config.pronouns.null.ideas && config.pronouns.null.ideas.length">
         <section v-for="idea in config.pronouns.null.ideas">
@@ -22,30 +40,3 @@
         </section>
     </div>
 </template>
-
-<script>
-import useConfig from '../composables/useConfig.ts';
-import { SourceLibrary } from '../src/classes.ts';
-
-export default {
-    setup() {
-        const config = useConfig();
-
-        const { data: sources } = useAsyncData(async () => {
-            if (!this.config.pronouns.null.routes) {
-                return;
-            }
-            const key = this.config.pronouns.null.routes[0];
-            const sourcesRaw = await $fetch(`/api/sources?pronoun=${key}`);
-            return {
-                '': new SourceLibrary(this.config, sourcesRaw).getForPronoun(key),
-            };
-        });
-
-        return {
-            config,
-            sources,
-        };
-    },
-};
-</script>

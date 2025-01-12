@@ -40,6 +40,20 @@ declare module '*/nouns/nounTemplates.tsv' {
     export default data;
 }
 
+declare module 'locale/pl/nouns/dukatywy.tsv' {
+    import type { NounTemplatesData } from '~/locale/data.ts';
+
+    const data: NounTemplatesData[];
+    export default data;
+}
+
+declare module 'locale/pl/nouns/iksatywy.tsv' {
+    import type { NounTemplatesData } from '~/locale/data.ts';
+
+    const data: NounTemplatesData[];
+    export default data;
+}
+
 declare module '*.tsv' {
     const data: Record<string, any>[];
     export default data;

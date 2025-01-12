@@ -27,15 +27,3 @@
     </section>
     -->
 </template>
-
-<script>
-import { getSupportLinks } from '../src/contact.js';
-
-export default {
-    data() {
-        return {
-            links: [...getSupportLinks(this.$translator)],
-        };
-    },
-};
-</script>

@@ -1,3 +1,16 @@
+<script setup lang="ts">
+import { useNuxtApp } from 'nuxt/app';
+
+import useSimpleHead from '~/composables/useSimpleHead.ts';
+
+const { $translator: translator } = useNuxtApp();
+useSimpleHead({
+    title: `${translator.translate('admin.header')} • Expenses`,
+}, translator);
+
+const { data: moderation } = await useFetch('/api/admin/moderation', { pick: ['expenses'] });
+</script>
+
 <template>
     <Page>
         <NotFound v-if="!$isGranted('panel')" />
@@ -18,26 +31,7 @@
                     </nuxt-link>
                 </span>
             </p>
-            <div v-html="moderation.expenses"></div>
+            <div v-html="moderation?.expenses"></div>
         </div>
     </Page>
 </template>
-
-<script>
-import { useNuxtApp } from 'nuxt/app';
-
-import useSimpleHead from '~/composables/useSimpleHead.ts';
-
-export default {
-    async setup() {
-        const { $translator: translator } = useNuxtApp();
-        useSimpleHead({
-            title: `${translator.translate('admin.header')} • Expenses`,
-        }, translator);
-
-        return {
-            moderation: await $fetch('/api/admin/moderation'),
-        };
-    },
-};
-</script>

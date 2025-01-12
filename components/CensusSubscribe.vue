@@ -1,3 +1,25 @@
+<script setup lang="ts">
+import useDialogue from '~/composables/useDialogue.ts';
+
+const email = ref('');
+const saving = ref(false);
+const subscribed = ref(false);
+
+const dialogue = useDialogue();
+const subscribe = async () => {
+    saving.value = true;
+    try {
+        await dialogue.postWithAlertOnError('/api/subscription/subscribe', {
+            type: 'census',
+            email: email.value,
+        });
+        subscribed.value = true;
+    } finally {
+        saving.value = false;
+    }
+};
+</script>
+
 <template>
     <div class="alert alert-light border">
         <p><T>census.subscribe.encouragement</T></p>
@@ -20,36 +42,3 @@
         </form>
     </div>
 </template>
-
-<script>
-import useDialogue from '../composables/useDialogue.ts';
-
-export default {
-    setup() {
-        return {
-            dialogue: useDialogue(),
-        };
-    },
-    data() {
-        return {
-            email: '',
-            saving: false,
-            subscribed: false,
-        };
-    },
-    methods: {
-        async subscribe() {
-            this.saving = true;
-            try {
-                await this.dialogue.postWithAlertOnError('/api/subscription/subscribe', {
-                    type: 'census',
-                    email: this.email,
-                });
-                this.subscribed = true;
-            } finally {
-                this.saving = false;
-            }
-        },
-    },
-};
-</script>

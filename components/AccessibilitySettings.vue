@@ -1,3 +1,26 @@
+<script setup lang="ts">
+import { useMainStore } from '../store/index.ts';
+
+const store = useMainStore();
+
+const reducedColours = ref(false);
+const reducedItems = ref(false);
+
+watch(reducedColours, () => {
+    document.body.classList.toggle('reduced-colours', reducedColours.value);
+    localStorage.setItem('reducedColours', reducedColours.value.toString());
+});
+watch(reducedItems, () => {
+    localStorage.setItem('reducedItems', reducedItems.value.toString());
+    store.setReducedItems(reducedItems.value);
+});
+onMounted(() => {
+    reducedColours.value = localStorage.getItem('reducedColours') === 'true';
+    reducedItems.value = localStorage.getItem('reducedItems') === 'true';
+    store.setReducedItems(reducedItems.value);
+});
+</script>
+
 <template>
     <ul class="list-inline">
         <li class="list-inline-item">
@@ -17,36 +40,3 @@
         </li>
     </ul>
 </template>
-
-<script>
-import { useMainStore } from '../store/index.ts';
-
-export default {
-    setup() {
-        return {
-            store: useMainStore(),
-        };
-    },
-    data() {
-        return {
-            reducedColours: false,
-            reducedItems: false,
-        };
-    },
-    watch: {
-        reducedColours(v) {
-            document.body.classList.toggle('reduced-colours', v);
-            localStorage.setItem('reducedColours', v);
-        },
-        reducedItems(v) {
-            localStorage.setItem('reducedItems', v);
-            this.store.setReducedItems(this.reducedItems);
-        },
-    },
-    mounted() {
-        this.reducedColours = localStorage.getItem('reducedColours') === 'true';
-        this.reducedItems = localStorage.getItem('reducedItems') === 'true';
-        this.store.setReducedItems(this.reducedItems);
-    },
-};
-</script>

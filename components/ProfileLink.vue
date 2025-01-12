@@ -12,14 +12,15 @@
 import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
 
-import useDialogue from '../composables/useDialogue.ts';
-import useLinkUtils from '../composables/useLinkUtils.ts';
-import type { Metadata, NiceLink } from '../composables/useLinkUtils.ts';
+import useDialogue from '~/composables/useDialogue.ts';
+import useLinkUtils from '~/composables/useLinkUtils.ts';
+import type { NiceLink } from '~/composables/useLinkUtils.ts';
+import type { LinkMetadata } from '~/src/profile.ts';
 
 export default defineComponent({
     props: {
         link: { required: true, type: String },
-        metadata: { type: Object as PropType<Metadata> },
+        metadata: { type: Object as PropType<LinkMetadata> },
         expand: { type: Boolean },
         verifiedLinks: {
             type: Object as PropType<Record<string, string>>,

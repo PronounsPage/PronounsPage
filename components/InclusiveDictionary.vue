@@ -337,9 +337,7 @@ const remove = async (entry: InclusiveEntry): Promise<void> => {
 
         <Separator icon="plus" />
 
-        <div class="px-3">
-            <InclusiveSubmitForm ref="form" @submit="reloadEntries()" />
-        </div>
+        <InclusiveSubmitForm ref="form" @submit="reloadEntries()" />
     </Loading>
 </template>
 

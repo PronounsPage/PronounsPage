@@ -1,3 +1,22 @@
+<script setup lang="ts">
+import { useFetch, useNuxtApp } from 'nuxt/app';
+
+import type { Dataset } from '~/components/Chart.vue';
+import useConfig from '~/composables/useConfig.ts';
+import useSimpleHead from '~/composables/useSimpleHead.ts';
+
+const { $translator: translator } = useNuxtApp();
+const config = useConfig();
+useSimpleHead({
+    title: `${translator.translate('admin.header')} • Profiles`,
+}, translator);
+
+const { data: chart } = await useFetch<Dataset>(
+    `/api/admin/stats/users-chart/${config.locale}`,
+    { server: false, lazy: true },
+);
+</script>
+
 <template>
     <Page>
         <NotFound v-if="!$isGranted('users') && !$isGranted('community')" />
@@ -14,36 +33,8 @@
             </h2>
 
             <Loading :value="chart">
-                <ChartSet :name="`profiles (${config.locale})`" :data="chart" init="cumulative" />
+                <ChartSet :name="`profiles (${config.locale})`" :data="chart!" init="cumulative" />
             </Loading>
         </div>
     </Page>
 </template>
-
-<script lang="ts">
-import { useFetch, useNuxtApp } from 'nuxt/app';
-import { defineComponent } from 'vue';
-
-import useConfig from '~/composables/useConfig.ts';
-import useSimpleHead from '~/composables/useSimpleHead.ts';
-
-export default defineComponent({
-    async setup() {
-        const { $translator: translator } = useNuxtApp();
-        const config = useConfig();
-        useSimpleHead({
-            title: `${translator.translate('admin.header')} • Profiles`,
-        }, translator);
-
-        const { data: chart } = await useFetch(
-            `/api/admin/stats/users-chart/${config.locale}`,
-            { server: false, lazy: true },
-        );
-
-        return {
-            config: useConfig(),
-            chart,
-        };
-    },
-});
-</script>

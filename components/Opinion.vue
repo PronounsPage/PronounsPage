@@ -1,3 +1,39 @@
+<script setup lang="ts">
+import opinions, { type Opinion } from '~/src/opinions.ts';
+
+const props = withDefaults(defineProps<{
+    word: string;
+    pronunciation?: string | null;
+    opinion: string;
+    link?: unknown;
+    escape?: boolean;
+    customOpinions?: Record<string, Opinion & { description: string }>;
+    markdown?: boolean;
+}>(), {
+    escape: true,
+    customOpinions: () => ({}),
+});
+
+const { $translator: translator } = useNuxtApp();
+
+const op = computed((): (Opinion & { description: string }) | null => {
+    if (Object.hasOwn(opinions, props.opinion)) {
+        return {
+            ...opinions[props.opinion],
+            description: translator.translate(`profile.opinion.${props.opinion}`),
+        };
+    }
+
+    for (const op of Object.values(props.customOpinions)) {
+        if (op.icon === props.opinion) {
+            return op;
+        }
+    }
+
+    return null;
+});
+</script>
+
 <template>
     <span v-if="op" :class="[op.style, `colour-${op.colour}`]">
         <Tooltip :text="op.description">
@@ -8,47 +44,6 @@
         <Pronunciation v-if="pronunciation" :pronunciation="pronunciation" text />
     </span>
 </template>
-
-<script>
-import opinions from '../src/opinions.ts';
-
-export default {
-    props: {
-        word: { required: true },
-        pronunciation: { default: null, type: String },
-        opinion: { required: true },
-        link: {},
-        escape: { type: Boolean, default: () => true },
-        customOpinions: { default: () => {
-            return {};
-        } },
-        markdown: { type: Boolean },
-    },
-    data() {
-        return {
-            op: this.findOpinion(),
-        };
-    },
-    methods: {
-        findOpinion() {
-            if (opinions.hasOwnProperty(this.opinion)) {
-                return {
-                    ...opinions[this.opinion],
-                    description: this.$t(`profile.opinion.${this.opinion}`),
-                };
-            }
-
-            for (const op of Object.values(this.customOpinions)) {
-                if (op.icon === this.opinion) {
-                    return op;
-                }
-            }
-
-            return null;
-        },
-    },
-};
-</script>
 
 <style lang="scss" scoped>
 @import "assets/variables";

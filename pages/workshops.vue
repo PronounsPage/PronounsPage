@@ -19,6 +19,8 @@ const config = useConfig();
 
 <template>
     <Page v-if="config.workshops?.enabled">
+        <CommunityNav />
+
         <h2>
             <Icon v="chalkboard-teacher" />
             <T>workshops.headerLong</T>

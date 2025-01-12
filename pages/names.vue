@@ -1,3 +1,108 @@
+<script setup lang="ts">
+import { useNuxtApp } from 'nuxt/app';
+
+import type NameSubmitForm from '~/components/NameSubmitForm.vue';
+import useConfig from '~/composables/useConfig.ts';
+import useDialogue from '~/composables/useDialogue.ts';
+import useHash from '~/composables/useHash.ts';
+import useSimpleHead from '~/composables/useSimpleHead.ts';
+import { Name, type NameRaw } from '~/src/classes.ts';
+import { buildDict } from '~/src/helpers.ts';
+
+definePageMeta({
+    translatedPaths: (config) => translatedPathByConfigModule(config.names),
+});
+
+const { $translator: translator } = useNuxtApp();
+useSimpleHead({
+    title: translator.translate('names.headerLong'),
+    description: translator.translate('names.description'),
+}, translator);
+const { handleHash, setHash } = useHash();
+
+const namesAsyncData = useAsyncData(async () => {
+    const namesRaw = await $fetch<NameRaw[]>('/api/names');
+
+    return buildDict(function* () {
+        const sorted = namesRaw.sort((a, b) => {
+            if (a.approved && !b.approved) {
+                return 1;
+            }
+            if (!a.approved && b.approved) {
+                return -1;
+            }
+            return a.name.toLowerCase().localeCompare(b.name.toLowerCase());
+        });
+        for (const n of sorted) {
+            yield [n.id, new Name(n)];
+        }
+    });
+}, {
+    server: false,
+});
+
+const config = useConfig();
+
+const filter = ref('');
+watch(filter, () => {
+    setHash('', filter.value);
+});
+
+const names = computed(() => {
+    if (namesAsyncData.status.value !== 'success') {
+        return {};
+    }
+    return namesAsyncData.data.value!;
+});
+
+const filterBar = useTemplateRef('filterBar');
+onMounted(async () => {
+    handleHash('', (hash) => {
+        filter.value = hash;
+        if (hash) {
+            filterBar.value?.focus();
+        }
+    });
+});
+
+const visibleNames = computed(() => {
+    return Object.values(names.value).filter((n) => n.matches(filter.value));
+});
+
+const form = useTemplateRef<InstanceType<typeof NameSubmitForm>>('form');
+const edit = (name: Name) => {
+    form.value?.edit(name);
+};
+
+const dialogue = useDialogue();
+const approve = async (name: Name) => {
+    await dialogue.postWithAlertOnError(`/api/names/approve/${name.id}`);
+    if (name.base) {
+        delete names.value[name.base];
+    }
+    name.approved = true;
+    name.base = null;
+};
+const hide = async (name: Name) => {
+    await dialogue.postWithAlertOnError(`/api/names/hide/${name.id}`);
+    name.approved = false;
+};
+const remove = async (name: Name) => {
+    await dialogue.confirm(translator.translate('crud.removeConfirm'), 'danger');
+
+    await dialogue.postWithAlertOnError(`/api/names/remove/${name.id}`);
+    delete names.value[name.id];
+};
+
+// those must be methods, not computed, because when modified, they don't get updated in the view for some reason
+const namesCountApproved = () => {
+    return Object.values(names.value).filter((n) => n.approved).length;
+};
+const namesCountPending = () => {
+    return Object.values(names.value).filter((n) => !n.approved).length;
+};
+</script>
+
 <template>
     <Page>
         <NotFound v-if="!config.names || !config.names.enabled || !config.names.published && !$isGranted('names')" />
@@ -22,17 +127,18 @@
             </section>
 
             <FilterBar
+                ref="filterBar"
                 v-model="filter"
                 submit-button
-                @submit-clicked="$refs.form.$el.scrollIntoView({ block: 'center' })"
+                @submit-clicked="form?.focus()"
             />
 
             <section>
                 <Loading :value="namesAsyncData.data.value">
                     <ul class="list-group small">
-                        <template v-if="visibleNames().length">
-                            <li v-for="name in visibleNames()" :class="['list-group-item', name.approved ? '' : 'marked']">
-                                <Name :name="name">
+                        <template v-if="visibleNames.length">
+                            <li v-for="name in visibleNames" :class="['list-group-item', name.approved ? '' : 'marked']">
+                                <NamesEntry :name="name">
                                     <ul class="list-inline small">
                                         <template v-if="$isGranted('names')">
                                             <li v-if="name.author" class="list-inline-item small">
@@ -73,14 +179,14 @@
                                             </button>
                                         </li>
                                     </ul>
-                                </Name>
+                                </NamesEntry>
 
                                 <small v-if="name.base && names[name.base]">
                                     <hr>
                                     <p><strong><T>nouns.edited</T><T>quotation.colon</T></strong></p>
                                     <Diff switchable>
-                                        <template #before><Name :name="names[name.base]" /></template>
-                                        <template #after><Name :name="name" /></template>
+                                        <template #before><NamesEntry :name="names[name.base]" /></template>
+                                        <template #after><NamesEntry :name="name" /></template>
                                     </Diff>
                                 </small>
                             </li>
@@ -97,132 +203,10 @@
 
             <Separator icon="plus" />
 
-            <section class="px-3">
-                <NameSubmitForm ref="form" style="scroll-padding-top: 2rem;" />
-            </section>
+            <NameSubmitForm ref="form" />
         </div>
     </Page>
 </template>
-
-<script>
-import { useNuxtApp } from 'nuxt/app';
-import { defineComponent } from 'vue';
-
-import useConfig from '../composables/useConfig.ts';
-import useDialogue from '../composables/useDialogue.ts';
-import useHash from '../composables/useHash.ts';
-import useSimpleHead from '../composables/useSimpleHead.ts';
-import { Name } from '../src/classes.ts';
-import { buildDict } from '../src/helpers.ts';
-
-export default defineComponent({
-    setup() {
-        definePageMeta({
-            translatedPaths: (config) => translatedPathByConfigModule(config.names),
-        });
-
-        const { $translator: translator } = useNuxtApp();
-        useSimpleHead({
-            title: translator.translate('names.headerLong'),
-            description: translator.translate('names.description'),
-        }, translator);
-        const { handleHash, setHash } = useHash();
-
-        const namesAsyncData = useAsyncData(async () => {
-            const namesRaw = await $fetch('/api/names');
-
-            return buildDict(function* () {
-                const sorted = namesRaw.sort((a, b) => {
-                    if (a.approved && !b.approved) {
-                        return 1;
-                    }
-                    if (!a.approved && b.approved) {
-                        return -1;
-                    }
-                    return a.name.toLowerCase().localeCompare(b.name.toLowerCase());
-                });
-                for (const n of sorted) {
-                    yield [n.id, new Name(n)];
-                }
-            });
-        }, {
-            server: false,
-        });
-
-        return {
-            config: useConfig(),
-            dialogue: useDialogue(),
-            handleHash,
-            setHash,
-            namesAsyncData,
-        };
-    },
-    data() {
-        return {
-            filter: '',
-        };
-    },
-    computed: {
-        names() {
-            if (this.namesAsyncData.status.value !== 'success') {
-                return {};
-            }
-            return this.namesAsyncData.data.value;
-        },
-    },
-    watch: {
-        filter() {
-            this.setHash('', this.filter);
-        },
-    },
-    async mounted() {
-        this.handleHash('', (filter) => {
-            this.filter = filter;
-            if (filter) {
-                this.$refs.filter.focus();
-                this.$refs.filter.scrollIntoView();
-                setTimeout((_) => {
-                    this.$refs.filter.scrollIntoView();
-                }, 1000);
-            }
-        });
-    },
-    methods: {
-        visibleNames() {
-            return Object.values(this.names).filter((n) => n.matches(this.filter));
-        },
-        edit(name) {
-            this.$refs.form.edit(name);
-        },
-        async approve(name) {
-            await this.dialogue.postWithAlertOnError(`/api/names/approve/${name.id}`);
-            if (name.base) {
-                delete this.names[name.base];
-            }
-            name.approved = true;
-            name.base = null;
-        },
-        async hide(name) {
-            await this.dialogue.postWithAlertOnError(`/api/names/hide/${name.id}`);
-            name.approved = false;
-        },
-        async remove(name) {
-            await this.dialogue.confirm(this.$t('crud.removeConfirm'), 'danger');
-
-            await this.dialogue.postWithAlertOnError(`/api/names/remove/${name.id}`);
-            delete this.names[name.id];
-        },
-
-        // those must be methods, not computed, because when modified, they don't get updated in the view for some reason
-        namesCountApproved() {
-            return Object.values(this.names).filter((n) => n.approved).length;
-        },
-        namesCountPending() {
-            return Object.values(this.names).filter((n) => !n.approved).length;
-        },
-    },
-});
-</script>
 
 <style lang="scss">
     @import "assets/variables";

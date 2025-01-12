@@ -1,3 +1,34 @@
+<script setup lang="ts">
+import { useNuxtApp, useRoute, useFetch } from 'nuxt/app';
+
+import useSimpleHead from '~/composables/useSimpleHead.ts';
+
+const { $translator: translator } = useNuxtApp();
+useSimpleHead({
+    title: `${translator.translate('admin.header')} • Audit log`,
+}, translator);
+
+const route = useRoute();
+const { data: logEntries } = await useFetch<any[]>(
+    `/api/admin/audit-log/${route.params.username}/${route.params.id}`,
+    { default: () => [] },
+);
+
+const username = route.params.username;
+const userId = route.params.id;
+
+const categoryFilter = ref(null);
+
+const visibleLogEntries = computed(() => {
+    return logEntries.value.filter((logEntry) => {
+        return categoryFilter.value === null || logEntry.event.startsWith(`${categoryFilter.value}/`);
+    });
+});
+const categories = computed(() => {
+    return new Set(logEntries.value.map((e) => e.event.split('/')[0]));
+});
+</script>
+
 <template>
     <Page wide>
         <NotFound v-if="!$isGranted('*')" />
@@ -74,45 +105,6 @@
         </div>
     </Page>
 </template>
-
-<script>
-import { useNuxtApp, useRoute, useFetch } from 'nuxt/app';
-
-import useSimpleHead from '~/composables/useSimpleHead.ts';
-
-export default {
-    async setup() {
-        const { $translator: translator } = useNuxtApp();
-        useSimpleHead({
-            title: `${translator.translate('admin.header')} • Audit log`,
-        }, translator);
-
-        const route = useRoute();
-        const { data: logEntries } = await useFetch(`/api/admin/audit-log/${route.params.username}/${route.params.id}`);
-
-        return {
-            username: route.params.username,
-            userId: route.params.id,
-            logEntries,
-        };
-    },
-    data() {
-        return {
-            categoryFilter: null,
-        };
-    },
-    computed: {
-        visibleLogEntries() {
-            return this.logEntries.filter((logEntry) => {
-                return this.categoryFilter === null || logEntry.event.startsWith(`${this.categoryFilter}/`);
-            });
-        },
-        categories() {
-            return new Set(this.logEntries.map((e) => e.event.split('/')[0]));
-        },
-    },
-};
-</script>
 
 <style lang="scss" scoped>
 pre {

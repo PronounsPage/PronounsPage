@@ -2,6 +2,13 @@ import type { CustomEvent } from './calendar/helpers.ts';
 import type { Opinion } from './opinions.ts';
 import type { User } from './user.ts';
 
+import type { UserRow } from '~/server/express/user.ts';
+
+export interface UserWithProfiles extends Pick<UserRow, 'id' | 'username' | 'email' | 'avatarSource' | 'bannedReason' | 'bannedTerms' | 'bannedBy'> {
+    team: UserRow['roles'];
+    profiles: Record<string, Profile>;
+}
+
 export interface Profile {
     id: string;
     names: NameOpinion[];
@@ -27,7 +34,7 @@ export interface Profile {
     credentialsName: number | null;
     card: string | null;
     cardDark: string | null;
-    opinions: Record<string, Opinion>;
+    opinions: Record<string, Opinion & { description: string }>;
     circle: RelatedPerson[];
     sensitive: string[];
     markdown: boolean;

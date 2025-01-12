@@ -611,7 +611,7 @@ const cleanupBirthday = (bd: string | null): string | null => {
 };
 
 const cleanupOpinions = (opinions: OpinionFormValue[]) => {
-    const cleanOpinions: Record<string, Opinion> = {};
+    const cleanOpinions: Record<string, Opinion & { description: string }> = {};
     for (const opinion of opinions) {
         if (!opinion.icon || !opinion.description) {
             continue;

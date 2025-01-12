@@ -1,3 +1,103 @@
+<script setup lang="ts">
+import { DateTime, type DurationInput } from 'luxon';
+import { useNuxtApp } from 'nuxt/app';
+
+import useSimpleHead from '~/composables/useSimpleHead.ts';
+import { min, max, MONTHS, PERIODS, type TimesheetData } from '~/src/timesheets.ts';
+
+function* range(start: number, end: number) {
+    for (let i = start; i <= end; i++) {
+        yield i;
+    }
+}
+
+const { $translator: translator } = useNuxtApp();
+useSimpleHead({
+    title: `${translator.translate('admin.header')} • Timesheets overview`,
+}, translator);
+
+const { data: timesheets } = await useFetch<Record<string, TimesheetData>>(
+    '/api/admin/timesheets',
+    { default: () => ({}) },
+);
+
+const firstPeriod = '2020-2022';
+const startYear = ref(PERIODS[firstPeriod][0]);
+const startMonth = ref(PERIODS[firstPeriod][1]);
+const endYear = ref(PERIODS[firstPeriod][2]);
+const endMonth = ref(PERIODS[firstPeriod][3]);
+
+const years = [...range(min.year, max.year)];
+
+const hoursSummary = computed((): Record<string, number> => {
+    const hoursSummary: Record<string, number> = {};
+    if (!timesheets.value) {
+        return hoursSummary;
+    }
+
+    for (const [username, timesheetData] of Object.entries(timesheets.value)) {
+        const timesheet = timesheetData.timesheet;
+        let hours = 0;
+        for (const year of Object.keys(timesheet)) {
+            for (const month of Object.keys(timesheet[parseInt(year)])) {
+                if (!isInRange(parseInt(year), parseInt(month))) {
+                    continue;
+                }
+                for (const h of Object.values(timesheet[parseInt(year)][month])) {
+                    hours += h;
+                }
+            }
+        }
+        if (hours > 0) {
+            hoursSummary[username] = hours;
+        }
+    }
+    return hoursSummary;
+});
+
+const hoursSum = computed(() => {
+    let sum = 0;
+    for (const username in hoursSummary.value) {
+        if (!hoursSummary.value.hasOwnProperty(username) || timesheets.value[username].transfer === 'skip') {
+            continue;
+        }
+        sum += hoursSummary.value[username];
+    }
+    return sum;
+});
+const hoursSumTotal = computed(() => {
+    let sum = 0;
+    for (const username in hoursSummary.value) {
+        sum += hoursSummary.value[username];
+    }
+    return sum;
+});
+
+const setPeriod = (period: keyof typeof PERIODS) => {
+    startYear.value = PERIODS[period][0];
+    startMonth.value = PERIODS[period][1];
+    endYear.value = PERIODS[period][2];
+    endMonth.value = PERIODS[period][3];
+};
+
+const addPeriod = (offset: DurationInput) => {
+    const startTime = DateTime.fromObject({ year: startYear.value, month: startMonth.value }).plus(offset);
+    const endTime = DateTime.fromObject({ year: endYear.value, month: endMonth.value }).plus(offset);
+
+    startYear.value = startTime.year;
+    startMonth.value = startTime.month;
+    endYear.value = endTime.year;
+    endMonth.value = endTime.month;
+};
+const isInRange = (year: number, month: number): boolean => {
+    const x = DateTime.local(year, month, 15);
+    const begin = DateTime.local(startYear.value, startMonth.value, 1).startOf('month');
+    const end = DateTime.local(endYear.value, endMonth.value, 1).endOf('month');
+    // @ts-expect-error: DateTime.ts: number not in typings but in code (probably version mismatch)
+    return x.ts >= begin.ts && x.ts <= end.ts;
+};
+</script>
+
 <template>
     <Page wide>
         <NotFound v-if="!$isGranted('panel')" />
@@ -102,114 +202,3 @@
         </div>
     </Page>
 </template>
-
-<script>
-import { DateTime } from 'luxon';
-import { useNuxtApp } from 'nuxt/app';
-
-import useSimpleHead from '~/composables/useSimpleHead.ts';
-import { min, max, MONTHS, PERIODS } from '~/src/timesheets.js';
-
-function* range(start, end) {
-    for (let i = start; i <= end; i++) {
-        yield i;
-    }
-}
-
-export default {
-    async setup() {
-        const { $translator: translator } = useNuxtApp();
-        useSimpleHead({
-            title: `${translator.translate('admin.header')} • Timesheets overview`,
-        }, translator);
-
-        const { data: timesheets } = await useFetch('/api/admin/timesheets');
-
-        return {
-            timesheets,
-        };
-    },
-    data() {
-        const period = '2020-2022';
-        const [startYear, startMonth, endYear, endMonth] = PERIODS[period];
-        return {
-            PERIODS,
-            MONTHS,
-            startYear,
-            startMonth,
-            endYear,
-            endMonth,
-            years: [...range(min.year, max.year)],
-        };
-    },
-    computed: {
-        hoursSummary() {
-            const hoursSummary = {};
-            for (const username in this.timesheets) {
-                if (!this.timesheets.hasOwnProperty(username)) {
-                    continue;
-                }
-                let hours = 0;
-                const timesheet = this.timesheets[username].timesheet;
-                for (const year in timesheet) {
-                    if (!timesheet.hasOwnProperty(year)) {
-                        continue;
-                    }
-                    for (const month in timesheet[year]) {
-                        if (!timesheet[year].hasOwnProperty(month)) {
-                            continue;
-                        }
-                        if (!this.isInRange(parseInt(year), parseInt(month))) {
-                            continue;
-                        }
-                        for (const h of Object.values(timesheet[year][month])) {
-                            hours += h;
-                        }
-                    }
-                }
-                if (hours > 0) {
-                    hoursSummary[username] = hours;
-                }
-            }
-            return hoursSummary;
-        },
-        hoursSum() {
-            let sum = 0;
-            for (const username in this.hoursSummary) {
-                if (!this.hoursSummary.hasOwnProperty(username) || this.timesheets[username].transfer === 'skip') {
-                    continue;
-                }
-                sum += this.hoursSummary[username];
-            }
-            return sum;
-        },
-        hoursSumTotal() {
-            let sum = 0;
-            for (const username in this.hoursSummary) {
-                sum += this.hoursSummary[username];
-            }
-            return sum;
-        },
-    },
-    methods: {
-        setPeriod(period) {
-            [this.startYear, this.startMonth, this.endYear, this.endMonth] = PERIODS[period];
-        },
-        addPeriod(offset) {
-            const startTime = DateTime.fromObject({ year: this.startYear, month: this.startMonth }).plus(offset);
-            const endTime = DateTime.fromObject({ year: this.endYear, month: this.endMonth }).plus(offset);
-
-            this.startYear = startTime.year;
-            this.startMonth = startTime.month;
-            this.endYear = endTime.year;
-            this.endMonth = endTime.month;
-        },
-        isInRange(year, month) {
-            const x = DateTime.local(year, month, 15);
-            const begin = DateTime.local(this.startYear, this.startMonth, 1).startOf('month');
-            const end = DateTime.local(this.endYear, this.endMonth, 1).endOf('month');
-            return x.ts >= begin.ts && x.ts <= end.ts;
-        },
-    },
-};
-</script>

@@ -1,3 +1,9 @@
+<script setup lang="ts">
+defineProps<{
+    wide?: boolean;
+}>();
+</script>
+
 <template>
     <div class="main-asides d-flex flex-column flex-xxl-row justify-content-center align-items-center align-items-xxl-stretch">
         <aside v-if="!wide" class="aside-left p-0 p-xxl-3">
@@ -18,14 +24,6 @@
         <main><slot name="below"></slot></main>
     </div>
 </template>
-
-<script>
-export default {
-    props: {
-        wide: { type: Boolean },
-    },
-};
-</script>
 
 <style lang="scss" scoped>
 @import "assets/variables";

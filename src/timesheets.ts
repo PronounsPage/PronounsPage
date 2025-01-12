@@ -1,5 +1,20 @@
 import { DateTime } from 'luxon';
 
+export type Timesheet = Record<number, Record<string, Record<string, number>>>;
+export interface TimesheetData {
+    timesheet: Timesheet;
+    transfer: keyof typeof TRANSFER_METHODS | '';
+    details: {
+        bank_name: string;
+        bank_iban: string;
+        bank_bic: string;
+        paypal_email: string;
+        charity_name: string;
+        charity_url: string;
+        notes: string;
+    };
+}
+
 const now = DateTime.now();
 const prevMonth = now.minus({ months: 1 });
 export const max = now;
@@ -26,7 +41,7 @@ export const AREAS = [
     'documentation',
     'community',
     'other',
-];
+] as const;
 
 export const MONTHS = {
     1: 'Jan',

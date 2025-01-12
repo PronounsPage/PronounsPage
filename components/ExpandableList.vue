@@ -1,3 +1,68 @@
+<script setup lang="ts" generic="T">
+import { useMainStore } from '~/store/index.ts';
+
+const props = withDefaults(defineProps<{
+    values: T[];
+    limit: number;
+    reducedLimit?: number;
+    isStatic?: boolean;
+    expand?: boolean;
+    itemClass?: string;
+}>(), {
+    reducedLimit: 4,
+});
+
+const store = useMainStore();
+
+const allShown = ref(false);
+const showLimit = ref(props.values.length);
+const hiddenCount = ref(0);
+
+const reducedItems = computed(() => {
+    return store.reducedItems;
+});
+
+const visibleValues = computed((): T[] => {
+    if (allShown.value) {
+        return props.values;
+    }
+    return props.values.slice(0, showLimit.value);
+});
+
+watch(() => props.expand, () => {
+    if (props.expand) {
+        allShown.value = true;
+    }
+});
+
+watch(reducedItems, () => {
+    updateData();
+});
+
+onMounted(() => {
+    updateData();
+});
+
+const updateData = (): void => {
+    let newShowLimit = props.values.length;
+    let newHiddenCount = 0;
+    const limit = reducedItems.value === undefined || reducedItems.value ? props.reducedLimit : props.limit;
+
+    if (props.values.length > limit) {
+        newShowLimit = limit;
+        newHiddenCount = props.values.length - limit;
+    }
+    if (hiddenCount.value === 1) {
+        newShowLimit--;
+        newHiddenCount++;
+    }
+
+    allShown.value = props.expand;
+    showLimit.value = newShowLimit;
+    hiddenCount.value = newHiddenCount;
+};
+</script>
+
 <template>
     <ul>
         <li v-for="(el, i) in visibleValues" :key="i" :class="itemClass">
@@ -22,83 +87,3 @@
         </li>
     </ul>
 </template>
-
-<script lang="ts">
-import { defineComponent } from 'vue';
-import type { PropType } from 'vue';
-
-import { useMainStore } from '../store/index.ts';
-
-interface Data {
-    allShown: boolean;
-    showLimit: number;
-    hiddenCount: number;
-}
-
-export default defineComponent({
-    props: {
-        values: { required: true, type: Array as PropType<string[]> },
-        limit: { required: true, type: Number },
-        reducedLimit: { default: 4, type: Number },
-        isStatic: { type: Boolean },
-        expand: { type: Boolean },
-        itemClass: { default: undefined, type: String as PropType<string | undefined> },
-    },
-    setup() {
-        return {
-            store: useMainStore(),
-        };
-    },
-    data(): Data {
-        return {
-            allShown: false,
-            showLimit: this.values.length,
-            hiddenCount: 0,
-        };
-    },
-    computed: {
-        reducedItems() {
-            return this.store.reducedItems;
-        },
-        visibleValues(): string[] {
-            if (this.allShown) {
-                return this.values;
-            }
-            return this.values.slice(0, this.showLimit);
-        },
-    },
-    watch: {
-        expand(v) {
-            if (v) {
-                this.allShown = true;
-            }
-        },
-        reducedItems() {
-            this.updateData();
-        },
-    },
-    created() {
-        this.updateData();
-    },
-    methods: {
-        updateData(): void {
-            let showLimit = this.values.length;
-            let hiddenCount = 0;
-            const limit = this.reducedItems === undefined || this.reducedItems ? this.reducedLimit : this.limit;
-
-            if (this.values.length > limit) {
-                showLimit = limit;
-                hiddenCount = this.values.length - limit;
-            }
-            if (hiddenCount === 1) {
-                showLimit--;
-                hiddenCount++;
-            }
-
-            this.allShown = this.expand;
-            this.showLimit = showLimit;
-            this.hiddenCount = hiddenCount;
-        },
-    },
-});
-</script>

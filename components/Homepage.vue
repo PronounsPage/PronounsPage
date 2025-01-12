@@ -1,3 +1,11 @@
+<script setup lang="ts">
+withDefaults(defineProps<{
+    align?: 'left' | 'center' | 'right';
+}>(), {
+    align: 'right',
+});
+</script>
+
 <template>
     <p :class="[`text-${align}`, 'mb-0']">
         <nuxt-link to="/" class="btn btn-outline-primary btn-sm">
@@ -6,11 +14,3 @@
         </nuxt-link>
     </p>
 </template>
-
-<script>
-export default {
-    props: {
-        align: { default: 'right' },
-    },
-};
-</script>
