@@ -14,9 +14,16 @@ const colour = '#C71585';
 
 useHead({
     htmlAttrs: {
-        dir: config.dir || 'ltr',
+        dir: config.style.dir || 'ltr',
         lang: config.locale,
     },
+    style: [{
+        textContent:
+            `:root {
+              --font-headings: ${config.style.fontHeadings.join(', ')};
+              --font-text: ${config.style.fontText.join(', ')};
+            }`,
+    }],
     link: [
         { rel: 'icon', sizes: '48x48', href: '/favicon.ico' },
         { rel: 'icon', sizes: 'any', type: 'image/svg', href: '/logo/logo-primary.svg' },

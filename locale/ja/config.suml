@@ -1,5 +1,9 @@
 locale: 'ja'
 
+style:
+    fontHeadings: ['Zen Maru Gothic']
+    fontText: ['Zen Maru Gothic']
+
 header: true
 
 pronouns:

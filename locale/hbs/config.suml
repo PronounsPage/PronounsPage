@@ -1,5 +1,9 @@
 locale: 'hbs'
 
+style:
+    fontHeadings: ['Quicksand']
+    fontText: ['Nunito']
+
 header: true
 
 pronouns:

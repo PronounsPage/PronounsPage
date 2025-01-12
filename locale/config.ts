@@ -14,12 +14,8 @@ export interface Config {
      * @default locale
      */
     intlLocale?: string;
+    style: StyleConfig;
     format?: FormatConfig;
-    /**
-     * text direction
-     * @default "ltr"
-     */
-    dir?: 'ltr' | 'rtl';
     /**
      * age limit for users
      * @default 13
@@ -131,6 +127,22 @@ export const isEnabled = <M extends ConfigModule>(config: Config, module: M): co
 
 interface FormatConfig {
     timezone: string;
+}
+
+interface StyleConfig {
+    /**
+     * text direction
+     * @default "ltr"
+     */
+    dir?: 'ltr' | 'rtl';
+    /**
+     * fonts used in headings, sorted by priority
+     */
+    fontHeadings: string[];
+    /**
+     * fonts used in texts, sorted by priority
+     */
+    fontText: string[];
 }
 
 export interface PronounsConfig {

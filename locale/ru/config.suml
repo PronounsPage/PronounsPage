@@ -1,5 +1,9 @@
 locale: 'ru'
 
+style:
+    fontHeadings: ['Nunito']
+    fontText: ['Nunito']
+
 header: true
 
 pronouns:

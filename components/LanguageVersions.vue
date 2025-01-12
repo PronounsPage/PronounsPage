@@ -7,7 +7,7 @@
         <ul class="list-unstyled" style="column-count: 2;">
             <li v-for="(options, locale) in otherLocales" :key="locale" class="mb-1">
                 <a :href="options.url">
-                    <Icon :v="config.dir === 'rtl' ? 'long-arrow-left' : 'long-arrow-right'" />
+                    <Icon :v="config.style.dir === 'rtl' ? 'long-arrow-left' : 'long-arrow-right'" />
                     <!-- <LocaleIcon :locale="options" class="me-1"/> -->
                     {{ options.name }}
                     <small v-if="options.extra" class="text-muted">({{ options.extra }})</small>

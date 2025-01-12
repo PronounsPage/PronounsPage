@@ -61,7 +61,7 @@ const postCssPlugins: Record<string, object> = {
     cssnano: {},
 };
 
-if (config.dir === 'rtl') {
+if (config.style.dir === 'rtl') {
     postCssPlugins.rtlcss = {};
 }
 

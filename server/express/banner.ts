@@ -52,7 +52,7 @@ const imageSize = 200;
 const leftRatio = 4;
 
 const getBannerKey = defineCachedFunction(async (path: string, db: Database) => {
-    const fontName = registerLocaleFont('fontHeadings', ['regular', 'bold']);
+    const fontName = registerLocaleFont(global.config, 'fontHeadings', ['regular', 'bold']);
 
     const canvas = createCanvas(width, height);
     const context = canvas.getContext('2d');

@@ -1,5 +1,9 @@
 locale: 'sv'
 
+style:
+    fontHeadings: ['Quicksand']
+    fontText: ['Nunito']
+
 header: true
 
 pronouns:
