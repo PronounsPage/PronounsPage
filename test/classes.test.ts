@@ -34,13 +34,13 @@ const inlineMorphemeExampleParts = [
     new ExamplePart(false, 'This house is '),
     new ExamplePart(true, 'possessive_pronoun'),
 ];
-const inlineMorphemeExample = new Example(inlineMorphemeExampleParts, inlineMorphemeExampleParts);
+const inlineMorphemeExample = new Example(inlineMorphemeExampleParts, inlineMorphemeExampleParts, inlineMorphemeExampleParts, inlineMorphemeExampleParts);
 
 const capitalizedMorphemeExampleParts = [
     new ExamplePart(true, '\'pronoun_subject'),
     new ExamplePart(false, ' is very nice.'),
 ];
-const capitalizedMorphemeExample = new Example(capitalizedMorphemeExampleParts, capitalizedMorphemeExampleParts);
+const capitalizedMorphemeExample = new Example(capitalizedMorphemeExampleParts, capitalizedMorphemeExampleParts, capitalizedMorphemeExampleParts, capitalizedMorphemeExampleParts);
 
 describe('morphemes of examples', () => {
     test('are contained when present as variable', () => {

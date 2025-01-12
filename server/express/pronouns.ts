@@ -27,6 +27,8 @@ const pronounLibrary = new PronounLibrary(global.config, pronounGroups, pronouns
 const buildExample = (e: PronounExamplesData): Example => new Example(
     Example.parse(e.singular),
     Example.parse(e.plural || e.singular),
+    Example.parse(e['null'] || e.singular),
+    Example.parse(e['null_plural'] || e.plural || e.singular),
     e.isHonorific,
 );
 

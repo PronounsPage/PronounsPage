@@ -25,6 +25,8 @@ export interface PronounGroupData {
 export interface PronounExamplesData {
     singular: string;
     plural?: string;
+    null?: string;
+    null_plural?: string;
     isHonorific?: boolean;
 }
 

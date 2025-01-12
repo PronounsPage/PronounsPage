@@ -6,38 +6,42 @@ home:
     link: 'Hjem'
     header: 'Pronomen'
     headerLong: 'Liste over pronomen'
-    why: 'Hva er pronomen og hva bruker vi dem til?'
+    welcome: 'Velkommen til pronouns.page!'
+    intro: >
+        Vi skaper ei kilde til informasjon om ikke-binært og kjønnsnøytralt språk.
+    why: 'Hva er greia med pronomen?'
     about:
         - >
             Vi har alle pronomen. Et pronomen er et ord vi bruker i stedet for et navn når vi nevner noen. De fleste
-            bruker {/han=“han/ham”} og {/hun=“hun/henne”}, som gjør det vanlig for oss å gjette hvilke vi skal bruke
+            bruker {/han=«han/ham»} og {/hun=«hun/henne»}, som gjør det vanlig for oss å gjette hvilke vi skal bruke
             basert på noens utseende Men det er egentlig ikke så enkelt som dette...
         - >
-            Kjønn er komplisert. Noen mennesker “ser ikke ut” som et kjønn. Noen foretrekker å bli kalt noe annet enn det
-            man antar. Noen mennesker passer ikke inn i boksene med “mann” eller “kvinne”, og foretrekker mer nøytrale
+            Kjønn er komplisert. Noen mennesker «ser ikke ut» som et kjønn. Noen foretrekker å bli kalt noe annet enn det
+            man antar. Noen mennesker passer ikke inn i boksene med «mann» eller «kvinne», og foretrekker mer nøytrale
             utrykk. Denne nettsida lar deg dele en lenke til pronomenene dine, med konkrete eksempler hvordan du vil at
             de skal bli brukt, slik at du kan vise andre hva du ønsker å bli kalt.
         - >
-            Hvorfor har det noe å si? På grunn av grunnleggende medmenneskelighet. Du ville vel ikke kalt Anne “Ingrid”
-            bare fordi du liker det navnet bedre eller fordi du synes “hun ser ut som en Ingrid”. Til og med hvis hun har
-            navnet “Ingrid” i passet hennes men hater det, og foretrekker å bruke “Anne” så ville du kalt henne Anne. Det
+            Hvorfor har det noe å si? På grunn av grunnleggende medmenneskelighet. Du ville vel ikke kalt Anne «Ingrid»
+            bare fordi du liker det navnet bedre eller fordi du synes «hun ser ut som en Ingrid». Til og med hvis hun har
+            navnet «Ingrid» i passet hennes men hater det, og foretrekker å bruke «Anne» så ville du kalt henne Anne. Det
             samme gjelder med pronomen. Hvis du ikke vil være frekk mot noen, kall de som de vil bli kalt… Den eneste
-            forskjellen er at vi vanligvis vet navn, men ikke pronomen. Vi introduserer oss selv med ett navn, men ikke
+            forskjellen er at vi vanligvis vet navn, men ikke pronomen. Vi introduserer oss selv med et navn, men ikke
             med pronomen. La oss endre det!
     pronouns: 'Liste med populære pronomen'
     generator:
         header: 'Generator'
         description: >
             Du kan også bruke dette verktøyet hvor du fyller inn tomrommet i en setning
-            og generer en link klar til å dele med andre.
+            og generer ei lenke klar til å dele med andre.
         button: 'Vis generator'
-        header2: 'Generer en link'
+        header2: 'Generer ei lenke'
         base: 'Basert på'
-        alt: 'Du kan også putte inn utskiftbare ord i hvert felt separat, feks. <code>han&hun</code> = „han” eller „hun”.'
-        pronunciation: 'Du kan også spesifisere hvordan man uttaler det etter en pipe character, ved bruk av IPA, feks. <code>faerself|fɛɹsɛlf</code> = „faerself” uttalt som /fɛɹsɛlf/.'
+        alt: 'Du kan også putte inn utskiftbare ord i hvert felt separat, f.eks. <code>han&hun</code> = «han» eller «hun».'
+        pronunciation: 'Du kan også spesifisere hvordan man uttaler det etter en pipe character, ved bruk av IPA, f.eks. <code>faerself|fɛɹsɛlf</code> = «faerself» uttalt som /fɛɹsɛlf/.'
+        compressedAlternative: 'Bruk det kompakte format-alternativet'
     whatisit: 'Hva er greia med pronomen?'
     mission:
-        header: 'Vårt formål:'
+        header: 'Oppdraget vårt'
         summary: 'Vi kjemper for frihet, respekt og inklusivitet i språk.'
         freedom: >
             <strong>Frihet</strong>
@@ -50,19 +54,41 @@ home:
             <strong>Inklusivitet</strong>
             – slik at når vi snakker om en person vi ikke kjenner,
             antar vi ikke kjønnet deres og unngår å ekskludere de av en eller annen grunn
+    million: 'Vi feirer 1 million registrerte kontoer! Tusen takk, alle sammen!'
+
 pronouns:
     header: 'Pronomen'
     headerLong: 'Pronomen'
     examples:
         header: 'Eksempler i setninger'
+        shuffle: 'Vis et annet eksempel'
+        shuffleNamed: 'Vis et annet eksempel for %category%'
     plural: 'Flertall'
     intro: 'Mine pronomen er'
     normative: 'Normativ'
     alt:
-        button: 'Generer en link til utskiftbare former'
+        button: 'Generer ei lenke til utskiftbare former'
         header: 'Utskiftbare former'
         raw: 'Utskiftbare'
-    generated: 'Disse pronomenene har blitt laget ved bruk av en generator. Teamet som har laget pronouns.page er ikke ansvarlig for det.'
+    null:
+        header:
+            avoiding: 'Unngår kjønna former'
+            no-pronouns: 'ingen pronomen'
+            null: 'null pronomen'
+        short:
+            no-pronouns: 'ingen pronomen'
+            null: 'null pronomen'
+        description: >
+            Noen folk foretrekker å ikke bruke noen pronomen og i stedet bli kalt ved navn, initial,
+            ved å utelate pronomen i passiv form, eller ved å omstrukturere setninga.
+            Se: {https://web.archive.org/web/20211214214513/https://twitter.com/lypomania/status/1290274971642544128=lypomania si veiledning},
+            {https://web.archive.org/web/20230326021305/https://www.lgbtqia.wiki/wiki/Nullpronominal=Nullpronominal på LGBTA Wiki}
+        button: 'Generer ei lenkje med et navn eller initial'
+        base: 'Navn eller initial'
+    emoji:
+        button: 'Generer ei lenke med en emoji'
+        base: 'Emoji (husk å bytte til emoji-tastaturet på enheten din)'
+    generated: 'Disse pronomenene har blitt laget ved bruk av en generator. Teamet bak pronouns.page er ikke ansvarlig for resultata.'
     any:
         header: 'Alle pronomen'
         short: 'alle'
@@ -70,10 +96,34 @@ pronouns:
             Selv om det for mange folk er veldig viktig at andre bruker spesifikke pronomen til å omtale dem
             så er det også andre som ikke bryr seg om hvilke pronomen du bruker for dem, eller bruker alle pronomen - så lenge det er klart hvem man snakker om.
         options: 'sjekk ut valgene her [share]{/pronomen=her}.'
+    ask:
+        header:
+            spoer: 'Spør om pronomen'
+            spoer-meg: 'Spør meg'
+        short:
+            spoer: 'spør'
+            spoer-meg: 'spør meg'
+        description: >
+            Noen folk foretrekker å bli spurt om pronomena sine regelmessig, siden de kan
+            endre seg avhengig av situasjonen, tid eller kjønnsidentiteten sin flyt.
+        examples:
+            - >
+                Person A vil bli spurt om pronomena sine.
+            - >
+                Person B møter person A.
+                Før de bruker kjønnsforma for person A, spør person B «Hva er pronomena dine?»
+            - >
+                Person A svarar «{/de=de/dem}, men spør meg att i morgon.»
+    slashes:
+        plural: 'flertall'
+        description: 'beskrivelse'
     others: 'Andre former'
     othersRaw: 'andre'
     or: 'eller'
     grammarTable: 'Tabell'
+
+pronunciation:
+    play: 'Spill av lydprøve'
 
 sources:
     header: 'Kilder'
@@ -88,52 +138,58 @@ sources:
         Series: 'Serier'
         Song: 'Musikk'
         Poetry: 'Dikt'
-        Comics: 'Tegneserien'
+        Comics: 'Tegneserier'
         Game: 'Spill'
         Other: 'Andre'
     submit:
-        header: ' Bidra ved å sende inn et eksempel'
+        header: 'Bidra ved å sende inn et eksempel'
         action: 'Legg til'
         pronouns: 'Hvilke pronomen har blitt brukt?'
-        pronounsInfo: 'Putt inn den enkleste måten å si pronomenet på, feks. sånn det er i linken; “de”, “e/em/es”, “hun&han”'
+        pronounsInfo: 'Putt inn den enkleste måten å si pronomenet på, f.eks. sånn det er i linken; «de», «e/em/es», «hun&han»'
         type: 'Kilde type'
         author: 'Forfatter'
         title: 'Tittel'
         extra: 'Ekstra info (oversetter, navn på journal, …)'
         year: 'Utgitt år (av den Norske versjonen)'
         fragments: 'Fragmenter'
-        fragmentsInfo: 'Du kan markere de relevante pronomenene ved å bruke firkantede parenteser: “Så så \[\[de]] hvordan \[\[de]] gjorde alt det mot \[\ [dem selv]].”'
+        fragmentsInfo: 'Du kan markere de relevante pronomenene ved å bruke firkantede parenteser: «Så så \[\[de]] hvordan \[\[de]] gjorde alt det mot \[\ [dem selv]].»'
         comment: 'Kommentar'
-        link: 'Link til innholdet'
+        link: 'Lenke til innholdet'
         thanks: 'Takk for at du bidrar!'
         another: 'Legg til en til'
         moderation: 'Bidrag må bli vurdert og godtatt før de blir lagt ut.'
         key: 'Nøkkel'
-        keyInfo: 'identifiserer for å linke kilder mellom språkversjoner og linker med ordboken.'
+        keyInfo: 'identifiserer for å lenke kilder mellom språkversjoner og linker med ordboken.'
+        keyInfoConvention: 'Ideelt: den enkleste forma av begrepet, på engelsk, med små bokstavar.'
         images: 'Bilder'
         spoiler: 'Sladd'
     otherVersions: 'På andre språk'
-    referenced: 'Eksempler på bruk i setninger'
+    referenced: 'Eksempler på bruk'
 
 nouns:
     header: 'Ordbok'
     headerLong: 'Ordbok'
     headerLonger: 'Ordbok med kjønnsnøytralt språk'
-    description: 'Det er ikke bare pronomen! Se ordboken vår av kjønnsnøytralt språk.'
+    description: 'Det handler ikke bare om pronomen! Se ordboken vår av kjønnsnøytralt språk.'
     intro:
         - >
             Inklusivt og kjønnsnøytralt språk betyr  ikke bare å respektere andres pronomen.
             Det inkluderer innebærer også å beskrive jobben deres, posisjonen de er i, forhold, osv.
             på en måte som ikke antar kjønnet deres.
-            Ikke alle brannmenn er menn. Ikke alle ektefeller er en “mann” eller en “kone”.
+            Ikke alle brannmenn er menn. Ikke alle ektefeller er en «mann» eller en «kone».
         - >
             Når du snakker til eller om noen og du ikke vet hvilket kjønn de er,
             til en gruppe med folk av forskjellig kjønn,
-            og spesielt til ikke-binære personer som foretrekker “de”,
+            og spesielt til ikke-binære personer som foretrekker «de»,
             bruk de nøytrale formene.
         - >
             Under denne teksten presenterer vi en ordbok med noen av ordene du kan holde et øye med på.
             Du kan bidra til den og legge til dine forslag.
+        - >
+            Vær oppmerksom på at dette er ei ordbok med <em>ideer, forslag</em>.
+            Ikke alle siterte former vil gi mening i alle samanhenger, ikke alle er <em>fullstendig</em> kjønnsnøytrale
+            (men de blir brukt av noen ikke-binære personer for å uttrykke seg utenfor kjønnsboksene),
+            og ikke hvert ord her kan bli brukt for hver eneste ikke-binær person – bare spør hva de foretrekker å bli kalt.
 
     approved: 'godtatte bidrag'
     pending: 'venter på vurdering'
@@ -152,6 +208,8 @@ nouns:
     template:
         header: 'Bruk en mal'
         root: 'Rot'
+        apply: 'Bruk mal'
+        overwrite: 'Er du sikker på at du vil bruke denne malen? Dette vil erstatte tidligere inndata'
 
     masculine: 'maskulin'
     masculineShort: 'mask.'
@@ -165,11 +223,32 @@ nouns:
     plural: 'flertall.'
     pluralShort: 'fl.'
 
+    categories: 'Kategori'
+
     image: 'Bilde'
 
-community: # TODO
-    header: 'Community'
-    headerLong: 'Queer community'
+community:
+    header: 'Fellesskap'
+    headerLong: 'Skeivt fellesskap'
+
+inclusive:
+    header: 'Inklusivitet'
+    headerLong: 'Ordbok av inklusivt språk'
+    insteadOf: 'I stedet for'
+    say: 'Bedre si'
+    because: 'Fordi'
+    info:
+        - >
+            Språk er et medium for tanker, kultur; det er grunnlaget for kommunikasjon. Det påvirker tankene og handlingene våre.
+            Hvis vi vil bygge et samfunn som er åpent for mangfald og er aksepterande av det ulike, må språket vårt være inklusivt.
+        - >
+            Selv om vi fokuserer mest på kjønn og seksualitetsspørsmål på denne nettstedet, er inklusivt språk mye mer enn bare det.
+            Nedenfor jobber vi som et fellesskap for å skape ei liste over fraser som bør unngås, inkludert ei forklaring på
+            hvorfor og hva de kan erstattes med.
+    categories: 'Kategorier'
+    sources: 'Kilder'
+    clarification: 'Inkluder ei forklaring'
+    clarificationDefault: 'Vi mener selvfølgelig å unngå det i den nedsettende betydninga, ikke å slutte å bruke det helt.'
 
 terminology:
     header: 'Terminologi'
@@ -177,44 +256,72 @@ terminology:
     info:
         - >
             En ordbok med begrep som relaterer til LHBTQ+ fellesskapet.
-
-        # TODO
-        #    Many of the terms and phrases related to the LGBTQ+ community
-        #    are used as English inserts into <your language> texts.
-        #    We'd like to present a glossary of those terms, describe their meaning,
-        #    and propose their <your language> translations.
+        - >
+            Husk at identitetsmerker er i seg selv subjektive og fleksible.
+            Denne ordboka er et fellesskapsarbeid for å finne de mest vidt aksepterte definisjonene av skeive begrep
+            men bør ikke bli behandla som noen form for autoritet på emnet.
+            Den eneste autoriteten på noen sin identitet og hvilket ord som best beskriver den er… hen selv.
     term: 'Begrep'
     original: 'Etymologi'
     category: 'Kategori'
-    images: 'Ekstra bilder, fra utsiden av flagg katalogen'
+    images: 'Bilder i tillegg, fra utenfor flaggkatalogen'
     definition: 'Definisjon'
+    categories:
+        sexual_orientation:
+            name: 'Seksuell orientering'
+            description: 'Hvem (hvis noen) en person er seksuelt tiltrukken av'
+        romantic_orientation:
+            name: 'Romantisk orientering'
+            description: 'Hvem (hvis noen) en person er romantisk tiltrukken av'
+        attraction:
+            name: 'Tiltrekning'
+            description: 'Hvem (hvis noen) en person er tiltrukken av på andre måtar'
+        gender:
+            name: 'Kjønn'
+            description: 'Hvem en person er'
+        gender_expression:
+            name: 'Kjønnsuttrykk'
+            description: 'Måten en persons kjønn blir vist til andre'
+        relationship_model:
+            name: 'Relasjonsmodell'
+            description: 'Hvordan relasjonene til en person ser ut'
+        language:
+            name: 'Språk'
+            description: 'Annet språk relatert til skeivhet'
+        politics:
+            name: 'Politikk'
+            description: 'Begrep relatert til kampen for skeiv frihet'
+        prejudice:
+            name: 'Fordommer'
+            description: 'Begrep relatert til hat og diskriminering mot skeive personer'
 
 faq:
     header: 'Spørsmål'
     headerLong: 'Ofte stilte spørsmål'
     questions:
         nonbinary:
-            question: 'Hva er intetkjønn?'
+            question: 'Hva er ikke-binært kjønn?'
             answer:
                 - >
-                    Kjønn er mye mer komplisert enn bare mann/kvinne. Til og med fra ett biologisk synspunkt, skiller vi
+                    Kjønn er mye mer komplisert enn bare mann/kvinne. Til og med fra et biologisk synspunkt, skiller vi
                     mellom kromosomalt kjønn, genetisk kjønn, hormonalt kjønn, fenotypisk kjønn… De er ikke nødvendigvis
                     kongruente med hverandre, de må ikke være binære.
                     {https://twitter.com/RebeccaRHelm/status/1207834357639139328=(mer info her)}. Og når det kommer til
-                    det kulturelle aspektet, er “kjønn” et sosialt konstrukt. Avhengig av sted og tid, kan å være “en
-                    kvinne” eller “en mann ” bety å ha veldig forskjellige rettigheter, plikter, normer… I Europa, pleide
+                    det kulturelle aspektet, er «kjønn» et sosialt konstrukt. Avhengig av sted og tid, kan å være «en
+                    kvinne» eller «en mann » bety å ha veldig forskjellige rettigheter, plikter, normer… I Europa, pleide
                     menn å gå med høye hæler og strømpebukser, og innfødte folk av Nord Amerika har kjent igjen et tredje
                     kjønn for århundrer {https://gender.wikia.org/wiki/Two-Spirit=(to åndelig)}, osv. osv.
                 - >
-                    Intetkjønn eller ikke-binær er et begrep som beskriver identiteten til de som ikke passer inn i de
-                    binære mann/kvinne-båsene. Det inkluderer folk som er
+                    Ikke-binær er et paraplyomgrep begrep som beskriver identiteten til personer som ikke passer inn i det binære
+                    skilet mellom mann og kvinne.
+                    Det inkluderer for eksempel personer som er
                     {https://gender.wikia.org/wiki/Agender=akjønnet},
                     {https://gender.wikia.org/wiki/Gender_Fluid=kjønnsflytende},
                     {https://gender.wikia.org/wiki/Demigirl=demijenter},
-                    {https://gender.wikia.org/wiki/Demiboy=demigutter}, i {https://gender.wikia.org/wiki/Non-binary=og
-                    mange mange andre}.
+                    {https://gender.wikia.org/wiki/Demiboy=demigutter},
+                    og {https://gender.wikia.org/wiki/Non-binary=mange mange andre}.
                 - >
-                    Intetkjønn er ikke nødvendigvis noe “imellom” maskulinitet og feminitet, mer som “bortenfor”.
+                    Ikke-binær er ikke nødvendigvis noe «imellom» maskulinitet og feminitet, mer som «bortenfor».
                     Ikke-binære folk må ikke være androgyne, må ikke bruke nøytrale pronomen, osv. Det handler om å være
                     fri fra kjønnsroller, ikke om å lage nye.
         why-respect:
@@ -222,11 +329,17 @@ faq:
             answer:
                 - >
                     Fordi å kalle folk det de vil bli kalt er basisen av sosiale relasjoner. Du ville ikke kalt Anne
-                    “Ingrid”, du ville ikke droppet “mr”/“fru” når du snakker til veilederen din, osv. Og det er folk som
-                    ikke vil bli kalt enten “{/han=han}” eller “{/hun=hun}”. Hvis du ikke aksepterer det, viser det bare
+                    «Ingrid», du ville ikke droppet «mr»/«fru» når du snakker til veilederen din, osv. Og det er folk som
+                    ikke vil bli kalt enten «{/han=han}» eller «{/hun=hun}». Hvis du ikke aksepterer det, viser det bare
                     <em>deg</em> i et dårlig lys.
                 - >
-                    “Rare pronomen” er bare noe å bli vant til.
+                    «Rare pronomen» er bare noe å bli vant til.
+        made-up:
+            question: 'De der pronomena er oppdikta!'
+            answer:
+                - >
+                    Ja. Ja, det er dem. Og det samme gjelder hvert eneste ord i alle språk.
+                    Noen ord er bare eldre enn andre.
         how-to-know:
             question: 'Hvordan vet jeg hva jeg skal kalle noen?'
             answer:
@@ -234,20 +347,20 @@ faq:
                     Du kan bare spørre! Ja, det kan kanskje være litt kleint, men jo mer vi gjør det, jo mindre kleint
                     blir det. Hvis vi kan spørre noen om navnet dems, hvorfor ikke pronomen?
                 - >
-                    (Men vennligst ikke si “Er du en gutt eller jente?”. Dette spørsmålet får det til å virke som det
+                    (Men vennligst ikke si «Er du en gutt eller jente?». Dette spørsmålet får det til å virke som det
                     bare er to riktige svar, og det foreslår usunn nysgjerrighet om noens genitalier. Istedenfor, kan du
-                    bare spørre “hva er dine pronomen?” eller “hva skal jeg kalle deg?”)
+                    bare spørre «hva er dine pronomen?» eller «hva skal jeg kalle deg?»)
                 - >
-                    Det er også viktig å normalisere å si dine pronomen når du introduserer deg selv til andre. “Hei, jeg
-                    er Michæl, {/han=han/hans}”. Det er ikke vanskelig – men for trans og ikke binære folk betyr det så
-                    mye! Det er til og med enda lettere gjort online: bare putt dine pronomen (eller en link til vår
+                    Det er også viktig å normalisere å si dine pronomen når du introduserer deg selv til andre. «Hei, jeg
+                    er Michæl, {/han=han/hans}». Det er ikke vanskelig – men for trans og ikke binære folk betyr det så
+                    mye! Det er til og med enda lettere gjort online: bare putt dine pronomen (eller ei lenke til vår
                     nettside) i din bio.
                 - >
                     Husk også at mange folk kan bruke forskjellige navn eller pronomen avhengig av situasjonen. Kanskje
                     de ikke er ute blant kolleger ennå, men rundt venner føler seg trygge med å leve som sitt sanne jeg.
-                    Vær forsiktig. Du kan kanskje spørre dem “hvilke pronomen burde jeg bruke foran sjefen din?”, osv.
+                    Vær forsiktig. Du kan kanskje spørre dem «hvilke pronomen burde jeg bruke foran sjefen din?», osv.
                 - >
-                    Noen folk gir flere pronomen, feks. “{/hun&han=han/hun}” or “{/de&han=de/han}”. De betyr at de liker
+                    Noen folk gir flere pronomen, f.eks. «{/hun&han=han/hun}» or «{/de&han=de/han}». De betyr at de liker
                     alle de pronomenene. Vanligvis, er den første den de liker aller best.
         who-uses-it:
             question: 'Er det i det hele tatt noen som bruker det der?'
@@ -267,7 +380,7 @@ faq:
                     Ordbøker tar ofte tiden sin på å få inn de endringene, men det gjør ikke endringene noe mindre
                     gyldige. Men etterhvert som vi bruker de nye begrepene, og bruker de ofte nok, kan de bli i inkludert
                     i ordbøker. {https://www.merriam-webster.com/words-at-play/singular-nonbinary-they=Merriam Webster},
-                    for eksempel, aksepterer bruken av {/de=entall “de”} som et ikke binært pronomen.
+                    for eksempel, aksepterer bruken av {/de=entall «de»} som et ikke binært pronomen.
                 - >
                     Du kan også lese noen {https://scholar.google.com/scholar?hl=en&q=neopronouns=akademiske papirer} på
                     neopronomen.
@@ -275,16 +388,16 @@ faq:
             question: 'Hvorfor skal jeg putte pronomenene mine på sosiale medier?'
             answer:
                 - >
-                    Hvis du er cis (= ikke trans) og du bruker „{/han=han}” eller „{/hun=hun}” som matcher kjønnet ditt,
+                    Hvis du er cis (= ikke trans) og du bruker «{/han=han}» eller «{/hun=hun}» som matcher kjønnet ditt,
                     så tror du kanskje at pronomenene dine er <em>åpenbare</em>. Og ja, kanskje det er sant – så lenge
                     navnet ditt er nevnt i profilen din (og er tradisjonelt maskulint eller feminint) eller hvis du har
                     et bilde av deg som profilbildet ditt. Mange folk har ikke det – så det er vanskelig å gjette hva de
                     vil bli kalt.
                 - >
-                    Men det er mer enn det: dine pronomen kan være “åpenbare”, men det er andre hvis pronomen ikke er
-                    det. De vil at folk skal kalle dem det de vil bli kalt, uansett om de “passerer” som kjønnet dems
+                    Men det er mer enn det: dine pronomen kan være «åpenbare», men det er andre hvis pronomen ikke er
+                    det. De vil at folk skal kalle dem det de vil bli kalt, uansett om de «passerer» som kjønnet dems
                     eller ikke, uansett om de vil ha en overgang (eller hvis de vil ha en overgang i det hele tatt). Ikke
-                    binære personer ser vanligvis ikke “ikke binære ut”, vi skylder ingen å være androgyne.
+                    binære personer ser vanligvis ikke «ikke binære ut», vi skylder ingen å være androgyne.
                 - >
                     Å dele pronomenene våre er veldig viktig for trans, ikke binære og personer som ikke er i samsvar med
                     kjønn. Akk, det avslører oss også og singler oss ut. Men hvis cis personer gjør det samme, betyr det
@@ -305,26 +418,73 @@ faq:
                     fødsel, er det enkelt å glemme seg når man bytter til noen andre.
                 - >
                     Pronomen ≠ Kjønn. Kjønnet ditt kommer ikke til å endre seg bare fordi du ble forvirret når noen kalte
-                    deg “dem”. Ikke vær bekymret. Eksperiment. Se hva som passer deg best.
+                    deg «dem». Ikke vær bekymret. Eksperiment. Se hva som passer deg best.
         preferred-pronouns:
-            question: 'Hvorfor skal jeg ikke si “foretrukne pronomen”?'
+            question: 'Hvorfor skal jeg ikke si «foretrukne pronomen»?'
             answer:
                 - >
                     Fordi dette er et begrep som foreslår at noens pronomener bare er et innfall. Hvis noen bare
-                    “foretrekker” å bli kalt hun, vil han ikke <em>egentlig</em> bli trist, hvis jeg kaller ham en "han",
+                    «foretrekker» å bli kalt hun, vil han ikke <em>egentlig</em> bli trist, hvis jeg kaller ham en «han»,
                     ikke sant? De ser ut som en gutt, tross alt, så det er enklere for meg!
                 - >
-                    Nei! Det er våre pronomen. Ikke våre “foretrukne pronomen”. Det er navnene våre, ikke våre
-                    “foretrukne navn”. Hvis du bryr deg om dine trans og ikke binære venner og familie, kall dem som de
+                    Nei! Det er våre pronomen. Ikke våre «foretrukne pronomen». Det er navnene våre, ikke våre
+                    «foretrukne navn». Hvis du bryr deg om dine trans og ikke binære venner og familie, kall dem som de
                     vil bli kalt.
         gender-pronouns:
-            question: 'Hvorfor burde jeg ikke si “kjønns pronomen”?'
+            question: 'Hvorfor burde jeg ikke si «kjønnspronomen»?'
             answer:
                 - >
                     Fordi kjønn ≠ pronomen. Pronomen er bare grammatikk.
                     Ikke binære personer kan bruke binære pronomen, noen lesbiske bruker {/han=han/hans} av kulturelle grunner, osv.
                 - >
-                    Rettere sagt, bare si “pronomen”.
+                    Rettere sagt, bare si «pronomen».
+        bigger-problems:
+            question: 'Finst det ikke større problem å løse? Bør vi ikke fokusere på verdsult i stedet for noen pronomen?'
+            answer:
+                - >
+                    Den same saka kan virke triviell for noen, mens hun er særs viktig for andre.
+                    Tenk deg at nesten hver setning du hører om deg selv,
+                    er bygd opp rundt en grammatisk løgn om din eigen identitet.
+                    At selv enkle samtaler gjør deg dysforisk, uansett hva de handler om…
+                - >
+                    Det finst mange forskjellige problem i verda,
+                    men vi bør ikke sammenlikne de bare for å avfeie de
+                    vi <em>eigenleg ikke ønsker</em> å løse.
+                    Det bor åtte milliarder mennesker på denne planeten – vi kan handtere flere ting samtidig!
+                    hver person har ulike behov og ulike resursser.
+                - >
+                    Kollektivet vårt har ikke resursser til å mette hele verda, stanse kriger eller global oppvarming.
+                    Det vi derimot har, er ferdighetene og energien til å forme og framme et mer inkluderende språk –
+                    så det er det vi gjør, i stedet for å gi opp og gjøre ingenting.
+                - >
+                    Å respektere andre sine pronomen og identitet krever ikke mye innsats.
+                    selv om du skulle være en person som løser de største utfordringene menneskehet står overfor,
+                    kan du fint la være å være transfobisk samtidig.
+        why-two-forms:
+            question: 'Hvorfor blir pronomen oftest gitt opp i to former, som «hun/henne», i stedet for bare «hun» eller i stedet for å liste alle formene?'
+            answer:
+                - >
+                    På norsk finst det tre former av kjønnsbestemte personlige pronomen, så om vi vil være nøyaktige,
+                    må vi liste alle, for eksempel: «hun/henne/hennes» eller «han/ham/hans».
+                    Det er alt saman <em>ganske mye</em> å ha med i profilen eller når en presenterer seg,
+                    og noen språk krever enda mer (for eksempel polsk, {https://zaimki.pl/jak-dzia%C5%82aj%C4%85-zaimki=der det
+                    kan være opp til 12 former bare for kjønnsbestemte personlige pronomen},
+                    pluss ulike endinger av substantiv, adjektiv og verb).
+                    Men som oftest treng man ikke all denne informasjonen i slike situasjonar,
+                    så hele pronomensettet kan ofte «komprimeres» til bare «hun», «han», «hin» osv.
+                - >
+                    På den andre sida vil det å korte det ned til bare én form ikke gi den ekstra konteksten.
+                    Om en person bare ser «hin» i profilen til noen og ikke kjenner til neopronomenet «{/hin=hin/hins}»,
+                    vil vedkommende streve med å forstå hva «hin» betyr.
+                    Men det har nærmest blitt en standard at «xxx/yyy» betyr et pronomensett –
+                    så det er stor sjanse for at når man ser «hin/hins», forstår man straks at det er vedkommende sine pronomen.
+                - >
+                    I bunn og grunn er to-forms-konvensjonen et kompromiss mellom å holde det kort
+                    og å gjøre det helt tydelig at ei viss rekke tegn er et pronomensett,
+                    og samtidig unngå tvitydigheit.
+                    Denne konvensjonen ble så populær i engelsk at den spreidde seg til andre språk
+                    (ikke alltid nøyaktig likt, for eksempel oppgir folk på portugisisk gjerne tre former),
+                    og vi har til og med innarbeidd <code>(   /   )</code> inn i {/logo=logoen vår}.
         flags:
             question: 'Kan du legge til dette flagget? Kan du ta bort det flagget?'
             answer:
@@ -342,7 +502,7 @@ faq:
                     over et ord for å så bruke det på en transfobisk måte, på grunn av mange forvirrende definisjoner,
                     eller til og med på grunn av aspekter av en karakter sitt liv). Vi er et skeivt kollektiv, vi bryr
                     oss om våre skeive søskenbarn. Likevel, er det veldig vanskelig å ta avgjørelser når vi får meldinger
-                    fra både transpersoner som spør oss om å legge til ett flagg de genuint identifiserer seg med, men
+                    fra både transpersoner som spør oss om å legge til et flagg de genuint identifiserer seg med, men
                     også fra andre transpersoner som sier vi skal ta det vekk fordi det på en eller annen måte er
                     negativt for andre transpersoner. Det er ikke som om historien for alle identiteter er helt klar
                     eller som om man alltid kan søke det opp og få et sikkert svar. Selv om folk som er imot oss prøver å
@@ -350,15 +510,140 @@ faq:
                 - >
                     Hvis du ikke liker et flagg, ikke bruk det. Hvis flagget ditt mangler, bare last det opp. (det blir
                     merket som bruker-generert for å minske vandalisme).
+                - >
+                    Det er også interessant at Unicode Consortium
+                    {https://blog.emojipedia.org/propose-a-new-emoji-but-no-more-flags/=gjennomførte en liknende politikk}
+                    når det gjelder å foreslå nye flagg som emoji 😉
+
+        custom-pronouns:
+            question: 'Pronomena mine finnes ikke i lista / Når jeg vil legge til egendefinerte pronomen i profilen min, får jeg meldinga «Ukjent format»'
+            answer:
+                - >
+                    Det finnes en generator på hjemmesida og i editoren som du kan bruke til å lage ei lenke
+                    til hva som helst pronomensett du ønsker.
+                - >
+                    Du kan også bare liste alle tre formene med skråstrek, for eksempel {/hun/henne/hennes=hun/henne/hennes}.
+                    Husk at <strong>alle tre formene</strong> trengs i dette tilfellet, ellers kan appen bare gjette
+                    hva du egentlig mener.
+
+        app:
+            question: 'Finnes det en pronouns.page-mobilapp?'
+            answer:
+                - >
+                    Å utvikle flerplattforms mobilapper krever mye ekstra arbeid, og akkurat nå har vi valgt
+                    å prioritere andre mål.
+                - >
+                    Men denne nettsida er ei {https://web.dev/learn/pwa/progressive-web-apps/=progressive web app},
+                    som betyr at du kan
+                    {https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Add_to_home_screen=legge den til på hjemskjermen}
+                    i mobilnettleseren din – og den vil fungere <em>nesten</em> som en app 😉
+
+        unlisted-cards:
+            question: 'Kan noen søke opp kortet mitt?'
+            answer:
+                - >
+                    Vi publiserer ingen liste over aktive brukernavn som man kan bla gjennom eller åpne én for én.
+                    Folk bør bare kjenne brukernavnet ditt om du deler ei lenke med det
+                    (eller om de tilfeldigvis gjetter det).
+                - >
+                    Gjennom {https://developers.google.com/search/docs/advanced/crawling/block-indexing=noindex}
+                    og {https://developers.google.com/search/docs/advanced/robots/intro=robots.txt}
+                    ber vi søkemotorer om å holde seg unna kortene. Husk likevel at ikke alle søkemotorer retter seg
+                    etter slike retningslinjer, og at vi nylig la dem til, så sidene som ble indeksert tidligere
+                    (for eksempel om søkemotorene kom over ei offentlig delt lenke til pronouns.page-kortet ditt)
+                    kan ligge i mellomlageret deres en stund.
+                - >
+                    Du avgjør hva som skal stå på kortet ditt – husk at alt etter hva du legger inn (f.eks. lenker
+                    til sosiale medier), kan det være lett for folk som kommer over kortet ditt å identifisere deg.
+
+        verified-links:
+            question: 'Hvordan får jeg lenkae i kortet mitt verifisert?'
+            answer:
+                - >
+                    I {/konto=konto-innstillingene} dine kan du koble til og fra flere tredjepartskontoer,
+                    noe som lar deg bruke dem som påloggingsleverandør.
+                    Dersom du i tillegg velger å publisere lenka til tredjepartskontoen din i kortet,
+                    vil den bli merket med et skjoldikon ([shield-check]).
+                - >
+                    Den vil også inkludere en <code>rel="vi"</code>-tag, slik at tjenester som Mastodon kan verifisere i retur.
+                    Denne funksjonen fungerer foreløpig bare med Mastodon og Twitter.
+
+        mutiple-cards:
+            question: 'Kan jeg ha flere kort under én konto?'
+            answer:
+                - >
+                    Dette er nok den funksjonen vi har fått aller flest spørsmål om! 😅 Vi er absolutt positive
+                    til ideen, det vil for eksempel hjelpe systemer eller folk som vil ha et eget kort for mer
+                    offentlig bruk og ett for nære venner. Dessverre krever denne funksjonen <em>masse</em>
+                    endringer i koden, så vel som testing.
+                - >
+                    Vi skal prøve å prioritere det, men siden vi er ganske opptatt med annet arbeid,
+                    kan vi ikke love noen konkret dato.
+
+        customise-opinions:
+            question: 'Kan jeg tilpasse feltet «meninger» enda mer?'
+            answer:
+                - >
+                    Ved sida av de forhåndsdefinerte alternativene (som «Ja», «Som en spøk», «Nei») kan du nå
+                    spesifisere dine egne. De som allerede fantes før vi la til denne tilpasninga,
+                    må fortsatt være de samme, slik at korta er mer forutsigbare og konsekvente.
+                    De som snubler over et kort og ser for eksempel en knallrosa oppføring med et hjerte,
+                    vil uten å sjekke forklaringa vite at det betyr et alternativ man liker svært godt.
+                    Å legge til nye meninger er derimot tilpasselig.
+                - >
+                    Vi har ikke planer om å støtte helt frie fargevalg (der man kan velge <em>hvilken som helst</em> hexfarge),
+                    fordi vi helst vil håndplukke fargene for å sikre nok kontrast, tydelig skille
+                    og at de fungerer i mørk modus – så korta er leselige og tilgjengelige.
+
+        pronunciation:
+            question: 'Når jeg legger til en uttale for navnet mitt høres det ikke riktig ut, eller jeg hører ingenting'
+            answer:
+                - >
+                    Uttalen bruker {https://en.wikipedia.org/wiki/International_Phonetic_Alphabet=det internasjonale fonetiske alfabetet (IPA)},
+                    som tar i bruk spesielle tegn for å beskrive uttalen på en måte som fungerer for flere språk.
+                    Det betyr også at i de fleste tilfeller samsvarer ikke IPA-skriften med den skrevne stavemåten.
+                - >
+                    Sjekk at IPA-en du har skrevet inn inneholder gyldige tegn.
+                    For eksempel finnes det ingen store bokstaver i IPA.
+                - >
+                    Dersom du er sikker på at IPA-en din er teoretisk riktig, kan det være at talesyntesen vår
+                    ikke behandler IPA-en skikkelig. Noen symboler ser også ut til å bli ignorert,
+                    for eksempel noen lengdesymboler eller trykk. Vi anbefaler likevel å bruke korrekt IPA,
+                    selv om talesyntesen gir et resultat som er litt unøyaktig, slik at intensjonen din fortsatt
+                    kommer tydelig fram i den skrevne IPA-en.
+                    Du kan se {https://docs.aws.amazon.com/polly/latest/dg/supported-languages.html=ei liste over støttede fonem}
+                    per språk for å se om talesyntesen mangler støtte.
+
+        deletion-bug:
+            question: 'Når jeg trykker på en «slett»-knapp skjer det ingenting'
+            answer:
+                - >
+                    Noen knapper på nettsida vår, særlig de som er knyttet til å fjerne ting som ikke er
+                    enkle å gjenopprette, viser et modalt vindu som spør «Er du sikker på at du vil gjøre XYZ?».
+                    Vi vet at noen nettleserutvidelser feilaktig tror at dette vinduet er et informasjonskapselvarsel
+                    eller en annonse, og derfor skjuler det.
+                - >
+                    Vi prøver å være svært eksplisitte i HTML-koden vår om hvilke elementer som er hva,
+                    slik at slike utvidelser lettere kan skille dem, men det er vanskelig å tilpasse seg
+                    alle mulige utvidelser.
+                - >
+                    Før du rapporterer en feil, kan du prøve å slå av slike utvidelser for å se
+                    om problemet forsvinner.
+
 
 links:
-    header: 'Linker'
-    headerLong: 'Ekstra linker'
-    recommended: 'Vi anbefaler'
-    blog: 'Blog'
+    header: 'Referanser'
+    headerLong: 'Ekstra referanser'
+    links: 'Ekstra lenker'
+    recommended: 'Me anbefaler'
+    blog: 'Blogg'
+    blogTOC: 'Innhold'
+    blogLatest: 'Siste blogginnlegg'
+    blogFeed: 'Feed'
+    blogReact: 'Reager'
 
-    mediaShort: 'Medier'
-    media: 'Pronouns.page på medier'
+    mediaShort: 'Medium'
+    media: 'Pronouns.page på medium'
 
     social: 'Sosiale medier'
 
@@ -371,24 +656,70 @@ english: ~
 contact:
     header: 'Kontakt'
     authors: 'Forfatterne'
+    groups:
+        all: ''
+        calendar: 'Skeivekalender-botten'
+        shop: 'Butikk'
+    faq: >
+        Før du skriver, <strong>sjekk ut vår </strong>{/oss=<strong>OSS</strong>} – kanskje svaret på spørsmålet ditt allerede finnes der.
+    technical: >
+        Ser du <strong>en feil</strong> eller har et teknisk spørsmål?
+        Venligst inkluder brukarnamnet ditt og <strong>så mange detaljer som mulig</strong> i meldinga di
+        (hva sier feilmeldinga? er du på mobilen eller ei datamaskin? hvilken nettlesar bruker du?
+        hvilke steg kan vi ta for å reprodusere problemet? kan du legge ved et skjermbilde eller et skjermopptak? osv.)
+        Venligst <strong>prøv å slå av utvidelser</strong> som kan ødelegge sida
+        (f.eks. annonseblokkerer som feilaktig fjerner noe som ikke er en annonse) og se om det hjelper.
+    hate: >
+        Vil du sende oss skeivfobisk hatpost? Berre gi opp, vi diskuterer ikke med troll.
+        Det tar oss mindre tid å blokkere deg og legge meldinga di i søppelpost-mappa enn det tok deg å skrive den.
+    language: >
+        Vi er et internasjonalt team – de som har lagd en spesifikk språk versjon er ikke nødvendigvis den samme som får
+        meldingen din. Så, hvis mulig, ville vi satt pris på om du kontaktet oss på <strong>Engelsk eller Polsk</strong>.
     team:
-        name: '“Neutral Language Council”-kollektivet'
+        name: '«Neutral Language Council»-kollektivet'
         nameShort: 'Kollektivet'
-        # TODO
-        # We are a queer collective dedicated to assembling, researching, shaping and promoting
-        # gender neutral and nonbinary language.
-        # We also support actions towards equality and social justice.
         description: >
-            {https://pronouns.page=Pronouns.page} og andre relaterte initiativ
-            er laget av “Neutral Language Council”-kollektivet.
+            Vi er et skeivt kollektiv som er dedikert til å samle, forske, forme og promotere
+            kjønnsnøytralt og ikke-binært språk.
+            Vi støtter også tiltak for likestilling og sosial rettferd.
         logo: 'Logoen av kollektivet er trans symbolet med en snakkeboble som symboliserer språk.'
         members: 'Nåværende medlemmer'
         member: 'Medlem av kollektivet'
         upcoming: 'Kommende språkversjoner'
-        # TODO join: …
-    language: >
-        Vi er et internasjonalt team – de som har lagd en spesifikk språk versjon er ikke nødvendigvis den samme som får
-        meldingen din. Så, hvis mulig, ville vi satt pris på om du kontaktet oss på <strong>Engelsk eller Polsk</strong>.
+        join:
+            header: 'Vert med oss!'
+            encouragement: >
+                Bryr du deg om ikke-binært og kjønnsnøytralt språk?
+                Vil du hjelpe kollektivet vårt med å promotere det? Kult!
+                Ekstra hjelp er veldig velkommen!
+            areasIntro: 'Områder der du kan hjelpe oss er for eksempel:'
+            areas:
+                - 'utvide og moderere ordbøker og ordlister,'
+                - 'utvide og moderere kildelista,'
+                - 'lage grafikk og innlegg til sosiale medier,'
+                - 'svare på direktemeldinger,'
+                - 'moderere profiler,'
+                - 'lage en ny språkversjon,'
+                - 'oversette,'
+                - 'koordinere prosessen med å legge til språkversjoner,'
+                - 'skrive blogginnlegg,'
+                - 'programmere,'
+                - '…'
+            allies: >
+                Noen av disse tinga krever perspektivet til en ikke-binær person, andre ikke nødvendigvis.
+                Derfor inviterer vi også binære allierte.
+            how: 'Hvordan bli med? Send oss en email til {mailto:contact@pronouns.page=contact@pronouns.page}, der du:'
+            application:
+                - 'introduserer deg selv,'
+                - 'lenker til pronouns.page-profilen din,'
+                - 'lenker til sosiale media dine,'
+                - 'sier om du har erfaring med aktivisme,'
+                - 'deler hva du vil hjelpe med.'
+            warning: >
+                Nett nå ser det ut til at vi har nok folk som hjelper til med engelsk og moderering,
+                so husk at vi kanskje ikke har so mye arbeid å gi deg, hvis det er det du ønsker å hjelpe til med.
+                Men vi kan fortsatt trenge deg på andre områder (teknisk arbeid, design, grafikk osv.) og andre språk
+                (inkludert de som allerede blir støtta, men som trenger f.eks. oversettelser av nye funksjoner).
     contribute:
         header: 'Bidra'
         intro: >
@@ -402,7 +733,7 @@ contact:
         translations:
             header: 'Legg til eller rett oversettelser'
             description: >
-                Mangler en oversettelse eller er den feil? Klikk på "Foreslå oversettelser" i bunnen av siden og følg
+                Mangler en oversettelse eller er den feil? Klikk på «Foreslå oversettelser» i bunnen av sida og følg
                 instruksjonene.
         technical:
             header: 'Send inn en endringsforespørsel'
@@ -416,38 +747,72 @@ contact:
             description: >
                 Mange seksjoner på nettsiden (substantiv, inklusiv ordbok...) har alternativer for å legge til og
                 redigere eksisterende bidrag. Hvis du tror at noe mangler eller er feil, nøl ikke med å ta disse i bruk.
+
+
+workshops:
+    header: 'Opplæring'
+    headerLong: 'Opplæring'
+    content:
+        - >
+            Setter du pris på verdiene som like retter, inklusivitet, respekt og mangfold, og vil du promotere dem
+            i selskapene, institusjonene eller organisasjonene dine?
+            Vil du hjelpe folk i sirkelen din med å få opplæring om inklusivitet?
+        - >
+            Medlemmer av {/team=kollektivet vårt} organiserer <strong>opplæring innenfor inklusivt, ikke-binært
+            og kjønnsnøytralt språk</strong> og tilbyr også <strong>konsultasjoner innenfor DEI</strong>.
+            Vi er også åpne for samarbeid i en bredere skala, vi kan forberede en førelesing skreddersydd til
+            spesifikke behov, f.eks. med tanke på spørsmål om transretter, feminisme, eller, mer bredt,
+            retter og behov til LHBTQIAP+-samfunnet.
+        - >
+            I øyeblikket tilbyr vi opplæring <strong>på nett</strong>, så vel som fysisk i Polen, Nederland og Storbritannia
+            (med refusjon av reisekostnader); på engelsk og polsk.
+        - >
+            Hvis du er interessert, send oss en e-post til {mailto:workshops@pronouns.page=workshops@pronouns.page},
+            og husk å gi informasjon som: typen av organisasjonen, sted, foretrukken dato og form, forventa tall på deltakere,
+            hvilke spørsmål du vil fokusere på, osv.
+        - >
+            For ideelle organisasjoner kan vi gi avkall på godtgjørelse.
+
 support:
     header: 'Hjelp'
     description: >
         Hvis du har lyst til å bidra til serveren, domener, klistremerker osv., eller bare kjøpe forfatterne en kaffe,
         kan du bruke linkene nedenfor:
     bankAccount: 'Bankoverføring'
+    ad: 'Annonse'
 
 user:
-    header: 'Bruker'
-    headerLong: 'Din bruker'
-    tokenExpired: 'Denne har gått ut på dato. Vennligst last inn nettsiden på nytt og prøv igjen.'
+    header: 'Konto'
+    headerLong: 'Kontoen din'
+    tokenExpired: 'Økta har gått ut. Vennligst last inn sida på nytt.'
+    tooManyAttempts: 'For mange forsøk. Tilgang til kontoen din har midlertidig blitt blokkert. Vennligst prøv igjen senere.'
     login:
         help: 'For å logge inn eller lage en bruker kan du enten bruke sosial media-knappene eller skrive din e-post i feltet nedenfor og deretter bekrefte koden som du vil få i innboksen din.'
-        placeholder: 'Email (eller brukernavn, hvis du allerede er registrert)'
+        placeholder: 'E-postadresse (eller brukernavn, hvis du allerede er registrert)'
         action: 'Logg inn / registrer'
         emailSent: 'Vi har sendt deg en email <strong>%email%</strong> med en 6 sifret kode. Skriv den ned her. Koden er en engangskode og kan brukes i 15 minutter.'
         userNotFound: 'Bruker ikke funnet.'
         email:
-            subject: 'Din Logg inn kode er {{code}}'
-            instruction: 'For å bekrefte din email addresse, vennligst skriv den følgende koden på nettsiden:'
-            extra: 'Hvis du ikke spurte om denne koden, ignorer denne meldingen.'
+            subject: 'Innloggingskoden din er {{code}}'
+            instruction: 'For å bekrefte e-postadressa di, vennligst skriv den følgende koden på nettsiden:'
+            extra: 'Hvis du ikke bad om denne koden, kan du ignorere denne meldingen.'
         why: >
             Å registrere seg lar deg redigere kortene dine ({/@example=sånn som denne}).
         passwordless: 'Denne nettsiden lagrer ingen passord. {https://avris.it/blog/passwords-are-passé=More info.}'
-        instancePlaceholder: 'Forekomst'
+        instancePlaceholder: 'Instans'
         domainPlaceholder: 'Domene'
         deprecated: 'Avviklet '
         depreciationNotice: >
             Dette er ikke en pålitelig autentiserings måte.
-            <a href="%link%" target="_blank" rel="noopener">Sjekk ut denne linken for flere detaljer</a>.
+            <a href="%link%" target="_blank" rel="noopener">Sjekk ut denne lenka for flere detaljer</a>.
             Vi vil sterkt anbefale at du har en annen form
             for å logge inn tilgjengelig.
+        broken: 'Fungerer ikke 😢'
+        brokenNotice: >
+            Vi har tekniske problem med autentiseringsmetoden…
+            Hvis det ikke fungerer for deg, vennligst logg inn med e-post (eller en annen metode).
+        oauthError: >
+            En feil oppstod da vi prøvde å autentisere… Vennligst prøv igjen eller bruk en annen autentiseringsmetode.
     code:
         action: 'Gyldig'
         invalid: 'Ugyldig kode.'
@@ -455,72 +820,171 @@ user:
         changeUsername:
             header: 'Brukernavn'
             action: 'Endre brukernavn'
-            invalid: 'Brukernavn må være mellom 4 og 16 bokstaver, og kan bare inneholde nummer, bokstaver, punktum, bindestreker og understreker.'
+            invalid: 'Brukernavn må ha mellom 4 og 16 bokstaver, og kan bare inneholde nummer, bokstaver, punktum, bindestreker og understreker.'
             taken: 'Dette brukernavnet er tatt.'
+            nonascii: >
+                Obs: om du velger et brukernavn som inneholder ikke-ASCII-tegn, merk at lenka til profilen din i noen sammenhenger vil bli koda som en mindre vennlig streng: «@%encoded%».
         changeEmail:
             header: 'E-postadresse'
-            action: 'Endre e-post'
+            action: 'Endre e-postadresse'
             invalid: 'Ugyldig e-postaddresse.'
             taken: 'Denne adressen er tatt.'
     logout: 'Logg ut @%username%'
+    logoutAll: 'Logg ut fra alle kontoer'
     avatar:
         header: 'Avatar'
         change: 'Endre'
         failed: 'Vennligst koble til denne applikasjonen på nytt for å fikse avataren.'
+        social: 'Du kan også kopiere en avatar fra de koblede sosiale medium-kontoene dine – berre trykk på en i lista under.'
     deleteAccount: 'Slett bruker @%username%'
     deleteAccountConfirm: 'Er du sikker på at du vil slette brukeren din? Dette kan du ikke angre på!'
     socialConnection:
-        list: 'Sosiale medie-lenker'
+        header: 'Innloggingsmetoder'
+        list: 'Sosiale medie-tilkoblinger'
         connect: 'Koble til'
         refresh: 'Last inn på nytt'
         disconnect: 'Koble fra'
-        disconnectConfirm: 'Er du sikker på at du vil koble fra? (Du kan alltid logge inn via email %email%)'
+        disconnectConfirm: 'Er du sikker på at du vil fjerne denne tilkoblinga? (Du kan alltid logge inn via email %email%)'
     mfa:
-        header: 'Flerfaktor-autentisering (MFA)'
+        header: 'Flerfaktorautentisering (MFA)'
         init: >
             Skann denne QR-koden (eller skriv av tekstkoden nedenfor) i din TOTP-autentisererapp (f.eks. {https://authy.com/=Authy})
-            og fyll deretter inn den første sjetongen ("token") som blir generert.
+            og fyll deretter inn den første koden som blir generert.
         recovery:
             header: 'Gjenopprettelseskode'
             save: >
                 Lagre de følgende gjenopprettelseskodene et trygt sted.
-                Du kommer til å måtte bruke dem for å komme deg forbi MFA i tilfelle du mister autentiseringsenheten din.
+                Du kommer til å måtte bruke dem for å komme deg forbi flerfaktorautentisering i tilfelle du mister autentiseringsenheten din.
             saved: 'Greit, jeg har lagret dem!'
             enter: 'Fyll inn gjenopprettelseskode'
         cancel: 'Avbryt innlogging'
         enabled: 'Aktivert'
         enable: 'Aktiver MFA'
         disable: 'Deaktiver MFA'
-        disableConfirm: 'Er du sikker på at du vil deaktivere MFA?'
+        disableConfirm: 'Er du sikker på at du vil deaktivere flerfaktorautentisering?'
+    removeInactive:
+        email:
+            subject: 'Kontoen din på pronouns.page er inaktiv og vil snart bli sletta'
+            content: >
+                Hei! Vi rydder jevnlig i databasen vår for å frigjøre ubrukte brukernavn.
+                Det ser ut som du ikke har lagd noen kort og ikke logga inn på ei stund.
+                Du kan beholde kontoen din ved å lage et kort, ellers blir den sletta om ei uke.
+                Hvis du ikke vil beholde kontoen din, trenger du ikke gjøre noe.
+            clarification: >
+                Hvis du er forvirra av denne e-posten fordi du allerede har et kort,
+                er det mulig at du har lagd to kontoer på et tidspunkt og glemt den ene.
+                Denne e-posten gjelder:
+            cta: 'Lag et kort'
     qr:
         header: 'QR-kode'
         download: 'Last ned QR kode'
+    modMessage:
+        subject: 'Ei melding fra en moderator'
+        intro: 'Hei! En av moderatorene våre har sendt deg den følgende meldinga:'
+        respond: 'Hvis du vil svare, svarer du bare på denne e-posten.'
     socialLookup: 'Tillat at pronouns.page-profilen min kan bli søkt opp via sosiale mediekontoer'
     socialLookupWhy: '(dette er nyttig for integrering, discord-botter, nettleserutvidelser, ...)'
+    accountSwitch:
+        add: 'Legg til konto'
+        helper: >
+            Under én konto kan du ha et kort per språk, og disse korta er lenka sammen gjennom det felles @brukernavnet.
+            Men du kan også ønske å sette opp flere uavhengige kontoer, for eksempel én for en arbeidse-post-signatur,
+            og en separat for nærmeste venner. Hvis du legger dem til her, kan du raskt bytte mellom disse kontoene.
+    emailMissing: >
+        Kontoen din ble lagd ved hjelp av en metode som ikke delte en verifisert e-postadresse med oss.
+        Vennligst endre plassen nedenfor til e-postadressa di og bekreft den med en kode –
+        på denne måten vil du ha en reserveinnloggingmetode hvis du mister tilgangen til den du brukte.
 profile:
     description: 'Beskrivelse'
     names: 'Navn'
     pronouns: 'Pronomen'
     pronounsInfo: >
-        Du kan taste inn ett <strong>pronomen</strong> (feks. “de” eller “hun/henne”)
-        eller en <strong>link</strong> (feks. “http://no.pronouns.page/hun”).
-        eller <strong>tilpasset fire former </strong> (eg. "“hen/hen/hens/hen self").
-        Du kan også bruke {/pronomen#generator=<strong>generatoren</strong>} til å fylle ut setninger med tilpassede former.
+        Du kan taste inn et <strong>pronomen</strong> (f.eks. «de» eller «hun/henne»)
+        eller ei <strong>lenke</strong> (f.eks. «http://no.pronouns.page/hen»).
+        eller <strong>tilpasset tre former </strong> (eg. «han/ham/hans»).
+        Du kan også bruke {/pronomen#generator=<strong>generatoren</strong>} til å fylle ut setninger med tilpassa former.
     pronounsNotFound: 'Kjenner ikke igjen formatet. Vennligst sjekk ut instruksjonene over.'
     words: 'Ord'
+    wordsColumnHeader: 'Kolonneoverskrift'
     birthday: 'Alder'
     birthdayInfo: 'Vi viser ikke bursdagen din, bare den kalkulerte alderen.'
+    timezone:
+        header: 'Tidssone'
+        placeholder: 'Velg din tidssone'
+        info: >
+            Hvis du fyller ut dette feltet, vil kortet ditt vise <strong>hva klokka er der du bor</strong>. Eventuelt kan
+            du også velge å vise tilnærma hvor du er.
+        detect: 'Oppdag'
+        publishArea: 'Publiser kontinentet på profilen din'
+        publishLocation: 'Publiser området på profilen din'
+        time: 'Klokka er %time% på en %weekday% i min tidssone'
+        areas:
+            Africa: 'Afrika'
+            America: 'Amerika'
+            Antarctica: 'Antarktis'
+            Arctic: 'Arktisk'
+            Asia: 'Asia'
+            Atlantic: 'Atlantisk'
+            Australia: 'Australia'
+            Europe: 'Europa'
+            Indian: 'Indisk'
+            Pacific: 'Stillehavet'
     flags: 'Flagg'
-    flagsInfo: 'Dra og dropp pride flaggene dine inn i denne rammen.'
+    flagsInfo: 'Dra og dropp pride-flaggene dine inn i denne rammen.'
     flagsCustom: 'Last opp tilpasset flagg'
-    flagsCustomWarning: 'Dette flagget har blitt lastet opp av en bruker. Teamet som har laget pronouns.page er ikke ansvarlig for det.'
+    flagsCustomWarning: 'Dette flagget har blitt lastet opp av en bruker. Teamet bak pronouns.page er ikke ansvarlig for det.'
     flagsAsterisk: >
         Dette er ikke en skeiv identitet, men vi inkluderer den for de som er skeive på andre måter. (f.eks de som er
         trans og hetero).
+    flagsCustomForm:
+        label: 'Navn på etiketten'
+        description: '(valgfritt) En kort beskrivelse av etiketten'
+        link: '(valgfritt) Lenke til mer info'
+        alt: '(valgfritt) Alternativ tekst som beskriver hvordan flagget ser ut (se nedenfor)'
+        altExample: 'Et eksempel på hvordan den alternative teksten kan se ut'
     links: 'Lenker'
-    linksRecommended: 'Vi anbefaler å gå til'
+    linksRecommended: 'Vi anbefaler å lenke til'
+    verifiedLinks:
+        header: 'Verifiserte lenker'
+        info: >
+            Lenker som du legger til offentlig i profilen din vil bli merka med et skjoldikon om de er
+            verifisert ved å logge inn med den gitte autentiseringsmetoden, eller ved en
+            <code>rel="me"</code>-tag som peker tilbake til kortet.
+            Lenkene våre inkluderer også en <code>rel="me"</code>-tag, slik at eksterne nettsteder kan
+            verifisere kortet ditt i den andre retninga også.
     column: 'Kolonne'
-    wordsColumnHeader: 'Kolonne overskrift'
+    opinions:
+        header: 'Meninger'
+        description: 'Beskrivelse…'
+        colours:
+            _: '(Farge til skrifttype…)'
+            pink: 'Rosa'
+            red: 'Rød'
+            orange: 'Oransje'
+            yellow: 'Gul'
+            teal: 'Blågrønn'
+            green: 'Grønn'
+            blue: 'Blå'
+            purple: 'Lilla'
+            brown: 'Brunn'
+            grey: 'Grå'
+        styles:
+            _: '(Stil…)'
+            bold-italics: 'Fet kursiv'
+            bold: 'Fet'
+            italics: 'Kursiv'
+            small: 'Liten'
+        validation:
+            missingIcon: 'Ikon er obligatorisk'
+            missingDescription: 'Beskrivelse er obligatorisk'
+            duplicateIcon: 'Ikon må være unikt'
+            duplicateDescription: 'Beskrivelse må være unik'
+            invalidOpinion: 'Valgt ikon ble ikke funnet i forklaringa ovenfor'
+            kys: 'Bruksvilkåra våre forbyr oppmoding til selvskading og/eller selvmord.'
+        custom: 'tilpassa, lagt til av brukeren:'
+    expendableList:
+        more: '… og %count% flere'
+        show: '(trykk for å vise)'
     header: 'Kort'
     list: 'Dine kort'
     init: 'Lag et kort'
@@ -535,15 +999,15 @@ profile:
         propagate: 'Viderefør denne endringen til kortene dine på alle språk'
     opinion:
         yes: 'Ja'
-        jokingly: 'På tull'
+        jokingly: 'Som en spøk'
         close: 'Bare hvis vi er nærme'
-        meh: 'Okay'
+        meh: 'Tja'
         no: 'Nei'
     banner: >
         Du kan også bruke nettsiden vår til å lage et kort, {/@example=sånn som denne},
         som inneholder navnene dine, pronomen, pride flagg, likte ord, osv.
-         Så kan du linke den til din bio eller epost-signatur.
-        Bare lag en bruker {/bruker=her}.
+        Så kan du lenke den til din bio eller epost-signatur.
+        Bare lag en konto {/konto=her}.
     bannerButton: 'Lag et kort'
     card:
         link: 'Kortbilde'
@@ -558,79 +1022,110 @@ profile:
         description: '@%username%s kort er også tilgjengelig i disse språkene'
         # if your language has declension and it's hard to fit the username in that sentence,
         # just make is 'This card is…'
-    opinions:
-        description: 'Beskrivelse…'
-        colours:
-            _: '(Font farge…)'
-            pink: 'Rosa'
-            red: 'Rød'
-            orange: 'Oransje'
-            green: 'Grønn'
-            blue: 'Blå'
-            grey: 'Grå'
-        styles:
-            bold-italics: 'Fremhevet kursiv'
-            _: '(Stil…)'
-            italics: 'Kursiv'
-            bold: 'Fremhevet'
-            small: 'Liten'
-        validation:
-            invalidOpinion: 'Valgt ikon var ikke funnet '
-            duplicateIcon: 'Ikon må være unikt'
-            duplicateDescription: 'Beskrivelse må være unik'
-            missingIcon: 'Ikon er obligatorisk'
-            missingDescription: 'Beskrivelse er obligatorisk'
-        custom: 'tilpasset, lagt til av brukeren:'
-        header: 'Meninger'
     circles:
         header: 'Min sirkel'
         info: >
-            Her kan du nevne <strong>de som er deg nærmest</strong>, sammen med ordene du kaller dem (feks. “ektefelle”
-            vs. “kone” vs. “mann”). Vi er ikke et sosialt medium, dette er ikke en <strong>liste av venner eller
+            Her kan du nevne <strong>de som er deg nærmest</strong>, sammen med ordene du kaller dem (f.eks. «ektefelle»
+            vs. «kone» vs. «mann»). Vi er ikke et sosialt medium, dette er ikke en <strong>liste av venner eller
             følgere</strong>, derfor er lengden av dette feltet begrenset. Vær oppmerksom på at de du nevner her<strong>
             kan se at du har nevnet dem – </strong> og kan rapportere deg for trakassering, hvis du velger å si negative
             ting om dem. Om en forbindelse er gjensidig, vil den bli markert med [s:shield-check].
-        relationship: 'Forhold (feks. “partner”, “bestevenn”)'
+        relationship: 'Forhold (f.eks. «partner», «bestevenn»)'
         mutual: 'Denne forbindelsen går begge veier'
-        validation:
-            required: 'Forhold er et påbudt felt'
-            userNotFound: 'Denne brukeren eksisterer ikke'
         yourMentions:
             header: 'Din sirkel sine nevnelser'
             description: >
-                Her er en liste av folk som har lagt deg til i sine sirkler. Hvis du legger dem til tilbake, vil en hake
+                Her er en liste av folk som har lagt deg til i sine sirkler. Hvis du legger dem til tilbake, vil et skjold
                 [s:shield-check] vises i begge av kortene deres.
-    timezone:
-        header: 'Tidssone'
-        placeholder: 'Velg din tidssone'
-        detect: 'Oppdag'
-        time: 'Klokka er %time% på en %weekday% i min tidssone'
-        areas:
-            Africa: 'Afrika'
-            America: 'Amerika'
-            Asia: 'Asia'
-            Australia: 'Australia'
-            Europe: 'Europa'
-            Antarctica: 'Antarktis'
-            Arctic: 'Arktisk'
-            Atlantic: 'Atlantisk'
-            Pacific: 'Stillehavet'
-            Indian: 'Indisk'
-        publishLocation: 'Publiser området på profilen din'
-        publishArea: 'Publiser kontinentet på profilen din'
-        approximate: 'Området er bare tilnærmet'
-        info: >
-            Hvis du fyller ut dette feltet, vil kortet ditt vise <strong>hva klokka er der du bor</strong>. Eventuelt kan
-            du også velge å vise tilnærmet hvor du er.
-    verifiedLinks:
-        header: 'Verifiserte linker'
+        validation:
+            required: 'Forhold er et obligatorisk felt'
+            userNotFound: 'Denne brukeren finnes ikke'
+        removeSelf:
+            action: 'Fjern deg selv'
+            confirm: 'Er du sikker på at du vil fjerne profilen din fra @%username% sin sirkel?'
+        add: 'Legg til folk i sirkelen din'
     sensitive:
-        header: ' Innholdsadvarsel '
+        header: 'Innholdsadvarsel'
+        info: >
+            Noen innhold kan være tillatt av {/vilkaar=bruksvilkåra våre}, men ikke være passende for
+            mindreårige, være potensielt utløsende for folk med traumer, osv.
+            Vær vennlig og respektfull mot folk som besøker kortet ditt og varsle dem på forhånd.
+            Eksempel på advarsler kan være «omtale av alkohol», «seksuelle insinuasjoner», «omtale av en skeivfobisk situasjon»…
         display: 'Fortsett til kortet'
-    flagsCustomForm:
-        altExample: 'Et eksempel på hvordan den alternative teksten kan se ut'
-        alt: '(valgfritt) Alternativ tekst som beskriver hvordan flagget ser ut (se nedenfor)'
-        link: '(valgfritt) Link til mer info'
+        hide: 'Gjør kortet uskarpt'
+        email:
+            subject: 'Innholdsadvarsel på profilen din'
+            content: 'En moderator har lagt til de følgende innholdsadvarselene på kortet ditt:'
+    banner: >
+        Du kan også bruke nettstedet vårt til å lage et kort, {/@example=sånn som dette},
+        som inneholder navna dine, pronomen, pride-flagg, likte ord, osv.
+        So kan du lenke det til profilen din eller i e-post-signaturen.
+        Bare lag en konto {/konto=her}.
+    bannerButton: 'Lag et kort'
+    example: 'Se et @eksempel-kort'
+    share:
+        customise: 'Tilpass lenka'
+        local: 'Lenke til denne språkversjonen'
+        atAlternative: 'Bruk /u/-notasjonen'
+        pronouns: 'Inkluder pronomen'
+    backup:
+        header: 'Kortesikkerhetskopi'
+        headerShort: 'Sikkerhetskopi'
+        export:
+            action: 'Generer sikkerhetskopi'
+            success: 'Ei sikkerhetskopi-fil blir generert, nedlastinga starter snart'
+        import:
+            action: 'Gjenopprett sikkerhetskopi'
+            success: 'Sikkerhetskopien din ble gjenoppretta! Sida blir lastet inn på nytt nå.'
+        error:
+            signature: 'Ugyldig signatur, kan ikke verifisere filintegriteten'
+    markdown:
+        enable: 'Aktiver Markdown-syntaks i kortet ditt.'
+        features: 'Trykk for å vise støtta Markdown-funksjoner'
+        examples:
+            - 'noen *fete** tekst'
+            - 'noen _kursive_ tekst'
+            - 'noe `kode`-fragment'
+            - 'noen ~~gjennomstrukken~~ tekst'
+            - 'noen ==fremhevd== tekst'
+            - 'noen ^hevd^ tekst'
+            - 'noen ~senka~ tekst'
+            - 'bruk omvendt skråstrek for å \_unngå\_ den vanlige behandlinga av denne syntaksen'
+    calendar:
+        header: 'Kalender'
+        info:
+            - >
+                I denne seksjonen kan du lage din egen kalender som vil bli vist på kortet ditt og kan bli lagt til i kalenderappen din.
+            - >
+                Du kan legge til offentlige hendelser fra skeivekalenderen, eller lage dine egne personlige skeive feiringer:
+                ting som jubileum for å komme ut, starte HRT, endre navn, jubileer for forhold osv.
+        customEvents:
+            header: 'Tilpassa/​personlige hendelser'
+            disclaimer: 'Dette er en tilpassa hendelse lagt til av eieren av kortet'
+            name: 'Hendelse (f.eks. «startet HRT»)'
+            comment: 'Kommentar (valgfritt)'
+            validation:
+                missingName: 'Hendelsen må ha et navn'
+                missingDate: 'Dato er obligatorisk'
+                invalidDate: 'Den gitte datoen er ikke gyldig'
+        publicEvents:
+            header: 'Hendelser fra skeivekalenderen'
+    creation: 'Kort oppretta'
+    lastUpdate: 'Kort sist oppdatert'
+    visibility:
+        header: 'Synlighet'
+        options:
+            Public:
+                header: 'Offentlig'
+                description: 'Alle med ei lenke kan se hele kortet ditt.'
+            InternalBots:
+                header: 'Internt + botter'
+                description: 'Bare innloggede brukere kan se hele kortet ditt på nettstedet, botter og andre integrasjoner kan hente dataene dine via API-et.'
+            Internal:
+                header: 'Internt'
+                description: 'Bare innloggede brukere kan se hele kortet ditt.'
+        always: 'Brukernavnet, avatarbildet og pronomena dine vil være offentlige uansett synlighetsinnstillingene.'
+        accessDenied: 'Dette kortet er bare synlig for innloggede brukere.'
 
 share: 'Del'
 
@@ -641,76 +1136,261 @@ crud:
     removeConfirm: 'Er du sikker på at du vil slette denne tingen?'
     edit: 'Rediger'
     add: 'Legg til'
-    filter: 'Filter'
-    filterLong: 'Filter listen…'
+    filter: 'Filtrer'
+    filterLong: 'Filtrer listen…'
     search: 'Søk…'
     all: 'Alle'
     author: 'Lagt til av'
     saved: 'Endringer er lagret!'
-    loginRequired: '{/bruker=Log in} for å'
-    copy: 'Kopier link'
+    loginRequired: '{/konto=Logg in} for å sende inn et bidrag'
+    copy: 'Kopier lenke'
     download: 'Last ned'
     loadAll: 'Last inn alle…'
     validation:
+        genericForm: 'Skjemaet som har blitt sendt inn er ugyldig. Vennligst fiks problema og send det igjen.'
         listMaxLength: 'Maks elementer i denne listen er %maxlength%.'
-        genericForm: 'Formen som har blitt sendt inn er ugyldig. Vennligst fiks probleme og send den igjen.'
+        invalidLink: 'Ugyldig URL-format'
+    alt: 'Alternativ tekst'
+
+search:
+    header: 'Søk'
+    tooShort: 'Start søket ditt ved å skrive inn minst tre tegn som søkeord'
+    tooLong: 'Søkeordet kan ikke være lengre enn 256 tegn'
+    noResults: 'Ingen resultat for «%query%» funnet'
 
 footer:
     license: >
-        {https://gitlab.com/PronounsPage/PronounsPage=Kildekode} og Innholdet er lisensiert under {/license=OQL}-lisensen.
-    links: 'Kontakt, sosiale medier'
+        {https://gitlab.com/PronounsPage/PronounsPage=Kildekode} og innholdet er lisensiert under {/license=OQL}-lisensen.
+    using: >
+        Bruker {https://www.gradientmagic.com/=gradientmagic.com} og {https://fonts.google.com/noto/specimen/Noto+Color+Emoji=Noto Color Emoji}
+    links: 'Kontakt og sosiale medier'
     legal: 'Juridisk'
     financial: 'Økonomisk gjennomsiktighet'
     technical: 'Teknisk'
-    sibling: 'Søsterprosjekter'
+    sibling: 'Søsterprosjekt'
     stats:
-        keys:
-            cards: 'Kort'
-            users: 'Registrerte brukere'
-            realTimeVisitors: 'Online nå'
-            visitors: 'Unike brukere'
-            uptime: 'Oppetid'
-            responseTime: 'Gjennomsnittlig respons tid'
-            visitDuration: 'Gjennomsnittlig besøks varighet'
-            pageviews: 'Visninger for denne siden'
-        current: 'bare denne versjonen'
-        overall: 'alle språkversjoner'
         header: 'Statistikk'
+        overall: 'alle språkversjoner'
+        current: 'bare denne versjonen'
+        keys:
+            users: 'Registrerte brukere'
+            cards: 'Kort'
+            visitors: 'Unike besøkende'
+            pageviews: 'Sidevisninger'
+            realtimevisitors: 'Akkurat nå på nett'
+            visitDuration: 'Gjennomsnittlig besøkstid'
+            uptime: 'Oppetid'
+            responseTime: 'Gjennomsnittlig svartid'
         month: 'måned'
+    version: 'Versjon:'
+    source: 'Kildekode'
 
 notFound:
-    message: 'Side var ikke funnet'
+    message: 'Side ble ikke funnet'
     back: 'Gå tilbake til hjemmesiden'
 
 authRequired:
     message: 'Du må logge inn for å se dette innholdet.'
-    go: 'Gå til logg inn formen'
+    go: 'Gå til innloggingssida'
 
 confirm:
     header: 'Er du sikker?'
     yes: 'Ja, jeg er sikker'
-    no: 'Nei, kanseller'
+    no: 'Nei, avbryt'
     ok: 'OK'
     save: 'Lagre'
     dismiss: 'Avvis'
 
 terms:
-    header: 'Vilkår og betingelser'
+    header: 'Vilkår for bruk'
     lastUpdate: 'Sist oppdatert'
-    consent: 'Ved å registrere deg sier du ja til våre vilkår og betingelser {/vilkar=vilkår og betingelser}.'
+    consent: 'Ved å registrere deg godtar du {/vilkaar=bruksvilkåra}.'
+    content:
+        intro: >
+            Disse vilkåra for bruk regulerer tilgangen din til og bruken av tjenesten som tilbys
+            på nettstedet <strong>pronouns.page</strong> og tilhørende underdomener og domener,
+            drevet av kollektivet «Neutral Language Council» og Nero Network (NL, KVK 88409120)
+            som kan kontaktes via e-post:
+        consent: >
+            Ved å bruke tjenesten godtar du å være bunda av disse vilkåra for bruk,
+            og du samtykker i at vi innhenter og behandler opplysninger om deg
+            slik det er beskrevet i {/personvern=personvernerklæringa vår}.
+        accounts:
+            header: 'Brukere og kontoer'
+            age: >
+                Du kan ikke opprette en konto dersom du er forhindret fra det etter lovverket i din jurisdiksjon.
+                Du kan heller ikke opprette en konto dersom du er under 13 år.
+                Er du under 16 år, må du ha samtykke fra den som har foreldreansvar.
+            authentication: >
+                Når du oppretter en konto hos oss, er du ansvarlig for å beskytte innloggingsmetoden
+                du bruker for å få tilgang til tjenesten (det vil si passordet til e-postkontoen din
+                og/eller sosiale medium-kontoen din).
+                Du samtykker i å ikke dele kontoen med tredjepart.
+                Du må varsle oss umiddelbart dersom du blir oppmerksom på sikkerhetsbrudd eller
+                uautorisert bruk av kontoen din.
+            termination: >
+                Vi kan si opp eller suspendere kontoen din umiddelbart, uten forvarsel eller ansvar,
+                uansett grunn, inkludert, men ikke begrenset til, dersom du bryter vilkåra.
+            inactivity: >
+                Kontoer som ikke har noen kort og har ingen aktivitet de siste 30 dagene, vil bli sletta
+                og brukernavnet frigjort.
+        content:
+            header: 'Innhold'
+            ownership: >
+                Innholdet du legger ut på tjenesten tilhører deg.
+                Ved å publisere det gir du oss en verdensomspennende, avgiftsfri lisens
+                til å bruke, kopiere, reprodusere, bearbeide, tilpasse, endre, publisere,
+                overføre, vise, og distribuere slikt innhold på alle vis.
+            liability: >
+                Vi går ikke god for eller garanterer sannferdighet eller trygghet ved innhold
+                som andre brukere legger ut på tjenesten, spesielt ikke når det gjelder lenker
+                til eksterne nettsteder.
+            violations: >
+                Det er forbudt å publisere innhold på tjenesten som kan være ulovlig eller bryte
+                allmenne normer, inkludert, men ikke begrenset til:
+            violationsExamples:
+                totalitarian: 'propaganda for totalitære regimer'
+                hateSpeech: 'hatefulle ytringer'
+                racism: 'rasisme'
+                xenophobia: 'fremmedfiendtlighet'
+                homophobia: 'homofobi'
+                transphobia: 'transfobi'
+                enbyphobia: 'forakt for ikke-binære'
+                queerphobia: 'skeivefiendtlighet'
+                exclusionism: 'utestenging av skeive personer'
+                sexism: 'sexisme'
+                misogyny: 'kvinnefiendtlighet'
+                ableism: 'diskriminering av funksjonshemmede'
+                harassment: 'trakassering'
+                impersonation: 'etterligning'
+                selfHarm: 'oppfordring til selvskading og/eller selvmord'
+                childPornography: 'barnepornografi'
+                pedophilia: 'generell fremming av pedofili'
+                unlawfulConduct: 'ulovlige handlinger'
+                misinformation: 'feilinformasjon'
+                doxxing: 'deling av andres personopplysninger'
+                spam: 'massespredning av uønska innhold'
+                trolling: 'nettprovosering (trolling)'
+                advertisement: 'reklame'
+                copyright: 'brudd på opphavsrett eller varemerkerett'
+                miscellaneous: 'annet'
+            violationsStrict: >
+                Vi forbeholder oss retten til å vurdere alt som ikke er åpenbart,
+                skjult hatprat (for eksempel å be enkelte om å «ikke ta kontakt» på grunn av skeiveidentiteten deres,
+                transfiendtlige hentydninger som «superstraight» eller «semibisexual» osv.) som hatefulle ytringer.
+            responsibility: >
+                Du er selv ansvarlig for alt innhold du legger ut på tjenesten.
+                Dersom du bryter disse bruksvilkåra, vil vi fjerne innholdet ditt uten forvarsel,
+                og vi kan trekke tilbake retten din til å bruke tjenesten.
+                Bryter du loven, vil vi overlevere opplysningene dine til rettshåndhevende myndigheter.
+        closing:
+            header: 'Generelt'
+            jurisdiction: >
+                Gjeldende lov er lovverket i Kongeriket Nederlandene.
+            changes: >
+                Vi forbeholder oss retten til å endre disse bruksvilkåra når som helst.
+                Dersom ei endring er vesentlig, vil vi varsle minst 30 dager før nye vilkår trer i kraft.
 
 privacy:
-    header: 'Personvernerklæring '
+    header: 'Personvernerklæring'
+    content:
+        intro: >
+            Denne personvernerklæringa beskriver hvordan tjenesten som tilbys på nettstedet
+            <strong>pronouns.page</strong> og tilhørende underdomener og domener behandler
+            personopplysningene dine. Tjenesten drives av kollektivet «Neutral Language Council»
+            og Nero Network (NL, KVK 88409120), som kan kontaktes via e-post:
+        effort: >
+            Vi gjør vårt ytterste for å lagre dataene dine trygt og for å sikre at ingen
+            ikke-offentlige data vi oppbevarer, blir utlevert til eller beslaglagt av tredjeparter,
+            bortsett fra de pålitelige partene beskrevet nedenfor.
+        data: >
+            Utover de opplysningene du eksplisitt legger ut på tjenesten som innhold
+            eller deler med oss implisitt (f.eks. OAuth-tilgangstoken hvis du nytter innlogging via sosiale medier),
+            lagres eller behandles ingen ytterligere private opplysninger knyttet til kontoen din av tjenesten.
+        editRemoval: >
+            Du kan når som helst redigere eller fjerne alt innhold du selv har publisert på tjenesten.
+        contact: >
+            Når du tar kontakt med oss via e-post, lagrer vi e-postadressa di for å kunne svare deg
+            og for å kunne stille eventuelle oppfølgingsspørsmål.
+        cookies: >
+            Vi bruker bare førsteparts informasjonskapsler og lokal lagring for å holde deg innlogget
+            og for å huske preferansene dine.
+        plausible: >
+            Vi bruker <strong>Plausible</strong> for å analysere trafikken på nettstedet.
+            Slike data er ikke knyttet til brukernavnet ditt, og IP-adressen din blir anonymisert.
+            Du kan lese personvernerklæringa deres {https://plausible.io/privacy=<strong>her</strong>}.
+        gtm: >
+            Vi bruker <strong>Google Tag Manager</strong> for å analysere trafikken på nettstedet.
+            Slike data er ikke knyttet til brukernavnet ditt.
+            Du kan lese personvernerklæringa deres {https://support.google.com/tagmanager/answer/9323295=<strong>her</strong>}.
+        arc: >
+            Vi bruker <strong>arc.io</strong> for å dekke kostnadene ved å drifte nettstedet uten å innføre annonser.
+            Du kan lese mer om dem og om personvernerklæringa deres
+            {https://arc.io/faq=<strong>her</strong>}.
+        turnstile: >
+            Vi bruker <strong>Cloudflare Turnstile</strong> for å filtrere ut bottrafikk og hindre angrep.
+            Du kan lese personvernerklæringa deres
+            {https://www.cloudflare.com/privacypolicy=<strong>her</strong>}.
+        sentry: >
+            Vi bruker <strong>Sentry</strong> for å overvåke feil og ytelsesproblemer.
+            De dataene som overføres, knyttes ikke til brukernavnet ditt, med mindre det er en del av besøksadressen,
+            og IP-adressen din blir ikke lagret.
+        ezoic: >
+            For å finansiere prosjektet viser vi annonser ved hjelp av tredjepartsteknologien <strong>Ezoic</strong>.
+            Du kan velge å tillate at de personliggjør opplevelsen din.
+            Personvernerklæringa deres er tilgjengelig {https://g.ezoic.net/privacy/pronouns.page=<strong>her</strong>}.
+        adsense: >
+            For å finansiere prosjektet viser vi annonser fra tredjepartsleverandører, blant annet <strong>Google</strong>,
+            som har annonseretningslinjer {https://support.google.com/adwordspolicy/answer/1316548=her}.
+            Google bruker informasjonskapsler for å vise annonser for brukerne våre basert på tidligere besøk på nettstedet vårt
+            og andre nettsteder. Du kan reservere deg mot personlig tilpasset annonsering ved å ikke gi samtykke når du blir spurt,
+            ved å trekke tilbake samtykket ved hjelp av en knapp nedenfor,
+            eller ved å gå til {https://adssettings.google.com/=Ads Settings}.
+        newor: >
+            For å finansiere prosjektet viser vi annonser fra tredjepartsleverandører, blant annet <strong>Newor Media</strong>,
+            som har sin personvernerklæring tilgjengelig {https://newormedia.com/privacy-policy=her}.
+            Den bruker informasjonskapsler for å vise annonser basert på tidligere besøk på nettstedet vårt
+            og andre nettsteder. Du kan reservere deg mot personlig tilpassa annonser ved å ikke gi samtykke
+            når du blir spurt eller ved å klikke på «Privacy»-knappen nederst til høyre på sida.
+        publift: >
+            For å finansiere prosjektet viser vi annonser fra tredjepartsleverandører, blant annet <strong>Publift</strong>,
+            som har sin personvernerklæring tilgjengelig {https://www.publift.com/privacy-policy=her}.
+            Den bruker informasjonskapsler for å vise annonser basert på tidligere besøk på nettstedet vårt
+            og andre nettsteder. Du kan reservere deg mot personlig tilpassa annonser ved å ikke gi samtykke
+            når du blir spurt ved å klikke på denne lenka:
+        logsBackups: >
+            Logger og sikkerhetskopier lagres i maksimalt 18 måneder.
+        gdpr: >
+            Personopplysningene dine er beskyttet av personvernforordningen (GDPR), noe som innebærer
+            at du har rett til innsyn, retting, oppdatering og sletting av dataene vi har lagret om deg.
+    consent:
+        header: 'Samtykke til informasjonskapsler'
+        required:
+            header: 'Nødvendige informasjonskapsler'
+            description: >
+                Vi bruker informasjonskapsler og lokal lagring for å lagre preferansene dine (f.eks. mørk modus),
+                og vi bruker personvernvennlige tredjepartsverktøy (Cloudflare Turnstile, Plausible) som kan lagre egne informasjonskapsler.
+            details: 'Les mer i {/personvern=personvernerklæringa vår}.'
+        optional:
+            header: 'Valgfrie informasjonskapsler'
+            description: >
+                Vi viser annonser for å finansiere prosjektet.
+                Du kan gi samtykke til at tilknyttede tredjeparter lagrer informasjon om deg
+                for statistikkformål og for å personalisere annonser.
+            details: 'Les mer i Ezoics {https://g.ezoic.net/privacy/pronouns.page=personvernerklæring}.'
+        accept: 'Godta'
+        reject: 'Avslå'
+        revoke: 'Trekk tilbake samtykke for personlig tilpassa annonser'
 
 admin:
-    header: 'Administrator'
+    header: 'Adminpanel'
     user:
         user: 'Bruker'
         createdAt: 'Registreringsdato'
         email: 'Email'
         roles: 'Tillatelser'
         profiles: 'Profiler'
-        confirmRole: 'Er du sikker på at du vil bytte @%username%s rolle til "%role%"?'
+        confirmRole: 'Er du sikker på at du vil bytte @%username%s rolle til «%role%»?'
 
 table:
     empty: 'Tom…'
@@ -722,65 +1402,81 @@ table:
 api:
     header: 'Offentlig API'
     example: 'Eksempel'
-    query: 'Query tråd parametere'
+    query: 'Paramtre for spørrestreng'
 
 quotation:
-    start: '“'
-    end: '”'
+    start: '«'
+    end: '»'
     colon: ':'
 
 localise:
     shorter: 'Legg til mer'
     short: 'Å legge til språkversjoner'
     long: 'Lyst til å lage en ny språkversjon? Så bra! Sjekk denne ut!'
-    longLink: 'denne manualen!'
+    longLink: 'denne håndboka!'
 
 images:
     upload:
-        instruction: 'Klikk her eller dra bildene dine hit'
+        instruction: 'Trykk her eller dra bildene dine hit'
         instructionShort: 'Last opp'
 
 error:
     generic: 'Noe gikk galt, vennligst prøv igjen...'
+    invalidImage: 'Noko virker galt med denne fila. Sjekk at den er ei gyldig bildefil under 10 MB.'
 
 captcha:
-    reason: 'Vennligst bevis at du ikke er en robot for å minske spam og DDoS angrep.'
+    reason: 'Vennligst bekreft at du ikke er en robot for å minske spam og DDoS-angrep.'
     invalid: 'Ugyldig CAPTCHA, vennligst prøv igjen'
 
 mode:
     light: 'Lyst tema'
     automatic: 'Automatisk'
     dark: 'Mørkt tema'
+    accessibility: 'Tilgjengelughetsinnstillinger'
     reducedColours: 'Reduserte farger'
+    reducedItems: 'Redusert mengde innhald'
 
 ban:
     reason: 'Grunn til forbud'
     visible: '(dette vil kunne bli sett av brukeren)'
-    terms: 'Vilkår regler brutt (nødvendig)'
+    terms: 'Vilkårsregler brutte (nødvendig)'
     action: 'Forby denne personen'
     confirm: 'Er du sikker på at du vil forby @%username%?'
+    confirmUnban: 'Er du sikker på at du vil fjerne forbudet (forslaga) til @%username%? Vær oppmerksom på at det er trulig verdt å diskutere slike tilfeller på Discord'
     header: 'Du er forbydd. Profilen din vil ikke bli vist til noen.'
     banned: 'Forbydd'
-    termsIntro: 'Ifølge våre {/vilkar=Terms of Service}'
+    termsIntro: 'Ifølge {/vilkaar=bruksvilkåra våre}'
+    appeal: >
+        Moderasjon er et komplekst og delikat emne. Han blir gjort av frivillige som ikke alltid er enige med
+        hverandre eller er klare over visse problem. Hvis du mener at profilen din ikke brudd {/vilkaar=vilkåra våre},
+        vennligst kontakt oss på {mailto:moderation@pronouns.page=moderation@pronouns.page} og vi kan se på saka di
+        på nytt i ei større gruppe.
+    appealEmail: >
+        Moderasjon er et komplekst og delikat emne. Han blir gjort av frivillige som ikke alltid er enige med
+        hverandre eller er klare over visse problem. Hvis du mener at profilen din ikke brudd vilkåra våre,
+        vennligst besvar denne e-posten, og vi kan se på saka di på nytt i ei større gruppe.
 
 report:
     action: 'Rapporter problem'
     comment: 'Vennligst forklar enkelt hva som er galt med denne profilen'
     confirm: 'Er du sikker på at du vil rapportere @%username%?'
     sent: 'Rapport sendt. Takk for hjelpen!'
+    terms: 'Vær oppmerksom på hva som er forbudt ifølge {/vilkaar=bruksvilkåra våre}'
+    hoarding: 'Vennligst ikke rapporter for «brukernavnshogging». Vi fjerner automatisk kontoer uten kort etter ei stund med inaktivitet. Rapporten din vil ikke gjøre det raskere.'
 
 translationMode:
-    changes: 'Endringer'
-    header: 'Oversettelses Modus'
+    header: 'Oversettelsesmodus'
+    action: 'Foreslå oversettelser'
     welcome: >
-        Er det en oversettelse som mangler eller som er feil? Du kan klikke på den blå knappen nederst i høyre hjørne for
-        å skru Oversettelses Modus av og på. I denne modusen, vil å klikke på tekst åpne en boks hvor du kan foreslå
-        endringer. Husk å klikke på knappen hvor det står "Lagre endringer" når du er ferdig.
+        Er det en oversettelse som mangler eller som er feil? Du kan trykke på den blå knappen nederst i det høyre hjørnet for
+        å skru oversettelsesmodus av og på. I denne modusen, vil å trykke på tekst åpne en boks hvor du kan foreslå
+        endringer. Husk å trykke på knappen hvor det står «Lagre endringer» når du er ferdig.
+    logIn: 'Du må være innlogga for å gi forslag til oversettelser'
+    changes: 'Endringer'
     commit: 'Lagre endringer'
     revert: 'Angre endringer'
-    pause: 'Pause Oversettelses Modus'
-    logIn: 'Du må være logget inn for å gi forslag til oversettelser'
     action: 'Foreslå oversettelser'
+    pause: 'Sett oversettelsesmodus på pause'
 
 flags:
     Abroromantic: 'Abroromantisk'
@@ -873,12 +1569,381 @@ flags:
     Trigender: 'Trikjønnet'
     Trixic: 'Trixisk'
     Two_Spirit: 'To-åndelig'
+    Unlabeled: 'Umerka'
     Xenogender: 'Xenokjønnet'
+
+flags_alt:
+    -Drag: >
+        Et rektangulært flagg med tre vertikale striper av lik bredde: lyse-lilla, hvit og blå;
+        et emblem på det hvite feltet: en rosa krone med tre spisse tagger.
+    -en-Genderdoe: >
+        Et rektangulært flagg med syv horisontale striper av lik bredde:
+        grønn, lysegrønn, lysegul, hvit, rødlig rosa, lilla og lavendel.
+    _black-ribbon: 'Et svart bånd'
+    _Butch: >
+        Et rektangulært flagg med syv horisontale striper av lik bredde,
+        som danner en gradient fra mørk gråblå øverst, til hvit i midten, til lilla nederst.
+    _hrc: 'En kvadratisk logo med rød bakgrunn og et rosa likhetstegn «=»'
+    _law: 'Et paragraftegn: «§»'
+    _mspec_lesbians: >
+        Et rektangulært flagg med fem horisontale striper av lik bredde: lys rosa, magenta, lilla, blå, grønnblå (teal).
+    _red-ribbon: 'Et rødt bånd'
+    _sex-work: 'En åpen rød paraply'
+    Unlabeled: >
+        Et rektangulært flagg med fire horisontale striper av lik bredde: lysegrønn, hvit, lyseblå, lys oransje.
+    _yellow-ribbon: 'Et gult bånd'
+    _zaimki: 'Logoen til pronouns.page: to stiliserte bokstaver «P», der den første er rotert 180°'
+    Abroromantic: >
+        Et rektangulært flagg med fem horisontale striper av lik bredde:
+        grønn med et blålig skjær, peppermyntegrønn, hvit, rosa og rødlig rosa;
+        et hjerte i midten som gjør fargene på innsiden sterkere og på utsiden mer dempet.
+    Abrosexual: >
+        Et rektangulært flagg med fem horisontale striper av lik bredde:
+        grønn med et blålig skjær, peppermyntegrønn, hvit, rosa og rødlig rosa.
+    Achillean: >
+        Et rektangulært flagg med tre horisontale striper av lik bredde.
+        Den øverste og nederste er lyseblå, og midten er hvit.
+        I sentrum er det en lysegrønn blomst med to grønne blader på hver side.
+    Agender: >
+        Et rektangulært flagg med syv horisontale striper av lik bredde:
+        svart, grå, hvit, limegrønn, hvit, grå, svart.
+    Alloromantic_Asexual: >
+        Et rektangulært flagg med fire horisontale striper av lik bredde:
+        rød, lyserød, hvit, mørk magenta.
+    Ambiamorous: >
+        Et rektangulært flagg med tre horisontale striper av lik bredde,
+        som danner en gradient fra blå øverst, til svart i midten, til rød nederst.
+        I sentrum er det et gresk «alfa»-symbol.
+    Ambiamorous_: >
+        Et rektangulært flagg med tre horisontale striper av lik bredde: lyseblå, svart, lyserød.
+        Den øverste og nederste stripen blir mer intens jo nærmere den midterste stripen de kommer.
+        I sentrum er det et gresk «alfa»-symbol.
+    Anarcha-Queer: >
+        Et rektangulært flagg delt langs den positive diagonalen;
+        øvre venstre del rosa, nedre høyre del svart.
+    Androgyne: >
+        Et rektangulært flagg med tre vertikale striper av lik bredde: rosa, lilla, blå.
+    Androsexual: >
+        Et rektangulært flagg med tre horisontale striper av lik bredde: blå, brun, lilla.
+    Aporagender: >
+        Et rektangulært flagg med fem horisontale striper av lik bredde:
+        rosa, lyse-lilla, gul, lyse-lilla, blå.
+    Archaeopronouns: >
+        Et rektangulært flagg med tre horisontale striper.
+        Den øverste og nederste stripen er like bred, og er henholdsvis grå og gul.
+        Den smalere midtstripen er hvit.
+    Aroace: >
+        Et rektangulært flagg med fem horisontale striper av lik bredde: oransje, gul, hvit, cyan, mørkeblå.
+    Aromantic: >
+        Et rektangulært flagg med fem horisontale striper av lik bredde:
+        grønn, lysegrønn, hvit, grå, svart.
+    Aromantic_Allosexual: >
+        Et rektangulært flagg med fem horisontale striper av lik bredde:
+        grønn, lysegrønn, hvit, gul, oransje.
+    Asexual: >
+        Et rektangulært flagg med fire horisontale striper av lik bredde:
+        svart, grå, hvit, lilla.
+    Autigender: >
+        Et rektangulært flagg med fem horisontale striper av lik bredde,
+        som danner en gradient fra grønn øverst til mørkegrønn nederst.
+        I sentrum er det et svart uendelighetssymbol.
+    Bear: >
+        Et rektangulært flagg med syv horisontale striper av lik bredde:
+        brun, oransje, gul, lysegul, hvit, grå, svart;
+        emblem i øvre del mot stangsiden: et svart bjørneavtrykk.
+    Bicurious: >
+        Et rektangulært flagg med tre horisontale striper av lik bredde: rosa, hvit og blå.
+        Den øverste og nederste stripen danner en gradient i midten med den hvite stripen.
+    Bigender: >
+        Et rektangulært flagg med syv horisontale striper av lik bredde:
+        støvete mørk rosa, rosa, lys lilla, hvit, lys lilla, blå, mørkeblå.
+    Bigender_: >
+        Et rektangulært flagg med fem horisontale striper av lik bredde:
+        rosa, gul, hvit, lilla, blå.
+    Biromantic: >
+        Et rektangulært flagg med følgende horisontale striper:
+        en bred rosa, en smal lilla og en bred blå.
+        I midten et hjerte som gjør fargene sterkere på innsiden og mer dempet på utsiden.
+    Bisexual: >
+        Et rektangulært flagg med følgende horisontale striper:
+        en bred rosa, en smal lilla og en bred blå.
+    Butch: >
+        Et rektangulært flagg med syv horisontale striper av lik bredde,
+        som danner en gradient fra mørk gråblå øverst, til hvit i midten, til lilla nederst.
+    Ceteroromantic: >
+        Et rektangulært flagg med fem horisontale striper av lik bredde:
+        gul, grønn, rosa, hvit, svart;
+        i midten et hjerte som gjør fargene sterkere på innsiden og mer dempet på utsiden.
+    Ceterosexual: >
+        Et rektangulært flagg med fire horisontale striper av lik bredde:
+        gul, grønn, hvit, svart.
+    Cis_Ally: >
+        Et rektangulært flagg med fem horisontale striper av lik bredde:
+        blå, rosa, hvit, rosa, blå;
+        overlagt et svart oppovervendt vinkelformet felt (chevron).
+    Demiboy: >
+        Et rektangulært flagg med syv horisontale striper av lik bredde:
+        mørkegrå, lysegrå, cyan, hvit, cyan, lysegrå, mørkegrå.
+    Demigender: >
+        Et rektangulært flagg med syv horisontale striper av lik bredde:
+        grå, lysegrå, lysegul, hvit, lysegul, lysegrå, grå.
+    Demigirl: >
+        Et rektangulært flagg med syv horisontale striper av lik bredde:
+        mørkegrå, lysegrå, rosa, hvit, rosa, lysegrå, mørkegrå.
+    Demiromantic: >
+        Et rektangulært flagg med horisontale striper: en bred hvit, en smal
+        grønn og en bred grå; en svart trekant fra venstre side.
+    Demisexual: >
+        Et rektangulært flagg med en svart trekant fra venstre,
+        en hvit stripe, en smal lilla stripe og en grå stripe.
+    Diamoric: >
+        Et rektangulært flagg med tre horisontale striper av lik bredde:
+        lysegrønn, hvit, lysegrønn. I sentrum er det en karmosinrød blomst.
+    Enbian: >
+        Et rektangulært flagg med fem horisontale striper av lik bredde
+        som danner en gradient fra svært mørk til svært lys lilla;
+        i sentrum en gul avtagende halvmåne og en hvit sirkel.
+    Fa*afafine: >
+        Et rektangulært flagg med tre vertikale striper av lik bredde:
+        mørkerød, gul, mørkerød. I midten er det en rød blomst.
+    Femme: >
+        Et rektangulært flagg med syv horisontale striper av lik bredde:
+        lilla, en lysere lilla, pastell-lilla, hvit, baby-lilla, rosa, fiolett.
+    Gay: >
+        Et rektangulært flagg med seks horisontale striper av lik bredde:
+        rød, oransje, gul, grønn, blå og lilla.
+    Gay_: >
+        Et rektangulært flagg med syv horisontale striper av lik bredde:
+        mørkegrønn, grønnlig cyan, turkis, hvit, cyan, lilla-blå, lilla.
+    Gender_Questioning: >
+        Et rektangulært flagg med horisontale striper:
+        en bred knallrosa, en smal rosa, en smal knallrosa,
+        en smal skarpgrønn, en bred grå, en smal gul, en smal blågrønn, en smal blå, en bred blågrønn.
+    Genderfae: >
+        Et rektangulært flagg med syv horisontale striper av lik bredde:
+        grønn, lysegrønn, lysegul, hvit, rosa, lilla, fiolett.
+    Genderfaun: >
+        Et rektangulært flagg med syv horisontale striper av lik bredde:
+        oransje, gul, lysegul, hvit, turkis, blå, lilla.
+    Genderfluid: >
+        Et rektangulært flagg med fem horisontale striper av lik bredde:
+        rosa, hvit, lilla, svart, blå.
+    Genderflux: >
+        Et rektangulært flagg med seks horisontale striper av lik bredde:
+        rosa, en lysere rosa, grå, blå, en mørkere blå, gul.
+    Genderqueer: >
+        Et rektangulært flagg med tre horisontale striper av lik bredde:
+        lilla, hvit, grønn.
+    Greyaromantic: >
+        Et rektangulært flagg med fem horisontale striper av lik bredde:
+        grønn, grå, hvit, grå, grønn.
+    Greyasexual: >
+        Et rektangulært flagg med fem horisontale striper av lik bredde:
+        lilla, grå, hvit, grå, lilla.
+    Gynesexual: >
+        Et rektangulært flagg med tre horisontale striper av lik bredde:
+        rosa, brun, grønn.
+    Heteroflexible: >
+        Et rektangulært flagg med tre horisontale striper av lik bredde: blå, hvit og rosa;
+        en ekstra vertikal stripe gjennom midten med fargene fra regnbueflagget:
+        rød, oransje, gul, grønn, blå, lilla.
+    Heteroromantic: >
+        Et rektangulært flagg med tre horisontale striper av lik bredde: blå, hvit og rosa;
+        et hjerte i midten som gjør fargene på innsiden sterkere og på utsiden mer dempet.
+    Heterosexual: >
+        Et rektangulært flagg med tre horisontale striper av lik bredde: blå, hvit og rosa.
+    Hijra: >
+        Et rektangulært flagg med horisontale striper, ovenfra:
+        en bred rosa, smal hvit, karmosinrød og hvit, bred lyseblå.
+    Homoflexible: >
+        Et rektangulært flagg med seks horisontale striper av lik bredde:
+        rød, oransje, gul, grønn, blå og lilla;
+        en ekstra vertikal stripe i midten med fargene fra det heterofile flagget: blå, hvit, rosa.
+    Homoromantic: >
+        Et rektangulært flagg med seks horisontale striper av lik bredde:
+        rød, oransje, gul, grønn, blå og lilla;
+        et hjerte i midten som gjør fargene på innsiden sterkere og på utsiden mer dempet.
+    Intersex: >
+        Et rektangulært flagg med gul bakgrunn og en lilla sirkel i midten.
+    Leather_Pride: >
+        Et rektangulært flagg med ni horisontale striper av lik bredde:
+        svart, blå, svart, blå, hvit, blå, svart, blå, svart;
+        emblem øverst mot stangsiden: et rødt hjerte på skrå.
+    Lesbian: >
+        Et rektangulært flagg med fem horisontale striper av lik bredde:
+        oransjerød, oransje, hvit, lys magenta, mørk magenta.
+    Lesbian_: >
+        Et rektangulært flagg med lilla bakgrunn og en svart labrys (tohodet øks) i midten.
+    Lesbian__: >
+        Et rektangulært flagg med seks horisontale striper av lik bredde:
+        rød, oransje, gul, grønn, blå og lilla.
+    Lesbian___: >
+        Et rektangulært flagg med fire horisontale striper av lik bredde:
+        lilla, rosa, gul, grønn.
+    Lesbiromantic: >
+        Et rektangulært flagg med fem horisontale striper av lik bredde:
+        oransjerød, oransje, hvit, lys magenta, mørk magenta;
+        et hjerte i midten som gjør fargene på innsiden sterkere og på utsiden mer dempet.
+    LGBTQ: >
+        Et rektangulært flagg med seks horisontale striper av lik bredde:
+        rød, oransje, gul, grønn, blå og lilla.
+    Maverique: >
+        Et rektangulært flagg med tre horisontale striper av lik bredde:
+        gul, hvit, oransje.
+    Monoamorous: >
+        Et rektangulært flagg med to horisontale striper av lik bredde: hvit og svart;
+        overlagt en gresk bokstav μ med omvendte farger.
+    Monogamous: >
+        Et rektangulært flagg med to horisontale striper av lik bredde: hvit og svart;
+        overlagt en gresk bokstav μ med omvendte farger.
+    Muxe: >
+        Et rektangulært flagg med tre blomster som har gule støvbærere;
+        i midten en blomst med hvite kronblader omkranset av to grønne kranser;
+        i nedre venstre hjørne en blomst med grønne kronblader;
+        i nedre høyre hjørne en blomst med røde kronblader; på svart bakgrunn.
+    Nebularomantic: >
+        Et rektangulært flagg med syv horisontale striper av lik bredde:
+        støvete mørkerød, rød, lyserød, hvit, blå, støvete mørkeblå, mørkeblå.
+    Neopronouns: >
+        Et rektangulært flagg med tre horisontale striper.
+        Den øverste og nederste stripen er like bred, og har fargen grønn respektive lilla.
+        Den smalere midtstripen er hvit.
+    Neopronouns_: >
+        Et rektangulært flagg med fem horisontale striper av lik bredde:
+        grønn, blå, hvit, lysegul, dempet oransje.
+    Neutrois: >
+        Et rektangulært flagg med tre horisontale striper av lik bredde:
+        hvit, grønn, svart.
+    Nonbinary: >
+        Et rektangulært flagg med fire horisontale striper av lik bredde:
+        gul, hvit, lilla, svart.
+    Omniromantic: >
+        Et rektangulært flagg med fem horisontale striper av lik bredde:
+        rosa, en mørkere rosa, mørk lilla, lilla med et blåskjær, lys lilla med et blåskjær;
+        i midten et hjerte som gjør fargene på innsiden sterkere og på utsiden mer dempet.
+    Omnisexual: >
+        Et rektangulært flagg med fem horisontale striper av lik bredde:
+        rosa, en mørkere rosa, mørk lilla, lilla med et blåskjær, lys lilla med et blåskjær.
+    Oriented_Aroace: >
+        Et rektangulært flagg med fire horisontale striper av lik bredde:
+        mørkeblå, lys støvete blå, hvit, aqua-grønn.
+    Pangender: >
+        Et rektangulært flagg med syv horisontale striper av lik bredde:
+        gul, lys rosa, lys fiolett, hvit, lys fiolett, lys rosa, gul.
+    Panromantic: >
+        Et rektangulært flagg med tre horisontale striper av lik bredde: rosa, gul, blå;
+        et hjerte i midten som gjør fargene på innsiden sterkere og på utsiden mer dempet.
+    Pansexual: >
+        Et rektangulært flagg med tre horisontale striper av lik bredde: rosa, gul, blå.
+    Polyamorous: >
+        Et rektangulært flagg der bakgrunnen er delt i to med form av en bølge:
+        øvre del karmosinrød, nedre del en lysere karmosin-rosa;
+        emblem i midten: et elfenbenshvitt hjerte formet av symbolet for evighet «∞» og en nedovervendt chevron.
+    Polyamorous_: >
+        Et rektangulært flagg med tre horisontale striper av lik bredde: blå, rød, svart;
+        emblem i midten: en gul gresk bokstav pi «π».
+    Polyamorous__: >
+        Et rektangulært flagg med fire horisontale striper av lik bredde:
+        lysegrønn, mørkere grønn, lyseblå og mørkeblå;
+        emblem: et hvitt hjerte sammenflettet med symbolet for evighet «∞».
+    Polyamorous___: >
+        Et rektangulært flagg med tre horisontale striper av lik bredde: blå, rød, svart;
+        emblem i midten: et gult hjerte sammenflettet med symbolet for evighet «∞».
+    Polyamorous____: >
+        Et rektangulært flagg med tre horisontale striper av lik bredde: blå, rød, mørk lilla;
+        en chevron fra venstre side mellom den øverste og midterste stripen;
+        emblem i øvre del mot stangsiden: et gult hjerte rotert 90°.
+    Polyromantic: >
+        Et rektangulært flagg med tre horisontale striper av lik bredde: rosa, grønn, blå;
+        i midten et hjerte som gjør fargene på innsiden sterkere og mer dempet på utsiden.
+    Polysexual: >
+        Et rektangulært flagg med tre horisontale striper av lik bredde: rosa, grønn, blå.
+    Pomoromantic: >
+        Et rektangulært flagg med syv horisontale striper av lik bredde:
+        rosa, lys rosa, hvit, lysegrønn, hvit, lys rosa, rosa.
+    Pomosexual: >
+        Et rektangulært flagg med syv horisontale striper av lik bredde:
+        rosa, lys rosa, hvit, lys lilla, hvit, lys rosa, rosa.
+    Progress_Pride: >
+        Et rektangulært flagg med seks horisontale striper av lik bredde:
+        rød, oransje, gul, grønn, blå og lilla;
+        sammenflette chevroner fra venstre side bestående av følgende farger (fra venstre):
+        hvit, rosa, lyseblå, brun, svart.
+    Progress_Pride_: >
+        Et rektangulært flagg med seks horisontale striper av lik bredde:
+        rød, oransje, gul, grønn, blå og lilla;
+        sammenflette chevroner fra venstre side bestående av følgende farger (fra venstre):
+        gul med en lilla sirkel, hvit, rosa, lyseblå, brun, svart.
+    Queer: >
+        Et rektangulært flagg med seks horisontale striper av lik bredde:
+        rød, oransje, gul, grønn, blå og lilla.
+    Queer_: >
+        Et rektangulært flagg med elfenbenshvit bakgrunn og to nedovervendte chevroner:
+        lyserosa og utvasket lilla.
+    Queerian: >
+        Et rektangulært flagg med svart bakgrunn og fire nedovervendte chevroner:
+        elfenbenshvit, lyserosa, blålig lilla og lilla.
+    Queerplatonic: >
+        Et rektangulært flagg med fem horisontale striper av lik bredde:
+        gul, rosa, hvit, grå, svart.
+    Quoiromantic: >
+        Et rektangulært flagg med fire horisontale striper av lik bredde:
+        svart, grønn, blå, grå.
+    Sapphic: >
+        Et rektangulært flagg med tre horisontale striper av lik bredde:
+        rosa, hvit, rosa. I sentrum er det en lilla blomst.
+    Sapphic_: >
+        Et rektangulært flagg med fire horisontale striper av lik bredde:
+        lilla, rosa, gul, grønn.
+    Sexuality_Questioning: >
+        Et rektangulært flagg med horisontale striper:
+        smal rød, oransje og gul, en bred hvit, smal turkis, knallrosa og rosa.
+    Straight_Ally: >
+        Et rektangulært flagg med seks horisontale striper av lik bredde:
+        rød, oransje, gul, grønn, blå og lilla;
+        overlagt en hvit oppovervendt chevron.
+    Toric: >
+        Et rektangulært flagg med fem horisontale striper av lik bredde:
+        rosa, knallrosa, knallblå, knallgrønn, grønn;
+        overlagt et Mars-symbol (♂) sammen med dets ikke-binære versjon (en sirkel og en stjerne).
+    Transfeminine: >
+        Et rektangulært flagg med syv horisontale striper av lik bredde
+        som danner en gradient fra blå øverst, via rosa i midten, til blå nederst.
+    Transgender: >
+        Et rektangulært flagg med fem horisontale striper av lik bredde:
+        blå, rosa, hvit, rosa, blå.
+    Transmasculine: >
+        Et rektangulært flagg med syv horisontale striper av lik bredde
+        som danner en gradient fra rosa øverst, via blå i midten, til rosa nederst.
+    Transneutral: >
+        Et rektangulært flagg med syv horisontale striper av lik bredde
+        som danner en gradient fra blå øverst, via gul i midten, til rosa nederst.
+    Trigender: >
+        Et rektangulært flagg med fem horisontale striper av lik bredde:
+        rosa, lilla, grønn, lilla, rosa.
+    Trixic: >
+        Et rektangulært flagg med fem horisontale striper av lik bredde:
+        rosa, knallrosa, rosa-oransje, knalloransje, oransje;
+        overlagt et Venus-symbol (♀) sammen med dets ikke-binære versjon (en sirkel og en stjerne).
+    Two_Spirit: >
+        Et rektangulært flagg med seks horisontale striper av lik bredde:
+        svart, hvit, gul, rød, blå, grønn.
+        I midten et svart solsymbol og et svart halvmånesymbol.
+    Two_Spirit_: >
+        Et rektangulært flagg med seks horisontale striper av lik bredde:
+        rød, oransje, gul, grønn, blå og lilla;
+        overlagt to fjær og en sirkel.
+    Xenogender: >
+        Et rektangulært flagg med syv horisontale striper av lik bredde:
+        rød, lyserød, oransje, gul, blå, fiolett, lilla.
+        I sentrum et symbol som ligner en fire-stripers regnbue,
+        der bunnpartiene er forbundet av en horisontal linje.
+        I midten av symbolet er det en opp-ned femtakka stjerne.
 
 calendar:
     header: 'Kalender'
-    headerLong: 'Skeivkalender'
-    date: '%date% %year%'
+    headerLong: 'Skeivekalenderen'
+    date: '%date%, %year%'
     months:
         1: 'Januar'
         2: 'Februar'
@@ -905,15 +1970,188 @@ calendar:
         10: 'Oktober %day%'
         11: 'November %day%'
         12: 'Desember %day%'
-    banner: 'Vi feirer'
-    celebrating_custom: 'er feiret'
-    celebrating_day: 'er feiret'
-    celebrating_week: 'er feiret i'
-    celebrating_month: 'er feiret i'
+    events:
+        pride_month: '{/terminologi#pride=Pride}-måneden'
+        trans_month: 'Internasjonal {/terminologi#transgender=Trans-bevissthets}måneden'
+        zaimki_birthday: 'Bursdagen til Pronouns.page'
+        agender_day: '{/terminologi#agender=Agender} Pride-dagen'
+        asexuality_day: '{https://internationalasexualityday.org/en/=Den internasjonale aseksualitetsdagen}'
+        bisexuality_day: 'Feiring av {/terminologi#bisexual=bifili}-dagen'
+        drag_day: '{/terminologi#drag=Drag}-dagen'
+        idahobit: 'Den internasjonale dagen mot {/terminologi#homophobia=homofobi}, {/terminologi#transphobia=transfobi} og {/terminologi#biphobia=bifobi}'
+        intersex_day: '{/terminologi#intersex=Intersex}-bevissthetsdagen'
+        intersex_remembrance_day: '{/terminologi#intersex=Intersex}-minnedagen'
+        lesbian_day: 'Den internasjonale {/terminologi#lesbian=lesbisk} dagen'
+        lesbian_visibility_day: 'Den internasjonale {/terminologi#lesbian=lesbiske} synlighetsdagen'
+        coming_out_day: '{/terminologi#coming%20out=Kom-ut}-dagen'
+        nonbinary_day: 'Den internasjonale dagen for {/terminologi#nonbinary=ikke-binære}'
+        pan_day: '{/terminologi#pansexual=Panfil} og {/terminologi#panromantic=panromantisk} oppmerksomhetsdag'
+        trans_remembrance_day: '{/terminologi#transgender=Transminnedagen}'
+        trans_visibility_day: 'Den internasjonale {/terminologi#transgender=trans}synlighetsdagen'
+        zero_discrimination_day: 'Nulldiskrimineringsdagen'
+        arospec_week: 'Uke for bevisstgjøring av {/terminologi#aromantic%20spectrum=det aromantiske spekteret}'
+        arospec_week___timeDescription: 'i hele uka fra og med en søndag rett etter valentinsdagen'
+        asexual_week: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
+        asexual_week___timeDescription: 'i den siste hele uka i oktober (fra og med søndag)'
+        bisexual_week: '{/terminologi#bisexual=bifil}-bevissthetsuke'
+        pronouns_day: 'Pronouns-dagen'
+        pronouns_day___timeDescription: 'den tredje onsdagen i oktober'
+        trans_week: '{/terminologi#transgender=Trans}-bevissthetsuke'
+        trans_parent_day: '{/terminologi#transgender=Trans}-foreldredagen'
+        trans_parent_day___timeDescription: 'den første søndagen i november'
+        nonbinary_week: '{/terminologi#nonbinary=Ikke-binær}-bevissthetsuke'
+        nonbinary_week___timeDescription: 'i uka (mandag-søndag) som omfatter 14. juli'
+        polyamory_day: '{/terminologi#polyamory=Polyamori}-dagen'
+        homophobia_sport: 'Den internasjonale dagen mot {/terminologi#homophobia=homofobi} i idretten'
+        gay_uncles_day: '{/terminologi#gay=Homofile}onklersdagen'
+        gay_uncles_day___timeDescription: 'den andre søndagen i august'
+        lgbtq_stem: '{https://prideinstem.org/lgbtstemday/=LGBTQ+ STEM-dagen}'
+        trans_depathologization: '{https://tgeu.org/stop-trans-pathologisation/=Den internasjonale aksjonsdagen for å avpatologisere transpersoner}'
+        lgbti_book_day: '{https://creacuervos.com/dia-internacional-del-libro-de-tematica-lgbti/=Den internasjonal dagen for LGBTI-litteratur}'
+        human_rights_day: '{https://en.wikipedia.org/wiki/Human_Rights_Day=FNs menneskerettighetsdag}'
+        nonbinary_parents_day: 'Den {/terminologi#nonbinary=ikke-binære}foreldres dagen'
+        trans_prisoner: '{/terminologi#transgender=Trans}-fangers aksjons- og solidaritetsdag'
+        xenogender_day: '{https://nonbinary.wiki/wiki/Xenogender=Xenokjønns}-synlighetsdagen'
+        genderqueer_day: '{/terminologi#genderqueer=Genderqueer}-synlighetsdagen'
+        genderfluid_day: '{/terminologi#genderfluid=Kjønnsflytende}-synlighetsdagen'
+        aids_day: 'Verdas AIDS-dag'
+        tolerance_day: 'Den internasjonal toleransedagen'
+        social_justice_day: 'Verdensdagen for sosial rettferdighet'
+        stonewall_day: 'Minne om Stonewall-opprørene'
+        domestic_violence: 'LHBTQ-dagen for bevisstgjøring om vold i nære relasjoner'
+        polysexual_day: '{/terminologi#polysexual=Polyseksuell} & {/terminologi#polyromantic=polyromantisk} synlighetsdag'
+        orlando_day: 'Minnedagen for Pulse-tragedien'
+        aids_memorial: 'Internasjonal AIDS-lysvake'
+        aids_memorial___timeDescription: 'den tredje søndagen i mai'
+        health_week: 'LHBT-helseuke'
+        health_week___timeDescription: 'fra mandag til fredag i den siste uken av mars'
+        lesbian_visibility_week: '{/terminologi#lesbian=Lesbisk}-synlighetsuka'
+        demigender_day: '{/terminologi#demigender=Demikjønna}-oppmerksomhetsdagen'
+        pan_pride_day: 'Den {/terminologi#pansexual=panfile} pride-dagen'
+        transmasculine_day: 'Dag for {/terminologi#transmasculine=transmaskuline} kamp og motstand'
+        asexual_visibility_day: '{/terminologi#asexual=Aseksuell}-synlighetsdagen'
+        bi_health_month: '{/terminologi#bisexual=Bifil}-helseoppmerksomhetsmåneden'
+        holocaust_remembrance_day: 'Den internasjonale minnedagen for holocausten'
+        family_equality_day: 'Den internasjonale familielikestillingsdagen'
+        family_equality_day___timeDescription: 'den første søndagen i mai'
+        aro_month: '{/terminologi#aromantic=Aromantisk}-bevissthetsmåneden'
+        black_ribbon_day: '{https://en.wikipedia.org/wiki/Black_Ribbon_Day=Svart bånd-dagen}'
+        black_queer_week: 'Den svart {/terminologi#queer=skeive} historieuka'
+        black_queer_week___timeDescription: 'i den tredje uka i februar'
+        mena_lesbian_day: '{https://www.ankhfrance.org/sarahhegazy=Vest-Asia og Nord-Afrika} {/terminologi#lesbian=lesbisk} og {/terminologi#queer=skeiv} kvinnedag'
+        hate_crime_awareness_week: 'Uke for bevisstgjøring om hatkriminalitet'
+        hate_crime_awareness_week___timeDescription: 'fra andre til tredje lørdag i oktober (inkludert begge lørdagene)'
+        deaf_awareness_week: 'Døves LHBTQ-oppmerksomhetsuke'
+        suicide_prevention_day: 'Verdensdagen for selvmordsforebygging'
+        suicide_prevention_month: 'Måned for selvmordsforebygging'
+        aids_awareness_month: 'AIDS-bevissthetsmåneden'
+        genderfluid_week: '{/terminologi#genderfluid=Kjønnsflytende}-bevissthetsuke'
+        pan_week: '{https://posi-pan.tumblr.com/panweek=Pan-uke}'
+        parents_day: 'Dag for foreldre med kjønnsvariasjon'
+        parents_day___timeDescription: 'den første søndagen i desember'
+        hiv_testing_day: 'Den internasjonale dagen for HIV-testing'
+        freedressing_day: 'Freedressing-oppmerksomhetsdagen'
+        sexual_health_day: 'Dag for seksuell og reproduktiv helse'
+        world_sexual_health_day: 'Verdas seksuelle helsedag'
+        aids_vaccine_day: 'Verdas AIDS-vaksinedag'
+        queer_youth_day: '{/terminologi#queer=Skeiv}-ungdomsdagen'
+        omnisexual_day: '{/terminologi#omnisexual=Omniseksuell}-synlighetsdagen'
+        unlabeled_day: '{https://unlabeledidentity.carrd.co/=Umerkas}-synlighetsdagen'
+        trans_youth_day: '{https://elmarplatense.com/2021/05/14/se-conmemoro-el-primer-dia-de-la-visibilidad-de-las-nineces-y-adolescencias-trans-en-general-pueyrredon/=Trans-barns og -ungdommers synlighetsdag}'
+        hiv_long_term_survivors_day: '{https://www.hiv.gov/events/awareness-days/hiv-long-term-survivors-day=Bevissthetsdagen for langtidsoverlevere av HIV}'
+        women_hiv_awareness_day: '{https://www.cdc.gov/hiv/library/awareness/nwghaad.html=Bevissthetsdagen om HIV/AIDS for kvinner og jenter}'
+        youth_hiv_awareness_day: '{https://www.cdc.gov/hiv/library/awareness/nyhaad.html=Bevissthetsdagen om HIV/AIDS for ungdom}'
+        gay_hiv_awareness_day: '{https://www.cdc.gov/hiv/library/awareness/ngmhaad.html=Bevissthetsdagen om HIV/AIDS for homofile menn}'
+        black_hiv_awareness_day: '{https://www.cdc.gov/hiv/library/awareness/nbhaad.html=Bevissthetsdagen om HIV/AIDS for svarte}'
+        hiv_aging_awareness_day: '{https://www.cdc.gov/hiv/library/awareness/nhaad.html=Bevissthetsdagen om HIV/AIDS og aldring}'
+        trans_hiv_testing_day: '{https://www.cdc.gov/hiv/library/awareness/nthtd.html=Transpersoners HIV-testdag}'
+        mspec_lesbian_day: '{https://twitter.com/MspecLesbianss=Den mspec-lesbiske synlighets- og bevissthetsdagen}'
+        mspec_lesbian_week: '{https://twitter.com/MspecLesbianss=Den mspec-lesbiske synlighets- og bevissthetsuke}'
+        mspec_gay_day: 'Den mspec-homofile synlighets- og bevissthetsdagen'
+        mspec_gay_week: 'Den mpec-homofile synlighets- og bevissthetsuka'
+        spring_testing_week: 'Europeisk HIV-testuka om våren'
+        autumn_testing_week: 'Europeisk HIV-testuka om høsten'
+        sex_worker_day: '{https://www.nswp.org/event/international-sex-workers-day-0=Internasjonal dag for sexarbeidere}'
+        equal_pay_day: 'LHBTQIA+-likelønnsdagen'
+        sex_worker_pride: '{https://www.nswp.org/event/sex-worker-pride=Sexarbeider-pride}'
+        sex_worker_rights_day: '{https://www.nswp.org/event/international-sex-workers-rights-day=Internasjonal dag for sexarbeideres rettigheter}'
+        sex_worker_violence_day: '{https://www.nswp.org/event/international-day-end-violence-against-sex-workers-6=Internasjonal dag for å få slutt på vold mot sexarbeidere}'
+        omnisexual_omniromantic_day: '{/terminologi#omnisexual=Omniseksuell} og {/terminologi#omniromantic=omniromantisk} pride- og synlighetsdag'
+        omnisexual_awareness_day: '{/terminologi#omnisexual=Omniseksuell}-oppmerksomhetsdagen'
+        hiv_is_not_a_crime: '{https://www.hivisnotacrime-etaf.org/=HIV er ikke en forbrytelse – bevissthetsdagen}'
+        trans_flag_day: '{https://twitter.com/hrc/status/1296122309036650497=Trans Flag-dagen}'
+        alan_turing_day: 'Alan Turing-dagen'
+        nonbinary_kids_day: 'Den {/terminologi#nonbinary=Ikke-binære} barns dagen'
+        masc_lesbian_week: '{https://twitter.com/MascLesWeek=Uke for maskuline lesbiske – synlighet og bevisstgjøring}'
+        masc_lesbian_day: '{https://twitter.com/MascLesWeek=Dag for maskuline lesbiske – synlighet og bevisstgjøring}'
+        trans_history_month: '{/terminologi#transgender=Transkjønna}-historie-måneden'
+        transition_week: '{/terminologi#transition=Transisjon}-uka'
+        bi_creators_day: '{/terminologi#bisexual=Bifil}skapersdagen'
+        wrath_month: 'Skeiv sinnemånedsmarkering'
+        lesbian_aunts_day: 'Den {/terminologi#lesbian=lesbiske} tanters dagen'
+        aplatonic_visibility_day: '{/terminologi#aplatonic=Aplatonisk}-synlighetsdagen'
+        aromantic_visibility_day: '{/terminologi#aromantic=Aromantisk}-{https://aromanticvisibilityday.org/=synlighetsdagen}'
+        aromantic_spectrum_visibility_day: '{https://aromanticspectrumday.net/en/home-english=Synlighetsdagen for det aromantiske spekteret}'
+        nonmonogamy_visibility_day: '{https://www.dayofvisibility.com/=Dag for synlighet rundt ikkemonogami}'
+    banner: 'Vi markerer/feirer'
+    celebrating_custom: 'markeres'
+    celebrating_day: 'markeres den'
+    celebrating_week: 'markeres i løpet av'
+    celebrating_month: 'markeres i'
     image:
         header: 'Last ned et bilde'
     view:
-        grid: 'Rutenettsvisning'
-        list: 'Liste over begivenheter'
+        grid: 'Rutenettvisning'
+        list: 'Hendelsesliste'
     link: 'Lenke'
     full: 'Full kalender'
+    onlyFirstDays: 'versjon hvor lengre hendelser er markerte med bare startdatoene'
+    start: 'start'
+
+supportBanner:
+    statement: 'Vi fordømmer krigsforbrytelser.'
+    links: >
+        Her kan du hjelpe uskyldige mennesker {https://supportukrainenow.org=i Ukraina},
+        {https://www.humanrightscareers.com/issues/charities-helping-civilians-in-palestine/=i Gaza}
+        og {https://donate.unhcr.org/int/en/general=i andre områder med militær konflikt}.
+
+seo:
+    keywords:
+        - 'pronomen'
+        - 'inkluderende språk'
+        - 'inklusivitet'
+        - 'mangfold'
+        - 'dei'
+        - 'skeiv'
+        - 'lhbtq'
+        - 'lhbt'
+        - 'lhbtq-side'
+        - 'lhbt-side'
+        - 'ikke binær'
+        - 'ikke-binær'
+        - 'ikke-binær person'
+        - 'nonbinary'
+        - 'ikke-binær kjønnsidentitet'
+        - 'homofiles rettigheter'
+        - 'transpersoners rettigheter'
+        - 'lesbisk'
+        - 'homofil'
+        - 'transkjønna'
+        - 'transkjønnet'
+        - 'trans'
+        - 'lhbtq-ungdom'
+        - 'lhbt-ungdom'
+        - 'jeg støtter lhbt'
+        - 'jeg støtter lhbtq'
+        - 'jeg støtter homofiles rettigheter'
+
+form:
+    persistent:
+        present:
+            question: >
+                Det ser ut som du har ulagrede endringer.
+                Det finnes et utkast lagret på enheten din fra %time%.
+                Ønsker du å gjenopprette det?
+            load: 'Gjenopprett utkast'
+            abandon: 'Forkast utkast'
+        saved: 'Utkast lagret i nettleseren din kl. %time%'

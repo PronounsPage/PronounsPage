@@ -1,4 +1,4 @@
-singular
+singular	null
 Jeg synes {pronoun_subject} er veldig snill.
-Jeg spurte {pronoun_object} om jeg kunne låne blyanten {possessive}.
 {'pronoun_subject} fortalte meg at huset er {possessive}.
+Jeg spurte {pronoun_object} om jeg kunne låne blyanten {possessive}.	Jeg spurte {pronoun_object} om jeg kunne låne {possessive} blyant.

@@ -19,11 +19,15 @@ export class ExamplePart {
 export class Example {
     singularParts: ExamplePart[];
     pluralParts: ExamplePart[];
+    singularNullParts: ExamplePart[];
+    pluralNullParts: ExamplePart[];
     isHonorific: boolean;
 
-    constructor(singularParts: ExamplePart[], pluralParts: ExamplePart[], isHonorific = false) {
+    constructor(singularParts: ExamplePart[], pluralParts: ExamplePart[], singularNullParts: ExamplePart[], pluralNullParts: ExamplePart[], isHonorific = false) {
         this.singularParts = singularParts;
         this.pluralParts = pluralParts;
+        this.singularNullParts = singularNullParts;
+        this.pluralNullParts = pluralNullParts;
         this.isHonorific = isHonorific;
     }
 
@@ -53,7 +57,9 @@ export class Example {
 
     parts(pronoun: Pronoun, counter = 0): ExamplePart[] {
         const plural = this.isHonorific ? pronoun.isPluralHonorific(counter) : pronoun.isPlural(counter);
-        return this[plural ? 'pluralParts' : 'singularParts'];
+        return pronoun.nullPronoun
+            ? this[plural ? 'pluralNullParts' : 'singularNullParts']
+            : this[plural ? 'pluralParts' : 'singularParts'];
     }
 
     hasMorpheme(morpheme: string): boolean {
@@ -449,6 +455,7 @@ export class Pronoun {
     smallForm: string | null;
     sourcesInfo: string | null;
     hidden: boolean;
+    nullPronoun: boolean;
     static DESCRIPTION_MAXLENGTH = 64;
 
     constructor(
@@ -466,6 +473,7 @@ export class Pronoun {
         smallForm: string | null = null,
         sourcesInfo: string | null = null,
         hidden: boolean = false,
+        nullPronoun: boolean = false,
     ) {
         this.config = config;
         this.canonicalName = canonicalName;
@@ -487,6 +495,7 @@ export class Pronoun {
         this.smallForm = smallForm;
         this.sourcesInfo = sourcesInfo;
         this.hidden = hidden;
+        this.nullPronoun = nullPronoun;
     }
 
     pronoun(): string | null {

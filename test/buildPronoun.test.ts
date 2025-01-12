@@ -151,6 +151,11 @@ describe('when configured that null pronouns are available', () => {
             [],
             'Some people prefer not using any pronouns@__generator__',
             false,
+            null,
+            null,
+            null,
+            false,
+            true,
         ));
     });
     test('builds nothing if name too long', () => {
@@ -200,6 +205,11 @@ describe('when configured that null pronouns are available', () => {
                 [],
                 'Some people prefer not using any pronouns@__generator__',
                 false,
+                null,
+                null,
+                null,
+                false,
+                true,
             ));
         });
     });

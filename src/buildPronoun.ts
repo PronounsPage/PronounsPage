@@ -53,6 +53,7 @@ interface PronounTemplate {
     pluralHonorific?: boolean;
     aliases?: string[];
     history?: string;
+    nullPronoun?: boolean;
 }
 
 const buildPronounFromTemplate = (config: Config, key: string, template: PronounTemplate): Pronoun => {
@@ -71,6 +72,11 @@ const buildPronounFromTemplate = (config: Config, key: string, template: Pronoun
         template.aliases || [],
         `${template.history || ''}@__generator__`.replace(/^@/, ''),
         false,
+        null,
+        null,
+        null,
+        false,
+        template.nullPronoun || false,
     );
 };
 
@@ -255,6 +261,7 @@ export const buildPronoun = (
             }).join(' / '),
             history: translator.translate('pronouns.null.description'),
             morphemes: config.pronouns.null.morphemes,
+            nullPronoun: true,
         });
     }
 
