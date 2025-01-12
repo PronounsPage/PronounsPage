@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, test, vi } from 'vitest';
+import { beforeEach, describe, expect, test } from 'vitest';
 
 import type { NullPronounsConfig } from '../locale/config.ts';
 import { Translator } from '../src/translator.ts';
@@ -25,13 +25,6 @@ beforeEach(() => {
 });
 
 const translator = new Translator(translations, translations, configWithPronouns);
-
-// workaround to be independent of the current selected locale
-vi.mock('../data/pronouns/morphemes.ts', () => {
-    return {
-        default: ['pronoun_subject', 'pronoun_object', 'possessive_determiner', 'possessive_pronoun', 'reflexive'],
-    };
-});
 
 const { Pronoun, PronounLibrary } = await import('../src/classes.ts');
 const { buildPronoun, buildPronounUsage } = await import('../src/buildPronoun.ts');

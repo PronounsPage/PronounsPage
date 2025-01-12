@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import MORPHEMES from '~/data/pronouns/morphemes.ts';
 import { ExampleCategory, ExamplePart, Pronoun } from '~/src/classes.ts';
 import Compressor from '~/src/compressor.ts';
 import { examples, pronounLibrary, pronouns } from '~/src/data.ts';
@@ -62,7 +61,7 @@ const usedBaseEquals = computed((): boolean => {
 });
 
 const longPath = computed((): string => {
-    const base = pronouns[selectedPronoun.value.morphemes[MORPHEMES[0]]!];
+    const base = pronouns[selectedPronoun.value.morphemes[config.pronouns.morphemes![0]]!];
 
     return base
         ? Compressor.compress(

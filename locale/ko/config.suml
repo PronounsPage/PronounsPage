@@ -4,6 +4,8 @@ header: true
 
 pronouns:
     enabled: true
+    morphemes:
+        - 'pronoun'
     route: 'pronouns'
     default: '그'
     any: 'any'

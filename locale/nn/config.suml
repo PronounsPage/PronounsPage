@@ -5,6 +5,10 @@ header: true
 pronouns:
     enabled: true
     route: 'pronomen'
+    morphemes:
+        - 'pronoun_subject'
+        - 'pronoun_object'
+        - 'possessive'
     default: 'han'
     any: 'kva som helst'
     plurals: false

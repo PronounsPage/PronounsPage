@@ -4,6 +4,14 @@ header: true
 
 pronouns:
     enabled: false
+    morphemes:
+        - 'pronoun_subject'
+        - 'pronoun_object'
+        - 'possessive_determiner'
+        - 'possessive_pronoun'
+        - 'reflexive'
+        - 'thirdForm'
+        - 'smallForm'
     route: 'pronouns'
     default: 'tema'
     any: 'mistahes'

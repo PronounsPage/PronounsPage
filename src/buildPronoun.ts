@@ -1,5 +1,4 @@
-import MORPHEMES from '../data/pronouns/morphemes.ts';
-import type { Config } from '../locale/config.ts';
+import { type Config, type ConfigWithEnabled, isEnabled } from '../locale/config.ts';
 import type { PronounData, PronounGroupData } from '../locale/data.ts';
 
 import { Pronoun, PronounGroup } from './classes.ts';
@@ -56,14 +55,18 @@ interface PronounTemplate {
     nullPronoun?: boolean;
 }
 
-const buildPronounFromTemplate = (config: Config, key: string, template: PronounTemplate): Pronoun => {
+const buildPronounFromTemplate = (
+    config: ConfigWithEnabled<'pronouns'>,
+    key: string,
+    template: PronounTemplate,
+): Pronoun => {
     return new Pronoun(
         config,
         key,
         template.description,
         template.normative || false,
         buildDict(function*(morphemes) {
-            for (const m of MORPHEMES) {
+            for (const m of config.pronouns.morphemes) {
                 yield [m, Object.hasOwn(morphemes, m) ? buildMorphemeFromTemplate(key, morphemes[m]) : null];
             }
         }, template.morphemes),
@@ -98,8 +101,12 @@ const extractModifierValue = (chunk: string, key: string, translator: Translator
     return null;
 };
 
-const buildPronounFromSlashes = (config: Config, path: string, translator: Translator): Pronoun | null => {
-    if (!config.pronouns.generator?.enabled) {
+const buildPronounFromSlashes = (
+    config: ConfigWithEnabled<'pronouns'>,
+    path: string,
+    translator: Translator,
+): Pronoun | null => {
+    if (!config.pronouns.generator.enabled) {
         return null;
     }
     const chunks = splitSlashes(path);
@@ -135,7 +142,7 @@ const buildPronounFromSlashes = (config: Config, path: string, translator: Trans
         return null;
     }
     const slashMorphemes = config.pronouns.generator.slashes === true
-        ? MORPHEMES
+        ? config.pronouns.morphemes
         : config.pronouns.generator.slashes;
     if (slashMorphemes && morphemeChunks.length === slashMorphemes.length) {
         return new Pronoun(
@@ -144,7 +151,7 @@ const buildPronounFromSlashes = (config: Config, path: string, translator: Trans
             description,
             false,
             buildDict(function*() {
-                for (const m of MORPHEMES) {
+                for (const m of config.pronouns.morphemes) {
                     const index = slashMorphemes.indexOf(m);
                     yield [m, index === -1 ? null : morphemeChunks[index]];
                 }
@@ -165,7 +172,7 @@ export const buildPronoun = (
     config: Config,
     translator: Translator,
 ): Pronoun | null => {
-    if (!path || !config.pronouns.enabled) {
+    if (!path || !isEnabled(config, 'pronouns')) {
         return null;
     }
 
@@ -213,7 +220,7 @@ export const buildPronoun = (
                     return base.morphemes[morpheme];
                 }).concat(baseArray ? baseArray.slice(baseArray.length - 2) : ['0', '']);
                 const uncompressed = Compressor.uncompress(pronounStr, baseArrayWithDowngradedMorphemes, config.locale);
-                pronounStr = MORPHEMES.map((morpheme) => {
+                pronounStr = config.pronouns.morphemes.map((morpheme) => {
                     const index = oldMorphemeVersion.indexOf(morpheme);
                     if (index >= 0) {
                         return uncompressed[index];
@@ -334,6 +341,10 @@ export const parsePronouns = (
     config: Config,
     pronounsRaw: PronounData<string>[],
 ): Record<string, Pronoun> => {
+    if (!isEnabled(config, 'pronouns')) {
+        return {};
+    }
+
     return buildDict(function* () {
         for (const t of pronounsRaw) {
             const aliases = t.key.replace(/،/g, ',').split(',');
@@ -346,7 +357,7 @@ export const parsePronouns = (
                     t.description,
                     t.normative,
                     buildDict(function* () {
-                        for (const morpheme of MORPHEMES) {
+                        for (const morpheme of config.pronouns.morphemes) {
                             let value;
                             if (t[morpheme] === null) {
                                 // empty cells are parsed as null in dynamic parse mode,

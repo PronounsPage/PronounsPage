@@ -4,6 +4,8 @@ header: true
 
 pronouns:
     enabled: true
+    morphemes:
+        - 'base_pronoun'
     route: '三人称代名詞'
     default: '彼'
     any: 'いずれ'

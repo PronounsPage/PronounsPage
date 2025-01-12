@@ -51,7 +51,6 @@ describe.each(allLocales)('data files of $code', ({ code }) => {
     const nounTemplates = loadTsv<NounTemplatesData>(`${__dirname}/../../locale/${code}/nouns/nounTemplates.tsv`);
 
     test('pronouns/pronouns.tsv match schema', async () => {
-        const { default: MORPHEMES } = await import(`../../locale/${code}/pronouns/morphemes.ts`);
         if (pronouns.length === 0) {
             return;
         }
@@ -62,7 +61,7 @@ describe.each(allLocales)('data files of $code', ({ code }) => {
             'plural',
             'pluralHonorific',
             'pronounceable',
-            ...MORPHEMES,
+            ...config.pronouns.morphemes ?? [],
         ];
         const optional = ['history', 'thirdForm', 'smallForm', 'sourcesInfo', 'hidden'];
         const actual = Object.keys(pronouns[0]);
@@ -120,11 +119,10 @@ describe.each(allLocales)('data files of $code', ({ code }) => {
         expect(actual).toEqual(required);
     });
     test('pronouns/examples.tsv contain valid morphemes', async () => {
-        const { default: MORPHEMES } = await import(`../../locale/${code}/pronouns/morphemes.ts`);
         for (const example of examples) {
-            expect(example.singular).toHaveValidMorphemes(MORPHEMES);
+            expect(example.singular).toHaveValidMorphemes(config.pronouns.morphemes ?? []);
             if (example.plural) {
-                expect(example.plural).toHaveValidMorphemes(MORPHEMES);
+                expect(example.plural).toHaveValidMorphemes(config.pronouns.morphemes ?? []);
             }
         }
     });

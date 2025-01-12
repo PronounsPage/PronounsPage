@@ -5,6 +5,19 @@ header: true
 
 pronouns:
     enabled: true
+    morphemes:
+        - 'subject'
+        - 'absent_possesive'
+        - 'direct'
+        - 'direct_verb'
+        - 'direct_possessive'
+        - 'absent'
+        - 'verb_start'
+        - 'present'
+        - 'past'
+        - 'future'
+        - 'order'
+        - 'noun_end'
     route: 'الضمائر'
     default: 'هو'
     any: 'أيّ ضمائر'
