@@ -203,9 +203,7 @@ const namesCountPending = () => {
 
             <Separator icon="plus" />
 
-            <section class="px-3">
-                <NameSubmitForm ref="form" style="scroll-padding-top: 2rem;" />
-            </section>
+            <NameSubmitForm ref="form" />
         </div>
     </Page>
 </template>
