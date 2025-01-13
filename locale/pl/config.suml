@@ -3026,7 +3026,7 @@ census:
     route: 'spis'
     # when bumping edition, remember to also bump max birth year
     edition: '2025'
-    start: '2025-02-01T00:00:00+01:00'
+    start: '2025-01-01T00:00:00+01:00'
     end: '2025-02-28T23:59:59+02:00'
     latestResults: 'spis-2024'
     relevant: ['osobą niebinarną', 'nie wiem']
