@@ -366,4 +366,8 @@ body[data-theme="dark"] {
             background-color: $dark;
         }
     }
+
+    input[type=checkbox].form-check-input:not(:checked) {
+        background-color: $light;
+    }
 }
