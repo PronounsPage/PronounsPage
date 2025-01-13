@@ -145,9 +145,10 @@ interface ExampleCategory {
      */
     name: string;
     /**
-     * which morphemes belong to this category. visible example sentences will contain at least one listed morpheme
+     * which morphemes belong to this category. visible example sentences will contain at least one listed morpheme.
+     * if not present, example categories must be assigned to examples using the comma-separated "categories" column in examples.tsv
      */
-    morphemes: string[];
+    morphemes?: string[];
     /**
      * whether this category is only shown in comprehensive view
      * @default false
