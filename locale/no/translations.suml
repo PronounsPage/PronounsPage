@@ -1194,7 +1194,7 @@ confirm:
     dismiss: 'Avvis'
 
 terms:
-    translationDisclaimer: Følgende tekst er bare en hjelpende oversettelse. Den eneste juridisk bindende versjonen av disse vilkåra er den engelske, som er tilgjengelig {https://en.pronouns.page/terms=her}.
+    translationDisclaimer: 'Følgende tekst er bare en hjelpende oversettelse. Den eneste juridisk bindende versjonen av disse vilkåra er den engelske, som er tilgjengelig {https://en.pronouns.page/terms=her}.'
     header: 'Vilkår for bruk'
     lastUpdate: 'Sist oppdatert'
     consent: 'Ved å registrere deg godtar du {/vilkaar=bruksvilkåra}.'
