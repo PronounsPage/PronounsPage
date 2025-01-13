@@ -3025,9 +3025,9 @@ census:
     enabled: true
     route: 'spis'
     # when bumping edition, remember to also bump max birth year
-    edition: '2024'
-    start: '2024-02-01T00:00:00+01:00'
-    end: '2024-02-29T23:59:59+02:00'
+    edition: '2025'
+    start: '2025-02-01T00:00:00+01:00'
+    end: '2025-02-28T23:59:59+02:00'
     latestResults: 'spis-2024'
     relevant: ['osobą niebinarną', 'nie wiem']
     questions:
@@ -3071,7 +3071,7 @@ census:
         -
             type: 'number'
             min: 1900
-            max: 2011 # min. 13 lat, GDPR
+            max: 2012 # min. 13 lat, GDPR
             question: 'Twój rok urodzenia'
         -
             type: 'radio'
@@ -3697,6 +3697,28 @@ census:
         -
             type: 'radio'
             question: >
+                Używasz imienia, które jest powszechnie odbierane jako…
+            options:
+                - ['żeńskie']
+                - ['męskie']
+                - ['neutralne płciowo']
+                - ['nie chcę odpowiadać']
+            writein: true
+        -
+            type: 'radio'
+            question: >
+                Czy odmieniasz swoje imię?
+            options:
+                - ['tak, zgodnie z rodzajem męskim / neutralnym', 'np. (kto?) Alex; (komu?) Alexowi; (z kim?) z Alexem']
+                - ['tak, zgodnie z rodzajem żeńskim', 'np. (kto?) Alex; (komu?) Alexie; (z kim?) z Alexą; albo (kto?) Kuba; (komu?) Kubie; (z kim?) z Kubą']
+                - ['tak, zgodnie z rodzajem postpłciowym', 'np. (kto?) Alex; (komu?) Alexu; (z kim?) z Alexum']
+                - ['tak, w inny sposób', 'podaj odmianę w dopisku (wystarczą końcówki fleksyjne, np. dla męsko odmienianego imienia Rafał byłoby to: -, -ła, -łowi, -ła, -łem, -le)']
+                - ['nie', 'np. (kto?) Alex; (komu?) Alex; (z kim?) z Alex']
+                - ['nie chcę odpowiadać']
+            writein: true
+        -
+            type: 'radio'
+            question: >
                 Czy chcesz też odpowiedzieć na pytania o swoim procesie tranzycji?
             instruction:
                 - >
@@ -3715,7 +3737,7 @@ census:
             type: 'radio'
             question: >
                 Czy przechodzisz tranzycję społeczną?
-            conditionalOn: 22
+            conditionalOn: 24
             conditionalValue: 'tak'
             instruction:
                 - >
@@ -3736,7 +3758,7 @@ census:
             type: 'radio'
             question: >
                 Czy przechodzisz tranzycję prawną w zakresie zmiany imienia?
-            conditionalOn: 22
+            conditionalOn: 24
             conditionalValue: 'tak'
             writein: true
             options:
@@ -3751,7 +3773,7 @@ census:
             type: 'radio'
             question: >
                 Czy przechodzisz tranzycję prawną w zakresie zmiany znacznika płci?
-            conditionalOn: 22
+            conditionalOn: 24
             conditionalValue: 'tak'
             writein: true
             options:
@@ -3768,7 +3790,7 @@ census:
             type: 'radio'
             question: >
                 Czy przechodzisz tranzycję medyczną w zakresie niewymagającym pomocy lekarskiej?
-            conditionalOn: 22
+            conditionalOn: 24
             conditionalValue: 'tak'
             instruction:
                 - >
@@ -3786,7 +3808,7 @@ census:
             type: 'radio'
             question: >
                 Czy przechodzisz tranzycję medyczną w zakresie terapii hormonalnej?
-            conditionalOn: 22
+            conditionalOn: 24
             conditionalValue: 'tak'
             writein: true
             options:
@@ -3802,7 +3824,7 @@ census:
             type: 'radio'
             question: >
                 Czy przechodzisz tranzycję medyczną w zakresie interwencji chirurgicznych?
-            conditionalOn: 22
+            conditionalOn: 24
             conditionalValue: 'tak'
             writein: true
             options:
