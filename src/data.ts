@@ -20,7 +20,10 @@ export const examples = buildList(function* () {
             Example.parse(e.null || e.singular),
             Example.parse(e.null_plural || e.plural || e.singular),
             e.isHonorific,
-            e.categories ? e.categories.split(',').map(c => c.trim()).filter(c => c) : [],
+            e.categories
+                ? e.categories.split(',').map((c) => c.trim())
+                        .filter((c) => c)
+                : [],
         );
     }
 });
