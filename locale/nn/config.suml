@@ -11,14 +11,13 @@ pronouns:
     honorifics: false
     exampleCategories:
         -
-            name: 'subjektspronomen'
+            name: 'subjekt'
             morphemes: ['pronoun_subject']
         -
-            name: 'objektspronomen'
+            name: 'objekt'
             morphemes: ['pronoun_object']
         -
-            name: 'possessivpronomen'
-            morphemes: ['possessive']
+            name: 'possessiv'
     generator:
         enabled: true
         slashes: true
@@ -92,7 +91,6 @@ pronouns:
             - 'Person B brukar {/ho=ho/henne}, so når ho snakkar om person A, brukar ho «ho/henne» om henne.'
             - 'Person C brukar {/hin=hin/hins} om einannan med {/hen=hen/hens}, so når hin snakkar om person A, brukar hen anten hin/hins eller hen/hens om hen.'
     ask:
-        name: 'Spør meg'
         routes: ['spoer', 'spoer-meg']
     others: 'Andre pronomen'
 
@@ -100,7 +98,7 @@ pronunciation:
     enabled: true
     voices:
         NO:
-            language: 'nn-NO'
+            language: 'nb-NO'
             voice: 'Liv'
             engine: 'standard'
 

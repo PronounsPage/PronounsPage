@@ -14,7 +14,7 @@ const { $translator: translator } = useNuxtApp();
 const exampleCategories = ExampleCategory.from(examples, config);
 const examplesByHonorific = [false, true].map((isHonorific) => {
     const examples = exampleCategories
-        .filter((exampleCategory) => !exampleCategory.comprehensive)
+        .filter((exampleCategory) => !exampleCategory.comprehensive && exampleCategory.examples.length > 0)
         .map((exampleCategory) => exampleCategory.examples[0])
         .filter((example) => example.isHonorific === isHonorific);
     return { examples, isHonorific };

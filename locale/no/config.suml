@@ -11,14 +11,13 @@ pronouns:
     honorifics: false
     exampleCategories:
         -
-            name: 'subjektspronomen'
+            name: 'subjekt'
             morphemes: ['pronoun_subject']
         -
-            name: 'objektspronomen'
+            name: 'objekt'
             morphemes: ['pronoun_object']
         -
-            name: 'possessivpronomen'
-            morphemes: ['possessive']
+            name: 'possessiv'
     generator:
         enabled: true
         slashes: true
@@ -71,7 +70,7 @@ pronouns:
                 normative: true
                 examples:
                     - ['Kjøpte du ei gave til Tex for henne?', 'Kjøpte du ei gave til Tex?']
-                    - ['Ja, jeg kjøpte den til han. Jeg gjev den til han i morgon.', 'Ja, jeg kjøpte den. Jeg gjev den i morgen.']
+                    - ['Ja, jeg kjøpte den til han. Jeg gir den til han i morgen.', 'Ja, jeg kjøpte den. Jeg gir den i morgen.']
     emoji:
         description: 'Emojiself-pronomen'
         history: '{https://www.lgbtqia.wiki/wiki/Emojiself_Pronouns=Emojiself} pronomen er mente for nettkommunikasjon og er ikke tenkt å bli uttalt.'
@@ -91,7 +90,6 @@ pronouns:
             - 'Person B bruker {/hun=hun/henne}, så når hun snakker om person A, bruker hun «hun/henne» om henne.'
             - 'Person C bruker {/hin=hin/hins} om hverandre med {/hen=hen/hens}, så når hin snakker om person A, bruker hen enten hin/hins eller hen/hens om hen.'
     ask:
-        name: 'Spør meg'
         routes: ['spoer', 'spoer-meg']
     others: 'Andre pronomen'
 
@@ -142,10 +140,10 @@ terminology:
             key: 'kjønn'
             text: 'kjønn'
         -
-            key: 'kjønnsuttrykk'
+            key: 'kjønns uttrykk'
             text: 'kjønnsuttrykk'
         -
-            key: 'forholdsmodell'
+            key: 'forholds modell'
             text: 'forholdsmodell'
         -
             key: 'språk'
@@ -233,6 +231,7 @@ census:
     enabled: false
 
 redirects:
+    - { from: '^/faq', to: '/oss' }
     - { from: '^/ordbok/terminologi', to: '/terminologi' }
 
 api: ~

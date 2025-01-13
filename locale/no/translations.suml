@@ -630,7 +630,6 @@ faq:
                     Før du rapporterer en feil, kan du prøve å slå av slike utvidelser for å se
                     om problemet forsvinner.
 
-
 links:
     header: 'Referanser'
     headerLong: 'Ekstra referanser'
@@ -747,7 +746,6 @@ contact:
             description: >
                 Mange seksjoner på nettsiden (substantiv, inklusiv ordbok...) har alternativer for å legge til og
                 redigere eksisterende bidrag. Hvis du tror at noe mangler eller er feil, nøl ikke med å ta disse i bruk.
-
 
 workshops:
     header: 'Opplæring'
@@ -1003,12 +1001,6 @@ profile:
         close: 'Bare hvis vi er nærme'
         meh: 'Tja'
         no: 'Nei'
-    banner: >
-        Du kan også bruke nettsiden vår til å lage et kort, {/@example=sånn som denne},
-        som inneholder navnene dine, pronomen, pride flagg, likte ord, osv.
-        Så kan du lenke den til din bio eller epost-signatur.
-        Bare lag en konto {/konto=her}.
-    bannerButton: 'Lag et kort'
     card:
         link: 'Kortbilde'
         generate: 'Generer'
@@ -1475,7 +1467,6 @@ translationMode:
     changes: 'Endringer'
     commit: 'Lagre endringer'
     revert: 'Angre endringer'
-    action: 'Foreslå oversettelser'
     pause: 'Sett oversettelsesmodus på pause'
 
 flags:
