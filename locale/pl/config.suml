@@ -3381,6 +3381,28 @@ census:
                     operation: 'OR'
                     values: ['wybrał_m neutralne/unisex imię niezwiązane z tym nadanym mi przez rodziców', 'wybrał_m nacechowane binarnie imię niezwiązane z tym nadanym mi przez rodziców', 'wybrał_m na imię rzeczownik, który tradycyjnie nie był używany jako imię']
         -
+            type: 'radio'
+            question: >
+                Używasz imienia, które jest powszechnie odbierane jako…
+            options:
+                - ['żeńskie']
+                - ['męskie']
+                - ['neutralne płciowo']
+                - ['nie chcę odpowiadać']
+            writein: true
+        -
+            type: 'radio'
+            question: >
+                Czy odmieniasz swoje imię?
+            options:
+                - ['tak, zgodnie z rodzajem męskim / neutralnym', 'np. (kto?) Alex; (komu?) Alexowi; (z kim?) z Alexem']
+                - ['tak, zgodnie z rodzajem żeńskim', 'np. (kto?) Alex; (komu?) Alexie; (z kim?) z Alexą; albo (kto?) Kuba; (komu?) Kubie; (z kim?) z Kubą']
+                - ['tak, zgodnie z rodzajem postpłciowym', 'np. (kto?) Alex; (komu?) Alexu; (z kim?) z Alexum']
+                - ['tak, w inny sposób', 'podaj odmianę w dopisku (wystarczą końcówki fleksyjne, np. dla męsko odmienianego imienia Rafał byłoby to: -, -ła, -łowi, -ła, -łem, -le)']
+                - ['nie', 'np. (kto?) Alex; (komu?) Alex; (z kim?) z Alex']
+                - ['nie chcę odpowiadać']
+            writein: true
+        -
             type: 'checkbox'
             question: 'Jakich zaimków chcesz, by używano wobec Ciebie po angielsku?'
             randomise: true
@@ -3619,7 +3641,7 @@ census:
         -
             type: 'checkbox'
             question: 'Jakimi słowami opisujesz swoją orientację romantyczną?'
-            conditionalOn: 19
+            conditionalOn: 21
             conditionalValue: 'tak'
             randomise: true
             writein: true
@@ -3694,28 +3716,6 @@ census:
                 aspec:
                     operation: 'OR'
                     values: ['aromantyczn_', 'demiromantyczn_', 'szaroromantyczn_']
-        -
-            type: 'radio'
-            question: >
-                Używasz imienia, które jest powszechnie odbierane jako…
-            options:
-                - ['żeńskie']
-                - ['męskie']
-                - ['neutralne płciowo']
-                - ['nie chcę odpowiadać']
-            writein: true
-        -
-            type: 'radio'
-            question: >
-                Czy odmieniasz swoje imię?
-            options:
-                - ['tak, zgodnie z rodzajem męskim / neutralnym', 'np. (kto?) Alex; (komu?) Alexowi; (z kim?) z Alexem']
-                - ['tak, zgodnie z rodzajem żeńskim', 'np. (kto?) Alex; (komu?) Alexie; (z kim?) z Alexą; albo (kto?) Kuba; (komu?) Kubie; (z kim?) z Kubą']
-                - ['tak, zgodnie z rodzajem postpłciowym', 'np. (kto?) Alex; (komu?) Alexu; (z kim?) z Alexum']
-                - ['tak, w inny sposób', 'podaj odmianę w dopisku (wystarczą końcówki fleksyjne, np. dla męsko odmienianego imienia Rafał byłoby to: -, -ła, -łowi, -ła, -łem, -le)']
-                - ['nie', 'np. (kto?) Alex; (komu?) Alex; (z kim?) z Alex']
-                - ['nie chcę odpowiadać']
-            writein: true
         -
             type: 'radio'
             question: >
