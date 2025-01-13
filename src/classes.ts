@@ -22,13 +22,15 @@ export class Example {
     singularNullParts: ExamplePart[];
     pluralNullParts: ExamplePart[];
     isHonorific: boolean;
+    categories: string[];
 
-    constructor(singularParts: ExamplePart[], pluralParts: ExamplePart[], singularNullParts: ExamplePart[], pluralNullParts: ExamplePart[], isHonorific = false) {
+    constructor(singularParts: ExamplePart[], pluralParts: ExamplePart[], singularNullParts: ExamplePart[], pluralNullParts: ExamplePart[], isHonorific = false, categories: string[] = []) {
         this.singularParts = singularParts;
         this.pluralParts = pluralParts;
         this.singularNullParts = singularNullParts;
         this.pluralNullParts = pluralNullParts;
         this.isHonorific = isHonorific;
+        this.categories = categories;
     }
 
     static parse(str: string): ExamplePart[] {
@@ -144,7 +146,8 @@ export class ExampleCategory {
         }
         return config.pronouns.exampleCategories.map((exampleCategory) => {
             const matchingExamples = examples.filter((example) => {
-                return exampleCategory.morphemes.some((morpheme) => example.hasMorpheme(morpheme));
+                return exampleCategory.morphemes?.some((morpheme) => example.hasMorpheme(morpheme)) ||
+                    example.categories?.includes(exampleCategory.name);
             });
             return new ExampleCategory(exampleCategory.name, matchingExamples, exampleCategory.comprehensive);
         });

@@ -295,7 +295,6 @@ terminology:
             name: 'Fordomer'
             description: 'Omgrep relatert til hat og diskriminering mot skeive personar'
 
-
 faq:
     header: 'Spørsmål'
     headerLong: 'Ofte stilte spørsmål'
@@ -745,7 +744,6 @@ contact:
             footer: 'Tekniske oppgåver'
         design:
             header: 'Rettleiingar og resursar for design'
-
 
 workshops:
     header: 'Opplæring'

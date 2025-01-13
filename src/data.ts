@@ -17,9 +17,10 @@ export const examples = buildList(function* () {
         yield new Example(
             Example.parse(e.singular),
             Example.parse(e.plural || e.singular),
-            Example.parse(e['null'] || e.singular),
-            Example.parse(e['null_plural'] || e.plural || e.singular),
+            Example.parse(e.null || e.singular),
+            Example.parse(e.null_plural || e.plural || e.singular),
             e.isHonorific,
+            e.categories ? e.categories.split(',').map(c => c.trim()).filter(c => c) : [],
         );
     }
 });

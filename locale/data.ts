@@ -28,6 +28,7 @@ export interface PronounExamplesData {
     null?: string;
     null_plural?: string;
     isHonorific?: boolean;
+    categories?: string;
 }
 
 export type NounTemplatesData = {
