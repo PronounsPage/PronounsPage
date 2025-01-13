@@ -55,7 +55,7 @@ const eventParam = computed((): string | null => {
         />
         <Icon v-else :v="event.display.name" />
     </template>
-    <T v-if="$te(`calendar.events.${eventName}`, true)" :params="{ param: eventParam }">calendar.events.{{ eventName }}</T>
+    <T v-if="$te(`calendar.events.${eventName}`, true)" :params="{ param: eventParam! }">calendar.events.{{ eventName }}</T>
     <LinkedText v-else :text="eventName" />
     <a
         v-if="ics && event.level !== EventLevel.CustomDay"

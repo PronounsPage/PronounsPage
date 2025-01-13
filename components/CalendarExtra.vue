@@ -67,7 +67,7 @@
 
 <script>
 import useConfig from '../composables/useConfig.ts';
-import { socialLinks } from '../src/contact.js';
+import { socialLinks } from '../src/contact.ts';
 import { clearUrl } from '../src/helpers.ts';
 
 export default {

@@ -19,7 +19,7 @@ export class Translator {
 
     translate<T extends string | string[] = string>(
         key: string,
-        params: Record<string, string> = {},
+        params: Record<string, string | number> = {},
         warn: boolean = false,
     ): NoInfer<T> {
         return this.applyParams(
@@ -55,16 +55,14 @@ export class Translator {
         return this.get(key, false, true, false) !== undefined;
     }
 
-    applyParams<T extends string | string[] = string>(value: T, params: Record<string, string> = {}): T {
+    applyParams<T extends string | string[] = string>(value: T, params: Record<string, string | number> = {}): T {
         if (!value) {
             return value;
         }
-        for (const k in params) {
-            if (params.hasOwnProperty(k)) {
-                value = (Array.isArray(value)
-                    ? value.map((v) => v.replace(new RegExp(`%${k}%`, 'g'), params[k]))
-                    : value.replace(new RegExp(`%${k}%`, 'g'), params[k])) as T;
-            }
+        for (const [placeholder, placeholderValue] of Object.entries(params)) {
+            value = (Array.isArray(value)
+                ? value.map((v) => v.replaceAll(`%${placeholder}%`, placeholderValue?.toString()))
+                : value.replaceAll(`%${placeholder}%`, placeholderValue?.toString())) as T;
         }
         return value;
     }

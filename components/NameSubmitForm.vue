@@ -1,5 +1,83 @@
+<script setup lang="ts">
+import useConfig from '~/composables/useConfig.ts';
+import useDialogue from '~/composables/useDialogue.ts';
+import type { Name } from '~/src/classes.ts';
+
+const config = useConfig();
+
+type NameForm = Pick<Name, 'name' | 'origin' | 'meaning' | 'usage' | 'legally' | 'pros' | 'cons' | 'notablePeople' | 'links' | 'namedays' | 'namedaysComment' | 'base'>;
+
+const form = ref<NameForm>({
+    name: '',
+    origin: '',
+    meaning: '',
+    usage: '',
+    legally: '',
+    pros: [],
+    cons: [],
+    notablePeople: [],
+    links: [],
+    namedays: [],
+    namedaysComment: '',
+    base: null,
+});
+const submitting = ref(false);
+const afterSubmit = ref(false);
+
+const dialogue = useDialogue();
+const submit = async () => {
+    submitting.value = true;
+    try {
+        await dialogue.postWithAlertOnError('/api/names/submit', form.value);
+
+        afterSubmit.value = true;
+        form.value = {
+            name: '',
+            origin: '',
+            meaning: '',
+            usage: '',
+            legally: '',
+            pros: [],
+            cons: [],
+            notablePeople: [],
+            links: [],
+            namedays: [],
+            namedaysComment: '',
+            base: null,
+        };
+    } finally {
+        submitting.value = false;
+    }
+};
+
+const edit = (name: Name) => {
+    form.value = {
+        name: name.name,
+        origin: name.origin,
+        meaning: name.meaning,
+        usage: name.usage,
+        legally: name.legally,
+        pros: name.pros,
+        cons: name.cons,
+        notablePeople: name.notablePeople,
+        links: name.links,
+        namedays: name.namedays,
+        namedaysComment: name.namedaysComment,
+        base: name.id,
+    };
+    afterSubmit.value = false;
+    focus();
+};
+const section = useTemplateRef<HTMLElement>('section');
+const focus = () => {
+    section.value?.scrollIntoView();
+};
+
+defineExpose({ edit, focus });
+</script>
+
 <template>
-    <section v-if="$user()">
+    <section v-if="$user()" ref="section" class="px-md-3 scroll-mt-7">
         <div v-if="afterSubmit" class="alert alert-success text-center">
             <p>
                 <T>nouns.submit.thanks</T>
@@ -56,22 +134,22 @@
                 <div class="col-12 col-lg-6">
                     <div class="form-group">
                         <label><strong><T>names.pros</T><T>quotation.colon</T></strong></label>
-                        <ListInput v-model="form.pros" maxlength="128" />
+                        <ListInput v-model="form.pros" :maxlength="128" />
                     </div>
 
                     <div class="form-group">
                         <label><strong><T>names.cons</T><T>quotation.colon</T></strong></label>
-                        <ListInput v-model="form.cons" maxlength="128" />
+                        <ListInput v-model="form.cons" :maxlength="128" />
                     </div>
 
                     <div class="form-group">
                         <label><strong><T>names.notablePeople</T><T>quotation.colon</T></strong></label>
-                        <ListInput v-model="form.notablePeople" maxlength="128" />
+                        <ListInput v-model="form.notablePeople" :maxlength="128" />
                     </div>
 
                     <div class="form-group">
                         <label><strong><T>names.links</T><T>quotation.colon</T></strong></label>
-                        <ListInput v-slot="s" v-model="form.links" maxlength="128">
+                        <ListInput v-slot="s" v-model="form.links" :maxlength="128">
                             <input v-model="s.val" type="url" class="form-control" required @keyup="s.update(s.val)">
                         </ListInput>
                     </div>
@@ -106,81 +184,3 @@
         </div>
     </section>
 </template>
-
-<script>
-import useConfig from '../composables/useConfig.ts';
-import useDialogue from '../composables/useDialogue.ts';
-
-export default {
-    setup() {
-        return {
-            config: useConfig(),
-            dialogue: useDialogue(),
-        };
-    },
-    data() {
-        return {
-            form: {
-                name: '',
-                origin: '',
-                meaning: '',
-                usage: '',
-                legally: '',
-                pros: [],
-                cons: [],
-                notablePeople: [],
-                links: [],
-                namedays: [],
-                namedaysComment: '',
-                base: null,
-            },
-            submitting: false,
-            afterSubmit: false,
-        };
-    },
-    methods: {
-        async submit() {
-            this.submitting = true;
-            try {
-                await this.dialogue.postWithAlertOnError('/api/names/submit', this.form);
-
-                this.afterSubmit = true;
-                this.form = {
-                    name: '',
-                    origin: '',
-                    meaning: '',
-                    usage: '',
-                    legally: '',
-                    pros: [],
-                    cons: [],
-                    notablePeople: [],
-                    links: [],
-                    namedays: [],
-                    namedaysComment: '',
-                    base: null,
-                };
-            } finally {
-                this.submitting = false;
-            }
-        },
-        edit(name) {
-            this.form = {
-                name: name.name,
-                origin: name.origin,
-                meaning: name.meaning,
-                usage: name.usage,
-                legally: name.legally,
-                pros: name.pros,
-                cons: name.cons,
-                notablePeople: name.notablePeople,
-                links: name.links,
-                namedays: name.namedays,
-                namedaysComment: name.namedaysComment,
-                base: name.id,
-            };
-            this.afterSubmit = false;
-            this.$el.scrollIntoView();
-        },
-    },
-};
-</script>

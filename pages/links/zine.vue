@@ -1,9 +1,51 @@
+<script setup lang="ts">
+import { useNuxtApp } from 'nuxt/app';
+
+import useConfig from '~/composables/useConfig.ts';
+import useSimpleHead from '~/composables/useSimpleHead.ts';
+import type { ZineRelease } from '~/locale/config.ts';
+import { useMainStore } from '~/store/index.ts';
+
+definePageMeta({
+    translatedPaths: (config) => translatedPathByConfigModule(config.links.zine),
+});
+
+const { $translator: translator } = useNuxtApp();
+const config = useConfig();
+if (!config.links.zine?.enabled) {
+    throw new Error('config.links.zine is disabled');
+}
+
+useSimpleHead({
+    title: translator.translate('links.zine.headerLong'),
+    banner: config.links.zine.releases.length
+        ? `img-local/zine/${config.links.zine.releases[0].banner}`
+        : null,
+}, translator);
+
+const { data: stats } = useFetch('/api/downloads', {
+    default: () => ({}),
+});
+
+const selectedFormat = ref<string | null>(null);
+
+const store = useMainStore();
+
+const downloadsCount = (release: ZineRelease): number => {
+    let count = 0;
+    for (const { filename } of Object.values(release.downloads)) {
+        count += stats.value[filename] ?? 0;
+    }
+    return count;
+};
+</script>
+
 <template>
-    <Page>
+    <Page v-if="config.links.zine?.enabled">
         <LinksNav />
 
         <h2>
-            <Icon v="zine.svg" :inverse="darkMode" />
+            <Icon v="zine.svg" :inverse="store.darkMode" />
             <T>links.zine.headerLong</T>
         </h2>
 
@@ -79,60 +121,6 @@
         </section>
     </Page>
 </template>
-
-<script>
-import { useNuxtApp } from 'nuxt/app';
-import { mapState } from 'pinia';
-
-import useConfig from '~/composables/useConfig.ts';
-import useSimpleHead from '~/composables/useSimpleHead.ts';
-import { useMainStore } from '~/store/index.ts';
-
-export default {
-    setup() {
-        definePageMeta({
-            translatedPaths: (config) => translatedPathByConfigModule(config.links.zine),
-        });
-
-        const { $translator: translator } = useNuxtApp();
-        const config = useConfig();
-        useSimpleHead({
-            title: translator.translate('links.zine.headerLong'),
-            banner: config.links.zine.releases.length
-                ? `img-local/zine/${config.links.zine.releases[0].banner}`
-                : null,
-        }, translator);
-
-        const { data: stats } = useFetch('/api/downloads', {
-            default: () => ({}),
-        });
-
-        return {
-            config,
-            stats,
-        };
-    },
-    data() {
-        return {
-            selectedFormat: null,
-        };
-    },
-    computed: {
-        ...mapState(useMainStore, [
-            'darkMode',
-        ]),
-    },
-    methods: {
-        downloadsCount(release) {
-            let count = 0;
-            for (const { filename } of Object.values(release.downloads)) {
-                count += this.stats[filename] ?? 0;
-            }
-            return count;
-        },
-    },
-};
-</script>
 
 <style lang="scss" scoped>
 @import "assets/variables";

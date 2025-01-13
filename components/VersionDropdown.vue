@@ -1,3 +1,34 @@
+<script setup lang="ts">
+import useConfig from '../composables/useConfig.ts';
+import { longtimeCookieSetting } from '../src/cookieSettings.ts';
+import { useMainStore } from '../store/index.ts';
+
+defineProps<{
+    end?: boolean;
+}>();
+
+const config = useConfig();
+const store = useMainStore();
+
+const spellings: Record<string, Record<string, string>> = {
+    zh: { traditional: '繁體', simplified: '简体' },
+    tok: { latin: 'sitelen Lasina', sitelen: 'sitelen\xa0pona' },
+};
+
+const spellingCookie = useCookie('spelling', longtimeCookieSetting);
+const getSpelling = () => {
+    return store.spelling || (
+        Object.hasOwn(spellings, config.locale)
+            ? Object.keys(spellings[config.locale])[0]
+            : null
+    );
+};
+const setSpelling = (spelling: string) => {
+    store.setSpelling(spelling);
+    spellingCookie.value = store.spelling;
+};
+</script>
+
 <template>
     <div class="pt-1">
         <div v-if="spellings.hasOwnProperty(config.locale)" class="btn-group m-2">
@@ -52,51 +83,3 @@
         </Dropdown>
     </div>
 </template>
-
-<script>
-import { mapState } from 'pinia';
-
-import useConfig from '../composables/useConfig.ts';
-import { longtimeCookieSetting } from '../src/cookieSettings.ts';
-import { useMainStore } from '../store/index.ts';
-
-export default {
-    props: {
-        end: { type: Boolean },
-    },
-    setup() {
-        const spellingCookie = useCookie('spelling', longtimeCookieSetting);
-        return {
-            config: useConfig(),
-            store: useMainStore(),
-            spellingCookie,
-        };
-    },
-    data() {
-        return {
-            spellings: {
-                zh: { traditional: '繁體', simplified: '简体' },
-                tok: { latin: 'sitelen Lasina', sitelen: 'sitelen\xa0pona' },
-            },
-        };
-    },
-    methods: {
-        getSpelling() {
-            return this.spelling || (
-                this.spellings.hasOwnProperty(this.config.locale)
-                    ? Object.keys(this.spellings[this.config.locale])[0]
-                    : null
-            );
-        },
-        setSpelling(spelling) {
-            this.store.setSpelling(spelling);
-            this.spellingCookie = this.store.spelling;
-        },
-    },
-    computed: {
-        ...mapState(useMainStore, [
-            'spelling',
-        ]),
-    },
-};
-</script>

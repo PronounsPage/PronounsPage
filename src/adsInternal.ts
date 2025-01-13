@@ -1,4 +1,14 @@
-export const adsInternal = [
+interface Ad {
+    enabled: boolean;
+    locale: string;
+    image: string;
+    placeholders: string[];
+    link: string;
+    display: string;
+    alt: string;
+}
+
+export const adsInternal: Ad[] = [
     {
         enabled: false,
         locale: 'en',
@@ -72,8 +82,8 @@ export const adsInternal = [
     // },
 ];
 
-export default (locale) => {
-    const adsInternalPerPlaceholder = {};
+export default (locale: string): Record<string, (Ad & { chance: number })[]> => {
+    const adsInternalPerPlaceholder: Record<string, (Ad & { chance: number })[]> = {};
     for (const ad of adsInternal) {
         const rightLocale = ad.locale === null || ad.locale === locale;
         if (ad.enabled === false || !rightLocale) {

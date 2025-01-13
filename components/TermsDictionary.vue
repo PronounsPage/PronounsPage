@@ -209,9 +209,7 @@ const year = buildCalendar(runtimeConfig.public.baseUrl).getCurrentYear()!;
 
         <Separator icon="plus" />
 
-        <div class="px-3">
-            <TermsSubmitForm ref="form" @submit="reloadEntries()" />
-        </div>
+        <TermsSubmitForm ref="form" @submit="reloadEntries()" />
     </Loading>
 </template>
 

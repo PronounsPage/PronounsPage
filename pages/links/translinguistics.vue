@@ -1,3 +1,60 @@
+<script setup lang="ts">
+import { useNuxtApp } from 'nuxt/app';
+
+import useConfig from '~/composables/useConfig.ts';
+import useSimpleHead from '~/composables/useSimpleHead.ts';
+import type { AcademicReference } from '~/locale/config.ts';
+
+definePageMeta({
+    translatedPaths: (config) => {
+        if (!config.links.enabled || !config.links.translinguisticsRoute) {
+            return [];
+        }
+        return [`/${encodeURIComponent(config.links.translinguisticsRoute)}`];
+    },
+});
+
+const { $translator: translator } = useNuxtApp();
+useSimpleHead({
+    title: translator.translate('links.translinguistics.headerLong'),
+    banner: 'img-local/trans-linguistics.png',
+}, translator);
+
+const config = useConfig();
+if (config.links.translinguistics === undefined) {
+    throw new Error('config.links.translinguistics is undefined');
+}
+
+const tags = [...new Set(config.links.translinguistics.flatMap((entry) => entry.tags))]
+    .sort((a, b) => a.localeCompare(b));
+
+const entriesSorted = [...config.links.translinguistics].sort((a, b) => {
+    if (b.year - a.year !== 0) {
+        return b.year - a.year;
+    }
+    return a.reference.localeCompare(b.reference);
+});
+
+const selectedTag = ref<string | null>(null);
+
+const visibleEntriesByYear = computed(() => {
+    const entriesByYear: { year: number; entries: AcademicReference[] }[] = [];
+    let prevYear = null;
+    for (const entry of entriesSorted) {
+        if (selectedTag.value !== null && !entry.tags.includes(selectedTag.value)) {
+            continue;
+        }
+        if (prevYear !== entry.year) {
+            entriesByYear.push({ year: entry.year, entries: [] });
+            prevYear = entry.year;
+        }
+        entriesByYear[entriesByYear.length - 1].entries.push(entry);
+    }
+
+    return entriesByYear;
+});
+</script>
+
 <template>
     <Page>
         <LinksNav />
@@ -55,67 +112,3 @@
         </section>
     </Page>
 </template>
-
-<script>
-import { useNuxtApp } from 'nuxt/app';
-
-import useConfig from '~/composables/useConfig.ts';
-import useSimpleHead from '~/composables/useSimpleHead.ts';
-
-export default {
-    setup() {
-        definePageMeta({
-            translatedPaths: (config) => {
-                if (!config.links.enabled || !config.links.translinguisticsRoute) {
-                    return [];
-                }
-                return [`/${encodeURIComponent(config.links.translinguisticsRoute)}`];
-            },
-        });
-
-        const { $translator: translator } = useNuxtApp();
-        useSimpleHead({
-            title: translator.translate('links.translinguistics.headerLong'),
-            banner: 'img-local/trans-linguistics.png',
-        }, translator);
-        return {
-            config: useConfig(),
-        };
-    },
-    data() {
-        const tags = [...new Set(this.config.links.translinguistics.flatMap((entry) => entry.tags))]
-            .sort((a, b) => a.localeCompare(b));
-
-        const entriesSorted = [...this.config.links.translinguistics].sort((a, b) => {
-            if (b.year - a.year !== 0) {
-                return b.year - a.year;
-            }
-            return a.reference.localeCompare(b.reference);
-        });
-
-        return {
-            entriesSorted,
-            tags,
-            selectedTag: null,
-        };
-    },
-    computed: {
-        visibleEntriesByYear() {
-            const entriesByYear = [];
-            let prevYear = null;
-            for (const entry of this.entriesSorted) {
-                if (this.selectedTag !== null && !entry.tags.includes(this.selectedTag)) {
-                    continue;
-                }
-                if (prevYear !== entry.year) {
-                    entriesByYear.push({ year: entry.year, entries: [] });
-                    prevYear = entry.year;
-                }
-                entriesByYear[entriesByYear.length - 1].entries.push(entry);
-            }
-
-            return entriesByYear;
-        },
-    },
-};
-</script>

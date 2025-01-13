@@ -40,8 +40,8 @@
 import { mapState } from 'pinia';
 
 import useConfig from '../composables/useConfig.ts';
-import adPlaceholders from '../src/adPlaceholders.js';
-import getAdsInternal from '../src/adsInternal.js';
+import adPlaceholders from '../src/adPlaceholders.ts';
+import getAdsInternal from '../src/adsInternal.ts';
 import { randomItemWeighted } from '../src/helpers.ts';
 import { useMainStore } from '../store/index.ts';
 

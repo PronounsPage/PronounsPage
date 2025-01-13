@@ -1,3 +1,12 @@
+<script setup lang="ts">
+import useConfig from '~/composables/useConfig.ts';
+import { getSocialLinks } from '~/src/contact.ts';
+import { groupBy } from '~/src/helpers.ts';
+
+const config = useConfig();
+const socials = groupBy([...getSocialLinks(config)], (l) => l.group);
+</script>
+
 <template>
     <section v-if="Object.keys(socials).length">
         <h2 class="mb-3">
@@ -16,24 +25,3 @@
         </ul>
     </section>
 </template>
-
-<script lang="ts">
-import { defineComponent } from 'vue';
-
-import useConfig from '../composables/useConfig.ts';
-import { getSocialLinks } from '../src/contact.js';
-import { groupBy } from '../src/helpers.ts';
-
-export default defineComponent({
-    setup() {
-        return {
-            config: useConfig(),
-        };
-    },
-    data() {
-        return {
-            socials: groupBy([...getSocialLinks(this.config)], (l) => l.group),
-        };
-    },
-});
-</script>

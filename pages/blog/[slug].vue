@@ -1,3 +1,83 @@
+<script setup lang="ts">
+import Columnist from 'avris-columnist';
+import { useNuxtApp, useRoute } from 'nuxt/app';
+import { computed, ref } from 'vue';
+
+import useConfig from '~/composables/useConfig.ts';
+import useSimpleHead from '~/composables/useSimpleHead.ts';
+import parseMarkdown from '~/src/parseMarkdown.ts';
+import type { MarkdownInfo } from '~/src/parseMarkdown.ts';
+
+definePageMeta({
+    translatedPaths: (config) => {
+        if (!config.links.enabled || !config.links.blog) {
+            return [];
+        }
+        const shortcuts = Object.entries(config.blog?.shortcuts ?? {})
+            .filter(([_shortcut, slug]) => !(config.blog?.keepFullPath ?? []).includes(slug))
+            .map(([shortcut, slug]) => {
+                const shortcutRoute = { paths: [`/${encodeURIComponent(shortcut)}`], meta: { slug } };
+                return [`blogEntryShortcut:${shortcut}`, shortcutRoute] as const;
+            });
+        return {
+            blogEntry: { paths: [`/${encodeURIComponent(config.links.blogRoute)}/:slug`] },
+            ...Object.fromEntries(shortcuts),
+        };
+    },
+});
+
+const { $translator: translator, $loadScript: loadScript } = useNuxtApp();
+const route = useRoute();
+const slug = (route.params.slug ?? route.meta.slug) as string;
+
+const blogEntry = ref<MarkdownInfo>({ title: null, img: null, intro: null, content: null });
+
+const title = computed(() => blogEntry.value.title);
+
+const banner = computed(() => blogEntry.value.img);
+const description = computed(() => blogEntry.value.intro);
+const content = computed(() => blogEntry.value.content);
+
+useSimpleHead({
+    title,
+    description,
+    banner,
+}, translator);
+
+const post = useTemplateRef<HTMLDivElement>('post');
+
+try {
+    const markdown = (await import(`~/data/blog/${slug}.md`)).default;
+    blogEntry.value = await parseMarkdown(markdown, translator);
+} catch (error) {
+    // import failed
+}
+
+const config = useConfig();
+
+onMounted(async () => {
+    if (!content.value) {
+        return;
+    }
+    if (content.value.includes('twitter-tweet')) {
+        await loadScript('twitter', 'https://platform.twitter.com/widgets.js');
+    }
+
+    if (content.value.includes('fb-post')) {
+        const divElement = document.createElement('div');
+        divElement.id = 'fb-root';
+        document.body.appendChild(divElement);
+
+        await loadScript('facebook', 'https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v19.0', 'xwbrn1J4');
+    }
+
+    for (const wall of post.value?.querySelectorAll('.columnist-wall') ?? []) {
+        const columnist = new Columnist(wall);
+        columnist.start();
+    }
+});
+</script>
+
 <template>
     <Page>
         <NotFound v-if="!content" />
@@ -26,94 +106,6 @@
         </div>
     </Page>
 </template>
-
-<script lang="ts">
-import Columnist from 'avris-columnist';
-import { useNuxtApp, useRoute } from 'nuxt/app';
-import { computed, defineComponent, ref } from 'vue';
-
-import useConfig from '~/composables/useConfig.ts';
-import useSimpleHead from '~/composables/useSimpleHead.ts';
-import parseMarkdown from '~/src/parseMarkdown.ts';
-import type { MarkdownInfo } from '~/src/parseMarkdown.ts';
-
-export default defineComponent({
-    async setup() {
-        definePageMeta({
-            translatedPaths: (config) => {
-                if (!config.links.enabled || !config.links.blog) {
-                    return [];
-                }
-                const shortcuts = Object.entries(config.blog?.shortcuts ?? {})
-                    .filter(([_shortcut, slug]) => !(config.blog?.keepFullPath ?? []).includes(slug))
-                    .map(([shortcut, slug]) => {
-                        const shortcutRoute = { paths: [`/${encodeURIComponent(shortcut)}`], meta: { slug } };
-                        return [`blogEntryShortcut:${shortcut}`, shortcutRoute] as const;
-                    });
-                return {
-                    blogEntry: { paths: [`/${encodeURIComponent(config.links.blogRoute)}/:slug`] },
-                    ...Object.fromEntries(shortcuts),
-                };
-            },
-        });
-
-        const { $translator: translator } = useNuxtApp();
-        const route = useRoute();
-        const slug = (route.params.slug ?? route.meta.slug) as string;
-
-        const blogEntry = ref<MarkdownInfo>({ title: null, img: null, intro: null, content: null });
-
-        useSimpleHead({
-            title: computed(() => blogEntry.value.title),
-            description: computed(() => blogEntry.value.intro),
-            banner: computed(() => blogEntry.value.img),
-        }, translator);
-
-        const post = useTemplateRef<HTMLDivElement>('post');
-
-        try {
-            const markdown = (await import(`~/data/blog/${slug}.md`)).default;
-            blogEntry.value = await parseMarkdown(markdown, translator);
-        } catch (error) {
-            // import failed
-        }
-
-        return {
-            config: useConfig(),
-            slug,
-            title: blogEntry.value.title,
-            content: blogEntry.value.content,
-            post,
-        };
-    },
-    data() {
-        return {
-            selGroup: 'general',
-        };
-    },
-    async mounted() {
-        if (!this.content) {
-            return;
-        }
-        if (this.content.includes('twitter-tweet')) {
-            await this.$loadScript('twitter', 'https://platform.twitter.com/widgets.js');
-        }
-
-        if (this.content.includes('fb-post')) {
-            const divElement = document.createElement('div');
-            divElement.id = 'fb-root';
-            document.body.appendChild(divElement);
-
-            await this.$loadScript('facebook', 'https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v19.0', 'xwbrn1J4');
-        }
-
-        for (const wall of this.post?.querySelectorAll('.columnist-wall') ?? []) {
-            const columnist = new Columnist(wall);
-            columnist.start();
-        }
-    },
-});
-</script>
 
 <style lang="scss">
     @import "assets/variables";

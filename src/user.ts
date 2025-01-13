@@ -5,7 +5,7 @@ export interface User {
     emailHash?: string;
     emailObfuscated?: string;
     roles: string;
-    avatarSource: string;
+    avatarSource: string | null;
     bannedReason: string;
     usernameNorm: string;
     bannedTerms?: string;

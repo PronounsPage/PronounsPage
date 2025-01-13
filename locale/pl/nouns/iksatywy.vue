@@ -1,3 +1,160 @@
+<script setup lang="ts">
+import { useNuxtApp } from 'nuxt/app';
+
+import NounsNav from './NounsNav.vue';
+import templates from './iksatywy.tsv';
+
+import useConfig from '~/composables/useConfig.ts';
+import type { NounTemplatesData } from '~/locale/data.ts';
+import { gendersWithNumerus, Noun, NounDeclension, SourceLibrary } from '~/src/classes.ts';
+import type { NounRaw, Source } from '~/src/classes.ts';
+
+const xDeclension = new NounDeclension({
+    M: 'x',
+    D: 'x',
+    C: 'x',
+    B: 'x',
+    N: 'x',
+    Msc: 'x',
+    W: 'x',
+    M_pl: 'xx',
+    D_pl: 'xx',
+    C_pl: 'xx',
+    B_pl: 'xx',
+    N_pl: 'xx',
+    Msc_pl: 'xx',
+    W_pl: 'xx',
+});
+
+const { $translator: translator } = useNuxtApp();
+useSimpleHead({
+    title: translator.translate('nouns.xNouns.header'),
+    banner: 'img-local/flags/iksatywy.png',
+    description: translator.translate('nouns.xNouns.info')[0],
+}, translator);
+
+const config = useConfig();
+
+const xNouns = [
+    new Noun(config, {
+        id: 'astronauta',
+        masc: 'astronauta',
+        fem: 'astronautka',
+        neutr: 'astronautxa',
+        mascPl: 'astronauci',
+        femPl: 'astronautki',
+        neutrPl: 'astronautxx',
+        declension: xDeclension,
+    }),
+    new Noun(config, {
+        id: 'Europejczyk',
+        masc: 'Europejczyk',
+        fem: 'Europejka',
+        neutr: 'Europejkx',
+        mascPl: 'Europejczycy',
+        femPl: 'Europejki',
+        neutrPl: 'Europejkxx',
+        declension: xDeclension,
+    }),
+    new Noun(config, {
+        id: 'przyjaciel',
+        masc: 'przyjaciel',
+        fem: 'przyjaciółka',
+        neutr: 'przyjaciołx',
+        mascPl: 'przyjaciele',
+        femPl: 'przyjaciółki',
+        neutrPl: 'przyjaciołxx',
+        declension: xDeclension,
+    }),
+    new Noun(config, {
+        id: 'twórca',
+        masc: 'twórca',
+        fem: 'twórczyni',
+        neutr: 'twórcx',
+        mascPl: 'twórcy',
+        femPl: 'twórczynie',
+        neutrPl: 'twórcxx',
+        declension: xDeclension,
+    }),
+    new Noun(config, {
+        id: 'radny',
+        masc: 'radny',
+        fem: 'radna',
+        neutr: 'radnx',
+        mascPl: 'radni',
+        femPl: 'radne',
+        neutrPl: 'radnxx',
+        declension: xDeclension,
+    }),
+];
+const xExtendedDeclension = new NounDeclension({
+    M: 'tx kosmicznx twórcx',
+    D: 'tx kosmicznx twórcx',
+    C: 'tx kosmicznx twórcx',
+    B: 'tx kosmicznx twórcx',
+    N: 'tx kosmicznx twórcx',
+    Msc: 'tx kosmicznx twórcx',
+    W: 'tx kosmicznx twórcx',
+
+    M_pl: 'txx kosmicznxx twórcxx',
+    D_pl: 'txx kosmicznxx twórcxx',
+    C_pl: 'txx kosmicznxx twórcxx',
+    B_pl: 'txx kosmicznxx twórcxx',
+    N_pl: 'txx kosmicznxx twórcxx',
+    Msc_pl: 'txx kosmicznxx twórcxx',
+    W_pl: 'txx kosmicznxx twórcxx',
+});
+
+const generatorWord = ref('fotograf');
+
+const template = computed((): NounTemplatesData | null => {
+    let longestMatch = 0;
+    let matchingTemplates: NounTemplatesData[] = [];
+    for (const t of templates) {
+        if (!generatorWord.value.endsWith(t.masc)) {
+            continue;
+        }
+        if (t.masc.length > longestMatch) {
+            longestMatch = t.masc.length;
+            matchingTemplates = [t];
+        } else if (t.masc.length === longestMatch) {
+            matchingTemplates.push(t);
+        }
+    }
+
+    if (!matchingTemplates.length) {
+        return null;
+    }
+
+    return matchingTemplates[0];
+});
+const generatorResult = computed(() => {
+    if (!template.value) {
+        return null;
+    }
+
+    const root = generatorWord.value.substring(0, generatorWord.value.length - (template.value.masc?.length ?? 0));
+
+    const result: Partial<NounRaw> = { id: undefined };
+    for (const genderWithNumerus of gendersWithNumerus) {
+        result[genderWithNumerus] = template.value[genderWithNumerus]?.split('/').map((ending) => root + ending)
+            .join(' / ');
+    }
+
+    result.declension = xDeclension;
+
+    return new Noun(config, result as NounRaw);
+});
+
+const sources = ref<Record<string, Source[] | undefined>>();
+onMounted(async () => {
+    const rawSources = await $fetch('/api/sources?pronoun=iksatywy');
+    sources.value = {
+        '': new SourceLibrary(config, rawSources).getForPronoun('iksatywy'),
+    };
+});
+</script>
+
 <template>
     <Page>
         <NounsNav />
@@ -209,174 +366,6 @@
         </section>
     </Page>
 </template>
-
-<script>
-import { useNuxtApp } from 'nuxt/app';
-
-import NounsNav from './NounsNav.vue';
-import templates from './iksatywy.tsv';
-
-import useConfig from '~/composables/useConfig.ts';
-import { Noun, NounDeclension, SourceLibrary } from '~/src/classes.ts';
-
-const xDeclension = new NounDeclension({
-    M: 'x',
-    D: 'x',
-    C: 'x',
-    B: 'x',
-    N: 'x',
-    Msc: 'x',
-    W: 'x',
-    M_pl: 'xx',
-    D_pl: 'xx',
-    C_pl: 'xx',
-    B_pl: 'xx',
-    N_pl: 'xx',
-    Msc_pl: 'xx',
-    W_pl: 'xx',
-});
-
-export default {
-    components: { NounsNav },
-    setup() {
-        const { $translator: translator } = useNuxtApp();
-        useSimpleHead({
-            title: translator.translate('nouns.xNouns.header'),
-            banner: 'img-local/flags/iksatywy.png',
-            description: translator.translate('nouns.xNouns.info')[0],
-        }, translator);
-        return {
-            config: useConfig(),
-        };
-    },
-    data() {
-        return {
-            xNouns: [
-                new Noun(this.config, {
-                    id: 'astronauta',
-                    masc: 'astronauta',
-                    fem: 'astronautka',
-                    neutr: 'astronautxa',
-                    mascPl: 'astronauci',
-                    femPl: 'astronautki',
-                    neutrPl: 'astronautxx',
-                    declension: xDeclension,
-                }),
-                new Noun(this.config, {
-                    id: 'Europejczyk',
-                    masc: 'Europejczyk',
-                    fem: 'Europejka',
-                    neutr: 'Europejkx',
-                    mascPl: 'Europejczycy',
-                    femPl: 'Europejki',
-                    neutrPl: 'Europejkxx',
-                    declension: xDeclension,
-                }),
-                new Noun(this.config, {
-                    id: 'przyjaciel',
-                    masc: 'przyjaciel',
-                    fem: 'przyjaciółka',
-                    neutr: 'przyjaciołx',
-                    mascPl: 'przyjaciele',
-                    femPl: 'przyjaciółki',
-                    neutrPl: 'przyjaciołxx',
-                    declension: xDeclension,
-                }),
-                new Noun(this.config, {
-                    id: 'twórca',
-                    masc: 'twórca',
-                    fem: 'twórczyni',
-                    neutr: 'twórcx',
-                    mascPl: 'twórcy',
-                    femPl: 'twórczynie',
-                    neutrPl: 'twórcxx',
-                    declension: xDeclension,
-                }),
-                new Noun(this.config, {
-                    id: 'radny',
-                    masc: 'radny',
-                    fem: 'radna',
-                    neutr: 'radnx',
-                    mascPl: 'radni',
-                    femPl: 'radne',
-                    neutrPl: 'radnxx',
-                    declension: xDeclension,
-                }),
-            ],
-            xDeclension,
-            xExtendedDeclension: new NounDeclension({
-                M: 'tx kosmicznx twórcx',
-                D: 'tx kosmicznx twórcx',
-                C: 'tx kosmicznx twórcx',
-                B: 'tx kosmicznx twórcx',
-                N: 'tx kosmicznx twórcx',
-                Msc: 'tx kosmicznx twórcx',
-                W: 'tx kosmicznx twórcx',
-
-                M_pl: 'txx kosmicznxx twórcxx',
-                D_pl: 'txx kosmicznxx twórcxx',
-                C_pl: 'txx kosmicznxx twórcxx',
-                B_pl: 'txx kosmicznxx twórcxx',
-                N_pl: 'txx kosmicznxx twórcxx',
-                Msc_pl: 'txx kosmicznxx twórcxx',
-                W_pl: 'txx kosmicznxx twórcxx',
-            }),
-            sources: undefined,
-            templates,
-            generatorWord: 'fotograf',
-        };
-    },
-    computed: {
-        template() {
-            let longestMatch = 0;
-            let matchingTemplates = [];
-            for (const t of templates) {
-                if (!this.generatorWord.endsWith(t.masc)) {
-                    continue;
-                }
-                if (t.masc.length > longestMatch) {
-                    longestMatch = t.masc.length;
-                    matchingTemplates = [t];
-                } else if (t.masc.length === longestMatch) {
-                    matchingTemplates.push(t);
-                }
-            }
-
-            if (!matchingTemplates.length) {
-                return null;
-            }
-
-            return matchingTemplates[0];
-        },
-        generatorResult() {
-            if (!this.template) {
-                return null;
-            }
-
-            const root = this.generatorWord.substring(0, this.generatorWord.length - this.template.masc.length);
-
-            const result = { id: null };
-            for (const k in this.template) {
-                if (!this.template.hasOwnProperty(k)) {
-                    continue;
-                }
-                result[k] = this.template[k].split('/').map((ending) => root + ending)
-                    .join(' / ');
-            }
-
-            result.declension = xDeclension;
-
-            return new Noun(this.config, result);
-        },
-    },
-    async mounted() {
-        const rawSources = await $fetch('/api/sources?pronoun=iksatywy');
-        this.sources = {
-            '': new SourceLibrary(this.config, rawSources).getForPronoun('iksatywy'),
-        };
-    },
-};
-</script>
 
 <style lang="scss" scoped>
     @import "assets/variables";

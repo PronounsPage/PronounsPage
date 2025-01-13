@@ -1,3 +1,12 @@
+<script setup lang="ts">
+const areas = {
+    entries: 'database',
+    version: 'globe-africa',
+    translations: 'language',
+    technical: 'code-merge',
+};
+</script>
+
 <template>
     <section>
         <h3>
@@ -18,18 +27,3 @@
         </div>
     </section>
 </template>
-
-<script>
-export default {
-    data() {
-        return {
-            areas: {
-                entries: 'database',
-                version: 'globe-africa',
-                translations: 'language',
-                technical: 'code-merge',
-            },
-        };
-    },
-};
-</script>

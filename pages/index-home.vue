@@ -1,5 +1,37 @@
+<script setup lang="ts">
+import type { LocaleDescription } from '~/locale/locales.ts';
+
+definePageMeta({
+    translatedPaths: (config) => {
+        if (config.locale !== '_') {
+            return [];
+        }
+        return ['/'];
+    },
+});
+
+const { $locales: locales } = useNuxtApp();
+
+const filter = ref('');
+const suggestedLocales = ref<Record<string, LocaleDescription>>({});
+
+onMounted(() => {
+    const browserLocales = window.navigator.languages || [window.navigator.language || (window.navigator as any).userLanguage];
+
+    const supportedLocaleCodes = browserLocales
+        .map((code) => code.includes('-') ? code.split('-')[0] : code)
+        .filter((code) => locales.hasOwnProperty(code));
+
+    suggestedLocales.value = Object.fromEntries(
+        Array.from(new Set(supportedLocaleCodes))
+            .map((code: string) => [code, locales[code]]),
+    );
+});
+</script>
+
 <template>
     <Page>
+        <OAuthError />
         <section v-if="Object.keys(suggestedLocales).length > 0">
             <p class="mb-2">
                 <Icon v="lightbulb" />
@@ -26,42 +58,6 @@
         -->
     </Page>
 </template>
-
-<script lang="ts">
-import { defineComponent } from 'vue';
-
-import type { LocaleDescription } from '~/locale/locales.ts';
-
-interface Refs {
-    filter: HTMLInputElement | undefined;
-}
-
-export default defineComponent({
-    data() {
-        return {
-            filter: '',
-            suggestedLocales: {} as Record<string, LocaleDescription>,
-        };
-    },
-    computed: {
-        $tRefs(): Refs {
-            return this.$refs as unknown as Refs;
-        },
-    },
-    mounted() {
-        const browserLocales = window.navigator.languages || [window.navigator.language || (window.navigator as any).userLanguage];
-
-        const supportedLocaleCodes = browserLocales
-            .map((code) => code.includes('-') ? code.split('-')[0] : code)
-            .filter((code) => this.$locales.hasOwnProperty(code));
-
-        this.suggestedLocales = Object.fromEntries(
-            Array.from(new Set(supportedLocaleCodes))
-                .map((code: string) => [code, this.$locales[code]]),
-        );
-    },
-});
-</script>
 
 <style lang="scss" scoped>
     @import "assets/variables";

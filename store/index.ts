@@ -18,7 +18,7 @@ export interface RootState {
     darkMode: boolean;
     translationModeVisible: boolean;
     translationMode: boolean;
-    translationChanges: Record<string, string>;
+    translationChanges: Record<string, string | string[]>;
     adPlaceholdersVisible: boolean;
     reducedItems: boolean;
     accounts: Record<string, Account>;
@@ -97,7 +97,7 @@ export const useMainStore = defineStore('main', {
         translationPause() {
             this.translationMode = false;
         },
-        translate({ translator, key, newValue }: { translator: Translator; key: string; newValue: string }) {
+        translate({ translator, key, newValue }: { translator: Translator; key: string; newValue: string | string[] }) {
             if (newValue !== translator.get(key, false, false, false)) {
                 const translationChanges = { ...this.translationChanges };
                 translationChanges[key] = newValue;

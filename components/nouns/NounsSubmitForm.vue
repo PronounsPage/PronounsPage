@@ -95,7 +95,7 @@ const { data: sourcesKeys } = await useFetch('/api/sources/keys', { lazy: true, 
 </script>
 
 <template>
-    <section v-if="config.nouns.enabled && $user()" ref="section" class="scroll-mt-7">
+    <section v-if="config.nouns.enabled && $user()" ref="section" class="px-md-3 scroll-mt-7">
         <div v-if="afterSubmit" class="alert alert-success text-center">
             <p>
                 <T>nouns.submit.thanks</T>

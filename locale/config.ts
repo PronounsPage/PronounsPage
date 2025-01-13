@@ -621,7 +621,7 @@ interface Endorsement {
     review?: string;
 }
 
-interface AcademicReference {
+export interface AcademicReference {
     /**
      * year of publication
      */
@@ -656,7 +656,7 @@ interface ZineConfig {
     releases: ZineRelease[];
 }
 
-interface ZineRelease {
+export interface ZineRelease {
     /**
      * title text of the zine (translated)
      */
@@ -875,7 +875,7 @@ interface CensusBaseQuestion {
     aggregates?: Record<string, Aggregate>;
 }
 
-interface CensusOptionsQuestion extends CensusBaseQuestion {
+export interface CensusOptionsQuestion extends CensusBaseQuestion {
     type: 'radio' | 'checkbox';
     /**
      * whether to randomise options
@@ -895,11 +895,11 @@ interface CensusOptionsQuestion extends CensusBaseQuestion {
     optionsLast?: string[][];
 }
 
-interface CensusTextQuestion extends CensusBaseQuestion {
+export interface CensusTextQuestion extends CensusBaseQuestion {
     type: 'text' | 'textarea';
 }
 
-interface CensusNumberQuestion extends CensusBaseQuestion {
+export interface CensusNumberQuestion extends CensusBaseQuestion {
     type: 'number';
     min: number;
     max: number;

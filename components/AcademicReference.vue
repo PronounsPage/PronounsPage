@@ -1,3 +1,13 @@
+<script setup lang="ts">
+import type { AcademicReference } from '~/locale/config.ts';
+
+defineProps<{
+    entry: AcademicReference;
+}>();
+
+const details = ref(false);
+</script>
+
 <template>
     <div>
         <p class="reference">
@@ -25,19 +35,6 @@
         </ul>
     </div>
 </template>
-
-<script>
-export default {
-    props: {
-        entry: { required: true },
-    },
-    data() {
-        return {
-            details: false,
-        };
-    },
-};
-</script>
 
 <style lang="scss">
 $reference-indent: 3rem;

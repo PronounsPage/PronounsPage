@@ -1,3 +1,81 @@
+<script setup lang="ts">
+import { useNuxtApp } from 'nuxt/app';
+
+import useConfig from '~/composables/useConfig.ts';
+import useMainPronoun from '~/composables/useMainPronoun.ts';
+import useSpelling from '~/composables/useSpelling.ts';
+import { buildCalendar } from '~/src/calendar/calendar.ts';
+import type { TermsEntryRaw } from '~/src/classes.ts';
+import { buildFlags } from '~/src/flags.ts';
+import { buildImageUrl } from '~/src/helpers.ts';
+import type { Profile, UserWithProfiles } from '~/src/profile.ts';
+
+const props = withDefaults(defineProps<{
+    user: UserWithProfiles;
+    profile: Partial<Profile>;
+    terms?: TermsEntryRaw[] | null;
+    isStatic?: boolean;
+    expandLinks?: boolean;
+}>(), {
+    terms: null,
+});
+
+const { $translator: translator } = useNuxtApp();
+const { convertName } = useSpelling();
+const config = useConfig();
+const runtimeConfig = useRuntimeConfig();
+
+const { mainPronoun, pronounOpinions } = useMainPronoun(props.profile, translator);
+
+const normaliseUrl = (url: string): string | null => {
+    try {
+        return new URL(url).toString();
+    } catch {
+        return null;
+    }
+};
+
+const allFlags = buildFlags(config.locale);
+const minAge = config.ageLimit || 13;
+const year = buildCalendar(runtimeConfig.public.baseUrl).getCurrentYear();
+
+const countFlags = computed(() => {
+    return (props.profile.flags?.length ?? 0) + (props.profile.customFlags?.length ?? 0);
+});
+const manyFlagsLayout = computed(() => {
+    return countFlags.value > 36 || countFlags.value === 0 || !hasDescriptionColumn.value;
+});
+const hasDescriptionColumn = computed(() => {
+    return (props.profile.age && props.profile.age > minAge) ||
+        props.profile.description?.trim().length ||
+        props.user.team ||
+        props.profile.timezone
+    ;
+});
+const mainRowCount = computed(() => {
+    let c = 0;
+    if (props.profile.names?.length) {
+        c++;
+    }
+    if (props.profile.pronouns?.length && config.pronouns.enabled) {
+        c++;
+    }
+    if (props.profile.links?.length) {
+        c++;
+    }
+    return c;
+});
+const usedOpinions = computed(() => {
+    return new Set([
+        ...(props.profile.names ?? []).map((r) => r.opinion),
+        ...(props.profile.pronouns ?? []).map((r) => r.opinion),
+        ...(props.profile.words ?? []).flat().map((c) => c.values)
+            .flat()
+            .map((r) => r.opinion),
+    ]);
+});
+</script>
+
 <template>
     <div>
         <div class="mb-3 d-flex justify-content-between flex-column flex-md-row">
@@ -38,10 +116,10 @@
                     <Timezone v-if="profile.timezone" :value="profile.timezone" :is-static="isStatic" />
                 </div>
 
-                <div v-if="profile.flags.length || profile.customFlags.length" :class="['col-12', manyFlagsLayout ? '' : 'col-lg-6']">
+                <div v-if="profile.flags?.length || profile.customFlags?.length" :class="['col-12', manyFlagsLayout ? '' : 'col-lg-6']">
                     <ClientOnly>
                         <ExpandableList
-                            :values="[...profile.flags.filter(flag => allFlags[flag]), ...profile.customFlags]"
+                            :values="[...(profile.flags ?? []).filter(flag => allFlags[flag]), ...profile.customFlags]"
                             :limit="32"
                             :reduced-limit="8"
                             class="list-inline"
@@ -77,7 +155,7 @@
             </section>
 
             <section class="row">
-                <div v-if="profile.names.length" :class="['col-6', mainRowCount === 3 ? 'col-lg-4' : 'col-lg-6']">
+                <div v-if="profile.names?.length" :class="['col-6', mainRowCount === 3 ? 'col-lg-4' : 'col-lg-6']">
                     <h3>
                         <Icon v="signature" />
                         <T>profile.names</T>
@@ -98,7 +176,7 @@
                     </ExpandableList>
                 </div>
                 <div
-                    v-if="profile.pronouns.length && config.pronouns.enabled"
+                    v-if="profile.pronouns?.length && config.pronouns.enabled"
                     :class="['col-6', mainRowCount === 3 ? 'col-lg-4' : 'col-lg-6']"
                 >
                     <h3>
@@ -117,7 +195,7 @@
                         </template>
                     </ExpandableList>
                 </div>
-                <div v-if="profile.links.length" :class="['col-12', mainRowCount === 3 ? 'col-lg-4' : 'col-lg-6']">
+                <div v-if="profile.links?.length" :class="['col-12', mainRowCount === 3 ? 'col-lg-4' : 'col-lg-6']">
                     <h3>
                         <Icon v="link" />
                         <T>profile.links</T>
@@ -125,13 +203,18 @@
 
                     <ExpandableList :values="profile.links" :limit="16" class="list-unstyled" :is-static="isStatic" :expand="expandLinks">
                         <template #default="s">
-                            <ProfileLink :link="s.el" :expand="isStatic" :verified-links="profile.verifiedLinks || {}" :metadata="profile.linksMetadata[normaliseUrl(s.el)]" />
+                            <ProfileLink
+                                :link="s.el"
+                                :expand="isStatic"
+                                :verified-links="profile.verifiedLinks || {}"
+                                :metadata="profile.linksMetadata?.[normaliseUrl(s.el) ?? '']"
+                            />
                         </template>
                     </ExpandableList>
                 </div>
             </section>
 
-            <section v-if="profile.words.map(w => w.values.length).reduce((a, b) => a + b, 0) > 0" class="clearfix">
+            <section v-if="(profile.words ?? []).map(w => w.values.length).reduce((a, b) => a + b, 0) > 0" class="clearfix">
                 <h3>
                     <Icon v="scroll-old" />
                     <T>profile.words</T>
@@ -165,7 +248,7 @@
                 </div>
             </section>
 
-            <section v-if="profile.events.length + profile.customEvents.length > 0 && !isStatic" class="clearfix">
+            <section v-if="(profile.events?.length ?? 0) + (profile.customEvents?.length ?? 0) > 0 && !isStatic && year" class="clearfix">
                 <h3>
                     <Icon v="calendar" />
                     <T>profile.calendar.header</T>
@@ -174,7 +257,7 @@
                 <PersonalCalendar :year="year" :events="[...profile.events, ...profile.customEvents]" />
             </section>
 
-            <section v-if="profile.circle.length > 0 && !isStatic" class="clearfix">
+            <section v-if="(profile.circle?.length ?? 0) > 0 && !isStatic" class="clearfix">
                 <h3>
                     <Icon v="heart-circle" />
                     <T>profile.circles.header</T>
@@ -225,90 +308,6 @@
         </section>
     </div>
 </template>
-
-<script>
-import { useNuxtApp } from 'nuxt/app';
-import { defineComponent } from 'vue';
-
-import useConfig from '../composables/useConfig.ts';
-import useMainPronoun from '../composables/useMainPronoun.ts';
-import useSpelling from '../composables/useSpelling.ts';
-import { buildCalendar } from '../src/calendar/calendar.ts';
-import { buildFlags } from '../src/flags.ts';
-import { buildImageUrl } from '../src/helpers.ts';
-
-export default defineComponent({
-    props: {
-        user: { required: true },
-        profile: { required: true },
-        terms: { default: null },
-        isStatic: { type: Boolean },
-        expandLinks: { type: Boolean },
-    },
-    setup(props) {
-        const { $translator: translator } = useNuxtApp();
-        const { convertName } = useSpelling();
-        return {
-            config: useConfig(),
-            convertName,
-            ...useMainPronoun(props.profile, translator),
-        };
-    },
-    data() {
-        return {
-            allFlags: buildFlags(this.config.locale),
-            glue: ` ${this.$t('pronouns.or')} `,
-            minAge: this.config.ageLimit || 13,
-            normaliseUrl: (url) => {
-                try {
-                    return new URL(url).toString();
-                } catch {
-                    return null;
-                }
-            },
-            year: buildCalendar(this.$config.public.baseUrl).getCurrentYear(),
-        };
-    },
-    computed: {
-        countFlags() {
-            return this.profile.flags.length + this.profile.customFlags.length;
-        },
-        manyFlagsLayout() {
-            return this.countFlags > 36 || this.countFlags === 0 || !this.hasDescriptionColumn;
-        },
-        hasDescriptionColumn() {
-            return this.profile.age && this.profile.age > this.minAge ||
-                this.profile.description.trim().length ||
-                this.profile.team ||
-                this.profile.timezone
-            ;
-        },
-        mainRowCount() {
-            let c = 0;
-            if (this.profile.names.length) {
-                c++;
-            }
-            if (this.profile.pronouns.length && this.config.pronouns.enabled) {
-                c++;
-            }
-            if (this.profile.links.length) {
-                c++;
-            }
-            return c;
-        },
-        usedOpinions() {
-            return new Set([
-                ...this.profile.names.map((r) => r.opinion),
-                ...this.profile.pronouns.map((r) => r.opinion),
-                ...this.profile.words.flat().map((c) => c.values)
-                    .flat()
-                    .map((r) => r.opinion),
-            ]);
-        },
-    },
-    methods: { buildImageUrl },
-});
-</script>
 
 <style lang="scss" scoped>
     .avatar {

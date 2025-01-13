@@ -197,9 +197,7 @@ defineExpose({ loadNouns });
         <template v-if="config.nouns.submit">
             <Separator icon="plus" />
 
-            <div class="px-3">
-                <NounsSubmitForm ref="form" @submit="reloadNouns()" />
-            </div>
+            <NounsSubmitForm ref="form" @submit="reloadNouns()" />
         </template>
     </Loading>
 </template>

@@ -1,5 +1,219 @@
+<script setup lang="ts">
+import { useNuxtApp, useFetch } from 'nuxt/app';
+
+import useConfig from '~/composables/useConfig.ts';
+import useMainPronoun from '~/composables/useMainPronoun.ts';
+import useSimpleHead from '~/composables/useSimpleHead.ts';
+import type { LocaleDescription } from '~/locale/locales.ts';
+import type { TermsEntryRaw } from '~/src/classes.ts';
+import { longtimeCookieSetting } from '~/src/cookieSettings.ts';
+import { buildFlags } from '~/src/flags.ts';
+import { sleep } from '~/src/helpers.ts';
+import opinions from '~/src/opinions.ts';
+import { applyProfileVisibilityRules, type UserWithProfiles, type Profile } from '~/src/profile.ts';
+
+definePageMeta({
+    translatedPaths: (config) => {
+        if (!config.profile.enabled) {
+            return [];
+        }
+        return ['/@:username', '/u/:username'];
+    },
+});
+
+const {
+    $translator: translator,
+    $translateForPronoun: translateForPronoun,
+    $user: visitor,
+    $isGranted: isGranted,
+    $locales: locales,
+    $isSafari: isSafari,
+} = useNuxtApp();
+const route = useRoute();
+const router = useRouter();
+const config = useConfig();
+
+const tokenCookie = useCookie('token', longtimeCookieSetting);
+const impersonatorCookie = useCookie('impersonator', longtimeCookieSetting);
+
+const usernameFromRoute = route.params.username as string;
+const userAsyncData = useFetch<UserWithProfiles>(`/api/profile/get/${encodeURIComponent(usernameFromRoute)}?version=2&props=pronouns,flags,opinions&lprops[${config.locale}]=all`);
+const profile = computed(() => {
+    if (!userAsyncData.data.value) {
+        return null;
+    }
+
+    for (const locale in userAsyncData.data.value.profiles) {
+        if (locale === config.locale) {
+            return applyProfileVisibilityRules(visitor(), userAsyncData.data.value.profiles[locale], false);
+        }
+    }
+
+    return null;
+});
+const username = computed(() => {
+    if (!userAsyncData.data.value) {
+        return usernameFromRoute;
+    }
+
+    if (userAsyncData.data.value.username !== usernameFromRoute && import.meta.client) {
+        history.pushState(
+            '',
+            document.title,
+            `/@${userAsyncData.data.value.username}`,
+        );
+    }
+
+    return userAsyncData.data.value.username;
+});
+
+const { mainPronoun } = useMainPronoun(profile.value, translator);
+const flags = buildFlags(config.locale);
+useSimpleHead({
+    title: `@${username.value}`,
+    description: computed(() => profile.value ? profile.value.description ?? null : null),
+    banner: `api/banner/@${username.value}.png`,
+    noindex: true,
+    keywords: computed(() => profile.value && profile.value.flags
+        ? profile.value.flags.map((flag) => translateForPronoun(flags[flag].display, mainPronoun.value))
+        : undefined),
+}, translator);
+
+await userAsyncData;
+
+const user = userAsyncData.data;
+
+const terms = ref<TermsEntryRaw[]>([]);
+const cardMenuVisible = ref(false);
+const icsMenuVisible = ref(false);
+
+const cardsEnabled = ref(true);
+
+const contentWarningDismissed = ref(false);
+
+const authenticators = ref<any[] | undefined>();
+const showExpiredAuthenticators = ref(false);
+
+const allProfiles = computed((): Record<string, LocaleDescription> => {
+    return Object.fromEntries(Object.entries(locales).filter(([locale, _]) => {
+        return user.value?.profiles[locale] !== undefined;
+    }));
+});
+const verifiedLinks = computed(() => {
+    if (!user.value) {
+        return [];
+    }
+    return [...new Set(Object.values(user.value.profiles).map((p) => Object.keys(p.verifiedLinks || {}))
+        .flat())];
+});
+
+const runtimeConfig = useRuntimeConfig();
+const icsLink = computed(() => {
+    return `${runtimeConfig.public.baseUrl}/api/queer-calendar-${config.locale}-@${username.value}.ics`;
+});
+
+onMounted(async () => {
+    if (config.terminology.enabled) {
+        if (isSafari()) {
+            await sleep(500); // spread out less important requests, it seems to cause issues on safari
+        }
+        terms.value = await $fetch('/api/terms');
+    }
+    if (user.value && (isGranted('*') || isGranted('community'))) {
+        authenticators.value = await $fetch(`/api/admin/authenticators/${user.value.id}`);
+    }
+});
+
+const generateCard = async (dark: boolean) => {
+    if (!profile.value) {
+        return;
+    }
+    await $fetch(`/api/profile/request-card?dark=${dark ? '1' : '0'}`, { method: 'POST' });
+    profile.value[dark ? 'cardDark' : 'card'] = '';
+    startCheckingForCard();
+};
+
+const cardCheckHandle = ref<ReturnType<typeof setInterval> | undefined>();
+const startCheckingForCard = () => {
+    if (cardCheckHandle.value || !profile.value || profile.value.card || profile.value.cardDark) {
+        return;
+    }
+    cardCheckHandle.value = setInterval(checkForCard, 3000);
+};
+watch(profile, () => {
+    if (import.meta.client) {
+        startCheckingForCard();
+    }
+});
+const checkForCard = async () => {
+    if (!profile.value) {
+        return;
+    }
+    try {
+        const card = await $fetch('/api/profile/has-card');
+        if (card.card !== '' && card.cardDark !== '') {
+            profile.value.card = card.card;
+            profile.value.cardDark = card.cardDark;
+            clearInterval(cardCheckHandle.value);
+        }
+    } catch {
+        clearInterval(cardCheckHandle.value);
+    }
+};
+
+const selectMainPronouns = (profile: Partial<Profile>) => {
+    if (!profile.pronouns) {
+        return [];
+    }
+
+    const best = [];
+    for (const { value: pronoun, opinion } of profile.pronouns) {
+        const opinionValue = opinions[opinion]?.value;
+        if (opinionValue !== undefined) {
+            if (opinionValue >= 0) {
+                best.push(pronoun);
+            }
+        } else {
+            const customOpinion = profile.opinions?.[opinion];
+            if (customOpinion !== undefined &&
+                customOpinion.colour !== 'grey' &&
+                customOpinion.style !== 'small' &&
+                !['ban', 'slash'].includes(customOpinion.icon) &&
+                !(customOpinion.icon || '').endsWith('-slash')
+            ) {
+                best.push(pronoun);
+            }
+        }
+    }
+
+    return best.slice(0, 3);
+};
+const impersonate = async () => {
+    const { token } = await $fetch(`/api/admin/impersonate/${encodeURIComponent(username.value)}`);
+    impersonatorCookie.value = tokenCookie.value;
+    tokenCookie.value = token;
+    await router.push(`/${config.user.route}`);
+    setTimeout(() => window.location.reload(), 500);
+};
+
+const authenticatorIcon = (type: string) => {
+    switch (type) {
+        case 'email':
+        case 'changedEmail':
+            return 'envelope';
+        case 'indieauth':
+            return 'indieauth.png';
+        case 'mfa_secret':
+        case 'mfa_recovery':
+            return 'mobile';
+        default:
+            return `b:${type}`;
+    }
+};
+</script>
+
 <template>
-    <Page v-if="profile">
+    <Page v-if="user && profile">
         <section v-if="($isGranted('users') || $isGranted('community')) && user.bannedReason">
             <div class="alert alert-warning">
                 <p class="h4">
@@ -64,7 +278,7 @@
         <template #aside-right>
             <div class="row">
                 <div class="my-2 col-12 col-lg-4 col-xxl-12">
-                    <div v-if="$user() && $user().username === user.username" class="list-group list-group-flare">
+                    <div v-if="$user()?.username === user.username" class="list-group list-group-flare">
                         <div class="list-group-item pt-3">
                             <h5>
                                 <Icon v="user" />
@@ -127,7 +341,7 @@
                                 </span>
                             </div>
                         </template>
-                        <template v-if="profile.events.length + profile.customEvents.length > 0">
+                        <template v-if="(profile.events?.length ?? 0) + (profile.customEvents?.length ?? 0) > 0">
                             <a
                                 v-if="!icsMenuVisible"
                                 href="#"
@@ -234,7 +448,7 @@
             </div>
         </template>
     </Page>
-    <Page v-else-if="user.username">
+    <Page v-else-if="user?.username">
         <div class="my-md-5 pt-md-2">
             <h2 class="text-nowrap mb-3">
                 <Avatar :user="user" />
@@ -282,209 +496,6 @@
         <NotFound />
     </Page>
 </template>
-
-<script>
-import { useNuxtApp, useFetch } from 'nuxt/app';
-import { defineComponent } from 'vue';
-
-import useConfig from '~/composables/useConfig.ts';
-import useMainPronoun from '~/composables/useMainPronoun.ts';
-import useSimpleHead from '~/composables/useSimpleHead.ts';
-import { longtimeCookieSetting } from '~/src/cookieSettings.ts';
-import { buildFlags } from '~/src/flags.ts';
-import { sleep } from '~/src/helpers.ts';
-import opinions from '~/src/opinions.ts';
-import { applyProfileVisibilityRules } from '~/src/profile.ts';
-
-export default defineComponent({
-    async setup() {
-        definePageMeta({
-            translatedPaths: (config) => {
-                if (!config.profile.enabled) {
-                    return [];
-                }
-                return ['/@:username', '/u/:username'];
-            },
-        });
-
-        const { $translator: translator, $translateForPronoun: translateForPronoun, $user: visitor } = useNuxtApp();
-        const route = useRoute();
-        const config = useConfig();
-
-        const tokenCookie = useCookie('token', longtimeCookieSetting);
-        const impersonatorCookie = useCookie('impersonator', longtimeCookieSetting);
-
-        const user = useFetch(`/api/profile/get/${encodeURIComponent(route.params.username)}?version=2&props=pronouns,flags,opinions&lprops[${config.locale}]=all`);
-        const profile = computed(() => {
-            for (const locale in (user.data.value ?? {}).profiles) {
-                if (locale === config.locale) {
-                    return applyProfileVisibilityRules(visitor(), user.data.value.profiles[locale], false);
-                }
-            }
-
-            return null;
-        });
-        const username = computed(() => {
-            const base = route.params.username;
-
-            if (!profile.value) {
-                return base;
-            }
-
-            if (user.data.value.username !== base && import.meta.client) {
-                history.pushState(
-                    '',
-                    document.title,
-                    `/@${user.data.value.username}`,
-                );
-            }
-
-            return user.data.value.username;
-        });
-
-        const { mainPronoun } = useMainPronoun(profile.value, translator);
-        const flags = buildFlags(config.locale);
-        useSimpleHead({
-            title: `@${username.value}`,
-            description: computed(() => profile.value ? profile.value.description : null),
-            banner: `api/banner/@${username.value}.png`,
-            noindex: true,
-            keywords: computed(() => profile.value && profile.value.flags
-                ? profile.value.flags.map((flag) => translateForPronoun(flags[flag].display, mainPronoun.value))
-                : undefined),
-        }, translator);
-
-        await user;
-
-        return {
-            config,
-            tokenCookie,
-            impersonatorCookie,
-            mainPronoun,
-            user: user.data,
-            username,
-            profile,
-        };
-    },
-    data() {
-        return {
-            terms: [],
-            cardCheckHandle: null,
-            cardMenuVisible: false,
-            icsMenuVisible: false,
-
-            cardsEnabled: true,
-            hasSus: false,
-
-            contentWarningDismissed: false,
-
-            authenticators: undefined,
-            showExpiredAuthenticators: false,
-        };
-    },
-    computed: {
-        allProfiles() {
-            return Object.fromEntries(Object.entries(this.$locales).filter(([locale, _]) => {
-                return this.user.profiles[locale] !== undefined;
-            }));
-        },
-        verifiedLinks() {
-            return [...new Set(Object.values(this.user.profiles).map((p) => Object.keys(p.verifiedLinks || {}))
-                .flat())];
-        },
-        icsLink() {
-            return `${this.$config.public.baseUrl}/api/queer-calendar-${this.config.locale}-@${this.username}.ics`;
-        },
-    },
-    watch: {
-        profile() {
-            if (import.meta.client) {
-                this.startCheckingForCard();
-            }
-        },
-    },
-    async mounted() {
-        if (this.config.terminology.enabled) {
-            if (this.$isSafari()) {
-                await sleep(500); // spread out less important requests, it seems to cause issues on safari
-            }
-            this.terms = await $fetch('/api/terms');
-        }
-        if (this.$isGranted('*') || this.$isGranted('community')) {
-            this.authenticators = await $fetch(`/api/admin/authenticators/${this.user.id}`);
-        }
-    },
-    methods: {
-        async generateCard(dark) {
-            await $fetch(`/api/profile/request-card?dark=${dark ? '1' : '0'}`, { method: 'POST' });
-            this.profile[dark ? 'cardDark' : 'card'] = '';
-            this.startCheckingForCard();
-        },
-        startCheckingForCard() {
-            if (this.cardCheckHandle || !this.profile || this.profile.card || this.profile.cardDark) {
-                return;
-            }
-            this.cardCheckHandle = setInterval(this.checkForCard, 3000);
-        },
-        async checkForCard() {
-            try {
-                const card = await $fetch('/api/profile/has-card');
-                if (card.card !== '' && card.cardDark !== '') {
-                    this.profile.card = card.card;
-                    this.profile.cardDark = card.cardDark;
-                    clearInterval(this.cardCheckHandle);
-                }
-            } catch {
-                clearInterval(this.cardCheckHandle);
-            }
-        },
-        selectMainPronouns(profile) {
-            const best = [];
-            for (const { value: pronoun, opinion } of profile.pronouns) {
-                const opinionValue = opinions[opinion]?.value;
-                if (opinionValue !== undefined) {
-                    if (opinionValue >= 0) {
-                        best.push(pronoun);
-                    }
-                } else {
-                    const customOpinion = profile.opinions[opinion];
-                    if (customOpinion !== undefined &&
-                        customOpinion.colour !== 'grey' &&
-                        customOpinion.style !== 'small' &&
-                        !['ban', 'slash'].includes(customOpinion.icon) &&
-                        !(customOpinion.icon || '').endsWith('-slash')
-                    ) {
-                        best.push(pronoun);
-                    }
-                }
-            }
-
-            return best.slice(0, 3);
-        },
-        async impersonate() {
-            const { token } = await $fetch(`/api/admin/impersonate/${encodeURIComponent(this.username)}`);
-            this.impersonatorCookie = this.tokenCookie;
-            this.tokenCookie = token;
-            await this.$router.push(`/${this.config.user.route}`);
-            setTimeout(() => window.location.reload(), 500);
-        },
-        authenticatorIcon(type) {
-            switch (type) {
-                case 'email':
-                case 'changedEmail':
-                    return 'envelope';
-                case 'indieauth':
-                    return 'indieauth.png';
-                case 'mfa_secret':
-                case 'mfa_recovery':
-                    return 'mobile';
-                default:
-                    return `b:${type}`;
-            }
-        },
-    },
-});
-</script>
 
 <style lang="scss" scoped>
     @import "assets/variables";

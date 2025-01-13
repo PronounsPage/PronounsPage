@@ -1,18 +1,18 @@
+<script setup lang="ts">
+withDefaults(defineProps<{
+    icon?: string;
+    colour?: string;
+}>(), {
+    colour: 'primary',
+});
+</script>
+
 <template>
     <div :class="`separator separator-${colour}`">
         <div class="mask"></div>
         <span v-if="icon"><Icon :v="icon" /></span>
     </div>
 </template>
-
-<script>
-export default {
-    props: {
-        icon: { },
-        colour: { default: 'primary' },
-    },
-};
-</script>
 
 <style lang="scss" scoped>
     @import "assets/variables";

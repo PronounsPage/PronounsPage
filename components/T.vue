@@ -1,3 +1,75 @@
+<script setup lang="ts">
+import useDialogue from '~/composables/useDialogue.ts';
+import { sessionCookieSetting } from '~/src/cookieSettings.ts';
+import { useMainStore } from '~/store/index.ts';
+
+const props = defineProps<{
+    params?: Record<string, string | number>;
+    icon?: string;
+}>();
+
+const { $translator: translator } = useNuxtApp();
+
+const translationsCookie = useCookie('translations', sessionCookieSetting);
+
+const store = useMainStore();
+
+const slots = defineSlots<{
+    default(): VNode[];
+}>();
+
+const key = computed(() => {
+    return (slots.default()[0].children as string || '').trim();
+});
+const modified = computed(() => {
+    return store.translationMode && Object.hasOwn(store.translationChanges, key.value);
+});
+const txt = computed(() => {
+    return modified.value
+        ? translator.applyParams(store.translationChanges[key.value], props.params || {})
+        : translator.translate(key.value, props.params || {});
+});
+const classes = computed(() => {
+    return [store.translationMode ? 't-translation-mode' : '', modified.value ? 't-modified' : ''];
+});
+
+const dialogue = useDialogue();
+const clicked = async (e: MouseEvent) => {
+    if (!store.translationMode) {
+        return;
+    }
+
+    e.preventDefault();
+    e.stopPropagation();
+
+    const base = translator.get(key.value, false, true);
+
+    const newValue = await dialogue.editor(
+        modified.value
+            ? store.translationChanges[key.value]
+            : translator.get(key.value),
+        {
+            icon: 'language',
+            header: key.value,
+            message: base
+                ? `<div class="small alert alert-info">${
+                    Array.isArray(base)
+                        ? `<ul>${base.map((el) => `<li>${el}</el>`)}</ul>`
+                        : base
+                }</div>`
+                : undefined,
+            margin: false,
+        },
+        'info',
+    );
+
+    if (newValue !== undefined) {
+        store.translate({ translator, key: key.value, newValue });
+        translationsCookie.value = store.translationChanges;
+    }
+};
+</script>
+
 <template>
     <template v-if="Array.isArray(txt)">
         <div :class="classes" @click="clicked">
@@ -10,85 +82,6 @@
         <Icon v-if="icon" :v="icon" /><LinkedText :text="txt" :class="classes" @click="clicked" />
     </template>
 </template>
-
-<script>
-import { mapState } from 'pinia';
-
-import useDialogue from '../composables/useDialogue.ts';
-import { sessionCookieSetting } from '../src/cookieSettings.ts';
-import { useMainStore } from '../store/index.ts';
-
-export default {
-    props: {
-        params: {},
-        icon: {},
-    },
-    setup() {
-        const translationsCookie = useCookie('translations', sessionCookieSetting);
-        return {
-            store: useMainStore(),
-            dialogue: useDialogue(),
-            translationsCookie,
-        };
-    },
-    computed: {
-        ...mapState(useMainStore, [
-            'translationMode',
-            'translationChanges',
-        ]),
-        key() {
-            return (this.$slots.default()[0].children || '').trim();
-        },
-        modified() {
-            return this.translationMode && this.translationChanges.hasOwnProperty(this.key);
-        },
-        txt() {
-            return this.modified
-                ? this.$translator.applyParams(this.translationChanges[this.key], this.params || {})
-                : this.$translator.translate(this.key, this.params || {});
-        },
-        classes() {
-            return [this.translationMode ? 't-translation-mode' : '', this.modified ? 't-modified' : ''];
-        },
-    },
-    methods: {
-        async clicked(e) {
-            if (!this.translationMode) {
-                return;
-            }
-
-            e.preventDefault();
-            e.stopPropagation();
-
-            const base = this.$translator.get(this.key, false, true);
-
-            const newValue = await this.dialogue.editor(
-                this.modified
-                    ? this.translationChanges[this.key]
-                    : this.$translator.get(this.key),
-                {
-                    icon: 'language',
-                    header: this.key,
-                    message: base
-                        ? `<div class="small alert alert-info">${
-                            Array.isArray(base)
-                                ? `<ul>${base.map((el) => `<li>${el}</el>`)}</ul>`
-                                : base
-                        }</div>`
-                        : undefined,
-                    margin: false,
-                },
-                'info',
-            );
-
-            if (newValue !== undefined) {
-                this.store.translate({ translator: this.$translator, key: this.key, newValue });
-                this.translationsCookie = this.store.translationChanges;
-            }
-        },
-    },
-};
-</script>
 
 <style lang="scss">
 @import "assets/variables";

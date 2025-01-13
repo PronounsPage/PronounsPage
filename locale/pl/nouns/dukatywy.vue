@@ -1,3 +1,218 @@
+<script setup lang="ts">
+import { useNuxtApp } from 'nuxt/app';
+
+import NounsNav from './NounsNav.vue';
+import templates from './dukatywy.tsv';
+
+import useConfig from '~/composables/useConfig.ts';
+import type { NounTemplatesData } from '~/locale/data.ts';
+import { gendersWithNumerus, Noun, NounDeclension, SourceLibrary } from '~/src/classes.ts';
+import type { NounRaw, Source } from '~/src/classes.ts';
+
+const dukajDeclension = new NounDeclension({
+    M: 'u',
+    D: 'u',
+    C: 'u',
+    B: 'u',
+    N: 'um',
+    Msc: 'um',
+    W: 'u',
+    M_pl: 'y',
+    D_pl: 'ych',
+    C_pl: 'ym',
+    B_pl: 'ych',
+    N_pl: 'ymi',
+    Msc_pl: 'ych',
+    W_pl: 'y',
+});
+const dukajAdjectiveDeclension = new NounDeclension({
+    M: 'u',
+    D: 'enu',
+    C: 'ewu',
+    B: 'enu',
+    N: 'um',
+    Msc: 'um',
+    W: 'u',
+    M_pl: 'y',
+    D_pl: 'ych',
+    C_pl: 'ym',
+    B_pl: 'ych',
+    N_pl: 'ymi',
+    Msc_pl: 'ych',
+    W_pl: 'y',
+});
+const dukajIDeclension = new NounDeclension({
+    M: 'u',
+    D: 'u',
+    C: 'u',
+    B: 'u',
+    N: 'um',
+    Msc: 'um',
+    W: 'u',
+    M_pl: 'i',
+    D_pl: 'ich',
+    C_pl: 'im',
+    B_pl: 'ich',
+    N_pl: 'imi',
+    Msc_pl: 'ich',
+    W_pl: 'i',
+});
+
+const { $translator: translator } = useNuxtApp();
+useSimpleHead({
+    title: translator.translate('nouns.dukajNouns.header'),
+    banner: 'img-local/flags/dukaizmy.jpg',
+    description: translator.translate('nouns.dukajNouns.info')[0],
+}, translator);
+
+const config = useConfig();
+
+const dukajNouns = [
+    new Noun(config, {
+        id: 'astronauta',
+        masc: 'astronauta',
+        fem: 'astronautka',
+        neutr: 'astronautu',
+        mascPl: 'astronauci',
+        femPl: 'astronautki',
+        neutrPl: 'astronauty',
+        declension: dukajDeclension,
+    }),
+    new Noun(config, {
+        id: 'przyjaciel',
+        masc: 'przyjaciel',
+        fem: 'przyjaciółka',
+        neutr: 'przyjaciołu',
+        mascPl: 'przyjaciele',
+        femPl: 'przyjaciółki',
+        neutrPl: 'przyjacioły',
+        declension: dukajDeclension,
+    }),
+    new Noun(config, {
+        id: 'twórca',
+        masc: 'twórca',
+        fem: 'twórczyni',
+        neutr: 'twórcu',
+        mascPl: 'twórcy',
+        femPl: 'twórczynie',
+        neutrPl: 'twórcy',
+        declension: dukajDeclension,
+    }),
+    new Noun(config, {
+        id: 'radny',
+        masc: 'radny',
+        fem: 'radna',
+        neutr: 'radnu',
+        mascPl: 'radni',
+        femPl: 'radne',
+        neutrPl: 'radny',
+        declension: dukajAdjectiveDeclension,
+    }),
+    new Noun(config, {
+        id: 'jegomość',
+        masc: 'jegomość',
+        fem: 'jejmość',
+        neutr: 'jenumość',
+        mascPl: 'ichmoście',
+        femPl: 'ichmoście',
+        neutrPl: 'ichmoście',
+        // declension: new NounDeclension({
+        //     M: 'mość', D: 'mościa', C: 'mościowi', B: 'mościa', N: 'mościem', Msc: 'mościem', W: 'mościu',
+        //     M_pl: 'moście', D_pl: 'mościów', C_pl: 'mościom', B_pl: 'mościów', N_pl: 'mościami', Msc_pl: 'mościami', W_pl: 'moście',
+        // }),
+        declension: new NounDeclension({
+            M: 'mość',
+            D: 'mościu',
+            C: 'mościu',
+            B: 'mościu',
+            N: 'mościum',
+            Msc: 'mościum',
+            W: 'mościu',
+            M_pl: 'moście',
+            D_pl: 'mościch',
+            C_pl: 'mościm',
+            B_pl: 'mościm',
+            N_pl: 'mościch',
+            Msc_pl: 'mościmi',
+            W_pl: 'moście',
+        }),
+    }),
+];
+const dukajExtendedDeclension = new NounDeclension({
+    M: 'tenu kosmicznu twórcu',
+    D: 'tenu kosmicznenu twórcu',
+    C: 'tewu kosmicznewu twórcu',
+    B: 'tenu kosmicznenu twórcu',
+    N: 'tum kosmicznum twórcum',
+    Msc: 'tum kosmicznum twórcum',
+    W: 'ty kosmicznu twórcu',
+
+    M_pl: 'teny kosmiczny twórcy',
+    D_pl: 'tych kosmicznych twórcych',
+    C_pl: 'tym kosmicznym twórcym',
+    B_pl: 'tych kosmicznych twórcych',
+    N_pl: 'tymi kosmicznymi twórcymi',
+    Msc_pl: 'tych kosmicznych twórcych',
+    W_pl: 'wy kosmiczny twórcy',
+});
+
+const generatorWord = ref('fotograf');
+
+const template = computed((): NounTemplatesData | null => {
+    let longestMatch = 0;
+    let matchingTemplates: NounTemplatesData[] = [];
+    for (const t of templates) {
+        if (!generatorWord.value.endsWith(t.masc)) {
+            continue;
+        }
+        if (t.masc.length > longestMatch) {
+            longestMatch = t.masc.length;
+            matchingTemplates = [t];
+        } else if (t.masc.length === longestMatch) {
+            matchingTemplates.push(t);
+        }
+    }
+
+    if (!matchingTemplates.length) {
+        return null;
+    }
+
+    return matchingTemplates[0];
+});
+
+const generatorResult = computed(() => {
+    if (!template.value) {
+        return null;
+    }
+
+    const root = generatorWord.value.substring(0, generatorWord.value.length - (template.value.masc?.length ?? 0));
+
+    const result: Partial<NounRaw> = { id: undefined };
+    for (const genderWithNumerus of gendersWithNumerus) {
+        result[genderWithNumerus] = template.value[genderWithNumerus]?.split('/').map((ending) => root + ending)
+            .join(' / ');
+    }
+
+    result.declension = generatorWord.value.endsWith('y') || generatorWord.value.endsWith('i')
+        ? dukajAdjectiveDeclension
+        : dukajDeclension;
+
+    if (template.value.neutrPl?.endsWith('i')) {
+        result.declension = dukajIDeclension;
+    }
+
+    return new Noun(config, result as NounRaw);
+});
+
+const sources = ref<Record<string, Source[] | undefined>>();
+onMounted(async () => {
+    const rawSources = await $fetch('/api/sources?pronoun=dukatywy');
+    sources.value = {
+        '': new SourceLibrary(config, rawSources).getForPronoun('dukatywy'),
+    };
+});
+</script>
+
 <template>
     <Page>
         <NounsNav />
@@ -210,232 +425,6 @@
         </section>
     </Page>
 </template>
-
-<script>
-import { useNuxtApp } from 'nuxt/app';
-
-import NounsNav from './NounsNav.vue';
-import templates from './dukatywy.tsv';
-
-import useConfig from '~/composables/useConfig.ts';
-import { Noun, NounDeclension, SourceLibrary } from '~/src/classes.ts';
-
-const dukajDeclension = new NounDeclension({
-    M: 'u',
-    D: 'u',
-    C: 'u',
-    B: 'u',
-    N: 'um',
-    Msc: 'um',
-    W: 'u',
-    M_pl: 'y',
-    D_pl: 'ych',
-    C_pl: 'ym',
-    B_pl: 'ych',
-    N_pl: 'ymi',
-    Msc_pl: 'ych',
-    W_pl: 'y',
-});
-const dukajAdjectiveDeclension = new NounDeclension({
-    M: 'u',
-    D: 'enu',
-    C: 'ewu',
-    B: 'enu',
-    N: 'um',
-    Msc: 'um',
-    W: 'u',
-    M_pl: 'y',
-    D_pl: 'ych',
-    C_pl: 'ym',
-    B_pl: 'ych',
-    N_pl: 'ymi',
-    Msc_pl: 'ych',
-    W_pl: 'y',
-});
-const dukajIDeclension = new NounDeclension({
-    M: 'u',
-    D: 'u',
-    C: 'u',
-    B: 'u',
-    N: 'um',
-    Msc: 'um',
-    W: 'u',
-    M_pl: 'i',
-    D_pl: 'ich',
-    C_pl: 'im',
-    B_pl: 'ich',
-    N_pl: 'imi',
-    Msc_pl: 'ich',
-    W_pl: 'i',
-});
-
-export default {
-    components: { NounsNav },
-    setup() {
-        const { $translator: translator } = useNuxtApp();
-        useSimpleHead({
-            title: translator.translate('nouns.dukajNouns.header'),
-            banner: 'img-local/flags/dukaizmy.jpg',
-            description: translator.translate('nouns.dukajNouns.info')[0],
-        }, translator);
-        return {
-            config: useConfig(),
-        };
-    },
-    data() {
-        return {
-            dukajNouns: [
-                new Noun(this.config, {
-                    id: 'astronauta',
-                    masc: 'astronauta',
-                    fem: 'astronautka',
-                    neutr: 'astronautu',
-                    mascPl: 'astronauci',
-                    femPl: 'astronautki',
-                    neutrPl: 'astronauty',
-                    declension: dukajDeclension,
-                }),
-                new Noun(this.config, {
-                    id: 'przyjaciel',
-                    masc: 'przyjaciel',
-                    fem: 'przyjaciółka',
-                    neutr: 'przyjaciołu',
-                    mascPl: 'przyjaciele',
-                    femPl: 'przyjaciółki',
-                    neutrPl: 'przyjacioły',
-                    declension: dukajDeclension,
-                }),
-                new Noun(this.config, {
-                    id: 'twórca',
-                    masc: 'twórca',
-                    fem: 'twórczyni',
-                    neutr: 'twórcu',
-                    mascPl: 'twórcy',
-                    femPl: 'twórczynie',
-                    neutrPl: 'twórcy',
-                    declension: dukajDeclension,
-                }),
-                new Noun(this.config, {
-                    id: 'radny',
-                    masc: 'radny',
-                    fem: 'radna',
-                    neutr: 'radnu',
-                    mascPl: 'radni',
-                    femPl: 'radne',
-                    neutrPl: 'radny',
-                    declension: dukajAdjectiveDeclension,
-                }),
-                new Noun(this.config, {
-                    id: 'jegomość',
-                    masc: 'jegomość',
-                    fem: 'jejmość',
-                    neutr: 'jenumość',
-                    mascPl: 'ichmoście',
-                    femPl: 'ichmoście',
-                    neutrPl: 'ichmoście',
-                    // declension: new NounDeclension({
-                    //     M: 'mość', D: 'mościa', C: 'mościowi', B: 'mościa', N: 'mościem', Msc: 'mościem', W: 'mościu',
-                    //     M_pl: 'moście', D_pl: 'mościów', C_pl: 'mościom', B_pl: 'mościów', N_pl: 'mościami', Msc_pl: 'mościami', W_pl: 'moście',
-                    // }),
-                    declension: new NounDeclension({
-                        M: 'mość',
-                        D: 'mościu',
-                        C: 'mościu',
-                        B: 'mościu',
-                        N: 'mościum',
-                        Msc: 'mościum',
-                        W: 'mościu',
-                        M_pl: 'moście',
-                        D_pl: 'mościch',
-                        C_pl: 'mościm',
-                        B_pl: 'mościm',
-                        N_pl: 'mościch',
-                        Msc_pl: 'mościmi',
-                        W_pl: 'moście',
-                    }),
-                }),
-            ],
-            dukajDeclension,
-            dukajAdjectiveDeclension,
-            dukajExtendedDeclension: new NounDeclension({
-                M: 'tenu kosmicznu twórcu',
-                D: 'tenu kosmicznenu twórcu',
-                C: 'tewu kosmicznewu twórcu',
-                B: 'tenu kosmicznenu twórcu',
-                N: 'tum kosmicznum twórcum',
-                Msc: 'tum kosmicznum twórcum',
-                W: 'ty kosmicznu twórcu',
-
-                M_pl: 'teny kosmiczny twórcy',
-                D_pl: 'tych kosmicznych twórcych',
-                C_pl: 'tym kosmicznym twórcym',
-                B_pl: 'tych kosmicznych twórcych',
-                N_pl: 'tymi kosmicznymi twórcymi',
-                Msc_pl: 'tych kosmicznych twórcych',
-                W_pl: 'wy kosmiczny twórcy',
-            }),
-            sources: undefined,
-            templates,
-            generatorWord: 'fotograf',
-        };
-    },
-    computed: {
-        template() {
-            let longestMatch = 0;
-            let matchingTemplates = [];
-            for (const t of templates) {
-                if (!this.generatorWord.endsWith(t.masc)) {
-                    continue;
-                }
-                if (t.masc.length > longestMatch) {
-                    longestMatch = t.masc.length;
-                    matchingTemplates = [t];
-                } else if (t.masc.length === longestMatch) {
-                    matchingTemplates.push(t);
-                }
-            }
-
-            if (!matchingTemplates.length) {
-                return null;
-            }
-
-            return matchingTemplates[0];
-        },
-        generatorResult() {
-            if (!this.template) {
-                return null;
-            }
-
-            const root = this.generatorWord.substring(0, this.generatorWord.length - this.template.masc.length);
-
-            const result = { id: null };
-            for (const k in this.template) {
-                if (!this.template.hasOwnProperty(k)) {
-                    continue;
-                }
-                result[k] = this.template[k].split('/').map((ending) => root + ending)
-                    .join(' / ');
-            }
-
-            result.declension = this.generatorWord.endsWith('y') || this.generatorWord.endsWith('i')
-                ? dukajAdjectiveDeclension
-                : dukajDeclension;
-
-            if (this.template.neutrPl.endsWith('i')) {
-                result.declension = dukajIDeclension;
-            }
-
-            return new Noun(this.config, result);
-        },
-    },
-    async mounted() {
-        const rawSources = await $fetch('/api/sources?pronoun=dukatywy');
-        this.sources = {
-            '': new SourceLibrary(this.config, rawSources).getForPronoun('dukatywy'),
-        };
-    },
-};
-</script>
 
 <style lang="scss" scoped>
     @import "assets/variables";

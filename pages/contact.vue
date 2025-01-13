@@ -1,3 +1,28 @@
+<script setup lang="ts">
+import { useNuxtApp } from 'nuxt/app';
+
+import useConfig from '~/composables/useConfig.ts';
+import useSimpleHead from '~/composables/useSimpleHead.ts';
+import { getContactLinks, getSocialLinks } from '~/src/contact.js';
+import { groupBy } from '~/src/helpers.ts';
+
+definePageMeta({
+    translatedPaths: (config) => translatedPathByConfigModule(config.contact),
+});
+
+const { $translator: translator } = useNuxtApp();
+useSimpleHead({
+    title: translator.translate('contact.header'),
+}, translator);
+
+const config = useConfig();
+
+const links = groupBy(
+    [...getContactLinks(config, translator), ...getSocialLinks(config)],
+    (l) => l.group,
+);
+</script>
+
 <template>
     <Page>
         <h2>
@@ -91,37 +116,3 @@
         <Mission />
     </Page>
 </template>
-
-<script lang="ts">
-import { useNuxtApp } from 'nuxt/app';
-import { defineComponent } from 'vue';
-
-import useConfig from '../composables/useConfig.ts';
-import useSimpleHead from '../composables/useSimpleHead.ts';
-import { getContactLinks, getSocialLinks } from '../src/contact.js';
-import { groupBy } from '../src/helpers.ts';
-
-export default defineComponent({
-    setup() {
-        definePageMeta({
-            translatedPaths: (config) => translatedPathByConfigModule(config.contact),
-        });
-
-        const { $translator: translator } = useNuxtApp();
-        useSimpleHead({
-            title: translator.translate('contact.header'),
-        }, translator);
-        return {
-            config: useConfig(),
-        };
-    },
-    data() {
-        return {
-            links: groupBy(
-                [...getContactLinks(this.config, this.$translator), ...getSocialLinks(this.config)],
-                (l) => l.group,
-            ),
-        };
-    },
-});
-</script>

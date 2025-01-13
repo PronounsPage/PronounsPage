@@ -1,3 +1,31 @@
+<script setup lang="ts">
+import { LazyHydrationWrapper } from 'vue3-lazy-hydration';
+
+import useConfig from '~/composables/useConfig.ts';
+import type { Name } from '~/src/classes.ts';
+import { clearUrl } from '~/src/helpers.ts';
+
+defineProps<{
+    name: Name;
+}>();
+
+const { $translator: translator } = useNuxtApp();
+const config = useConfig();
+
+const namedaysString = (name: Name) => {
+    if (!name.namedays.length) {
+        return '';
+    }
+
+    const days = name.namedays.map((d) => {
+        const [month, day] = d.split('-');
+        return translator.translate(`calendar.dates.${month}`, { day });
+    });
+
+    return days.join(', ');
+};
+</script>
+
 <template>
     <LazyHydrationWrapper when-visible>
         <div>
@@ -63,41 +91,3 @@
         </div>
     </LazyHydrationWrapper>
 </template>
-
-<script>
-import { LazyHydrationWrapper } from 'vue3-lazy-hydration';
-
-import useConfig from '../composables/useConfig.ts';
-import { clearUrl } from '../src/helpers.ts';
-
-export default {
-    components: { LazyHydrationWrapper },
-    props: {
-        name: { required: true },
-    },
-    setup() {
-        return {
-            config: useConfig(),
-        };
-    },
-    data() {
-        return {
-            clearUrl,
-        };
-    },
-    methods: {
-        namedaysString(name) {
-            if (!name.namedays.length) {
-                return '';
-            }
-
-            const days = name.namedays.map((d) => {
-                const [month, day] = d.split('-');
-                return this.$t(`calendar.dates.${parseInt(month)}`, { day: parseInt(day) });
-            });
-
-            return days.join(', ');
-        },
-    },
-};
-</script>

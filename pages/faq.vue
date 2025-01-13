@@ -1,3 +1,40 @@
+<script setup lang="ts">
+import { useNuxtApp } from 'nuxt/app';
+
+import type Answer from '~/components/Answer.vue';
+import useConfig from '~/composables/useConfig.ts';
+import useHash from '~/composables/useHash.ts';
+import useSimpleHead from '~/composables/useSimpleHead.ts';
+
+type AnswerInstanceType = InstanceType<typeof Answer>;
+
+definePageMeta({
+    translatedPaths: (config) => translatedPathByConfigModule(config.faq),
+});
+
+const { $translator: translator } = useNuxtApp();
+useSimpleHead({
+    title: translator.translate('faq.headerLong'),
+}, translator);
+
+const { handleHash, setHash } = useHash();
+
+const config = useConfig();
+
+const filter = ref('');
+
+const elementByHash = ref<Map<string, AnswerInstanceType>>(new Map());
+const normaliseHash = (hash: string): string => {
+    return hash.replaceAll('-', '_');
+};
+
+onMounted(() => {
+    handleHash('', (hash) => {
+        elementByHash.value.get(normaliseHash(hash))?.focus();
+    }, false);
+});
+</script>
+
 <template>
     <Page>
         <LinksNav v-if="config.links.enabled" />
@@ -23,10 +60,12 @@
                 v-for="question in Object.keys($t('faq.questions'))"
                 v-show="!filter ||
                     $t(`faq.questions.${question}.question`).toLowerCase().includes(filter.toLowerCase()) ||
-                    $t(`faq.questions.${question}.answer`).join('|').toLowerCase().includes(filter.toLowerCase())"
+                    $t<string[]>(`faq.questions.${question}.answer`).join('|').toLowerCase().includes(filter.toLowerCase())"
                 :id="question"
                 :key="question"
-                :ref="question.replace(/-/g, '_')"
+                :ref="(el) => el
+                    ? elementByHash.set(normaliseHash(question), el as AnswerInstanceType)
+                    : elementByHash.delete(normaliseHash(question))"
                 :question="question"
                 @click="setHash('', question)"
             />
@@ -39,54 +78,6 @@
         </section>
     </Page>
 </template>
-
-<script>
-import { useNuxtApp } from 'nuxt/app';
-import { defineComponent } from 'vue';
-
-import useConfig from '../composables/useConfig.ts';
-import useHash from '../composables/useHash.ts';
-import useSimpleHead from '../composables/useSimpleHead.ts';
-
-export default defineComponent({
-    setup() {
-        definePageMeta({
-            translatedPaths: (config) => translatedPathByConfigModule(config.faq),
-        });
-
-        const { $translator: translator } = useNuxtApp();
-        useSimpleHead({
-            title: translator.translate('faq.headerLong'),
-        }, translator);
-        const { handleHash, setHash } = useHash();
-        return {
-            config: useConfig(),
-            handleHash,
-            setHash,
-        };
-    },
-    data() {
-        return {
-            filter: '',
-        };
-    },
-    mounted() {
-        this.handleHash('', (hash) => {
-            const $component = this.$refs[hash.replace(/-/g, '_')];
-            if (!$component) {
-                return;
-            }
-            const $el = $component[0].$el;
-            $el.open = true;
-            $el.focus();
-            $el.scrollIntoView();
-            setTimeout((_) => {
-                $el.scrollIntoView();
-            }, 1000);
-        }, false);
-    },
-});
-</script>
 
 <style lang="scss" scoped>
     @import "assets/variables";

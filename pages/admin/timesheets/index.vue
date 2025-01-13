@@ -1,3 +1,155 @@
+<script setup lang="ts">
+import gm from 'avris-generator';
+import { DateTime } from 'luxon';
+import { useNuxtApp } from 'nuxt/app';
+
+import useDialogue from '~/composables/useDialogue.ts';
+import useSimpleHead from '~/composables/useSimpleHead.ts';
+import {
+    min,
+    max,
+    closed,
+    MONTHS as months,
+    AREAS as areas,
+    TRANSFER_METHODS as transferMethods,
+    type TimesheetData, type Timesheet,
+} from '~/src/timesheets.ts';
+
+const { $translator: translator } = useNuxtApp();
+const dialogue = useDialogue();
+useSimpleHead({
+    title: `${translator.translate('admin.header')} • Volunteering timesheets`,
+}, translator);
+
+const persistentAsyncData = useFetch<TimesheetData>('/api/admin/timesheet');
+const moderationAsyncData = useFetch('/api/admin/moderation', { pick: ['timesheets'] });
+await Promise.all([persistentAsyncData, moderationAsyncData]);
+const persistent = persistentAsyncData.data;
+const moderation = moderationAsyncData.data;
+
+const years: number[] = [];
+for (let y = min.year; y <= max.year; y++) {
+    years.push(y);
+}
+
+const year = ref(max.year);
+
+const cells = ref<Map<string, HTMLElement>>(new Map());
+watch(year, () => {
+    cells.value.get('1-0')?.focus();
+});
+
+const buildTimesheet = (persistent: TimesheetData | null): Timesheet => {
+    const timesheet: Timesheet = {};
+    for (let y = min.year; y <= max.year; y++) {
+        timesheet[y] = {};
+        for (const m of Object.keys(months)) {
+            timesheet[y][m] = {};
+            for (const area of areas) {
+                timesheet[y][m][area] = persistent?.timesheet?.[y]?.[m]?.[area] || 0;
+            }
+        }
+    }
+    return timesheet;
+};
+
+const timesheet = ref(buildTimesheet(persistent.value));
+const transferMethod = ref<TimesheetData['transfer']>(persistent.value?.transfer || '');
+const transferDetails = ref<TimesheetData['details']>({
+    bank_name: persistent.value?.details?.bank_name || '',
+    bank_iban: persistent.value?.details?.bank_iban || '',
+    bank_bic: persistent.value?.details?.bank_bic || '',
+    paypal_email: persistent.value?.details?.paypal_email || '',
+    charity_name: persistent.value?.details?.charity_name || '',
+    charity_url: persistent.value?.details?.charity_url || '',
+    notes: persistent.value?.details?.notes || '',
+});
+
+const focusMonth = ref<keyof typeof months | null>(null);
+const focusArea = ref<number | null>(null);
+
+const dt = (year: number, month: number) => {
+    return DateTime.local(year, month, 1);
+};
+
+const validateIBAN = (iban: string): string => {
+    if (!iban.trim()) {
+        return '';
+    }
+    try {
+        gm.validate('_', 'iban', iban);
+        return 'is-valid';
+    } catch (e) {
+        return 'is-invalid';
+    }
+};
+const validateBIC = (bic: string): string => {
+    if (!bic.trim()) {
+        return '';
+    }
+    return bic.replace(/ /g, '').match(/^[A-Z0-9]{8,11}$/)
+        ? 'is-valid'
+        : 'is-invalid';
+};
+
+const save = async () => {
+    await dialogue.postWithAlertOnError('/api/admin/timesheet', {
+        timesheets: {
+            timesheet: timesheet.value,
+            transfer: transferMethod.value,
+            details: transferDetails.value,
+        },
+    });
+    await dialogue.alert('Saved successfully', 'success');
+};
+
+const cellKeydown = (e: KeyboardEvent) => {
+    let newFocusMonth = focusMonth.value ?? 1;
+    let newFocusArea = focusArea.value ?? 0;
+
+    switch (e.key) {
+        case 'ArrowLeft':
+            newFocusMonth--;
+            break;
+        case 'ArrowRight':
+            newFocusMonth++;
+            break;
+        case 'ArrowUp':
+            newFocusArea--;
+            break;
+        case 'ArrowDown':
+            newFocusArea++;
+            break;
+        default:
+            return;
+    }
+    e.preventDefault();
+    e.stopPropagation();
+
+    const cell = cells.value.get(`${newFocusMonth}-${newFocusArea}`);
+    if (!cell || cell.getAttribute('disabled')) {
+        return;
+    }
+    cell.focus();
+};
+
+const sumCells = (area: typeof areas[number] | undefined, month: keyof typeof months | undefined) => {
+    let sum = 0;
+    for (const m of Object.keys(timesheet.value[year.value])) {
+        if (month !== undefined && parseInt(m) !== month) {
+            continue;
+        }
+        for (const a in timesheet.value[year.value][m]) {
+            if (area !== undefined && a !== area) {
+                continue;
+            }
+            sum += timesheet.value[year.value][m][a] || 0;
+        }
+    }
+    return sum;
+};
+</script>
+
 <template>
     <Page wide>
         <NotFound v-if="!$isGranted('panel')" />
@@ -18,7 +170,7 @@
                     </nuxt-link>
                 </span>
             </p>
-            <div v-html="moderation.timesheets"></div>
+            <div v-html="moderation?.timesheets"></div>
 
             <hr>
 
@@ -50,7 +202,7 @@
                             <th>{{ area }}</th>
                             <td v-for="(month, m) in months">
                                 <input
-                                    :ref="`cell-${m}-${areas.indexOf(area)}`"
+                                    :ref="(el) => cells.set(`${m}-${areas.indexOf(area)}`, el as HTMLInputElement)"
                                     v-model.number="timesheet[year][m][area]"
                                     type="number"
                                     min="0"
@@ -59,7 +211,7 @@
                                     class="form-control form-control-sm"
                                     style="min-width: 3rem"
                                     :disabled="dt(year, m) < closed || dt(year, m) > max"
-                                    @focus="focusMonth = parseInt(m);focusArea = areas.indexOf(area)"
+                                    @focus="focusMonth = m;focusArea = areas.indexOf(area)"
                                     @keydown="cellKeydown"
                                 >
                             </td>
@@ -143,162 +295,3 @@
         </div>
     </Page>
 </template>
-
-<script>
-import gm from 'avris-generator';
-import { DateTime } from 'luxon';
-import { useNuxtApp } from 'nuxt/app';
-
-import useDialogue from '~/composables/useDialogue.ts';
-import useSimpleHead from '~/composables/useSimpleHead.ts';
-import { min, max, closed, MONTHS, AREAS, TRANSFER_METHODS } from '~/src/timesheets.js';
-
-export default {
-    async setup() {
-        const { $translator: translator } = useNuxtApp();
-        const dialogue = useDialogue();
-        useSimpleHead({
-            title: `${translator.translate('admin.header')} • Volunteering timesheets`,
-        }, translator);
-
-        const persistent = useFetch('/api/admin/timesheet');
-        const moderation = useFetch('/api/admin/moderation');
-        await Promise.all([persistent, moderation]);
-
-        return {
-            dialogue,
-            persistent: persistent.data.value,
-            moderation: moderation.data.value,
-        };
-    },
-    data() {
-        const years = [];
-        for (let y = min.year; y <= max.year; y++) {
-            years.push(y);
-        }
-
-        return {
-            year: max.year,
-            years,
-            min,
-            max,
-            closed,
-            areas: AREAS,
-            months: MONTHS,
-            transferMethods: TRANSFER_METHODS,
-
-            timesheet: this.buildTimesheet(this.persistent),
-            transferMethod: this.persistent?.transfer || '',
-            transferDetails: {
-                bank_name: this.persistent?.details?.bank_name || '',
-                bank_iban: this.persistent?.details?.bank_iban || '',
-                bank_bic: this.persistent?.details?.bank_bic || '',
-                paypal_email: this.persistent?.details?.paypal_email || '',
-                charity_name: this.persistent?.details?.charity_name || '',
-                charity_url: this.persistent?.details?.charity_url || '',
-                notes: this.persistent?.details?.notes || '',
-            },
-
-            focusMonth: null,
-            focusArea: null,
-        };
-    },
-    watch: {
-        year() {
-            this.$refs['cell-1-0'][0].focus();
-        },
-    },
-    methods: {
-        buildTimesheet(persistent) {
-            const timesheet = {};
-            for (let y = min.year; y <= max.year; y++) {
-                timesheet[y] = {};
-                for (const m in MONTHS) {
-                    if (!MONTHS.hasOwnProperty(m)) {
-                        continue;
-                    }
-                    timesheet[y][m] = {};
-                    for (const area of AREAS) {
-                        timesheet[y][m][area] = persistent?.timesheet?.[y]?.[m]?.[area] || 0;
-                    }
-                }
-            }
-            return timesheet;
-        },
-        dt(year, month) {
-            return DateTime.local(parseInt(year), parseInt(month), 1);
-        },
-        validateIBAN(iban) {
-            if (!iban.trim()) {
-                return '';
-            }
-            try {
-                gm.validate('_', 'iban', iban);
-                return 'is-valid';
-            } catch (e) {
-                return 'is-invalid';
-            }
-        },
-        validateBIC(bic) {
-            if (!bic.trim()) {
-                return '';
-            }
-            return bic.replace(/ /g, '').match(/^[A-Z0-9]{8,11}$/)
-                ? 'is-valid'
-                : 'is-invalid';
-        },
-        async save() {
-            await this.dialogue.postWithAlertOnError('/api/admin/timesheet', {
-                timesheets: {
-                    timesheet: this.timesheet,
-                    transfer: this.transferMethod,
-                    details: this.transferDetails,
-                },
-            });
-            await this.dialogue.alert('Saved successfully', 'success');
-        },
-        cellKeydown(e) {
-            let newFocusMonth = this.focusMonth;
-            let newFocusArea = this.focusArea;
-            switch (e.key) {
-                case 'ArrowLeft':
-                    newFocusMonth--;
-                    break;
-                case 'ArrowRight':
-                    newFocusMonth++;
-                    break;
-                case 'ArrowUp':
-                    newFocusArea--;
-                    break;
-                case 'ArrowDown':
-                    newFocusArea++;
-                    break;
-                default:
-                    return;
-            }
-            const $ref = this.$refs[`cell-${newFocusMonth}-${newFocusArea}`];
-            if (!$ref || !$ref.length || $ref[0].getAttribute('disabled')) {
-                return;
-            }
-            $ref[0].focus();
-            e.preventDefault();
-            e.stopPropagation();
-        },
-        sumCells(area, month) {
-            let sum = 0;
-            for (const m in this.timesheet[this.year]) {
-                if (month !== undefined && parseInt(m) !== parseInt(month)) {
-                    continue;
-                }
-                for (const a in this.timesheet[this.year][m]) {
-                    if (area !== undefined && a !== area) {
-                        continue;
-                    }
-                    sum += this.timesheet[this.year][m][a] || 0;
-                }
-            }
-            return sum;
-        },
-    },
-};
-</script>

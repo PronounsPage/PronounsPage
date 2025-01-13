@@ -1,3 +1,49 @@
+<script setup lang="ts">
+import useConfig from '~/composables/useConfig.ts';
+import useDialogue from '~/composables/useDialogue.ts';
+
+definePageMeta({
+    translatedPaths: (config) => {
+        if (!config.census.enabled) {
+            return [];
+        }
+        return [`/${encodeURIComponent(config.census.route)}/admin`];
+    },
+});
+
+const config = useConfig();
+const dialogue = useDialogue();
+
+const queue = ref();
+const hideEmpty = ref(false);
+
+const fetch = async () => {
+    queue.value = await $fetch('/api/census/moderation/queue');
+    if (queue.value.next) {
+        queue.value.next.answers = JSON.parse(queue.value.next.answers);
+        queue.value.next.writins = JSON.parse(queue.value.next.writins);
+    }
+};
+
+onMounted(fetch);
+
+const decide = async (decision: boolean) => {
+    const id = queue.value.next.id;
+    queue.value = undefined;
+    await dialogue.postWithAlertOnError('/api/census/moderation/decide', {
+        id,
+        decision: decision ? 1 : 0,
+    });
+    await fetch();
+    window.scrollTo(0, 0);
+};
+const skip = async () => {
+    queue.value = undefined;
+    await fetch();
+    window.scrollTo(0, 0);
+};
+</script>
+
 <template>
     <Page>
         <div v-if="$isGranted('census')">
@@ -58,59 +104,3 @@
         <NotFound v-else />
     </Page>
 </template>
-
-<script>
-import useConfig from '~/composables/useConfig.ts';
-import useDialogue from '~/composables/useDialogue.ts';
-
-export default {
-    setup() {
-        definePageMeta({
-            translatedPaths: (config) => {
-                if (!config.census.enabled) {
-                    return [];
-                }
-                return [`/${encodeURIComponent(config.census.route)}/admin`];
-            },
-        });
-
-        return {
-            config: useConfig(),
-            dialogue: useDialogue(),
-        };
-    },
-    data() {
-        return {
-            queue: undefined,
-            hideEmpty: false,
-        };
-    },
-    async mounted() {
-        await this.fetch();
-    },
-    methods: {
-        async fetch() {
-            this.queue = await $fetch('/api/census/moderation/queue');
-            if (this.queue.next) {
-                this.queue.next.answers = JSON.parse(this.queue.next.answers);
-                this.queue.next.writins = JSON.parse(this.queue.next.writins);
-            }
-        },
-        async decide(decision) {
-            const id = this.queue.next.id;
-            this.queue = undefined;
-            await this.dialogue.postWithAlertOnError('/api/census/moderation/decide', {
-                id,
-                decision: decision ? 1 : 0,
-            });
-            await this.fetch();
-            window.scrollTo(0, 0);
-        },
-        async skip() {
-            this.queue = undefined;
-            await this.fetch();
-            window.scrollTo(0, 0);
-        },
-    },
-};
-</script>

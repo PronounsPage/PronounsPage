@@ -20,7 +20,7 @@ export interface HeadParams {
     description?: MaybeRef<string | null>;
     banner?: MaybeRef<string | null>;
     noindex?: boolean;
-    keywords?: MaybeRef<string[]>;
+    keywords?: MaybeRef<string[] | undefined>;
 }
 
 const DESCRIPTION_MAX_WORDCOUNT = 24;
