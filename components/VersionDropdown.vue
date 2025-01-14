@@ -13,6 +13,7 @@ const store = useMainStore();
 const spellings: Record<string, Record<string, string>> = {
     zh: { traditional: '繁體', simplified: '简体' },
     tok: { latin: 'sitelen Lasina', sitelen: 'sitelen\xa0pona' },
+    hbs: { latin: 'latinica', cyrillic: 'ћирилица' },
 };
 
 const spellingCookie = useCookie('spelling', longtimeCookieSetting);
