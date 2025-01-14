@@ -309,12 +309,13 @@ interface PronunciationConfig {
      * whether to treat letter graphemes as phonemes. useful when the configured locale has no matching voice
      */
     ipa?: boolean;
+    provider?: boolean;
     voices: Record<string, PronunciationVoiceConfig>;
 }
 /**
  * @see https://docs.aws.amazon.com/polly/latest/dg/voicelist.html
  */
-interface PronunciationVoiceConfig {
+export interface PronunciationVoiceConfig {
     /**
      * language code
      */

@@ -88,11 +88,17 @@ pronouns:
 
 pronunciation:
     enabled: true
+    provider: 'narakeet'
     voices:
-        GB:
-            language: 'en-GB'
-            voice: 'Emma'
-            engine: 'neural'
+        BOS:
+            language: 'bos'
+            voice: 'suada'
+        HRV:
+            language: 'hrv'
+            voice: 'jasna'
+        SRP:
+            language: 'srp'
+            voice: 'milica-latin'
 
 sources:
     enabled: true
