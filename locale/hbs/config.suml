@@ -89,6 +89,7 @@ pronouns:
 pronunciation:
     enabled: true
     provider: 'narakeet'
+    # TODO set provider on voice level?
     voices:
         BOS:
             language: 'bos'
