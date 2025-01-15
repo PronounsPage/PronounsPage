@@ -55,7 +55,7 @@ const allLocales = allLocalesAsyncData.data;
                                         class="list-inline-item"
                                     >
                                         <LocaleLink :link="`/@${proposal.username}`" :locale="locale">
-                                            {{ allLocales?.[locale].name }}
+                                            {{ allLocales?.[locale].name }} {{ allLocales?.[locale].extra ? `(${allLocales?.[locale].extra})` : '' }}
                                         </LocaleLink>
                                     </li>
                                 </ul>

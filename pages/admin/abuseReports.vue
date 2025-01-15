@@ -128,7 +128,7 @@ const filteredAbuseReports = computed(() => {
                             All language versions
                         </option>
                         <option v-for="locale in $locales" :value="locale.code">
-                            {{ locale.name }}
+                            {{ locale.fullName }}
                         </option>
                     </select>
                 </div>

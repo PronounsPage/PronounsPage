@@ -31,6 +31,19 @@ export class LocaleDescription {
         this.extra = extra;
     }
 
+    /**
+     * The full name of the locale, including the extra information if available.
+     * 
+     * @example
+     * ```ts
+     * const locale = new LocaleDescription('nn', 'nor', 'Norsk', 'Norwegian', 'https://nn.pronouns.page', true, 'æ', 'germanic', 'Nynorsk');
+     * console.log(locale.fullName); // 'Norsk (Nynorsk)'
+     * ```
+     */
+    get fullName(): string {
+        return this.extra ? `${this.name} (${this.extra})` : this.name;
+    }
+
     matches(filter: string): boolean {
         const filterNormalised = filter.toLocaleLowerCase();
 

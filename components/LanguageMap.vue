@@ -1,11 +1,35 @@
 <template>
     <div id="map" :class="isDark ? 'dark' : ''"></div>
+
+    <!-- List different matching language versions if multiple locales match a single WALS code -->
+    <div v-if="dialog.visible" class="modal d-block-force modal-shown" @click.self="dialog.visible = false">
+        <div :class="['modal-dialog', 'modal-dialog-centered', 'modal-dialog-scrollable']" role="document">
+            <div class="modal-content shadow">
+                <div class="modal-body">
+                    <div class="list-group">
+                        <a
+                            v-for="language in dialog.languages"
+                            :key="language.walsCode"
+                            :href="language.url"
+                            target="_blank"
+                            class="list-group-item list-group-item-action"
+                        >
+                            <div class="d-flex w-100 justify-content-between">
+                                <h5 class="mb-1">{{ language.fullName }}</h5>
+                            </div>
+                            <p class="mb-1">{{ language.url }}</p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </template>
 
 <script>
-import { defineComponent } from 'vue';
+import { defineComponent, reactive } from 'vue';
 
-import walsLanguages from '../assets/languages.csv';
+import walsLanguages from '../assets/languages.tsv';
 import locales from '../locale/locales.ts';
 
 import useDark from '~/composables/useDark.ts';
@@ -15,7 +39,7 @@ const MOBILE_BREAKPOINT = 992;
 
 const localesByWalsCode = locales.reduce((acc, language) => {
     if (language.walsCode && language.published) {
-        acc[language.walsCode] = language;
+        acc[language.walsCode] = [...(acc[language.walsCode] || []), language];
     }
     return acc;
 }, {});
@@ -23,6 +47,13 @@ const localesByWalsCode = locales.reduce((acc, language) => {
 export default defineComponent({
     setup() {
         useDark();
+
+        return {
+            dialog: reactive({
+                visible: false,
+                languages: []
+            }),
+        }
     },
     async mounted() {
         await this.$loadStylesheet(
@@ -52,7 +83,7 @@ export default defineComponent({
             if (!localesByWalsCode.hasOwnProperty(walsLanguage.id)) {
                 continue;
             }
-            const locale = localesByWalsCode[walsLanguage.id];
+            const locales = localesByWalsCode[walsLanguage.id];
 
             const circle = window.L.circle([walsLanguage.latitude, walsLanguage.longitude], {
                 color: '#971064',
@@ -60,10 +91,22 @@ export default defineComponent({
                 fillOpacity: 0.5,
                 radius: 300000 * Math.cos(walsLanguage.latitude * Math.PI / 180), // compensate for Mercator projection
             }).addTo(map);
-            circle.bindTooltip(`<strong>${locale.name}</strong><br/>${clearUrl(locale.url)}`);
-            circle.on('click', () => {
-                window.open(locale.url);
-            });
+
+            circle.bindTooltip(locales.map(locale => `<strong>${locale.fullName}</strong><br/>${clearUrl(locale.url)}`).join('<br/>'));
+
+            if (locales.length === 1) {
+                // If only one locale matches the WALS code, open it directly on click
+                circle.on('click', () => {
+                    window.open(locales[0].url);
+                    return;
+                });
+            } else {
+                // If multiple locales match the WALS code, show a list of them in a modal
+                circle.on('click', () => {
+                    this.dialog.languages = locales;
+                    this.dialog.visible = true;
+                });
+            }
         }
     },
 });
