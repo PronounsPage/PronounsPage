@@ -68,7 +68,7 @@ export default [
     new LocaleDescription('it', 'ita', 'Italiano',    'Italian',           'https://it.pronouns.page',  false, 'à', 'romance'),
     new LocaleDescription('lad','lno', 'Ladino',      'Ladin',             'https://lad.pronouns.page', true, 'ny', 'romance', 'Djudezmo'),
     new LocaleDescription('nl', 'dut', 'Nederlands',  'Dutch',             'https://nl.pronouns.page',  true, 'ĳ', 'germanic'),
-    new LocaleDescription('no', 'nor', 'Norsk',       'Norwegian',         'https://no.pronouns.page',  true, 'æ', 'germanic', 'Bokmål'), // å might be better, but it's used for swedish // TODO rename to 'nb' (requires migration of multiple tables!)
+    new LocaleDescription('nb', 'nor', 'Norsk',       'Norwegian',         'https://nb.pronouns.page',  true, 'æ', 'germanic', 'Bokmål'), // å might be better, but it's used for swedish
     new LocaleDescription('nn', 'nor', 'Norsk',       'Norwegian',         'https://nn.pronouns.page',  true, 'æ', 'germanic', 'Nynorsk'),
     new LocaleDescription('pl', 'pol', 'Polski',      'Polish',            'https://zaimki.pl',         true, 'ą', 'slavic'),
     new LocaleDescription('pt', 'por', 'Português',   'Portuguese',        'https://pt.pronouns.page',  true, 'ã', 'romance'),

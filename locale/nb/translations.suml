@@ -1,5 +1,5 @@
 title: 'Pronouns.page'
-domain: 'no.pronouns.page'
+domain: 'nb.pronouns.page'
 description: 'Brukseksempler på personlige pronomen og kjønnsnøytralt språk.'
 
 home:
@@ -898,7 +898,7 @@ profile:
     pronouns: 'Pronomen'
     pronounsInfo: >
         Du kan taste inn et <strong>pronomen</strong> (f.eks. «de» eller «hun/henne»)
-        eller ei <strong>lenke</strong> (f.eks. «http://no.pronouns.page/hen»).
+        eller ei <strong>lenke</strong> (f.eks. «http://nb.pronouns.page/hen»).
         eller <strong>tilpasset tre former </strong> (eg. «han/ham/hans»).
         Du kan også bruke {/pronomen#generator=<strong>generatoren</strong>} til å fylle ut setninger med tilpassa former.
     pronounsNotFound: 'Kjenner ikke igjen formatet. Vennligst sjekk ut instruksjonene over.'

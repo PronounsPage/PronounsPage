@@ -154,12 +154,12 @@ deploy nl:
         ENVIRONMENT_DOMAIN: 'nl.pronouns.page'
         ENVIRONMENT_PATTERN: '/(^|,)(nl|production)(,|$)/'
 
-deploy no:
+deploy nb:
     <<: *deploy-production
     variables:
-        ENVIRONMENT_INSTANCE: 'no'
-        ENVIRONMENT_DOMAIN: 'no.pronouns.page'
-        ENVIRONMENT_PATTERN: '/(^|,)(no|production)(,|$)/'
+        ENVIRONMENT_INSTANCE: 'nb'
+        ENVIRONMENT_DOMAIN: 'nb.pronouns.page'
+        ENVIRONMENT_PATTERN: '/(^|,)(nb|production)(,|$)/'
 
 deploy pl:
     <<: *deploy-production
