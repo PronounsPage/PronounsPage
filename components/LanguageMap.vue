@@ -51,9 +51,9 @@ export default defineComponent({
         return {
             dialog: reactive({
                 visible: false,
-                languages: []
+                languages: [],
             }),
-        }
+        };
     },
     async mounted() {
         await this.$loadStylesheet(
@@ -92,7 +92,7 @@ export default defineComponent({
                 radius: 300000 * Math.cos(walsLanguage.latitude * Math.PI / 180), // compensate for Mercator projection
             }).addTo(map);
 
-            circle.bindTooltip(locales.map(locale => `<strong>${locale.fullName}</strong><br/>${clearUrl(locale.url)}`).join('<br/>'));
+            circle.bindTooltip(locales.map((locale) => `<strong>${locale.fullName}</strong><br/>${clearUrl(locale.url)}`).join('<br/>'));
 
             if (locales.length === 1) {
                 // If only one locale matches the WALS code, open it directly on click

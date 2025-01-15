@@ -188,7 +188,7 @@ const impersonate = async (email: string) => {
 
             <template v-for="({ name, extra, config, url, published }, locale) in visibleLocales" :key="locale">
                 <h3>
-                    {{ name }} {{ extra ? `(${extra})` : '' }}	
+                    {{ name }} {{ extra ? `(${extra})` : '' }}
                     <small v-if="!published" class="text-muted">(not published yet)</small>
                 </h3>
                 <div class="row mb-4">

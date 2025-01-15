@@ -33,7 +33,7 @@ export class LocaleDescription {
 
     /**
      * The full name of the locale, including the extra information if available.
-     * 
+     *
      * @example
      * ```ts
      * const locale = new LocaleDescription('nn', 'nor', 'Norsk', 'Norwegian', 'https://nn.pronouns.page', true, 'æ', 'germanic', 'Nynorsk');
