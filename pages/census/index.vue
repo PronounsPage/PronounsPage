@@ -320,7 +320,13 @@ const startSurvey = () => {
                             >
                             <span v-if="question.cw && question.cw.includes(option) && !cw" class="badge text-bg-light"><T>census.cw.label</T></span>
                             <span v-else>{{ option }}</span>
-                            <span v-if="help" class="text-muted">({{ help }})</span>
+                            <template v-if="help">
+                                <template v-if="question.expandedHelp">
+                                    <br>
+                                    <span class="text-muted"><LinkedText :text="help" /></span>
+                                </template>
+                                <span v-else class="text-muted">({{ help }})</span>
+                            </template>
                         </label>
                     </div>
                 </div>
@@ -330,7 +336,13 @@ const startSurvey = () => {
                             <input v-model="answers[q]" type="checkbox" class="form-check-input" :value="option">
                             <span v-if="question.cw && question.cw.includes(option) && !cw" class="badge text-bg-light"><T>census.cw.label</T></span>
                             <span v-else>{{ option }}</span>
-                            <span v-if="help" class="text-muted">({{ help }})</span>
+                            <template v-if="help">
+                                <template v-if="question.expandedHelp">
+                                    <br>
+                                    <span class="text-muted"><LinkedText :text="help" /></span>
+                                </template>
+                                <span v-else class="text-muted">({{ help }})</span>
+                            </template>
                         </label>
                     </div>
                 </div>

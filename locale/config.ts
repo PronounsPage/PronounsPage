@@ -869,6 +869,10 @@ interface CensusBaseQuestion {
      */
     cw?: string[];
     /**
+     * Whether answer helpers are shown in a separate line and with formatting (default: false)
+     */
+    expandedHelp?: boolean;
+    /**
      * whether the answer to this question is not required
      * @default false
      */
