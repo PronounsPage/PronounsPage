@@ -58,7 +58,7 @@ const options = (config.macrolanguage?.languages || []).map(({ code }) => ({
 &nbsp;
         </div>
         <p class="mb-3 fs-5">
-            {{ $t('macrolanguage.prompt') || 'Missing translation key: macrolanguage.prompt' }}
+            {{ $t('macrolanguage.prompt') }}
         </p>
         <div class="list-group">
             <a
