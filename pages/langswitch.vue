@@ -1,17 +1,12 @@
 <script setup lang="ts">
 import { clearUrl } from '../src/helpers.ts';
 
-import { useRoute, useNuxtApp, useRouter } from '#app';
+import { useRoute, useNuxtApp } from '#app';
 import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 
 const { $locales: locales, $t, $translator: translator } = useNuxtApp();
-const router = useRouter();
 const config = useConfig();
-
-if (!config.macrolanguage?.enabled) {
-    router.push('/');
-}
 
 const route = useRoute();
 
@@ -19,6 +14,15 @@ useSimpleHead({
     title: translator.translate('macrolanguage.title'),
     description: translator.translate('macrolanguage.prompt'),
 }, translator);
+
+definePageMeta({
+    translatedPaths: (config) => {
+        if (!config.macrolanguage?.enabled) {
+            return [];
+        }
+        return ['/langswitch'];
+    },
+});
 
 const getSanitizedReturnPath = (): string => {
     const returnPath = route.query.return;

@@ -1,3 +1,5 @@
+import fs from 'fs';
+
 import * as Sentry from '@sentry/node';
 import type { StartSpanOptions } from '@sentry/types';
 import express from 'express';
@@ -40,8 +42,13 @@ import translationsRoute from './express/translations.ts';
 import userRoute from './express/user.ts';
 import { config } from './social.ts';
 
+import type { Config } from '~/locale/config.ts';
 import { closeAuditLogConnection } from '~/server/audit.ts';
-import useAuthentication from '~/server/utils/useAuthentication.ts';
+
+import SUML from 'suml';
+
+const localeConfig = new SUML()
+    .parse(fs.readFileSync('./data/config.suml', 'utf-8')) as Config;
 
 const MemoryStore = memorystore(session);
 
@@ -147,24 +154,27 @@ router.use(grant.express()(config));
 
 router.use(homeRoute);
 router.use(bannerRoute);
-router.use(userRoute);
-router.use(profileRoute);
-router.use(adminRoute);
-router.use(mfaRoute);
-router.use(pronounsRoute);
-router.use(sourcesRoute);
-router.use(nounsRoute);
-router.use(inclusiveRoute);
-router.use(termsRoute);
-router.use(pronounceRoute);
-router.use(censusRoute);
-router.use(namesRoute);
-router.use(imagesRoute);
-router.use(calendarRoute);
-router.use(translationsRoute);
-router.use(subscriptionRoute);
-router.use(discord);
 router.use(sentryRoute);
+
+if (!localeConfig.macrolanguage?.enabled) {
+    router.use(userRoute);
+    router.use(profileRoute);
+    router.use(adminRoute);
+    router.use(mfaRoute);
+    router.use(pronounsRoute);
+    router.use(sourcesRoute);
+    router.use(nounsRoute);
+    router.use(inclusiveRoute);
+    router.use(termsRoute);
+    router.use(pronounceRoute);
+    router.use(censusRoute);
+    router.use(namesRoute);
+    router.use(imagesRoute);
+    router.use(calendarRoute);
+    router.use(translationsRoute);
+    router.use(subscriptionRoute);
+    router.use(discord);
+}
 
 router.use((err: Error, req: Request, res: Response, _next: NextFunction) => {
     console.error(formatError(err, req));
@@ -172,5 +182,7 @@ router.use((err: Error, req: Request, res: Response, _next: NextFunction) => {
     req.db.close();
     closeAuditLogConnection();
 });
+
+router.use((_req, res) => res.status(404).send('Not found'));
 
 export default useBase('/api', defineExpressHandler(router));
