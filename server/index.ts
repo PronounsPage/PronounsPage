@@ -10,6 +10,7 @@ import { useBase } from 'h3';
 import { defineExpressHandler, getH3Event } from 'h3-express';
 import memorystore from 'memorystore';
 import SQL from 'sql-template-strings';
+import SUML from 'suml';
 
 import buildLocaleList from '../src/buildLocaleList.ts';
 import { longtimeCookieSetting } from '../src/cookieSettings.ts';
@@ -44,8 +45,6 @@ import { config } from './social.ts';
 
 import type { Config } from '~/locale/config.ts';
 import { closeAuditLogConnection } from '~/server/audit.ts';
-
-import SUML from 'suml';
 
 const localeConfig = new SUML()
     .parse(fs.readFileSync('./data/config.suml', 'utf-8')) as Config;
