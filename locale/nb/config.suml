@@ -84,7 +84,7 @@ pronouns:
         name: 'Speilpronomen / Speilpronominal'
         description: >
             En person som bruker speilpronomen, ønsker å bli omtalt med de samme pronomena
-            som personen som snakker.
+            som personen som snakker om hen.
         example:
             - 'Person A bruker speilpronomen.'
             - 'Person B bruker {/hun=hun/henne}, så når hun snakker om person A, bruker hun «hun/henne» om henne.'
