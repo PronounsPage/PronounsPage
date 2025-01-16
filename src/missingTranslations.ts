@@ -36,6 +36,11 @@ export function listMissingTranslations(
             return false;
         }
 
+        // macrolanguage.* keys are only required for macrolanguage locales
+        if (!config.macrolanguage?.enabled && keyMatches('macrolanguage.')) {
+            return false;
+        }
+
         // FAQ entries are fully customizable for a language version.
         if (keyMatches('faq.')) {
             return false;
