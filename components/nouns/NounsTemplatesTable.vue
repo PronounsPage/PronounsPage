@@ -56,11 +56,11 @@ const templates = computed((): (MinimalNoun & { id: string })[] => {
                     :plural
                 />
             </td>
-            <th>
+            <td>
                 <ul class="list-unstyled list-btn-concise">
                     <slot name="buttons" :template="template"></slot>
                 </ul>
-            </th>
+            </td>
         </template>
 
         <template #empty>

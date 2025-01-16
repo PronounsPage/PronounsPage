@@ -246,28 +246,4 @@ defineExpose({ loadNouns });
             }
         }
     }
-
-    .btn-concise {
-        white-space: nowrap;
-    }
-    @include media-breakpoint-up('md', $grid-breakpoints) {
-        .list-btn-concise {
-            min-width: 3rem;
-
-            li {
-                height: 2.5rem;
-            }
-        }
-        .btn-concise {
-            position: absolute;
-
-            .btn-label {
-                display: none;
-            }
-
-            &:hover .btn-label {
-                display: inline;
-            }
-        }
-    }
 </style>

@@ -231,29 +231,6 @@ const year = buildCalendar(runtimeConfig.public.baseUrl).getCurrentYear()!;
         }
     }
 
-    .btn-concise {
-        white-space: nowrap;
-    }
-    @include media-breakpoint-up('md', $grid-breakpoints) {
-        .list-btn-concise {
-            min-width: 3rem;
-
-            li {
-                height: 2.5rem;
-            }
-        }
-        .btn-concise {
-            position: absolute;
-
-            .btn-label {
-                display: none;
-            }
-
-            &:hover .btn-label {
-                display: inline;
-            }
-        }
-    }
     @include media-breakpoint-down('md', $grid-breakpoints) {
         .cell-wide {
             min-width: 90vw;
