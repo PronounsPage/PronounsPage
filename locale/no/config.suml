@@ -1,0 +1,44 @@
+locale: 'no'
+
+macrolanguage:
+    enabled: true
+    languages:
+        -
+            code: 'nb'
+            matches: ['nb', 'nob', 'nb-NO']
+        -
+            code: 'nn'
+            matches: ['nn', 'nno', 'nn-NO']
+
+header: false
+pronouns:
+    enabled: false
+sources:
+    enabled: false
+nouns:
+    enabled: false
+inclusive:
+    enabled: false
+terminology:
+    enabled: false
+names:
+    enabled: false
+people:
+    enabled: false
+english:
+    enabled: false
+faq:
+    enabled: false
+links:
+    enabled: false
+contact:
+    enabled: false
+support:
+    enabled: false
+user:
+    enabled: false
+profile:
+    enabled: false
+census:
+    enabled: false
+redirects: []

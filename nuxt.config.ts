@@ -6,6 +6,7 @@ import { sentryVitePlugin } from '@sentry/vite-plugin';
 import { defineNuxtConfig } from 'nuxt/config';
 import type { RouteMeta } from 'vue-router';
 
+import extendPages from './hooks/pages-extend.ts';
 import type { Config } from './locale/config.ts';
 import type { Translations } from './locale/translations.ts';
 import mdPlugin from './plugins/rollup/md.ts';
@@ -93,12 +94,12 @@ export default defineNuxtConfig({
             env: process.env.ENV,
             baseUrl: process.env.BASE_URL,
             homeUrl: process.env.HOME_URL || 'https://pronouns.page',
-            allLocalesUrls: process.env.ALL_LOCALES_URLS!.split(','),
+            allLocalesUrls: process.env.ALL_LOCALES_URLS?.split(','),
             version,
             publicKey,
             turnstileSiteKey: process.env.TURNSTILE_SITEKEY,
             cloudfront: process.env.CLOUDFRONT,
-            heartbeatLink: process.env.HEARTBEAT_LINK!,
+            heartbeatLink: process.env.HEARTBEAT_LINK,
             shopifyStorefrontToken: process.env.SHOPIFY_STOREFRONT_TOKEN ?? '',
             plausible: {
                 enabled: !!process.env.PLAUSIBLE_API_HOST,
@@ -215,17 +216,7 @@ export default defineNuxtConfig({
         plugins: postCssPlugins,
     },
     hooks: {
-        'pages:extend'(routes) {
-            if (config.nouns.enabled) {
-                for (const subroute of config.nouns.subroutes || []) {
-                    routes.push({
-                        path: `/${encodeURIComponent(subroute)}`,
-                        name: `nouns-${subroute}`,
-                        file: `~/data/nouns/${subroute}.vue`,
-                    });
-                }
-            }
-        },
+        'pages:extend': extendPages(config),
     },
     eslint: {
         config: {
