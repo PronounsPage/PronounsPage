@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { availableGenders, gendersWithNumerus } from '~/src/classes.ts';
 import type { MinimalNoun } from '~/src/classes.ts';
 import { nounTemplates } from '~/src/data.ts';
+import { availableGenders, gendersWithNumerus } from '~/src/nouns.ts';
 
 const props = withDefaults(defineProps<{
     templateBase?: string;

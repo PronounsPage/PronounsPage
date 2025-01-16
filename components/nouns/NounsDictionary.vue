@@ -3,9 +3,10 @@ import type { ComponentExposed } from 'vue-component-type-helpers';
 
 import type Table from '~/components/Table.vue';
 import type NounsSubmitForm from '~/components/nouns/NounsSubmitForm.vue';
-import { Noun, availableGenders } from '~/src/classes.ts';
+import { Noun } from '~/src/classes.ts';
 import type { NounRaw } from '~/src/classes.ts';
 import { buildDict } from '~/src/helpers.ts';
+import { availableGenders } from '~/src/nouns.ts';
 
 const props = defineProps<{
     load?: boolean;

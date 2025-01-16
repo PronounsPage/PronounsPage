@@ -15,7 +15,7 @@ import { registerLocaleFont } from '../localeFont.ts';
 import type { SourceRow } from './sources.ts';
 import type { UserRow } from './user.ts';
 
-import { genders } from '~/src/classes.ts';
+import { availableGenders, iconUnicodesByGender, longIdentifierByGender } from '~/src/nouns.ts';
 
 const translations = loadSuml('translations') as Translations;
 
@@ -227,6 +227,8 @@ router.get('/nouns/:id.png', async (req, res) => {
         return res.status(404).json({ error: 'Not found' });
     }
 
+    const genders = availableGenders(global.config);
+
     let maxItems = 0;
     genders.forEach((form) => {
         let items = 0;
@@ -239,7 +241,7 @@ router.get('/nouns/:id.png', async (req, res) => {
     });
 
     const padding = 48;
-    const width = 1200;
+    const width = genders.length * 400;
     const height = padding * 2.5 + (maxItems + 1) * 48 + padding;
     const mime = 'image/png';
 
@@ -254,13 +256,14 @@ router.get('/nouns/:id.png', async (req, res) => {
 
     context.font = `bold 64pt '${fontName}'`;
 
-    for (const [column, key, icon] of [[0, 'masculine', '\uf222'], [1, 'feminine', '\uf221'], [2, 'neuter', '\uf22c']] as const) {
+    genders.forEach((gender, column) => {
         context.font = 'regular 24pt FontAwesome';
-        context.fillText(icon, column * (width - 2 * padding) / 3 + padding, padding * 1.5);
+        context.fillText(iconUnicodesByGender[gender], column * (width - 2 * padding) / genders.length + padding, padding * 1.5);
 
         context.font = `bold 24pt '${fontName}'`;
-        context.fillText(translations.nouns[key], column * (width - 2 * padding) / 3 + padding + 36, padding * 1.5);
-    }
+        const header = translations.nouns[longIdentifierByGender[gender]];
+        context.fillText(header, column * (width - 2 * padding) / genders.length + padding + 36, padding * 1.5);
+    });
 
     context.font = `regular 24pt '${fontName}'`;
     genders.forEach((form, column) => {
@@ -268,7 +271,7 @@ router.get('/nouns/:id.png', async (req, res) => {
         for (const [key, symbol] of [['', '⋅'], ['Pl', '⁖']] as const) {
             noun[`${form}${key}`].split('|').filter((x) => x.length)
                 .forEach((part) => {
-                    context.fillText(`${symbol} ${part}`, column * (width - 2 * padding) / 3 + padding, padding * 2.5 + i * 48);
+                    context.fillText(`${symbol} ${part}`, column * (width - 2 * padding) / genders.length + padding, padding * 2.5 + i * 48);
                     i++;
                 });
         }

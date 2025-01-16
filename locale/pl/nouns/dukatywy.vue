@@ -6,8 +6,9 @@ import templates from './dukatywy.tsv';
 
 import useConfig from '~/composables/useConfig.ts';
 import type { NounTemplatesData } from '~/locale/data.ts';
-import { gendersWithNumerus, Noun, NounDeclension, SourceLibrary } from '~/src/classes.ts';
+import { Noun, NounDeclension, SourceLibrary } from '~/src/classes.ts';
 import type { NounRaw, Source } from '~/src/classes.ts';
+import { gendersWithNumerus } from '~/src/nouns.ts';
 
 const dukajDeclension = new NounDeclension({
     M: 'u',

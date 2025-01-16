@@ -5,6 +5,7 @@ import { buildDict, buildList, capitalise, escapeControlSymbols, escapePronuncia
 import type { Translator } from './translator.ts';
 
 import type { NounTemplatesData } from '~/locale/data.ts';
+import { gendersWithNumerus } from '~/src/nouns.ts';
 
 export class ExamplePart {
     variable: boolean;
@@ -948,13 +949,6 @@ export interface NounRaw {
     author?: string | null;
     declension?: NounDeclension | null;
 }
-
-export const genders = ['masc', 'fem', 'neutr', 'nb'] as const;
-export const gendersWithNumerus = ['masc', 'fem', 'neutr', 'nb', 'mascPl', 'femPl', 'neutrPl', 'nbPl'] as const;
-
-export const availableGenders = (config: Config): typeof genders[number][] => {
-    return genders.filter((gender) => gender !== 'nb' || config.nouns.nonbinary);
-};
 
 export class Noun implements Entry {
     id: string;

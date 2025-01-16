@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { genders, type Noun } from '~/src/classes.ts';
+import type { Noun } from '~/src/classes.ts';
+import { genders } from '~/src/nouns.ts';
 
 const props = defineProps<{
     noun: Noun;

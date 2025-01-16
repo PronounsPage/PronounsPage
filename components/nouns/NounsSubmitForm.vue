@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import type { Config } from '~/locale/config.ts';
-import { availableGenders } from '~/src/classes.ts';
-import type { Noun, MinimalNoun, genders } from '~/src/classes.ts';
+import type { Noun, MinimalNoun } from '~/src/classes.ts';
 import { abbreviations } from '~/src/data.ts';
+import { availableGenders } from '~/src/nouns.ts';
+import type { Gender } from '~/src/nouns.ts';
 
 const emptyForm = (config: Config): MinimalNoun => {
     return {
@@ -39,7 +40,7 @@ const templateBase = ref('');
 const templateFilter = ref('');
 const templateVisible = ref(false);
 
-const canRemoveWord = (gender: typeof genders[number], plural: boolean): boolean => {
+const canRemoveWord = (gender: Gender, plural: boolean): boolean => {
     return availableGenders(config).filter((otherGender) => {
         return otherGender !== gender && form.value[plural ? `${otherGender}Pl` as const : otherGender].length > 0;
     }).length > 1 || form.value[plural ? `${gender}Pl` as const : gender].length > 1;
