@@ -91,7 +91,7 @@ export default {
             if (this.validateUserHandle) {
                 clearTimeout(this.validateUserHandle);
             }
-            if (!v || this.validateUserCache.hasOwnProperty(v)) {
+            if (!v || Object.hasOwn(this.validateUserCache, v)) {
                 return;
             }
             this.validateUserHandle = setTimeout(async () => {

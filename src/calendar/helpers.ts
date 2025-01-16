@@ -365,7 +365,7 @@ export class Year {
             }
         }
         for (const date in this.eventsByDate) {
-            if (!this.eventsByDate.hasOwnProperty(date)) {
+            if (!Object.hasOwn(this.eventsByDate, date)) {
                 continue;
             }
             this.eventsByDate[date].sort((a, b) => b.level - a.level);
@@ -383,7 +383,7 @@ export class Year {
             }
         }
         for (const term in this.eventsByTerm) {
-            if (!this.eventsByTerm.hasOwnProperty(term)) {
+            if (!Object.hasOwn(this.eventsByTerm, term)) {
                 continue;
             }
             this.eventsByTerm[term].sort((a, b) => a.getDays(this.year)[0].toInt() - b.getDays(this.year)[0].toInt());

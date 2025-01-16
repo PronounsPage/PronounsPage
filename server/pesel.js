@@ -13,7 +13,7 @@ const _each = (obj, callable) => {
     const ret = [];
 
     for (const key in obj) {
-        if (obj.hasOwnProperty(key)) {
+        if (Object.hasOwn(obj, key)) {
             ret.push(callable(obj[key], key));
         }
     }

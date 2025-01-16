@@ -462,7 +462,7 @@ const fetchCircles = async (db: Database, profileId: string, userId: string): Pr
     const circle: Record<string, Omit<RelatedPerson, 'locale'> & { locale: string[] }> = {};
 
     for (const connection of connections) {
-        if (!circle.hasOwnProperty(connection.username)) {
+        if (!Object.hasOwn(circle, connection.username)) {
             circle[connection.username] = {
                 username: connection.username,
                 avatar: await avatar(db, connection),
@@ -575,7 +575,7 @@ const findCircleMentions = async (db: Database, userId: string) => {
 
     const mentionsGrouped: Record<string, Record<string, string>> = {};
     for (const { username, locale, relationship } of mentionsRaw) {
-        if (!mentionsGrouped.hasOwnProperty(username)) {
+        if (!Object.hasOwn(mentionsGrouped, username)) {
             mentionsGrouped[username] = {};
         }
 

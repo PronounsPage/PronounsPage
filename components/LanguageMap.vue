@@ -49,7 +49,7 @@ export default defineComponent({
         new window.L.GridLayer.TinyWorld({ maxZoom: 19 }).addTo(map);
 
         for (const walsLanguage of walsLanguages) {
-            if (!localesByWalsCode.hasOwnProperty(walsLanguage.id)) {
+            if (!Object.hasOwn(localesByWalsCode, walsLanguage.id)) {
                 continue;
             }
             const locale = localesByWalsCode[walsLanguage.id];

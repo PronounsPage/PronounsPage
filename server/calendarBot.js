@@ -5,7 +5,6 @@ import fs from 'fs';
 import { AtpAgent, RichText } from '@atproto/api';
 import * as Sentry from '@sentry/node';
 import Mastodon from 'mastodon';
-import fetch from 'node-fetch';
 import Twitter from 'twitter';
 
 import buildLocaleList from '../src/buildLocaleList.ts';

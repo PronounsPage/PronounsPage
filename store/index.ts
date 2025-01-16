@@ -105,7 +105,7 @@ export const useMainStore = defineStore('main', {
             } else {
                 this.translationChanges = buildDict(function* (that) {
                     for (const k in that) {
-                        if (!that.hasOwnProperty(k)) {
+                        if (!Object.hasOwn(that, k)) {
                             continue;
                         }
                         if (k !== key) {

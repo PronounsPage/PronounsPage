@@ -60,7 +60,7 @@ export default {
         return {
             pronouns: buildDict(function* () {
                 for (const name in that.t) {
-                    if (!that.t.hasOwnProperty(name)) {
+                    if (!Object.hasOwn(that.t, name)) {
                         continue;
                     }
                     yield [name, getPronoun(pronouns, name)];

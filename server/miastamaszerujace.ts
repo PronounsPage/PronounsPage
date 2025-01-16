@@ -5,7 +5,6 @@ import fs from 'fs';
 import * as Sentry from '@sentry/node';
 import { createEvents } from 'ics';
 import { JSDOM } from 'jsdom';
-import fetch from 'node-fetch';
 
 import { Day } from '../src/calendar/helpers.ts';
 import type { MiastamaszerujaceEvent } from '../src/calendar/helpers.ts';

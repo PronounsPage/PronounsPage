@@ -4,7 +4,6 @@
 import assert from 'assert';
 
 import { Router } from 'express';
-import fetch from 'node-fetch';
 
 import { handleErrorAsync } from '../../src/helpers.ts';
 import type { Database } from '../db.ts';

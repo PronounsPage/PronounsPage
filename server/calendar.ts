@@ -63,7 +63,7 @@ const dumpNameDays = async (): Promise<void> => {
     const current = buildCalendar(process.env.BASE_URL!).buildSummary();
     const changedYears = new Set();
     for (const day in current) {
-        if (!current.hasOwnProperty(day)) {
+        if (!Object.hasOwn(current, day)) {
             continue;
         }
         const year = day.substring(0, 4);

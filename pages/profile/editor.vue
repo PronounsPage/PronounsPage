@@ -77,7 +77,7 @@ const buildProfile = (
 ): ProfileFormData => {
     // card in this locale exists
     for (const locale in profiles) {
-        if (!profiles.hasOwnProperty(locale)) {
+        if (!Object.hasOwn(profiles, locale)) {
             continue;
         }
         if (locale === config.locale) {
@@ -111,7 +111,7 @@ const buildProfile = (
 
     // card in this locale doesn't exist yet, but we can copy some non-language-specific fields from another card
     for (const locale in profiles) {
-        if (!profiles.hasOwnProperty(locale)) {
+        if (!Object.hasOwn(profiles, locale)) {
             continue;
         }
         const profile = profiles[locale];

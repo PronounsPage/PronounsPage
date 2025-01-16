@@ -20,7 +20,7 @@ onMounted(() => {
 
     const supportedLocaleCodes = browserLocales
         .map((code) => code.includes('-') ? code.split('-')[0] : code)
-        .filter((code) => locales.hasOwnProperty(code));
+        .filter((code) => Object.hasOwn(locales, code));
 
     suggestedLocales.value = Object.fromEntries(
         Array.from(new Set(supportedLocaleCodes))
