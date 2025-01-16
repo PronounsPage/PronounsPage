@@ -1086,7 +1086,7 @@ export class NounDeclension {
         this.singular = {};
         this.plural = {};
         for (const k in endings) {
-            if (!endings.hasOwnProperty(k)) {
+            if (!Object.hasOwn(endings, k)) {
                 continue;
             }
             const value = endings[k] ? endings[k].split('/') : null;

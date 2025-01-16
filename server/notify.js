@@ -54,7 +54,7 @@ async function notify() {
     console.log('Entries awaiting moderation: ', count);
 
     for (const email in awaitingModerationGrouped) {
-        if (!awaitingModerationGrouped.hasOwnProperty(email)) {
+        if (!Object.hasOwn(awaitingModerationGrouped, email)) {
             continue;
         }
         const stats = awaitingModerationGrouped[email];

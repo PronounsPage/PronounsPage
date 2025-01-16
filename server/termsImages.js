@@ -12,14 +12,14 @@ import dbConnection from './db.ts';
         terms[term.locale][term.key] = term;
     }
     for (const locale in terms) {
-        if (!terms.hasOwnProperty(locale)) {
+        if (!Object.hasOwn(terms, locale)) {
             continue;
         }
         if (locale === 'pl') {
             continue;
         }
         for (const key in terms[locale]) {
-            if (!terms[locale].hasOwnProperty(key)) {
+            if (!Object.hasOwn(terms[locale], key)) {
                 continue;
             }
             const term = terms[locale][key];

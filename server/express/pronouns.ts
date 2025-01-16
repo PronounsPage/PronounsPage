@@ -1,7 +1,6 @@
 import assert from 'assert';
 
 import { Router } from 'express';
-import fetch from 'node-fetch';
 
 import type { PronounExamplesData } from '../../locale/data.ts';
 import { buildPronoun, buildPronounUsage, parsePronounGroups, parsePronouns } from '../../src/buildPronoun.ts';

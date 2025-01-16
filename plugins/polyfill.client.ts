@@ -8,7 +8,7 @@ export default defineNuxtPlugin(() => {
             },
         });
     }
-    if (!Object.prototype.hasOwnProperty.call(window, 'BroadcastChannel')) {
+    if (!Object.hasOwn(window, 'BroadcastChannel')) {
         Object.defineProperty(window, 'BroadcastChannel', {
             value: class {
                 postMessage() {}

@@ -91,7 +91,7 @@ export default (locale: string): Record<string, (Ad & { chance: number })[]> => 
         }
 
         for (const placeholder of ad.placeholders) {
-            if (!adsInternalPerPlaceholder.hasOwnProperty(placeholder)) {
+            if (!Object.hasOwn(adsInternalPerPlaceholder, placeholder)) {
                 adsInternalPerPlaceholder[placeholder] = [];
             }
             adsInternalPerPlaceholder[placeholder].push({ chance: 0.25, ...ad });

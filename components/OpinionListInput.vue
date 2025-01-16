@@ -95,7 +95,7 @@ export default {
             return this.validation && this.validation(val.value);
         },
         getIcon(opinion) {
-            if (opinions.hasOwnProperty(opinion)) {
+            if (Object.hasOwn(opinions, opinion)) {
                 return opinions[opinion].icon;
             }
             for (const op of this.customOpinions) {

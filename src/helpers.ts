@@ -110,7 +110,7 @@ export interface DictEntry<K extends string | number | symbol, V> {
 export const dictToList = <K extends string | number | symbol, V>(dict: Record<K, V>): DictEntry<K, V>[] => {
     const list = [];
     for (const key in dict) {
-        if (dict.hasOwnProperty(key)) {
+        if (Object.hasOwn(dict, key)) {
             list.push({ key, value: dict[key] });
         }
     }
@@ -381,7 +381,7 @@ export class ImmutableArray<T> extends Array<T> {
         const grouped: ImmutableArray<[string | number, ImmutableArray<T>]> = new ImmutableArray();
         for (const el of this) {
             const key = m(el);
-            if (!keys.hasOwnProperty(key)) {
+            if (!Object.hasOwn(keys, key)) {
                 keys[key] = grouped.length;
                 grouped.push([key, new ImmutableArray()]);
             }

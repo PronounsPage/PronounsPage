@@ -58,7 +58,7 @@ const hoursSummary = computed((): Record<string, number> => {
 const hoursSum = computed(() => {
     let sum = 0;
     for (const username in hoursSummary.value) {
-        if (!hoursSummary.value.hasOwnProperty(username) || timesheets.value[username].transfer === 'skip') {
+        if (!Object.hasOwn(hoursSummary.value, username) || timesheets.value[username].transfer === 'skip') {
             continue;
         }
         sum += hoursSummary.value[username];
