@@ -716,7 +716,7 @@ contact:
                 - 'deler hva du vil hjelpe med.'
             warning: >
                 Nett nå ser det ut til at vi har nok folk som hjelper til med engelsk og moderering,
-                so husk at vi kanskje ikke har so mye arbeid å gi deg, hvis det er det du ønsker å hjelpe til med.
+                så husk at vi kanskje ikke har så mye arbeid å gi deg, hvis det er det du ønsker å hjelpe til med.
                 Men vi kan fortsatt trenge deg på andre områder (teknisk arbeid, design, grafikk osv.) og andre språk
                 (inkludert de som allerede blir støtta, men som trenger f.eks. oversettelser av nye funksjoner).
     contribute:
@@ -1051,7 +1051,7 @@ profile:
     banner: >
         Du kan også bruke nettstedet vårt til å lage et kort, {/@example=sånn som dette},
         som inneholder navna dine, pronomen, pride-flagg, likte ord, osv.
-        So kan du lenke det til profilen din eller i e-post-signaturen.
+        Så kan du lenke det til profilen din eller i e-post-signaturen.
         Bare lag en konto {/konto=her}.
     bannerButton: 'Lag et kort'
     example: 'Se et @eksempel-kort'
