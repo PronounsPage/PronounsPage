@@ -106,7 +106,7 @@ const remove = async (entry: InclusiveEntry): Promise<void> => {
             @submit-clicked="form?.focus()"
         />
 
-        <Table ref="dictionarytable" :data="visibleEntries" :columns="3" :marked="(el) => !el.approved" fixed>
+        <Table ref="dictionarytable" :data="visibleEntries" :marked="(el) => !el.approved" fixed>
             <template #header>
                 <div class="bold text-nowrap">
                     <Icon v="comment-times" />

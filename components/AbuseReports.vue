@@ -1,5 +1,5 @@
 <template>
-    <Table :data="abuseReports" :columns="abuseReports.length && abuseReports[0].snapshot ? 5 : 4">
+    <Table :data="abuseReports">
         <template #header>
             <div class="bold text-nowrap">
                 Suspicious account

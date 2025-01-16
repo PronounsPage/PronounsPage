@@ -118,7 +118,6 @@ defineExpose({ loadNouns });
             ref="dictionarytable"
             :class="[config.nouns.nonbinary ? 'nouns-table-nonbinary' : '']"
             :data="visibleNouns"
-            :columns="3"
             :marked="(el) => !el.approved"
             fixed
         >

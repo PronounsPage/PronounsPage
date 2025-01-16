@@ -39,7 +39,7 @@ const templates = computed((): (MinimalNoun & { id: string })[] => {
 </script>
 
 <template>
-    <Table :data="templates" :columns="3" fixed>
+    <Table :data="templates" fixed>
         <template #header>
             <th v-for="gender in availableGenders(config)" :key="gender" class="text-nowrap">
                 <NounsGenderLabel :gender="gender" />

@@ -11,7 +11,6 @@ type VPage = {
 
 const props = withDefaults(defineProps<{
     data: T[];
-    columns: number;
     perPage?: number;
     marked?: (element: T) => boolean;
     fixed?: boolean;
