@@ -11,6 +11,10 @@ import { parsePronouns, parsePronounGroups } from './buildPronoun.ts';
 import { Example, NounTemplate, PronounLibrary, Person, NounDeclension } from './classes.ts';
 import { buildDict, buildList } from './helpers.ts';
 
+const getLocale = () => {
+    return useConfig().locale;
+};
+
 export const pronouns = parsePronouns(config, pronounsRaw);
 export const examples = buildList(function* () {
     for (const e of examplesRaw) {
@@ -56,3 +60,11 @@ export const abbreviations = buildDict(function* () {
         yield [a.abbreviation, a.meaning];
     }
 });
+
+export const loadNameCount = async () => {
+    try {
+        return (await import(`~/locale/${getLocale()}/names/nameCount.ts`)).default;
+    } catch (error) {
+        return {};
+    }
+};
