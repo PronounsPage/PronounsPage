@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { MinimalNoun } from '~/src/classes.ts';
 import { nounTemplates } from '~/src/data.ts';
-import { availableGenders, gendersWithNumerus } from '~/src/nouns.ts';
+import { gendersWithNumerus } from '~/src/nouns.ts';
 
 const props = withDefaults(defineProps<{
     templateBase?: string;
@@ -9,15 +9,6 @@ const props = withDefaults(defineProps<{
 }>(), {
     templateBase: '',
     filter: '',
-});
-
-const config = useConfig();
-
-const numerus = computed(() => {
-    if (config.nouns.plurals) {
-        return [false, true];
-    }
-    return [false];
 });
 
 const templates = computed((): (MinimalNoun & { id: string })[] => {
@@ -39,33 +30,11 @@ const templates = computed((): (MinimalNoun & { id: string })[] => {
 </script>
 
 <template>
-    <Table :data="templates" fixed>
-        <template #header>
-            <th v-for="gender in availableGenders(config)" :key="gender" class="text-nowrap">
-                <NounsGenderLabel :gender="gender" />
-            </th>
-            <th></th>
+    <NounsTable :nouns="templates">
+        <template #buttons="{ noun }">
+            <ul class="list-unstyled list-btn-concise">
+                <slot name="buttons" :template="noun"></slot>
+            </ul>
         </template>
-        <template #row="{ el: template }">
-            <td v-for="gender in availableGenders(config)" :key="gender">
-                <NounsItem
-                    v-for="plural in numerus"
-                    :key="plural ? 'plural' : 'singular'"
-                    :noun="template"
-                    :gender
-                    :plural
-                />
-            </td>
-            <td>
-                <ul class="list-unstyled list-btn-concise">
-                    <slot name="buttons" :template="template"></slot>
-                </ul>
-            </td>
-        </template>
-
-        <template #empty>
-            <Icon v="search" />
-            <T>nouns.empty</T>
-        </template>
-    </Table>
+    </NounsTable>
 </template>

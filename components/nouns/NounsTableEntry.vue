@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import type { Noun } from '~/src/classes.ts';
+import type { MinimalNoun, Noun } from '~/src/classes.ts';
 import { genders } from '~/src/nouns.ts';
 
 const props = defineProps<{
-    noun: Noun;
+    noun: Partial<Noun> & MinimalNoun;
     base?: Noun;
 }>();
 
@@ -44,7 +44,7 @@ const numerus = computed(() => {
             </small>
         </div>
     </template>
-    <div v-if="noun.sourcesData.length" style="grid-area: sources">
+    <div v-if="noun.sourcesData?.length" style="grid-area: sources">
         <p><strong><T>sources.referenced</T><T>quotation.colon</T></strong></p>
         <ul class="list-unstyled mb-0">
             <li v-for="source in noun.sourcesData" :key="source.id">

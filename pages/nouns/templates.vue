@@ -13,6 +13,8 @@ definePageMeta({
     },
 });
 
+const NounsNav = useLocaleComponent('nouns', 'NounsNav');
+
 const { $translator: translator } = useNuxtApp();
 useSimpleHead({
     title: translator.translate('nouns.headerLonger'),

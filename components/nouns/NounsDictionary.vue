@@ -1,12 +1,8 @@
 <script setup lang="ts">
-import type { ComponentExposed } from 'vue-component-type-helpers';
-
-import type Table from '~/components/Table.vue';
 import type NounsSubmitForm from '~/components/nouns/NounsSubmitForm.vue';
 import { Noun } from '~/src/classes.ts';
 import type { NounRaw } from '~/src/classes.ts';
 import { buildDict } from '~/src/helpers.ts';
-import { availableGenders } from '~/src/nouns.ts';
 
 const props = defineProps<{
     load?: boolean;
@@ -16,7 +12,7 @@ const { $translator: translator } = useNuxtApp();
 const config = useConfig();
 const filter = useFilterWithCategory();
 
-const dictionarytable = useTemplateRef<ComponentExposed<typeof Table>>('dictionarytable');
+const dictionarytable = useTemplateRef('dictionarytable');
 watch(filter, () => {
     if (dictionarytable.value) {
         dictionarytable.value.reset();
@@ -114,90 +110,71 @@ defineExpose({ loadNouns });
             @submit-clicked="form?.focus()"
         />
 
-        <Table
+        <NounsTable
             ref="dictionarytable"
             :class="[config.nouns.nonbinary ? 'nouns-table-nonbinary' : '']"
-            :data="visibleNouns"
+            :nouns="visibleNouns"
             :marked="(el) => !el.approved"
-            fixed
         >
-            <template #header>
-                <div v-for="gender in availableGenders(config)" :key="gender" class="d-none d-md-block bold">
-                    <NounsGenderLabel :gender="gender" />
-                </div>
-            </template>
-
-            <template #row="{ el: noun }">
-                <NounsDictionaryEntry
-                    :noun="noun"
-                    :base="noun.base && nouns[noun.base] ? nouns[noun.base] : undefined"
-                >
-                    <template #buttons>
-                        <ul class="d-flex flex-wrap flex-md-column list-unstyled list-btn-concise mb-0">
-                            <template v-if="$isGranted('nouns')">
-                                <li v-if="noun.author" class="small">
-                                    <nuxt-link
-                                        :to="`/@${noun.author}`"
-                                        class="btn btn-concise btn-outline-dark btn-sm m-1"
-                                    >
-                                        <Icon v="user" />
-                                        <span class="btn-label">
-                                            <T>crud.author</T><T>quotation.colon</T>
-                                            @{{ noun.author }}
-                                        </span>
-                                    </nuxt-link>
-                                </li>
-                                <li v-if="!noun.approved">
-                                    <button class="btn btn-concise btn-success btn-sm m-1" @click="approve(noun)">
-                                        <Icon v="check" />
-                                        <span class="btn-label"><T>crud.approve</T></span>
-                                    </button>
-                                </li>
-                                <li v-else @click="hide(noun)">
-                                    <button class="btn btn-concise btn-outline-secondary btn-sm m-1">
-                                        <Icon v="times" />
-                                        <span class="btn-label"><T>crud.hide</T></span>
-                                    </button>
-                                </li>
-                                <li>
-                                    <button class="btn btn-concise btn-outline-danger btn-sm m-1" @click="remove(noun)">
-                                        <Icon v="trash" />
-                                        <span class="btn-label"><T>crud.remove</T></span>
-                                    </button>
-                                </li>
-                            </template>
-                            <li>
-                                <button class="btn btn-concise btn-outline-primary btn-sm m-1" @click="edit(noun)">
-                                    <Icon v="pen" />
-                                    <span class="btn-label">
-                                        <T v-if="$isGranted('nouns')">crud.edit</T>
-                                        <T v-else>nouns.edit</T>
-                                    </span>
-                                </button>
-                            </li>
-                            <li>
-                                <a
-                                    :href="`/api/nouns/${noun.id}.png`"
-                                    target="_blank"
-                                    rel="noopener"
-                                    class="btn btn-concise btn-outline-primary btn-sm m-1"
-                                >
-                                    <Icon v="image" />
-                                    <span class="btn-label">
-                                        <T>nouns.image</T>
-                                    </span>
-                                </a>
-                            </li>
-                        </ul>
+            <template #buttons="{ noun }">
+                <ul class="d-flex flex-wrap flex-md-column list-unstyled list-btn-concise mb-0">
+                    <template v-if="$isGranted('nouns')">
+                        <li v-if="noun.author" class="small">
+                            <nuxt-link
+                                :to="`/@${noun.author}`"
+                                class="btn btn-concise btn-outline-dark btn-sm m-1"
+                            >
+                                <Icon v="user" />
+                                <span class="btn-label">
+                                    <T>crud.author</T><T>quotation.colon</T>
+                                    @{{ noun.author }}
+                                </span>
+                            </nuxt-link>
+                        </li>
+                        <li v-if="!noun.approved">
+                            <button class="btn btn-concise btn-success btn-sm m-1" @click="approve(noun)">
+                                <Icon v="check" />
+                                <span class="btn-label"><T>crud.approve</T></span>
+                            </button>
+                        </li>
+                        <li v-else @click="hide(noun)">
+                            <button class="btn btn-concise btn-outline-secondary btn-sm m-1">
+                                <Icon v="times" />
+                                <span class="btn-label"><T>crud.hide</T></span>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="btn btn-concise btn-outline-danger btn-sm m-1" @click="remove(noun)">
+                                <Icon v="trash" />
+                                <span class="btn-label"><T>crud.remove</T></span>
+                            </button>
+                        </li>
                     </template>
-                </NounsDictionaryEntry>
+                    <li>
+                        <button class="btn btn-concise btn-outline-primary btn-sm m-1" @click="edit(noun)">
+                            <Icon v="pen" />
+                            <span class="btn-label">
+                                <T v-if="$isGranted('nouns')">crud.edit</T>
+                                <T v-else>nouns.edit</T>
+                            </span>
+                        </button>
+                    </li>
+                    <li>
+                        <a
+                            :href="`/api/nouns/${noun.id}.png`"
+                            target="_blank"
+                            rel="noopener"
+                            class="btn btn-concise btn-outline-primary btn-sm m-1"
+                        >
+                            <Icon v="image" />
+                            <span class="btn-label">
+                                <T>nouns.image</T>
+                            </span>
+                        </a>
+                    </li>
+                </ul>
             </template>
-
-            <template #empty>
-                <Icon v="search" />
-                <T>nouns.empty</T>
-            </template>
-        </Table>
+        </NounsTable>
 
         <AdPlaceholder :phkey="['content-1', 'content-mobile-1']" />
 
@@ -208,42 +185,3 @@ defineExpose({ loadNouns });
         </template>
     </Loading>
 </template>
-
-<style scoped lang="scss">
-    @import "assets/variables";
-
-    :deep(.row-header) {
-        grid-template-columns: 1fr 1fr 1fr 3em;
-
-        .nouns-table-nonbinary & {
-            grid-template-columns: 1fr 1fr 1fr 1fr 3em;
-        }
-    }
-
-    :deep(.row-content) {
-        grid:
-            "mascLabel masc mascPl"
-            "femLabel fem femPl"
-            "neutrLabel neutr neutrPl"
-            "nbLabel nb nbPl"
-            "sources sources sources"
-            "buttons buttons buttons"
-            / auto 1fr 1fr;
-
-        @include media-breakpoint-up('md', $grid-breakpoints) {
-            grid:
-                "masc fem neutr buttons"
-                "mascPl femPl neutrPl buttons"
-                "sources sources sources buttons"
-                / 1fr 1fr 1fr 3em;
-
-            .nouns-table-nonbinary & {
-                grid:
-                  "masc fem neutr nb buttons"
-                  "mascPl femPl neutrPl nbPl buttons"
-                  "sources sources sources sources buttons"
-                  / 1fr 1fr 1fr 1fr 3em;
-            }
-        }
-    }
-</style>
