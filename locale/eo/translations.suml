@@ -80,7 +80,7 @@ pronouns:
         button: 'Generi ligilon kun nomo aŭ inicialo'
         base: 'Nomo aŭ inicialo'
         description: >
-            Iuj homoj preferas uzi neniujn ajn pronomojn, anstataŭe esti priparolataj per nomo, inicialoj,
+            Iuj homoj preferas uzi neniujn ajn pronomojn, sed anstataŭe esti priparolataj per nomo, inicialoj,
             pronom-evitado, pasivaj formoj kaj restrukturigitaj frazoj. Vidu (angle):
             {https://web.archive.org/web/20211214214513/https://twitter.com/lypomania/status/1290274971642544128=Gvidilo
             de lypomania},
@@ -810,7 +810,7 @@ footer:
     using: >
         La retejo uzas {https://www.gradientmagic.com/=gradientmagic.com} kaj
         {https://fonts.google.com/noto/specimen/Noto+Color+Emoji=Noto Color Emoji}
-    links: 'Kontakti, sociretejoj'
+    links: 'Kontakto, sociretejoj'
     legal: 'Leĝaĵoj'
     financial: 'Financa travidebleco'
     technical: 'Teknikaĵoj'
