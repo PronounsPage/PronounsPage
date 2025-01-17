@@ -998,6 +998,12 @@ crud:
         invalidLink: 'Неправильний формат посилання'
     alt: 'Альтернативний текст'
 
+search:
+    header: 'Пошук'
+    tooShort: 'Почніть пошук, ввівши щонайменше три символи'
+    tooLong: 'Пошуковий запит не може бути більше 256 символів'
+    noResults: 'Не знайдено результатів для “%query%”'
+
 footer:
     license: >
         {https://gitlab.com/PronounsPage/PronounsPage=Вихідний код} та вміст ліцензовані {/license=OQL}.
