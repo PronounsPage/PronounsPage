@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import cases from '~/data/nouns/cases.js';
 import type { NounDeclension } from '~/src/classes.ts';
-import { nounDeclensionTemplates } from '~/src/data.ts';
+import { nounDeclensionTemplates, loadNounCases } from '~/src/data.ts';
 
 const props = withDefaults(defineProps<{
     word: string;
@@ -14,6 +13,8 @@ const props = withDefaults(defineProps<{
 }>(), {
     plural: false,
 });
+
+const cases = await loadNounCases();
 
 const visible = ref(props.open);
 
@@ -67,7 +68,7 @@ const findTemplate = (): NounDeclension | null => {
                 >
                     <strong>
                         {{ caseName }}
-                        <small v-if="!condense">({{ (cases as Record<string, string>)[caseName] }})</small>
+                        <small v-if="!condense">({{ cases[caseName] }})</small>
                     </strong>
                     {{ declined.join(' / ') }}
                 </li>

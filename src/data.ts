@@ -38,6 +38,14 @@ export const nounTemplates = buildList(function* () {
 });
 export const pronounGroups = parsePronounGroups(pronounGroupsRaw);
 
+export const loadNounCases = async () => {
+    try {
+        return (await import(`~/locale/${getLocale()}/nouns/cases.ts`)).default;
+    } catch (error) {
+        return {};
+    }
+};
+
 export const pronounLibrary = new PronounLibrary(config, pronounGroups, pronouns);
 export const people = buildList(function* () {
     for (const p of peopleRaw) {
