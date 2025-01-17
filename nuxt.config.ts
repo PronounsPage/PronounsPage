@@ -88,6 +88,7 @@ export default defineNuxtConfig({
     },
     runtimeConfig: {
         public: {
+            locale: '_',
             env: process.env.ENV,
             baseUrl: process.env.BASE_URL,
             homeUrl: process.env.HOME_URL || 'https://pronouns.page',

@@ -90,11 +90,11 @@ function toBeValidPath(this: MatcherState, actual: string, paths: RegExp[], key:
     }
 }
 
-const { useConfigMock } = vi.hoisted(() => ({
-    useConfigMock: vi.fn().mockImplementation(() => null),
+const { loadConfigMock } = vi.hoisted(() => ({
+    loadConfigMock: vi.fn().mockImplementation(async () => null),
 }));
 
-mockNuxtImport('useConfig', () => useConfigMock);
+mockNuxtImport('loadConfig', () => loadConfigMock);
 
 const pathRegex = /\{(\/[^}]+?)(?:#[^}]+)?=[^}]+\}/g;
 
@@ -104,7 +104,7 @@ describe.each(allLocales)('translations for $code', ({ code, published }) => {
 
     beforeAll(() => {
         // for router.options.ts
-        useConfigMock.mockImplementation(() => config);
+        loadConfigMock.mockImplementation(async () => config);
         // for pages:extend hook in nuxt.config.ts
         vi.doMock('../../server/loader.ts', () => {
             return {
@@ -132,7 +132,7 @@ describe.each(allLocales)('translations for $code', ({ code, published }) => {
         vi.resetModules();
         const { default: extendPages } = await import('../../hooks/pages-extend.ts');
 
-        const baseRoutes = routerOptions.routes!(global.originalRoutes) as RouteRecordRaw[];
+        const baseRoutes = await routerOptions.routes!(global.originalRoutes) as RouteRecordRaw[];
         const extendedRoutes: NuxtPage[] = [];
 
         extendPages(config)(extendedRoutes);

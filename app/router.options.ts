@@ -1,13 +1,17 @@
 import type { RouterOptions } from '@nuxt/schema';
 
+import loadConfig from '~/utils/loadConfig.ts';
+
 const routerOptions: RouterOptions = {
-    routes: (routes) => {
+    routes: async (routes) => {
         if (process.env.TEST) {
             // workaround as there is no way to retrieve the original page routes
             // which get overridden in the nuxt test environment by this router options
             global.originalRoutes = routes;
         }
-        const config = useConfig();
+        // must use loadConfig() instead of useConfig() because routes are resolved
+        // before user plugins with enforce: pre are run
+        const config = await loadConfig();
         return routes.flatMap((route) => {
             if (route.meta?.translatedPaths) {
                 const translatedPaths = route.meta.translatedPaths(config);
