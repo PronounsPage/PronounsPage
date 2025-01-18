@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type NounsSubmitForm from '~/components/nouns/NounsSubmitForm.vue';
 import { Noun } from '~/src/classes.ts';
-import type { NounRaw } from '~/src/classes.ts';
+import type { NounRaw, Filter } from '~/src/classes.ts';
 import { buildDict } from '~/src/helpers.ts';
 
 const props = defineProps<{
@@ -67,6 +67,14 @@ const visibleNouns = computed(() => {
     return Object.values(nouns.value).filter((n) => n.matches(filter.value));
 });
 
+const moderationFilters = computed((): Filter['moderation'][] => {
+    const categories: Filter['moderation'][] = ['unapproved'];
+    if (config.nouns.categories && config.nouns.categories.length > 0) {
+        categories.push('no category');
+    }
+    return categories;
+});
+
 const dialogue = useDialogue();
 const edit = (noun: Noun): void => {
     form.value?.edit(noun);
@@ -98,7 +106,7 @@ defineExpose({ loadNouns });
         <ModerationSection
             v-model="filter.moderation"
             kind="nouns"
-            :moderation-filters="['unapproved', 'no category']"
+            :moderation-filters
             :entries="Object.values(nouns)"
         />
 
