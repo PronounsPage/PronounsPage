@@ -134,6 +134,7 @@ contact:
                 - 'sina pana e toki tawa ale lon lipu ante seme?'
                 - 'sina pali ala pali sama ni lon tenpo pini: sina utala tawa pona kulupu?'
                 - 'sina wile pana e pali seme?'
+        upcoming: 'toki ante (ona la pali lipu li pini ala)'
     contribute:
         header: 'o pana e pali'
         intro: >
@@ -214,6 +215,11 @@ user:
     mfa:
         header: 'ilo ante sina la mi ken sona e ni: sina sina a.'
         enable: 'o pana e ilo ante sina'
+        recovery:
+            header: 'nanpa awen'
+    modMessage:
+        subject: 'toki tan lawa lipu'
+        intro: 'toki! lawa lipu li pana e toki ni tawa sina:'
     qr:
         header: 'sitelen QR'
     accountSwitch:
@@ -231,7 +237,7 @@ profile:
     description: 'toki pi ijo sina'
     names: 'nimi'
     pronunciation:
-        ipa: 'kalama nimi pi nasin IPA'
+        ipa: 'nasin kalama kepeken nasin sitelen Apije'
     words: 'nimi ante'
     birthday: 'tenpo suno pi sike sin'
     birthdayInfo: 'mi pana ala e ni tawa lipu sina. mi nanpa e mute pi tenpo sike sina li pana e ni taso.'
