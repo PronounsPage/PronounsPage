@@ -309,7 +309,6 @@ interface PronunciationConfig {
      * whether to treat letter graphemes as phonemes. useful when the configured locale has no matching voice
      */
     ipa?: boolean;
-    provider?: boolean;
     voices: Record<string, PronunciationVoiceConfig>;
 }
 /**
@@ -325,9 +324,13 @@ export interface PronunciationVoiceConfig {
      */
     voice: VoiceId;
     /**
-     * voice engine
+     * voice engine (default: 'standard')
      */
-    engine: Engine;
+    engine?: Engine;
+    /**
+     * text-to-speech provider (default: 'aws_polly')
+     */
+    provider?: 'aws_polly' | 'narakeet';
 }
 
 interface SourcesConfig {

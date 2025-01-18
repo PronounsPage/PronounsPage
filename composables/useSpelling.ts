@@ -15,6 +15,7 @@ declare global {
 }
 
 // TODO move to a separate file
+/* eslint-disable */
 const HBS_LATIN_TO_CYRILLIC: Record<string, string> = {
     'A':    'А',
     'a':    'а',
@@ -76,7 +77,8 @@ const HBS_LATIN_TO_CYRILLIC: Record<string, string> = {
     'z':    'з',
     'Ž':    'Ж',
     'ž':    'ж',
-}
+};
+/* eslint-enable */
 
 const hbsLatinToCyrillic = (str: string): string => {
     let result = '';
@@ -104,7 +106,7 @@ const hbsLatinToCyrillic = (str: string): string => {
     }
 
     return result;
-}
+};
 
 export default () => {
     const config = useConfig();

@@ -3,10 +3,10 @@ import { S3, NoSuchKey } from '@aws-sdk/client-s3';
 import type { NodeJsClient } from '@smithy/types';
 import { Router } from 'express';
 import { Base64 } from 'js-base64';
-import sha1 from 'sha1';
-import type { PronunciationVoiceConfig } from '../../locale/config.ts';
 import fetch from 'node-fetch';
+import sha1 from 'sha1';
 
+import type { PronunciationVoiceConfig } from '../../locale/config.ts';
 import { convertPronunciationStringToSsml, handleErrorAsync } from '../../src/helpers.ts';
 import { awsConfig, awsParams } from '../aws.ts';
 
@@ -32,7 +32,7 @@ const providers: Record<ProviderKey, Provider> = {
                 OutputFormat: 'mp3',
                 LanguageCode: voice.language,
                 VoiceId: voice.voice,
-                Engine: voice.engine,
+                Engine: voice.engine || 'standard',
             });
 
             return [
@@ -46,16 +46,16 @@ const providers: Record<ProviderKey, Provider> = {
             return text; // FIXME
         },
         async generate(textTokenised: string, voice: PronunciationVoiceConfig): Promise<any> { // TODO Promise<[Uint8Array<ArrayBufferLike, string]> {
-            const url = `https://api.narakeet.com/text-to-speech/m4a?voice=${voice.voice}`
+            const url = `https://api.narakeet.com/text-to-speech/m4a?voice=${voice.voice}`;
 
             const response = await fetch(url, {
                 method: 'POST',
                 headers: {
                     'accept': 'application/octet-stream',
                     'x-api-key': 'TyzuXHL2hKaEq8xnwG9UY5sCwjeLbCZ06SvR0ZdO', // FIXME
-                    'content-type': 'text/plain'
+                    'content-type': 'text/plain',
                 },
-                body: textTokenised
+                body: textTokenised,
             });
 
             if (!response.ok) {
@@ -66,9 +66,9 @@ const providers: Record<ProviderKey, Provider> = {
                 Buffer.from(await response.arrayBuffer()),
                 response.headers.get('content-type'),
             ];
-        }
-    }
-}
+        },
+    },
+};
 
 router.get('/pronounce/:voice/:pronunciation', handleErrorAsync(async (req, res) => {
     const text = Base64.decode(req.params.pronunciation);
@@ -84,7 +84,7 @@ router.get('/pronounce/:voice/:pronunciation', handleErrorAsync(async (req, res)
 
     const s3 = new S3(awsConfig) as NodeJsClient<S3>;
 
-    const provider = providers[(global.config.pronunciation?.provider || 'aws_polly') as ProviderKey];    // TODO type
+    const provider = providers[(global.config.pronunciation?.provider || 'aws_polly') as ProviderKey]; // TODO type
     const tokenised = provider.tokenised(text);
     const key = `pronunciation/${global.config.locale}-${req.params.voice}/${sha1(tokenised)}.mp3`;
 

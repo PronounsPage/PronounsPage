@@ -88,18 +88,19 @@ pronouns:
 
 pronunciation:
     enabled: true
-    provider: 'narakeet'
-    # TODO set provider on voice level?
     voices:
         BOS:
             language: 'bos'
             voice: 'suada'
+            provider: 'narakeet'
         HRV:
             language: 'hrv'
             voice: 'jasna'
+            provider: 'narakeet'
         SRP:
             language: 'srp'
             voice: 'milica-latin'
+            provider: 'narakeet'
 
 sources:
     enabled: true
@@ -118,7 +119,7 @@ nouns:
     declension: false
     submit: true
     templates:
-        enabled: true
+        enabled: false
 
 community:
     route: 'terminology'
