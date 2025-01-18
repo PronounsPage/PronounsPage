@@ -4,19 +4,23 @@ import { useNuxtApp } from 'nuxt/app';
 import LinkedText from '~/components/LinkedText.vue';
 import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
-import GrammarTables from '~/data/pronouns/GrammarTables.vue';
 import { buildPronoun } from '~/src/buildPronoun.ts';
 import { ExampleCategory, SourceLibrary } from '~/src/classes.ts';
-import { examples, pronouns, pronounLibrary } from '~/src/data.ts';
+import { loadPronounExamples, loadPronounLibrary } from '~/src/data.ts';
 
 definePageMeta({
     name: 'all',
     path: '/:path(.*)',
 });
 
+const GrammarTables = useLocaleComponent('pronouns', 'GrammarTables');
+
 const { $translator: translator } = useNuxtApp();
 const route = useRoute();
 const config = useConfig();
+
+const [pronounLibrary, examples] = await Promise.all([loadPronounLibrary(config), loadPronounExamples()]);
+const pronouns = pronounLibrary.pronouns;
 
 const key = computed(() => {
     let url = route.path;

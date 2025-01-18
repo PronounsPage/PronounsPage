@@ -2,8 +2,7 @@ import { useRuntimeConfig } from 'nuxt/app';
 import { computed } from 'vue';
 
 import { buildPronoun, buildPronounUsage } from '../src/buildPronoun.ts';
-import type { Pronoun, PronounUsage } from '../src/classes.ts';
-import { pronounLibrary, pronouns } from '../src/data.ts';
+import type { Pronoun, PronounLibrary, PronounUsage } from '../src/classes.ts';
 import opinions from '../src/opinions.ts';
 import type { Profile } from '../src/profile.ts';
 import type { Translator } from '../src/translator';
@@ -15,9 +14,14 @@ export interface PronounOpinion extends PronounUsage {
     opinion: string;
 }
 
-export default (profile: Ref<Partial<Pick<Profile, 'pronouns'>> | null>, translator: Translator) => {
+export default (
+    pronounLibrary: PronounLibrary,
+    profile: Ref<Partial<Pick<Profile, 'pronouns'>> | null>,
+    translator: Translator,
+) => {
     const runtimeConfig = useRuntimeConfig();
     const config = useConfig();
+    const pronouns = pronounLibrary.pronouns;
     const pronounOpinions = computed((): PronounOpinion[] => {
         if (!profile.value) {
             return [];

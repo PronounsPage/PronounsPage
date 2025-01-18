@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Source } from '~/src/classes.ts';
-import { pronounLibrary } from '~/src/data.ts';
+import { loadPronounLibrary } from '~/src/data.ts';
 import { changeSourceInjectionKey } from '~/src/injectionKeys.ts';
 
 defineProps<{
@@ -8,6 +8,8 @@ defineProps<{
 }>();
 
 const config = useConfig();
+
+const pronounLibrary = await loadPronounLibrary(config);
 
 const versionsShown = ref(false);
 const showSpoiler = ref(false);

@@ -6,6 +6,7 @@ import useMainPronoun from '~/composables/useMainPronoun.ts';
 import useSpelling from '~/composables/useSpelling.ts';
 import { buildCalendar } from '~/src/calendar/calendar.ts';
 import type { TermsEntryRaw } from '~/src/classes.ts';
+import { loadPronounLibrary } from '~/src/data.ts';
 import { buildFlags } from '~/src/flags.ts';
 import { buildImageUrl } from '~/src/helpers.ts';
 import type { Profile, UserWithProfiles } from '~/src/profile.ts';
@@ -25,7 +26,9 @@ const { convertName } = useSpelling();
 const config = useConfig();
 const runtimeConfig = useRuntimeConfig();
 
-const { mainPronoun, pronounOpinions } = useMainPronoun(toRef(props, 'profile'), translator);
+const pronounLibrary = await loadPronounLibrary(config);
+
+const { mainPronoun, pronounOpinions } = useMainPronoun(pronounLibrary, toRef(props, 'profile'), translator);
 
 const normaliseUrl = (url: string): string | null => {
     try {

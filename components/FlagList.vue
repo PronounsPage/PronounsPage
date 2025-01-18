@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { buildPronoun } from '~/src/buildPronoun.ts';
 import type { Pronoun } from '~/src/classes.ts';
-import { pronouns } from '~/src/data.ts';
+import { loadPronouns } from '~/src/data.ts';
 import { buildFlags } from '~/src/flags.ts';
 import type { Flag } from '~/src/flags.ts';
 
@@ -13,6 +13,8 @@ const modelValue = defineModel<string[]>({ required: true });
 
 const config = useConfig();
 const { $translator: translator, $translateForPronoun: translateForPronoun } = useNuxtApp();
+
+const pronouns = await loadPronouns(config);
 
 const pronoun = computed(() => {
     if (props.mainPronoun) {

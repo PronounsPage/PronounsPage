@@ -2,7 +2,7 @@
 import type SourceSubmitForm from '~/components/SourceSubmitForm.vue';
 import { Source, SourceLibrary } from '~/src/classes.ts';
 import type { SourceRaw } from '~/src/classes.ts';
-import { pronouns, pronounLibrary } from '~/src/data.ts';
+import { loadPronounLibrary } from '~/src/data.ts';
 import { changeSourceInjectionKey } from '~/src/injectionKeys.ts';
 
 definePageMeta({
@@ -11,6 +11,10 @@ definePageMeta({
 
 const { $translator: translator } = useNuxtApp();
 const config = useConfig();
+
+const pronounLibrary = await loadPronounLibrary(config);
+const pronouns = pronounLibrary.pronouns;
+
 useSimpleHead({
     title: translator.translate('sources.headerLonger'),
     description: translator.translate('sources.subheader'),

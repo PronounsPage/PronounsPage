@@ -2,7 +2,7 @@
 import { buildAnyPronounsList, normaliseKey } from '~/src/buildPronoun.ts';
 import { ExampleCategory } from '~/src/classes.ts';
 import type { Pronoun, MergedPronounGroup } from '~/src/classes.ts';
-import { examples, pronouns, pronounLibrary } from '~/src/data.ts';
+import { loadPronounExamples, loadPronounLibrary } from '~/src/data.ts';
 
 definePageMeta({
     translatedPaths: (config) => {
@@ -24,6 +24,9 @@ const { $translator: translator } = useNuxtApp();
 const route = useRoute();
 const config = useConfig();
 const groupKey = route.params.group as string;
+
+const [pronounLibrary, examples] = await Promise.all([loadPronounLibrary(config), loadPronounExamples()]);
+const pronouns = pronounLibrary.pronouns;
 
 let pronounGroups: MergedPronounGroup['groups'] = [];
 let short = translator.translate('pronouns.any.short');
