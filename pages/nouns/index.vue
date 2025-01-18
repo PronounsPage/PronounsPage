@@ -4,13 +4,13 @@ import { useNuxtApp } from 'nuxt/app';
 import type NounsDictionary from '~/components/nouns/NounsDictionary.vue';
 import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
-import NounsExtra from '~/data/nouns/NounsExtra.vue';
 
 definePageMeta({
     translatedPaths: (config) => translatedPathByConfigModule(config.nouns),
 });
 
 const NounsNav = useLocaleComponent('nouns', 'NounsNav');
+const NounsExtra = useLocaleComponent('nouns', 'NounsExtra');
 
 const { $translator: translator } = useNuxtApp();
 useSimpleHead({
