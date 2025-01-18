@@ -5,6 +5,7 @@ import { buildDict, buildList, capitalise, escapeControlSymbols, escapePronuncia
 import type { Translator } from './translator.ts';
 
 import type { NounTemplatesData } from '~/locale/data.ts';
+import { gendersWithNumerus } from '~/src/nouns.ts';
 
 export class ExamplePart {
     variable: boolean;
@@ -935,9 +936,11 @@ export interface NounRaw {
     masc: string;
     fem: string;
     neutr: string;
+    nb?: string;
     mascPl: string;
     femPl: string;
     neutrPl: string;
+    nbPl?: string;
     categories?: string | null;
     sources?: string | null;
     sourcesData?: SourceRaw[];
@@ -947,17 +950,16 @@ export interface NounRaw {
     declension?: NounDeclension | null;
 }
 
-export const genders = ['masc', 'fem', 'neutr'] as const;
-export const gendersWithNumerus = ['masc', 'fem', 'neutr', 'mascPl', 'femPl', 'neutrPl'] as const;
-
 export class Noun implements Entry {
     id: string;
     masc: string[];
     fem: string[];
     neutr: string[];
+    nb: string[];
     mascPl: string[];
     femPl: string[];
     neutrPl: string[];
+    nbPl: string[];
     categories: string[];
     sources: string[];
     sourcesData: Source[];
@@ -967,16 +969,19 @@ export class Noun implements Entry {
     declension: NounDeclension | null;
 
     constructor(config: Config, {
-        id, masc, fem, neutr, mascPl, femPl, neutrPl, categories = null, sources = null, sourcesData = [],
+        id, masc, fem, neutr, nb = '', mascPl, femPl, neutrPl, nbPl = '',
+        categories = null, sources = null, sourcesData = [],
         approved = true, base_id = null, author = null, declension = null,
     }: NounRaw) {
         this.id = id;
         this.masc = masc ? masc.split('|') : [];
         this.fem = fem ? fem.split('|') : [];
         this.neutr = neutr ? neutr.split('|') : [];
+        this.nb = nb ? nb.split('|') : [];
         this.mascPl = mascPl ? mascPl.split('|') : [];
         this.femPl = femPl ? femPl.split('|') : [];
         this.neutrPl = neutrPl ? neutrPl.split('|') : [];
+        this.nbPl = nbPl ? nbPl.split('|') : [];
         this.categories = categories?.split('|') ?? [];
         this.sources = sources ? sources.split(',') : [];
         this.sourcesData = sourcesData.filter((s) => !!s).map((s) => new Source(config, s));
@@ -1032,17 +1037,21 @@ export class NounTemplate {
     masc: string[];
     fem: string[];
     neutr: string[];
+    nb: string[];
     mascPl: string[];
     femPl: string[];
     neutrPl: string[];
+    nbPl: string[];
 
-    constructor(masc: string[], fem: string[], neutr: string[], mascPl: string[], femPl: string[], neutrPl: string[]) {
+    constructor(masc: string[], fem: string[], neutr: string[], nb: string[], mascPl: string[], femPl: string[], neutrPl: string[], nbPl: string[]) {
         this.masc = masc;
         this.fem = fem;
         this.neutr = neutr;
+        this.nb = nb;
         this.mascPl = mascPl;
         this.femPl = femPl;
         this.neutrPl = neutrPl;
+        this.nbPl = nbPl;
     }
 
     static from(data: NounTemplatesData): NounTemplate {
@@ -1050,9 +1059,11 @@ export class NounTemplate {
             data.masc?.split('/') ?? [],
             data.fem?.split('/') ?? [],
             data.neutr?.split('/') ?? [],
+            data.nb?.split('/') ?? [],
             data.mascPl?.split('/') ?? [],
             data.femPl?.split('/') ?? [],
             data.neutrPl?.split('/') ?? [],
+            data.nbPl?.split('/') ?? [],
         );
     }
 
@@ -1061,9 +1072,11 @@ export class NounTemplate {
             masc: this.masc.map((e) => e.replace('-', stem)),
             fem: this.fem.map((e) => e.replace('-', stem)),
             neutr: this.neutr.map((e) => e.replace('-', stem)),
+            nb: this.nb.map((e) => e.replace('-', stem)),
             mascPl: this.mascPl.map((e) => e.replace('-', stem)),
             femPl: this.femPl.map((e) => e.replace('-', stem)),
             neutrPl: this.neutrPl.map((e) => e.replace('-', stem)),
+            nbPl: this.nbPl.map((e) => e.replace('-', stem)),
             categories: [],
             sources: [],
             base: null,

@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import type { genders, MinimalNoun } from '~/src/classes.ts';
+import type { MinimalNoun } from '~/src/classes.ts';
+import type { Gender } from '~/src/nouns.ts';
 
 defineProps<{
     noun: MinimalNoun;
-    gender: typeof genders[number];
+    gender: Gender;
     plural?: boolean;
 }>();
 

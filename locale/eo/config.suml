@@ -100,6 +100,7 @@ nouns:
     enabled: true
     route: 'substantivoj'
     collapsable: false
+    nonbinary: true
     plurals: false
     pluralsRequired: false
     categories: []

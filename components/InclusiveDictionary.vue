@@ -106,7 +106,7 @@ const remove = async (entry: InclusiveEntry): Promise<void> => {
             @submit-clicked="form?.focus()"
         />
 
-        <Table ref="dictionarytable" :data="visibleEntries" :columns="3" :marked="(el) => !el.approved" fixed>
+        <Table ref="dictionarytable" :data="visibleEntries" :marked="(el) => !el.approved" fixed>
             <template #header>
                 <div class="bold text-nowrap">
                     <Icon v="comment-times" />
@@ -367,30 +367,6 @@ const remove = async (entry: InclusiveEntry): Promise<void> => {
                 "clarification clarification because buttons"
                 "categories categories because buttons" 1fr
                 / 1fr 1fr 2.5fr 3em;
-        }
-    }
-
-    .btn-concise {
-        white-space: nowrap;
-    }
-    @include media-breakpoint-up('md', $grid-breakpoints) {
-        .list-btn-concise {
-            min-width: 3rem;
-
-            li {
-                height: 2.5rem;
-            }
-        }
-        .btn-concise {
-            position: absolute;
-
-            .btn-label {
-                display: none;
-            }
-
-            &:hover .btn-label {
-                display: inline;
-            }
         }
     }
 </style>
