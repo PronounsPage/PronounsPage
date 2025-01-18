@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { MinimalNoun } from '~/src/classes.ts';
-import { nounTemplates } from '~/src/data.ts';
+import { loadNounTemplates } from '~/src/data.ts';
 import { availableGenders, gendersWithNumerus } from '~/src/nouns.ts';
 
 const props = withDefaults(defineProps<{
@@ -12,6 +12,8 @@ const props = withDefaults(defineProps<{
 });
 
 const config = useConfig();
+
+const nounTemplates = await loadNounTemplates();
 
 const templates = computed((): (MinimalNoun & { id: string })[] => {
     return nounTemplates.filter((template) => {

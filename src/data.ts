@@ -1,6 +1,3 @@
-import abbreviationsRaw from '../data/nouns/abbr.tsv';
-import nounDeclensionTemplatesRaw from '../data/nouns/nounDeclension.tsv';
-import nounTemplatesRaw from '../data/nouns/nounTemplates.tsv';
 import peopleRaw from '../data/people/people.tsv';
 
 import { parsePronouns, parsePronounGroups } from './buildPronoun.ts';
@@ -46,11 +43,32 @@ export const loadPronounLibrary = async (config: Config) => {
     return new PronounLibrary(config, pronounGroups, pronouns);
 };
 
-export const nounTemplates = buildList(function* () {
-    for (const t of nounTemplatesRaw) {
-        yield NounTemplate.from(t);
-    }
-});
+export const loadNounTemplates = async () => {
+    const nounTemplatesRaw = (await import(`~/locale/${getLocale()}/nouns/nounTemplates.tsv`)).default;
+    return buildList(function* () {
+        for (const t of nounTemplatesRaw) {
+            yield NounTemplate.from(t);
+        }
+    });
+};
+
+export const loadNounDeclensionTemplates = async () => {
+    const nounDeclensionTemplatesRaw = (await import(`~/locale/${getLocale()}/nouns/nounDeclension.tsv`)).default;
+    return buildList(function* () {
+        for (const d of nounDeclensionTemplatesRaw) {
+            yield new NounDeclension(d);
+        }
+    });
+};
+
+export const loadNounAbbreviations = async () => {
+    const abbreviationsRaw = (await import(`~/locale/${getLocale()}/nouns/abbr.tsv`)).default;
+    return buildDict(function* () {
+        for (const a of abbreviationsRaw) {
+            yield [a.abbreviation, a.meaning];
+        }
+    });
+};
 
 export const loadNounCases = async () => {
     try {
@@ -68,17 +86,6 @@ export const people = buildList(function* () {
             p.pronouns.split(','),
             p.sources ? p.sources.split(',') : [],
         );
-    }
-});
-export const nounDeclensionTemplates = buildList(function* () {
-    for (const d of nounDeclensionTemplatesRaw) {
-        yield new NounDeclension(d);
-    }
-});
-
-export const abbreviations = buildDict(function* () {
-    for (const a of abbreviationsRaw) {
-        yield [a.abbreviation, a.meaning];
     }
 });
 

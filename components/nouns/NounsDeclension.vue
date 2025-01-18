@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { NounDeclension } from '~/src/classes.ts';
-import { nounDeclensionTemplates, loadNounCases } from '~/src/data.ts';
+import { loadNounDeclensionTemplates, loadNounCases } from '~/src/data.ts';
 
 const props = withDefaults(defineProps<{
     word: string;
@@ -14,7 +14,7 @@ const props = withDefaults(defineProps<{
     plural: false,
 });
 
-const cases = await loadNounCases();
+const [nounDeclensionTemplates, cases] = await Promise.all([loadNounDeclensionTemplates(), loadNounCases()]);
 
 const visible = ref(props.open);
 

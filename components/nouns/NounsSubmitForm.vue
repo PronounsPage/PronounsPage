@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Config } from '~/locale/config.ts';
 import type { Noun, MinimalNoun } from '~/src/classes.ts';
-import { abbreviations } from '~/src/data.ts';
+import { loadNounAbbreviations } from '~/src/data.ts';
 import { availableGenders } from '~/src/nouns.ts';
 import type { Gender } from '~/src/nouns.ts';
 
@@ -96,6 +96,7 @@ const focus = (editable = true): void => {
 
 defineExpose({ edit, focus });
 
+const abbreviations = await loadNounAbbreviations();
 const { data: sourcesKeys } = await useFetch('/api/sources/keys', { lazy: true, default: () => [] });
 </script>
 

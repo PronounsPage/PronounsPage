@@ -7,11 +7,17 @@
 <script lang="ts">
 import { defineComponent } from 'vue';
 
-import { abbreviations } from '../src/data.ts';
+import { loadNounAbbreviations } from '~/src/data.ts';
 
 export default defineComponent({
     props: {
         v: { required: true, type: String },
+    },
+    async setup() {
+        const abbreviations = await loadNounAbbreviations();
+        return {
+            abbreviations,
+        };
     },
     computed: {
         dissectedWord(): { abbrs: Record<string, string | null>; word: string } {
@@ -20,7 +26,7 @@ export default defineComponent({
             let m = null;
             while ((m = word.match(/^(\w+\.?) /)) !== null) {
                 const abbr = m[1];
-                abbrs[abbr] = abbreviations[abbr] || null;
+                abbrs[abbr] = this.abbreviations[abbr] || null;
                 word = word.substring(abbr.length + 1).trim();
             }
 
