@@ -372,10 +372,17 @@ interface PronunciationConfig {
     ipa?: boolean;
     voices: Record<string, PronunciationVoiceConfig>;
 }
+
+export type PronunciationVoiceConfig = AwsPollyPronunciationVoiceConfig | NarakeetPronunciationVoiceConfig;
+
 /**
  * @see https://docs.aws.amazon.com/polly/latest/dg/voicelist.html
  */
-interface PronunciationVoiceConfig {
+export interface AwsPollyPronunciationVoiceConfig {
+    /**
+     * text-to-speech provider (aws_polly is the default, if not specified)
+     */
+    provider?: 'aws_polly';
     /**
      * language code
      */
@@ -385,9 +392,23 @@ interface PronunciationVoiceConfig {
      */
     voice: VoiceId;
     /**
-     * voice engine
+     * voice engine (default: 'standard')
      */
-    engine: Engine;
+    engine?: Engine;
+}
+export interface NarakeetPronunciationVoiceConfig {
+    /**
+     * text-to-speech provider
+     */
+    provider: 'narakeet';
+    /**
+     * language code
+     */
+    language: string;
+    /**
+     * voice name
+     */
+    voice: string;
 }
 
 interface SourcesConfig {

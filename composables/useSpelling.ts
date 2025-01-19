@@ -2,6 +2,7 @@ import futurus from 'avris-futurus';
 import { useCookie } from 'nuxt/app';
 import zhConverter from 'zh_cn_zh_tw';
 
+import { hbsLatinToCyrillic } from '../locale/hbs/script.ts';
 import { longtimeCookieSetting } from '../src/cookieSettings.ts';
 import { escapeHtml } from '../src/helpers.ts';
 import { useMainStore } from '../store/index.ts';
@@ -48,6 +49,10 @@ export default () => {
 
             if (config.locale === 'tok' && store.spelling === 'sitelen') {
                 return `<span class="sitelen">${str}</span>`;
+            }
+
+            if (config.locale === 'hbs' && store.spelling === 'cyrillic') {
+                return hbsLatinToCyrillic(str);
             }
 
             return str;

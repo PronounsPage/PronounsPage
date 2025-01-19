@@ -67,6 +67,7 @@ export default [
     new LocaleDescription('he', 'heb', 'עברית',       'Hebrew',            'https://he.pronouns.page',  false, 'ע', 'semitic'), // // not entirely sure about the languange family
     new LocaleDescription('it', 'ita', 'Italiano',    'Italian',           'https://it.pronouns.page',  false, 'à', 'romance'),
     new LocaleDescription('lad','lno', 'Ladino',      'Ladin',             'https://lad.pronouns.page', true, 'ny', 'romance', 'Djudezmo'),
+    new LocaleDescription('hbs','hbs', 'Naški',       'BCMS',              'https://hbs.pronouns.page', false, 'ć', 'slavic',  'BCMS'), // Bosanski-Hrvatski-Crnogorski-Српски
     new LocaleDescription('nl', 'dut', 'Nederlands',  'Dutch',             'https://nl.pronouns.page',  true, 'ĳ', 'germanic'),
     new LocaleDescription('nb', 'nor', 'Norsk',       'Norwegian',         'https://nb.pronouns.page',  true, 'æ', 'germanic', 'Bokmål'), // å might be better, but it's used for swedish
     new LocaleDescription('nn', 'nor', 'Norsk',       'Norwegian',         'https://nn.pronouns.page',  true, 'æ', 'germanic', 'Nynorsk'),
