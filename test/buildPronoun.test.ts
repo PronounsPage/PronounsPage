@@ -1,12 +1,12 @@
 import { beforeEach, describe, expect, test } from 'vitest';
 
-import type { NullPronounsConfig } from '../locale/config.ts';
-import { Translator } from '../src/translator.ts';
-
-import { configWithPronouns } from './fixtures/config.ts';
-
+import type { NullPronounsConfig } from '~/locale/config.ts';
 import type { Translations } from '~/locale/translations.ts';
-import { PronounGroup } from '~/src/classes.ts';
+import { buildPronoun, buildPronounUsage } from '~/src/buildPronoun.ts';
+import { PronounGroup, Pronoun, PronounLibrary } from '~/src/classes.ts';
+import { Translator } from '~/src/translator.ts';
+import { configWithPronouns } from '~/test/fixtures/config.ts';
+import pronounsFactory, { generated as generatedPronouns } from '~/test/fixtures/pronouns.ts';
 
 const translations: Translations = {};
 
@@ -25,10 +25,6 @@ beforeEach(() => {
 });
 
 const translator = new Translator(translations, translations, configWithPronouns);
-
-const { Pronoun, PronounLibrary } = await import('../src/classes.ts');
-const { buildPronoun, buildPronounUsage } = await import('../src/buildPronoun.ts');
-const { default: pronounsFactory, generated: generatedPronouns } = await import('./fixtures/pronouns.ts');
 
 let config = structuredClone(configWithPronouns);
 const pronouns = Object.fromEntries(Object.entries(pronounsFactory)

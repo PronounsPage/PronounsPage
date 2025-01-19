@@ -2,7 +2,7 @@
 
 import { describe, expect, test } from 'vitest';
 
-import { normalizeUrl } from '../../plugins/track.client.ts';
+import { normalizeUrl } from '~/plugins/track.client.ts';
 
 describe('when tracking', () => {
     const base = 'https://pronouns.page';

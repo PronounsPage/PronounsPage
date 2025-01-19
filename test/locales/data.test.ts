@@ -1,15 +1,14 @@
 import type { SyncExpectationResult } from '@vitest/expect';
 import { describe, expect, test } from 'vitest';
 
-import type { Config } from '../../locale/config.ts';
-import type { NounTemplatesData, PronounGroupData, PronounExamplesData, PronounData } from '../../locale/data.ts';
-import allLocales from '../../locale/locales.ts';
-import { loadSumlFromBase } from '../../server/loader.ts';
-import { Example } from '../../src/classes.ts';
-import { loadTsv } from '../../src/tsv.ts';
-
+import type { Config } from '~/locale/config.ts';
+import type { NounTemplatesData, PronounGroupData, PronounExamplesData, PronounData } from '~/locale/data.ts';
+import allLocales from '~/locale/locales.ts';
+import { loadSumlFromBase } from '~/server/loader.ts';
 import { normaliseKey } from '~/src/buildPronoun.ts';
+import { Example } from '~/src/classes.ts';
 import { gendersWithNumerus } from '~/src/nouns.ts';
+import { loadTsv } from '~/src/tsv.ts';
 
 const __dirname = new URL('.', import.meta.url).pathname;
 
