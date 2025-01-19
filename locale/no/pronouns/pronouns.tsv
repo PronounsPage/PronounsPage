@@ -1,8 +1,1 @@
-key	description	normative	pronoun_subject	pronoun_object	possessive	plural	pluralHonorific	pronounceable	history	thirdForm	smallForm	sourcesInfo
-han,han/ham	Normativt «han/hans»	TRUE	han	ham	hans	FALSE	FALSE	TRUE
-hun,hun/henne	"Normativt «hun/henne»"	TRUE	hun	henne	hennes	FALSE	FALSE	TRUE
-hen,hen/hens	"Semi-normativt «hen/hens»"	FALSE	hen	hen	hens	FALSE	FALSE	TRUE	"Siden 2022 står «hen» offisielt i ordboka som et kjønnsnøytralt pronomen. Likevel kan det hende at man møter noen som ikke er kjent med pronomenet. Det er også viktig å huske at noen ikke liker å bli kalt «hen», så spør alltid først."
-de,de/dem	"Entall «de»"	TRUE	de	dem	deres 	TRUE	TRUE	TRUE	"Entall «de» er brukt av noen som «låner det» fra engelsk, som bruker en tall «they»."
-den,den/dens	"Personlig «den»"	TRUE	den	den	dens	FALSE	FALSE	TRUE	"Selv om «den» vanligvis er brukt for ting, ikke personer, så er det noen som liker å bli kalt det. Hvis noen vil at du skal kalle den «den» er det ikke offensivt - det er faktisk respektfullt. Men husk at «den/dens» pronomen har et rulleblad av å bli brukt for transfobiske grunner, så bare bruk de med folk som vil det."
-det,det/dets	"Personlig «det»"	TRUE	det	det	dets	FALSE	FALSE	TRUE	"Selv om «det» vanligvis er brukt for ting, ikke personer, så er det noen som liker å bli kalt det. Hvis noen vil at du skal kalle den «det» er det ikke offensivt - det er faktisk respektfullt. Men husk at «det/dets» pronomen har et rulleblad av å bli brukt for transfobiske grunner, så bare bruk de med folk som vil det."
-hin,hin/hins	"Neopronomen «hin/hins»"	FALSE	hin	hin	hins	FALSE	FALSE	TRUE
+key	description	normative	pronoun_subject	pronoun_object	possessive_determiner	possessive_pronoun	reflexive	plural	pluralHonorific	pronounceable	history	thirdForm	smallForm	sourcesInfo

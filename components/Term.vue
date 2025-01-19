@@ -95,7 +95,7 @@
                                     :href="`${$locales[version.locale].url}`"
                                     target="_blank"
                                     rel="noopener"
-                                >{{ $locales[version.locale].name }}</a>:
+                                >{{ $locales[version.locale].fullName }}</a>:
                             </strong>
                         </h4>
                         <Term :term="version" />

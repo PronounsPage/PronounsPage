@@ -170,10 +170,10 @@ const credentials = computed(() => teamAsyncData.data.value?.credentials);
                         <T>contact.team.upcoming</T>
                     </template>
                     <template v-else-if="locale === config.locale">
-                        {{ $locales[locale].name }}
+                        {{ $locales[locale].fullName }}
                     </template>
                     <a v-else :href="$locales[locale].url">
-                        {{ $locales[locale].name }}
+                        {{ $locales[locale].fullName }}
                     </a>
                 </h4>
                 <ul class="list-unstyled member-list">

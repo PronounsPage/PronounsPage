@@ -31,8 +31,8 @@ const testerPasswordCookie = useCookie('tester-password', longtimeCookieSetting)
 const testerPassword = ref('');
 
 const requiresLogin = computed((): boolean => {
-    return runtimeConfig.public.env === 'test' ||
-        config.locale !== '_' && !locales[config.locale]?.published;
+    return !config.macrolanguage?.enabled && (runtimeConfig.public.env === 'test' ||
+        config.locale !== '_' && !locales[config.locale]?.published);
 });
 const testerPasswordValid = computed((): boolean => {
     return !!testerPasswordCookie.value && md5(testerPasswordCookie.value) === TESTER_PASSWORD_HASH;

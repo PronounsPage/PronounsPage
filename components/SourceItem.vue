@@ -118,7 +118,7 @@ const addMarks = (t: string) => {
                                     :href="`${$locales[version.locale].url}/${version.pronouns[0]}`"
                                     target="_blank"
                                     rel="noopener"
-                                >{{ $locales[version.locale].name }}</a>:
+                                >{{ $locales[version.locale].fullName }}</a>:
                             </strong>
                         </h4>
                         <SourceItem :source="version" />

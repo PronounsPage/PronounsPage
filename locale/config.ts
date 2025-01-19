@@ -54,6 +54,67 @@ export interface Config {
     ads?: Toggable<AdsConfig>;
     redirects: RedirectConfig[];
     api?: ApiConfig | null;
+    /**
+     * Configuration to be set if this locale represents a macrolanguage. A
+     * macrolanguage is a language that has multiple individual languages that
+     * are considered to be variations of the macrolanguage.
+     *
+     * For example, written Norwegian is a macrolanguage that includes Bokmål
+     * and Nynorsk.
+     */
+    macrolanguage?: MacrolanguageConfig;
+}
+
+/**
+ * Configuration for macrolanguages. A macrolanguage is a language that
+ * has multiple individual languages that are considered to be variations of the
+ * macrolanguage.
+ *
+ * For example, written Norwegian is a macrolanguage that includes Bokmål and
+ * Nynorsk.
+ */
+export interface MacrolanguageConfig {
+    /**
+     * Whether the locale is a macrolanguage.
+     */
+    enabled?: boolean;
+
+    /**
+     * Which individual languages are part of the macrolanguage. These will be
+     * used to generate the list of individual languages on the language
+     * switcher.
+     */
+    languages?: IndividualLanguageConfig[];
+}
+
+/**
+ * Configuration for individual languages that are part of a macrolanguage.
+ */
+export interface IndividualLanguageConfig {
+    /**
+     * The language code of the individual language.
+     */
+    code: string;
+
+    /**
+     * The language codes that should be used for the individual language. This
+     * is used to redirect the user to the correct language when they visit the
+     * macrolanguage's route, based on their browser's Accept-Language header.
+     * If omitted, the user will not be automatically redirected, and will have
+     * to manually select the individual language.
+     *
+     * @example
+     * ```yaml
+     * languages:
+     *     -
+     *         code: 'nb'
+     *         matches: ['nb', 'nob', 'nb-NO']
+     *     -
+     *         code: 'nn'
+     *         matches: ['nn', 'nno', 'nn-NO']
+     * ```
+     */
+    matches?: string[];
 }
 
 interface FormatConfig {

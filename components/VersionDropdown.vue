@@ -15,6 +15,19 @@ const spellings: Record<string, Record<string, string>> = {
     tok: { latin: 'sitelen Lasina', sitelen: 'sitelen\xa0pona' },
 };
 
+const relatedLocales: Record<string, Record<string, string>> = {
+    no: { nb: 'Bokmål', nn: 'Nynorsk' },
+};
+
+// duplicate the same object for each related locale, so that the switch shows up in all of them
+const relatedLocalesLookup: Record<string, Record<string, string>> = {};
+for (const [parentLocale, localesRelatedToParent] of Object.entries(relatedLocales)) {
+    relatedLocalesLookup[parentLocale] = localesRelatedToParent;
+    for (const relatedLocale in localesRelatedToParent) {
+        relatedLocalesLookup[relatedLocale] = localesRelatedToParent;
+    }
+}
+
 const spellingCookie = useCookie('spelling', longtimeCookieSetting);
 const getSpelling = () => {
     return store.spelling || (
@@ -40,6 +53,15 @@ const setSpelling = (spelling: string) => {
             >
                 {{ display }}
             </button>
+        </div>
+        <div v-if="relatedLocalesLookup.hasOwnProperty(config.locale)" class="btn-group m-2">
+            <a
+                v-for="(display, code) in relatedLocalesLookup[config.locale]"
+                :href="$locales[code].url"
+                :class="['btn btn-sm', config.locale === code ? 'btn-secondary disabled' : 'btn-outline-secondary']"
+            >
+                {{ display }}
+            </a>
         </div>
         <Dropdown
             v-if="Object.keys($locales).length > 1"

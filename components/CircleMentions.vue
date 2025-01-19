@@ -39,7 +39,7 @@ const removeSelf = async (username: string) => {
                                     <template v-for="(relationship, locale) in profiles" :key="locale">
                                         <li v-if="locale && $locales[locale]">
                                             <LocaleLink :link="`/@${username}`" :locale="locale">
-                                                {{ $locales[locale].name }}
+                                                {{ $locales[locale].fullName }}
                                             </LocaleLink><T>quotation.colon</T>
                                             {{ relationship }}
                                         </li>
