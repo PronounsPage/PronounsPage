@@ -431,6 +431,7 @@ const authenticatorIcon = (type: string) => {
                             :class="['list-group-item list-group-item-action list-group-item-hoverable small', locale === config.locale ? 'list-group-item-active' : '']"
                         >
                             {{ options.name }}
+                            <small v-if="options.extra" class="text-muted">({{ options.extra }})</small>
                         </LocaleLink>
                     </div>
                 </div>
@@ -465,6 +466,7 @@ const authenticatorIcon = (type: string) => {
                 >
                     <div class="h3">
                         {{ options.name }}
+                        <small v-if="options.extra" class="text-muted">({{ options.extra }})</small>
                     </div>
                     <div class="d-flex align-items-center">
                         <ForeignPronoun
