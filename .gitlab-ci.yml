@@ -34,10 +34,6 @@ check:
                 echo -e "\033[0;31m$name failed with exit code $exit_code\033[0m"; failures+=("$name");
             };
     script:
-        - start_section "Setup language version"
-        - make switch LANG=en
-        - end_section
-
         - start_section "Install Dependencies"
         # temporarily replace FontAwesomePro dependency with its fake version as the CI can’t access it
         # the name needs to be changed in both package.json and pnpm-lock.yaml

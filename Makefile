@@ -39,7 +39,8 @@ deploy: install
 switch:
 	rm -rf cache
 	rm -rf .nuxt/cache
-	ln -sfn ./locale/${LANG} ./data
+	sed -Ei s/NUXT_PUBLIC_LOCALE=.+/NUXT_PUBLIC_LOCALE=${LANG}/ .env
+	echo 'Please remember to restart the dev server to make the language switch visible'
 
 migrate:
 	pnpm run-file server/migrate.ts
