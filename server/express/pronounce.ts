@@ -92,6 +92,9 @@ router.get('/pronounce/:voice/:pronunciation', handleErrorAsync(async (req, res)
         res.set('content-type', s3Response.ContentType);
         return s3Response.Body!.pipe(res);
     } catch (error) {
+        if (!(error instanceof NoSuchKey)) {
+            throw error;
+        }
 
         const [buffer, contentType] = await provider.generate(tokenised, voice);
 
