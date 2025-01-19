@@ -2,10 +2,10 @@ import futurus from 'avris-futurus';
 import { useCookie } from 'nuxt/app';
 import zhConverter from 'zh_cn_zh_tw';
 
+import { hbsLatinToCyrillic } from '../locale/hbs/script.ts';
 import { longtimeCookieSetting } from '../src/cookieSettings.ts';
 import { escapeHtml } from '../src/helpers.ts';
 import { useMainStore } from '../store/index.ts';
-import { hbsLatinToCyrillic } from '../locale/hbs/script.ts';
 
 import useConfig from './useConfig.ts';
 
@@ -14,7 +14,6 @@ declare global {
         toShavian?(text: string): string;
     }
 }
-
 
 export default () => {
     const config = useConfig();
