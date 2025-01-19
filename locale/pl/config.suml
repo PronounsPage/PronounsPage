@@ -3287,26 +3287,26 @@ census:
                 - ['pań']
                 - ['panu']
                 - ['pano']
-                - ['towarzyszx']
-                - ['towarzyszcze']
-                - ['towarzyszka']
-                - ['towarzysz']
-                - ['towarzystwo']
-                - ['towarzychu']
-                - ['obywatelx']
-                - ['obywatołło']
-                - ['obywatelcze']
-                - ['obywatelka']
-                - ['obywatel']
-                - ['obywatelstwo']
-                - ['obywatołu']
-                - ['jexmość']
-                - ['jegomość']
-                - ['jejmość']
-                - ['jenumość']
-                - ['jenomość']
-                - ['jejgomość']
-                - ['ichmość']
+                # - ['towarzyszx']
+                # - ['towarzyszcze']
+                # - ['towarzyszka']
+                # - ['towarzysz']
+                # - ['towarzystwo']
+                # - ['towarzychu']
+                # - ['obywatelx']
+                # - ['obywatołło']
+                # - ['obywatelcze']
+                # - ['obywatelka']
+                # - ['obywatel']
+                # - ['obywatelstwo']
+                # - ['obywatołu']
+                # - ['jexmość']
+                # - ['jegomość']
+                # - ['jejmość']
+                # - ['jenumość']
+                # - ['jenomość']
+                # - ['jejgomość']
+                # - ['ichmość']
                 - ['(tytuł naukowy/zawodowy)', 'np. w wołaczu: doktorze, profesorko, magisterzu, inżynierko']
                 - ['człowiek', '„czy chciałby człowiek…”']
                 - ['osoba', '„czy chciałaby osoba…”']
@@ -3315,15 +3315,15 @@ census:
                     operation: 'OR'
                     values: ['„per ty”']
                     exclusive: true
-                towarzysz_:
-                    operation: 'OR'
-                    values: ['towarzyszx', 'towarzyszcze', 'towarzyszka', 'towarzysz', 'towarzystwo', 'towarzychu']
-                obywatel_:
-                    operation: 'OR'
-                    values: ['obywatelx', 'obywatołło', 'obywatelcze', 'obywatelka', 'obywatel', 'obywatelstwo', 'obywatołu']
-                jexmość:
-                    operation: 'OR'
-                    values: ['jexmość', 'jegomość', 'jejmość', 'jenumość', 'jenomość', 'jejgomość', 'ichmość']
+                # towarzysz_:
+                #     operation: 'OR'
+                #     values: ['towarzyszx', 'towarzyszcze', 'towarzyszka', 'towarzysz', 'towarzystwo', 'towarzychu']
+                # obywatel_:
+                #     operation: 'OR'
+                #     values: ['obywatelx', 'obywatołło', 'obywatelcze', 'obywatelka', 'obywatel', 'obywatelstwo', 'obywatołu']
+                # jexmość:
+                #     operation: 'OR'
+                #     values: ['jexmość', 'jegomość', 'jejmość', 'jenumość', 'jenomość', 'jejgomość', 'ichmość']
         -
             type: 'checkbox'
             question: >
