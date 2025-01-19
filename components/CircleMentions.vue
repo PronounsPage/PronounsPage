@@ -40,6 +40,7 @@ const removeSelf = async (username: string) => {
                                         <li v-if="locale && $locales[locale]">
                                             <LocaleLink :link="`/@${username}`" :locale="locale">
                                                 {{ $locales[locale].name }}
+                                                <small v-if="$locales[locale].extra" class="text-muted">({{ $locales[locale].extra }})</small>
                                             </LocaleLink><T>quotation.colon</T>
                                             {{ relationship }}
                                         </li>

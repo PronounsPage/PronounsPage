@@ -1,0 +1,16 @@
+singular	null	categories
+Jeg synes {pronoun_subject} er veldig snill.
+{'pronoun_subject} fortalte meg at huset er {possessive}.		possessiv
+Jeg spurte {pronoun_object} om jeg kunne låne blyanten {possessive}.	Jeg spurte {pronoun_object} om jeg kunne låne {possessive} blyant.	possessiv
+Jeg og {pronoun_subject} vil jobbe sammen med {possessive} prosjekter.		possessiv
+Kan jeg ringe {pronoun_object} etter {pronoun_subject} har spist middagen sin?
+Har du sett {pronoun_object}? Jeg må levere boka {possessive} tilbake til {pronoun_subject}.	Har du sett {pronoun_object}? Jeg må levere {pronoun_subject} si bok tilbake.	possessiv
+{'pronoun_subject} mista lommeboka si i går.
+Jeg ga {pronoun_object} planta {possessive} fordi {pronoun_subject} likte den.	Jeg ga {pronoun_object} {possessive} plante fordi {pronoun_subject} likte den.	possessiv
+Dommeren sa at {pronoun_object} viser mye respekt.
+Etter forelesninga takka {pronoun_subject} læreren for hjelpa.
+Hvem mente du at {pronoun_subject} ville ha med på turen?
+Vennene til {pronoun_object} hjalp {pronoun_object} med å jobbe på bilen.		possessiv
+Kan du overlevere {possessive} bok til {pronoun_object}?		possessiv
+Mora til {pronoun_object} er mer stolt av {possessive} prestasjon.	{pronoun_subject} si mor er mer stolt av {possessive} prestasjon.	possessiv
+{'pronoun_subject} gråt da {pronoun_subject} sa at innsatsen {possessive} ikke var nok.	{'pronoun_subject} gråt da {pronoun_subject} sa at {possessive} sin innsats ikke var nok.	possessiv

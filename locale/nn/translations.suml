@@ -451,9 +451,9 @@ faq:
                     men me bør ikkje samanlikne dei berre for å avfeie dei
                     me <em>eigenleg ikkje ynskjer</em> å løyse.
                     Det bur åtte milliardar menneske på denne planeten – me kan handtere fleire ting samstundes!
-                    Kvar person har ulike behov og ulike resursar.
+                    Kvar person har ulike behov og ulike ressursar.
                 - >
-                    Kollektivet vårt har ikkje resursar til å mette heile verda, stanse krigar eller global oppvarming.
+                    Kollektivet vårt har ikkje ressursar til å mette heile verda, stanse krigar eller global oppvarming.
                     Det me derimot har, er ferdigheitene og energien til å forme og fremje eit meir inkluderande språk –
                     so det er det me gjer, i staden for å gjeve opp og gjera ingenting.
                 - >
@@ -743,7 +743,7 @@ contact:
                 Ikkje nøl med å stille spørsmål.
             footer: 'Tekniske oppgåver'
         design:
-            header: 'Rettleiingar og resursar for design'
+            header: 'Rettleiingar og ressursar for design'
 
 workshops:
     header: 'Opplæring'
@@ -1196,6 +1196,7 @@ confirm:
     dismiss: 'Avvis'
 
 terms:
+    translationDisclaimer: 'Fylgjande tekst er berre ei hjelpande omsetjing. Den einaste juridisk bindande versjonen av desse vilkåra er den engelske, som er tilgjengeleg {https://en.pronouns.page/terms=her}.'
     header: 'Vilkår for bruk'
     lastUpdate: 'Sist oppdatert'
     consent: 'Ved å registrere deg godtek du {/vilkaar=bruksvilkåra}.'

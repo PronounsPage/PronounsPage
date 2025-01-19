@@ -131,11 +131,13 @@ describe.each(allLocales)('translations for $code', ({ code, published }) => {
         }
 
         vi.resetModules();
-        const { default: nuxtConfig } = await import('../../nuxt.config.ts');
+        const { default: extendPages } = await import('../../hooks/pages-extend.ts');
 
         const baseRoutes = routerOptions.routes!(global.originalRoutes) as RouteRecordRaw[];
         const extendedRoutes: NuxtPage[] = [];
-        nuxtConfig.hooks!['pages:extend']!(extendedRoutes);
+
+        extendPages(config)(extendedRoutes);
+
         const routes = [...baseRoutes, ...extendedRoutes];
         const paths = routes.filter((route) => route.name !== 'all').map((route) => pathToRegexp(route.path));
 
