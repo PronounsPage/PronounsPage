@@ -49,7 +49,7 @@ const dumpNameDays = async (): Promise<void> => {
     for (const { name, namedays } of names) {
         output[name] = namedays.split('|');
     }
-    fs.writeFileSync(`${__dirname}/../data/names/namedays.json`, JSON.stringify(output));
+    fs.writeFileSync(`${__dirname}/../locale/${process.env.NUXT_PUBLIC_LOCALE}/names/namedays.json`, JSON.stringify(output));
 };
 
 (async (): Promise<void> => {

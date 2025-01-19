@@ -21,10 +21,10 @@ const _each = (obj, callable) => {
     return ret;
 };
 
-const peselK1 = loadTsv('./data/names/K1.tsv');
-const peselK2 = loadTsv('./data/names/K2.tsv');
-const peselM1 = loadTsv('./data/names/M1.tsv');
-const peselM2 = loadTsv('./data/names/M2.tsv');
+const peselK1 = loadTsv(`./locale/${process.env.NUXT_PUBLIC_LOCALE ?? '_'}/names/K1.tsv`);
+const peselK2 = loadTsv(`./locale/${process.env.NUXT_PUBLIC_LOCALE ?? '_'}/names/K2.tsv`);
+const peselM1 = loadTsv(`./locale/${process.env.NUXT_PUBLIC_LOCALE ?? '_'}/names/M1.tsv`);
+const peselM2 = loadTsv(`./locale/${process.env.NUXT_PUBLIC_LOCALE ?? '_'}/names/M2.tsv`);
 
 const pesel = {};
 for (const [names, sex, ordinal] of [
