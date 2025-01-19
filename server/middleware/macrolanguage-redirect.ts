@@ -1,19 +1,12 @@
-import fs from 'fs';
-
 import { sendRedirect } from 'h3';
-import SUML from 'suml';
 
 import type { LazyDatabase } from '..';
 
-import type { Config } from '~/locale/config.ts';
 import locales from '~/locale/locales.ts';
 import type { LocaleDescription } from '~/locale/locales.ts';
 
-const config = new SUML()
-    .parse(fs.readFileSync('./data/config.suml', 'utf-8')) as Config;
-
 // Map individual languages to their locales
-const individualLanguages = config.macrolanguage?.languages || [];
+const individualLanguages = global.config.macrolanguage?.languages || [];
 const subLocales = new Map<string, LocaleDescription>(
     individualLanguages
         .map((subLanguage) => {
@@ -41,7 +34,7 @@ export default defineEventHandler(async (event) => {
     const { node: { req }, path } = event;
 
     if (
-        !config.macrolanguage?.enabled ||
+        !global.config.macrolanguage?.enabled ||
         /(?:langswitch|__nuxt_error)(?:\/|#|\?|$)/.test(path) ||
         path.startsWith('/api/')
     ) {

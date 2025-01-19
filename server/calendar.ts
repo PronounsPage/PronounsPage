@@ -3,16 +3,16 @@ import './setup.ts';
 import fs from 'fs';
 
 import Pageres from 'pageres';
-import Suml from 'suml';
 
 import type { Config } from '../locale/config.ts';
 import { buildCalendar } from '../src/calendar/calendar.ts';
 
 import dbConnection from './db.ts';
 
+import { loadSuml } from '~/server/loader.ts';
+
 const __dirname = new URL('.', import.meta.url).pathname;
 
-const loadSuml = (name: string): unknown => new Suml().parse(fs.readFileSync(`${__dirname}/../data/${name}.suml`).toString());
 const config = loadSuml('config') as Config;
 
 const dir = `${__dirname}/../public/calendar`;
