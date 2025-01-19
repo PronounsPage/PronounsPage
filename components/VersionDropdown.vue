@@ -55,7 +55,7 @@ const setSpelling = (spelling: string) => {
                 {{ display }}
             </button>
         </div>
-        <div v-if="relatedLocalesLookup.hasOwnProperty(config.locale)" class="btn-group m-2">
+        <div v-if="Object.hasOwn(relatedLocalesLookup, config.locale)" class="btn-group m-2">
             <a
                 v-for="(display, code) in relatedLocalesLookup[config.locale]"
                 :href="$locales[code].url"
