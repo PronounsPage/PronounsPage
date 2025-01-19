@@ -213,6 +213,7 @@ nouns:
     feminineShort: 'fem.'
     neuter: 'neutral'
     neuterShort: 'neutr.'
+    nonbinary: 'nonbinary'
 
     singular: 'singular'
     singularShort: 'sing.'

@@ -62,7 +62,7 @@ pronouns:
         button: 'Generi ligilon al interŝanĝeblaj formoj'
         header: 'Interŝanĝeblaj formoj'
         raw: 'interŝanĝeblaj'
-    generated: 'Ĉi tiuj pronomoj estas kreitaj per generilo. La teamo de pronomejo.net ne respondecas pri ili.'
+    generated: 'Ĉi tiuj pronomoj estas kreitaj per generilo. La teamo de Pronomejo.net ne respondecas pri ili.'
     any:
         header: 'Ajnaj pronomoj'
         short: 'ajnaj'
@@ -80,7 +80,7 @@ pronouns:
         button: 'Generi ligilon kun nomo aŭ inicialo'
         base: 'Nomo aŭ inicialo'
         description: >
-            Iuj homoj preferas uzi neniujn ajn pronomojn, anstataŭe esti priparolataj per nomo, inicialoj,
+            Iuj homoj preferas uzi neniujn ajn pronomojn, sed anstataŭe esti priparolataj per nomo, inicialoj,
             pronom-evitado, pasivaj formoj kaj restrukturigitaj frazoj. Vidu (angle):
             {https://web.archive.org/web/20211214214513/https://twitter.com/lypomania/status/1290274971642544128=Gvidilo
             de lypomania},
@@ -793,6 +793,11 @@ crud:
     copy: 'Kopii ligilon'
     alt: 'Alternativa teksto'
 
+search:
+    header: 'Serĉilo'
+    tooShort: 'Ekserĉu tajpante almenaŭ tri signojn de la serĉata termino'
+    noResults: 'Mankas rezultoj por «%query%»'
+
 english:
     description: >
         If you don't speak Esperanto, yet still are interested in how this language tries to cope with the omnipresent
@@ -805,7 +810,7 @@ footer:
     using: >
         La retejo uzas {https://www.gradientmagic.com/=gradientmagic.com} kaj
         {https://fonts.google.com/noto/specimen/Noto+Color+Emoji=Noto Color Emoji}
-    links: 'Kontakti, sociretejoj'
+    links: 'Kontakto, sociretejoj'
     legal: 'Leĝaĵoj'
     financial: 'Financa travidebleco'
     technical: 'Teknikaĵoj'
@@ -1143,7 +1148,7 @@ calendar:
         transition_week: 'Semajno de Transgenra Transiro'
         wrath_month: 'Kolermonato'
         lesbian_aunts_day: 'Tago de Lesbaj Onklinoj'
-        aromantic_visibility_day: '{https://aromanticvisibilityday.org/=Tego de Videbleco de Neromantikemuloj}'
+        aromantic_visibility_day: '{https://aromanticvisibilityday.org/=Tago de Videbleco de Neromantikemuloj}'
         aromantic_spectrum_visibility_day: '{https://aromanticspectrumday.net/en/home-english=Tago de Videbleco de la Neromantikema Spektro}'
         nonmonogamy_visibility_day: '{https://www.dayofvisibility.com/=Tago de Videbleco de Ne-monogamio}'
         black_ribbon_day: 'Tago de Nigra Rubando'

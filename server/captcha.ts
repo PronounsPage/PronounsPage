@@ -1,5 +1,3 @@
-import fetch from 'node-fetch';
-
 export const validateCaptcha = async (token: string): Promise<boolean> => {
     const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
         method: 'POST',

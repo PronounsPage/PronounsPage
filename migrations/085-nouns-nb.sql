@@ -1,0 +1,8 @@
+-- Up
+
+ALTER TABLE nouns
+    ADD COLUMN nb TEXT NOT NULL DEFAULT '';
+ALTER TABLE nouns
+    ADD COLUMN nbPl TEXT NOT NULL DEFAULT '';
+
+-- Down

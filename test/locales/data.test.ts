@@ -5,10 +5,11 @@ import type { Config } from '../../locale/config.ts';
 import type { NounTemplatesData, PronounGroupData, PronounExamplesData, PronounData } from '../../locale/data.ts';
 import allLocales from '../../locale/locales.ts';
 import { loadSumlFromBase } from '../../server/loader.ts';
-import { Example, gendersWithNumerus } from '../../src/classes.ts';
+import { Example } from '../../src/classes.ts';
 import { loadTsv } from '../../src/tsv.ts';
 
 import { normaliseKey } from '~/src/buildPronoun.ts';
+import { gendersWithNumerus } from '~/src/nouns.ts';
 
 const __dirname = new URL('.', import.meta.url).pathname;
 
@@ -152,7 +153,10 @@ describe.each(allLocales)('data files of $code', ({ code }) => {
     test('nouns/nounTemplates.tsv have exactly one hyphen as placeholder for root', () => {
         for (const template of nounTemplates) {
             for (const genderWithNumerus of gendersWithNumerus) {
-                expect(template[genderWithNumerus]).toMatch(/^(?:[^-]*-[^-]*(?:\/|$))+/);
+                const actual = template[genderWithNumerus];
+                if (typeof actual === 'string') {
+                    expect(actual).toMatch(/^(?:[^-]*-[^-]*(?:\/|$))+/);
+                }
             }
         }
     });

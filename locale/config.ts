@@ -384,6 +384,10 @@ interface NounsConfig {
      */
     collapsable: boolean;
     /**
+     * whether to have a nonbinary column
+     */
+    nonbinary?: boolean;
+    /**
      * whether nouns have plural forms
      */
     plurals: boolean;
@@ -886,6 +890,10 @@ interface CensusBaseQuestion {
      * lists options which should only show after the acception of a content warning
      */
     cw?: string[];
+    /**
+     * Whether answer helpers are shown in a separate line and with formatting (default: false)
+     */
+    expandedHelp?: boolean;
     /**
      * whether the answer to this question is not required
      * @default false

@@ -692,7 +692,7 @@ router.post('/user/:id/set-roles', handleErrorAsync(async (req, res) => {
 
 // happens on home
 router.get('/user/social-redirect/:provider/:locale', handleErrorAsync(async (req, res) => {
-    assert(req.locales.hasOwnProperty(req.params.locale));
+    assert(Object.hasOwn(req.locales, req.params.locale));
     req.session.socialRedirect = req.params.locale;
     if (req.query.token) {
         res.cookie('token', req.query.token, longtimeCookieSetting);

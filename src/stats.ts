@@ -1,6 +1,5 @@
 import fs from 'fs';
 
-import fetch from 'node-fetch';
 import Plausible from 'plausible-api';
 import { decodeTime, ulid } from 'ulid';
 
@@ -175,7 +174,7 @@ export const calculateStats = async (
     const baseTranslations = loadSumlFromBase('locale/_base/translations') as Translations;
 
     for (const locale in allLocales) {
-        if (!allLocales.hasOwnProperty(locale)) {
+        if (!Object.hasOwn(allLocales, locale)) {
             continue;
         }
 

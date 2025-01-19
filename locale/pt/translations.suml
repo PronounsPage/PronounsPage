@@ -769,6 +769,15 @@ profile:
     markdown:
         enable: 'Habilite a sintaxe Markdown no seu cartão. '
         features: 'Clique para mostrar os recursos Markdown suportados'
+        examples:
+            - 'texto em **negrito**'
+            - 'texto em _itálico_'
+            - 'fragmento de `código`'
+            - 'texto ~~tachado~~'
+            - 'texto ==grifado=='
+            - 'texto ^sobrescrito^'
+            - 'texto ~subscrito~'
+            - 'use barras invertidas para \_evitar\_ a sintaxe'
     calendar:
         header: 'Calendário'
         info:
@@ -837,6 +846,12 @@ crud:
         listMaxLength: 'o número máximo de elementos nessa lista é de %maxlength%.'
         invalidLink: 'Formato de URL inválido'
     alt: 'Texto alternativo'
+
+search:
+    header: 'Pesquisar '
+    tooShort: 'Comece a pesquisar inserindo pelo menos três caracteres'
+    tooLong: 'O corpo de pesquisa não pode ter mais de 256 caracteres'
+    noResults: 'Nenhum resultado encontrado para “%query%”'
 
 footer:
     license: >

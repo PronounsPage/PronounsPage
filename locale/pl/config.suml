@@ -3090,7 +3090,7 @@ census:
                 - ['językiem rodzimym']
                 - ['kolejnym językiem']
         -
-            type: 'radio'
+            type: 'checkbox'
             question: >
                 Jak powinno nazywać się formy typu „zrobiłom”, „powiedziałoś”, „(ono) było zmęczone”?
             randomise: true
@@ -3110,7 +3110,6 @@ census:
             instruction:
                 - >
                     Chodzi nam o <strong>mowę</strong>. Następne pytanie będzie o pismo.
-                # TODO decide whether to include it
                 - >
                     Więcej informacji <a href="/zaimki" target="_blank">w zakładce „Zaimki”</a>.
                 - >
@@ -3193,7 +3192,6 @@ census:
                 - >
                     Propozycje są podane w losowej kolejności.
                     Przeczytaj uważnie, co zaznaczasz, żeby nie pomylić ze sobą podobnych opcji.
-                # TODO decide whether to include it
                 - >
                     Więcej informacji <a href="/" target="_blank">w zakładce „Zaimki”</a>.
             options:
@@ -3265,7 +3263,6 @@ census:
                 - >
                     Interesują nas preferencje, więc nawet jeśli chcesz używać danych form,
                     ale nie możesz tego bezpiecznie robić, to je zaznacz.
-                # TODO decide whether to include it
                 - >
                     Więcej informacji <a href="/rzeczowniki" target="_blank">w zakładce „Rzeczowniki”</a>.
             options:
@@ -3290,12 +3287,43 @@ census:
                 - ['pań']
                 - ['panu']
                 - ['pano']
+                # - ['towarzyszx']
+                # - ['towarzyszcze']
+                # - ['towarzyszka']
+                # - ['towarzysz']
+                # - ['towarzystwo']
+                # - ['towarzychu']
+                # - ['obywatelx']
+                # - ['obywatołło']
+                # - ['obywatelcze']
+                # - ['obywatelka']
+                # - ['obywatel']
+                # - ['obywatelstwo']
+                # - ['obywatołu']
+                # - ['jexmość']
+                # - ['jegomość']
+                # - ['jejmość']
+                # - ['jenumość']
+                # - ['jenomość']
+                # - ['jejgomość']
+                # - ['ichmość']
+                - ['(tytuł naukowy/zawodowy)', 'np. w wołaczu: doktorze, profesorko, magisterzu, inżynierko']
+                - ['człowiek', '„czy chciałby człowiek…”']
                 - ['osoba', '„czy chciałaby osoba…”']
             aggregates:
                 wyłącznie_ty:
                     operation: 'OR'
                     values: ['„per ty”']
                     exclusive: true
+                # towarzysz_:
+                #     operation: 'OR'
+                #     values: ['towarzyszx', 'towarzyszcze', 'towarzyszka', 'towarzysz', 'towarzystwo', 'towarzychu']
+                # obywatel_:
+                #     operation: 'OR'
+                #     values: ['obywatelx', 'obywatołło', 'obywatelcze', 'obywatelka', 'obywatel', 'obywatelstwo', 'obywatołu']
+                # jexmość:
+                #     operation: 'OR'
+                #     values: ['jexmość', 'jegomość', 'jejmość', 'jenumość', 'jenomość', 'jejgomość', 'ichmość']
         -
             type: 'checkbox'
             question: >
@@ -3324,7 +3352,6 @@ census:
             instruction:
                 - >
                     Na przykład mówiąc o grupie kilku mężczyzn i kilku kobiet / kilku osób niebinarnych i kilku mężczyzn itp.
-                # TODO decide whether to include it
                 - >
                     Więcej informacji o możliwych formach <a href="/grupy" target="_blank">na naszym blogu</a>.
             randomise: true
@@ -3355,15 +3382,32 @@ census:
                 - ['inspiracja osobą z mojego otoczenia']
         -
             type: 'radio'
+            question: >
+                Używasz imienia, które jest powszechnie odbierane jako…
+            instruction:
+                - >
+                    Chodzi o imię, którego używasz (lub chciał_byś używać) w codziennym życiu,
+                    niezależnie od formalnej zmiany imienia lub jej braku.
+                - >
+                    Jeśli używasz wielu imion (lub ksywek), wybierz jedno, o którym chcesz opowiedzieć
+                    (np. to, z którym czujesz się najbardziej komfortowo; którego używasz wśród osób znających Twoją tożsamość;
+                    którego chcesz używać, jak się wyoutujesz; którego używasz najczęściej).
+            options:
+                - ['żeńskie']
+                - ['męskie']
+                - ['neutralne płciowo']
+                - ['nie chcę odpowiadać']
+            writein: true
+        -
+            type: 'radio'
             question: 'Co wpłynęło na Twój wybór imienia?'
             instruction:
                 - >
                     Chodzi o imię, którego używasz (lub chcesz używać) w codziennym życiu,
                     niezależnie od formalnej zmiany lub jej braku.
                 - >
-                    Jeśli używasz wielu imion (lub ksywek), wybierz jedno, o którym chcesz opowiedzieć
-                    (np. to, z którym czujesz się najbardziej komfortowo; którego używasz wśród osób znających Twoją tożsamość;
-                    którego chcesz używać, jak się wyoutujesz; którego używasz najczęściej).
+                    Jeśli używasz wielu imion (lub ksywek), odpiowiedz na temat tego samego imienia,
+                    o którym mówił_ś przy poprzednim pytaniu.
             randomise: true
             writein: true
             options:
@@ -3383,24 +3427,27 @@ census:
         -
             type: 'radio'
             question: >
-                Używasz imienia, które jest powszechnie odbierane jako…
+                Czy Twoje imię się odmienia?
+            instruction:
+                - >
+                    Pytanie dotyczy tego samego imienia, co dwa poprzednie.
+            expandedHelp: true
             options:
-                - ['żeńskie']
-                - ['męskie']
-                - ['neutralne płciowo']
-                - ['nie chcę odpowiadać']
-            writein: true
-        -
-            type: 'radio'
-            question: >
-                Czy odmieniasz swoje imię?
-            options:
-                - ['tak, zgodnie z rodzajem męskim / neutralnym', 'np. (kto?) Alex; (komu?) Alexowi; (z kim?) z Alexem']
-                - ['tak, zgodnie z rodzajem żeńskim', 'np. (kto?) Alex; (komu?) Alexie; (z kim?) z Alexą; albo (kto?) Kuba; (komu?) Kubie; (z kim?) z Kubą']
-                - ['tak, zgodnie z rodzajem postpłciowym', 'np. (kto?) Alex; (komu?) Alexu; (z kim?) z Alexum']
-                - ['tak, w inny sposób', 'podaj odmianę w dopisku (wystarczą końcówki fleksyjne, np. dla męsko odmienianego imienia Rafał byłoby to: -, -ła, -łowi, -ła, -łem, -le)']
-                - ['nie', 'np. (kto?) Alex; (komu?) Alex; (z kim?) z Alex']
-                - ['nie chcę odpowiadać']
+                -
+                    - 'Nie.'
+                    - 'Np. Rozmawiałam z <strong>Alex/Ewa/Jan</strong>; widziałom <strong>Alex/Ewa/Jan</strong>; myślę o <strong>Alex/Ewa/Jan</strong>.'
+                -
+                    - 'Tak, z użyciem końcówek typowych dla męskich imion.'
+                    - 'Np. Rozmawiałam z <strong>Aleksem/Ewem/Janem</strong>; widzałom <strong>Aleksa/Ewa/Jana</strong>; myślę o <strong>Aleksie/Ewie/Janie</strong>.'
+                -
+                    - 'Tak, z użyciem końcówek typowych dla imion kończących się na -a.'
+                    - 'Np. Rozmawiałam z <strong>Aleksą/Ewą/Janą</strong>; widziałom <strong>Aleksę/Ewę/Janę</strong>; myślę o <strong>Aleksie/Ewie/Janie</strong>.'
+                -
+                    - 'Tak, z użyciem końcówek typowych dla rodzaju postpłciowego/dukaizmów.'
+                    - 'Np. Rozmawiałam z <strong>Aleksum/Ewum/Janum</strong>; widziałom <strong>Aleksu/Ewu/Janu</strong>; myślę o <strong>Aleksum/Ewum/Janum</strong>.'
+                -
+                    - 'Tak, w inny sposób (wpisz w komentarzu odmianę imienia lub same końcówki wg wzoru).'
+                    - 'Nie ma z nami __; dałom prezent __; spotkałem wczoraj __; byłam tam z __; opowiem Wam o __; hej, __!'
             writein: true
         -
             type: 'checkbox'
@@ -3580,8 +3627,6 @@ census:
                     Używamy form z podkreślnikami, by uniknąć odmiany przymiotników. Przykładowo słowo „aseksualn_”
                     czytaj jako „aseksualna”, „aseksualne”, itp. w zależności, którą opcję wolisz.
             cw:
-                - 'pedał'
-                - 'pedałka'
                 - 'pedał_ka'
                 - 'dyke'
                 - 'lesba'
@@ -3606,8 +3651,6 @@ census:
                 - ['queer']
                 - ['queerejsk_']
                 - ['enbiańsk_']
-                - ['pedał']
-                - ['pedałka']
                 - ['pedał_ka']
                 - ['dyke']
                 - ['lesba']
@@ -3748,25 +3791,24 @@ census:
             options:
                 - ['nie zamierzam']
                 - ['zamierzam zacząć w przyszłości']
-                - ['jestem w trakcie']
+                - ['przechodzę, we wszystkich obszarach życia']
                 - ['w części miejsc tak, w części nie']
-                - ['już przeszł_m proces']
                 - ['przechodzę/przeszł_m detranzycję']
                 - ['jeszcze nie wiem']
                 - ['nie chcę odpowiadać']
         -
             type: 'radio'
             question: >
-                Czy przechodzisz tranzycję prawną w zakresie zmiany imienia?
+                Czy przechodzisz tranzycję prawną w zakresie urzędowej zmiany imienia?
             conditionalOn: 24
             conditionalValue: 'tak'
             writein: true
             options:
                 - ['nie zamierzam']
-                - ['zamierzam zacząć w przyszłości']
-                - ['jestem w trakcie']
+                - ['zamierzam przejść w przyszłości']
+                - ['jestem w trakcie', 'zbieram dokumenty lub oczekuję na decyzję USC']
                 - ['już przeszł_m proces']
-                - ['przechodzę/przeszł_m detranzycję']
+                - ['przechodzę/przeszł_m detranzycję', 'tzn. urzędowo wrócił_m do dawnego imienia']
                 - ['jeszcze nie wiem']
                 - ['nie chcę odpowiadać']
         -
@@ -3778,12 +3820,14 @@ census:
             writein: true
             options:
                 - ['nie zamierzam']
-                - ['zamierzam zacząć w przyszłości, na znacznik binarny']
-                - ['zamierzam zacząć w przyszłości, tylko jeśli będzie dostępna opcja neutralna']
-                - ['zamierzam zacząć w przyszłości, tylko jeśli będzie możliwe usunięcie znacznika']
-                - ['jestem w trakcie']
-                - ['już przeszł_m proces']
-                - ['przechodzę/przeszł_m detranzycję']
+                - ['zamierzam przejść w przyszłości, na znacznik binarny', 'M → K / K → M']
+                - ['zamierzam przejść w przyszłości, tylko jeśli w Polsce będzie dostępna opcja neutralna', 'np. M → X / K → X']
+                - ['zamierzam przejść w przyszłości, tylko jeśli w Polsce będzie możliwe usunięcie znacznika']
+                - ['jestem w trakcie procesu zmiany na drugi znacznik binarny', 'M → K / K → M']
+                - ['jestem w trakcie procesu zmiany na opcję neutraną', 'w jurysdykcji gdzie to możliwe; np. M → X / K → X']
+                - ['już przeszł_m proces zmiany na drugi znacznik binarny', 'M → K / K → M']
+                - ['już przeszł_m proces zmiany na opcję neutraną', 'w jurysdykcji gdzie to możliwe; np. M → X / K → X']
+                - ['przechodzę/przeszł_m detranzycję', 'prawny powrót do dawnego znacznika płci']
                 - ['jeszcze nie wiem']
                 - ['nie chcę odpowiadać']
         -
@@ -3799,8 +3843,7 @@ census:
             options:
                 - ['nie zamierzam']
                 - ['zamierzam zacząć w przyszłości']
-                - ['jestem w trakcie']
-                - ['już przeszł_m proces / osiągnęł_m zamierzone efekty']
+                - ['tak']
                 - ['przechodzę/przeszł_m detranzycję']
                 - ['jeszcze nie wiem']
                 - ['nie chcę odpowiadać']
@@ -3814,9 +3857,8 @@ census:
             options:
                 - ['nie zamierzam']
                 - ['zamierzam zacząć w przyszłości']
-                - ['jestem w trakcie / osiągnęł_m zamierzone efekty']
+                - ['przyjmuję hormony']
                 - ['stosuję microdosing']
-                - ['już przeszł_m proces']
                 - ['przechodzę/przeszł_m detranzycję']
                 - ['jeszcze nie wiem']
                 - ['nie chcę odpowiadać']
@@ -3829,9 +3871,9 @@ census:
             writein: true
             options:
                 - ['nie zamierzam']
-                - ['zamierzam zacząć w przyszłości']
-                - ['jestem w trakcie']
-                - ['już przeszł_m proces']
+                - ['zamierzam przejść w przyszłości']
+                - ['przeszł_m część z zabiegów, które chcę przejść']
+                - ['przeszł_m już wszystkie zabiegi, które chcę przejść']
                 - ['przechodzę/przeszł_m detranzycję']
                 - ['jeszcze nie wiem']
                 - ['nie chcę odpowiadać']

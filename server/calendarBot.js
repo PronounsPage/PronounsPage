@@ -5,7 +5,6 @@ import fs from 'fs';
 import { AtpAgent, RichText } from '@atproto/api';
 import * as Sentry from '@sentry/node';
 import Mastodon from 'mastodon';
-import fetch from 'node-fetch';
 import Twitter from 'twitter';
 
 import buildLocaleList from '../src/buildLocaleList.ts';
@@ -32,6 +31,7 @@ const publishers = {
 
             return tweetResponse.id_str;
         } catch (error) {
+            console.error(error);
             Sentry.captureException(error);
         }
     },
@@ -51,6 +51,7 @@ const publishers = {
                 console.log(mediaResponse);
                 mediaIds.push(mediaResponse.data.id);
             } catch (error) {
+                console.error(error);
                 Sentry.captureException(error);
             }
         }
@@ -66,6 +67,7 @@ const publishers = {
             console.log(tweetResponse.data);
             return tweetResponse.data.id;
         } catch (error) {
+            console.error(error);
             Sentry.captureException(error);
         }
     },
@@ -83,6 +85,7 @@ const publishers = {
                 console.log(uploadResponse);
                 media.push(uploadResponse.data.blob);
             } catch (error) {
+                console.error(error);
                 Sentry.captureException(error);
             }
         }
@@ -118,6 +121,7 @@ const publishers = {
                 cid: postResponse.cid,
             };
         } catch (error) {
+            console.error(error);
             Sentry.captureException(error);
         }
     },
@@ -147,16 +151,18 @@ const lastPostId = {};
             }
 
             fs.writeFileSync(imageTmpPath, Buffer.from(await (await fetch(image)).arrayBuffer()), { encoding: 'binary' });
-            let imageStream = null;
-            try {
-                imageStream = fs.createReadStream(imageTmpPath);
-            } catch {}
 
             for (const publisher of process.argv[3].split(',')) {
                 if (!publisher) {
                     continue;
                 }
                 console.log(`Publishing: ${publisher}`);
+
+                let imageStream = null;
+                try {
+                    imageStream = fs.createReadStream(imageTmpPath);
+                } catch {}
+
                 const postId = await publishers[publisher](
                     message,
                     imageStream,
@@ -171,6 +177,7 @@ const lastPostId = {};
                 lastPostId[publisher] = postId;
             }
         } catch (error) {
+            console.error(error);
             Sentry.captureException(error);
         }
     }

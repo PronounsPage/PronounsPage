@@ -26,7 +26,7 @@ const renderEvents = (yearEvents: Record<number, Event[]>, res: Response, onlyFi
     const events = [];
     let i = 1;
     for (const year in yearEvents) {
-        if (!yearEvents.hasOwnProperty(year)) {
+        if (!Object.hasOwn(yearEvents, year)) {
             continue;
         }
         for (const event of yearEvents[year]) {
