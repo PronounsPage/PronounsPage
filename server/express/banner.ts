@@ -4,28 +4,22 @@ import { Router } from 'express';
 import SQL from 'sql-template-strings';
 
 import type { Translations } from '../../locale/translations.ts';
-import { buildPronounUsage, parsePronounGroups, parsePronouns } from '../../src/buildPronoun.ts';
-import { PronounLibrary } from '../../src/classes.ts';
+import { buildPronounUsage } from '../../src/buildPronoun.ts';
 import type { PronounUsage } from '../../src/classes.ts';
 import { handleErrorAsync } from '../../src/helpers.ts';
 import { Translator } from '../../src/translator.ts';
-import { loadTsv } from '../../src/tsv.ts';
 import type { User } from '../../src/user.ts';
 import avatar from '../avatar.ts';
 import { loadSuml, loadSumlFromBase } from '../loader.ts';
 import { registerLocaleFont } from '../localeFont.ts';
-import { rootDir } from '../paths.ts';
 
+import { pronounLibrary } from '~/server/data.ts';
 import type { Database } from '~/server/db.ts';
 
 const translations = loadSuml('translations') as Translations;
 const baseTranslations = loadSumlFromBase('locale/_base/translations') as Translations;
 
 const translator = new Translator(translations, baseTranslations, global.config);
-
-const pronouns = parsePronouns(global.config, loadTsv(`${rootDir}/data/pronouns/pronouns.tsv`));
-const pronounGroups = parsePronounGroups(loadTsv(`${rootDir}/data/pronouns/pronounGroups.tsv`));
-const pronounLibrary = new PronounLibrary(global.config, pronounGroups, pronouns);
 
 const drawCircle = (context: CanvasRenderingContext2D, image: Image, x: number, y: number, size: number): void => {
     context.save();
