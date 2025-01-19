@@ -3287,10 +3287,27 @@ census:
                 - ['pań']
                 - ['panu']
                 - ['pano']
-                - ['towarzysz_', 'towarzyszx, towaryszcze, towarzyszka, towarzysz, towarzystwo, towarzychu']
-                - ['obywatel_', 'obywatelx, obywatołło, obywatelcze, obywatelka, obywatel, obywatelstwo, obywatołu']
-                - ['(tytuł naukowy/zawodowy)', 'np. w wołaczu: doktorze, profesorko, magisterzu, inżyniercze']
-                - ['jexmość', 'jegomość, jejmość, jenumość, jenomość, jejgomość ichmość']
+                - ['towarzyszx']
+                - ['towarzyszcze']
+                - ['towarzyszka']
+                - ['towarzysz']
+                - ['towarzystwo']
+                - ['towarzychu']
+                - ['obywatelx']
+                - ['obywatołło']
+                - ['obywatelcze']
+                - ['obywatelka']
+                - ['obywatel']
+                - ['obywatelstwo']
+                - ['obywatołu']
+                - ['jexmość']
+                - ['jegomość']
+                - ['jejmość']
+                - ['jenumość']
+                - ['jenomość']
+                - ['jejgomość']
+                - ['ichmość']
+                - ['(tytuł naukowy/zawodowy)', 'np. w wołaczu: doktorze, profesorko, magisterzu, inżynierko']
                 - ['człowiek', '„czy chciałby człowiek…”']
                 - ['osoba', '„czy chciałaby osoba…”']
             aggregates:
@@ -3298,6 +3315,15 @@ census:
                     operation: 'OR'
                     values: ['„per ty”']
                     exclusive: true
+                towarzysz_:
+                    operation: 'OR'
+                    values: ['towarzyszx', 'towarzyszcze', 'towarzyszka', 'towarzysz', 'towarzystwo', 'towarzychu']
+                obywatel_:
+                    operation: 'OR'
+                    values: ['obywatelx', 'obywatołło', 'obywatelcze', 'obywatelka', 'obywatel', 'obywatelstwo', 'obywatołu']
+                jexmość:
+                    operation: 'OR'
+                    values: ['jexmość', 'jegomość', 'jejmość', 'jenumość', 'jenomość', 'jejgomość', 'ichmość']
         -
             type: 'checkbox'
             question: >
