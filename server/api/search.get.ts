@@ -709,9 +709,8 @@ const kinds: SearchKind[] = [
 
             const documents: SearchDocument[] = [];
             for (const post of (await getPosts())) {
-                const content = await fs.readFile(`${rootDir}/data/blog/${post.slug}.md`, 'utf-8');
                 // exclude title, date and author from searchable content
-                const trimmed = content.replace(/^(.+\n+){2}/, '');
+                const trimmed = post.content.replace(/^(.+\n+){2}/, '');
                 const markdown = marked(trimmed);
                 const parsed = await parseMarkdown(markdown, translator);
                 const text = JSDOM.fragment(parsed.content ?? '').textContent;

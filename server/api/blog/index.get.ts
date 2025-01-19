@@ -1,4 +1,5 @@
 import { getPosts } from '~/server/blog.ts';
+import type { Post } from '~/src/blog/metadata.ts';
 
 export default defineEventHandler(async (event) => {
     const query = getQuery(event);
@@ -23,5 +24,11 @@ export default defineEventHandler(async (event) => {
         }
 
         return true;
-    });
+    }).map((post): Post => ({
+        slug: post.slug,
+        title: post.title,
+        date: post.date,
+        authors: post.authors,
+        hero: post.hero,
+    }));
 });

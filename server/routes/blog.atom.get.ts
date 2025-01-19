@@ -1,12 +1,9 @@
-import fs from 'node:fs/promises';
-
 import { Feed } from 'feed';
 import marked from 'marked';
 
 import type { Translations } from '~/locale/translations.ts';
 import { getPosts } from '~/server/blog.ts';
 import { loadSuml, loadSumlFromBase } from '~/server/loader.ts';
-import { rootDir } from '~/server/paths.ts';
 import parseMarkdown from '~/src/parseMarkdown.ts';
 import { Translator } from '~/src/translator.ts';
 
@@ -35,8 +32,7 @@ export default defineCachedEventHandler(async () => {
     });
 
     for (const post of posts) {
-        const markdownContent = await fs.readFile(`${rootDir}/data/blog/${post.slug}.md`, 'utf-8');
-        const markdown = marked(markdownContent);
+        const markdown = marked(post.content);
         const parsed = await parseMarkdown(markdown, translator);
 
         feed.addItem({

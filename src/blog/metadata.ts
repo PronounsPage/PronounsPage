@@ -11,6 +11,10 @@ export interface Post extends PostMetadata {
     slug: string;
 }
 
+export interface PostWithContent extends Post {
+    content: string;
+}
+
 export const extractMetadata = (config: Config, content: string): PostMetadata | undefined => {
     const lines = content.split('\n').filter((l) => !!l);
 
