@@ -7,7 +7,6 @@ import { sentryVitePlugin } from '@sentry/vite-plugin';
 import { defineNuxtConfig } from 'nuxt/config';
 import type { RouteMeta } from 'vue-router';
 
-import extendPages from './hooks/pages-extend.ts';
 import type { Config } from './locale/config.ts';
 import localeDescriptions from './locale/locales.ts';
 import type { Translations } from './locale/translations.ts';
@@ -15,7 +14,7 @@ import mdPlugin from './plugins/rollup/md.ts';
 import sumlPlugin from './plugins/rollup/suml.ts';
 import tsvPlugin from './plugins/rollup/tsv.ts';
 import dotenv from './server/dotenv.ts';
-import { loadSuml } from './server/loader.ts';
+import { loadSumlFromBase } from './server/loader.ts';
 
 interface TranslatedRoute {
     paths: string[];
@@ -30,13 +29,15 @@ declare module 'nuxt/app' {
 
 dotenv();
 
-const config = loadSuml('config') as Config;
-const translations = loadSuml('translations') as Translations;
+const config = loadSumlFromBase('locale/_/config') as Config;
+const translations = loadSumlFromBase('locale/_/translations') as Translations;
 
 const locale = config.locale;
 const title = translations.title;
 const description = translations.description;
 const colour = '#C71585';
+
+const codes = ['_', ...localeDescriptions.map((localeDescription) => localeDescription.code)];
 
 let __dirname = new URL('.', import.meta.url).pathname;
 if (process.platform === 'win32') {
@@ -226,12 +227,22 @@ export default defineNuxtConfig({
         plugins: postCssPlugins,
     },
     hooks: {
-        'pages:extend': extendPages(config),
+        async 'pages:extend'(routes) {
+            for (const code of codes) {
+                const config = loadSumlFromBase(`locale/${code}/config`) as Config;
+                for (const subroute of config.nouns.subroutes || []) {
+                    routes.push({
+                        path: `/${encodeURIComponent(subroute)}`,
+                        name: `nouns-${code}-${subroute}`,
+                        file: await resolvePath(`~/locale/${code}/nouns/${subroute}.vue`),
+                    });
+                }
+            }
+        },
         async 'nitro:config'(nitroConfig) {
             if (nitroConfig.publicAssets === undefined) {
                 nitroConfig.publicAssets = [];
             }
-            const codes = ['_', ...localeDescriptions.map((localeDescription) => localeDescription.code)];
             nitroConfig.publicAssets.push(...(await Promise.all(codes.map(async (code) => [{
                 baseURL: `/docs/${code}`,
                 dir: await resolvePath(`~/locale/${code}/docs`),
