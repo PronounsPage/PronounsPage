@@ -27,6 +27,8 @@ definePageMeta({
 });
 
 const { $translator: translator, $loadScript: loadScript } = useNuxtApp();
+const config = useConfig();
+
 const route = useRoute();
 const slug = (route.params.slug ?? route.meta.slug) as string;
 
@@ -47,13 +49,11 @@ useSimpleHead({
 const post = useTemplateRef<HTMLDivElement>('post');
 
 try {
-    const markdown = (await import(`~/data/blog/${slug}.md`)).default;
+    const markdown = (await import(`~/locale/${config.locale}/blog/${slug}.md`)).default;
     blogEntry.value = await parseMarkdown(markdown, translator);
 } catch (error) {
     // import failed
 }
-
-const config = useConfig();
 
 onMounted(async () => {
     if (!content.value) {
