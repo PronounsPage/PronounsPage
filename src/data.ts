@@ -1,5 +1,3 @@
-import peopleRaw from '../data/people/people.tsv';
-
 import { parsePronouns, parsePronounGroups } from './buildPronoun.ts';
 import { Example, NounTemplate, PronounLibrary, Person, NounDeclension } from './classes.ts';
 import { buildDict, buildList } from './helpers.ts';
@@ -78,16 +76,19 @@ export const loadNounCases = async () => {
     }
 };
 
-export const people = buildList(function* () {
-    for (const p of peopleRaw) {
-        yield new Person(
-            p.name,
-            p.description,
-            p.pronouns.split(','),
-            p.sources ? p.sources.split(',') : [],
-        );
-    }
-});
+export const loadPeople = async () => {
+    const peopleRaw = (await import(`~/locale/${getLocale()}/people/people.tsv`)).default;
+    return buildList(function* () {
+        for (const p of peopleRaw) {
+            yield new Person(
+                p.name,
+                p.description,
+                p.pronouns.split(','),
+                p.sources ? p.sources.split(',') : [],
+            );
+        }
+    });
+};
 
 export const loadNameCount = async () => {
     try {
