@@ -113,34 +113,34 @@ describe('when converting pronunciation to Narakeet format', () => {
         {
             description: 'simple text is passed as-is',
             pronunciationString: 'text',
-            ssml: 'text',
+            narakeet: 'text',
         },
         {
             description: 'slashes describe IPA phonemes',
             pronunciationString: '/ðeɪ/',
-            ssml: '[ðeɪ]{ipa}',
+            narakeet: '[ðeɪ]{ipa}',
         },
         {
             description: 'simple text and slashes can be combined',
             pronunciationString: '/ðeɪ/ are',
-            ssml: '[ðeɪ]{ipa} are',
+            narakeet: '[ðeɪ]{ipa} are',
         },
         {
             description: 'slashes can be escaped at front',
             pronunciationString: String.raw`w\/o, n/A`,
-            ssml: 'w/o, n/A',
+            narakeet: 'w/o, n/A',
         },
         {
             description: 'slashes can be escaped at back',
             pronunciationString: String.raw`w/o, n\/A`,
-            ssml: 'w/o, n/A',
+            narakeet: 'w/o, n/A',
         },
         {
             description: 'provided HTML is escaped',
             pronunciationString: '<break time="1s"/>',
-            ssml: '&lt;break time=&quot;1s&quot;/&gt;',
+            narakeet: '&lt;break time=&quot;1s&quot;/&gt;',
         },
-    ])('$description', ({ pronunciationString, ssml }) => {
-        expect(convertPronunciationStringToNarakeetFormat(pronunciationString)).toBe(ssml);
+    ])('$description', ({ pronunciationString, narakeet }) => {
+        expect(convertPronunciationStringToNarakeetFormat(pronunciationString)).toBe(narakeet);
     });
 });
