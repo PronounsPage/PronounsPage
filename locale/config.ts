@@ -370,8 +370,11 @@ interface PronunciationConfig {
      * whether to treat letter graphemes as phonemes. useful when the configured locale has no matching voice
      */
     ipa?: boolean;
-    voices: Record<string, AwsPollyPronunciationVoiceConfig | NarakeetPronunciationVoiceConfig>;
+    voices: Record<string, PronunciationVoiceConfig>;
 }
+
+export type PronunciationVoiceConfig = AwsPollyPronunciationVoiceConfig | NarakeetPronunciationVoiceConfig;
+
 /**
  * @see https://docs.aws.amazon.com/polly/latest/dg/voicelist.html
  */

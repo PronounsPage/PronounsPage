@@ -359,6 +359,44 @@ export const convertPronunciationStringToSsml = (pronunciationString: string): s
     return `<speak>${ssml}</speak>`;
 };
 
+export const convertPronunciationStringToNarakeetFormat = (pronunciationString: string): string => {
+    const escapedString = escapeHtml(pronunciationString);
+    let output = '';
+    let escape = false;
+    let currentPhonemes = null;
+    for (const character of escapedString) {
+        if (escape) {
+            if (currentPhonemes === null) {
+                output += character;
+            } else {
+                currentPhonemes += character;
+            }
+            escape = false;
+        } else {
+            if (character === '\\') {
+                escape = true;
+            } else if (character == '/') {
+                if (currentPhonemes === null) {
+                    currentPhonemes = '';
+                } else {
+                    output += `[${currentPhonemes}]{ipa}`;
+                    currentPhonemes = null;
+                }
+            } else {
+                if (currentPhonemes === null) {
+                    output += character;
+                } else {
+                    currentPhonemes += character;
+                }
+            }
+        }
+    }
+    if (currentPhonemes !== null) {
+        output += `/${currentPhonemes}`;
+    }
+    return output;
+};
+
 export class ImmutableArray<T> extends Array<T> {
     override map<U>(callbackFn: (value: T, index: number, array: T[]) => U): ImmutableArray<U> {
         return super.map(callbackFn) as ImmutableArray<U>;
