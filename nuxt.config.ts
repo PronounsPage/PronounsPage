@@ -57,15 +57,6 @@ const esBuildOptions = {
     },
 };
 
-const postCssPlugins: Record<string, object> = {
-    autoprefixer: {},
-    cssnano: {},
-};
-
-if (config.style.dir === 'rtl') {
-    postCssPlugins.rtlcss = {};
-}
-
 const hostname = process.env.HOST ?? '0.0.0.0';
 const port = parseInt(process.env.PORT ?? '3000');
 export default defineNuxtConfig({
@@ -224,7 +215,11 @@ export default defineNuxtConfig({
         },
     },
     postcss: {
-        plugins: postCssPlugins,
+        plugins: {
+            'autoprefixer': {},
+            'cssnano': {},
+            'postcss-rtl': {},
+        },
     },
     hooks: {
         async 'pages:extend'(routes) {

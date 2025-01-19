@@ -127,10 +127,6 @@ onMounted(() => {
 
 <style lang="scss">
 .popover {
-    position: absolute;
-    top: 0;
-    /*! rtl:ignore: popovers are always positioned absolutely from the upper-left corner */
-    left: 0;
     font-weight: normal;
     font-style: normal;
     font-size: .85rem;
