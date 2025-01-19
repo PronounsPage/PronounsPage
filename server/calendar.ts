@@ -5,11 +5,11 @@ import fs from 'fs';
 import Pageres from 'pageres';
 
 import type { Config } from '../locale/config.ts';
-import { buildCalendar } from '../src/calendar/calendar.ts';
 
 import dbConnection from './db.ts';
 
 import { loadSuml } from '~/server/loader.ts';
+import { buildCalendar } from '~/src/calendar/calendar.ts';
 
 const __dirname = new URL('.', import.meta.url).pathname;
 
@@ -60,7 +60,8 @@ const dumpNameDays = async (): Promise<void> => {
     const prevPath = `${__dirname}/../cache/calendar.json`;
     const prev = fs.existsSync(prevPath) ? JSON.parse(fs.readFileSync(prevPath, 'utf-8')) : {};
 
-    const current = buildCalendar(process.env.BASE_URL!).buildSummary();
+    const localEvents = (await import(`../locale/${config.locale}/calendar/events.ts`)).default;
+    const current = buildCalendar(localEvents, process.env.BASE_URL!).buildSummary();
     const changedYears = new Set();
     for (const day in current) {
         if (!Object.hasOwn(current, day)) {

@@ -4,6 +4,7 @@ import { buildDict, buildList } from './helpers.ts';
 
 import type { Config } from '~/locale/config.ts';
 import type { PronounExamplesData } from '~/locale/data.ts';
+import { buildCalendar } from '~/src/calendar/calendar.ts';
 
 export const getLocale = () => {
     return useRuntimeConfig().public.locale;
@@ -96,4 +97,18 @@ export const loadNameCount = async () => {
     } catch (error) {
         return {};
     }
+};
+
+export const loadCalendar = async () => {
+    const runtimeConfig = useRuntimeConfig();
+    const localEvents = (await import(`~/locale/${getLocale()}/calendar/events.ts`)).default;
+    /* const rawNamedays = (await import(`~/locale/${config.locale}/names/namedays.json`)).default;
+    const namedays = Object.entries(rawNamedays as Record<string, string[]>)
+        .flatMap(([name, namedays]) => {
+            return namedays.map((nameday) => {
+                const [m, d] = nameday.split('-');
+                return new Event(`nameday$${name}`, null, parseInt(m), day(parseInt(d)), EventLevel.Nameday);
+            });
+        }); */
+    return buildCalendar(localEvents, runtimeConfig.public.baseUrl);
 };

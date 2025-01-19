@@ -7,7 +7,7 @@ import type { MatchInfo, SearchResult, AsPlainObject, Options } from 'minisearch
 
 import type { Config } from '~/locale/config.ts';
 import { getPosts } from '~/server/blog.ts';
-import { pronounLibrary, pronouns } from '~/server/data.ts';
+import { loadCalendar, pronounLibrary, pronouns } from '~/server/data.ts';
 import { getInclusiveEntries } from '~/server/express/inclusive.ts';
 import { getNounEntries } from '~/server/express/nouns.ts';
 import { getSourcesEntries } from '~/server/express/sources.ts';
@@ -15,7 +15,6 @@ import { getTermsEntries } from '~/server/express/terms.ts';
 import { loadSuml, loadSumlFromBase } from '~/server/loader.ts';
 import { rootDir } from '~/server/paths.ts';
 import { shortForVariant } from '~/src/buildPronoun.ts';
-import { buildCalendar } from '~/src/calendar/calendar.ts';
 import { Day } from '~/src/calendar/helpers.ts';
 import forbidden from '~/src/forbidden.ts';
 import { clearLinkedText, buildImageUrl } from '~/src/helpers.ts';
@@ -810,9 +809,7 @@ const kinds: SearchKind[] = [
             }
             const base = config.calendar?.route;
 
-            const runtimeConfig = useRuntimeConfig();
-
-            const calendar = buildCalendar(runtimeConfig.public.baseUrl);
+            const calendar = await loadCalendar();
             const year = Day.today().year;
 
             return (calendar.getYear(year)?.events ?? [])
