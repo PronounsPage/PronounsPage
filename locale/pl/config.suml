@@ -3090,7 +3090,7 @@ census:
                 - ['językiem rodzimym']
                 - ['kolejnym językiem']
         -
-            type: 'radio'
+            type: 'checkbox'
             question: >
                 Jak powinno nazywać się formy typu „zrobiłom”, „powiedziałoś”, „(ono) było zmęczone”?
             randomise: true
@@ -3110,7 +3110,6 @@ census:
             instruction:
                 - >
                     Chodzi nam o <strong>mowę</strong>. Następne pytanie będzie o pismo.
-                # TODO decide whether to include it
                 - >
                     Więcej informacji <a href="/zaimki" target="_blank">w zakładce „Zaimki”</a>.
                 - >
@@ -3193,7 +3192,6 @@ census:
                 - >
                     Propozycje są podane w losowej kolejności.
                     Przeczytaj uważnie, co zaznaczasz, żeby nie pomylić ze sobą podobnych opcji.
-                # TODO decide whether to include it
                 - >
                     Więcej informacji <a href="/" target="_blank">w zakładce „Zaimki”</a>.
             options:
@@ -3265,7 +3263,6 @@ census:
                 - >
                     Interesują nas preferencje, więc nawet jeśli chcesz używać danych form,
                     ale nie możesz tego bezpiecznie robić, to je zaznacz.
-                # TODO decide whether to include it
                 - >
                     Więcej informacji <a href="/rzeczowniki" target="_blank">w zakładce „Rzeczowniki”</a>.
             options:
@@ -3290,6 +3287,11 @@ census:
                 - ['pań']
                 - ['panu']
                 - ['pano']
+                - ['towarzysz_', 'towarzyszx, towaryszcze, towarzyszka, towarzysz, towarzystwo, towarzychu']
+                - ['obywatel_', 'obywatelx, obywatołło, obywatelcze, obywatelka, obywatel, obywatelstwo, obywatołu']
+                - ['(tytuł naukowy/zawodowy)', 'np. w wołaczu: doktorze, profesorko, magisterzu, inżyniercze']
+                - ['jexmość', 'jegomość, jejmość, jenumość, jenomość, jejgomość ichmość']
+                - ['człowiek', '„czy chciałby człowiek…”']
                 - ['osoba', '„czy chciałaby osoba…”']
             aggregates:
                 wyłącznie_ty:
@@ -3324,7 +3326,6 @@ census:
             instruction:
                 - >
                     Na przykład mówiąc o grupie kilku mężczyzn i kilku kobiet / kilku osób niebinarnych i kilku mężczyzn itp.
-                # TODO decide whether to include it
                 - >
                     Więcej informacji o możliwych formach <a href="/grupy" target="_blank">na naszym blogu</a>.
             randomise: true
