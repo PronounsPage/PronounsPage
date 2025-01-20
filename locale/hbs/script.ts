@@ -67,7 +67,7 @@ export const hbsLatinToCyrillic = (str: string): string => {
     let result = '';
     let i = 0;
 
-    str = str.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    str = str.normalize('NFC');
 
     while (i < str.length) {
         if (i + 1 < str.length) {
