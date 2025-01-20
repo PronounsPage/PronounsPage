@@ -2,7 +2,7 @@
 
 <small>2023-01-29 | [@Tess](/@Tess)</small>
 
-![Rysunek przedstawiający siedzącą uśmiechniętą, zarumienioną osobę w kitkach i z ogonem noszącą koszulkę w kolorach flagi osób niebinarnych, podpisaną „Niebinarna Natalia”; dookoła inne postaci ze zbioru, ale rozmyte](/img-local/blog/niebinarna-natalia.jpg)
+![Rysunek przedstawiający siedzącą uśmiechniętą, zarumienioną osobę w kitkach i z ogonem noszącą koszulkę w kolorach flagi osób niebinarnych, podpisaną „Niebinarna Natalia”; dookoła inne postaci ze zbioru, ale rozmyte](/img/pl/blog/niebinarna-natalia.jpg)
 
 **Karolina Plewińska, ilustratorka i aktywistka, przypadkowo wywołała dyskusję o binarnych i niebinarnych imionach używanych przez osoby niebinarne. Pokazała też, jak zachowuje się prawdziwa sojuszniczka, nawet jeśli coś poszło nieidealnie.**
 

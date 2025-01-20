@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'path';
 
+import { resolvePath } from '@nuxt/kit';
 import yamlPlugin from '@rollup/plugin-yaml';
 import { sentryVitePlugin } from '@sentry/vite-plugin';
 import { defineNuxtConfig } from 'nuxt/config';
@@ -8,6 +9,7 @@ import type { RouteMeta } from 'vue-router';
 
 import extendPages from './hooks/pages-extend.ts';
 import type { Config } from './locale/config.ts';
+import localeDescriptions from './locale/locales.ts';
 import type { Translations } from './locale/translations.ts';
 import mdPlugin from './plugins/rollup/md.ts';
 import sumlPlugin from './plugins/rollup/suml.ts';
@@ -82,11 +84,6 @@ export default defineNuxtConfig({
     vue: {
         compilerOptions: {
             whitespace: 'preserve',
-        },
-        transformAssetUrls: {
-            // disable transforming on <img src> because components/Header.vue has optional
-            // /img-local/census/census-banner-horizontal.png and /img-local/census/census-banner-horizontal-mobile.png
-            img: [],
         },
     },
     runtimeConfig: {
@@ -217,6 +214,21 @@ export default defineNuxtConfig({
     },
     hooks: {
         'pages:extend': extendPages(config),
+        async 'nitro:config'(nitroConfig) {
+            if (nitroConfig.publicAssets === undefined) {
+                nitroConfig.publicAssets = [];
+            }
+            const codes = ['_', ...localeDescriptions.map((localeDescription) => localeDescription.code)];
+            nitroConfig.publicAssets.push(...(await Promise.all(codes.map(async (code) => [{
+                baseURL: `/docs/${code}`,
+                dir: await resolvePath(`~/locale/${code}/docs`),
+                maxAge: 0,
+            }, {
+                baseURL: `/img/${code}`,
+                dir: await resolvePath(`~/locale/${code}/img`),
+                maxAge: 0,
+            }]))).flat());
+        },
     },
     eslint: {
         config: {

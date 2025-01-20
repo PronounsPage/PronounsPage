@@ -2,7 +2,7 @@
 
 <small>2020-12-06 | [@andrea](/@andrea) | Traducido el 2024-06-19 por [@Kaix0](/@Kaix0)</small>
 
-![Captura de pantalla del menú de idiomas arriba de la página, con el botón "+ Añadir versiones" seleccionado (en inglés)](/img-local/blog/new-version.png)
+![Captura de pantalla del menú de idiomas arriba de la página, con el botón "+ Añadir versiones" seleccionado (en inglés)](/img/es/blog/new-version.png)
 
 ¿Así que te interesa ayudarnos a extender la plataforma a tu lengua materna? ¡Genial! 🥰
 

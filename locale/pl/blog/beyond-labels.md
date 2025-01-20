@@ -2,7 +2,7 @@
 
 <small>2024-10-10 | [@Tess](/@Tess)</small>
 
-![](/img-local/blog/beyond-labels.png)
+![](/img/pl/blog/beyond-labels.png)
 
 **Już w ten weekend w Krakowie odbędzie się trzecia edycja Beyond Labels, pierwszych w Polsce Inkluzywnych Targów Pracy. Z radością oznajmiamy, że osoba reprezentująca nasz kolektyw weźmie w ich udział.**
 

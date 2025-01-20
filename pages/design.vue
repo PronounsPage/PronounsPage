@@ -42,6 +42,7 @@ interface Image {
     warning?: string;
 }
 
+const config = useConfig();
 const images: Image[] = [
     {
         label: 'Project logo',
@@ -54,8 +55,8 @@ const images: Image[] = [
     {
         label: 'Team logo',
         links: {
-            '/img-local/logo/logo-full-path.svg': 'SVG',
-            '/img-local/logo/logo-full.png': 'PNG',
+            [`/img/${config.locale}/logo/logo-full-path.svg`]: 'SVG',
+            [`/img/${config.locale}/logo/logo-full.png`]: 'PNG',
         },
         warning: 'This logo might be different in other language versions.',
     },

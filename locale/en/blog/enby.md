@@ -2,7 +2,7 @@
 
 <small>2022-08-09 | [@andrea](/@andrea)</small>
 
-![Screenshot of the poll results mentioned in the post](/img-local/blog/enby-age-poll.png)
+![Screenshot of the poll results mentioned in the post](/img/en/blog/enby-age-poll.png)
 
 There's a bit of a controversy surrounding the word “enby”.
 It comes from the English pronunciation of the letters “n” and “b” (as in “**n**on**b**inary”)

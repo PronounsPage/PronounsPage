@@ -4,6 +4,10 @@ header: true
 
 pronouns:
     enabled: true
+    morphemes:
+        - 'pronoun_nominative'
+        - 'pronoun_object'
+        - 'possessive'
     route: 'pronomen'
     default: 'han'
     any: 'alla'

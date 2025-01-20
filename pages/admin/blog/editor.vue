@@ -7,7 +7,7 @@ import parseMarkdown, { type MarkdownInfo } from '~/src/parseMarkdown.ts';
 
 const content = useLocalStorage(
     'admin/blog/editor',
-    '# title\n<small>YYYY-MM-DD | author</small>\n\n![alt text for image](/img-local/blog/slug.png)\n\ncontent',
+    '# title\n<small>YYYY-MM-DD | author</small>\n\n![alt text for image](/img/{locale}/blog/slug.png)\n\ncontent',
     { initOnMounted: true },
 );
 const debouncedContent = useDebounce(content, 500, { maxWait: 5_000 });

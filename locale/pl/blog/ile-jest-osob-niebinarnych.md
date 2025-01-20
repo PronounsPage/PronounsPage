@@ -2,7 +2,7 @@
 
 <small>2022-04-28 | [@andrea](/@andrea)</small>
 
-![Wykres kołowy ze strony https://www150.statcan.gc.ca/n1/daily-quotidien/220427/g-b001-eng.htm pokazujących że 48.83% osób respondenckich było cis mężczyznami, 50.83% cis kobietami, a z pozostałych 0.33%: 27.68% to trans mężczyźni, 31.30% trans kobiety, a 41.02% osoby niebinarne](/img-local/blog/canadian-census.png)
+![Wykres kołowy ze strony https://www150.statcan.gc.ca/n1/daily-quotidien/220427/g-b001-eng.htm pokazujących że 48.83% osób respondenckich było cis mężczyznami, 50.83% cis kobietami, a z pozostałych 0.33%: 27.68% to trans mężczyźni, 31.30% trans kobiety, a 41.02% osoby niebinarne](/img/pl/blog/canadian-census.png)
 
 Dość często jesteśmy pytane, zwłaszcza przez kręgi akademickie, czy mamy jakieś szacunki
 na temat liczby osób niebinarnych (zarówno ogólnie w społeczeństwie, jak i konkretnie w Polsce).
@@ -32,7 +32,7 @@ gdy stanie się znormalizowana, a społeczeństwo oswobodzi się z więzów cisn
 
 Spójrzmy na poniższy wykres odsetka osób leworęcznych jako analogię:
 
-![Wykres liniowy pokazujący nagły wzrost liczby osób leworęcznych między 1910 a 1960, po czym ich liczba stabilizuje na poziomie około 12%](/img-local/blog/left-handedness.jpeg)
+![Wykres liniowy pokazujący nagły wzrost liczby osób leworęcznych między 1910 a 1960, po czym ich liczba stabilizuje na poziomie około 12%](/img/pl/blog/left-handedness.jpeg)
 
 To nie jest tak, że ludzość została zmamiona niecną propagandą leworęczności i nagle zaczęłą używać własnych rąk wbrew swojej naturze.
 Wręcz przeciwnie – na początku XX wieku społeczeństwo wreszcie przestało karcić dzieci za leworęczność i przymuszać je do jej tłamszenia.

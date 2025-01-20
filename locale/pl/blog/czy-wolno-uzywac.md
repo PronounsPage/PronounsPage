@@ -8,7 +8,7 @@ A co jeśli wpiszecie „psycholożka”? Też definicja, reklamy poradni, wypow
 
 Nie. Przede wszystkim zobaczycie masę dyskusji pt. „czy wolno mówić «psycholożka»?” 🤦
 
-![](/img-local/blog/psycholożka.png)
+![](/img/pl/blog/psycholożka.png)
 
 To ja szybko odpowiem: wolno.
 

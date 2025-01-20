@@ -4,6 +4,12 @@ header: true
 
 pronouns:
     enabled: true
+    morphemes:
+        - 'nominative'
+        - 'accusative'
+        - 'pronominal_poss'
+        - 'predicative_poss'
+        - 'dative'
     route: 'voornaamwoorden'
     default: 'hij'
     any: 'elk'

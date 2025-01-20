@@ -2,7 +2,7 @@
 
 <small>2021-10-28 | [@andrea](/@andrea)</small>
 
-![Grupa osób biorących udział w konferencji; Photo by Samuel Pereira on Unsplash](/img-local/blog/konferencja.jpg)
+![Grupa osób biorących udział w konferencji; Photo by Samuel Pereira on Unsplash](/img/pl/blog/konferencja.jpg)
 
 [Androcentryzm](https://pl.wikipedia.org/wiki/M%C4%99ska_dominacja_j%C4%99zykowa) w polszczyźnie przejawia się na wiele sposobów.
 Jednym z nich jest to, jak zwracamy się do grup osób w zależności od ich płci.

@@ -2,7 +2,7 @@
 
 <small>2024-03-21 | [@Tess](/@Tess), [@andrea](/@andrea)</small>
 
-![](https://zaimki.pl/img-local/blog/kprm-konsultacja.png)
+![](/img/pl/blog/kprm-konsultacja.png)
 
 It's a historical moment for Polish queers – a bill guaranteeing at least a makeshift replacement for marriage equality
 _finally_ has a real chance of getting passed! Representatives of fifty LGBTQ+ organisations have been invited
@@ -96,8 +96,8 @@ so those organizations must speak with _your_ voice.**
 — Anna Tess Gołębiowska (ono/jego, they/them)
 
 {gallery={
-    "//zaimki.pl/img-local/blog/kprm-konsultacje-1.jpg": "! Tess and Ali Kopacz (on/jego) from the collective Równoważni_k",
-    "//zaimki.pl/img-local/blog/kprm-konsultacje-2.jpg": "! Lu Olszewski (ona/jej) from niebinarnosc.pl, Katarzyna Kotula and Tess",
-    "//zaimki.pl/img-local/blog/kprm-konsultacje-3.jpg": "! Minister Joanna Knapińska from the Government Legislation Center",
-    "//zaimki.pl/img-local/blog/kprm-konsultacje-4.jpg": "! In front of the Chancellery of the Prime Minister",
+    "/img/pl/blog/kprm-konsultacje-1.jpg": "! Tess and Ali Kopacz (on/jego) from the collective Równoważni_k",
+    "/img/pl/blog/kprm-konsultacje-2.jpg": "! Lu Olszewski (ona/jej) from niebinarnosc.pl, Katarzyna Kotula and Tess",
+    "/img/pl/blog/kprm-konsultacje-3.jpg": "! Minister Joanna Knapińska from the Government Legislation Center",
+    "/img/pl/blog/kprm-konsultacje-4.jpg": "! In front of the Chancellery of the Prime Minister",
 }}

@@ -2,7 +2,7 @@
 
 <small>2021-10-31 | [@andrea](/@andrea)</small>
 
-![Zdjęcie ilustracyjne: Słownik](/img-local/blog/słownik.png)
+![Zdjęcie ilustracyjne: Słownik](/img/pl/blog/słownik.png)
 
 _„Nie ma takiego słowa jak XYZ! Hurr durr!”._
 

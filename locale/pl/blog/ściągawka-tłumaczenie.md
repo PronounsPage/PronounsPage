@@ -2,7 +2,7 @@
 
 <small>2022-01-08 | [@Sybil](/@Sybil), [@tymk](/@tymk), [@Lunis](/@Lunis), [@andrea](/@andrea) | [mykofanes.blogspot.com](https://mykofanes.blogspot.com/2021/05/tumaczenie-zaimkow-sciagawka.html)</small>
 
-![Zdjęcie ilustracyjne: otwarta książka i notatnik; Photo by Aaron Burden on Unsplash](/img-local/blog/books-open.jpg)
+![Zdjęcie ilustracyjne: otwarta książka i notatnik; Photo by Aaron Burden on Unsplash](/img/pl/blog/books-open.jpg)
 
 Jednym z największych problemów niebinarnego języka jest oddanie w języku polskim obcojęzycznych zaimków.
 Najczęściej dotyczy to języka angielskiego, który poza zaimkami osobowymi w trzeciej osobie i niektórymi słowami

@@ -2,7 +2,7 @@
 
 <small>2025-01-01 | [@andrea](/@andrea)</small>
 
-![](/img-local/blog/odświeżone-flagi.png)
+![](/img/pl/blog/odświeżone-flagi.png)
 
 My queery uwielbiamy nasze flagi, no nie? 😅
 
@@ -42,7 +42,7 @@ Oto i nowe flagi!
     <div class="col-12 col-lg-4">
         <h5>Neutratywy i rodzaj neutralny</h5>
         <figure class="mb-0">
-            <img src="/img-local/flags/neutratywy.svg" alt="Flaga osób niebinarnych z naniesionym łosiem trzymającym łom." class="mb-3 shadow">
+            <img src="/img/pl/flags/neutratywy.svg" alt="Flaga osób niebinarnych z naniesionym łosiem trzymającym łom." class="mb-3 shadow">
             <figcaption>
                 <p>
                     Ze względu na końcówki „-łom”, „-łoś” i „-ło”, flaga rodzaju neutralnego i neutratywów przedstawia łosia z łomem.
@@ -67,7 +67,7 @@ Oto i nowe flagi!
     <div class="col-12 col-lg-4">
         <h5>Dukatywy i dukaizmy</h5>
         <figure class="mb-0">
-            <img src="/img-local/flags/dukatywy.svg" alt="Flaga osób niebinarnych z naniesionym duszkiem krzyczącym „-łu”." class="mb-3 shadow">
+            <img src="/img/pl/flags/dukatywy.svg" alt="Flaga osób niebinarnych z naniesionym duszkiem krzyczącym „-łu”." class="mb-3 shadow">
             <figcaption>
                 <p>
                     Ze względu na końcówki „-łum”, „-łuś” i „-łu”, flaga dukazimów i dukatywów przedstawia duszka krzyczącego „łu!”.
@@ -89,7 +89,7 @@ Oto i nowe flagi!
     <div class="col-12 col-lg-4">
         <h5>Iksatywy</h5>
         <figure class="mb-0">
-            <img src="/img-local/flags/iksatywy.svg" alt="Flaga osób niebinarnych z naniesioną literą „x”." class="mb-3 shadow">
+            <img src="/img/pl/flags/iksatywy.svg" alt="Flaga osób niebinarnych z naniesioną literą „x”." class="mb-3 shadow">
         </figure>
         <div class="small px-3 py-0">
             <p class="mb-2">

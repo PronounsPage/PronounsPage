@@ -2,7 +2,7 @@
 
 <small>2021-12-26 | [@andrea](/@andrea)</small>
 
-![Wykres liczby tekstów kultury używających niebinarnego języka w zależności od roku wydania; poniżej dziesięciu tekstów rocznie przed 2019 rokiem, 20 tekstów w 2019, 78 w 2020 i 132 w 2021](/img-local/blog/korpus-wykres-2021.png)
+![Wykres liczby tekstów kultury używających niebinarnego języka w zależności od roku wydania; poniżej dziesięciu tekstów rocznie przed 2019 rokiem, 20 tekstów w 2019, 78 w 2020 i 132 w 2021](/img/pl/blog/korpus-wykres-2021.png)
 
 Język kształtuje się baaaardzo powoli. Przecież każde to wie!
 

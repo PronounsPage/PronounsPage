@@ -117,6 +117,18 @@ export interface IndividualLanguageConfig {
     matches?: string[];
 }
 
+export type ConfigModule = 'pronouns' | 'pronunciation' | 'sources' | 'nouns' | 'inclusive' | 'terminology' | 'names'
+    | 'people' | 'english' | 'faq' | 'links' | 'contact' | 'workshops' | 'support' | 'user' | 'profile' | 'calendar'
+    | 'census' | 'ads';
+
+export type ConfigWithEnabled<M extends ConfigModule> = Config & {
+    [K in M]: { enabled: true };
+};
+
+export const isEnabled = <M extends ConfigModule>(config: Config, module: M): config is ConfigWithEnabled<M> => {
+    return !!config[module]?.enabled;
+};
+
 interface FormatConfig {
     timezone: string;
 }
@@ -130,6 +142,11 @@ export interface PronounsConfig {
      * prefix to the route path of an individual pronoun (translated)
      */
     prefix?: string;
+    /**
+     * available morpheme identifiers for a pronoun,
+     * typically named after their grammatical function in english snake_case
+     */
+    morphemes: string[];
     /**
      * fallback pronoun, must be the canonical name of a known pronoun of this locale
      */

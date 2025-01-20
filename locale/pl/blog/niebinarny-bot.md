@@ -4,7 +4,7 @@
 
 **OFF Radio Kraków wprawdzie zwalnia realnych ludzi, ale udaje, że generatywna AI jest osobą \[sic!] queerową, która działa na rzecz praw człowieka i równości.**
 
-![Screenshot profilu bota, z nałożonym tekstem "To jakiś żart?"](/img-local/blog/niebinarny-bot.png)
+![Screenshot profilu bota, z nałożonym tekstem "To jakiś żart?"](/img/pl/blog/niebinarny-bot.png)
 
 Absurdalną i skandaliczną sytuację nagłośnił Mateusz Demski, dziennikarz i krytyk filmowy, pracujący w mediach od niemal dekady. Jego teksty były publikowane m.in. na łamach „Przekroju”, „Przeglądu”, „Gazety Wyborczej”, „Newsweeka”, „Tygodnika Powszechnego”, „Polityki”, miesięcznika „KINO”, czasopisma „Ekrany”, „Dziennika Zachodniego”, a także w portalach Dwutygodnik, Onet, Interia, NOIZZ, newonce i Mint Magazine. Do września 2024 roku prowadził audycję w OFF Radiu Kraków.
 

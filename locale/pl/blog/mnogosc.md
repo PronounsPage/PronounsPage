@@ -2,7 +2,7 @@
 
 <small>2024-02-20 | [@Tess](/@Tess)</small>
 
-![Zdjęcie główne złożone jest z trzech kadrów z serialu  „Doom Patrol” wyprodukowanego przez Jeremy Carver Productions, Berlanti Productions, DC Entertainment oraz Warner Bros. Television, dostępnego na platformie na platformie DC Universe, w Polsce emitowanego na HBO. Przedstawia trzy alterki z systemu Kay Challis: Crazy Jane, Silver Tongue oraz oraz Scarlot Harlot. W rolę wszystkich trzech wcieliła się Diane Guerrero.](/img-local/blog/kay-challis.png)
+![Zdjęcie główne złożone jest z trzech kadrów z serialu  „Doom Patrol” wyprodukowanego przez Jeremy Carver Productions, Berlanti Productions, DC Entertainment oraz Warner Bros. Television, dostępnego na platformie na platformie DC Universe, w Polsce emitowanego na HBO. Przedstawia trzy alterki z systemu Kay Challis: Crazy Jane, Silver Tongue oraz oraz Scarlot Harlot. W rolę wszystkich trzech wcieliła się Diane Guerrero.](/img/pl/blog/kay-challis.png)
 
 Rozmowa ze znajomymi uświadomiła mi, że [Niebinarny Spis Powszechny](https://zaimki.pl/spis) nie jest plural-friendly. Mam nadzieję, że od kolejnej edycji uda nam się nanieść stosowne poprawki, ale zanim to nastąpi, chciałobym poświęcić kilka chwil temu, jak wyglądają relacje niebinarności i mnogości.
 

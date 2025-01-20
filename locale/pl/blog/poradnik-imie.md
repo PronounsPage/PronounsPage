@@ -2,7 +2,7 @@
 
 <small>2024-04-30 | Hanna Talczewska</small>
 
-![Zdjęcie decyzji o zmianie imienia, skupione na słowie „Decyzja”, reszta rozmyta](/img-local/blog/decyzja-zmiana-imienia.png)
+![Zdjęcie decyzji o zmianie imienia, skupione na słowie „Decyzja”, reszta rozmyta](/img/pl/blog/decyzja-zmiana-imienia.png)
 
 <div class="alert alert-info">
     <p class="mb-0">

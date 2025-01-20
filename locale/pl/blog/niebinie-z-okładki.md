@@ -2,7 +2,7 @@
 
 <small>2023-09-16 | [@Tess](/@Tess)</small>
 
-![Alin Szewczyk na okładce „Elle”; fotografia: Lola Banet, make-up: Anna Kobalczyk, strój: Valentino.](/img-local/blog/elle-alin.jpg)
+![Alin Szewczyk na okładce „Elle”; fotografia: Lola Banet, make-up: Anna Kobalczyk, strój: Valentino.](/img/pl/blog/elle-alin.jpg)
 
 <p class="small">Alin Szewczyk na okładce „Elle”; fotografia: Lola Banet, make-up: Anna Kobalczyk, strój: Valentino.</p>
 

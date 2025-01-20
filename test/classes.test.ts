@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, test } from 'vitest';
 
-import type { Translations } from '../locale/translations.ts';
-import { Example, ExamplePart, MergedPronounGroup, PronounGroup, PronounLibrary } from '../src/classes.ts';
-import { Translator } from '../src/translator.ts';
-
-import { configWithPronouns } from './fixtures/config.ts';
+import type { Translations } from '~/locale/translations.ts';
+import { Example, ExamplePart, MergedPronounGroup, PronounGroup, PronounLibrary } from '~/src/classes.ts';
+import { Translator } from '~/src/translator.ts';
+import { configWithPronouns } from '~/test/fixtures/config.ts';
+import pronounsFactory, { generated as generatedPronouns } from '~/test/fixtures/pronouns.ts';
 
 const translations: Translations = {
     pronouns: {
@@ -19,8 +19,6 @@ const translations: Translations = {
     },
 };
 const translator = new Translator(translations, translations, configWithPronouns);
-
-const { default: pronounsFactory, generated: generatedPronouns } = await import('./fixtures/pronouns.ts');
 
 let config = structuredClone(configWithPronouns);
 const pronouns = Object.fromEntries(Object.entries(pronounsFactory)

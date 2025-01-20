@@ -1,10 +1,11 @@
-import type { Config } from '../../locale/config.ts';
+import type { ConfigWithEnabled } from '~/locale/config.ts';
 
-export const configWithPronouns: Config = {
+export const configWithPronouns: ConfigWithEnabled<'pronouns'> = {
     locale: 'en',
     header: true,
     pronouns: {
         enabled: true,
+        morphemes: ['pronoun_subject', 'pronoun_object', 'possessive_determiner', 'possessive_pronoun', 'reflexive'],
         route: 'pronouns',
         default: 'he',
         any: 'any',

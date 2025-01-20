@@ -2,7 +2,7 @@
 
 <small>2023-02-23 | [@Tess](/@Tess)</small>
 
-![Nagłówek z czasopisma: „Osoby uczniowskie, czyli genderowa nowomowa”. Obok pierwszy akapit: „Czy należy się cieszyć, że Polska wreszcie dotrzymuje kroku wyzwaniom współczesności na generatlnie dość konserwatywnym polu językowym? Ów konserwatywny charakter należałoby właściwie ująć w cudzysłów, bo nasz język, w przeciwieństwie do wielu innych, chłonie, niestety, jak gąbka zapożyczenia z angielskiego. Z drugiej strony, jak dotąd mocno trzymają się elementarne formy, takie jak rodzaj męski i żeński, i nie wydaje się, by coś im mogło zagrażać. Autorzy strony internetowej zaimki.pl dokładają wprawdzie starań, by przekonywać ludzi, jak ważne są zaimki trans, ale jest to jednak nisza i margines.”](/img-local/blog/dorzeczy-genderowa-nowomowa.png)
+![Nagłówek z czasopisma: „Osoby uczniowskie, czyli genderowa nowomowa”. Obok pierwszy akapit: „Czy należy się cieszyć, że Polska wreszcie dotrzymuje kroku wyzwaniom współczesności na generatlnie dość konserwatywnym polu językowym? Ów konserwatywny charakter należałoby właściwie ująć w cudzysłów, bo nasz język, w przeciwieństwie do wielu innych, chłonie, niestety, jak gąbka zapożyczenia z angielskiego. Z drugiej strony, jak dotąd mocno trzymają się elementarne formy, takie jak rodzaj męski i żeński, i nie wydaje się, by coś im mogło zagrażać. Autorzy strony internetowej zaimki.pl dokładają wprawdzie starań, by przekonywać ludzi, jak ważne są zaimki trans, ale jest to jednak nisza i margines.”](/img/pl/blog/dorzeczy-genderowa-nowomowa.png)
 
 Teresa Stylińska, redaktorka „DoRzeczy”, zrobiła nam ogromną niespodziankę!
 Poświęciła aż dwie strony na tekst o języku inkluzywnym i neutralnym.

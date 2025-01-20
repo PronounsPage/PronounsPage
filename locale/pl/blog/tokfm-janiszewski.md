@@ -2,7 +2,7 @@
 
 <small>2022-04-26 | [@andrea](/@andrea)</small>
 
-![Screenshot strony z omawianą audycją](/img-local/blog/tokfm-janiszewski.png)
+![Screenshot strony z omawianą audycją](/img/pl/blog/tokfm-janiszewski.png)
 
 Mówiono o nas ostatnio w [audycji Nagłe zastępstwo w TOK FM „Czy Jacek Dukaj wie, że jest praojcem polskich neutratywów?”](https://audycje.tokfm.pl/podcast/121993,Czy-Jacek-Dukaj-wie-ze-jest-praojcem-polskich-neutratywow),
 gdzie Jakub Janiszewski gościł Jacka Dukaja.

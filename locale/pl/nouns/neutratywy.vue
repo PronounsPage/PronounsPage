@@ -7,9 +7,11 @@ import useSimpleHead from '~/composables/useSimpleHead.ts';
 import { NounDeclension } from '~/src/classes.ts';
 
 const { $translator: translator } = useNuxtApp();
+const config = useConfig();
+
 useSimpleHead({
     title: translator.translate('nouns.neuterNouns.header'),
-    banner: 'img-local/flags/łoś.jpg',
+    banner: `img/${config.locale}/flags/łoś.jpg`,
     description: translator.translate('nouns.neuterNouns.info')[0],
 }, translator);
 
@@ -140,7 +142,7 @@ const neuterAltDeclension = {
                 <p><Share :title="$t('nouns.neuterNouns.header')" /></p>
             </div>
             <figure>
-                <img src="/img-local/flags/neutratywy.svg" :alt="$t('nouns.neuterNouns.flag.alt')">
+                <img src="/img/pl/flags/neutratywy.svg" :alt="$t('nouns.neuterNouns.flag.alt')">
                 <figcaption><T>nouns.neuterNouns.flag.caption</T></figcaption>
 
                 <details class="small mt-3">

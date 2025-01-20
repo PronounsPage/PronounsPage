@@ -2,7 +2,7 @@
 
 <small>2024-05-20 | [@Tess](/@Tess)</small>
 
-![](/img-local/blog/ministrzyszcze-1.jpg)
+![](/img/pl/blog/ministrzyszcze-1.jpg)
 
 To, że na łamach „Polityki” ukazał się felieton zatytułowany [„Ministrzyszcze zwietrzałe”](https://www.polityka.pl/tygodnikpolityka/kraj/2256013,1,ministrzyszcze-zwietrzale.read), jest interesujące samo w sobie. Ale chyba jeszcze ciekawsze jest to, że tekst… nie dotyczył języka neutralnego czy neologizmów.
 
@@ -35,6 +35,6 @@ Wojciech Orliński, odnajdując ten przykład, sprawił nam niezwykły prezent. 
 – Anna Tess Gołębiowska ([@tess](/@tess))
 
 {gallery={
-    "/img-local/blog/ministrzyszcze-2.jpg": "",
-    "/img-local/blog/ministrzyszcze-3.jpg": "",
+    "/img/pl/blog/ministrzyszcze-2.jpg": "",
+    "/img/pl/blog/ministrzyszcze-3.jpg": "",
 }}

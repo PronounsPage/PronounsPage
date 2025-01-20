@@ -2,7 +2,7 @@
 
 <small>2021-10-28 | [@andrea](/@andrea)</small>
 
-![Osoby bawiące się na weselu; Photo by Al Elmes on Unsplash](/img-local/blog/wesele.jpg)
+![Osoby bawiące się na weselu; Photo by Al Elmes on Unsplash](/img/pl/blog/wesele.jpg)
 
 Zdaje się, że kwestia [osobatywów](/osobatywy) zaczyna wchodzić do mainstreamu – choć niestety niezbyt przyjemnymi drogami.
 Europosłanka Joanna Senyszyn, choć na co dzień zażarcie walczy, by język polski włączał kobiety poprzez respektowanie feminatywów,

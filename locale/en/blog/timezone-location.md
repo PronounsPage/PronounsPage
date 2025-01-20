@@ -2,7 +2,7 @@
 
 <small>2022-12-17 | [@andrea](/@andrea)</small>
 
-![Screenshot of the profile editor on pronouns.page, the timezone section. Header: "Timezone". Description: "If you fill out this field, your card will tell people what time it is where you live. Optionally, you can also chose to publish your approximate location.". Then a select box with list of timezones along with a button "Detect". Then two switches: "Publish the continent in your card: Europe" and "Publish the area in your card: Amsterdam"](/img-local/blog/timezone-editor.png)
+![Screenshot of the profile editor on pronouns.page, the timezone section. Header: "Timezone". Description: "If you fill out this field, your card will tell people what time it is where you live. Optionally, you can also chose to publish your approximate location.". Then a select box with list of timezones along with a button "Detect". Then two switches: "Publish the continent in your card: Europe" and "Publish the area in your card: Amsterdam"](/img/en/blog/timezone-editor.png)
 
 Our mission is to make communication easier and more inclusive.
 Letting people know what's the best way to address you is great,

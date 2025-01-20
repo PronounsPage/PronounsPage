@@ -19,7 +19,7 @@ if (!config.links.zine?.enabled) {
 useSimpleHead({
     title: translator.translate('links.zine.headerLong'),
     banner: config.links.zine.releases.length
-        ? `img-local/zine/${config.links.zine.releases[0].banner}`
+        ? `img/${config.locale}/zine/${config.links.zine.releases[0].banner}`
         : null,
 }, translator);
 
@@ -53,7 +53,7 @@ const downloadsCount = (release: ZineRelease): number => {
             <ul class="list-unstyled">
                 <li v-for="release in config.links.zine.releases" class="row">
                     <div class="col-12 col-lg-3">
-                        <img :src="`/img-local/zine/${release.cover}`" class="cover border shadow">
+                        <img :src="`/img/${config.locale}/zine/${release.cover}`" class="cover border shadow">
                     </div>
                     <div class="col-12 col-lg-9 py-3 py-lg-0 px-lg-3">
                         <h3>{{ release.title }}</h3>

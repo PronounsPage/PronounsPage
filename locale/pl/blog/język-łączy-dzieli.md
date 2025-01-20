@@ -2,7 +2,7 @@
 
 <small>2022-09-14 | [@andrea](/@andrea)</small>
 
-![Prof. Bralczyk na scenie, w tle slajd tytułowy „Wykład: Harmonia”](/img-local/blog/bralczyk-harmonia.png)
+![Prof. Bralczyk na scenie, w tle slajd tytułowy „Wykład: Harmonia”](/img/pl/blog/bralczyk-harmonia.png)
 
 Podesłano mi dzisiaj [link do fragmentu wykładu](https://www.facebook.com/watch/?v=1253316215424540)
 prof. Jerzego Bralczyka z komentarzem Macieja Kaweckiego:

@@ -2,7 +2,7 @@
 
 <small>2022-09-04 | [@andrea](/@andrea)</small>
 
-![Stetoskop z nałożonymi kolorami flagi osób niebinarnych. https://unsplash.com/photos/yo01Z-9HQAw](/img-local/blog/stethoscope.jpg)
+![Stetoskop z nałożonymi kolorami flagi osób niebinarnych. https://unsplash.com/photos/yo01Z-9HQAw](/img/pl/blog/stethoscope.jpg)
 
 Doktor Jacek Bujko, jako redaktor naczelny biuletynu lekarskiego _Vox Medici_ okręgowej izby lekarskiej w Szczecinie,
 poprosił mnie o napisanie tekstu skierowanego do społeczności lekarskiej na temat niebinarności i związanego z nią języka.

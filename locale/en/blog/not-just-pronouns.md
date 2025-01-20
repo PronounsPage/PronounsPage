@@ -2,7 +2,7 @@
 
 <small>2022-08-06 | [@andrea](/@andrea)</small>
 
-![A closeup of a closed eye with eyeshadow in the colours of trans flag (https://unsplash.com/photos/a0KL1Um0wBA)](/img-local/blog/trans-eyeshadow.png)
+![A closeup of a closed eye with eyeshadow in the colours of trans flag (https://unsplash.com/photos/a0KL1Um0wBA)](/img/en/blog/trans-eyeshadow.png)
 
 Have you seen all those stupid, easily debunked tweets about pronouns recently?
 Hot takes like “Jesus never used pronouns!” or “there's no pronouns in the Declaration of Independence!”…

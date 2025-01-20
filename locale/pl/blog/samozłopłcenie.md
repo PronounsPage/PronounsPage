@@ -2,7 +2,7 @@
 
 <small>2023-08-26 | [@Tess](/@Tess)</small>
 
-![Zdjęcie główne jest połączeniem fragmentu zdjęcia Red Neon Signage autorstwa Marah Bashir (Unsplash.com) oraz flagi osób niebinarnych. Przedstawia neon będący wizualizacją złamanego serca na tle barw żółtej, białej, fioletowej i czarnej.](/img-local/blog/broken-heart.jpg)
+![Zdjęcie główne jest połączeniem fragmentu zdjęcia Red Neon Signage autorstwa Marah Bashir (Unsplash.com) oraz flagi osób niebinarnych. Przedstawia neon będący wizualizacją złamanego serca na tle barw żółtej, białej, fioletowej i czarnej.](/img/pl/blog/broken-heart.jpg)
 
 **Tak paradoksalnie się składa, że zarówno obecność neutratywów w języku, jak i ich brak, wiąże się u mnie z działalnością aktywistyczną. Zaczynam do perfekcji opanowywać unikanie form nacechowanych płciowo, ponieważ coraz częściej ich użycie wiąże się dla mnie z rozważaniem: „czy mogę pozwolić sobie na formę, która jest dla mnie komfortowa?”.**
 
@@ -11,7 +11,7 @@ W „Niebinarnym Spisie Powszechnym” badamy m.in. powodu nieużywania form nie
 zaś najczęstszą przyczyną rezygnacji z niebinarnych form – wśród osób, które chciałyby ich używać! – był strach przed transfobią i enbyfobią.
 Tę odpowiedź zaznaczyło aż 60,3% osób respondenckich! Częsty był też strach przed stygmatyzacją z powodu „niepoprawnego” języka – aż 41,4%.
 
-{graph=/docs-local/spis-2023/general/obstacles}
+{graph=/docs/pl/spis-2023/general/obstacles}
 
 W komentarzach osób respondenckich pojawiły się dodatkowe powody, m.in. niechęć do robienia zamieszania czy stwarzania problemów
 czy zmęczenie koniecznością ciągłego wyjaśniania tematyki języka inkluzywnego.

@@ -2,7 +2,7 @@
 
 <small>2022-10-15 | [@andrea](/@andrea)</small>
 
-![Screenshot of a test account abusing the unlimted length of fields](/img-local/blog/length-validation.png)
+![Screenshot of a test account abusing the unlimted length of fields](/img/en/blog/length-validation.png)
 
 It's a standard procedure in web forms to impose limits on what can be posted through it –
 for example if a user requests changing their email to `sgjbdgkjdfsg` the form should fail
@@ -66,7 +66,7 @@ for flags it's 2, for custom flags the most common value is actually 0,
 and words, unsurprisingly, most often have the same number of items that are in the default set proposed by us.
 An example distribution looks like this:
 
-![A histogram of pronoun field length, natural distribution, peak at 3, drops to almost invisible numbers around length=20. To vertical lines added: at 64 and 128](/img-local/blog/distribution-pronouns-count.png)
+![A histogram of pronoun field length, natural distribution, peak at 3, drops to almost invisible numbers around length=20. To vertical lines added: at 64 and 128](/img/en/blog/distribution-pronouns-count.png)
 
 For each of those fields setting a cutoff point at **64 items per card** is way above the heel of the bell curve.
 With an exception of custom flags, where that value is slightly higher,

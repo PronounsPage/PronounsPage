@@ -4,6 +4,9 @@ header: true
 
 pronouns:
     enabled: true
+    morphemes:
+        - '3rd_person'
+        - '2nd_person'
     route: 'danh-xưng'
     default: 'anh'
     any: 'bất-kì'

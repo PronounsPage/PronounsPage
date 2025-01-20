@@ -1,5 +1,4 @@
-import MORPHEMES from '../data/pronouns/morphemes.ts';
-import type { Config } from '../locale/config.ts';
+import type { Config, ConfigWithEnabled } from '../locale/config.ts';
 
 import { buildDict, buildList, capitalise, escapeControlSymbols, escapePronunciationString } from './helpers.ts';
 import type { Translator } from './translator.ts';
@@ -444,7 +443,7 @@ export interface PronounUsage {
 }
 
 export class Pronoun {
-    config: Config;
+    config: ConfigWithEnabled<'pronouns'>;
     canonicalName: string;
     description: string | string[];
     normative: boolean;
@@ -463,7 +462,7 @@ export class Pronoun {
     static DESCRIPTION_MAXLENGTH = 64;
 
     constructor(
-        config: Config,
+        config: ConfigWithEnabled<'pronouns'>,
         canonicalName: string,
         description: string | string[],
         normative: boolean,
@@ -503,17 +502,19 @@ export class Pronoun {
     }
 
     pronoun(): string | null {
-        return this.morphemes[MORPHEMES[0]];
+        return this.morphemes[this.config.pronouns.morphemes[0]];
     }
 
     nameOptions(): string[] {
         const options: Set<string> = new Set();
-        const optionsN = (this.morphemes[MORPHEMES[0]] || '').split('&');
-        if (MORPHEMES.length as number === 1 || this.config.pronouns.shortMorphemes === 1) {
+        const optionsN = (this.morphemes[this.config.pronouns.morphemes[0]] || '').split('&');
+        if (this.config.pronouns.morphemes.length === 1 || this.config.pronouns.shortMorphemes === 1) {
             return optionsN;
         }
-        const optionsG: string[] = (this.morphemes[MORPHEMES[1]] || '').split('&');
-        const optionsGAlt = MORPHEMES.length > 2 ? (this.morphemes[MORPHEMES[2]] || '').split('&') : [];
+        const optionsG: string[] = (this.morphemes[this.config.pronouns.morphemes[1]] || '').split('&');
+        const optionsGAlt = this.config.pronouns.morphemes.length > 2
+            ? (this.morphemes[this.config.pronouns.morphemes[2]] || '').split('&')
+            : [];
 
         for (let i = 0; i < optionsN.length; i++) {
             const optionN = optionsN[i];
@@ -523,7 +524,7 @@ export class Pronoun {
             }
             let nameOption = `${optionN}/${optionG}`;
             if (this.config.pronouns.shortMorphemes === 3) {
-                let thirdForms = (this.morphemes[MORPHEMES[2]] || '').split('&');
+                let thirdForms = (this.morphemes[this.config.pronouns.morphemes[2]] || '').split('&');
                 if (this.config.locale === 'ru' || this.config.locale === 'ua') {
                     thirdForms = thirdForms.map((x) => `[-${x}]`);
                 }
@@ -564,13 +565,14 @@ export class Pronoun {
     merge(other: Pronoun): Pronoun {
         const descriptionA = Array.isArray(this.description) ? this.description : [this.description];
         const descriptionB = Array.isArray(other.description) ? other.description : [other.description];
+        const config = this.config;
         return new Pronoun(
             this.config,
             `${this.canonicalName}&${other.canonicalName}`,
             [...descriptionA, ...descriptionB],
             this.normative && other.normative,
             buildDict(function* (that, other) {
-                for (const morpheme of MORPHEMES) {
+                for (const morpheme of config.pronouns.morphemes) {
                     yield [morpheme, `${that.morphemes[morpheme] || ''}&${other.morphemes[morpheme] || ''}`];
                     // yield [morpheme, buildMorpheme(that.morphemes[morpheme], that.plural) + '&' + buildMorpheme(other.morphemes[morpheme], other.plural)]
                 }
@@ -691,7 +693,7 @@ export class Pronoun {
         return chunks.join('/').replace(/ $/, encodeURI(' '));
     }
 
-    static from(data: (string | null)[], config: Config): Pronoun | null {
+    static from(data: (string | null)[], config: ConfigWithEnabled<'pronouns'>): Pronoun | null {
         if (!data) {
             return null;
         }
@@ -750,22 +752,22 @@ export class Pronoun {
 
         if (config.pronouns.plurals) {
             extraFields += 1;
-            if (![0, 1].includes(parseInt(data[MORPHEMES.length]!))) {
+            if (![0, 1].includes(parseInt(data[config.pronouns.morphemes.length]!))) {
                 return null;
             }
             if (config.pronouns.honorifics) {
                 extraFields += 1;
-                if (![0, 1].includes(parseInt(data[MORPHEMES.length + 1]!))) {
+                if (![0, 1].includes(parseInt(data[config.pronouns.morphemes.length + 1]!))) {
                     return null;
                 }
             }
         }
 
-        if (data.length === MORPHEMES.length + extraFields - 1) {
+        if (data.length === config.pronouns.morphemes.length + extraFields - 1) {
             data.push(''); // description
         }
 
-        if (data.length !== MORPHEMES.length + extraFields ||
+        if (data.length !== config.pronouns.morphemes.length + extraFields ||
             data[0]!.length === 0 ||
             data[data.length - 1]!.length > Pronoun.DESCRIPTION_MAXLENGTH ||
             data.slice(1, data.length - extraFields).filter((s) => s !== null && s.length > 24).length
@@ -774,18 +776,18 @@ export class Pronoun {
         }
 
         const m: Record<string, string> = {};
-        for (const i in MORPHEMES) {
-            m[MORPHEMES[parseInt(i)]] = data[parseInt(i)]!;
+        for (const i in config.pronouns.morphemes) {
+            m[config.pronouns.morphemes[parseInt(i)]] = data[parseInt(i)]!;
         }
 
         return new Pronoun(
             config,
-            `${m[MORPHEMES[0]]}/${m[MORPHEMES[1]]}`,
+            `${m[config.pronouns.morphemes[0]]}/${m[config.pronouns.morphemes[1]]}`,
             data[data.length - 1]!,
             false,
             m,
-            config.pronouns.plurals ? data[MORPHEMES.length]!.split('').map((p) => parseInt(p) === 1) : [false],
-            config.pronouns.honorifics ? data[MORPHEMES.length + 1]!.split('').map((p) => parseInt(p) === 1) : [false],
+            config.pronouns.plurals ? data[config.pronouns.morphemes.length]!.split('').map((p) => parseInt(p) === 1) : [false],
+            config.pronouns.honorifics ? data[config.pronouns.morphemes.length + 1]!.split('').map((p) => parseInt(p) === 1) : [false],
             [],
             '__generator__',
             false,

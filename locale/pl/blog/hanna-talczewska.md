@@ -2,7 +2,7 @@
 
 <small>2024-04-29 | [@Tess](/@Tess)</small>
 
-![Zdjęcie profilowe Hanny](/img-local/blog/hanna-talczewska.png)
+![Zdjęcie profilowe Hanny](/img/pl/blog/hanna-talczewska.png)
 
 Część osób transpłciowych oraz niebinarnych decyduje się na zmianę imienia dwukrotnie – najpierw na imię neutralne płciowo, nadawane zarówno osobom z „M”, jak i z „K” w dowodzie, a dopiero potem, po zakończeniu drogi prawnej, na imię właściwe. Hanna Talczewska uznała, że metody obecnie przyjęte w naszej społeczności są utrudnianiem sobie życia i spróbowała nowego podejścia.
 
