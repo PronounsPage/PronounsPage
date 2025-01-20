@@ -841,7 +841,8 @@ const kinds: SearchKind[] = [
                         kind: this.kind,
                         url: `${encodeURIComponent(base)}/${firstEventDay}`,
                         title: eventName,
-                        image: { src: `/flags/${event.display.name}.png` },
+                        image: event.display.type === 'flag' ? { src: `/flags/${event.display.name}.png` } : undefined,
+                        icon: event.display.type === 'icon' ? event.display.name : undefined,
                         content: '',
                         date,
                     };
