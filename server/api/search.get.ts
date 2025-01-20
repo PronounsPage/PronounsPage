@@ -836,13 +836,21 @@ const kinds: SearchKind[] = [
                         { day: event.getRange(year) },
                     );
 
+                    let image = undefined;
+                    let icon = undefined;
+                    if (event.display.type === 'flag') {
+                        image = { src: `/flags/${event.display.name}.png`, class: event.display.class };
+                    } else if (event.display.type === 'icon') {
+                        icon = event.display.name;
+                    }
+
                     return {
                         id,
                         kind: this.kind,
                         url: `${encodeURIComponent(base)}/${firstEventDay}`,
                         title: eventName,
-                        image: event.display.type === 'flag' ? { src: `/flags/${event.display.name}.png` } : undefined,
-                        icon: event.display.type === 'icon' ? event.display.name : undefined,
+                        image,
+                        icon,
                         content: '',
                         date,
                     };

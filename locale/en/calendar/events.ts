@@ -87,8 +87,8 @@ export default [
     ),
     new Event('Marriage Referendum Anniversary (Ireland)', '_hrc', 5, day(22), EventLevel.Day),
     new Event('Freedom to Marry Day (US)', '_hrc', 2, day(12), EventLevel.Day),
-    new Event('Anniversary of the Decriminalisation of Homosexuality in England and Wales (1967)', '_law', 7, day(27), EventLevel.Day),
-    new Event('Anniversary of the Decriminalisation of Homosexuality in Scotland (1981)', '_law', 2, day(1), EventLevel.Day),
+    new Event('Anniversary of the Decriminalisation of Homosexuality in England and Wales (1967)', { type: 'flag', name: '_law', class: 'invertible' }, 7, day(27), EventLevel.Day),
+    new Event('Anniversary of the Decriminalisation of Homosexuality in Scotland (1981)', { type: 'flag', name: '_law', class: 'invertible' }, 2, day(1), EventLevel.Day),
     new Event('{/terminology#two%20spirit=Two Spirit} Awareness Day (US)', 'Two Spirit_', 7, day(11), EventLevel.Day, ['two spirit']),
     new Event('LGBT Center Awareness Day (US)', null, 10, day(19), EventLevel.Day),
     new Event('{https://twitter.com/_EQUALGROUND_/status/1440232964286124050=Lesbian Visibility Day} (Sri Lanka)', 'Lesbian', 9, day(21), EventLevel.Day),
@@ -402,7 +402,7 @@ export default [
         (year) => year >= 2024,
     ),
     new Event('Dissociative Identity Disorder Awareness Day', '_plurality', 3, day(5), EventLevel.Day),
-    new Event('{https://worldngoday.org/=World NGO Day}', '_law', 2, day(27), EventLevel.Day),
+    new Event('{https://worldngoday.org/=World NGO Day}', { type: 'flag', name: '_law', class: 'invertible' }, 2, day(27), EventLevel.Day),
 
     // --- dynamic date ---
 
