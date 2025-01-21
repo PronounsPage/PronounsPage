@@ -288,7 +288,7 @@ pronouns:
             adverb_because: '#wegen'
             adverb_back_then: '#zeit'
             adverb_by: '#seits'
-        examples: ['💫', '💙', '🦄']
+        examples: ['💫', '🧡', '🦄']
     mirror:
         route: 'spiegelpronomen'
         name: 'Spiegelpronomen / Mirror Pronouns'
