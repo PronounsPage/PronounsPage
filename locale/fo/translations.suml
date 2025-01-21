@@ -96,12 +96,12 @@ pronouns:
             Sjálvt um fyri nógvum er tað sera týdningarmikið at fólk brúka bestemt fornøvn at tosa um tey,
             so eru tað eisini onnur sum ikki leggja í hvørji fornøvn man brúkar fyri tey - so leingi sum tað er greitt í kontekstinum hvønn man tosar um.
         options: 'Sí møguleikarnar [share]{/pronouns=her}.'
-    
+    ask:
         header:
-             'Spyr um fornøvn'
+            ask: 'Spyr um fornøvn'
             ask-me: 'Spyr meg'
         short:
-             'spyr'
+            ask: 'spyr'
             ask-me: 'spyr meg'
         description: >
             Summi fólk dáma betur at vera spurd um fornøvn regluliga, tí fornøvnini kunnu broytast eftir umstøðum, tíð ella eftir flótandi støðuna av kynssamleikanum.
@@ -285,7 +285,7 @@ terminology:
         #    description:
         gender:
             name: 'Kyn'
-            description: Hvør ein persónur er
+            description: 'Hvør ein persónur er'
         gender_expression:
             name: 'Kynsúttrykk'
             description: 'Soleiðis kyni hjá onkrum verður víst til onnur'
@@ -1192,8 +1192,8 @@ quotation:
 
 localise:
     shorter: 'Legg aftrat'
-    short: 'Leggur aftrat málútgávur'
-    long: 'Vilt tú gera eina málútgáva? Feitt! Vinarliga hygg eftur'
+    short: 'Legg aftrat málútgávur'
+    long: 'Vilt tú gera eina málútgáva? Feitt! Vinarliga hygg her'
     longLink: 'hesa vegleiðingina!'
 
 images:

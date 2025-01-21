@@ -5,9 +5,9 @@ header: true
 
 pronouns:
     enabled: true
-    route: 'pronouns'
-    default: 'he'
-    any: 'any'
+    route: 'fornøvn'
+    default: 'hann'
+    any: 'øll'
     plurals: true
     honorifics: false
     generator:
@@ -16,12 +16,12 @@ pronouns:
     multiple:
         name: 'Interchangeable forms'
         description: >
-            Many nonbinary people use more than one form interchangeably
-            and are fine with being called either of them.
-            Some like when others alternate between those forms when talking about them.
-        examples: ['he&she', 'he&they', 'she&they']
+            Fleiri ikki-biner fólk brúka meira enn ein form
+            og hava tað fínt við at vera umrødd við øllum teimum formunum.
+            Summi dáma væl, tá onnur skifta millum teir formarnar, tá tosað verður um tey.
+        examples: ['hann&hon', 'hann&tey', 'hon&tey']
     null:
-        routes: ['avoiding', 'no-pronouns', 'null', 'pronounless', 'nullpronominal', 'nameself']
+        routes: ['sleppa-undan', 'eingin-fornøvn', 'null', 'fornavnleys', 'nullnavn']
         morphemes:
             pronoun_subject: '#'
             pronoun_object: '#'
@@ -31,44 +31,44 @@ pronouns:
         examples: [':Andrea', ':S']
         ideas:
             -
-                header: 'Use names or initials instead of pronouns'
+                header: 'Brúka nøvn ella forbókstavir í staðin fyri fornøvn'
                 normative: true
                 examples:
-                    - ['I talked to him yesterday', 'I talked to {/:Sky=Sky} yesterday']
-                    - ['She is really beautiful', '{/:Soph=Soph} is really beautiful']
+                    - ['Eg tosaði við hann í gjár.', 'Eg tosaði við I talked to {/:Sofía=Sofíu} í gjár']
+                    - ['Hon er øgiliga vøkur', '{/:Sissal=Sissal} er øgiliga vøkur']
                     -
-                        - 'Her graduation starts soon'
-                        - '{/:J=J}''s graduation starts soon'
+                        - 'Hennara roynd byrjar skjótt'
+                        - 'Royndin hjá {/:J=J} byrjar skjótt'
             -
-                header: 'Passive voice'
+                header: 'Tolsøgn'
                 normative: true
                 examples:
-                    - ['He answered the phone', 'The phone was answered']
+                    - ['Hann svaraði telefonina', 'Telefonin var svarað']
                     -
-                        - 'Wen takes good care of her cat'
-                        - 'Wen''s cat is well cared for'
+                        - 'Virgar ansar væl eftir hansara kettu'
+                        - 'Kettan hjá Virgari var væl ansað eftir'
             -
-                header: 'Rephrasing the sentence (circumlocution)'
+                header: 'Umorðan av setninginum (umskriving)'
                 normative: true
                 examples:
-                    - ['Lior did it all by himself', 'Lior did it all without any help']
-                    - ['Gael talks in his sleep', 'Gael talks while sleeping']
+                    - ['Lávus gjørdi alt einsamallur', 'Lávus gjørdi alt uttan nakrað hjálp']
+                    - ['Gunnbjørn tosar meðan hann svevur', 'Gunnbjørn tosar í svøvni']
             -
-                header: 'Replacing a pronoun with a descriptive noun or phrase'
+                header: 'Útskifting av fornøvnum við lýsandi navnorðum ella orðafellum'
                 normative: true
                 examples:
-                    - ['She landed the plane safely', 'The pilot landed the plane safely']
-                    - ['This is Lea, she is into painting', 'This is Lea. My friend is into painting']
-                    - ['She argues that…', 'The person who started this discussion argues that…']
+                    - ['Hon lendi flogfarið í øllum góðum', 'Flogskiparin lendi flogfari í øllum góðum']
+                    - ['Hetta er Lea, hon dámar væl at mála', 'Hetta er Lea. Vinur mín dámar væl at mála']
+                    - ['Hon heldur, at…', 'Tann, sum byrjaði hetta kjakið, heldur at…']
             -
-                header: 'Dropping pronouns'
+                header: 'At sleppa fornøvnum'
                 normative: true
                 examples:
-                    - ['Did you buy Tex her gift?', 'Did you buy Tex a gift?']
-                    - ['Yes, I bought it for her. I will give it to her tomorrow.', 'Yes, I bought it. I will give it tomorrow.']
+                    - ['Keypti tú Teu hennara gávu?', 'Keypti tú eina gávu til Teu?']
+                    - ['Ja, eg kepti gávuna til hana. Eg gevi henni gávuna í morgin.', 'Ja, eg keypti gávuna. Eg fari at geva gávuna í morgin.']
     emoji:
-        description: 'Emojiself pronouns'
-        history: '{https://lgbta.wikia.org/wiki/Emojiself_Pronouns=Emojiself} pronouns are intended for online communication and not supposed to be pronounced.'
+        description: 'Kenslutegn-fornøvn (Emojiself)'
+        history: '{https://lgbta.wikia.org/wiki/Emojiself_Pronouns="Emojiself"} fornøvn eru ætlað til samskifti á netinum og skulu ikki úttalast.'
         morphemes:
             pronoun_subject: '#'
             pronoun_object: '#'
@@ -77,18 +77,18 @@ pronouns:
             reflexive: '#self'
         examples: ['💫', '💙']
     mirror:
-        route: 'mirror'
-        name: 'Mirror pronouns / Mirrorpronominal'
+        route: 'spegl'
+        name: 'Spegilsfornøvn'
         description: >
-            A person who uses mirror pronouns wants to be referred to with the same pronouns as the person talking.
+            Ein persónur, sum brúkar spegilsfornøvn, vil verða nevndur við somu fornøvnum sum tann, sum tosar.
         example:
-            - 'Person A uses mirror pronouns.'
-            - 'Person B uses {/she=she/her}, so when she talks about person A, she uses “she/her” to refer to her.'
-            - 'Person C uses {/ze=ze/hir} interchangeably with {/fae=fæ/fær}, so when ze talks about person A, fea uses either ze/hir or fæ/fær to refer to fær.'
-    others: 'Other pronouns'
+            - 'Persónur A brúkar spegilsfornøvn.'
+            - 'Persónur B brúkar {/hon=hon/hennara}, so tá hon tosar um persón A, brúkar hon "hon/hennara" at umtalað við hana við'
+            - 'Persónur C brúkar {/tey=tey/teirra} skiftandi við {/hin=hin/hinara}, so tá tey tosar um persón A, brúkar hin antin tey/teirra ella hin/hinara til at umtalað hina við.'
+    others: 'Onnur fornøvn'
 
 pronunciation:
-    enabled: true
+    enabled: false
     voices:
         GB:
             language: 'en-GB'
@@ -97,14 +97,14 @@ pronunciation:
 
 sources:
     enabled: true
-    route: 'sources'
+    route: 'keldur'
     submit: true
     mergePronouns: {}
-    extraTypes: ['avoiding', 'nounself']
+    extraTypes: ['sleppa-undan', 'nounself']
 
 nouns:
     enabled: true
-    route: 'dictionary'
+    route: 'orðabók'
     collapsable: false
     plurals: true
     pluralsRequired: false
@@ -115,7 +115,7 @@ nouns:
         enabled: false
 
 community:
-    route: 'terminology'
+    route: 'felagsskapur'
 
 inclusive:
     enabled: false
@@ -154,7 +154,7 @@ terminology:
         -
             key: 'prejudice'
             text: 'prejudice'
-    route: 'terminology'
+    route: 'orð'
 
 names:
     enabled: false
@@ -179,19 +179,19 @@ english:
 
 faq:
     enabled: true
-    route: 'faq'
+    route: 'oss'
 
 links:
     enabled: true
     split: false
-    route: 'links'
+    route: 'leinkir'
     blogRoute: 'blog'
     links:
         -
             icon: 'globe-europe'
             url: 'https://web.archive.org/web/20220928213020/http://pronoun.is/'
             headline: 'Pronoun.is'
-            extra: '– inspiration for this website.'
+            extra: '– var íblástri fyri hesa heimasíðuna.'
     academic: {}
     mediaGuests: []
     mediaMentions: []
@@ -202,10 +202,10 @@ links:
 
 contact:
     enabled: true
-    route: 'contact'
+    route: 'samband'
     team:
         enabled: true
-        route: 'team'
+        route: 'liðið'
 
 workshops:
     enabled: false
@@ -217,7 +217,7 @@ support:
 
 user:
     enabled: true
-    route: 'account'
+    route: 'brúkari'
     termsRoute: 'terms'
     privacyRoute: 'privacy'
 
@@ -242,7 +242,7 @@ profile:
 
 calendar:
     enabled: true
-    route: 'calendar'
+    route: 'kalendari'
 
 census:
     enabled: false
