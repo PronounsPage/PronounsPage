@@ -1,0 +1,252 @@
+locale: 'fo'
+# dir: 'rtl'
+
+header: true
+
+pronouns:
+    enabled: true
+    route: 'fornøvn'
+    default: 'hann'
+    any: 'øll'
+    plurals: true
+    honorifics: false
+    generator:
+        enabled: true
+        slashes: true
+    multiple:
+        name: 'Interchangeable forms'
+        description: >
+            Fleiri ikki-biner fólk brúka meira enn ein form
+            og hava tað fínt við at vera umrødd við øllum teimum formunum.
+            Summi dáma væl, tá onnur skifta millum teir formarnar, tá tosað verður um tey.
+        examples: ['hann&hon', 'hann&tey', 'hon&tey']
+    null:
+        routes: ['sleppa-undan', 'eingin-fornøvn', 'null', 'fornavnleys', 'nullnavn']
+        morphemes:
+            pronoun_subject: '#'
+            pronoun_object: '#'
+            possessive_determiner: '#''s'
+            possessive_pronoun: '#''s'
+            reflexive: '#self'
+        examples: [':Andrea', ':S']
+        ideas:
+            -
+                header: 'Brúka nøvn ella forbókstavir í staðin fyri fornøvn'
+                normative: true
+                examples:
+                    - ['Eg tosaði við hann í gjár.', 'Eg tosaði við I talked to {/:Sofía=Sofíu} í gjár']
+                    - ['Hon er øgiliga vøkur', '{/:Sissal=Sissal} er øgiliga vøkur']
+                    -
+                        - 'Hennara roynd byrjar skjótt'
+                        - 'Royndin hjá {/:J=J} byrjar skjótt'
+            -
+                header: 'Tolsøgn'
+                normative: true
+                examples:
+                    - ['Hann svaraði telefonina', 'Telefonin var svarað']
+                    -
+                        - 'Virgar ansar væl eftir hansara kettu'
+                        - 'Kettan hjá Virgari var væl ansað eftir'
+            -
+                header: 'Umorðan av setninginum (umskriving)'
+                normative: true
+                examples:
+                    - ['Lávus gjørdi alt einsamallur', 'Lávus gjørdi alt uttan nakrað hjálp']
+                    - ['Gunnbjørn tosar meðan hann svevur', 'Gunnbjørn tosar í svøvni']
+            -
+                header: 'Útskifting av fornøvnum við lýsandi navnorðum ella orðafellum'
+                normative: true
+                examples:
+                    - ['Hon lendi flogfarið í øllum góðum', 'Flogskiparin lendi flogfari í øllum góðum']
+                    - ['Hetta er Lea, hon dámar væl at mála', 'Hetta er Lea. Vinur mín dámar væl at mála']
+                    - ['Hon heldur, at…', 'Tann, sum byrjaði hetta kjakið, heldur at…']
+            -
+                header: 'At sleppa fornøvnum'
+                normative: true
+                examples:
+                    - ['Keypti tú Teu hennara gávu?', 'Keypti tú eina gávu til Teu?']
+                    - ['Ja, eg kepti gávuna til hana. Eg gevi henni gávuna í morgin.', 'Ja, eg keypti gávuna. Eg fari at geva gávuna í morgin.']
+    emoji:
+        description: 'Kenslutegn-fornøvn (Emojiself)'
+        history: '{https://lgbta.wikia.org/wiki/Emojiself_Pronouns="Emojiself"} fornøvn eru ætlað til samskifti á netinum og skulu ikki úttalast.'
+        morphemes:
+            pronoun_subject: '#'
+            pronoun_object: '#'
+            possessive_determiner: '#''s'
+            possessive_pronoun: '#''s'
+            reflexive: '#self'
+        examples: ['💫', '💙']
+    mirror:
+        route: 'spegl'
+        name: 'Spegilsfornøvn'
+        description: >
+            Ein persónur, sum brúkar spegilsfornøvn, vil verða nevndur við somu fornøvnum sum tann, sum tosar.
+        example:
+            - 'Persónur A brúkar spegilsfornøvn.'
+            - 'Persónur B brúkar {/hon=hon/hennara}, so tá hon tosar um persón A, brúkar hon "hon/hennara" at umtalað við hana við'
+            - 'Persónur C brúkar {/tey=tey/teirra} skiftandi við {/hin=hin/hinara}, so tá tey tosar um persón A, brúkar hin antin tey/teirra ella hin/hinara til at umtalað hina við.'
+    others: 'Onnur fornøvn'
+
+pronunciation:
+    enabled: false
+    voices:
+        GB:
+            language: 'en-GB'
+            voice: 'Emma'
+            engine: 'neural'
+
+sources:
+    enabled: true
+    route: 'keldur'
+    submit: true
+    mergePronouns: {}
+    extraTypes: ['sleppa-undan', 'nounself']
+
+nouns:
+    enabled: true
+    route: 'orðabók'
+    collapsable: false
+    plurals: true
+    pluralsRequired: false
+    categories: []
+    declension: false
+    submit: true
+    templates:
+        enabled: false
+
+community:
+    route: 'felagsskapur'
+
+inclusive:
+    enabled: false
+
+terminology:
+    enabled: true
+    published: true
+    categories:
+        -
+            key: 'sexual orientation'
+            text: 'sexual orientation'
+        -
+            key: 'romantic orientation'
+            text: 'romantic orientation'
+        -
+            key: 'tertiary orientation'
+            text: 'tertiary orientation'
+        -
+            key: 'gender'
+            text: 'gender'
+        -
+            key: 'gender expression'
+            text: 'gender expression'
+        -
+            key: 'relationship model'
+            text: 'relationship model'
+        -
+            key: 'language'
+            text: 'language'
+        -
+            key: 'attraction'
+            text: 'attraction'
+        -
+            key: 'politics'
+            text: 'politics'
+        -
+            key: 'prejudice'
+            text: 'prejudice'
+    route: 'orð'
+
+names:
+    enabled: false
+
+people:
+    enabled: false
+
+# optional, but would be nice to have
+english:
+    enabled: true
+    route: 'english'
+    pronounGroups:
+        -
+            name: 'Normative forms'
+            description:
+                - >
+                    Because of the limitations of <language> grammar, or simply because they just prefer it that way,
+                    many nonbinary people decide to simply use “he” ({/on=„on”}) or “she” ({/ona=„ona”})
+                    – either the same as their gender assigned at birth or the opposite.
+                    That doesn't make them any less nonbinary! Pronouns ≠ gender.
+            table: { on: 'Masculine', ona: 'Feminine' }
+
+faq:
+    enabled: true
+    route: 'oss'
+
+links:
+    enabled: true
+    split: false
+    route: 'leinkir'
+    blogRoute: 'blog'
+    links:
+        -
+            icon: 'globe-europe'
+            url: 'https://web.archive.org/web/20220928213020/http://pronoun.is/'
+            headline: 'Pronoun.is'
+            extra: '– var íblástri fyri hesa heimasíðuna.'
+    academic: {}
+    mediaGuests: []
+    mediaMentions: []
+    recommended: []
+    blog: false
+    zine:
+        enabled: false
+
+contact:
+    enabled: true
+    route: 'samband'
+    team:
+        enabled: true
+        route: 'liðið'
+
+workshops:
+    enabled: false
+    route: 'workshops'
+    email: 'workshops@pronouns.page'
+
+support:
+    enabled: true
+
+user:
+    enabled: true
+    route: 'brúkari'
+    termsRoute: 'terms'
+    privacyRoute: 'privacy'
+
+profile:
+    enabled: true
+    editorEnabled: true
+    defaultWords:
+        -
+            header: 'Honorifics'
+            values: ['[no honorific]', 'mx.', 'mr.', 'ms.', 'sir', 'ma"am', 'madam', 'sai', 'mir', 'shazam', 'zam', 'comrade']
+        -
+            header: 'Person and family descriptions'
+            values: ['person', 'man', 'woman', 'lady', 'dude', 'enby', 'boy', 'girl', 'buddy', 'pal', 'bro', 'sis', 'sib']
+        -
+            header: 'Compliments'
+            values: ['pretty', 'handsome', 'cute', 'hot', 'sexy']
+        -
+            header: 'Relationship descriptions'
+            values: ['friend', 'partner', 'boyfriend', 'girlfriend', 'enbyfriend', 'joyfriend', 'husband', 'wife', 'kissmate', 'darling', 'beloved', 'boo']
+    flags:
+        defaultPronoun: 'they'
+
+calendar:
+    enabled: true
+    route: 'kalendari'
+
+census:
+    enabled: false
+
+redirects: []
+
+api: ~
