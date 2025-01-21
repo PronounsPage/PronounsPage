@@ -5,8 +5,14 @@ header: true
 
 pronouns:
     enabled: true
+    morphemes:
+        - 'pronoun_subject'
+        - 'pronoun_object'
+        - 'possessive_determiner'
+        - 'possessive_pronoun'
+        - 'reflexive'
     route: 'fornøvn'
-    default: 'hann'
+    default: 'he'  # TODO set it to 'hann' once it exists in pronouns.tsv
     any: 'øll'
     plurals: true
     honorifics: false
