@@ -2,7 +2,7 @@
 
 <small>2022-07-11 | [@andrea](/@andrea)</small>
 
-![Okładka recenzowanej książki](/img-local/blog/deaver-najlepsze.png)
+![Okładka recenzowanej książki](/img/pl/blog/deaver-najlepsze.png)
 
 Trochę ciężko recenzować książkę, której nawet się w całości nie zdołało zmęczyć.
 A ja nie tylko ją zrecenzuję ale też z całego serca polecę, ha!

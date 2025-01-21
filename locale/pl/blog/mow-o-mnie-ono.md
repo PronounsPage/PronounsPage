@@ -2,7 +2,7 @@
 
 <small>2022-11-08 | [@Szymon](/@Szymon)</small>
 
-![Okładka recenzowanej książki](/img-local/blog/mow-o-mnie-ono.jpg)
+![Okładka recenzowanej książki](/img/pl/blog/mow-o-mnie-ono.jpg)
 
 Razem z Dagiem Fajtem z [Tranzycji.pl](https://tranzycja.pl) zostałem poproszony przez Wydawnictwo Foksal o językową konsultację książki
 „Mów o mnie ono. Dlaczego współczesne dzieci szukają swojej płci?” autorstwa Katarzyny Skrzydłowskiej-Kalukin i Joanny Sokolińskiej.

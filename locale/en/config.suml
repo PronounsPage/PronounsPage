@@ -6,6 +6,12 @@ disableTranslationProposals: true
 
 pronouns:
     enabled: true
+    morphemes:
+        - 'pronoun_subject'
+        - 'pronoun_object'
+        - 'possessive_determiner'
+        - 'possessive_pronoun'
+        - 'reflexive'
     route: 'pronouns'
     default: 'he'
     any: 'any'

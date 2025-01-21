@@ -2,7 +2,7 @@
 
 <small>2024-10-13 | [@Tess](/@Tess)</small>
 
-![](/img-local/blog/beyond-labels/beyond-labels-0.jpg)
+![](/img/pl/blog/beyond-labels/beyond-labels-0.jpg)
 
 **Powiedzieć, że targi Beyond Labels mnie zachwyciły, to nic nie powiedzieć. Dawno nie opuściłom żadnego miejsca z tak silnym poczuciem „chcę więcej”. Nie wiem, gdzie i kiedy odbędzie się czwarta edycja, ale już w myślach dopisuję ją do kalendarza.**
 
@@ -41,13 +41,13 @@ Wspomnę też jeszcze o lokalizacji. Klaster Innowacji Społeczno-Gospodarczych 
 — Anna Tess Gołębiowska
 
 {gallery={
-    "/img-local/blog/beyond-labels/beyond-labels-1.jpg": "",
-    "/img-local/blog/beyond-labels/beyond-labels-2.jpg": "",
-    "/img-local/blog/beyond-labels/beyond-labels-3.jpg": "",
-    "/img-local/blog/beyond-labels/beyond-labels-4.jpg": "",
-    "/img-local/blog/beyond-labels/beyond-labels-5.jpg": "",
-    "/img-local/blog/beyond-labels/beyond-labels-6.jpg": "",
-    "/img-local/blog/beyond-labels/beyond-labels-7.jpg": "",
-    "/img-local/blog/beyond-labels/beyond-labels-8.jpg": "",
-    "/img-local/blog/beyond-labels/beyond-labels-9.jpg": "",
+    "/img/pl/blog/beyond-labels/beyond-labels-1.jpg": "",
+    "/img/pl/blog/beyond-labels/beyond-labels-2.jpg": "",
+    "/img/pl/blog/beyond-labels/beyond-labels-3.jpg": "",
+    "/img/pl/blog/beyond-labels/beyond-labels-4.jpg": "",
+    "/img/pl/blog/beyond-labels/beyond-labels-5.jpg": "",
+    "/img/pl/blog/beyond-labels/beyond-labels-6.jpg": "",
+    "/img/pl/blog/beyond-labels/beyond-labels-7.jpg": "",
+    "/img/pl/blog/beyond-labels/beyond-labels-8.jpg": "",
+    "/img/pl/blog/beyond-labels/beyond-labels-9.jpg": "",
 }}

@@ -2,7 +2,7 @@
 
 <small>2022-02-22 | [@andrea](/@andrea)</small>
 
-![napis „-ę” na tle rozmytej flagi osób niebinarnych](/img-local/blog/ę.png)
+![napis „-ę” na tle rozmytej flagi osób niebinarnych](/img/pl/blog/ę.png)
 
 Użycie końcówki -ę do [tworzenia neutratywów](/tworzenie-neutratywów) zdaje się być rozsądnym pomysłem
 – w końcu ma ją wiele rzeczowników w rodzaju nijakim/[neutralnym](/rodzaj-neutralny), np. „dziecię”, „kurczę”.

@@ -2,7 +2,7 @@
 
 <small>2023-01-23 | [@Tess](/@Tess)</small>
 
-![Stockowe zdjęcie ilustracyjne przedstawiające osobę pracującą na laptopie](/img-local/blog/laptop-ręce.jpg)
+![Stockowe zdjęcie ilustracyjne przedstawiające osobę pracującą na laptopie](/img/pl/blog/laptop-ręce.jpg)
 
 **Choć nauka nie ma żadnych wątpliwości co do istnienia niebinarności, to nadal nie wiemy, ile właściwie jest osób niebinarnych. Na szczęście danych przybywa. Dziś o spostrzeżeniach Oli Szelezin, badaczki społecznej.**
 

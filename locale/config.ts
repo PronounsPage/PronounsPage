@@ -54,7 +54,80 @@ export interface Config {
     ads?: Toggable<AdsConfig>;
     redirects: RedirectConfig[];
     api?: ApiConfig | null;
+    /**
+     * Configuration to be set if this locale represents a macrolanguage. A
+     * macrolanguage is a language that has multiple individual languages that
+     * are considered to be variations of the macrolanguage.
+     *
+     * For example, written Norwegian is a macrolanguage that includes Bokmål
+     * and Nynorsk.
+     */
+    macrolanguage?: MacrolanguageConfig;
 }
+
+/**
+ * Configuration for macrolanguages. A macrolanguage is a language that
+ * has multiple individual languages that are considered to be variations of the
+ * macrolanguage.
+ *
+ * For example, written Norwegian is a macrolanguage that includes Bokmål and
+ * Nynorsk.
+ */
+export interface MacrolanguageConfig {
+    /**
+     * Whether the locale is a macrolanguage.
+     */
+    enabled?: boolean;
+
+    /**
+     * Which individual languages are part of the macrolanguage. These will be
+     * used to generate the list of individual languages on the language
+     * switcher.
+     */
+    languages?: IndividualLanguageConfig[];
+}
+
+/**
+ * Configuration for individual languages that are part of a macrolanguage.
+ */
+export interface IndividualLanguageConfig {
+    /**
+     * The language code of the individual language.
+     */
+    code: string;
+
+    /**
+     * The language codes that should be used for the individual language. This
+     * is used to redirect the user to the correct language when they visit the
+     * macrolanguage's route, based on their browser's Accept-Language header.
+     * If omitted, the user will not be automatically redirected, and will have
+     * to manually select the individual language.
+     *
+     * @example
+     * ```yaml
+     * languages:
+     *     -
+     *         code: 'nb'
+     *         matches: ['nb', 'nob', 'nb-NO']
+     *     -
+     *         code: 'nn'
+     *         matches: ['nn', 'nno', 'nn-NO']
+     * ```
+     */
+    matches?: string[];
+}
+
+export type ConfigModule = 'pronouns' | 'pronunciation' | 'sources' | 'nouns' | 'inclusive' | 'terminology' | 'names'
+    | 'people' | 'english' | 'faq' | 'links' | 'contact' | 'workshops' | 'support' | 'user' | 'profile' | 'calendar'
+    | 'census' | 'ads';
+
+export type ConfigWithEnabled<M extends ConfigModule> = Config & {
+    [K in M]: { enabled: true };
+};
+
+export const isEnabled = <M extends ConfigModule>(config: Config, module: M): config is ConfigWithEnabled<M> => {
+    return !!config[module]?.enabled;
+};
 
 interface FormatConfig {
     timezone: string;
@@ -69,6 +142,11 @@ export interface PronounsConfig {
      * prefix to the route path of an individual pronoun (translated)
      */
     prefix?: string;
+    /**
+     * available morpheme identifiers for a pronoun,
+     * typically named after their grammatical function in english snake_case
+     */
+    morphemes: string[];
     /**
      * fallback pronoun, must be the canonical name of a known pronoun of this locale
      */
@@ -311,10 +389,17 @@ interface PronunciationConfig {
     ipa?: boolean;
     voices: Record<string, PronunciationVoiceConfig>;
 }
+
+export type PronunciationVoiceConfig = AwsPollyPronunciationVoiceConfig | NarakeetPronunciationVoiceConfig;
+
 /**
  * @see https://docs.aws.amazon.com/polly/latest/dg/voicelist.html
  */
-interface PronunciationVoiceConfig {
+export interface AwsPollyPronunciationVoiceConfig {
+    /**
+     * text-to-speech provider (aws_polly is the default, if not specified)
+     */
+    provider?: 'aws_polly';
     /**
      * language code
      */
@@ -324,9 +409,23 @@ interface PronunciationVoiceConfig {
      */
     voice: VoiceId;
     /**
-     * voice engine
+     * voice engine (default: 'standard')
      */
-    engine: Engine;
+    engine?: Engine;
+}
+export interface NarakeetPronunciationVoiceConfig {
+    /**
+     * text-to-speech provider
+     */
+    provider: 'narakeet';
+    /**
+     * language code
+     */
+    language: string;
+    /**
+     * voice name
+     */
+    voice: string;
 }
 
 interface SourcesConfig {

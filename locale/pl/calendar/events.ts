@@ -32,7 +32,7 @@ export default [
 
     // --- static date ---
     new Event('Tęczowa Noc', null, 8, day(7), EventLevel.Day),
-    new Event('Rocznica Dekryminalizacji Homoseksualności w Polsce (1932)', '_law', 9, day(1), EventLevel.Day, ['homosexual', 'gay']),
+    new Event('Rocznica Dekryminalizacji Homoseksualności w Polsce (1932)', { type: 'flag', name: '_law', class: 'invertible' }, 9, day(1), EventLevel.Day, ['homosexual', 'gay']),
     new Event('Rocznica Rozpoczęcia Akcji „Hiacynt” (1985)', null, 11, day(15), EventLevel.Day, ['homophobia']),
     new Event('{https://www.facebook.com/429249150318/posts/10164869405325319=Polski Dzień Osób Niebinarnych}', 'Nonbinary', 3, day(9), EventLevel.Day, ['nonbinary']),
     new Event('Dzień Pamięci Milo Mazurkiewicz', '_black-ribbon', 5, day(6), EventLevel.Day, ['transgender', 'nonbinary']),
@@ -45,7 +45,7 @@ export default [
     new Event('Dzień Świadomości nt. Osób o {/terminologia#two%20spirit=Dwóch Duszach} (Kanada)', 'Two Spirit_', 3, day(21), EventLevel.Day, ['two spirit']),
     new Event('Dzień Świadomości nt. Zaginionych i Zamordowanych Rdzennych Kobiet, Dziewczyn i Osób o {/terminologia#two%20spirit=Dwóch Duszach} (USA/Kanada)', 'Two Spirit_', 5, day(5), EventLevel.Day, ['two spirit']),
     new Event('Dzień Świadomości nt. Zaburzeń Dysocjacyjnych Tożsamości', '_plurality', 3, day(5), EventLevel.Day),
-    new Event('{https://worldngoday.org/=Światowy Dzień Organizacji Pozarządowych}', '_law', 2, day(27), EventLevel.Day),
+    new Event('{https://worldngoday.org/=Światowy Dzień Organizacji Pozarządowych}', { type: 'flag', name: '_law', class: 'invertible' }, 2, day(27), EventLevel.Day),
 
     // --- one-off events ---
 

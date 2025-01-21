@@ -2,7 +2,7 @@
 
 <small>2024-03-19 | [@andrea](/@andrea)</small>
 
-![Okładka recenzowanej książki](/img-local/blog/cielesnosc-milosc-seksualnosc.png)
+![Okładka recenzowanej książki](/img/pl/blog/cielesnosc-milosc-seksualnosc.png)
 
 Podesłano nam do zrecenzowania polskie wydanie książki „Cielesność, miłość, seksualność”
 francuskiej seksuolożki Charline Vermont. I muszę przyznać, że czytanie jej co chwilę przynosiło mi uśmiech na twarz.

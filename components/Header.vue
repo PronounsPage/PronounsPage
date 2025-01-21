@@ -153,7 +153,7 @@
             class="container"
         >
             <a href="https://discord.pronouns.page" target="_blank" rel="noopener">
-                <img src="/img-local/blog/community-discord-banner.png" class="w-100 shadow" alt="We've launched a community server! discord.pronouns.page">
+                <img :src="`/img/${config.locale}/blog/community-discord-banner.png`" class="w-100 shadow" alt="We've launched a community server! discord.pronouns.page">
             </a>
         </div>
         <div v-if="$locales[config.locale].published === false" class="alert alert-warning mb-0 mx-5 text-center">
@@ -163,12 +163,12 @@
         <div v-if="showCensus" class="container position-relative">
             <nuxt-link :to="{ name: 'census' }">
                 <img
-                    src="/img-local/census/census-banner-horizontal.png"
+                    :src="`/img/${config.locale}/census/census-banner-horizontal.png`"
                     alt="Na tle flagi osób niebinarnych (cztery poziome pasy: żółty, biały, fioletowy, czarny) tekst: Trwa trzecia edycja największego badania języka osób niebinarnych! Jakich form używamy? Jak unikamy upłciowionego języka? Jak nasz język rozwija się i zmienia? Wypełnij naszą ankietę, by pomóc nam to zbadać! Niebinarny Spis Powszechny 2023; zaimki.pl/spis"
                     class="w-100 shadow d-none d-md-block"
                 >
                 <img
-                    src="/img-local/census/census-banner-horizontal-mobile.png"
+                    :src="`/img/${config.locale}/census/census-banner-horizontal-mobile.png`"
                     alt="Na tle flagi osób niebinarnych (cztery poziome pasy: żółty, biały, fioletowy, czarny) tekst: Trwa trzecia edycja największego badania języka osób niebinarnych! Jakich form używamy? Jak unikamy upłciowionego języka? Jak nasz język rozwija się i zmienia? Wypełnij naszą ankietę, by pomóc nam to zbadać! Niebinarny Spis Powszechny 2023; zaimki.pl/spis"
                     class="w-100 shadow d-md-none"
                 >
@@ -187,12 +187,12 @@
         >
             <nuxt-link to="/blog/spis-2023">
                 <img
-                    src="/img-local/census/census-banner-report-horizontal.png"
+                    :src="`/img/${config.locale}/census/census-banner-report-horizontal.png`"
                     alt="Na tle flagi osób niebinarnych (cztery poziome pasy: żółty, biały, fioletowy, czarny) tekst: Przedstawiamy raport z trzeciej edycji największego badania języka osób niebinarnych! Niebinarny Spis Powszechny 2023; zaimki.pl/spis"
                     class="w-100 shadow d-none d-md-block"
                 >
                 <img
-                    src="/img-local/census/census-banner-report-horizontal-mobile.png"
+                    :src="`/img/${config.locale}/census/census-banner-report-horizontal-mobile.png`"
                     alt="Na tle flagi osób niebinarnych (cztery poziome pasy: żółty, biały, fioletowy, czarny) tekst: Niebinarny Spis Powszechny 2023; Przeczytaj raport z badania! zaimki.pl/spis"
                     class="w-100 shadow d-md-none"
                 >

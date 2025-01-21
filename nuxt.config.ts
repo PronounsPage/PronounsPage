@@ -1,12 +1,15 @@
 import fs from 'node:fs';
 import path from 'path';
 
+import { resolvePath } from '@nuxt/kit';
 import yamlPlugin from '@rollup/plugin-yaml';
 import { sentryVitePlugin } from '@sentry/vite-plugin';
 import { defineNuxtConfig } from 'nuxt/config';
 import type { RouteMeta } from 'vue-router';
 
+import extendPages from './hooks/pages-extend.ts';
 import type { Config } from './locale/config.ts';
+import localeDescriptions from './locale/locales.ts';
 import type { Translations } from './locale/translations.ts';
 import mdPlugin from './plugins/rollup/md.ts';
 import sumlPlugin from './plugins/rollup/suml.ts';
@@ -82,23 +85,18 @@ export default defineNuxtConfig({
         compilerOptions: {
             whitespace: 'preserve',
         },
-        transformAssetUrls: {
-            // disable transforming on <img src> because components/Header.vue has optional
-            // /img-local/census/census-banner-horizontal.png and /img-local/census/census-banner-horizontal-mobile.png
-            img: [],
-        },
     },
     runtimeConfig: {
         public: {
             env: process.env.ENV,
             baseUrl: process.env.BASE_URL,
             homeUrl: process.env.HOME_URL || 'https://pronouns.page',
-            allLocalesUrls: process.env.ALL_LOCALES_URLS!.split(','),
+            allLocalesUrls: process.env.ALL_LOCALES_URLS?.split(','),
             version,
             publicKey,
             turnstileSiteKey: process.env.TURNSTILE_SITEKEY,
             cloudfront: process.env.CLOUDFRONT,
-            heartbeatLink: process.env.HEARTBEAT_LINK!,
+            heartbeatLink: process.env.HEARTBEAT_LINK,
             shopifyStorefrontToken: process.env.SHOPIFY_STOREFRONT_TOKEN ?? '',
             plausible: {
                 enabled: !!process.env.PLAUSIBLE_API_HOST,
@@ -215,16 +213,21 @@ export default defineNuxtConfig({
         plugins: postCssPlugins,
     },
     hooks: {
-        'pages:extend'(routes) {
-            if (config.nouns.enabled) {
-                for (const subroute of config.nouns.subroutes || []) {
-                    routes.push({
-                        path: `/${encodeURIComponent(subroute)}`,
-                        name: `nouns-${subroute}`,
-                        file: `~/data/nouns/${subroute}.vue`,
-                    });
-                }
+        'pages:extend': extendPages(config),
+        async 'nitro:config'(nitroConfig) {
+            if (nitroConfig.publicAssets === undefined) {
+                nitroConfig.publicAssets = [];
             }
+            const codes = ['_', ...localeDescriptions.map((localeDescription) => localeDescription.code)];
+            nitroConfig.publicAssets.push(...(await Promise.all(codes.map(async (code) => [{
+                baseURL: `/docs/${code}`,
+                dir: await resolvePath(`~/locale/${code}/docs`),
+                maxAge: 0,
+            }, {
+                baseURL: `/img/${code}`,
+                dir: await resolvePath(`~/locale/${code}/img`),
+                maxAge: 0,
+            }]))).flat());
         },
     },
     eslint: {

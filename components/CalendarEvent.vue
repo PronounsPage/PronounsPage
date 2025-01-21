@@ -52,6 +52,7 @@ const eventParam = computed((): string | null => {
             v-if="event.display.type === 'flag'"
             :alt="$t(`flags_alt.${event.display.name.replace(/'/g, '*').replace(/ /g, '_')}`) || ''"
             :img="`/flags/${event.display.name}.png`"
+            :style="event.display.class"
         />
         <Icon v-else :v="event.display.name" />
     </template>

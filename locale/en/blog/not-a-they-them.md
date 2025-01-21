@@ -2,7 +2,7 @@
 
 <small>2022-07-29 | [@andrea](/@andrea)</small>
 
-![A person (https://unsplash.com/photos/xX7sYu7iRZk) with a pronoun pin (https://unsplash.com/photos/NxB2c2hakYI) instead of their head](/img-local/blog/a-they-them.png)
+![A person (https://unsplash.com/photos/xX7sYu7iRZk) with a pronoun pin (https://unsplash.com/photos/NxB2c2hakYI) instead of their head](/img/en/blog/a-they-them.png)
 
 You know what really grinds my gears? Using pronoun sets as nouns and confusing pronouns with gender.
 “Eli is a they/them”, “theydies and gentletheys!”, “Maxi came out as a they/them”, this kind of thing.

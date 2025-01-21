@@ -11,6 +11,7 @@ export interface SearchDocument {
     title: string;
     titleSmall?: string | undefined;
     image?: SearchDocumentImage | undefined;
+    icon?: string | undefined;
     content: string;
     contentHidden?: string;
     date?: string;

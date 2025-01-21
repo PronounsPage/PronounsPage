@@ -2,7 +2,7 @@
 
 <small>2022-07-29 | [@andrea](/@andrea)</small>
 
-![Trzy kopie książki na stole](/img-local/blog/deaver-kopie.jpg)
+![Trzy kopie książki na stole](/img/pl/blog/deaver-kopie.jpg)
 
 W tym tygodniu ukazała się polska wersja [książki Mason Deaver „Wszystkiego, co najlepsze”](https://weneedya.pl/produkt/wszystkiego-co-najlepsze/).
 [Nasz kolektyw](/kolektyw-rjn) z dumą objął ją mecenatem merytorycznym,
@@ -50,7 +50,7 @@ wśród samych osób niebinarnych zaimki ono/jeno są całkiem popularne!
 
 <div class="wide-escape border">
 
-{graph=/docs-local/spis-2022/general/pronouns}
+{graph=/docs/pl/spis-2022/general/pronouns}
 
 </div>
 

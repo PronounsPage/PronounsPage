@@ -4,6 +4,21 @@ header: true
 
 pronouns:
     enabled: true
+    morphemes:
+        - 'nominative'
+        - 'genitive'
+        - 'nonreflexive_verb_past'
+        - 'dative'
+        - 'accusative'
+        - 'instrumental'
+        - 'prepositional'
+        - 'instrumental_with_preposition'
+        - 'genitive_with_preposition'
+        - 'reflexive_verb_past'
+        - 'short_adjective'
+        - 'adjective'
+        - 'possessive'
+        - 'definitive'
     route: 'pronouns'
     default: 'он'
     any: 'любые'

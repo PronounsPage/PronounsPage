@@ -76,9 +76,18 @@ export const EventLevel = {
 
 type EventLevelValue = typeof EventLevel[keyof typeof EventLevel];
 
+type EventImage = {
+    type: 'flag';
+    name: string;
+    class?: string;
+} | {
+    type: 'icon';
+    name: string;
+};
+
 export class Event {
     name: string;
-    display: { type: 'flag' | 'icon'; name: string };
+    display: EventImage;
     month: number;
     generator: (monthDays: Generator<Day, void>) => Generator<Day, void>;
     level: EventLevelValue;
@@ -91,7 +100,7 @@ export class Event {
 
     constructor(
         name: string,
-        display: { type: 'flag' | 'icon'; name: string } | string | null,
+        display: EventImage | string | null,
         month: number,
         generator: (monthDays: Generator<Day, void>) => Generator<Day, void>,
         level: EventLevelValue,

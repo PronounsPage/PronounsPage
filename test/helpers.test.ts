@@ -4,6 +4,7 @@ import {
     escapeControlSymbols,
     unescapeControlSymbols,
     convertPronunciationStringToSsml,
+    convertPronunciationStringToNarakeetFormat,
     escapePronunciationString,
 } from '../src/helpers.ts';
 
@@ -53,7 +54,7 @@ describe('when unescaping control symbols', () => {
     });
 });
 
-describe('when escaping pronunciation', () => {
+describe('when escaping pronunciation to SSML', () => {
     test.each([
         {
             description: 'slashes get escaped',
@@ -104,5 +105,42 @@ describe('when converting pronunciation', () => {
         },
     ])('$description', ({ pronunciationString, ssml }) => {
         expect(convertPronunciationStringToSsml(pronunciationString)).toBe(ssml);
+    });
+});
+
+describe('when converting pronunciation to Narakeet format', () => {
+    test.each([
+        {
+            description: 'simple text is passed as-is',
+            pronunciationString: 'text',
+            narakeet: 'text',
+        },
+        {
+            description: 'slashes describe IPA phonemes',
+            pronunciationString: '/ðeɪ/',
+            narakeet: '[ðeɪ]{ipa}',
+        },
+        {
+            description: 'simple text and slashes can be combined',
+            pronunciationString: '/ðeɪ/ are',
+            narakeet: '[ðeɪ]{ipa} are',
+        },
+        {
+            description: 'slashes can be escaped at front',
+            pronunciationString: String.raw`w\/o, n/A`,
+            narakeet: 'w/o, n/A',
+        },
+        {
+            description: 'slashes can be escaped at back',
+            pronunciationString: String.raw`w/o, n\/A`,
+            narakeet: 'w/o, n/A',
+        },
+        {
+            description: 'provided HTML is escaped',
+            pronunciationString: '<break time="1s"/>',
+            narakeet: '&lt;break time=&quot;1s&quot;/&gt;',
+        },
+    ])('$description', ({ pronunciationString, narakeet }) => {
+        expect(convertPronunciationStringToNarakeetFormat(pronunciationString)).toBe(narakeet);
     });
 });

@@ -2,7 +2,7 @@
 
 <small>2024-06-22 | [Kolektyw „Rada Języka Neutralnego”](/kolektyw-rjn), [Tess](/@tess)</small>
 
-![](/img-local/blog/polityka-sakowski-tworek.png)
+![](/img/pl/blog/polityka-sakowski-tworek.png)
 
 Wraz z 43 organizacjami LGBT+ podpisałośmy przygotowane przez zespół Tranzycja.pl oświadczenie skierowane do redakcji „Polityki” będące odpowiedzią na publikację pełnego przekłamań artykułu Łukasza Sakowskiego i Dominiki Tworek.
 

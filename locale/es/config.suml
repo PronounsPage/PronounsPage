@@ -4,6 +4,17 @@ header: true
 
 pronouns:
     enabled: true
+    morphemes:
+        - 'pronoun'
+        - 'direct_object_pronoun'
+        - 'definite_article'
+        - 'indefinite_article'
+        - 'plural_pronoun'
+        - 'plural_definite_article'
+        - 'plural_indefinite_article'
+        - 'plural_direct_object_pronoun'
+        - 'inflection'
+        - 'inflection_c'
     route: 'pronombres'
     default: 'él'
     any: 'cualquiera'
@@ -192,7 +203,7 @@ links:
             entries:
                 -
                     icon: 'comment-alt-edit'
-                    url: '/docs-local/Trabajo de fin de grado – Aleksandra Szmidt – Pronombres no binarios.pdf'
+                    url: '/docs/es/Trabajo de fin de grado – Aleksandra Szmidt – Pronombres no binarios.pdf'
                     headline: 'Szmidt, A. (2022) Los pronombres no binarios en español: análisis de las opiniones de hispanohablantes sobre los pronombres neutros en cuanto al género.'
                     extra: 'Kraków.'
                     quote: >
@@ -204,7 +215,7 @@ links:
                         Con todo, el conocimiento de estas formas no es tan difundido.
                 -
                     icon: 'comment-alt-edit'
-                    url: '/docs-local/Michał Koźmiński – Los neutrativos en estadística.pdf'
+                    url: '/docs/es/Michał Koźmiński – Los neutrativos en estadística.pdf'
                     headline: 'Koźmiński, M. (2022) Los neutrativos en estadística: ¿cómo se habla de las personas no binarias?'
                     extra: 'Kraków. {https://www.umcs.pl/pl/nowy-numer,20408.htm=Reflections. Students'' Scientific Papers UMCS}'
                     quote: >

@@ -2,7 +2,7 @@
 
 <small>2024-08-21 | [@andrea](/@andrea)</small>
 
-![Zdjęcie ilustracyjne: kartka papieru z napisem "Regulamin"](/img-local/blog/regulamin.png)
+![Zdjęcie ilustracyjne: kartka papieru z napisem "Regulamin"](/img/pl/blog/regulamin.png)
 
 Zadano nam ostatnio bardzo ciekawe pytanie:
 

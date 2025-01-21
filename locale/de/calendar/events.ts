@@ -40,7 +40,7 @@ export default [
     ),
     new Event(
         'Jahrestag der dritten Option im Personenstandsgesetz in Deutschland',
-        '_law',
+        { type: 'flag', name: '_law', class: 'invertible' },
         12,
         day(22),
         EventLevel.Day,
@@ -73,7 +73,7 @@ export default [
     ),
     new Event(
         'Selbstbestimmungsgesetz in Deutschland',
-        '_law',
+        { type: 'flag', name: '_law', class: 'invertible' },
         11,
         day(1),
         EventLevel.Day,
@@ -84,7 +84,7 @@ export default [
     ),
     new Event(
         'Ehenamen- und Geburtsnamensrechtreform in Deutschland',
-        '_law',
+        { type: 'flag', name: '_law', class: 'invertible' },
         5,
         day(1),
         EventLevel.Day,

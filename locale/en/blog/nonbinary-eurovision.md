@@ -2,7 +2,7 @@
 
 <small>2024-03-06 | [@andrea](/@andrea), [@T_Vos](/@T_Vos)</small>
 
-![](https://zaimki.pl/img-local/blog/eurovision-2024.png)
+![](/img/pl/blog/eurovision-2024.png)
 
 <div class="alert alert-warning">
     <span class="fal fa-exclamation-triangle"></span>

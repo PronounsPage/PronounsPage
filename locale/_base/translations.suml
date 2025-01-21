@@ -61,6 +61,12 @@ home:
             we don't assume their gender and don't exclude them for any reason.
     million: 'We’re celebrating 1 million registered accounts! Thanks, y’all!'
 
+# Screen for selecting an individual language locale when the locale is a
+# macrolanguage (e.g. "no" [Norwegian], which includes both Bokmål and Nynorsk)
+macrolanguage:
+    title: 'Choose a language'
+    prompt: 'Select a language to view pronouns.page in.'
+
 pronouns:
     header: 'Pronouns'
     headerLong: 'Pronouns'

@@ -2,7 +2,7 @@
 
 <small>2021-12-20 | [@andrea](/@andrea)</small>
 
-![Zdjęcie autorstwa Charla Folschera z portalu Unsplash przedstawiające drewniane ludziki, z których jedno dusi drugie. Dodana przez nas chmurka dialogowa z ust duszącego: „Czemu nie chcesz ze mną rozmawiać?”](/img-local/blog/warto-rozmawiać.png)
+![Zdjęcie autorstwa Charla Folschera z portalu Unsplash przedstawiające drewniane ludziki, z których jedno dusi drugie. Dodana przez nas chmurka dialogowa z ust duszącego: „Czemu nie chcesz ze mną rozmawiać?”](/img/pl/blog/warto-rozmawiać.png)
 
 Słysząc piękne frazesy o tym, że „warto rozmawiać”, że „potrzeba dialogu”, że „trzeba się wsłuchać w argumenty drugiej strony”,
 często tylko kiwamy potakująco głowami. No bo z czym tu się nie zgodzić? Otwartość na dialog to przecież tak potrzebna postawa!

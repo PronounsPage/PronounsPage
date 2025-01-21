@@ -15,12 +15,13 @@ definePageMeta({
 });
 
 const { $translator: translator } = useNuxtApp();
+const config = useConfig();
+
 useSimpleHead({
     title: translator.translate('links.translinguistics.headerLong'),
-    banner: 'img-local/trans-linguistics.png',
+    banner: `img/${config.locale}/trans-linguistics.png`,
 }, translator);
 
-const config = useConfig();
 if (config.links.translinguistics === undefined) {
     throw new Error('config.links.translinguistics is undefined');
 }

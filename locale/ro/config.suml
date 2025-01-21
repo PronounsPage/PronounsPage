@@ -4,6 +4,12 @@ header: true
 
 pronouns:
     enabled: true
+    morphemes:
+        - 'pronoun_n'
+        - 'pronoun_dg'
+        - 'strengthening'
+        - 'first_article'
+        - 'second_article'
     route: 'pronume'
     default: 'ei'
     any: 'oricare'

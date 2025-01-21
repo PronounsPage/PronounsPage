@@ -1,7 +1,8 @@
 <template>
     <div class="d-md-flex justify-content-between align-items-center">
         <h4 class="my-md-0">
-            {{ $locales[locale].name }} {{ $locales[locale].extra ? `(${$locales[locale].extra})` : '' }}
+            {{ $locales[locale].name }}
+            <small v-if="$locales[locale].extra" class="text-muted">({{ $locales[locale].extra }})</small>
         </h4>
         <div v-if="profile" class="d-flex gap-2">
             <LocaleLink :locale="locale" :link="`/@${username}`" class="btn btn-primary">

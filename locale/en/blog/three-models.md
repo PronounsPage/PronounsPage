@@ -2,7 +2,7 @@
 
 <small>2024-06-16 | [@andrea](/@andrea)</small>
 
-![Illustration of the three models. The first part consists of two boxes, a pink one with a drawing of a vulva and a ♀ symbol, and a blue one with a drawing of a penis and a ♂ symbol. The second part consists of a vertival line going in gradient from pink (marked with ♀) through purplue (marked with ⚧) to blue (marked with ♂). The third part is a purple icon of a raised fist.](/img-local/blog/three-models.png)
+![Illustration of the three models. The first part consists of two boxes, a pink one with a drawing of a vulva and a ♀ symbol, and a blue one with a drawing of a penis and a ♂ symbol. The second part consists of a vertival line going in gradient from pink (marked with ♀) through purplue (marked with ⚧) to blue (marked with ♂). The third part is a purple icon of a raised fist.](/img/en/blog/three-models.png)
 
 <div class="alert alert-warning">
     <span class="fal fa-exclamation-triangle"></span>

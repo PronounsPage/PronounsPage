@@ -7,13 +7,12 @@ import pathToRegexp from 'path-to-regexp';
 import { beforeAll, describe, expect, test, vi } from 'vitest';
 import type { RouteRecordRaw } from 'vue-router';
 
-import routerOptions from '../../app/router.options.ts';
-import allLocales from '../../locale/locales.ts';
-import type { Translations } from '../../locale/translations.ts';
-import { loadSumlFromBase } from '../../server/loader.ts';
-import { deepGet, deepListKeys } from '../../src/helpers.ts';
-
+import routerOptions from '~/app/router.options.ts';
 import type { Config } from '~/locale/config.ts';
+import allLocales from '~/locale/locales.ts';
+import type { Translations } from '~/locale/translations.ts';
+import { loadSumlFromBase } from '~/server/loader.ts';
+import { deepGet, deepListKeys } from '~/src/helpers.ts';
 
 const baseTranslations = loadSumlFromBase('locale/_base/translations') as Translations;
 const typeFlexibleKeys = new Set(['home.generator.alt']);
@@ -131,11 +130,13 @@ describe.each(allLocales)('translations for $code', ({ code, published }) => {
         }
 
         vi.resetModules();
-        const { default: nuxtConfig } = await import('../../nuxt.config.ts');
+        const { default: extendPages } = await import('../../hooks/pages-extend.ts');
 
         const baseRoutes = routerOptions.routes!(global.originalRoutes) as RouteRecordRaw[];
         const extendedRoutes: NuxtPage[] = [];
-        nuxtConfig.hooks!['pages:extend']!(extendedRoutes);
+
+        extendPages(config)(extendedRoutes);
+
         const routes = [...baseRoutes, ...extendedRoutes];
         const paths = routes.filter((route) => route.name !== 'all').map((route) => pathToRegexp(route.path));
 

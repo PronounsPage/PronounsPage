@@ -2,7 +2,7 @@
 
 <small>2023-02-11 | [@Szymon](/@Szymon)</small>
 
-![Zdjęcie wyciętych kawałków papieru z podpisami ułożonych w trzy grupy: „je-”, „nie–” i „-nu”; „ni-”, „j–” i „-ą”; „nie-”, „je–” i „-go”](/img-local/blog/zaimki-wycinanki.jpg)
+![Zdjęcie wyciętych kawałków papieru z podpisami ułożonych w trzy grupy: „je-”, „nie–” i „-nu”; „ni-”, „j–” i „-ą”; „nie-”, „je–” i „-go”](/img/pl/blog/zaimki-wycinanki.jpg)
 
 Ostatnio trochę odświeżyłyśmy podstrony z zaimkami, dodając więcej przykładowych zdań, 
 by w pełni zaprezentować wszystkie formy w jakich występują.

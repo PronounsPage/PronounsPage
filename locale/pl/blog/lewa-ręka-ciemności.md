@@ -2,7 +2,7 @@
 
 <small>2022-01-25 | [Aleksander Hill-Obszyński](/@aleksander.obs)</small>
 
-![Ursula Le Guin. Photo by Marian Wood Kolisch, CC BY-SA 2.0](/img-local/blog/ursula-le-guin.jpg)
+![Ursula Le Guin. Photo by Marian Wood Kolisch, CC BY-SA 2.0](/img/pl/blog/ursula-le-guin.jpg)
 
 <div class="alert alert-info">
     <p>

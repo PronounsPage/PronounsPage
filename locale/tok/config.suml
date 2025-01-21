@@ -4,6 +4,8 @@ header: true
 
 pronouns:
     enabled: false
+    morphemes:
+        - 'pronoun'
     route: 'nimi'
     default: 'ona'
     any: false

@@ -2,7 +2,7 @@
 
 <small>2023-09-13 | [@Tess](/@Tess)</small>
 
-![Zdjęcia osób kandydujących, od lewej: Jan Gierzyński, Irys Barda, San Kocoń, Miłosz Rabus](/img-local/blog/osoby-niebinarne-na-listy-wyborcze.png)
+![Zdjęcia osób kandydujących, od lewej: Jan Gierzyński, Irys Barda, San Kocoń, Miłosz Rabus](/img/pl/blog/osoby-niebinarne-na-listy-wyborcze.png)
 
 <p class="small">Od lewej: Jan Gierzyński, Irys Barda, San Kocoń, Miłosz Rabus</p>
 

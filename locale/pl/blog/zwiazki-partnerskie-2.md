@@ -2,7 +2,7 @@
 
 <small>2024-09-25 | [@Tess](/@Tess)</small>
 
-![Zdjęcie grupowe osób uczestniczących w spotkaniu](/img-local/blog/kprm-2-0.jpg)
+![Zdjęcie grupowe osób uczestniczących w spotkaniu](/img/pl/blog/kprm-2-0.jpg)
 
 **Kolejne spotkanie w Kancelarii Prezesa Rady Ministrów, skromniejsze, lecz wciąż całkiem liczne grono. Ministra ds. Równości ponownie zaprosiła queerowe osoby aktywistyczne do rozmowy o ustawie o związkach partnerskich. I chyba w końcu mamy konkrety.**
 
@@ -51,10 +51,10 @@ Stworzenie pojęcia związków partnerskich okazało się wymagać nowelizacji p
 — Anna Tess Gołębiowska
 
 {gallery={
-    "/img-local/blog/kprm-2-1.jpg": "",
-    "/img-local/blog/kprm-2-2.jpg": "",
-    "/img-local/blog/kprm-2-3.jpg": "",
-    "/img-local/blog/kprm-2-4.jpg": "",
-    "/img-local/blog/kprm-2-5.jpg": "",
-    "/img-local/blog/kprm-2-6.jpg": "",
+    "/img/pl/blog/kprm-2-1.jpg": "",
+    "/img/pl/blog/kprm-2-2.jpg": "",
+    "/img/pl/blog/kprm-2-3.jpg": "",
+    "/img/pl/blog/kprm-2-4.jpg": "",
+    "/img/pl/blog/kprm-2-5.jpg": "",
+    "/img/pl/blog/kprm-2-6.jpg": "",
 }}

@@ -175,7 +175,7 @@ const fetchChart = () => {
                                         <template v-for="locale in s.el.profiles">
                                             <li v-if="$locales[locale]" :key="locale">
                                                 <LocaleLink :link="`/@${s.el.username}`" :locale="locale">
-                                                    {{ $locales[locale].name }}
+                                                    {{ $locales[locale].fullName }}
                                                 </LocaleLink>
                                             </li>
                                         </template>

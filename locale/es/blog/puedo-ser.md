@@ -2,7 +2,7 @@
 
 <small>2022-11-19 | [@andrea](/@andrea) | Traducido el 2024-06-18 por [@Kaix0](/@Kaix0)</small>
 
-![Capturas de pantalla de títulos de las publicaciones en reddit (en inglés), todas citadas abajo](/img-local/blog/can-i-be.png)
+![Capturas de pantalla de títulos de las publicaciones en reddit (en inglés), todas citadas abajo](/img/es/blog/can-i-be.png)
 
 Recientemente he notado que muchas publicaciones en algunos subreddits que sigo son básicamente peticiones de validación a la identidad propia.
 Aquí unos pocos ejemplos (traducidos) de sólo uno de ellos ([r/Nonbinary](https://reddit.com/r/Nonbinary)):

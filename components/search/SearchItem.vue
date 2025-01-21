@@ -44,6 +44,7 @@ const searchKindHasImage = computed(() => {
                     :alt="document.image.alt"
                     loading="lazy"
                 >
+                <Icon v-else-if="document.icon" :v="document.icon" class="h3" />
             </div>
             <div class="col">
                 <Spelling :text="document.content" />

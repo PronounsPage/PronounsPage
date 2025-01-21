@@ -11,14 +11,15 @@ definePageMeta({
     translatedPaths: (config) => translatedPathByConfigModule(config.census),
 });
 const { $translator: translator } = useNuxtApp();
+const config = useConfig();
 const dialogue = useDialogue();
+
 useSimpleHead({
     title: translator.translate('census.headerLong'),
     description: translator.translate('census.description')[0],
-    banner: 'img-local/census/census-banner.png',
+    banner: `img/${config.locale}/census/census-banner.png`,
 }, translator);
 
-const config = useConfig();
 if (!config.census.enabled) {
     throw new Error('config.census is disabled');
 }

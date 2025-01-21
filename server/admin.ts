@@ -6,7 +6,7 @@ import type { LocaleDescription } from '~/locale/locales.ts';
 import type { Database } from '~/server/db.ts';
 import type { LocaleStatsData, OverallStatsData } from '~/src/stats.ts';
 
-export type LocalDescriptionWithConfig = Omit<LocaleDescription, 'matches'> & { config: Config };
+export type LocalDescriptionWithConfig = Omit<LocaleDescription, 'matches' | 'fullName'> & { config: Config };
 
 export interface StatRow {
     id: string;

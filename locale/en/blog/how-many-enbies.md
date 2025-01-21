@@ -2,7 +2,7 @@
 
 <small>2022-04-28 | [@andrea](/@andrea)</small>
 
-![A pie chart from https://www150.statcan.gc.ca/n1/daily-quotidien/220427/g-b001-eng.htm showing that 48.83% of responders were cis men, 50.83% were cis women, and out of the remaining 0.33%: 27.68% were trans men, 31.30% trans women and 41.02% were nonbinary](/img-local/blog/canadian-census.png)
+![A pie chart from https://www150.statcan.gc.ca/n1/daily-quotidien/220427/g-b001-eng.htm showing that 48.83% of responders were cis men, 50.83% were cis women, and out of the remaining 0.33%: 27.68% were trans men, 31.30% trans women and 41.02% were nonbinary](/img/en/blog/canadian-census.png)
 
 We're being asked quite often, especially when talking to members of the academia, if we have any estimates
 regarding the number of nonbinary people (either in general, or in Poland in particular).
@@ -31,7 +31,7 @@ once the society gets liberated from the chains of cisnormativity.
 
 As an analogy, take a look at this graph of left-handedness over time:
 
-![A graph showing a sudden raise in left-handedness between 1910 and 1960 until it stabilised at around 12% after 1960](/img-local/blog/left-handedness.jpeg)
+![A graph showing a sudden raise in left-handedness between 1910 and 1960 until it stabilised at around 12% after 1960](/img/en/blog/left-handedness.jpeg)
 
 It's not like people got spoofed by some evil left-handist propaganda and suddenly started using their hands against their nature.
 Quite the opposite – around the beginning of the 20<sup>th</sup> century the society finally stopped trying to force kids to suppress their left-handedness,

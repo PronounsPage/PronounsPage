@@ -70,7 +70,7 @@ const credentials = computed(() => teamAsyncData.data.value?.credentials);
         </h2>
 
         <figure class="float-end border rounded m-3">
-            <img src="/img-local/logo/logo-full-path.svg" alt="" class="invertible">
+            <img :src="`/img/${config.locale}/logo/logo-full-path.svg`" alt="" class="invertible">
             <hr>
             <figcaption>
                 <p><T>contact.team.logo</T></p>
@@ -170,10 +170,10 @@ const credentials = computed(() => teamAsyncData.data.value?.credentials);
                         <T>contact.team.upcoming</T>
                     </template>
                     <template v-else-if="locale === config.locale">
-                        {{ $locales[locale].name }}
+                        {{ $locales[locale].fullName }}
                     </template>
                     <a v-else :href="$locales[locale].url">
-                        {{ $locales[locale].name }}
+                        {{ $locales[locale].fullName }}
                     </a>
                 </h4>
                 <ul class="list-unstyled member-list">

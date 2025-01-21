@@ -1,7 +1,7 @@
-import type { Config } from '../../locale/config.ts';
-import { Pronoun } from '../../src/classes.ts';
+import type { ConfigWithEnabled } from '~/locale/config.ts';
+import { Pronoun } from '~/src/classes.ts';
 
-const he = (config: Config): Pronoun => new Pronoun(
+const he = (config: ConfigWithEnabled<'pronouns'>): Pronoun => new Pronoun(
     config,
     'he',
     'Normative “he/him”',
@@ -20,7 +20,7 @@ const he = (config: Config): Pronoun => new Pronoun(
     true,
 );
 
-const she = (config: Config): Pronoun => new Pronoun(
+const she = (config: ConfigWithEnabled<'pronouns'>): Pronoun => new Pronoun(
     config,
     'she',
     'Normative “she/her”',
@@ -39,7 +39,7 @@ const she = (config: Config): Pronoun => new Pronoun(
     true,
 );
 
-const they = (config: Config): Pronoun => new Pronoun(
+const they = (config: ConfigWithEnabled<'pronouns'>): Pronoun => new Pronoun(
     config,
     'they',
     'Singular “they”',
@@ -66,7 +66,7 @@ export default {
     they,
 };
 
-const aer = (config: Config): Pronoun => new Pronoun(
+const aer = (config: ConfigWithEnabled<'pronouns'>): Pronoun => new Pronoun(
     config,
     'ae/aer',
     '',
@@ -84,7 +84,7 @@ const aer = (config: Config): Pronoun => new Pronoun(
     '__generator__',
     false,
 );
-const aerPlural = (config: Config): Pronoun => new Pronoun(
+const aerPlural = (config: ConfigWithEnabled<'pronouns'>): Pronoun => new Pronoun(
     config,
     'ae/aer',
     '',
@@ -102,7 +102,7 @@ const aerPlural = (config: Config): Pronoun => new Pronoun(
     '__generator__',
     false,
 );
-const aerPluralHonorific = (config: Config): Pronoun => new Pronoun(
+const aerPluralHonorific = (config: ConfigWithEnabled<'pronouns'>): Pronoun => new Pronoun(
     config,
     'ae/aer',
     '',
@@ -120,7 +120,7 @@ const aerPluralHonorific = (config: Config): Pronoun => new Pronoun(
     '__generator__',
     false,
 );
-const aerWithDescription = (config: Config): Pronoun => new Pronoun(
+const aerWithDescription = (config: ConfigWithEnabled<'pronouns'>): Pronoun => new Pronoun(
     config,
     'ae/aer',
     'Neopronoun “ae” / “æ”',
@@ -138,7 +138,7 @@ const aerWithDescription = (config: Config): Pronoun => new Pronoun(
     '__generator__',
     false,
 );
-const aerPluralWithDescription = (config: Config): Pronoun => new Pronoun(
+const aerPluralWithDescription = (config: ConfigWithEnabled<'pronouns'>): Pronoun => new Pronoun(
     config,
     'ae/aer',
     'Neopronoun “ae” / “æ”',
@@ -156,7 +156,7 @@ const aerPluralWithDescription = (config: Config): Pronoun => new Pronoun(
     '__generator__',
     false,
 );
-const aerWithEmptyPossessivePronoun = (config: Config): Pronoun => new Pronoun(
+const aerWithEmptyPossessivePronoun = (config: ConfigWithEnabled<'pronouns'>): Pronoun => new Pronoun(
     config,
     'ae/aer',
     '',
@@ -174,7 +174,7 @@ const aerWithEmptyPossessivePronoun = (config: Config): Pronoun => new Pronoun(
     '__generator__',
     false,
 );
-const aerWithEmptyReflexive = (config: Config): Pronoun => new Pronoun(
+const aerWithEmptyReflexive = (config: ConfigWithEnabled<'pronouns'>): Pronoun => new Pronoun(
     config,
     'ae/aer',
     '',
@@ -192,7 +192,7 @@ const aerWithEmptyReflexive = (config: Config): Pronoun => new Pronoun(
     '__generator__',
     false,
 );
-const aerWithUnsetPossessivePronoun = (config: Config): Pronoun => new Pronoun(
+const aerWithUnsetPossessivePronoun = (config: ConfigWithEnabled<'pronouns'>): Pronoun => new Pronoun(
     config,
     'ae/aer',
     '',
@@ -211,7 +211,7 @@ const aerWithUnsetPossessivePronoun = (config: Config): Pronoun => new Pronoun(
     false,
 );
 
-const sSlashHe = (config: Config): Pronoun => new Pronoun(
+const sSlashHe = (config: ConfigWithEnabled<'pronouns'>): Pronoun => new Pronoun(
     config,
     's/he/hir',
     '',

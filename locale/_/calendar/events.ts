@@ -12,7 +12,7 @@ export default [
     new Event('wrath_month', 'LGBTQ', 7, month, EventLevel.Month),
 
     // --- project celebrations ---
-    new Event('zaimki_birthday', '_zaimki', 7, day(23), EventLevel.Day),
+    new Event('zaimki_birthday', { type: 'flag', name: '_zaimki', class: 'invertible' }, 7, day(23), EventLevel.Day),
 
     // --- static date ---
     new Event('agender_day', 'Agender', 5, day(19), EventLevel.Day, ['agender']),

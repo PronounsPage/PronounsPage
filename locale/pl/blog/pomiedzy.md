@@ -2,7 +2,7 @@
 
 <small>2024-04-01 | [@andrea](/@andrea)</small>
 
-![Na czerwonym tle okładka książki: przeplatane palce, z lewej strony ze szpiczastymi paznokciami pomalowanymi na czerwono, z prawej ucięte krótko i niepomalowane. U góry napis „Renata Kim”, na dole „Pomiędzy”, poniżej „Historie osób niebinarnych” i logo wydawnictwa Luna](/img-local/blog/renata-kim-pomiedzy.png)
+![Na czerwonym tle okładka książki: przeplatane palce, z lewej strony ze szpiczastymi paznokciami pomalowanymi na czerwono, z prawej ucięte krótko i niepomalowane. U góry napis „Renata Kim”, na dole „Pomiędzy”, poniżej „Historie osób niebinarnych” i logo wydawnictwa Luna](/img/pl/blog/renata-kim-pomiedzy.png)
 
 Cudownie, gdy osoba publiczna z dużą platformą i dużymi zasięgami podejmuje się tematu niebinarności, wprowadzając go coraz szerzej do mainstreamu.
 Jeszcze lepiej – gdy zamiast mówić o nas bez nas, robi to, oddając głos samym osobom niebinarnym, ich bliskim oraz ekspertkom.
@@ -54,9 +54,9 @@ Koniecznie muszę też wspomnieć o cudownych ilustracjach autorstwa Dawida Grze
 Załączam trzy spośród tych udostępnionych nam przez wydawnictwo do celów promocyjnych:
 
 {gallery={
-    "/img-local/blog/pomiedzy-ilustracja-1.png": "",
-    "/img-local/blog/pomiedzy-ilustracja-2.png": "",
-    "/img-local/blog/pomiedzy-ilustracja-3.png": "",
+    "/img/pl/blog/pomiedzy-ilustracja-1.png": "",
+    "/img/pl/blog/pomiedzy-ilustracja-2.png": "",
+    "/img/pl/blog/pomiedzy-ilustracja-3.png": "",
 }}
 
 „Pomiędzy” to zbiór fascynujących rozmów, które nie tylko edukują, ale też w wielu miejscach napawają optymizmem na przyszłość.

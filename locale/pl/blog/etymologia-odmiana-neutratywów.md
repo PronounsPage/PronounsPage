@@ -2,7 +2,7 @@
 
 <small>2022-02-12 | [@andrea](/@andrea)</small>
 
-![Mockup książki z następującą okładką: flagą osób niebinarnych, łoś, napis „Słownik Neutratywów Języka Polskiego”](/img-local/blog/słownik-neutratywów.png)
+![Mockup książki z następującą okładką: flagą osób niebinarnych, łoś, napis „Słownik Neutratywów Języka Polskiego”](/img/pl/blog/słownik-neutratywów.png)
 
 W [Słowniku Neutratywów](/neutratywy) zbieramy propozycje oraz przykłady użycia
 rzeczowników w [rodzaju neutralnym](/ono) określających osoby niebinarne, na przykład:

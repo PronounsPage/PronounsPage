@@ -7,6 +7,35 @@ header: true
 
 pronouns:
     enabled: true
+    morphemes:
+        - 'pronoun_n'
+        - 'pronoun_possessive'
+        - 'pronoun_g'
+        - 'pronoun_g_acc'
+        - 'pronoun_g_prep'
+        - 'pronoun_d'
+        - 'pronoun_d_acc'
+        - 'pronoun_d_prep'
+        - 'pronoun_a'
+        - 'pronoun_a_acc'
+        - 'pronoun_a_prep'
+        - 'pronoun_i'
+        - 'pronoun_l'
+        - 'pronoun_all'
+        - 'adjective_n'
+        - 'adjective_n_c'
+        - 'adjective_n_k'
+        - 'adjective_ll'
+        - 'adjective_middle'
+        - 'verb_end_inter'
+        - 'verb_end_about'
+        - 'verb_middle_inter'
+        - 'verb_middle_inter_soft'
+        - 'verb_middle_about'
+        - 'verb_nasal'
+        - 'verb_go'
+        - 'verb_o'
+        - 'honorific'
     route: 'zaimki'
     default: 'on'
     any: 'dowolne'
@@ -199,7 +228,6 @@ sources:
     route: 'korpus'
     submit: true
     mergePronouns:
-        # ono/jej: 'ono'
         ono/jejgo: 'ono'
         # ono/jeno: 'ono'
         ono/jenu: 'ono'
@@ -794,7 +822,7 @@ links:
                         środ. «forma gramatyczna służąca do opisu osób o nieokreślonej płci, inspirowana powieścią „Perfekcyjna niedoskonałość” Jacka Dukaja»
                 -
                     icon: 'comment-alt-edit'
-                    url: '/docs-local/Klaudia Wojtasik – Polski język niebinarny studium lingwistyczno-społeczne.pdf'
+                    url: '/docs/pl/Klaudia Wojtasik – Polski język niebinarny studium lingwistyczno-społeczne.pdf'
                     headline: 'Polski język niebinarny — studium lingwistyczno-społeczne'
                     extra: ' – Klaudia Wojtasik, II Liceum Ogólnokształcące im. Marii Konopnickiej w Inowrocławiu (2023)'
                     # czy autorka nam to przysłała w 2023 roku? kojarzy mi się, że to niedawno weszło na stronę, ale w załączonym pdf-ie nie ma daty
@@ -1085,7 +1113,7 @@ links:
         -
             year: 2021
             reference: >
-                Daniec, Magdalena Maria. 2021. {/docs-local/Praca%20Magisterska%20Magdalena%20Daniec.pdf=Czy w społeczeństwie dychotomicznym płciowo jest możliwość akceptacji niebinarności płciowej? Badanie świadomości responodentów w kwestii projektowania pytań o płeć.}
+                Daniec, Magdalena Maria. 2021. {/docs/pl/Praca%20Magisterska%20Magdalena%20Daniec.pdf=Czy w społeczeństwie dychotomicznym płciowo jest możliwość akceptacji niebinarności płciowej? Badanie świadomości responodentów w kwestii projektowania pytań o płeć.}
                 Praca magisterska. Uniwersytet Gdański.
             abstract:
                 - >
@@ -1127,7 +1155,7 @@ links:
         -
             year: 2021
             reference: >
-                Majewska, Matylda. 2021. {/docs-local/Praca%20Licencjacka%20Matylda%20Majewska.pdf= Oddziaływanie języka na poczucie tożsamości płciowej osób niebinarnych.}
+                Majewska, Matylda. 2021. {/docs/pl/Praca%20Licencjacka%20Matylda%20Majewska.pdf= Oddziaływanie języka na poczucie tożsamości płciowej osób niebinarnych.}
                 Praca licencjacka. Uniwersytet Gdański.
             abstract:
                 - >
@@ -1510,8 +1538,8 @@ links:
         -
             year: 2023
             reference: >
-                Krata, Natalia. 2023. {/docs-local/Praca%20licencjacka%20Natalia%20Krata.pdf=Język wrażliwy na płeć a postrzeganie ogłoszeń o pracę. Czy inkluzywne formy mogą cokolwiek zmienić?}
-                Praca licencjacka. Uniwersytet im. Adama Mickiewicza w Poznaniu. {/docs-local/Raport%20język%20inkluzywny%20Natalia%20Krata.pdf=\[raport]}.
+                Krata, Natalia. 2023. {/docs/pl/Praca%20licencjacka%20Natalia%20Krata.pdf=Język wrażliwy na płeć a postrzeganie ogłoszeń o pracę. Czy inkluzywne formy mogą cokolwiek zmienić?}
+                Praca licencjacka. Uniwersytet im. Adama Mickiewicza w Poznaniu. {/docs/pl/Raport%20język%20inkluzywny%20Natalia%20Krata.pdf=\[raport]}.
             abstract:
                 - >
                     Język wrażliwy na płeć służy do tworzenia komunikatów wolnych od uprzedzeń i stereotypów
@@ -1534,7 +1562,7 @@ links:
         -
             year: 2023
             reference: >
-                Antkowiak, Grzegorz. 2023. {/docs-local/Praca%20magisterska%20Grzegorz%20Antkowiak.pdf=Publiczna sfera komunikacji: implementacja neutralnego płciowo języka polskiego.}
+                Antkowiak, Grzegorz. 2023. {/docs/pl/Praca%20magisterska%20Grzegorz%20Antkowiak.pdf=Publiczna sfera komunikacji: implementacja neutralnego płciowo języka polskiego.}
                 Praca magisterska. Uniwersytet im. Adama Mickiewicza w Poznaniu.
             abstract:
                 - >
@@ -1722,7 +1750,7 @@ links:
         -
             year: 2022
             reference: >
-                Oleksy, Karol. 2022. {/docs-local/Karol-Oleksy-licencjat.pdf=Uciec przed binarnością. Wykładniki niebinarności płciowej w języku polskim i czeskim.}
+                Oleksy, Karol. 2022. {/docs/pl/Karol-Oleksy-licencjat.pdf=Uciec przed binarnością. Wykładniki niebinarności płciowej w języku polskim i czeskim.}
                 Praca licencjacka. Uniwersytet Jagielloński.
             abstract:
                 - >
@@ -1742,7 +1770,7 @@ links:
         -
             year: 2024
             reference: >
-                Kantyka, Agnieszka. 2024. {/docs-local/Polish translations of non-binary genders in fantasy - Agnieszka Kantyka.pdf=Polish translations of non-binary genders in fantasy as seen in <em>Nimona</em>, <em>She-Ra and the Princesses of Power</em>, <em>The Owl House</em>, <em>The Sandman</em>, <em>Hades</em> and <em>Hades II</em>.}
+                Kantyka, Agnieszka. 2024. {/docs/pl/Polish translations of non-binary genders in fantasy - Agnieszka Kantyka.pdf=Polish translations of non-binary genders in fantasy as seen in <em>Nimona</em>, <em>She-Ra and the Princesses of Power</em>, <em>The Owl House</em>, <em>The Sandman</em>, <em>Hades</em> and <em>Hades II</em>.}
                 Praca magisterska. Uniwersytet Jagielloński.
             abstract:
                 - >
@@ -1770,7 +1798,7 @@ links:
         -
             year: 2024
             reference: >
-                Wiatrowska, Antonina. 2024. {/docs-local/Praca Licencjaka Antonina Wiatrowska.pdf=Non-Binary Language Forms in the Polish and German Translations of Bernardine Evaristo’s British Novel <em>Girl, Woman, Other</em>.}
+                Wiatrowska, Antonina. 2024. {/docs/pl/Praca Licencjaka Antonina Wiatrowska.pdf=Non-Binary Language Forms in the Polish and German Translations of Bernardine Evaristo’s British Novel <em>Girl, Woman, Other</em>.}
                 Praca licencjacka. Uniwersytet Warszawski.
             abstract:
                 - >
@@ -3090,7 +3118,7 @@ census:
                 - ['językiem rodzimym']
                 - ['kolejnym językiem']
         -
-            type: 'radio'
+            type: 'checkbox'
             question: >
                 Jak powinno nazywać się formy typu „zrobiłom”, „powiedziałoś”, „(ono) było zmęczone”?
             randomise: true
@@ -3110,7 +3138,6 @@ census:
             instruction:
                 - >
                     Chodzi nam o <strong>mowę</strong>. Następne pytanie będzie o pismo.
-                # TODO decide whether to include it
                 - >
                     Więcej informacji <a href="/zaimki" target="_blank">w zakładce „Zaimki”</a>.
                 - >
@@ -3193,7 +3220,6 @@ census:
                 - >
                     Propozycje są podane w losowej kolejności.
                     Przeczytaj uważnie, co zaznaczasz, żeby nie pomylić ze sobą podobnych opcji.
-                # TODO decide whether to include it
                 - >
                     Więcej informacji <a href="/" target="_blank">w zakładce „Zaimki”</a>.
             options:
@@ -3265,7 +3291,6 @@ census:
                 - >
                     Interesują nas preferencje, więc nawet jeśli chcesz używać danych form,
                     ale nie możesz tego bezpiecznie robić, to je zaznacz.
-                # TODO decide whether to include it
                 - >
                     Więcej informacji <a href="/rzeczowniki" target="_blank">w zakładce „Rzeczowniki”</a>.
             options:
@@ -3290,12 +3315,43 @@ census:
                 - ['pań']
                 - ['panu']
                 - ['pano']
+                # - ['towarzyszx']
+                # - ['towarzyszcze']
+                # - ['towarzyszka']
+                # - ['towarzysz']
+                # - ['towarzystwo']
+                # - ['towarzychu']
+                # - ['obywatelx']
+                # - ['obywatołło']
+                # - ['obywatelcze']
+                # - ['obywatelka']
+                # - ['obywatel']
+                # - ['obywatelstwo']
+                # - ['obywatołu']
+                # - ['jexmość']
+                # - ['jegomość']
+                # - ['jejmość']
+                # - ['jenumość']
+                # - ['jenomość']
+                # - ['jejgomość']
+                # - ['ichmość']
+                - ['(tytuł naukowy/zawodowy)', 'np. w wołaczu: doktorze, profesorko, magisterzu, inżynierko']
+                - ['człowiek', '„czy chciałby człowiek…”']
                 - ['osoba', '„czy chciałaby osoba…”']
             aggregates:
                 wyłącznie_ty:
                     operation: 'OR'
                     values: ['„per ty”']
                     exclusive: true
+                # towarzysz_:
+                #     operation: 'OR'
+                #     values: ['towarzyszx', 'towarzyszcze', 'towarzyszka', 'towarzysz', 'towarzystwo', 'towarzychu']
+                # obywatel_:
+                #     operation: 'OR'
+                #     values: ['obywatelx', 'obywatołło', 'obywatelcze', 'obywatelka', 'obywatel', 'obywatelstwo', 'obywatołu']
+                # jexmość:
+                #     operation: 'OR'
+                #     values: ['jexmość', 'jegomość', 'jejmość', 'jenumość', 'jenomość', 'jejgomość', 'ichmość']
         -
             type: 'checkbox'
             question: >
@@ -3324,7 +3380,6 @@ census:
             instruction:
                 - >
                     Na przykład mówiąc o grupie kilku mężczyzn i kilku kobiet / kilku osób niebinarnych i kilku mężczyzn itp.
-                # TODO decide whether to include it
                 - >
                     Więcej informacji o możliwych formach <a href="/grupy" target="_blank">na naszym blogu</a>.
             randomise: true

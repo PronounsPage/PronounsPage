@@ -8,14 +8,13 @@ import type { Result } from 'html-validate/node';
 import marked from 'marked';
 import { describe, expect, test } from 'vitest';
 
-import type { Config } from '../../locale/config.ts';
-import allLocales from '../../locale/locales.ts';
-import type { Translations } from '../../locale/translations.ts';
-import { loadSumlFromBase } from '../../server/loader.ts';
-import parseMarkdown from '../../src/parseMarkdown.ts';
-import { Translator } from '../../src/translator.ts';
-
+import type { Config } from '~/locale/config.ts';
+import allLocales from '~/locale/locales.ts';
+import type { Translations } from '~/locale/translations.ts';
+import { loadSumlFromBase } from '~/server/loader.ts';
 import { extractMetadata } from '~/src/blog/metadata.ts';
+import parseMarkdown from '~/src/parseMarkdown.ts';
+import { Translator } from '~/src/translator.ts';
 
 const validator = new HtmlValidate({
     extends: [

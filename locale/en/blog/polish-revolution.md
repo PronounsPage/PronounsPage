@@ -2,7 +2,7 @@
 
 <small>2023-06-07 | [@andrea](/@andrea)</small>
 
-![A bunch of books standing on a table one behind another: our zine “Poczytałosie”, Mason Deaver's “All the best”, Mark Gevisser's “Pink line” and Katarzyna Skrzydłowska-Kalukin's and Joanna Sokolińska's “Mów o mnie ono”](/img-local/blog/polish-books.jpeg)
+![A bunch of books standing on a table one behind another: our zine “Poczytałosie”, Mason Deaver's “All the best”, Mark Gevisser's “Pink line” and Katarzyna Skrzydłowska-Kalukin's and Joanna Sokolińska's “Mów o mnie ono”](/img/en/blog/polish-books.jpeg)
 
 Every once in a while I get reminded of just how much of what we do is pretty much invisible
 for most visitors of Pronouns.page, simply because a big chunk of our work is focused on a language that they don't speak 😅
@@ -162,7 +162,7 @@ Credits for coming up with this idea go to [Fundacja Trans-Fuzja](https://www.tr
 
 ## Media appearances and mentions, workshops and lectures
 
-![Screenshot from a live expert panel discussion at TęczUJ](/img-local/blog/tęczuj-panel-ekspercki.jpeg)
+![Screenshot from a live expert panel discussion at TęczUJ](/img/en/blog/tęczuj-panel-ekspercki.jpeg)
 
 If you open [zaimki.pl/media](https://zaimki.pl/media), you'll see a list of our appearances and mentions in various media outlets.
 Some of them are, admittedly, tiny, but the list also includes likes of Newsweek Poland,
@@ -181,7 +181,7 @@ Just scrolling through that list is a bit overwhelming to me.
 
 ## Explosion in the number of texts using nonbinary language
 
-![Graph described below](/img-local/blog/korpus-wykres-2021.png)
+![Graph described below](/img/en/blog/korpus-wykres-2021.png)
 
 We collect [a corpus of sources](https://zaimki.pl/korpus) (books, press articles, movies, series, games, songs…)
 that use nonbinary language. It's by no means a complete catalogue, nor are the inclusion criteria very strictly defined,
@@ -248,7 +248,7 @@ We were open to all (printable) forms of expression, which resulted in a great v
 ultimately the zine ended up containing prose, poetry, prose poetry, opinion pieces, drawings,
 and even a diagram-story.
 
-![Picture of five copies of the zine. The cover is in the colours of the nonbinary flag, it's divided into rectangles, each with a drawn character; and on the left, vertically there's the title: “Poczytałosie”](/img-local/blog/zine-polish-2022.jpeg)
+![Picture of five copies of the zine. The cover is in the colours of the nonbinary flag, it's divided into rectangles, each with a drawn character; and on the left, vertically there's the title: “Poczytałosie”](/img/en/blog/zine-polish-2022.jpeg)
 
 Fun fact: the layout of the zine was created by my partner – despite them not speaking Polish at all!
 And my husband came up with the name for it: “Poczytałosie”, which is a play on words “reading” and “moose”.

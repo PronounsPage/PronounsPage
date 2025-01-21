@@ -2,7 +2,7 @@ import fs from 'fs';
 
 import { expect, test } from 'vitest';
 
-import { buildFlags, flags } from '../src/flags.ts';
+import { buildFlags, flags } from '~/src/flags.ts';
 
 const __dirname = new URL('.', import.meta.url).pathname;
 

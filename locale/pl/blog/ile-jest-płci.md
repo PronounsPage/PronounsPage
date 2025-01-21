@@ -2,7 +2,7 @@
 
 <small>2021-10-12 | [@andrea](/@andrea), [@szymon](/@szymon)</small>
 
-![Zdjęcie ilustracyjne: Formularz, pytanie o płeć](/img-local/blog/formularz.png)
+![Zdjęcie ilustracyjne: Formularz, pytanie o płeć](/img/pl/blog/formularz.png)
 
 Ile jest płci?
 

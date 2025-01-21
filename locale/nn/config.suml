@@ -5,6 +5,10 @@ header: true
 pronouns:
     enabled: true
     route: 'pronomen'
+    morphemes:
+        - 'pronoun_subject'
+        - 'pronoun_object'
+        - 'possessive'
     default: 'han'
     any: 'kva som helst'
     plurals: false
@@ -22,9 +26,9 @@ pronouns:
         enabled: true
         slashes: true
     multiple:
-        name: 'Ombyttberre former'
+        name: 'Utskiftberre former'
         description: >
-            Mange ikkje-binære personar bruker fleire former om einannan
+            Mange ikkje-binære personar brukar fleire former om einannan
             og synest det er greitt å verta omtala med nokre av dei.
             Nokre liker at andre vekslar mellom dei formene når dei snakkar om dei.
         examples: ['han&ho', 'han&hen', 'ho&hen']
@@ -84,8 +88,8 @@ pronouns:
         route: 'spegel'
         name: 'Spegelpronomen / Spegelpronominal'
         description: >
-            Ein person som bruker spegelpronomen, vil verta omtala med dei same pronomena
-            som personen som snakkar.
+            Ein person som brukar spegelpronomen, ynskjer å verta omtala med dei same pronomena
+            som personen som snakkar om hen.
         example:
             - 'Person A brukar spegelpronomen.'
             - 'Person B brukar {/ho=ho/henne}, so når ho snakkar om person A, brukar ho «ho/henne» om henne.'

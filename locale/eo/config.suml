@@ -4,6 +4,13 @@ header: true
 
 pronouns:
     enabled: true
+    morphemes:
+        - 'pronoun_n'
+        - 'pronoun_a'
+        - 'possessive_s_n'
+        - 'possessive_s_a'
+        - 'possessive_pl_n'
+        - 'possessive_pl_a'
     route: 'pronomoj'
     default: 'li'
     any: 'ajnaj'

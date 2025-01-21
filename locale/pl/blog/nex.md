@@ -2,7 +2,7 @@
 
 <small>2024-02-22 | [@Tess](/@Tess)</small>
 
-![](/img-local/blog/nex-benedict.png)
+![](/img/pl/blog/nex-benedict.png)
 
 Niebinarne Nex Benedict zmarło, mając zaledwie 16 lat. Wcześniej zostało napadnięte przez trzy uczennice z tej samej szkoły. Nex kochało koty, lubiło rysować, grało w „Minecrafta” oraz „ARK: Survival Evolved”.
 
