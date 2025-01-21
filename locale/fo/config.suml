@@ -12,7 +12,7 @@ pronouns:
         - 'possessive_pronoun'
         - 'reflexive'
     route: 'fornøvn'
-    default: 'he'  # TODO set it to 'hann' once it exists in pronouns.tsv
+    default: 'he' # TODO set it to 'hann' once it exists in pronouns.tsv
     any: 'øll'
     plurals: true
     honorifics: false

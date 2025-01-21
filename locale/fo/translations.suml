@@ -502,11 +502,9 @@ faq:
                     Men hendan heimasíðan er ein {https://web.dev/learn/pwa/progressive-web-apps/="Progressive Web App"},
                     sum vil siga at tú kanst taka heimasíðuna niður á tína telefon sum eina app
                     og tað kemur til at rigga <em>næstan<7em> akkurát líka sum ein vanlig app. 😉
-            unlisted-cards:
-                question: 'Kan okkurt leita eftur mínum kortum?'
-                answer:
-
-            deletion-bug:
+            # unlisted-cards:
+            #    question: 'Kan okkurt leita eftur mínum kortum?'
+            #    answer:
 
 links:
     header: 'Leinkir'
