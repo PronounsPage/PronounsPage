@@ -10,7 +10,7 @@ router.post('/sentry/tunnel', handleErrorAsync(async (req, res) => {
     const piece = envelope.slice(0, envelope.indexOf('\n'));
     const header = JSON.parse(piece);
 
-    if (header.dsn !== process.env.SENTRY_DSN) {
+    if (header.dsn !== process.env.NUXT_PUBLIC_SENTRY_DSN) {
         return res.status(400).send({ message: `Invalid Sentry DSN: ${header.dsn}` });
     }
 

@@ -24,7 +24,7 @@ const shoot = async (url: string, filename: string): Promise<void> => {
         delay: 3,
         scale: 2,
     });
-    pr.source(process.env.BASE_URL + url, ['1500x300']);
+    pr.source(process.env.NUXT_PUBLIC_BASE_URL + url, ['1500x300']);
     for (const buffer of await pr.run()) {
         fs.mkdirSync(dir, { recursive: true });
         const target = `${dir}/${filename}.png`;
@@ -61,7 +61,7 @@ const dumpNameDays = async (): Promise<void> => {
     const prev = fs.existsSync(prevPath) ? JSON.parse(fs.readFileSync(prevPath, 'utf-8')) : {};
 
     const localEvents = (await import(`../locale/${config.locale}/calendar/events.ts`)).default;
-    const current = buildCalendar(localEvents, process.env.BASE_URL!).buildSummary();
+    const current = buildCalendar(localEvents, process.env.NUXT_PUBLIC_BASE_URL!).buildSummary();
     const changedYears = new Set();
     for (const day in current) {
         if (!Object.hasOwn(current, day)) {

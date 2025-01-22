@@ -12,7 +12,7 @@ import { loadSuml } from './loader.ts';
 const __dirname = new URL('.', import.meta.url).pathname;
 
 async function notifyDeployment(): Promise<void> {
-    if (!process.env.SENTRY_DSN) {
+    if (!process.env.NUXT_PUBLIC_SENTRY_DSN) {
         process.stdout.write('SENTRY_DSN is not defined, skipping deployment information to Sentry');
         return;
     }

@@ -81,26 +81,23 @@ export default defineNuxtConfig({
     runtimeConfig: {
         public: {
             locale: '_',
-            env: process.env.ENV,
-            baseUrl: process.env.BASE_URL,
-            homeUrl: process.env.HOME_URL || 'https://pronouns.page',
-            allLocalesUrls: process.env.ALL_LOCALES_URLS?.split(','),
+            env: 'home',
+            baseUrl: 'https://pronouns.page',
+            homeUrl: 'https://pronouns.page',
+            allLocalesUrls: ['https://pronouns.page'],
             version,
             publicKey,
-            turnstileSiteKey: process.env.TURNSTILE_SITEKEY,
-            cloudfront: process.env.CLOUDFRONT,
-            heartbeatLink: process.env.HEARTBEAT_LINK,
-            shopifyStorefrontToken: process.env.SHOPIFY_STOREFRONT_TOKEN ?? '',
+            turnstileSitekey: '',
+            cloudfront: '',
+            heartbeatLink: '',
+            shopifyStorefrontToken: '',
             plausible: {
-                enabled: !!process.env.PLAUSIBLE_API_HOST,
-                domain: process.env.PLAUSIBLE_DOMAIN || translations.domain,
-                apiHost: process.env.PLAUSIBLE_API_HOST,
                 // Disables automatic tracking of page views, meaning we have to do it manually
                 // If it's not done manually, a privacy issue occurs, which we *do not want*
                 autoPageviews: false,
             },
             sentry: {
-                dsn: process.env.SENTRY_DSN,
+                dsn: '',
             },
         },
     },

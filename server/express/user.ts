@@ -782,7 +782,7 @@ router.get('/user/social/:provider', handleErrorAsync(async (req, res) => {
         if (!req.session.socialRedirect) {
             return `/${config.user.route}`;
         }
-        const host = env === 'development' || process.env.ENV === 'test'
+        const host = env === 'development' || process.env.NUXT_PUBLIC_ENV === 'test'
             ? ''
             : buildLocaleList(config.locale, true)[req.session.socialRedirect].url;
         delete req.session.socialRedirect;
@@ -848,7 +848,7 @@ const isValidAvatarSource = (source: string | null): boolean => {
         return true;
     }
 
-    if (process.env.CLOUDFRONT && source.startsWith(`${process.env.CLOUDFRONT}/`)) {
+    if (process.env.NUXT_PUBLIC_CLOUDFRONT && source.startsWith(`${process.env.NUXT_PUBLIC_CLOUDFRONT}/`)) {
         return true;
     }
 

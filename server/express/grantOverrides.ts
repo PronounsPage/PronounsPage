@@ -14,7 +14,7 @@ const normalizeDomainName = (domain: string): string => {
     return url.hostname;
 };
 
-const baseUrl = process.env.BASE_URL || process.env.HOME_URL || 'https://pronouns.page';
+const baseUrl = process.env.NUXT_PUBLIC_BASE_URL || process.env.NUXT_PUBLIC_HOME_URL || 'https://pronouns.page';
 
 const config = {
     mastodon: {
@@ -47,7 +47,7 @@ const mastodonGetOAuthKeys = async (db: Database, instance: string) => {
             client_name: 'pronouns.page',
             redirect_uris: config.mastodon.redirect_uri,
             scopes: config.mastodon.scopes.join(' '),
-            website: process.env.HOME_URL!,
+            website: process.env.NUXT_PUBLIC_HOME_URL!,
         }).toString(),
         headers: {
             'Content-Type': 'application/x-www-form-urlencoded',

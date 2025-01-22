@@ -61,7 +61,7 @@ const enableApple = appleIsEnabled();
 
 export const config: GrantConfig = {
     defaults: {
-        origin: process.env.BASE_URL,
+        origin: process.env.NUXT_PUBLIC_BASE_URL,
         transport: 'session',
         state: true,
         prefix: '/api/connect',
