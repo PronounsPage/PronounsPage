@@ -1,4 +1,4 @@
-include .env.dist
+-include .env.dist
 -include .env
 
 KEYS_DIR=./keys
@@ -12,6 +12,7 @@ install:
 	mkdir -p moderation
 	touch moderation/sus.txt moderation/rules-users.md moderation/rules-terminology.md moderation/rules-sources.md moderation/timesheets.md moderation/expenses.md moderation/blog.md
 	pnpm install
+	pnpm prepare-dev
 	pnpm run-file server/migrate.ts
 
 lint:
@@ -29,12 +30,16 @@ start:
 stop:
 	node_modules/.bin/avris-daemonise stop webserver
 
-deploy: install
+build: install
 	mkdir -p ./cache
 	git log -n 1 --pretty=format:"%H" > ./cache/version
 	pnpm build
+	pnpm run-file server/sentry.ts release
+
+deploy:
+	pnpm install
 	pnpm run-file server/migrate.ts
-	-pnpm run-file server/sentry.ts
+	-pnpm run-file server/sentry.ts deploy
 
 switch:
 	rm -rf cache

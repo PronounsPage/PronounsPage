@@ -4,9 +4,9 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "prepare": "nuxi prepare && pnpm run-file locale/generateSchemas.ts",
+        "prepare-dev": "nuxi prepare && pnpm run-file locale/generateSchemas.ts",
         "dev": "nuxi dev",
-        "build": "nuxt build",
+        "build": "NODE_OPTIONS=\"--max-old-space-size=5120\" nuxt build",
         "start": "nuxt start",
         "export": "nuxt export",
         "serve": "nuxt serve",

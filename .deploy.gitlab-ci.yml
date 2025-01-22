@@ -1,6 +1,6 @@
 .deploy: &deploy
     tags: ['deploy']
-    needs: []
+    needs: ['build']
     rules:
         -
             if: $CI_COMMIT_REF_PROTECTED && $DEPLOY_TARGET =~ $ENVIRONMENT_PATTERN

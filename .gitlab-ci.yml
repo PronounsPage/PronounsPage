@@ -2,6 +2,7 @@ include: '.deploy.gitlab-ci.yml'
 
 stages:
     - 'test'
+    - 'build'
     - 'deploy staging'
     - 'deploy unpublished'
     - 'deploy production'
@@ -13,6 +14,7 @@ workflow:
 
 check:
     stage: test
+    needs: []
     rules:
         - if: $CI_COMMIT_BRANCH
     image: node:20.12.2
@@ -95,6 +97,49 @@ check:
                 path: coverage/cobertura-coverage.xml
             codequality: gl-codequality.json
     timeout: 20m
+
+build:
+    stage: build
+    needs: []
+    tags: ['build']
+    rules:
+        - if: $CI_COMMIT_REF_PROTECTED == 'true'
+    image: node:20.12.2
+    script:
+        # see https://docs.gitlab.com/ee/ci/jobs/ssh_keys.html#ssh-keys-when-using-the-docker-executor
+        - 'command -v ssh-agent >/dev/null || ( apt-get update -y && apt-get install openssh-client -y )'
+        - eval $(ssh-agent -s)
+        - ssh-add
+        # see https://docs.gitlab.com/ee/ci/jobs/ssh_keys.html#verifying-the-ssh-host-keys
+        - cp "$SSH_KNOWN_HOSTS" ~/.ssh/known_hosts
+        - chmod 644 ~/.ssh/known_hosts
+
+        - corepack enable pnpm
+        - make build
+    artifacts:
+        access: developer
+        paths:
+            - '.nuxt/tsconfig.json'
+            - '.output'
+            - 'cache/version'
+            - 'locale'
+            - 'migrations'
+            - 'public/logo/logo-primary.svg'
+            - 'server'
+            - 'src'
+            - '.npmrc'
+            - '.nvmrc'
+            - 'LICENSE.md'
+            - 'Makefile'
+            - 'package.json'
+            - 'pnpm-lock.yaml'
+            - 'run-wrapper.sh'
+            - 'tsconfig.json'
+        exclude:
+            - 'locale/*/docs/*'
+            - 'locale/*/img/*'
+    timeout: 20m
+
 # include:
 #     - template: Security/Dependency-Scanning.gitlab-ci.yml
 #
