@@ -7,17 +7,15 @@ import { buildPronoun, buildPronounUsage, parsePronounGroups, parsePronouns } fr
 import { Example, PronounLibrary } from '../../src/classes.ts';
 import type { Pronoun } from '../../src/classes.ts';
 import { buildList, handleErrorAsync } from '../../src/helpers.ts';
-import { Translator } from '../../src/translator.ts';
 import { loadTsv } from '../../src/tsv.ts';
-import { loadSuml, loadSumlFromBase } from '../loader.ts';
+import { createMultiLocaleTranslator } from '../utils/createMultiLocaleTranslator.ts';
 
 import type { LocaleDescription } from '~/locale/locales.ts';
 import { rootDir } from '~/server/paths.ts';
 
-const translations = loadSuml('translations');
-const baseTranslations = loadSumlFromBase('locale/_base/translations');
-
-const translator = new Translator(translations, baseTranslations, global.config);
+// TODO: When single-instance, don't scope the translator to the current locale
+// here, but downstream where the locale for the request is known.
+const translator = createMultiLocaleTranslator().forLocale(config.locale);
 
 const pronouns = parsePronouns(global.config, loadTsv(`${rootDir}/data/pronouns/pronouns.tsv`));
 const pronounGroups = parsePronounGroups(loadTsv(`${rootDir}/data/pronouns/pronounGroups.tsv`));

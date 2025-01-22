@@ -30,7 +30,7 @@ const year = route.params.year
 
 if (year) {
     useSimpleHead({
-        title: translator.translate('calendar.headerLong'),
+        title: translator.translateFirst('calendar.headerLong'),
         banner: `calendar/${year.year}-overview.png`,
     }, translator);
 }

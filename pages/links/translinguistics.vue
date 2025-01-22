@@ -18,7 +18,7 @@ const { $translator: translator } = useNuxtApp();
 const config = useConfig();
 
 useSimpleHead({
-    title: translator.translate('links.translinguistics.headerLong'),
+    title: translator.translateFirst('links.translinguistics.headerLong'),
     banner: `img/${config.locale}/trans-linguistics.png`,
 }, translator);
 

@@ -31,9 +31,9 @@ const { $translator: translator } = useNuxtApp();
 const config = useConfig();
 
 useSimpleHead({
-    title: translator.translate('nouns.xNouns.header'),
+    title: translator.translateFirst('nouns.xNouns.header'),
     banner: `img/${config.locale}/flags/iksatywy.png`,
-    description: translator.translate('nouns.xNouns.info')[0],
+    description: translator.translateFirst('nouns.xNouns.info')[0],
 }, translator);
 
 const xNouns = [

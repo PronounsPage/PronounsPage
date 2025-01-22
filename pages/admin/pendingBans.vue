@@ -9,7 +9,7 @@ definePageMeta({
 
 const { $translator: translator } = useNuxtApp();
 useSimpleHead({
-    title: `${translator.translate('admin.header')} • Pending bans`,
+    title: `${translator.translateFirst('admin.header')} • Pending bans`,
 }, translator);
 
 const banProposalsAsyncData = useFetch('/api/admin/ban-proposals');

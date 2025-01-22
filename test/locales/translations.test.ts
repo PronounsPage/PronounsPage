@@ -66,7 +66,7 @@ function recursivelyValidateSchema(actual: Translations, base: Translations, par
             messages.push(`${key} has type ${specificTypeOf(value)}, expected ${specificTypeOf(base[property])}`);
         }
         if (specificTypeOf(value) === 'object') {
-            messages.push(...recursivelyValidateSchema(value, base[property], key));
+            messages.push(...recursivelyValidateSchema(value as Translations, base[property] as Translations, key));
         }
     }
     return messages;

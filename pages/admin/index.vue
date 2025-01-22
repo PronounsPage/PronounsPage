@@ -9,7 +9,7 @@ import { useMainStore } from '~/store/index.ts';
 
 const { $translator: translator, $isGranted: isGranted } = useNuxtApp();
 useSimpleHead({
-    title: translator.translate('admin.header'),
+    title: translator.translateFirst('admin.header'),
 }, translator);
 
 const tokenCookie = useCookie('token', longtimeCookieSetting);

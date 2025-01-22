@@ -6,14 +6,15 @@ import { unref } from 'vue';
 import type { MaybeRef } from 'vue';
 
 import { clearLinkedText } from '../src/helpers.ts';
-import type { Translator } from '../src/translator';
+import type { LocaleScopedTranslator } from '../src/translator';
 
-export const getDefaultSeo = (translator: Translator, runtimeConfig: RuntimeConfig) => ({
-    title: translator.translate('title'),
-    description: translator.translate('description'),
-    keywords: (translator.translate<string[]>('seo.keywords') || []).join(', '),
-    banner: `${runtimeConfig.public.baseUrl}/api/banner/zaimki.png`,
-});
+export const getDefaultSeo =
+    (translator: LocaleScopedTranslator, runtimeConfig: RuntimeConfig) => ({
+        title: translator.translateFirst('title'),
+        description: translator.translateFirst('description'),
+        keywords: (translator.translateAll('seo.keywords') || []).join(', '),
+        banner: `${runtimeConfig.public.baseUrl}/api/banner/zaimki.png`,
+    });
 
 export interface HeadParams {
     title?: MaybeRef<string | null>;
@@ -27,7 +28,7 @@ const DESCRIPTION_MAX_WORDCOUNT = 24;
 
 export default (
     { title, description, banner, noindex = false, keywords }: HeadParams,
-    translator: Translator,
+    translator: LocaleScopedTranslator,
 ): void => {
     const runtimeConfig = useRuntimeConfig();
     const defaultSeo = getDefaultSeo(translator, runtimeConfig);
@@ -41,7 +42,7 @@ export default (
         titleUnwrapped = titleUnwrapped.replace(/&#39;/g, '\'');
         titleUnwrapped = titleUnwrapped.replace(/<\/?[^>]+(>|$)/g, ''); // html tags
         titleUnwrapped = clearLinkedText(titleUnwrapped, false);
-        titleUnwrapped += ` • ${translator.translate('title')}`;
+        titleUnwrapped += ` • ${translator.translateFirst('title')}`;
         return titleUnwrapped;
     };
     seo.title = seoTitle;

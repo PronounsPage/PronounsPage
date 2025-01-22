@@ -16,7 +16,7 @@ if (!config.pronouns.enabled || !config.pronouns.mirror) {
 const { $translator: translator } = useNuxtApp();
 const route = useRoute();
 useSimpleHead({
-    title: `${translator.translate('pronouns.intro')}: ${config.pronouns.mirror.name}`,
+    title: `${translator.translateFirst('pronouns.intro')}: ${config.pronouns.mirror.name}`,
     description: config.pronouns.mirror.description,
     banner: `api/banner${route.path.replace(/\/$/, '')}.png`,
 }, translator);

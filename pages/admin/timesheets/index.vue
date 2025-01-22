@@ -18,7 +18,7 @@ import {
 const { $translator: translator } = useNuxtApp();
 const dialogue = useDialogue();
 useSimpleHead({
-    title: `${translator.translate('admin.header')} • Volunteering timesheets`,
+    title: `${translator.translateFirst('admin.header')} • Volunteering timesheets`,
 }, translator);
 
 const persistentAsyncData = useFetch<TimesheetData>('/api/admin/timesheet');

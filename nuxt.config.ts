@@ -92,6 +92,9 @@ export default defineNuxtConfig({
             baseUrl: process.env.BASE_URL,
             homeUrl: process.env.HOME_URL || 'https://pronouns.page',
             allLocalesUrls: process.env.ALL_LOCALES_URLS?.split(','),
+            completeLocaleCodes: fs.readdirSync(`${__dirname}/locale`, { withFileTypes: true })
+                .filter((locale) => locale.isDirectory())
+                .map((locale) => locale.name),
             version,
             publicKey,
             turnstileSiteKey: process.env.TURNSTILE_SITEKEY,

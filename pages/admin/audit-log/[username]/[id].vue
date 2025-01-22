@@ -5,7 +5,7 @@ import useSimpleHead from '~/composables/useSimpleHead.ts';
 
 const { $translator: translator } = useNuxtApp();
 useSimpleHead({
-    title: `${translator.translate('admin.header')} • Audit log`,
+    title: `${translator.translateFirst('admin.header')} • Audit log`,
 }, translator);
 
 const route = useRoute();

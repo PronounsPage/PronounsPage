@@ -10,7 +10,7 @@ import { longtimeCookieSetting } from '~/src/cookieSettings.ts';
 const { $translator: translator } = useNuxtApp();
 const dialogue = useDialogue();
 useSimpleHead({
-    title: `${translator.translate('admin.header')} • Users`,
+    title: `${translator.translateFirst('admin.header')} • Users`,
 }, translator);
 
 const tokenCookie = useCookie('token', longtimeCookieSetting);
@@ -55,7 +55,7 @@ const erasure = async (id: string, email: string) => {
     if (await $fetch(`/api/user/data-erasure/${id}`, { method: 'POST' })) {
         await dialogue.alert(`Account ${email} removed successfully`, 'success');
     } else {
-        await dialogue.alert(translator.translate('error.generic'), 'danger');
+        await dialogue.alert(translator.translateFirst('error.generic'), 'danger');
     }
 };
 

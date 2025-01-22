@@ -82,7 +82,7 @@ const hide = async (entry: InclusiveEntry): Promise<void> => {
     entry.approved = false;
 };
 const remove = async (entry: InclusiveEntry): Promise<void> => {
-    await dialogue.confirm(translator.translate('crud.removeConfirm'), 'danger');
+    await dialogue.confirm(translator.translateFirst('crud.removeConfirm'), 'danger');
 
     await dialogue.postWithAlertOnError(`/api/inclusive/remove/${entry.id}`);
     delete entries.value[entry.id];

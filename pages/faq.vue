@@ -5,16 +5,17 @@ import type Answer from '~/components/Answer.vue';
 import useConfig from '~/composables/useConfig.ts';
 import useHash from '~/composables/useHash.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
+import type { Config } from '~/locale/config';
 
 type AnswerInstanceType = InstanceType<typeof Answer>;
 
 definePageMeta({
-    translatedPaths: (config) => translatedPathByConfigModule(config.faq),
+    translatedPaths: (config: Config) => translatedPathByConfigModule(config.faq),
 });
 
 const { $translator: translator } = useNuxtApp();
 useSimpleHead({
-    title: translator.translate('faq.headerLong'),
+    title: translator.translateFirst('faq.headerLong'),
 }, translator);
 
 const { handleHash, setHash } = useHash();
@@ -60,7 +61,7 @@ onMounted(() => {
                 v-for="question in Object.keys($t('faq.questions'))"
                 v-show="!filter ||
                     $t(`faq.questions.${question}.question`).toLowerCase().includes(filter.toLowerCase()) ||
-                    $t<string[]>(`faq.questions.${question}.answer`).join('|').toLowerCase().includes(filter.toLowerCase())"
+                    $tAll(`faq.questions.${question}.answer`).join('|').toLowerCase().includes(filter.toLowerCase())"
                 :id="question"
                 :key="question"
                 :ref="(el) => el

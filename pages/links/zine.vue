@@ -17,7 +17,7 @@ if (!config.links.zine?.enabled) {
 }
 
 useSimpleHead({
-    title: translator.translate('links.zine.headerLong'),
+    title: translator.translateFirst('links.zine.headerLong'),
     banner: config.links.zine.releases.length
         ? `img/${config.locale}/zine/${config.links.zine.releases[0].banner}`
         : null,

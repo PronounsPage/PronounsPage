@@ -14,7 +14,7 @@ definePageMeta({
 
 const { $translator: translator } = useNuxtApp();
 useSimpleHead({
-    title: translator.translate('links.blog'),
+    title: translator.translateFirst('links.blog'),
 }, translator);
 
 const { data: posts } = useFetch('/api/blog', { lazy: true });

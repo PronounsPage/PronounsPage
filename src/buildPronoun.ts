@@ -5,7 +5,7 @@ import { Pronoun, PronounGroup } from './classes.ts';
 import type { PronounLibrary, PronounUsage } from './classes.ts';
 import Compressor from './compressor.ts';
 import { buildDict, buildList, isEmoji, splitSlashes, unescapeControlSymbols } from './helpers.ts';
-import type { Translator } from './translator.ts';
+import type { LocaleScopedTranslator } from './translator/index.ts';
 
 export const normaliseKey = (key: string): string => {
     return key.toLowerCase();
@@ -85,14 +85,18 @@ const buildPronounFromTemplate = (
 
 export const NULL_PRONOUNS_MAXLENGTH = 32;
 
-const isModifier = (chunk: string, key: string, translator: Translator): boolean => {
+const isModifier = (chunk: string, key: string, translator: LocaleScopedTranslator): boolean => {
     // use both locale and base translations to ensure backwards compatibility if key gets translated
-    return chunk === `:${translator.translate(key)}` || chunk === `:${translator.get(key, false, true)}`;
+    return chunk === `:${translator.translateFirst(key)}` ||
+        chunk === `:${translator.multiLocaleTranslator.getFirst(key, '_base', false)}`;
 };
 
-const extractModifierValue = (chunk: string, key: string, translator: Translator): string | null => {
+const extractModifierValue = (chunk: string, key: string, translator: LocaleScopedTranslator): string | null => {
     // use both locale and base translations to ensure backwards compatibility if key gets translated
-    const prefixes = [`:${translator.translate(key)}=`, `:${translator.get(key, false, true)}=`];
+    const prefixes = [
+        `:${translator.translateFirst(key)}=`,
+        `:${translator.multiLocaleTranslator.getFirst(key, '_base', false)}=`,
+    ];
     for (const prefix of prefixes) {
         if (chunk.startsWith(prefix)) {
             return chunk.substring(prefix.length);
@@ -104,7 +108,7 @@ const extractModifierValue = (chunk: string, key: string, translator: Translator
 const buildPronounFromSlashes = (
     config: ConfigWithEnabled<'pronouns'>,
     path: string,
-    translator: Translator,
+    translator: LocaleScopedTranslator,
 ): Pronoun | null => {
     if (!config.pronouns.generator.enabled) {
         return null;
@@ -170,7 +174,7 @@ export const buildPronoun = (
     pronouns: Record<string, Pronoun>,
     path: string | null,
     config: Config,
-    translator: Translator,
+    translator: LocaleScopedTranslator,
 ): Pronoun | null => {
     if (!path || !isEnabled(config, 'pronouns')) {
         return null;
@@ -198,7 +202,9 @@ export const buildPronoun = (
     }
     let baseArray = base ? base.toArray() : null;
     // i know, it's ugly… didn't think about BC much and now it's a huge mess…
-    const pronounStrLen = pronounStr.map((x) => x!.startsWith('!') ? parseInt(x!.substring(1)) : 1).reduce((c, a) => c + a, 0);
+    const pronounStrLen = pronounStr
+        .map((x) => x!.startsWith('!') ? parseInt(x!.substring(1)) : 1)
+        .reduce((c, a) => c + a, 0);
     if (config.locale === 'de') {
         // only migrate the four original morphemes as the generator has not supported more morphemes
         const oldMorphemeVersions = [
@@ -266,7 +272,7 @@ export const buildPronoun = (
             description: config.pronouns.null.routes.map((variant) => {
                 return `{/${variant}=${headerForVariant('null', variant, translator)}}`;
             }).join(' / '),
-            history: translator.translate('pronouns.null.description'),
+            history: translator.translateFirst('pronouns.null.description'),
             morphemes: config.pronouns.null.morphemes,
             nullPronoun: true,
         });
@@ -283,7 +289,7 @@ export const buildPronounUsage = (
     pronounLibrary: PronounLibrary,
     path: string,
     config: Config,
-    translator: Translator,
+    translator: LocaleScopedTranslator,
 ): PronounUsage | null => {
     const normalisedPath = normaliseKey(path);
     if (config.pronouns.null && config.pronouns.null.routes?.includes(normalisedPath)) {
@@ -292,13 +298,13 @@ export const buildPronounUsage = (
     if (config.pronouns.mirror && config.pronouns.mirror.route === normalisedPath) {
         const specificTranslationKey = 'pronouns.mirror.short';
         const short = translator.has(specificTranslationKey)
-            ? translator.translate(specificTranslationKey)
+            ? translator.translateFirst(specificTranslationKey)
             : normalisedPath;
         return { short: { options: [short] } };
     }
     if (config.pronouns.any) {
         if (config.pronouns.any === normalisedPath) {
-            return { short: { options: [translator.translate('pronouns.any.short')] } };
+            return { short: { options: [translator.translateFirst('pronouns.any.short')] } };
         }
         const prefix = `${config.pronouns.any}:`;
         if (normalisedPath.startsWith(prefix)) {
@@ -314,19 +320,25 @@ export const buildPronounUsage = (
 
     const pronoun = buildPronoun(pronounLibrary.pronouns, path, config, translator);
     if (pronoun) {
-        return { short: { options: pronoun.nameOptions(), glue: ` ${translator.translate('pronouns.or')} ` }, pronoun };
+        return {
+            short: {
+                options: pronoun.nameOptions(),
+                glue: ` ${translator.translateFirst('pronouns.or')} `,
+            },
+            pronoun,
+        };
     }
     return null;
 };
 
-export const headerForVariant = (usage: 'null' | 'ask', variant: string, translator: Translator) => {
+export const headerForVariant = (usage: 'null' | 'ask', variant: string, translator: LocaleScopedTranslator) => {
     const specificTranslationKey = `pronouns.${usage}.header.${variant}`;
-    return translator.has(specificTranslationKey) ? translator.translate(specificTranslationKey) : variant;
+    return translator.has(specificTranslationKey) ? translator.translateFirst(specificTranslationKey) : variant;
 };
 
-export const shortForVariant = (usage: 'null' | 'ask', variant: string, translator: Translator) => {
+export const shortForVariant = (usage: 'null' | 'ask', variant: string, translator: LocaleScopedTranslator) => {
     const specificTranslationKey = `pronouns.${usage}.short.${variant}`;
-    return translator.has(specificTranslationKey) ? translator.translate(specificTranslationKey) : variant;
+    return translator.has(specificTranslationKey) ? translator.translateFirst(specificTranslationKey) : variant;
 };
 
 export const buildAnyPronounsList = (config: Config, pronounLibrary: PronounLibrary): string[] => {

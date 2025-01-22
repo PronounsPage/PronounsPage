@@ -33,15 +33,15 @@ const selectedPronoun = config.pronouns.enabled && key
     ? buildPronoun(pronouns, key.value, config, translator)
     : null;
 
-const glue = ` ${translator.translate('pronouns.or')} `;
+const glue = ` ${translator.translateFirst('pronouns.or')} `;
 
 if (selectedPronoun) {
     useSimpleHead({
-        title: `${translator.translate('pronouns.intro')}: ${selectedPronoun.name(glue)}`,
+        title: `${translator.translateFirst('pronouns.intro')}: ${selectedPronoun.name(glue)}`,
         description: [
-            translator.translate('pronouns.examples.header', {}, false),
-            translator.translate('pronouns.grammarTable', {}, false),
-            translator.translate('sources.headerLong', {}, false),
+            translator.translateFirst('pronouns.examples.header', {}, false),
+            translator.translateFirst('pronouns.grammarTable', {}, false),
+            translator.translateFirst('sources.headerLong', {}, false),
         ].filter((x) => !!x).join(', '),
         banner: `api/banner${route.path.replace(/\/$/, '')}.png`,
     }, translator);

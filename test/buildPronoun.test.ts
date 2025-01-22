@@ -4,11 +4,20 @@ import type { NullPronounsConfig } from '~/locale/config.ts';
 import type { Translations } from '~/locale/translations.ts';
 import { buildPronoun, buildPronounUsage } from '~/src/buildPronoun.ts';
 import { PronounGroup, Pronoun, PronounLibrary } from '~/src/classes.ts';
-import { Translator } from '~/src/translator.ts';
+import { MultiLocaleTranslator } from '~/src/translator/index.ts';
 import { configWithPronouns } from '~/test/fixtures/config.ts';
 import pronounsFactory, { generated as generatedPronouns } from '~/test/fixtures/pronouns.ts';
 
 const translations: Translations = {};
+
+const mockLocales = {
+    en: {
+        translations,
+        config: configWithPronouns,
+    },
+};
+
+let translator = new MultiLocaleTranslator(mockLocales, 'en').forLocale('en');
 
 beforeEach(() => {
     translations.pronouns = {
@@ -22,9 +31,8 @@ beforeEach(() => {
         },
         or: 'or',
     };
+    translator = new MultiLocaleTranslator(mockLocales, 'en').forLocale('en');
 });
-
-const translator = new Translator(translations, translations, configWithPronouns);
 
 let config = structuredClone(configWithPronouns);
 const pronouns = Object.fromEntries(Object.entries(pronounsFactory)
@@ -113,9 +121,10 @@ const nullPronounsConfig: NullPronounsConfig = {
 describe('when configured that null pronouns are available', () => {
     beforeEach(() => {
         config.pronouns.null = nullPronounsConfig;
-        translations.pronouns.null = {
+        translations.pronouns!.null = {
             description: 'Some people prefer not using any pronouns',
         };
+        translator = new MultiLocaleTranslator(mockLocales, 'en').forLocale('en');
     });
 
     const expectedDescription = '{/avoiding=avoiding} / {/no-pronouns=no-pronouns} / {/null=null} / ' +
@@ -413,7 +422,9 @@ describe('building the short of a pronoun usage', () => {
         config.pronouns.generator!.slashes = true;
 
         const actual = buildPronounUsage(pronounLibrary, 'ae/aer/aer/aers/aerself', config, translator);
-        expect(actual).toEqual({ short: { options: ['ae/aer'], glue: ' or ' }, pronoun: generatedPronouns.aer(config) });
+        expect(actual).toEqual(
+            { short: { options: ['ae/aer'], glue: ' or ' }, pronoun: generatedPronouns.aer(config) },
+        );
     });
     test('of interchangeable', () => {
         const actual = buildPronounUsage(pronounLibrary, 'he&they', config, translator);
@@ -435,11 +446,13 @@ describe('building the short of a pronoun usage', () => {
             expect(actual).toEqual({ short: { options: ['avoiding'] } });
         });
         test('with specific translation', () => {
-            translations.pronouns.null = {
+            translations.pronouns!.null = {
                 short: {
                     'no-pronouns': 'no pronouns',
                 },
             };
+
+            translator = new MultiLocaleTranslator(mockLocales, 'en').forLocale('en');
 
             const actual = buildPronounUsage(pronounLibrary, 'no-pronouns', config, translator);
             expect(actual).toEqual({ short: { options: ['no pronouns'] } });
@@ -474,9 +487,12 @@ describe('building the short of a pronoun usage', () => {
             expect(actual).toEqual({ short: { options: ['mirror'] } });
         });
         test('with specific translation', () => {
-            translations.pronouns.mirror = {
+            translations.pronouns!.mirror = {
                 short: 'mirror pronouns',
             };
+
+            translator = new MultiLocaleTranslator(mockLocales, 'en').forLocale('en');
+
             const actual = buildPronounUsage(pronounLibrary, 'mirror', config, translator);
             expect(actual).toEqual({ short: { options: ['mirror pronouns'] } });
         });
@@ -501,11 +517,13 @@ describe('building the short of a pronoun usage', () => {
             expect(actual).toEqual({ short: { options: ['any normative'] } });
         });
         test('with specific translation', () => {
-            translations.pronouns.any.group = {
+            translations.pronouns!.any!.group = {
                 normative: {
                     short: 'both binaries',
                 },
             };
+
+            translator = new MultiLocaleTranslator(mockLocales, 'en').forLocale('en');
 
             const actual = buildPronounUsage(pronounLibrary, 'any:normative', config, translator);
             expect(actual).toEqual({ short: { options: ['both binaries'] } });

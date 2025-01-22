@@ -15,8 +15,8 @@ const config = useConfig();
 const dialogue = useDialogue();
 
 useSimpleHead({
-    title: translator.translate('census.headerLong'),
-    description: translator.translate('census.description')[0],
+    title: translator.translateFirst('census.headerLong'),
+    description: translator.translateFirst('census.description')[0],
     banner: `img/${config.locale}/census/census-banner.png`,
 }, translator);
 
@@ -34,7 +34,7 @@ const countResponses = countResponsesAsyncData.data;
 onBeforeRouteLeave(async (to, from, next) => {
     if (q.value !== null && q.value < questions.length) {
         try {
-            await dialogue.confirm(translator.translate('census.leave'));
+            await dialogue.confirm(translator.translateFirst('census.leave'));
         } catch {
             next(false);
             return;

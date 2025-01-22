@@ -13,7 +13,7 @@ function* range(start: number, end: number) {
 
 const { $translator: translator } = useNuxtApp();
 useSimpleHead({
-    title: `${translator.translate('admin.header')} • Timesheets overview`,
+    title: `${translator.translateFirst('admin.header')} • Timesheets overview`,
 }, translator);
 
 const { data: timesheets } = await useFetch<Record<string, TimesheetData>>(

@@ -10,9 +10,9 @@ const { $translator: translator } = useNuxtApp();
 const config = useConfig();
 
 useSimpleHead({
-    title: translator.translate('nouns.neuterNouns.header'),
+    title: translator.translateFirst('nouns.neuterNouns.header'),
     banner: `img/${config.locale}/flags/łoś.jpg`,
-    description: translator.translate('nouns.neuterNouns.info')[0],
+    description: translator.translateFirst('nouns.neuterNouns.info')[0],
 }, translator);
 
 const neuterExtendedDeclension = new NounDeclension({

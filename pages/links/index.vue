@@ -11,7 +11,7 @@ definePageMeta({
 const { $translator: translator } = useNuxtApp();
 const config = useConfig();
 useSimpleHead({
-    title: translator.translate('links.headerLong'),
+    title: translator.translateFirst('links.headerLong'),
 }, translator);
 
 const blogShown = config.links.blog && !config.links.splitBlog;

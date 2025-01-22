@@ -34,7 +34,7 @@ const maxDaysInMonths: Record<number, number> = {
 };
 
 const formatDate = (date: Date): string => {
-    return translator.translate(`calendar.dates.${date.getMonth() + 1}`, { day: date.getDate().toString() });
+    return translator.translateFirst(`calendar.dates.${date.getMonth() + 1}`, { day: date.getDate().toString() });
 };
 
 const prototype = () => {

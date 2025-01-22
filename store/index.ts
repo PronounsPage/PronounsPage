@@ -4,7 +4,7 @@ import { defineStore } from 'pinia';
 
 import type { Day } from '../src/calendar/helpers.ts';
 import { buildDict, parseUserJwt } from '../src/helpers.ts';
-import type { Translator } from '../src/translator';
+import type { LocaleScopedTranslator } from '../src/translator';
 import type { Account, User } from '../src/user.ts';
 
 export interface RootState {
@@ -97,8 +97,13 @@ export const useMainStore = defineStore('main', {
         translationPause() {
             this.translationMode = false;
         },
-        translate({ translator, key, newValue }: { translator: Translator; key: string; newValue: string | string[] }) {
-            if (newValue !== translator.get(key, false, false, false)) {
+        translate({ translator, key, newValue }: {
+            translator: LocaleScopedTranslator;
+            key: string;
+            newValue: string | string[];
+        }) {
+            const localeTranslation = translator.has(key) ? translator.get(key, false) : '';
+            if (newValue !== localeTranslation) {
                 const translationChanges = { ...this.translationChanges };
                 translationChanges[key] = newValue;
                 this.translationChanges = translationChanges;

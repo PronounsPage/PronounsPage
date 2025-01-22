@@ -63,6 +63,10 @@ export interface Config {
      * and Nynorsk.
      */
     macrolanguage?: MacrolanguageConfig;
+    /**
+     * Configuration related to localization.
+     */
+    localization?: LocalizationConfig;
 }
 
 /**
@@ -115,6 +119,25 @@ export interface IndividualLanguageConfig {
      * ```
      */
     matches?: string[];
+}
+
+/**
+ * Configuration related to localization.
+ */
+export interface LocalizationConfig {
+    /**
+     * Which syntax to use for translation strings.
+     *
+     * If `messageformat2`, [MessageFormat 2](https://messageformat.dev/),
+     * the Unicode standard for localized message formatting, will be expected,
+     * parsed using the `messageformat` package.
+     *
+     * If `legacy`, the legacy syntax will be used. This is the default.
+     *
+     * All translation strings in the locale must be compatible with the
+     * selected syntax.
+     */
+    syntax?: 'messageformat2' | 'legacy';
 }
 
 export type ConfigModule = 'pronouns' | 'pronunciation' | 'sources' | 'nouns' | 'inclusive' | 'terminology' | 'names'

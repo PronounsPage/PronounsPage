@@ -20,7 +20,7 @@ const op = computed((): (Opinion & { description: string }) | null => {
     if (Object.hasOwn(opinions, props.opinion)) {
         return {
             ...opinions[props.opinion],
-            description: translator.translate(`profile.opinion.${props.opinion}`),
+            description: translator.translateFirst(`profile.opinion.${props.opinion}`),
         };
     }
 

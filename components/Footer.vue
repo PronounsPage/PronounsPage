@@ -26,10 +26,10 @@ const versionBackend = useFetch('/api/version', { server: false, lazy: true });
 const dialogue = useDialogue();
 const translationMode = async () => {
     if (!store.user) {
-        await dialogue.alert(translator.translate('translationMode.logIn'));
+        await dialogue.alert(translator.translateFirst('translationMode.logIn'));
         return;
     }
-    await dialogue.alert(translator.translate('translationMode.welcome'));
+    await dialogue.alert(translator.translateFirst('translationMode.welcome'));
     store.showTranslationMode();
     translationModeVisibleCookie.value = 'true';
 };

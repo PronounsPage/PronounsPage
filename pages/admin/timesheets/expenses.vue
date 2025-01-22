@@ -5,7 +5,7 @@ import useSimpleHead from '~/composables/useSimpleHead.ts';
 
 const { $translator: translator } = useNuxtApp();
 useSimpleHead({
-    title: `${translator.translate('admin.header')} • Expenses`,
+    title: `${translator.translateFirst('admin.header')} • Expenses`,
 }, translator);
 
 const { data: moderation } = await useFetch('/api/admin/moderation', { pick: ['expenses'] });

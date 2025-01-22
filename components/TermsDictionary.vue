@@ -102,7 +102,7 @@ const hide = async (entry: TermsEntry): Promise<void> => {
     entry.approved = false;
 };
 const remove = async (entry: TermsEntry): Promise<void> => {
-    await dialogue.confirm(translator.translate('crud.removeConfirm'), 'danger');
+    await dialogue.confirm(translator.translateFirst('crud.removeConfirm'), 'danger');
 
     await dialogue.postWithAlertOnError(`/api/terms/remove/${entry.id}`);
     delete entries.value[entry.id];

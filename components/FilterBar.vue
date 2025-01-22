@@ -16,7 +16,7 @@ const emit = defineEmits<{
 const filterInput = useTemplateRef<HTMLInputElement>('filterInput');
 
 const { $translator: translator } = useNuxtApp();
-const allCategory: Category = { key: '', text: translator.translate('crud.all'), icon: 'clipboard-list' };
+const allCategory: Category = { key: '', text: translator.translateFirst('crud.all'), icon: 'clipboard-list' };
 
 defineExpose({
     focus: () => filterInput.value?.focus(),

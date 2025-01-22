@@ -93,7 +93,7 @@ const hide = async (noun: Noun): Promise<void> => {
     noun.approved = false;
 };
 const remove = async (noun: Noun): Promise<void> => {
-    await dialogue.confirm(translator.translate('crud.removeConfirm'), 'danger');
+    await dialogue.confirm(translator.translateFirst('crud.removeConfirm'), 'danger');
 
     await dialogue.postWithAlertOnError(`/api/nouns/remove/${noun.id}`);
     delete nouns.value[noun.id];

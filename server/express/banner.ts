@@ -3,25 +3,20 @@ import type { CanvasRenderingContext2D, Image } from 'canvas';
 import { Router } from 'express';
 import SQL from 'sql-template-strings';
 
-import type { Translations } from '../../locale/translations.ts';
 import { buildPronounUsage, parsePronounGroups, parsePronouns } from '../../src/buildPronoun.ts';
 import { PronounLibrary } from '../../src/classes.ts';
 import type { PronounUsage } from '../../src/classes.ts';
 import { handleErrorAsync } from '../../src/helpers.ts';
-import { Translator } from '../../src/translator.ts';
 import { loadTsv } from '../../src/tsv.ts';
 import type { User } from '../../src/user.ts';
 import avatar from '../avatar.ts';
-import { loadSuml, loadSumlFromBase } from '../loader.ts';
 import { registerLocaleFont } from '../localeFont.ts';
 import { rootDir } from '../paths.ts';
+import { createMultiLocaleTranslator } from '../utils/createMultiLocaleTranslator.ts';
 
 import type { Database } from '~/server/db.ts';
 
-const translations = loadSuml('translations') as Translations;
-const baseTranslations = loadSumlFromBase('locale/_base/translations') as Translations;
-
-const translator = new Translator(translations, baseTranslations, global.config);
+const translator = createMultiLocaleTranslator().forLocale(global.config.locale);
 
 const pronouns = parsePronouns(global.config, loadTsv(`${rootDir}/data/pronouns/pronouns.tsv`));
 const pronounGroups = parsePronounGroups(loadTsv(`${rootDir}/data/pronouns/pronounGroups.tsv`));
@@ -65,7 +60,9 @@ const getBannerKey = defineCachedFunction(async (path: string, db: Database) => 
         key = await drawDefault(context, fontName);
     }
     if (!key && path.startsWith('@')) {
-        const user = await db.get<Pick<User, 'id' | 'username' | 'email' | 'avatarSource'>>(SQL`SELECT id, username, email, avatarSource FROM users WHERE username=${path.substring(1)}`);
+        const user = await db.get<Pick<User, 'id' | 'username' | 'email' | 'avatarSource'>>(
+            SQL`SELECT id, username, email, avatarSource FROM users WHERE username=${path.substring(1)}`,
+        );
         if (user) {
             key = await drawProfileBanner(context, fontName, user, db);
         }
@@ -92,18 +89,26 @@ const drawDefault = async (context: CanvasRenderingContext2D, fontName: string) 
     const leftRatio = 5;
     const logo = await loadImage('public/logo/logo.svg');
 
+    const title = translator.getFirst('title');
+
     context.drawImage(logo, width / leftRatio - imageSize / 2, height / 2 - imageSize / 2, imageSize, imageSize);
-    context.font = `regular ${translations.title.length < 10 ? 120 : translations.title.length < 14 ? 80 : 72}pt '${fontName}'`;
-    context.fillText(translations.title, width / leftRatio + imageSize / 1.5, height / 2 + (translations.title.length < 10 ? 48 : translations.title.length < 14 ? 36 : 24));
+    context.font = `regular ${title.length < 10 ? 120 : title.length < 14 ? 80 : 72}pt '${fontName}'`;
+    context.fillText(
+        title,
+        width / leftRatio + imageSize / 1.5,
+        height / 2 + (title.length < 10 ? 48 : title.length < 14 ? 36 : 24),
+    );
     return 'default.png';
 };
 
 const drawPronounUsage = async (context: CanvasRenderingContext2D, fontName: string, usage: PronounUsage) => {
     const logo = await loadImage('public/logo/logo.svg');
 
+    const pronounsIntro = translator.getFirst('pronouns.intro');
+
     context.drawImage(logo, width / leftRatio - imageSize / 2, height / 2 - imageSize / 2, imageSize, imageSize);
     context.font = `regular 48pt '${fontName}'`;
-    context.fillText(`${translations.pronouns.intro}:`, width / leftRatio + imageSize / 1.5, height / 2 - 36);
+    context.fillText(`${pronounsIntro}:`, width / leftRatio + imageSize / 1.5, height / 2 - 36);
 
     context.font = `bold ${usage.short.options.length <= 2 ? '70' : '36'}pt '${fontName}'`;
     context.fillText(
@@ -125,7 +130,7 @@ const drawProfileBanner = async (
     try {
         const avatarImage = await loadImage(await avatar(db, user));
         drawCircle(context, avatarImage, width / leftRatio - imageSize / 2, height / 2 - imageSize / 2, imageSize);
-    } catch {}
+    } catch { /* do nothing */ }
 
     context.font = `regular 48pt '${fontName}'`;
     context.fillText(`@${user.username}`, width / leftRatio + imageSize, height / 2);
@@ -134,7 +139,8 @@ const drawProfileBanner = async (
     context.fillStyle = '#C71585';
     const logoSize = 24 * 1.25;
     context.drawImage(logoPrimary, width / leftRatio + imageSize, height / 2 + logoSize - 8, logoSize, logoSize);
-    context.fillText(translations.title, width / leftRatio + imageSize + 36, height / 2 + 48);
+
+    context.fillText(translator.getFirst('title'), width / leftRatio + imageSize + 36, height / 2 + 48);
 
     return `user:${user.username}.png`;
 };

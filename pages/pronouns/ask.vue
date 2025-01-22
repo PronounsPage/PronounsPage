@@ -20,8 +20,8 @@ const route = useRoute();
 const variant = route.meta.variant as string;
 
 useSimpleHead({
-    title: `${translator.translate('pronouns.intro')}: ${shortForVariant('ask', variant, translator)}`,
-    description: translator.translate('pronouns.ask.description'),
+    title: `${translator.translateFirst('pronouns.intro')}: ${shortForVariant('ask', variant, translator)}`,
+    description: translator.translateFirst('pronouns.ask.description'),
     banner: `api/banner/${variant}.png`,
 }, translator);
 </script>

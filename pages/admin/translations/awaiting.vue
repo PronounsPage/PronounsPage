@@ -23,7 +23,7 @@ interface Contributor {
 const { $translator: translator } = useNuxtApp();
 const dialogue = useDialogue();
 useSimpleHead({
-    title: `${translator.translate('admin.header')} • Translation proposals`,
+    title: `${translator.translateFirst('admin.header')} • Translation proposals`,
 }, translator);
 
 const { data: translationProposals } = useFetch<TranslationProposal[]>('/api/translations/proposals', {
@@ -111,7 +111,7 @@ const markTranslationProposalsDone = async (): Promise<void> => {
                         <tbody>
                             <tr v-for="tp in translationProposals">
                                 <td>{{ tp.tKey }}</td>
-                                <td>{{ $translator.get(tp.tKey, false, true) }}</td>
+                                <td>{{ $translator.multiLocaleTranslator.get(tp.tKey, '_base', false) }}</td>
                                 <td>{{ $te(tp.tKey) ? $t(tp.tKey) : '' }}</td>
                                 <td>{{ tp.tValue }}</td>
                                 <td>

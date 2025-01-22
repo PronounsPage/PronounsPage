@@ -8,8 +8,8 @@ import { Noun, type Source, SourceLibrary } from '~/src/classes.ts';
 
 const { $translator: translator } = useNuxtApp();
 useSimpleHead({
-    title: translator.translate('nouns.personNouns.header'),
-    description: translator.translate('nouns.personNouns.info')[0],
+    title: translator.translateFirst('nouns.personNouns.header'),
+    description: translator.translateFirst('nouns.personNouns.info')[0],
 }, translator);
 
 const config = useConfig();

@@ -4,14 +4,17 @@ import type { Pinia } from 'pinia';
 import { decodeTime } from 'ulid';
 
 import config from '../data/config.suml';
-import translations from '../data/translations.suml';
-import baseTranslations from '../locale/_base/translations.suml';
 import type { LocaleDescription } from '../locale/locales.ts';
 import buildLocaleList from '../src/buildLocaleList.ts';
 import type { Pronoun } from '../src/classes.ts';
 import { LoadScriptError } from '../src/errors.ts';
 import { buildDict } from '../src/helpers.ts';
-import { Translator } from '../src/translator.ts';
+import {
+    MacrolanguageMap,
+    MultiLocaleTranslator,
+    type LocaleDataRecord,
+    type LocaleScopedTranslator,
+} from '../src/translator/index.ts';
 import { useMainStore } from '../store/index.ts';
 
 declare global {
@@ -22,9 +25,11 @@ declare global {
 
 declare module '#app' {
     interface NuxtApp {
-        $translator: Translator;
-        $t<T extends string | string[] = string>(key: string, params?: Record<string, string | number>, warn?: boolean): NoInfer<T>;
+        $translator: LocaleScopedTranslator;
+        $t(key: string, params?: Record<string, string | number>, warn?: boolean): string;
+        $tAll(key: string, params?: Record<string, string | number>, warn?: boolean): string[];
         $te(key: string, fallback?: boolean): boolean;
+        $tKeys(prefix?: string, childrenOnly?: boolean): IterableIterator<string>;
         $translateForPronoun(str: string, pronoun: Pronoun | null): string;
         $locales: Record<string, LocaleDescription>;
         $loadScript(name: string, src: string, nonce?: string): Promise<void>;
@@ -37,9 +42,11 @@ declare module '#app' {
 
 declare module 'vue' {
     interface ComponentCustomProperties {
-        $translator: Translator;
-        $t<T extends string | string[] = string>(key: string, params?: Record<string, string | number>, warn?: boolean): NoInfer<T>;
+        $translator: LocaleScopedTranslator;
+        $t(key: string, params?: Record<string, string | number>, warn?: boolean): string;
+        $tAll(key: string, params?: Record<string, string | number>, warn?: boolean): string[];
         $te(key: string, fallback?: boolean): boolean;
+        $tKeys(prefix?: string, childrenOnly?: boolean): IterableIterator<string>;
         $translateForPronoun(str: string, pronoun: Pronoun | null): string;
         $locales: Record<string, LocaleDescription>;
         $loadScript(name: string, src: string, nonce?: string): Promise<void>;
@@ -50,9 +57,58 @@ declare module 'vue' {
     }
 }
 
-export default defineNuxtPlugin((nuxtApp) => {
-    const translator = new Translator(translations, baseTranslations, config);
-    const t = (key: string, params = {}, warn = false): string => translator.translate(key, params, warn);
+// TODO: When single-instance, don't scope the translator to the current locale
+// here, but downstream where the locale for the request is known.
+function createTranslator(localeData: LocaleDataRecord): LocaleScopedTranslator {
+    return new MultiLocaleTranslator(localeData, '_base').forLocale(config.locale);
+}
+
+export default defineNuxtPlugin(async (nuxtApp) => {
+    const localeCodes = useRuntimeConfig().public.completeLocaleCodes;
+
+    const updateTranslator = async () => {
+        const localeData = Object.fromEntries(await Promise.all(
+            localeCodes.map(async (locale) => {
+                const [config, translations] = await Promise.all([
+                    import(`../locale/${locale}/config.suml`),
+                    import(`../locale/${locale}/translations.suml`),
+                ]);
+                return [locale, { config: config.default, translations: translations.default }];
+            }),
+        ));
+
+        const group = new MacrolanguageMap(localeData).getGroup(config.locale);
+
+        if (group) {
+            // Exclude all but members of the group and the base locale.
+            for (const locale of Object.keys(localeData)) {
+                if (
+                    group.macrolanguage !== locale &&
+                    !group.individualLanguages.includes(locale) &&
+                    locale !== '_base'
+                ) {
+                    // eslint-disable-next-line @typescript-eslint/no-dynamic-delete
+                    delete localeData[locale];
+                }
+            }
+        } else {
+            // Exclude all but forLocale and the base locale.
+            for (const locale of Object.keys(localeData)) {
+                if (locale !== config.locale && locale !== '_base') {
+                    // eslint-disable-next-line @typescript-eslint/no-dynamic-delete
+                    delete localeData[locale];
+                }
+            }
+        }
+
+        console.log('Updating translator with locale data...', Object.keys(localeData));
+        return createTranslator(localeData);
+    };
+
+    const translator = await updateTranslator();
+
+    const t = (key: string, params = {}, warn = false): string => translator.translateFirst(key, params, warn);
+    const tAll = (key: string, params = {}, warn = false): string[] => translator.translateAll(key, params, warn);
     const te = (key: string, fallback = false): boolean => {
         if (translator.has(key)) {
             return true;
@@ -62,8 +118,15 @@ export default defineNuxtPlugin((nuxtApp) => {
         }
         return false;
     };
+    const tKeys = (prefix?: string, childrenOnly?: boolean): IterableIterator<string> => {
+        return translator.keys(prefix, childrenOnly);
+    };
     const translateForPronoun = (str: string, pronoun: Pronoun | null): string => {
-        let translation = translator.translate(`flags.${str.replace(/ /g, '_').replace(/'/g, '*')}`, {}, false) || str;
+        let translation = translator.translateFirst(
+            `flags.${str.replace(/ /g, '_').replace(/'/g, '*')}`,
+            {},
+            false,
+        ) || str;
         if (pronoun) {
             translation = pronoun.format(translation);
         }
@@ -137,7 +200,8 @@ export default defineNuxtPlugin((nuxtApp) => {
                 resolve();
             });
             script.addEventListener('error', (event) => {
-                script.classList.add('loaded'); // not really loaded, but let's stop other calls from waiting forever, see !493
+                // not really loaded, but let's stop other calls from waiting forever, see !493
+                script.classList.add('loaded');
                 reject(new LoadScriptError(name, src, typeof event === 'string' ? event : event.type));
             });
             document.body.appendChild(script);
@@ -167,7 +231,8 @@ export default defineNuxtPlugin((nuxtApp) => {
                 resolve();
             });
             link.addEventListener('error', (event) => {
-                link.classList.add('loaded'); // not really loaded, but let's stop other calls from waiting forever, see !493
+                // not really loaded, but let's stop other calls from waiting forever, see !493
+                link.classList.add('loaded');
                 reject(new LoadScriptError(name, src, typeof event === 'string' ? event : event.type));
             });
             document.body.appendChild(link);
@@ -206,7 +271,9 @@ export default defineNuxtPlugin((nuxtApp) => {
         provide: {
             translator,
             t,
+            tAll,
             te,
+            tKeys,
             translateForPronoun,
             locales,
             loadScript,

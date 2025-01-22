@@ -71,12 +71,12 @@ const images: Image[] = [
 
 const { $translator: translator } = useNuxtApp();
 useSimpleHead({
-    title: translator.translate('contact.contribute.design.header'),
+    title: translator.translateFirst('contact.contribute.design.header'),
 }, translator);
 
 const getLinks = (rawLinks: string | Record<string, string>) => {
     if (typeof rawLinks === 'string') {
-        return Object.fromEntries([[rawLinks, translator.translate('crud.download')]]);
+        return Object.fromEntries([[rawLinks, translator.translateFirst('crud.download')]]);
     }
     return rawLinks;
 };

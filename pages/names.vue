@@ -15,8 +15,8 @@ definePageMeta({
 
 const { $translator: translator } = useNuxtApp();
 useSimpleHead({
-    title: translator.translate('names.headerLong'),
-    description: translator.translate('names.description'),
+    title: translator.translateFirst('names.headerLong'),
+    description: translator.translateFirst('names.description'),
 }, translator);
 const { handleHash, setHash } = useHash();
 
@@ -88,7 +88,7 @@ const hide = async (name: Name) => {
     name.approved = false;
 };
 const remove = async (name: Name) => {
-    await dialogue.confirm(translator.translate('crud.removeConfirm'), 'danger');
+    await dialogue.confirm(translator.translateFirst('crud.removeConfirm'), 'danger');
 
     await dialogue.postWithAlertOnError(`/api/names/remove/${name.id}`);
     delete names.value[name.id];

@@ -10,7 +10,7 @@ definePageMeta({
 
 const { $translator: translator } = useNuxtApp();
 useSimpleHead({
-    title: `${translator.translate('admin.header')} • Abuse reports`,
+    title: `${translator.translateFirst('admin.header')} • Abuse reports`,
 }, translator);
 
 const { data: abuseReports } = await useFetch<any[]>('/api/admin/reports', { lazy: true, default: () => [] });

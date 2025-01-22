@@ -11,8 +11,8 @@ const config = useConfig();
 const route = useRoute();
 
 useSimpleHead({
-    title: translator.translate('macrolanguage.title'),
-    description: translator.translate('macrolanguage.prompt'),
+    title: translator.translateFirst('macrolanguage.title'),
+    description: translator.translateFirst('macrolanguage.prompt'),
 }, translator);
 
 definePageMeta({

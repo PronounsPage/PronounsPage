@@ -24,8 +24,8 @@ if (!config.pronouns.enabled || !config.pronouns.null) {
 }
 
 useSimpleHead({
-    title: `${translator.translate('pronouns.intro')}: ${shortForVariant('null', variant, translator)}`,
-    description: translator.translate('pronouns.null.description'),
+    title: `${translator.translateFirst('pronouns.intro')}: ${shortForVariant('null', variant, translator)}`,
+    description: translator.translateFirst('pronouns.null.description'),
     banner: `api/banner${route.path.replace(/\/$/, '')}.png`,
 }, translator);
 </script>

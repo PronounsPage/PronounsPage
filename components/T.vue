@@ -25,8 +25,12 @@ const modified = computed(() => {
     return store.translationMode && Object.hasOwn(store.translationChanges, key.value);
 });
 const txt = computed(() => {
+    const updated = store.translationChanges[key.value];
+
     return modified.value
-        ? translator.applyParams(store.translationChanges[key.value], props.params || {})
+        ? Array.isArray(updated)
+            ? updated.map((el) => translator.translateString(el, props.params))
+            : translator.translateString(updated, props.params)
         : translator.translate(key.value, props.params || {});
 });
 const classes = computed(() => {
@@ -42,7 +46,7 @@ const clicked = async (e: MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
 
-    const base = translator.get(key.value, false, true);
+    const base = translator.multiLocaleTranslator.get(key.value, '_base', false);
 
     const newValue = await dialogue.editor(
         modified.value

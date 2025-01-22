@@ -10,7 +10,7 @@ const props = defineProps<{
 const { $translator: translator } = useNuxtApp();
 const config = useConfig();
 
-const glue = ` ${translator.translate('pronouns.or')} `;
+const glue = ` ${translator.translateFirst('pronouns.or')} `;
 
 const visiblePronouns = computed(() => {
     return props.pronouns

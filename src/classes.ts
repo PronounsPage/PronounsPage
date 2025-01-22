@@ -1,7 +1,7 @@
 import type { Config, ConfigWithEnabled } from '../locale/config.ts';
 
 import { buildDict, buildList, capitalise, escapeControlSymbols, escapePronunciationString } from './helpers.ts';
-import type { Translator } from './translator.ts';
+import type { LocaleScopedTranslator } from './translator/index.ts';
 
 import type { NounTemplatesData } from '~/locale/data.ts';
 import { gendersWithNumerus } from '~/src/nouns.ts';
@@ -24,7 +24,14 @@ export class Example {
     isHonorific: boolean;
     categories: string[];
 
-    constructor(singularParts: ExamplePart[], pluralParts: ExamplePart[], singularNullParts: ExamplePart[], pluralNullParts: ExamplePart[], isHonorific = false, categories: string[] = []) {
+    constructor(
+        singularParts: ExamplePart[],
+        pluralParts: ExamplePart[],
+        singularNullParts: ExamplePart[],
+        pluralNullParts: ExamplePart[],
+        isHonorific = false,
+        categories: string[] = [],
+    ) {
         this.singularParts = singularParts;
         this.pluralParts = pluralParts;
         this.singularNullParts = singularNullParts;
@@ -656,7 +663,7 @@ export class Pronoun {
         return this.toArray().join(',');
     }
 
-    toStringSlashes(translator: Translator): string | null {
+    toStringSlashes(translator: LocaleScopedTranslator): string | null {
         if (!this.config.pronouns.generator?.enabled || !this.config.pronouns.generator.slashes) {
             return null;
         }
@@ -679,14 +686,14 @@ export class Pronoun {
         });
 
         if (this.plural[0]) {
-            chunks.push(`:${translator.translate('pronouns.slashes.plural')}`);
+            chunks.push(`:${translator.translateFirst('pronouns.slashes.plural')}`);
         }
         if (this.pluralHonorific[0]) {
-            chunks.push(`:${translator.translate('pronouns.slashes.pluralHonorific')}`);
+            chunks.push(`:${translator.translateFirst('pronouns.slashes.pluralHonorific')}`);
         }
         if (this.description && !Array.isArray(this.description)) {
             const escapedDescription = escapeControlSymbols(this.description);
-            chunks.push(`:${translator.translate('pronouns.slashes.description')}=${escapedDescription}`);
+            chunks.push(`:${translator.translateFirst('pronouns.slashes.description')}=${escapedDescription}`);
         }
 
         // encode a trailing space so that it does not get removed during a request
@@ -826,12 +833,12 @@ export class MergedPronounGroup {
         this.groups = groups;
     }
 
-    short(translator: Translator): string {
+    short(translator: LocaleScopedTranslator): string {
         const specificTranslationKey = `pronouns.any.group.${this.key}.short`;
         if (translator.has(specificTranslationKey)) {
-            return translator.translate(specificTranslationKey);
+            return translator.translateFirst(specificTranslationKey);
         } else {
-            return `${translator.translate('pronouns.any.short')} ${this.key}`;
+            return `${translator.translateFirst('pronouns.any.short')} ${this.key}`;
         }
     }
 }

@@ -12,7 +12,7 @@ definePageMeta({
 
 const { $translator: translator } = useNuxtApp();
 useSimpleHead({
-    title: translator.translate('contact.header'),
+    title: translator.translateFirst('contact.header'),
 }, translator);
 
 const config = useConfig();

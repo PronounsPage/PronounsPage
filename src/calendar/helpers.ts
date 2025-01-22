@@ -186,9 +186,9 @@ export class Event {
         }
 
         let [name, param] = this.name.split('$');
-        if (translations.calendar.events[name] !== undefined) {
+        if (translations.calendar?.events?.[name] !== undefined) {
             name = translations.calendar.events[name];
-        } else if (fallbackTranslations.calendar.events[name] !== undefined) {
+        } else if (fallbackTranslations.calendar?.events?.[name] !== undefined) {
             name = fallbackTranslations.calendar.events[name];
         }
         if (param) {
@@ -200,7 +200,7 @@ export class Event {
         let last = days[days.length - 1];
         if (onlyFirstDays && !first.equals(last)) {
             last = first;
-            name += ` (${translations.calendar.start || fallbackTranslations.calendar.start})`;
+            name += ` (${translations.calendar?.start || fallbackTranslations.calendar?.start})`;
         }
         last = last.next();
 
@@ -208,7 +208,7 @@ export class Event {
             title: name,
             start: [first.year, first.month, first.day],
             end: [last.year, last.month, last.day],
-            calName: translations.calendar.headerLong + calNameExtra,
+            calName: translations.calendar?.headerLong + calNameExtra,
             sequence,
         };
     }

@@ -17,8 +17,8 @@ const NounsNav = useLocaleComponent('nouns', 'NounsNav');
 
 const { $translator: translator } = useNuxtApp();
 useSimpleHead({
-    title: translator.translate('nouns.headerLonger'),
-    description: translator.translate('nouns.description'),
+    title: translator.translateFirst('nouns.headerLonger'),
+    description: translator.translateFirst('nouns.description'),
 }, translator);
 
 const config = useConfig();

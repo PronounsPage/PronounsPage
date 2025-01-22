@@ -1,5 +1,5 @@
 import type { Config, Link } from '~/locale/config.ts';
-import type { Translator } from '~/src/translator.ts';
+import type { LocaleScopedTranslator } from '~/src/translator/index.ts';
 
 interface ContactLink extends Link {
     url: string;
@@ -168,14 +168,14 @@ const AVATARS: Partial<Record<Group, string>> = {
     calendar: 'calendarqueer.png',
 };
 
-const supportLinks = (translator: Translator): GroupedLinks => {
+const supportLinks = (translator: LocaleScopedTranslator): GroupedLinks => {
     return {
         all: {
             bank: {
                 icon: 'money-check-alt',
                 url: 'https://bunq.me/PronounsPage',
-                headline: translator.translate('support.bankAccount'),
-                // tooltip: translator.translate('support.bankAccountOwner'),
+                headline: translator.translateFirst('support.bankAccount'),
+                // tooltip: translator.translateFirst('support.bankAccountOwner'),
             },
             kofi: {
                 icon: 'coffee',
@@ -208,12 +208,12 @@ function* getLink(links: GroupedLinks, group: Group): Generator<ContactLink> {
     }
 }
 
-export function* getContactLinks(config: Config, translator: Translator): Generator<ContactLink> {
+export function* getContactLinks(config: Config, translator: LocaleScopedTranslator): Generator<ContactLink> {
     if (config.faq.enabled) {
         yield {
             url: `/${config.faq.route}`,
             icon: 'map-marker-question',
-            headline: translator.translate('faq.headerLong'),
+            headline: translator.translateFirst('faq.headerLong'),
             group: 'all',
             colour: COLOURS.faq,
         };
@@ -222,7 +222,7 @@ export function* getContactLinks(config: Config, translator: Translator): Genera
         yield {
             url: `/${config.workshops.route}`,
             icon: 'chalkboard-teacher',
-            headline: translator.translate('workshops.headerLong'),
+            headline: translator.translateFirst('workshops.headerLong'),
             group: 'all',
             colour: COLOURS.workshops,
         };
@@ -244,6 +244,6 @@ export function* getSocialLinks(config: Config) {
     yield * getLink(socialLinks, 'shop');
 }
 
-export function* getSupportLinks(translator: Translator) {
+export function* getSupportLinks(translator: LocaleScopedTranslator) {
     yield * getLink(supportLinks(translator), 'all');
 }

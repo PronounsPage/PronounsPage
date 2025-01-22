@@ -14,7 +14,7 @@ definePageMeta({
 
 const { $translator: translator } = useNuxtApp();
 useSimpleHead({
-    title: translator.translate('links.media'),
+    title: translator.translateFirst('links.media'),
 }, translator);
 </script>
 

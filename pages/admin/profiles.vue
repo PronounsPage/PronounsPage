@@ -8,7 +8,7 @@ import useSimpleHead from '~/composables/useSimpleHead.ts';
 const { $translator: translator } = useNuxtApp();
 const config = useConfig();
 useSimpleHead({
-    title: `${translator.translate('admin.header')} • Profiles`,
+    title: `${translator.translateFirst('admin.header')} • Profiles`,
 }, translator);
 
 const { data: chart } = await useFetch<Dataset>(

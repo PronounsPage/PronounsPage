@@ -29,8 +29,8 @@ const { $translator: translator } = useNuxtApp();
 const config = useConfig();
 
 useSimpleHead({
-    title: translator.translate('contact.team.name'),
-    description: translator.translate('contact.team.description'),
+    title: translator.translateFirst('contact.team.name'),
+    description: translator.translateFirst('contact.team.description'),
 }, translator);
 const { convertName } = useSpelling();
 

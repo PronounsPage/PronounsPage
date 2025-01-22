@@ -12,8 +12,8 @@ definePageMeta({
 
 const { $translator: translator } = useNuxtApp();
 useSimpleHead({
-    title: translator.translate('privacy.header'),
-    description: translator.translate('privacy.content.intro'),
+    title: translator.translateFirst('privacy.header'),
+    description: translator.translateFirst('privacy.content.intro'),
 }, translator);
 
 const config = useConfig();

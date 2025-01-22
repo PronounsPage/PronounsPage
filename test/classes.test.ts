@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, test } from 'vitest';
 
 import type { Translations } from '~/locale/translations.ts';
 import { Example, ExamplePart, MergedPronounGroup, PronounGroup, PronounLibrary } from '~/src/classes.ts';
-import { Translator } from '~/src/translator.ts';
+import { MultiLocaleTranslator } from '~/src/translator/index.ts';
 import { configWithPronouns } from '~/test/fixtures/config.ts';
 import pronounsFactory, { generated as generatedPronouns } from '~/test/fixtures/pronouns.ts';
 
@@ -18,7 +18,15 @@ const translations: Translations = {
         },
     },
 };
-const translator = new Translator(translations, translations, configWithPronouns);
+
+const mockLocales = {
+    en: {
+        translations,
+        config: configWithPronouns,
+    },
+};
+
+let translator = new MultiLocaleTranslator(mockLocales, 'en').forLocale('en');
 
 let config = structuredClone(configWithPronouns);
 const pronouns = Object.fromEntries(Object.entries(pronounsFactory)
@@ -26,19 +34,30 @@ const pronouns = Object.fromEntries(Object.entries(pronounsFactory)
 
 beforeEach(() => {
     config = structuredClone(configWithPronouns);
+    translator = new MultiLocaleTranslator(mockLocales, 'en').forLocale('en');
 });
 
 const inlineMorphemeExampleParts = [
     new ExamplePart(false, 'This house is '),
     new ExamplePart(true, 'possessive_pronoun'),
 ];
-const inlineMorphemeExample = new Example(inlineMorphemeExampleParts, inlineMorphemeExampleParts, inlineMorphemeExampleParts, inlineMorphemeExampleParts);
+const inlineMorphemeExample = new Example(
+    inlineMorphemeExampleParts,
+    inlineMorphemeExampleParts,
+    inlineMorphemeExampleParts,
+    inlineMorphemeExampleParts,
+);
 
 const capitalizedMorphemeExampleParts = [
     new ExamplePart(true, '\'pronoun_subject'),
     new ExamplePart(false, ' is very nice.'),
 ];
-const capitalizedMorphemeExample = new Example(capitalizedMorphemeExampleParts, capitalizedMorphemeExampleParts, capitalizedMorphemeExampleParts, capitalizedMorphemeExampleParts);
+const capitalizedMorphemeExample = new Example(
+    capitalizedMorphemeExampleParts,
+    capitalizedMorphemeExampleParts,
+    capitalizedMorphemeExampleParts,
+    capitalizedMorphemeExampleParts,
+);
 
 describe('morphemes of examples', () => {
     test('are contained when present as variable', () => {
@@ -191,11 +210,13 @@ describe('when displaying merged groups', () => {
     });
 
     test('and a group specific translation is available, the translation is used', () => {
-        translations.pronouns.any.group = {
+        translations.pronouns!.any!.group = {
             normative: {
                 short: 'both binaries',
             },
         };
+
+        translator = new MultiLocaleTranslator(mockLocales, 'en').forLocale('en');
 
         const group = new PronounGroup('Binary forms', ['he', 'she'], null, 'normative-ish');
         const merged = new MergedPronounGroup('normative', [

@@ -5,7 +5,7 @@ import useSimpleHead from '~/composables/useSimpleHead.ts';
 
 const { $translator: translator } = useNuxtApp();
 useSimpleHead({
-    title: `${translator.translate('admin.header')} • Missing translations`,
+    title: `${translator.translateFirst('admin.header')} • Missing translations`,
 }, translator);
 
 const missingTranslations = translator.listMissingTranslations();
@@ -43,7 +43,7 @@ const missingTranslations = translator.listMissingTranslations();
                         <tbody>
                             <tr v-for="mt in missingTranslations">
                                 <td>{{ mt }}</td>
-                                <td>{{ $translator.get(mt, false, true) }}</td>
+                                <td>{{ $translator.multiLocaleTranslator.get(mt, '_base', false) }}</td>
                                 <td><T>{{ mt }}</T></td>
                             </tr>
                         </tbody>

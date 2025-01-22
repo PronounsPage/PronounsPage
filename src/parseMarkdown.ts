@@ -1,5 +1,5 @@
 import { fetchJson } from './fetchJson.ts';
-import type { Translator } from './translator.ts';
+import type { LocaleScopedTranslator } from './translator/index.ts';
 
 let census_groups: Record<string, string> = {};
 let census_comparisons: Record<string, string> = {};
@@ -34,7 +34,7 @@ async function replaceAsync(str: string, regex: RegExp, asyncFn: (...args: strin
     return str.replace(regex, () => data.shift()!);
 }
 
-const generateToC = (content: string, translator: Translator) => (_: string) => {
+const generateToC = (content: string, translator: LocaleScopedTranslator) => (_: string) => {
     const tags = [];
     let curentLevel = 2;
     let needsClosing = false;
@@ -71,7 +71,7 @@ const generateToC = (content: string, translator: Translator) => (_: string) => 
 
     return `
         <div class="alert alert-light border">
-            <h2 class="h4"><span class="fal fa-list"></span> ${translator.translate('links.blogTOC')}</h2>
+            <h2 class="h4"><span class="fal fa-list"></span> ${translator.translateFirst('links.blogTOC')}</h2>
             <ul class="mb-0">${tags.join('')}</ul>
         </div>
     `;
@@ -107,7 +107,7 @@ export interface MarkdownInfo {
     content: string | null;
 }
 
-export default async function parseMarkdown(markdown: string, translator: Translator): Promise<MarkdownInfo> {
+export default async function parseMarkdown(markdown: string, translator: LocaleScopedTranslator): Promise<MarkdownInfo> {
     let content = `<div>${
         markdown
             .replace(/<table>(.+?)<\/table>/gs, '<div class="table-responsive"><table class="table table-striped small">$1</table></div>')

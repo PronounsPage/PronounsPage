@@ -3,19 +3,17 @@ import fs from 'node:fs/promises';
 import { Feed } from 'feed';
 import marked from 'marked';
 
-import type { Translations } from '~/locale/translations.ts';
+import {
+    createMultiLocaleTranslator,
+} from '../utils/createMultiLocaleTranslator.ts';
+
 import { getPosts } from '~/server/blog.ts';
-import { loadSuml, loadSumlFromBase } from '~/server/loader.ts';
 import { rootDir } from '~/server/paths.ts';
 import parseMarkdown from '~/src/parseMarkdown.ts';
-import { Translator } from '~/src/translator.ts';
 
 const config = global.config;
 
-const translations = loadSuml('translations') as Translations;
-const baseTranslations = loadSumlFromBase('locale/_base/translations') as Translations;
-
-const translator = new Translator(translations, baseTranslations, config);
+const translator = createMultiLocaleTranslator().forLocale(config.locale);
 
 export default defineCachedEventHandler(async () => {
     const runtimeConfig = useRuntimeConfig();
@@ -23,8 +21,8 @@ export default defineCachedEventHandler(async () => {
     const posts = await getPosts();
 
     const feed = new Feed({
-        title: `${translator.translate('title')} • ${translator.translate('links.blog')}`,
-        description: translator.translate('description'),
+        title: `${translator.translateFirst('title')} • ${translator.translateFirst('links.blog')}`,
+        description: translator.translateFirst('description'),
         id: runtimeConfig.public.baseUrl,
         link: `${runtimeConfig.public.baseUrl}/blog.atom`,
         language: config.locale,

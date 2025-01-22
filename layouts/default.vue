@@ -75,7 +75,7 @@ const confirmAge = async (): Promise<void> => {
         return;
     }
 
-    await dialogue.alert(translator.translate('footer.ageLimit'));
+    await dialogue.alert(translator.translateFirst('footer.ageLimit'));
 
     localStorage.setItem('ageConfirmed', '1');
 };

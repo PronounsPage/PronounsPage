@@ -29,7 +29,7 @@ const day = new Day(
 );
 
 useSimpleHead({
-    title: translator.translate('calendar.headerLong'),
+    title: translator.translateFirst('calendar.headerLong'),
     banner: `calendar/${day}.png`,
 }, translator);
 

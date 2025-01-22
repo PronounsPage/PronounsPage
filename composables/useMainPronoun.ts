@@ -6,7 +6,7 @@ import type { Pronoun, PronounUsage } from '../src/classes.ts';
 import { pronounLibrary, pronouns } from '../src/data.ts';
 import opinions from '../src/opinions.ts';
 import type { Profile } from '../src/profile.ts';
-import type { Translator } from '../src/translator';
+import type { LocaleScopedTranslator } from '../src/translator';
 
 import useConfig from './useConfig.ts';
 
@@ -15,7 +15,7 @@ export interface PronounOpinion extends PronounUsage {
     opinion: string;
 }
 
-export default (profile: Ref<Partial<Pick<Profile, 'pronouns'>> | null>, translator: Translator) => {
+export default (profile: Ref<Partial<Pick<Profile, 'pronouns'>> | null>, translator: LocaleScopedTranslator) => {
     const runtimeConfig = useRuntimeConfig();
     const config = useConfig();
     const pronounOpinions = computed((): PronounOpinion[] => {

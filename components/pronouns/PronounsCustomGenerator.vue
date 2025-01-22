@@ -22,7 +22,7 @@ const examplesByHonorific = [false, true].map((isHonorific) => {
 const selectedPronoun = ref(pronouns[config.pronouns.default].clone(true));
 const selectedMorpheme = ref('');
 
-const glue = ` ${translator.translate('pronouns.or')} `;
+const glue = ` ${translator.translateFirst('pronouns.or')} `;
 
 const clearExampleParts = (parts: ExamplePart[]): ExamplePart[] => {
     return parts.map((p) => new ExamplePart(p.variable, p.str.replace(/^'/, '')));

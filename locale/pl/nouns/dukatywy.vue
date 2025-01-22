@@ -63,9 +63,9 @@ const { $translator: translator } = useNuxtApp();
 const config = useConfig();
 
 useSimpleHead({
-    title: translator.translate('nouns.dukajNouns.header'),
+    title: translator.translateFirst('nouns.dukajNouns.header'),
     banner: `img/${config.locale}/flags/dukaizmy.jpg`,
-    description: translator.translate('nouns.dukajNouns.info')[0],
+    description: translator.translateFirst('nouns.dukajNouns.info')[0],
 }, translator);
 
 const dukajNouns = [

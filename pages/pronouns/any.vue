@@ -26,7 +26,7 @@ const config = useConfig();
 const groupKey = route.params.group as string;
 
 let pronounGroups: MergedPronounGroup['groups'] = [];
-let short = translator.translate('pronouns.any.short');
+let short = translator.translateFirst('pronouns.any.short');
 if (groupKey) {
     const merged = pronounLibrary.byKey()[normaliseKey(groupKey)];
     pronounGroups = merged?.groups;
@@ -38,7 +38,7 @@ const exampleCategories = computed(() => {
 });
 
 useSimpleHead({
-    title: `${translator.translate('pronouns.intro')}: ${short}`.trim(),
+    title: `${translator.translateFirst('pronouns.intro')}: ${short}`.trim(),
     banner: `api/banner${route.path.replace(/\/$/, '')}.png`,
 }, translator);
 

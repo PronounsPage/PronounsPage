@@ -22,7 +22,12 @@ const fallbackTranslations = loadSumlFromBase('locale/_base/translations') as Tr
 
 const calendar = buildCalendar(process.env.BASE_URL!);
 
-const renderEvents = (yearEvents: Record<number, Event[]>, res: Response, onlyFirstDays: boolean = false, calNameExtra: string = '') => {
+const renderEvents = (
+    yearEvents: Record<number, Event[]>,
+    res: Response,
+    onlyFirstDays: boolean = false,
+    calNameExtra: string = '',
+) => {
     const events = [];
     let i = 1;
     for (const year in yearEvents) {
@@ -33,7 +38,15 @@ const renderEvents = (yearEvents: Record<number, Event[]>, res: Response, onlyFi
             if (!event) {
                 continue;
             }
-            const ics = event.toIcs(parseInt(year), translations, fallbackTranslations, clearLinkedText, i, onlyFirstDays, calNameExtra);
+            const ics = event.toIcs(
+                parseInt(year),
+                translations,
+                fallbackTranslations,
+                clearLinkedText,
+                i,
+                onlyFirstDays,
+                calNameExtra,
+            );
             if (ics !== null) {
                 events.push(ics);
             }
@@ -60,7 +73,7 @@ const renderEvents = (yearEvents: Record<number, Event[]>, res: Response, onlyFi
 };
 
 const getEventName = (name: string): string => {
-    name = translations.calendar.events[name] || fallbackTranslations.calendar.events[name] || name;
+    name = translations.calendar?.events?.[name] || fallbackTranslations.calendar?.events?.[name] || name;
     name = name.replace(/{.*?=(.*?)}/g, '$1');
     return name;
 };
@@ -70,7 +83,7 @@ const buildMessage = (events: string[], locale: LocaleDescription, day: Day, lin
         return null;
     }
 
-    let message = `[${locale.name}] ${day.toString()}\n\n${translations.calendar.banner}:\n`;
+    let message = `[${locale.name}] ${day.toString()}\n\n${translations.calendar?.banner}:\n`;
     for (const event of events) {
         message += ` - ${event}\n`;
     }

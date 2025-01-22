@@ -14,7 +14,7 @@ import type { Translations } from '~/locale/translations.ts';
 import { loadSumlFromBase } from '~/server/loader.ts';
 import { extractMetadata } from '~/src/blog/metadata.ts';
 import parseMarkdown from '~/src/parseMarkdown.ts';
-import { Translator } from '~/src/translator.ts';
+import { MultiLocaleTranslator } from '~/src/translator/index.ts';
 
 const validator = new HtmlValidate({
     extends: [
@@ -70,7 +70,18 @@ describe.each(allLocales)('blog in $code', async ({ code }) => {
     const config = loadSumlFromBase(`locale/${code}/config`) as Config;
     const translations = loadSumlFromBase(`locale/${code}/translations`) as Translations;
 
-    const translator = new Translator(translations, baseTranslations, config);
+    const mockLocales = {
+        [code]: {
+            translations,
+            config,
+        },
+        _base: {
+            translations: baseTranslations,
+            config,
+        },
+    };
+
+    const translator = new MultiLocaleTranslator(mockLocales, '_base').forLocale(code);
 
     const blogDirectory = `locale/${code}/blog`;
     const outputDirectory = `test/output/locale/${code}/blog`;

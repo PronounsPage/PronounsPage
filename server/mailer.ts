@@ -5,7 +5,7 @@ import * as Sentry from '@sentry/node';
 import nodemailer from 'nodemailer';
 import type StreamTransport from 'nodemailer/lib/stream-transport/index.d.ts';
 
-import type { Translations } from '../locale/translations.ts';
+import type { TranslationPart, Translations } from '../locale/translations.ts';
 
 import { env } from './env.ts';
 import { loadSuml, loadSumlFromBase } from './loader.ts';
@@ -15,6 +15,7 @@ const color = '#C71585';
 const logo = fs.readFileSync(`${rootDir}/public/logo/logo-primary.svg`).toString('utf-8');
 const logoEncoded = `data:image/svg+xml,${encodeURIComponent(logo)}`;
 
+// TODO: Actually use the Translator class.
 const translations = loadSuml('translations') as Translations;
 const fallbackTranslations = loadSumlFromBase('locale/_base/translations') as Translations;
 
@@ -57,9 +58,14 @@ const findTranslation = (key: string) => {
 };
 
 const _findTranslation = (translations: Translations, key: string) => {
-    let x = translations;
+    let x: TranslationPart | TranslationPart[''] = translations;
     for (const part of key.split('.')) {
-        x = x[part];
+        if (!x || typeof x !== 'object') {
+            return undefined;
+        }
+
+        x = Array.isArray(x) ? x[Number.parseInt(part)] : x[part];
+
         if (x === undefined) {
             return undefined;
         }
@@ -68,8 +74,10 @@ const _findTranslation = (translations: Translations, key: string) => {
 };
 
 const violations = findTranslation('terms.content.content.violationsExamples');
-delete violations.miscellaneous;
-const terms = `${findTranslation('terms.content.content.violations')} ${Object.values(violations).join(', ')}`;
+if (violations && typeof violations === 'object' && !Array.isArray(violations)) {
+    delete violations.miscellaneous;
+}
+const terms = `${findTranslation('terms.content.content.violations')} ${Object.values(violations ?? {}).join(', ')}`;
 
 interface Template {
     subject: string;
@@ -216,7 +224,13 @@ const applyTemplate = (
     templateText = templateText.replace(/%reason%/g, '{{reason}}'); // TODO
 
     templateText = templateText.replace(/\[\[([^\]]+)]]/g, (m) => {
-        return findTranslation(m.substring(2, m.length - 2));
+        const translation = findTranslation(m.substring(2, m.length - 2));
+
+        if (typeof translation !== 'string') {
+            return '';
+        }
+
+        return translation;
     });
 
     templateText = templateText.replace(/{{([^}]+)}}/g, (m) => {

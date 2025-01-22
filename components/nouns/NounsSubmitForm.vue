@@ -49,7 +49,7 @@ const canRemoveWord = (gender: Gender, plural: boolean): boolean => {
 const dialogue = useDialogue();
 const applyTemplate = async (template: MinimalNoun): Promise<void> => {
     if (JSON.stringify(form.value) !== JSON.stringify(emptyForm(config))) {
-        await dialogue.confirm(translator.translate('nouns.template.overwrite'));
+        await dialogue.confirm(translator.translateFirst('nouns.template.overwrite'));
     }
     form.value = template;
     templateVisible.value = false;

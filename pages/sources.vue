@@ -12,8 +12,8 @@ definePageMeta({
 const { $translator: translator } = useNuxtApp();
 const config = useConfig();
 useSimpleHead({
-    title: translator.translate('sources.headerLonger'),
-    description: translator.translate('sources.subheader'),
+    title: translator.translateFirst('sources.headerLonger'),
+    description: translator.translateFirst('sources.subheader'),
 }, translator);
 
 const filter = useFilterWithCategory();
@@ -27,7 +27,7 @@ const sourceLibrary = computed(() => {
 });
 
 const tocShown = ref(false);
-const glue = ` ${translator.translate('pronouns.or')} `;
+const glue = ` ${translator.translateFirst('pronouns.or')} `;
 const submitShown = ref(false);
 
 const tocPronounGroups = computed(() => {
@@ -45,7 +45,7 @@ const categories = computed(() => {
         .filter(([type]) => type)
         .map(([type, icon]) => ({
             key: type,
-            text: translator.translate(`sources.type.${type}`),
+            text: translator.translateFirst(`sources.type.${type}`),
             icon,
         }));
 });
@@ -78,7 +78,7 @@ provide(changeSourceInjectionKey, {
         });
     },
     async remove(source: Source) {
-        await dialogue.confirm(translator.translate('crud.removeConfirm'), 'danger');
+        await dialogue.confirm(translator.translateFirst('crud.removeConfirm'), 'danger');
 
         await dialogue.postWithAlertOnError(`/api/sources/remove/${source.id}`);
         rawSources.value = (rawSources.value ?? []).filter((sourceRaw) => sourceRaw.id !== source.id);

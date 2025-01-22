@@ -19,7 +19,7 @@ import opinions from '~/src/opinions.ts';
 import type { Opinion } from '~/src/opinions.ts';
 import { ProfileVisibility } from '~/src/profile.ts';
 import type { OpinionFormValue, Profile, SaveProfilePayload, UserWithProfiles, WordCategory } from '~/src/profile.ts';
-import type { Translator } from '~/src/translator.ts';
+import type { LocaleScopedTranslator } from '~/src/translator/index.ts';
 import { useMainStore } from '~/store/index.ts';
 
 interface ProfileFormData extends Omit<Profile, 'birthday' | 'linksMetadata' | 'verifiedLinks' | 'opinions' |
@@ -58,13 +58,13 @@ function fixArrayObject<T>(arrayObject: Record<string, T> | T[]): T[] {
 
 const opinionsToForm = (
     opinions: Record<string, Opinion>,
-    translator: Translator,
+    translator: LocaleScopedTranslator,
 ): OpinionFormValue[] => buildList(function*() {
     for (const [key, options] of Object.entries(opinions)) {
         yield {
             key,
             icon: options.icon,
-            description: options.description || translator.get(`profile.opinion.${key}`),
+            description: options.description || translator.getFirst(`profile.opinion.${key}`),
             colour: options.colour || '',
             style: options.style || '',
         };
@@ -74,7 +74,7 @@ const opinionsToForm = (
 const buildProfile = (
     profiles: Record<string, Profile>,
     config: Config,
-    translator: Translator,
+    translator: LocaleScopedTranslator,
 ): ProfileFormData => {
     // card in this locale exists
     for (const locale in profiles) {
@@ -170,7 +170,7 @@ const buildProfile = (
 };
 
 definePageMeta({
-    translatedPaths: (config) => {
+    translatedPaths: (config: Config) => {
         if (!config.profile.enabled || !config.profile.editorEnabled) {
             return [];
         }
@@ -185,7 +185,7 @@ const dialogue = useDialogue();
 const { user, token } = storeToRefs(useMainStore());
 
 useSimpleHead({
-    title: translator.translate('profile.editor.header'),
+    title: translator.translateFirst('profile.editor.header'),
 }, translator);
 const { isDark } = useDark();
 const { recommendedLinkProviders } = useLinkUtils();
@@ -509,7 +509,13 @@ const propagateChanged = (field: string, checked: boolean): void => {
                             <T>profile.flagsInfo</T>
                         </p>
                         <FlagList v-model="formData.flags" :main-pronoun="mainPronoun" />
-                        <PropagateCheckbox v-if="otherProfiles > 0" field="flags" :before="beforeChanges.flags" :after="formData.flags" @change="propagateChanged" />
+                        <PropagateCheckbox
+                            v-if="otherProfiles > 0"
+                            field="flags"
+                            :before="beforeChanges.flags"
+                            :after="formData.flags"
+                            @change="propagateChanged"
+                        />
 
                         <details class="form-group border rounded" :open="formData.customFlags.length > 0">
                             <summary class="px-3 py-2">
@@ -519,7 +525,13 @@ const propagateChanged = (field: string, checked: boolean): void => {
                                 <CustomFlagsWidget v-model="formData.customFlags" sizes="flag" :maxitems="128" />
                             </div>
                         </details>
-                        <PropagateCheckbox v-if="otherProfiles > 0" field="customFlags" :before="beforeChanges.customFlags" :after="formData.customFlags" @change="propagateChanged" />
+                        <PropagateCheckbox
+                            v-if="otherProfiles > 0"
+                            field="customFlags"
+                            :before="beforeChanges.customFlags"
+                            :after="formData.customFlags"
+                            @change="propagateChanged"
+                        />
                         <Answer question="flags" small />
                     </template>
 

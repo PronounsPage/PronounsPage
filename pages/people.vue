@@ -10,8 +10,8 @@ definePageMeta({
 
 const { $translator: translator } = useNuxtApp();
 useSimpleHead({
-    title: translator.translate('people.headerLonger'),
-    description: translator.translate('people.description'),
+    title: translator.translateFirst('people.headerLonger'),
+    description: translator.translateFirst('people.description'),
 }, translator);
 </script>
 

@@ -8,7 +8,7 @@ const { data: circleMentions } = useFetch<Record<string, Record<string, string>>
 
 const dialogue = useDialogue();
 const removeSelf = async (username: string) => {
-    await dialogue.confirm(translator.translate('profile.circles.removeSelf.confirm', { username }), 'warning');
+    await dialogue.confirm(translator.translateFirst('profile.circles.removeSelf.confirm', { username }), 'warning');
     await dialogue.postWithAlertOnError(`/api/profile/remove-self-circle/${encodeURIComponent(username)}`);
     window.location.reload();
 };

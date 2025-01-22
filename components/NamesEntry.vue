@@ -19,7 +19,7 @@ const namedaysString = (name: Name) => {
 
     const days = name.namedays.map((d) => {
         const [month, day] = d.split('-');
-        return translator.translate(`calendar.dates.${month}`, { day });
+        return translator.translateFirst(`calendar.dates.${month}`, { day });
     });
 
     return days.join(', ');

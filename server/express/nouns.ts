@@ -246,7 +246,10 @@ router.get('/nouns/:id.png', async (req, res) => {
     const mime = 'image/png';
 
     const fontName = registerLocaleFont('fontHeadings', ['regular', 'bold']);
-    registerFont('node_modules/@fortawesome/fontawesome-pro/webfonts/fa-light-300.ttf', { family: 'FontAwesome', weight: 'regular' });
+    registerFont(
+        'node_modules/@fortawesome/fontawesome-pro/webfonts/fa-light-300.ttf',
+        { family: 'FontAwesome', weight: 'regular' },
+    );
 
     const canvas = createCanvas(width, height);
     const context = canvas.getContext('2d');
@@ -258,11 +261,17 @@ router.get('/nouns/:id.png', async (req, res) => {
 
     genders.forEach((gender, column) => {
         context.font = 'regular 24pt FontAwesome';
-        context.fillText(iconUnicodesByGender[gender], column * (width - 2 * padding) / genders.length + padding, padding * 1.5);
+        context.fillText(
+            iconUnicodesByGender[gender],
+            column * (width - 2 * padding) / genders.length + padding,
+            padding * 1.5,
+        );
 
         context.font = `bold 24pt '${fontName}'`;
-        const header = translations.nouns[longIdentifierByGender[gender]];
-        context.fillText(header, column * (width - 2 * padding) / genders.length + padding + 36, padding * 1.5);
+        const header = translations.nouns?.[longIdentifierByGender[gender]];
+        if (typeof header === 'string') {
+            context.fillText(header, column * (width - 2 * padding) / genders.length + padding + 36, padding * 1.5);
+        }
     });
 
     context.font = `regular 24pt '${fontName}'`;
@@ -271,7 +280,11 @@ router.get('/nouns/:id.png', async (req, res) => {
         for (const [key, symbol] of [['', '⋅'], ['Pl', '⁖']] as const) {
             noun[`${form}${key}`].split('|').filter((x) => x.length)
                 .forEach((part) => {
-                    context.fillText(`${symbol} ${part}`, column * (width - 2 * padding) / genders.length + padding, padding * 2.5 + i * 48);
+                    context.fillText(
+                        `${symbol} ${part}`,
+                        column * (width - 2 * padding) / genders.length + padding,
+                        padding * 2.5 + i * 48,
+                    );
                     i++;
                 });
         }

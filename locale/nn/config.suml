@@ -2,6 +2,9 @@ locale: 'nn'
 
 header: true
 
+localization:
+    syntax: 'legacy'
+
 pronouns:
     enabled: true
     route: 'pronomen'

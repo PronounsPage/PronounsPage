@@ -61,6 +61,7 @@
         "markdown-it-sup": "^2.0.0",
         "mastodon": "^1.2.2",
         "memorystore": "^1.6.7",
+        "messageformat": "4.0.0-9",
         "minisearch": "^7.1.1",
         "nepali-calendar-js": "https://github.com/pixunil/nepali-calendar-js",
         "nodemailer": "^6.7.8",
