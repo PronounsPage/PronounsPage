@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+
 import dotenv from 'dotenv';
 
 import type { Config } from '../locale/config.ts';
@@ -13,6 +15,11 @@ export default () => {
     if (process.env.__INCLUDE) {
         dotenv.config({ path: `${rootDir}/${process.env.__INCLUDE}` });
     }
+
+    const publicKeyFile = `${rootDir}/keys/public.pem`;
+    process.env.NUXT_PUBLIC_PUBLIC_KEY = fs.existsSync(publicKeyFile)
+        ? fs.readFileSync(publicKeyFile, 'utf-8')
+        : undefined;
 
     process.env.NUXT_PUBLIC_CLOUDFRONT = `https://${process.env.AWS_CLOUDFRONT_ID}.cloudfront.net`;
 

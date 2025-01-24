@@ -48,9 +48,6 @@ if (process.platform === 'win32') {
 const versionFile = `${__dirname}/cache/version`;
 const version = fs.existsSync(versionFile) ? fs.readFileSync(versionFile).toString('utf-8') : undefined;
 
-const publicKeyFile = `${__dirname}/keys/public.pem`;
-const publicKey = fs.existsSync(publicKeyFile) ? fs.readFileSync(publicKeyFile).toString('utf-8') : undefined;
-
 const esBuildOptions = {
     supported: {
         'top-level-await': true,
@@ -86,7 +83,7 @@ export default defineNuxtConfig({
             homeUrl: 'https://pronouns.page',
             allLocalesUrls: ['https://pronouns.page'],
             version,
-            publicKey,
+            publicKey: '',
             turnstileSitekey: '',
             cloudfront: '',
             heartbeatLink: '',
