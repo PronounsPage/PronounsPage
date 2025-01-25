@@ -115,7 +115,7 @@ nouns:
     templates:
         enabled: true
 
-community: ~
+community: {}
 
 inclusive:
     enabled: false
@@ -198,7 +198,7 @@ census:
     enabled: false
 
 ads:
-    enabled: true
+    enabled: false
 
 redirects: []
 

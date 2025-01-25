@@ -7,10 +7,8 @@ home:
     header: 'Pronouns'
     headerLong: 'List of pronouns'
     welcome: 'Welcome to pronouns.page in Simple English!'
-    intro:
-        - > 
+    intro: >
             This page is a source of information about language that's friendly to people of all genders.
-        - >
             This is a version of the page in {https://en.wikipedia.org/wiki/Simple_English=Simple English},
             it's made for people who learn the language or who prefer a simpler language.
             It only contains the most important information.
