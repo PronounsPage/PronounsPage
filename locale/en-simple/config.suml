@@ -1,0 +1,555 @@
+locale: 'en-simple'
+
+header: true
+
+disableTranslationProposals: true
+
+pronouns:
+    enabled: true
+    morphemes:
+        - 'pronoun_subject'
+        - 'pronoun_object'
+        - 'possessive_determiner'
+        - 'possessive_pronoun'
+        - 'reflexive'
+    route: 'pronouns'
+    default: 'he'
+    any: 'any'
+    plurals: true
+    honorifics: false
+    exampleCategories:
+        -
+            name: 'subject pronoun'
+            morphemes: ['pronoun_subject']
+        -
+            name: 'object pronoun'
+            morphemes: ['pronoun_object']
+        -
+            name: 'possessive determiner'
+            morphemes: ['possessive_determiner']
+        -
+            name: 'possessive pronoun'
+            morphemes: ['possessive_pronoun']
+        -
+            name: 'reflexive pronoun'
+            morphemes: ['reflexive']
+    generator:
+        enabled: true
+        slashes: true
+    multiple:
+        name: 'Interchangeable forms'
+        description: >
+            Many nonbinary people use more than one form interchangeably
+            and are fine with being called either of them.
+            Some like when others alternate between those forms when talking about them.
+        examples: ['he&she', 'he&they', 'she&they']
+    null:
+        routes: ['avoiding', 'no-pronouns', 'null', 'pronounless', 'nullpronominal', 'nameself']
+        morphemes:
+            pronoun_subject: '#'
+            pronoun_object: '#'
+            possessive_determiner: '#''s'
+            possessive_pronoun: '#''s'
+            reflexive: '#self'
+        examples: [':Andrea', ':S']
+        ideas:
+            -
+                header: 'Use names or initials instead of pronouns'
+                normative: true
+                examples:
+                    - ['I talked to him yesterday', 'I talked to {/:Sky=Sky} yesterday']
+                    - ['She is really beautiful', '{/:Soph=Soph} is really beautiful']
+                    -
+                        - 'Her graduation starts soon'
+                        - '{/:J=J}''s graduation starts soon'
+            -
+                header: 'Passive voice'
+                normative: true
+                examples:
+                    - ['He answered the phone', 'The phone was answered']
+                    -
+                        - 'Wen takes good care of her cat'
+                        - 'Wen''s cat is well cared for'
+            -
+                header: 'Rephrasing the sentence (circumlocution)'
+                normative: true
+                examples:
+                    - ['Lior did it all by himself', 'Lior did it all without any help']
+                    - ['Gael talks in his sleep', 'Gael talks while sleeping']
+            -
+                header: 'Replacing a pronoun with a descriptive noun or phrase'
+                normative: true
+                examples:
+                    - ['She landed the plane safely', 'The pilot landed the plane safely']
+                    - ['This is Lea, she is into painting', 'This is Lea. My friend is into painting']
+                    - ['She argues that…', 'The person who started this discussion argues that…']
+            -
+                header: 'Dropping pronouns'
+                normative: true
+                examples:
+                    - ['Did you buy Tex her gift?', 'Did you buy Tex a gift?']
+                    - ['Yes, I bought it for her. I will give it to her tomorrow.', 'Yes, I bought it. I will give it tomorrow.']
+    emoji:
+        description: 'Emojiself pronouns'
+        history: '{https://www.lgbtqia.wiki/wiki/Emojiself_Pronouns=Emojiself} pronouns are intended for online communication and not supposed to be pronounced.'
+        morphemes:
+            pronoun_subject: '#'
+            pronoun_object: '#'
+            possessive_determiner: '#''s'
+            possessive_pronoun: '#''s'
+            reflexive: '#self'
+        examples: ['💫', '💙']
+    mirror:
+        route: 'mirror'
+        name: 'Mirror pronouns / Mirrorpronominal'
+        description: >
+            A person who uses mirror pronouns wants to be referred to with the same pronouns as the person talking.
+        example:
+            - 'Person A uses mirror pronouns.'
+            - 'Person B uses {/she=she/her}, so when she talks about person A, she uses “she/her” to refer to her.'
+            - 'Person C uses {/ze=ze/hir} interchangeably with {/fae=fæ/fær}, so when ze talks about person A, fæ uses either ze/hir or fæ/fær to refer to fær.'
+    ask:
+        routes: ['ask', 'ask-me']
+    others: 'Other pronouns'
+    sentence:
+        subdomains: ['my', 'our']
+        prefixes: ['/are']
+        examples:
+            - 'my.pronouns.page/are/they/them'
+            - 'my.pronouns.page/are/xe&she'
+            - 'our.pronouns.page/are/they/them'
+
+pronunciation:
+    enabled: true
+    voices:
+        GB:
+            language: 'en-GB'
+            voice: 'Emma'
+            engine: 'neural'
+
+sources:
+    enabled: true
+    route: 'sources'
+    submit: true
+    mergePronouns:
+        they/them/themself: 'they'
+    extraTypes: ['avoiding', 'nounself', 'mirror']
+
+nouns:
+    enabled: true
+    route: 'dictionary'
+    collapsable: false
+    plurals: true
+    pluralsRequired: false
+    categories:
+        -
+            key: 'determiner'
+            text: 'Determiner'
+            icon: 'user'
+        -
+            key: 'relationship'
+            text: 'Relationship'
+            icon: 'user-friends'
+        -
+            key: 'occupation'
+            text: 'Occupation'
+            icon: 'suitcase'
+        -
+            key: 'adjective'
+            text: 'Adjective'
+            icon: 'stream'
+    declension: false
+    submit: true
+    templates:
+        enabled: true
+
+community:
+    route: 'terminology'
+
+inclusive:
+    enabled: true
+    categories:
+        -
+            key: 'non-heteronormativity'
+            text: 'non-heteronormativity'
+        -
+            key: 'transgender'
+            text: 'transgender'
+        -
+            key: 'intersex'
+            text: 'intersex'
+        -
+            key: 'feminism'
+            text: 'feminism'
+        -
+            key: 'disability and neurodiversity'
+            text: 'disability and neurodiversity'
+        -
+            key: 'race and nationality'
+            text: 'race and nationality'
+        -
+            key: 'poverty'
+            text: 'poverty'
+        -
+            key: 'mental health'
+            text: 'mental health'
+    route: 'inclusive'
+
+terminology:
+    enabled: true
+    published: true
+    categories:
+        -
+            key: 'sexual orientation'
+            text: 'sexual orientation'
+        -
+            key: 'romantic orientation'
+            text: 'romantic orientation'
+        -
+            key: 'tertiary orientation'
+            text: 'tertiary orientation'
+        -
+            key: 'gender'
+            text: 'gender'
+        -
+            key: 'gender expression'
+            text: 'gender expression'
+        -
+            key: 'relationship model'
+            text: 'relationship model'
+        -
+            key: 'language'
+            text: 'language'
+        -
+            key: 'attraction'
+            text: 'attraction'
+        -
+            key: 'politics'
+            text: 'politics'
+        -
+            key: 'prejudice'
+            text: 'prejudice'
+    route: 'terminology'
+
+names:
+    enabled: false
+
+people:
+    enabled: false
+
+english:
+    enabled: false
+
+faq:
+    enabled: true
+    route: 'faq'
+
+links:
+    enabled: true
+    split: true
+    splitBlog: true
+    route: 'links'
+    blogRoute: 'blog'
+    links:
+        -
+            icon: 'globe-europe'
+            url: 'https://web.archive.org/web/20220928213020/http://pronoun.is/'
+            headline: 'Pronoun.is'
+            extra: '– inspiration for this website.'
+        -
+            icon: 'chart-pie'
+            url: 'https://gendercensus.com/'
+            headline: 'Gender Census'
+            extra: '– annual survey about the language used by nonbinary people'
+        -
+            icon: 'comment-alt-edit'
+            url: 'https://avris.it/blog/why-everyone-should-have-pronouns-in-their-bio'
+            headline: 'Why all cis allies should have pronouns in their bio'
+        -
+            icon: 'book-open'
+            url: 'https://www.glsen.org/activity/pronouns-guide-glsen'
+            headline: 'Pronoun Guide – from GLSEN'
+        -
+            icon: 'book-open'
+            url: 'https://www.merriam-webster.com/words-at-play/singular-nonbinary-they'
+            headline: 'Merriam Webster on the singular “they” as a nonbinary pronoun'
+        -
+            icon: 'book-open'
+            url: 'https://apastyle.apa.org/style-grammar-guidelines/grammar/singular-they'
+            headline: 'Style and grammar guidelines regarding singular “they”'
+            extra: '– American Psychological Association'
+        -
+            icon: 'book-open'
+            url: 'https://apastyle.apa.org/blog/singular-they'
+            headline: 'Welcome, singular “they”'
+            extra: '– American Psychological Association'
+        -
+            icon: 'trophy'
+            url: 'https://www.americandialect.org/2015-word-of-the-year-is-singular-they'
+            headline: '2015 Word of the Year is singular “they”'
+            extra: '– American Dialect Society'
+        -
+            icon: 'trophy'
+            url: 'https://www.americandialect.org/2019-word-of-the-year-is-my-pronouns-word-of-the-decade-is-singular-they'
+            headline: '2019 Word of the Year is “(My) Pronouns,” Word of the Decade is Singular “They”'
+            extra: '– American Dialect Society'
+        -
+            icon: 'atlas'
+            url: 'https://pronouns.org/'
+            headline: 'Pronouns.org'
+        -
+            icon: 'comment-dots'
+            url: 'https://noheorshe.com/'
+            headline: 'no “he or she”'
+        -
+            icon: 'play-circle'
+            url: 'https://www.youtube.com/watch?v=46ehrFk-gLk'
+            headline: 'Gender Neutral Pronouns: They''re Here, Get Used To Them'
+            extra: '– Tom Scott'
+        -
+            icon: 'book-open'
+            url: 'https://blogs.illinois.edu/view/25/677177'
+            headline: 'A Brief History of Singular “they”'
+            extra: '– Dennis Baron'
+        -
+            icon: 'wikipedia-w'
+            iconSet: 'b'
+            url: 'https://lgbta.wikia.org/wiki/Neopronouns'
+            headline: 'LGBTA Wiki on Neopronouns'
+        -
+            icon: 'book-open'
+            url: 'https://scholar.google.com/scholar?hl=en&q=neopronouns'
+            headline: 'Academic papers on neopronouns'
+        -
+            icon: 'newspaper'
+            url: 'https://www.nytimes.com/2020/01/21/books/review/whats-your-pronoun-dennis-baron.html'
+            headline: 'English’s Pronoun Problem Is Centuries Old'
+            extra: '– The New York Times'
+        -
+            icon: 'user-edit'
+            url: 'http://faculty.las.illinois.edu/debaron/'
+            headline: 'Dennis Baron'
+            extra: '– author of “What''s your pronoun?”, has been researching gender-neutrality for some 40 years now'
+        -
+            icon: 'book-open'
+            url: 'https://ojs.lib.uwo.ca/index.php/wpl_clw/article/download/966/456'
+            headline: 'Bucking the Linguistic Binary: Gender Neutral Language in English, Swedish, French, and German'
+            extra: '– Levi C. R. Hord'
+        -
+            icon: 'book-open'
+            url: 'https://s.qiouyi.lu/course/introduction-to-neopronouns/'
+            headline: 'Introduction to Neopronouns'
+            extra: '– course by S. Qiouyi Lu (CC BY-SA)'
+        -
+            icon: 'twitch'
+            iconSet: 'b'
+            url: 'https://pronouns.alejo.io/'
+            headline: 'Display pronouns in Twitch Chat'
+        -
+            icon: 'play-circle'
+            url: 'https://youtu.be/0oYd4r6H9W0'
+            headline: 'Personal Pronouns: Understanding He, She, They, and Beyond | BrainPOP'
+        -
+            icon: 'book-open'
+            url: 'https://www.merriam-webster.com/words-at-play/words-were-watching-nibling'
+            headline: 'Merriam Webster – Words We''re Watching: “Nibling”'
+        -
+            icon: 'sticky-note'
+            url: 'https://www.consilium.europa.eu/media/54276/2021_058_accessibility-inclusive-communication-in-the-gsc_en_acces.pdf'
+            headline: 'Inclusive communication in the General Secretariat of the Council of the European Union'
+            quote: >
+                Communication is a powerful tool. It is a vehicle for moulding our attitudes, perceptions and behaviour, and
+                reflects the world in which we aspire to live and work.
+                Words and pictures therefore matter, because communication can become discriminatory if we fail to consider
+                the assumptions which influence the language and visuals we use.
+                Language is always changing: words evolve and how we use them should evolve in tandem. Using gender-neutral
+                and bias-free language is a way of moving away from outdated perceptions about men, women, persons with
+                disabilities and other groups of people in society.
+        -
+            icon: 'book-open'
+            url: 'https://www.psychiatry.org/psychiatrists/cultural-competency/education/transgender-and-gender-nonconforming-patients/definitions-and-pronoun-usage'
+            headline: 'American Psychiatric Association – Definitions of Gender, Sex, and Sexual Orientation and Pronoun Usage'
+        -
+            icon: 'chart-pie'
+            url: 'https://www150.statcan.gc.ca/n1/daily-quotidien/220427/dq220427b-eng.htm'
+            headline: 'Canada is the first country to provide census data on transgender and non-binary people'
+        -
+            icon: 'map-marked-alt'
+            url: 'https://www.pbs.org/independentlens/content/two-spirits_map-html/'
+            headline: 'A map of gender-diverse cultures'
+            quote: >
+                On nearly every continent, and for all of recorded history, thriving cultures have recognized, revered, and integrated more than two genders.
+        -
+            icon: 'book-open'
+            url: 'https://www.genderspecialist.com/blog/gender-neutral-family-language'
+            headline: 'Gender Neutral Family Terms & Titles'
+        -
+            icon: 'play-circle'
+            url: 'https://youtu.be/UjqKcvu3Ycs'
+            headline: 'How Queer Communities Created Secret Languages'
+        -
+            icon: 'podcast'
+            url: 'https://gender.libsyn.com/episode-13-kirby-conrod'
+            headline: 'Gender Reveal – Episode 13: Kirby Conrod'
+            extra: ' – Episode about the usage of {/they=they/them} pronouns with a PhD candidate in linguistics'
+        - # TODO might be moved to academic whenever we have more of those
+            icon: 'link'
+            url: 'https://www.nyu.edu/life/global-inclusion-and-diversity/learning-and-development/toolkits/pronouns.html#resources'
+            headline: 'NYU linking to us as a source'
+        - # TODO might be moved to academic whenever we have more of those
+            icon: 'database'
+            url: 'https://docs.google.com/document/d/1cJx7R7iagUZp0r2tO6qVFcMGjtwHUbDbiVcfI_SenPI/edit'
+            headline: 'Trans Language Bibliography'
+            extra: ' – Maintained by UCSB Trans Research in Linguistics Lab'
+        -
+            icon: 'play-circle'
+            url: 'https://youtu.be/8eIm8lUsdUY'
+            headline: 'Gendersternchen – This Asterisk Is Shaping German Politics'
+    academic: {}
+    mediaGuests:
+        -
+            icon: 'newspaper'
+            url: 'https://silver-langevin.medium.com/pronouns-page-one-of-the-most-important-queer-websites-out-d324b2479ef7'
+            headline: 'Pronouns Page — One of the Most Important Queer Websites Out There'
+            extra: ' – Silver Langevin'
+    mediaMentions: []
+    recommended:
+        -
+            icon: 'cogs'
+            url: 'https://omg.lol/'
+            headline: 'OMG.LOL'
+            extra: ' – domain name provider that uses Pronouns.Page API in user profiles'
+        -
+            icon: 'cogs'
+            url: 'https://oengus.io/'
+            headline: 'Oengus.io'
+            extra: ' – uses Pronouns.Page API in user profiles'
+        -
+            icon: 'cogs'
+            url: 'https://github.com/katacarbix/pronouns.js'
+            headline: 'pronouns.js'
+            extra: ' – a JavaScript library for parsing pronouns'
+        -
+            icon: 'cogs'
+            url: 'https://pronoundb.org/'
+            headline: 'PronounDB'
+            extra: ' – browser extensions that display people''s pronouns on various platforms'
+        -
+            icon: 'sticky-note'
+            url: 'https://leapsports.org/files/4225-Non-Binary%20Inclusion%20in%20sport%20Booklet.pdf'
+            headline: 'Non-binary inclusion in sport'
+        -
+            icon: 'cogs'
+            url: 'https://stats.fm/user/me'
+            headline: 'Stats.fm'
+            extra: ' – a tool for Spotify stats that uses our API for the pronouns field'
+        -
+            icon: 'phone-volume'
+            url: 'https://www.genderlessvoice.com/'
+            headline: 'Q – GenderLess Voice'
+            extra: '– Q is a genderless voice assistant which is able to generate voice which is gender neutral. It would not only reflect diversity of our world, but also reduce the gender bias.'
+        -
+            icon: 'laugh-squint'
+            url: 'https://genders.wtf/'
+            headline: 'Genders.WTF'
+            extra: ' – a collection of forms asking users for their gender in a hilariously wrong way'
+        -
+            icon: 'code'
+            url: 'https://github.com/amwmedia/eslint-plugin-woke'
+            headline: 'eslint-plugin-woke'
+            extra: >
+                – ESLint plugin to promote diversity and inclusion in codebases,
+                regarding racism, profanity, gender and LGBTQ
+
+    zine:
+        enabled: false
+
+    blog: true
+
+contact:
+    enabled: true
+    route: 'contact'
+    team:
+        enabled: true
+        route: 'team'
+
+workshops:
+    enabled: true
+    route: 'workshops'
+    email: 'workshops@pronouns.page'
+
+support:
+    enabled: true
+
+user:
+    enabled: true
+    route: 'account'
+    termsRoute: 'terms'
+    privacyRoute: 'privacy'
+
+profile:
+    enabled: true
+    editorEnabled: true
+    defaultWords:
+        -
+            header: 'Honorifics'
+            values: ['[no honorific]', 'mx.', 'mr.', 'ms.', 'sir', 'ma"am', 'madam', 'sai', 'mir', 'shazam', 'zam', 'comrade']
+        -
+            header: 'Person and family descriptions'
+            values: ['person', 'man', 'woman', 'lady', 'dude', 'enby', 'boy', 'girl', 'buddy', 'pal', 'bro', 'sis', 'sib']
+        -
+            header: 'Compliments'
+            values: ['pretty', 'handsome', 'cute', 'hot', 'sexy']
+        -
+            header: 'Relationship descriptions'
+            values: ['friend', 'partner', 'boyfriend', 'girlfriend', 'enbyfriend', 'joyfriend', 'husband', 'wife', 'kissmate', 'darling', 'beloved', 'boo']
+    flags:
+        defaultPronoun: 'they'
+
+calendar:
+    enabled: true
+    route: 'calendar'
+
+census:
+    enabled: false
+
+blog:
+    shortcuts:
+        name: 'why-the-name'
+        history: 'project-history'
+        logo: 'new-logo'
+        new-version: 'creating-new-language-version'
+        polish-revolution: 'polish-revolution'
+
+ads:
+    enabled: true
+
+redirects:
+    - { from: '^/blog/neutral-language-council$', to: '/team' }
+    - { from: '^/dictionary/terminology', to: '/terminology' }
+
+api:
+    examples:
+        pronouns_all: ['/api/pronouns']
+        pronouns_one:
+            - '/api/pronouns/she/her'
+            - '/api/pronouns/she/her?examples[]=Did%20you%20ask%20%7Bpronoun_object%7D%20to%20join%20us%3F'
+        pronouns_banner: ['/api/banner/they.png']
+
+        sources_all: ['/api/sources']
+        sources_one: ['/api/sources/01ERQRCV0V4QVMNKCENF724A08']
+
+        nouns_all: ['/api/nouns']
+        nouns_search: ['/api/nouns/search/person']
+
+        inclusive_all: ['/api/inclusive']
+        inclusive_search: ['/api/inclusive/search/retard']
+
+        terms_all: ['/api/terms']
+        terms_search: ['/api/terms/search/agender']
+
+        profile_get: ['/api/profile/get/andrea?version=2']
+        user_socialLookup: ['/api/user/social-lookup/twitter/AvrisIT']
+
+        calendar_today: ['/api/calendar/today']
+        calendar_day: ['/api/calendar/2022-11-23']

@@ -61,6 +61,7 @@ export default [
     new LocaleDescription('es', 'spa', 'Español',     'Spanish',           'https://pronombr.es',       true, 'ñ', 'romance'),
     new LocaleDescription('eo', null,  'Esperanto',   'Esperanto',         'https://pronomejo.net',     false, 'ĥ', 'constructed'),
     new LocaleDescription('en', 'eng', 'English',     'English',           'https://en.pronouns.page',  true, 'þ', 'germanic'),
+    new LocaleDescription('en-simple', null, 'English', 'English',         'https://simple.pronouns.page',  true, 'þ', 'germanic', 'Simple'),
     new LocaleDescription('et', 'est', 'Eesti keel',  'Estoanian',         'https://et.pronouns.page',  true, 'õ', 'finnish'),
     new LocaleDescription('fr', 'fre', 'Français',    'French',            'https://pronoms.fr',        true, 'ç', 'romance'),
     new LocaleDescription('gl', 'glc', 'Galego',      'Galician',          'https://gl.pronouns.page',  false, 'ñ', 'romance'), // symbol duplicate with spanish
