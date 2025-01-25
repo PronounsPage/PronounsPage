@@ -18,7 +18,7 @@ const spellings: Record<string, Record<string, string>> = {
 
 const relatedLocales: Record<string, Record<string, string>> = {
     no: { nb: 'Bokmål', nn: 'Nynorsk' },
-    en: { en: 'English', 'en-simple': 'Simple' },
+    en: { 'en': 'English', 'en-simple': 'Simple' },
 };
 
 // duplicate the same object for each related locale, so that the switch shows up in all of them
