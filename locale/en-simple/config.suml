@@ -110,12 +110,14 @@ nouns:
     collapsable: false
     plurals: true
     pluralsRequired: false
+    categories: []
     declension: false
     submit: true
     templates:
         enabled: true
 
-community: {}
+community:
+    route: 'terminology'
 
 inclusive:
     enabled: false
