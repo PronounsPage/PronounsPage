@@ -46,6 +46,7 @@ const darkMode = store.darkMode;
             name: 'team',
             icon: 'collective-logo.svg',
             iconInverse: darkMode,
+            condition: config.contact?.team?.enabled,
         }, {
             header: 'workshops.header',
             name: 'workshops',

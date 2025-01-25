@@ -1,37 +1,40 @@
 title: 'Pronouns.page'
-domain: 'en.pronouns.page'
+domain: 'simple.pronouns.page'
 description: 'Usage examples of personal pronouns and gender neutral language.'
 
 home:
     link: 'Homepage'
     header: 'Pronouns'
     headerLong: 'List of pronouns'
-    welcome: 'Welcome to pronouns.page!'
-    intro: >
-        We're creating a source of information about nonbinary and gender neutral language.
-    why: 'What''s the deal with pronouns?'
+    welcome: 'Welcome to pronouns.page in Simple English!'
+    intro:
+        - > 
+            This page is a source of information about language that's friendly to people of all genders.
+        - >
+            This is a version of the page in {https://en.wikipedia.org/wiki/Simple_English=Simple English},
+            it's made for people who learn the language or who prefer a simpler language.
+            It only contains the most important information.
+            For the full version, visit {https://en.pronouns.page=en.pronouns.page}.
+    why: 'What are pronouns?'
     about:
         - >
-            Pronouns are those words that we use instead of calling someone by their name every time we mention them.
-            Most people use {/he=“he/him”} and {/she=“she/her”}, so we automatically assume which one to call them based on someone's looks.
-            But it's actually not that simple…
+            Pronouns are those words that we use instead of saying someone's name every time.
+            Most people who look like men use {/he=“he/him”} and most people who look like women use {/she=“she/her”}.
+            But those are not the only options!
         - >
-            Gender is complicated. Some people “don't look like” their gender.
-            Some prefer being called in a different way from what you'd assume.
-            Some people don't fit into the boxes of “male” or “female” and prefer more neutral language.
+            Gender is complicated. Some people simply don't fit in the box of “a woman” or “a man”.
+            Many of them like it, if you call them something else – and it's important to respect that.
         - >
-            This tool lets you share a link to your pronouns, with example sentences,
-            so that you can show people how you like to be called.
+            This tool helps you share a link to your pronouns and gives examples of how to use them.
+            It shows others how you want to be called.
         - >
-            Why does it matter? Because of simple human decency.
-            You wouldn't call Ashley “Samantha” just because you like that name more
-            or because “she looks like a Samantha to you”.
-            Or even if she <em>does</em> have the name “Samantha” in her birth certificate
-            but she absolutely hates it and prefers to use “Ashley”.
-            And it's the exact same story with pronouns –
-            if you don't want to be rude towards someone, please address them properly.
-            The only difference is that we usually know names, but not pronouns.
-            We introduce ourselves with a name, but not pronouns. Let's change that!
+            Why is this important? It’s about being kind and respectful.
+            You wouldn’t call someone named Ashley “Samantha” just because you like the name more
+            or think “Samantha” suits them better. Even if their documents say “Samantha”,
+            but they hate it and want to be called Ashley, you’d respect that.
+            Pronouns work the same way. If you want to be polite, use the pronouns someone asks for.
+            The difference is, we usually know people’s names, but not their pronouns.
+            Let’s change that by sharing our pronouns!
     pronouns: 'List of popular pronouns'
     generator:
         header: 'Generator'
@@ -130,48 +133,7 @@ pronouns:
         You can modify the default links so that the URL reads like a sentence; for example:
 
 pronunciation:
-    play: 'Play audio sample'
-
-sources:
-    header: 'Sources'
-    headerLong: 'Examples from cultural texts'
-    headerLonger: 'Nonbinary and gender neutral language in cultural texts'
-    subheader: 'Text corpus of nonbinary and gender neutral language'
-    toc: 'Show table of contents'
-    type:
-        Book: 'Books'
-        Article: 'Articles'
-        Movie: 'Movies'
-        Series: 'Series'
-        Song: 'Music'
-        Poetry: 'Poetry'
-        Comics: 'Comics'
-        Game: 'Games'
-        Other: 'Other'
-    submit:
-        header: 'Submit an example to be added'
-        action: 'Submit'
-        pronouns: 'Which pronouns have been used?'
-        pronounsInfo: 'Enter the simplest form of the pronoun, the way it''s in the link, np. “they”, “e/em/es”, “he&she”'
-        type: 'Source type'
-        author: 'Author'
-        title: 'Title'
-        extra: 'Additional info (translator, name of journal, …)'
-        year: 'Release year (of the English version)'
-        fragments: 'Fragments'
-        fragmentsInfo: 'You can mark the relevant pronouns using square brackets: “Then \[\[they]] saw how \[\[they]] did all of that to \[\[themselves]].”'
-        comment: 'Comment'
-        link: 'Link to the content'
-        thanks: 'Thanks for contributing!'
-        another: 'Submit another one'
-        moderation: 'Submissions will have to get approved before getting published.'
-        key: 'Key'
-        keyInfo: 'Identifier for linking sources between language versions and linking with the dictionary.'
-        keyInfoConvention: 'Ideally: the simplest form of the term, in English, in lower-case.'
-        images: 'Images'
-        spoiler: 'Spoiler'
-    otherVersions: 'In other languages'
-    referenced: 'Examples of use'
+    play: 'Play sound'
 
 nouns:
     header: 'Dictionary'
@@ -235,79 +197,9 @@ nouns:
 
     image: 'Picture'
 
-community:
-    header: 'Community'
-    headerLong: 'Queer community'
-
-inclusive:
-    header: 'Inclusivity'
-    headerLong: 'Dictionary of inclusive language'
-    insteadOf: 'Instead of'
-    say: 'Better say'
-    because: 'Because'
-    info:
-        - >
-            Language is a carrier of thought, of culture, it's a basis of communication. It influences our thoughts and actions.
-            If we want to build a society that's open to diversity and accepting of otherness,
-            our language needs to be inclusive as well.
-        - >
-            Although we focus mostly on gender and sexuality issues on this website, inclusive language is much more than just that.
-            Below we work as a community to create a list of phrases that should be avoided, including an explanation of
-            why and what they could be replaced with.
-    categories: 'Categories'
-    sources: 'Sources'
-    clarification: 'Include a clarification'
-    clarificationDefault: 'We mean, of course, to avoid it in the pejorative meaning, not to stop using it entirely.'
-
-terminology:
-    header: 'Terminology'
-    headerLong: 'Dictionary of queer terminology'
-    info:
-        - >
-            This is a dictionary of terms related to the LGBTQ+ community.
-        - >
-            Keep in mind that identity labels are inherently subjective and flexible.
-            This dictionary is a community effort to find the most widely accepted definitions of queer terms,
-            but shouldn't be treated as any kind of authority on the subject.
-            The only authority on someone's identity and what words best describe it is… that person themself.
-    term: 'Term'
-    original: 'Etymology'
-    category: 'Category'
-    images: 'Additional images, from outside the flag catalogue'
-    definition: 'Definition'
-    categories:
-        sexual_orientation:
-            name: 'Sexual orientation'
-            description: 'To whom (if anyone) is a person attracted sexually'
-        romantic_orientation:
-            name: 'Romantic orientation'
-            description: 'To whom (if anyone) is a person attracted romantically'
-        # tertiary_orientation:
-        attraction:
-            name: 'Attraction'
-            description: 'To whom (if anyone) is a person attracted in other ways'
-        gender:
-            name: 'Gender'
-            description: 'Who a person is'
-        gender_expression:
-            name: 'Gender expression'
-            description: 'The way in which one''s gender is shown to others'
-        relationship_model:
-            name: 'Relationship model'
-            description: 'How do a person''s relationships look like'
-        language:
-            name: 'Language'
-            description: 'Other language related to queerness'
-        politics:
-            name: 'Politics'
-            description: 'Terms related to the fight for queer liberation'
-        prejudice:
-            name: 'Prejudice'
-            description: 'Terms related to hate and discrimination towards queer people'
-
 faq:
-    header: 'FAQ'
-    headerLong: 'Frequently asked questions'
+    header: 'Questions'
+    headerLong: 'Questions and answers'
     questions:
         nonbinary:
             question: 'What is nonbinary?'
@@ -641,22 +533,7 @@ faq:
                 - >
                     Before you report an issue, please check if disabling such extensions fixes your problem.
 
-links:
-    header: 'References'
-    headerLong: 'Extra references'
-    links: 'Extra links'
-    recommended: 'We recommend'
-    blog: 'Blog'
-    blogTOC: 'Table of contents'
-    blogLatest: 'Latest blog entries'
-    blogFeed: 'Feed'
-    blogReact: 'React'
-    mediaShort: 'Media'
-    media: 'Pronouns.page in the media'
-
-    social: 'Social media'
-
-    languageVersions: 'Other language versions'
+links: ~
 
 people: ~
 
@@ -664,7 +541,7 @@ english: ~
 
 contact:
     header: 'Contact'
-    authors: 'Authors of the website'
+    authors: 'Creators of the page'
     groups:
         all: ''
         calendar: 'Queer Calendar Bot'
@@ -764,39 +641,6 @@ contact:
             footer: 'Technical tasks'
         design:
             header: 'Design guidelines & assets'
-
-workshops:
-    header: 'Workshops'
-    headerLong: 'Training and workshops'
-    content:
-        - >
-            Do you appreciate the importance of values such as equal rights, inclusiveness, respect and diversity,
-            and do you want to promote them in your company, institution or organization?
-            Do you want to help people in your circle get educated about inclusivity?
-        - >
-            Team members {/team=of our Collective} are organising
-            <strong>training and workshops in the field of inclusive, non-binary and gender-neutral language</strong>
-            as well as offering <strong>consulting in the area of DEI</strong>.
-            We are also open to cooperation in a broader scope, we can prepare a lecture tailored to specific needs,
-            e.g., taking into account the issues of transgender rights, feminism or, more broadly, the rights and needs of the LGBTQIAP+ community.
-        - >
-            Currently, we offer training and workshops <strong>online</strong>,
-            as well as in person in the Poland, Netherlands and UK (with reimbursement of travel costs); in English and in Polish.
-        - >
-            If you are interested, send us an email to {mailto:workshops@pronouns.page=workshops@pronouns.page},
-            remembering to provide information such as: type of organization, location, preferred date and form,
-            expected number of participants, which issues you would like to focus on, etc.
-        - >
-            For non-profits we can waive remuneration.
-
-support:
-    header: 'Support'
-    description: >
-        If you want to chip in for the server, domains, stickers etc., or simply buy the authors a beer,
-        you can use the links below:
-    bankAccount: 'Bank transfer'
-    # bankAccountOwner: 'The account is the name of a project maintainer, Andrea Vos'
-    ad: 'Ad'
 
 user:
     header: 'Account'
@@ -1221,176 +1065,6 @@ confirm:
     save: 'Save'
     dismiss: 'Dismiss'
 
-terms:
-    header: 'Terms of Service'
-    lastUpdate: 'Last Updated'
-    consent: 'By registering you''re accepting the {/terms=Terms of Service}.'
-    content:
-        intro: >
-            These Terms of Service govern your access to and use of the Service provided on the website
-            <strong>pronouns.page</strong> and related subdomains and domains,
-            operated by the “Neutral Language Council” collective
-            and Nero Network (NL, KVK 88409120)
-            who can be contacted via email:
-        consent: >
-            By using the Services you agree to be bound by these Terms of Service and you consent
-            to us collecting and processing your data as described in {/privacy=our Privacy Policy}.
-        accounts:
-            header: 'Users and accounts'
-            age: >
-                You cannot create an account, if you're barred from it under the laws of your jurisdiction.
-                You cannot create an account, if you're under 13 years old.
-                If you're under 16 years old, you need consent of the holder of parental responsibility.
-            authentication: >
-                When you create an account with us, you are responsible for safeguarding the authentication method
-                that you use to access the Service (that is: password to your email account and/or social media platform).
-                You agree not to disclose it to any third party.
-                You must notify us immediately when you become aware of any breach of security or unauthorized use of your account.
-            termination: >
-                We may terminate or suspend your account immediately, without prior notice or liability,
-                for any reason whatsoever, including without limitation if you breach the Terms.
-            inactivity: >
-                Accounts without any cards and no activity in the last 30 days will be removed and their usernames freed up.
-        content:
-            header: 'Content'
-            ownership: >
-                The Content you post on the Service is yours.
-                By posting it, you grant us a worldwide, royalty-free license
-                to use, copy, reproduce, process, adapt, modify, publish, transmit, display and distribute such Content in any way.
-            liability: >
-                We do not endorse or guarantee truthfulness or safety of the Content posted by other users of the Service,
-                and in particular of any links to any external websites.
-            violations: >
-                It is forbidden to post on the Service any Content that might break the law or violate social norms,
-                including but not limited to:
-            violationsExamples:
-                totalitarian: 'propagation of totalitarian regimes'
-                hateSpeech: 'hate speech'
-                racism: 'racism'
-                xenophobia: 'xenophobia'
-                homophobia: 'homophobia'
-                transphobia: 'transphobia'
-                enbyphobia: 'enbyphobia'
-                queerphobia: 'queerphobia'
-                exclusionism: 'queer exclusionism'
-                sexism: 'sexism'
-                misogyny: 'misogyny'
-                ableism: 'ableism'
-                harassment: 'harassment'
-                impersonation: 'impersonation'
-                selfHarm: 'encouraging self-harm and/or suicide'
-                childPornography: 'child pornography'
-                pedophilia: 'broadly understood pedophilia advocacy'
-                unlawfulConduct: 'unlawful conduct'
-                misinformation: 'misinformation'
-                doxxing: 'sharing of someone else''s personal data'
-                spam: 'spam'
-                trolling: 'trolling'
-                advertisement: 'advertisement'
-                copyright: 'copyright or trademark violations'
-                miscellaneous: 'miscellaneous'
-            violationsStrict: >
-                We reserve the right to interpret as hate-speech all instances of non-obvious, concealed hate speech
-                (eg. telling some people to “DNI” because of their queer identity, transphobic dogwhistles like “superstraight” or “semibisexual”, etc.).
-            responsibility: >
-                You are responsible for any Content posted on the Service.
-                If you violate these Terms of Service, we will remove your Content without prior notice and we might revoke your license to use the Service.
-                If you break the law, we will pass your information to law enforcement agencies.
-        closing:
-            header: 'General'
-            jurisdiction: >
-                The applicable law is the law of the Kingdom of Netherlands.
-            changes: >
-                We reserve the right to modify these Terms of Service at any time.
-                If a change is material we will provide at least 30 days notice prior to any new Terms of Service taking effect.
-
-privacy:
-    header: 'Privacy Policy'
-    content:
-        intro: >
-            This Privacy Policy describes how the Service provided on the website
-            <strong>pronouns.page</strong> and related subdomains and domains
-            manages your personal data.
-            The Service is operated by the “Neutral Language Council” collective
-            and Nero Network (NL, KVK 88409120)
-            who can be contacted via email:
-        effort: >
-            We make every effort to store your data securely and to ensure that any non-public data we store
-            are not seized by or transferred to any third party, except those trusted parties described below.
-        data: >
-            Other than the data that you explicitly post on the Service as Content
-            or share with us implicitly (eg. OAuth access tokens, if you use social login options),
-            no additional private data connected to your account is being stored or processed by the Service.
-        editRemoval: >
-            You may edit or remove any Content you have posted on the Service.
-        contact: >
-            When you contact us by email we store your email address in order to answer you and to ask you follow-up questions.
-        cookies: >
-            We only use first-party cookies and local storage to keep you logged in and save your preferences.
-        plausible: >
-            We use <strong>Plausible</strong> to analyse traffic on the website. Such data has no relation to your username, and your IP is anonymised.
-            You can read their privacy policy {https://plausible.io/privacy=<strong>here</strong>}.
-        gtm: >
-            We use <strong>Google Tag Manager</strong> to analyse traffic on the website. Such data has no relation to your username.
-            You can read their privacy policy {https://support.google.com/tagmanager/answer/9323295=<strong>here</strong>}.
-        arc: >
-            We use <strong>arc.io</strong> to cover the costs of website maintenance without introducing ads.
-            You can read more about them and their privacy policy
-            {https://arc.io/faq=<strong>here</strong>}.
-        turnstile: >
-            We use <strong>Cloudflare Turnstile</strong> to filter out bots and prevent attacks.
-            You can read their privacy policy
-            {https://www.cloudflare.com/privacypolicy=<strong>here</strong>}.
-        sentry: >
-            We use <strong>Sentry</strong> to monitor for errors and performance issues.
-            The transmitted data has no relation to your username, unless it is contained inside the visited URL,
-            and your IP is not stored.
-        ezoic: >
-            In order to fund the project we show ads using a third party technology called <strong>Ezoic</strong>.
-            You can opt-in to allow them to personalise your experience.
-            Their privacy policy is available {https://g.ezoic.net/privacy/pronouns.page=<strong>here</strong>}.
-        adsense: >
-            In order to fund the project we show ads using third party vendors, including <strong>Google</strong>,
-            whose ads policy is available {https://support.google.com/adwordspolicy/answer/1316548=here}.
-            Google uses cookies that enable it to serve ads to our users based on previous visits to our site and other sites.
-            You may opt out of personalised advertising by not giving your consent when prompted,
-            by revoking your consent using a button below, or by visiting {https://adssettings.google.com/=Ads Settings}.
-        newor: >
-            In order to fund the project we show ads using third party vendors, including <strong>Newor Media</strong>,
-            whose privacy policy is available {https://newormedia.com/privacy-policy=here}.
-            It uses cookies that enable it to serve ads to our users based on previous visits to our site and other sites.
-            You may opt out of personalised advertising by not giving your consent when prompted
-            or by clicking on the “Privacy” button in the right bottom corner of the page.
-        publift: >
-            In order to fund the project we show ads using third party vendors, including <strong>Publift</strong>,
-            whose privacy policy is available {https://www.publift.com/privacy-policy=here}.
-            It uses cookies that enable it to serve ads to our users based on previous visits to our site and other sites.
-            You may opt out of personalised advertising by not giving your consent when prompted
-            by clicking this link:
-        logsBackups: >
-            Logs and backups are stored for no longer than 18 months.
-        gdpr: >
-            Your personal data are protected by the GDPR, which means you have the right
-            to see, correct, update and remove the data we store about you.
-    consent:
-        header: 'Cookie consent'
-        required:
-            header: 'Required cookies'
-            description: >
-                We use cookies and local storage to save your preferences (eg. dark mode)
-                and we use privacy-friendly third-party tools (Cloudflare Turnstile, Plausible) that might store their own cookies.
-            details: 'You can read more in our {/privacy=Privacy Policy}.'
-        optional:
-            header: 'Optional cookies'
-            description: >
-                We show ads to fund the project {/blog/why-ads=(more details here)}.
-                You can agree for related third-parties to store information about you
-                for the purposes of gathering statistics and personalising ads.
-            details: 'You can read more in Ezoic''s {https://g.ezoic.net/privacy/pronouns.page=Privacy Policy}.'
-        accept: 'Accept'
-        reject: 'Reject'
-        revoke: 'Revoke personalised ads consent'
-
 admin:
     header: 'Team panel'
     user:
@@ -1444,25 +1118,6 @@ mode:
     accessibility: 'Accessibility settings'
     reducedColours: 'Reduced colours'
     reducedItems: 'Reduced number of items shown'
-
-ban:
-    reason: 'Ban reason'
-    visible: '(this will be visible to the user)'
-    terms: 'Terms rules broken (required)'
-    action: 'Ban this person'
-    confirm: 'Are you sure you want to ban @%username%?'
-    confirmUnban: 'Are you sure you want to remove ban (proposals) of @%username%? Keep in mind that it''s probably worth discussing such cases on Discord'
-    header: 'Your profile is no longer public.'
-    banned: 'Profile not published'
-    termsIntro: 'According to our {/terms=Terms of Service}'
-    appeal: >
-        Moderation is a complex and delicate subject. It's being done by volunteers who might not always agree with each other
-        or be aware of some issues. If you think your account didn't breach our {/terms=Terms of Service},
-        please contact us at {mailto:moderation@pronouns.page=moderation@pronouns.page} and we might get another look in a bigger group.
-    appealEmail: >
-        Moderation is a complex and delicate subject. It's being done by volunteers who might not always agree with each other
-        or be aware of some issues. If you think your account didn't breach our Terms of Service,
-        please respond to this email and we might get another look in a bigger group.
 
 report:
     action: 'Report abuse'
@@ -1875,208 +1530,12 @@ flags_alt:
         the bottom parts being connected by a horizontal line.
         In the middle of the symbol is an upside down five pointed star.
 
-calendar:
-    header: 'Calendar'
-    headerLong: 'Queer Calendar'
-    date: '%date%, %year%'
-    months:
-        1: 'January'
-        2: 'February'
-        3: 'March'
-        4: 'April'
-        5: 'May'
-        6: 'June'
-        7: 'July'
-        8: 'August'
-        9: 'September'
-        10: 'October'
-        11: 'November'
-        12: 'December'
-    dates:
-        1: 'January %day%'
-        2: 'February %day%'
-        3: 'March %day%'
-        4: 'April %day%'
-        5: 'May %day%'
-        6: 'June %day%'
-        7: 'July %day%'
-        8: 'August %day%'
-        9: 'September %day%'
-        10: 'October %day%'
-        11: 'November %day%'
-        12: 'December %day%'
-    events:
-        pride_month: '{/terminology#pride=Pride} Month'
-        trans_month: 'International {/terminology#transgender=Trans Awareness} Month'
-        zaimki_birthday: 'Birthday of Pronouns.page'
-        agender_day: '{/terminology#agender=Agender} Pride Day'
-        asexuality_day: '{https://internationalasexualityday.org/en/=International Asexuality Day}'
-        bisexuality_day: 'Celebrate {/terminology#bisexual=Bisexuality} Day'
-        drag_day: '{/terminology#drag=Drag} Day'
-        idahobit: 'International Day Against {/terminology#homophobia=Homophobia}, {/terminology#transphobia=Transphobia} and {/terminology#biphobia=Biphobia}'
-        intersex_day: '{/terminology#intersex=Intersex} Awareness Day'
-        intersex_remembrance_day: '{/terminology#intersex=Intersex} Day of Remembrance'
-        lesbian_day: 'International {/terminology#lesbian=Lesbian} Day'
-        lesbian_visibility_day: 'International {/terminology#lesbian=Lesbian} Visibility Day'
-        coming_out_day: '{/terminology#coming%20out=Coming Out} Day'
-        nonbinary_day: 'International {/terminology#nonbinary=Nonbinary People''s} Day'
-        pan_day: '{/terminology#pansexual=Pansexual} & {/terminology#panromantic=Panromantic} Awareness Day'
-        trans_remembrance_day: '{/terminology#transgender=Transgender} Day of Remembrance'
-        trans_visibility_day: 'International {/terminology#transgender=Trans} Day of Visibility'
-        zero_discrimination_day: 'Zero Discrimination Day'
-        arospec_week: '{/terminology#aromantic%20spectrum=Aromantic Spectrum} Awareness Week'
-        arospec_week___timeDescription: 'in the full week starting on a Sunday following Valentine''s Day'
-        asexual_week: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
-        asexual_week___timeDescription: 'in the last full week of October (starting on Sunday)'
-        bisexual_week: '{/terminology#bisexual=Bisexual} Awareness Week'
-        pronouns_day: 'Pronouns Day'
-        pronouns_day___timeDescription: 'on the 3rd Wednesday of October'
-        trans_week: '{/terminology#transgender=Trans} Awareness Week'
-        trans_parent_day: '{/terminology#transgender=Trans} Parent Day'
-        trans_parent_day___timeDescription: 'on the first Sunday of November'
-        nonbinary_week: '{/terminology#nonbinary=Nonbinary} Awareness Week'
-        nonbinary_week___timeDescription: 'in the week (Mon-Sun) surrounding July 14'
-        polyamory_day: '{/terminology#polyamory=Polyamory} Day'
-        homophobia_sport: 'International Day Against {/terminology#homophobia=Homophobia} in Sports'
-        gay_uncles_day: '{/terminology#gay=Gay} Uncles Day'
-        gay_uncles_day___timeDescription: 'on the second Sunday in August'
-        lgbtq_stem: '{https://prideinstem.org/lgbtstemday/=LGBTQ+ STEM Day}'
-        trans_depathologization: '{https://tgeu.org/stop-trans-pathologisation/=International Day of Action for Trans Depathologization}'
-        lgbti_book_day: '{https://creacuervos.com/dia-internacional-del-libro-de-tematica-lgbti/=International LGBTI Book Day}'
-        human_rights_day: '{https://en.wikipedia.org/wiki/Human_Rights_Day=Human Rights Day}'
-        nonbinary_parents_day: '{/terminology#nonbinary=Nonbinary} Parents'' Day'
-        trans_prisoner: '{/terminology#transgender=Trans} Prisoner Day of Action and Solidarity'
-        xenogender_day: '{https://nonbinary.wiki/wiki/Xenogender=Xenogender} Visibility Day'
-        genderqueer_day: '{/terminology#genderqueer=Genderqueer} Visibility Day'
-        genderfluid_day: '{/terminology#genderfluid=Genderfluid} Visibility Day'
-        aids_day: 'World AIDS Day'
-        tolerance_day: 'International Day of Tolerance'
-        social_justice_day: 'World Day of Social Justice'
-        stonewall_day: 'Anniversary of Stonewall Riots'
-        domestic_violence: 'LGBTQ Domestic Violence Awareness Day'
-        polysexual_day: '{/terminology#polysexual=Polysexual} & {/terminology#polyromantic=Polyromantic} Visibility Day'
-        orlando_day: 'Pulse Night of Remembrance'
-        aids_memorial: 'International AIDS Candlelight Memorial'
-        aids_memorial___timeDescription: 'on the third Sunday of May'
-        health_week: 'LGBT Health Awareness Week'
-        health_week___timeDescription: 'from Monday to Friday in the last week of March'
-        lesbian_visibility_week: '{/terminology#lesbian=Lesbian} Visibility Week'
-        demigender_day: '{/terminology#demigender=Demigender} Awareness Day'
-        pan_pride_day: '{/terminology#pansexual=Pansexual} Pride Day'
-        transmasculine_day: 'Day of {/terminology#transmasculine=Transmasculine} Struggle and Resistance'
-        asexual_visibility_day: '{/terminology#asexual=Asexual} Visibility Day'
-        bi_health_month: '{/terminology#bisexual=Bisexual} Health Awareness Month'
-        holocaust_remembrance_day: 'International Holocaust Remembrance Day'
-        family_equality_day: 'International Family Equality Day'
-        family_equality_day___timeDescription: 'on the first Sunday of May'
-        aro_month: '{/terminology#aromantic=Aromantic} Awareness Month'
-        black_ribbon_day: '{https://en.wikipedia.org/wiki/Black_Ribbon_Day=Black Ribbon Day}'
-        black_queer_week: 'Black {/terminology#queer=Queer} History Week'
-        black_queer_week___timeDescription: 'in the third week of February'
-        mena_lesbian_day: '{https://www.ankhfrance.org/sarahhegazy=West Asian and North African} {/terminology#lesbian=Lesbian} and {/terminology#queer=Queer} Women''s Pride Day'
-        hate_crime_awareness_week: 'Hate Crime Awareness Week'
-        hate_crime_awareness_week___timeDescription: 'from the second to the third Saturday of October (inclusive both Saturdays)'
-        deaf_awareness_week: 'Deaf LGBTQ Awareness Week'
-        suicide_prevention_day: 'World Suicide Prevention Day'
-        suicide_prevention_month: 'Suicide Prevention Month'
-        aids_awareness_month: 'AIDS Awareness Month'
-        genderfluid_week: '{/terminology#genderfluid=Genderfluid} Awareness Week'
-        pan_week: '{https://posi-pan.tumblr.com/panweek=Pan Week}'
-        parents_day: 'Gender Expansive Parents'' Day'
-        parents_day___timeDescription: 'on the first Sunday of December'
-        hiv_testing_day: 'International HIV Testing Day'
-        freedressing_day: 'Freedressing Awareness Day'
-        sexual_health_day: 'Sexual and Reproductive Health Awareness Day'
-        world_sexual_health_day: 'World Sexual Health Day'
-        aids_vaccine_day: 'World AIDS Vaccine Day'
-        queer_youth_day: '{/terminology#queer=Queer} Youth Day'
-        omnisexual_day: '{/terminology#omnisexual=Omnisexual} Visibility Day'
-        unlabeled_day: '{https://unlabeledidentity.carrd.co/=Unlabeled Visibility Day}'
-        trans_youth_day: '{https://elmarplatense.com/2021/05/14/se-conmemoro-el-primer-dia-de-la-visibilidad-de-las-nineces-y-adolescencias-trans-en-general-pueyrredon/=Trans Children and Youth Visibility Day}'
-        hiv_long_term_survivors_day: '{https://www.hiv.gov/events/awareness-days/hiv-long-term-survivors-day=HIV Long-Term Survivors Awareness Day}'
-        women_hiv_awareness_day: '{https://www.cdc.gov/hiv/library/awareness/nwghaad.html=Women and Girls HIV/AIDS Awareness Day}'
-        youth_hiv_awareness_day: '{https://www.cdc.gov/hiv/library/awareness/nyhaad.html=Youth HIV/AIDS Awareness Day}'
-        gay_hiv_awareness_day: '{https://www.cdc.gov/hiv/library/awareness/ngmhaad.html=Gay Men''s HIV/AIDS Awareness Day}'
-        black_hiv_awareness_day: '{https://www.cdc.gov/hiv/library/awareness/nbhaad.html=Black HIV/AIDS Awareness Day}'
-        hiv_aging_awareness_day: '{https://www.cdc.gov/hiv/library/awareness/nhaad.html=HIV/AIDS and Aging Awareness Day}'
-        trans_hiv_testing_day: '{https://www.cdc.gov/hiv/library/awareness/nthtd.html=Transgender HIV Testing Day}'
-        mspec_lesbian_day: '{https://twitter.com/MspecLesbianss=Mspec Lesbian Visibility & Awareness Day}'
-        mspec_lesbian_week: '{https://twitter.com/MspecLesbianss=Mspec Lesbian Visibility & Awareness Week}'
-        mspec_gay_day: 'Mspec Gay Visibility & Awareness Day'
-        mspec_gay_week: 'Mspec Gay Visibility & Awareness Week'
-        spring_testing_week: 'Spring European HIV Testing Week'
-        autumn_testing_week: 'Autumn European HIV Testing Week'
-        sex_worker_day: '{https://www.nswp.org/event/international-sex-workers-day-0=International Sex Worker Day}'
-        equal_pay_day: 'LGBTQIA+ Equal Pay Awareness Day'
-        sex_worker_pride: '{https://www.nswp.org/event/sex-worker-pride=Sex Worker Pride}'
-        sex_worker_rights_day: '{https://www.nswp.org/event/international-sex-workers-rights-day=International Sex Workers'' Rights Day}'
-        sex_worker_violence_day: '{https://www.nswp.org/event/international-day-end-violence-against-sex-workers-6=International Day to End Violence Against Sex Workers}'
-        omnisexual_omniromantic_day: '{/terminology#omnisexual=Omnisexual} and {/terminology#omniromantic=Omniromantic} Pride and Visibility Day'
-        omnisexual_awareness_day: '{/terminology#omnisexual=Omnisexual} Awareness Day'
-        hiv_is_not_a_crime: '{https://www.hivisnotacrime-etaf.org/=HIV Is Not a Crime Awareness Day}'
-        trans_flag_day: '{https://twitter.com/hrc/status/1296122309036650497=Trans Flag Day}'
-        alan_turing_day: 'Alan Turing Day'
-        nonbinary_kids_day: '{/terminology#nonbinary=Nonbinary} Kids'' Day'
-        masc_lesbian_week: '{https://twitter.com/MascLesWeek=Masculine Lesbian Visibility and Awareness Week}'
-        masc_lesbian_day: '{https://twitter.com/MascLesWeek=Masculine Lesbian Visibility and Awareness Day}'
-        trans_history_month: '{/terminology#transgender=Transgender} History Month'
-        transition_week: '{/terminology#transition=Transition} Week'
-        bi_creators_day: '{/terminology#bisexual=Bisexual} Creators Day'
-        wrath_month: 'Queer Wrath Month'
-        lesbian_aunts_day: '{/terminology#lesbian=Lesbian} Aunts Day'
-        aplatonic_visibility_day: '{/terminology#aplatonic=Aplatonic} Visibility Day'
-        aromantic_visibility_day: '{/terminology#aromantic=Aromantic} {https://aromanticvisibilityday.org/=Visibility Day}'
-        aromantic_spectrum_visibility_day: '{https://aromanticspectrumday.net/en/home-english=Aromantic Spectrum Visibility Day}'
-        nonmonogamy_visibility_day: '{https://www.dayofvisibility.com/=Day of Visibility for Non-monogamy}'
-    banner: 'We''re celebrating/commemorating'
-    celebrating_custom: 'is celebrated'
-    celebrating_day: 'is celebrated on'
-    celebrating_week: 'is celebrated on'
-    celebrating_month: 'is celebrated in'
-    image:
-        header: 'Download an image'
-    view:
-        grid: 'Grid view'
-        list: 'Events list'
-    link: 'Link'
-    full: 'Full calendar'
-    onlyFirstDays: 'version with only the first days of long events marked'
-    start: 'start'
-
 supportBanner:
     statement: 'We condemn war crimes.'
     links: >
         Here's how you can help innocent people {https://supportukrainenow.org=in Ukraine},
         {https://www.humanrightscareers.com/issues/charities-helping-civilians-in-palestine/=in Gaza}
         and {https://donate.unhcr.org/int/en/general=in other areas of military conflict}.
-
-seo:
-    keywords:
-        - 'pronouns'
-        - 'inclusive language'
-        - 'inclusivity'
-        - 'diversity'
-        - 'dei'
-        - 'queer'
-        - 'lgbtq'
-        - 'lgbt'
-        - 'lgbtq page'
-        - 'lgbt page'
-        - 'not binary'
-        - 'non binary'
-        - 'nonbinary'
-        - 'non-binary'
-        - 'gay rights'
-        - 'trans rights'
-        - 'lesbian'
-        - 'gay'
-        - 'transgender'
-        - 'trans'
-        - 'lgbtq youth'
-        - 'lgbt youth'
-        - 'i support lgbt'
-        - 'i support lgbtq'
-        - 'i support gay rights'
 
 form:
     persistent:

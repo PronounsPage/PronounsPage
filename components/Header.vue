@@ -405,7 +405,7 @@ export default defineComponent({
                     this.config.inclusive.enabled ? 'inclusive' : '',
                     this.config.names.enabled && this.config.names.published ? 'names' : '',
                     this.config.people.enabled ? 'people' : '',
-                    this.config.contact.enabled ? 'team' : '',
+                    this.config.contact?.team?.enabled ? 'team' : '',
                     this.config.workshops?.enabled ? 'workshops' : '',
                 ];
 
