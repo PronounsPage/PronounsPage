@@ -68,6 +68,7 @@ onMounted(() => {
                     : elementByHash.delete(normaliseHash(question))"
                 :question="question"
                 @click="setHash('', question)"
+                name="faq"
             />
         </section>
 
