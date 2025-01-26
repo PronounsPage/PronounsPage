@@ -72,14 +72,14 @@ const clicked = async (e: MouseEvent) => {
 
 <template>
     <template v-if="Array.isArray(txt)">
-        <div :class="classes" @click="clicked">
+        <div :class="classes" v-bind="$attrs" @click="clicked">
             <p v-for="(paragraph, i) in txt" :key="i">
                 <Icon v-if="icon" :v="icon" /><LinkedText :text="paragraph" />
             </p>
         </div>
     </template>
     <template v-else>
-        <Icon v-if="icon" :v="icon" /><LinkedText :text="txt" :class="classes" @click="clicked" />
+        <Icon v-if="icon" :v="icon" /><LinkedText v-bind="$attrs" :text="txt" :class="classes" @click="clicked" />
     </template>
 </template>
 
