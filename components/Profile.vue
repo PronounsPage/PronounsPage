@@ -25,7 +25,7 @@ const { convertName } = useSpelling();
 const config = useConfig();
 const runtimeConfig = useRuntimeConfig();
 
-const { mainPronoun, pronounOpinions } = useMainPronoun(props.profile, translator);
+const { mainPronoun, pronounOpinions } = useMainPronoun(toRef(props, 'profile'), translator);
 
 const normaliseUrl = (url: string): string | null => {
     try {

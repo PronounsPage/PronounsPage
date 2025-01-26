@@ -15,14 +15,14 @@ export interface PronounOpinion extends PronounUsage {
     opinion: string;
 }
 
-export default (profile: Partial<Profile> | null, translator: Translator) => {
+export default (profile: Ref<Partial<Pick<Profile, 'pronouns'>> | null>, translator: Translator) => {
     const runtimeConfig = useRuntimeConfig();
     const config = useConfig();
     const pronounOpinions = computed((): PronounOpinion[] => {
-        if (!profile) {
+        if (!profile.value) {
             return [];
         }
-        return (profile.pronouns ?? [])
+        return (profile.value.pronouns ?? [])
             .map(({ value: pronoun, opinion }) => {
                 let link = pronoun
                     .trim()

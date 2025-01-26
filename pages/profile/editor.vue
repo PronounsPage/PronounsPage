@@ -6,6 +6,7 @@ import useConfig from '~/composables/useConfig.ts';
 import useDark from '~/composables/useDark.ts';
 import useDialogue from '~/composables/useDialogue.ts';
 import useLinkUtils from '~/composables/useLinkUtils.ts';
+import useMainPronoun from '~/composables/useMainPronoun.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 import type { Config } from '~/locale/config.ts';
 import { birthdateRange, formatDate, parseDate } from '~/src/birthdate.ts';
@@ -222,6 +223,8 @@ const visibilityIcons = {
 
 const runtimeConfig = useRuntimeConfig();
 const year = buildCalendar(runtimeConfig.public.baseUrl).getCurrentYear();
+
+const { mainPronoun } = useMainPronoun(formData, translator);
 
 const saving = ref(false);
 const propagate = ref([] as string[]);
@@ -505,7 +508,7 @@ const propagateChanged = (field: string, checked: boolean): void => {
                         <p class="small text-muted mb-0">
                             <T>profile.flagsInfo</T>
                         </p>
-                        <FlagList v-model="formData.flags" />
+                        <FlagList v-model="formData.flags" :main-pronoun="mainPronoun" />
                         <PropagateCheckbox v-if="otherProfiles > 0" field="flags" :before="beforeChanges.flags" :after="formData.flags" @change="propagateChanged" />
 
                         <details class="form-group border rounded" :open="formData.customFlags.length > 0">

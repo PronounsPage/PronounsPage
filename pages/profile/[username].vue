@@ -67,7 +67,7 @@ const username = computed(() => {
     return userAsyncData.data.value.username;
 });
 
-const { mainPronoun } = useMainPronoun(profile.value, translator);
+const { mainPronoun } = useMainPronoun(profile, translator);
 const flags = buildFlags(config.locale);
 useSimpleHead({
     title: `@${username.value}`,

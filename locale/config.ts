@@ -872,6 +872,9 @@ interface ProfileEditorConfig {
      * default words for newly created profiles
      */
     defaultWords: ProfileWords[];
+    /**
+     * default pronoun used for translating declensions in flags.*
+     */
     flags?: { defaultPronoun: string };
     /**
      * whether the limit for name lengths is extended
