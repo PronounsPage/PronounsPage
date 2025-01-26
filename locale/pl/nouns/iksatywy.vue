@@ -169,7 +169,7 @@ onMounted(async () => {
             <div>
                 <T>nouns.xNouns.info</T>
                 <CensusStat type="nouns" item="iksatywy" colour="info" />
-                <p><Share :title="$t('nouns.xNouns.header')" /></p>
+                <Share :title="$t('nouns.xNouns.header')" />
             </div>
             <figure>
                 <img src="/img/pl/flags/iksatywy.svg" :alt="$t('nouns.xNouns.flag.alt')">

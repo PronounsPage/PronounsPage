@@ -227,7 +227,7 @@ onMounted(async () => {
             <div>
                 <T>nouns.dukajNouns.info</T>
                 <CensusStat type="nouns" item="dukatywy" colour="info" />
-                <p><Share :title="$t('nouns.dukajNouns.header')" /></p>
+                <Share :title="$t('nouns.dukajNouns.header')" />
             </div>
             <figure>
                 <img src="/img/pl/flags/dukatywy.svg" :alt="$t('nouns.dukajNouns.flag.alt')">
