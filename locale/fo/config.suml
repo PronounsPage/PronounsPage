@@ -31,12 +31,6 @@ pronouns:
         examples: ['hann&hon', 'hann&tey', 'hon&tey']
     null:
         routes: ['sleppa-undan', 'eingin-fornøvn', 'null', 'fornavnleys', 'nullnavn']
-        morphemes:
-            pronoun_subject: '#'
-            pronoun_object: '#'
-            possessive_determiner: '#''s'
-            possessive_pronoun: '#''s'
-            reflexive: '#self'
         examples: [':Andrea', ':S']
         ideas:
             -
@@ -78,12 +72,7 @@ pronouns:
     emoji:
         description: 'Kenslutegn-fornøvn (Emojiself)'
         history: '{https://lgbta.wikia.org/wiki/Emojiself_Pronouns="Emojiself"} fornøvn eru ætlað til samskifti á netinum og skulu ikki úttalast.'
-        morphemes:
-            pronoun_subject: '#'
-            pronoun_object: '#'
-            possessive_determiner: '#''s'
-            possessive_pronoun: '#''s'
-            reflexive: '#self'
+        morphemes: {}
         examples: ['💫', '💙']
     mirror:
         route: 'spegl'
