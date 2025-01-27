@@ -102,7 +102,7 @@ const shoot = async (db: Database, mode: 'light' | 'dark'): Promise<void> => {
 
         console.log(`Uploading @${username} (${locale}, ${mode}) – ${cardId}`);
 
-        const buffer = results[`${locale}/${username.replace(/\.+$/, '').replace(/[^A-Za-z0-9.-]/g, '_')}`];
+        const buffer = results[`${locale}/${username.replace(/[^A-Za-z0-9.-]/g, '_')}`];
 
         if (buffer === undefined) {
             console.error('Cannot find the proper buffer!');
