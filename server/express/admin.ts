@@ -105,58 +105,6 @@ router.get('/admin/list/footer', handleErrorAsync(async (req, res) => {
     return res.json(shuffle(await getAdminsFooter(req.db)));
 }));
 
-router.get('/admin/users', handleErrorAsync(async (req, res) => {
-    const checkLocale = req.query.localeFilter ? global.config.locale : '*';
-    if (!req.isGranted('users', checkLocale) && !req.isGranted('community', checkLocale)) {
-        return res.status(401).json({ error: 'Unauthorised' });
-    }
-
-    const conditions = [];
-
-    let sql = SQL`
-        SELECT u.id, u.username, u.email, u.roles, u.avatarSource, group_concat(p.locale) AS profiles
-        FROM users u
-        LEFT JOIN profiles p ON p.userId = u.id
-    `;
-
-    if (typeof req.query.filter === 'string') {
-        conditions.push(SQL`(lower(u.username) LIKE ${`%${req.query.filter.toLowerCase()}%`} OR lower(u.email) LIKE ${`%${req.query.filter.toLowerCase()}%`})`);
-    }
-    if (req.query.localeFilter) {
-        conditions.push(SQL`p.locale=${global.config.locale}`);
-    }
-    if (req.query.adminsFilter) {
-        conditions.push(SQL`u.roles != ''`);
-    }
-
-    let conditionsSql = SQL``;
-    if (conditions.length) {
-        let i = 0;
-        for (const condition of conditions) {
-            conditionsSql = conditionsSql.append(i++ ? SQL` AND ` : SQL` WHERE `).append(condition);
-        }
-    }
-
-    sql = sql.append(conditionsSql).append(SQL`
-        GROUP BY u.id
-        ORDER BY u.id DESC
-        LIMIT ${req.query.limit ? parseInt(req.query.limit as string) : 100}
-        OFFSET ${req.query.offset ? parseInt(req.query.offset as string) : 0}
-    `);
-
-    const countSql = SQL`SELECT COUNT(*) AS c FROM (SELECT u.id FROM users u LEFT JOIN profiles p ON p.userId = u.id`.append(conditionsSql).append(' GROUP BY u.id)');
-
-    return res.json({
-        count: (await req.db.get<{ c: number }>(countSql))!.c,
-        data: (await req.db.all<Pick<UserRow, 'id' | 'username' | 'email' | 'roles' | 'avatarSource'> & { profiles: string }>(sql)).map((u) => {
-            return {
-                ...u,
-                profiles: u.profiles ? u.profiles.split(',') : [],
-            };
-        }),
-    });
-}));
-
 router.get('/admin/stats/users-chart/:locale', handleErrorAsync(async (req, res) => {
     if (!req.isGranted('users') && !req.isGranted('community')) {
         return res.status(401).json({ error: 'Unauthorised' });
