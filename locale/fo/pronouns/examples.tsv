@@ -1,20 +1,11 @@
 singular	plural
-I think {pronoun_subject} is very nice.	I think {pronoun_subject} are very nice.
-I met {pronoun_object} recently.	
-Is this {possessive_determiner} dog?	
-{'pronoun_subject} told me that the house is {possessive_pronoun}.	
-{'pronoun_subject} said {pronoun_subject} would rather do it {reflexive}.	
-{'pronoun_subject} is really beautiful.	{'pronoun_subject} are really beautiful.
-{'pronoun_subject} answered the phone.	
-{'pronoun_subject} takes good care of {possessive_determiner} cat.	{'pronoun_subject} take good care of {possessive_determiner} cat.
-{'pronoun_subject} did it all by {reflexive}.	
-{'pronoun_subject} talks in {possessive_determiner} sleep.	{'pronoun_subject} talk in {possessive_determiner} sleep.
-{'pronoun_subject} landed the plane safely.	
-{'pronoun_subject} argues that…	{'pronoun_subject} argue that…
-Did you buy {pronoun_object} {possessive_determiner} gift?	
-I asked {pronoun_object} if I can borrow {possessive_determiner} pencil.	
-I talked to {pronoun_object} yesterday.	
-Would you like to go to the movies with {pronoun_object}?	
-Can you call {pronoun_object} when {possessive_determiner} cat awakes?	
-{'possessive_determiner} graduation starts soon.	
-My favorite color is purple, {possessive_pronoun} is yellow.	
+Eg haldi {pronoun_nominative} er fitt{adjective_ur}.	Eg haldi {pronoun_nominative} er fitt{adjective_ur}.
+Eg møtti {pronoun_accusative} stutt síðani.	Eg møtti {pronoun_accusative} stutt síðani.
+Er hattar {pronoun_genitive} hundur?	Er hattar {pronoun_genitive} hundur?
+{pronoun_nominative} fortaldi mær at húsið er {pronoun_genitive}.	{pronoun_nominative} fortaldu mær at húsið er {pronoun_genitive}.
+{pronoun_nominative} segði at {pronoun_nominative} vil heldur gera tað sjálv{adjective_ur_t}	{pronoun_nominative} søgdu at {pronoun_nominative} vilja heldur gera tað sjálv{adjective_ur_t}
+{pronoun_nominative} er so v{adjective_ao}k{adjective_ur_urt}.	{pronoun_nominative} eru so v{adjective_ao}k{adjective_ur_urt}.
+{pronoun_nominative} svaraði telefonina.	{pronoun_nominative} svaraðu telefonina.
+Eg tosaði við {pronoun_dative} í gjár.	Eg tosaði við {pronoun_dative} í gjár.
+Hevur tú hug at fara í biograf saman við {pronoun_dative}?	Hevur tú hug at fara í biograf saman við {pronoun_dative}?
+Mín yndislitur er lilla, {pronoun_genitive} er gult.	Mín yndislitur er lilla, {pronoun_genitive} er gult.

@@ -6,13 +6,16 @@ header: true
 pronouns:
     enabled: true
     morphemes:
-        - 'pronoun_subject'
-        - 'pronoun_object'
-        - 'possessive_determiner'
-        - 'possessive_pronoun'
-        - 'reflexive'
+        - 'pronoun_nominative'
+        - 'pronoun_accusative'
+        - 'pronoun_genitive'
+        - 'pronoun_dative'
+        - 'adjective_ur'
+        - 'adjective_ao'
+        - 'adjective_ur_t'
+        - 'adjective_ur_urt'
     route: 'fornøvn'
-    default: 'he' # TODO set it to 'hann' once it exists in pronouns.tsv
+    default: 'hann'
     any: 'øll'
     plurals: true
     honorifics: false
@@ -37,7 +40,7 @@ pronouns:
         examples: [':Andrea', ':S']
         ideas:
             -
-                header: 'Brúka nøvn ella forbókstavir í staðin fyri fornøvn'
+                header: 'Brúka nøvn ella forbókstavir ístaðin fyri fornøvn'
                 normative: true
                 examples:
                     - ['Eg tosaði við hann í gjár.', 'Eg tosaði við I talked to {/:Sofía=Sofíu} í gjár']
@@ -54,20 +57,20 @@ pronouns:
                         - 'Virgar ansar væl eftir hansara kettu'
                         - 'Kettan hjá Virgari var væl ansað eftir'
             -
-                header: 'Umorðan av setninginum (umskriving)'
+                header: 'Umorða setningin (umskriving)'
                 normative: true
                 examples:
                     - ['Lávus gjørdi alt einsamallur', 'Lávus gjørdi alt uttan nakrað hjálp']
                     - ['Gunnbjørn tosar meðan hann svevur', 'Gunnbjørn tosar í svøvni']
             -
-                header: 'Útskifting av fornøvnum við lýsandi navnorðum ella orðafellum'
+                header: 'Útskift fornøvn við lýsandi navnorðum ella orðafellum'
                 normative: true
                 examples:
                     - ['Hon lendi flogfarið í øllum góðum', 'Flogskiparin lendi flogfari í øllum góðum']
                     - ['Hetta er Lea, hon dámar væl at mála', 'Hetta er Lea. Vinur mín dámar væl at mála']
                     - ['Hon heldur, at…', 'Tann, sum byrjaði hetta kjakið, heldur at…']
             -
-                header: 'At sleppa fornøvnum'
+                header: 'Slepp undan fornøvnum'
                 normative: true
                 examples:
                     - ['Keypti tú Teu hennara gávu?', 'Keypti tú eina gávu til Teu?']
@@ -121,7 +124,7 @@ nouns:
         enabled: false
 
 community:
-    route: 'felagsskapur'
+    route: 'orð'
 
 inclusive:
     enabled: false
@@ -132,34 +135,34 @@ terminology:
     categories:
         -
             key: 'sexual orientation'
-            text: 'sexual orientation'
+            text: 'kynslig sannføring'
         -
             key: 'romantic orientation'
-            text: 'romantic orientation'
+            text: 'romantisk sannføring'
         -
             key: 'tertiary orientation'
-            text: 'tertiary orientation'
+            text: 'triði sannføring'
         -
             key: 'gender'
-            text: 'gender'
+            text: 'kyn'
         -
             key: 'gender expression'
-            text: 'gender expression'
+            text: 'Kynsúttrykk'
         -
             key: 'relationship model'
-            text: 'relationship model'
+            text: 'sambandsmodell'
         -
             key: 'language'
-            text: 'language'
+            text: 'mál'
         -
             key: 'attraction'
-            text: 'attraction'
+            text: 'atdráttur'
         -
             key: 'politics'
-            text: 'politics'
+            text: 'politikkur'
         -
             key: 'prejudice'
-            text: 'prejudice'
+            text: 'fordómur'
     route: 'orð'
 
 names:
@@ -232,19 +235,19 @@ profile:
     editorEnabled: true
     defaultWords:
         -
-            header: 'Honorifics'
-            values: ['[no honorific]', 'mx.', 'mr.', 'ms.', 'sir', 'ma"am', 'madam', 'sai', 'mir', 'shazam', 'zam', 'comrade']
+            header: 'Virðingaorðing'
+            values: ['[eingin virðingaorðing]', 'harri', 'frøkun', 'frú', 'frændur', 'tygum']
         -
-            header: 'Person and family descriptions'
-            values: ['person', 'man', 'woman', 'lady', 'dude', 'enby', 'boy', 'girl', 'buddy', 'pal', 'bro', 'sis', 'sib']
+            header: 'Persóns og familju lýsingar'
+            values: ['persónur', 'maður', 'kvinna', 'jassur', 'knassi', 'stavnur', 'drongur', 'genta', 'systir', 'beiggji', 'systkin']
         -
-            header: 'Compliments'
-            values: ['pretty', 'handsome', 'cute', 'hot', 'sexy']
+            header: 'Fagurorð'
+            values: ['vøkur', 'vakur', 'fitt', 'fittur', 'frek', 'frekkur', 'sexut', 'sexuttur']
         -
-            header: 'Relationship descriptions'
-            values: ['friend', 'partner', 'boyfriend', 'girlfriend', 'enbyfriend', 'joyfriend', 'husband', 'wife', 'kissmate', 'darling', 'beloved', 'boo']
+            header: 'Sambandslýsingar'
+            values: ['vinur', 'vinkona', 'vinmaður', 'vinfólk', 'partnari', 'sjeikur', 'dáma', 'maður', 'kona', 'unnusti', 'elskaði']
     flags:
-        defaultPronoun: 'they'
+        defaultPronoun: 'tey'
 
 calendar:
     enabled: true
