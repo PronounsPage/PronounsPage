@@ -25,8 +25,6 @@ const stats = statsAsyncData.data;
 
 const showUsers = ref(false);
 const userFilter = ref('');
-const userFilterDelayed = ref('');
-const userFilterDelayHandle = ref<ReturnType<typeof setTimeout>>();
 const localeFilter = ref(true);
 const adminsFilter = ref(false);
 
@@ -37,16 +35,6 @@ const profilesByLocale = computed(() => {
     return Object.fromEntries(Object.entries(stats.value.locales)
         .map(([locale, localeStats]) => [locale, localeStats.users] as const)
         .sort(([_aLocale, aUsers], [_bLocale, bUsers]) => bUsers - aUsers));
-});
-
-watch(userFilter, () => {
-    if (userFilterDelayHandle.value !== undefined) {
-        clearInterval(userFilterDelayHandle.value);
-    }
-
-    userFilterDelayHandle.value = setTimeout(() => {
-        userFilterDelayed.value = userFilter.value;
-    }, 750);
 });
 
 const router = useRouter();
@@ -101,28 +89,29 @@ const fetchChart = () => {
                         ({{ stats?.overall.users }} overall, {{ stats?.overall.admins }} admins)
                     </summary>
                     <div v-if="showUsers" class="border-top">
-                        <div class="input-group mt-4">
-                            <input v-model="userFilter" class="form-control" :placeholder="$t('crud.filterLong')">
-                            <button
-                                :class="['btn', adminsFilter ? 'btn-secondary' : 'btn-outline-secondary']"
-                                @click="adminsFilter = !adminsFilter"
-                            >
-                                Only admins
-                            </button>
-                            <button
-                                :class="['btn', localeFilter ? 'btn-secondary' : 'btn-outline-secondary']"
-                                :disabled="!$isGranted('users', '*') && !$isGranted('community', '*')"
-                                @click="localeFilter = !localeFilter"
-                            >
-                                Only this version
-                            </button>
-                        </div>
                         <ServerTable
                             endpoint="/api/admin/users"
-                            :query="{ filter: userFilterDelayed || undefined, localeFilter: localeFilter || undefined, adminsFilter: adminsFilter || undefined }"
+                            :query="{ filter: userFilter || undefined, localeFilter: localeFilter || undefined, adminsFilter: adminsFilter || undefined }"
                             :columns="5"
                             count
                         >
+                            <template #filter>
+                                <input v-model="userFilter" class="form-control" :placeholder="$t('crud.filterLong')">
+                                <button
+                                    :class="['btn', adminsFilter ? 'btn-secondary' : 'btn-outline-secondary']"
+                                    @click="adminsFilter = !adminsFilter"
+                                >
+                                    Only admins
+                                </button>
+                                <button
+                                    :class="['btn', localeFilter ? 'btn-secondary' : 'btn-outline-secondary']"
+                                    :disabled="!$isGranted('users', '*') && !$isGranted('community', '*')"
+                                    @click="localeFilter = !localeFilter"
+                                >
+                                    Only this version
+                                </button>
+                            </template>
+
                             <template #header>
                                 <th class="text-nowrap">
                                     <T>admin.user.user</T>

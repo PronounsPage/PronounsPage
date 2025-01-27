@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useDebounce } from '@vueuse/core';
+
 const props = withDefaults(defineProps<{
     endpoint: '/api/admin/users';
     query?: Record<string, unknown>;
@@ -12,14 +14,20 @@ const props = withDefaults(defineProps<{
     perPage: 100,
 });
 
+const debouncedQuery = useDebounce(toRef(props, 'query'));
+
 const page = ref(0);
 
 const tableData = useFetch(props.endpoint, {
     params: computed(() => ({
-        ...props.query,
+        ...debouncedQuery.value,
         limit: props.perPage,
         offset: page.value * props.perPage,
     })),
+});
+
+const isLoading = computed(() => {
+    return JSON.stringify(props.query) !== JSON.stringify(debouncedQuery.value) || tableData.status.value === 'pending';
 });
 
 const dataPage = computed(() => tableData.data.value?.data);
@@ -84,6 +92,14 @@ defineExpose({ reset, focus });
 
 <template>
     <section class="table-responsive">
+        <div class="input-group ">
+            <span class="input-group-text">
+                <Spinner v-if="isLoading" size="1.25em" />
+                <Icon v-else v="filter" />
+            </span>
+            <slot name="filter"></slot>
+        </div>
+
         <table :class="['table table-striped table-hover', fixed ? `table-fixed-${columns}` : '']">
             <thead ref="thead">
                 <tr>
@@ -113,12 +129,7 @@ defineExpose({ reset, focus });
                 </tr>
             </thead>
             <tbody>
-                <tr v-if="dataPage === undefined">
-                    <td :colspan="columns" class="text-center p-4">
-                        <Spinner size="5rem" />
-                    </td>
-                </tr>
-                <template v-else>
+                <template v-if="dataPage !== undefined">
                     <template v-if="rowsCount">
                         <tr v-for="el in dataPage" :key="el.id" :class="{ marked: marked ? marked(el) : false }">
                             <slot name="row" :el="el"></slot>
