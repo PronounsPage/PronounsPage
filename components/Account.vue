@@ -1,5 +1,5 @@
 <template>
-    <section v-if="logoutInProgress">
+    <section v-if="logoutInProgress || !user">
         <p class="text-center">
             <Spinner size="5rem" />
         </p>
@@ -56,7 +56,7 @@
                                 </nuxt-link>
                             </p>
                             <p class="mb-0">
-                                <Avatar :user="userRef" validate />
+                                <Avatar :user="user" validate />
                             </p>
                             <div>
                                 <p class="mt-3 mb-1">
@@ -327,8 +327,7 @@ export default defineComponent({
         return {
             config: useConfig(),
             dialogue,
-            userRef: user,
-            user: user.value,
+            user,
             username: ref(user.value.username),
             email: ref(user.value.email),
             socialLookup: ref(Boolean(user.value.socialLookup)),
@@ -389,7 +388,7 @@ export default defineComponent({
     },
     watch: {
         email(v) {
-            if (v !== this.user.email) {
+            if (v !== this.user?.email) {
                 this.showCaptcha = true;
             }
         },
@@ -415,7 +414,7 @@ export default defineComponent({
         async changeUsername() {
             this.error = '';
 
-            if (this.savingUsername) {
+            if (this.savingUsername || !this.user) {
                 return;
             }
             this.savingUsername = true;
@@ -520,6 +519,10 @@ export default defineComponent({
             await this.setAvatar(`${this.$config.public.cloudfront}/images/${ids[0]}-avatar.png`);
         },
         async stopImpersonation() {
+            if (!this.user) {
+                return;
+            }
+
             await this.$removeToken(this.user.username);
             this.tokenCookie = this.impersonatorCookie;
             this.impersonatorCookie = null;
