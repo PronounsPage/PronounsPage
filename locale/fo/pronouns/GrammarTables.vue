@@ -9,20 +9,18 @@
             <table class="table table-sm">
                 <thead>
                     <tr>
-                        <th>Subject</th>
-                        <th>Object</th>
-                        <th>Possessive determiner</th>
-                        <th>Possessive pronoun</th>
-                        <th>Reflexive</th>
+                        <th>Hvørfall</th>
+                        <th>Hvønnfall</th>
+                        <th>Hvørjumfall</th>
+                        <th>Hvørsfall</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td><MorphemeWithPronunciation :pronoun="selectedPronoun" morpheme="pronoun_subject" :counter="counter" /></td>
-                        <td><MorphemeWithPronunciation :pronoun="selectedPronoun" morpheme="pronoun_object" :counter="counter" /></td>
-                        <td><MorphemeWithPronunciation :pronoun="selectedPronoun" morpheme="possessive_determiner" :counter="counter" /></td>
-                        <td><MorphemeWithPronunciation :pronoun="selectedPronoun" morpheme="possessive_pronoun" :counter="counter" /></td>
-                        <td><MorphemeWithPronunciation :pronoun="selectedPronoun" morpheme="reflexive" :counter="counter" /></td>
+                        <td><MorphemeWithPronunciation :pronoun="selectedPronoun" morpheme="pronoun_nominative" :counter="counter" /></td>
+                        <td><MorphemeWithPronunciation :pronoun="selectedPronoun" morpheme="pronoun_accusative" :counter="counter" /></td>
+                        <td><MorphemeWithPronunciation :pronoun="selectedPronoun" morpheme="pronoun_dative" :counter="counter" /></td>
+                        <td><MorphemeWithPronunciation :pronoun="selectedPronoun" morpheme="pronoun_genitive" :counter="counter" /></td>
                     </tr>
                 </tbody>
             </table>
