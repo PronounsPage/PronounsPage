@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { MinimalNoun } from '~/src/classes.ts';
 import { nounTemplates } from '~/src/data.ts';
-import { gendersWithNumerus } from '~/src/nouns.ts';
+import { availableGenders, gendersWithNumerus } from '~/src/nouns.ts';
 
 const props = withDefaults(defineProps<{
     templateBase?: string;
@@ -10,6 +10,8 @@ const props = withDefaults(defineProps<{
     templateBase: '',
     filter: '',
 });
+
+const config = useConfig();
 
 const templates = computed((): (MinimalNoun & { id: string })[] => {
     return nounTemplates.filter((template) => {
@@ -30,11 +32,25 @@ const templates = computed((): (MinimalNoun & { id: string })[] => {
 </script>
 
 <template>
-    <NounsTable :nouns="templates">
-        <template #buttons="{ noun }">
-            <ul class="list-unstyled list-btn-concise">
-                <slot name="buttons" :template="noun"></slot>
-            </ul>
+    <Table ref="table" :data="templates" fixed>
+        <template #header>
+            <div v-for="gender in availableGenders(config)" :key="gender" class="d-none d-md-block bold">
+                <NounsGenderLabel :gender="gender" />
+            </div>
         </template>
-    </NounsTable>
+        <template #row="{ el: noun }">
+            <NounsTableEntry :noun>
+                <template #buttons>
+                    <ul class="list-unstyled list-btn-concise">
+                        <slot name="buttons" :template="noun"></slot>
+                    </ul>
+                </template>
+            </NounsTableEntry>
+        </template>
+
+        <template #empty>
+            <Icon v="search" />
+            <T>nouns.empty</T>
+        </template>
+    </Table>
 </template>
