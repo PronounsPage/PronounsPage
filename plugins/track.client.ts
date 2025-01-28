@@ -50,4 +50,3 @@ export default defineNuxtPlugin((nuxtApp) => {
         trackPageview(to);
     });
 });
-
