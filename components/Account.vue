@@ -258,7 +258,7 @@
                         <li :class="['list-group-item', hasEmail ? 'profile-current' : '']">
                             <div class="d-md-flex justify-content-between align-items-center">
                                 <h4 class="my-md-0 d-flex align-items-center gap-2">
-                                    <Icon v="envelope"/>
+                                    <Icon v="envelope" />
                                     <T>user.account.changeEmail.header</T>
                                 </h4>
 
