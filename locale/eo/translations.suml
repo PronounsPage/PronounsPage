@@ -14,8 +14,8 @@ home:
             ties aspekto. Sed fakte ne estas tiel simple…
         - >
             Genro estas malsimpla. Iuj homoj <em>ne aspektas</em> kiel sia genro. Iuj preferas esti priparolataj
-            alimaniere ol tiel, kiel aliaj povus supozi. Por iuj homoj taŭgas nek la kategorio «maskla» (iĉa, vira) nek
-            «femala» (ina, virina). Ili preferas aliajn formojn aŭ pli neŭtralan lingvon.
+            alimaniere ol tiel, kiel aliaj povus supozi. Por iuj homoj taŭgas nek la kategorio «uliĉo» (viro) nek «ulino»
+            (virino). Ili preferas aliajn formojn aŭ pli neŭtralan lingvon.
         - >
             Ĉi tiu ilo ebligas disvastigi ligilon al viaj pronomoj, kun ekzemplaj frazoj, por ke vi montru al homoj, kiel
             vi volas esti priparolata.
@@ -173,12 +173,14 @@ nouns:
         action: 'Proponi'
         another: 'Alsendi alian'
 
-    masculine: 'maskla'
-    masculineShort: 'mask.'
-    feminine: 'femala'
-    feminineShort: 'fem.'
+    masculine: 'iĉa'
+    masculineShort: 'iĉa'
+    feminine: 'ina'
+    feminineShort: 'ina'
     neuter: 'neŭtrala'
     neuterShort: 'neŭt.'
+    nonbinary: 'neduuma'
+    nonbinaryShort: 'neduuma'
 
     singular: 'singulara'
     singularShort: 'sing.'
@@ -306,7 +308,7 @@ faq:
             answer:
                 - >
                     Se vi estas cisgenra (= ne transgenra) kaj uzas “{/li=li}” aŭ “{/ŝi=ŝi}”, vi eble pensas, ke via
-                    genro estas <em>evindenta</em>. Kaj tio ja povas esti vero, se via tradicie maskla aŭ femala nomo
+                    genro estas <em>evindenta</em>. Kaj tio ja povas esti vero, se via tradicie po-rina aŭ por-iĉa nomo
                     estas menciita en la profilo aŭ se via vizaĝo estas en la profilbildo. Tamen ofte ne estas tiel kaj
                     estas malfacile diveni, kiel oni volas esti nomata.
                 - >
@@ -318,7 +320,7 @@ faq:
                     Kunhavigado de pronomoj estas tre grava al transuloj. Bedaŭrinde, tio tre distingas nin de aliaj
                     uzantoj. Tial ni treege aprezus, se cisuloj komencus fari la samon. Tiel ni sentus pli sekuraj kaj
                     bonvenaj. {https://avris.it/blog/why-everyone-should-have-pronouns-in-their-bio=Legu pri pli da
-                    kialoj (angla kaj pole).}
+                    kialoj (angle kaj pole).}
         change:
             question: 'Ĉu mi povas ŝanĝi miajn pronomojn?'
             answer:
