@@ -26,7 +26,7 @@
                     <Icon v="search" :size="1.6" />
                     <br>
                     <T>search.header</T>
-                    <span class="d-inline-block" style="min-width: 5em">
+                    <span class="d-inline-block" style="min-width: 2em">
                         <ClientOnly>
                             <kbd class="bg-light text-dark border">{{ isMac ? '⌘K' : 'Ctrl+K' }}</kbd>
                         </ClientOnly>
