@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Tooltip from '~/components/Tooltip.vue';
 import type { BlogReactions } from '~/server/blog.ts';
 import { reactionOptions } from '~/src/blog/reactions.ts';
 import { useMainStore } from '~/store/index.ts';
@@ -41,15 +42,20 @@ const toggleReaction = async (emoji: string) => {
                 <T>links.blogReact</T><T>quotation.colon</T>
             </p>
         </template>
-        <button
+        <component
+            :is="store.user ? 'span' : Tooltip"
             v-for="emoji in reactionOptions"
             :key="emoji"
-            type="button"
-            :inert="!store.user"
-            :class="['btn', classForEmoji(emoji), 'm-1']"
-            @click="toggleReaction(emoji)"
+            :text="$t('links.blogReactAuthRequired')"
         >
-            {{ reactions?.total[emoji] ?? 0 }} {{ emoji }}
-        </button>
+            <button
+                type="button"
+                :inert="!store.user"
+                :class="['btn', classForEmoji(emoji), 'm-1']"
+                @click="toggleReaction(emoji)"
+            >
+                {{ reactions?.total[emoji] ?? 0 }} {{ emoji }}
+            </button>
+        </component>
     </Loading>
 </template>

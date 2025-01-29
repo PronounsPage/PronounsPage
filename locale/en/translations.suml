@@ -651,6 +651,7 @@ links:
     blogLatest: 'Latest blog entries'
     blogFeed: 'Feed'
     blogReact: 'React'
+    blogReactAuthRequired: 'You must log in to leave a reaction'
     mediaShort: 'Media'
     media: 'Pronouns.page in the media'
 
