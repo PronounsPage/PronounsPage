@@ -999,6 +999,7 @@ links:
     blog: 'Blog'
     blogTOC: 'Spis treści'
     blogLatest: 'Najnowsze wpisy na naszym blogu'
+    blogReactAuthRequired: 'Żeby zostawić reakcję, musisz się zalogować'
     academic:
         header: 'Nauka'
         intro:
