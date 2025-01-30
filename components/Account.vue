@@ -342,7 +342,7 @@ import { useCookie, useFetch } from 'nuxt/app';
 import useConfig from '../composables/useConfig.ts';
 import useDialogue from '../composables/useDialogue.ts';
 import { longtimeCookieSetting } from '../src/cookieSettings.ts';
-import { gravatar } from '../src/helpers.ts';
+import { newDate, gravatar } from '../src/helpers.ts';
 import { socialProviders } from '../src/socialProviders.ts';
 import { usernameRegex } from '../src/username.ts';
 import { useMainStore } from '../store/index.ts';
@@ -407,7 +407,7 @@ export default defineComponent({
 
             logoutInProgress: false,
 
-            showTermsUpdate: new Date() < new Date(2023, 3, 6) &&
+            showTermsUpdate: newDate() < new Date(2023, 3, 6) &&
                 !this.termsUpdateDismissed3Cookie,
         };
     },

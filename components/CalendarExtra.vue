@@ -68,7 +68,7 @@
 <script>
 import useConfig from '../composables/useConfig.ts';
 import { socialLinks } from '../src/contact.ts';
-import { clearUrl } from '../src/helpers.ts';
+import { clearUrl, newDate } from '../src/helpers.ts';
 
 export default {
     props: {
@@ -91,7 +91,7 @@ export default {
     },
     computed: {
         icsLink() {
-            const yearSuffix = this.year.year === new Date().getFullYear() ? '' : `-${this.year.year}`;
+            const yearSuffix = this.year.year === newDate().getFullYear() ? '' : `-${this.year.year}`;
             return `${this.$config.public.baseUrl}/api/queer-calendar-${this.config.locale}${yearSuffix}.ics`;
         },
     },

@@ -5,6 +5,8 @@ import useConfig from '../composables/useConfig.ts';
 import useSimpleHead from '../composables/useSimpleHead.ts';
 import useSpelling from '../composables/useSpelling.ts';
 
+import { random } from '~/src/helpers.ts';
+
 interface Admin {
     username: string;
     teamName: string;
@@ -48,7 +50,7 @@ const teamAsyncData = useAsyncData(async () => {
                 return 1;
             }
 
-            return Math.random() > 0.5 ? 1 : -1;
+            return random() > 0.5 ? 1 : -1;
         });
 
     return { membersByLocale, credentials };

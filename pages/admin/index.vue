@@ -4,6 +4,7 @@ import { useNuxtApp } from 'nuxt/app';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 import type { LocalDescriptionWithConfig } from '~/server/admin.ts';
 import { longtimeCookieSetting } from '~/src/cookieSettings.ts';
+import { newDate } from '~/src/helpers.ts';
 import { useMainStore } from '~/store/index.ts';
 
 const { $translator: translator, $isGranted: isGranted } = useNuxtApp();
@@ -66,7 +67,11 @@ const impersonate = async (email: string) => {
                     <p v-if="stats" class="small">
                         <em>
                             Stats calculated at:
-                            <span :class="stats.calculatedAt < (new Date().getTime() - 24 * 60 * 60 * 1000) / 1000 ? `badge bg-danger text-white` : ''">
+                            <span
+                                :class="stats.calculatedAt < (newDate().getTime() - 24 * 60 * 60 * 1000) / 1000
+                                    ? `badge bg-danger text-white`
+                                    : ''"
+                            >
                                 {{ $datetime(stats.calculatedAt) }}
                             </span>
                         </em>

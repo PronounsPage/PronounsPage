@@ -56,6 +56,18 @@ $ make deploy
 $ ./run-wrapper.sh start
 ```
 
+### Building a development server bundle
+
+If you need to build a server bundle you can run without having to use the Nuxt dev server, set `APP_ENV` to `development` when running `pnpm build`. This will keep any development-specific features enabled.
+
+```sh
+# Build a development server bundle.
+APP_ENV=development pnpm build
+
+# Start the server.
+APP_ENV=development ./run-wrapper.sh start
+```
+
 ## Copyright
 
 See [LICENSE](./LICENSE.md).
@@ -114,9 +126,64 @@ please make a remark in the MR / on Discord.
 
 ### Testing
 
+#### Unit tests
+
 We currently have Jest as a simple unit testing framework.
 While we don’t require unit tests for new code, a well-designed test is greatly appreciated.
 The coverage reports on the MR are only meant for information purposes, not as a call to cover lines at all costs.
+
+#### Snapshot smoke tests
+
+We have a simple smoke test which sets up a [Docker](https://docker.com) container with a fresh database and runs the server. It then takes a snapshot of all available routes while signed in as an admin user. This is particularly useful when making moderate to major changes to the codebase when no changes in markup is expected.
+
+To see command usage, run:
+
+```sh
+test/smoketest.sh --help
+```
+
+Typically, you would run the tests on a version of the code without your changes first to generate the snapshots, then run the tests again with your changes to compare the snapshots. If the snapshots are different, you can review the changes and decide if they are expected or not.
+
+```sh
+# Check out the target branch, e.g. main
+git checkout main
+
+# Generate snapshots for the German and English locales
+test/smoketest.sh -u de en
+
+# Check out your source branch
+git checkout my-branch
+
+# Run the tests again to compare the snapshots
+test/smoketest.sh de en
+
+# Any errors? Review the changes and decide if they are expected
+test/smoketest.sh diff
+```
+
+##### Docker?
+
+By running the application in Docker, we can:
+
+- Run the tests in an isolated environment that does not change its behaviour depending on who runs it and how their computer is set up.
+- Allow everyone to run the tests easily without having to worry about setting up any specific system dependencies for [Playwright](https://playwright.dev/).
+- Run tests for multiple locales at once, since right now each locale requires building the application separately.
+- Run tests in a controlled environment, where the database is always in the exact state we expect it to be in.
+- Because of all of the above, allow multiple people to be able to reference the same deterministic snapshots when reviewing changes, knowing everyone will see the same markup.
+
+You can technically run the tests without Docker. However, it is **not recommended**, as it is both slower with multiple locales and you lose all of the above benefits.
+
+Doing so will run the tests against your current database, which means that data in your database may affect output in the snapshots and you are no longer guaranteed to have the same output as others. You also must be running an OS and distribution that is supported by Playwright, and it will install a number of dependencies directly on your system.
+
+When running `pnpm test`, the snapshot tests will only run if `RUN_SNAPSHOT_TESTS` is set in your environment. The test suite will build all locales and run the tests for each locale in sequence. If running the tests manually, you can specify the locales you want to test by setting the `TEST_LOCALES` environment variable.
+
+```sh
+# Run the snapshot tests for all locales
+RUN_SNAPSHOT_TESTS=true pnpm test -- --no-watch test/snapshot.test.ts
+
+# Run the snapshot tests for only the Polish and Nynorsk locales
+RUN_SNAPSHOT_TESTS=true TEST_LOCALES="pl nn" pnpm test -- --no-watch test/snapshot.test.ts
+```
 
 ### Pipelines
 

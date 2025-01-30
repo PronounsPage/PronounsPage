@@ -3,6 +3,8 @@ import './setup.ts';
 import SQL from 'sql-template-strings';
 import { ulid, decodeTime } from 'ulid';
 
+import { newDate } from '../src/helpers.ts';
+
 import dbConnection from './db.ts';
 import mailer from './mailer.ts';
 
@@ -144,7 +146,7 @@ async function calculate() {
         sent[subscription_id].push(campaign);
     }
 
-    const now = new Date();
+    const now = newDate();
 
     for (const { id, locale, type, email } of await db.all(SQL`SELECT * FROM subscriptions`)) {
         const campaign = CAMPAIGNS.filter((n) => {

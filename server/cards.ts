@@ -11,6 +11,7 @@ import allLocales from '../locale/locales.ts';
 import { awsConfig, awsParams } from './aws.ts';
 import dbConnection from './db.ts';
 import type { Database } from './db.ts';
+import { env } from './env.ts';
 import isHighLoadTime from './overload.js';
 
 import jwt from '~/server/jwt.ts';
@@ -19,7 +20,7 @@ const s3 = new S3(awsConfig);
 
 const urlBases: Record<string, string> = {};
 
-if ((process.env.NODE_ENV === 'development' || process.env.ENV === 'test') && process.env.BASE_URL) {
+if ((env === 'development' || process.env.ENV === 'test') && process.env.BASE_URL) {
     for (const { code } of allLocales) {
         urlBases[code] = `${process.env.BASE_URL}/card/@`;
     }

@@ -5,6 +5,7 @@ import { getCurrentInstance, h, render } from 'vue';
 import DialogueBox from '../components/DialogueBox.vue';
 import type { DialogueMessage } from '../components/DialogueBox.vue';
 import type { Color, ModalSize } from '../src/bootstrap.ts';
+import { random } from '../src/helpers.ts';
 
 export default (to: string = 'body') => {
     const { $translator: translator } = useNuxtApp();
@@ -41,7 +42,7 @@ export default (to: string = 'body') => {
                     reject();
                 },
             });
-            vnode.key = Math.random();
+            vnode.key = random();
             vnode.appContext = self.appContext;
             render(vnode, document.querySelector(to)!);
         });

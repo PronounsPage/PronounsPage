@@ -14,7 +14,12 @@ import { ulid } from 'ulid';
 import allLocales from '../../locale/locales.ts';
 import type { LocaleDescription } from '../../locale/locales.ts';
 import { birthdateRange, formatDate, parseDate } from '../../src/birthdate.ts';
-import { handleErrorAsync, now, isValidLink } from '../../src/helpers.ts';
+import {
+    handleErrorAsync,
+    now,
+    isValidLink,
+    newDate,
+} from '../../src/helpers.ts';
 import { normaliseUrl } from '../../src/links.ts';
 import type { Opinion } from '../../src/opinions.ts';
 import { ProfileVisibility, applyProfileVisibilityRules } from '../../src/profile.ts';
@@ -96,7 +101,7 @@ const calcAge = (birthday: string): number | null => {
         return null;
     }
 
-    const now = new Date();
+    const now = newDate();
     const birth = parseDate(birthday)!;
 
     const diff = now.getTime() - birth.getTime();
@@ -1101,7 +1106,14 @@ router.get('/profile/export', handleErrorAsync(async (req: Request, res: Respons
 
     const signature = crypto.sign(payload);
 
-    res.setHeader('Content-disposition', `attachment; filename=pronounspage-${req.user.username}-${+new Date()}.card.gz`);
+    res.setHeader(
+        'Content-disposition',
+        `attachment; filename=pronounspage-${
+            req.user.username
+        }-${
+            +newDate()
+        }.card.gz`,
+    );
     res.setHeader('Content-type', 'application/gzip');
     res.end(zlib.gzipSync(`${payload}\n${
         signature}`));

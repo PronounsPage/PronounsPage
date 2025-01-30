@@ -9,7 +9,7 @@ export default defineNuxtPlugin((nuxtApp) => {
         return;
     }
 
-    if (process.env.NODE_ENV === 'production') {
+    if (import.meta.env?.APP_ENV !== 'development') {
         // remove original error handler as this causes full-screen error pages
         nuxtApp.vueApp.config.errorHandler = undefined;
     }
