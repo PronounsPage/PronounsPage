@@ -302,7 +302,7 @@ const startSurvey = () => {
             </div>
             <div v-if="question.cw" class="form-check form-switch my-2">
                 <label>
-                    <input v-model="cw" class="form-check-input" type="checkbox">
+                    <input v-model="cw" class="form-check-input" type="checkbox" role="switch">
                     <Icon v="engine-warning" />
                     <T>census.cw.switch</T>
                 </label>

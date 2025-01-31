@@ -74,7 +74,7 @@ const impersonate = async (email: string) => {
                 </div>
                 <div class="form-check form-switch my-2">
                     <label>
-                        <input v-model="filterAttention" class="form-check-input" type="checkbox">
+                        <input v-model="filterAttention" class="form-check-input" type="checkbox" role="switch">
                         <Icon v="filter" />
                         Only show items requiring attention
                     </label>

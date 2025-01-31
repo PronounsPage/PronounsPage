@@ -232,7 +232,7 @@
                     <template #header>
                         <div class="form-check form-switch my-2">
                             <label>
-                                <input v-model="socialLookup" class="form-check-input" type="checkbox">
+                                <input v-model="socialLookup" class="form-check-input" type="checkbox" role="switch">
                                 <T>user.socialLookup</T>
                                 <br>
                                 <small><T>user.socialLookupWhy</T></small>

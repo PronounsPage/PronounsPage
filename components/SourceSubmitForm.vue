@@ -82,7 +82,7 @@
                 <div class="form-group">
                     <div class="form-check form-switch my-2">
                         <label>
-                            <input v-model="form.spoiler" class="form-check-input" type="checkbox">
+                            <input v-model="form.spoiler" class="form-check-input" type="checkbox" role="switch">
                             <T>sources.submit.spoiler</T>
                         </label>
                     </div>
