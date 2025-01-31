@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// @ts-expect-error
+// @ts-expect-error The library doesn't use TS
 import AvrisVueShare from 'avris-vue-share';
 
 const props = defineProps<{
