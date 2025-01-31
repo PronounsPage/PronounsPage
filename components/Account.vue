@@ -254,7 +254,7 @@
                             </label>
                         </div>
                     </template>
-                    <ul v-if="socialConnections !== undefined" class="list-group">
+                    <ul v-if="socialConnections !== null" class="list-group">
                         <li :class="['list-group-item', hasEmail ? 'profile-current' : '']">
                             <div class="d-md-flex justify-content-between align-items-center">
                                 <h4 class="my-md-0 d-flex align-items-center gap-2">
@@ -434,7 +434,7 @@ export default defineComponent({
             return this.user?.email && !this.user.email.endsWith('.oauth');
         },
         authMethodsCount() {
-            if (!this.user || this.socialConnections === undefined) {
+            if (!this.user || this.socialConnections === null) {
                 return null;
             }
             return Object.keys(this.socialConnections).length + (this.hasEmail ? 1 : 0);
