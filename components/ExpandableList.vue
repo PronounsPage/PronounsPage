@@ -52,9 +52,9 @@ const updateData = (): void => {
         newShowLimit = limit;
         newHiddenCount = props.values.length - limit;
     }
-    if (hiddenCount.value === 1) {
-        newShowLimit--;
-        newHiddenCount++;
+    if (newHiddenCount === 1) {
+        newShowLimit++;
+        newHiddenCount--;
     }
 
     allShown.value = props.expand;
