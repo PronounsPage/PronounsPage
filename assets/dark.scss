@@ -367,10 +367,10 @@ body[data-theme="dark"] {
         }
     }
 
-    input[type=checkbox].form-check-input:not(:checked) {
+    input[type=checkbox].form-check-input:not(:checked):not([role=switch]) {
         background-color: $light;
     }
-    input[type=radio].form-check-input:not(:checked) {
+    input[type=radio].form-check-input:not(:checked):not([role=switch]) {
         background-color: $light;
     }
 }
