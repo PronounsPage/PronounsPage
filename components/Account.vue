@@ -206,6 +206,9 @@
             <template #cards-header>
                 <Icon v="id-card" />
                 <T>profile.list</T>
+                <span v-if="profiles !== undefined" class="badge text-bg-light">
+                    {{ Object.keys(profiles).length }}
+                </span>
             </template>
             <template #cards>
                 <Loading :value="profiles">
@@ -226,10 +229,22 @@
             <template #socials-header>
                 <Icon v="sign-in-alt" />
                 <T>user.socialConnection.header</T>
+                <template v-if="authMethodsCount !== null">
+                    <span v-if="authMethodsCount < 2" class="badge text-bg-warning">
+                        <Icon v="exclamation-triangle" />
+                    </span>
+                    <span v-else class="badge text-bg-light">
+                        {{ authMethodsCount }}
+                    </span>
+                </template>
             </template>
             <template #socials>
                 <Loading :value="socialConnections">
                     <template #header>
+                        <div v-if="authMethodsCount !== null && authMethodsCount < 2" class="alert alert-warning">
+                            <Icon v="exclamation-triangle" />
+                            <T>user.tooFewAuthMethods</T>
+                        </div>
                         <div class="form-check form-switch my-2">
                             <label>
                                 <input v-model="socialLookup" class="form-check-input" type="checkbox" role="switch">
@@ -239,7 +254,37 @@
                             </label>
                         </div>
                     </template>
-                    <ul v-if="socialConnections !== undefined" class="list-group">
+                    <ul v-if="socialConnections !== null" class="list-group">
+                        <li :class="['list-group-item', hasEmail ? 'profile-current' : '']">
+                            <div class="d-md-flex justify-content-between align-items-center">
+                                <h4 class="my-md-0 d-flex align-items-center gap-2">
+                                    <Icon v="envelope" />
+                                    <T>user.account.changeEmail.header</T>
+                                </h4>
+
+                                <span v-if="hasEmail">
+                                    <span class="me-2">
+                                        {{ user.email }}
+                                    </span>
+                                    <a
+                                        href="#general"
+                                        class="btn btn-light border"
+                                    >
+                                        <Icon v="edit" />
+                                        <T>user.account.changeEmail.action</T>
+                                    </a>
+                                </span>
+                                <span v-else>
+                                    <a
+                                        href="#general"
+                                        class="btn btn-light border border-warning"
+                                    >
+                                        <Icon v="mailbox" />
+                                        <T>user.account.changeEmail.confirm</T>
+                                    </a>
+                                </span>
+                            </div>
+                        </li>
                         <li v-for="(providerOptions, provider) in socialProviders" :key="provider" :class="['list-group-item', socialConnections[provider] !== undefined ? 'profile-current' : '']">
                             <SocialConnection
                                 :provider="provider"
@@ -384,6 +429,15 @@ export default defineComponent({
                 return this.$t('user.account.changeUsername.nonascii', { encoded: encodeURIComponent(this.username) });
             }
             return null;
+        },
+        hasEmail() {
+            return this.user?.email && !this.user.email.endsWith('.oauth');
+        },
+        authMethodsCount() {
+            if (!this.user || this.socialConnections === null) {
+                return null;
+            }
+            return Object.keys(this.socialConnections).length + (this.hasEmail ? 1 : 0);
         },
     },
     watch: {

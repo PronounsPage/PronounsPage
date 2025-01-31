@@ -804,6 +804,7 @@ user:
     headerLong: 'Your account'
     tokenExpired: 'Token has expired. Please refresh the website and try again.'
     tooManyAttempts: 'Too many attempts. Access to your account has been temporarily locked. Please try again later.'
+    tooFewAuthMethods: 'We recommend connecting at least two authentication method so that you have a backup option.'
     login:
         help: 'To log in or create an account you can either use the social media buttons or enter your email in the field below and then confirm the code you will have received in your mailbox.'
         placeholder: 'Email (or username, if you''re already registered)'
@@ -847,6 +848,7 @@ user:
             action: 'Change email'
             invalid: 'Invalid email address.'
             taken: 'This address is taken.'
+            confirm: 'Confirm your email'
     logout: 'Log out @%username%'
     logoutAll: 'Log out from all accounts'
     avatar:
