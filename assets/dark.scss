@@ -370,4 +370,7 @@ body[data-theme="dark"] {
     input[type=checkbox].form-check-input:not(:checked) {
         background-color: $light;
     }
+    input[type=radio].form-check-input:not(:checked) {
+        background-color: $light;
+    }
 }
