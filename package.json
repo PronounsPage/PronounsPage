@@ -35,6 +35,7 @@
         "avris-futurus": "^1.0.2",
         "avris-generator": "^0.8.2",
         "avris-sorter": "^0.0.3",
+        "avris-vue-share": "^1.0.0",
         "canvas": "^2.11.2",
         "canvas-confetti": "^1.9.3",
         "chart.js": "3.7.0",

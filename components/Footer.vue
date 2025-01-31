@@ -155,7 +155,7 @@ const toggleAds = async () => {
                     <T>share</T><T>quotation.colon</T>
                 </p>
                 <div class="my-2">
-                    <Share nolabel/>
+                    <Share/>
                 </div>
                 -->
                 </div>

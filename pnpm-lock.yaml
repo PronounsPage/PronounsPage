@@ -68,6 +68,9 @@ importers:
       avris-sorter:
         specifier: ^0.0.3
         version: 0.0.3
+      avris-vue-share:
+        specifier: ^1.0.0
+        version: 1.0.0(typescript@5.7.2)
       canvas:
         specifier: ^2.11.2
         version: 2.11.2(encoding@0.1.13)
@@ -3384,6 +3387,9 @@ packages:
 
   avris-sorter@0.0.3:
     resolution: {integrity: sha512-6WnoYWutNNRKEP5EL5nc+uSwu0keuiM3n6gQqCSEx2CK1KIrBL2r3CGle21pQxI4qtd3cogxvXPKsU/2/lliUw==}
+
+  avris-vue-share@1.0.0:
+    resolution: {integrity: sha512-S+Wr1DKMpjFlx01YLKRTlUBaddaRfo/HCJ9Slz1ekEjKuz6/fNcQA47k+aJ+6o3OPgYMU+l3LK9gxeYnvZa/qg==}
 
   await-lock@2.2.2:
     resolution: {integrity: sha512-aDczADvlvTGajTDjcjpJMqRkOF6Qdz3YbPZm/PyW6tKPkx2hlYBzxMhEywM/tU72HrVZjgl5VCdRuMlA7pZ8Gw==}
@@ -12810,6 +12816,13 @@ snapshots:
   avris-generator@0.8.2: {}
 
   avris-sorter@0.0.3: {}
+
+  avris-vue-share@1.0.0(typescript@5.7.2):
+    dependencies:
+      clipboard: 2.0.11
+      vue: 3.5.13(typescript@5.7.2)
+    transitivePeerDependencies:
+      - typescript
 
   await-lock@2.2.2: {}
 

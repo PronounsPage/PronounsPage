@@ -6,9 +6,9 @@
                 <T>share</T>
             </h5>
         </div>
-        <div class="list-group-item small p-2 text-center">
+        <div class="list-group-item small p-2">
             <input v-model="link" class="form-control form-control-sm mb-2" readonly disabled>
-            <Share :url="url" nolabel share-api-separate />
+            <Share :url="url"/>
         </div>
         <div class="list-group-item small p-3">
             <h6>
