@@ -78,6 +78,7 @@ pronouns:
     headerLong: 'Niebinarne zaimki<br> i inne formy'
     examples:
         header: 'Przykłady użycia w zdaniu'
+        shuffle: 'Pokaż inny przykład'
     plural: 'Liczba mnoga'
     intro: 'Moje zaimki to'
     normative: 'Normatywne'
