@@ -3,6 +3,7 @@
         v-if="adConfig?.active"
         :class="[adPlaceholdersVisible ? 'ad-placeholder-preview' : '']"
         :style="adConfig?.sticky ? 'height: 100%' : null"
+        :data-phkey="currentKey"
     >
         <div v-if="adPlaceholdersVisible" :class="[adConfig?.sticky ? 'wrapper-sticky' : '']">
             <p class="text-center h5">

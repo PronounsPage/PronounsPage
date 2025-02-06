@@ -96,8 +96,16 @@ const loadAds = async (): Promise<void> => {
     }
 
     try {
-        await loadScript('publift', 'https://cdn.fuseplatform.net/publift/tags/2/3329/fuse.js');
-        await loadScript('publift-video', 'https://live.primis.tech/live/liveView.php?s=118558&schain=1.0,1!publift.com,[01H9H7XDCTSKKX1ECPR1VWQXQ9],1');
+        await loadScript(
+            'publift',
+            'https://cdn.fuseplatform.net/publift/tags/2/3329/fuse.js'
+        );
+        await loadScript(
+            'publift-video',
+            'https://live.primis.tech/live/liveView.php?s=118558&schain=1.0,1!publift.com,[01H9H7XDCTSKKX1ECPR1VWQXQ9],1',
+            undefined,
+            '[data-phkey=content-0]'
+        );
     } catch (error) {
         if (error instanceof LoadScriptError) {
             return;

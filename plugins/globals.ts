@@ -27,7 +27,7 @@ declare module '#app' {
         $te(key: string, fallback?: boolean): boolean;
         $translateForPronoun(str: string, pronoun: Pronoun | null): string;
         $locales: Record<string, LocaleDescription>;
-        $loadScript(name: string, src: string, nonce?: string): Promise<void>;
+        $loadScript(name: string, src: string, nonce?: string, target?: string): Promise<void>;
         $loadStylesheet(name: string, src: string): Promise<void>;
         $datetime(timestamp: number): string;
         $date(timestamp: number): string;
@@ -42,7 +42,7 @@ declare module 'vue' {
         $te(key: string, fallback?: boolean): boolean;
         $translateForPronoun(str: string, pronoun: Pronoun | null): string;
         $locales: Record<string, LocaleDescription>;
-        $loadScript(name: string, src: string, nonce?: string): Promise<void>;
+        $loadScript(name: string, src: string, nonce?: string, target?: string): Promise<void>;
         $loadStylesheet(name: string, src: string): Promise<void>;
         $datetime(timestamp: number): string;
         $date(timestamp: number): string;
@@ -112,7 +112,7 @@ export default defineNuxtPlugin((nuxtApp) => {
         });
     };
 
-    const loadScript = (name: string, src: string, nonce: string | undefined = undefined): Promise<void> => {
+    const loadScript = (name: string, src: string, nonce: string | undefined = undefined, target: string | undefined = undefined): Promise<void> => {
         if (!import.meta.client) {
             return new Promise((resolve) => {
                 resolve();
@@ -140,7 +140,11 @@ export default defineNuxtPlugin((nuxtApp) => {
                 script.classList.add('loaded'); // not really loaded, but let's stop other calls from waiting forever, see !493
                 reject(new LoadScriptError(name, src, typeof event === 'string' ? event : event.type));
             });
-            document.body.appendChild(script);
+
+            let targetNode = target ? document.querySelector(target) : null;
+            targetNode = targetNode || document.body;
+
+            targetNode.appendChild(script);
         });
     };
 
