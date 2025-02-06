@@ -44,7 +44,7 @@ deploy:
 switch:
 	rm -rf cache
 	rm -rf .nuxt/cache
-	sed -Ei s/NUXT_PUBLIC_LOCALE=.+/NUXT_PUBLIC_LOCALE=${LANG}/ .env
+	sed -E -i.bak s/NUXT_PUBLIC_LOCALE=.+/NUXT_PUBLIC_LOCALE=${LANG}/ .env
 	echo 'Please remember to restart the dev server to make the language switch visible'
 
 migrate:
