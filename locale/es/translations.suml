@@ -907,6 +907,12 @@ crud:
         invalidLink: 'Formato URL inválido'
     alt: 'Texto alternativo'
 
+search:
+    header: 'Buscar'
+    tooShort: 'Comienza tu búsqueda introduciendo por lo menos tres caracteres'
+    tooLong: 'No se puede hacer una búsqueda de más de 256 caracteres'
+    noResults: 'No se encontraron resultados para “%query%”'
+
 footer:
     license: >
         {https://gitlab.com/PronounsPage/PronounsPage=El código fuente} y el contenido están publicados bajo la licencia
