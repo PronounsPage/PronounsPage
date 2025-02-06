@@ -22,15 +22,15 @@
                         </template>
                     </PotentiallyExternalLink>
                 </template>
-                <span class="nav-item btn btn-sm" @click="searchDialogue?.open()">
-                    <Icon v="search" :size="1.6" />
-                    <br>
-                    <T>search.header</T>
-                    <span class="d-inline-block" style="min-width: 5em">
+                <span class="nav-item btn btn-sm position-relative" @click="searchDialogue?.open()">
+                    <span style="position: absolute; right: 0.1em; top: 0.1em; opacity: 0.7; z-index: -1">
                         <ClientOnly>
                             <kbd class="bg-light text-dark border">{{ isMac ? '⌘K' : 'Ctrl+K' }}</kbd>
                         </ClientOnly>
                     </span>
+                    <Icon v="search" :size="1.6" />
+                    <br>
+                    <T>search.header</T>
                 </span>
                 <div class="nav-item flex-grow-0" @mouseenter="hoverItem = null">
                     <VersionDropdown end />
