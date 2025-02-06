@@ -1,6 +1,8 @@
 import type { Config } from '../locale/config.ts';
 
-const today = new Date();
+import { newDate } from './helpers.ts';
+
+const today = newDate();
 
 export const birthdateRange = (config: Config): { min: Date; max: Date } => {
     return {

@@ -6,6 +6,7 @@ import './setup.ts';
 import type { Config } from '../locale/config.ts';
 import allLocales from '../locale/locales.ts';
 
+import { env } from './env.ts';
 import { loadSuml } from './loader.ts';
 
 const __dirname = new URL('.', import.meta.url).pathname;
@@ -24,7 +25,7 @@ async function notifyDeployment(): Promise<void> {
         auto: true,
     });
     await sentryCli.releases.finalize(version);
-    const environment = process.env.NODE_ENV === 'production' ? config.locale : process.env.NODE_ENV!;
+    const environment = env === 'production' ? config.locale : env!;
     await sentryCli.releases.newDeploy(version, {
         env: environment,
         url: allLocales.find((locale) => locale.code === config.locale)?.url,

@@ -4,6 +4,7 @@ import type { Config } from '../locale/config.ts';
 import buildLocaleList from '../src/buildLocaleList.ts';
 import { buildList } from '../src/helpers.ts';
 
+import { env } from './env.ts';
 import { loadSuml } from './loader.ts';
 import { rootDir } from './paths.ts';
 
@@ -18,7 +19,7 @@ export default () => {
     const locales = buildLocaleList(config.locale);
 
     const allLocalesUrls = buildList(function*() {
-        if (process.env.NODE_ENV === 'development') {
+        if (env === 'development') {
             if (process.env.BASE_URL) {
                 yield process.env.BASE_URL;
             }

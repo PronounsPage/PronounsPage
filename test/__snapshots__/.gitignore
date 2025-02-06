@@ -1,0 +1,24 @@
+*/*.error.html
+
+# TODO: Commit snapshot tests to the repository and add the smoke test to the CI
+# pipeline.
+#
+# Normally, all snapshots should be committed to the repository. However,
+#
+# - The snapshot tests take an inordinate amount of time to run, given that the
+#   app currently must be built all over again for each locale.
+# - Per the above, running snapshot tests regularly is not feasible, especially
+#   in CI where we would use up a significant amount of build minutes per run.
+# - Most minor changes are *relatively* unlikely to cause issues. For the time
+#   being, we can rely on other tests to catch any issues, and reserve snapshot
+#   tests for major changes.
+#
+# In the meantime, smoke tests can be run with ./smoketest.sh once against the
+# repository before changes, and once after changes. This should be sufficient
+# to catch any major issues. For example:
+#
+#   git checkout main
+#   ./smoketest.sh -u         # Create snapshots based on main
+#   git checkout my-branch
+#   ./smoketest.sh            # Compare snapshots with my-branch
+*/**

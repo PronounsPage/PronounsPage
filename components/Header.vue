@@ -112,7 +112,9 @@
             />
         </header>
         <div
-            v-if="config.locale === 'zh' && new Date() < new Date(2022, 0, 1, 0, 0, 0) && $route.path === '/'"
+            v-if="config.locale === 'zh' &&
+                today < new Date(2022, 0, 1, 0, 0, 0) &&
+                $route.path === '/'"
             class="container"
         >
             <div class="alert alert-info my-3">
@@ -131,7 +133,9 @@
             </div>
         </div>
         <div
-            v-if="config.locale === 'pl' && new Date() < new Date(2022, 3, 12, 19, 0, 0) && $route.path === '/'"
+            v-if="config.locale === 'pl' &&
+                today < new Date(2022, 3, 12, 19, 0, 0) &&
+                $route.path === '/'"
             class="container"
         >
             <div class="alert alert-info my-3">
@@ -151,7 +155,9 @@
             </div>
         </div>
         <div
-            v-if="config.locale === 'en' && new Date() < new Date(2024, 8, 1, 0, 0, 0) && $route.path === '/'"
+            v-if="config.locale === 'en' &&
+                today < new Date(2024, 8, 1, 0, 0, 0) &&
+                $route.path === '/'"
             class="container"
         >
             <a href="https://discord.pronouns.page" target="_blank" rel="noopener">
@@ -184,7 +190,9 @@
             </a>
         </div>
         <div
-            v-if="config.locale === 'pl' && new Date() < new Date(2023, 4, 1, 0, 0, 0) && ['/', '/spis'].includes($route.path)"
+            v-if="config.locale === 'pl' &&
+                today < new Date(2023, 4, 1, 0, 0, 0) &&
+                ['/', '/spis'].includes($route.path)"
             class="container position-relative"
         >
             <nuxt-link to="/blog/spis-2023">
@@ -248,6 +256,7 @@ import type { RouteLocationRaw } from 'vue-router';
 
 import useConfig from '../composables/useConfig.ts';
 import forbidden from '../src/forbidden.ts';
+import { newDate } from '../src/helpers.ts';
 import type { User } from '../src/user.ts';
 import { useMainStore } from '../store/index.ts';
 
@@ -278,6 +287,7 @@ export default defineComponent({
     },
     data() {
         return {
+            today: newDate(),
             hamburgerActive: false,
             hamburgerShown: false,
             censusDismissed: false,

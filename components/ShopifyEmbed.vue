@@ -23,6 +23,8 @@
 import Columnist from 'avris-columnist';
 import { shallowRef } from 'vue';
 
+import { random } from '~/src/helpers.ts';
+
 export default {
     setup() {
         return {
@@ -50,7 +52,7 @@ export default {
         client.product.fetchAll().then((products) => {
             this.products = products
                 .filter((product) => product.availableForSale)
-                .sort(() => 0.5 - Math.random())
+                .sort(() => 0.5 - random())
                 .slice(0, 4);
 
             const columnist = new Columnist(this.$el.querySelector('.columnist-wall'));

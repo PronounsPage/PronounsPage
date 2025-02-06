@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { newDate } from '~/src/helpers.ts';
+
 const config = useConfig();
 
 definePageMeta({
@@ -117,7 +119,9 @@ const { data: featuredPosts } = useAsyncData('featured-posts', async () => {
                 <CalendarBanner link />
 
                 <div
-                    v-if="config.locale === 'en' && new Date() < new Date(2024, 5, 13, 0, 0, 0) && $route.path === '/'"
+                    v-if="config.locale === 'en' &&
+                        newDate() < new Date(2024, 5, 13, 0, 0, 0) &&
+                        $route.path === '/'"
                     class="container"
                 >
                     <div class="alert alert-light my-3">

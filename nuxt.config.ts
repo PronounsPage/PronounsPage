@@ -111,6 +111,7 @@ export default defineNuxtConfig({
             },
         },
     },
+    buildDir: process.env.NUXT_BUILD_DIR,
     // effectively disabling the feature, see: https://nuxt.com/docs/api/nuxt-config#ignoreprefix
     ignorePrefix: 'IGNORE',
     sourcemap: true,
@@ -131,6 +132,9 @@ export default defineNuxtConfig({
         },
         esbuild: {
             options: esBuildOptions,
+        },
+        output: {
+            dir: process.env.NITRO_OUTPUT_DIR,
         },
     },
     serverHandlers: [
@@ -159,6 +163,10 @@ export default defineNuxtConfig({
                     api: 'legacy',
                 },
             },
+        },
+        define: {
+            'import.meta.env.APP_ENV': JSON.stringify(process.env.APP_ENV || process.env.NODE_ENV),
+            'import.meta.env.RUN_SNAPSHOT_TESTS': JSON.stringify(process.env.RUN_SNAPSHOT_TESTS),
         },
         resolve: {
             alias: {
@@ -203,7 +211,8 @@ export default defineNuxtConfig({
         },
     },
     typescript: {
-        typeCheck: process.env.NODE_ENV !== 'production',
+        typeCheck: !process.env.RUN_SNAPSHOT_TESTS &&
+            (process.env.APP_ENV || process.env.NODE_ENV) !== 'production',
         tsConfig: {
             compilerOptions: {
                 baseUrl: './',

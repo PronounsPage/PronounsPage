@@ -1,6 +1,6 @@
 import './setup.ts';
 
-import { isGrantedForUser } from '../src/helpers.ts';
+import { newDate, isGrantedForUser } from '../src/helpers.ts';
 
 import dbConnection from './db.ts';
 import mailer from './mailer.ts';
@@ -11,7 +11,7 @@ const shouldNotify = (frequency) => {
     }
 
     if (frequency === 7) {
-        return new Date().getDay() === 6; // Saturdays
+        return newDate().getDay() === 6; // Saturdays
     }
 
     return true;

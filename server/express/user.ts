@@ -9,7 +9,14 @@ import { ulid } from 'ulid';
 import type { Config } from '../../locale/config.ts';
 import buildLocaleList from '../../src/buildLocaleList.ts';
 import { longtimeCookieSetting } from '../../src/cookieSettings.ts';
-import { buildDict, makeId, now, handleErrorAsync, obfuscateEmail } from '../../src/helpers.ts';
+import {
+    buildDict,
+    makeId,
+    now,
+    handleErrorAsync,
+    obfuscateEmail,
+    newDate,
+} from '../../src/helpers.ts';
 import type { User } from '../../src/user.ts';
 import { usernameRegex, usernameUnsafeRegex } from '../../src/username.ts';
 import { auditLog } from '../audit.ts';
@@ -17,6 +24,7 @@ import avatar from '../avatar.ts';
 import { lookupBanArchive } from '../ban.ts';
 import { validateCaptcha } from '../captcha.ts';
 import type { Database } from '../db.ts';
+import { env } from '../env.ts';
 import copyImage from '../imageCopy.ts';
 import jwt from '../jwt.ts';
 import { loadSuml } from '../loader.ts';
@@ -229,7 +237,15 @@ const fetchOrCreateUser = async (
             avatarSource,
         };
         await db.get(SQL`INSERT INTO users(id, username, usernameNorm, email, roles, avatarSource, lastActive)
-            VALUES (${dbUser.id}, ${dbUser.username}, ${normalise(dbUser.username)}, ${dbUser.email}, ${dbUser.roles}, ${dbUser.avatarSource}, ${+new Date()})`);
+            VALUES (
+                ${dbUser.id},
+                ${dbUser.username},
+                ${normalise(dbUser.username)},
+                ${dbUser.email},
+                ${dbUser.roles},
+                ${dbUser.avatarSource},
+                ${+newDate()}
+            )`);
     }
 
     dbUser.avatar = await avatar(db, dbUser);
@@ -361,7 +377,9 @@ const reloadUser = async (req: Request, res: Response, next: NextFunction) => {
 
     const dbUserWithMfa = await addMfaInfo(req.db, dbUser);
 
-    await req.db.get(SQL`UPDATE users SET lastActive = ${+new Date()} WHERE id = ${req.user.id}`);
+    await req.db.get(
+        SQL`UPDATE users SET lastActive = ${+new Date()} WHERE id = ${req.user.id}`,
+    );
 
     if (req.user.username !== dbUserWithMfa.username ||
         req.user.email !== dbUserWithMfa.email ||
@@ -460,7 +478,7 @@ router.post('/user/init', handleErrorAsync(async (req, res) => {
     const isEmail = usernameOrEmail.indexOf('@') > -1;
     let isTest = false;
 
-    if (process.env.NODE_ENV === 'development' && usernameOrEmail.endsWith('+')) {
+    if (env === 'development' && usernameOrEmail.endsWith('+')) {
         isTest = true;
         usernameOrEmail = usernameOrEmail.substring(0, usernameOrEmail.length - 1);
     }
@@ -553,7 +571,12 @@ router.post('/user/validate', handleErrorAsync(async (req, res) => {
     }
 
     if (authenticator.payload.code !== normalise(req.body.code)) {
-        await saveLoginAttempts(req.db, authenticator.userId!, attemptCount + 1, firstAttemptAt || new Date());
+        await saveLoginAttempts(
+            req.db,
+            authenticator.userId!,
+            attemptCount + 1,
+            firstAttemptAt || new Date(),
+        );
         await auditLog(req, 'auth/validate_code_invalid');
         return res.json({ error: 'user.code.invalid' });
     }
@@ -759,7 +782,7 @@ router.get('/user/social/:provider', handleErrorAsync(async (req, res) => {
         if (!req.session.socialRedirect) {
             return `/${config.user.route}`;
         }
-        const host = process.env.NODE_ENV === 'development' || process.env.ENV === 'test'
+        const host = env === 'development' || process.env.ENV === 'test'
             ? ''
             : buildLocaleList(config.locale, true)[req.session.socialRedirect].url;
         delete req.session.socialRedirect;

@@ -2,6 +2,7 @@
 import datepicker from '@vuepic/vue-datepicker';
 
 import type { CustomEvent } from '~/src/calendar/helpers.ts';
+import { newDate } from '~/src/helpers.ts';
 
 defineProps<{
     maxitems: number;
@@ -11,7 +12,7 @@ const { $translator: translator } = useNuxtApp();
 const config = useConfig();
 const { isDark } = useDark();
 
-const today = new Date();
+const today = newDate();
 
 const modelValue = defineModel<CustomEvent[]>();
 

@@ -7,6 +7,7 @@ import type StreamTransport from 'nodemailer/lib/stream-transport/index.d.ts';
 
 import type { Translations } from '../locale/translations.ts';
 
+import { env } from './env.ts';
 import { loadSuml, loadSumlFromBase } from './loader.ts';
 import { rootDir } from './paths.ts';
 
@@ -18,7 +19,7 @@ const translations = loadSuml('translations') as Translations;
 const fallbackTranslations = loadSumlFromBase('locale/_base/translations') as Translations;
 
 let transport: string | StreamTransport.Options = process.env.MAILER_TRANSPORT!;
-if (!transport && process.env.NODE_ENV === 'development') {
+if (!transport && env === 'development') {
     transport = { streamTransport: true };
 }
 const transporter = nodemailer.createTransport(transport);
@@ -39,7 +40,7 @@ const sendEmail = async (
             from: from || process.env.MAILER_FROM,
         });
 
-        if (process.env.NODE_ENV === 'development') {
+        if (env === 'development') {
             const streamInfo = info as StreamTransport.SentMessageInfo;
             if (streamInfo.message) {
                 (streamInfo.message as Readable).pipe(process.stdout);

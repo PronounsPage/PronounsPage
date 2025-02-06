@@ -9,6 +9,6 @@ inAYear.setFullYear(inAYear.getFullYear() + 1);
 
 export const longtimeCookieSetting: CookieOptions & { readonly?: false } = {
     ...sessionCookieSetting,
-    // secure: process.env.NODE_ENV === 'production',
+    // secure: import.meta.env?.APP_ENV !== 'development',
     expires: inAYear,
 };

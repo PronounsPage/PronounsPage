@@ -8,6 +8,7 @@ import useDark from '~/composables/useDark.ts';
 import useDialogue from '~/composables/useDialogue.ts';
 import { longtimeCookieSetting } from '~/src/cookieSettings.ts';
 import { LoadScriptError } from '~/src/errors.ts';
+import { newDate } from '~/src/helpers.ts';
 import { useMainStore } from '~/store/index.ts';
 
 // no need to be super secure, just a sign that the page is not public
@@ -87,7 +88,7 @@ const adsEnabled = computed((): boolean => {
         }
     }
 
-    return !!config.ads?.enabled && process.env.NODE_ENV !== 'development';
+    return !!config.ads?.enabled && import.meta.env?.APP_ENV === 'production';
 });
 const loadAds = async (): Promise<void> => {
     if (!adsEnabled.value) {
@@ -122,7 +123,7 @@ const loadGTM = async (): Promise<void> => {
     function gtag(...args: unknown[]): void {
         window.dataLayer.push(args);
     }
-    gtag('js', new Date());
+    gtag('js', newDate());
     gtag('config', 'G-TDJEP12Q3M');
 };
 </script>

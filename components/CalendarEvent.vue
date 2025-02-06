@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { EventLevel } from '../src/calendar/helpers.ts';
 import type { Event, Day } from '../src/calendar/helpers.ts';
+import { newDate } from '../src/helpers.ts';
 
 const props = withDefaults(defineProps<{
     event: Event;
@@ -11,7 +12,7 @@ const props = withDefaults(defineProps<{
     removeButton?: boolean;
     month?: boolean;
 }>(), {
-    year: () => new Date().getFullYear(),
+    year: () => newDate().getFullYear(),
 });
 
 const emit = defineEmits< {

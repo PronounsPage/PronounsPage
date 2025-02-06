@@ -4,6 +4,7 @@ import nepali from 'nepali-calendar-js';
 import { v5 as uuid5 } from 'uuid';
 
 import type { Translations } from '../../locale/translations.ts';
+import { newDate } from '../helpers.ts';
 
 export class Day {
     year: number;
@@ -23,7 +24,7 @@ export class Day {
     }
 
     static today(): Day {
-        return Day.fromDate(new Date());
+        return Day.fromDate(newDate());
     }
 
     toDate(): Date {
