@@ -98,7 +98,6 @@ export default defineNuxtConfig({
             },
         },
     },
-    buildDir: process.env.NUXT_BUILD_DIR,
     // effectively disabling the feature, see: https://nuxt.com/docs/api/nuxt-config#ignoreprefix
     ignorePrefix: 'IGNORE',
     sourcemap: true,
@@ -119,9 +118,6 @@ export default defineNuxtConfig({
         },
         esbuild: {
             options: esBuildOptions,
-        },
-        output: {
-            dir: process.env.NITRO_OUTPUT_DIR,
         },
     },
     serverHandlers: [

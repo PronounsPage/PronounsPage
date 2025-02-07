@@ -38,6 +38,7 @@ USER $USER_ID
 
 # Enable corepack for pnpm.
 RUN sudo corepack enable
+RUN corepack prepare pnpm@9.11.0 --activate
 
 # Set up ssh and grab the gitlab.com host key.
 RUN homedir=$(getent passwd "$(id -un)" | cut -d: -f6) && \
@@ -58,25 +59,11 @@ RUN ln -s "$(find $PLAYWRIGHT_BROWSERS_PATH -type f -name 'chrome' | head -n 1)"
 ENV PUPPETEER_EXECUTABLE_PATH=/app/.cache/playwright/chromium
 ENV PUPPETEER_SKIP_DOWNLOAD=true
 
-# Copy only pnpm manifests for dependency caching.
-COPY --chown=${USER_ID}:${GROUP_ID} package.json pnpm-lock.yaml .npmrc ./
-
-# Disable prepare script for the current package since it depends on code that
-# hasn't been copied over yet.
-RUN sed -i 's/"prepare": ".*"/"prepare": "true"/' package.json
-
-# Install dependencies using SSH agent forwarding to allow access to private
-# GitLab repositories.
-RUN --mount=type=ssh,uid=${USER_ID},gid=${GROUP_ID} pnpm install --frozen-lockfile
-
-# Copy the rest of the source code, including the unmodified package.json.
+# Copy the source code.
 COPY --chown=${USER_ID}:${GROUP_ID} . .
 
-# Necessary to run make switch first, just do en locale since it doesn't matter.
-RUN LANG=en make switch
-
 # Run install script now that the code is copied over.
-RUN --mount=type=ssh,uid=${USER_ID},gid=${GROUP_ID} CI=true make install
+RUN --mount=type=ssh,uid=${USER_ID},gid=${GROUP_ID} CI=true APP_ENV=development RUN_SNAPSHOT_TESTS=true make build
 
 # Set environment variables.
 ENV APP_ENV=development
