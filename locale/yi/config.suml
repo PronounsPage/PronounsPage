@@ -14,12 +14,12 @@ pronouns:
         - 'article_d'
         - 'article_a'
     route: 'pronouns'
-    default: 'ער'
     any: 'any'
     plurals: true
     honorifics: false
     generator:
         enabled: true
+        startPronoun: 'ער'
         slashes: true
     multiple:
         name: 'Interchangeable forms'

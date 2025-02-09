@@ -13,12 +13,12 @@ pronouns:
         - 'thirdForm'
         - 'smallForm'
     route: 'pronouns'
-    default: 'tema'
     any: 'mistahes'
     plurals: false
     honorifics: false
     generator:
         enabled: true
+        startPronoun: 'tema'
         slashes: true
     multiple:
         name: 'Interchangeable forms'

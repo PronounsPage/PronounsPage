@@ -14,12 +14,12 @@ pronouns:
         - 'inflection_e'
         - 'inflection_n'
     route: 'pronoms'
-    default: 'il'
     any: 'n-importe'
     plurals: true
     honorifics: false
     generator:
         enabled: true
+        startPronoun: 'il'
         slashes: true
     multiple:
         name: 'Formes interchangeables'

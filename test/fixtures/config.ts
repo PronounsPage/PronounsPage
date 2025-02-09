@@ -7,12 +7,12 @@ export const configWithPronouns: ConfigWithEnabled<'pronouns'> = {
         enabled: true,
         morphemes: ['pronoun_subject', 'pronoun_object', 'possessive_determiner', 'possessive_pronoun', 'reflexive'],
         route: 'pronouns',
-        default: 'he',
         any: 'any',
         plurals: true,
         honorifics: false,
         generator: {
             enabled: true,
+            startPronoun: 'he',
             slashes: false,
         },
         multiple: {

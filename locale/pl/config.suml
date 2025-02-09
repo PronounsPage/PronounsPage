@@ -37,12 +37,12 @@ pronouns:
         - 'verb_o'
         - 'honorific'
     route: 'zaimki'
-    default: 'on'
     any: 'dowolne'
     plurals: true
     honorifics: true
     generator:
         enabled: true
+        startPronoun: 'on'
         slashes: false
     multiple:
         name: 'Formy wymienne'

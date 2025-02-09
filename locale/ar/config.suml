@@ -19,7 +19,6 @@ pronouns:
         - 'order'
         - 'noun_end'
     route: 'الضمائر'
-    default: 'هو'
     any: 'أيّ ضمائر'
     plurals: false
     honorifics: false

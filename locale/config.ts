@@ -148,10 +148,6 @@ export interface PronounsConfig {
      */
     morphemes: string[];
     /**
-     * fallback pronoun, must be the canonical name of a known pronoun of this locale
-     */
-    default: string;
-    /**
      * route path for any pronoun usage (translated)
      * `false` means that it is disabled
      */
@@ -236,11 +232,14 @@ interface ExampleCategory {
 
 interface PronounsGeneratorConfig {
     /**
+     * pronoun which is selected at the beginning.
+     */
+    startPronoun: string;
+    /**
      * whether pronouns can be generated via passing morphemes seperated by slashes.
      * `false` means that generation is disabled.
      * `true` means that all morphemes of this locale are used in their declared order.
      * `string[]` means that only the configured morphemes can be used, enabling to reorder and exclude some morphemes.
-     * @default false
      */
     slashes: boolean | string[];
     /**

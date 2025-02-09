@@ -15,12 +15,12 @@ pronouns:
         - 'adjective_ur_t'
         - 'adjective_ur_urt'
     route: 'fornøvn'
-    default: 'hann'
     any: 'øll'
     plurals: true
     honorifics: false
     generator:
         enabled: true
+        startPronoun: 'hann'
         slashes: true
     multiple:
         name: 'Interchangeable forms'

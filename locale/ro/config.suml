@@ -11,12 +11,12 @@ pronouns:
         - 'first_article'
         - 'second_article'
     route: 'pronume'
-    default: 'ei'
     any: 'oricare'
     plurals: true
     honorifics: false
     generator:
         enabled: true
+        startPronoun: 'ei'
         slashes: ['pronoun_n', 'pronoun_dg', 'strengthening']
     multiple:
         name: 'Formele substituibile'
