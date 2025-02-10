@@ -108,7 +108,6 @@ export default withNuxt(
             'no-constant-condition': 'warn',
             'no-empty': 'warn',
             'no-irregular-whitespace': 'warn',
-            'no-prototype-builtins': 'warn',
             'no-template-curly-in-string': 'warn',
             'no-unused-vars': ['error', {
                 argsIgnorePattern: '^_',
