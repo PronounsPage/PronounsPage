@@ -15,7 +15,7 @@ const props = withDefaults(defineProps<{
     year: () => newDate().getFullYear(),
 });
 
-const emit = defineEmits< {
+const emit = defineEmits<{
     add: [event: string];
     delete: [event: string];
 }>();
