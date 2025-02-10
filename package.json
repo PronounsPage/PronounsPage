@@ -114,7 +114,7 @@
         "@types/speakeasy": "^2.0.10",
         "@types/uuid": "8.3.2",
         "@vite-pwa/nuxt": "^0.10.6",
-        "@vitest/coverage-v8": "^2.1.8",
+        "@vitest/coverage-v8": "^2.1.9",
         "@vue/test-utils": "^2.4.6",
         "avris-daemonise": "^0.0.2",
         "bootstrap": "^5.3.1",
@@ -139,7 +139,7 @@
         "ts-json-schema-generator": "^1.5.0",
         "tsconfig-paths": "3.14.2",
         "typescript": "^5.7.2",
-        "vitest": "^2.1.8",
+        "vitest": "^2.1.9",
         "vue-component-type-helpers": "^2.1.6",
         "vue-tsc": "^2.2.0"
     },
