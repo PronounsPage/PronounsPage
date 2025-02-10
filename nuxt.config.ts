@@ -182,12 +182,13 @@ export default defineNuxtConfig({
                 // list dependencies which trigger “optimized dependencies changed. reloading”
                 // https://github.com/nuxt/nuxt/discussions/27700
                 '@floating-ui/vue',
+                '@vuepic/vue-datepicker',
                 '@vueuse/core',
                 'avris-columnist',
                 'avris-futurus',
                 'avris-sorter',
                 'canvas-confetti',
-                'chart.js',
+                'chart.js/auto',
                 'clipboard',
                 'generic-diff',
                 'html2canvas',
