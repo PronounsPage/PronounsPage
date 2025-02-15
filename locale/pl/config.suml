@@ -1170,7 +1170,7 @@ links:
                     podzielić płeć w sposób niebinarny pokazują odchodzenie od dychotomicznego pojmowania płci.
                     Jest to strategia przekraczania binarności, pozwalająca na wprowadzenie trzeciej kategorii płciowej
                     lub w niektórych przypadkach rozdrobnienie kategorii płciowych.
-            tags: ['badania dyskursu', 'język równościowy', 'niebinarność', 'wywiady']
+            tags: ['badania dyskursu', 'badania kwestionariuszowe', 'język równościowy', 'niebinarność', 'wywiady']
 
         # nie mamy zgody na publikację treści , więc źródło nie jest zbyt przydatne
         # -
@@ -1814,7 +1814,7 @@ links:
                     Z odpowiedzi na te pytania wynika, że choć osoby niebinarne postrzegają język jako istotny
                     dla odbierania ich samych w społeczeństwie, to ani język czeski ani język polski
                     nie zapewniają odpowiednich środków, aby mogły wyrażać się w zgodzie z ich tożsamością płciową.
-            tags: ['dukaizmy', 'niebinarność', 'niestandardowe formy rodzajowe', 'osobatywy', 'polski a inne języki', 'rodzaj neutralny']
+            tags: ['badania kwestionariuszowe', 'dukaizmy', 'niebinarność', 'niestandardowe formy rodzajowe', 'osobatywy', 'polski a inne języki', 'rodzaj neutralny']
         -
             year: 2024
             reference: >
@@ -2078,6 +2078,29 @@ links:
                     za darmo dostępna w internecie. Logopedzi i logopedki w Polsce otrzymali specjalistyczne
                     narzędzie pomocne w terapii transpłciowych pacjentek.
             tags: ['głos', 'transpłciowość']
+        -
+            year: 2024
+            reference: >
+                Krawczyk, Emilia. 2024. <strong>Strategies, solutions and errors in translating non-binary language in reality competition shows based on the voice-over and subtitles in the Polish version of the fourth season of the British make-up competition <em>Glow Up</em>.</strong> Praca licencjacka. Uniwersytet Warszawski.
+            abstract:
+                - >
+                    This thesis explores the strategies, solutions, and common errors involved in translating
+                    non-binary language within reality competition shows, focusing specifically on the Polish
+                    version of the fourth season of <em>Glow Up</em>, a British make-up competition. The theoretical
+                    part of this thesis begins with an examination of non-binary language in both Polish and
+                    English. The next chapter delves into the role of the translator, conceptualizing them
+                    as creators of reality, who influence linguistic and cultural landscapes to produce
+                    an accurate and inclusive translation. The third chapter presents Krzysztof Hejwowski's
+                    error classification framework that will be later used to identify and categorize
+                    translation errors committed in the Polish translation of the show. The fourth chapter,
+                    which is also the analytical part of this thesis, provides a detailed analysis of the
+                    Polish translation of the fourth season of <em>Glow Up</em>, evaluating the solutions implemented
+                    and identifying errors that occurred in the translation process. The conclusion that
+                    closes this thesis evaluates the translation, but also provides suggestion of what
+                    should be further developed in the linguistic research on Polish non-binary language.
+                - >
+                    <strong>Kontakt do autorki:</strong> emilka.krawczyk.13@gmail.com
+            tags: ['język mediów', 'niebinarność', 'przekład']
 
     mediaGuests:
         -
