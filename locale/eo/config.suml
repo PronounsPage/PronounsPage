@@ -12,12 +12,12 @@ pronouns:
         - 'possessive_pl_n'
         - 'possessive_pl_a'
     route: 'pronomoj'
-    default: 'li'
     any: 'ajnaj'
     plurals: false
     honorifics: false
     generator:
         enabled: true
+        startPronoun: 'li'
         slashes: true
     multiple:
         name: 'Interchangeable forms'

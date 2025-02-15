@@ -8,12 +8,12 @@ pronouns:
         - '3rd_person'
         - '2nd_person'
     route: 'pronouns'
-    default: '他'
     any: '任何'
     plurals: false
     honorifics: false
     generator:
         enabled: true
+        startPronoun: '他'
         slashes: false
     multiple:
         name: '可互換形式'

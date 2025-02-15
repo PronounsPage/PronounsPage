@@ -11,12 +11,12 @@ pronouns:
         - 'predicative_poss'
         - 'dative'
     route: 'voornaamwoorden'
-    default: 'hij'
     any: 'elk'
     plurals: false
     honorifics: false
     generator:
         enabled: true
+        startPronoun: 'hij'
         slashes: true
     multiple:
         name: 'Uitwisselbare vormen'

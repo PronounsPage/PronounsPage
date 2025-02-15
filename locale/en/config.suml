@@ -13,7 +13,6 @@ pronouns:
         - 'possessive_pronoun'
         - 'reflexive'
     route: 'pronouns'
-    default: 'he'
     any: 'any'
     plurals: true
     honorifics: false
@@ -35,6 +34,7 @@ pronouns:
             morphemes: ['reflexive']
     generator:
         enabled: true
+        startPronoun: 'he'
         slashes: true
     multiple:
         name: 'Interchangeable forms'

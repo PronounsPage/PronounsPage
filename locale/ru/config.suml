@@ -20,12 +20,12 @@ pronouns:
         - 'possessive'
         - 'definitive'
     route: 'pronouns'
-    default: 'он'
     any: 'any'
     plurals: true
     honorifics: false
     generator:
         enabled: true
+        startPronoun: 'он'
         slashes: false
     multiple:
         name: 'Взаимозаменяемые формы'

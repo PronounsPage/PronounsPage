@@ -10,7 +10,7 @@ const props = withDefaults(defineProps<{
     skipIcons: () => [],
 });
 
-const emit = defineEmits< {
+const emit = defineEmits<{
     change: [icon: string];
 }>();
 

@@ -8,12 +8,12 @@ pronouns:
         - '3rd_person'
         - '2nd_person'
     route: 'danh-xưng'
-    default: 'anh'
     any: 'bất-kì'
     plurals: false
     honorifics: false
     generator:
         enabled: true
+        startPronoun: 'anh'
         slashes: false
     multiple:
         name: 'Danh xưng hoán đổi'

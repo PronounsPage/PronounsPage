@@ -16,12 +16,12 @@ pronouns:
         - 'inflection'
         - 'inflection_l'
     route: 'pronombres'
-    default: 'el'
     any: 'kualkiera'
     plurals: false
     honorifics: false
     generator:
         enabled: true
+        startPronoun: 'el'
         slashes: false
     multiple:
         name: 'Formas interkambiables'

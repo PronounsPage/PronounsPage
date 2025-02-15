@@ -4,7 +4,7 @@ defineProps<{
     dismissed?: boolean;
 }>();
 
-const emit = defineEmits< {
+const emit = defineEmits<{
     dismiss: [];
     blur: [];
 }>();

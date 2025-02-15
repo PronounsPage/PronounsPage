@@ -19,7 +19,7 @@ const examplesByHonorific = [false, true].map((isHonorific) => {
     return { examples, isHonorific };
 }).filter(({ examples }) => examples.length > 0);
 
-const selectedPronoun = ref(pronouns[config.pronouns.default].clone(true));
+const selectedPronoun = ref(pronouns[config.pronouns.generator.startPronoun].clone(true));
 const selectedMorpheme = ref('');
 
 const glue = ` ${translator.translate('pronouns.or')} `;

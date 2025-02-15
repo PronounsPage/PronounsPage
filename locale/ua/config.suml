@@ -20,12 +20,12 @@ pronouns:
         - 'possessive'
         - 'definitive'
     route: 'pronouns'
-    default: 'він'
     any: 'будь-які'
     plurals: true
     honorifics: false
     generator:
         enabled: true
+        startPronoun: 'він'
         slashes: false
     multiple:
         name: 'Взаємозамінні форми'
