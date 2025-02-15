@@ -3,6 +3,11 @@
     "extends": ["config:recommended", "npm:unpublishSafe"],
     "configMigration": true,
     "dependencyDashboardApproval": true,
+    "dependencyDashboardOSVVulnerabilitySummary": "all",
     "ignorePaths": ["census/**", "new/**"],
-    "rangeStrategy": "bump"
+    "osvVulnerabilityAlerts": true,
+    "rangeStrategy": "bump",
+    "vulnerabilityAlerts": {
+        "dependencyDashboardApproval": false
+    }
 }
