@@ -30,13 +30,13 @@
         grid-template-columns: 1fr 1fr 1fr 1fr 3em;
     }
 
-    @include media-breakpoint-up('md', $grid-breakpoints) {
-        .nouns-table-nonbinary & {
+    .row-content {
+        @include media-breakpoint-up('md', $grid-breakpoints) {
             grid:
-                  "masc fem neutr nb buttons"
-                  "mascPl femPl neutrPl nbPl buttons"
-                  "sources sources sources sources buttons"
-                  / 1fr 1fr 1fr 1fr 3em;
+                "masc fem neutr nb buttons"
+                "mascPl femPl neutrPl nbPl buttons"
+                "sources sources sources sources buttons"
+                / 1fr 1fr 1fr 1fr 3em;
         }
     }
 }
