@@ -1,22 +1,23 @@
 import assert from 'assert';
 
 import { Router } from 'express';
+import { getH3Event } from 'h3-express';
 
 import type { PronounExamplesData } from '../../locale/data.ts';
 import { buildPronoun, buildPronounUsage } from '../../src/buildPronoun.ts';
 import { Example } from '../../src/classes.ts';
 import type { Pronoun } from '../../src/classes.ts';
 import { buildList, handleErrorAsync } from '../../src/helpers.ts';
-import { Translator } from '../../src/translator.ts';
-import { loadSuml, loadSumlFromBase } from '../loader.ts';
 
 import type { LocaleDescription } from '~/locale/locales.ts';
-import { pronouns, pronounLibrary, pronounExamples } from '~/server/data.ts';
-
-const translations = loadSuml('translations');
-const baseTranslations = loadSumlFromBase('locale/_base/translations');
-
-const translator = new Translator(translations, baseTranslations, global.config);
+import {
+    getLocale,
+    loadConfig,
+    loadPronounExamples,
+    loadPronounLibrary,
+    loadPronouns,
+    loadTranslator,
+} from '~/server/data.ts';
 
 const buildExample = (e: PronounExamplesData): Example => new Example(
     Example.parse(e.singular),
@@ -26,7 +27,7 @@ const buildExample = (e: PronounExamplesData): Example => new Example(
     e.isHonorific,
 );
 
-const requestExamples = (r: string[] | undefined): PronounExamplesData[] => {
+const requestExamples = (pronounExamples: PronounExamplesData[], r: string[] | undefined): PronounExamplesData[] => {
     if (!r || !r.length) {
         return pronounExamples;
     }
@@ -52,9 +53,13 @@ interface PublicPronoun extends Omit<Pronoun, 'config' | 'hidden' | 'name'> {
     name: string;
 }
 
-const makePublicPronoun = (pronoun: Pronoun, examples: string[] | undefined): PublicPronoun => {
+const makePublicPronoun = (
+    pronoun: Pronoun,
+    pronounExamples: PronounExamplesData[],
+    examples: string[] | undefined,
+): PublicPronoun => {
     const publicPronoun: any = pronoun.clone();
-    publicPronoun.examples = addExamples(pronoun, requestExamples(examples));
+    publicPronoun.examples = addExamples(pronoun, requestExamples(pronounExamples, examples));
     publicPronoun.name = pronoun.name();
     delete publicPronoun.config;
     delete publicPronoun.hidden;
@@ -64,34 +69,44 @@ const makePublicPronoun = (pronoun: Pronoun, examples: string[] | undefined): Pu
 const router = Router();
 
 router.get('/pronouns', handleErrorAsync(async (req, res) => {
+    const locale = getLocale(getH3Event(req));
+    const [pronouns, pronounExamples] = await Promise.all([loadPronouns(locale), loadPronounExamples(locale)]);
+
     const publicPronouns: Record<string, PublicPronoun> = {};
     for (const [name, pronoun] of Object.entries(pronouns)) {
         if (pronoun.hidden) {
             continue;
         }
-        publicPronouns[name] = makePublicPronoun(pronoun, req.query.examples as string[] | undefined);
+        publicPronouns[name] = makePublicPronoun(pronoun, pronounExamples, req.query.examples as string[] | undefined);
     }
     return res.json(publicPronouns);
 }));
 
 router.get('/pronouns/:pronoun*', handleErrorAsync(async (req, res) => {
-    const pronoun = buildPronoun(
-        pronouns,
-        req.params.pronoun + req.params[0],
-        global.config,
-        translator,
-    );
+    const locale = getLocale(getH3Event(req));
+    const [config, translator, pronouns, pronounExamples] = await Promise.all([
+        loadConfig(locale),
+        loadTranslator(locale),
+        loadPronouns(locale),
+        loadPronounExamples(locale),
+    ]);
+
+    const pronoun = buildPronoun(pronouns, req.params.pronoun + req.params[0], config, translator);
     if (!pronoun) {
         return res.status(404).json({ error: 'Not found' });
     }
-    return res.json(makePublicPronoun(pronoun, req.query.examples as string[] | undefined));
+    return res.json(makePublicPronoun(pronoun, pronounExamples, req.query.examples as string[] | undefined));
 }));
 
 router.get('/pronouns-name/:pronoun*', handleErrorAsync(async (req, res) => {
+    const locale = getLocale(getH3Event(req));
+    const [config, translator, pronounLibrary] =
+        await Promise.all([loadConfig(locale), loadTranslator(locale), loadPronounLibrary(locale)]);
+
     const path = (req.params.pronoun + req.params[0]).split('/')
         .map((p) => decodeURIComponent(p))
         .join('/');
-    const usage = buildPronounUsage(pronounLibrary, path, global.config, translator);
+    const usage = buildPronounUsage(pronounLibrary, path, config, translator);
     if (usage === null) {
         return res.status(404).json({ error: 'Not found' });
     }

@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { getH3Event } from 'h3-express';
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
@@ -6,6 +7,8 @@ import { findAdmins, handleErrorAsync } from '../../src/helpers.ts';
 import { auditLog } from '../audit.ts';
 
 import { deduplicateEmailPreset } from './user.ts';
+
+import { getLocale } from '~/server/data.ts';
 
 const router = Router();
 
@@ -21,23 +24,25 @@ router.post('/translations/propose', handleErrorAsync(async (req, res) => {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
+    const locale = getLocale(getH3Event(req));
+
     for (const [tKey, tValue] of Object.entries(req.body.changes)) {
         // TODO single insert
         await req.db.get(SQL`INSERT INTO translations (id, locale, tKey, tValue, status, author_id) VALUES (
-            ${ulid()}, ${global.config.locale},
+            ${ulid()}, ${locale},
             ${tKey}, ${JSON.stringify(tValue)},
             ${TRANSLATION_STATUS.AWAITING}, ${req.user.id}
         )`);
     }
 
     await auditLog(req, 'translations/proposed', {
-        locale: global.config.locale,
+        locale,
         autoApproved: req.isGranted('translations'),
         changes: req.body.changes,
     });
 
-    for (const { email } of await findAdmins(req.db, global.config.locale, 'translations')) {
-        await deduplicateEmailPreset(req.db, email, 'translationProposed', { locale: global.config.locale });
+    for (const { email } of await findAdmins(req.db, locale, 'translations')) {
+        await deduplicateEmailPreset(req.db, email, 'translationProposed', { locale });
     }
 
     return res.json('OK');
@@ -48,11 +53,13 @@ router.get('/translations/proposals', handleErrorAsync(async (req, res) => {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
+    const locale = getLocale(getH3Event(req));
+
     return res.json((await req.db.all<{ id: string; tKey: string; tValue: string; author: string }>(SQL`
             SELECT t.id, t.tKey, t.tValue, u.username AS author, t.status
             FROM translations t
                 LEFT JOIN users u ON t.author_id = u.id
-            WHERE locale = ${global.config.locale} AND (status = ${TRANSLATION_STATUS.AWAITING} OR status = ${TRANSLATION_STATUS.APPROVED})
+            WHERE locale = ${locale} AND (status = ${TRANSLATION_STATUS.AWAITING} OR status = ${TRANSLATION_STATUS.APPROVED})
         `)).map((tp) => {
         return {
             ...tp,
@@ -66,10 +73,12 @@ router.post('/translations/reject-proposal', handleErrorAsync(async (req, res) =
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
+    const locale = getLocale(getH3Event(req));
+
     await req.db.get(SQL`UPDATE translations SET status = ${TRANSLATION_STATUS.REJECTED} WHERE id = ${req.body.id}`);
 
     await auditLog(req, 'translations/rejected', {
-        locale: global.config.locale,
+        locale,
         id: req.body.id,
     });
 
@@ -81,16 +90,15 @@ router.post('/translations/accept-proposal', handleErrorAsync(async (req, res) =
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
+    const locale = getLocale(getH3Event(req));
+
     await req.db.get(SQL`UPDATE translations SET status = ${TRANSLATION_STATUS.APPROVED} WHERE id = ${req.body.id}`);
 
-    for (const { email } of await findAdmins(req.db, global.config.locale, 'code')) {
-        await deduplicateEmailPreset(req.db, email, 'translationToMerge', { locale: global.config.locale });
+    for (const { email } of await findAdmins(req.db, locale, 'code')) {
+        await deduplicateEmailPreset(req.db, email, 'translationToMerge', { locale });
     }
 
-    await auditLog(req, 'translations/accepted', {
-        locale: global.config.locale,
-        id: req.body.id,
-    });
+    await auditLog(req, 'translations/accepted', { locale, id: req.body.id });
 
     return res.json('OK');
 }));
@@ -100,12 +108,11 @@ router.post('/translations/unapprove-proposal', handleErrorAsync(async (req, res
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
+    const locale = getLocale(getH3Event(req));
+
     await req.db.get(SQL`UPDATE translations SET status = ${TRANSLATION_STATUS.AWAITING} WHERE id = ${req.body.id}`);
 
-    await auditLog(req, 'translations/unapproved', {
-        locale: global.config.locale,
-        id: req.body.id,
-    });
+    await auditLog(req, 'translations/unapproved', { locale, id: req.body.id });
 
     return res.json('OK');
 }));
@@ -115,13 +122,12 @@ router.post('/translations/proposals-done', handleErrorAsync(async (req, res) =>
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
-    await req.db.get(SQL`UPDATE translations SET status = ${TRANSLATION_STATUS.MERGED}
-        WHERE locale = ${global.config.locale} AND status = ${TRANSLATION_STATUS.APPROVED}`);
+    const locale = getLocale(getH3Event(req));
 
-    await auditLog(req, 'translations/merged', {
-        locale: global.config.locale,
-        id: req.body.id,
-    });
+    await req.db.get(SQL`UPDATE translations SET status = ${TRANSLATION_STATUS.MERGED}
+        WHERE locale = ${locale} AND status = ${TRANSLATION_STATUS.APPROVED}`);
+
+    await auditLog(req, 'translations/merged', { locale, id: req.body.id });
 
     return res.json('OK');
 }));
@@ -131,10 +137,12 @@ router.get('/translations/contributors', handleErrorAsync(async (req, res) => {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
+    const locale = getLocale(getH3Event(req));
+
     const contributors = [];
     const translationCountByContributor = req.db.all<{ author_id: string; c: number }>(SQL`
         SELECT author_id, count(*) AS c FROM translations
-            WHERE locale = ${global.config.locale} AND status >= ${TRANSLATION_STATUS.APPROVED}
+            WHERE locale = ${locale} AND status >= ${TRANSLATION_STATUS.APPROVED}
             GROUP BY author_id
     `);
     for (const { author_id: authorId, c } of await translationCountByContributor) {

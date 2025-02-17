@@ -1,6 +1,4 @@
-import type { Config } from '../locale/config.ts';
 import type { LocaleDescription } from '../locale/locales.ts';
-import type { Translations } from '../locale/translations.ts';
 import type { User } from '../src/user.ts';
 
 import type { Database } from './db.ts';
@@ -22,9 +20,6 @@ declare global {
             spa?: boolean;
         }
     }
-
-    var config: Config;
-    var translations: Translations;
 }
 
 declare module 'express-session' {

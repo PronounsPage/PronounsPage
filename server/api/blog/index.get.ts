@@ -1,17 +1,19 @@
 import { getPosts } from '~/server/blog.ts';
+import { getLocale, loadConfig } from '~/server/data.ts';
 import type { Post } from '~/src/blog/metadata.ts';
 
 export default defineEventHandler(async (event) => {
+    const config = await loadConfig(getLocale(event));
     const query = getQuery(event);
-    const posts = await getPosts();
+    const posts = await getPosts(config);
 
     return posts.filter((post) => {
         if (query.shortcuts !== undefined) {
-            if (!global.config.blog || !global.config.blog.shortcuts) {
+            if (!config.blog || !config.blog.shortcuts) {
                 return false;
             }
 
-            if (!Object.values(global.config.blog.shortcuts).includes(post.slug)) {
+            if (!Object.values(config.blog.shortcuts).includes(post.slug)) {
                 return false;
             }
         }
