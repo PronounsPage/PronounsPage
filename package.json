@@ -138,5 +138,17 @@
         "vue-component-type-helpers": "^2.1.6",
         "vue-tsc": "^2.2.0"
     },
-    "packageManager": "pnpm@9.11.0+sha256.1c0e33f70e5df9eede84a357bdfa0b1f9dba6e58194628d48a1055756f553754"
+    "packageManager": "pnpm@10.4.1+sha256.4b702887986995933d4300836b04d6d02a43bc72b52e4f7e93a4ca608b959197",
+    "pnpm": {
+        "onlyBuiltDependencies": [
+            "@parcel/watcher",
+            "@sentry/cli",
+            "canvas",
+            "esbuild",
+            "puppeteer",
+            "sharp",
+            "sqlite3",
+            "vue-demi"
+        ]
+    }
 }
