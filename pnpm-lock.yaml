@@ -149,6 +149,9 @@ importers:
       plausible-api:
         specifier: https://github.com/avo7/plausible-api.git#main
         version: https://codeload.github.com/avo7/plausible-api/tar.gz/0bb79ad1d26754a71b3ec1351255dbf5a32e6e2a
+      postcss-rtl:
+        specifier: ^2.0.0
+        version: 2.0.0(postcss@8.5.1)
       qr-code-styling:
         specifier: ^1.6.0-rc.1
         version: 1.6.0-rc.1
@@ -158,9 +161,6 @@ importers:
       querystringify:
         specifier: ^2.2.0
         version: 2.2.0
-      rtlcss:
-        specifier: ^3.1.2
-        version: 3.5.0
       sha1:
         specifier: ^1.1.1
         version: 1.1.1
@@ -6528,6 +6528,12 @@ packages:
     peerDependencies:
       postcss: ^8.4.31
 
+  postcss-rtl@2.0.0:
+    resolution: {integrity: sha512-vFu78CvaGY9BafWRHNgDm6OjUxzRCWWCrp+KtnyXdgwibLwb/j5ls8Z/ubvOsk9B/Q2NLwSPrXRARKMaa9RBmA==}
+    engines: {node: '>=14.0.0'}
+    peerDependencies:
+      postcss: ^8.0.0
+
   postcss-selector-parser@6.1.2:
     resolution: {integrity: sha512-Q8qQfPiZ+THO/3ZrOrO0cJJKfpYCagtMUkXbnEfmgUjwXg6z/WBeOyS9APBBPCTSiDV+s4SwQGu8yFsiMRIudg==}
     engines: {node: '>=4'}
@@ -6899,8 +6905,9 @@ packages:
   rrweb-cssom@0.7.1:
     resolution: {integrity: sha512-TrEMa7JGdVm0UThDJSx7ddw5nVm3UJS9o9CCIZ72B1vSyEZoziDqBYP3XIoi/12lKrJR8rE3jeFHMok2F/Mnsg==}
 
-  rtlcss@3.5.0:
-    resolution: {integrity: sha512-wzgMaMFHQTnyi9YOwsx9LjOxYXJPzS8sYnFaKm6R5ysvTkwzHiB0vxnbHwchHQT65PTdBjDG21/kQBWI7q9O7A==}
+  rtlcss@4.0.0:
+    resolution: {integrity: sha512-j6oypPP+mgFwDXL1JkLCtm6U/DQntMUqlv5SOhpgHhdIE+PmBcjrtAHIpXfbIup47kD5Sgja9JDsDF1NNOsBwQ==}
+    engines: {node: '>=12.0.0'}
     hasBin: true
 
   run-applescript@7.0.0:
@@ -16116,6 +16123,11 @@ snapshots:
       postcss: 8.5.1
       postcss-value-parser: 4.2.0
 
+  postcss-rtl@2.0.0(postcss@8.5.1):
+    dependencies:
+      postcss: 8.5.1
+      rtlcss: 4.0.0
+
   postcss-selector-parser@6.1.2:
     dependencies:
       cssesc: 3.0.0
@@ -16559,9 +16571,9 @@ snapshots:
 
   rrweb-cssom@0.7.1: {}
 
-  rtlcss@3.5.0:
+  rtlcss@4.0.0:
     dependencies:
-      find-up: 5.0.0
+      escalade: 3.2.0
       picocolors: 1.1.1
       postcss: 8.5.1
       strip-json-comments: 3.1.1

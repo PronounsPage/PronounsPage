@@ -23,8 +23,8 @@ class Jwt {
         return await new SignJWT(payload)
             .setProtectedHeader({ alg: 'RS256' })
             .setExpirationTime(expiresIn)
-            .setAudience(process.env.ALL_LOCALES_URLS!.split(','))
-            .setIssuer(process.env.BASE_URL!)
+            .setAudience(JSON.parse(process.env.NUXT_PUBLIC_ALL_LOCALES_URLS ?? '[]'))
+            .setIssuer(process.env.NUXT_PUBLIC_BASE_URL!)
             .sign(this.privateKey);
     }
 
@@ -32,8 +32,8 @@ class Jwt {
         try {
             const { payload } = await jwtVerify<PayloadType>(token, this.publicKey, {
                 algorithms: ['RS256'],
-                audience: process.env.ALL_LOCALES_URLS!.split(','),
-                issuer: process.env.ALL_LOCALES_URLS!.split(','),
+                audience: JSON.parse(process.env.NUXT_PUBLIC_ALL_LOCALES_URLS ?? '[]'),
+                issuer: JSON.parse(process.env.NUXT_PUBLIC_ALL_LOCALES_URLS ?? '[]'),
             });
             return payload;
         } catch (error) {

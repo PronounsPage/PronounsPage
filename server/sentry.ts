@@ -11,26 +11,49 @@ import { loadSuml } from './loader.ts';
 
 const __dirname = new URL('.', import.meta.url).pathname;
 
-async function notifyDeployment(): Promise<void> {
-    if (!process.env.SENTRY_DSN) {
+const notifyRelease = async () => {
+    if (!process.env.NUXT_PUBLIC_SENTRY_DSN) {
+        process.stdout.write('SENTRY_DSN is not defined, skipping deployment information to Sentry');
+        return;
+    }
+
+    const version = fs.readFileSync(`${__dirname}/../cache/version`, 'utf-8');
+
+    const sentryCli = new SentryCli();
+    await sentryCli.releases.new(version);
+    await sentryCli.releases.setCommits(version, {
+        auto: true,
+    });
+    await sentryCli.releases.finalize(version);
+};
+
+const notifyDeployment = async () => {
+    if (!process.env.NUXT_PUBLIC_SENTRY_DSN) {
         process.stdout.write('SENTRY_DSN is not defined, skipping deployment information to Sentry');
         return;
     }
 
     const version = fs.readFileSync(`${__dirname}/../cache/version`, 'utf-8');
     const config = loadSuml('config') as Config;
+    const environment = env === 'production' ? config.locale : env!;
 
     const sentryCli = new SentryCli();
-    await sentryCli.releases.setCommits(version, {
-        auto: true,
-    });
-    await sentryCli.releases.finalize(version);
-    const environment = env === 'production' ? config.locale : env!;
     await sentryCli.releases.newDeploy(version, {
         env: environment,
         url: allLocales.find((locale) => locale.code === config.locale)?.url,
     });
     process.stdout.write(`Sent deployment information for environment ${environment} to Sentry`);
-}
+};
 
-await notifyDeployment();
+const main = async () => {
+    switch (process.argv[1]) {
+        case 'release':
+            await notifyRelease();
+            break;
+        case 'deploy':
+            await notifyDeployment();
+            break;
+    }
+};
+
+await main();

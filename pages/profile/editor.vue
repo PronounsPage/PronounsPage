@@ -11,8 +11,7 @@ import useSimpleHead from '~/composables/useSimpleHead.ts';
 import type { Config } from '~/locale/config.ts';
 import { birthdateRange, formatDate, parseDate } from '~/src/birthdate.ts';
 import { buildPronounUsage } from '~/src/buildPronoun.ts';
-import { buildCalendar } from '~/src/calendar/calendar.ts';
-import { pronounLibrary } from '~/src/data.ts';
+import { loadCalendar, loadPronounLibrary } from '~/src/data.ts';
 import { buildList, isValidLink } from '~/src/helpers.ts';
 import { addPronounInjectionKey } from '~/src/injectionKeys.ts';
 import opinions from '~/src/opinions.ts';
@@ -184,6 +183,8 @@ const config = useConfig();
 const dialogue = useDialogue();
 const { user, token } = storeToRefs(useMainStore());
 
+const pronounLibrary = await loadPronounLibrary(config);
+
 useSimpleHead({
     title: translator.translate('profile.editor.header'),
 }, translator);
@@ -222,9 +223,9 @@ const visibilityIcons = {
 } as Record<ProfileVisibility, string[]>;
 
 const runtimeConfig = useRuntimeConfig();
-const year = buildCalendar(runtimeConfig.public.baseUrl).getCurrentYear();
+const year = (await loadCalendar()).getCurrentYear();
 
-const { mainPronoun } = useMainPronoun(formData, translator);
+const { mainPronoun } = useMainPronoun(pronounLibrary, formData, translator);
 
 const saving = ref(false);
 const propagate = ref([] as string[]);

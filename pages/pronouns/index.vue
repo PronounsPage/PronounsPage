@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import useConfig from '~/composables/useConfig.ts';
-import Suggested from '~/data/pronouns/Suggested.vue';
 
 definePageMeta({
     translatedPaths: (config) => translatedPathByConfigModule(config.pronouns),
 });
+
+const Suggested = useLocaleComponent('pronouns', 'Suggested');
 
 const config = useConfig();
 </script>

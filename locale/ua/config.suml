@@ -1,6 +1,10 @@
 locale: 'ua'
 intlLocale: 'uk-UA'
 
+style:
+    fontHeadings: ['Nunito']
+    fontText: ['Nunito']
+
 header: true
 
 pronouns:

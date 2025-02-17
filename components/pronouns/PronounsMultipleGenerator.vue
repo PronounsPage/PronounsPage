@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { pronouns } from '~/src/data.ts';
+import { loadPronouns } from '~/src/data.ts';
 
 const config = useConfig();
+const pronouns = await loadPronouns(config);
 
 const multiple = ref(config.pronouns.multiple ? config.pronouns.multiple.examples[0].split('&') : []);
 

@@ -2,13 +2,16 @@
 import { useNuxtApp } from 'nuxt/app';
 
 import useSimpleHead from '~/composables/useSimpleHead.ts';
-import { people } from '~/src/data.ts';
+import { loadPeople } from '~/src/data.ts';
 
 definePageMeta({
     translatedPaths: (config) => translatedPathByConfigModule(config.people),
 });
 
 const { $translator: translator } = useNuxtApp();
+
+const people = await loadPeople();
+
 useSimpleHead({
     title: translator.translate('people.headerLonger'),
     description: translator.translate('people.description'),

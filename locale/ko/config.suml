@@ -1,5 +1,9 @@
 locale: 'ko'
 
+style:
+    fontHeadings: ['Nanum Gothic']
+    fontText: ['Nanum Gothic']
+
 header: true
 
 pronouns:

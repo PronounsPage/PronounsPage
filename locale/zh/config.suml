@@ -1,5 +1,9 @@
 locale: 'zh'
 
+style:
+    fontHeadings: ['Quicksand', 'Noto Sans TC', 'Noto Sans SC']
+    fontText: ['Nunito', 'Noto Sans TC', 'Noto Sans SC']
+
 header: true
 
 pronouns:

@@ -1,5 +1,9 @@
 locale: 'en'
 
+style:
+    fontHeadings: ['Quicksand']
+    fontText: ['Nunito']
+
 header: true
 
 disableTranslationProposals: true

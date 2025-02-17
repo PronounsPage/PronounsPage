@@ -3,25 +3,20 @@ import assert from 'assert';
 import { Router } from 'express';
 
 import type { PronounExamplesData } from '../../locale/data.ts';
-import { buildPronoun, buildPronounUsage, parsePronounGroups, parsePronouns } from '../../src/buildPronoun.ts';
-import { Example, PronounLibrary } from '../../src/classes.ts';
+import { buildPronoun, buildPronounUsage } from '../../src/buildPronoun.ts';
+import { Example } from '../../src/classes.ts';
 import type { Pronoun } from '../../src/classes.ts';
 import { buildList, handleErrorAsync } from '../../src/helpers.ts';
 import { Translator } from '../../src/translator.ts';
-import { loadTsv } from '../../src/tsv.ts';
 import { loadSuml, loadSumlFromBase } from '../loader.ts';
 
 import type { LocaleDescription } from '~/locale/locales.ts';
-import { rootDir } from '~/server/paths.ts';
+import { pronouns, pronounLibrary, pronounExamples } from '~/server/data.ts';
 
 const translations = loadSuml('translations');
 const baseTranslations = loadSumlFromBase('locale/_base/translations');
 
 const translator = new Translator(translations, baseTranslations, global.config);
-
-const pronouns = parsePronouns(global.config, loadTsv(`${rootDir}/data/pronouns/pronouns.tsv`));
-const pronounGroups = parsePronounGroups(loadTsv(`${rootDir}/data/pronouns/pronounGroups.tsv`));
-const pronounLibrary = new PronounLibrary(global.config, pronounGroups, pronouns);
 
 const buildExample = (e: PronounExamplesData): Example => new Example(
     Example.parse(e.singular),
@@ -33,7 +28,7 @@ const buildExample = (e: PronounExamplesData): Example => new Example(
 
 const requestExamples = (r: string[] | undefined): PronounExamplesData[] => {
     if (!r || !r.length) {
-        return loadTsv(`${rootDir}/data/pronouns/examples.tsv`);
+        return pronounExamples;
     }
 
     return buildList(function* () {

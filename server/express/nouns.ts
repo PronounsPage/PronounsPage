@@ -245,7 +245,7 @@ router.get('/nouns/:id.png', async (req, res) => {
     const height = padding * 2.5 + (maxItems + 1) * 48 + padding;
     const mime = 'image/png';
 
-    const fontName = registerLocaleFont('fontHeadings', ['regular', 'bold']);
+    const fontName = registerLocaleFont(global.config, 'fontHeadings', ['regular', 'bold']);
     registerFont('node_modules/@fortawesome/fontawesome-pro/webfonts/fa-light-300.ttf', { family: 'FontAwesome', weight: 'regular' });
 
     const canvas = createCanvas(width, height);

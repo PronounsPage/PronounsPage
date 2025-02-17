@@ -1,5 +1,5 @@
 import { readdirSync, mkdirSync } from 'fs';
-import { readdir, symlink, rm, writeFile } from 'fs/promises';
+import { readdir, rm, writeFile } from 'fs/promises';
 import { join } from 'path';
 import { promisify } from 'util';
 
@@ -215,31 +215,6 @@ if (!shouldRunSnapshotTests) {
     );
 } else {
     locales = getLocales();
-    // Build the app for all locales sequentially.
-    beforeAll(async () => {
-        for (const locale of locales) {
-            console.debug(`Switching locale to '${locale}'...`);
-            await rm(join(__dirname, '..', 'data'), { recursive: true, force: true });
-            await symlink(
-                join(__dirname, '..', 'locale', locale),
-                join(__dirname, '..', 'data'),
-                'dir',
-            );
-            console.debug(`Locale switched to '${locale}'.`);
-
-            console.debug(`Building app for locale '${locale}'...`);
-            await execa('pnpm', ['build'], {
-                env: {
-                    ...process.env,
-                    NUXT_BUILD_DIR: `.nuxt-${locale}`,
-                    NITRO_OUTPUT_DIR: `.output-${locale}`,
-                    APP_ENV: 'development',
-                    RUN_SNAPSHOT_TESTS: '1',
-                },
-            });
-            console.debug(`Build completed for locale '${locale}'.`);
-        }
-    }, locales.length * 180_000);
 
     // Run tests per locale in parallel.
     locales.forEach((locale, index) => {
@@ -271,11 +246,12 @@ function runTestsForLocale(locale: string, index: number) {
                 await rm(join(__dirname, '__snapshots__', locale, file));
             }
 
-            serverProcess = execa('node', [join(__dirname, '..', `.output-${locale}`, 'server', 'index.mjs')], {
+            serverProcess = execa('node', [join(__dirname, '..', `.output`, 'server', 'index.mjs')], {
                 env: {
                     ...process.env,
                     PORT: port.toString(),
                     APP_ENV: 'development',
+                    NUXT_PUBLIC_LOCALE: locale,
                     RUN_SNAPSHOT_TESTS: '1',
                 },
                 shell: true,

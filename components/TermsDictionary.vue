@@ -3,9 +3,9 @@ import type { ComponentExposed } from 'vue-component-type-helpers';
 
 import type Table from '~/components/Table.vue';
 import type TermsSubmitForm from '~/components/TermsSubmitForm.vue';
-import { buildCalendar } from '~/src/calendar/calendar.ts';
 import { TermsEntry } from '~/src/classes.ts';
 import type { TermsEntryRaw } from '~/src/classes.ts';
+import { loadCalendar } from '~/src/data.ts';
 import { buildDict, clearLinkedText } from '~/src/helpers.ts';
 
 const props = defineProps<{
@@ -13,7 +13,6 @@ const props = defineProps<{
 }>();
 
 const { $translator: translator } = useNuxtApp();
-const runtimeConfig = useRuntimeConfig();
 const config = useConfig();
 const filter = useFilterWithCategory();
 
@@ -108,7 +107,7 @@ const remove = async (entry: TermsEntry): Promise<void> => {
     delete entries.value[entry.id];
 };
 
-const year = buildCalendar(runtimeConfig.public.baseUrl).getCurrentYear()!;
+const year = (await loadCalendar()).getCurrentYear()!;
 </script>
 
 <template>

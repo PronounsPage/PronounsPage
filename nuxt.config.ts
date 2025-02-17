@@ -7,7 +7,6 @@ import { sentryVitePlugin } from '@sentry/vite-plugin';
 import { defineNuxtConfig } from 'nuxt/config';
 import type { RouteMeta } from 'vue-router';
 
-import extendPages from './hooks/pages-extend.ts';
 import type { Config } from './locale/config.ts';
 import localeDescriptions from './locale/locales.ts';
 import type { Translations } from './locale/translations.ts';
@@ -15,7 +14,7 @@ import mdPlugin from './plugins/rollup/md.ts';
 import sumlPlugin from './plugins/rollup/suml.ts';
 import tsvPlugin from './plugins/rollup/tsv.ts';
 import dotenv from './server/dotenv.ts';
-import { loadSuml } from './server/loader.ts';
+import { loadSumlFromBase } from './server/loader.ts';
 
 interface TranslatedRoute {
     paths: string[];
@@ -30,13 +29,15 @@ declare module 'nuxt/app' {
 
 dotenv();
 
-const config = loadSuml('config') as Config;
-const translations = loadSuml('translations') as Translations;
+const config = loadSumlFromBase('locale/_/config') as Config;
+const translations = loadSumlFromBase('locale/_/translations') as Translations;
 
 const locale = config.locale;
 const title = translations.title;
 const description = translations.description;
 const colour = '#C71585';
+
+const codes = ['_', ...localeDescriptions.map((localeDescription) => localeDescription.code)];
 
 let __dirname = new URL('.', import.meta.url).pathname;
 if (process.platform === 'win32') {
@@ -47,23 +48,11 @@ if (process.platform === 'win32') {
 const versionFile = `${__dirname}/cache/version`;
 const version = fs.existsSync(versionFile) ? fs.readFileSync(versionFile).toString('utf-8') : undefined;
 
-const publicKeyFile = `${__dirname}/keys/public.pem`;
-const publicKey = fs.existsSync(publicKeyFile) ? fs.readFileSync(publicKeyFile).toString('utf-8') : undefined;
-
 const esBuildOptions = {
     supported: {
         'top-level-await': true,
     },
 };
-
-const postCssPlugins: Record<string, object> = {
-    autoprefixer: {},
-    cssnano: {},
-};
-
-if (config.dir === 'rtl') {
-    postCssPlugins.rtlcss = {};
-}
 
 const hostname = process.env.HOST ?? '0.0.0.0';
 const port = parseInt(process.env.PORT ?? '3000');
@@ -88,30 +77,27 @@ export default defineNuxtConfig({
     },
     runtimeConfig: {
         public: {
-            env: process.env.ENV,
-            baseUrl: process.env.BASE_URL,
-            homeUrl: process.env.HOME_URL || 'https://pronouns.page',
-            allLocalesUrls: process.env.ALL_LOCALES_URLS?.split(','),
+            locale: '_',
+            env: 'home',
+            baseUrl: 'https://pronouns.page',
+            homeUrl: 'https://pronouns.page',
+            allLocalesUrls: ['https://pronouns.page'],
             version,
-            publicKey,
-            turnstileSiteKey: process.env.TURNSTILE_SITEKEY,
-            cloudfront: process.env.CLOUDFRONT,
-            heartbeatLink: process.env.HEARTBEAT_LINK,
-            shopifyStorefrontToken: process.env.SHOPIFY_STOREFRONT_TOKEN ?? '',
+            publicKey: '',
+            turnstileSitekey: '',
+            cloudfront: '',
+            heartbeatLink: '',
+            shopifyStorefrontToken: '',
             plausible: {
-                enabled: !!process.env.PLAUSIBLE_API_HOST,
-                domain: process.env.PLAUSIBLE_DOMAIN || translations.domain,
-                apiHost: process.env.PLAUSIBLE_API_HOST,
                 // Disables automatic tracking of page views, meaning we have to do it manually
                 // If it's not done manually, a privacy issue occurs, which we *do not want*
                 autoPageviews: false,
             },
             sentry: {
-                dsn: process.env.SENTRY_DSN,
+                dsn: '',
             },
         },
     },
-    buildDir: process.env.NUXT_BUILD_DIR,
     // effectively disabling the feature, see: https://nuxt.com/docs/api/nuxt-config#ignoreprefix
     ignorePrefix: 'IGNORE',
     sourcemap: true,
@@ -132,9 +118,6 @@ export default defineNuxtConfig({
         },
         esbuild: {
             options: esBuildOptions,
-        },
-        output: {
-            dir: process.env.NITRO_OUTPUT_DIR,
         },
     },
     serverHandlers: [
@@ -222,15 +205,38 @@ export default defineNuxtConfig({
         },
     },
     postcss: {
-        plugins: postCssPlugins,
+        plugins: {
+            'autoprefixer': {},
+            'cssnano': {},
+            'postcss-rtl': {},
+        },
     },
     hooks: {
-        'pages:extend': extendPages(config),
-        async 'nitro:config'(nitroConfig) {
-            if (nitroConfig.publicAssets === undefined) {
-                nitroConfig.publicAssets = [];
+        async 'pages:extend'(routes) {
+            for (const code of codes) {
+                const config = loadSumlFromBase(`locale/${code}/config`) as Config;
+                for (const subroute of config.nouns.subroutes || []) {
+                    routes.push({
+                        path: `/${encodeURIComponent(subroute)}`,
+                        name: `nouns-${code}-${subroute}`,
+                        file: await resolvePath(`~/locale/${code}/nouns/${subroute}.vue`),
+                    });
+                }
             }
-            const codes = ['_', ...localeDescriptions.map((localeDescription) => localeDescription.code)];
+        },
+        async 'nitro:config'(nitroConfig) {
+            nitroConfig.virtual ??= {};
+            // workaround to have a dynamic import with variables which currently does not work in Rollup
+            // https://github.com/rollup/rollup/issues/2097
+            nitroConfig.virtual['#virtual/calendar/events.ts'] = () => {
+                const imports = localeDescriptions.map((locale) => {
+                    return `${locale.code}: async () =>
+                            (await import('~/locale/${locale.code}/calendar/events.ts')).default`;
+                });
+                return `export default {${imports.join(', ')}};`;
+            };
+
+            nitroConfig.publicAssets ??= [];
             nitroConfig.publicAssets.push(...(await Promise.all(codes.map(async (code) => [{
                 baseURL: `/docs/${code}`,
                 dir: await resolvePath(`~/locale/${code}/docs`),

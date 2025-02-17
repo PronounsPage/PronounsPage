@@ -6,11 +6,12 @@ import SQL from 'sql-template-strings';
 import type { Database } from '~/server/db.ts';
 import type { UserRow } from '~/server/express/user.ts';
 import { rootDir } from '~/server/paths.ts';
-import { extractMetadata, type Post } from '~/src/blog/metadata.ts';
+import { extractMetadata } from '~/src/blog/metadata.ts';
+import type { PostWithContent } from '~/src/blog/metadata.ts';
 
-export const getPosts = defineCachedFunction(async (): Promise<Post[]> => {
-    const dir = `${rootDir}/data/blog`;
-    const posts: Post[] = [];
+export const getPosts = defineCachedFunction(async (): Promise<PostWithContent[]> => {
+    const dir = `${rootDir}/locale/${process.env.NUXT_PUBLIC_LOCALE}/blog`;
+    const posts: PostWithContent[] = [];
 
     for (const file of await fs.readdir(dir)) {
         if (!file.endsWith('.md')) {
@@ -21,7 +22,7 @@ export const getPosts = defineCachedFunction(async (): Promise<Post[]> => {
         const slug = file.substring(0, file.length - 3);
         const metadata = extractMetadata(global.config, content);
         if (metadata !== undefined) {
-            posts.push({ slug, ...metadata });
+            posts.push({ slug, content, ...metadata });
         }
     }
 

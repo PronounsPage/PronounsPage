@@ -1,5 +1,9 @@
 locale: 'pl'
 
+style:
+    fontHeadings: ['Quicksand']
+    fontText: ['Nunito']
+
 format:
     timezone: 'Europe/Warsaw'
 

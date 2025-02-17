@@ -2,6 +2,10 @@ import type { ConfigWithEnabled } from '~/locale/config.ts';
 
 export const configWithPronouns: ConfigWithEnabled<'pronouns'> = {
     locale: 'en',
+    style: {
+        fontHeadings: ['Quicksand'],
+        fontText: ['Nunito'],
+    },
     header: true,
     pronouns: {
         enabled: true,

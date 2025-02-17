@@ -1,15 +1,6 @@
-import fs from 'fs';
-
 import { registerFont } from 'canvas';
 
-import { rootDir } from './paths.ts';
-
-const vars: Record<string, string> = {};
-
-for (const [, name, value] of fs.readFileSync(`${rootDir}/data/variables.scss`).toString('utf-8')
-    .matchAll(/^\$([^:]+): '([^']+)'(?:, '[^']+')*;$/gm)) {
-    vars[name] = value;
-}
+import type { Config } from '~/locale/config.ts';
 
 const fontSources: Record<string, string> = {
     'Baloo Bhaijaan 2': 'baloo-bhaijaan-2-v19-arabic_latin-{weight}.ttf',
@@ -23,8 +14,12 @@ const weightsValues: Record<string, string> = {
     bold: '700',
 };
 
-export const registerLocaleFont = (v: string, weights: string[] = ['regular']): string => {
-    const family = vars[v];
+export const registerLocaleFont = (
+    config: Config,
+    variable: 'fontHeadings' | 'fontText',
+    weights: string[] = ['regular'],
+): string => {
+    const family = config.style[variable][0];
     const source = fontSources[family];
     for (const weight of weights) {
         registerFont(`public/fonts/${source.replace('{weight}', weightsValues[weight] || weight)}`, { family, weight });

@@ -1,14 +1,24 @@
 import type { RouterOptions } from '@nuxt/schema';
 
+import loadConfig from '~/utils/loadConfig.ts';
+
 const routerOptions: RouterOptions = {
-    routes: (routes) => {
+    routes: async (routes) => {
         if (process.env.TEST) {
             // workaround as there is no way to retrieve the original page routes
             // which get overridden in the nuxt test environment by this router options
             global.originalRoutes = routes;
         }
-        const config = useConfig();
+        // must use loadConfig() instead of useConfig() because routes are resolved
+        // before user plugins with enforce: pre are run
+        const config = await loadConfig();
         return routes.flatMap((route) => {
+            // workaround for dynamic inclusion of nouns subroutes,
+            // as translatedPaths does not work because definePageMeta is not scanned in pages:extend hook in Nuxt 3
+            if (typeof route.name === 'string' &&
+                route.name.startsWith('nouns-') && !route.name.startsWith(`nouns-${config.locale}`)) {
+                return [];
+            }
             if (route.meta?.translatedPaths) {
                 const translatedPaths = route.meta.translatedPaths(config);
                 if (translatedPaths.length === 0) {

@@ -1,5 +1,3 @@
-import fs from 'fs';
-
 import * as Sentry from '@sentry/node';
 import type { StartSpanOptions } from '@sentry/types';
 import express from 'express';
@@ -10,7 +8,6 @@ import { useBase } from 'h3';
 import { defineExpressHandler, getH3Event } from 'h3-express';
 import memorystore from 'memorystore';
 import SQL from 'sql-template-strings';
-import SUML from 'suml';
 
 import buildLocaleList from '../src/buildLocaleList.ts';
 import { longtimeCookieSetting } from '../src/cookieSettings.ts';
@@ -43,11 +40,7 @@ import translationsRoute from './express/translations.ts';
 import userRoute from './express/user.ts';
 import { config } from './social.ts';
 
-import type { Config } from '~/locale/config.ts';
 import { closeAuditLogConnection } from '~/server/audit.ts';
-
-const localeConfig = new SUML()
-    .parse(fs.readFileSync('./data/config.suml', 'utf-8')) as Config;
 
 const MemoryStore = memorystore(session);
 
@@ -155,7 +148,7 @@ router.use(homeRoute);
 router.use(bannerRoute);
 router.use(sentryRoute);
 
-if (!localeConfig.macrolanguage?.enabled) {
+if (!global.config.macrolanguage?.enabled) {
     router.use(userRoute);
     router.use(profileRoute);
     router.use(adminRoute);

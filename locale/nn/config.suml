@@ -1,5 +1,9 @@
 locale: 'nn'
 
+style:
+    fontHeadings: ['Quicksand']
+    fontText: ['Nunito']
+
 header: true
 
 pronouns:

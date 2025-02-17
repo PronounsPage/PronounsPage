@@ -7,23 +7,21 @@ import type { MatchInfo, SearchResult, AsPlainObject, Options } from 'minisearch
 
 import type { Config } from '~/locale/config.ts';
 import { getPosts } from '~/server/blog.ts';
+import { loadCalendar, pronounLibrary, pronouns } from '~/server/data.ts';
 import { getInclusiveEntries } from '~/server/express/inclusive.ts';
 import { getNounEntries } from '~/server/express/nouns.ts';
 import { getSourcesEntries } from '~/server/express/sources.ts';
 import { getTermsEntries } from '~/server/express/terms.ts';
 import { loadSuml, loadSumlFromBase } from '~/server/loader.ts';
 import { rootDir } from '~/server/paths.ts';
-import { parsePronounGroups, parsePronouns, shortForVariant } from '~/src/buildPronoun.ts';
-import { buildCalendar } from '~/src/calendar/calendar.ts';
+import { shortForVariant } from '~/src/buildPronoun.ts';
 import { Day } from '~/src/calendar/helpers.ts';
-import { PronounLibrary } from '~/src/classes.ts';
 import forbidden from '~/src/forbidden.ts';
 import { clearLinkedText, buildImageUrl } from '~/src/helpers.ts';
 import { genders, gendersWithNumerus } from '~/src/nouns.ts';
 import parseMarkdown from '~/src/parseMarkdown.ts';
 import { normaliseQuery, type SearchDocument, validateQuery } from '~/src/search.ts';
 import { Translator } from '~/src/translator.ts';
-import { loadTsv } from '~/src/tsv.ts';
 
 const translations = loadSuml('translations');
 const baseTranslations = loadSumlFromBase('locale/_base/translations');
@@ -472,9 +470,6 @@ const kinds: SearchKind[] = [
                 return [];
             }
 
-            const pronouns = parsePronouns(config, loadTsv(`${rootDir}/data/pronouns/pronouns.tsv`));
-            const pronounGroups = parsePronounGroups(loadTsv(`${rootDir}/data/pronouns/pronounGroups.tsv`));
-            const pronounLibrary = new PronounLibrary(config, pronounGroups, pronouns);
             const documents = Object.values(pronouns).map((pronoun, id): SearchDocument => {
                 const description = Array.isArray(pronoun.description)
                     ? pronoun.description.join()
@@ -713,9 +708,8 @@ const kinds: SearchKind[] = [
 
             const documents: SearchDocument[] = [];
             for (const post of (await getPosts())) {
-                const content = await fs.readFile(`${rootDir}/data/blog/${post.slug}.md`, 'utf-8');
                 // exclude title, date and author from searchable content
-                const trimmed = content.replace(/^(.+\n+){2}/, '');
+                const trimmed = post.content.replace(/^(.+\n+){2}/, '');
                 const markdown = marked(trimmed);
                 const parsed = await parseMarkdown(markdown, translator);
                 const text = JSDOM.fragment(parsed.content ?? '').textContent;
@@ -815,9 +809,7 @@ const kinds: SearchKind[] = [
             }
             const base = config.calendar?.route;
 
-            const runtimeConfig = useRuntimeConfig();
-
-            const calendar = buildCalendar(runtimeConfig.public.baseUrl);
+            const calendar = await loadCalendar();
             const year = Day.today().year;
 
             return (calendar.getYear(year)?.events ?? [])

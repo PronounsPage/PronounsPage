@@ -25,8 +25,8 @@ import { storeToRefs } from 'pinia';
 import { defineComponent } from 'vue';
 
 import logoSvg from '../public/logo/logo.svg?raw';
-import { buildCalendar } from '../src/calendar/calendar.ts';
 import { Day } from '../src/calendar/helpers.ts';
+import { loadCalendar } from '../src/data.ts';
 import { ImmutableArray } from '../src/helpers.ts';
 import { useMainStore } from '../store/index.ts';
 
@@ -47,8 +47,7 @@ export default defineComponent({
         day: { default: () => Day.today(), type: Day },
     },
     async setup() {
-        const runtimeConfig = useRuntimeConfig();
-
+        const calendarPromise = loadCalendar();
         const { data: stats } = await useFetch<{ overall: { users: number } }>(
             '/api/admin/stats-public',
             { lazy: true },
@@ -57,7 +56,7 @@ export default defineComponent({
         return {
             stats,
             selectedDay: storeToRefs(useMainStore()).selectedDay,
-            calendar: buildCalendar(runtimeConfig.public.baseUrl),
+            calendar: await calendarPromise,
         };
     },
     data(): Data {

@@ -1,6 +1,5 @@
 // @vitest-environment nuxt
 
-import type { NuxtPage } from '@nuxt/schema';
 import { mockNuxtImport } from '@nuxt/test-utils/runtime';
 import type { SyncExpectationResult, MatcherState } from '@vitest/expect';
 import pathToRegexp from 'path-to-regexp';
@@ -90,11 +89,11 @@ function toBeValidPath(this: MatcherState, actual: string, paths: RegExp[], key:
     }
 }
 
-const { useConfigMock } = vi.hoisted(() => ({
-    useConfigMock: vi.fn().mockImplementation(() => null),
+const { loadConfigMock } = vi.hoisted(() => ({
+    loadConfigMock: vi.fn().mockImplementation(async () => null),
 }));
 
-mockNuxtImport('useConfig', () => useConfigMock);
+mockNuxtImport('loadConfig', () => loadConfigMock);
 
 const pathRegex = /\{(\/[^}]+?)(?:#[^}]+)?=[^}]+\}/g;
 
@@ -104,19 +103,7 @@ describe.each(allLocales)('translations for $code', ({ code, published }) => {
 
     beforeAll(() => {
         // for router.options.ts
-        useConfigMock.mockImplementation(() => config);
-        // for pages:extend hook in nuxt.config.ts
-        vi.doMock('../../server/loader.ts', () => {
-            return {
-                loadSuml(name: string): unknown {
-                    if (name === 'config') {
-                        return config;
-                    } else if (name === 'translations') {
-                        return translations;
-                    }
-                },
-            };
-        });
+        loadConfigMock.mockImplementation(async () => config);
     });
 
     test('match schema of base translations', () => {
@@ -130,14 +117,8 @@ describe.each(allLocales)('translations for $code', ({ code, published }) => {
         }
 
         vi.resetModules();
-        const { default: extendPages } = await import('../../hooks/pages-extend.ts');
 
-        const baseRoutes = routerOptions.routes!(global.originalRoutes) as RouteRecordRaw[];
-        const extendedRoutes: NuxtPage[] = [];
-
-        extendPages(config)(extendedRoutes);
-
-        const routes = [...baseRoutes, ...extendedRoutes];
+        const routes = await routerOptions.routes!(global.originalRoutes) as RouteRecordRaw[];
         const paths = routes.filter((route) => route.name !== 'all').map((route) => pathToRegexp(route.path));
 
         for (const key of deepListKeys(translations)) {

@@ -1,5 +1,9 @@
 locale: 'yi'
-dir: 'rtl'
+
+style:
+    dir: 'rtl'
+    fontHeadings: ['Quicksand']
+    fontText: ['Nunito']
 
 header: true
 

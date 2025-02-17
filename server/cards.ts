@@ -20,9 +20,9 @@ const s3 = new S3(awsConfig);
 
 const urlBases: Record<string, string> = {};
 
-if ((env === 'development' || process.env.ENV === 'test') && process.env.BASE_URL) {
+if ((env === 'development' || process.env.NUXT_PUBLIC_ENV === 'test') && process.env.NUXT_PUBLIC_BASE_URL) {
     for (const { code } of allLocales) {
-        urlBases[code] = `${process.env.BASE_URL}/card/@`;
+        urlBases[code] = `${process.env.NUXT_PUBLIC_BASE_URL}/card/@`;
     }
 } else {
     for (const { code, url } of allLocales) {

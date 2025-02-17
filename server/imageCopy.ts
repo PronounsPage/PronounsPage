@@ -37,7 +37,7 @@ export default async (prefix: string, url: string, ttlDays: number | null = null
             throw 'force refresh';
         }
 
-        return `${process.env.CLOUDFRONT}/${key}`;
+        return `${process.env.NUXT_PUBLIC_CLOUDFRONT}/${key}`;
     } catch {
         try {
             const originalBuffer = Buffer.from(await (await fetch(url)).arrayBuffer());
@@ -54,7 +54,7 @@ export default async (prefix: string, url: string, ttlDays: number | null = null
                 ...awsParams,
             });
 
-            return `${process.env.CLOUDFRONT}/${key}`;
+            return `${process.env.NUXT_PUBLIC_CLOUDFRONT}/${key}`;
         } catch (e) {
             return null;
         }

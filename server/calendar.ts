@@ -3,16 +3,16 @@ import './setup.ts';
 import fs from 'fs';
 
 import Pageres from 'pageres';
-import Suml from 'suml';
 
 import type { Config } from '../locale/config.ts';
-import { buildCalendar } from '../src/calendar/calendar.ts';
 
 import dbConnection from './db.ts';
 
+import { loadSuml } from '~/server/loader.ts';
+import { buildCalendar } from '~/src/calendar/calendar.ts';
+
 const __dirname = new URL('.', import.meta.url).pathname;
 
-const loadSuml = (name: string): unknown => new Suml().parse(fs.readFileSync(`${__dirname}/../data/${name}.suml`).toString());
 const config = loadSuml('config') as Config;
 
 const dir = `${__dirname}/../public/calendar`;
@@ -24,7 +24,7 @@ const shoot = async (url: string, filename: string): Promise<void> => {
         delay: 3,
         scale: 2,
     });
-    pr.source(process.env.BASE_URL + url, ['1500x300']);
+    pr.source(process.env.NUXT_PUBLIC_BASE_URL + url, ['1500x300']);
     for (const buffer of await pr.run()) {
         fs.mkdirSync(dir, { recursive: true });
         const target = `${dir}/${filename}.png`;
@@ -49,7 +49,7 @@ const dumpNameDays = async (): Promise<void> => {
     for (const { name, namedays } of names) {
         output[name] = namedays.split('|');
     }
-    fs.writeFileSync(`${__dirname}/../data/names/namedays.json`, JSON.stringify(output));
+    fs.writeFileSync(`${__dirname}/../locale/${process.env.NUXT_PUBLIC_LOCALE}/names/namedays.json`, JSON.stringify(output));
 };
 
 (async (): Promise<void> => {
@@ -60,7 +60,8 @@ const dumpNameDays = async (): Promise<void> => {
     const prevPath = `${__dirname}/../cache/calendar.json`;
     const prev = fs.existsSync(prevPath) ? JSON.parse(fs.readFileSync(prevPath, 'utf-8')) : {};
 
-    const current = buildCalendar(process.env.BASE_URL!).buildSummary();
+    const localEvents = (await import(`../locale/${config.locale}/calendar/events.ts`)).default;
+    const current = buildCalendar(localEvents, process.env.NUXT_PUBLIC_BASE_URL!).buildSummary();
     const changedYears = new Set();
     for (const day in current) {
         if (!Object.hasOwn(current, day)) {

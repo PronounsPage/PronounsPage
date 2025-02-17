@@ -48,12 +48,19 @@
 
 <script>
 import { getPronoun } from '~/src/buildPronoun.ts';
-import { pronouns } from '~/src/data.ts';
+import { loadPronouns } from '~/src/data.ts';
 import { buildDict } from '~/src/helpers.ts';
 
 export default {
     props: {
         t: { required: true },
+    },
+    async setup() {
+        const config = useConfig();
+        const pronounsList = await loadPronouns(config);
+        return {
+            pronounsList,
+        };
     },
     data() {
         const that = this;
@@ -63,7 +70,7 @@ export default {
                     if (!Object.hasOwn(that.t, name)) {
                         continue;
                     }
-                    yield [name, getPronoun(pronouns, name)];
+                    yield [name, getPronoun(this.pronounsList, name)];
                 }
             }),
         };

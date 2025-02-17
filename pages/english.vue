@@ -3,11 +3,12 @@ import { useNuxtApp } from 'nuxt/app';
 
 import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
-import EnglishTable from '~/data/pronouns/EnglishTable.vue';
 
 definePageMeta({
     translatedPaths: (config) => translatedPathByConfigModule(config.english),
 });
+
+const EnglishTable = useLocaleComponent('pronouns', 'EnglishTable');
 
 const { $translator: translator } = useNuxtApp();
 useSimpleHead({

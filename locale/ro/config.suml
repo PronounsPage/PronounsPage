@@ -1,5 +1,9 @@
 locale: 'ro'
 
+style:
+    fontHeadings: ['Quicksand']
+    fontText: ['Nunito']
+
 header: true
 
 pronouns:

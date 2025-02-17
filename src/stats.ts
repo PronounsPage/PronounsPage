@@ -58,7 +58,7 @@ export const buildChart = (rows: { id: string }[], cumulative = true): Record<st
     return cumChart;
 };
 
-const plausibleClient = new Plausible(process.env.PLAUSIBLE_API_KEY!, `${process.env.PLAUSIBLE_API_HOST}/api/v1/stats`);
+const plausibleClient = new Plausible(process.env.PLAUSIBLE_API_KEY!, `${process.env.NUXT_PUBLIC_PLAUSIBLE_API_HOST}/api/v1/stats`);
 
 interface PlausibleData {
     visitors: number;
@@ -81,7 +81,7 @@ const checkPlausible = async (url: string): Promise<PlausibleData | undefined> =
 const checkHeartbeat = async (): Promise<Record<string, { uptime: number; avgResponseTime: number }>> => {
     const heartbeat: Record<string, { uptime: number; avgResponseTime: number }> = {};
     try {
-        const payload = (await (await fetch(`${process.env.HEARTBEAT_LINK}/30d.json`)).json()).pages as
+        const payload = (await (await fetch(`${process.env.NUXT_PUBLIC_HEARTBEAT_LINK}/30d.json`)).json()).pages as
             Record<string, { uptime: number; avgResponseTime: number }>;
         for (const [page, pageStats] of Object.entries(payload)) {
             if (page.startsWith('dns-')) {

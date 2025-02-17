@@ -1,6 +1,10 @@
 locale: 'fo'
 # dir: 'rtl'
 
+style:
+    fontHeadings: ['Quicksand']
+    fontText: ['Nunito']
+
 header: true
 
 pronouns:

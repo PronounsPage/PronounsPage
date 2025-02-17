@@ -1,5 +1,9 @@
 locale: 'it'
 
+style:
+    fontHeadings: ['Quicksand']
+    fontText: ['Nunito']
+
 format:
     timezone: 'Europe/Rome'
 
