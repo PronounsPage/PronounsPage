@@ -19,8 +19,8 @@ const pronounWithoutDomain = computed(() => {
 const shortMaxLength = 36;
 
 const { data: pronounName } = useFetch(
-    `/api/remote-pronouns-name/${props.locale}/${pronounWithoutDomain.value}`,
-    { lazy: true },
+    `/api/pronouns-name/${pronounWithoutDomain.value}`,
+    { lazy: true, query: { locale: props.locale } },
 );
 
 const formattedPronounName = computed(() => {
