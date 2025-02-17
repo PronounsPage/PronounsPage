@@ -3,7 +3,9 @@ import { useNuxtApp } from 'nuxt/app';
 
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 import type { LocalDescriptionWithConfig } from '~/server/admin.ts';
+import buildLocaleList from '~/src/buildLocaleList.ts';
 import { longtimeCookieSetting } from '~/src/cookieSettings.ts';
+import { loadConfig } from '~/src/data.ts';
 import { newDate } from '~/src/helpers.ts';
 import { useMainStore } from '~/store/index.ts';
 
@@ -12,14 +14,29 @@ useSimpleHead({
     title: translator.translate('admin.header'),
 }, translator);
 
+const config = useConfig();
+
 const tokenCookie = useCookie('token', longtimeCookieSetting);
 const impersonatorCookie = useCookie('impersonator', longtimeCookieSetting);
 
-const statsAsyncData = useFetch('/api/admin/stats');
-const allLocalesAsyncData = useFetch('/api/admin/all-locales');
-await Promise.all([statsAsyncData, allLocalesAsyncData]);
-const stats = statsAsyncData.data;
-const allLocales = allLocalesAsyncData.data;
+const { data: stats } = await useFetch('/api/admin/stats');
+
+const getVisibleLocales = async (): Promise<Record<string, LocalDescriptionWithConfig>> => {
+    const locales = buildLocaleList(config.locale, true);
+    return Object.fromEntries(await Promise.all(Object.entries(locales)
+        .filter(([locale, _]) => {
+            return isGranted('panel', locale) && stats.value?.locales[locale];
+        })
+        .map(async ([locale, localeDescription]) => [
+            locale,
+            {
+                ...localeDescription,
+                config: await loadConfig(locale),
+            },
+        ])));
+};
+
+const visibleLocales = await getVisibleLocales();
 
 const store = useMainStore();
 
@@ -33,15 +50,6 @@ watch(adminNotifications, async () => {
 });
 
 const filterAttention = ref<boolean>(false);
-
-const visibleLocales = computed((): Record<string, LocalDescriptionWithConfig> | null => {
-    if (allLocales.value === null) {
-        return null;
-    }
-    return Object.fromEntries(Object.entries(allLocales.value).filter(([locale, _]) => {
-        return isGranted('panel', locale) && statsAsyncData.data.value?.locales[locale];
-    }));
-});
 
 const router = useRouter();
 const impersonate = async (email: string) => {
