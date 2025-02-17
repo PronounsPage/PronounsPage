@@ -1,5 +1,3 @@
-import assert from 'assert';
-
 import { Router } from 'express';
 import { getH3Event } from 'h3-express';
 
@@ -9,7 +7,6 @@ import { Example } from '../../src/classes.ts';
 import type { Pronoun } from '../../src/classes.ts';
 import { buildList, handleErrorAsync } from '../../src/helpers.ts';
 
-import type { LocaleDescription } from '~/locale/locales.ts';
 import {
     getLocale,
     loadConfig,
@@ -111,31 +108,6 @@ router.get('/pronouns-name/:pronoun*', handleErrorAsync(async (req, res) => {
         return res.status(404).json({ error: 'Not found' });
     }
     return res.json(usage.short.options.join(usage.short.glue));
-}));
-
-const getPronounName = defineCachedFunction(async (
-    locale: string,
-    pronoun: string,
-    locales: Record<string, LocaleDescription>,
-) => {
-    const encodedPronoun = pronoun.split('/')
-        .map((p) => encodeURIComponent(p))
-        .join('/');
-    const res = await (await fetch(`${locales[locale].url}/api/pronouns-name/${encodedPronoun}`)).json();
-    if (typeof res === 'object' && res.error) {
-        return pronoun;
-    }
-    return res;
-}, {
-    name: 'pronouns-name',
-    getKey: (locale, pronoun) => `${locale}:${pronoun}`,
-    maxAge: 24 * 60 * 60,
-});
-
-router.get('/remote-pronouns-name/:locale/:pronoun*', handleErrorAsync(async (req, res) => {
-    assert(Object.hasOwn(req.locales, req.params.locale));
-    const pronoun = req.params.pronoun + req.params[0];
-    return res.json(await getPronounName(req.params.locale, pronoun, req.locales));
 }));
 
 export default router;
