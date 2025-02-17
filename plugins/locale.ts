@@ -1,3 +1,5 @@
+import { DateTime, Settings } from 'luxon';
+
 import baseTranslations from '~/locale/_base/translations.suml';
 import type { Translations } from '~/locale/translations.ts';
 import buildLocaleList from '~/src/buildLocaleList.ts';
@@ -59,6 +61,13 @@ export default defineNuxtPlugin({
                 }
             }
         });
+
+        try {
+            Settings.defaultLocale = config.intlLocale || config.locale;
+            DateTime.now().toFormat('y-MM-dd HH:mm'); // test if locale is supported by luxon
+        } catch {
+            Settings.defaultLocale = 'en';
+        }
 
         return {
             provide: {

@@ -1,4 +1,4 @@
-import { DateTime, Settings } from 'luxon';
+import { DateTime } from 'luxon';
 import { defineNuxtPlugin, useCookie, useRouter } from 'nuxt/app';
 import type { Pinia } from 'pinia';
 import { decodeTime } from 'ulid';
@@ -128,13 +128,6 @@ export default defineNuxtPlugin((nuxtApp) => {
             document.body.appendChild(link);
         });
     };
-
-    try {
-        Settings.defaultLocale = config.intlLocale || config.locale;
-        DateTime.now().toFormat('y-MM-dd HH:mm'); // test if locale is supported by luxon
-    } catch {
-        Settings.defaultLocale = 'en';
-    }
 
     const datetime = (timestamp: number): string => {
         const dt = DateTime.fromSeconds(timestamp);
