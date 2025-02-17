@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { getH3Event } from 'h3-express';
 import speakeasy from 'speakeasy';
 
 import { longtimeCookieSetting } from '../../src/cookieSettings.ts';
@@ -17,6 +18,8 @@ import {
     saveLoginAttempts,
 } from './user.ts';
 import type { UserRow } from './user.ts';
+
+import { getLocale, loadTranslator } from '~/server/data.ts';
 
 export type UserMfa<T> = T & {
     mfa: boolean;
@@ -53,9 +56,12 @@ router.get('/mfa/get-url', handleErrorAsync(async (req, res) => {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
+    const locale = getLocale(getH3Event(req));
+    const translator = await loadTranslator(locale);
+
     const secret = speakeasy.generateSecret({
         length: 16,
-        name: global.translations.title,
+        name: translator.translate('title'),
     });
 
     return res.json(secret);

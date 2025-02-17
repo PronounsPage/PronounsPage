@@ -7,9 +7,12 @@ import type StreamTransport from 'nodemailer/lib/stream-transport/index.d.ts';
 
 import type { Translations } from '../locale/translations.ts';
 
+import dotenv from './dotenv.ts';
 import { env } from './env.ts';
 import { loadSuml, loadSumlFromBase } from './loader.ts';
 import { rootDir } from './paths.ts';
+
+dotenv();
 
 const color = '#C71585';
 const logo = fs.readFileSync(`${rootDir}/public/logo/logo-primary.svg`).toString('utf-8');
