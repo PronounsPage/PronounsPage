@@ -24,6 +24,10 @@ const setDefault = async <K, V>(map: Map<K, V>, key: K, supplier: () => Promise<
 };
 
 export const getLocale = (event: H3Event): string => {
+    const query = getQuery(event);
+    if (typeof query.locale === 'string') {
+        return query.locale;
+    }
     const runtimeConfig = useRuntimeConfig(event);
     return runtimeConfig.public.locale;
 };
