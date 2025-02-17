@@ -1,15 +1,18 @@
 import { Router } from 'express';
 import type { Request } from 'express';
+import { getH3Event } from 'h3-express';
 import Papa from 'papaparse';
 import sha1 from 'sha1';
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
-import type { Aggregate } from '../../locale/config.ts';
 import { groupBy, handleErrorAsync } from '../../src/helpers.ts';
 import { intersection, difference } from '../../src/sets.ts';
 import { buildChart } from '../../src/stats.ts';
 import { auditLog } from '../audit.ts';
+
+import type { Aggregate, Config } from '~/locale/config.ts';
+import { getLocale, loadConfig } from '~/server/data.ts';
 
 interface CensusRow {
     id: string;
@@ -40,12 +43,12 @@ const buildFingerprint = (req: Request): string => sha1(`
     ${req.headers['accept-language']}
 `);
 
-const hasFinished = async (req: Request): Promise<boolean> => {
+const hasFinished = async (req: Request, config: Config): Promise<boolean> => {
     if (req.user) {
         const byUser = await req.db.get(SQL`
             SELECT * FROM census_deduplication
-            WHERE locale = ${global.config.locale}
-            AND edition = ${global.config.census.edition}
+            WHERE locale = ${config.locale}
+            AND edition = ${config.census.edition}
             AND userId = ${req.user.id}
         `);
         return !!byUser;
@@ -54,24 +57,24 @@ const hasFinished = async (req: Request): Promise<boolean> => {
     const fingerprint = buildFingerprint(req);
     const byFingerprint = await req.db.get(SQL`
         SELECT * FROM census_deduplication
-        WHERE locale = ${global.config.locale}
-        AND edition = ${global.config.census.edition}
+        WHERE locale = ${config.locale}
+        AND edition = ${config.census.edition}
         AND fingerprint = ${fingerprint}
         AND userId IS NULL
     `);
     return !!byFingerprint;
 };
 
-const isRelevant = (answers: Record<string, string>): boolean => {
-    return global.config.census.relevant!.includes(answers['0']);
+const isRelevant = (config: Config, answers: Record<string, string>): boolean => {
+    return config.census.relevant!.includes(answers['0']);
 };
 
-const isTroll = (answers: Record<string, string>, writins: Record<string, string>): boolean | null => {
+const isTroll = (config: Config, answers: Record<string, string>, writins: Record<string, string>): boolean | null => {
     if (Object.values(writins).filter((x) => !!x).length) {
         return null; // unknown, send to moderation
     }
 
-    const hasAnswersToTextAnswers = global.config.census.questions!.some((question, index) => {
+    const hasAnswersToTextAnswers = config.census.questions!.some((question, index) => {
         return question.type === 'textarea' && answers[index.toString()];
     });
     if (hasAnswersToTextAnswers) {
@@ -97,28 +100,33 @@ const boolToInt = (value: unknown): number | null => {
 const router = Router();
 
 router.get('/census/finished', handleErrorAsync(async (req, res) => {
-    return res.json(await hasFinished(req));
+    const locale = getLocale(getH3Event(req));
+    const config = await loadConfig(locale);
+    return res.json(await hasFinished(req, config));
 }));
 
 router.post('/census/submit', handleErrorAsync(async (req, res) => {
+    const locale = getLocale(getH3Event(req));
+    const config = await loadConfig(locale);
+
     const answers = JSON.parse(req.body.answers);
     const writins = JSON.parse(req.body.writins);
 
     const id = ulid();
     await req.db.get(SQL`INSERT INTO census (id, locale, edition, answers, writins, suspicious, relevant, troll) VALUES (
         ${id},
-        ${global.config.locale},
-        ${global.config.census.edition},
+        ${config.locale},
+        ${config.census.edition},
         ${req.body.answers},
         ${req.body.writins},
-        ${await hasFinished(req)},
-        ${boolToInt(isRelevant(answers))},
-        ${boolToInt(isTroll(answers, writins))}
+        ${await hasFinished(req, config)},
+        ${boolToInt(isRelevant(config, answers))},
+        ${boolToInt(isTroll(config, answers, writins))}
     )`);
 
     await req.db.get(SQL`INSERT INTO census_deduplication (locale, edition, userId, fingerprint) VALUES (
-        ${global.config.locale},
-        ${global.config.census.edition},
+        ${config.locale},
+        ${config.census.edition},
         ${req.user ? req.user.id : null},
         ${buildFingerprint(req)}
     )`);
@@ -154,38 +162,41 @@ router.get('/census/count', handleErrorAsync(async (req, res) => {
         });
     }
 
+    const locale = getLocale(getH3Event(req));
+    const config = await loadConfig(locale);
+
     // duplication reason: https://github.com/felixfbecker/node-sql-template-strings/issues/71
 
     return res.json({
         all: (await req.db.get<Count>(SQL`
             SELECT COUNT(*) as c FROM census
-            WHERE locale = ${global.config.locale}
-              AND edition = ${global.config.census.edition}
+            WHERE locale = ${config.locale}
+              AND edition = ${config.census.edition}
         `))!.c,
         nonbinary: (await req.db.get<Count>(SQL`
             SELECT COUNT(*) as c FROM census
-            WHERE locale = ${global.config.locale}
-              AND edition = ${global.config.census.edition}
+            WHERE locale = ${config.locale}
+              AND edition = ${config.census.edition}
               AND relevant = 1
         `))!.c,
         usable: (await req.db.get<Count>(SQL`
             SELECT COUNT(*) as c FROM census
-            WHERE locale = ${global.config.locale}
-              AND edition = ${global.config.census.edition}
+            WHERE locale = ${config.locale}
+              AND edition = ${config.census.edition}
               AND relevant = 1
               AND troll = 0
         `))!.c,
         awaiting: (await req.db.get<Count>(SQL`
             SELECT COUNT(*) as c FROM census
-            WHERE locale = ${global.config.locale}
-              AND edition = ${global.config.census.edition}
+            WHERE locale = ${config.locale}
+              AND edition = ${config.census.edition}
               AND troll IS NULL
         `))!.c,
         graphs: Object.fromEntries(Object.entries(groupBy(
             await req.db.all<Pick<CensusRow, 'edition' | 'id'>>(SQL`
                         SELECT edition, id
                         FROM census
-                        WHERE locale = ${global.config.locale}
+                        WHERE locale = ${config.locale}
                               AND relevant = 1
                               AND troll = 0
                     `),
@@ -216,11 +227,14 @@ router.get('/census/export', handleErrorAsync(async (req, res) => {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
+    const locale = getLocale(getH3Event(req));
+    const config = await loadConfig(locale);
+
     const report = [];
     for (const { answers: answersRaw, writins: writinsRaw } of await req.db.all<Pick<CensusRow, 'answers' | 'writins'>>(SQL`
         SELECT answers, writins FROM census
-        WHERE locale = ${global.config.locale}
-          AND edition = ${global.config.census.edition}
+        WHERE locale = ${config.locale}
+          AND edition = ${config.census.edition}
           AND suspicious = 0
           AND troll = 0
           AND relevant = 1
@@ -230,7 +244,7 @@ router.get('/census/export', handleErrorAsync(async (req, res) => {
 
         const answer: Record<string, number | string> = {};
         let i = 0;
-        for (const question of global.config.census.questions!) {
+        for (const question of config.census.questions!) {
             if (question.type === 'checkbox') {
                 const answerForAggregate: Set<string> = new Set();
                 for (const [option, _comment] of question.options) {
@@ -266,10 +280,13 @@ router.get('/census/moderation/queue', handleErrorAsync(async (req, res) => {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
+    const locale = getLocale(getH3Event(req));
+    const config = await loadConfig(locale);
+
     const queue = await req.db.all(SQL`
         SELECT id, answers, writins FROM census
-        WHERE locale = ${global.config.locale}
-          AND edition = ${global.config.census.edition}
+        WHERE locale = ${config.locale}
+          AND edition = ${config.census.edition}
           AND troll IS NULL
         ORDER BY RANDOM()
     `);

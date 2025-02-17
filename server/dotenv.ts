@@ -10,7 +10,13 @@ import { env } from './env.ts';
 import { loadSuml } from './loader.ts';
 import { rootDir } from './paths.ts';
 
+let loaded = false;
+
 export default () => {
+    if (loaded) {
+        return;
+    }
+
     dotenv.config({ path: `${rootDir}/.env` });
     if (process.env.__INCLUDE) {
         dotenv.config({ path: `${rootDir}/${process.env.__INCLUDE}` });
@@ -45,4 +51,5 @@ export default () => {
         }
     });
     process.env.NUXT_PUBLIC_ALL_LOCALES_URLS = JSON.stringify(allLocalesUrls);
+    loaded = true;
 };

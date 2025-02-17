@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import type { Request } from 'express';
+import { getH3Event } from 'h3-express';
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
@@ -7,6 +8,8 @@ import { handleErrorAsync, sortClearedLinkedText, clearKey } from '../../src/hel
 import type { User } from '../../src/user.ts';
 import { auditLog } from '../audit.ts';
 import type { Database } from '../db.ts';
+
+import { getLocale } from '~/server/data.ts';
 
 interface TermDb {
     id: string;
@@ -44,13 +47,13 @@ const approve = async (db: Database, id: string) => {
     await invalidateCache('search', 'term');
 };
 
-const linkOtherVersions = async (db: Database, isGranted: Request['isGranted'], terms: TermWithUsername[]) => {
+const linkOtherVersions = async (db: Database, isGranted: Request['isGranted'], locale: string, terms: TermWithUsername[]) => {
     const keys = new Set(terms.filter((s) => !!s && s.key).map((s) => `'${clearKey(s.key)}'`));
 
     const otherVersions = await db.all<TermWithUsername & { key: string }>(SQL`
         SELECT t.*, u.username AS author FROM terms t
         LEFT JOIN users u ON t.author_id = u.id
-        WHERE t.locale != ${global.config.locale}
+        WHERE t.locale != ${locale}
         AND t.deleted = 0
         AND t.approved >= ${isGranted('terms') ? 0 : 1}
         AND t.key IN (`.append([...keys].join(',')).append(SQL`)
@@ -72,38 +75,47 @@ const linkOtherVersions = async (db: Database, isGranted: Request['isGranted'], 
 
 const router = Router();
 
-export const getTermsEntries = defineCachedFunction(async (db: Database, isGranted: Request['isGranted']) => {
+export const getTermsEntries = defineCachedFunction(async (
+    db: Database,
+    isGranted: Request['isGranted'],
+    locale: string,
+) => {
     return await linkOtherVersions(
         db,
         isGranted,
+        locale,
         sortClearedLinkedText(await db.all<TermWithUsername>(SQL`
                 SELECT i.*, u.username AS author FROM terms i
                 LEFT JOIN users u ON i.author_id = u.id
-                WHERE i.locale = ${global.config.locale}
+                WHERE i.locale = ${locale}
                 AND i.approved >= ${isGranted('terms') ? 0 : 1}
                 AND i.deleted = 0
             `), 'term'),
     );
 }, {
     name: 'terms',
-    getKey: () => 'default',
+    getKey: (db, isGranted, locale) => locale,
     shouldBypassCache: (db, isGranted) => isGranted('terms'),
     maxAge: 24 * 60 * 60,
 });
 
 router.get('/terms', handleErrorAsync(async (req, res) => {
-    return res.json(await getTermsEntries(req.db, req.isGranted));
+    const locale = getLocale(getH3Event(req));
+    return res.json(await getTermsEntries(req.db, req.isGranted, locale));
 }));
 
 router.get('/terms/search/:term', handleErrorAsync(async (req, res) => {
+    const locale = getLocale(getH3Event(req));
+
     const term = `%${req.params.term}%`;
     return res.json(await linkOtherVersions(
         req.db,
         req.isGranted,
+        locale,
         sortClearedLinkedText(await req.db.all<TermWithUsername>(SQL`
                 SELECT i.*, u.username AS author FROM terms i
                 LEFT JOIN users u ON i.author_id = u.id
-                WHERE i.locale = ${global.config.locale}
+                WHERE i.locale = ${locale}
                 AND i.approved >= ${req.isGranted('terms') ? 0 : 1}
                 AND i.deleted = 0
                 AND (i.term like ${term} OR i.original like ${term})
@@ -116,13 +128,15 @@ router.post('/terms/submit', handleErrorAsync(async (req, res) => {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
+    const locale = getLocale(getH3Event(req));
+
     const id = ulid();
     await req.db.get(SQL`
         INSERT INTO terms (id, term, original, key, definition, approved, base_id, locale, author_id, category, flags, images)
         VALUES (
             ${id},
             ${req.body.term.join('|')}, ${req.body.original.join('|')}, ${clearKey(req.body.key)}, ${req.body.definition},
-            0, ${req.body.base}, ${global.config.locale}, ${req.user ? req.user.id : null},
+            0, ${req.body.base}, ${locale}, ${req.user ? req.user.id : null},
             ${req.body.categories.join(',')}, ${JSON.stringify(req.body.flags)}, ${req.body.images ? req.body.images.join(',') : null}
         )
     `);

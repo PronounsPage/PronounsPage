@@ -1,11 +1,14 @@
 import { Router } from 'express';
 import type { Request } from 'express';
+import { getH3Event } from 'h3-express';
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
 import { clearKey, handleErrorAsync } from '../../src/helpers.ts';
 import { auditLog } from '../audit.ts';
 import type { Database } from '../db.ts';
+
+import { getLocale } from '~/server/data.ts';
 
 export interface SourceRow {
     id: string;
@@ -50,13 +53,18 @@ const keyGetMain = (key: string): string => {
     return key.split('/')[0];
 };
 
-const linkOtherVersions = async (db: Database, isGranted: Request['isGranted'], sources: SourceRow[]) => {
+const linkOtherVersions = async (
+    db: Database,
+    isGranted: Request['isGranted'],
+    locale: string,
+    sources: SourceRow[],
+) => {
     const keys = new Set(sources.filter((s) => !!s && s.key).map((s) => keyGetMain(clearKey(s.key)!)));
 
     let sql = SQL`
         SELECT s.*, u.username AS submitter FROM sources s
         LEFT JOIN users u ON s.submitter_id = u.id
-        WHERE s.locale != ${global.config.locale}
+        WHERE s.locale != ${locale}
         AND s.deleted = 0
         AND s.approved >= ${isGranted('sources') ? 0 : 1}
         AND (`;
@@ -87,29 +95,33 @@ const router = Router();
 export const getSourcesEntries = defineCachedFunction(async (
     db: Database,
     isGranted: Request['isGranted'],
+    locale: string,
     pronounsFilter: string | undefined,
 ) => {
     const sql = SQL`
         SELECT s.*, u.username AS submitter FROM sources s
         LEFT JOIN users u ON s.submitter_id = u.id
-        WHERE s.locale = ${global.config.locale}
+        WHERE s.locale = ${locale}
         AND s.deleted = 0
         AND s.approved >= ${isGranted('sources') ? 0 : 1}
     `;
     if (pronounsFilter) {
         sql.append(SQL`AND s.pronouns LIKE ${`%${pronounsFilter}%`}`);
     }
-    return await linkOtherVersions(db, isGranted, await db.all(sql));
+    return await linkOtherVersions(db, isGranted, locale, await db.all(sql));
 }, {
     name: 'sources',
-    getKey: (db, isGranted, pronounsFilter) => pronounsFilter ? `pronouns:${pronounsFilter}` : 'default',
+    getKey: (db, isGranted, locale, pronounsFilter) => {
+        return pronounsFilter ? `${locale}:pronouns:${pronounsFilter}` : `${locale}:default`;
+    },
     shouldBypassCache: (db, isGranted) => isGranted('sources'),
     maxAge: 24 * 60 * 60,
 });
 
 router.get('/sources', handleErrorAsync(async (req, res) => {
+    const locale = getLocale(getH3Event(req));
     const pronounsFilter = req.query.pronoun as string | undefined;
-    return res.json(await getSourcesEntries(req.db, req.isGranted, pronounsFilter));
+    return res.json(await getSourcesEntries(req.db, req.isGranted, locale, pronounsFilter));
 }));
 
 router.post('/sources/submit', handleErrorAsync(async (req, res) => {
@@ -117,11 +129,13 @@ router.post('/sources/submit', handleErrorAsync(async (req, res) => {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
+    const locale = getLocale(getH3Event(req));
+
     const id = ulid();
     await req.db.get(SQL`
         INSERT INTO sources (id, locale, pronouns, type, author, title, extra, year, fragments, comment, link, key, images, spoiler, submitter_id, base_id)
         VALUES (
-            ${id}, ${global.config.locale}, ${req.body.pronouns.join(';')},
+            ${id}, ${locale}, ${req.body.pronouns.join(';')},
             ${req.body.type}, ${req.body.author}, ${req.body.title}, ${req.body.extra}, ${req.body.year},
             ${req.body.fragments.join('@').replace(/\n/g, '|')}, ${req.body.comment}, ${req.body.link},
             ${clearKey(req.body.key)}, ${req.body.images ? req.body.images.join(',') : null}, ${req.body.spoiler ? 1 : 0},
@@ -199,10 +213,12 @@ router.get('/sources/keys', handleErrorAsync(async (req, res) => {
 }));
 
 router.get('/sources/:id', handleErrorAsync(async (req, res) => {
-    return res.json(await linkOtherVersions(req.db, req.isGranted, await req.db.all(SQL`
+    const locale = getLocale(getH3Event(req));
+
+    return res.json(await linkOtherVersions(req.db, req.isGranted, locale, await req.db.all(SQL`
         SELECT s.*, u.username AS submitter FROM sources s
         LEFT JOIN users u ON s.submitter_id = u.id
-        WHERE s.locale = ${global.config.locale}
+        WHERE s.locale = ${locale}
         AND s.deleted = 0
         AND s.approved >= ${req.isGranted('sources') ? 0 : 1}
         AND s.id = ${req.params.id}

@@ -15,6 +15,8 @@ import { auditLog } from '../audit.ts';
 import { awsConfig, awsParams } from '../aws.ts';
 import { rootDir } from '../paths.ts';
 
+import { getLocale } from '~/server/data.ts';
+
 const sizes = {
     big: [1200, false],
     flag: [256, false],
@@ -114,15 +116,17 @@ router.post('/images/upload', handleErrorAsync(async (req, res) => {
 }));
 
 router.get('/download/:filename*', handleErrorAsync(async (req, res) => {
+    const locale = getLocale(getH3Event(req));
+
     const filename = req.params.filename + req.params[0];
 
-    const filepath = `${rootDir}/locale/${global.config.locale}/files/${filename}`;
+    const filepath = `${rootDir}/locale/${locale}/files/${filename}`;
 
     if (!fs.existsSync(filepath)) {
         return res.status(404).json({ error: 'Not found' });
     }
 
-    await req.db.get(SQL`INSERT INTO downloads (id, locale, filename) VALUES (${ulid()}, ${global.config.locale}, ${filename});`);
+    await req.db.get(SQL`INSERT INTO downloads (id, locale, filename) VALUES (${ulid()}, ${locale}, ${filename});`);
 
     return res.download(path.resolve(filepath));
 }));
@@ -132,10 +136,12 @@ router.get('/downloads', handleErrorAsync(async (req, res) => {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
+    const locale = getLocale(getH3Event(req));
+
     const stats: Record<string, number> = {};
 
     const downloads = await req.db.all<{ filename: string; c: number }>(SQL`
-        SELECT filename, count(*) as c FROM downloads WHERE locale = ${global.config.locale} GROUP BY filename;
+        SELECT filename, count(*) as c FROM downloads WHERE locale = ${locale} GROUP BY filename;
     `);
     for (const { filename, c } of downloads) {
         stats[filename] = c;

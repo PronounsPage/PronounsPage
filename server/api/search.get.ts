@@ -7,12 +7,11 @@ import type { MatchInfo, SearchResult, AsPlainObject, Options } from 'minisearch
 
 import type { Config } from '~/locale/config.ts';
 import { getPosts } from '~/server/blog.ts';
-import { loadCalendar, pronounLibrary, pronouns } from '~/server/data.ts';
+import { getLocale, loadCalendar, loadConfig, loadPronounLibrary, loadTranslator } from '~/server/data.ts';
 import { getInclusiveEntries } from '~/server/express/inclusive.ts';
 import { getNounEntries } from '~/server/express/nouns.ts';
 import { getSourcesEntries } from '~/server/express/sources.ts';
 import { getTermsEntries } from '~/server/express/terms.ts';
-import { loadSuml, loadSumlFromBase } from '~/server/loader.ts';
 import { rootDir } from '~/server/paths.ts';
 import { shortForVariant } from '~/src/buildPronoun.ts';
 import { Day } from '~/src/calendar/helpers.ts';
@@ -21,12 +20,6 @@ import { clearLinkedText, buildImageUrl } from '~/src/helpers.ts';
 import { genders, gendersWithNumerus } from '~/src/nouns.ts';
 import parseMarkdown from '~/src/parseMarkdown.ts';
 import { normaliseQuery, type SearchDocument, validateQuery } from '~/src/search.ts';
-import { Translator } from '~/src/translator.ts';
-
-const translations = loadSuml('translations');
-const baseTranslations = loadSumlFromBase('locale/_base/translations');
-
-const translator = new Translator(translations, baseTranslations, global.config);
 
 interface SearchKind {
     kind: SearchDocument['kind'];
@@ -56,7 +49,7 @@ const getSearchDocumentsAndIndex = defineCachedFunction(async (
     return { documents, index };
 }, {
     name: 'search',
-    getKey: (kind) => kind.kind,
+    getKey: (kind, config) => `${config.locale}:${kind.kind}`,
     maxAge: 24 * 60 * 60,
 });
 
@@ -149,6 +142,8 @@ const kinds: SearchKind[] = [
         },
         async getDocuments(config: Config): Promise<SearchDocument[]> {
             // remember to modify ~/components/Header.vue too
+
+            const translator = await loadTranslator(config.locale);
 
             const documents: SearchDocument[] = [];
             const addDocument = ({ url, title, content }: { url: string; title: string; content?: string }) => {
@@ -470,7 +465,10 @@ const kinds: SearchKind[] = [
                 return [];
             }
 
-            const documents = Object.values(pronouns).map((pronoun, id): SearchDocument => {
+            const [translator, pronounLibrary] =
+                await Promise.all([loadTranslator(config.locale), loadPronounLibrary(config.locale)]);
+
+            const documents = Object.values(pronounLibrary.pronouns).map((pronoun, id): SearchDocument => {
                 const description = Array.isArray(pronoun.description)
                     ? pronoun.description.join()
                     : pronoun.description;
@@ -586,7 +584,7 @@ const kinds: SearchKind[] = [
             const base = encodeURIComponent(config.nouns.route);
 
             const db = useDatabase();
-            const nouns = await getNounEntries(db, () => false);
+            const nouns = await getNounEntries(db, () => false, config.locale);
             return nouns.map((noun, id): SearchDocument => {
                 const firstWords = genders
                     .filter((gender) => noun[gender])
@@ -616,7 +614,7 @@ const kinds: SearchKind[] = [
             const base = encodeURIComponent(config.sources.route);
 
             const db = useDatabase();
-            const sources = await getSourcesEntries(db, () => false, undefined);
+            const sources = await getSourcesEntries(db, () => false, config.locale, undefined);
             return sources.map((source, id): SearchDocument => {
                 let title = '';
                 if (source.author) {
@@ -687,6 +685,7 @@ const kinds: SearchKind[] = [
                 return [];
             }
 
+            const translator = await loadTranslator(config.locale);
             const faqs = translator.get<Record<string, { question: string; answer: string[] }>>('faq.questions');
             return Object.entries(faqs).map(([key, { question, answer }], id) => {
                 return {
@@ -706,8 +705,9 @@ const kinds: SearchKind[] = [
                 return [];
             }
 
+            const translator = await loadTranslator(config.locale);
             const documents: SearchDocument[] = [];
-            for (const post of (await getPosts())) {
+            for (const post of (await getPosts(config))) {
                 // exclude title, date and author from searchable content
                 const trimmed = post.content.replace(/^(.+\n+){2}/, '');
                 const markdown = marked(trimmed);
@@ -741,7 +741,7 @@ const kinds: SearchKind[] = [
             const base = encodeURIComponent(config.terminology.route);
 
             const db = useDatabase();
-            const terms = await getTermsEntries(db, () => false);
+            const terms = await getTermsEntries(db, () => false, config.locale);
             return terms.map((term, id): SearchDocument => {
                 const title = term.term.replaceAll('|', ', ');
 
@@ -778,9 +778,10 @@ const kinds: SearchKind[] = [
             }
 
             const base = encodeURIComponent(config.inclusive.route);
+            const translator = await loadTranslator(config.locale);
 
             const db = useDatabase();
-            const inclusiveEntries = await getInclusiveEntries(db, () => false);
+            const inclusiveEntries = await getInclusiveEntries(db, () => false, config.locale);
             return inclusiveEntries.map((inclusiveEntry, id): SearchDocument => {
                 const insteadOf = inclusiveEntry.insteadOf.split('|');
                 const say = inclusiveEntry.say?.split('|') ?? [];
@@ -809,7 +810,8 @@ const kinds: SearchKind[] = [
             }
             const base = config.calendar?.route;
 
-            const calendar = await loadCalendar();
+            const [translator, calendar] =
+                await Promise.all([loadTranslator(config.locale), loadCalendar(config.locale)]);
             const year = Day.today().year;
 
             return (calendar.getYear(year)?.events ?? [])
@@ -864,7 +866,8 @@ export default defineEventHandler(async (event) => {
         });
     }
 
-    const indices = await loadIndices(kinds, global.config);
+    const config = await loadConfig(getLocale(event));
+    const indices = await loadIndices(kinds, config);
     return searchIndices(indices, normalisedQuery)
         .slice(0, SEARCH_LIMIT)
         .map((result) => transformResult(indices, result));

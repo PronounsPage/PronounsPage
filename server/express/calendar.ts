@@ -1,6 +1,7 @@
 import * as Sentry from '@sentry/node';
 import { Router } from 'express';
 import type { Response } from 'express';
+import { getH3Event } from 'h3-express';
 import { createEvents } from 'ics';
 import SQL from 'sql-template-strings';
 
@@ -9,12 +10,12 @@ import type { Translations } from '../../locale/translations.ts';
 import { Calendar, Day } from '../../src/calendar/helpers.ts';
 import type { Event } from '../../src/calendar/helpers.ts';
 import { handleErrorAsync, clearLinkedText } from '../../src/helpers.ts';
-import { config } from '../globals.ts';
 import { loadSuml, loadSumlFromBase } from '../loader.ts';
 
 import { normalise } from './user.ts';
 
-import { loadCalendar } from '~/server/data.ts';
+import type { Config } from '~/locale/config.ts';
+import { getLocale, loadCalendar, loadConfig } from '~/server/data.ts';
 
 // TODO caching? // import { caches } from "../../src/cache";
 
@@ -78,8 +79,8 @@ const buildMessage = (events: string[], locale: LocaleDescription, day: Day, lin
     return message;
 };
 
-const eventsSummary = async (day: Day, locale: LocaleDescription) => {
-    const calendar = await loadCalendar();
+const eventsSummary = async (config: Config, day: Day, locale: LocaleDescription) => {
+    const calendar = await loadCalendar(config.locale);
     const eventsRaw = calendar.getCurrentYear()!.eventsByDate[day.toString()];
 
     const link = `${locale.url}/${encodeURIComponent(config.calendar!.route!)}/${day}`;
@@ -126,23 +127,27 @@ interface ProfileRaw {
 const router = Router();
 
 router.get('/calendar/today', handleErrorAsync(async (req, res) => {
+    const locale = getLocale(getH3Event(req));
+    const config = await loadConfig(locale);
     return res.json(await eventsSummary(
+        config,
         Day.today(),
-        req.locales[config.locale],
+        req.locales[locale],
     ));
 }));
 
 router.get('/calendar/:year-:month-:day', handleErrorAsync(async (req, res) => {
+    const locale = getLocale(getH3Event(req));
+    const config = await loadConfig(locale);
     return res.json(await eventsSummary(
+        config,
         new Day(parseInt(req.params.year), parseInt(req.params.month), parseInt(req.params.day)),
-        req.locales[config.locale],
+        req.locales[locale],
     ));
 }));
 
-const routeBase = `/queer-calendar-${config.locale}`;
-
-router.get(`${routeBase}.ics`, handleErrorAsync(async (req, res) => {
-    const calendar = await loadCalendar();
+router.get(`/queer-calendar-:locale.ics`, handleErrorAsync(async (req, res) => {
+    const calendar = await loadCalendar(req.params.locale);
     const events: Record<number, Event[]> = {};
     for (const year of calendar.getAllYears()) {
         events[year.year] = year.events;
@@ -151,13 +156,13 @@ router.get(`${routeBase}.ics`, handleErrorAsync(async (req, res) => {
     renderEvents(events, res, req.query.only_first_days !== undefined);
 }));
 
-router.get(generateURIEncodedPathAlternative(`${routeBase}-@:username.ics`), handleErrorAsync(async (req, res) => {
-    const calendar = await loadCalendar();
+router.get(generateURIEncodedPathAlternative(`/queer-calendar-:locale-@:username.ics`), handleErrorAsync(async (req, res) => {
+    const calendar = await loadCalendar(req.params.locale);
     const profiles = await req.db.all<Pick<ProfileRaw, 'events' | 'customEvents'>>(SQL`
         SELECT events, customEvents FROM profiles p
         LEFT JOIN users u ON p.userId = u.id
         WHERE u.usernameNorm = ${normalise(req.params.username)}
-          AND p.locale = ${config.locale}
+          AND p.locale = ${req.params.locale}
     `);
 
     if (!profiles.length) {
@@ -177,8 +182,8 @@ router.get(generateURIEncodedPathAlternative(`${routeBase}-@:username.ics`), han
     renderEvents(groupedEvents, res, req.query.only_first_days !== undefined, ` (@${req.params.username})`);
 }));
 
-router.get(`${routeBase}-:year-:uuid.ics`, handleErrorAsync(async (req, res) => {
-    const calendar = await loadCalendar();
+router.get(`/queer-calendar-:locale-:year-:uuid.ics`, handleErrorAsync(async (req, res) => {
+    const calendar = await loadCalendar(req.params.locale);
     const year = calendar.getYear(parseInt(req.params.year));
     if (!year) {
         return res.status(404).json({ error: 'Not found' });
@@ -187,8 +192,8 @@ router.get(`${routeBase}-:year-:uuid.ics`, handleErrorAsync(async (req, res) => 
     renderEvents({ [year.year]: [year.eventsByUuid[req.params.uuid]] }, res);
 }));
 
-router.get(`${routeBase}-:year.ics`, handleErrorAsync(async (req, res) => {
-    const calendar = await loadCalendar();
+router.get(`/queer-calendar-:locale-:year.ics`, handleErrorAsync(async (req, res) => {
+    const calendar = await loadCalendar(req.params.locale);
     const year = calendar.getYear(parseInt(req.params.year));
     if (!year) {
         return res.status(404).json({ error: 'Not found' });

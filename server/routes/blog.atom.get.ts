@@ -1,23 +1,16 @@
 import { Feed } from 'feed';
 import marked from 'marked';
 
-import type { Translations } from '~/locale/translations.ts';
 import { getPosts } from '~/server/blog.ts';
-import { loadSuml, loadSumlFromBase } from '~/server/loader.ts';
+import { getLocale, loadConfig, loadTranslator } from '~/server/data.ts';
 import parseMarkdown from '~/src/parseMarkdown.ts';
-import { Translator } from '~/src/translator.ts';
 
-const config = global.config;
-
-const translations = loadSuml('translations') as Translations;
-const baseTranslations = loadSumlFromBase('locale/_base/translations') as Translations;
-
-const translator = new Translator(translations, baseTranslations, config);
-
-export default defineCachedEventHandler(async () => {
+export default defineCachedEventHandler(async (event) => {
     const runtimeConfig = useRuntimeConfig();
+    const locale = getLocale(event);
+    const [config, translator] = await Promise.all([loadConfig(locale), loadTranslator(locale)]);
 
-    const posts = await getPosts();
+    const posts = await getPosts(config);
 
     const feed = new Feed({
         title: `${translator.translate('title')} • ${translator.translate('links.blog')}`,
@@ -56,5 +49,6 @@ export default defineCachedEventHandler(async () => {
         },
     });
 }, {
+    // TODO key
     maxAge: Infinity,
 });
