@@ -1,6 +1,5 @@
 // @vitest-environment nuxt
 
-import { mockNuxtImport } from '@nuxt/test-utils/runtime';
 import type { SyncExpectationResult, MatcherState } from '@vitest/expect';
 import pathToRegexp from 'path-to-regexp';
 import { beforeAll, describe, expect, test, vi } from 'vitest';
@@ -11,6 +10,7 @@ import type { Config } from '~/locale/config.ts';
 import allLocales from '~/locale/locales.ts';
 import type { Translations } from '~/locale/translations.ts';
 import { loadSumlFromBase } from '~/server/loader.ts';
+import { loadConfig } from '~/src/data.ts';
 import { deepGet, deepListKeys } from '~/src/helpers.ts';
 
 const baseTranslations = loadSumlFromBase('locale/_base/translations') as Translations;
@@ -89,11 +89,7 @@ function toBeValidPath(this: MatcherState, actual: string, paths: RegExp[], key:
     }
 }
 
-const { loadConfigMock } = vi.hoisted(() => ({
-    loadConfigMock: vi.fn().mockImplementation(async () => null),
-}));
-
-mockNuxtImport('loadConfig', () => loadConfigMock);
+vi.mock('~/src/data.ts');
 
 const pathRegex = /\{(\/[^}]+?)(?:#[^}]+)?=[^}]+\}/g;
 
@@ -103,7 +99,7 @@ describe.each(allLocales)('translations for $code', ({ code, published }) => {
 
     beforeAll(() => {
         // for router.options.ts
-        loadConfigMock.mockImplementation(async () => config);
+        vi.mocked(loadConfig).mockImplementation(async () => config);
     });
 
     test('match schema of base translations', () => {
@@ -115,8 +111,6 @@ describe.each(allLocales)('translations for $code', ({ code, published }) => {
             // unpublished versions are ignored for now because they have a lot of errors
             return;
         }
-
-        vi.resetModules();
 
         const routes = await routerOptions.routes!(global.originalRoutes) as RouteRecordRaw[];
         const paths = routes.filter((route) => route.name !== 'all').map((route) => pathToRegexp(route.path));
