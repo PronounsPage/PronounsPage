@@ -14,9 +14,9 @@ import { longtimeCookieSetting } from '../src/cookieSettings.ts';
 import formatError from '../src/error.ts';
 import type { User } from '../src/user.ts';
 
-import './globals.ts';
 import dbConnection from './db.ts';
 import type { Database, SQLQuery } from './db.ts';
+import dotenv from './dotenv.ts';
 import adminRoute from './express/admin.ts';
 import calendarRoute from './express/calendar.ts';
 import censusRoute from './express/census.ts';
@@ -40,6 +40,9 @@ import userRoute from './express/user.ts';
 import { config } from './social.ts';
 
 import { closeAuditLogConnection } from '~/server/audit.ts';
+import { getLocale } from '~/server/data.ts';
+
+dotenv();
 
 const MemoryStore = memorystore(session);
 
@@ -113,11 +116,13 @@ export class LazyDatabase implements Database {
 
 router.use(async function (req, res, next) {
     try {
+        const locale = getLocale(getH3Event(req));
+
         const authentication = await useAuthentication(getH3Event(req));
         req.rawUser = authentication.rawUser;
         req.user = authentication.user;
         req.isGranted = authentication.isGranted;
-        req.locales = buildLocaleList(global.config.locale, global.config.locale === '_');
+        req.locales = buildLocaleList(locale, locale === '_');
         req.db = new LazyDatabase();
         req.isUserAllowedToPost = async (): Promise<boolean> => {
             if (!req.user) {
@@ -146,25 +151,23 @@ router.use(grant.express()(config));
 router.use(homeRoute);
 router.use(sentryRoute);
 
-if (!global.config.macrolanguage?.enabled) {
-    router.use(userRoute);
-    router.use(profileRoute);
-    router.use(adminRoute);
-    router.use(mfaRoute);
-    router.use(pronounsRoute);
-    router.use(sourcesRoute);
-    router.use(nounsRoute);
-    router.use(inclusiveRoute);
-    router.use(termsRoute);
-    router.use(pronounceRoute);
-    router.use(censusRoute);
-    router.use(namesRoute);
-    router.use(imagesRoute);
-    router.use(calendarRoute);
-    router.use(translationsRoute);
-    router.use(subscriptionRoute);
-    router.use(discord);
-}
+router.use(userRoute);
+router.use(profileRoute);
+router.use(adminRoute);
+router.use(mfaRoute);
+router.use(pronounsRoute);
+router.use(sourcesRoute);
+router.use(nounsRoute);
+router.use(inclusiveRoute);
+router.use(termsRoute);
+router.use(pronounceRoute);
+router.use(censusRoute);
+router.use(namesRoute);
+router.use(imagesRoute);
+router.use(calendarRoute);
+router.use(translationsRoute);
+router.use(subscriptionRoute);
+router.use(discord);
 
 router.use((err: Error, req: Request, res: Response, _next: NextFunction) => {
     console.error(formatError(err, req));

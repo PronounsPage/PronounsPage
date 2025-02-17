@@ -874,6 +874,8 @@ router.post('/user/set-avatar', handleErrorAsync(async (req, res) => {
         return res.status(400).json({ error: 'Invalid avatar source' });
     }
 
+    const locale = getLocale(getH3Event(req));
+
     await req.db.get(SQL`
         UPDATE users
         SET avatarSource = ${source}
@@ -882,7 +884,7 @@ router.post('/user/set-avatar', handleErrorAsync(async (req, res) => {
 
     await resetCards(req.db, req.user.id);
 
-    await invalidateCache('banner', `@${req.user.username}`);
+    await invalidateCache('banner', `${locale}:@${req.user.username}`);
 
     await auditLog(req, 'auth/changed_avatar', { source: req.body.source });
 
