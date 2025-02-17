@@ -10,6 +10,10 @@ export const getLocale = () => {
     return useRuntimeConfig().public.locale;
 };
 
+export const loadConfig = async (locale?: string): Promise<Config> => {
+    return (await import(`~/locale/${locale ?? getLocale()}/config.suml`)).default;
+};
+
 export const loadPronouns = async (config: Config) => {
     return parsePronouns(config, (await import(`~/locale/${getLocale()}/pronouns/pronouns.tsv`)).default);
 };

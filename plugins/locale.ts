@@ -4,6 +4,7 @@ import baseTranslations from '~/locale/_base/translations.suml';
 import type { Translations } from '~/locale/translations.ts';
 import buildLocaleList from '~/src/buildLocaleList.ts';
 import type { Pronoun } from '~/src/classes.ts';
+import { loadConfig } from '~/src/data.ts';
 import { buildDict } from '~/src/helpers.ts';
 import { Translator } from '~/src/translator.ts';
 
