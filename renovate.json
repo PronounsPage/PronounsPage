@@ -5,6 +5,7 @@
     "dependencyDashboardApproval": true,
     "dependencyDashboardOSVVulnerabilitySummary": "all",
     "ignorePaths": ["census/**", "new/**"],
+    "labels": ["Updates/Upgrades"],
     "osvVulnerabilityAlerts": true,
     "rangeStrategy": "bump",
     "vulnerabilityAlerts": {
