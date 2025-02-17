@@ -20,8 +20,8 @@ useHead({
     style: [{
         textContent:
             `:root {
-              --font-headings: ${config.style.fontHeadings.join(', ')};
-              --font-text: ${config.style.fontText.join(', ')};
+              --font-headings: ${config.style.fontHeadings.map((font) => `'${font}'`).join(',')};
+              --font-text: ${config.style.fontText.map((font) => `'${font}'`).join(',')};
             }`,
     }],
     link: [
