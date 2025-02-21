@@ -7,6 +7,13 @@
     "ignorePaths": ["census/**", "new/**"],
     "labels": ["Updates/Upgrades"],
     "osvVulnerabilityAlerts": true,
+    "packageRules": [{
+        "groupName": "eslint",
+        "matchPackageNames": ["eslint**", "@nuxt/eslint"]
+    }, {
+        "groupName": "sentry",
+        "matchPackageNames": ["@sentry/**"]
+    }],
     "rangeStrategy": "bump",
     "vulnerabilityAlerts": {
         "dependencyDashboardApproval": false
