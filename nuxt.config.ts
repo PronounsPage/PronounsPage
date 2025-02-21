@@ -77,7 +77,7 @@ export default defineNuxtConfig({
     },
     runtimeConfig: {
         public: {
-            locale: '_',
+            domainBase: undefined as string | undefined,
             env: 'home',
             baseUrl: 'https://pronouns.page',
             homeUrl: 'https://pronouns.page',
