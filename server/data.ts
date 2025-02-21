@@ -10,6 +10,7 @@ import { buildCalendar } from '~/src/calendar/calendar.ts';
 import type { Calendar } from '~/src/calendar/helpers.ts';
 import { PronounLibrary } from '~/src/classes.ts';
 import type { Pronoun, PronounGroup } from '~/src/classes.ts';
+import { getLocaleForUrl } from '~/src/domain.ts';
 import { Translator } from '~/src/translator.ts';
 import { loadTsv } from '~/src/tsv.ts';
 
@@ -28,8 +29,7 @@ export const getLocale = (event: H3Event): string => {
     if (typeof query.locale === 'string') {
         return query.locale;
     }
-    const runtimeConfig = useRuntimeConfig(event);
-    return runtimeConfig.public.locale;
+    return getLocaleForUrl(getRequestURL(event)) ?? '_';
 };
 
 const configByLocale: Map<string, Config> = new Map();
