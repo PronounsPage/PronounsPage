@@ -199,7 +199,7 @@ const impersonate = async (email: string) => {
                 />
             </div>
 
-            <template v-for="({ name, extra, config, url, published }, locale) in visibleLocales" :key="locale">
+            <template v-for="({ name, extra, config, published }, locale) in visibleLocales" :key="locale">
                 <h3>
                     {{ name }} {{ extra ? `(${extra})` : '' }}
                     <small v-if="!published" class="text-muted">(not published yet)</small>
@@ -208,7 +208,7 @@ const impersonate = async (email: string) => {
                     <AdminDashboardCard
                         v-if="stats"
                         v-show="!filterAttention"
-                        :base-url="url"
+                        :locale
                         icon="users"
                         header="Profiles"
                         link="/admin/profiles"
@@ -219,7 +219,7 @@ const impersonate = async (email: string) => {
                     <AdminDashboardCard
                         v-if="stats && config.nouns && config.nouns.enabled && $isGranted('nouns', locale) && (stats.locales[locale].nouns.approved > 0 || stats.locales[locale].nouns.awaiting > 0)"
                         v-show="!filterAttention || stats.locales[locale].nouns.awaiting"
-                        :base-url="url"
+                        :locale
                         icon="book"
                         header="Dictionary"
                         :link="`/${config.nouns.route}`"
@@ -231,7 +231,7 @@ const impersonate = async (email: string) => {
                     <AdminDashboardCard
                         v-if="stats && config.inclusive && config.inclusive.enabled && $isGranted('inclusive', locale) && (stats.locales[locale].inclusive.approved > 0 || stats.locales[locale].inclusive.awaiting > 0)"
                         v-show="!filterAttention || stats.locales[locale].inclusive.awaiting"
-                        :base-url="url"
+                        :locale
                         icon="book-heart"
                         header="Inclusive"
                         :link="`/${config.inclusive.route}`"
@@ -243,7 +243,7 @@ const impersonate = async (email: string) => {
                     <AdminDashboardCard
                         v-if="stats && config.terminology && config.terminology.enabled && $isGranted('terms', locale) && (stats.locales[locale].terms.approved > 0 || stats.locales[locale].terms.awaiting > 0)"
                         v-show="!filterAttention || stats.locales[locale].terms.awaiting"
-                        :base-url="url"
+                        :locale
                         icon="flag"
                         header="Terminology"
                         :link="`/${config.terminology.route}`"
@@ -255,7 +255,7 @@ const impersonate = async (email: string) => {
                     <AdminDashboardCard
                         v-if="stats && config.sources && config.sources.enabled && $isGranted('sources', locale) && (stats.locales[locale].sources.approved > 0 || stats.locales[locale].sources.awaiting > 0)"
                         v-show="!filterAttention || stats.locales[locale].sources.awaiting"
-                        :base-url="url"
+                        :locale
                         icon="books"
                         header="Sources"
                         :link="`/${config.sources.route}`"
@@ -267,7 +267,7 @@ const impersonate = async (email: string) => {
                     <AdminDashboardCard
                         v-if="stats && config.names && config.names.enabled && $isGranted('names', locale) && (stats.locales[locale].names.approved > 0 || stats.locales[locale].names.awaiting > 0)"
                         v-show="!filterAttention || stats.locales[locale].names.awaiting"
-                        :base-url="url"
+                        :locale
                         icon="signature"
                         header="Names"
                         :link="`/${config.names.route}`"
@@ -279,7 +279,7 @@ const impersonate = async (email: string) => {
                     <AdminDashboardCard
                         v-if="config.links.enabled && config.links.blog"
                         v-show="!filterAttention"
-                        :base-url="url"
+                        :locale
                         icon="pen-nib"
                         header="Blog"
                     >
@@ -288,7 +288,7 @@ const impersonate = async (email: string) => {
                     <AdminDashboardCard
                         v-if="stats && $isGranted('translations', locale) && (stats.locales[locale].translations.missing > 0 || stats.locales[locale].translations.awaitingApproval > 0) || stats && $isGranted('code', locale) && stats.locales[locale].translations.awaitingMerge > 0"
                         v-show="!filterAttention || stats.locales[locale].translations.missing || stats.locales[locale].translations.awaitingApproval || stats?.locales[locale].translations.awaitingMerge"
-                        :base-url="url"
+                        :locale
                         icon="language"
                         header="Translations"
                         :counts="[
