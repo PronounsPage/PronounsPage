@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { $locales: locales } = useNuxtApp();
+import { getUrlForLocale } from '~/src/domain.ts';
 
 const props = defineProps<{
     pronoun: string;
@@ -7,7 +7,7 @@ const props = defineProps<{
 }>();
 
 const base = computed(() => {
-    return locales[props.locale].url;
+    return getUrlForLocale(props.locale);
 });
 
 const pronounWithoutDomain = computed(() => {

@@ -23,19 +23,17 @@ const [pronounLibrary, examples] = await Promise.all([loadPronounLibrary(config)
 const pronouns = pronounLibrary.pronouns;
 
 const key = computed(() => {
-    let url = route.path;
+    let url = route.params.path as string;
     if (config.pronouns.prefix) {
         if (!url.startsWith(config.pronouns.prefix)) {
             return null;
         }
         url = url.substring(config.pronouns.prefix.length);
     }
-    return decodeURIComponent(url.substr(1).replace(/\/$/, ''));
+    return decodeURIComponent(url.replace(/\/$/, ''));
 });
 
-const selectedPronoun = config.pronouns.enabled && key
-    ? buildPronoun(pronouns, key.value, config, translator)
-    : null;
+const selectedPronoun = buildPronoun(pronouns, key.value, config, translator);
 
 const glue = ` ${translator.translate('pronouns.or')} `;
 

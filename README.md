@@ -36,9 +36,6 @@ Do not commit that change!
 The steps below can also be done in Windows Subsystem for Linux. Just make sure it's WSL v2 or later.
 
 ```bash
-# choose language version
-$ make switch LANG=pl
-
 # install dependencies
 $ make install
 
@@ -218,10 +215,16 @@ A non-comprehensive list of things to look out during development and review:
 - Be consistent with the design guidelines (at `/design`)
 - Check frontend in both dark and light mode
 - Check that changes work in a differently configured locale (especially for optionally configurable features)
+- Check that it works both when navigating client-side and when using SSR
 - Add new translations to `_base/translations.suml` and if applicable add a condition to `missingTranslations.js`
 - Consider backwards-compatibility (e.g. links to pronouns in their profile or mail signature shouldn’t break)
 - If you changed code related to server scripts, check that they keep running –
   there are some non-exhaustive smoke tests in the pipeline
+
+### Known pitfalls
+
+- When using `$fetch` inside `useAsyncData`, remember that the original URL is not passed, 
+  which prevents the locale-detection by locale. In such cases you need to manually provide the `locale` via a query.
 
 ### Integrations
 

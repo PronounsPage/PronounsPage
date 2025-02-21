@@ -4,14 +4,20 @@ import { buildDict, buildList } from './helpers.ts';
 
 import type { Config } from '~/locale/config.ts';
 import type { PronounExamplesData } from '~/locale/data.ts';
+import type { Translations } from '~/locale/translations.ts';
 import { buildCalendar } from '~/src/calendar/calendar.ts';
+import { getLocaleForUrl } from '~/src/domain.ts';
 
 export const getLocale = () => {
-    return useRuntimeConfig().public.locale;
+    return getLocaleForUrl(useRequestURL()) ?? '_';
 };
 
 export const loadConfig = async (locale?: string): Promise<Config> => {
     return (await import(`~/locale/${locale ?? getLocale()}/config.suml`)).default;
+};
+
+export const loadTranslations = async (locale?: string): Promise<Translations> => {
+    return (await import(`~/locale/${locale ?? getLocale()}/translations.suml`)).default;
 };
 
 export const loadPronouns = async (config: Config) => {
