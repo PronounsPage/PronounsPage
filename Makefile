@@ -37,7 +37,7 @@ build: install
 	pnpm run-file server/sentry.ts release
 
 deploy:
-	pnpm install
+	pnpm install -P
 	pnpm run-file server/migrate.ts
 	-pnpm run-file server/sentry.ts deploy
 
