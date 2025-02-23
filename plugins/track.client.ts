@@ -24,7 +24,6 @@ export default defineNuxtPlugin((nuxtApp) => {
 
     const trackPageview = (route: RouteLocationNormalized): void => {
         executeUnlessPrerendering(() => {
-            console.log('tracking:', route.fullPath);
             try {
                 const toUrl = normalizeUrl(new URL(route.fullPath, window.location.href));
                 console.debug('[analytics] tracking page view:', toUrl.toString());
