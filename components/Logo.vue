@@ -1,15 +1,6 @@
 <template>
-    <Tooltip v-if="celebrate1M" :text="$t('home.million')">
-        <span
-            ref="confettiLogo"
-            :class="['bg-primary logo-wrapper rounded-circle d-inline-flex justify-content-center align-items-center', $attrs.class]"
-            @mouseenter="fireConfetti"
-        >
-            <span class="logo" v-html="svg.replace(`<path `, `<path style='fill: #fff' `)"></span>
-        </span>
-    </Tooltip>
     <span
-        v-else-if="flag"
+        v-if="flag"
         :class="['logo-wrapper rounded-circle d-inline-flex justify-content-center align-items-center', forceShowFlag || forceShowFlagDyn ? 'logo-flag-forced' : '', flagName ? 'logo-has-flag' : '', $attrs.class]"
         :style="flagName ? `--flag: url('/flags/${flagName}.png')` : ''"
         @transitionend="resetFlagIfNotOverwritten"
@@ -20,7 +11,6 @@
 </template>
 
 <script lang="ts">
-import { useFetch } from 'nuxt/app';
 import { storeToRefs } from 'pinia';
 import { defineComponent } from 'vue';
 
@@ -36,10 +26,6 @@ interface Data {
     forceShowFlagDyn: boolean;
 }
 
-interface Refs {
-    confettiLogo: HTMLSpanElement | undefined;
-}
-
 export default defineComponent({
     props: {
         flag: { type: Boolean },
@@ -48,13 +34,8 @@ export default defineComponent({
     },
     async setup() {
         const calendarPromise = loadCalendar();
-        const { data: stats } = await useFetch<{ overall: { users: number } }>(
-            '/api/admin/stats-public',
-            { lazy: true },
-        );
 
         return {
-            stats,
             selectedDay: storeToRefs(useMainStore()).selectedDay,
             calendar: await calendarPromise,
         };
@@ -66,14 +47,6 @@ export default defineComponent({
             forceShowFlagDyn: false,
         };
     },
-    computed: {
-        $tRefs(): Refs {
-            return this.$refs as unknown as Refs;
-        },
-        celebrate1M(): boolean {
-            return this.stats !== null && this.stats.overall.users >= 1_000_000 && this.stats.overall.users < 1_005_000;
-        },
-    },
     watch: {
         selectedDay() {
             this.forceShowFlagDyn = !!this.selectedDay;
@@ -84,42 +57,7 @@ export default defineComponent({
             }
         },
     },
-    mounted() {
-        setTimeout(() => this.fireConfetti(), 1000);
-    },
     methods: {
-        async fireConfetti() {
-            await this.$nextTick();
-            if (!this.$tRefs.confettiLogo?.offsetParent) {
-                return;
-            }
-
-            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                return;
-            }
-
-            const confetti = (await import('canvas-confetti')).default;
-
-            const origin = {
-                x: (this.$tRefs.confettiLogo.offsetLeft + this.$tRefs.confettiLogo.offsetWidth) / window.innerWidth,
-                y: (this.$tRefs.confettiLogo.offsetTop + this.$tRefs.confettiLogo.offsetHeight) / window.innerHeight,
-            };
-
-            const centre = { x: 0.5, y: 0.5 };
-
-            const angleRadians = -Math.atan((centre.y - origin.y) / (centre.x - origin.x));
-            const angleDegrees = angleRadians * (180 / Math.PI);
-
-            await confetti({
-                particleCount: 200,
-                angle: angleDegrees,
-                spread: 120,
-                shapes: ['star'],
-                origin,
-                scalar: 0.8,
-                decay: 0.9,
-            });
-        },
         selectFlag(): string | null {
             const events = this.calendar.getCurrentYear()!.eventsByDate[(this.selectedDay || this.day).toString()];
             if (!events) {
