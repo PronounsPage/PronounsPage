@@ -403,3 +403,10 @@ body:not(.reduced-colours) {
 body:has(dialog[open]) {
     overflow: hidden;
 }
+
+textarea,
+textarea.form-control,
+textarea.form-control-sm {
+    field-sizing: content;
+    min-height: 5rem;
+}
