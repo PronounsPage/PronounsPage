@@ -2,6 +2,8 @@ import * as Sentry from '@sentry/vue';
 import { defineNuxtPlugin, useRouter } from 'nuxt/app';
 import type { RouteLocationNormalized } from 'vue-router';
 
+import { executeUnlessPrerendering } from '~/src/helpers.ts';
+
 const USER_AT = /^\/@.+/;
 const USER_SUBPAGE = /^\/(u|card)\/.*/;
 
@@ -21,17 +23,19 @@ export default defineNuxtPlugin((nuxtApp) => {
     const router = useRouter();
 
     const trackPageview = (route: RouteLocationNormalized): void => {
-        try {
-            const toUrl = normalizeUrl(new URL(route.fullPath, window.location.href));
-            console.debug('[analytics] tracking page view:', toUrl.toString());
-            useTrackPageview({
-                data: {
-                    url: toUrl.toString(),
-                },
-            });
-        } catch (error) {
-            Sentry.captureException(error);
-        }
+        executeUnlessPrerendering(() => {
+            try {
+                const toUrl = normalizeUrl(new URL(route.fullPath, window.location.href));
+                console.debug('[analytics] tracking page view:', toUrl.toString());
+                useTrackPageview({
+                    data: {
+                        url: toUrl.toString(),
+                    },
+                });
+            } catch (error) {
+                Sentry.captureException(error);
+            }
+        })();
     };
 
     // Track the initial page load

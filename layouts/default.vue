@@ -8,7 +8,7 @@ import useDark from '~/composables/useDark.ts';
 import useDialogue from '~/composables/useDialogue.ts';
 import { longtimeCookieSetting } from '~/src/cookieSettings.ts';
 import { LoadScriptError } from '~/src/errors.ts';
-import { newDate } from '~/src/helpers.ts';
+import { executeUnlessPrerendering, newDate } from '~/src/helpers.ts';
 import { useMainStore } from '~/store/index.ts';
 
 // no need to be super secure, just a sign that the page is not public
@@ -42,7 +42,7 @@ const checkTesterPassword = (): void => {
     testerPasswordCookie.value = testerPassword.value;
 };
 
-onMounted(() => {
+onMounted(executeUnlessPrerendering(() => {
     sorter();
 
     confirmAge();
@@ -67,7 +67,7 @@ onMounted(() => {
             window.location.reload();
         }
     };
-});
+}));
 
 const dialogue = useDialogue();
 const confirmAge = async (): Promise<void> => {

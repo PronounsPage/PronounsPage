@@ -562,3 +562,13 @@ export const filterObjectKeys = <T extends Record<string, any>, K extends keyof 
         return filteredObj;
     }, {} as Pick<T, K>);
 };
+
+export const executeUnlessPrerendering = (fn: () => void): (() => void) => {
+    return () => {
+        if ((document as any).prerendering) {
+            document.addEventListener('prerenderingchange', fn, { once: true });
+        } else {
+            fn();
+        }
+    };
+};
