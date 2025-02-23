@@ -10,7 +10,14 @@ const props = withDefaults(defineProps<{
     label: 'Moderation rules',
 });
 
-const { data: moderation } = await useFetch('/api/admin/moderation', { server: false, lazy: true, pick: [props.type] });
+const { $isGranted: isGranted } = useNuxtApp();
+
+const { data: moderation } = await useFetch('/api/admin/moderation', {
+    immediate: isGranted('panel'),
+    server: false,
+    lazy: true,
+    pick: [props.type],
+});
 </script>
 
 <template>
