@@ -116,7 +116,7 @@
         "marked": "^0.7.0",
         "memorystore": "^1.6.7",
         "nuxt": "^3.15.4",
-        "path-to-regexp": "0.1.7",
+        "path-to-regexp": "0.1.12",
         "postcss-rtl": "^2.0.0",
         "qr-code-styling": "1.6.0-rc.1",
         "sass": "1.32.12",
