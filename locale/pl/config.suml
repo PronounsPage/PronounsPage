@@ -3668,7 +3668,7 @@ census:
                     Chodzi o imię, którego używasz (lub chcesz używać) w codziennym życiu,
                     niezależnie od formalnej zmiany lub jej braku.
                 - >
-                    Jeśli używasz wielu imion (lub ksywek), odpiowiedz na temat tego samego imienia,
+                    Jeśli używasz wielu imion (lub ksywek), odpowiedz na temat tego samego imienia,
                     o którym mówił_ś przy poprzednim pytaniu.
             randomise: true
             writein: true
