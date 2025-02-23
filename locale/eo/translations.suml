@@ -14,8 +14,9 @@ home:
             ties aspekto. Sed fakte ne estas tiel simple…
         - >
             Genro estas malsimpla. Iuj homoj <em>ne aspektas</em> kiel sia genro. Iuj preferas esti priparolataj
-            alimaniere ol tiel, kiel aliaj povus supozi. Por iuj homoj taŭgas nek la kategorio «uliĉo» (viro) nek «ulino»
-            (virino). Ili preferas aliajn formojn aŭ pli neŭtralan lingvon.
+            alimaniere ol tiel, kiel aliaj povus supozi. Por iuj homoj taŭgas nek la kategorio
+            {/terminologio?filter=uli%C4%89o=«uliĉo» (viro)} nek {/terminologio?filter=ulino=«ulino» (virino)}.
+            Ili preferas aliajn formojn aŭ pli neŭtralan lingvon.
         - >
             Ĉi tiu ilo ebligas disvastigi ligilon al viaj pronomoj, kun ekzemplaj frazoj, por ke vi montru al homoj, kiel
             vi volas esti priparolata.
@@ -232,28 +233,23 @@ faq:
             question: 'Kio estas neduumeco?'
             answer:
                 - >
-                    Genro estas multe pli komplika ol simpla distingo vira/ina.
-                    Eĉ el tute biologia vidpunkto oni distingas ĥromosoman sekson,
-                    genetikan sekson, hormonan sekson, fenotipan sekson…
-                    Tiuj ne necese estas kongruaj kun unu la alia; ili ne devas esti duumecaj.
-                    Kaj kiam temas pri la kultura flanko, «genro» estas socia konstruaĵo.
-                    Depende de tempo kaj loko, esti «virino» aŭ «viro» eble havas tute malsamajn
-                    rajtojn, devojn, normojn… En Eŭropo, viroj iam portis kalkanumojn kaj ŝtrumpojn;
-                    la indiĝenoj de Nordameriko rekonis trian genron dum jarcentoj
-                    {https://eo.wikipedia.org/wiki/Duspiritulo=(duspirituloj)}, ktp. ktp.
+                    Genro estas multe pli komplika ol simpla distingo iĉa/ina. Eĉ el tute biologia vidpunkto oni
+                    distingas kromosoman sekson, genetikan sekson, hormonan sekson, fenotipan sekson… Tiuj ne necese
+                    estas kongruaj kun unu la alia; ili ne devas esti duumecaj. Kaj kiam temas pri la kultura flanko,
+                    «genro» estas socia konstruaĵo. Depende de tempo kaj loko, esti
+                    «{/terminologio?filter=ulino=ulino}» aŭ
+                    «{/terminologio?filter=uli%C4%89o=uliĉo}» eble havas tute malsamajn rajtojn,
+                    devojn, normojn… En Eŭropo, viroj iam portis kalkanumojn kaj ŝtrumpojn; la indiĝenoj de Nordameriko
+                    rekonis trian genron dum jarcentoj ({https://eo.wikipedia.org/wiki/Duspiritulo=duspirituloj}), ktp.
+                    ktp.
                 - >
-                    Neduumeco estas vasta termo, kiu priskribas la identecon de homoj,
-                    por kiuj ne kongruas la duumeca distingo de viro/virino.
-                    Tio ekzemple inkluzivas homojn, kiuj estas
-                    sengenraj,
-                    genrofluaj,
-                    duoninaj,
-                    duonviraj,
-                    kaj multaj, multaj aliaj.
+                    Neduumeco estas vasta termino, kiu priskribas la identecojn de homoj, kiuj ne konformas al la
+                    distingo inter ulino kaj uliĉo. Tio ekzemple inkluzivas homojn, kiuj estas sengenraj, genrofluaj,
+                    duoninaj, duoniĉaj, kaj tre multajn aliajn.
                 - >
-                    Neduumeco ne necese estas io «inter» vireco kaj ineco. Estas pli «pretere».
-                    Neduumuloj ne ĉiam devas esti androginecaj, uzi neŭtralajn pronomojn, ktp.
-                    Temas pri esti libera de genroroloj, ne pri krei novajn.
+                    Neduumeco ne necese estas io «inter» iĉeco kaj ineco. Estas pli «pretere». Neduumuloj ne ĉiam devas
+                    esti androginecaj, uzi neŭtralajn pronomojn, ktp. Temas pri libereco de genroroloj, ne pri kreado de
+                    novaj.
         why-respect:
             question: 'Kial mi respektu tiajn «strangaj pronomoj»?'
             answer:
@@ -856,7 +852,7 @@ report:
 
 notFound:
     message: 'Ne eblis trovi la paĝon'
-    back: 'Reveni al ĉefpaĝo'
+    back: 'Reveni al la ĉefpaĝo'
 authRequired:
     message: 'Por vidi ĉi tiun paĝon, vi devas ensaluti'
 
