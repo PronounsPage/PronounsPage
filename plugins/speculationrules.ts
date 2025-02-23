@@ -16,7 +16,7 @@ export default defineNuxtPlugin(() => {
             }
         }
     ],
-    "eagerness": "moderate",
+    "eagerness": "moderate"
 }`,
             },
         ],
