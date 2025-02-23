@@ -88,7 +88,6 @@ const getBannerKey = defineCachedFunction(async (path: string, db: Database) => 
 }, {
     name: 'banner',
     getKey: (path) => path,
-    shouldBypassCache: () => true,
     maxAge: 24 * 60 * 60,
 });
 
