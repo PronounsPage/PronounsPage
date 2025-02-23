@@ -8,14 +8,14 @@ export default defineNuxtPlugin(() => {
                         {
                             where: {
                                 and: [
-                                    { href_matches: "/*" },
-                                    { not: { selector_matches: ".no-prerender" } },
-                                    { not: { selector_matches: "[rel~=nofollow]" } }
-                                ]
-                            }
-                        }
+                                    { href_matches: '/*' },
+                                    { not: { selector_matches: '.no-prerender' } },
+                                    { not: { selector_matches: '[rel~=nofollow]' } },
+                                ],
+                            },
+                        },
                     ],
-                    eagerness: "moderate",
+                    eagerness: 'moderate',
                 }),
             },
         ],
