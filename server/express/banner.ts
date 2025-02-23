@@ -1,6 +1,9 @@
+import fs from 'node:fs/promises';
+
 import { createCanvas, loadImage } from 'canvas';
 import type { CanvasRenderingContext2D, Image } from 'canvas';
 import { Router } from 'express';
+import sharp from 'sharp';
 import SQL from 'sql-template-strings';
 
 import type { Translations } from '../../locale/translations.ts';
@@ -35,6 +38,12 @@ const drawCircle = (context: CanvasRenderingContext2D, image: Image, x: number, 
     context.clip();
     context.closePath();
     context.restore();
+};
+
+const loadSvgImage = async (svg: string): Promise<Image> => {
+    const pngBuffer = await sharp(await fs.readFile(svg)).png()
+        .toBuffer();
+    return await loadImage(pngBuffer);
 };
 
 const router = Router();
@@ -79,24 +88,25 @@ const getBannerKey = defineCachedFunction(async (path: string, db: Database) => 
 }, {
     name: 'banner',
     getKey: (path) => path,
+    shouldBypassCache: () => true,
     maxAge: 24 * 60 * 60,
 });
 
 const drawDefault = async (context: CanvasRenderingContext2D, fontName: string) => {
     const leftRatio = 5;
-    const logo = await loadImage('public/logo/logo.svg');
+    const logo = await loadSvgImage('public/logo/logo.svg');
 
     context.drawImage(logo, width / leftRatio - imageSize / 2, height / 2 - imageSize / 2, imageSize, imageSize);
-    context.font = `regular ${translations.title.length < 10 ? 120 : translations.title.length < 14 ? 80 : 72}pt '${fontName}'`;
+    context.font = `${translations.title.length < 10 ? 120 : translations.title.length < 14 ? 80 : 72}pt '${fontName}'`;
     context.fillText(translations.title, width / leftRatio + imageSize / 1.5, height / 2 + (translations.title.length < 10 ? 48 : translations.title.length < 14 ? 36 : 24));
     return 'default.png';
 };
 
 const drawPronounUsage = async (context: CanvasRenderingContext2D, fontName: string, usage: PronounUsage) => {
-    const logo = await loadImage('public/logo/logo.svg');
+    const logo = await loadSvgImage('public/logo/logo.svg');
 
     context.drawImage(logo, width / leftRatio - imageSize / 2, height / 2 - imageSize / 2, imageSize, imageSize);
-    context.font = `regular 48pt '${fontName}'`;
+    context.font = `48pt '${fontName}'`;
     context.fillText(`${translations.pronouns.intro}:`, width / leftRatio + imageSize / 1.5, height / 2 - 36);
 
     context.font = `bold ${usage.short.options.length <= 2 ? '70' : '36'}pt '${fontName}'`;
@@ -114,17 +124,17 @@ const drawProfileBanner = async (
     user: Pick<User, 'id' | 'username' | 'email' | 'avatarSource'>,
     db: Database,
 ) => {
-    const logoPrimary = await loadImage('public/logo/logo-primary.svg');
+    const logoPrimary = await loadSvgImage('public/logo/logo-primary.svg');
 
     try {
         const avatarImage = await loadImage(await avatar(db, user));
         drawCircle(context, avatarImage, width / leftRatio - imageSize / 2, height / 2 - imageSize / 2, imageSize);
     } catch {}
 
-    context.font = `regular 48pt '${fontName}'`;
+    context.font = `48pt '${fontName}'`;
     context.fillText(`@${user.username}`, width / leftRatio + imageSize, height / 2);
 
-    context.font = `regular 24pt '${fontName}'`;
+    context.font = `24pt '${fontName}'`;
     context.fillStyle = '#C71585';
     const logoSize = 24 * 1.25;
     context.drawImage(logoPrimary, width / leftRatio + imageSize, height / 2 + logoSize - 8, logoSize, logoSize);

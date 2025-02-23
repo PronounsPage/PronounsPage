@@ -257,7 +257,7 @@ router.get('/nouns/:id.png', async (req, res) => {
     context.font = `bold 64pt '${fontName}'`;
 
     genders.forEach((gender, column) => {
-        context.font = 'regular 24pt FontAwesome';
+        context.font = '24pt FontAwesome';
         context.fillText(iconUnicodesByGender[gender], column * (width - 2 * padding) / genders.length + padding, padding * 1.5);
 
         context.font = `bold 24pt '${fontName}'`;
@@ -265,7 +265,7 @@ router.get('/nouns/:id.png', async (req, res) => {
         context.fillText(header, column * (width - 2 * padding) / genders.length + padding + 36, padding * 1.5);
     });
 
-    context.font = `regular 24pt '${fontName}'`;
+    context.font = `24pt '${fontName}'`;
     genders.forEach((form, column) => {
         let i = 0;
         for (const [key, symbol] of [['', '⋅'], ['Pl', '⁖']] as const) {
@@ -278,9 +278,9 @@ router.get('/nouns/:id.png', async (req, res) => {
     });
 
     context.fillStyle = '#C71585';
-    context.font = 'regular 16pt FontAwesome';
+    context.font = '16pt FontAwesome';
     context.fillText('\uf02c', padding, height - padding + 12);
-    context.font = `regular 16pt '${fontName}'`;
+    context.font = `16pt '${fontName}'`;
     context.fillText(
         `${translations.domain}/${global.config.nouns.routeMain || global.config.nouns.route}`,
         padding + 36,
