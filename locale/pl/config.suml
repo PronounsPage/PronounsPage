@@ -2323,6 +2323,12 @@ links:
             headline: 'Niebinarność dla opornych'
             extra: ' – Archie Pałka w podkaście „Geje chcą mnie zabić”'
             # 19.08.2024
+        -
+            icon: 'play-circle'
+            url: 'https://www.facebook.com/ckzamek/videos/9126875357423361'
+            headline: 'IX Poznańska Debata o Języku: „Język a tożsamość“'
+            extra: ' – Anna Tess Gołębiowska w Centrum Kultury Zamek w Poznaniu'
+            # 24.02.2025
     mediaMentions:
         -
             icon: 'newspaper'
