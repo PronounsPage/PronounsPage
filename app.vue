@@ -1,15 +1,15 @@
 <script setup lang="ts">
 import { useHead, useSeoMeta } from '@unhead/vue';
-import { useNuxtApp, useRuntimeConfig } from 'nuxt/app';
+import { useNuxtApp } from 'nuxt/app';
 
 import useConfig from '~/composables/useConfig.ts';
 import { getDefaultSeo } from '~/composables/useSimpleHead.ts';
+import { getUrlForLocale } from '~/src/domain.ts';
 
 const { $translator: translator } = useNuxtApp();
-const runtimeConfig = useRuntimeConfig();
 const config = useConfig();
 
-const defaultSeo = getDefaultSeo(translator, runtimeConfig);
+const defaultSeo = getDefaultSeo(config, translator);
 const colour = '#C71585';
 
 useHead({
@@ -49,7 +49,7 @@ useSeoMeta({
     twitterCard: 'summary_large_image',
     twitterTitle: defaultSeo.title,
     twitterDescription: defaultSeo.description,
-    twitterSite: runtimeConfig.public.baseUrl,
+    twitterSite: getUrlForLocale(config.locale),
     twitterImage: defaultSeo.banner,
 });
 </script>

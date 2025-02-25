@@ -5,6 +5,8 @@ import { importPKCS8, SignJWT } from 'jose';
 
 import { rootDir } from './paths.ts';
 
+import { getUrlForLocale } from '~/src/domain.ts';
+
 const getAppleClientSecret = async (): Promise<string | undefined> => {
     const headers = {
         alg: 'ES256',
@@ -61,7 +63,7 @@ const enableApple = appleIsEnabled();
 
 export const config: GrantConfig = {
     defaults: {
-        origin: process.env.NUXT_PUBLIC_BASE_URL,
+        origin: getUrlForLocale('_'),
         transport: 'session',
         state: true,
         prefix: '/api/connect',

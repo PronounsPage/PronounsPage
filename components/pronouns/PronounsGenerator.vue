@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { getUrlForLocale } from '~/src/domain.ts';
 import { addSlash } from '~/src/helpers.ts';
 import { addPronounInjectionKey } from '~/src/injectionKeys.ts';
 
@@ -11,7 +12,6 @@ const props = defineProps<{
 
 const addPronoun = inject(addPronounInjectionKey, undefined);
 
-const runtimeConfig = useRuntimeConfig();
 const config = useConfig();
 
 const open = ref(props.initiallyOpen ?? false);
@@ -21,7 +21,7 @@ const link = computed((): string | null => {
         return null;
     }
 
-    return addSlash(`${runtimeConfig.public.baseUrl + (config.pronouns.prefix || '')}/${props.path}`);
+    return addSlash(`${getUrlForLocale(config.locale) + (config.pronouns.prefix || '')}/${props.path}`);
 });
 </script>
 

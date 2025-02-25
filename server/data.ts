@@ -10,7 +10,7 @@ import { buildCalendar } from '~/src/calendar/calendar.ts';
 import type { Calendar } from '~/src/calendar/helpers.ts';
 import { PronounLibrary } from '~/src/classes.ts';
 import type { Pronoun, PronounGroup } from '~/src/classes.ts';
-import { getLocaleForUrl } from '~/src/domain.ts';
+import { getLocaleForUrl, getUrlForLocale } from '~/src/domain.ts';
 import { Translator } from '~/src/translator.ts';
 import { loadTsv } from '~/src/tsv.ts';
 
@@ -81,8 +81,7 @@ export const loadPronounExamples = async (locale: string): Promise<PronounExampl
 const calendarByLocale: Map<string, Calendar> = new Map();
 export const loadCalendar = async (locale: string): Promise<Calendar> => {
     return setDefault(calendarByLocale, locale, async () => {
-        const runtimeConfig = useRuntimeConfig();
         const localEvents = await localeEventImports[locale]();
-        return buildCalendar(localEvents, runtimeConfig.public.baseUrl);
+        return buildCalendar(localEvents, getUrlForLocale(locale));
     });
 };
