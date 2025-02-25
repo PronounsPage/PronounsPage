@@ -25,14 +25,6 @@ if (env !== 'development') {
  */
 function setupEnv(): void {
     dotenv();
-
-    // Replace port 3000 in BASE_URL and ALL_LOCALES_URLS with port from PORT
-    if (process.env.PORT) {
-        process.env.BASE_URL =
-            process.env.BASE_URL?.replace(/:3000\b/g, `:${process.env.PORT}`);
-        process.env.ALL_LOCALES_URLS =
-            process.env.ALL_LOCALES_URLS?.replaceAll(/:3000\b/g, `:${process.env.PORT}`);
-    }
 }
 
 /**
@@ -80,7 +72,7 @@ async function initTestDatabase(): Promise<string> {
         authenticated: true,
     };
 
-    const token = await jwt.sign(adminUser, '3650d');
+    const token = await jwt.sign('_', adminUser, '3650d');
 
     await db.close();
     return token;

@@ -10,11 +10,11 @@ export default async (event: H3Event) => {
 
     const authorizationHeader = getHeader(event, 'authorization');
     if (authorizationHeader && authorizationHeader.startsWith('Bearer ')) {
-        rawUser = await jwt.validate<User>(authorizationHeader.substring(7));
+        rawUser = await jwt.validate<User>(getLocale(event), authorizationHeader.substring(7));
     } else {
         const tokenCookie = getCookie(event, 'token');
         if (tokenCookie && tokenCookie !== 'null') {
-            rawUser = await jwt.validate<User>(tokenCookie);
+            rawUser = await jwt.validate<User>(getLocale(event), tokenCookie);
         }
     }
 
