@@ -347,6 +347,7 @@ import { socialProviders } from '../src/socialProviders.ts';
 import { usernameRegex } from '../src/username.ts';
 import { useMainStore } from '../store/index.ts';
 
+import { getUrlsForAllLocales } from '~/src/domain.ts';
 import type { Profile } from '~/src/profile.ts';
 
 export default defineComponent({
@@ -369,8 +370,12 @@ export default defineComponent({
             lazy: true,
         });
 
+        const config = useConfig();
+        const runtimeConfig = useRuntimeConfig();
+
         return {
-            config: useConfig(),
+            config,
+            universalDomains: getUrlsForAllLocales(config.locale).filter((x) => x !== runtimeConfig.public.baseUrl),
             dialogue,
             user,
             username: ref(user.value.username),
@@ -402,8 +407,6 @@ export default defineComponent({
 
             showCaptcha: false,
             captchaToken: null,
-
-            universalDomains: this.$config.public.allLocalesUrls.filter((x) => x !== this.$config.public.baseUrl),
 
             logoutInProgress: false,
 
