@@ -2,6 +2,8 @@ import { useRuntimeConfig } from 'nuxt/app';
 
 import { useMainStore } from '../store/index.ts';
 
+import { getUrlForLocale } from '~/src/domain.ts';
+
 export default () => {
     const runtimeConfig = useRuntimeConfig();
     const store = useMainStore();
@@ -13,7 +15,7 @@ export default () => {
         instance: string | null = null,
     ): string => {
         const url = providerOptions.redirectViaHome
-            ? new URL(`/api/user/social-redirect/${provider}/${locale}`, runtimeConfig.public.homeUrl)
+            ? new URL(`/api/user/social-redirect/${provider}/${locale}`, getUrlForLocale('_'))
             : new URL(`/api/connect/${provider}`, runtimeConfig.public.baseUrl);
 
         if (providerOptions.instanceRequired && instance) {
