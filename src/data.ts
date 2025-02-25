@@ -6,7 +6,7 @@ import type { Config } from '~/locale/config.ts';
 import type { PronounExamplesData } from '~/locale/data.ts';
 import type { Translations } from '~/locale/translations.ts';
 import { buildCalendar } from '~/src/calendar/calendar.ts';
-import { getLocaleForUrl } from '~/src/domain.ts';
+import { getLocaleForUrl, getUrlForLocale } from '~/src/domain.ts';
 
 export const getLocale = () => {
     return getLocaleForUrl(useRequestURL()) ?? '_';
@@ -110,8 +110,9 @@ export const loadNameCount = async () => {
 };
 
 export const loadCalendar = async () => {
-    const runtimeConfig = useRuntimeConfig();
-    const localEvents = (await import(`~/locale/${getLocale()}/calendar/events.ts`)).default;
+    const locale = getLocale();
+    const baseUrl = getUrlForLocale(locale);
+    const localEvents = (await import(`~/locale/${locale}/calendar/events.ts`)).default;
     /* const rawNamedays = (await import(`~/locale/${config.locale}/names/namedays.json`)).default;
     const namedays = Object.entries(rawNamedays as Record<string, string[]>)
         .flatMap(([name, namedays]) => {
@@ -120,5 +121,5 @@ export const loadCalendar = async () => {
                 return new Event(`nameday$${name}`, null, parseInt(m), day(parseInt(d)), EventLevel.Nameday);
             });
         }); */
-    return buildCalendar(localEvents, runtimeConfig.public.baseUrl);
+    return buildCalendar(localEvents, baseUrl);
 };
