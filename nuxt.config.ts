@@ -170,7 +170,6 @@ export default defineNuxtConfig({
                 'avris-columnist',
                 'avris-futurus',
                 'avris-sorter',
-                'canvas-confetti',
                 'chart.js/auto',
                 'clipboard',
                 'generic-diff',
