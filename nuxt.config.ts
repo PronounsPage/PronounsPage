@@ -80,7 +80,6 @@ export default defineNuxtConfig({
             domainBase: undefined as string | undefined,
             env: 'home',
             baseUrl: 'https://pronouns.page',
-            homeUrl: 'https://pronouns.page',
             version,
             publicKey: '',
             turnstileSitekey: '',
