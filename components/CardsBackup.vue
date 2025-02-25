@@ -1,3 +1,30 @@
+<script setup lang="ts">
+import { getUrlForLocale } from '~/src/domain.ts';
+
+const config = useConfig();
+
+const exportStarted = ref(false);
+const importSuccessful = ref(false);
+
+const exportLink = computed(() => {
+    return `${getUrlForLocale(config.locale)}/api/profile/export`;
+});
+
+const importLink = computed(() => {
+    return `${getUrlForLocale(config.locale)}/api/profile/import`;
+});
+
+const startExport = () => {
+    exportStarted.value = true;
+    setTimeout(() => exportStarted.value = false, 5000);
+};
+
+const importDone = () => {
+    importSuccessful.value = true;
+    setTimeout(() => window.location.reload(), 3000);
+};
+</script>
+
 <template>
     <section>
         <h5>
@@ -37,32 +64,3 @@
         </div>
     </section>
 </template>
-
-<script>
-export default {
-    data() {
-        return {
-            exportStarted: false,
-            importSuccessful: false,
-        };
-    },
-    computed: {
-        exportLink() {
-            return `${this.$config.public.baseUrl}/api/profile/export`;
-        },
-        importLink() {
-            return `${this.$config.public.baseUrl}/api/profile/import`;
-        },
-    },
-    methods: {
-        startExport() {
-            this.exportStarted = true;
-            setTimeout(() => this.exportStarted = false, 5000);
-        },
-        importDone() {
-            this.importSuccessful = true;
-            setTimeout(() => window.location.reload(), 3000);
-        },
-    },
-};
-</script>

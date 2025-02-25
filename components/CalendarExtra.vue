@@ -80,6 +80,8 @@ import useConfig from '../composables/useConfig.ts';
 import { socialLinks } from '../src/contact.ts';
 import { clearUrl, newDate } from '../src/helpers.ts';
 
+import { getUrlForLocale } from '~/src/domain.js';
+
 export default {
     props: {
         day: {},
@@ -102,7 +104,7 @@ export default {
     computed: {
         icsLink() {
             const yearSuffix = this.year.year === newDate().getFullYear() ? '' : `-${this.year.year}`;
-            return `${this.$config.public.baseUrl}/api/queer-calendar-${this.config.locale}${yearSuffix}.ics`;
+            return `${getUrlForLocale(this.config.locale)}/api/queer-calendar-${this.config.locale}${yearSuffix}.ics`;
         },
     },
 };

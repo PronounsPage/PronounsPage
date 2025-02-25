@@ -1,7 +1,7 @@
 import localeDescriptions from '~/locale/locales.ts';
 import buildLocaleList from '~/src/buildLocaleList.ts';
 
-const getLocaleUrls = (domainBase: string | undefined): Record<string, string> => {
+export const getLocaleUrls = (domainBase: string | undefined): Record<string, string> => {
     if (domainBase) {
         return Object.fromEntries([
             ['_', domainBase.replace('{locale}', '')

@@ -2,11 +2,13 @@
 import { importSPKI, jwtVerify } from 'jose';
 import type { FetchOptions } from 'ofetch';
 
+import { getUrlForLocale } from '~/src/domain.ts';
 import { socialProviders } from '~/src/socialProviders.ts';
 import type { User } from '~/src/user.ts';
 
 const { $setToken: setToken } = useNuxtApp();
 const runtimeConfig = useRuntimeConfig();
+const config = useConfig();
 
 const token = ref<string | null>(null);
 const usernameOrEmail = ref('');
@@ -29,11 +31,12 @@ watchEffect(async () => {
     await setToken(token.value);
 
     const importedPublicKey = await importSPKI(runtimeConfig.public.publicKey, 'RS256');
+    const baseUrl = getUrlForLocale(config.locale);
 
     const result = await jwtVerify<User>(token.value, importedPublicKey, {
         algorithms: ['RS256'],
-        audience: runtimeConfig.public.baseUrl,
-        issuer: runtimeConfig.public.baseUrl,
+        audience: baseUrl,
+        issuer: baseUrl,
     });
     payload.value = result.payload;
 
