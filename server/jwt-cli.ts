@@ -15,14 +15,6 @@ import jwt from './jwt.ts';
  */
 function setupEnv(): void {
     dotenv();
-
-    // Replace port 3000 in BASE_URL and ALL_LOCALES_URLS with port from PORT
-    if (process.env.PORT) {
-        process.env.BASE_URL =
-            process.env.BASE_URL?.replace(/:3000\b/g, `:${process.env.PORT}`);
-        process.env.ALL_LOCALES_URLS =
-            process.env.ALL_LOCALES_URLS?.replaceAll(/:3000\b/g, `:${process.env.PORT}`);
-    }
 }
 
 /**
@@ -45,11 +37,11 @@ function setupEnv(): void {
 
     switch (operation) {
         case 'encrypt':
-            console.log(await jwt.sign(JSON.parse(input)));
+            console.log(await jwt.sign('_', JSON.parse(input)));
             break;
 
         case 'decrypt':
-            console.log(JSON.stringify(await jwt.validate(input), null, 2));
+            console.log(JSON.stringify(await jwt.validate('_', input), null, 2));
             break;
 
         default:

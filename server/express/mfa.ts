@@ -90,7 +90,7 @@ router.post('/mfa/init', handleErrorAsync(async (req, res) => {
         await saveAuthenticator(req.db, 'mfa_recovery', req.user, code);
     }
 
-    const token = await issueAuthentication(req.db, req.user);
+    const token = await issueAuthentication(req.db, getLocale(getH3Event(req)), req.user);
 
     await auditLog(req, 'auth/mfa_initialised');
 
@@ -103,12 +103,13 @@ router.post('/mfa/validate', handleErrorAsync(async (req, res) => {
         return res.json({ error: 'user.tokenExpired' });
     }
 
+    const locale = getLocale(getH3Event(req));
     if (req.body.recovery) {
         for (const authenticator of await findAuthenticatorsByUser(req.db, req.rawUser, 'mfa_recovery')) {
             if (authenticator.payload === req.body.code.trim()) {
                 await disableMfa(req.db, req.rawUser);
 
-                const token = await issueAuthentication(req.db, req.rawUser, true, false, { mfa: false, mfaRequired: false });
+                const token = await issueAuthentication(req.db, locale, req.rawUser, true, false, { mfa: false, mfaRequired: false });
 
                 await auditLog(req, 'auth/mfa_recovery_successful');
                 return res.cookie('token', token, longtimeCookieSetting).json({ token });
@@ -150,7 +151,7 @@ router.post('/mfa/validate', handleErrorAsync(async (req, res) => {
         return res.json({ error: 'user.code.invalid' });
     }
 
-    const token = await issueAuthentication(req.db, req.rawUser, true, false, { mfaRequired: false });
+    const token = await issueAuthentication(req.db, locale, req.rawUser, true, false, { mfaRequired: false });
 
     await auditLog(req, 'auth/mfa_validation_successful');
     return res.cookie('token', token, longtimeCookieSetting).json({ token });
@@ -163,7 +164,7 @@ router.post('/mfa/disable', handleErrorAsync(async (req, res) => {
 
     await disableMfa(req.db, req.user);
 
-    const token = await issueAuthentication(req.db, req.user);
+    const token = await issueAuthentication(req.db, getLocale(getH3Event(req)), req.user);
 
     await auditLog(req, 'auth/mfa_disabled');
     return res.cookie('token', token, longtimeCookieSetting).json({ token });

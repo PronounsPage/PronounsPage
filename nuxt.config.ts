@@ -81,7 +81,6 @@ export default defineNuxtConfig({
             env: 'home',
             baseUrl: 'https://pronouns.page',
             homeUrl: 'https://pronouns.page',
-            allLocalesUrls: ['https://pronouns.page'],
             version,
             publicKey: '',
             turnstileSitekey: '',
