@@ -3,6 +3,8 @@ import { EventLevel } from '../src/calendar/helpers.ts';
 import type { Event, Day } from '../src/calendar/helpers.ts';
 import { newDate } from '../src/helpers.ts';
 
+import { getUrlForLocale } from '~/src/domain.ts';
+
 const props = withDefaults(defineProps<{
     event: Event;
     year?: number;
@@ -61,7 +63,7 @@ const eventParam = computed((): string | null => {
     <LinkedText v-else :text="eventName" />
     <a
         v-if="ics && event.level !== EventLevel.CustomDay"
-        :href="`/api/queer-calendar-${config.locale}-${year}-${event.getUuid($config.public.baseUrl)}.ics`"
+        :href="`/api/queer-calendar-${config.locale}-${year}-${event.getUuid(getUrlForLocale(config.locale))}.ics`"
         class="small"
         :aria-label="`${$t('crud.download')} .ics`"
         :title="`${$t('crud.download')} .ics`"

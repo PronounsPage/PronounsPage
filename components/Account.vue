@@ -347,7 +347,7 @@ import { socialProviders } from '../src/socialProviders.ts';
 import { usernameRegex } from '../src/username.ts';
 import { useMainStore } from '../store/index.ts';
 
-import { getUrlsForAllLocales } from '~/src/domain.ts';
+import { getUrlForLocale, getUrlsForAllLocales } from '~/src/domain.ts';
 import type { Profile } from '~/src/profile.ts';
 
 export default defineComponent({
@@ -371,11 +371,11 @@ export default defineComponent({
         });
 
         const config = useConfig();
-        const runtimeConfig = useRuntimeConfig();
+        const baseUrl = getUrlForLocale(config.locale);
 
         return {
             config,
-            universalDomains: getUrlsForAllLocales(config.locale).filter((x) => x !== runtimeConfig.public.baseUrl),
+            universalDomains: getUrlsForAllLocales(config.locale).filter((url) => url !== baseUrl),
             dialogue,
             user,
             username: ref(user.value.username),
