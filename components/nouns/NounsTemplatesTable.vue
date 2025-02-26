@@ -34,7 +34,12 @@ const templates = computed((): (MinimalNoun & { id: string })[] => {
 </script>
 
 <template>
-    <Table ref="table" :data="templates" fixed>
+    <Table
+        ref="table"
+        :data="templates"
+        fixed
+        :class="['nouns-table', config.nouns.nonbinary ? 'nouns-table-nonbinary' : '']"
+    >
         <template #header>
             <div v-for="gender in availableGenders(config)" :key="gender" class="d-none d-md-block bold">
                 <NounsGenderLabel :gender="gender" />
