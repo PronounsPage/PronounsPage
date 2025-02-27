@@ -17,7 +17,7 @@ import type { UserRow } from './user.ts';
 
 import type { Config } from '~/locale/config.ts';
 import type { StatRow } from '~/server/admin.ts';
-import { getLocale, loadConfig } from '~/server/data.ts';
+import { getLocale, loadConfig, loadTranslator } from '~/server/data.ts';
 
 interface BanProposalRow {
     id: string;
@@ -274,7 +274,10 @@ router.post('/admin/apply-ban/:username/:id', handleErrorAsync(async (req, res) 
             WHERE id = ${user.id}
         `);
         await archiveBan(req.db, user);
-        mailer(user.email, 'ban', { reason: proposal.bannedReason, username: normalise(req.params.username) });
+        await mailer(user.email, 'ban', await loadTranslator(locale), {
+            reason: proposal.bannedReason,
+            username: normalise(req.params.username),
+        });
         await auditLog(req, 'mod/banned', {
             userId: user.id,
             terms: proposal.bannedTerms,
@@ -373,6 +376,8 @@ router.post('/admin/mod-message/:username', handleErrorAsync(async (req, res) =>
         return res.status(400).json({ error: 'Bad request' });
     }
 
+    const locale = getLocale(getH3Event(req));
+
     const user = await fetchUserByUsername(req.db, req.params.username);
 
     if (!user) {
@@ -386,7 +391,7 @@ router.post('/admin/mod-message/:username', handleErrorAsync(async (req, res) =>
         ${req.body.message}
     )`);
 
-    mailer(user.email, 'modMessage', {
+    await mailer(user.email, 'modMessage', await loadTranslator(locale), {
         message: req.body.message,
         username: req.params.username,
         modUsername: req.user!.username,
@@ -433,7 +438,7 @@ router.post('/admin/overwrite-sensitive/:username', handleErrorAsync(async (req,
     await req.db.get(SQL`UPDATE profiles SET sensitive = ${JSON.stringify(req.body.sensitive)} WHERE userId=${user.id} AND locale=${locale}`);
 
     if (req.body.sensitive.length) {
-        mailer(user.email, 'sensitiveApplied', {
+        await mailer(user.email, 'sensitiveApplied', await loadTranslator(locale), {
             warnings: req.body.sensitive.join('; '),
             username: req.params.username,
             modUsername: req.user!.username,

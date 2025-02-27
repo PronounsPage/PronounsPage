@@ -8,7 +8,7 @@ import { auditLog } from '../audit.ts';
 
 import { deduplicateEmailPreset } from './user.ts';
 
-import { getLocale } from '~/server/data.ts';
+import { getLocale, loadTranslator } from '~/server/data.ts';
 
 const router = Router();
 
@@ -42,7 +42,7 @@ router.post('/translations/propose', handleErrorAsync(async (req, res) => {
     });
 
     for (const { email } of await findAdmins(req.db, locale, 'translations')) {
-        await deduplicateEmailPreset(req.db, email, 'translationProposed', { locale });
+        await deduplicateEmailPreset(req.db, email, 'translationProposed', await loadTranslator(locale), { locale });
     }
 
     return res.json('OK');
@@ -95,7 +95,7 @@ router.post('/translations/accept-proposal', handleErrorAsync(async (req, res) =
     await req.db.get(SQL`UPDATE translations SET status = ${TRANSLATION_STATUS.APPROVED} WHERE id = ${req.body.id}`);
 
     for (const { email } of await findAdmins(req.db, locale, 'code')) {
-        await deduplicateEmailPreset(req.db, email, 'translationToMerge', { locale });
+        await deduplicateEmailPreset(req.db, email, 'translationToMerge', await loadTranslator(locale), { locale });
     }
 
     await auditLog(req, 'translations/accepted', { locale, id: req.body.id });
