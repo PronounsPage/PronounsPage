@@ -95,7 +95,7 @@ deploy en-simple:
         ENVIRONMENT_PATTERN: '/(^|,)(en-simple|unpublished)(,|$)/'
 
 deploy eo:
-    <<: *deploy-unpublished
+    <<: *deploy-production
     variables:
         ENVIRONMENT_INSTANCE: 'eo'
         ENVIRONMENT_DOMAIN: 'pronomejo.net'

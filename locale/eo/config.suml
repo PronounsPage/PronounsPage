@@ -235,7 +235,7 @@ user:
     enabled: true
     route: 'konto'
     termsRoute: 'uzkondiĉoj'
-    privacyRoute: 'privacy' # TODO
+    privacyRoute: 'privateco'
 
 profile:
     enabled: true
