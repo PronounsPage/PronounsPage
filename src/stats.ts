@@ -13,6 +13,8 @@ import mailer from '../server/mailer.ts';
 import { newDate } from './helpers.ts';
 import { listMissingTranslations } from './missingTranslations.ts';
 
+import { loadTranslator } from '~/server/data.ts';
+
 const formatDate = (d: Date): string => {
     return `${
         d.getFullYear()
@@ -147,13 +149,15 @@ export const calculateStats = async (
     allLocales: Record<string, LocaleDescription>,
     projectDir: string,
 ): Promise<LocaleStats[]> => {
+    const translator = await loadTranslator('_');
+
     const id = ulid();
 
     const heartbeat = await checkHeartbeat();
 
     const cardsQueue = (await db.get('SELECT count(*) as c FROM profiles WHERE card = \'\' OR cardDark = \'\'') as { c: number }).c;
     if (cardsQueue > 64 && deduplicateAdminMail(projectDir, 'cards', 60 * 60)) {
-        mailer('technical@pronouns.page', 'cardsWarning', { count: cardsQueue });
+        await mailer('technical@pronouns.page', 'cardsWarning', translator, { count: cardsQueue });
     }
     const linksQueue = (await db.get(
         `SELECT count(*) as c
@@ -161,7 +165,7 @@ export const calculateStats = async (
         WHERE (expiresAt IS NULL OR expiresAt <= ${newDate().getTime() / 1000})`,
     ) as { c: number }).c;
     if (linksQueue > 256 && deduplicateAdminMail(projectDir, 'links', 60 * 60)) {
-        mailer('technical@pronouns.page', 'linksWarning', { count: linksQueue });
+        await mailer('technical@pronouns.page', 'linksWarning', translator, { count: linksQueue });
     }
 
     const stats = [];
