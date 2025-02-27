@@ -39,7 +39,8 @@ import type { SocialProfilePayload } from '../social.ts';
 
 import { addMfaInfo } from './mfa.ts';
 
-import { getLocale } from '~/server/data.ts';
+import { getLocale, loadTranslator } from '~/server/data.ts';
+import type { Translator } from '~/src/translator.ts';
 
 const config = loadSuml('config') as Config;
 
@@ -345,6 +346,7 @@ export const deduplicateEmailPreset = async (
     db: Database,
     email: string,
     template: string,
+    translator: Translator,
     params = {},
     ttl = 5 * 60,
 ) => {
@@ -352,7 +354,7 @@ export const deduplicateEmailPreset = async (
         db,
         email,
         async () => {
-            mailer(email, template, params);
+            mailer(email, template, translator, params);
         },
         async () => {
         },
@@ -478,6 +480,8 @@ router.post('/user/init', handleErrorAsync(async (req, res) => {
         return res.json({ error: 'captcha.invalid' });
     }
 
+    const locale = getLocale(getH3Event(req));
+
     let user: UserRow | undefined = undefined;
     let usernameOrEmail = req.body.usernameOrEmail;
 
@@ -533,7 +537,7 @@ router.post('/user/init', handleErrorAsync(async (req, res) => {
             async () => {
                 codeKey = await saveAuthenticator(req.db, 'email', user!, payload, 15);
 
-                mailer(payload.email, 'confirmCode', { code: payload.code });
+                await mailer(payload.email, 'confirmCode', await loadTranslator(locale), { code: payload.code });
 
                 await auditLog({ user }, 'auth/requested_email_code', { email: payload.email });
             },
@@ -637,6 +641,8 @@ router.post('/user/change-email', handleErrorAsync(async (req, res) => {
         return res.json({ error: 'user.account.changeEmail.taken' });
     }
 
+    const locale = getLocale(getH3Event(req));
+
     if (!req.body.authId) {
         if (!await validateCaptcha(req.body.captchaToken)) {
             return res.json({ error: 'captcha.invalid' });
@@ -650,7 +656,7 @@ router.post('/user/change-email', handleErrorAsync(async (req, res) => {
 
         const authId = await saveAuthenticator(req.db, 'changeEmail', req.user, payload, 15);
 
-        mailer(payload.to, 'confirmCode', { code: payload.code });
+        await mailer(payload.to, 'confirmCode', await loadTranslator(locale), { code: payload.code });
 
         await auditLog(req, 'auth/change_email_requested', {
             from: req.user.email,
