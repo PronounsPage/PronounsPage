@@ -791,7 +791,7 @@ crud:
     all: 'Ĉio'
     author: 'Aldonita de'
     saved: 'Ŝanĝoj sukcese konserviĝis!'
-    loginRequired: '{/account=Ensalutu} por sendi enigaĵon'
+    loginRequired: '{/konto=Ensalutu} por sendi enigaĵon'
     download: 'Elŝuti'
     loadAll: 'Ŝargi ĉion…'
     validation:
