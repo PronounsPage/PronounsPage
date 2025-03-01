@@ -5,21 +5,17 @@ import { getH3Event } from 'h3-express';
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
-import type { Translations } from '../../locale/translations.ts';
 import { clearKey, handleErrorAsync } from '../../src/helpers.ts';
 import type { User } from '../../src/user.ts';
 import { auditLog } from '../audit.ts';
 import type { Database } from '../db.ts';
-import { loadSuml } from '../loader.ts';
 import { registerLocaleFont } from '../localeFont.ts';
 
 import type { SourceRow } from './sources.ts';
 import type { UserRow } from './user.ts';
 
-import { getLocale, loadConfig } from '~/server/data.ts';
+import { getLocale, loadConfig, loadTranslator } from '~/server/data.ts';
 import { availableGenders, iconUnicodesByGender, longIdentifierByGender } from '~/src/nouns.ts';
-
-const translations = loadSuml('translations') as Translations;
 
 interface NounRow {
     id: string;
@@ -220,7 +216,7 @@ router.post('/nouns/remove/:id', handleErrorAsync(async (req, res) => {
 
 router.get('/nouns/:id.png', async (req, res) => {
     const locale = getLocale(getH3Event(req));
-    const config = await loadConfig(locale);
+    const [config, translator] = await Promise.all([loadConfig(locale), loadTranslator(locale)]);
 
     const noun = await req.db.get<NounRow>(SQL`
         SELECT * FROM nouns
@@ -268,7 +264,7 @@ router.get('/nouns/:id.png', async (req, res) => {
         context.fillText(iconUnicodesByGender[gender], column * (width - 2 * padding) / genders.length + padding, padding * 1.5);
 
         context.font = `bold 24pt '${fontName}'`;
-        const header = translations.nouns[longIdentifierByGender[gender]];
+        const header = translator.translate(`nouns.${longIdentifierByGender[gender]}`);
         context.fillText(header, column * (width - 2 * padding) / genders.length + padding + 36, padding * 1.5);
     });
 
@@ -289,7 +285,7 @@ router.get('/nouns/:id.png', async (req, res) => {
     context.fillText('\uf02c', padding, height - padding + 12);
     context.font = `16pt '${fontName}'`;
     context.fillText(
-        `${translations.domain}/${config.nouns.routeMain || config.nouns.route}`,
+        `${translator.translate('domain')}/${config.nouns.routeMain || config.nouns.route}`,
         padding + 36,
         height - padding + 10,
     );

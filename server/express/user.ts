@@ -7,7 +7,6 @@ import { getH3Event } from 'h3-express';
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
-import type { Config } from '../../locale/config.ts';
 import buildLocaleList from '../../src/buildLocaleList.ts';
 import { longtimeCookieSetting } from '../../src/cookieSettings.ts';
 import {
@@ -28,7 +27,6 @@ import type { Database } from '../db.ts';
 import { env } from '../env.ts';
 import copyImage from '../imageCopy.ts';
 import jwt from '../jwt.ts';
-import { loadSuml } from '../loader.ts';
 import mailer from '../mailer.ts';
 import {
     config as socialLoginConfig,
@@ -39,10 +37,8 @@ import type { SocialProfilePayload } from '../social.ts';
 
 import { addMfaInfo } from './mfa.ts';
 
-import { getLocale, loadTranslator } from '~/server/data.ts';
+import { getLocale, loadConfig, loadTranslator } from '~/server/data.ts';
 import type { Translator } from '~/src/translator.ts';
-
-const config = loadSuml('config') as Config;
 
 export interface UserRow {
     id: string;
@@ -761,6 +757,9 @@ router.get('/user/social/:provider', handleErrorAsync(async (req, res) => {
         return res.status(400).json({ error: 'Something went wrong… Please try again.' });
     }
 
+    const locale = getLocale(getH3Event(req));
+    const config = await loadConfig(locale);
+
     const auth = await req.db.get<AuthenticatorRow>(SQL`
         SELECT * FROM authenticators
         WHERE type = ${req.params.provider}
@@ -780,7 +779,7 @@ router.get('/user/social/:provider', handleErrorAsync(async (req, res) => {
         name: payload.name,
     }, req.params.provider);
 
-    const token = await issueAuthentication(req.db, getLocale(getH3Event(req)), dbUser, false, true);
+    const token = await issueAuthentication(req.db, locale, dbUser, false, true);
 
     // invalidate older authenticators of the same type
     await invalidateAuthenticatorsOfType(req.db, dbUser.id, req.params.provider);
@@ -808,6 +807,8 @@ router.get('/user/social/:provider', handleErrorAsync(async (req, res) => {
 
 // happens on locale
 router.get('/user/social-redirect-callback/:token', handleErrorAsync(async (req, res) => {
+    const locale = getLocale(getH3Event(req));
+    const config = await loadConfig(locale);
     res.cookie('token', req.params.token, longtimeCookieSetting).redirect(`/${config.user.route}`);
 }));
 
