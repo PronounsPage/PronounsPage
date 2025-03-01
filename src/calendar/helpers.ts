@@ -3,8 +3,9 @@ import md5 from 'js-md5';
 import nepali from 'nepali-calendar-js';
 import { v5 as uuid5 } from 'uuid';
 
-import type { Translations } from '../../locale/translations.ts';
 import { newDate } from '../helpers.ts';
+
+import type { Translator } from '~/src/translator.ts';
 
 export class Day {
     year: number;
@@ -173,8 +174,7 @@ export class Event {
 
     toIcs(
         year: number,
-        translations: Translations,
-        fallbackTranslations: Translations,
+        translator: Translator,
         clearLinkedText: (text: string, quotes?: boolean) => string,
         sequence: number = 1,
         onlyFirstDays: boolean = false,
@@ -186,11 +186,7 @@ export class Event {
         }
 
         let [name, param] = this.name.split('$');
-        if (translations.calendar.events[name] !== undefined) {
-            name = translations.calendar.events[name];
-        } else if (fallbackTranslations.calendar.events[name] !== undefined) {
-            name = fallbackTranslations.calendar.events[name];
-        }
+        name = translator.get<string | undefined>(`calendar.events.${name}`) ?? name;
         if (param) {
             name = name.replace(/%param%/g, param);
         }
@@ -200,7 +196,7 @@ export class Event {
         let last = days[days.length - 1];
         if (onlyFirstDays && !first.equals(last)) {
             last = first;
-            name += ` (${translations.calendar.start || fallbackTranslations.calendar.start})`;
+            name += ` (${translator.translate('calendar.start')}`;
         }
         last = last.next();
 
@@ -208,7 +204,7 @@ export class Event {
             title: name,
             start: [first.year, first.month, first.day],
             end: [last.year, last.month, last.day],
-            calName: translations.calendar.headerLong + calNameExtra,
+            calName: translator.translate('calendar.headerLong') + calNameExtra,
             sequence,
         };
     }

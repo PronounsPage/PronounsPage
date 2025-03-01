@@ -6,23 +6,25 @@ import { createEvents } from 'ics';
 import SQL from 'sql-template-strings';
 
 import type { LocaleDescription } from '../../locale/locales.ts';
-import type { Translations } from '../../locale/translations.ts';
 import { Calendar, Day } from '../../src/calendar/helpers.ts';
 import type { Event } from '../../src/calendar/helpers.ts';
 import { handleErrorAsync, clearLinkedText } from '../../src/helpers.ts';
-import { loadSuml, loadSumlFromBase } from '../loader.ts';
 
 import { normalise } from './user.ts';
 
 import type { Config } from '~/locale/config.ts';
-import { getLocale, loadCalendar, loadConfig } from '~/server/data.ts';
+import { getLocale, loadCalendar, loadConfig, loadTranslator } from '~/server/data.ts';
+import type { Translator } from '~/src/translator.ts';
 
 // TODO caching? // import { caches } from "../../src/cache";
 
-const translations = loadSuml('translations') as Translations;
-const fallbackTranslations = loadSumlFromBase('locale/_base/translations') as Translations;
-
-const renderEvents = (yearEvents: Record<number, Event[]>, res: Response, onlyFirstDays: boolean = false, calNameExtra: string = '') => {
+const renderEvents = (
+    yearEvents: Record<number, Event[]>,
+    translator: Translator,
+    res: Response,
+    onlyFirstDays: boolean = false,
+    calNameExtra: string = '',
+) => {
     const events = [];
     let i = 1;
     for (const year in yearEvents) {
@@ -33,7 +35,7 @@ const renderEvents = (yearEvents: Record<number, Event[]>, res: Response, onlyFi
             if (!event) {
                 continue;
             }
-            const ics = event.toIcs(parseInt(year), translations, fallbackTranslations, clearLinkedText, i, onlyFirstDays, calNameExtra);
+            const ics = event.toIcs(parseInt(year), translator, clearLinkedText, i, onlyFirstDays, calNameExtra);
             if (ics !== null) {
                 events.push(ics);
             }
@@ -59,18 +61,24 @@ const renderEvents = (yearEvents: Record<number, Event[]>, res: Response, onlyFi
     );
 };
 
-const getEventName = (name: string): string => {
-    name = translations.calendar.events[name] || fallbackTranslations.calendar.events[name] || name;
+const getEventName = (name: string, translator: Translator): string => {
+    name = translator.get<string | undefined>(`calendar.events.${name}`) ?? name;
     name = name.replace(/{.*?=(.*?)}/g, '$1');
     return name;
 };
 
-const buildMessage = (events: string[], locale: LocaleDescription, day: Day, link: string): string | null => {
+const buildMessage = (
+    events: string[],
+    locale: LocaleDescription,
+    translator: Translator,
+    day: Day,
+    link: string,
+): string | null => {
     if (events.length === 0) {
         return null;
     }
 
-    let message = `[${locale.name}] ${day.toString()}\n\n${translations.calendar.banner}:\n`;
+    let message = `[${locale.name}] ${day.toString()}\n\n${translator.translate('calendar.banner')}:\n`;
     for (const event of events) {
         message += ` - ${event}\n`;
     }
@@ -80,7 +88,7 @@ const buildMessage = (events: string[], locale: LocaleDescription, day: Day, lin
 };
 
 const eventsSummary = async (config: Config, day: Day, locale: LocaleDescription) => {
-    const calendar = await loadCalendar(config.locale);
+    const [translator, calendar] = await Promise.all([loadTranslator(config.locale), loadCalendar(config.locale)]);
     const eventsRaw = calendar.getCurrentYear()!.eventsByDate[day.toString()];
 
     const link = `${locale.url}/${encodeURIComponent(config.calendar!.route!)}/${day}`;
@@ -90,13 +98,13 @@ const eventsSummary = async (config: Config, day: Day, locale: LocaleDescription
     const events = [];
     if (eventsRaw !== undefined && eventsRaw.length > 0) {
         for (const event of eventsRaw) {
-            events.push(getEventName(event.name));
+            events.push(getEventName(event.name, translator));
             delete event.daysMemoise;
         }
     }
     let eventsForMessage = [...events];
     while (true) {
-        message = buildMessage(eventsForMessage, locale, day, link);
+        message = buildMessage(eventsForMessage, locale, translator, day, link);
 
         if (message === null || message.length <= 280) {
             break;
@@ -147,17 +155,19 @@ router.get('/calendar/:year-:month-:day', handleErrorAsync(async (req, res) => {
 }));
 
 router.get(`/queer-calendar-:locale.ics`, handleErrorAsync(async (req, res) => {
-    const calendar = await loadCalendar(req.params.locale);
+    const [translator, calendar] =
+        await Promise.all([loadTranslator(req.params.locale), loadCalendar(req.params.locale)]);
     const events: Record<number, Event[]> = {};
     for (const year of calendar.getAllYears()) {
         events[year.year] = year.events;
     }
 
-    renderEvents(events, res, req.query.only_first_days !== undefined);
+    renderEvents(events, translator, res, req.query.only_first_days !== undefined);
 }));
 
 router.get(generateURIEncodedPathAlternative(`/queer-calendar-:locale-@:username.ics`), handleErrorAsync(async (req, res) => {
-    const calendar = await loadCalendar(req.params.locale);
+    const [translator, calendar] =
+        await Promise.all([loadTranslator(req.params.locale), loadCalendar(req.params.locale)]);
     const profiles = await req.db.all<Pick<ProfileRaw, 'events' | 'customEvents'>>(SQL`
         SELECT events, customEvents FROM profiles p
         LEFT JOIN users u ON p.userId = u.id
@@ -179,27 +189,29 @@ router.get(generateURIEncodedPathAlternative(`/queer-calendar-:locale-@:username
         groupedEvents[year.year] = events;
     }
 
-    renderEvents(groupedEvents, res, req.query.only_first_days !== undefined, ` (@${req.params.username})`);
+    renderEvents(groupedEvents, translator, res, req.query.only_first_days !== undefined, ` (@${req.params.username})`);
 }));
 
 router.get(`/queer-calendar-:locale-:year-:uuid.ics`, handleErrorAsync(async (req, res) => {
-    const calendar = await loadCalendar(req.params.locale);
+    const [translator, calendar] =
+        await Promise.all([loadTranslator(req.params.locale), loadCalendar(req.params.locale)]);
     const year = calendar.getYear(parseInt(req.params.year));
     if (!year) {
         return res.status(404).json({ error: 'Not found' });
     }
 
-    renderEvents({ [year.year]: [year.eventsByUuid[req.params.uuid]] }, res);
+    renderEvents({ [year.year]: [year.eventsByUuid[req.params.uuid]] }, translator, res);
 }));
 
 router.get(`/queer-calendar-:locale-:year.ics`, handleErrorAsync(async (req, res) => {
-    const calendar = await loadCalendar(req.params.locale);
+    const [translator, calendar] =
+        await Promise.all([loadTranslator(req.params.locale), loadCalendar(req.params.locale)]);
     const year = calendar.getYear(parseInt(req.params.year));
     if (!year) {
         return res.status(404).json({ error: 'Not found' });
     }
 
-    renderEvents({ [year.year]: year.events }, res);
+    renderEvents({ [year.year]: year.events }, translator, res);
 }));
 
 export default router;
