@@ -3,11 +3,7 @@ import fs from 'fs';
 import SentryCli from '@sentry/cli';
 
 import './setup.ts';
-import type { Config } from '../locale/config.ts';
-import allLocales from '../locale/locales.ts';
-
-import { env } from './env.ts';
-import { loadSuml } from './loader.ts';
+import { getUrlForLocale } from '../src/domain.ts';
 
 const __dirname = new URL('.', import.meta.url).pathname;
 
@@ -34,13 +30,12 @@ const notifyDeployment = async () => {
     }
 
     const version = fs.readFileSync(`${__dirname}/../cache/version`, 'utf-8');
-    const config = loadSuml('config') as Config;
-    const environment = env === 'production' ? config.locale : env!;
+    const environment = process.env.NUXT_PUBLIC_ENV ?? 'default';
 
     const sentryCli = new SentryCli();
     await sentryCli.releases.newDeploy(version, {
         env: environment,
-        url: allLocales.find((locale) => locale.code === config.locale)?.url,
+        url: getUrlForLocale('_'),
     });
     process.stdout.write(`Sent deployment information for environment ${environment} to Sentry`);
 };
