@@ -9,11 +9,11 @@ import routerOptions from '~/app/router.options.ts';
 import type { Config } from '~/locale/config.ts';
 import allLocales from '~/locale/locales.ts';
 import type { Translations } from '~/locale/translations.ts';
-import { loadSumlFromBase } from '~/server/loader.ts';
+import { loadSuml } from '~/server/loader.ts';
 import { loadConfig } from '~/src/data.ts';
 import { deepGet, deepListKeys } from '~/src/helpers.ts';
 
-const baseTranslations = loadSumlFromBase('locale/_base/translations') as Translations;
+const baseTranslations = await loadSuml<Translations>('locale/_base/translations.suml');
 const typeFlexibleKeys = new Set(['home.generator.alt']);
 
 interface CustomMatchers<R> {
@@ -93,9 +93,9 @@ vi.mock('~/src/data.ts');
 
 const pathRegex = /\{(\/[^}]+?)(?:#[^}]+)?=[^}]+\}/g;
 
-describe.each(allLocales)('translations for $code', ({ code, published }) => {
-    const config = loadSumlFromBase(`locale/${code}/config`) as Config;
-    const translations = loadSumlFromBase(`locale/${code}/translations`) as Translations;
+describe.each(allLocales)('translations for $code', async ({ code, published }) => {
+    const config = await loadSuml<Config>(`locale/${code}/config.suml`);
+    const translations = await loadSuml<Translations>(`locale/${code}/translations.suml`);
 
     beforeAll(() => {
         // for router.options.ts

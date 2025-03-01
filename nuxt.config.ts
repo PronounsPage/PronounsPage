@@ -14,7 +14,7 @@ import mdPlugin from './plugins/rollup/md.ts';
 import sumlPlugin from './plugins/rollup/suml.ts';
 import tsvPlugin from './plugins/rollup/tsv.ts';
 import dotenv from './server/dotenv.ts';
-import { loadSumlFromBase } from './server/loader.ts';
+import { loadSuml } from './server/loader.ts';
 
 interface TranslatedRoute {
     paths: string[];
@@ -29,8 +29,8 @@ declare module 'nuxt/app' {
 
 dotenv();
 
-const config = loadSumlFromBase('locale/_/config') as Config;
-const translations = loadSumlFromBase('locale/_/translations') as Translations;
+const config = await loadSuml<Config>('locale/_/config.suml');
+const translations = await loadSuml<Translations>('locale/_/translations.suml');
 
 const locale = config.locale;
 const title = translations.title;
@@ -209,7 +209,7 @@ export default defineNuxtConfig({
     hooks: {
         async 'pages:extend'(routes) {
             for (const code of codes) {
-                const config = loadSumlFromBase(`locale/${code}/config`) as Config;
+                const config = await loadSuml<Config>(`locale/${code}/config.suml`);
                 for (const subroute of config.nouns.subroutes || []) {
                     routes.push({
                         path: `/${encodeURIComponent(subroute)}`,

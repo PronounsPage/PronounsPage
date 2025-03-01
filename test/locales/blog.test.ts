@@ -11,7 +11,7 @@ import { describe, expect, test } from 'vitest';
 import type { Config } from '~/locale/config.ts';
 import allLocales from '~/locale/locales.ts';
 import type { Translations } from '~/locale/translations.ts';
-import { loadSumlFromBase } from '~/server/loader.ts';
+import { loadSuml } from '~/server/loader.ts';
 import { extractMetadata } from '~/src/blog/metadata.ts';
 import parseMarkdown from '~/src/parseMarkdown.ts';
 import { Translator } from '~/src/translator.ts';
@@ -64,11 +64,11 @@ declare module 'vitest' {
 
 expect.extend({ toBeValidHTML });
 
-const baseTranslations = loadSumlFromBase('locale/_base/translations') as Translations;
+const baseTranslations = await loadSuml<Translations>('locale/_base/translations.suml');
 
 describe.each(allLocales)('blog in $code', async ({ code }) => {
-    const config = loadSumlFromBase(`locale/${code}/config`) as Config;
-    const translations = loadSumlFromBase(`locale/${code}/translations`) as Translations;
+    const config = await loadSuml<Config>(`locale/${code}/config.suml`);
+    const translations = await loadSuml<Translations>(`locale/${code}/translations.suml`);
 
     const translator = new Translator(translations, baseTranslations, config);
 
