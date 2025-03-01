@@ -7,13 +7,13 @@ import type { Config } from '../locale/config.ts';
 import type { LocaleDescription } from '../locale/locales.ts';
 import type { Translations } from '../locale/translations.ts';
 import type { Database } from '../server/db.ts';
-import { loadSumlFromBase } from '../server/loader.ts';
 import mailer from '../server/mailer.ts';
 
 import { newDate } from './helpers.ts';
 import { listMissingTranslations } from './missingTranslations.ts';
 
 import { loadTranslator } from '~/server/data.ts';
+import { loadSuml } from '~/server/loader.ts';
 
 const formatDate = (d: Date): string => {
     return `${
@@ -190,15 +190,15 @@ export const calculateStats = async (
         },
     });
 
-    const baseTranslations = loadSumlFromBase('locale/_base/translations') as Translations;
+    const baseTranslations = await loadSuml<Translations>('locale/_base/translations.suml');
 
     for (const locale in allLocales) {
         if (!Object.hasOwn(allLocales, locale)) {
             continue;
         }
 
-        const translations = loadSumlFromBase(`locale/${locale}/translations`) as Translations;
-        const config = loadSumlFromBase(`locale/${locale}/config`) as Config;
+        const translations = await loadSuml<Translations>(`locale/${locale}/translations.suml`);
+        const config = await loadSuml<Config>(`locale/${locale}/config.suml`);
         const missingTranslations = listMissingTranslations(translations, baseTranslations, config)
             .filter((k) => !k.startsWith('flags_alt.'))
             .length;
