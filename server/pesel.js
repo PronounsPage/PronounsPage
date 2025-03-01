@@ -1,13 +1,4 @@
-import fs from 'fs';
-
-import Papa from 'papaparse';
-
-const loadTsv = (name) => Papa.parse(fs.readFileSync(name).toString(), {
-    dynamicTyping: true,
-    header: true,
-    skipEmptyLines: true,
-    delimiter: '\t',
-}).data;
+import { loadTsv } from '~/server/loader.js';
 
 const _each = (obj, callable) => {
     const ret = [];
@@ -21,10 +12,10 @@ const _each = (obj, callable) => {
     return ret;
 };
 
-const peselK1 = loadTsv(`./locale/${process.env.NUXT_PUBLIC_LOCALE ?? '_'}/names/K1.tsv`);
-const peselK2 = loadTsv(`./locale/${process.env.NUXT_PUBLIC_LOCALE ?? '_'}/names/K2.tsv`);
-const peselM1 = loadTsv(`./locale/${process.env.NUXT_PUBLIC_LOCALE ?? '_'}/names/M1.tsv`);
-const peselM2 = loadTsv(`./locale/${process.env.NUXT_PUBLIC_LOCALE ?? '_'}/names/M2.tsv`);
+const peselK1 = await loadTsv(`locale/${process.env.NUXT_PUBLIC_LOCALE ?? '_'}/names/K1.tsv`);
+const peselK2 = await loadTsv(`locale/${process.env.NUXT_PUBLIC_LOCALE ?? '_'}/names/K2.tsv`);
+const peselM1 = await loadTsv(`locale/${process.env.NUXT_PUBLIC_LOCALE ?? '_'}/names/M1.tsv`);
+const peselM2 = await loadTsv(`locale/${process.env.NUXT_PUBLIC_LOCALE ?? '_'}/names/M2.tsv`);
 
 const pesel = {};
 for (const [names, sex, ordinal] of [
