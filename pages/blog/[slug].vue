@@ -160,14 +160,14 @@ onMounted(async () => {
    }
 
    .spoiler {
-           background-color: $dark;
-           color: $dark;
-           padding: map-get($spacers, 1);
-           border-radius: $border-radius;
-           cursor: pointer;
-           transition: background-color .2s ease-in-out;
-           &:hover {
-               background-color: $light;
-           }
+       background-color: $primary-bg-subtle;
+       color: $primary-bg-subtle;
+       padding: map-get($spacers, 1);
+       border-radius: $border-radius;
+       cursor: pointer;
+       transition: color .2s ease-in-out;
+       &:hover {
+           color: $black;
        }
+   }
 </style>

@@ -360,10 +360,10 @@ body[data-theme="dark"] {
     }
 
     .spoiler {
-        background-color: $light;
-        color: $light;
+        background-color: $primary-bg-subtle-dark;
+        color: $primary-bg-subtle-dark;
         &:hover {
-            background-color: $dark;
+            color: $white;
         }
     }
 
