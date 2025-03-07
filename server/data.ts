@@ -1,6 +1,5 @@
 import type { H3Event } from 'h3';
 
-import localeEventImports from '#virtual/calendar/events.ts';
 import type { Config } from '~/locale/config.ts';
 import type { PronounData, PronounExamplesData } from '~/locale/data.ts';
 import { loadSuml, loadTsv } from '~/server/loader.ts';
@@ -84,6 +83,7 @@ export const loadPronounExamples = async (locale: string): Promise<PronounExampl
 const calendarByLocale: Map<string, Calendar> = new Map();
 export const loadCalendar = async (locale: string): Promise<Calendar> => {
     return setDefault(calendarByLocale, locale, async () => {
+        const localeEventImports = (await import('#virtual/calendar/events.ts')).default;
         const localEvents = await localeEventImports[locale]();
         return buildCalendar(localEvents, getUrlForLocale(locale));
     });
