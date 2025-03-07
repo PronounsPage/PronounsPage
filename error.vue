@@ -1,9 +1,23 @@
 <script setup lang="ts">
+import { useHead } from '@unhead/vue';
 import type { NuxtError } from 'nuxt/app';
 
 defineProps<{
     error: NuxtError;
 }>();
+
+useHead({
+    htmlAttrs: {
+        dir: 'ltr',
+    },
+    style: [{
+        innerHTML:
+            `:root {
+              --font-headings: Quicksand;
+              --font-text: Nunito;
+            }`,
+    }],
+});
 </script>
 
 <template>
