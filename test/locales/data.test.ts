@@ -7,7 +7,7 @@ import allLocales from '~/locale/locales.ts';
 import { loadSumlFromBase } from '~/server/loader.ts';
 import { normaliseKey } from '~/src/buildPronoun.ts';
 import { Example } from '~/src/classes.ts';
-import { gendersWithNumerus } from '~/src/nouns.ts';
+import { availableGenders, gendersWithNumerus } from '~/src/nouns.ts';
 import { loadTsv } from '~/src/tsv.ts';
 
 const __dirname = new URL('.', import.meta.url).pathname;
@@ -140,7 +140,7 @@ describe.each(allLocales)('data files of $code', ({ code }) => {
         if (nounTemplates.length === 0) {
             return;
         }
-        const required = ['masc', 'fem', 'neutr', 'mascPl', 'femPl', 'neutrPl'];
+        const required = [...availableGenders(config), ...availableGenders(config).map((gender) => `${gender}Pl`)];
         const actual = Object.keys(nounTemplates[0]);
         expect(actual).toEqual(required);
     });
