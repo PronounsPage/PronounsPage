@@ -734,6 +734,10 @@ interface Endorsement {
      * valid blog slug to a review for this publication
      */
     review?: string;
+    /**
+     * dont' show the item before this date (YYYY-MM-DD)
+     */
+    published?: string;
 }
 
 export interface AcademicReference {

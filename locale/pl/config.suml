@@ -3049,6 +3049,28 @@ links:
             headline: 'Doświadczenia osób transpłciowych z postępowań o uzgodnienie płci – Raport z wywiadów pogłębionych'
             extra: ' – Małgorzata Mruk, Alexander Stachurski, Maria Włoskowicz, Noel Witek (2025)'
     endorsements:
+        poradnik_kph:
+            published: '2025-03-09'
+            author: 'Andrea Vos, Szymon Misiek, Tess Gołębiowska'
+            title: 'Jak mówić, by nie wykluczać?'
+            publisher: 'Kampania Przeciw Homofobii'
+            link: '/docs/pl/Jak mówić, by nie wykluczać.pdf'
+            description:
+                - >
+                    Poradnik od Rady Języka Neutralnego (zaimki.pl)
+                    oraz Kampanii Przeciw Homofobii dla organizacji i osób aktywistycznych
+                - >
+                    Jest szczególnie ważne, by językiem, który nie wyklucza — czy to
+                    ze względu na płeć, czy inne cechy — posługiwały się osoby
+                    aktywistyczne. Chcemy przecież, by nasza praca docierała do jak
+                    najszerszego grona, by każda osoba potrzebująca pomocy czuła się
+                    bezpiecznie w kontaktach z nami, by czuła się zaproszona do udziału
+                    w tym, nad czym pracujemy.
+                - >
+                    Dlatego stworzyłośmy ten poradnik. Chcemy w nim ująć
+                    w pigułce, o co chodzi z tym całym językiem inkluzywnym,
+                    a w szczególności chcemy się skupić na kwestiach niebinarności
+                    i języka neutralnego płciowo.
         pomiedzy:
             author: 'Renata Kim'
             title: 'Pomiędzy. Historie osób niebinarnych'
@@ -3082,6 +3104,24 @@ links:
                 - >
                     {/@szymon=Szymon} dokonał konsultacji językowej i jest wraz z kolektywem wymieniony na stronie redakcyjnej.
             review: 'mow-o-mnie-ono'
+        poczytałosie-2022:
+            author: 'Praca zbiorowa'
+            title: 'Zin „Poczytałosie”'
+            publisher: 'Rada Języka Neutralnego'
+            link: '/zin'
+            description:
+                - >
+                    Pomysł na tego zina zrodził się w rozmowie o tym, że wiele (jeśli nie większość) polskich osób
+                    niebinarnych edukuje się nt. niebinarności, używając anglojęzycznych źródeł, czy
+                    będą to artykuły, książki, czy kanały na jutubie. Wpływ angielszczyzny widać
+                    choćby w używanych pojęciach: często mówimy o misgenderingu (wciążbardziej popularnym niż złopłcienie)
+                    czy deadnamie (choć nekronim pojawia się coraz częściej),
+                    o osobach afab i amab, a jak pokazał pierwszy Niebinarny Spis Powszechny,
+                    angielskie kalki takie jak enby, agender czy genderfluid są używane dużo
+                    częściej niż niebinie, apłciowość czy płynnopłciowość. Wreszcie, nazwa
+                    prowadzonego przez nas serwisu – zaimki.pl – nawiązuje do angielskiego
+                    pytania „What are your pronouns?”, mimo że w polskim – jak wszystkie aż
+                    za dobrze wiemy – upłciowione są nie tylko zaimki.
         deaver-all-the-best:
             author: 'Mason Deaver'
             title: 'Wszystkiego, co najlepsze'
