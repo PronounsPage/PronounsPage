@@ -22,10 +22,6 @@ const { $translator: translator } = useNuxtApp();
 const route = useRoute();
 const config = useConfig();
 
-if (!config.calendar?.enabled) {
-    throw new Error('config.calendar is disabled');
-}
-
 const day = new Day(
     parseInt(route.params.year as string),
     parseInt(route.params.month as string),
@@ -34,7 +30,7 @@ const day = new Day(
 
 useSimpleHead({
     title: translator.translate('calendar.headerLong'),
-    banner: `/api/${encodeURIComponent(config.calendar.route)}/${day}.png`,
+    banner: `calendar/${config.locale}/${day}.png`,
 }, translator);
 
 const year = (await loadCalendar()).getYear(day.year);

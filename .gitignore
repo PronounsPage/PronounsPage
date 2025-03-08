@@ -17,8 +17,7 @@
 /locale/*.schema.json
 
 /cache
-/public/card
-/public/calendar
+/calendar
 
 /test/output
 

@@ -1,8 +1,7 @@
 import fs from 'node:fs/promises';
 
 import { createCanvas, loadImage } from 'canvas';
-import type { Canvas, CanvasRenderingContext2D, Image } from 'canvas';
-import Pageres from 'pageres';
+import type { CanvasRenderingContext2D, Image } from 'canvas';
 import sharp from 'sharp';
 import SQL from 'sql-template-strings';
 
@@ -52,38 +51,6 @@ const imageSize = 200;
 const leftRatio = 4;
 
 const getBannerKey = defineCachedFunction(async (path: string, db: Database) => {
-    let result = undefined;
-    if (path === 'zaimki') {
-        result = await drawDefault();
-    }
-    if (path.startsWith('@')) {
-        const user = await db.get<Pick<User, 'id' | 'username' | 'email' | 'avatarSource'>>(SQL`SELECT id, username, email, avatarSource FROM users WHERE username=${path.substring(1)}`);
-        if (user) {
-            result = await drawProfileBanner(user, db);
-        }
-    }
-    if (config.calendar?.enabled && path.startsWith(config.calendar.route)) {
-        result = await drawCalendar(path.substring(config.calendar.route.length + 1));
-    }
-    if (!result) {
-        const usage = buildPronounUsage(pronounLibrary, path, config, translator);
-        if (usage !== null) {
-            result = await drawPronounUsage(usage);
-        }
-    }
-    if (!result) {
-        result = await drawDefault();
-    }
-
-    await useStorage('data').setItemRaw<Buffer>(`banner:${result.key}`, result.buffer);
-    return result.key;
-}, {
-    name: 'banner',
-    getKey: (path) => path,
-    maxAge: 24 * 60 * 60,
-});
-
-const createBaseCanvas = async (): Promise<{ canvas: Canvas; context: CanvasRenderingContext2D; fontName: string }> => {
     const fontName = registerLocaleFont(global.config, 'fontHeadings', ['regular', 'bold']);
 
     const canvas = createCanvas(width, height);
@@ -91,22 +58,46 @@ const createBaseCanvas = async (): Promise<{ canvas: Canvas; context: CanvasRend
 
     const bg = await loadImage('public/bg.png');
     context.drawImage(bg, 0, 0, width, height);
-    return { canvas, context, fontName };
-};
 
-const drawDefault = async () => {
-    const { canvas, context, fontName } = await createBaseCanvas();
+    let key = undefined;
+    if (path === 'zaimki') {
+        key = await drawDefault(context, fontName);
+    }
+    if (!key && path.startsWith('@')) {
+        const user = await db.get<Pick<User, 'id' | 'username' | 'email' | 'avatarSource'>>(SQL`SELECT id, username, email, avatarSource FROM users WHERE username=${path.substring(1)}`);
+        if (user) {
+            key = await drawProfileBanner(context, fontName, user, db);
+        }
+    }
+    if (!key) {
+        const usage = buildPronounUsage(pronounLibrary, path, config, translator);
+        if (usage !== null) {
+            key = await drawPronounUsage(context, fontName, usage);
+        }
+    }
+    if (!key) {
+        key = await drawDefault(context, fontName);
+    }
+
+    await useStorage('data').setItemRaw<Buffer>(`banner:${key}`, canvas.toBuffer(mime));
+    return key;
+}, {
+    name: 'banner',
+    getKey: (path) => path,
+    maxAge: 24 * 60 * 60,
+});
+
+const drawDefault = async (context: CanvasRenderingContext2D, fontName: string) => {
     const leftRatio = 5;
     const logo = await loadSvgImage('public/logo/logo.svg');
 
     context.drawImage(logo, width / leftRatio - imageSize / 2, height / 2 - imageSize / 2, imageSize, imageSize);
     context.font = `${translations.title.length < 10 ? 120 : translations.title.length < 14 ? 80 : 72}pt '${fontName}'`;
     context.fillText(translations.title, width / leftRatio + imageSize / 1.5, height / 2 + (translations.title.length < 10 ? 48 : translations.title.length < 14 ? 36 : 24));
-    return { key: 'default.png', buffer: canvas.toBuffer(mime) };
+    return 'default.png';
 };
 
-const drawPronounUsage = async (usage: PronounUsage) => {
-    const { canvas, context, fontName } = await createBaseCanvas();
+const drawPronounUsage = async (context: CanvasRenderingContext2D, fontName: string, usage: PronounUsage) => {
     const logo = await loadSvgImage('public/logo/logo.svg');
 
     context.drawImage(logo, width / leftRatio - imageSize / 2, height / 2 - imageSize / 2, imageSize, imageSize);
@@ -119,14 +110,15 @@ const drawPronounUsage = async (usage: PronounUsage) => {
         width / leftRatio + imageSize / 1.5,
         height / 2 + (usage.short.options.length <= 2 ? 72 : 24),
     );
-    return {
-        key: `pronoun:${usage.short.options.join('&').replaceAll(/[/:]/g, '-')}.png`,
-        buffer: canvas.toBuffer(mime),
-    };
+    return `pronoun:${usage.short.options.join('&').replaceAll(/[/:]/g, '-')}.png`;
 };
 
-const drawProfileBanner = async (user: Pick<User, 'id' | 'username' | 'email' | 'avatarSource'>, db: Database) => {
-    const { canvas, context, fontName } = await createBaseCanvas();
+const drawProfileBanner = async (
+    context: CanvasRenderingContext2D,
+    fontName: string,
+    user: Pick<User, 'id' | 'username' | 'email' | 'avatarSource'>,
+    db: Database,
+) => {
     const logoPrimary = await loadSvgImage('public/logo/logo-primary.svg');
 
     try {
@@ -143,37 +135,7 @@ const drawProfileBanner = async (user: Pick<User, 'id' | 'username' | 'email' | 
     context.drawImage(logoPrimary, width / leftRatio + imageSize, height / 2 + logoSize - 8, logoSize, logoSize);
     context.fillText(translations.title, width / leftRatio + imageSize + 36, height / 2 + 48);
 
-    return { key: `user:${user.username}.png`, buffer: canvas.toBuffer(mime) };
-};
-
-const shoot = async (url: string) => {
-    const pr = new Pageres({
-        delay: 3,
-        scale: 2,
-        launchOptions: {
-            headless: 'new',
-        },
-    });
-    pr.source(process.env.NUXT_PUBLIC_BASE_URL + url, ['1500x300']);
-    const screenshots = await pr.run();
-    return new Buffer(screenshots[0]);
-};
-
-const drawCalendar = async (date: string) => {
-    if (!config.calendar?.enabled) {
-        throw new Error('config.calendar is disabled');
-    }
-
-    let url;
-    const match = date.match(/(\d{4})-labels/);
-    if (match) {
-        const year = match[1];
-        url = `/${config.calendar.route}/${year}?layout=basic&labels=true`;
-    } else {
-        url = `/${config.calendar.route}/${date}?layout=basic`;
-    }
-
-    return { key: `calendar:${date}.png`, buffer: await shoot(url) };
+    return `user:${user.username}.png`;
 };
 
 export default defineEventHandler(async (event) => {

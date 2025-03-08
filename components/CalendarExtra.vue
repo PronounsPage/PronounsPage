@@ -39,7 +39,7 @@
                 </p>
                 <p v-else class="mb-0">
                     <a
-                        :href="`/api/banner/${encodeURIComponent(config.calendar.route)}/${year.year}.png`"
+                        :href="`/calendar/${config.locale}/${year.year}-overview.png`"
                         target="_blank"
                         rel="noopener"
                         class="btn btn-outline-primary m-1"
@@ -48,7 +48,7 @@
                         <T>calendar.view.grid</T>
                     </a>
                     <a
-                        :href="`/api/banner/${encodeURIComponent(config.calendar.route)}/${year.year}-labels.png`"
+                        :href="`/calendar/${config.locale}/${year.year}-labels.png`"
                         target="_blank"
                         rel="noopener"
                         class="btn btn-outline-primary m-1"
