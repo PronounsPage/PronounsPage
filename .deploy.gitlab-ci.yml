@@ -99,7 +99,7 @@ deploy eo:
     variables:
         ENVIRONMENT_INSTANCE: 'eo'
         ENVIRONMENT_DOMAIN: 'pronomejo.net'
-        ENVIRONMENT_PATTERN: '/(^|,)(eo|unpublished)(,|$)/'
+        ENVIRONMENT_PATTERN: '/(^|,)(eo|production)(,|$)/'
 
 deploy es:
     <<: *deploy-production
@@ -296,3 +296,10 @@ deploy test/purple:
         ENVIRONMENT_INSTANCE: 'purple'
         ENVIRONMENT_DOMAIN: 'test-purple.pronouns.page'
         ENVIRONMENT_PATTERN: '/(^|,)(test/purple|staging)(,|$)/'
+
+deploy test/single:
+    <<: *deploy-staging
+    variables:
+        ENVIRONMENT_INSTANCE: 'single'
+        ENVIRONMENT_DOMAIN: 'test-single.pronouns.page'
+        ENVIRONMENT_PATTERN: '/(^|,)(test/single|staging)(,|$)/'
