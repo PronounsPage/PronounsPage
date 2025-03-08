@@ -38,11 +38,21 @@
                     </a>
                 </p>
                 <p v-else class="mb-0">
-                    <a :href="`/calendar/${year.year}-overview.png`" target="_blank" rel="noopener" class="btn btn-outline-primary m-1">
+                    <a
+                        :href="`/api/banner/${encodeURIComponent(config.calendar.route)}/${year.year}.png`"
+                        target="_blank"
+                        rel="noopener"
+                        class="btn btn-outline-primary m-1"
+                    >
                         <Icon v="table" />
                         <T>calendar.view.grid</T>
                     </a>
-                    <a :href="`/calendar/${year.year}-labels.png`" target="_blank" rel="noopener" class="btn btn-outline-primary m-1">
+                    <a
+                        :href="`/api/banner/${encodeURIComponent(config.calendar.route)}/${year.year}-labels.png`"
+                        target="_blank"
+                        rel="noopener"
+                        class="btn btn-outline-primary m-1"
+                    >
                         <Icon v="list" />
                         <T>calendar.view.list</T>
                     </a>

@@ -18,7 +18,6 @@ import './globals.ts';
 import dbConnection from './db.ts';
 import type { Database, SQLQuery } from './db.ts';
 import adminRoute from './express/admin.ts';
-import bannerRoute from './express/banner.ts';
 import calendarRoute from './express/calendar.ts';
 import censusRoute from './express/census.ts';
 import discord from './express/discord.ts';
@@ -145,7 +144,6 @@ router.use(grantOverridesRoute);
 router.use(grant.express()(config));
 
 router.use(homeRoute);
-router.use(bannerRoute);
 router.use(sentryRoute);
 
 if (!global.config.macrolanguage?.enabled) {

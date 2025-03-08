@@ -21,6 +21,9 @@ definePageMeta({
 const { $translator: translator } = useNuxtApp();
 const route = useRoute();
 const config = useConfig();
+if (!config.calendar?.enabled) {
+    throw new Error('config.calendar is disabled');
+}
 
 const calendar = await loadCalendar();
 const year = route.params.year
@@ -30,7 +33,7 @@ const year = route.params.year
 if (year) {
     useSimpleHead({
         title: translator.translate('calendar.headerLong'),
-        banner: `calendar/${year.year}-overview.png`,
+        banner: `/api/${encodeURIComponent(config.calendar.route)}/${year.year}.png`,
     }, translator);
 }
 
