@@ -113,6 +113,7 @@ export default defineNuxtConfig({
         esbuild: {
             options: esBuildOptions,
         },
+        preset: 'node-cluster',
     },
     serverHandlers: [
         {
