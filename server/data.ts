@@ -26,6 +26,9 @@ export const getLocale = (event: H3Event): string => {
     if (typeof query.locale === 'string') {
         return query.locale;
     }
+    console.log('request url', getRequestURL(event));
+    console.log('request url with X-Forwarded-Host', getRequestURL(event, { xForwardedHost: true }));
+    console.log('headers', getHeaders(event));
     return getLocaleForUrl(getRequestURL(event, { xForwardedHost: true })) ?? '_';
 };
 
