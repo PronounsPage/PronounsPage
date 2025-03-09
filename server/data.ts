@@ -26,7 +26,7 @@ export const getLocale = (event: H3Event): string => {
     if (typeof query.locale === 'string') {
         return query.locale;
     }
-    return getLocaleForUrl(getRequestURL(event)) ?? '_';
+    return getLocaleForUrl(getRequestURL(event, { xForwardedHost: true })) ?? '_';
 };
 
 const configByLocale: Map<string, Config> = new Map();
