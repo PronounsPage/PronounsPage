@@ -16,7 +16,7 @@ const WORKSHOPS_PL_DESC = 'Oferujemy szkolenia i warsztaty dla firm i organizacj
 const WORKSHOPS_EN_LINK = 'https://en.pronouns.page/workshops';
 const WORKSHOPS_EN_DESC = 'We offer training and workshops for companies and organisations.';
 const PHS_LINK = 'https://polishheritage.shop/?utm_source=pp&utm_medium=banner&utm_campaign=launch';
-const PHS_DESC = 'Polish Heritage Shop: Taste of Polish culture, humor and tradition.'
+const PHS_DESC = 'Polish Heritage Shop: Taste of Polish culture, humor and tradition.';
 
 export const adsInternal: Ad[] = [
     {
