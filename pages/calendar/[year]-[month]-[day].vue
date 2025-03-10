@@ -20,6 +20,7 @@ definePageMeta({
 
 const { $translator: translator } = useNuxtApp();
 const route = useRoute();
+const config = useConfig();
 
 const day = new Day(
     parseInt(route.params.year as string),
@@ -29,10 +30,9 @@ const day = new Day(
 
 useSimpleHead({
     title: translator.translate('calendar.headerLong'),
-    banner: `calendar/${day}.png`,
+    banner: `calendar/${config.locale}/${day}.png`,
 }, translator);
 
-const config = useConfig();
 const year = (await loadCalendar()).getYear(day.year);
 
 const basic = route.query.layout === 'basic';

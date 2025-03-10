@@ -2,19 +2,17 @@ import fs from 'node:fs/promises';
 
 import { createCanvas, loadImage } from 'canvas';
 import type { CanvasRenderingContext2D, Image } from 'canvas';
-import { Router } from 'express';
 import sharp from 'sharp';
 import SQL from 'sql-template-strings';
 
-import type { Translations } from '../../locale/translations.ts';
-import { buildPronounUsage } from '../../src/buildPronoun.ts';
-import type { PronounUsage } from '../../src/classes.ts';
-import { handleErrorAsync } from '../../src/helpers.ts';
-import { Translator } from '../../src/translator.ts';
-import type { User } from '../../src/user.ts';
-import avatar from '../avatar.ts';
-import { loadSuml, loadSumlFromBase } from '../loader.ts';
-import { registerLocaleFont } from '../localeFont.ts';
+import type { Translations } from '../../../locale/translations.ts';
+import { buildPronounUsage } from '../../../src/buildPronoun.ts';
+import type { PronounUsage } from '../../../src/classes.ts';
+import { Translator } from '../../../src/translator.ts';
+import type { User } from '../../../src/user.ts';
+import avatar from '../../avatar.ts';
+import { loadSuml, loadSumlFromBase } from '../../loader.ts';
+import { registerLocaleFont } from '../../localeFont.ts';
 
 import { pronounLibrary } from '~/server/data.ts';
 import type { Database } from '~/server/db.ts';
@@ -45,8 +43,6 @@ const loadSvgImage = async (svg: string): Promise<Image> => {
         .toBuffer();
     return await loadImage(pngBuffer);
 };
-
-const router = Router();
 
 const width = 1200;
 const height = 600;
@@ -142,12 +138,12 @@ const drawProfileBanner = async (
     return `user:${user.username}.png`;
 };
 
-router.get('/banner/:pronounName*.png', handleErrorAsync(async (req, res) => {
-    const path = (req.params.pronounName + req.params[0]).replace(/(&amp)+$/, '');
+export default defineEventHandler(async (event) => {
+    const path = (getRouterParam(event, 'path', { decode: true }) ?? '').replace(/(&amp)+$/, '').replace(/\.png$/, '');
+    const db = useDatabase();
 
-    const key = await getBannerKey(path, req.db);
+    const key = await getBannerKey(path, db);
     const banner = await useStorage('data').getItemRaw<Buffer>(`banner:${key}`);
-    return res.set('content-type', mime).send(banner);
-}));
-
-export default router;
+    appendHeader(event, 'content-type', mime);
+    return banner;
+});
