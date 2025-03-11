@@ -5,13 +5,10 @@ import * as Sentry from '@sentry/node';
 import nodemailer from 'nodemailer';
 import type StreamTransport from 'nodemailer/lib/stream-transport/index.d.ts';
 
-import dotenv from './dotenv.ts';
 import { env } from './env.ts';
 import { rootDir } from './paths.ts';
 
 import type { Translator } from '~/src/translator.ts';
-
-dotenv();
 
 const color = '#C71585';
 const logo = fs.readFileSync(`${rootDir}/public/logo/logo-primary.svg`).toString('utf-8');

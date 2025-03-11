@@ -14,9 +14,10 @@ import { longtimeCookieSetting } from '../src/cookieSettings.ts';
 import formatError from '../src/error.ts';
 import type { User } from '../src/user.ts';
 
+import './dotenv.ts';
+
 import dbConnection from './db.ts';
 import type { Database, SQLQuery } from './db.ts';
-import dotenv from './dotenv.ts';
 import adminRoute from './express/admin.ts';
 import calendarRoute from './express/calendar.ts';
 import censusRoute from './express/census.ts';
@@ -41,8 +42,6 @@ import { config } from './social.ts';
 
 import { closeAuditLogConnection } from '~/server/audit.ts';
 import { getLocale } from '~/server/data.ts';
-
-dotenv();
 
 const MemoryStore = memorystore(session);
 

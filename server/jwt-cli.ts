@@ -1,6 +1,7 @@
 import path from 'path';
 
-import dotenv from './dotenv.ts';
+import './dotenv.ts';
+
 import jwt from './jwt.ts';
 
 // Command-line script for encrypting and decrypting JWTs. Useful for
@@ -11,18 +12,9 @@ import jwt from './jwt.ts';
 //   echo 'eyJ...' | APP_ENV=development pnpm run-file server/jwt-cli.ts decrypt
 
 /**
- * Sets up environment variables.
- */
-function setupEnv(): void {
-    dotenv();
-}
-
-/**
  * Main function.
  */
 (async () => {
-    setupEnv();
-
     if (process.argv.length < 3) {
         console.error(`Usage: ${path.relative(process.cwd(), process.argv[1])} {encrypt|decrypt}`);
         process.exit(2);

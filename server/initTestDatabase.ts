@@ -1,8 +1,9 @@
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
+import './dotenv.ts';
+
 import dbConnection from './db.ts';
-import dotenv from './dotenv.ts';
 import { env } from './env.ts';
 import jwt from './jwt.ts';
 
@@ -18,13 +19,6 @@ const __dirname = new URL('.', import.meta.url).pathname;
 
 if (env !== 'development') {
     throw new Error('This script should only be run in development mode');
-}
-
-/**
- * Sets up environment variables.
- */
-function setupEnv(): void {
-    dotenv();
 }
 
 /**
@@ -78,7 +72,6 @@ async function initTestDatabase(): Promise<string> {
     return token;
 }
 
-setupEnv();
 await migrate();
 const token = await initTestDatabase();
 
