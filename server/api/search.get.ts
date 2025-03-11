@@ -4,6 +4,7 @@ import { JSDOM } from 'jsdom';
 import marked from 'marked';
 import MiniSearch from 'minisearch';
 import type { MatchInfo, SearchResult, AsPlainObject, Options } from 'minisearch';
+import type { RuntimeConfig } from 'nuxt/schema';
 
 import type { Config } from '~/locale/config.ts';
 import { getPosts } from '~/server/blog.ts';
@@ -24,7 +25,7 @@ import { normaliseQuery, type SearchDocument, validateQuery } from '~/src/search
 interface SearchKind {
     kind: SearchDocument['kind'];
     options?: Partial<Options<SearchDocument>>;
-    getDocuments(config: Config): Promise<SearchDocument[]>;
+    getDocuments(config: Config, runtimeConfig: RuntimeConfig): Promise<SearchDocument[]>;
     transformDocument?(transformed: SearchDocument, termsByField: Record<string, string[]>): void;
 }
 
@@ -42,8 +43,9 @@ const DEFAULT_OPTIONS: Options<SearchDocument> = {
 const getSearchDocumentsAndIndex = defineCachedFunction(async (
     kind: SearchKind,
     config: Config,
+    runtimeConfig: RuntimeConfig,
 ): Promise<{ documents: SearchDocument[]; index: MiniSearch<SearchDocument> | AsPlainObject }> => {
-    const documents = await kind.getDocuments(config);
+    const documents = await kind.getDocuments(config, runtimeConfig);
     const index = new MiniSearch<SearchDocument>({ ...kind.options, ...DEFAULT_OPTIONS });
     index.addAll(documents);
     return { documents, index };
@@ -53,8 +55,12 @@ const getSearchDocumentsAndIndex = defineCachedFunction(async (
     maxAge: 24 * 60 * 60,
 });
 
-const loadSearchDocumentsAndIndex = async (kind: SearchKind, config: Config): Promise<LoadedSearchKind> => {
-    const { documents, index } = await getSearchDocumentsAndIndex(kind, config);
+const loadSearchDocumentsAndIndex = async (
+    kind: SearchKind,
+    config: Config,
+    runtimeConfig: RuntimeConfig,
+): Promise<LoadedSearchKind> => {
+    const { documents, index } = await getSearchDocumentsAndIndex(kind, config, runtimeConfig);
     if (!(index instanceof MiniSearch)) {
         return { kind, documents, index: MiniSearch.loadJS(index, { ...kind.options, ...DEFAULT_OPTIONS }) };
     }
@@ -64,8 +70,9 @@ const loadSearchDocumentsAndIndex = async (kind: SearchKind, config: Config): Pr
 const loadIndices = async (
     kinds: SearchKind[],
     config: Config,
+    runtimeConfig: RuntimeConfig,
 ): Promise<Map<SearchDocument['kind'], LoadedSearchKind>> => {
-    const promises = kinds.map((kind) => loadSearchDocumentsAndIndex(kind, config));
+    const promises = kinds.map((kind) => loadSearchDocumentsAndIndex(kind, config, runtimeConfig));
     const indices = await Promise.all(promises);
     return new Map(indices.map((loadedKind) => [loadedKind.kind.kind, loadedKind]));
 };
@@ -140,7 +147,7 @@ const kinds: SearchKind[] = [
                 boost: { title: 2 },
             },
         },
-        async getDocuments(config: Config): Promise<SearchDocument[]> {
+        async getDocuments(config) {
             // remember to modify ~/components/Header.vue too
 
             const translator = await loadTranslator(config.locale);
@@ -460,7 +467,7 @@ const kinds: SearchKind[] = [
     },
     {
         kind: 'pronoun',
-        async getDocuments(config: Config): Promise<SearchDocument[]> {
+        async getDocuments(config) {
             if (!config.pronouns.enabled) {
                 return [];
             }
@@ -576,7 +583,7 @@ const kinds: SearchKind[] = [
     },
     {
         kind: 'noun',
-        async getDocuments(config: Config): Promise<SearchDocument[]> {
+        async getDocuments(config) {
             if (!config.nouns.enabled) {
                 return [];
             }
@@ -604,12 +611,10 @@ const kinds: SearchKind[] = [
     },
     {
         kind: 'source',
-        async getDocuments(config: Config): Promise<SearchDocument[]> {
+        async getDocuments(config, runtimeConfig) {
             if (!config.sources.enabled) {
                 return [];
             }
-
-            const runtimeConfig = useRuntimeConfig();
 
             const base = encodeURIComponent(config.sources.route);
 
@@ -661,7 +666,7 @@ const kinds: SearchKind[] = [
     },
     {
         kind: 'link',
-        async getDocuments(config: Config): Promise<SearchDocument[]> {
+        async getDocuments(config) {
             if (!config.links.enabled) {
                 return [];
             }
@@ -680,7 +685,7 @@ const kinds: SearchKind[] = [
     },
     {
         kind: 'faq',
-        async getDocuments(config: Config): Promise<SearchDocument[]> {
+        async getDocuments(config) {
             if (!config.faq.enabled) {
                 return [];
             }
@@ -700,7 +705,7 @@ const kinds: SearchKind[] = [
     },
     {
         kind: 'blog',
-        async getDocuments(config: Config): Promise<SearchDocument[]> {
+        async getDocuments(config) {
             if (!config.links.enabled || !config.links.blog) {
                 return [];
             }
@@ -731,12 +736,10 @@ const kinds: SearchKind[] = [
     },
     {
         kind: 'term',
-        async getDocuments(config: Config): Promise<SearchDocument[]> {
+        async getDocuments(config, runtimeConfig) {
             if (!config.terminology.enabled) {
                 return [];
             }
-
-            const runtimeConfig = useRuntimeConfig();
 
             const base = encodeURIComponent(config.terminology.route);
 
@@ -772,7 +775,7 @@ const kinds: SearchKind[] = [
     },
     {
         kind: 'inclusive',
-        async getDocuments(config: Config): Promise<SearchDocument[]> {
+        async getDocuments(config) {
             if (!config.inclusive.enabled) {
                 return [];
             }
@@ -804,7 +807,7 @@ const kinds: SearchKind[] = [
     },
     {
         kind: 'calendar',
-        async getDocuments(config: Config): Promise<SearchDocument[]> {
+        async getDocuments(config) {
             if (!config.calendar?.enabled) {
                 return [];
             }
@@ -867,7 +870,7 @@ export default defineEventHandler(async (event) => {
     }
 
     const config = await loadConfig(getLocale(event));
-    const indices = await loadIndices(kinds, config);
+    const indices = await loadIndices(kinds, config, useRuntimeConfig(event));
     return searchIndices(indices, normalisedQuery)
         .slice(0, SEARCH_LIMIT)
         .map((result) => transformResult(indices, result));

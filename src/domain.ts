@@ -34,8 +34,8 @@ export const getUrlsForAllLocales = (locale: string, includeUnpublished: boolean
     return codes.map((code) => urls[code]);
 };
 
-export const getLocaleForUrl = (url: URL): string | undefined => {
-    const match = Object.entries(getLocaleUrls(useRuntimeConfig().public.domainBase))
+export const getLocaleForUrl = (url: URL, domainBase?: string): string | undefined => {
+    const match = Object.entries(getLocaleUrls(domainBase ?? useRuntimeConfig().public.domainBase))
         .find(([_, origin]) => url.origin === origin);
     if (!match) {
         return undefined;
