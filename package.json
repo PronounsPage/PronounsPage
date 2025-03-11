@@ -3,6 +3,7 @@
     "version": "1.0.0",
     "private": true,
     "type": "module",
+    "sideEffects": ["./server/dotenv.ts"],
     "scripts": {
         "prepare-dev": "nuxi prepare && pnpm run-file locale/generateSchemas.ts",
         "dev": "nuxi dev",
@@ -25,7 +26,6 @@
         "@sentry/node": "^7.109.0",
         "abort-controller": "^3.0.0",
         "canvas": "^3.1.0",
-        "dotenv": "^16.4.5",
         "feed": "^4.2.2",
         "generic-diff": "^1.0.1",
         "grant": "^5.4.22",

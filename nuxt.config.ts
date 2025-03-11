@@ -13,7 +13,6 @@ import type { Translations } from './locale/translations.ts';
 import mdPlugin from './plugins/rollup/md.ts';
 import sumlPlugin from './plugins/rollup/suml.ts';
 import tsvPlugin from './plugins/rollup/tsv.ts';
-import dotenv from './server/dotenv.ts';
 import { loadSuml } from './server/loader.ts';
 
 interface TranslatedRoute {
@@ -26,8 +25,6 @@ declare module 'nuxt/app' {
         translatedPaths?: (config: Config) => string[] | Record<string, TranslatedRoute>;
     }
 }
-
-dotenv();
 
 const config = await loadSuml<Config>('locale/_/config.suml');
 const translations = await loadSuml<Translations>('locale/_/translations.suml');
