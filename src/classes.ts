@@ -1137,7 +1137,7 @@ export class NounDeclension {
         const base = word.substring(0, word.length - this.matches(word, plural));
         const options = this[plurality];
 
-        return buildDict(function*() {
+        return buildDict(function* () {
             for (const [caseName, caseSuffixes] of Object.entries(options)) {
                 yield [caseName, caseSuffixes?.map((caseSuffix) => base + caseSuffix) ?? []];
             }

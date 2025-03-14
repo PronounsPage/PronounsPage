@@ -26,7 +26,7 @@ export default () => {
     const config = loadSuml('config') as Config;
     const locales = buildLocaleList(config.locale);
 
-    const allLocalesUrls = buildList(function*() {
+    const allLocalesUrls = buildList(function* () {
         if (env === 'development') {
             if (process.env.NUXT_PUBLIC_BASE_URL) {
                 yield process.env.NUXT_PUBLIC_BASE_URL;
