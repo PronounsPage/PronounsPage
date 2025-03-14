@@ -1,4 +1,3 @@
-import { useSeoMeta } from '@unhead/vue';
 import type { UseSeoMetaInput } from '@unhead/vue';
 import { useRuntimeConfig } from 'nuxt/app';
 import type { RuntimeConfig } from 'nuxt/schema';
@@ -7,6 +6,8 @@ import type { MaybeRef } from 'vue';
 
 import { clearLinkedText } from '../src/helpers.ts';
 import type { Translator } from '../src/translator';
+
+import { useSeoMeta } from '#imports';
 
 export const getDefaultSeo = (translator: Translator, runtimeConfig: RuntimeConfig) => ({
     title: translator.translate('title'),
