@@ -58,7 +58,7 @@ function fixArrayObject<T>(arrayObject: Record<string, T> | T[]): T[] {
 const opinionsToForm = (
     opinions: Record<string, Opinion>,
     translator: Translator,
-): OpinionFormValue[] => buildList(function*() {
+): OpinionFormValue[] => buildList(function* () {
     for (const [key, options] of Object.entries(opinions)) {
         yield {
             key,

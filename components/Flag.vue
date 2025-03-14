@@ -78,7 +78,7 @@ onMounted(async () => {
     imgSrc.value = props.img;
 });
 
-function *termKeys(term: TermsEntryRaw) {
+function* termKeys(term: TermsEntryRaw) {
     if (term.key) {
         yield term.key;
     }

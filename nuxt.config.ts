@@ -182,7 +182,6 @@ export default defineNuxtConfig({
                 'qr-code-styling',
                 'suml',
                 'uuid',
-                'vue3-lazy-hydration',
                 'vuedraggable',
                 'zh_cn_zh_tw',
             ],

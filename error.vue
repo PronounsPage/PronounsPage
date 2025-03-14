@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { useHead } from '@unhead/vue';
 import type { NuxtError } from 'nuxt/app';
+
+import { useHead } from '#imports';
 
 defineProps<{
     error: NuxtError;

@@ -278,7 +278,7 @@ export class NepaliEvent extends Event {
 }
 
 export function day(dayOfMonth: number): (monthDays: Generator<Day, void>) => Generator<Day, void> {
-    function *internal(monthDays: Generator<Day, void>): Generator<Day, void> {
+    function* internal(monthDays: Generator<Day, void>): Generator<Day, void> {
         for (const d of monthDays) {
             if (d.day === dayOfMonth) {
                 yield d;
@@ -298,7 +298,7 @@ export function* month(monthDays: Generator<Day, void>): Generator<Day, void> {
 export function week(
     generator: (monthDays: Generator<Day, void>) => Generator<Day, void>,
 ): (monthDays: Generator<Day, void>) => Generator<Day, void> {
-    function *internal(monthDays: Generator<Day, void>): Generator<Day, void> {
+    function* internal(monthDays: Generator<Day, void>): Generator<Day, void> {
         let count = 0;
         for (const d of generator(monthDays)) {
             yield d;
@@ -313,7 +313,7 @@ export function week(
 }
 
 export function weekStarting(start: number): (monthDays: Generator<Day, void>) => Generator<Day, void> {
-    function *internal(monthDays: Generator<Day, void>): Generator<Day, void> {
+    function* internal(monthDays: Generator<Day, void>): Generator<Day, void> {
         let count = 0;
         for (const d of monthDays) {
             if (d.day >= start && count < 7) {
@@ -327,7 +327,7 @@ export function weekStarting(start: number): (monthDays: Generator<Day, void>) =
 }
 
 export function dayYear(day: number, year: number): (monthDays: Generator<Day, void>) => Generator<Day, void> {
-    function *internal(monthDays: Generator<Day, void>): Generator<Day, void> {
+    function* internal(monthDays: Generator<Day, void>): Generator<Day, void> {
         for (const d of monthDays) {
             if (d.day === day && d.year === year) {
                 yield d;
