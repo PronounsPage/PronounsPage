@@ -1,5 +1,105 @@
+<script setup lang="ts">
+import { useDebounce } from '@vueuse/core';
+
+const props = withDefaults(defineProps<{
+    endpoint: '/api/admin/users';
+    query?: Record<string, unknown>;
+    columns: number;
+    perPage?: number;
+    marked?: (el: unknown) => boolean;
+    fixed?: boolean;
+    count?: boolean;
+}>(), {
+    query: () => ({}),
+    perPage: 100,
+});
+
+const debouncedQuery = useDebounce(toRef(props, 'query'));
+
+const page = ref(0);
+
+const tableData = useFetch(props.endpoint, {
+    params: computed(() => ({
+        ...debouncedQuery.value,
+        limit: props.perPage,
+        offset: page.value * props.perPage,
+    })),
+});
+
+const isLoading = computed(() => {
+    return JSON.stringify(props.query) !== JSON.stringify(debouncedQuery.value) || tableData.status.value === 'pending';
+});
+
+const dataPage = computed(() => tableData.data.value?.data);
+const rowsCount = computed(() => tableData.data.value?.count);
+
+const pages = computed(() => {
+    if (rowsCount.value === undefined) {
+        return 0;
+    }
+    return Math.ceil(rowsCount.value / props.perPage);
+});
+
+type VPage = {
+    page: number;
+    text: string | number;
+    enabled: boolean;
+} | {
+    page?: never;
+    text: string;
+    enabled: false;
+};
+
+const pagesRange = computed(() => {
+    const vPages: VPage[] = [];
+    vPages.push({ page: 0, text: '«', enabled: page.value > 0 });
+    vPages.push({ page: page.value - 1, text: '‹', enabled: page.value > 0 });
+    for (let i = 0; i < pages.value; i++) {
+        if (i <= 4 || (page.value - 3 <= i && i <= page.value + 3) || i >= pages.value - 3) {
+            vPages.push({ page: i, text: i + 1, enabled: true });
+        } else if (vPages[vPages.length - 1].text !== '…') {
+            vPages.push({ text: '…', enabled: false });
+        }
+    }
+    vPages.push({ page: page.value + 1, text: '›', enabled: page.value < pages.value - 1 });
+    vPages.push({ page: pages.value - 1, text: '»', enabled: page.value < pages.value - 1 });
+    return vPages;
+});
+
+watch(() => props.endpoint, () => {
+    page.value = 0;
+});
+watch(() => props.query, (after, before) => {
+    if (JSON.stringify(after) === JSON.stringify(before)) {
+        return;
+    }
+    page.value = 0;
+});
+
+const reset = () => {
+    page.value = 0;
+};
+
+const thead = useTemplateRef('thead');
+const focus = () => {
+    setTimeout((_) => {
+        thead.value?.scrollIntoView();
+    }, 300);
+};
+
+defineExpose({ reset, focus });
+</script>
+
 <template>
     <section class="table-responsive">
+        <div class="input-group ">
+            <span class="input-group-text">
+                <Spinner v-if="isLoading" size="1.25em" />
+                <Icon v-else v="filter" />
+            </span>
+            <slot name="filter"></slot>
+        </div>
+
         <table :class="['table table-striped table-hover', fixed ? `table-fixed-${columns}` : '']">
             <thead ref="thead">
                 <tr>
@@ -29,14 +129,9 @@
                 </tr>
             </thead>
             <tbody>
-                <tr v-if="dataPage === undefined">
-                    <td :colspan="columns" class="text-center p-4">
-                        <Spinner size="5rem" />
-                    </td>
-                </tr>
-                <template v-else>
+                <template v-if="dataPage !== undefined">
                     <template v-if="rowsCount">
-                        <tr v-for="el in dataPage" :key="el[rowKey]" :class="{ marked: marked ? marked(el) : false }">
+                        <tr v-for="el in dataPage" :key="el.id" :class="{ marked: marked ? marked(el) : false }">
                             <slot name="row" :el="el"></slot>
                         </tr>
                     </template>
@@ -73,83 +168,6 @@
         </table>
     </section>
 </template>
-
-<script>
-import { ref } from 'vue';
-
-export default {
-    props: {
-        endpoint: { required: true },
-        query: { default: () => {
-            return {};
-        } },
-        columns: { required: true },
-        perPage: { default: 100 },
-        rowKey: { default: 'id' },
-        marked: {},
-        fixed: { type: Boolean },
-        count: { type: Boolean },
-    },
-    setup(props) {
-        const page = ref(0);
-
-        const tableData = useFetch(props.endpoint, {
-            params: computed(() => ({
-                ...props.query,
-                limit: props.perPage,
-                offset: page.value * props.perPage,
-            })),
-        });
-
-        return {
-            page,
-            dataPage: computed(() => tableData.data.value?.data),
-            rowsCount: computed(() => tableData.data.value?.count),
-        };
-    },
-    computed: {
-        pages() {
-            return Math.ceil(this.rowsCount / this.perPage);
-        },
-        pagesRange() {
-            const vPages = [];
-            vPages.push({ page: 0, text: '«', enabled: this.page > 0 });
-            vPages.push({ page: this.page - 1, text: '‹', enabled: this.page > 0 });
-            for (let i = 0; i < this.pages; i++) {
-                if (i <= 4 || this.page - 3 <= i && i <= this.page + 3 || i >= this.pages - 3) {
-                    vPages.push({ page: i, text: i + 1, enabled: true });
-                } else if (vPages[vPages.length - 1].text !== '…') {
-                    vPages.push({ text: '…', enabled: false });
-                }
-            }
-            vPages.push({ page: this.page + 1, text: '›', enabled: this.page < this.pages - 1 });
-            vPages.push({ page: this.pages - 1, text: '»', enabled: this.page < this.pages - 1 });
-            return vPages;
-        },
-    },
-    watch: {
-        endpoint() {
-            this.page = 0;
-        },
-        query(after, before) {
-            if (JSON.stringify(after) === JSON.stringify(before)) {
-                return;
-            }
-            this.page = 0;
-        },
-    },
-    methods: {
-        reset() {
-            this.page = 0;
-        },
-        focus() {
-            setTimeout((_) => {
-                this.$refs.thead.scrollIntoView();
-            }, 300);
-        },
-    },
-};
-</script>
 
 <style lang="scss">
     @import "assets/variables";

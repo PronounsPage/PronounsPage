@@ -1,5 +1,9 @@
 locale: 'it'
 
+style:
+    fontHeadings: ['Quicksand']
+    fontText: ['Nunito']
+
 format:
     timezone: 'Europe/Rome'
 
@@ -35,12 +39,12 @@ pronouns:
         - 'h'
         - 'i'
     route: 'pronomi'
-    default: 'lui'
     any: 'qualsiasi'
     plurals: true
     honorifics: false
     generator:
         enabled: true
+        startPronoun: 'lui'
         slashes: true
     multiple:
         name: 'Forme intercambiabili'

@@ -3,6 +3,8 @@ import useConfig from '../composables/useConfig.ts';
 import { longtimeCookieSetting } from '../src/cookieSettings.ts';
 import { useMainStore } from '../store/index.ts';
 
+import { getUrlForLocale } from '~/src/domain.ts';
+
 defineProps<{
     end?: boolean;
 }>();
@@ -56,10 +58,10 @@ const setSpelling = (spelling: string) => {
                 {{ display }}
             </button>
         </div>
-        <div v-if="relatedLocalesLookup.hasOwnProperty(config.locale)" class="btn-group m-2">
+        <div v-if="Object.hasOwn(relatedLocalesLookup, config.locale)" class="btn-group m-2">
             <a
                 v-for="(display, code) in relatedLocalesLookup[config.locale]"
-                :href="$locales[code].url"
+                :href="getUrlForLocale(code)"
                 :class="['btn btn-sm', config.locale === code ? 'btn-secondary disabled' : 'btn-outline-secondary']"
             >
                 {{ display }}
@@ -83,7 +85,7 @@ const setSpelling = (spelling: string) => {
             <template #menu>
                 <template v-for="(options, locale) in $locales">
                     <li v-if="locale !== config.locale" :key="locale" class="w-50">
-                        <a :href="options.url" class="dropdown-item">
+                        <a :href="getUrlForLocale(locale)" class="dropdown-item">
                             <LocaleIcon :locale="options" />
                             {{ options.name }}
                             <small v-if="options.extra" class="text-muted">({{ options.extra }})</small>
@@ -92,7 +94,7 @@ const setSpelling = (spelling: string) => {
                 </template>
                 <li class="dropdown-divider"></li>
                 <li class="w-50">
-                    <a href="https://pronouns.page" class="dropdown-item small">
+                    <a :href="getUrlForLocale('_')" class="dropdown-item small">
                         <Logo class="mb-1" />
                         pronouns.page
                     </a>

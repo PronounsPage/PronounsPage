@@ -139,7 +139,7 @@ const neuterAltDeclension = {
             <div>
                 <T>nouns.neuterNouns.info</T>
                 <CensusStat type="nouns" item="neutratywy" colour="info" />
-                <p><Share :title="$t('nouns.neuterNouns.header')" /></p>
+                <Share :title="$t('nouns.neuterNouns.header')" />
             </div>
             <figure>
                 <img src="/img/pl/flags/neutratywy.svg" :alt="$t('nouns.neuterNouns.flag.alt')">

@@ -1,4 +1,3 @@
-/data
 /locale/*/db.sqlite
 
 /db.sqlite
@@ -18,8 +17,7 @@
 /locale/*.schema.json
 
 /cache
-/public/card
-/public/calendar
+/calendar
 
 /test/output
 
@@ -92,6 +90,7 @@ typings/
 
 # dotenv environment variables file
 .env
+.env.bak
 
 # parcel-bundler cache (https://parceljs.org/)
 .cache

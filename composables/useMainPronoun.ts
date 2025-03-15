@@ -1,33 +1,38 @@
-import { useRuntimeConfig } from 'nuxt/app';
 import { computed } from 'vue';
 
 import { buildPronoun, buildPronounUsage } from '../src/buildPronoun.ts';
-import type { Pronoun, PronounUsage } from '../src/classes.ts';
-import { pronounLibrary, pronouns } from '../src/data.ts';
+import type { Pronoun, PronounLibrary, PronounUsage } from '../src/classes.ts';
 import opinions from '../src/opinions.ts';
 import type { Profile } from '../src/profile.ts';
 import type { Translator } from '../src/translator';
 
 import useConfig from './useConfig.ts';
 
+import { getUrlForLocale } from '~/src/domain.ts';
+
 export interface PronounOpinion extends PronounUsage {
     link: string;
     opinion: string;
 }
 
-export default (profile: Partial<Profile> | null, translator: Translator) => {
-    const runtimeConfig = useRuntimeConfig();
+export default (
+    pronounLibrary: PronounLibrary,
+    profile: Ref<Partial<Pick<Profile, 'pronouns'>> | null>,
+    translator: Translator,
+) => {
     const config = useConfig();
+    const pronouns = pronounLibrary.pronouns;
     const pronounOpinions = computed((): PronounOpinion[] => {
-        if (!profile) {
+        if (!profile.value) {
             return [];
         }
-        return (profile.pronouns ?? [])
+        return (profile.value.pronouns ?? [])
             .map(({ value: pronoun, opinion }) => {
+                const baseUrl = getUrlForLocale(config.locale);
                 let link = pronoun
                     .trim()
-                    .replace(new RegExp(`^${runtimeConfig.public.baseUrl}`), '')
-                    .replace(new RegExp(`^${runtimeConfig.public.baseUrl.replace(/^https?:\/\//, '')}`), '')
+                    .replace(new RegExp(`^${baseUrl}`), '')
+                    .replace(new RegExp(`^${baseUrl.replace(/^https?:\/\//, '')}`), '')
                     .replace(new RegExp('^/'), '');
 
                 try {

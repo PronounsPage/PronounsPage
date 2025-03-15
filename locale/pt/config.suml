@@ -1,5 +1,9 @@
 locale: 'pt'
 
+style:
+    fontHeadings: ['Quicksand']
+    fontText: ['Nunito']
+
 header: true
 
 pronouns:
@@ -22,12 +26,12 @@ pronouns:
         - 'demonstrative_ss'
         - 'demonstrative_st'
     route: 'pronomes'
-    default: 'ele'
     any: 'qualquer'
     plurals: false
     honorifics: false
     generator:
         enabled: true
+        startPronoun: 'ele'
         slashes: false
     multiple:
         name: 'Formas intercambiáveis'

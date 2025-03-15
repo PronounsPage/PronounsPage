@@ -6,27 +6,20 @@ import Pageres from 'pageres';
 import type { Screenshot } from 'pageres';
 import { ulid } from 'ulid';
 
-import allLocales from '../locale/locales.ts';
-
 import { awsConfig, awsParams } from './aws.ts';
 import dbConnection from './db.ts';
 import type { Database } from './db.ts';
 import isHighLoadTime from './overload.js';
 
 import jwt from '~/server/jwt.ts';
+import { getUrlsForAllLocales } from '~/src/domain.ts';
 
 const s3 = new S3(awsConfig);
 
 const urlBases: Record<string, string> = {};
 
-if ((process.env.NODE_ENV === 'development' || process.env.ENV === 'test') && process.env.BASE_URL) {
-    for (const { code } of allLocales) {
-        urlBases[code] = `${process.env.BASE_URL}/card/@`;
-    }
-} else {
-    for (const { code, url } of allLocales) {
-        urlBases[code] = `${url}/card/@`;
-    }
+for (const [locale, url] of Object.entries(getUrlsForAllLocales('_', true))) {
+    urlBases[locale] = `${url}/card/@`;
 }
 
 const sleep = (ms: number): Promise<void> => new Promise((res) => setTimeout(res, ms));
@@ -62,6 +55,7 @@ const shoot = async (db: Database, mode: 'light' | 'dark'): Promise<void> => {
 
         for (const { locale, username } of profiles) {
             const token = await jwt.sign(
+                locale,
                 {
                     username: 'example',
                     email: 'example@pronouns.page',
@@ -102,7 +96,7 @@ const shoot = async (db: Database, mode: 'light' | 'dark'): Promise<void> => {
 
         console.log(`Uploading @${username} (${locale}, ${mode}) – ${cardId}`);
 
-        const buffer = results[`${locale}/${username.replace(/\.+$/, '').replace(/[^A-Za-z0-9.-]/g, '_')}`];
+        const buffer = results[`${locale}/${username.replace(/[^A-Za-z0-9.-]/g, '_')}`];
 
         if (buffer === undefined) {
             console.error('Cannot find the proper buffer!');

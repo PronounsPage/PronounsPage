@@ -3,8 +3,12 @@ import './setup.ts';
 import SQL from 'sql-template-strings';
 import { ulid, decodeTime } from 'ulid';
 
+import { newDate } from '../src/helpers.ts';
+
 import dbConnection from './db.ts';
 import mailer from './mailer.ts';
+
+import { loadTranslator } from '~/server/data.ts';
 
 const CAMPAIGNS = [
     {
@@ -105,10 +109,37 @@ Report dostępny jest pod adresem https://zaimki.pl/blog/spis-2024, a wersja skr
             <p style="color: #999; font-size: 10px;">Ta wiadomość wysyłana jest do osób, które zapisały się na przypominajkę. Jeśli chcesz z niej zrezygnować, <a href="https://zaimki.pl/api/subscription/unsubscribe?email={{emailEncoded}}&type=census">kliknij tutaj</a>.</p>
         `,
     },
+    {
+        name: 'spis-2025',
+        sendAt: new Date(2025, 1, 1, 9, 0, 0),
+        type: 'census',
+        locales: ['pl'],
+        subject: 'Ruszyła piąta edycja Niebinarnego Spisu Powszechnego! 💛🤍💜🖤',
+        text: `Jak co roku, luty jest miesiącem, w którym zbieramy dane na temat języka używanego przez polskojęzyczne osoby niebinarne.
+        
+Serdecznie zapraszamy do udziału w Niebinarnym Spisie Powszechnym! By wesprzeć naszą społeczność, wystarczy wejść na https://zaimki.pl/spis i wypełnić formularz 😉
+
+W tym roku rozszerzyłośmy ankietę o pytania o używane imiona i ich odmianę.
+
+(Ta wiadomość wysyłana jest do osób, które zapisały się na przypominajkę. Jeśli chcesz z niej zrezygnować, wejdź na https://zaimki.pl/api/subscription/unsubscribe?email={{emailEncoded}}&type=census)
+        `,
+        html: `
+            <p>Jak co roku, luty jest miesiącem, w którym zbieramy dane na temat języka używanego przez polskojęzyczne osoby niebinarne.</p>
+            <p>Serdecznie zapraszamy do udziału w Niebinarnym Spisie Powszechnym! By wesprzeć naszą społeczność, wystarczy wejść na <a href="https://zaimki.pl/spis">zaimki.pl/spis</a> i wypełnić formularz 😉</p>
+            <p>W tym roku rozszerzyłośmy ankietę o pytania o używane imiona i ich odmianę.</p>
+            <p style="text-align: center; padding-top: 16px; padding-bottom: 16px;">
+                <a href="https://zaimki.pl/spis" target="_blank" rel="noopener" style="background-color: #C71585; color: #fff; padding: 8px 16px; border: none; border-radius: 6px;text-decoration: none">
+                    zaimki.pl/spis
+                </a>
+            </p>
+            <p style="color: #999; font-size: 10px;">Ta wiadomość wysyłana jest do osób, które zapisały się na przypominajkę. Jeśli chcesz z niej zrezygnować, <a href="https://zaimki.pl/api/subscription/unsubscribe?email={{emailEncoded}}&type=census">kliknij tutaj</a>.</p>
+        `,
+    },
 ];
 
 async function calculate() {
     const db = await dbConnection();
+    const translator = await loadTranslator('_');
 
     const sent = {};
     for (const { subscription_id, campaign } of await db.all(SQL`SELECT * FROM subscription_messages`)) {
@@ -118,7 +149,7 @@ async function calculate() {
         sent[subscription_id].push(campaign);
     }
 
-    const now = new Date();
+    const now = newDate();
 
     for (const { id, locale, type, email } of await db.all(SQL`SELECT * FROM subscriptions`)) {
         const campaign = CAMPAIGNS.filter((n) => {
@@ -136,7 +167,7 @@ async function calculate() {
 
         console.log(`Sending to ${email}`);
 
-        await mailer(email, campaign, {
+        await mailer(email, campaign, translator, {
             emailEncoded: encodeURIComponent(email),
         });
 

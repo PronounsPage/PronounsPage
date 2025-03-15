@@ -7,14 +7,23 @@ import type { Config } from '../locale/config.ts';
 import type { LocaleDescription } from '../locale/locales.ts';
 import type { Translations } from '../locale/translations.ts';
 import type { Database } from '../server/db.ts';
-import { loadSumlFromBase } from '../server/loader.ts';
 import mailer from '../server/mailer.ts';
 
+import { newDate } from './helpers.ts';
 import { listMissingTranslations } from './missingTranslations.ts';
 
+import { loadTranslator } from '~/server/data.ts';
+import { loadSuml } from '~/server/loader.ts';
+
 const formatDate = (d: Date): string => {
-    return `${d.getFullYear()}-${(d.getMonth() + 1).toString().padStart(2, '0')}-${d.getDate().toString()
-        .padStart(2, '0')}`;
+    return `${
+        d.getFullYear()
+    }-${
+        (d.getMonth() + 1).toString().padStart(2, '0')
+    }-${
+        d.getDate().toString()
+            .padStart(2, '0')
+    }`;
 };
 
 export const buildChart = (rows: { id: string }[], cumulative = true): Record<string, number> => {
@@ -51,7 +60,7 @@ export const buildChart = (rows: { id: string }[], cumulative = true): Record<st
     return cumChart;
 };
 
-const plausibleClient = new Plausible(process.env.PLAUSIBLE_API_KEY!, `${process.env.PLAUSIBLE_API_HOST}/api/v1/stats`);
+const plausibleClient = new Plausible(process.env.PLAUSIBLE_API_KEY!, `${process.env.NUXT_PUBLIC_PLAUSIBLE_API_HOST}/api/v1/stats`);
 
 interface PlausibleData {
     visitors: number;
@@ -74,7 +83,7 @@ const checkPlausible = async (url: string): Promise<PlausibleData | undefined> =
 const checkHeartbeat = async (): Promise<Record<string, { uptime: number; avgResponseTime: number }>> => {
     const heartbeat: Record<string, { uptime: number; avgResponseTime: number }> = {};
     try {
-        const payload = (await (await fetch(`${process.env.HEARTBEAT_LINK}/30d.json`)).json()).pages as
+        const payload = (await (await fetch(`${process.env.NUXT_PUBLIC_HEARTBEAT_LINK}/30d.json`)).json()).pages as
             Record<string, { uptime: number; avgResponseTime: number }>;
         for (const [page, pageStats] of Object.entries(payload)) {
             if (page.startsWith('dns-')) {
@@ -93,18 +102,18 @@ const checkHeartbeat = async (): Promise<Record<string, { uptime: number; avgRes
 const deduplicateAdminMail = (projectDir: string, type: string, seconds: number): boolean => {
     const filename = `${projectDir}/dedup-${type}`;
     if (!fs.existsSync(filename)) {
-        fs.writeFileSync(filename, `${+new Date()}`);
+        fs.writeFileSync(filename, `${+newDate()}`);
         return true;
     }
 
     try {
         const lastSent = new Date(parseInt(fs.readFileSync(filename).toString()));
-        if (new Date().getTime() - lastSent.getTime() < seconds * 1000) {
+        if (newDate().getTime() - lastSent.getTime() < seconds * 1000) {
             return false;
         }
-    } catch {}
+    } catch { /* ignore */ }
 
-    fs.writeFileSync(filename, `${+new Date()}`);
+    fs.writeFileSync(filename, `${+newDate()}`);
     return true;
 };
 
@@ -140,24 +149,34 @@ export const calculateStats = async (
     allLocales: Record<string, LocaleDescription>,
     projectDir: string,
 ): Promise<LocaleStats[]> => {
+    const translator = await loadTranslator('_');
+
     const id = ulid();
 
     const heartbeat = await checkHeartbeat();
 
     const cardsQueue = (await db.get('SELECT count(*) as c FROM profiles WHERE card = \'\' OR cardDark = \'\'') as { c: number }).c;
     if (cardsQueue > 64 && deduplicateAdminMail(projectDir, 'cards', 60 * 60)) {
-        mailer('technical@pronouns.page', 'cardsWarning', { count: cardsQueue });
+        await mailer('technical@pronouns.page', 'cardsWarning', translator, { count: cardsQueue });
     }
-    const linksQueue = (await db.get(`SELECT count(*) as c FROM links WHERE (expiresAt IS NULL OR expiresAt <= ${new Date().getTime() / 1000})`) as { c: number }).c;
+    const linksQueue = (await db.get(
+        `SELECT count(*) as c
+        FROM links
+        WHERE (expiresAt IS NULL OR expiresAt <= ${newDate().getTime() / 1000})`,
+    ) as { c: number }).c;
     if (linksQueue > 256 && deduplicateAdminMail(projectDir, 'links', 60 * 60)) {
-        mailer('technical@pronouns.page', 'linksWarning', { count: linksQueue });
+        await mailer('technical@pronouns.page', 'linksWarning', translator, { count: linksQueue });
     }
 
     const stats = [];
     stats.push({
         locale: '_',
         users: (await db.get('SELECT count(*) AS c FROM users') as { c: number }).c,
-        monthlyActiveUsers: (await db.get(`SELECT count(*) AS c FROM users WHERE lastActive >= ${new Date().getTime() - 30 * 24 * 60 * 60 * 1000}`) as { c: number }).c,
+        monthlyActiveUsers: (await db.get(
+            `SELECT count(*) AS c
+            FROM users
+            WHERE lastActive >= ${newDate().getTime() - 30 * 24 * 60 * 60 * 1000}`,
+        ) as { c: number }).c,
         data: {
             admins: (await db.get('SELECT count(*) AS c FROM users WHERE roles!=\'\'') as { c: number }).c,
             userReports: (await db.get(`SELECT count(*) AS c FROM reports
@@ -171,15 +190,15 @@ export const calculateStats = async (
         },
     });
 
-    const baseTranslations = loadSumlFromBase('locale/_base/translations') as Translations;
+    const baseTranslations = await loadSuml<Translations>('locale/_base/translations.suml');
 
     for (const locale in allLocales) {
         if (!Object.hasOwn(allLocales, locale)) {
             continue;
         }
 
-        const translations = loadSumlFromBase(`locale/${locale}/translations`) as Translations;
-        const config = loadSumlFromBase(`locale/${locale}/config`) as Config;
+        const translations = await loadSuml<Translations>(`locale/${locale}/translations.suml`);
+        const config = await loadSuml<Config>(`locale/${locale}/config.suml`);
         const missingTranslations = listMissingTranslations(translations, baseTranslations, config)
             .filter((k) => !k.startsWith('flags_alt.'))
             .length;

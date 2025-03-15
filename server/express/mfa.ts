@@ -1,10 +1,12 @@
 import { Router } from 'express';
+import { getH3Event } from 'h3-express';
 import speakeasy from 'speakeasy';
 
 import { longtimeCookieSetting } from '../../src/cookieSettings.ts';
 import { handleErrorAsync } from '../../src/helpers.ts';
 import { auditLog } from '../audit.ts';
 import type { Database } from '../db.ts';
+import { env } from '../env.ts';
 
 import {
     saveAuthenticator,
@@ -16,6 +18,8 @@ import {
     saveLoginAttempts,
 } from './user.ts';
 import type { UserRow } from './user.ts';
+
+import { getLocale, loadTranslator } from '~/server/data.ts';
 
 export type UserMfa<T> = T & {
     mfa: boolean;
@@ -52,9 +56,12 @@ router.get('/mfa/get-url', handleErrorAsync(async (req, res) => {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
+    const locale = getLocale(getH3Event(req));
+    const translator = await loadTranslator(locale);
+
     const secret = speakeasy.generateSecret({
         length: 16,
-        name: global.translations.title,
+        name: translator.translate('title'),
     });
 
     return res.json(secret);
@@ -83,7 +90,7 @@ router.post('/mfa/init', handleErrorAsync(async (req, res) => {
         await saveAuthenticator(req.db, 'mfa_recovery', req.user, code);
     }
 
-    const token = await issueAuthentication(req.db, req.user);
+    const token = await issueAuthentication(req.db, getLocale(getH3Event(req)), req.user);
 
     await auditLog(req, 'auth/mfa_initialised');
 
@@ -96,12 +103,13 @@ router.post('/mfa/validate', handleErrorAsync(async (req, res) => {
         return res.json({ error: 'user.tokenExpired' });
     }
 
+    const locale = getLocale(getH3Event(req));
     if (req.body.recovery) {
         for (const authenticator of await findAuthenticatorsByUser(req.db, req.rawUser, 'mfa_recovery')) {
             if (authenticator.payload === req.body.code.trim()) {
                 await disableMfa(req.db, req.rawUser);
 
-                const token = await issueAuthentication(req.db, req.rawUser, true, false, { mfa: false, mfaRequired: false });
+                const token = await issueAuthentication(req.db, locale, req.rawUser, true, false, { mfa: false, mfaRequired: false });
 
                 await auditLog(req, 'auth/mfa_recovery_successful');
                 return res.cookie('token', token, longtimeCookieSetting).json({ token });
@@ -127,18 +135,23 @@ router.post('/mfa/validate', handleErrorAsync(async (req, res) => {
         window: 6,
     });
 
-    if (process.env.NODE_ENV === 'development' && normalise(req.body.code) === '999999') {
+    if (env === 'development' && normalise(req.body.code) === '999999') {
         tokenValidates = true;
     }
 
     if (!tokenValidates) {
-        await saveLoginAttempts(req.db, authenticator.userId!, attemptCount + 1, firstAttemptAt || new Date());
+        await saveLoginAttempts(
+            req.db,
+            authenticator.userId!,
+            attemptCount + 1,
+            firstAttemptAt || new Date(),
+        );
 
         await auditLog(req, 'auth/mfa_validation_failed');
         return res.json({ error: 'user.code.invalid' });
     }
 
-    const token = await issueAuthentication(req.db, req.rawUser, true, false, { mfaRequired: false });
+    const token = await issueAuthentication(req.db, locale, req.rawUser, true, false, { mfaRequired: false });
 
     await auditLog(req, 'auth/mfa_validation_successful');
     return res.cookie('token', token, longtimeCookieSetting).json({ token });
@@ -151,7 +164,7 @@ router.post('/mfa/disable', handleErrorAsync(async (req, res) => {
 
     await disableMfa(req.db, req.user);
 
-    const token = await issueAuthentication(req.db, req.user);
+    const token = await issueAuthentication(req.db, getLocale(getH3Event(req)), req.user);
 
     await auditLog(req, 'auth/mfa_disabled');
     return res.cookie('token', token, longtimeCookieSetting).json({ token });

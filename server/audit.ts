@@ -7,6 +7,7 @@ import * as sqlite from 'sqlite';
 import sqlite3 from 'sqlite3';
 import { ulid } from 'ulid';
 
+import { env } from './env.ts';
 import type { UserRow } from './express/user.ts';
 
 import { rootDir } from '~/server/paths.ts';
@@ -26,7 +27,7 @@ export const connect = async (): Promise<sqlite.Database> => {
 
         // we don't want to replicate the migration setup just for this, so a little workaround here.
         // it's already executed on live db, so only creating the table on dev
-        if (process.env.NODE_ENV === 'development') {
+        if (env === 'development') {
             await connection.exec(`
                 CREATE TABLE IF NOT EXISTS audit_log
                 (

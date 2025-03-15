@@ -1,5 +1,33 @@
+<script setup lang="ts">
+import useConfig from '~/composables/useConfig.ts';
+import type { Day, Year } from '~/src/calendar/helpers.ts';
+import { socialLinks } from '~/src/contact.ts';
+import { getUrlForLocale } from '~/src/domain.js';
+import { clearUrl, newDate } from '~/src/helpers.ts';
+
+const props = defineProps<{
+    day?: Day;
+    year?: Year;
+}>();
+
+const config = useConfig();
+
+const bots = [
+    socialLinks.calendar?.mastodon,
+    socialLinks.calendar?.bluesky,
+].filter((bot) => bot !== undefined);
+
+const icsLink = computed(() => {
+    if (!props.year) {
+        return undefined;
+    }
+    const yearSuffix = props.year.year === newDate().getFullYear() ? '' : `-${props.year.year}`;
+    return `${getUrlForLocale(config.locale)}/api/queer-calendar-${config.locale}${yearSuffix}.ics`;
+});
+</script>
+
 <template>
-    <section>
+    <section v-if="config.calendar?.enabled">
         <div class="alert alert-info d-flex flex-column flex-md-row justify-content-around">
             <div v-if="day" class="px-1">
                 <p class="h5">
@@ -37,12 +65,22 @@
                         <T>calendar.image.header</T>
                     </a>
                 </p>
-                <p v-else class="mb-0">
-                    <a :href="`/calendar/${year.year}-overview.png`" target="_blank" rel="noopener" class="btn btn-outline-primary m-1">
+                <p v-else-if="year" class="mb-0">
+                    <a
+                        :href="`/calendar/${config.locale}/${year.year}-overview.png`"
+                        target="_blank"
+                        rel="noopener"
+                        class="btn btn-outline-primary m-1"
+                    >
                         <Icon v="table" />
                         <T>calendar.view.grid</T>
                     </a>
-                    <a :href="`/calendar/${year.year}-labels.png`" target="_blank" rel="noopener" class="btn btn-outline-primary m-1">
+                    <a
+                        :href="`/calendar/${config.locale}/${year.year}-labels.png`"
+                        target="_blank"
+                        rel="noopener"
+                        class="btn btn-outline-primary m-1"
+                    >
                         <Icon v="list" />
                         <T>calendar.view.list</T>
                     </a>
@@ -64,36 +102,3 @@
         </section>
     </section>
 </template>
-
-<script>
-import useConfig from '../composables/useConfig.ts';
-import { socialLinks } from '../src/contact.ts';
-import { clearUrl } from '../src/helpers.ts';
-
-export default {
-    props: {
-        day: {},
-        year: {},
-    },
-    setup() {
-        return {
-            config: useConfig(),
-        };
-    },
-    data() {
-        return {
-            bots: [
-                socialLinks.calendar.mastodon,
-                socialLinks.calendar.bluesky,
-            ],
-            clearUrl,
-        };
-    },
-    computed: {
-        icsLink() {
-            const yearSuffix = this.year.year === new Date().getFullYear() ? '' : `-${this.year.year}`;
-            return `${this.$config.public.baseUrl}/api/queer-calendar-${this.config.locale}${yearSuffix}.ics`;
-        },
-    },
-};
-</script>

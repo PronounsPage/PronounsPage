@@ -51,6 +51,8 @@ $fa-font-path: "~@fortawesome/fontawesome-pro/webfonts";
 
 @import "./print";
 
+@import "./nouns";
+
 html {
     scroll-behavior: smooth;
     scroll-padding-top: 92px;
@@ -236,7 +238,6 @@ form[inert] {
 }
 
 .list-singular {
-    padding-inline-start: 0;
     list-style: none;
     li {
         white-space: nowrap;
@@ -249,7 +250,6 @@ form[inert] {
     }
 }
 .list-plural {
-    padding-inline-start: 0;
     list-style: none;
     li {
         white-space: nowrap;
@@ -402,4 +402,11 @@ body:not(.reduced-colours) {
 
 body:has(dialog[open]) {
     overflow: hidden;
+}
+
+textarea,
+textarea.form-control,
+textarea.form-control-sm {
+    field-sizing: content;
+    min-height: 5rem;
 }

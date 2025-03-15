@@ -3,7 +3,9 @@ import md5 from 'js-md5';
 import nepali from 'nepali-calendar-js';
 import { v5 as uuid5 } from 'uuid';
 
-import type { Translations } from '../../locale/translations.ts';
+import { newDate } from '../helpers.ts';
+
+import type { Translator } from '~/src/translator.ts';
 
 export class Day {
     year: number;
@@ -23,7 +25,7 @@ export class Day {
     }
 
     static today(): Day {
-        return Day.fromDate(new Date());
+        return Day.fromDate(newDate());
     }
 
     toDate(): Date {
@@ -172,8 +174,7 @@ export class Event {
 
     toIcs(
         year: number,
-        translations: Translations,
-        fallbackTranslations: Translations,
+        translator: Translator,
         clearLinkedText: (text: string, quotes?: boolean) => string,
         sequence: number = 1,
         onlyFirstDays: boolean = false,
@@ -185,11 +186,7 @@ export class Event {
         }
 
         let [name, param] = this.name.split('$');
-        if (translations.calendar.events[name] !== undefined) {
-            name = translations.calendar.events[name];
-        } else if (fallbackTranslations.calendar.events[name] !== undefined) {
-            name = fallbackTranslations.calendar.events[name];
-        }
+        name = translator.get<string | undefined>(`calendar.events.${name}`) ?? name;
         if (param) {
             name = name.replace(/%param%/g, param);
         }
@@ -199,7 +196,7 @@ export class Event {
         let last = days[days.length - 1];
         if (onlyFirstDays && !first.equals(last)) {
             last = first;
-            name += ` (${translations.calendar.start || fallbackTranslations.calendar.start})`;
+            name += ` (${translator.translate('calendar.start')}`;
         }
         last = last.next();
 
@@ -207,7 +204,7 @@ export class Event {
             title: name,
             start: [first.year, first.month, first.day],
             end: [last.year, last.month, last.day],
-            calName: translations.calendar.headerLong + calNameExtra,
+            calName: translator.translate('calendar.headerLong') + calNameExtra,
             sequence,
         };
     }
@@ -277,7 +274,7 @@ export class NepaliEvent extends Event {
 }
 
 export function day(dayOfMonth: number): (monthDays: Generator<Day, void>) => Generator<Day, void> {
-    function *internal(monthDays: Generator<Day, void>): Generator<Day, void> {
+    function* internal(monthDays: Generator<Day, void>): Generator<Day, void> {
         for (const d of monthDays) {
             if (d.day === dayOfMonth) {
                 yield d;
@@ -297,7 +294,7 @@ export function* month(monthDays: Generator<Day, void>): Generator<Day, void> {
 export function week(
     generator: (monthDays: Generator<Day, void>) => Generator<Day, void>,
 ): (monthDays: Generator<Day, void>) => Generator<Day, void> {
-    function *internal(monthDays: Generator<Day, void>): Generator<Day, void> {
+    function* internal(monthDays: Generator<Day, void>): Generator<Day, void> {
         let count = 0;
         for (const d of generator(monthDays)) {
             yield d;
@@ -312,7 +309,7 @@ export function week(
 }
 
 export function weekStarting(start: number): (monthDays: Generator<Day, void>) => Generator<Day, void> {
-    function *internal(monthDays: Generator<Day, void>): Generator<Day, void> {
+    function* internal(monthDays: Generator<Day, void>): Generator<Day, void> {
         let count = 0;
         for (const d of monthDays) {
             if (d.day >= start && count < 7) {
@@ -326,7 +323,7 @@ export function weekStarting(start: number): (monthDays: Generator<Day, void>) =
 }
 
 export function dayYear(day: number, year: number): (monthDays: Generator<Day, void>) => Generator<Day, void> {
-    function *internal(monthDays: Generator<Day, void>): Generator<Day, void> {
+    function* internal(monthDays: Generator<Day, void>): Generator<Day, void> {
         for (const d of monthDays) {
             if (d.day === day && d.year === year) {
                 yield d;

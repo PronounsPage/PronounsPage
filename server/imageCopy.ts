@@ -2,6 +2,8 @@ import { S3 } from '@aws-sdk/client-s3';
 import { loadImage, createCanvas } from 'canvas';
 import md5 from 'js-md5';
 
+import { newDate } from '../src/helpers.ts';
+
 import { awsConfig, awsParams } from './aws.ts';
 
 const s3 = new S3(awsConfig);
@@ -26,11 +28,16 @@ export default async (prefix: string, url: string, ttlDays: number | null = null
     try {
         const metadata = await s3.headObject({ Key: key, ...awsParams });
 
-        if (ttlDays !== null && metadata.LastModified! < new Date(new Date().setDate(new Date().getDate() - ttlDays))) {
+        if (
+            ttlDays !== null &&
+            metadata.LastModified! < new Date(
+                newDate().setDate(newDate().getDate() - ttlDays),
+            )
+        ) {
             throw 'force refresh';
         }
 
-        return `${process.env.CLOUDFRONT}/${key}`;
+        return `${process.env.NUXT_PUBLIC_CLOUDFRONT}/${key}`;
     } catch {
         try {
             const originalBuffer = Buffer.from(await (await fetch(url)).arrayBuffer());
@@ -47,7 +54,7 @@ export default async (prefix: string, url: string, ttlDays: number | null = null
                 ...awsParams,
             });
 
-            return `${process.env.CLOUDFRONT}/${key}`;
+            return `${process.env.NUXT_PUBLIC_CLOUDFRONT}/${key}`;
         } catch (e) {
             return null;
         }

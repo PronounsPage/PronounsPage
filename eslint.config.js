@@ -108,7 +108,6 @@ export default withNuxt(
             'no-constant-condition': 'warn',
             'no-empty': 'warn',
             'no-irregular-whitespace': 'warn',
-            'no-prototype-builtins': 'warn',
             'no-template-curly-in-string': 'warn',
             'no-unused-vars': ['error', {
                 argsIgnorePattern: '^_',
@@ -171,6 +170,11 @@ export default withNuxt(
             '@stylistic/one-var-declaration-per-line': 'warn',
             '@stylistic/operator-linebreak': 'warn',
             '@stylistic/switch-colon-spacing': 'warn',
+            '@stylistic/generator-star-spacing': ['warn', {
+                before: false,
+                after: true,
+                method: { before: false, after: false },
+            }],
         },
     }))
     .override('nuxt/vue/rules', {

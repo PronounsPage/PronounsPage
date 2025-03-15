@@ -52,7 +52,7 @@ export const useMainStore = defineStore('main', {
             }
 
             const publicKey = this.runtimeConfig.public.publicKey;
-            const user = await parseUserJwt(token, publicKey, this.runtimeConfig.public.allLocalesUrls);
+            const user = await parseUserJwt(token, publicKey, useConfig().locale);
 
             if (user && user.mfaRequired) {
                 this.preToken = token;

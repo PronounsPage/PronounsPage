@@ -5,6 +5,9 @@ import useConfig from '../composables/useConfig.ts';
 import useSimpleHead from '../composables/useSimpleHead.ts';
 import useSpelling from '../composables/useSpelling.ts';
 
+import { getUrlForLocale } from '~/src/domain.ts';
+import { random } from '~/src/helpers.ts';
+
 interface Admin {
     username: string;
     teamName: string;
@@ -34,7 +37,7 @@ const { convertName } = useSpelling();
 
 const teamAsyncData = useAsyncData(async () => {
     const membersByLocaleRaw = await $fetch<Record<string, Admin[]>>('/api/admin/list');
-    const membersByLocale = Object.fromEntries(Object.entries(membersByLocaleRaw).filter(([_, members]) => {
+    const membersByLocale: Record<string, Admin[]> = Object.fromEntries(Object.entries(membersByLocaleRaw).filter(([_, members]) => {
         return members.length > 0;
     }));
 
@@ -48,7 +51,7 @@ const teamAsyncData = useAsyncData(async () => {
                 return 1;
             }
 
-            return Math.random() > 0.5 ? 1 : -1;
+            return random() > 0.5 ? 1 : -1;
         });
 
     return { membersByLocale, credentials };
@@ -110,7 +113,7 @@ const credentials = computed(() => teamAsyncData.data.value?.credentials);
             <ul>
                 <li v-for="credential in credentials" :key="credential.username">
                     <Spelling :text="convertName(credential.credentialsName || credential.teamName)" />
-                    <a :href="`https://pronouns.page/@${credential.username}`" class="badge bg-light text-dark border">
+                    <a :href="`${getUrlForLocale('_')}/@${credential.username}`" class="badge bg-light text-dark border">
                         @{{ credential.username }}
                     </a>
                     <ul>
@@ -172,19 +175,19 @@ const credentials = computed(() => teamAsyncData.data.value?.credentials);
                     <template v-else-if="locale === config.locale">
                         {{ $locales[locale].fullName }}
                     </template>
-                    <a v-else :href="$locales[locale].url">
+                    <a v-else :href="getUrlForLocale(locale)">
                         {{ $locales[locale].fullName }}
                     </a>
                 </h4>
                 <ul class="list-unstyled member-list">
                     <li v-for="member in members" class="mb-3 d-flex">
-                        <a :href="`https://pronouns.page/@${member.username}`">
+                        <a :href="`${getUrlForLocale('_')}/@${member.username}`">
                             <Avatar :user="member" dsize="4rem" />
                         </a>
                         <span class="ms-2">
                             <Spelling :text="convertName(member.teamName)" />
                             <br>
-                            <a :href="`https://pronouns.page/@${member.username}`" class="badge bg-light text-dark border">
+                            <a :href="`${getUrlForLocale('_')}/@${member.username}`" class="badge bg-light text-dark border">
                                 @{{ member.username }}
                             </a>
                         </span>

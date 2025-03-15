@@ -1,5 +1,103 @@
+<script setup lang="ts">
+import { loadPronounLibrary } from '../src/data.ts';
+
+import useConfig from '~/composables/useConfig.ts';
+import useDialogue from '~/composables/useDialogue.ts';
+import { Source } from '~/src/classes.ts';
+
+interface FormData {
+    pronouns: string[];
+    type: string;
+    author: string;
+    title: string;
+    extra: string;
+    year: number | null;
+    fragments: string[];
+    comment: string | null;
+    images: string[];
+    link: string | null;
+    spoiler: boolean;
+    key: string | null;
+    base: string | null;
+}
+
+const config = useConfig();
+
+const form = ref<FormData>({
+    pronouns: [''],
+    type: '',
+    author: '',
+    title: '',
+    extra: '',
+    year: null,
+    fragments: [],
+    comment: '',
+    images: [],
+    link: '',
+    spoiler: false,
+    key: null,
+    base: null,
+});
+
+const submitting = ref(false);
+const afterSubmit = ref(false);
+
+const dialogue = useDialogue();
+const submit = async (): Promise<void> => {
+    submitting.value = true;
+    try {
+        await dialogue.postWithAlertOnError('/api/sources/submit', form.value);
+
+        afterSubmit.value = true;
+        form.value = {
+            pronouns: [''],
+            type: '',
+            author: '',
+            title: '',
+            extra: '',
+            year: null,
+            fragments: [],
+            comment: '',
+            images: [],
+            link: '',
+            spoiler: false,
+            key: null,
+            base: null,
+        };
+    } finally {
+        submitting.value = false;
+    }
+};
+
+const section = useTemplateRef('section');
+const edit = (source: Source): void => {
+    form.value = {
+        pronouns: source.pronouns,
+        type: source.type,
+        author: source.author,
+        title: source.title,
+        extra: source.extra,
+        year: source.year,
+        fragments: source.fragments,
+        comment: source.comment,
+        images: source.images,
+        link: source.link,
+        spoiler: source.spoiler,
+        key: source.key,
+        base: source.id,
+    };
+    afterSubmit.value = false;
+    section.value?.scrollIntoView();
+};
+
+defineExpose({ edit });
+
+const pronounLibrary = await loadPronounLibrary(config);
+const { data: keys } = await useFetch('/api/sources/keys', { lazy: true, default: () => [] });
+</script>
+
 <template>
-    <div class="card">
+    <div ref="section" class="card">
         <div class="card-header">
             <Icon v="plus-circle" />
             <T>sources.submit.header</T>
@@ -21,7 +119,7 @@
                     <label for="type" class="required"><T>sources.submit.type</T></label>
                     <select id="type" v-model="form.type" class="form-control" required>
                         <option value=""></option>
-                        <template v-for="t in Object.keys(sourceTypes)">
+                        <template v-for="t in Object.keys(Source.TYPES)">
                             <option v-if="t !== ''" :key="t" :value="t">
                                 {{ $t(`sources.type.${t}`) }}
                             </option>
@@ -82,7 +180,7 @@
                 <div class="form-group">
                     <div class="form-check form-switch my-2">
                         <label>
-                            <input v-model="form.spoiler" class="form-check-input" type="checkbox">
+                            <input v-model="form.spoiler" class="form-check-input" type="checkbox" role="switch">
                             <T>sources.submit.spoiler</T>
                         </label>
                     </div>
@@ -173,120 +271,3 @@
         </div>
     </div>
 </template>
-
-<script lang="ts">
-import { defineComponent } from 'vue';
-
-import useConfig from '../composables/useConfig.ts';
-import useDialogue from '../composables/useDialogue.ts';
-import { Source } from '../src/classes.ts';
-import type { PronounLibrary } from '../src/classes.ts';
-import { pronounLibrary } from '../src/data.ts';
-
-interface Data {
-    form: {
-        pronouns: string[];
-        type: string;
-        author: string;
-        title: string;
-        extra: string;
-        year: number | null;
-        fragments: string[];
-        comment: string | null;
-        images: string[];
-        link: string | null;
-        spoiler: boolean;
-        key: string | null;
-        base: string | null;
-    };
-    sourceTypes: typeof Source.TYPES;
-    submitting: boolean;
-    afterSubmit: boolean;
-    pronounLibrary: PronounLibrary;
-}
-
-export default defineComponent({
-    async setup() {
-        const dialogue = useDialogue();
-        const { data: keys } = await useFetch('/api/sources/keys', { lazy: true, default: () => [] });
-
-        return {
-            config: useConfig(),
-            dialogue,
-            keys,
-        };
-    },
-    data(): Data {
-        return {
-            form: {
-                pronouns: [''],
-                type: '',
-                author: '',
-                title: '',
-                extra: '',
-                year: null,
-                fragments: [],
-                comment: '',
-                images: [],
-                link: '',
-                spoiler: false,
-                key: null,
-                base: null,
-            },
-
-            sourceTypes: Source.TYPES,
-
-            submitting: false,
-            afterSubmit: false,
-
-            pronounLibrary,
-        };
-    },
-    methods: {
-        async submit(): Promise<void> {
-            this.submitting = true;
-            try {
-                await this.dialogue.postWithAlertOnError('/api/sources/submit', this.form);
-
-                this.afterSubmit = true;
-                this.form = {
-                    pronouns: [''],
-                    type: '',
-                    author: '',
-                    title: '',
-                    extra: '',
-                    year: null,
-                    fragments: [],
-                    comment: '',
-                    images: [],
-                    link: '',
-                    spoiler: false,
-                    key: null,
-                    base: null,
-                };
-            } finally {
-                this.submitting = false;
-            }
-        },
-        edit(source: Source): void {
-            this.form = {
-                pronouns: source.pronouns,
-                type: source.type,
-                author: source.author,
-                title: source.title,
-                extra: source.extra,
-                year: source.year,
-                fragments: source.fragments,
-                comment: source.comment,
-                images: source.images,
-                link: source.link,
-                spoiler: source.spoiler,
-                key: source.key,
-                base: source.id,
-            };
-            this.afterSubmit = false;
-            this.$el.scrollIntoView();
-        },
-    },
-});
-</script>

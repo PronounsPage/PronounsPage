@@ -1,5 +1,9 @@
 locale: 'ko'
 
+style:
+    fontHeadings: ['Nanum Gothic']
+    fontText: ['Nanum Gothic']
+
 header: true
 
 pronouns:
@@ -7,12 +11,12 @@ pronouns:
     morphemes:
         - 'pronoun'
     route: 'pronouns'
-    default: '그'
     any: 'any'
     plurals: true
     honorifics: true
     generator:
         enabled: true
+        startPronoun: '그'
         slashes: true
     multiple:
         name: '교환 가능한 형태'

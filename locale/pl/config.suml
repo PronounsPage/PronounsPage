@@ -1,5 +1,9 @@
 locale: 'pl'
 
+style:
+    fontHeadings: ['Quicksand']
+    fontText: ['Nunito']
+
 format:
     timezone: 'Europe/Warsaw'
 
@@ -37,12 +41,12 @@ pronouns:
         - 'verb_o'
         - 'honorific'
     route: 'zaimki'
-    default: 'on'
     any: 'dowolne'
     plurals: true
     honorifics: true
     generator:
         enabled: true
+        startPronoun: 'on'
         slashes: false
     multiple:
         name: 'Formy wymienne'
@@ -543,6 +547,45 @@ links:
                         to language and cognition, recognising the complexity of the human conceptual system. QCL treats universality
                         in human cognition with caution and posits, after Embodied Sociolinguistics, the two-way embodiment, where
                         the interactions between body and language are both bidirectional and intertwined.
+                -
+                    icon: 'comment-alt-edit'
+                    url: '/docs/pl/Bonczek_2024.pdf'
+                    headline: 'An analysis of difficulties and strategies in translating queer terminology based on a comparison of the Polish voice-over and subtitles in the Netflix series “Heartbreak High”.'
+                    extra: ' – Agnieszka Bonczek (2024). Praca licencjacka, <em>Uniwersytet Warszawski.</em>'
+                    quote: >
+                        This thesis focuses on difficulties and translation strategies involved in translating
+                        queer terminology based on a fragment of the 2022 Australian series titled <em>Heartbreak High</em>.
+                        The introduction, as well as the first chapter is about identifying ballroom culture
+                        terminology as queer and explaining how said culture functions abroad and in Poland.
+                        The next part of the thesis contains a description of the current state of the terminology
+                        in question in the Polish language. The following chapters are focused on the queer branch
+                        of translation and the strategies involved in translating queer subjects. The next part
+                        discusses the influence of the nature of audiovisual translation on its overall shape.
+                        The last chapter is devoted to an analysis of examples from the Polish subtitles and
+                        voice-over proposed by the Netflix streaming platform. It also mentions possible reasons
+                        for the decisions that were made in terms of the presented translation. The conclusion
+                        provides a summary of translation difficulties deriving from the character of queer
+                        terminology.
+                -
+                    icon: 'comment-alt-edit'
+                    url: '/docs/pl/Raport-uzgodnienie-płci.pdf'
+                    headline: 'Doświadczenia osób transpłciowych z postępowań o uzgodnienie płci – Raport z wywiadów pogłębionych'
+                    extra: ' – Małgorzata Mruk, Alexander Stachurski, Maria Włoskowicz, Noel Witek (2025)'
+                    quote: >
+                        Piszę ten wstęp na przełomie 2024 i 2025 roku. Oznacza to, że minęło już 30 lat
+                        stosowania usankcjonowanej przez SN luki prawnej w celu korekty płci
+                        dokumentowej, co na podstawowym poziomie narusza naszą godność jako
+                        ludzi i obywateli. W krytyce procedury najbardziej wybrzmiewa kwestia
+                        pozywania własnych rodziców, co jest w pewien sposób symptomatyczne -
+                        najłatwiej przejąć się losem osoby transpłciowej głównie gdy w równaniu
+                        pojawiają się też osoby cispłciowe.
+                        Nie jest to jednak jej jedyny problem. Nieludzki jest przymus rozwodu, który
+                        wynika z braku regulacji dot. małżeństw jednopłciowych; otwarcie
+                        dyskryminującym i niemalże eugenicznym można nazwać praktyczne
+                        wykluczenie z dostępu do procedury in vitro - prawo do posiadania dziecka
+                        zostawiając “normalnych”, cisheteroseksualnych jednostek. Jednocześnie bez
+                        wyroku sądu nie możemy zarządzać swoją płodnością i przejść przez ważne dla
+                        osób transpłciowych operacje takie jak histerektomia czy orchidektomia.
         media:
             name: 'Medialne wypowiedzi osób i oficjalne stanowiska instytucji akademickich'
             entries:
@@ -1131,7 +1174,7 @@ links:
                     podzielić płeć w sposób niebinarny pokazują odchodzenie od dychotomicznego pojmowania płci.
                     Jest to strategia przekraczania binarności, pozwalająca na wprowadzenie trzeciej kategorii płciowej
                     lub w niektórych przypadkach rozdrobnienie kategorii płciowych.
-            tags: ['badania dyskursu', 'język równościowy', 'niebinarność', 'wywiady']
+            tags: ['badania dyskursu', 'badania kwestionariuszowe', 'język równościowy', 'niebinarność', 'wywiady']
 
         # nie mamy zgody na publikację treści , więc źródło nie jest zbyt przydatne
         # -
@@ -1775,7 +1818,7 @@ links:
                     Z odpowiedzi na te pytania wynika, że choć osoby niebinarne postrzegają język jako istotny
                     dla odbierania ich samych w społeczeństwie, to ani język czeski ani język polski
                     nie zapewniają odpowiednich środków, aby mogły wyrażać się w zgodzie z ich tożsamością płciową.
-            tags: ['dukaizmy', 'niebinarność', 'niestandardowe formy rodzajowe', 'osobatywy', 'polski a inne języki', 'rodzaj neutralny']
+            tags: ['badania kwestionariuszowe', 'dukaizmy', 'niebinarność', 'niestandardowe formy rodzajowe', 'osobatywy', 'polski a inne języki', 'rodzaj neutralny']
         -
             year: 2024
             reference: >
@@ -1984,6 +2027,84 @@ links:
                     że ich status pozostanie w polszczyźnie marginalny. Osobną wartą zbadania kwestią
                     jest wpływ rozpoznawania różnorodnych tożsamości płciowych na dynamikę praktyk nadawania imion.
             tags: ['leksyka', 'imiona']
+        -
+            year: 2023
+            reference: >
+                Lorenc, Anna i Joanna Stempień. 2023. {https://publikacje.pan.pl/Content/129277/PDF/2022-LGPD-15.pdf=Standard postępowania logopedycznego w przypadku osób transpłciowych przechodzących tranzycję – wprowadzenie do problematyki oraz propozycja procedur.} [w:] Jolanta Panasiuk (red.) Logopedia jako nauka. Tom I. Przedmiot i metodologia badań. Warszawa: Polska Akademia Nauk. 263-277.
+            abstract:
+                - >
+                    Publikacja stanowi propozycję postępowania logopedycznego w przypadku osób transpłciowych
+                    przechodzących tranzycję i jest pierwszą próbą zaznajomienia środowiska polskich logopedów
+                    z tą tematyką. Scharakteryzowano grupę docelową, określono specyfikę jej potrzeb i możliwości,
+                    zaprezentowano podstawowe techniki terapeutyczne. Standard powstał w oparciu o analizę
+                    materiałów i publikacji anglojęzycznych (głównie amerykańskich) poświęconych diagnozie
+                    i terapii osób transpłciowych oraz dzięki adaptacji metod stosowanych w logopedii artystycznej,
+                    a także w przypadkach dysfonii.
+            tags: ['głos', 'transpłciowość']
+        -
+            year: 2024
+            reference: >
+                Stempień, Joanna. 2024. {https://czasopisma.uni.lodz.pl/logopedica/article/view/21634=Feminizujący trening głosu u transpłciowej dwujęzycznej nastolatki z zaburzeniami sprzężonymi. Studium przypadku.} Logopaedica Lodziensia. 9: 119-132. DOI: 10.18778/2544-7238.09.08
+            abstract:
+                - >
+                    Feminizująca terapia głosu może być jednym z ważnych etapów tranzycji, czyli procesu korekty
+                    płci, dokonywanego przez osoby transpłciowe. Celem takiej terapii jest uzyskanie bardziej
+                    „kobiecego” brzmienia głosu poprzez naukę specjalnych technik feminizujących, takich jak na
+                    przykład kontrola wysokiej pozycji krtani. Jej pozytywnym efektem może być także zmniejszenie
+                    cierpienia wynikającego z niedopasowania odczuwanej tożsamości płciowej do płci przypisanej
+                    przy urodzeniu. W artykule zaprezentowano studium przypadku transpłciowej dwujęzycznej
+                    nastolatki z zaburzeniami sprzężonymi: dysforią płciową, zaburzeniami depresyjnymi, zespołem
+                    Aspergera i nadwrażliwością słuchową. Przedstawiono wyniki wywiadu, etapy terapii, omówiono
+                    wykorzystane techniki i strategie terapeutyczne oraz wpływ stanu psychofizycznego pacjentki
+                    na przebieg spotkań. Pacjentka wykazywała duże zaangażowanie w proponowane ćwiczenia oraz
+                    satysfakcję z obserwowanych zmian w swoim głosie. Jednak mimo opanowania wszystkich technik
+                    feminizujących, nie chciała rezygnować ze spotkań z logopedką. Wystandaryzowany model terapii
+                    został dostosowany do jej indywidualnych potrzeb m.in. poprzez przygotowanie anglojęzycznych
+                    materiałów – oryginalnych tekstów oraz fragmentów filmów z kobiecymi postaciami. Feminizacja
+                    głosu u osoby niepełnoletniej może dać poczucie dokonującego się postępu, gdy inne, inwazyjne
+                    procedury nie są jeszcze dostępne.
+            tags: ['głos', 'transpłciowość']
+        -
+            year: 2023
+            reference: >
+                Lorenc, Anna i Joanna Stempień. 2023. {https://czasopisma.uni.lodz.pl/logopedica/article/view/17025=Kwestionariusz Samooceny Głosu dla Transpłciowych Kobiet (Trans Woman Voice Questionnaire) – polska adaptacja i walidacja.} Logopaedica Lodziensia. 8: 53-64. DOI: 10.18778/2544-7238.08.04
+            abstract:
+                - >
+                    Kwestionariusz Samooceny Głosu dla Transpłciowych Kobiet (Trans Woman Voice Questionnaire
+                    – TWVQ) jest narzędziem diagnostycznym stworzonym specjalnie na potrzeby feminizującej
+                    terapii głosu. Uzupełnia on obiektywną diagnozę o subiektywne odczucia pacjentki.
+                    Terapeuta otrzymuje bezcenne informacje dotyczące jej potrzeb i oczekiwań, a sama pacjentka
+                    ma możliwość lepiej uświadomić sobie swój stosunek do własnego głosu. Kwestionariusz
+                    – zaprojektowany pierwotnie w języku angielskim – wymagał przełożenia na język polski.
+                    Proces tłumaczenia, a później adaptacji i walidacji został przeprowadzony zgodnie
+                    z rygorystycznymi wytycznymi Światowej Organizacji Zdrowia, w tym z udziałem transpłciowych
+                    pacjentek. Polska wersja TWVQ została zaakceptowana przez współautorkę oryginału i jest
+                    za darmo dostępna w internecie. Logopedzi i logopedki w Polsce otrzymali specjalistyczne
+                    narzędzie pomocne w terapii transpłciowych pacjentek.
+            tags: ['głos', 'transpłciowość']
+        -
+            year: 2024
+            reference: >
+                Krawczyk, Emilia. 2024. <strong>Strategies, solutions and errors in translating non-binary language in reality competition shows based on the voice-over and subtitles in the Polish version of the fourth season of the British make-up competition <em>Glow Up</em>.</strong> Praca licencjacka. Uniwersytet Warszawski.
+            abstract:
+                - >
+                    This thesis explores the strategies, solutions, and common errors involved in translating
+                    non-binary language within reality competition shows, focusing specifically on the Polish
+                    version of the fourth season of <em>Glow Up</em>, a British make-up competition. The theoretical
+                    part of this thesis begins with an examination of non-binary language in both Polish and
+                    English. The next chapter delves into the role of the translator, conceptualizing them
+                    as creators of reality, who influence linguistic and cultural landscapes to produce
+                    an accurate and inclusive translation. The third chapter presents Krzysztof Hejwowski's
+                    error classification framework that will be later used to identify and categorize
+                    translation errors committed in the Polish translation of the show. The fourth chapter,
+                    which is also the analytical part of this thesis, provides a detailed analysis of the
+                    Polish translation of the fourth season of <em>Glow Up</em>, evaluating the solutions implemented
+                    and identifying errors that occurred in the translation process. The conclusion that
+                    closes this thesis evaluates the translation, but also provides suggestion of what
+                    should be further developed in the linguistic research on Polish non-binary language.
+                - >
+                    <strong>Kontakt do autorki:</strong> emilka.krawczyk.13@gmail.com
+            tags: ['język mediów', 'niebinarność', 'przekład']
 
     mediaGuests:
         -
@@ -2202,6 +2323,12 @@ links:
             headline: 'Niebinarność dla opornych'
             extra: ' – Archie Pałka w podkaście „Geje chcą mnie zabić”'
             # 19.08.2024
+        -
+            icon: 'play-circle'
+            url: 'https://www.facebook.com/ckzamek/videos/9126875357423361'
+            headline: 'IX Poznańska Debata o Języku: „Język a tożsamość“'
+            extra: ' – Anna Tess Gołębiowska w Centrum Kultury Zamek w Poznaniu'
+            # 24.02.2025
     mediaMentions:
         -
             icon: 'newspaper'
@@ -2916,7 +3043,34 @@ links:
                 do decyzji czy nasze zdrowie (moim zdaniem ważny powód) naruszane deadnamingiem jest ważniejsze
                 niż przyjęcie nazwiska konkubenta — które ważnym powodem nie jest. O zmianie na używane wiemy,
                 że jest ważne, więc tego się trzymamy.
+        -
+            icon: 'comment-alt-edit'
+            url: '/docs/pl/Raport-uzgodnienie-płci.pdf'
+            headline: 'Doświadczenia osób transpłciowych z postępowań o uzgodnienie płci – Raport z wywiadów pogłębionych'
+            extra: ' – Małgorzata Mruk, Alexander Stachurski, Maria Włoskowicz, Noel Witek (2025)'
     endorsements:
+        poradnik_kph:
+            published: '2025-03-09'
+            author: 'Andrea Vos, Szymon Misiek, Tess Gołębiowska'
+            title: 'Jak mówić, by nie wykluczać?'
+            publisher: 'Kampania Przeciw Homofobii'
+            link: '/docs/pl/Jak mówić, by nie wykluczać.pdf'
+            description:
+                - >
+                    Poradnik od Rady Języka Neutralnego (zaimki.pl)
+                    oraz Kampanii Przeciw Homofobii dla organizacji i osób aktywistycznych
+                - >
+                    Jest szczególnie ważne, by językiem, który nie wyklucza — czy to
+                    ze względu na płeć, czy inne cechy — posługiwały się osoby
+                    aktywistyczne. Chcemy przecież, by nasza praca docierała do jak
+                    najszerszego grona, by każda osoba potrzebująca pomocy czuła się
+                    bezpiecznie w kontaktach z nami, by czuła się zaproszona do udziału
+                    w tym, nad czym pracujemy.
+                - >
+                    Dlatego stworzyłośmy ten poradnik. Chcemy w nim ująć
+                    w pigułce, o co chodzi z tym całym językiem inkluzywnym,
+                    a w szczególności chcemy się skupić na kwestiach niebinarności
+                    i języka neutralnego płciowo.
         pomiedzy:
             author: 'Renata Kim'
             title: 'Pomiędzy. Historie osób niebinarnych'
@@ -2950,6 +3104,24 @@ links:
                 - >
                     {/@szymon=Szymon} dokonał konsultacji językowej i jest wraz z kolektywem wymieniony na stronie redakcyjnej.
             review: 'mow-o-mnie-ono'
+        poczytałosie-2022:
+            author: 'Praca zbiorowa'
+            title: 'Zin „Poczytałosie”'
+            publisher: 'Rada Języka Neutralnego'
+            link: '/zin'
+            description:
+                - >
+                    Pomysł na tego zina zrodził się w rozmowie o tym, że wiele (jeśli nie większość) polskich osób
+                    niebinarnych edukuje się nt. niebinarności, używając anglojęzycznych źródeł, czy
+                    będą to artykuły, książki, czy kanały na jutubie. Wpływ angielszczyzny widać
+                    choćby w używanych pojęciach: często mówimy o misgenderingu (wciążbardziej popularnym niż złopłcienie)
+                    czy deadnamie (choć nekronim pojawia się coraz częściej),
+                    o osobach afab i amab, a jak pokazał pierwszy Niebinarny Spis Powszechny,
+                    angielskie kalki takie jak enby, agender czy genderfluid są używane dużo
+                    częściej niż niebinie, apłciowość czy płynnopłciowość. Wreszcie, nazwa
+                    prowadzonego przez nas serwisu – zaimki.pl – nawiązuje do angielskiego
+                    pytania „What are your pronouns?”, mimo że w polskim – jak wszystkie aż
+                    za dobrze wiemy – upłciowione są nie tylko zaimki.
         deaver-all-the-best:
             author: 'Mason Deaver'
             title: 'Wszystkiego, co najlepsze'
@@ -3542,7 +3714,7 @@ census:
                     Chodzi o imię, którego używasz (lub chcesz używać) w codziennym życiu,
                     niezależnie od formalnej zmiany lub jej braku.
                 - >
-                    Jeśli używasz wielu imion (lub ksywek), odpiowiedz na temat tego samego imienia,
+                    Jeśli używasz wielu imion (lub ksywek), odpowiedz na temat tego samego imienia,
                     o którym mówił_ś przy poprzednim pytaniu.
             randomise: true
             writein: true
@@ -3929,7 +4101,7 @@ census:
                 - ['zamierzam zacząć w przyszłości']
                 - ['przechodzę, we wszystkich obszarach życia']
                 - ['w części miejsc tak, w części nie']
-                - ['przechodzę/przeszł_m detranzycję']
+                - ['przechodzę/przeszł_m <u>de</u>tranzycję']
                 - ['jeszcze nie wiem']
                 - ['nie chcę odpowiadać']
         -
@@ -3944,7 +4116,7 @@ census:
                 - ['zamierzam przejść w przyszłości']
                 - ['jestem w trakcie', 'zbieram dokumenty lub oczekuję na decyzję USC']
                 - ['już przeszł_m proces']
-                - ['przechodzę/przeszł_m detranzycję', 'tzn. urzędowo wrócił_m do dawnego imienia']
+                - ['przechodzę/przeszł_m <u>de</u>tranzycję', 'tzn. urzędowo wrócił_m do dawnego imienia']
                 - ['jeszcze nie wiem']
                 - ['nie chcę odpowiadać']
         -
@@ -3963,7 +4135,7 @@ census:
                 - ['jestem w trakcie procesu zmiany na opcję neutraną', 'w jurysdykcji gdzie to możliwe; np. M → X / K → X']
                 - ['już przeszł_m proces zmiany na drugi znacznik binarny', 'M → K / K → M']
                 - ['już przeszł_m proces zmiany na opcję neutraną', 'w jurysdykcji gdzie to możliwe; np. M → X / K → X']
-                - ['przechodzę/przeszł_m detranzycję', 'prawny powrót do dawnego znacznika płci']
+                - ['przechodzę/przeszł_m <u>de</u>tranzycję', 'prawny powrót do dawnego znacznika płci']
                 - ['jeszcze nie wiem']
                 - ['nie chcę odpowiadać']
         -
@@ -3980,7 +4152,7 @@ census:
                 - ['nie zamierzam']
                 - ['zamierzam zacząć w przyszłości']
                 - ['tak']
-                - ['przechodzę/przeszł_m detranzycję']
+                - ['przechodzę/przeszł_m <u>de</u>tranzycję']
                 - ['jeszcze nie wiem']
                 - ['nie chcę odpowiadać']
         -
@@ -3995,7 +4167,7 @@ census:
                 - ['zamierzam zacząć w przyszłości']
                 - ['przyjmuję hormony']
                 - ['stosuję microdosing']
-                - ['przechodzę/przeszł_m detranzycję']
+                - ['przechodzę/przeszł_m <u>de</u>tranzycję']
                 - ['jeszcze nie wiem']
                 - ['nie chcę odpowiadać']
         -
@@ -4010,7 +4182,7 @@ census:
                 - ['zamierzam przejść w przyszłości']
                 - ['przeszł_m część z zabiegów, które chcę przejść']
                 - ['przeszł_m już wszystkie zabiegi, które chcę przejść']
-                - ['przechodzę/przeszł_m detranzycję']
+                - ['przechodzę/przeszł_m <u>de</u>tranzycję']
                 - ['jeszcze nie wiem']
                 - ['nie chcę odpowiadać']
         -

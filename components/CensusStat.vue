@@ -22,6 +22,7 @@ const { data: percentage } = useAsyncData(async () => {
     }
     try {
         return await fetchJson(
+            config.locale,
             `${edition}/general/stats.json`,
             `${props.type}.${props.item}`,
         );

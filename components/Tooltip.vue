@@ -16,7 +16,9 @@ withDefaults(defineProps<{
     >
         <slot></slot>
         <template #content>
-            {{ text }}
+            <slot name="tooltip">
+                {{ text }}
+            </slot>
         </template>
     </Popover>
 </template>

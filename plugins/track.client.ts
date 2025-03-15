@@ -1,5 +1,8 @@
 import * as Sentry from '@sentry/vue';
 import { defineNuxtPlugin, useRouter } from 'nuxt/app';
+import type { RouteLocationNormalized } from 'vue-router';
+
+import { executeUnlessPrerendering } from '~/src/helpers.ts';
 
 const USER_AT = /^\/@.+/;
 const USER_SUBPAGE = /^\/(u|card)\/.*/;
@@ -16,24 +19,38 @@ export const normalizeUrl = (page: URL): URL => {
     return page;
 };
 
-export default defineNuxtPlugin(() => {
+export default defineNuxtPlugin((nuxtApp) => {
     const router = useRouter();
-    router.afterEach((to, from) => {
-        try {
-            const toUrl = normalizeUrl(new URL(to.fullPath, window.location.href));
-            const fromUrl = normalizeUrl(new URL(from.fullPath, window.location.href));
-            if (toUrl.toString() === fromUrl.toString()) {
-                // same page, but different search param
-                return;
+
+    const trackPageview = (route: RouteLocationNormalized): void => {
+        executeUnlessPrerendering(() => {
+            try {
+                const toUrl = normalizeUrl(new URL(route.fullPath, window.location.href));
+                console.debug('[analytics] tracking page view:', toUrl.toString());
+                useTrackPageview({
+                    data: {
+                        url: toUrl.toString(),
+                    },
+                });
+            } catch (error) {
+                Sentry.captureException(error);
             }
-            console.debug('[analytics] tracking page view:', toUrl.toString());
-            useTrackPageview({
-                data: {
-                    url: toUrl.toString(),
-                },
-            });
-        } catch (error) {
-            Sentry.captureException(error);
+        })();
+    };
+
+    // Track the initial page load
+    nuxtApp.hook('app:mounted', () => {
+        trackPageview(router.currentRoute.value);
+    });
+
+    // Track client-side navigation
+    router.afterEach((to: RouteLocationNormalized, from: RouteLocationNormalized) => {
+        const toUrl = normalizeUrl(new URL(to.fullPath, window.location.href));
+        const fromUrl = normalizeUrl(new URL(from.fullPath, window.location.href));
+        if (toUrl.toString() === fromUrl.toString()) {
+            // Same page, but different search param
+            return;
         }
+        trackPageview(to);
     });
 });

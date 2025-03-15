@@ -1,17 +1,9 @@
-import { DateTime, Settings } from 'luxon';
+import { DateTime } from 'luxon';
 import { defineNuxtPlugin, useCookie, useRouter } from 'nuxt/app';
 import type { Pinia } from 'pinia';
 import { decodeTime } from 'ulid';
 
-import config from '../data/config.suml';
-import translations from '../data/translations.suml';
-import baseTranslations from '../locale/_base/translations.suml';
-import type { LocaleDescription } from '../locale/locales.ts';
-import buildLocaleList from '../src/buildLocaleList.ts';
-import type { Pronoun } from '../src/classes.ts';
 import { LoadScriptError } from '../src/errors.ts';
-import { buildDict } from '../src/helpers.ts';
-import { Translator } from '../src/translator.ts';
 import { useMainStore } from '../store/index.ts';
 
 declare global {
@@ -22,12 +14,7 @@ declare global {
 
 declare module '#app' {
     interface NuxtApp {
-        $translator: Translator;
-        $t<T extends string | string[] = string>(key: string, params?: Record<string, string | number>, warn?: boolean): NoInfer<T>;
-        $te(key: string, fallback?: boolean): boolean;
-        $translateForPronoun(str: string, pronoun: Pronoun | null): string;
-        $locales: Record<string, LocaleDescription>;
-        $loadScript(name: string, src: string, nonce?: string): Promise<void>;
+        $loadScript(name: string, src: string, nonce?: string, target?: string): Promise<void>;
         $loadStylesheet(name: string, src: string): Promise<void>;
         $datetime(timestamp: number): string;
         $date(timestamp: number): string;
@@ -37,12 +24,7 @@ declare module '#app' {
 
 declare module 'vue' {
     interface ComponentCustomProperties {
-        $translator: Translator;
-        $t<T extends string | string[] = string>(key: string, params?: Record<string, string | number>, warn?: boolean): NoInfer<T>;
-        $te(key: string, fallback?: boolean): boolean;
-        $translateForPronoun(str: string, pronoun: Pronoun | null): string;
-        $locales: Record<string, LocaleDescription>;
-        $loadScript(name: string, src: string, nonce?: string): Promise<void>;
+        $loadScript(name: string, src: string, nonce?: string, target?: string): Promise<void>;
         $loadStylesheet(name: string, src: string): Promise<void>;
         $datetime(timestamp: number): string;
         $date(timestamp: number): string;
@@ -51,37 +33,6 @@ declare module 'vue' {
 }
 
 export default defineNuxtPlugin((nuxtApp) => {
-    const translator = new Translator(translations, baseTranslations, config);
-    const t = (key: string, params = {}, warn = false): string => translator.translate(key, params, warn);
-    const te = (key: string, fallback = false): boolean => {
-        if (translator.has(key)) {
-            return true;
-        }
-        if (fallback && translator.hasFallback(key)) {
-            return true;
-        }
-        return false;
-    };
-    const translateForPronoun = (str: string, pronoun: Pronoun | null): string => {
-        let translation = translator.translate(`flags.${str.replace(/ /g, '_').replace(/'/g, '*')}`, {}, false) || str;
-        if (pronoun) {
-            translation = pronoun.format(translation);
-        }
-        return translation;
-    };
-
-    const locales = buildDict(function* () {
-        const locales = buildLocaleList(config.locale);
-        if (config.locale !== '_') {
-            yield [config.locale, locales[config.locale]];
-        }
-        for (const [locale, localeDescription] of Object.entries(locales)) {
-            if (locale !== config.locale) {
-                yield [locale, localeDescription];
-            }
-        }
-    });
-
     const store = useMainStore(nuxtApp.$pinia as Pinia);
     const spellingCookie = useCookie('spelling');
     store.setSpelling(spellingCookie.value ?? null);
@@ -112,7 +63,7 @@ export default defineNuxtPlugin((nuxtApp) => {
         });
     };
 
-    const loadScript = (name: string, src: string, nonce: string | undefined = undefined): Promise<void> => {
+    const loadScript = (name: string, src: string, nonce: string | undefined = undefined, target: string | undefined = undefined): Promise<void> => {
         if (!import.meta.client) {
             return new Promise((resolve) => {
                 resolve();
@@ -140,7 +91,11 @@ export default defineNuxtPlugin((nuxtApp) => {
                 script.classList.add('loaded'); // not really loaded, but let's stop other calls from waiting forever, see !493
                 reject(new LoadScriptError(name, src, typeof event === 'string' ? event : event.type));
             });
-            document.body.appendChild(script);
+
+            let targetNode = target ? document.querySelector(target) : null;
+            targetNode = targetNode || document.body;
+
+            targetNode.appendChild(script);
         });
     };
 
@@ -174,13 +129,6 @@ export default defineNuxtPlugin((nuxtApp) => {
         });
     };
 
-    try {
-        Settings.defaultLocale = config.intlLocale || config.locale;
-        DateTime.now().toFormat('y-MM-dd HH:mm'); // test if locale is supported by luxon
-    } catch {
-        Settings.defaultLocale = 'en';
-    }
-
     const datetime = (timestamp: number): string => {
         const dt = DateTime.fromSeconds(timestamp);
         return dt.toFormat('y-MM-dd HH:mm');
@@ -204,11 +152,6 @@ export default defineNuxtPlugin((nuxtApp) => {
 
     return {
         provide: {
-            translator,
-            t,
-            te,
-            translateForPronoun,
-            locales,
             loadScript,
             loadStylesheet,
             datetime,

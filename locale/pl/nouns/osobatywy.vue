@@ -84,7 +84,7 @@ onMounted(async () => {
         <div>
             <T>nouns.personNouns.info</T>
             <CensusStat type="nouns" item="osobatywy" colour="info" />
-            <p><Share :title="$t('nouns.personNouns.header')" /></p>
+            <Share :title="$t('nouns.personNouns.header')" />
         </div>
 
         <section>
@@ -118,36 +118,36 @@ onMounted(async () => {
                     <tbody>
                         <tr v-for="noun in personNouns" :key="noun.id">
                             <td>
-                                <ul class="list-singular">
+                                <ul class="list-singular ps-0">
                                     <li v-for="w in noun.masc">
                                         {{ w }}
                                     </li>
                                 </ul>
-                                <ul class="list-plural">
+                                <ul class="list-plural ps-0">
                                     <li v-for="w in noun.mascPl">
                                         {{ w }}
                                     </li>
                                 </ul>
                             </td>
                             <td>
-                                <ul class="list-singular">
+                                <ul class="list-singular ps-0">
                                     <li v-for="w in noun.fem">
                                         {{ w }}
                                     </li>
                                 </ul>
-                                <ul class="list-plural">
+                                <ul class="list-plural ps-0">
                                     <li v-for="w in noun.femPl">
                                         {{ w }}
                                     </li>
                                 </ul>
                             </td>
                             <td>
-                                <ul class="list-singular">
+                                <ul class="list-singular ps-0">
                                     <li v-for="w in noun.neutr">
                                         {{ w }}
                                     </li>
                                 </ul>
-                                <ul class="list-plural">
+                                <ul class="list-plural ps-0">
                                     <li v-for="w in noun.neutrPl">
                                         {{ w }}
                                     </li>

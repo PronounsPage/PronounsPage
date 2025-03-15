@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { getH3Event } from 'h3-express';
 import SQL from 'sql-template-strings';
 import { encodeTime, decodeTime, ulid } from 'ulid';
 
@@ -14,7 +15,9 @@ import { profilesSnapshot } from './profile.ts';
 import { loadCurrentUser } from './user.ts';
 import type { UserRow } from './user.ts';
 
+import type { Config } from '~/locale/config.ts';
 import type { StatRow } from '~/server/admin.ts';
+import { getLocale, loadConfig, loadTranslator } from '~/server/data.ts';
 
 interface BanProposalRow {
     id: string;
@@ -33,7 +36,7 @@ interface UserMessageRow {
 
 const router = Router();
 
-const getAdminList = defineCachedFunction(async (db: Database) => {
+const getAdminList = defineCachedFunction(async (db: Database, locale: string) => {
     const admins = await db.all<any>(SQL`
             SELECT u.username, p.teamName, p.locale, u.id, u.email, u.avatarSource, p.credentials, p.credentialsLevel, p.credentialsName, a.payload
             FROM users u
@@ -47,9 +50,9 @@ const getAdminList = defineCachedFunction(async (db: Database) => {
         `);
 
     const adminsGroupped: Record<string, any[]> = buildDict(function* () {
-        yield [global.config.locale, []];
+        yield [locale, []];
         for (const { code, published } of allLocales) {
-            if (code !== global.config.locale && published) {
+            if (code !== locale && published) {
                 yield [code, []];
             }
         }
@@ -74,87 +77,38 @@ const getAdminList = defineCachedFunction(async (db: Database) => {
     return adminsGroupped;
 }, {
     name: 'admin-list',
-    getKey: () => 'default',
+    getKey: (db, locale) => locale,
     maxAge: 24 * 60 * 60,
 });
 
 router.get('/admin/list', handleErrorAsync(async (req, res) => {
-    return res.json(await getAdminList(req.db));
+    const locale = getLocale(getH3Event(req));
+    return res.json(await getAdminList(req.db, locale));
 }));
 
-const getAdminsFooter = defineCachedFunction(async (db: Database) => {
+const getAdminsFooter = defineCachedFunction(async (db: Database, config: Config) => {
     const fromDb = await db.all(SQL`
             SELECT u.username, p.footerName, p.footerAreas, p.locale
             FROM users u
             LEFT JOIN profiles p ON p.userId = u.id
-            WHERE p.locale = ${global.config.locale}
+            WHERE p.locale = ${config.locale}
               AND p.footerName IS NOT NULL AND p.footerName != ''
               AND p.footerAreas IS NOT NULL AND p.footerAreas != ''
         `);
 
-    const fromConfig = global.config.contact.authors || [];
+    const fromConfig = config.contact.authors || [];
 
     return [...fromDb, ...fromConfig];
 }, {
     name: 'admin-footer',
-    getKey: () => 'default',
+    getKey: (db, config) => config.locale,
     maxAge: 24 * 60 * 60,
 });
 
 router.get('/admin/list/footer', handleErrorAsync(async (req, res) => {
-    return res.json(shuffle(await getAdminsFooter(req.db)));
-}));
-
-router.get('/admin/users', handleErrorAsync(async (req, res) => {
-    const checkLocale = req.query.localeFilter ? global.config.locale : '*';
-    if (!req.isGranted('users', checkLocale) && !req.isGranted('community', checkLocale)) {
-        return res.status(401).json({ error: 'Unauthorised' });
-    }
-
-    const conditions = [];
-
-    let sql = SQL`
-        SELECT u.id, u.username, u.email, u.roles, u.avatarSource, group_concat(p.locale) AS profiles
-        FROM users u
-        LEFT JOIN profiles p ON p.userId = u.id
-    `;
-
-    if (typeof req.query.filter === 'string') {
-        conditions.push(SQL`(lower(u.username) LIKE ${`%${req.query.filter.toLowerCase()}%`} OR lower(u.email) LIKE ${`%${req.query.filter.toLowerCase()}%`})`);
-    }
-    if (req.query.localeFilter) {
-        conditions.push(SQL`p.locale=${global.config.locale}`);
-    }
-    if (req.query.adminsFilter) {
-        conditions.push(SQL`u.roles != ''`);
-    }
-
-    let conditionsSql = SQL``;
-    if (conditions.length) {
-        let i = 0;
-        for (const condition of conditions) {
-            conditionsSql = conditionsSql.append(i++ ? SQL` AND ` : SQL` WHERE `).append(condition);
-        }
-    }
-
-    sql = sql.append(conditionsSql).append(SQL`
-        GROUP BY u.id
-        ORDER BY u.id DESC
-        LIMIT ${req.query.limit ? parseInt(req.query.limit as string) : 100}
-        OFFSET ${req.query.offset ? parseInt(req.query.offset as string) : 0}
-    `);
-
-    const countSql = SQL`SELECT COUNT(*) AS c FROM (SELECT u.id FROM users u LEFT JOIN profiles p ON p.userId = u.id`.append(conditionsSql).append(' GROUP BY u.id)');
-
-    return res.json({
-        count: (await req.db.get<{ c: number }>(countSql))!.c,
-        data: (await req.db.all<Pick<UserRow, 'id' | 'username' | 'email' | 'roles' | 'avatarSource'> & { profiles: string }>(sql)).map((u) => {
-            return {
-                ...u,
-                profiles: u.profiles ? u.profiles.split(',') : [],
-            };
-        }),
-    });
+    const locale = getLocale(getH3Event(req));
+    const config = await loadConfig(locale);
+    return res.json(shuffle(await getAdminsFooter(req.db, config)));
 }));
 
 router.get('/admin/stats/users-chart/:locale', handleErrorAsync(async (req, res) => {
@@ -299,6 +253,8 @@ router.post('/admin/apply-ban/:username/:id', handleErrorAsync(async (req, res) 
         return res.status(400).json({ error: 'No such user' });
     }
 
+    const locale = getLocale(getH3Event(req));
+
     const proposals = await fetchBanProposals(req.db, user.id);
 
     if (req.params.id && req.params.id !== '0') {
@@ -314,11 +270,14 @@ router.post('/admin/apply-ban/:username/:id', handleErrorAsync(async (req, res) 
             SET bannedReason = ${proposal.bannedReason},
                 bannedTerms = ${proposal.bannedTerms},
                 bannedBy = ${req.user!.id},
-                banSnapshot = ${await profilesSnapshot(req.db, normalise(req.params.username))}
+                banSnapshot = ${await profilesSnapshot(req.db, locale, normalise(req.params.username))}
             WHERE id = ${user.id}
         `);
         await archiveBan(req.db, user);
-        mailer(user.email, 'ban', { reason: proposal.bannedReason, username: normalise(req.params.username) });
+        await mailer(user.email, 'ban', await loadTranslator(locale), {
+            reason: proposal.bannedReason,
+            username: normalise(req.params.username),
+        });
         await auditLog(req, 'mod/banned', {
             userId: user.id,
             terms: proposal.bannedTerms,
@@ -417,6 +376,8 @@ router.post('/admin/mod-message/:username', handleErrorAsync(async (req, res) =>
         return res.status(400).json({ error: 'Bad request' });
     }
 
+    const locale = getLocale(getH3Event(req));
+
     const user = await fetchUserByUsername(req.db, req.params.username);
 
     if (!user) {
@@ -430,7 +391,7 @@ router.post('/admin/mod-message/:username', handleErrorAsync(async (req, res) =>
         ${req.body.message}
     )`);
 
-    mailer(user.email, 'modMessage', {
+    await mailer(user.email, 'modMessage', await loadTranslator(locale), {
         message: req.body.message,
         username: req.params.username,
         modUsername: req.user!.username,
@@ -473,10 +434,11 @@ router.post('/admin/overwrite-sensitive/:username', handleErrorAsync(async (req,
         return res.status(400).json({ error: 'No such user' });
     }
 
-    await req.db.get(SQL`UPDATE profiles SET sensitive = ${JSON.stringify(req.body.sensitive)} WHERE userId=${user.id} AND locale=${global.config.locale}`);
+    const locale = getLocale(getH3Event(req));
+    await req.db.get(SQL`UPDATE profiles SET sensitive = ${JSON.stringify(req.body.sensitive)} WHERE userId=${user.id} AND locale=${locale}`);
 
     if (req.body.sensitive.length) {
-        mailer(user.email, 'sensitiveApplied', {
+        await mailer(user.email, 'sensitiveApplied', await loadTranslator(locale), {
             warnings: req.body.sensitive.join('; '),
             username: req.params.username,
             modUsername: req.user!.username,

@@ -4,8 +4,8 @@ import { useNuxtApp, useRoute } from 'nuxt/app';
 import Page from '~/components/Page.vue';
 import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
-import { buildCalendar } from '~/src/calendar/calendar.ts';
 import { Day } from '~/src/calendar/helpers.ts';
+import { loadCalendar } from '~/src/data.ts';
 
 definePageMeta({
     name: 'calendarDay',
@@ -19,8 +19,8 @@ definePageMeta({
 });
 
 const { $translator: translator } = useNuxtApp();
-const runtimeConfig = useRuntimeConfig();
 const route = useRoute();
+const config = useConfig();
 
 const day = new Day(
     parseInt(route.params.year as string),
@@ -30,11 +30,10 @@ const day = new Day(
 
 useSimpleHead({
     title: translator.translate('calendar.headerLong'),
-    banner: `calendar/${day}.png`,
+    banner: `calendar/${config.locale}/${day}.png`,
 }, translator);
 
-const config = useConfig();
-const year = buildCalendar(runtimeConfig.public.baseUrl).getYear(day.year);
+const year = (await loadCalendar()).getYear(day.year);
 
 const basic = route.query.layout === 'basic';
 </script>

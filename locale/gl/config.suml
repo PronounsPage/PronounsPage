@@ -1,5 +1,9 @@
 locale: 'gl'
 
+style:
+    fontHeadings: ['Quicksand']
+    fontText: ['Nunito']
+
 header: true
 
 pronouns:
@@ -17,12 +21,12 @@ pronouns:
         - 'inflection_c'
         - 'possessive'
     route: 'pronomes'
-    default: 'ele'
     any: 'any'
     plurals: false
     honorifics: false
     generator:
         enabled: true
+        startPronoun: 'ele'
         slashes: false
     multiple:
         name: 'Formas intercambiáveis'

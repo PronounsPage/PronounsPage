@@ -1,9 +1,11 @@
 import './setup.ts';
 
-import { isGrantedForUser } from '../src/helpers.ts';
+import { newDate, isGrantedForUser } from '../src/helpers.ts';
 
 import dbConnection from './db.ts';
 import mailer from './mailer.ts';
+
+import { loadTranslator } from '~/server/data.ts';
 
 const shouldNotify = (frequency) => {
     if (frequency === 0) {
@@ -11,7 +13,7 @@ const shouldNotify = (frequency) => {
     }
 
     if (frequency === 7) {
-        return new Date().getDay() === 6; // Saturdays
+        return newDate().getDay() === 6; // Saturdays
     }
 
     return true;
@@ -60,7 +62,7 @@ async function notify() {
         const stats = awaitingModerationGrouped[email];
         console.log('Sending email:', email, stats);
 
-        mailer(email, 'notify', { stats });
+        await mailer(email, 'notify', await loadTranslator('_'), { stats });
     }
 
     await db.close();

@@ -51,7 +51,7 @@ export default defineComponent({
                 return;
             }
             window.turnstile.render(this.$el, {
-                sitekey: this.runtimeConfig.public.turnstileSiteKey,
+                sitekey: this.runtimeConfig.public.turnstileSitekey,
                 theme: this.detectDark() ? 'dark' : 'light',
                 language: this.config.locale,
                 callback: this.solved,

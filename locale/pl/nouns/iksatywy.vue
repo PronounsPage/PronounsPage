@@ -169,7 +169,7 @@ onMounted(async () => {
             <div>
                 <T>nouns.xNouns.info</T>
                 <CensusStat type="nouns" item="iksatywy" colour="info" />
-                <p><Share :title="$t('nouns.xNouns.header')" /></p>
+                <Share :title="$t('nouns.xNouns.header')" />
             </div>
             <figure>
                 <img src="/img/pl/flags/iksatywy.svg" :alt="$t('nouns.xNouns.flag.alt')">
@@ -215,36 +215,36 @@ onMounted(async () => {
                     <tbody>
                         <tr v-for="noun in xNouns" :key="noun.id">
                             <td>
-                                <ul class="list-singular">
+                                <ul class="list-singular ps-0">
                                     <li v-for="w in noun.masc">
                                         {{ w }}
                                     </li>
                                 </ul>
-                                <ul class="list-plural">
+                                <ul class="list-plural ps-0">
                                     <li v-for="w in noun.mascPl">
                                         {{ w }}
                                     </li>
                                 </ul>
                             </td>
                             <td>
-                                <ul class="list-singular">
+                                <ul class="list-singular ps-0">
                                     <li v-for="w in noun.fem">
                                         {{ w }}
                                     </li>
                                 </ul>
-                                <ul class="list-plural">
+                                <ul class="list-plural ps-0">
                                     <li v-for="w in noun.femPl">
                                         {{ w }}
                                     </li>
                                 </ul>
                             </td>
                             <td>
-                                <ul class="list-singular">
+                                <ul class="list-singular ps-0">
                                     <li v-for="w in noun.neutr">
                                         <NounsDeclension :word="w" :template="noun.declension" />
                                     </li>
                                 </ul>
-                                <ul class="list-plural">
+                                <ul class="list-plural ps-0">
                                     <li v-for="w in noun.neutrPl">
                                         <NounsDeclension :word="w" plural :singular-options="noun.neutr" :template="noun.declension" />
                                     </li>
@@ -315,36 +315,36 @@ onMounted(async () => {
                         <tbody>
                             <tr>
                                 <td>
-                                    <ul class="list-singular">
+                                    <ul class="list-singular ps-0">
                                         <li v-for="w in generatorResult.masc">
                                             {{ w }}
                                         </li>
                                     </ul>
-                                    <ul class="list-plural">
+                                    <ul class="list-plural ps-0">
                                         <li v-for="w in generatorResult.mascPl">
                                             {{ w }}
                                         </li>
                                     </ul>
                                 </td>
                                 <td>
-                                    <ul class="list-singular">
+                                    <ul class="list-singular ps-0">
                                         <li v-for="w in generatorResult.fem">
                                             {{ w }}
                                         </li>
                                     </ul>
-                                    <ul class="list-plural">
+                                    <ul class="list-plural ps-0">
                                         <li v-for="w in generatorResult.femPl">
                                             {{ w }}
                                         </li>
                                     </ul>
                                 </td>
                                 <td>
-                                    <ul class="list-singular">
+                                    <ul class="list-singular ps-0">
                                         <li v-for="w in generatorResult.neutr">
                                             <NounsDeclension :word="w" :template="generatorResult.declension" />
                                         </li>
                                     </ul>
-                                    <ul class="list-plural">
+                                    <ul class="list-plural ps-0">
                                         <li v-for="w in generatorResult.neutrPl">
                                             <NounsDeclension :word="w" :template="generatorResult.declension" plural />
                                         </li>

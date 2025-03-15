@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { getUrlForLocale } from '~/src/domain.ts';
+
 interface Count {
     name?: string;
     count: number;
@@ -10,17 +12,22 @@ interface Count {
 
 const props = withDefaults(
     defineProps<{
-        baseUrl?: string;
+        locale?: string;
         icon: string;
         header: string;
         link?: string;
         counts?: Count[];
     }>(),
     {
-        baseUrl: '',
         counts: () => [],
     },
 );
+
+const config = useConfig();
+
+const baseUrl = computed(() => {
+    return getUrlForLocale(props.locale ?? config.locale);
+});
 
 const visibleCounts = computed((): Count[] => {
     return props.counts.filter(({ enabled }) => enabled !== false);

@@ -2,13 +2,17 @@ import './setup.ts';
 
 import * as Sentry from '@sentry/node';
 
+import { newDate } from '../src/helpers.ts';
+
 import dbConnection from './db.ts';
 import mailer from './mailer.ts';
+
+import { loadTranslator } from '~/server/data.ts';
 
 const execute = process.env.EXECUTE === '1';
 console.log(execute ? 'WILL EXECUTE!' : 'Dry run');
 
-const now = +new Date();
+const now = +newDate();
 const month = 30 * 24 * 60 * 60 * 1000;
 const week = 7 * 24 * 60 * 60 * 1000;
 
@@ -53,7 +57,9 @@ async function warnInactive(db) {
             if (userRefreshed.bannedReason !== null) {
                 continue;
             }
-            mailer(userRefreshed.email, 'inactivityWarning', { username: userRefreshed.username });
+            await mailer(userRefreshed.email, 'inactivityWarning', await loadTranslator('_'), {
+                username: userRefreshed.username,
+            });
         } catch (error) {
             Sentry.captureException(error);
         }

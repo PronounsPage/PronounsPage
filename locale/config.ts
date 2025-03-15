@@ -14,12 +14,8 @@ export interface Config {
      * @default locale
      */
     intlLocale?: string;
+    style: StyleConfig;
     format?: FormatConfig;
-    /**
-     * text direction
-     * @default "ltr"
-     */
-    dir?: 'ltr' | 'rtl';
     /**
      * age limit for users
      * @default 13
@@ -133,6 +129,22 @@ interface FormatConfig {
     timezone: string;
 }
 
+interface StyleConfig {
+    /**
+     * text direction
+     * @default "ltr"
+     */
+    dir?: 'ltr' | 'rtl';
+    /**
+     * fonts used in headings, sorted by priority
+     */
+    fontHeadings: string[];
+    /**
+     * fonts used in texts, sorted by priority
+     */
+    fontText: string[];
+}
+
 export interface PronounsConfig {
     /**
      * route path for the pronouns list page (translated)
@@ -147,10 +159,6 @@ export interface PronounsConfig {
      * typically named after their grammatical function in english snake_case
      */
     morphemes: string[];
-    /**
-     * fallback pronoun, must be the canonical name of a known pronoun of this locale
-     */
-    default: string;
     /**
      * route path for any pronoun usage (translated)
      * `false` means that it is disabled
@@ -236,11 +244,14 @@ interface ExampleCategory {
 
 interface PronounsGeneratorConfig {
     /**
+     * pronoun which is selected at the beginning.
+     */
+    startPronoun: string;
+    /**
      * whether pronouns can be generated via passing morphemes seperated by slashes.
      * `false` means that generation is disabled.
      * `true` means that all morphemes of this locale are used in their declared order.
      * `string[]` means that only the configured morphemes can be used, enabling to reorder and exclude some morphemes.
-     * @default false
      */
     slashes: boolean | string[];
     /**
@@ -723,6 +734,10 @@ interface Endorsement {
      * valid blog slug to a review for this publication
      */
     review?: string;
+    /**
+     * dont' show the item before this date (YYYY-MM-DD)
+     */
+    published?: string;
 }
 
 export interface AcademicReference {
@@ -872,6 +887,9 @@ interface ProfileEditorConfig {
      * default words for newly created profiles
      */
     defaultWords: ProfileWords[];
+    /**
+     * default pronoun used for translating declensions in flags.*
+     */
     flags?: { defaultPronoun: string };
     /**
      * whether the limit for name lengths is extended

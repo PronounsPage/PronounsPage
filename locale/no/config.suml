@@ -1,5 +1,9 @@
 locale: 'no'
 
+style:
+    fontHeadings: ['Quicksand']
+    fontText: ['Nunito']
+
 macrolanguage:
     enabled: true
     languages:

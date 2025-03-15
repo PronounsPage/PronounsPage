@@ -1,0 +1,12 @@
+.cache
+.nuxt
+.output
+.data
+.env
+data
+keys
+node_modules
+*.sh
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal

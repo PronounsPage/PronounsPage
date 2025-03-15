@@ -1,5 +1,9 @@
 locale: 'tok'
 
+style:
+    fontHeadings: ['Quicksand']
+    fontText: ['Nunito']
+
 header: true
 
 pronouns:
@@ -7,12 +11,12 @@ pronouns:
     morphemes:
         - 'pronoun'
     route: 'nimi'
-    default: 'ona'
     any: false
     plurals: false
     honorifics: false
     generator:
         enabled: false
+        startPronoun: 'ona'
         slashes: true
         autoOpen: true
         description: false

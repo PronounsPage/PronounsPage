@@ -1,5 +1,6 @@
 import type { H3Event } from 'h3';
 
+import { getLocale } from '~/server/data.ts';
 import jwt from '~/server/jwt.ts';
 import { isGrantedForUser } from '~/src/helpers.ts';
 import type { User } from '~/src/user.ts';
@@ -9,16 +10,17 @@ export default async (event: H3Event) => {
 
     const authorizationHeader = getHeader(event, 'authorization');
     if (authorizationHeader && authorizationHeader.startsWith('Bearer ')) {
-        rawUser = await jwt.validate<User>(authorizationHeader.substring(7));
+        rawUser = await jwt.validate<User>(getLocale(event), authorizationHeader.substring(7));
     } else {
         const tokenCookie = getCookie(event, 'token');
         if (tokenCookie && tokenCookie !== 'null') {
-            rawUser = await jwt.validate<User>(tokenCookie);
+            rawUser = await jwt.validate<User>(getLocale(event), tokenCookie);
         }
     }
 
     const user = rawUser?.authenticated ? rawUser : null;
-    const isGranted = (area: string = '', locale = global.config.locale): boolean => {
+    const requestedLocale = getLocale(event);
+    const isGranted = (area: string = '', locale = requestedLocale): boolean => {
         return !!user && isGrantedForUser(user, locale, area);
     };
     return { rawUser, user, isGranted };

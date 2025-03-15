@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { Source } from '~/src/classes.ts';
-import { pronounLibrary } from '~/src/data.ts';
+import { loadPronounLibrary } from '~/src/data.ts';
+import { getUrlForLocale } from '~/src/domain.ts';
 import { changeSourceInjectionKey } from '~/src/injectionKeys.ts';
 
 defineProps<{
@@ -8,6 +9,8 @@ defineProps<{
 }>();
 
 const config = useConfig();
+
+const pronounLibrary = await loadPronounLibrary(config);
 
 const versionsShown = ref(false);
 const showSpoiler = ref(false);
@@ -115,7 +118,7 @@ const addMarks = (t: string) => {
                         <h4 class="h6 mb-2">
                             <strong>
                                 <a
-                                    :href="`${$locales[version.locale].url}/${version.pronouns[0]}`"
+                                    :href="`${getUrlForLocale(version.locale)}/${version.pronouns[0]}`"
                                     target="_blank"
                                     rel="noopener"
                                 >{{ $locales[version.locale].fullName }}</a>:

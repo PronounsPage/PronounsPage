@@ -4,8 +4,8 @@ import { useNuxtApp } from 'nuxt/app';
 import useConfig from '~/composables/useConfig.ts';
 import useMainPronoun from '~/composables/useMainPronoun.ts';
 import useSpelling from '~/composables/useSpelling.ts';
-import { buildCalendar } from '~/src/calendar/calendar.ts';
 import type { TermsEntryRaw } from '~/src/classes.ts';
+import { loadCalendar, loadPronounLibrary } from '~/src/data.ts';
 import { buildFlags } from '~/src/flags.ts';
 import { buildImageUrl } from '~/src/helpers.ts';
 import type { Profile, UserWithProfiles } from '~/src/profile.ts';
@@ -23,9 +23,10 @@ const props = withDefaults(defineProps<{
 const { $translator: translator } = useNuxtApp();
 const { convertName } = useSpelling();
 const config = useConfig();
-const runtimeConfig = useRuntimeConfig();
 
-const { mainPronoun, pronounOpinions } = useMainPronoun(props.profile, translator);
+const pronounLibrary = await loadPronounLibrary(config);
+
+const { mainPronoun, pronounOpinions } = useMainPronoun(pronounLibrary, toRef(props, 'profile'), translator);
 
 const normaliseUrl = (url: string): string | null => {
     try {
@@ -37,7 +38,7 @@ const normaliseUrl = (url: string): string | null => {
 
 const allFlags = buildFlags(config.locale);
 const minAge = config.ageLimit || 13;
-const year = buildCalendar(runtimeConfig.public.baseUrl).getCurrentYear();
+const year = (await loadCalendar()).getCurrentYear();
 
 const countFlags = computed(() => {
     return (props.profile.flags?.length ?? 0) + (props.profile.customFlags?.length ?? 0);

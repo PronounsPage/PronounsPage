@@ -78,6 +78,7 @@ pronouns:
     headerLong: 'Niebinarne zaimki<br> i inne formy'
     examples:
         header: 'Przykłady użycia w zdaniu'
+        shuffle: 'Pokaż inny przykład'
     plural: 'Liczba mnoga'
     intro: 'Moje zaimki to'
     normative: 'Normatywne'
@@ -297,10 +298,10 @@ nouns:
             info:
                 - >
                     Choć zaimek {/ono=„ono”} jest neutralny, to poza mianownikiem przybiera formy identyczne z męskimi.
-                    Dlatego też wiele osób binarnych używa „ono” z alternatywną odmianą.
+                    Dlatego też wiele osób niebinarnych używa „ono” z alternatywną odmianą.
                 - >
-                    Słownik Neutratywów podaje odmianę pasującą do {/ono=„ono/jego”},
-                    lecz możliwa jest też odmiana zgodna z pozostałymi opcjami:
+                    Słownik Neutratywów podaje odmianę pasującą do {/ono=„ono/jego”}, lecz możliwa jest też odmiana
+                    zgodna z pozostałymi opcjami:
 
     examples: 'Przykłady'
     dictionary: 'Słownik Neutratywów'
@@ -999,6 +1000,7 @@ links:
     blog: 'Blog'
     blogTOC: 'Spis treści'
     blogLatest: 'Najnowsze wpisy na naszym blogu'
+    blogReactAuthRequired: 'Żeby zostawić reakcję, musisz się zalogować'
     academic:
         header: 'Nauka'
         intro:
@@ -1013,7 +1015,7 @@ links:
                 a także wypowiedzi osób akademickich i instytucji naukowych dla mediów oraz materiały popularnonaukowe dotyczące płci i języka.
 
     links: 'Materiały'
-    endorsements: '{/blog/mecenat=Mecenaty} i współpraca'
+    endorsements: 'Publikacje, {/blog/mecenat=mecenaty} i współpraca'
     review: 'Nasza recenzja'
 
     mediaShort: 'Media'
@@ -1440,6 +1442,7 @@ user:
     headerLong: 'Twoje konto'
     tokenExpired: 'Sesja wygasła. Odśwież stronę i spróbuj ponownie.'
     tooManyAttempts: 'Zbyt wiele prób. Dostęp do Twojego konta został tymczasowo zablokowany. Spróbuj później.'
+    tooFewAuthMethods: 'Zalecamy podpięcie co najmniej dwóch metod logowania, aby mieć opcję zapasową.'
     login:
         help: 'Aby zalogować się lub założyć konto, użyj opcji logowania za pomocą mediów społecznościowych lub wpisz swój email w polu poniżej, a następnie potwierdź kod, który otrzymasz na swoją skrzynkę.'
         placeholder: 'Email (lub nazwa użytkownicza, jeśli już posiadasz konto)'
@@ -1482,6 +1485,7 @@ user:
             action: 'Zmień email'
             invalid: 'Nieprawidłowy adres email.'
             taken: 'Ten adres jest zajęty.'
+            confirm: 'Potwierdź swój adres'
     logout: 'Wyloguj @%username%'
     logoutAll: 'Wyloguj ze wszystkich kont'
     avatar:
@@ -1931,7 +1935,7 @@ terms:
     translationDisclaimer: >
         Poniższy tekst jest wyłącznie pomocniczym tłumaczeniem.
         Jedyną prawnie wiążącą wersją Regulaminu jest wersja anglojęzyczna dostępna
-        {https://en.pronouns.page/regulamin=tutaj}.
+        {https://en.pronouns.page/terms=tutaj}.
     content:
         intro: >
             Poniższy Regulamin reguluje Twój dostęp do oraz warunki użytkowania Usług dostępnych poprzez stronę

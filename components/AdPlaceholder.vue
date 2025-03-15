@@ -3,6 +3,7 @@
         v-if="adConfig?.active"
         :class="[adPlaceholdersVisible ? 'ad-placeholder-preview' : '']"
         :style="adConfig?.sticky ? 'height: 100%' : null"
+        :data-phkey="currentKey"
     >
         <div v-if="adPlaceholdersVisible" :class="[adConfig?.sticky ? 'wrapper-sticky' : '']">
             <p class="text-center h5">
@@ -42,7 +43,7 @@ import { mapState } from 'pinia';
 import useConfig from '../composables/useConfig.ts';
 import adPlaceholders from '../src/adPlaceholders.ts';
 import getAdsInternal from '../src/adsInternal.ts';
-import { randomItemWeighted } from '../src/helpers.ts';
+import { random, randomItemWeighted } from '../src/helpers.ts';
 import { useMainStore } from '../store/index.ts';
 
 const MOBILE_BREAKPOINT = 992;
@@ -98,7 +99,7 @@ export default {
                 (this.adsInternal[this.currentKey] || adPlaceholders[this.currentKey]);
         },
         adConfig() {
-            if (!this.externalAdsEnabled && Math.random() < 0.9) {
+            if (!this.externalAdsEnabled && random() < 0.9) {
                 return { active: false };
             }
 

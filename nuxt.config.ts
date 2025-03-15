@@ -7,14 +7,12 @@ import { sentryVitePlugin } from '@sentry/vite-plugin';
 import { defineNuxtConfig } from 'nuxt/config';
 import type { RouteMeta } from 'vue-router';
 
-import extendPages from './hooks/pages-extend.ts';
 import type { Config } from './locale/config.ts';
 import localeDescriptions from './locale/locales.ts';
 import type { Translations } from './locale/translations.ts';
 import mdPlugin from './plugins/rollup/md.ts';
 import sumlPlugin from './plugins/rollup/suml.ts';
 import tsvPlugin from './plugins/rollup/tsv.ts';
-import dotenv from './server/dotenv.ts';
 import { loadSuml } from './server/loader.ts';
 
 interface TranslatedRoute {
@@ -28,15 +26,15 @@ declare module 'nuxt/app' {
     }
 }
 
-dotenv();
-
-const config = loadSuml('config') as Config;
-const translations = loadSuml('translations') as Translations;
+const config = await loadSuml<Config>('locale/_/config.suml');
+const translations = await loadSuml<Translations>('locale/_/translations.suml');
 
 const locale = config.locale;
 const title = translations.title;
 const description = translations.description;
 const colour = '#C71585';
+
+const codes = ['_', ...localeDescriptions.map((localeDescription) => localeDescription.code)];
 
 let __dirname = new URL('.', import.meta.url).pathname;
 if (process.platform === 'win32') {
@@ -47,23 +45,11 @@ if (process.platform === 'win32') {
 const versionFile = `${__dirname}/cache/version`;
 const version = fs.existsSync(versionFile) ? fs.readFileSync(versionFile).toString('utf-8') : undefined;
 
-const publicKeyFile = `${__dirname}/keys/public.pem`;
-const publicKey = fs.existsSync(publicKeyFile) ? fs.readFileSync(publicKeyFile).toString('utf-8') : undefined;
-
 const esBuildOptions = {
     supported: {
         'top-level-await': true,
     },
 };
-
-const postCssPlugins: Record<string, object> = {
-    autoprefixer: {},
-    cssnano: {},
-};
-
-if (config.dir === 'rtl') {
-    postCssPlugins.rtlcss = {};
-}
 
 const hostname = process.env.HOST ?? '0.0.0.0';
 const port = parseInt(process.env.PORT ?? '3000');
@@ -88,26 +74,21 @@ export default defineNuxtConfig({
     },
     runtimeConfig: {
         public: {
-            env: process.env.ENV,
-            baseUrl: process.env.BASE_URL,
-            homeUrl: process.env.HOME_URL || 'https://pronouns.page',
-            allLocalesUrls: process.env.ALL_LOCALES_URLS?.split(','),
+            domainBase: undefined as string | undefined,
+            env: 'home',
             version,
-            publicKey,
-            turnstileSiteKey: process.env.TURNSTILE_SITEKEY,
-            cloudfront: process.env.CLOUDFRONT,
-            heartbeatLink: process.env.HEARTBEAT_LINK,
-            shopifyStorefrontToken: process.env.SHOPIFY_STOREFRONT_TOKEN ?? '',
+            publicKey: '',
+            turnstileSitekey: '',
+            cloudfront: '',
+            heartbeatLink: '',
+            shopifyStorefrontToken: '',
             plausible: {
-                enabled: !!process.env.PLAUSIBLE_API_HOST,
-                domain: process.env.PLAUSIBLE_DOMAIN || translations.domain,
-                apiHost: process.env.PLAUSIBLE_API_HOST,
                 // Disables automatic tracking of page views, meaning we have to do it manually
                 // If it's not done manually, a privacy issue occurs, which we *do not want*
                 autoPageviews: false,
             },
             sentry: {
-                dsn: process.env.SENTRY_DSN,
+                dsn: '',
             },
         },
     },
@@ -132,6 +113,7 @@ export default defineNuxtConfig({
         esbuild: {
             options: esBuildOptions,
         },
+        preset: 'node-cluster',
     },
     serverHandlers: [
         {
@@ -160,6 +142,10 @@ export default defineNuxtConfig({
                 },
             },
         },
+        define: {
+            'import.meta.env.APP_ENV': JSON.stringify(process.env.APP_ENV || process.env.NODE_ENV),
+            'import.meta.env.RUN_SNAPSHOT_TESTS': JSON.stringify(process.env.RUN_SNAPSHOT_TESTS),
+        },
         resolve: {
             alias: {
                 '~@fortawesome': path.resolve(__dirname, 'node_modules/@fortawesome'),
@@ -174,12 +160,12 @@ export default defineNuxtConfig({
                 // list dependencies which trigger “optimized dependencies changed. reloading”
                 // https://github.com/nuxt/nuxt/discussions/27700
                 '@floating-ui/vue',
+                '@vuepic/vue-datepicker',
                 '@vueuse/core',
                 'avris-columnist',
                 'avris-futurus',
                 'avris-sorter',
-                'canvas-confetti',
-                'chart.js',
+                'chart.js/auto',
                 'clipboard',
                 'generic-diff',
                 'html2canvas',
@@ -191,7 +177,6 @@ export default defineNuxtConfig({
                 'qr-code-styling',
                 'suml',
                 'uuid',
-                'vue3-lazy-hydration',
                 'vuedraggable',
                 'zh_cn_zh_tw',
             ],
@@ -203,7 +188,8 @@ export default defineNuxtConfig({
         },
     },
     typescript: {
-        typeCheck: process.env.NODE_ENV !== 'production',
+        typeCheck: !process.env.RUN_SNAPSHOT_TESTS &&
+            (process.env.APP_ENV || process.env.NODE_ENV) !== 'production',
         tsConfig: {
             compilerOptions: {
                 baseUrl: './',
@@ -212,15 +198,38 @@ export default defineNuxtConfig({
         },
     },
     postcss: {
-        plugins: postCssPlugins,
+        plugins: {
+            'autoprefixer': {},
+            'cssnano': {},
+            'postcss-rtl': {},
+        },
     },
     hooks: {
-        'pages:extend': extendPages(config),
-        async 'nitro:config'(nitroConfig) {
-            if (nitroConfig.publicAssets === undefined) {
-                nitroConfig.publicAssets = [];
+        async 'pages:extend'(routes) {
+            for (const code of codes) {
+                const config = await loadSuml<Config>(`locale/${code}/config.suml`);
+                for (const subroute of config.nouns.subroutes || []) {
+                    routes.push({
+                        path: `/${encodeURIComponent(subroute)}`,
+                        name: `nouns-${code}-${subroute}`,
+                        file: await resolvePath(`~/locale/${code}/nouns/${subroute}.vue`),
+                    });
+                }
             }
-            const codes = ['_', ...localeDescriptions.map((localeDescription) => localeDescription.code)];
+        },
+        async 'nitro:config'(nitroConfig) {
+            nitroConfig.virtual ??= {};
+            // workaround to have a dynamic import with variables which currently does not work in Rollup
+            // https://github.com/rollup/rollup/issues/2097
+            nitroConfig.virtual['#virtual/calendar/events.ts'] = () => {
+                const imports = localeDescriptions.map((locale) => {
+                    return `${locale.code}: async () =>
+                            (await import('~/locale/${locale.code}/calendar/events.ts')).default`;
+                });
+                return `export default {${imports.join(', ')}};`;
+            };
+
+            nitroConfig.publicAssets ??= [];
             nitroConfig.publicAssets.push(...(await Promise.all(codes.map(async (code) => [{
                 baseURL: `/docs/${code}`,
                 dir: await resolvePath(`~/locale/${code}/docs`),

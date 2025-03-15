@@ -707,6 +707,7 @@ user:
     tooManyAttempts: >
         Zu viele Versuche. Zugriff zu deinem Konto wurde vorübergehend gesperrt.
         Bitte versuche es später erneut.
+    tooFewAuthMethods: 'Wir empfehlen mindestens zwei Authentifizierungsmethoden, damit du dich weiterhin anmelden kannst falls du zu einer den Zugang verlierst.'
     login:
         help: 'Um sich anzumelden oder ein Konto zu erstellen, kannst du entweder die Schaltflächen in den sozialen Medien verwenden oder deine Mailadresse in das unten stehende Feld eingeben und dann den Code bestätigen, den du in deiner Mailbox erhalten hast.'
         placeholder: 'Mailadresse (oder Username, falls du schon registriert bist)'
@@ -752,6 +753,7 @@ user:
             action: 'Mailadresse ändern'
             invalid: 'Ungültige Mailadresse.'
             taken: 'Diese Mailadresse ist vergeben.'
+            confirm: 'Mailadresse bestätigen'
     logout: '@%username% ausloggen'
     logoutAll: 'von allen Accounts ausloggen'
     avatar:

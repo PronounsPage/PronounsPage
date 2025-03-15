@@ -6,8 +6,8 @@
         </h2>
         <ul class="list-unstyled" style="column-count: 2;">
             <li v-for="(options, locale) in otherLocales" :key="locale" class="mb-1">
-                <a :href="options.url">
-                    <Icon :v="config.dir === 'rtl' ? 'long-arrow-left' : 'long-arrow-right'" />
+                <a :href="getUrlForLocale(locale)">
+                    <Icon :v="config.style.dir === 'rtl' ? 'long-arrow-left' : 'long-arrow-right'" />
                     <!-- <LocaleIcon :locale="options" class="me-1"/> -->
                     {{ options.name }}
                     <small v-if="options.extra" class="text-muted">({{ options.extra }})</small>
@@ -29,6 +29,8 @@ import { defineComponent } from 'vue';
 import useConfig from '../composables/useConfig.ts';
 import type { LocaleDescription } from '../locale/locales.ts';
 
+import { getUrlForLocale } from '~/src/domain.ts';
+
 export default defineComponent({
     setup() {
         return {
@@ -41,5 +43,6 @@ export default defineComponent({
             return Object.fromEntries(entries);
         },
     },
+    methods: { getUrlForLocale },
 });
 </script>

@@ -171,7 +171,7 @@ export function listMissingTranslations(
             return false;
         }
 
-        if (!config.blog && keyMatches('links.blogLatest', 'links.blogFeed', 'links.blogReact')) {
+        if (!config.blog && keyMatches('links.blogLatest', 'links.blogFeed', 'links.blogReact', 'links.blogReactAuthRequired')) {
             return false;
         }
 

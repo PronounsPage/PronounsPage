@@ -13,7 +13,7 @@
         <div v-if="timezoneInfo">
             <div class="form-check form-switch my-2">
                 <label>
-                    <input v-model="publishArea" class="form-check-input" type="checkbox">
+                    <input v-model="publishArea" class="form-check-input" type="checkbox" role="switch">
                     <T>profile.timezone.publishArea</T><T>quotation.colon</T>
                     <br class="d-md-none">
                     <strong>
@@ -25,7 +25,7 @@
 
             <div class="form-check form-switch my-2">
                 <label>
-                    <input v-model="publishLocation" class="form-check-input" type="checkbox">
+                    <input v-model="publishLocation" class="form-check-input" type="checkbox" role="switch">
                     <T>profile.timezone.publishLocation</T><T>quotation.colon</T>
                     <br class="d-md-none">
                     <strong>

@@ -242,7 +242,7 @@ export default [
                 buffer = [];
             }
         }
-        yield * prevBuffer;
+        yield* prevBuffer;
     }), EventLevel.Week),
 
     new Event('lesbian_visibility_week', 'Lesbian', 4, week(function* (monthDays) {
@@ -268,7 +268,7 @@ export default [
         while (ret.length < 7) {
             ret.push(new Day(ret[0].year, 5, i++));
         }
-        yield * ret;
+        yield* ret;
     }), EventLevel.Week, ['lesbian']),
 
     // first Sunday of May
@@ -293,7 +293,7 @@ export default [
             }
             weeks[weeks.length - 1].push(d);
         }
-        yield * weeks[2];
+        yield* weeks[2];
     }), EventLevel.Week, ['progress pride']),
 
     // from the second to the third Saturday of October (inclusive)
@@ -348,7 +348,7 @@ export default [
                 currentWeek.push(d);
             }
         }
-        yield * currentWeek.length === 5
+        yield* currentWeek.length === 5
             ? currentWeek
             : lastFullWeek;
     }, EventLevel.Week),

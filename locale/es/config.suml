@@ -1,5 +1,9 @@
 locale: 'es'
 
+style:
+    fontHeadings: ['Quicksand']
+    fontText: ['Nunito']
+
 header: true
 
 pronouns:
@@ -16,12 +20,12 @@ pronouns:
         - 'inflection'
         - 'inflection_c'
     route: 'pronombres'
-    default: 'él'
     any: 'cualquiera'
     plurals: false
     honorifics: false
     generator:
         enabled: true
+        startPronoun: 'él'
         slashes: false
     multiple:
         name: 'Formas intercambiables'

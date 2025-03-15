@@ -1,3 +1,21 @@
+<script setup lang="ts">
+import useConfig from '../composables/useConfig.ts';
+import { Day } from '../src/calendar/helpers.ts';
+import { loadCalendar } from '../src/data.ts';
+
+const props = withDefaults(defineProps<{
+    day?: Day;
+    link?: boolean;
+}>(), {
+    day: () => Day.today(),
+});
+
+const config = useConfig();
+
+const calendar = await loadCalendar();
+const events = calendar.getCurrentYear()!.eventsByDate[props.day.toString()];
+</script>
+
 <template>
     <section
         v-if="config.calendar && config.calendar.enabled && events !== undefined"
@@ -23,26 +41,3 @@
         </nuxt-link>
     </section>
 </template>
-
-<script lang="ts">
-import { defineComponent } from 'vue';
-
-import useConfig from '../composables/useConfig.ts';
-import { buildCalendar } from '../src/calendar/calendar.ts';
-import { Day } from '../src/calendar/helpers.ts';
-
-export default defineComponent({
-    props: {
-        day: { default: () => Day.today(), type: Day },
-        link: { type: Boolean },
-    },
-    setup(props) {
-        const runtimeConfig = useRuntimeConfig();
-
-        return {
-            config: useConfig(),
-            events: buildCalendar(runtimeConfig.public.baseUrl).getCurrentYear()!.eventsByDate[props.day.toString()],
-        };
-    },
-});
-</script>

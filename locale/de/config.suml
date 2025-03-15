@@ -1,5 +1,9 @@
 locale: 'de'
 
+style:
+    fontHeadings: ['Quicksand']
+    fontText: ['Nunito']
+
 header: true
 
 pronouns:
@@ -64,7 +68,6 @@ pronouns:
         - 'adverb_by'
         - 'adjective_back_then'
     route: 'pronomen'
-    default: 'er'
     any: 'beliebige'
     comprehensive: 'erweitert'
     plurals: true
@@ -144,6 +147,7 @@ pronouns:
             comprehensive: true
     generator:
         enabled: true
+        startPronoun: 'er'
         slashes: ['pronoun_n', 'possessive_determiner_m_n', 'pronoun_d', 'pronoun_a']
     multiple:
         name: 'Austauschbare Pronomen'

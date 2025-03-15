@@ -2,6 +2,8 @@
 import { useNuxtApp, useFetch } from 'nuxt/app';
 
 import useSimpleHead from '~/composables/useSimpleHead.ts';
+import localeDescriptions from '~/locale/locales.ts';
+import { getUrlForLocale } from '~/src/domain.ts';
 
 definePageMeta({
     path: '/admin/pending-bans',
@@ -12,12 +14,11 @@ useSimpleHead({
     title: `${translator.translate('admin.header')} • Pending bans`,
 }, translator);
 
-const banProposalsAsyncData = useFetch('/api/admin/ban-proposals');
-const allLocalesAsyncData = useFetch('/api/admin/all-locales');
-await Promise.all([banProposalsAsyncData, allLocalesAsyncData]);
+const { data: banProposals } = await useFetch('/api/admin/ban-proposals');
 
-const banProposals = banProposalsAsyncData.data;
-const allLocales = allLocalesAsyncData.data;
+const allLocales = Object.fromEntries(localeDescriptions.map((localeDescription) => {
+    return [localeDescription.code, localeDescription];
+}));
 </script>
 
 <template>
@@ -47,7 +48,9 @@ const allLocales = allLocalesAsyncData.data;
                     <tbody>
                         <tr v-for="proposal in banProposals">
                             <td>
-                                <a :href="`https://pronouns.page/@${proposal.username}`" target="_blank" rel="noopener">@{{ proposal.username }}</a>
+                                <a :href="`${getUrlForLocale('_')}/@${proposal.username}`" target="_blank" rel="noopener">
+                                    @{{ proposal.username }}
+                                </a>
                                 <ul v-if="proposal.profiles" class="small list-inline">
                                     <li
                                         v-for="locale in proposal.profiles.split(',').filter((locale: string) => allLocales?.[locale])"

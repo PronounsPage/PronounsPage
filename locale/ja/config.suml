@@ -1,5 +1,9 @@
 locale: 'ja'
 
+style:
+    fontHeadings: ['Zen Maru Gothic']
+    fontText: ['Zen Maru Gothic']
+
 header: true
 
 pronouns:
@@ -7,12 +11,12 @@ pronouns:
     morphemes:
         - 'base_pronoun'
     route: '三人称代名詞'
-    default: '彼'
     any: 'いずれ'
     plurals: false
     honorifics: false
     generator:
         enabled: true
+        startPronoun: '彼'
         slashes: true
     multiple:
         name: '交換可能な三人称代名詞'

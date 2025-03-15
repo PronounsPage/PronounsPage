@@ -6,12 +6,13 @@ import useConfig from '~/composables/useConfig.ts';
 import useDark from '~/composables/useDark.ts';
 import useDialogue from '~/composables/useDialogue.ts';
 import useLinkUtils from '~/composables/useLinkUtils.ts';
+import useMainPronoun from '~/composables/useMainPronoun.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 import type { Config } from '~/locale/config.ts';
 import { birthdateRange, formatDate, parseDate } from '~/src/birthdate.ts';
 import { buildPronounUsage } from '~/src/buildPronoun.ts';
-import { buildCalendar } from '~/src/calendar/calendar.ts';
-import { pronounLibrary } from '~/src/data.ts';
+import { loadCalendar, loadPronounLibrary } from '~/src/data.ts';
+import { getUrlForLocale } from '~/src/domain.ts';
 import { buildList, isValidLink } from '~/src/helpers.ts';
 import { addPronounInjectionKey } from '~/src/injectionKeys.ts';
 import opinions from '~/src/opinions.ts';
@@ -58,7 +59,7 @@ function fixArrayObject<T>(arrayObject: Record<string, T> | T[]): T[] {
 const opinionsToForm = (
     opinions: Record<string, Opinion>,
     translator: Translator,
-): OpinionFormValue[] => buildList(function*() {
+): OpinionFormValue[] => buildList(function* () {
     for (const [key, options] of Object.entries(opinions)) {
         yield {
             key,
@@ -183,6 +184,8 @@ const config = useConfig();
 const dialogue = useDialogue();
 const { user, token } = storeToRefs(useMainStore());
 
+const pronounLibrary = await loadPronounLibrary(config);
+
 useSimpleHead({
     title: translator.translate('profile.editor.header'),
 }, translator);
@@ -220,8 +223,9 @@ const visibilityIcons = {
     [ProfileVisibility.Internal]: ['user-shield'],
 } as Record<ProfileVisibility, string[]>;
 
-const runtimeConfig = useRuntimeConfig();
-const year = buildCalendar(runtimeConfig.public.baseUrl).getCurrentYear();
+const year = (await loadCalendar()).getCurrentYear();
+
+const { mainPronoun } = useMainPronoun(pronounLibrary, formData, translator);
 
 const saving = ref(false);
 const propagate = ref([] as string[]);
@@ -278,12 +282,13 @@ const save = async (): Promise<void> => {
 };
 
 const normalisePronoun = (pronoun: string): string | null => {
+    const baseUrl = getUrlForLocale(config.locale);
     try {
         return decodeURIComponent(pronoun
             .toLowerCase()
             .trim()
-            .replace(new RegExp(`^${runtimeConfig.public.baseUrl}`), '')
-            .replace(new RegExp(`^${runtimeConfig.public.baseUrl.replace(/^https?:\/\//, '')}`), '')
+            .replace(new RegExp(`^${baseUrl}`), '')
+            .replace(new RegExp(`^${baseUrl.replace(/^https?:\/\//, '')}`), '')
             .replace(new RegExp('^/'), ''));
     } catch {
         return null;
@@ -505,7 +510,7 @@ const propagateChanged = (field: string, checked: boolean): void => {
                         <p class="small text-muted mb-0">
                             <T>profile.flagsInfo</T>
                         </p>
-                        <FlagList v-model="formData.flags" />
+                        <FlagList v-model="formData.flags" :main-pronoun="mainPronoun" />
                         <PropagateCheckbox v-if="otherProfiles > 0" field="flags" :before="beforeChanges.flags" :after="formData.flags" @change="propagateChanged" />
 
                         <details class="form-group border rounded" :open="formData.customFlags.length > 0">

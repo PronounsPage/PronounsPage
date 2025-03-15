@@ -8,6 +8,7 @@ import useDark from '~/composables/useDark.ts';
 import useDialogue from '~/composables/useDialogue.ts';
 import { longtimeCookieSetting } from '~/src/cookieSettings.ts';
 import { LoadScriptError } from '~/src/errors.ts';
+import { executeUnlessPrerendering, newDate } from '~/src/helpers.ts';
 import { useMainStore } from '~/store/index.ts';
 
 // no need to be super secure, just a sign that the page is not public
@@ -41,7 +42,7 @@ const checkTesterPassword = (): void => {
     testerPasswordCookie.value = testerPassword.value;
 };
 
-onMounted(() => {
+onMounted(executeUnlessPrerendering(() => {
     sorter();
 
     confirmAge();
@@ -66,7 +67,7 @@ onMounted(() => {
             window.location.reload();
         }
     };
-});
+}));
 
 const dialogue = useDialogue();
 const confirmAge = async (): Promise<void> => {
@@ -87,7 +88,7 @@ const adsEnabled = computed((): boolean => {
         }
     }
 
-    return !!config.ads?.enabled && process.env.NODE_ENV !== 'development';
+    return !!config.ads?.enabled && import.meta.env?.APP_ENV === 'production';
 });
 const loadAds = async (): Promise<void> => {
     if (!adsEnabled.value) {
@@ -95,8 +96,16 @@ const loadAds = async (): Promise<void> => {
     }
 
     try {
-        await loadScript('publift', 'https://cdn.fuseplatform.net/publift/tags/2/3329/fuse.js');
-        await loadScript('publift-video', 'https://live.primis.tech/live/liveView.php?s=118558&schain=1.0,1!publift.com,[01H9H7XDCTSKKX1ECPR1VWQXQ9],1');
+        await loadScript(
+            'publift',
+            'https://cdn.fuseplatform.net/publift/tags/2/3329/fuse.js',
+        );
+        await loadScript(
+            'publift-video',
+            'https://live.primis.tech/live/liveView.php?s=118558&schain=1.0,1!publift.com,[01H9H7XDCTSKKX1ECPR1VWQXQ9],1',
+            undefined,
+            '[data-phkey=content-0]',
+        );
     } catch (error) {
         if (error instanceof LoadScriptError) {
             return;
@@ -122,7 +131,7 @@ const loadGTM = async (): Promise<void> => {
     function gtag(...args: unknown[]): void {
         window.dataLayer.push(args);
     }
-    gtag('js', new Date());
+    gtag('js', newDate());
     gtag('config', 'G-TDJEP12Q3M');
 };
 </script>

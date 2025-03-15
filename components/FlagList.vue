@@ -1,18 +1,30 @@
 <script setup lang="ts">
+import { buildPronoun } from '~/src/buildPronoun.ts';
 import type { Pronoun } from '~/src/classes.ts';
+import { loadPronouns } from '~/src/data.ts';
 import { buildFlags } from '~/src/flags.ts';
 import type { Flag } from '~/src/flags.ts';
 
-const props = withDefaults(defineProps<{
+const props = defineProps<{
     mainPronoun?: Pronoun | null;
-}>(), {
-    mainPronoun: null,
-});
+}>();
 
 const modelValue = defineModel<string[]>({ required: true });
 
 const config = useConfig();
-const { $translateForPronoun: translateForPronoun } = useNuxtApp();
+const { $translator: translator, $translateForPronoun: translateForPronoun } = useNuxtApp();
+
+const pronouns = await loadPronouns(config);
+
+const pronoun = computed(() => {
+    if (props.mainPronoun) {
+        return props.mainPronoun;
+    }
+    if (config.profile.editorEnabled && config.profile.flags?.defaultPronoun) {
+        return buildPronoun(pronouns, config.profile.flags?.defaultPronoun, config, translator);
+    }
+    return null;
+});
 
 const allFlags = computed((): Record<string, Flag> => {
     return buildFlags(config.locale);
@@ -20,7 +32,7 @@ const allFlags = computed((): Record<string, Flag> => {
 
 const allFlagsOptions = computed((): Record<string, string> => {
     const entries = Object.entries(allFlags.value).map(([flagName, flag]) => {
-        return [flagName, `${translateForPronoun(flag.display, props.mainPronoun)}|${flag.display}`];
+        return [flagName, `${translateForPronoun(flag.display, pronoun.value)}|${flag.display}`];
     });
     entries.sort((a, b) => a[1].localeCompare(b[1]));
     return Object.fromEntries(entries);

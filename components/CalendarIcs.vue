@@ -9,7 +9,7 @@
 
         <div class="form-check form-switch small">
             <label>
-                <input v-model="onlyFirst" class="form-check-input" type="checkbox">
+                <input v-model="onlyFirst" class="form-check-input" type="checkbox" role="switch">
                 <T>calendar.onlyFirstDays</T>
             </label>
         </div>

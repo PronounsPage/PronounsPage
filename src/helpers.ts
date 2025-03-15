@@ -8,6 +8,55 @@ import type { Database } from '../server/db.ts';
 
 import type { User } from './user.ts';
 
+import { getUrlsForAllLocales } from '~/src/domain.ts';
+
+const runningSnapshotTests = (() => {
+    // Server or Node-like environment
+    if (typeof process !== 'undefined' && process.env?.RUN_SNAPSHOT_TESTS) {
+        return true;
+    }
+
+    // Nuxt client environment
+    try {
+        // In a try-catch block to prevent errors if not running in the correct
+        // context (e.g. Cannot use 'import.meta' outside a module).
+        if (import.meta.env?.RUN_SNAPSHOT_TESTS) {
+            return true;
+        }
+    } catch {
+        // ignore errors
+    }
+
+    return false;
+})();
+
+/**
+ * Generates a random number greater than or equal to 0 and less than 1. If the
+ * app is being run in a snapshot test environment, will always return 0.5. This
+ * is to ensure that the snapshots are consistent by enforcing a deterministic
+ * result.
+ */
+export const random = runningSnapshotTests ? () => 0.5 : Math.random;
+
+/**
+ * Gets the current date and time. If the app is being run in a snapshot test
+ * environment, will return a fixed date of 2025-01-01T00:00:00.000Z. This is to
+ * ensure that the snapshots are consistent by enforcing a deterministic result.
+ */
+export const newDate = runningSnapshotTests
+    ? () => new Date('2025-01-01T00:00:00.000Z')
+    : () => new Date();
+
+/**
+ * Gets the current timestamp in seconds. If the app is being run in a snapshot
+ * test environment, will return a fixed timestamp equivalent to
+ * 2025-01-01T00:00:00.000Z. This is to ensure that the snapshots are consistent
+ * by enforcing a deterministic result.
+ */
+export const now = runningSnapshotTests
+    ? () => 1735689600 // 2025-01-01T00:00:00.000Z
+    : () => Math.floor(Date.now() / 1000);
+
 export const buildDict = <K extends string | number | symbol, V, Args extends unknown[]>(
     fn: GeneratorFunc<[K, V], Args>, ...args: Args
 ): Record<K, V> => {
@@ -88,7 +137,7 @@ export const makeId = (
     let result = '';
     const charactersLength = characters.length;
     for (let i = 0; i < length; i++) {
-        result += characters.charAt(Math.floor(Math.random() * charactersLength));
+        result += characters.charAt(Math.floor(random() * charactersLength));
     }
 
     return result;
@@ -145,13 +194,6 @@ export const camelCase = function (words: string[]): string {
     return text.substring(0, 1).toLowerCase() + text.substring(1);
 };
 
-/**
- * Gets the current timestamp in seconds.
- */
-export const now = (): number => {
-    return Math.floor(Date.now() / 1000);
-};
-
 export const isEmoji = (char: string): boolean => {
     return !!char.match(/[\u2700-\u27bf]|(?:\ud83c[\udde6-\uddff]){2}|[\ud800-\udbff][\udc00-\udfff]|[\u0023-\u0039]\ufe0f?\u20e3|\u3299|\u3297|\u303d|\u3030|\u24c2|\ud83c[\udd70-\udd71]|\ud83c[\udd7e-\udd7f]|\ud83c\udd8e|\ud83c[\udd91-\udd9a]|\ud83c[\udde6-\uddff]|\ud83c[\ude01-\ude02]|\ud83c\ude1a|\ud83c\ude2f|\ud83c[\ude32-\ude3a]|\ud83c[\ude50-\ude51]|\u203c|\u2049|[\u25aa-\u25ab]|\u25b6|\u25c0|[\u25fb-\u25fe]|\u00a9|\u00ae|\u2122|\u2139|\ud83c\udc04|[\u2600-\u26FF]|\u2b05|\u2b06|\u2b07|\u2b1b|\u2b1c|\u2b50|\u2b55|\u231a|\u231b|\u2328|\u23cf|[\u23e9-\u23f3]|[\u23f8-\u23fa]|\ud83c\udccf|\u2934|\u2935|[\u2190-\u21ff]/);
 };
@@ -170,13 +212,13 @@ export function zip<K extends keyof unknown, V>(list: [K, V][] | [V, K][], rever
 export const shuffle = <T>(array: T[]): T[] => {
     const a = [...array];
     for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
+        const j = Math.floor(random() * (i + 1));
         [a[i], a[j]] = [a[j], a[i]];
     }
     return a;
 };
 
-export const randomItem = <T>(array: T[]): T => array[Math.floor(Math.random() * array.length)];
+export const randomItem = <T>(array: T[]): T => array[Math.floor(random() * array.length)];
 
 interface WeightedItem {
     chance?: number;
@@ -184,7 +226,7 @@ interface WeightedItem {
 
 export const randomItemWeighted = <T extends WeightedItem>(array: T[]): T => {
     const totalChance = array.reduce((sum, obj) => sum + (obj.chance ?? 1), 0);
-    let randomChance = Math.random() * totalChance;
+    let randomChance = random() * totalChance;
 
     for (const el of array) {
         randomChance -= el.chance ?? 1;
@@ -196,7 +238,7 @@ export const randomItemWeighted = <T extends WeightedItem>(array: T[]): T => {
     return array[array.length - 1];
 };
 
-export const randomNumber = (min: number, max: number): number => Math.floor(Math.random() * (max - min + 1)) + min;
+export const randomNumber = (min: number, max: number): number => Math.floor(random() * (max - min + 1)) + min;
 
 const RESTRICTED_AREAS = ['code', 'org', 'impersonate', 'community'];
 
@@ -411,7 +453,7 @@ export class ImmutableArray<T> extends Array<T> {
     }
 
     randomElement(): T {
-        return this[Math.floor(Math.random() * this.length)];
+        return this[Math.floor(random() * this.length)];
     }
 
     groupBy(m: (element: T) => string | number): ImmutableArray<[string | number, ImmutableArray<T>]> {
@@ -495,11 +537,8 @@ export const addSlash = (link: string): string => {
     return link + (['*', '\''].includes(link.substring(link.length - 1)) ? '/' : '');
 };
 
-export const parseUserJwt = async (
-    token: string,
-    publicKey: string,
-    allLocalesUrls: string[],
-): Promise<User | null> => {
+export const parseUserJwt = async (token: string, publicKey: string, locale: string): Promise<User | null> => {
+    const allLocalesUrls = getUrlsForAllLocales(locale);
     try {
         const importedPublicKey = await importSPKI(publicKey, 'RS256');
         const { payload: user } = await jwtVerify<User>(token, importedPublicKey, {
@@ -521,4 +560,24 @@ export const filterObjectKeys = <T extends Record<string, any>, K extends keyof 
         }
         return filteredObj;
     }, {} as Pick<T, K>);
+};
+
+export const formatSize = (number: number): string => {
+    if (number > 1000000) {
+        return `${Math.round(10 * number / 1000000) / 10}\u00a0MB`;
+    }
+    if (number > 1000) {
+        return `${Math.round(10 * number / 1000) / 10}\u00a0kB`;
+    }
+    return number.toString();
+};
+
+export const executeUnlessPrerendering = (fn: () => void): (() => void) => {
+    return () => {
+        if ((document as any).prerendering) {
+            document.addEventListener('prerenderingchange', fn, { once: true });
+        } else {
+            fn();
+        }
+    };
 };

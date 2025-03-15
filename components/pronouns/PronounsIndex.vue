@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { buildAnyPronounsList, headerForVariant } from '~/src/buildPronoun.ts';
-import { pronounLibrary } from '~/src/data.ts';
+import { loadPronounLibrary } from '~/src/data.ts';
 
 defineProps<{
     examples?: boolean;
 }>();
 
 const config = useConfig();
+const pronounLibrary = await loadPronounLibrary(config);
 
 const anyPronouns = buildAnyPronounsList(config, pronounLibrary);
 </script>

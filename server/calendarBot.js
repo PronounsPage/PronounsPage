@@ -8,6 +8,7 @@ import Mastodon from 'mastodon';
 import Twitter from 'twitter';
 
 import buildLocaleList from '../src/buildLocaleList.ts';
+import { newDate } from '../src/helpers.ts';
 
 const __dirname = new URL('.', import.meta.url).pathname;
 
@@ -113,7 +114,7 @@ const publishers = {
                         }
                     : {},
                 langs: [locale],
-                createdAt: new Date().toISOString(),
+                createdAt: newDate().toISOString(),
             });
             console.log(postResponse);
             return {

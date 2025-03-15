@@ -5,68 +5,48 @@ import * as Sentry from '@sentry/node';
 import nodemailer from 'nodemailer';
 import type StreamTransport from 'nodemailer/lib/stream-transport/index.d.ts';
 
-import type { Translations } from '../locale/translations.ts';
-
-import { loadSuml, loadSumlFromBase } from './loader.ts';
+import { env } from './env.ts';
 import { rootDir } from './paths.ts';
+
+import type { Translator } from '~/src/translator.ts';
 
 const color = '#C71585';
 const logo = fs.readFileSync(`${rootDir}/public/logo/logo-primary.svg`).toString('utf-8');
 const logoEncoded = `data:image/svg+xml,${encodeURIComponent(logo)}`;
 
-const translations = loadSuml('translations') as Translations;
-const fallbackTranslations = loadSumlFromBase('locale/_base/translations') as Translations;
-
 let transport: string | StreamTransport.Options = process.env.MAILER_TRANSPORT!;
-if (!transport && process.env.NODE_ENV === 'development') {
+if (!transport && env === 'development') {
     transport = { streamTransport: true };
 }
 const transporter = nodemailer.createTransport(transport);
 
-const sendEmail = (
+const sendEmail = async (
     to: string,
     subject: string,
     text: string | undefined = undefined,
     html: string | undefined = undefined,
     from: string | undefined = undefined,
-): void => {
-    transporter.sendMail({
-        to,
-        subject,
-        text,
-        html,
-        from: from || process.env.MAILER_FROM,
-    }, function (err, info) {
-        if (process.env.NODE_ENV === 'development') {
+): Promise<void> => {
+    try {
+        const info = await transporter.sendMail({
+            to,
+            subject,
+            text,
+            html,
+            from: from || process.env.MAILER_FROM,
+        });
+
+        if (env === 'development') {
             const streamInfo = info as StreamTransport.SentMessageInfo;
             if (streamInfo.message) {
                 (streamInfo.message as Readable).pipe(process.stdout);
             }
         }
-        if (err) {
-            Sentry.captureException(err);
-        }
-    });
-};
-
-const findTranslation = (key: string) => {
-    return _findTranslation(translations, key) || _findTranslation(fallbackTranslations, key);
-};
-
-const _findTranslation = (translations: Translations, key: string) => {
-    let x = translations;
-    for (const part of key.split('.')) {
-        x = x[part];
-        if (x === undefined) {
-            return undefined;
-        }
+    } catch (err) {
+        Sentry.captureException(err);
+        throw err;
     }
-    return x;
 };
-
-const violations = findTranslation('terms.content.content.violationsExamples');
-delete violations.miscellaneous;
-const terms = `${findTranslation('terms.content.content.violations')} ${Object.values(violations).join(', ')}`;
 
 interface Template {
     subject: string;
@@ -110,11 +90,11 @@ const templates: Record<string, Template> = {
     },
     ban: {
         subject: '[[ban.header]]',
-        text: `[[ban.header]]\n\n[[ban.reason]][[quotation.colon]] %reason%\n\n[[quotation.start]]${terms}[[quotation.end]]`,
+        text: `[[ban.header]]\n\n[[ban.reason]][[quotation.colon]] %reason%\n\n[[quotation.start]][[terms]][[quotation.end]]`,
         html: `
             <p>[[ban.header]]</p>
             <p>[[ban.reason]][[quotation.colon]] %reason%</p>
-            <p style="font-size: 12px; color: #777">[[quotation.start]]${terms}[[quotation.end]]</p>
+            <p style="font-size: 12px; color: #777">[[quotation.start]][[terms]][[quotation.end]]</p>
             <p style="font-size: 14px;">[[ban.appealEmail]]</p>
             <p style="color: #999; font-size: 10px;">@{{username}}</p>
         `,
@@ -199,6 +179,7 @@ const templates: Record<string, Template> = {
 const applyTemplate = (
     template: Template,
     context: 'subject' | 'text' | 'html',
+    translator: Translator,
     params: Record<string, string | string[] | Record<string, string>>,
 ): string => {
     if (!params.maxwidth) {
@@ -212,8 +193,14 @@ const applyTemplate = (
 
     templateText = templateText.replace(/%reason%/g, '{{reason}}'); // TODO
 
+    templateText = templateText.replaceAll('[[terms]]', () => {
+        const violations = translator.get<Record<string, string>>('terms.content.content.violationsExamples');
+        const displayedViolations = Object.entries(violations).filter(([key, _]) => key !== 'miscellaneous')
+            .map(([_, value]) => value);
+        return `${translator.translate('terms.content.content.violations')} ${displayedViolations.join(', ')}`;
+    });
     templateText = templateText.replace(/\[\[([^\]]+)]]/g, (m) => {
-        return findTranslation(m.substring(2, m.length - 2));
+        return translator.translate(m.substring(2, m.length - 2));
     });
 
     templateText = templateText.replace(/{{([^}]+)}}/g, (m) => {
@@ -244,16 +231,16 @@ const applyTemplate = (
     return templateText;
 };
 
-export default (to: string, template: string | Template, params = {}): void => {
+export default async (to: string, template: string | Template, translator: Translator, params = {}): Promise<void> => {
     if (typeof template === 'string') {
         template = templates[template];
     }
 
-    sendEmail(
+    await sendEmail(
         process.env.MAILER_OVERWRITE || to,
-        applyTemplate(template, 'subject', params),
-        applyTemplate(template, 'text', params),
-        applyTemplate(template, 'html', params),
+        applyTemplate(template, 'subject', translator, params),
+        applyTemplate(template, 'text', translator, params),
+        applyTemplate(template, 'html', translator, params),
         template.from,
     );
 };

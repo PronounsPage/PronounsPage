@@ -1,5 +1,9 @@
 locale: 'hbs'
 
+style:
+    fontHeadings: ['Quicksand']
+    fontText: ['Nunito']
+
 header: true
 
 pronouns:
@@ -11,12 +15,12 @@ pronouns:
         - 'possessive_determiner'
         - 'possessive_pronoun'
         - 'reflexive'
-    default: 'he'
     any: 'any'
     plurals: true
     honorifics: false
     generator:
         enabled: true
+        startPronoun: 'he'
         slashes: true
     multiple:
         name: 'Interchangeable forms'

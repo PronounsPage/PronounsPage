@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ExampleCategory, ExamplePart, Pronoun } from '~/src/classes.ts';
 import Compressor from '~/src/compressor.ts';
-import { examples, pronounLibrary, pronouns } from '~/src/data.ts';
+import { loadPronounExamples, loadPronounLibrary } from '~/src/data.ts';
 
 const config = useConfig();
 if (!config.pronouns.enabled || !config.pronouns.generator.enabled) {
@@ -9,6 +9,9 @@ if (!config.pronouns.enabled || !config.pronouns.generator.enabled) {
 }
 
 const { $translator: translator } = useNuxtApp();
+
+const [pronounLibrary, examples] = await Promise.all([loadPronounLibrary(config), loadPronounExamples()]);
+const pronouns = pronounLibrary.pronouns;
 
 const exampleCategories = ExampleCategory.from(examples, config);
 const examplesByHonorific = [false, true].map((isHonorific) => {
@@ -19,7 +22,7 @@ const examplesByHonorific = [false, true].map((isHonorific) => {
     return { examples, isHonorific };
 }).filter(({ examples }) => examples.length > 0);
 
-const selectedPronoun = ref(pronouns[config.pronouns.default].clone(true));
+const selectedPronoun = ref(pronouns[config.pronouns.generator.startPronoun].clone(true));
 const selectedMorpheme = ref('');
 
 const glue = ` ${translator.translate('pronouns.or')} `;

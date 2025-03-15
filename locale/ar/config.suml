@@ -1,5 +1,9 @@
 locale: 'ar'
-dir: 'rtl'
+
+style:
+    dir: 'rtl'
+    fontHeadings: ['Baloo Bhaijaan 2']
+    fontText: ['Baloo Bhaijaan 2']
 
 header: true
 
@@ -19,7 +23,6 @@ pronouns:
         - 'order'
         - 'noun_end'
     route: 'الضمائر'
-    default: 'هو'
     any: 'أيّ ضمائر'
     plurals: false
     honorifics: false

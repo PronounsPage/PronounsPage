@@ -6,9 +6,9 @@
                 <T>share</T>
             </h5>
         </div>
-        <div class="list-group-item small p-2 text-center">
+        <div class="list-group-item small p-2">
             <input v-model="link" class="form-control form-control-sm mb-2" readonly disabled>
-            <Share :url="url" nolabel share-api-separate />
+            <Share :url="url" />
         </div>
         <div class="list-group-item small p-3">
             <h6>
@@ -17,7 +17,7 @@
             <div class="form-group my-1">
                 <div class="form-check form-switch">
                     <label>
-                        <input v-model="local" class="form-check-input" type="checkbox">
+                        <input v-model="local" class="form-check-input" type="checkbox" role="switch">
                         <T>profile.share.local</T>
                     </label>
                 </div>
@@ -25,7 +25,7 @@
             <div class="form-group my-1">
                 <div class="form-check form-switch">
                     <label>
-                        <input v-model="atAlternative" class="form-check-input" type="checkbox">
+                        <input v-model="atAlternative" class="form-check-input" type="checkbox" role="switch">
                         <T>profile.share.atAlternative</T>
                     </label>
                 </div>
@@ -33,7 +33,7 @@
             <div v-if="mainPronoun" class="form-group my-1">
                 <div class="form-check form-switch">
                     <label>
-                        <input v-model="pronouns" class="form-check-input" type="checkbox">
+                        <input v-model="pronouns" class="form-check-input" type="checkbox" role="switch">
                         <T>profile.share.pronouns</T>
                     </label>
                 </div>

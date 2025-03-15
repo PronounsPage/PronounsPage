@@ -2,17 +2,21 @@ import type { ConfigWithEnabled } from '~/locale/config.ts';
 
 export const configWithPronouns: ConfigWithEnabled<'pronouns'> = {
     locale: 'en',
+    style: {
+        fontHeadings: ['Quicksand'],
+        fontText: ['Nunito'],
+    },
     header: true,
     pronouns: {
         enabled: true,
         morphemes: ['pronoun_subject', 'pronoun_object', 'possessive_determiner', 'possessive_pronoun', 'reflexive'],
         route: 'pronouns',
-        default: 'he',
         any: 'any',
         plurals: true,
         honorifics: false,
         generator: {
             enabled: true,
+            startPronoun: 'he',
             slashes: false,
         },
         multiple: {

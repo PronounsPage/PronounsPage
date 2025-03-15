@@ -13,7 +13,7 @@ const { data: sourcesRaw } = useAsyncData(async () => {
         return;
     }
 
-    return await $fetch(`/api/sources?pronoun=${key}`);
+    return await $fetch(`/api/sources`, { query: { locale: config.locale, pronoun: key } });
 });
 
 const sources = computed(() => {

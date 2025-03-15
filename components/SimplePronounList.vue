@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { buildPronounUsage } from '~/src/buildPronoun.ts';
 import type { Pronoun } from '~/src/classes.ts';
-import { pronounLibrary } from '~/src/data.ts';
+import { loadPronounLibrary } from '~/src/data.ts';
 
 const props = defineProps<{
     pronouns: Pronoun[] | string[];
@@ -9,6 +9,8 @@ const props = defineProps<{
 
 const { $translator: translator } = useNuxtApp();
 const config = useConfig();
+
+const pronounLibrary = await loadPronounLibrary(config);
 
 const glue = ` ${translator.translate('pronouns.or')} `;
 

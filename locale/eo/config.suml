@@ -1,5 +1,9 @@
 locale: 'eo'
 
+style:
+    fontHeadings: ['Quicksand']
+    fontText: ['Nunito']
+
 header: true
 
 pronouns:
@@ -12,66 +16,65 @@ pronouns:
         - 'possessive_pl_n'
         - 'possessive_pl_a'
     route: 'pronomoj'
-    default: 'li'
     any: 'ajnaj'
     plurals: false
     honorifics: false
     generator:
         enabled: true
+        startPronoun: 'ri'
         slashes: true
     multiple:
-        name: 'Interchangeable forms'
+        name: 'Interŝanĝeblaj pronomoj'
         description: >
-            Many nonbinary people use more than one form interchangeably
-            and are fine with being called either of them.
-            Some like when others alternate between those forms when talking about them.
+            Multe da neduumuloj uzas pli ol unu pronomon interŝanĝeble, do oni povas priparoli ilin uzante iujn ajn el tiuj pronomoj.
+            Al iuj plaĉas, kiam parolante oni uzas tiujn pronomojn alterne.
         examples: ['li&ŝi', 'li&ĝi', 'ĝi&ri']
     null:
-        routes: ['avoiding']
+        routes: ['evitado']
         morphemes:
             pronoun_n: '#'
             pronoun_a: '#'
-        examples: [':Andrea', ':S']
+        examples: [':Alekso', ':Maksjo', ':S']
         ideas:
             -
-                header: 'Use names or initials instead of pronouns'
+                header: 'Uzo de nomoj aŭ inicialoj anstataŭ pronomoj'
                 normative: true
                 examples:
-                    - ['I talked to him yesterday', 'I talked to {/:Sky=Sky} yesterday']
-                    - ['She is really beautiful', '{/:Soph=Soph} is really beautiful']
+                    - ['Mi parolis kun ŝi hieraŭ', 'Mi parolis kun {/:Skajo=Skajo} hieraŭ']
+                    - ['Ŝi estas belega', '{/:Sofjo=Sofjo} estas belega']
                     -
-                        - 'Her graduation starts soon'
-                        - '{/:J=J}''s graduation starts soon'
+                        - 'Ŝia prelego pri Esperanto estis tre interesa.'
+                        - 'Prelego pri Esperanto de {/:J=J} estis tre interesa'
             -
-                header: 'Passive voice'
+                header: 'Pasiva voĉo'
                 normative: true
                 examples:
-                    - ['He answered the phone', 'The phone was answered']
+                    - ['Li respondis al la telefonvoko', 'La telefonvoko estis respondita']
                     -
-                        - 'Wen takes good care of her cat'
-                        - 'Wen''s cat is well cared for'
+                        - 'Ŝi bone zorgas pri sia kato'
+                        - 'Kato de Luno estas bone prizorgata'
             -
-                header: 'Rephrasing the sentence (circumlocution)'
+                header: 'Revortigo de frazo (ĉirkaŭfrazo)'
                 normative: true
                 examples:
-                    - ['Lior did it all by himself', 'Lior did it all without any help']
-                    - ['Gael talks in his sleep', 'Gael talks while sleeping']
+                    - ['Neniu devis helpi al ri', 'Lupjo faris tion mem']
+                    - ['Gaelo parolas, kiam li dormas', 'Gaelo parolas dum sia dormo']
             -
-                header: 'Replacing a pronoun with a descriptive noun or phrase'
+                header: 'Priskribo uzita anstataŭ pronomo'
                 normative: true
                 examples:
-                    - ['She landed the plane safely', 'The pilot landed the plane safely']
-                    - ['This is Lea, she is into painting', 'This is Lea. My friend is into painting']
-                    - ['She argues that…', 'The person who started this discussion argues that…']
+                    - ['Ŝi sekure surterigis la aviadilon', 'La piloto sekure surterigis la aviadilon']
+                    - ['Jen Liza, ŝi ŝatas pentri bildojn', 'Jen Liza, mia (ge)amiko, kiu ŝatas pentri bildojn']
+                    - ['Laŭ ŝi…', 'Laŭ la komencinto de la diskuto…']
             -
-                header: 'Dropping pronouns'
+                header: 'Forigo de pronomoj'
                 normative: true
                 examples:
-                    - ['Did you buy Tex her gift?', 'Did you buy Tex a gift?']
-                    - ['Yes, I bought it for her. I will give it to her tomorrow.', 'Yes, I bought it. I will give it tomorrow.']
+                    - ['Ĉu vi donis al Katrino ŝian prezenton?', 'Ĉu vi donis al Katrino prezenton?']
+                    - ['Jes, mi aĉetis ĝin por ŝi, mi donos ĝin al ŝi morgaŭ.', 'Jes, mi aĉetis ĝin, mi donos ĝin morgaŭ.']
     emoji:
-        description: 'Emojiself pronouns'
-        history: '{https://lgbta.wikia.org/wiki/Emojiself_Pronouns=Emojiself} pronouns are intended for online communication and not supposed to be pronounced.'
+        description: 'Emoĝipronomoj'
+        history: 'Emoĝipronomoj (angle {https://lgbta.wikia.org/wiki/Emojiself_Pronouns=Emojiself pronouns}) estas por interreta komunikado kaj ne estas elparoleblaj.'
         morphemes:
             pronoun_n: '#'
             pronoun_a: '#n'
@@ -79,16 +82,16 @@ pronouns:
             possessive_s_a: '#an'
             possessive_pl_n: '#aj'
             possessive_pl_a: '#ajn'
-        examples: ['💫', '💙']
+        examples: ['💫', '💙', '✳️']
     mirror:
-        route: 'mirror'
-        name: 'Mirror pronouns / Mirrorpronominal'
+        route: 'spegul-pronomoj'
+        name: 'Spegul-pronomoj'
         description: >
-            A person who uses mirror pronouns wants to be referred to with the same pronouns as the person talking.
+            Havanto de spegul-pronomoj volas, ke oni uzu siajn pronomoj parolante pri ri.
         example:
-            - 'Person A uses mirror pronouns.'
-            - 'Person B uses {/she=she/her}, so when she talks about person A, she uses “she/her” to refer to her.'
-            - 'Person C uses {/ze=ze/hir} interchangeably with {/fae=fæ/fær}, so when ze talks about person A, fea uses either ze/hir or fæ/fær to refer to fær.'
+            - 'Persono A uzas spegul-pronomojn.'
+            - 'Persono B uzas «{/ŝi=ŝi}», do kiam ŝi parolas pri la persono A, ankaŭ ŝi uzas «ŝi».'
+            - 'Persono C uzas «{/ŝli=ŝli}» interŝanĝeble kun «{/ri=ri}», do kiam ri parolas pri la persono A, ri uzas aŭ «{ŝli}» aŭ «{ri}».'
     others: 'Other pronouns'
     shortMorphemes: 1
 
@@ -114,7 +117,7 @@ nouns:
     declension: false
     submit: true
     templates:
-        enabled: false
+        enabled: true
 
 community:
     route: 'terminologio'
@@ -128,34 +131,34 @@ terminology:
     categories:
         -
             key: 'sexual orientation'
-            text: 'sexual orientation'
+            text: 'seksa orientiĝo'
         -
-            key: 'romantic orientation'
-            text: 'romantic orientation'
+            key: 'romantic orientatio'
+            text: 'romantika orientiĝo'
         -
             key: 'tertiary orientation'
-            text: 'tertiary orientation'
+            text: 'triaranga orientiĝo'
         -
             key: 'gender'
-            text: 'gender'
+            text: 'genro'
         -
             key: 'gender expression'
-            text: 'gender expression'
+            text: 'genra esprimo'
         -
             key: 'relationship model'
-            text: 'relationship model'
+            text: 'modelo de rilato'
         -
             key: 'language'
-            text: 'language'
+            text: 'lingvo'
         -
             key: 'attraction'
-            text: 'attraction'
+            text: 'allogo'
         -
             key: 'politics'
-            text: 'politics'
+            text: 'politiko'
         -
             key: 'prejudice'
-            text: 'prejudice'
+            text: 'antaŭjuĝo'
     route: 'terminologio'
 
 names:
@@ -173,15 +176,15 @@ english:
             name: 'Normative forms'
             description:
                 - >
-                    Because of the limitations of <language> grammar, or simply because they just prefer it that way,
-                    many nonbinary people decide to simply use “he” ({/on=„on”}) or “she” ({/ona=„ona”})
+                    Because of the lack of easly usable inclusive pronouns in traditional Esperanto, or simply because they just prefer it that way,
+                    some nonbinary Esperanto speakers may decide to simply use “he” ({/li="li"}) or “she” ({/ŝi=„ŝi”})
                     – either the same as their gender assigned at birth or the opposite.
                     That doesn't make them any less nonbinary! Pronouns ≠ gender.
-            table: { on: 'Masculine', ona: 'Feminine' }
+            table: { li: 'Masculine', ŝi: 'Feminine' }
 
 faq:
     enabled: true
-    route: 'faq'
+    route: 'oftaj-demandoj'
 
 links:
     enabled: true
@@ -193,12 +196,25 @@ links:
             icon: 'globe-europe'
             url: 'https://web.archive.org/web/20220928213020/http://pronoun.is/'
             headline: 'Pronoun.is'
-            extra: '– inspiration for this website.'
+            extra: '– inspiro por ĉi tiu retejo.'
         -
             icon: 'globe-europe'
             lang: ['en']
             url: 'https://en.wikipedia.org/wiki/Gender_reform_in_Esperanto'
             headline: 'Gender reform in Esperanto'
+        -
+            icon: 'globe-europe'
+            lang: ['eo']
+            url: 'https://tersiso.net/'
+            headline: 'Terminaro pri Seksa Identeco kaj Seksa Orientiĝo'
+            extra: '(atentu: la paĝo preferas uzi la radikon «seks» celante ankaŭ genron)'
+        -
+            icon: 'globe-europe'
+            lang: ['eo']
+            url: 'https://eo.wikipedia.org/wiki/Seksne%C5%ADtrala_homa_triapersona_pronomo'
+            headline: 'Seksneŭtrala homa triapersona pronomo'
+            extra: '(kiel supre)'
+
     academic: {}
     mediaGuests: []
     mediaMentions: []
@@ -218,25 +234,68 @@ support:
 user:
     enabled: true
     route: 'konto'
-    termsRoute: 'reguloj'
-    privacyRoute: 'privacy' # TODO
+    termsRoute: 'uzkondiĉoj'
+    privacyRoute: 'privateco'
 
 profile:
     enabled: true
     editorEnabled: true
     defaultWords:
         -
-            header: 'Honorifics'
-            values: ['[no honorific]', 'mx.', 'mr.', 'ms.', 'sir', 'ma"am', 'madam', 'sai', 'mir', 'shazam', 'zam', 'comrade']
+            header: 'Miaj afiksoj'
+            values:
+                - '[iĉa -o]'
+                - '[neŭtrala -o]'
+                - '-iĉ-'
+                - '-in-'
+                - '-ip-'
+                - 'ge-'
+                - '~ĉjo'
+                - '~njo'
+                - '~pjo'
+                - '~jo'
         -
-            header: 'Person and family descriptions'
-            values: ['person', 'man', 'woman', 'lady', 'dude', 'enby', 'boy', 'girl', 'buddy', 'pal', 'bro', 'sis', 'sib']
+            header: 'Titoloj'
+            values:
+                - '[neniuj titoloj]'
+                - 'sinjor_o (s-r_o)'
+                - 'sejnjoro (s-o)'
+                - 'fraŭli_o (f-_o)'
+                - 'frajlo (f-o)'
+                - 'samidean_o (s-an_o)'
+                - 'kamarad_o (k-d_o)'
+                - 'doktor_o (d-r_o)'
         -
-            header: 'Compliments'
-            values: ['pretty', 'handsome', 'cute', 'hot', 'sexy']
+            header: 'Person-vortoj kaj komplimentoj'
+            values:
+                - 'person_o'
+                - 'hom_o'
+                - 'ul_o'
+                - 'vir_o'
+                - 'vejro'
+                - 'bela'
+                - 'kara'
+                - 'ĉarma'
+                - 'bonaspekta'
+                - 'alloga'
+                - 'seksalloga'
         -
-            header: 'Relationship descriptions'
-            values: ['friend', 'partner', 'boyfriend', 'girlfriend', 'enbyfriend', 'joyfriend', 'husband', 'wife', 'kissmate', 'darling', 'beloved', 'boo']
+            header: 'Rilatoj'
+            values:
+                - 'amik_o'
+                - 'ami~'
+                - 'frat_o'
+                - 'frajto'
+                - 'fra~'
+                - 'partner_o'
+                - 'amat_o'
+                - 'koramik_o'
+                - 'edz_o'
+                - 'ejdzo'
+                - 'gejedz_o'
+                - 'gejdzo'
+                - 'umik_o'
+                - 'umi~'
     flags:
         defaultPronoun: 'ri'
 

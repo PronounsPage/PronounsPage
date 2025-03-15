@@ -1,3 +1,29 @@
+<script setup lang="ts">
+import useConfig from '~/composables/useConfig.ts';
+import { loadNameCount } from '~/src/data.ts';
+
+const props = defineProps<{
+    name: string;
+}>();
+
+const config = useConfig();
+
+const nameCount = await loadNameCount();
+
+const versions = computed(() => {
+    return props.name.split('/');
+});
+
+const count = (name: string, sex: string, ordinal: string) => {
+    const counts = nameCount[name.toUpperCase()];
+    if (counts === undefined) {
+        return 0;
+    }
+
+    return counts[sex][parseInt(ordinal) - 1];
+};
+</script>
+
 <template>
     <ul>
         <template v-for="version in versions">
@@ -18,37 +44,6 @@
         </template>
     </ul>
 </template>
-
-<script>
-import useConfig from '../composables/useConfig.ts';
-import nameCount from '../data/names/nameCount.js';
-
-export default {
-    props: {
-        name: { required: true },
-    },
-    setup() {
-        return {
-            config: useConfig(),
-        };
-    },
-    computed: {
-        versions() {
-            return this.name.split('/');
-        },
-    },
-    methods: {
-        count(name, sex, ordinal) {
-            const counts = nameCount[name.toUpperCase()];
-            if (counts === undefined) {
-                return 0;
-            }
-
-            return counts[sex][parseInt(ordinal) - 1];
-        },
-    },
-};
-</script>
 
 <style lang="scss" scoped>
     .badge-big {

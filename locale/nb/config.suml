@@ -1,5 +1,9 @@
 locale: 'nb'
 
+style:
+    fontHeadings: ['Quicksand']
+    fontText: ['Nunito']
+
 header: true
 
 pronouns:
@@ -9,7 +13,6 @@ pronouns:
         - 'pronoun_subject'
         - 'pronoun_object'
         - 'possessive'
-    default: 'han'
     any: 'hvilke som helst'
     plurals: false
     honorifics: false
@@ -24,6 +27,7 @@ pronouns:
             name: 'possessiv'
     generator:
         enabled: true
+        startPronoun: 'han'
         slashes: true
     multiple:
         name: 'Ombyttbare former'

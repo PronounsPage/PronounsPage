@@ -1,5 +1,9 @@
 locale: 'sv'
 
+style:
+    fontHeadings: ['Quicksand']
+    fontText: ['Nunito']
+
 header: true
 
 pronouns:
@@ -9,12 +13,12 @@ pronouns:
         - 'pronoun_object'
         - 'possessive'
     route: 'pronomen'
-    default: 'han'
     any: 'alla'
     plurals: false
     honorifics: false
     generator:
         enabled: true
+        startPronoun: 'han'
         slashes: true
     multiple:
         name: 'Omväxlande former'

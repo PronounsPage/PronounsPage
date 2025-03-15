@@ -1,7 +1,5 @@
 // @vitest-environment nuxt
 
-import type { NuxtPage } from '@nuxt/schema';
-import { mockNuxtImport } from '@nuxt/test-utils/runtime';
 import type { SyncExpectationResult, MatcherState } from '@vitest/expect';
 import pathToRegexp from 'path-to-regexp';
 import { beforeAll, describe, expect, test, vi } from 'vitest';
@@ -11,10 +9,11 @@ import routerOptions from '~/app/router.options.ts';
 import type { Config } from '~/locale/config.ts';
 import allLocales from '~/locale/locales.ts';
 import type { Translations } from '~/locale/translations.ts';
-import { loadSumlFromBase } from '~/server/loader.ts';
+import { loadSuml } from '~/server/loader.ts';
+import { loadConfig } from '~/src/data.ts';
 import { deepGet, deepListKeys } from '~/src/helpers.ts';
 
-const baseTranslations = loadSumlFromBase('locale/_base/translations') as Translations;
+const baseTranslations = await loadSuml<Translations>('locale/_base/translations.suml');
 const typeFlexibleKeys = new Set(['home.generator.alt']);
 
 interface CustomMatchers<R> {
@@ -90,33 +89,17 @@ function toBeValidPath(this: MatcherState, actual: string, paths: RegExp[], key:
     }
 }
 
-const { useConfigMock } = vi.hoisted(() => ({
-    useConfigMock: vi.fn().mockImplementation(() => null),
-}));
-
-mockNuxtImport('useConfig', () => useConfigMock);
+vi.mock('~/src/data.ts');
 
 const pathRegex = /\{(\/[^}]+?)(?:#[^}]+)?=[^}]+\}/g;
 
-describe.each(allLocales)('translations for $code', ({ code, published }) => {
-    const config = loadSumlFromBase(`locale/${code}/config`) as Config;
-    const translations = loadSumlFromBase(`locale/${code}/translations`) as Translations;
+describe.each(allLocales)('translations for $code', async ({ code, published }) => {
+    const config = await loadSuml<Config>(`locale/${code}/config.suml`);
+    const translations = await loadSuml<Translations>(`locale/${code}/translations.suml`);
 
     beforeAll(() => {
         // for router.options.ts
-        useConfigMock.mockImplementation(() => config);
-        // for pages:extend hook in nuxt.config.ts
-        vi.doMock('../../server/loader.ts', () => {
-            return {
-                loadSuml(name: string): unknown {
-                    if (name === 'config') {
-                        return config;
-                    } else if (name === 'translations') {
-                        return translations;
-                    }
-                },
-            };
-        });
+        vi.mocked(loadConfig).mockImplementation(async () => config);
     });
 
     test('match schema of base translations', () => {
@@ -129,15 +112,7 @@ describe.each(allLocales)('translations for $code', ({ code, published }) => {
             return;
         }
 
-        vi.resetModules();
-        const { default: extendPages } = await import('../../hooks/pages-extend.ts');
-
-        const baseRoutes = routerOptions.routes!(global.originalRoutes) as RouteRecordRaw[];
-        const extendedRoutes: NuxtPage[] = [];
-
-        extendPages(config)(extendedRoutes);
-
-        const routes = [...baseRoutes, ...extendedRoutes];
+        const routes = await routerOptions.routes!(global.originalRoutes) as RouteRecordRaw[];
         const paths = routes.filter((route) => route.name !== 'all').map((route) => pathToRegexp(route.path));
 
         for (const key of deepListKeys(translations)) {

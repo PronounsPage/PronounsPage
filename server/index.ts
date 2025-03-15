@@ -1,5 +1,3 @@
-import fs from 'fs';
-
 import * as Sentry from '@sentry/node';
 import type { StartSpanOptions } from '@sentry/types';
 import express from 'express';
@@ -10,18 +8,17 @@ import { useBase } from 'h3';
 import { defineExpressHandler, getH3Event } from 'h3-express';
 import memorystore from 'memorystore';
 import SQL from 'sql-template-strings';
-import SUML from 'suml';
 
 import buildLocaleList from '../src/buildLocaleList.ts';
 import { longtimeCookieSetting } from '../src/cookieSettings.ts';
 import formatError from '../src/error.ts';
 import type { User } from '../src/user.ts';
 
-import './globals.ts';
+import './dotenv.ts';
+
 import dbConnection from './db.ts';
 import type { Database, SQLQuery } from './db.ts';
 import adminRoute from './express/admin.ts';
-import bannerRoute from './express/banner.ts';
 import calendarRoute from './express/calendar.ts';
 import censusRoute from './express/census.ts';
 import discord from './express/discord.ts';
@@ -43,11 +40,8 @@ import translationsRoute from './express/translations.ts';
 import userRoute from './express/user.ts';
 import { config } from './social.ts';
 
-import type { Config } from '~/locale/config.ts';
 import { closeAuditLogConnection } from '~/server/audit.ts';
-
-const localeConfig = new SUML()
-    .parse(fs.readFileSync('./data/config.suml', 'utf-8')) as Config;
+import { getLocale } from '~/server/data.ts';
 
 const MemoryStore = memorystore(session);
 
@@ -121,11 +115,13 @@ export class LazyDatabase implements Database {
 
 router.use(async function (req, res, next) {
     try {
+        const locale = getLocale(getH3Event(req));
+
         const authentication = await useAuthentication(getH3Event(req));
         req.rawUser = authentication.rawUser;
         req.user = authentication.user;
         req.isGranted = authentication.isGranted;
-        req.locales = buildLocaleList(global.config.locale, global.config.locale === '_');
+        req.locales = buildLocaleList(locale, locale === '_');
         req.db = new LazyDatabase();
         req.isUserAllowedToPost = async (): Promise<boolean> => {
             if (!req.user) {
@@ -152,28 +148,25 @@ router.use(grantOverridesRoute);
 router.use(grant.express()(config));
 
 router.use(homeRoute);
-router.use(bannerRoute);
 router.use(sentryRoute);
 
-if (!localeConfig.macrolanguage?.enabled) {
-    router.use(userRoute);
-    router.use(profileRoute);
-    router.use(adminRoute);
-    router.use(mfaRoute);
-    router.use(pronounsRoute);
-    router.use(sourcesRoute);
-    router.use(nounsRoute);
-    router.use(inclusiveRoute);
-    router.use(termsRoute);
-    router.use(pronounceRoute);
-    router.use(censusRoute);
-    router.use(namesRoute);
-    router.use(imagesRoute);
-    router.use(calendarRoute);
-    router.use(translationsRoute);
-    router.use(subscriptionRoute);
-    router.use(discord);
-}
+router.use(userRoute);
+router.use(profileRoute);
+router.use(adminRoute);
+router.use(mfaRoute);
+router.use(pronounsRoute);
+router.use(sourcesRoute);
+router.use(nounsRoute);
+router.use(inclusiveRoute);
+router.use(termsRoute);
+router.use(pronounceRoute);
+router.use(censusRoute);
+router.use(namesRoute);
+router.use(imagesRoute);
+router.use(calendarRoute);
+router.use(translationsRoute);
+router.use(subscriptionRoute);
+router.use(discord);
 
 router.use((err: Error, req: Request, res: Response, _next: NextFunction) => {
     console.error(formatError(err, req));

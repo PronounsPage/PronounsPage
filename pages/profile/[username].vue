@@ -7,6 +7,8 @@ import useSimpleHead from '~/composables/useSimpleHead.ts';
 import type { LocaleDescription } from '~/locale/locales.ts';
 import type { TermsEntryRaw } from '~/src/classes.ts';
 import { longtimeCookieSetting } from '~/src/cookieSettings.ts';
+import { loadPronounLibrary } from '~/src/data.ts';
+import { getUrlForLocale } from '~/src/domain.ts';
 import { buildFlags } from '~/src/flags.ts';
 import { sleep } from '~/src/helpers.ts';
 import opinions from '~/src/opinions.ts';
@@ -32,6 +34,8 @@ const {
 const route = useRoute();
 const router = useRouter();
 const config = useConfig();
+
+const pronounLibrary = await loadPronounLibrary(config);
 
 const tokenCookie = useCookie('token', longtimeCookieSetting);
 const impersonatorCookie = useCookie('impersonator', longtimeCookieSetting);
@@ -67,7 +71,7 @@ const username = computed(() => {
     return userAsyncData.data.value.username;
 });
 
-const { mainPronoun } = useMainPronoun(profile.value, translator);
+const { mainPronoun } = useMainPronoun(pronounLibrary, profile, translator);
 const flags = buildFlags(config.locale);
 useSimpleHead({
     title: `@${username.value}`,
@@ -107,9 +111,8 @@ const verifiedLinks = computed(() => {
         .flat())];
 });
 
-const runtimeConfig = useRuntimeConfig();
 const icsLink = computed(() => {
-    return `${runtimeConfig.public.baseUrl}/api/queer-calendar-${config.locale}-@${username.value}.ics`;
+    return `${getUrlForLocale(config.locale)}/api/queer-calendar-${config.locale}-@${username.value}.ics`;
 });
 
 onMounted(async () => {
