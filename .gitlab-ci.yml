@@ -1,11 +1,7 @@
-include: '.deploy.gitlab-ci.yml'
-
 stages:
     - 'test'
     - 'build'
-    - 'deploy staging'
-    - 'deploy unpublished'
-    - 'deploy production'
+    - 'deploy'
 
 workflow:
     rules:
@@ -142,6 +138,71 @@ build:
             - 'locale/*/docs/*'
             - 'locale/*/img/*'
     timeout: 20m
+
+.deploy: &deploy
+    stage: 'deploy'
+    tags: ['deploy']
+    needs:
+        -
+            job: 'build'
+            artifacts: false
+    image: node:20.12.2
+    before_script:
+        # see https://docs.gitlab.com/ee/ci/jobs/ssh_keys.html#ssh-keys-when-using-the-docker-executor
+        - 'command -v ssh-agent >/dev/null || ( apt-get update -y && apt-get install openssh-client -y )'
+        - eval $(ssh-agent -s)
+        - chmod 400 "$SSH_PRIVATE_KEY"
+        - ssh-add "$SSH_PRIVATE_KEY"
+        - mkdir -p ~/.ssh
+        - chmod 700 ~/.ssh
+        # see https://docs.gitlab.com/ee/ci/jobs/ssh_keys.html#verifying-the-ssh-host-keys
+        - cp "$SSH_KNOWN_HOSTS" ~/.ssh/known_hosts
+        - chmod 644 ~/.ssh/known_hosts
+    script:
+        - ssh $SSH_USER@$SSH_HOST "cd ~/www/$ENVIRONMENT_DOMAIN; deployer deploy $CI_COMMIT_SHA"
+    timeout: 10m
+
+deploy production:
+    <<: *deploy
+    rules:
+        - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH && $DEPLOY_TARGET == 'production'
+        - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
+          when: manual
+    environment:
+        name: production
+        url: https://$ENVIRONMENT_DOMAIN
+    variables:
+        ENVIRONMENT_DOMAIN: 'pronouns.page'
+
+.deploy-test: &deploy-test
+    <<: *deploy
+    rules:
+        - if: $CI_COMMIT_TAG =~ /^deploy-.*/ && $CI_COMMIT_TAG_MESSAGE == 'test/$ENVIRONMENT_INSTANCE'
+        - if: $CI_COMMIT_REF_PROTECTED == 'true' && $DEPLOY_TARGET == 'test/$ENVIRONMENT_INSTANCE'
+        - if: $CI_COMMIT_REF_PROTECTED == 'true'
+          when: manual
+    environment:
+        name: test/$ENVIRONMENT_INSTANCE
+        url: https://$ENVIRONMENT_DOMAIN
+    allow_failure: true
+
+deploy test:
+    <<: *deploy-test
+    variables:
+        ENVIRONMENT_INSTANCE: 'default'
+        ENVIRONMENT_DOMAIN: 'test.pronouns.page'
+
+deploy test/pink:
+    <<: *deploy-test
+    variables:
+        ENVIRONMENT_INSTANCE: 'pink'
+        ENVIRONMENT_DOMAIN: 'test-pink.pronouns.page'
+
+deploy test/purple:
+    <<: *deploy-test
+    variables:
+        ENVIRONMENT_INSTANCE: 'purple'
+        ENVIRONMENT_DOMAIN: 'test-purple.pronouns.page'
 
 # include:
 #     - template: Security/Dependency-Scanning.gitlab-ci.yml
