@@ -12,13 +12,13 @@ import type { Database } from './db.ts';
 import isHighLoadTime from './overload.js';
 
 import jwt from '~/server/jwt.ts';
-import { getUrlsForAllLocales } from '~/src/domain.ts';
+import { getLocaleUrls } from '~/src/domain.ts';
 
 const s3 = new S3(awsConfig);
 
 const urlBases: Record<string, string> = {};
 
-for (const [locale, url] of Object.entries(getUrlsForAllLocales('_', true))) {
+for (const [locale, url] of Object.entries(getLocaleUrls(process.env.NUXT_PUBLIC_DOMAIN_BASE))) {
     urlBases[locale] = `${url}/card/@`;
 }
 
