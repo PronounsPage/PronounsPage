@@ -223,7 +223,7 @@ import useDialogue from '../composables/useDialogue.ts';
 import forbidden from '../src/forbidden.ts';
 import { sleep } from '../src/helpers.ts';
 
-import { getLocaleForUrl } from '~/src/domain.js';
+import { getLocaleForUrl } from '~/src/domain.ts';
 
 export default {
     props: {

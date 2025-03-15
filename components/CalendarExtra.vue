@@ -2,7 +2,7 @@
 import useConfig from '~/composables/useConfig.ts';
 import type { Day, Year } from '~/src/calendar/helpers.ts';
 import { socialLinks } from '~/src/contact.ts';
-import { getUrlForLocale } from '~/src/domain.js';
+import { getUrlForLocale } from '~/src/domain.ts';
 import { clearUrl, newDate } from '~/src/helpers.ts';
 
 const props = defineProps<{
