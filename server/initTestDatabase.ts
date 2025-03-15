@@ -66,7 +66,7 @@ async function initTestDatabase(): Promise<string> {
         authenticated: true,
     };
 
-    const token = await jwt.sign('_', adminUser, '3650d');
+    const token = await jwt.sign('_', adminUser, '3650d', process.env.NUXT_PUBLIC_DOMAIN_BASE ?? '');
 
     await db.close();
     return token;

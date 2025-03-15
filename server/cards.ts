@@ -66,6 +66,7 @@ const shoot = async (db: Database, mode: 'light' | 'dark'): Promise<void> => {
                     authenticated: true,
                 },
                 '15m',
+                process.env.NUXT_PUBLIC_DOMAIN_BASE ?? '',
             );
 
             pr.source(`${urlBases[locale] + username}?token=${encodeURIComponent(token)}`, ['1024x300'], {
