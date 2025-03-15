@@ -89,7 +89,10 @@ const authMethodsCount = computed(() => {
     if (!user.value || socialConnections.value === null) {
         return null;
     }
-    return Object.keys(socialConnections.value).length + (hasEmail.value ? 1 : 0);
+    return Object.keys(socialConnections.value)
+        .filter((provider) => !socialProviders[provider].deprecated)
+        .length +
+        (hasEmail.value ? 1 : 0);
 });
 
 watch(email, (v) => {
