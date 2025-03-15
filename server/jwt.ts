@@ -21,17 +21,26 @@ class Jwt {
         return new Jwt(privateKey, publicKey);
     }
 
-    async sign(locale: string, payload: JWTPayload, expiresIn = '365d'): Promise<string> {
+    async sign(
+        locale: string,
+        payload: JWTPayload,
+        expiresIn = '365d',
+        domainBase: string | undefined = undefined,
+    ): Promise<string> {
         return await new SignJWT(payload)
             .setProtectedHeader({ alg: 'RS256' })
             .setExpirationTime(expiresIn)
-            .setAudience(getUrlsForAllLocales(locale))
-            .setIssuer(getUrlForLocale(locale))
+            .setAudience(getUrlsForAllLocales(locale, false, domainBase))
+            .setIssuer(getUrlForLocale(locale, domainBase))
             .sign(this.privateKey);
     }
 
-    async validate<PayloadType = JWTPayload>(locale: string, token: string): Promise<PayloadType | undefined> {
-        const urls = getUrlsForAllLocales(locale);
+    async validate<PayloadType = JWTPayload>(
+        locale: string,
+        token: string,
+        domainBase: string | undefined = undefined,
+    ): Promise<PayloadType | undefined> {
+        const urls = getUrlsForAllLocales(locale, false, domainBase);
         try {
             const { payload } = await jwtVerify<PayloadType>(token, this.publicKey, {
                 algorithms: ['RS256'],

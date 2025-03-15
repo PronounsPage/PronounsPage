@@ -27,13 +27,14 @@ import jwt from './jwt.ts';
         process.stdin.on('end', () => resolve(data));
     });
 
+    const domainBase = process.env.NUXT_PUBLIC_DOMAIN_BASE ?? '';
     switch (operation) {
         case 'encrypt':
-            console.log(await jwt.sign('_', JSON.parse(input)));
+            console.log(await jwt.sign('_', JSON.parse(input), '365d', domainBase));
             break;
 
         case 'decrypt':
-            console.log(JSON.stringify(await jwt.validate('_', input), null, 2));
+            console.log(JSON.stringify(await jwt.validate('_', input, domainBase), null, 2));
             break;
 
         default:

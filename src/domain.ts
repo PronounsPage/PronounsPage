@@ -22,13 +22,17 @@ export const getLocaleUrls = (domainBase: string | undefined): Record<string, st
     ]);
 };
 
-export const getUrlForLocale = (locale: string) => {
-    return getLocaleUrls(useRuntimeConfig().public.domainBase)[locale];
+export const getUrlForLocale = (locale: string, domainBase: string | undefined = undefined) => {
+    return getLocaleUrls(domainBase ?? useRuntimeConfig().public.domainBase)[locale];
 };
 
-export const getUrlsForAllLocales = (locale: string, includeUnpublished: boolean = false) => {
+export const getUrlsForAllLocales = (
+    locale: string,
+    includeUnpublished: boolean = false,
+    domainBase: string | undefined = undefined,
+) => {
     const locales = buildLocaleList(locale, includeUnpublished);
-    const urls = getLocaleUrls(useRuntimeConfig().public.domainBase);
+    const urls = getLocaleUrls(domainBase ?? useRuntimeConfig().public.domainBase);
 
     const codes = ['_', ...Object.values(locales).map((localeDescription) => localeDescription.code)];
     return codes.map((code) => urls[code]);
