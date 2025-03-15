@@ -7,11 +7,9 @@
     "scripts": {
         "prepare-dev": "nuxi prepare && pnpm run-file locale/generateSchemas.ts",
         "dev": "nuxi dev",
-        "build": "NODE_OPTIONS=\"--max-old-space-size=5120\" nuxt build",
-        "start": "nuxt start",
-        "export": "nuxt export",
-        "serve": "nuxt serve",
+        "build": "NODE_OPTIONS=\"--max-old-space-size=5120\" nuxi build",
         "run-file": "node --import=./server/ts-node-esm.js --env-file=.env",
+        "typecheck": "nuxi typecheck",
         "lint": "eslint . --fix",
         "test": "vitest"
     },
