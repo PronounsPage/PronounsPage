@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import type { Request } from 'express';
+import { getH3Event } from 'h3-express';
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
@@ -7,6 +8,8 @@ import { handleErrorAsync, sortClearedLinkedText } from '../../src/helpers.ts';
 import type { User } from '../../src/user.ts';
 import { auditLog } from '../audit.ts';
 import type { Database } from '../db.ts';
+
+import { getLocale } from '~/server/data.ts';
 
 interface InclusiveRow {
     id: string;
@@ -25,7 +28,7 @@ interface InclusiveRow {
 
 type InclusiveRowWithAuthor = InclusiveRow & { author: User['username'] };
 
-const approve = async (db: Database, id: string) => {
+const approve = async (db: Database, id: string, locale: string) => {
     const { base_id } = await db.get(SQL`SELECT base_id FROM inclusive WHERE id=${id}`) as Pick<InclusiveRow, 'base_id'>;
     if (base_id) {
         await db.get(SQL`
@@ -39,37 +42,39 @@ const approve = async (db: Database, id: string) => {
         SET approved = 1, base_id = NULL
         WHERE id = ${id}
     `);
-    await invalidateCache('inclusive');
-    await invalidateCache('search', 'inclusive');
+    await invalidateCacheKind('inclusive', locale);
 };
 
 const router = Router();
 
-export const getInclusiveEntries = defineCachedFunction(async (db: Database, isGranted: Request['isGranted']) => {
+export const getInclusiveEntries = defineCachedFunction(async (db: Database, isGranted: Request['isGranted'], locale: string) => {
     return sortClearedLinkedText(await db.all<InclusiveRowWithAuthor>(SQL`
             SELECT i.*, u.username AS author FROM inclusive i
             LEFT JOIN users u ON i.author_id = u.id
-            WHERE i.locale = ${global.config.locale}
+            WHERE i.locale = ${locale}
             AND i.approved >= ${isGranted('inclusive') ? 0 : 1}
             AND i.deleted = 0
         `), 'insteadOf');
 }, {
     name: 'inclusive',
-    getKey: () => 'default',
+    getKey: (db, isGranted, locale) => locale,
     shouldBypassCache: (db, isGranted) => isGranted('inclusive'),
     maxAge: 24 * 60 * 60,
 });
 
 router.get('/inclusive', handleErrorAsync(async (req, res) => {
-    return res.json(await getInclusiveEntries(req.db, req.isGranted));
+    const locale = getLocale(getH3Event(req));
+    return res.json(await getInclusiveEntries(req.db, req.isGranted, locale));
 }));
 
 router.get('/inclusive/search/:term', handleErrorAsync(async (req, res) => {
+    const locale = getLocale(getH3Event(req));
+
     const term = `%${req.params.term}%`;
     return res.json(sortClearedLinkedText(await req.db.all<InclusiveRowWithAuthor>(SQL`
         SELECT i.*, u.username AS author FROM inclusive i
         LEFT JOIN users u ON i.author_id = u.id
-        WHERE i.locale = ${global.config.locale}
+        WHERE i.locale = ${locale}
         AND i.approved >= ${req.isGranted('inclusive') ? 0 : 1}
         AND i.deleted = 0
         AND (i.insteadOf like ${term} OR i.say like ${term})
@@ -82,20 +87,22 @@ router.post('/inclusive/submit', handleErrorAsync(async (req, res) => {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
+    const locale = getLocale(getH3Event(req));
+
     const id = ulid();
     await req.db.get(SQL`
         INSERT INTO inclusive (id, insteadOf, say, because, approved, base_id, locale, author_id, categories, links, clarification)
         VALUES (
             ${id},
             ${req.body.insteadOf.join('|')}, ${req.body.say.join('|')}, ${req.body.because},
-            0, ${req.body.base}, ${global.config.locale}, ${req.user ? req.user.id : null},
+            0, ${req.body.base}, ${locale}, ${req.user ? req.user.id : null},
             ${req.body.categories.join(',')}, ${JSON.stringify(req.body.links)}, ${req.body.clarification || null}
         )
     `);
     await auditLog(req, 'inclusive/submitted', { ...req.body });
 
     if (req.isGranted('inclusive')) {
-        await approve(req.db, id);
+        await approve(req.db, id, locale);
         await auditLog(req, 'inclusive/approved', { id });
     }
 
@@ -115,8 +122,7 @@ router.post('/inclusive/hide/:id', handleErrorAsync(async (req, res) => {
 
     await auditLog(req, 'inclusive/hidden', { id: req.params.id });
 
-    await invalidateCache('inclusive');
-    await invalidateCache('search', 'inclusive');
+    await invalidateCacheKind('inclusive', getLocale(getH3Event(req)));
 
     return res.json('ok');
 }));
@@ -126,7 +132,7 @@ router.post('/inclusive/approve/:id', handleErrorAsync(async (req, res) => {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
-    await approve(req.db, req.params.id);
+    await approve(req.db, req.params.id, getLocale(getH3Event(req)));
 
     await auditLog(req, 'inclusive/approved', { id: req.params.id });
 
@@ -144,8 +150,7 @@ router.post('/inclusive/remove/:id', handleErrorAsync(async (req, res) => {
         WHERE id = ${req.params.id}
     `);
 
-    await invalidateCache('inclusive');
-    await invalidateCache('search', 'inclusive');
+    await invalidateCacheKind('inclusive', getLocale(getH3Event(req)));
 
     await auditLog(req, 'inclusive/removed', { id: req.params.id });
 

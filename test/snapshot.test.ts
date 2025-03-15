@@ -251,7 +251,6 @@ function runTestsForLocale(locale: string, index: number) {
                     ...process.env,
                     PORT: port.toString(),
                     APP_ENV: 'development',
-                    NUXT_PUBLIC_LOCALE: locale,
                     RUN_SNAPSHOT_TESTS: '1',
                 },
                 shell: true,
@@ -271,7 +270,7 @@ function runTestsForLocale(locale: string, index: number) {
             for (let i = 0; i < 30; i++) {
                 try {
                     // Attempt to navigate to the site.
-                    await page.goto(`http://localhost:${port}`, { waitUntil: 'networkidle' });
+                    await page.goto(`http://${locale}.localhost:${port}`, { waitUntil: 'networkidle' });
                     const content = await page.content();
 
                     if (content.includes('Nuxt is loading')) {

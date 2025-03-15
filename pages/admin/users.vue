@@ -6,6 +6,7 @@ import useConfig from '~/composables/useConfig.ts';
 import useDialogue from '~/composables/useDialogue.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 import { longtimeCookieSetting } from '~/src/cookieSettings.ts';
+import { getUrlForLocale } from '~/src/domain.ts';
 
 const { $translator: translator } = useNuxtApp();
 const dialogue = useDialogue();
@@ -132,7 +133,7 @@ const fetchChart = () => {
 
                             <template #row="s">
                                 <td>
-                                    <a :href="`https://pronouns.page/@${s.el.username}`">@{{ s.el.username }}</a>
+                                    <a :href="`${getUrlForLocale('_')}/@${s.el.username}`">@{{ s.el.username }}</a>
                                     <a v-if="$isGranted('*') || $isGranted('impersonate')" href="#" class="badge bg-primary text-white" @click.prevent="impersonate(s.el.email)"><Icon v="user-secret" /></a>
                                     <nuxt-link v-if="$isGranted('*')" :to="`/admin/audit-log/${s.el.username}/${s.el.id}`" class="badge bg-primary text-white">
                                         <Icon v="file-search" />

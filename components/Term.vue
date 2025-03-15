@@ -92,7 +92,7 @@
                         <h4 class="h6 mb-2">
                             <strong>
                                 <a
-                                    :href="`${$locales[version.locale].url}`"
+                                    :href="getUrlForLocale(version.locale)"
                                     target="_blank"
                                     rel="noopener"
                                 >{{ $locales[version.locale].fullName }}</a>:
@@ -116,6 +116,8 @@ import type { Event } from '../src/calendar/helpers.ts';
 import { TermsEntry } from '../src/classes.ts';
 import { buildImageUrl } from '../src/helpers.ts';
 
+import { getUrlForLocale } from '~/src/domain.ts';
+
 export default defineComponent({
     props: {
         term: { required: true, type: TermsEntry },
@@ -137,7 +139,7 @@ export default defineComponent({
             censusKeys: new Set([this.term.key, ...this.term.term].filter((x) => !!x).map((x) => x!.toLowerCase().replace(/ość$/, '_'))),
         };
     },
-    methods: { buildImageUrl },
+    methods: { getUrlForLocale, buildImageUrl },
 });
 </script>
 

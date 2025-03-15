@@ -12,6 +12,7 @@ import type { Config } from '~/locale/config.ts';
 import { birthdateRange, formatDate, parseDate } from '~/src/birthdate.ts';
 import { buildPronounUsage } from '~/src/buildPronoun.ts';
 import { loadCalendar, loadPronounLibrary } from '~/src/data.ts';
+import { getUrlForLocale } from '~/src/domain.ts';
 import { buildList, isValidLink } from '~/src/helpers.ts';
 import { addPronounInjectionKey } from '~/src/injectionKeys.ts';
 import opinions from '~/src/opinions.ts';
@@ -222,7 +223,6 @@ const visibilityIcons = {
     [ProfileVisibility.Internal]: ['user-shield'],
 } as Record<ProfileVisibility, string[]>;
 
-const runtimeConfig = useRuntimeConfig();
 const year = (await loadCalendar()).getCurrentYear();
 
 const { mainPronoun } = useMainPronoun(pronounLibrary, formData, translator);
@@ -282,12 +282,13 @@ const save = async (): Promise<void> => {
 };
 
 const normalisePronoun = (pronoun: string): string | null => {
+    const baseUrl = getUrlForLocale(config.locale);
     try {
         return decodeURIComponent(pronoun
             .toLowerCase()
             .trim()
-            .replace(new RegExp(`^${runtimeConfig.public.baseUrl}`), '')
-            .replace(new RegExp(`^${runtimeConfig.public.baseUrl.replace(/^https?:\/\//, '')}`), '')
+            .replace(new RegExp(`^${baseUrl}`), '')
+            .replace(new RegExp(`^${baseUrl.replace(/^https?:\/\//, '')}`), '')
             .replace(new RegExp('^/'), ''));
     } catch {
         return null;

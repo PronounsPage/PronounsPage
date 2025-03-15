@@ -8,6 +8,8 @@ import type { Database } from '../server/db.ts';
 
 import type { User } from './user.ts';
 
+import { getUrlsForAllLocales } from '~/src/domain.ts';
+
 const runningSnapshotTests = (() => {
     // Server or Node-like environment
     if (typeof process !== 'undefined' && process.env?.RUN_SNAPSHOT_TESTS) {
@@ -535,11 +537,8 @@ export const addSlash = (link: string): string => {
     return link + (['*', '\''].includes(link.substring(link.length - 1)) ? '/' : '');
 };
 
-export const parseUserJwt = async (
-    token: string,
-    publicKey: string,
-    allLocalesUrls: string[],
-): Promise<User | null> => {
+export const parseUserJwt = async (token: string, publicKey: string, locale: string): Promise<User | null> => {
+    const allLocalesUrls = getUrlsForAllLocales(locale);
     try {
         const importedPublicKey = await importSPKI(publicKey, 'RS256');
         const { payload: user } = await jwtVerify<User>(token, importedPublicKey, {

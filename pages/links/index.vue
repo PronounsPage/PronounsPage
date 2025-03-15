@@ -19,7 +19,7 @@ const { data: posts } = useAsyncData(async () => {
     if (!blogShown) {
         return [];
     }
-    return await $fetch('/api/blog');
+    return await $fetch('/api/blog', { query: { locale: config.locale } });
 }, {
     lazy: true,
 });

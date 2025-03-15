@@ -4,6 +4,7 @@ import { clearUrl } from '../src/helpers.ts';
 import { useRoute, useNuxtApp } from '#app';
 import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
+import { getUrlForLocale } from '~/src/domain.ts';
 
 const { $locales: locales, $t, $translator: translator } = useNuxtApp();
 const config = useConfig();
@@ -51,8 +52,8 @@ const options = (config.macrolanguage?.languages || []).map(({ code }) => ({
     key: code,
     name: locales[code]?.name,
     extra: locales[code]?.extra,
-    url: `${locales[code]?.url}${returnPath}`,
-    domain: clearUrl(locales[code]?.url || ''),
+    url: `${getUrlForLocale(code)}${returnPath}`,
+    domain: clearUrl(getUrlForLocale(code)),
 }));
 </script>
 

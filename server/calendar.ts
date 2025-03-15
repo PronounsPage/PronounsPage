@@ -9,12 +9,12 @@ import type { Config } from '../locale/config.ts';
 
 import dbConnection from './db.ts';
 
-import { loadSuml } from '~/server/loader.ts';
+import localeDescriptions from '~/locale/locales.ts';
+import { loadConfig } from '~/server/data.ts';
 import { buildCalendar } from '~/src/calendar/calendar.ts';
+import { getLocaleUrls } from '~/src/domain.ts';
 
 const __dirname = new URL('.', import.meta.url).pathname;
-
-const config = loadSuml('config') as Config;
 
 const force = process.argv[2] === '-f' || process.argv[2] === '--force';
 
@@ -26,7 +26,7 @@ const shoot = async (url: string, filename: string): Promise<void> => {
             headless: 'new',
         },
     });
-    pr.source(process.env.NUXT_PUBLIC_BASE_URL + url, ['1500x300']);
+    pr.source(url, ['1500x300']);
     for (const buffer of await pr.run()) {
         fs.mkdirSync(path.dirname(filename), { recursive: true });
         console.log(filename);
@@ -34,7 +34,7 @@ const shoot = async (url: string, filename: string): Promise<void> => {
     }
 };
 
-const dumpNameDays = async (): Promise<void> => {
+const dumpNameDays = async (config: Config): Promise<void> => {
     if (!config.names || !config.names.enabled || !config.names.namedays) {
         return;
     }
@@ -50,10 +50,10 @@ const dumpNameDays = async (): Promise<void> => {
     for (const { name, namedays } of names) {
         output[name] = namedays.split('|');
     }
-    fs.writeFileSync(`${__dirname}/../locale/${process.env.NUXT_PUBLIC_LOCALE}/names/namedays.json`, JSON.stringify(output));
+    fs.writeFileSync(`${__dirname}/../locale/${config.locale}/names/namedays.json`, JSON.stringify(output));
 };
 
-(async (): Promise<void> => {
+const run = async (config: Config, baseUrl: string): Promise<void> => {
     if (!config.calendar?.enabled) {
         return;
     }
@@ -69,7 +69,7 @@ const dumpNameDays = async (): Promise<void> => {
     for (const day of Object.keys(current)) {
         const year = day.substring(0, 4);
         if (current[day] !== prev[day] || !fs.existsSync(`${dir}/${day}.png`) || force) {
-            await shoot(`/${config.calendar.route}/${day}?layout=basic`, `${dir}/${day}.png`);
+            await shoot(`${baseUrl}/${config.calendar.route}/${day}?layout=basic`, `${dir}/${day}.png`);
             changedYears.add(year);
         }
         if (!fs.existsSync(`${dir}/${year}-overview.png`) || !fs.existsSync(`${dir}/${year}-labels.png`) || force) {
@@ -78,11 +78,25 @@ const dumpNameDays = async (): Promise<void> => {
     }
 
     for (const year of changedYears) {
-        await shoot(`/${config.calendar.route}/${year}?layout=basic`, `${dir}/${year}-overview.png`);
-        await shoot(`/${config.calendar.route}/${year}?layout=basic&labels=true`, `${dir}/${year}-labels.png`);
+        await shoot(
+            `${baseUrl}/${config.calendar.route}/${year}?layout=basic`,
+            `${dir}/${year}-overview.png`,
+        );
+        await shoot(
+            `${baseUrl}/${config.calendar.route}/${year}?layout=basic&labels=true`,
+            `${dir}/${year}-labels.png`,
+        );
     }
 
     fs.writeFileSync(prevPath, JSON.stringify(current, null, 4));
 
-    await dumpNameDays();
+    await dumpNameDays(config);
+};
+
+(async () => {
+    const localeUrls = getLocaleUrls(process.env.NUXT_PUBLIC_DOMAIN_BASE);
+    for (const localeDescription of localeDescriptions) {
+        const config = await loadConfig(localeDescription.code);
+        await run(config, localeUrls[config.locale]);
+    }
 })();

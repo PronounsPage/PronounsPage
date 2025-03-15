@@ -3,10 +3,10 @@ import { promises as dnsPromises } from 'dns';
 
 import { Router } from 'express';
 import type { NextFunction, Request, Response } from 'express';
+import { getH3Event } from 'h3-express';
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
-import type { Config } from '../../locale/config.ts';
 import buildLocaleList from '../../src/buildLocaleList.ts';
 import { longtimeCookieSetting } from '../../src/cookieSettings.ts';
 import {
@@ -27,7 +27,6 @@ import type { Database } from '../db.ts';
 import { env } from '../env.ts';
 import copyImage from '../imageCopy.ts';
 import jwt from '../jwt.ts';
-import { loadSuml } from '../loader.ts';
 import mailer from '../mailer.ts';
 import {
     config as socialLoginConfig,
@@ -38,7 +37,8 @@ import type { SocialProfilePayload } from '../social.ts';
 
 import { addMfaInfo } from './mfa.ts';
 
-const config = loadSuml('config') as Config;
+import { getLocale, loadConfig, loadTranslator } from '~/server/data.ts';
+import type { Translator } from '~/src/translator.ts';
 
 export interface UserRow {
     id: string;
@@ -255,6 +255,7 @@ const fetchOrCreateUser = async (
 
 export const issueAuthentication = async (
     db: Database,
+    locale: string,
     user: Pick<UserRow, 'email'>,
     fetch = true,
     guardMfa = false,
@@ -283,7 +284,7 @@ export const issueAuthentication = async (
         };
     }
 
-    return await jwt.sign(userAuthentication satisfies User);
+    return await jwt.sign(locale, userAuthentication satisfies User);
 };
 
 const validateHasMxRecords = async (domain: string): Promise<boolean> => {
@@ -341,6 +342,7 @@ export const deduplicateEmailPreset = async (
     db: Database,
     email: string,
     template: string,
+    translator: Translator,
     params = {},
     ttl = 5 * 60,
 ) => {
@@ -348,7 +350,7 @@ export const deduplicateEmailPreset = async (
         db,
         email,
         async () => {
-            mailer(email, template, params);
+            mailer(email, template, translator, params);
         },
         async () => {
         },
@@ -388,9 +390,10 @@ const reloadUser = async (req: Request, res: Response, next: NextFunction) => {
         req.user.bannedReason !== dbUserWithMfa.bannedReason ||
         req.user.mfa !== dbUserWithMfa.mfa
     ) {
-        const token = await issueAuthentication(req.db, dbUserWithMfa, false);
+        const locale = getLocale(getH3Event(req));
+        const token = await issueAuthentication(req.db, locale, dbUserWithMfa, false);
         res.cookie('token', token, longtimeCookieSetting);
-        req.rawUser = await jwt.validate<User>(token);
+        req.rawUser = await jwt.validate<User>(locale, token);
         req.user = req.rawUser!;
     }
     next();
@@ -450,11 +453,12 @@ export const loadCurrentUser = async (req: Request, res: Response) => {
 
     delete dbUser.timesheets;
 
-    const token = await issueAuthentication(req.db, dbUser, false);
+    const locale = getLocale(getH3Event(req));
+    const token = await issueAuthentication(req.db, locale, dbUser, false);
     if (req.query.no_cookie === undefined) {
         res.cookie('token', token, longtimeCookieSetting);
     }
-    req.rawUser = await jwt.validate<User>(token);
+    req.rawUser = await jwt.validate<User>(locale, token);
     req.user = req.rawUser!;
 
     return res.json({ ...req.user, token });
@@ -471,6 +475,8 @@ router.post('/user/init', handleErrorAsync(async (req, res) => {
     if (!await validateCaptcha(req.body.captchaToken)) {
         return res.json({ error: 'captcha.invalid' });
     }
+
+    const locale = getLocale(getH3Event(req));
 
     let user: UserRow | undefined = undefined;
     let usernameOrEmail = req.body.usernameOrEmail;
@@ -527,7 +533,7 @@ router.post('/user/init', handleErrorAsync(async (req, res) => {
             async () => {
                 codeKey = await saveAuthenticator(req.db, 'email', user!, payload, 15);
 
-                mailer(payload.email, 'confirmCode', { code: payload.code });
+                await mailer(payload.email, 'confirmCode', await loadTranslator(locale), { code: payload.code });
 
                 await auditLog({ user }, 'auth/requested_email_code', { email: payload.email });
             },
@@ -541,6 +547,7 @@ router.post('/user/init', handleErrorAsync(async (req, res) => {
 
     return res.json({
         token: await jwt.sign(
+            getLocale(getH3Event(req)),
             {
                 ...payload,
                 email: isEmail ? payload.email : null,
@@ -585,7 +592,7 @@ router.post('/user/validate', handleErrorAsync(async (req, res) => {
 
     await auditLog(req, 'auth/validate_code_valid');
 
-    return res.json({ token: await issueAuthentication(req.db, req.rawUser, true, true) });
+    return res.json({ token: await issueAuthentication(req.db, getLocale(getH3Event(req)), req.rawUser, true, true) });
 }));
 
 router.post('/user/change-username', handleErrorAsync(async (req, res) => {
@@ -612,7 +619,7 @@ router.post('/user/change-username', handleErrorAsync(async (req, res) => {
 
     await auditLog(req, 'auth/changed_username', { newUsername });
 
-    return res.json({ token: await issueAuthentication(req.db, req.user) });
+    return res.json({ token: await issueAuthentication(req.db, getLocale(getH3Event(req)), req.user) });
 }));
 
 router.post('/user/change-email', handleErrorAsync(async (req, res) => {
@@ -630,6 +637,8 @@ router.post('/user/change-email', handleErrorAsync(async (req, res) => {
         return res.json({ error: 'user.account.changeEmail.taken' });
     }
 
+    const locale = getLocale(getH3Event(req));
+
     if (!req.body.authId) {
         if (!await validateCaptcha(req.body.captchaToken)) {
             return res.json({ error: 'captcha.invalid' });
@@ -643,7 +652,7 @@ router.post('/user/change-email', handleErrorAsync(async (req, res) => {
 
         const authId = await saveAuthenticator(req.db, 'changeEmail', req.user, payload, 15);
 
-        mailer(payload.to, 'confirmCode', { code: payload.code });
+        await mailer(payload.to, 'confirmCode', await loadTranslator(locale), { code: payload.code });
 
         await auditLog(req, 'auth/change_email_requested', {
             from: req.user.email,
@@ -672,7 +681,7 @@ router.post('/user/change-email', handleErrorAsync(async (req, res) => {
         to: authenticator.payload.to,
     });
 
-    return res.json({ token: await issueAuthentication(req.db, req.user) });
+    return res.json({ token: await issueAuthentication(req.db, getLocale(getH3Event(req)), req.user) });
 }));
 
 router.post('/user/delete', handleErrorAsync(async (req, res) => {
@@ -748,6 +757,9 @@ router.get('/user/social/:provider', handleErrorAsync(async (req, res) => {
         return res.status(400).json({ error: 'Something went wrong… Please try again.' });
     }
 
+    const locale = getLocale(getH3Event(req));
+    const config = await loadConfig(locale);
+
     const auth = await req.db.get<AuthenticatorRow>(SQL`
         SELECT * FROM authenticators
         WHERE type = ${req.params.provider}
@@ -767,7 +779,7 @@ router.get('/user/social/:provider', handleErrorAsync(async (req, res) => {
         name: payload.name,
     }, req.params.provider);
 
-    const token = await issueAuthentication(req.db, dbUser, false, true);
+    const token = await issueAuthentication(req.db, locale, dbUser, false, true);
 
     // invalidate older authenticators of the same type
     await invalidateAuthenticatorsOfType(req.db, dbUser.id, req.params.provider);
@@ -795,6 +807,8 @@ router.get('/user/social/:provider', handleErrorAsync(async (req, res) => {
 
 // happens on locale
 router.get('/user/social-redirect-callback/:token', handleErrorAsync(async (req, res) => {
+    const locale = getLocale(getH3Event(req));
+    const config = await loadConfig(locale);
     res.cookie('token', req.params.token, longtimeCookieSetting).redirect(`/${config.user.route}`);
 }));
 
@@ -874,6 +888,8 @@ router.post('/user/set-avatar', handleErrorAsync(async (req, res) => {
         return res.status(400).json({ error: 'Invalid avatar source' });
     }
 
+    const locale = getLocale(getH3Event(req));
+
     await req.db.get(SQL`
         UPDATE users
         SET avatarSource = ${source}
@@ -882,11 +898,11 @@ router.post('/user/set-avatar', handleErrorAsync(async (req, res) => {
 
     await resetCards(req.db, req.user.id);
 
-    await invalidateCache('banner', `@${req.user.username}`);
+    await invalidateCache('banner', `${locale}:@${req.user.username}`);
 
     await auditLog(req, 'auth/changed_avatar', { source: req.body.source });
 
-    return res.json({ token: await issueAuthentication(req.db, req.user) });
+    return res.json({ token: await issueAuthentication(req.db, locale, req.user) });
 }));
 
 router.get('/user/init-universal/:token', handleErrorAsync(async (req, res) => {
@@ -923,7 +939,7 @@ router.get('/admin/impersonate/:email', handleErrorAsync(async (req, res) => {
 
     await auditLog(req, 'auth/impersonated', { email });
 
-    return res.json({ token: await issueAuthentication(req.db, { email }) });
+    return res.json({ token: await issueAuthentication(req.db, getLocale(getH3Event(req)), { email }) });
 }));
 
 const saveAuthenticatorSocialLookup = async (db: Database, authenticator: Pick<Authenticator, 'userId' | 'type' | 'payload'>) => {
@@ -967,7 +983,7 @@ router.post('/user/set-social-lookup', handleErrorAsync(async (req, res) => {
         await auditLog(req, 'auth/disabled_social_lookup');
     }
 
-    return res.json({ token: await issueAuthentication(req.db, req.user) });
+    return res.json({ token: await issueAuthentication(req.db, getLocale(getH3Event(req)), req.user) });
 }));
 
 router.get('/user/social-lookup/:provider/:identifier', handleErrorAsync(async (req, res) => {
