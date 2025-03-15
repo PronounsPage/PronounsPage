@@ -8,13 +8,15 @@ import { Router } from 'express';
 import { handleErrorAsync } from '../../src/helpers.ts';
 import type { Database } from '../db.ts';
 
+import { getUrlForLocale } from '~/src/domain.ts';
+
 const normalizeDomainName = (domain: string): string => {
     const url = new URL(`https://${domain.replace(/^https?:\/\//, '')}`);
     assert(url.port === '');
     return url.hostname;
 };
 
-const baseUrl = process.env.NUXT_PUBLIC_BASE_URL || process.env.NUXT_PUBLIC_HOME_URL || 'https://pronouns.page';
+const baseUrl = getUrlForLocale('_');
 
 const config = {
     mastodon: {
@@ -47,7 +49,7 @@ const mastodonGetOAuthKeys = async (db: Database, instance: string) => {
             client_name: 'pronouns.page',
             redirect_uris: config.mastodon.redirect_uri,
             scopes: config.mastodon.scopes.join(' '),
-            website: process.env.NUXT_PUBLIC_HOME_URL!,
+            website: getUrlForLocale('_'),
         }).toString(),
         headers: {
             'Content-Type': 'application/x-www-form-urlencoded',

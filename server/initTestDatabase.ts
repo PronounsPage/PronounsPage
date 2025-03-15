@@ -1,8 +1,9 @@
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
+import './dotenv.ts';
+
 import dbConnection from './db.ts';
-import dotenv from './dotenv.ts';
 import { env } from './env.ts';
 import jwt from './jwt.ts';
 
@@ -18,21 +19,6 @@ const __dirname = new URL('.', import.meta.url).pathname;
 
 if (env !== 'development') {
     throw new Error('This script should only be run in development mode');
-}
-
-/**
- * Sets up environment variables.
- */
-function setupEnv(): void {
-    dotenv();
-
-    // Replace port 3000 in BASE_URL and ALL_LOCALES_URLS with port from PORT
-    if (process.env.PORT) {
-        process.env.BASE_URL =
-            process.env.BASE_URL?.replace(/:3000\b/g, `:${process.env.PORT}`);
-        process.env.ALL_LOCALES_URLS =
-            process.env.ALL_LOCALES_URLS?.replaceAll(/:3000\b/g, `:${process.env.PORT}`);
-    }
 }
 
 /**
@@ -80,13 +66,12 @@ async function initTestDatabase(): Promise<string> {
         authenticated: true,
     };
 
-    const token = await jwt.sign(adminUser, '3650d');
+    const token = await jwt.sign('_', adminUser, '3650d');
 
     await db.close();
     return token;
 }
 
-setupEnv();
 await migrate();
 const token = await initTestDatabase();
 

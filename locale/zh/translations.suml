@@ -627,7 +627,7 @@ profile:
             success: '成功還原備份，此頁面即將重新載入。'
         error:
             signature: '由於檔案的簽署無效，我們無法核對此備份是否正確。'
-    lastUpdate: '卡片最近更新日期'
+    lastUpdate: '更新日期'
 
 share: '分享'
 

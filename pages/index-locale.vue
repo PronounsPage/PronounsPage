@@ -46,7 +46,7 @@ const { data: latestPosts } = useAsyncData('latest-posts', async () => {
     if (!config.blog) {
         return [];
     }
-    return (await $fetch('/api/blog')).slice(0, 9);
+    return (await $fetch('/api/blog', { query: { locale: config.locale } })).slice(0, 9);
 }, {
     lazy: true,
 });
@@ -54,7 +54,7 @@ const { data: featuredPosts } = useAsyncData('featured-posts', async () => {
     if (!config.blog?.shortcuts) {
         return [];
     }
-    return $fetch('/api/blog', { query: { shortcuts: null } });
+    return $fetch('/api/blog', { query: { locale: config.locale, shortcuts: null } });
 }, {
     lazy: true,
 });

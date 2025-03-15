@@ -52,7 +52,7 @@ export default defineNuxtPlugin(async (nuxtApp) => {
         const tokens = (window.localStorage.getItem('account-tokens') || fallback || '').split('|').filter((x) => !!x);
         const accounts: Record<string, Account> = {};
         for (const token of tokens) {
-            const account = await parseUserJwt(token, runtimeConfig.public.publicKey, runtimeConfig.public.allLocalesUrls);
+            const account = await parseUserJwt(token, runtimeConfig.public.publicKey, config.locale);
             if (account !== null && account.username && account.authenticated) {
                 accounts[account.username] = { token, account };
             }

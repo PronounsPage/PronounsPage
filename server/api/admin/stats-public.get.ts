@@ -1,4 +1,5 @@
 import { fetchStats } from '~/server/admin.ts';
+import { getLocale } from '~/server/data.ts';
 
 interface PublicStats {
     calculatedAt: number;
@@ -17,7 +18,8 @@ interface PublicLocaleStats {
     responseTime?: number;
 }
 
-export default defineEventHandler(async () => {
+export default defineEventHandler(async (event) => {
+    const requestedLocale = getLocale(event);
     const db = useDatabase();
     const statsAll = await fetchStats(db);
     if (statsAll === null) {
@@ -41,7 +43,7 @@ export default defineEventHandler(async () => {
 
     for (const [locale, localeStats] of Object.entries(statsAll.locales)) {
         stats.overall.cards += localeStats.users;
-        if (locale === global.config.locale) {
+        if (locale === requestedLocale) {
             stats.current = {
                 cards: localeStats.users,
             };
@@ -50,14 +52,14 @@ export default defineEventHandler(async () => {
             stats.overall.pageViews += localeStats.plausible.pageviews;
             stats.overall.visitors += localeStats.plausible.visitors;
             stats.overall.online += localeStats.plausible.realTimeVisitors;
-            if (locale === global.config.locale) {
+            if (locale === requestedLocale) {
                 stats.current.pageViews = localeStats.plausible.pageviews;
                 stats.current.visitors = localeStats.plausible.visitors;
                 stats.current.online = localeStats.plausible.realTimeVisitors;
                 stats.current.visitDuration = localeStats.plausible.visit_duration;
             }
         }
-        if (localeStats.heartbeat && locale === global.config.locale) {
+        if (localeStats.heartbeat && locale === requestedLocale) {
             stats.current.uptime = localeStats.heartbeat.uptime;
             stats.current.responseTime = localeStats.heartbeat.avgResponseTime;
         }

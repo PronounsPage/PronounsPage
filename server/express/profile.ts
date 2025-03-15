@@ -44,6 +44,9 @@ import { downgradeToV1, upgradeToV2 } from '../profileV2.ts';
 
 import type { AuthenticatorRow, UserRow } from './user.ts';
 
+import type { Config } from '~/locale/config.ts';
+import { getLocale, loadConfig } from '~/server/data.ts';
+
 interface LinkRow {
     url: string | null;
     expiresAt: number | null;
@@ -282,6 +285,7 @@ export class ProfileOptions {
 
 const fetchProfiles = async (
     db: Database,
+    locale: string,
     username: string,
     self: boolean,
     optsArg: ProfileOptions | undefined = undefined,
@@ -358,7 +362,7 @@ const fetchProfiles = async (
             credentialsName: propv('credentials', () => profile.credentialsName),
             card: propv('card_image', () => profile.card),
             cardDark: propv('card_image', () => profile.cardDark),
-            circle: await propv('circle', () => fetchCircles(db, profile.id, user.id)),
+            circle: await propv('circle', () => fetchCircles(db, locale, profile.id, user.id)),
             sensitive: propv('sensitive', () => JSON.parse(profile.sensitive)),
             markdown: propv('markdown', () => !!profile.markdown),
             events: propv('sensitive', () => JSON.parse(profile.events || '[]')),
@@ -378,10 +382,11 @@ const fetchProfiles = async (
 
 export const profilesSnapshot = async (
     db: Database,
+    locale: string,
     username: string,
     opts: ProfileOptions | undefined = undefined,
 ): Promise<string> => {
-    return JSON.stringify(await fetchProfiles(db, username, true, opts), null, 4);
+    return JSON.stringify(await fetchProfiles(db, locale, username, true, opts), null, 4);
 };
 
 const susRegexes = fs.readFileSync(`${rootDir}/moderation/sus.txt`).toString('utf-8')
@@ -438,19 +443,24 @@ const usernamesToIds = async (db: Database, usernames: string[]): Promise<Record
     return idMap;
 };
 
-const selectBestLocale = (availableLocales: string[]): string => {
+const selectBestLocale = (locale: string, availableLocales: string[]): string => {
     if (availableLocales.length === 1) {
         return availableLocales[0];
     }
 
-    if (availableLocales.includes(global.config.locale)) {
-        return global.config.locale;
+    if (availableLocales.includes(locale)) {
+        return locale;
     }
 
     return '_';
 };
 
-const fetchCircles = async (db: Database, profileId: string, userId: string): Promise<RelatedPerson[]> => {
+const fetchCircles = async (
+    db: Database,
+    locale: string,
+    profileId: string,
+    userId: string,
+): Promise<RelatedPerson[]> => {
     type QueryResult = Pick<UserRow, 'id' | 'username' | 'avatarSource' | 'email'> & Pick<ProfileRow, 'locale'> & Pick<UserConnectionRow, 'relationship'>;
     const connections = await db.all<QueryResult>(SQL`
         SELECT u.id, u.username, u.avatarSource, u.email, p.locale, c.relationship
@@ -481,13 +491,13 @@ const fetchCircles = async (db: Database, profileId: string, userId: string): Pr
 
     return Object.values(circle).map((relatedPerson) => ({
         ...relatedPerson,
-        locale: selectBestLocale(relatedPerson.locale),
+        locale: selectBestLocale(locale, relatedPerson.locale),
     }));
 };
 
 const router = Router();
 
-const fetchProfilesRoute = async (req: Request, res: Response, user: any): Promise<Response> => {
+const fetchProfilesRoute = async (req: Request, res: Response, locale: string, user: any): Promise<Response> => {
     const isSelf = !!req.user && req.user.username === req.params.username;
     const isAdmin = req.isGranted('users') || req.isGranted('community');
     const opts = new ProfileOptions(req.query, req.locales);
@@ -504,7 +514,8 @@ const fetchProfilesRoute = async (req: Request, res: Response, user: any): Promi
 
     user.bannedTerms = user.bannedTerms ? user.bannedTerms.split(',') : [];
 
-    const profiles: Record<string, Partial<Profile | ProfileV1>> = await fetchProfiles(req.db, user.username, isSelf, opts);
+    const profiles: Record<string, Partial<Profile | ProfileV1>> =
+        await fetchProfiles(req.db, locale, user.username, isSelf, opts);
     if (req.query.version !== '2') {
         for (const [locale, profile] of Object.entries(profiles)) {
             profiles[locale] = downgradeToV1(profile as Partial<Profile>);
@@ -522,6 +533,8 @@ const fetchProfilesRoute = async (req: Request, res: Response, user: any): Promi
 };
 
 router.get('/profile/get/:username', handleErrorAsync(async (req, res) => {
+    const locale = getLocale(getH3Event(req));
+
     const user = await req.db.get(SQL`
         SELECT
             users.id,
@@ -536,10 +549,12 @@ router.get('/profile/get/:username', handleErrorAsync(async (req, res) => {
         WHERE users.usernameNorm = ${normalise(req.params.username)}
     `);
 
-    return await fetchProfilesRoute(req, res, user);
+    return await fetchProfilesRoute(req, res, locale, user);
 }));
 
 router.get('/profile/get-id/:id', handleErrorAsync(async (req, res) => {
+    const locale = getLocale(getH3Event(req));
+
     const user = await req.db.get(SQL`
         SELECT
             users.id,
@@ -554,7 +569,7 @@ router.get('/profile/get-id/:id', handleErrorAsync(async (req, res) => {
         WHERE users.id = ${req.params.id}
     `);
 
-    return await fetchProfilesRoute(req, res, user);
+    return await fetchProfilesRoute(req, res, locale, user);
 }));
 
 router.get('/profile/versions/:username', handleErrorAsync(async (req, res) => {
@@ -598,7 +613,7 @@ router.get('/profile/my-circle-mentions', handleErrorAsync(async (req, res) => {
     return res.json(await findCircleMentions(req.db, req.user.id));
 }));
 
-const cleanupBirthday = (bd: string | null): string | null => {
+const cleanupBirthday = (config: Config, bd: string | null): string | null => {
     if (!bd) {
         return null;
     }
@@ -608,7 +623,7 @@ const cleanupBirthday = (bd: string | null): string | null => {
     }
 
     const date = new Date(parseInt(match[1]), parseInt(match[2]) - 1, parseInt(match[3]));
-    if (date < birthdateRange(global.config).min || date > birthdateRange(global.config).max) {
+    if (date < birthdateRange(config).min || date > birthdateRange(config).max) {
         return null;
     }
 
@@ -715,6 +730,9 @@ router.post('/profile/save', handleErrorAsync(async (req, res) => {
         return res.status(401).json({ error: 'Payload username does not match the token' });
     }
 
+    const locale = getLocale(getH3Event(req));
+    const config = await loadConfig(locale);
+
     if (!Array.isArray(req.body.names)) {
         // service worker cache sends v1 requests
         req.body = upgradeToV2(req.body);
@@ -744,7 +762,7 @@ router.post('/profile/save', handleErrorAsync(async (req, res) => {
     }
 
     const opinions = cleanupOpinions(profile.opinions);
-    const nameMaxLength = global.config.profile.editorEnabled && global.config.profile.longNames ? 256 : 32;
+    const nameMaxLength = config.profile.editorEnabled && config.profile.longNames ? 256 : 32;
     const names = profile.names.map((p) => {
         return { ...p, value: p.value.substring(0, nameMaxLength) };
     });
@@ -752,7 +770,7 @@ router.post('/profile/save', handleErrorAsync(async (req, res) => {
         return { ...p, value: p.value.substring(0, 192) };
     });
     const description = profile.description.substring(0, 1024);
-    const birthday = cleanupBirthday(profile.birthday || null);
+    const birthday = cleanupBirthday(config, profile.birthday || null);
     const links = profile.links.filter((x) => !!x && isValidLink(x));
     const customFlags = profile.customFlags.filter((x) => x.name && (!x.link || isValidLink(x.link))).map((x) => {
         return {
@@ -785,7 +803,7 @@ router.post('/profile/save', handleErrorAsync(async (req, res) => {
             (x.comment || '').length <= 128;
     });
 
-    const profileId = await saveProfile(req, global.config.locale, {
+    const profileId = await saveProfile(req, config.locale, {
         opinions,
         names,
         pronouns,
@@ -876,7 +894,7 @@ router.post('/profile/save', handleErrorAsync(async (req, res) => {
 
     if ((profile.propagate || []).includes('birthday')) {
         await req.db.get(SQL`UPDATE profiles
-            SET birthday = ${cleanupBirthday(profile.birthday || null)}
+            SET birthday = ${cleanupBirthday(config, profile.birthday || null)}
             WHERE userId = ${req.user.id};
         `);
     }
@@ -918,21 +936,21 @@ router.post('/profile/save', handleErrorAsync(async (req, res) => {
     if (sus.length && !await hasAutomatedReports(req.db, req.user.id)) {
         await req.db.get(SQL`
             INSERT INTO reports (id, userId, reporterId, isAutomatic, comment, isHandled, snapshot)
-            VALUES (${ulid()}, ${req.user.id}, null, 1, ${sus.join(', ')}, 0, ${await profilesSnapshot(req.db, normalise(req.user.username), new ProfileOptions({}))});
+            VALUES (${ulid()}, ${req.user.id}, null, 1, ${sus.join(', ')}, 0, ${await profilesSnapshot(req.db, locale, normalise(req.user.username), new ProfileOptions({}))});
         `);
         await auditLog(req, 'profile/triggered_report', { ...req.body });
     }
 
     if (profile.teamName) {
-        await invalidateCache('admin-list');
-        await invalidateCache('admin-footer');
+        await invalidateCache('admin-list', locale);
+        await invalidateCache('admin-footer', locale);
     }
 
     await req.db.get(SQL`UPDATE users SET inactiveWarning = null WHERE id = ${req.user.id}`);
 
-    await auditLog(req, 'profile/updated', { ...req.body, locale: global.config.locale });
+    await auditLog(req, 'profile/updated', { ...req.body, locale });
 
-    return res.json(await fetchProfiles(req.db, req.user.username, true));
+    return res.json(await fetchProfiles(req.db, locale, req.user.username, true));
 }));
 
 router.post('/profile/delete/:locale', handleErrorAsync(async (req, res) => {
@@ -944,7 +962,7 @@ router.post('/profile/delete/:locale', handleErrorAsync(async (req, res) => {
 
     await auditLog(req, 'profile/deleted', { locale: req.params.locale });
 
-    return res.json(await fetchProfiles(req.db, req.user.username, true));
+    return res.json(await fetchProfiles(req.db, req.params.locale, req.user.username, true));
 }));
 
 router.post('/profile/report/:username', handleErrorAsync(async (req, res) => {
@@ -956,9 +974,11 @@ router.post('/profile/report/:username', handleErrorAsync(async (req, res) => {
         return res.status(400).json({ error: 'Missing comment' });
     }
 
+    const locale = getLocale(getH3Event(req));
+
     await req.db.get(SQL`
         INSERT INTO reports (id, userId, reporterId, isAutomatic, comment, isHandled, snapshot)
-        VALUES (${ulid()}, ${user.id}, ${req.user!.id}, 0, ${req.body.comment}, 0, ${await profilesSnapshot(req.db, normalise(req.params.username))});
+        VALUES (${ulid()}, ${user.id}, ${req.user!.id}, 0, ${req.body.comment}, 0, ${await profilesSnapshot(req.db, locale, normalise(req.params.username))});
     `);
 
     await auditLog(req, 'mod/reported', {
@@ -974,17 +994,19 @@ router.post('/profile/request-card', handleErrorAsync(async (req, res) => {
         return res.status(400).json({ error: 'Missing user' });
     }
 
+    const locale = getLocale(getH3Event(req));
+
     if (req.query.dark === '1') {
         await req.db.get(SQL`
             UPDATE profiles
             SET cardDark = ''
-            WHERE userId=${req.user.id} AND locale=${global.config.locale} AND cardDark IS NULL
+            WHERE userId=${req.user.id} AND locale=${locale} AND cardDark IS NULL
         `);
     } else {
         await req.db.get(SQL`
             UPDATE profiles
             SET card = ''
-            WHERE userId=${req.user.id} AND locale=${global.config.locale} AND card IS NULL
+            WHERE userId=${req.user.id} AND locale=${locale} AND card IS NULL
         `);
     }
 
@@ -998,10 +1020,12 @@ router.get('/profile/has-card', handleErrorAsync(async (req, res) => {
         return res.status(400).json({ error: 'Missing user' });
     }
 
+    const locale = getLocale(getH3Event(req));
+
     const card = await req.db.get(SQL`
         SELECT card, cardDark
         FROM profiles
-        WHERE userId=${req.user.id} AND locale=${global.config.locale}
+        WHERE userId=${req.user.id} AND locale=${locale}
     `);
 
     return res.json(card);

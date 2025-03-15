@@ -1,23 +1,21 @@
 import { createCanvas, loadImage, registerFont } from 'canvas';
 import { Router } from 'express';
 import type { Request } from 'express';
+import { getH3Event } from 'h3-express';
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
-import type { Translations } from '../../locale/translations.ts';
 import { clearKey, handleErrorAsync } from '../../src/helpers.ts';
 import type { User } from '../../src/user.ts';
 import { auditLog } from '../audit.ts';
 import type { Database } from '../db.ts';
-import { loadSuml } from '../loader.ts';
 import { registerLocaleFont } from '../localeFont.ts';
 
 import type { SourceRow } from './sources.ts';
 import type { UserRow } from './user.ts';
 
+import { getLocale, loadConfig, loadTranslator } from '~/server/data.ts';
 import { availableGenders, iconUnicodesByGender, longIdentifierByGender } from '~/src/nouns.ts';
-
-const translations = loadSuml('translations') as Translations;
 
 interface NounRow {
     id: string;
@@ -40,7 +38,7 @@ interface NounRow {
 
 type NounRowWithAuthor = NounRow & { author: User['username'] };
 
-const approve = async (db: Database, id: string) => {
+const approve = async (db: Database, id: string, locale: string) => {
     const { base_id } = (await db.get<Pick<NounRow, 'base_id'>>(SQL`SELECT base_id FROM nouns WHERE id=${id}`))!;
     if (base_id) {
         await db.get(SQL`
@@ -54,11 +52,10 @@ const approve = async (db: Database, id: string) => {
         SET approved = 1, base_id = NULL
         WHERE id = ${id}
     `);
-    await invalidateCache('nouns');
-    await invalidateCache('search', 'noun');
+    await invalidateCacheKind('nouns', locale);
 };
 
-const addVersions = async (db: Database, isGranted: Request['isGranted'], nouns: NounRowWithAuthor[]) => {
+const addVersions = async (db: Database, isGranted: Request['isGranted'], locale: string, nouns: NounRowWithAuthor[]) => {
     const keys = new Set();
     nouns.filter((s) => !!s && s.sources)
         .forEach((s) => s.sources!.split(',').forEach((k) => keys.add(`'${clearKey(k.split('#')[0])}'`)));
@@ -66,7 +63,7 @@ const addVersions = async (db: Database, isGranted: Request['isGranted'], nouns:
     const sources = await db.all<SourceRow & Pick<UserRow, 'username'>>(SQL`
         SELECT s.*, u.username AS submitter FROM sources s
         LEFT JOIN users u ON s.submitter_id = u.id
-        WHERE s.locale == ${global.config.locale}
+        WHERE s.locale == ${locale}
         AND s.deleted = 0
         AND s.approved >= ${isGranted('sources') ? 0 : 1}
         AND s.key IN (`.append([...keys].join(',')).append(SQL`)
@@ -104,32 +101,35 @@ const selectFragment = (sourcesMap: Record<string, SourceRow>, keyAndFragment: s
 
 const router = Router();
 
-export const getNounEntries = defineCachedFunction(async (db: Database, isGranted: Request['isGranted']) => {
-    return await addVersions(db, isGranted, await db.all<NounRowWithAuthor>(SQL`
+export const getNounEntries = defineCachedFunction(async (db: Database, isGranted: Request['isGranted'], locale: string) => {
+    return await addVersions(db, isGranted, locale, await db.all<NounRowWithAuthor>(SQL`
             SELECT n.*, u.username AS author FROM nouns n
             LEFT JOIN users u ON n.author_id = u.id
-            WHERE n.locale = ${global.config.locale}
+            WHERE n.locale = ${locale}
             AND n.deleted = 0
             AND n.approved >= ${isGranted('nouns') ? 0 : 1}
             ORDER BY n.approved, n.masc
         `));
 }, {
     name: 'nouns',
-    getKey: () => 'default',
+    getKey: (db, isGranted, locale) => locale,
     shouldBypassCache: (db, isGranted) => isGranted('nouns'),
     maxAge: 24 * 60 * 60,
 });
 
 router.get('/nouns', handleErrorAsync(async (req, res) => {
-    return res.json(await getNounEntries(req.db, req.isGranted));
+    const locale = getLocale(getH3Event(req));
+    return res.json(await getNounEntries(req.db, req.isGranted, locale));
 }));
 
 router.get('/nouns/search/:term', handleErrorAsync(async (req, res) => {
+    const locale = getLocale(getH3Event(req));
+
     const term = `%${req.params.term}%`;
-    return res.json(await addVersions(req.db, req.isGranted, await req.db.all(SQL`
+    return res.json(await addVersions(req.db, req.isGranted, locale, await req.db.all(SQL`
         SELECT n.*, u.username AS author FROM nouns n
         LEFT JOIN users u ON n.author_id = u.id
-        WHERE n.locale = ${global.config.locale}
+        WHERE n.locale = ${locale}
         AND n.approved >= ${req.isGranted('nouns') ? 0 : 1}
         AND n.deleted = 0
         AND (n.masc like ${term} OR n.fem like ${term} OR n.neutr like ${term} OR n.nb like ${term} OR n.mascPl like ${term} OR n.femPl like ${term} OR n.neutrPl like ${term} OR n.nbPl like ${term})
@@ -142,6 +142,8 @@ router.post('/nouns/submit', handleErrorAsync(async (req, res) => {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
+    const locale = getLocale(getH3Event(req));
+
     const id = ulid();
     await req.db.get(SQL`
         INSERT INTO nouns (id, masc, fem, neutr, nb, mascPl, femPl, neutrPl, nbPl, categories, sources, approved, base_id, locale, author_id)
@@ -151,13 +153,13 @@ router.post('/nouns/submit', handleErrorAsync(async (req, res) => {
             ${req.body.mascPl.join('|')}, ${req.body.femPl.join('|')}, ${req.body.neutrPl.join('|')}, ${req.body.nbPl.join('|')},
             ${req.body.categories.join('|')},
             ${req.body.sources ? req.body.sources.join(',') : null},
-            0, ${req.body.base}, ${global.config.locale}, ${req.user ? req.user.id : null}
+            0, ${req.body.base}, ${locale}, ${req.user ? req.user.id : null}
         )
     `);
     await auditLog(req, 'nouns/submitted', { ...req.body });
 
     if (req.isGranted('nouns')) {
-        await approve(req.db, id);
+        await approve(req.db, id, locale);
         await auditLog(req, 'nouns/approved', { id });
     }
 
@@ -175,8 +177,7 @@ router.post('/nouns/hide/:id', handleErrorAsync(async (req, res) => {
         WHERE id = ${req.params.id}
     `);
 
-    await invalidateCache('nouns');
-    await invalidateCache('search', 'noun');
+    await invalidateCacheKind('nouns', getLocale(getH3Event(req)));
 
     await auditLog(req, 'nouns/hidden', { id: req.params.id });
 
@@ -188,7 +189,7 @@ router.post('/nouns/approve/:id', handleErrorAsync(async (req, res) => {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
-    await approve(req.db, req.params.id);
+    await approve(req.db, req.params.id, getLocale(getH3Event(req)));
 
     await auditLog(req, 'nouns/approved', { id: req.params.id });
 
@@ -206,8 +207,7 @@ router.post('/nouns/remove/:id', handleErrorAsync(async (req, res) => {
         WHERE id = ${req.params.id}
     `);
 
-    await invalidateCache('nouns');
-    await invalidateCache('search', 'noun');
+    await invalidateCacheKind('nouns', getLocale(getH3Event(req)));
 
     await auditLog(req, 'nouns/removed', { id: req.params.id });
 
@@ -215,9 +215,12 @@ router.post('/nouns/remove/:id', handleErrorAsync(async (req, res) => {
 }));
 
 router.get('/nouns/:id.png', async (req, res) => {
+    const locale = getLocale(getH3Event(req));
+    const [config, translator] = await Promise.all([loadConfig(locale), loadTranslator(locale)]);
+
     const noun = await req.db.get<NounRow>(SQL`
         SELECT * FROM nouns
-        WHERE locale = ${global.config.locale}
+        WHERE locale = ${locale}
         AND id = ${req.params.id}
         AND approved >= ${req.isGranted('nouns') ? 0 : 1}
         AND deleted = 0
@@ -227,7 +230,7 @@ router.get('/nouns/:id.png', async (req, res) => {
         return res.status(404).json({ error: 'Not found' });
     }
 
-    const genders = availableGenders(global.config);
+    const genders = availableGenders(config);
 
     let maxItems = 0;
     genders.forEach((form) => {
@@ -245,7 +248,7 @@ router.get('/nouns/:id.png', async (req, res) => {
     const height = padding * 2.5 + (maxItems + 1) * 48 + padding;
     const mime = 'image/png';
 
-    const fontName = registerLocaleFont(global.config, 'fontHeadings', ['regular', 'bold']);
+    const fontName = registerLocaleFont(config, 'fontHeadings', ['regular', 'bold']);
     registerFont('node_modules/@fortawesome/fontawesome-pro/webfonts/fa-light-300.ttf', { family: 'FontAwesome', weight: 'regular' });
 
     const canvas = createCanvas(width, height);
@@ -261,7 +264,7 @@ router.get('/nouns/:id.png', async (req, res) => {
         context.fillText(iconUnicodesByGender[gender], column * (width - 2 * padding) / genders.length + padding, padding * 1.5);
 
         context.font = `bold 24pt '${fontName}'`;
-        const header = translations.nouns[longIdentifierByGender[gender]];
+        const header = translator.translate(`nouns.${longIdentifierByGender[gender]}`);
         context.fillText(header, column * (width - 2 * padding) / genders.length + padding + 36, padding * 1.5);
     });
 
@@ -282,7 +285,7 @@ router.get('/nouns/:id.png', async (req, res) => {
     context.fillText('\uf02c', padding, height - padding + 12);
     context.font = `16pt '${fontName}'`;
     context.fillText(
-        `${translations.domain}/${global.config.nouns.routeMain || global.config.nouns.route}`,
+        `${translator.translate('domain')}/${config.nouns.routeMain || config.nouns.route}`,
         padding + 36,
         height - padding + 10,
     );

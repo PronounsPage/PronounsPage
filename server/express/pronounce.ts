@@ -2,12 +2,15 @@ import { Polly } from '@aws-sdk/client-polly';
 import { S3, NoSuchKey } from '@aws-sdk/client-s3';
 import type { NodeJsClient } from '@smithy/types';
 import { Router } from 'express';
+import { getH3Event } from 'h3-express';
 import { Base64 } from 'js-base64';
 import sha1 from 'sha1';
 
 import type { PronunciationVoiceConfig, AwsPollyPronunciationVoiceConfig, NarakeetPronunciationVoiceConfig } from '../../locale/config.ts';
 import { convertPronunciationStringToSsml, convertPronunciationStringToNarakeetFormat, handleErrorAsync } from '../../src/helpers.ts';
 import { awsConfig, awsParams } from '../aws.ts';
+
+import { getLocale, loadConfig } from '~/server/data.ts';
 
 const router = Router();
 
@@ -76,7 +79,10 @@ router.get('/pronounce/:voice/:pronunciation', handleErrorAsync(async (req, res)
         return res.status(404).json({ error: 'Not found' });
     }
 
-    const voice: PronunciationVoiceConfig | undefined = global.config.pronunciation?.voices?.[req.params.voice];
+    const locale = getLocale(getH3Event(req));
+    const config = await loadConfig(locale);
+
+    const voice: PronunciationVoiceConfig | undefined = config.pronunciation?.voices?.[req.params.voice];
     if (!voice) {
         return res.status(404).json({ error: 'Not found' });
     }
@@ -85,7 +91,7 @@ router.get('/pronounce/:voice/:pronunciation', handleErrorAsync(async (req, res)
 
     const provider = providers[(voice.provider || 'aws_polly') as ProviderKey];
     const tokenised = provider.tokenised(text);
-    const key = `pronunciation/${global.config.locale}-${req.params.voice}/${sha1(tokenised)}.mp3`;
+    const key = `pronunciation/${config.locale}-${req.params.voice}/${sha1(tokenised)}.mp3`;
 
     try {
         const s3Response = await s3.getObject({ Key: key, ...awsParams });

@@ -4,27 +4,7 @@ import type { LazyDatabase } from '..';
 
 import locales from '~/locale/locales.ts';
 import type { LocaleDescription } from '~/locale/locales.ts';
-
-// Map individual languages to their locales
-const individualLanguages = global.config.macrolanguage?.languages || [];
-const subLocales = new Map<string, LocaleDescription>(
-    individualLanguages
-        .map((subLanguage) => {
-            const foundLocale = locales.find(
-                (locale) => locale.code === subLanguage.code,
-            );
-            return foundLocale ? [subLanguage.code, foundLocale] : null;
-        })
-        .filter(
-            (locale): locale is [string, LocaleDescription] => locale !== null,
-        ),
-);
-
-// Only redirect to individual locale automatically if all individual languages
-// have some language codes to match against the Accept-Language header
-const canAutoRedirect = individualLanguages.every(
-    (subLanguage) => subLanguage.matches?.some(Boolean),
-);
+import { getLocale, loadConfig } from '~/server/data.ts';
 
 /**
  * When the current locale represents a macrolanguage, redirects the user to the
@@ -33,8 +13,11 @@ const canAutoRedirect = individualLanguages.every(
 export default defineEventHandler(async (event) => {
     const { node: { req }, path } = event;
 
+    const locale = getLocale(event);
+    const config = await loadConfig(locale);
+
     if (
-        !global.config.macrolanguage?.enabled ||
+        !config.macrolanguage?.enabled ||
         /(?:langswitch|__nuxt_error)(?:\/|#|\?|$)/.test(path) ||
         path.startsWith('/api/')
     ) {
@@ -45,6 +28,27 @@ export default defineEventHandler(async (event) => {
         ? `/langswitch?return=${encodeURIComponent(path)}`
         : '/langswitch';
     const acceptLanguage = req.headers['accept-language'];
+
+    // Map individual languages to their locales
+    const individualLanguages = config.macrolanguage?.languages || [];
+    const subLocales = new Map<string, LocaleDescription>(
+        individualLanguages
+            .map((subLanguage) => {
+                const foundLocale = locales.find(
+                    (locale) => locale.code === subLanguage.code,
+                );
+                return foundLocale ? [subLanguage.code, foundLocale] : null;
+            })
+            .filter(
+                (locale): locale is [string, LocaleDescription] => locale !== null,
+            ),
+    );
+
+    // Only redirect to individual locale automatically if all individual languages
+    // have some language codes to match against the Accept-Language header
+    const canAutoRedirect = individualLanguages.every(
+        (subLanguage) => subLanguage.matches?.some(Boolean),
+    );
 
     if (!acceptLanguage || !individualLanguages || !canAutoRedirect) {
         return sendRedirect(event, langswitchPath);
@@ -94,7 +98,7 @@ export default defineEventHandler(async (event) => {
 
     // Find the first locale matching an individual language of the
     // macrolanguage
-    let locale: LocaleDescription | undefined;
+    let localeDescription: LocaleDescription | undefined;
 
     // Iterate in order of the Accept-Language header's quality values, to
     // prioritize the user's preferred languages
@@ -107,17 +111,17 @@ export default defineEventHandler(async (event) => {
             break;
         }
 
-        const foundLocale = subLocales.get(languageConfig.code);
+        const foundLocaleDescription = subLocales.get(languageConfig.code);
 
-        if (foundLocale) {
-            locale = foundLocale;
+        if (foundLocaleDescription) {
+            localeDescription = foundLocaleDescription;
             break;
         }
     }
 
-    if (!locale) {
+    if (!localeDescription) {
         return sendRedirect(event, langswitchPath);
     }
 
-    return sendRedirect(event, `${locale.url}${req.url}`);
+    return sendRedirect(event, `${localeDescription.url}${req.url}`);
 });

@@ -1015,7 +1015,7 @@ links:
                 a także wypowiedzi osób akademickich i instytucji naukowych dla mediów oraz materiały popularnonaukowe dotyczące płci i języka.
 
     links: 'Materiały'
-    endorsements: '{/blog/mecenat=Mecenaty} i współpraca'
+    endorsements: 'Publikacje, {/blog/mecenat=mecenaty} i współpraca'
     review: 'Nasza recenzja'
 
     mediaShort: 'Media'

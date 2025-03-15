@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import Papa from 'papaparse';
 import type { TransformResult, Plugin } from 'rollup';
 
-import { tsvParseConfig } from '../../src/tsv.ts';
+import { tsvParseConfig } from '../../server/loader.ts';
 
 export default (): Plugin => {
     return {

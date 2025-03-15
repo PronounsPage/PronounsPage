@@ -3,6 +3,7 @@ import { useNuxtApp } from 'nuxt/app';
 
 import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
+import { getUrlForLocale } from '~/src/domain.ts';
 
 interface Group {
     enabled: boolean | undefined;
@@ -120,7 +121,7 @@ const groups = computed((): Group[] => {
                         <code>{{ path }}</code>
                         <a
                             v-for="example in config.api.examples[endpoint]"
-                            :href="$config.public.baseUrl + example"
+                            :href="getUrlForLocale(config.locale) + example"
                             class="badge bg-light text-dark border mx-1"
                             target="_blank"
                             rel="noopener"

@@ -13,8 +13,7 @@ import type { Translations } from './locale/translations.ts';
 import mdPlugin from './plugins/rollup/md.ts';
 import sumlPlugin from './plugins/rollup/suml.ts';
 import tsvPlugin from './plugins/rollup/tsv.ts';
-import dotenv from './server/dotenv.ts';
-import { loadSumlFromBase } from './server/loader.ts';
+import { loadSuml } from './server/loader.ts';
 
 interface TranslatedRoute {
     paths: string[];
@@ -27,10 +26,8 @@ declare module 'nuxt/app' {
     }
 }
 
-dotenv();
-
-const config = loadSumlFromBase('locale/_/config') as Config;
-const translations = loadSumlFromBase('locale/_/translations') as Translations;
+const config = await loadSuml<Config>('locale/_/config.suml');
+const translations = await loadSuml<Translations>('locale/_/translations.suml');
 
 const locale = config.locale;
 const title = translations.title;
@@ -77,11 +74,8 @@ export default defineNuxtConfig({
     },
     runtimeConfig: {
         public: {
-            locale: '_',
+            domainBase: undefined as string | undefined,
             env: 'home',
-            baseUrl: 'https://pronouns.page',
-            homeUrl: 'https://pronouns.page',
-            allLocalesUrls: ['https://pronouns.page'],
             version,
             publicKey: '',
             turnstileSitekey: '',
@@ -119,6 +113,7 @@ export default defineNuxtConfig({
         esbuild: {
             options: esBuildOptions,
         },
+        preset: 'node-cluster',
     },
     serverHandlers: [
         {
@@ -182,7 +177,6 @@ export default defineNuxtConfig({
                 'qr-code-styling',
                 'suml',
                 'uuid',
-                'vue3-lazy-hydration',
                 'vuedraggable',
                 'zh_cn_zh_tw',
             ],
@@ -213,7 +207,7 @@ export default defineNuxtConfig({
     hooks: {
         async 'pages:extend'(routes) {
             for (const code of codes) {
-                const config = loadSumlFromBase(`locale/${code}/config`) as Config;
+                const config = await loadSuml<Config>(`locale/${code}/config.suml`);
                 for (const subroute of config.nouns.subroutes || []) {
                     routes.push({
                         path: `/${encodeURIComponent(subroute)}`,

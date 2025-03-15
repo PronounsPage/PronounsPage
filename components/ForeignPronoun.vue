@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { $locales: locales } = useNuxtApp();
+import { getUrlForLocale } from '~/src/domain.ts';
 
 const props = defineProps<{
     pronoun: string;
@@ -7,7 +7,7 @@ const props = defineProps<{
 }>();
 
 const base = computed(() => {
-    return locales[props.locale].url;
+    return getUrlForLocale(props.locale);
 });
 
 const pronounWithoutDomain = computed(() => {
@@ -19,8 +19,8 @@ const pronounWithoutDomain = computed(() => {
 const shortMaxLength = 36;
 
 const { data: pronounName } = useFetch(
-    `/api/remote-pronouns-name/${props.locale}/${pronounWithoutDomain.value}`,
-    { lazy: true },
+    `/api/pronouns-name/${pronounWithoutDomain.value}`,
+    { lazy: true, query: { locale: props.locale } },
 );
 
 const formattedPronounName = computed(() => {

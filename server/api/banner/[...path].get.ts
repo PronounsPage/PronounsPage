@@ -2,27 +2,19 @@ import fs from 'node:fs/promises';
 
 import { createCanvas, loadImage } from 'canvas';
 import type { CanvasRenderingContext2D, Image } from 'canvas';
-import { Router } from 'express';
 import sharp from 'sharp';
 import SQL from 'sql-template-strings';
 
-import type { Translations } from '../../locale/translations.ts';
-import { buildPronounUsage } from '../../src/buildPronoun.ts';
-import type { PronounUsage } from '../../src/classes.ts';
-import { handleErrorAsync } from '../../src/helpers.ts';
-import { Translator } from '../../src/translator.ts';
-import type { User } from '../../src/user.ts';
-import avatar from '../avatar.ts';
-import { loadSuml, loadSumlFromBase } from '../loader.ts';
-import { registerLocaleFont } from '../localeFont.ts';
+import { buildPronounUsage } from '../../../src/buildPronoun.ts';
+import type { PronounLibrary, PronounUsage } from '../../../src/classes.ts';
+import type { User } from '../../../src/user.ts';
+import avatar from '../../avatar.ts';
+import { registerLocaleFont } from '../../localeFont.ts';
 
-import { pronounLibrary } from '~/server/data.ts';
+import type { Config } from '~/locale/config.ts';
+import { getLocale, loadConfig, loadPronounLibrary, loadTranslator } from '~/server/data.ts';
 import type { Database } from '~/server/db.ts';
-
-const translations = loadSuml('translations') as Translations;
-const baseTranslations = loadSumlFromBase('locale/_base/translations') as Translations;
-
-const translator = new Translator(translations, baseTranslations, global.config);
+import type { Translator } from '~/src/translator.ts';
 
 const drawCircle = (context: CanvasRenderingContext2D, image: Image, x: number, y: number, size: number): void => {
     context.save();
@@ -46,16 +38,20 @@ const loadSvgImage = async (svg: string): Promise<Image> => {
     return await loadImage(pngBuffer);
 };
 
-const router = Router();
-
 const width = 1200;
 const height = 600;
 const mime = 'image/png';
 const imageSize = 200;
 const leftRatio = 4;
 
-const getBannerKey = defineCachedFunction(async (path: string, db: Database) => {
-    const fontName = registerLocaleFont(global.config, 'fontHeadings', ['regular', 'bold']);
+const getBannerKey = defineCachedFunction(async (
+    path: string,
+    db: Database,
+    config: Config,
+    translator: Translator,
+    pronounLibrary: PronounLibrary,
+) => {
+    const fontName = registerLocaleFont(config, 'fontHeadings', ['regular', 'bold']);
 
     const canvas = createCanvas(width, height);
     const context = canvas.getContext('2d');
@@ -65,48 +61,54 @@ const getBannerKey = defineCachedFunction(async (path: string, db: Database) => 
 
     let key = undefined;
     if (path === 'zaimki') {
-        key = await drawDefault(context, fontName);
+        key = await drawDefault(context, fontName, translator);
     }
     if (!key && path.startsWith('@')) {
         const user = await db.get<Pick<User, 'id' | 'username' | 'email' | 'avatarSource'>>(SQL`SELECT id, username, email, avatarSource FROM users WHERE username=${path.substring(1)}`);
         if (user) {
-            key = await drawProfileBanner(context, fontName, user, db);
+            key = await drawProfileBanner(context, fontName, translator, user, db);
         }
     }
     if (!key) {
         const usage = buildPronounUsage(pronounLibrary, path, config, translator);
         if (usage !== null) {
-            key = await drawPronounUsage(context, fontName, usage);
+            key = await drawPronounUsage(context, fontName, translator, usage);
         }
     }
     if (!key) {
-        key = await drawDefault(context, fontName);
+        key = await drawDefault(context, fontName, translator);
     }
 
-    await useStorage('data').setItemRaw<Buffer>(`banner:${key}`, canvas.toBuffer(mime));
+    await useStorage('data').setItemRaw<Buffer>(`banner:${config.locale}:${key}`, canvas.toBuffer(mime));
     return key;
 }, {
     name: 'banner',
-    getKey: (path) => path,
+    getKey: (path, db, config) => `${config.locale}:${path}`,
     maxAge: 24 * 60 * 60,
 });
 
-const drawDefault = async (context: CanvasRenderingContext2D, fontName: string) => {
+const drawDefault = async (context: CanvasRenderingContext2D, fontName: string, translator: Translator) => {
     const leftRatio = 5;
     const logo = await loadSvgImage('public/logo/logo.svg');
 
     context.drawImage(logo, width / leftRatio - imageSize / 2, height / 2 - imageSize / 2, imageSize, imageSize);
-    context.font = `${translations.title.length < 10 ? 120 : translations.title.length < 14 ? 80 : 72}pt '${fontName}'`;
-    context.fillText(translations.title, width / leftRatio + imageSize / 1.5, height / 2 + (translations.title.length < 10 ? 48 : translations.title.length < 14 ? 36 : 24));
+    const title = translator.translate('title');
+    context.font = `${title.length < 10 ? 120 : title.length < 14 ? 80 : 72}pt '${fontName}'`;
+    context.fillText(title, width / leftRatio + imageSize / 1.5, height / 2 + (title.length < 10 ? 48 : title.length < 14 ? 36 : 24));
     return 'default.png';
 };
 
-const drawPronounUsage = async (context: CanvasRenderingContext2D, fontName: string, usage: PronounUsage) => {
+const drawPronounUsage = async (
+    context: CanvasRenderingContext2D,
+    fontName: string,
+    translator: Translator,
+    usage: PronounUsage,
+) => {
     const logo = await loadSvgImage('public/logo/logo.svg');
 
     context.drawImage(logo, width / leftRatio - imageSize / 2, height / 2 - imageSize / 2, imageSize, imageSize);
     context.font = `48pt '${fontName}'`;
-    context.fillText(`${translations.pronouns.intro}:`, width / leftRatio + imageSize / 1.5, height / 2 - 36);
+    context.fillText(`${translator.translate('pronouns.intro')}:`, width / leftRatio + imageSize / 1.5, height / 2 - 36);
 
     context.font = `bold ${usage.short.options.length <= 2 ? '70' : '36'}pt '${fontName}'`;
     context.fillText(
@@ -120,6 +122,7 @@ const drawPronounUsage = async (context: CanvasRenderingContext2D, fontName: str
 const drawProfileBanner = async (
     context: CanvasRenderingContext2D,
     fontName: string,
+    translator: Translator,
     user: Pick<User, 'id' | 'username' | 'email' | 'avatarSource'>,
     db: Database,
 ) => {
@@ -137,17 +140,21 @@ const drawProfileBanner = async (
     context.fillStyle = '#C71585';
     const logoSize = 24 * 1.25;
     context.drawImage(logoPrimary, width / leftRatio + imageSize, height / 2 + logoSize - 8, logoSize, logoSize);
-    context.fillText(translations.title, width / leftRatio + imageSize + 36, height / 2 + 48);
+    context.fillText(translator.translate('title'), width / leftRatio + imageSize + 36, height / 2 + 48);
 
     return `user:${user.username}.png`;
 };
 
-router.get('/banner/:pronounName*.png', handleErrorAsync(async (req, res) => {
-    const path = (req.params.pronounName + req.params[0]).replace(/(&amp)+$/, '');
+export default defineEventHandler(async (event) => {
+    const locale = getLocale(event);
+    const [config, translator, pronounLibrary] =
+        await Promise.all([loadConfig(locale), loadTranslator(locale), loadPronounLibrary(locale)]);
 
-    const key = await getBannerKey(path, req.db);
+    const path = (getRouterParam(event, 'path', { decode: true }) ?? '').replace(/(&amp)+$/, '').replace(/\.png$/, '');
+    const db = useDatabase();
+
+    const key = await getBannerKey(path, db, config, translator, pronounLibrary);
     const banner = await useStorage('data').getItemRaw<Buffer>(`banner:${key}`);
-    return res.set('content-type', mime).send(banner);
-}));
-
-export default router;
+    appendHeader(event, 'content-type', mime);
+    return banner;
+});

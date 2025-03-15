@@ -1,18 +1,19 @@
-import { useSeoMeta } from '@unhead/vue';
 import type { UseSeoMetaInput } from '@unhead/vue';
-import { useRuntimeConfig } from 'nuxt/app';
-import type { RuntimeConfig } from 'nuxt/schema';
 import { unref } from 'vue';
 import type { MaybeRef } from 'vue';
 
 import { clearLinkedText } from '../src/helpers.ts';
 import type { Translator } from '../src/translator';
 
-export const getDefaultSeo = (translator: Translator, runtimeConfig: RuntimeConfig) => ({
+import { useSeoMeta } from '#imports';
+import type { Config } from '~/locale/config.ts';
+import { getUrlForLocale } from '~/src/domain.ts';
+
+export const getDefaultSeo = (config: Config, translator: Translator) => ({
     title: translator.translate('title'),
     description: translator.translate('description'),
     keywords: (translator.translate<string[]>('seo.keywords') || []).join(', '),
-    banner: `${runtimeConfig.public.baseUrl}/api/banner/zaimki.png`,
+    banner: `${getUrlForLocale(config.locale)}/api/banner/zaimki.png`,
 });
 
 export interface HeadParams {
@@ -29,8 +30,8 @@ export default (
     { title, description, banner, noindex = false, keywords }: HeadParams,
     translator: Translator,
 ): void => {
-    const runtimeConfig = useRuntimeConfig();
-    const defaultSeo = getDefaultSeo(translator, runtimeConfig);
+    const config = useConfig();
+    const defaultSeo = getDefaultSeo(config, translator);
     const seo: UseSeoMetaInput = {};
 
     const seoTitle = () => {
@@ -65,6 +66,7 @@ export default (
     seo.ogDescription = seoDescription;
     seo.twitterDescription = seoDescription;
 
+    const baseUrl = getUrlForLocale(config.locale);
     const seoImage = () => {
         let bannerUnwrapped = unref(banner);
         if (!bannerUnwrapped) {
@@ -72,7 +74,7 @@ export default (
         }
         bannerUnwrapped = bannerUnwrapped.replace(/^\//, '');
         if (!bannerUnwrapped.startsWith('https://')) {
-            bannerUnwrapped = `${runtimeConfig.public.baseUrl}/${bannerUnwrapped}`;
+            bannerUnwrapped = `${baseUrl}/${bannerUnwrapped}`;
         }
         return bannerUnwrapped;
     };
