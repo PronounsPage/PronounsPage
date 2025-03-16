@@ -18,6 +18,7 @@ export const socialProviders: Record<string, SocialProvider> = {
             return `^https?://(?:www.)?${p.name.split('@')[1]}/(?:(?:web/)?@|users/)?${p.name.split('@')[0]}/?$`;
         },
         avatars: true,
+        redirectViaHome: true,
     },
     indieauth: {
         name: 'IndieAuth',
@@ -27,6 +28,7 @@ export const socialProviders: Record<string, SocialProvider> = {
         icon: 'indieauth.png',
         iconMargin: true,
         avatars: false,
+        redirectViaHome: true,
     },
     discord: {
         name: 'Discord',
