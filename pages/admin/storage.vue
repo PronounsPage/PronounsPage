@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import AdminStorageTree from '~/components/admin/AdminStorageTree.vue';
+import { adminStorageRefreshInjectionKey } from '~/src/injectionKeys.ts';
 
 const sizesAsyncData = useFetch('/api/admin/storage/sizes', { lazy: true });
+
+provide(adminStorageRefreshInjectionKey, sizesAsyncData.refresh);
 
 const tree = computed(() => {
     const tree = new Map();
