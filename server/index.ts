@@ -106,6 +106,7 @@ export class LazyDatabase implements Database {
         if (this.db !== null) {
             try {
                 await this.db.close();
+                this.db = null;
             } catch (error) {
                 Sentry.captureException(error);
             }
