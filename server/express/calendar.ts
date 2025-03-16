@@ -154,17 +154,6 @@ router.get('/calendar/:year-:month-:day', handleErrorAsync(async (req, res) => {
     ));
 }));
 
-router.get(`/queer-calendar-:locale.ics`, handleErrorAsync(async (req, res) => {
-    const [translator, calendar] =
-        await Promise.all([loadTranslator(req.params.locale), loadCalendar(req.params.locale)]);
-    const events: Record<number, Event[]> = {};
-    for (const year of calendar.getAllYears()) {
-        events[year.year] = year.events;
-    }
-
-    renderEvents(events, translator, res, req.query.only_first_days !== undefined);
-}));
-
 router.get(generateURIEncodedPathAlternative(`/queer-calendar-:locale-@:username.ics`), handleErrorAsync(async (req, res) => {
     const [translator, calendar] =
         await Promise.all([loadTranslator(req.params.locale), loadCalendar(req.params.locale)]);
@@ -190,6 +179,17 @@ router.get(generateURIEncodedPathAlternative(`/queer-calendar-:locale-@:username
     }
 
     renderEvents(groupedEvents, translator, res, req.query.only_first_days !== undefined, ` (@${req.params.username})`);
+}));
+
+router.get(`/queer-calendar-:locale.ics`, handleErrorAsync(async (req, res) => {
+    const [translator, calendar] =
+        await Promise.all([loadTranslator(req.params.locale), loadCalendar(req.params.locale)]);
+    const events: Record<number, Event[]> = {};
+    for (const year of calendar.getAllYears()) {
+        events[year.year] = year.events;
+    }
+
+    renderEvents(events, translator, res, req.query.only_first_days !== undefined);
 }));
 
 router.get(`/queer-calendar-:locale-:year-:uuid.ics`, handleErrorAsync(async (req, res) => {
