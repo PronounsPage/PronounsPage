@@ -3,10 +3,12 @@ import { formatSize } from '~/src/helpers.ts';
 
 type Tree = Map<string, Tree | number>;
 
-defineProps<{
-    chunk: string;
+const props = defineProps<{
+    itemKey: string;
     tree: Tree;
 }>();
+
+const chunk = computed(() => props.itemKey.replace(/^.+:/, ''));
 
 const sumSize = (tree: Tree): number => {
     return [...tree.values()].map((node) => {
@@ -30,9 +32,17 @@ const sumSize = (tree: Tree): number => {
             </span>
         </summary>
         <div class="ps-2 border-start border-secondary">
-            <template v-for="[childChunk, childNode] of tree.entries()" :key="childNode">
-                <AdminStorageTree v-if="childNode instanceof Map" :chunk="childChunk" :tree="childNode" />
-                <AdminStorageItem v-else :chunk="childChunk" :size="childNode" />
+            <template v-for="[childChunk, childNode] of tree.entries()" :key="childChunk">
+                <AdminStorageTree
+                    v-if="childNode instanceof Map"
+                    :item-key="`${itemKey}:${childChunk}`"
+                    :tree="childNode"
+                />
+                <AdminStorageItem
+                    v-else
+                    :item-key="`${itemKey}:${childChunk}`"
+                    :size="childNode"
+                />
             </template>
         </div>
     </details>

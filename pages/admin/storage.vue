@@ -46,8 +46,8 @@ const tree = computed(() => {
 
             <Loading :value="sizesAsyncData.data.value">
                 <template v-for="[chunk, node] of tree.entries()" :key="chunk">
-                    <AdminStorageTree v-if="node instanceof Map" :chunk :tree="node" />
-                    <AdminStorageItem v-else :chunk :size="node" />
+                    <AdminStorageTree v-if="node instanceof Map" :item-key="chunk" :tree="node" />
+                    <AdminStorageItem v-else :item-key="chunk" :size="node" />
                 </template>
             </Loading>
         </template>

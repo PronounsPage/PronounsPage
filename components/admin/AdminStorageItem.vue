@@ -1,17 +1,50 @@
 <script setup lang="ts">
 import { formatSize } from '~/src/helpers.ts';
 
-defineProps<{
-    chunk: string;
+const props = defineProps<{
+    itemKey: string;
     size: number;
 }>();
+
+const chunk = computed(() => props.itemKey.replace(/^.+:/, ''));
+
+const contentUrl = computed(() => `/api/admin/storage/items/${props.itemKey}`);
+
+const contentAsyncData = useFetch(contentUrl.value, {
+    immediate: false,
+});
 </script>
 
 <template>
-    <div class="py-1 ps-3 d-flex justify-content-between">
-        <code>{{ chunk }}</code>
-        <span>
-            <span class="badge text-bg-info">{{ formatSize(size) }}</span>
-        </span>
-    </div>
+    <details @toggle="$event.newState === 'open' ? contentAsyncData.execute() : undefined">
+        <summary>
+            <span class="py-1 d-inline-flex justify-content-between">
+                <code>{{ chunk }}</code>
+                <span>
+                    <span class="badge text-bg-info">{{ formatSize(size) }}</span>
+                </span>
+            </span>
+        </summary>
+
+        <div class="ps-3">
+            <img v-if="itemKey.endsWith('.png')" :src="contentUrl" :alt="`Image content for storage key ${itemKey}`">
+            <pre v-else class="mb-0">{{ contentAsyncData.data }}</pre>
+        </div>
+    </details>
 </template>
+
+<style scoped lang="scss">
+@import 'assets/variables';
+
+summary > span {
+    width: calc(100% - #{$spacer});
+}
+
+img {
+    max-width: 100%;
+}
+
+pre {
+    max-height: 80vh;
+}
+</style>
