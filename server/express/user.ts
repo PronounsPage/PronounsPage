@@ -38,8 +38,8 @@ import type { SocialProfilePayload } from '../social.ts';
 import { addMfaInfo } from './mfa.ts';
 
 import { getLocale, loadConfig, loadTranslator } from '~/server/data.ts';
-import type { Translator } from '~/src/translator.ts';
 import { getUrlForLocale } from '~/src/domain.ts';
+import type { Translator } from '~/src/translator.ts';
 
 export interface UserRow {
     id: string;
