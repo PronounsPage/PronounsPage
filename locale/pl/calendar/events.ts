@@ -4,7 +4,7 @@ import type { MiastamaszerujaceEvent } from '~/src/calendar/helpers.ts';
 const loadMiastaMaszerujace = async (year: number): Promise<Event[]> => {
     let miastamaszerujaceEvents;
     try {
-        miastamaszerujaceEvents = (await import(`../../../public/calendar/miastamaszerujace-${year}.json`)).default;
+        miastamaszerujaceEvents = (await import(`../../../calendar/pl/miastamaszerujace-${year}.json`)).default;
     } catch (error) {
         console.warn(`cannot load miastamaszerujace-${year}.json`);
         return [];
