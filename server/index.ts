@@ -6,7 +6,6 @@ import session from 'express-session';
 import grant from 'grant';
 import { useBase } from 'h3';
 import { defineExpressHandler, getH3Event } from 'h3-express';
-import memorystore from 'memorystore';
 import SQL from 'sql-template-strings';
 
 import buildLocaleList from '../src/buildLocaleList.ts';
@@ -43,7 +42,26 @@ import { config } from './social.ts';
 import { closeAuditLogConnection } from '~/server/audit.ts';
 import { getLocale } from '~/server/data.ts';
 
-const MemoryStore = memorystore(session);
+class StorageStore extends session.Store {
+    get(sid: string, callback: (err: unknown, session?: (session.SessionData | null)) => void): void {
+        useStorage('data').getItem<session.SessionData>(`session:${sid}`)
+            .then((session) => callback(null, session))
+            .catch((error) => callback(error));
+    }
+
+    set(sid: string, session: session.SessionData, callback?: (err?: unknown) => void): void {
+        // unwrap session to make it a primitive object (otherwise unstorage will reject serializing the object)
+        useStorage('data').setItem(`session:${sid}`, { ...session })
+            .then(() => callback?.())
+            .catch((error) => callback?.(error));
+    }
+
+    destroy(sid: string, callback?: (err?: unknown) => void): void {
+        useStorage('data').removeItem(`session:${sid}`)
+            .then(() => callback?.())
+            .catch((error) => callback?.(error));
+    }
+}
 
 const router = express.Router();
 
@@ -52,9 +70,7 @@ router.use(session({
     cookie: { ...longtimeCookieSetting, sameSite: undefined }, // somehow, sameSite=lax breaks sign-in with apple 🙄
     resave: false,
     saveUninitialized: false,
-    store: new MemoryStore({
-        checkPeriod: 86400000, // 24h
-    }),
+    store: new StorageStore(),
 }));
 
 export class LazyDatabase implements Database {

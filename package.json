@@ -112,7 +112,6 @@
         "markdown-it-sub": "^2.0.0",
         "markdown-it-sup": "^2.0.0",
         "marked": "^0.7.0",
-        "memorystore": "^1.6.7",
         "nuxt": "^3.16.0",
         "path-to-regexp": "0.1.12",
         "postcss-rtl": "^2.0.0",
