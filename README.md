@@ -230,7 +230,8 @@ A non-comprehensive list of things to look out during development and review:
 
 #### Redis
 
-Redis is used to store sessions. To run it locally, start the container in `docker/docker-compose.yml':
+Redis is used to store sessions and caches in production.
+To run it locally, start the container in `docker/docker-compose.yml':
 
 ```bash
 $ cd docker
@@ -270,7 +271,11 @@ Due to how [caches in Nitro](https://nitro.build/guide/cache) work, they automat
 when their function changes. However, this heuristic does not cover other functions the cached function depends on.
 You can manually clear caches:
 ```bash
-rm -rf .nuxt/cache
+# when using the filesystem
+$ rm -rf .nuxt/cache
+# when using redis
+$ cd docker
+$ docker compose exec redis sh -c "redis-cli KEYS \"cache:*\" | xargs -n 100 redis-cli DEL"
 ```
 
 #### Module did not self-register
