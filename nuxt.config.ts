@@ -114,6 +114,18 @@ export default defineNuxtConfig({
             options: esBuildOptions,
         },
         preset: 'node-cluster',
+        storage: {
+            session: {
+                driver: 'redis',
+                base: 'session',
+            },
+        },
+        devStorage: {
+            session: {
+                driver: 'fs',
+                base: './.data/session',
+            },
+        },
     },
     serverHandlers: [
         {

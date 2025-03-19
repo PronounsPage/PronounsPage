@@ -44,20 +44,20 @@ import { getLocale } from '~/server/data.ts';
 
 class StorageStore extends session.Store {
     get(sid: string, callback: (err: unknown, session?: (session.SessionData | null)) => void): void {
-        useStorage('data').getItem<session.SessionData>(`session:${sid}`)
+        useStorage('session').getItem<session.SessionData>(sid)
             .then((session) => callback(null, session))
             .catch((error) => callback(error));
     }
 
     set(sid: string, session: session.SessionData, callback?: (err?: unknown) => void): void {
         // unwrap session to make it a primitive object (otherwise unstorage will reject serializing the object)
-        useStorage('data').setItem(`session:${sid}`, { ...session })
+        useStorage('session').setItem(sid, { ...session }, { ttl: 24 * 60 * 60 })
             .then(() => callback?.())
             .catch((error) => callback?.(error));
     }
 
     destroy(sid: string, callback?: (err?: unknown) => void): void {
-        useStorage('data').removeItem(`session:${sid}`)
+        useStorage('session').removeItem(sid)
             .then(() => callback?.())
             .catch((error) => callback?.(error));
     }

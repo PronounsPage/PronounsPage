@@ -228,6 +228,21 @@ A non-comprehensive list of things to look out during development and review:
 
 ### Integrations
 
+#### Redis
+
+Redis is used to store sessions. To run it locally, start the container in `docker/docker-compose.yml':
+
+```bash
+$ cd docker
+$ docker compose up
+```
+
+If you need to inspect redis via `redis-cli` you can use:
+
+```bash
+$ docker compose run --interactive --tty --rm redis redis-cli -h redis
+```
+
 #### AWS
 
 If you want to test with AWS, you can fill in all the `AWS_*` values with your own credentials in `.env.dist`.
