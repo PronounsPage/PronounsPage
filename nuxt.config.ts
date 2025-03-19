@@ -123,6 +123,10 @@ export default defineNuxtConfig({
                 driver: 'redis',
                 base: 'session',
             },
+            calendar: {
+                driver: 'fs-lite',
+                base: 'calendar',
+            },
         },
         devStorage: {
             session: {
