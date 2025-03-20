@@ -10,7 +10,7 @@ import type { Config } from '~/locale/config.ts';
 import localeDescriptions from '~/locale/locales.ts';
 import { getPosts } from '~/server/blog.ts';
 import { getLocale, loadCalendar, loadConfig, loadPronounLibrary, loadTranslator } from '~/server/data.ts';
-import { getInclusiveEntries } from '~/server/express/inclusive.ts';
+import { getInclusiveEntries } from '~/server/inclusive.ts';
 import { getNounEntries } from '~/server/nouns.ts';
 import { rootDir } from '~/server/paths.ts';
 import { getSourcesEntries } from '~/server/sources.ts';

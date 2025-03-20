@@ -4,7 +4,6 @@ import type { ComponentExposed } from 'vue-component-type-helpers';
 import type InclusiveSubmitForm from '~/components/InclusiveSubmitForm.vue';
 import type Table from '~/components/Table.vue';
 import { InclusiveEntry } from '~/src/classes.ts';
-import type { InclusiveEntryRaw } from '~/src/classes.ts';
 import { buildDict, clearUrl, clearLinkedText } from '~/src/helpers.ts';
 
 const props = defineProps<{
@@ -25,7 +24,7 @@ watch(filter, () => {
 const form = useTemplateRef<InstanceType<typeof InclusiveSubmitForm>>('form');
 
 const entriesAsyncData = useAsyncData(async () => {
-    const entriesRaw = await $fetch<InclusiveEntryRaw[]>('/api/inclusive');
+    const entriesRaw = await $fetch('/api/inclusive');
 
     return buildDict(function* () {
         const sorted = entriesRaw.sort((a, b) => {

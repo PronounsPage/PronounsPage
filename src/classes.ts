@@ -1153,8 +1153,8 @@ export interface InclusiveEntryRaw {
     author: string;
     approved?: boolean;
     base_id?: string | null;
-    categories?: string;
-    links?: string;
+    categories?: string | null;
+    links?: string | null;
     clarification?: string | null;
 }
 
@@ -1182,7 +1182,7 @@ export class InclusiveEntry implements Entry {
         this.approved = !!approved;
         this.base = base_id;
         this.categories = categories ? categories.split(',') : [];
-        this.links = JSON.parse(links);
+        this.links = links ? JSON.parse(links) : [];
         this.clarification = clarification || null;
     }
 
