@@ -115,14 +115,6 @@ export default defineNuxtConfig({
         },
         preset: 'node-cluster',
         storage: {
-            cache: {
-                driver: 'redis',
-                base: 'cache',
-            },
-            session: {
-                driver: 'redis',
-                base: 'session',
-            },
             calendar: {
                 driver: 'fs-lite',
                 base: 'calendar',
