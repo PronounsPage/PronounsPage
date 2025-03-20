@@ -1224,10 +1224,10 @@ export class InclusiveEntry implements Entry {
 export interface TermsEntryRaw {
     id: string;
     term: string;
-    original: string;
+    original: string | null;
     key?: string | null;
     definition: string;
-    author: string;
+    author: string | null;
     category?: string | null;
     flags?: string;
     images?: string;
@@ -1243,7 +1243,7 @@ export class TermsEntry implements Entry {
     original: string[];
     key: string | null;
     definition: string;
-    author: string;
+    author: string | null;
     categories: string[];
     flags: string[];
     images: string[];
