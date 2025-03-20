@@ -9,12 +9,13 @@ import { auditLog } from '../audit.ts';
 import type { Database } from '../db.ts';
 
 import { getLocale } from '~/server/data.ts';
+import type { SourceType } from '~/src/classes.ts';
 
 export interface SourceRow {
     id: string;
     locale: string;
     pronouns: string;
-    type: string;
+    type: SourceType;
     author: string | null;
     title: string;
     extra: string | null;
@@ -23,12 +24,12 @@ export interface SourceRow {
     comment: string | null;
     link: string | null;
     submitter_id: string | null;
-    approved: number | null;
+    approved: boolean;
     deleted: number | null;
     base_id: string | null;
     key: string | null;
     images: string | null;
-    spoiler: string;
+    spoiler: boolean;
 }
 
 const approve = async (db: Database, id: string, locale: string) => {

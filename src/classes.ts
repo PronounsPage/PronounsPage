@@ -184,16 +184,16 @@ export interface Entry {
     matches(filter: Filter): boolean;
 }
 
-type SourceType = '' | 'Book' | 'Article' | 'Movie' | 'Series' | 'Song' | 'Poetry' | 'Comics' | 'Game' | 'Other';
+export type SourceType = '' | 'Book' | 'Article' | 'Movie' | 'Series' | 'Song' | 'Poetry' | 'Comics' | 'Game' | 'Other';
 
 export interface SourceRaw {
     id: string;
     pronouns: string;
     type: SourceType;
-    author: string;
+    author: string | null;
     title: string;
-    extra: string;
-    year: number;
+    extra: string | null;
+    year: number | null;
     fragments?: string;
     comment?: string | null;
     link?: string | null;
@@ -211,10 +211,10 @@ export class Source implements Entry {
     id: string;
     pronouns: string[];
     type: SourceType;
-    author: string;
+    author: string | null;
     title: string;
-    extra: string;
-    year: number;
+    extra: string | null;
+    year: number | null;
     fragments: string[];
     comment: string | null;
     link: string | null;

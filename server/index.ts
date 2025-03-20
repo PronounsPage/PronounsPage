@@ -6,12 +6,10 @@ import session from 'express-session';
 import grant from 'grant';
 import { useBase } from 'h3';
 import { defineExpressHandler, getH3Event } from 'h3-express';
-import SQL from 'sql-template-strings';
 
 import buildLocaleList from '../src/buildLocaleList.ts';
 import { longtimeCookieSetting } from '../src/cookieSettings.ts';
 import formatError from '../src/error.ts';
-import type { User } from '../src/user.ts';
 
 import './dotenv.ts';
 
@@ -26,7 +24,6 @@ import imagesRoute from './express/images.ts';
 import inclusiveRoute from './express/inclusive.ts';
 import mfaRoute from './express/mfa.ts';
 import namesRoute from './express/names.ts';
-import nounsRoute from './express/nouns.ts';
 import profileRoute from './express/profile.ts';
 import pronounceRoute from './express/pronounce.ts';
 import pronounsRoute from './express/pronouns.ts';
@@ -40,6 +37,7 @@ import { config } from './social.ts';
 
 import { closeAuditLogConnection } from '~/server/audit.ts';
 import { getLocale } from '~/server/data.ts';
+import { isAllowedToPost } from '~/server/user.ts';
 
 class StorageStore extends session.Store {
     get(sid: string, callback: (err: unknown, session?: (session.SessionData | null)) => void): void {
@@ -139,13 +137,7 @@ router.use(async function (req, res, next) {
         req.isGranted = authentication.isGranted;
         req.locales = buildLocaleList(locale, locale === '_');
         req.db = new LazyDatabase();
-        req.isUserAllowedToPost = async (): Promise<boolean> => {
-            if (!req.user) {
-                return false;
-            }
-            const user = await req.db.get(SQL`SELECT bannedReason FROM users WHERE id = ${req.user.id}`) as Pick<User, 'bannedReason'>;
-            return user && !user.bannedReason;
-        };
+        req.isUserAllowedToPost = (): Promise<boolean> => isAllowedToPost(req.db, req.user);
         res.on('finish', async () => {
             await req.db.close();
             await closeAuditLogConnection();
@@ -171,7 +163,6 @@ router.use(adminRoute);
 router.use(mfaRoute);
 router.use(pronounsRoute);
 router.use(sourcesRoute);
-router.use(nounsRoute);
 router.use(inclusiveRoute);
 router.use(termsRoute);
 router.use(pronounceRoute);
