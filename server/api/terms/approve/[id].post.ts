@@ -1,8 +1,11 @@
 import { auditLog } from '~/server/audit.ts';
-import { getLocale } from '~/server/data.ts';
+import { getLocale, loadConfig } from '~/server/data.ts';
 import { approveTermEntry } from '~/server/terms.ts';
 
 export default defineEventHandler(async (event) => {
+    const locale = getLocale(event);
+    checkIsConfigEnabledOr404(await loadConfig(locale), 'terminology');
+
     const { user, isGranted } = await useAuthentication(event);
     if (!isGranted('terms')) {
         throw createError({
@@ -13,7 +16,7 @@ export default defineEventHandler(async (event) => {
 
     const id = getRouterParam(event, 'id')!;
     const db = useDatabase();
-    await approveTermEntry(db, id, getLocale(event));
+    await approveTermEntry(db, id, locale);
 
     await auditLog({ user }, 'terms/approved', { id });
 });

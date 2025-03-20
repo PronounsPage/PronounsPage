@@ -2,11 +2,14 @@ import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
 import { auditLog } from '~/server/audit.ts';
-import { getLocale } from '~/server/data.ts';
+import { getLocale, loadConfig } from '~/server/data.ts';
 import { approveNameEntry } from '~/server/names.ts';
 import { isAllowedToPost } from '~/server/user.ts';
 
 export default defineEventHandler(async (event) => {
+    const locale = getLocale(event);
+    checkIsConfigEnabledOr404(await loadConfig(locale), 'names');
+
     const { user, isGranted } = await useAuthentication(event);
     const db = useDatabase();
 
@@ -17,7 +20,6 @@ export default defineEventHandler(async (event) => {
         });
     }
 
-    const locale = getLocale(event);
     const body = await readBody(event);
 
     const id = ulid();

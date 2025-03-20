@@ -5,6 +5,7 @@ export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
     const [config, translator, pronounLibrary] =
         await Promise.all([loadConfig(locale), loadTranslator(locale), loadPronounLibrary(locale)]);
+    checkIsConfigEnabledOr404(config, 'pronouns');
 
     const path = getRouterParam(event, 'pronoun')!.split('/')
         .map((p) => decodeURIComponent(p))

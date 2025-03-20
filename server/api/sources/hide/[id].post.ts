@@ -1,9 +1,12 @@
 import SQL from 'sql-template-strings';
 
 import { auditLog } from '~/server/audit.ts';
-import { getLocale } from '~/server/data.ts';
+import { getLocale, loadConfig } from '~/server/data.ts';
 
 export default defineEventHandler(async (event) => {
+    const locale = getLocale(event);
+    checkIsConfigEnabledOr404(await loadConfig(locale), 'sources');
+
     const { user, isGranted } = await useAuthentication(event);
     if (!isGranted('sources')) {
         throw createError({
@@ -21,7 +24,7 @@ export default defineEventHandler(async (event) => {
         WHERE id = ${id}
     `);
 
-    await invalidateCacheKind('sources', getLocale(event));
+    await invalidateCacheKind('sources', locale);
 
     await auditLog({ user }, 'sources/hidden', { id });
 });

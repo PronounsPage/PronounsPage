@@ -9,6 +9,7 @@ import { availableGenders, iconUnicodesByGender, longIdentifierByGender } from '
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
     const [config, translator] = await Promise.all([loadConfig(locale), loadTranslator(locale)]);
+    checkIsConfigEnabledOr404(await loadConfig(locale), 'nouns');
 
     const { isGranted } = await useAuthentication(event);
 

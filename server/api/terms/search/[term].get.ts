@@ -1,14 +1,15 @@
 import SQL from 'sql-template-strings';
 
-import { getLocale } from '~/server/data.ts';
+import { getLocale, loadConfig } from '~/server/data.ts';
 import { linkOtherVersions } from '~/server/terms.ts';
 import type { TermRowWithAuthor } from '~/server/terms.ts';
 import { sortClearedLinkedText } from '~/src/helpers.ts';
 
 export default defineEventHandler(async (event) => {
-    const { isGranted } = await useAuthentication(event);
-
     const locale = getLocale(event);
+    checkIsConfigEnabledOr404(await loadConfig(locale), 'terminology');
+
+    const { isGranted } = await useAuthentication(event);
 
     const term = `%${getRouterParam(event, 'term')}%`;
     const db = useDatabase();

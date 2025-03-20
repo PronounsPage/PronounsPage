@@ -1,12 +1,13 @@
 import SQL from 'sql-template-strings';
 
-import { getLocale } from '~/server/data.ts';
+import { getLocale, loadConfig } from '~/server/data.ts';
 import { linkOtherVersions } from '~/server/sources.ts';
 
 export default defineEventHandler(async (event) => {
-    const { isGranted } = await useAuthentication(event);
-
     const locale = getLocale(event);
+    checkIsConfigEnabledOr404(await loadConfig(locale), 'sources');
+
+    const { isGranted } = await useAuthentication(event);
 
     const id = getRouterParam(event, 'id');
     const db = useDatabase();
