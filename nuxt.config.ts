@@ -1,4 +1,5 @@
-import fs from 'node:fs';
+import childProcess from 'node:child_process';
+import { promisify } from 'node:util';
 import path from 'path';
 
 import { resolvePath } from '@nuxt/kit';
@@ -14,6 +15,9 @@ import mdPlugin from './plugins/rollup/md.ts';
 import sumlPlugin from './plugins/rollup/suml.ts';
 import tsvPlugin from './plugins/rollup/tsv.ts';
 import { loadSuml } from './server/loader.ts';
+
+const exec = promisify(childProcess.exec);
+const version = (await exec('git log -n 1 --pretty=format:"%H"')).stdout;
 
 interface TranslatedRoute {
     paths: string[];
@@ -41,9 +45,6 @@ if (process.platform === 'win32') {
     // A small hack, for Windows can't have nice things.
     __dirname = __dirname.slice(1);
 }
-
-const versionFile = `${__dirname}/cache/version`;
-const version = fs.existsSync(versionFile) ? fs.readFileSync(versionFile).toString('utf-8') : undefined;
 
 const esBuildOptions = {
     supported: {
@@ -73,10 +74,10 @@ export default defineNuxtConfig({
         },
     },
     runtimeConfig: {
+        version,
         public: {
             domainBase: undefined as string | undefined,
             env: 'home',
-            version,
             publicKey: '',
             turnstileSitekey: '',
             cloudfront: '',
@@ -157,6 +158,7 @@ export default defineNuxtConfig({
         define: {
             'import.meta.env.APP_ENV': JSON.stringify(process.env.APP_ENV || process.env.NODE_ENV),
             'import.meta.env.RUN_SNAPSHOT_TESTS': JSON.stringify(process.env.RUN_SNAPSHOT_TESTS),
+            'import.meta.env.VERSION': JSON.stringify(version),
         },
         resolve: {
             alias: {

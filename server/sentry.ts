@@ -1,19 +1,19 @@
-import fs from 'fs';
+import childProcess from 'node:child_process';
+import { promisify } from 'node:util';
 
 import SentryCli from '@sentry/cli';
 
 import './setup.ts';
 import { getUrlForLocale } from '../src/domain.ts';
 
-const __dirname = new URL('.', import.meta.url).pathname;
+const exec = promisify(childProcess.exec);
+const version = (await exec('git log -n 1 --pretty=format:"%H"')).stdout;
 
 const notifyRelease = async () => {
     if (!process.env.NUXT_PUBLIC_SENTRY_DSN) {
         process.stdout.write('SENTRY_DSN is not defined, skipping deployment information to Sentry');
         return;
     }
-
-    const version = fs.readFileSync(`${__dirname}/../cache/version`, 'utf-8');
 
     const sentryCli = new SentryCli();
     await sentryCli.releases.new(version);
@@ -29,7 +29,6 @@ const notifyDeployment = async () => {
         return;
     }
 
-    const version = fs.readFileSync(`${__dirname}/../cache/version`, 'utf-8');
     const environment = process.env.NUXT_PUBLIC_ENV ?? 'default';
 
     const sentryCli = new SentryCli();

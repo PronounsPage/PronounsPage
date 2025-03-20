@@ -22,7 +22,6 @@ import calendarRoute from './express/calendar.ts';
 import censusRoute from './express/census.ts';
 import discord from './express/discord.ts';
 import grantOverridesRoute from './express/grantOverrides.ts';
-import homeRoute from './express/home.ts';
 import imagesRoute from './express/images.ts';
 import inclusiveRoute from './express/inclusive.ts';
 import mfaRoute from './express/mfa.ts';
@@ -164,7 +163,6 @@ router.use(async function (req, res, next) {
 router.use(grantOverridesRoute);
 router.use(grant.express()(config));
 
-router.use(homeRoute);
 router.use(sentryRoute);
 
 router.use(userRoute);
