@@ -1,0 +1,17 @@
+import { getLocale, loadPronouns } from '~/server/data.ts';
+import { getPronounExamples, makePublicPronoun } from '~/server/pronouns.ts';
+import type { PublicPronoun } from '~/server/pronouns.ts';
+
+export default defineEventHandler(async (event) => {
+    const locale = getLocale(event);
+    const [pronouns, examples] = await Promise.all([loadPronouns(locale), getPronounExamples(event)]);
+
+    const publicPronouns: Record<string, PublicPronoun> = {};
+    for (const [name, pronoun] of Object.entries(pronouns)) {
+        if (pronoun.hidden) {
+            continue;
+        }
+        publicPronouns[name] = makePublicPronoun(pronoun, examples);
+    }
+    return publicPronouns;
+});
