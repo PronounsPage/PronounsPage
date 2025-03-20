@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import type SourceSubmitForm from '~/components/SourceSubmitForm.vue';
 import { Source, SourceLibrary } from '~/src/classes.ts';
-import type { SourceRaw } from '~/src/classes.ts';
 import { loadPronounLibrary } from '~/src/data.ts';
 import { changeSourceInjectionKey } from '~/src/injectionKeys.ts';
 
@@ -22,7 +21,7 @@ useSimpleHead({
 
 const filter = useFilterWithCategory();
 
-const { data: rawSources } = await useFetch<SourceRaw[]>('/api/sources', { lazy: true });
+const { data: rawSources } = await useFetch('/api/sources', { lazy: true });
 const sourceLibrary = computed(() => {
     if (rawSources.value === null) {
         return undefined;

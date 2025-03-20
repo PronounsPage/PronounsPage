@@ -1,8 +1,8 @@
 import SQL from 'sql-template-strings';
 
 import type { Database } from '~/server/db.ts';
-import type { SourceRow } from '~/server/express/sources.ts';
 import type { UserRow } from '~/server/express/user.ts';
+import type { SourceRow } from '~/server/sources.ts';
 import type { IsGrantedFn } from '~/server/utils/useAuthentication.ts';
 import { clearKey } from '~/src/helpers.ts';
 import type { User } from '~/src/user.ts';

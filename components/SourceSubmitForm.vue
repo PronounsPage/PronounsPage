@@ -80,7 +80,7 @@ const edit = (source: Source): void => {
 defineExpose({ edit });
 
 const pronounLibrary = await loadPronounLibrary(config);
-const { data: keys } = await useFetch('/api/sources/keys', { lazy: true, default: () => [] });
+const { data: keys } = await useFetch('/api/sources/keys', { lazy: true, default: () => ({}) });
 </script>
 
 <template>

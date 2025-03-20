@@ -97,7 +97,7 @@ const focus = (editable = true): void => {
 defineExpose({ edit, focus });
 
 const abbreviations = await loadNounAbbreviations();
-const { data: sourcesKeys } = await useFetch('/api/sources/keys', { lazy: true, default: () => [] });
+const { data: sourcesKeys } = await useFetch('/api/sources/keys', { lazy: true, default: () => ({}) });
 </script>
 
 <template>
