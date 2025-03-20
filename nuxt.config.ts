@@ -113,7 +113,19 @@ export default defineNuxtConfig({
         esbuild: {
             options: esBuildOptions,
         },
-        // preset: 'node-cluster',
+        preset: 'node-cluster',
+        storage: {
+            calendar: {
+                driver: 'fs-lite',
+                base: 'calendar',
+            },
+        },
+        devStorage: {
+            session: {
+                driver: 'fs',
+                base: './.data/session',
+            },
+        },
     },
     serverHandlers: [
         {

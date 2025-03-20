@@ -10,6 +10,8 @@ const props = defineProps<{
 
 const chunk = computed(() => props.itemKey.replace(/^.+:/, ''));
 
+const isOpen = ref(false);
+
 const sumSize = (tree: Tree): number => {
     return [...tree.values()].map((node) => {
         if (node instanceof Map) {
@@ -22,7 +24,7 @@ const sumSize = (tree: Tree): number => {
 </script>
 
 <template>
-    <details>
+    <details @toggle="isOpen = $event.newState === 'open'">
         <summary>
             <span class="py-1 d-inline-flex justify-content-between">
                 <code>{{ chunk }}</code>
@@ -31,7 +33,7 @@ const sumSize = (tree: Tree): number => {
                 </span>
             </span>
         </summary>
-        <div class="ps-2 border-start border-secondary">
+        <div v-if="isOpen" class="ps-2 border-start border-secondary">
             <template v-for="[childChunk, childNode] of tree.entries()" :key="childChunk">
                 <AdminStorageTree
                     v-if="childNode instanceof Map"

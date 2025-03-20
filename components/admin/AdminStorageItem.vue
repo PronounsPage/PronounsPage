@@ -54,8 +54,7 @@ const remove = async () => {
                 </span>
             </span>
         </summary>
-
-        <div class="ps-3">
+        <div v-if="isOpen" class="ps-3">
             <template v-if="contentAsyncData.status.value === 'success'">
                 <img
                     v-if="itemKey.endsWith('.png')"
