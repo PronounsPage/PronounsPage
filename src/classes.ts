@@ -1317,16 +1317,16 @@ export class TermsEntry implements Entry {
 export interface NameRaw {
     id: string;
     name: string;
-    origin: string;
-    meaning: string;
-    usage: string;
-    legally: string;
-    pros: string;
-    cons: string;
-    notablePeople: string;
-    links: string;
-    namedays: string;
-    namedaysComment: string;
+    origin: string | null;
+    meaning: string | null;
+    usage: string | null;
+    legally: string | null;
+    pros: string | null;
+    cons: string | null;
+    notablePeople: string | null;
+    links: string | null;
+    namedays: string | null;
+    namedaysComment: string | null;
     approved: boolean;
     base_id: string | null;
     author: string | null;
@@ -1335,16 +1335,16 @@ export interface NameRaw {
 export class Name {
     id: string;
     name: string;
-    origin: string;
-    meaning: string;
-    usage: string;
-    legally: string;
+    origin: string | null;
+    meaning: string | null;
+    usage: string | null;
+    legally: string | null;
     pros: string[];
     cons: string[];
     notablePeople: string[];
     links: string[];
     namedays: string[];
-    namedaysComment: string;
+    namedaysComment: string | null;
     approved: boolean;
     base: string | null;
     author: string | null;

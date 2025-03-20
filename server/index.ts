@@ -22,7 +22,6 @@ import discord from './express/discord.ts';
 import grantOverridesRoute from './express/grantOverrides.ts';
 import imagesRoute from './express/images.ts';
 import mfaRoute from './express/mfa.ts';
-import namesRoute from './express/names.ts';
 import profileRoute from './express/profile.ts';
 import pronounceRoute from './express/pronounce.ts';
 import sentryRoute from './express/sentry.ts';
@@ -33,7 +32,6 @@ import { config } from './social.ts';
 
 import { closeAuditLogConnection } from '~/server/audit.ts';
 import { getLocale } from '~/server/data.ts';
-import { isAllowedToPost } from '~/server/user.ts';
 
 class StorageStore extends session.Store {
     get(sid: string, callback: (err: unknown, session?: (session.SessionData | null)) => void): void {
@@ -133,7 +131,6 @@ router.use(async function (req, res, next) {
         req.isGranted = authentication.isGranted;
         req.locales = buildLocaleList(locale, locale === '_');
         req.db = new LazyDatabase();
-        req.isUserAllowedToPost = (): Promise<boolean> => isAllowedToPost(req.db, req.user);
         res.on('finish', async () => {
             await req.db.close();
             await closeAuditLogConnection();
@@ -159,7 +156,6 @@ router.use(adminRoute);
 router.use(mfaRoute);
 router.use(pronounceRoute);
 router.use(censusRoute);
-router.use(namesRoute);
 router.use(imagesRoute);
 router.use(calendarRoute);
 router.use(translationsRoute);
