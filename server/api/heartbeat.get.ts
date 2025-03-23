@@ -7,7 +7,6 @@ export default defineEventHandler(async () => {
     const db = useDatabase();
 
     try {
-        throw 'a';
         const { migrationsCount } = await db.get(SQL`SELECT COUNT(*) as migrationsCount FROM migrations`) as { migrationsCount: number };
 
         return {
