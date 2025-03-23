@@ -67,6 +67,13 @@ const visibleEntriesByYear = computed(() => {
 
         <T>links.translinguistics.intro</T>
 
+        <div v-if="$te('links.academic.discord')" class="alert alert-info">
+            <p class="mb-0">
+                <Icon v="comments" :size="2" class="float-start me-2 my-2" />
+                <T>links.academic.discord</T>
+            </p>
+        </div>
+
         <section itemscope itemtype="https://schema.org/FAQPage">
             <Answer
                 v-for="question in Object.keys($t('links.translinguistics.faq'))"
