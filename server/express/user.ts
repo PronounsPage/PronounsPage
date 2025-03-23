@@ -38,6 +38,7 @@ import type { SocialProfilePayload } from '../social.ts';
 import { addMfaInfo } from './mfa.ts';
 
 import { getLocale, loadConfig, loadTranslator } from '~/server/data.ts';
+import { getUrlForLocale } from '~/src/domain.ts';
 import type { Translator } from '~/src/translator.ts';
 
 export interface UserRow {
@@ -795,7 +796,7 @@ router.get('/user/social/:provider', handleErrorAsync(async (req, res) => {
             return `/${config.user.route}`;
         }
         const host = env === 'development' || process.env.NUXT_PUBLIC_ENV === 'test'
-            ? ''
+            ? getUrlForLocale(req.session.socialRedirect)
             : buildLocaleList(config.locale, true)[req.session.socialRedirect].url;
         delete req.session.socialRedirect;
 

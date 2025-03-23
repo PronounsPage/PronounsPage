@@ -154,7 +154,7 @@ export default defineEventHandler(async (event) => {
     const db = useDatabase();
 
     const key = await getBannerKey(path, db, config, translator, pronounLibrary);
-    const banner = await useStorage('data').getItemRaw<Buffer>(`banner:${key}`);
+    const banner = await useStorage('data').getItemRaw<Buffer>(`banner:${config.locale}:${key}`);
     appendHeader(event, 'content-type', mime);
     return banner;
 });

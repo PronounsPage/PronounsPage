@@ -5,6 +5,8 @@ import jwt from '~/server/jwt.ts';
 import { isGrantedForUser } from '~/src/helpers.ts';
 import type { User } from '~/src/user.ts';
 
+export type IsGrantedFn = (area?: string, locale?: string) => boolean;
+
 export default async (event: H3Event) => {
     let rawUser = undefined;
 

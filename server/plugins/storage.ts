@@ -1,8 +1,15 @@
-import { defineNitroPlugin, useStorage } from 'nitropack/runtime';
-import fsLiteDriver from 'unstorage/drivers/fs-lite';
+import redisDriver from 'unstorage/drivers/redis';
 
-export default defineNitroPlugin(async () => {
-    // should be resolved when Nitro releases a nev version https://github.com/nitrojs/nitro/issues/3017
-    await useStorage().unmount('data');
-    useStorage().mount('data', fsLiteDriver({ base: '.data/kv' }));
+export default defineNitroPlugin(() => {
+    const runtimeConfig = useRuntimeConfig();
+    const storage = useStorage();
+
+    if (!import.meta.dev) {
+        storage.mount('cache', redisDriver({
+            base: `${runtimeConfig.public.env}:cache`,
+        }));
+        storage.mount('session', redisDriver({
+            base: `${runtimeConfig.public.env}:session`,
+        }));
+    }
 });

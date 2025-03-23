@@ -31,8 +31,6 @@ stop:
 	node_modules/.bin/avris-daemonise stop webserver
 
 build: install
-	mkdir -p ./cache
-	git log -n 1 --pretty=format:"%H" > ./cache/version
 	pnpm build
 	pnpm run-file server/sentry.ts release
 

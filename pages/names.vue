@@ -6,7 +6,7 @@ import useConfig from '~/composables/useConfig.ts';
 import useDialogue from '~/composables/useDialogue.ts';
 import useHash from '~/composables/useHash.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
-import { Name, type NameRaw } from '~/src/classes.ts';
+import { Name } from '~/src/classes.ts';
 import { buildDict } from '~/src/helpers.ts';
 
 definePageMeta({
@@ -21,7 +21,7 @@ useSimpleHead({
 const { handleHash, setHash } = useHash();
 
 const namesAsyncData = useAsyncData(async () => {
-    const namesRaw = await $fetch<NameRaw[]>('/api/names');
+    const namesRaw = await $fetch('/api/names');
 
     return buildDict(function* () {
         const sorted = namesRaw.sort((a, b) => {

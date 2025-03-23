@@ -6,13 +6,10 @@ import session from 'express-session';
 import grant from 'grant';
 import { useBase } from 'h3';
 import { defineExpressHandler, getH3Event } from 'h3-express';
-import memorystore from 'memorystore';
-import SQL from 'sql-template-strings';
 
 import buildLocaleList from '../src/buildLocaleList.ts';
 import { longtimeCookieSetting } from '../src/cookieSettings.ts';
 import formatError from '../src/error.ts';
-import type { User } from '../src/user.ts';
 
 import './dotenv.ts';
 
@@ -23,19 +20,12 @@ import calendarRoute from './express/calendar.ts';
 import censusRoute from './express/census.ts';
 import discord from './express/discord.ts';
 import grantOverridesRoute from './express/grantOverrides.ts';
-import homeRoute from './express/home.ts';
 import imagesRoute from './express/images.ts';
-import inclusiveRoute from './express/inclusive.ts';
 import mfaRoute from './express/mfa.ts';
-import namesRoute from './express/names.ts';
-import nounsRoute from './express/nouns.ts';
 import profileRoute from './express/profile.ts';
 import pronounceRoute from './express/pronounce.ts';
-import pronounsRoute from './express/pronouns.ts';
 import sentryRoute from './express/sentry.ts';
-import sourcesRoute from './express/sources.ts';
 import subscriptionRoute from './express/subscription.ts';
-import termsRoute from './express/terms.ts';
 import translationsRoute from './express/translations.ts';
 import userRoute from './express/user.ts';
 import { config } from './social.ts';
@@ -43,7 +33,26 @@ import { config } from './social.ts';
 import { closeAuditLogConnection } from '~/server/audit.ts';
 import { getLocale } from '~/server/data.ts';
 
-const MemoryStore = memorystore(session);
+class StorageStore extends session.Store {
+    get(sid: string, callback: (err: unknown, session?: (session.SessionData | null)) => void): void {
+        useStorage('session').getItem<session.SessionData>(sid)
+            .then((session) => callback(null, session))
+            .catch((error) => callback(error));
+    }
+
+    set(sid: string, session: session.SessionData, callback?: (err?: unknown) => void): void {
+        // unwrap session to make it a primitive object (otherwise unstorage will reject serializing the object)
+        useStorage('session').setItem(sid, { ...session }, { ttl: 24 * 60 * 60 })
+            .then(() => callback?.())
+            .catch((error) => callback?.(error));
+    }
+
+    destroy(sid: string, callback?: (err?: unknown) => void): void {
+        useStorage('session').removeItem(sid)
+            .then(() => callback?.())
+            .catch((error) => callback?.(error));
+    }
+}
 
 const router = express.Router();
 
@@ -52,9 +61,7 @@ router.use(session({
     cookie: { ...longtimeCookieSetting, sameSite: undefined }, // somehow, sameSite=lax breaks sign-in with apple 🙄
     resave: false,
     saveUninitialized: false,
-    store: new MemoryStore({
-        checkPeriod: 86400000, // 24h
-    }),
+    store: new StorageStore(),
 }));
 
 export class LazyDatabase implements Database {
@@ -106,6 +113,7 @@ export class LazyDatabase implements Database {
         if (this.db !== null) {
             try {
                 await this.db.close();
+                this.db = null;
             } catch (error) {
                 Sentry.captureException(error);
             }
@@ -123,13 +131,6 @@ router.use(async function (req, res, next) {
         req.isGranted = authentication.isGranted;
         req.locales = buildLocaleList(locale, locale === '_');
         req.db = new LazyDatabase();
-        req.isUserAllowedToPost = async (): Promise<boolean> => {
-            if (!req.user) {
-                return false;
-            }
-            const user = await req.db.get(SQL`SELECT bannedReason FROM users WHERE id = ${req.user.id}`) as Pick<User, 'bannedReason'>;
-            return user && !user.bannedReason;
-        };
         res.on('finish', async () => {
             await req.db.close();
             await closeAuditLogConnection();
@@ -147,21 +148,14 @@ router.use(async function (req, res, next) {
 router.use(grantOverridesRoute);
 router.use(grant.express()(config));
 
-router.use(homeRoute);
 router.use(sentryRoute);
 
 router.use(userRoute);
 router.use(profileRoute);
 router.use(adminRoute);
 router.use(mfaRoute);
-router.use(pronounsRoute);
-router.use(sourcesRoute);
-router.use(nounsRoute);
-router.use(inclusiveRoute);
-router.use(termsRoute);
 router.use(pronounceRoute);
 router.use(censusRoute);
-router.use(namesRoute);
 router.use(imagesRoute);
 router.use(calendarRoute);
 router.use(translationsRoute);

@@ -13,7 +13,6 @@ declare global {
             isGranted: (area?: string, locale?: string) => boolean;
             locales: Record<string, LocaleDescription>;
             db: Database;
-            isUserAllowedToPost: () => Promise<boolean>;
         }
 
         export interface Response {

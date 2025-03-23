@@ -569,7 +569,7 @@ export const formatSize = (number: number): string => {
     if (number > 1000) {
         return `${Math.round(10 * number / 1000) / 10}\u00a0kB`;
     }
-    return number.toString();
+    return `${number.toString()}\u00a0B`;
 };
 
 export const executeUnlessPrerendering = (fn: () => void): (() => void) => {

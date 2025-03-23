@@ -4,7 +4,6 @@ import type { ComponentExposed } from 'vue-component-type-helpers';
 import type Table from '~/components/Table.vue';
 import type TermsSubmitForm from '~/components/TermsSubmitForm.vue';
 import { TermsEntry } from '~/src/classes.ts';
-import type { TermsEntryRaw } from '~/src/classes.ts';
 import { loadCalendar } from '~/src/data.ts';
 import { buildDict, clearLinkedText } from '~/src/helpers.ts';
 
@@ -26,7 +25,7 @@ watch(filter, () => {
 const form = useTemplateRef<InstanceType<typeof TermsSubmitForm>>('form');
 
 const entriesAsyncData = useAsyncData(async () => {
-    const entriesRaw = await $fetch<TermsEntryRaw[]>('/api/terms');
+    const entriesRaw = await $fetch('/api/terms');
 
     return buildDict(function* () {
         const sorted = entriesRaw.sort((a, b) => {

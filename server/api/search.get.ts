@@ -7,15 +7,17 @@ import type { MatchInfo, SearchResult, AsPlainObject, Options } from 'minisearch
 import type { RuntimeConfig } from 'nuxt/schema';
 
 import type { Config } from '~/locale/config.ts';
+import localeDescriptions from '~/locale/locales.ts';
 import { getPosts } from '~/server/blog.ts';
 import { getLocale, loadCalendar, loadConfig, loadPronounLibrary, loadTranslator } from '~/server/data.ts';
-import { getInclusiveEntries } from '~/server/express/inclusive.ts';
-import { getNounEntries } from '~/server/express/nouns.ts';
-import { getSourcesEntries } from '~/server/express/sources.ts';
-import { getTermsEntries } from '~/server/express/terms.ts';
+import { getInclusiveEntries } from '~/server/inclusive.ts';
+import { getNounEntries } from '~/server/nouns.ts';
 import { rootDir } from '~/server/paths.ts';
+import { getSourcesEntries } from '~/server/sources.ts';
+import { getTermsEntries } from '~/server/terms.ts';
 import { shortForVariant } from '~/src/buildPronoun.ts';
 import { Day } from '~/src/calendar/helpers.ts';
+import { getUrlForLocale } from '~/src/domain.ts';
 import forbidden from '~/src/forbidden.ts';
 import { clearLinkedText, buildImageUrl } from '~/src/helpers.ts';
 import { genders, gendersWithNumerus } from '~/src/nouns.ts';
@@ -140,6 +142,24 @@ const transformResult = (indices: Map<SearchDocument['kind'],
 };
 
 const kinds: SearchKind[] = [
+    {
+        kind: 'locale',
+        async getDocuments(config) {
+            return localeDescriptions
+                .filter((localeDescription) => localeDescription.code !== config.locale)
+                .map((localeDescription, id): SearchDocument => {
+                    const url = getUrlForLocale(localeDescription.code, useRuntimeConfig().public.domainBase);
+                    return {
+                        id,
+                        kind: this.kind,
+                        url,
+                        title: localeDescription.fullName,
+                        content: url,
+                        contentHidden: localeDescription.nameEnglish,
+                    };
+                });
+        },
+    },
     {
         kind: 'page',
         options: {
@@ -370,10 +390,14 @@ const kinds: SearchKind[] = [
                     url: `/${encodeURIComponent(config.contact.route)}`,
                     title: translator.translate('contact.header'),
                     content: [
-                        translator.translate('contact.faq'),
-                        translator.translate('contact.technical'),
-                        translator.translate('contact.hate'),
+                        translator.has('contact.faq')
+                            ? translator.translate('contact.faq')
+                            : '',
+                        translator.has('contact.technical')
+                            ? translator.translate('contact.technical')
+                            : '',
                         translator.translate('contact.language'),
+                        translator.translate('localise.long'),
                     ].join(' '),
                 });
             }

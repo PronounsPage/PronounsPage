@@ -17,7 +17,7 @@ const { data: sourcesRaw } = useAsyncData(async () => {
 });
 
 const sources = computed(() => {
-    if (!key) {
+    if (!key || !sourcesRaw.value) {
         return;
     }
 
