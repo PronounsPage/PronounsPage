@@ -184,16 +184,16 @@ export interface Entry {
     matches(filter: Filter): boolean;
 }
 
-type SourceType = '' | 'Book' | 'Article' | 'Movie' | 'Series' | 'Song' | 'Poetry' | 'Comics' | 'Game' | 'Other';
+export type SourceType = '' | 'Book' | 'Article' | 'Movie' | 'Series' | 'Song' | 'Poetry' | 'Comics' | 'Game' | 'Other';
 
 export interface SourceRaw {
     id: string;
     pronouns: string;
     type: SourceType;
-    author: string;
+    author: string | null;
     title: string;
-    extra: string;
-    year: number;
+    extra: string | null;
+    year: number | null;
     fragments?: string;
     comment?: string | null;
     link?: string | null;
@@ -211,10 +211,10 @@ export class Source implements Entry {
     id: string;
     pronouns: string[];
     type: SourceType;
-    author: string;
+    author: string | null;
     title: string;
-    extra: string;
-    year: number;
+    extra: string | null;
+    year: number | null;
     fragments: string[];
     comment: string | null;
     link: string | null;
@@ -1153,8 +1153,8 @@ export interface InclusiveEntryRaw {
     author: string;
     approved?: boolean;
     base_id?: string | null;
-    categories?: string;
-    links?: string;
+    categories?: string | null;
+    links?: string | null;
     clarification?: string | null;
 }
 
@@ -1182,7 +1182,7 @@ export class InclusiveEntry implements Entry {
         this.approved = !!approved;
         this.base = base_id;
         this.categories = categories ? categories.split(',') : [];
-        this.links = JSON.parse(links);
+        this.links = links ? JSON.parse(links) : [];
         this.clarification = clarification || null;
     }
 
@@ -1224,10 +1224,10 @@ export class InclusiveEntry implements Entry {
 export interface TermsEntryRaw {
     id: string;
     term: string;
-    original: string;
+    original: string | null;
     key?: string | null;
     definition: string;
-    author: string;
+    author: string | null;
     category?: string | null;
     flags?: string;
     images?: string;
@@ -1243,7 +1243,7 @@ export class TermsEntry implements Entry {
     original: string[];
     key: string | null;
     definition: string;
-    author: string;
+    author: string | null;
     categories: string[];
     flags: string[];
     images: string[];
@@ -1317,16 +1317,16 @@ export class TermsEntry implements Entry {
 export interface NameRaw {
     id: string;
     name: string;
-    origin: string;
-    meaning: string;
-    usage: string;
-    legally: string;
-    pros: string;
-    cons: string;
-    notablePeople: string;
-    links: string;
-    namedays: string;
-    namedaysComment: string;
+    origin: string | null;
+    meaning: string | null;
+    usage: string | null;
+    legally: string | null;
+    pros: string | null;
+    cons: string | null;
+    notablePeople: string | null;
+    links: string | null;
+    namedays: string | null;
+    namedaysComment: string | null;
     approved: boolean;
     base_id: string | null;
     author: string | null;
@@ -1335,16 +1335,16 @@ export interface NameRaw {
 export class Name {
     id: string;
     name: string;
-    origin: string;
-    meaning: string;
-    usage: string;
-    legally: string;
+    origin: string | null;
+    meaning: string | null;
+    usage: string | null;
+    legally: string | null;
     pros: string[];
     cons: string[];
     notablePeople: string[];
     links: string[];
     namedays: string[];
-    namedaysComment: string;
+    namedaysComment: string | null;
     approved: boolean;
     base: string | null;
     author: string | null;

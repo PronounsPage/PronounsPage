@@ -12,7 +12,6 @@ const translationModeVisibleCookie = useCookie('translationModeVisible', session
 
 const { $translator: translator, $isGranted: isGranted } = useNuxtApp();
 const config = useConfig();
-const runtimeConfig = useRuntimeConfig();
 const store = useMainStore();
 
 const links = groupBy(
@@ -20,7 +19,7 @@ const links = groupBy(
     (l) => l.group,
 );
 
-const versionFrontend = runtimeConfig.public.version;
+const versionFrontend = import.meta.env.VERSION;
 const versionBackend = useFetch('/api/version', { server: false, lazy: true });
 
 const dialogue = useDialogue();

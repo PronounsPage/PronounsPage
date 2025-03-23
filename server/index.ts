@@ -6,12 +6,10 @@ import session from 'express-session';
 import grant from 'grant';
 import { useBase } from 'h3';
 import { defineExpressHandler, getH3Event } from 'h3-express';
-import SQL from 'sql-template-strings';
 
 import buildLocaleList from '../src/buildLocaleList.ts';
 import { longtimeCookieSetting } from '../src/cookieSettings.ts';
 import formatError from '../src/error.ts';
-import type { User } from '../src/user.ts';
 
 import './dotenv.ts';
 
@@ -22,19 +20,12 @@ import calendarRoute from './express/calendar.ts';
 import censusRoute from './express/census.ts';
 import discord from './express/discord.ts';
 import grantOverridesRoute from './express/grantOverrides.ts';
-import homeRoute from './express/home.ts';
 import imagesRoute from './express/images.ts';
-import inclusiveRoute from './express/inclusive.ts';
 import mfaRoute from './express/mfa.ts';
-import namesRoute from './express/names.ts';
-import nounsRoute from './express/nouns.ts';
 import profileRoute from './express/profile.ts';
 import pronounceRoute from './express/pronounce.ts';
-import pronounsRoute from './express/pronouns.ts';
 import sentryRoute from './express/sentry.ts';
-import sourcesRoute from './express/sources.ts';
 import subscriptionRoute from './express/subscription.ts';
-import termsRoute from './express/terms.ts';
 import translationsRoute from './express/translations.ts';
 import userRoute from './express/user.ts';
 import { config } from './social.ts';
@@ -140,13 +131,6 @@ router.use(async function (req, res, next) {
         req.isGranted = authentication.isGranted;
         req.locales = buildLocaleList(locale, locale === '_');
         req.db = new LazyDatabase();
-        req.isUserAllowedToPost = async (): Promise<boolean> => {
-            if (!req.user) {
-                return false;
-            }
-            const user = await req.db.get(SQL`SELECT bannedReason FROM users WHERE id = ${req.user.id}`) as Pick<User, 'bannedReason'>;
-            return user && !user.bannedReason;
-        };
         res.on('finish', async () => {
             await req.db.close();
             await closeAuditLogConnection();
@@ -164,21 +148,14 @@ router.use(async function (req, res, next) {
 router.use(grantOverridesRoute);
 router.use(grant.express()(config));
 
-router.use(homeRoute);
 router.use(sentryRoute);
 
 router.use(userRoute);
 router.use(profileRoute);
 router.use(adminRoute);
 router.use(mfaRoute);
-router.use(pronounsRoute);
-router.use(sourcesRoute);
-router.use(nounsRoute);
-router.use(inclusiveRoute);
-router.use(termsRoute);
 router.use(pronounceRoute);
 router.use(censusRoute);
-router.use(namesRoute);
 router.use(imagesRoute);
 router.use(calendarRoute);
 router.use(translationsRoute);

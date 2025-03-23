@@ -207,7 +207,7 @@ const generatorResult = computed(() => {
 
 const sources = ref<Record<string, Source[] | undefined>>();
 onMounted(async () => {
-    const rawSources = await $fetch('/api/sources?pronoun=dukatywy');
+    const rawSources = await $fetch('/api/sources', { query: { pronoun: 'dukatywy' } });
     sources.value = {
         '': new SourceLibrary(config, rawSources).getForPronoun('dukatywy'),
     };
