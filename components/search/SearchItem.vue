@@ -6,6 +6,7 @@ const props = defineProps<{
 }>();
 
 const iconBySearchKind: Record<SearchDocument['kind'], string> = {
+    locale: 'language',
     page: 'file',
     pronoun: 'tags',
     noun: 'book',

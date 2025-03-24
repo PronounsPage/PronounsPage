@@ -1,9 +1,9 @@
 import { DateTime, Settings } from 'luxon';
 
 import baseTranslations from '~/locale/_base/translations.suml';
-import type { Translations } from '~/locale/translations.ts';
 import buildLocaleList from '~/src/buildLocaleList.ts';
 import type { Pronoun } from '~/src/classes.ts';
+import { loadConfig, loadTranslations } from '~/src/data.ts';
 import { buildDict } from '~/src/helpers.ts';
 import { Translator } from '~/src/translator.ts';
 
@@ -20,11 +20,6 @@ declare module 'vue' {
         (key: string, params?: Record<string, string | number>, warn?: boolean): NoInfer<T>;
     }
 }
-
-const loadTranslations = async (): Promise<Translations> => {
-    const runtimeConfig = useRuntimeConfig();
-    return (await import(`~/locale/${runtimeConfig.public.locale}/translations.suml`)).default;
-};
 
 export default defineNuxtPlugin({
     enforce: 'pre',

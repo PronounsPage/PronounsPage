@@ -7,12 +7,15 @@ import { newDate } from '../src/helpers.ts';
 import dbConnection from './db.ts';
 import mailer from './mailer.ts';
 
+import { loadTranslator } from '~/server/data.ts';
+
 const execute = process.env.EXECUTE === '1';
 console.log(execute ? 'WILL EXECUTE!' : 'Dry run');
 
 const now = +newDate();
 const month = 30 * 24 * 60 * 60 * 1000;
 const week = 7 * 24 * 60 * 60 * 1000;
+const twoWeeks = 14 * 24 * 60 * 60 * 1000;
 
 const sleep = (ms) => new Promise((res) => setTimeout(res, ms));
 
@@ -55,7 +58,9 @@ async function warnInactive(db) {
             if (userRefreshed.bannedReason !== null) {
                 continue;
             }
-            mailer(userRefreshed.email, 'inactivityWarning', { username: userRefreshed.username });
+            await mailer(userRefreshed.email, 'inactivityWarning', await loadTranslator('_'), {
+                username: userRefreshed.username,
+            });
         } catch (error) {
             Sentry.captureException(error);
         }
@@ -70,14 +75,18 @@ async function removeWarned(db) {
         SELECT u.id, u.username, u.email
         FROM users u
         WHERE (
-                u.id NOT IN (
-                SELECT DISTINCT p.userId
-                FROM profiles p
+            (
+                u.id NOT IN (SELECT DISTINCT p.userId FROM profiles p)
+                AND lastActive < ${now - month}
+                AND inactiveWarning IS NOT NULL
+                AND inactiveWarning < ${now - week}
             )
-            OR bannedReason IS NOT NULL
+            OR (
+                bannedReason IS NOT NULL
+                AND inactiveWarning IS NOT NULL
+                AND inactiveWarning < ${now - twoWeeks}
+            )
           )
-          AND inactiveWarning IS NOT NULL
-          AND inactiveWarning < ${now - week}
     `);
 
     console.log(users.length);

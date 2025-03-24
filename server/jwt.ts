@@ -7,6 +7,8 @@ import type { KeyLike, JWTPayload } from 'jose';
 
 import { rootDir } from './paths.ts';
 
+import { getUrlForLocale, getUrlsForAllLocales } from '~/src/domain.ts';
+
 class Jwt {
     constructor(private privateKey: KeyLike, private publicKey: KeyLike) {}
 
@@ -19,21 +21,31 @@ class Jwt {
         return new Jwt(privateKey, publicKey);
     }
 
-    async sign(payload: JWTPayload, expiresIn = '365d'): Promise<string> {
+    async sign(
+        locale: string,
+        payload: JWTPayload,
+        expiresIn = '365d',
+        domainBase: string | undefined = undefined,
+    ): Promise<string> {
         return await new SignJWT(payload)
             .setProtectedHeader({ alg: 'RS256' })
             .setExpirationTime(expiresIn)
-            .setAudience(JSON.parse(process.env.NUXT_PUBLIC_ALL_LOCALES_URLS ?? '[]'))
-            .setIssuer(process.env.NUXT_PUBLIC_BASE_URL!)
+            .setAudience(getUrlsForAllLocales(locale, false, domainBase))
+            .setIssuer(getUrlForLocale(locale, domainBase))
             .sign(this.privateKey);
     }
 
-    async validate<PayloadType = JWTPayload>(token: string): Promise<PayloadType | undefined> {
+    async validate<PayloadType = JWTPayload>(
+        locale: string,
+        token: string,
+        domainBase: string | undefined = undefined,
+    ): Promise<PayloadType | undefined> {
+        const urls = getUrlsForAllLocales(locale, false, domainBase);
         try {
             const { payload } = await jwtVerify<PayloadType>(token, this.publicKey, {
                 algorithms: ['RS256'],
-                audience: JSON.parse(process.env.NUXT_PUBLIC_ALL_LOCALES_URLS ?? '[]'),
-                issuer: JSON.parse(process.env.NUXT_PUBLIC_ALL_LOCALES_URLS ?? '[]'),
+                audience: urls,
+                issuer: urls,
             });
             return payload;
         } catch (error) {

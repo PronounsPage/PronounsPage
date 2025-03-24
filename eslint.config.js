@@ -8,7 +8,7 @@ import withNuxt from './.nuxt/eslint.config.mjs';
 export default withNuxt(
     {
         name: 'pronouns-page/ignores',
-        ignores: ['cache', 'census', 'data', 'dist', 'keys', 'new', 'public', 'pnpm-lock.yaml'],
+        ignores: ['census', 'data', 'dist', 'keys', 'new', 'public', 'pnpm-lock.yaml'],
     },
     {
         name: 'pronouns-page/typescript/type-info',
@@ -170,6 +170,11 @@ export default withNuxt(
             '@stylistic/one-var-declaration-per-line': 'warn',
             '@stylistic/operator-linebreak': 'warn',
             '@stylistic/switch-colon-spacing': 'warn',
+            '@stylistic/generator-star-spacing': ['warn', {
+                before: false,
+                after: true,
+                method: { before: false, after: false },
+            }],
         },
     }))
     .override('nuxt/vue/rules', {

@@ -1,4 +1,5 @@
-import fs from 'node:fs';
+import childProcess from 'node:child_process';
+import { promisify } from 'node:util';
 import path from 'path';
 
 import { resolvePath } from '@nuxt/kit';
@@ -13,8 +14,10 @@ import type { Translations } from './locale/translations.ts';
 import mdPlugin from './plugins/rollup/md.ts';
 import sumlPlugin from './plugins/rollup/suml.ts';
 import tsvPlugin from './plugins/rollup/tsv.ts';
-import dotenv from './server/dotenv.ts';
-import { loadSumlFromBase } from './server/loader.ts';
+import { loadSuml } from './server/loader.ts';
+
+const exec = promisify(childProcess.exec);
+const version = (await exec('git log -n 1 --pretty=format:"%H"')).stdout;
 
 interface TranslatedRoute {
     paths: string[];
@@ -27,10 +30,8 @@ declare module 'nuxt/app' {
     }
 }
 
-dotenv();
-
-const config = loadSumlFromBase('locale/_/config') as Config;
-const translations = loadSumlFromBase('locale/_/translations') as Translations;
+const config = await loadSuml<Config>('locale/_/config.suml');
+const translations = await loadSuml<Translations>('locale/_/translations.suml');
 
 const locale = config.locale;
 const title = translations.title;
@@ -44,9 +45,6 @@ if (process.platform === 'win32') {
     // A small hack, for Windows can't have nice things.
     __dirname = __dirname.slice(1);
 }
-
-const versionFile = `${__dirname}/cache/version`;
-const version = fs.existsSync(versionFile) ? fs.readFileSync(versionFile).toString('utf-8') : undefined;
 
 const esBuildOptions = {
     supported: {
@@ -76,13 +74,10 @@ export default defineNuxtConfig({
         },
     },
     runtimeConfig: {
+        version,
         public: {
-            locale: '_',
+            domainBase: undefined as string | undefined,
             env: 'home',
-            baseUrl: 'https://pronouns.page',
-            homeUrl: 'https://pronouns.page',
-            allLocalesUrls: ['https://pronouns.page'],
-            version,
             publicKey: '',
             turnstileSitekey: '',
             cloudfront: '',
@@ -119,6 +114,19 @@ export default defineNuxtConfig({
         esbuild: {
             options: esBuildOptions,
         },
+        preset: 'node-cluster',
+        storage: {
+            calendar: {
+                driver: 'fs-lite',
+                base: 'calendar',
+            },
+        },
+        devStorage: {
+            session: {
+                driver: 'fs',
+                base: './.data/session',
+            },
+        },
     },
     serverHandlers: [
         {
@@ -150,6 +158,7 @@ export default defineNuxtConfig({
         define: {
             'import.meta.env.APP_ENV': JSON.stringify(process.env.APP_ENV || process.env.NODE_ENV),
             'import.meta.env.RUN_SNAPSHOT_TESTS': JSON.stringify(process.env.RUN_SNAPSHOT_TESTS),
+            'import.meta.env.VERSION': JSON.stringify(version),
         },
         resolve: {
             alias: {
@@ -182,7 +191,6 @@ export default defineNuxtConfig({
                 'qr-code-styling',
                 'suml',
                 'uuid',
-                'vue3-lazy-hydration',
                 'vuedraggable',
                 'zh_cn_zh_tw',
             ],
@@ -213,7 +221,7 @@ export default defineNuxtConfig({
     hooks: {
         async 'pages:extend'(routes) {
             for (const code of codes) {
-                const config = loadSumlFromBase(`locale/${code}/config`) as Config;
+                const config = await loadSuml<Config>(`locale/${code}/config.suml`);
                 for (const subroute of config.nouns.subroutes || []) {
                     routes.push({
                         path: `/${encodeURIComponent(subroute)}`,

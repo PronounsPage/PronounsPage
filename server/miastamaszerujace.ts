@@ -11,6 +11,8 @@ import type { MiastamaszerujaceEvent } from '../src/calendar/helpers.ts';
 
 import mailer from './mailer.ts';
 
+import { loadTranslator } from '~/server/data.ts';
+
 const __dirname = new URL('.', import.meta.url).pathname;
 
 const year = Day.today().year;
@@ -60,12 +62,12 @@ const fetchEvents = async (): Promise<MiastamaszerujaceEvent[]> => {
     const events = await fetchEvents();
     console.log(events);
 
-    const dir = `${__dirname}/../public/calendar`;
+    const dir = `${__dirname}/../calendar/pl`;
     const path = `${dir}/miastamaszerujace-${year}.json`;
     const previous = fs.existsSync(path) ? JSON.parse(fs.readFileSync(path).toString('utf-8')) : [];
     if (JSON.stringify(events) !== JSON.stringify(previous)) {
         console.log('wykryto zmiany, wysyłam maila');
-        mailer('kontakt@zaimki.pl', 'miastamaszerujace', {
+        await mailer('kontakt@zaimki.pl', 'miastamaszerujace', await loadTranslator('_'), {
             before: JSON.stringify(previous, null, 4),
             after: JSON.stringify(events, null, 4),
             maxwidth: '100%',

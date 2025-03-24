@@ -8,6 +8,8 @@ const props = defineProps<{
     details?: boolean;
 }>();
 
+const config = useConfig();
+
 const { data: postsFull } = useAsyncData(`posts-${JSON.stringify(props.posts)}`, async () => {
     if (!props.posts.length) {
         return [];
@@ -16,7 +18,8 @@ const { data: postsFull } = useAsyncData(`posts-${JSON.stringify(props.posts)}`,
         return props.posts as Post[];
     }
     return await $fetch('/api/blog', {
-        params: {
+        query: {
+            locale: config.locale,
             slugs: props.posts,
         },
     });

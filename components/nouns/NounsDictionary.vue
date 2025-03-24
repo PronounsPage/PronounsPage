@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type NounsSubmitForm from '~/components/nouns/NounsSubmitForm.vue';
 import { Noun } from '~/src/classes.ts';
-import type { NounRaw, Filter } from '~/src/classes.ts';
+import type { Filter } from '~/src/classes.ts';
 import { buildDict } from '~/src/helpers.ts';
 import { availableGenders } from '~/src/nouns.ts';
 
@@ -23,7 +23,7 @@ watch(filter, () => {
 const form = useTemplateRef<InstanceType<typeof NounsSubmitForm>>('form');
 
 const nounsAsyncData = useAsyncData(async () => {
-    const nounsRaw = await $fetch<NounRaw[]>('/api/nouns');
+    const nounsRaw = await $fetch('/api/nouns');
 
     return buildDict(function* () {
         const sorted = nounsRaw.sort((a, b) => {

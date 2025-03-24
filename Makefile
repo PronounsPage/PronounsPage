@@ -31,8 +31,6 @@ stop:
 	node_modules/.bin/avris-daemonise stop webserver
 
 build: install
-	mkdir -p ./cache
-	git log -n 1 --pretty=format:"%H" > ./cache/version
 	pnpm build
 	pnpm run-file server/sentry.ts release
 
@@ -40,12 +38,6 @@ deploy:
 	pnpm install -P
 	pnpm run-file server/migrate.ts
 	-pnpm run-file server/sentry.ts deploy
-
-switch:
-	rm -rf cache
-	rm -rf .nuxt/cache
-	sed -E -i.bak s/NUXT_PUBLIC_LOCALE=.+/NUXT_PUBLIC_LOCALE=${LANG}/ .env
-	echo 'Please remember to restart the dev server to make the language switch visible'
 
 migrate:
 	pnpm run-file server/migrate.ts

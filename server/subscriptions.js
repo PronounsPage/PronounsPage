@@ -8,6 +8,8 @@ import { newDate } from '../src/helpers.ts';
 import dbConnection from './db.ts';
 import mailer from './mailer.ts';
 
+import { loadTranslator } from '~/server/data.ts';
+
 const CAMPAIGNS = [
     {
         name: 'spis-2023',
@@ -137,6 +139,7 @@ W tym roku rozszerzyłośmy ankietę o pytania o używane imiona i ich odmianę.
 
 async function calculate() {
     const db = await dbConnection();
+    const translator = await loadTranslator('_');
 
     const sent = {};
     for (const { subscription_id, campaign } of await db.all(SQL`SELECT * FROM subscription_messages`)) {
@@ -164,7 +167,7 @@ async function calculate() {
 
         console.log(`Sending to ${email}`);
 
-        await mailer(email, campaign, {
+        await mailer(email, campaign, translator, {
             emailEncoded: encodeURIComponent(email),
         });
 

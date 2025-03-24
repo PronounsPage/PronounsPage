@@ -127,7 +127,7 @@ export default defineComponent({
     async setup() {
         const dialogue = useDialogue();
         const section = useTemplateRef<HTMLElement>('section');
-        const { data: keys } = await useFetch('/api/terms/keys', { lazy: true, default: () => [] });
+        const { data: keys } = await useFetch('/api/terms/keys', { lazy: true, default: () => ({}) });
 
         return {
             config: useConfig(),

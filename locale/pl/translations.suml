@@ -417,7 +417,7 @@ faq:
                     Płeć jest zdecydowanie bardziej skomplikowaną sprawą niż prosty podział kobieta/mężczyzna.
                     Nawet pod względem czysto biologicznym wyróżniamy płeć chromosomalną, genetyczną, hormonalną, fenotypową…
                     Nie zawsze jedna się z drugą zgadza, nie zawsze są one zero-jedynkowe
-                    {https://twitter.com/RebeccaRHelm/status/1207834357639139328=(więcej info tutaj)}.
+                    {https://web.archive.org/web/20220719055510/https://twitter.com/RebeccaRHelm/status/1207834357639139328=(więcej info tutaj)}.
                     Natomiast pod względem kulturowym „płeć” jest konceptem społecznym.
                     W zależności od miejsca i czasu bycie „kobietą” i „mężczyzną” może oznaczać radykalnie różne
                     prawa, obowiązki, zasady… W Europie mężczyźni nosili buty na obcasie i rajtuzy,
@@ -1014,8 +1014,13 @@ links:
                 badania nad płcią w języku nieodnoszące się do kwestii transpłciowości, godne uwagi nie-językoznawcze teksty na temat transpłciowości,
                 a także wypowiedzi osób akademickich i instytucji naukowych dla mediów oraz materiały popularnonaukowe dotyczące płci i języka.
 
+        discord: >
+            Tworzymy <strong>hub trans studies</strong> na Discordzie, serdecznie zapraszamy osoby akademickie do dołączenia!
+            Osoby zainteresowane badaniem transpłciowości i niebinarności mogą tam nawiązywać współpracę, wymieniać się pomysłami etc.
+            Aby otrzymać zaproszenie do hubu, wyślij nam wiadomość z maila uczelnianego na {mailto:nauka@zaimki.pl=<strong>nauka@zaimki.pl</strong>}.
+
     links: 'Materiały'
-    endorsements: '{/blog/mecenat=Mecenaty} i współpraca'
+    endorsements: 'Publikacje, {/blog/mecenat=mecenaty} i współpraca'
     review: 'Nasza recenzja'
 
     mediaShort: 'Media'

@@ -6,6 +6,12 @@
         </h2>
         <section v-if="$te('links.academic.intro')">
             <T>links.academic.intro</T>
+            <div v-if="$te('links.academic.discord')" class="alert alert-info">
+                <p class="mb-0">
+                    <Icon v="comments" :size="2" class="float-start me-2 my-2" />
+                    <T>links.academic.discord</T>
+                </p>
+            </div>
             <Separator icon="list" />
         </section>
         <section v-for="section in config.links.academic">

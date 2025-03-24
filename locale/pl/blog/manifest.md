@@ -31,7 +31,7 @@ brały pod uwagę potrzeby społeczności osób niebinarnych oraz niniejszy Mani
 
 ### 1. Osoby niebinarne zasługują na szacunek i akceptację
 
-Zarówno płeć [biologiczna](https://twitter.com/RebeccaRHelm/status/1207834357639139328)
+Zarówno płeć [biologiczna](https://web.archive.org/web/20220719055510/https://twitter.com/RebeccaRHelm/status/1207834357639139328)
 jak i [społeczno-kulturowa](https://medium.com/thsppl/the-third-gender-867b550af81c)
 wymykają się binarnemu podziałowi kobieta/mężczyzna.
 Istnienie osób niebędących ani kobietami, ani mężczyznami jest faktem.

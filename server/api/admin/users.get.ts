@@ -1,10 +1,12 @@
 import SQL from 'sql-template-strings';
 
+import { getLocale } from '~/server/data.ts';
 import type { UserRow } from '~/server/express/user.ts';
 
 export default defineEventHandler(async (event) => {
+    const locale = getLocale(event);
     const query = getQuery(event);
-    const checkLocale = query.localeFilter ? global.config.locale : '*';
+    const checkLocale = query.localeFilter ? locale : '*';
 
     const { isGranted } = await useAuthentication(event);
     if (!isGranted('users', checkLocale) && !isGranted('community', checkLocale)) {
@@ -26,7 +28,7 @@ export default defineEventHandler(async (event) => {
         conditions.push(SQL`(lower(u.username) LIKE ${`%${query.filter.toLowerCase()}%`} OR lower(u.email) LIKE ${`%${query.filter.toLowerCase()}%`})`);
     }
     if (query.localeFilter) {
-        conditions.push(SQL`p.locale=${global.config.locale}`);
+        conditions.push(SQL`p.locale=${locale}`);
     }
     if (query.adminsFilter) {
         conditions.push(SQL`u.roles != ''`);
