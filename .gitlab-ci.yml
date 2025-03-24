@@ -39,6 +39,7 @@ check:
         # the referenced SHA needs to be additionally changed in pnpm-lock.yaml
         - 'sed -i "s/git@gitlab.com+Avris\/FontAwesomePro\/f00db606f659dca78b143b7bcab5671b2cb459a8/gitlab.com\/Avris\/FakeFontAwesomePro\/0d322c775cbe9bf99da261700be30251291b51a8/" pnpm-lock.yaml'
         - 'sed -i "s/resolution: {commit: f00db606f659dca78b143b7bcab5671b2cb459a8, repo: git@gitlab.com:Avris\/FontAwesomePro.git, type: git}/resolution: { tarball: https:\/\/gitlab.com\/api\/v4\/projects\/Avris%2FFakeFontAwesomePro\/repository\/archive.tar.gz?sha=0d322c775cbe9bf99da261700be30251291b51a8 }/" pnpm-lock.yaml'
+        - npm install --global corepack@latest
         - corepack enable pnpm
         - pnpm install || record_failure
         - end_section
@@ -110,6 +111,7 @@ build:
         - cp "$SSH_KNOWN_HOSTS" ~/.ssh/known_hosts
         - chmod 644 ~/.ssh/known_hosts
 
+        - npm install --global corepack@latest
         - corepack enable pnpm
         - make build
     artifacts:
