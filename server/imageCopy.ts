@@ -21,7 +21,7 @@ export default async (prefix: string, url: string, ttlDays: number | null = null
         return null;
     }
 
-    const isSvg = url.toLowerCase().endsWith('.svg');
+    const isSvg = url.toLowerCase().replace(/\?.*$/, '').endsWith('.svg') || url.startsWith('data:image/svg+xml');
 
     const key = `${prefix}/${md5(url)}.${isSvg ? 'svg' : 'png'}`;
 
