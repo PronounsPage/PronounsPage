@@ -160,7 +160,6 @@ export default withNuxt(
             '@stylistic/implicit-arrow-linebreak': 'warn',
             '@stylistic/linebreak-style': 'warn',
             '@stylistic/max-len': ['warn', { code: 120 }],
-            '@stylistic/newline-per-chained-call': 'warn',
             '@stylistic/no-extra-semi': 'warn',
             '@stylistic/no-mixed-operators': ['warn', {
                 groups: [['&&', '||']],
