@@ -6,6 +6,7 @@ import type { LocalDescriptionWithConfig } from '~/server/admin.ts';
 import buildLocaleList from '~/src/buildLocaleList.ts';
 import { longtimeCookieSetting } from '~/src/cookieSettings.ts';
 import { loadConfig } from '~/src/data.ts';
+import { formatFonts } from '~/src/fonts.ts';
 import { newDate } from '~/src/helpers.ts';
 import { useMainStore } from '~/store/index.ts';
 
@@ -200,7 +201,7 @@ const impersonate = async (email: string) => {
             </div>
 
             <template v-for="({ name, extra, config, published }, locale) in visibleLocales" :key="locale">
-                <h3>
+                <h3 :style="`--font-headings: ${formatFonts(config.style.fontHeadings)}`">
                     {{ name }} {{ extra ? `(${extra})` : '' }}
                     <small v-if="!published" class="text-muted">(not published yet)</small>
                 </h3>

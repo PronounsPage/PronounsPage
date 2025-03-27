@@ -2,7 +2,7 @@ import childProcess from 'node:child_process';
 import { promisify } from 'node:util';
 import path from 'path';
 
-import { resolvePath } from '@nuxt/kit';
+import { addTemplate, resolvePath } from '@nuxt/kit';
 import yamlPlugin from '@rollup/plugin-yaml';
 import { sentryVitePlugin } from '@sentry/vite-plugin';
 import { defineNuxtConfig } from 'nuxt/config';
@@ -39,6 +39,10 @@ const description = translations.description;
 const colour = '#C71585';
 
 const codes = ['_', ...localeDescriptions.map((localeDescription) => localeDescription.code)];
+
+const configByLocale: Record<string, Config> = Object.fromEntries(await Promise.all(codes.map(async (localeCode) => {
+    return [localeCode, await loadSuml<Config>(`locale/${localeCode}/config.suml`)];
+})));
 
 let __dirname = new URL('.', import.meta.url).pathname;
 if (process.platform === 'win32') {
@@ -219,10 +223,20 @@ export default defineNuxtConfig({
         },
     },
     hooks: {
+        async 'app:templates'() {
+            const fontHeadingsByLocale = Object.fromEntries(Object.entries(configByLocale)
+                .filter(([localeCode, _]) => localeCode !== '_')
+                .map(([localeCode, config]) => [localeCode, config.style.fontHeadings]));
+            addTemplate({
+                filename: 'locale/fonts.ts',
+                getContents: () => `export const fontHeadingsByLocale: Record<string, string[]>
+                    = ${JSON.stringify(fontHeadingsByLocale)}`,
+                write: true,
+            });
+        },
         async 'pages:extend'(routes) {
             for (const code of codes) {
-                const config = await loadSuml<Config>(`locale/${code}/config.suml`);
-                for (const subroute of config.nouns.subroutes || []) {
+                for (const subroute of configByLocale[code].nouns.subroutes || []) {
                     routes.push({
                         path: `/${encodeURIComponent(subroute)}`,
                         name: `nouns-${code}-${subroute}`,
