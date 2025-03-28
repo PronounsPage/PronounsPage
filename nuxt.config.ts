@@ -2,7 +2,7 @@ import childProcess from 'node:child_process';
 import { promisify } from 'node:util';
 import path from 'path';
 
-import { addTemplate, resolvePath } from '@nuxt/kit';
+import { resolvePath } from '@nuxt/kit';
 import yamlPlugin from '@rollup/plugin-yaml';
 import { sentryVitePlugin } from '@sentry/vite-plugin';
 import { defineNuxtConfig } from 'nuxt/config';
