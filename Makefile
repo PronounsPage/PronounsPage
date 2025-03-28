@@ -24,12 +24,6 @@ test:
 run:
 	pnpm dev
 
-start:
-	node_modules/.bin/avris-daemonise start webserver pnpm dev
-
-stop:
-	node_modules/.bin/avris-daemonise stop webserver
-
 build: install
 	pnpm build
 	pnpm run-file server/sentry.ts release
