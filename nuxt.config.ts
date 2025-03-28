@@ -223,17 +223,6 @@ export default defineNuxtConfig({
         },
     },
     hooks: {
-        async 'app:templates'() {
-            const fontHeadingsByLocale = Object.fromEntries(Object.entries(configByLocale)
-                .filter(([localeCode, _]) => localeCode !== '_')
-                .map(([localeCode, config]) => [localeCode, config.style.fontHeadings]));
-            addTemplate({
-                filename: 'locale/fonts.ts',
-                getContents: () => `export const fontHeadingsByLocale: Record<string, string[]>
-                    = ${JSON.stringify(fontHeadingsByLocale)}`,
-                write: true,
-            });
-        },
         async 'pages:extend'(routes) {
             for (const code of codes) {
                 for (const subroute of configByLocale[code].nouns.subroutes || []) {

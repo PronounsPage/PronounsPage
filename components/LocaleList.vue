@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { fontHeadingsByLocale } from '#build/locale/fonts.ts';
+import { fontHeadingsByLocale } from '~/locale/fonts.ts';
 import type { LocaleDescription } from '~/locale/locales.ts';
 import { getUrlForLocale } from '~/src/domain.ts';
 import { formatFonts } from '~/src/fonts.ts';

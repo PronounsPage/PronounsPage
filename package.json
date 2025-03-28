@@ -7,7 +7,7 @@
         "./server/dotenv.ts"
     ],
     "scripts": {
-        "prepare-dev": "nuxi prepare && pnpm run-file locale/generateSchemas.ts",
+        "prepare-dev": "nuxi prepare && pnpm run-file locale/generate.ts",
         "dev": "nuxi dev",
         "build": "NODE_OPTIONS=\"--max-old-space-size=5120\" nuxi build",
         "run-file": "node --import=./server/ts-node-esm.js --env-file=.env",
