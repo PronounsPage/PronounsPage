@@ -608,6 +608,10 @@ user:
             Unukonte vi povas havi nur unu karton po lingvo kaj tiuj kartoj estas ligitaj per la komuna @uzantnomo. Tamen
             eble vi volus krei ankaŭ multajn sendependajn kontojn, ekzemple unu por laboro kaj alian apartan por via
             amikaro. Se vi aldonos la kontojn ĉi tien, vi povos rapide ŝanĝadi inter ili.
+    emailMissing: >
+        Via konto estis kreita per metodo, kiu ne kunhavigis kun ni konfirmitan retpoŝtan adreson. Bonvolu ŝanĝi la
+        ĉi-suban lokokupan tekston al via adreso. Tiel vi havos retropaŝan ensalutmetodon, se vi perdos aliron al tiu,
+        kiun vi uzis.
     tooFewAuthMethods: 'Ni rekomendas konekti almenaŭ du metodojn de aŭtentigo, por ke vi havu iun rezervan.'
 
 profile:
@@ -660,6 +664,10 @@ profile:
     linksRecommended: 'Ni rekomendas ligi al'
     verifiedLinks:
         header: 'Aprobitaj ligiloj'
+        info: >
+            Ligiloj metitaj ĉe profiloj estos markitaj per ŝildeto, se ili estas konfirmitaj per ensalutado per taŭga
+            aŭtentiga metodo, aŭ per la etikego <code>rel="me"</code> direktiganta al la karto. Ankaŭ niaj ligiloj
+            inkluzivas la tagon <code>rel="me"</code>, do ankaŭ aliaj retejoj povas konfirmi vian karton ĉe sia flanko.
     column: 'Kolumno'
     opinions:
         header: 'Klarigo/opinisignoj'
