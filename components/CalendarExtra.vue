@@ -60,7 +60,12 @@ const icsLink = computed(() => {
                     <T>calendar.image.header</T><T>quotation.colon</T>
                 </p>
                 <p v-if="day" class="mb-0">
-                    <a :href="`/calendar/${day}.png`" target="_blank" rel="noopener" class="btn btn-outline-primary m-1">
+                    <a
+                        :href="`/calendar/${config.locale}/${day}.png`"
+                        target="_blank"
+                        rel="noopener"
+                        class="btn btn-outline-primary m-1"
+                    >
                         <Icon v="image" />
                         <T>calendar.image.header</T>
                     </a>
