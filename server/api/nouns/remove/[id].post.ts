@@ -1,0 +1,29 @@
+import SQL from 'sql-template-strings';
+
+import { auditLog } from '~/server/audit.ts';
+import { getLocale, loadConfig } from '~/server/data.ts';
+
+export default defineEventHandler(async (event) => {
+    const locale = getLocale(event);
+    checkIsConfigEnabledOr404(await loadConfig(locale), 'nouns');
+
+    const { user, isGranted } = await useAuthentication(event);
+    if (!isGranted('nouns')) {
+        throw createError({
+            status: 401,
+            statusMessage: 'Unauthorised',
+        });
+    }
+
+    const id = getRouterParam(event, 'id');
+    const db = useDatabase();
+    await db.get(SQL`
+        UPDATE nouns
+        SET deleted=1
+        WHERE id = ${id}
+    `);
+
+    await invalidateCacheKind('nouns', locale);
+
+    await auditLog({ user }, 'nouns/removed', { id });
+});

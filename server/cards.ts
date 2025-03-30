@@ -6,28 +6,20 @@ import Pageres from 'pageres';
 import type { Screenshot } from 'pageres';
 import { ulid } from 'ulid';
 
-import allLocales from '../locale/locales.ts';
-
 import { awsConfig, awsParams } from './aws.ts';
 import dbConnection from './db.ts';
 import type { Database } from './db.ts';
-import { env } from './env.ts';
 import isHighLoadTime from './overload.js';
 
 import jwt from '~/server/jwt.ts';
+import { getLocaleUrls } from '~/src/domain.ts';
 
 const s3 = new S3(awsConfig);
 
 const urlBases: Record<string, string> = {};
 
-if ((env === 'development' || process.env.NUXT_PUBLIC_ENV === 'test') && process.env.NUXT_PUBLIC_BASE_URL) {
-    for (const { code } of allLocales) {
-        urlBases[code] = `${process.env.NUXT_PUBLIC_BASE_URL}/card/@`;
-    }
-} else {
-    for (const { code, url } of allLocales) {
-        urlBases[code] = `${url}/card/@`;
-    }
+for (const [locale, url] of Object.entries(getLocaleUrls(process.env.NUXT_PUBLIC_DOMAIN_BASE))) {
+    urlBases[locale] = `${url}/card/@`;
 }
 
 const sleep = (ms: number): Promise<void> => new Promise((res) => setTimeout(res, ms));
@@ -63,6 +55,7 @@ const shoot = async (db: Database, mode: 'light' | 'dark'): Promise<void> => {
 
         for (const { locale, username } of profiles) {
             const token = await jwt.sign(
+                locale,
                 {
                     username: 'example',
                     email: 'example@pronouns.page',
@@ -73,6 +66,7 @@ const shoot = async (db: Database, mode: 'light' | 'dark'): Promise<void> => {
                     authenticated: true,
                 },
                 '15m',
+                process.env.NUXT_PUBLIC_DOMAIN_BASE ?? '',
             );
 
             pr.source(`${urlBases[locale] + username}?token=${encodeURIComponent(token)}`, ['1024x300'], {

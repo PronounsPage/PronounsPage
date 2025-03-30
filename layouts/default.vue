@@ -8,7 +8,7 @@ import useDark from '~/composables/useDark.ts';
 import useDialogue from '~/composables/useDialogue.ts';
 import { longtimeCookieSetting } from '~/src/cookieSettings.ts';
 import { LoadScriptError } from '~/src/errors.ts';
-import { executeUnlessPrerendering, newDate } from '~/src/helpers.ts';
+import { executeUnlessPrerendering } from '~/src/helpers.ts';
 import { useMainStore } from '~/store/index.ts';
 
 // no need to be super secure, just a sign that the page is not public
@@ -48,7 +48,6 @@ onMounted(executeUnlessPrerendering(() => {
     confirmAge();
 
     loadAds();
-    loadGTM();
 
     let needsRefresh = false;
     const bc = new BroadcastChannel('account_switch');
@@ -112,27 +111,6 @@ const loadAds = async (): Promise<void> => {
         }
         throw error;
     }
-};
-const loadGTM = async (): Promise<void> => {
-    if (!adsEnabled.value) {
-        return;
-    }
-
-    try {
-        await loadScript('gtm', 'https://www.googletagmanager.com/gtag/js?id=G-TDJEP12Q3M');
-    } catch (error) {
-        if (error instanceof LoadScriptError) {
-            return;
-        }
-        throw error;
-    }
-
-    window.dataLayer = window.dataLayer || [];
-    function gtag(...args: unknown[]): void {
-        window.dataLayer.push(args);
-    }
-    gtag('js', newDate());
-    gtag('config', 'G-TDJEP12Q3M');
 };
 </script>
 

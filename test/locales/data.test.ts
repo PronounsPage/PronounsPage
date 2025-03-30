@@ -4,13 +4,10 @@ import { describe, expect, test } from 'vitest';
 import type { Config } from '~/locale/config.ts';
 import type { NounTemplatesData, PronounGroupData, PronounExamplesData, PronounData } from '~/locale/data.ts';
 import allLocales from '~/locale/locales.ts';
-import { loadSumlFromBase } from '~/server/loader.ts';
+import { loadSuml, loadTsv } from '~/server/loader.ts';
 import { normaliseKey } from '~/src/buildPronoun.ts';
 import { Example } from '~/src/classes.ts';
-import { gendersWithNumerus } from '~/src/nouns.ts';
-import { loadTsv } from '~/src/tsv.ts';
-
-const __dirname = new URL('.', import.meta.url).pathname;
+import { availableGenders, gendersWithNumerus } from '~/src/nouns.ts';
 
 function toHaveValidMorphemes(actual: string, morphemes: string[]): SyncExpectationResult {
     const containedMorphemes = Example.parse(actual).filter((part) => part.variable)
@@ -40,14 +37,14 @@ declare module 'vitest' {
 
 expect.extend({ toHaveValidMorphemes });
 
-describe.each(allLocales)('data files of $code', ({ code }) => {
-    const config = loadSumlFromBase(`locale/${code}/config`) as Config;
+describe.each(allLocales)('data files of $code', async ({ code }) => {
+    const config = await loadSuml<Config>(`locale/${code}/config.suml`);
 
-    const pronouns = loadTsv<PronounData<string>>(`${__dirname}/../../locale/${code}/pronouns/pronouns.tsv`);
-    const pronounGroups = loadTsv<PronounGroupData>(`${__dirname}/../../locale/${code}/pronouns/pronounGroups.tsv`);
-    const examples = loadTsv<PronounExamplesData>(`${__dirname}/../../locale/${code}/pronouns/examples.tsv`);
+    const pronouns = await loadTsv<PronounData<string>>(`locale/${code}/pronouns/pronouns.tsv`);
+    const pronounGroups = await loadTsv<PronounGroupData>(`locale/${code}/pronouns/pronounGroups.tsv`);
+    const examples = await loadTsv<PronounExamplesData>(`locale/${code}/pronouns/examples.tsv`);
 
-    const nounTemplates = loadTsv<NounTemplatesData>(`${__dirname}/../../locale/${code}/nouns/nounTemplates.tsv`);
+    const nounTemplates = await loadTsv<NounTemplatesData>(`locale/${code}/nouns/nounTemplates.tsv`);
 
     test('pronouns/pronouns.tsv match schema', async () => {
         if (pronouns.length === 0) {
@@ -140,7 +137,7 @@ describe.each(allLocales)('data files of $code', ({ code }) => {
         if (nounTemplates.length === 0) {
             return;
         }
-        const required = ['masc', 'fem', 'neutr', 'mascPl', 'femPl', 'neutrPl'];
+        const required = [...availableGenders(config), ...availableGenders(config).map((gender) => `${gender}Pl`)];
         const actual = Object.keys(nounTemplates[0]);
         expect(actual).toEqual(required);
     });

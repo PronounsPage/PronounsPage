@@ -65,7 +65,7 @@ const buildPronounFromTemplate = (
         key,
         template.description,
         template.normative || false,
-        buildDict(function*(morphemes) {
+        buildDict(function* (morphemes) {
             for (const m of config.pronouns.morphemes) {
                 yield [m, Object.hasOwn(morphemes, m) ? buildMorphemeFromTemplate(key, morphemes[m]) : null];
             }
@@ -150,7 +150,7 @@ const buildPronounFromSlashes = (
             `${morphemeChunks[0]}/${morphemeChunks[1]}`,
             description,
             false,
-            buildDict(function*() {
+            buildDict(function* () {
                 for (const m of config.pronouns.morphemes) {
                     const index = slashMorphemes.indexOf(m);
                     yield [m, index === -1 ? null : morphemeChunks[index]];

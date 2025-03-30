@@ -5,21 +5,8 @@ import useConfig from '~/composables/useConfig.ts';
 import useDialogue from '~/composables/useDialogue.ts';
 import { Source } from '~/src/classes.ts';
 
-interface FormData {
-    pronouns: string[];
-    type: string;
-    author: string;
-    title: string;
-    extra: string;
-    year: number | null;
-    fragments: string[];
-    comment: string | null;
-    images: string[];
-    link: string | null;
-    spoiler: boolean;
-    key: string | null;
-    base: string | null;
-}
+type FormData = Pick<Source, 'pronouns' | 'type' | 'author' | 'title' | 'extra' | 'year' | 'fragments' | 'comment'
+    | 'images' | 'link' | 'spoiler' | 'key'> & { base: string | null };
 
 const config = useConfig();
 
@@ -93,7 +80,7 @@ const edit = (source: Source): void => {
 defineExpose({ edit });
 
 const pronounLibrary = await loadPronounLibrary(config);
-const { data: keys } = await useFetch('/api/sources/keys', { lazy: true, default: () => [] });
+const { data: keys } = await useFetch('/api/sources/keys', { lazy: true, default: () => ({}) });
 </script>
 
 <template>

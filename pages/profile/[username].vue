@@ -8,6 +8,7 @@ import type { LocaleDescription } from '~/locale/locales.ts';
 import type { TermsEntryRaw } from '~/src/classes.ts';
 import { longtimeCookieSetting } from '~/src/cookieSettings.ts';
 import { loadPronounLibrary } from '~/src/data.ts';
+import { getUrlForLocale } from '~/src/domain.ts';
 import { buildFlags } from '~/src/flags.ts';
 import { sleep } from '~/src/helpers.ts';
 import opinions from '~/src/opinions.ts';
@@ -110,9 +111,8 @@ const verifiedLinks = computed(() => {
         .flat())];
 });
 
-const runtimeConfig = useRuntimeConfig();
 const icsLink = computed(() => {
-    return `${runtimeConfig.public.baseUrl}/api/queer-calendar-${config.locale}-@${username.value}.ics`;
+    return `${getUrlForLocale(config.locale)}/api/queer-calendar-${config.locale}-@${username.value}.ics`;
 });
 
 onMounted(async () => {

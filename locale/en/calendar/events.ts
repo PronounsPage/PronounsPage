@@ -481,7 +481,7 @@ export default [
             d = d.next();
             days.add(d);
         }
-        yield * days;
+        yield* days;
     }, EventLevel.Week, ['aids']),
 
     // Dec 1 - 7

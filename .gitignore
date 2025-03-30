@@ -15,10 +15,10 @@
 /keys
 
 /locale/*.schema.json
+/locale/fonts.ts
 
 /cache
-/public/card
-/public/calendar
+/calendar
 
 /test/output
 

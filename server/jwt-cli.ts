@@ -1,6 +1,7 @@
 import path from 'path';
 
-import dotenv from './dotenv.ts';
+import './dotenv.ts';
+
 import jwt from './jwt.ts';
 
 // Command-line script for encrypting and decrypting JWTs. Useful for
@@ -11,26 +12,9 @@ import jwt from './jwt.ts';
 //   echo 'eyJ...' | APP_ENV=development pnpm run-file server/jwt-cli.ts decrypt
 
 /**
- * Sets up environment variables.
- */
-function setupEnv(): void {
-    dotenv();
-
-    // Replace port 3000 in BASE_URL and ALL_LOCALES_URLS with port from PORT
-    if (process.env.PORT) {
-        process.env.BASE_URL =
-            process.env.BASE_URL?.replace(/:3000\b/g, `:${process.env.PORT}`);
-        process.env.ALL_LOCALES_URLS =
-            process.env.ALL_LOCALES_URLS?.replaceAll(/:3000\b/g, `:${process.env.PORT}`);
-    }
-}
-
-/**
  * Main function.
  */
 (async () => {
-    setupEnv();
-
     if (process.argv.length < 3) {
         console.error(`Usage: ${path.relative(process.cwd(), process.argv[1])} {encrypt|decrypt}`);
         process.exit(2);
@@ -43,13 +27,14 @@ function setupEnv(): void {
         process.stdin.on('end', () => resolve(data));
     });
 
+    const domainBase = process.env.NUXT_PUBLIC_DOMAIN_BASE ?? '';
     switch (operation) {
         case 'encrypt':
-            console.log(await jwt.sign(JSON.parse(input)));
+            console.log(await jwt.sign('_', JSON.parse(input), '365d', domainBase));
             break;
 
         case 'decrypt':
-            console.log(JSON.stringify(await jwt.validate(input), null, 2));
+            console.log(JSON.stringify(await jwt.validate('_', input, domainBase), null, 2));
             break;
 
         default:

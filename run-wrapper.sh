@@ -4,10 +4,10 @@
 
 cd "$(dirname "$0")" || exit
 
-nvm_bin=~/.nvm/versions/node/"$(<.nvmrc)"/bin
+nvm_bin=~/.nvm/versions/node/v"$(<.nvmrc)"/bin
 export PATH=$nvm_bin:$PATH
 if [ "$1" = "start" ]; then
-    exec node .output/server/index.mjs -- "$(dirname "$0")" "$PORT"
+    exec node --env-file=.env .output/server/index.mjs -- "$(dirname "$0")" "$PORT"
 else
     bin_file=./node_modules/.bin/"$1"
     if [ -f "$bin_file" ]; then

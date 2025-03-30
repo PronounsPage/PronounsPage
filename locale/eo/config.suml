@@ -117,7 +117,7 @@ nouns:
     declension: false
     submit: true
     templates:
-        enabled: false
+        enabled: true
 
 community:
     route: 'terminologio'

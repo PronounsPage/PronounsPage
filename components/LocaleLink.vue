@@ -1,13 +1,12 @@
 <script setup lang="ts">
+import { getUrlForLocale } from '~/src/domain.ts';
+
 defineProps<{
     link: string;
     locale: string;
 }>();
 
 const config = useConfig();
-
-const runtimeConfig = useRuntimeConfig();
-const homeLink = runtimeConfig.public.homeUrl;
 </script>
 
 <template>
@@ -17,7 +16,7 @@ const homeLink = runtimeConfig.public.homeUrl;
     <a v-else-if="locale === 'external'" :href="link" target="_blank" rel="noopener" :class="$attrs.class">
         <slot></slot>
     </a>
-    <a v-else :href="(locale === '_' || $locales[locale] === undefined ? homeLink : $locales[locale].url) + link" :class="$attrs.class">
+    <a v-else :href="getUrlForLocale(locale) + link" :class="$attrs.class">
         <slot></slot>
     </a>
 </template>
