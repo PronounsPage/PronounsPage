@@ -1,4 +1,4 @@
-export default defineNuxtPlugin((nuxtApp) => {
+export default defineNuxtPlugin(() => {
     const config = useConfig();
     if (!config.ads?.enabled || import.meta.env?.APP_ENV !== 'production') {
         return;
@@ -11,12 +11,12 @@ export default defineNuxtPlugin((nuxtApp) => {
                 async: true,
             },
             {
-                children: `
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-          gtag('config', 'G-TDJEP12Q3M');
-        `,
+                textContent: `
+                    window.dataLayer = window.dataLayer || [];
+                    function gtag(){dataLayer.push(arguments);}
+                    gtag('js', new Date());
+                    gtag('config', 'G-TDJEP12Q3M');
+                `,
                 type: 'text/javascript',
             },
         ],
