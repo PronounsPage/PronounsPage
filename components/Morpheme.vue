@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Pronoun } from '~/src/classes.ts';
+import { getBaseMorpheme } from '~/src/language/morphemes.ts';
 import { intersection } from '~/src/sets.ts';
 import { useMainStore } from '~/store/index.ts';
 
@@ -16,10 +17,7 @@ const props = withDefaults(defineProps<{
     prepend: '',
     append: '',
     highlightsMorphemes: (props) => {
-        if (props.morpheme.startsWith('\'')) {
-            return new Set([props.morpheme.substring(1)]);
-        }
-        return new Set([props.morpheme]);
+        return new Set([getBaseMorpheme(props.morpheme)]);
     },
 });
 
