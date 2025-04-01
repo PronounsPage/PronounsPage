@@ -4,6 +4,7 @@ import { buildDict, buildList, capitalise, escapeControlSymbols, escapePronuncia
 import type { Translator } from './translator.ts';
 
 import type { NounTemplatesData } from '~/locale/data.ts';
+import { getBaseMorpheme } from '~/src/language/morphemes.ts';
 import { gendersWithNumerus } from '~/src/nouns.ts';
 
 export class ExamplePart {
@@ -66,7 +67,7 @@ export class Example {
 
     hasMorpheme(morpheme: string): boolean {
         return this.singularParts.filter((part) => part.variable).some((part) => {
-            return part.str.replace(/^'/, '') === morpheme;
+            return getBaseMorpheme(part.str) === morpheme;
         });
     }
 
@@ -604,11 +605,7 @@ export class Pronoun {
     }
 
     getPronunciation(morpheme: string, counter = 0): string | null {
-        if (morpheme.startsWith('\'')) {
-            morpheme = morpheme.substring(1);
-        }
-
-        const value = this.pronunciations[morpheme];
+        const value = this.pronunciations[getBaseMorpheme(morpheme)];
         if (!value) {
             return null;
         }
@@ -619,7 +616,7 @@ export class Pronoun {
     }
 
     isInterchangable(morpheme: string): boolean {
-        return (this.morphemes[morpheme.replace(/^'/, '')] || '').includes('&');
+        return (this.morphemes[getBaseMorpheme(morpheme)] || '').includes('&');
     }
 
     isPlural(counter = 0): boolean {

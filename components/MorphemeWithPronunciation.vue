@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { Pronoun, Example } from '~/src/classes.ts';
 import { loadPronounExamples } from '~/src/data.ts';
+import { getBaseMorpheme } from '~/src/language/morphemes.ts';
 
 const props = withDefaults(defineProps<{
     pronoun: Pronoun;
@@ -18,10 +19,7 @@ const props = withDefaults(defineProps<{
     append: '',
     appendPr: '',
     highlightsMorphemes: (props) => {
-        if (props.morpheme.startsWith('\'')) {
-            return new Set([props.morpheme.substring(1)]);
-        }
-        return new Set([props.morpheme]);
+        return new Set([getBaseMorpheme(props.morpheme)]);
     },
 });
 

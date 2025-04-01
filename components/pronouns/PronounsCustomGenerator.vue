@@ -2,6 +2,7 @@
 import { ExampleCategory, ExamplePart, Pronoun } from '~/src/classes.ts';
 import Compressor from '~/src/compressor.ts';
 import { loadPronounExamples, loadPronounLibrary } from '~/src/data.ts';
+import { getBaseMorpheme } from '~/src/language/morphemes.ts';
 
 const config = useConfig();
 if (!config.pronouns.enabled || !config.pronouns.generator.enabled) {
@@ -28,7 +29,7 @@ const selectedMorpheme = ref('');
 const glue = ` ${translator.translate('pronouns.or')} `;
 
 const clearExampleParts = (parts: ExamplePart[]): ExamplePart[] => {
-    return parts.map((p) => new ExamplePart(p.variable, p.str.replace(/^'/, '')));
+    return parts.map((p) => new ExamplePart(p.variable, getBaseMorpheme(p.str)));
 };
 
 const deduplicatePronounGroup = (pronounGroup: Pronoun[]): Pronoun[] => {
