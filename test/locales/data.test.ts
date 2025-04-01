@@ -7,11 +7,12 @@ import allLocales from '~/locale/locales.ts';
 import { loadSuml, loadTsv } from '~/server/loader.ts';
 import { normaliseKey } from '~/src/buildPronoun.ts';
 import { Example } from '~/src/classes.ts';
+import { getBaseMorpheme } from '~/src/language/morphemes.ts';
 import { availableGenders, gendersWithNumerus } from '~/src/nouns.ts';
 
 function toHaveValidMorphemes(actual: string, morphemes: string[]): SyncExpectationResult {
     const containedMorphemes = Example.parse(actual).filter((part) => part.variable)
-        .map((part) => part.str.replace(/^'/, ''));
+        .map((part) => getBaseMorpheme(part.str));
     const unknownMorphemes = containedMorphemes.filter((morpheme) => !morphemes.includes(morpheme));
     if (unknownMorphemes.length > 0) {
         return {
