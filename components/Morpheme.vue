@@ -1,3 +1,36 @@
+<script setup lang="ts">
+import type { Pronoun } from '~/src/classes.ts';
+import { intersection } from '~/src/sets.ts';
+import { useMainStore } from '~/store/index.ts';
+
+const props = withDefaults(defineProps<{
+    pronoun: Pronoun;
+    morpheme: string;
+    counter?: number;
+
+    prepend?: string;
+    append?: string;
+    highlightsMorphemes?: Set<string>;
+}>(), {
+    counter: 0,
+    prepend: '',
+    append: '',
+    highlightsMorphemes: (props) => {
+        if (props.morpheme.startsWith('\'')) {
+            return new Set([props.morpheme.substring(1)]);
+        }
+        return new Set([props.morpheme]);
+    },
+});
+
+const { highlightMorphemes } = useMainStore();
+const { highlightedMorphemes } = storeToRefs(useMainStore());
+
+const isHighlighted = computed((): boolean => {
+    return intersection(props.highlightsMorphemes, highlightedMorphemes.value).size > 0;
+});
+</script>
+
 <template>
     <span
         :class="['morpheme', 'rounded', isHighlighted ? 'text-bg-primary' : '']"
@@ -5,50 +38,6 @@
         @mouseleave="highlightMorphemes(new Set())"
     ><Spelling escape :text="prepend + pronoun.getMorpheme(morpheme, counter) + append" /></span>
 </template>
-
-<script lang="ts">
-import { defineComponent } from 'vue';
-import type { PropType } from 'vue';
-
-import { Pronoun } from '../src/classes.ts';
-import { intersection } from '../src/sets.ts';
-import { useMainStore } from '../store/index.ts';
-
-export default defineComponent({
-    props: {
-        pronoun: { required: true, type: Pronoun },
-        morpheme: { required: true, type: String },
-        counter: { default: 0, type: Number },
-
-        prepend: { default: '', type: String },
-        append: { default: '', type: String },
-        highlightsMorphemes: {
-            default(props: { morpheme: string }) {
-                if (props.morpheme.startsWith('\'')) {
-                    return new Set([props.morpheme.substring(1)]);
-                }
-                return new Set([props.morpheme]);
-            },
-            type: Set as PropType<Set<string>>,
-        },
-    },
-    setup() {
-        return {
-            store: useMainStore(),
-        };
-    },
-    computed: {
-        isHighlighted(): boolean {
-            return intersection(this.highlightsMorphemes, this.store.highlightedMorphemes).size > 0;
-        },
-    },
-    methods: {
-        highlightMorphemes(morphemes: Set<string>): void {
-            this.store.highlightMorphemes(morphemes);
-        },
-    },
-});
-</script>
 
 <style>
     .morpheme {
