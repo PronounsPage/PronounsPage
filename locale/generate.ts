@@ -8,17 +8,20 @@ import { loadSuml } from '~/server/loader.ts';
 
 const __dirname = new URL('.', import.meta.url).pathname;
 
-const generateConfigJsonSchema = async () => {
+const generateJsonSchema = async (path: string, typeName: string) => {
     const schema = createGenerator({
-        path: `${__dirname}/config.ts`,
+        path,
         tsconfig: `${__dirname}/../tsconfig.json`,
         strictTuples: true,
         markdownDescription: true,
         // speed up schema generation; type checking happens separately
         skipTypeCheck: true,
-    }).createSchema('Config');
+    }).createSchema(typeName);
 
-    await fs.writeFile(`${__dirname}/config.schema.json`, `${JSON.stringify(schema, null, 4)}\n`);
+    await fs.writeFile(
+        `${__dirname}/${typeName[0].toLowerCase()}${typeName.substring(1)}.schema.json`,
+        `${JSON.stringify(schema, null, 4)}\n`,
+    );
 };
 
 const generateFontsModule = async () => {
@@ -35,4 +38,8 @@ const generateFontsModule = async () => {
     );
 };
 
-await Promise.all([generateConfigJsonSchema(), generateFontsModule()]);
+await Promise.all([
+    generateJsonSchema(`${__dirname}/config.ts`, 'Config'),
+    generateJsonSchema(`${__dirname}/../src/nouns.ts`, 'NounConventions'),
+    generateFontsModule(),
+]);

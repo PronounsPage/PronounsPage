@@ -79,7 +79,7 @@ const links = computed((): HeaderLink[] => {
     }
 
     if (config.nouns.enabled) {
-        const extras = [];
+        const extras = ['nouns-convention'];
         for (const subroute of config.nouns.subroutes || []) {
             extras.push(`/${subroute}`);
         }
