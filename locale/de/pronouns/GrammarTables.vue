@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { ExamplePart, Pronoun } from '~/src/classes.ts';
 import { loadPronounExamples } from '~/src/data.ts';
-import type { GrammarTable, MorphemeCell, PronounVariant, SectionDefinition } from '~/src/language/grammarTables.ts';
+import type { GrammarTableDefinition } from '~/src/language/grammarTables.ts';
 
 const props = defineProps<{
     selectedPronoun: Pronoun;
@@ -9,47 +9,9 @@ const props = defineProps<{
     counter: number;
 }>();
 
-interface Declension {
-    name: string;
-    numerus: 'singular' | 'plural';
-    icon?: string;
-    abbreviation: string;
-}
-
 const cases = ['n', 'g', 'd', 'a'];
-const declensions: Declension[] = [
-    {
-        name: 'Singular Femininum',
-        numerus: 'singular',
-        icon: 'venus',
-        abbreviation: 'f',
-    },
-    {
-        name: 'Singular Maskulinum',
-        numerus: 'singular',
-        icon: 'mars',
-        abbreviation: 'm',
-    },
-    {
-        name: 'Singular Neutrum',
-        numerus: 'singular',
-        icon: 'neutrum',
-        abbreviation: 'n',
-    },
-    {
-        name: 'Singular neutral',
-        numerus: 'singular',
-        icon: 'neuter',
-        abbreviation: 'x',
-    },
-    {
-        name: 'Plural',
-        numerus: 'plural',
-        abbreviation: 'pl',
-    },
-];
 
-const simpleGrammarTables: GrammarTable[] = [
+const simpleGrammarTables: GrammarTableDefinition[] = [
     {
         columnHeader: [
             {
@@ -94,7 +56,7 @@ const simpleGrammarTables: GrammarTable[] = [
         ],
     },
 ];
-const comprehensiveGrammarTables: GrammarTable[] = [
+const comprehensiveGrammarTables: GrammarTableDefinition[] = [
     {
         columnHeader: [
             {
@@ -226,44 +188,11 @@ const comprehensiveGrammarTables: GrammarTable[] = [
     },
 ];
 
-const grammarTables = computed((): GrammarTable[] => {
+const grammarTables = computed((): GrammarTableDefinition[] => {
     return props.comprehensive ? comprehensiveGrammarTables : simpleGrammarTables;
 });
 
 const morphemeValues = computed(() => props.selectedPronoun.toMorphemeValues(props.counter));
-
-const morphemesByCase = (morphemeBase: string): MorphemeCell[] => {
-    return cases.map((caseAbbreviation) => ({ morpheme: `${morphemeBase}_${caseAbbreviation}` }));
-};
-
-const expandVariantsForSection = (sectionVariants: SectionDefinition['variants']): PronounVariant[] => {
-    if (Array.isArray(sectionVariants)) {
-        return sectionVariants.map((sectionVariant) => {
-            const morphemeCells = sectionVariant.morphemeCells.map((morphemeCell) => {
-                if (typeof morphemeCell === 'string') {
-                    return { morpheme: morphemeCell };
-                }
-                return { ...morphemeCell, highlightsMorphemes: new Set(morphemeCell.highlightsMorphemes) };
-            });
-            return { ...sectionVariant, morphemeCells };
-        });
-    } else {
-        const morphemeBase = sectionVariants.base;
-        switch (sectionVariants.type) {
-            case 'case':
-                return [{ morphemeCells: morphemesByCase(morphemeBase) }];
-            case 'declension-with-case':
-                return declensions.map((declension) => ({
-                    name: declension.name,
-                    numerus: declension.numerus,
-                    icon: declension.icon,
-                    morphemeCells: morphemesByCase(`${morphemeBase}_${declension.abbreviation}`),
-                }));
-            default:
-                throw new Error(`variant type ${sectionVariants.type} is unknown`);
-        }
-    }
-};
 
 const examples = await loadPronounExamples();
 
@@ -283,7 +212,6 @@ const exampleParts = computed((): ExamplePart[][] => {
             :key="t"
             :grammar-table="grammarTable"
             :morpheme-values
-            :expand-variants-for-section
             :example-parts
         />
     </section>
