@@ -1,19 +1,47 @@
 <script setup lang="ts">
 import type { ExamplePart } from '~/src/classes.ts';
-import type { GrammarTable, PronounVariant, SectionDefinition } from '~/src/language/grammarTables.ts';
-import type { MorphemeValues } from '~/src/language/morphemes.ts';
+import { loadGrammarTableVariantsConverter } from '~/src/data.ts';
+import type { GrammarTableDefinition, Variant, SectionDefinition } from '~/src/language/grammarTables.ts';
+import { type MorphemeValues, toMorphemeValue } from '~/src/language/morphemes.ts';
 
 const props = defineProps<{
-    grammarTable: GrammarTable;
+    grammarTable: GrammarTableDefinition;
     morphemeValues: MorphemeValues;
-    expandVariantsForSection: (sectionVariants: SectionDefinition['variants']) => PronounVariant[];
     exampleParts?: ExamplePart[][];
 }>();
 
+const variantsFromBaseConverter = await loadGrammarTableVariantsConverter();
+
+const expandVariantsForSection = (sectionVariants: SectionDefinition['variants']): Variant[] => {
+    if (Array.isArray(sectionVariants)) {
+        return sectionVariants.map((sectionVariant) => {
+            const morphemeCells = sectionVariant.morphemeCells.map((morphemeCell) => {
+                if (typeof morphemeCell === 'string') {
+                    return { morpheme: morphemeCell };
+                }
+                return {
+                    ...morphemeCell,
+                    prefix: morphemeCell.prefix ? toMorphemeValue(morphemeCell.prefix) : undefined,
+                    suffix: morphemeCell.suffix ? toMorphemeValue(morphemeCell.suffix) : undefined,
+                    highlightsMorphemes: morphemeCell.highlightsMorphemes
+                        ? new Set(morphemeCell.highlightsMorphemes)
+                        : undefined,
+                };
+            });
+            return { ...sectionVariant, morphemeCells };
+        });
+    } else {
+        if (Object.hasOwn(variantsFromBaseConverter, sectionVariants.type)) {
+            return variantsFromBaseConverter[sectionVariants.type](sectionVariants);
+        }
+        throw new Error(`variant type ${sectionVariants.type} is unknown`);
+    }
+};
+
 const buildVariantsForSection = (
     sectionVariants: SectionDefinition['variants'],
-): PronounVariant[] => {
-    return props.expandVariantsForSection(sectionVariants).filter((variant) => {
+): Variant[] => {
+    return expandVariantsForSection(sectionVariants).filter((variant) => {
         return variant.morphemeCells.some((morphemeCell) => {
             return props.morphemeValues.getSpelling(morphemeCell.morpheme) !== undefined;
         });

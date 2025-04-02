@@ -7,6 +7,7 @@ import type { PronounExamplesData } from '~/locale/data.ts';
 import type { Translations } from '~/locale/translations.ts';
 import { buildCalendar } from '~/src/calendar/calendar.ts';
 import { getLocaleForUrl, getUrlForLocale } from '~/src/domain.ts';
+import type { VariantsFromBaseConverter } from '~/src/language/grammarTables.ts';
 
 export const getLocale = () => {
     return getLocaleForUrl(useRequestURL()) ?? '_';
@@ -18,6 +19,15 @@ export const loadConfig = async (locale?: string): Promise<Config> => {
 
 export const loadTranslations = async (locale?: string): Promise<Translations> => {
     return (await import(`~/locale/${locale ?? getLocale()}/translations.suml`)).default;
+};
+
+export const loadGrammarTableVariantsConverter = async () => {
+    try {
+        return (await import(`~/locale/${getLocale()}/language/grammarTableVariantsConverter.ts`)).default as
+            VariantsFromBaseConverter;
+    } catch (error) {
+        return {};
+    }
 };
 
 export const loadPronouns = async (config: Config) => {
