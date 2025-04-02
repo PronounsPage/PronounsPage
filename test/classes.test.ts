@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, test } from 'vitest';
 
 import type { Translations } from '~/locale/translations.ts';
 import { Example, ExamplePart, MergedPronounGroup, PronounGroup, PronounLibrary } from '~/src/classes.ts';
+import { hasMorpheme, requiredMorphemesPresent } from '~/src/language/examples.ts';
 import { Translator } from '~/src/translator.ts';
 import { configWithPronouns } from '~/test/fixtures/config.ts';
 import pronounsFactory, { generated as generatedPronouns } from '~/test/fixtures/pronouns.ts';
@@ -42,26 +43,29 @@ const capitalizedMorphemeExample = new Example(capitalizedMorphemeExampleParts, 
 
 describe('morphemes of examples', () => {
     test('are contained when present as variable', () => {
-        expect(inlineMorphemeExample.hasMorpheme('possessive_pronoun')).toBe(true);
+        expect(hasMorpheme(inlineMorphemeExample.singularParts, 'possessive_pronoun')).toBe(true);
     });
     test('are contained when present as capitalized variable', () => {
-        expect(capitalizedMorphemeExample.hasMorpheme('pronoun_subject')).toBe(true);
+        expect(hasMorpheme(capitalizedMorphemeExample.singularParts, 'pronoun_subject')).toBe(true);
     });
     test('are not contained when missing as variable', () => {
-        expect(inlineMorphemeExample.hasMorpheme('pronoun_subject')).toBe(false);
+        expect(hasMorpheme(inlineMorphemeExample.singularParts, 'pronoun_subject')).toBe(false);
     });
 });
 
 describe('required morphemes for an example', () => {
     test('are present if all morphemes are present', () => {
-        expect(inlineMorphemeExample.requiredMorphemesPresent(pronouns.they)).toBe(true);
+        expect(requiredMorphemesPresent(inlineMorphemeExample.parts(pronouns.they), pronouns.they.toMorphemeValues()))
+            .toBe(true);
     });
     test('are present even if one morpheme is empty', () => {
-        expect(inlineMorphemeExample.requiredMorphemesPresent(generatedPronouns.aerWithEmptyPossessivePronoun(config)))
+        const pronoun = generatedPronouns.aerWithEmptyPossessivePronoun(config);
+        expect(requiredMorphemesPresent(inlineMorphemeExample.parts(pronoun), pronoun.toMorphemeValues()))
             .toBe(true);
     });
     test('are missing if one morpheme is null', () => {
-        expect(inlineMorphemeExample.requiredMorphemesPresent(generatedPronouns.aerWithUnsetPossessivePronoun(config)))
+        const pronoun = generatedPronouns.aerWithUnsetPossessivePronoun(config);
+        expect(requiredMorphemesPresent(inlineMorphemeExample.parts(pronoun), pronoun.toMorphemeValues()))
             .toBe(false);
     });
 });

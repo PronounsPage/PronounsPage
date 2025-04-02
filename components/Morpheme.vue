@@ -1,23 +1,14 @@
 <script setup lang="ts">
-import type { Pronoun } from '~/src/classes.ts';
-import { getBaseMorpheme } from '~/src/language/morphemes.ts';
 import { intersection } from '~/src/sets.ts';
 import { useMainStore } from '~/store/index.ts';
 
 const props = withDefaults(defineProps<{
-    pronoun: Pronoun;
     morpheme: string;
-    counter?: number;
-
-    prepend?: string;
-    append?: string;
+    spelling: string;
     highlightsMorphemes?: Set<string>;
 }>(), {
-    counter: 0,
-    prepend: '',
-    append: '',
     highlightsMorphemes: (props) => {
-        return new Set([getBaseMorpheme(props.morpheme)]);
+        return new Set([props.morpheme]);
     },
 });
 
@@ -34,7 +25,7 @@ const isHighlighted = computed((): boolean => {
         :class="['morpheme', 'rounded', isHighlighted ? 'text-bg-primary' : '']"
         @mouseenter="highlightMorphemes(highlightsMorphemes)"
         @mouseleave="highlightMorphemes(new Set())"
-    ><Spelling escape :text="prepend + pronoun.getMorpheme(morpheme, counter) + append" /></span>
+    ><Spelling escape :text="spelling" /></span>
 </template>
 
 <style>
