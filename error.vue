@@ -34,7 +34,7 @@ useHead({
             <summary class="bg-light p-3">
                 Additional Information
             </summary>
-            <div class="p-2" v-html="error.stack"></div>
+            <pre class="p-2" v-html="error.stack"></pre>
             {{ error.cause }}
         </details>
 
