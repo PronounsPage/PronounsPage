@@ -36,10 +36,22 @@ export interface NounConvention {
     warning?: string;
     description?: string[];
     morphemes: Record<string, MorphemeValue | string>;
+    templates: Record<string, NounConventionTemplate>;
+}
+
+interface NounConventionTemplate {
+    suffix: string;
+    declension: string;
+}
+
+export interface NounDeclension {
+    singular?: Record<string, string>;
+    plural?: Record<string, string>;
 }
 
 export interface NounConventions {
     morphemes: string[];
     grammarTables: GrammarTableDefinition[];
+    declensions: Record<string, NounDeclension>;
     conventions: Record<string, NounConvention>;
 }
