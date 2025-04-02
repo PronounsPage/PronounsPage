@@ -2,11 +2,14 @@ import type { MorphemeCell, VariantsFromBaseConverter } from '~/src/language/gra
 
 const cases = ['n', 'g', 'd', 'a'];
 
-interface Declension {
+interface Category {
     name: string;
+    abbreviation: string;
+}
+
+interface Declension extends Category {
     numerus: 'singular' | 'plural';
     icon?: string;
-    abbreviation: string;
 }
 
 const declensions: Declension[] = [
@@ -41,8 +44,37 @@ const declensions: Declension[] = [
     },
 ];
 
-const morphemesByCase = (morphemeBase: string): MorphemeCell[] => {
-    return cases.map((caseAbbreviation) => ({ morpheme: `${morphemeBase}_${caseAbbreviation}` }));
+const definitenessCategories: Category[] = [
+    {
+        name: 'bestimmt',
+        abbreviation: '',
+    },
+    {
+        name: 'unbestimmt',
+        abbreviation: 'indefinite_',
+    },
+];
+
+const adjectiveDeclensions: Category[] = [
+    {
+        name: 'schwach',
+        abbreviation: 'weak',
+    },
+    {
+        name: 'gemischt',
+        abbreviation: 'mixed',
+    },
+    {
+        name: 'stark',
+        abbreviation: 'strong',
+    },
+];
+
+const morphemesByCase = (
+    morphemeBase: string,
+    attributes: Pick<MorphemeCell, 'prefix' | 'suffix'> = {},
+): MorphemeCell[] => {
+    return cases.map((caseAbbreviation) => ({ morpheme: `${morphemeBase}_${caseAbbreviation}`, ...attributes }));
 };
 
 export default {
@@ -56,5 +88,20 @@ export default {
             icon: declension.icon,
             morphemeCells: morphemesByCase(`${sectionVariants.base}_${declension.abbreviation}`),
         }));
+    },
+    'definiteness-with-case': (sectionVariants) => {
+        return definitenessCategories.map((definitenessCategory) => ({
+            name: definitenessCategory.name,
+            morphemeCells: morphemesByCase(`${definitenessCategory.abbreviation}${sectionVariants.base}`),
+        }));
+    },
+    'adjective-declension-with-case': (sectionVariants) => {
+        return adjectiveDeclensions.map((adjectiveDeclension) => {
+            const morphemeBase = `${sectionVariants.base}_${adjectiveDeclension.abbreviation}`;
+            return {
+                name: adjectiveDeclension.name,
+                morphemeCells: morphemesByCase(morphemeBase, { prefix: { spelling: '-' } }),
+            };
+        });
     },
 } satisfies VariantsFromBaseConverter;
