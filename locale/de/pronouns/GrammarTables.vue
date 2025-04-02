@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import type { Pronoun } from '~/src/classes.ts';
-import type { GrammarTable, MorphemeCell, PronounVariant, SectionDefinition } from '~/src/pronouns/grammarTables.ts';
+import type { ExamplePart, Pronoun } from '~/src/classes.ts';
+import { loadPronounExamples } from '~/src/data.ts';
+import type { GrammarTable, MorphemeCell, PronounVariant, SectionDefinition } from '~/src/language/grammarTables.ts';
 
 const props = defineProps<{
     selectedPronoun: Pronoun;
@@ -229,6 +230,8 @@ const grammarTables = computed((): GrammarTable[] => {
     return props.comprehensive ? comprehensiveGrammarTables : simpleGrammarTables;
 });
 
+const morphemeValues = computed(() => props.selectedPronoun.toMorphemeValues(props.counter));
+
 const morphemesByCase = (morphemeBase: string): MorphemeCell[] => {
     return cases.map((caseAbbreviation) => ({ morpheme: `${morphemeBase}_${caseAbbreviation}` }));
 };
@@ -261,6 +264,12 @@ const expandVariantsForSection = (sectionVariants: SectionDefinition['variants']
         }
     }
 };
+
+const examples = await loadPronounExamples();
+
+const exampleParts = computed((): ExamplePart[][] => {
+    return examples.map((example) => example.parts(props.selectedPronoun, props.counter));
+});
 </script>
 
 <template>
@@ -269,13 +278,13 @@ const expandVariantsForSection = (sectionVariants: SectionDefinition['variants']
             <Icon v="spell-check" />
             <T>pronouns.grammarTable</T><T>quotation.colon</T>
         </h2>
-        <PronounsGrammarTable
+        <GrammarTable
             v-for="(grammarTable, t) in grammarTables"
             :key="t"
             :grammar-table="grammarTable"
-            :expand-variants-for-section="expandVariantsForSection"
-            :pronoun="selectedPronoun"
-            :counter="counter"
+            :morpheme-values
+            :expand-variants-for-section
+            :example-parts
         />
     </section>
 </template>

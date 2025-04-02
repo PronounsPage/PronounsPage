@@ -1,3 +1,5 @@
+import type { MorphemeValue } from '~/src/language/morphemes.ts';
+
 export interface Header {
     name: string;
     short: string;
@@ -39,5 +41,6 @@ export interface PronounVariant {
 export interface MorphemeCell {
     morpheme: string;
     highlightsMorphemes?: Set<string>;
-    prepend?: string;
+    prefix?: MorphemeValue;
+    suffix?: MorphemeValue;
 }

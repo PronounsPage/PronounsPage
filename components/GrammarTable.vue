@@ -1,29 +1,28 @@
 <script setup lang="ts">
-import type { Pronoun } from '~/src/classes.ts';
-import type { GrammarTable, PronounVariant, SectionDefinition } from '~/src/pronouns/grammarTables.ts';
+import type { ExamplePart } from '~/src/classes.ts';
+import type { GrammarTable, PronounVariant, SectionDefinition } from '~/src/language/grammarTables.ts';
+import type { MorphemeValues } from '~/src/language/morphemes.ts';
 
 const props = defineProps<{
     grammarTable: GrammarTable;
+    morphemeValues: MorphemeValues;
     expandVariantsForSection: (sectionVariants: SectionDefinition['variants']) => PronounVariant[];
-    pronoun: Pronoun;
-    counter: number;
+    exampleParts?: ExamplePart[][];
 }>();
 
 const buildVariantsForSection = (
     sectionVariants: SectionDefinition['variants'],
-    pronoun: Pronoun,
-    counter: number,
 ): PronounVariant[] => {
     return props.expandVariantsForSection(sectionVariants).filter((variant) => {
         return variant.morphemeCells.some((morphemeCell) => {
-            return pronoun.getMorpheme(morphemeCell.morpheme, counter) !== null;
+            return props.morphemeValues.getSpelling(morphemeCell.morpheme) !== undefined;
         });
     });
 };
 
 const sections = computed(() => {
     return props.grammarTable.sections.map((section) => {
-        const variants = buildVariantsForSection(section.variants, props.pronoun, props.counter);
+        const variants = buildVariantsForSection(section.variants);
         return { header: section.header, variants };
     }).filter((section) => {
         return section.variants.length > 0;
@@ -94,11 +93,12 @@ const rowHeaderCount = computed(() => {
                         </template>
                         <td v-for="morphemeCell in variant.morphemeCells" :key="morphemeCell.morpheme">
                             <MorphemeWithPronunciation
-                                :pronoun="pronoun"
                                 :morpheme="morphemeCell.morpheme"
+                                :morpheme-values
+                                :prefix="morphemeCell.prefix"
+                                :suffix="morphemeCell.suffix"
                                 :highlights-morphemes="morphemeCell.highlightsMorphemes"
-                                :prepend="morphemeCell.prepend"
-                                :counter="counter"
+                                :example-parts
                             />
                         </td>
                         <td

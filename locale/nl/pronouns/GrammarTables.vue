@@ -18,11 +18,11 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <td><MorphemeWithPronunciation :pronoun="selectedPronoun" morpheme="nominative" :counter="counter" /></td>
-                        <td><MorphemeWithPronunciation :pronoun="selectedPronoun" morpheme="accusative" :counter="counter" /></td>
-                        <td><MorphemeWithPronunciation :pronoun="selectedPronoun" morpheme="dative" :counter="counter" /></td>
-                        <td><MorphemeWithPronunciation :pronoun="selectedPronoun" morpheme="pronominal_poss" :counter="counter" /></td>
-                        <td><MorphemeWithPronunciation :pronoun="selectedPronoun" morpheme="predicative_poss" :counter="counter" /></td>
+                        <td><PronounsMorphemeWithPronunciation :pronoun="selectedPronoun" morpheme="nominative" :counter="counter" /></td>
+                        <td><PronounsMorphemeWithPronunciation :pronoun="selectedPronoun" morpheme="accusative" :counter="counter" /></td>
+                        <td><PronounsMorphemeWithPronunciation :pronoun="selectedPronoun" morpheme="dative" :counter="counter" /></td>
+                        <td><PronounsMorphemeWithPronunciation :pronoun="selectedPronoun" morpheme="pronominal_poss" :counter="counter" /></td>
+                        <td><PronounsMorphemeWithPronunciation :pronoun="selectedPronoun" morpheme="predicative_poss" :counter="counter" /></td>
                     </tr>
                 </tbody>
             </table>
