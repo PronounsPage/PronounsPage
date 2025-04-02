@@ -179,7 +179,7 @@ const counterFast = () => {
                             :example-category="exampleCategory"
                             :pronouns-choice="[selectedPronoun]"
                             :counter="counter"
-                            pronunciation
+                            show-pronunciation
                         />
                     </template>
                 </ul>
