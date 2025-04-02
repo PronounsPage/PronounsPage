@@ -1,3 +1,61 @@
+<script setup lang="ts">
+import type { ExampleCategory, Example, Pronoun } from '~/src/classes.ts';
+import { randomItem } from '~/src/helpers.ts';
+
+const props = withDefaults(defineProps<{
+    exampleCategory: ExampleCategory;
+    pronounsChoice: Pronoun[];
+    counter?: number;
+    link?: boolean;
+    pronunciation?: boolean;
+}>(), {
+    counter: 0,
+});
+
+const { $translator: translator } = useNuxtApp();
+
+const example = ref(props.exampleCategory.examples[0]);
+const pronoun = ref<Pronoun | undefined>();
+
+const suitableExamples = computed((): Example[] => {
+    return props.exampleCategory.examples.filter((example) => {
+        return props.pronounsChoice.some((pronoun) => example.requiredMorphemesPresent(pronoun, props.counter));
+    });
+});
+
+const hasDifferentExample = computed((): boolean => {
+    return props.pronounsChoice.length > 1 || suitableExamples.value.length > 1;
+});
+
+const tooltipText = computed((): string => {
+    if (props.exampleCategory.name) {
+        return translator.translate('pronouns.examples.shuffleNamed', { category: props.exampleCategory.name });
+    }
+    return translator.translate('pronouns.examples.shuffle');
+});
+
+const selectDifferentExample = (): void => {
+    const changeExample = suitableExamples.value.length > 1;
+    if (changeExample) {
+        const differentExamples = suitableExamples.value.filter((otherExample) => {
+            return otherExample !== toRaw(example.value);
+        });
+        example.value = randomItem(differentExamples);
+    }
+    selectPronounForExample(!changeExample);
+};
+
+const selectPronounForExample = (forceDifferent: boolean): void => {
+    const suitablePronouns = props.pronounsChoice.filter((otherPronoun) => {
+        return example.value.requiredMorphemesPresent(otherPronoun) &&
+            (!forceDifferent || otherPronoun !== toRaw(pronoun.value));
+    });
+    pronoun.value = randomItem(suitablePronouns);
+};
+
+selectPronounForExample(false);
+</script>
+
 <template>
     <li v-if="pronoun" class="my-1">
         <Example :example="example" :pronoun="pronoun" :counter="counter" :link="link" :pronunciation="pronunciation" />
@@ -13,63 +71,3 @@
         </Tooltip>
     </li>
 </template>
-
-<script lang="ts">
-import { defineComponent } from 'vue';
-import type { PropType } from 'vue';
-
-import { ExampleCategory } from '../src/classes.ts';
-import type { Example, Pronoun } from '../src/classes.ts';
-import { randomItem } from '../src/helpers.ts';
-
-export default defineComponent({
-    props: {
-        exampleCategory: { required: true, type: ExampleCategory },
-        pronounsChoice: { required: true, type: Array as PropType<Pronoun[]> },
-        counter: { default: 0, type: Number },
-        link: { type: Boolean },
-        pronunciation: { type: Boolean },
-    },
-    data() {
-        return {
-            pronoun: null as Pronoun | null,
-            example: this.exampleCategory.examples[0],
-        };
-    },
-    computed: {
-        suitableExamples(): Example[] {
-            return this.exampleCategory.examples.filter((example) => {
-                return this.pronounsChoice.some((pronoun) => example.requiredMorphemesPresent(pronoun, this.counter));
-            });
-        },
-        hasDifferentExample(): boolean {
-            return this.pronounsChoice.length > 1 || this.suitableExamples.length > 1;
-        },
-        tooltipText(): string {
-            if (this.exampleCategory.name) {
-                return this.$t('pronouns.examples.shuffleNamed', { category: this.exampleCategory.name });
-            }
-            return this.$t('pronouns.examples.shuffle');
-        },
-    },
-    created() {
-        this.selectPronounForExample(false);
-    },
-    methods: {
-        selectDifferentExample(): void {
-            const changeExample = this.suitableExamples.length > 1;
-            if (changeExample) {
-                const differentExamples = this.suitableExamples.filter((example) => example !== this.example);
-                this.example = randomItem(differentExamples);
-            }
-            this.selectPronounForExample(!changeExample);
-        },
-        selectPronounForExample(forceDifferent: boolean): void {
-            const suitablePronouns = this.pronounsChoice.filter((pronoun) => {
-                return this.example.requiredMorphemesPresent(pronoun) && (!forceDifferent || pronoun !== this.pronoun);
-            });
-            this.pronoun = randomItem(suitablePronouns);
-        },
-    },
-});
-</script>
