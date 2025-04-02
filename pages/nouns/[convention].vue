@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { cases } from '~/locale/de/language/grammarTableVariantsConverter.ts';
 import { NounDeclension } from '~/src/classes.ts';
 import { loadNounConventions } from '~/src/data.ts';
 import { MorphemeValues } from '~/src/language/morphemes.ts';

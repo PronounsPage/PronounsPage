@@ -344,8 +344,6 @@ sources:
 nouns:
     enabled: true
     route: 'substantive' # worterbuch
-    subroutes:
-        - 'deklinationsmuster'
     collapsable: false
     plurals: true
     pluralsRequired: false
