@@ -33,6 +33,8 @@ export const longIdentifierByGender: Record<Gender, string> = {
 export interface NounConvention {
     name: string;
     normative: boolean;
+    warning?: string;
+    description?: string[];
     morphemes: Record<string, MorphemeValue | string>;
 }
 

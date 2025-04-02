@@ -42,6 +42,18 @@ const nounConvention = typeof route.params.convention === 'string'
                 </div>
             </section>
 
+            <section v-if="nounConvention.warning || nounConvention.description">
+                <div v-if="nounConvention.warning" class="alert alert-warning">
+                    <Icon v="exclamation-triangle" />
+                    <LinkedText :text="nounConvention.warning" />
+                </div>
+
+                <div v-for="(text, index) of nounConvention.description" :key="index" class="alert alert-light">
+                    <Icon v="info-circle" />
+                    <LinkedText :text />
+                </div>
+            </section>
+
             <section>
                 <h2 class="h4">
                     <Icon v="spell-check" />
