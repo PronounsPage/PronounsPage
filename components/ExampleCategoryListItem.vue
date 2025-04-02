@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import type { ExampleCategory, Example, Pronoun } from '~/src/classes.ts';
 import { randomItem } from '~/src/helpers.ts';
+import { requiredMorphemesPresent } from '~/src/language/examples.ts';
 
 const props = withDefaults(defineProps<{
     exampleCategory: ExampleCategory;
     pronounsChoice: Pronoun[];
     counter?: number;
     link?: boolean;
-    pronunciation?: boolean;
+    showPronunciation?: boolean;
 }>(), {
     counter: 0,
 });
@@ -15,11 +16,24 @@ const props = withDefaults(defineProps<{
 const { $translator: translator } = useNuxtApp();
 
 const example = ref(props.exampleCategory.examples[0]);
+
+const exampleParts = computed(() => {
+    if (pronoun.value === undefined) {
+        return example.value.singularParts;
+    }
+    return example.value.parts(pronoun.value, props.counter);
+});
+
 const pronoun = ref<Pronoun | undefined>();
+
+const morphemeValues = computed(() => pronoun.value?.toMorphemeValues(props.counter));
 
 const suitableExamples = computed((): Example[] => {
     return props.exampleCategory.examples.filter((example) => {
-        return props.pronounsChoice.some((pronoun) => example.requiredMorphemesPresent(pronoun, props.counter));
+        return props.pronounsChoice.some((pronoun) => {
+            const exampleParts = example.parts(pronoun, props.counter);
+            return requiredMorphemesPresent(exampleParts, pronoun.toMorphemeValues(props.counter));
+        });
     });
 });
 
@@ -47,7 +61,7 @@ const selectDifferentExample = (): void => {
 
 const selectPronounForExample = (forceDifferent: boolean): void => {
     const suitablePronouns = props.pronounsChoice.filter((otherPronoun) => {
-        return example.value.requiredMorphemesPresent(otherPronoun) &&
+        return requiredMorphemesPresent(exampleParts.value, otherPronoun.toMorphemeValues()) &&
             (!forceDifferent || otherPronoun !== toRaw(pronoun.value));
     });
     pronoun.value = randomItem(suitablePronouns);
@@ -57,8 +71,12 @@ selectPronounForExample(false);
 </script>
 
 <template>
-    <li v-if="pronoun" class="my-1">
-        <Example :example="example" :pronoun="pronoun" :counter="counter" :link="link" :pronunciation="pronunciation" />
+    <li v-if="pronoun !== undefined && morphemeValues !== undefined" class="my-1">
+        <Example :example-parts :morpheme-values :show-pronunciation>
+            <small v-if="link">
+                (<nuxt-link :to="`/${pronoun.canonicalName}`"><Spelling escape :text="pronoun.canonicalName" /></nuxt-link>)
+            </small>
+        </Example>
         <Tooltip :text="tooltipText">
             <button
                 v-if="hasDifferentExample"
