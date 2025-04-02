@@ -1,4 +1,6 @@
 import type { Config } from '~/locale/config.ts';
+import type { GrammarTableDefinition } from '~/src/language/grammarTables.ts';
+import type { MorphemeValue } from '~/src/language/morphemes.ts';
 
 export const genders = ['masc', 'fem', 'neutr', 'nb'] as const;
 export type Gender = typeof genders[number];
@@ -27,3 +29,15 @@ export const longIdentifierByGender: Record<Gender, string> = {
     neutr: 'neuter',
     nb: 'nonbinary',
 };
+
+export interface NounConvention {
+    name: string;
+    normative: boolean;
+    morphemes: Record<string, MorphemeValue | string>;
+}
+
+export interface NounConventions {
+    morphemes: string[];
+    grammarTables: GrammarTableDefinition[];
+    conventions: Record<string, NounConvention>;
+}

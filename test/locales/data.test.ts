@@ -7,8 +7,9 @@ import allLocales from '~/locale/locales.ts';
 import { loadSuml, loadTsv } from '~/server/loader.ts';
 import { normaliseKey } from '~/src/buildPronoun.ts';
 import { Example } from '~/src/classes.ts';
+import type { VariantsFromBaseConverter } from '~/src/language/grammarTables.ts';
 import { getBaseMorpheme } from '~/src/language/morphemes.ts';
-import { availableGenders, gendersWithNumerus } from '~/src/nouns.ts';
+import { availableGenders, gendersWithNumerus, type NounConventions } from '~/src/nouns.ts';
 
 function toHaveValidMorphemes(actual: string, morphemes: string[]): SyncExpectationResult {
     const containedMorphemes = Example.parse(actual).filter((part) => part.variable)
@@ -155,4 +156,35 @@ describe.each(allLocales)('data files of $code', async ({ code }) => {
             }
         }
     });
+
+    let nounConventions;
+    try {
+        nounConventions = await loadSuml<NounConventions>(`locale/${code}/nouns/nounConventions.suml`);
+    } catch (error) {
+        nounConventions = undefined;
+    }
+
+    if (nounConventions !== undefined) {
+        describe('nouns/nounConventions.suml', () => {
+            test('has valid variant types', async () => {
+                const grammarTableVariantsConverter = (await import(`~/locale/${code}/language/grammarTableVariantsConverter.ts`)).default as VariantsFromBaseConverter;
+
+                for (const grammarTable of nounConventions.grammarTables) {
+                    for (const section of grammarTable.sections) {
+                        if (!Array.isArray(section.variants)) {
+                            expect(Object.keys(grammarTableVariantsConverter)).toContain(section.variants.type);
+                        }
+                    }
+                }
+            });
+            test('has valid morphemes', async () => {
+                const nounConventions = await loadSuml<NounConventions>(`locale/${code}/nouns/nounConventions.suml`);
+
+                for (const convention of Object.values(nounConventions.conventions)) {
+                    expect(nounConventions.morphemes)
+                        .toEqual(expect.arrayContaining(Object.keys(convention.morphemes)));
+                }
+            });
+        });
+    }
 });

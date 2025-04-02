@@ -8,6 +8,7 @@ import type { Translations } from '~/locale/translations.ts';
 import { buildCalendar } from '~/src/calendar/calendar.ts';
 import { getLocaleForUrl, getUrlForLocale } from '~/src/domain.ts';
 import type { VariantsFromBaseConverter } from '~/src/language/grammarTables.ts';
+import type { NounConventions } from '~/src/nouns.ts';
 
 export const getLocale = () => {
     return getLocaleForUrl(useRequestURL()) ?? '_';
@@ -60,6 +61,14 @@ export const loadPronounExamples = async () => {
 export const loadPronounLibrary = async (config: Config) => {
     const [pronouns, pronounGroups] = await Promise.all([loadPronouns(config), loadPronounGroups()]);
     return new PronounLibrary(config, pronounGroups, pronouns);
+};
+
+export const loadNounConventions = async (): Promise<NounConventions | undefined> => {
+    try {
+        return (await import(`~/locale/${getLocale()}/nouns/nounConventions.suml`)).default;
+    } catch (error) {
+        return undefined;
+    }
 };
 
 export const loadNounTemplates = async () => {

@@ -17,7 +17,12 @@ export interface MorphemeValue {
 }
 
 export class MorphemeValues {
-    constructor(private readonly values: Record<string, MorphemeValue | undefined>) {}
+    private readonly values: Record<string, MorphemeValue | undefined>;
+
+    constructor(values: Record<string, MorphemeValue | string | undefined>) {
+        this.values = Object.fromEntries(Object.entries(values)
+            .map(([morpheme, value]) => [morpheme, value !== undefined ? toMorphemeValue(value) : undefined]));
+    }
 
     getSpelling(morpheme: string): string | undefined {
         let capital = false;
