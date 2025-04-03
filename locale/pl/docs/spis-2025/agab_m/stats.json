@@ -95,13 +95,15 @@
         "rodzaj nijaki": 30.9,
         "rodzaj neutralny": 74.7,
         "rodzaj niebinarny": 22.4,
-        "rodzaj \u0142osiowy": 8.2
+        "rodzaj \u0142osiowy": 8.2,
+        "nie mam zdania": 7.9
     },
     "neuterByUsers": {
         "rodzaj nijaki": 30.3,
         "rodzaj neutralny": 84.1,
         "rodzaj niebinarny": 25.5,
-        "rodzaj \u0142osiowy": 8.7
+        "rodzaj \u0142osiowy": 8.7,
+        "nie mam zdania": 4.3
     },
     "pronounGroups": {
         "rodzaj m\u0119ski": 50.9,
@@ -280,6 +282,8 @@
         "ze/hir": 2.1,
         "ze/zir": 2.1,
         "zhe/zher": 1.2,
+        "nie mam preferencji po angielsku": 7.6,
+        "bez u\u017cycia zaimk\u00f3w (nounself, emojiself, \u2026)": 3.2,
         "\u0142\u0105cznie: they": 77.6,
         "\u0142\u0105cznie: neozaimki": 7.6
     },
@@ -689,11 +693,13 @@
             },
             "neuter": {
                 "rodzaj nijaki": 16.8,
-                "rodzaj neutralny": 4.4
+                "rodzaj neutralny": 4.4,
+                "nie mam zdania": -7.0
             },
             "neuterByUsers": {
                 "rodzaj nijaki": 16.6,
-                "rodzaj neutralny": 8.7
+                "rodzaj neutralny": 8.7,
+                "nie mam zdania": -6.2
             },
             "pronounGroups": {
                 "rodzaj m\u0119ski": -0.6,
@@ -975,13 +981,15 @@
                 "rodzaj nijaki": 12.6,
                 "rodzaj neutralny": 14.9,
                 "rodzaj niebinarny": 14.9,
-                "rodzaj \u0142osiowy": 4.5
+                "rodzaj \u0142osiowy": 4.5,
+                "nie mam zdania": -1.9
             },
             "neuterByUsers": {
                 "rodzaj nijaki": 13.1,
                 "rodzaj neutralny": 18.2,
                 "rodzaj niebinarny": 20.1,
-                "rodzaj \u0142osiowy": 6.9
+                "rodzaj \u0142osiowy": 6.9,
+                "nie mam zdania": -4.3
             },
             "pronounGroups": {
                 "rodzaj m\u0119ski": 2.9,

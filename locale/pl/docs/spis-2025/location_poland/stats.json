@@ -106,13 +106,15 @@
         "rodzaj nijaki": 30.3,
         "rodzaj neutralny": 79.8,
         "rodzaj niebinarny": 16.8,
-        "rodzaj \u0142osiowy": 5.4
+        "rodzaj \u0142osiowy": 5.4,
+        "nie mam zdania": 8.4
     },
     "neuterByUsers": {
         "rodzaj nijaki": 29.8,
         "rodzaj neutralny": 85.5,
         "rodzaj niebinarny": 18.7,
-        "rodzaj \u0142osiowy": 6.6
+        "rodzaj \u0142osiowy": 6.6,
+        "nie mam zdania": 5.6
     },
     "pronounGroups": {
         "rodzaj m\u0119ski": 61.5,
@@ -291,6 +293,8 @@
         "ze/hir": 1.2,
         "ze/zir": 2.7,
         "zhe/zher": 0.5,
+        "nie mam preferencji po angielsku": 5.0,
+        "bez u\u017cycia zaimk\u00f3w (nounself, emojiself, \u2026)": 2.9,
         "\u0142\u0105cznie: they": 85.9,
         "\u0142\u0105cznie: neozaimki": 11.3
     },
@@ -703,11 +707,13 @@
             },
             "neuter": {
                 "rodzaj nijaki": 14.1,
-                "rodzaj neutralny": 10.8
+                "rodzaj neutralny": 10.8,
+                "nie mam zdania": -5.7
             },
             "neuterByUsers": {
                 "rodzaj nijaki": 15.1,
-                "rodzaj neutralny": 12.2
+                "rodzaj neutralny": 12.2,
+                "nie mam zdania": -5.9
             },
             "pronounGroups": {
                 "rodzaj m\u0119ski": 0.2,
@@ -989,13 +995,15 @@
                 "rodzaj nijaki": 12.0,
                 "rodzaj neutralny": 14.8,
                 "rodzaj niebinarny": 11.6,
-                "rodzaj \u0142osiowy": 3.1
+                "rodzaj \u0142osiowy": 3.1,
+                "nie mam zdania": -0.2
             },
             "neuterByUsers": {
                 "rodzaj nijaki": 13.1,
                 "rodzaj neutralny": 13.7,
                 "rodzaj niebinarny": 14.4,
-                "rodzaj \u0142osiowy": 5.2
+                "rodzaj \u0142osiowy": 5.2,
+                "nie mam zdania": 0.4
             },
             "pronounGroups": {
                 "rodzaj m\u0119ski": 2.1,

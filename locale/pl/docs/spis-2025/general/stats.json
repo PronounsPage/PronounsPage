@@ -106,13 +106,15 @@
         "rodzaj nijaki": 30.1,
         "rodzaj neutralny": 79.8,
         "rodzaj niebinarny": 16.6,
-        "rodzaj \u0142osiowy": 5.5
+        "rodzaj \u0142osiowy": 5.5,
+        "nie mam zdania": 8.4
     },
     "neuterByUsers": {
         "rodzaj nijaki": 29.6,
         "rodzaj neutralny": 85.6,
         "rodzaj niebinarny": 18.5,
-        "rodzaj \u0142osiowy": 6.8
+        "rodzaj \u0142osiowy": 6.8,
+        "nie mam zdania": 5.6
     },
     "pronounGroups": {
         "rodzaj m\u0119ski": 60.7,
@@ -291,6 +293,8 @@
         "ze/hir": 1.2,
         "ze/zir": 2.7,
         "zhe/zher": 0.6,
+        "nie mam preferencji po angielsku": 4.9,
+        "bez u\u017cycia zaimk\u00f3w (nounself, emojiself, \u2026)": 3.0,
         "\u0142\u0105cznie: they": 85.8,
         "\u0142\u0105cznie: neozaimki": 11.1
     },
@@ -864,11 +868,13 @@
             },
             "neuter": {
                 "rodzaj nijaki": 14.0,
-                "rodzaj neutralny": 10.7
+                "rodzaj neutralny": 10.7,
+                "nie mam zdania": -5.6
             },
             "neuterByUsers": {
                 "rodzaj nijaki": 14.9,
-                "rodzaj neutralny": 12.6
+                "rodzaj neutralny": 12.6,
+                "nie mam zdania": -6.1
             },
             "pronounGroups": {
                 "rodzaj m\u0119ski": -0.2,
@@ -1150,13 +1156,15 @@
                 "rodzaj nijaki": 12.0,
                 "rodzaj neutralny": 14.5,
                 "rodzaj niebinarny": 11.4,
-                "rodzaj \u0142osiowy": 3.1
+                "rodzaj \u0142osiowy": 3.1,
+                "nie mam zdania": -0.1
             },
             "neuterByUsers": {
                 "rodzaj nijaki": 13.0,
                 "rodzaj neutralny": 13.7,
                 "rodzaj niebinarny": 14.1,
-                "rodzaj \u0142osiowy": 5.5
+                "rodzaj \u0142osiowy": 5.5,
+                "nie mam zdania": 0.5
             },
             "pronounGroups": {
                 "rodzaj m\u0119ski": 1.8,

@@ -94,13 +94,15 @@
         "rodzaj nijaki": 22.3,
         "rodzaj neutralny": 80.3,
         "rodzaj niebinarny": 18.3,
-        "rodzaj \u0142osiowy": 6.2
+        "rodzaj \u0142osiowy": 6.2,
+        "nie mam zdania": 8.6
     },
     "neuterByUsers": {
         "rodzaj nijaki": 23.7,
         "rodzaj neutralny": 86.5,
         "rodzaj niebinarny": 22.6,
-        "rodzaj \u0142osiowy": 6.9
+        "rodzaj \u0142osiowy": 6.9,
+        "nie mam zdania": 5.1
     },
     "pronounGroups": {
         "rodzaj m\u0119ski": 50.6,
@@ -279,6 +281,8 @@
         "ze/hir": 0.7,
         "ze/zir": 1.6,
         "zhe/zher": 0.2,
+        "nie mam preferencji po angielsku": 5.4,
+        "bez u\u017cycia zaimk\u00f3w (nounself, emojiself, \u2026)": 2.4,
         "\u0142\u0105cznie: they": 82.0,
         "\u0142\u0105cznie: neozaimki": 6.4
     },
@@ -563,13 +567,15 @@
                 "rodzaj nijaki": 8.2,
                 "rodzaj neutralny": 14.4,
                 "rodzaj niebinarny": 11.4,
-                "rodzaj \u0142osiowy": 2.6
+                "rodzaj \u0142osiowy": 2.6,
+                "nie mam zdania": -0.2
             },
             "neuterByUsers": {
                 "rodzaj nijaki": 12.2,
                 "rodzaj neutralny": 10.0,
                 "rodzaj niebinarny": 18.1,
-                "rodzaj \u0142osiowy": 5.6
+                "rodzaj \u0142osiowy": 5.6,
+                "nie mam zdania": 0.0
             },
             "pronounGroups": {
                 "rodzaj m\u0119ski": 3.2,
