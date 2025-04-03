@@ -210,7 +210,7 @@ const sumCells = (area: typeof areas[number] | undefined, month: keyof typeof mo
                                     step="0.5"
                                     class="form-control form-control-sm"
                                     style="min-width: 3rem"
-                                    :disabled="dt(year, m) < closed || dt(year, m) > max"
+                                    :disabled="dt(year, +m) < closed || dt(year, +m) > max"
                                     @focus="focusMonth = m;focusArea = areas.indexOf(area)"
                                     @keydown="cellKeydown"
                                 >

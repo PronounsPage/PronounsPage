@@ -37,7 +37,7 @@ export const AREAS = [
     'blog',
     'census',
     'workshops',
-    'merch',
+    'monetisation',
     'documentation',
     'community',
     'other',
