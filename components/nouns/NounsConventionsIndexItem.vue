@@ -15,7 +15,7 @@ if (nounConventions === undefined) {
 
 const stem = 'Arbeit';
 
-const template = props.nounConvention.templates.arbeit;
+const template = props.nounConvention.templates.t1;
 const declension = nounConventions.declensions[template.declension];
 
 const singularExample = computed(() => {
