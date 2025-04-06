@@ -1,5 +1,5 @@
 import { parsePronouns, parsePronounGroups } from './buildPronoun.ts';
-import { Example, NounTemplate, PronounLibrary, Person, NounDeclension } from './classes.ts';
+import { PronounExample, NounTemplate, PronounLibrary, Person, NounDeclension } from './classes.ts';
 import { buildDict, buildList } from './helpers.ts';
 
 import type { Config } from '~/locale/config.ts';
@@ -7,6 +7,7 @@ import type { PronounExamplesData } from '~/locale/data.ts';
 import type { Translations } from '~/locale/translations.ts';
 import { buildCalendar } from '~/src/calendar/calendar.ts';
 import { getLocaleForUrl, getUrlForLocale } from '~/src/domain.ts';
+import { Example } from '~/src/language/examples.ts';
 import type { VariantsFromBaseConverter } from '~/src/language/grammarTables.ts';
 import type { NounConventions } from '~/src/nouns.ts';
 
@@ -43,7 +44,7 @@ export const loadPronounExamples = async () => {
     const examplesRaw = (await import(`~/locale/${getLocale()}/pronouns/examples.tsv`)).default as PronounExamplesData[];
     return buildList(function* () {
         for (const e of examplesRaw) {
-            yield new Example(
+            yield new PronounExample(
                 Example.parse(e.singular),
                 Example.parse(e.plural || e.singular),
                 Example.parse(e.null || e.singular),
