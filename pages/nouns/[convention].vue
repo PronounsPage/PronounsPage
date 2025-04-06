@@ -48,6 +48,7 @@ const examples = computed(() => {
         <template v-else>
             <h2>
                 <Icon v="book-alt" />
+                Verwende für mich:
             </h2>
 
             <section>
