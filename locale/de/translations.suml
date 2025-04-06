@@ -194,8 +194,8 @@ sources:
     referenced: 'Beispiele zur Benutzung'
 
 nouns:
-    header: 'Substantive' # Wörterbuch
-    headerLong: 'Geschlechtsneutrale Substantive' # Wörterbuch der neutralen Nomen
+    header: 'Substantive'
+    headerLong: 'Geschlechtsneutrale Substantive'
     headerLonger: 'Wörterbuch für geschlechtsneutrale Sprache'
     description: 'Es sind nicht nur Pronomen! Schau dir unser Wörterbuch für geschlechtsneutrale Nomen an.'
     intro:
@@ -232,7 +232,8 @@ nouns:
         root: 'Wurzel'
         apply: 'Vorlage anwenden'
         overwrite: 'Bist du sicher, dass du diese Vorlage anwenden möchtest? Sie ersetzt die vorherigen Eingaben'
-
+    conventions:
+        intro: 'Verwende für mich'
     masculine: 'Maskulin'
     masculineShort: 'Mask.'
     feminine: 'Feminin'
