@@ -193,7 +193,7 @@ const grammarTables = computed((): GrammarTableDefinition[] => {
     return props.comprehensive ? comprehensiveGrammarTables : simpleGrammarTables;
 });
 
-const morphemeValues = computed(() => props.selectedPronoun.toMorphemeValues(props.counter));
+const exampleValues = computed(() => ({ morphemeValues: props.selectedPronoun.toMorphemeValues(props.counter) }));
 
 const pronounExamples = await loadPronounExamples();
 
@@ -212,7 +212,7 @@ const examples = computed((): Example[] => {
             v-for="(grammarTable, t) in grammarTables"
             :key="t"
             :grammar-table="grammarTable"
-            :morpheme-values
+            :example-values
             :examples
         />
     </section>

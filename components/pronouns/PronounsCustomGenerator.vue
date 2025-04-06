@@ -148,7 +148,7 @@ const path = computed((): string | null => {
                     <template v-for="(part, j) in pronounExample.example(selectedPronoun).parts" :key="j">
                         <span v-if="typeof part === 'string'"><Spelling :text="part" /></span>
                         <input
-                            v-else
+                            v-else-if="part.type === 'morpheme'"
                             v-model="selectedPronoun.morphemes[part.morpheme]"
                             :class="['form-control form-input p-0', { active: selectedMorpheme === part.morpheme }]"
                             :size="selectedPronoun.morphemes[part.morpheme]?.length ?? 0"
