@@ -2,16 +2,17 @@ import type { H3Event } from 'h3';
 
 import type { PronounExamplesData } from '~/locale/data.ts';
 import { getLocale, loadPronounExamples } from '~/server/data.ts';
-import { Example } from '~/src/classes.ts';
+import { PronounExample } from '~/src/classes.ts';
 import type { Pronoun } from '~/src/classes.ts';
 import { buildList } from '~/src/helpers.ts';
+import { Example } from '~/src/language/examples.ts';
 
 export interface PublicPronoun extends Omit<Pronoun, 'config' | 'hidden' | 'name'> {
     examples: string[];
     name: string;
 }
 
-const buildExample = (e: PronounExamplesData): Example => new Example(
+const buildExample = (e: PronounExamplesData): PronounExample => new PronounExample(
     Example.parse(e.singular),
     Example.parse(e.plural || e.singular),
     Example.parse(e.null || e.singular),
@@ -35,7 +36,7 @@ export const getPronounExamples = async (event: H3Event): Promise<PronounExample
 export const addExamples = (pronoun: Pronoun, examples: PronounExamplesData[]): string[] => {
     return buildList(function* () {
         for (const example of examples) {
-            yield buildExample(example).format(pronoun);
+            yield buildExample(example).example(pronoun).toSpellingString(pronoun.toMorphemeValues());
         }
     });
 };

@@ -6,14 +6,13 @@ import type { NounTemplatesData, PronounGroupData, PronounExamplesData, PronounD
 import allLocales from '~/locale/locales.ts';
 import { loadSuml, loadTsv } from '~/server/loader.ts';
 import { normaliseKey } from '~/src/buildPronoun.ts';
-import { Example } from '~/src/classes.ts';
+import { Example } from '~/src/language/examples.ts';
 import type { VariantsFromBaseConverter } from '~/src/language/grammarTables.ts';
-import { getBaseMorpheme } from '~/src/language/morphemes.ts';
 import { availableGenders, gendersWithNumerus, type NounConventions } from '~/src/nouns.ts';
 
 function toHaveValidMorphemes(actual: string, morphemes: string[]): SyncExpectationResult {
-    const containedMorphemes = Example.parse(actual).filter((part) => part.variable)
-        .map((part) => getBaseMorpheme(part.str));
+    const containedMorphemes = Example.parse(actual).parts.filter((part) => typeof part !== 'string')
+        .map((part) => part.morpheme);
     const unknownMorphemes = containedMorphemes.filter((morpheme) => !morphemes.includes(morpheme));
     if (unknownMorphemes.length > 0) {
         return {

@@ -1,13 +1,13 @@
 <script setup lang="ts">
-import type { ExamplePart } from '~/src/classes.ts';
 import { loadGrammarTableVariantsConverter } from '~/src/data.ts';
+import type { Example } from '~/src/language/examples.ts';
 import type { GrammarTableDefinition, Variant, SectionDefinition } from '~/src/language/grammarTables.ts';
 import { type MorphemeValues, toMorphemeValue } from '~/src/language/morphemes.ts';
 
 const props = defineProps<{
     grammarTable: GrammarTableDefinition;
     morphemeValues: MorphemeValues;
-    exampleParts?: ExamplePart[][];
+    examples?: Example[];
 }>();
 
 const variantsFromBaseConverter = await loadGrammarTableVariantsConverter();
@@ -126,7 +126,7 @@ const rowHeaderCount = computed(() => {
                                 :prefix="morphemeCell.prefix"
                                 :suffix="morphemeCell.suffix"
                                 :highlights-morphemes="morphemeCell.highlightsMorphemes"
-                                :example-parts
+                                :examples
                             />
                         </td>
                         <td
