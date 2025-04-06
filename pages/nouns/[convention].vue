@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { NounDeclension } from '~/src/classes.ts';
 import { loadNounConventions } from '~/src/data.ts';
 import { MorphemeValues } from '~/src/language/morphemes.ts';
 import type { NounConvention } from '~/src/nouns.ts';
@@ -25,35 +24,6 @@ const findNounConvention = (nounConventionKey: string): NounConvention | undefin
 const nounConvention = typeof route.params.convention === 'string'
     ? findNounConvention(route.params.convention)
     : undefined;
-
-const stem = 'Arbeit';
-const pluralArticles: Record<string, string> = {
-    n: 'die',
-    g: 'der',
-    d: 'den',
-    a: 'die',
-};
-
-const declension = computed(() => {
-    if (nounConventions === undefined || nounConvention === undefined) {
-        return undefined;
-    }
-
-    const template = nounConvention.templates.arbeit;
-    const declension = nounConventions.declensions[template.declension];
-
-    const singular = Object.entries(declension.singular ?? {}).map(([caseAbbreviation, declensionSuffix]) => {
-        return [caseAbbreviation.toUpperCase(),
-            `${nounConvention.morphemes[`article_${caseAbbreviation}`] ?? ''} ${stem}${template.suffix}${declensionSuffix}`];
-    });
-
-    const plural = Object.entries(declension.plural ?? {}).map(([caseAbbreviation, declensionSuffix]) => {
-        return [`${caseAbbreviation.toUpperCase()}_pl`,
-            `${pluralArticles[caseAbbreviation]} ${stem}${template.suffix}${declensionSuffix}`];
-    });
-
-    return new NounDeclension(Object.fromEntries([...singular, ...plural]));
-});
 </script>
 
 <template>
@@ -97,18 +67,14 @@ const declension = computed(() => {
                 />
             </section>
 
-            <section v-if="declension">
-                <div class="mb-3">
-                    <h5 class="h6">
-                        ⋅ <T>nouns.singular</T>
-                    </h5>
-                    <NounsDeclension word="" :template="declension" open />
-                </div>
-                <div v-if="Object.keys(declension.plural).length > 0" class="mb-3">
-                    <h5 class="h6">
-                        ⁖ <T>nouns.plural</T>
-                    </h5>
-                    <NounsDeclension word="" :template="declension" open plural />
+            <section>
+                <div class="row d-flex">
+                    <NounsClassItem
+                        v-for="(nounClass, key) of nounConventions.classes"
+                        :key
+                        :noun-class="{ ...nounClass, key }"
+                        :noun-convention
+                    />
                 </div>
             </section>
         </template>
