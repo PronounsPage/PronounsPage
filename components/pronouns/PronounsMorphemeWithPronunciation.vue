@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { Pronoun, ExamplePart } from '~/src/classes.ts';
+import type { Pronoun } from '~/src/classes.ts';
 import { loadPronounExamples } from '~/src/data.ts';
-import { getBaseMorpheme } from '~/src/language/morphemes.ts';
+import type { Example } from '~/src/language/examples.ts';
 
 const props = withDefaults(defineProps<{
     pronoun: Pronoun;
@@ -19,14 +19,14 @@ const props = withDefaults(defineProps<{
     append: '',
     appendPr: '',
     highlightsMorphemes: (props) => {
-        return new Set([getBaseMorpheme(props.morpheme)]);
+        return new Set([props.morpheme]);
     },
 });
 
-const examples = await loadPronounExamples();
+const pronounExamples = await loadPronounExamples();
 
-const exampleParts = computed((): ExamplePart[][] => {
-    return examples.map((example) => example.parts(props.pronoun, props.counter));
+const examples = computed((): Example[] => {
+    return pronounExamples.map((example) => example.example(props.pronoun, props.counter));
 });
 </script>
 
@@ -35,6 +35,6 @@ const exampleParts = computed((): ExamplePart[][] => {
         :morpheme
         :morpheme-values="pronoun.toMorphemeValues(counter)"
         :highlights-morphemes
-        :example-parts
+        :examples
     />
 </template>
