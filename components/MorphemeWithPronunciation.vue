@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import type { Example } from '~/src/language/examples.ts';
-import type { MorphemeValues, MorphemeValue } from '~/src/language/morphemes.ts';
+import type { Example, ExampleValues } from '~/src/language/examples.ts';
+import type { MorphemeValue } from '~/src/language/morphemes.ts';
 
 const props = withDefaults(defineProps<{
     morpheme: string;
-    morphemeValues: MorphemeValues;
+    exampleValues: ExampleValues;
     prefix?: MorphemeValue;
     suffix?: MorphemeValue;
     highlightsMorphemes?: Set<string>;
@@ -16,12 +16,12 @@ const props = withDefaults(defineProps<{
 });
 
 const spelling = computed(() => {
-    const spelling = props.morphemeValues.getSpelling(props.morpheme);
+    const spelling = props.exampleValues.morphemeValues.getSpelling(props.morpheme);
     return (props.prefix?.spelling ?? '') + spelling + (props.suffix?.spelling ?? '');
 });
 
 const pronunciation = computed(() => {
-    const pronunciation = props.morphemeValues.getPronunciation(props.morpheme);
+    const pronunciation = props.exampleValues.morphemeValues.getPronunciation(props.morpheme);
     if (!pronunciation || pronunciation.startsWith('=')) {
         return undefined;
     }
@@ -30,7 +30,7 @@ const pronunciation = computed(() => {
 
 const visibleExamples = computed(() => {
     return props.examples?.filter((example) => {
-        return example.requiredMorphemesPresent(props.morphemeValues) &&
+        return example.requiredMorphemesPresent(props.exampleValues.morphemeValues) &&
             [...props.highlightsMorphemes.values()].some((morpheme) => example.hasMorpheme(morpheme));
     });
 });
@@ -43,7 +43,7 @@ const visibleExamples = computed(() => {
         <template v-if="visibleExamples !== undefined && visibleExamples.length > 0" #content>
             <ul class="my-0 ps-3">
                 <li v-for="(example, index) in visibleExamples" :key="index" class="my-1">
-                    <ExampleItem :example :morpheme-values />
+                    <ExampleItem :example :example-values />
                 </li>
             </ul>
         </template>

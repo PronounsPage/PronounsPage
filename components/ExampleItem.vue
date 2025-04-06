@@ -1,10 +1,9 @@
 <script setup lang="ts">
-import type { Example } from '~/src/language/examples.ts';
-import type { MorphemeValues } from '~/src/language/morphemes.ts';
+import type { Example, ExampleValues } from '~/src/language/examples.ts';
 
 const props = defineProps<{
     example: Example;
-    morphemeValues: MorphemeValues;
+    exampleValues: ExampleValues;
     showPronunciation?: boolean;
 }>();
 
@@ -15,7 +14,7 @@ const endsWithArabicLetter = /[\u0621-\u064A]$/;
 const zeroWidthJoiner = '\u200d';
 
 const getContent = (index: number): string | undefined => {
-    return props.example.getSpelling(index, props.morphemeValues);
+    return props.example.getSpelling(index, props.exampleValues);
 };
 const getPrepend = (index: number): string => {
     if (getContent(index)?.match(startsWithArabicLetter) &&
@@ -38,7 +37,12 @@ const processedExampleParts = computed(() => {
         if (typeof part === 'string') {
             return spelling;
         }
-        return { type: 'morpheme', spelling, morpheme: part.morpheme };
+        switch (part.type) {
+            case 'morpheme':
+                return { type: 'morpheme', spelling, morpheme: part.morpheme } as const;
+            case 'noun':
+                return { type: 'noun', spelling } as const;
+        }
     });
 });
 
@@ -46,14 +50,17 @@ const pronunciation = computed(() => {
     if (!props.showPronunciation) {
         return undefined;
     }
-    return props.example.toPronunciationString(config, props.morphemeValues);
+    return props.example.toPronunciationString(config, props.exampleValues);
 });
 </script>
 
 <template>
     <template v-for="(part, index) in processedExampleParts" :key="index">
         <Spelling v-if="typeof part === 'string'" :text="part" />
-        <strong v-else><Morpheme :morpheme="part.morpheme" :spelling="part.spelling" /></strong>
+        <strong v-else>
+            <Morpheme v-if="part.type === 'morpheme'" :morpheme="part.morpheme" :spelling="part.spelling" />
+            <Spelling v-else :text="part.spelling" />
+        </strong>
     </template>
     <slot></slot>
     <Pronunciation v-if="pronunciation" :pronunciation />

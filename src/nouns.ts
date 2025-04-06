@@ -60,6 +60,7 @@ export interface NounDeclension {
 
 export interface NounConventions {
     morphemes: string[];
+    examples: string[];
     grammarTables: GrammarTableDefinition[];
     classes: Record<string, NounClass>;
     classExample: NounClassExample;

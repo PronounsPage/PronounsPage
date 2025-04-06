@@ -19,6 +19,11 @@ morphemes:
     - 'adjective_strong_g'
     - 'adjective_strong_d'
     - 'adjective_strong_a'
+examples:
+    - '{''article_n} {:noun Lehr | t1 n singular} nimmt sich viel Zeit für Grammatik.'
+    - 'Nach Meinung {article_g} {:noun Expert | t2 g singular} ist Gemüse gesund.'
+    - 'Ich helfe {article_d} {:noun Paketbot | t2 d singular} mit dem schweren Paket.'
+    - 'Der Regen hat {article_a} {:noun Kurierfahr | t1 a singular} völlig durchnässt.'
 grammarTables:
     -
         columnHeader:
