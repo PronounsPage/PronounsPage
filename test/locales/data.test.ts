@@ -157,14 +157,9 @@ describe.each(allLocales)('data files of $code', async ({ code }) => {
         }
     });
 
-    let nounConventions;
-    try {
-        nounConventions = await loadSuml<NounConventions>(`locale/${code}/nouns/nounConventions.suml`);
-    } catch (error) {
-        nounConventions = undefined;
-    }
+    if (config.nouns.conventions?.enabled) {
+        const nounConventions = await loadSuml<NounConventions>(`locale/${code}/nouns/nounConventions.suml`);
 
-    if (nounConventions !== undefined) {
         describe('nouns/nounConventions.suml', () => {
             test('has valid variant types', async () => {
                 const grammarTableVariantsConverter = (await import(`~/locale/${code}/language/grammarTableVariantsConverter.ts`)).default as VariantsFromBaseConverter;
