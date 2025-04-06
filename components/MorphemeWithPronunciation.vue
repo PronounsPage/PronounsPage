@@ -1,7 +1,5 @@
 <script setup lang="ts">
-import type { ExamplePart } from '~/src/classes.ts';
-import { hasMorpheme, requiredMorphemesPresent } from '~/src/language/examples.ts';
-import { getBaseMorpheme } from '~/src/language/morphemes.ts';
+import type { Example } from '~/src/language/examples.ts';
 import type { MorphemeValues, MorphemeValue } from '~/src/language/morphemes.ts';
 
 const props = withDefaults(defineProps<{
@@ -10,10 +8,10 @@ const props = withDefaults(defineProps<{
     prefix?: MorphemeValue;
     suffix?: MorphemeValue;
     highlightsMorphemes?: Set<string>;
-    exampleParts?: ExamplePart[][];
+    examples?: Example[];
 }>(), {
     highlightsMorphemes: (props) => {
-        return new Set([getBaseMorpheme(props.morpheme)]);
+        return new Set([props.morpheme]);
     },
 });
 
@@ -30,10 +28,10 @@ const pronunciation = computed(() => {
     return `/${props.prefix?.pronunciation ?? ''}${pronunciation}${props.suffix?.pronunciation ?? ''}/`;
 });
 
-const visibleExampleParts = computed(() => {
-    return props.exampleParts?.filter((exampleParts) => {
-        return requiredMorphemesPresent(exampleParts, props.morphemeValues) &&
-            [...props.highlightsMorphemes.values()].some((morpheme) => hasMorpheme(exampleParts, morpheme));
+const visibleExamples = computed(() => {
+    return props.examples?.filter((example) => {
+        return example.requiredMorphemesPresent(props.morphemeValues) &&
+            [...props.highlightsMorphemes.values()].some((morpheme) => example.hasMorpheme(morpheme));
     });
 });
 </script>
@@ -42,10 +40,10 @@ const visibleExampleParts = computed(() => {
     <Popover v-if="spelling" resize>
         <Morpheme :morpheme :spelling :highlights-morphemes />
         <Pronunciation v-if="pronunciation" :pronunciation text />
-        <template v-if="visibleExampleParts !== undefined && visibleExampleParts.length > 0" #content>
+        <template v-if="visibleExamples !== undefined && visibleExamples.length > 0" #content>
             <ul class="my-0 ps-3">
-                <li v-for="(examplePartsRow, index) in visibleExampleParts" :key="index" class="my-1">
-                    <Example :example-parts="examplePartsRow" :morpheme-values />
+                <li v-for="(example, index) in visibleExamples" :key="index" class="my-1">
+                    <ExampleItem :example :morpheme-values />
                 </li>
             </ul>
         </template>

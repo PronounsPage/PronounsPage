@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import type { ExamplePart, Pronoun } from '~/src/classes.ts';
+import type { Pronoun } from '~/src/classes.ts';
 import { loadPronounExamples } from '~/src/data.ts';
+import type { Example } from '~/src/language/examples.ts';
 import type { GrammarTableDefinition } from '~/src/language/grammarTables.ts';
 
 const props = defineProps<{
@@ -204,10 +205,10 @@ const grammarTables: GrammarTableDefinition[] = [
 
 const morphemeValues = computed(() => props.selectedPronoun.toMorphemeValues(props.counter));
 
-const examples = await loadPronounExamples();
+const pronounExamples = await loadPronounExamples();
 
-const exampleParts = computed((): ExamplePart[][] => {
-    return examples.map((example) => example.parts(props.selectedPronoun, props.counter));
+const examples = computed((): Example[] => {
+    return pronounExamples.map((pronounExample) => pronounExample.example(props.selectedPronoun, props.counter));
 });
 </script>
 
@@ -223,7 +224,7 @@ const exampleParts = computed((): ExamplePart[][] => {
             :key="t"
             :grammar-table="grammarTable"
             :morpheme-values
-            :example-parts
+            :examples
         />
     </section>
 </template>

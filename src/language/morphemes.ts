@@ -40,6 +40,6 @@ export class MorphemeValues {
     }
 
     getPronunciation(morpheme: string): string | undefined {
-        return this.values[getBaseMorpheme(morpheme)]?.pronunciation;
+        return this.values[morpheme]?.pronunciation;
     }
 }
