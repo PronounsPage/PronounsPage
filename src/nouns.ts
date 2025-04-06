@@ -44,6 +44,15 @@ interface NounConventionTemplate {
     declension: string;
 }
 
+export interface NounClass {
+    exampleStem: string;
+}
+
+export interface NounClassExample {
+    singular: Record<string, string>;
+    plural: Record<string, string>;
+}
+
 export interface NounDeclension {
     singular?: Record<string, string>;
     plural?: Record<string, string>;
@@ -52,6 +61,8 @@ export interface NounDeclension {
 export interface NounConventions {
     morphemes: string[];
     grammarTables: GrammarTableDefinition[];
+    classes: Record<string, NounClass>;
+    classExample: NounClassExample;
     declensions: Record<string, NounDeclension>;
     conventions: Record<string, NounConvention>;
 }
