@@ -48,6 +48,17 @@ grammarTables:
                     base: 'adjective'
                     type: 'adjective-declension-with-case'
 declensions:
+    s4:
+        singular:
+            n: ''
+            g: 's' # or -es
+            d: '' # or -e
+            a: ''
+        plural:
+            n: 'e'
+            g: 'e'
+            d: 'en'
+            a: 'e'
     s6:
         singular:
             n: ''
@@ -59,6 +70,17 @@ declensions:
             g: ''
             d: 'n'
             a: ''
+    w1a:
+        singular:
+            n: ''
+            g: 'n'
+            d: 'n'
+            a: 'n'
+        plural:
+            n: 'n'
+            g: 'n'
+            d: 'n'
+            a: 'n'
     w1b:
         singular:
             n: ''
@@ -164,6 +186,48 @@ declensions:
             g: ''
             d: ''
             a: ''
+    x9:
+        singular:
+            n: ''
+            g: 's'
+            d: ''
+            a: ''
+        plural:
+            n: 'rne'
+            g: 'rne'
+            d: 'rne'
+            a: 'rnen'
+    x10:
+        singular:
+            n: 'e'
+            g: 'es'
+            d: 'e'
+            a: 'e'
+        plural:
+            n: 'ne'
+            g: 'ne'
+            d: 'ne'
+            a: 'nen'
+classes:
+    t1:
+        exampleStem: 'Arbeit'
+    t2:
+        exampleStem: 'Expert'
+    t3:
+        exampleStem: 'Student'
+    t4:
+        exampleStem: 'Ingenieur'
+classExample:
+    singular:
+        n: '{article_n} '
+        g: '{article_g} '
+        d: '{article_d} '
+        a: '{article_a} '
+    plural:
+        n: 'die '
+        g: 'der '
+        d: 'den '
+        a: 'die '
 conventions:
     maskulinum:
         name: 'Maskulinum'
@@ -190,9 +254,18 @@ conventions:
             adjective_strong_d: 'em'
             adjective_strong_a: 'en'
         templates:
-            arbeit:
+            t1:
                 suffix: 'er'
                 declension: 's6'
+            t2:
+                suffix: 'e'
+                declension: 'w1a'
+            t3:
+                suffix: ''
+                declension: 'w1b'
+            t4:
+                suffix: ''
+                declension: 's4'
     femininum:
         name: 'Femininum'
         normative: true
@@ -218,8 +291,17 @@ conventions:
             adjective_strong_d: 'er'
             adjective_strong_a: 'e'
         templates:
-            arbeit:
+            t1:
                 suffix: 'erin'
+                declension: 'x1'
+            t2:
+                suffix: 'in'
+                declension: 'x1'
+            t3:
+                suffix: 'in'
+                declension: 'x1'
+            t4:
+                suffix: 'in'
                 declension: 'x1'
     diminuitiv:
         name: 'Diminuitiv'
@@ -251,8 +333,17 @@ conventions:
             adjective_strong_d: 'em'
             adjective_strong_a: 'es'
         templates:
-            arbeit:
+            t1:
                 suffix: 'erchen'
+                declension: 'x2'
+            t2:
+                suffix: 'chen'
+                declension: 'x2'
+            t3:
+                suffix: 'chen'
+                declension: 'x2'
+            t4:
+                suffix: 'chen'
                 declension: 'x2'
     person-formen:
         name: 'Person-Formen'
@@ -279,7 +370,7 @@ conventions:
             adjective_strong_d: 'er'
             adjective_strong_a: 'e'
         templates:
-            arbeit:
+            t1:
                 suffix: 'sperson'
                 declension: 'w2b'
     mensch-formen:
@@ -307,7 +398,7 @@ conventions:
             adjective_strong_d: 'em'
             adjective_strong_a: 'en'
         templates:
-            arbeit:
+            t1:
                 suffix: 'smensch'
                 declension: 'w1b'
     y-formen:
@@ -339,7 +430,16 @@ conventions:
             adjective_strong_d: 'em'
             adjective_strong_a: 'es'
         templates:
-            arbeit:
+            t1:
+                suffix: 'y'
+                declension: 'x3'
+            t2:
+                suffix: 'y'
+                declension: 'x3'
+            t3:
+                suffix: 'y'
+                declension: 'x3'
+            t4:
                 suffix: 'y'
                 declension: 'x3'
     i-formen:
@@ -377,7 +477,16 @@ conventions:
             adjective_strong_d: 'em'
             adjective_strong_a: 'es'
         templates:
-            arbeit:
+            t1:
+                suffix: 'i'
+                declension: 'x3'
+            t2:
+                suffix: 'i'
+                declension: 'x3'
+            t3:
+                suffix: 'i'
+                declension: 'x3'
+            t4:
                 suffix: 'i'
                 declension: 'x3'
     inklusivum:
@@ -408,9 +517,18 @@ conventions:
             adjective_strong_d: 'erm'
             adjective_strong_a: 'ey'
         templates:
-            arbeit:
+            t1:
                 suffix: 'er'
                 declension: 'x4'
+            t2:
+                suffix: 'er'
+                declension: 'x4'
+            t3:
+                suffix: 'e'
+                declension: 'x9'
+            t4:
+                suffix: 'er'
+                declension: 'x10'
     indefinitivum:
         name: 'Indefinitivum'
         normative: false
@@ -435,8 +553,17 @@ conventions:
             adjective_mixed_d: 'en'
             adjective_mixed_a: 'in'
         templates:
-            arbeit:
+            t1:
                 suffix: 'ernin'
+                declension: 'x6'
+            t2:
+                suffix: 'nin'
+                declension: 'x6'
+            t3:
+                suffix: 'nin'
+                declension: 'x6'
+            t4:
+                suffix: 'nin'
                 declension: 'x6'
     ens-formen:
         name: 'ens-Formen'
@@ -455,7 +582,16 @@ conventions:
             adjective_weak_d: 'e'
             adjective_weak_a: 'e'
         templates:
-            arbeit:
+            t1:
+                suffix: 'ens'
+                declension: 'x5'
+            t2:
+                suffix: 'ens'
+                declension: 'x5'
+            t3:
+                suffix: 'ens'
+                declension: 'x5'
+            t4:
                 suffix: 'ens'
                 declension: 'x5'
     ex-formen:
@@ -469,7 +605,16 @@ conventions:
                 dass sich eine Person nicht über Gender versteht.
         morphemes: {}
         templates:
-            arbeit:
+            t1:
+                suffix: 'ex'
+                declension: 'x8'
+            t2:
+                suffix: 'ex'
+                declension: 'x8'
+            t3:
+                suffix: 'ex'
+                declension: 'x8'
+            t4:
                 suffix: 'ex'
                 declension: 'x8'
     ojum:
@@ -491,7 +636,16 @@ conventions:
             article_d: 'dojm'
             article_a: 'dojn'
         templates:
-            arbeit:
+            t1:
+                suffix: ''
+                declension: 'x7'
+            t2:
+                suffix: ''
+                declension: 'x7'
+            t3:
+                suffix: ''
+                declension: 'x7'
+            t4:
                 suffix: ''
                 declension: 'x7'
     nona-system:
@@ -517,8 +671,17 @@ conventions:
             adjective_mixed_d: 'em'
             adjective_mixed_a: 'e'
         templates:
-            arbeit:
+            t1:
                 suffix: 'er*in'
+                declension: 'x1'
+            t2:
+                suffix: '*in'
+                declension: 'x1'
+            t3:
+                suffix: '*in'
+                declension: 'x1'
+            t4:
+                suffix: '*in'
                 declension: 'x1'
     genderdoppelpunkt:
         name: 'Genderdoppelpunkt'
@@ -545,8 +708,17 @@ conventions:
             adjective_strong_d: 'er:m'
             adjective_strong_a: 'e:n'
         templates:
-            arbeit:
+            t1:
                 suffix: 'er:in'
+                declension: 'x1'
+            t2:
+                suffix: ':in'
+                declension: 'x1'
+            t3:
+                suffix: ':in'
+                declension: 'x1'
+            t4:
+                suffix: ':in'
                 declension: 'x1'
     gendergap:
         name: 'Gendergap'
@@ -573,8 +745,17 @@ conventions:
             adjective_strong_d: 'er_m'
             adjective_strong_a: 'e_n'
         templates:
-            arbeit:
+            t1:
                 suffix: 'er_in'
+                declension: 'x1'
+            t2:
+                suffix: '_in'
+                declension: 'x1'
+            t3:
+                suffix: '_in'
+                declension: 'x1'
+            t4:
+                suffix: '_in'
                 declension: 'x1'
     gendersternchen:
         name: 'Gendersternchen'
@@ -601,8 +782,17 @@ conventions:
             adjective_strong_d: 'er*m'
             adjective_strong_a: 'e*n'
         templates:
-            arbeit:
+            t1:
                 suffix: 'er*in'
+                declension: 'x1'
+            t2:
+                suffix: '*in'
+                declension: 'x1'
+            t3:
+                suffix: '*in'
+                declension: 'x1'
+            t4:
+                suffix: '*in'
                 declension: 'x1'
     binnen-i:
         name: 'Binnen-I'
@@ -633,6 +823,15 @@ conventions:
             adjective_strong_d: 'eRm'
             adjective_strong_a: 'En'
         templates:
-            arbeit:
+            t1:
                 suffix: 'erIn'
+                declension: 'x1'
+            t2:
+                suffix: 'In'
+                declension: 'x1'
+            t3:
+                suffix: 'In'
+                declension: 'x1'
+            t4:
+                suffix: 'In'
                 declension: 'x1'
