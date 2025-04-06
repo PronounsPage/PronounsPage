@@ -1,14 +1,33 @@
 import type { Config } from '~/locale/config.ts';
 import { capitalise, escapePronunciationString } from '~/src/helpers.ts';
 import type { MorphemeValues } from '~/src/language/morphemes.ts';
+import type { NounConvention, NounDeclension } from '~/src/nouns.ts';
 
-export type ExamplePart = string | ExamplePartMorpheme;
+export type ExamplePart = string | ExamplePartMorpheme | ExamplePartNoun;
 
 interface ExamplePartMorpheme {
     type: 'morpheme';
     morpheme: string;
     capitalise?: boolean;
 }
+
+interface ExamplePartNoun {
+    type: 'noun';
+    stem: string;
+    nounClass: string;
+    caseAbbreviation: string;
+    plural?: boolean;
+}
+
+export interface ExampleValues {
+    morphemeValues: MorphemeValues;
+    nounConvention?: NounConvention;
+    nounDeclensions?: Record<string, NounDeclension>;
+}
+
+const placeholderRegex = /{([^}]+)}/g;
+const morphemeRegex = /^(?<capitalise>'?)(?<morpheme>[a-z0-9_]+)$/;
+const nounRegex = /^:noun (?<stem>\S+) \| (?<nounClass>\w+) (?<caseAbbreviation>\w+) (?<numerus>singular|plural)$/;
 
 export class Example {
     parts: ExamplePart[];
@@ -21,16 +40,36 @@ export class Example {
         const parts: ExamplePart[] = [];
         let lastPosition = 0;
 
-        for (const match of example.matchAll(/{(?<capitalise>'?)(?<morpheme>[a-z0-9_]+)}/g)) {
-            if (match.groups === undefined) {
-                continue;
-            }
+        const processStaticText = (match: RegExpExecArray) => {
             const textBefore = example.substring(lastPosition, match.index);
-            if (textBefore.length) {
+            if (textBefore) {
                 parts.push(textBefore);
             }
-            parts.push({ type: 'morpheme', morpheme: match.groups.morpheme, capitalise: !!match.groups.capitalise });
             lastPosition = match.index + match[0].length;
+        };
+
+        for (const match of example.matchAll(placeholderRegex)) {
+            const morphemeMatch = match[1].match(morphemeRegex);
+            if (morphemeMatch && morphemeMatch.groups) {
+                processStaticText(match);
+                parts.push({
+                    type: 'morpheme',
+                    capitalise: !!morphemeMatch.groups.capitalise,
+                    morpheme: morphemeMatch.groups.morpheme,
+                });
+                continue;
+            }
+            const nounMatch = match[1].match(nounRegex);
+            if (nounMatch && nounMatch.groups) {
+                processStaticText(match);
+                parts.push({
+                    type: 'noun',
+                    stem: nounMatch.groups.stem,
+                    nounClass: nounMatch.groups.nounClass,
+                    caseAbbreviation: nounMatch.groups.caseAbbreviation,
+                    plural: nounMatch.groups.numerus === 'plural',
+                });
+            }
         }
 
         const textAfter = example.substring(lastPosition);
@@ -42,39 +81,60 @@ export class Example {
     }
 
     hasMorpheme(morpheme: string): boolean {
-        return this.parts.filter((part) => typeof part !== 'string').some((part) => part.morpheme === morpheme);
+        return this.parts.filter((part) => typeof part !== 'string' && part.type === 'morpheme')
+            .some((part) => part.morpheme === morpheme);
     }
 
     requiredMorphemesPresent(morphemeValues: MorphemeValues): boolean {
-        return this.parts.filter((part) => typeof part !== 'string')
+        return this.parts.filter((part) => typeof part !== 'string' && part.type === 'morpheme')
             .every((part) => morphemeValues.getSpelling(part.morpheme) !== undefined);
     }
 
-    getSpelling(index: number, morphemeValues: MorphemeValues): string | undefined {
+    getSpelling(index: number, exampleValues: ExampleValues): string | undefined {
         const part = this.parts[index];
 
         if (typeof part === 'string') {
             return part;
         }
-        const spelling = morphemeValues.getSpelling(part.morpheme);
-        return spelling !== undefined && part.capitalise ? capitalise(spelling) : spelling;
+        switch (part.type) {
+            case 'morpheme': {
+                const spelling = exampleValues.morphemeValues.getSpelling(part.morpheme);
+                return spelling !== undefined && part.capitalise ? capitalise(spelling) : spelling;
+            }
+            case 'noun': {
+                if (exampleValues.nounConvention === undefined || exampleValues.nounDeclensions === undefined) {
+                    return undefined;
+                }
+                const template = exampleValues.nounConvention.templates[part.nounClass];
+                if (template === undefined) {
+                    return undefined;
+                }
+                const numerus = !part.plural ? 'singular' : 'plural';
+                const declension = exampleValues.nounDeclensions[template.declension][numerus];
+                if (declension === undefined) {
+                    return undefined;
+                }
+                const declensionSuffix = declension[part.caseAbbreviation];
+                return `${part.stem}${template.suffix}${declensionSuffix}`;
+            }
+        }
     }
 
-    toSpellingString(morphemeValues: MorphemeValues): string {
-        return this.parts.map((part, index) => this.getSpelling(index, morphemeValues)).join('');
+    toSpellingString(exampleValues: ExampleValues): string {
+        return this.parts.map((part, index) => this.getSpelling(index, exampleValues)).join('');
     }
 
     toPronunciationString(
         config: Config,
-        morphemeValues: MorphemeValues,
+        exampleValues: ExampleValues,
     ): string {
         const buildPronunciation = (morpheme: string): string | undefined => {
-            const pronunciation = morphemeValues.getPronunciation(morpheme);
+            const pronunciation = exampleValues.morphemeValues.getPronunciation(morpheme);
             if (pronunciation) {
                 return pronunciation.startsWith('=') ? pronunciation.substring(1) : `/${pronunciation}/`;
             }
 
-            const spelling = morphemeValues.getSpelling(morpheme);
+            const spelling = exampleValues.morphemeValues.getSpelling(morpheme);
             if (config.pronunciation?.ipa && spelling) {
                 return spelling.split('').map((c) => [' ', ',', '.', ':', ';', '–', '-'].includes(c) ? c : `/${c}/`)
                     .join('');
@@ -83,10 +143,16 @@ export class Example {
             return spelling;
         };
 
-        return this.parts.map((part) => {
-            return typeof part === 'string'
-                ? escapePronunciationString(part)
-                : buildPronunciation(part.morpheme);
+        return this.parts.map((part, index) => {
+            if (typeof part === 'string') {
+                return escapePronunciationString(part);
+            }
+            switch (part.type) {
+                case 'morpheme':
+                    return buildPronunciation(part.morpheme);
+                case 'noun':
+                    return this.getSpelling(index, exampleValues);
+            }
         }).join('');
     }
 }

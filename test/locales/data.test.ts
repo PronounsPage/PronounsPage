@@ -11,7 +11,8 @@ import type { VariantsFromBaseConverter } from '~/src/language/grammarTables.ts'
 import { availableGenders, gendersWithNumerus, type NounConventions } from '~/src/nouns.ts';
 
 function toHaveValidMorphemes(actual: string, morphemes: string[]): SyncExpectationResult {
-    const containedMorphemes = Example.parse(actual).parts.filter((part) => typeof part !== 'string')
+    const containedMorphemes = Example.parse(actual).parts
+        .filter((part) => typeof part !== 'string' && part.type === 'morpheme')
         .map((part) => part.morpheme);
     const unknownMorphemes = containedMorphemes.filter((morpheme) => !morphemes.includes(morpheme));
     if (unknownMorphemes.length > 0) {
