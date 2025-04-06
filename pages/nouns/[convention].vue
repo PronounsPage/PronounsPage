@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import useSimpleHead from '~/composables/useSimpleHead.ts';
 import { loadNounConventions } from '~/src/data.ts';
 import { Example } from '~/src/language/examples.ts';
 import { MorphemeValues } from '~/src/language/morphemes.ts';
@@ -9,6 +10,8 @@ definePageMeta({
         return translatedPathByConfigModule(config.nouns).map((nounsRoute) => `${nounsRoute}/:convention`);
     },
 });
+
+const { $translator: translator } = useNuxtApp();
 
 const route = useRoute();
 
@@ -25,6 +28,16 @@ const findNounConvention = (nounConventionKey: string): NounConvention | undefin
 const nounConvention = typeof route.params.convention === 'string'
     ? findNounConvention(route.params.convention)
     : undefined;
+
+if (nounConvention) {
+    useSimpleHead({
+        title: `${translator.translate('nouns.conventions.intro')}: ${nounConvention.name}`,
+        description: [
+            translator.translate('pronouns.examples.header', {}, false),
+            translator.translate('pronouns.grammarTable', {}, false),
+        ].filter((x) => !!x).join(', '),
+    }, translator);
+}
 
 const exampleValues = computed(() => {
     if (nounConventions === undefined || nounConvention === undefined) {
@@ -52,6 +65,7 @@ const examples = computed(() => {
         <template v-else>
             <h2>
                 <Icon v="book-alt" />
+                <T>nouns.conventions.intro</T><T>quotation.colon</T>
             </h2>
 
             <section>

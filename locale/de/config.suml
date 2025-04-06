@@ -377,6 +377,8 @@ nouns:
     templates:
         enabled: true
         filter: true
+    conventions:
+        enabled: true
 
 community:
     route: 'kalender'
