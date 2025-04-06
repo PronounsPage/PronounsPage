@@ -654,7 +654,7 @@ profile:
         defaults: 'Restaurar valores padrão'
         propagate: 'Salvar alterações em seus cartões em todas as línguas'
     timezone:
-        time: 'São %time% e é %weekday% dentro do meu fuso horário'
+        time: 'São %time% de um(a) %weekday% em meu fuso horário'
         areas:
             America: 'América'
             Africa: 'África'
@@ -868,7 +868,7 @@ footer:
             visitDuration: 'Média da duração de visitas'
             responseTime: 'Média do tempo de resposta'
             cards: 'Cartões '
-            visitors: 'Visitantes de ocasião única'
+            visitors: 'Visitantes úniques'
             pageviews: 'Visualizações de página'
             realTimeVisitors: 'Atualmente online'
             users: 'Usuáries registrades'
