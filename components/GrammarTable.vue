@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { loadGrammarTableVariantsConverter } from '~/src/data.ts';
-import type { Example } from '~/src/language/examples.ts';
+import type { Example, ExampleValues } from '~/src/language/examples.ts';
 import type { GrammarTableDefinition, Variant, SectionDefinition } from '~/src/language/grammarTables.ts';
-import { type MorphemeValues, toMorphemeValue } from '~/src/language/morphemes.ts';
+import { toMorphemeValue } from '~/src/language/morphemes.ts';
 
 const props = defineProps<{
     grammarTable: GrammarTableDefinition;
-    morphemeValues: MorphemeValues;
+    exampleValues: ExampleValues;
     examples?: Example[];
 }>();
 
@@ -43,7 +43,7 @@ const buildVariantsForSection = (
 ): Variant[] => {
     return expandVariantsForSection(sectionVariants).filter((variant) => {
         return variant.morphemeCells.some((morphemeCell) => {
-            return props.morphemeValues.getSpelling(morphemeCell.morpheme) !== undefined;
+            return props.exampleValues.morphemeValues.getSpelling(morphemeCell.morpheme) !== undefined;
         });
     });
 };
@@ -122,7 +122,7 @@ const rowHeaderCount = computed(() => {
                         <td v-for="morphemeCell in variant.morphemeCells" :key="morphemeCell.morpheme">
                             <MorphemeWithPronunciation
                                 :morpheme="morphemeCell.morpheme"
-                                :morpheme-values
+                                :example-values
                                 :prefix="morphemeCell.prefix"
                                 :suffix="morphemeCell.suffix"
                                 :highlights-morphemes="morphemeCell.highlightsMorphemes"

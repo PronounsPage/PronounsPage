@@ -24,7 +24,12 @@ const example = computed(() => {
 
 const pronoun = ref<Pronoun | undefined>();
 
-const morphemeValues = computed(() => pronoun.value?.toMorphemeValues(props.counter));
+const exampleValues = computed(() => {
+    if (pronoun.value === undefined) {
+        return undefined;
+    }
+    return { morphemeValues: pronoun.value.toMorphemeValues(props.counter) };
+});
 
 const suitablePronounExamples = computed((): PronounExample[] => {
     return props.exampleCategory.examples.filter((pronounExample) => {
@@ -69,8 +74,8 @@ selectPronounForExample(false);
 </script>
 
 <template>
-    <li v-if="pronoun !== undefined && morphemeValues !== undefined" class="my-1">
-        <ExampleItem :example :morpheme-values :show-pronunciation>
+    <li v-if="pronoun !== undefined && exampleValues !== undefined" class="my-1">
+        <ExampleItem :example :example-values :show-pronunciation>
             <small v-if="link">
                 (<nuxt-link :to="`/${pronoun.canonicalName}`"><Spelling escape :text="pronoun.canonicalName" /></nuxt-link>)
             </small>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { loadNounConventions } from '~/src/data.ts';
+import { Example } from '~/src/language/examples.ts';
 import { MorphemeValues } from '~/src/language/morphemes.ts';
 import type { NounConvention } from '~/src/nouns.ts';
 
@@ -24,11 +25,26 @@ const findNounConvention = (nounConventionKey: string): NounConvention | undefin
 const nounConvention = typeof route.params.convention === 'string'
     ? findNounConvention(route.params.convention)
     : undefined;
+
+const exampleValues = computed(() => {
+    if (nounConventions === undefined || nounConvention === undefined) {
+        return undefined;
+    }
+    return {
+        morphemeValues: new MorphemeValues(nounConvention.morphemes),
+        nounConvention,
+        nounDeclensions: nounConventions.declensions,
+    };
+});
+
+const examples = computed(() => {
+    return nounConventions?.examples.map((example) => Example.parse(example));
+});
 </script>
 
 <template>
     <Page>
-        <NotFound v-if="nounConventions === undefined || nounConvention === undefined" />
+        <NotFound v-if="nounConventions === undefined || nounConvention === undefined || exampleValues === undefined" />
         <template v-else>
             <h2>
                 <Icon v="book-alt" />
@@ -40,6 +56,22 @@ const nounConvention = typeof route.params.convention === 'string'
                         <strong><Spelling :text="nounConvention.name" /></strong>
                     </h2>
                 </div>
+            </section>
+
+            <section>
+                <h2 class="h4">
+                    <Icon v="file-signature" />
+                    <T>pronouns.examples.header</T><T>quotation.colon</T>
+                </h2>
+
+                <ul>
+                    <li v-for="(example, index) of examples" :key="index">
+                        <ExampleItem
+                            :example
+                            :example-values
+                        />
+                    </li>
+                </ul>
             </section>
 
             <section v-if="nounConvention.warning || nounConvention.description">
@@ -63,7 +95,8 @@ const nounConvention = typeof route.params.convention === 'string'
                     v-for="(grammarTable, t) in nounConventions.grammarTables"
                     :key="t"
                     :grammar-table="grammarTable"
-                    :morpheme-values="new MorphemeValues(nounConvention.morphemes)"
+                    :example-values
+                    :examples
                 />
             </section>
 
