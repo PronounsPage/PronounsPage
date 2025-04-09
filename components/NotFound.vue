@@ -1,3 +1,11 @@
+<script setup lang="ts">
+const event = useRequestEvent()
+
+if (event) {
+    event.node.res.statusCode = 404;
+}
+</script>
+
 <template>
     <div>
         <h2>
