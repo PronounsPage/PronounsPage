@@ -313,9 +313,9 @@ form[inert] {
     }
 }
 .list-group-item-active {
-    color: $primary;
-    border-inline-start: 3px solid $primary;
-    padding-inline-start: calc(#{$list-group-item-padding-x} - 2px);
+    background-color: $list-group-hover-bg !important;
+    border-inline-start: 3px solid $primary !important;
+    padding-inline-start: calc(#{$list-group-item-padding-x} - 2px) !important;
 }
 
 .list-group-item-bg {
