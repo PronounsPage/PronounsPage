@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const event = useRequestEvent()
+const event = useRequestEvent();
 
 if (event) {
     event.node.res.statusCode = 404;
