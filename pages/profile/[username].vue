@@ -78,9 +78,9 @@ useSimpleHead({
     description: computed(() => profile.value ? profile.value.description ?? null : null),
     banner: `api/banner/@${username.value}.png`,
     noindex: true,
-    keywords: computed(() => profile.value && profile.value.flags
-        ? profile.value.flags.map((flag) => translateForPronoun(flags[flag].display, mainPronoun.value))
-        : undefined),
+    keywords: computed(() => profile.value?.flags?.map((flagName) => flags[flagName])
+        .filter((flag) => flag !== undefined)
+        .map((flag) => translateForPronoun(flag.display, mainPronoun.value))),
 }, translator);
 
 await userAsyncData;
