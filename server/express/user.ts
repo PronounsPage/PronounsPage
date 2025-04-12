@@ -1006,4 +1006,57 @@ router.get('/user/social-lookup/:provider/:identifier', handleErrorAsync(async (
     return res.json(row ? row.username : null);
 }));
 
+router.get('/user/blocks', handleErrorAsync(async (req, res) => {
+    if (!req.user) {
+        return res.status(401).json({ error: 'Unauthorised' });
+    }
+
+    const rows = await req.db.all<{ id: string; to_userId: string; to_username: string }[]>(SQL`
+        SELECT b.id, b.to_userId, u.username AS to_username
+        FROM block_connections b
+        LEFT JOIN users u ON b.to_userId = u.id
+        WHERE from_userId = ${req.user.id}
+        ORDER BY b.id DESC
+    `);
+
+    return res.json(rows);
+}));
+
+router.post('/user/block/:id', handleErrorAsync(async (req, res) => {
+    const id = req.params.id;
+    const blockedUser = await req.db.get<UserRow>(SQL`SELECT * FROM users WHERE id = ${id}`);
+    if (!req.user || !blockedUser || req.user.id === blockedUser.id) {
+        return res.status(401).json({ error: 'Unauthorised' });
+    }
+
+    await req.db.get(SQL`
+        INSERT INTO block_connections (id, from_userId, to_userId)
+        VALUES (${ulid()}, ${req.user.id}, ${blockedUser.id})
+    `);
+
+    await req.db.get(SQL`
+        DELETE FROM user_connections
+        WHERE (from_profileId IN (SELECT id FROM profiles WHERE userId = ${req.user.id}) AND to_userId = ${blockedUser.id})
+          OR (from_profileId IN (SELECT id FROM profiles WHERE userId = ${blockedUser.id}) AND to_userId = ${req.user.id})
+    `);
+
+    return res.json(null);
+}));
+
+router.post('/user/unblock/:id', handleErrorAsync(async (req, res) => {
+    const id = req.params.id;
+    const blockedUser = await req.db.get<UserRow>(SQL`SELECT * FROM users WHERE id = ${id}`);
+    if (!req.user || !blockedUser || req.user.id === blockedUser.id) {
+        return res.status(401).json({ error: 'Unauthorised' });
+    }
+
+    await req.db.get(SQL`
+        DELETE FROM block_connections
+        WHERE from_userId = ${req.user.id}
+          AND to_userId = ${blockedUser.id}
+    `);
+
+    return res.json(null);
+}));
+
 export default router;

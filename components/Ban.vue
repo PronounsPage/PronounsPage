@@ -1,6 +1,6 @@
 <template>
     <div v-if="$user() && $user().username !== user.username">
-        <section v-if="$user()">
+        <section>
             <a v-if="!showReportForm" href="#" class="small" @click.prevent="showReportForm = true">
                 <Icon v="spider" />
                 <T>report.action</T>
@@ -36,6 +36,12 @@
             <div v-else class="alert alert-success">
                 <T>report.sent</T>
             </div>
+        </section>
+        <section>
+            <a href="#" class="small" @click.prevent="block">
+                <Icon v="ban" />
+                <T>profile.blocks.action</T>
+            </a>
         </section>
         <section v-if="$isGranted('users') || $isGranted('community')">
             <div v-if="banSnapshot" class="my-3">
@@ -379,6 +385,11 @@ Unfortunately, I need to remove your account.
             } finally {
                 this.saving = false;
             }
+        },
+        async block() {
+            await this.dialogue.confirm(this.$t('profile.blocks.confirm', { username: this.user.username }), 'danger');
+            await this.dialogue.postWithAlertOnError(`/api/user/block/${this.user.id}`);
+            window.location.reload();
         },
         copyProposal(proposal) {
             this.user.bannedReason = proposal.bannedReason;

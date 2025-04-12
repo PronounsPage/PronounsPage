@@ -1,0 +1,37 @@
+<script lang="ts" setup>
+import { useFetch } from 'nuxt/app';
+
+import useDialogue from '~/composables/useDialogue.ts';
+
+const { $translator: translator } = useNuxtApp();
+const dialogue = useDialogue();
+
+type Block = {
+    id: string;
+    to_userId: string;
+    to_username: string;
+};
+
+const blocks = useFetch<Block[]>(`/api/user/blocks`);
+
+const unblock = async (block: Block) => {
+    await dialogue.confirm(translator.translate('profile.blocks.unblock.confirm', { username: block.to_username }), 'danger');
+    await dialogue.postWithAlertOnError(`/api/user/unblock/${block.to_userId}`);
+    await blocks.refresh();
+};
+</script>
+
+<template>
+    <ul v-if="blocks.data">
+        <li v-if="blocks.data!.value!.length === 0">
+            <T>table.empty</T>
+        </li>
+        <li v-for="block in blocks.data.value" :key="block.id">
+            @{{ block.to_username }}
+            <small class="text-muted">({{ $datetime($ulidTime(block.id)) }})</small>
+            <a href="#" :aria-label="$t('profile.blocks.unblock.action')" class="btn btn-link btn-sm" @click.prevent="unblock(block)">
+                <Icon v="trash" />
+            </a>
+        </li>
+    </ul>
+</template>

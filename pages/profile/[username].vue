@@ -60,7 +60,7 @@ const username = computed(() => {
         return usernameFromRoute;
     }
 
-    if (userAsyncData.data.value.username !== usernameFromRoute && import.meta.client) {
+    if (userAsyncData.data.value.username && userAsyncData.data.value.username !== usernameFromRoute && import.meta.client) {
         history.pushState(
             '',
             document.title,
@@ -74,9 +74,9 @@ const username = computed(() => {
 const { mainPronoun } = useMainPronoun(pronounLibrary, profile, translator);
 const flags = buildFlags(config.locale);
 useSimpleHead({
-    title: `@${username.value}`,
+    title: username.value ? `@${username.value}` : undefined,
     description: computed(() => profile.value ? profile.value.description ?? null : null),
-    banner: `api/banner/@${username.value}.png`,
+    banner: username.value ? `api/banner/@${username.value}.png` : undefined,
     noindex: true,
     keywords: computed(() => profile.value?.flags?.map((flagName) => flags[flagName])
         .filter((flag) => flag !== undefined)

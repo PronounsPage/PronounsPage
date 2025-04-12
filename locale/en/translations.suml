@@ -1067,6 +1067,18 @@ profile:
             action: 'Remove yourself'
             confirm: 'Are you sure you want to remove your profile from @%username%''s circle?'
         add: 'Add people to your circle'
+    blocks:
+        header: 'Blocked accounts'
+        action: 'Block this person'
+        confirm: >
+            Are you sure you want to block @%username%?
+            You will not be able to see each other's cards or add each other to your circles.
+            This can be reversed in your Account page.
+        unblock:
+            action: 'Unblock this person'
+            confirm: >
+                Are you sure you want to unblock @%username%?
+                You will be able to see each other's cards or add each other to your circles.
     sensitive:
         header: 'Content warning'
         info: >
