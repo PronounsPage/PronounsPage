@@ -12,7 +12,7 @@ type Block = {
     to_username: string;
 };
 
-const blocks = useFetch<Block[]>(`/api/user/blocks`);
+const blocks = useFetch<Block[]>(`/api/user/blocks`, { lazy: true });
 
 const unblock = async (block: Block) => {
     await dialogue.confirm(translator.translate('profile.blocks.unblock.confirm', { username: block.to_username }), 'danger');
@@ -22,16 +22,18 @@ const unblock = async (block: Block) => {
 </script>
 
 <template>
-    <ul v-if="blocks.data">
-        <li v-if="blocks.data!.value!.length === 0">
-            <T>table.empty</T>
-        </li>
-        <li v-for="block in blocks.data.value" :key="block.id">
-            @{{ block.to_username }}
-            <small class="text-muted">({{ $datetime($ulidTime(block.id)) }})</small>
-            <a href="#" :aria-label="$t('profile.blocks.unblock.action')" class="btn btn-link btn-sm" @click.prevent="unblock(block)">
-                <Icon v="trash" />
-            </a>
-        </li>
-    </ul>
+    <Loading :value="blocks.data.value">
+        <ul v-if="blocks.data.value">
+            <li v-if="blocks.data.value.length === 0">
+                <T>table.empty</T>
+            </li>
+            <li v-for="block in blocks.data.value" :key="block.id">
+                @{{ block.to_username }}
+                <small class="text-muted">({{ $datetime($ulidTime(block.id)) }})</small>
+                <a href="#" :aria-label="$t('profile.blocks.unblock.action')" class="btn btn-link btn-sm" @click.prevent="unblock(block)">
+                    <Icon v="trash" />
+                </a>
+            </li>
+        </ul>
+    </Loading>
 </template>
