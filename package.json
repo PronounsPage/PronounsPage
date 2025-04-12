@@ -120,7 +120,7 @@
         "sass": "1.32.12",
         "tree-kill": "^1.2.2",
         "ts-json-schema-generator": "^1.5.0",
-        "typescript": "^5.7.2",
+        "typescript": "^5.8.3",
         "vitest": "^3.0.8",
         "vue-component-type-helpers": "^2.1.6",
         "vue-tsc": "^2.2.8",
