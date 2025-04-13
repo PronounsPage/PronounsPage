@@ -25,7 +25,7 @@ const unblock = async (block: Block) => {
     <Loading :value="blocks.data.value">
         <ul v-if="blocks.data.value">
             <li v-if="blocks.data.value.length === 0">
-                <T>table.empty</T>
+                <T>profile.blocks.empty</T>
             </li>
             <li v-for="block in blocks.data.value" :key="block.id">
                 @{{ block.to_username }}
@@ -35,5 +35,8 @@ const unblock = async (block: Block) => {
                 </a>
             </li>
         </ul>
+        <p class="small mb-0">
+            <Icon v="info-circle" /> <T>profile.blocks.instruction</T>
+        </p>
     </Loading>
 </template>

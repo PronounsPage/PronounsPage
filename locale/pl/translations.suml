@@ -1702,6 +1702,8 @@ profile:
             confirm: >
                 Czy na pewno chcesz odblokować @%username%?
                 Będziecie mogły znowu widzieć swoje wizytówki oraz dodawać się nawzajem do kręgów.
+        empty: 'You currently do not have any accounts blocked.'
+        instruction: 'You can block a person by visiting their profile.'
     sensitive:
         header: 'Ostrzeżenie o zawartości'
         info: >
