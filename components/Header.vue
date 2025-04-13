@@ -50,7 +50,7 @@ const links = computed((): HeaderLink[] => {
     });
 
     if (config.pronouns.enabled) {
-        const extra = ['all'];
+        const extra = ['pronouns-pronoun'];
         const prefixes = [...config.pronouns.sentence ? config.pronouns.sentence.prefixes : [], ''];
         for (const prefix of prefixes) {
             extra.push(`${prefix}/${config.pronouns.any}`);
@@ -249,7 +249,7 @@ const buildRoute = (link: HeaderLink): RouteLocationRaw => {
     return link.link;
 };
 const isActiveRoute = (link: HeaderLink) => {
-    return route.name === link.name ||
+    return (route.name !== undefined && route.name === link.name) ||
         link.extra && route.name && link.extra.includes((route.name as string).split(':')[0]) ||
         (link.extra || []).includes(decodeURIComponent(route.path)) ||
         (link.extra || []).filter((x) => x && (

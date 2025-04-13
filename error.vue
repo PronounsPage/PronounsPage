@@ -22,7 +22,12 @@ useHead({
 </script>
 
 <template>
-    <NuxtLayout name="basic">
+    <NuxtLayout v-if="error.statusCode === 404">
+        <Page>
+            <NotFound />
+        </Page>
+    </NuxtLayout>
+    <NuxtLayout v-else name="basic">
         <h2>
             <Icon v="exclamation-triangle" />
             {{ error.statusCode }}
