@@ -36,8 +36,7 @@ export const getPronounExamples = async (event: H3Event): Promise<PronounExample
 export const addExamples = (pronoun: Pronoun, examples: PronounExamplesData[]): string[] => {
     return buildList(function* () {
         for (const example of examples) {
-            const exampleValues = { morphemeValues: pronoun.toMorphemeValues() };
-            yield buildExample(example).example(pronoun).toSpellingString(exampleValues);
+            yield buildExample(example).example(pronoun).toSpellingString(pronoun.toExampleValues());
         }
     });
 };
