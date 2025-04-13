@@ -495,14 +495,30 @@ const fetchCircles = async (
     }));
 };
 
+const isUserBlocked = async (db: Database, user: any, otherUser: any): Promise<boolean> => {
+    if (!user || !otherUser || user.id === otherUser.id) {
+        return false;
+    }
+
+    const row = await db.get<{ c: number }>(SQL`
+        SELECT count(*) as c
+        FROM block_connections
+        WHERE (from_userId = ${user.id} AND to_userId = ${otherUser.id})
+          OR (from_userId = ${otherUser.id} AND to_userId = ${user.id})
+    `);
+
+    return row!.c > 0;
+};
+
 const router = Router();
 
 const fetchProfilesRoute = async (req: Request, res: Response, locale: string, user: any): Promise<Response> => {
     const isSelf = !!req.user && req.user.username === req.params.username;
     const isAdmin = req.isGranted('users') || req.isGranted('community');
     const opts = new ProfileOptions(req.query, req.locales);
+    const isBlocked = await isUserBlocked(req.db, req.user, user);
 
-    if (!user || user.bannedReason !== null && !isAdmin && !isSelf) {
+    if (!user || isBlocked || user.bannedReason !== null && !isAdmin && !isSelf) {
         return res.json({
             profiles: {},
         });
@@ -573,6 +589,11 @@ router.get('/profile/get-id/:id', handleErrorAsync(async (req, res) => {
 }));
 
 router.get('/profile/versions/:username', handleErrorAsync(async (req, res) => {
+    const user = await req.db.get<Pick<UserRow, 'id'>>(SQL`SELECT * FROM users WHERE usernameNorm = ${normalise(req.params.username)}`);
+    if (await isUserBlocked(req.db, req.user, user)) {
+        return res.json([]);
+    }
+
     return res.json((await req.db.all<Pick<ProfileRow, 'locale'>>(SQL`
         SELECT
             profiles.locale
@@ -832,7 +853,7 @@ router.post('/profile/save', handleErrorAsync(async (req, res) => {
     for (const connection of profile.circle) {
         const toUserId = usernameIdMap[normaliseWithLink(connection.username)];
         const relationship = connection.relationship.substring(0, 64).trim();
-        if (toUserId === undefined || !relationship) {
+        if (toUserId === undefined || !relationship || await isUserBlocked(req.db, req.user, { id: toUserId })) {
             continue;
         }
         await req.db.get(SQL`INSERT INTO user_connections (id, from_profileId, to_userId, relationship) VALUES (
