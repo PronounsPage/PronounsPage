@@ -53,17 +53,17 @@ describe('morphemes of examples', () => {
 
 describe('required morphemes for an example', () => {
     test('are present if all morphemes are present', () => {
-        expect(inlineMorphemeExample.requiredMorphemesPresent(pronouns.they.toMorphemeValues()))
+        expect(inlineMorphemeExample.areRequiredExampleValuesPresent(pronouns.they.toExampleValues()))
             .toBe(true);
     });
     test('are present even if one morpheme is empty', () => {
         const pronoun = generatedPronouns.aerWithEmptyPossessivePronoun(config);
-        expect(inlineMorphemeExample.requiredMorphemesPresent(pronoun.toMorphemeValues()))
+        expect(inlineMorphemeExample.areRequiredExampleValuesPresent(pronoun.toExampleValues()))
             .toBe(true);
     });
     test('are missing if one morpheme is null', () => {
         const pronoun = generatedPronouns.aerWithUnsetPossessivePronoun(config);
-        expect(inlineMorphemeExample.requiredMorphemesPresent(pronoun.toMorphemeValues()))
+        expect(inlineMorphemeExample.areRequiredExampleValuesPresent(pronoun.toExampleValues()))
             .toBe(false);
     });
 });

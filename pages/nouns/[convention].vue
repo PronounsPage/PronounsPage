@@ -38,7 +38,11 @@ const exampleValues = computed(() => {
 });
 
 const examples = computed(() => {
-    return nounConventions?.examples.map((example) => Example.parse(example));
+    if (exampleValues.value === undefined) {
+        return undefined;
+    }
+    return nounConventions?.examples.map((example) => Example.parse(example))
+        .filter((example) => example.areRequiredExampleValuesPresent(exampleValues.value!));
 });
 </script>
 

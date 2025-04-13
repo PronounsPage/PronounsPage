@@ -4,7 +4,7 @@ import { buildDict, buildList, escapeControlSymbols } from './helpers.ts';
 import type { Translator } from './translator.ts';
 
 import type { NounTemplatesData } from '~/locale/data.ts';
-import type { Example } from '~/src/language/examples.ts';
+import type { Example, ExampleValues } from '~/src/language/examples.ts';
 import { getBaseMorpheme, MorphemeValues } from '~/src/language/morphemes.ts';
 import { gendersWithNumerus } from '~/src/nouns.ts';
 
@@ -505,6 +505,10 @@ export class Pronoun {
                         : undefined,
                 }];
             })));
+    }
+
+    toExampleValues(counter = 0): ExampleValues {
+        return { morphemeValues: this.toMorphemeValues(counter) };
     }
 
     isInterchangable(morpheme: string): boolean {
