@@ -193,7 +193,7 @@ const grammarTables = computed((): GrammarTableDefinition[] => {
     return props.comprehensive ? comprehensiveGrammarTables : simpleGrammarTables;
 });
 
-const exampleValues = computed(() => ({ morphemeValues: props.selectedPronoun.toMorphemeValues(props.counter) }));
+const exampleValues = computed(() => props.selectedPronoun.toExampleValues(props.counter));
 
 const pronounExamples = await loadPronounExamples();
 

@@ -33,7 +33,7 @@ const examples = computed((): Example[] => {
 <template>
     <MorphemeWithPronunciation
         :morpheme
-        :example-values="{ morphemeValues: pronoun.toMorphemeValues(counter) }"
+        :example-values="pronoun.toExampleValues(counter)"
         :highlights-morphemes
         :examples
     />

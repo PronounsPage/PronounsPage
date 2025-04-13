@@ -85,9 +85,8 @@ export class Example {
             .some((part) => part.morpheme === morpheme);
     }
 
-    requiredMorphemesPresent(morphemeValues: MorphemeValues): boolean {
-        return this.parts.filter((part) => typeof part !== 'string' && part.type === 'morpheme')
-            .every((part) => morphemeValues.getSpelling(part.morpheme) !== undefined);
+    areRequiredExampleValuesPresent(exampleValues: ExampleValues): boolean {
+        return this.parts.every((part, index) => this.getSpelling(index, exampleValues) !== undefined);
     }
 
     getSpelling(index: number, exampleValues: ExampleValues): string | undefined {

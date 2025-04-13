@@ -203,7 +203,7 @@ const grammarTables: GrammarTableDefinition[] = [
     },
 ];
 
-const exampleValues = computed(() => ({ morphemeValues: props.selectedPronoun.toMorphemeValues(props.counter) }));
+const exampleValues = computed(() => props.selectedPronoun.toExampleValues(props.counter));
 
 const pronounExamples = await loadPronounExamples();
 

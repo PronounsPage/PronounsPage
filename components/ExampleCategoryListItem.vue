@@ -24,18 +24,13 @@ const example = computed(() => {
 
 const pronoun = ref<Pronoun | undefined>();
 
-const exampleValues = computed(() => {
-    if (pronoun.value === undefined) {
-        return undefined;
-    }
-    return { morphemeValues: pronoun.value.toMorphemeValues(props.counter) };
-});
+const exampleValues = computed(() => pronoun.value?.toExampleValues(props.counter));
 
 const suitablePronounExamples = computed((): PronounExample[] => {
     return props.exampleCategory.examples.filter((pronounExample) => {
         return props.pronounsChoice.some((pronoun) => {
             const example = pronounExample.example(pronoun, props.counter);
-            return example.requiredMorphemesPresent(pronoun.toMorphemeValues(props.counter));
+            return example.areRequiredExampleValuesPresent(pronoun.toExampleValues(props.counter));
         });
     });
 });
@@ -64,7 +59,7 @@ const selectDifferentExample = (): void => {
 
 const selectPronounForExample = (forceDifferent: boolean): void => {
     const suitablePronouns = props.pronounsChoice.filter((otherPronoun) => {
-        return example.value.requiredMorphemesPresent(otherPronoun.toMorphemeValues()) &&
+        return example.value.areRequiredExampleValuesPresent(otherPronoun.toExampleValues()) &&
             (!forceDifferent || otherPronoun !== toRaw(pronoun.value));
     });
     pronoun.value = randomItem(suitablePronouns);
