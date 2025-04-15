@@ -126,10 +126,13 @@ export class Example {
     toPronunciationString(
         config: Config,
         exampleValues: ExampleValues,
-    ): string {
-        const buildPronunciation = (morpheme: string): string | undefined => {
+    ): string | undefined {
+        const buildPronunciation = (morpheme: string): string | false | undefined => {
             const pronunciation = exampleValues.morphemeValues.getPronunciation(morpheme);
-            if (pronunciation) {
+            if (pronunciation === false) {
+                return false;
+            }
+            if (pronunciation !== undefined) {
                 return pronunciation.startsWith('=') ? pronunciation.substring(1) : `/${pronunciation}/`;
             }
 
@@ -142,7 +145,7 @@ export class Example {
             return spelling;
         };
 
-        return this.parts.map((part, index) => {
+        const pronunciationParts = this.parts.map((part, index) => {
             if (typeof part === 'string') {
                 return escapePronunciationString(part);
             }
@@ -152,6 +155,11 @@ export class Example {
                 case 'noun':
                     return this.getSpelling(index, exampleValues);
             }
-        }).join('');
+        });
+
+        if (pronunciationParts.some((part) => part === false)) {
+            return undefined;
+        }
+        return pronunciationParts.join('');
     }
 }
