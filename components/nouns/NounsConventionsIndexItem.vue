@@ -36,19 +36,22 @@ const pluralExample = computed(() => {
 </script>
 
 <template>
-    <li class="list-group-item d-flex align-items-center flex-wrap">
-        <div class="col-12 col-md-4">
-            <nuxt-link :to="nounConventionKey" class="h4">{{ nounConvention.name }}</nuxt-link>
-            <NormativeBadge v-if="nounConvention.normative" />
+    <li>
+        <div class="d-flex align-items-center flex-wrap">
+            <div class="col-12 col-md-4">
+                <nuxt-link :to="nounConventionKey">{{ nounConvention.name }}</nuxt-link>
+                <NormativeBadge v-if="nounConvention.normative" />
+            </div>
+            <span class="col">
+                <template v-if="singularExample">
+                    ⋅ {{ singularExample }}
+                </template>
+            </span>
+            <span class="col">
+                <template v-if="pluralExample">
+                    ⁖ {{ pluralExample }}
+                </template>
+            </span>
         </div>
-        <span class="col">
-            <template v-if="singularExample">
-                ⋅ {{ singularExample }}
-            </template>
-        </span>
-        <span class="col">
-            <template v-if="pluralExample">
-                ⁖ {{ pluralExample }}
-            </template></span>
     </li>
 </template>

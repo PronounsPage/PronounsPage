@@ -30,6 +30,12 @@ export const longIdentifierByGender: Record<Gender, string> = {
     nb: 'nonbinary',
 };
 
+export interface NounConventionGroup {
+    name: string;
+    conventions: string[];
+    description?: string;
+}
+
 export interface NounConvention {
     name: string;
     normative: boolean;
@@ -65,5 +71,6 @@ export interface NounConventions {
     classes: Record<string, NounClass>;
     classExample: NounClassExample;
     declensions: Record<string, NounDeclension>;
+    groups: Record<string, NounConventionGroup>;
     conventions: Record<string, NounConvention>;
 }
