@@ -6,7 +6,7 @@ import { MorphemeValues } from '~/src/language/morphemes.ts';
 import type { NounConvention } from '~/src/nouns.ts';
 
 const props = defineProps<{
-    nounConvention: NounConvention;
+    nounConvention: WithKey<NounConvention>;
 }>();
 
 const { $translator: translator } = useNuxtApp();
@@ -38,6 +38,12 @@ const examples = computed(() => {
     }
     return nounConventions?.examples.map((example) => Example.parse(example))
         .filter((example) => example.areRequiredExampleValuesPresent(exampleValues.value!));
+});
+
+const nounConventionGroup = computed(() => {
+    return Object.values(nounConventions.groups).find((nounConventionGroup) => {
+        return nounConventionGroup.conventions.includes(props.nounConvention.key);
+    });
 });
 </script>
 
@@ -106,5 +112,16 @@ const examples = computed(() => {
                 :noun-convention
             />
         </div>
+    </section>
+
+    <section v-if="nounConventionGroup">
+        <ul class="list-group mt-4">
+            <li class="list-group-item">
+                <NounsConventionsIndexGroup :noun-convention-group />
+            </li>
+            <nuxt-link :to="{ name: 'nouns' }" class="list-group-item list-group-item-action text-center">
+                <Icon v="ellipsis-h-alt" />
+            </nuxt-link>
+        </ul>
     </section>
 </template>

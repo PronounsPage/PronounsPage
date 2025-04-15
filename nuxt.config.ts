@@ -37,7 +37,7 @@ declare module 'vue-router' {
     interface RouteMeta {
         headerCategory?: string;
         pronoun?: Pronoun;
-        nounConvention?: NounConvention;
+        nounConvention?: WithKey<NounConvention>;
     }
 }
 
