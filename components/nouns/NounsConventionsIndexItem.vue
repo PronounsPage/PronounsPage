@@ -3,8 +3,7 @@ import { loadNounConventions } from '~/src/data.ts';
 import type { NounConvention } from '~/src/nouns.ts';
 
 const props = defineProps<{
-    nounConventionKey: string;
-    nounConvention: NounConvention;
+    nounConvention: WithKey<NounConvention>;
 }>();
 
 const nounConventions = await loadNounConventions();
@@ -39,7 +38,7 @@ const pluralExample = computed(() => {
     <li>
         <div class="d-flex align-items-center flex-wrap">
             <div class="col-12 col-md-4">
-                <nuxt-link :to="nounConventionKey">{{ nounConvention.name }}</nuxt-link>
+                <nuxt-link :to="nounConvention.key">{{ nounConvention.name }}</nuxt-link>
                 <NormativeBadge v-if="nounConvention.normative" />
             </div>
             <span class="col">

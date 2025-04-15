@@ -2,7 +2,7 @@
 import { loadNounConventions } from '~/src/data.ts';
 import type { NounConventionGroup } from '~/src/nouns.ts';
 
-defineProps<{
+const props = defineProps<{
     nounConventionGroup: NounConventionGroup;
 }>();
 
@@ -10,6 +10,11 @@ const nounConventions = await loadNounConventions();
 if (nounConventions === undefined) {
     throw new Error('no nounConventions defined');
 }
+const visibleNounConventions = computed(() => {
+    return withKey(nounConventions.conventions).filter((nounConvention) => {
+        return props.nounConventionGroup.conventions.includes(nounConvention.key);
+    });
+});
 </script>
 
 <template>
@@ -22,10 +27,9 @@ if (nounConventions === undefined) {
     </p>
     <ul>
         <NounsConventionsIndexItem
-            v-for="nounConventionKey of nounConventionGroup.conventions"
-            :key="nounConventionKey"
-            :noun-convention="nounConventions.conventions[nounConventionKey]"
-            :noun-convention-key
+            v-for="nounConvention of visibleNounConventions"
+            :key="nounConvention.key"
+            :noun-convention
         />
     </ul>
 </template>
