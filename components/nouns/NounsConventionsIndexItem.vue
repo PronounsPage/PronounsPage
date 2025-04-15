@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { loadNounConventions } from '~/src/data.ts';
+import { addSlash } from '~/src/helpers.ts';
 import type { NounConvention } from '~/src/nouns.ts';
 
 const props = defineProps<{
@@ -38,10 +39,7 @@ const pluralExample = computed(() => {
 <template>
     <li class="list-group-item d-flex align-items-center flex-wrap">
         <div class="col-12 col-md-4">
-            <nuxt-link
-                :to="{ name: 'nouns-convention', params: { convention: nounConventionKey } }"
-                class="h4"
-            >{{ nounConvention.name }}</nuxt-link>
+            <nuxt-link :to="nounConventionKey" class="h4">{{ nounConvention.name }}</nuxt-link>
             <NormativeBadge v-if="nounConvention.normative" />
         </div>
         <span class="col">
