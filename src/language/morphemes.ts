@@ -12,8 +12,18 @@ export const toMorphemeValue = (value: MorphemeValue | string): MorphemeValue =>
 };
 
 export interface MorphemeValue {
+    /**
+     * spelling (grapheme)
+     */
     spelling: string;
-    pronunciation?: string;
+    /**
+     * pronunciation (phoneme), can be:
+     * `string` starting with `=`, meaning that it should be pronounced like a word part in the respective language
+     * `string`, meaning it should be pronounced according to IPA
+     * `undefined` or absent, meaning that it should be pronounced like `spelling` in the respective language
+     * `false`, meaning it is unpronounceable
+     */
+    pronunciation?: string | false;
 }
 
 export class MorphemeValues {
@@ -39,7 +49,7 @@ export class MorphemeValues {
         return capital ? capitalise(value.spelling) : value.spelling;
     }
 
-    getPronunciation(morpheme: string): string | undefined {
+    getPronunciation(morpheme: string): string | false | undefined {
         return this.values[morpheme]?.pronunciation;
     }
 }

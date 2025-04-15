@@ -497,12 +497,18 @@ export class Pronoun {
                     return [morpheme, undefined];
                 }
                 const spellingOptions = spelling.split('&');
-                const pronunciationOptions = this.pronunciations[morpheme]?.split('&');
+                let pronunciation: string | false | undefined;
+                if (this.pronounceable) {
+                    const pronunciationOptions = this.pronunciations[morpheme]?.split('&');
+                    pronunciation = pronunciationOptions
+                        ? pronunciationOptions[counter % pronunciationOptions.length]
+                        : undefined;
+                } else {
+                    pronunciation = false;
+                }
                 return [morpheme, {
                     spelling: spellingOptions[counter % spellingOptions.length],
-                    pronunciation: pronunciationOptions
-                        ? pronunciationOptions[counter % pronunciationOptions.length]
-                        : undefined,
+                    pronunciation,
                 }];
             })));
     }
