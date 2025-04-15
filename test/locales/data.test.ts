@@ -172,9 +172,7 @@ describe.each(allLocales)('data files of $code', async ({ code }) => {
                     }
                 }
             });
-            test('has valid morphemes', async () => {
-                const nounConventions = await loadSuml<NounConventions>(`locale/${code}/nouns/nounConventions.suml`);
-
+            test('has valid morphemes', () => {
                 for (const convention of Object.values(nounConventions.conventions)) {
                     expect(nounConventions.morphemes)
                         .toEqual(expect.arrayContaining(Object.keys(convention.morphemes)));
