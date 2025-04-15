@@ -233,6 +233,47 @@ classExample:
         g: 'der '
         d: 'den '
         a: 'die '
+groups:
+    binäre:
+        name: 'Binäre Formen'
+        conventions: ['maskulinum', 'femininum']
+        description: >
+            Es ist wichtig zu betonen, dass Genus und Geschlecht unterschiedliche Konzepte sind.
+            Maskuline Wörter sind nicht zwingend „männlich“ und feminine nicht zwingend „weiblich“.
+    normative-alternativen:
+        name: 'Normative Alternativen'
+        conventions: ['person-formen', 'mensch-formen', 'diminuitiv']
+        description: >
+            Viele geschlechtsspezifische Substantive lassen sich durch neutrale Optionen ausdrücken,
+            die auch den normativen Regeln folgen.
+    neutrum:
+        name: 'Formen mit Neutrum'
+        conventions: ['y-formen', 'i-formen']
+        description: >
+            Während das Neutrum keine regelmäßigen Substantive für Personen bildet,
+            gibt es Vorschläge den normativen Genus mit seinen bekannten Artikeln mit neuen Endungen zu kombinieren.
+    neogenera:
+        name: 'Neogenera'
+        conventions: ['inklusivum', 'indefinitivum', 'ojum', 'nona-system']
+        description: >
+            Im Gegensatz zu den Genera, die offiziell als „grammatikalisch korrekt“ anerkannt werden,
+            sind Neogenera neu geschaffen.
+            Diese beschreiben nicht nur neue Endungen, sondern unter anderem auch neue Artikel.
+            Doch nur weil sie (noch) nicht in offiziellen Wörterbüchern stehen,
+            sind sie noch lange nicht „schlechter“ oder „falsch“!
+    inflexive:
+        name: 'Inflexive Formen'
+        conventions: ['ens-formen', 'ex-formen']
+        description: >
+            Diese Formen beschreiben neue Endungen und teilweise auch neue Artikel,
+            allerdings sind diese nur für einfache Ausdrücke gedacht,
+            sodass diese keine „vollständigen“ Neogenera bilden.
+    sonderzeichen:
+        name: 'Formen mit Sonderzeichen'
+        conventions: ['genderdoppelpunkt', 'gendergap', 'gendersternchen', 'binnen-i']
+        description: >
+            Diese Formen benutzen Sonderzeichen, die der Trennung der Bestandteile dienen
+            und vor einem Vokal als {https://de.wikipedia.org/wiki/Glottaler_Plosiv=Glottisschlag} ausgesprochen werden.
 conventions:
     maskulinum:
         name: 'Maskulinum'
@@ -308,48 +349,6 @@ conventions:
             t4:
                 suffix: 'in'
                 declension: 'x1'
-    diminuitiv:
-        name: 'Diminuitiv'
-        normative: true
-        warning: >
-            Die Verniedlichungsform benutzt zwar das Neutrum und ist damit eine normativ neutrale Form,
-            jedoch zeichnet diese Form üblicherweise kleine und junge Nomen aus.
-            Daher solltest du vorsichtig sein und diese Substantive nur gebrauchen,
-            wenn die entsprechende Person es sich ausdrücklich wünscht.
-        morphemes:
-            article_n: 'das'
-            article_g: 'des'
-            article_d: 'dem'
-            article_a: 'das'
-            indefinite_article_n: 'ein'
-            indefinite_article_g: 'eines'
-            indefinite_article_d: 'einem'
-            indefinite_article_a: 'ein'
-            adjective_weak_n: 'e'
-            adjective_weak_g: 'en'
-            adjective_weak_d: 'en'
-            adjective_weak_a: 'e'
-            adjective_mixed_n: 'es'
-            adjective_mixed_g: 'en'
-            adjective_mixed_d: 'en'
-            adjective_mixed_a: 'es'
-            adjective_strong_n: 'es'
-            adjective_strong_g: 'en'
-            adjective_strong_d: 'em'
-            adjective_strong_a: 'es'
-        templates:
-            t1:
-                suffix: 'erchen'
-                declension: 'x2'
-            t2:
-                suffix: 'chen'
-                declension: 'x2'
-            t3:
-                suffix: 'chen'
-                declension: 'x2'
-            t4:
-                suffix: 'chen'
-                declension: 'x2'
     person-formen:
         name: 'Person-Formen'
         normative: true
@@ -406,6 +405,48 @@ conventions:
             t1:
                 suffix: 'smensch'
                 declension: 'w1b'
+    diminuitiv:
+        name: 'Diminuitiv'
+        normative: true
+        warning: >
+            Die Verniedlichungsform benutzt zwar das Neutrum und ist damit eine normativ neutrale Form,
+            jedoch zeichnet diese Form üblicherweise kleine und junge Nomen aus.
+            Daher solltest du vorsichtig sein und diese Substantive nur gebrauchen,
+            wenn die entsprechende Person es sich ausdrücklich wünscht.
+        morphemes:
+            article_n: 'das'
+            article_g: 'des'
+            article_d: 'dem'
+            article_a: 'das'
+            indefinite_article_n: 'ein'
+            indefinite_article_g: 'eines'
+            indefinite_article_d: 'einem'
+            indefinite_article_a: 'ein'
+            adjective_weak_n: 'e'
+            adjective_weak_g: 'en'
+            adjective_weak_d: 'en'
+            adjective_weak_a: 'e'
+            adjective_mixed_n: 'es'
+            adjective_mixed_g: 'en'
+            adjective_mixed_d: 'en'
+            adjective_mixed_a: 'es'
+            adjective_strong_n: 'es'
+            adjective_strong_g: 'en'
+            adjective_strong_d: 'em'
+            adjective_strong_a: 'es'
+        templates:
+            t1:
+                suffix: 'erchen'
+                declension: 'x2'
+            t2:
+                suffix: 'chen'
+                declension: 'x2'
+            t3:
+                suffix: 'chen'
+                declension: 'x2'
+            t4:
+                suffix: 'chen'
+                declension: 'x2'
     y-formen:
         name: 'Y-Formen'
         normative: false

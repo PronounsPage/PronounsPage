@@ -6,11 +6,12 @@ const nounConventions = await loadNounConventions();
 
 <template>
     <ul v-if="nounConventions" class="list-group mt-4">
-        <NounsConventionsIndexItem
-            v-for="(nounConvention, key) in nounConventions.conventions"
-            :key
-            :noun-convention
-            :noun-convention-key="key"
-        />
+        <li
+            v-for="nounConventionGroup of withKey(nounConventions.groups)"
+            :key="nounConventionGroup.key"
+            class="list-group-item"
+        >
+            <NounsConventionsIndexGroup :noun-convention-group />
+        </li>
     </ul>
 </template>

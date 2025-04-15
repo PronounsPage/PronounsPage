@@ -178,6 +178,11 @@ describe.each(allLocales)('data files of $code', async ({ code }) => {
                         .toEqual(expect.arrayContaining(Object.keys(convention.morphemes)));
                 }
             });
+            test('groups reference conventions by key', () => {
+                for (const group of Object.values(nounConventions.groups)) {
+                    expect(Object.keys(nounConventions.conventions)).toEqual(expect.arrayContaining(group.conventions));
+                }
+            });
         });
     }
 });
