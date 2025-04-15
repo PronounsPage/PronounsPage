@@ -25,11 +25,8 @@ const findNounConvention = async (path: string, config: Config) => {
 
     const nounConventions = await loadNounConventions();
 
-    for (const [key, nounConvention] of Object.entries(nounConventions?.conventions ?? {})) {
-        if (key === path) {
-            return nounConvention;
-        }
-    }
+    return withKey(nounConventions?.conventions ?? {})
+        .find((nounConvention) => nounConvention.key === path);
 };
 
 export default defineNuxtRouteMiddleware(async (to) => {
