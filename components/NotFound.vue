@@ -13,6 +13,10 @@ if (event) {
             <T>notFound.message</T>
         </h2>
 
+        <section>
+            <SearchForm />
+        </section>
+
         <p class="h4 mt-4">
             <nuxt-link to="/">
                 <Icon v="chevron-circle-left" />
