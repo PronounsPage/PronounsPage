@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import NounsConventionsIndexItem from '~/components/nouns/NounsConventionsIndexItem.vue';
 import { loadNounConventions } from '~/src/data.ts';
 
 const nounConventions = await loadNounConventions();
