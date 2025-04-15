@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { loadNounConventions } from '~/src/data.ts';
-import { addSlash } from '~/src/helpers.ts';
 import type { NounConvention } from '~/src/nouns.ts';
 
 const props = defineProps<{
