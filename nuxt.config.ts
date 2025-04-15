@@ -17,6 +17,7 @@ import tsvPlugin from './plugins/rollup/tsv.ts';
 import { loadSuml } from './server/loader.ts';
 
 import type { Pronoun } from '~/src/classes.ts';
+import type { NounConvention } from '~/src/nouns.ts';
 
 const exec = promisify(childProcess.exec);
 const version = (await exec('git log -n 1 --pretty=format:"%H"')).stdout;
@@ -34,7 +35,9 @@ declare module 'nuxt/app' {
 
 declare module 'vue-router' {
     interface RouteMeta {
+        headerCategory?: string;
         pronoun?: Pronoun;
+        nounConvention?: NounConvention;
     }
 }
 
