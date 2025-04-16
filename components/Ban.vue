@@ -1,6 +1,6 @@
 <template>
     <div v-if="$user() && $user().username !== user.username">
-        <section v-if="$user()">
+        <section>
             <a v-if="!showReportForm" href="#" class="small" @click.prevent="showReportForm = true">
                 <Icon v="spider" />
                 <T>report.action</T>
@@ -36,6 +36,12 @@
             <div v-else class="alert alert-success">
                 <T>report.sent</T>
             </div>
+        </section>
+        <section>
+            <a href="#" class="small" @click.prevent="block">
+                <Icon v="ban" />
+                <T>profile.blocks.action</T>
+            </a>
         </section>
         <section v-if="$isGranted('users') || $isGranted('community')">
             <div v-if="banSnapshot" class="my-3">
@@ -77,7 +83,7 @@
                                 <tr v-for="proposal in banProposals">
                                     <td>{{ $datetime($ulidTime(proposal.id)) }}</td>
                                     <td>
-                                        <a :href="`${getLocaleForUrl('_')}/@${proposal.bannedByUsername}`" target="_blank" rel="noopener">
+                                        <a :href="`${getUrlForLocale('_')}/@${proposal.bannedByUsername}`" target="_blank" rel="noopener">
                                             @{{ proposal.bannedByUsername }}
                                         </a>
                                     </td>
@@ -156,7 +162,7 @@
                         <tr v-for="message in messages">
                             <td>{{ $datetime($ulidTime(message.id)) }}</td>
                             <td>
-                                <a :href="`${getLocaleForUrl('_')}/@${message.adminUsername}`" target="_blank" rel="noopener">
+                                <a :href="`${getUrlForLocale('_')}/@${message.adminUsername}`" target="_blank" rel="noopener">
                                     @{{ message.adminUsername }}
                                 </a>
                             </td>
@@ -223,7 +229,7 @@ import useDialogue from '../composables/useDialogue.ts';
 import forbidden from '../src/forbidden.ts';
 import { sleep } from '../src/helpers.ts';
 
-import { getLocaleForUrl } from '~/src/domain.ts';
+import { getUrlForLocale } from '~/src/domain.ts';
 
 export default {
     props: {
@@ -341,7 +347,7 @@ Unfortunately, I need to remove your account.
         }
     },
     methods: {
-        getLocaleForUrl,
+        getUrlForLocale,
         async ban() {
             await this.dialogue.confirm(this.$t('ban.confirm', { username: this.user.username }), 'danger');
             this.saving = true;
@@ -379,6 +385,11 @@ Unfortunately, I need to remove your account.
             } finally {
                 this.saving = false;
             }
+        },
+        async block() {
+            await this.dialogue.confirm(this.$t('profile.blocks.confirm', { username: this.user.username }), 'danger');
+            await this.dialogue.postWithAlertOnError(`/api/user/block/${this.user.id}`);
+            window.location.reload();
         },
         copyProposal(proposal) {
             this.user.bannedReason = proposal.bannedReason;

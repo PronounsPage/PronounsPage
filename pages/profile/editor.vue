@@ -760,6 +760,10 @@ const propagateChanged = (field: string, checked: boolean): void => {
     z-index: 5;
 }
 
+.dp__input_icon_pad {
+    padding-left: var(--dp-input-icon-padding);
+}
+
 .dp__input_focus {
     box-shadow: $input-focus-box-shadow;
 }

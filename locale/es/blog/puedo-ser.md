@@ -4,6 +4,18 @@
 
 ![Capturas de pantalla de títulos de las publicaciones en reddit (en inglés), todas citadas abajo](/img/es/blog/can-i-be.png)
 
+<ul class="list-inline">
+    <li class="list-inline-item">
+        <span class="fal fa-language"></span>
+    </li>
+    <li class="list-inline-item">
+        <a href="https://en.pronouns.page/blog/can-i-be" target="_blank" rel="noopener" class="badge text-bg-info">English</a>
+    </li>
+    <li class="list-inline-item">
+        <a href="https://ar.pronouns.page/المدونة/أيمكنني-أن-أكون" target="_blank" rel="noopener" class="badge text-bg-info">العربية (الفصحى)</a>
+    </li>
+</ul>
+
 Recientemente he notado que muchas publicaciones en algunos subreddits que sigo son básicamente peticiones de validación a la identidad propia.
 Aquí unos pocos ejemplos (traducidos) de sólo uno de ellos ([r/Nonbinary](https://reddit.com/r/Nonbinary)):
 

@@ -5,6 +5,7 @@ import { useHead, useSeoMeta } from '#imports';
 import useConfig from '~/composables/useConfig.ts';
 import { getDefaultSeo } from '~/composables/useSimpleHead.ts';
 import { getUrlForLocale } from '~/src/domain.ts';
+import { formatFonts } from '~/src/fonts.ts';
 
 const { $translator: translator } = useNuxtApp();
 const config = useConfig();
@@ -20,8 +21,8 @@ useHead({
     style: [{
         innerHTML:
             `:root {
-              --font-headings: ${config.style.fontHeadings.map((font) => `'${font}'`).join(',')};
-              --font-text: ${config.style.fontText.map((font) => `'${font}'`).join(',')};
+              --font-headings: ${formatFonts(config.style.fontHeadings)};
+              --font-text: ${formatFonts(config.style.fontText)};
             }`,
     }],
     link: [

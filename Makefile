@@ -24,12 +24,6 @@ test:
 run:
 	pnpm dev
 
-start:
-	node_modules/.bin/avris-daemonise start webserver pnpm dev
-
-stop:
-	node_modules/.bin/avris-daemonise stop webserver
-
 build: install
 	pnpm build
 	pnpm run-file server/sentry.ts release
@@ -37,6 +31,7 @@ build: install
 deploy:
 	pnpm install -P
 	pnpm run-file server/migrate.ts
+	-redis-cli KEYS \"${NUXT_PUBLIC_ENV}:cache:*\" | xargs -n 100 redis-cli DEL
 	-pnpm run-file server/sentry.ts deploy
 
 migrate:

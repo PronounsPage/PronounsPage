@@ -40,6 +40,10 @@ const colour = '#C71585';
 
 const codes = ['_', ...localeDescriptions.map((localeDescription) => localeDescription.code)];
 
+const configByLocale: Record<string, Config> = Object.fromEntries(await Promise.all(codes.map(async (localeCode) => {
+    return [localeCode, await loadSuml<Config>(`locale/${localeCode}/config.suml`)];
+})));
+
 let __dirname = new URL('.', import.meta.url).pathname;
 if (process.platform === 'win32') {
     // A small hack, for Windows can't have nice things.
@@ -221,8 +225,7 @@ export default defineNuxtConfig({
     hooks: {
         async 'pages:extend'(routes) {
             for (const code of codes) {
-                const config = await loadSuml<Config>(`locale/${code}/config.suml`);
-                for (const subroute of config.nouns.subroutes || []) {
+                for (const subroute of configByLocale[code].nouns.subroutes || []) {
                     routes.push({
                         path: `/${encodeURIComponent(subroute)}`,
                         name: `nouns-${code}-${subroute}`,

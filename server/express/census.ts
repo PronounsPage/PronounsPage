@@ -247,7 +247,7 @@ router.get('/census/export', handleErrorAsync(async (req, res) => {
         for (const question of config.census.questions!) {
             if (question.type === 'checkbox') {
                 const answerForAggregate: Set<string> = new Set();
-                for (const [option, _comment] of question.options) {
+                for (const [option, _comment] of [...question.options, ...(question.optionsLast || [])]) {
                     const checked = (answers[i.toString()] || [] as string[]).includes(option);
                     answer[`${i}_${option}`] = checked ? 1 : '';
                     if (checked) {

@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import { fontHeadingsByLocale } from '~/locale/fonts.ts';
 import type { LocaleDescription } from '~/locale/locales.ts';
 import { getUrlForLocale } from '~/src/domain.ts';
+import { formatFonts } from '~/src/fonts.ts';
 
 withDefaults(defineProps<{
     locales: Record<string, LocaleDescription>;
@@ -19,6 +21,7 @@ withDefaults(defineProps<{
                     :key="locale"
                     :href="getUrlForLocale(locale)"
                     class="list-group-item list-group-item-action list-group-item-hoverable w-md-50 border-start"
+                    :style="`--font-headings: ${formatFonts(fontHeadingsByLocale[locale])}`"
                 >
                     <div class="h3">
                         <LocaleIcon :locale="options" class="mx-2" />

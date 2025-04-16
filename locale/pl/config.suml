@@ -3290,7 +3290,7 @@ contact:
         route: 'kolektyw-rjn'
 
 workshops:
-    enabled: true
+    enabled: false
     route: 'szkolenia'
     email: 'szkolenia@zaimki.pl'
 
