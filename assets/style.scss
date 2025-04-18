@@ -189,11 +189,6 @@ blockquote {
     margin-left: $spacer;
     border-left: 3px $primary solid;
     padding-left: $spacer;
-    font-size: 1em;
-    font-style: italic;
-    em, i {
-        font-style: normal;
-    }
 }
 
 .form-group {
