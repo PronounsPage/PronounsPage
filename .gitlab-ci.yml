@@ -164,6 +164,8 @@ build:
         - cp "$SSH_KNOWN_HOSTS" ~/.ssh/known_hosts
         - chmod 644 ~/.ssh/known_hosts
     script:
+        - echo $DEPLOY_TARGET
+        - echo $ENVIRONMENT_NAME
         - ssh $SSH_USER@$SSH_HOST "cd ~/www/$ENVIRONMENT_DOMAIN; deployer deploy $CI_COMMIT_SHA"
     timeout: 10m
 
