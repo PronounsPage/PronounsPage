@@ -109,6 +109,9 @@ build:
         # see https://docs.gitlab.com/ee/ci/jobs/ssh_keys.html#verifying-the-ssh-host-keys
         - cp "$SSH_KNOWN_HOSTS" ~/.ssh/known_hosts
         - chmod 644 ~/.ssh/known_hosts
+        - pwd
+        - ls -lisha
+        - ls -lisha calendar
 
         - corepack enable pnpm
         - make build
