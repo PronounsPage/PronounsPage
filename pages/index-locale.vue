@@ -165,8 +165,6 @@ const { data: featuredPosts } = useAsyncData('featured-posts', async () => {
 
         <Mission />
 
-        <AdPlaceholder :phkey="['content-1', 'content-mobile-1']" />
-
         <Loading v-if="config.blog" :value="latestPosts">
             <template #header>
                 <Separator icon="pen-nib" class="mb-5" />
@@ -177,6 +175,8 @@ const { data: featuredPosts } = useAsyncData('featured-posts', async () => {
             </template>
             <BlogEntriesList :posts="latestPosts!" />
         </Loading>
+
+        <AdPlaceholder :phkey="['content-1', 'content-mobile-1']" />
 
         <Separator icon="bookmark" />
 

@@ -3,10 +3,13 @@ import Columnist from 'avris-columnist';
 
 import type { Post } from '~/src/blog/metadata.ts';
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
     posts: string[] | Post[];
     details?: boolean;
-}>();
+    col?: number;
+}>(), {
+    col: 4,
+});
 
 const config = useConfig();
 
@@ -36,7 +39,7 @@ onMounted(async () => {
 
 <template>
     <div ref="entries" class="columnist-wall row">
-        <div v-for="post in postsFull" :key="post.slug" class="columnist-column col-12 col-sm-6 col-md-4 mb-3">
+        <div v-for="post in postsFull" :key="post.slug" :class="`columnist-column col-12 col-sm-6 col-md-${col} mb-3`">
             <BlogEntry :post :details />
         </div>
     </div>

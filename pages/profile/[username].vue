@@ -213,6 +213,15 @@ const authenticatorIcon = (type: string) => {
             return `b:${type}`;
     }
 };
+
+const { data: latestPosts } = useAsyncData('latest-posts', async () => {
+    if (!config.blog) {
+        return [];
+    }
+    return (await $fetch('/api/blog', { query: { locale: config.locale } })).slice(0, 6);
+}, {
+    lazy: true,
+});
 </script>
 
 <template>
@@ -265,7 +274,23 @@ const authenticatorIcon = (type: string) => {
         </div>
 
         <Separator icon="heart" />
-        <section>
+        <section v-if="config.blog" class="row">
+            <div class="col-12 col-lg-6">
+                <ShopifyEmbed :col="6" />
+            </div>
+            <div class="col-12 col-lg-6">
+                <Loading :value="latestPosts">
+                    <template #header>
+                        <h2 class="mb-3">
+                            <Icon v="pen-nib" />
+                            <T>links.blogLatest</T>
+                        </h2>
+                    </template>
+                    <BlogEntriesList :posts="latestPosts!" :col="6" />
+                </Loading>
+            </div>
+        </section>
+        <section v-else>
             <ShopifyEmbed />
         </section>
 
