@@ -17,6 +17,10 @@ const TESTER_PASSWORD_HASH = '82feeb96d60170e714df8fb062301e90';
 declare global {
     interface Window {
         dataLayer: unknown[];
+        gnshbrequest: {
+            cmd: any[],
+            forceInternalRequest: () => void,
+        };
     }
 }
 
@@ -95,9 +99,18 @@ const loadAds = async (): Promise<void> => {
     }
 
     try {
+        window.gnshbrequest = window.gnshbrequest || {cmd:[]};
+        window.gnshbrequest.cmd.push(function(){
+            window.gnshbrequest.forceInternalRequest();
+        });
+
         await loadScript(
-            'publift',
-            'https://cdn.fuseplatform.net/publift/tags/2/3329/fuse.js',
+            'gpt',
+            'https://securepubads.g.doubleclick.net/tag/js/gpt.js',
+        );
+        await loadScript(
+            'geniee',
+            'https://cpt.geniee.jp/hb/v1/222988/2860/wrapper.min.js',
         );
     } catch (error) {
         if (error instanceof LoadScriptError) {

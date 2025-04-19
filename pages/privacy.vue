@@ -29,8 +29,8 @@ const config = useConfig();
         <p class="small">
             <em>
                 <T>terms.lastUpdate</T><T>quotation.colon</T>
-                2024-03-03
-                (Sentry)
+                2025-04-20
+                (Geniee)
             </em>
         </p>
 
@@ -52,8 +52,8 @@ const config = useConfig();
         <p><T>privacy.content.turnstile</T></p>
         <p><T>privacy.content.sentry</T></p>
         <p v-if="config.ads && config.ads.enabled">
-            <T>privacy.content.publift</T>
-            <span data-fuse-privacy-tool></span>
+            <T>privacy.content.geniee</T>
+            <!--<span data-fuse-privacy-tool></span>-->
             <T>privacy.content.gtm</T>
         </p>
         <p><T>privacy.content.logsBackups</T></p>
