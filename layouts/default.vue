@@ -107,10 +107,14 @@ const loadAds = async (): Promise<void> => {
         await loadScript(
             'gpt',
             'https://securepubads.g.doubleclick.net/tag/js/gpt.js',
+            undefined,
+            'head',
         );
         await loadScript(
             'geniee',
             'https://cpt.geniee.jp/hb/v1/222988/2860/wrapper.min.js',
+            undefined,
+            'head',
         );
     } catch (error) {
         if (error instanceof LoadScriptError) {
