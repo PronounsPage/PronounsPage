@@ -158,7 +158,9 @@ terminology:
         -
             key: 'politică'
             text: 'politică'
-        - 'prejudiciu'
+        -
+            key: 'prejudiciu'
+            text: 'prejudiciu'
 
     route: 'terminologie'
 

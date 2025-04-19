@@ -154,17 +154,36 @@ terminology:
     enabled: true
     published: true
     categories:
-        - 'Orientamento sessuale'
-        - 'Orientamento romantico'
-        - 'Orientamento terziario'
-        - 'Genere'
-        - 'Espressione di genere'
-        - 'Modello di relazione'
-        - 'Lingua'
-        - 'Attrazione'
-        - 'Politica'
-        - 'Pregiudizio'
-
+        -
+            key: 'sexual orientation'
+            text: 'Orientamento sessuale'
+        -
+            key: 'romantic orientation'
+            text: 'Orientamento romantico'
+        -
+            key: 'tertiary orientation'
+            text: 'Orientamento terziario'
+        -
+            key: 'gender'
+            text: 'Genere'
+        -
+            key: 'gender expression'
+            text: 'Espressione di genere'
+        -
+            key: 'relationship model'
+            text: 'Modello di relazione'
+        -
+            key: 'language'
+            text: 'Lingua'
+        -
+            key: 'attraction'
+            text: 'Attrazione'
+        -
+            key: 'politics'
+            text: 'Politica'
+        -
+            key: 'prejudice'
+            text: 'Pregiudizio'
     route: 'Terminologia'
 
 names:
