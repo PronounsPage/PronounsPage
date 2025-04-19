@@ -19,6 +19,47 @@ pronouns:
         - 'plural_direct_object_pronoun'
         - 'inflection'
         - 'inflection_c'
+    grammarTables:
+        -
+            columnHeader:
+                -
+                    name: 'Pronombre'
+                -
+                    name: 'Pr. de objeto directo'
+                -
+                    name: 'Artículo determinado'
+                -
+                    name: 'Artículo indeterminado'
+                -
+                    name: 'Flexión'
+            sections:
+                -
+                    header:
+                        name: 'Singular'
+                    variants:
+                        -
+                            morphemeCells:
+                                - 'pronoun'
+                                - 'direct_object_pronoun'
+                                - 'definite_article'
+                                - 'indefinite_article'
+                                -
+                                    morpheme: 'inflection'
+                                    prefix: '-'
+                -
+                    header:
+                        name: 'Plural'
+                    variants:
+                        -
+                            morphemeCells:
+                                - 'plural_pronoun'
+                                - 'plural_direct_object_pronoun'
+                                - 'plural_definite_article'
+                                - 'plural_indefinite_article'
+                                -
+                                    morpheme: 'inflection'
+                                    prefix: '-'
+                                    suffix: 's'
     route: 'pronombres'
     any: 'cualquiera'
     plurals: false

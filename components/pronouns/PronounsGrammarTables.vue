@@ -1,34 +1,36 @@
 <script setup lang="ts">
-import type { Pronoun } from '~/src/classes.ts';
-import { loadPronounExamples } from '~/src/data.ts';
+import type { Pronoun, PronounExample } from '~/src/classes.ts';
 import type { Example } from '~/src/language/examples.ts';
 import type { GrammarTableDefinition } from '~/src/language/grammarTables.ts';
 
 const props = defineProps<{
-    selectedPronoun: Pronoun;
-    comprehensive: boolean;
+    pronoun: Pronoun;
     counter: number;
+    pronounExamples: PronounExample[];
+    comprehensive: boolean;
 }>();
 
 const config = useConfig();
 
 const grammarTables = computed((): GrammarTableDefinition[] => {
-    const grammarTables = config.pronouns.grammarTables as
-      { simple: GrammarTableDefinition[]; comprehensive: GrammarTableDefinition[] };
-    return props.comprehensive ? grammarTables.comprehensive : grammarTables.simple;
+    if (!config.pronouns.grammarTables) {
+        return [];
+    }
+    if (Array.isArray(config.pronouns.grammarTables)) {
+        return config.pronouns.grammarTables;
+    }
+    return props.comprehensive ? config.pronouns.grammarTables.comprehensive : config.pronouns.grammarTables.simple;
 });
 
-const exampleValues = computed(() => props.selectedPronoun.toExampleValues(props.counter));
-
-const pronounExamples = await loadPronounExamples();
+const exampleValues = computed(() => props.pronoun.toExampleValues(props.counter));
 
 const examples = computed((): Example[] => {
-    return pronounExamples.map((pronounExample) => pronounExample.example(props.selectedPronoun, props.counter));
+    return props.pronounExamples.map((pronounExample) => pronounExample.example(props.pronoun, props.counter));
 });
 </script>
 
 <template>
-    <section>
+    <section v-if="grammarTables.length > 0">
         <h2 class="h4">
             <Icon v="spell-check" />
             <T>pronouns.grammarTable</T><T>quotation.colon</T>

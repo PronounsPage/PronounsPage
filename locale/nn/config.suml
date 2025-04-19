@@ -13,6 +13,23 @@ pronouns:
         - 'pronoun_subject'
         - 'pronoun_object'
         - 'possessive'
+    grammarTables:
+        -
+            columnHeader:
+                -
+                    name: 'Subjekt'
+                -
+                    name: 'Objekt'
+                -
+                    name: 'Possessiv'
+            sections:
+                -
+                    variants:
+                        -
+                            morphemeCells:
+                                - 'pronoun_subject'
+                                - 'pronoun_object'
+                                - 'possessive'
     any: 'kva som helst'
     plurals: false
     honorifics: false

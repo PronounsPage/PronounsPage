@@ -17,6 +17,26 @@ pronouns:
         - 'inflection_x'
         - 'inflection_e'
         - 'inflection_n'
+    grammarTables:
+        -
+            columnHeader:
+                -
+                    name: 'Sujet'
+                -
+                    name: 'Objet direct'
+                -
+                    name: 'Objet indirect'
+                -
+                    name: 'Possessif'
+            sections:
+                -
+                    variants:
+                        -
+                            morphemeCells:
+                                - 'pronoun_subject'
+                                - 'pronoun_object'
+                                - 'pronoun_disjunctive'
+                                - 'pronoun_possessive'
     route: 'pronoms'
     any: 'n-importe'
     plurals: true
