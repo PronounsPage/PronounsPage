@@ -2,7 +2,7 @@ import type { MorphemeValue } from '~/src/language/morphemes.ts';
 
 export interface Header {
     name: string;
-    short: string;
+    short?: string;
 }
 
 export interface GrammarTableDefinition {

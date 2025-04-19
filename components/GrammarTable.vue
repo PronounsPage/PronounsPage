@@ -80,10 +80,13 @@ const rowHeaderCount = computed(() => {
                 <tr>
                     <th v-if="rowHeaderCount" :colspan="rowHeaderCount"></th>
                     <th v-for="header in grammarTable.columnHeader" :key="header.name">
-                        <Spelling class="d-none d-md-inline" :text="header.name" />
-                        <Tooltip class="d-md-none" :text="header.name">
-                            <Spelling :text="header.short" />
-                        </Tooltip>
+                        <template v-if="header.short">
+                            <Spelling class="d-none d-md-inline" :text="header.name" />
+                            <Tooltip class="d-md-none" :text="header.name">
+                                <Spelling :text="header.short" />
+                            </Tooltip>
+                        </template>
+                        <Spelling v-else :text="header.name" />
                     </th>
                 </tr>
             </thead>
@@ -95,10 +98,13 @@ const rowHeaderCount = computed(() => {
                     >
                         <th v-if="i === 0 && rowHeaderCount >= 1" :rowspan="section.variants.length">
                             <template v-if="section.header">
-                                <Spelling class="d-none d-md-inline" :text="section.header.name" />
-                                <Tooltip class="d-md-none" :text="section.header.name">
-                                    <Spelling :text="section.header.short" />
-                                </Tooltip>
+                                <template v-if="section.header.short">
+                                    <Spelling class="d-none d-md-inline" :text="section.header.name" />
+                                    <Tooltip class="d-md-none" :text="section.header.name">
+                                        <Spelling :text="section.header.short" />
+                                    </Tooltip>
+                                </template>
+                                <Spelling v-else :text="section.header.name" />>
                             </template>
                         </th>
                         <template v-if="rowHeaderCount >= 2">
