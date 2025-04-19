@@ -18,8 +18,8 @@ declare global {
     interface Window {
         dataLayer: unknown[];
         gnshbrequest: {
-            cmd: any[],
-            forceInternalRequest: () => void,
+            cmd: any[];
+            forceInternalRequest: () => void;
         };
     }
 }
@@ -99,8 +99,8 @@ const loadAds = async (): Promise<void> => {
     }
 
     try {
-        window.gnshbrequest = window.gnshbrequest || {cmd:[]};
-        window.gnshbrequest.cmd.push(function(){
+        window.gnshbrequest = window.gnshbrequest || { cmd: [] };
+        window.gnshbrequest.cmd.push(function () {
             window.gnshbrequest.forceInternalRequest();
         });
 
