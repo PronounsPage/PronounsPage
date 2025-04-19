@@ -103,6 +103,9 @@ export default [
     // marsze i eventy 2024
     ...await loadMiastaMaszerujace(2024),
 
+    // marsze i eventy 2025
+    ...await loadMiastaMaszerujace(2025),
+
     new Event('{https://www.facebook.com/events/977716850062577=Parada Równości w Warszawie} (kolektyw Praga Równości)', 'LGBTQ', 6, dayYear(8, 2024), EventLevel.Day),
     // already included in miastamaszerujace
     // new Event('{https://www.paradarownosci.pl/=Parada Równości w Warszawie} (Fundacja Wolontariat Równości)', 'LGBTQ', 6, dayYear(15, 2024), EventLevel.Day),
