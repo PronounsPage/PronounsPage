@@ -1,5 +1,8 @@
 import type { MorphemeValue } from '~/src/language/morphemes.ts';
 
+export type GrammarTablesDefinition = GrammarTableDefinition[]
+    | { simple: GrammarTableDefinition[]; comprehensive: GrammarTableDefinition[] };
+
 export interface Header {
     name: string;
     short?: string;
