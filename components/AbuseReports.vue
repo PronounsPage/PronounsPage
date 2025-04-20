@@ -21,7 +21,7 @@
         <template #row="s">
             <template v-if="s && s.el.susUsername">
                 <div>
-                    <a :href="`${getLocaleForUrl('_')}/@${s.el.susUsername}`" target="_blank" rel="noopener">
+                    <a :href="`${getUrlForLocale('_')}/@${s.el.susUsername}`" target="_blank" rel="noopener">
                         @{{ s.el.susUsername }}
                     </a>
                     <ul v-if="s.el.profiles" class="small list-inline">
@@ -36,7 +36,7 @@
                     <span v-if="s.el.isAutomatic" class="badge bg-info">
                         Keyword found
                     </span>
-                    <a v-else :href="`${getLocaleForUrl('_')}/@${s.el.reporterUsername}`" target="_blank" rel="noopener">
+                    <a v-else :href="`${getUrlForLocale('_')}/@${s.el.reporterUsername}`" target="_blank" rel="noopener">
                         @{{ s.el.reporterUsername }}
                     </a>
                     <small>({{ $datetime($ulidTime(s.el.id)) }})</small>
@@ -86,7 +86,7 @@
 import useConfig from '../composables/useConfig.ts';
 import useDialogue from '../composables/useDialogue.ts';
 
-import { getLocaleForUrl } from '~/src/domain.ts';
+import { getUrlForLocale } from '~/src/domain.ts';
 
 export default {
     props: {
@@ -101,7 +101,7 @@ export default {
         };
     },
     methods: {
-        getLocaleForUrl,
+        getUrlForLocale,
         formatComment(comment) {
             return comment
                 .split(', ')

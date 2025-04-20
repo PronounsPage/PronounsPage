@@ -11,6 +11,7 @@ const __dirname = new URL('.', import.meta.url).pathname;
 const generateConfigJsonSchema = async () => {
     const schema = createGenerator({
         path: `${__dirname}/config.ts`,
+        tsconfig: `${__dirname}/../tsconfig.json`,
         strictTuples: true,
         markdownDescription: true,
         // speed up schema generation; type checking happens separately

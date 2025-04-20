@@ -304,6 +304,7 @@ faq:
 links:
     enabled: true
     split: false
+    splitBlog: true
     route: 'links'
     blogRoute: 'blog'
     academicRoute: 'science'

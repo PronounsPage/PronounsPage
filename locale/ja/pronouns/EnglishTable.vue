@@ -1,10 +1,24 @@
+<script setup lang="ts">
+interface TableRow {
+    pronoun: string;
+    formal?: boolean;
+    romanised: string;
+    ipa: string;
+    meaning: string;
+}
+
+defineProps<{
+    table: TableRow[];
+}>();
+</script>
+
 <template>
     <div class="table-responsive">
         <table class="table text-nowrap">
             <thead>
                 <tr>
                     <th>Japanese</th>
-                    <th v-if="t[0].formal !== undefined">
+                    <th v-if="table[0].formal !== undefined">
                         Formal?
                     </th>
                     <th>Romanised</th>
@@ -13,7 +27,7 @@
                 </tr>
             </thead>
             <tbody>
-                <tr v-for="{ pronoun, formal, romanised, ipa, meaning } in t">
+                <tr v-for="{ pronoun, formal, romanised, ipa, meaning } in table">
                     <th>
                         <LinkedText :text="pronoun" />
                     </th>
@@ -34,11 +48,3 @@
         </table>
     </div>
 </template>
-
-<script>
-export default {
-    props: {
-        t: { required: true },
-    },
-};
-</script>

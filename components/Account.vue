@@ -283,7 +283,7 @@ const addBrackets = (str: string): string => {
         </div>
 
         <TabsNav
-            :tabs="['general', 'cards', 'socials', 'circles', 'backup']"
+            :tabs="['general', 'cards', 'socials', 'circles', 'blocks', 'backup']"
             pills
             showheaders
             navclass="mb-3 border-bottom-0"
@@ -560,6 +560,14 @@ const addBrackets = (str: string): string => {
                     <Icon v="user-plus" />
                     <T>profile.circles.add</T>
                 </nuxt-link>
+            </template>
+
+            <template #blocks-header>
+                <Icon v="ban" />
+                <T>profile.blocks.header</T>
+            </template>
+            <template #blocks>
+                <BlocksList />
             </template>
 
             <template #backup-header>

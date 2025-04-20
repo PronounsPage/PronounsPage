@@ -45,11 +45,11 @@ const { floatingStyles, placement: calculatedPlacement, middlewareData } = useFl
 const visible = ref(false);
 
 const slots = defineSlots<{
-    default(): VNode;
-    content(): VNode[];
+    default: () => VNode;
+    content?: () => VNode[];
 }>();
 const hasContent = computed((): boolean => {
-    return !!slots.content()[0];
+    return !!slots.content?.()[0];
 });
 
 const arrowStyles = computed((): CSSProperties | undefined => {

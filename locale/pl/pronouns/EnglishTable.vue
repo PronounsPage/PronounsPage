@@ -1,3 +1,14 @@
+<script setup lang="ts">
+import { loadPronouns } from '~/src/data.ts';
+
+defineProps<{
+    table: Record<string, string>;
+}>();
+
+const config = useConfig();
+const pronouns = await loadPronouns(config);
+</script>
+
 <template>
     <div class="table-responsive">
         <table class="table text-nowrap">
@@ -10,7 +21,7 @@
                 </tr>
             </thead>
             <tbody>
-                <tr v-for="(description, pronoun) in t">
+                <tr v-for="(description, pronoun) in table">
                     <th>
                         <nuxt-link :to="`/${pronouns[pronoun].canonicalName}`">
                             {{ pronouns[pronoun].name() }}
@@ -45,35 +56,3 @@
         </table>
     </div>
 </template>
-
-<script>
-import { getPronoun } from '~/src/buildPronoun.ts';
-import { loadPronouns } from '~/src/data.ts';
-import { buildDict } from '~/src/helpers.ts';
-
-export default {
-    props: {
-        t: { required: true },
-    },
-    async setup() {
-        const config = useConfig();
-        const pronounsList = await loadPronouns(config);
-        return {
-            pronounsList,
-        };
-    },
-    data() {
-        const that = this;
-        return {
-            pronouns: buildDict(function* () {
-                for (const name in that.t) {
-                    if (!Object.hasOwn(that.t, name)) {
-                        continue;
-                    }
-                    yield [name, getPronoun(this.pronounsList, name)];
-                }
-            }),
-        };
-    },
-};
-</script>

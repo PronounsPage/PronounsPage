@@ -48,7 +48,7 @@ const config = useConfig();
             <p v-for="p in pronounGroup.description">
                 <LinkedText :text="p" />
             </p>
-            <EnglishTable v-if="pronounGroup.table" :t="pronounGroup.table" />
+            <EnglishTable v-if="pronounGroup.table" :table="pronounGroup.table" />
         </section>
     </Page>
 </template>

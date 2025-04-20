@@ -60,7 +60,7 @@ const username = computed(() => {
         return usernameFromRoute;
     }
 
-    if (userAsyncData.data.value.username !== usernameFromRoute && import.meta.client) {
+    if (userAsyncData.data.value.username && userAsyncData.data.value.username !== usernameFromRoute && import.meta.client) {
         history.pushState(
             '',
             document.title,
@@ -74,13 +74,13 @@ const username = computed(() => {
 const { mainPronoun } = useMainPronoun(pronounLibrary, profile, translator);
 const flags = buildFlags(config.locale);
 useSimpleHead({
-    title: `@${username.value}`,
+    title: username.value ? `@${username.value}` : undefined,
     description: computed(() => profile.value ? profile.value.description ?? null : null),
-    banner: `api/banner/@${username.value}.png`,
+    banner: username.value ? `api/banner/@${username.value}.png` : undefined,
     noindex: true,
-    keywords: computed(() => profile.value && profile.value.flags
-        ? profile.value.flags.map((flag) => translateForPronoun(flags[flag].display, mainPronoun.value))
-        : undefined),
+    keywords: computed(() => profile.value?.flags?.map((flagName) => flags[flagName])
+        .filter((flag) => flag !== undefined)
+        .map((flag) => translateForPronoun(flag.display, mainPronoun.value))),
 }, translator);
 
 await userAsyncData;
@@ -213,6 +213,15 @@ const authenticatorIcon = (type: string) => {
             return `b:${type}`;
     }
 };
+
+const { data: latestPosts } = useAsyncData('latest-posts', async () => {
+    if (!config.blog) {
+        return [];
+    }
+    return (await $fetch('/api/blog', { query: { locale: config.locale } })).slice(0, 6);
+}, {
+    lazy: true,
+});
 </script>
 
 <template>
@@ -265,7 +274,23 @@ const authenticatorIcon = (type: string) => {
         </div>
 
         <Separator icon="heart" />
-        <section>
+        <section v-if="config.blog" class="row">
+            <div class="col-12 col-lg-6">
+                <ShopifyEmbed :col="6" />
+            </div>
+            <div class="col-12 col-lg-6">
+                <Loading :value="latestPosts">
+                    <template #header>
+                        <h2 class="mb-3">
+                            <Icon v="pen-nib" />
+                            <T>links.blogLatest</T>
+                        </h2>
+                    </template>
+                    <BlogEntriesList :posts="latestPosts!" :col="6" />
+                </Loading>
+            </div>
+        </section>
+        <section v-else>
             <ShopifyEmbed />
         </section>
 

@@ -1690,6 +1690,20 @@ profile:
             action: 'Usuń się'
             confirm: 'Czy na pewno chcesz usunąć link do swojej wizytówki z kręgów osoby @%username%?'
         add: 'Dodaj osoby do swojego kręgu'
+    blocks:
+        header: 'Zablokowane konta'
+        action: 'Zablokuj tę osobę'
+        confirm: >
+            Czy na pewno chcesz zablokować @%username%?
+            Nie będziecie mogły widzieć swoich wizytówek ani dodawać się nawzajem do kręgów.
+            Możesz cofnąć blokadę na stronie „Twoje konto”.
+        unblock:
+            action: 'Unblock this person'
+            confirm: >
+                Czy na pewno chcesz odblokować @%username%?
+                Będziecie mogły znowu widzieć swoje wizytówki oraz dodawać się nawzajem do kręgów.
+        empty: 'You currently do not have any accounts blocked.'
+        instruction: 'You can block a person by visiting their profile.'
     sensitive:
         header: 'Ostrzeżenie o zawartości'
         info: >
@@ -2119,7 +2133,7 @@ ban:
     reason: 'Powód blokady'
     visible: '(to będzie widoczne dla osoby zbanowanej)'
     terms: 'Złamane punkty regulaminu (wymagane)'
-    action: 'Zablokuj tę osobę'
+    action: 'Zbanuj tę osobę'
     confirm: 'Czy na pewno chcesz zbanować @%username%?'
     header: 'Twoje konto jest zablokowane. Twoje profile nie są widoczne publicznie.'
     banned: 'Konto nieaktywne'

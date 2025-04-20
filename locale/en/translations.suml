@@ -1067,6 +1067,20 @@ profile:
             action: 'Remove yourself'
             confirm: 'Are you sure you want to remove your profile from @%username%''s circle?'
         add: 'Add people to your circle'
+    blocks:
+        header: 'Blocked accounts'
+        action: 'Block this person'
+        confirm: >
+            Are you sure you want to block @%username%?
+            You will not be able to see each other's cards or add each other to your circles.
+            This can be reversed in your Account page.
+        unblock:
+            action: 'Unblock this person'
+            confirm: >
+                Are you sure you want to unblock @%username%?
+                You will be able to see each other's cards or add each other to your circles.
+        empty: 'You currently do not have any accounts blocked.'
+        instruction: 'You can block a person by visiting their profile.'
     sensitive:
         header: 'Content warning'
         info: >
@@ -1997,12 +2011,12 @@ calendar:
         unlabeled_day: '{https://unlabeledidentity.carrd.co/=Unlabeled Visibility Day}'
         trans_youth_day: '{https://elmarplatense.com/2021/05/14/se-conmemoro-el-primer-dia-de-la-visibilidad-de-las-nineces-y-adolescencias-trans-en-general-pueyrredon/=Trans Children and Youth Visibility Day}'
         hiv_long_term_survivors_day: '{https://www.hiv.gov/events/awareness-days/hiv-long-term-survivors-day=HIV Long-Term Survivors Awareness Day}'
-        women_hiv_awareness_day: '{https://www.cdc.gov/hiv/library/awareness/nwghaad.html=Women and Girls HIV/AIDS Awareness Day}'
-        youth_hiv_awareness_day: '{https://www.cdc.gov/hiv/library/awareness/nyhaad.html=Youth HIV/AIDS Awareness Day}'
-        gay_hiv_awareness_day: '{https://www.cdc.gov/hiv/library/awareness/ngmhaad.html=Gay Men''s HIV/AIDS Awareness Day}'
-        black_hiv_awareness_day: '{https://www.cdc.gov/hiv/library/awareness/nbhaad.html=Black HIV/AIDS Awareness Day}'
-        hiv_aging_awareness_day: '{https://www.cdc.gov/hiv/library/awareness/nhaad.html=HIV/AIDS and Aging Awareness Day}'
-        trans_hiv_testing_day: '{https://www.cdc.gov/hiv/library/awareness/nthtd.html=Transgender HIV Testing Day}'
+        women_hiv_awareness_day: '{https://www.hiv.gov/events/awareness-days/women-and-girls=Women and Girls HIV/AIDS Awareness Day}'
+        youth_hiv_awareness_day: '{https://www.hiv.gov/events/awareness-days/youth=Youth HIV/AIDS Awareness Day}'
+        gay_hiv_awareness_day: '{https://www.hiv.gov/events/awareness-days/gay-mens=Gay Men''s HIV/AIDS Awareness Day}'
+        black_hiv_awareness_day: '{https://www.hiv.gov/events/awareness-days/black=Black HIV/AIDS Awareness Day}'
+        hiv_aging_awareness_day: '{https://www.hiv.gov/events/awareness-days/aging=HIV/AIDS and Aging Awareness Day}'
+        trans_hiv_testing_day: '{https://clinicalinfo.hiv.gov/en/news/national-transgender-hiv-testing-day-resources=Transgender HIV Testing Day}'
         mspec_lesbian_day: '{https://twitter.com/MspecLesbianss=Mspec Lesbian Visibility & Awareness Day}'
         mspec_lesbian_week: '{https://twitter.com/MspecLesbianss=Mspec Lesbian Visibility & Awareness Week}'
         mspec_gay_day: 'Mspec Gay Visibility & Awareness Day'
