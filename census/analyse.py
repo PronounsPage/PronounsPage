@@ -204,6 +204,7 @@ def ensure_empty_dir(dir: Path) -> Path:
 def analyse(group: str, df: pd.DataFrame, full_df: pd.DataFrame, echo: bool = False, diffs: List[int] = None):
     ensure_empty_dir(outputDir / group)
 
+    df['18_'] = df['18_'].str.rstrip('.')
     df_plural = df[df['7_aggr_mnogie'] == 1]
     df_neuter = df[df['7_rodzaj neutralny'] == 1]
     df_transition = df[df['24_'] == 'tak']
@@ -345,6 +346,9 @@ if __name__ == '__main__':
         # 'agab_x': analyse('agab_x', df[df['1_'] == 'inną (w jurysdykcjach, gdzie to możliwe)'], df, args.echo, diffs),
         'younger': analyse('younger', df[df['age'] < 25], df, args.echo, diffs),
         'older': analyse('older', df[df['age'] >= 25], df, args.echo, diffs),
+        'name_f': analyse('name_f', df[df['16_'] == 'żeńskie'], df, args.echo, diffs),
+        'name_m': analyse('name_m', df[df['16_'] == 'męskie'], df, args.echo, diffs),
+        'name_n': analyse('name_n', df[df['16_'] == 'neutralne płciowo'], df, args.echo, diffs),
     }
 
     comparisons = {
@@ -362,6 +366,11 @@ if __name__ == '__main__':
             'general': 'Ogół',
             'younger': 'Grupa młodsza',
             'older': 'Grupa starsza',
+        },
+        'by_name': {
+            'name_f': 'Imię żeńskie',
+            'name_m': 'Imię męskie',
+            'name_n': 'Imię neutralne płciowo',
         },
     }
 
@@ -381,7 +390,7 @@ if __name__ == '__main__':
         'groups': 'Formy do opisu grup mieszanych',
         'namesGender': 'Upłciowienie używanego imienia',
         'names': 'Wybór używanego imienia',
-        'namesDeclension': 'Odmiania używanego imienia',
+        'namesDeclension': 'Odmiana używanego imienia',
         'english': 'Zaimki w języku angielskim',
         'labelsGender': 'Etykietki opisujące płeć',
         'labelsSexuality': 'Etykietki opisujące orientację seksualną',
@@ -401,6 +410,9 @@ if __name__ == '__main__':
     for comparison_key, comparison_groups in comparisons.items():
         ensure_empty_dir(outputDir / comparison_key)
         for graph, graph_label in graphs.items():
+            if comparison_key == 'by_name' and graph != 'namesDeclension':
+                continue
+
             data = pd.DataFrame({
                 groupLabel: stats[group][graph]
                 for group, groupLabel

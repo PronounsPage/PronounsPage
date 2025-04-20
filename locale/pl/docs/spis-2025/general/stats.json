@@ -262,11 +262,11 @@
         "\u0142\u0105cznie: wybrane": 51.2
     },
     "namesDeclension": {
-        "Nie.": 32.2,
-        "Tak, w inny spos\u00f3b (wpisz w komentarzu odmian\u0119 imienia lub same ko\u0144c\u00f3wki wg wzoru).": 3.2,
-        "Tak, z u\u017cyciem ko\u0144c\u00f3wek typowych dla imion ko\u0144cz\u0105cych si\u0119 na -a.": 28.4,
-        "Tak, z u\u017cyciem ko\u0144c\u00f3wek typowych dla m\u0119skich imion.": 34.6,
-        "Tak, z u\u017cyciem ko\u0144c\u00f3wek typowych dla rodzaju postp\u0142ciowego/dukaizm\u00f3w.": 0.5
+        "Nie": 32.2,
+        "Tak, w inny spos\u00f3b (wpisz w komentarzu odmian\u0119 imienia lub same ko\u0144c\u00f3wki wg wzoru)": 3.2,
+        "Tak, z u\u017cyciem ko\u0144c\u00f3wek typowych dla imion ko\u0144cz\u0105cych si\u0119 na -a": 28.4,
+        "Tak, z u\u017cyciem ko\u0144c\u00f3wek typowych dla m\u0119skich imion": 34.6,
+        "Tak, z u\u017cyciem ko\u0144c\u00f3wek typowych dla rodzaju postp\u0142ciowego/dukaizm\u00f3w": 0.5
     },
     "english": {
         "he/him": 41.0,
