@@ -41,6 +41,11 @@ const username = ref(user.value.username);
 const email = ref(user.value.email);
 const socialLookup = ref(Boolean(user.value.socialLookup));
 
+const gravatarSrc = ref();
+watchEffect(async () => {
+    gravatarSrc.value = user.value ? await gravatar(user.value) : undefined;
+});
+
 const message = ref('');
 const messageParams = ref({});
 const messageIcon = ref<string | null>(null);
@@ -319,7 +324,7 @@ const addBrackets = (str: string): string => {
                                 <div v-else class="mt-3">
                                     Gravatar:
                                     <a href="#" @click.prevent="setAvatar('gravatar')">
-                                        <Avatar :user="user" :src="gravatar(user)" dsize="2rem" />
+                                        <Avatar :user="user" :src="gravatarSrc" dsize="2rem" />
                                     </a>
                                 </div>
                                 <div v-if="user.avatarSource">

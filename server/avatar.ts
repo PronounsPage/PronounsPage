@@ -17,7 +17,7 @@ export default async (
     if (user.avatarSource && process.env.NUXT_PUBLIC_CLOUDFRONT && user.avatarSource.startsWith(process.env.NUXT_PUBLIC_CLOUDFRONT!)) {
         return user.avatarSource;
     } else if (user.avatarSource === 'gravatar') {
-        return gravatar(user);
+        return await gravatar(user);
     } else if (user.avatarSource) {
         if (user.payload) {
             return fromPayload(user.payload);
