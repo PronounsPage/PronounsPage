@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { computedAsync } from '@vueuse/core';
 import { useCookie, useFetch } from 'nuxt/app';
 
 import useConfig from '../composables/useConfig.ts';
@@ -40,6 +41,10 @@ const universalDomains = getUrlsForAllLocales(config.locale).filter((url) => url
 const username = ref(user.value.username);
 const email = ref(user.value.email);
 const socialLookup = ref(Boolean(user.value.socialLookup));
+
+const gravatarSrc = computedAsync(async () => {
+    return user.value ? await gravatar(user.value) : undefined;
+});
 
 const message = ref('');
 const messageParams = ref({});
@@ -319,7 +324,7 @@ const addBrackets = (str: string): string => {
                                 <div v-else class="mt-3">
                                     Gravatar:
                                     <a href="#" @click.prevent="setAvatar('gravatar')">
-                                        <Avatar :user="user" :src="gravatar(user)" dsize="2rem" />
+                                        <Avatar :user="user" :src="gravatarSrc" dsize="2rem" />
                                     </a>
                                 </div>
                                 <div v-if="user.avatarSource">
