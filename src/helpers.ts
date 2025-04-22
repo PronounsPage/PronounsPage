@@ -2,7 +2,6 @@ import * as Sentry from '@sentry/browser';
 import type { Request, Response, NextFunction } from 'express';
 import { importSPKI, jwtVerify } from 'jose';
 import { Base64 } from 'js-base64';
-import md5 from 'js-md5';
 
 import type { Database } from '../server/db.ts';
 
@@ -148,8 +147,20 @@ export const fallbackAvatar = (user: Pick<User, 'username'>, size: number = 240)
         .replace(/\//g, '_')}.png`;
 };
 
-export const gravatar = (user: Pick<User, 'username' | 'email'> & { emailHash?: string }, size: number = 240): string => {
-    return `https://www.gravatar.com/avatar/${user.emailHash || md5(user.email)}?d=${encodeURIComponent(fallbackAvatar(user, size))}&s=${size}`;
+export const sha256 = async (message: string) => {
+    const encoded = new TextEncoder().encode(message);
+    const hashBuffer = await crypto.subtle.digest('sha-256', encoded);
+    return Array.from(new Uint8Array(hashBuffer))
+        .map((byte) => byte.toString(16).padStart(2, '0'))
+        .join('');
+};
+
+export const gravatar = async (
+    user: Pick<User, 'username' | 'email'> & { emailHash?: string },
+    size: number = 240,
+): Promise<string> => {
+    const emailHash = user.emailHash ?? await sha256(user.email);
+    return `https://gravatar.com/avatar/${emailHash}?d=${encodeURIComponent(fallbackAvatar(user, size))}&s=${size}`;
 };
 
 export interface DictEntry<K extends string | number | symbol, V> {
