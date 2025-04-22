@@ -20,10 +20,10 @@ morphemes:
     - 'adjective_strong_d'
     - 'adjective_strong_a'
 examples:
-    - '{''article_n} {:noun Lehr | t1 n singular} nimmt sich viel Zeit für Grammatik.'
-    - 'Nach Meinung {article_g} {:noun Expert | t2 g singular} ist Gemüse gesund.'
-    - 'Ich helfe {article_d} {:noun Paketbot | t2 d singular} mit dem schweren Paket.'
-    - 'Der Regen hat {article_a} {:noun Kurierfahr | t1 a singular} völlig durchnässt.'
+    - '{''article_n} {:noun Lehr|flucht:Lehr|partizip:Lehr t1 n singular} nimmt sich viel Zeit für Grammatik.'
+    - 'Nach Meinung {article_g} {:noun Expert|flucht:Expertise t2 g singular} ist Gemüse gesund.'
+    - 'Ich helfe {article_d} {:noun Paketbot|flucht:Paket t2 d singular} mit dem schweren Paket.'
+    - 'Der Regen hat {article_a} {:noun Kurierfahr|flucht:Kurier|partizip:Kurierfahr t1 a singular} völlig durchnässt.'
 grammarTables:
     -
         columnHeader:
@@ -103,6 +103,12 @@ declensions:
             g: ''
             d: ''
             a: ''
+        plural:
+            n: 'en'
+            g: 'en'
+            d: 'en'
+            a: 'en'
+    wp:
         plural:
             n: 'en'
             g: 'en'
@@ -215,13 +221,23 @@ declensions:
             a: 'nen'
 classes:
     t1:
-        exampleStem: 'Arbeit'
+        exampleStems:
+            default: 'Arbeit'
+            flucht: 'Arbeits'
+            partizip: 'Arbeit'
     t2:
-        exampleStem: 'Expert'
+        exampleStems:
+            default: 'Expert'
+            flucht: 'Expertise'
     t3:
-        exampleStem: 'Student'
+        exampleStems:
+            default: 'Student'
+            flucht: 'Studiums'
+            partizip: 'Studier'
     t4:
-        exampleStem: 'Ingenieur'
+        exampleStems:
+            default: 'Freund'
+            flucht: 'Freundes'
 classExample:
     singular:
         n: '{article_n} '
@@ -242,7 +258,7 @@ groups:
             Maskuline Wörter sind nicht zwingend „männlich“ und feminine nicht zwingend „weiblich“.
     normative-alternativen:
         name: 'Normative Alternativen'
-        conventions: ['person-formen', 'mensch-formen', 'diminuitiv']
+        conventions: ['partizip-formen', 'person-formen', 'mensch-formen', 'diminuitiv']
         description: >
             Viele geschlechtsspezifische Substantive lassen sich durch neutrale Optionen ausdrücken,
             die auch den normativen Regeln folgen.
@@ -349,6 +365,33 @@ conventions:
             t4:
                 suffix: 'in'
                 declension: 'x1'
+    partizip-formen:
+        name: 'Partizip-Formen'
+        normative: true
+        description:
+            - >
+                Aus dem Partizip I (infinite Verbform) lassen sich substantivierte Adjektive bilden.
+                Da Adjektive im Singular entweder durch einen davorstehenden Artikel oder die starke Deklination
+                einem Genus zugeordnet werden und dadurch wieder geschlechtsspezifisch wahrgenommen werden,
+                bildet diese Konvention nur im Plural geschlechtsneutrale Formen.
+        morphemes: {}
+        templates:
+            t1:
+                stem: 'partizip'
+                suffix: 'end'
+                declension: 'wp'
+            t2:
+                stem: 'partizip'
+                suffix: 'end'
+                declension: 'wp'
+            t3:
+                stem: 'partizip'
+                suffix: 'end'
+                declension: 'wp'
+            t4:
+                stem: 'partizip'
+                suffix: 'end'
+                declension: 'wp'
     person-formen:
         name: 'Person-Formen'
         normative: true
@@ -375,7 +418,20 @@ conventions:
             adjective_strong_a: 'e'
         templates:
             t1:
-                suffix: 'sperson'
+                stem: 'flucht'
+                suffix: 'person'
+                declension: 'w2b'
+            t2:
+                stem: 'flucht'
+                suffix: 'person'
+                declension: 'w2b'
+            t3:
+                stem: 'flucht'
+                suffix: 'person'
+                declension: 'w2b'
+            t4:
+                stem: 'flucht'
+                suffix: 'person'
                 declension: 'w2b'
     mensch-formen:
         name: 'Mensch-Formen'
@@ -403,7 +459,20 @@ conventions:
             adjective_strong_a: 'en'
         templates:
             t1:
-                suffix: 'smensch'
+                stem: 'flucht'
+                suffix: 'mensch'
+                declension: 'w1b'
+            t2:
+                stem: 'flucht'
+                suffix: 'mensch'
+                declension: 'w1b'
+            t3:
+                stem: 'flucht'
+                suffix: 'mensch'
+                declension: 'w1b'
+            t4:
+                stem: 'flucht'
+                suffix: 'mensch'
                 declension: 'w1b'
     diminuitiv:
         name: 'Diminuitiv'

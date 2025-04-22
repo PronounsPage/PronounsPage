@@ -12,9 +12,18 @@ if (nounConventions === undefined) {
     throw new Error('no nounConventions defined');
 }
 
-const stem = 'Arbeit';
-
 const template = props.nounConvention.templates.t1;
+
+const stems: Record<string, string> = {
+    default: 'Arbeit',
+    flucht: 'Arbeits',
+    partizip: 'Arbeit',
+};
+
+const stem = computed(() => {
+    return stems[template.stem ?? 'default'];
+});
+
 const declension = nounConventions.declensions[template.declension];
 
 const singularExample = computed(() => {
@@ -22,7 +31,7 @@ const singularExample = computed(() => {
         return undefined;
     }
 
-    return `${props.nounConvention.morphemes.article_n ?? ''} ${stem}${template.suffix}${declension.singular.n}`;
+    return `${props.nounConvention.morphemes.article_n ?? ''} ${stem.value}${template.suffix}${declension.singular.n}`;
 });
 
 const pluralExample = computed(() => {
@@ -30,7 +39,7 @@ const pluralExample = computed(() => {
         return undefined;
     }
 
-    return `die ${stem}${template.suffix}${declension.plural.n}`;
+    return `die ${stem.value}${template.suffix}${declension.plural.n}`;
 });
 </script>
 

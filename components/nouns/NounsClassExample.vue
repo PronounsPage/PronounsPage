@@ -15,17 +15,25 @@ if (nounConventions === undefined) {
     throw new Error('no nounConventions defined');
 }
 
+const template = computed(() => props.nounConvention.templates[props.nounClass.key]);
+
+const stem = computed(() => {
+    if (!template.value) {
+        return undefined;
+    }
+    return props.nounClass.exampleStems[template.value.stem ?? 'default'];
+});
+
 const numerus = computed(() => {
     return !props.plural ? 'singular' : 'plural';
 });
 
 const declension = computed(() => {
-    const template = props.nounConvention.templates[props.nounClass.key];
-    if (!template) {
+    if (!template.value || !stem.value) {
         return undefined;
     }
 
-    const declension = nounConventions.declensions[template.declension];
+    const declension = nounConventions.declensions[template.value.declension];
     if (!declension[numerus.value]) {
         return undefined;
     }
@@ -38,7 +46,7 @@ const declension = computed(() => {
                     return '';
                 }
                 return typeof value === 'string' ? value : value.spelling;
-            }) + props.nounClass.exampleStem + template.suffix + declensionSuffix];
+            }) + stem.value + template.value.suffix + declensionSuffix];
     });
 
     return new NounDeclension(Object.fromEntries(entries));

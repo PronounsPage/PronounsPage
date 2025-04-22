@@ -13,7 +13,7 @@ interface ExamplePartMorpheme {
 
 interface ExamplePartNoun {
     type: 'noun';
-    stem: string;
+    stems: Record<string, string>;
     nounClass: string;
     caseAbbreviation: string;
     plural?: boolean;
@@ -27,7 +27,7 @@ export interface ExampleValues {
 
 const placeholderRegex = /{([^}]+)}/g;
 const morphemeRegex = /^(?<capitalise>'?)(?<morpheme>[a-z0-9_]+)$/;
-const nounRegex = /^:noun (?<stem>\S+) \| (?<nounClass>\w+) (?<caseAbbreviation>\w+) (?<numerus>singular|plural)$/;
+const nounRegex = /^:noun (?<stems>\S+) (?<nounClass>\w+) (?<caseAbbreviation>\w+) (?<numerus>singular|plural)$/;
 
 export class Example {
     parts: ExamplePart[];
@@ -64,7 +64,10 @@ export class Example {
                 processStaticText(match);
                 parts.push({
                     type: 'noun',
-                    stem: nounMatch.groups.stem,
+                    stems: Object.fromEntries(nounMatch.groups.stems.split('|').map((stem) => {
+                        const chunks = stem.split(':');
+                        return chunks.length === 1 ? ['default', chunks[0]] : chunks;
+                    })),
                     nounClass: nounMatch.groups.nounClass,
                     caseAbbreviation: nounMatch.groups.caseAbbreviation,
                     plural: nounMatch.groups.numerus === 'plural',
@@ -108,13 +111,14 @@ export class Example {
                 if (template === undefined) {
                     return undefined;
                 }
+                const stem = part.stems[template.stem ?? 'default'];
                 const numerus = !part.plural ? 'singular' : 'plural';
                 const declension = exampleValues.nounDeclensions[template.declension][numerus];
                 if (declension === undefined) {
                     return undefined;
                 }
                 const declensionSuffix = declension[part.caseAbbreviation];
-                return `${part.stem}${template.suffix}${declensionSuffix}`;
+                return `${stem}${template.suffix}${declensionSuffix}`;
             }
         }
     }

@@ -46,12 +46,13 @@ export interface NounConvention {
 }
 
 interface NounConventionTemplate {
+    stem?: string;
     suffix: string;
     declension: string;
 }
 
 export interface NounClass {
-    exampleStem: string;
+    exampleStems: Record<string, string>;
 }
 
 export interface NounClassExample {
