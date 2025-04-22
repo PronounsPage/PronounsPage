@@ -86,13 +86,17 @@ export default withNuxt(
     eslintPluginJsonSchemaValidator.configs['flat/base'],
     {
         name: 'pronouns-page/validation',
-        files: ['locale/*/config.suml'],
+        files: ['locale/**/*.suml'],
         rules: {
             'json-schema-validator/no-invalid': ['error', {
                 schemas: [
                     {
                         fileMatch: ['locale/*/config.suml'],
                         schema: 'locale/config.schema.json',
+                    },
+                    {
+                        fileMatch: ['locale/*/nouns/nounConventions.suml'],
+                        schema: 'locale/nounConventions.schema.json',
                     },
                 ],
             }],

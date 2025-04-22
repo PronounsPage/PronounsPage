@@ -113,7 +113,7 @@ describe.each(allLocales)('translations for $code', async ({ code, published }) 
         }
 
         const routes = await routerOptions.routes!(global.originalRoutes) as RouteRecordRaw[];
-        const paths = routes.filter((route) => route.name !== 'all').map((route) => pathToRegexp(route.path));
+        const paths = routes.filter((route) => route.name !== 'path').map((route) => pathToRegexp(route.path));
 
         for (const key of deepListKeys(translations)) {
             const translation = deepGet(translations, key);

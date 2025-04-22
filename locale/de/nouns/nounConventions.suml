@@ -1,0 +1,952 @@
+morphemes:
+    - 'article_n'
+    - 'article_g'
+    - 'article_d'
+    - 'article_a'
+    - 'indefinite_article_n'
+    - 'indefinite_article_g'
+    - 'indefinite_article_d'
+    - 'indefinite_article_a'
+    - 'adjective_weak_n'
+    - 'adjective_weak_g'
+    - 'adjective_weak_d'
+    - 'adjective_weak_a'
+    - 'adjective_mixed_n'
+    - 'adjective_mixed_g'
+    - 'adjective_mixed_d'
+    - 'adjective_mixed_a'
+    - 'adjective_strong_n'
+    - 'adjective_strong_g'
+    - 'adjective_strong_d'
+    - 'adjective_strong_a'
+examples:
+    - '{''article_n} {:noun Lehr|flucht:Lehr|partizip:Lehr t1 n singular} nimmt sich viel Zeit für Grammatik.'
+    - 'Nach Meinung {article_g} {:noun Expert|flucht:Expertise t2 g singular} ist Gemüse gesund.'
+    - 'Ich helfe {article_d} {:noun Paketbot|flucht:Paket t2 d singular} mit dem schweren Paket.'
+    - 'Der Regen hat {article_a} {:noun Kurierfahr|flucht:Kurier|partizip:Kurierfahr t1 a singular} völlig durchnässt.'
+grammarTables:
+    -
+        columnHeader:
+            -
+                name: 'Nominativ'
+                short: 'N'
+            -
+                name: 'Genitiv'
+                short: 'G'
+            -
+                name: 'Dativ'
+                short: 'D'
+            -
+                name: 'Akkusativ'
+                short: 'A'
+        sections:
+            -
+                header:
+                    name: 'Artikel'
+                variants:
+                    base: 'article'
+                    type: 'definiteness-with-case'
+            -
+                header:
+                    name: 'Adjektivdeklination'
+                variants:
+                    base: 'adjective'
+                    type: 'adjective-declension-with-case'
+declensions:
+    s4:
+        singular:
+            n: ''
+            g: 's' # or -es
+            d: '' # or -e
+            a: ''
+        plural:
+            n: 'e'
+            g: 'e'
+            d: 'en'
+            a: 'e'
+    s6:
+        singular:
+            n: ''
+            g: 's'
+            d: ''
+            a: ''
+        plural:
+            n: ''
+            g: ''
+            d: 'n'
+            a: ''
+    w1a:
+        singular:
+            n: ''
+            g: 'n'
+            d: 'n'
+            a: 'n'
+        plural:
+            n: 'n'
+            g: 'n'
+            d: 'n'
+            a: 'n'
+    w1b:
+        singular:
+            n: ''
+            g: 'en'
+            d: 'en'
+            a: 'en'
+        plural:
+            n: 'en'
+            g: 'en'
+            d: 'en'
+            a: 'en'
+    w2b:
+        singular:
+            n: ''
+            g: ''
+            d: ''
+            a: ''
+        plural:
+            n: 'en'
+            g: 'en'
+            d: 'en'
+            a: 'en'
+    wp:
+        plural:
+            n: 'en'
+            g: 'en'
+            d: 'en'
+            a: 'en'
+    x1:
+        singular:
+            n: ''
+            g: ''
+            d: ''
+            a: ''
+        plural:
+            n: 'nen'
+            g: 'nen'
+            d: 'nen'
+            a: 'nen'
+    x2:
+        singular:
+            n: ''
+            g: 's'
+            d: ''
+            a: ''
+        plural:
+            n: ''
+            g: ''
+            d: ''
+            a: ''
+    x3:
+        singular:
+            n: ''
+            g: 's'
+            d: ''
+            a: ''
+        plural:
+            n: 's'
+            g: 's'
+            d: 's'
+            a: 's'
+    x4:
+        singular:
+            n: 'e'
+            g: 'es'
+            d: 'e'
+            a: 'e'
+        plural:
+            n: 'ne'
+            g: 'ne'
+            d: 'ne'
+            a: 'nen'
+    x5:
+        singular:
+            n: ''
+            g: ''
+            d: ''
+            a: ''
+        plural:
+            n: ''
+            g: ''
+            d: ''
+            a: ''
+    x6:
+        singular:
+            n: ''
+            g: 's'
+            d: ''
+            a: ''
+        plural:
+            n: 'nen'
+            g: 'nen'
+            d: 'nen'
+            a: 'nen'
+    x7:
+        singular:
+            n: 'u'
+            g: 'us'
+            d: 'u'
+            a: 'u'
+        plural:
+            n: 'oj'
+            g: 'oj'
+            d: 'ojn'
+            a: 'oj'
+    x8:
+        singular:
+            n: ''
+            g: ''
+            d: ''
+            a: ''
+    x9:
+        singular:
+            n: ''
+            g: 's'
+            d: ''
+            a: ''
+        plural:
+            n: 'rne'
+            g: 'rne'
+            d: 'rne'
+            a: 'rnen'
+    x10:
+        singular:
+            n: 'e'
+            g: 'es'
+            d: 'e'
+            a: 'e'
+        plural:
+            n: 'ne'
+            g: 'ne'
+            d: 'ne'
+            a: 'nen'
+classes:
+    t1:
+        exampleStems:
+            default: 'Arbeit'
+            flucht: 'Arbeits'
+            partizip: 'Arbeit'
+    t2:
+        exampleStems:
+            default: 'Expert'
+            flucht: 'Expertise'
+    t3:
+        exampleStems:
+            default: 'Student'
+            flucht: 'Studiums'
+            partizip: 'Studier'
+    t4:
+        exampleStems:
+            default: 'Freund'
+            flucht: 'Freundes'
+classExample:
+    singular:
+        n: '{article_n} '
+        g: '{article_g} '
+        d: '{article_d} '
+        a: '{article_a} '
+    plural:
+        n: 'die '
+        g: 'der '
+        d: 'den '
+        a: 'die '
+groups:
+    binäre:
+        name: 'Binäre Formen'
+        conventions: ['maskulinum', 'femininum']
+        description: >
+            Es ist wichtig zu betonen, dass Genus und Geschlecht unterschiedliche Konzepte sind.
+            Maskuline Wörter sind nicht zwingend „männlich“ und feminine nicht zwingend „weiblich“.
+    normative-alternativen:
+        name: 'Normative Alternativen'
+        conventions: ['partizip-formen', 'person-formen', 'mensch-formen', 'diminuitiv']
+        description: >
+            Viele geschlechtsspezifische Substantive lassen sich durch neutrale Optionen ausdrücken,
+            die auch den normativen Regeln folgen.
+    neutrum:
+        name: 'Formen mit Neutrum'
+        conventions: ['y-formen', 'i-formen']
+        description: >
+            Während das Neutrum keine regelmäßigen Substantive für Personen bildet,
+            gibt es Vorschläge den normativen Genus mit seinen bekannten Artikeln mit neuen Endungen zu kombinieren.
+    neogenera:
+        name: 'Neogenera'
+        conventions: ['inklusivum', 'indefinitivum', 'ojum', 'nona-system']
+        description: >
+            Im Gegensatz zu den Genera, die offiziell als „grammatikalisch korrekt“ anerkannt werden,
+            sind Neogenera neu geschaffen.
+            Diese beschreiben nicht nur neue Endungen, sondern unter anderem auch neue Artikel.
+            Doch nur weil sie (noch) nicht in offiziellen Wörterbüchern stehen,
+            sind sie noch lange nicht „schlechter“ oder „falsch“!
+    inflexive:
+        name: 'Inflexive Formen'
+        conventions: ['ens-formen', 'ex-formen']
+        description: >
+            Diese Formen beschreiben neue Endungen und teilweise auch neue Artikel,
+            allerdings sind diese nur für einfache Ausdrücke gedacht,
+            sodass diese keine „vollständigen“ Neogenera bilden.
+    sonderzeichen:
+        name: 'Formen mit Sonderzeichen'
+        conventions: ['genderdoppelpunkt', 'gendergap', 'gendersternchen', 'binnen-i']
+        description: >
+            Diese Formen benutzen Sonderzeichen, die der Trennung der Bestandteile dienen
+            und vor einem Vokal als {https://de.wikipedia.org/wiki/Glottaler_Plosiv=Glottisschlag} ausgesprochen werden.
+conventions:
+    maskulinum:
+        name: 'Maskulinum'
+        normative: true
+        morphemes:
+            article_n: 'der'
+            article_g: 'des'
+            article_d: 'dem'
+            article_a: 'den'
+            indefinite_article_n: 'ein'
+            indefinite_article_g: 'eines'
+            indefinite_article_d: 'einem'
+            indefinite_article_a: 'einen'
+            adjective_weak_n: 'e'
+            adjective_weak_g: 'en'
+            adjective_weak_d: 'en'
+            adjective_weak_a: 'e'
+            adjective_mixed_n: 'er'
+            adjective_mixed_g: 'en'
+            adjective_mixed_d: 'en'
+            adjective_mixed_a: 'en'
+            adjective_strong_n: 'er'
+            adjective_strong_g: 'en'
+            adjective_strong_d: 'em'
+            adjective_strong_a: 'en'
+        templates:
+            t1:
+                suffix: 'er'
+                declension: 's6'
+            t2:
+                suffix: 'e'
+                declension: 'w1a'
+            t3:
+                suffix: ''
+                declension: 'w1b'
+            t4:
+                suffix: ''
+                declension: 's4'
+    femininum:
+        name: 'Femininum'
+        normative: true
+        morphemes:
+            article_n: 'die'
+            article_g: 'der'
+            article_d: 'der'
+            article_a: 'die'
+            indefinite_article_n: 'eine'
+            indefinite_article_g: 'einer'
+            indefinite_article_d: 'einer'
+            indefinite_article_a: 'eine'
+            adjective_weak_n: 'e'
+            adjective_weak_g: 'en'
+            adjective_weak_d: 'en'
+            adjective_weak_a: 'e'
+            adjective_mixed_n: 'e'
+            adjective_mixed_g: 'en'
+            adjective_mixed_d: 'en'
+            adjective_mixed_a: 'e'
+            adjective_strong_n: 'e'
+            adjective_strong_g: 'er'
+            adjective_strong_d: 'er'
+            adjective_strong_a: 'e'
+        templates:
+            t1:
+                suffix: 'erin'
+                declension: 'x1'
+            t2:
+                suffix: 'in'
+                declension: 'x1'
+            t3:
+                suffix: 'in'
+                declension: 'x1'
+            t4:
+                suffix: 'in'
+                declension: 'x1'
+    partizip-formen:
+        name: 'Partizip-Formen'
+        normative: true
+        description:
+            - >
+                Aus dem Partizip I (infinite Verbform) lassen sich substantivierte Adjektive bilden.
+                Da Adjektive im Singular entweder durch einen davorstehenden Artikel oder die starke Deklination
+                einem Genus zugeordnet werden und dadurch wieder geschlechtsspezifisch wahrgenommen werden,
+                bildet diese Konvention nur im Plural geschlechtsneutrale Formen.
+        morphemes: {}
+        templates:
+            t1:
+                stem: 'partizip'
+                suffix: 'end'
+                declension: 'wp'
+            t2:
+                stem: 'partizip'
+                suffix: 'end'
+                declension: 'wp'
+            t3:
+                stem: 'partizip'
+                suffix: 'end'
+                declension: 'wp'
+            t4:
+                stem: 'partizip'
+                suffix: 'end'
+                declension: 'wp'
+    person-formen:
+        name: 'Person-Formen'
+        normative: true
+        morphemes:
+            article_n: 'die'
+            article_g: 'der'
+            article_d: 'der'
+            article_a: 'die'
+            indefinite_article_n: 'eine'
+            indefinite_article_g: 'einer'
+            indefinite_article_d: 'einer'
+            indefinite_article_a: 'eine'
+            adjective_weak_n: 'e'
+            adjective_weak_g: 'en'
+            adjective_weak_d: 'en'
+            adjective_weak_a: 'e'
+            adjective_mixed_n: 'e'
+            adjective_mixed_g: 'en'
+            adjective_mixed_d: 'en'
+            adjective_mixed_a: 'e'
+            adjective_strong_n: 'e'
+            adjective_strong_g: 'er'
+            adjective_strong_d: 'er'
+            adjective_strong_a: 'e'
+        templates:
+            t1:
+                stem: 'flucht'
+                suffix: 'person'
+                declension: 'w2b'
+            t2:
+                stem: 'flucht'
+                suffix: 'person'
+                declension: 'w2b'
+            t3:
+                stem: 'flucht'
+                suffix: 'person'
+                declension: 'w2b'
+            t4:
+                stem: 'flucht'
+                suffix: 'person'
+                declension: 'w2b'
+    mensch-formen:
+        name: 'Mensch-Formen'
+        normative: true
+        morphemes:
+            article_n: 'der'
+            article_g: 'des'
+            article_d: 'dem'
+            article_a: 'den'
+            indefinite_article_n: 'ein'
+            indefinite_article_g: 'eines'
+            indefinite_article_d: 'einem'
+            indefinite_article_a: 'einen'
+            adjective_weak_n: 'e'
+            adjective_weak_g: 'en'
+            adjective_weak_d: 'en'
+            adjective_weak_a: 'e'
+            adjective_mixed_n: 'er'
+            adjective_mixed_g: 'en'
+            adjective_mixed_d: 'en'
+            adjective_mixed_a: 'en'
+            adjective_strong_n: 'er'
+            adjective_strong_g: 'en'
+            adjective_strong_d: 'em'
+            adjective_strong_a: 'en'
+        templates:
+            t1:
+                stem: 'flucht'
+                suffix: 'mensch'
+                declension: 'w1b'
+            t2:
+                stem: 'flucht'
+                suffix: 'mensch'
+                declension: 'w1b'
+            t3:
+                stem: 'flucht'
+                suffix: 'mensch'
+                declension: 'w1b'
+            t4:
+                stem: 'flucht'
+                suffix: 'mensch'
+                declension: 'w1b'
+    diminuitiv:
+        name: 'Diminuitiv'
+        normative: true
+        warning: >
+            Die Verniedlichungsform benutzt zwar das Neutrum und ist damit eine normativ neutrale Form,
+            jedoch zeichnet diese Form üblicherweise kleine und junge Nomen aus.
+            Daher solltest du vorsichtig sein und diese Substantive nur gebrauchen,
+            wenn die entsprechende Person es sich ausdrücklich wünscht.
+        morphemes:
+            article_n: 'das'
+            article_g: 'des'
+            article_d: 'dem'
+            article_a: 'das'
+            indefinite_article_n: 'ein'
+            indefinite_article_g: 'eines'
+            indefinite_article_d: 'einem'
+            indefinite_article_a: 'ein'
+            adjective_weak_n: 'e'
+            adjective_weak_g: 'en'
+            adjective_weak_d: 'en'
+            adjective_weak_a: 'e'
+            adjective_mixed_n: 'es'
+            adjective_mixed_g: 'en'
+            adjective_mixed_d: 'en'
+            adjective_mixed_a: 'es'
+            adjective_strong_n: 'es'
+            adjective_strong_g: 'en'
+            adjective_strong_d: 'em'
+            adjective_strong_a: 'es'
+        templates:
+            t1:
+                suffix: 'erchen'
+                declension: 'x2'
+            t2:
+                suffix: 'chen'
+                declension: 'x2'
+            t3:
+                suffix: 'chen'
+                declension: 'x2'
+            t4:
+                suffix: 'chen'
+                declension: 'x2'
+    y-formen:
+        name: 'Y-Formen'
+        normative: false
+        description:
+            - >
+                Bekannt als {https://www.bpb.de/shop/zeitschriften/apuz/geschlechtergerechte-sprache-2022/346085/entgendern-nach-phettberg/=Entgendern nach Phettberg}.
+            - 'Im Singular wird als Artikel das Neutrum verwendet.'
+        morphemes:
+            article_n: 'das'
+            article_g: 'des'
+            article_d: 'dem'
+            article_a: 'das'
+            indefinite_article_n: 'ein'
+            indefinite_article_g: 'eines'
+            indefinite_article_d: 'einem'
+            indefinite_article_a: 'ein'
+            adjective_weak_n: 'e'
+            adjective_weak_g: 'en'
+            adjective_weak_d: 'en'
+            adjective_weak_a: 'e'
+            adjective_mixed_n: 'es'
+            adjective_mixed_g: 'en'
+            adjective_mixed_d: 'en'
+            adjective_mixed_a: 'es'
+            adjective_strong_n: 'es'
+            adjective_strong_g: 'en'
+            adjective_strong_d: 'em'
+            adjective_strong_a: 'es'
+        templates:
+            t1:
+                suffix: 'y'
+                declension: 'x3'
+            t2:
+                suffix: 'y'
+                declension: 'x3'
+            t3:
+                suffix: 'y'
+                declension: 'x3'
+            t4:
+                suffix: 'y'
+                declension: 'x3'
+    i-formen:
+        name: 'I-Formen'
+        normative: false
+        description:
+            - >
+                Verwendet u.a. in den Romanen
+                „{https://projektwerkstatt.de/media/text/ebooks_hinter_den_laboren.pdf=Hinter den Laboren}“
+                und „{https://projektwerkstatt.de/media/text/ebooks_suizidalien.pdf=Suizidalien}“,
+                sowie bekannt in aktivistischen Kontexten.
+            - >
+                Eine Variante benutzt {https://uebers-klima-reden.de/aktivisti/=das -i Suffix als geschlechtsneutralen Pluralmarker},
+                medial ist jedoch {https://uebers-klima-reden.de/aus-aktivisti-werden-aktivistis/=das -i Suffix als Singularmarker und -is als Pluralmarker} etabliert.
+            - 'Im Singular wird als Artikel das Neutrum verwendet.'
+        morphemes:
+            article_n: 'das'
+            article_g: 'des'
+            article_d: 'dem'
+            article_a: 'das'
+            indefinite_article_n: 'ein'
+            indefinite_article_g: 'eines'
+            indefinite_article_d: 'einem'
+            indefinite_article_a: 'ein'
+            adjective_weak_n: 'e'
+            adjective_weak_g: 'en'
+            adjective_weak_d: 'en'
+            adjective_weak_a: 'e'
+            adjective_mixed_n: 'es'
+            adjective_mixed_g: 'en'
+            adjective_mixed_d: 'en'
+            adjective_mixed_a: 'es'
+            adjective_strong_n: 'es'
+            adjective_strong_g: 'en'
+            adjective_strong_d: 'em'
+            adjective_strong_a: 'es'
+        templates:
+            t1:
+                suffix: 'i'
+                declension: 'x3'
+            t2:
+                suffix: 'i'
+                declension: 'x3'
+            t3:
+                suffix: 'i'
+                declension: 'x3'
+            t4:
+                suffix: 'i'
+                declension: 'x3'
+    inklusivum:
+        name: 'Inklusivum'
+        normative: false
+        description:
+            - 'Formen vorgestellt vom {https://geschlechtsneutral.net/=Verein für geschlechtsneutrales Deutsch}.'
+            - 'Siehe auch: {/en/em=Neopronomen „en“}'
+        morphemes:
+            article_n: 'de'
+            article_g: 'ders'
+            article_d: 'derm'
+            article_a: 'de'
+            indefinite_article_n: 'ein'
+            indefinite_article_g: 'einers'
+            indefinite_article_d: 'einerm'
+            indefinite_article_a: 'ein'
+            adjective_weak_n: 'e'
+            adjective_weak_g: 'en'
+            adjective_weak_d: 'en'
+            adjective_weak_a: 'e'
+            adjective_mixed_n: 'e'
+            adjective_mixed_g: 'en'
+            adjective_mixed_d: 'en'
+            adjective_mixed_a: 'e'
+            adjective_strong_n: 'ey'
+            adjective_strong_g: 'ers'
+            adjective_strong_d: 'erm'
+            adjective_strong_a: 'ey'
+        templates:
+            t1:
+                suffix: 'er'
+                declension: 'x4'
+            t2:
+                suffix: 'er'
+                declension: 'x4'
+            t3:
+                suffix: 'e'
+                declension: 'x9'
+            t4:
+                suffix: 'er'
+                declension: 'x10'
+    indefinitivum:
+        name: 'Indefinitivum'
+        normative: false
+        description:
+            - 'Formen vorgestellt von {https://www.geschlechtsneutral.com/lit/Liminalis-2008-Sylvain-Balzer.pdf=Cabala de Sylvain und Carsten Balzer}'
+            - 'Siehe auch: {/nin=Neopronomen „nin/nim“}.'
+        morphemes:
+            article_n: 'din'
+            article_g: 'dins'
+            article_d: 'dim'
+            article_a: 'din'
+            indefinite_article_n: 'einin'
+            indefinite_article_g: 'einins'
+            indefinite_article_d: 'einim'
+            indefinite_article_a: 'einir'
+            adjective_weak_n: 'e'
+            adjective_weak_g: 'en'
+            adjective_weak_d: 'en'
+            adjective_weak_a: 'e'
+            adjective_mixed_n: 'in'
+            adjective_mixed_g: 'en'
+            adjective_mixed_d: 'en'
+            adjective_mixed_a: 'in'
+        templates:
+            t1:
+                suffix: 'ernin'
+                declension: 'x6'
+            t2:
+                suffix: 'nin'
+                declension: 'x6'
+            t3:
+                suffix: 'nin'
+                declension: 'x6'
+            t4:
+                suffix: 'nin'
+                declension: 'x6'
+    ens-formen:
+        name: 'ens-Formen'
+        normative: false
+        description:
+            - 'Formen vorgestellt von Lann Hornscheidt.'
+            - 'Siehe auch: {/ens=Neopronomen „ens“}.'
+            - '„ens“ ist dabei dem Mittelteil aus „Mensch“ entnommen.'
+        morphemes:
+            article_n: 'dens'
+            article_g: 'dens'
+            article_d: 'dens'
+            article_a: 'dens'
+            adjective_weak_n: 'e'
+            adjective_weak_g: 'e'
+            adjective_weak_d: 'e'
+            adjective_weak_a: 'e'
+        templates:
+            t1:
+                suffix: 'ens'
+                declension: 'x5'
+            t2:
+                suffix: 'ens'
+                declension: 'x5'
+            t3:
+                suffix: 'ens'
+                declension: 'x5'
+            t4:
+                suffix: 'ens'
+                declension: 'x5'
+    ex-formen:
+        name: 'ex-Formen'
+        normative: false
+        description:
+            - 'Formen vorgestellt von {https://www.lannhornscheidt.com/w_ortungen/nonbinare-w_ortungen/=Lann Hornscheidt und Lio Oppenländer}.'
+            - 'Siehe auch: {/ex=Neopronomen „ex“}.'
+            - >
+                „ex“ steht für Exit Gender und soll in Abgrenzung zu anderen Formen explizit beschreiben,
+                dass sich eine Person nicht über Gender versteht.
+        morphemes: {}
+        templates:
+            t1:
+                suffix: 'ex'
+                declension: 'x8'
+            t2:
+                suffix: 'ex'
+                declension: 'x8'
+            t3:
+                suffix: 'ex'
+                declension: 'x8'
+            t4:
+                suffix: 'ex'
+                declension: 'x8'
+    ojum:
+        name: 'Ojum'
+        normative: false
+        description:
+            - 'Formen vorgestellt von {https://www.frumble.de/blog/2021/03/26/ueberlegungen-zu-einer-genderneutralen-deutschen-grammatik=Frumble}.'
+            - 'Siehe auch: {/oj=Neopronomen „oj/ojm“}.'
+            - >
+                Die Idee ist, die theoretisch unspezifischen Formen auf -t, -ent, -ant und -or
+                im Singular nicht durchzugendern:
+                Wird das Ojum bei -er statt des generischen Maskulinums der Standard,
+                verändert sich mittelfristig voraussichtlich die Spracherwartung und ein inklusiver Artikel davor reicht,
+                um diese Formen als genderneutral zu markieren und die gewohnten Kurzformen erhalten zu können.
+                Trotzdem ist kurzfristig auch immer explizite Singular-Genderung mit -u freigestellt.
+        morphemes:
+            article_n: 'dej'
+            article_g: 'dejs'
+            article_d: 'dojm'
+            article_a: 'dojn'
+        templates:
+            t1:
+                suffix: ''
+                declension: 'x7'
+            t2:
+                suffix: ''
+                declension: 'x7'
+            t3:
+                suffix: ''
+                declension: 'x7'
+            t4:
+                suffix: ''
+                declension: 'x7'
+    nona-system:
+        name: 'NoNa-System'
+        normative: false
+        description:
+            - 'Formen vorgestellt von {https://geschlechtsneutralesdeutsch.com/=Geschlechtsneutrales Deutsch}.'
+        morphemes:
+            article_n: 'dai'
+            article_g: 'dais'
+            article_d: 'dam'
+            article_a: 'dai'
+            indefinite_article_n: 'eint'
+            indefinite_article_g: 'einter'
+            indefinite_article_d: 'eintem'
+            indefinite_article_a: 'eint'
+            adjective_weak_n: 'e'
+            adjective_weak_g: 'en'
+            adjective_weak_d: 'en'
+            adjective_weak_a: 'e'
+            adjective_mixed_n: 'e'
+            adjective_mixed_g: 'er'
+            adjective_mixed_d: 'em'
+            adjective_mixed_a: 'e'
+        templates:
+            t1:
+                suffix: 'er*in'
+                declension: 'x1'
+            t2:
+                suffix: '*in'
+                declension: 'x1'
+            t3:
+                suffix: '*in'
+                declension: 'x1'
+            t4:
+                suffix: '*in'
+                declension: 'x1'
+    genderdoppelpunkt:
+        name: 'Genderdoppelpunkt'
+        normative: false
+        morphemes:
+            article_n: 'der:die'
+            article_g: 'des:der'
+            article_d: 'dem:der'
+            article_a: 'den:die'
+            indefinite_article_n: 'ein:e'
+            indefinite_article_g: 'einer:s'
+            indefinite_article_d: 'einer:m'
+            indefinite_article_a: 'eine:n'
+            adjective_weak_n: 'e'
+            adjective_weak_g: 'en'
+            adjective_weak_d: 'en'
+            adjective_weak_a: 'e'
+            adjective_mixed_n: 'e:r'
+            adjective_mixed_g: 'en'
+            adjective_mixed_d: 'en'
+            adjective_mixed_a: 'e:n'
+            adjective_strong_n: 'e:r'
+            adjective_strong_g: 'er:n'
+            adjective_strong_d: 'er:m'
+            adjective_strong_a: 'e:n'
+        templates:
+            t1:
+                suffix: 'er:in'
+                declension: 'x1'
+            t2:
+                suffix: ':in'
+                declension: 'x1'
+            t3:
+                suffix: ':in'
+                declension: 'x1'
+            t4:
+                suffix: ':in'
+                declension: 'x1'
+    gendergap:
+        name: 'Gendergap'
+        normative: false
+        morphemes:
+            article_n: 'der_die'
+            article_g: 'des_der'
+            article_d: 'dem_der'
+            article_a: 'den_die'
+            indefinite_article_n: 'ein_e'
+            indefinite_article_g: 'einer_s'
+            indefinite_article_d: 'einer_m'
+            indefinite_article_a: 'eine_n'
+            adjective_weak_n: 'e'
+            adjective_weak_g: 'en'
+            adjective_weak_d: 'en'
+            adjective_weak_a: 'e'
+            adjective_mixed_n: 'e_r'
+            adjective_mixed_g: 'en'
+            adjective_mixed_d: 'en'
+            adjective_mixed_a: 'e_n'
+            adjective_strong_n: 'e_r'
+            adjective_strong_g: 'er_n'
+            adjective_strong_d: 'er_m'
+            adjective_strong_a: 'e_n'
+        templates:
+            t1:
+                suffix: 'er_in'
+                declension: 'x1'
+            t2:
+                suffix: '_in'
+                declension: 'x1'
+            t3:
+                suffix: '_in'
+                declension: 'x1'
+            t4:
+                suffix: '_in'
+                declension: 'x1'
+    gendersternchen:
+        name: 'Gendersternchen'
+        normative: false
+        morphemes:
+            article_n: 'der*die'
+            article_g: 'des*der'
+            article_d: 'dem*der'
+            article_a: 'den*die'
+            indefinite_article_n: 'ein*e'
+            indefinite_article_g: 'einer*s'
+            indefinite_article_d: 'einer*m'
+            indefinite_article_a: 'eine*n'
+            adjective_weak_n: 'e'
+            adjective_weak_g: 'en'
+            adjective_weak_d: 'en'
+            adjective_weak_a: 'e'
+            adjective_mixed_n: 'e*r'
+            adjective_mixed_g: 'en'
+            adjective_mixed_d: 'en'
+            adjective_mixed_a: 'e*n'
+            adjective_strong_n: 'e*r'
+            adjective_strong_g: 'er*n'
+            adjective_strong_d: 'er*m'
+            adjective_strong_a: 'e*n'
+        templates:
+            t1:
+                suffix: 'er*in'
+                declension: 'x1'
+            t2:
+                suffix: '*in'
+                declension: 'x1'
+            t3:
+                suffix: '*in'
+                declension: 'x1'
+            t4:
+                suffix: '*in'
+                declension: 'x1'
+    binnen-i:
+        name: 'Binnen-I'
+        normative: false
+        warning: >
+            Das Binnen-I bezieht sich nur auf die männliche und die weibliche Form der Wörter
+            und schließt damit (wie das generische Maskulinum) immer noch sehr viele Menschen aus der Sprache aus.
+            Deshalb ist diese Variante genauso wenig zu empfehlen wie das generische Maskulinum oder Femininum.
+        morphemes:
+            article_n: 'derDie'
+            article_g: 'desDer'
+            article_d: 'demDer'
+            article_a: 'denDie'
+            indefinite_article_n: 'einE'
+            indefinite_article_g: 'eineRs'
+            indefinite_article_d: 'eineRm'
+            indefinite_article_a: 'einEn'
+            adjective_weak_n: 'e'
+            adjective_weak_g: 'en'
+            adjective_weak_d: 'en'
+            adjective_weak_a: 'e'
+            adjective_mixed_n: 'Er'
+            adjective_mixed_g: 'en'
+            adjective_mixed_d: 'en'
+            adjective_mixed_a: 'En'
+            adjective_strong_n: 'Er'
+            adjective_strong_g: 'eRn'
+            adjective_strong_d: 'eRm'
+            adjective_strong_a: 'En'
+        templates:
+            t1:
+                suffix: 'erIn'
+                declension: 'x1'
+            t2:
+                suffix: 'In'
+                declension: 'x1'
+            t3:
+                suffix: 'In'
+                declension: 'x1'
+            t4:
+                suffix: 'In'
+                declension: 'x1'

@@ -1,29 +1,56 @@
 <script setup lang="ts">
-import type { Pronoun } from '~/src/classes.ts';
-import type { GrammarTable, PronounVariant, SectionDefinition } from '~/src/pronouns/grammarTables.ts';
+import { loadGrammarTableVariantsConverter } from '~/src/data.ts';
+import type { Example, ExampleValues } from '~/src/language/examples.ts';
+import type { GrammarTableDefinition, Variant, SectionDefinition } from '~/src/language/grammarTables.ts';
+import { toMorphemeValue } from '~/src/language/morphemes.ts';
 
 const props = defineProps<{
-    grammarTable: GrammarTable;
-    expandVariantsForSection: (sectionVariants: SectionDefinition['variants']) => PronounVariant[];
-    pronoun: Pronoun;
-    counter: number;
+    grammarTable: GrammarTableDefinition;
+    exampleValues: ExampleValues;
+    examples?: Example[];
 }>();
+
+const variantsFromBaseConverter = await loadGrammarTableVariantsConverter();
+
+const expandVariantsForSection = (sectionVariants: SectionDefinition['variants']): Variant[] => {
+    if (Array.isArray(sectionVariants)) {
+        return sectionVariants.map((sectionVariant) => {
+            const morphemeCells = sectionVariant.morphemeCells.map((morphemeCell) => {
+                if (typeof morphemeCell === 'string') {
+                    return { morpheme: morphemeCell };
+                }
+                return {
+                    ...morphemeCell,
+                    prefix: morphemeCell.prefix ? toMorphemeValue(morphemeCell.prefix) : undefined,
+                    suffix: morphemeCell.suffix ? toMorphemeValue(morphemeCell.suffix) : undefined,
+                    highlightsMorphemes: morphemeCell.highlightsMorphemes
+                        ? new Set(morphemeCell.highlightsMorphemes)
+                        : undefined,
+                };
+            });
+            return { ...sectionVariant, morphemeCells };
+        });
+    } else {
+        if (Object.hasOwn(variantsFromBaseConverter, sectionVariants.type)) {
+            return variantsFromBaseConverter[sectionVariants.type](sectionVariants);
+        }
+        throw new Error(`variant type ${sectionVariants.type} is unknown`);
+    }
+};
 
 const buildVariantsForSection = (
     sectionVariants: SectionDefinition['variants'],
-    pronoun: Pronoun,
-    counter: number,
-): PronounVariant[] => {
-    return props.expandVariantsForSection(sectionVariants).filter((variant) => {
+): Variant[] => {
+    return expandVariantsForSection(sectionVariants).filter((variant) => {
         return variant.morphemeCells.some((morphemeCell) => {
-            return pronoun.getMorpheme(morphemeCell.morpheme, counter) !== null;
+            return props.exampleValues.morphemeValues.getSpelling(morphemeCell.morpheme) !== undefined;
         });
     });
 };
 
 const sections = computed(() => {
     return props.grammarTable.sections.map((section) => {
-        const variants = buildVariantsForSection(section.variants, props.pronoun, props.counter);
+        const variants = buildVariantsForSection(section.variants);
         return { header: section.header, variants };
     }).filter((section) => {
         return section.variants.length > 0;
@@ -53,10 +80,13 @@ const rowHeaderCount = computed(() => {
                 <tr>
                     <th v-if="rowHeaderCount" :colspan="rowHeaderCount"></th>
                     <th v-for="header in grammarTable.columnHeader" :key="header.name">
-                        <Spelling class="d-none d-md-inline" :text="header.name" />
-                        <Tooltip class="d-md-none" :text="header.name">
-                            <Spelling :text="header.short" />
-                        </Tooltip>
+                        <template v-if="header.short">
+                            <Spelling class="d-none d-md-inline" :text="header.name" />
+                            <Tooltip class="d-md-none" :text="header.name">
+                                <Spelling :text="header.short" />
+                            </Tooltip>
+                        </template>
+                        <Spelling v-else :text="header.name" />
                     </th>
                 </tr>
             </thead>
@@ -68,10 +98,13 @@ const rowHeaderCount = computed(() => {
                     >
                         <th v-if="i === 0 && rowHeaderCount >= 1" :rowspan="section.variants.length">
                             <template v-if="section.header">
-                                <Spelling class="d-none d-md-inline" :text="section.header.name" />
-                                <Tooltip class="d-md-none" :text="section.header.name">
-                                    <Spelling :text="section.header.short" />
-                                </Tooltip>
+                                <template v-if="section.header.short">
+                                    <Spelling class="d-none d-md-inline" :text="section.header.name" />
+                                    <Tooltip class="d-md-none" :text="section.header.name">
+                                        <Spelling :text="section.header.short" />
+                                    </Tooltip>
+                                </template>
+                                <Spelling v-else :text="section.header.name" />>
                             </template>
                         </th>
                         <template v-if="rowHeaderCount >= 2">
@@ -94,11 +127,12 @@ const rowHeaderCount = computed(() => {
                         </template>
                         <td v-for="morphemeCell in variant.morphemeCells" :key="morphemeCell.morpheme">
                             <MorphemeWithPronunciation
-                                :pronoun="pronoun"
                                 :morpheme="morphemeCell.morpheme"
+                                :example-values
+                                :prefix="morphemeCell.prefix"
+                                :suffix="morphemeCell.suffix"
                                 :highlights-morphemes="morphemeCell.highlightsMorphemes"
-                                :prepend="morphemeCell.prepend"
-                                :counter="counter"
+                                :examples
                             />
                         </td>
                         <td

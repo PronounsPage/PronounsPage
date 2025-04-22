@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import type { Pronoun } from '~/src/classes.ts';
-import type { GrammarTable, MorphemeCell, PronounVariant, SectionDefinition } from '~/src/pronouns/grammarTables.ts';
+import { loadPronounExamples } from '~/src/data.ts';
+import type { Example } from '~/src/language/examples.ts';
+import type { GrammarTableDefinition } from '~/src/language/grammarTables.ts';
 
 const props = defineProps<{
     selectedPronoun: Pronoun;
@@ -8,47 +10,9 @@ const props = defineProps<{
     counter: number;
 }>();
 
-interface Declension {
-    name: string;
-    numerus: 'singular' | 'plural';
-    icon?: string;
-    abbreviation: string;
-}
-
 const cases = ['n', 'g', 'd', 'a'];
-const declensions: Declension[] = [
-    {
-        name: 'Singular Femininum',
-        numerus: 'singular',
-        icon: 'venus',
-        abbreviation: 'f',
-    },
-    {
-        name: 'Singular Maskulinum',
-        numerus: 'singular',
-        icon: 'mars',
-        abbreviation: 'm',
-    },
-    {
-        name: 'Singular Neutrum',
-        numerus: 'singular',
-        icon: 'neutrum',
-        abbreviation: 'n',
-    },
-    {
-        name: 'Singular neutral',
-        numerus: 'singular',
-        icon: 'neuter',
-        abbreviation: 'x',
-    },
-    {
-        name: 'Plural',
-        numerus: 'plural',
-        abbreviation: 'pl',
-    },
-];
 
-const simpleGrammarTables: GrammarTable[] = [
+const simpleGrammarTables: GrammarTableDefinition[] = [
     {
         columnHeader: [
             {
@@ -93,7 +57,7 @@ const simpleGrammarTables: GrammarTable[] = [
         ],
     },
 ];
-const comprehensiveGrammarTables: GrammarTable[] = [
+const comprehensiveGrammarTables: GrammarTableDefinition[] = [
     {
         columnHeader: [
             {
@@ -225,42 +189,17 @@ const comprehensiveGrammarTables: GrammarTable[] = [
     },
 ];
 
-const grammarTables = computed((): GrammarTable[] => {
+const grammarTables = computed((): GrammarTableDefinition[] => {
     return props.comprehensive ? comprehensiveGrammarTables : simpleGrammarTables;
 });
 
-const morphemesByCase = (morphemeBase: string): MorphemeCell[] => {
-    return cases.map((caseAbbreviation) => ({ morpheme: `${morphemeBase}_${caseAbbreviation}` }));
-};
+const exampleValues = computed(() => props.selectedPronoun.toExampleValues(props.counter));
 
-const expandVariantsForSection = (sectionVariants: SectionDefinition['variants']): PronounVariant[] => {
-    if (Array.isArray(sectionVariants)) {
-        return sectionVariants.map((sectionVariant) => {
-            const morphemeCells = sectionVariant.morphemeCells.map((morphemeCell) => {
-                if (typeof morphemeCell === 'string') {
-                    return { morpheme: morphemeCell };
-                }
-                return { ...morphemeCell, highlightsMorphemes: new Set(morphemeCell.highlightsMorphemes) };
-            });
-            return { ...sectionVariant, morphemeCells };
-        });
-    } else {
-        const morphemeBase = sectionVariants.base;
-        switch (sectionVariants.type) {
-            case 'case':
-                return [{ morphemeCells: morphemesByCase(morphemeBase) }];
-            case 'declension-with-case':
-                return declensions.map((declension) => ({
-                    name: declension.name,
-                    numerus: declension.numerus,
-                    icon: declension.icon,
-                    morphemeCells: morphemesByCase(`${morphemeBase}_${declension.abbreviation}`),
-                }));
-            default:
-                throw new Error(`variant type ${sectionVariants.type} is unknown`);
-        }
-    }
-};
+const pronounExamples = await loadPronounExamples();
+
+const examples = computed((): Example[] => {
+    return pronounExamples.map((pronounExample) => pronounExample.example(props.selectedPronoun, props.counter));
+});
 </script>
 
 <template>
@@ -269,13 +208,12 @@ const expandVariantsForSection = (sectionVariants: SectionDefinition['variants']
             <Icon v="spell-check" />
             <T>pronouns.grammarTable</T><T>quotation.colon</T>
         </h2>
-        <PronounsGrammarTable
+        <GrammarTable
             v-for="(grammarTable, t) in grammarTables"
             :key="t"
             :grammar-table="grammarTable"
-            :expand-variants-for-section="expandVariantsForSection"
-            :pronoun="selectedPronoun"
-            :counter="counter"
+            :example-values
+            :examples
         />
     </section>
 </template>

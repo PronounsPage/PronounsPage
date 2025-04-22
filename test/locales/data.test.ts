@@ -6,12 +6,14 @@ import type { NounTemplatesData, PronounGroupData, PronounExamplesData, PronounD
 import allLocales from '~/locale/locales.ts';
 import { loadSuml, loadTsv } from '~/server/loader.ts';
 import { normaliseKey } from '~/src/buildPronoun.ts';
-import { Example } from '~/src/classes.ts';
-import { availableGenders, gendersWithNumerus } from '~/src/nouns.ts';
+import { Example } from '~/src/language/examples.ts';
+import type { VariantsFromBaseConverter } from '~/src/language/grammarTables.ts';
+import { availableGenders, gendersWithNumerus, type NounConventions } from '~/src/nouns.ts';
 
 function toHaveValidMorphemes(actual: string, morphemes: string[]): SyncExpectationResult {
-    const containedMorphemes = Example.parse(actual).filter((part) => part.variable)
-        .map((part) => part.str.replace(/^'/, ''));
+    const containedMorphemes = Example.parse(actual).parts
+        .filter((part) => typeof part !== 'string' && part.type === 'morpheme')
+        .map((part) => part.morpheme);
     const unknownMorphemes = containedMorphemes.filter((morpheme) => !morphemes.includes(morpheme));
     if (unknownMorphemes.length > 0) {
         return {
@@ -154,4 +156,33 @@ describe.each(allLocales)('data files of $code', async ({ code }) => {
             }
         }
     });
+
+    if (config.nouns.conventions?.enabled) {
+        const nounConventions = await loadSuml<NounConventions>(`locale/${code}/nouns/nounConventions.suml`);
+
+        describe('nouns/nounConventions.suml', () => {
+            test('has valid variant types', async () => {
+                const grammarTableVariantsConverter = (await import(`~/locale/${code}/language/grammarTableVariantsConverter.ts`)).default as VariantsFromBaseConverter;
+
+                for (const grammarTable of nounConventions.grammarTables) {
+                    for (const section of grammarTable.sections) {
+                        if (!Array.isArray(section.variants)) {
+                            expect(Object.keys(grammarTableVariantsConverter)).toContain(section.variants.type);
+                        }
+                    }
+                }
+            });
+            test('has valid morphemes', () => {
+                for (const convention of Object.values(nounConventions.conventions)) {
+                    expect(nounConventions.morphemes)
+                        .toEqual(expect.arrayContaining(Object.keys(convention.morphemes)));
+                }
+            });
+            test('groups reference conventions by key', () => {
+                for (const group of Object.values(nounConventions.groups)) {
+                    expect(Object.keys(nounConventions.conventions)).toEqual(expect.arrayContaining(group.conventions));
+                }
+            });
+        });
+    }
 });

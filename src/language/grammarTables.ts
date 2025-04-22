@@ -1,35 +1,40 @@
+import type { MorphemeValue } from '~/src/language/morphemes.ts';
+
 export interface Header {
     name: string;
-    short: string;
+    short?: string;
 }
 
-export interface GrammarTable {
+export interface GrammarTableDefinition {
     columnHeader: Header[];
     sections: SectionDefinition[];
 }
 
 export interface SectionDefinition {
     header?: Header;
-    variants: PronounVariantDefinition[] | PronounVariantsFromDeclensionDefinition;
+    variants: VariantDefinition[] | VariantsFromBaseDefinition;
 }
 
-export interface PronounVariantDefinition {
+export interface VariantDefinition {
     name?: string;
     morphemeCells: (string | MorphemeCellDefinition)[];
 }
 
-export interface PronounVariantsFromDeclensionDefinition {
+export interface VariantsFromBaseDefinition {
     base: string;
     type: string;
 }
 
+export type VariantsFromBaseConverter = Record<string, (variantsDefinition: VariantsFromBaseDefinition) => Variant[]>;
+
 export interface MorphemeCellDefinition {
     morpheme: string;
     highlightsMorphemes?: string[];
-    prepend?: string;
+    prefix?: MorphemeValue | string;
+    suffix?: MorphemeValue | string;
 }
 
-export interface PronounVariant {
+export interface Variant {
     name?: string;
     numerus?: 'singular' | 'plural';
     icon?: string;
@@ -39,5 +44,6 @@ export interface PronounVariant {
 export interface MorphemeCell {
     morpheme: string;
     highlightsMorphemes?: Set<string>;
-    prepend?: string;
+    prefix?: MorphemeValue;
+    suffix?: MorphemeValue;
 }

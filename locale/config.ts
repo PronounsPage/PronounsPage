@@ -503,6 +503,10 @@ interface NounsConfig {
      * whether the configured locale uses noun templates in `nouns/nounTemplates.tsv`
      */
     templates: Toggable<NounTemplatesConfig>;
+    /**
+     * whether the configured locale uses noun conventions in `nouns/nounConventions.suml`
+     */
+    conventions?: { enabled: boolean };
 }
 
 interface NounTemplatesConfig {
