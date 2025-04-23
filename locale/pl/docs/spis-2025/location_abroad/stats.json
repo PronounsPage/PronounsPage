@@ -448,7 +448,7 @@
         "zamierzam przej\u015b\u0107 w przysz\u0142o\u015bci": 24.0
     },
     "transitionNameSentiment": {
-        "positive": 30.0,
+        "positive": 54.0,
         "neutral": 26.0,
         "negative": 20.0,
         "non-positive": 46.0
@@ -498,13 +498,13 @@
     "transitionSurgical": {
         "jeszcze nie wiem": 24.0,
         "nie zamierzam": 22.0,
-        "przechodz\u0119/przesz\u0142_m <u>de</u>tranzycj\u0119": 2.0,
+        "przechodz\u0119/przesz\u0142_m detranzycj\u0119": 2.0,
         "przesz\u0142_m cz\u0119\u015b\u0107 z zabieg\u00f3w, kt\u00f3re chc\u0119 przej\u015b\u0107": 4.0,
         "przesz\u0142_m ju\u017c wszystkie zabiegi, kt\u00f3re chc\u0119 przej\u015b\u0107": 14.0,
         "zamierzam przej\u015b\u0107 w przysz\u0142o\u015bci": 34.0
     },
     "transitionSurgicalSentiment": {
-        "positive": 18.0,
+        "positive": 52.0,
         "neutral": 24.0,
         "negative": 24.0,
         "non-positive": 48.0
@@ -1299,7 +1299,7 @@
                 "nie zamierzam": -13.7
             },
             "transitionNameSentiment": {
-                "positive": -17.9,
+                "positive": 6.1,
                 "neutral": 7.5,
                 "negative": -13.7,
                 "non-positive": -6.2
@@ -1342,7 +1342,7 @@
                 "nie zamierzam": -23.7
             },
             "transitionSurgicalSentiment": {
-                "positive": -20.0,
+                "positive": 14.0,
                 "neutral": 7.7,
                 "negative": -21.7,
                 "non-positive": -14.0

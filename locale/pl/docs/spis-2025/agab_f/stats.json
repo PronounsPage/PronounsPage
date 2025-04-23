@@ -470,8 +470,7 @@
         "nie chc\u0119 odpowiada\u0107": 0.6,
         "nie zamierzam": 3.0,
         "przechodz\u0119, we wszystkich obszarach \u017cycia": 22.7,
-        "przechodz\u0119/przesz\u0142_m <u>de</u>tranzycj\u0119": 1.1,
-        "przechodz\u0119/przesz\u0142_m detranzycj\u0119": 0.2,
+        "przechodz\u0119/przesz\u0142_m detranzycj\u0119": 1.3,
         "w cz\u0119\u015bci miejsc tak, w cz\u0119\u015bci nie": 61.8,
         "zamierzam zacz\u0105\u0107 w przysz\u0142o\u015bci": 5.8
     },
@@ -490,7 +489,7 @@
         "zamierzam przej\u015b\u0107 w przysz\u0142o\u015bci": 34.3
     },
     "transitionNameSentiment": {
-        "positive": 16.9,
+        "positive": 51.2,
         "neutral": 24.7,
         "negative": 23.4,
         "non-positive": 48.1
@@ -516,8 +515,7 @@
         "jeszcze nie wiem": 14.4,
         "nie chc\u0119 odpowiada\u0107": 1.8,
         "nie zamierzam": 17.8,
-        "przechodz\u0119/przesz\u0142_m <u>de</u>tranzycj\u0119": 1.0,
-        "przechodz\u0119/przesz\u0142_m detranzycj\u0119": 0.6,
+        "przechodz\u0119/przesz\u0142_m detranzycj\u0119": 1.6,
         "tak": 48.7,
         "zamierzam zacz\u0105\u0107 w przysz\u0142o\u015bci": 14.6
     },
@@ -531,8 +529,7 @@
         "jeszcze nie wiem": 27.7,
         "nie chc\u0119 odpowiada\u0107": 1.1,
         "nie zamierzam": 36.4,
-        "przechodz\u0119/przesz\u0142_m <u>de</u>tranzycj\u0119": 0.1,
-        "przechodz\u0119/przesz\u0142_m detranzycj\u0119": 0.1,
+        "przechodz\u0119/przesz\u0142_m detranzycj\u0119": 0.2,
         "przyjmuj\u0119 hormony": 11.1,
         "stosuj\u0119 microdosing": 1.9,
         "zamierzam zacz\u0105\u0107 w przysz\u0142o\u015bci": 20.7
@@ -552,7 +549,7 @@
         "zamierzam przej\u015b\u0107 w przysz\u0142o\u015bci": 39.6
     },
     "transitionSurgicalSentiment": {
-        "positive": 5.6,
+        "positive": 45.2,
         "neutral": 25.5,
         "negative": 28.9,
         "non-positive": 54.4
@@ -1333,7 +1330,7 @@
                 "jeszcze nie wiem": -1.6,
                 "nie chc\u0119 odpowiada\u0107": 0.4,
                 "nie zamierzam": -1.3,
-                "przechodz\u0119/przesz\u0142_m detranzycj\u0119": -0.2,
+                "przechodz\u0119/przesz\u0142_m detranzycj\u0119": 0.9,
                 "w cz\u0119\u015bci miejsc tak, w cz\u0119\u015bci nie": 8.5,
                 "zamierzam zacz\u0105\u0107 w przysz\u0142o\u015bci": -1.7
             },
@@ -1351,7 +1348,7 @@
                 "nie zamierzam": 0.2
             },
             "transitionNameSentiment": {
-                "positive": -32.8,
+                "positive": 1.5,
                 "neutral": -1.5,
                 "negative": 0.1,
                 "non-positive": -1.4
@@ -1371,7 +1368,7 @@
                 "jeszcze nie wiem": -0.7,
                 "nie chc\u0119 odpowiada\u0107": 0.3,
                 "nie zamierzam": 1.4,
-                "przechodz\u0119/przesz\u0142_m detranzycj\u0119": -0.3,
+                "przechodz\u0119/przesz\u0142_m detranzycj\u0119": 0.7,
                 "zamierzam zacz\u0105\u0107 w przysz\u0142o\u015bci": -1.6
             },
             "transitionPhysicalSentiment": {
@@ -1384,7 +1381,7 @@
                 "jeszcze nie wiem": -1.5,
                 "nie chc\u0119 odpowiada\u0107": 0.4,
                 "nie zamierzam": 0.2,
-                "przechodz\u0119/przesz\u0142_m detranzycj\u0119": -0.3,
+                "przechodz\u0119/przesz\u0142_m detranzycj\u0119": -0.2,
                 "stosuj\u0119 microdosing": 1.1,
                 "zamierzam zacz\u0105\u0107 w przysz\u0142o\u015bci": -1.5
             },
@@ -1400,7 +1397,7 @@
                 "nie zamierzam": -1.1
             },
             "transitionSurgicalSentiment": {
-                "positive": -40.3,
+                "positive": -0.7,
                 "neutral": 2.0,
                 "negative": -1.2,
                 "non-positive": 0.8

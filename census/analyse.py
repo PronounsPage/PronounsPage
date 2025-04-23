@@ -31,6 +31,7 @@ transition_sentiment = {
     'stosuję microdosing': 1,
     'w części miejsc tak, w części nie': 1,
     'zamierzam zacząć w przyszłości': 1,
+    'zamierzam przejść w przyszłości': 1,
     'już przeszł_m proces zmiany na opcję neutraną': 1,
     'tak': 1,
     'jestem w trakcie procesu zmiany na opcję neutraną': 1,
@@ -205,6 +206,11 @@ def analyse(group: str, df: pd.DataFrame, full_df: pd.DataFrame, echo: bool = Fa
     ensure_empty_dir(outputDir / group)
 
     df['18_'] = df['18_'].str.rstrip('.')
+    df['25_'] = df['25_'].str.replace('<u>', '').str.replace('</u>', '')
+    df['28_'] = df['28_'].str.replace('<u>', '').str.replace('</u>', '')
+    df['29_'] = df['29_'].str.replace('<u>', '').str.replace('</u>', '')
+    df['30_'] = df['30_'].str.replace('<u>', '').str.replace('</u>', '')
+
     df_plural = df[df['7_aggr_mnogie'] == 1]
     df_neuter = df[df['7_rodzaj neutralny'] == 1]
     df_transition = df[df['24_'] == 'tak']
