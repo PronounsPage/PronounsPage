@@ -104,7 +104,7 @@ const rowHeaderCount = computed(() => {
                                         <Spelling :text="section.header.short" />
                                     </Tooltip>
                                 </template>
-                                <Spelling v-else :text="section.header.name" />>
+                                <Spelling v-else :text="section.header.name" />
                             </template>
                         </th>
                         <template v-if="rowHeaderCount >= 2">
