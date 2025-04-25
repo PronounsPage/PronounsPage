@@ -20,7 +20,7 @@ export interface SectionDefinition {
 
 export interface VariantDefinition {
     name?: string;
-    morphemeCells: (string | MorphemeCellDefinition)[];
+    morphemeCells: (string | MorphemeCellDefinition | null)[];
 }
 
 export interface VariantsFromBaseDefinition {
@@ -41,7 +41,7 @@ export interface Variant {
     name?: string;
     numerus?: 'singular' | 'plural';
     icon?: string;
-    morphemeCells: MorphemeCell[];
+    morphemeCells: (MorphemeCell | null)[];
 }
 
 export interface MorphemeCell {

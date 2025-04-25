@@ -16,6 +16,9 @@ const expandVariantsForSection = (sectionVariants: SectionDefinition['variants']
     if (Array.isArray(sectionVariants)) {
         return sectionVariants.map((sectionVariant) => {
             const morphemeCells = sectionVariant.morphemeCells.map((morphemeCell) => {
+                if (morphemeCell === null) {
+                    return null;
+                }
                 if (typeof morphemeCell === 'string') {
                     return { morpheme: morphemeCell };
                 }
@@ -43,7 +46,8 @@ const buildVariantsForSection = (
 ): Variant[] => {
     return expandVariantsForSection(sectionVariants).filter((variant) => {
         return variant.morphemeCells.some((morphemeCell) => {
-            return props.exampleValues.morphemeValues.getSpelling(morphemeCell.morpheme) !== undefined;
+            return morphemeCell !== null &&
+                props.exampleValues.morphemeValues.getSpelling(morphemeCell.morpheme) !== undefined;
         });
     });
 };
@@ -125,8 +129,9 @@ const rowHeaderCount = computed(() => {
                                 </th>
                             </template>
                         </template>
-                        <td v-for="morphemeCell in variant.morphemeCells" :key="morphemeCell.morpheme">
+                        <td v-for="(morphemeCell, index) in variant.morphemeCells" :key="index">
                             <MorphemeWithPronunciation
+                                v-if="morphemeCell !== null"
                                 :morpheme="morphemeCell.morpheme"
                                 :example-values
                                 :prefix="morphemeCell.prefix"
