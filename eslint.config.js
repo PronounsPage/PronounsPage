@@ -207,6 +207,7 @@ export default withNuxt(
             'vue/prefer-use-template-ref': 'error',
             'vue/prefer-template': 'warn',
             'vue/require-macro-variable-name': 'error',
+            'vue/require-typed-ref': 'error',
             'vue/space-infix-ops': 'warn',
             'vue/space-unary-ops': 'warn',
         },

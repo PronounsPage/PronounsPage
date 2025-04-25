@@ -45,14 +45,14 @@ const message = ref('');
 const messageParams = ref({});
 const messageIcon = ref<string | null>(null);
 const error = ref('');
-const changeEmailAuthId = ref(null);
+const changeEmailAuthId = ref<string | null>(null);
 const code = ref<string | null>('');
 
 const savingUsername = ref(false);
 const savingEmail = ref(false);
 
 const showCaptcha = ref(false);
-const captchaToken = ref(null);
+const captchaToken = ref<string | null>(null);
 
 const logoutInProgress = ref(false);
 

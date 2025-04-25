@@ -14,7 +14,7 @@ definePageMeta({
 const config = useConfig();
 const dialogue = useDialogue();
 
-const queue = ref();
+const queue = ref<any | undefined>();
 const hideEmpty = ref(false);
 
 const fetch = async () => {

@@ -17,8 +17,8 @@ const { data: abuseReports } = await useFetch<any[]>('/api/admin/reports', { laz
 
 const config = useConfig();
 
-const filterAutomatic = ref();
-const filterKeyword = ref();
+const filterAutomatic = ref<boolean | undefined>();
+const filterKeyword = ref<string | undefined>();
 const filterIsHandled = ref(false);
 const filterLocale = ref(config.locale);
 

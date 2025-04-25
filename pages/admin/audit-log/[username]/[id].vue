@@ -17,7 +17,7 @@ const { data: logEntries } = await useFetch<any[]>(
 const username = route.params.username;
 const userId = route.params.id;
 
-const categoryFilter = ref(null);
+const categoryFilter = ref<string | null>(null);
 
 const visibleLogEntries = computed(() => {
     return logEntries.value.filter((logEntry) => {
