@@ -15,23 +15,24 @@ const variantsFromBaseConverter = await loadGrammarTableVariantsConverter();
 const expandVariantsForSection = (sectionVariants: SectionDefinition['variants']): Variant[] => {
     if (Array.isArray(sectionVariants)) {
         return sectionVariants.map((sectionVariant) => {
-            const morphemeCells = sectionVariant.morphemeCells.map((morphemeCell) => {
+            const cells = sectionVariant.morphemeCells.map((morphemeCell) => {
                 if (morphemeCell === null) {
-                    return null;
+                    return [];
                 }
                 if (typeof morphemeCell === 'string') {
-                    return { morpheme: morphemeCell };
+                    return [{ morpheme: morphemeCell }];
                 }
-                return {
+                const morphemeDisplayDefinitions = Array.isArray(morphemeCell) ? morphemeCell : [morphemeCell];
+                return morphemeDisplayDefinitions.map((morphemeCell) => ({
                     ...morphemeCell,
                     prefix: morphemeCell.prefix ? toMorphemeValue(morphemeCell.prefix) : undefined,
                     suffix: morphemeCell.suffix ? toMorphemeValue(morphemeCell.suffix) : undefined,
                     highlightsMorphemes: morphemeCell.highlightsMorphemes
                         ? new Set(morphemeCell.highlightsMorphemes)
                         : undefined,
-                };
+                }));
             });
-            return { ...sectionVariant, morphemeCells };
+            return { ...sectionVariant, cells };
         });
     } else {
         if (Object.hasOwn(variantsFromBaseConverter, sectionVariants.type)) {
@@ -45,9 +46,8 @@ const buildVariantsForSection = (
     sectionVariants: SectionDefinition['variants'],
 ): Variant[] => {
     return expandVariantsForSection(sectionVariants).filter((variant) => {
-        return variant.morphemeCells.some((morphemeCell) => {
-            return morphemeCell !== null &&
-                props.exampleValues.morphemeValues.getSpelling(morphemeCell.morpheme) !== undefined;
+        return variant.cells.flatMap((cell) => cell).some((morphemeDisplay) => {
+            return props.exampleValues.morphemeValues.getSpelling(morphemeDisplay.morpheme) !== undefined;
         });
     });
 };
@@ -129,20 +129,24 @@ const rowHeaderCount = computed(() => {
                                 </th>
                             </template>
                         </template>
-                        <td v-for="(morphemeCell, index) in variant.morphemeCells" :key="index">
-                            <MorphemeWithPronunciation
-                                v-if="morphemeCell !== null"
-                                :morpheme="morphemeCell.morpheme"
-                                :example-values
-                                :prefix="morphemeCell.prefix"
-                                :suffix="morphemeCell.suffix"
-                                :highlights-morphemes="morphemeCell.highlightsMorphemes"
-                                :examples
-                            />
+                        <td v-for="(cell, index) in variant.cells" :key="index">
+                            <template v-for="(morphemeDisplay, morphemeIndex) in cell" :key="morphemeIndex">
+                                <template v-if="morphemeIndex > 0">
+                                    /
+                                </template>
+                                <MorphemeWithPronunciation
+                                    :morpheme="morphemeDisplay.morpheme"
+                                    :example-values
+                                    :prefix="morphemeDisplay.prefix"
+                                    :suffix="morphemeDisplay.suffix"
+                                    :highlights-morphemes="morphemeDisplay.highlightsMorphemes"
+                                    :examples
+                                />
+                            </template>
                         </td>
                         <td
-                            v-if="grammarTable.columnHeader.length > variant.morphemeCells.length"
-                            :colspan="grammarTable.columnHeader.length - variant.morphemeCells.length"
+                            v-if="grammarTable.columnHeader.length > variant.cells.length"
+                            :colspan="grammarTable.columnHeader.length - variant.cells.length"
                         ></td>
                     </tr>
                 </template>

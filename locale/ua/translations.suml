@@ -76,7 +76,7 @@ pronouns:
     others: 'Інші форми'
     othersRaw: 'інші'
     or: 'або'
-    grammarTable: 'Таблиця'
+    grammarTable: 'Граматика'
     null:
         header:
             avoiding: 'Уникнення ґендерних форм'

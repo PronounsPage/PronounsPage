@@ -23,6 +23,69 @@ pronouns:
         - 'adjective'
         - 'possessive'
         - 'definitive'
+    grammarTables:
+        -
+            columnHeader:
+                -
+                    name: 'називний'
+                -
+                    name: 'родовий'
+                -
+                    name: 'давальний'
+                -
+                    name: 'знахідний'
+                -
+                    name: 'орудний'
+                -
+                    name: 'місцевий'
+            sections:
+                -
+                    variants:
+                        -
+                            morphemeCells:
+                                - 'nominative'
+                                -
+                                    -
+                                        morpheme: 'genitive'
+                                    -
+                                        morpheme: 'genitive_with_preposition'
+                                - 'dative'
+                                - 'accusative'
+                                -
+                                    -
+                                        morpheme: 'instrumental'
+                                    -
+                                        morpheme: 'instrumental_with_preposition'
+                                - 'prepositional'
+        -
+            columnHeader:
+                -
+                    name: 'Закінчення незворотніх дієслів'
+                -
+                    name: 'Закінчення зворотніх дієслів'
+                -
+                    name: 'Закінчення прикметників'
+                -
+                    name: 'Присвійний займенник'
+                -
+                    name: 'Означальний займенник'
+
+            sections:
+                -
+                    variants:
+                        -
+                            morphemeCells:
+                                -
+                                    morpheme: 'nonreflexive_verb_past'
+                                    prefix: '–'
+                                -
+                                    morpheme: 'reflexive_verb_past'
+                                    prefix: '–'
+                                -
+                                    morpheme: 'adjective'
+                                    prefix: '–'
+                                - 'possessive'
+                                - 'definitive'
     route: 'pronouns'
     any: 'будь-які'
     plurals: true
