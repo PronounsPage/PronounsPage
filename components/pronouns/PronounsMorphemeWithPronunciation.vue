@@ -34,6 +34,8 @@ const examples = computed((): Example[] => {
     <MorphemeWithPronunciation
         :morpheme
         :example-values="pronoun.toExampleValues(counter)"
+        :prefix="{ spelling: prepend, pronunciation: prependPr }"
+        :suffix="{ spelling: append, pronunciation: appendPr }"
         :highlights-morphemes
         :examples
     />
