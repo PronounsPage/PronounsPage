@@ -62,6 +62,9 @@ const { data: featuredPosts } = useAsyncData('featured-posts', async () => {
 
 <template>
     <Page>
+        <!-- FIXME -->
+        <AdsProviderSwitch />
+
         <OAuthError />
         <AdPlaceholder :phkey="['header', null]" />
 

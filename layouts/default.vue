@@ -2,6 +2,7 @@
 import sorter from 'avris-sorter';
 import md5 from 'js-md5';
 import { useCookie } from 'nuxt/app';
+import { useStorage } from '@vueuse/core'
 
 import useConfig from '~/composables/useConfig.ts';
 import useDark from '~/composables/useDark.ts';
@@ -86,63 +87,70 @@ const confirmAge = async (): Promise<void> => {
     localStorage.setItem('ageConfirmed', '1');
 };
 
+const provider = useStorage<string|null>('ads-provider', null);
+
+if (provider.value === null) {
+    provider.value = Math.random() < 0.5 ? 'publift' : 'geniee';
+}
+
 const adsEnabled = computed((): boolean => {
-    if (isGranted()) {
-        const adsVisible = parseInt(localStorage.getItem('adsVisible') || '0') === 1;
-        if (!adsVisible) {
-            return false;
-        }
+    if (isGranted() && provider.value === 'none') {
+        return false;
     }
 
     return !!config.ads?.enabled && import.meta.env?.APP_ENV === 'production';
 });
+
+const loadAdsForProvider = {
+    'publift': async (): Promise<void> => {
+        await loadScript(
+            'publift',
+            'https://cdn.fuseplatform.net/publift/tags/2/3329/fuse.js',
+            undefined,
+            'head',
+        );
+    },
+    'geniee': async (): Promise<void> => {
+        window.gnshbrequest = window.gnshbrequest || {cmd:[]};
+        window.gnshbrequest.cmd.push(function(){
+            window.gnshbrequest.forceInternalRequest();
+        });
+
+        await loadScript(
+            'gpt',
+            'https://securepubads.g.doubleclick.net/tag/js/gpt.js',
+            undefined,
+            'head',
+        );
+        await loadScript(
+            'geniee',
+            'https://cpt.geniee.jp/hb/v1/222988/2860/wrapper.min.js',
+            undefined,
+            'head',
+        );
+    },
+    'pushup': async (): Promise<void> => {
+        await loadScript(
+            'adpushup',
+            'https://cdn.adpushup.com/47589/adpushup.js',
+            undefined,
+            'head',
+        );
+    },
+}
+
 const loadAds = async (): Promise<void> => {
     if (!adsEnabled.value) {
         return;
     }
 
     try {
-        window.gnshbrequest = window.gnshbrequest || { cmd: [] };
-        window.gnshbrequest.cmd.push(function () {
-            window.gnshbrequest.forceInternalRequest();
-        });
-
-        const splitProbability = Math.floor(Math.random() * 100);
-        if (splitProbability < 50) {
-            const s1 = document.createElement("script");
-            s1.async = true;
-            const element =
-                document.getElementsByTagName("head")[0] ||
-                document.getElementsByTagName("body")[0];
-            s1.src = "https://cdn.fuseplatform.net/publift/tags/2/3329/fuse.js";
-            element.appendChild(s1);
-        } else {
-            (function (w, d) {
-                const s = d.createElement("script");
-                s.src = "//cdn.adpushup.com/47589/adpushup.js";
-                s.crossOrigin = "anonymous";
-                s.type = "text/javascript";
-                s.async = true;
-                (
-                    d.getElementsByTagName("head")[0] ||
-                    d.getElementsByTagName("body")[0]
-                ).appendChild(s);
-                w.adpushup = w.adpushup || { que: [] };
-            })(window, document);
+        console.log('loading', provider.value);
+        const key = provider.value as keyof typeof loadAdsForProvider;
+        if (!loadAdsForProvider.hasOwnProperty(key)) {
+            throw new Error("Invalid provider: " + key);
         }
-
-        // await loadScript(
-        //     'gpt',
-        //     'https://securepubads.g.doubleclick.net/tag/js/gpt.js',
-        //     undefined,
-        //     'head',
-        // );
-        // await loadScript(
-        //     'geniee',
-        //     'https://cpt.geniee.jp/hb/v1/222988/2860/wrapper.min.js',
-        //     undefined,
-        //     'head',
-        // );
+        await loadAdsForProvider[key]();
     } catch (error) {
         if (error instanceof LoadScriptError) {
             return;
