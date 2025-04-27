@@ -1,8 +1,16 @@
 import fs from 'node:fs/promises';
 
+import { deepKeys } from 'dot-prop';
+import Suml from 'suml';
+
+import type { Config } from '~/locale/config.ts';
+import type { Translations } from '~/locale/translations.ts';
+import { loadSuml } from '~/server/loader.ts';
 import { rootDir } from '~/server/paths.ts';
 import { DictNode, parse } from '~/server/sumlAst.ts';
 import type { Node } from '~/server/sumlAst.ts';
+import { deepGet, deepListKeys, deepSet } from '~/src/helpers.ts';
+import { listMissingTranslations } from '~/src/missingTranslations.ts';
 
 const loadDocument = async (name: string) => {
     return parse(await fs.readFile(`${rootDir}/${name}.suml`, 'utf-8'));
@@ -60,6 +68,42 @@ const merge = (source: DictNode, base: DictNode, target: DictNode) => {
     }
 };
 
+const createTranslationFiles = async (locale: string) => {
+    const baseTranslations = await loadSuml<Translations>('locale/_base/translations.suml');
+    const config = await loadSuml<Config>('locale/_base/config.suml');
+
+    const configDocument = await loadDocument('locale/_base/config');
+    const translationsDocument = await loadDocument('locale/_base/translations');
+
+    const requiredTranslationKeys = listMissingTranslations({}, baseTranslations, config);
+    for (const key of deepListKeys(baseTranslations)) {
+        if (!requiredTranslationKeys.includes(key)) {
+            remove(translationsDocument, key.split('.'));
+        }
+    }
+
+    await fs.mkdir(`${rootDir}/locale/${locale}`, { recursive: true });
+    await saveDocument(`locale/${locale}/config`, configDocument);
+    await saveDocument(`locale/${locale}/translations`, translationsDocument);
+};
+
+const remove = (node: Node, path: string[]) => {
+    if (!(node instanceof DictNode)) {
+        throw new Error('node must be DictNode');
+    }
+
+    if (path.length === 1) {
+        node.items = node.items.filter((item) => item.key !== path[0]);
+        return;
+    }
+    const childNode = node.items.find((item) => item.key === path[0])?.value;
+    if (!childNode) {
+        return;
+    }
+    remove(childNode, path.slice(1));
+    node.items = node.items.filter((item) => !(item.value instanceof DictNode) || item.value.items.length > 0);
+};
+
 const main = async () => {
     if (process.argv.length < 2) {
         console.log('Missing action.');
@@ -72,6 +116,9 @@ const main = async () => {
                 console.error('Missing locale and proposal file');
             }
             await mergeTranslationProposals(process.argv[3], process.argv[4]);
+            break;
+        case 'create':
+            await createTranslationFiles(process.argv[3]);
             break;
         default:
             console.error(`Unknown action ${process.argv[2]}`);
