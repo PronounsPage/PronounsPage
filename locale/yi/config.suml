@@ -234,5 +234,3 @@ census:
 
 redirects:
     - { from: '^/blog/neutral-language-council$', to: '/team' }
-
-api: ~

@@ -179,7 +179,7 @@ export function listMissingTranslations(
             return false;
         }
 
-        if (config.api === null && keyMatches('profile.header', 'api.example', 'api.query')) {
+        if (!config.api?.enabled && keyMatches('profile.header', 'api.example', 'api.query')) {
             return false;
         }
 

@@ -189,5 +189,3 @@ census:
 
 redirects:
     - { from: '^/diksionaryo/terminolojia', to: '/terminolojia' }
-
-api: ~

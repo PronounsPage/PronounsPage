@@ -616,5 +616,3 @@ census:
 redirects:
     - { from: '^/substantive/terminologie', to: '/terminologie' }
     - { from: '^/deklinationsmuster', to: '/substantive' }
-
-api: ~

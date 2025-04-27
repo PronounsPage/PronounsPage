@@ -458,9 +458,9 @@ const kinds: SearchKind[] = [
                 });
             }
 
-            if (config.api) {
+            if (config.api?.enabled) {
                 addDocument({
-                    url: '/api',
+                    url: `/${encodeURIComponent(config.api.route)}`,
                     title: translator.translate('api.header'),
                 });
             }

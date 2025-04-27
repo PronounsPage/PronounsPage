@@ -22,12 +22,7 @@ function getProfile(routePart: string, param: string): Endpoint {
 }
 
 definePageMeta({
-    translatedPaths: (config) => {
-        if (config.api === null) {
-            return [];
-        }
-        return ['/api'];
-    },
+    translatedPaths: (config) => translatedPathByConfigModule(config.api),
 });
 
 const { $translator: translator } = useNuxtApp();
@@ -103,7 +98,7 @@ const groups = computed((): Group[] => {
 </script>
 
 <template>
-    <Page v-if="config.api">
+    <Page v-if="config.api?.enabled">
         <h2>
             <Icon v="laptop-code" />
             <T>api.header</T>

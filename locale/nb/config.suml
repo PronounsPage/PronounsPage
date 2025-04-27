@@ -241,5 +241,3 @@ census:
 redirects:
     - { from: '^/faq', to: '/oss' }
     - { from: '^/ordbok/terminologi', to: '/terminologi' }
-
-api: ~
