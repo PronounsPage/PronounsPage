@@ -147,7 +147,7 @@ const loadAds = async (): Promise<void> => {
     try {
         console.log('loading', provider.value);
         const key = provider.value as keyof typeof loadAdsForProvider;
-        if (!loadAdsForProvider.hasOwnProperty(key)) {
+        if (!Object.hasOwn(loadAdsForProvider, key)) {
             throw new Error(`Invalid provider: ${key}`);
         }
         await loadAdsForProvider[key]();
