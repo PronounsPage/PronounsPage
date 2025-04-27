@@ -1,8 +1,8 @@
 <script setup lang="ts">
+import { useStorage } from '@vueuse/core';
 import sorter from 'avris-sorter';
 import md5 from 'js-md5';
 import { useCookie } from 'nuxt/app';
-import { useStorage } from '@vueuse/core'
 
 import useConfig from '~/composables/useConfig.ts';
 import useDark from '~/composables/useDark.ts';
@@ -87,7 +87,7 @@ const confirmAge = async (): Promise<void> => {
     localStorage.setItem('ageConfirmed', '1');
 };
 
-const provider = useStorage<string|null>('ads-provider', null);
+const provider = useStorage<string | null>('ads-provider', null);
 
 if (provider.value === null) {
     provider.value = Math.random() < 0.5 ? 'publift' : 'geniee';
@@ -102,7 +102,7 @@ const adsEnabled = computed((): boolean => {
 });
 
 const loadAdsForProvider = {
-    'publift': async (): Promise<void> => {
+    publift: async (): Promise<void> => {
         await loadScript(
             'publift',
             'https://cdn.fuseplatform.net/publift/tags/2/3329/fuse.js',
@@ -110,9 +110,9 @@ const loadAdsForProvider = {
             'head',
         );
     },
-    'geniee': async (): Promise<void> => {
-        window.gnshbrequest = window.gnshbrequest || {cmd:[]};
-        window.gnshbrequest.cmd.push(function(){
+    geniee: async (): Promise<void> => {
+        window.gnshbrequest = window.gnshbrequest || { cmd: [] };
+        window.gnshbrequest.cmd.push(function () {
             window.gnshbrequest.forceInternalRequest();
         });
 
@@ -129,7 +129,7 @@ const loadAdsForProvider = {
             'head',
         );
     },
-    'pushup': async (): Promise<void> => {
+    pushup: async (): Promise<void> => {
         await loadScript(
             'adpushup',
             'https://cdn.adpushup.com/47589/adpushup.js',
@@ -137,7 +137,7 @@ const loadAdsForProvider = {
             'head',
         );
     },
-}
+};
 
 const loadAds = async (): Promise<void> => {
     if (!adsEnabled.value) {
@@ -148,7 +148,7 @@ const loadAds = async (): Promise<void> => {
         console.log('loading', provider.value);
         const key = provider.value as keyof typeof loadAdsForProvider;
         if (!loadAdsForProvider.hasOwnProperty(key)) {
-            throw new Error("Invalid provider: " + key);
+            throw new Error(`Invalid provider: ${key}`);
         }
         await loadAdsForProvider[key]();
     } catch (error) {
