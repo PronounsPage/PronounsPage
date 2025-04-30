@@ -39,7 +39,7 @@ const config = useConfig();
             </ul>
         </template>
 
-        <Separator icon="list" />
+        <Separator icon="list" v-if="config.english.pronounGroups?.length" />
 
         <section v-for="pronounGroup in config.english.pronounGroups">
             <h3>
