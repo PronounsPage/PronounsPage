@@ -64,7 +64,7 @@ const run = async (config: Config, baseUrl: string): Promise<void> => {
     const prev = fs.existsSync(prevPath) ? JSON.parse(fs.readFileSync(prevPath, 'utf-8')) : {};
 
     const localEvents = (await import(`../locale/${config.locale}/calendar/events.ts`)).default;
-    const current = buildCalendar(localEvents, process.env.NUXT_PUBLIC_BASE_URL!).buildSummary();
+    const current = await buildCalendar(localEvents, process.env.NUXT_PUBLIC_BASE_URL!).buildSummary();
     const changedYears = new Set();
     for (const day of Object.keys(current)) {
         const year = day.substring(0, 4);
