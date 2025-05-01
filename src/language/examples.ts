@@ -21,6 +21,7 @@ interface ExamplePartNoun {
 
 export interface ExampleValues {
     morphemeValues: MorphemeValues;
+    plural?: boolean;
     nounConvention?: NounConvention;
     nounDeclensions?: Record<string, NounDeclension>;
 }

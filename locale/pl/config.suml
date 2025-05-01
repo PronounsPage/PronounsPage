@@ -103,11 +103,29 @@ pronouns:
                         -
                             morphemeCells:
                                 -
-                                    morpheme: 'verb_middle_inter'
-                                    prefix: '–'
+                                    singular:
+                                        morpheme: 'verb_middle_inter'
+                                        prefix: '–'
+                                        suffix: 'm'
+                                    plural:
+                                        morpheme: 'verb_middle_inter'
+                                        prefix: '–'
+                                        suffix:
+                                            spelling: 'śmy'
+                                            pronunciation: 'ɕmɨ'
                                 -
-                                    morpheme: 'verb_middle_inter'
-                                    prefix: '–'
+                                    singular:
+                                        morpheme: 'verb_middle_inter'
+                                        prefix: '–'
+                                        suffix:
+                                            spelling: 'ś'
+                                            pronunciation: 'ɕ'
+                                    plural:
+                                        morpheme: 'verb_middle_inter'
+                                        prefix: '–'
+                                        suffix:
+                                            spelling: 'ście'
+                                            pronunciation: 'ɕʨ̑ɛ'
                                 -
                                     morpheme: 'verb_end_about'
                                     prefix: '–'

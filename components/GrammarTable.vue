@@ -15,22 +15,29 @@ const variantsFromBaseConverter = await loadGrammarTableVariantsConverter();
 const expandVariantsForSection = (sectionVariants: SectionDefinition['variants']): Variant[] => {
     if (Array.isArray(sectionVariants)) {
         return sectionVariants.map((sectionVariant) => {
-            const cells = sectionVariant.morphemeCells.map((morphemeCell) => {
-                if (morphemeCell === null) {
+            const cells = sectionVariant.morphemeCells.map((cellDefinition) => {
+                if (cellDefinition === null) {
                     return [];
                 }
-                if (typeof morphemeCell === 'string') {
-                    return [{ morpheme: morphemeCell }];
+                if (typeof cellDefinition === 'string') {
+                    return [{ morpheme: cellDefinition }];
                 }
-                const morphemeDisplayDefinitions = Array.isArray(morphemeCell) ? morphemeCell : [morphemeCell];
-                return morphemeDisplayDefinitions.map((morphemeCell) => ({
-                    ...morphemeCell,
-                    prefix: morphemeCell.prefix ? toMorphemeValue(morphemeCell.prefix) : undefined,
-                    suffix: morphemeCell.suffix ? toMorphemeValue(morphemeCell.suffix) : undefined,
-                    highlightsMorphemes: morphemeCell.highlightsMorphemes
-                        ? new Set(morphemeCell.highlightsMorphemes)
-                        : undefined,
-                }));
+                const cellPartDefinitions = Array.isArray(cellDefinition) ? cellDefinition : [cellDefinition];
+                return cellPartDefinitions
+                    .map((cellPartDefinition) => {
+                        if ('singular' in cellPartDefinition) {
+                            return cellPartDefinition[!props.exampleValues.plural ? 'singular' : 'plural'];
+                        }
+                        return cellPartDefinition;
+                    })
+                    .map((cellPartDefinition) => ({
+                        ...cellPartDefinition,
+                        prefix: cellPartDefinition.prefix ? toMorphemeValue(cellPartDefinition.prefix) : undefined,
+                        suffix: cellPartDefinition.suffix ? toMorphemeValue(cellPartDefinition.suffix) : undefined,
+                        highlightsMorphemes: cellPartDefinition.highlightsMorphemes
+                            ? new Set(cellPartDefinition.highlightsMorphemes)
+                            : undefined,
+                    }));
             });
             return { ...sectionVariant, cells };
         });
