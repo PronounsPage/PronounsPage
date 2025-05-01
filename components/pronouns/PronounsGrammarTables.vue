@@ -12,7 +12,7 @@ const props = defineProps<{
 
 const config = useConfig();
 
-const grammarTables = computed((): GrammarTableDefinition[] => {
+const grammarTables = computed((): (GrammarTableDefinition | string)[] => {
     if (!config.pronouns.grammarTables) {
         return [];
     }
@@ -35,12 +35,19 @@ const examples = computed((): Example[] => {
             <Icon v="spell-check" />
             <T>pronouns.grammarTable</T><T>quotation.colon</T>
         </h2>
-        <GrammarTable
+        <template
             v-for="(grammarTable, t) in grammarTables"
             :key="t"
-            :grammar-table="grammarTable"
-            :example-values
-            :examples
-        />
+        >
+            <p v-if="typeof grammarTable === 'string'" class="small">
+                <LinkedText :text="grammarTable" />
+            </p>
+            <GrammarTable
+                v-else
+                :grammar-table="grammarTable"
+                :example-values
+                :examples
+            />
+        </template>
     </section>
 </template>

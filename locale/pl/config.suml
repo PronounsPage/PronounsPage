@@ -40,6 +40,80 @@ pronouns:
         - 'verb_go'
         - 'verb_o'
         - 'honorific'
+    grammarTables:
+        -
+            columnHeader:
+                -
+                    name: 'Mianownik'
+                -
+                    name: 'Dopełniacz'
+                -
+                    name: 'Celownik'
+                -
+                    name: 'Biernik'
+                -
+                    name: 'Narzędnik'
+                -
+                    name: 'Miejscownik'
+            sections:
+                -
+                    variants:
+                        -
+                            morphemeCells:
+                                - 'pronoun_n'
+                                -
+                                    -
+                                        morpheme: 'pronoun_g'
+                                    -
+                                        morpheme: 'pronoun_g_acc'
+                                    -
+                                        morpheme: 'pronoun_g_prep'
+                                -
+                                    -
+                                        morpheme: 'pronoun_d'
+                                    -
+                                        morpheme: 'pronoun_d_acc'
+                                    -
+                                        morpheme: 'pronoun_d_prep'
+                                -
+                                    -
+                                        morpheme: 'pronoun_a'
+                                    -
+                                        morpheme: 'pronoun_a_acc'
+                                    -
+                                        morpheme: 'pronoun_a_prep'
+                                - 'pronoun_i'
+                                - 'pronoun_l'
+        - >
+            Skąd w polszczyźnie tyle różnych form zaimków? Zapraszamy do lektury artykułu:
+            {/jak-dzia%C5%82aj%C4%85-zaimki=Co warto wiedzieć o używaniu (i tworzeniu) zaimków?}
+        -
+            columnHeader:
+                -
+                    name: '1 os.'
+                -
+                    name: '2 os.'
+                -
+                    name: '3 os.'
+                -
+                    name: 'Przymiotniki'
+            sections:
+                -
+                    variants:
+                        -
+                            morphemeCells:
+                                -
+                                    morpheme: 'verb_middle_inter'
+                                    prefix: '–'
+                                -
+                                    morpheme: 'verb_middle_inter'
+                                    prefix: '–'
+                                -
+                                    morpheme: 'verb_end_about'
+                                    prefix: '–'
+                                -
+                                    morpheme: 'adjective_n'
+                                    prefix: '–'
     route: 'zaimki'
     any: 'dowolne'
     plurals: true
