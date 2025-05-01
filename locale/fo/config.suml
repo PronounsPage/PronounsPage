@@ -33,7 +33,7 @@ pronouns:
                 -
                     variants:
                         -
-                            morphemeCells:
+                            cells:
                                 - 'pronoun_nominative'
                                 - 'pronoun_accusative'
                                 - 'pronoun_dative'

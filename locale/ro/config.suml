@@ -27,7 +27,7 @@ pronouns:
                 -
                     variants:
                         -
-                            morphemeCells:
+                            cells:
                                 - 'pronoun_n'
                                 - 'pronoun_dg'
                                 - 'strengthening'

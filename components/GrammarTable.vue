@@ -15,7 +15,7 @@ const variantsFromBaseConverter = await loadGrammarTableVariantsConverter();
 const expandVariantsForSection = (sectionVariants: SectionDefinition['variants']): Variant[] => {
     if (Array.isArray(sectionVariants)) {
         return sectionVariants.map((sectionVariant) => {
-            const cells = sectionVariant.morphemeCells.map((cellDefinition) => {
+            const cells = sectionVariant.cells.map((cellDefinition) => {
                 if (cellDefinition === null) {
                     return [];
                 }
@@ -53,8 +53,8 @@ const buildVariantsForSection = (
     sectionVariants: SectionDefinition['variants'],
 ): Variant[] => {
     return expandVariantsForSection(sectionVariants).filter((variant) => {
-        return variant.cells.flatMap((cell) => cell).some((morphemeDisplay) => {
-            return props.exampleValues.morphemeValues.getSpelling(morphemeDisplay.morpheme) !== undefined;
+        return variant.cells.flatMap((cell) => cell).some((cellPart) => {
+            return props.exampleValues.morphemeValues.getSpelling(cellPart.morpheme) !== undefined;
         });
     });
 };
@@ -137,16 +137,16 @@ const rowHeaderCount = computed(() => {
                             </template>
                         </template>
                         <td v-for="(cell, index) in variant.cells" :key="index">
-                            <template v-for="(morphemeDisplay, morphemeIndex) in cell" :key="morphemeIndex">
-                                <template v-if="morphemeIndex > 0">
+                            <template v-for="(cellPart, cellPartIndex) in cell" :key="cellPartIndex">
+                                <template v-if="cellPartIndex > 0">
                                     /
                                 </template>
                                 <MorphemeWithPronunciation
-                                    :morpheme="morphemeDisplay.morpheme"
+                                    :morpheme="cellPart.morpheme"
                                     :example-values
-                                    :prefix="morphemeDisplay.prefix"
-                                    :suffix="morphemeDisplay.suffix"
-                                    :highlights-morphemes="morphemeDisplay.highlightsMorphemes"
+                                    :prefix="cellPart.prefix"
+                                    :suffix="cellPart.suffix"
+                                    :highlights-morphemes="cellPart.highlightsMorphemes"
                                     :examples
                                 />
                             </template>

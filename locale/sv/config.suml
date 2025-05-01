@@ -25,7 +25,7 @@ pronouns:
                 -
                     variants:
                         -
-                            morphemeCells:
+                            cells:
                                 - 'pronoun_nominative'
                                 - 'pronoun_object'
                                 - 'possessive'

@@ -1,4 +1,4 @@
-import type { Cell, MorphemeDisplay, VariantsFromBaseConverter } from '~/src/language/grammarTables.ts';
+import type { Cell, CellPart, VariantsFromBaseConverter } from '~/src/language/grammarTables.ts';
 
 const cases = ['n', 'g', 'd', 'a'];
 
@@ -72,7 +72,7 @@ const adjectiveDeclensions: Category[] = [
 
 const morphemesByCase = (
     morphemeBase: string,
-    attributes: Pick<MorphemeDisplay, 'prefix' | 'suffix'> = {},
+    attributes: Pick<CellPart, 'prefix' | 'suffix'> = {},
 ): Cell[] => {
     return cases.map((caseAbbreviation) => [{ morpheme: `${morphemeBase}_${caseAbbreviation}`, ...attributes }]);
 };

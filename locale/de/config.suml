@@ -87,7 +87,7 @@ pronouns:
                     -
                         variants:
                             -
-                                morphemeCells:
+                                cells:
                                     - 'pronoun_n'
                                     -
                                         morpheme: 'possessive_determiner_m_n'
@@ -198,11 +198,11 @@ pronouns:
                         variants:
                             -
                                 name: 'gleicher Art'
-                                morphemeCells:
+                                cells:
                                     - 'pronoun_equal'
                             -
                                 name: 'zugehörig'
-                                morphemeCells:
+                                cells:
                                     - 'possessive_pronoun_substantivized'
                     -
                         header:
@@ -211,15 +211,15 @@ pronouns:
                         variants:
                             -
                                 name: 'wegen'
-                                morphemeCells:
+                                cells:
                                     - 'adverb_because'
                             -
                                 name: 'damals'
-                                morphemeCells:
+                                cells:
                                     - 'adverb_back_then'
                             -
                                 name: 'von'
-                                morphemeCells:
+                                cells:
                                     - 'adverb_by'
                     -
                         header:
@@ -227,7 +227,7 @@ pronouns:
                             short: 'spez. Adj.'
                         variants:
                             -
-                                morphemeCells:
+                                cells:
                                     - 'adjective_back_then'
     route: 'pronomen'
     any: 'beliebige'

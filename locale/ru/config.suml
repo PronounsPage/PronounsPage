@@ -42,7 +42,7 @@ pronouns:
                 -
                     variants:
                         -
-                            morphemeCells:
+                            cells:
                                 - 'nominative'
                                 -
                                     -
@@ -75,7 +75,7 @@ pronouns:
                 -
                     variants:
                         -
-                            morphemeCells:
+                            cells:
                                 -
                                     morpheme: 'nonreflexive_verb_past'
                                     prefix: '–'

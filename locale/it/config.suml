@@ -54,7 +54,7 @@ pronouns:
                 -
                     variants:
                         -
-                            morphemeCells:
+                            cells:
                                 - 'pronoun_n'
                                 - 'pronoun_d'
                                 - 'pronoun_a'
@@ -73,7 +73,7 @@ pronouns:
                         short: 'Accordi finali'
                     variants:
                         -
-                            morphemeCells:
+                            cells:
                                 -
                                     morpheme: 'inflection'
                                     prefix: '-'
@@ -87,7 +87,7 @@ pronouns:
                     variants:
                         -
                             name: '1a persona'
-                            morphemeCells:
+                            cells:
                                 -
                                     morpheme: 'possessive_m'
                                     prefix: 'm'
@@ -96,7 +96,7 @@ pronouns:
                                     prefix: 'm'
                         -
                             name: '2a persona'
-                            morphemeCells:
+                            cells:
                                 -
                                     morpheme: 'possessive'
                                     prefix: 't'
@@ -105,7 +105,7 @@ pronouns:
                                     prefix: 't'
                         -
                             name: '3a persona'
-                            morphemeCells:
+                            cells:
                                 -
                                     morpheme: 'possessive'
                                     prefix: 's'
@@ -119,17 +119,17 @@ pronouns:
                     variants:
                         -
                             name: 'seguito da vocale o h muta'
-                            morphemeCells:
+                            cells:
                                 - 'article_v'
                                 - 'plural_article_vs'
                         -
                             name: 'seguito da consonante normale'
-                            morphemeCells:
+                            cells:
                                 - 'article'
                                 - 'plural_article'
                         -
                             name: 'seguito da consonante speciale'
-                            morphemeCells:
+                            cells:
                                 - 'article_s'
                                 - 'plural_article_vs'
                 -
@@ -139,15 +139,15 @@ pronouns:
                     variants:
                         -
                             name: 'seguito da vocale o h muta'
-                            morphemeCells:
+                            cells:
                                 - 'indefinite_article_v'
                         -
                             name: 'seguito da consonante normale'
-                            morphemeCells:
+                            cells:
                                 - 'indefinite_article'
                         -
                             name: 'seguito da consonante speciale'
-                            morphemeCells:
+                            cells:
                                 - 'indefinite_article_s'
                 -
                     header:
@@ -156,7 +156,7 @@ pronouns:
                     variants:
                         -
                             name: '“di” seguito da vocale o h muta'
-                            morphemeCells:
+                            cells:
                                 -
                                     morpheme: 'articled_preposition_v'
                                     prefix: 'de'
@@ -165,7 +165,7 @@ pronouns:
                                     prefix: 'de'
                         -
                             name: '“di” seguito da consonante normale'
-                            morphemeCells:
+                            cells:
                                 -
                                     morpheme: 'articled_preposition'
                                     prefix: 'de'
@@ -174,7 +174,7 @@ pronouns:
                                     prefix: 'de'
                         -
                             name: '“di” seguito da consonante speciale'
-                            morphemeCells:
+                            cells:
                                 -
                                     morpheme: 'articled_preposition_s'
                                     prefix: 'de'
@@ -183,7 +183,7 @@ pronouns:
                                     prefix: 'de'
                         -
                             name: '“a” seguito da vocale o h muta'
-                            morphemeCells:
+                            cells:
                                 -
                                     morpheme: 'articled_preposition_v'
                                     prefix: 'a'
@@ -192,7 +192,7 @@ pronouns:
                                     prefix: 'a'
                         -
                             name: '“a” seguito da consonante normale'
-                            morphemeCells:
+                            cells:
                                 -
                                     morpheme: 'articled_preposition'
                                     prefix: 'a'
@@ -201,7 +201,7 @@ pronouns:
                                     prefix: 'a'
                         -
                             name: '“a” seguito da consonante speciale'
-                            morphemeCells:
+                            cells:
                                 -
                                     morpheme: 'articled_preposition_s'
                                     prefix: 'a'

@@ -20,7 +20,7 @@ export interface SectionDefinition {
 
 export interface VariantDefinition {
     name?: string;
-    morphemeCells: (string | CellPartDefinition | CellPartDefinition[] | null)[];
+    cells: CellDefinition[];
 }
 
 export interface VariantsFromBaseDefinition {
@@ -29,6 +29,8 @@ export interface VariantsFromBaseDefinition {
 }
 
 export type VariantsFromBaseConverter = Record<string, (variantsDefinition: VariantsFromBaseDefinition) => Variant[]>;
+
+type CellDefinition = string | CellPartDefinition | CellPartDefinition[] | null;
 
 type CellPartDefinition = MorphemeCellDefinition | Record<'singular' | 'plural', MorphemeCellDefinition>;
 
@@ -46,9 +48,9 @@ export interface Variant {
     cells: Cell[];
 }
 
-export type Cell = MorphemeDisplay[];
+export type Cell = CellPart[];
 
-export interface MorphemeDisplay {
+export interface CellPart {
     morpheme: string;
     highlightsMorphemes?: Set<string>;
     prefix?: MorphemeValue;

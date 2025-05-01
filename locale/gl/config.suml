@@ -39,7 +39,7 @@ pronouns:
                         name: 'Singular'
                     variants:
                         -
-                            morphemeCells:
+                            cells:
                                 - 'pronoun'
                                 - 'de_pronoun'
                                 - 'definite_article'
@@ -52,7 +52,7 @@ pronouns:
                         name: 'Plural'
                     variants:
                         -
-                            morphemeCells:
+                            cells:
                                 - 'plural_pronoun'
                                 - ~
                                 - 'plural_definite_article'

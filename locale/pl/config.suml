@@ -59,7 +59,7 @@ pronouns:
                 -
                     variants:
                         -
-                            morphemeCells:
+                            cells:
                                 - 'pronoun_n'
                                 -
                                     -
@@ -101,7 +101,7 @@ pronouns:
                 -
                     variants:
                         -
-                            morphemeCells:
+                            cells:
                                 -
                                     singular:
                                         morpheme: 'verb_middle_inter'
