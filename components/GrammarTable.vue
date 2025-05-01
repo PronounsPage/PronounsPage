@@ -1,8 +1,12 @@
 <script setup lang="ts">
 import { loadGrammarTableVariantsConverter } from '~/src/data.ts';
 import type { Example, ExampleValues } from '~/src/language/examples.ts';
-import type { GrammarTableDefinition, Variant, SectionDefinition } from '~/src/language/grammarTables.ts';
-import { toMorphemeValue } from '~/src/language/morphemes.ts';
+import {
+    type GrammarTableDefinition,
+    type Variant,
+    type SectionDefinition,
+    expandVariantsForSection,
+} from '~/src/language/grammarTables.ts';
 
 const props = defineProps<{
     grammarTable: GrammarTableDefinition;
@@ -12,51 +16,15 @@ const props = defineProps<{
 
 const variantsFromBaseConverter = await loadGrammarTableVariantsConverter();
 
-const expandVariantsForSection = (sectionVariants: SectionDefinition['variants']): Variant[] => {
-    if (Array.isArray(sectionVariants)) {
-        return sectionVariants.map((sectionVariant) => {
-            const cells = sectionVariant.cells.map((cellDefinition) => {
-                if (cellDefinition === null) {
-                    return [];
-                }
-                if (typeof cellDefinition === 'string') {
-                    return [{ morpheme: cellDefinition }];
-                }
-                const cellPartDefinitions = Array.isArray(cellDefinition) ? cellDefinition : [cellDefinition];
-                return cellPartDefinitions
-                    .map((cellPartDefinition) => {
-                        if ('singular' in cellPartDefinition) {
-                            return cellPartDefinition[!props.exampleValues.plural ? 'singular' : 'plural'];
-                        }
-                        return cellPartDefinition;
-                    })
-                    .map((cellPartDefinition) => ({
-                        ...cellPartDefinition,
-                        prefix: cellPartDefinition.prefix ? toMorphemeValue(cellPartDefinition.prefix) : undefined,
-                        suffix: cellPartDefinition.suffix ? toMorphemeValue(cellPartDefinition.suffix) : undefined,
-                        highlightsMorphemes: cellPartDefinition.highlightsMorphemes
-                            ? new Set(cellPartDefinition.highlightsMorphemes)
-                            : undefined,
-                    }));
-            });
-            return { ...sectionVariant, cells };
-        });
-    } else {
-        if (Object.hasOwn(variantsFromBaseConverter, sectionVariants.type)) {
-            return variantsFromBaseConverter[sectionVariants.type](sectionVariants);
-        }
-        throw new Error(`variant type ${sectionVariants.type} is unknown`);
-    }
-};
-
 const buildVariantsForSection = (
     sectionVariants: SectionDefinition['variants'],
 ): Variant[] => {
-    return expandVariantsForSection(sectionVariants).filter((variant) => {
-        return variant.cells.flatMap((cell) => cell).some((cellPart) => {
-            return props.exampleValues.morphemeValues.getSpelling(cellPart.morpheme) !== undefined;
+    return expandVariantsForSection(sectionVariants, variantsFromBaseConverter, props.exampleValues)
+        .filter((variant) => {
+            return variant.cells.flatMap((cell) => cell).some((cellPart) => {
+                return props.exampleValues.morphemeValues.getSpelling(cellPart.morpheme) !== undefined;
+            });
         });
-    });
 };
 
 const sections = computed(() => {

@@ -23,9 +23,9 @@ export const loadTranslations = async (locale?: string): Promise<Translations> =
     return (await import(`~/locale/${locale ?? getLocale()}/translations.suml`)).default;
 };
 
-export const loadGrammarTableVariantsConverter = async () => {
+export const loadGrammarTableVariantsConverter = async (locale?: string) => {
     try {
-        return (await import(`~/locale/${getLocale()}/language/grammarTableVariantsConverter.ts`)).default as
+        return (await import(`~/locale/${locale ?? getLocale()}/language/grammarTableVariantsConverter.ts`)).default as
             VariantsFromBaseConverter;
     } catch (error) {
         return {};
