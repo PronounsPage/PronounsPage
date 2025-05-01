@@ -44,7 +44,7 @@ home:
             „{/oni=dzwonili} z gazowni”,
             „będę robić”, itp.
             Tutaj idziemy po prostu o krok dalej.
-    pronouns: 'Propozycje form'
+    pronouns: 'Inne propozycje form'
     generator:
         header: 'Generator form'
         description: >

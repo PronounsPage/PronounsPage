@@ -12,8 +12,12 @@ const config = useConfig();
 
 <template>
     <Page v-if="config.pronouns.enabled">
+        <Suggested />
         <section>
-            <Suggested />
+            <h2>
+                <Icon v="tags" />
+                <T>home.pronouns</T>
+            </h2>
 
             <div
                 v-if="config.pronouns.sentence && config.pronouns.sentence.examples"
