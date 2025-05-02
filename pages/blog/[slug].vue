@@ -1,12 +1,9 @@
 <script setup lang="ts">
-import Columnist from 'avris-columnist';
+import { parseMarkdown } from '@nuxtjs/mdc/runtime';
 import { useNuxtApp, useRoute } from 'nuxt/app';
-import { computed, ref } from 'vue';
 
 import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
-import parseMarkdown from '~/src/parseMarkdown.ts';
-import type { MarkdownInfo } from '~/src/parseMarkdown.ts';
 
 definePageMeta({
     translatedPaths: (config) => {
@@ -32,13 +29,15 @@ const config = useConfig();
 const route = useRoute();
 const slug = (route.params.slug ?? route.meta.slug) as string;
 
-const blogEntry = ref<MarkdownInfo>({ title: null, img: null, intro: null, content: null });
+const { data: ast } = useAsyncData(`blog/${slug}`, async () => {
+    const markdown = (await import(`~/locale/${config.locale}/blog/${slug}.md?raw`)).default;
+    return await parseMarkdown(markdown);
+});
 
-const title = computed(() => blogEntry.value.title);
+const title = computed(() => ast.value?.data.title ?? null);
 
-const banner = computed(() => blogEntry.value.img);
-const description = computed(() => blogEntry.value.intro);
-const content = computed(() => blogEntry.value.content);
+const banner = computed(() => null); // TODO
+const description = computed(() => ast.value?.data.description ?? null);
 
 useSimpleHead({
     title,
@@ -48,15 +47,8 @@ useSimpleHead({
 
 const post = useTemplateRef<HTMLDivElement>('post');
 
-try {
-    const markdown = (await import(`~/locale/${config.locale}/blog/${slug}.md`)).default;
-    blogEntry.value = await parseMarkdown(markdown, translator);
-} catch (error) {
-    // import failed
-}
-
 onMounted(async () => {
-    if (!content.value) {
+    /* if (!content.value) {
         return;
     }
     if (content.value.includes('twitter-tweet')) {
@@ -74,13 +66,13 @@ onMounted(async () => {
     for (const wall of post.value?.querySelectorAll('.columnist-wall') ?? []) {
         const columnist = new Columnist(wall);
         columnist.start();
-    }
+    } */
 });
 </script>
 
 <template>
     <Page>
-        <NotFound v-if="!content" />
+        <NotFound v-if="!ast" />
         <div v-else ref="post" class="blog-post">
             <p v-if="!config.links.split">
                 <nuxt-link v-if="config.links.blog" :to="{ name: 'blog' }">
@@ -91,7 +83,7 @@ onMounted(async () => {
 
             <AdPlaceholder :phkey="['content-0', 'content-mobile-0']" />
 
-            <Spelling :text="content" />
+            <MDCRenderer :body="ast.body" :data="ast.data" />
 
             <AdPlaceholder :phkey="['content-1', 'content-mobile-1']" />
 
