@@ -1,32 +1,7 @@
 import { fetchJson } from './fetchJson.ts';
 import type { Translator } from './translator.ts';
 
-let census_groups: Record<string, string> = {};
-let census_comparisons: Record<string, string> = {};
-
 const replaceQuoteEntity = (string: string): string => string.replace(/&quot;/g, '"');
-
-const mainPlusDetails = (dict: Record<string, string>, wide: boolean) => (_: string, keys: string, content: string) => {
-    let selectedDict: Record<string, string> = {};
-    if (keys === undefined) {
-        selectedDict = dict;
-    } else {
-        for (const key of keys.substring(1).split(',')) {
-            selectedDict[key] = dict[key];
-        }
-    }
-
-    return `
-        <div class="${wide ? 'wide-escape' : ''}">
-            ${content.replace(/%group%/g, 'general').replace(/<iframe class="graph" /g, '<iframe class="graph border" ')}${
-                Object.keys(selectedDict).map((group) => `
-                <details class="border mb-3">
-                    <summary class="bg-light px-2 py-1" onclick="this.parentElement.querySelector('iframe.graph').contentDocument.location.reload()">${selectedDict[group]}</summary>
-                    <div class="border-top p-md-3 bg-white">${content.replace(/%group%/g, group)}</div>
-                </details>`)
-                    .join('\n')
-            }</div>`;
-};
 
 async function replaceAsync(str: string, regex: RegExp, asyncFn: (...args: string[]) => Promise<string>): Promise<string> {
     const promises = [...str.matchAll(regex)].map((match) => asyncFn(...match));
@@ -84,17 +59,6 @@ export default async function parseMarkdown(markdown: string, translator: Transl
             .replace(/{favicon=(.+?)}/g, '<img src="https://$1" alt="Favicon" style="width: 1em; height: 1em;">')
             .replace(/<p>{embed=\/\/(.+?)=(.+?)}<\/p>/g, '<div style="position: relative;height: 0;padding-bottom: 56.25%;"><iframe src="https://$1" title="$2" allowfullscreen sandbox="allow-same-origin allow-scripts allow-popups" style="position: absolute;top: 0; left: 0;width: 100%;height: 100%;border:0;"></iframe></div>')
             .replace(/<p>{graph=([^}]+)}<\/p>/g, '<iframe class="graph" src="$1.html" loading="lazy"></iframe>')
-
-            .replace(/<p>{set_census_groups=(.+?)}<\/p>/gms, (_, value) => {
-                census_groups = JSON.parse(replaceQuoteEntity(value));
-                return '';
-            })
-            .replace(/<p>{set_census_comparisons=(.+?)}<\/p>/gms, (_, value) => {
-                census_comparisons = JSON.parse(replaceQuoteEntity(value));
-                return '';
-            })
-            .replace(/<p>{census_groups(:.+?)?}<\/p>(.+?)<p>{\/census_groups}<\/p>/gms, mainPlusDetails(census_groups, false))
-            .replace(/<p>{census_comparisons(:.+?)?}<\/p>(.+?)<p>{\/census_comparisons}<\/p>/gms, mainPlusDetails(census_comparisons, true))
             .replace(/<h1 id="🏳️🌈-/g, '<h1 id="') // license header
             .replace(/ id=""/g, '')
             .replace(/<p>{wide_table}<\/p>/g, '<div class="table-wide table-responsive my-5 headers-nowrap">')
