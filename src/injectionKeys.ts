@@ -10,4 +10,6 @@ export const changeSourceInjectionKey = Symbol() as InjectionKey<{
     edit: (source: Source) => void;
 }>;
 
+export const blogCensusGroupInjectionKey = Symbol() as InjectionKey<string>;
+
 export const adminStorageRefreshInjectionKey = Symbol() as InjectionKey<() => Promise<void>>;

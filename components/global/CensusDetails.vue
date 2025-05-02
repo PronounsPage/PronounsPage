@@ -21,7 +21,9 @@ const visibleGroups = computed(() => {
                 {{ description }}
             </summary>
             <div class="border-top p-md-3 bg-white">
-                <MDCSlot unwrap="p" />
+                <CensusGroup :group>
+                    <MDCSlot unwrap="p" />
+                </CensusGroup>
             </div>
         </details>
     </div>

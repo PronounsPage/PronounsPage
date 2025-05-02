@@ -1,13 +1,6 @@
-import { fetchJson } from './fetchJson.ts';
 import type { Translator } from './translator.ts';
 
 const replaceQuoteEntity = (string: string): string => string.replace(/&quot;/g, '"');
-
-async function replaceAsync(str: string, regex: RegExp, asyncFn: (...args: string[]) => Promise<string>): Promise<string> {
-    const promises = [...str.matchAll(regex)].map((match) => asyncFn(...match));
-    const data = await Promise.all(promises);
-    return str.replace(regex, () => data.shift()!);
-}
 
 const generateGallery = (_: string, itemsString: string) => {
     const items: Record<string, string> = JSON.parse(`{${replaceQuoteEntity(itemsString).replace(/,\s*$/, '')}}`);
@@ -39,8 +32,8 @@ export interface MarkdownInfo {
     content: string | null;
 }
 
-export default async function parseMarkdown(markdown: string, translator: Translator): Promise<MarkdownInfo> {
-    let content = `<div>${
+export default async function parseMarkdown(markdown: string, _translator: Translator): Promise<MarkdownInfo> {
+    const content = `<div>${
         markdown
             .replace(/align="([^"]+)"/g, 'style="text-align:$1"')
             .replace(/<a (href="http[^>]+)>/g, (_match, attributes) => {
@@ -68,21 +61,6 @@ export default async function parseMarkdown(markdown: string, translator: Transl
                 return `<span class="spoiler">${spoilerString}</span>`;
             })
     }</div>`;
-
-    content = await replaceAsync(content, /{json=([^=}]+)=([^=}]+)}/g, async (_, filename, key) => {
-        try {
-            return await fetchJson(translator.config.locale, filename, key);
-        } catch (error) {
-            return `<span class="badge bg-danger text-white">${error}</span>`;
-        }
-    });
-
-    content = content.replace(/{optional}(.+?){\/optional}/gms, (_, content) => {
-        if (content.includes('badge bg-danger')) {
-            return '';
-        }
-        return content;
-    });
 
     const titleMatch = content.match('<h1[^>]*>(.+?)</h1>');
     const title = titleMatch ? replaceQuoteEntity(titleMatch[1]) : null;

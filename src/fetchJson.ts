@@ -21,7 +21,7 @@ export const fetchJson = async (locale: string, filename: string, key: string) =
         part = part.replace(/&#39;/g, '\'').replace(/£/g, '.');
         c = c[part];
         if (c === undefined) {
-            throw `item "${part}" is undefined (file ${filename})`;
+            throw `item "${key}" is undefined at "${part}" in file ${filename}`;
         }
     }
     if (typeof c === 'number') {
