@@ -83,7 +83,7 @@ onMounted(async () => {
 
             <AdPlaceholder :phkey="['content-0', 'content-mobile-0']" />
 
-            <MDCRenderer :body="ast.body" :data="ast.data" />
+            <MDCRenderer :body="ast.body" :data="{ ...ast.data, toc: ast.toc }" />
 
             <AdPlaceholder :phkey="['content-1', 'content-mobile-1']" />
 

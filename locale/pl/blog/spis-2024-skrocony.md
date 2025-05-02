@@ -9,7 +9,7 @@ w tym roku postanowiłośmy przygotować także skróconą wersję prezentując�
 Po szczegółowe omówienie całości, wraz z wykresami porównującymi poszczególne podgrupy i zmiany na przestrzeni lat,
 zapraszamy [**tutaj**](/blog/spis-2024).
 
-{table_of_contents}
+::table-of-contents{:toc='toc'}
 
 ---
 

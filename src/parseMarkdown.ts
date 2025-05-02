@@ -34,49 +34,6 @@ async function replaceAsync(str: string, regex: RegExp, asyncFn: (...args: strin
     return str.replace(regex, () => data.shift()!);
 }
 
-const generateToC = (content: string, translator: Translator) => (_: string) => {
-    const tags = [];
-    let curentLevel = 2;
-    let needsClosing = false;
-    for (const [, levelString, id, title] of content.matchAll(/<h([2-6]) id="([^"]+)">([^<]+)<\/h\1>/g)) {
-        const level = parseInt(levelString);
-        while (level < curentLevel) {
-            tags.push('</li>');
-            tags.push('</ul>');
-            curentLevel--;
-        }
-        while (level > curentLevel) {
-            tags.push('<ul>');
-            curentLevel++;
-            needsClosing = false;
-        }
-        if (needsClosing) {
-            tags.push('</li>');
-        }
-        tags.push('<li>');
-        tags.push(`<a href="#${id}">`);
-        tags.push(title);
-        tags.push('</a>');
-        needsClosing = true;
-    }
-    while (curentLevel < 2) {
-        tags.push('</li>');
-        tags.push('</ul>');
-        curentLevel--;
-        needsClosing = false;
-    }
-    if (needsClosing) {
-        tags.push('</li>');
-    }
-
-    return `
-        <div class="alert alert-light border">
-            <h2 class="h4"><span class="fal fa-list"></span> ${translator.translate('links.blogTOC')}</h2>
-            <ul class="mb-0">${tags.join('')}</ul>
-        </div>
-    `;
-};
-
 const generateGallery = (_: string, itemsString: string) => {
     const items: Record<string, string> = JSON.parse(`{${replaceQuoteEntity(itemsString).replace(/,\s*$/, '')}}`);
 
@@ -155,8 +112,6 @@ export default async function parseMarkdown(markdown: string, translator: Transl
             return `<span class="badge bg-danger text-white">${error}</span>`;
         }
     });
-
-    content = content.replace(/<p>{table_of_contents}<\/p>/g, generateToC(content, translator));
 
     content = content.replace(/{optional}(.+?){\/optional}/gms, (_, content) => {
         if (content.includes('badge bg-danger')) {
