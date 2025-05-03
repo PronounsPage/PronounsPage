@@ -130,7 +130,7 @@ const impersonate = async (email: string) => {
                     ]"
                 />
                 <AdminDashboardCard
-                    v-show="!filterAttention && $isGranted('')"
+                    v-show="!filterAttention && $isGranted('panel')"
                     icon="user-cog"
                     link="/admin/moderation"
                     header="Moderation rules"
@@ -154,7 +154,7 @@ const impersonate = async (email: string) => {
                     ]"
                 />
                 <AdminDashboardCard
-                    v-show="!filterAttention && $isGranted('')"
+                    v-show="!filterAttention && $isGranted('panel')"
                     icon="bell"
                     header="Email notifications"
                 >
@@ -171,7 +171,7 @@ const impersonate = async (email: string) => {
                     </span>
                 </AdminDashboardCard>
                 <AdminDashboardCard
-                    v-show="!filterAttention && $isGranted('')"
+                    v-show="!filterAttention"
                     v-if="$isGranted('users') || $isGranted('community')"
                     icon="user-secret"
                     header="@example"
@@ -181,19 +181,19 @@ const impersonate = async (email: string) => {
                     </button>
                 </AdminDashboardCard>
                 <AdminDashboardCard
-                    v-show="!filterAttention && $isGranted('')"
+                    v-show="!filterAttention && $isGranted('panel')"
                     icon="b:discord"
                     link="https://team-discord.pronouns.page"
                     header="Team Discord"
                 />
                 <AdminDashboardCard
-                    v-show="!filterAttention && $isGranted('')"
+                    v-show="!filterAttention && $isGranted('panel')"
                     icon="palette"
                     link="/design"
                     header="Design guidelines"
                 />
                 <AdminDashboardCard
-                    v-show="!filterAttention && ($isGranted('') || $isGranted('external'))"
+                    v-show="!filterAttention && ($isGranted('panel') || $isGranted('external'))"
                     icon="file-spreadsheet"
                     link="/admin/timesheets"
                     header="Volunteering timesheets"

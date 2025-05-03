@@ -3,9 +3,10 @@ import type { H3Event } from 'h3';
 import { getLocale } from '~/server/data.ts';
 import jwt from '~/server/jwt.ts';
 import { isGrantedForUser } from '~/src/helpers.ts';
+import type { PermissionArea } from '~/src/helpers.ts';
 import type { User } from '~/src/user.ts';
 
-export type IsGrantedFn = (area?: string, locale?: string) => boolean;
+export type IsGrantedFn = (area?: PermissionArea, locale?: string) => boolean;
 
 export default async (event: H3Event) => {
     let rawUser = undefined;
@@ -22,7 +23,7 @@ export default async (event: H3Event) => {
 
     const user = rawUser?.authenticated ? rawUser : null;
     const requestedLocale = getLocale(event);
-    const isGranted = (area: string = '', locale = requestedLocale): boolean => {
+    const isGranted = (area: PermissionArea = '', locale = requestedLocale): boolean => {
         return !!user && isGrantedForUser(user, locale, area);
     };
     return { rawUser, user, isGranted };

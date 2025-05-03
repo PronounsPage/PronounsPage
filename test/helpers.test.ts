@@ -9,6 +9,8 @@ import {
     isGrantedForUser,
 } from '../src/helpers.ts';
 
+import type { PermissionArea } from '~/src/helpers.ts';
+
 const controlSymbols = [
     {
         description: 'slashes',
@@ -150,7 +152,7 @@ class GrantTest {
     constructor(
         public readonly givenRoles: string,
         public readonly requestedLocale: string,
-        public readonly requestedArea: string,
+        public readonly requestedArea: PermissionArea,
         public readonly granted: boolean,
     ) {}
 }

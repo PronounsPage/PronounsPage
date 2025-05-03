@@ -7,7 +7,7 @@
                 </option>
             </select>
             <select v-model="s.val.area" class="form-control">
-                <option v-for="a in allAreas" :value="a">
+                <option v-for="a in PERMISSION_AREAS" :value="a">
                     {{ a }}
                 </option>
             </select>
@@ -27,6 +27,8 @@
 import useConfig from '../composables/useConfig.ts';
 import useDialogue from '../composables/useDialogue.ts';
 import allLocalesRaw from '../locale/locales.ts';
+
+import { PERMISSION_AREAS } from '~/src/helpers.js';
 
 const allLocales = ['*'];
 for (const { code } of allLocalesRaw) {
@@ -53,25 +55,7 @@ export default {
                 return { locale, area };
             }),
             allLocales,
-            allAreas: [
-                '*',
-                'basic',
-                'panel',
-                'users',
-                'sources',
-                'nouns',
-                'terms',
-                'inclusive',
-                'census',
-                'names',
-                'translations',
-                'code',
-                'org',
-                'impersonate',
-                'community',
-                'blog',
-                'external',
-            ],
+            PERMISSION_AREAS,
         };
     },
     methods: {
