@@ -602,10 +602,11 @@ Następny Niebinarny Spis Powszechny odbędzie się **w lutym 2025**.
 
 Jeśli cytujesz gdzieś nasz raport, prosimy [skontaktuj się z nami](/kontakt) i daj znać, gdzie i jak 😉
 
-{details=Jak cytować?}
+::prose-details
+Jak cytować?
 
+#content
 - **MLA**: Misiek, Szymon, Andrea Vos i Anna Tess Gołębiowska-Kmieciak. 2024. „Niebinarny Spis Powszechny 2024 – skrócony raport.” _Zaimki.pl_. Kolektyw „Rada Języka Neutralnego.” \[publikacja internetowa] https://zaimki.pl/blog/spis-2024
 - **APA**: Misiek. Szymon, Andrea Vos i Anna Tess Gołębiowska-Kmieciak (2024) „Niebinarny Spis Powszechny 2024 – skrócony raport.” _Zaimki.pl_. Kolektyw „Rada Języka Neutralnego.” https://zaimki.pl/blog/spis-2024
 - **Chicago**: Misiek, Szymon, Andrea Vos i Anna Tess Gołębiowska-Kmieciak. „Niebinarny Spis Powszechny 2024 – skrócony raport.” _Zaimki.pl_, Kolektyw „Rada Języka Neutralnego”, 2024, https://zaimki.pl/blog/spis-2024
-
-{/details}
+::

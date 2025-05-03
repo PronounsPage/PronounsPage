@@ -39,7 +39,6 @@ export default async function parseMarkdown(markdown: string, _translator: Trans
             .replace(/<a (href="http[^>]+)>/g, (_match, attributes) => {
                 return `<a ${attributes.includes('target=') ? '' : 'target="_blank" '}${attributes.includes('rel=') ? '' : 'rel="noopener" '}${attributes}>`;
             })
-            .replace(/<p>{details=(.+?)}<\/p>(.+?)<p>{\/details}<\/p>/gms, '<details class="border mb-3"><summary class="bg-light p-3">$1</summary><div class="border-top p-3 bg-white">$2</div></details>')
             .replace(/<p><img (.*?)><\/p>/g, (_, attrs) => {
                 let classNames = 'border';
                 const m = attrs.match(/alt="\{(.*)\}/);
