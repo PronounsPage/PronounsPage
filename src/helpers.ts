@@ -253,20 +253,32 @@ export const randomNumber = (min: number, max: number): number => Math.floor(ran
 
 const RESTRICTED_AREAS = ['code', 'org', 'impersonate', 'community'];
 
-export const isGrantedForUser = (user: Pick<User, 'roles'>, locale: string | null, area: string = ''): boolean => {
-    if (area === '*') {
+export const isGrantedForUser = (user: Pick<User, 'roles'>, requestedLocale: string | null, requestedArea: string = ''): boolean => {
+    if (requestedArea === '*') {
+        // only super-admin
         return user.roles.split('|').includes('*');
     }
 
     for (const permission of user.roles.split('|')) {
-        if (permission === '*' && !RESTRICTED_AREAS.includes(area)) {
+        if (permission === '*' && !RESTRICTED_AREAS.includes(requestedArea)) {
             return true;
         }
-        const [permissionLocale, permissionArea] = permission.split('-');
-        if ((permissionLocale === '*' || permissionLocale === locale || locale === null) &&
-            (permissionArea === '*' && !RESTRICTED_AREAS.includes(area) ||
-                permissionArea === area || area === '' || area === 'panel' && permissionArea !== 'users')
-        ) {
+
+        const [givenLocale, givenArea] = permission.split('-');
+
+        if (!(givenLocale === '*' || givenLocale === requestedLocale || requestedLocale === null)) {
+            continue;
+        }
+
+        if (givenArea === 'external' && requestedArea !== 'external') {
+            continue;
+        }
+
+        if (givenArea === '*' && !RESTRICTED_AREAS.includes(requestedArea)) {
+            return true;
+        }
+
+        if (givenArea === requestedArea || requestedArea === '' || requestedArea === 'panel') {
             return true;
         }
     }

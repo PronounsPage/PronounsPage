@@ -472,7 +472,7 @@ router.post('/admin/set-notification-frequency', handleErrorAsync(async (req, re
 }));
 
 router.get('/admin/timesheet', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted('panel')) {
+    if (!req.isGranted('panel') && !req.isGranted('external')) {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
@@ -482,7 +482,7 @@ router.get('/admin/timesheet', handleErrorAsync(async (req, res) => {
 }));
 
 router.post('/admin/timesheet', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted('panel')) {
+    if (!req.isGranted('panel') && !req.isGranted('external')) {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
