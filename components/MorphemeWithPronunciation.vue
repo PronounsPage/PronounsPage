@@ -1,67 +1,49 @@
 <script setup lang="ts">
-import type { Pronoun, Example } from '~/src/classes.ts';
-import { loadPronounExamples } from '~/src/data.ts';
+import type { Example, ExampleValues } from '~/src/language/examples.ts';
+import type { MorphemeValue } from '~/src/language/morphemes.ts';
 
 const props = withDefaults(defineProps<{
-    pronoun: Pronoun;
     morpheme: string;
-    counter?: number;
-    prepend?: string;
-    prependPr?: string;
-    append?: string;
-    appendPr?: string;
+    exampleValues: ExampleValues;
+    prefix?: MorphemeValue;
+    suffix?: MorphemeValue;
     highlightsMorphemes?: Set<string>;
+    examples?: Example[];
 }>(), {
-    counter: 0,
-    prepend: '',
-    prependPr: '',
-    append: '',
-    appendPr: '',
     highlightsMorphemes: (props) => {
-        if (props.morpheme.startsWith('\'')) {
-            return new Set([props.morpheme.substring(1)]);
-        }
         return new Set([props.morpheme]);
     },
 });
 
-const examples = await loadPronounExamples();
-
-const visibleExamples = computed((): Example[] => {
-    return examples.filter((example) => {
-        return example.requiredMorphemesPresent(props.pronoun, props.counter) &&
-            [...props.highlightsMorphemes.values()].some((morpheme) => example.hasMorpheme(morpheme));
-    });
+const spelling = computed(() => {
+    const spelling = props.exampleValues.morphemeValues.getSpelling(props.morpheme);
+    return (props.prefix?.spelling ?? '') + spelling + (props.suffix?.spelling ?? '');
 });
 
-const pronunciation = computed((): string | null => {
-    const pronunciation = props.pronoun.getPronunciation(props.morpheme, props.counter);
-    if (!props.pronoun.pronounceable || !pronunciation || pronunciation.startsWith('=')) {
-        return null;
+const pronunciation = computed(() => {
+    const pronunciation = props.exampleValues.morphemeValues.getPronunciation(props.morpheme);
+    if (!pronunciation || pronunciation.startsWith('=')) {
+        return undefined;
     }
-    return `/${props.prependPr}${props.pronoun.getPronunciation(props.morpheme, props.counter)}${props.appendPr}/`;
+    return `/${props.prefix?.pronunciation ?? ''}${pronunciation}${props.suffix?.pronunciation ?? ''}/`;
+});
+
+const visibleExamples = computed(() => {
+    return props.examples?.filter((example) => {
+        return example.areRequiredExampleValuesPresent(props.exampleValues) &&
+            [...props.highlightsMorphemes.values()].some((morpheme) => example.hasMorpheme(morpheme));
+    });
 });
 </script>
 
 <template>
-    <Popover v-if="pronoun.getMorpheme(morpheme, counter)" resize>
-        <Morpheme
-            :pronoun="pronoun"
-            :morpheme="morpheme"
-            :counter="counter"
-            :prepend="prepend"
-            :append="append"
-            :highlights-morphemes="highlightsMorphemes"
-        />
-        <Pronunciation v-if="pronunciation" :pronunciation="pronunciation" text />
-        <template v-if="visibleExamples.length > 0" #content>
+    <Popover v-if="spelling" resize>
+        <Morpheme :morpheme :spelling :highlights-morphemes />
+        <Pronunciation v-if="pronunciation" :pronunciation text />
+        <template v-if="visibleExamples !== undefined && visibleExamples.length > 0" #content>
             <ul class="my-0 ps-3">
-                <li v-for="example in visibleExamples" class="my-1">
-                    <Example
-                        :example="example"
-                        :pronoun="pronoun"
-                        :counter="counter"
-                    />
+                <li v-for="(example, index) in visibleExamples" :key="index" class="my-1">
+                    <ExampleItem :example :example-values />
                 </li>
             </ul>
         </template>

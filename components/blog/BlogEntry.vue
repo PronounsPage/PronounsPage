@@ -17,7 +17,7 @@ const link = computed((): RouteLocationRaw => {
     const shortcut = Object.entries(shortcuts)
         .find(([_, slug]) => slug === props.post.slug);
     return shortcut !== undefined && !keepFullPath.includes(props.post.slug)
-        ? `/${shortcut[0]}`
+        ? `/${encodeURIComponent(shortcut[0])}`
         : { name: 'blogEntry', params: { slug: props.post.slug } };
 });
 </script>

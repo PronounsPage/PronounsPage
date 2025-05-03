@@ -458,9 +458,9 @@ const kinds: SearchKind[] = [
                 });
             }
 
-            if (config.api) {
+            if (config.api?.enabled) {
                 addDocument({
-                    url: '/api',
+                    url: `/${encodeURIComponent(config.api.route)}`,
                     title: translator.translate('api.header'),
                 });
             }
@@ -514,7 +514,7 @@ const kinds: SearchKind[] = [
                     kind: this.kind,
                     url: `/${encodeURIComponent(pronoun.canonicalName)}`,
                     title: pronoun.name(),
-                    titleSmall: pronoun.smallForm ? pronoun.getMorpheme(pronoun.smallForm) ?? undefined : undefined,
+                    titleSmall: pronoun.smallForm ? pronoun.morphemes[pronoun.smallForm] ?? undefined : undefined,
                     content: `${description}: ${history} ${morphemes}`,
                 };
             });

@@ -16,6 +16,9 @@ import sumlPlugin from './plugins/rollup/suml.ts';
 import tsvPlugin from './plugins/rollup/tsv.ts';
 import { loadSuml } from './server/loader.ts';
 
+import type { Pronoun } from '~/src/classes.ts';
+import type { NounConvention } from '~/src/nouns.ts';
+
 const exec = promisify(childProcess.exec);
 const version = (await exec('git log -n 1 --pretty=format:"%H"')).stdout;
 
@@ -27,6 +30,14 @@ interface TranslatedRoute {
 declare module 'nuxt/app' {
     interface PageMeta {
         translatedPaths?: (config: Config) => string[] | Record<string, TranslatedRoute>;
+    }
+}
+
+declare module 'vue-router' {
+    interface RouteMeta {
+        headerCategory?: string;
+        pronoun?: Pronoun;
+        nounConvention?: WithKey<NounConvention>;
     }
 }
 

@@ -431,6 +431,7 @@ faq:
 links:
     header: 'Ligiloj'
     headerLong: 'Pliaj ligiloj'
+    links: 'Pliaj ligiloj'
     recommended: 'Ni rekomendas'
 
     social: 'Sociaj retejoj'
@@ -747,6 +748,19 @@ profile:
             amikoj/sekvantoj</strong>, tial kvanto de kampoj estas limigita. Memoru, ke <strong>oni povas vidi</strong>,
             ke vi enlistigis onin. Se vi enskribos ion negativan pri iu, ri povos raporti vin pro ĉikanado. Se konekto en
             via ĉirkaŭularo estas reciproka, ĝi estos markita per la signo [s:shield-check].
+    blocks:
+        header: 'Baritaj uzantoj'
+        action: 'Bari ĉi tiun uzanton'
+        unblock:
+            action: 'Malbloki ĉi tiun personon'
+            confirm: >
+                Ĉu vi certas, ke vi volas malbloki la uzanton @%username%? Vi povos vidi viajn kartojn kaj aldoni unu la
+                alian al viaj ĉirkaŭularoj.
+        confirm: >
+            Ĉu vi certas, ke vi volas bloki la uzanton @%username%? Vi ne povos vidi viajn kartojn nek aldoni unu la
+            alian al viaj ĉirkaŭularoj. Vi povos malbari rin ĉe via konto-paĝo.
+        empty: 'Vi havas neniujn blokitajn kontojn.'
+        instruction: 'Vi povas bloki onin vizitante ties profilon.'
     sensitive:
         header: 'Averto pri enhavo'
         hide: 'Svagigi la karton'
@@ -878,7 +892,31 @@ english:
     description: >
         If you don't speak Esperanto, yet still are interested in how this language tries to cope with the omnipresent
         binaries, we've prepared a short overview of those ideas in English.
-
+    intro:
+        - >
+            Standard Esperanto features three third-person singular pronouns:
+            “<strong>{/li=li}</strong>”, corresponding to English “he”,
+            “<strong>{/ŝi=ŝi}</strong>” corresponding to “she”,
+            and “<strong>{/ĝi=ĝi}</strong>” corresponding to the English “it”.
+            Some nonbinary Esperanto speakers may decide to simply use binary forms
+            – either the same as their gender assigned at birth or the opposite.
+            That doesn't make them any less nonbinary! Pronouns ≠ gender.
+            The latter pronoun, similarly to its English equivalent, is considered by many not to be fit for referring
+            to people, although some nonbinary people do use it anyway.
+        - >
+            The standard pronoun <strong>“{/tiu=tiu}”</strong> is proposed as a possible alternative to the binary “li” and “ŝi”
+            and the not-personal “ĝi”, as it can simply mean “this person”. However, it is a
+            {https://en.wiktionary.org/wiki/Category:Esperanto_correlatives=correlative} and not actually a personal
+            pronoun.
+        - >
+            The leading nonstandard pronoun is the neutral <strong>“{/ri=ri}”</strong>, which gained a lot of attention, especially among young
+            speakers online. It is used as the default non-binary pronoun as well as simply the default pronoun by some,
+            a role that was previously held by “li”. “Ri” is used as the default pronoun also on this very website.
+        - >
+            Other nonstandard pronouns are: <strong>“{/ŝli=ŝli}”</strong> (created to be neutral, although rather in a binary way
+            – as it is a short way of writing “he or she”), <strong>“{/gi=gi}”</strong> (a neutral pronoun being the personal version of “ĝi”),
+            and <strong>“{/hi=hi}”</strong> (intended to be the masculine pronoun so “li” can become the neutral one).
+            Unlike “ri”, these pronouns did not really come into frequent use.
 footer:
     license: >
         {https://gitlab.com/PronounsPage/PronounsPage=La fontkodo} kaj la enhavoj estas licenitaj per {/license=la

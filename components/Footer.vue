@@ -195,7 +195,7 @@ const toggleAds = async () => {
                     </p>
                     <ul class="list-unstyled mb-4">
                         <li class="mb-2">
-                            <nuxt-link v-if="config.api !== null" to="/api">
+                            <nuxt-link v-if="config.api?.enabled" to="/api">
                                 <Icon v="laptop-code" />
                                 <T>api.header</T>
                             </nuxt-link>

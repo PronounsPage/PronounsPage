@@ -1,7 +1,41 @@
+<script setup lang="ts">
+import { computedAsync } from '@vueuse/core';
+
+import { fallbackAvatar, gravatar } from '~/src/helpers.ts';
+import type { User } from '~/src/user.ts';
+
+interface AvatarUser extends Pick<User, 'username' | 'emailHash'> {
+    email?: User['email'];
+    avatar?: string;
+    avatarSource?: User['avatarSource'];
+}
+
+const props = withDefaults(defineProps<{
+    user: AvatarUser;
+    src?: string;
+    size?: number;
+    dsize?: string;
+    validate?: boolean;
+}>(), {
+    size: 128,
+    dsize: '6rem',
+});
+
+const failedToLoad = ref(false);
+
+const resolvedSrc = computedAsync(async () => {
+    return props.src ||
+        props.user.avatar ||
+        (props.user.avatarSource === 'gravatar' && props.user.email !== undefined
+            ? await gravatar(props.user as AvatarUser & Required<Pick<AvatarUser, 'email'>>, props.size)
+            : fallbackAvatar(props.user, props.size));
+});
+</script>
+
 <template>
     <span>
         <img
-            :src="src || user.avatar || (user.avatarSource === 'gravatar' ? gravatar(user, size) : fallbackAvatar(user, size))"
+            :src="resolvedSrc"
             alt=""
             class="rounded-circle"
             :style="`width: ${dsize};height: ${dsize};`"
@@ -10,27 +44,6 @@
         <small v-if="validate && failedToLoad" class="failed-to-load small text-danger"><T>user.avatar.failed</T></small>
     </span>
 </template>
-
-<script>
-import { fallbackAvatar, gravatar } from '../src/helpers.ts';
-
-export default {
-    props: {
-        user: { required: true },
-        src: {},
-        size: { default: 128 },
-        dsize: { default: '6rem' },
-        validate: { type: Boolean },
-    },
-    data() {
-        return {
-            fallbackAvatar,
-            gravatar,
-            failedToLoad: false,
-        };
-    },
-};
-</script>
 
 <style lang="scss" scoped>
 .failed-to-load {

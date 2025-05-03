@@ -533,6 +533,8 @@ redirects:
     - { from: '^/dictionary/terminology', to: '/terminology' }
 
 api:
+    enabled: true
+    route: 'api'
     examples:
         pronouns_all: ['/api/pronouns']
         pronouns_one:

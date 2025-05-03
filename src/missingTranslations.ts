@@ -163,6 +163,10 @@ export function listMissingTranslations(
             return false;
         }
 
+        if (!config.nouns.conventions?.enabled && keyMatches('nouns.conventions.')) {
+            return false;
+        }
+
         if (!config.terminology.enabled && keyMatches('terminology.')) {
             return false;
         }
@@ -175,7 +179,7 @@ export function listMissingTranslations(
             return false;
         }
 
-        if (config.api === null && keyMatches('profile.header', 'api.example', 'api.query')) {
+        if (!config.api?.enabled && keyMatches('profile.header', 'api.example', 'api.query')) {
             return false;
         }
 

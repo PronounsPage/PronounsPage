@@ -191,5 +191,3 @@ census:
 
 redirects:
     - { from: '^/ordbok/terminologi', to: '/terminologi' }
-
-api: ~

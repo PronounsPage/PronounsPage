@@ -1,152 +1,56 @@
 import type { Config, ConfigWithEnabled } from '../locale/config.ts';
 
-import { buildDict, buildList, capitalise, escapeControlSymbols, escapePronunciationString } from './helpers.ts';
+import { buildDict, buildList, escapeControlSymbols } from './helpers.ts';
 import type { Translator } from './translator.ts';
 
 import type { NounTemplatesData } from '~/locale/data.ts';
+import type { Example, ExampleValues } from '~/src/language/examples.ts';
+import { getBaseMorpheme, MorphemeValues } from '~/src/language/morphemes.ts';
 import { gendersWithNumerus } from '~/src/nouns.ts';
 
-export class ExamplePart {
-    variable: boolean;
-    str: string;
-
-    constructor(variable: boolean, str: string) {
-        this.variable = variable;
-        this.str = str;
-    }
-}
-
-export class Example {
-    singularParts: ExamplePart[];
-    pluralParts: ExamplePart[];
-    singularNullParts: ExamplePart[];
-    pluralNullParts: ExamplePart[];
+export class PronounExample {
+    singular: Example;
+    plural: Example;
+    singularNull: Example;
+    pluralNull: Example;
     isHonorific: boolean;
     categories: string[];
 
-    constructor(singularParts: ExamplePart[], pluralParts: ExamplePart[], singularNullParts: ExamplePart[], pluralNullParts: ExamplePart[], isHonorific = false, categories: string[] = []) {
-        this.singularParts = singularParts;
-        this.pluralParts = pluralParts;
-        this.singularNullParts = singularNullParts;
-        this.pluralNullParts = pluralNullParts;
+    constructor(singular: Example, plural: Example, singularNull: Example, pluralNull: Example, isHonorific = false, categories: string[] = []) {
+        this.singular = singular;
+        this.plural = plural;
+        this.singularNull = singularNull;
+        this.pluralNull = pluralNull;
         this.isHonorific = isHonorific;
         this.categories = categories;
     }
 
-    static parse(str: string): ExamplePart[] {
-        const parts = [];
-        let lastPosition = 0;
-
-        for (const m of str.matchAll(/{('?[a-z0-9_]+)}/g)) {
-            if (m.index === undefined) {
-                continue;
-            }
-            const textBefore = str.substring(lastPosition, m.index);
-            if (textBefore.length) {
-                parts.push(new ExamplePart(false, textBefore));
-            }
-            parts.push(new ExamplePart(true, m[0].substring(1, m[0].length - 1)));
-            lastPosition = m.index + m[0].length;
-        }
-
-        const textAfter = str.substring(lastPosition);
-        if (textAfter.length) {
-            parts.push(new ExamplePart(false, textAfter));
-        }
-
-        return parts;
-    }
-
-    parts(pronoun: Pronoun, counter = 0): ExamplePart[] {
+    example(pronoun: Pronoun, counter = 0): Example {
         const plural = this.isHonorific ? pronoun.isPluralHonorific(counter) : pronoun.isPlural(counter);
         return pronoun.nullPronoun
-            ? this[plural ? 'pluralNullParts' : 'singularNullParts']
-            : this[plural ? 'pluralParts' : 'singularParts'];
-    }
-
-    hasMorpheme(morpheme: string): boolean {
-        return this.singularParts.filter((part) => part.variable).some((part) => {
-            return part.str.replace(/^'/, '') === morpheme;
-        });
-    }
-
-    requiredMorphemesPresent(pronoun: Pronoun, counter = 0): boolean {
-        return this.parts(pronoun, counter).filter((part) => part.variable)
-            .every((part) => pronoun.getMorpheme(part.str, counter) !== null);
-    }
-
-    format(pronoun: Pronoun): string {
-        return capitalise(this.parts(pronoun).map((part) => {
-            return part.variable ? pronoun.getMorpheme(part.str) : part.str;
-        })
-            .join(''));
-    }
-
-    toPronunciationString(pronoun: Pronoun): string | null {
-        let interchangable = false;
-
-        const buildPronunciation = (m: string): string | null => {
-            if (pronoun.isInterchangable(m)) {
-                interchangable = true;
-            }
-            const pronunciation = pronoun.getPronunciation(m);
-            const morpheme = pronoun.getMorpheme(m);
-
-            return pronunciation
-                ? pronunciation.startsWith('=')
-                    ? pronunciation.substring(1)
-                    : `/${pronunciation}/`
-
-                : pronoun.config.pronunciation?.ipa && morpheme
-                    ? morpheme.split('').map((c) => [' ', ',', '.', ':', ';', '–', '-'].includes(c)
-                            ? c
-                            : `/${c}/`)
-                            .join('')
-                    : morpheme
-            ;
-        };
-
-        const pronunciationString = this.parts(pronoun).map((part) => {
-            return part.variable
-                ? buildPronunciation(part.str)
-                : escapePronunciationString(part.str);
-        })
-            .join('');
-
-        if (interchangable) {
-            return null;
-        }
-
-        return pronunciationString;
-    }
-
-    toString(): string {
-        return `${this.singularParts.map((part) => part.variable ? `{${part.str}}` : part.str).join('')
-        }|${
-            this.pluralParts.map((part) => part.variable ? `{${part.str}}` : part.str).join('')
-        }|${
-            this.isHonorific ? '1' : '0'}`;
+            ? this[plural ? 'pluralNull' : 'singularNull']
+            : this[plural ? 'plural' : 'singular'];
     }
 }
 
 export class ExampleCategory {
     name: string | undefined;
-    examples: Example[];
+    examples: PronounExample[];
     comprehensive: boolean;
 
-    constructor(name: string | undefined, examples: Example[], comprehensive: boolean = false) {
+    constructor(name: string | undefined, examples: PronounExample[], comprehensive: boolean = false) {
         this.name = name;
         this.examples = examples;
         this.comprehensive = comprehensive;
     }
 
-    static from(examples: Example[], config: Config): ExampleCategory[] {
+    static from(examples: PronounExample[], config: Config): ExampleCategory[] {
         if (!config.pronouns.exampleCategories) {
             return examples.map((example) => new ExampleCategory(undefined, [example]));
         }
         return config.pronouns.exampleCategories.map((exampleCategory) => {
             const matchingExamples = examples.filter((example) => {
-                return exampleCategory.morphemes?.some((morpheme) => example.hasMorpheme(morpheme)) ||
+                return exampleCategory.morphemes?.some((morpheme) => example.singular.hasMorpheme(morpheme)) ||
                     example.categories?.includes(exampleCategory.name);
             });
             return new ExampleCategory(exampleCategory.name, matchingExamples, exampleCategory.comprehensive);
@@ -585,41 +489,36 @@ export class Pronoun {
         );
     }
 
-    getMorpheme(morpheme: string, counter = 0): string | null {
-        let capital = false;
-        if (morpheme.startsWith('\'')) {
-            capital = true;
-            morpheme = morpheme.substring(1);
-        }
-
-        const value = this.morphemes[morpheme];
-        if (value === null || value === undefined) {
-            return null;
-        }
-
-        const options = value.split('&');
-
-        const result = options[counter % options.length];
-        return capital ? capitalise(result) : result;
+    toMorphemeValues(counter = 0): MorphemeValues {
+        return new MorphemeValues(Object.fromEntries(Object.entries(this.morphemes)
+            .filter(([_morpheme, spelling]) => spelling !== null)
+            .map(([morpheme, spelling]) => {
+                if (spelling === null) {
+                    return [morpheme, undefined];
+                }
+                const spellingOptions = spelling.split('&');
+                let pronunciation: string | false | undefined;
+                if (this.pronounceable) {
+                    const pronunciationOptions = this.pronunciations[morpheme]?.split('&');
+                    pronunciation = pronunciationOptions
+                        ? pronunciationOptions[counter % pronunciationOptions.length]
+                        : undefined;
+                } else {
+                    pronunciation = false;
+                }
+                return [morpheme, {
+                    spelling: spellingOptions[counter % spellingOptions.length],
+                    pronunciation,
+                }];
+            })));
     }
 
-    getPronunciation(morpheme: string, counter = 0): string | null {
-        if (morpheme.startsWith('\'')) {
-            morpheme = morpheme.substring(1);
-        }
-
-        const value = this.pronunciations[morpheme];
-        if (!value) {
-            return null;
-        }
-
-        const options = value.split('&');
-
-        return options[counter % options.length];
+    toExampleValues(counter = 0): ExampleValues {
+        return { morphemeValues: this.toMorphemeValues(counter) };
     }
 
     isInterchangable(morpheme: string): boolean {
-        return (this.morphemes[morpheme.replace(/^'/, '')] || '').includes('&');
+        return (this.morphemes[getBaseMorpheme(morpheme)] || '').includes('&');
     }
 
     isPlural(counter = 0): boolean {

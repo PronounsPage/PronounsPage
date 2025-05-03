@@ -171,16 +171,7 @@ people:
 english:
     enabled: true
     route: 'english'
-    pronounGroups:
-        -
-            name: 'Normative forms'
-            description:
-                - >
-                    Because of the lack of easly usable inclusive pronouns in traditional Esperanto, or simply because they just prefer it that way,
-                    some nonbinary Esperanto speakers may decide to simply use “he” ({/li="li"}) or “she” ({/ŝi=„ŝi”})
-                    – either the same as their gender assigned at birth or the opposite.
-                    That doesn't make them any less nonbinary! Pronouns ≠ gender.
-            table: { li: 'Masculine', ŝi: 'Feminine' }
+    pronounGroups: []
 
 faq:
     enabled: true
@@ -188,7 +179,7 @@ faq:
 
 links:
     enabled: true
-    split: false
+    split: true
     route: 'ligiloj'
     blogRoute: 'blogo'
     links:
@@ -220,6 +211,8 @@ links:
     mediaMentions: []
     recommended: []
     blog: false
+    zine:
+        enabled: false
 
 contact:
     enabled: true
@@ -307,5 +300,3 @@ census:
     enabled: false
 
 redirects: []
-
-api: ~

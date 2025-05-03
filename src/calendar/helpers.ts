@@ -1,10 +1,8 @@
 import type { EventAttributes } from 'ics';
-import md5 from 'js-md5';
 import nepali from 'nepali-calendar-js';
 import { v5 as uuid5 } from 'uuid';
 
-import { newDate } from '../helpers.ts';
-
+import { newDate, sha256 } from '~/src/helpers.ts';
 import type { Translator } from '~/src/translator.ts';
 
 export class Day {
@@ -448,16 +446,13 @@ export class Calendar {
         }
     }
 
-    buildSummary(): Record<string, string> {
+    async buildSummary(): Promise<Record<string, string>> {
         const summary: Record<string, string> = {};
         for (const year of this.getAllYears()) {
             for (let month = 1; month <= 12; month++) {
                 for (const day of iterateMonth(year.year, month)) {
-                    const events = [];
-                    for (const event of year.eventsByDate[day.toString()] || []) {
-                        events.push(event.name);
-                    }
-                    summary[day.toString()] = md5(JSON.stringify(events));
+                    const events = (year.eventsByDate[day.toString()] || []).map((event) => event.name);
+                    summary[day.toString()] = await sha256(JSON.stringify(events));
                 }
             }
         }

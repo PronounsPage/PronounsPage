@@ -13,12 +13,6 @@ const routerOptions: RouterOptions = {
         // before user plugins with enforce: pre are run
         const config = await loadConfig();
         return routes.flatMap((route) => {
-            // workaround for dynamic inclusion of nouns subroutes,
-            // as translatedPaths does not work because definePageMeta is not scanned in pages:extend hook in Nuxt 3
-            if (typeof route.name === 'string' &&
-                route.name.startsWith('nouns-') && !route.name.startsWith(`nouns-${config.locale}`)) {
-                return [];
-            }
             if (route.meta?.translatedPaths) {
                 const translatedPaths = route.meta.translatedPaths(config);
                 if (translatedPaths.length === 0) {
@@ -36,6 +30,11 @@ const routerOptions: RouterOptions = {
                         meta: translatedRoute.meta,
                     };
                 });
+            } else if (typeof route.name === 'string' &&
+                route.name.startsWith('nouns-') && !route.name.startsWith(`nouns-${config.locale}`)) {
+                // workaround for dynamic inclusion of nouns subroutes,
+                // as translatedPaths does not work because definePageMeta is not scanned in pages:extend hook in Nuxt 3
+                return [];
             }
             return [route];
         });

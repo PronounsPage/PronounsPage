@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ExampleCategory, ExamplePart, Pronoun } from '~/src/classes.ts';
+import { ExampleCategory, Pronoun } from '~/src/classes.ts';
 import Compressor from '~/src/compressor.ts';
 import { loadPronounExamples, loadPronounLibrary } from '~/src/data.ts';
 
@@ -26,10 +26,6 @@ const selectedPronoun = ref(pronouns[config.pronouns.generator.startPronoun].clo
 const selectedMorpheme = ref('');
 
 const glue = ` ${translator.translate('pronouns.or')} `;
-
-const clearExampleParts = (parts: ExamplePart[]): ExamplePart[] => {
-    return parts.map((p) => new ExamplePart(p.variable, p.str.replace(/^'/, '')));
-};
 
 const deduplicatePronounGroup = (pronounGroup: Pronoun[]): Pronoun[] => {
     const dict: Record<string, Pronoun> = {};
@@ -148,18 +144,18 @@ const path = computed((): string | null => {
             :key="isHonorific"
         >
             <ul>
-                <li v-for="(example, i) in examplesOfHonorific" :key="i">
-                    <template v-for="(part, j) in clearExampleParts(example.parts(selectedPronoun))" :key="j">
+                <li v-for="(pronounExample, i) in examplesOfHonorific" :key="i">
+                    <template v-for="(part, j) in pronounExample.example(selectedPronoun).parts" :key="j">
+                        <span v-if="typeof part === 'string'"><Spelling :text="part" /></span>
                         <input
-                            v-if="part.variable"
-                            v-model="selectedPronoun.morphemes[part.str]"
-                            :class="['form-control form-input p-0', { active: selectedMorpheme === part.str }]"
-                            :size="selectedPronoun.morphemes[part.str]?.length ?? 0"
+                            v-else-if="part.type === 'morpheme'"
+                            v-model="selectedPronoun.morphemes[part.morpheme]"
+                            :class="['form-control form-input p-0', { active: selectedMorpheme === part.morpheme }]"
+                            :size="selectedPronoun.morphemes[part.morpheme]?.length ?? 0"
                             maxlength="24"
-                            @focus="selectedMorpheme = part.str"
+                            @focus="selectedMorpheme = part.morpheme"
                             @blur="selectedMorpheme = ''"
                         >
-                        <span v-else><Spelling :text="part.str" /></span>
                     </template>
                 </li>
             </ul>

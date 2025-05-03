@@ -254,5 +254,3 @@ census:
 
 redirects:
     - { from: '^/辞書/用語', to: '/%E7%94%A8%E8%AA%9E' }
-
-api: ~

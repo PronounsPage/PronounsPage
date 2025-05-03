@@ -175,5 +175,3 @@ census:
     enabled: false
 
 redirects: []
-
-api: ~

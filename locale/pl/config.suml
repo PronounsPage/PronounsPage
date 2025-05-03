@@ -4244,6 +4244,8 @@ redirects:
     - { from: '^/faq', to: '/pytania' }
 
 api:
+    enabled: true
+    route: 'api'
     examples:
         pronouns_all: ['/api/pronouns']
         pronouns_one:

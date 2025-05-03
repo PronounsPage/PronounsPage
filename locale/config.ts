@@ -49,7 +49,7 @@ export interface Config {
     blog?: BlogConfig;
     ads?: Toggable<AdsConfig>;
     redirects: RedirectConfig[];
-    api?: ApiConfig | null;
+    api?: Toggable<ApiConfig>;
     /**
      * Configuration to be set if this locale represents a macrolanguage. A
      * macrolanguage is a language that has multiple individual languages that
@@ -503,6 +503,10 @@ interface NounsConfig {
      * whether the configured locale uses noun templates in `nouns/nounTemplates.tsv`
      */
     templates: Toggable<NounTemplatesConfig>;
+    /**
+     * whether the configured locale uses noun conventions in `nouns/nounConventions.suml`
+     */
+    conventions?: { enabled: boolean };
 }
 
 interface NounTemplatesConfig {
@@ -1063,6 +1067,10 @@ interface RedirectConfig {
 }
 
 interface ApiConfig {
+    /**
+     * route path for api documentation (translated)
+     */
+    route: string;
     /**
      * example routes for the api
      * (key is a predefined endpoint descriptor, value are several route paths with concrete examples)

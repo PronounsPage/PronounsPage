@@ -286,5 +286,3 @@ census:
 
 redirects:
     - { from: '^/diccionario/terminologia', to: '/terminologia' }
-
-api: ~

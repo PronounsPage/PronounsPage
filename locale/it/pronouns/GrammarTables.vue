@@ -1,13 +1,15 @@
 <script setup lang="ts">
 import type { Pronoun } from '~/src/classes.ts';
-import type { GrammarTable, PronounVariant, SectionDefinition } from '~/src/pronouns/grammarTables.ts';
+import { loadPronounExamples } from '~/src/data.ts';
+import type { Example } from '~/src/language/examples.ts';
+import type { GrammarTableDefinition } from '~/src/language/grammarTables.ts';
 
-defineProps<{
+const props = defineProps<{
     selectedPronoun: Pronoun;
     counter: number;
 }>();
 
-const grammarTables: GrammarTable[] = [
+const grammarTables: GrammarTableDefinition[] = [
     {
         columnHeader: [
             {
@@ -57,8 +59,8 @@ const grammarTables: GrammarTable[] = [
                 variants: [
                     {
                         morphemeCells: [
-                            { morpheme: 'inflection', prepend: '-' },
-                            { morpheme: 'plural_inflection', prepend: '-' },
+                            { morpheme: 'inflection', prefix: '-' },
+                            { morpheme: 'plural_inflection', prefix: '-' },
                         ],
                     },
                 ],
@@ -72,22 +74,22 @@ const grammarTables: GrammarTable[] = [
                     {
                         name: '1a persona',
                         morphemeCells: [
-                            { morpheme: 'possessive_m', prepend: 'm' },
-                            { morpheme: 'plural_possessive_m', prepend: 'm' },
+                            { morpheme: 'possessive_m', prefix: 'm' },
+                            { morpheme: 'plural_possessive_m', prefix: 'm' },
                         ],
                     },
                     {
                         name: '2a persona',
                         morphemeCells: [
-                            { morpheme: 'possessive', prepend: 't' },
-                            { morpheme: 'plural_possessive', prepend: 't' },
+                            { morpheme: 'possessive', prefix: 't' },
+                            { morpheme: 'plural_possessive', prefix: 't' },
                         ],
                     },
                     {
                         name: '3a persona',
                         morphemeCells: [
-                            { morpheme: 'possessive', prepend: 's' },
-                            { morpheme: 'plural_possessive', prepend: 's' },
+                            { morpheme: 'possessive', prefix: 's' },
+                            { morpheme: 'plural_possessive', prefix: 's' },
                         ],
                     },
                 ],
@@ -156,43 +158,43 @@ const grammarTables: GrammarTable[] = [
                     {
                         name: '“di” seguito da vocale o h muta',
                         morphemeCells: [
-                            { morpheme: 'articled_preposition_v', prepend: 'de' },
-                            { morpheme: 'plural_articled_preposition_v', prepend: 'de' },
+                            { morpheme: 'articled_preposition_v', prefix: 'de' },
+                            { morpheme: 'plural_articled_preposition_v', prefix: 'de' },
                         ],
                     },
                     {
                         name: '“di” seguito da consonante normale',
                         morphemeCells: [
-                            { morpheme: 'articled_preposition', prepend: 'de' },
-                            { morpheme: 'plural_articled_preposition', prepend: 'de' },
+                            { morpheme: 'articled_preposition', prefix: 'de' },
+                            { morpheme: 'plural_articled_preposition', prefix: 'de' },
                         ],
                     },
                     {
                         name: '“di” seguito da consonante speciale',
                         morphemeCells: [
-                            { morpheme: 'articled_preposition_s', prepend: 'de' },
-                            { morpheme: 'plural_articled_preposition_s', prepend: 'de' },
+                            { morpheme: 'articled_preposition_s', prefix: 'de' },
+                            { morpheme: 'plural_articled_preposition_s', prefix: 'de' },
                         ],
                     },
                     {
                         name: '“a” seguito da vocale o h muta',
                         morphemeCells: [
-                            { morpheme: 'articled_preposition_v', prepend: 'a' },
-                            { morpheme: 'plural_articled_preposition_v', prepend: 'a' },
+                            { morpheme: 'articled_preposition_v', prefix: 'a' },
+                            { morpheme: 'plural_articled_preposition_v', prefix: 'a' },
                         ],
                     },
                     {
                         name: '“a” seguito da consonante normale',
                         morphemeCells: [
-                            { morpheme: 'articled_preposition', prepend: 'a' },
-                            { morpheme: 'plural_articled_preposition', prepend: 'a' },
+                            { morpheme: 'articled_preposition', prefix: 'a' },
+                            { morpheme: 'plural_articled_preposition', prefix: 'a' },
                         ],
                     },
                     {
                         name: '“a” seguito da consonante speciale',
                         morphemeCells: [
-                            { morpheme: 'articled_preposition_s', prepend: 'a' },
-                            { morpheme: 'plural_articled_preposition_s', prepend: 'a' },
+                            { morpheme: 'articled_preposition_s', prefix: 'a' },
+                            { morpheme: 'plural_articled_preposition_s', prefix: 'a' },
                         ],
                     },
                 ],
@@ -201,24 +203,13 @@ const grammarTables: GrammarTable[] = [
     },
 ];
 
-const expandVariantsForSection = (sectionVariants: SectionDefinition['variants']): PronounVariant[] => {
-    if (Array.isArray(sectionVariants)) {
-        return sectionVariants.map((sectionVariant) => {
-            const morphemeCells = sectionVariant.morphemeCells.map((morphemeCell) => {
-                if (typeof morphemeCell === 'string') {
-                    return { morpheme: morphemeCell };
-                }
-                return {
-                    ...morphemeCell,
-                    highlightsMorphemes: morphemeCell.highlightsMorphemes ? new Set(morphemeCell.highlightsMorphemes) : undefined,
-                };
-            });
-            return { ...sectionVariant, morphemeCells };
-        });
-    } else {
-        throw new Error(`variant type ${sectionVariants.type} is unknown`);
-    }
-};
+const exampleValues = computed(() => props.selectedPronoun.toExampleValues(props.counter));
+
+const pronounExamples = await loadPronounExamples();
+
+const examples = computed((): Example[] => {
+    return pronounExamples.map((pronounExample) => pronounExample.example(props.selectedPronoun, props.counter));
+});
 </script>
 
 <template>
@@ -228,13 +219,12 @@ const expandVariantsForSection = (sectionVariants: SectionDefinition['variants']
             <T>pronouns.grammarTable</T><T>quotation.colon</T>
         </h2>
 
-        <PronounsGrammarTable
+        <GrammarTable
             v-for="(grammarTable, t) in grammarTables"
             :key="t"
             :grammar-table="grammarTable"
-            :expand-variants-for-section="expandVariantsForSection"
-            :pronoun="selectedPronoun"
-            :counter="counter"
+            :example-values
+            :examples
         />
     </section>
 </template>

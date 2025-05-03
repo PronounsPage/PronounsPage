@@ -344,8 +344,6 @@ sources:
 nouns:
     enabled: true
     route: 'substantive' # worterbuch
-    subroutes:
-        - 'deklinationsmuster'
     collapsable: false
     plurals: true
     pluralsRequired: false
@@ -379,6 +377,8 @@ nouns:
     templates:
         enabled: true
         filter: true
+    conventions:
+        enabled: true
 
 community:
     route: 'kalender'
@@ -615,5 +615,4 @@ census:
 
 redirects:
     - { from: '^/substantive/terminologie', to: '/terminologie' }
-
-api: ~
+    - { from: '^/deklinationsmuster', to: '/substantive' }

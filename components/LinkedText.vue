@@ -70,10 +70,8 @@ export default defineComponent({
                 return h('a', { ...attrs, href: linkBuffer });
             }
 
-            return h(
-                NuxtLink,
-                { ...attrs, to: linkBuffer || `/${this.config.nouns.route}#${this.handleSpelling(buffer)}` },
-            );
+            const to = encodeURI(linkBuffer) || `/${this.config.nouns.route}#${this.handleSpelling(buffer)}`;
+            return h(NuxtLink, { ...attrs, to });
         };
         const addChild = (): void => {
             if (!buffer) {

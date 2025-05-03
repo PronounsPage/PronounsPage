@@ -86,13 +86,17 @@ export default withNuxt(
     eslintPluginJsonSchemaValidator.configs['flat/base'],
     {
         name: 'pronouns-page/validation',
-        files: ['locale/*/config.suml'],
+        files: ['locale/**/*.suml'],
         rules: {
             'json-schema-validator/no-invalid': ['error', {
                 schemas: [
                     {
                         fileMatch: ['locale/*/config.suml'],
                         schema: 'locale/config.schema.json',
+                    },
+                    {
+                        fileMatch: ['locale/*/nouns/nounConventions.suml'],
+                        schema: 'locale/nounConventions.schema.json',
                     },
                 ],
             }],
@@ -200,7 +204,10 @@ export default withNuxt(
             'vue/object-curly-newline': 'warn',
             'vue/object-shorthand': 'warn',
             'vue/operator-linebreak': 'warn',
+            'vue/prefer-use-template-ref': 'error',
             'vue/prefer-template': 'warn',
+            'vue/require-macro-variable-name': 'error',
+            'vue/require-typed-ref': 'error',
             'vue/space-infix-ops': 'warn',
             'vue/space-unary-ops': 'warn',
         },
