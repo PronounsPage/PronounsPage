@@ -86,7 +86,7 @@
         "@vitest/coverage-v8": "^3.0.8",
         "@vue/test-utils": "^2.4.6",
         "@vuepic/vue-datepicker": "^11.0.2",
-        "@vueuse/core": "^13.0.0",
+        "@vueuse/core": "^13.1.0",
         "avris-columnist": "^0.3.4",
         "avris-futurus": "^1.0.2",
         "avris-generator": "^0.8.2",
