@@ -152,14 +152,14 @@ const sumCells = (area: typeof areas[number] | undefined, month: keyof typeof mo
 
 <template>
     <Page wide>
-        <NotFound v-if="!$isGranted('panel')" />
+        <NotFound v-if="!$isGranted('panel') && !$isGranted('external')" />
         <div v-else>
             <p class="d-flex justify-content-between">
                 <nuxt-link to="/admin">
                     <Icon v="user-cog" />
                     <T>admin.header</T>
                 </nuxt-link>
-                <span>
+                <span v-if="$isGranted('panel')">
                     <nuxt-link to="/admin/timesheets/overview">
                         <Icon v="file-spreadsheet" />
                         Overview

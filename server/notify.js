@@ -37,7 +37,7 @@ async function notify() {
         return;
     }
 
-    const admins = await db.all('SELECT email, roles, adminNotifications FROM users WHERE roles != \'\'');
+    const admins = await db.all('SELECT email, roles, adminNotifications FROM users WHERE (roles != \'\' and roles != \'*-external\')');
 
     const awaitingModerationGrouped = {};
     let count = 0;

@@ -64,7 +64,7 @@ const impersonate = async (email: string) => {
 
 <template>
     <Page wide>
-        <NotFound v-if="!$isGranted('panel')" />
+        <NotFound v-if="!$isGranted('panel') && !$isGranted('external')" />
         <div v-else>
             <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center">
                 <div>
@@ -130,7 +130,7 @@ const impersonate = async (email: string) => {
                     ]"
                 />
                 <AdminDashboardCard
-                    v-show="!filterAttention"
+                    v-show="!filterAttention && $isGranted('panel')"
                     icon="user-cog"
                     link="/admin/moderation"
                     header="Moderation rules"
@@ -154,20 +154,20 @@ const impersonate = async (email: string) => {
                     ]"
                 />
                 <AdminDashboardCard
-                    v-show="!filterAttention"
+                    v-show="!filterAttention && $isGranted('panel')"
                     icon="bell"
                     header="Email notifications"
                 >
                     <span v-for="(label, value) in { 0: 'Never', 1: 'Daily', 7: 'Weekly' }" class="form-check form-check-inline">
                         <input
-                            :id="`notifiactionFrequency_${value}`"
+                            :id="`notificationFrequency_${value}`"
                             v-model="adminNotifications"
                             class="form-check-input"
                             type="radio"
                             name="inlineRadioOptions"
                             :value="value"
                         >
-                        <label class="form-check-label" :for="`notifiactionFrequency_${value}`">{{ label }}</label>
+                        <label class="form-check-label" :for="`notificationFrequency_${value}`">{{ label }}</label>
                     </span>
                 </AdminDashboardCard>
                 <AdminDashboardCard
@@ -181,19 +181,19 @@ const impersonate = async (email: string) => {
                     </button>
                 </AdminDashboardCard>
                 <AdminDashboardCard
-                    v-show="!filterAttention"
+                    v-show="!filterAttention && $isGranted('panel')"
                     icon="b:discord"
                     link="https://team-discord.pronouns.page"
                     header="Team Discord"
                 />
                 <AdminDashboardCard
-                    v-show="!filterAttention"
+                    v-show="!filterAttention && $isGranted('panel')"
                     icon="palette"
                     link="/design"
                     header="Design guidelines"
                 />
                 <AdminDashboardCard
-                    v-show="!filterAttention"
+                    v-show="!filterAttention && ($isGranted('panel') || $isGranted('external'))"
                     icon="file-spreadsheet"
                     link="/admin/timesheets"
                     header="Volunteering timesheets"
@@ -207,7 +207,7 @@ const impersonate = async (email: string) => {
                 </h3>
                 <div class="row mb-4">
                     <AdminDashboardCard
-                        v-if="stats"
+                        v-if="stats && $isGranted('users', locale)"
                         v-show="!filterAttention"
                         :locale
                         icon="users"
@@ -278,7 +278,7 @@ const impersonate = async (email: string) => {
                         ]"
                     />
                     <AdminDashboardCard
-                        v-if="config.links.enabled && config.links.blog"
+                        v-if="config.links.enabled && config.links.blog && $isGranted('blog', locale)"
                         v-show="!filterAttention"
                         :locale
                         icon="pen-nib"

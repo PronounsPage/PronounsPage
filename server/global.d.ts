@@ -3,6 +3,8 @@ import type { User } from '../src/user.ts';
 
 import type { Database } from './db.ts';
 
+import type { PermissionArea } from '~/src/helpers.ts';
+
 declare global {
     type GeneratorFunc<R, Args extends unknown[]> = (...args: Args) => Generator<R>;
 
@@ -10,7 +12,7 @@ declare global {
         export interface Request {
             rawUser: User | undefined;
             user: User | null;
-            isGranted: (area?: string, locale?: string) => boolean;
+            isGranted: (area?: PermissionArea, locale?: string) => boolean;
             locales: Record<string, LocaleDescription>;
             db: Database;
         }

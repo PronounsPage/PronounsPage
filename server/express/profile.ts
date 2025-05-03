@@ -560,7 +560,7 @@ router.get('/profile/get/:username', handleErrorAsync(async (req, res) => {
             users.bannedReason,
             users.bannedTerms,
             users.bannedBy,
-            users.roles != '' AS team
+            users.roles NOT IN ('', '*-external') AS team
         FROM users
         WHERE users.usernameNorm = ${normalise(req.params.username)}
     `);
@@ -580,7 +580,7 @@ router.get('/profile/get-id/:id', handleErrorAsync(async (req, res) => {
             users.bannedReason,
             users.bannedTerms,
             users.bannedBy,
-            users.roles != '' AS team
+            users.roles NOT IN ('', '*-external') AS team
         FROM users
         WHERE users.id = ${req.params.id}
     `);
