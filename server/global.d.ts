@@ -2,6 +2,7 @@ import type { LocaleDescription } from '../locale/locales.ts';
 import type { User } from '../src/user.ts';
 
 import type { Database } from './db.ts';
+
 import type { PermissionArea } from '~/src/helpers.ts';
 
 declare global {
