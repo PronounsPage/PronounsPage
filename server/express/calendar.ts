@@ -92,7 +92,7 @@ const eventsSummary = async (config: Config, day: Day, locale: LocaleDescription
     const eventsRaw = calendar.getCurrentYear()!.eventsByDate[day.toString()];
 
     const link = `${locale.url}/${encodeURIComponent(config.calendar!.route!)}/${day}`;
-    const image = `${locale.url}/calendar/${day}.png`;
+    const image = `${locale.url}/calendar/${locale.code}/${day}.png`;
 
     let message = null;
     const events = [];
