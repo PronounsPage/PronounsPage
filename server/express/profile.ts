@@ -6,7 +6,6 @@ import * as Sentry from '@sentry/node';
 import { Router } from 'express';
 import type { Request, Response } from 'express';
 import { getH3Event } from 'h3-express';
-import md5 from 'js-md5';
 import type { ParsedQs } from 'qs';
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
@@ -19,6 +18,7 @@ import {
     now,
     isValidLink,
     newDate,
+    sha256,
 } from '../../src/helpers.ts';
 import { normaliseUrl } from '../../src/links.ts';
 import type { Opinion } from '../../src/opinions.ts';
@@ -524,7 +524,7 @@ const fetchProfilesRoute = async (req: Request, res: Response, locale: string, u
         });
     }
 
-    user.emailHash = md5(user.email);
+    user.emailHash = await sha256(user.email);
     delete user.email;
     user.avatar = await avatar(req.db, user);
 

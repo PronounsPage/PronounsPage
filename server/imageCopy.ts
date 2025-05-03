@@ -1,10 +1,8 @@
 import { S3 } from '@aws-sdk/client-s3';
 import { loadImage, createCanvas } from 'canvas';
-import md5 from 'js-md5';
 
-import { newDate } from '../src/helpers.ts';
-
-import { awsConfig, awsParams } from './aws.ts';
+import { awsConfig, awsParams } from '~/server/aws.ts';
+import { newDate, sha256 } from '~/src/helpers.ts';
 
 const s3 = new S3(awsConfig);
 
@@ -23,7 +21,7 @@ export default async (prefix: string, url: string, ttlDays: number | null = null
 
     const isSvg = url.toLowerCase().replace(/\?.*$/, '').endsWith('.svg') || url.startsWith('data:image/svg+xml');
 
-    const key = `${prefix}/${md5(url)}.${isSvg ? 'svg' : 'png'}`;
+    const key = `${prefix}/${await sha256(url)}.${isSvg ? 'svg' : 'png'}`;
 
     try {
         const metadata = await s3.headObject({ Key: key, ...awsParams });
