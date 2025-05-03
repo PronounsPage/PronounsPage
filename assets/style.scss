@@ -157,6 +157,10 @@ img.icon, svg.icon {
     text-align: center;
 }
 
+.favicon {
+    height: 1em;
+}
+
 @each $breakpoint in map-keys($grid-breakpoints) {
     @include media-breakpoint-up($breakpoint) {
         $infix: breakpoint-infix($breakpoint, $grid-breakpoints);

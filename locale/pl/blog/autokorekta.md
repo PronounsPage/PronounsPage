@@ -104,7 +104,7 @@ powołać się na osoby z autorytetem w dziedzinie językoznawstwa,
 artykuły, wywiady, teksty kultury etc. – lub załączyć link do powyższej petycji.
 
 ::prose-details
-{favicon=sjp.pl/favicon.ico} SJP.pl: {favicon=libreoffice.org/themes/libreofficenew/favicon.ico} LibreOffice, {favicon=mozilla.org/media/img/favicons/firefox/browser/apple-touch-icon.79c2abeb4e35.png} Firefox, {favicon=google.com/chrome/static/images/favicons/favicon-32x32.png} Chrome
+![Favicon](https://sjp.pl/favicon.ico){.favicon} SJP.pl: ![Favicon](https://libreoffice.org/themes/libreofficenew/favicon.ico){.favicon} LibreOffice, ![Favicon](https://mozilla.org/media/img/favicons/firefox/browser/apple-touch-icon.79c2abeb4e35.png){.favicon} Firefox, ![Favicon](https://google.com/chrome/static/images/favicons/favicon-32x32.png){.favicon} Chrome
 
 #content
 Wiele programów open source, jak
@@ -129,7 +129,7 @@ Nie planują ich przywrócić. Zmisgenderyzowali też osobę, z którą pisali.
 ::
 
 ::prose-details
-{favicon=ssl.gstatic.com/docs/documents/images/kix-favicon7.ico} Google Docs
+![Favicon](https://ssl.gstatic.com/docs/documents/images/kix-favicon7.ico){.favicon} Google Docs
 
 #content
 Po kliknięciu na podkreślone na czerwono słowo wybierz ikonę okienka dialogowego z wykrzyknikiem. Potem wybierz „Podaj więcej informacji”.
@@ -146,7 +146,7 @@ by program nie zaznaczał słów z końcówkami dla rodzaju neutralnego w 1. i 2
 ::
 
 ::prose-details
-{favicon=ssl.gstatic.com/translate/favicon.ico} Google Translate
+![Favicon](https://ssl.gstatic.com/translate/favicon.ico){.favicon} Google Translate
 
 #content
 W okienku z polskim tłumaczeniem obcego tekstu kliknij na przycisk „Zaproponuj zmianę” i wpisz wersję neutralną.
@@ -157,21 +157,21 @@ Możesz również kliknąć na „Send feedback” w prawym dolnym rogu, by wpis
 ::
 
 ::prose-details
-{favicon=c.s-microsoft.com/favicon.ico?v2} Microsoft Office, Microsoft Word
+![Favicon](https://c.s-microsoft.com/favicon.ico?v2){.favicon} Microsoft Office, Microsoft Word
 
 #content
 W menu „Pomoc” kliknij na „Feedback”, a następnie „Coś mi się nie podoba”.
 ::
 
 ::prose-details
-{favicon=apple.com/favicon.ico} Apple, iPhone keyboard
+![Favicon](https://apple.com/favicon.ico){.favicon} Apple, iPhone keyboard
 
 #content
 Wypełnij formularz na stronie [Apple](https://www.apple.com/feedback/iphone/).
 ::
 
 ::prose-details
-{favicon=android.com/favicon.ico} Android keyboard (GBoard)
+![Favicon](https://android.com/favicon.ico){.favicon} Android keyboard (GBoard)
 
 #content
 Podążaj za [instrukcją ze strony Google](https://support.google.com/gboard/answer/9430776?hl=en&ref_topic=9023899).
