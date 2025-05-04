@@ -10,6 +10,10 @@ import { rootDir } from '~/server/paths.ts';
 import { extractMetadata } from '~/src/blog/metadata.ts';
 import type { PostWithContent } from '~/src/blog/metadata.ts';
 
+export const fetchPost = async (slug: string): Promise<string> => {
+    return $fetch(`/blog/${slug}.html`);
+};
+
 export const getPosts = defineCachedFunction(async (config: Config): Promise<PostWithContent[]> => {
     const dir = `${rootDir}/locale/${config.locale}/blog`;
     const posts: PostWithContent[] = [];

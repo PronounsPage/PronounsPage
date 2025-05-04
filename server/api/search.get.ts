@@ -8,7 +8,7 @@ import type { RuntimeConfig } from 'nuxt/schema';
 
 import type { Config } from '~/locale/config.ts';
 import localeDescriptions from '~/locale/locales.ts';
-import { getPosts } from '~/server/blog.ts';
+import { fetchPost, getPosts } from '~/server/blog.ts';
 import { getLocale, loadCalendar, loadConfig, loadPronounLibrary, loadTranslator } from '~/server/data.ts';
 import { getInclusiveEntries } from '~/server/inclusive.ts';
 import { getNounEntries } from '~/server/nouns.ts';
@@ -734,14 +734,12 @@ const kinds: SearchKind[] = [
                 return [];
             }
 
-            const translator = await loadTranslator(config.locale);
             const documents: SearchDocument[] = [];
             for (const post of (await getPosts(config))) {
-                // exclude title, date and author from searchable content
-                const trimmed = post.content.replace(/^(.+\n+){2}/, '');
-                const markdown = marked(trimmed);
-                const parsed = await parseMarkdown(markdown, translator);
-                const text = JSDOM.fragment(parsed.content ?? '').textContent;
+                /* // exclude title, date and author from searchable content
+                const trimmed = post.content.replace(/^(.+\n+){2}/, ''); */
+                const content = await fetchPost(post.slug);
+                const text = JSDOM.fragment(content ?? '').textContent;
                 if (text !== null && config.links.enabled && config.links.blog) {
                     documents.push({
                         id: documents.length,
