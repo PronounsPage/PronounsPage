@@ -32,18 +32,6 @@ const translationMode = async () => {
     store.showTranslationMode();
     translationModeVisibleCookie.value = 'true';
 };
-
-const adsVisible = ref(false);
-onMounted(() => {
-    adsVisible.value = parseInt(localStorage.getItem('adsVisible') || '0') === 1;
-});
-const toggleAds = async () => {
-    if (!isGranted()) {
-        return;
-    }
-    localStorage.setItem('adsVisible', adsVisible.value ? '0' : '1');
-    window.location.reload();
-};
 </script>
 
 <template>
