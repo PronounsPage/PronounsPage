@@ -667,7 +667,7 @@ contact:
         extra: []
         logo: 'Búmerkið hjá kollektivinum er ein samanblanding av íkonið fyri tvørkynd og eina talubløðru sum ímyndar mál.'
         members: 'Núverandi limir'
-        member: 'Limir í kollektivinum'
+        member: 'Limur av kollektivinum'
         upcoming: 'Komandi málútgávur'
         join:
             header: 'Kom við!'
