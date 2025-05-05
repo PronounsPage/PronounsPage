@@ -11,8 +11,8 @@ pronouns:
     enabled: true
     morphemes:
         - 'pronoun_nominative'
-        - 'pronoun_accusative'
         - 'pronoun_genitive'
+        - 'pronoun_accusative'
         - 'pronoun_dative'
         - 'adjective_ur'
         - 'adjective_ao'
@@ -35,7 +35,7 @@ pronouns:
         examples: ['hann&hon', 'hann&tey', 'hon&tey']
     null:
         routes: ['sleppa-undan', 'eingin-fornøvn', 'null', 'fornavnleys', 'nullnavn']
-        examples: [':Andrea', ':S']
+        examples: [':Mikkjal', ':Sigga']
         ideas:
             -
                 header: 'Brúka nøvn ella forbókstavir ístaðin fyri fornøvn'
@@ -74,9 +74,17 @@ pronouns:
                     - ['Keypti tú Teu hennara gávu?', 'Keypti tú eina gávu til Teu?']
                     - ['Ja, eg kepti gávuna til hana. Eg gevi henni gávuna í morgin.', 'Ja, eg keypti gávuna. Eg fari at geva gávuna í morgin.']
     emoji:
-        description: 'Kenslutegn-fornøvn (Emojiself)'
+        description: 'Kenslutekn-fornøvn'
         history: '{https://lgbta.wikia.org/wiki/Emojiself_Pronouns="Emojiself"} fornøvn eru ætlað til samskifti á netinum og skulu ikki úttalast.'
-        morphemes: {}
+        morphemes:
+            pronoun_nominative: '#'
+            pronoun_genitive: '#''sa'
+            pronoun_accusative: '#'
+            pronoun_dative: '#'
+            adjective_ur: ''
+            adjective_ao: 'ø'
+            adjective_ur_t: ''
+            adjective_ur_urt: 'ur'
         examples: ['💫', '💙']
     mirror:
         route: 'spegl'
@@ -102,7 +110,8 @@ sources:
     route: 'keldur'
     submit: true
     mergePronouns: {}
-    extraTypes: ['sleppa-undan', 'nounself']
+    # extraTypes: ['sleppa-undan', 'nounself']
+    extraTypes: []
 
 nouns:
     enabled: true
@@ -155,7 +164,7 @@ terminology:
             text: 'politikkur'
         -
             key: 'prejudice'
-            text: 'fordómur'
+            text: 'fordómar'
     route: 'orð'
 
 names:
@@ -227,11 +236,11 @@ profile:
     enabled: true
     editorEnabled: true
     defaultWords:
+        # -
+        #     header: 'Virðingaorðingar'
+        #     values: ['[eingin virðingaorðing]', 'harri', 'frøkun', 'frú', 'frændur', 'tygum']
         -
-            header: 'Virðingaorðing'
-            values: ['[eingin virðingaorðing]', 'harri', 'frøkun', 'frú', 'frændur', 'tygum']
-        -
-            header: 'Persóns og familju lýsingar'
+            header: 'Persóns- og familjulýsingar'
             values: ['persónur', 'maður', 'kvinna', 'jassur', 'knassi', 'stavnur', 'drongur', 'genta', 'systir', 'beiggji', 'systkin']
         -
             header: 'Fagurorð'
