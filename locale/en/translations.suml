@@ -1384,6 +1384,12 @@ privacy:
             It uses cookies that enable it to serve ads to our users based on previous visits to our site and other sites.
             You may opt out of personalised advertising by not giving your consent when prompted
             by clicking this link:
+        geniee: >
+            In order to fund the project we show ads using third party vendors, including <strong>Geniee</strong>,
+            whose privacy policy is available {https://en.geniee.co.jp/privacy/=here}.
+            It uses cookies that enable it to serve ads to our users based on previous visits to our site and other sites.
+            You may opt out of personalised advertising by not giving your consent when prompted
+            by clicking this link:
         logsBackups: >
             Logs and backups are stored for no longer than 18 months.
         gdpr: >

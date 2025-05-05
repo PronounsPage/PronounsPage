@@ -78,6 +78,7 @@ export default defineNuxtPlugin((nuxtApp) => {
         return new Promise((resolve, reject) => {
             const script = document.createElement('script');
             script.setAttribute('src', src);
+            script.async = true;
             if (nonce) {
                 script.setAttribute('nonce', nonce);
             }

@@ -105,20 +105,15 @@ const toggleAds = async () => {
                                 <T>contact.contribute.design.header</T>
                             </nuxt-link>
                         </li>
-                        <li v-if="config.ads && config.ads.enabled && $isGranted()" class="mb-2">
-                            <a href="#" @click.prevent="toggleAds">
-                                <Icon v="ad" />
-                                [admins]
-                                <span v-if="adsVisible">Disable ads</span>
-                                <span v-else>Enable ads</span>
-                            </a>
-                        </li>
                         <li v-if="config.ads && config.ads.enabled && $isGranted('*')" class="mb-2">
                             <a href="#" @click.prevent="store.toggleAdPlaceholdersVisible()">
                                 <Icon v="ad" />
                                 [admins]
                                 Toggle ad placeholder visibility
                             </a>
+                        </li>
+                        <li v-if="config.ads && config.ads.enabled && $isGranted()" class="mb-2">
+                            <AdsProviderSwitch />
                         </li>
                     </ul>
 
