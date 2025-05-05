@@ -31,7 +31,7 @@ export default defineEventHandler(async (event) => {
         conditions.push(SQL`p.locale=${locale}`);
     }
     if (query.adminsFilter) {
-        conditions.push(SQL`u.roles != ''`);
+        conditions.push(SQL`(u.roles != '' AND u.roles != '*-external')`);
     }
 
     let conditionsSql = SQL``;

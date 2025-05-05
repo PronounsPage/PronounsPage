@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useStorage } from '@vueuse/core';
 import sorter from 'avris-sorter';
 import { useCookie } from 'nuxt/app';
 
@@ -16,6 +17,13 @@ const TESTER_PASSWORD_HASH = '3754c03824c4ea3b13e7b4b2d7ad35992dbf64f9ee680493fc
 declare global {
     interface Window {
         dataLayer: unknown[];
+        gnshbrequest: {
+            cmd: any[];
+            forceInternalRequest: () => void;
+        };
+        adpushup: {
+            que: any[];
+        };
     }
 }
 
@@ -82,26 +90,70 @@ const confirmAge = async (): Promise<void> => {
     localStorage.setItem('ageConfirmed', '1');
 };
 
+const provider = useStorage<string | null>('ads-provider', null);
+
+if (provider.value === null) {
+    provider.value = Math.random() < 0.5 ? 'publift' : 'pushup';
+}
+
 const adsEnabled = computed((): boolean => {
-    if (isGranted()) {
-        const adsVisible = parseInt(localStorage.getItem('adsVisible') || '0') === 1;
-        if (!adsVisible) {
-            return false;
-        }
+    if (isGranted() && provider.value === 'none') {
+        return false;
     }
 
     return !!config.ads?.enabled && import.meta.env?.APP_ENV === 'production';
 });
+
+const loadAdsForProvider = {
+    publift: async (): Promise<void> => {
+        await loadScript(
+            'publift',
+            'https://cdn.fuseplatform.net/publift/tags/2/3329/fuse.js',
+            undefined,
+            'head',
+        );
+    },
+    geniee: async (): Promise<void> => {
+        window.gnshbrequest = window.gnshbrequest || { cmd: [] };
+        window.gnshbrequest.cmd.push(function () {
+            window.gnshbrequest.forceInternalRequest();
+        });
+
+        await loadScript(
+            'gpt',
+            'https://securepubads.g.doubleclick.net/tag/js/gpt.js',
+            undefined,
+            'head',
+        );
+        await loadScript(
+            'geniee',
+            'https://cpt.geniee.jp/hb/v1/222988/2860/wrapper.min.js',
+            undefined,
+            'head',
+        );
+    },
+    pushup: async (): Promise<void> => {
+        await loadScript(
+            'adpushup',
+            'https://cdn.adpushup.com/47589/adpushup.js',
+            undefined,
+            'head',
+        );
+    },
+};
+
 const loadAds = async (): Promise<void> => {
     if (!adsEnabled.value) {
         return;
     }
 
     try {
-        await loadScript(
-            'publift',
-            'https://cdn.fuseplatform.net/publift/tags/2/3329/fuse.js',
-        );
+        console.log('loading', provider.value);
+        const key = provider.value as keyof typeof loadAdsForProvider;
+        if (!Object.hasOwn(loadAdsForProvider, key)) {
+            throw new Error(`Invalid provider: ${key}`);
+        }
+        await loadAdsForProvider[key]();
     } catch (error) {
         if (error instanceof LoadScriptError) {
             return;

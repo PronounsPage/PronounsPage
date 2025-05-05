@@ -201,7 +201,7 @@ const links = computed((): HeaderLink[] => {
             textLong: user.value ? `@${user.value.username}` : translator.translate('user.headerLong'),
             extra: ['/editor', user.value ? `/@${user.value.username}` : null],
         });
-        if (isGranted('panel')) {
+        if (isGranted('panel') || isGranted('external')) {
             links.push({
                 name: 'admin',
                 icon: 'user-cog',
