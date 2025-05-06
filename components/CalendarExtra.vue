@@ -49,7 +49,7 @@ const icsLink = computed(() => {
                     </a>
                 </p>
             </div>
-            <div v-if="!day" class="px-1">
+            <div v-if="!day && icsLink" class="px-1">
                 <p class="h5">
                     iCalendar:
                 </p>

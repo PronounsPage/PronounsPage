@@ -1,3 +1,7 @@
+<script setup lang="ts">
+const config = useConfig();
+</script>
+
 <template>
     <ul class="list-unstyled mb-4">
         <li class="mb-2">
@@ -49,17 +53,3 @@
         </li>
     </ul>
 </template>
-
-<script lang="ts">
-import { defineComponent } from 'vue';
-
-import useConfig from '../composables/useConfig.ts';
-
-export default defineComponent({
-    setup() {
-        return {
-            config: useConfig(),
-        };
-    },
-});
-</script>
