@@ -20,6 +20,47 @@ pronouns:
         - 'plural_indefinite_article'
         - 'inflection_c'
         - 'possessive'
+    grammarTables:
+        -
+            columnHeader:
+                -
+                    name: 'Pronombre'
+                -
+                    name: 'Pr. de objeto directo'
+                -
+                    name: 'Artículo determinado'
+                -
+                    name: 'Artículo indeterminado'
+                -
+                    name: 'Flexión'
+            sections:
+                -
+                    header:
+                        name: 'Singular'
+                    variants:
+                        -
+                            cells:
+                                - 'pronoun'
+                                - 'de_pronoun'
+                                - 'definite_article'
+                                - 'indefinite_article'
+                                -
+                                    morpheme: 'inflection'
+                                    prefix: '-'
+                -
+                    header:
+                        name: 'Plural'
+                    variants:
+                        -
+                            cells:
+                                - 'plural_pronoun'
+                                - ~
+                                - 'plural_definite_article'
+                                - 'plural_indefinite_article'
+                                -
+                                    morpheme: 'inflection'
+                                    prefix: '-'
+                                    suffix: 's'
     route: 'pronomes'
     any: 'any'
     plurals: false

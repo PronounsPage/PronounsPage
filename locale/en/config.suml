@@ -16,6 +16,29 @@ pronouns:
         - 'possessive_determiner'
         - 'possessive_pronoun'
         - 'reflexive'
+    grammarTables:
+        -
+            columnHeader:
+                -
+                    name: 'Subject'
+                -
+                    name: 'Object'
+                -
+                    name: 'Possessive determiner'
+                -
+                    name: 'Possessive pronoun'
+                -
+                    name: 'Reflexive'
+            sections:
+                -
+                    variants:
+                        -
+                            cells:
+                                - 'pronoun_subject'
+                                - 'pronoun_object'
+                                - 'possessive_determiner'
+                                - 'possessive_pronoun'
+                                - 'reflexive'
     route: 'pronouns'
     any: 'any'
     plurals: true

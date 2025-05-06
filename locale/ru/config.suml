@@ -23,6 +23,73 @@ pronouns:
         - 'adjective'
         - 'possessive'
         - 'definitive'
+    grammarTables:
+        -
+            columnHeader:
+                -
+                    name: 'именительный'
+                -
+                    name: 'родительный'
+                -
+                    name: 'дательный'
+                -
+                    name: 'винительный'
+                -
+                    name: 'творительный'
+                -
+                    name: 'предложный'
+            sections:
+                -
+                    variants:
+                        -
+                            cells:
+                                - 'nominative'
+                                -
+                                    -
+                                        morpheme: 'genitive'
+                                    -
+                                        morpheme: 'genitive_with_preposition'
+                                - 'dative'
+                                - 'accusative'
+                                -
+                                    -
+                                        morpheme: 'instrumental'
+                                    -
+                                        morpheme: 'instrumental_with_preposition'
+                                - 'prepositional'
+        -
+            columnHeader:
+                -
+                    name: 'Окончание невозвратных глаголов в пр. в.'
+                -
+                    name: 'Окончание возвратных глаголов в пр. в.'
+                -
+                    name: 'Окончание кратких прилагательных'
+                -
+                    name: 'Окончание прилагательных'
+                -
+                    name: 'Притяжательное местоимение'
+                -
+                    name: 'Определительное местоимение'
+            sections:
+                -
+                    variants:
+                        -
+                            cells:
+                                -
+                                    morpheme: 'nonreflexive_verb_past'
+                                    prefix: '–'
+                                -
+                                    morpheme: 'reflexive_verb_past'
+                                    prefix: '–'
+                                -
+                                    morpheme: 'short_adjective'
+                                    prefix: '–'
+                                -
+                                    morpheme: 'adjective'
+                                    prefix: '–'
+                                - 'possessive'
+                                - 'definitive'
     route: 'pronouns'
     any: 'any'
     plurals: true

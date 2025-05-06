@@ -514,7 +514,7 @@ export class Pronoun {
     }
 
     toExampleValues(counter = 0): ExampleValues {
-        return { morphemeValues: this.toMorphemeValues(counter) };
+        return { morphemeValues: this.toMorphemeValues(counter), plural: this.isPlural(counter) };
     }
 
     isInterchangable(morpheme: string): boolean {
