@@ -1,6 +1,7 @@
 import type { Engine, LanguageCode, VoiceId } from '@aws-sdk/client-polly';
 
 import type { Category } from '~/src/classes.ts';
+import type { GrammarTablesDefinition } from '~/src/language/grammarTables.ts';
 
 export type Toggable<T> = ({ enabled: true } & T) | { enabled: false } & Partial<T>;
 
@@ -159,6 +160,10 @@ export interface PronounsConfig {
      * typically named after their grammatical function in english snake_case
      */
     morphemes: string[];
+    /**
+     * grammar table definitions to show morphemes in a compact way
+     */
+    grammarTables?: GrammarTablesDefinition;
     /**
      * route path for any pronoun usage (translated)
      * `false` means that it is disabled

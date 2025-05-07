@@ -14,6 +14,23 @@ pronouns:
         - 'strengthening'
         - 'first_article'
         - 'second_article'
+    grammarTables:
+        -
+            columnHeader:
+                -
+                    name: 'Nominativ/Acuzativ/Vocativ'
+                -
+                    name: 'Dativ/Genitiv'
+                -
+                    name: 'Întărire'
+            sections:
+                -
+                    variants:
+                        -
+                            cells:
+                                - 'pronoun_n'
+                                - 'pronoun_dg'
+                                - 'strengthening'
     route: 'pronume'
     any: 'oricare'
     plurals: true

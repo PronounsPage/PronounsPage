@@ -18,6 +18,26 @@ pronouns:
         - 'adjective_ao'
         - 'adjective_ur_t'
         - 'adjective_ur_urt'
+    grammarTables:
+        -
+            columnHeader:
+                -
+                    name: 'Hvørfall'
+                -
+                    name: 'Hvønnfall'
+                -
+                    name: 'Hvørjumfall'
+                -
+                    name: 'Hvørsfall'
+            sections:
+                -
+                    variants:
+                        -
+                            cells:
+                                - 'pronoun_nominative'
+                                - 'pronoun_accusative'
+                                - 'pronoun_dative'
+                                - 'pronoun_genitive'
     route: 'fornøvn'
     any: 'øll'
     plurals: true

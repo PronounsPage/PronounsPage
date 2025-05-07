@@ -42,8 +42,8 @@ const link = computed((): string | null => {
         <div class="card-body">
             <slot></slot>
         </div>
-        <div v-if="path" class="card-footer">
-            <LinkInput v-if="addPronoun === undefined" :link="link" />
+        <div v-if="path && link" class="card-footer">
+            <LinkInput v-if="addPronoun === undefined" :link />
             <div v-else class="input-group my-2">
                 <input class="form-control" readonly :value="path">
                 <button

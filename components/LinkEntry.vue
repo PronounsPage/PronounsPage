@@ -1,3 +1,11 @@
+<script setup lang="ts">
+import type { Link } from '~/locale/config.ts';
+
+defineProps<{
+    link: Link;
+}>();
+</script>
+
 <template>
     <li class="my-2">
         <Icon :v="link.icon" :set="link.iconSet || 'l'" />
@@ -28,16 +36,3 @@
         </blockquote>
     </li>
 </template>
-
-<script lang="ts">
-import { defineComponent } from 'vue';
-import type { PropType } from 'vue';
-
-import type { Link } from '~/locale/config.ts';
-
-export default defineComponent({
-    props: {
-        link: { required: true, type: Object as PropType<Link> },
-    },
-});
-</script>

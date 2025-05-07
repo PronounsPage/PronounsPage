@@ -10,7 +10,7 @@ import { useMainStore } from '~/store/index.ts';
 
 const translationModeVisibleCookie = useCookie('translationModeVisible', sessionCookieSetting);
 
-const { $translator: translator, $isGranted: isGranted } = useNuxtApp();
+const { $translator: translator } = useNuxtApp();
 const config = useConfig();
 const store = useMainStore();
 

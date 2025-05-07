@@ -14,6 +14,29 @@ pronouns:
         - 'pronominal_poss'
         - 'predicative_poss'
         - 'dative'
+    grammarTables:
+        -
+            columnHeader:
+                -
+                    name: 'Onderwerp'
+                -
+                    name: 'Lijdend voorwerp'
+                -
+                    name: 'Meewerkend voorwerp'
+                -
+                    name: 'Bezittelijk (bijvoeglijk)'
+                -
+                    name: 'Bezittelijk (zelfstandig)'
+            sections:
+                -
+                    variants:
+                        -
+                            cells:
+                                - 'nominative'
+                                - 'accusative'
+                                - 'dative'
+                                - 'pronominal_poss'
+                                - 'predicative_poss'
     route: 'voornaamwoorden'
     any: 'elk'
     plurals: false
