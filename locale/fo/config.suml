@@ -27,25 +27,35 @@ pronouns:
         startPronoun: 'hann'
         slashes: true
     multiple:
-        name: 'Interchangeable forms'
+        name: 'Formar ið kunnu skiftast um'
         description: >
             Fleiri ikki-biner fólk brúka meira enn ein form
-            og hava tað fínt við at vera umrødd við øllum teimum formunum.
+            og hava tað fínt við at vera umrødd við øllum tveimum formunum.
             Summi dáma væl, tá onnur skifta millum teir formarnar, tá tosað verður um tey.
-        examples: ['hann&hon', 'hann&tey', 'hon&tey']
+        examples: ['hann&hon', 'hann&tey', 'hon&tey/:fleirtal']
     null:
-        routes: ['sleppa-undan', 'eingin-fornøvn', 'null', 'fornavnleys', 'nullnavn']
-        examples: [':Mikkjal', ':Sigga']
+        routes: ['sleppa-undan', 'eingin-fornøvn', 'null', 'fornavnleys']
+        # morphemes:
+        #     pronoun_subject: '#'
+        #     pronoun_nominative: '#'
+        #     pronoun_genitive: '#''sa'
+        #     pronoun_accusative: '#'
+        #     pronoun_dative: '#'
+        #     adjective_ur: ''
+        #     adjective_ao: 'ø'
+        #     adjective_ur_t: ''
+        #     adjective_ur_urt: 'ur'
+        # examples: [':Mikkjal', ':Sigga']
         ideas:
             -
                 header: 'Brúka nøvn ella forbókstavir ístaðin fyri fornøvn'
                 normative: true
                 examples:
-                    - ['Eg tosaði við hann í gjár.', 'Eg tosaði við I talked to {/:Sofía=Sofíu} í gjár']
-                    - ['Hon er øgiliga vøkur', '{/:Sissal=Sissal} er øgiliga vøkur']
+                    - ['Eg tosaði við henni í gjár.', 'Eg tosaði við Sofíu í gjár']
+                    - ['Hann er øgiliga vakur', 'Sissal er øgiliga vakur']
                     -
                         - 'Hennara roynd byrjar skjótt'
-                        - 'Royndin hjá {/:J=J} byrjar skjótt'
+                        - 'Royndin hjá J byrjar skjótt'
             -
                 header: 'Tolsøgn'
                 normative: true
@@ -93,7 +103,7 @@ pronouns:
             Ein persónur, sum brúkar spegilsfornøvn, vil verða nevndur við somu fornøvnum sum tann, sum tosar.
         example:
             - 'Persónur A brúkar spegilsfornøvn.'
-            - 'Persónur B brúkar {/hon=hon/hennara}, so tá hon tosar um persón A, brúkar hon "hon/hennara" at umtalað við hana við'
+            - 'Persónur B brúkar {/hon=hon/hennara}, so tá hon tosar um persón A, brúkar hon "hon/hennara" at umtalað hana við'
             - 'Persónur C brúkar {/tey=tey/teirra} skiftandi við {/hin=hin/hinara}, so tá tey tosar um persón A, brúkar hin antin tey/teirra ella hin/hinara til at umtalað hina við.'
     others: 'Onnur fornøvn'
 
@@ -149,7 +159,7 @@ terminology:
             text: 'kyn'
         -
             key: 'gender expression'
-            text: 'Kynsúttrykk'
+            text: 'kynsúttrykk'
         -
             key: 'relationship model'
             text: 'sambandsmodell'

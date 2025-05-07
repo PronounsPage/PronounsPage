@@ -1,5 +1,5 @@
 title: 'Pronouns.page'
-domain: 'fo.pronouns.page'
+domain: 'fo.localhost:3000/'
 description: 'Dømi av hvussu man brúkar persónlig fornøvn og kynsnevtralt mál.'
 
 home:
@@ -85,9 +85,8 @@ pronouns:
             sleppa undan fornøvn við passivari rødd, ella við at umorða setningin.
             Sí: {https://web.archive.org/web/20211214214513/https://twitter.com/lypomania/status/1290274971642544128=lypomania's guide},
             {https://web.archive.org/web/20230326021305/https://www.lgbtqia.wiki/wiki/Nullpronominal=Nullpronominal á LGBTA Wiki}
-
-        button: 'Ger eina leinkju við einum navni ella byrjanarstavi'
-        base: 'Navn ella byrjanarstav'
+        # button: 'Ger eina leinkju við einum navni ella byrjanarstavi'
+        # base: 'Navn ella byrjanarstav'
     emoji:
         button: 'Ger eina leinkju við eitt kenslutekn'
         base: 'Kenslutekn (minst til at skifta til knappaborðið við kensluteknum á tínari eind)'
@@ -1077,6 +1076,15 @@ profile:
                 description: 'Bert innritaðarbrúkarar kunnu síggja títt fulla kort.'
         always: 'Títt brúkaranavn, vangamynd, og fornøvn eru almen líkamikið hvørja sjónligheitsstilling tú velur.'
         accessDenied: 'Hettar kortið kann bert sýggjast av innritaðar brúkarar.'
+    blocks:
+        header: 'Blokeraðar brúkarar'
+        action: 'Blokkera hendan persónin'
+        confirm: 'Ert tú sikkur í at tú vilt blokkera @%username%? Tú fert ikki at kunna síggja kortini hjá hvørjum ørðum ella koyra hvønn annan í sín skarað. Tú kanst bakka hesa broytingina aftur á Brúkara síðuni.'
+        unblock:
+            action: 'Óblokkera hendan persónin'
+            confirm: 'Ert tú sikkur í at tú vilt óblokkera @%username%? Tú fert at kunna síggja kortini hjá hvørjum ørðum og koyra hvønn annan í sín skarað.'
+        empty: 'Tú hevur ikki blokkerað nakrar brúkarar.'
+        instruction: 'Tú kanst blokkera ein persón við at vitja teirra vanga.'
 
 # TODO
 
