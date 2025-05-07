@@ -52,7 +52,7 @@ pronouns:
             Fleiri ikki-biner fólk brúka meira enn ein form
             og hava tað fínt við at vera umrødd við øllum tveimum formunum.
             Summi dáma væl, tá onnur skifta millum teir formarnar, tá tosað verður um tey.
-        examples: ['hann&hon', 'hann&tey', 'hon&tey/:fleirtal']
+        examples: ['hann&hon', 'hann&tey', 'hon&tey']
     null:
         routes: ['sleppa-undan', 'eingin-fornøvn', 'null', 'fornavnleys']
         # morphemes:
