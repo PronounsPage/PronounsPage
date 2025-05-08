@@ -2,7 +2,6 @@
 import type NounsSubmitForm from '~/components/nouns/NounsSubmitForm.vue';
 import { Noun } from '~/src/classes.ts';
 import type { Filter } from '~/src/classes.ts';
-import { buildDict } from '~/src/helpers.ts';
 import { availableGenders } from '~/src/nouns.ts';
 
 const props = defineProps<{
@@ -23,22 +22,11 @@ watch(filter, () => {
 const form = useTemplateRef<InstanceType<typeof NounsSubmitForm>>('form');
 
 const nounsAsyncData = useAsyncData(async () => {
-    const nounsRaw = await $fetch('/api/nouns');
-
-    return buildDict(function* () {
-        const sorted = nounsRaw.sort((a, b) => {
-            if (a.approved && !b.approved) {
-                return 1;
-            }
-            if (!a.approved && b.approved) {
-                return -1;
-            }
-            return a.masc.toLowerCase().localeCompare(b.masc.toLowerCase(), config.locale);
-        });
-        for (const w of sorted) {
-            yield [w.id, new Noun(config, w)];
-        }
-    });
+    const collator = Intl.Collator(config.locale);
+    return Object.fromEntries((await $fetch('/api/nouns'))
+        .map((nounRaw) => new Noun(config, nounRaw))
+        .toSorted((a, b) => a.compare(b, collator))
+        .map((noun) => [noun.id, noun]));
 }, {
     immediate: false,
 });

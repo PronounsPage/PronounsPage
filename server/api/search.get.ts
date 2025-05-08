@@ -17,10 +17,11 @@ import { getSourcesEntries } from '~/server/sources.ts';
 import { getTermsEntries } from '~/server/terms.ts';
 import { shortForVariant } from '~/src/buildPronoun.ts';
 import { Day } from '~/src/calendar/helpers.ts';
+import { Noun } from '~/src/classes.ts';
 import { getUrlForLocale } from '~/src/domain.ts';
 import forbidden from '~/src/forbidden.ts';
 import { clearLinkedText, buildImageUrl } from '~/src/helpers.ts';
-import { genders, gendersWithNumerus } from '~/src/nouns.ts';
+import { gendersWithNumerus } from '~/src/nouns.ts';
 import parseMarkdown from '~/src/parseMarkdown.ts';
 import { normaliseQuery, validateQuery } from '~/src/search.ts';
 import type { SearchDocument } from '~/src/search.ts';
@@ -616,19 +617,18 @@ const kinds: SearchKind[] = [
             const base = encodeURIComponent(config.nouns.route);
 
             const db = useDatabase();
-            const nouns = await getNounEntries(db, () => false, config.locale);
+            const nouns = (await getNounEntries(db, () => false, config.locale))
+                .map((nounRaw) => new Noun(config, nounRaw));
             return nouns.map((noun, id): SearchDocument => {
-                const firstWords = genders
-                    .filter((gender) => noun[gender])
-                    .map((gender) => noun[gender].split('|')[0]);
+                const firstWords = noun.firstWords;
                 return {
                     id,
                     kind: this.kind,
                     url: `/${base}?filter=${firstWords[0]}`,
                     title: firstWords.join(' – '),
                     content: gendersWithNumerus
-                        .filter((genderWithNumerus) => noun[genderWithNumerus])
-                        .map((genderWithNumerus) => noun[genderWithNumerus].replaceAll('|', ', '))
+                        .filter((genderWithNumerus) => noun[genderWithNumerus] && noun[genderWithNumerus].length > 0)
+                        .map((genderWithNumerus) => noun[genderWithNumerus])
                         .join(' – '),
                 };
             });

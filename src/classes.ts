@@ -6,7 +6,7 @@ import type { Translator } from './translator.ts';
 import type { NounTemplatesData } from '~/locale/data.ts';
 import type { Example, ExampleValues } from '~/src/language/examples.ts';
 import { getBaseMorpheme, MorphemeValues } from '~/src/language/morphemes.ts';
-import { gendersWithNumerus } from '~/src/nouns.ts';
+import { gendersWithNumerus, genders } from '~/src/nouns.ts';
 
 export class PronounExample {
     singular: Example;
@@ -835,21 +835,20 @@ export class PronounLibrary {
 
 export interface NounRaw {
     id: string;
-    masc: string;
-    fem: string;
-    neutr: string;
-    nb?: string;
-    mascPl: string;
-    femPl: string;
-    neutrPl: string;
-    nbPl?: string;
-    categories?: string | null;
-    sources?: string | null;
+    masc?: string[];
+    fem?: string[];
+    neutr?: string[];
+    nb?: string[];
+    mascPl?: string[];
+    femPl?: string[];
+    neutrPl?: string[];
+    nbPl?: string[];
+    categories?: string[];
+    sources?: string[];
     sourcesData?: SourceRaw[];
     approved?: boolean;
-    base_id?: string | null;
+    base?: string | null;
     author?: string | null;
-    declension?: NounDeclension | null;
 }
 
 export class Noun implements Entry {
@@ -870,27 +869,29 @@ export class Noun implements Entry {
     author: string | null;
     declension: NounDeclension | null;
 
-    constructor(config: Config, {
-        id, masc, fem, neutr, nb = '', mascPl, femPl, neutrPl, nbPl = '',
-        categories = null, sources = null, sourcesData = [],
-        approved = true, base_id = null, author = null, declension = null,
-    }: NounRaw) {
-        this.id = id;
-        this.masc = masc ? masc.split('|') : [];
-        this.fem = fem ? fem.split('|') : [];
-        this.neutr = neutr ? neutr.split('|') : [];
-        this.nb = nb ? nb.split('|') : [];
-        this.mascPl = mascPl ? mascPl.split('|') : [];
-        this.femPl = femPl ? femPl.split('|') : [];
-        this.neutrPl = neutrPl ? neutrPl.split('|') : [];
-        this.nbPl = nbPl ? nbPl.split('|') : [];
-        this.categories = categories?.split('|') ?? [];
-        this.sources = sources ? sources.split(',') : [];
-        this.sourcesData = sourcesData.filter((s) => !!s).map((s) => new Source(config, s));
-        this.approved = !!approved;
-        this.base = base_id;
-        this.author = author;
+    constructor(config: Config, nounRaw: NounRaw, declension: NounDeclension | null = null) {
+        this.id = nounRaw.id;
+        this.masc = nounRaw.masc ?? [];
+        this.fem = nounRaw.fem ?? [];
+        this.neutr = nounRaw.neutr ?? [];
+        this.nb = nounRaw.nb ?? [];
+        this.mascPl = nounRaw.mascPl ?? [];
+        this.femPl = nounRaw.femPl ?? [];
+        this.neutrPl = nounRaw.neutrPl ?? [];
+        this.nbPl = nounRaw.nbPl ?? [];
+        this.categories = nounRaw.categories ?? [];
+        this.sources = nounRaw.sources ?? [];
+        this.sourcesData = nounRaw.sourcesData?.filter((s) => !!s).map((s) => new Source(config, s)) ?? [];
+        this.approved = !!nounRaw.approved;
+        this.base = nounRaw.base ?? null;
+        this.author = nounRaw.author ?? null;
         this.declension = declension;
+    }
+
+    get firstWords(): string[] {
+        return genders
+            .filter((gender) => this[gender] && this[gender].length > 0)
+            .map((gender) => this[gender]![0]);
     }
 
     matches(filter: Filter) {
@@ -930,6 +931,16 @@ export class Noun implements Entry {
             default:
                 return false;
         }
+    }
+
+    compare(other: Noun, collator: Intl.Collator): number {
+        if (this.approved && !other.approved) {
+            return 1;
+        }
+        if (!this.approved && other.approved) {
+            return -1;
+        }
+        return collator.compare(this.firstWords[0], other.firstWords[0]);
     }
 }
 

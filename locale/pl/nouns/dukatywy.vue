@@ -71,73 +71,68 @@ useSimpleHead({
 const dukajNouns = [
     new Noun(config, {
         id: 'astronauta',
-        masc: 'astronauta',
-        fem: 'astronautka',
-        neutr: 'astronautu',
-        mascPl: 'astronauci',
-        femPl: 'astronautki',
-        neutrPl: 'astronauty',
-        declension: dukajDeclension,
-    }),
+        masc: ['astronauta'],
+        fem: ['astronautka'],
+        neutr: ['astronautu'],
+        mascPl: ['astronauci'],
+        femPl: ['astronautki'],
+        neutrPl: ['astronauty'],
+    }, dukajDeclension),
     new Noun(config, {
         id: 'przyjaciel',
-        masc: 'przyjaciel',
-        fem: 'przyjaciółka',
-        neutr: 'przyjaciołu',
-        mascPl: 'przyjaciele',
-        femPl: 'przyjaciółki',
-        neutrPl: 'przyjacioły',
-        declension: dukajDeclension,
-    }),
+        masc: ['przyjaciel'],
+        fem: ['przyjaciółka'],
+        neutr: ['przyjaciołu'],
+        mascPl: ['przyjaciele'],
+        femPl: ['przyjaciółki'],
+        neutrPl: ['przyjacioły'],
+    }, dukajDeclension),
     new Noun(config, {
         id: 'twórca',
-        masc: 'twórca',
-        fem: 'twórczyni',
-        neutr: 'twórcu',
-        mascPl: 'twórcy',
-        femPl: 'twórczynie',
-        neutrPl: 'twórcy',
-        declension: dukajDeclension,
-    }),
+        masc: ['twórca'],
+        fem: ['twórczyni'],
+        neutr: ['twórcu'],
+        mascPl: ['twórcy'],
+        femPl: ['twórczynie'],
+        neutrPl: ['twórcy'],
+    }, dukajDeclension),
     new Noun(config, {
         id: 'radny',
-        masc: 'radny',
-        fem: 'radna',
-        neutr: 'radnu',
-        mascPl: 'radni',
-        femPl: 'radne',
-        neutrPl: 'radny',
-        declension: dukajAdjectiveDeclension,
-    }),
+        masc: ['radny'],
+        fem: ['radna'],
+        neutr: ['radnu'],
+        mascPl: ['radni'],
+        femPl: ['radne'],
+        neutrPl: ['radny'],
+    }, dukajAdjectiveDeclension),
     new Noun(config, {
         id: 'jegomość',
-        masc: 'jegomość',
-        fem: 'jejmość',
-        neutr: 'jenumość',
-        mascPl: 'ichmoście',
-        femPl: 'ichmoście',
-        neutrPl: 'ichmoście',
+        masc: ['jegomość'],
+        fem: ['jejmość'],
+        neutr: ['jenumość'],
+        mascPl: ['ichmoście'],
+        femPl: ['ichmoście'],
+        neutrPl: ['ichmoście'],
         // declension: new NounDeclension({
         //     M: 'mość', D: 'mościa', C: 'mościowi', B: 'mościa', N: 'mościem', Msc: 'mościem', W: 'mościu',
         //     M_pl: 'moście', D_pl: 'mościów', C_pl: 'mościom', B_pl: 'mościów', N_pl: 'mościami', Msc_pl: 'mościami', W_pl: 'moście',
         // }),
-        declension: new NounDeclension({
-            M: 'mość',
-            D: 'mościu',
-            C: 'mościu',
-            B: 'mościu',
-            N: 'mościum',
-            Msc: 'mościum',
-            W: 'mościu',
-            M_pl: 'moście',
-            D_pl: 'mościch',
-            C_pl: 'mościm',
-            B_pl: 'mościm',
-            N_pl: 'mościch',
-            Msc_pl: 'mościmi',
-            W_pl: 'moście',
-        }),
-    }),
+    }, new NounDeclension({
+        M: 'mość',
+        D: 'mościu',
+        C: 'mościu',
+        B: 'mościu',
+        N: 'mościum',
+        Msc: 'mościum',
+        W: 'mościu',
+        M_pl: 'moście',
+        D_pl: 'mościch',
+        C_pl: 'mościm',
+        B_pl: 'mościm',
+        N_pl: 'mościch',
+        Msc_pl: 'mościmi',
+        W_pl: 'moście',
+    })),
 ];
 const dukajExtendedDeclension = new NounDeclension({
     M: 'tenu kosmicznu twórcu',
@@ -190,19 +185,18 @@ const generatorResult = computed(() => {
 
     const result: Partial<NounRaw> = { id: undefined };
     for (const genderWithNumerus of gendersWithNumerus) {
-        result[genderWithNumerus] = template.value[genderWithNumerus]?.split('/').map((ending) => root + ending)
-            .join(' / ');
+        result[genderWithNumerus] = template.value[genderWithNumerus]?.split('/').map((ending) => root + ending) ?? [];
     }
 
-    result.declension = generatorWord.value.endsWith('y') || generatorWord.value.endsWith('i')
+    let declension = generatorWord.value.endsWith('y') || generatorWord.value.endsWith('i')
         ? dukajAdjectiveDeclension
         : dukajDeclension;
 
     if (template.value.neutrPl?.endsWith('i')) {
-        result.declension = dukajIDeclension;
+        declension = dukajIDeclension;
     }
 
-    return new Noun(config, result as NounRaw);
+    return new Noun(config, result as NounRaw, declension);
 });
 
 const sources = ref<Record<string, Source[] | undefined>>();
