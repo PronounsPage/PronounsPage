@@ -82,12 +82,16 @@ export const loadNounTemplates = async () => {
 };
 
 export const loadNounDeclensionTemplates = async () => {
-    const nounDeclensionTemplatesRaw = (await import(`~/locale/${getLocale()}/nouns/nounDeclension.tsv`)).default;
-    return buildList(function* () {
-        for (const d of nounDeclensionTemplatesRaw) {
-            yield new NounDeclension(d);
-        }
-    });
+    try {
+        const nounDeclensionTemplatesRaw = (await import(`~/locale/${getLocale()}/nouns/nounDeclension.tsv`)).default;
+        return buildList(function* () {
+            for (const d of nounDeclensionTemplatesRaw) {
+                yield new NounDeclension(d);
+            }
+        });
+    } catch (error) {
+        return [];
+    }
 };
 
 export const loadNounAbbreviations = async () => {
