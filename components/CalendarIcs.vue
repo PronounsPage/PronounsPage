@@ -1,3 +1,12 @@
+<script setup lang="ts">
+defineProps<{
+    url: string;
+    small?: boolean;
+}>();
+
+const onlyFirst = ref(true);
+</script>
+
 <template>
     <div>
         <ClipboardLinkButton :link="url + (onlyFirst ? '?only_first_days' : '')" :class="small ? 'btn-sm' : ''" />
@@ -15,17 +24,3 @@
         </div>
     </div>
 </template>
-
-<script>
-export default {
-    props: {
-        url: { required: true },
-        small: { type: Boolean },
-    },
-    data() {
-        return {
-            onlyFirst: true,
-        };
-    },
-};
-</script>

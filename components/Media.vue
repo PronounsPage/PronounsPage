@@ -1,3 +1,7 @@
+<script setup lang="ts">
+const config = useConfig();
+</script>
+
 <template>
     <section v-if="config.links.enabled && (config.links.mediaGuests.length || config.links.mediaMentions.length)">
         <h2>
@@ -20,17 +24,3 @@
         </ul>
     </section>
 </template>
-
-<script lang="ts">
-import { defineComponent } from 'vue';
-
-import useConfig from '../composables/useConfig.ts';
-
-export default defineComponent({
-    setup() {
-        return {
-            config: useConfig(),
-        };
-    },
-});
-</script>

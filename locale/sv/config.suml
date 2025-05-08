@@ -12,6 +12,23 @@ pronouns:
         - 'pronoun_nominative'
         - 'pronoun_object'
         - 'possessive'
+    grammarTables:
+        -
+            columnHeader:
+                -
+                    name: 'Subjekt'
+                -
+                    name: 'Objekt'
+                -
+                    name: 'Possessiv'
+            sections:
+                -
+                    variants:
+                        -
+                            cells:
+                                - 'pronoun_nominative'
+                                - 'pronoun_object'
+                                - 'possessive'
     route: 'pronomen'
     any: 'alla'
     plurals: false

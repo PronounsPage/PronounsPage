@@ -1,3 +1,22 @@
+<script setup lang="ts">
+import { useWindowScroll } from '@vueuse/core';
+
+withDefaults(defineProps<{
+    colour?: string;
+}>(), {
+    colour: 'primary',
+});
+const config = useConfig();
+
+const { y } = useWindowScroll();
+
+const shown = computed(() => y.value > 300);
+
+const scroll = () => {
+    y.value = 0;
+};
+</script>
+
 <template>
     <div
         :class="['scroll-btn', 'd-print-none', config.ads && config.ads.enabled ? 'higher' : '']"
@@ -9,43 +28,6 @@
         </SquareButton>
     </div>
 </template>
-
-<script>
-import useConfig from '../composables/useConfig.ts';
-
-export default {
-    props: {
-        colour: { default: 'primary' },
-    },
-    setup() {
-        return {
-            config: useConfig(),
-        };
-    },
-    data() {
-        return {
-            shown: false,
-        };
-    },
-    mounted() {
-        this.updateShown();
-        window.addEventListener('scroll', this.updateShown);
-    },
-    unmounted() {
-        document.removeEventListener('scroll', this.updateShown);
-    },
-    methods: {
-        scroll() {
-            document.body.scrollTop = 0;
-            document.querySelector('html').scrollTop = 0;
-        },
-        updateShown() {
-            const st = document.body.scrollTop || document.querySelector('html').scrollTop;
-            this.shown = st > 300;
-        },
-    },
-};
-</script>
 
 <style lang="scss" scoped>
     @import "assets/variables";

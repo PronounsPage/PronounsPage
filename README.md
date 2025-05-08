@@ -53,6 +53,8 @@ $ make deploy
 $ ./run-wrapper.sh start
 ```
 
+Particular locales will be available under `http://<locale>.localhost:3000/`, eg. `http://en.localhost:3000/` for English.
+
 ### Building a development server bundle
 
 If you need to build a server bundle you can run without having to use the Nuxt dev server, set `APP_ENV` to `development` when running `pnpm build`. This will keep any development-specific features enabled.

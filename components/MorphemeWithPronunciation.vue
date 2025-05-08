@@ -17,6 +17,9 @@ const props = withDefaults(defineProps<{
 
 const spelling = computed(() => {
     const spelling = props.exampleValues.morphemeValues.getSpelling(props.morpheme);
+    if (spelling === undefined) {
+        return undefined;
+    }
     return (props.prefix?.spelling ?? '') + spelling + (props.suffix?.spelling ?? '');
 });
 

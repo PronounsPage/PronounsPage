@@ -12,12 +12,10 @@ const props = defineProps<{
     showSources?: boolean;
 }>();
 
-const GrammarTables = useLocaleComponent('pronouns', 'GrammarTables');
-
 const { $translator: translator } = useNuxtApp();
 const config = useConfig();
 
-const [pronounLibrary, examples] = await Promise.all([loadPronounLibrary(config), loadPronounExamples()]);
+const [pronounLibrary, pronounExamples] = await Promise.all([loadPronounLibrary(config), loadPronounExamples()]);
 
 const glue = ` ${translator.translate('pronouns.or')} `;
 
@@ -33,7 +31,7 @@ useSimpleHead({
 
 const { data: sources } = useFetch('/api/sources', { lazy: true });
 
-const exampleCategories = ExampleCategory.from(examples, config);
+const exampleCategories = ExampleCategory.from(pronounExamples, config);
 const nameOptions = props.pronoun.nameOptions();
 const pronounGroup = pronounLibrary.find(props.pronoun);
 
@@ -181,7 +179,7 @@ const counterFast = () => {
 
     <AdPlaceholder :phkey="['content-0', 'content-mobile-0']" />
 
-    <GrammarTables :selected-pronoun="pronoun" :comprehensive="comprehensive" :counter="counter" />
+    <PronounsGrammarTables :pronoun :counter :comprehensive :pronoun-examples />
 
     <AdPlaceholder :phkey="['content-1', 'content-mobile-1']" />
 

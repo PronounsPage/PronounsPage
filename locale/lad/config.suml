@@ -19,6 +19,47 @@ pronouns:
         - 'plural_direct_object_pronoun'
         - 'inflection'
         - 'inflection_l'
+    grammarTables:
+        -
+            columnHeader:
+                -
+                    name: 'Pronombre'
+                -
+                    name: 'Pr. de objekto direkto'
+                -
+                    name: 'Artikolo determinado'
+                -
+                    name: 'Artikolo indeterminado'
+                -
+                    name: 'Fleksyon'
+            sections:
+                -
+                    header:
+                        name: 'Singolar'
+                    variants:
+                        -
+                            cells:
+                                - 'pronoun'
+                                - 'direct_object_pronoun'
+                                - 'definite_article'
+                                - 'indefinite_article'
+                                -
+                                    morpheme: 'inflection'
+                                    prefix: '-'
+                -
+                    header:
+                        name: 'Plural'
+                    variants:
+                        -
+                            cells:
+                                - 'plural_pronoun'
+                                - 'plural_direct_object_pronoun'
+                                - 'plural_definite_article'
+                                - 'plural_indefinite_article'
+                                -
+                                    morpheme: 'inflection'
+                                    prefix: '-'
+                                    suffix: 's'
     route: 'pronombres'
     any: 'kualkiera'
     plurals: false

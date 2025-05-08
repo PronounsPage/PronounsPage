@@ -1,8 +1,12 @@
 <script setup lang="ts">
 import { loadGrammarTableVariantsConverter } from '~/src/data.ts';
 import type { Example, ExampleValues } from '~/src/language/examples.ts';
-import type { GrammarTableDefinition, Variant, SectionDefinition } from '~/src/language/grammarTables.ts';
-import { toMorphemeValue } from '~/src/language/morphemes.ts';
+import {
+    type GrammarTableDefinition,
+    type Variant,
+    type SectionDefinition,
+    expandVariantsForSection,
+} from '~/src/language/grammarTables.ts';
 
 const props = defineProps<{
     grammarTable: GrammarTableDefinition;
@@ -12,40 +16,15 @@ const props = defineProps<{
 
 const variantsFromBaseConverter = await loadGrammarTableVariantsConverter();
 
-const expandVariantsForSection = (sectionVariants: SectionDefinition['variants']): Variant[] => {
-    if (Array.isArray(sectionVariants)) {
-        return sectionVariants.map((sectionVariant) => {
-            const morphemeCells = sectionVariant.morphemeCells.map((morphemeCell) => {
-                if (typeof morphemeCell === 'string') {
-                    return { morpheme: morphemeCell };
-                }
-                return {
-                    ...morphemeCell,
-                    prefix: morphemeCell.prefix ? toMorphemeValue(morphemeCell.prefix) : undefined,
-                    suffix: morphemeCell.suffix ? toMorphemeValue(morphemeCell.suffix) : undefined,
-                    highlightsMorphemes: morphemeCell.highlightsMorphemes
-                        ? new Set(morphemeCell.highlightsMorphemes)
-                        : undefined,
-                };
-            });
-            return { ...sectionVariant, morphemeCells };
-        });
-    } else {
-        if (Object.hasOwn(variantsFromBaseConverter, sectionVariants.type)) {
-            return variantsFromBaseConverter[sectionVariants.type](sectionVariants);
-        }
-        throw new Error(`variant type ${sectionVariants.type} is unknown`);
-    }
-};
-
 const buildVariantsForSection = (
     sectionVariants: SectionDefinition['variants'],
 ): Variant[] => {
-    return expandVariantsForSection(sectionVariants).filter((variant) => {
-        return variant.morphemeCells.some((morphemeCell) => {
-            return props.exampleValues.morphemeValues.getSpelling(morphemeCell.morpheme) !== undefined;
+    return expandVariantsForSection(sectionVariants, variantsFromBaseConverter, props.exampleValues)
+        .filter((variant) => {
+            return variant.cells.flatMap((cell) => cell).some((cellPart) => {
+                return props.exampleValues.morphemeValues.getSpelling(cellPart.morpheme) !== undefined;
+            });
         });
-    });
 };
 
 const sections = computed(() => {
@@ -125,19 +104,24 @@ const rowHeaderCount = computed(() => {
                                 </th>
                             </template>
                         </template>
-                        <td v-for="morphemeCell in variant.morphemeCells" :key="morphemeCell.morpheme">
-                            <MorphemeWithPronunciation
-                                :morpheme="morphemeCell.morpheme"
-                                :example-values
-                                :prefix="morphemeCell.prefix"
-                                :suffix="morphemeCell.suffix"
-                                :highlights-morphemes="morphemeCell.highlightsMorphemes"
-                                :examples
-                            />
+                        <td v-for="(cell, index) in variant.cells" :key="index">
+                            <template v-for="(cellPart, cellPartIndex) in cell" :key="cellPartIndex">
+                                <template v-if="cellPartIndex > 0">
+                                    /
+                                </template>
+                                <MorphemeWithPronunciation
+                                    :morpheme="cellPart.morpheme"
+                                    :example-values
+                                    :prefix="cellPart.prefix"
+                                    :suffix="cellPart.suffix"
+                                    :highlights-morphemes="cellPart.highlightsMorphemes"
+                                    :examples
+                                />
+                            </template>
                         </td>
                         <td
-                            v-if="grammarTable.columnHeader.length > variant.morphemeCells.length"
-                            :colspan="grammarTable.columnHeader.length - variant.morphemeCells.length"
+                            v-if="grammarTable.columnHeader.length > variant.cells.length"
+                            :colspan="grammarTable.columnHeader.length - variant.cells.length"
                         ></td>
                     </tr>
                 </template>

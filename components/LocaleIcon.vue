@@ -1,15 +1,11 @@
-<template>
-    <div
-        v-if="false"
-        class="badge border bg-light text-primary locale-icon"
-        :style="`background-color: oklch(95% 0.15 ${GROUPS_COLOUR_CODE[locale.family]}) !important`"
-    >
-        {{ locale.symbol || '&nbsp;' }}
-    </div>
-</template>
+<script setup lang="ts">
+import type { LocaleDescription } from '~/locale/locales.js';
 
-<script>
-const GROUPS_COLOUR_CODE = {
+defineProps<{
+    locale: LocaleDescription;
+}>();
+
+const GROUPS_COLOUR_CODE: Record<string, number> = {
     // indo-european
     germanic: 0,
     romance: 300,
@@ -31,18 +27,17 @@ const GROUPS_COLOUR_CODE = {
     // constructed
     constructed: 160,
 };
-
-export default {
-    props: {
-        locale: {},
-    },
-    data() {
-        return {
-            GROUPS_COLOUR_CODE,
-        };
-    },
-};
 </script>
+
+<template>
+    <div
+        v-if="false"
+        class="badge border bg-light text-primary locale-icon"
+        :style="`background-color: oklch(95% 0.15 ${GROUPS_COLOUR_CODE[locale.family]}) !important`"
+    >
+        {{ locale.symbol || '&nbsp;' }}
+    </div>
+</template>
 
 <style scoped>
 .locale-icon {
