@@ -38,6 +38,9 @@ importers:
       canvas:
         specifier: ^3.1.0
         version: 3.1.0
+      clipboard:
+        specifier: ^2.0.11
+        version: 2.0.11
       feed:
         specifier: ^4.2.2
         version: 4.2.2
