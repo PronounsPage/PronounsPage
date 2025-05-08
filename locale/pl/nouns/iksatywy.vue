@@ -56,54 +56,49 @@ useSimpleHead({
 const xNouns = [
     new Noun(config, {
         id: 'astronauta',
-        masc: 'astronauta',
-        fem: 'astronautka',
-        neutr: 'astronautxa',
-        mascPl: 'astronauci',
-        femPl: 'astronautki',
-        neutrPl: 'astronautxx',
-        declension: xTkaDeclension,
-    }),
+        masc: ['astronauta'],
+        fem: ['astronautka'],
+        neutr: ['astronautxa'],
+        mascPl: ['astronauci'],
+        femPl: ['astronautki'],
+        neutrPl: ['astronautxx'],
+    }, xTkaDeclension),
     new Noun(config, {
         id: 'Europejczyk',
-        masc: 'Europejczyk',
-        fem: 'Europejka',
-        neutr: 'Europejkx',
-        mascPl: 'Europejczycy',
-        femPl: 'Europejki',
-        neutrPl: 'Europejkxx',
-        declension: xDeclension,
-    }),
+        masc: ['Europejczyk'],
+        fem: ['Europejka'],
+        neutr: ['Europejkx'],
+        mascPl: ['Europejczycy'],
+        femPl: ['Europejki'],
+        neutrPl: ['Europejkxx'],
+    }, xDeclension),
     new Noun(config, {
         id: 'przyjaciel',
-        masc: 'przyjaciel',
-        fem: 'przyjaciółka',
-        neutr: 'przyjaciołx',
-        mascPl: 'przyjaciele',
-        femPl: 'przyjaciółki',
-        neutrPl: 'przyjaciołxx',
-        declension: xDeclension,
-    }),
+        masc: ['przyjaciel'],
+        fem: ['przyjaciółka'],
+        neutr: ['przyjaciołx'],
+        mascPl: ['przyjaciele'],
+        femPl: ['przyjaciółki'],
+        neutrPl: ['przyjaciołxx'],
+    }, xDeclension),
     new Noun(config, {
         id: 'twórca',
-        masc: 'twórca',
-        fem: 'twórczyni',
-        neutr: 'twórcx',
-        mascPl: 'twórcy',
-        femPl: 'twórczynie',
-        neutrPl: 'twórcxx',
-        declension: xDeclension,
-    }),
+        masc: ['twórca'],
+        fem: ['twórczyni'],
+        neutr: ['twórcx'],
+        mascPl: ['twórcy'],
+        femPl: ['twórczynie'],
+        neutrPl: ['twórcxx'],
+    }, xDeclension),
     new Noun(config, {
         id: 'radny',
-        masc: 'radny',
-        fem: 'radna',
-        neutr: 'radnx',
-        mascPl: 'radni',
-        femPl: 'radne',
-        neutrPl: 'radnxx',
-        declension: xDeclension,
-    }),
+        masc: ['radny'],
+        fem: ['radna'],
+        neutr: ['radnx'],
+        mascPl: ['radni'],
+        femPl: ['radne'],
+        neutrPl: ['radnxx'],
+    }, xDeclension),
 ];
 const xExtendedDeclension = new NounDeclension({
     M: 'tx kosmicznx twórcx',
@@ -155,13 +150,10 @@ const generatorResult = computed(() => {
 
     const result: Partial<NounRaw> = { id: undefined };
     for (const genderWithNumerus of gendersWithNumerus) {
-        result[genderWithNumerus] = template.value[genderWithNumerus]?.split('/').map((ending) => root + ending)
-            .join(' / ');
+        result[genderWithNumerus] = template.value[genderWithNumerus]?.split('/').map((ending) => root + ending) ?? [];
     }
 
-    result.declension = xDeclension;
-
-    return new Noun(config, result as NounRaw);
+    return new Noun(config, result as NounRaw, xDeclension);
 });
 
 const sources = ref<Record<string, Source[] | undefined>>();
