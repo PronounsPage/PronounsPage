@@ -882,7 +882,7 @@ export class Noun implements Entry {
         this.categories = nounRaw.categories ?? [];
         this.sources = nounRaw.sources ?? [];
         this.sourcesData = nounRaw.sourcesData?.filter((s) => !!s).map((s) => new Source(config, s)) ?? [];
-        this.approved = !!nounRaw.approved;
+        this.approved = nounRaw.approved ?? true;
         this.base = nounRaw.base ?? null;
         this.author = nounRaw.author ?? null;
         this.declension = declension;

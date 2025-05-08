@@ -30,8 +30,8 @@ export interface NounRow {
 
 type NounRowWithAuthor = NounRow & { author: User['username'] };
 
-const parseNounRow = (nounRow: NounRowWithAuthor): Omit<NounRaw, 'sourcesData'> => {
-    return {
+const parseNounRow = (nounRow: NounRowWithAuthor, isGranted: IsGrantedFn): Omit<NounRaw, 'sourcesData'> => {
+    const noun: Omit<NounRaw, 'sourcesData'> = {
         id: nounRow.id,
         masc: nounRow.masc ? nounRow.masc.split('|') : [],
         fem: nounRow.fem ? nounRow.fem.split('|') : [],
@@ -43,10 +43,13 @@ const parseNounRow = (nounRow: NounRowWithAuthor): Omit<NounRaw, 'sourcesData'> 
         nbPl: nounRow.nbPl ? nounRow.nbPl.split('|') : [],
         categories: nounRow.categories?.split('|') ?? [],
         sources: nounRow.sources ? nounRow.sources.split(',') : [],
-        approved: !!nounRow.approved,
-        base: nounRow.base_id,
-        author: nounRow.author,
     };
+    if (isGranted('nouns')) {
+        noun.approved = !!nounRow.approved;
+        noun.base = nounRow.base_id;
+        noun.author = nounRow.author;
+    }
+    return noun;
 };
 
 export const addVersions = async (
@@ -111,7 +114,7 @@ export const getNounEntries = defineCachedFunction(async (
             AND n.deleted = 0
             AND n.approved >= ${isGranted('nouns') ? 0 : 1}
             ORDER BY n.approved, n.masc
-        `)).map((nounRow) => parseNounRow(nounRow));
+        `)).map((nounRow) => parseNounRow(nounRow, isGranted));
     return await addVersions(db, isGranted, locale, nouns);
 }, {
     name: 'nouns',
