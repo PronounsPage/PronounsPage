@@ -21,7 +21,6 @@ import { Noun } from '~/src/classes.ts';
 import { getUrlForLocale } from '~/src/domain.ts';
 import forbidden from '~/src/forbidden.ts';
 import { clearLinkedText, buildImageUrl } from '~/src/helpers.ts';
-import { gendersWithNumerus } from '~/src/nouns.ts';
 import parseMarkdown from '~/src/parseMarkdown.ts';
 import { normaliseQuery, validateQuery } from '~/src/search.ts';
 import type { SearchDocument } from '~/src/search.ts';
@@ -626,9 +625,9 @@ const kinds: SearchKind[] = [
                     kind: this.kind,
                     url: `/${base}?filter=${firstWords[0]}`,
                     title: firstWords.join(' – '),
-                    content: gendersWithNumerus
-                        .filter((genderWithNumerus) => noun[genderWithNumerus] && noun[genderWithNumerus].length > 0)
-                        .map((genderWithNumerus) => noun[genderWithNumerus])
+                    content: Object.values(noun.words)
+                        .flatMap((wordsByNumerus) => Object.values(wordsByNumerus))
+                        .flatMap((words) => words)
                         .join(' – '),
                 };
             });

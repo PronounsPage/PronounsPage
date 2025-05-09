@@ -3,6 +3,7 @@ import SQL from 'sql-template-strings';
 
 import { getLocale, loadConfig, loadTranslator } from '~/server/data.ts';
 import { registerLocaleFont } from '~/server/localeFont.ts';
+import { parseNounRow } from '~/server/nouns.ts';
 import type { NounRow } from '~/server/nouns.ts';
 import { availableGenders, iconUnicodesByGender, longIdentifierByGender } from '~/src/nouns.ts';
 
@@ -22,7 +23,7 @@ export default defineEventHandler(async (event) => {
 
     const id = getRouterParam(event, 'id')!.replace(/\.png$/, '');
     const db = useDatabase();
-    const noun = await db.get<NounRow>(SQL`
+    const nounRow = await db.get<NounRow>(SQL`
         SELECT * FROM nouns
         WHERE locale = ${locale}
         AND id = ${id}
@@ -30,20 +31,22 @@ export default defineEventHandler(async (event) => {
         AND deleted = 0
     `);
 
-    if (!noun) {
+    if (!nounRow) {
         throw createError({
             status: 404,
             statusMessage: 'Not Found',
         });
     }
 
+    const noun = parseNounRow(nounRow);
+
     const genders = availableGenders(config);
 
     let maxItems = 0;
-    genders.forEach((form) => {
+    genders.forEach((gender) => {
         let items = 0;
-        for (const key of ['', 'Pl'] as const) {
-            items += noun[`${form}${key}`].split('|').filter((x) => x.length).length;
+        for (const numerus of ['singular', 'plural'] as const) {
+            items += noun.words[gender]?.[numerus]?.length ?? 0;
         }
         if (items > maxItems) {
             maxItems = items;
@@ -83,18 +86,17 @@ export default defineEventHandler(async (event) => {
     });
 
     context.font = `24pt '${fontName}'`;
-    genders.forEach((form, column) => {
+    genders.forEach((gender, column) => {
         let i = 0;
-        for (const [key, symbol] of [['', '⋅'], ['Pl', '⁖']] as const) {
-            noun[`${form}${key}`].split('|').filter((x) => x.length)
-                .forEach((part) => {
-                    context.fillText(
-                        `${symbol} ${part}`,
-                        column * (width - 2 * padding) / genders.length + padding,
-                        padding * 2.5 + i * 48,
-                    );
-                    i++;
-                });
+        for (const [numerus, symbol] of [['singular', '⋅'], ['plural', '⁖']] as const) {
+            noun.words[gender]?.[numerus]?.forEach((word) => {
+                context.fillText(
+                    `${symbol} ${word}`,
+                    column * (width - 2 * padding) / genders.length + padding,
+                    padding * 2.5 + i * 48,
+                );
+                i++;
+            });
         }
     });
 

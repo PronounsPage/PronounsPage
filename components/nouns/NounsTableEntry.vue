@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import type { MinimalNoun, Noun } from '~/src/classes.ts';
+import type { Noun } from '~/src/classes.ts';
 import { genders } from '~/src/nouns.ts';
 
 const props = defineProps<{
-    noun: Partial<Noun> & MinimalNoun;
+    noun: Noun;
     base?: Noun;
 }>();
 
@@ -11,7 +11,8 @@ const config = useConfig();
 
 const visibleGenders = computed(() => {
     return genders.filter((gender) => {
-        return props.noun[gender].length > 0 || props.noun[`${gender}Pl`].length > 0;
+        return (props.noun.words[gender]?.singular?.length ?? 0) > 0 ||
+            (props.noun.words[gender]?.plural?.length ?? 0) > 0;
     });
 });
 

@@ -1,23 +1,59 @@
 <script setup lang="ts">
 import type { Config } from '~/locale/config.ts';
-import type { Noun, MinimalNoun } from '~/src/classes.ts';
+import type { Noun, NounRaw } from '~/src/classes.ts';
 import { loadNounAbbreviations } from '~/src/data.ts';
 import { availableGenders } from '~/src/nouns.ts';
-import type { Gender } from '~/src/nouns.ts';
+import type { Gender, NounWords } from '~/src/nouns.ts';
 
-const emptyForm = (config: Config): MinimalNoun => {
+interface NounFormValue extends Omit<NounRaw, 'id'> {
+    words: Required<NounRaw['words']>;
+    categories: NonNullable<NounRaw['categories']>;
+}
+
+const emptyForm = (config: Config): NounFormValue => {
     return {
-        masc: [''],
-        fem: [''],
-        neutr: [''],
-        nb: [''],
-        mascPl: config.nouns.pluralsRequired ? [''] : [],
-        femPl: config.nouns.pluralsRequired ? [''] : [],
-        neutrPl: config.nouns.pluralsRequired ? [''] : [],
-        nbPl: config.nouns.pluralsRequired ? [''] : [],
+        words: {
+            masc: {
+                singular: [''],
+                plural: config.nouns.pluralsRequired ? [''] : [],
+            },
+            fem: {
+                singular: [''],
+                plural: config.nouns.pluralsRequired ? [''] : [],
+            },
+            neutr: {
+                singular: [''],
+                plural: config.nouns.pluralsRequired ? [''] : [],
+            },
+            nb: {
+                singular: [''],
+                plural: config.nouns.pluralsRequired ? [''] : [],
+            },
+        },
         categories: [],
         sources: [],
         base: null,
+    };
+};
+
+const fillMissingVariants = (words: NounWords): NounFormValue['words'] => {
+    return {
+        masc: {
+            singular: words.masc?.singular,
+            plural: words.masc?.plural,
+        },
+        fem: {
+            singular: words.fem?.singular,
+            plural: words.fem?.plural,
+        },
+        neutr: {
+            singular: words.neutr?.singular,
+            plural: words.neutr?.plural,
+        },
+        nb: {
+            singular: words.nb?.singular,
+            plural: words.nb?.plural,
+        },
     };
 };
 
@@ -42,16 +78,22 @@ const templateVisible = ref(false);
 
 const canRemoveWord = (gender: Gender, plural: boolean): boolean => {
     return availableGenders(config).filter((otherGender) => {
-        return otherGender !== gender && form.value[plural ? `${otherGender}Pl` as const : otherGender].length > 0;
-    }).length > 1 || form.value[plural ? `${gender}Pl` as const : gender].length > 1;
+        return otherGender !== gender &&
+            (form.value.words[otherGender]?.[!plural ? 'singular' : 'plural'] ?? []).length > 0;
+    }).length > 1 || (form.value.words[gender]?.[!plural ? 'singular' : 'plural'] ?? []).length > 1;
 };
 
 const dialogue = useDialogue();
-const applyTemplate = async (template: MinimalNoun): Promise<void> => {
+const applyTemplate = async (template: Noun): Promise<void> => {
     if (JSON.stringify(form.value) !== JSON.stringify(emptyForm(config))) {
         await dialogue.confirm(translator.translate('nouns.template.overwrite'));
     }
-    form.value = template;
+    form.value = {
+        words: fillMissingVariants(template.words),
+        categories: template.categories ?? [],
+        sources: template.sources,
+        base: template.id,
+    };
     templateVisible.value = false;
     await nextTick();
     section.value?.scrollIntoView();
@@ -71,19 +113,12 @@ const submit = async () => {
         submitting.value = false;
     }
 };
-const edit = (word: Noun): void => {
+const edit = (noun: Noun): void => {
     form.value = {
-        masc: word.masc,
-        fem: word.fem,
-        neutr: word.neutr,
-        nb: word.nb,
-        mascPl: word.mascPl,
-        femPl: word.femPl,
-        neutrPl: word.neutrPl,
-        nbPl: word.nbPl,
-        categories: word.categories,
-        sources: word.sources,
-        base: word.id,
+        words: fillMissingVariants(noun.words),
+        categories: noun.categories,
+        sources: noun.sources,
+        base: noun.id,
     };
     focus();
 };
@@ -121,7 +156,7 @@ const { data: sourcesKeys } = await useFetch('/api/sources/keys', { lazy: true, 
                 <div v-for="gender in availableGenders(config)" :key="gender" class="col-6 col-sm">
                     <label><strong><NounsGenderLabel :gender="gender" /></strong></label>
                     <ListInput
-                        v-model="form[gender]"
+                        v-model="form.words[gender].singular"
                         :maxlength="36"
                         :minitems="canRemoveWord(gender, false) ? 0 : 1"
                     />
@@ -134,7 +169,7 @@ const { data: sourcesKeys } = await useFetch('/api/sources/keys', { lazy: true, 
                 <div v-for="gender in availableGenders(config)" :key="gender" class="col-6 col-sm">
                     <label class="d-md-none"><strong><NounsGenderLabel :gender="gender" /></strong></label>
                     <ListInput
-                        v-model="form[`${gender}Pl`]"
+                        v-model="form.words[gender].plural"
                         :maxlength="36"
                         :minitems="!config.nouns.pluralsRequired || canRemoveWord(gender, true) ? 0 : 1"
                     />

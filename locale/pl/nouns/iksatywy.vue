@@ -7,9 +7,10 @@ import templates from './iksatywy.tsv';
 import useConfig from '~/composables/useConfig.ts';
 import type { NounTemplatesData } from '~/locale/data.ts';
 import { Noun, NounDeclension, SourceLibrary } from '~/src/classes.ts';
-import type { NounRaw, Source } from '~/src/classes.ts';
+import type { Source } from '~/src/classes.ts';
 import { neutralGenderNameInjectionKey } from '~/src/injectionKeys.ts';
-import { availableGenders, gendersWithNumerus } from '~/src/nouns.ts';
+import { availableGenders, genders } from '~/src/nouns.ts';
+import type { NounWords } from '~/src/nouns.ts';
 
 const xDeclension = new NounDeclension({
     M: 'x',
@@ -59,48 +60,88 @@ provide(neutralGenderNameInjectionKey, translator.translate('nouns.xNouns.label'
 const xNouns = [
     new Noun(config, {
         id: 'astronauta',
-        masc: ['astronauta'],
-        fem: ['astronautka'],
-        neutr: ['astronautxa'],
-        mascPl: ['astronauci'],
-        femPl: ['astronautki'],
-        neutrPl: ['astronautxx'],
+        words: {
+            masc: {
+                singular: ['astronauta'],
+                plural: ['astronauci'],
+            },
+            fem: {
+                singular: ['astronautka'],
+                plural: ['astronautki'],
+            },
+            neutr: {
+                singular: ['astronautxa'],
+                plural: ['astronautxx'],
+            },
+        },
     }, xTkaDeclension),
     new Noun(config, {
         id: 'Europejczyk',
-        masc: ['Europejczyk'],
-        fem: ['Europejka'],
-        neutr: ['Europejkx'],
-        mascPl: ['Europejczycy'],
-        femPl: ['Europejki'],
-        neutrPl: ['Europejkxx'],
+        words: {
+            masc: {
+                singular: ['Europejczyk'],
+                plural: ['Europejczycy'],
+            },
+            fem: {
+                singular: ['Europejka'],
+                plural: ['Europejki'],
+            },
+            neutr: {
+                singular: ['Europejkx'],
+                plural: ['Europejkxx'],
+            },
+        },
     }, xDeclension),
     new Noun(config, {
         id: 'przyjaciel',
-        masc: ['przyjaciel'],
-        fem: ['przyjaciółka'],
-        neutr: ['przyjaciołx'],
-        mascPl: ['przyjaciele'],
-        femPl: ['przyjaciółki'],
-        neutrPl: ['przyjaciołxx'],
+        words: {
+            masc: {
+                singular: ['przyjaciel'],
+                plural: ['przyjaciele'],
+            },
+            fem: {
+                singular: ['przyjaciółka'],
+                plural: ['przyjaciółki'],
+            },
+            neutr: {
+                singular: ['przyjaciołx'],
+                plural: ['przyjaciołxx'],
+            },
+        },
     }, xDeclension),
     new Noun(config, {
         id: 'twórca',
-        masc: ['twórca'],
-        fem: ['twórczyni'],
-        neutr: ['twórcx'],
-        mascPl: ['twórcy'],
-        femPl: ['twórczynie'],
-        neutrPl: ['twórcxx'],
+        words: {
+            masc: {
+                singular: ['twórca'],
+                plural: ['twórcy'],
+            },
+            fem: {
+                singular: ['twórczyni'],
+                plural: ['twórczynie'],
+            },
+            neutr: {
+                singular: ['twórcx'],
+                plural: ['twórcxx'],
+            },
+        },
     }, xDeclension),
     new Noun(config, {
         id: 'radny',
-        masc: ['radny'],
-        fem: ['radna'],
-        neutr: ['radnx'],
-        mascPl: ['radni'],
-        femPl: ['radne'],
-        neutrPl: ['radnxx'],
+        words: {
+            masc: {
+                singular: ['radny'],
+                plural: ['radni'],
+            },
+            fem: {
+                singular: ['radna'],
+                plural: ['radne'],
+            },
+            neutr: {
+                singular: ['radnx'],
+                plural: ['radnxx'],
+            },
+        },
     }, xDeclension),
 ];
 const xExtendedDeclension = new NounDeclension({
@@ -151,12 +192,16 @@ const generatorResult = computed(() => {
 
     const root = generatorWord.value.substring(0, generatorWord.value.length - (template.value.masc?.length ?? 0));
 
-    const result: Partial<NounRaw> = { id: undefined };
-    for (const genderWithNumerus of gendersWithNumerus) {
-        result[genderWithNumerus] = template.value[genderWithNumerus]?.split('/').map((ending) => root + ending) ?? [];
+    const words: NounWords = {};
+    for (const gender of genders) {
+        for (const numerus of ['singular', 'plural'] as const) {
+            const genderWithNumerus = `${gender}${numerus === 'singular' ? '' : 'Pl'}` as const;
+            words[gender] ??= {};
+            words[gender][numerus] = template.value[genderWithNumerus]?.split('/').map((ending) => root + ending) ?? [];
+        }
     }
 
-    return new Noun(config, result as NounRaw, xDeclension);
+    return new Noun(config, { id: 'generator', words }, xDeclension);
 });
 
 const sources = ref<Record<string, Source[] | undefined>>();
