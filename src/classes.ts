@@ -6,7 +6,7 @@ import type { Translator } from './translator.ts';
 import type { NounTemplatesData } from '~/locale/data.ts';
 import type { Example, ExampleValues } from '~/src/language/examples.ts';
 import { getBaseMorpheme, MorphemeValues } from '~/src/language/morphemes.ts';
-import { gendersWithNumerus, genders } from '~/src/nouns.ts';
+import type { NounWords } from '~/src/nouns.ts';
 
 export class PronounExample {
     singular: Example;
@@ -835,14 +835,7 @@ export class PronounLibrary {
 
 export interface NounRaw {
     id: string;
-    masc?: string[];
-    fem?: string[];
-    neutr?: string[];
-    nb?: string[];
-    mascPl?: string[];
-    femPl?: string[];
-    neutrPl?: string[];
-    nbPl?: string[];
+    words: NounWords;
     categories?: string[];
     sources?: string[];
     sourcesData?: SourceRaw[];
@@ -853,14 +846,7 @@ export interface NounRaw {
 
 export class Noun implements Entry {
     id: string;
-    masc: string[];
-    fem: string[];
-    neutr: string[];
-    nb: string[];
-    mascPl: string[];
-    femPl: string[];
-    neutrPl: string[];
-    nbPl: string[];
+    words: NounWords;
     categories: string[];
     sources: string[];
     sourcesData: Source[];
@@ -871,14 +857,7 @@ export class Noun implements Entry {
 
     constructor(config: Config, nounRaw: NounRaw, declension: NounDeclension | null = null) {
         this.id = nounRaw.id;
-        this.masc = nounRaw.masc ?? [];
-        this.fem = nounRaw.fem ?? [];
-        this.neutr = nounRaw.neutr ?? [];
-        this.nb = nounRaw.nb ?? [];
-        this.mascPl = nounRaw.mascPl ?? [];
-        this.femPl = nounRaw.femPl ?? [];
-        this.neutrPl = nounRaw.neutrPl ?? [];
-        this.nbPl = nounRaw.nbPl ?? [];
+        this.words = nounRaw.words;
         this.categories = nounRaw.categories ?? [];
         this.sources = nounRaw.sources ?? [];
         this.sourcesData = nounRaw.sourcesData?.filter((s) => !!s).map((s) => new Source(config, s)) ?? [];
@@ -889,9 +868,9 @@ export class Noun implements Entry {
     }
 
     get firstWords(): string[] {
-        return genders
-            .filter((gender) => this[gender] && this[gender].length > 0)
-            .map((gender) => this[gender]![0]);
+        return Object.values(this.words)
+            .map((wordsByNumerus) => wordsByNumerus.singular?.[0])
+            .filter((word) => word !== undefined);
     }
 
     matches(filter: Filter) {
@@ -905,16 +884,17 @@ export class Noun implements Entry {
             return true;
         }
 
-        for (const field of gendersWithNumerus) {
-            for (const value of this[field]) {
-                const v = value.toLowerCase();
-                if (filter.startsWith('-') && v.endsWith(filter.substring(1))) {
-                    return true;
-                } else if (filter.endsWith('-') && v.startsWith(filter.substring(0, filter.length - 1))) {
-                    return true;
-                } else if (v.indexOf(filter.toLowerCase()) > -1) {
-                    return true;
-                }
+        const words = Object.values(this.words)
+            .flatMap((wordsByNumerus) => Object.values(wordsByNumerus))
+            .flatMap((words) => words);
+        for (const word of words) {
+            const value = word.toLowerCase();
+            if (filter.startsWith('-') && value.endsWith(filter.substring(1))) {
+                return true;
+            } else if (filter.endsWith('-') && value.startsWith(filter.substring(0, filter.length - 1))) {
+                return true;
+            } else if (value.indexOf(filter.toLowerCase()) > -1) {
+                return true;
             }
         }
         return false;
@@ -943,8 +923,6 @@ export class Noun implements Entry {
         return collator.compare(this.firstWords[0], other.firstWords[0]);
     }
 }
-
-export type MinimalNoun = Pick<Noun, typeof gendersWithNumerus[number] | 'categories' | 'sources' | 'base'>;
 
 export class NounTemplate {
     masc: string[];
@@ -980,16 +958,26 @@ export class NounTemplate {
         );
     }
 
-    fill(stem: string): MinimalNoun {
+    fill(stem: string): Omit<NounRaw, 'id'> {
         return {
-            masc: this.masc.map((e) => e.replace('-', stem)),
-            fem: this.fem.map((e) => e.replace('-', stem)),
-            neutr: this.neutr.map((e) => e.replace('-', stem)),
-            nb: this.nb.map((e) => e.replace('-', stem)),
-            mascPl: this.mascPl.map((e) => e.replace('-', stem)),
-            femPl: this.femPl.map((e) => e.replace('-', stem)),
-            neutrPl: this.neutrPl.map((e) => e.replace('-', stem)),
-            nbPl: this.nbPl.map((e) => e.replace('-', stem)),
+            words: {
+                masc: {
+                    singular: this.masc.map((e) => e.replace('-', stem)),
+                    plural: this.mascPl.map((e) => e.replace('-', stem)),
+                },
+                fem: {
+                    singular: this.fem.map((e) => e.replace('-', stem)),
+                    plural: this.femPl.map((e) => e.replace('-', stem)),
+                },
+                neutr: {
+                    singular: this.neutr.map((e) => e.replace('-', stem)),
+                    plural: this.neutrPl.map((e) => e.replace('-', stem)),
+                },
+                nb: {
+                    singular: this.nb.map((e) => e.replace('-', stem)),
+                    plural: this.nbPl.map((e) => e.replace('-', stem)),
+                },
+            },
             categories: [],
             sources: [],
             base: null,

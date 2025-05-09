@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { MinimalNoun } from '~/src/classes.ts';
+import { Noun } from '~/src/classes.ts';
 import { loadNounTemplates } from '~/src/data.ts';
 import { availableGenders, gendersWithNumerus } from '~/src/nouns.ts';
 
@@ -15,7 +15,7 @@ const config = useConfig();
 
 const nounTemplates = await loadNounTemplates();
 
-const templates = computed((): (MinimalNoun & { id: string })[] => {
+const templates = computed((): Noun[] => {
     return nounTemplates.filter((template) => {
         for (const field of gendersWithNumerus) {
             for (const value of template[field]) {
@@ -25,10 +25,10 @@ const templates = computed((): (MinimalNoun & { id: string })[] => {
             }
         }
     }).map((template, i) => {
-        return {
+        return new Noun(config, {
             id: `template-${i}`,
             ...template.fill(props.templateBase || '-'),
-        };
+        });
     });
 });
 </script>

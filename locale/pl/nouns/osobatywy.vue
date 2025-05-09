@@ -22,48 +22,88 @@ provide(neutralGenderNameInjectionKey, translator.translate('nouns.personNouns.l
 const personNouns = [
     new Noun(config, {
         id: 'kandydat',
-        masc: ['kandydat'],
-        fem: ['kandydatka'],
-        neutr: ['osoba kandydująca'],
-        mascPl: ['kandydaci'],
-        femPl: ['kandydatki'],
-        neutrPl: ['osoby kandydujące'],
+        words: {
+            masc: {
+                singular: ['kandydat'],
+                plural: ['kandydaci'],
+            },
+            fem: {
+                singular: ['kandydatka'],
+                plural: ['kandydatki'],
+            },
+            neutr: {
+                singular: ['osoba kandydująca'],
+                plural: ['osoby kandydujące'],
+            },
+        },
     }),
     new Noun(config, {
         id: 'kucharz',
-        masc: ['kucharz'],
-        fem: ['kucharka'],
-        neutr: ['osoba gotująca', 'osoba kucharska'],
-        mascPl: ['kucharze'],
-        femPl: ['kucharki'],
-        neutrPl: ['osoby gotujące', 'osoby kucharskie'],
+        words: {
+            masc: {
+                singular: ['kucharz'],
+                plural: ['kucharze'],
+            },
+            fem: {
+                singular: ['kucharka'],
+                plural: ['kucharki'],
+            },
+            neutr: {
+                singular: ['osoba gotująca', 'osoba kucharska'],
+                plural: ['osoby gotujące', 'osoby kucharskie'],
+            },
+        },
     }),
     new Noun(config, {
         id: 'mężczyzna',
-        masc: ['mężczyzna'],
-        fem: ['kobieta'],
-        neutr: ['osoba', 'osoba niebinarna'],
-        mascPl: ['mężczyźni'],
-        femPl: ['kobiety'],
-        neutrPl: ['osoby', 'osoby niebinarne'],
+        words: {
+            masc: {
+                singular: ['mężczyzna'],
+                plural: ['mężczyźni'],
+            },
+            fem: {
+                singular: ['kobieta'],
+                plural: ['kobiety'],
+            },
+            neutr: {
+                singular: ['osoba', 'osoba niebinarna'],
+                plural: ['osoby', 'osoby niebinarne'],
+            },
+        },
     }),
     new Noun(config, {
         id: 'partner',
-        masc: ['partner'],
-        fem: ['partnerka'],
-        neutr: ['osoba partnerska'],
-        mascPl: ['partnerzy'],
-        femPl: ['partnerki'],
-        neutrPl: ['osoby partnerskie'],
+        words: {
+            masc: {
+                singular: ['partner'],
+                plural: ['partnerzy'],
+            },
+            fem: {
+                singular: ['partnerka'],
+                plural: ['partnerki'],
+            },
+            neutr: {
+                singular: ['osoba partnerska'],
+                plural: ['osoby partnerskie'],
+            },
+        },
     }),
     new Noun(config, {
         id: 'prezes',
-        masc: ['prezes'],
-        fem: ['prezeska'],
-        neutr: ['osoba prezesująca'],
-        mascPl: ['prezesi'],
-        femPl: ['prezeski'],
-        neutrPl: ['osoby prezesujące'],
+        words: {
+            masc: {
+                singular: ['prezes'],
+                plural: ['prezesi'],
+            },
+            fem: {
+                singular: ['prezeska'],
+                plural: ['prezeski'],
+            },
+            neutr: {
+                singular: ['osoba prezesująca'],
+                plural: ['osoby prezesujące'],
+            },
+        },
     }),
 ];
 

@@ -11,14 +11,8 @@ import type { User } from '~/src/user.ts';
 
 export interface NounRow {
     id: string;
-    masc: string;
-    fem: string;
-    neutr: string;
-    nb: string;
-    mascPl: string;
-    femPl: string;
-    neutrPl: string;
-    nbPl: string;
+    key: string;
+    words: string;
     approved: number;
     base_id: string | null;
     locale: string;
@@ -30,20 +24,17 @@ export interface NounRow {
 
 type NounRowWithAuthor = NounRow & { author: User['username'] };
 
-const parseNounRow = (nounRow: NounRowWithAuthor, isGranted: IsGrantedFn): Omit<NounRaw, 'sourcesData'> => {
-    const noun: Omit<NounRaw, 'sourcesData'> = {
+export const parseNounRow = (nounRow: NounRow): Omit<NounRaw, 'sourcesData'> => {
+    return {
         id: nounRow.id,
-        masc: nounRow.masc ? nounRow.masc.split('|') : [],
-        fem: nounRow.fem ? nounRow.fem.split('|') : [],
-        neutr: nounRow.neutr ? nounRow.neutr.split('|') : [],
-        nb: nounRow.nb ? nounRow.nb.split('|') : [],
-        mascPl: nounRow.mascPl ? nounRow.mascPl.split('|') : [],
-        femPl: nounRow.femPl ? nounRow.femPl.split('|') : [],
-        neutrPl: nounRow.neutrPl ? nounRow.neutrPl.split('|') : [],
-        nbPl: nounRow.nbPl ? nounRow.nbPl.split('|') : [],
+        words: JSON.parse(nounRow.words),
         categories: nounRow.categories?.split('|') ?? [],
         sources: nounRow.sources ? nounRow.sources.split(',') : [],
     };
+};
+
+const parseNounRowWithAuthor = (nounRow: NounRowWithAuthor, isGranted: IsGrantedFn): Omit<NounRaw, 'sourcesData'> => {
+    const noun = parseNounRow(nounRow);
     if (isGranted('nouns')) {
         noun.approved = !!nounRow.approved;
         noun.base = nounRow.base_id;
@@ -113,8 +104,8 @@ export const getNounEntries = defineCachedFunction(async (
             WHERE n.locale = ${locale}
             AND n.deleted = 0
             AND n.approved >= ${isGranted('nouns') ? 0 : 1}
-            ORDER BY n.approved, n.masc
-        `)).map((nounRow) => parseNounRow(nounRow, isGranted));
+            ORDER BY n.approved, n.key
+        `)).map((nounRow) => parseNounRowWithAuthor(nounRow, isGranted));
     return await addVersions(db, isGranted, locale, nouns);
 }, {
     name: 'nouns',

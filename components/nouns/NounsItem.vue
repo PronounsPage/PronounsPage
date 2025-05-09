@@ -13,7 +13,7 @@ const config = useConfig();
 
 <template>
     <ul :class="[plural ? 'list-plural' : 'list-singular', 'mb-0 ps-0']">
-        <li v-for="(w, i) in noun[`${gender}${plural ? 'Pl' : ''}`]" :key="i">
+        <li v-for="(w, i) in noun.words[gender]?.[!plural ? 'singular' : 'plural']" :key="i">
             <Abbreviation v-slot="{ word }" :v="w">
                 <NounsDeclension
                     v-if="gender === 'neutr' && config.nouns.declension"
