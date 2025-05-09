@@ -1,6 +1,6 @@
 import { parsePronouns, parsePronounGroups } from './buildPronoun.ts';
 import { PronounExample, NounTemplate, PronounLibrary, Person, NounDeclension } from './classes.ts';
-import { buildDict, buildList } from './helpers.ts';
+import { buildList } from './helpers.ts';
 
 import type { Config } from '~/locale/config.ts';
 import type { PronounExamplesData } from '~/locale/data.ts';
@@ -98,13 +98,15 @@ export const loadNounDeclensionTemplates = async () => {
     }
 };
 
-export const loadNounAbbreviations = async () => {
-    const abbreviationsRaw = (await import(`~/locale/${getLocale()}/nouns/abbr.tsv`)).default;
-    return buildDict(function* () {
-        for (const a of abbreviationsRaw) {
-            yield [a.abbreviation, a.meaning];
-        }
-    });
+export const loadNounAbbreviations = async (): Promise<Record<string, string>> => {
+    try {
+        const abbreviationsRaw = (await import(`~/locale/${getLocale()}/nouns/abbr.tsv`)).default;
+        return Object.fromEntries(abbreviationsRaw.map((abbreviationRaw: { abbreviation: string; meaning: string }) => {
+            return [abbreviationRaw.abbreviation, abbreviationRaw.meaning];
+        }));
+    } catch (error) {
+        return {};
+    }
 };
 
 export const loadNounCases = async () => {
