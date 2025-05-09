@@ -47,8 +47,6 @@ describe.each(allLocales)('data files of $code', async ({ code }) => {
     const pronounGroups = await loadTsv<PronounGroupData>(`locale/${code}/pronouns/pronounGroups.tsv`);
     const examples = await loadTsv<PronounExamplesData>(`locale/${code}/pronouns/examples.tsv`);
 
-    const nounTemplates = await loadTsv<NounTemplatesData>(`locale/${code}/nouns/nounTemplates.tsv`);
-
     test('pronouns/pronouns.tsv match schema', async () => {
         if (pronouns.length === 0) {
             return;
@@ -136,27 +134,34 @@ describe.each(allLocales)('data files of $code', async ({ code }) => {
         expect(hasExamplesWithHonorifics).toBe(!!config.pronouns.honorifics);
     });
 
-    test('nouns/nounTemplates.tsv match schema', () => {
-        if (nounTemplates.length === 0) {
-            return;
-        }
-        const required = [...availableGenders(config), ...availableGenders(config).map((gender) => `${gender}Pl`)];
-        const actual = Object.keys(nounTemplates[0]);
-        expect(actual).toEqual(required);
-    });
-    test('nouns/nounTemplates.tsv contains templates when templates are enabled', () => {
-        expect(nounTemplates.length > 0).toBe(config.nouns.templates?.enabled);
-    });
-    test('nouns/nounTemplates.tsv have exactly one hyphen as placeholder for root', () => {
-        for (const template of nounTemplates) {
-            for (const genderWithNumerus of gendersWithNumerus) {
-                const actual = template[genderWithNumerus];
-                if (typeof actual === 'string') {
-                    expect(actual).toMatch(/^(?:[^-]*-[^-]*(?:\/|$))+/);
+    if (config.nouns.templates?.enabled) {
+        const nounTemplates = await loadTsv<NounTemplatesData>(`locale/${code}/nouns/nounTemplates.tsv`);
+
+        describe('nouns/nounTemplates.tsv', () => {
+            test('match schema', () => {
+                if (nounTemplates.length === 0) {
+                    return;
                 }
-            }
-        }
-    });
+                const required = [...availableGenders(config),
+                    ...availableGenders(config).map((gender) => `${gender}Pl`)];
+                const actual = Object.keys(nounTemplates[0]);
+                expect(actual).toEqual(required);
+            });
+            test('contains templates when templates are enabled', () => {
+                expect(nounTemplates.length > 0).toBe(config.nouns.templates?.enabled);
+            });
+            test('have exactly one hyphen as placeholder for root', () => {
+                for (const template of nounTemplates) {
+                    for (const genderWithNumerus of gendersWithNumerus) {
+                        const actual = template[genderWithNumerus];
+                        if (typeof actual === 'string') {
+                            expect(actual).toMatch(/^(?:[^-]*-[^-]*(?:\/|$))+/);
+                        }
+                    }
+                }
+            });
+        });
+    }
 
     if (config.nouns.conventions?.enabled) {
         const nounConventions = await loadSuml<NounConventions>(`locale/${code}/nouns/nounConventions.suml`);
