@@ -73,12 +73,16 @@ export const loadNounConventions = async (): Promise<NounConventions | undefined
 };
 
 export const loadNounTemplates = async () => {
-    const nounTemplatesRaw = (await import(`~/locale/${getLocale()}/nouns/nounTemplates.tsv`)).default;
-    return buildList(function* () {
-        for (const t of nounTemplatesRaw) {
-            yield NounTemplate.from(t);
-        }
-    });
+    try {
+        const nounTemplatesRaw = (await import(`~/locale/${getLocale()}/nouns/nounTemplates.tsv`)).default;
+        return buildList(function* () {
+            for (const t of nounTemplatesRaw) {
+                yield NounTemplate.from(t);
+            }
+        });
+    } catch (error) {
+        return [];
+    }
 };
 
 export const loadNounDeclensionTemplates = async () => {
