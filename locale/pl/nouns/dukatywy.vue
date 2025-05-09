@@ -8,7 +8,8 @@ import useConfig from '~/composables/useConfig.ts';
 import type { NounTemplatesData } from '~/locale/data.ts';
 import { Noun, NounDeclension, SourceLibrary } from '~/src/classes.ts';
 import type { NounRaw, Source } from '~/src/classes.ts';
-import { gendersWithNumerus } from '~/src/nouns.ts';
+import { neutralGenderNameInjectionKey } from '~/src/injectionKeys.ts';
+import { availableGenders, gendersWithNumerus } from '~/src/nouns.ts';
 
 const dukajDeclension = new NounDeclension({
     M: 'u',
@@ -67,6 +68,8 @@ useSimpleHead({
     banner: `img/${config.locale}/flags/dukaizmy.jpg`,
     description: translator.translate('nouns.dukajNouns.info')[0],
 }, translator);
+
+provide(neutralGenderNameInjectionKey, translator.translate('nouns.dukajNouns.label'));
 
 const dukajNouns = [
     new Noun(config, {
@@ -247,65 +250,22 @@ onMounted(async () => {
                     <T>nouns.examples</T>
                 </h4>
             </summary>
-            <div class="border-top table-responsive">
-                <table class="table table-striped table-hover table-fixed-3">
-                    <thead>
-                        <tr>
-                            <th class="text-nowrap">
-                                <Icon v="mars" />
-                                <T>nouns.masculine</T>
-                            </th>
-                            <th class="text-nowrap">
-                                <Icon v="venus" />
-                                <T>nouns.feminine</T>
-                            </th>
-                            <th class="text-nowrap">
-                                <Icon v="neuter" />
-                                <T>nouns.dukajNouns.label</T>
-                            </th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr v-for="noun in dukajNouns" :key="noun.id">
-                            <td>
-                                <ul class="list-singular ps-0">
-                                    <li v-for="w in noun.masc">
-                                        {{ w }}
-                                    </li>
-                                </ul>
-                                <ul class="list-plural ps-0">
-                                    <li v-for="w in noun.mascPl">
-                                        {{ w }}
-                                    </li>
-                                </ul>
-                            </td>
-                            <td>
-                                <ul class="list-singular ps-0">
-                                    <li v-for="w in noun.fem">
-                                        {{ w }}
-                                    </li>
-                                </ul>
-                                <ul class="list-plural ps-0">
-                                    <li v-for="w in noun.femPl">
-                                        {{ w }}
-                                    </li>
-                                </ul>
-                            </td>
-                            <td>
-                                <ul class="list-singular ps-0">
-                                    <li v-for="w in noun.neutr">
-                                        <NounsDeclension :word="w" :template="noun.declension" />
-                                    </li>
-                                </ul>
-                                <ul class="list-plural ps-0">
-                                    <li v-for="w in noun.neutrPl">
-                                        <NounsDeclension :word="w" plural :singular-options="noun.neutr" :template="noun.declension" />
-                                    </li>
-                                </ul>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
+            <div class="border-top table-responsive nouns-table">
+                <div class="container">
+                    <div class="row-header p-2 d-grid gap-2 border-top">
+                        <div v-for="gender of availableGenders(config)" :key="gender" class="d-none d-md-block bold">
+                            <NounsGenderLabel :gender />
+                        </div>
+                    </div>
+                    <div></div>
+                    <div
+                        v-for="noun of dukajNouns"
+                        :key="noun.id"
+                        class="row-content p-2 d-grid gap-2 border-top"
+                    >
+                        <NounsTableEntry :noun />
+                    </div>
+                </div>
             </div>
         </details>
 
@@ -347,65 +307,18 @@ onMounted(async () => {
                 <div class="form-group">
                     <input v-model="generatorWord" class="form-control" placeholder="Wpisz rzeczownik w rodzaju męskim liczby pojedynczej">
                 </div>
-                <div v-if="generatorResult" class="table-responsive">
-                    <table class="table table-fixed-3">
-                        <thead>
-                            <tr>
-                                <th class="text-nowrap">
-                                    <Icon v="mars" />
-                                    <T>nouns.masculine</T>
-                                </th>
-                                <th class="text-nowrap">
-                                    <Icon v="venus" />
-                                    <T>nouns.feminine</T>
-                                </th>
-                                <th class="text-nowrap">
-                                    <Icon v="neuter" />
-                                    <T>nouns.dukajNouns.label</T>
-                                </th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>
-                                    <ul class="list-singular ps-0">
-                                        <li v-for="w in generatorResult.masc">
-                                            {{ w }}
-                                        </li>
-                                    </ul>
-                                    <ul class="list-plural ps-0">
-                                        <li v-for="w in generatorResult.mascPl">
-                                            {{ w }}
-                                        </li>
-                                    </ul>
-                                </td>
-                                <td>
-                                    <ul class="list-singular ps-0">
-                                        <li v-for="w in generatorResult.fem">
-                                            {{ w }}
-                                        </li>
-                                    </ul>
-                                    <ul class="list-plural ps-0">
-                                        <li v-for="w in generatorResult.femPl">
-                                            {{ w }}
-                                        </li>
-                                    </ul>
-                                </td>
-                                <td>
-                                    <ul class="list-singular ps-0">
-                                        <li v-for="w in generatorResult.neutr">
-                                            <NounsDeclension :word="w" :template="generatorResult.declension" />
-                                        </li>
-                                    </ul>
-                                    <ul class="list-plural ps-0">
-                                        <li v-for="w in generatorResult.neutrPl">
-                                            <NounsDeclension :word="w" :template="generatorResult.declension" plural />
-                                        </li>
-                                    </ul>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
+                <div v-if="generatorResult" class="table-responsive nouns-table">
+                    <div class="container">
+                        <div class="row-header p-2 d-grid gap-2 border-top">
+                            <div v-for="gender of availableGenders(config)" :key="gender" class="d-none d-md-block bold">
+                                <NounsGenderLabel :gender />
+                            </div>
+                        </div>
+                        <div></div>
+                        <div class="row-content p-2 d-grid gap-2 border-top">
+                            <NounsTableEntry :noun="generatorResult" />
+                        </div>
+                    </div>
                 </div>
                 <div v-else class="alert alert-warning">
                     <p class="mb-0">

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { neutralGenderNameInjectionKey } from '~/src/injectionKeys.ts';
 import { iconNamesByGender, longIdentifierByGender } from '~/src/nouns.ts';
 import type { Gender } from '~/src/nouns.ts';
 
@@ -7,20 +8,30 @@ const props = defineProps<{
     concise?: boolean;
 }>();
 
+const { $translator: translator } = useNuxtApp();
+
+const neutralGenderName = inject(neutralGenderNameInjectionKey, undefined);
+
 const iconName = computed((): string => {
     return iconNamesByGender[props.gender];
 });
 const longIdentifier = computed((): string => {
     return longIdentifierByGender[props.gender];
 });
+const name = computed((): string => {
+    if (props.gender === 'neutr' && neutralGenderName !== undefined) {
+        return neutralGenderName;
+    }
+    return translator.translate(`nouns.${longIdentifier.value}`);
+});
 </script>
 
 <template>
-    <Tooltip v-if="concise" :text="$t(`nouns.${longIdentifier}`)">
+    <Tooltip v-if="concise" :text="name">
         <Icon :v="iconName" />
     </Tooltip>
     <div v-else class="text-nowrap">
         <Icon :v="iconName" />
-        <span><T>nouns.{{ longIdentifier }}</T></span>
+        <span>{{ name }}</span>
     </div>
 </template>
