@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import type { MinimalNoun } from '~/src/classes.ts';
+import type { Noun } from '~/src/classes.ts';
 import type { Gender } from '~/src/nouns.ts';
 
 defineProps<{
-    noun: MinimalNoun;
+    noun: Noun;
     gender: Gender;
     plural?: boolean;
 }>();
@@ -17,8 +17,9 @@ const config = useConfig();
             <Abbreviation v-slot="{ word }" :v="w">
                 <NounsDeclension
                     v-if="gender === 'neutr' && config.nouns.declension"
-                    :word="word"
-                    :plural="plural"
+                    :word
+                    :plural
+                    :template="noun.declension"
                     tooltip
                 />
                 <Spelling v-else :text="word" />

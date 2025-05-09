@@ -9,5 +9,6 @@ export const changeSourceInjectionKey = Symbol() as InjectionKey<{
     remove: (source: Source) => void;
     edit: (source: Source) => void;
 }>;
+export const neutralGenderNameInjectionKey = Symbol() as InjectionKey<string>;
 
 export const adminStorageRefreshInjectionKey = Symbol() as InjectionKey<() => Promise<void>>;

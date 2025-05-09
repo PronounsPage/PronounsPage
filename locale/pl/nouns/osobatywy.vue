@@ -6,6 +6,8 @@ import NounsNav from './NounsNav.vue';
 import useConfig from '~/composables/useConfig.ts';
 import { Noun, SourceLibrary } from '~/src/classes.ts';
 import type { Source } from '~/src/classes.ts';
+import { neutralGenderNameInjectionKey } from '~/src/injectionKeys.ts';
+import { availableGenders } from '~/src/nouns.ts';
 
 const { $translator: translator } = useNuxtApp();
 useSimpleHead({
@@ -14,6 +16,8 @@ useSimpleHead({
 }, translator);
 
 const config = useConfig();
+
+provide(neutralGenderNameInjectionKey, translator.translate('nouns.personNouns.label'));
 
 const personNouns = [
     new Noun(config, {
@@ -98,65 +102,22 @@ onMounted(async () => {
                     <T>nouns.examples</T>
                 </h4>
             </summary>
-            <div class="border-top table-responsive">
-                <table class="table table-striped table-hover table-fixed-3">
-                    <thead>
-                        <tr>
-                            <th class="text-nowrap">
-                                <Icon v="mars" />
-                                <T>nouns.masculine</T>
-                            </th>
-                            <th class="text-nowrap">
-                                <Icon v="venus" />
-                                <T>nouns.feminine</T>
-                            </th>
-                            <th class="text-nowrap">
-                                <Icon v="neuter" />
-                                <T>nouns.personNouns.label</T>
-                            </th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr v-for="noun in personNouns" :key="noun.id">
-                            <td>
-                                <ul class="list-singular ps-0">
-                                    <li v-for="w in noun.masc">
-                                        {{ w }}
-                                    </li>
-                                </ul>
-                                <ul class="list-plural ps-0">
-                                    <li v-for="w in noun.mascPl">
-                                        {{ w }}
-                                    </li>
-                                </ul>
-                            </td>
-                            <td>
-                                <ul class="list-singular ps-0">
-                                    <li v-for="w in noun.fem">
-                                        {{ w }}
-                                    </li>
-                                </ul>
-                                <ul class="list-plural ps-0">
-                                    <li v-for="w in noun.femPl">
-                                        {{ w }}
-                                    </li>
-                                </ul>
-                            </td>
-                            <td>
-                                <ul class="list-singular ps-0">
-                                    <li v-for="w in noun.neutr">
-                                        {{ w }}
-                                    </li>
-                                </ul>
-                                <ul class="list-plural ps-0">
-                                    <li v-for="w in noun.neutrPl">
-                                        {{ w }}
-                                    </li>
-                                </ul>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
+            <div class="border-top table-responsive nouns-table">
+                <div class="container">
+                    <div class="row-header p-2 d-grid gap-2 border-top">
+                        <div v-for="gender of availableGenders(config)" :key="gender" class="d-none d-md-block bold">
+                            <NounsGenderLabel :gender />
+                        </div>
+                    </div>
+                    <div></div>
+                    <div
+                        v-for="noun of personNouns"
+                        :key="noun.id"
+                        class="row-content p-2 d-grid gap-2 border-top"
+                    >
+                        <NounsTableEntry :noun />
+                    </div>
+                </div>
             </div>
         </details>
 
