@@ -7,9 +7,10 @@ import templates from './dukatywy.tsv';
 import useConfig from '~/composables/useConfig.ts';
 import type { NounTemplatesData } from '~/locale/data.ts';
 import { Noun, NounDeclension, SourceLibrary } from '~/src/classes.ts';
-import type { NounRaw, Source } from '~/src/classes.ts';
+import type { Source } from '~/src/classes.ts';
 import { neutralGenderNameInjectionKey } from '~/src/injectionKeys.ts';
-import { availableGenders, gendersWithNumerus } from '~/src/nouns.ts';
+import { availableGenders, genders } from '~/src/nouns.ts';
+import type { NounWords } from '~/src/nouns.ts';
 
 const dukajDeclension = new NounDeclension({
     M: 'u',
@@ -74,48 +75,88 @@ provide(neutralGenderNameInjectionKey, translator.translate('nouns.dukajNouns.la
 const dukajNouns = [
     new Noun(config, {
         id: 'astronauta',
-        masc: ['astronauta'],
-        fem: ['astronautka'],
-        neutr: ['astronautu'],
-        mascPl: ['astronauci'],
-        femPl: ['astronautki'],
-        neutrPl: ['astronauty'],
+        words: {
+            masc: {
+                singular: ['astronauta'],
+                plural: ['astronauci'],
+            },
+            fem: {
+                singular: ['astronautka'],
+                plural: ['astronautki'],
+            },
+            neutr: {
+                singular: ['astronautu'],
+                plural: ['astronauty'],
+            },
+        },
     }, dukajDeclension),
     new Noun(config, {
         id: 'przyjaciel',
-        masc: ['przyjaciel'],
-        fem: ['przyjaciółka'],
-        neutr: ['przyjaciołu'],
-        mascPl: ['przyjaciele'],
-        femPl: ['przyjaciółki'],
-        neutrPl: ['przyjacioły'],
+        words: {
+            masc: {
+                singular: ['przyjaciel'],
+                plural: ['przyjaciele'],
+            },
+            fem: {
+                singular: ['przyjaciółka'],
+                plural: ['przyjaciółki'],
+            },
+            neutr: {
+                singular: ['przyjaciołu'],
+                plural: ['przyjacioły'],
+            },
+        },
     }, dukajDeclension),
     new Noun(config, {
         id: 'twórca',
-        masc: ['twórca'],
-        fem: ['twórczyni'],
-        neutr: ['twórcu'],
-        mascPl: ['twórcy'],
-        femPl: ['twórczynie'],
-        neutrPl: ['twórcy'],
+        words: {
+            masc: {
+                singular: ['twórca'],
+                plural: ['twórcy'],
+            },
+            fem: {
+                singular: ['twórczyni'],
+                plural: ['twórczynie'],
+            },
+            neutr: {
+                singular: ['twórcu'],
+                plural: ['twórcy'],
+            },
+        },
     }, dukajDeclension),
     new Noun(config, {
         id: 'radny',
-        masc: ['radny'],
-        fem: ['radna'],
-        neutr: ['radnu'],
-        mascPl: ['radni'],
-        femPl: ['radne'],
-        neutrPl: ['radny'],
+        words: {
+            masc: {
+                singular: ['radny'],
+                plural: ['radni'],
+            },
+            fem: {
+                singular: ['radna'],
+                plural: ['radne'],
+            },
+            neutr: {
+                singular: ['radnu'],
+                plural: ['radny'],
+            },
+        },
     }, dukajAdjectiveDeclension),
     new Noun(config, {
         id: 'jegomość',
-        masc: ['jegomość'],
-        fem: ['jejmość'],
-        neutr: ['jenumość'],
-        mascPl: ['ichmoście'],
-        femPl: ['ichmoście'],
-        neutrPl: ['ichmoście'],
+        words: {
+            masc: {
+                singular: ['jegomość'],
+                plural: ['ichmoście'],
+            },
+            fem: {
+                singular: ['jejmość'],
+                plural: ['ichmoście'],
+            },
+            neutr: {
+                singular: ['jenumość'],
+                plural: ['ichmoście'],
+            },
+        },
         // declension: new NounDeclension({
         //     M: 'mość', D: 'mościa', C: 'mościowi', B: 'mościa', N: 'mościem', Msc: 'mościem', W: 'mościu',
         //     M_pl: 'moście', D_pl: 'mościów', C_pl: 'mościom', B_pl: 'mościów', N_pl: 'mościami', Msc_pl: 'mościami', W_pl: 'moście',
@@ -186,9 +227,13 @@ const generatorResult = computed(() => {
 
     const root = generatorWord.value.substring(0, generatorWord.value.length - (template.value.masc?.length ?? 0));
 
-    const result: Partial<NounRaw> = { id: undefined };
-    for (const genderWithNumerus of gendersWithNumerus) {
-        result[genderWithNumerus] = template.value[genderWithNumerus]?.split('/').map((ending) => root + ending) ?? [];
+    const words: NounWords = {};
+    for (const gender of genders) {
+        for (const numerus of ['singular', 'plural'] as const) {
+            const genderWithNumerus = `${gender}${numerus === 'singular' ? '' : 'Pl'}` as const;
+            words[gender] ??= {};
+            words[gender][numerus] = template.value[genderWithNumerus]?.split('/').map((ending) => root + ending) ?? [];
+        }
     }
 
     let declension = generatorWord.value.endsWith('y') || generatorWord.value.endsWith('i')
@@ -199,7 +244,7 @@ const generatorResult = computed(() => {
         declension = dukajIDeclension;
     }
 
-    return new Noun(config, result as NounRaw, declension);
+    return new Noun(config, { id: 'generator', words }, declension);
 });
 
 const sources = ref<Record<string, Source[] | undefined>>();

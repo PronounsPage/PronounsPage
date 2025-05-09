@@ -30,6 +30,8 @@ export const longIdentifierByGender: Record<Gender, string> = {
     nb: 'nonbinary',
 };
 
+export type NounWords = Partial<Record<Gender, Partial<Record<'singular' | 'plural', string[]>>>>;
+
 export interface NounConventionGroup {
     name: string;
     conventions: string[];
