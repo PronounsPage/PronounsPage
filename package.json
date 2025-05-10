@@ -112,7 +112,7 @@
         "markdown-it-sub": "^2.0.0",
         "markdown-it-sup": "^2.0.0",
         "marked": "^0.7.0",
-        "nuxt": "^3.17.1",
+        "nuxt": "^3.17.2",
         "path-to-regexp": "0.1.12",
         "postcss-rtl": "^2.0.0",
         "qr-code-styling": "1.6.0-rc.1",
