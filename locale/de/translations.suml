@@ -609,7 +609,6 @@ contact:
     header: 'Kontakt'
     authors: 'Autor*innen der Website'
     groups:
-        all: ''
         calendar: 'Bot für den Queeren Kalender'
         shop: 'Merch'
     language: >

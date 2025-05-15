@@ -533,7 +533,6 @@ contact:
         design:
             header: 'Pautas de diseño y activos'
     groups:
-        all: ''
         calendar: 'Bot Calendario Queer'
         shop: 'Mercancía'
 

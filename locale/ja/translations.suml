@@ -361,7 +361,6 @@ contact:
     header: '連絡先'
     authors: 'ウェブサイトの作者'
     groups:
-        all: ''
         shop: 'グッズ'
     language: '国際的なチームですから、各言語版の作者とあなたのメッセージを読む人とは、同じではないかもしれません。可能な限り、<strong>英語またはポーランド語</strong>でご連絡ください。'
     team:

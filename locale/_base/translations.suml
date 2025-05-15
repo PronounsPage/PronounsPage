@@ -497,7 +497,6 @@ contact:
     header: 'Contact'
     authors: 'Authors of the website'
     groups:
-        all: ''
         calendar: 'Queer Calendar Bot'
         shop: 'Merch'
     faq: >

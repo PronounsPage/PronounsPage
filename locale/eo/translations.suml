@@ -451,7 +451,6 @@ contact:
     header: 'Kontakto'
     authors: 'Aŭtoroj de la retejo'
     groups:
-        all: ''
         calendar: 'Roboto Kvira Kalendaro'
         shop: 'Aĉeteblaĵoj'
     team:

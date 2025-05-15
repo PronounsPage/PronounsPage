@@ -578,7 +578,6 @@ contact:
     header: 'İletişim'
     authors: 'Websitenin yazarları'
     groups:
-        all: ''
         calendar: 'Queer Takvim Botu'
         shop: 'Mağaza'
     faq: >

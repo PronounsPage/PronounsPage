@@ -652,7 +652,6 @@ contact:
     header: 'Kontakt'
     authors: 'Forfattarane'
     groups:
-        all: ''
         calendar: 'Skeivekalender-botten'
         shop: 'Butikk'
     faq: >
