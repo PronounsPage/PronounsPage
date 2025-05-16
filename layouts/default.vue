@@ -93,7 +93,7 @@ const confirmAge = async (): Promise<void> => {
 const provider = useStorage<string | null>('ads-provider', null);
 
 if (provider.value === null) {
-    provider.value = Math.random() < 0.5 ? 'publift' : 'pushup';
+    provider.value = Math.random() < 0.8 ? 'publift' : 'pushup';
 }
 
 const adsEnabled = computed((): boolean => {
