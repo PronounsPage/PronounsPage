@@ -639,7 +639,6 @@ contact:
     header: 'Samband'
     authors: 'Umsitarar av heimasíðuni'
     groups:
-        all: ''
         calendar: 'Kvir Kalendara Bottur'
         shop: 'Fylgivøra'
     faq: >

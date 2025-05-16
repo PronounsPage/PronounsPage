@@ -451,7 +451,6 @@ contact:
     header: 'Kontakto'
     authors: 'Aŭtoroj de la retejo'
     groups:
-        all: ''
         calendar: 'Roboto Kvira Kalendaro'
         shop: 'Aĉeteblaĵoj'
     team:
@@ -889,6 +888,7 @@ search:
     noResults: 'Mankas rezultoj por «%query%»'
 
 english:
+    headerLonger: 'An overview of Esperanto nonbinary pronouns'
     description: >
         If you don't speak Esperanto, yet still are interested in how this language tries to cope with the omnipresent
         binaries, we've prepared a short overview of those ideas in English.

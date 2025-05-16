@@ -733,7 +733,6 @@ contact:
         design:
             header: 'Linee guida e risorse di progettazione'
     groups:
-        all: ''
         calendar: 'Bot del Calendario Queer'
         shop: 'Merce'
 

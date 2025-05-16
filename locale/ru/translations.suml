@@ -544,7 +544,6 @@ contact:
         design:
             header: 'Рекомендации по дизайну и другие ресурсы'
     groups:
-        all: ''
         calendar: 'Квир Календарь бот'
         shop: 'Мерч'
 

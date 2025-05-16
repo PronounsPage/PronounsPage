@@ -452,7 +452,6 @@ contact:
     header: 'Liên hệ'
     authors: 'Những tác giả của trang web này'
     groups:
-        all: ''
         calendar: 'Bot Lịch Đồng tính'
     faq: >
         Trước khi bạn gửi tin nhắn, hãy <strong>xem</strong> mục {/faq=<strong>Câu hỏi thường gặp</strong>} của chúng tôi – có thể câu trả lời cho câu hỏi của bạn đã có sẵn ở đó rồi.
