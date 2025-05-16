@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import useSimpleHead from '~/composables/useSimpleHead.ts';
-import { loadNounConventions } from '~/src/data.ts';
+import { loadNounsData } from '~/src/data.ts';
 import { Example } from '~/src/language/examples.ts';
 import { MorphemeValues } from '~/src/language/morphemes.ts';
 import type { NounConvention } from '~/src/nouns.ts';
@@ -11,9 +11,9 @@ const props = defineProps<{
 
 const { $translator: translator } = useNuxtApp();
 
-const nounConventions = await loadNounConventions();
-if (nounConventions === undefined) {
-    throw new Error('nounConventions is undefined');
+const nounsData = await loadNounsData();
+if (nounsData === undefined) {
+    throw new Error('nounsData is undefined');
 }
 
 useSimpleHead({
@@ -28,7 +28,7 @@ const exampleValues = computed(() => {
     return {
         morphemeValues: new MorphemeValues(props.nounConvention.morphemes),
         nounConvention: props.nounConvention,
-        nounDeclensions: nounConventions.declensions,
+        nounDeclensions: nounsData.declensions,
     };
 });
 
@@ -36,12 +36,12 @@ const examples = computed(() => {
     if (exampleValues.value === undefined) {
         return undefined;
     }
-    return nounConventions?.examples.map((example) => Example.parse(example))
+    return nounsData?.examples.map((example) => Example.parse(example))
         .filter((example) => example.areRequiredExampleValuesPresent(exampleValues.value!));
 });
 
 const nounConventionGroup = computed(() => {
-    return Object.values(nounConventions.groups).find((nounConventionGroup) => {
+    return Object.values(nounsData.groups).find((nounConventionGroup) => {
         return nounConventionGroup.conventions.includes(props.nounConvention.key);
     });
 });
@@ -95,7 +95,7 @@ const nounConventionGroup = computed(() => {
             <T>pronouns.grammarTable</T><T>quotation.colon</T>
         </h2>
         <GrammarTable
-            v-for="(grammarTable, t) in nounConventions.grammarTables"
+            v-for="(grammarTable, t) in nounsData.grammarTables"
             :key="t"
             :grammar-table="grammarTable"
             :example-values
@@ -106,7 +106,7 @@ const nounConventionGroup = computed(() => {
     <section>
         <div class="row d-flex">
             <NounsClassItem
-                v-for="(nounClass, key) of nounConventions.classes"
+                v-for="(nounClass, key) of nounsData.classes"
                 :key
                 :noun-class="{ ...nounClass, key }"
                 :noun-convention

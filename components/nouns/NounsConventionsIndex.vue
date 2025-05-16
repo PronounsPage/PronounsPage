@@ -1,13 +1,13 @@
 <script setup lang="ts">
-import { loadNounConventions } from '~/src/data.ts';
+import { loadNounsData } from '~/src/data.ts';
 
-const nounConventions = await loadNounConventions();
+const nounsData = await loadNounsData();
 </script>
 
 <template>
-    <ul v-if="nounConventions" class="list-group mt-4">
+    <ul v-if="nounsData" class="list-group mt-4">
         <li
-            v-for="nounConventionGroup of withKey(nounConventions.groups)"
+            v-for="nounConventionGroup of withKey(nounsData.groups)"
             :key="nounConventionGroup.key"
             class="list-group-item"
         >

@@ -9,7 +9,7 @@ import { buildCalendar } from '~/src/calendar/calendar.ts';
 import { getLocaleForUrl, getUrlForLocale } from '~/src/domain.ts';
 import { Example } from '~/src/language/examples.ts';
 import type { VariantsFromBaseConverter } from '~/src/language/grammarTables.ts';
-import type { NounConventions } from '~/src/nouns.ts';
+import type { NounsData } from '~/src/nouns.ts';
 
 export const getLocale = () => {
     return getLocaleForUrl(useRequestURL()) ?? '_';
@@ -64,9 +64,9 @@ export const loadPronounLibrary = async (config: Config) => {
     return new PronounLibrary(config, pronounGroups, pronouns);
 };
 
-export const loadNounConventions = async (): Promise<NounConventions | undefined> => {
+export const loadNounsData = async (): Promise<NounsData | undefined> => {
     try {
-        return (await import(`~/locale/${getLocale()}/nouns/nounConventions.suml`)).default;
+        return (await import(`~/locale/${getLocale()}/nouns/nounsData.suml`)).default;
     } catch (error) {
         return undefined;
     }
