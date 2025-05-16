@@ -36,12 +36,12 @@ const examples = computed(() => {
     if (exampleValues.value === undefined) {
         return undefined;
     }
-    return nounsData?.examples.map((example) => Example.parse(example))
+    return nounsData.examples?.map((example) => Example.parse(example))
         .filter((example) => example.areRequiredExampleValuesPresent(exampleValues.value!));
 });
 
 const nounConventionGroup = computed(() => {
-    return Object.values(nounsData.groups).find((nounConventionGroup) => {
+    return Object.values(nounsData.groups ?? []).find((nounConventionGroup) => {
         return nounConventionGroup.conventions.includes(props.nounConvention.key);
     });
 });

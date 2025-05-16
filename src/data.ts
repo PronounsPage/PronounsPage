@@ -64,11 +64,11 @@ export const loadPronounLibrary = async (config: Config) => {
     return new PronounLibrary(config, pronounGroups, pronouns);
 };
 
-export const loadNounsData = async (): Promise<NounsData | undefined> => {
+export const loadNounsData = async (): Promise<NounsData> => {
     try {
         return (await import(`~/locale/${getLocale()}/nouns/nounsData.suml`)).default;
     } catch (error) {
-        return undefined;
+        return {};
     }
 };
 
@@ -104,14 +104,6 @@ export const loadNounAbbreviations = async (): Promise<Record<string, string>> =
         return Object.fromEntries(abbreviationsRaw.map((abbreviationRaw: { abbreviation: string; meaning: string }) => {
             return [abbreviationRaw.abbreviation, abbreviationRaw.meaning];
         }));
-    } catch (error) {
-        return {};
-    }
-};
-
-export const loadNounCases = async () => {
-    try {
-        return (await import(`~/locale/${getLocale()}/nouns/cases.ts`)).default;
     } catch (error) {
         return {};
     }
