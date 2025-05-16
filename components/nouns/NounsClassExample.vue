@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { NounDeclension } from '~/src/classes.ts';
-import { loadNounConventions } from '~/src/data.ts';
+import { loadNounsData } from '~/src/data.ts';
 import type { NounClass, NounConvention } from '~/src/nouns.ts';
 
 const props = defineProps<{
@@ -9,10 +9,10 @@ const props = defineProps<{
     plural?: boolean;
 }>();
 
-const nounConventions = await loadNounConventions();
+const nounsData = await loadNounsData();
 
-if (nounConventions === undefined) {
-    throw new Error('no nounConventions defined');
+if (nounsData === undefined) {
+    throw new Error('nounsData is undefined');
 }
 
 const template = computed(() => props.nounConvention.templates[props.nounClass.key]);
@@ -33,14 +33,14 @@ const declension = computed(() => {
         return undefined;
     }
 
-    const declension = nounConventions.declensions[template.value.declension];
+    const declension = nounsData.declensions[template.value.declension];
     if (!declension[numerus.value]) {
         return undefined;
     }
 
     const entries = Object.entries(declension[numerus.value] ?? {}).map(([caseAbbreviation, declensionSuffix]) => {
         return [caseAbbreviation.toUpperCase() + (props.plural ? '_pl' : ''),
-            nounConventions.classExample[numerus.value][caseAbbreviation].replace(/\{([^}]+)}/, (_match, morpheme) => {
+            nounsData.classExample[numerus.value][caseAbbreviation].replace(/\{([^}]+)}/, (_match, morpheme) => {
                 const value = props.nounConvention.morphemes[morpheme];
                 if (value === undefined) {
                     return '';

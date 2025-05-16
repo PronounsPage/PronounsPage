@@ -2,7 +2,7 @@ import { defineNuxtRouteMiddleware, useNuxtApp } from 'nuxt/app';
 
 import type { Config } from '~/locale/config.ts';
 import { buildPronoun } from '~/src/buildPronoun.ts';
-import { loadNounConventions, loadPronounLibrary } from '~/src/data.ts';
+import { loadNounsData, loadPronounLibrary } from '~/src/data.ts';
 import type { Translator } from '~/src/translator.ts';
 
 const findPronoun = async (path: string, config: Config, translator: Translator) => {
@@ -23,9 +23,9 @@ const findNounConvention = async (path: string, config: Config) => {
         return undefined;
     }
 
-    const nounConventions = await loadNounConventions();
+    const nounsData = await loadNounsData();
 
-    return withKey(nounConventions?.conventions ?? {})
+    return withKey(nounsData?.conventions ?? {})
         .find((nounConvention) => nounConvention.key === path);
 };
 
