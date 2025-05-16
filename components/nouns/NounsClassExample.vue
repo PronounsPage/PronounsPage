@@ -33,20 +33,24 @@ const declension = computed(() => {
         return undefined;
     }
 
-    const declension = nounsData.declensions[template.value.declension];
-    if (!declension[numerus.value]) {
+    const declension = nounsData.declensions?.[template.value.declension];
+    if (declension?.[numerus.value] === undefined || nounsData.classExample?.[numerus.value] === undefined) {
         return undefined;
     }
 
     const entries = Object.entries(declension[numerus.value] ?? {}).map(([caseAbbreviation, declensionSuffix]) => {
-        return [caseAbbreviation.toUpperCase() + (props.plural ? '_pl' : ''),
-            nounsData.classExample[numerus.value][caseAbbreviation].replace(/\{([^}]+)}/, (_match, morpheme) => {
+        const article = nounsData.classExample?.[numerus.value][caseAbbreviation]
+            .replace(/\{([^}]+)}/, (_match, morpheme) => {
                 const value = props.nounConvention.morphemes[morpheme];
                 if (value === undefined) {
                     return '';
                 }
                 return typeof value === 'string' ? value : value.spelling;
-            }) + stem.value + template.value.suffix + declensionSuffix];
+            }) ?? '';
+        return [
+            caseAbbreviation.toUpperCase() + (props.plural ? '_pl' : ''),
+            article + stem.value + template.value.suffix + declensionSuffix,
+        ];
     });
 
     return new NounDeclension(Object.fromEntries(entries));

@@ -25,7 +25,7 @@ const findNounConvention = async (path: string, config: Config) => {
 
     const nounsData = await loadNounsData();
 
-    return withKey(nounsData?.conventions ?? {})
+    return withKey(nounsData.conventions ?? {})
         .find((nounConvention) => nounConvention.key === path);
 };
 

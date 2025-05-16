@@ -1,0 +1,8 @@
+cases:
+    m: 'kto? co?'
+    d: 'kogo? czego?'
+    c: 'komu? czemu?'
+    b: 'kogo? co?'
+    n: 'z kim? z czym?'
+    msc: 'o kim? o czym?'
+    w: 'o!'

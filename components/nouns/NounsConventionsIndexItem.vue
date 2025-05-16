@@ -24,10 +24,10 @@ const stem = computed(() => {
     return stems[template.stem ?? 'default'];
 });
 
-const declension = nounsData.declensions[template.declension];
+const declension = nounsData.declensions?.[template.declension];
 
 const singularExample = computed(() => {
-    if (declension.singular?.n === undefined) {
+    if (declension?.singular?.n === undefined) {
         return undefined;
     }
 
@@ -35,7 +35,7 @@ const singularExample = computed(() => {
 });
 
 const pluralExample = computed(() => {
-    if (declension.plural?.n === undefined) {
+    if (declension?.plural?.n === undefined) {
         return undefined;
     }
 
