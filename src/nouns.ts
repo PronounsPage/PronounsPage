@@ -67,7 +67,7 @@ export interface NounDeclension {
     plural?: Record<string, string>;
 }
 
-export interface NounConventions {
+export interface NounsData {
     morphemes: string[];
     examples: string[];
     grammarTables: GrammarTableDefinition[];

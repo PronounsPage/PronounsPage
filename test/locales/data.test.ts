@@ -9,7 +9,7 @@ import { normaliseKey } from '~/src/buildPronoun.ts';
 import { Example } from '~/src/language/examples.ts';
 import type { VariantsFromBaseConverter } from '~/src/language/grammarTables.ts';
 import { availableGenders, gendersWithNumerus } from '~/src/nouns.ts';
-import type { NounConventions } from '~/src/nouns.ts';
+import type { NounsData } from '~/src/nouns.ts';
 
 function toHaveValidMorphemes(actual: string, morphemes: string[]): SyncExpectationResult {
     const containedMorphemes = Example.parse(actual).parts
@@ -164,13 +164,13 @@ describe.each(allLocales)('data files of $code', async ({ code }) => {
     }
 
     if (config.nouns.conventions?.enabled) {
-        const nounConventions = await loadSuml<NounConventions>(`locale/${code}/nouns/nounConventions.suml`);
+        const nounsData = await loadSuml<NounsData>(`locale/${code}/nouns/nounsData.suml`);
 
-        describe('nouns/nounConventions.suml', () => {
+        describe('nouns/nounsData.suml', () => {
             test('has valid variant types', async () => {
                 const grammarTableVariantsConverter = (await import(`~/locale/${code}/language/grammarTableVariantsConverter.ts`)).default as VariantsFromBaseConverter;
 
-                for (const grammarTable of nounConventions.grammarTables) {
+                for (const grammarTable of nounsData.grammarTables) {
                     for (const section of grammarTable.sections) {
                         if (!Array.isArray(section.variants)) {
                             expect(Object.keys(grammarTableVariantsConverter)).toContain(section.variants.type);
@@ -179,14 +179,14 @@ describe.each(allLocales)('data files of $code', async ({ code }) => {
                 }
             });
             test('has valid morphemes', () => {
-                for (const convention of Object.values(nounConventions.conventions)) {
-                    expect(nounConventions.morphemes)
+                for (const convention of Object.values(nounsData.conventions)) {
+                    expect(nounsData.morphemes)
                         .toEqual(expect.arrayContaining(Object.keys(convention.morphemes)));
                 }
             });
             test('groups reference conventions by key', () => {
-                for (const group of Object.values(nounConventions.groups)) {
-                    expect(Object.keys(nounConventions.conventions)).toEqual(expect.arrayContaining(group.conventions));
+                for (const group of Object.values(nounsData.groups)) {
+                    expect(Object.keys(nounsData.conventions)).toEqual(expect.arrayContaining(group.conventions));
                 }
             });
         });

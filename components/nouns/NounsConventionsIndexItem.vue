@@ -1,15 +1,15 @@
 <script setup lang="ts">
-import { loadNounConventions } from '~/src/data.ts';
+import { loadNounsData } from '~/src/data.ts';
 import type { NounConvention } from '~/src/nouns.ts';
 
 const props = defineProps<{
     nounConvention: WithKey<NounConvention>;
 }>();
 
-const nounConventions = await loadNounConventions();
+const nounsData = await loadNounsData();
 
-if (nounConventions === undefined) {
-    throw new Error('no nounConventions defined');
+if (nounsData === undefined) {
+    throw new Error('nounsData is undefined');
 }
 
 const template = props.nounConvention.templates.t1;
@@ -24,7 +24,7 @@ const stem = computed(() => {
     return stems[template.stem ?? 'default'];
 });
 
-const declension = nounConventions.declensions[template.declension];
+const declension = nounsData.declensions[template.declension];
 
 const singularExample = computed(() => {
     if (declension.singular?.n === undefined) {
