@@ -68,12 +68,13 @@ export interface NounDeclension {
 }
 
 export interface NounsData {
-    morphemes: string[];
-    examples: string[];
-    grammarTables: GrammarTableDefinition[];
-    classes: Record<string, NounClass>;
-    classExample: NounClassExample;
-    declensions: Record<string, NounDeclension>;
-    groups: Record<string, NounConventionGroup>;
-    conventions: Record<string, NounConvention>;
+    cases?: Record<string, string>;
+    morphemes?: string[];
+    examples?: string[];
+    grammarTables?: GrammarTableDefinition[];
+    classes?: Record<string, NounClass>;
+    classExample?: NounClassExample;
+    declensions?: Record<string, NounDeclension>;
+    groups?: Record<string, NounConventionGroup>;
+    conventions?: Record<string, NounConvention>;
 }
