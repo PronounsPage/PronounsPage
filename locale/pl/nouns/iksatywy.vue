@@ -6,45 +6,53 @@ import templates from './iksatywy.tsv';
 
 import useConfig from '~/composables/useConfig.ts';
 import type { NounTemplatesData } from '~/locale/data.ts';
-import { Noun, NounDeclension, SourceLibrary } from '~/src/classes.ts';
+import { Noun, SourceLibrary } from '~/src/classes.ts';
 import type { Source } from '~/src/classes.ts';
 import { neutralGenderNameInjectionKey } from '~/src/injectionKeys.ts';
 import { availableGenders, genders } from '~/src/nouns.ts';
-import type { NounWords } from '~/src/nouns.ts';
+import type { NounWords, NounDeclension } from '~/src/nouns.ts';
 
-const xDeclension = new NounDeclension({
-    M: 'x',
-    D: 'x',
-    C: 'x',
-    B: 'x',
-    N: 'x',
-    Msc: 'x',
-    W: 'x',
-    M_pl: 'xx',
-    D_pl: 'xx',
-    C_pl: 'xx',
-    B_pl: 'xx',
-    N_pl: 'xx',
-    Msc_pl: 'xx',
-    W_pl: 'xx',
-});
+const xDeclension: NounDeclension = {
+    singular: {
+        m: ['x'],
+        d: ['x'],
+        c: ['x'],
+        b: ['x'],
+        n: ['x'],
+        msc: ['x'],
+        w: ['x'],
+    },
+    plural: {
+        m: ['xx'],
+        d: ['xx'],
+        c: ['xx'],
+        b: ['xx'],
+        n: ['xx'],
+        msc: ['xx'],
+        w: ['xx'],
+    },
+};
 
-const xTkaDeclension = new NounDeclension({
-    M: 'txa',
-    D: 'txy',
-    C: 'txie',
-    B: 'txę',
-    N: 'txą',
-    Msc: 'txie',
-    W: 'txo',
-    M_pl: 'txx',
-    D_pl: 'txx',
-    C_pl: 'txx',
-    B_pl: 'txx',
-    N_pl: 'txx',
-    Msc_pl: 'txx',
-    W_pl: 'txx',
-});
+const xTkaDeclension: NounDeclension = {
+    singular: {
+        m: ['txa'],
+        d: ['txy'],
+        c: ['txie'],
+        b: ['txę'],
+        n: ['txą'],
+        msc: ['txie'],
+        w: ['txo'],
+    },
+    plural: {
+        m: ['txx'],
+        d: ['txx'],
+        c: ['txx'],
+        b: ['txx'],
+        n: ['txx'],
+        msc: ['txx'],
+        w: ['txx'],
+    },
+};
 
 const { $translator: translator } = useNuxtApp();
 const config = useConfig();
@@ -144,23 +152,26 @@ const xNouns = [
         },
     }, xDeclension),
 ];
-const xExtendedDeclension = new NounDeclension({
-    M: 'tx kosmicznx twórcx',
-    D: 'tx kosmicznx twórcx',
-    C: 'tx kosmicznx twórcx',
-    B: 'tx kosmicznx twórcx',
-    N: 'tx kosmicznx twórcx',
-    Msc: 'tx kosmicznx twórcx',
-    W: 'tx kosmicznx twórcx',
-
-    M_pl: 'txx kosmicznxx twórcxx',
-    D_pl: 'txx kosmicznxx twórcxx',
-    C_pl: 'txx kosmicznxx twórcxx',
-    B_pl: 'txx kosmicznxx twórcxx',
-    N_pl: 'txx kosmicznxx twórcxx',
-    Msc_pl: 'txx kosmicznxx twórcxx',
-    W_pl: 'txx kosmicznxx twórcxx',
-});
+const xExtendedDeclension: NounDeclension = {
+    singular: {
+        m: ['tx kosmicznx twórcx'],
+        d: ['tx kosmicznx twórcx'],
+        c: ['tx kosmicznx twórcx'],
+        b: ['tx kosmicznx twórcx'],
+        n: ['tx kosmicznx twórcx'],
+        msc: ['tx kosmicznx twórcx'],
+        w: ['tx kosmicznx twórcx'],
+    },
+    plural: {
+        m: ['txx kosmicznxx twórcxx'],
+        d: ['txx kosmicznxx twórcxx'],
+        c: ['txx kosmicznxx twórcxx'],
+        b: ['txx kosmicznxx twórcxx'],
+        n: ['txx kosmicznxx twórcxx'],
+        msc: ['txx kosmicznxx twórcxx'],
+        w: ['txx kosmicznxx twórcxx'],
+    },
+};
 
 const generatorWord = ref('fotograf');
 
@@ -280,11 +291,11 @@ onMounted(async () => {
                 <div class="d-flex flex-column flex-md-row">
                     <div class="p-3">
                         <h5>⋅ <T>nouns.singular</T></h5>
-                        <NounsDeclension word="" :template="xExtendedDeclension" open />
+                        <NounsDeclension word="" :declension="xExtendedDeclension" open />
                     </div>
                     <div class="p-3">
                         <h5>⁖ <T>nouns.plural</T></h5>
-                        <NounsDeclension word="" :template="xExtendedDeclension" open plural />
+                        <NounsDeclension word="" :declension="xExtendedDeclension" open plural />
                     </div>
                 </div>
             </div>

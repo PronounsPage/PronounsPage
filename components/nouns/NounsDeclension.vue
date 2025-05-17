@@ -1,12 +1,14 @@
 <script setup lang="ts">
-import type { NounDeclension } from '~/src/classes.ts';
-import { loadNounDeclensionTemplates, loadNounsData } from '~/src/data.ts';
+import { loadNounsData } from '~/src/data.ts';
+import { capitalise } from '~/src/helpers.ts';
+import type { NounDeclension } from '~/src/nouns.ts';
 
 const props = withDefaults(defineProps<{
     word: string;
     plural?: boolean;
     singularOptions?: string[];
-    template?: NounDeclension | null;
+    articles?: Record<string, string>;
+    declension?: NounDeclension;
     open?: boolean;
     condense?: boolean;
     tooltip?: boolean;
@@ -14,63 +16,38 @@ const props = withDefaults(defineProps<{
     plural: false,
 });
 
-const [nounsData, nounDeclensionTemplates] = await Promise.all([loadNounsData(), loadNounDeclensionTemplates()]);
+const nounsData = await loadNounsData();
 
-const visible = ref(props.open);
+const numerus = computed(() => !props.plural ? 'singular' : 'plural');
 
-const declensionTemplate = computed(() => {
-    return props.template ?? findTemplate();
+const declensionByCase = computed(() => props.declension?.[numerus.value]);
+
+const base = computed(() => {
+    if (nounsData.cases === undefined || declensionByCase.value === undefined) {
+        return props.word;
+    }
+    const firstCaseEnding = declensionByCase.value[Object.keys(nounsData.cases)[0]][0].length;
+    return props.word.substring(0, props.word.length - firstCaseEnding);
 });
 
-const findTemplate = (): NounDeclension | null => {
-    let longestMatch = 0;
-    let templates: NounDeclension[] = [];
-    for (const t of nounDeclensionTemplates) {
-        const matchLength = t.matches(props.word, props.plural);
-        if (matchLength === 0) {
-            continue;
-        }
-        if (matchLength > longestMatch) {
-            longestMatch = matchLength;
-            templates = [t];
-        } else if (matchLength === longestMatch) {
-            templates.push(t);
-        }
-    }
-
-    if (!templates.length) {
-        return null;
-    } else if (templates.length === 1) {
-        return templates[0];
-    } else if (props.plural && props.singularOptions) {
-        for (const t of templates) {
-            for (const s of props.singularOptions) {
-                if (t.matches(s)) {
-                    return t;
-                }
-            }
-        }
-    }
-
-    return templates[0];
-};
+const visible = ref(props.open);
 </script>
 
 <template>
     <span class="position-relative">
-        <template v-if="declensionTemplate">
+        <template v-if="declensionByCase">
             <a v-if="!open" href="#" :class="tooltip && visible ? 'fw-bold' : ''" @click.prevent="visible = !visible"><Spelling :text="word" /></a>
             <ul v-if="visible" :class="['list-unstyled', 'small', open ? '' : 'm-2 p-3 pe-5 border bg-light', tooltip ? 'tooltip' : '']">
                 <li
-                    v-for="(declined, caseName) in declensionTemplate.decline(word, plural)"
-                    :key="caseName"
+                    v-for="(endings, caseAbbreviation) of declensionByCase"
+                    :key="caseAbbreviation"
                     class="text-nowrap"
                 >
                     <strong>
-                        {{ caseName }}
-                        <small v-if="!condense">({{ nounsData.cases?.[caseName.toLowerCase()] }})</small>
+                        {{ capitalise(caseAbbreviation) }}
+                        <small v-if="!condense">({{ nounsData.cases?.[caseAbbreviation] }})</small>
                     </strong>
-                    {{ declined.join(' / ') }}
+                    {{ endings.map(ending => `${articles?.[caseAbbreviation] ?? ''}${base}${ending}`).join(' / ') }}
                 </li>
                 <li v-if="tooltip" class="close"><a href="#" @click.prevent="visible = false"><Icon v="times" /></a></li>
             </ul>

@@ -61,170 +61,170 @@ grammarTables:
 declensions:
     s4:
         singular:
-            n: ''
-            g: 's' # or -es
-            d: '' # or -e
-            a: ''
+            n: ['']
+            g: ['s', 'es']
+            d: ['', 'e']
+            a: ['']
         plural:
-            n: 'e'
-            g: 'e'
-            d: 'en'
-            a: 'e'
+            n: ['e']
+            g: ['e']
+            d: ['en']
+            a: ['e']
     s6:
         singular:
-            n: ''
-            g: 's'
-            d: ''
-            a: ''
+            n: ['']
+            g: ['s']
+            d: ['']
+            a: ['']
         plural:
-            n: ''
-            g: ''
-            d: 'n'
-            a: ''
+            n: ['']
+            g: ['']
+            d: ['n']
+            a: ['']
     w1a:
         singular:
-            n: ''
-            g: 'n'
-            d: 'n'
-            a: 'n'
+            n: ['']
+            g: ['n']
+            d: ['n']
+            a: ['n']
         plural:
-            n: 'n'
-            g: 'n'
-            d: 'n'
-            a: 'n'
+            n: ['n']
+            g: ['n']
+            d: ['n']
+            a: ['n']
     w1b:
         singular:
-            n: ''
-            g: 'en'
-            d: 'en'
-            a: 'en'
+            n: ['']
+            g: ['en']
+            d: ['en']
+            a: ['en']
         plural:
-            n: 'en'
-            g: 'en'
-            d: 'en'
-            a: 'en'
+            n: ['en']
+            g: ['en']
+            d: ['en']
+            a: ['en']
     w2b:
         singular:
-            n: ''
-            g: ''
-            d: ''
-            a: ''
+            n: ['']
+            g: ['']
+            d: ['']
+            a: ['']
         plural:
-            n: 'en'
-            g: 'en'
-            d: 'en'
-            a: 'en'
+            n: ['en']
+            g: ['en']
+            d: ['en']
+            a: ['en']
     wp:
         plural:
-            n: 'en'
-            g: 'en'
-            d: 'en'
-            a: 'en'
+            n: ['en']
+            g: ['en']
+            d: ['en']
+            a: ['en']
     x1:
         singular:
-            n: ''
-            g: ''
-            d: ''
-            a: ''
+            n: ['']
+            g: ['']
+            d: ['']
+            a: ['']
         plural:
-            n: 'nen'
-            g: 'nen'
-            d: 'nen'
-            a: 'nen'
+            n: ['nen']
+            g: ['nen']
+            d: ['nen']
+            a: ['nen']
     x2:
         singular:
-            n: ''
-            g: 's'
-            d: ''
-            a: ''
+            n: ['']
+            g: ['s']
+            d: ['']
+            a: ['']
         plural:
-            n: ''
-            g: ''
-            d: ''
-            a: ''
+            n: ['']
+            g: ['']
+            d: ['']
+            a: ['']
     x3:
         singular:
-            n: ''
-            g: 's'
-            d: ''
-            a: ''
+            n: ['']
+            g: ['s']
+            d: ['']
+            a: ['']
         plural:
-            n: 's'
-            g: 's'
-            d: 's'
-            a: 's'
+            n: ['s']
+            g: ['s']
+            d: ['s']
+            a: ['s']
     x4:
         singular:
-            n: 'e'
-            g: 'es'
-            d: 'e'
-            a: 'e'
+            n: ['e']
+            g: ['es']
+            d: ['e']
+            a: ['e']
         plural:
-            n: 'ne'
-            g: 'ne'
-            d: 'ne'
-            a: 'nen'
+            n: ['ne']
+            g: ['ne']
+            d: ['ne']
+            a: ['nen']
     x5:
         singular:
-            n: ''
-            g: ''
-            d: ''
-            a: ''
+            n: ['']
+            g: ['']
+            d: ['']
+            a: ['']
         plural:
-            n: ''
-            g: ''
-            d: ''
-            a: ''
+            n: ['']
+            g: ['']
+            d: ['']
+            a: ['']
     x6:
         singular:
-            n: ''
-            g: 's'
-            d: ''
-            a: ''
+            n: ['']
+            g: ['s']
+            d: ['']
+            a: ['']
         plural:
-            n: 'nen'
-            g: 'nen'
-            d: 'nen'
-            a: 'nen'
+            n: ['nen']
+            g: ['nen']
+            d: ['nen']
+            a: ['nen']
     x7:
         singular:
-            n: 'u'
-            g: 'us'
-            d: 'u'
-            a: 'u'
+            n: ['u']
+            g: ['us']
+            d: ['u']
+            a: ['u']
         plural:
-            n: 'oj'
-            g: 'oj'
-            d: 'ojn'
-            a: 'oj'
+            n: ['oj']
+            g: ['oj']
+            d: ['ojn']
+            a: ['oj']
     x8:
         singular:
-            n: ''
-            g: ''
-            d: ''
-            a: ''
+            n: ['']
+            g: ['']
+            d: ['']
+            a: ['']
     x9:
         singular:
-            n: ''
-            g: 's'
-            d: ''
-            a: ''
+            n: ['']
+            g: ['s']
+            d: ['']
+            a: ['']
         plural:
-            n: 'rne'
-            g: 'rne'
-            d: 'rne'
-            a: 'rnen'
+            n: ['rne']
+            g: ['rne']
+            d: ['rne']
+            a: ['rnen']
     x10:
         singular:
-            n: 'e'
-            g: 'es'
-            d: 'e'
-            a: 'e'
+            n: ['e']
+            g: ['es']
+            d: ['e']
+            a: ['e']
         plural:
-            n: 'ne'
-            g: 'ne'
-            d: 'ne'
-            a: 'nen'
+            n: ['ne']
+            g: ['ne']
+            d: ['ne']
+            a: ['nen']
 classes:
     t1:
         exampleStems:

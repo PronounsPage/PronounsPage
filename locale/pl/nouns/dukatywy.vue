@@ -6,60 +6,72 @@ import templates from './dukatywy.tsv';
 
 import useConfig from '~/composables/useConfig.ts';
 import type { NounTemplatesData } from '~/locale/data.ts';
-import { Noun, NounDeclension, SourceLibrary } from '~/src/classes.ts';
+import { Noun, SourceLibrary } from '~/src/classes.ts';
 import type { Source } from '~/src/classes.ts';
 import { neutralGenderNameInjectionKey } from '~/src/injectionKeys.ts';
 import { availableGenders, genders } from '~/src/nouns.ts';
-import type { NounWords } from '~/src/nouns.ts';
+import type { NounDeclension, NounWords } from '~/src/nouns.ts';
 
-const dukajDeclension = new NounDeclension({
-    M: 'u',
-    D: 'u',
-    C: 'u',
-    B: 'u',
-    N: 'um',
-    Msc: 'um',
-    W: 'u',
-    M_pl: 'y',
-    D_pl: 'ych',
-    C_pl: 'ym',
-    B_pl: 'ych',
-    N_pl: 'ymi',
-    Msc_pl: 'ych',
-    W_pl: 'y',
-});
-const dukajAdjectiveDeclension = new NounDeclension({
-    M: 'u',
-    D: 'enu',
-    C: 'ewu',
-    B: 'enu',
-    N: 'um',
-    Msc: 'um',
-    W: 'u',
-    M_pl: 'y',
-    D_pl: 'ych',
-    C_pl: 'ym',
-    B_pl: 'ych',
-    N_pl: 'ymi',
-    Msc_pl: 'ych',
-    W_pl: 'y',
-});
-const dukajIDeclension = new NounDeclension({
-    M: 'u',
-    D: 'u',
-    C: 'u',
-    B: 'u',
-    N: 'um',
-    Msc: 'um',
-    W: 'u',
-    M_pl: 'i',
-    D_pl: 'ich',
-    C_pl: 'im',
-    B_pl: 'ich',
-    N_pl: 'imi',
-    Msc_pl: 'ich',
-    W_pl: 'i',
-});
+const dukajDeclension: NounDeclension = {
+    singular: {
+        m: ['u'],
+        d: ['u'],
+        c: ['u'],
+        b: ['u'],
+        n: ['um'],
+        msc: ['um'],
+        w: ['u'],
+    },
+    plural: {
+        m: ['y'],
+        d: ['ych'],
+        c: ['ym'],
+        b: ['ych'],
+        n: ['ymi'],
+        msc: ['ych'],
+        w: ['y'],
+    },
+};
+const dukajAdjectiveDeclension: NounDeclension = {
+    singular: {
+        m: ['u'],
+        d: ['enu'],
+        c: ['ewu'],
+        b: ['enu'],
+        n: ['um'],
+        msc: ['um'],
+        w: ['u'],
+    },
+    plural: {
+        m: ['y'],
+        d: ['ych'],
+        c: ['ym'],
+        b: ['ych'],
+        n: ['ymi'],
+        msc: ['ych'],
+        w: ['y'],
+    },
+};
+const dukajIDeclension: NounDeclension = {
+    singular: {
+        m: ['u'],
+        d: ['u'],
+        c: ['u'],
+        b: ['u'],
+        n: ['um'],
+        msc: ['um'],
+        w: ['u'],
+    },
+    plural: {
+        m: ['i'],
+        d: ['ich'],
+        c: ['im'],
+        b: ['ich'],
+        n: ['imi'],
+        msc: ['ich'],
+        w: ['i'],
+    },
+};
 
 const { $translator: translator } = useNuxtApp();
 const config = useConfig();
@@ -161,40 +173,47 @@ const dukajNouns = [
         //     M: 'mość', D: 'mościa', C: 'mościowi', B: 'mościa', N: 'mościem', Msc: 'mościem', W: 'mościu',
         //     M_pl: 'moście', D_pl: 'mościów', C_pl: 'mościom', B_pl: 'mościów', N_pl: 'mościami', Msc_pl: 'mościami', W_pl: 'moście',
         // }),
-    }, new NounDeclension({
-        M: 'mość',
-        D: 'mościu',
-        C: 'mościu',
-        B: 'mościu',
-        N: 'mościum',
-        Msc: 'mościum',
-        W: 'mościu',
-        M_pl: 'moście',
-        D_pl: 'mościch',
-        C_pl: 'mościm',
-        B_pl: 'mościm',
-        N_pl: 'mościch',
-        Msc_pl: 'mościmi',
-        W_pl: 'moście',
-    })),
+    }, {
+        singular: {
+            m: ['mość'],
+            d: ['mościu'],
+            c: ['mościu'],
+            b: ['mościu'],
+            n: ['mościum'],
+            msc: ['mościum'],
+            w: ['mościu'],
+        },
+        plural: {
+            m: ['moście'],
+            d: ['mościch'],
+            c: ['mościm'],
+            b: ['mościm'],
+            n: ['mościch'],
+            msc: ['mościmi'],
+            w: ['moście'],
+        },
+    }),
 ];
-const dukajExtendedDeclension = new NounDeclension({
-    M: 'tenu kosmicznu twórcu',
-    D: 'tenu kosmicznenu twórcu',
-    C: 'tewu kosmicznewu twórcu',
-    B: 'tenu kosmicznenu twórcu',
-    N: 'tum kosmicznum twórcum',
-    Msc: 'tum kosmicznum twórcum',
-    W: 'ty kosmicznu twórcu',
-
-    M_pl: 'teny kosmiczny twórcy',
-    D_pl: 'tych kosmicznych twórcych',
-    C_pl: 'tym kosmicznym twórcym',
-    B_pl: 'tych kosmicznych twórcych',
-    N_pl: 'tymi kosmicznymi twórcymi',
-    Msc_pl: 'tych kosmicznych twórcych',
-    W_pl: 'wy kosmiczny twórcy',
-});
+const dukajExtendedDeclension: NounDeclension = {
+    singular: {
+        m: ['tenu kosmicznu twórcu'],
+        d: ['tenu kosmicznenu twórcu'],
+        c: ['tewu kosmicznewu twórcu'],
+        b: ['tenu kosmicznenu twórcu'],
+        n: ['tum kosmicznum twórcum'],
+        msc: ['tum kosmicznum twórcum'],
+        w: ['ty kosmicznu twórcu'],
+    },
+    plural: {
+        m: ['teny kosmiczny twórcy'],
+        d: ['tych kosmicznych twórcych'],
+        c: ['tym kosmicznym twórcym'],
+        b: ['tych kosmicznych twórcych'],
+        n: ['tymi kosmicznymi twórcymi'],
+        msc: ['tych kosmicznych twórcych'],
+        w: ['wy kosmiczny twórcy'],
+    },
+};
 
 const generatorWord = ref('fotograf');
 
@@ -324,11 +343,11 @@ onMounted(async () => {
                 <div class="d-flex flex-column flex-md-row">
                     <div class="p-3">
                         <h5>⋅ <T>nouns.singular</T></h5>
-                        <NounsDeclension word="" :template="dukajExtendedDeclension" open />
+                        <NounsDeclension word="" :declension="dukajExtendedDeclension" open />
                     </div>
                     <div class="p-3">
                         <h5>⁖ <T>nouns.plural</T></h5>
-                        <NounsDeclension word="" :template="dukajExtendedDeclension" open plural />
+                        <NounsDeclension word="" :declension="dukajExtendedDeclension" open plural />
                     </div>
                 </div>
             </div>
