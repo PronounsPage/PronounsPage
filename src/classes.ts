@@ -6,7 +6,7 @@ import type { Translator } from './translator.ts';
 import type { NounTemplatesData } from '~/locale/data.ts';
 import type { Example, ExampleValues } from '~/src/language/examples.ts';
 import { getBaseMorpheme, MorphemeValues } from '~/src/language/morphemes.ts';
-import type { NounWords } from '~/src/nouns.ts';
+import type { NounWords, NounDeclension } from '~/src/nouns.ts';
 
 export class PronounExample {
     singular: Example;
@@ -853,9 +853,9 @@ export class Noun implements Entry {
     approved: boolean;
     base: string | null;
     author: string | null;
-    declension: NounDeclension | null;
+    declension: NounDeclension | undefined;
 
-    constructor(config: Config, nounRaw: NounRaw, declension: NounDeclension | null = null) {
+    constructor(config: Config, nounRaw: NounRaw, declension: NounDeclension | undefined = undefined) {
         this.id = nounRaw.id;
         this.words = nounRaw.words;
         this.categories = nounRaw.categories ?? [];
@@ -989,58 +989,6 @@ export class NounTemplate {
             .map((es) => es.join('/'))
             .join(', ')
         ;
-    }
-}
-
-export class NounDeclension {
-    singular: Record<string, string[] | null>;
-    plural: Record<string, string[] | null>;
-
-    constructor(endings: Record<string, string>) {
-        this.singular = {};
-        this.plural = {};
-        for (const k in endings) {
-            if (!Object.hasOwn(endings, k)) {
-                continue;
-            }
-            const value = endings[k] ? endings[k].split('/') : null;
-            if (k.endsWith('_pl')) {
-                this.plural[k.substring(0, k.length - 3)] = value;
-            } else {
-                this.singular[k] = value;
-            }
-        }
-    }
-
-    matches(word: string, plural?: boolean): number {
-        const plurality = plural ? 'plural' : 'singular';
-        const rep = Object.keys(this[plurality])[0];
-        for (const ending of this[plurality][rep] || []) {
-            if (word.endsWith(ending)) {
-                return ending.length;
-            }
-        }
-        return 0;
-    }
-
-    hasSingular(): boolean {
-        return Object.values(this.singular).filter((x) => x !== null).length > 0;
-    }
-
-    hasPlural(): boolean {
-        return Object.values(this.plural).filter((x) => x !== null).length > 0;
-    }
-
-    decline(word: string, plural: boolean): Record<string, string[]> {
-        const plurality = plural ? 'plural' : 'singular';
-        const base = word.substring(0, word.length - this.matches(word, plural));
-        const options = this[plurality];
-
-        return buildDict(function* () {
-            for (const [caseName, caseSuffixes] of Object.entries(options)) {
-                yield [caseName, caseSuffixes?.map((caseSuffix) => base + caseSuffix) ?? []];
-            }
-        });
     }
 }
 

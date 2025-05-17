@@ -170,6 +170,11 @@ describe.each(allLocales)('data files of $code', async ({ code }) => {
         nounsData = undefined;
     }
 
+    if (config.nouns.enabled && config.nouns.declension) {
+        test('config.nouns.declension.enabled requires properties in nouns/nounsData.suml', () => {
+            expect(nounsData?.declensions).toBeDefined();
+        });
+    }
     if (config.nouns.enabled && config.nouns.conventions?.enabled) {
         test('config.nouns.conventions.enabled requires properties in nouns/nounsData.suml', () => {
             expect(nounsData?.morphemes).toBeDefined();

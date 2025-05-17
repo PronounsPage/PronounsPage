@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { NounDeclension } from '~/src/classes.ts';
 import { loadNounsData } from '~/src/data.ts';
 import type { NounClass, NounConvention } from '~/src/nouns.ts';
 
@@ -24,41 +23,42 @@ const stem = computed(() => {
     return props.nounClass.exampleStems[template.value.stem ?? 'default'];
 });
 
+const word = computed(() => {
+    if (!stem.value || !template.value) {
+        return undefined;
+    }
+    return stem.value + template.value.suffix;
+});
+
 const numerus = computed(() => {
     return !props.plural ? 'singular' : 'plural';
 });
 
-const declension = computed(() => {
-    if (!template.value || !stem.value) {
-        return undefined;
-    }
-
-    const declension = nounsData.declensions?.[template.value.declension];
-    if (declension?.[numerus.value] === undefined || nounsData.classExample?.[numerus.value] === undefined) {
-        return undefined;
-    }
-
-    const entries = Object.entries(declension[numerus.value] ?? {}).map(([caseAbbreviation, declensionSuffix]) => {
-        const article = nounsData.classExample?.[numerus.value][caseAbbreviation]
-            .replace(/\{([^}]+)}/, (_match, morpheme) => {
+const articles = computed(() => {
+    return Object.fromEntries(Object.entries(nounsData.classExample?.[numerus.value] ?? {})
+        .map(([caseAbbreviation, article]) => {
+            const resolvedArticle = article.replace(/\{([^}]+)}/, (_match, morpheme) => {
                 const value = props.nounConvention.morphemes[morpheme];
                 if (value === undefined) {
                     return '';
                 }
                 return typeof value === 'string' ? value : value.spelling;
-            }) ?? '';
-        return [
-            caseAbbreviation.toUpperCase() + (props.plural ? '_pl' : ''),
-            article + stem.value + template.value.suffix + declensionSuffix,
-        ];
-    });
+            });
+            return [caseAbbreviation, resolvedArticle];
+        }));
+});
 
-    return new NounDeclension(Object.fromEntries(entries));
+const declension = computed(() => {
+    const declension = nounsData.declensions?.[template.value.declension];
+    if (declension?.[numerus.value] === undefined) {
+        return undefined;
+    }
+    return declension;
 });
 </script>
 
 <template>
-    <div v-if="declension" class="mb-3">
+    <div v-if="word && declension" class="mb-3">
         <h5 class="h6">
             <template v-if="!plural">
                 ⋅ <T>nouns.singular</T>
@@ -67,6 +67,6 @@ const declension = computed(() => {
                 ⁖ <T>nouns.plural</T>
             </template>
         </h5>
-        <NounsDeclension word="" :template="declension" open :plural />
+        <NounsDeclension :word :articles :declension open :plural />
     </div>
 </template>
