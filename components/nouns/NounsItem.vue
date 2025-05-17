@@ -19,7 +19,7 @@ const config = useConfig();
                     v-if="gender === 'neutr' && config.nouns.declension"
                     :word
                     :plural
-                    :template="noun.declension"
+                    :declension="noun.declension"
                     tooltip
                 />
                 <Spelling v-else :text="word" />

@@ -1,5 +1,5 @@
 import { parsePronouns, parsePronounGroups } from './buildPronoun.ts';
-import { PronounExample, NounTemplate, PronounLibrary, Person, NounDeclension } from './classes.ts';
+import { PronounExample, NounTemplate, PronounLibrary, Person } from './classes.ts';
 import { buildList } from './helpers.ts';
 
 import type { Config } from '~/locale/config.ts';
@@ -78,19 +78,6 @@ export const loadNounTemplates = async () => {
         return buildList(function* () {
             for (const t of nounTemplatesRaw) {
                 yield NounTemplate.from(t);
-            }
-        });
-    } catch (error) {
-        return [];
-    }
-};
-
-export const loadNounDeclensionTemplates = async () => {
-    try {
-        const nounDeclensionTemplatesRaw = (await import(`~/locale/${getLocale()}/nouns/nounDeclension.tsv`)).default;
-        return buildList(function* () {
-            for (const d of nounDeclensionTemplatesRaw) {
-                yield new NounDeclension(d);
             }
         });
     } catch (error) {
