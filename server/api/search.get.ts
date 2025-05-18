@@ -22,7 +22,8 @@ import forbidden from '~/src/forbidden.ts';
 import { clearLinkedText, buildImageUrl } from '~/src/helpers.ts';
 import { genders, gendersWithNumerus } from '~/src/nouns.ts';
 import parseMarkdown from '~/src/parseMarkdown.ts';
-import { normaliseQuery, type SearchDocument, validateQuery } from '~/src/search.ts';
+import { normaliseQuery, validateQuery } from '~/src/search.ts';
+import type { SearchDocument } from '~/src/search.ts';
 
 interface SearchKind {
     kind: SearchDocument['kind'];

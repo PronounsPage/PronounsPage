@@ -1,4 +1,5 @@
-import { type Config, type ConfigWithEnabled, isEnabled } from '../locale/config.ts';
+import { isEnabled } from '../locale/config.ts';
+import type { Config, ConfigWithEnabled } from '../locale/config.ts';
 import type { PronounData, PronounGroupData } from '../locale/data.ts';
 
 import { Pronoun, PronounGroup } from './classes.ts';

@@ -5,7 +5,8 @@ import { promisify } from 'util';
 
 import { chromium } from '@playwright/test';
 import type { Browser, Page } from '@playwright/test';
-import { execa, type ResultPromise } from 'execa';
+import { execa } from 'execa';
+import type { ResultPromise } from 'execa';
 import tkKill from 'tree-kill';
 import { describe, it, beforeAll, afterAll, expect } from 'vitest';
 import { createRouter, createMemoryHistory } from 'vue-router';

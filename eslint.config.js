@@ -141,9 +141,10 @@ export default withNuxt(
     })
     .override('nuxt/import/rules', {
         rules: {
+            'import/consistent-type-specifier-style': ['warn', 'prefer-top-level'],
             'import/extensions': ['error', 'ignorePackages'],
-            'import/no-useless-path-segments': 'error',
-            'import/order': ['error', {
+            'import/no-useless-path-segments': 'warn',
+            'import/order': ['warn', {
                 'newlines-between': 'always',
                 'alphabetize': { order: 'asc', orderImportKind: 'desc' },
             }],
