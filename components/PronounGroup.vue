@@ -20,7 +20,11 @@ defineProps<{
                 </p>
                 <SimplePronounList :pronouns="Array.isArray(pronouns) ? pronouns : Object.values(pronouns)" />
             </li>
-            <nuxt-link :to="{ name: 'pronouns' }" class="list-group-item list-group-item-action text-center">
+            <nuxt-link
+                :to="{ name: 'pronouns' }"
+                class="list-group-item list-group-item-action text-center"
+                :title="$t('home.pronouns')"
+            >
                 <Icon v="ellipsis-h-alt" />
             </nuxt-link>
         </ul>

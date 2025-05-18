@@ -233,6 +233,7 @@ nouns:
         apply: 'Vorlage anwenden'
         overwrite: 'Bist du sicher, dass du diese Vorlage anwenden möchtest? Sie ersetzt die vorherigen Eingaben'
     conventions:
+        header: 'Substantivkonventionen'
         intro: 'Verwende für mich'
     masculine: 'Maskulin'
     masculineShort: 'Mask.'

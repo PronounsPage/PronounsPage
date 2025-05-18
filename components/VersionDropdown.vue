@@ -72,6 +72,7 @@ const setSpelling = (spelling: string) => {
             class="d-inline-block"
             :end="end"
             menu-class="locale-dropdown shadow"
+            :title="$t('links.languageVersions')"
         >
             <template #toggle>
                 <Icon v="language" />

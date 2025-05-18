@@ -213,6 +213,7 @@ nouns:
         apply: 'Apply template'
         overwrite: 'Are you sure you want to apply this template? This will replace previous inputs'
     conventions:
+        header: 'Noun conventions'
         intro: 'Use for me'
     masculine: 'masculine'
     masculineShort: 'masc.'

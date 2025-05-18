@@ -127,7 +127,12 @@ defineExpose({ loadNouns });
             fixed
         >
             <template #header>
-                <div v-for="gender in availableGenders(config)" :key="gender" class="d-none d-md-block bold">
+                <div
+                    v-for="gender in availableGenders(config)"
+                    :key="gender"
+                    class="d-none d-md-block bold"
+                    role="columnheader"
+                >
                     <NounsGenderLabel :gender="gender" />
                 </div>
             </template>
