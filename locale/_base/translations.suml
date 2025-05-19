@@ -960,6 +960,7 @@ crud:
     add: 'Add'
     filter: 'Search…'
     filterLong: 'Search…'
+    resetFilter: 'Reset filter'
     search: 'Search…'
     all: 'All'
     author: 'Added by'

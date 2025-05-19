@@ -58,7 +58,12 @@ const categoryButtonKeydown = (event: KeyboardEvent) => {
                 class="form-control border-primary"
                 :placeholder="$t('crud.filterLong')"
             >
-            <button v-if="filter" class="btn btn-outline-danger" @click="filter = ''; filterInput?.focus()">
+            <button
+                v-if="filter"
+                class="btn btn-outline-danger"
+                :title="$t('crud.resetFilter')"
+                @click="filter = ''; filterInput?.focus()"
+            >
                 <Icon v="times" />
             </button>
             <button
