@@ -22,7 +22,7 @@ const to = computed(() => {
 </script>
 
 <template>
-    <NuxtLink :to :no-rel="!isExternal">
+    <NuxtLink :to :no-rel="!isExternal" :target="isExternal ? '_blank' : undefined">
         <slot></slot>
     </NuxtLink>
 </template>
