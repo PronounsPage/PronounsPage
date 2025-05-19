@@ -7,6 +7,7 @@ home:
     header: 'Pronomen'
     headerLong: 'Liste von Pronomen'
     welcome: 'Willkommen zu Pronomen.net!'
+    skipToContent: 'zum Inhalt springen'
     intro: >
         Wir sind eine Informationsquelle über nichtbinäre und geschlechtsneutrale Sprache.
     why: 'Warum sind Pronomen wichtig?'
