@@ -1,6 +1,6 @@
 # Thinking Outside The Binary – even in the Arab world
 
-<small>2025-01-15</small>
+<small>2025-01-15 | Team member</small>
 
 <ul class="list-inline">
     <li class="list-inline-item">
