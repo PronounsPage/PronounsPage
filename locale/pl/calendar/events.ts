@@ -114,7 +114,6 @@ export default [
     ...await loadMiastaMaszerujace(2025),
     new Event('{https://www.paradarownosci.pl/=Parada Równości w Warszawie}', 'LGBTQ', 6, dayYear(14, 2025), EventLevel.Day),
 
-
     // --- dynamic date ---
 
     // last Friday of October
