@@ -12,8 +12,8 @@ import {
     MONTHS as months,
     AREAS as areas,
     TRANSFER_METHODS as transferMethods,
-    type TimesheetData, type Timesheet,
 } from '~/src/timesheets.ts';
+import type { TimesheetData, Timesheet } from '~/src/timesheets.ts';
 
 const { $translator: translator } = useNuxtApp();
 const dialogue = useDialogue();

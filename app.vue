@@ -56,6 +56,7 @@ useSeoMeta({
 </script>
 
 <template>
+    <NuxtRouteAnnouncer />
     <NuxtPwaManifest />
     <NuxtLoadingIndicator color="#C71585" error-color="#dc3545" />
     <NuxtLayout>
