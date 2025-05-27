@@ -121,7 +121,7 @@
         "typescript": "^5.8.3",
         "vitest": "^3.1.2",
         "vue-component-type-helpers": "^2.1.6",
-        "vue-tsc": "^2.2.8",
+        "vue-tsc": "^2.2.10",
         "vuedraggable": "^4.1.0"
     },
     "packageManager": "pnpm@10.4.1+sha256.4b702887986995933d4300836b04d6d02a43bc72b52e4f7e93a4ca608b959197",
