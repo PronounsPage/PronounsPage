@@ -57,12 +57,19 @@ const publishers = {
             }
         }
 
+        const language = tweet.match(/^\[(.*)]/)[1];
+
         try {
             const tweetResponse = await client.post('statuses', {
                 status: tweet,
                 media_ids: mediaIds,
                 visibility: 'unlisted',
-                ...previousId ? { in_reply_to_id: previousId } : {},
+                ...previousId
+                    ? {
+                            in_reply_to_id: previousId,
+                            spoiler_text: language,
+                        }
+                    : {},
                 language: locale,
             });
             console.log(tweetResponse.data);
