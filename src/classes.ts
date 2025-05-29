@@ -1,6 +1,6 @@
 import type { Config, ConfigWithEnabled } from '../locale/config.ts';
 
-import { buildDict, buildList, escapeControlSymbols } from './helpers.ts';
+import { buildDict, buildList, escapeControlSymbols, removeSuffix } from './helpers.ts';
 import type { Translator } from './translator.ts';
 
 import type { NounTemplatesData } from '~/locale/data.ts';
@@ -850,16 +850,17 @@ const loadWord = (
     wordRaw: string,
     numerus: 'singular' | 'plural',
 ): NounWord => {
-    let declension: string | undefined = undefined;
     if (config.nouns.declension?.enabled && config.nouns.declension.detect) {
         for (const [declensionSuffix, declensionKey] of Object.entries(declensionsByFirstCase[numerus])) {
             if (wordRaw.endsWith(declensionSuffix)) {
-                declension = declensionKey;
-                break;
+                return {
+                    spelling: removeSuffix(wordRaw, declensionSuffix),
+                    declension: declensionKey,
+                };
             }
         }
     }
-    return { spelling: wordRaw, declension };
+    return { spelling: wordRaw };
 };
 
 interface NounRawWithLoadedWords extends Omit<NounRaw, 'words'> {

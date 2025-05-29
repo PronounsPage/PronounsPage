@@ -8,6 +8,7 @@ import useConfig from '~/composables/useConfig.ts';
 import type { NounTemplatesData } from '~/locale/data.ts';
 import { Noun, SourceLibrary } from '~/src/classes.ts';
 import type { Source } from '~/src/classes.ts';
+import { removeSuffix } from '~/src/helpers.ts';
 import { neutralGenderNameInjectionKey } from '~/src/injectionKeys.ts';
 import { availableGenders, genders } from '~/src/nouns.ts';
 import type { NounWords, NounDeclension } from '~/src/nouns.ts';
@@ -78,8 +79,8 @@ const xNouns = [
                 plural: [{ spelling: 'astronautki' }],
             },
             neutr: {
-                singular: [{ spelling: 'astronautxa', declension: xTkaDeclension }],
-                plural: [{ spelling: 'astronautxx', declension: xTkaDeclension }],
+                singular: [{ spelling: 'astronau', declension: xTkaDeclension }],
+                plural: [{ spelling: 'astronau', declension: xTkaDeclension }],
             },
         },
     }),
@@ -95,8 +96,8 @@ const xNouns = [
                 plural: [{ spelling: 'Europejki' }],
             },
             neutr: {
-                singular: [{ spelling: 'Europejkx', declension: xDeclension }],
-                plural: [{ spelling: 'Europejkxx', declension: xDeclension }],
+                singular: [{ spelling: 'Europejk', declension: xDeclension }],
+                plural: [{ spelling: 'Europejk', declension: xDeclension }],
             },
         },
     }),
@@ -112,8 +113,8 @@ const xNouns = [
                 plural: [{ spelling: 'przyjaciółki' }],
             },
             neutr: {
-                singular: [{ spelling: 'przyjaciołx', declension: xDeclension }],
-                plural: [{ spelling: 'przyjaciołxx', declension: xDeclension }],
+                singular: [{ spelling: 'przyjacioł', declension: xDeclension }],
+                plural: [{ spelling: 'przyjacioł', declension: xDeclension }],
             },
         },
     }),
@@ -129,8 +130,8 @@ const xNouns = [
                 plural: [{ spelling: 'twórczynie' }],
             },
             neutr: {
-                singular: [{ spelling: 'twórcx', declension: xDeclension }],
-                plural: [{ spelling: 'twórcxx', declension: xDeclension }],
+                singular: [{ spelling: 'twórc', declension: xDeclension }],
+                plural: [{ spelling: 'twórc', declension: xDeclension }],
             },
         },
     }),
@@ -146,8 +147,8 @@ const xNouns = [
                 plural: [{ spelling: 'radne' }],
             },
             neutr: {
-                singular: [{ spelling: 'radnx', declension: xDeclension }],
-                plural: [{ spelling: 'radnxx', declension: xDeclension }],
+                singular: [{ spelling: 'radn', declension: xDeclension }],
+                plural: [{ spelling: 'radn', declension: xDeclension }],
             },
         },
     }),
@@ -210,7 +211,7 @@ const generatorResult = computed(() => {
             words[gender] ??= {};
             words[gender][numerus] = (template.value[genderWithNumerus] ?? '').split('/').map((ending) => {
                 return {
-                    spelling: root + ending,
+                    spelling: root + removeSuffix(ending, xDeclension[numerus]!.m[0]),
                     declension: xDeclension,
                 };
             });
