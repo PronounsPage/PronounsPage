@@ -4284,8 +4284,9 @@ census:
     results:
         spis-2025:
             _: 'Raport ze Spisu 2025'
-            spis-piec-lat: 'Podsumowanie pięciu edycji Spisu'
-            polish-nonbinary-census: 'Five-year report in English'
+            spis-2025-skrocony: 'Skrócony raport'
+            # spis-piec-lat: 'Podsumowanie pięciu edycji Spisu'
+            # polish-nonbinary-census: 'Five-year report in English'
         spis-2024:
             _: 'Raport ze Spisu 2024'
             spis-2024-skrocony: 'Skrócony raport'
