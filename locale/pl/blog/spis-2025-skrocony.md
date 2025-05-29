@@ -1,6 +1,6 @@
 # Niebinarny Spis Powszechny 2025 – skrócony raport
 
-<small>2025-04-15 | [@szymon](/@szymon), [@andrea](/@andrea), [@tess](/@tess)</small>
+<small>2025-06-15 | [@andrea](/@andrea), [@szymon](/@szymon), [@tymk](/@tymk)</small>
 
 <img src="/img/pl/census/spis-2025.png" class="hero d-none" alt="">
 
