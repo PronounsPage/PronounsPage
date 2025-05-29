@@ -4,6 +4,7 @@ import { useNuxtApp } from 'nuxt/app';
 import NounsNav from './NounsNav.vue';
 
 import useSimpleHead from '~/composables/useSimpleHead.ts';
+import { removeSuffix } from '~/src/helpers.ts';
 import type { NounDeclension } from '~/src/nouns.ts';
 
 const { $translator: translator } = useNuxtApp();
@@ -385,7 +386,7 @@ const neuterAltDeclension: Record<string, NounDeclension[]> = {
                         <tbody>
                             <tr v-for="(declensions, spelling) in neuterAltDeclension" :key="spelling">
                                 <td v-for="declension in declensions">
-                                    <NounsDeclension :word="{ spelling, declension }" open condense />
+                                    <NounsDeclension :word="{ spelling: removeSuffix(spelling, declension.singular!.m[0]), declension }" open condense />
                                 </td>
                             </tr>
                         </tbody>
