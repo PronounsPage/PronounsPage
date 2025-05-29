@@ -348,7 +348,9 @@ nouns:
     plurals: true
     pluralsRequired: true
     categories: []
-    declension: true
+    declension:
+        enabled: true
+        detect: true
     submit: true
     templates:
         enabled: true

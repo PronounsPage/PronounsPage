@@ -89,109 +89,90 @@ const dukajNouns = [
         id: 'astronauta',
         words: {
             masc: {
-                singular: ['astronauta'],
-                plural: ['astronauci'],
+                singular: [{ spelling: 'astronauta' }],
+                plural: [{ spelling: 'astronauci' }],
             },
             fem: {
-                singular: ['astronautka'],
-                plural: ['astronautki'],
+                singular: [{ spelling: 'astronautka' }],
+                plural: [{ spelling: 'astronautki' }],
             },
             neutr: {
-                singular: ['astronautu'],
-                plural: ['astronauty'],
+                singular: [{ spelling: 'astronautu', declension: dukajDeclension }],
+                plural: [{ spelling: 'astronauty', declension: dukajDeclension }],
             },
         },
-    }, dukajDeclension),
+    }),
     new Noun(config, {
         id: 'przyjaciel',
         words: {
             masc: {
-                singular: ['przyjaciel'],
-                plural: ['przyjaciele'],
+                singular: [{ spelling: 'przyjaciel' }],
+                plural: [{ spelling: 'przyjaciele' }],
             },
             fem: {
-                singular: ['przyjaciółka'],
-                plural: ['przyjaciółki'],
+                singular: [{ spelling: 'przyjaciółka' }],
+                plural: [{ spelling: 'przyjaciółki' }],
             },
             neutr: {
-                singular: ['przyjaciołu'],
-                plural: ['przyjacioły'],
+                singular: [{ spelling: 'przyjaciołu', declension: dukajDeclension }],
+                plural: [{ spelling: 'przyjacioły', declension: dukajDeclension }],
             },
         },
-    }, dukajDeclension),
+    }),
     new Noun(config, {
         id: 'twórca',
         words: {
             masc: {
-                singular: ['twórca'],
-                plural: ['twórcy'],
+                singular: [{ spelling: 'twórca' }],
+                plural: [{ spelling: 'twórcy' }],
             },
             fem: {
-                singular: ['twórczyni'],
-                plural: ['twórczynie'],
+                singular: [{ spelling: 'twórczyni' }],
+                plural: [{ spelling: 'twórczynie' }],
             },
             neutr: {
-                singular: ['twórcu'],
-                plural: ['twórcy'],
+                singular: [{ spelling: 'twórcu', declension: dukajDeclension }],
+                plural: [{ spelling: 'twórcy', declension: dukajDeclension }],
             },
         },
-    }, dukajDeclension),
+    }),
     new Noun(config, {
         id: 'radny',
         words: {
             masc: {
-                singular: ['radny'],
-                plural: ['radni'],
+                singular: [{ spelling: 'radny' }],
+                plural: [{ spelling: 'radni' }],
             },
             fem: {
-                singular: ['radna'],
-                plural: ['radne'],
+                singular: [{ spelling: 'radna' }],
+                plural: [{ spelling: 'radne' }],
             },
             neutr: {
-                singular: ['radnu'],
-                plural: ['radny'],
+                singular: [{ spelling: 'radnu', declension: dukajAdjectiveDeclension }],
+                plural: [{ spelling: 'radny', declension: dukajAdjectiveDeclension }],
             },
         },
-    }, dukajAdjectiveDeclension),
+    }),
     new Noun(config, {
         id: 'jegomość',
         words: {
             masc: {
-                singular: ['jegomość'],
-                plural: ['ichmoście'],
+                singular: [{ spelling: 'jegomość' }],
+                plural: [{ spelling: 'ichmoście' }],
             },
             fem: {
-                singular: ['jejmość'],
-                plural: ['ichmoście'],
+                singular: [{ spelling: 'jejmość' }],
+                plural: [{ spelling: 'ichmoście' }],
             },
             neutr: {
-                singular: ['jenumość'],
-                plural: ['ichmoście'],
+                singular: [{ spelling: 'jenumość', declension: 'mość' }],
+                plural: [{ spelling: 'ichmoście', declension: 'mość' }],
             },
         },
         // declension: new NounDeclension({
         //     M: 'mość', D: 'mościa', C: 'mościowi', B: 'mościa', N: 'mościem', Msc: 'mościem', W: 'mościu',
         //     M_pl: 'moście', D_pl: 'mościów', C_pl: 'mościom', B_pl: 'mościów', N_pl: 'mościami', Msc_pl: 'mościami', W_pl: 'moście',
         // }),
-    }, {
-        singular: {
-            m: ['mość'],
-            d: ['mościu'],
-            c: ['mościu'],
-            b: ['mościu'],
-            n: ['mościum'],
-            msc: ['mościum'],
-            w: ['mościu'],
-        },
-        plural: {
-            m: ['moście'],
-            d: ['mościch'],
-            c: ['mościm'],
-            b: ['mościm'],
-            n: ['mościch'],
-            msc: ['mościmi'],
-            w: ['moście'],
-        },
     }),
 ];
 const dukajExtendedDeclension: NounDeclension = {
@@ -251,19 +232,22 @@ const generatorResult = computed(() => {
         for (const numerus of ['singular', 'plural'] as const) {
             const genderWithNumerus = `${gender}${numerus === 'singular' ? '' : 'Pl'}` as const;
             words[gender] ??= {};
-            words[gender][numerus] = template.value[genderWithNumerus]?.split('/').map((ending) => root + ending) ?? [];
+            words[gender][numerus] = (template.value[genderWithNumerus] ?? '').split('/').map((ending) => {
+                let declension = generatorWord.value.endsWith('y') || generatorWord.value.endsWith('i')
+                    ? dukajAdjectiveDeclension
+                    : dukajDeclension;
+                if (template.value?.neutrPl?.endsWith('i')) {
+                    declension = dukajIDeclension;
+                }
+                return {
+                    spelling: root + ending,
+                    declension,
+                };
+            });
         }
     }
 
-    let declension = generatorWord.value.endsWith('y') || generatorWord.value.endsWith('i')
-        ? dukajAdjectiveDeclension
-        : dukajDeclension;
-
-    if (template.value.neutrPl?.endsWith('i')) {
-        declension = dukajIDeclension;
-    }
-
-    return new Noun(config, { id: 'generator', words }, declension);
+    return new Noun(config, { id: 'generator', words });
 });
 
 const sources = ref<Record<string, Source[] | undefined>>();
@@ -343,11 +327,11 @@ onMounted(async () => {
                 <div class="d-flex flex-column flex-md-row">
                     <div class="p-3">
                         <h5>⋅ <T>nouns.singular</T></h5>
-                        <NounsDeclension word="" :declension="dukajExtendedDeclension" open />
+                        <NounsDeclension :word="{ spelling: '', declension: dukajExtendedDeclension }" open />
                     </div>
                     <div class="p-3">
                         <h5>⁖ <T>nouns.plural</T></h5>
-                        <NounsDeclension word="" :declension="dukajExtendedDeclension" open plural />
+                        <NounsDeclension :word="{ spelling: '', declension: dukajExtendedDeclension }" open plural />
                     </div>
                 </div>
             </div>

@@ -17,7 +17,7 @@ import { getSourcesEntries } from '~/server/sources.ts';
 import { getTermsEntries } from '~/server/terms.ts';
 import { shortForVariant } from '~/src/buildPronoun.ts';
 import { Day } from '~/src/calendar/helpers.ts';
-import { Noun } from '~/src/classes.ts';
+import { loadWords, Noun } from '~/src/classes.ts';
 import { getUrlForLocale } from '~/src/domain.ts';
 import forbidden from '~/src/forbidden.ts';
 import { clearLinkedText, buildImageUrl } from '~/src/helpers.ts';
@@ -617,7 +617,7 @@ const kinds: SearchKind[] = [
 
             const db = useDatabase();
             const nouns = (await getNounEntries(db, () => false, config.locale))
-                .map((nounRaw) => new Noun(config, nounRaw));
+                .map((nounRaw) => new Noun(config, loadWords(nounRaw, config, { singular: {}, plural: {} })));
             return nouns.map((noun, id): SearchDocument => {
                 const firstWords = noun.firstWords;
                 return {

@@ -3,10 +3,10 @@ import type { Config } from '~/locale/config.ts';
 import type { Noun, NounRaw } from '~/src/classes.ts';
 import { loadNounAbbreviations } from '~/src/data.ts';
 import { availableGenders } from '~/src/nouns.ts';
-import type { Gender, NounWords } from '~/src/nouns.ts';
+import type { Gender, NounWordsRaw, NounWords } from '~/src/nouns.ts';
 
 interface NounFormValue extends Omit<NounRaw, 'id'> {
-    words: Required<NounRaw['words']>;
+    words: Required<NounWordsRaw>;
     categories: NonNullable<NounRaw['categories']>;
 }
 
@@ -39,20 +39,20 @@ const emptyForm = (config: Config): NounFormValue => {
 const fillMissingVariants = (words: NounWords): NounFormValue['words'] => {
     return {
         masc: {
-            singular: words.masc?.singular,
-            plural: words.masc?.plural,
+            singular: words.masc?.singular?.map((word) => word.spelling),
+            plural: words.masc?.plural?.map((word) => word.spelling),
         },
         fem: {
-            singular: words.fem?.singular,
-            plural: words.fem?.plural,
+            singular: words.fem?.singular?.map((word) => word.spelling),
+            plural: words.fem?.plural?.map((word) => word.spelling),
         },
         neutr: {
-            singular: words.neutr?.singular,
-            plural: words.neutr?.plural,
+            singular: words.neutr?.singular?.map((word) => word.spelling),
+            plural: words.neutr?.plural?.map((word) => word.spelling),
         },
         nb: {
-            singular: words.nb?.singular,
-            plural: words.nb?.plural,
+            singular: words.nb?.singular?.map((word) => word.spelling),
+            plural: words.nb?.plural?.map((word) => word.spelling),
         },
     };
 };

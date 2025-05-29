@@ -6,7 +6,7 @@ import type { Translator } from './translator.ts';
 import type { NounTemplatesData } from '~/locale/data.ts';
 import type { Example, ExampleValues } from '~/src/language/examples.ts';
 import { getBaseMorpheme, MorphemeValues } from '~/src/language/morphemes.ts';
-import type { NounWords, NounDeclension } from '~/src/nouns.ts';
+import type { NounWords, NounWordsRaw, NounWord, NounDeclensionsByFirstCase } from '~/src/nouns.ts';
 
 export class PronounExample {
     singular: Example;
@@ -835,7 +835,7 @@ export class PronounLibrary {
 
 export interface NounRaw {
     id: string;
-    words: NounWords;
+    words: NounWordsRaw;
     categories?: string[];
     sources?: string[];
     sourcesData?: SourceRaw[];
@@ -843,6 +843,42 @@ export interface NounRaw {
     base?: string | null;
     author?: string | null;
 }
+
+const loadWord = (
+    config: Config,
+    declensionsByFirstCase: NounDeclensionsByFirstCase,
+    wordRaw: string,
+    numerus: 'singular' | 'plural',
+): NounWord => {
+    let declension: string | undefined = undefined;
+    if (config.nouns.declension?.enabled && config.nouns.declension.detect) {
+        for (const [declensionSuffix, declensionKey] of Object.entries(declensionsByFirstCase[numerus])) {
+            if (wordRaw.endsWith(declensionSuffix)) {
+                declension = declensionKey;
+                break;
+            }
+        }
+    }
+    return { spelling: wordRaw, declension };
+};
+
+interface NounRawWithLoadedWords extends Omit<NounRaw, 'words'> {
+    words: NounWords;
+}
+
+export const loadWords = (
+    nounRaw: NounRaw,
+    config: Config,
+    declensionsByFirstCase: NounDeclensionsByFirstCase,
+): NounRawWithLoadedWords => {
+    const words = Object.fromEntries(Object.entries(nounRaw.words).map(([gender, wordsOfGender]) => {
+        return [gender, Object.fromEntries(Object.entries(wordsOfGender).map(([numerus, wordsOfNumerus]) => {
+            return [numerus, wordsOfNumerus
+                .map((wordRaw) => loadWord(config, declensionsByFirstCase, wordRaw, numerus as 'singular' | 'plural'))];
+        }))];
+    }));
+    return { ...nounRaw, words };
+};
 
 export class Noun implements Entry {
     id: string;
@@ -853,9 +889,8 @@ export class Noun implements Entry {
     approved: boolean;
     base: string | null;
     author: string | null;
-    declension: NounDeclension | undefined;
 
-    constructor(config: Config, nounRaw: NounRaw, declension: NounDeclension | undefined = undefined) {
+    constructor(config: Config, nounRaw: NounRawWithLoadedWords) {
         this.id = nounRaw.id;
         this.words = nounRaw.words;
         this.categories = nounRaw.categories ?? [];
@@ -864,13 +899,13 @@ export class Noun implements Entry {
         this.approved = nounRaw.approved ?? true;
         this.base = nounRaw.base ?? null;
         this.author = nounRaw.author ?? null;
-        this.declension = declension;
     }
 
     get firstWords(): string[] {
         return Object.values(this.words)
             .map((wordsByNumerus) => wordsByNumerus.singular?.[0])
-            .filter((word) => word !== undefined);
+            .filter((word) => word !== undefined)
+            .map((word) => word.spelling);
     }
 
     matches(filter: Filter) {
@@ -888,7 +923,7 @@ export class Noun implements Entry {
             .flatMap((wordsByNumerus) => Object.values(wordsByNumerus))
             .flatMap((words) => words);
         for (const word of words) {
-            const value = word.toLowerCase();
+            const value = word.spelling.toLowerCase();
             if (filter.startsWith('-') && value.endsWith(filter.substring(1))) {
                 return true;
             } else if (filter.endsWith('-') && value.startsWith(filter.substring(0, filter.length - 1))) {
@@ -958,24 +993,24 @@ export class NounTemplate {
         );
     }
 
-    fill(stem: string): Omit<NounRaw, 'id'> {
+    fill(stem: string): Omit<NounRawWithLoadedWords, 'id'> {
         return {
             words: {
                 masc: {
-                    singular: this.masc.map((e) => e.replace('-', stem)),
-                    plural: this.mascPl.map((e) => e.replace('-', stem)),
+                    singular: this.masc.map((e) => ({ spelling: e.replace('-', stem) })),
+                    plural: this.mascPl.map((e) => ({ spelling: e.replace('-', stem) })),
                 },
                 fem: {
-                    singular: this.fem.map((e) => e.replace('-', stem)),
-                    plural: this.femPl.map((e) => e.replace('-', stem)),
+                    singular: this.fem.map((e) => ({ spelling: e.replace('-', stem) })),
+                    plural: this.femPl.map((e) => ({ spelling: e.replace('-', stem) })),
                 },
                 neutr: {
-                    singular: this.neutr.map((e) => e.replace('-', stem)),
-                    plural: this.neutrPl.map((e) => e.replace('-', stem)),
+                    singular: this.neutr.map((e) => ({ spelling: e.replace('-', stem) })),
+                    plural: this.neutrPl.map((e) => ({ spelling: e.replace('-', stem) })),
                 },
                 nb: {
-                    singular: this.nb.map((e) => e.replace('-', stem)),
-                    plural: this.nbPl.map((e) => e.replace('-', stem)),
+                    singular: this.nb.map((e) => ({ spelling: e.replace('-', stem) })),
+                    plural: this.nbPl.map((e) => ({ spelling: e.replace('-', stem) })),
                 },
             },
             categories: [],

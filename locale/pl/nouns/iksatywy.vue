@@ -70,87 +70,87 @@ const xNouns = [
         id: 'astronauta',
         words: {
             masc: {
-                singular: ['astronauta'],
-                plural: ['astronauci'],
+                singular: [{ spelling: 'astronauta' }],
+                plural: [{ spelling: 'astronauci' }],
             },
             fem: {
-                singular: ['astronautka'],
-                plural: ['astronautki'],
+                singular: [{ spelling: 'astronautka' }],
+                plural: [{ spelling: 'astronautki' }],
             },
             neutr: {
-                singular: ['astronautxa'],
-                plural: ['astronautxx'],
+                singular: [{ spelling: 'astronautxa', declension: xTkaDeclension }],
+                plural: [{ spelling: 'astronautxx', declension: xTkaDeclension }],
             },
         },
-    }, xTkaDeclension),
+    }),
     new Noun(config, {
         id: 'Europejczyk',
         words: {
             masc: {
-                singular: ['Europejczyk'],
-                plural: ['Europejczycy'],
+                singular: [{ spelling: 'Europejczyk' }],
+                plural: [{ spelling: 'Europejczycy' }],
             },
             fem: {
-                singular: ['Europejka'],
-                plural: ['Europejki'],
+                singular: [{ spelling: 'Europejka' }],
+                plural: [{ spelling: 'Europejki' }],
             },
             neutr: {
-                singular: ['Europejkx'],
-                plural: ['Europejkxx'],
+                singular: [{ spelling: 'Europejkx', declension: xDeclension }],
+                plural: [{ spelling: 'Europejkxx', declension: xDeclension }],
             },
         },
-    }, xDeclension),
+    }),
     new Noun(config, {
         id: 'przyjaciel',
         words: {
             masc: {
-                singular: ['przyjaciel'],
-                plural: ['przyjaciele'],
+                singular: [{ spelling: 'przyjaciel' }],
+                plural: [{ spelling: 'przyjaciele' }],
             },
             fem: {
-                singular: ['przyjaciółka'],
-                plural: ['przyjaciółki'],
+                singular: [{ spelling: 'przyjaciółka' }],
+                plural: [{ spelling: 'przyjaciółki' }],
             },
             neutr: {
-                singular: ['przyjaciołx'],
-                plural: ['przyjaciołxx'],
+                singular: [{ spelling: 'przyjaciołx', declension: xDeclension }],
+                plural: [{ spelling: 'przyjaciołxx', declension: xDeclension }],
             },
         },
-    }, xDeclension),
+    }),
     new Noun(config, {
         id: 'twórca',
         words: {
             masc: {
-                singular: ['twórca'],
-                plural: ['twórcy'],
+                singular: [{ spelling: 'twórca' }],
+                plural: [{ spelling: 'twórcy' }],
             },
             fem: {
-                singular: ['twórczyni'],
-                plural: ['twórczynie'],
+                singular: [{ spelling: 'twórczyni' }],
+                plural: [{ spelling: 'twórczynie' }],
             },
             neutr: {
-                singular: ['twórcx'],
-                plural: ['twórcxx'],
+                singular: [{ spelling: 'twórcx', declension: xDeclension }],
+                plural: [{ spelling: 'twórcxx', declension: xDeclension }],
             },
         },
-    }, xDeclension),
+    }),
     new Noun(config, {
         id: 'radny',
         words: {
             masc: {
-                singular: ['radny'],
-                plural: ['radni'],
+                singular: [{ spelling: 'radny' }],
+                plural: [{ spelling: 'radni' }],
             },
             fem: {
-                singular: ['radna'],
-                plural: ['radne'],
+                singular: [{ spelling: 'radna' }],
+                plural: [{ spelling: 'radne' }],
             },
             neutr: {
-                singular: ['radnx'],
-                plural: ['radnxx'],
+                singular: [{ spelling: 'radnx', declension: xDeclension }],
+                plural: [{ spelling: 'radnxx', declension: xDeclension }],
             },
         },
-    }, xDeclension),
+    }),
 ];
 const xExtendedDeclension: NounDeclension = {
     singular: {
@@ -208,11 +208,16 @@ const generatorResult = computed(() => {
         for (const numerus of ['singular', 'plural'] as const) {
             const genderWithNumerus = `${gender}${numerus === 'singular' ? '' : 'Pl'}` as const;
             words[gender] ??= {};
-            words[gender][numerus] = template.value[genderWithNumerus]?.split('/').map((ending) => root + ending) ?? [];
+            words[gender][numerus] = (template.value[genderWithNumerus] ?? '').split('/').map((ending) => {
+                return {
+                    spelling: root + ending,
+                    declension: xDeclension,
+                };
+            });
         }
     }
 
-    return new Noun(config, { id: 'generator', words }, xDeclension);
+    return new Noun(config, { id: 'generator', words });
 });
 
 const sources = ref<Record<string, Source[] | undefined>>();
@@ -291,11 +296,11 @@ onMounted(async () => {
                 <div class="d-flex flex-column flex-md-row">
                     <div class="p-3">
                         <h5>⋅ <T>nouns.singular</T></h5>
-                        <NounsDeclension word="" :declension="xExtendedDeclension" open />
+                        <NounsDeclension :word="{ spelling: '', declension: xExtendedDeclension }" open />
                     </div>
                     <div class="p-3">
                         <h5>⁖ <T>nouns.plural</T></h5>
-                        <NounsDeclension word="" :declension="xExtendedDeclension" open plural />
+                        <NounsDeclension :word="{ spelling: '', declension: xExtendedDeclension }" open plural />
                     </div>
                 </div>
             </div>

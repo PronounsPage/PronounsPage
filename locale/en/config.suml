@@ -186,7 +186,6 @@ nouns:
             key: 'adjective'
             text: 'Adjective'
             icon: 'stream'
-    declension: false
     submit: true
     templates:
         enabled: true

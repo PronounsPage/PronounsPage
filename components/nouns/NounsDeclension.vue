@@ -1,14 +1,13 @@
 <script setup lang="ts">
 import { loadNounsData } from '~/src/data.ts';
 import { capitalise } from '~/src/helpers.ts';
-import type { NounDeclension } from '~/src/nouns.ts';
+import type { NounWord } from '~/src/nouns.ts';
 
 const props = withDefaults(defineProps<{
-    word: string;
+    word: NounWord;
     plural?: boolean;
     singularOptions?: string[];
     articles?: Record<string, string>;
-    declension?: NounDeclension;
     open?: boolean;
     condense?: boolean;
     tooltip?: boolean;
@@ -20,14 +19,22 @@ const nounsData = await loadNounsData();
 
 const numerus = computed(() => !props.plural ? 'singular' : 'plural');
 
-const declensionByCase = computed(() => props.declension?.[numerus.value]);
+const declensionByCase = computed((): Record<string, string[]> | undefined => {
+    if (props.word.declension === undefined) {
+        return undefined;
+    }
+    if (typeof props.word.declension === 'string') {
+        return nounsData.declensions?.[props.word.declension]?.[numerus.value];
+    }
+    return props.word.declension[numerus.value];
+});
 
 const base = computed(() => {
     if (nounsData.cases === undefined || declensionByCase.value === undefined) {
-        return props.word;
+        return props.word.spelling;
     }
     const firstCaseEnding = declensionByCase.value[Object.keys(nounsData.cases)[0]][0].length;
-    return props.word.substring(0, props.word.length - firstCaseEnding);
+    return props.word.spelling.substring(0, props.word.spelling.length - firstCaseEnding);
 });
 
 const visible = ref(props.open);
@@ -36,7 +43,7 @@ const visible = ref(props.open);
 <template>
     <span class="position-relative">
         <template v-if="declensionByCase">
-            <a v-if="!open" href="#" :class="tooltip && visible ? 'fw-bold' : ''" @click.prevent="visible = !visible"><Spelling :text="word" /></a>
+            <a v-if="!open" href="#" :class="tooltip && visible ? 'fw-bold' : ''" @click.prevent="visible = !visible"><Spelling :text="word.spelling" /></a>
             <ul v-if="visible" :class="['list-unstyled', 'small', open ? '' : 'm-2 p-3 pe-5 border bg-light', tooltip ? 'tooltip' : '']">
                 <li
                     v-for="(endings, caseAbbreviation) of declensionByCase"
@@ -52,7 +59,7 @@ const visible = ref(props.open);
                 <li v-if="tooltip" class="close"><a href="#" @click.prevent="visible = false"><Icon v="times" /></a></li>
             </ul>
         </template>
-        <Spelling v-else :text="word" />
+        <Spelling v-else :text="word.spelling" />
     </span>
 </template>
 
