@@ -286,6 +286,7 @@ const dismissCensus = (): void => {
 <template>
     <div v-if="config.header" class="mb-lg-4">
         <header @mouseleave="hoverItem = null">
+            <SkipLink />
             <div class="d-none d-lg-flex justify-content-between align-items-center flex-row nav-custom btn-group mb-0">
                 <template v-for="link in links">
                     <PotentiallyExternalLink

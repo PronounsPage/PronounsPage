@@ -75,15 +75,15 @@ selectPronounForExample(false);
                 (<nuxt-link :to="`/${pronoun.canonicalName}`"><Spelling escape :text="pronoun.canonicalName" /></nuxt-link>)
             </small>
         </ExampleItem>
-        <Tooltip :text="tooltipText">
-            <button
-                v-if="hasDifferentExample"
-                type="button"
-                class="btn btn-sm btn-link px-1 py-0"
-                @click="selectDifferentExample()"
-            >
-                <Icon v="random" />
-            </button>
+        <Tooltip
+            v-if="hasDifferentExample"
+            :text="tooltipText"
+            tag="button"
+            type="button"
+            class="btn btn-sm btn-link px-1 py-0"
+            @click="selectDifferentExample()"
+        >
+            <Icon v="random" />
         </Tooltip>
     </li>
 </template>

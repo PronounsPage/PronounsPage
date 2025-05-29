@@ -31,6 +31,16 @@ const addMarks = (t: string) => {
             </template>, {{ source.year }}<template v-if="source.comment">
                 ; <Spelling :text="source.comment" />
             </template>
+            <ul v-if="changeSource !== undefined && !$isGranted('sources')" class="list-inline float-end">
+                <li class="list-inline-item">
+                    <button type="button" class="btn btn-outline-secondary btn-sm btn-concise" @click="changeSource.edit(source)">
+                        <Icon v="pen" />
+                        <span class="btn-label">
+                            <T>nouns.edit</T>
+                        </span>
+                    </button>
+                </li>
+            </ul>
         </h3>
         <ul v-if="changeSource !== undefined && $isGranted('sources')" class="list-inline">
             <li v-if="!source.approved" class="list-inline-item">

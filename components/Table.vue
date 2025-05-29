@@ -55,7 +55,7 @@ defineExpose({
 
 <template>
     <section ref="section" class="table-responsive scroll-mt-7">
-        <div class="container">
+        <div class="container" role="table">
             <nav v-if="pages > 1" class="d-flex justify-content-center p-2">
                 <ul class="pagination pagination-sm justify-content-center mb-0">
                     <li
@@ -78,7 +78,7 @@ defineExpose({
                     <strong>{{ data.length }}</strong>
                 </div>
             </div>
-            <div class="row-header p-2 d-grid gap-2 border-top">
+            <div class="row-header p-2 d-grid gap-2 border-top" role="row">
                 <slot name="header"></slot>
             </div>
             <template v-if="data.length">
@@ -86,6 +86,7 @@ defineExpose({
                     v-for="el in dataPage"
                     :key="el.id"
                     :class="['row-content p-2 d-grid gap-2 border-top', marked?.(el) ? 'marked' : '']"
+                    role="row"
                 >
                     <slot name="row" :el="el"></slot>
                 </div>

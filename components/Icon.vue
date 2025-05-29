@@ -11,7 +11,7 @@
         :class="['icon', $attrs.class]"
         @error="fallBack"
     >
-    <span v-else :class="[`fa${iconSet}`, `fa-${icon}`, 'fa-fw', hover ? 'fa-hover' : '']" :style="style"></span>
+    <span v-else aria-hidden="true" :class="[`fa${iconSet}`, `fa-${icon}`, 'fa-fw', hover ? 'fa-hover' : '']" :style></span>
 </template>
 
 <script lang="ts">

@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { type Gender, iconNamesByGender, longIdentifierByGender } from '~/src/nouns.ts';
+import { iconNamesByGender, longIdentifierByGender } from '~/src/nouns.ts';
+import type { Gender } from '~/src/nouns.ts';
 
 const props = defineProps<{
     gender: Gender;

@@ -1,7 +1,7 @@
 <script lang="ts" setup>
-import { useStorage } from '@vueuse/core';
+import { useLocalStorage } from '@vueuse/core';
 
-const providerStorage = useStorage<string | undefined | null>('ads-provider', undefined);
+const providerStorage = useLocalStorage<string | undefined | null>('ads-provider', undefined, { initOnMounted: true });
 
 const PROVIDERS = {
     'Geniee': 'geniee',

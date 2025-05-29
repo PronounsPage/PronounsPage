@@ -7,6 +7,7 @@ home:
     header: 'Pronomen'
     headerLong: 'Liste von Pronomen'
     welcome: 'Willkommen zu Pronomen.net!'
+    skipToContent: 'zum Inhalt springen'
     intro: >
         Wir sind eine Informationsquelle über nichtbinäre und geschlechtsneutrale Sprache.
     why: 'Warum sind Pronomen wichtig?'
@@ -233,6 +234,7 @@ nouns:
         apply: 'Vorlage anwenden'
         overwrite: 'Bist du sicher, dass du diese Vorlage anwenden möchtest? Sie ersetzt die vorherigen Eingaben'
     conventions:
+        header: 'Substantivkonventionen'
         intro: 'Verwende für mich'
     masculine: 'Maskulin'
     masculineShort: 'Mask.'
@@ -609,7 +611,6 @@ contact:
     header: 'Kontakt'
     authors: 'Autor*innen der Website'
     groups:
-        all: ''
         calendar: 'Bot für den Queeren Kalender'
         shop: 'Merch'
     language: >
@@ -1077,6 +1078,7 @@ crud:
     add: 'Hinzufügen'
     filter: 'Filter'
     filterLong: 'Liste filtern...'
+    resetFilter: 'Filter zurücksetzen'
     search: 'Suchen…'
     all: 'Alle'
     author: 'Hinzugefügt von'

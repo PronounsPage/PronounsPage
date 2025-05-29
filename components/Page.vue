@@ -11,7 +11,7 @@ defineProps<{
                 <AdPlaceholder :phkey="['aside-left', null]" class="d-none d-xxl-block" />
             </slot>
         </aside>
-        <main :class="[wide ? 'wide' : '']">
+        <main id="main" :class="[wide ? 'wide' : '']">
             <slot></slot>
         </main>
         <aside v-if="!wide" class="aside-right">

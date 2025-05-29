@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { getUrlForLocale } from '~/src/domain.ts';
+import LocaleLink from '~/components/LocaleLink.vue';
 
 interface Count {
     name?: string;
@@ -23,12 +23,6 @@ const props = withDefaults(
     },
 );
 
-const config = useConfig();
-
-const baseUrl = computed(() => {
-    return getUrlForLocale(props.locale ?? config.locale);
-});
-
 const visibleCounts = computed((): Count[] => {
     return props.counts.filter(({ enabled }) => enabled !== false);
 });
@@ -46,7 +40,13 @@ const counterClass = (count: number, warning: number | undefined, danger: number
 
 <template>
     <div class="col-12 col-lg-3">
-        <component :is="link ? 'a' : 'div'" :href="baseUrl + link" class="card mb-3" style="min-height: 128px;">
+        <component
+            :is="link ? LocaleLink : 'div'"
+            :link
+            :locale="link ? locale : undefined"
+            class="card mb-3"
+            style="min-height: 128px;"
+        >
             <div class="card-body text-center d-flex align-items-center">
                 <div class="w-100">
                     <h4>
@@ -60,8 +60,9 @@ const counterClass = (count: number, warning: number | undefined, danger: number
                             class="list-inline-item"
                         >
                             <component
-                                :is="sublink ? 'a' : 'span'"
-                                :href="baseUrl + sublink"
+                                :is="sublink ? LocaleLink : 'span'"
+                                :link="sublink"
+                                :locale="sublink ? locale : undefined"
                                 :class="['badge', counterClass(count, warning, danger)]"
                             >
                                 {{ count }} {{ name || '' }}

@@ -1,22 +1,28 @@
 <script setup lang="ts">
 import { getUrlForLocale } from '~/src/domain.ts';
 
-defineProps<{
+const props = defineProps<{
     link: string;
-    locale: string;
+    locale?: string;
 }>();
 
 const config = useConfig();
+
+const isExternal = computed(() => !props.link.startsWith('/'));
+
+const to = computed(() => {
+    if (isExternal.value) {
+        return props.link;
+    }
+    if (props.locale !== undefined && props.locale !== config.locale) {
+        return getUrlForLocale(props.locale) + props.link;
+    }
+    return props.link;
+});
 </script>
 
 <template>
-    <nuxt-link v-if="locale === config.locale" :to="link" :class="$attrs.class">
+    <NuxtLink :to :no-rel="!isExternal" :target="isExternal ? '_blank' : undefined">
         <slot></slot>
-    </nuxt-link>
-    <a v-else-if="locale === 'external'" :href="link" target="_blank" rel="noopener" :class="$attrs.class">
-        <slot></slot>
-    </a>
-    <a v-else :href="getUrlForLocale(locale) + link" :class="$attrs.class">
-        <slot></slot>
-    </a>
+    </NuxtLink>
 </template>
