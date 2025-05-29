@@ -244,8 +244,8 @@ importers:
         specifier: ^9.22.0
         version: 9.22.0(jiti@2.4.2)
       eslint-formatter-gitlab:
-        specifier: ^5.1.0
-        version: 5.1.0(eslint@9.22.0(jiti@2.4.2))
+        specifier: ^6.0.0
+        version: 6.0.0(eslint@9.22.0(jiti@2.4.2))
       eslint-plugin-json-schema-validator:
         specifier: ^5.1.3
         version: 5.1.3(eslint@9.22.0(jiti@2.4.2))
@@ -4337,10 +4337,10 @@ packages:
   eslint-flat-config-utils@2.0.1:
     resolution: {integrity: sha512-brf0eAgQ6JlKj3bKfOTuuI7VcCZvi8ZCD1MMTVoEvS/d38j8cByZViLFALH/36+eqB17ukmfmKq3bWzGvizejA==}
 
-  eslint-formatter-gitlab@5.1.0:
-    resolution: {integrity: sha512-IxhrjLYzDlbFgPWEnvZlWLwPjMeyymbyo0hDHWntZ3DSAP9AP9huj15KbU+BK3OqeO3OHhbFEh2TA6sR0KZhkA==}
+  eslint-formatter-gitlab@6.0.0:
+    resolution: {integrity: sha512-WPz1HYBwtdEBQQc3TCSY/qNOi/JthkPDL/P//GcgIRUlODqOW9wkiI2DLfmda5sO4kqZXuoUiEmtmr8NsqnWww==}
     peerDependencies:
-      eslint: '>=5'
+      eslint: '>=9'
 
   eslint-import-resolver-node@0.3.9:
     resolution: {integrity: sha512-WFj2isz22JahUv+B788TlO3N6zL3nNJGU8CcZbPZvVEkBPaJdCV4vy5wyghty5ROFbCRnm132v8BScu5/1BQ8g==}
@@ -13682,9 +13682,8 @@ snapshots:
     dependencies:
       pathe: 2.0.3
 
-  eslint-formatter-gitlab@5.1.0(eslint@9.22.0(jiti@2.4.2)):
+  eslint-formatter-gitlab@6.0.0(eslint@9.22.0(jiti@2.4.2)):
     dependencies:
-      chalk: 4.1.2
       eslint: 9.22.0(jiti@2.4.2)
       yaml: 2.7.0
 
