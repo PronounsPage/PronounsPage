@@ -97,8 +97,8 @@ const dukajNouns = [
                 plural: [{ spelling: 'astronautki' }],
             },
             neutr: {
-                singular: [{ spelling: 'astronautu', declension: dukajDeclension }],
-                plural: [{ spelling: 'astronauty', declension: dukajDeclension }],
+                singular: [{ spelling: 'astronaut', declension: dukajDeclension }],
+                plural: [{ spelling: 'astronaut', declension: dukajDeclension }],
             },
         },
     }),
@@ -114,8 +114,8 @@ const dukajNouns = [
                 plural: [{ spelling: 'przyjaciółki' }],
             },
             neutr: {
-                singular: [{ spelling: 'przyjaciołu', declension: dukajDeclension }],
-                plural: [{ spelling: 'przyjacioły', declension: dukajDeclension }],
+                singular: [{ spelling: 'przyjacioł', declension: dukajDeclension }],
+                plural: [{ spelling: 'przyjacioł', declension: dukajDeclension }],
             },
         },
     }),
@@ -131,8 +131,8 @@ const dukajNouns = [
                 plural: [{ spelling: 'twórczynie' }],
             },
             neutr: {
-                singular: [{ spelling: 'twórcu', declension: dukajDeclension }],
-                plural: [{ spelling: 'twórcy', declension: dukajDeclension }],
+                singular: [{ spelling: 'twórc', declension: dukajDeclension }],
+                plural: [{ spelling: 'twórc', declension: dukajDeclension }],
             },
         },
     }),
@@ -148,8 +148,8 @@ const dukajNouns = [
                 plural: [{ spelling: 'radne' }],
             },
             neutr: {
-                singular: [{ spelling: 'radnu', declension: dukajAdjectiveDeclension }],
-                plural: [{ spelling: 'radny', declension: dukajAdjectiveDeclension }],
+                singular: [{ spelling: 'radn', declension: dukajAdjectiveDeclension }],
+                plural: [{ spelling: 'radn', declension: dukajAdjectiveDeclension }],
             },
         },
     }),
@@ -165,8 +165,8 @@ const dukajNouns = [
                 plural: [{ spelling: 'ichmoście' }],
             },
             neutr: {
-                singular: [{ spelling: 'jenumość', declension: 'mość' }],
-                plural: [{ spelling: 'ichmoście', declension: 'mość' }],
+                singular: [{ spelling: 'jenu', declension: 'mość' }],
+                plural: [{ spelling: 'ich', declension: 'mość' }],
             },
         },
         // declension: new NounDeclension({
