@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { loadNounsData } from '~/src/data.ts';
-import type { NounClass, NounConvention } from '~/src/nouns.ts';
+import type { NounClass, NounConvention, NounWord } from '~/src/nouns.ts';
 
 const props = defineProps<{
     nounClass: NounClass & { key: string };
@@ -23,11 +23,14 @@ const stem = computed(() => {
     return props.nounClass.exampleStems[template.value.stem ?? 'default'];
 });
 
-const word = computed(() => {
+const word = computed((): NounWord | undefined => {
     if (!stem.value || !template.value) {
         return undefined;
     }
-    return stem.value + template.value.suffix;
+    return {
+        spelling: stem.value + template.value.suffix,
+        declension: template.value.declension,
+    };
 });
 
 const numerus = computed(() => {
@@ -47,18 +50,10 @@ const articles = computed(() => {
             return [caseAbbreviation, resolvedArticle];
         }));
 });
-
-const declension = computed(() => {
-    const declension = nounsData.declensions?.[template.value.declension];
-    if (declension?.[numerus.value] === undefined) {
-        return undefined;
-    }
-    return declension;
-});
 </script>
 
 <template>
-    <div v-if="word && declension" class="mb-3">
+    <div v-if="word" class="mb-3">
         <h5 class="h6">
             <template v-if="!plural">
                 ⋅ <T>nouns.singular</T>
@@ -67,6 +62,6 @@ const declension = computed(() => {
                 ⁖ <T>nouns.plural</T>
             </template>
         </h5>
-        <NounsDeclension :word :articles :declension open :plural />
+        <NounsDeclension :word :articles open :plural />
     </div>
 </template>

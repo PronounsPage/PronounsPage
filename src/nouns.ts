@@ -1,4 +1,5 @@
 import type { Config } from '~/locale/config.ts';
+import { fromUnionEntries } from '~/src/helpers.ts';
 import type { GrammarTableDefinition } from '~/src/language/grammarTables.ts';
 import type { MorphemeValue } from '~/src/language/morphemes.ts';
 
@@ -30,7 +31,14 @@ export const longIdentifierByGender: Record<Gender, string> = {
     nb: 'nonbinary',
 };
 
-export type NounWords = Partial<Record<Gender, Partial<Record<'singular' | 'plural', string[]>>>>;
+export interface NounWord {
+    spelling: string;
+    declension?: keyof Required<NounsData>['declensions'] | NounDeclension;
+}
+
+export type NounWordsRaw = Partial<Record<Gender, Partial<Record<'singular' | 'plural', string[]>>>>;
+
+export type NounWords = Partial<Record<Gender, Partial<Record<'singular' | 'plural', NounWord[]>>>>;
 
 export interface NounConventionGroup {
     name: string;
@@ -66,6 +74,34 @@ export interface NounDeclension {
     singular?: Record<string, string[]>;
     plural?: Record<string, string[]>;
 }
+
+export interface NounDeclensionsByFirstCase {
+    singular: Record<string, keyof Required<NounsData>['declensions']>;
+    plural: Record<string, keyof Required<NounsData>['declensions']>;
+}
+
+export const buildNounDeclensionsByFirstCase = (
+    config: Config,
+    cases: Record<string, string> | undefined,
+    declensions: Record<string, NounDeclension> | undefined,
+): NounDeclensionsByFirstCase => {
+    if (!config.nouns.declension?.enabled || !config.nouns.declension.detect ||
+        cases === undefined || declensions === undefined) {
+        return { singular: {}, plural: {} };
+    }
+    const firstCaseAbbreviation = Object.keys(cases)[0];
+    return fromUnionEntries((['singular', 'plural'] as const).map((numerus) => {
+        return [numerus, Object.fromEntries(Object.entries(declensions)
+            .flatMap(([declensionKey, declension]) => {
+                const endings = declension[numerus]?.[firstCaseAbbreviation];
+                if (endings === undefined) {
+                    return [];
+                }
+                return endings.map((ending) => [ending, declensionKey] as const);
+            })
+            .toSorted(([suffixA], [suffixB]) => suffixA.length - suffixB.length))] as const;
+    }));
+};
 
 export interface NounsData {
     cases?: Record<string, string>;

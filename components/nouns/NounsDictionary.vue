@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import type NounsSubmitForm from '~/components/nouns/NounsSubmitForm.vue';
-import { Noun } from '~/src/classes.ts';
+import { loadWords, Noun } from '~/src/classes.ts';
 import type { Filter } from '~/src/classes.ts';
-import { availableGenders } from '~/src/nouns.ts';
+import { loadNounsData } from '~/src/data.ts';
+import { availableGenders, buildNounDeclensionsByFirstCase } from '~/src/nouns.ts';
 
 const props = defineProps<{
     load?: boolean;
@@ -22,9 +23,10 @@ watch(filter, () => {
 const form = useTemplateRef<InstanceType<typeof NounsSubmitForm>>('form');
 
 const nounsAsyncData = useAsyncData(async () => {
+    const declensionsByFirstCase = buildNounDeclensionsByFirstCase(config, nounsData.cases, nounsData.declensions);
     const collator = Intl.Collator(config.locale);
     return Object.fromEntries((await $fetch('/api/nouns'))
-        .map((nounRaw) => new Noun(config, nounRaw))
+        .map((nounRaw) => new Noun(config, loadWords(nounRaw, config, declensionsByFirstCase)))
         .toSorted((a, b) => a.compare(b, collator))
         .map((noun) => [noun.id, noun]));
 }, {
@@ -88,6 +90,8 @@ const remove = async (noun: Noun): Promise<void> => {
 };
 
 defineExpose({ loadNouns });
+
+const nounsData = await loadNounsData();
 </script>
 
 <template>

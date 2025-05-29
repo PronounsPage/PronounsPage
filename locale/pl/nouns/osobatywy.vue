@@ -24,16 +24,16 @@ const personNouns = [
         id: 'kandydat',
         words: {
             masc: {
-                singular: ['kandydat'],
-                plural: ['kandydaci'],
+                singular: [{ spelling: 'kandydat' }],
+                plural: [{ spelling: 'kandydaci' }],
             },
             fem: {
-                singular: ['kandydatka'],
-                plural: ['kandydatki'],
+                singular: [{ spelling: 'kandydatka' }],
+                plural: [{ spelling: 'kandydatki' }],
             },
             neutr: {
-                singular: ['osoba kandydująca'],
-                plural: ['osoby kandydujące'],
+                singular: [{ spelling: 'osoba kandydująca' }],
+                plural: [{ spelling: 'osoby kandydujące' }],
             },
         },
     }),
@@ -41,16 +41,16 @@ const personNouns = [
         id: 'kucharz',
         words: {
             masc: {
-                singular: ['kucharz'],
-                plural: ['kucharze'],
+                singular: [{ spelling: 'kucharz' }],
+                plural: [{ spelling: 'kucharze' }],
             },
             fem: {
-                singular: ['kucharka'],
-                plural: ['kucharki'],
+                singular: [{ spelling: 'kucharka' }],
+                plural: [{ spelling: 'kucharki' }],
             },
             neutr: {
-                singular: ['osoba gotująca', 'osoba kucharska'],
-                plural: ['osoby gotujące', 'osoby kucharskie'],
+                singular: [{ spelling: 'osoba gotująca' }, { spelling: 'osoba kucharska' }],
+                plural: [{ spelling: 'osoby gotujące' }, { spelling: 'osoby kucharskie' }],
             },
         },
     }),
@@ -58,16 +58,16 @@ const personNouns = [
         id: 'mężczyzna',
         words: {
             masc: {
-                singular: ['mężczyzna'],
-                plural: ['mężczyźni'],
+                singular: [{ spelling: 'mężczyzna' }],
+                plural: [{ spelling: 'mężczyźni' }],
             },
             fem: {
-                singular: ['kobieta'],
-                plural: ['kobiety'],
+                singular: [{ spelling: 'kobieta' }],
+                plural: [{ spelling: 'kobiety' }],
             },
             neutr: {
-                singular: ['osoba', 'osoba niebinarna'],
-                plural: ['osoby', 'osoby niebinarne'],
+                singular: [{ spelling: 'osoba' }, { spelling: 'osoba niebinarna' }],
+                plural: [{ spelling: 'osoby' }, { spelling: 'osoby niebinarne' }],
             },
         },
     }),
@@ -75,16 +75,16 @@ const personNouns = [
         id: 'partner',
         words: {
             masc: {
-                singular: ['partner'],
-                plural: ['partnerzy'],
+                singular: [{ spelling: 'partner' }],
+                plural: [{ spelling: 'partnerzy' }],
             },
             fem: {
-                singular: ['partnerka'],
-                plural: ['partnerki'],
+                singular: [{ spelling: 'partnerka' }],
+                plural: [{ spelling: 'partnerki' }],
             },
             neutr: {
-                singular: ['osoba partnerska'],
-                plural: ['osoby partnerskie'],
+                singular: [{ spelling: 'osoba partnerska' }],
+                plural: [{ spelling: 'osoby partnerskie' }],
             },
         },
     }),
@@ -92,16 +92,16 @@ const personNouns = [
         id: 'prezes',
         words: {
             masc: {
-                singular: ['prezes'],
-                plural: ['prezesi'],
+                singular: [{ spelling: 'prezes' }],
+                plural: [{ spelling: 'prezesi' }],
             },
             fem: {
-                singular: ['prezeska'],
-                plural: ['prezeski'],
+                singular: [{ spelling: 'prezeska' }],
+                plural: [{ spelling: 'prezeski' }],
             },
             neutr: {
-                singular: ['osoba prezesująca'],
-                plural: ['osoby prezesujące'],
+                singular: [{ spelling: 'osoba prezesująca' }],
+                plural: [{ spelling: 'osoby prezesujące' }],
             },
         },
     }),
