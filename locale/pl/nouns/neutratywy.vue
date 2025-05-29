@@ -347,11 +347,11 @@ const neuterAltDeclension: Record<string, NounDeclension[]> = {
                 <div class="d-flex flex-column flex-md-row">
                     <div class="p-3">
                         <h5>⋅ <T>nouns.singular</T></h5>
-                        <NounsDeclension word="" :declension="neuterExtendedDeclension" open />
+                        <NounsDeclension :word="{ spelling: '', declension: neuterExtendedDeclension }" open />
                     </div>
                     <div class="p-3">
                         <h5>⁖ <T>nouns.plural</T></h5>
-                        <NounsDeclension word="" :declension="neuterExtendedDeclension" open plural />
+                        <NounsDeclension :word="{ spelling: '', declension: neuterExtendedDeclension }" open plural />
                     </div>
                 </div>
             </div>
@@ -383,9 +383,9 @@ const neuterAltDeclension: Record<string, NounDeclension[]> = {
                             </tr>
                         </thead>
                         <tbody>
-                            <tr v-for="(declensions, word) in neuterAltDeclension" :key="word">
+                            <tr v-for="(declensions, spelling) in neuterAltDeclension" :key="spelling">
                                 <td v-for="declension in declensions">
-                                    <NounsDeclension :word :declension open condense />
+                                    <NounsDeclension :word="{ spelling, declension }" open condense />
                                 </td>
                             </tr>
                         </tbody>

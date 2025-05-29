@@ -95,7 +95,6 @@ nouns:
     plurals: false
     pluralsRequired: false
     categories: []
-    declension: false
     submit: true
     templates:
         enabled: false

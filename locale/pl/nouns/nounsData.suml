@@ -8,6 +8,40 @@ cases:
     w: 'o!'
 
 declensions:
+    neuterExtended:
+        singular:
+            m: ['to kosmiczne twórcze']
+            d: ['tego kosmicznego twórcza']
+            c: ['temu kosmicznemu twórczu']
+            b: ['to kosmiczne twórcze']
+            n: ['tym kosmicznym twórczem']
+            msc: ['tym kosmicznym twórczu']
+            w: ['to kosmiczne twórcze']
+        plural:
+            m: ['te kosmiczne twórcza']
+            d: ['tych kosmicznych twórczy']
+            c: ['tym kosmicznym twórczom']
+            b: ['te kosmiczne twórcza']
+            n: ['tymi kosmicznymi twórczami']
+            msc: ['tych kosmicznych twórczach']
+            w: ['te kosmiczne twórcza']
+    mość:
+        singular:
+            m: ['mość']
+            d: ['mościu']
+            c: ['mościu']
+            b: ['mościu']
+            n: ['mościum']
+            msc: ['mościum']
+            w: ['mościu']
+        plural:
+            m: ['moście']
+            d: ['mościch']
+            c: ['mościm']
+            b: ['mościm']
+            n: ['mościch']
+            msc: ['mościmi']
+            w: ['moście']
     aspi:
         singular:
             m: ['aspi']

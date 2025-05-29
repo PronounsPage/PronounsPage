@@ -13,17 +13,16 @@ const config = useConfig();
 
 <template>
     <ul :class="[plural ? 'list-plural' : 'list-singular', 'mb-0 ps-0']">
-        <li v-for="(w, i) in noun.words[gender]?.[!plural ? 'singular' : 'plural']" :key="i">
-            <Abbreviation v-slot="{ word }" :v="w">
+        <li v-for="(wordRaw, i) in noun.words[gender]?.[!plural ? 'singular' : 'plural']" :key="i">
+            <NounsAbbreviation v-slot="{ word }" :word-raw>
                 <NounsDeclension
-                    v-if="gender === 'neutr' && config.nouns.declension"
+                    v-if="config.nouns.declension?.enabled"
                     :word
                     :plural
-                    :declension="noun.declension"
                     tooltip
                 />
-                <Spelling v-else :text="word" />
-            </Abbreviation>
+                <Spelling v-else :text="word.spelling" />
+            </NounsAbbreviation>
         </li>
     </ul>
 </template>

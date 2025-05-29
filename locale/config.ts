@@ -499,7 +499,7 @@ interface NounsConfig {
     /**
      * whether nouns have different declension depending on case
      */
-    declension: boolean;
+    declension?: Toggable<NounsDeclensionConfig>;
     /**
      * whether it is possible that users submit nouns entries
      */
@@ -512,6 +512,14 @@ interface NounsConfig {
      * whether the configured locale uses noun conventions in `nouns/nounConventions.suml`
      */
     conventions?: { enabled: boolean };
+}
+
+interface NounsDeclensionConfig {
+    /**
+     * whether to automatically detect used declension
+     * @default false
+     */
+    detect?: boolean;
 }
 
 interface NounTemplatesConfig {
