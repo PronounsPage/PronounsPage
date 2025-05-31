@@ -1,12 +1,8 @@
 <script setup lang="ts">
 import { loadGrammarTableVariantsConverter } from '~/src/data.ts';
 import type { Example, ExampleValues } from '~/src/language/examples.ts';
-import {
-    type GrammarTableDefinition,
-    type Variant,
-    type SectionDefinition,
-    expandVariantsForSection,
-} from '~/src/language/grammarTables.ts';
+import { expandVariantsForSection } from '~/src/language/grammarTables.ts';
+import type { GrammarTableDefinition, Variant, SectionDefinition } from '~/src/language/grammarTables.ts';
 
 const props = defineProps<{
     grammarTable: GrammarTableDefinition;

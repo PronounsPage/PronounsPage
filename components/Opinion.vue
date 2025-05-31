@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import opinions, { type Opinion } from '~/src/opinions.ts';
+import opinions from '~/src/opinions.ts';
+import type { Opinion } from '~/src/opinions.ts';
 
 const props = withDefaults(defineProps<{
     word: string;

@@ -8,7 +8,8 @@ import { loadSuml, loadTsv } from '~/server/loader.ts';
 import { normaliseKey } from '~/src/buildPronoun.ts';
 import { Example } from '~/src/language/examples.ts';
 import type { VariantsFromBaseConverter } from '~/src/language/grammarTables.ts';
-import { availableGenders, gendersWithNumerus, type NounConventions } from '~/src/nouns.ts';
+import { availableGenders, gendersWithNumerus } from '~/src/nouns.ts';
+import type { NounConventions } from '~/src/nouns.ts';
 
 function toHaveValidMorphemes(actual: string, morphemes: string[]): SyncExpectationResult {
     const containedMorphemes = Example.parse(actual).parts

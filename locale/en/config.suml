@@ -6,7 +6,8 @@ style:
 
 header: true
 
-disableTranslationProposals: true
+# even though English is our base locale, we can still use this interface to allow correcting typos
+disableTranslationProposals: false
 
 pronouns:
     enabled: true

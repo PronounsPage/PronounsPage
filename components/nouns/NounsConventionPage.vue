@@ -119,7 +119,11 @@ const nounConventionGroup = computed(() => {
             <li class="list-group-item">
                 <NounsConventionsIndexGroup :noun-convention-group />
             </li>
-            <nuxt-link :to="{ name: 'nouns' }" class="list-group-item list-group-item-action text-center">
+            <nuxt-link
+                :to="{ name: 'nouns' }"
+                class="list-group-item list-group-item-action text-center"
+                :title="$t('nouns.conventions.header')"
+            >
                 <Icon v="ellipsis-h-alt" />
             </nuxt-link>
         </ul>

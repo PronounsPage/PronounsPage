@@ -392,7 +392,6 @@ contact:
     header: 'Kontakt'
     authors: 'Veebilehe autorid'
     groups:
-        all: ''
         calendar: 'Kväärikalendri bot'
         shop: 'Fännikaup'
     faq: >

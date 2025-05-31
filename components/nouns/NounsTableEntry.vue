@@ -32,6 +32,7 @@ const numerus = computed(() => {
             v-for="plural in numerus"
             :key="plural ? 'plural' : 'singular'"
             :style="{ gridArea: `${gender}${plural ? 'Pl' : ''}` }"
+            role="cell"
         >
             <NounsItem :noun="noun" :gender="gender" :plural="plural" />
 

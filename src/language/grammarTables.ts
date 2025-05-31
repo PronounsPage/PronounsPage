@@ -1,5 +1,6 @@
 import type { ExampleValues } from '~/src/language/examples.ts';
-import { type MorphemeValue, toMorphemeValue } from '~/src/language/morphemes.ts';
+import { toMorphemeValue } from '~/src/language/morphemes.ts';
+import type { MorphemeValue } from '~/src/language/morphemes.ts';
 
 export type GrammarTablesDefinition = (GrammarTableDefinition | string)[]
     | { simple: (GrammarTableDefinition | string)[]; comprehensive: (GrammarTableDefinition | string)[] };

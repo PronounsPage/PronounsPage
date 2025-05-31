@@ -17,7 +17,7 @@ export default () => {
     const filter: Ref<Filter> = ref({ text: '', category: '', moderation: undefined });
 
     onBeforeRouteUpdate((to) => {
-        if (to.hash) {
+        if (to.hash && !document.querySelector(to.hash)) {
             return { query: { filter: to.hash.substring(1).replace(/=$/, '') }, replace: true };
         }
     });

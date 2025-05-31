@@ -12,7 +12,8 @@ import { getUrlForLocale } from '~/src/domain.ts';
 import { buildFlags } from '~/src/flags.ts';
 import { sleep } from '~/src/helpers.ts';
 import opinions from '~/src/opinions.ts';
-import { applyProfileVisibilityRules, type UserWithProfiles, type Profile } from '~/src/profile.ts';
+import { applyProfileVisibilityRules } from '~/src/profile.ts';
+import type { UserWithProfiles, Profile } from '~/src/profile.ts';
 
 definePageMeta({
     translatedPaths: (config) => {

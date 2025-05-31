@@ -223,7 +223,7 @@ const impersonate = async (email: string) => {
                         :locale
                         icon="book"
                         header="Dictionary"
-                        :link="`/${config.nouns.route}`"
+                        :link="`/${encodeURIComponent(config.nouns.route)}`"
                         :counts="[
                             { count: stats.locales[locale].nouns.approved },
                             { name: 'awaiting', count: stats.locales[locale].nouns.awaiting, warning: 1, danger: 16 },
@@ -235,7 +235,7 @@ const impersonate = async (email: string) => {
                         :locale
                         icon="book-heart"
                         header="Inclusive"
-                        :link="`/${config.inclusive.route}`"
+                        :link="`/${encodeURIComponent(config.inclusive.route)}`"
                         :counts="[
                             { count: stats.locales[locale].inclusive.approved },
                             { name: 'awaiting', count: stats.locales[locale].inclusive.awaiting, warning: 1, danger: 16 },
@@ -247,7 +247,7 @@ const impersonate = async (email: string) => {
                         :locale
                         icon="flag"
                         header="Terminology"
-                        :link="`/${config.terminology.route}`"
+                        :link="`/${encodeURIComponent(config.terminology.route)}`"
                         :counts="[
                             { count: stats.locales[locale].terms.approved },
                             { name: 'awaiting', count: stats.locales[locale].terms.awaiting, warning: 1, danger: 16 },
@@ -259,7 +259,7 @@ const impersonate = async (email: string) => {
                         :locale
                         icon="books"
                         header="Sources"
-                        :link="`/${config.sources.route}`"
+                        :link="`/${encodeURIComponent(config.sources.route)}`"
                         :counts="[
                             { count: stats.locales[locale].sources.approved },
                             { name: 'awaiting', count: stats.locales[locale].sources.awaiting, warning: 1, danger: 16 },
@@ -271,7 +271,7 @@ const impersonate = async (email: string) => {
                         :locale
                         icon="signature"
                         header="Names"
-                        :link="`/${config.names.route}`"
+                        :link="`/${encodeURIComponent(config.names.route)}`"
                         :counts="[
                             { count: stats.locales[locale].names.approved },
                             { name: 'awaiting', count: stats.locales[locale].names.awaiting, warning: 1, danger: 16 },
@@ -284,7 +284,9 @@ const impersonate = async (email: string) => {
                         icon="pen-nib"
                         header="Blog"
                     >
-                        <nuxt-link :to="{ name: 'admin-blog-editor' }" class="btn btn-sm btn-secondary text-white">Editor</nuxt-link>
+                        <LocaleLink link="/admin/blog/editor" class="btn btn-sm btn-secondary text-white" :locale>
+                            Editor
+                        </LocaleLink>
                     </AdminDashboardCard>
                     <AdminDashboardCard
                         v-if="stats && $isGranted('translations', locale) && (stats.locales[locale].translations.missing > 0 || stats.locales[locale].translations.awaitingApproval > 0) || stats && $isGranted('code', locale) && stats.locales[locale].translations.awaitingMerge > 0"

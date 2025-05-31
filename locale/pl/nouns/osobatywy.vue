@@ -4,7 +4,8 @@ import { useNuxtApp } from 'nuxt/app';
 import NounsNav from './NounsNav.vue';
 
 import useConfig from '~/composables/useConfig.ts';
-import { Noun, type Source, SourceLibrary } from '~/src/classes.ts';
+import { Noun, SourceLibrary } from '~/src/classes.ts';
+import type { Source } from '~/src/classes.ts';
 
 const { $translator: translator } = useNuxtApp();
 useSimpleHead({

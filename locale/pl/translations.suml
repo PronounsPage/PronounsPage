@@ -1310,7 +1310,6 @@ contact:
     header: 'Kontakt'
     authors: '{/neutratywy#autor=Autorza} strony'
     groups:
-        all: ''
         polish: 'Polskojęzyczne'
         calendar: 'Bot kalendarza'
         shop: 'Mercz'
