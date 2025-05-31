@@ -47,25 +47,35 @@ pronouns:
         startPronoun: 'hann'
         slashes: true
     multiple:
-        name: 'Interchangeable forms'
+        name: 'Formar ið kunnu skiftast um'
         description: >
             Fleiri ikki-biner fólk brúka meira enn ein form
-            og hava tað fínt við at vera umrødd við øllum teimum formunum.
+            og hava tað fínt við at vera umrødd við øllum tveimum formunum.
             Summi dáma væl, tá onnur skifta millum teir formarnar, tá tosað verður um tey.
         examples: ['hann&hon', 'hann&tey', 'hon&tey']
     null:
-        routes: ['sleppa-undan', 'eingin-fornøvn', 'null', 'fornavnleys', 'nullnavn']
-        examples: [':Mikkjal', ':Sigga']
+        routes: ['sleppa-undan', 'eingin-fornøvn', 'null', 'fornavnleys']
+        # morphemes:
+        #     pronoun_subject: '#'
+        #     pronoun_nominative: '#'
+        #     pronoun_genitive: '#''sa'
+        #     pronoun_accusative: '#'
+        #     pronoun_dative: '#'
+        #     adjective_ur: ''
+        #     adjective_ao: 'ø'
+        #     adjective_ur_t: ''
+        #     adjective_ur_urt: 'ur'
+        # examples: [':Mikkjal', ':Sigga']
         ideas:
             -
                 header: 'Brúka nøvn ella forbókstavir ístaðin fyri fornøvn'
                 normative: true
                 examples:
-                    - ['Eg tosaði við hann í gjár.', 'Eg tosaði við I talked to {/:Sofía=Sofíu} í gjár']
-                    - ['Hon er øgiliga vøkur', '{/:Sissal=Sissal} er øgiliga vøkur']
+                    - ['Eg tosaði við henni í gjár.', 'Eg tosaði við Sofíu í gjár']
+                    - ['Hann er øgiliga vakur', 'Sissal er øgiliga vakur']
                     -
                         - 'Hennara roynd byrjar skjótt'
-                        - 'Royndin hjá {/:J=J} byrjar skjótt'
+                        - 'Royndin hjá J byrjar skjótt'
             -
                 header: 'Tolsøgn'
                 normative: true
@@ -92,19 +102,24 @@ pronouns:
                 normative: true
                 examples:
                     - ['Keypti tú Teu hennara gávu?', 'Keypti tú eina gávu til Teu?']
-                    - ['Ja, eg kepti gávuna til hana. Eg gevi henni gávuna í morgin.', 'Ja, eg keypti gávuna. Eg fari at geva gávuna í morgin.']
+                    -
+                        - 'Ja, eg keypti gávuna til hana. Eg gevi henni gávuna í morgin.'
+                        - 'Ja, eg keypti gávuna. Eg fari at geva gávuna í morgin.'
+
     emoji:
         description: 'Kenslutekn-fornøvn'
-        history: '{https://lgbta.wikia.org/wiki/Emojiself_Pronouns="Emojiself"} fornøvn eru ætlað til samskifti á netinum og skulu ikki úttalast.'
+        history: >
+            {https://lgbta.wikia.org/wiki/Emojiself_Pronouns="Emojiself"} fornøvn eru
+            ætlað til samskifti á netinum og skulu ikki úttalast.
         morphemes:
             pronoun_nominative: '#'
             pronoun_genitive: '#''sa'
             pronoun_accusative: '#'
             pronoun_dative: '#'
-            adjective_ur: ''
-            adjective_ao: 'ø'
-            adjective_ur_t: ''
-            adjective_ur_urt: 'ur'
+        #     adjective_ur: ''
+        #     adjective_ao: 'ø'
+        #     adjective_ur_t: ''
+        #     adjective_ur_urt: 'ur'
         examples: ['💫', '💙']
     mirror:
         route: 'spegl'
@@ -113,8 +128,12 @@ pronouns:
             Ein persónur, sum brúkar spegilsfornøvn, vil verða nevndur við somu fornøvnum sum tann, sum tosar.
         example:
             - 'Persónur A brúkar spegilsfornøvn.'
-            - 'Persónur B brúkar {/hon=hon/hennara}, so tá hon tosar um persón A, brúkar hon "hon/hennara" at umtalað við hana við'
-            - 'Persónur C brúkar {/tey=tey/teirra} skiftandi við {/hin=hin/hinara}, so tá tey tosar um persón A, brúkar hin antin tey/teirra ella hin/hinara til at umtalað hina við.'
+            - >
+                Persónur B brúkar {/hon=hon/hennara}, so tá hon tosar um persón A,
+                brúkar hon "hon/hennara" at umtalað hana við
+            - >
+                Persónur C brúkar {/tey=tey/teirra} skiftandi við {/hin=hin/hinara},
+                so tá tey tosar um persón A, brúkar hin antin tey/teirra ella hin/hinara til at umtalað hina við.
     others: 'Onnur fornøvn'
 
 pronunciation:
@@ -156,34 +175,34 @@ terminology:
     published: true
     categories:
         -
-            key: 'sexual orientation'
+            key: 'kynslig sannføring'
             text: 'kynslig sannføring'
         -
-            key: 'romantic orientation'
+            key: 'romantisk sannføring'
             text: 'romantisk sannføring'
         -
-            key: 'tertiary orientation'
+            key: 'triði sannføring'
             text: 'triði sannføring'
         -
-            key: 'gender'
+            key: 'kyn'
             text: 'kyn'
         -
-            key: 'gender expression'
-            text: 'Kynsúttrykk'
+            key: 'kynsúttrykk'
+            text: 'kynsúttrykk'
         -
-            key: 'relationship model'
+            key: 'sambandsmodell'
             text: 'sambandsmodell'
         -
-            key: 'language'
+            key: 'mál'
             text: 'mál'
         -
-            key: 'attraction'
+            key: 'atdráttur'
             text: 'atdráttur'
         -
-            key: 'politics'
+            key: 'politikkur'
             text: 'politikkur'
         -
-            key: 'prejudice'
+            key: 'fordómar'
             text: 'fordómar'
     route: 'orð'
 
@@ -223,6 +242,18 @@ links:
             url: 'https://web.archive.org/web/20220928213020/http://pronoun.is/'
             headline: 'Pronoun.is'
             extra: '– var íblástri fyri hesa heimasíðuna.'
+        -
+            icon: 'rainbow'
+            url: 'https://www.lgbt.fo/'
+            headline: 'LGBT+ Føroyar'
+            extra: '– felagsskapur sum stríðist fyri manglandi rættindi hjá LGBT''arar.'
+        -
+            icon: 'family'
+            url: 'https://www.foreldurattvorkyndum.fo/'
+            headline: 'Foreldur og avvarðandi at tvørkyndum'
+            extra: >
+                – bólkur til foreldur og avvarðandi at tvørkyndum.
+                Vit hava tikið íblástur frá nøkur av orðini tey hava smíða saman í teirra faldara um tvørkynd.
     academic: {}
     mediaGuests: []
     mediaMentions: []
@@ -261,13 +292,35 @@ profile:
         #     values: ['[eingin virðingaorðing]', 'harri', 'frøkun', 'frú', 'frændur', 'tygum']
         -
             header: 'Persóns- og familjulýsingar'
-            values: ['persónur', 'maður', 'kvinna', 'jassur', 'knassi', 'stavnur', 'drongur', 'genta', 'systir', 'beiggji', 'systkin']
+            values:
+                - 'persónur'
+                - 'maður'
+                - 'kvinna'
+                # - 'jassur'
+                # - 'knassi'
+                # - 'stavnur'
+                - 'drongur'
+                - 'genta'
+                - 'systir'
+                - 'beiggji'
+                - 'systkin'
         -
             header: 'Fagurorð'
             values: ['vøkur', 'vakur', 'fitt', 'fittur', 'frek', 'frekkur', 'sexut', 'sexuttur']
         -
             header: 'Sambandslýsingar'
-            values: ['vinur', 'vinkona', 'vinmaður', 'vinfólk', 'partnari', 'sjeikur', 'dáma', 'maður', 'kona', 'unnusti', 'elskaði']
+            values:
+                - 'vinur'
+                - 'vinkona'
+                - 'vinmaður'
+                - 'vinfólk'
+                - 'partnari'
+                - 'sjeikur'
+                - 'dáma'
+                - 'maður'
+                - 'kona'
+                # - 'unnusti'
+                - 'elskaði'
     flags:
         defaultPronoun: 'tey'
 

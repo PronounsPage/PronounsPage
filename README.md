@@ -321,4 +321,5 @@ new LocaleDescription('pt', 'Português', 'https://pt.pronouns.page', true, 'ã'
 ### Current translations being worked on
 - Catalan - @peiprjs
 - Hebrew - @ThatTransGirl
+- Faroese - @Sigmundur
 - [Add yours!]
