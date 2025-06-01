@@ -175,34 +175,34 @@ terminology:
     published: true
     categories:
         -
-            key: 'kynslig sannføring'
+            key: 'sexual orientation'
             text: 'kynslig sannføring'
         -
-            key: 'romantisk sannføring'
+            key: 'romantic orientation'
             text: 'romantisk sannføring'
         -
-            key: 'triði sannføring'
+            key: 'tertiary orientation'
             text: 'triði sannføring'
         -
-            key: 'kyn'
+            key: 'gender'
             text: 'kyn'
         -
-            key: 'kynsúttrykk'
+            key: 'gender expression'
             text: 'kynsúttrykk'
         -
-            key: 'sambandsmodell'
+            key: 'relationship model'
             text: 'sambandsmodell'
         -
-            key: 'mál'
+            key: 'language'
             text: 'mál'
         -
-            key: 'atdráttur'
+            key: 'attraction'
             text: 'atdráttur'
         -
-            key: 'politikkur'
+            key: 'politics'
             text: 'politikkur'
         -
-            key: 'fordómar'
+            key: 'prejudice'
             text: 'fordómar'
     route: 'orð'
 
