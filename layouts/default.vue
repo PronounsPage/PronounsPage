@@ -43,15 +43,18 @@ const requiresLogin = computed((): boolean => {
         config.locale !== '_' && !locales[config.locale]?.published);
 });
 const testerPasswordValid = ref<boolean | undefined>();
-watchEffect(async () => {
-    testerPasswordValid.value = undefined;
+const checkTesterPassword = async () => {
+    if (testerPassword.value) {
+        testerPasswordCookie.value = testerPassword.value;
+    }
     if (testerPasswordCookie.value) {
         testerPasswordValid.value = await sha256(testerPasswordCookie.value) === TESTER_PASSWORD_HASH;
     }
-});
-const checkTesterPassword = (): void => {
-    testerPasswordCookie.value = testerPassword.value;
 };
+
+if (requiresLogin.value) {
+    await checkTesterPassword();
+}
 
 onMounted(executeUnlessPrerendering(() => {
     sorter();
