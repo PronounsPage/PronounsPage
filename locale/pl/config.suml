@@ -2356,6 +2356,12 @@ links:
             headline: '"Zagłada języka i jego/jej/ich psucie". Czy wojnę o feminatywy zastąpi wojna o język neutralny płciowo?'
             extra: 'Szymon Misiek (RJN) u Anny Piekutowskiej w audycji <strong>Poranek Radia TOK FM</strong> (08.01.2023)'
         -
+            icon: 'podium'
+            url: 'https://www.facebook.com/events/470674878404961/'
+            headline: 'Jak queer z cisem'
+            extra: ' – Dyskusja nt. sytuacji społecznej osób trans z udziałem Antoniny Grzesik i Szymona Miśka (RJN) w ramach cyklu wydarzeń <strong>Queerowisko</strong> w Warszawie (31.01.2023)'
+            # 31.01.2023
+        -
             icon: 'newspaper'
             url: 'https://styl.interia.pl/spoleczenstwo/news-nie-jestesmy-kobietami-ani-mezczyznami-osoby-niebinarne-walc,nId,6898437'
             headline: '“Nie jesteśmy kobietami ani mężczyznami”. Osoby niebinarne walczą o uznanie ich tożsamości.'
@@ -2391,36 +2397,38 @@ links:
         -
             icon: 'podium'
             headline: 'Ono, onu, they, xe'
-            extra: 'Szymon Misiek był gościem wydarzenia “Ono, onu, they, xe” w ramach Dni Humana na Uniwersytecie Warmińsko-Mazurskim w Olsztynie'
+            extra: 'Szymon Misiek był gościem wydarzenia “Ono, onu, they, xe” w ramach <strong>Dni Humana na Uniwersytecie Warmińsko-Mazurskim w Olsztynie</strong> (08.05.2024)'
             # 08.05.2024
         -
             icon: 'podium'
             headline: 'Proud Sunday'
-            extra: ' – Udział Szymona Miśka udział w wydarzeniu poświęconemu komunikacji w marketingu w ramach festiwalu “Queerowy Maj” w Krakowie - prelekcja nt. inkluzywnośći płciowej w komunikacji'
+            link: 'https://www.facebook.com/events/157856073902455/'
+            extra: ' – Wydarzenie poświęcone inkluzywnej komunikacji w marketingu z udziałem Anny Boenisch, Grzegorza Miecznikowskiego i Szymona Miśka (RJN) w ramach festiwalu <strong>Queerowy Maj</strong> w Krakowie (21.05.2023)'
             # 21.05.2023
-        -
-            icon: 'podium'
-            headline: 'Jak queer z cisem'
-            extra: ' – Udział Szymona Miśka w panelu w ramach cyklu wydarzeń “Queerowisko” w Warszawie - dyskusja nt. sytuacji społecznej osób trans'
-            # 31.01.2023
         -
             icon: 'play-circle'
             url: 'https://www.youtube.com/watch?v=2KPcNNkQPqI'
             headline: 'Hej! My też tu jesteśmy! Tęczowa debata Czwórki'
-            extra: ' – Szymon Misiek w Radiowej Czwórce'
+            extra: ' – Szymon Misiek z RJN był jednym z panelistów wydarzenia' (22.06.2024)
             # 22.06.2024
         -
             icon: 'play-circle'
             url: 'https://open.spotify.com/episode/7klvslgFUKrGRBPMYZKWOh?nd=1&dlsi=8704092ea60b4969'
             headline: 'Niebinarność dla opornych'
-            extra: ' – Archie Pałka w podkaście „Geje chcą mnie zabić”'
+            extra: ' – Archie Pałka w podkaście <strong>Geje chcą mnie zabić</strong>' (19.08.2024)
             # 19.08.2024
         -
             icon: 'play-circle'
             url: 'https://www.facebook.com/ckzamek/videos/9126875357423361'
             headline: 'IX Poznańska Debata o Języku: „Język a tożsamość“'
-            extra: ' – Anna Tess Gołębiowska w Centrum Kultury Zamek w Poznaniu'
+            extra: ' – Anna Tess Gołębiowska w Centrum Kultury Zamek w Poznaniu' (24.02.2025)
             # 24.02.2025
+        -
+            icon: 'podcast'
+            url: 'https://open.spotify.com/episode/6fV1pcVJHZU8PHx2dAgLn5'
+            headline: 'Czy język musi mieć płeć?'
+            extra: ' – Szymon Misiek w podkaście <strong>Łapacz Słów</strong> (31.05.2025)
+
     mediaMentions:
         -
             icon: 'newspaper'
