@@ -447,7 +447,7 @@ if __name__ == '__main__':
     write_ins_dir = outputDir / 'write_ins'
     write_ins_dir.mkdir(parents=True, exist_ok=True)
     for column in df.columns:
-        if not column.endswith('__writein') and column != '29_':
+        if not column.endswith('__writein') and column != '31_':
             continue
 
         print(f'Extracting write-ins for question {column}')
