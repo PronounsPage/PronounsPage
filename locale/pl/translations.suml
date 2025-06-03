@@ -263,6 +263,15 @@ nouns:
                 Iksatywy pasują gramatycznie do {/onx=form z iksem}, np. „mojx pięknx partnerx przyszłx do domu”.
                 Są nieodmienne.
                 Liczbę mnogą proponujemy zaznaczać za pomocą podwójnego iksa, np. „partnerx” → „partnerxx”.
+            - >
+                Pamiętajmy, że <strong>inkluzywność to też dostępność</strong>.
+                Choć formy graficzne są świetne np. na plakat, to już w przypadku dłuższych tekstów zaczynają sprawiać problemy:
+                słabo sobie z nimi radzą czytniki głosowe dla osób niewidomych i niedowidzących,
+                mogą też być trudniejsze dla osób z dysleksją lub słabiej mówiących po polsku.
+            - >
+                Polska morfologia jest skomplikowana. Nie da się <em>obiektywnie</em> wybrać, na przykład, czy lepszym
+                iksatywem jest „pracownix” (bardziej neutralnie) czy „pracownikx” (bardziej czytelnie).
+                Proponowane przez nas formy są tylko propozycjami.
         extended:
             header: 'Przykład odmiany'
 

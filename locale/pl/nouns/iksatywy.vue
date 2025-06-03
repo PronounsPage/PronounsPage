@@ -27,6 +27,23 @@ const xDeclension = new NounDeclension({
     W_pl: 'xx',
 });
 
+const xTkaDeclension = new NounDeclension({
+    M: 'txa',
+    D: 'txy',
+    C: 'txie',
+    B: 'txę',
+    N: 'txą',
+    Msc: 'txie',
+    W: 'txo',
+    M_pl: 'txx',
+    D_pl: 'txx',
+    C_pl: 'txx',
+    B_pl: 'txx',
+    N_pl: 'txx',
+    Msc_pl: 'txx',
+    W_pl: 'txx',
+});
+
 const { $translator: translator } = useNuxtApp();
 const config = useConfig();
 
@@ -45,7 +62,7 @@ const xNouns = [
         mascPl: 'astronauci',
         femPl: 'astronautki',
         neutrPl: 'astronautxx',
-        declension: xDeclension,
+        declension: xTkaDeclension,
     }),
     new Noun(config, {
         id: 'Europejczyk',
@@ -284,8 +301,8 @@ onMounted(async () => {
             </summary>
             <div class="border-top p-3">
                 <p>
-                    Końcówki iksatywów są tak regularne, że zamiast pełnego słownika
-                    powinien wystarczyć nawet automatyczny generator.
+                    Końcówki iksatywów są proste i regularne, dlatego stworzyłośmy poniższy automatyczny generator.
+                    Jest on z natury uproszczony, dlatego prosimy nie traktować go zbyt poważnie, kod może czasem tworzyć dziwne formy 😉
                 </p>
                 <p>
                     Wpisz poniżej dowolny rzeczownik określający osobę,

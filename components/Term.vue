@@ -1,3 +1,33 @@
+<script setup lang="ts">
+import useConfig from '~/composables/useConfig.ts';
+import { EventLevel } from '~/src/calendar/helpers.ts';
+import type { Event } from '~/src/calendar/helpers.ts';
+import type { TermsEntry } from '~/src/classes.ts';
+import { getUrlForLocale } from '~/src/domain.ts';
+import { buildImageUrl } from '~/src/helpers.ts';
+
+const props = defineProps<{
+    term: TermsEntry;
+    categoryLink?: boolean;
+    flags?: boolean;
+    versions?: boolean;
+    events?: Event[];
+}>();
+
+const emit = defineEmits<{
+    filter: [category: string];
+}>();
+
+const config = useConfig();
+
+const categoriesTexts = Object.fromEntries(config.terminology.categories?.map((category) => {
+    return [category.key, category.text];
+}) ?? []);
+
+const versionsShown = ref(false);
+const censusKeys = new Set([props.term.key, ...props.term.term].filter((x) => !!x).map((x) => x!.toLowerCase().replace(/ość$/, '_')));
+</script>
+
 <template>
     <div>
         <p v-for="(p, i) in term.definition.split('\n\n')" class="mb-1">
@@ -14,12 +44,12 @@
         </p>
 
         <ul class="list-inline mb-2">
-            <li v-for="category in term.categories" class="list-inline-item">
-                <a v-if="categoryLink" :href="`?category=${category}`" class="badge bg-primary text-white" @click.prevent="$emit('filter', category)">
-                    {{ category }}
+            <li v-for="category in term.categories" :key="category" class="list-inline-item">
+                <a v-if="categoryLink" :href="`?category=${category}`" class="badge bg-primary text-white" @click.prevent="emit('filter', category)">
+                    {{ categoriesTexts[category] }}
                 </a>
                 <span v-else class="badge bg-primary text-white">
-                    {{ category }}
+                    {{ categoriesTexts[category] }}
                 </span>
             </li>
         </ul>
@@ -105,43 +135,6 @@
         </div>
     </div>
 </template>
-
-<script lang="ts">
-import { defineComponent } from 'vue';
-import type { PropType } from 'vue';
-
-import useConfig from '../composables/useConfig.ts';
-import { EventLevel } from '../src/calendar/helpers.ts';
-import type { Event } from '../src/calendar/helpers.ts';
-import { TermsEntry } from '../src/classes.ts';
-import { buildImageUrl } from '../src/helpers.ts';
-
-import { getUrlForLocale } from '~/src/domain.ts';
-
-export default defineComponent({
-    props: {
-        term: { required: true, type: TermsEntry },
-        categoryLink: { type: Boolean },
-        flags: { type: Boolean },
-        versions: { type: Boolean },
-        events: { default: undefined, type: Array as PropType<Event[] | undefined> },
-    },
-    emits: ['filter'],
-    setup() {
-        return {
-            config: useConfig(),
-        };
-    },
-    data() {
-        return {
-            versionsShown: false,
-            EventLevel,
-            censusKeys: new Set([this.term.key, ...this.term.term].filter((x) => !!x).map((x) => x!.toLowerCase().replace(/ość$/, '_'))),
-        };
-    },
-    methods: { getUrlForLocale, buildImageUrl },
-});
-</script>
 
 <style scoped lang="scss">
 @import "assets/variables";

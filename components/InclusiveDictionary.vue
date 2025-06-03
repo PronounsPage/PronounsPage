@@ -64,6 +64,10 @@ const visibleEntries = computed(() => {
     return Object.values(entries.value).filter((entry) => entry.matches(filter.value));
 });
 
+const categoriesTexts = Object.fromEntries(config.inclusive.categories?.map((category) => {
+    return [category.key, category.text];
+}) ?? []);
+
 const dialogue = useDialogue();
 const edit = (entry: InclusiveEntry) => {
     form.value?.edit(entry);
@@ -243,7 +247,7 @@ const remove = async (entry: InclusiveEntry): Promise<void> => {
                                     class="badge bg-primary text-white"
                                     @click.prevent="filter.category = category"
                                 >
-                                    {{ category }}
+                                    {{ categoriesTexts[category] }}
                                 </a>
                             </li>
                         </ul>
@@ -260,7 +264,7 @@ const remove = async (entry: InclusiveEntry): Promise<void> => {
                                             class="list-inline-item"
                                         >
                                             <span class="badge bg-primary text-white">
-                                                {{ category }}
+                                                {{ categoriesTexts[category] }}
                                             </span>
                                         </li>
                                     </ul>
@@ -273,7 +277,7 @@ const remove = async (entry: InclusiveEntry): Promise<void> => {
                                             class="list-inline-item"
                                         >
                                             <span class="badge bg-primary text-white">
-                                                {{ category }}
+                                                {{ categoriesTexts[category] }}
                                             </span>
                                         </li>
                                     </ul>

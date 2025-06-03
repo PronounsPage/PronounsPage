@@ -99,7 +99,6 @@ export default {
                 return this.modelValue.map((value, index) => ({ value, index }));
             },
             set(iVal) {
-                console.log('set iVal');
                 this.$emit('update:modelValue', iVal.map(({ value }) => value));
             },
         },

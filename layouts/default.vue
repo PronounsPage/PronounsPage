@@ -43,15 +43,18 @@ const requiresLogin = computed((): boolean => {
         config.locale !== '_' && !locales[config.locale]?.published);
 });
 const testerPasswordValid = ref<boolean | undefined>();
-watchEffect(async () => {
-    testerPasswordValid.value = undefined;
+const checkTesterPassword = async () => {
+    if (testerPassword.value) {
+        testerPasswordCookie.value = testerPassword.value;
+    }
     if (testerPasswordCookie.value) {
         testerPasswordValid.value = await sha256(testerPasswordCookie.value) === TESTER_PASSWORD_HASH;
     }
-});
-const checkTesterPassword = (): void => {
-    testerPasswordCookie.value = testerPassword.value;
 };
+
+if (requiresLogin.value) {
+    await checkTesterPassword();
+}
 
 onMounted(executeUnlessPrerendering(() => {
     sorter();
@@ -93,7 +96,7 @@ const confirmAge = async (): Promise<void> => {
 const provider = useStorage<string | null>('ads-provider', null);
 
 if (provider.value === null) {
-    provider.value = Math.random() < 0.8 ? 'publift' : 'pushup';
+    provider.value = Math.random() < 0.7 ? 'publift' : 'pushup';
 }
 
 const adsEnabled = computed((): boolean => {

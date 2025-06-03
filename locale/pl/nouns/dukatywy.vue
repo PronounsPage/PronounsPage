@@ -343,8 +343,8 @@ onMounted(async () => {
             </summary>
             <div class="border-top p-3">
                 <p>
-                    Końcówki dukatywów są tak regularne, że zamiast pełnego słownika
-                    powinien wystarczyć nawet automatyczny generator.
+                    Końcówki dukatywów są proste i regularne, dlatego stworzyłośmy poniższy automatyczny generator.
+                    Jest on z natury uproszczony, dlatego prosimy nie traktować go zbyt poważnie, kod może czasem tworzyć dziwne formy 😉
                 </p>
                 <p>
                     Wpisz poniżej dowolny rzeczownik określający osobę,
