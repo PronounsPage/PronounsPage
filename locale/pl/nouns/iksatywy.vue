@@ -29,12 +29,12 @@ const xDeclension = new NounDeclension({
 
 const xTkaDeclension = new NounDeclension({
     M: 'txa',
-    D: 'txi',
-    C: 'txe',
+    D: 'txy',
+    C: 'txie',
     B: 'txę',
     N: 'txą',
-    Msc: 'txe',
-    W: 'tx',
+    Msc: 'txie',
+    W: 'txo',
     M_pl: 'txx',
     D_pl: 'txx',
     C_pl: 'txx',
@@ -301,8 +301,8 @@ onMounted(async () => {
             </summary>
             <div class="border-top p-3">
                 <p>
-                    Końcówki iksatywów są tak regularne, że zamiast pełnego słownika
-                    powinien wystarczyć nawet automatyczny generator.
+                    Końcówki iksatywów są proste i regularne, dlatego stworzyłośmy poniższy automatyczny generator.
+                    Jest on z natury uproszczony, dlatego prosimy nie traktować go zbyt poważnie, kod może czasem tworzyć dziwne formy 😉
                 </p>
                 <p>
                     Wpisz poniżej dowolny rzeczownik określający osobę,
