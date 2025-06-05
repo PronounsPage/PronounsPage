@@ -7,11 +7,21 @@
                 :class="[providerOptions.icon && providerOptions.icon.endsWith('.png') ? 'mx-1 invertible' : '']"
             />
             {{ providerOptions.name }}
-            <button v-if="providerOptions.deprecated" class="badge badge-sm text-bg-light border border-warning" @click="depreciationNotice(providerOptions.deprecated)">
+            <button
+                v-if="providerOptions.deprecated"
+                type="button"
+                class="badge badge-sm text-bg-light border border-warning"
+                @click="depreciationNotice(providerOptions.deprecated)"
+            >
                 <Icon v="exclamation-triangle" />
                 <T>user.login.deprecated</T>
             </button>
-            <button v-if="providerOptions.broken" class="badge badge-sm text-bg-light border border-warning" @click="brokenNotice()">
+            <button
+                v-if="providerOptions.broken"
+                type="button"
+                class="badge badge-sm text-bg-light border border-warning"
+                @click="brokenNotice()"
+            >
                 <Icon v="exclamation-triangle" />
                 <T>user.login.broken</T>
             </button>
@@ -35,7 +45,7 @@
                         <Icon v="link" />
                     </button>
                 </form>
-                <button v-else class="btn btn-light border" @click="formShown = true">
+                <button v-else type="button" class="btn btn-light border" @click="formShown = true">
                     <Icon v="link" />
                     <T>user.socialConnection.connect</T>
                 </button>

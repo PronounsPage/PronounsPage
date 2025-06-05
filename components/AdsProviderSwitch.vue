@@ -23,6 +23,7 @@ const setProvider = (provider: string | null) => {
     <ul v-if="providerStorage !== undefined" class="list-inline">
         <li v-for="(provider, label) in PROVIDERS" :key="label" class="list-inline-item">
             <button
+                type="button"
                 :class="['btn btn-sm', providerStorage === provider ? 'btn-info' : 'btn-outline-info']"
                 @click="setProvider(provider)"
             >

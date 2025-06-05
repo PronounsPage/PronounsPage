@@ -60,6 +60,7 @@ const categoryButtonKeydown = (event: KeyboardEvent) => {
             >
             <button
                 v-if="filter"
+                type="button"
                 class="btn btn-outline-danger"
                 :title="$t('crud.resetFilter')"
                 @click="filter = ''; filterInput?.focus()"
@@ -68,6 +69,7 @@ const categoryButtonKeydown = (event: KeyboardEvent) => {
             </button>
             <button
                 v-if="submitButton"
+                type="button"
                 class="btn btn-success"
                 @click="emit('submitClicked')"
             >
@@ -83,6 +85,7 @@ const categoryButtonKeydown = (event: KeyboardEvent) => {
             <button
                 v-for="category of categoriesWithAllCategory"
                 :key="category.text"
+                type="button"
                 :class="[
                     'btn btn-sm btn-wrapped',
                     filterCategory === category.key ? 'btn-primary' : 'btn-outline-primary',

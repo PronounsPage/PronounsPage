@@ -51,6 +51,7 @@ const categories = computed(() => {
             <div v-if="categories.size > 0" class="btn-group">
                 <button
                     v-for="category in categories"
+                    type="button"
                     :class="['btn', category === categoryFilter ? 'btn-primary' : 'btn-outline-primary']"
                     @click="categoryFilter = categoryFilter === category ? null : category"
                 >

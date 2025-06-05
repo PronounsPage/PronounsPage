@@ -21,11 +21,11 @@ const emit = defineEmits<{
                 {{ warning }}
             </li>
         </ul>
-        <button v-show="dismissed" class="btn btn-outline-success w-100" @click="emit('blur')">
+        <button v-show="dismissed" type="button" class="btn btn-outline-success w-100" @click="emit('blur')">
             <Icon v="eye-slash" />
             <T>profile.sensitive.hide</T>
         </button>
-        <button v-show="!dismissed" class="btn btn-outline-success w-100" @click="emit('dismiss')">
+        <button v-show="!dismissed" type="button" class="btn btn-outline-success w-100" @click="emit('dismiss')">
             <Icon v="check" />
             <T>profile.sensitive.display</T>
         </button>

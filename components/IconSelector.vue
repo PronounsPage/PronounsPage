@@ -48,12 +48,12 @@ onMounted(() => {
                 :key="icon.name"
                 class="list-inline-item"
             >
-                <button class="btn btn-outline-dark border-0 my-2" @click.prevent="emit('change', icon.name)">
+                <button type="button" class="btn btn-outline-dark border-0 my-2" @click="emit('change', icon.name)">
                     <Icon :v="icon.name" />
                 </button>
             </li>
             <li v-if="!showAll && visibleIcons.length >= displayLimit" class="list-inline-item">
-                <button class="btn btn-outline-dark border-0 my-2" @click.prevent="showAll = true">
+                <button type="button" class="btn btn-outline-dark border-0 my-2" @click="showAll = true">
                     <T>crud.loadAll</T>
                 </button>
             </li>

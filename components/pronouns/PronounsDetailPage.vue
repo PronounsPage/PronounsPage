@@ -98,13 +98,25 @@ const counterFast = () => {
         </div>
         <ComprehensiveSwitch v-model="comprehensive" />
         <div v-if="nameOptions.length > 1" class="btn-group" role="group">
-            <button :class="['btn btn-sm', counterSpeed === 0 ? 'btn-primary' : 'btn-outline-primary']" @click="counterPause">
+            <button
+                type="button"
+                :class="['btn btn-sm', counterSpeed === 0 ? 'btn-primary' : 'btn-outline-primary']"
+                @click="counterPause"
+            >
                 <Icon v="pause" />
             </button>
-            <button :class="['btn btn-sm', counterSpeed === 3000 ? 'btn-primary' : 'btn-outline-primary']" @click="counterSlow">
+            <button
+                type="button"
+                :class="['btn btn-sm', counterSpeed === 3000 ? 'btn-primary' : 'btn-outline-primary']"
+                @click="counterSlow"
+            >
                 <Icon v="play" />
             </button>
-            <button :class="['btn btn-sm', counterSpeed === 1000 ? 'btn-primary' : 'btn-outline-primary']" @click="counterFast">
+            <button
+                type="button"
+                :class="['btn btn-sm', counterSpeed === 1000 ? 'btn-primary' : 'btn-outline-primary']"
+                @click="counterFast"
+            >
                 <Icon v="forward" />
             </button>
         </div>

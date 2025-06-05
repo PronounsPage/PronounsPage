@@ -56,6 +56,7 @@ const validateAccounts = async () => {
             <div class="card-body d-flex flex-column flex-lg-row">
                 <button
                     v-for="account in accounts"
+                    type="button"
                     class="m-1 btn btn-outline-primary border-0"
                     :disabled="!!user && account.account.username === user.username"
                     @click="switchAccount(account.token)"
@@ -67,6 +68,7 @@ const validateAccounts = async () => {
                 </button>
                 <button
                     v-if="Object.keys(accounts).length < 5"
+                    type="button"
                     class="m-1 btn btn-outline-primary border-0 btn-sm"
                     @click="addAccount"
                 >

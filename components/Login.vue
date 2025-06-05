@@ -146,11 +146,7 @@ const addBrackets = (str: string) => {
                                     <T>captcha.reason</T>
                                 </p>
                                 <Captcha v-model="captchaToken" />
-                                <button class="btn btn-primary mt-3 d-none d-md-block" :disabled="!canInit">
-                                    <Icon v="sign-in" />
-                                    <T>user.login.action</T>
-                                </button>
-                                <button class="btn btn-primary mt-3 d-block-force d-md-none w-100" :disabled="!canInit">
+                                <button type="submit" class="btn btn-primary mt-3 w-100" :disabled="!canInit">
                                     <Icon v="sign-in" />
                                     <T>user.login.action</T>
                                 </button>
@@ -182,7 +178,7 @@ const addBrackets = (str: string) => {
                                 pattern="[0-9]{6}"
                                 autocomplete="one-time-code"
                             >
-                            <button class="btn btn-primary">
+                            <button type="submit" class="btn btn-primary">
                                 <Icon v="key" />
                                 <T>user.code.action</T>
                             </button>

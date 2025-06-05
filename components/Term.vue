@@ -110,7 +110,11 @@ const censusKeys = new Set([props.term.key, ...props.term.term].filter((x) => !!
 
         <div v-if="versions && term.versions.length" class="my-3 mx-2">
             <p>
-                <button :class="['btn', versionsShown ? 'btn-primary' : 'btn-outline-primary', 'btn-sm']" @click="versionsShown = !versionsShown">
+                <button
+                    type="button"
+                    :class="['btn', versionsShown ? 'btn-primary' : 'btn-outline-primary', 'btn-sm']"
+                    @click="versionsShown = !versionsShown"
+                >
                     <Icon v="language" />
                     <T>sources.otherVersions</T>
                     <Icon :v="versionsShown ? 'caret-up' : 'caret-down'" />

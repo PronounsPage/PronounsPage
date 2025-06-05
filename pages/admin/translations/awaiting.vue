@@ -121,6 +121,7 @@ const markTranslationProposalsDone = async (): Promise<void> => {
                                         <span class="badge bg-warning text-white">Awaiting approval</span>
                                         <button
                                             v-if="$isGranted('translations')"
+                                            type="button"
                                             class="btn btn-sm btn-outline-success"
                                             @click="acceptTranslationProposal(tp.id)"
                                         >
@@ -128,6 +129,7 @@ const markTranslationProposalsDone = async (): Promise<void> => {
                                         </button>
                                         <button
                                             v-if="$isGranted('translations')"
+                                            type="button"
                                             class="btn btn-sm btn-outline-danger"
                                             @click="rejectTranslationProposal(tp.id)"
                                         >
@@ -138,6 +140,7 @@ const markTranslationProposalsDone = async (): Promise<void> => {
                                         <span class="badge bg-success text-white">Approved</span>
                                         <button
                                             v-if="$isGranted('translations')"
+                                            type="button"
                                             class="btn btn-sm btn-outline-danger"
                                             @click="unapproveTranslationProposal(tp.id)"
                                         >
@@ -163,7 +166,12 @@ const markTranslationProposalsDone = async (): Promise<void> => {
 
                         <pre dir="ltr">{{ translationsProposalsSuml }}</pre>
                         <hr>
-                        <button v-if="$isGranted('code')" class="btn btn-success" @click="markTranslationProposalsDone">
+                        <button
+                            v-if="$isGranted('code')"
+                            type="button"
+                            class="btn btn-success"
+                            @click="markTranslationProposalsDone"
+                        >
                             Merged to the main branch, mark as done
                         </button>
                         <p v-else>

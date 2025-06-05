@@ -11,13 +11,13 @@
                     <Icon v="shield-check" />
                     <T>user.mfa.enabled</T>
                 </span>
-                <button class="btn btn-light border" @click.prevent="disable">
+                <button type="button" class="btn btn-light border" @click="disable">
                     <Icon v="unlink" />
                     <T>user.mfa.disable</T>
                 </button>
             </div>
             <div v-else-if="!secret">
-                <button class="btn btn-light border" @click="getLink">
+                <button type="button" class="btn btn-light border" @click="getLink">
                     <Icon v="link" />
                     <T>user.mfa.enable</T>
                 </button>
@@ -47,7 +47,7 @@
                         pattern="[0-9]{6}"
                         autocomplete="one-time-code"
                     >
-                    <button class="btn btn-outline-primary">
+                    <button type="submit" class="btn btn-outline-primary">
                         <Icon v="key" />
                         <T>user.code.action</T>
                     </button>
@@ -64,7 +64,7 @@
                     </li>
                 </ul>
                 <p>
-                    <button class="btn btn-primary" @click="$user().mfa = true">
+                    <button type="button" class="btn btn-primary" @click="$user().mfa = true">
                         <Icon v="shield-check" />
                         <T>user.mfa.recovery.saved</T>
                     </button>

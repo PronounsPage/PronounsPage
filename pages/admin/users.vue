@@ -99,12 +99,14 @@ const fetchChart = () => {
                             <template #filter>
                                 <input v-model="userFilter" class="form-control" :placeholder="$t('crud.filterLong')">
                                 <button
+                                    type="button"
                                     :class="['btn', adminsFilter ? 'btn-secondary' : 'btn-outline-secondary']"
                                     @click="adminsFilter = !adminsFilter"
                                 >
                                     Only admins
                                 </button>
                                 <button
+                                    type="button"
                                     :class="['btn', localeFilter ? 'btn-secondary' : 'btn-outline-secondary']"
                                     :disabled="!$isGranted('users', '*') && !$isGranted('community', '*')"
                                     @click="localeFilter = !localeFilter"

@@ -6,11 +6,11 @@
                 <T :params="{ time: $datetime(storedDraft.savedAt) }">form.persistent.present.question</T>
             </div>
             <div class="p-2 text-nowrap">
-                <button class="btn btn-primary" @click.prevent="load">
+                <button type="button" class="btn btn-primary" @click="load">
                     <Icon v="cloud-download" />
                     <T>form.persistent.present.load</T>
                 </button>
-                <button class="btn btn-outline-danger" @click.prevent="abandon">
+                <button type="button" class="btn btn-outline-danger" @click="abandon">
                     <Icon v="trash" />
                     <T>form.persistent.present.abandon</T>
                 </button>

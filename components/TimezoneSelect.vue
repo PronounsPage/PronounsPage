@@ -1,7 +1,7 @@
 <template>
     <div>
         <div class="input-group mb-3">
-            <button class="btn btn-outline-primary" @click.prevent="detect">
+            <button type="button" class="btn btn-outline-primary" @click="detect">
                 <Icon v="location" />
                 <T>profile.timezone.detect</T>
             </button>

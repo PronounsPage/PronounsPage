@@ -13,7 +13,7 @@
                     </p>
                     <p>
                         <a href="https://futurysci.avris.it" target="_blank" rel="noopener" class="btn btn-primary btn-sm"><Spelling text="Więcej informacji" /></a>
-                        <button class="btn btn-outline-danger btn-sm" @click="setSpelling('')">
+                        <button type="button" class="btn btn-outline-danger btn-sm" @click="setSpelling('')">
                             <Spelling text="Wyłącz" />
                         </button>
                     </p>
@@ -28,7 +28,7 @@
                     </p>
                     <p>
                         <a href="https://www.shavian.info/" target="_blank" rel="noopener" class="btn btn-primary btn-sm"><Spelling text="More info" /></a>
-                        <button class="btn btn-outline-danger btn-sm" @click="setSpelling('')">
+                        <button type="button" class="btn btn-outline-danger btn-sm" @click="setSpelling('')">
                             <Spelling text="Disable" />
                         </button>
                     </p>

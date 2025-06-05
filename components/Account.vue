@@ -280,7 +280,7 @@ const addBrackets = (str: string): string => {
                 </li>
             </ul>
             <p class="text-center">
-                <button class="btn btn-primary" @click.prevent="dismissTermsUpdate">
+                <button type="button" class="btn btn-primary" @click="dismissTermsUpdate">
                     <Icon v="shield-check" />
                     <T>confirm.ok</T>
                 </button>
@@ -366,12 +366,20 @@ const addBrackets = (str: string): string => {
                                     <span class="ml-1">{{ usernameError }}</span>
                                 </p>
                                 <div class="d-none d-md-block mt-3">
-                                    <button class="btn btn-outline-primary" :disabled="username === user.username">
+                                    <button
+                                        type="submit"
+                                        class="btn btn-outline-primary"
+                                        :disabled="username === user.username"
+                                    >
                                         <T>user.account.changeUsername.action</T>
                                     </button>
                                 </div>
                                 <div class="d-block-force d-md-none mt-3">
-                                    <button class="btn btn-outline-primary w-100" :disabled="username === user.username">
+                                    <button
+                                        type="submit"
+                                        class="btn btn-outline-primary w-100"
+                                        :disabled="username === user.username"
+                                    >
                                         <T>user.account.changeUsername.action</T>
                                     </button>
                                 </div>
@@ -390,12 +398,20 @@ const addBrackets = (str: string): string => {
                                     <div class="d-flex flex-column flex-md-row">
                                         <Captcha v-if="showCaptcha" v-model="captchaToken" />
                                         <div :class="['d-none', 'd-md-block', showCaptcha ? 'ms-3' : '']">
-                                            <button class="btn btn-outline-primary" :disabled="!canChangeEmail">
+                                            <button
+                                                type="submit"
+                                                class="btn btn-outline-primary"
+                                                :disabled="!canChangeEmail"
+                                            >
                                                 <T>user.account.changeEmail.action</T>
                                             </button>
                                         </div>
                                         <div class="d-block-force d-md-none mt-3">
-                                            <button class="btn btn-outline-primary w-100" :disabled="!canChangeEmail">
+                                            <button
+                                                type="submit"
+                                                class="btn btn-outline-primary w-100"
+                                                :disabled="!canChangeEmail"
+                                            >
                                                 <T>user.account.changeEmail.action</T>
                                             </button>
                                         </div>
@@ -416,7 +432,7 @@ const addBrackets = (str: string): string => {
                                         pattern="[0-9]{6}"
                                         autocomplete="one-time-code"
                                     >
-                                    <button class="btn btn-outline-primary">
+                                    <button type="submit" class="btn btn-outline-primary">
                                         <Icon v="key" />
                                         <T>user.code.action</T>
                                     </button>

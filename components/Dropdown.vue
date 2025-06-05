@@ -24,8 +24,9 @@ const documentClicked = () => {
 <template>
     <div class="dropdown">
         <button
+            type="button"
             :class="['btn dropdown-toggle', btnClass, shown ? 'show active' : '']"
-            @click.stop="shown = !shown"
+            @click="shown = !shown"
         >
             <slot name="toggle">
                 Dropdown

@@ -41,7 +41,7 @@ const save = async () => {
 </script>
 
 <template>
-    <form v-if="$isGranted('*')">
+    <form v-if="$isGranted('*')" @submit.prevent="save">
         <ListInput v-slot="s" v-model="roleItems" :prototype="{ locale: config.locale, area: '*' }">
             <select v-model="s.val.locale" class="form-control">
                 <option v-for="locale in allLocales" :key="locale" :value="locale">
@@ -54,7 +54,7 @@ const save = async () => {
                 </option>
             </select>
         </ListInput>
-        <button class="btn btn-outline-primary" @click.prevent="save">
+        <button type="submit" class="btn btn-outline-primary">
             Save
         </button>
     </form>

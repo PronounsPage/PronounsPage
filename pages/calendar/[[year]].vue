@@ -58,11 +58,19 @@ const labels = ref(route.query.labels === 'true');
                     <T>domain</T>/{{ config.calendar.route }}
                 </nuxt-link>
                 <span v-else class="btn-group">
-                    <button :class="['btn', labels ? 'btn-outline-primary' : 'btn-primary']" @click="labels = false">
+                    <button
+                        type="button"
+                        :class="['btn', labels ? 'btn-outline-primary' : 'btn-primary']"
+                        @click="labels = false"
+                    >
                         <Icon v="table" />
                         <T>calendar.view.grid</T>
                     </button>
-                    <button :class="['btn', labels ? 'btn-primary' : 'btn-outline-primary']" @click="labels = true">
+                    <button
+                        type="button"
+                        :class="['btn', labels ? 'btn-primary' : 'btn-outline-primary']"
+                        @click="labels = true"
+                    >
                         <Icon v="list" />
                         <T>calendar.view.list</T>
                     </button>

@@ -24,7 +24,7 @@
                             <Icon v="link" />
                             <T>calendar.link</T>
                         </nuxt-link>
-                        <button class="btn btn-sm py-0" @clik="store.selectedDay = null">
+                        <button type="button" class="btn btn-sm py-0" @click="store.selectedDay = null">
                             <Icon v="times" />
                         </button>
                     </span>

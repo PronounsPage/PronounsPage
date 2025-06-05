@@ -18,23 +18,23 @@
                     <textarea v-else v-model="editedValue" class="form-control" rows="5"></textarea>
                 </div>
                 <div v-if="choice" class="modal-footer">
-                    <button class="btn btn-outline-dark" @click="cancel">
+                    <button type="button" class="btn btn-outline-dark" @click="cancel">
                         {{ $t('confirm.no') }}
                     </button>
-                    <button :class="`btn btn-${colour}`" @click="confirm">
+                    <button type="button" :class="`btn btn-${colour}`" @click="confirm">
                         {{ $t('confirm.yes') }}
                     </button>
                 </div>
                 <div v-else-if="value !== undefined" class="modal-footer">
-                    <button class="btn btn-outline-dark" @click="cancel">
+                    <button type="button" class="btn btn-outline-dark" @click="cancel">
                         {{ $t('confirm.dismiss') }}
                     </button>
-                    <button :class="`btn btn-${colour}`" @click="confirm">
+                    <button type="button" :class="`btn btn-${colour}`" @click="confirm">
                         {{ $t('confirm.save') }}
                     </button>
                 </div>
                 <div v-else class="modal-footer">
-                    <button :class="`btn btn-${colour}`" @click="confirm">
+                    <button type="button" :class="`btn btn-${colour}`" @click="confirm">
                         {{ $t('confirm.ok') }}
                     </button>
                 </div>

@@ -28,7 +28,12 @@
                         <T>report.hoarding</T>
                     </p>
                 </div>
-                <button class="btn btn-danger d-block-force w-100 mt-2" :disabled="saving || !reportComment" @click="report">
+                <button
+                    type="button"
+                    class="btn btn-danger d-block-force w-100 mt-2"
+                    :disabled="saving || !reportComment"
+                    @click="report"
+                >
                     <Icon v="spider" />
                     <T>report.action</T>
                 </button>
@@ -96,10 +101,19 @@
                                         </ul>
                                     </td>
                                     <td>
-                                        <button class="btn btn-outline-primary btn-sm" @click="copyProposal(proposal)">
+                                        <button
+                                            type="button"
+                                            class="btn btn-outline-primary btn-sm"
+                                            @click="copyProposal(proposal)"
+                                        >
                                             Copy
                                         </button>
-                                        <button v-if="canApplyBan" class="btn btn-outline-danger btn-sm" @click="applyBan(proposal.id)">
+                                        <button
+                                            v-if="canApplyBan"
+                                            type="button"
+                                            class="btn btn-outline-danger btn-sm"
+                                            @click="applyBan(proposal.id)"
+                                        >
                                             Apply ban
                                         </button>
                                     </td>
@@ -111,7 +125,12 @@
                         <Icon v="check-circle" /> Ban (proposals) were cancelled / account was unbanned.
                     </p>
                     <p v-else>
-                        <button v-if="isBanned || banProposals.length > 0" class="btn btn-success btn-sm" @click="applyBan(0)">
+                        <button
+                            v-if="isBanned || banProposals.length > 0"
+                            type="button"
+                            class="btn btn-success btn-sm"
+                            @click="applyBan(0)"
+                        >
                             Unban / cancel proposals
                         </button>
                     </p>
@@ -130,7 +149,12 @@
                         </div>
                     </div>
                 </div>
-                <button class="btn btn-danger d-block-force w-100 mt-2" :disabled="user.bannedReason === '' || saving" @click="ban">
+                <button
+                    type="button"
+                    class="btn btn-danger d-block-force w-100 mt-2"
+                    :disabled="user.bannedReason === '' || saving"
+                    @click="ban"
+                >
                     <Icon v="ban" />
                     <T>ban.action</T>
                 </button>
@@ -171,7 +195,12 @@
                     </tbody>
                 </table>
                 <textarea v-model="message" class="form-control" rows="5" :disabled="saving" required></textarea>
-                <button class="btn btn-danger d-block-force w-100 mt-2" :disabled="saving" @click="sendMessage">
+                <button
+                    type="button"
+                    class="btn btn-danger d-block-force w-100 mt-2"
+                    :disabled="saving"
+                    @click="sendMessage"
+                >
                     <Icon v="comment-exclamation" />
                     Send
                 </button>
@@ -196,7 +225,12 @@
                     Content warning
                 </h5>
                 <ListInput v-model="sensitive" :maxlength="64" :maxitems="16" />
-                <button class="btn btn-danger d-block-force w-100 mt-2" :disabled="saving" @click="saveSensitive">
+                <button
+                    type="button"
+                    class="btn btn-danger d-block-force w-100 mt-2"
+                    :disabled="saving"
+                    @click="saveSensitive"
+                >
                     <Icon v="engine-warning" />
                     Overwrite CWs and notify user
                 </button>
@@ -205,6 +239,7 @@
         <ModerationRules v-if="$isGranted('users') || $isGranted('community')" type="rulesUsers" class="mt-4" />
         <div v-if="moderationQueueCaret === user.username" class="btn-group w-100">
             <button
+                type="button"
                 class="btn btn-outline-primary"
                 :disabled="moderationQueueIndex === 0"
                 @click="queuePrevious"
@@ -213,6 +248,7 @@
                 Previous profile in the queue
             </button>
             <button
+                type="button"
                 class="btn btn-primary"
                 :disabled="moderationQueueIndex === moderationQueue.length - 1"
                 @click="queueNext"
