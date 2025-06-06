@@ -441,7 +441,6 @@ export class Pronoun {
             options.add(nameOption);
         }
 
-
         return [...options];
     }
 
