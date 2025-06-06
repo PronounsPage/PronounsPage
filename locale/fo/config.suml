@@ -55,9 +55,8 @@ pronouns:
         examples: ['hann&hon', 'hann&tey', 'hon&tey']
     null:
         routes: ['sleppa-undan', 'eingin-fornøvn', 'null', 'fornavnleys']
-        # morphemes:
-        #     pronoun_subject: '#'
-        #     pronoun_nominative: '#'
+        morphemes:
+            pronoun_nominative: '#'
         #     pronoun_genitive: '#''sa'
         #     pronoun_accusative: '#'
         #     pronoun_dative: '#'
@@ -65,7 +64,7 @@ pronouns:
         #     adjective_ao: 'ø'
         #     adjective_ur_t: ''
         #     adjective_ur_urt: 'ur'
-        # examples: [':Mikkjal', ':Sigga']
+        examples: [':Mikkjal', ':Sigga']
         ideas:
             -
                 header: 'Brúka nøvn ella forbókstavir ístaðin fyri fornøvn'
@@ -235,7 +234,7 @@ links:
     enabled: true
     split: false
     route: 'leinkir'
-    blogRoute: 'blog'
+    blogRoute: 'bloggur'
     links:
         -
             icon: 'globe-europe'
@@ -248,12 +247,12 @@ links:
             headline: 'LGBT+ Føroyar'
             extra: '– felagsskapur sum stríðist fyri manglandi rættindi hjá LGBT''arar.'
         -
-            icon: 'family'
+            icon: 'house-heart'
             url: 'https://www.foreldurattvorkyndum.fo/'
             headline: 'Foreldur og avvarðandi at tvørkyndum'
             extra: >
                 – bólkur til foreldur og avvarðandi at tvørkyndum.
-                Vit hava tikið íblástur frá nøkur av orðini tey hava smíða saman í teirra faldara um tvørkynd.
+                Vit hava fyngi íblástur frá nøkur av orðini tey hava smíða saman í teirra faldara um tvørkynd.
     academic: {}
     mediaGuests: []
     mediaMentions: []
