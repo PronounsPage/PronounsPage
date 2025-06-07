@@ -320,6 +320,9 @@ profile:
                 - 'kona'
                 # - 'unnusti'
                 - 'elskaði'
+        -
+            header: ~
+            values: []
     flags:
         defaultPronoun: 'tey'
 
