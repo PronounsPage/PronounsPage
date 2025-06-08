@@ -692,7 +692,7 @@ people: ~
 english:
     header: 'English'
     headerLong: 'An overview in English'
-    headerLonger: 'An overview of Faroese nonbinary pronouns'
+    headerLonger: 'An overview of Faroese non-binary pronouns'
     description: 'If you don''t speak Faroese, yet still are interested in how this language tries to cope with the omnipresent binaries, we''ve prepared a short overview of those ideas in English.'
     intro:
         - >
