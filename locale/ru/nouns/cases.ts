@@ -1,9 +1,8 @@
 export default {
-    M: 'kto? co?',
-    D: 'kogo? czego?',
-    C: 'komu? czemu?',
-    B: 'kogo? co?',
-    N: 'z kim? z czym?',
-    Msc: 'o kim? o czym?',
-    W: 'o!',
+    И: 'кто? что?',
+    Р: 'кого? чего?',
+    Д: 'кому? чему?',
+    В: 'кого? что?',
+    Т: 'кем? чем?',
+    П: '(о) ком? (о) чём?',
 };
