@@ -282,7 +282,7 @@ faq:
 
 links:
     enabled: true
-    split: false
+    split: true
     route: 'leinkir'
     blogRoute: 'bloggur'
     links:
