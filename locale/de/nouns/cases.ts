@@ -1,6 +1,6 @@
 export default {
-    N: 'wer?',
+    N: 'wer? was?',
     G: 'wessen?',
     D: 'wem?',
-    A: 'wen?',
+    A: 'wen? was?',
 };
