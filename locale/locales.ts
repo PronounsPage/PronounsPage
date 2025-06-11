@@ -65,6 +65,7 @@ export default [
     new LocaleDescription('fr', 'fre', 'Français',    'French',            'https://pronoms.fr',        true, 'ç', 'romance'),
     new LocaleDescription('gl', 'glc', 'Galego',      'Galician',          'https://gl.pronouns.page',  false, 'ñ', 'romance'), // symbol duplicate with spanish
     new LocaleDescription('he', 'heb', 'עברית',       'Hebrew',            'https://he.pronouns.page',  false, 'ע', 'semitic'), // // not entirely sure about the languange family
+    new LocaleDescription('hu', 'hun', 'Magyar',      'Hungarian',         'https://hu.pronouns.page',  false, 'ő', 'uralic'),
     new LocaleDescription('it', 'ita', 'Italiano',    'Italian',           'https://it.pronouns.page',  false, 'à', 'romance'),
     new LocaleDescription('lad','lno', 'Ladino',      'Ladin',             'https://lad.pronouns.page', true, 'ny', 'romance', 'Djudezmo'),
     new LocaleDescription('hbs','hbs', 'Naški',       'BCMS',              'https://hbs.pronouns.page', false, 'ć', 'slavic',  'BCMS'), // Bosanski-Hrvatski-Crnogorski-Српски
