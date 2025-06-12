@@ -163,7 +163,33 @@ community:
     route: 'orð'
 
 inclusive:
-    enabled: false
+    enabled: true
+    categories:
+        -
+            key: 'non-heteronormativity'
+            text: 'non-heteronormativity'
+        -
+            key: 'transgender'
+            text: 'transgender'
+        -
+            key: 'intersex'
+            text: 'intersex'
+        -
+            key: 'feminism'
+            text: 'feminism'
+        -
+            key: 'disability and neurodiversity'
+            text: 'disability and neurodiversity'
+        -
+            key: 'race and nationality'
+            text: 'race and nationality'
+        -
+            key: 'poverty'
+            text: 'poverty'
+        -
+            key: 'mental health'
+            text: 'mental health'
+    route: 'inclusive'
 
 terminology:
     enabled: true
