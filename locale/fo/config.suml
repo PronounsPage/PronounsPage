@@ -316,7 +316,7 @@ contact:
     route: 'samband'
     team:
         enabled: true
-        route: 'liðið'
+        route: 'toymið'
 
 workshops:
     enabled: false
