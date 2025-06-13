@@ -25,7 +25,7 @@ export class EmptyLineNode {
 }
 
 export class CommentNode {
-    constructor(public comment: string) {}
+    constructor(public comment: string) { }
 
     toString(indent: number = 0) {
         return `${' '.repeat(4 * indent)}#${this.comment}\n`;
@@ -34,8 +34,12 @@ export class CommentNode {
 
 export type Node = DictNode | ListNode | InlineNode | VerbatimStringNode | FoldedStringNode;
 
+export function initFormatting(formatting: FormattingNode[], indent: number) {
+    return `${formatting.map((node) => node.toString(indent)).join('')}${' '.repeat(4 * indent)}`;
+}
+
 export class DictNode {
-    constructor(public items: DictEntry[], public formatting: FormattingNode[]) {}
+    constructor(public items: DictEntry[], public formatting: FormattingNode[]) { }
 
     get separator() {
         return '\n';
@@ -47,15 +51,17 @@ export class DictNode {
 }
 
 export class DictEntry {
-    constructor(public key: string, public value: Node, public formatting: FormattingNode[]) {}
+    constructor(public key: string, public value: Node, public formatting: FormattingNode[]) { }
 
     toString(indent: number = 0): string {
-        return `${this.formatting.map((node) => node.toString(indent)).join('')}${' '.repeat(4 * indent)}${this.key}:${this.value.separator}${this.value.toString(indent + 1)}`;
+        return `${initFormatting(this.formatting, indent)
+        }${this.key}:${this.value.separator
+        }${this.value.toString(indent + 1)}`;
     }
 }
 
 export class ListNode {
-    constructor(public items: ListItem[], public formatting: FormattingNode[]) {}
+    constructor(public items: ListItem[], public formatting: FormattingNode[]) { }
 
     get separator() {
         return '\n';
@@ -67,10 +73,10 @@ export class ListNode {
 }
 
 export class ListItem {
-    constructor(public value: Node, public formatting: FormattingNode[]) {}
+    constructor(public value: Node, public formatting: FormattingNode[]) { }
 
     toString(indent: number = 0): string {
-        return `${this.formatting.map((node) => node.toString(indent)).join('')}${' '.repeat(4 * indent)}-${this.value.separator}${this.value.toString(indent + 1)}`;
+        return `${initFormatting(this.formatting, indent)}-${this.value.separator}${this.value.toString(indent + 1)}`;
     }
 }
 
@@ -81,7 +87,7 @@ export class SingleLineScalarNode {
         public value: null | boolean | number | string | Date,
         public formatting: FormattingNode[],
         public comment: string | undefined,
-    ) {}
+    ) { }
 
     get separator() {
         return ' ';
@@ -103,7 +109,7 @@ export class SingleLineScalarNode {
 }
 
 export class InlineListNode {
-    constructor(public items: Node[]) {}
+    constructor(public items: Node[]) { }
 
     get separator() {
         return ' ';
@@ -115,7 +121,7 @@ export class InlineListNode {
 }
 
 export class InlineDictNode {
-    constructor(public items: Map<string, Node>) {}
+    constructor(public items: Map<string, Node>) { }
 
     get separator() {
         return ' ';
@@ -131,7 +137,7 @@ export class InlineDictNode {
 }
 
 export class VerbatimStringNode {
-    constructor(public lines: string[]) {}
+    constructor(public lines: string[]) { }
 
     get separator() {
         return ' ';
@@ -149,7 +155,7 @@ export class VerbatimStringNode {
 }
 
 export class FoldedStringNode {
-    constructor(public lines: string[]) {}
+    constructor(public lines: string[]) { }
 
     get separator() {
         return ' ';
@@ -188,7 +194,9 @@ const regexIntHex = new RegExp(`^([+-])?0x([0-9A-Ea-e]+)${regexPartComment.sourc
 const regexInf = new RegExp(`^([+-])?inf${regexPartComment.source}`);
 const regexFloat = new RegExp(`^([+-]?[0-9]*\\.[0-9]*([Ee][+-][0-9]+)?)${regexPartComment.source}`);
 const regexBool = new RegExp(`^(true|false)?${regexPartComment.source}`);
-const regexDatetime = new RegExp(`^(${regexPartDate}|${regexPartTime}|${regexPartDate} ${regexPartTime}|(?:@\\d+))${regexPartComment.source}`);
+const regexDatetime = new RegExp(
+    `^(${regexPartDate}|${regexPartTime}|${regexPartDate} ${regexPartTime}|(?:@\\d+))${regexPartComment.source}`,
+);
 const regexStringInline = new RegExp(`^'((?:[^']|'')*)'${regexPartComment.source}`);
 const regexStringBlock = new RegExp(`^([>|])${regexPartComment.source}`);
 const regexDict = new RegExp(`^${regexPartDictKey}( .*?|)$`);
@@ -334,7 +342,11 @@ class Parser {
         }
         match = value.match(regexStringInline);
         if (match) {
-            return new SingleLineScalarNode(match[1].replaceAll('\'\'', '\''), formatting, match.groups?.comment?.trim());
+            return new SingleLineScalarNode(
+                match[1].replaceAll('\'\'', '\''),
+                formatting,
+                match.groups?.comment?.trim(),
+            );
         }
         match = value.match(regexListInline);
         if (match) {
