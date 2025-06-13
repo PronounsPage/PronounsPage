@@ -21,7 +21,7 @@ importers:
         specifier: ^1.1.5
         version: 1.1.5(vue@3.5.16(typescript@5.8.3))
       '@fortawesome/fontawesome-pro':
-        specifier: git+ssh://git@gitlab.com:Avris/FontAwesomePro.git
+        specifier: https://gitlab.com/Avris/FontAwesomePro
         version: git+https://git@gitlab.com:Avris/FontAwesomePro.git#f00db606f659dca78b143b7bcab5671b2cb459a8
       '@sentry/browser':
         specifier: ^7.109.0
