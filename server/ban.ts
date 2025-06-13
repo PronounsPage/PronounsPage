@@ -13,10 +13,8 @@ const removeBanArchive = async (db: Database, type: string, value: string): Prom
 };
 
 const normaliseEmail = (email: string): string => {
-    let [username, domain] = email.split('@');
-    username = username.replace(/\.+/g, '');
-    username = username.replace(/\+.*/, '');
-    return `${username}@${domain}`.toLowerCase();
+    const [username, domain] = email.split('@');
+    return `${username.replace(/\.+/g, '').replace(/\+.*/, '')}@${domain}`.toLowerCase();
 };
 
 export const archiveBan = async (db: Database, user: Pick<UserRow, 'id'>) => {

@@ -1,3 +1,4 @@
+/* eslint-disable @stylistic/max-len, camelcase */
 import './setup.ts';
 
 import SQL from 'sql-template-strings';
@@ -141,7 +142,7 @@ async function calculate() {
     const db = await dbConnection();
     const translator = await loadTranslator('_');
 
-    const sent = {};
+    const sent: Record<string, unknown[]> = {};
     for (const { subscription_id, campaign } of await db.all(SQL`SELECT * FROM subscription_messages`)) {
         if (sent[subscription_id] === undefined) {
             sent[subscription_id] = [];
@@ -155,7 +156,7 @@ async function calculate() {
         const campaign = CAMPAIGNS.filter((n) => {
             return n.type === type &&
                 now >= n.sendAt &&
-                decodeTime(id) <= n.sendAt && // don't send to people who signed up after send date
+                decodeTime(id) <= n.sendAt.getTime() && // don't send to people who signed up after send date
                 (n.locales === undefined || n.locales.includes(locale)) &&
                 !(sent[id] || []).includes(n.name)
             ;

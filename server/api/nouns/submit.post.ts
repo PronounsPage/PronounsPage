@@ -24,7 +24,10 @@ export default defineEventHandler(async (event) => {
 
     const id = ulid();
     await db.get(SQL`
-        INSERT INTO nouns (id, masc, fem, neutr, nb, mascPl, femPl, neutrPl, nbPl, categories, sources, approved, base_id, locale, author_id)
+        INSERT INTO nouns (
+            id, masc, fem, neutr, nb, mascPl, femPl, neutrPl, nbPl,
+            categories, sources, approved, base_id, locale, author_id
+        )
         VALUES (
             ${id},
             ${body.masc.join('|')}, ${body.fem.join('|')}, ${body.neutr.join('|')}, ${body.nb.join('|')},

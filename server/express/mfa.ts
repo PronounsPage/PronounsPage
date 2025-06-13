@@ -27,7 +27,9 @@ export type UserMfa<T> = T & {
     authenticated?: boolean;
 };
 
-export const addMfaInfo = async <T extends Pick<UserRow, 'id'>>(db: Database, user: T, guard = false): Promise<UserMfa<T>> => {
+export const addMfaInfo = async <T extends Pick<UserRow, 'id'>>(
+    db: Database, user: T, guard = false,
+): Promise<UserMfa<T>> => {
     const auths = await findAuthenticatorsByUser(db, user, 'mfa_secret');
     const userMfa: UserMfa<T> = {
         ...user,
@@ -87,7 +89,7 @@ router.post('/mfa/init', handleErrorAsync(async (req, res) => {
     for (let i = 0; i < 5; i++) {
         const code = speakeasy.generateSecretASCII(24);
         recoveryCodes.push(code);
-        await saveAuthenticator(req.db, 'mfa_recovery', req.user, code);
+        await saveAuthenticator(req.db, 'mfa_recovery', req.user, code as never);
     }
 
     const token = await issueAuthentication(req.db, getLocale(getH3Event(req)), req.user);
@@ -109,7 +111,14 @@ router.post('/mfa/validate', handleErrorAsync(async (req, res) => {
             if (authenticator.payload === req.body.code.trim()) {
                 await disableMfa(req.db, req.rawUser);
 
-                const token = await issueAuthentication(req.db, locale, req.rawUser, true, false, { mfa: false, mfaRequired: false });
+                const token = await issueAuthentication(
+                    req.db,
+                    locale,
+                    req.rawUser,
+                    true,
+                    false,
+                    { mfa: false, mfaRequired: false },
+                );
 
                 await auditLog(req, 'auth/mfa_recovery_successful');
                 return res.cookie('token', token, longtimeCookieSetting).json({ token });
@@ -129,7 +138,7 @@ router.post('/mfa/validate', handleErrorAsync(async (req, res) => {
     }
 
     let tokenValidates = speakeasy.totp.verify({
-        secret: authenticator.payload,
+        secret: authenticator.payload as string,
         encoding: 'base32',
         token: normalise(req.body.code),
         window: 6,

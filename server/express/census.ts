@@ -113,16 +113,19 @@ router.post('/census/submit', handleErrorAsync(async (req, res) => {
     const writins = JSON.parse(req.body.writins);
 
     const id = ulid();
-    await req.db.get(SQL`INSERT INTO census (id, locale, edition, answers, writins, suspicious, relevant, troll) VALUES (
-        ${id},
-        ${config.locale},
-        ${config.census.edition},
-        ${req.body.answers},
-        ${req.body.writins},
-        ${await hasFinished(req, config)},
-        ${boolToInt(isRelevant(config, answers))},
-        ${boolToInt(isTroll(config, answers, writins))}
-    )`);
+    await req.db.get(SQL`
+        INSERT INTO census (id, locale, edition, answers, writins, suspicious, relevant, troll)
+        VALUES (
+            ${id},
+            ${config.locale},
+            ${config.census.edition},
+            ${req.body.answers},
+            ${req.body.writins},
+            ${await hasFinished(req, config)},
+            ${boolToInt(isRelevant(config, answers))},
+            ${boolToInt(isTroll(config, answers, writins))}
+        )
+    `);
 
     await req.db.get(SQL`INSERT INTO census_deduplication (locale, edition, userId, fingerprint) VALUES (
         ${config.locale},
@@ -140,7 +143,8 @@ const normaliseCensusGraph = (graph: Record<string, number>): Record<string, num
     const newGraph: Record<string, number> = {};
     Object.entries(graph).forEach(([date, count]) => {
         date = date.substring(5); // remove year
-        if (date.startsWith('02')) { // only accept February (other months might appear because of a timezone bug, dismiss them)
+        // only accept February (other months might appear because of a timezone bug, dismiss them)
+        if (date.startsWith('02')) {
             newGraph[date] = count;
         }
     });
@@ -171,34 +175,34 @@ router.get('/census/count', handleErrorAsync(async (req, res) => {
         all: (await req.db.get<Count>(SQL`
             SELECT COUNT(*) as c FROM census
             WHERE locale = ${config.locale}
-              AND edition = ${config.census.edition}
+                AND edition = ${config.census.edition}
         `))!.c,
         nonbinary: (await req.db.get<Count>(SQL`
             SELECT COUNT(*) as c FROM census
             WHERE locale = ${config.locale}
-              AND edition = ${config.census.edition}
-              AND relevant = 1
+                AND edition = ${config.census.edition}
+                AND relevant = 1
         `))!.c,
         usable: (await req.db.get<Count>(SQL`
             SELECT COUNT(*) as c FROM census
             WHERE locale = ${config.locale}
-              AND edition = ${config.census.edition}
-              AND relevant = 1
-              AND troll = 0
+                AND edition = ${config.census.edition}
+                AND relevant = 1
+                AND troll = 0
         `))!.c,
         awaiting: (await req.db.get<Count>(SQL`
             SELECT COUNT(*) as c FROM census
             WHERE locale = ${config.locale}
-              AND edition = ${config.census.edition}
-              AND troll IS NULL
+                AND edition = ${config.census.edition}
+                AND troll IS NULL
         `))!.c,
         graphs: Object.fromEntries(Object.entries(groupBy(
             await req.db.all<Pick<CensusRow, 'edition' | 'id'>>(SQL`
                         SELECT edition, id
                         FROM census
                         WHERE locale = ${config.locale}
-                              AND relevant = 1
-                              AND troll = 0
+                                AND relevant = 1
+                                AND troll = 0
                     `),
             (r) => r.edition,
         )).map(([edition, rows]) => {
@@ -231,14 +235,15 @@ router.get('/census/export', handleErrorAsync(async (req, res) => {
     const config = await loadConfig(locale);
 
     const report = [];
-    for (const { answers: answersRaw, writins: writinsRaw } of await req.db.all<Pick<CensusRow, 'answers' | 'writins'>>(SQL`
+    for (const { answers: answersRaw, writins: writinsRaw } of await req.db
+        .all<Pick<CensusRow, 'answers' | 'writins'>>(SQL`
         SELECT answers, writins FROM census
         WHERE locale = ${config.locale}
-          AND edition = ${config.census.edition}
-          AND suspicious = 0
-          AND troll = 0
-          AND relevant = 1
-    `)) {
+            AND edition = ${config.census.edition}
+            AND suspicious = 0
+            AND troll = 0
+            AND relevant = 1
+        `)) {
         const answers = JSON.parse(answersRaw) as Record<string, string>;
         const writins = JSON.parse(writinsRaw);
 

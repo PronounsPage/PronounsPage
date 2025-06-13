@@ -1,11 +1,15 @@
 import './setup.ts';
 
+import SQL from 'sql-template-strings';
+
 import dbConnection from './db.ts';
 
 (async () => {
     const db = await dbConnection();
-    const terms = {};
-    for (const term of await db.all('SELECT id, key, locale, flags, images FROM terms WHERE approved = 1 AND deleted = 0 AND key IS NOT NULL')) {
+    const terms: Record<string, Record<string, Record<string, string>>> = {};
+    for (const term of await db.all(SQL`
+        SELECT id, key, locale, flags, images FROM terms WHERE approved = 1 AND deleted = 0 AND key IS NOT NULL
+    `)) {
         if (terms[term.locale] === undefined) {
             terms[term.locale] = {};
         }
@@ -26,7 +30,10 @@ import dbConnection from './db.ts';
             if (terms.pl[term.key] === undefined) {
                 continue;
             }
-            const sql = `UPDATE terms SET flags = '${terms.pl[term.key].flags.replace(/'/g, '\'\'')}', images = '${terms.pl[term.key].images}' WHERE id = '${term.id}';`;
+            const sql = SQL`
+            UPDATE terms
+            SET flags = '${terms.pl[term.key].flags}', images = '${terms.pl[term.key].images}'
+            WHERE id = '${term.id}';`;
             console.log(sql);
             await db.get(sql);
         }

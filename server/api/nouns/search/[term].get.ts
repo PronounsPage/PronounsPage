@@ -17,7 +17,16 @@ export default defineEventHandler(async (event) => {
         WHERE n.locale = ${locale}
         AND n.approved >= ${isGranted('nouns') ? 0 : 1}
         AND n.deleted = 0
-        AND (n.masc like ${term} OR n.fem like ${term} OR n.neutr like ${term} OR n.nb like ${term} OR n.mascPl like ${term} OR n.femPl like ${term} OR n.neutrPl like ${term} OR n.nbPl like ${term})
+        AND (
+            n.masc like ${term} OR
+            n.fem like ${term} OR
+            n.neutr like ${term} OR
+            n.nb like ${term} OR
+            n.mascPl like ${term} OR
+            n.femPl like ${term} OR
+            n.neutrPl like ${term} OR
+            n.nbPl like ${term}
+        )
         ORDER BY n.approved, n.masc
     `));
 });

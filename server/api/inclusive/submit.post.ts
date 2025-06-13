@@ -24,8 +24,10 @@ export default defineEventHandler(async (event) => {
 
     const id = ulid();
     await db.get(SQL`
-        INSERT INTO inclusive (id, insteadOf, say, because, approved, base_id, locale, author_id, categories, links, clarification)
-        VALUES (
+        INSERT INTO inclusive (
+            id, insteadOf, say, because, approved, base_id,
+            locale, author_id, categories, links, clarification
+        ) VALUES (
             ${id},
             ${body.insteadOf.join('|')}, ${body.say.join('|')}, ${body.because},
             0, ${body.base}, ${locale}, ${user.id},
