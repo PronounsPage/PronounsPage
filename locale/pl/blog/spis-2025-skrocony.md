@@ -205,7 +205,7 @@ deklaruje, że jest to imię niewskazujące na płeć;
 {json=spis-2025/general/stats.json=names.wybrał_m nacechowane binarnie imię niezwiązane z tym nadanym mi przez rodziców}% – że
 jest to imię nacechowane binarnie, a
 {json=spis-2025/general/stats.json=names.wybrał_m na imię rzeczownik, który tradycyjnie nie był używany jako imię}% – że
-jest to rzeczywnik nieużywany tradycyjnie jako imię
+jest to rzeczownik nieużywany tradycyjnie jako imię
 
 Pozostałe 4,4% nie zaznaczyło żadnej z odpowiedzi, a jedynie dopisało własną – najczęściej, że używa kilku imion,
 posługuje się nazwiskiem albo, że jeszcze nie jest pewnie jakiego imienia chce używać.
