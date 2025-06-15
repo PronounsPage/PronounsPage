@@ -205,10 +205,8 @@ deploy test/purple:
 
 include:
     - template: Jobs/Dependency-Scanning.gitlab-ci.yml
-    - template: Jobs/SAST.gitlab-ci.yml
 
 variables:
     AST_ENABLE_MR_PIPELINES: 'true'
 
-#
 # Pending resolution of: https://gitlab.com/PronounsPage/PronounsPage/-/merge_requests/453#note_1911466136
