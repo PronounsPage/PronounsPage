@@ -37,14 +37,10 @@ check:
                 apt-get install build-essential libcairo2-dev libpango1.0-dev libjpeg-dev libgif-dev librsvg2-dev -y
             fi
     script:
-        - start_section "Install Dependencies"
+        - start_section "Install Dependencies & Setup Environment"
         - echo "https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com" > ~/.git-credentials
         - git config --global credential.helper store
         - corepack enable pnpm
-        - pnpm install || record_failure
-        - end_section
-
-        - start_section "Setup environment"
         - make install || record_failure
         - end_section
 
@@ -53,8 +49,7 @@ check:
         - end_section
 
         - start_section "Unit Tests"
-        - >
-            pnpm vitest --reporter=default --reporter=junit --outputFile=junit.xml --coverage || record_failure
+        - pnpm vitest --reporter=default --reporter=junit --outputFile=junit.xml --coverage || record_failure
         - end_section
 
         - start_section "Check linting rules"
