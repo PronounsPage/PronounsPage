@@ -28,7 +28,7 @@ const fetchEvents = async (): Promise<MiastamaszerujaceEvent[]> => {
         // manual fixes for irregular HTML
         .replace(new RegExp('ref=newsfeed</a><br /><b>', 'g'), '</a></p><p><b>')
         .replace(new RegExp('<span style="font-weight: 400;">(.*?)</span>', 'g'), '$1'));
-    const eventNodes = dom.window.document.querySelectorAll('[data-id="d4c3075"] p');
+    const eventNodes = dom.window.document.querySelectorAll('[data-id="d4c3075"] p, [data-id="9cc25f4"] p');
     for (const p of eventNodes) {
         if (p.textContent!.includes('Daty kolejnych') ||
             p.textContent!.includes('Marsz organizowany przez grupę współpracującą') ||
