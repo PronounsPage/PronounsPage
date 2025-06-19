@@ -41,8 +41,6 @@ import { getLocale, loadConfig, loadTranslator } from '~/server/data.ts';
 import { getUrlForLocale } from '~/src/domain.ts';
 import type { Translator } from '~/src/translator.ts';
 
-type GeneralObject = { [k: string]: string };
-
 export interface UserRow {
     id: string;
     username: string;
@@ -72,7 +70,7 @@ export interface AuthenticatorRow {
 }
 
 interface Authenticator extends Omit<AuthenticatorRow, 'payload'> {
-    payload: string | GeneralObject;
+    payload: string | Record<string, string>;
 }
 
 export const normalise = (s: string): string => s.trim().toLowerCase();
@@ -97,10 +95,11 @@ export const saveAuthenticator = async (
     db: Database,
     type: string,
     user: Pick<UserRow, 'id' | 'username'> & Partial<Pick<UserRow, 'socialLookup'>>,
-    payload: GeneralObject,
+    payload: Record<string, string> | string,
     validForMinutes: number | null = null,
 ) => {
-    if (!user && await lookupBanArchive(db, type, payload)) {
+    const recordPayload = payload as Record<string, string>;
+    if (!user && await lookupBanArchive(db, type, recordPayload)) {
         throw new Error('banned');
     }
     const id = ulid();
@@ -120,12 +119,12 @@ export const saveAuthenticator = async (
     }
     await auditLog({ user }, 'auth/saved_authenticator', {
         type,
-        payloadId: payload.id || undefined,
-        name: payload.name || undefined,
-        username: payload.username || undefined,
-        email: payload.email || undefined,
-        from: payload.from || undefined,
-        to: payload.to || undefined,
+        payloadId: recordPayload.id || undefined,
+        name: recordPayload.name || undefined,
+        username: recordPayload.username || undefined,
+        email: recordPayload.email || undefined,
+        from: recordPayload.from || undefined,
+        to: recordPayload.to || undefined,
     });
     return id;
 };
@@ -270,6 +269,7 @@ export const issueAuthentication = async (
     guardMfa = false,
     extend: unknown = undefined,
 ) => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     let userAuthentication: any = fetch ? await fetchOrCreateUser(db, user) : user;
 
     if (userAuthentication.mfa === undefined && userAuthentication.id) {
@@ -590,7 +590,7 @@ router.post('/user/validate', handleErrorAsync(async (req, res) => {
         return res.json({ error: 'user.tooManyAttempts' });
     }
 
-    if ((authenticator.payload as GeneralObject).code !== normalise(req.body.code)) {
+    if ((authenticator.payload as Record<string, string>).code !== normalise(req.body.code)) {
         await saveLoginAttempts(
             req.db,
             authenticator.userId!,
@@ -684,7 +684,7 @@ router.post('/user/change-email', handleErrorAsync(async (req, res) => {
         return res.json({ error: 'user.tokenExpired' });
     }
 
-    if ((authenticator.payload as GeneralObject).code !== normalise(req.body.code)) {
+    if ((authenticator.payload as Record<string, string>).code !== normalise(req.body.code)) {
         return res.json({ error: 'user.code.invalid' });
     }
 
@@ -692,14 +692,14 @@ router.post('/user/change-email', handleErrorAsync(async (req, res) => {
 
     await req.db.get(SQL`
         UPDATE users
-        SET email = ${(authenticator.payload as GeneralObject).to}
+        SET email = ${(authenticator.payload as Record<string, string>).to}
         WHERE id = ${req.user.id}
     `);
-    req.user.email = (authenticator.payload as GeneralObject).to!;
+    req.user.email = (authenticator.payload as Record<string, string>).to!;
 
     await auditLog(req, 'auth/changed_email', {
-        from: (authenticator.payload as GeneralObject).from,
-        to: (authenticator.payload as GeneralObject).to,
+        from: (authenticator.payload as Record<string, string>).from,
+        to: (authenticator.payload as Record<string, string>).to,
     });
 
     return res.json({ token: await issueAuthentication(req.db, getLocale(getH3Event(req)), req.user) });
@@ -815,7 +815,13 @@ router.get('/user/social/:provider', handleErrorAsync(async (req, res) => {
         payload.avatarCopy = await copyImage(`images-copy/${req.params.provider}`, payload.avatar);
     }
 
-    await saveAuthenticator(req.db, req.params.provider, dbUser as UserRow, payload as never);
+    await saveAuthenticator(
+        req.db,
+        req.params.provider,
+        dbUser as UserRow,
+        // @ts-expect-error For some reason, the interface is causing issues with the record type
+        payload,
+    );
 
     const buildRedirectUrl = () => {
         if (!req.session.socialRedirect) {
@@ -979,7 +985,7 @@ const saveAuthenticatorSocialLookup = async (
         return;
     }
     for (const field of socialLookup[authenticator.type]) {
-        const identifier = (authenticator.payload as GeneralObject)[field];
+        const identifier = (authenticator.payload as Record<string, string>)[field];
         if (identifier === undefined) {
             continue;
         }

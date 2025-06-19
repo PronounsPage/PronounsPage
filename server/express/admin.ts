@@ -13,11 +13,12 @@ import mailer from '../mailer.ts';
 
 import { profilesSnapshot } from './profile.ts';
 import { loadCurrentUser } from './user.ts';
-import type { UserRow } from './user.ts';
+import type { AuthenticatorRow, UserRow } from './user.ts';
 
 import type { Config } from '~/locale/config.ts';
 import type { StatRow } from '~/server/admin.ts';
 import { getLocale, loadConfig, loadTranslator } from '~/server/data.ts';
+import type { Profile } from '~/src/profile.ts';
 import type { User } from '~/src/user.ts';
 
 interface BanProposalRow {
@@ -38,8 +39,10 @@ interface UserMessageRow {
 const router = Router();
 
 const getAdminList = defineCachedFunction(async (db: Database, locale: string) => {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const admins = await db.all<any>(SQL`
+    const admins = await db.all<Partial<
+        UserRow & Profile & AuthenticatorRow &
+        { avatar?: string; locale: string }
+    >>(SQL`
             SELECT u.username, u.id, u.email, u.avatarSource,
                 p.teamName, p.locale, p.credentials, p.credentialsLevel, p.credentialsName,
                 a.payload
@@ -63,18 +66,19 @@ const getAdminList = defineCachedFunction(async (db: Database, locale: string) =
         yield ['', []];
     });
     for (const admin of admins) {
-        admin.avatar = await avatar(db, admin);
+        admin.avatar = await avatar(db, admin as User);
         delete admin.id;
         delete admin.email;
         delete admin.payload;
         if (admin.credentials) {
-            admin.credentials = admin.credentials.split('|');
+            // This call to unknown is needed to deal with some type issues ensuring that typescript can process it
+            admin.credentials = (admin.credentials as unknown as string).split('|');
         }
 
-        if (adminsGroupped[admin.locale] !== undefined) {
-            adminsGroupped[admin.locale].push(admin);
+        if (adminsGroupped[admin.locale!] !== undefined) {
+            adminsGroupped[admin.locale!].push(admin as User);
         } else {
-            adminsGroupped[''].push(admin);
+            adminsGroupped[''].push(admin as User);
         }
     }
 
@@ -527,17 +531,20 @@ router.get('/admin/timesheets', handleErrorAsync(async (req, res) => {
 
     const timesheetsByUsername: Record<string, string> = {};
     for (
-        let { username, timesheets } of await req.db.all<{ username: string; timesheets: any }>(SQL`
+        // eslint-disable-next-line prefer-const
+        let { username, timesheets } of await req.db.all<
+            { username: string; timesheets: string | Record<string, string> }
+        >(SQL`
             SELECT username, timesheets
             FROM users
             WHERE timesheets IS NOT NULL
         `)
     ) {
-        timesheets = JSON.parse(timesheets);
+        timesheets = JSON.parse(timesheets as string);
         if (!req.isGranted('org')) {
-            delete timesheets.details;
+            delete (timesheets as Record<string, string>).details;
         }
-        timesheetsByUsername[username] = timesheets;
+        timesheetsByUsername[username] = timesheets as string;
     }
 
     return res.json(timesheetsByUsername);
@@ -556,16 +563,17 @@ router.get('/admin/authenticators/:id', handleErrorAsync(async (req, res) => {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
-    const authenticators = (await req.db.all<any>(SQL`
+    const authenticators = (await req.db.all<Partial<AuthenticatorRow>>(SQL`
         SELECT * FROM authenticators
         WHERE userId = ${req.params.id}
         ORDER BY id DESC
     `)).map((auth) => {
         delete auth.userId;
 
-        const payload = JSON.parse(auth.payload);
+        const payload = JSON.parse(auth.payload!);
+        // @ts-expect-error This error really doesn't need to exist as the code handles this correctly
         auth.payload = typeof payload === 'string'
-            ? null
+            ? undefined
             : filterObjectKeys(payload, ['id', 'email', 'name', 'instance', 'username']);
 
         return auth;

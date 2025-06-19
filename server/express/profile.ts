@@ -514,7 +514,11 @@ const fetchCircles = async (
     }));
 };
 
-const isUserBlocked = async (db: Database, user: User, otherUser: Partial<User>): Promise<boolean> => {
+const isUserBlocked = async (
+    db: Database,
+    user: User | undefined | null,
+    otherUser: Partial<User>,
+): Promise<boolean> => {
     if (!user || !otherUser || user.id === otherUser.id) {
         return false;
     }
@@ -535,12 +539,12 @@ const fetchProfilesRoute = async (
     req: Request,
     res: Response,
     locale: string,
-    user: any,
+    user: Partial<Omit<User, 'bannedTerms'>> & { avatar?: string; bannedTerms?: string | string[] },
 ): Promise<Response> => {
     const isSelf = !!req.user && req.user.username === req.params.username;
     const isAdmin = req.isGranted('users') || req.isGranted('community');
     const opts = new ProfileOptions(req.query, req.locales);
-    const isBlocked = await isUserBlocked(req.db, req.user ?? {} as User, user);
+    const isBlocked = await isUserBlocked(req.db, req.user, user as User);
 
     if ((!user || isBlocked || user.bannedReason !== null) && (!isAdmin && !isSelf)) {
         return res.json({
@@ -548,14 +552,14 @@ const fetchProfilesRoute = async (
         });
     }
 
-    user.emailHash = await sha256(user.email);
+    user.emailHash = await sha256(user.email!);
     delete user.email;
-    user.avatar = await avatar(req.db, user);
+    user.avatar = await avatar(req.db, user as User);
 
-    user.bannedTerms = user.bannedTerms ? user.bannedTerms.split(',') : [];
+    user.bannedTerms = user.bannedTerms ? (user.bannedTerms as string).split(',') : [];
 
     const profiles: Record<string, Partial<Profile | ProfileV1>> =
-        await fetchProfiles(req.db, locale, user.username, isSelf, opts);
+        await fetchProfiles(req.db, locale, user.username!, isSelf, opts);
     if (req.query.version !== '2') {
         for (const [locale, profile] of Object.entries(profiles)) {
             profiles[locale] = downgradeToV1(profile as Partial<Profile>);
@@ -575,7 +579,7 @@ const fetchProfilesRoute = async (
 router.get('/profile/get/:username', handleErrorAsync(async (req, res) => {
     const locale = getLocale(getH3Event(req));
 
-    const user = await req.db.get(SQL`
+    const user = await req.db.get<UserRow>(SQL`
         SELECT
             users.id,
             users.username,
@@ -589,7 +593,7 @@ router.get('/profile/get/:username', handleErrorAsync(async (req, res) => {
         WHERE users.usernameNorm = ${normalise(req.params.username)}
     `);
 
-    return await fetchProfilesRoute(req, res, locale, user);
+    return await fetchProfilesRoute(req, res, locale, user as User);
 }));
 
 router.get('/profile/get-id/:id', handleErrorAsync(async (req, res) => {
@@ -609,7 +613,7 @@ router.get('/profile/get-id/:id', handleErrorAsync(async (req, res) => {
         WHERE users.id = ${req.params.id}
     `);
 
-    return await fetchProfilesRoute(req, res, locale, user);
+    return await fetchProfilesRoute(req, res, locale, user as User);
 }));
 
 router.get('/profile/versions/:username', handleErrorAsync(async (req, res) => {

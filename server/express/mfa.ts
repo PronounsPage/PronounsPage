@@ -89,7 +89,7 @@ router.post('/mfa/init', handleErrorAsync(async (req, res) => {
     for (let i = 0; i < 5; i++) {
         const code = speakeasy.generateSecretASCII(24);
         recoveryCodes.push(code);
-        await saveAuthenticator(req.db, 'mfa_recovery', req.user, code as never);
+        await saveAuthenticator(req.db, 'mfa_recovery', req.user, code);
     }
 
     const token = await issueAuthentication(req.db, getLocale(getH3Event(req)), req.user);
