@@ -259,7 +259,7 @@ def analyse(group: str, df: pd.DataFrame, full_df: pd.DataFrame, echo: bool = Fa
         'names': extract_question_single(df, 17),
         'namesAggr': extract_question(df, 17, include_answers=False, include_aggregates=True),
         'namesDeclension': extract_question_single(df, 18),
-        'english': extract_question(df_english, 19, include_aggregates=True),
+        'english': extract_question(df, 19, include_aggregates=True),  # TODO use df_english
         'labelsGender': extract_question(df, 20, include_aggregates=True, remove_underscores=False),
         'labelsAttractionSplit': extract_question_single(df, 21),
         'labelsSexuality': extract_question(df, 22, include_aggregates=True, remove_underscores=False),

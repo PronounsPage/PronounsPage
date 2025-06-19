@@ -270,12 +270,13 @@
         "Tak, z u\u017cyciem ko\u0144c\u00f3wek typowych dla rodzaju postp\u0142ciowego/dukaizm\u00f3w": 0.3
     },
     "english": {
-        "he/him": 43.8,
-        "she/her": 25.5,
-        "they/them/themselves": 42.7,
-        "they/them/themself": 70.6,
-        "it/its": 12.7,
-        "one/one's": 4.1,
+        "nie znam / nie u\u017cywam angielskiego": 1.4,
+        "he/him": 43.3,
+        "she/her": 25.2,
+        "they/them/themselves": 42.1,
+        "they/them/themself": 69.8,
+        "it/its": 12.5,
+        "one/one's": 4.0,
         "ae/aer": 1.2,
         "co/cos": 0.3,
         "e/em/eir": 0.6,
@@ -290,14 +291,14 @@
         "thon/thons": 0.8,
         "ve/ver": 0.7,
         "vi/vir": 1.0,
-        "xe/xem": 5.6,
+        "xe/xem": 5.5,
         "ze/hir": 0.7,
         "ze/zir": 2.5,
         "zhe/zher": 0.3,
-        "nie mam preferencji po angielsku": 4.0,
-        "bez u\u017cycia zaimk\u00f3w (nounself, emojiself, \u2026)": 2.7,
-        "\u0142\u0105cznie: they": 90.0,
-        "\u0142\u0105cznie: neozaimki": 11.6
+        "nie mam preferencji po angielsku": 3.9,
+        "bez u\u017cycia zaimk\u00f3w (nounself, emojiself, \u2026)": 2.8,
+        "\u0142\u0105cznie: they": 88.9,
+        "\u0142\u0105cznie: neozaimki": 11.5
     },
     "labelsGender": {
         "niebinarn_": 63.3,
@@ -662,12 +663,12 @@
                 "bli\u017csze identyfikowanie si\u0119 z dan\u0105 binarn\u0105 p\u0142ci\u0105": -22.5
             },
             "english": {
-                "he/him": -3.7,
-                "she/her": -9.9,
-                "they/them/themselves": 1.8,
-                "they/them/themself": 7.0,
-                "it/its": -4.6,
-                "one/one's": -0.7,
+                "he/him": -4.2,
+                "she/her": -10.2,
+                "they/them/themselves": 1.2,
+                "they/them/themself": 6.2,
+                "it/its": -4.8,
+                "one/one's": -0.8,
                 "ae/aer": -0.8,
                 "co/cos": -0.6,
                 "e/em/eir": -0.5,
@@ -682,12 +683,12 @@
                 "thon/thons": -0.1,
                 "ve/ver": -1.5,
                 "vi/vir": -0.8,
-                "xe/xem": -8.9,
+                "xe/xem": -9.0,
                 "ze/hir": -0.8,
                 "ze/zir": -1.9,
                 "zhe/zher": -0.7,
-                "\u0142\u0105cznie: they": 7.5,
-                "\u0142\u0105cznie: neozaimki": -9.8
+                "\u0142\u0105cznie: they": 6.4,
+                "\u0142\u0105cznie: neozaimki": -9.9
             }
         },
         "spis-2023": {
@@ -834,12 +835,12 @@
                 "\u0142\u0105cznie: wybrane": 7.0
             },
             "english": {
-                "he/him": -1.4,
-                "she/her": -7.2,
-                "they/them/themselves": 2.9,
-                "they/them/themself": 5.9,
-                "it/its": -2.4,
-                "one/one's": -0.8,
+                "he/him": -1.9,
+                "she/her": -7.5,
+                "they/them/themselves": 2.3,
+                "they/them/themself": 5.1,
+                "it/its": -2.6,
+                "one/one's": -0.9,
                 "ae/aer": -0.6,
                 "co/cos": -0.4,
                 "e/em/eir": -0.6,
@@ -854,12 +855,12 @@
                 "thon/thons": -0.4,
                 "ve/ver": -0.7,
                 "vi/vir": -0.7,
-                "xe/xem": -6.1,
+                "xe/xem": -6.2,
                 "ze/hir": -1.1,
                 "ze/zir": -1.1,
                 "zhe/zher": -0.8,
-                "\u0142\u0105cznie: they": 6.8,
-                "\u0142\u0105cznie: neozaimki": -5.8
+                "\u0142\u0105cznie: they": 5.7,
+                "\u0142\u0105cznie: neozaimki": -5.9
             },
             "labelsGender": {
                 "niebinarn_": 4.0,
@@ -1141,12 +1142,12 @@
                 "\u0142\u0105cznie: wybrane": 2.1
             },
             "english": {
-                "he/him": -3.7,
-                "she/her": -6.4,
-                "they/them/themselves": 1.0,
-                "they/them/themself": 1.9,
-                "it/its": -0.3,
-                "one/one's": -0.9,
+                "he/him": -4.2,
+                "she/her": -6.7,
+                "they/them/themselves": 0.4,
+                "they/them/themself": 1.1,
+                "it/its": -0.5,
+                "one/one's": -1.0,
                 "ae/aer": 0.1,
                 "co/cos": 0.0,
                 "e/em/eir": 0.1,
@@ -1161,12 +1162,12 @@
                 "thon/thons": 0.1,
                 "ve/ver": 0.2,
                 "vi/vir": 0.2,
-                "xe/xem": -0.7,
+                "xe/xem": -0.8,
                 "ze/hir": 0.0,
                 "ze/zir": 0.1,
                 "zhe/zher": 0.0,
-                "\u0142\u0105cznie: they": 2.6,
-                "\u0142\u0105cznie: neozaimki": 0.6
+                "\u0142\u0105cznie: they": 1.5,
+                "\u0142\u0105cznie: neozaimki": 0.5
             },
             "labelsGender": {
                 "niebinarn_": 2.8,
