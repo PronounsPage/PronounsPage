@@ -89,13 +89,13 @@ const skip = async () => {
                 </ol>
 
                 <div class="d-flex my-5">
-                    <button class="btn btn-danger flex-grow-1 m-2" @click="decide(true)">
+                    <button type="button" class="btn btn-danger flex-grow-1 m-2" @click="decide(true)">
                         <T>census.moderation.troll</T>
                     </button>
-                    <button class="btn btn-outline-primary flex-grow-1 m-2" @click="skip()">
+                    <button type="button" class="btn btn-outline-primary flex-grow-1 m-2" @click="skip()">
                         <T>census.moderation.skip</T>
                     </button>
-                    <button class="btn btn-success flex-grow-1 m-2" @click="decide(false)">
+                    <button type="button" class="btn btn-success flex-grow-1 m-2" @click="decide(false)">
                         <T>census.moderation.ok</T>
                     </button>
                 </div>

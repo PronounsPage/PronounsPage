@@ -298,26 +298,42 @@ const remove = async (entry: InclusiveEntry): Promise<void> => {
                                     </nuxt-link>
                                 </li>
                                 <li v-if="!s.el.approved">
-                                    <button class="btn btn-concise btn-success btn-sm m-1" @click="approve(s.el)">
+                                    <button
+                                        type="button"
+                                        class="btn btn-concise btn-success btn-sm m-1"
+                                        @click="approve(s.el)"
+                                    >
                                         <Icon v="check" />
                                         <span class="btn-label"><T>crud.approve</T></span>
                                     </button>
                                 </li>
-                                <li v-else @click="hide(s.el)">
-                                    <button class="btn btn-concise btn-outline-secondary btn-sm m-1">
+                                <li v-else>
+                                    <button
+                                        type="button"
+                                        class="btn btn-concise btn-outline-secondary btn-sm m-1"
+                                        @click="hide(s.el)"
+                                    >
                                         <Icon v="times" />
                                         <span class="btn-label"><T>crud.hide</T></span>
                                     </button>
                                 </li>
                                 <li>
-                                    <button class="btn btn-concise btn-outline-danger btn-sm m-1" @click="remove(s.el)">
+                                    <button
+                                        type="button"
+                                        class="btn btn-concise btn-outline-danger btn-sm m-1"
+                                        @click="remove(s.el)"
+                                    >
                                         <Icon v="trash" />
                                         <span class="btn-label"><T>crud.remove</T></span>
                                     </button>
                                 </li>
                             </template>
                             <li>
-                                <button class="btn btn-concise btn-outline-primary btn-sm m-1" @click="edit(s.el)">
+                                <button
+                                    type="button"
+                                    class="btn btn-concise btn-outline-primary btn-sm m-1"
+                                    @click="edit(s.el)"
+                                >
                                     <Icon v="pen" />
                                     <span class="btn-label">
                                         <T v-if="$isGranted('inclusive')">crud.edit</T>

@@ -118,14 +118,24 @@ provide(changeSourceInjectionKey, {
             <template v-if="sourceLibrary !== undefined">
                 <section v-show="config.sources.submit">
                     <SourceSubmitForm v-show="submitShown" ref="form" />
-                    <button v-show="!submitShown" class="btn btn-success w-100" @click="submitShown = true">
+                    <button
+                        v-show="!submitShown"
+                        type="button"
+                        class="btn btn-success w-100"
+                        @click="submitShown = true"
+                    >
                         <Icon v="plus-circle" />
                         <T>sources.submit.header</T>
                     </button>
                 </section>
 
                 <section>
-                    <button v-if="!tocShown" class="btn btn-outline-primary w-100" @click="tocShown = true">
+                    <button
+                        v-if="!tocShown"
+                        type="button"
+                        class="btn btn-outline-primary w-100"
+                        @click="tocShown = true"
+                    >
                         <Icon v="list" />
                         <T>sources.toc</T>
                     </button>

@@ -271,7 +271,12 @@ const startSurvey = () => {
                         </div>
                     </div>
                     <div class="form-group">
-                        <button class="btn btn-primary btn-lg" :disabled="!agreement" @click="startSurvey">
+                        <button
+                            type="button"
+                            class="btn btn-primary btn-lg"
+                            :disabled="!agreement"
+                            @click="startSurvey"
+                        >
                             <T>census.start</T>
                         </button>
                     </div>
@@ -370,18 +375,24 @@ const startSurvey = () => {
             </form>
 
             <div class="btn-group w-100">
-                <button class="btn btn-outline-primary" :disabled="q === 0" @click="q--">
+                <button type="button" class="btn btn-outline-primary" :disabled="q === 0" @click="q--">
                     <Icon v="arrow-alt-left" />
                     <T>census.prev</T>
                 </button>
-                <button class="btn btn-primary" :disabled="!stepValid" @click="q++">
+                <button type="button" class="btn btn-primary" :disabled="!stepValid" @click="q++">
                     <T>census.next</T>
                     <Icon v="arrow-alt-right" />
                 </button>
             </div>
 
             <div v-if="user?.username === 'andrea'" class="mt-4 btn-group w-100">
-                <button v-for="(question, i) in questions" :class="['btn', q === i ? 'btn-primary' : 'btn-outline-primary']" :disabled="q === i" @click="q = i">
+                <button
+                    v-for="(question, i) in questions"
+                    type="button"
+                    :class="['btn', q === i ? 'btn-primary' : 'btn-outline-primary']"
+                    :disabled="q === i"
+                    @click="q = i"
+                >
                     {{ i }}
                 </button>
             </div>

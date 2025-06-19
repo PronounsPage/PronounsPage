@@ -65,6 +65,7 @@ export default [
     new LocaleDescription('fr', 'fre', 'Français',    'French',            'https://pronoms.fr',        true, 'ç', 'romance'),
     new LocaleDescription('gl', 'glc', 'Galego',      'Galician',          'https://gl.pronouns.page',  false, 'ñ', 'romance'), // symbol duplicate with spanish
     new LocaleDescription('he', 'heb', 'עברית',       'Hebrew',            'https://he.pronouns.page',  false, 'ע', 'semitic'), // // not entirely sure about the languange family
+    new LocaleDescription('hu', 'hun', 'Magyar',      'Hungarian',         'https://hu.pronouns.page',  false, 'ő', 'uralic'),
     new LocaleDescription('it', 'ita', 'Italiano',    'Italian',           'https://it.pronouns.page',  false, 'à', 'romance'),
     new LocaleDescription('lad','lno', 'Ladino',      'Ladin',             'https://lad.pronouns.page', true, 'ny', 'romance', 'Djudezmo'),
     new LocaleDescription('hbs','hbs', 'Naški',       'BCMS',              'https://hbs.pronouns.page', false, 'ć', 'slavic',  'BCMS'), // Bosanski-Hrvatski-Crnogorski-Српски
@@ -85,6 +86,6 @@ export default [
     new LocaleDescription('yi', 'ydd', 'ייִדיש',       'Yiddish',           'https://yi.pronouns.page',  false, 'ש', 'germanic'),
     new LocaleDescription('zh', 'mnd', '中文',         'Mandarin Chinese',  'https://zh.pronouns.page',  true, '人', ''),
     new LocaleDescription('tok', null, 'toki pona',   'Toki Pona',         'https://tok.pronouns.page', false, '⊡', 'constructed'),
-    new LocaleDescription('fo', 'far', 'Føroyskt',   'Faroese',         'https://fo.pronouns.page', false, 'ð', 'germanic'),
+    new LocaleDescription('fo', 'far', 'Føroyskt',   'Faroese',            'https://fornovn.fo', false, 'ð', 'germanic'),
 ];
 /* eslint-enable */

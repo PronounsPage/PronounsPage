@@ -6,6 +6,7 @@ home:
     link: 'Inicio'
     header: 'Pronombres'
     headerLong: 'Lista de pronombres'
+    skipToContent: 'Ir directamente al contenido'
     why: '¿Por qué importan los pronombres?'
     about:
         - >
@@ -906,6 +907,7 @@ crud:
     add: 'Añadir'
     filter: 'Filtrar'
     filterLong: 'Filtrar la lista…'
+    resetFilter: 'Reiniciar filtro'
     search: 'Buscar…'
     all: 'Todo'
     author: 'Añadido por'

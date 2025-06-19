@@ -17,7 +17,11 @@
                         v-for="(opinion, key) in opinions"
                         class="list-inline-item"
                     >
-                        <button :class="['btn', key === s.val.opinion ? 'btn-dark' : 'btn-outline-dark', 'border-0 my-2']" @click.prevent="s.val.opinion = key; showOpinionSelector = false">
+                        <button
+                            type="button"
+                            :class="['btn', key === s.val.opinion ? 'btn-dark' : 'btn-outline-dark', 'border-0 my-2']"
+                            @click="s.val.opinion = key; showOpinionSelector = false"
+                        >
                             <Icon :v="opinion.icon" />
                         </button>
                     </li>
@@ -27,7 +31,11 @@
                         v-for="opinion in customOpinions"
                         class="list-inline-item"
                     >
-                        <button :class="['btn', opinion.icon === s.val.opinion ? 'btn-dark' : 'btn-outline-dark', 'border-0 my-2']" @click.prevent="s.val.opinion = opinion.icon; showOpinionSelector = false">
+                        <button
+                            type="button"
+                            :class="['btn', opinion.icon === s.val.opinion ? 'btn-dark' : 'btn-outline-dark', 'border-0 my-2']"
+                            @click="s.val.opinion = opinion.icon; showOpinionSelector = false"
+                        >
                             <Icon :v="opinion.icon" />
                         </button>
                     </li>

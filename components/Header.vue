@@ -353,8 +353,9 @@ const dismissCensus = (): void => {
             </div>
             <div :class="['hamburger-menu']" :style="`opacity: ${hamburgerShown ? 1 : 0}`">
                 <button
+                    type="button"
                     :class="['btn btn-outline-secondary', hamburgerActive ? 'text-bg-secondary' : 'text-bg-light']"
-                    @click.stop="hamburgerActive = !hamburgerActive"
+                    @click="hamburgerActive = !hamburgerActive"
                 >
                     <Icon v="bars" />
                 </button>

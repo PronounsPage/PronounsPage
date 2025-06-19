@@ -116,7 +116,11 @@ const addMarks = (t: string) => {
         </div>
         <div v-if="source.versions.length" class="my-3">
             <p>
-                <button :class="['btn', versionsShown ? 'btn-primary' : 'btn-outline-primary', 'btn-sm']" @click="versionsShown = !versionsShown">
+                <button
+                    type="button"
+                    :class="['btn', versionsShown ? 'btn-primary' : 'btn-outline-primary', 'btn-sm']"
+                    @click="versionsShown = !versionsShown"
+                >
                     <Icon v="language" />
                     <T>sources.otherVersions</T>
                     <Icon :v="versionsShown ? 'caret-up' : 'caret-down'" />

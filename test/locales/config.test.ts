@@ -39,4 +39,12 @@ describe.each(allLocales)('config for $code', async ({ code }) => {
 
         checkContainsValidMorphemes(config.pronouns.grammarTables, variantsFromBaseConverter, config.pronouns.morphemes);
     });
+
+    test('profile.defaultWords has four columns', () => {
+        if (!config.profile.editorEnabled) {
+            return;
+        }
+
+        expect(config.profile.defaultWords).toHaveLength(4);
+    });
 });

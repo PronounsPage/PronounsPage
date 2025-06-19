@@ -5,7 +5,7 @@
                 <T>nouns.submit.thanks</T>
             </p>
             <p>
-                <button class="btn btn-success" @click="focus()">
+                <button type="button" class="btn btn-success" @click="focus()">
                     <Icon v="plus" />
                     <T>nouns.submit.another</T>
                 </button>
@@ -74,12 +74,12 @@
             <div v-if="form.base" class="alert alert-info">
                 <Icon v="info-circle" />
                 <T>nouns.editing</T>
-                <button class="btn btn-sm float-end" @click="form.base = null">
+                <button type="button" class="btn btn-sm float-end" @click="form.base = null">
                     <Icon v="times" />
                 </button>
             </div>
 
-            <button class="btn btn-primary w-100" :disabled="submitting">
+            <button type="submit" class="btn btn-primary w-100" :disabled="submitting">
                 <template v-if="submitting">
                     <Icon v="circle-notch fa-spin" />
                 </template>

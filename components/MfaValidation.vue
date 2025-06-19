@@ -36,7 +36,7 @@
                             maxlength="24"
                             autocomplete="one-time-code"
                         >
-                        <button class="btn btn-primary">
+                        <button type="submit" class="btn btn-primary">
                             <Icon v="key" />
                             <T>user.code.action</T>
                         </button>

@@ -26,6 +26,7 @@
     </div>
     <button
         v-else-if="options.instanceRequired && !formShown"
+        type="button"
         class="btn btn-outline-primary p-2"
         @click="showForm"
     >

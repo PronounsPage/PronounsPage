@@ -358,11 +358,19 @@ const { data: latestPosts } = useAsyncData('latest-posts', async () => {
                                     <hr v-if="profile.card || profile.cardDark">
                                     <small>
                                         <T>profile.card.generate</T><T>quotation.colon</T><br>
-                                        <button class="btn btn-outline-success btn-sm" @click="generateCard(false)">
+                                        <button
+                                            type="button"
+                                            class="btn btn-outline-success btn-sm"
+                                            @click="generateCard(false)"
+                                        >
                                             <Icon v="sun" />
                                             <T>mode.light</T>
                                         </button>
-                                        <button class="btn btn-outline-success btn-sm" @click="generateCard(true)">
+                                        <button
+                                            type="button"
+                                            class="btn btn-outline-success btn-sm"
+                                            @click="generateCard(true)"
+                                        >
                                             <Icon v="moon" />
                                             <T>mode.dark</T>
                                         </button>

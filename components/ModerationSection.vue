@@ -28,6 +28,7 @@ const entriesCountForFilter = (moderationFilter: Filter['moderation']) => {
                 <button
                     v-for="moderationFilter of moderationFilters"
                     :key="moderationFilter"
+                    type="button"
                     :class="[
                         'btn btn-secondary',
                         modelValue === moderationFilter ? 'active' : '',

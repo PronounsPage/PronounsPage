@@ -176,7 +176,7 @@ const impersonate = async (email: string) => {
                     icon="user-secret"
                     header="@example"
                 >
-                    <button class="btn btn-primary btn-sm" @click="impersonate('example@pronouns.page')">
+                    <button type="button" class="btn btn-primary btn-sm" @click="impersonate('example@pronouns.page')">
                         Impersonate
                     </button>
                 </AdminDashboardCard>

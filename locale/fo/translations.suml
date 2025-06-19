@@ -1,5 +1,5 @@
-title: 'Pronouns.page'
-domain: 'fo.pronouns.page'
+title: 'fornøvn.fo'
+domain: 'fornovn.fo'
 description: 'Dømi av hvussu man brúkar persónlig fornøvn og kynsnevtralt mál.'
 
 home:
@@ -7,7 +7,7 @@ home:
     header: 'Fornøvn'
     headerLong: 'Listi av fornøvnum'
     skipToContent: 'Far til innihaldið'
-    welcome: 'Vælkomin til pronouns.page!'
+    welcome: 'Vælkomin til fornøvn.fo!'
     intro: >
         Vit gera eina keldu við upplýsingum um ikki-biner og kynsnevtralt mál.
     why: 'Hvat eru fornøvn og hvat brúka vit tey til?'
@@ -21,7 +21,7 @@ home:
             enn hvat man kanska fyrst hevði gitt. Nøkur fólk passað ikki inn í kassarnar “maður” ella “kvinna” og vilja
             heldur brúka meira nevtralt mál.
         - >
-            Hettar tólið loyvir tær at deila eina leinkju við tíni fornøvnum, og nakrar setningar sum dømi, so tú kanst
+            Hettar tólið loyvir tær at deila eitt leinki við tíni fornøvnum, og nakrar setningar sum dømi, so tú kanst
             vísa onnur hvørji fornøvn tú brúkar.
         - >
             Hví er tað týdningarmikið? Tí tað er einfald menniskjalig virðing. Tú hevði ikki kallað Mariu fyri “Rebekka”
@@ -38,9 +38,9 @@ home:
         header: 'Generator'
         description: >
             Tú kanst eisini brúka hettar tólið hvar tú fyllur út tey tómu feltini í setningarnar,
-            og tólið ger eina leinkju sum er klár at deila við onnur.
+            og tólið ger eitt leinki sum er klár at deila við onnur.
         button: 'Vís generator'
-        header2: 'Gerð eina leinkju'
+        header2: 'Gerð eitt leinki'
         base: 'Grundað á'
         alt: >
             Tú kanst eisini skriva formar við fleiri orð sum kunnu skiftast um í feltini hvørt fyri seg,
@@ -77,7 +77,7 @@ pronouns:
     intro: 'Míni fornøvn eru'
     normative: 'Normativ'
     alt:
-        button: 'Ger eina leinkju til formar ið kunnu skiftast um'
+        button: 'Ger eitt leinki til formar ið kunnu skiftast um'
         header: 'formar ið kunnu skiftast um'
         raw: 'kann skiftast um'
     null:
@@ -93,12 +93,12 @@ pronouns:
             sleppa undan fornøvn við passivari rødd, ella við at umorða setningin.
             Sí: {https://web.archive.org/web/20211214214513/https://twitter.com/lypomania/status/1290274971642544128=lypomania's guide},
             {https://web.archive.org/web/20230326021305/https://www.lgbtqia.wiki/wiki/Nullpronominal=Nullpronominal á LGBTA Wiki}
-        # button: 'Ger eina leinkju við einum navni ella byrjanarstavi'
-        # base: 'Navn ella byrjanarstav'
+        button: 'Ger eitt leinki við einum navni ella byrjanarstavi'
+        base: 'Navn ella byrjanarstav'
     emoji:
-        button: 'Ger eina leinkju við eitt kenslutekn'
+        button: 'Ger eitt leinki við eitt kenslutekn'
         base: 'Kenslutekn (minst til at skifta til knappaborðið við kensluteknum á tínari eind)'
-    generated: 'Hesi fornøvnini eru gjørd við einum generator. Toymið aftanfyri pronouns.page hava ikki ábyrgd av tí.'
+    generated: 'Hesi fornøvnini eru gjørd við einum generator. Toymið aftanfyri fornøvn.fo hevur ikki ábyrgd av tí.'
     any:
         header: 'Øll fornøvn'
         short: 'øll'
@@ -163,7 +163,7 @@ sources:
         action: 'Send inn'
         pronouns: 'Hvørji fornøvn vóru brúkt?'
         pronounsInfo: >
-            Skriva einfaldasta formin av fornavnið, mátin tað er í leinkjuni.
+            Skriva einfaldasta formin av fornavnið, soleiðis sum tað er í leinkinum.
             T.d. “tað”, “tey/teirra”, “hann&hon”
         type: 'Slag av keldu'
         author: 'Høvundur'
@@ -175,7 +175,7 @@ sources:
             Tú kanst markera tey tilhoyrandi fornøvnini við hornklombur:
             “So sóu \[\[tey]] hvussu \[\[tey]] gjørdu alt hattar ímóti sær sjálvum”'
         comment: 'Viðmerking'
-        link: 'Leinkjan til innihaldið'
+        link: 'Leinkið til innihaldið'
         thanks: 'Takk fyri at tú hjálpur til!'
         another: 'Send inn eitt afturat'
         moderation: 'Uppskot skulu verða góðkend aðrenn tey vera lagt út.'
@@ -389,8 +389,8 @@ faq:
                 - >
                     Tað er eisini týdningarmiki at gera tað normalt at fortelja fólk tíni fornøvn tá tú fortelur teimum
                     títt navn. “Hey, eg eiti Jákup, {/hann=hann/hansara}”. Tað er ikki torført - men fyri tvørkynd og
-                    ikki-biner fólk betýðir tað so nógv! Tað er enn nemmari á netinum: bara koyr tíni fornøvn (ella eina
-                    leinkju til dømir frá okkara heimasíðu) á tín vanga.
+                    ikki-biner fólk betýðir tað so nógv! Tað er enn nemmari á netinum: bara koyr tíni fornøvn (ella eitt
+                    leinki til dømir frá okkara heimasíðu) á tín vanga.
                 - >
                     Minst eisini til at fleiri fólk kunnu brúka ymiskt nøvn og ymiskt fornøvn alt eftur støðuna. Tey eru
                     kanska ikki komin út millum øll vinfólk ella arbeiðsfelagir enn, men millum tætt vinfólk kenna tey
@@ -568,14 +568,14 @@ faq:
             answer:
                 - >
                     Har er ein generator á forsíðuni,
-                    sum tú kanst brúka til at gera eina leinkju til eitthvørt fornavn tú vilt.
+                    sum tú kanst brúka til at gera eitt leinki til eitthvørt fornavn tú vilt.
                 - >
                     Tú kanst eisini bara skriva allar 4 formarnar við skrástrikur,
                     t.d. {/hon/hennara/hana/henni=hon/hennara/hana/henni}.
                     Minst til at <strong>allar fýra formarnar</strong> eru kravdar í tí førinum,
                     annars kann forritið bert gita hvat tú meinar.
         app:
-            question: 'Er har ein pronouns.page app til telefonina?'
+            question: 'Er har ein fornøvn.fo app til telefonina?'
             answer:
                 - >
                     At gera ein app ið riggar á øllum telefonum krevur nógv arbeiði, og í hesari løtu hava vit valt at
@@ -607,7 +607,7 @@ faq:
                 - >
                     Í tínum {/brúkari=brúkara stillingar} kanst tú sambinda og ósambinda fleiri triða-part brúkarar,
                     sum loyvir tær at brúka teir til innriting.
-                    Um tú so eisini vilt útgeva leinkjuna til tín triða-part vanga á tínum korti,
+                    Um tú so eisini vilt útgeva leinkið til tín triða-part vanga á tínum korti,
                     so verður tað leinki markera við eitt íkon av einum skjøldri ([shield-check]).
                     Tað fer eisini at hava eitt <code>rel="me"</code> merki,
                     so at tænastur so sum Mastodon kunnu vátta tað hinuvegin runt eisini.
@@ -680,7 +680,7 @@ links:
     blogReact: 'Reagera'
     blogReactAuthRequired: 'Tú mást innrita fyri at reagera'
     mediaShort: 'Miðlar'
-    media: 'Pronouns.page í miðlunum'
+    media: 'Fornøvn.fo í miðlunum'
     social: 'Sosialir miðlar'
     languageVersions: 'Aðrar málútgávur'
 
@@ -692,11 +692,22 @@ people: ~
 english:
     header: 'English'
     headerLong: 'An overview in English'
-    headerLonger: 'An overview of <language> nonbinary pronouns'
-    description: 'If you don''t speak <language>, yet still are interested in how this language tries to cope with the omnipresent binaries, we''ve prepared a short overview of those ideas in English.'
+    headerLonger: 'An overview of Faroese non-binary pronouns'
+    description: 'If you don''t speak Faroese, yet still are interested in how this language tries to cope with the omnipresent binaries, we''ve prepared a short overview of those ideas in English.'
     intro:
         - >
-            A summary in English…
+            Faroese is a strongly gendered language: even saying something as simple as "I'm hungry" requires specifying which gender you are.
+
+        - >
+            It's problematic for non-binary people, because we cannot simply switch one set of pronouns for another to express our identity.
+            We cannot simply switch one set of pronouns for another to express our identity. We also need to pick either binary from of adjectives,
+            or come up with new neutral forms for the adjectives and declined forms of pronouns. (also: some nouns like "prime minister",
+            are gendered as well, although there is already a trend to come up with neutral alternatives, especially in the case where the noun is masculine.)
+
+        - >
+            This website is an effort to put together, in a structured and accessible way, the existing ideas for less gendered pronouns
+            and other forms. This version is in Faroese (see: [tags] {/fornøvn=Fornøvn}), but if you don't speak it, yet are still interested in how this language
+            tries to cope with the omnipresent binaries, we've prepared a short overview of those ideas in English.
 
 contact:
     header: 'Samband'
@@ -761,14 +772,14 @@ contact:
                 {mailto:contact@pronouns.page=contact@pronouns.page}, har tú:
             application:
                 - 'forklárar hvør tú ert,'
-                - 'leinkjar til tína pronouns.page vanga,'
+                - 'leinkjar til tína fornøvn.fo vanga,'
                 - 'leinkjar til tínar sosialu miðlar,'
                 - 'sigur um tú hevur nakrar royndir í aktivistiskum arbeiði,'
                 - 'sigur hvat tú vilt hjálpa við.'
     contribute:
         header: 'Hjálp til'
         intro: >
-            Pronouns.page er ein samstarvandi, “public-source” verkætkan sum sjálvboðin fólk hava gjørt.
+            Fornøvn.fo er ein samstarvandi, “public-source” verkætkan sum sjálvboðin fólk hava gjørt.
             Tú kanst eisini gera títt íkast! Her eru nøkur øki, hvar vit vilja fegin hava tína hjálp.
             Fólk sum eru virkin stuðlarar verða bjóða at melda seg til okkara toymi.
         entries:
@@ -804,7 +815,7 @@ support:
     header: 'Hjálp'
     description: >
         Um tú vilt stuðla peningaliga fyri ambætaran, økisnøvn, klistrimerki o.s.fv., ella bara keypa okkum eina øl,
-        kanst tú brúka leinkjurnar niðanfyri:
+        kanst tú brúka leinkini niðanfyri:
     bankAccount: 'Bankaflyting'
     ad: 'Lysing'
 
@@ -906,7 +917,7 @@ user:
         disableConfirm: 'Ert tú sikkur í at tú vilt sløkkja fyri fleirstigað-góðkenning?'
     removeInactive:
         email:
-            subject: 'Tín pronouns.page brúkari er óvirkin, og verður skjótt strikaður.'
+            subject: 'Tín fornøvn.fo brúkari er óvirkin, og verður skjótt strikaður.'
             content: >
                 Hey! Av og á rudda vit upp í okkara dátagrunn.
                 fyri at frígeva óbrúkt brúkaranøvn.
@@ -948,7 +959,7 @@ profile:
     pronouns: 'Fornøvn'
     pronounsInfo: >
         Tú kanst skriva eitt <strong>fornavn</strong> (t.d. “tey” ella “hon/hennara”) ella eina <strong>leinku</strong>
-        (t.d. “https://fo.pronouns.page/hann”). Tú kanst eisini brúka
+        (t.d. “https://fornøvn.fo/hann”). Tú kanst eisini brúka
         {/fornøvn#generator=<strong>generator’in</strong>} og skriva setningar við formunum.
     pronounsNotFound: 'Ókent format. Vinarliga les vegleiðingarnar omanfyri.'
     words: 'Orð'
@@ -981,14 +992,14 @@ profile:
     flagsInfo: 'Toga og slepp tíni pride fløgg her.'
     flagsCustom: 'Uppsend tíni fløgg'
     flagsCustomWarning: >
-        Hetta flaggið er uppsent av einum brúkara. Toymið aftanfyri pronouns.page hevur ikki ábyrgdina av tí.
+        Hetta flaggið er uppsent av einum brúkara. Toymið aftanfyri fornøvn.fo hevur ikki ábyrgdina av tí.
     flagsAsterisk: >
         Hettar er ikki ein kvirsamleiki, men vit hava tað fyri fólk sum eru kvir á arðar mátar
         (t.d. hinskynd tvørkynd fólk).
     flagsCustomForm:
         label: 'Navn a merkinum'
         description: '(valfrítt) Ein stutt lýsing av merkinum'
-        link: '(valfrítt) Leinkja til fleiri upplýsingar'
+        link: '(valfrítt) Leinki til fleiri upplýsingar'
         alt: '(valfrítt) Alternativur tekstur ið lýsur hvussu flaggið sær út (sí omanfyri)'
         altExample: 'Eitt dømi av hvussu alternativið teksturin kann vera orðaður'
     links: 'Leinkur'
@@ -996,7 +1007,7 @@ profile:
     verifiedLinks:
         header: 'Váttaðar leinkur'
         info: >
-            Leinkjurnar ið onkur koyrir alment á sín vanga verða merktar við eina ímynd av einum skjøldri,
+            Leinkini ið onkur koyrir alment á sín vanga verða merktar við eina ímynd av einum skjøldri,
             um tey eru váttaðar við at innrita við tilsvarandi innritingarveitara,
             ella við eitt <code>rel=”me”</code> merkið sum vísir aftur til kortið.
             Okkara leinkjur hava eisini eitt <code>rel=”me”</code> merkið,
@@ -1122,7 +1133,7 @@ profile:
         Tað er ein einfaldur máti at fortelja fólki, hvussu tey skulu umtala teg!
     example: 'Sí eitt @example kort'
     share:
-        customise: 'Tillaga leinkjuna'
+        customise: 'Tillaga leinkið'
         local: 'Leinkja til hesa málútgávuna'
         atAlternative: 'Brúka /u/ merkingina'
         pronouns: 'Hav fornøvn við'
@@ -1176,7 +1187,7 @@ profile:
         options:
             Public:
                 header: 'Alment'
-                description: 'Ein og hvør við einari leinkjuna kann síggja títt fulla kort.'
+                description: 'Ein og hvør við leinkið til títt kort, kann síggja títt fulla kort.'
             InternalBots:
                 header: 'Innanhýsis + bottar'
                 description: >
@@ -1207,7 +1218,7 @@ crud:
     author: 'Lagt aftrat av'
     saved: 'Broytingar vóru goymdar!'
     loginRequired: '{/brúkari=Rita in} fyri at senda uppskot inn'
-    copy: 'Avrita leinkju'
+    copy: 'Avrita leinkið'
     download: 'Tak niður'
     loadAll: 'Heinta alt…'
     validation:
@@ -1668,7 +1679,7 @@ flags_alt:
     Unlabeled: >
         Eitt fýrkantað flagg við fýra vatnrættum strípum í javnbreidd: ljósagrønt, hvítt, ljósablátt, ljósaappelsingult
     _yellow-ribbon: 'Eitt gult band'
-    _zaimki: 'Búmerki hjá pronouns.page: tveir stílsettir bókstavir “P”, fyrsti er snúðraður 180°'
+    _zaimki: 'Búmerki hjá fornøvn.fo: tveir stílsettir bókstavir “P”, fyrsti er snúðraður 180°'
     Abroromantic: >
         Eitt fýrkantað flagg við fimm vatnrættum strípum í javnbreidd:
         Bleikt grøntblátt, piparmyntugrønt, hvítt, ljósareytt, og bleikt ljósareytt;
@@ -1985,18 +1996,18 @@ calendar:
         11: 'Novembur'
         12: 'Desembur'
     dates:
-        1: '%day% januar'
-        2: '%day% februar'
-        3: '%day% mars'
-        4: '%day% apríl'
-        5: '%day% mai'
-        6: '%day% juni'
-        7: '%day% july'
-        8: '%day% august'
-        9: '%day% septembur'
-        10: '%day% oktobur'
-        11: '%day% novembur'
-        12: '%day% desembur'
+        1: '%day%. januar'
+        2: '%day%. februar'
+        3: '%day%. mars'
+        4: '%day%. apríl'
+        5: '%day%. mai'
+        6: '%day%. juni'
+        7: '%day%. july'
+        8: '%day%. august'
+        9: '%day%. septembur'
+        10: '%day%. oktobur'
+        11: '%day%. novembur'
+        12: '%day%. desembur'
     events:
         pride_month: 'Pride-mánaður'
         trans_month: 'Altjóða mánað fyri tvørkynd tilvitan'
@@ -2128,8 +2139,8 @@ calendar:
     image:
         header: 'Tak eina mynd niður'
     view:
-        grid: 'Netmynstur'
-        list: 'Tiltøk listi'
+        grid: 'Kalendaravísing'
+        list: 'Listavísing'
     link: 'Leinki'
     full: 'Heilur kalendari'
     onlyFirstDays: 'útgáva hvar bert tey fyrstu dagarnar av lang tiltøk eru markeraði'

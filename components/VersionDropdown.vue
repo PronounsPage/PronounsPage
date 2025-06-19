@@ -50,6 +50,7 @@ const setSpelling = (spelling: string) => {
         <div v-if="Object.hasOwn(spellings, config.locale)" class="btn-group m-2">
             <button
                 v-for="(display, code) in spellings[config.locale]"
+                type="button"
                 :class="['btn btn-sm', getSpelling() === code ? 'btn-secondary disabled' : 'btn-outline-secondary', code === 'sitelen' ? 'sitelen' : '']"
                 :disabled="getSpelling() === code"
                 @click="setSpelling(code)"

@@ -109,6 +109,7 @@ const path = computed((): string | null => {
                             >
                                 <li v-if="!pronoun.hidden" class="list-inline-item">
                                     <button
+                                        type="button"
                                         :class="['btn', pronoun.name(glue) === selectedPronoun.name(glue) ? 'btn-primary' : 'btn-outline-primary', 'btn-sm', 'my-1']"
                                         @click="selectedPronoun = pronoun.clone(true)"
                                     >

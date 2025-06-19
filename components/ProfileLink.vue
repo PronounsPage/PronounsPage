@@ -2,7 +2,7 @@
     <span class="text-nowrap">
         <Icon :v="niceLink.icon" :set="niceLink.iconSet || 'l'" />
         <a :href="linkTrimmed" target="_blank" rel="me noopener" class="link-ellipsis">{{ niceLink.text }}</a>
-        <button v-if="verifiedBy" class="btn btn-sm p-0" @click="verificationInfo">
+        <button v-if="verifiedBy" type="button" class="btn btn-sm p-0" @click="verificationInfo">
             <Icon v="shield-check" set="s" class="small text-primary" />
         </button>
     </span>

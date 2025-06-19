@@ -184,6 +184,7 @@ export default withNuxt(
     .override('nuxt/vue/rules', {
         rules: {
             'vue/first-attribute-linebreak': ['warn', { singleline: 'beside' }],
+            'vue/html-button-has-type': 'error',
             'vue/html-self-closing': ['warn', { html: { normal: 'never' } }],
             'vue/max-attributes-per-line': ['warn', { singleline: 5 }],
             'vue/multi-word-component-names': 'off',

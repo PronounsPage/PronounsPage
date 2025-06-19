@@ -1,6 +1,12 @@
 <template>
     <div ref="svg" :class="border ? 'border' : ''" v-bind="$attrs" v-html="svg"></div>
-    <button v-if="download && svg" class="btn btn-outline-primary btn-sm m-3" :disabled="generating" @click.prevent="generateDownload">
+    <button
+        v-if="download && svg"
+        type="button"
+        class="btn btn-outline-primary btn-sm m-3"
+        :disabled="generating"
+        @click="generateDownload"
+    >
         <Spinner v-if="generating" />
         <template v-else>
             <Icon v="download" />

@@ -151,26 +151,42 @@ const namesCountPending = () => {
                                                 </nuxt-link>
                                             </li>
                                             <li v-if="!name.approved" class="list-inline-item">
-                                                <button class="btn btn-success btn-sm" @click="approve(name)">
+                                                <button
+                                                    type="button"
+                                                    class="btn btn-success btn-sm"
+                                                    @click="approve(name)"
+                                                >
                                                     <Icon v="check" />
                                                     <span class="btn-label"><T>crud.approve</T></span>
                                                 </button>
                                             </li>
-                                            <li v-else class="list-inline-item" @click="hide(name)">
-                                                <button class="btn btn-outline-secondary btn-sm">
+                                            <li v-else class="list-inline-item">
+                                                <button
+                                                    type="button"
+                                                    class="btn btn-outline-secondary btn-sm"
+                                                    @click="hide(name)"
+                                                >
                                                     <Icon v="times" />
                                                     <span class="btn-label"><T>crud.hide</T></span>
                                                 </button>
                                             </li>
                                             <li class="list-inline-item">
-                                                <button class="btn btn-outline-danger btn-sm" @click="remove(name)">
+                                                <button
+                                                    type="button"
+                                                    class="btn btn-outline-danger btn-sm"
+                                                    @click="remove(name)"
+                                                >
                                                     <Icon v="trash" />
                                                     <span class="btn-label"><T>crud.remove</T></span>
                                                 </button>
                                             </li>
                                         </template>
                                         <li class="list-inline-item">
-                                            <button class="btn btn-outline-primary btn-sm" @click="edit(name)">
+                                            <button
+                                                type="button"
+                                                class="btn btn-outline-primary btn-sm"
+                                                @click="edit(name)"
+                                            >
                                                 <Icon v="pen" />
                                                 <span class="btn-label">
                                                     <T v-if="$isGranted('names')">crud.edit</T>

@@ -48,7 +48,11 @@ const removeSelf = async (username: string) => {
                                 </ul>
                             </td>
                             <td style="max-width: 4rem">
-                                <button class="btn btn-link btn-sm text-danger" @click="removeSelf(username)">
+                                <button
+                                    type="button"
+                                    class="btn btn-link btn-sm text-danger"
+                                    @click="removeSelf(username)"
+                                >
                                     <Icon v="trash" />
                                     <T>profile.circles.removeSelf.action</T>
                                 </button>

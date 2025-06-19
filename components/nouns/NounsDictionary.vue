@@ -154,26 +154,42 @@ defineExpose({ loadNouns });
                                     </nuxt-link>
                                 </li>
                                 <li v-if="!noun.approved">
-                                    <button class="btn btn-concise btn-success btn-sm m-1" @click="approve(noun)">
+                                    <button
+                                        type="button"
+                                        class="btn btn-concise btn-success btn-sm m-1"
+                                        @click="approve(noun)"
+                                    >
                                         <Icon v="check" />
                                         <span class="btn-label"><T>crud.approve</T></span>
                                     </button>
                                 </li>
-                                <li v-else @click="hide(noun)">
-                                    <button class="btn btn-concise btn-outline-secondary btn-sm m-1">
+                                <li v-else>
+                                    <button
+                                        type="button"
+                                        class="btn btn-concise btn-outline-secondary btn-sm m-1"
+                                        @click="hide(noun)"
+                                    >
                                         <Icon v="times" />
                                         <span class="btn-label"><T>crud.hide</T></span>
                                     </button>
                                 </li>
                                 <li>
-                                    <button class="btn btn-concise btn-outline-danger btn-sm m-1" @click="remove(noun)">
+                                    <button
+                                        type="button"
+                                        class="btn btn-concise btn-outline-danger btn-sm m-1"
+                                        @click="remove(noun)"
+                                    >
                                         <Icon v="trash" />
                                         <span class="btn-label"><T>crud.remove</T></span>
                                     </button>
                                 </li>
                             </template>
                             <li>
-                                <button class="btn btn-concise btn-outline-primary btn-sm m-1" @click="edit(noun)">
+                                <button
+                                    type="button"
+                                    class="btn btn-concise btn-outline-primary btn-sm m-1"
+                                    @click="edit(noun)"
+                                >
                                     <Icon v="pen" />
                                     <span class="btn-label">
                                         <T v-if="$isGranted('nouns')">crud.edit</T>

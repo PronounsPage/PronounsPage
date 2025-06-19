@@ -179,6 +179,7 @@ const sumCells = (area: typeof areas[number] | undefined, month: keyof typeof mo
                 <button
                     v-for="y in years"
                     :key="y"
+                    type="button"
                     :class="['btn', y === year ? 'btn-primary' : 'btn-outline-primary', 'mx-2']"
                     @click="year = y"
                 >
@@ -288,7 +289,7 @@ const sumCells = (area: typeof areas[number] | undefined, month: keyof typeof mo
                     <input id="notes" v-model="transferDetails.notes" type="text" class="form-control" placeholder="">
                 </div>
             </section>
-            <button class="btn btn-primary" :disabled="!transferMethod" @click="save">
+            <button type="button" class="btn btn-primary" :disabled="!transferMethod" @click="save">
                 <Icon v="save" />
                 Save
             </button>

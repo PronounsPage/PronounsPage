@@ -98,7 +98,7 @@ defineExpose({ reset });
             class="form-control border-primary"
             :placeholder="$t('crud.search')"
         >
-        <button class="btn btn-outline-danger" @click="emit('selected')">
+        <button type="button" class="btn btn-outline-danger" @click="emit('selected')">
             <Icon v="times" />
         </button>
     </div>

@@ -1,12 +1,14 @@
 <template>
     <div v-if="config.pronouns.comprehensive" class="btn-group" role="group">
         <button
+            type="button"
             :class="['btn btn-sm', !modelValue ? 'btn-primary' : 'btn-outline-primary']"
             @click="$emit('update:modelValue', false)"
         >
             <T>pronouns.comprehensive.simple</T>
         </button>
         <button
+            type="button"
             :class="['btn btn-sm', modelValue ? 'btn-primary' : 'btn-outline-primary']"
             @click="$emit('update:modelValue', true)"
         >
