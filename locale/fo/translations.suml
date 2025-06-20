@@ -1036,7 +1036,7 @@ profile:
             duplicateDescription: 'Lýsingin má vera øðrvísi enn arðar'
             invalidOpinion: 'Valdað ímyndin var ikki at finna í frágreiðingini omanfyri'
             kys: 'Okkara tænastutreytir banna at eggja til sjálvskaða og/ella sjálvmorð. '
-        custom: 'Sergjørd, lagt afturat av:'
+        custom: 'Sergjørd, lagt afturat av brúkarinum:'
     expendableList:
         more: '… og %count% fleiri lutir'
         show: '(trýst fyri at vísa)'
@@ -1494,7 +1494,7 @@ mode:
     automatic: 'Sjálvvirkandi'
     dark: 'Myrkt tema'
     accessibility: 'Atkomuligheitsinnstillingar'
-    reducedColours: 'Minkaðir litir'
+    reducedColours: 'Kámari litir'
     reducedItems: 'Minkað tal av vístum lutum'
 
 ban:
