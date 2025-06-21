@@ -235,8 +235,6 @@ a {json=spis-2025/name_n/stats.json=namesDeclension.Tak, z użyciem końcówek t
 | **Imię męskie**    | {json=spis-2025/name_m/stats.json=namesDeclension.Tak, z użyciem końcówek typowych dla męskich imion}% | {json=spis-2025/name_m/stats.json=namesDeclension.Tak, z użyciem końcówek typowych dla imion kończących się na -a}% | {json=spis-2025/name_m/stats.json=namesDeclension.Tak, z użyciem końcówek typowych dla rodzaju postpłciowego/dukaizmów}% | {json=spis-2025/name_m/stats.json=namesDeclension.Tak, w inny sposób (wpisz w komentarzu odmianę imienia lub same końcówki wg wzoru)}% | {json=spis-2025/name_m/stats.json=namesDeclension.Nie}% |
 | **Imię neutralne** | {json=spis-2025/name_m/stats.json=namesDeclension.Tak, z użyciem końcówek typowych dla męskich imion}n | {json=spis-2025/name_n/stats.json=namesDeclension.Tak, z użyciem końcówek typowych dla imion kończących się na -a}% | {json=spis-2025/name_n/stats.json=namesDeclension.Tak, z użyciem końcówek typowych dla rodzaju postpłciowego/dukaizmów}% | {json=spis-2025/name_n/stats.json=namesDeclension.Tak, w inny sposób (wpisz w komentarzu odmianę imienia lub same końcówki wg wzoru)}% | {json=spis-2025/name_n/stats.json=namesDeclension.Nie}% |
 
-{graph=/docs/pl/spis-2025/by_name/namesDeclension}
-
 ## Język neutralny płciowo
 
 ### Opisywanie grup mieszanych
