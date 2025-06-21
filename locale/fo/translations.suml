@@ -53,13 +53,8 @@ home:
     mission:
         header: 'Okkara endamál'
         summary: 'Vit stríða fyri frælsi, virðing og inklusjón í máli.'
-        freedom: >
-            <strong>Frælsi</strong>
-            – so at øll <em>sjálv kunnu gera av</em>
-            hvørji fornøvn tey føla lýsir teimum best.
-        respect: >
-            <strong>Virðing</strong>
-            – so at fornøvnini hjá <em>onnur</em> eru vird.
+        freedom: '<strong>Frælsi</strong> – so at øll <em>sjálv kunnu gera av</em> hvørji fornøvn tey føla lýsir tey best.'
+        respect: '<strong>Virðing</strong> – so at fornøvnini hjá <em>ørðum</em> eru vird.'
         inclusivity: >
             <strong>Inklusjón</strong>
             – so at tá vit tosa um ein annan persón vit ikki kenna,
@@ -1041,7 +1036,7 @@ profile:
             duplicateDescription: 'Lýsingin má vera øðrvísi enn arðar'
             invalidOpinion: 'Valdað ímyndin var ikki at finna í frágreiðingini omanfyri'
             kys: 'Okkara tænastutreytir banna at eggja til sjálvskaða og/ella sjálvmorð. '
-        custom: 'Sergjørd, lagt afturat av:'
+        custom: 'Sergjørd, lagt afturat av brúkarinum:'
     expendableList:
         more: '… og %count% fleiri lutir'
         show: '(trýst fyri at vísa)'
@@ -1499,7 +1494,7 @@ mode:
     automatic: 'Sjálvvirkandi'
     dark: 'Myrkt tema'
     accessibility: 'Atkomuligheitsinnstillingar'
-    reducedColours: 'Minkaðir litir'
+    reducedColours: 'Kámari litir'
     reducedItems: 'Minkað tal av vístum lutum'
 
 ban:
@@ -2009,7 +2004,7 @@ calendar:
         11: '%day%. novembur'
         12: '%day%. desembur'
     events:
-        pride_month: 'Pride-mánaður'
+        pride_month: 'Heimspride-mánaður'
         trans_month: 'Altjóða mánað fyri tvørkynd tilvitan'
         zaimki_birthday: 'Føðingardagurin hjá Pronouns.page'
         agender_day: 'Agender pride-dagur'
@@ -2039,7 +2034,7 @@ calendar:
         trans_parent_day___timeDescription: 'á fyrsta sunnudag í novembur'
         nonbinary_week: 'Tilvitingarvika um ikki-biner'
         nonbinary_week___timeDescription: 'í vikuni (man-sun) rundan um 14’inda july'
-        polyamory_day: 'Polyamory-Dagur'
+        polyamory_day: 'Fleiralskhuga-dagur'
         homophobia_sport: 'Altjóðadagur ímóti homofobi í ítrótti'
         gay_uncles_day: 'Dagur teirra samkyndu gubbar'
         gay_uncles_day___timeDescription: 'á næsta sunnudag í august'

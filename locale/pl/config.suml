@@ -2421,6 +2421,18 @@ links:
             headline: 'IX Poznańska Debata o Języku: „Język a tożsamość“'
             extra: ' – Anna Tess Gołębiowska (RJN) w Centrum Kultury Zamek w Poznaniu'
             # 24.02.2025
+        -
+            icon: 'play-circle'
+            url: 'https://vimeo.com/1095236202'
+            headline: '„Anarchizowanie języka przez społeczność queerową”'
+            extra: ' – Andrea Vos (RJN) na Kongresono 2025'
+            quote: >
+                Czym właściwie jest język? Do kogo należy? Czy można sobie w nim grzebać, jak tylko nam się podoba?
+                Spoiler alert: jako kolektyw oddolnie grzebiący w polszczyźnie, skłaniamy się ku temu, że chyba raczej można.
+                Od pięciu lat pomagamy osobom niebinarnym wyrażać się w silnie upłciowionym języku polskim, badamy,
+                jak nasz język wygląda oraz promujemy inkluzywne podejście do polszczyzny. A nie my pierwsze i nie ostatnie!
+                Zapraszamy na prelekcję o anarchizowaniu i queerowaniu języka, pełną przykładów i drobnych ćwiczeń.
+            # 21.06.2025
     mediaMentions:
         -
             icon: 'newspaper'

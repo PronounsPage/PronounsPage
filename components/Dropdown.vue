@@ -16,8 +16,10 @@ onUnmounted(() => {
     document.removeEventListener('click', documentClicked);
 });
 
-const documentClicked = () => {
-    shown.value = false;
+const documentClicked = (e: MouseEvent) => {
+    if (e.target && !(e.target as Element).closest('.dropdown') && shown.value) {
+        shown.value = false;
+    }
 };
 </script>
 
