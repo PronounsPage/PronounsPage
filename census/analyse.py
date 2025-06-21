@@ -215,7 +215,7 @@ def analyse(group: str, df: pd.DataFrame, full_df: pd.DataFrame, echo: bool = Fa
     df_neuter = df[df['7_rodzaj neutralny'] == 1]
     df_transition = df[df['24_'] == 'tak']
     df_english = df[df['19_nie znam / nie używam angielskiego'] != 1].drop('19_nie znam / nie używam angielskiego', axis=1)
-    df_attraction_split = df[df['19_'] == 'tak']
+    df_attraction_split = df[df['21_'] == 'tak']
 
     stats = {
         'size': len(df),
