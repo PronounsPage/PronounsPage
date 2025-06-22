@@ -194,6 +194,8 @@ def analyse(group: str, df: pd.DataFrame, full_df: pd.DataFrame, echo: bool = Fa
     df_neuter = df[df['7_rodzaj neutralny'] == 1]
     df_transition = df[df['22_'] == 'tak']
 
+    df_attraction_split = df[df['19_'] == 'tak']
+
     stats = {
         'size': len(df),
         'size_subset_percent': percent(len(df), len(full_df)),
@@ -238,7 +240,7 @@ def analyse(group: str, df: pd.DataFrame, full_df: pd.DataFrame, echo: bool = Fa
         'labelsGender': extract_question(df, 18, include_aggregates=True, remove_underscores=False),
         'labelsAttractionSplit': extract_question_single(df, 19),
         'labelsSexuality': extract_question(df, 20, include_aggregates=True, remove_underscores=False),
-        'labelsRomantic': extract_question(df, 21, include_aggregates=True, remove_underscores=False),
+        'labelsRomantic': extract_question(df_attraction_split, 21, include_aggregates=True, remove_underscores=False),
         'transtionAnswered': extract_question_single(df, 22),
         'transitionSocial': extract_question_single(df_transition, 23),
         'transitionSocialSentiment': extract_question_single_sentiment(df_transition, 23, sentiment_map=transition_sentiment),

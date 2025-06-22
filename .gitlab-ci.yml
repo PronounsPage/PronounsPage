@@ -204,9 +204,14 @@ deploy test/purple:
         ENVIRONMENT_DOMAIN: 'test-purple.pronouns.page'
 
 include:
+    - template: Jobs/Secret-Detection.gitlab-ci.yml
+    # - template: Jobs/Container-Scanning.gitlab-ci.yml --- TODO: Configure Images
     - template: Jobs/Dependency-Scanning.gitlab-ci.yml
+    - template: Jobs/SAST.gitlab-ci.yml
+    - template: Jobs/SAST-IaC.gitlab-ci.yml
 
 variables:
     AST_ENABLE_MR_PIPELINES: true
     DS_EXCLUDED_ANALYZERS: gemnasium-python
     DS_MAX_DEPTH: 4
+    CS_QUIET: true
