@@ -25,18 +25,18 @@ export class EmptyLineNode {
 }
 
 export class CommentNode {
-    constructor(public comment: string) { }
+    constructor(public comment: string, public whitespace: string = '') { }
 
     toString(indent: number = 0) {
-        return `${' '.repeat(4 * indent)}#${this.comment}\n`;
+        return `${' '.repeat(4 * indent)}${this.whitespace}#${this.comment}\n`;
     }
 }
 
 export type Node = DictNode | ListNode | InlineNode | VerbatimStringNode | FoldedStringNode;
 
-export function initFormatting(formatting: FormattingNode[], indent: number) {
+const initFormatting = (formatting: FormattingNode[], indent: number) => {
     return `${formatting.map((node) => node.toString(indent)).join('')}${' '.repeat(4 * indent)}`;
-}
+};
 
 export class DictNode {
     constructor(public items: DictEntry[], public formatting: FormattingNode[]) { }
@@ -46,16 +46,22 @@ export class DictNode {
     }
 
     toString(indent: number = 0): string {
-        return this.items.map((item) => item.toString(indent)).join('\n');
+        return this.formatting.map((node) => node.toString(indent)).join('') +
+            this.items.map((item) => item.toString(indent)).join('\n');
     }
 }
 
 export class DictEntry {
-    constructor(public key: string, public value: Node, public formatting: FormattingNode[]) { }
+    constructor(
+        public key: string,
+        public value: Node,
+        public formatting: FormattingNode[],
+        public comment?: CommentNode,
+    ) { }
 
     toString(indent: number = 0): string {
         return `${initFormatting(this.formatting, indent)
-        }${this.key}:${this.value.separator
+        }${this.key}:${this.comment ? this.comment.toString() : this.value.separator
         }${this.value.toString(indent + 1)}`;
     }
 }
@@ -137,7 +143,7 @@ export class InlineDictNode {
 }
 
 export class VerbatimStringNode {
-    constructor(public lines: string[]) { }
+    constructor(public lines: string[], public comment?: CommentNode) { }
 
     get separator() {
         return ' ';
@@ -150,12 +156,12 @@ export class VerbatimStringNode {
             }
             return `${' '.repeat(4 * indent)}${line}`;
         };
-        return `|\n${this.lines.map(formatLine).join('\n')}`;
+        return `|${this.comment ? this.comment.toString() : '\n'}${this.lines.map(formatLine).join('\n')}`;
     }
 }
 
 export class FoldedStringNode {
-    constructor(public lines: string[]) { }
+    constructor(public lines: string[], public comment?: CommentNode) { }
 
     get separator() {
         return ' ';
@@ -168,7 +174,7 @@ export class FoldedStringNode {
             }
             return `${' '.repeat(4 * indent)}${line}`;
         };
-        return `>\n${this.lines.map(formatLine).join('\n')}`;
+        return `>${this.comment ? this.comment.toString() : '\n'}${this.lines.map(formatLine).join('\n')}`;
     }
 }
 
@@ -178,9 +184,8 @@ export const parse = (value: string): Node => {
     return parser.parseLines(value.split('\n'));
 };
 
-const regexComment = / *#(?<comment>.*?)$/;
-const regexLineComment = new RegExp(`^${regexComment.source}$`);
-const regexPartComment = new RegExp(`(?:${regexComment.source})?$`);
+const regexLineComment = /^(?<whitespace> *)#(?<comment>.*?)$/;
+const regexPartComment = /(?: *#(?<comment>.*?))?$/;
 const regexPartDate = '(?:\\d\\d\\d\\d-\\d\\d-\\d\\d)';
 const regexPartTime = '(?:\\d\\d:\\d\\d:\\d\\d(?:[+-]\\d\\d\\d\\d)?)';
 const regexPartDictKey = '([^:#\' {}]+):';
@@ -252,7 +257,7 @@ class Parser {
             }
             match = this.currentLine.match(regexLineComment);
             if (match) {
-                this.formatting.push(new CommentNode(match.groups!.comment));
+                this.formatting.push(new CommentNode(match.groups!.comment, match.groups!.whitespace ?? ''));
                 this.currentLineNumber++;
                 continue;
             }
@@ -266,7 +271,9 @@ class Parser {
                     throw this.createError('Dict in wrong context');
                 }
                 const formatting = this.getAndClearFormatting();
-                node.items.push(new DictEntry(match[1].trim(), this.parseBlock(match[2].trim()), formatting));
+                const value = this.parseBlock(match[2].trim());
+                const comment = value instanceof DictNode ? this.extractComment(match[0]) : undefined;
+                node.items.push(new DictEntry(match[1].trim(), value, formatting, comment));
                 continue;
             }
 
@@ -385,36 +392,37 @@ class Parser {
     }
 
     private parseBlock(value: string): Node {
-        switch (value.trim().substring(0, 1)) {
+        const blockCharacter = value.trim().substring(0, 1);
+        switch (blockCharacter) {
             case '':
             case '#': {
                 this.currentIndent++;
                 this.currentLineNumber++;
                 const block = this.parse();
+                for (const formattingNode of this.formatting) {
+                    if (formattingNode instanceof CommentNode) {
+                        formattingNode.whitespace += ' '.repeat(4);
+                    }
+                }
                 this.currentIndent--;
                 return block;
             }
-            case '|': {
-                this.currentIndent++;
-                this.currentLineNumber++;
-                const lines = [];
-                while (this.isCurrentLineValid) {
-                    lines.push(this.currentLine);
-                    this.currentLineNumber++;
-                }
-                this.currentIndent--;
-                return new VerbatimStringNode(lines);
-            }
+            case '|':
             case '>': {
                 this.currentIndent++;
                 this.currentLineNumber++;
-                const lines = [];
+                const lines: string[] = [];
                 while (this.isCurrentLineValid) {
                     lines.push(this.currentLine);
                     this.currentLineNumber++;
                 }
                 this.currentIndent--;
-                return new FoldedStringNode(lines);
+                const comment = this.extractComment(value);
+                if (blockCharacter === '|') {
+                    return new VerbatimStringNode(lines, comment);
+                } else {
+                    return new FoldedStringNode(lines, comment);
+                }
             }
             default: {
                 const node = this.parseInline(value);
@@ -422,5 +430,12 @@ class Parser {
                 return node;
             }
         }
+    }
+
+    private extractComment(value: string): CommentNode | undefined {
+        const match = value.match(regexPartComment);
+        return match?.groups?.comment
+            ? new CommentNode(match.groups.comment, ' ')
+            : undefined;
     }
 }
