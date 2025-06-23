@@ -400,7 +400,6 @@ links:
 
 people: ~
 
-# optional, but would be nice to have
 english:
     header: 'English'
     headerLong: 'An overview in English'
