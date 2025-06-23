@@ -220,6 +220,9 @@ class Parser {
             return false;
         }
         const currentLine = this.lines[this.currentLineNumber];
+        if (this.currentLineNumber === this.lines.length - 1) {
+            return currentLine.trim().length !== 0;
+        }
         return currentLine.startsWith(' '.repeat(4 * this.currentIndent)) || currentLine.trim().length === 0;
     }
 
