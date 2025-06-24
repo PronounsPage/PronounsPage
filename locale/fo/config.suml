@@ -167,28 +167,28 @@ inclusive:
     categories:
         -
             key: 'non-heteronormativity'
-            text: 'non-heteronormativity'
+            text: 'ikki-heteronormativitetur'
         -
             key: 'transgender'
-            text: 'transgender'
+            text: 'tvørkynd'
         -
             key: 'intersex'
-            text: 'intersex'
+            text: 'interseks'
         -
             key: 'feminism'
-            text: 'feminism'
+            text: 'feminisma'
         -
             key: 'disability and neurodiversity'
-            text: 'disability and neurodiversity'
+            text: 'dugnaloysi og neurodiversitet'
         -
             key: 'race and nationality'
             text: 'race and nationality'
         -
             key: 'poverty'
-            text: 'poverty'
+            text: 'fátækdømi'
         -
             key: 'mental health'
-            text: 'mental health'
+            text: 'sálarlig heilsa'
     route: 'inclusive'
 
 terminology:
