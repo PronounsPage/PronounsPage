@@ -207,7 +207,7 @@ const publish = async <P extends keyof PublisherIds>(publisher: P, message: stri
 
 (async () => {
     if (process.argv.length !== 4) {
-        console.error('Missing parameters. Usage: node server/calendarBot.js <locales> <publishers>');
+        console.error('Missing parameters. Usage: node server/calendarBot.ts <locales> <publishers>');
         return;
     }
     for (const locale of process.argv[2].split(',')) {

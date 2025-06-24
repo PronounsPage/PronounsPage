@@ -10,10 +10,13 @@
         "prepare-dev": "nuxi prepare && pnpm run-file locale/generate.ts",
         "dev": "nuxi dev",
         "build": "NODE_OPTIONS=\"--max-old-space-size=5120\" nuxi build",
-        "run-file": "node --import=./server/ts-node-esm.js --env-file=.env",
+        "run-file": "JITI_ALIAS='{\"~\":\"#root\"}' node --import=jiti/register --env-file=.env",
         "typecheck": "nuxi typecheck",
         "lint": "eslint . --fix",
         "test": "vitest"
+    },
+    "imports": {
+        "#root/*": "./*"
     },
     "dependencies": {
         "@atproto/api": "^0.13.16",
@@ -33,6 +36,7 @@
         "he-date": "^1.2.2",
         "html2canvas": "^1.4.1",
         "ics": "^3.7.6",
+        "jiti": "^2.4.2",
         "jose": "^5.9.6",
         "js-base64": "^3.5.2",
         "jsdom": "^26.0.0",
@@ -51,8 +55,6 @@
         "sqlite": "^4.0.12",
         "sqlite3": "^5.1.6",
         "suml": "^0.2.3",
-        "ts-node": "^10.9.2",
-        "tsconfig-paths": "3.14.2",
         "twitter": "^1.7.1",
         "ulid": "^2.3.0",
         "uuid": "^11.1.0",
