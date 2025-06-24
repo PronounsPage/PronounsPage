@@ -13,15 +13,14 @@ pronunciation:
     enabled: false
 
 sources:
-    enabled: true
-    route: 'sources'
+    enabled: false
+    route: 'forrás'
     submit: true
     mergePronouns: {}
-    extraTypes: ['avoiding', 'nounself']
 
 nouns:
     enabled: true
-    route: 'dictionary'
+    route: 'szótár'
     collapsable: false
     plurals: true
     pluralsRequired: false
@@ -32,7 +31,7 @@ nouns:
         enabled: false
 
 community:
-    route: 'terminology'
+    route: 'terminológia'
 
 inclusive:
     enabled: false
@@ -41,38 +40,37 @@ terminology:
     enabled: true
     published: true
     categories:
-        # TODO: translate
         -
             key: 'sexual orientation'
-            text: 'sexual orientation'
+            text: 'szexuális orientáció'
         -
             key: 'romantic orientation'
-            text: 'romantic orientation'
+            text: 'romantikus orientáció'
         -
             key: 'tertiary orientation'
-            text: 'tertiary orientation'
+            text: 'harmadlagos orientáció'
         -
             key: 'gender'
-            text: 'gender'
+            text: 'nem'
         -
             key: 'gender expression'
-            text: 'gender expression'
+            text: 'nemi kifejezés'
         -
             key: 'relationship model'
-            text: 'relationship model'
+            text: 'kapcsolati modell'
         -
             key: 'language'
-            text: 'language'
+            text: 'nyelv'
         -
             key: 'attraction'
-            text: 'attraction'
+            text: 'vonzódás'
         -
             key: 'politics'
-            text: 'politics'
+            text: 'politika'
         -
             key: 'prejudice'
-            text: 'prejudice'
-    route: 'terminology'
+            text: 'előítélet'
+    route: 'terminológia'
 
 names:
     enabled: false
@@ -85,19 +83,19 @@ english:
 
 faq:
     enabled: true
-    route: 'faq'
+    route: 'GYIK'
 
 links:
     enabled: true
     split: false
-    route: 'links'
+    route: 'linkek'
     blogRoute: 'blog'
     links:
         -
             icon: 'globe-europe'
             url: 'https://pronoun.is/'
             headline: 'Pronoun.is'
-            extra: '– inspiration for this website.'
+            extra: '– inspiráció ehhez a weboldalhoz.'
     academic: {}
     mediaGuests: []
     mediaMentions: []
@@ -108,43 +106,84 @@ links:
 
 contact:
     enabled: true
-    route: 'contact'
+    route: 'érintkezés'
     team:
         enabled: true
-        route: 'team'
+        route: 'csapat'
 
 support:
     enabled: true
 
 user:
     enabled: true
-    route: 'account'
-    termsRoute: 'terms'
-    privacyRoute: 'privacy'
+    route: 'fiók'
+    termsRoute: 'feltételek'
+    privacyRoute: 'adatvédelem'
 
 profile:
     enabled: true
     editorEnabled: true
     defaultWords:
-        # TODO: translate
         -
-            header: ~
-            values: []
+            header: 'Tiszteletteljes modor'
+            values:
+                - '[nincs udvariasság használata]'
+                - 'mx.'
+                - 'úr'
+                - 'hölgy.'
+                - 'uram'
+                - 'asszonyom'
+                - 'madám'
+                - 'sai'
+                - 'mir'
+                - 'shazam'
+                - 'zam'
+                - 'elvtárs'
         -
-            header: ~
-            values: []
+            header: 'Személy- és Családleírások'
+            values:
+                - 'személy'
+                - 'férfi'
+                - 'nő'
+                - 'hölgy'
+                - 'srác'
+                - 'enby'
+                - 'fiú'
+                - 'lány'
+                - 'haver'
+                - 'pajtás'
+                - 'tesó'
+                - 'nővér'
+                - 'testvér'
         -
-            header: ~
-            values: []
+            header: 'Dicséretek'
+            values:
+                - 'szép'
+                - 'jóképű'
+                - 'cuki'
+                - 'dögös'
+                - 'szexi'
         -
-            header: ~
-            values: []
+            header: 'Kapcsolati leírások'
+            values:
+                - 'barát'
+                - 'partner'
+                - 'pasi'
+                - 'barátnő'
+                - 'enbybarát'
+                - 'örömbarát'
+                - 'férj'
+                - 'feleség'
+                - 'csóktárs'
+                - 'drágám'
+                - 'szeretett'
+                - 'boo'
     flags:
         defaultPronoun: 'they'
 
 calendar:
     enabled: true
-    route: 'calendar'
+    route: 'naptár'
 
 census:
     enabled: false
