@@ -83,7 +83,7 @@ english:
 
 faq:
     enabled: true
-    route: 'GYIK'
+    route: 'gyik'
 
 links:
     enabled: true
