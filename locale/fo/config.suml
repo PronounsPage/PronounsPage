@@ -112,7 +112,7 @@ pronouns:
             ætlað til samskifti á netinum og skulu ikki úttalast.
         morphemes:
             pronoun_nominative: '#'
-            pronoun_genitive: '#''sa'
+            pronoun_genitive: '#sa'
             pronoun_accusative: '#'
             pronoun_dative: '#'
         examples: ['💫', '💙']
