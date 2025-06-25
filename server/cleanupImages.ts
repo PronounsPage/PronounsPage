@@ -1,9 +1,8 @@
 import './setup.ts';
 
-import { S3 } from '@aws-sdk/client-s3';
 import type { ListObjectsV2Output, ObjectIdentifier, _Object } from '@aws-sdk/client-s3';
 
-import { awsConfig, awsParams } from './aws.ts';
+import { s3, s3BucketParams } from './aws.ts';
 import dbConnection from './db.ts';
 
 const FRESH_CUTOFF = 6 * 60 * 60 * 1000; // 6 hours
@@ -108,7 +107,6 @@ async function cleanup(): Promise<void> {
     validateIds('Cards', cards, 50_000);
 
     console.log('--- Cleaning up S3: Images ---');
-    const s3 = new S3(awsConfig);
     let overall = 0;
     let fresh = 0;
     let removed = 0;
@@ -124,7 +122,7 @@ async function cleanup(): Promise<void> {
             Prefix: 'images/',
             MaxKeys: chunkSize,
             ContinuationToken: continuationToken,
-            ...awsParams,
+            ...s3BucketParams,
         });
         if (!objects.Contents) {
             break;
@@ -177,7 +175,7 @@ async function cleanup(): Promise<void> {
                 Delete: {
                     Objects: toRemove,
                 },
-                ...awsParams,
+                ...s3BucketParams,
             });
         }
 
@@ -195,7 +193,7 @@ async function cleanup(): Promise<void> {
             Prefix: 'card/',
             MaxKeys: chunkSize,
             ContinuationToken: continuationToken,
-            ...awsParams,
+            ...s3BucketParams,
         });
         if (!objects.Contents) {
             break;
@@ -231,7 +229,7 @@ async function cleanup(): Promise<void> {
                 Delete: {
                     Objects: toRemove,
                 },
-                ...awsParams,
+                ...s3BucketParams,
             });
         }
 
