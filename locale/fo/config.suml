@@ -179,17 +179,17 @@ inclusive:
             text: 'feminisma'
         -
             key: 'disability and neurodiversity'
-            text: 'dugnaloysi og neurodiversitet'
+            text: 'brek og neurodiversitet'
         -
             key: 'race and nationality'
-            text: 'race and nationality'
+            text: 'rasur og nationalitet'
         -
             key: 'poverty'
             text: 'fátækdømi'
         -
             key: 'mental health'
             text: 'sálarlig heilsa'
-    route: 'inclusive'
+    route: 'inklusjón'
 
 terminology:
     enabled: true
@@ -203,7 +203,7 @@ terminology:
             text: 'romantisk sannføring'
         -
             key: 'tertiary orientation'
-            text: 'triði sannføring'
+            text: 'triða sannføring'
         -
             key: 'gender'
             text: 'kyn'
@@ -380,7 +380,7 @@ profile:
                 - 'systkin'
         -
             header: 'Fagurorð'
-            values: ['vøkur', 'vakur', 'fitt', 'fittur', 'frek', 'frekkur', 'sexut', 'sexuttur']
+            values: ['vøkur', 'vakur', 'fitt', 'fittur', 'frek', 'frekur', 'sexut', 'sexuttur']
         -
             header: 'Sambandslýsingar'
             values:
