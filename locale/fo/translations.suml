@@ -725,8 +725,7 @@ contact:
         eru møguliga ikki tey somu sum fara at lesa tíni boð.
         So um møguligt, vilja vit fegin hava at tú setur teg í samband við okkum á <strong>enskum ella pólskum</strong>.
     team:
-        # name: 'Nevtrala Málráðið Kollektivið'
-        name: '“Neutral Language Council” kollektivið'
+        name: '"Ráðið fyri nevtralt mál" kollektivið'
         nameShort: 'Kollektivið'
         description: >
             Vit eru eitt kvir kollektiv, við endamálinum at seta saman, granska, mynda og
