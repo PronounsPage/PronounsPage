@@ -1,13 +1,13 @@
 {
-    "size": 1586,
+    "size": 1585,
     "size_subset_percent": 100.0,
-    "size_plural": 277,
-    "size_plural_percent": 17.47,
+    "size_plural": 276,
+    "size_plural_percent": 17.41,
     "size_neuter": 828,
-    "size_neuter_percent": 52.21,
-    "size_transition": 1174,
-    "size_transition_subset_percent": 74.02,
-    "size_english": 1557,
+    "size_neuter_percent": 52.24,
+    "size_transition": 1173,
+    "size_transition_subset_percent": 74.01,
+    "size_english": 1556,
     "age": {
         "13": 0.126,
         "14": 0.315,
@@ -92,28 +92,28 @@
         "avg": 24.2,
         "median": 23.0,
         "std": 6.7,
-        "adults": 91.74,
+        "adults": 91.8,
         "adults_count": 1455,
-        "under_30": 84.99,
+        "under_30": 85.05,
         "under_30_count": 1348,
-        "over_30": 14.94,
+        "over_30": 14.95,
         "over_30_count": 237,
-        "under_25": 63.43,
+        "under_25": 63.47,
         "under_25_count": 1006,
-        "over_25": 36.51,
+        "over_25": 36.53,
         "over_25_count": 579
     },
     "neuter": {
-        "rodzaj nijaki": 30.1,
+        "rodzaj nijaki": 30.2,
         "rodzaj neutralny": 79.8,
         "rodzaj niebinarny": 16.6,
-        "rodzaj \u0142osiowy": 5.5,
+        "rodzaj \u0142osiowy": 5.6,
         "nie mam zdania": 8.4,
         "rodzaj nijaki__count": 478.0,
         "rodzaj neutralny__count": 1265.0,
         "rodzaj niebinarny__count": 263.0,
         "rodzaj \u0142osiowy__count": 88.0,
-        "nie mam zdania__count": 134.0
+        "nie mam zdania__count": 133.0
     },
     "neuterByUsers": {
         "rodzaj nijaki": 29.6,
@@ -135,7 +135,7 @@
         "liczba mnoga, rodzaj m\u0119skoosobowy": 14.0,
         "liczba mnoga, rodzaj niem\u0119skoosobowy": 4.2,
         "liczba mnoga, rodzaj neutralny": 3.3,
-        "liczba mnoga, rodzaj postp\u0142ciowy": 1.1,
+        "liczba mnoga, rodzaj postp\u0142ciowy": 1.0,
         "unikanie form nacechowanych p\u0142ciowo": 55.8,
         "rodzaj m\u0119ski__count": 962.0,
         "rodzaj \u017ce\u0144ski__count": 720.0,
@@ -144,38 +144,38 @@
         "liczba mnoga, rodzaj m\u0119skoosobowy__count": 222.0,
         "liczba mnoga, rodzaj niem\u0119skoosobowy__count": 67.0,
         "liczba mnoga, rodzaj neutralny__count": 53.0,
-        "liczba mnoga, rodzaj postp\u0142ciowy__count": 17.0,
+        "liczba mnoga, rodzaj postp\u0142ciowy__count": 16.0,
         "unikanie form nacechowanych p\u0142ciowo__count": 885.0
     },
     "pronounGroupsAggr": {
         "\u0142\u0105cznie: binarne": 77.2,
         "\u0142\u0105cznie: binarne zamiennie": 28.9,
         "\u0142\u0105cznie: wy\u0142\u0105cznie binarne": 15.5,
-        "\u0142\u0105cznie: niebinarne": 81.7,
-        "\u0142\u0105cznie: wy\u0142\u0105cznie niebinarne": 19.0,
-        "\u0142\u0105cznie: mnogie": 17.5,
+        "\u0142\u0105cznie: niebinarne": 81.6,
+        "\u0142\u0105cznie: wy\u0142\u0105cznie niebinarne": 18.9,
+        "\u0142\u0105cznie: mnogie": 17.4,
         "\u0142\u0105cznie: binarne__count": 1224.0,
         "\u0142\u0105cznie: binarne zamiennie__count": 458.0,
         "\u0142\u0105cznie: wy\u0142\u0105cznie binarne__count": 246.0,
-        "\u0142\u0105cznie: niebinarne__count": 1295.0,
-        "\u0142\u0105cznie: wy\u0142\u0105cznie niebinarne__count": 301.0,
-        "\u0142\u0105cznie: mnogie__count": 277.0
+        "\u0142\u0105cznie: niebinarne__count": 1294.0,
+        "\u0142\u0105cznie: wy\u0142\u0105cznie niebinarne__count": 300.0,
+        "\u0142\u0105cznie: mnogie__count": 276.0
     },
     "pluralNouns": {
-        "nie": 39.0,
-        "tak": 10.8,
-        "wymiennie / bez r\u00f3\u017cnicy / nie mam zdania": 50.2,
+        "nie": 39.1,
+        "tak": 10.9,
+        "wymiennie / bez r\u00f3\u017cnicy / nie mam zdania": 50.0,
         "nie__count": 108.0,
         "tak__count": 30.0,
-        "wymiennie / bez r\u00f3\u017cnicy / nie mam zdania__count": 139.0
+        "wymiennie / bez r\u00f3\u017cnicy / nie mam zdania__count": 138.0
     },
     "pluralNonGendered": {
-        "nie": 35.7,
-        "tak": 20.6,
-        "wymiennie / bez r\u00f3\u017cnicy / nie mam zdania": 43.7,
+        "nie": 35.9,
+        "tak": 20.7,
+        "wymiennie / bez r\u00f3\u017cnicy / nie mam zdania": 43.5,
         "nie__count": 99.0,
         "tak__count": 57.0,
-        "wymiennie / bez r\u00f3\u017cnicy / nie mam zdania__count": 121.0
+        "wymiennie / bez r\u00f3\u017cnicy / nie mam zdania__count": 120.0
     },
     "pronouns": {
         "on/jego": 54.3,
@@ -190,7 +190,7 @@
         "ono/eno": 2.0,
         "onu/jenu": 7.4,
         "onu/jejo": 1.5,
-        "ne/nego": 1.3,
+        "ne/nego": 1.2,
         "oni/ich": 15.6,
         "one/ich": 4.5,
         "oni/e/ich": 2.8,
@@ -217,7 +217,7 @@
         "ono/eno__count": 32.0,
         "onu/jenu__count": 118.0,
         "onu/jejo__count": 23.0,
-        "ne/nego__count": 20.0,
+        "ne/nego__count": 19.0,
         "oni/ich__count": 248.0,
         "one/ich__count": 71.0,
         "oni/e/ich__count": 45.0,
@@ -234,40 +234,40 @@
         "'n'/je'__count": 18.0
     },
     "pronounsAggr": {
-        "\u0142\u0105cznie: binarne": 71.3,
+        "\u0142\u0105cznie: binarne": 71.4,
         "\u0142\u0105cznie: binarne zamiennie": 22.1,
         "\u0142\u0105cznie: wy\u0142\u0105cznie binarne": 20.7,
         "\u0142\u0105cznie: neutralne": 48.4,
-        "\u0142\u0105cznie: postp\u0142ciowe": 8.3,
+        "\u0142\u0105cznie: postp\u0142ciowe": 8.2,
         "\u0142\u0105cznie: mnogie": 21.0,
         "\u0142\u0105cznie: graficzne": 32.8,
         "\u0142\u0105cznie: binarne__count": 1131.0,
         "\u0142\u0105cznie: binarne zamiennie__count": 351.0,
         "\u0142\u0105cznie: wy\u0142\u0105cznie binarne__count": 328.0,
         "\u0142\u0105cznie: neutralne__count": 767.0,
-        "\u0142\u0105cznie: postp\u0142ciowe__count": 131.0,
+        "\u0142\u0105cznie: postp\u0142ciowe__count": 130.0,
         "\u0142\u0105cznie: mnogie__count": 333.0,
         "\u0142\u0105cznie: graficzne__count": 520.0
     },
     "nouns": {
         "maskulatywy": 68.3,
-        "feminatywy": 39.0,
+        "feminatywy": 39.1,
         "neutratywy": 15.4,
         "dukatywy": 5.4,
-        "iksatywy": 15.9,
+        "iksatywy": 15.8,
         "osobatywy": 74.4,
         "maskulatywy__count": 1083.0,
         "feminatywy__count": 619.0,
         "neutratywy__count": 244.0,
         "dukatywy__count": 86.0,
-        "iksatywy__count": 252.0,
+        "iksatywy__count": 251.0,
         "osobatywy__count": 1180.0
     },
     "honorifics": {
-        "\u201eper ty\u201d": 67.5,
-        "\u201eper wy\u201d": 29.3,
-        "pan": 32.0,
-        "pani": 24.1,
+        "\u201eper ty\u201d": 67.6,
+        "\u201eper wy\u201d": 29.2,
+        "pan": 32.1,
+        "pani": 24.2,
         "pa\u0144stwo (l. poj.)": 29.0,
         "pa\u0144stwo (l. mn.)": 32.1,
         "pa\u0144": 4.0,
@@ -278,7 +278,7 @@
         "osoba": 28.6,
         "\u0142\u0105cznie: wy\u0142\u0105cznie ty": 10.4,
         "\u201eper ty\u201d__count": 1071.0,
-        "\u201eper wy\u201d__count": 464.0,
+        "\u201eper wy\u201d__count": 463.0,
         "pan__count": 508.0,
         "pani__count": 383.0,
         "pa\u0144stwo (l. poj.)__count": 460.0,
@@ -295,12 +295,12 @@
         "nie chc\u0119, pasuj\u0105 mi normatywne, binarne formy": 23.2,
         "nic, u\u017cywam takich form": 8.6,
         "strach przed stygmatyzacj\u0105 z powodu \u201eniepoprawnego\u201d j\u0119zyka": 32.5,
-        "strach przed transfobi\u0105/enbyfobi\u0105": 55.7,
+        "strach przed transfobi\u0105/enbyfobi\u0105": 55.6,
         "ci\u0119\u017cko mi si\u0119 przyzwyczai\u0107": 23.5,
         "nie jestem wyoutowanx": 29.5,
         "problemy z opanowaniem gramatyki tych form": 16.7,
         "nie chc\u0119 innym sprawia\u0107 problem\u00f3w, robi\u0107 zamieszania": 45.5,
-        "m\u0119czy mnie t\u0142umaczenie tematu, nie chc\u0119 \u015bci\u0105ga\u0107 uwagi na temat mojej p\u0142ci": 56.2,
+        "m\u0119czy mnie t\u0142umaczenie tematu, nie chc\u0119 \u015bci\u0105ga\u0107 uwagi na temat mojej p\u0142ci": 56.3,
         "nie chc\u0119 by\u0107 odebranx jako nieprofesjonalnx, boj\u0119 si\u0119 wy\u015bmiania": 25.7,
         "\u017cadna z proponowanych form mi nie odpowiada": 9.7,
         "jeszcze nie wiem, kt\u00f3rych form chc\u0119 u\u017cywa\u0107": 13.1,
@@ -309,7 +309,7 @@
         "nie chc\u0119, pasuj\u0105 mi normatywne, binarne formy__count": 368.0,
         "nic, u\u017cywam takich form__count": 137.0,
         "strach przed stygmatyzacj\u0105 z powodu \u201eniepoprawnego\u201d j\u0119zyka__count": 515.0,
-        "strach przed transfobi\u0105/enbyfobi\u0105__count": 883.0,
+        "strach przed transfobi\u0105/enbyfobi\u0105__count": 882.0,
         "ci\u0119\u017cko mi si\u0119 przyzwyczai\u0107__count": 373.0,
         "nie jestem wyoutowanx__count": 468.0,
         "problemy z opanowaniem gramatyki tych form__count": 265.0,
@@ -322,32 +322,32 @@
         "poczucie osamotnienia w u\u017cywaniu nienormatywnych form__count": 395.0
     },
     "groups": {
-        "rodzaj m\u0119skoosobowy": 77.7,
+        "rodzaj m\u0119skoosobowy": 77.8,
         "rodzaj niem\u0119skoosobowy / \u017ce\u0144skoosobowy": 39.2,
         "rodzaj neutralny w liczbie mnogiej": 17.4,
         "rodzaj postp\u0142ciowy w liczbie mnogiej": 4.0,
-        "neozaimek \u201eonie\u201d": 2.8,
+        "neozaimek \u201eonie\u201d": 2.7,
         "rodzaj m\u0119skoosobowy__count": 1233.0,
         "rodzaj niem\u0119skoosobowy / \u017ce\u0144skoosobowy__count": 621.0,
         "rodzaj neutralny w liczbie mnogiej__count": 276.0,
         "rodzaj postp\u0142ciowy w liczbie mnogiej__count": 64.0,
-        "neozaimek \u201eonie\u201d__count": 44.0
+        "neozaimek \u201eonie\u201d__count": 43.0
     },
     "reasons": {
         "Manifest Niebinarnej Polszczyzny": 5.9,
-        "popularno\u015b\u0107 danej formy": 10.4,
+        "popularno\u015b\u0107 danej formy": 10.3,
         "opinie os\u00f3b eksperckich": 7.8,
         "presja otoczenia": 13.2,
         "bli\u017csze identyfikowanie si\u0119 z dan\u0105 binarn\u0105 p\u0142ci\u0105": 30.8,
-        "komfort, poczucie dopasowania, vibe": 68.3,
+        "komfort, poczucie dopasowania, vibe": 68.4,
         "estetyka, brzmienie": 38.7,
-        "przyzwyczajenie": 43.9,
-        "\u0142atwo\u015b\u0107 u\u017cycia": 50.1,
+        "przyzwyczajenie": 44.0,
+        "\u0142atwo\u015b\u0107 u\u017cycia": 50.2,
         "u\u017cywanie tych form daje mi eufori\u0119 p\u0142ciow\u0105": 47.2,
         "inspiracja ksi\u0105\u017ck\u0105, filmem, serialem, \u2026": 4.9,
         "inspiracja osob\u0105 z mojego otoczenia": 12.0,
         "Manifest Niebinarnej Polszczyzny__count": 94.0,
-        "popularno\u015b\u0107 danej formy__count": 165.0,
+        "popularno\u015b\u0107 danej formy__count": 164.0,
         "opinie os\u00f3b eksperckich__count": 123.0,
         "presja otoczenia__count": 210.0,
         "bli\u017csze identyfikowanie si\u0119 z dan\u0105 binarn\u0105 p\u0142ci\u0105__count": 488.0,
@@ -365,7 +365,7 @@
         "nie chc\u0119 odpowiada\u0107": 2.5,
         "\u017ce\u0144skie": 27.2,
         "m\u0119skie__count": 434.0,
-        "neutralne p\u0142ciowo__count": 654.0,
+        "neutralne p\u0142ciowo__count": 653.0,
         "nie chc\u0119 odpowiada\u0107__count": 40.0,
         "\u017ce\u0144skie__count": 431.0
     },
@@ -374,20 +374,20 @@
         "jest neutraln\u0105/unisex form\u0105 imienia nadanego mi przez rodzic\u00f3w": 14.7,
         "nic, u\u017cywam imienia nadanego mi przez rodzic\u00f3w": 26.7,
         "wybra\u0142_m na imi\u0119 rzeczownik, kt\u00f3ry tradycyjnie nie by\u0142 u\u017cywany jako imi\u0119": 6.6,
-        "wybra\u0142_m nacechowane binarnie imi\u0119 niezwi\u0105zane z tym nadanym mi przez rodzic\u00f3w": 20.4,
+        "wybra\u0142_m nacechowane binarnie imi\u0119 niezwi\u0105zane z tym nadanym mi przez rodzic\u00f3w": 20.3,
         "wybra\u0142_m neutralne/unisex imi\u0119 niezwi\u0105zane z tym nadanym mi przez rodzic\u00f3w": 24.3,
         "jest form\u0105 przeciwnej p\u0142ci binarnej imienia nadanego mi przez rodzic\u00f3w__count": 33.0,
         "jest neutraln\u0105/unisex form\u0105 imienia nadanego mi przez rodzic\u00f3w__count": 233.0,
         "nic, u\u017cywam imienia nadanego mi przez rodzic\u00f3w__count": 423.0,
         "wybra\u0142_m na imi\u0119 rzeczownik, kt\u00f3ry tradycyjnie nie by\u0142 u\u017cywany jako imi\u0119__count": 104.0,
-        "wybra\u0142_m nacechowane binarnie imi\u0119 niezwi\u0105zane z tym nadanym mi przez rodzic\u00f3w__count": 323.0,
+        "wybra\u0142_m nacechowane binarnie imi\u0119 niezwi\u0105zane z tym nadanym mi przez rodzic\u00f3w__count": 322.0,
         "wybra\u0142_m neutralne/unisex imi\u0119 niezwi\u0105zane z tym nadanym mi przez rodzic\u00f3w__count": 385.0
     },
     "namesAggr": {
-        "\u0142\u0105cznie: nadane": 43.4,
+        "\u0142\u0105cznie: nadane": 43.5,
         "\u0142\u0105cznie: wybrane": 51.2,
         "\u0142\u0105cznie: nadane__count": 689.0,
-        "\u0142\u0105cznie: wybrane__count": 812.0
+        "\u0142\u0105cznie: wybrane__count": 811.0
     },
     "namesDeclension": {
         "Nie": 32.2,
@@ -395,7 +395,7 @@
         "Tak, z u\u017cyciem ko\u0144c\u00f3wek typowych dla imion ko\u0144cz\u0105cych si\u0119 na -a": 28.4,
         "Tak, z u\u017cyciem ko\u0144c\u00f3wek typowych dla m\u0119skich imion": 34.6,
         "Tak, z u\u017cyciem ko\u0144c\u00f3wek typowych dla rodzaju postp\u0142ciowego/dukaizm\u00f3w": 0.5,
-        "Nie__count": 511.0,
+        "Nie__count": 510.0,
         "Tak, w inny spos\u00f3b (wpisz w komentarzu odmian\u0119 imienia lub same ko\u0144c\u00f3wki wg wzoru)__count": 50.0,
         "Tak, z u\u017cyciem ko\u0144c\u00f3wek typowych dla imion ko\u0144cz\u0105cych si\u0119 na -a__count": 450.0,
         "Tak, z u\u017cyciem ko\u0144c\u00f3wek typowych dla m\u0119skich imion__count": 548.0,
@@ -406,7 +406,7 @@
         "he/him": 41.0,
         "she/her": 28.4,
         "they/them/themselves": 41.1,
-        "they/them/themself": 67.2,
+        "they/them/themself": 67.3,
         "it/its": 13.2,
         "one/one's": 4.3,
         "ae/aer": 1.3,
@@ -427,9 +427,9 @@
         "ze/hir": 1.2,
         "ze/zir": 2.7,
         "zhe/zher": 0.6,
-        "nie mam preferencji po angielsku": 4.9,
+        "nie mam preferencji po angielsku": 4.8,
         "bez u\u017cycia zaimk\u00f3w (nounself, emojiself, \u2026)": 3.0,
-        "\u0142\u0105cznie: they": 85.8,
+        "\u0142\u0105cznie: they": 85.9,
         "\u0142\u0105cznie: neozaimki": 11.1,
         "nie znam / nie u\u017cywam angielskiego__count": 29.0,
         "he/him__count": 650.0,
@@ -456,7 +456,7 @@
         "ze/hir__count": 19.0,
         "ze/zir__count": 43.0,
         "zhe/zher__count": 9.0,
-        "nie mam preferencji po angielsku__count": 77.0,
+        "nie mam preferencji po angielsku__count": 76.0,
         "bez u\u017cycia zaimk\u00f3w (nounself, emojiself, \u2026)__count": 47.0,
         "\u0142\u0105cznie: they__count": 1361.0,
         "\u0142\u0105cznie: neozaimki__count": 176.0
@@ -464,7 +464,7 @@
     "labelsGender": {
         "niebinarn_": 61.9,
         "niebinie": 8.4,
-        "ap\u0142ciow_": 13.7,
+        "ap\u0142ciow_": 13.8,
         "agenderow_": 7.7,
         "bip\u0142ciow_": 1.5,
         "bigenderow_": 0.8,
@@ -493,7 +493,7 @@
         "rozwa\u017caj\u0105c_ swoj\u0105 p\u0142e\u0107": 7.2,
         "transkobiec_": 3.5,
         "trans kobieta": 3.2,
-        "transm\u0119sk_": 12.5,
+        "transm\u0119sk_": 12.6,
         "trans m\u0119\u017cczyzna": 7.7,
         "transgenderow_": 5.0,
         "transp\u0142ciow_": 26.5,
@@ -504,13 +504,13 @@
         "kobieta": 7.9,
         "m\u0119sk_": 6.4,
         "m\u0119\u017cczyzna": 8.3,
-        "osoba": 42.2,
+        "osoba": 42.3,
         "nonbinary": 69.3,
-        "enby": 49.7,
+        "enby": 49.8,
         "nb": 43.0,
         "agender": 24.9,
         "bigender": 2.5,
-        "queer": 57.8,
+        "queer": 57.9,
         "androgyne": 9.5,
         "aporagender": 0.2,
         "autygender": 3.8,
@@ -520,7 +520,7 @@
         "maverique": 0.8,
         "xenogender": 4.0,
         "neutrois": 1.8,
-        "genderqueer": 30.6,
+        "genderqueer": 30.7,
         "pangender": 0.6,
         "genderfluid": 19.3,
         "genderflux": 3.6,
@@ -560,7 +560,7 @@
         "panp\u0142ciow___count": 8.0,
         "pangenderow___count": 4.0,
         "p\u0142ynnop\u0142ciow___count": 125.0,
-        "p\u0142ynnogenderow___count": 56.0,
+        "p\u0142ynnogenderow___count": 55.0,
         "zmiennop\u0142ciow___count": 71.0,
         "zmiennogenderow___count": 31.0,
         "rozwa\u017caj\u0105c_ swoj\u0105 p\u0142e\u0107__count": 114.0,
@@ -610,10 +610,10 @@
         "\u0142\u0105cznie: binarne__count": 541.0
     },
     "labelsAttractionSplit": {
-        "nie": 48.5,
-        "tak": 51.5,
+        "nie": 48.6,
+        "tak": 51.4,
         "nie__count": 770.0,
-        "tak__count": 816.0
+        "tak__count": 815.0
     },
     "labelsSexuality": {
         "homoseksualn_": 14.1,
@@ -630,7 +630,7 @@
         "safick_": 7.6,
         "safonka": 4.2,
         "achille\u0144sk_": 2.1,
-        "queer": 59.0,
+        "queer": 59.1,
         "queerejsk_": 2.1,
         "enbia\u0144sk_": 2.5,
         "peda\u0142_ka": 23.3,
@@ -648,7 +648,7 @@
         "wenuzyjsk_": 0.1,
         "toryjsk_": 0.3,
         "triksijsk_": 0.4,
-        "aseksualn_": 26.0,
+        "aseksualn_": 26.1,
         "demiseksualn_": 13.3,
         "szaroseksualn_": 3.4,
         "pomoseksualn_": 0.1,
@@ -668,7 +668,7 @@
         "gay__count": 446.0,
         "safick___count": 120.0,
         "safonka__count": 67.0,
-        "achille\u0144sk___count": 34.0,
+        "achille\u0144sk___count": 33.0,
         "queer__count": 936.0,
         "queerejsk___count": 33.0,
         "enbia\u0144sk___count": 39.0,
@@ -699,8 +699,8 @@
         "homoromantyczn_": 11.3,
         "heteroromantyczn_": 2.7,
         "ceteroromantyczn_": 0.2,
-        "biromantyczn_": 21.4,
-        "panromantyczn_": 22.5,
+        "biromantyczn_": 21.5,
+        "panromantyczn_": 22.6,
         "multiromantyczn_": 2.1,
         "omniromantyczn_": 4.7,
         "poliromantyczn_": 9.2,
@@ -713,7 +713,7 @@
         "queer": 52.1,
         "queerejsk_": 2.6,
         "enbia\u0144sk_": 2.7,
-        "peda\u0142": 17.6,
+        "peda\u0142": 17.5,
         "peda\u0142ka": 5.5,
         "peda\u0142_ka": 7.2,
         "dyke": 3.4,
@@ -736,7 +736,8 @@
         "pomoromantyczn_": 0.1,
         "bez etykiety": 11.5,
         "\u0142\u0105cznie: mspec": 44.4,
-        "\u0142\u0105cznie: aspec": 38.2,
+        "\u0142\u0105cznie: aspec": 38.3,
+        "\u0142\u0105cznie: peda\u0142": 21.2,
         "homoromantyczn___count": 92.0,
         "heteroromantyczn___count": 22.0,
         "ceteroromantyczn___count": 2.0,
@@ -754,7 +755,7 @@
         "queer__count": 425.0,
         "queerejsk___count": 21.0,
         "enbia\u0144sk___count": 22.0,
-        "peda\u0142__count": 144.0,
+        "peda\u0142__count": 143.0,
         "peda\u0142ka__count": 45.0,
         "peda\u0142_ka__count": 59.0,
         "dyke__count": 28.0,
@@ -777,23 +778,24 @@
         "pomoromantyczn___count": 1.0,
         "bez etykiety__count": 94.0,
         "\u0142\u0105cznie: mspec__count": 362.0,
-        "\u0142\u0105cznie: aspec__count": 312.0
+        "\u0142\u0105cznie: aspec__count": 312.0,
+        "\u0142\u0105cznie: peda\u0142__count": 173.0
     },
     "transtionAnswered": {
         "nie": 26.0,
         "tak": 74.0,
         "nie__count": 412.0,
-        "tak__count": 1174.0
+        "tak__count": 1173.0
     },
     "transitionSocial": {
-        "jeszcze nie wiem": 4.3,
+        "jeszcze nie wiem": 4.2,
         "nie chc\u0119 odpowiada\u0107": 0.5,
         "nie zamierzam": 2.8,
         "przechodz\u0119, we wszystkich obszarach \u017cycia": 23.2,
         "przechodz\u0119/przesz\u0142_m detranzycj\u0119": 1.4,
         "w cz\u0119\u015bci miejsc tak, w cz\u0119\u015bci nie": 60.1,
         "zamierzam zacz\u0105\u0107 w przysz\u0142o\u015bci": 7.2,
-        "jeszcze nie wiem__count": 50.0,
+        "jeszcze nie wiem__count": 49.0,
         "nie chc\u0119 odpowiada\u0107__count": 6.0,
         "nie zamierzam__count": 33.0,
         "przechodz\u0119, we wszystkich obszarach \u017cycia__count": 272.0,
@@ -803,33 +805,32 @@
     },
     "transitionSocialSentiment": {
         "positive": 90.5,
-        "neutral": 4.8,
+        "neutral": 4.7,
         "negative": 4.2,
-        "non-positive": 9.0
+        "non-positive": 8.9
     },
     "transitionName": {
         "jestem w trakcie": 6.2,
-        "jeszcze nie wiem": 22.7,
-        "ju\u017c przesz\u0142_m proces": 11.0,
+        "jeszcze nie wiem": 22.8,
+        "ju\u017c przesz\u0142_m proces": 10.9,
         "nie chc\u0119 odpowiada\u0107": 0.3,
         "nie zamierzam": 23.1,
         "zamierzam przej\u015b\u0107 w przysz\u0142o\u015bci": 35.7,
         "jestem w trakcie__count": 73.0,
         "jeszcze nie wiem__count": 267.0,
-        "ju\u017c przesz\u0142_m proces__count": 129.0,
+        "ju\u017c przesz\u0142_m proces__count": 128.0,
         "nie chc\u0119 odpowiada\u0107__count": 4.0,
         "nie zamierzam__count": 271.0,
         "zamierzam przej\u015b\u0107 w przysz\u0142o\u015bci__count": 419.0
     },
     "transitionNameSentiment": {
-        "positive": 52.9,
-        "neutral": 23.0,
+        "positive": 52.8,
+        "neutral": 23.1,
         "negative": 23.1,
-        "non-positive": 46.1
+        "non-positive": 46.2
     },
     "transitionMarker": {
         "jestem w trakcie procesu zmiany na drugi znacznik binarny": 1.7,
-        "jestem w trakcie procesu zmiany na opcj\u0119 neutran\u0105": 0.1,
         "jeszcze nie wiem": 20.2,
         "ju\u017c przesz\u0142_m proces zmiany na drugi znacznik binarny": 2.1,
         "ju\u017c przesz\u0142_m proces zmiany na opcj\u0119 neutran\u0105": 0.5,
@@ -839,7 +840,6 @@
         "zamierzam przej\u015b\u0107 w przysz\u0142o\u015bci, tylko je\u015bli w Polsce b\u0119dzie dost\u0119pna opcja neutralna": 34.4,
         "zamierzam przej\u015b\u0107 w przysz\u0142o\u015bci, tylko je\u015bli w Polsce b\u0119dzie mo\u017cliwe usuni\u0119cie znacznika": 8.9,
         "jestem w trakcie procesu zmiany na drugi znacznik binarny__count": 20.0,
-        "jestem w trakcie procesu zmiany na opcj\u0119 neutran\u0105__count": 1.0,
         "jeszcze nie wiem__count": 237.0,
         "ju\u017c przesz\u0142_m proces zmiany na drugi znacznik binarny__count": 25.0,
         "ju\u017c przesz\u0142_m proces zmiany na opcj\u0119 neutran\u0105__count": 6.0,
@@ -850,7 +850,7 @@
         "zamierzam przej\u015b\u0107 w przysz\u0142o\u015bci, tylko je\u015bli w Polsce b\u0119dzie mo\u017cliwe usuni\u0119cie znacznika__count": 104.0
     },
     "transitionMarkerSentiment": {
-        "positive": 60.0,
+        "positive": 59.9,
         "neutral": 20.8,
         "negative": 18.5,
         "non-positive": 39.3
@@ -861,54 +861,52 @@
         "nie zamierzam": 17.6,
         "przechodz\u0119/przesz\u0142_m detranzycj\u0119": 1.4,
         "tak": 47.8,
-        "zamierzam zacz\u0105\u0107 w przysz\u0142o\u015bci": 16.4,
+        "zamierzam zacz\u0105\u0107 w przysz\u0142o\u015bci": 16.3,
         "jeszcze nie wiem__count": 167.0,
         "nie chc\u0119 odpowiada\u0107__count": 20.0,
         "nie zamierzam__count": 207.0,
         "przechodz\u0119/przesz\u0142_m detranzycj\u0119__count": 16.0,
         "tak__count": 561.0,
-        "zamierzam zacz\u0105\u0107 w przysz\u0142o\u015bci__count": 192.0
+        "zamierzam zacz\u0105\u0107 w przysz\u0142o\u015bci__count": 191.0
     },
     "transitionPhysicalSentiment": {
-        "positive": 64.2,
+        "positive": 64.1,
         "neutral": 15.9,
         "negative": 19.0,
         "non-positive": 34.9
     },
     "transitionHormonal": {
-        "jeszcze nie wiem": 26.7,
+        "jeszcze nie wiem": 26.8,
         "nie chc\u0119 odpowiada\u0107": 1.0,
-        "nie zamierzam": 33.0,
+        "nie zamierzam": 33.1,
         "przechodz\u0119/przesz\u0142_m detranzycj\u0119": 0.5,
         "przyjmuj\u0119 hormony": 13.9,
         "stosuj\u0119 microdosing": 2.0,
-        "zamierzam zacz\u0105\u0107 w przysz\u0142o\u015bci": 22.0,
+        "zamierzam zacz\u0105\u0107 w przysz\u0142o\u015bci": 21.9,
         "jeszcze nie wiem__count": 314.0,
         "nie chc\u0119 odpowiada\u0107__count": 12.0,
         "nie zamierzam__count": 388.0,
         "przechodz\u0119/przesz\u0142_m detranzycj\u0119__count": 6.0,
         "przyjmuj\u0119 hormony__count": 163.0,
         "stosuj\u0119 microdosing__count": 24.0,
-        "zamierzam zacz\u0105\u0107 w przysz\u0142o\u015bci__count": 258.0
+        "zamierzam zacz\u0105\u0107 w przysz\u0142o\u015bci__count": 257.0
     },
     "transitionHormonalSentiment": {
-        "positive": 37.9,
-        "neutral": 27.7,
-        "negative": 33.5,
-        "non-positive": 61.2
+        "positive": 37.8,
+        "neutral": 27.8,
+        "negative": 33.6,
+        "non-positive": 61.4
     },
     "transitionSurgical": {
         "jeszcze nie wiem": 26.0,
         "nie chc\u0119 odpowiada\u0107": 0.8,
         "nie zamierzam": 31.8,
-        "przechodz\u0119/przesz\u0142_m detranzycj\u0119": 0.1,
         "przesz\u0142_m cz\u0119\u015b\u0107 z zabieg\u00f3w, kt\u00f3re chc\u0119 przej\u015b\u0107": 2.0,
         "przesz\u0142_m ju\u017c wszystkie zabiegi, kt\u00f3re chc\u0119 przej\u015b\u0107": 3.2,
         "zamierzam przej\u015b\u0107 w przysz\u0142o\u015bci": 35.9,
         "jeszcze nie wiem__count": 305.0,
         "nie chc\u0119 odpowiada\u0107__count": 9.0,
         "nie zamierzam__count": 373.0,
-        "przechodz\u0119/przesz\u0142_m detranzycj\u0119__count": 1.0,
         "przesz\u0142_m cz\u0119\u015b\u0107 z zabieg\u00f3w, kt\u00f3re chc\u0119 przej\u015b\u0107__count": 23.0,
         "przesz\u0142_m ju\u017c wszystkie zabiegi, kt\u00f3re chc\u0119 przej\u015b\u0107__count": 38.0,
         "zamierzam przej\u015b\u0107 w przysz\u0142o\u015bci__count": 421.0
@@ -916,8 +914,8 @@
     "transitionSurgicalSentiment": {
         "positive": 41.1,
         "neutral": 26.8,
-        "negative": 31.9,
-        "non-positive": 58.7
+        "negative": 31.8,
+        "non-positive": 58.6
     },
     "diff": {
         "spis-2021": {
@@ -928,7 +926,7 @@
                 "std": 0.6,
                 "adults": 20.8,
                 "adults_count": -107,
-                "under_30": -7.4,
+                "under_30": -7.3,
                 "under_30_count": -685,
                 "over_30": 7.3,
                 "over_30_count": 69
@@ -941,7 +939,7 @@
                 "liczba mnoga, rodzaj m\u0119skoosobowy": 0.6,
                 "liczba mnoga, rodzaj niem\u0119skoosobowy": -1.2,
                 "liczba mnoga, rodzaj neutralny": 0.7,
-                "liczba mnoga, rodzaj postp\u0142ciowy": 0.0
+                "liczba mnoga, rodzaj postp\u0142ciowy": -0.1
             },
             "pronouns": {
                 "on/jego": 5.2,
@@ -955,7 +953,7 @@
                 "ono/eno": -0.8,
                 "onu/jenu": 0.1,
                 "onu/jejo": -1.0,
-                "ne/nego": -0.8,
+                "ne/nego": -0.9,
                 "oni/ich": -7.4,
                 "one/ich": -2.2,
                 "oni/e/ich": -2.2,
@@ -972,16 +970,16 @@
             },
             "nouns": {
                 "maskulatywy": -0.2,
-                "feminatywy": -10.1,
+                "feminatywy": -10.0,
                 "neutratywy": 3.4,
                 "dukatywy": -4.9,
                 "osobatywy": 7.7
             },
             "honorifics": {
-                "\u201eper ty\u201d": -1.1,
-                "\u201eper wy\u201d": -1.3,
-                "pan": 0.0,
-                "pani": -6.3,
+                "\u201eper ty\u201d": -1.0,
+                "\u201eper wy\u201d": -1.4,
+                "pan": 0.1,
+                "pani": -6.2,
                 "pa\u0144": -4.0,
                 "panu": -3.5
             },
@@ -989,7 +987,7 @@
                 "he/him": 2.3,
                 "she/her": -6.8,
                 "they/them/themselves": 2.3,
-                "they/them/themself": 6.4,
+                "they/them/themself": 6.5,
                 "it/its": 5.7,
                 "one/one's": 0.5,
                 "ae/aer": -0.6,
@@ -1014,7 +1012,7 @@
             "labelsGender": {
                 "niebinarn_": 4.7,
                 "niebinie": 1.5,
-                "ap\u0142ciow_": 3.2,
+                "ap\u0142ciow_": 3.3,
                 "agenderow_": 0.0,
                 "bigenderow_": -1.1,
                 "k\u0142ir": 2.6,
@@ -1041,7 +1039,7 @@
                 "rozwa\u017caj\u0105c_ swoj\u0105 p\u0142e\u0107": -8.5,
                 "transkobiec_": 2.6,
                 "trans kobieta": 2.2,
-                "transm\u0119sk_": 5.5,
+                "transm\u0119sk_": 5.6,
                 "trans m\u0119\u017cczyzna": 3.3,
                 "transgenderow_": 0.5,
                 "transp\u0142ciow_": 12.1,
@@ -1053,10 +1051,10 @@
                 "m\u0119sk_": 1.0,
                 "m\u0119\u017cczyzna": 2.2,
                 "nonbinary": 1.2,
-                "enby": 5.9,
+                "enby": 6.0,
                 "agender": 4.0,
                 "bigender": -2.1,
-                "queer": 17.3,
+                "queer": 17.4,
                 "androgyne": -1.5,
                 "aporagender": -0.7,
                 "autygender": 1.8,
@@ -1066,7 +1064,7 @@
                 "maverique": -0.1,
                 "xenogender": 1.5,
                 "neutrois": -1.0,
-                "genderqueer": 6.9,
+                "genderqueer": 7.0,
                 "pangender": -1.5,
                 "genderfluid": -2.4,
                 "genderflux": -1.8,
@@ -1086,7 +1084,7 @@
                 "median": 4.0,
                 "std": 1.2,
                 "adults": 26.8,
-                "under_30": -8.5
+                "under_30": -8.4
             },
             "pronounGroups": {
                 "rodzaj m\u0119ski": -1.1,
@@ -1096,16 +1094,16 @@
                 "liczba mnoga, rodzaj m\u0119skoosobowy": -4.4,
                 "liczba mnoga, rodzaj niem\u0119skoosobowy": -1.9,
                 "liczba mnoga, rodzaj neutralny": -1.9,
-                "liczba mnoga, rodzaj postp\u0142ciowy": -1.4,
+                "liczba mnoga, rodzaj postp\u0142ciowy": -1.5,
                 "unikanie form nacechowanych p\u0142ciowo": -2.5
             },
             "pronounGroupsAggr": {
                 "\u0142\u0105cznie: binarne": -2.6,
                 "\u0142\u0105cznie: binarne zamiennie": -1.7,
                 "\u0142\u0105cznie: wy\u0142\u0105cznie binarne": -0.2,
-                "\u0142\u0105cznie: niebinarne": 0.8,
-                "\u0142\u0105cznie: wy\u0142\u0105cznie niebinarne": 3.5,
-                "\u0142\u0105cznie: mnogie": -5.5
+                "\u0142\u0105cznie: niebinarne": 0.7,
+                "\u0142\u0105cznie: wy\u0142\u0105cznie niebinarne": 3.4,
+                "\u0142\u0105cznie: mnogie": -5.6
             },
             "pronouns": {
                 "on/jego": -0.8,
@@ -1119,7 +1117,7 @@
                 "ono/eno": -0.9,
                 "onu/jenu": -1.7,
                 "onu/jejo": -1.0,
-                "ne/nego": -1.0,
+                "ne/nego": -1.1,
                 "oni/ich": -5.3,
                 "one/ich": -1.8,
                 "oni/e/ich": -1.0,
@@ -1136,27 +1134,27 @@
                 "'n'/je'": -1.0
             },
             "pronounsAggr": {
-                "\u0142\u0105cznie: binarne": -0.9,
+                "\u0142\u0105cznie: binarne": -0.8,
                 "\u0142\u0105cznie: binarne zamiennie": -2.6,
                 "\u0142\u0105cznie: wy\u0142\u0105cznie binarne": 4.1,
                 "\u0142\u0105cznie: neutralne": 5.3,
-                "\u0142\u0105cznie: postp\u0142ciowe": -2.7,
+                "\u0142\u0105cznie: postp\u0142ciowe": -2.8,
                 "\u0142\u0105cznie: mnogie": -7.5,
                 "\u0142\u0105cznie: graficzne": -13.3
             },
             "nouns": {
                 "maskulatywy": 0.5,
-                "feminatywy": -0.5,
+                "feminatywy": -0.4,
                 "neutratywy": 1.1,
                 "dukatywy": -3.5,
-                "iksatywy": -8.3,
+                "iksatywy": -8.4,
                 "osobatywy": 9.0
             },
             "honorifics": {
-                "\u201eper ty\u201d": -2.1,
-                "\u201eper wy\u201d": 3.2,
-                "pan": -5.9,
-                "pani": -5.2,
+                "\u201eper ty\u201d": -2.0,
+                "\u201eper wy\u201d": 3.1,
+                "pan": -5.8,
+                "pani": -5.1,
                 "pa\u0144stwo (l. poj.)": -0.9,
                 "pa\u0144stwo (l. mn.)": 0.4,
                 "pa\u0144": -2.4,
@@ -1167,19 +1165,19 @@
                 "nie chc\u0119, pasuj\u0105 mi normatywne, binarne formy": -2.4,
                 "nic, u\u017cywam takich form": -0.8,
                 "strach przed stygmatyzacj\u0105 z powodu \u201eniepoprawnego\u201d j\u0119zyka": -13.6,
-                "strach przed transfobi\u0105/enbyfobi\u0105": -7.0,
+                "strach przed transfobi\u0105/enbyfobi\u0105": -7.1,
                 "ci\u0119\u017cko mi si\u0119 przyzwyczai\u0107": -12.6
             },
             "groups": {
-                "rodzaj m\u0119skoosobowy": 0.9,
+                "rodzaj m\u0119skoosobowy": 1.0,
                 "rodzaj niem\u0119skoosobowy / \u017ce\u0144skoosobowy": 7.9,
                 "rodzaj neutralny w liczbie mnogiej": -1.4,
                 "rodzaj postp\u0142ciowy w liczbie mnogiej": -1.8,
-                "neozaimek \u201eonie\u201d": -1.7
+                "neozaimek \u201eonie\u201d": -1.8
             },
             "reasons": {
                 "Manifest Niebinarnej Polszczyzny": -4.8,
-                "popularno\u015b\u0107 danej formy": -15.0,
+                "popularno\u015b\u0107 danej formy": -15.1,
                 "opinie os\u00f3b eksperckich": -8.1,
                 "presja otoczenia": -10.2,
                 "bli\u017csze identyfikowanie si\u0119 z dan\u0105 binarn\u0105 p\u0142ci\u0105": -22.2
@@ -1188,7 +1186,7 @@
                 "he/him": -5.0,
                 "she/her": -6.2,
                 "they/them/themselves": 0.2,
-                "they/them/themself": 5.3,
+                "they/them/themself": 5.4,
                 "it/its": -3.7,
                 "one/one's": -0.7,
                 "ae/aer": -1.1,
@@ -1209,7 +1207,7 @@
                 "ze/hir": -0.8,
                 "ze/zir": -1.8,
                 "zhe/zher": -0.7,
-                "\u0142\u0105cznie: they": 4.7,
+                "\u0142\u0105cznie: they": 4.8,
                 "\u0142\u0105cznie: neozaimki": -9.4
             }
         },
@@ -1227,7 +1225,7 @@
                 "over_30_count": -2
             },
             "neuter": {
-                "rodzaj nijaki": 14.0,
+                "rodzaj nijaki": 14.1,
                 "rodzaj neutralny": 10.7,
                 "nie mam zdania": -5.6
             },
@@ -1244,26 +1242,26 @@
                 "liczba mnoga, rodzaj m\u0119skoosobowy": -2.6,
                 "liczba mnoga, rodzaj niem\u0119skoosobowy": -1.2,
                 "liczba mnoga, rodzaj neutralny": -0.9,
-                "liczba mnoga, rodzaj postp\u0142ciowy": -1.1,
+                "liczba mnoga, rodzaj postp\u0142ciowy": -1.2,
                 "unikanie form nacechowanych p\u0142ciowo": -1.1
             },
             "pronounGroupsAggr": {
                 "\u0142\u0105cznie: binarne": 0.1,
                 "\u0142\u0105cznie: binarne zamiennie": -2.9,
                 "\u0142\u0105cznie: wy\u0142\u0105cznie binarne": -0.1,
-                "\u0142\u0105cznie: niebinarne": 0.8,
-                "\u0142\u0105cznie: wy\u0142\u0105cznie niebinarne": 0.8,
-                "\u0142\u0105cznie: mnogie": -2.3
+                "\u0142\u0105cznie: niebinarne": 0.7,
+                "\u0142\u0105cznie: wy\u0142\u0105cznie niebinarne": 0.7,
+                "\u0142\u0105cznie: mnogie": -2.4
             },
             "pluralNouns": {
-                "nie": 7.3,
-                "tak": -1.1,
-                "wymiennie / bez r\u00f3\u017cnicy / nie mam zdania": -6.2
+                "nie": 7.4,
+                "tak": -1.0,
+                "wymiennie / bez r\u00f3\u017cnicy / nie mam zdania": -6.4
             },
             "pluralNonGendered": {
-                "nie": -1.7,
-                "tak": 1.4,
-                "wymiennie / bez r\u00f3\u017cnicy / nie mam zdania": 0.3
+                "nie": -1.5,
+                "tak": 1.5,
+                "wymiennie / bez r\u00f3\u017cnicy / nie mam zdania": 0.1
             },
             "pronouns": {
                 "on/jego": 0.9,
@@ -1278,7 +1276,7 @@
                 "ono/eno": -0.3,
                 "onu/jenu": -0.1,
                 "onu/jejo": -0.3,
-                "ne/nego": -0.7,
+                "ne/nego": -0.8,
                 "oni/ich": -2.1,
                 "one/ich": -0.4,
                 "oni/e/ich": -1.1,
@@ -1295,27 +1293,27 @@
                 "'n'/je'": -0.6
             },
             "pronounsAggr": {
-                "\u0142\u0105cznie: binarne": 2.2,
+                "\u0142\u0105cznie: binarne": 2.3,
                 "\u0142\u0105cznie: binarne zamiennie": -3.8,
                 "\u0142\u0105cznie: wy\u0142\u0105cznie binarne": 4.2,
                 "\u0142\u0105cznie: neutralne": 2.2,
-                "\u0142\u0105cznie: postp\u0142ciowe": -0.3,
+                "\u0142\u0105cznie: postp\u0142ciowe": -0.4,
                 "\u0142\u0105cznie: mnogie": -3.4,
                 "\u0142\u0105cznie: graficzne": -10.8
             },
             "nouns": {
                 "maskulatywy": 0.1,
-                "feminatywy": -1.5,
+                "feminatywy": -1.4,
                 "neutratywy": 3.7,
                 "dukatywy": -1.4,
-                "iksatywy": -4.0,
+                "iksatywy": -4.1,
                 "osobatywy": 6.9
             },
             "honorifics": {
-                "\u201eper ty\u201d": 1.0,
-                "\u201eper wy\u201d": 1.5,
-                "pan": -3.6,
-                "pani": -2.4,
+                "\u201eper ty\u201d": 1.1,
+                "\u201eper wy\u201d": 1.4,
+                "pan": -3.5,
+                "pani": -2.3,
                 "pa\u0144stwo (l. poj.)": -3.5,
                 "pa\u0144stwo (l. mn.)": 2.2,
                 "pa\u0144": -0.8,
@@ -1326,20 +1324,20 @@
                 "nie chc\u0119, pasuj\u0105 mi normatywne, binarne formy": -2.6,
                 "nic, u\u017cywam takich form": -1.8,
                 "strach przed stygmatyzacj\u0105 z powodu \u201eniepoprawnego\u201d j\u0119zyka": -8.9,
-                "strach przed transfobi\u0105/enbyfobi\u0105": -4.6,
+                "strach przed transfobi\u0105/enbyfobi\u0105": -4.7,
                 "ci\u0119\u017cko mi si\u0119 przyzwyczai\u0107": -10.0,
                 "nie jestem wyoutowanx": -10.5
             },
             "groups": {
-                "rodzaj m\u0119skoosobowy": -0.8,
+                "rodzaj m\u0119skoosobowy": -0.7,
                 "rodzaj niem\u0119skoosobowy / \u017ce\u0144skoosobowy": 6.8,
                 "rodzaj neutralny w liczbie mnogiej": 1.2,
                 "rodzaj postp\u0142ciowy w liczbie mnogiej": 0.1,
-                "neozaimek \u201eonie\u201d": -1.1
+                "neozaimek \u201eonie\u201d": -1.2
             },
             "reasons": {
                 "Manifest Niebinarnej Polszczyzny": -4.0,
-                "popularno\u015b\u0107 danej formy": -17.9,
+                "popularno\u015b\u0107 danej formy": -18.0,
                 "opinie os\u00f3b eksperckich": -6.6,
                 "presja otoczenia": -10.0,
                 "bli\u017csze identyfikowanie si\u0119 z dan\u0105 binarn\u0105 p\u0142ci\u0105": -18.1
@@ -1349,18 +1347,18 @@
                 "jest neutraln\u0105/unisex form\u0105 imienia nadanego mi przez rodzic\u00f3w": 3.9,
                 "nic, u\u017cywam imienia nadanego mi przez rodzic\u00f3w": -9.0,
                 "wybra\u0142_m na imi\u0119 rzeczownik, kt\u00f3ry tradycyjnie nie by\u0142 u\u017cywany jako imi\u0119": 1.1,
-                "wybra\u0142_m nacechowane binarnie imi\u0119 niezwi\u0105zane z tym nadanym mi przez rodzic\u00f3w": 6.7,
+                "wybra\u0142_m nacechowane binarnie imi\u0119 niezwi\u0105zane z tym nadanym mi przez rodzic\u00f3w": 6.6,
                 "wybra\u0142_m neutralne/unisex imi\u0119 niezwi\u0105zane z tym nadanym mi przez rodzic\u00f3w": -2.1
             },
             "namesAggr": {
-                "\u0142\u0105cznie: nadane": -6.4,
+                "\u0142\u0105cznie: nadane": -6.3,
                 "\u0142\u0105cznie: wybrane": 5.6
             },
             "english": {
                 "he/him": -2.6,
                 "she/her": -4.5,
                 "they/them/themselves": 1.7,
-                "they/them/themself": 3.9,
+                "they/them/themself": 4.0,
                 "it/its": -2.0,
                 "one/one's": -0.7,
                 "ae/aer": -0.9,
@@ -1381,13 +1379,13 @@
                 "ze/hir": -0.7,
                 "ze/zir": -0.7,
                 "zhe/zher": -0.8,
-                "\u0142\u0105cznie: they": 3.8,
+                "\u0142\u0105cznie: they": 3.9,
                 "\u0142\u0105cznie: neozaimki": -5.3
             },
             "labelsGender": {
                 "niebinarn_": 3.4,
                 "niebinie": 1.7,
-                "ap\u0142ciow_": 2.3,
+                "ap\u0142ciow_": 2.4,
                 "agenderow_": -0.4,
                 "bip\u0142ciow_": 1.5,
                 "bigenderow_": -0.3,
@@ -1416,7 +1414,7 @@
                 "rozwa\u017caj\u0105c_ swoj\u0105 p\u0142e\u0107": -4.4,
                 "transkobiec_": 1.3,
                 "trans kobieta": 1.6,
-                "transm\u0119sk_": 2.2,
+                "transm\u0119sk_": 2.3,
                 "trans m\u0119\u017cczyzna": 2.9,
                 "transgenderow_": 0.0,
                 "transp\u0142ciow_": 6.6,
@@ -1427,13 +1425,13 @@
                 "kobieta": -0.4,
                 "m\u0119sk_": 0.6,
                 "m\u0119\u017cczyzna": 1.1,
-                "osoba": -7.3,
+                "osoba": -7.2,
                 "nonbinary": 1.6,
-                "enby": 5.5,
+                "enby": 5.6,
                 "nb": 1.5,
                 "agender": 2.5,
                 "bigender": -0.5,
-                "queer": 7.7,
+                "queer": 7.8,
                 "androgyne": 0.1,
                 "aporagender": -0.2,
                 "autygender": 1.2,
@@ -1443,7 +1441,7 @@
                 "maverique": 0.2,
                 "xenogender": -0.3,
                 "neutrois": 0.3,
-                "genderqueer": 2.7,
+                "genderqueer": 2.8,
                 "pangender": -1.0,
                 "genderfluid": -3.9,
                 "genderflux": -1.1,
@@ -1471,7 +1469,7 @@
                 "safick_": 1.8,
                 "safonka": 0.3,
                 "achille\u0144sk_": 0.3,
-                "queer": 7.1,
+                "queer": 7.2,
                 "queerejsk_": -0.8,
                 "enbia\u0144sk_": 0.8,
                 "androseksualn_": -0.3,
@@ -1486,7 +1484,7 @@
                 "wenuzyjsk_": -0.1,
                 "toryjsk_": -0.1,
                 "triksijsk_": -0.2,
-                "aseksualn_": 1.9,
+                "aseksualn_": 2.0,
                 "demiseksualn_": 2.3,
                 "szaroseksualn_": 0.3,
                 "pomoseksualn_": -0.4,
@@ -1501,22 +1499,22 @@
                 "avg": 1.0,
                 "median": 1.0,
                 "std": 0.6,
-                "adults": 2.6,
+                "adults": 2.7,
                 "adults_count": -1300,
-                "under_30": -2.6,
+                "under_30": -2.5,
                 "under_30_count": -1358,
                 "over_30": 2.5,
                 "over_30_count": -148,
-                "under_25": -6.6,
+                "under_25": -6.5,
                 "under_25_count": -1158,
                 "over_25": 6.5,
                 "over_25_count": -348
             },
             "neuter": {
-                "rodzaj nijaki": 12.0,
+                "rodzaj nijaki": 12.1,
                 "rodzaj neutralny": 14.5,
                 "rodzaj niebinarny": 11.4,
-                "rodzaj \u0142osiowy": 3.1,
+                "rodzaj \u0142osiowy": 3.2,
                 "nie mam zdania": -0.1
             },
             "neuterByUsers": {
@@ -1534,26 +1532,26 @@
                 "liczba mnoga, rodzaj m\u0119skoosobowy": -1.2,
                 "liczba mnoga, rodzaj niem\u0119skoosobowy": -0.7,
                 "liczba mnoga, rodzaj neutralny": 0.4,
-                "liczba mnoga, rodzaj postp\u0142ciowy": 0.1,
+                "liczba mnoga, rodzaj postp\u0142ciowy": 0.0,
                 "unikanie form nacechowanych p\u0142ciowo": 0.7
             },
             "pronounGroupsAggr": {
                 "\u0142\u0105cznie: binarne": 0.9,
                 "\u0142\u0105cznie: binarne zamiennie": -0.1,
                 "\u0142\u0105cznie: wy\u0142\u0105cznie binarne": -2.5,
-                "\u0142\u0105cznie: niebinarne": 3.0,
-                "\u0142\u0105cznie: wy\u0142\u0105cznie niebinarne": -0.4,
-                "\u0142\u0105cznie: mnogie": -0.6
+                "\u0142\u0105cznie: niebinarne": 2.9,
+                "\u0142\u0105cznie: wy\u0142\u0105cznie niebinarne": -0.5,
+                "\u0142\u0105cznie: mnogie": -0.7
             },
             "pluralNouns": {
-                "nie": 5.5,
-                "tak": -0.8,
-                "wymiennie / bez r\u00f3\u017cnicy / nie mam zdania": -4.6
+                "nie": 5.6,
+                "tak": -0.7,
+                "wymiennie / bez r\u00f3\u017cnicy / nie mam zdania": -4.8
             },
             "pluralNonGendered": {
-                "nie": -5.9,
-                "tak": 2.3,
-                "wymiennie / bez r\u00f3\u017cnicy / nie mam zdania": 3.6
+                "nie": -5.7,
+                "tak": 2.4,
+                "wymiennie / bez r\u00f3\u017cnicy / nie mam zdania": 3.4
             },
             "pronouns": {
                 "on/jego": 0.2,
@@ -1568,7 +1566,7 @@
                 "ono/eno": 0.4,
                 "onu/jenu": 1.1,
                 "onu/jejo": 0.2,
-                "ne/nego": 0.0,
+                "ne/nego": -0.1,
                 "oni/ich": -3.1,
                 "one/ich": -0.4,
                 "oni/e/ich": -1.1,
@@ -1585,27 +1583,27 @@
                 "'n'/je'": 0.0
             },
             "pronounsAggr": {
-                "\u0142\u0105cznie: binarne": 0.8,
+                "\u0142\u0105cznie: binarne": 0.9,
                 "\u0142\u0105cznie: binarne zamiennie": -2.3,
                 "\u0142\u0105cznie: wy\u0142\u0105cznie binarne": 1.3,
                 "\u0142\u0105cznie: neutralne": 4.0,
-                "\u0142\u0105cznie: postp\u0142ciowe": 1.2,
+                "\u0142\u0105cznie: postp\u0142ciowe": 1.1,
                 "\u0142\u0105cznie: mnogie": -3.9,
                 "\u0142\u0105cznie: graficzne": -5.2
             },
             "nouns": {
                 "maskulatywy": -1.5,
-                "feminatywy": -0.1,
+                "feminatywy": 0.0,
                 "neutratywy": 3.1,
                 "dukatywy": 0.3,
-                "iksatywy": -0.2,
+                "iksatywy": -0.3,
                 "osobatywy": 6.4
             },
             "honorifics": {
-                "\u201eper ty\u201d": 2.9,
-                "\u201eper wy\u201d": 1.0,
-                "pan": -3.4,
-                "pani": -1.2,
+                "\u201eper ty\u201d": 3.0,
+                "\u201eper wy\u201d": 0.9,
+                "pan": -3.3,
+                "pani": -1.1,
                 "pa\u0144stwo (l. poj.)": 1.7,
                 "pa\u0144stwo (l. mn.)": 0.3,
                 "pa\u0144": -0.1,
@@ -1618,12 +1616,12 @@
                 "nie chc\u0119, pasuj\u0105 mi normatywne, binarne formy": -0.5,
                 "nic, u\u017cywam takich form": -0.2,
                 "strach przed stygmatyzacj\u0105 z powodu \u201eniepoprawnego\u201d j\u0119zyka": -1.3,
-                "strach przed transfobi\u0105/enbyfobi\u0105": 3.5,
+                "strach przed transfobi\u0105/enbyfobi\u0105": 3.4,
                 "ci\u0119\u017cko mi si\u0119 przyzwyczai\u0107": -2.4,
                 "nie jestem wyoutowanx": -0.2,
                 "problemy z opanowaniem gramatyki tych form": -1.9,
                 "nie chc\u0119 innym sprawia\u0107 problem\u00f3w, robi\u0107 zamieszania": 1.7,
-                "m\u0119czy mnie t\u0142umaczenie tematu, nie chc\u0119 \u015bci\u0105ga\u0107 uwagi na temat mojej p\u0142ci": 0.4,
+                "m\u0119czy mnie t\u0142umaczenie tematu, nie chc\u0119 \u015bci\u0105ga\u0107 uwagi na temat mojej p\u0142ci": 0.5,
                 "nie chc\u0119 by\u0107 odebranx jako nieprofesjonalnx, boj\u0119 si\u0119 wy\u015bmiania": 0.1,
                 "\u017cadna z proponowanych form mi nie odpowiada": -1.3,
                 "jeszcze nie wiem, kt\u00f3rych form chc\u0119 u\u017cywa\u0107": -1.9,
@@ -1631,22 +1629,22 @@
                 "poczucie osamotnienia w u\u017cywaniu nienormatywnych form": 0.7
             },
             "groups": {
-                "rodzaj m\u0119skoosobowy": -2.2,
+                "rodzaj m\u0119skoosobowy": -2.1,
                 "rodzaj niem\u0119skoosobowy / \u017ce\u0144skoosobowy": 7.1,
                 "rodzaj neutralny w liczbie mnogiej": 2.8,
                 "rodzaj postp\u0142ciowy w liczbie mnogiej": 0.6,
-                "neozaimek \u201eonie\u201d": 0.0
+                "neozaimek \u201eonie\u201d": -0.1
             },
             "reasons": {
                 "Manifest Niebinarnej Polszczyzny": 0.1,
-                "popularno\u015b\u0107 danej formy": -1.2,
+                "popularno\u015b\u0107 danej formy": -1.3,
                 "opinie os\u00f3b eksperckich": -1.6,
                 "presja otoczenia": 0.7,
                 "bli\u017csze identyfikowanie si\u0119 z dan\u0105 binarn\u0105 p\u0142ci\u0105": -0.7,
-                "komfort, poczucie dopasowania, vibe": 4.4,
+                "komfort, poczucie dopasowania, vibe": 4.5,
                 "estetyka, brzmienie": 2.7,
-                "przyzwyczajenie": 3.5,
-                "\u0142atwo\u015b\u0107 u\u017cycia": 3.4,
+                "przyzwyczajenie": 3.6,
+                "\u0142atwo\u015b\u0107 u\u017cycia": 3.5,
                 "u\u017cywanie tych form daje mi eufori\u0119 p\u0142ciow\u0105": -0.4,
                 "inspiracja ksi\u0105\u017ck\u0105, filmem, serialem, \u2026": -0.4,
                 "inspiracja osob\u0105 z mojego otoczenia": 0.6
@@ -1656,18 +1654,18 @@
                 "jest neutraln\u0105/unisex form\u0105 imienia nadanego mi przez rodzic\u00f3w": 0.4,
                 "nic, u\u017cywam imienia nadanego mi przez rodzic\u00f3w": -2.8,
                 "wybra\u0142_m na imi\u0119 rzeczownik, kt\u00f3ry tradycyjnie nie by\u0142 u\u017cywany jako imi\u0119": -0.7,
-                "wybra\u0142_m nacechowane binarnie imi\u0119 niezwi\u0105zane z tym nadanym mi przez rodzic\u00f3w": 3.9,
+                "wybra\u0142_m nacechowane binarnie imi\u0119 niezwi\u0105zane z tym nadanym mi przez rodzic\u00f3w": 3.8,
                 "wybra\u0142_m neutralne/unisex imi\u0119 niezwi\u0105zane z tym nadanym mi przez rodzic\u00f3w": -0.7
             },
             "namesAggr": {
-                "\u0142\u0105cznie: nadane": -3.3,
+                "\u0142\u0105cznie: nadane": -3.2,
                 "\u0142\u0105cznie: wybrane": 2.3
             },
             "english": {
                 "he/him": -3.3,
                 "she/her": -3.7,
                 "they/them/themselves": 0.9,
-                "they/them/themself": 0.2,
+                "they/them/themself": 0.3,
                 "it/its": 0.2,
                 "one/one's": -0.5,
                 "ae/aer": 0.1,
@@ -1688,13 +1686,13 @@
                 "ze/hir": 0.2,
                 "ze/zir": 0.2,
                 "zhe/zher": -0.1,
-                "\u0142\u0105cznie: they": 0.2,
+                "\u0142\u0105cznie: they": 0.3,
                 "\u0142\u0105cznie: neozaimki": 0.1
             },
             "labelsGender": {
                 "niebinarn_": 2.3,
                 "niebinie": 1.6,
-                "ap\u0142ciow_": 2.4,
+                "ap\u0142ciow_": 2.5,
                 "agenderow_": 0.1,
                 "bip\u0142ciow_": -0.4,
                 "bigenderow_": -0.2,
@@ -1723,7 +1721,7 @@
                 "rozwa\u017caj\u0105c_ swoj\u0105 p\u0142e\u0107": -1.7,
                 "transkobiec_": 1.3,
                 "trans kobieta": 0.9,
-                "transm\u0119sk_": 0.6,
+                "transm\u0119sk_": 0.7,
                 "trans m\u0119\u017cczyzna": 1.4,
                 "transgenderow_": -0.1,
                 "transp\u0142ciow_": 4.1,
@@ -1734,13 +1732,13 @@
                 "kobieta": -0.4,
                 "m\u0119sk_": 0.8,
                 "m\u0119\u017cczyzna": -0.2,
-                "osoba": -2.3,
+                "osoba": -2.2,
                 "nonbinary": 2.1,
-                "enby": 3.7,
+                "enby": 3.8,
                 "nb": 0.0,
                 "agender": 1.2,
                 "bigender": -0.2,
-                "queer": 3.9,
+                "queer": 4.0,
                 "androgyne": 0.0,
                 "aporagender": -0.1,
                 "autygender": 0.5,
@@ -1750,7 +1748,7 @@
                 "maverique": -0.2,
                 "xenogender": 0.6,
                 "neutrois": -0.2,
-                "genderqueer": 1.2,
+                "genderqueer": 1.3,
                 "pangender": -0.9,
                 "genderfluid": -2.0,
                 "genderflux": -0.6,
@@ -1765,8 +1763,8 @@
                 "\u0142\u0105cznie: binarne": 0.3
             },
             "labelsAttractionSplit": {
-                "nie": 1.1,
-                "tak": -1.1
+                "nie": 1.2,
+                "tak": -1.2
             },
             "labelsSexuality": {
                 "homoseksualn_": 0.7,
@@ -1783,7 +1781,7 @@
                 "safick_": 0.7,
                 "safonka": 1.0,
                 "achille\u0144sk_": 0.5,
-                "queer": 2.5,
+                "queer": 2.6,
                 "queerejsk_": -0.2,
                 "enbia\u0144sk_": 0.9,
                 "peda\u0142_ka": 3.8,
@@ -1799,7 +1797,7 @@
                 "wenuzyjsk_": 0.0,
                 "toryjsk_": 0.1,
                 "triksijsk_": 0.0,
-                "aseksualn_": 0.0,
+                "aseksualn_": 0.1,
                 "demiseksualn_": 0.1,
                 "szaroseksualn_": -0.3,
                 "pomoseksualn_": -0.3,
@@ -1811,8 +1809,8 @@
                 "homoromantyczn_": 0.1,
                 "heteroromantyczn_": -0.1,
                 "ceteroromantyczn_": -0.1,
-                "biromantyczn_": 1.8,
-                "panromantyczn_": -2.4,
+                "biromantyczn_": 1.9,
+                "panromantyczn_": -2.3,
                 "multiromantyczn_": -0.3,
                 "omniromantyczn_": 0.3,
                 "poliromantyczn_": -1.8,
@@ -1844,14 +1842,14 @@
                 "pomoromantyczn_": -0.4,
                 "bez etykiety": -3.1,
                 "\u0142\u0105cznie: mspec": -3.1,
-                "\u0142\u0105cznie: aspec": 2.3
+                "\u0142\u0105cznie: aspec": 2.4
             },
             "transtionAnswered": {
                 "nie": -4.8,
                 "tak": 4.8
             },
             "transitionSocial": {
-                "jeszcze nie wiem": -2.0,
+                "jeszcze nie wiem": -2.1,
                 "nie chc\u0119 odpowiada\u0107": 0.2,
                 "nie zamierzam": -1.4,
                 "przechodz\u0119/przesz\u0142_m detranzycj\u0119": 0.8,
@@ -1860,22 +1858,22 @@
             },
             "transitionSocialSentiment": {
                 "positive": 2.2,
-                "neutral": -1.8,
+                "neutral": -1.9,
                 "negative": -0.6,
-                "non-positive": -2.4
+                "non-positive": -2.5
             },
             "transitionName": {
                 "jestem w trakcie": 2.1,
-                "jeszcze nie wiem": -3.1,
-                "ju\u017c przesz\u0142_m proces": 2.9,
+                "jeszcze nie wiem": -3.0,
+                "ju\u017c przesz\u0142_m proces": 2.8,
                 "nie chc\u0119 odpowiada\u0107": 0.0,
                 "nie zamierzam": -0.1
             },
             "transitionNameSentiment": {
-                "positive": 3.1,
-                "neutral": -3.1,
+                "positive": 3.0,
+                "neutral": -3.0,
                 "negative": -0.2,
-                "non-positive": -3.3
+                "non-positive": -3.2
             },
             "transitionMarker": {
                 "jeszcze nie wiem": -12.3,
@@ -1883,7 +1881,7 @@
                 "nie zamierzam": -14.9
             },
             "transitionMarkerSentiment": {
-                "positive": 33.4,
+                "positive": 33.3,
                 "neutral": -13.1,
                 "negative": -15.0,
                 "non-positive": -28.1
@@ -1893,39 +1891,38 @@
                 "nie chc\u0119 odpowiada\u0107": 0.1,
                 "nie zamierzam": -0.1,
                 "przechodz\u0119/przesz\u0142_m detranzycj\u0119": 0.4,
-                "zamierzam zacz\u0105\u0107 w przysz\u0142o\u015bci": 0.4
+                "zamierzam zacz\u0105\u0107 w przysz\u0142o\u015bci": 0.3
             },
             "transitionPhysicalSentiment": {
-                "positive": 0.9,
+                "positive": 0.8,
                 "neutral": -1.1,
                 "negative": 0.3,
                 "non-positive": -0.8
             },
             "transitionHormonal": {
-                "jeszcze nie wiem": -1.4,
+                "jeszcze nie wiem": -1.3,
                 "nie chc\u0119 odpowiada\u0107": 0.3,
-                "nie zamierzam": -1.8,
+                "nie zamierzam": -1.7,
                 "przechodz\u0119/przesz\u0142_m detranzycj\u0119": 0.0,
                 "stosuj\u0119 microdosing": 0.9,
-                "zamierzam zacz\u0105\u0107 w przysz\u0142o\u015bci": -0.3
+                "zamierzam zacz\u0105\u0107 w przysz\u0142o\u015bci": -0.4
             },
             "transitionHormonalSentiment": {
-                "positive": 2.8,
-                "neutral": -1.1,
-                "negative": -1.8,
-                "non-positive": -2.9
+                "positive": 2.7,
+                "neutral": -1.0,
+                "negative": -1.7,
+                "non-positive": -2.7
             },
             "transitionSurgical": {
                 "jeszcze nie wiem": 2.5,
                 "nie chc\u0119 odpowiada\u0107": 0.1,
-                "nie zamierzam": -1.9,
-                "przechodz\u0119/przesz\u0142_m detranzycj\u0119": -0.1
+                "nie zamierzam": -1.9
             },
             "transitionSurgicalSentiment": {
                 "positive": -0.4,
                 "neutral": 2.6,
-                "negative": -2.0,
-                "non-positive": 0.6
+                "negative": -2.1,
+                "non-positive": 0.5
             }
         }
     }

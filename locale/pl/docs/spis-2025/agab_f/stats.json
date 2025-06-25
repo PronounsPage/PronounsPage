@@ -1,6 +1,6 @@
 {
     "size": 1194,
-    "size_subset_percent": 75.28,
+    "size_subset_percent": 75.33,
     "size_plural": 211,
     "size_plural_percent": 17.67,
     "size_neuter": 590,
@@ -737,6 +737,7 @@
         "bez etykiety": 10.3,
         "\u0142\u0105cznie: mspec": 44.3,
         "\u0142\u0105cznie: aspec": 39.3,
+        "\u0142\u0105cznie: peda\u0142": 21.5,
         "homoromantyczn___count": 70.0,
         "heteroromantyczn___count": 12.0,
         "ceteroromantyczn___count": 1.0,
@@ -777,7 +778,8 @@
         "pomoromantyczn___count": 1.0,
         "bez etykiety__count": 65.0,
         "\u0142\u0105cznie: mspec__count": 281.0,
-        "\u0142\u0105cznie: aspec__count": 249.0
+        "\u0142\u0105cznie: aspec__count": 249.0,
+        "\u0142\u0105cznie: peda\u0142__count": 136.0
     },
     "transtionAnswered": {
         "nie": 25.0,
