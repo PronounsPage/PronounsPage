@@ -4171,6 +4171,9 @@ census:
                 aspec:
                     operation: 'OR'
                     values: ['aromantyczn_', 'demiromantyczn_', 'szaroromantyczn_']
+                pedał:
+                    operation: 'OR'
+                    values: ['pedał', 'pedałka', 'pedał_ka']
         -
             type: 'radio'
             question: >
