@@ -15,6 +15,7 @@ export interface S3Config extends S3ClientConfig {
         secretAccessKey: string;
     };
     endpoint?: string;
+    publicAccess?: string;
 }
 
 export const s3Config: S3Config = {
@@ -25,6 +26,7 @@ export const s3Config: S3Config = {
         secretAccessKey: process.env.S3_SECRET!,
     },
     endpoint: process.env.S3_ENDPOINT || undefined,
+    publicAccess: process.env.S3_PUBLIC_ACCESS,
 };
 
 export const s3BucketParams = {

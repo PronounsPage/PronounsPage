@@ -5,12 +5,12 @@ import Pageres from 'pageres';
 import type { Screenshot } from 'pageres';
 import { ulid } from 'ulid';
 
-import { s3Config, s3BucketParams } from './aws.ts';
+import { s3BucketParams } from './aws.ts';
 import dbConnection from './db.ts';
 import type { Database } from './db.ts';
 import isHighLoadTime from './overload.js';
 
-import { s3 } from '~/server/aws.ts';
+import { s3, s3Config } from '~/server/aws.ts';
 import jwt from '~/server/jwt.ts';
 import { getLocaleUrls } from '~/src/domain.ts';
 
@@ -112,7 +112,7 @@ const shoot = async (db: Database, mode: 'light' | 'dark'): Promise<void> => {
 
         await db.get(`
             UPDATE profiles
-            SET ${mode === 'dark' ? 'cardDark' : 'card'}='https://${s3BucketParams.Bucket}.s3.${s3Config.region}.amazonaws.com/${key}'
+            SET ${mode === 'dark' ? 'cardDark' : 'card'}='${s3Config.publicAccess}/${key}'
             WHERE id='${id}'`);
     }
 };

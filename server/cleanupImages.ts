@@ -2,7 +2,7 @@ import './setup.ts';
 
 import type { ListObjectsV2Output, ObjectIdentifier, _Object } from '@aws-sdk/client-s3';
 
-import { s3, s3BucketParams } from './aws.ts';
+import { s3, s3BucketParams, s3Config } from './aws.ts';
 import dbConnection from './db.ts';
 
 const FRESH_CUTOFF = 6 * 60 * 60 * 1000; // 6 hours
@@ -85,14 +85,14 @@ async function cleanup(): Promise<void> {
         FROM profiles
         WHERE card is not null AND card != ''
     `)) {
-        cards[row.card.match('https://pronouns-page.s3.eu-west-1.amazonaws.com/card/[^/]+/.+-([^-]+)\.png')[1]] = true;
+        cards[row.card.match(`${s3Config.publicAccess}/card/[^/]+/.+-([^-]+)\.png`)[1]] = true;
     }
     for (const row of await db.all(`
         SELECT cardDark
         FROM profiles
         WHERE cardDark is not null AND cardDark != ''
     `)) {
-        const m = row.cardDark.match('https://pronouns-page.s3.eu-west-1.amazonaws.com/card/[^/]+/.+-([^-]+)-dark\.png');
+        const m = row.cardDark.match(`${s3Config.publicAccess}/card/[^/]+/.+-([^-]+)-dark\.png`);
         if (!m) {
             console.error(row.cardDark);
             continue;
