@@ -268,7 +268,7 @@ def analyse(group: str, df: pd.DataFrame, full_df: pd.DataFrame, echo: bool = Fa
         'obstacles': extract_question(df, 13),
         'groups': extract_question(df, 14),
         'reasons': extract_question(df, 15),
-        'namesGender': extract_question_single(df, 16),
+        'namesGender': extract_question_single(df, 16),  # TODO missing aggregate
         'names': extract_question_single(df, 17),
         'namesAggr': extract_question(df, 17, include_answers=False, include_aggregates=True),
         'namesDeclension': extract_question_single(df, 18),

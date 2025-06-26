@@ -3810,6 +3810,11 @@ census:
                 - ['neutralne płciowo']
                 - ['nie chcę odpowiadać']
             writein: true
+            # TODO reflect in analyse.py
+            aggregates:
+                nachowane:
+                    operation: 'OR'
+                    values: [ 'żeńskie', 'męskie' ]
         -
             type: 'radio'
             question: 'Co wpłynęło na Twój wybór imienia?'
