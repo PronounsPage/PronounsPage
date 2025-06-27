@@ -532,9 +532,6 @@ links:
 
 people: ~
 
-# this section is a short English-language explanation of how gendered and gender-neutral forms work in your language
-# see for example: https://zaimki.pl/english
-# it's optional, but would be nice to have
 english:
     header: 'English'
     headerLong: 'An overview in English'
@@ -912,9 +909,6 @@ profile:
     language:
         header: 'Lingua'
         description: 'La card di @%username% è disponibile anche in altre lingue'
-        # if your language has declension and it's hard to fit the username in that sentence,
-        # just make is 'This card is…'
-
     timezone:
         areas:
             Antarctica: 'Antartide'

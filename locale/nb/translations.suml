@@ -1011,8 +1011,6 @@ profile:
     language:
         header: 'Språk'
         description: '@%username%s kort er også tilgjengelig i disse språkene'
-        # if your language has declension and it's hard to fit the username in that sentence,
-        # just make is 'This card is…'
     circles:
         header: 'Min sirkel'
         info: >

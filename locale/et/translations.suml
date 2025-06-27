@@ -651,8 +651,6 @@ profile:
     language:
         header: 'Keel'
         description: '@%username% kaart on saadaval ka järgnevates keeltes'
-        # if your language has declension and it's hard to fit the username in that sentence,
-        # just make is 'This card is…'
     circles:
         header: 'Minu ringkond'
         info: >

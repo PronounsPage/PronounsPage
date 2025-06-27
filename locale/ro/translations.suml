@@ -551,7 +551,6 @@ links:
 
 people: ~
 
-# optional, but would be nice to have
 english: # TODO
     header: 'English'
     headerLong: 'An overview in English'
