@@ -3814,7 +3814,7 @@ census:
             aggregates:
                 nachowane:
                     operation: 'OR'
-                    values: [ 'żeńskie', 'męskie' ]
+                    values: ['żeńskie', 'męskie']
         -
             type: 'radio'
             question: 'Co wpłynęło na Twój wybór imienia?'
