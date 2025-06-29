@@ -149,10 +149,10 @@ Report dostępny jest pod adresem https://zaimki.pl/blog/spis-2025, a wersja skr
         `,
         html: `
             <p>Już po raz piąty przeprowadziłośmy Niebinarny Spis Powszechny – największe badanie języka, jakim posługują się polskojęzyczne osoby niebinarne.</p>
-            <p>Report dostępny jest pod adresem <a href="https://zaimki.pl/blog/spis-2025" target="_blank" rel="noopener">zaimki.pl/blog/spis-2025</a>, a wersja skrócona pod <a href="https://zaimki.pl/blog/spis-2024-skrocony" target="_blank" rel="noopener">zaimki.pl/blog/spis-2024-skrocony</a> – serdecznie zapraszamy do lektury 😉</p>
+            <p>Report dostępny jest pod adresem <a href="https://zaimki.pl/blog/spis-2025" target="_blank" rel="noopener">zaimki.pl/blog/spis-2025</a>, a wersja skrócona pod <a href="https://zaimki.pl/blog/spis-2025-skrocony" target="_blank" rel="noopener">zaimki.pl/blog/spis-2025-skrocony</a> – serdecznie zapraszamy do lektury 😉</p>
             <p style="text-align: center; padding-top: 16px; padding-bottom: 16px;">
                 <a href="https://zaimki.pl/blog/spis-2025" target="_blank" rel="noopener" style="background-color: #C71585; color: #fff; padding: 8px 16px; border: none; border-radius: 6px;text-decoration: none">
-                    zaimki.pl/blog/spis-2024
+                    zaimki.pl/blog/spis-2025
                 </a>
             </p>
             <p style="color: #999; font-size: 10px;">Ta wiadomość wysyłana jest do osób, które zapisały się na przypominajkę. Jeśli chcesz z niej zrezygnować, <a href="https://zaimki.pl/api/subscription/unsubscribe?email={{emailEncoded}}&type=census">kliknij tutaj</a>.</p>
