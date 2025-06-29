@@ -72,6 +72,7 @@ export interface NounClassExample {
 }
 
 export interface NounDeclension {
+    name?: string;
     singular?: Record<string, string[]>;
     plural?: Record<string, string[]>;
 }

@@ -46,6 +46,8 @@ const templateFilterInput = useTemplateRef<HTMLInputElement>('templateFilterInpu
 
 const form = ref(emptyForm(config));
 
+const editDeclensions = ref(false);
+
 const submitting = ref(false);
 const afterSubmit = ref(false);
 
@@ -97,6 +99,10 @@ const edit = (noun: Noun): void => {
         sources: noun.sources,
         base: noun.id,
     };
+    editDeclensions.value = !!config.nouns.declension?.enabled && Object.values(noun.words)
+        .flatMap((wordsOfNumerus) => Object.values(wordsOfNumerus))
+        .flatMap((words) => words)
+        .some((word) => word.declension);
     focus();
 };
 const focus = (editable = true): void => {
@@ -134,6 +140,7 @@ const { data: sourcesKeys } = await useFetch('/api/sources/keys', { lazy: true, 
                     <label><strong><NounsGenderLabel :gender="gender" /></strong></label>
                     <NounsWordsInput
                         v-model="form.words[gender].singular"
+                        :edit-declensions
                         :minitems="canRemoveWord(gender, false) ? 0 : 1"
                     />
                 </div>
@@ -146,9 +153,16 @@ const { data: sourcesKeys } = await useFetch('/api/sources/keys', { lazy: true, 
                     <label><strong><NounsGenderLabel :gender="gender" /></strong></label>
                     <NounsWordsInput
                         v-model="form.words[gender].plural"
+                        :edit-declensions
                         :minitems="!config.nouns.pluralsRequired || canRemoveWord(gender, true) ? 0 : 1"
                     />
                 </div>
+            </div>
+            <div v-if="config.nouns.declension?.enabled" class="form-check form-switch mb-2">
+                <label>
+                    <input v-model="editDeclensions" class="form-check-input" type="checkbox" role="switch">
+                    <T>nouns.declension.edit</T>
+                </label>
             </div>
             <CategoriesSelector
                 v-model="form.categories"
