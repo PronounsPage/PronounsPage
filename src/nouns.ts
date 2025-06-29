@@ -33,10 +33,11 @@ export const longIdentifierByGender: Record<Gender, string> = {
 
 export interface NounWord {
     spelling: string;
+    convention?: keyof Required<NounsData>['conventions'];
     declension?: keyof Required<NounsData>['declensions'] | NounDeclension;
 }
 
-export type NounWordsRaw = Partial<Record<Gender, Partial<Record<'singular' | 'plural', string[]>>>>;
+export type NounWordsRaw = Partial<Record<Gender, Partial<Record<'singular' | 'plural', (NounWord | string)[]>>>>;
 
 export type NounWords = Partial<Record<Gender, Partial<Record<'singular' | 'plural', NounWord[]>>>>;
 

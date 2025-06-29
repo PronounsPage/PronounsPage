@@ -1,5 +1,6 @@
 import { getLocale, loadConfig } from '~/server/data.ts';
 import { getNounEntries } from '~/server/nouns.ts';
+import type { NounWord } from '~/src/nouns.ts';
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
@@ -16,6 +17,7 @@ export default defineEventHandler(async (event) => {
             return Object.entries(nounRaw.words)
                 .flatMap(([_, wordsOfNumerus]) => Object.values(wordsOfNumerus))
                 .flatMap((words) => words)
-                .some((word) => word.includes(term));
+                .map((word): NounWord => typeof word === 'string' ? { spelling: word } : word)
+                .some((word) => word.spelling.includes(term));
         });
 });

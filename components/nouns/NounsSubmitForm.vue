@@ -2,34 +2,23 @@
 import type { Config } from '~/locale/config.ts';
 import type { Noun, NounRaw } from '~/src/classes.ts';
 import { loadNounAbbreviations } from '~/src/data.ts';
-import { availableGenders } from '~/src/nouns.ts';
-import type { Gender, NounWordsRaw, NounWords } from '~/src/nouns.ts';
+import { fromUnionEntries } from '~/src/helpers.ts';
+import { availableGenders, genders } from '~/src/nouns.ts';
+import type { Gender, NounWord, NounWords } from '~/src/nouns.ts';
 
-interface NounFormValue extends Omit<NounRaw, 'id'> {
-    words: Required<NounWordsRaw>;
+interface NounFormValue extends Omit<NounRaw, 'id' | 'words'> {
+    words: Record<Gender, Record<'singular' | 'plural', NounWord[]>>;
     categories: NonNullable<NounRaw['categories']>;
 }
 
 const emptyForm = (config: Config): NounFormValue => {
     return {
-        words: {
-            masc: {
-                singular: [''],
-                plural: config.nouns.pluralsRequired ? [''] : [],
-            },
-            fem: {
-                singular: [''],
-                plural: config.nouns.pluralsRequired ? [''] : [],
-            },
-            neutr: {
-                singular: [''],
-                plural: config.nouns.pluralsRequired ? [''] : [],
-            },
-            nb: {
-                singular: [''],
-                plural: config.nouns.pluralsRequired ? [''] : [],
-            },
-        },
+        words: fromUnionEntries(genders.map((gender) => {
+            return [gender, {
+                singular: [{ spelling: '' }],
+                plural: config.nouns.pluralsRequired ? [{ spelling: '' }] : [],
+            }];
+        })),
         categories: [],
         sources: [],
         base: null,
@@ -37,24 +26,12 @@ const emptyForm = (config: Config): NounFormValue => {
 };
 
 const fillMissingVariants = (words: NounWords): NounFormValue['words'] => {
-    return {
-        masc: {
-            singular: words.masc?.singular?.map((word) => word.spelling),
-            plural: words.masc?.plural?.map((word) => word.spelling),
-        },
-        fem: {
-            singular: words.fem?.singular?.map((word) => word.spelling),
-            plural: words.fem?.plural?.map((word) => word.spelling),
-        },
-        neutr: {
-            singular: words.neutr?.singular?.map((word) => word.spelling),
-            plural: words.neutr?.plural?.map((word) => word.spelling),
-        },
-        nb: {
-            singular: words.nb?.singular?.map((word) => word.spelling),
-            plural: words.nb?.plural?.map((word) => word.spelling),
-        },
-    };
+    return fromUnionEntries(genders.map((gender) => {
+        return [gender, {
+            singular: words[gender]?.singular ?? [],
+            plural: words[gender]?.plural ?? [],
+        }];
+    }));
 };
 
 const emit = defineEmits<{
@@ -150,27 +127,25 @@ const { data: sourcesKeys } = await useFetch('/api/sources/keys', { lazy: true, 
         </div>
         <form v-else @submit.prevent="submit">
             <div class="row">
-                <div v-if="config.nouns.plurals" class="col-12 col-md-2 text-nowrap mt-md-4">
+                <div v-if="config.nouns.plurals" class="col-12 text-nowrap mt-md-4">
                     <label><strong>⋅ <T>nouns.singular</T></strong></label>
                 </div>
-                <div v-for="gender in availableGenders(config)" :key="gender" class="col-6 col-sm">
+                <div v-for="gender in availableGenders(config)" :key="gender" class="col-12 col-md-6 mt-2">
                     <label><strong><NounsGenderLabel :gender="gender" /></strong></label>
-                    <ListInput
+                    <NounsWordsInput
                         v-model="form.words[gender].singular"
-                        :maxlength="36"
                         :minitems="canRemoveWord(gender, false) ? 0 : 1"
                     />
                 </div>
             </div>
             <div v-if="config.nouns.plurals" class="row">
-                <div class="col-12 col-md-2 text-nowrap">
+                <div class="col-12 text-nowrap">
                     <label><strong>⁖ <T>nouns.plural</T></strong></label>
                 </div>
-                <div v-for="gender in availableGenders(config)" :key="gender" class="col-6 col-sm">
-                    <label class="d-md-none"><strong><NounsGenderLabel :gender="gender" /></strong></label>
-                    <ListInput
+                <div v-for="gender in availableGenders(config)" :key="gender" class="col-12 col-md-6 mt-2">
+                    <label><strong><NounsGenderLabel :gender="gender" /></strong></label>
+                    <NounsWordsInput
                         v-model="form.words[gender].plural"
-                        :maxlength="36"
                         :minitems="!config.nouns.pluralsRequired || canRemoveWord(gender, true) ? 0 : 1"
                     />
                 </div>

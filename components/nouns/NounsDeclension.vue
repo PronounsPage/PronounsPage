@@ -7,7 +7,6 @@ const props = withDefaults(defineProps<{
     word: NounWord;
     plural?: boolean;
     singularOptions?: string[];
-    articles?: Record<string, string>;
     open?: boolean;
     condense?: boolean;
     tooltip?: boolean;
@@ -29,13 +28,37 @@ const declensionByCase = computed((): Record<string, string[]> | undefined => {
     return props.word.declension[numerus.value];
 });
 
+const nounConvention = computed(() => {
+    if (props.word.convention === undefined) {
+        return undefined;
+    }
+    return { ...nounsData.conventions?.[props.word.convention], key: props.word.convention };
+});
+
+const articles = computed(() => {
+    if (nounConvention.value === undefined) {
+        return {};
+    }
+    return Object.fromEntries(Object.entries(nounsData.classExample?.[numerus.value] ?? {})
+        .map(([caseAbbreviation, article]) => {
+            const resolvedArticle = article.replace(/\{([^}]+)}/, (_match, morpheme) => {
+                const value = nounConvention.value?.morphemes?.[morpheme];
+                if (value === undefined) {
+                    return '';
+                }
+                return typeof value === 'string' ? value : value.spelling;
+            });
+            return [caseAbbreviation, resolvedArticle];
+        }));
+});
+
 const firstDeclension = computed(() => {
-    if (nounsData.cases === undefined || declensionByCase.value === undefined) {
+    if (nounsData.cases === undefined) {
         return props.word.spelling;
     }
     const caseAbbreviation = Object.keys(nounsData.cases)[0];
-    const ending = declensionByCase.value[caseAbbreviation][0];
-    return `${props.articles?.[caseAbbreviation] ?? ''}${props.word.spelling}${ending}`;
+    const ending = declensionByCase.value?.[caseAbbreviation][0] ?? '';
+    return `${articles.value[caseAbbreviation] ?? ''}${props.word.spelling}${ending}`;
 });
 
 const visible = ref(props.open);

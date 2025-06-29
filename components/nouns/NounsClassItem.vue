@@ -2,8 +2,8 @@
 import type { NounClass, NounConvention } from '~/src/nouns.ts';
 
 defineProps<{
-    nounClass: NounClass & { key: string };
-    nounConvention: NounConvention;
+    nounClass: WithKey<NounClass>;
+    nounConvention: WithKey<NounConvention>;
 }>();
 </script>
 
