@@ -283,7 +283,7 @@ const sumCells = (area: typeof areas[number] | undefined, month: keyof typeof mo
                 </div>
                 <div v-if="transferMethod !== 'skip'" class="mb-3">
                     <label for="charity_url" class="form-label">Link</label>
-                    <input id="charity_url" v-model="transferDetails.charity_url" type="email" class="form-control" placeholder="https://www.thetrevorproject.org/">
+                    <input id="charity_url" v-model="transferDetails.charity_url" type="text" class="form-control" placeholder="https://www.thetrevorproject.org/">
                 </div>
                 <div v-if="transferMethod" class="mb-3">
                     <label for="notes" class="form-label">Notes</label>
