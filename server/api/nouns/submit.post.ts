@@ -5,12 +5,20 @@ import { auditLog } from '~/server/audit.ts';
 import { getLocale, loadConfig } from '~/server/data.ts';
 import { approveNounEntry } from '~/server/nouns.ts';
 import { isAllowedToPost } from '~/server/user.ts';
-import type { NounWords, NounWordsRaw } from '~/src/nouns.ts';
+import type { NounWord, NounWords, NounWordsRaw } from '~/src/nouns.ts';
 
 const minimizeWords = (words: NounWords): NounWordsRaw => {
     return Object.fromEntries(Object.entries(words)
         .map(([gender, wordsOfGender]) => {
             return [gender, Object.fromEntries(Object.entries(wordsOfGender)
+                .map(([numerus, wordsOfNumerus]) => {
+                    return [numerus, wordsOfNumerus.map((word): NounWord | string => {
+                        if (!word.convention) {
+                            return word.spelling;
+                        }
+                        return word;
+                    })] as const;
+                })
                 .filter(([_, wordsOfNumerus]) => wordsOfNumerus.length > 0))] as const;
         })
         .filter(([_, wordsOfGender]) => {

@@ -1,0 +1,45 @@
+<script setup lang="ts">
+import { loadNounsData } from '~/src/data.ts';
+import type { NounWord } from '~/src/nouns.ts';
+
+const modelValue = defineModel<NounWord[]>({ required: true });
+
+const config = useConfig();
+
+const nounsData = await loadNounsData();
+
+const prototype: NounWord = {
+    spelling: '',
+};
+</script>
+
+<template>
+    <ListInput v-model="modelValue" :prototype>
+        <template #default="{ val }">
+            <input
+                v-model="val.spelling"
+                type="text"
+                class="form-control"
+                required
+                :maxlength="36"
+            >
+            <select
+                v-if="config.nouns.conventions?.enabled"
+                v-model="val.convention"
+                class="form-control"
+                :class="val.convention === undefined ? 'text-muted' : ''"
+            >
+                <option :value="undefined">
+                    <T>nouns.conventions.none</T>
+                </option>
+                <option
+                    v-for="(convention, conventionKey) of nounsData.conventions"
+                    :key="conventionKey"
+                    :value="conventionKey"
+                >
+                    {{ convention.name }}
+                </option>
+            </select>
+        </template>
+    </ListInput>
+</template>

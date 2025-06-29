@@ -847,20 +847,23 @@ export interface NounRaw {
 const loadWord = (
     config: Config,
     declensionsByFirstCase: NounDeclensionsByFirstCase,
-    wordRaw: string,
+    wordRaw: string | NounWord,
     numerus: 'singular' | 'plural',
 ): NounWord => {
+    if (typeof wordRaw === 'string') {
+        wordRaw = { spelling: wordRaw };
+    }
     if (config.nouns.declension?.enabled && config.nouns.declension.detect) {
         for (const [declensionSuffix, declensionKey] of Object.entries(declensionsByFirstCase[numerus])) {
-            if (wordRaw.endsWith(declensionSuffix)) {
+            if (wordRaw.spelling.endsWith(declensionSuffix)) {
                 return {
-                    spelling: removeSuffix(wordRaw, declensionSuffix),
+                    spelling: removeSuffix(wordRaw.spelling, declensionSuffix),
                     declension: declensionKey,
                 };
             }
         }
     }
-    return { spelling: wordRaw };
+    return wordRaw;
 };
 
 interface NounRawWithLoadedWords extends Omit<NounRaw, 'words'> {
