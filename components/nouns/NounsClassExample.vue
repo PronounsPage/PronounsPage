@@ -4,7 +4,7 @@ import type { NounClass, NounConvention, NounWord } from '~/src/nouns.ts';
 
 const props = defineProps<{
     nounClass: NounClass & { key: string };
-    nounConvention: NounConvention;
+    nounConvention: WithKey<NounConvention>;
     plural?: boolean;
 }>();
 
@@ -29,26 +29,9 @@ const word = computed((): NounWord | undefined => {
     }
     return {
         spelling: stem.value + template.value.suffix,
+        convention: props.nounConvention.key,
         declension: template.value.declension,
     };
-});
-
-const numerus = computed(() => {
-    return !props.plural ? 'singular' : 'plural';
-});
-
-const articles = computed(() => {
-    return Object.fromEntries(Object.entries(nounsData.classExample?.[numerus.value] ?? {})
-        .map(([caseAbbreviation, article]) => {
-            const resolvedArticle = article.replace(/\{([^}]+)}/, (_match, morpheme) => {
-                const value = props.nounConvention.morphemes[morpheme];
-                if (value === undefined) {
-                    return '';
-                }
-                return typeof value === 'string' ? value : value.spelling;
-            });
-            return [caseAbbreviation, resolvedArticle];
-        }));
 });
 </script>
 
@@ -62,6 +45,6 @@ const articles = computed(() => {
                 ⁖ <T>nouns.plural</T>
             </template>
         </h5>
-        <NounsDeclension :word :articles open :plural />
+        <NounsDeclension :word open :plural />
     </div>
 </template>

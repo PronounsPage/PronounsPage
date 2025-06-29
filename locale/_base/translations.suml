@@ -216,6 +216,7 @@ nouns:
     conventions:
         header: 'Noun conventions'
         intro: 'Use for me'
+        none: '(No convention)'
     masculine: 'masculine'
     masculineShort: 'masc.'
     feminine: 'feminine'

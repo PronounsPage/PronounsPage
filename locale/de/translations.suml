@@ -236,6 +236,7 @@ nouns:
     conventions:
         header: 'Substantivkonventionen'
         intro: 'Verwende für mich'
+        none: '(keine Konvention)'
     masculine: 'Maskulin'
     masculineShort: 'Mask.'
     feminine: 'Feminin'
