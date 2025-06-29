@@ -46,7 +46,7 @@ const hoursSummary = computed((): Record<string, number> => {
                     continue;
                 }
                 for (const h of Object.values(timesheet[parseInt(year)][month])) {
-                    hours += h;
+                    hours += parseInt(h as any);
                 }
             }
         }
