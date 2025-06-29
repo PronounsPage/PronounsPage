@@ -60,6 +60,7 @@ grammarTables:
                     type: 'adjective-declension-with-case'
 declensions:
     s4:
+        name: '–(e)s, –e'
         singular:
             n: ['']
             g: ['s', 'es']
@@ -71,6 +72,7 @@ declensions:
             d: ['en']
             a: ['e']
     s6:
+        name: '–e, –∅'
         singular:
             n: ['']
             g: ['s']
@@ -82,6 +84,7 @@ declensions:
             d: ['n']
             a: ['']
     w1a:
+        name: '–n, –n'
         singular:
             n: ['']
             g: ['n']
@@ -93,6 +96,7 @@ declensions:
             d: ['n']
             a: ['n']
     w1b:
+        name: '–en, –en'
         singular:
             n: ['']
             g: ['en']
@@ -104,6 +108,7 @@ declensions:
             d: ['en']
             a: ['en']
     w2b:
+        name: '–∅, –en'
         singular:
             n: ['']
             g: ['']
@@ -115,12 +120,14 @@ declensions:
             d: ['en']
             a: ['en']
     wp:
+        name: '/, –en'
         plural:
             n: ['en']
             g: ['en']
             d: ['en']
             a: ['en']
     x1:
+        name: '–∅, –nen'
         singular:
             n: ['']
             g: ['']
@@ -132,6 +139,7 @@ declensions:
             d: ['nen']
             a: ['nen']
     x2:
+        name: '–s, –∅'
         singular:
             n: ['']
             g: ['s']
@@ -143,6 +151,7 @@ declensions:
             d: ['']
             a: ['']
     x3:
+        name: '–s, –s'
         singular:
             n: ['']
             g: ['s']
@@ -154,6 +163,7 @@ declensions:
             d: ['s']
             a: ['s']
     x4:
+        name: '–es, –ne (Inklusivum)'
         singular:
             n: ['e']
             g: ['es']
@@ -165,6 +175,7 @@ declensions:
             d: ['ne']
             a: ['nen']
     x5:
+        name: '–∅, –∅'
         singular:
             n: ['']
             g: ['']
@@ -176,6 +187,7 @@ declensions:
             d: ['']
             a: ['']
     x6:
+        name: '–s, –nen (Indefinitivum)'
         singular:
             n: ['']
             g: ['s']
@@ -187,6 +199,7 @@ declensions:
             d: ['nen']
             a: ['nen']
     x7:
+        name: '–us, –oj (Ojum)'
         singular:
             n: ['u']
             g: ['us']
@@ -198,12 +211,14 @@ declensions:
             d: ['ojn']
             a: ['oj']
     x8:
+        name: '–∅, /'
         singular:
             n: ['']
             g: ['']
             d: ['']
             a: ['']
     x9:
+        name: '–s, –rne (Inklusivum)'
         singular:
             n: ['']
             g: ['s']
@@ -215,6 +230,7 @@ declensions:
             d: ['rne']
             a: ['rnen']
     x10:
+        name: '–es, –ne (Inklusivum)'
         singular:
             n: ['e']
             g: ['es']

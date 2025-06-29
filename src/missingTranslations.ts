@@ -167,6 +167,10 @@ export function listMissingTranslations(
             return false;
         }
 
+        if (!config.nouns.declension?.enabled && keyMatches('nouns.declension.')) {
+            return false;
+        }
+
         if (!config.terminology.enabled && keyMatches('terminology.')) {
             return false;
         }

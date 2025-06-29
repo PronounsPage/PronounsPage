@@ -217,6 +217,9 @@ nouns:
         header: 'Noun conventions'
         intro: 'Use for me'
         none: '(No convention)'
+    declension:
+        edit: 'edit declensions'
+        none: '(No declension)'
     masculine: 'masculine'
     masculineShort: 'masc.'
     feminine: 'feminine'
