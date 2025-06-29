@@ -13,7 +13,7 @@ const minimizeWords = (words: NounWords): NounWordsRaw => {
             return [gender, Object.fromEntries(Object.entries(wordsOfGender)
                 .map(([numerus, wordsOfNumerus]) => {
                     return [numerus, wordsOfNumerus.map((word): NounWord | string => {
-                        if (!word.convention) {
+                        if (!word.convention && !word.declension) {
                             return word.spelling;
                         }
                         return word;

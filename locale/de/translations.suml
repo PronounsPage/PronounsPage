@@ -237,6 +237,9 @@ nouns:
         header: 'Substantivkonventionen'
         intro: 'Verwende für mich'
         none: '(keine Konvention)'
+    declension:
+        edit: 'bearbeite Deklinationen'
+        none: '(keine Deklination)'
     masculine: 'Maskulin'
     masculineShort: 'Mask.'
     feminine: 'Feminin'
