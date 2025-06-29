@@ -1125,7 +1125,7 @@ flags:
     Lesbian: 'Lesbo'
     Lesbiromantic: 'Lesboromantikema'
     Maverique: 'Maverique'
-    Monoamorous: 'Ambaŭamorema'
+    Monoamorous: 'Unuamema'
     Monogamous: 'Monogamia'
     Muxe: 'Muŝeo'
     Nebularomantic: 'Nebul-neromantikema'
@@ -1209,7 +1209,7 @@ calendar:
     events:
         pride_month: 'Fiermonato'
         zaimki_birthday: 'Naskiĝtago de Pronomejo (Pronouns.page)'
-        bisexuality_day: 'Festotago de Ambaŭseksemeco'
+        bisexuality_day: 'Festotago de Ambaŭseksemo'
         drag_day: 'Drag-Tago'
         idahobit: 'Internacia Tago Kontraŭ Homofobio, Transfobio kaj Ambaŭemfobio'
         lesbian_visibility_day: 'Internacia Tago de Videbleco de Lesboj'
