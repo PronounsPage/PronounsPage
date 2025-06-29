@@ -3,6 +3,7 @@ import pandas as pd
 from pathlib import Path
 import plotly.express as px
 import plotly.io as pio
+import plotly.graph_objects as go
 import os
 from datetime import datetime
 import json
@@ -342,6 +343,58 @@ def build_ages_histogram(df: pd.DataFrame) -> pd.Series:
     })
 
 
+def generate_yearly_comparison(data: dict, show: bool = False):
+    df = pd.DataFrame(data)
+
+    # Reshape to long format
+    df_long = df.melt(id_vars="Form", var_name="Year", value_name="Percentage")
+
+    # Plot
+    fig = px.line(df_long,
+                  x="Year", y="Percentage", color="Form",
+                  title="Trendy na przestrzeni lat",
+                  template="plotly_white",
+                  markers=True,
+                  #color_discrete_sequence=colours_multi,
+    )
+
+    fig.update_traces(line=dict(width=4), marker=dict(size=8))
+
+    for trace in fig.select_traces():
+        trace.update(
+            hovertemplate='%{x}<br>%{y:.2f}%', # + '<extra></extra>',
+        )
+
+    df_last_year = df_long[df_long["Year"] == df_long["Year"].max()]
+    for _, row in df_last_year.iterrows():
+        if row["Form"] == "Neutratywy":
+            position = "bottom left"
+        else:
+            position = "top left"
+
+        fig.add_trace(go.Scatter(
+            x=[row["Year"]],
+            y=[row["Percentage"]],
+            text=["<b>" + row["Form"] + "</b>"],
+            mode="text",
+            textposition=position,
+            showlegend=False,
+            hoverinfo="skip",
+            textfont=dict(family=fontFamily, size=16),
+        ))
+
+    fig.update_layout(
+        xaxis=None,
+        yaxis_title="Procent (%)",
+        showlegend=False,
+        #legend=dict(orientation='h', yanchor='bottom', y=1.02, xanchor='right', x=1, title=''),
+        font=dict(family=fontFamily, size=14),
+    )
+
+    file_path = outputDir / 'year_by_year.html'
+    pio.write_html(fig, file=file_path, auto_open=show or openFigs, include_plotlyjs='cdn')
+
+
 if __name__ == '__main__':
     parser = ArgumentParser()
     parser.add_argument('-s', '--show', dest='show', default=False, nargs='?', const=True)
@@ -357,6 +410,22 @@ if __name__ == '__main__':
     df.loc[df['age'] > 100, 'age'] = None
 
     diffs = [2021, 2022, 2023, 2024]
+
+    generate_yearly_comparison({
+        "Form": [
+            "Rodzaj neutralny",
+            "Rodzaj postpłciowy",
+            "Wyłącznie formy binarne",
+            "Wyłącznie formy niebinarne",
+            "Neutratywy",
+            "Osobatywy"
+        ],
+        "2021": [25.4, 8, 53.6, 8.4, 12, 66.7],
+        "2022": [43.1, 11.8, 15.7, 15.5, 14.3, 65.4],
+        "2023": [48, 9.3, 15.6, 18.2, 11.7, 67.5],
+        "2024": [45.9, 6.2, 18, 19.4, 12.3, 68],
+        "2025": [52.3, 8.6, 15.5, 18.9, 15.4, 74.4]
+    })
 
     stats = {
         'general': analyse('general', df, df, args.echo, diffs),

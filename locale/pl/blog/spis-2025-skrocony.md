@@ -1,6 +1,6 @@
 # Niebinarny Spis Powszechny 2025 – skrócony raport
 
-<small>2025-06-15 | [@andrea](/@andrea), [@szymon](/@szymon), [@tymk](/@tymk)</small>
+<small>2025-06-29 | [@andrea](/@andrea), [@szymon](/@szymon), [@tymk](/@tymk)</small>
 
 <img src="/img/pl/census/spis-2025.png" class="hero d-none" alt="">
 
@@ -597,6 +597,8 @@ Wyłącznie formy binarne      | 53.6%                                          
 Wyłącznie formy niebinarne   | 8.4%                                                                  | {json=spis-2022/general/stats.json=pronounGroupsAggr.łącznie: wyłącznie niebinarne}% | {json=spis-2023/general/stats.json=pronounGroupsAggr.łącznie: wyłącznie niebinarne}% | {json=spis-2024/general/stats.json=pronounGroupsAggr.łącznie: wyłącznie niebinarne}% | {json=spis-2025/general/stats.json=pronounGroupsAggr.łącznie: wyłącznie niebinarne}% |
 [Neutratywy](/neutratywy)    | {json=spis-2021/general/stats.json=nouns.neutratywy}%                 | {json=spis-2022/general/stats.json=nouns.neutratywy}%                                | {json=spis-2023/general/stats.json=nouns.neutratywy}%                                | {json=spis-2024/general/stats.json=nouns.neutratywy}%                                | {json=spis-2025/general/stats.json=nouns.neutratywy}%                                |                               
 [Osobatywy](/osobatywy)      | {json=spis-2021/general/stats.json=nouns.osobatywy}%                  | {json=spis-2022/general/stats.json=nouns.osobatywy}%                                 | {json=spis-2023/general/stats.json=nouns.osobatywy}%                                 | {json=spis-2024/general/stats.json=nouns.osobatywy}%                                 | {json=spis-2025/general/stats.json=nouns.osobatywy}%                                 |
+
+{graph=/docs/pl/spis-2025/year_by_year}
 
 ## Ogólne wnioski
 
