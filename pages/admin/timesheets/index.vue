@@ -153,7 +153,7 @@ const sumCells = (area: typeof areas[number] | undefined, month: keyof typeof mo
 <template>
     <Page wide>
         <NotFound v-if="!$isGranted('panel') && !$isGranted('external')" />
-        <form @submit="save" v-else>
+        <form v-else @submit="save">
             <p class="d-flex justify-content-between">
                 <nuxt-link to="/admin">
                     <Icon v="user-cog" />
