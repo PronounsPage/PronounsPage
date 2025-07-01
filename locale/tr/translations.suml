@@ -59,7 +59,7 @@ home:
             – çünkü bilmediğimiz insanlarin zamirleri tahmin edilemez ve tahmin edilmemelidir.
     whatisit: 'Zamirlerin Olayı Ne?'
     million: 'Kayıtlı 1 milyon hesabı kutluyoruz! Hepinize teşekkürler!'
-    skipToContent: "İçeriğe atla"
+    skipToContent: 'İçeriğe atla'
 
 pronouns:
     header: 'Zamirler'
