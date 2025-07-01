@@ -86,6 +86,6 @@ export default [
     new LocaleDescription('yi', 'ydd', 'ייִדיש',       'Yiddish',           'https://yi.pronouns.page',  false, 'ש', 'germanic'),
     new LocaleDescription('zh', 'mnd', '中文',         'Mandarin Chinese',  'https://zh.pronouns.page',  true, '人', ''),
     new LocaleDescription('tok', null, 'toki pona',   'Toki Pona',         'https://tok.pronouns.page', false, '⊡', 'constructed'),
-    new LocaleDescription('fo', 'far', 'Føroyskt',   'Faroese',            'https://fornovn.fo', false, 'ð', 'germanic'),
+    new LocaleDescription('fo', 'far', 'Føroyskt',   'Faroese',            'https://fornovn.fo',        true, 'ð', 'germanic'),
 ];
 /* eslint-enable */
