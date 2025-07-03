@@ -6,7 +6,14 @@ import type { Translator } from './translator.ts';
 import type { NounTemplatesData } from '~/locale/data.ts';
 import type { Example, ExampleValues } from '~/src/language/examples.ts';
 import { getBaseMorpheme, MorphemeValues } from '~/src/language/morphemes.ts';
-import type { NounWords, NounWordsRaw, NounWord, NounDeclensionsByFirstCase } from '~/src/nouns.ts';
+import type {
+    NounWords,
+    NounWordsRaw,
+    NounWord,
+    NounDeclensionsByFirstCase,
+    NounConvention,
+    Gender,
+} from '~/src/nouns.ts';
 
 export class PronounExample {
     singular: Example;
@@ -881,7 +888,32 @@ export const loadWords = (
                 .map((wordRaw) => loadWord(config, declensionsByFirstCase, wordRaw, numerus as 'singular' | 'plural'))];
         }))];
     }));
+
     return { ...nounRaw, words };
+};
+
+export const filterWordsForConvention = (
+    nounRaw: NounRawWithLoadedWords,
+    nounConvention: WithKey<NounConvention> | undefined = undefined,
+): NounRawWithLoadedWords | undefined => {
+    const words = Object.fromEntries(Object.entries(nounRaw.words).map(([gender, wordsOfGender]) => {
+        return [gender, Object.fromEntries(Object.entries(wordsOfGender).map(([numerus, wordsOfNumerus]) => {
+            return [numerus, wordsOfNumerus
+                .filter((word) => {
+                    return nounConvention === undefined ||
+                        ['masc', 'fem'].includes(gender) || word.convention === nounConvention.key;
+                })];
+        }))];
+    }));
+
+    if (nounConvention !== undefined && !hasWordOfGender(words, 'neutr') && !hasWordOfGender(words, 'nb')) {
+        return undefined;
+    }
+    return { ...nounRaw, words };
+};
+
+const hasWordOfGender = (words: NounWords, gender: Gender): boolean => {
+    return Object.values(words[gender] ?? {}).flatMap((wordsOfNumerus) => wordsOfNumerus).length > 0;
 };
 
 export class Noun implements Entry {
