@@ -1,17 +1,21 @@
 <script setup lang="ts">
 import type NounsSubmitForm from '~/components/nouns/NounsSubmitForm.vue';
-import { loadWords, Noun } from '~/src/classes.ts';
+import { filterWordsForConvention, loadWords, Noun } from '~/src/classes.ts';
 import type { Filter } from '~/src/classes.ts';
 import { loadNounsData } from '~/src/data.ts';
 import { availableGenders, buildNounDeclensionsByFirstCase } from '~/src/nouns.ts';
+import type { NounConvention } from '~/src/nouns.ts';
 
 const props = defineProps<{
     load?: boolean;
+    nounConvention?: WithKey<NounConvention>;
 }>();
 
 const { $translator: translator } = useNuxtApp();
 const config = useConfig();
 const filter = useFilterWithCategory();
+
+const showSubmitForm = computed(() => props.nounConvention === undefined);
 
 const dictionarytable = useTemplateRef('dictionarytable');
 watch(filter, () => {
@@ -22,16 +26,23 @@ watch(filter, () => {
 });
 const form = useTemplateRef<InstanceType<typeof NounsSubmitForm>>('form');
 
-const nounsAsyncData = useAsyncData(async () => {
-    const declensionsByFirstCase = buildNounDeclensionsByFirstCase(config, nounsData.cases, nounsData.declensions);
-    const collator = Intl.Collator(config.locale);
-    return Object.fromEntries((await $fetch('/api/nouns'))
-        .map((nounRaw) => new Noun(config, loadWords(nounRaw, config, declensionsByFirstCase)))
-        .toSorted((a, b) => a.compare(b, collator))
-        .map((noun) => [noun.id, noun]));
-}, {
-    immediate: false,
-});
+const nounsAsyncData = useAsyncData(
+    () => props.nounConvention ? `nouns-${props.nounConvention.key}` : 'nouns',
+    async () => {
+        const declensionsByFirstCase = buildNounDeclensionsByFirstCase(config, nounsData.cases, nounsData.declensions);
+        const collator = Intl.Collator(config.locale);
+        return Object.fromEntries((await $fetch('/api/nouns'))
+            .map((nounRaw) => loadWords(nounRaw, config, declensionsByFirstCase))
+            .map((nounRaw) => filterWordsForConvention(nounRaw, props.nounConvention))
+            .filter((nounRaw) => nounRaw !== undefined)
+            .map((nounRaw) => new Noun(config, nounRaw))
+            .toSorted((a, b) => a.compare(b, collator))
+            .map((noun) => [noun.id, noun]));
+    },
+    {
+        immediate: false,
+    },
+);
 
 const loadNouns = async (): Promise<void> => {
     if (nounsAsyncData.data.value === null) {
@@ -107,7 +118,7 @@ const nounsData = await loadNounsData();
             v-model="filter.text"
             v-model:category="filter.category"
             :categories="config.nouns.categories"
-            submit-button
+            :submit-button="showSubmitForm"
             @submit-clicked="form?.focus()"
         />
 
@@ -176,7 +187,7 @@ const nounsData = await loadNounsData();
                                     </button>
                                 </li>
                             </template>
-                            <li>
+                            <li v-if="showSubmitForm">
                                 <button
                                     type="button"
                                     class="btn btn-concise btn-outline-primary btn-sm m-1"
@@ -215,7 +226,7 @@ const nounsData = await loadNounsData();
 
         <AdPlaceholder :phkey="['content-1', 'content-mobile-1']" />
 
-        <template v-if="config.nouns.submit">
+        <template v-if="config.nouns.submit && showSubmitForm">
             <Separator icon="plus" />
 
             <NounsSubmitForm ref="form" @submit="reloadNouns()" />

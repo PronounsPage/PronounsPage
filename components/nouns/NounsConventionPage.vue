@@ -128,4 +128,8 @@ const nounConventionGroup = computed(() => {
             </nuxt-link>
         </ul>
     </section>
+
+    <section>
+        <NounsDictionary load :noun-convention />
+    </section>
 </template>
