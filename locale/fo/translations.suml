@@ -53,12 +53,11 @@ home:
     mission:
         header: 'Okkara endamál'
         summary: 'Vit stríða fyri frælsi, virðing og inklusjón í máli.'
-        freedom: '<strong>Frælsi</strong> – so at øll <em>sjálv kunnu gera av</em> hvørji fornøvn tey føla lýsir tey best.'
+        freedom: '<strong>Frælsi</strong> – so at øll <em>sjálv kunnu gera av</em> hvørji fornøvn tey føla lýsir teimum best.'
         respect: '<strong>Virðing</strong> – so at fornøvnini hjá <em>ørðum</em> eru vird.'
         inclusivity: >
-            <strong>Inklusjón</strong>
-            – so at tá vit tosa um ein annan persón vit ikki kenna,
-            gita vit ikki hvat teirra kyn er og at vit ei heldur útiloka tey fyri nakrari orsøk.
+            <strong>Inklusjón</strong> – so at tá vit tosa um ein annan persón vit ikki kenna, gita vit ikki hvat teirra
+            kyn er og at vit ei heldur útiloka tey av nakrari orsøk.
     million: 'Vit hátíðarhalda 1 millión skrásettar brúkarar! Túsund takk øll somul!'
 
 pronouns:
