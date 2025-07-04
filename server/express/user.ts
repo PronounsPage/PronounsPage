@@ -17,7 +17,7 @@ import {
     obfuscateEmail,
     newDate,
 } from '../../src/helpers.ts';
-import type { User } from '../../src/user.ts';
+import type { Authenticator, User } from '../../src/user.ts';
 import { usernameRegex, usernameUnsafeRegex } from '../../src/username.ts';
 import { auditLog } from '../audit.ts';
 import avatar from '../avatar.ts';
@@ -67,10 +67,6 @@ export interface AuthenticatorRow {
     type: string;
     payload: string;
     validUntil: number | null;
-}
-
-interface Authenticator extends Omit<AuthenticatorRow, 'payload'> {
-    payload: string | Record<string, string>;
 }
 
 export const normalise = (s: string): string => s.trim().toLowerCase();

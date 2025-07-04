@@ -14,6 +14,7 @@ import { sleep } from '~/src/helpers.ts';
 import opinions from '~/src/opinions.ts';
 import { applyProfileVisibilityRules } from '~/src/profile.ts';
 import type { UserWithProfiles, Profile } from '~/src/profile.ts';
+import type { Authenticator } from '~/src/user.ts';
 
 definePageMeta({
     translatedPaths: (config) => {
@@ -96,7 +97,7 @@ const cardsEnabled = ref(true);
 
 const contentWarningDismissed = ref(false);
 
-const authenticators = ref<any[] | undefined>();
+const authenticators = ref<Omit<Authenticator, 'userId'>[] | undefined>();
 const showExpiredAuthenticators = ref(false);
 
 const allProfiles = computed((): Record<string, LocaleDescription> => {

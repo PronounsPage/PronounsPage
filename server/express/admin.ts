@@ -498,28 +498,4 @@ router.get('/admin/audit-log/:username/:id', handleErrorAsync(async (req, res) =
     return res.json(await fetchAuditLog(req.params.username, req.params.id, req.params.id));
 }));
 
-router.get('/admin/authenticators/:id', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted('community') && !req.isGranted('*')) {
-        return res.status(401).json({ error: 'Unauthorised' });
-    }
-
-    const authenticators = (await req.db.all<Partial<AuthenticatorRow>>(SQL`
-        SELECT * FROM authenticators
-        WHERE userId = ${req.params.id}
-        ORDER BY id DESC
-    `)).map((auth) => {
-        delete auth.userId;
-
-        const payload = JSON.parse(auth.payload!);
-        // @ts-expect-error This error really doesn't need to exist as the code handles this correctly
-        auth.payload = typeof payload === 'string'
-            ? undefined
-            : filterObjectKeys(payload, ['id', 'email', 'name', 'instance', 'username']);
-
-        return auth;
-    });
-
-    return res.json(authenticators);
-}));
-
 export default router;

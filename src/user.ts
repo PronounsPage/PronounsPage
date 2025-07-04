@@ -39,3 +39,11 @@ export interface Admin {
     credentialsLevel: number | null;
     credentialsName: string | null;
 }
+
+export interface Authenticator {
+    id: string;
+    userId: string | null;
+    type: string;
+    payload: string | Record<string, string>;
+    validUntil: number | null;
+}
