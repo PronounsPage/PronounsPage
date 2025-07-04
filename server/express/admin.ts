@@ -3,10 +3,8 @@ import { getH3Event } from 'h3-express';
 import SQL from 'sql-template-strings';
 import { encodeTime, decodeTime, ulid } from 'ulid';
 
-import allLocales from '../../locale/locales.ts';
-import { buildDict, now, shuffle, handleErrorAsync, filterObjectKeys } from '../../src/helpers.ts';
+import { shuffle, handleErrorAsync, filterObjectKeys } from '../../src/helpers.ts';
 import { auditLog, fetchAuditLog } from '../audit.ts';
-import avatar from '../avatar.ts';
 import { archiveBan, liftBan } from '../ban.ts';
 import type { Database } from '../db.ts';
 import mailer from '../mailer.ts';
@@ -18,8 +16,6 @@ import type { AuthenticatorRow, UserRow } from './user.ts';
 import type { Config } from '~/locale/config.ts';
 import type { StatRow } from '~/server/admin.ts';
 import { getLocale, loadConfig, loadTranslator } from '~/server/data.ts';
-import type { Profile } from '~/src/profile.ts';
-import type { User } from '~/src/user.ts';
 
 interface BanProposalRow {
     id: string;
@@ -37,62 +33,6 @@ interface UserMessageRow {
 }
 
 const router = Router();
-
-const getAdminList = defineCachedFunction(async (db: Database, locale: string) => {
-    const admins = await db.all<Partial<
-        UserRow & Profile & AuthenticatorRow &
-        { avatar?: string; locale: string }
-    >>(SQL`
-            SELECT u.username, u.id, u.email, u.avatarSource,
-                p.teamName, p.locale, p.credentials, p.credentialsLevel, p.credentialsName,
-                a.payload
-            FROM users u
-                LEFT JOIN profiles p ON p.userId = u.id
-                LEFT JOIN authenticators a ON u.id = a.userId AND a.type = u.avatarSource
-            WHERE p.teamName IS NOT NULL
-                AND p.teamName != ''
-                AND (a.validUntil IS NULL OR a.validUntil > ${now()})
-            GROUP BY u.username, p.locale
-            ORDER BY RANDOM()
-        `);
-
-    const adminsGroupped: Record<string, User[]> = buildDict(function* () {
-        yield [locale, []];
-        for (const { code, published } of allLocales) {
-            if (code !== locale && published) {
-                yield [code, []];
-            }
-        }
-        yield ['', []];
-    });
-    for (const admin of admins) {
-        admin.avatar = await avatar(db, admin as User);
-        delete admin.id;
-        delete admin.email;
-        delete admin.payload;
-        if (admin.credentials) {
-            // This call to unknown is needed to deal with some type issues ensuring that typescript can process it
-            admin.credentials = (admin.credentials as unknown as string).split('|');
-        }
-
-        if (adminsGroupped[admin.locale!] !== undefined) {
-            adminsGroupped[admin.locale!].push(admin as User);
-        } else {
-            adminsGroupped[''].push(admin as User);
-        }
-    }
-
-    return adminsGroupped;
-}, {
-    name: 'admin-list',
-    getKey: (db, locale) => locale,
-    maxAge: 24 * 60 * 60,
-});
-
-router.get('/admin/list', handleErrorAsync(async (req, res) => {
-    const locale = getLocale(getH3Event(req));
-    return res.json(await getAdminList(req.db, locale));
-}));
 
 const getAdminsFooter = defineCachedFunction(async (db: Database, config: Config) => {
     const fromDb = await db.all(SQL`

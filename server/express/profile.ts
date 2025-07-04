@@ -58,7 +58,7 @@ interface LinkRow {
     nodeinfo: string | null;
 }
 
-interface ProfileRow {
+export interface ProfileRow {
     id: string;
     userId: string;
     locale: string;
@@ -77,7 +77,7 @@ interface ProfileRow {
     card: string | null;
     credentials: string | null;
     credentialsLevel: number | null;
-    credentialsName: number | null;
+    credentialsName: string | null;
     cardDark: string | null;
     opinions: string;
     timezone: string | null;
