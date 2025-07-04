@@ -7,7 +7,7 @@ import type { UserRow } from './express/user.ts';
 import mailer from './mailer.ts';
 
 import { loadTranslator } from '~/server/data.ts';
-import { newDate, isGrantedForUser } from '~/src/helpers.ts';
+import { newDate, isGrantedForUser, isPermissionArea } from '~/src/helpers.ts';
 import type { PermissionArea } from '~/src/helpers.ts';
 
 const shouldNotify = (frequency: number) => {
@@ -26,7 +26,7 @@ async function notify() {
     const db = await dbConnection();
 
     const awaitingModeration: {
-        type: PermissionArea;
+        type: PermissionArea | string & {};
         locale: string;
         c: number;
     }[] = [
@@ -96,7 +96,8 @@ async function notify() {
     let count = 0;
     for (const m of awaitingModeration) {
         for (const admin of admins) {
-            if (isGrantedForUser(admin, m.locale, m.type) && shouldNotify(admin.adminNotifications)) {
+            if ((!isPermissionArea(m.type) || isGrantedForUser(admin, m.locale, m.type)) &&
+                shouldNotify(admin.adminNotifications)) {
                 awaitingModerationGrouped[admin.email] ||= {};
                 awaitingModerationGrouped[admin.email][`${m.locale || '*'}-${m.type}`] = m.c;
             }
