@@ -1,12 +1,12 @@
 import './setup.ts';
 
 import fs from 'fs';
+import type { ReadStream } from 'node:fs';
 
 import { AtpAgent, RichText } from '@atproto/api';
 import * as Sentry from '@sentry/node';
 // @ts-expect-error Mastodon doesn't have type declarations
 import Mastodon from 'mastodon';
-// @ts-expect-error Twitter doesn't have type declarations
 import Twitter from 'twitter';
 
 import buildLocaleList from '../src/buildLocaleList.ts';
@@ -16,13 +16,36 @@ const __dirname = new URL('.', import.meta.url).pathname;
 
 const locales = buildLocaleList('_');
 
-const publishers: Record<string, (...args: string[]) => Promise<undefined | { [k: string]: string }>> = {
-    async twitter(tweet: string, _image: string, _rootId: string, previousId: string, _locale: string) {
+type BlueskyId = { uri: string; cid: string };
+
+type PublisherIds = {
+    twitter: string;
+    mastodon: string;
+    bluesky: BlueskyId;
+};
+type Publishers = {
+    [P in keyof PublisherIds]: (
+        tweet: string,
+        image: ReadStream | null,
+        rootId: PublisherIds[P] | undefined,
+        previousId: PublisherIds[P] | undefined,
+        locale: string
+    ) => Promise<PublisherIds[P] | undefined>;
+};
+
+const publishers: Publishers = {
+    async twitter(
+        tweet: string,
+        _image: ReadStream | null,
+        _rootId: string | undefined,
+        previousId: string | undefined,
+        _locale: string,
+    ) {
         const client = new Twitter({
-            consumer_key: process.env.TWITTER_CALENDAR_CONSUMER_KEY,
-            consumer_secret: process.env.TWITTER_CALENDAR_CONSUMER_SECRET,
-            access_token_key: process.env.TWITTER_CALENDAR_ACCESS_TOKEN_KEY,
-            access_token_secret: process.env.TWITTER_CALENDAR_ACCESS_TOKEN_SECRET,
+            consumer_key: process.env.TWITTER_CALENDAR_CONSUMER_KEY!,
+            consumer_secret: process.env.TWITTER_CALENDAR_CONSUMER_SECRET!,
+            access_token_key: process.env.TWITTER_CALENDAR_ACCESS_TOKEN_KEY!,
+            access_token_secret: process.env.TWITTER_CALENDAR_ACCESS_TOKEN_SECRET!,
         });
 
         try {
@@ -38,7 +61,13 @@ const publishers: Record<string, (...args: string[]) => Promise<undefined | { [k
             Sentry.captureException(error);
         }
     },
-    async mastodon(tweet: string, image: string, _rootId: string, previousId: string, locale: string) {
+    async mastodon(
+        tweet: string,
+        image: ReadStream | null,
+        _rootId: string | undefined,
+        previousId: string | undefined,
+        locale: string,
+    ) {
         const client = new Mastodon({
             access_token: process.env.MASTODON_CALENDAR_ACCESS_TOKEN,
             api_url: `https://${process.env.MASTODON_CALENDAR_INSTANCE}/api/v1/`,
@@ -81,7 +110,13 @@ const publishers: Record<string, (...args: string[]) => Promise<undefined | { [k
             Sentry.captureException(error);
         }
     },
-    async bluesky(tweet: string, image: string, rootId: string, previousId: string, locale: string) {
+    async bluesky(
+        tweet: string,
+        image: ReadStream | null,
+        rootId: BlueskyId | undefined,
+        previousId: BlueskyId | undefined,
+        locale: string,
+    ) {
         const agent = new AtpAgent({ service: 'https://bsky.social' });
         await agent.login({
             identifier: process.env.BLUESKY_CALENDAR_IDENTIFIER!,
@@ -114,7 +149,7 @@ const publishers: Record<string, (...args: string[]) => Promise<undefined | { [k
                     $type: 'app.bsky.embed.images',
                     images: media.map((blob) => ({ image: blob, alt: '' })),
                 },
-                ...previousId
+                ...(rootId && previousId)
                     ? {
                             reply: {
                                 root: rootId,
@@ -124,7 +159,7 @@ const publishers: Record<string, (...args: string[]) => Promise<undefined | { [k
                     : {},
                 langs: [locale],
                 createdAt: newDate().toISOString(),
-            } as never);
+            });
             console.log(postResponse);
             return {
                 uri: postResponse.uri,
@@ -137,12 +172,38 @@ const publishers: Record<string, (...args: string[]) => Promise<undefined | { [k
     },
 };
 
+const isPublisher = (value: string): value is keyof PublisherIds => {
+    return value in publishers;
+};
+
 const tmpDir = `${__dirname}/../cache/tmp`;
 fs.mkdirSync(tmpDir, { recursive: true });
 const imageTmpPath = `${tmpDir}/calendar-tmp.png`;
 
-const rootPostId: Record<string, string> = {};
-const lastPostId: Record<string, string> = {};
+const rootPostId: Partial<PublisherIds> = {};
+const previousId: Partial<PublisherIds> = {};
+
+const publish = async <P extends keyof PublisherIds>(publisher: P, message: string, locale: string) => {
+    console.log(`Publishing: ${publisher}`);
+
+    let imageStream = null;
+    try {
+        imageStream = fs.createReadStream(imageTmpPath);
+    } catch { void 0; }
+
+    const postId = await publishers[publisher](
+        message,
+        imageStream,
+        rootPostId[publisher],
+        previousId[publisher],
+        locale,
+    );
+    console.log(postId);
+    if (!rootPostId[publisher]) {
+        rootPostId[publisher] = postId;
+    }
+    previousId[publisher] = postId;
+};
 
 (async () => {
     if (process.argv.length !== 4) {
@@ -167,28 +228,9 @@ const lastPostId: Record<string, string> = {};
             );
 
             for (const publisher of process.argv[3].split(',')) {
-                if (!publisher) {
-                    continue;
+                if (isPublisher(publisher)) {
+                    await publish(publisher, message, locale);
                 }
-                console.log(`Publishing: ${publisher}`);
-
-                let imageStream = null;
-                try {
-                    imageStream = fs.createReadStream(imageTmpPath);
-                } catch { void 0; }
-
-                const postId = await publishers[publisher](
-                    message,
-                    imageStream as never,
-                    rootPostId[publisher],
-                    lastPostId[publisher],
-                    locale,
-                );
-                console.log(postId);
-                if (!rootPostId[publisher]) {
-                    rootPostId[publisher] = postId as never;
-                }
-                lastPostId[publisher] = postId as never;
             }
         } catch (error) {
             console.error(error);
