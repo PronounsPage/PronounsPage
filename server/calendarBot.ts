@@ -126,7 +126,7 @@ const publishers: Publishers = {
         const media = [];
         if (image) {
             try {
-                const uploadResponse = await agent.uploadBlob(image, { encoding: 'image/png' });
+                const uploadResponse = await agent.uploadBlob(image as unknown as Blob, { encoding: 'image/png' });
                 console.log(uploadResponse);
                 media.push(uploadResponse.data.blob);
             } catch (error) {
@@ -186,7 +186,7 @@ const previousId: Partial<PublisherIds> = {};
 const publish = async <P extends keyof PublisherIds>(publisher: P, message: string, locale: string) => {
     console.log(`Publishing: ${publisher}`);
 
-    let imageStream = null;
+    let imageStream: ReadStream | null = null;
     try {
         imageStream = fs.createReadStream(imageTmpPath);
     } catch { void 0; }
