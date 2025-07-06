@@ -1,31 +1,29 @@
 <script setup lang="ts">
 import { loadNounsData } from '~/src/data.ts';
 import { capitalise } from '~/src/helpers.ts';
-import type { NounWord } from '~/src/nouns.ts';
+import type { Numerus, NounWord } from '~/src/nouns.ts';
 
 const props = withDefaults(defineProps<{
     word: NounWord;
-    plural?: boolean;
+    numerus?: Numerus;
     singularOptions?: string[];
     open?: boolean;
     condense?: boolean;
     tooltip?: boolean;
 }>(), {
-    plural: false,
+    numerus: 'singular',
 });
 
 const nounsData = await loadNounsData();
-
-const numerus = computed(() => !props.plural ? 'singular' : 'plural');
 
 const declensionByCase = computed((): Record<string, string[]> | undefined => {
     if (props.word.declension === undefined) {
         return undefined;
     }
     if (typeof props.word.declension === 'string') {
-        return nounsData.declensions?.[props.word.declension]?.[numerus.value];
+        return nounsData.declensions?.[props.word.declension]?.[props.numerus];
     }
-    return props.word.declension[numerus.value];
+    return props.word.declension[props.numerus];
 });
 
 const nounConvention = computed(() => {
@@ -39,7 +37,7 @@ const articles = computed(() => {
     if (nounConvention.value === undefined) {
         return {};
     }
-    return Object.fromEntries(Object.entries(nounsData.classExample?.[numerus.value] ?? {})
+    return Object.fromEntries(Object.entries(nounsData.classExample?.[props.numerus] ?? {})
         .map(([caseAbbreviation, article]) => {
             const resolvedArticle = article.replace(/\{([^}]+)}/, (_match, morpheme) => {
                 const value = nounConvention.value?.morphemes?.[morpheme];

@@ -3,11 +3,11 @@ import type { Config } from '~/locale/config.ts';
 import type { Noun, NounRaw } from '~/src/classes.ts';
 import { loadNounAbbreviations } from '~/src/data.ts';
 import { fromUnionEntries } from '~/src/helpers.ts';
-import { availableGenders, genders } from '~/src/nouns.ts';
-import type { Gender, NounWord, NounWords } from '~/src/nouns.ts';
+import { availableGenders, availableNumeri, genders, symbolsByNumeri } from '~/src/nouns.ts';
+import type { Numerus, Gender, NounWord, NounWords } from '~/src/nouns.ts';
 
 interface NounFormValue extends Omit<NounRaw, 'id' | 'words'> {
-    words: Record<Gender, Record<'singular' | 'plural', NounWord[]>>;
+    words: Record<Gender, Record<Numerus, NounWord[]>>;
     categories: NonNullable<NounRaw['categories']>;
 }
 
@@ -55,11 +55,17 @@ const templateBase = ref('');
 const templateFilter = ref('');
 const templateVisible = ref(false);
 
-const canRemoveWord = (gender: Gender, plural: boolean): boolean => {
-    return availableGenders(config).filter((otherGender) => {
-        return otherGender !== gender &&
-            (form.value.words[otherGender]?.[!plural ? 'singular' : 'plural'] ?? []).length > 0;
-    }).length > 1 || (form.value.words[gender]?.[!plural ? 'singular' : 'plural'] ?? []).length > 1;
+const canRemoveWord = (gender: Gender, numerus: Numerus): boolean => {
+    if (numerus === 'plural' && !config.nouns.pluralsRequired) {
+        return true;
+    }
+    const wordsOfOtherGenderAndSameNumerus = availableGenders(config).filter((otherGender) => {
+        return otherGender !== gender && (form.value.words[otherGender]?.[numerus] ?? []).length > 0;
+    });
+    if (wordsOfOtherGenderAndSameNumerus.length > 1) {
+        return true;
+    }
+    return (form.value.words[gender]?.[numerus] ?? []).length > 1;
 };
 
 const dialogue = useDialogue();
@@ -132,29 +138,16 @@ const { data: sourcesKeys } = await useFetch('/api/sources/keys', { lazy: true, 
             </p>
         </div>
         <form v-else @submit.prevent="submit">
-            <div class="row">
+            <div v-for="numerus of availableNumeri(config)" :key="numerus" class="row">
                 <div v-if="config.nouns.plurals" class="col-12 text-nowrap mt-md-4">
-                    <label><strong>⋅ <T>nouns.singular</T></strong></label>
+                    <label><strong>{{ symbolsByNumeri[numerus] }} <T>nouns.{{ numerus }}</T></strong></label>
                 </div>
                 <div v-for="gender in availableGenders(config)" :key="gender" class="col-12 col-md-6 mt-2">
                     <label><strong><NounsGenderLabel :gender="gender" /></strong></label>
                     <NounsWordsInput
-                        v-model="form.words[gender].singular"
+                        v-model="form.words[gender][numerus]"
                         :edit-declensions
-                        :minitems="canRemoveWord(gender, false) ? 0 : 1"
-                    />
-                </div>
-            </div>
-            <div v-if="config.nouns.plurals" class="row">
-                <div class="col-12 text-nowrap">
-                    <label><strong>⁖ <T>nouns.plural</T></strong></label>
-                </div>
-                <div v-for="gender in availableGenders(config)" :key="gender" class="col-12 col-md-6 mt-2">
-                    <label><strong><NounsGenderLabel :gender="gender" /></strong></label>
-                    <NounsWordsInput
-                        v-model="form.words[gender].plural"
-                        :edit-declensions
-                        :minitems="!config.nouns.pluralsRequired || canRemoveWord(gender, true) ? 0 : 1"
+                        :minitems="canRemoveWord(gender, numerus) ? 0 : 1"
                     />
                 </div>
             </div>

@@ -3,6 +3,7 @@ import { loadGrammarTableVariantsConverter } from '~/src/data.ts';
 import type { Example, ExampleValues } from '~/src/language/examples.ts';
 import { expandVariantsForSection } from '~/src/language/grammarTables.ts';
 import type { GrammarTableDefinition, Variant, SectionDefinition } from '~/src/language/grammarTables.ts';
+import { symbolsByNumeri } from '~/src/nouns.ts';
 
 const props = defineProps<{
     grammarTable: GrammarTableDefinition;
@@ -86,7 +87,9 @@ const rowHeaderCount = computed(() => {
                             <template v-if="variant.numerus || variant.icon">
                                 <th class="pe-0">
                                     <Tooltip v-if="variant.name" class="text-nowrap" :text="variant.name">
-                                        {{ variant.numerus === 'singular' ? '⋅' : '⁖' }}
+                                        <template v-if="variant.numerus">
+                                            {{ symbolsByNumeri[variant.numerus] }}
+                                        </template>
                                         <Icon v-if="variant.icon" :v="variant.icon" />
                                     </Tooltip>
                                 </th>

@@ -31,15 +31,30 @@ export const longIdentifierByGender: Record<Gender, string> = {
     nb: 'nonbinary',
 };
 
+export const numeri = ['singular', 'plural'] as const;
+export type Numerus = typeof numeri[number];
+
+export const availableNumeri = (config: Config): readonly Numerus[] => {
+    if (config.nouns.plurals) {
+        return numeri;
+    }
+    return ['singular'];
+};
+
+export const symbolsByNumeri: Record<Numerus, string> = {
+    singular: '⋅',
+    plural: '⁖',
+};
+
 export interface NounWord {
     spelling: string;
     convention?: keyof Required<NounsData>['conventions'];
     declension?: keyof Required<NounsData>['declensions'] | NounDeclension;
 }
 
-export type NounWordsRaw = Partial<Record<Gender, Partial<Record<'singular' | 'plural', (NounWord | string)[]>>>>;
+export type NounWordsRaw = Partial<Record<Gender, Partial<Record<Numerus, (NounWord | string)[]>>>>;
 
-export type NounWords = Partial<Record<Gender, Partial<Record<'singular' | 'plural', NounWord[]>>>>;
+export type NounWords = Partial<Record<Gender, Partial<Record<Numerus, NounWord[]>>>>;
 
 export interface NounConventionGroup {
     name: string;
@@ -92,7 +107,7 @@ export const buildNounDeclensionsByFirstCase = (
         return { singular: {}, plural: {} };
     }
     const firstCaseAbbreviation = Object.keys(cases)[0];
-    return fromUnionEntries((['singular', 'plural'] as const).map((numerus) => {
+    return fromUnionEntries(numeri.map((numerus) => {
         return [numerus, Object.fromEntries(Object.entries(declensions)
             .flatMap(([declensionKey, declension]) => {
                 const endings = declension[numerus]?.[firstCaseAbbreviation];

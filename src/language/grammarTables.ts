@@ -1,6 +1,7 @@
 import type { ExampleValues } from '~/src/language/examples.ts';
 import { toMorphemeValue } from '~/src/language/morphemes.ts';
 import type { MorphemeValue } from '~/src/language/morphemes.ts';
+import type { Numerus } from '~/src/nouns.ts';
 
 export type GrammarTablesDefinition = (GrammarTableDefinition | string)[]
     | { simple: (GrammarTableDefinition | string)[]; comprehensive: (GrammarTableDefinition | string)[] };
@@ -34,7 +35,7 @@ export type VariantsFromBaseConverter = Record<string, (variantsDefinition: Vari
 
 type CellDefinition = string | CellPartDefinition | CellPartDefinition[] | null;
 
-type CellPartDefinition = MorphemeCellDefinition | Record<'singular' | 'plural', MorphemeCellDefinition>;
+type CellPartDefinition = MorphemeCellDefinition | Record<Numerus, MorphemeCellDefinition>;
 
 export interface MorphemeCellDefinition {
     morpheme: string;
@@ -45,7 +46,7 @@ export interface MorphemeCellDefinition {
 
 export interface Variant {
     name?: string;
-    numerus?: 'singular' | 'plural';
+    numerus?: Numerus;
     icon?: string;
     cells: Cell[];
 }

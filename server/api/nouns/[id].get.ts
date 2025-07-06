@@ -5,7 +5,14 @@ import { getLocale, loadConfig, loadTranslator } from '~/server/data.ts';
 import { registerLocaleFont } from '~/server/localeFont.ts';
 import { parseNounRow } from '~/server/nouns.ts';
 import type { NounRow } from '~/server/nouns.ts';
-import { availableGenders, iconUnicodesByGender, longIdentifierByGender } from '~/src/nouns.ts';
+import {
+    availableGenders,
+    availableNumeri,
+    iconUnicodesByGender,
+    longIdentifierByGender,
+    numeri,
+    symbolsByNumeri,
+} from '~/src/nouns.ts';
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
@@ -45,7 +52,7 @@ export default defineEventHandler(async (event) => {
     let maxItems = 0;
     genders.forEach((gender) => {
         let items = 0;
-        for (const numerus of ['singular', 'plural'] as const) {
+        for (const numerus of numeri) {
             items += noun.words[gender]?.[numerus]?.length ?? 0;
         }
         if (items > maxItems) {
@@ -88,7 +95,8 @@ export default defineEventHandler(async (event) => {
     context.font = `24pt '${fontName}'`;
     genders.forEach((gender, column) => {
         let i = 0;
-        for (const [numerus, symbol] of [['singular', '⋅'], ['plural', '⁖']] as const) {
+        for (const numerus of availableNumeri(config)) {
+            const symbol = symbolsByNumeri[numerus];
             noun.words[gender]?.[numerus]?.forEach((word) => {
                 context.fillText(
                     `${symbol} ${word}`,
