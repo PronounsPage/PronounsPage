@@ -10,7 +10,7 @@ import { Noun, SourceLibrary } from '~/src/classes.ts';
 import type { Source } from '~/src/classes.ts';
 import { removeSuffix } from '~/src/helpers.ts';
 import { neutralGenderNameInjectionKey } from '~/src/injectionKeys.ts';
-import { availableGenders, genders } from '~/src/nouns.ts';
+import { availableGenders, genders, numeri, symbolsByNumeri } from '~/src/nouns.ts';
 import type { NounWords, NounDeclension } from '~/src/nouns.ts';
 
 const xDeclension: NounDeclension = {
@@ -206,7 +206,7 @@ const generatorResult = computed(() => {
 
     const words: NounWords = {};
     for (const gender of genders) {
-        for (const numerus of ['singular', 'plural'] as const) {
+        for (const numerus of numeri) {
             const genderWithNumerus = `${gender}${numerus === 'singular' ? '' : 'Pl'}` as const;
             words[gender] ??= {};
             words[gender][numerus] = (template.value[genderWithNumerus] ?? '').split('/').map((ending) => {
@@ -295,13 +295,9 @@ onMounted(async () => {
             </summary>
             <div class="border-top">
                 <div class="d-flex flex-column flex-md-row">
-                    <div class="p-3">
-                        <h5>⋅ <T>nouns.singular</T></h5>
-                        <NounsDeclension :word="{ spelling: '', declension: xExtendedDeclension }" open />
-                    </div>
-                    <div class="p-3">
-                        <h5>⁖ <T>nouns.plural</T></h5>
-                        <NounsDeclension :word="{ spelling: '', declension: xExtendedDeclension }" open plural />
+                    <div v-for="numerus of numeri" :key="numerus" class="p-3">
+                        <h5>{{ symbolsByNumeri[numerus] }} <T>nouns.{{ numerus }}</T></h5>
+                        <NounsDeclension :word="{ spelling: '', declension: xExtendedDeclension }" open :numerus />
                     </div>
                 </div>
             </div>

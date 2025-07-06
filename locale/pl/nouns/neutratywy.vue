@@ -5,6 +5,7 @@ import NounsNav from './NounsNav.vue';
 
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 import { removeSuffix } from '~/src/helpers.ts';
+import { numeri, symbolsByNumeri } from '~/src/nouns.ts';
 import type { NounDeclension } from '~/src/nouns.ts';
 
 const { $translator: translator } = useNuxtApp();
@@ -346,13 +347,9 @@ const neuterAltDeclension: Record<string, NounDeclension[]> = {
             </summary>
             <div class="border-top">
                 <div class="d-flex flex-column flex-md-row">
-                    <div class="p-3">
-                        <h5>⋅ <T>nouns.singular</T></h5>
-                        <NounsDeclension :word="{ spelling: '', declension: neuterExtendedDeclension }" open />
-                    </div>
-                    <div class="p-3">
-                        <h5>⁖ <T>nouns.plural</T></h5>
-                        <NounsDeclension :word="{ spelling: '', declension: neuterExtendedDeclension }" open plural />
+                    <div v-for="numerus of numeri" :key="numerus" class="p-3">
+                        <h5>{{ symbolsByNumeri[numerus] }} <T>nouns.{{ numerus }}</T></h5>
+                        <NounsDeclension :word="{ spelling: '', declension: neuterExtendedDeclension }" open :numerus />
                     </div>
                 </div>
             </div>

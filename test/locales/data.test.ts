@@ -8,7 +8,7 @@ import { loadSuml, loadTsv } from '~/server/loader.ts';
 import { normaliseKey } from '~/src/buildPronoun.ts';
 import { Example } from '~/src/language/examples.ts';
 import type { VariantsFromBaseConverter } from '~/src/language/grammarTables.ts';
-import { availableGenders, gendersWithNumerus } from '~/src/nouns.ts';
+import { availableGenders, gendersWithNumerus, numeri } from '~/src/nouns.ts';
 import type { NounsData } from '~/src/nouns.ts';
 
 function toHaveValidMorphemes(actual: string, morphemes: string[]): SyncExpectationResult {
@@ -219,7 +219,7 @@ describe.each(allLocales)('data files of $code', async ({ code }) => {
             if (nounsData.cases && nounsData.declensions) {
                 test('declensions have valid cases', () => {
                     for (const declension of Object.values(nounsData.declensions!)) {
-                        for (const numerus of ['singular', 'plural'] as const) {
+                        for (const numerus of numeri) {
                             expect(Object.keys(nounsData.cases!))
                                 .toEqual(expect.arrayContaining(Object.keys(declension[numerus] ?? {})));
                         }

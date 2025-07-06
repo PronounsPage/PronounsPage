@@ -13,6 +13,7 @@ import type {
     NounDeclensionsByFirstCase,
     NounConvention,
     Gender,
+    Numerus,
 } from '~/src/nouns.ts';
 
 export class PronounExample {
@@ -855,7 +856,7 @@ const loadWord = (
     config: Config,
     declensionsByFirstCase: NounDeclensionsByFirstCase,
     wordRaw: string | NounWord,
-    numerus: 'singular' | 'plural',
+    numerus: Numerus,
 ): NounWord => {
     if (typeof wordRaw === 'string') {
         wordRaw = { spelling: wordRaw };
@@ -885,7 +886,7 @@ export const loadWords = (
     const words = Object.fromEntries(Object.entries(nounRaw.words).map(([gender, wordsOfGender]) => {
         return [gender, Object.fromEntries(Object.entries(wordsOfGender).map(([numerus, wordsOfNumerus]) => {
             return [numerus, wordsOfNumerus
-                .map((wordRaw) => loadWord(config, declensionsByFirstCase, wordRaw, numerus as 'singular' | 'plural'))];
+                .map((wordRaw) => loadWord(config, declensionsByFirstCase, wordRaw, numerus as Numerus))];
         }))];
     }));
 
