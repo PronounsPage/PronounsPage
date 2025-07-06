@@ -1,7 +1,7 @@
 import type { Config } from '~/locale/config.ts';
 import { capitalise, escapePronunciationString } from '~/src/helpers.ts';
 import type { MorphemeValues } from '~/src/language/morphemes.ts';
-import type { NounConvention, NounDeclension } from '~/src/nouns.ts';
+import type { NounConvention, NounDeclension, Numerus } from '~/src/nouns.ts';
 
 export type ExamplePart = string | ExamplePartMorpheme | ExamplePartNoun;
 
@@ -16,7 +16,7 @@ interface ExamplePartNoun {
     stems: Record<string, string>;
     nounClass: string;
     caseAbbreviation: string;
-    plural?: boolean;
+    numerus?: Numerus;
 }
 
 export interface ExampleValues {
@@ -71,7 +71,7 @@ export class Example {
                     })),
                     nounClass: nounMatch.groups.nounClass,
                     caseAbbreviation: nounMatch.groups.caseAbbreviation,
-                    plural: nounMatch.groups.numerus === 'plural',
+                    numerus: nounMatch.groups.numerus as Numerus | undefined,
                 });
             }
         }
@@ -113,7 +113,7 @@ export class Example {
                     return undefined;
                 }
                 const stem = part.stems[template.stem ?? 'default'];
-                const numerus = !part.plural ? 'singular' : 'plural';
+                const numerus = part.numerus ?? 'singular';
                 const declension = exampleValues.nounDeclensions[template.declension][numerus];
                 if (declension === undefined) {
                     return undefined;

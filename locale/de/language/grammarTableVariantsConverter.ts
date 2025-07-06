@@ -1,4 +1,5 @@
 import type { Cell, CellPart, VariantsFromBaseConverter } from '~/src/language/grammarTables.ts';
+import type { Numerus } from '~/src/nouns.ts';
 
 const cases = ['n', 'g', 'd', 'a'];
 
@@ -8,7 +9,7 @@ interface Category {
 }
 
 interface Declension extends Category {
-    numerus: 'singular' | 'plural';
+    numerus: Numerus;
     icon?: string;
 }
 

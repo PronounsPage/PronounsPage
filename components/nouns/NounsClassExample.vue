@@ -1,12 +1,15 @@
 <script setup lang="ts">
 import { loadNounsData } from '~/src/data.ts';
-import type { NounClass, NounConvention, NounWord } from '~/src/nouns.ts';
+import { symbolsByNumeri } from '~/src/nouns.ts';
+import type { NounClass, NounConvention, NounWord, Numerus } from '~/src/nouns.ts';
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
     nounClass: NounClass & { key: string };
     nounConvention: WithKey<NounConvention>;
-    plural?: boolean;
-}>();
+    numerus?: Numerus;
+}>(), {
+    numerus: 'singular',
+});
 
 const nounsData = await loadNounsData();
 
@@ -38,13 +41,8 @@ const word = computed((): NounWord | undefined => {
 <template>
     <div v-if="word" class="mb-3">
         <h5 class="h6">
-            <template v-if="!plural">
-                ⋅ <T>nouns.singular</T>
-            </template>
-            <template v-else>
-                ⁖ <T>nouns.plural</T>
-            </template>
+            {{ symbolsByNumeri[numerus] }} <T>nouns.{{ numerus }}</T>
         </h5>
-        <NounsDeclension :word open :plural />
+        <NounsDeclension :word open :numerus />
     </div>
 </template>
