@@ -183,8 +183,8 @@ sources:
 
 nouns:
     header: 'Orðabók'
-    headerLong: 'Orðabók við nevtralt mál'
-    headerLonger: 'Orðabók við kynsnevtralt mál'
+    headerLong: 'Orðabók við nevtralum máli'
+    headerLonger: 'Orðabók við kynsnevtralum máli'
     description: 'Tað er ikki bara fornøvn! Hygg í okkara orðabók við kynsnevtralt mál.'
     intro:
         - >
