@@ -6,6 +6,7 @@ home:
     link: 'Hejmpaĝo'
     header: 'Pronomoj'
     headerLong: 'Listo de pronomoj'
+    skipToContent: 'Tuj iri al enhavo'
     why: 'Pri kio temas ĉiuj ĉi pronomoj?'
     about:
         - >
@@ -867,6 +868,7 @@ crud:
     add: 'Aldoni'
     filter: 'Filtro'
     filterLong: 'Filtri la liston'
+    resetFilter: 'Restarigi filtrilon'
     search: 'Serĉi…'
     all: 'Ĉio'
     author: 'Aldonita de'
@@ -888,6 +890,8 @@ search:
     noResults: 'Mankas rezultoj por «%query%»'
 
 english:
+    header: 'English'
+    headerLong: 'An overview in English'
     headerLonger: 'An overview of Esperanto nonbinary pronouns'
     description: >
         If you don't speak Esperanto, yet still are interested in how this language tries to cope with the omnipresent
@@ -1125,7 +1129,7 @@ flags:
     Lesbian: 'Lesbo'
     Lesbiromantic: 'Lesboromantikema'
     Maverique: 'Maverique'
-    Monoamorous: 'Ambaŭamorema'
+    Monoamorous: 'Unuamema'
     Monogamous: 'Monogamia'
     Muxe: 'Muŝeo'
     Nebularomantic: 'Nebul-neromantikema'
@@ -1209,7 +1213,7 @@ calendar:
     events:
         pride_month: 'Fiermonato'
         zaimki_birthday: 'Naskiĝtago de Pronomejo (Pronouns.page)'
-        bisexuality_day: 'Festotago de Ambaŭseksemeco'
+        bisexuality_day: 'Festotago de Ambaŭseksemo'
         drag_day: 'Drag-Tago'
         idahobit: 'Internacia Tago Kontraŭ Homofobio, Transfobio kaj Ambaŭemfobio'
         lesbian_visibility_day: 'Internacia Tago de Videbleco de Lesboj'

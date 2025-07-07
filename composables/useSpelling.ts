@@ -30,6 +30,14 @@ export default () => {
                 return futurus.futuriseText(str);
             }
 
+            if (config.locale === 'pl' && store.spelling === 'caron') {
+                // https://www.reddit.com/r/linguisticshumor/comments/1lqrhro/seriously_why_dont_we_have_%C4%8D_%C5%99_%C5%A1_and_%C5%BE_instead_of/
+                return str
+                    .replaceAll('cz', 'č').replaceAll('rz', 'ř').replaceAll('sz', 'š').replaceAll('ż', 'ž')
+                    .replaceAll('Cz', 'Č').replaceAll('Rz', 'Ř').replaceAll('sz', 'Š').replaceAll('ż', 'Ž')
+                ;
+            }
+
             if (config.locale === 'en' && store.spelling === 'shavian') {
                 if (typeof window === 'undefined' || !window.toShavian) {
                     this.setSpelling(''); // dependencies not loaded, disable

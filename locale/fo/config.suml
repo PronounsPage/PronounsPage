@@ -112,7 +112,7 @@ pronouns:
             ætlað til samskifti á netinum og skulu ikki úttalast.
         morphemes:
             pronoun_nominative: '#'
-            pronoun_genitive: '#''sa'
+            pronoun_genitive: '#sa'
             pronoun_accusative: '#'
             pronoun_dative: '#'
         examples: ['💫', '💙']
@@ -167,29 +167,29 @@ inclusive:
     categories:
         -
             key: 'non-heteronormativity'
-            text: 'non-heteronormativity'
+            text: 'ikki-heteronormativitetur'
         -
             key: 'transgender'
-            text: 'transgender'
+            text: 'tvørkynd'
         -
             key: 'intersex'
-            text: 'intersex'
+            text: 'interseks'
         -
             key: 'feminism'
-            text: 'feminism'
+            text: 'feminisma'
         -
             key: 'disability and neurodiversity'
-            text: 'disability and neurodiversity'
+            text: 'brek og neurodiversitet'
         -
             key: 'race and nationality'
-            text: 'race and nationality'
+            text: 'rasur og nationalitet'
         -
             key: 'poverty'
-            text: 'poverty'
+            text: 'fátækdømi'
         -
             key: 'mental health'
-            text: 'mental health'
-    route: 'inclusive'
+            text: 'sálarlig heilsa'
+    route: 'inklusjón'
 
 terminology:
     enabled: true
@@ -203,7 +203,7 @@ terminology:
             text: 'romantisk sannføring'
         -
             key: 'tertiary orientation'
-            text: 'triði sannføring'
+            text: 'triða sannføring'
         -
             key: 'gender'
             text: 'kyn'
@@ -233,7 +233,6 @@ names:
 people:
     enabled: false
 
-# optional, but would be nice to have
 english:
     enabled: true
     route: 'english'
@@ -381,7 +380,7 @@ profile:
                 - 'systkin'
         -
             header: 'Fagurorð'
-            values: ['vøkur', 'vakur', 'fitt', 'fittur', 'frek', 'frekkur', 'sexut', 'sexuttur']
+            values: ['vøkur', 'vakur', 'fitt', 'fittur', 'frek', 'frekur', 'sexut', 'sexuttur']
         -
             header: 'Sambandslýsingar'
             values:

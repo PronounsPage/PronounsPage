@@ -362,7 +362,6 @@ names:
 people:
     enabled: false
 
-# optional, but would be nice to have
 english:
     enabled: true
     route: 'italian'

@@ -62,9 +62,6 @@ links:
 
 people: ~
 
-# this section is a short English-language explanation of how gendered and gender-neutral forms work in your language
-# see for example: https://zaimki.pl/english
-# it's optional, but would be nice to have
 english:
     header: 'English'
     headerLong: 'An overview in English'
@@ -73,8 +70,7 @@ english:
     intro:
         - >
             Toki Pona doesn't have gendered pronouns at all. The pronoun {/li/ona=ona} can refer to anyone and anything. So this version of Pronouns.page makes no mention of pronouns, and is essentially a website for telling people what your name is.
-        - >
-            TODO(tbodt): finish writing this
+        # TODO(tbodt): finish writing this
 
 contact:
     header: 'o toki tawa mi'
@@ -324,8 +320,6 @@ profile:
     language:
         header: 'toki'
         description: 'toki ante ni la lipu ni li lon'
-        # if your language has declension and it's hard to fit the username in that sentence,
-        # just make is 'This card is…'
     circles:
         header: 'kulupu mi'
         yourMentions:

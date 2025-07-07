@@ -114,6 +114,10 @@ onMounted(async () => {
         hyphens: auto;
         text-align: justify;
 
+        table {
+            text-align: initial;
+        }
+
         h1 {
             text-align: left;
         }

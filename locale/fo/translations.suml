@@ -53,12 +53,11 @@ home:
     mission:
         header: 'Okkara endamál'
         summary: 'Vit stríða fyri frælsi, virðing og inklusjón í máli.'
-        freedom: '<strong>Frælsi</strong> – so at øll <em>sjálv kunnu gera av</em> hvørji fornøvn tey føla lýsir tey best.'
+        freedom: '<strong>Frælsi</strong> – so at øll <em>sjálv kunnu gera av</em> hvørji fornøvn tey føla lýsir teimum best.'
         respect: '<strong>Virðing</strong> – so at fornøvnini hjá <em>ørðum</em> eru vird.'
         inclusivity: >
-            <strong>Inklusjón</strong>
-            – so at tá vit tosa um ein annan persón vit ikki kenna,
-            gita vit ikki hvat teirra kyn er og at vit ei heldur útiloka tey fyri nakrari orsøk.
+            <strong>Inklusjón</strong> – so at tá vit tosa um ein annan persón vit ikki kenna, gita vit ikki hvat teirra
+            kyn er og at vit ei heldur útiloka tey av nakrari orsøk.
     million: 'Vit hátíðarhalda 1 millión skrásettar brúkarar! Túsund takk øll somul!'
 
 pronouns:
@@ -681,9 +680,6 @@ links:
 
 people: ~
 
-# this section is a short English-language explanation of how gendered and gender-neutral forms work in your language
-# see for example: https://zaimki.pl/english
-# it's optional, but would be nice to have
 english:
     header: 'English'
     headerLong: 'An overview in English'
@@ -728,8 +724,7 @@ contact:
         eru møguliga ikki tey somu sum fara at lesa tíni boð.
         So um møguligt, vilja vit fegin hava at tú setur teg í samband við okkum á <strong>enskum ella pólskum</strong>.
     team:
-        # name: 'Nevtrala Málráðið Kollektivið'
-        name: '“Neutral Language Council” kollektivið'
+        name: '"Ráðið fyri nevtralt mál" kollektivið'
         nameShort: 'Kollektivið'
         description: >
             Vit eru eitt kvir kollektiv, við endamálinum at seta saman, granska, mynda og
@@ -1617,7 +1612,7 @@ flags:
     Pangender: 'Pankyn'
     Panromantic: 'Panromantisk'
     Pansexual: 'Panseksuell'
-    Polyamorous: 'Polyamorous'
+    Polyamorous: 'Fleiralskhugur'
     Polyromantic: 'Polyromantisk'
     Polysexual: 'Polyseksuell'
     Pomoromantic: 'Pomoromantisk'
@@ -1629,7 +1624,7 @@ flags:
     Quoiromantic: 'Quoiromantisk'
     Sapphic: 'Sapphic'
     Sexuality_Questioning: 'Seksualitet-spyrandi'
-    Straight_Ally: 'Hynskyndur Stuðul'
+    Straight_Ally: 'Hinskyndur Stuðul'
     Toric: 'Toric'
     Transfeminine: 'Transfeminin'
     Transgender: 'Tvørkynd'
@@ -2049,7 +2044,7 @@ calendar:
         genderfluid_day: 'Sjónligheitsdagur teirra Kynsfluid'
         aids_day: 'Altjóða AIDS-dagur'
         tolerance_day: 'Altjóðadagur fyri tolsemi'
-        social_justice_day: 'Alheimsdagur fyri sosialt rættvísi'
+        social_justice_day: 'Heimsdagur fyri sosialt rættvísi'
         stonewall_day: 'Ársdagur fyri Stonewall uppreisturin'
         domestic_violence: 'Tilvitingardagur um harðskap í húskinum hjá LGBTQ’arar'
         polysexual_day: 'Sjónligheitsdagur teirra polyseksuellu og polyromantisku'
@@ -2075,8 +2070,8 @@ calendar:
         hate_crime_awareness_week: 'Tilvitingarvika um hatursbrotsverk'
         hate_crime_awareness_week___timeDescription: 'frá næsta til triðja leygardag í oktobur (inkluderar báðar leygardagarnar)'
         deaf_awareness_week: 'Tilvitingarvika teirra deyvu LGBTQ’arar'
-        suicide_prevention_day: 'Alheimsdagur fyri fyribyrging av sjálvmorð'
-        suicide_prevention_month: 'Alheimsmánað fyri fyribyrging av sjálvmorð'
+        suicide_prevention_day: 'Heimsdagur fyri fyribyrging av sjálvmorð'
+        suicide_prevention_month: 'Heimsmánað fyri fyribyrging av sjálvmorð'
         aids_awareness_month: 'Tilvitingarmánað um AIDS'
         genderfluid_week: 'Tilvitingarvika um Kynsfluid'
         pan_week: 'Pan-vikan'
@@ -2085,8 +2080,8 @@ calendar:
         hiv_testing_day: 'Altjóða HIV-kanningardagur'
         freedressing_day: 'Tilvitingardagur um Freedressing'
         sexual_health_day: 'Tilvitingardagur um kynsliga og reproduktiva heilsu'
-        world_sexual_health_day: 'Alheimsdagur fyri kynsliga heilsu'
-        aids_vaccine_day: 'Alheimsdagur fyri AIDS-vaksinua'
+        world_sexual_health_day: 'Heimsdagur fyri kynsliga heilsu'
+        aids_vaccine_day: 'Heimsdagur fyri AIDS-vaksinua'
         queer_youth_day: 'Kvir ungdómsdagur'
         omnisexual_day: 'Sjónligheitsdagur fyri omniseksualitet'
         unlabeled_day: 'Sjónligheitsdagur fyri unlabeled'
