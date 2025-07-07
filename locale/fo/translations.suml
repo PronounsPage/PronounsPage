@@ -782,7 +782,7 @@ contact:
             header: 'Legg afturat ella rætta umsetingar'
             description: >
                 Manglar ein týðingarstrengur ella er hann skeivur?
-                Trýst á “Skjót upp týðingar” í síðufótinum og fylg vegleiðingini.
+                Trýst á Tillaga týðingar” í síðufótinum og fylg vegleiðingini.
         version:
             header: 'Stovnað eina nýggja málútgávu'
             description: >
@@ -1536,7 +1536,7 @@ translationMode:
         Í hesum háttinum, tá tú trýstir á ein tekst í rammum opnar ein dialogboks upp,
         hvar tú kanst broyta týðingina og samanbera hana við enska tekstin.
         Minst til at trýsta á “Send inn broytingar”.
-    logIn: 'Tú mást rita inn fyri at skjóta upp týðingar'
+    logIn: 'Tú mást rita inn fyri at tillaga týðingar'
     changes: 'Broytingar'
     commit: 'Send inn broytingar'
     revert: 'Bakað broytingar aftur'
