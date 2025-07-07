@@ -7,15 +7,7 @@ import useSpelling from '../composables/useSpelling.ts';
 
 import { getUrlForLocale } from '~/src/domain.ts';
 import { random } from '~/src/helpers.ts';
-
-interface Admin {
-    username: string;
-    teamName: string;
-    locale: string;
-    credentials: string[] | null;
-    credentialsLevel: number | null;
-    credentialsName: string | null;
-}
+import type { Admin } from '~/src/user.ts';
 
 definePageMeta({
     translatedPaths: (config) => {
@@ -36,7 +28,7 @@ useSimpleHead({
 const { convertName } = useSpelling();
 
 const teamAsyncData = useAsyncData(async () => {
-    const membersByLocaleRaw = await $fetch<Record<string, Admin[]>>('/api/admin/list');
+    const membersByLocaleRaw = await $fetch('/api/admin/list');
     const membersByLocale: Record<string, Admin[]> = Object.fromEntries(Object.entries(membersByLocaleRaw).filter(([_, members]) => {
         return members.length > 0;
     }));

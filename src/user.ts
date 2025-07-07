@@ -29,3 +29,21 @@ export interface Account {
     token: string;
     account: User;
 }
+
+export interface Admin {
+    username: string;
+    teamName: string;
+    locale: string;
+    avatar: string;
+    credentials: string[] | null;
+    credentialsLevel: number | null;
+    credentialsName: string | null;
+}
+
+export interface Authenticator {
+    id: string;
+    userId: string | null;
+    type: string;
+    payload: string | Record<string, string>;
+    validUntil: number | null;
+}

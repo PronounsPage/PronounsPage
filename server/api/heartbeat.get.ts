@@ -7,7 +7,9 @@ export default defineEventHandler(async () => {
     const db = useDatabase();
 
     try {
-        const { migrationsCount } = await db.get(SQL`SELECT COUNT(*) as migrationsCount FROM migrations`) as { migrationsCount: number };
+        const { migrationsCount } = await db.get(
+            SQL`SELECT COUNT(*) as migrationsCount FROM migrations`,
+        ) as { migrationsCount: number };
 
         return {
             databaseOnline: migrationsCount > 0,

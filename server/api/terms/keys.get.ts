@@ -6,8 +6,8 @@ export default defineEventHandler(async (): Promise<Record<string, string>> => {
         SELECT trim(key) AS key
         FROM terms
         WHERE key IS NOT NULL
-          AND deleted = 0
-          AND approved = 1
+            AND deleted = 0
+            AND approved = 1
         GROUP BY key
         ORDER BY key
     `);

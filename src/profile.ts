@@ -31,7 +31,7 @@ export interface Profile {
     footerAreas: string[];
     credentials: string[];
     credentialsLevel: number | null;
-    credentialsName: number | null;
+    credentialsName: string | null;
     card: string | null;
     cardDark: string | null;
     opinions: Record<string, Opinion & { description: string }>;

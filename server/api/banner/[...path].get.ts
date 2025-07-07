@@ -64,7 +64,9 @@ const getBannerKey = defineCachedFunction(async (
         key = await drawDefault(context, fontName, translator);
     }
     if (!key && path.startsWith('@')) {
-        const user = await db.get<Pick<User, 'id' | 'username' | 'email' | 'avatarSource'>>(SQL`SELECT id, username, email, avatarSource FROM users WHERE username=${path.substring(1)}`);
+        const user = await db.get<Pick<User, 'id' | 'username' | 'email' | 'avatarSource'>>(
+            SQL`SELECT id, username, email, avatarSource FROM users WHERE username=${path.substring(1)}`,
+        );
         if (user) {
             key = await drawProfileBanner(context, fontName, translator, user, db);
         }
@@ -94,7 +96,11 @@ const drawDefault = async (context: CanvasRenderingContext2D, fontName: string, 
     context.drawImage(logo, width / leftRatio - imageSize / 2, height / 2 - imageSize / 2, imageSize, imageSize);
     const title = translator.translate('title');
     context.font = `${title.length < 10 ? 120 : title.length < 14 ? 80 : 72}pt '${fontName}'`;
-    context.fillText(title, width / leftRatio + imageSize / 1.5, height / 2 + (title.length < 10 ? 48 : title.length < 14 ? 36 : 24));
+    context.fillText(
+        title,
+        width / leftRatio + imageSize / 1.5,
+        height / 2 + (title.length < 10 ? 48 : title.length < 14 ? 36 : 24),
+    );
     return 'default.png';
 };
 
@@ -108,7 +114,11 @@ const drawPronounUsage = async (
 
     context.drawImage(logo, width / leftRatio - imageSize / 2, height / 2 - imageSize / 2, imageSize, imageSize);
     context.font = `48pt '${fontName}'`;
-    context.fillText(`${translator.translate('pronouns.intro')}:`, width / leftRatio + imageSize / 1.5, height / 2 - 36);
+    context.fillText(
+        `${translator.translate('pronouns.intro')}:`,
+        width / leftRatio + imageSize / 1.5,
+        height / 2 - 36,
+    );
 
     context.font = `bold ${usage.short.options.length <= 2 ? '70' : '36'}pt '${fontName}'`;
     context.fillText(
@@ -131,7 +141,7 @@ const drawProfileBanner = async (
     try {
         const avatarImage = await loadImage(await avatar(db, user));
         drawCircle(context, avatarImage, width / leftRatio - imageSize / 2, height / 2 - imageSize / 2, imageSize);
-    } catch {}
+    } catch { void 0; }
 
     context.font = `48pt '${fontName}'`;
     context.fillText(`@${user.username}`, width / leftRatio + imageSize, height / 2);
@@ -150,7 +160,9 @@ export default defineEventHandler(async (event) => {
     const [config, translator, pronounLibrary] =
         await Promise.all([loadConfig(locale), loadTranslator(locale), loadPronounLibrary(locale)]);
 
-    const path = (getRouterParam(event, 'path', { decode: true }) ?? '').replace(/(&amp)+$/, '').replace(/\.png$/, '');
+    const path = (getRouterParam(event, 'path', { decode: true }) ?? '')
+        .replace(/(&amp)+$/, '')
+        .replace(/\.png$/, '');
     const db = useDatabase();
 
     const key = await getBannerKey(path, db, config, translator, pronounLibrary);

@@ -275,6 +275,10 @@ const RESTRICTED_AREAS = ['code', 'org', 'impersonate', 'community'];
 
 export type PermissionArea = typeof PERMISSION_AREAS[number] | '';
 
+export const isPermissionArea = (value: string): value is PermissionArea => {
+    return (PERMISSION_AREAS as readonly string[]).includes(value);
+};
+
 export const isGrantedForUser = (user: Pick<User, 'roles'>, requestedLocale: string | null, requestedArea: PermissionArea = ''): boolean => {
     if (requestedArea === '*') {
         // only super-admin

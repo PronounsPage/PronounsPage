@@ -83,6 +83,7 @@
         "@types/nodemailer": "^6.4.14",
         "@types/papaparse": "^5.3.14",
         "@types/speakeasy": "^2.0.10",
+        "@types/twitter": "^1.7.4",
         "@types/uuid": "8.3.2",
         "@types/yargs": "^17.0.33",
         "@vite-pwa/nuxt": "^0.10.8",

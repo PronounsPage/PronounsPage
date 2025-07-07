@@ -6,8 +6,12 @@ import { getH3Event } from 'h3-express';
 import { Base64 } from 'js-base64';
 import sha1 from 'sha1';
 
-import type { PronunciationVoiceConfig, AwsPollyPronunciationVoiceConfig, NarakeetPronunciationVoiceConfig } from '../../locale/config.ts';
-import { convertPronunciationStringToSsml, convertPronunciationStringToNarakeetFormat, handleErrorAsync } from '../../src/helpers.ts';
+import type { PronunciationVoiceConfig,
+    AwsPollyPronunciationVoiceConfig,
+    NarakeetPronunciationVoiceConfig } from '../../locale/config.ts';
+import { convertPronunciationStringToSsml,
+    convertPronunciationStringToNarakeetFormat,
+    handleErrorAsync } from '../../src/helpers.ts';
 import { awsConfig, awsParams } from '../aws.ts';
 
 import { getLocale, loadConfig } from '~/server/data.ts';

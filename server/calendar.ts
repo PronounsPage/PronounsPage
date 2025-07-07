@@ -43,8 +43,8 @@ const dumpNameDays = async (config: Config): Promise<void> => {
         SELECT n.name, n.namedays
         FROM names n
         WHERE n.namedays IS NOT NULL
-          AND approved = 1
-          AND deleted = 0
+            AND approved = 1
+            AND deleted = 0
     `);
     const output: Record<string, string[]> = {};
     for (const { name, namedays } of names) {

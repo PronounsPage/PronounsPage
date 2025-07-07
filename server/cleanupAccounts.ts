@@ -1,13 +1,16 @@
 import './setup.ts';
 
 import * as Sentry from '@sentry/node';
+import SQL from 'sql-template-strings';
 
 import { newDate } from '../src/helpers.ts';
 
 import dbConnection from './db.ts';
+import type { Database } from './db.ts';
 import mailer from './mailer.ts';
 
 import { loadTranslator } from '~/server/data.ts';
+import type { User } from '~/src/user.ts';
 
 const execute = process.env.EXECUTE === '1';
 console.log(execute ? 'WILL EXECUTE!' : 'Dry run');
@@ -17,12 +20,12 @@ const month = 30 * 24 * 60 * 60 * 1000;
 const week = 7 * 24 * 60 * 60 * 1000;
 const twoWeeks = 14 * 24 * 60 * 60 * 1000;
 
-const sleep = (ms) => new Promise((res) => setTimeout(res, ms));
+const sleep = (ms: number) => new Promise((res) => setTimeout(res, ms));
 
-async function warnInactive(db) {
+async function warnInactive(db: Database) {
     console.log('--- Fetching ids to warn ---');
 
-    const users = await db.all(`
+    const users = await db.all<Pick<User, 'id' | 'username' | 'email' | 'bannedReason'>>(`
         SELECT u.id, u.username, u.email, u.bannedReason
         FROM users u
         WHERE
@@ -47,21 +50,30 @@ async function warnInactive(db) {
         }
 
         try {
-            const userRefreshed = await db.get(`SELECT u.id, u.username, u.email, u.bannedReason, u.inactiveWarning FROM users u WHERE u.id = '${user.id}'`);
-            if (userRefreshed.inactiveWarning !== null) {
+            const userRefreshed = await db.get<
+                Pick<User, 'id' | 'username' | 'email' | 'bannedReason' | 'inactiveWarning'>
+            >(SQL`
+                SELECT u.id, u.username, u.email, u.bannedReason, u.inactiveWarning
+                FROM users u
+                WHERE u.id = '${user.id}'
+            `);
+            if (userRefreshed!.inactiveWarning !== null) {
                 continue;
             }
 
-            if (userRefreshed.email.endsWith('.oauth')) {
-                await db.get(`UPDATE users SET inactiveWarning = ${now - week - 1000} WHERE id = '${userRefreshed.id}'`);
+            if (userRefreshed!.email.endsWith('.oauth')) {
+                await db.get(`
+                    UPDATE users SET inactiveWarning = ${now - week - 1000}
+                    WHERE id = '${userRefreshed!.id}'
+                `);
                 continue;
             }
-            await db.get(`UPDATE users SET inactiveWarning = ${now} WHERE id = '${userRefreshed.id}'`);
-            if (userRefreshed.bannedReason !== null) {
+            await db.get(`UPDATE users SET inactiveWarning = ${now} WHERE id = '${userRefreshed!.id}'`);
+            if (userRefreshed!.bannedReason !== null) {
                 continue;
             }
-            await mailer(userRefreshed.email, 'inactivityWarning', translator, {
-                username: userRefreshed.username,
+            await mailer(userRefreshed!.email, 'inactivityWarning', translator, {
+                username: userRefreshed!.username,
             });
         } catch (error) {
             Sentry.captureException(error);
@@ -70,10 +82,10 @@ async function warnInactive(db) {
     }
 }
 
-async function removeWarned(db) {
+async function removeWarned(db: Database) {
     console.log('--- Fetching ids to remove ---');
 
-    const users = await db.all(`
+    const users = await db.all<Pick<User, 'id' | 'username' | 'email'>>(`
         SELECT u.id, u.username, u.email
         FROM users u
         WHERE (
@@ -88,7 +100,7 @@ async function removeWarned(db) {
                 AND inactiveWarning IS NOT NULL
                 AND inactiveWarning < ${now - twoWeeks}
             )
-          )
+            )
     `);
 
     console.log(users.length);

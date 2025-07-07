@@ -1,3 +1,4 @@
+/* eslint-disable camelcase */ // Needed due to snake-cased responses
 // grant doesn't care about the specifics of some services,
 // so for some services we don't care about grant :))))
 

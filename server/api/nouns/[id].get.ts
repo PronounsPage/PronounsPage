@@ -56,7 +56,10 @@ export default defineEventHandler(async (event) => {
     const mime = 'image/png';
 
     const fontName = registerLocaleFont(config, 'fontHeadings', ['regular', 'bold']);
-    registerFont('node_modules/@fortawesome/fontawesome-pro/webfonts/fa-light-300.ttf', { family: 'FontAwesome', weight: 'regular' });
+    registerFont(
+        'node_modules/@fortawesome/fontawesome-pro/webfonts/fa-light-300.ttf',
+        { family: 'FontAwesome', weight: 'regular' },
+    );
 
     const canvas = createCanvas(width, height);
     const context = canvas.getContext('2d');
@@ -68,7 +71,11 @@ export default defineEventHandler(async (event) => {
 
     genders.forEach((gender, column) => {
         context.font = '24pt FontAwesome';
-        context.fillText(iconUnicodesByGender[gender], column * (width - 2 * padding) / genders.length + padding, padding * 1.5);
+        context.fillText(
+            iconUnicodesByGender[gender],
+            column * (width - 2 * padding) / genders.length + padding,
+            padding * 1.5,
+        );
 
         context.font = `bold 24pt '${fontName}'`;
         const header = translator.translate(`nouns.${longIdentifierByGender[gender]}`);
@@ -81,7 +88,11 @@ export default defineEventHandler(async (event) => {
         for (const [key, symbol] of [['', '⋅'], ['Pl', '⁖']] as const) {
             noun[`${form}${key}`].split('|').filter((x) => x.length)
                 .forEach((part) => {
-                    context.fillText(`${symbol} ${part}`, column * (width - 2 * padding) / genders.length + padding, padding * 2.5 + i * 48);
+                    context.fillText(
+                        `${symbol} ${part}`,
+                        column * (width - 2 * padding) / genders.length + padding,
+                        padding * 2.5 + i * 48,
+                    );
                     i++;
                 });
         }

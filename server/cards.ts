@@ -114,7 +114,8 @@ const shoot = async (db: Database, mode: 'light' | 'dark'): Promise<void> => {
 
         await db.get(`
             UPDATE profiles
-            SET ${mode === 'dark' ? 'cardDark' : 'card'}='https://${awsParams.Bucket}.s3.${awsConfig.region}.amazonaws.com/${key}'
+            SET ${mode === 'dark' ? 'cardDark' : 'card'
+            }='https://${awsParams.Bucket}.s3.${awsConfig.region}.amazonaws.com/${key}'
             WHERE id='${id}'`);
     }
 };

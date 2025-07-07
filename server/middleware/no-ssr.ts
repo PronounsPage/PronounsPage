@@ -4,6 +4,7 @@ import isHighLoadTime from '../overload.js';
 
 import { getLocale } from '~/server/data.ts';
 
+// eslint-disable-next-line @stylistic/max-len
 const USER_AGENT_BOTS = /bot|crawler|baiduspider|80legs|ia_archiver|voyager|curl|wget|yahoo! slurp|mediapartners-google|facebookexternalhit|twitterbot|whatsapp|php|python|mastodon/;
 const USER_AGENT_BROWSERS = /mozilla|msie|gecko|firefox|edge|opera|safari|netscape|konqueror|android/;
 

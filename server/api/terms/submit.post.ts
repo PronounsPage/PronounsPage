@@ -25,7 +25,10 @@ export default defineEventHandler(async (event) => {
 
     const id = ulid();
     await db.get(SQL`
-        INSERT INTO terms (id, term, original, key, definition, approved, base_id, locale, author_id, category, flags, images)
+        INSERT INTO terms (
+            id, term, original, key, definition, approved,
+            base_id, locale, author_id, category, flags, images
+        )
         VALUES (
             ${id},
             ${body.term.join('|')}, ${body.original.join('|')}, ${clearKey(body.key)}, ${body.definition},

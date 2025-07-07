@@ -1,3 +1,4 @@
+/* eslint-disable camelcase */
 import SQL from 'sql-template-strings';
 
 import type { Database } from '~/server/db.ts';
@@ -41,7 +42,9 @@ export const getInclusiveEntries = defineCachedFunction(async (
 });
 
 export const approveInclusiveEntry = async (db: Database, id: string, locale: string) => {
-    const { base_id } = await db.get(SQL`SELECT base_id FROM inclusive WHERE id=${id}`) as Pick<InclusiveRow, 'base_id'>;
+    const { base_id } = await db.get(SQL`
+        SELECT base_id FROM inclusive WHERE id=${id}
+    `) as Pick<InclusiveRow, 'base_id'>;
     if (base_id) {
         await db.get(SQL`
             UPDATE inclusive

@@ -20,7 +20,9 @@ router.post('/subscription/subscribe', handleErrorAsync(async (req, res) => {
 
     const locale = getLocale(getH3Event(req));
 
-    const existing = await req.db.get<{ c: number }>(SQL`SELECT COUNT(*) as c FROM subscriptions WHERE email = ${email}`);
+    const existing = await req.db.get<{ c: number }>(SQL`
+        SELECT COUNT(*) as c FROM subscriptions WHERE email = ${email}
+    `);
 
     if (existing!.c === 0) {
         await req.db.get(SQL`INSERT INTO subscriptions (id, locale, type, email) VALUES

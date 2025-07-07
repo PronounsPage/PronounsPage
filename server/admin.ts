@@ -31,7 +31,9 @@ export const fetchStats = async (db: Database): Promise<Stats | null> => {
     let overall: ({ users: number } & OverallStatsData) | null = null;
     const locales: Record<string, { users: number } & LocaleStatsData> = {};
 
-    for (const statsRow of await db.all<Pick<StatRow, 'locale' | 'users' | 'data'>>(SQL`SELECT locale, users, data FROM stats WHERE id = ${maxId}`)) {
+    for (const statsRow of await db.all<Pick<StatRow, 'locale' | 'users' | 'data'>>(SQL`
+        SELECT locale, users, data FROM stats WHERE id = ${maxId}
+    `)) {
         const stats = {
             users: statsRow.users,
             ...JSON.parse(statsRow.data),

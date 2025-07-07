@@ -1,3 +1,4 @@
+/* eslint-disable camelcase */
 import SQL from 'sql-template-strings';
 
 import type { Database } from '~/server/db.ts';
