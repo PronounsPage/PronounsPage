@@ -327,10 +327,20 @@ links:
             headline: 'Foreldur og avvarðandi at tvørkyndum'
             extra: >
                 – bólkur til foreldur og avvarðandi at tvørkyndum.
-                Vit hava fyngi íblástur frá nøkur av orðini tey hava smíða saman í teirra faldara um tvørkynd.
+                Vit hava fingið íblástur frá nøkur av orðini tey hava smíða saman í teirra faldara um tvørkynd.
     academic: {}
     mediaGuests: []
-    mediaMentions: []
+    mediaMentions:
+        -
+            icon: 'article'
+            url: 'https://in.fo/news-detail/lgbt-arar-hava-gjoert-sinar-egnu-malreglur'
+            headline: 'LGBT+arar hava gjørt sínar egnu málreglur'
+            extra: '- In.fo'
+        -
+            icon: 'article'
+            url: 'https://www.vp.fo/news/nyggj-heimasida-fornoevnfo'
+            headline: 'Nýggj heimasíða - Fornøvn.fo'
+            extra: '- Vágaportalurin'
     recommended: []
     blog: false
     zine:
