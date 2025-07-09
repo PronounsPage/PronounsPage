@@ -189,7 +189,7 @@ terminology:
         - >
             Ne feledjél hogy a terminológia eredendően szubjektívek és rugalmasak. Ez a szótár egy közösségi erőfeszítés az LGBTQ kifejezések legszélesebb körben elfogadott definícióinak megtalálására, de nem szabad tekintélyként kezelni a témában. Az egyetlen tekintély valakinek az identitására, és arra, hogy milyen szavak írják le a legjobban… az amit ő kéri saját magának.
 
-    term: 'Term'
+    term: 'Kifejezés '
     original: 'Etimológia'
     category: 'Kategória'
     images: 'További képek a zászlókatalóguson kívülről'
@@ -494,9 +494,8 @@ contact:
         technical:
             header: 'Pull request beküldése'
             description: >
-                A technikai feladatokat a {https://gitlab.com/PronounsPage/PronounsPage/-/boards=ezen a kanban táblán
-                kezelheted}. Csak válassz ki egy hozzá nem rendelt feladatot a „Teendők” oszlopból, rendeld hozzá
-                magadhoz, és kezdj el dolgozni rajta. Ne habozz kérdéseket feltenni.
+                A technikai feladatokat {https://gitlab.com/PronounsPage/PronounsPage/-/boards=ezen a kanban táblán kezelheted}. Csak válassz ki egy hozzá nem rendelt feladatot a
+                „Teendők” oszlopból, rendeld hozzá magadhoz, és kezdj el dolgozni rajta. Ne habozz kérdéseket feltenni.
             footer: 'Technikai feladatok'
         design:
             header: 'Tervezési irányelvek és eszközök'
@@ -1705,7 +1704,7 @@ calendar:
 supportBanner:
     links: >
         Így segíthetsz az ártatlan embereknek {https://supportukrainenow.org=Ukrajnában},
-        {https://www.humanrightscareers.com/issues/charities-helping-civilians-in-palestine/=Gázában} and
+        {https://www.humanrightscareers.com/issues/charities-helping-civilians-in-palestine/=Gázában} és
         {https://donate.unhcr.org/int/en/general=a katonai konfliktusok egyéb területein}.
     statement: 'Elítéljük a háborús bűncselekményeket.'
 
