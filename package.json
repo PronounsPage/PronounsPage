@@ -137,6 +137,7 @@
             "puppeteer",
             "sharp",
             "sqlite3",
+            "unrs-resolver",
             "vue-demi"
         ]
     }
