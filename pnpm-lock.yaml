@@ -126,8 +126,8 @@ importers:
         specifier: ^2.3.0
         version: 2.3.0
       uuid:
-        specifier: ^8.3.2
-        version: 8.3.2
+        specifier: ^11.1.0
+        version: 11.1.0
       yargs:
         specifier: ^18.0.0
         version: 18.0.0
@@ -207,9 +207,6 @@ importers:
       '@types/twitter':
         specifier: ^1.7.4
         version: 1.7.4
-      '@types/uuid':
-        specifier: 8.3.2
-        version: 8.3.2
       '@types/yargs':
         specifier: ^17.0.33
         version: 17.0.33
@@ -2873,9 +2870,6 @@ packages:
 
   '@types/twitter@1.7.4':
     resolution: {integrity: sha512-ueg2F6M7xFX4rB7kA6cqSn8CY8mIuxC8O4JT8O4yBhOiR4cPRCGHJG7X8L5cTrdU0Uk3Q8vBo/YiBYmwJPZbOw==}
-
-  '@types/uuid@8.3.2':
-    resolution: {integrity: sha512-u40ViizKDmdl5FhOXn9WQbulpigYCaiD5hD4KqR3xyQww6l3+0ND+A9TeFla8tFpqvR+UAkJdYb/8jdaQG4/nw==}
 
   '@types/web-bluetooth@0.0.21':
     resolution: {integrity: sha512-oIQLCGWtcFZy2JW77j9k8nHzAOpqMHLQejDA48XXMWH6tjCQHz5RCFz1bzsmROyL6PUm+LLnUiI4BCn221inxA==}
@@ -11999,8 +11993,6 @@ snapshots:
     dependencies:
       '@types/node': 22.15.29
       '@types/request': 2.48.12
-
-  '@types/uuid@8.3.2': {}
 
   '@types/web-bluetooth@0.0.21': {}
 
