@@ -335,12 +335,12 @@ links:
             icon: 'newspaper'
             url: 'https://www.in.fo/news-detail/lgbt-arar-hava-gjoert-sinar-egnu-malreglur'
             headline: 'LGBT+arar hava gjørt sínar egnu málreglur'
-            extra: ''
+            extra: '- In.fo'
         -
             icon: 'newspaper'
             url: 'https://www.vp.fo/news/nyggj-heimasida-fornoevnfo'
             headline: 'Nýggj heimasíða - Fornøvn.fo'
-            extra: ''
+            extra: '- Vágaportalurin'
     recommended: []
     blog: false
     zine:
