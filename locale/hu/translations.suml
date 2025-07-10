@@ -1688,8 +1688,8 @@ calendar:
         nonmonogamy_visibility_day: '{https://www.dayofvisibility.com/=Nap a Nem-monogámia számára}'
     banner: 'Megemlékezünk/ünnepelünk'
     celebrating_custom: 'ünneplik'
-    celebrating_day: '-án ünneplik'
-    celebrating_week: '-án ünneplik'
+    celebrating_day: ' ünneplik'
+    celebrating_week: ' ünneplik'
     celebrating_month: 'ban ünneplik'
     image:
         header: 'Kép letöltése'
