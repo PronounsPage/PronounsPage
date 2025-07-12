@@ -856,7 +856,7 @@ crud:
     saved: 'Alterações salvas com sucesso!'
     loginRequired: 'Faça {/conta=login} para participar do nosso banco de dados'
     copy: 'Copiar link'
-    download: 'Baixar'
+    download: 'Baixar %name%'
     loadAll: 'Carregar tudo…'
     validation:
         genericForm: 'A forma submetida é inválida. Corrija os problemas e envie novamente.'

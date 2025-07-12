@@ -1050,7 +1050,7 @@ crud:
     saved: 'Değişiklikler başarıyla kaydedildi!'
     loginRequired: 'Bir girdi açmak için {/hesap=Kayıt ol}'
     copy: 'Bağlantı kopyala'
-    download: 'İndir'
+    download: 'İndir %name%'
     loadAll: 'Hepsini yükle…'
     validation:
         genericForm: 'Gönderilen form geçersiz. Sorunları düzeltin ve tekrar gönderin.'

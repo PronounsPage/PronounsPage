@@ -12,8 +12,7 @@ const onlyFirst = ref(true);
         <ClipboardLinkButton :link="url + (onlyFirst ? '?only_first_days' : '')" :class="small ? 'btn-sm' : ''" />
         <a :href="url + (onlyFirst ? '?only_first_days' : '')" :class="['btn', 'btn-outline-primary', 'm-1', small ? 'btn-sm' : '']">
             <Icon v="calendar-plus" />
-            <T>crud.download</T>
-            .ics
+            <T :params="{ name: '.ics' }">crud.download</T>
         </a>
 
         <div class="form-check form-switch small">

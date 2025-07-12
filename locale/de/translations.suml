@@ -1085,7 +1085,7 @@ crud:
     saved: 'Änderungen erfolgreich gespeichert!'
     loginRequired: '{/account=Log dich ein} um Eintrag einzureichen'
     copy: 'Link kopieren'
-    download: 'Herunterladen'
+    download: '%name% herunterladen'
     loadAll: 'Alle laden...'
     validation:
         genericForm: 'Das gesendete Formular ist fehlerhaft. Behebe die Probleme und sende es erneut.'

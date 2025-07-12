@@ -745,7 +745,7 @@ crud:
     saved: 'Muudatused edukalt salvestatud!'
     loginRequired: 'Kirjete esitamiseks {/account=logi sisse}'
     copy: 'Kopeeri link'
-    download: 'Laadi alla'
+    download: 'Laadi alla %name%'
     loadAll: 'Laadi kõik…'
     validation:
         invalidLink: 'Sobimatu URLi vorming'

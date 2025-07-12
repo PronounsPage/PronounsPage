@@ -383,7 +383,7 @@ crud:
     filterLong: 'o alasa…'
     search: 'o alasa…'
     copy: 'o jo e nasin pi lipu ni'
-    download: 'o kama jo'
+    download: 'o kama jo %name%'
     alt: 'toki sitelen:'
 
 footer:

@@ -77,8 +77,8 @@ const credentials = computed(() => teamAsyncData.data.value?.credentials);
                     <Icon v="collective-logo.svg" class="invertible" />
                 </p>
                 <nuxt-link to="/design" class="mt-3 btn btn-outline-primary btn-sm w-100">
-                    <Icon v="cloud-download" />
-                    <T>crud.download</T>
+                    <Icon v="palette" />
+                    <T>contact.contribute.design.header</T>
                 </nuxt-link>
             </figcaption>
         </figure>

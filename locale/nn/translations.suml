@@ -1135,7 +1135,7 @@ crud:
     saved: 'Endringar er lagra!'
     loginRequired: '{/konto=Logg in} for å sende inn eit bidrag'
     copy: 'Kopier lenkje'
-    download: 'Last ned'
+    download: 'Last ned %name%'
     loadAll: 'Last inn alle…'
     validation:
         genericForm: 'Skjemaet som har vorte sendt inn er ugyldig. Ver venleg og fiks problema og send det att.'

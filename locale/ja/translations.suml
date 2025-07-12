@@ -679,7 +679,7 @@ crud:
     saved: '変更の保存に成功しました！'
     loginRequired: '記入を送信するには、{/アカウント=ログイン}する必要があります。'
     copy: 'リンクをコピー'
-    download: 'ダウンロード'
+    download: 'ダウンロード %name%'
     alt: '代替テキスト'
 
 footer:

@@ -770,7 +770,7 @@ crud:
     saved: 'Ändringarna har sparats!'
     loginRequired: '{/konto=Logga in} För att skicka in ett nytt inlägg'
     copy: 'Kopiera länk'
-    download: 'Ladda ner'
+    download: 'Ladda ner %name%'
     loadAll: 'Ladda alla...'
     validation:
         genericForm: 'Det inskickade formuläret är ogiltigt. Korrigera felen och skicka in den igen.'

@@ -1899,7 +1899,7 @@ crud:
     saved: 'Zmiany zapisane!'
     loginRequired: '{/konto=Zaloguj się}, aby zgłosić wpis'
     copy: 'Skopiuj link'
-    download: 'Ściągnij'
+    download: 'Ściągnij %name%'
     loadAll: 'Załaduj wszystko…'
     validation:
         genericForm: 'Wysłany formularz jest niepoprawny. Napraw błędy i spróbuj ponownie.'

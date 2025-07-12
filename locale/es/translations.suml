@@ -914,7 +914,7 @@ crud:
     saved: 'Los cambios se guardaron exitosamente!'
     loginRequired: '{/cuenta=Iniciar sesión} para enviar un ítem'
     copy: 'Copiar enlace'
-    download: 'Descargar'
+    download: 'Descargar %name%'
     loadAll: 'Cargar todo…'
     validation:
         genericForm: 'El formulario enviado no es válido. Corrija los problemas y envíelo nuevamente.'

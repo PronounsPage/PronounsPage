@@ -1012,7 +1012,7 @@ crud:
     saved: 'Schimbările s-au salvat cu succes!'
     loginRequired: '{/cont=Loghează-te} pentru a trimite o intrare'
     copy: 'Copiază linkul'
-    download: 'Descarcă'
+    download: 'Descarcă %name%'
     loadAll: 'Încarcă tot…'
     validation:
         genericForm: 'Formularul trimis este invalid. Repară greșelile și trimite-l din nou.'

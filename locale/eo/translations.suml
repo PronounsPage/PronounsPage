@@ -874,7 +874,7 @@ crud:
     author: 'Aldonita de'
     saved: 'Ŝanĝoj sukcese konserviĝis!'
     loginRequired: '{/konto=Ensalutu} por sendi enigaĵon'
-    download: 'Elŝuti'
+    download: 'Elŝuti %name%'
     loadAll: 'Ŝargi ĉion…'
     validation:
         listMaxLength: 'La maksimuma kvanto de elementoj en ĉi tiu listo estas %maxlength%.'

@@ -1207,7 +1207,7 @@ crud:
     saved: 'Broytingar vóru goymdar!'
     loginRequired: '{/brúkari=Rita in} fyri at senda uppskot inn'
     copy: 'Avrita leinkið'
-    download: 'Tak niður'
+    download: 'Tak niður %name%'
     loadAll: 'Heinta alt…'
     validation:
         genericForm: 'Innsenda oyðublaðið er ógildigt. Rætta villurnar og send aftur.'
