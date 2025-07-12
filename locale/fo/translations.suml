@@ -523,7 +523,7 @@ faq:
                     samstundis at tá er klárt at talan er um fornøvn. Siðvenjan hevur uppruna í enskum, men er blivin
                     so væl umtókt at hon er endað í fleiri onnur mál, til dømis føroyskum (tó á portugisiskum siga
                     fólk vanligvís tríggjar formar).
-                    Vit brúka enntá skrástrikuna (<code>(  /  )</code>) í {/logo=okkara búmerkið}.
+                    Vit brúka enntá skrástrikuna (<code>( / )</code>) í {https://en.pronouns.page/logo=okkara búmerkið}.
         flags:
             question: 'Kunnu tit leggja hetta flaggið afturat? Kunnu tit taka hata flaggið av?'
             answer:
