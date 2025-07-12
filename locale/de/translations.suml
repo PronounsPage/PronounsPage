@@ -1874,7 +1874,7 @@ calendar:
         list: 'Ereignisliste'
     link: 'Link'
     full: 'Ganzer Kalender'
-    onlyFirstDays: 'Version, bei der bei langen Ereignissen nur der jeweils erste Tag eingetragen ist'
+    onlyFirstDays: 'bei mehrtägigen Ereignissen nur den jeweils ersten Tag eingetragen'
     start: 'Beginn'
 
 supportBanner:
