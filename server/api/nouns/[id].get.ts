@@ -1,9 +1,9 @@
 import { createCanvas, loadImage, registerFont } from 'canvas';
 import SQL from 'sql-template-strings';
 
-import { getLocale, loadConfig, loadTranslator } from '~/server/data.ts';
+import { getLocale, loadConfig, loadNounsData, loadTranslator } from '~/server/data.ts';
 import { registerLocaleFont } from '~/server/localeFont.ts';
-import { parseNounRow } from '~/server/nouns.ts';
+import { buildNoun, displayWord, parseNounRow } from '~/server/nouns.ts';
 import type { NounRow } from '~/server/nouns.ts';
 import {
     availableGenders,
@@ -16,7 +16,8 @@ import {
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
-    const [config, translator] = await Promise.all([loadConfig(locale), loadTranslator(locale)]);
+    const [config, translator, nounsData] =
+        await Promise.all([loadConfig(locale), loadTranslator(locale), loadNounsData(locale)]);
     checkIsConfigEnabledOr404(await loadConfig(locale), 'nouns');
 
     const { isGranted } = await useAuthentication(event);
@@ -45,7 +46,7 @@ export default defineEventHandler(async (event) => {
         });
     }
 
-    const noun = parseNounRow(nounRow);
+    const noun = buildNoun(parseNounRow(nounRow), config, nounsData);
 
     const genders = availableGenders(config);
 
@@ -99,7 +100,7 @@ export default defineEventHandler(async (event) => {
             const symbol = symbolsByNumeri[numerus];
             noun.words[gender]?.[numerus]?.forEach((word) => {
                 context.fillText(
-                    `${symbol} ${word}`,
+                    `${symbol} ${displayWord(word, numerus, nounsData)}`,
                     column * (width - 2 * padding) / genders.length + padding,
                     padding * 2.5 + i * 48,
                 );

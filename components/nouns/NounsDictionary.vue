@@ -3,7 +3,7 @@ import type NounsSubmitForm from '~/components/nouns/NounsSubmitForm.vue';
 import { filterWordsForConvention, loadWords, Noun } from '~/src/classes.ts';
 import type { Filter } from '~/src/classes.ts';
 import { loadNounsData } from '~/src/data.ts';
-import { availableGenders, buildNounDeclensionsByFirstCase } from '~/src/nouns.ts';
+import { addWordsFromClassInstance, availableGenders, buildNounDeclensionsByFirstCase } from '~/src/nouns.ts';
 import type { NounConvention } from '~/src/nouns.ts';
 
 const props = defineProps<{
@@ -33,6 +33,13 @@ const nounsAsyncData = useAsyncData(
         const collator = Intl.Collator(config.locale);
         return Object.fromEntries((await $fetch('/api/nouns'))
             .map((nounRaw) => loadWords(nounRaw, config, declensionsByFirstCase))
+            .map((nounRaw) => {
+                if (!nounRaw.classInstance) {
+                    return nounRaw;
+                }
+                const words = addWordsFromClassInstance(nounRaw.words, nounRaw.classInstance, nounsData);
+                return { ...nounRaw, words };
+            })
             .map((nounRaw) => filterWordsForConvention(nounRaw, props.nounConvention))
             .filter((nounRaw) => nounRaw !== undefined)
             .map((nounRaw) => new Noun(config, nounRaw))

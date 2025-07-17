@@ -241,6 +241,16 @@ declensions:
             g: ['ne']
             d: ['ne']
             a: ['nen']
+stems:
+    default:
+        name: 'Hauptstamm'
+        example: 'Stamm vor der geschlechtsspezifischen Endung (Arbeit bei Arbeiter*in)'
+    flucht:
+        name: 'Fluchtsubstantiv'
+        example: 'Substantiv, welches die Tätigkeit beschreibt, ggf. inkl. Genitivpartikel (Expertise bei Expert*in)'
+    partizip:
+        name: 'Partizip'
+        example: 'Partizip ohne Endung –ende (Studier bei Studierende)'
 classes:
     t1:
         exampleStems:
@@ -316,6 +326,7 @@ conventions:
     maskulinum:
         name: 'Maskulinum'
         normative: true
+        gender: 'masc'
         morphemes:
             article_n: 'der'
             article_g: 'des'
@@ -353,6 +364,7 @@ conventions:
     femininum:
         name: 'Femininum'
         normative: true
+        gender: 'fem'
         morphemes:
             article_n: 'die'
             article_g: 'der'
@@ -390,6 +402,7 @@ conventions:
     partizip-formen:
         name: 'Partizip-Formen'
         normative: true
+        gender: 'neutr'
         description:
             - >
                 Aus dem Partizip I (infinite Verbform) lassen sich substantivierte Adjektive bilden.
@@ -417,6 +430,7 @@ conventions:
     person-formen:
         name: 'Person-Formen'
         normative: true
+        gender: 'neutr'
         morphemes:
             article_n: 'die'
             article_g: 'der'
@@ -458,6 +472,7 @@ conventions:
     mensch-formen:
         name: 'Mensch-Formen'
         normative: true
+        gender: 'neutr'
         morphemes:
             article_n: 'der'
             article_g: 'des'
@@ -499,6 +514,7 @@ conventions:
     diminuitiv:
         name: 'Diminuitiv'
         normative: true
+        gender: 'neutr'
         warning: >
             Die Verniedlichungsform benutzt zwar das Neutrum und ist damit eine normativ neutrale Form,
             jedoch zeichnet diese Form üblicherweise kleine und junge Nomen aus.
@@ -541,6 +557,7 @@ conventions:
     y-formen:
         name: 'Y-Formen'
         normative: false
+        gender: 'neutr'
         description:
             - >
                 Bekannt als {https://www.bpb.de/shop/zeitschriften/apuz/geschlechtergerechte-sprache-2022/346085/entgendern-nach-phettberg/=Entgendern nach Phettberg}.
@@ -582,6 +599,7 @@ conventions:
     i-formen:
         name: 'I-Formen'
         normative: false
+        gender: 'neutr'
         description:
             - >
                 Verwendet u.a. in den Romanen
@@ -629,6 +647,7 @@ conventions:
     inklusivum:
         name: 'Inklusivum'
         normative: false
+        gender: 'neutr'
         description:
             - 'Formen vorgestellt vom {https://geschlechtsneutral.net/=Verein für geschlechtsneutrales Deutsch}.'
             - 'Siehe auch: {/en/em=Neopronomen „en“}'
@@ -669,6 +688,7 @@ conventions:
     indefinitivum:
         name: 'Indefinitivum'
         normative: false
+        gender: 'neutr'
         description:
             - 'Formen vorgestellt von {https://www.geschlechtsneutral.com/lit/Liminalis-2008-Sylvain-Balzer.pdf=Cabala de Sylvain und Carsten Balzer}'
             - 'Siehe auch: {/nin=Neopronomen „nin/nim“}.'
@@ -705,6 +725,7 @@ conventions:
     ens-formen:
         name: 'ens-Formen'
         normative: false
+        gender: 'neutr'
         description:
             - 'Formen vorgestellt von Lann Hornscheidt.'
             - 'Siehe auch: {/ens=Neopronomen „ens“}.'
@@ -734,6 +755,7 @@ conventions:
     ex-formen:
         name: 'ex-Formen'
         normative: false
+        gender: 'neutr'
         description:
             - 'Formen vorgestellt von {https://www.lannhornscheidt.com/w_ortungen/nonbinare-w_ortungen/=Lann Hornscheidt und Lio Oppenländer}.'
             - 'Siehe auch: {/ex=Neopronomen „ex“}.'
@@ -757,6 +779,7 @@ conventions:
     ojum:
         name: 'Ojum'
         normative: false
+        gender: 'neutr'
         description:
             - 'Formen vorgestellt von {https://www.frumble.de/blog/2021/03/26/ueberlegungen-zu-einer-genderneutralen-deutschen-grammatik=Frumble}.'
             - 'Siehe auch: {/oj=Neopronomen „oj/ojm“}.'
@@ -788,6 +811,7 @@ conventions:
     nona-system:
         name: 'NoNa-System'
         normative: false
+        gender: 'neutr'
         description:
             - 'Formen vorgestellt von {https://geschlechtsneutralesdeutsch.com/=Geschlechtsneutrales Deutsch}.'
         morphemes:
@@ -823,6 +847,7 @@ conventions:
     genderdoppelpunkt:
         name: 'Genderdoppelpunkt'
         normative: false
+        gender: 'neutr'
         morphemes:
             article_n: 'der:die'
             article_g: 'des:der'
@@ -860,6 +885,7 @@ conventions:
     gendergap:
         name: 'Gendergap'
         normative: false
+        gender: 'neutr'
         morphemes:
             article_n: 'der_die'
             article_g: 'des_der'
@@ -897,6 +923,7 @@ conventions:
     gendersternchen:
         name: 'Gendersternchen'
         normative: false
+        gender: 'neutr'
         morphemes:
             article_n: 'der*die'
             article_g: 'des*der'
@@ -934,6 +961,7 @@ conventions:
     binnen-i:
         name: 'Binnen-I'
         normative: false
+        gender: 'neutr'
         warning: >
             Das Binnen-I bezieht sich nur auf die männliche und die weibliche Form der Wörter
             und schließt damit (wie das generische Maskulinum) immer noch sehr viele Menschen aus der Sprache aus.
