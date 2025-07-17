@@ -181,12 +181,11 @@ export class ProfileOptions {
     locale_specific_props: Record<string, ProfileProps> = {};
 
     constructor(query_obj: ParsedQs, locales?: Record<string, LocaleDescription>) {
-        if (query_obj === null) {
+        if (query_obj === undefined) {
             return;
         }
 
-        const default_props = query_obj.props;
-        this.default_props = ProfileOptions._parse_props(default_props! as string | string[] | ParsedQs);
+        this.default_props = ProfileOptions._parse_props(query_obj.props);
 
         if (locales) {
             for (const locale of Object.values(locales)) {
@@ -201,8 +200,8 @@ export class ProfileOptions {
         }
     }
 
-    static _parse_props(raw_param: string | string[] | ParsedQs) {
-        if (raw_param === null) {
+    static _parse_props(raw_param: string | string[] | ParsedQs | ParsedQs[] | undefined) {
+        if (raw_param === undefined) {
             return {
                 enabled: true,
                 default_value: true,
@@ -212,7 +211,7 @@ export class ProfileOptions {
         const default_value = false;
         const obj: Record<string, boolean> = {};
         if (Array.isArray(raw_param)) {
-            properties = raw_param;
+            properties = raw_param as string[];
         } else if (typeof raw_param === 'object') {
             return {
                 ...raw_param,
