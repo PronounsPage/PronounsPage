@@ -1,18 +1,23 @@
 /* eslint-disable camelcase */
 import SQL from 'sql-template-strings';
 
+import type { Config } from '~/locale/config.ts';
 import type { Database } from '~/server/db.ts';
 import type { UserRow } from '~/server/express/user.ts';
 import type { SourceRow } from '~/server/sources.ts';
 import type { IsGrantedFn } from '~/server/utils/useAuthentication.ts';
+import { loadWords, Noun } from '~/src/classes.ts';
 import type { NounRaw } from '~/src/classes.ts';
 import { clearKey } from '~/src/helpers.ts';
+import { addWordsFromClassInstance } from '~/src/nouns.ts';
+import type { Numerus, NounWord, NounsData } from '~/src/nouns.ts';
 import type { User } from '~/src/user.ts';
 
 export interface NounRow {
     id: string;
     key: string;
     words: string;
+    classInstance: string | null;
     approved: number;
     base_id: string | null;
     locale: string;
@@ -28,9 +33,20 @@ export const parseNounRow = (nounRow: NounRow): Omit<NounRaw, 'sourcesData'> => 
     return {
         id: nounRow.id,
         words: JSON.parse(nounRow.words),
+        classInstance: nounRow.classInstance ? JSON.parse(nounRow.classInstance) : null,
         categories: nounRow.categories?.split('|') ?? [],
         sources: nounRow.sources ? nounRow.sources.split(',') : [],
     };
+};
+
+export const buildNoun = (nounRaw: Omit<NounRaw, 'sourcesData'>, config: Config, nounsData: NounsData): Noun => {
+    const nounRawWithLoadedWords = loadWords(nounRaw, config, { singular: {}, plural: {} });
+    if (!nounRawWithLoadedWords.classInstance) {
+        return new Noun(config, nounRawWithLoadedWords);
+    }
+    const words =
+        addWordsFromClassInstance(nounRawWithLoadedWords.words, nounRawWithLoadedWords.classInstance, nounsData);
+    return new Noun(config, { ...nounRaw, words });
 };
 
 const parseNounRowWithAuthor = (nounRow: NounRowWithAuthor, isGranted: IsGrantedFn): Omit<NounRaw, 'sourcesData'> => {
@@ -41,6 +57,17 @@ const parseNounRowWithAuthor = (nounRow: NounRowWithAuthor, isGranted: IsGranted
         noun.author = nounRow.author;
     }
     return noun;
+};
+
+export const displayWord = (word: NounWord, numerus: Numerus, nounsData: NounsData): string => {
+    if (!nounsData.declensions || !nounsData.cases) {
+        return word.spelling;
+    }
+
+    const declension = typeof word.declension === 'string' ? nounsData.declensions[word.declension] : word.declension;
+    const firstCaseAbbreviation = Object.keys(nounsData.cases)[0];
+    const endings = declension?.[numerus]?.[firstCaseAbbreviation];
+    return `${word.spelling}${endings?.[0] ?? ''}`;
 };
 
 export const addVersions = async (

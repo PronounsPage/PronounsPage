@@ -11,6 +11,7 @@ import type {
     NounWordsRaw,
     NounWord,
     NounDeclensionsByFirstCase,
+    NounClassInstance,
     NounConvention,
     Gender,
     Numerus,
@@ -844,6 +845,7 @@ export class PronounLibrary {
 export interface NounRaw {
     id: string;
     words: NounWordsRaw;
+    classInstance?: NounClassInstance | null;
     categories?: string[];
     sources?: string[];
     sourcesData?: SourceRaw[];
@@ -874,7 +876,7 @@ const loadWord = (
     return wordRaw;
 };
 
-interface NounRawWithLoadedWords extends Omit<NounRaw, 'words'> {
+export interface NounRawWithLoadedWords extends Omit<NounRaw, 'words'> {
     words: NounWords;
 }
 
@@ -920,6 +922,7 @@ const hasWordOfGender = (words: NounWords, gender: Gender): boolean => {
 export class Noun implements Entry {
     id: string;
     words: NounWords;
+    classInstance: NounClassInstance | null;
     categories: string[];
     sources: string[];
     sourcesData: Source[];
@@ -930,6 +933,7 @@ export class Noun implements Entry {
     constructor(config: Config, nounRaw: NounRawWithLoadedWords) {
         this.id = nounRaw.id;
         this.words = nounRaw.words;
+        this.classInstance = nounRaw.classInstance ?? null;
         this.categories = nounRaw.categories ?? [];
         this.sources = nounRaw.sources ?? [];
         this.sourcesData = nounRaw.sourcesData?.filter((s) => !!s).map((s) => new Source(config, s)) ?? [];

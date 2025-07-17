@@ -9,18 +9,25 @@ import type { RuntimeConfig } from 'nuxt/schema';
 import type { Config } from '~/locale/config.ts';
 import localeDescriptions from '~/locale/locales.ts';
 import { getPosts } from '~/server/blog.ts';
-import { getLocale, loadCalendar, loadConfig, loadPronounLibrary, loadTranslator } from '~/server/data.ts';
+import {
+    getLocale,
+    loadCalendar,
+    loadConfig,
+    loadNounsData,
+    loadPronounLibrary,
+    loadTranslator,
+} from '~/server/data.ts';
 import { getInclusiveEntries } from '~/server/inclusive.ts';
-import { getNounEntries } from '~/server/nouns.ts';
+import { buildNoun, displayWord, getNounEntries } from '~/server/nouns.ts';
 import { rootDir } from '~/server/paths.ts';
 import { getSourcesEntries } from '~/server/sources.ts';
 import { getTermsEntries } from '~/server/terms.ts';
 import { shortForVariant } from '~/src/buildPronoun.ts';
 import { Day } from '~/src/calendar/helpers.ts';
-import { loadWords, Noun } from '~/src/classes.ts';
 import { getUrlForLocale } from '~/src/domain.ts';
 import forbidden from '~/src/forbidden.ts';
 import { clearLinkedText, buildImageUrl } from '~/src/helpers.ts';
+import type { Numerus } from '~/src/nouns.ts';
 import parseMarkdown from '~/src/parseMarkdown.ts';
 import { normaliseQuery, validateQuery } from '~/src/search.ts';
 import type { SearchDocument } from '~/src/search.ts';
@@ -613,11 +620,13 @@ const kinds: SearchKind[] = [
                 return [];
             }
 
+            const nounsData = await loadNounsData(config.locale);
+
             const base = encodeURIComponent(config.nouns.route);
 
             const db = useDatabase();
             const nouns = (await getNounEntries(db, () => false, config.locale))
-                .map((nounRaw) => new Noun(config, loadWords(nounRaw, config, { singular: {}, plural: {} })));
+                .map((nounRaw) => buildNoun(nounRaw, config, nounsData));
             return nouns.map((noun, id): SearchDocument => {
                 const firstWords = noun.firstWords;
                 return {
@@ -626,8 +635,13 @@ const kinds: SearchKind[] = [
                     url: `/${base}?filter=${firstWords[0]}`,
                     title: firstWords.join(' – '),
                     content: Object.values(noun.words)
-                        .flatMap((wordsByNumerus) => Object.values(wordsByNumerus))
-                        .flatMap((words) => words)
+                        .map((wordsByNumerus) => {
+                            return Object.entries(wordsByNumerus)
+                                .flatMap(([numerus, words]) => {
+                                    return words.map((word) => displayWord(word, numerus as Numerus, nounsData));
+                                })
+                                .join(', ');
+                        })
                         .join(' – '),
                 };
             });
