@@ -255,6 +255,7 @@ nouns:
         header: 'Substantivkonventionen'
         intro: 'Verwende für mich'
         none: '(keine Konvention)'
+        expand: 'zeige alle %count% reguläre Formen'
     declension:
         edit: 'bearbeite Deklinationen'
         none: '(keine Deklination)'

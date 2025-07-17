@@ -48,7 +48,13 @@ export const symbolsByNumeri: Record<Numerus, string> = {
 
 export interface NounWord {
     spelling: string;
-    regular?: boolean;
+    /**
+     * whether this word is regular
+     * - `undefined` means an irregular word
+     * - `'standalone'` means a regular word which should be displayed standalone
+     * - `'collapsible'` means a regular word which can be collapsed with other collapsible words
+     */
+    regularity?: 'standalone' | 'collapsible';
     convention?: keyof Required<NounsData>['conventions'];
     declension?: keyof Required<NounsData>['declensions'] | NounDeclension;
 }
@@ -67,6 +73,11 @@ export interface NounConvention {
     name: string;
     normative: boolean;
     gender: Gender;
+    /**
+     * whether regular words of this and other conventions of the same gender should be collapsed
+     * in the dictionary containing all words
+     */
+    collapsible?: boolean;
     warning?: string;
     description?: string[];
     morphemes: Record<string, MorphemeValue | string>;
@@ -161,7 +172,7 @@ export const resolveWordsFromClassInstance = (
         }
         const word: NounWord = {
             spelling: stem + template.suffix,
-            regular: true,
+            regularity: convention.collapsible ? 'collapsible' : 'standalone',
             convention: conventionKey,
             declension: template.declension,
         };
@@ -209,7 +220,7 @@ export const filterIrregularWords = (words: NounWords) => {
     for (const [gender, wordsOfNumerus] of Object.entries(words)) {
         for (const [numerus, words] of Object.entries(wordsOfNumerus)) {
             for (const word of words) {
-                if (!word.regular) {
+                if (word.regularity === undefined) {
                     insertIntoNounWords(filteredNounWords, word, gender as Gender, numerus as Numerus);
                 }
             }

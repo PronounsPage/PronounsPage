@@ -3,6 +3,7 @@ import type NounsSubmitForm from '~/components/nouns/NounsSubmitForm.vue';
 import { filterWordsForConvention, loadWords, Noun } from '~/src/classes.ts';
 import type { Filter } from '~/src/classes.ts';
 import { loadNounsData } from '~/src/data.ts';
+import { collapseNounWordsInjectionKey } from '~/src/injectionKeys.ts';
 import { addWordsFromClassInstance, availableGenders, buildNounDeclensionsByFirstCase } from '~/src/nouns.ts';
 import type { NounConvention } from '~/src/nouns.ts';
 
@@ -10,6 +11,8 @@ const props = defineProps<{
     load?: boolean;
     nounConvention?: WithKey<NounConvention>;
 }>();
+
+provide(collapseNounWordsInjectionKey, props.nounConvention === undefined);
 
 const { $translator: translator } = useNuxtApp();
 const config = useConfig();
