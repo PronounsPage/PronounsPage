@@ -48,6 +48,7 @@ export const symbolsByNumeri: Record<Numerus, string> = {
 
 export interface NounWord {
     spelling: string;
+    regular?: boolean;
     convention?: keyof Required<NounsData>['conventions'];
     declension?: keyof Required<NounsData>['declensions'] | NounDeclension;
 }
@@ -65,6 +66,7 @@ export interface NounConventionGroup {
 export interface NounConvention {
     name: string;
     normative: boolean;
+    gender: Gender;
     warning?: string;
     description?: string[];
     morphemes: Record<string, MorphemeValue | string>;
@@ -77,8 +79,13 @@ interface NounConventionTemplate {
     declension: string;
 }
 
+interface NounStem {
+    name: string;
+    example: string;
+}
+
 export interface NounClass {
-    exampleStems: Record<string, string>;
+    exampleStems: Record<keyof Required<NounsData>['stems'], string>;
 }
 
 export interface NounClassExample {
@@ -125,9 +132,88 @@ export interface NounsData {
     morphemes?: string[];
     examples?: string[];
     grammarTables?: GrammarTableDefinition[];
+    stems?: Record<string, NounStem>;
     classes?: Record<string, NounClass>;
     classExample?: NounClassExample;
     declensions?: Record<string, NounDeclension>;
     groups?: Record<string, NounConventionGroup>;
     conventions?: Record<string, NounConvention>;
 }
+
+export interface NounClassInstance {
+    classKey: keyof Required<NounsData>['classes'];
+    stems: Record<keyof Required<NounsData>['stems'], string>;
+}
+
+export const resolveWordsFromClassInstance = (
+    nounClassInstance: NounClassInstance,
+    nounsData: NounsData,
+): NounWords => {
+    const words: NounWords = {};
+    for (const [conventionKey, convention] of Object.entries(nounsData.conventions ?? {})) {
+        if (!Object.hasOwn(convention.templates, nounClassInstance.classKey)) {
+            continue;
+        }
+        const template = convention.templates[nounClassInstance.classKey];
+        const stem = nounClassInstance.stems[template.stem ?? 'default'];
+        if (!stem) {
+            continue;
+        }
+        const word: NounWord = {
+            spelling: stem + template.suffix,
+            regular: true,
+            convention: conventionKey,
+            declension: template.declension,
+        };
+
+        const declension = nounsData.declensions![template.declension];
+        for (const numerus of numeri) {
+            if (!declension[numerus]) {
+                continue;
+            }
+            insertIntoNounWords(words, word, convention.gender, numerus);
+        }
+    }
+    return words;
+};
+
+const insertIntoNounWords = (words: NounWords, word: NounWord, gender: Gender, numerus: Numerus) => {
+    if (!Object.hasOwn(words, gender)) {
+        words[gender] = {};
+    }
+    if (!Object.hasOwn(words[gender]!, numerus)) {
+        words[gender]![numerus] = [];
+    }
+    words[gender]![numerus]!.push(word);
+};
+
+export const addWordsFromClassInstance = (
+    nounWords: NounWords,
+    nounClassInstance: NounClassInstance,
+    nounsData: NounsData,
+): NounWords => {
+    const mergedNounWords = structuredClone(nounWords);
+    const wordsFromTemplate = resolveWordsFromClassInstance(nounClassInstance, nounsData);
+    for (const [gender, wordsOfNumerus] of Object.entries(wordsFromTemplate)) {
+        for (const [numerus, words] of Object.entries(wordsOfNumerus)) {
+            for (const word of words) {
+                insertIntoNounWords(mergedNounWords, word, gender as Gender, numerus as Numerus);
+            }
+        }
+    }
+    return mergedNounWords;
+};
+
+export const filterIrregularWords = (words: NounWords) => {
+    const filteredNounWords: NounWords = {};
+    for (const [gender, wordsOfNumerus] of Object.entries(words)) {
+        for (const [numerus, words] of Object.entries(wordsOfNumerus)) {
+            for (const word of words) {
+                if (!word.regular) {
+                    insertIntoNounWords(filteredNounWords, word, gender as Gender, numerus as Numerus);
+                }
+            }
+        }
+    }
+    return filteredNounWords;
+};

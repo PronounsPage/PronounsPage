@@ -5,7 +5,7 @@ import { auditLog } from '~/server/audit.ts';
 import { getLocale, loadConfig } from '~/server/data.ts';
 import { approveNounEntry } from '~/server/nouns.ts';
 import { isAllowedToPost } from '~/server/user.ts';
-import type { NounWord, NounWords, NounWordsRaw } from '~/src/nouns.ts';
+import type { NounClassInstance, NounWord, NounWords, NounWordsRaw } from '~/src/nouns.ts';
 
 const minimizeWords = (words: NounWords): NounWordsRaw => {
     return Object.fromEntries(Object.entries(words)
@@ -26,7 +26,11 @@ const minimizeWords = (words: NounWords): NounWordsRaw => {
         }));
 };
 
-const generateKey = (words: NounWords): string => {
+const generateKey = (words: NounWords, classInstance: NounClassInstance | null): string => {
+    const defaultStem = classInstance?.stems.default;
+    if (defaultStem) {
+        return defaultStem;
+    }
     const word = Object.values(words)
         .map((wordsByNumerus) => wordsByNumerus.singular?.[0])
         .find((word) => word !== undefined);
@@ -52,12 +56,13 @@ export default defineEventHandler(async (event) => {
     const id = ulid();
     await db.get(SQL`
         INSERT INTO nouns (
-            id, key, words, categories, sources, approved, base_id, locale, author_id
+            id, key, words, classInstance, categories, sources, approved, base_id, locale, author_id
         )
         VALUES (
             ${id},
-            ${generateKey(body.words)},
+            ${generateKey(body.words, body.classInstance)},
             ${JSON.stringify(minimizeWords(body.words))},
+            ${body.classInstance ? JSON.stringify(body.classInstance) : null},
             ${body.categories.join('|')},
             ${body.sources ? body.sources.join(',') : null},
             0, ${body.base}, ${locale}, ${user.id}

@@ -3,11 +3,12 @@ import type { Config } from '~/locale/config.ts';
 import type { Noun, NounRaw } from '~/src/classes.ts';
 import { loadNounAbbreviations } from '~/src/data.ts';
 import { fromUnionEntries } from '~/src/helpers.ts';
-import { availableGenders, availableNumeri, genders, symbolsByNumeri } from '~/src/nouns.ts';
-import type { Numerus, Gender, NounWord, NounWords } from '~/src/nouns.ts';
+import { filterIrregularWords, genders } from '~/src/nouns.ts';
+import type { NounClassInstance, Numerus, Gender, NounWord, NounWords } from '~/src/nouns.ts';
 
 interface NounFormValue extends Omit<NounRaw, 'id' | 'words'> {
     words: Record<Gender, Record<Numerus, NounWord[]>>;
+    classInstance: NounClassInstance | null;
     categories: NonNullable<NounRaw['categories']>;
 }
 
@@ -15,10 +16,11 @@ const emptyForm = (config: Config): NounFormValue => {
     return {
         words: fromUnionEntries(genders.map((gender) => {
             return [gender, {
-                singular: [{ spelling: '' }],
+                singular: !config.nouns.conventions?.enabled ? [{ spelling: '' }] : [],
                 plural: config.nouns.pluralsRequired ? [{ spelling: '' }] : [],
             }];
         })),
+        classInstance: null,
         categories: [],
         sources: [],
         base: null,
@@ -46,27 +48,12 @@ const templateFilterInput = useTemplateRef<HTMLInputElement>('templateFilterInpu
 
 const form = ref(emptyForm(config));
 
-const editDeclensions = ref(false);
-
 const submitting = ref(false);
 const afterSubmit = ref(false);
 
 const templateBase = ref('');
 const templateFilter = ref('');
 const templateVisible = ref(false);
-
-const canRemoveWord = (gender: Gender, numerus: Numerus): boolean => {
-    if (numerus === 'plural' && !config.nouns.pluralsRequired) {
-        return true;
-    }
-    const wordsOfOtherGenderAndSameNumerus = availableGenders(config).filter((otherGender) => {
-        return otherGender !== gender && (form.value.words[otherGender]?.[numerus] ?? []).length > 0;
-    });
-    if (wordsOfOtherGenderAndSameNumerus.length > 1) {
-        return true;
-    }
-    return (form.value.words[gender]?.[numerus] ?? []).length > 1;
-};
 
 const dialogue = useDialogue();
 const applyTemplate = async (template: Noun): Promise<void> => {
@@ -75,6 +62,7 @@ const applyTemplate = async (template: Noun): Promise<void> => {
     }
     form.value = {
         words: fillMissingVariants(template.words),
+        classInstance: null,
         categories: template.categories ?? [],
         sources: template.sources,
         base: template.id,
@@ -100,15 +88,12 @@ const submit = async () => {
 };
 const edit = (noun: Noun): void => {
     form.value = {
-        words: fillMissingVariants(noun.words),
+        words: fillMissingVariants(filterIrregularWords(noun.words)),
+        classInstance: noun.classInstance,
         categories: noun.categories,
         sources: noun.sources,
         base: noun.id,
     };
-    editDeclensions.value = !!config.nouns.declension?.enabled && Object.values(noun.words)
-        .flatMap((wordsOfNumerus) => Object.values(wordsOfNumerus))
-        .flatMap((words) => words)
-        .some((word) => word.declension);
     focus();
 };
 const focus = (editable = true): void => {
@@ -138,25 +123,23 @@ const { data: sourcesKeys } = await useFetch('/api/sources/keys', { lazy: true, 
             </p>
         </div>
         <form v-else @submit.prevent="submit">
-            <div v-for="numerus of availableNumeri(config)" :key="numerus" class="row">
-                <div v-if="config.nouns.plurals" class="col-12 text-nowrap mt-md-4">
-                    <label><strong>{{ symbolsByNumeri[numerus] }} <T>nouns.{{ numerus }}</T></strong></label>
+            <template v-if="config.nouns.conventions?.enabled">
+                <h5 class="border mb-0 p-3 bg-light">
+                    <Icon v="bars" />
+                    <T>nouns.submit.regular.header</T>
+                </h5>
+                <div class="p-3 border border-top-0 mb-3">
+                    <NounsRegularWordsSubform v-model="form.classInstance" class="mb-2" />
                 </div>
-                <div v-for="gender in availableGenders(config)" :key="gender" class="col-12 col-md-6 mt-2">
-                    <label><strong><NounsGenderLabel :gender="gender" /></strong></label>
-                    <NounsWordsInput
-                        v-model="form.words[gender][numerus]"
-                        :edit-declensions
-                        :minitems="canRemoveWord(gender, numerus) ? 0 : 1"
-                    />
+                <h5 class="border mb-0 p-3 bg-light">
+                    <Icon v="stream" />
+                    <T>nouns.submit.irregular.header</T>
+                </h5>
+                <div class="p-3 border border-top-0 mb-3">
+                    <NounsIrregularWordsSubform v-model="form.words" />
                 </div>
-            </div>
-            <div v-if="config.nouns.declension?.enabled" class="form-check form-switch mb-2">
-                <label>
-                    <input v-model="editDeclensions" class="form-check-input" type="checkbox" role="switch">
-                    <T>nouns.declension.edit</T>
-                </label>
-            </div>
+            </template>
+            <NounsIrregularWordsSubform v-else v-model="form.words" />
             <CategoriesSelector
                 v-model="form.categories"
                 :label="$t('nouns.categories')"

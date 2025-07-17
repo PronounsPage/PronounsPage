@@ -21,7 +21,7 @@ const visibleNumeri = computed(() => availableNumeri(config));
 
 <template>
     <template v-for="gender in visibleGenders" :key="gender">
-        <div class="d-md-none bold" :style="{ gridArea: `${gender}Label` }">
+        <div class="d-md-none bold" :style="{ gridArea: `${gender}Label` }" v-bind="$attrs">
             <NounsGenderLabel :gender="gender" concise />
         </div>
         <div
@@ -29,6 +29,7 @@ const visibleNumeri = computed(() => availableNumeri(config));
             :key="numerus"
             :style="{ gridArea: `${gender}${numerus === 'plural' ? 'Pl' : ''}` }"
             role="cell"
+            v-bind="$attrs"
         >
             <NounsItem :noun :gender :numerus />
 
@@ -41,7 +42,7 @@ const visibleNumeri = computed(() => availableNumeri(config));
             </small>
         </div>
     </template>
-    <div v-if="noun.sourcesData?.length" style="grid-area: sources">
+    <div v-if="noun.sourcesData?.length" style="grid-area: sources" v-bind="$attrs">
         <p><strong><T>sources.referenced</T><T>quotation.colon</T></strong></p>
         <ul class="list-unstyled mb-0">
             <li v-for="source in noun.sourcesData" :key="source.id">
@@ -49,7 +50,7 @@ const visibleNumeri = computed(() => availableNumeri(config));
             </li>
         </ul>
     </div>
-    <div style="grid-area: buttons">
+    <div style="grid-area: buttons" v-bind="$attrs">
         <slot name="buttons"></slot>
     </div>
 </template>

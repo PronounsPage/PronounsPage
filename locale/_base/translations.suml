@@ -204,6 +204,22 @@ nouns:
     submit:
         action: 'Submit'
         actionLong: 'Submit a word'
+        regular:
+            header: 'Regular forms'
+            stems:
+                header: 'Stems'
+                description: >
+                    The common parts of word spellings are referred to as stems.
+                    Most noun conventions can then be derived from a stem.
+            class:
+                header: 'Class'
+                description: >
+                    The formation rules from a stem to a word in a noun convention is called a class here.
+                    Select the appropriate class that derive the correct words.
+                apply: 'Select class'
+                change: 'Change class'
+        irregular:
+            header: 'Irregular forms'
         thanks: 'Thank you for contributing!'
         another: 'Submit another one'
         moderation: 'Submissions will have to get approved before getting published.'
