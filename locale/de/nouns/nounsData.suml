@@ -515,6 +515,7 @@ conventions:
         name: 'Diminuitiv'
         normative: true
         gender: 'neutr'
+        collapsible: true
         warning: >
             Die Verniedlichungsform benutzt zwar das Neutrum und ist damit eine normativ neutrale Form,
             jedoch zeichnet diese Form üblicherweise kleine und junge Nomen aus.
@@ -558,6 +559,7 @@ conventions:
         name: 'Y-Formen'
         normative: false
         gender: 'neutr'
+        collapsible: true
         description:
             - >
                 Bekannt als {https://www.bpb.de/shop/zeitschriften/apuz/geschlechtergerechte-sprache-2022/346085/entgendern-nach-phettberg/=Entgendern nach Phettberg}.
@@ -600,6 +602,7 @@ conventions:
         name: 'I-Formen'
         normative: false
         gender: 'neutr'
+        collapsible: true
         description:
             - >
                 Verwendet u.a. in den Romanen
@@ -648,6 +651,7 @@ conventions:
         name: 'Inklusivum'
         normative: false
         gender: 'neutr'
+        collapsible: true
         description:
             - 'Formen vorgestellt vom {https://geschlechtsneutral.net/=Verein für geschlechtsneutrales Deutsch}.'
             - 'Siehe auch: {/en/em=Neopronomen „en“}'
@@ -689,6 +693,7 @@ conventions:
         name: 'Indefinitivum'
         normative: false
         gender: 'neutr'
+        collapsible: true
         description:
             - 'Formen vorgestellt von {https://www.geschlechtsneutral.com/lit/Liminalis-2008-Sylvain-Balzer.pdf=Cabala de Sylvain und Carsten Balzer}'
             - 'Siehe auch: {/nin=Neopronomen „nin/nim“}.'
@@ -726,6 +731,7 @@ conventions:
         name: 'ens-Formen'
         normative: false
         gender: 'neutr'
+        collapsible: true
         description:
             - 'Formen vorgestellt von Lann Hornscheidt.'
             - 'Siehe auch: {/ens=Neopronomen „ens“}.'
@@ -756,6 +762,7 @@ conventions:
         name: 'ex-Formen'
         normative: false
         gender: 'neutr'
+        collapsible: true
         description:
             - 'Formen vorgestellt von {https://www.lannhornscheidt.com/w_ortungen/nonbinare-w_ortungen/=Lann Hornscheidt und Lio Oppenländer}.'
             - 'Siehe auch: {/ex=Neopronomen „ex“}.'
@@ -780,6 +787,7 @@ conventions:
         name: 'Ojum'
         normative: false
         gender: 'neutr'
+        collapsible: true
         description:
             - 'Formen vorgestellt von {https://www.frumble.de/blog/2021/03/26/ueberlegungen-zu-einer-genderneutralen-deutschen-grammatik=Frumble}.'
             - 'Siehe auch: {/oj=Neopronomen „oj/ojm“}.'
@@ -812,6 +820,7 @@ conventions:
         name: 'NoNa-System'
         normative: false
         gender: 'neutr'
+        collapsible: true
         description:
             - 'Formen vorgestellt von {https://geschlechtsneutralesdeutsch.com/=Geschlechtsneutrales Deutsch}.'
         morphemes:
@@ -848,6 +857,7 @@ conventions:
         name: 'Genderdoppelpunkt'
         normative: false
         gender: 'neutr'
+        collapsible: true
         morphemes:
             article_n: 'der:die'
             article_g: 'des:der'
@@ -886,6 +896,7 @@ conventions:
         name: 'Gendergap'
         normative: false
         gender: 'neutr'
+        collapsible: true
         morphemes:
             article_n: 'der_die'
             article_g: 'des_der'
@@ -924,6 +935,7 @@ conventions:
         name: 'Gendersternchen'
         normative: false
         gender: 'neutr'
+        collapsible: true
         morphemes:
             article_n: 'der*die'
             article_g: 'des*der'
@@ -962,6 +974,7 @@ conventions:
         name: 'Binnen-I'
         normative: false
         gender: 'neutr'
+        collapsible: true
         warning: >
             Das Binnen-I bezieht sich nur auf die männliche und die weibliche Form der Wörter
             und schließt damit (wie das generische Maskulinum) immer noch sehr viele Menschen aus der Sprache aus.

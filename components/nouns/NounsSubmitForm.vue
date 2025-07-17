@@ -3,6 +3,7 @@ import type { Config } from '~/locale/config.ts';
 import type { Noun, NounRaw } from '~/src/classes.ts';
 import { loadNounAbbreviations } from '~/src/data.ts';
 import { fromUnionEntries } from '~/src/helpers.ts';
+import { collapseNounWordsInjectionKey } from '~/src/injectionKeys.ts';
 import { filterIrregularWords, genders } from '~/src/nouns.ts';
 import type { NounClassInstance, Numerus, Gender, NounWord, NounWords } from '~/src/nouns.ts';
 
@@ -39,6 +40,8 @@ const fillMissingVariants = (words: NounWords): NounFormValue['words'] => {
 const emit = defineEmits<{
     submit: [];
 }>();
+
+provide(collapseNounWordsInjectionKey, false);
 
 const { $translator: translator } = useNuxtApp();
 const config = useConfig();

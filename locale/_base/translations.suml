@@ -233,6 +233,7 @@ nouns:
         header: 'Noun conventions'
         intro: 'Use for me'
         none: '(No convention)'
+        expand: 'show all %count% regular forms'
     declension:
         edit: 'edit declensions'
         none: '(No declension)'
