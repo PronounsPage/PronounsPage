@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { loadNounsData } from '~/src/data.ts';
-import type { NounConvention } from '~/src/nouns.ts';
+import type { NounConvention, NounStemKey } from '~/src/nouns.ts';
 
 const props = defineProps<{
     nounConvention: WithKey<NounConvention>;
@@ -14,7 +14,7 @@ if (nounsData === undefined) {
 
 const template = props.nounConvention.templates.t1;
 
-const stems: Record<string, string> = {
+const stems: Record<NounStemKey, string> = {
     default: 'Arbeit',
     flucht: 'Arbeits',
     partizip: 'Arbeit',

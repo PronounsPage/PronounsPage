@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { loadNounsData } from '~/src/data.ts';
-import type { NounClassInstance, NounsData } from '~/src/nouns.ts';
+import type { NounClassInstance } from '~/src/nouns.ts';
 
 const modelValue = defineModel<NounClassInstance | null>({ required: true });
 
 const stemValues = ref<NounClassInstance['stems']>({});
-const classKey = ref<keyof Required<NounsData>['classes']>();
+const classKey = ref<NounClassInstance['classKey'] | undefined>();
 
 watch(modelValue, () => {
     stemValues.value = modelValue.value?.stems ?? {};

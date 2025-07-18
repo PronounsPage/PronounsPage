@@ -3,13 +3,13 @@ import { Noun } from '~/src/classes.ts';
 import type { NounRawWithLoadedWords } from '~/src/classes.ts';
 import { loadNounsData } from '~/src/data.ts';
 import { availableGenders, resolveWordsFromClassInstance } from '~/src/nouns.ts';
-import type { NounsData, NounClassInstance } from '~/src/nouns.ts';
+import type { NounStemKey, NounClassKey, NounClassInstance } from '~/src/nouns.ts';
 
 const props = defineProps<{
-    stemValues: Record<string, string>;
+    stemValues: Record<NounStemKey, string>;
 }>();
 
-const modelValue = defineModel<keyof Required<NounsData>['classes'] | undefined>();
+const modelValue = defineModel<NounClassKey | undefined>();
 
 const config = useConfig();
 
