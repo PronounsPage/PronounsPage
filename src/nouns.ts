@@ -46,6 +46,8 @@ export const symbolsByNumeri: Record<Numerus, string> = {
     plural: '⁖',
 };
 
+export type NounCaseKey = string;
+
 export interface NounWord {
     spelling: string;
     /**
@@ -55,20 +57,22 @@ export interface NounWord {
      * - `'collapsible'` means a regular word which can be collapsed with other collapsible words
      */
     regularity?: 'standalone' | 'collapsible';
-    convention?: keyof Required<NounsData>['conventions'];
-    declension?: keyof Required<NounsData>['declensions'] | NounDeclension;
+    convention?: NounConventionKey;
+    declension?: NounDeclensionKey | NounDeclension;
 }
 
 export type NounWordsRaw = Partial<Record<Gender, Partial<Record<Numerus, (NounWord | string)[]>>>>;
 
 export type NounWords = Partial<Record<Gender, Partial<Record<Numerus, NounWord[]>>>>;
 
+type NounConventionGroupKey = string;
 export interface NounConventionGroup {
     name: string;
-    conventions: string[];
+    conventions: NounConventionKey[];
     description?: string;
 }
 
+type NounConventionKey = string;
 export interface NounConvention {
     name: string;
     normative: boolean;
@@ -81,44 +85,47 @@ export interface NounConvention {
     warning?: string;
     description?: string[];
     morphemes: Record<string, MorphemeValue | string>;
-    templates: Record<string, NounConventionTemplate>;
+    templates: Record<NounClassKey, NounConventionTemplate>;
 }
 
 interface NounConventionTemplate {
     stem?: string;
     suffix: string;
-    declension: string;
+    declension: NounDeclensionKey;
 }
 
+export type NounStemKey = string;
 interface NounStem {
     name: string;
     example: string;
 }
 
+export type NounClassKey = string;
 export interface NounClass {
-    exampleStems: Record<keyof Required<NounsData>['stems'], string>;
+    exampleStems: Record<NounStemKey, string>;
 }
 
 export interface NounClassExample {
-    singular: Record<string, string>;
-    plural: Record<string, string>;
+    singular: Record<NounCaseKey, string>;
+    plural: Record<NounCaseKey, string>;
 }
 
+type NounDeclensionKey = string;
 export interface NounDeclension {
     name?: string;
-    singular?: Record<string, string[]>;
-    plural?: Record<string, string[]>;
+    singular?: Record<NounCaseKey, string[]>;
+    plural?: Record<NounCaseKey, string[]>;
 }
 
 export interface NounDeclensionsByFirstCase {
-    singular: Record<string, keyof Required<NounsData>['declensions']>;
-    plural: Record<string, keyof Required<NounsData>['declensions']>;
+    singular: Record<string, NounDeclensionKey>;
+    plural: Record<string, NounDeclensionKey>;
 }
 
 export const buildNounDeclensionsByFirstCase = (
     config: Config,
-    cases: Record<string, string> | undefined,
-    declensions: Record<string, NounDeclension> | undefined,
+    cases: Record<NounCaseKey, string> | undefined,
+    declensions: Record<NounDeclensionKey, NounDeclension> | undefined,
 ): NounDeclensionsByFirstCase => {
     if (!config.nouns.declension?.enabled || !config.nouns.declension.detect ||
         cases === undefined || declensions === undefined) {
@@ -139,21 +146,21 @@ export const buildNounDeclensionsByFirstCase = (
 };
 
 export interface NounsData {
-    cases?: Record<string, string>;
+    cases?: Record<NounCaseKey, string>;
     morphemes?: string[];
     examples?: string[];
     grammarTables?: GrammarTableDefinition[];
-    stems?: Record<string, NounStem>;
-    classes?: Record<string, NounClass>;
+    stems?: Record<NounStemKey, NounStem>;
+    classes?: Record<NounClassKey, NounClass>;
     classExample?: NounClassExample;
-    declensions?: Record<string, NounDeclension>;
-    groups?: Record<string, NounConventionGroup>;
-    conventions?: Record<string, NounConvention>;
+    declensions?: Record<NounDeclensionKey, NounDeclension>;
+    groups?: Record<NounConventionGroupKey, NounConventionGroup>;
+    conventions?: Record<NounConventionKey, NounConvention>;
 }
 
 export interface NounClassInstance {
-    classKey: keyof Required<NounsData>['classes'];
-    stems: Record<keyof Required<NounsData>['stems'], string>;
+    classKey: NounClassKey;
+    stems: Record<NounStemKey, string>;
 }
 
 export const resolveWordsFromClassInstance = (

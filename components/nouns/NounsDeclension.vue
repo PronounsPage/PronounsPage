@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { loadNounsData } from '~/src/data.ts';
 import { capitalise } from '~/src/helpers.ts';
-import type { Numerus, NounWord } from '~/src/nouns.ts';
+import type { Numerus, NounWord, NounCaseKey } from '~/src/nouns.ts';
 
 const props = withDefaults(defineProps<{
     word: NounWord;
@@ -16,7 +16,7 @@ const props = withDefaults(defineProps<{
 
 const nounsData = await loadNounsData();
 
-const declensionByCase = computed((): Record<string, string[]> | undefined => {
+const declensionByCase = computed((): Record<NounCaseKey, string[]> | undefined => {
     if (props.word.declension === undefined) {
         return undefined;
     }
