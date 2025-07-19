@@ -1,4 +1,3 @@
-// @ts-check
 import eslintPluginJsonSchemaValidator from 'eslint-plugin-json-schema-validator';
 import eslintPluginJsonc from 'eslint-plugin-jsonc';
 import eslintPluginYml from 'eslint-plugin-yml';
@@ -154,8 +153,12 @@ export default withNuxt(
         ...config,
         rules: {
             ...Object.fromEntries(Object.entries(config.rules ?? {}).map(([ruleName, ruleEntry]) => {
-                // @ts-ignore
-                return [ruleName, typeof ruleEntry === 'string' ? 'warn' : ['warn', ...ruleEntry.slice(1)]];
+                if (ruleEntry === undefined) {
+                    return [ruleName, undefined];
+                }
+                return [ruleName, typeof ruleEntry === 'number' || typeof ruleEntry === 'string'
+                    ? 'warn'
+                    : ['warn', ...ruleEntry.slice(1)]];
             })),
             '@stylistic/array-bracket-newline': ['warn', 'consistent'],
             '@stylistic/array-element-newline': ['warn', 'consistent'],
