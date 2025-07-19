@@ -6,32 +6,20 @@ home:
     link: 'Kezdőlap'
     header: 'Nemi preferenciák'
     headerLong: 'Kifejezések listája'
-    welcome: 'Köszönjük hogy meglátogatta a nevmasok.page!'
-    skipToContent: 'Ugrás a tartalomra'
+    welcome: 'Köszönjük, hogy meglátogattad a nevmasok.page oldalt!'
+    skipToContent: 'A tartalomhoz'
     intro: >
-        Itt csináltuk egy információforrást a nem bináris és nemileg semleges nyelvről.
-    why: 'Mi ez az egész a nemi preferenciákkal?'
+        Azon dolgozunk, hogy összerakjunk egy infóforrást a nem bináris és gendersemleges nyelvről.
+    why: 'Mi van ezzel a névmás-dologgal?'
     about:
         - >
-            A nemek ász a szavak amit használunk , amelyeket ahelyett hogy a nevén szólítanánk minden alkalommal amikor megemlítjük.
-            A legtöbben a férfias (férfi) és a nőies (nő) szót használják másokra, ezért automatikusan feltételezzük hogy melyiket nevezzük valakinek a kinézete alapján.
-            De ez nem ilyen egyszerű…
+            A névmások olyan szavak, amiket azért használunk, hogy ne kelljen minden alkalommal a nevén szólítani valakit, amikor szóba kerül. Ez a magyar nyelvben nem túl gyakori, de más nyelvekben nagyon fontos szerepük van. Például angolul a "he/him" (férfi) és a "she/her" (női) névmásokat használják, és általában kinézet alapján döntjük el, melyik illik valakire. Pedig ez egyáltalán nem ilyen egyszerű…
         - >
-            A nem nagyon bonyolult. Vannak akik „nem hivatkoznak” a nemükre.
-            Vannak akik jobban szeretik ha mások hivatkoznak rájuk mint ahogyan azt feltételezem.
-            Vannak akik nem illenek bele a „férfi” vagy „nő” kategóriákba, és a semlegesebb nyelvezetet részesítik előnyben.
+            A nemek kérdése elég bonyolult. Vannak, akik "nem úgy néznek ki", mint amilyennek az emberek gondolnák őket. Mások inkább más névmásokat használnának, mint amit elsőre feltételeznénk. És vannak, akik nem férnek bele a "férfi" vagy "nő" kategóriába, és inkább semlegesebb nyelvezetet választanak.
         - >
-            Ez a webhelyet tudod használni magadnak csinálni egy „kártya” amit mondja hogy szeretnéd hogy mászik hívnak rajtad, ész tudod megműteni másoknak a kártyát.
-            hogy mások tudják hogy szereted amikor rád hívnak.
+            Ezzel az eszközzel megoszthatsz egy linket a névmásaidról, példamondatokkal együtt, hogy könnyen megmutasd másoknak, hogyan szeretnéd, hogy szólítsanak.
         - >
-            Ez alapvető tisztelet hogy használod egy embernek a preferenciák.
-            Nem ra hivolda Ashleyt “Samantha” mert akarod.
-            Vagy mer úgy nézik ki mint egy “Samantha”.
-            Vagy, hogy ha amikor megszületett a neme volt “Samantha”,
-            De nem szereti “Samantha”t használni és a preferenciá hogy mondod hogy “Ashley”.
-        - >
-            Hogyha nem akarsz lenni durva, akkor kell használni amit mások akarja hogy hasnaljod.
-            Amikor először meg látod válakit, mondod neki mi a neved, de nem mondod hogy mi a preferenciád. Változtassunk ezen!
+            Hogy miért is fontos ez? Egyszerű emberi tiszteletből. Nem hívnád Katit "Julcsinak" csak azért, mert neked az a név jobban tetszik, vagy mert "szerinted úgy néz ki, mint egy Julcsi". Még ha a születési anyakönyvében valóban "Julcsi" szerepel, de ő nem szereti, és inkább Katinak szeretné, hogy szólítsuk. Pont ugyanígy van ez a névmásokkal is. Ha nem akarsz tiszteletlen lenni, kérlek, használd a neki megfelelő névmásokat. A különbség csupán az, hogy általában a neveket ismerjük, míg a névmásokat nem. Nevekkel mutatkozunk be, nem névmásokkal — változtassunk ezen!
     pronouns: 'népszerű kifejezések listája'
     generator:
         header: 'Generator'
@@ -138,43 +126,43 @@ nouns:
     description: 'Ez nem csak névmások! Tekintse meg a nemileg semleges főnevek szótárát.'
     intro:
         - >
-            A befogadó és a nemek szempontjából semleges kifejezések más típusú kifejezésekre is vonatkoznak. Nem minden tűzoltó "tűzoltó", nem minden házastárs "férj" vagy "feleség"
+            Inkluzívnak és gendersemlegesnek lenni nem csak azt jelenti, hogy tiszteletben tartjuk valakinek a névmásait. Azt is jelenti, hogy úgy beszélünk a foglalkozásukról, pozíciójukról vagy kapcsolataikról, hogy nem feltételezzük a nemüket. Nem minden főnök "igazgató úr". Nem minden orvos férfi és nem minden párkapcsolati partner "barát" vagy "barátnő".
         - >
-            Ha olyan valakire hivatkozik, akinek nem ismeri a nemét, vegyes nemű emberek csoportjának, és különösen a nem bináris embereknek, akik kifejezetten előnyben részesítik őket, használd a semleges formákat.
+            Amikor olyan valakiről beszélsz, akinek nem tudod a nemét, vegyes nemű csoportra utalsz, és különösen, ha nembináris személyről van szó, aki kifejezetten ezt kéri, használj semleges formákat.
         - >
-            Az alábbiakban egy szótárat mutatunk be azokról a szavakról, amelyekre figyelni kell. Hozzájárulhat hozzá, és javaslatokat tehet hozzá.
+            Alább egy szótárat találsz, tele olyan szavakkal amikre figyelni kell. Ehhez te is hozzájárulhatsz a saját javaslataiddal.
         - >
-            Ne feledje, hogy ez az <em>ötletek, javaslatok</em> szótára. Nem minden idézett formának van értelme minden kontextusban, és nem mindegyik <em>teljesen</em> nemileg semleges (de néhány nem bináris ember használja őket arra, hogy a nemi binárison kívül fejezzék ki magukat), és itt nem minden szó használható bármely nem bináris személyre – csak kérdezze meg, hogyan hívják szívesebben.
+            Ne feledd, ez a szótár <em>ötletek és javaslatok</em> gyűjteménye. Nem mindegyik kifejezés lesz értelmes vagy hasznos minden helyzetben, és nem mind <em>teljesen</em> gendersemleges (bár van, amit egyes nem bináris emberek használnak, hogy a hagyományos nemi bináris kereteken kívül fejezhessék ki magukat). Az itt szereplő szavak közül sem mind alkalmazható bármely nem bináris személyre – ha bizonytalan vagy, inkább kérdezd meg, hogyan szeretnék, hogy szólítsd őket.
 
     approved: 'jóváhagyott bejegyzések'
     pending: 'moderálásra vár'
     edit: 'Javasoljon változtatást'
     edited: 'Javasolt módosítása'
-    editing: 'Ön egy meglévő bejegyzést szerkeszt'
+    editing: 'Egy meglévő bejegyzést szerkesztesz'
     empty: 'Nem találhatók a feltételeknek megfelelő szavak.'
 
     submit:
         action: 'Beküldés'
         actionLong: 'Küldj be egy szót'
         thanks: 'Köszönöm a segítségedet!'
-        another: 'Küldjön be egy másikat'
-        moderation: 'A pályaműveket jóvá kell hagyni a közzététel előtt.'
+        another: 'Küldj be egy másikat'
+        moderation: 'A beküldött tartalom csak jóváhagyás után jelenik meg.'
 
     template:
         header: 'Használj sablont'
         root: 'szótő'
 
-    masculine: 'férfias'
-    masculineShort: 'maszk.'
-    feminine: 'nőies'
-    feminineShort: 'fem.'
+    masculine: 'férfi'
+    masculineShort: 'ffi.'
+    feminine: 'női'
+    feminineShort: 'női'
     neuter: 'semleges'
     neuterShort: 'sem.'
-    singular: 'egyedülálló'
-    singularShort: 'egysz.'
+    singular: 'egyes számú'
+    singularShort: 'e. sz.'
     plural: 'többes számú'
-    pluralShort: 'többsz.'
-    image: 'Kép'
+    pluralShort: 't. sz.'
+    image: 'kép'
 
 community:
     header: 'Közösség'
@@ -182,12 +170,12 @@ community:
 
 terminology:
     header: 'Terminológia'
-    headerLong: 'LGBTQ terminológiai szótár'
+    headerLong: 'LGBTQ kifejezések szótára'
     info:
         - >
-            Számos kifejezés és kifejezés az LMBTQ+ közösséghez kapcsolódik angol beszúrásaként használják <your language> szövegekbe. Szeretnénk bemutatni egy szószedet ezekről a kifejezésekről, leírni a jelentésüket, és javasolja a <your language> fordításaikat.
+            Számos, az LGBTQ+ közösséggel kapcsolatos kifejezés és szófordulat eredeti angol formájában jelenik meg magyar szövegekben. Szeretnénk bemutatni ezen kifejezések egy szószedetét, leírni a jelentésüket, és javaslatot tenni a magyar fordításukra.
         - >
-            Ne feledjél hogy a terminológia eredendően szubjektívek és rugalmasak. Ez a szótár egy közösségi erőfeszítés az LGBTQ kifejezések legszélesebb körben elfogadott definícióinak megtalálására, de nem szabad tekintélyként kezelni a témában. Az egyetlen tekintély valakinek az identitására, és arra, hogy milyen szavak írják le a legjobban… az amit ő kéri saját magának.
+            Ne feledd, hogy az identitásra utaló szavak természetüknél fogva szubjektívek és rugalmasak. Ez a szótár a közösség közös erőfeszítése annak érdekében, hogy megtaláljuk ezeknek az LGBTQ+ kifejezéseknek a lehető legszélesebb körben elfogadott meghatározásait, de nem szabad úgy tekinteni rá, mint a témában megkérdőjelezhetetlen tekintélyre. Az egyetlen valódi tekintély arra nézve, hogy valaki milyen identitással rendelkezik, és milyen szavak írják le őt a legjobban... maga az adott személy.
 
     term: 'Kifejezés '
     original: 'Etimológia'
