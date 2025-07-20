@@ -1,10 +1,10 @@
 import type { SyncExpectationResult } from '@vitest/expect';
 import { describe, expect, test } from 'vitest';
 
-import type { Config } from '~/locale/config.ts';
-import type { NounTemplatesData, PronounGroupData, PronounExamplesData, PronounData } from '~/locale/data.ts';
-import allLocales from '~/locale/locales.ts';
-import { loadSuml, loadTsv } from '~/server/loader.ts';
+import type { Config } from '~~/locale/config.ts';
+import type { NounTemplatesData, PronounGroupData, PronounExamplesData, PronounData } from '~~/locale/data.ts';
+import allLocales from '~~/locale/locales.ts';
+import { loadSuml, loadTsv } from '~~/server/loader.ts';
 import { normaliseKey } from '~~/shared/buildPronoun.ts';
 import { Example } from '~~/shared/language/examples.ts';
 import type { VariantsFromBaseConverter } from '~~/shared/language/grammarTables.ts';
@@ -190,7 +190,7 @@ describe.each(allLocales)('data files of $code', async ({ code }) => {
         describe('nouns/nounsData.suml', () => {
             if (nounsData.grammarTables) {
                 test('grammar tables have valid variant types', async () => {
-                    const grammarTableVariantsConverter = (await import(`~/locale/${code}/language/grammarTableVariantsConverter.ts`)).default as VariantsFromBaseConverter;
+                    const grammarTableVariantsConverter = (await import(`~~/locale/${code}/language/grammarTableVariantsConverter.ts`)).default as VariantsFromBaseConverter;
 
                     for (const grammarTable of nounsData.grammarTables!) {
                         for (const section of grammarTable.sections) {

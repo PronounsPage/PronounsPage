@@ -10,7 +10,7 @@
         "prepare-dev": "nuxi prepare && pnpm run-file locale/generate.ts",
         "dev": "nuxi dev",
         "build": "NODE_OPTIONS=\"--max-old-space-size=5120\" nuxi build",
-        "run-file": "JITI_ALIAS='{\"~\":\"#root\"}' node --import=jiti/register --env-file=.env",
+        "run-file": "JITI_ALIAS='{\"~~\":\"#root\"}' node --import=jiti/register --env-file=.env",
         "typecheck": "nuxi typecheck",
         "lint": "eslint . --fix",
         "test": "vitest"

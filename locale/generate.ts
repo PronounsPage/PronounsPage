@@ -2,9 +2,9 @@ import fs from 'fs/promises';
 
 import { createGenerator } from 'ts-json-schema-generator';
 
-import type { Config } from '~/locale/config.ts';
-import localeDescriptions from '~/locale/locales.ts';
-import { loadSuml } from '~/server/loader.ts';
+import type { Config } from '~~/locale/config.ts';
+import localeDescriptions from '~~/locale/locales.ts';
+import { loadSuml } from '~~/server/loader.ts';
 
 const __dirname = new URL('.', import.meta.url).pathname;
 

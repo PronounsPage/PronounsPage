@@ -2,7 +2,7 @@ import { getHeader } from 'h3';
 
 import isHighLoadTime from '../overload.js';
 
-import { getLocale } from '~/server/data.ts';
+import { getLocale } from '~~/server/data.ts';
 
 // eslint-disable-next-line @stylistic/max-len
 const USER_AGENT_BOTS = /bot|crawler|baiduspider|80legs|ia_archiver|voyager|curl|wget|yahoo! slurp|mediapartners-google|facebookexternalhit|twitterbot|whatsapp|php|python|mastodon/;

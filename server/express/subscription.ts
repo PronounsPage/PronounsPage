@@ -7,7 +7,7 @@ import { auditLog } from '../audit.ts';
 
 import { validateEmail } from './user.ts';
 
-import { getLocale } from '~/server/data.ts';
+import { getLocale } from '~~/server/data.ts';
 import { handleErrorAsync } from '~~/shared/helpers.ts';
 
 const router = Router();

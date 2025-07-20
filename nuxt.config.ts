@@ -146,7 +146,7 @@ export default defineNuxtConfig({
     serverHandlers: [
         {
             route: '/api/**',
-            handler: '~/server/index.ts',
+            handler: '~~/server/index.ts',
         },
     ],
     vite: {
@@ -241,7 +241,7 @@ export default defineNuxtConfig({
                     routes.push({
                         path: `/${encodeURIComponent(subroute)}`,
                         name: `nouns-${code}-${subroute}`,
-                        file: await resolvePath(`~/locale/${code}/nouns/${subroute}.vue`),
+                        file: await resolvePath(`~~/locale/${code}/nouns/${subroute}.vue`),
                     });
                 }
             }
@@ -253,7 +253,7 @@ export default defineNuxtConfig({
             nitroConfig.virtual['#virtual/calendar/events.ts'] = () => {
                 const imports = localeDescriptions.map((locale) => {
                     return `${locale.code}: async () =>
-                            (await import('~/locale/${locale.code}/calendar/events.ts')).default`;
+                            (await import('~~/locale/${locale.code}/calendar/events.ts')).default`;
                 });
                 return `export default {${imports.join(', ')}};`;
             };
@@ -261,11 +261,11 @@ export default defineNuxtConfig({
             nitroConfig.publicAssets ??= [];
             nitroConfig.publicAssets.push(...(await Promise.all(codes.map(async (code) => [{
                 baseURL: `/docs/${code}`,
-                dir: await resolvePath(`~/locale/${code}/docs`),
+                dir: await resolvePath(`~~/locale/${code}/docs`),
                 maxAge: 0,
             }, {
                 baseURL: `/img/${code}`,
-                dir: await resolvePath(`~/locale/${code}/img`),
+                dir: await resolvePath(`~~/locale/${code}/img`),
                 maxAge: 0,
             }]))).flat());
         },

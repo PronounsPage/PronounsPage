@@ -5,7 +5,7 @@ import NounsNav from './NounsNav.vue';
 import templates from './dukatywy.tsv';
 
 import useConfig from '~/composables/useConfig.ts';
-import type { NounTemplatesData } from '~/locale/data.ts';
+import type { NounTemplatesData } from '~~/locale/data.ts';
 import { Noun, SourceLibrary } from '~~/shared/classes.ts';
 import type { Source } from '~~/shared/classes.ts';
 import { neutralGenderNameInjectionKey } from '~~/shared/injectionKeys.ts';

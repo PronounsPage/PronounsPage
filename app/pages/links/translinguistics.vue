@@ -3,7 +3,7 @@ import { useNuxtApp } from 'nuxt/app';
 
 import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
-import type { AcademicReference } from '~/locale/config.ts';
+import type { AcademicReference } from '~~/locale/config.ts';
 
 definePageMeta({
     translatedPaths: (config) => {

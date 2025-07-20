@@ -1,4 +1,4 @@
-import internationalEvents from '~/locale/_/calendar/events.ts';
+import internationalEvents from '~~/locale/_/calendar/events.ts';
 import { Calendar } from '~~/shared/calendar/helpers.ts';
 import type { Event } from '~~/shared/calendar/helpers.ts';
 

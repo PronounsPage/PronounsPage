@@ -8,9 +8,9 @@ import SQL from 'sql-template-strings';
 import avatar from '../../avatar.ts';
 import { registerLocaleFont } from '../../localeFont.ts';
 
-import type { Config } from '~/locale/config.ts';
-import { getLocale, loadConfig, loadPronounLibrary, loadTranslator } from '~/server/data.ts';
-import type { Database } from '~/server/db.ts';
+import type { Config } from '~~/locale/config.ts';
+import { getLocale, loadConfig, loadPronounLibrary, loadTranslator } from '~~/server/data.ts';
+import type { Database } from '~~/server/db.ts';
 import { buildPronounUsage } from '~~/shared/buildPronoun.ts';
 import type { PronounLibrary, PronounUsage } from '~~/shared/classes.ts';
 import type { Translator } from '~~/shared/translator.ts';

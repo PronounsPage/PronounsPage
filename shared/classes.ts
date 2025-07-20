@@ -3,7 +3,7 @@ import type { Config, ConfigWithEnabled } from '../locale/config.ts';
 import { buildDict, buildList, escapeControlSymbols, removeSuffix } from './helpers.ts';
 import type { Translator } from './translator.ts';
 
-import type { NounTemplatesData } from '~/locale/data.ts';
+import type { NounTemplatesData } from '~~/locale/data.ts';
 import type { Example, ExampleValues } from '~~/shared/language/examples.ts';
 import { getBaseMorpheme, MorphemeValues } from '~~/shared/language/morphemes.ts';
 import type {

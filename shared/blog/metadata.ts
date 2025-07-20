@@ -1,4 +1,4 @@
-import type { Config } from '~/locale/config.ts';
+import type { Config } from '~~/locale/config.ts';
 
 export interface PostMetadata {
     title: string;

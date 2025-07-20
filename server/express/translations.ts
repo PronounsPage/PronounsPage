@@ -7,7 +7,7 @@ import { auditLog } from '../audit.ts';
 
 import { deduplicateEmailPreset } from './user.ts';
 
-import { getLocale, loadTranslator } from '~/server/data.ts';
+import { getLocale, loadTranslator } from '~~/server/data.ts';
 import { findAdmins, handleErrorAsync } from '~~/shared/helpers.ts';
 
 const router = Router();

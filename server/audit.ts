@@ -10,7 +10,7 @@ import { ulid } from 'ulid';
 import { env } from './env.ts';
 import type { UserRow } from './express/user.ts';
 
-import { rootDir } from '~/server/paths.ts';
+import { rootDir } from '~~/server/paths.ts';
 
 interface Payload {
     userId?: string;

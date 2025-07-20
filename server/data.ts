@@ -1,8 +1,8 @@
 import type { H3Event } from 'h3';
 
-import type { Config } from '~/locale/config.ts';
-import type { PronounData, PronounExamplesData } from '~/locale/data.ts';
-import { loadSuml, loadTsv } from '~/server/loader.ts';
+import type { Config } from '~~/locale/config.ts';
+import type { PronounData, PronounExamplesData } from '~~/locale/data.ts';
+import { loadSuml, loadTsv } from '~~/server/loader.ts';
 import { parsePronounGroups, parsePronouns } from '~~/shared/buildPronoun.ts';
 import { buildCalendar } from '~~/shared/calendar/calendar.ts';
 import type { Calendar } from '~~/shared/calendar/helpers.ts';

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Config } from '~/locale/config.ts';
+import type { Config } from '~~/locale/config.ts';
 import type { Noun, NounRaw } from '~~/shared/classes.ts';
 import { loadNounAbbreviations } from '~~/shared/data.ts';
 import { fromUnionEntries } from '~~/shared/helpers.ts';
