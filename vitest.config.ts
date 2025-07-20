@@ -4,7 +4,7 @@ export default defineVitestConfig({
     test: {
         exclude: ['new', 'node_modules'],
         coverage: {
-            include: ['plugins/**', 'server/**', 'src/**', 'store/**'],
+            include: ['app/**', 'server/**', 'src/**'],
             reporter: ['text', 'cobertura'],
         },
         environmentOptions: {
