@@ -50,6 +50,6 @@ const declensionByCase = computed(() => {
         <h5 class="h6">
             {{ symbolsByNumeri[numerus] }} <T>nouns.{{ numerus }}</T>
         </h5>
-        <NounsDeclension :word open :numerus />
+        <NounsDeclension :word :numerus />
     </div>
 </template>

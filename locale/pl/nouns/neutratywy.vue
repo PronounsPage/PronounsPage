@@ -349,7 +349,7 @@ const neuterAltDeclension: Record<string, NounDeclension[]> = {
                 <div class="d-flex flex-column flex-md-row">
                     <div v-for="numerus of numeri" :key="numerus" class="p-3">
                         <h5>{{ symbolsByNumeri[numerus] }} <T>nouns.{{ numerus }}</T></h5>
-                        <NounsDeclension :word="{ spelling: '', declension: neuterExtendedDeclension }" open :numerus />
+                        <NounsDeclension :word="{ spelling: '', declension: neuterExtendedDeclension }" :numerus />
                     </div>
                 </div>
             </div>
@@ -383,7 +383,7 @@ const neuterAltDeclension: Record<string, NounDeclension[]> = {
                         <tbody>
                             <tr v-for="(declensions, spelling) in neuterAltDeclension" :key="spelling">
                                 <td v-for="declension in declensions">
-                                    <NounsDeclension :word="{ spelling: removeSuffix(spelling, declension.singular!.m[0]), declension }" open condense />
+                                    <NounsDeclension :word="{ spelling: removeSuffix(spelling, declension.singular!.m[0]), declension }" condense />
                                 </td>
                             </tr>
                         </tbody>
