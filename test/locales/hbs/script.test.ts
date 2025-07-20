@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { hbsLatinToCyrillic } from '~/locale/hbs/script.ts';
+import { hbsLatinToCyrillic } from '~~/locale/hbs/script.ts';
 
 describe('naski script converter', () => {
     test.each([

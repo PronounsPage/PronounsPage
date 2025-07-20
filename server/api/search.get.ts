@@ -6,9 +6,9 @@ import MiniSearch from 'minisearch';
 import type { MatchInfo, SearchResult, AsPlainObject, Options } from 'minisearch';
 import type { RuntimeConfig } from 'nuxt/schema';
 
-import type { Config } from '~/locale/config.ts';
-import localeDescriptions from '~/locale/locales.ts';
-import { getPosts } from '~/server/blog.ts';
+import type { Config } from '~~/locale/config.ts';
+import localeDescriptions from '~~/locale/locales.ts';
+import { getPosts } from '~~/server/blog.ts';
 import {
     getLocale,
     loadCalendar,
@@ -16,12 +16,12 @@ import {
     loadNounsData,
     loadPronounLibrary,
     loadTranslator,
-} from '~/server/data.ts';
-import { getInclusiveEntries } from '~/server/inclusive.ts';
-import { buildNoun, getNounEntries } from '~/server/nouns.ts';
-import { rootDir } from '~/server/paths.ts';
-import { getSourcesEntries } from '~/server/sources.ts';
-import { getTermsEntries } from '~/server/terms.ts';
+} from '~~/server/data.ts';
+import { getInclusiveEntries } from '~~/server/inclusive.ts';
+import { buildNoun, getNounEntries } from '~~/server/nouns.ts';
+import { rootDir } from '~~/server/paths.ts';
+import { getSourcesEntries } from '~~/server/sources.ts';
+import { getTermsEntries } from '~~/server/terms.ts';
 import { shortForVariant } from '~~/shared/buildPronoun.ts';
 import { Day } from '~~/shared/calendar/helpers.ts';
 import { getUrlForLocale } from '~~/shared/domain.ts';

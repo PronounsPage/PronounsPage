@@ -13,7 +13,7 @@ import { auditLog } from '../audit.ts';
 import { s3, s3BucketParams } from '../cloudServices.ts';
 import { rootDir } from '../paths.ts';
 
-import { getLocale } from '~/server/data.ts';
+import { getLocale } from '~~/server/data.ts';
 import { handleErrorAsync } from '~~/shared/helpers.ts';
 
 const sizes = {

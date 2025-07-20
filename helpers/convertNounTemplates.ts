@@ -2,8 +2,8 @@ import fs from 'node:fs/promises';
 
 import Suml from 'suml';
 
-import locales from '~/locale/locales.ts';
-import { loadTsv } from '~/server/loader.ts';
+import locales from '~~/locale/locales.ts';
+import { loadTsv } from '~~/server/loader.ts';
 
 for (const locale of locales) {
     const path = `locale/${locale.code}/nouns/nounTemplates.tsv`;

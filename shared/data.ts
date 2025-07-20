@@ -2,9 +2,9 @@ import { parsePronouns, parsePronounGroups } from './buildPronoun.ts';
 import { PronounExample, NounTemplate, PronounLibrary, Person } from './classes.ts';
 import { buildList } from './helpers.ts';
 
-import type { Config } from '~/locale/config.ts';
-import type { PronounExamplesData } from '~/locale/data.ts';
-import type { Translations } from '~/locale/translations.ts';
+import type { Config } from '~~/locale/config.ts';
+import type { PronounExamplesData } from '~~/locale/data.ts';
+import type { Translations } from '~~/locale/translations.ts';
 import { buildCalendar } from '~~/shared/calendar/calendar.ts';
 import { getLocaleForUrl, getUrlForLocale } from '~~/shared/domain.ts';
 import { Example } from '~~/shared/language/examples.ts';
@@ -16,16 +16,16 @@ export const getLocale = () => {
 };
 
 export const loadConfig = async (locale?: string): Promise<Config> => {
-    return (await import(`~/locale/${locale ?? getLocale()}/config.suml`)).default;
+    return (await import(`~~/locale/${locale ?? getLocale()}/config.suml`)).default;
 };
 
 export const loadTranslations = async (locale?: string): Promise<Translations> => {
-    return (await import(`~/locale/${locale ?? getLocale()}/translations.suml`)).default;
+    return (await import(`~~/locale/${locale ?? getLocale()}/translations.suml`)).default;
 };
 
 export const loadGrammarTableVariantsConverter = async (locale?: string) => {
     try {
-        return (await import(`~/locale/${locale ?? getLocale()}/language/grammarTableVariantsConverter.ts`)).default as
+        return (await import(`~~/locale/${locale ?? getLocale()}/language/grammarTableVariantsConverter.ts`)).default as
             VariantsFromBaseConverter;
     } catch (error) {
         return {};
@@ -33,15 +33,15 @@ export const loadGrammarTableVariantsConverter = async (locale?: string) => {
 };
 
 export const loadPronouns = async (config: Config) => {
-    return parsePronouns(config, (await import(`~/locale/${getLocale()}/pronouns/pronouns.tsv`)).default);
+    return parsePronouns(config, (await import(`~~/locale/${getLocale()}/pronouns/pronouns.tsv`)).default);
 };
 
 export const loadPronounGroups = async () => {
-    return parsePronounGroups((await import(`~/locale/${getLocale()}/pronouns/pronounGroups.tsv`)).default);
+    return parsePronounGroups((await import(`~~/locale/${getLocale()}/pronouns/pronounGroups.tsv`)).default);
 };
 
 export const loadPronounExamples = async () => {
-    const examplesRaw = (await import(`~/locale/${getLocale()}/pronouns/examples.tsv`)).default as PronounExamplesData[];
+    const examplesRaw = (await import(`~~/locale/${getLocale()}/pronouns/examples.tsv`)).default as PronounExamplesData[];
     return buildList(function* () {
         for (const e of examplesRaw) {
             yield new PronounExample(
@@ -66,7 +66,7 @@ export const loadPronounLibrary = async (config: Config) => {
 
 export const loadNounsData = async (): Promise<NounsData> => {
     try {
-        return (await import(`~/locale/${getLocale()}/nouns/nounsData.suml`)).default;
+        return (await import(`~~/locale/${getLocale()}/nouns/nounsData.suml`)).default;
     } catch (error) {
         return {};
     }
@@ -74,7 +74,7 @@ export const loadNounsData = async (): Promise<NounsData> => {
 
 export const loadNounTemplates = async () => {
     try {
-        const nounTemplatesRaw = (await import(`~/locale/${getLocale()}/nouns/nounTemplates.tsv`)).default;
+        const nounTemplatesRaw = (await import(`~~/locale/${getLocale()}/nouns/nounTemplates.tsv`)).default;
         return buildList(function* () {
             for (const t of nounTemplatesRaw) {
                 yield NounTemplate.from(t);
@@ -87,7 +87,7 @@ export const loadNounTemplates = async () => {
 
 export const loadNounAbbreviations = async (): Promise<Record<string, string>> => {
     try {
-        const abbreviationsRaw = (await import(`~/locale/${getLocale()}/nouns/abbr.tsv`)).default;
+        const abbreviationsRaw = (await import(`~~/locale/${getLocale()}/nouns/abbr.tsv`)).default;
         return Object.fromEntries(abbreviationsRaw.map((abbreviationRaw: { abbreviation: string; meaning: string }) => {
             return [abbreviationRaw.abbreviation, abbreviationRaw.meaning];
         }));
@@ -97,7 +97,7 @@ export const loadNounAbbreviations = async (): Promise<Record<string, string>> =
 };
 
 export const loadPeople = async () => {
-    const peopleRaw = (await import(`~/locale/${getLocale()}/people/people.tsv`)).default;
+    const peopleRaw = (await import(`~~/locale/${getLocale()}/people/people.tsv`)).default;
     return buildList(function* () {
         for (const p of peopleRaw) {
             yield new Person(
@@ -112,7 +112,7 @@ export const loadPeople = async () => {
 
 export const loadNameCount = async () => {
     try {
-        return (await import(`~/locale/${getLocale()}/names/nameCount.ts`)).default;
+        return (await import(`~~/locale/${getLocale()}/names/nameCount.ts`)).default;
     } catch (error) {
         return {};
     }
@@ -123,7 +123,7 @@ export const loadCalendar = async () => {
     const baseUrl = getUrlForLocale(locale);
 
     try {
-        const localEvents = (await import(`~/locale/${locale}/calendar/events.ts`)).default;
+        const localEvents = (await import(`~~/locale/${locale}/calendar/events.ts`)).default;
         return buildCalendar(localEvents, baseUrl);
     } catch (error) {
         // quickfix: not sure why that would happen (events.ts always exists, with at least `export default []`),

@@ -3,8 +3,8 @@ import { useNuxtApp } from 'nuxt/app';
 
 import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
-import type { ZineRelease } from '~/locale/config.ts';
 import { useMainStore } from '~/store/index.ts';
+import type { ZineRelease } from '~~/locale/config.ts';
 
 definePageMeta({
     translatedPaths: (config) => translatedPathByConfigModule(config.links.zine),

@@ -1,8 +1,8 @@
 import SQL from 'sql-template-strings';
 
-import { getLocale, loadConfig } from '~/server/data.ts';
-import { linkOtherVersions } from '~/server/terms.ts';
-import type { TermRowWithAuthor } from '~/server/terms.ts';
+import { getLocale, loadConfig } from '~~/server/data.ts';
+import { linkOtherVersions } from '~~/server/terms.ts';
+import type { TermRowWithAuthor } from '~~/server/terms.ts';
 import { sortClearedLinkedText } from '~~/shared/helpers.ts';
 
 export default defineEventHandler(async (event) => {

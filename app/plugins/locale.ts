@@ -1,6 +1,6 @@
 import { DateTime, Settings } from 'luxon';
 
-import baseTranslations from '~/locale/_base/translations.suml';
+import baseTranslations from '~~/locale/_base/translations.suml';
 import buildLocaleList from '~~/shared/buildLocaleList.ts';
 import type { Pronoun } from '~~/shared/classes.ts';
 import { loadConfig, loadTranslations } from '~~/shared/data.ts';

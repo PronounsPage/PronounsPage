@@ -3,10 +3,10 @@ import fs from 'node:fs/promises';
 import { defineCachedFunction } from 'nitropack/runtime';
 import SQL from 'sql-template-strings';
 
-import type { Config } from '~/locale/config.ts';
-import type { Database } from '~/server/db.ts';
-import type { UserRow } from '~/server/express/user.ts';
-import { rootDir } from '~/server/paths.ts';
+import type { Config } from '~~/locale/config.ts';
+import type { Database } from '~~/server/db.ts';
+import type { UserRow } from '~~/server/express/user.ts';
+import { rootDir } from '~~/server/paths.ts';
 import { extractMetadata } from '~~/shared/blog/metadata.ts';
 import type { PostWithContent } from '~~/shared/blog/metadata.ts';
 

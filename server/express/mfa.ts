@@ -17,7 +17,7 @@ import {
 } from './user.ts';
 import type { UserRow } from './user.ts';
 
-import { getLocale, loadTranslator } from '~/server/data.ts';
+import { getLocale, loadTranslator } from '~~/server/data.ts';
 import { longtimeCookieSetting } from '~~/shared/cookieSettings.ts';
 import { handleErrorAsync } from '~~/shared/helpers.ts';
 

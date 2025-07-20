@@ -8,7 +8,7 @@ import { JSDOM } from 'jsdom';
 
 import mailer from './mailer.ts';
 
-import { loadTranslator } from '~/server/data.ts';
+import { loadTranslator } from '~~/server/data.ts';
 import { Day } from '~~/shared/calendar/helpers.ts';
 import type { MiastamaszerujaceEvent } from '~~/shared/calendar/helpers.ts';
 

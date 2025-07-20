@@ -1,6 +1,6 @@
-import { auditLog } from '~/server/audit.ts';
-import { getLocale, loadConfig } from '~/server/data.ts';
-import { approveNounEntry } from '~/server/nouns.ts';
+import { auditLog } from '~~/server/audit.ts';
+import { getLocale, loadConfig } from '~~/server/data.ts';
+import { approveNounEntry } from '~~/server/nouns.ts';
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
