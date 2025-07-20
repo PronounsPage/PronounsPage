@@ -171,9 +171,6 @@ importers:
       '@types/express-session':
         specifier: ^1.17.10
         version: 1.18.0
-      '@types/js-md5':
-        specifier: ^0.7.2
-        version: 0.7.2
       '@types/jsdom':
         specifier: ^21.1.7
         version: 21.1.7
@@ -2765,9 +2762,6 @@ packages:
 
   '@types/http-errors@2.0.4':
     resolution: {integrity: sha512-D0CFMMtydbJAegzOyHjtiKPLlvnm3iTZyZRSZoLq2mRhDdmLfIWOCYPfQJ4cu2erKghU++QvjcUjp/5h7hESpA==}
-
-  '@types/js-md5@0.7.2':
-    resolution: {integrity: sha512-IwcFIov1JbiEToo3DgrVEwkMUR1BVlVyLjk245AzGHyyOlyddDFIeSIZO+WlhTortOa4P1PdCS8cDrTl7RW1HA==}
 
   '@types/jsdom@21.1.7':
     resolution: {integrity: sha512-yOriVnggzrnQ3a9OKOCxaVuSug3w3/SbOj5i7VwXWZEyUNl3bLF9V3MfxGbZKuwqJOQyRfqXyROBB1CoZLFWzA==}
@@ -11792,8 +11786,6 @@ snapshots:
   '@types/har-format@1.2.16': {}
 
   '@types/http-errors@2.0.4': {}
-
-  '@types/js-md5@0.7.2': {}
 
   '@types/jsdom@21.1.7':
     dependencies:
