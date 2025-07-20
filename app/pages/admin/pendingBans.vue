@@ -3,7 +3,7 @@ import { useNuxtApp, useFetch } from 'nuxt/app';
 
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 import localeDescriptions from '~/locale/locales.ts';
-import { getUrlForLocale } from '~/src/domain.ts';
+import { getUrlForLocale } from '~~/shared/domain.ts';
 
 definePageMeta({
     path: '/admin/pending-bans',

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useMainStore } from '../store/index.ts';
+import { useMainStore } from '~/store/index.ts';
 
 const config = useConfig();
 

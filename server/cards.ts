@@ -12,7 +12,7 @@ import type { Database } from './db.ts';
 import isHighLoadTime from './overload.js';
 
 import jwt from '~/server/jwt.ts';
-import { getLocaleUrls } from '~/src/domain.ts';
+import { getLocaleUrls } from '~~/shared/domain.ts';
 
 const s3 = new S3(awsConfig);
 

@@ -1,7 +1,7 @@
 import type { Engine, LanguageCode, VoiceId } from '@aws-sdk/client-polly';
 
-import type { Category } from '~/src/classes.ts';
-import type { GrammarTablesDefinition } from '~/src/language/grammarTables.ts';
+import type { Category } from '~~/shared/classes.ts';
+import type { GrammarTablesDefinition } from '~~/shared/language/grammarTables.ts';
 
 export type Toggable<T> = ({ enabled: true } & T) | { enabled: false } & Partial<T>;
 

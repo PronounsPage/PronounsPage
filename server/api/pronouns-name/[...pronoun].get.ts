@@ -1,5 +1,5 @@
 import { getLocale, loadConfig, loadPronounLibrary, loadTranslator } from '~/server/data.ts';
-import { buildPronounUsage } from '~/src/buildPronoun.ts';
+import { buildPronounUsage } from '~~/shared/buildPronoun.ts';
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);

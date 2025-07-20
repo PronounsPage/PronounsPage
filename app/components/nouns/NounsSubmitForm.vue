@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import type { Config } from '~/locale/config.ts';
-import type { Noun, NounRaw } from '~/src/classes.ts';
-import { loadNounAbbreviations } from '~/src/data.ts';
-import { fromUnionEntries } from '~/src/helpers.ts';
-import { collapseNounWordsInjectionKey } from '~/src/injectionKeys.ts';
-import { filterIrregularWords, genders } from '~/src/nouns.ts';
-import type { NounClassInstance, Numerus, Gender, NounWord, NounWords } from '~/src/nouns.ts';
+import type { Noun, NounRaw } from '~~/shared/classes.ts';
+import { loadNounAbbreviations } from '~~/shared/data.ts';
+import { fromUnionEntries } from '~~/shared/helpers.ts';
+import { collapseNounWordsInjectionKey } from '~~/shared/injectionKeys.ts';
+import { filterIrregularWords, genders } from '~~/shared/nouns.ts';
+import type { NounClassInstance, Numerus, Gender, NounWord, NounWords } from '~~/shared/nouns.ts';
 
 interface NounFormValue extends Omit<NounRaw, 'id' | 'words'> {
     words: Record<Gender, Record<Numerus, NounWord[]>>;

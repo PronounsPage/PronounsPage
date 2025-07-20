@@ -13,7 +13,7 @@
 import { storeToRefs } from 'pinia';
 import { defineComponent } from 'vue';
 
-import { useMainStore } from '../store/index.ts';
+import { useMainStore } from '~/store/index.ts';
 
 export default defineComponent({
     setup() {

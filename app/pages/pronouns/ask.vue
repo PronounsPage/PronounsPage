@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { shortForVariant } from '~/src/buildPronoun.ts';
+import { shortForVariant } from '~~/shared/buildPronoun.ts';
 
 definePageMeta({
     translatedPaths: (config) => {

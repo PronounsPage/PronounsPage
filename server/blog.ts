@@ -7,8 +7,8 @@ import type { Config } from '~/locale/config.ts';
 import type { Database } from '~/server/db.ts';
 import type { UserRow } from '~/server/express/user.ts';
 import { rootDir } from '~/server/paths.ts';
-import { extractMetadata } from '~/src/blog/metadata.ts';
-import type { PostWithContent } from '~/src/blog/metadata.ts';
+import { extractMetadata } from '~~/shared/blog/metadata.ts';
+import type { PostWithContent } from '~~/shared/blog/metadata.ts';
 
 export const getPosts = defineCachedFunction(async (config: Config): Promise<PostWithContent[]> => {
     const dir = `${rootDir}/locale/${config.locale}/blog`;

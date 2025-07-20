@@ -129,7 +129,7 @@ defineExpose({
 </template>
 
 <style lang="scss">
-    @import "assets/variables";
+    @import "~/assets/variables";
 
     .marked {
         border-inline-start: 3px solid $primary;

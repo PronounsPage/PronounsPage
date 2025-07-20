@@ -7,7 +7,7 @@ import type { KeyLike, JWTPayload } from 'jose';
 
 import { rootDir } from './paths.ts';
 
-import { getUrlForLocale, getUrlsForAllLocales } from '~/src/domain.ts';
+import { getUrlForLocale, getUrlsForAllLocales } from '~~/shared/domain.ts';
 
 class Jwt {
     constructor(private privateKey: KeyLike, private publicKey: KeyLike) {}

@@ -5,11 +5,11 @@ import { buildList } from './helpers.ts';
 import type { Config } from '~/locale/config.ts';
 import type { PronounExamplesData } from '~/locale/data.ts';
 import type { Translations } from '~/locale/translations.ts';
-import { buildCalendar } from '~/src/calendar/calendar.ts';
-import { getLocaleForUrl, getUrlForLocale } from '~/src/domain.ts';
-import { Example } from '~/src/language/examples.ts';
-import type { VariantsFromBaseConverter } from '~/src/language/grammarTables.ts';
-import type { NounsData } from '~/src/nouns.ts';
+import { buildCalendar } from '~~/shared/calendar/calendar.ts';
+import { getLocaleForUrl, getUrlForLocale } from '~~/shared/domain.ts';
+import { Example } from '~~/shared/language/examples.ts';
+import type { VariantsFromBaseConverter } from '~~/shared/language/grammarTables.ts';
+import type { NounsData } from '~~/shared/nouns.ts';
 
 export const getLocale = () => {
     return getLocaleForUrl(useRequestURL()) ?? '_';

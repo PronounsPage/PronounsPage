@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Example, ExampleValues } from '~/src/language/examples.ts';
+import type { Example, ExampleValues } from '~~/shared/language/examples.ts';
 
 const props = defineProps<{
     example: Example;

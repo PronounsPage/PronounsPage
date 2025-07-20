@@ -43,9 +43,9 @@
 import { useFetch } from 'nuxt/app';
 import { defineComponent } from 'vue';
 
+import type { ContactAuthor } from '../../locale/config.ts';
 import useConfig from '../composables/useConfig.ts';
 import useSpelling from '../composables/useSpelling.ts';
-import type { ContactAuthor } from '../locale/config.ts';
 
 export default defineComponent({
     props: {

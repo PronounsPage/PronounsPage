@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import useConfig from '~/composables/useConfig.ts';
-import type { Day, Year } from '~/src/calendar/helpers.ts';
-import { socialLinks } from '~/src/contact.ts';
-import { getUrlForLocale } from '~/src/domain.ts';
-import { clearUrl, newDate } from '~/src/helpers.ts';
+import type { Day, Year } from '~~/shared/calendar/helpers.ts';
+import { socialLinks } from '~~/shared/contact.ts';
+import { getUrlForLocale } from '~~/shared/domain.ts';
+import { clearUrl, newDate } from '~~/shared/helpers.ts';
 
 const props = defineProps<{
     day?: Day;

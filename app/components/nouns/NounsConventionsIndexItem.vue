@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { loadNounsData } from '~/src/data.ts';
-import { resolveFirstDeclension } from '~/src/nouns.ts';
-import type { NounConvention, NounWord } from '~/src/nouns.ts';
+import { loadNounsData } from '~~/shared/data.ts';
+import { resolveFirstDeclension } from '~~/shared/nouns.ts';
+import type { NounConvention, NounWord } from '~~/shared/nouns.ts';
 
 const props = defineProps<{
     nounConvention: WithKey<NounConvention>;

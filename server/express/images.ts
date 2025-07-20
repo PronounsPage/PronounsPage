@@ -10,12 +10,12 @@ import sharp from 'sharp';
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
-import { handleErrorAsync } from '../../src/helpers.ts';
 import { auditLog } from '../audit.ts';
 import { awsConfig, awsParams } from '../aws.ts';
 import { rootDir } from '../paths.ts';
 
 import { getLocale } from '~/server/data.ts';
+import { handleErrorAsync } from '~~/shared/helpers.ts';
 
 const sizes = {
     big: [1200, false],

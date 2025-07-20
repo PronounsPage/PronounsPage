@@ -2,8 +2,6 @@ import { Router } from 'express';
 import { getH3Event } from 'h3-express';
 import speakeasy from 'speakeasy';
 
-import { longtimeCookieSetting } from '../../src/cookieSettings.ts';
-import { handleErrorAsync } from '../../src/helpers.ts';
 import { auditLog } from '../audit.ts';
 import type { Database } from '../db.ts';
 import { env } from '../env.ts';
@@ -20,6 +18,8 @@ import {
 import type { UserRow } from './user.ts';
 
 import { getLocale, loadTranslator } from '~/server/data.ts';
+import { longtimeCookieSetting } from '~~/shared/cookieSettings.ts';
+import { handleErrorAsync } from '~~/shared/helpers.ts';
 
 export type UserMfa<T> = T & {
     mfa: boolean;

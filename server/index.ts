@@ -7,10 +7,6 @@ import grant from 'grant';
 import { useBase } from 'h3';
 import { defineExpressHandler, getH3Event } from 'h3-express';
 
-import buildLocaleList from '../src/buildLocaleList.ts';
-import { longtimeCookieSetting } from '../src/cookieSettings.ts';
-import formatError from '../src/error.ts';
-
 import './dotenv.ts';
 
 import dbConnection from './db.ts';
@@ -32,6 +28,9 @@ import { config } from './social.ts';
 
 import { closeAuditLogConnection } from '~/server/audit.ts';
 import { getLocale } from '~/server/data.ts';
+import buildLocaleList from '~~/shared/buildLocaleList.ts';
+import { longtimeCookieSetting } from '~~/shared/cookieSettings.ts';
+import formatError from '~~/shared/error.ts';
 
 class StorageStore extends session.Store {
     get(sid: string, callback: (err: unknown, session?: (session.SessionData | null)) => void): void {

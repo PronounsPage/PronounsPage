@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computedAsync } from '@vueuse/core';
 
-import { fallbackAvatar, gravatar } from '~/src/helpers.ts';
-import type { User } from '~/src/user.ts';
+import { fallbackAvatar, gravatar } from '~~/shared/helpers.ts';
+import type { User } from '~~/shared/user.ts';
 
 interface AvatarUser extends Pick<User, 'username' | 'emailHash'> {
     email?: User['email'];

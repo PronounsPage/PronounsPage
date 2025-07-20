@@ -7,8 +7,8 @@ import type { UserRow } from './express/user.ts';
 import mailer from './mailer.ts';
 
 import { loadTranslator } from '~/server/data.ts';
-import { newDate, isGrantedForUser, isPermissionArea } from '~/src/helpers.ts';
-import type { PermissionArea } from '~/src/helpers.ts';
+import { newDate, isGrantedForUser, isPermissionArea } from '~~/shared/helpers.ts';
+import type { PermissionArea } from '~~/shared/helpers.ts';
 
 const shouldNotify = (frequency: number) => {
     if (frequency === 0) {

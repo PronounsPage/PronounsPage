@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { loadNounsData } from '~/src/data.ts';
-import type { NounClassInstance } from '~/src/nouns.ts';
+import { loadNounsData } from '~~/shared/data.ts';
+import type { NounClassInstance } from '~~/shared/nouns.ts';
 
 const modelValue = defineModel<NounClassInstance | null>({ required: true });
 

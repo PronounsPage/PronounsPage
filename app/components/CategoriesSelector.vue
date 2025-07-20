@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Category } from '~/src/classes.ts';
+import type { Category } from '~~/shared/classes.ts';
 
 const modelValue = defineModel<string[]>({ required: true });
 

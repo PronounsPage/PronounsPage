@@ -3,11 +3,11 @@ import { useAsyncData, useNuxtApp } from 'nuxt/app';
 import { computed } from 'vue';
 
 import useSimpleHead from '~/composables/useSimpleHead.ts';
-import parseMarkdown from '~/src/parseMarkdown.ts';
+import parseMarkdown from '~~/shared/parseMarkdown.ts';
 
 const { $translator: translator } = useNuxtApp();
 const { data: license } = useAsyncData(async () => {
-    const markdown = (await import('../LICENSE.md')).default;
+    const markdown = (await import('../../LICENSE.md')).default;
     return parseMarkdown(markdown, translator);
 });
 const title = computed(() => license.value?.title ?? null);

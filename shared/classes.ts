@@ -4,8 +4,8 @@ import { buildDict, buildList, escapeControlSymbols, removeSuffix } from './help
 import type { Translator } from './translator.ts';
 
 import type { NounTemplatesData } from '~/locale/data.ts';
-import type { Example, ExampleValues } from '~/src/language/examples.ts';
-import { getBaseMorpheme, MorphemeValues } from '~/src/language/morphemes.ts';
+import type { Example, ExampleValues } from '~~/shared/language/examples.ts';
+import { getBaseMorpheme, MorphemeValues } from '~~/shared/language/morphemes.ts';
 import type {
     NounWords,
     NounWordsRaw,
@@ -15,7 +15,7 @@ import type {
     NounConvention,
     Gender,
     Numerus,
-} from '~/src/nouns.ts';
+} from '~~/shared/nouns.ts';
 
 export class PronounExample {
     singular: Example;

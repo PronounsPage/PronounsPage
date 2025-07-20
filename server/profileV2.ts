@@ -1,4 +1,4 @@
-import type { Profile, ProfileV1, ValueOpinion, NameOpinion, CustomFlag } from '../src/profile.ts';
+import type { Profile, ProfileV1, ValueOpinion, NameOpinion, CustomFlag } from '~~/shared/profile.ts';
 
 const opinions: Record<string, number> = {
     yes: 1,

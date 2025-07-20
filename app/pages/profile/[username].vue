@@ -5,16 +5,16 @@ import useConfig from '~/composables/useConfig.ts';
 import useMainPronoun from '~/composables/useMainPronoun.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 import type { LocaleDescription } from '~/locale/locales.ts';
-import type { TermsEntryRaw } from '~/src/classes.ts';
-import { longtimeCookieSetting } from '~/src/cookieSettings.ts';
-import { loadPronounLibrary } from '~/src/data.ts';
-import { getUrlForLocale } from '~/src/domain.ts';
-import { buildFlags } from '~/src/flags.ts';
-import { sleep } from '~/src/helpers.ts';
-import opinions from '~/src/opinions.ts';
-import { applyProfileVisibilityRules } from '~/src/profile.ts';
-import type { UserWithProfiles, Profile } from '~/src/profile.ts';
-import type { Authenticator } from '~/src/user.ts';
+import type { TermsEntryRaw } from '~~/shared/classes.ts';
+import { longtimeCookieSetting } from '~~/shared/cookieSettings.ts';
+import { loadPronounLibrary } from '~~/shared/data.ts';
+import { getUrlForLocale } from '~~/shared/domain.ts';
+import { buildFlags } from '~~/shared/flags.ts';
+import { sleep } from '~~/shared/helpers.ts';
+import opinions from '~~/shared/opinions.ts';
+import { applyProfileVisibilityRules } from '~~/shared/profile.ts';
+import type { UserWithProfiles, Profile } from '~~/shared/profile.ts';
+import type { Authenticator } from '~~/shared/user.ts';
 
 definePageMeta({
     translatedPaths: (config) => {

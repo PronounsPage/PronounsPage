@@ -4,8 +4,8 @@ import { DateTime } from 'luxon';
 import useConfig from '~/composables/useConfig.ts';
 import useDialogue from '~/composables/useDialogue.ts';
 import type { CensusNumberQuestion, CensusOptionsQuestion, CensusTextQuestion } from '~/locale/config.ts';
-import { buildDict, shuffle } from '~/src/helpers.ts';
 import { useMainStore } from '~/store/index.ts';
+import { buildDict, shuffle } from '~~/shared/helpers.ts';
 
 definePageMeta({
     translatedPaths: (config) => translatedPathByConfigModule(config.census),
