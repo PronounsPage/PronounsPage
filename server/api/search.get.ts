@@ -18,7 +18,7 @@ import {
     loadTranslator,
 } from '~/server/data.ts';
 import { getInclusiveEntries } from '~/server/inclusive.ts';
-import { buildNoun, displayWord, getNounEntries } from '~/server/nouns.ts';
+import { buildNoun, getNounEntries } from '~/server/nouns.ts';
 import { rootDir } from '~/server/paths.ts';
 import { getSourcesEntries } from '~/server/sources.ts';
 import { getTermsEntries } from '~/server/terms.ts';
@@ -27,6 +27,7 @@ import { Day } from '~/src/calendar/helpers.ts';
 import { getUrlForLocale } from '~/src/domain.ts';
 import forbidden from '~/src/forbidden.ts';
 import { clearLinkedText, buildImageUrl } from '~/src/helpers.ts';
+import { resolveFirstDeclension } from '~/src/nouns.ts';
 import type { Numerus } from '~/src/nouns.ts';
 import parseMarkdown from '~/src/parseMarkdown.ts';
 import { normaliseQuery, validateQuery } from '~/src/search.ts';
@@ -638,7 +639,9 @@ const kinds: SearchKind[] = [
                         .map((wordsByNumerus) => {
                             return Object.entries(wordsByNumerus)
                                 .flatMap(([numerus, words]) => {
-                                    return words.map((word) => displayWord(word, numerus as Numerus, nounsData));
+                                    return words.map((word) => {
+                                        return resolveFirstDeclension(word, numerus as Numerus, nounsData);
+                                    });
                                 })
                                 .join(', ');
                         })

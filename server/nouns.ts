@@ -10,7 +10,7 @@ import { loadWords, Noun } from '~/src/classes.ts';
 import type { NounRaw } from '~/src/classes.ts';
 import { clearKey } from '~/src/helpers.ts';
 import { addWordsFromClassInstance } from '~/src/nouns.ts';
-import type { Numerus, NounWord, NounsData } from '~/src/nouns.ts';
+import type { NounsData } from '~/src/nouns.ts';
 import type { User } from '~/src/user.ts';
 
 export interface NounRow {
@@ -57,17 +57,6 @@ const parseNounRowWithAuthor = (nounRow: NounRowWithAuthor, isGranted: IsGranted
         noun.author = nounRow.author;
     }
     return noun;
-};
-
-export const displayWord = (word: NounWord, numerus: Numerus, nounsData: NounsData): string => {
-    if (!nounsData.declensions || !nounsData.cases) {
-        return word.spelling;
-    }
-
-    const declension = typeof word.declension === 'string' ? nounsData.declensions[word.declension] : word.declension;
-    const firstCaseAbbreviation = Object.keys(nounsData.cases)[0];
-    const endings = declension?.[numerus]?.[firstCaseAbbreviation];
-    return `${word.spelling}${endings?.[0] ?? ''}`;
 };
 
 export const addVersions = async (
