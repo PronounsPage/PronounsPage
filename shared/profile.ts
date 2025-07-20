@@ -2,7 +2,7 @@ import type { CustomEvent } from './calendar/helpers.ts';
 import type { Opinion } from './opinions.ts';
 import type { User } from './user.ts';
 
-import type { UserRow } from '~/server/express/user.ts';
+import type { UserRow } from '~~/server/express/user.ts';
 
 export interface UserWithProfiles extends Pick<UserRow, 'id' | 'username' | 'email' | 'avatarSource' | 'bannedReason' | 'bannedTerms' | 'bannedBy'> {
     team: UserRow['roles'];

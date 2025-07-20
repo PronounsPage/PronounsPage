@@ -1,10 +1,10 @@
 import { createCanvas, loadImage, registerFont } from 'canvas';
 import SQL from 'sql-template-strings';
 
-import { getLocale, loadConfig, loadNounsData, loadTranslator } from '~/server/data.ts';
-import { registerLocaleFont } from '~/server/localeFont.ts';
-import { buildNoun, parseNounRow } from '~/server/nouns.ts';
-import type { NounRow } from '~/server/nouns.ts';
+import { getLocale, loadConfig, loadNounsData, loadTranslator } from '~~/server/data.ts';
+import { registerLocaleFont } from '~~/server/localeFont.ts';
+import { buildNoun, parseNounRow } from '~~/server/nouns.ts';
+import type { NounRow } from '~~/server/nouns.ts';
 import {
     availableGenders,
     availableNumeri,

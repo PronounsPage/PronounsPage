@@ -2,10 +2,10 @@ import fs from 'node:fs/promises';
 
 import { DictNode, parse } from '~/helpers/merge/sumlAst.ts';
 import type { Node } from '~/helpers/merge/sumlAst.ts';
-import type { Config } from '~/locale/config.ts';
-import type { Translations } from '~/locale/translations.ts';
-import { loadSuml } from '~/server/loader.ts';
-import { rootDir } from '~/server/paths.ts';
+import type { Config } from '~~/locale/config.ts';
+import type { Translations } from '~~/locale/translations.ts';
+import { loadSuml } from '~~/server/loader.ts';
+import { rootDir } from '~~/server/paths.ts';
 import { deepListKeys } from '~~/shared/helpers.ts';
 import { listMissingTranslations } from '~~/shared/missingTranslations.ts';
 

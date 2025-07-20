@@ -26,8 +26,8 @@ import translationsRoute from './express/translations.ts';
 import userRoute from './express/user.ts';
 import { config } from './social.ts';
 
-import { closeAuditLogConnection } from '~/server/audit.ts';
-import { getLocale } from '~/server/data.ts';
+import { closeAuditLogConnection } from '~~/server/audit.ts';
+import { getLocale } from '~~/server/data.ts';
 import buildLocaleList from '~~/shared/buildLocaleList.ts';
 import { longtimeCookieSetting } from '~~/shared/cookieSettings.ts';
 import formatError from '~~/shared/error.ts';

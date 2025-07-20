@@ -1,4 +1,4 @@
-import { fetchStats } from '~/server/admin.ts';
+import { fetchStats } from '~~/server/admin.ts';
 
 export default defineEventHandler(async (event) => {
     const { isGranted } = await useAuthentication(event);

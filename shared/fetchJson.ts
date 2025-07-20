@@ -5,7 +5,7 @@ export const fetchJson = async (locale: string, filename: string, key: string) =
     if (!match) {
         throw new Error(`unknown json ${filename}`);
     }
-    let c = (await import(`~/locale/${locale}/docs/${match[1]}/${match[2]}/${match[3]}.json`)).default;
+    let c = (await import(`~~/locale/${locale}/docs/${match[1]}/${match[2]}/${match[3]}.json`)).default;
     // terrible conventions, i know… i'm so tired…
     let explicitSign = false;
     let absolute = false;

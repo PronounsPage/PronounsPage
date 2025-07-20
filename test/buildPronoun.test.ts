@@ -1,12 +1,12 @@
 import { beforeEach, describe, expect, test } from 'vitest';
 
-import type { NullPronounsConfig } from '~/locale/config.ts';
-import type { Translations } from '~/locale/translations.ts';
-import { configWithPronouns } from '~/test/fixtures/config.ts';
-import pronounsFactory, { generated as generatedPronouns } from '~/test/fixtures/pronouns.ts';
+import type { NullPronounsConfig } from '~~/locale/config.ts';
+import type { Translations } from '~~/locale/translations.ts';
 import { buildPronoun, buildPronounUsage } from '~~/shared/buildPronoun.ts';
 import { PronounGroup, Pronoun, PronounLibrary } from '~~/shared/classes.ts';
 import { Translator } from '~~/shared/translator.ts';
+import { configWithPronouns } from '~~/test/fixtures/config.ts';
+import pronounsFactory, { generated as generatedPronouns } from '~~/test/fixtures/pronouns.ts';
 
 const translations: Translations = {};
 

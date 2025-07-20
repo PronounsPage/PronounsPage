@@ -1,5 +1,5 @@
-import { getLocale, loadConfig } from '~/server/data.ts';
-import { getNounEntries } from '~/server/nouns.ts';
+import { getLocale, loadConfig } from '~~/server/data.ts';
+import { getNounEntries } from '~~/server/nouns.ts';
 import type { NounWord } from '~~/shared/nouns.ts';
 
 export default defineEventHandler(async (event) => {

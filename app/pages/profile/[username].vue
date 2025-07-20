@@ -4,7 +4,7 @@ import { useNuxtApp, useFetch } from 'nuxt/app';
 import useConfig from '~/composables/useConfig.ts';
 import useMainPronoun from '~/composables/useMainPronoun.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
-import type { LocaleDescription } from '~/locale/locales.ts';
+import type { LocaleDescription } from '~~/locale/locales.ts';
 import type { TermsEntryRaw } from '~~/shared/classes.ts';
 import { longtimeCookieSetting } from '~~/shared/cookieSettings.ts';
 import { loadPronounLibrary } from '~~/shared/data.ts';

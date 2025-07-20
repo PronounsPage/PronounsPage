@@ -25,7 +25,7 @@ import type { SocialProfilePayload } from '../social.ts';
 
 import { addMfaInfo } from './mfa.ts';
 
-import { getLocale, loadConfig, loadTranslator } from '~/server/data.ts';
+import { getLocale, loadConfig, loadTranslator } from '~~/server/data.ts';
 import buildLocaleList from '~~/shared/buildLocaleList.ts';
 import { longtimeCookieSetting } from '~~/shared/cookieSettings.ts';
 import { getUrlForLocale } from '~~/shared/domain.ts';

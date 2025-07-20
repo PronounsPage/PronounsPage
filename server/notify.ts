@@ -6,7 +6,7 @@ import dbConnection from './db.ts';
 import type { UserRow } from './express/user.ts';
 import mailer from './mailer.ts';
 
-import { loadTranslator } from '~/server/data.ts';
+import { loadTranslator } from '~~/server/data.ts';
 import { newDate, isGrantedForUser, isPermissionArea } from '~~/shared/helpers.ts';
 import type { PermissionArea } from '~~/shared/helpers.ts';
 

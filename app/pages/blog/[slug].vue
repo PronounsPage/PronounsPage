@@ -49,7 +49,7 @@ useSimpleHead({
 const post = useTemplateRef<HTMLDivElement>('post');
 
 try {
-    const markdown = (await import(`~/locale/${config.locale}/blog/${slug}.md`)).default;
+    const markdown = (await import(`~~/locale/${config.locale}/blog/${slug}.md`)).default;
     blogEntry.value = await parseMarkdown(markdown, translator);
 } catch (error) {
     // import failed

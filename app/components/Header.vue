@@ -38,7 +38,7 @@ const today = newDate();
 
 const { user } = storeToRefs(useMainStore());
 const links = computed((): HeaderLink[] => {
-    // remember to modify ~/server/api/search.get.ts, page kind too
+    // remember to modify ~~/server/api/search.get.ts, page kind too
     const links: HeaderLink[] = [];
 
     links.push({

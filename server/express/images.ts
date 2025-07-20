@@ -14,7 +14,7 @@ import { auditLog } from '../audit.ts';
 import { awsConfig, awsParams } from '../aws.ts';
 import { rootDir } from '../paths.ts';
 
-import { getLocale } from '~/server/data.ts';
+import { getLocale } from '~~/server/data.ts';
 import { handleErrorAsync } from '~~/shared/helpers.ts';
 
 const sizes = {

@@ -1,5 +1,5 @@
-import { getPosts } from '~/server/blog.ts';
-import { getLocale, loadConfig } from '~/server/data.ts';
+import { getPosts } from '~~/server/blog.ts';
+import { getLocale, loadConfig } from '~~/server/data.ts';
 import type { Post } from '~~/shared/blog/metadata.ts';
 
 export default defineEventHandler(async (event) => {

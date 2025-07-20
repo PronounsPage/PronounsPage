@@ -12,8 +12,8 @@ import mailer from '../server/mailer.ts';
 import { newDate } from './helpers.ts';
 import { listMissingTranslations } from './missingTranslations.ts';
 
-import { loadTranslator } from '~/server/data.ts';
-import { loadSuml } from '~/server/loader.ts';
+import { loadTranslator } from '~~/server/data.ts';
+import { loadSuml } from '~~/server/loader.ts';
 
 const formatDate = (d: Date): string => {
     return `${

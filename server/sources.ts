@@ -1,7 +1,7 @@
 /* eslint-disable camelcase */
 import SQL from 'sql-template-strings';
 
-import type { Database } from '~/server/db.ts';
+import type { Database } from '~~/server/db.ts';
 import type { SourceType } from '~~/shared/classes.ts';
 import { clearKey } from '~~/shared/helpers.ts';
 

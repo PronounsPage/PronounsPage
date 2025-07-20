@@ -1,5 +1,5 @@
-import { getLocale, loadConfig, loadNounsData } from '~/server/data.ts';
-import { buildNoun, getNounEntries } from '~/server/nouns.ts';
+import { getLocale, loadConfig, loadNounsData } from '~~/server/data.ts';
+import { buildNoun, getNounEntries } from '~~/server/nouns.ts';
 import type { Noun } from '~~/shared/classes.ts';
 import { genders, numeri, resolveFirstDeclension } from '~~/shared/nouns.ts';
 import type { NounsData } from '~~/shared/nouns.ts';

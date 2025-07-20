@@ -3,7 +3,7 @@ export default (module: string, componentName: string) => {
 
     return defineAsyncComponent(async () => {
         try {
-            return await import(`~/locale/${config.locale}/${module}/${componentName}.vue`);
+            return await import(`~~/locale/${config.locale}/${module}/${componentName}.vue`);
         } catch (error) {
             return () => {};
         }

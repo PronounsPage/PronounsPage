@@ -1,11 +1,11 @@
 import SQL from 'sql-template-strings';
 
-import locales from '~/locale/locales.ts';
-import avatar from '~/server/avatar.ts';
-import { getLocale } from '~/server/data.ts';
-import type { Database } from '~/server/db.ts';
-import type { ProfileRow } from '~/server/express/profile.ts';
-import type { AuthenticatorRow, UserRow } from '~/server/express/user.ts';
+import locales from '~~/locale/locales.ts';
+import avatar from '~~/server/avatar.ts';
+import { getLocale } from '~~/server/data.ts';
+import type { Database } from '~~/server/db.ts';
+import type { ProfileRow } from '~~/server/express/profile.ts';
+import type { AuthenticatorRow, UserRow } from '~~/server/express/user.ts';
 import { now } from '~~/shared/helpers.ts';
 import type { Admin } from '~~/shared/user.ts';
 
