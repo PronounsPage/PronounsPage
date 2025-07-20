@@ -7,18 +7,6 @@ import { getH3Event } from 'h3-express';
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
-import buildLocaleList from '../../src/buildLocaleList.ts';
-import { longtimeCookieSetting } from '../../src/cookieSettings.ts';
-import {
-    buildDict,
-    makeId,
-    now,
-    handleErrorAsync,
-    obfuscateEmail,
-    newDate,
-} from '../../src/helpers.ts';
-import type { Authenticator, User } from '../../src/user.ts';
-import { usernameRegex, usernameUnsafeRegex } from '../../src/username.ts';
 import { auditLog } from '../audit.ts';
 import avatar from '../avatar.ts';
 import { lookupBanArchive } from '../ban.ts';
@@ -38,8 +26,20 @@ import type { SocialProfilePayload } from '../social.ts';
 import { addMfaInfo } from './mfa.ts';
 
 import { getLocale, loadConfig, loadTranslator } from '~/server/data.ts';
-import { getUrlForLocale } from '~/src/domain.ts';
-import type { Translator } from '~/src/translator.ts';
+import buildLocaleList from '~~/shared/buildLocaleList.ts';
+import { longtimeCookieSetting } from '~~/shared/cookieSettings.ts';
+import { getUrlForLocale } from '~~/shared/domain.ts';
+import {
+    buildDict,
+    makeId,
+    now,
+    handleErrorAsync,
+    obfuscateEmail,
+    newDate,
+} from '~~/shared/helpers.ts';
+import type { Translator } from '~~/shared/translator.ts';
+import type { Authenticator, User } from '~~/shared/user.ts';
+import { usernameRegex, usernameUnsafeRegex } from '~~/shared/username.ts';
 
 export interface UserRow {
     id: string;

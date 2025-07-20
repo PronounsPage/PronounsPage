@@ -81,7 +81,7 @@ onMounted(() => {
 </template>
 
 <style lang="scss" scoped>
-    @import "assets/variables";
+    @import "~/assets/variables";
 
     details {
         summary {

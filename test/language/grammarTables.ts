@@ -1,13 +1,13 @@
 import { expect } from 'vitest';
 
-import type { ExampleValues } from '~/src/language/examples.ts';
-import { expandVariantsForSection } from '~/src/language/grammarTables.ts';
+import type { ExampleValues } from '~~/shared/language/examples.ts';
+import { expandVariantsForSection } from '~~/shared/language/grammarTables.ts';
 import type {
     CellPart,
     GrammarTableDefinition,
     GrammarTablesDefinition, VariantsFromBaseConverter,
-} from '~/src/language/grammarTables.ts';
-import { MorphemeValues } from '~/src/language/morphemes.ts';
+} from '~~/shared/language/grammarTables.ts';
+import { MorphemeValues } from '~~/shared/language/morphemes.ts';
 
 const getGrammarTableDefinitions = (grammarTablesDefinition: GrammarTablesDefinition): GrammarTableDefinition[] => {
     let grammarTableDefinitions: (GrammarTableDefinition | string)[];

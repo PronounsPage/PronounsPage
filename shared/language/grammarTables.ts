@@ -1,7 +1,7 @@
-import type { ExampleValues } from '~/src/language/examples.ts';
-import { toMorphemeValue } from '~/src/language/morphemes.ts';
-import type { MorphemeValue } from '~/src/language/morphemes.ts';
-import type { Numerus } from '~/src/nouns.ts';
+import type { ExampleValues } from '~~/shared/language/examples.ts';
+import { toMorphemeValue } from '~~/shared/language/morphemes.ts';
+import type { MorphemeValue } from '~~/shared/language/morphemes.ts';
+import type { Numerus } from '~~/shared/nouns.ts';
 
 export type GrammarTablesDefinition = (GrammarTableDefinition | string)[]
     | { simple: (GrammarTableDefinition | string)[]; comprehensive: (GrammarTableDefinition | string)[] };

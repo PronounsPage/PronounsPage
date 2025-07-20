@@ -6,8 +6,8 @@ import type { Config } from '~/locale/config.ts';
 import type { Translations } from '~/locale/translations.ts';
 import { loadSuml } from '~/server/loader.ts';
 import { rootDir } from '~/server/paths.ts';
-import { deepListKeys } from '~/src/helpers.ts';
-import { listMissingTranslations } from '~/src/missingTranslations.ts';
+import { deepListKeys } from '~~/shared/helpers.ts';
+import { listMissingTranslations } from '~~/shared/missingTranslations.ts';
 
 export const loadDocument = async (name: string) => {
     return parse(await fs.readFile(`${rootDir}/${name}`, 'utf-8'));

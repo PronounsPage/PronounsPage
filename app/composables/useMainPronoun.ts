@@ -1,14 +1,13 @@
 import { computed } from 'vue';
 
-import { buildPronoun, buildPronounUsage } from '../src/buildPronoun.ts';
-import type { Pronoun, PronounLibrary, PronounUsage } from '../src/classes.ts';
-import opinions from '../src/opinions.ts';
-import type { Profile } from '../src/profile.ts';
-import type { Translator } from '../src/translator';
-
 import useConfig from './useConfig.ts';
 
-import { getUrlForLocale } from '~/src/domain.ts';
+import { buildPronoun, buildPronounUsage } from '~~/shared/buildPronoun.ts';
+import type { Pronoun, PronounLibrary, PronounUsage } from '~~/shared/classes.ts';
+import { getUrlForLocale } from '~~/shared/domain.ts';
+import opinions from '~~/shared/opinions.ts';
+import type { Profile } from '~~/shared/profile.ts';
+import type { Translator } from '~~/shared/translator';
 
 export interface PronounOpinion extends PronounUsage {
     link: string;

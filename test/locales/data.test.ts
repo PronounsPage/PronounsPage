@@ -5,11 +5,11 @@ import type { Config } from '~/locale/config.ts';
 import type { NounTemplatesData, PronounGroupData, PronounExamplesData, PronounData } from '~/locale/data.ts';
 import allLocales from '~/locale/locales.ts';
 import { loadSuml, loadTsv } from '~/server/loader.ts';
-import { normaliseKey } from '~/src/buildPronoun.ts';
-import { Example } from '~/src/language/examples.ts';
-import type { VariantsFromBaseConverter } from '~/src/language/grammarTables.ts';
-import { availableGenders, gendersWithNumerus, numeri } from '~/src/nouns.ts';
-import type { NounsData } from '~/src/nouns.ts';
+import { normaliseKey } from '~~/shared/buildPronoun.ts';
+import { Example } from '~~/shared/language/examples.ts';
+import type { VariantsFromBaseConverter } from '~~/shared/language/grammarTables.ts';
+import { availableGenders, gendersWithNumerus, numeri } from '~~/shared/nouns.ts';
+import type { NounsData } from '~~/shared/nouns.ts';
 
 function toHaveValidMorphemes(actual: string, morphemes: string[]): SyncExpectationResult {
     const containedMorphemes = Example.parse(actual).parts

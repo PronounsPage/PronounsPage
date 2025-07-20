@@ -6,11 +6,11 @@ import templates from './dukatywy.tsv';
 
 import useConfig from '~/composables/useConfig.ts';
 import type { NounTemplatesData } from '~/locale/data.ts';
-import { Noun, SourceLibrary } from '~/src/classes.ts';
-import type { Source } from '~/src/classes.ts';
-import { neutralGenderNameInjectionKey } from '~/src/injectionKeys.ts';
-import { availableGenders, genders, numeri, symbolsByNumeri } from '~/src/nouns.ts';
-import type { NounDeclension, NounWords } from '~/src/nouns.ts';
+import { Noun, SourceLibrary } from '~~/shared/classes.ts';
+import type { Source } from '~~/shared/classes.ts';
+import { neutralGenderNameInjectionKey } from '~~/shared/injectionKeys.ts';
+import { availableGenders, genders, numeri, symbolsByNumeri } from '~~/shared/nouns.ts';
+import type { NounDeclension, NounWords } from '~~/shared/nouns.ts';
 
 const dukajDeclension: NounDeclension = {
     singular: {
@@ -379,7 +379,7 @@ onMounted(async () => {
 </template>
 
 <style lang="scss" scoped>
-    @import "assets/variables";
+    @import "../../../app/assets/variables";
 
     figure {
         width: 100%;

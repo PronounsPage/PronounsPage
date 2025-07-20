@@ -5,8 +5,8 @@ import type { Dataset } from '~/components/Chart.vue';
 import useConfig from '~/composables/useConfig.ts';
 import useDialogue from '~/composables/useDialogue.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
-import { longtimeCookieSetting } from '~/src/cookieSettings.ts';
-import { getUrlForLocale } from '~/src/domain.ts';
+import { longtimeCookieSetting } from '~~/shared/cookieSettings.ts';
+import { getUrlForLocale } from '~~/shared/domain.ts';
 
 const { $translator: translator } = useNuxtApp();
 const dialogue = useDialogue();

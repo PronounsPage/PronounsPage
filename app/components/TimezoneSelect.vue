@@ -43,7 +43,8 @@ import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
 
 import useTimezone from '../composables/useTimezone.ts';
-import type { Timezone } from '../src/profile.ts';
+
+import type { Timezone } from '~~/shared/profile.ts';
 
 interface Data {
     timezones: Record<string, string>;

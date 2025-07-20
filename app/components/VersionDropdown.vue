@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import useConfig from '../composables/useConfig.ts';
-import { longtimeCookieSetting } from '../src/cookieSettings.ts';
-import { useMainStore } from '../store/index.ts';
 
-import { getUrlForLocale } from '~/src/domain.ts';
+import { useMainStore } from '~/store/index.ts';
+import { longtimeCookieSetting } from '~~/shared/cookieSettings.ts';
+import { getUrlForLocale } from '~~/shared/domain.ts';
 
 defineProps<{
     end?: boolean;

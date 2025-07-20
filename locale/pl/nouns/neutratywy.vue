@@ -4,9 +4,9 @@ import { useNuxtApp } from 'nuxt/app';
 import NounsNav from './NounsNav.vue';
 
 import useSimpleHead from '~/composables/useSimpleHead.ts';
-import { removeSuffix } from '~/src/helpers.ts';
-import { numeri, symbolsByNumeri } from '~/src/nouns.ts';
-import type { NounDeclension } from '~/src/nouns.ts';
+import { removeSuffix } from '~~/shared/helpers.ts';
+import { numeri, symbolsByNumeri } from '~~/shared/nouns.ts';
+import type { NounDeclension } from '~~/shared/nouns.ts';
 
 const { $translator: translator } = useNuxtApp();
 const config = useConfig();
@@ -399,7 +399,7 @@ const neuterAltDeclension: Record<string, NounDeclension[]> = {
 </template>
 
 <style lang="scss" scoped>
-    @import "assets/variables";
+    @import "../../../app/assets/variables";
 
     figure {
         width: 100%;

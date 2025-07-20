@@ -1,9 +1,8 @@
 <script setup lang="ts">
-import { EventLevel } from '../src/calendar/helpers.ts';
-import type { Event, Day } from '../src/calendar/helpers.ts';
-import { newDate } from '../src/helpers.ts';
-
-import { getUrlForLocale } from '~/src/domain.ts';
+import { EventLevel } from '~~/shared/calendar/helpers.ts';
+import type { Event, Day } from '~~/shared/calendar/helpers.ts';
+import { getUrlForLocale } from '~~/shared/domain.ts';
+import { newDate } from '~~/shared/helpers.ts';
 
 const props = withDefaults(defineProps<{
     event: Event;

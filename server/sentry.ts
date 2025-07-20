@@ -4,7 +4,7 @@ import { promisify } from 'node:util';
 import SentryCli from '@sentry/cli';
 
 import './setup.ts';
-import { getUrlForLocale } from '../src/domain.ts';
+import { getUrlForLocale } from '~~/shared/domain.ts';
 
 const exec = promisify(childProcess.exec);
 const version = (await exec('git log -n 1 --pretty=format:"%H"')).stdout;

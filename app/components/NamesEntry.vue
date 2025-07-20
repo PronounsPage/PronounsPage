@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import useConfig from '~/composables/useConfig.ts';
-import type { Name } from '~/src/classes.ts';
-import { clearUrl } from '~/src/helpers.ts';
+import type { Name } from '~~/shared/classes.ts';
+import { clearUrl } from '~~/shared/helpers.ts';
 
 defineProps<{
     name: Name;

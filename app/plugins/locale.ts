@@ -1,11 +1,11 @@
 import { DateTime, Settings } from 'luxon';
 
 import baseTranslations from '~/locale/_base/translations.suml';
-import buildLocaleList from '~/src/buildLocaleList.ts';
-import type { Pronoun } from '~/src/classes.ts';
-import { loadConfig, loadTranslations } from '~/src/data.ts';
-import { buildDict } from '~/src/helpers.ts';
-import { Translator } from '~/src/translator.ts';
+import buildLocaleList from '~~/shared/buildLocaleList.ts';
+import type { Pronoun } from '~~/shared/classes.ts';
+import { loadConfig, loadTranslations } from '~~/shared/data.ts';
+import { buildDict } from '~~/shared/helpers.ts';
+import { Translator } from '~~/shared/translator.ts';
 
 declare module '#app' {
     interface NuxtApp {

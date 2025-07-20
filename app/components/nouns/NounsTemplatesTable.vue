@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { Noun } from '~/src/classes.ts';
-import { loadNounTemplates } from '~/src/data.ts';
-import { availableGenders, gendersWithNumerus } from '~/src/nouns.ts';
+import { Noun } from '~~/shared/classes.ts';
+import { loadNounTemplates } from '~~/shared/data.ts';
+import { availableGenders, gendersWithNumerus } from '~~/shared/nouns.ts';
 
 const props = withDefaults(defineProps<{
     templateBase?: string;

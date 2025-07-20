@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import datepicker from '@vuepic/vue-datepicker';
 
-import type { CustomEvent } from '~/src/calendar/helpers.ts';
-import { newDate } from '~/src/helpers.ts';
+import type { CustomEvent } from '~~/shared/calendar/helpers.ts';
+import { newDate } from '~~/shared/helpers.ts';
 
 defineProps<{
     maxitems: number;

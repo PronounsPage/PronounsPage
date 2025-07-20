@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { Pronoun, PronounExample } from '~/src/classes.ts';
-import type { Example } from '~/src/language/examples.ts';
-import type { GrammarTableDefinition } from '~/src/language/grammarTables.ts';
+import type { Pronoun, PronounExample } from '~~/shared/classes.ts';
+import type { Example } from '~~/shared/language/examples.ts';
+import type { GrammarTableDefinition } from '~~/shared/language/grammarTables.ts';
 
 const props = defineProps<{
     pronoun: Pronoun;

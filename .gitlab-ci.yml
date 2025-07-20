@@ -121,7 +121,7 @@ build:
             - 'public/logo/logo-primary.svg'
             - 'public/bg.png'
             - 'server'
-            - 'src'
+            - 'shared'
             - '.npmrc'
             - '.nvmrc'
             - 'LICENSE.md'

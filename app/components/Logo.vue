@@ -2,10 +2,10 @@
 import { storeToRefs } from 'pinia';
 
 import logoSvg from '~/public/logo/logo.svg?raw';
-import { Day } from '~/src/calendar/helpers.ts';
-import { loadCalendar } from '~/src/data.ts';
-import { ImmutableArray } from '~/src/helpers.ts';
 import { useMainStore } from '~/store/index.ts';
+import { Day } from '~~/shared/calendar/helpers.ts';
+import { loadCalendar } from '~~/shared/data.ts';
+import { ImmutableArray } from '~~/shared/helpers.ts';
 
 const props = withDefaults(defineProps<{
     flag?: boolean;

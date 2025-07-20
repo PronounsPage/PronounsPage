@@ -12,9 +12,9 @@ import type { Config } from '~/locale/config.ts';
 import allLocales from '~/locale/locales.ts';
 import type { Translations } from '~/locale/translations.ts';
 import { loadSuml } from '~/server/loader.ts';
-import { extractMetadata } from '~/src/blog/metadata.ts';
-import parseMarkdown from '~/src/parseMarkdown.ts';
-import { Translator } from '~/src/translator.ts';
+import { extractMetadata } from '~~/shared/blog/metadata.ts';
+import parseMarkdown from '~~/shared/parseMarkdown.ts';
+import { Translator } from '~~/shared/translator.ts';
 
 const validator = new HtmlValidate({
     extends: [

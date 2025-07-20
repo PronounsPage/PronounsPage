@@ -1,4 +1,4 @@
-import type { gendersWithNumerus } from '~/src/nouns.ts';
+import type { gendersWithNumerus } from '~~/shared/nouns.ts';
 
 export type PronounData<M extends string> = {
     key: string;

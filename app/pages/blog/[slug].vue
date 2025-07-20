@@ -5,8 +5,8 @@ import { computed, ref } from 'vue';
 
 import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
-import parseMarkdown from '~/src/parseMarkdown.ts';
-import type { MarkdownInfo } from '~/src/parseMarkdown.ts';
+import parseMarkdown from '~~/shared/parseMarkdown.ts';
+import type { MarkdownInfo } from '~~/shared/parseMarkdown.ts';
 
 definePageMeta({
     translatedPaths: (config) => {

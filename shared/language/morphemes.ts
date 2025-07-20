@@ -1,4 +1,4 @@
-import { capitalise } from '~/src/helpers.ts';
+import { capitalise } from '~~/shared/helpers.ts';
 
 export const getBaseMorpheme = (morpheme: string): string => {
     return morpheme.replace(/^'/, '');

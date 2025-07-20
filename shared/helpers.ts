@@ -7,7 +7,7 @@ import type { Database } from '../server/db.ts';
 
 import type { User } from './user.ts';
 
-import { getUrlsForAllLocales } from '~/src/domain.ts';
+import { getUrlsForAllLocales } from '~~/shared/domain.ts';
 
 const runningSnapshotTests = (() => {
     // Server or Node-like environment

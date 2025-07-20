@@ -1,5 +1,5 @@
-import type { Cell, CellPart, VariantsFromBaseConverter } from '~/src/language/grammarTables.ts';
-import type { Numerus } from '~/src/nouns.ts';
+import type { Cell, CellPart, VariantsFromBaseConverter } from '~~/shared/language/grammarTables.ts';
+import type { Numerus } from '~~/shared/nouns.ts';
 
 const cases = ['n', 'g', 'd', 'a'];
 

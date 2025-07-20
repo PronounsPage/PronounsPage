@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import opinions from '../src/opinions.ts';
-import type { Opinion } from '../src/opinions.ts';
-import { colours, styles } from '../src/styling.ts';
+import opinions from '~~/shared/opinions.ts';
+import type { Opinion } from '~~/shared/opinions.ts';
+import { colours, styles } from '~~/shared/styling.ts';
 
 const props = defineProps<{
     readonly?: boolean;
@@ -96,7 +96,7 @@ const validation = (v: Opinion) => {
 </template>
 
 <style lang="scss" scoped>
-@import "assets/variables";
+@import "~/assets/variables";
 
 // TODO
 select > option.small {
