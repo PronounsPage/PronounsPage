@@ -1,6 +1,6 @@
 import { registerFont } from 'canvas';
 
-import type { Config } from '~/locale/config.ts';
+import type { Config } from '~~/locale/config.ts';
 
 const fontSources: Record<string, string> = {
     'Baloo Bhaijaan 2': 'baloo-bhaijaan-2-v19-arabic_latin-{weight}.ttf',

@@ -2,7 +2,7 @@
 import { useNuxtApp, useFetch } from 'nuxt/app';
 
 import useSimpleHead from '~/composables/useSimpleHead.ts';
-import localeDescriptions from '~/locale/locales.ts';
+import localeDescriptions from '~~/locale/locales.ts';
 import { getUrlForLocale } from '~~/shared/domain.ts';
 
 definePageMeta({

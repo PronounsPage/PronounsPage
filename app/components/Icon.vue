@@ -18,9 +18,9 @@
 import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
 
-import BlueSky from '~/public/img/bluesky.svg';
+import blueSkySvg from '~~/public/img/bluesky.svg?raw';
 
-const svgDataToHtml = (svgDataString: string): string => decodeURI(svgDataString).replace(/^.*<svg /, '<svg class="icon" ');
+const postprocessSvg = (svg: string): string => svg.replace('<svg ', '<svg class="icon" ');
 
 const buildQueue = (v: string | (string | undefined)[] | null): { value: string; fallbacks: string[]; svgs: Record<string, any> } => {
     const rawValues = Array.isArray(v) ? v : [v];
@@ -34,7 +34,7 @@ const buildQueue = (v: string | (string | undefined)[] | null): { value: string;
         value: values.shift()!,
         fallbacks: values,
         svgs: {
-            bluesky: svgDataToHtml(BlueSky),
+            bluesky: postprocessSvg(blueSkySvg),
         },
     };
 };

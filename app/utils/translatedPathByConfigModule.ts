@@ -1,4 +1,4 @@
-import type { Toggable } from '~/locale/config.ts';
+import type { Toggable } from '~~/locale/config.ts';
 
 export default (configModule: Toggable<{ route: string }> | undefined): string[] => {
     if (!configModule?.enabled) {

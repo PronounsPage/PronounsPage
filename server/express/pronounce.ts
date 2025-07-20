@@ -11,7 +11,7 @@ import type { PronunciationVoiceConfig,
     NarakeetPronunciationVoiceConfig } from '../../locale/config.ts';
 import { awsConfig, awsParams } from '../aws.ts';
 
-import { getLocale, loadConfig } from '~/server/data.ts';
+import { getLocale, loadConfig } from '~~/server/data.ts';
 import { convertPronunciationStringToSsml,
     convertPronunciationStringToNarakeetFormat,
     handleErrorAsync } from '~~/shared/helpers.ts';

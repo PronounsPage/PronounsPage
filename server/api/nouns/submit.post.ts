@@ -1,10 +1,10 @@
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
-import { auditLog } from '~/server/audit.ts';
-import { getLocale, loadConfig } from '~/server/data.ts';
-import { approveNounEntry } from '~/server/nouns.ts';
-import { isAllowedToPost } from '~/server/user.ts';
+import { auditLog } from '~~/server/audit.ts';
+import { getLocale, loadConfig } from '~~/server/data.ts';
+import { approveNounEntry } from '~~/server/nouns.ts';
+import { isAllowedToPost } from '~~/server/user.ts';
 import type { NounClassInstance, NounWord, NounWords, NounWordsRaw } from '~~/shared/nouns.ts';
 
 const minimizeWords = (words: NounWords): NounWordsRaw => {

@@ -1,4 +1,4 @@
-import type { Config } from '~/locale/config.ts';
+import type { Config } from '~~/locale/config.ts';
 import { fromUnionEntries } from '~~/shared/helpers.ts';
 import type { GrammarTableDefinition } from '~~/shared/language/grammarTables.ts';
 import type { MorphemeValue } from '~~/shared/language/morphemes.ts';

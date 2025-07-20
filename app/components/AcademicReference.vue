@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { AcademicReference } from '~/locale/config.ts';
+import type { AcademicReference } from '~~/locale/config.ts';
 
 defineProps<{
     entry: AcademicReference;
