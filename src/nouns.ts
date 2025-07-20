@@ -117,6 +117,67 @@ export interface NounDeclension {
     plural?: Record<NounCaseKey, string[]>;
 }
 
+export const resolveDeclensionByCase = (
+    word: NounWord,
+    numerus: Numerus,
+    nounsData: NounsData,
+): Record<NounCaseKey, string[]> | undefined => {
+    if (word.declension === undefined) {
+        return undefined;
+    }
+    if (typeof word.declension === 'string') {
+        return nounsData.declensions?.[word.declension]?.[numerus];
+    }
+    return word.declension[numerus];
+};
+
+export const resolveArticles = (
+    nounConvention: NounConvention,
+    numerus: Numerus,
+    nounsData: NounsData,
+): Record<NounCaseKey, string> => {
+    return Object.fromEntries(Object.entries(nounsData.classExample?.[numerus] ?? {})
+        .map(([caseAbbreviation, article]) => {
+            const resolvedArticle = article.replace(/\{([^}]+)}/, (_match, morpheme) => {
+                const value = nounConvention.morphemes?.[morpheme];
+                if (value === undefined) {
+                    return '';
+                }
+                return typeof value === 'string' ? value : value.spelling;
+            });
+            if (resolvedArticle.trim().length === 0) {
+                return [caseAbbreviation, ''];
+            }
+            return [caseAbbreviation, resolvedArticle];
+        }));
+};
+
+export const getFirstDeclension = (
+    word: NounWord,
+    nounsData: NounsData,
+    articles: Record<NounCaseKey, string>,
+    declensionByCase: Record<NounCaseKey, string[]> | undefined,
+): string => {
+    if (nounsData.cases === undefined) {
+        return word.spelling;
+    }
+    const caseAbbreviation = Object.keys(nounsData.cases)[0];
+    const ending = declensionByCase?.[caseAbbreviation][0] ?? '';
+    return `${articles[caseAbbreviation] ?? ''}${word.spelling}${ending}`;
+};
+
+export const resolveFirstDeclension = (word: NounWord, numerus: Numerus, nounsData: NounsData) => {
+    let articles;
+    if (word.convention !== undefined && nounsData.conventions !== undefined) {
+        const nounConvention = nounsData.conventions[word.convention];
+        articles = resolveArticles(nounConvention, numerus, nounsData);
+    } else {
+        articles = {};
+    }
+    const declensionByCase = resolveDeclensionByCase(word, numerus, nounsData);
+    return getFirstDeclension(word, nounsData, articles, declensionByCase);
+};
+
 export interface NounDeclensionsByFirstCase {
     singular: Record<string, NounDeclensionKey>;
     plural: Record<string, NounDeclensionKey>;

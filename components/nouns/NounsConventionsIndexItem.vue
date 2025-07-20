@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { loadNounsData } from '~/src/data.ts';
-import type { NounConvention, NounStemKey } from '~/src/nouns.ts';
+import { resolveFirstDeclension } from '~/src/nouns.ts';
+import type { NounConvention, NounWord } from '~/src/nouns.ts';
 
 const props = defineProps<{
     nounConvention: WithKey<NounConvention>;
@@ -14,15 +15,17 @@ if (nounsData === undefined) {
 
 const template = props.nounConvention.templates.t1;
 
-const stems: Record<NounStemKey, string> = {
-    default: 'Arbeit',
-    flucht: 'Arbeits',
-    partizip: 'Arbeit',
-};
+const stems = nounsData.classes!.t1.exampleStems;
 
 const stem = computed(() => {
     return stems[template.stem ?? 'default'];
 });
+
+const word = computed((): NounWord => ({
+    spelling: stem.value + template.suffix,
+    convention: props.nounConvention.key,
+    declension: template.declension,
+}));
 
 const declension = nounsData.declensions?.[template.declension];
 
@@ -31,7 +34,7 @@ const singularExample = computed(() => {
         return undefined;
     }
 
-    return `${props.nounConvention.morphemes.article_n ?? ''} ${stem.value}${template.suffix}${declension.singular.n}`;
+    return resolveFirstDeclension(word.value, 'singular', nounsData);
 });
 
 const pluralExample = computed(() => {
@@ -39,7 +42,7 @@ const pluralExample = computed(() => {
         return undefined;
     }
 
-    return `die ${stem.value}${template.suffix}${declension.plural.n}`;
+    return resolveFirstDeclension(word.value, 'plural', nounsData);
 });
 </script>
 
