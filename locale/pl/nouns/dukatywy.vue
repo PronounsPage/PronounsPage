@@ -327,7 +327,7 @@ onMounted(async () => {
                 <div class="d-flex flex-column flex-md-row">
                     <div v-for="numerus of numeri" :key="numerus" class="p-3">
                         <h5>{{ symbolsByNumeri[numerus] }} <T>nouns.{{ numerus }}</T></h5>
-                        <NounsDeclension :word="{ spelling: '', declension: dukajExtendedDeclension }" open :numerus />
+                        <NounsDeclension :word="{ spelling: '', declension: dukajExtendedDeclension }" :numerus />
                     </div>
                 </div>
             </div>
