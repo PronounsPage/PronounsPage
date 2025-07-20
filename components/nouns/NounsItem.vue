@@ -14,8 +14,6 @@ const props = withDefaults(defineProps<{
     numerus: 'singular',
 });
 
-const config = useConfig();
-
 const nounsData = await loadNounsData();
 
 const words = computed(() => props.noun.words[props.gender]?.[props.numerus] ?? []);
@@ -44,27 +42,11 @@ const visibleWords = computed(() => {
 
 <template>
     <ul :class="[`list-${numerus}`, 'mb-0 ps-0']">
-        <li v-for="(wordRaw, i) of visibleWords" :key="i">
-            <NounsAbbreviation v-slot="{ word }" :word-raw>
-                <NounsDeclension
-                    v-if="config.nouns.declension?.enabled"
-                    :word
-                    :numerus
-                    tooltip
-                />
-                <Spelling v-else :text="word.spelling" />
-            </NounsAbbreviation>
+        <li v-for="(word, i) of visibleWords" :key="i">
+            <NounsWordDisplay :word :numerus />
         </li>
         <li v-if="collapsed" class="bg-light rounded">
-            <NounsAbbreviation v-slot="{ word }" :word-raw="collapsibleWordRepresentative">
-                <NounsDeclension
-                    v-if="config.nouns.declension?.enabled"
-                    :word
-                    :numerus
-                    tooltip
-                />
-                <Spelling v-else :text="word.spelling" />
-            </NounsAbbreviation>
+            <NounsWordDisplay :word="collapsibleWordRepresentative" :numerus />
             <button
                 type="button"
                 class="btn btn-link d-block btn-sm w-100 text-start ps-3 pt-0 text-wrap"
