@@ -3,14 +3,14 @@ import SQL from 'sql-template-strings';
 
 import { getLocale, loadConfig, loadNounsData, loadTranslator } from '~/server/data.ts';
 import { registerLocaleFont } from '~/server/localeFont.ts';
-import { buildNoun, displayWord, parseNounRow } from '~/server/nouns.ts';
+import { buildNoun, parseNounRow } from '~/server/nouns.ts';
 import type { NounRow } from '~/server/nouns.ts';
 import {
     availableGenders,
     availableNumeri,
     iconUnicodesByGender,
     longIdentifierByGender,
-    numeri,
+    numeri, resolveFirstDeclension,
     symbolsByNumeri,
 } from '~/src/nouns.ts';
 
@@ -100,7 +100,7 @@ export default defineEventHandler(async (event) => {
             const symbol = symbolsByNumeri[numerus];
             noun.words[gender]?.[numerus]?.forEach((word) => {
                 context.fillText(
-                    `${symbol} ${displayWord(word, numerus, nounsData)}`,
+                    `${symbol} ${resolveFirstDeclension(word, numerus, nounsData)}`,
                     column * (width - 2 * padding) / genders.length + padding,
                     padding * 2.5 + i * 48,
                 );

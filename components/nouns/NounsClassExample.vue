@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { loadNounsData } from '~/src/data.ts';
-import { symbolsByNumeri } from '~/src/nouns.ts';
+import { resolveDeclensionByCase, symbolsByNumeri } from '~/src/nouns.ts';
 import type { NounClass, NounConvention, NounWord, Numerus } from '~/src/nouns.ts';
 
 const props = withDefaults(defineProps<{
@@ -36,10 +36,17 @@ const word = computed((): NounWord | undefined => {
         declension: template.value.declension,
     };
 });
+
+const declensionByCase = computed(() => {
+    if (word.value === undefined) {
+        return undefined;
+    }
+    return resolveDeclensionByCase(word.value, props.numerus, nounsData);
+});
 </script>
 
 <template>
-    <div v-if="word" class="mb-3">
+    <div v-if="word && declensionByCase" class="mb-3">
         <h5 class="h6">
             {{ symbolsByNumeri[numerus] }} <T>nouns.{{ numerus }}</T>
         </h5>
