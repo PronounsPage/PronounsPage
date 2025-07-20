@@ -5,10 +5,10 @@ import pathToRegexp from 'path-to-regexp';
 import { beforeAll, describe, expect, test, vi } from 'vitest';
 import type { RouteRecordRaw } from 'vue-router';
 
-import routerOptions from '~/app/router.options.ts';
 import type { Config } from '~/locale/config.ts';
 import allLocales from '~/locale/locales.ts';
 import type { Translations } from '~/locale/translations.ts';
+import routerOptions from '~/router.options.ts';
 import { loadSuml } from '~/server/loader.ts';
 import { loadConfig } from '~/src/data.ts';
 import { deepGet, deepListKeys } from '~/src/helpers.ts';
