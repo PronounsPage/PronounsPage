@@ -16,8 +16,8 @@ import sumlPlugin from './plugins/rollup/suml.ts';
 import tsvPlugin from './plugins/rollup/tsv.ts';
 import { loadSuml } from './server/loader.ts';
 
-import type { Pronoun } from '~/src/classes.ts';
-import type { NounConvention } from '~/src/nouns.ts';
+import type { Pronoun } from '~~/shared/classes.ts';
+import type { NounConvention } from '~~/shared/nouns.ts';
 
 const exec = promisify(childProcess.exec);
 const version = (await exec('git log -n 1 --pretty=format:"%H"')).stdout;

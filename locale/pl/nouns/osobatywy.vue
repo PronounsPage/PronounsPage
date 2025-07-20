@@ -4,10 +4,10 @@ import { useNuxtApp } from 'nuxt/app';
 import NounsNav from './NounsNav.vue';
 
 import useConfig from '~/composables/useConfig.ts';
-import { Noun, SourceLibrary } from '~/src/classes.ts';
-import type { Source } from '~/src/classes.ts';
-import { neutralGenderNameInjectionKey } from '~/src/injectionKeys.ts';
-import { availableGenders } from '~/src/nouns.ts';
+import { Noun, SourceLibrary } from '~~/shared/classes.ts';
+import type { Source } from '~~/shared/classes.ts';
+import { neutralGenderNameInjectionKey } from '~~/shared/injectionKeys.ts';
+import { availableGenders } from '~~/shared/nouns.ts';
 
 const { $translator: translator } = useNuxtApp();
 useSimpleHead({

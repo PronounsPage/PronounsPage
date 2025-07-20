@@ -1,9 +1,9 @@
 import type { LocaleDescription } from '../locale/locales.ts';
-import type { User } from '../src/user.ts';
 
 import type { Database } from './db.ts';
 
-import type { PermissionArea } from '~/src/helpers.ts';
+import type { PermissionArea } from '~~/shared/helpers.ts';
+import type { User } from '~~/shared/user.ts';
 
 declare global {
     type GeneratorFunc<R, Args extends unknown[]> = (...args: Args) => Generator<R>;

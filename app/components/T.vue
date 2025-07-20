@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import useDialogue from '~/composables/useDialogue.ts';
-import { sessionCookieSetting } from '~/src/cookieSettings.ts';
 import { useMainStore } from '~/store/index.ts';
+import { sessionCookieSetting } from '~~/shared/cookieSettings.ts';
 
 const props = defineProps<{
     params?: Record<string, string | number>;
@@ -84,7 +84,7 @@ const clicked = async (e: MouseEvent) => {
 </template>
 
 <style lang="scss">
-@import "assets/variables";
+@import "~/assets/variables";
 
 .t-translation-mode {
     border: 1px solid rgba($primary, 50%);

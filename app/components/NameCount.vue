@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import useConfig from '~/composables/useConfig.ts';
-import { loadNameCount } from '~/src/data.ts';
+import { loadNameCount } from '~~/shared/data.ts';
 
 const props = defineProps<{
     name: string;

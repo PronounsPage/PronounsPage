@@ -1,10 +1,9 @@
 import { useCookie } from 'nuxt/app';
 import { computed, onMounted } from 'vue';
 
-import { sessionCookieSetting } from '../src/cookieSettings.ts';
-import { useMainStore } from '../store/index.ts';
-
 import { useHead } from '#imports';
+import { useMainStore } from '~/store/index.ts';
+import { sessionCookieSetting } from '~~/shared/cookieSettings.ts';
 
 export type Mode = 'light' | 'dark' | 'automatic';
 

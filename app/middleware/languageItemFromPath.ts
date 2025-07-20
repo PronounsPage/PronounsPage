@@ -1,9 +1,9 @@
 import { defineNuxtRouteMiddleware, useNuxtApp } from 'nuxt/app';
 
 import type { Config } from '~/locale/config.ts';
-import { buildPronoun } from '~/src/buildPronoun.ts';
-import { loadNounsData, loadPronounLibrary } from '~/src/data.ts';
-import type { Translator } from '~/src/translator.ts';
+import { buildPronoun } from '~~/shared/buildPronoun.ts';
+import { loadNounsData, loadPronounLibrary } from '~~/shared/data.ts';
+import type { Translator } from '~~/shared/translator.ts';
 
 const findPronoun = async (path: string, config: Config, translator: Translator) => {
     if (config.pronouns.prefix) {

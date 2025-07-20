@@ -9,18 +9,18 @@ import useLinkUtils from '~/composables/useLinkUtils.ts';
 import useMainPronoun from '~/composables/useMainPronoun.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 import type { Config } from '~/locale/config.ts';
-import { birthdateRange, formatDate, parseDate } from '~/src/birthdate.ts';
-import { buildPronounUsage } from '~/src/buildPronoun.ts';
-import { loadCalendar, loadPronounLibrary } from '~/src/data.ts';
-import { getUrlForLocale } from '~/src/domain.ts';
-import { buildList, isValidLink } from '~/src/helpers.ts';
-import { addPronounInjectionKey } from '~/src/injectionKeys.ts';
-import opinions from '~/src/opinions.ts';
-import type { Opinion } from '~/src/opinions.ts';
-import { ProfileVisibility } from '~/src/profile.ts';
-import type { OpinionFormValue, Profile, SaveProfilePayload, UserWithProfiles, WordCategory } from '~/src/profile.ts';
-import type { Translator } from '~/src/translator.ts';
 import { useMainStore } from '~/store/index.ts';
+import { birthdateRange, formatDate, parseDate } from '~~/shared/birthdate.ts';
+import { buildPronounUsage } from '~~/shared/buildPronoun.ts';
+import { loadCalendar, loadPronounLibrary } from '~~/shared/data.ts';
+import { getUrlForLocale } from '~~/shared/domain.ts';
+import { buildList, isValidLink } from '~~/shared/helpers.ts';
+import { addPronounInjectionKey } from '~~/shared/injectionKeys.ts';
+import opinions from '~~/shared/opinions.ts';
+import type { Opinion } from '~~/shared/opinions.ts';
+import { ProfileVisibility } from '~~/shared/profile.ts';
+import type { OpinionFormValue, Profile, SaveProfilePayload, UserWithProfiles, WordCategory } from '~~/shared/profile.ts';
+import type { Translator } from '~~/shared/translator.ts';
 
 interface ProfileFormData extends Omit<Profile, 'birthday' | 'linksMetadata' | 'verifiedLinks' | 'opinions' |
     'card' | 'cardDark' | 'lastUpdate' | 'id' | 'access'> {

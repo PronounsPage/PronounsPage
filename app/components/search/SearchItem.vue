@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { SearchDocument } from '~/src/search.ts';
+import type { SearchDocument } from '~~/shared/search.ts';
 
 const props = defineProps<{
     document: SearchDocument;

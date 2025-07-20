@@ -2,12 +2,11 @@ import type { UseSeoMetaInput } from '@unhead/vue';
 import { unref } from 'vue';
 import type { MaybeRef } from 'vue';
 
-import { clearLinkedText } from '../src/helpers.ts';
-import type { Translator } from '../src/translator';
-
 import { useSeoMeta } from '#imports';
 import type { Config } from '~/locale/config.ts';
-import { getUrlForLocale } from '~/src/domain.ts';
+import { getUrlForLocale } from '~~/shared/domain.ts';
+import { clearLinkedText } from '~~/shared/helpers.ts';
+import type { Translator } from '~~/shared/translator';
 
 export const getDefaultSeo = (config: Config, translator: Translator) => ({
     title: translator.translate('title'),

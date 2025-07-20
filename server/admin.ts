@@ -4,7 +4,7 @@ import { decodeTime } from 'ulid';
 import type { Config } from '~/locale/config.ts';
 import type { LocaleDescription } from '~/locale/locales.ts';
 import type { Database } from '~/server/db.ts';
-import type { LocaleStatsData, OverallStatsData } from '~/src/stats.ts';
+import type { LocaleStatsData, OverallStatsData } from '~~/shared/stats.ts';
 
 export type LocalDescriptionWithConfig = Omit<LocaleDescription, 'matches' | 'fullName'> & { config: Config };
 

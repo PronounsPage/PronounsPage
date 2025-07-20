@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import type { Source } from '~/src/classes.ts';
-import { loadPronounLibrary } from '~/src/data.ts';
-import { getUrlForLocale } from '~/src/domain.ts';
-import { changeSourceInjectionKey } from '~/src/injectionKeys.ts';
+import type { Source } from '~~/shared/classes.ts';
+import { loadPronounLibrary } from '~~/shared/data.ts';
+import { getUrlForLocale } from '~~/shared/domain.ts';
+import { changeSourceInjectionKey } from '~~/shared/injectionKeys.ts';
 
 defineProps<{
     source: Source;
@@ -147,7 +147,7 @@ const addMarks = (t: string) => {
 </template>
 
 <style lang="scss" scoped>
-    @import "assets/variables";
+    @import "~/assets/variables";
 
     @include media-breakpoint-down('sm', $grid-breakpoints) {
         .source-images {

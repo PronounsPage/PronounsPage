@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import useSimpleHead from '~/composables/useSimpleHead.ts';
-import { loadNounsData } from '~/src/data.ts';
-import { Example } from '~/src/language/examples.ts';
-import { MorphemeValues } from '~/src/language/morphemes.ts';
-import type { NounConvention } from '~/src/nouns.ts';
+import { loadNounsData } from '~~/shared/data.ts';
+import { Example } from '~~/shared/language/examples.ts';
+import { MorphemeValues } from '~~/shared/language/morphemes.ts';
+import type { NounConvention } from '~~/shared/nouns.ts';
 
 const props = defineProps<{
     nounConvention: WithKey<NounConvention>;

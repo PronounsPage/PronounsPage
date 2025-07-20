@@ -46,8 +46,9 @@ import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
 
 import useConfig from '../composables/useConfig.ts';
-import { Day, iterateMonth, EventLevel, Year } from '../src/calendar/helpers.ts';
-import { useMainStore } from '../store/index.ts';
+
+import { useMainStore } from '~/store/index.ts';
+import { Day, iterateMonth, EventLevel, Year } from '~~/shared/calendar/helpers.ts';
 
 interface Data {
     iterateMonth: typeof iterateMonth;

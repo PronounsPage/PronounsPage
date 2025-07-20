@@ -2,7 +2,7 @@
 import type { RouteLocationRaw } from 'vue-router';
 
 import useConfig from '~/composables/useConfig.ts';
-import type { Post } from '~/src/blog/metadata.ts';
+import type { Post } from '~~/shared/blog/metadata.ts';
 
 const props = defineProps<{
     post: Post;

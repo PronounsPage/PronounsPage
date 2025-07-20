@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { NULL_PRONOUNS_MAXLENGTH } from '~/src/buildPronoun.ts';
+import { NULL_PRONOUNS_MAXLENGTH } from '~~/shared/buildPronoun.ts';
 
 const config = useConfig();
 

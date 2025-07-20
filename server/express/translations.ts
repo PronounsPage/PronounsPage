@@ -3,12 +3,12 @@ import { getH3Event } from 'h3-express';
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
-import { findAdmins, handleErrorAsync } from '../../src/helpers.ts';
 import { auditLog } from '../audit.ts';
 
 import { deduplicateEmailPreset } from './user.ts';
 
 import { getLocale, loadTranslator } from '~/server/data.ts';
+import { findAdmins, handleErrorAsync } from '~~/shared/helpers.ts';
 
 const router = Router();
 

@@ -2,7 +2,7 @@
 import { useNuxtApp } from 'nuxt/app';
 
 import useSimpleHead from '~/composables/useSimpleHead.ts';
-import { loadPeople } from '~/src/data.ts';
+import { loadPeople } from '~~/shared/data.ts';
 
 definePageMeta({
     translatedPaths: (config) => translatedPathByConfigModule(config.people),

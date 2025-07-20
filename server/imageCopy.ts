@@ -2,7 +2,7 @@ import { S3 } from '@aws-sdk/client-s3';
 import { loadImage, createCanvas } from 'canvas';
 
 import { awsConfig, awsParams } from '~/server/aws.ts';
-import { newDate, sha256 } from '~/src/helpers.ts';
+import { newDate, sha256 } from '~~/shared/helpers.ts';
 
 const s3 = new S3(awsConfig);
 

@@ -2,8 +2,8 @@
 import SQL from 'sql-template-strings';
 
 import type { Database } from '~/server/db.ts';
-import { clearKey, sortClearedLinkedText } from '~/src/helpers.ts';
-import type { User } from '~/src/user.ts';
+import { clearKey, sortClearedLinkedText } from '~~/shared/helpers.ts';
+import type { User } from '~~/shared/user.ts';
 
 interface TermRow {
     id: string;

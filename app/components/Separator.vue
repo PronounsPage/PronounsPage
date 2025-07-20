@@ -15,7 +15,7 @@ withDefaults(defineProps<{
 </template>
 
 <style lang="scss" scoped>
-    @import "assets/variables";
+    @import "~/assets/variables";
 
     // https://front-back.com/pure-css-3-fancy-separator/
 

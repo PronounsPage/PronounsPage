@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { loadGrammarTableVariantsConverter } from '~/src/data.ts';
-import type { Example, ExampleValues } from '~/src/language/examples.ts';
-import { expandVariantsForSection } from '~/src/language/grammarTables.ts';
-import type { GrammarTableDefinition, Variant, SectionDefinition } from '~/src/language/grammarTables.ts';
-import { symbolsByNumeri } from '~/src/nouns.ts';
+import { loadGrammarTableVariantsConverter } from '~~/shared/data.ts';
+import type { Example, ExampleValues } from '~~/shared/language/examples.ts';
+import { expandVariantsForSection } from '~~/shared/language/grammarTables.ts';
+import type { GrammarTableDefinition, Variant, SectionDefinition } from '~~/shared/language/grammarTables.ts';
+import { symbolsByNumeri } from '~~/shared/nouns.ts';
 
 const props = defineProps<{
     grammarTable: GrammarTableDefinition;

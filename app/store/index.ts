@@ -2,10 +2,10 @@ import { useRuntimeConfig } from 'nuxt/app';
 import type { RuntimeConfig } from 'nuxt/schema';
 import { defineStore } from 'pinia';
 
-import type { Day } from '../src/calendar/helpers.ts';
-import { buildDict, parseUserJwt } from '../src/helpers.ts';
-import type { Translator } from '../src/translator';
-import type { Account, User } from '../src/user.ts';
+import type { Day } from '~~/shared/calendar/helpers.ts';
+import { buildDict, parseUserJwt } from '~~/shared/helpers.ts';
+import type { Translator } from '~~/shared/translator';
+import type { Account, User } from '~~/shared/user.ts';
 
 export interface RootState {
     token: string | null;

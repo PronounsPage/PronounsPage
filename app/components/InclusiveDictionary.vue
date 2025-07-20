@@ -3,8 +3,8 @@ import type { ComponentExposed } from 'vue-component-type-helpers';
 
 import type InclusiveSubmitForm from '~/components/InclusiveSubmitForm.vue';
 import type Table from '~/components/Table.vue';
-import { InclusiveEntry } from '~/src/classes.ts';
-import { buildDict, clearUrl, clearLinkedText } from '~/src/helpers.ts';
+import { InclusiveEntry } from '~~/shared/classes.ts';
+import { buildDict, clearUrl, clearLinkedText } from '~~/shared/helpers.ts';
 
 const props = defineProps<{
     load?: boolean;
@@ -361,7 +361,7 @@ const remove = async (entry: InclusiveEntry): Promise<void> => {
 </template>
 
 <style scoped lang="scss">
-    @import "assets/variables";
+    @import "~/assets/variables";
 
     :deep(.row-header) {
         grid-template-columns: 1fr 1fr;

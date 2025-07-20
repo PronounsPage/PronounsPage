@@ -8,11 +8,12 @@ import type { NounRow } from '~/server/nouns.ts';
 import {
     availableGenders,
     availableNumeri,
+    resolveFirstDeclension,
     iconUnicodesByGender,
     longIdentifierByGender,
-    numeri, resolveFirstDeclension,
+    numeri,
     symbolsByNumeri,
-} from '~/src/nouns.ts';
+} from '~~/shared/nouns.ts';
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);

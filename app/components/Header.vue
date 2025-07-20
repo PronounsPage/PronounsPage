@@ -3,12 +3,12 @@ import { DateTime } from 'luxon';
 import type { RouteLocationRaw } from 'vue-router';
 
 import useConfig from '../composables/useConfig.ts';
-import forbidden from '../src/forbidden.ts';
-import type { User } from '../src/user.ts';
-import { useMainStore } from '../store/index.ts';
 
 import type SearchDialogue from '~/components/search/SearchDialogue.vue';
-import { newDate } from '~/src/helpers.ts';
+import { useMainStore } from '~/store/index.ts';
+import forbidden from '~~/shared/forbidden.ts';
+import { newDate } from '~~/shared/helpers.ts';
+import type { User } from '~~/shared/user.ts';
 
 type HeaderTo = { link: string; name?: never } | { name: string; link?: never };
 
@@ -537,7 +537,7 @@ const dismissCensus = (): void => {
 </template>
 
 <style lang="scss" scoped>
-    @import "assets/variables";
+    @import "~/assets/variables";
 
     header {
         padding: 0;

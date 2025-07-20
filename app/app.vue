@@ -4,8 +4,8 @@ import { useNuxtApp } from 'nuxt/app';
 import { useHead, useSeoMeta } from '#imports';
 import useConfig from '~/composables/useConfig.ts';
 import { getDefaultSeo } from '~/composables/useSimpleHead.ts';
-import { getUrlForLocale } from '~/src/domain.ts';
-import { formatFonts } from '~/src/fonts.ts';
+import { getUrlForLocale } from '~~/shared/domain.ts';
+import { formatFonts } from '~~/shared/fonts.ts';
 
 const { $translator: translator } = useNuxtApp();
 const config = useConfig();

@@ -4,11 +4,11 @@ import type { VNode } from 'vue';
 
 import useConfig from '../composables/useConfig.ts';
 import useSpelling from '../composables/useSpelling.ts';
-import { escapeHtml } from '../src/helpers.ts';
 
 import Icon from './Icon.vue';
 
 import { NuxtLink } from '#components';
+import { escapeHtml } from '~~/shared/helpers.ts';
 
 export default defineComponent({
     props: {

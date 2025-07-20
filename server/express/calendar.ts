@@ -6,15 +6,15 @@ import { createEvents } from 'ics';
 import SQL from 'sql-template-strings';
 
 import type { LocaleDescription } from '../../locale/locales.ts';
-import { Calendar, Day } from '../../src/calendar/helpers.ts';
-import type { Event } from '../../src/calendar/helpers.ts';
-import { handleErrorAsync, clearLinkedText } from '../../src/helpers.ts';
 
 import { normalise } from './user.ts';
 
 import type { Config } from '~/locale/config.ts';
 import { getLocale, loadCalendar, loadConfig, loadTranslator } from '~/server/data.ts';
-import type { Translator } from '~/src/translator.ts';
+import { Calendar, Day } from '~~/shared/calendar/helpers.ts';
+import type { Event } from '~~/shared/calendar/helpers.ts';
+import { handleErrorAsync, clearLinkedText } from '~~/shared/helpers.ts';
+import type { Translator } from '~~/shared/translator.ts';
 
 // TODO caching? // import { caches } from "../../src/cache";
 

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { formatSize } from '~/src/helpers.ts';
-import { adminStorageRefreshInjectionKey } from '~/src/injectionKeys.ts';
+import { formatSize } from '~~/shared/helpers.ts';
+import { adminStorageRefreshInjectionKey } from '~~/shared/injectionKeys.ts';
 
 const props = defineProps<{
     itemKey: string;

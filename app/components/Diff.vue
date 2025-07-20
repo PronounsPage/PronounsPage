@@ -82,7 +82,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-@import "assets/variables";
+@import "~/assets/variables";
 ins {
     background-color: $green-200;
     padding: .2em;

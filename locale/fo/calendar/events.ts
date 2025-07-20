@@ -1,4 +1,4 @@
-import { Event, day, EventLevel } from '~/src/calendar/helpers.ts';
+import { Event, day, EventLevel } from '~~/shared/calendar/helpers.ts';
 
 export default [
     new Event('Faroe Pride skrúðgongan', 'LGBTQ', 7, day(27), EventLevel.Day, [

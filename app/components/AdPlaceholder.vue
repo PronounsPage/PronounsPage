@@ -41,10 +41,11 @@
 import { mapState } from 'pinia';
 
 import useConfig from '../composables/useConfig.ts';
-import adPlaceholders from '../src/adPlaceholders.ts';
-import getAdsInternal from '../src/adsInternal.ts';
-import { random, randomItemWeighted } from '../src/helpers.ts';
 import { useMainStore } from '../store/index.ts';
+
+import adPlaceholders from '~~/shared/adPlaceholders.ts';
+import getAdsInternal from '~~/shared/adsInternal.ts';
+import { random, randomItemWeighted } from '~~/shared/helpers.ts';
 
 const MOBILE_BREAKPOINT = 992;
 

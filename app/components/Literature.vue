@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { getPronoun } from '~/src/buildPronoun.ts';
-import type { Pronoun, Source } from '~/src/classes.ts';
-import { loadPronouns } from '~/src/data.ts';
+import { getPronoun } from '~~/shared/buildPronoun.ts';
+import type { Pronoun, Source } from '~~/shared/classes.ts';
+import { loadPronouns } from '~~/shared/data.ts';
 
 const props = defineProps<{
     pronoun?: Pronoun;

@@ -4,7 +4,7 @@ import Suml from 'suml';
 
 import useDialogue from '~/composables/useDialogue.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
-import { deepSet } from '~/src/helpers.ts';
+import { deepSet } from '~~/shared/helpers.ts';
 
 interface TranslationProposal {
     id: string;

@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import useConfig from '~/composables/useConfig.ts';
-import { EventLevel } from '~/src/calendar/helpers.ts';
-import type { Event } from '~/src/calendar/helpers.ts';
-import type { TermsEntry } from '~/src/classes.ts';
-import { getUrlForLocale } from '~/src/domain.ts';
-import { buildImageUrl } from '~/src/helpers.ts';
+import { EventLevel } from '~~/shared/calendar/helpers.ts';
+import type { Event } from '~~/shared/calendar/helpers.ts';
+import type { TermsEntry } from '~~/shared/classes.ts';
+import { getUrlForLocale } from '~~/shared/domain.ts';
+import { buildImageUrl } from '~~/shared/helpers.ts';
 
 const props = defineProps<{
     term: TermsEntry;
@@ -141,7 +141,7 @@ const censusKeys = new Set([props.term.key, ...props.term.term].filter((x) => !!
 </template>
 
 <style scoped lang="scss">
-@import "assets/variables";
+@import "~/assets/variables";
 
 .flag {
   height: 6 * $spacer;

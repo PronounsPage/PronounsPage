@@ -1,5 +1,5 @@
-import { Event, NepaliEvent, day, week, month, dayYear, EventLevel, Day } from '~/src/calendar/helpers.ts';
-import type { NepaliDay } from '~/src/calendar/helpers.ts';
+import { Event, NepaliEvent, day, week, month, dayYear, EventLevel, Day } from '~~/shared/calendar/helpers.ts';
+import type { NepaliDay } from '~~/shared/calendar/helpers.ts';
 
 export default [
     // --- months ---
