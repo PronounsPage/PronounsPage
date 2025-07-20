@@ -2,10 +2,10 @@
 import { useDebounce, useLocalStorage } from '@vueuse/core';
 import marked from 'marked';
 
-import { extractMetadata } from '~/src/blog/metadata.ts';
-import type { Post } from '~/src/blog/metadata.ts';
-import parseMarkdown from '~/src/parseMarkdown.ts';
-import type { MarkdownInfo } from '~/src/parseMarkdown.ts';
+import { extractMetadata } from '~~/shared/blog/metadata.ts';
+import type { Post } from '~~/shared/blog/metadata.ts';
+import parseMarkdown from '~~/shared/parseMarkdown.ts';
+import type { MarkdownInfo } from '~~/shared/parseMarkdown.ts';
 
 const content = useLocalStorage(
     'admin/blog/editor',

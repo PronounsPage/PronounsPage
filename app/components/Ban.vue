@@ -262,10 +262,10 @@
 
 <script>
 import useDialogue from '../composables/useDialogue.ts';
-import forbidden from '../src/forbidden.ts';
-import { sleep } from '../src/helpers.ts';
 
-import { getUrlForLocale } from '~/src/domain.ts';
+import { getUrlForLocale } from '~~/shared/domain.ts';
+import forbidden from '~~/shared/forbidden.ts';
+import { sleep } from '~~/shared/helpers.ts';
 
 export default {
     props: {

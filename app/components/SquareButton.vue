@@ -16,7 +16,7 @@ withDefaults(defineProps<{
 </template>
 
 <style lang="scss" scoped>
-    @import "assets/variables";
+    @import "~/assets/variables";
 
     .btn-square {
         display: inline-block;

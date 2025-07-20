@@ -6,8 +6,8 @@ import useConfig from '~/composables/useConfig.ts';
 import useDialogue from '~/composables/useDialogue.ts';
 import useHash from '~/composables/useHash.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
-import { Name } from '~/src/classes.ts';
-import { buildDict } from '~/src/helpers.ts';
+import { Name } from '~~/shared/classes.ts';
+import { buildDict } from '~~/shared/helpers.ts';
 
 definePageMeta({
     translatedPaths: (config) => translatedPathByConfigModule(config.names),
@@ -225,7 +225,7 @@ const namesCountPending = () => {
 </template>
 
 <style lang="scss">
-    @import "assets/variables";
+    @import "~/assets/variables";
 
     @include media-breakpoint-up('md') {
         .w-md-50 {

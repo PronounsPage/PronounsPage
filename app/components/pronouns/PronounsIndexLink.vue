@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { addSlash } from '~/src/helpers.ts';
-import { addPronounInjectionKey } from '~/src/injectionKeys.ts';
+import { addSlash } from '~~/shared/helpers.ts';
+import { addPronounInjectionKey } from '~~/shared/injectionKeys.ts';
 
 const props = defineProps<{
     path: string;

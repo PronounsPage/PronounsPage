@@ -11,7 +11,7 @@ import isHighLoadTime from './overload.js';
 
 import { s3, s3Config, s3BucketParams } from '~/server/cloudServices.ts';
 import jwt from '~/server/jwt.ts';
-import { getLocaleUrls } from '~/src/domain.ts';
+import { getLocaleUrls } from '~~/shared/domain.ts';
 
 const urlBases: Record<string, string> = {};
 

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import useConfig from '~/composables/useConfig.ts';
-import { getSocialLinks } from '~/src/contact.ts';
-import { groupBy } from '~/src/helpers.ts';
+import { getSocialLinks } from '~~/shared/contact.ts';
+import { groupBy } from '~~/shared/helpers.ts';
 
 const config = useConfig();
 const socials = groupBy([...getSocialLinks(config)], (l) => l.group);

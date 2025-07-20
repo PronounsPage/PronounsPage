@@ -4,11 +4,11 @@ import { useNuxtApp } from 'nuxt/app';
 import useConfig from '~/composables/useConfig.ts';
 import useMainPronoun from '~/composables/useMainPronoun.ts';
 import useSpelling from '~/composables/useSpelling.ts';
-import type { TermsEntryRaw } from '~/src/classes.ts';
-import { loadCalendar, loadPronounLibrary } from '~/src/data.ts';
-import { buildFlags } from '~/src/flags.ts';
-import { buildImageUrl } from '~/src/helpers.ts';
-import type { Profile, UserWithProfiles } from '~/src/profile.ts';
+import type { TermsEntryRaw } from '~~/shared/classes.ts';
+import { loadCalendar, loadPronounLibrary } from '~~/shared/data.ts';
+import { buildFlags } from '~~/shared/flags.ts';
+import { buildImageUrl } from '~~/shared/helpers.ts';
+import type { Profile, UserWithProfiles } from '~~/shared/profile.ts';
 
 const props = withDefaults(defineProps<{
     user: UserWithProfiles;

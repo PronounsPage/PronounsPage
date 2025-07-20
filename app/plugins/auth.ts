@@ -2,12 +2,12 @@ import { defineNuxtPlugin, useCookie, useRuntimeConfig } from 'nuxt/app';
 import type { Pinia } from 'pinia';
 
 import useConfig from '../composables/useConfig.ts';
-import { longtimeCookieSetting } from '../src/cookieSettings.ts';
-import { isGrantedForUser, parseUserJwt } from '../src/helpers.ts';
-import type { Account, User } from '../src/user.ts';
-import { useMainStore } from '../store/index.ts';
 
-import type { PermissionArea } from '~/src/helpers.ts';
+import { useMainStore } from '~/store/index.ts';
+import { longtimeCookieSetting } from '~~/shared/cookieSettings.ts';
+import { isGrantedForUser, parseUserJwt } from '~~/shared/helpers.ts';
+import type { PermissionArea } from '~~/shared/helpers.ts';
+import type { Account, User } from '~~/shared/user.ts';
 
 declare module '#app' {
     interface NuxtApp {

@@ -6,7 +6,7 @@ import { importPKCS8, SignJWT } from 'jose';
 
 import { rootDir } from './paths.ts';
 
-import { getUrlForLocale } from '~/src/domain.ts';
+import { getUrlForLocale } from '~~/shared/domain.ts';
 
 const getAppleClientSecret = async (): Promise<string | undefined> => {
     const headers = {

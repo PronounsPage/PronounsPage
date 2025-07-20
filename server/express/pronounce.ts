@@ -13,9 +13,11 @@ import type { PronunciationVoiceConfig,
     AwsPollyPronunciationVoiceConfig,
     NarakeetPronunciationVoiceConfig } from '~/locale/config.ts';
 import { getLocale, loadConfig } from '~/server/data.ts';
-import { convertPronunciationStringToSsml,
+import {
+    convertPronunciationStringToSsml,
     convertPronunciationStringToNarakeetFormat,
-    handleErrorAsync } from '~/src/helpers.ts';
+    handleErrorAsync,
+} from '~~/shared/helpers.ts';
 
 const router = Router();
 

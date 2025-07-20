@@ -4,8 +4,8 @@ import { useNuxtApp, useRoute } from 'nuxt/app';
 import Page from '~/components/Page.vue';
 import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
-import { Day } from '~/src/calendar/helpers.ts';
-import { loadCalendar } from '~/src/data.ts';
+import { Day } from '~~/shared/calendar/helpers.ts';
+import { loadCalendar } from '~~/shared/data.ts';
 
 definePageMeta({
     name: 'calendarDay',

@@ -41,7 +41,7 @@ export default defineComponent({
 </script>
 
 <style lang="scss" scoped>
-@import "assets/variables";
+@import "~/assets/variables";
 
 .text-pronunciation {
     font-weight: normal;

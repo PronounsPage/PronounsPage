@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { formatSize } from '~/src/helpers.ts';
+import { formatSize } from '~~/shared/helpers.ts';
 
 type Tree = Map<string, Tree | number>;
 

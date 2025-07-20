@@ -3,9 +3,9 @@ import type { ComponentExposed } from 'vue-component-type-helpers';
 
 import type Table from '~/components/Table.vue';
 import type TermsSubmitForm from '~/components/TermsSubmitForm.vue';
-import { TermsEntry } from '~/src/classes.ts';
-import { loadCalendar } from '~/src/data.ts';
-import { buildDict, clearLinkedText } from '~/src/helpers.ts';
+import { TermsEntry } from '~~/shared/classes.ts';
+import { loadCalendar } from '~~/shared/data.ts';
+import { buildDict, clearLinkedText } from '~~/shared/helpers.ts';
 
 const props = defineProps<{
     load?: boolean;
@@ -228,7 +228,7 @@ const year = (await loadCalendar()).getCurrentYear()!;
 </template>
 
 <style scoped lang="scss">
-    @import "assets/variables";
+    @import "~/assets/variables";
 
     tr {
         .hover-show {

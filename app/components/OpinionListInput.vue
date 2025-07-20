@@ -52,7 +52,7 @@
 </template>
 
 <script>
-import opinions from '../src/opinions.ts';
+import opinions from '~~/shared/opinions.ts';
 
 export default {
     props: {
@@ -119,7 +119,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-    @import "assets/variables";
+    @import "~/assets/variables";
 
     .hanging {
         position: absolute;

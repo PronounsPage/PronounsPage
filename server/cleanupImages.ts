@@ -5,7 +5,7 @@ import type { ListObjectsV2Output, ObjectIdentifier, _Object } from '@aws-sdk/cl
 import { s3, s3BucketParams, s3Config } from './cloudServices.ts';
 import dbConnection from './db.ts';
 
-import type { Profile } from '~/src/profile.ts';
+import type { Profile } from '~~/shared/profile.ts';
 
 const FRESH_CUTOFF = 6 * 60 * 60 * 1000; // 6 hours
 

@@ -3,7 +3,7 @@ import { useNuxtApp } from 'nuxt/app';
 
 import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
-import { shortForVariant } from '~/src/buildPronoun.ts';
+import { shortForVariant } from '~~/shared/buildPronoun.ts';
 
 definePageMeta({
     translatedPaths: (config) => {

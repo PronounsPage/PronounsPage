@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { loadNounsData } from '~/src/data.ts';
-import type { NounConventionGroup } from '~/src/nouns.ts';
+import { loadNounsData } from '~~/shared/data.ts';
+import type { NounConventionGroup } from '~~/shared/nouns.ts';
 
 const props = defineProps<{
     nounConventionGroup: NounConventionGroup;

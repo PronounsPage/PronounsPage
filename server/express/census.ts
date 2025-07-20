@@ -6,13 +6,13 @@ import sha1 from 'sha1';
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
-import { groupBy, handleErrorAsync } from '../../src/helpers.ts';
-import { intersection, difference } from '../../src/sets.ts';
-import { buildChart } from '../../src/stats.ts';
 import { auditLog } from '../audit.ts';
 
 import type { Aggregate, Config } from '~/locale/config.ts';
 import { getLocale, loadConfig } from '~/server/data.ts';
+import { groupBy, handleErrorAsync } from '~~/shared/helpers.ts';
+import { intersection, difference } from '~~/shared/sets.ts';
+import { buildChart } from '~~/shared/stats.ts';
 
 interface CensusRow {
     id: string;

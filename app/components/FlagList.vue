@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { buildPronoun } from '~/src/buildPronoun.ts';
-import type { Pronoun } from '~/src/classes.ts';
-import { loadPronouns } from '~/src/data.ts';
-import { buildFlags } from '~/src/flags.ts';
-import type { Flag } from '~/src/flags.ts';
+import { buildPronoun } from '~~/shared/buildPronoun.ts';
+import type { Pronoun } from '~~/shared/classes.ts';
+import { loadPronouns } from '~~/shared/data.ts';
+import { buildFlags } from '~~/shared/flags.ts';
+import type { Flag } from '~~/shared/flags.ts';
 
 const props = defineProps<{
     mainPronoun?: Pronoun | null;

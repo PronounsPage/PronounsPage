@@ -26,10 +26,10 @@
 <script lang="ts">
 import { defineComponent } from 'vue';
 
+import type { LocaleDescription } from '../../locale/locales.ts';
 import useConfig from '../composables/useConfig.ts';
-import type { LocaleDescription } from '../locale/locales.ts';
 
-import { getUrlForLocale } from '~/src/domain.ts';
+import { getUrlForLocale } from '~~/shared/domain.ts';
 
 export default defineComponent({
     setup() {

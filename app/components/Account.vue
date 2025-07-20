@@ -4,14 +4,14 @@ import { useCookie, useFetch } from 'nuxt/app';
 
 import useConfig from '../composables/useConfig.ts';
 import useDialogue from '../composables/useDialogue.ts';
-import { longtimeCookieSetting } from '../src/cookieSettings.ts';
-import { newDate, gravatar } from '../src/helpers.ts';
-import { socialProviders } from '../src/socialProviders.ts';
-import { usernameRegex } from '../src/username.ts';
-import { useMainStore } from '../store/index.ts';
 
-import { getUrlForLocale, getUrlsForAllLocales } from '~/src/domain.ts';
-import type { Profile } from '~/src/profile.ts';
+import { useMainStore } from '~/store/index.ts';
+import { longtimeCookieSetting } from '~~/shared/cookieSettings.ts';
+import { getUrlForLocale, getUrlsForAllLocales } from '~~/shared/domain.ts';
+import { newDate, gravatar } from '~~/shared/helpers.ts';
+import type { Profile } from '~~/shared/profile.ts';
+import { socialProviders } from '~~/shared/socialProviders.ts';
+import { usernameRegex } from '~~/shared/username.ts';
 
 const { $translator: translator, $setToken: setToken, $removeToken: removeToken } = useNuxtApp();
 const runtimeConfig = useRuntimeConfig();
@@ -614,7 +614,7 @@ const addBrackets = (str: string): string => {
 </template>
 
 <style lang="scss" scoped>
-    @import "assets/variables";
+    @import "~/assets/variables";
 
     .profile-current {
         border-inline-start: 3px solid $primary;
