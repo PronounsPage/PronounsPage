@@ -2,7 +2,7 @@
 import { loadNounsData } from '~/src/data.ts';
 import { capitalise } from '~/src/helpers.ts';
 import { getFirstDeclension, resolveArticles, resolveDeclensionByCase } from '~/src/nouns.ts';
-import type { NounConvention, Numerus, NounWord } from '~/src/nouns.ts';
+import type { Numerus, NounWord } from '~/src/nouns.ts';
 
 const props = withDefaults(defineProps<{
     word: NounWord;
@@ -15,12 +15,7 @@ const props = withDefaults(defineProps<{
 
 const nounsData = await loadNounsData();
 
-const nounConvention = computed((): WithKey<NounConvention> | undefined => {
-    if (props.word.convention === undefined || nounsData.conventions === undefined) {
-        return undefined;
-    }
-    return { ...nounsData.conventions[props.word.convention], key: props.word.convention };
-});
+const nounConvention = computed(() => getWithKey(nounsData.conventions, props.word.convention));
 
 const articles = computed(() => {
     if (nounConvention.value === undefined) {
