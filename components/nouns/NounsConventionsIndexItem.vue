@@ -9,13 +9,15 @@ const props = defineProps<{
 
 const nounsData = await loadNounsData();
 
-if (nounsData === undefined) {
+if (nounsData === undefined || nounsData.classes === undefined) {
     throw new Error('nounsData is undefined');
 }
 
-const template = props.nounConvention.templates.t1;
+const nounClassKey = Object.keys(nounsData.classes)[0];
 
-const stems = nounsData.classes!.t1.exampleStems;
+const template = props.nounConvention.templates[nounClassKey];
+
+const stems = nounsData.classes[nounClassKey].exampleStems;
 
 const stem = computed(() => {
     return stems[template.stem ?? 'default'];
