@@ -41,7 +41,7 @@ const visibleWords = computed(() => {
 </script>
 
 <template>
-    <ul :class="[`list-${numerus}`, 'mb-0 ps-0']">
+    <ul class="mb-0 ps-0 overflow-auto h-100" :class="`list-${numerus}`">
         <li v-for="(word, i) of visibleWords" :key="i">
             <NounsWordDisplay :word :numerus />
         </li>
