@@ -50,10 +50,12 @@ body[data-theme="dark"] {
     color: $light;
 
     --bs-border-color: rgba(66, 70, 73, 0.5);
+    --bs-primary-inverted: #{$primary};
 
     a { color: $primary-dark; }
     a:hover { color: lighten($primary-dark, 10%); }
     .text-primary { color: $primary-dark !important; }
+    .text-light { color: $dark !important; }
     .text-dark { color: $light !important; }
     .btn-primary { color: $light; }
     .btn-primary:hover { color: darken($white, 10%); }

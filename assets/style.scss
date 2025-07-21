@@ -100,6 +100,7 @@ body {
                     rgb(255,255,255)
             );
     min-height: 100vh;
+    --bs-primary-inverted: #{$primary-dark};
 }
 
 .container {
@@ -197,6 +198,10 @@ blockquote {
 
 strike, .text-strike {
     text-decoration: line-through;
+}
+
+.text-primary-inverted {
+    color: var(--bs-primary-inverted) !important;
 }
 
 form[inert] {

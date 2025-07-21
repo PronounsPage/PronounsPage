@@ -30,6 +30,8 @@ const abbrs = computed((): Record<string, string | null> => dissectedWord.value.
 const mainWord = computed((): NounWord => dissectedWord.value.mainWord);
 
 const declensionByCase = computed(() => resolveDeclensionByCase(mainWord.value, props.numerus, nounsData));
+
+const nounConvention = computed(() => getWithKey(nounsData.conventions, mainWord.value.convention));
 </script>
 
 <template>
@@ -39,6 +41,11 @@ const declensionByCase = computed(() => resolveDeclensionByCase(mainWord.value, 
             {{ ' ' }}
         </template><Spelling :text="resolveFirstDeclension(mainWord, numerus, nounsData)" />
         <template v-if="declensionByCase" #content>
+            <template v-if="nounConvention">
+                <NuxtLink :to="nounConvention.key" class="text-primary-inverted">
+                    <Spelling :text="nounConvention.name" />
+                </NuxtLink>
+            </template>
             <NounsDeclension
                 v-if="config.nouns.declension?.enabled"
                 :word="mainWord"
