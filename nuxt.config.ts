@@ -166,7 +166,7 @@ export default defineNuxtConfig({
         css: {
             preprocessorOptions: {
                 scss: {
-                    api: 'legacy',
+                    quietDeps: true,
                 },
             },
         },
