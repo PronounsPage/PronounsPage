@@ -1,4 +1,0 @@
-{
-    // necessary for a peculiar edge case where the symlinked locale to data/ yields an error with ESLint
-    "extends": "../tsconfig.json"
-}
