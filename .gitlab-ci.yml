@@ -112,7 +112,6 @@ build:
     artifacts:
         access: developer
         paths:
-            - '.nuxt/tsconfig.json'
             - '.output'
             - 'locale'
             - 'migrations'
@@ -129,7 +128,6 @@ build:
             - 'package.json'
             - 'pnpm-lock.yaml'
             - 'run-wrapper.sh'
-            - 'tsconfig.json'
         exclude:
             - 'locale/*/docs/*'
             - 'locale/*/img/*'
