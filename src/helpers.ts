@@ -288,6 +288,10 @@ export const isGrantedForUser = (
         return user.roles.split('|').includes('*');
     }
 
+    if (!user.roles || user.roles === '') {
+        return false;
+    }
+
     for (const permission of user.roles.split('|')) {
         if (permission === PermissionAreas.All && !RESTRICTED_AREAS.includes(requestedArea)) {
             return true;
@@ -296,14 +300,19 @@ export const isGrantedForUser = (
         const [givenLocale, givenArea] = permission.split('-');
 
         if (
-            (!(['*', requestedLocale].includes(givenLocale) || requestedLocale === null)) ||
+            (givenLocale && givenLocale !== '*' && givenLocale !== requestedLocale) ||
             (givenArea === PermissionAreas.External && requestedArea !== PermissionAreas.External) ||
             (givenArea === PermissionAreas.Null && requestedArea !== PermissionAreas.Null)
         ) {
             continue;
         }
 
-        if (givenArea === requestedArea || requestedArea === '' || requestedArea === 'panel') {
+        if (
+            (givenArea === PermissionAreas.All && !RESTRICTED_AREAS.includes(requestedArea)) ||
+            givenArea === requestedArea ||
+            requestedArea === '' ||
+            requestedArea === 'panel'
+        ) {
             return true;
         }
     }
