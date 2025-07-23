@@ -275,7 +275,7 @@ export enum PermissionAreas {
 const RESTRICTED_AREAS = ['code', 'org', 'impersonate', 'community'];
 
 export const isPermissionArea = (value: string): value is PermissionAreas => {
-    return Boolean(PermissionAreas[value as keyof typeof PermissionAreas]);
+    return Boolean(Object.values(PermissionAreas).includes(value as PermissionAreas));
 };
 
 export const isGrantedForUser = (
