@@ -1,5 +1,6 @@
 title: 'lipu pi nimi mi'
 domain: 'tok.pronouns.page'
+description: 'lipu pi nimi jan pona'
 
 home:
     link: 'lipu open'
@@ -29,6 +30,8 @@ home:
             ken la mi toki e nasin jan e jan wan ala.
             nimi o pona lon ni kin.
 
+pronunciation:
+    play: 'o kalama e toki ni'
 community:
     header: 'kulupu'
     headerLong: 'kulupu tonsi'
@@ -76,13 +79,14 @@ contact:
     header: 'o toki tawa mi'
     authors: 'jan mama lipu'
     groups:
+        calendar: 'ilo pi lipu tenpo kule'
         shop: 'o esun'
     faq: >
         sina wile e sona la, nanpa wan la o lukin e {/faq=lipu pi sona suli}. sona wile li lon ala la o toki tawa mi.
     technical: >
         sina wile ala wile e sona ilo? anu la sina lukin e <strong>pakala</strong>? wile la o toki tawa mi mute. nimi
-        sina en ijo mute pi wile sina o lon toki. <strong>o toki mute.</strong>mi wile sona e ni: sitelen pakala li toki e
-        seme? sina lon ilo lili anu ilo suli anu seme? sina lukin e ilo ni kepeken nasin seme? mi wile e pakala sama la
+        sina en ijo mute pi wile sina o lon toki. <strong>o toki mute.<strong> mi wile sona e ni: sitelen pakala li toki
+        e seme? sina lon ilo lili anu ilo suli anu seme? sina lukin e ilo ni kepeken nasin seme? mi wile e pakala sama la
         mi o seme? sina ken ala ken pana e sitelen? ken la, namako ilo li pakala e lipu ni. wile la <strong>sina ken
         weka</strong> e namako ilo. ken la, ni li pona e pakala.
     hate: >
@@ -129,7 +133,7 @@ contact:
                 - 'sina pana e toki tawa ale lon lipu ante seme?'
                 - 'sina pali ala pali sama ni lon tenpo pini: sina utala tawa pona kulupu?'
                 - 'sina wile pana e pali seme?'
-        upcoming: 'toki ante (ona la pali lipu li pini ala)'
+        upcoming: 'toki ni li kama lon tenpo kama'
     contribute:
         header: 'o pana e pali'
         intro: >
@@ -177,6 +181,7 @@ user:
         placeholder: 'ilo Email la nimi sina (ilo ni la sina jo e nimi la ni kin li ken)'
         action: 'o lon'
         emailSent: 'mi pana e nanpa nasa luka wan tawa sina <strong>%email%</strong>. o pana e nanpa lon ni. nanpa ni li ken e sina lon tenpo wan taso lon tenpo poka taso.'
+        userNotFound: 'sijelo ni li lon ala.'
         email:
             subject: 'nanpa nasa sina li {{code}}'
             instruction: 'o pana e nanpa ni lon ilo la mi kama sona e sina:'
@@ -184,7 +189,10 @@ user:
         why: >
             sina kama lon ilo la sina ken pali e lipu sina ({/@example=sama lipu ni}).
         passwordless: 'ilo li wile ala e ni: sina pali e nimi len open. {https://avris.it/blog/passwords-are-passé=o kama sona e nasin ante mi.}'
-        deprecated: 'pakala'
+        instancePlaceholder: 'nimi ilo ma'
+        domainPlaceholder: 'nimi ilo'
+        deprecated: 'ken pakala'
+        broken: 'pakala 😢'
     code:
         action: 'o lon'
         invalid: 'nanpa li ike.'
@@ -196,10 +204,11 @@ user:
         changeEmail:
             header: 'ilo Email la nimi sina'
             action: 'o ante e nimi pi ilo Email'
-    logout: 'o weka tan ilo @%username%'
+    logout: 'o weka tan sijelo @%username%'
     avatar:
         header: 'sitelen'
         change: 'o ante e sitelen'
+        social: 'wile la sina ken pana e sitelen tan sijelo sina pi ma ante. o luka e ma wile lon anpa.'
     deleteAccount: 'o moli e sijelo mi @%username%'
     socialConnection:
         header: 'nasin kama'
@@ -208,13 +217,21 @@ user:
         refresh: 'o sin'
         disconnect: 'o weka e ni'
     mfa:
-        header: 'ilo ante sina la mi ken sona e ni: sina sina a.'
+        header: 'ilo ante sina (la mi ken sona e ni: sina sina a)'
         enable: 'o pana e ilo ante sina'
+        disable: 'o pini e nasin awen'
+        disableConfirm: 'sina <strong>wile ala wile</strong> pini e nasin awen?'
         recovery:
             header: 'nanpa awen'
+            save: >
+                o awen e nanpa ni. ni la sina ken ala kepeken ilo sina la sina ken pana e nanpa ni tawa lipu li awen ken
+                kama lon sijelo sina.
+            saved: 'pona a, mi awen e ona!'
+            enter: 'o pana e nanpa awen'
     modMessage:
-        subject: 'toki tan lawa lipu'
-        intro: 'toki! lawa lipu li pana e toki ni tawa sina:'
+        subject: 'toki tan jan awen'
+        intro: 'toki! jan awen pi ma ni li toki e ni tawa sina:'
+        respond: 'sina wile pana e toki tawa ona la o pana e sitelen lon lipu Email ni.'
     qr:
         header: 'sitelen QR'
     accountSwitch:
@@ -246,7 +263,7 @@ profile:
         detect: 'o sona tan ilo sina'
         publishArea: 'lipu la ma suli sina o lon sama ni:'
         publishLocation: 'lipu la poka sina o lon sama ni:'
-        time: 'mi la tenpo ni li %time% lon tenpo suno %weekday%'
+        time: 'mi la tenpo ni li %time% lon tenpo %weekday%'
         approximate: 'ni li ma poka suli taso'
         areas:
             Africa: 'ma Apika'
@@ -341,6 +358,7 @@ profile:
             ijo sama li lon lipu sina la o pona tawa jan lukin o toki e ken ike pi ijo ni tawa ona.
             toki li ken sama ni: "mi toki lili e telo nasa", "toki pi wile unpa li lon",
             "mi toki e tenpo ni: jan li wile pakala e jan pi olin kule"...
+    example: 'o lukin e lipu tawa jan pi lon ala'
     share:
         customise: 'nasin nasin'
         local: 'o tawa lipu pi toki ni taso'
@@ -350,6 +368,8 @@ profile:
         headerShort: 'awen lipu'
         export:
             action: 'o awen e lipu sina'
+        import:
+            action: 'o kepeken lipu awen'
     flagsCustomForm:
         altExample: 'toki sitelen li ken sama ni:'
     markdown:
@@ -366,14 +386,28 @@ profile:
             - 'sitelen lili nasa o \_kule ala\_ la o kepeken palisa `\` pi tawa pini'
     calendar:
         header: 'lipu tenpo'
+        info:
+            - >
+                ma ni la sina ken pali e lipu tenpo sina. ona li kama lon lipu pi nimi sina. kin la sina wile la ona li
+                ken kama lon lipu tenpo pi ilo sina.
+            - >
+                tenpo mute li lon lipu ni. sina wile la o pana e ona tawa lipu tenpo sina. kin la sina ken pana e tenpo
+                ante sina. tenpo li ken sama ni: tenpo ni la mi toki e kule mi tawa ale. sama ni: tenpo ni la mi open
+                ante e sijelo mi tawa kule ante. sama ni: tenpo ni la mi ante e nimi mi.
         customEvents:
             name: 'nimi tenpo (sama ni: "tenpo ni la mi open ante e sijelo mi tawa kule ante")'
             disclaimer: 'jan pi lipu ni li pana e tenpo ni'
             header: 'tenpo ante'
             validation:
                 missingDate: 'o pana e tenpo'
+                invalidDate: 'tenpo ni li lon ala'
                 missingName: 'o pana e nimi tenpo'
             comment: '(sina wile la) o toki e ijo'
+            month: 'sike mun'
+            day: 'tenpo suno'
+        publicEvents:
+            header: 'tenpo tan lipu tenpo pi kule nasa'
+    lastUpdate: 'lipu li kama ante lon tenpo'
 
 share: 'o pana e ni tawa jan ante'
 
@@ -623,10 +657,14 @@ translationMode:
     revert: 'o weka e ante'
 
 flags:
+    Bear: 'mi mije li olin e mije li wawa sama soweli suli'
     Cis_Ally: 'mi tonsi ala li pona e kulupu tonsi'
 
 flags_alt:
     Progress_Pride_: 'sitelen kule leko la palisa kule supa luka wan li lon li kule ni:. loje en loje jelo en jelo en laso jelo en laso en laso loje. poka open la leko suli pi poka tu wan li lon li ni tawa lukin: ona li tawa tan poka open tawa poka pini. ona la palisa kule mute li lon li kule ni tan poka open: jelo en walo en loje walo en laso walo en kule ma pimeja en pimeja. jelo la sike laso loje lili li lon insa.'
 
 calendar:
+    events:
+        nonmonogamy_visibility_day: '{https://www.dayofvisibility.com/=tenpo pi olin pi jan mute}'
+        aromantic_visibility_day: 'tenpo suno pi jan pi olin ala'
     start: 'open'
