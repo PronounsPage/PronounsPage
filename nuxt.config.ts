@@ -61,11 +61,9 @@ if (process.platform === 'win32') {
     __dirname = __dirname.slice(1);
 }
 
-const tsConfig = {
-    compilerOptions: {
-        allowImportingTsExtensions: true,
-        noUncheckedIndexedAccess: false,
-    },
+const compilerOptions = {
+    allowImportingTsExtensions: true,
+    noUncheckedIndexedAccess: false,
 };
 
 const esBuildOptions = {
@@ -128,7 +126,9 @@ export default defineNuxtConfig({
     compatibilityDate: '2024-07-06',
     nitro: {
         typescript: {
-            tsConfig,
+            tsConfig: {
+                compilerOptions,
+            },
         },
         rollupConfig: {
             external: [
@@ -230,7 +230,24 @@ export default defineNuxtConfig({
     typescript: {
         typeCheck: !process.env.RUN_SNAPSHOT_TESTS &&
             (process.env.APP_ENV || process.env.NODE_ENV) !== 'production',
-        tsConfig,
+        tsConfig: {
+            compilerOptions,
+            include: ['../locale/**/*.vue'],
+        },
+        nodeTsConfig: {
+            compilerOptions: {
+                ...compilerOptions,
+                paths: {
+                    '~~/*': ['../*'],
+                },
+            },
+            include: ['../eslint.config.ts', '../vitest.config.ts', '../shared/types/*.d.ts'],
+        },
+        sharedTsConfig: {
+            compilerOptions,
+            include: ['../locale/**/*'],
+            exclude: ['../locale/**/*.vue'],
+        },
     },
     postcss: {
         plugins: {
@@ -240,11 +257,6 @@ export default defineNuxtConfig({
         },
     },
     hooks: {
-        'prepare:types'({ nodeTsConfig, sharedTsConfig }) {
-            // somewhy, allowImportingTsExtensions is ignored in Nuxt
-            nodeTsConfig.compilerOptions = { ...nodeTsConfig.compilerOptions, ...tsConfig.compilerOptions };
-            sharedTsConfig.compilerOptions = { ...sharedTsConfig.compilerOptions, ...tsConfig.compilerOptions };
-        },
         async 'pages:extend'(routes) {
             for (const code of codes) {
                 for (const subroute of configByLocale[code].nouns.subroutes || []) {
