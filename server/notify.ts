@@ -8,7 +8,7 @@ import mailer from './mailer.ts';
 
 import { loadTranslator } from '~/server/data.ts';
 import { newDate, isGrantedForUser, isPermissionArea } from '~/src/helpers.ts';
-import type { PermissionArea } from '~/src/helpers.ts';
+import type { PermissionAreas } from '~/src/helpers.ts';
 
 const shouldNotify = (frequency: number) => {
     if (frequency === 0) {
@@ -26,7 +26,7 @@ async function notify() {
     const db = await dbConnection();
 
     const awaitingModeration: {
-        type: PermissionArea | string & {};
+        type: PermissionAreas & {};
         locale: string;
         c: number;
     }[] = [

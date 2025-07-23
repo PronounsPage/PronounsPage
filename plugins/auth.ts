@@ -7,7 +7,7 @@ import { isGrantedForUser, parseUserJwt } from '../src/helpers.ts';
 import type { Account, User } from '../src/user.ts';
 import { useMainStore } from '../store/index.ts';
 
-import type { PermissionArea } from '~/src/helpers.ts';
+import { PermissionAreas } from '~/src/helpers.ts';
 
 declare module '#app' {
     interface NuxtApp {
@@ -43,7 +43,7 @@ export default defineNuxtPlugin(async (nuxtApp) => {
     }
 
     const user = () => store.user;
-    const isGranted = (area: PermissionArea = '', locale = null): boolean => {
+    const isGranted = (area: PermissionAreas = PermissionAreas.Null, locale = null): boolean => {
         return !!store.user &&
             !!store.user.authenticated &&
             isGrantedForUser(store.user, locale || config.locale, area)

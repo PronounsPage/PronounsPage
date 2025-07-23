@@ -251,57 +251,56 @@ export const randomItemWeighted = <T extends WeightedItem>(array: T[]): T => {
 
 export const randomNumber = (min: number, max: number): number => Math.floor(random() * (max - min + 1)) + min;
 
-export const PERMISSION_AREAS = [
-    '*',
-    'basic',
-    'panel',
-    'users',
-    'sources',
-    'nouns',
-    'terms',
-    'inclusive',
-    'census',
-    'names',
-    'translations',
-    'code',
-    'org',
-    'impersonate',
-    'community',
-    'blog',
-    'external',
-] as const;
+export enum PermissionAreas {
+    All = '*',
+    Basic = 'basic',
+    Panel = 'panel',
+    Users = 'users',
+    Sources = 'sources',
+    Nouns = 'nouns',
+    Terms = 'terms',
+    Inclusive = 'inclusive',
+    Census = 'census',
+    Names = 'names',
+    Translations = 'translations',
+    Code = 'code',
+    Org = 'org',
+    Impersonate = 'impersonate',
+    Community = 'community',
+    Blog = 'blog',
+    External = 'external',
+    Null = '',
+}
 
 const RESTRICTED_AREAS = ['code', 'org', 'impersonate', 'community'];
 
-export type PermissionArea = typeof PERMISSION_AREAS[number] | '';
-
-export const isPermissionArea = (value: string): value is PermissionArea => {
-    return (PERMISSION_AREAS as readonly string[]).includes(value);
+export const isPermissionArea = (value: string): value is PermissionAreas => {
+    return Boolean(PermissionAreas[value as keyof typeof PermissionAreas]);
 };
 
-export const isGrantedForUser = (user: Pick<User, 'roles'>, requestedLocale: string | null, requestedArea: PermissionArea = ''): boolean => {
-    if (requestedArea === '*') {
+export const isGrantedForUser = (
+    user: Pick<User, 'roles'>,
+    requestedLocale: string | null,
+    requestedArea: PermissionAreas = PermissionAreas.Null,
+): boolean => {
+    if (requestedArea === PermissionAreas.All) {
         // only super-admin
         return user.roles.split('|').includes('*');
     }
 
     for (const permission of user.roles.split('|')) {
-        if (permission === '*' && !RESTRICTED_AREAS.includes(requestedArea)) {
+        if (permission === PermissionAreas.All && !RESTRICTED_AREAS.includes(requestedArea)) {
             return true;
         }
 
         const [givenLocale, givenArea] = permission.split('-');
 
-        if (!(givenLocale === '*' || givenLocale === requestedLocale || requestedLocale === null)) {
+        if (
+            (!(['*', requestedLocale].includes(givenLocale) || requestedLocale === null)) ||
+            (givenArea === PermissionAreas.External && requestedArea !== PermissionAreas.External) ||
+            (givenArea === PermissionAreas.Null && requestedArea !== PermissionAreas.Null)
+        ) {
             continue;
-        }
-
-        if (givenArea === 'external' && requestedArea !== 'external') {
-            continue;
-        }
-
-        if (givenArea === '*' && !RESTRICTED_AREAS.includes(requestedArea)) {
-            return true;
         }
 
         if (givenArea === requestedArea || requestedArea === '' || requestedArea === 'panel') {
@@ -568,9 +567,9 @@ export const deepSet = (obj: object, path: string, value: unknown): void => {
 
 type AdminUser = Pick<User, 'username' | 'email' | 'roles' | 'adminNotifications'>;
 
-export const findAdmins = async (db: Database, locale: string, area: PermissionArea): Promise<AdminUser[]> => {
+export const findAdmins = async (db: Database, locale: string, area: PermissionAreas): Promise<AdminUser[]> => {
     const admins = await db.all<AdminUser>('SELECT username, email, roles, adminNotifications FROM users WHERE (roles != \'\' AND roles != \'*-external\')');
-    return admins.filter((admin) => isGrantedForUser(admin, locale, area));
+    return admins.filter((admin) => isGrantedForUser(admin, locale, area as PermissionAreas));
 };
 
 export const isValidLink = (url: string | URL): boolean => {

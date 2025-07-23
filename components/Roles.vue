@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import allLocalesRaw from '~/locale/locales.ts';
-import { PERMISSION_AREAS } from '~/src/helpers.js';
+import { PermissionAreas } from '~/src/helpers.js';
 import type { User } from '~/src/user.ts';
 
 const allLocales = ['*'];
@@ -32,7 +32,9 @@ const save = async () => {
         return `${r.locale}-${r.area}`;
     }).join('|');
 
-    await dialogue.confirm(translator.translate('admin.user.confirmRole', { username: props.user.username, role: roles }));
+    await dialogue.confirm(
+        translator.translate('admin.user.confirmRole', { username: props.user.username, role: roles }),
+    );
 
     await dialogue.postWithAlertOnError(`/api/user/${props.user.id}/set-roles`, { roles });
 
@@ -49,7 +51,7 @@ const save = async () => {
                 </option>
             </select>
             <select v-model="s.val.area" class="form-control">
-                <option v-for="area in PERMISSION_AREAS" :key="area" :value="area">
+                <option v-for="area in Object.values(PermissionAreas)" :key="area" :value="area">
                     {{ area }}
                 </option>
             </select>
