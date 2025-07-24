@@ -16,6 +16,7 @@ import {
     handleErrorAsync,
     obfuscateEmail,
     newDate,
+    PermissionAreas,
 } from '../../src/helpers.ts';
 import type { Authenticator, User } from '../../src/user.ts';
 import { usernameRegex, usernameUnsafeRegex } from '../../src/username.ts';
@@ -715,7 +716,7 @@ router.post('/user/delete', handleErrorAsync(async (req, res) => {
 }));
 
 router.post('/user/data-erasure/:id', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted('*') && !req.isGranted('community')) {
+    if (!req.isGranted(PermissionAreas.All) && !req.isGranted(PermissionAreas.Community)) {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
@@ -728,7 +729,7 @@ router.post('/user/data-erasure/:id', handleErrorAsync(async (req, res) => {
 }));
 
 router.post('/user/:id/set-roles', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted('*')) {
+    if (!req.isGranted(PermissionAreas.All)) {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
@@ -951,8 +952,11 @@ router.get('/user/logout-universal', handleErrorAsync(async (req, res) => {
 }));
 
 const canImpersonate = (req: Request) => {
-    return req.isGranted('*') || req.isGranted('impersonate') ||
-        ((req.isGranted('users') || req.isGranted('community')) && ['example@pronouns.page'].includes(req.params.email))
+    return req.isGranted(PermissionAreas.All) || req.isGranted(PermissionAreas.Impersonate) ||
+        (
+            (req.isGranted(PermissionAreas.Users) || req.isGranted(PermissionAreas.Community)) &&
+            ['example@pronouns.page'].includes(req.params.email)
+        )
     ;
 };
 

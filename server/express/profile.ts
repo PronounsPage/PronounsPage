@@ -20,6 +20,7 @@ import {
     isValidLink,
     newDate,
     sha256,
+    PermissionAreas,
 } from '../../src/helpers.ts';
 import { normaliseUrl } from '../../src/links.ts';
 import type { Opinion } from '../../src/opinions.ts';
@@ -541,7 +542,7 @@ const fetchProfilesRoute = async (
     user: Partial<Omit<User, 'bannedTerms'>> & { avatar?: string; bannedTerms?: string | string[] },
 ): Promise<Response> => {
     const isSelf = !!req.user && req.user.username === req.params.username;
-    const isAdmin = req.isGranted('users') || req.isGranted('community');
+    const isAdmin = req.isGranted(PermissionAreas.Users) || req.isGranted(PermissionAreas.Community);
     const opts = new ProfileOptions(req.query, req.locales);
     const isBlocked = await isUserBlocked(req.db, req.user, user as User);
 

@@ -2,6 +2,7 @@ import SQL from 'sql-template-strings';
 
 import { getLocale, loadConfig } from '~/server/data.ts';
 import { linkOtherVersions } from '~/server/sources.ts';
+import { PermissionAreas } from '~/src/helpers.ts';
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
@@ -16,7 +17,7 @@ export default defineEventHandler(async (event) => {
         LEFT JOIN users u ON s.submitter_id = u.id
         WHERE s.locale = ${locale}
         AND s.deleted = 0
-        AND s.approved >= ${isGranted('sources') ? 0 : 1}
+        AND s.approved >= ${isGranted(PermissionAreas.Sources) ? 0 : 1}
         AND s.id = ${id}
     `));
 });

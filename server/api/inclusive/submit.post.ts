@@ -5,6 +5,7 @@ import { auditLog } from '~/server/audit.ts';
 import { getLocale, loadConfig } from '~/server/data.ts';
 import { approveInclusiveEntry } from '~/server/inclusive.ts';
 import { isAllowedToPost } from '~/server/user.ts';
+import { PermissionAreas } from '~/src/helpers.ts';
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
@@ -36,7 +37,7 @@ export default defineEventHandler(async (event) => {
     `);
     await auditLog({ user }, 'inclusive/submitted', { ...body });
 
-    if (isGranted('inclusive')) {
+    if (isGranted(PermissionAreas.Inclusive)) {
         await approveInclusiveEntry(db, id, locale);
         await auditLog({ user }, 'inclusive/approved', { id });
     }

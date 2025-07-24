@@ -6,7 +6,7 @@ import sha1 from 'sha1';
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
-import { groupBy, handleErrorAsync } from '../../src/helpers.ts';
+import { groupBy, handleErrorAsync, PermissionAreas } from '../../src/helpers.ts';
 import { intersection, difference } from '../../src/sets.ts';
 import { buildChart } from '../../src/stats.ts';
 import { auditLog } from '../audit.ts';
@@ -156,7 +156,7 @@ interface Count {
 }
 
 router.get('/census/count', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted('census')) {
+    if (!req.isGranted(PermissionAreas.Census)) {
         return res.json({
             all: 0,
             nonbinary: 0,
@@ -227,7 +227,7 @@ const calculateAggregate = (config: Aggregate, answer: Set<number | string>): bo
 };
 
 router.get('/census/export/:edition?', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted('census')) {
+    if (!req.isGranted(PermissionAreas.Census)) {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
@@ -283,7 +283,7 @@ router.get('/census/export/:edition?', handleErrorAsync(async (req, res) => {
 }));
 
 router.get('/census/moderation/queue', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted('census')) {
+    if (!req.isGranted(PermissionAreas.Census)) {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
@@ -305,7 +305,7 @@ router.get('/census/moderation/queue', handleErrorAsync(async (req, res) => {
 }));
 
 router.post('/census/moderation/decide', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted('census')) {
+    if (!req.isGranted(PermissionAreas.Census)) {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 

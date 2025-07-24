@@ -3,7 +3,7 @@ import { getH3Event } from 'h3-express';
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
-import { findAdmins, handleErrorAsync } from '../../src/helpers.ts';
+import { findAdmins, handleErrorAsync, PermissionAreas } from '../../src/helpers.ts';
 import { auditLog } from '../audit.ts';
 
 import { deduplicateEmailPreset } from './user.ts';
@@ -37,11 +37,11 @@ router.post('/translations/propose', handleErrorAsync(async (req, res) => {
 
     await auditLog(req, 'translations/proposed', {
         locale,
-        autoApproved: req.isGranted('translations'),
+        autoApproved: req.isGranted(PermissionAreas.Translations),
         changes: req.body.changes,
     });
 
-    for (const { email } of await findAdmins(req.db, locale, 'translations')) {
+    for (const { email } of await findAdmins(req.db, locale, PermissionAreas.Translations)) {
         await deduplicateEmailPreset(req.db, email, 'translationProposed', await loadTranslator(locale), { locale });
     }
 
@@ -49,7 +49,7 @@ router.post('/translations/propose', handleErrorAsync(async (req, res) => {
 }));
 
 router.get('/translations/proposals', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted('translations') && !req.isGranted('code')) {
+    if (!req.isGranted(PermissionAreas.Translations) && !req.isGranted(PermissionAreas.Code)) {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
@@ -72,7 +72,7 @@ router.get('/translations/proposals', handleErrorAsync(async (req, res) => {
 }));
 
 router.post('/translations/reject-proposal', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted('translations')) {
+    if (!req.isGranted(PermissionAreas.Translations)) {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
@@ -89,7 +89,7 @@ router.post('/translations/reject-proposal', handleErrorAsync(async (req, res) =
 }));
 
 router.post('/translations/accept-proposal', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted('translations')) {
+    if (!req.isGranted(PermissionAreas.Translations)) {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
@@ -97,7 +97,7 @@ router.post('/translations/accept-proposal', handleErrorAsync(async (req, res) =
 
     await req.db.get(SQL`UPDATE translations SET status = ${TRANSLATION_STATUS.APPROVED} WHERE id = ${req.body.id}`);
 
-    for (const { email } of await findAdmins(req.db, locale, 'code')) {
+    for (const { email } of await findAdmins(req.db, locale, PermissionAreas.Code)) {
         await deduplicateEmailPreset(req.db, email, 'translationToMerge', await loadTranslator(locale), { locale });
     }
 
@@ -107,7 +107,7 @@ router.post('/translations/accept-proposal', handleErrorAsync(async (req, res) =
 }));
 
 router.post('/translations/unapprove-proposal', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted('translations')) {
+    if (!req.isGranted(PermissionAreas.Translations)) {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
@@ -121,7 +121,7 @@ router.post('/translations/unapprove-proposal', handleErrorAsync(async (req, res
 }));
 
 router.post('/translations/proposals-done', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted('code')) {
+    if (!req.isGranted(PermissionAreas.Code)) {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
@@ -136,7 +136,7 @@ router.post('/translations/proposals-done', handleErrorAsync(async (req, res) =>
 }));
 
 router.get('/translations/contributors', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted('translations') && !req.isGranted('code')) {
+    if (!req.isGranted(PermissionAreas.Translations) && !req.isGranted(PermissionAreas.Code)) {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 

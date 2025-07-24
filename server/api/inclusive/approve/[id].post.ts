@@ -1,13 +1,14 @@
 import { auditLog } from '~/server/audit.ts';
 import { getLocale, loadConfig } from '~/server/data.ts';
 import { approveInclusiveEntry } from '~/server/inclusive.ts';
+import { PermissionAreas } from '~/src/helpers.ts';
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
     checkIsConfigEnabledOr404(await loadConfig(locale), 'inclusive');
 
     const { user, isGranted } = await useAuthentication(event);
-    if (!isGranted('inclusive')) {
+    if (!isGranted(PermissionAreas.Inclusive)) {
         throw createError({
             status: 401,
             statusMessage: 'Unauthorised',

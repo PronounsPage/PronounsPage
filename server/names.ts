@@ -2,6 +2,7 @@
 import SQL from 'sql-template-strings';
 
 import type { Database } from '~/server/db.ts';
+import { PermissionAreas } from '~/src/helpers.ts';
 import type { User } from '~/src/user.ts';
 
 interface NameRow {
@@ -36,13 +37,13 @@ export const getNameEntries = defineCachedFunction(async (
             LEFT JOIN users u ON n.author_id = u.id
             WHERE n.locale = ${locale}
             AND n.deleted = 0
-            AND n.approved >= ${isGranted('names') ? 0 : 1}
+            AND n.approved >= ${isGranted(PermissionAreas.Names) ? 0 : 1}
             ORDER BY n.approved, n.name
         `);
 }, {
     name: 'names',
     getKey: (db, isGranted, locale) => locale,
-    shouldBypassCache: (db, isGranted) => isGranted('names'),
+    shouldBypassCache: (db, isGranted) => isGranted(PermissionAreas.Names),
     maxAge: 24 * 60 * 60,
 });
 

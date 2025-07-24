@@ -5,6 +5,7 @@ import { auditLog } from '~/server/audit.ts';
 import { getLocale, loadConfig } from '~/server/data.ts';
 import { approveNounEntry } from '~/server/nouns.ts';
 import { isAllowedToPost } from '~/server/user.ts';
+import { PermissionAreas } from '~/src/helpers.ts';
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
@@ -39,7 +40,7 @@ export default defineEventHandler(async (event) => {
     `);
     await auditLog({ user }, 'nouns/submitted', body);
 
-    if (isGranted('nouns')) {
+    if (isGranted(PermissionAreas.Nouns)) {
         await approveNounEntry(db, id, locale);
         await auditLog({ user }, 'nouns/approved', { id });
     }

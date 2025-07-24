@@ -4,6 +4,7 @@ import SQL from 'sql-template-strings';
 import { getLocale, loadConfig, loadTranslator } from '~/server/data.ts';
 import { registerLocaleFont } from '~/server/localeFont.ts';
 import type { NounRow } from '~/server/nouns.ts';
+import { PermissionAreas } from '~/src/helpers.ts';
 import { availableGenders, iconUnicodesByGender, longIdentifierByGender } from '~/src/nouns.ts';
 
 export default defineEventHandler(async (event) => {
@@ -26,7 +27,7 @@ export default defineEventHandler(async (event) => {
         SELECT * FROM nouns
         WHERE locale = ${locale}
         AND id = ${id}
-        AND approved >= ${isGranted('nouns') ? 0 : 1}
+        AND approved >= ${isGranted(PermissionAreas.Nouns) ? 0 : 1}
         AND deleted = 0
     `);
 

@@ -5,7 +5,7 @@ import { auditLog } from '~/server/audit.ts';
 import { getLocale, loadConfig } from '~/server/data.ts';
 import { approveSourceEntry } from '~/server/sources.ts';
 import { isAllowedToPost } from '~/server/user.ts';
-import { clearKey } from '~/src/helpers.ts';
+import { clearKey, PermissionAreas } from '~/src/helpers.ts';
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
@@ -38,7 +38,7 @@ export default defineEventHandler(async (event) => {
     `);
     await auditLog({ user }, 'sources/submitted', body);
 
-    if (isGranted('sources')) {
+    if (isGranted(PermissionAreas.Sources)) {
         await approveSourceEntry(db, id, locale);
         await auditLog({ user }, 'sources/approved', { id });
     }

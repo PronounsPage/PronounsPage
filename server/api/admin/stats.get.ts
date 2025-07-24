@@ -1,8 +1,9 @@
 import { fetchStats } from '~/server/admin.ts';
+import { PermissionAreas } from '~/src/helpers.ts';
 
 export default defineEventHandler(async (event) => {
     const { isGranted } = await useAuthentication(event);
-    if (!isGranted('panel')) {
+    if (!isGranted(PermissionAreas.Panel)) {
         throw createError({
             status: 401,
             statusMessage: 'Unauthorised',
@@ -19,7 +20,8 @@ export default defineEventHandler(async (event) => {
     }
 
     for (const locale of Object.keys(stats.locales)) {
-        if (!isGranted('panel', locale)) {
+        if (!isGranted(PermissionAreas.Panel, locale)) {
+            // eslint-disable-next-line @typescript-eslint/no-dynamic-delete
             delete stats.locales[locale];
         }
     }

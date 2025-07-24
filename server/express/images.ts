@@ -10,7 +10,7 @@ import sharp from 'sharp';
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
-import { handleErrorAsync } from '../../src/helpers.ts';
+import { handleErrorAsync, PermissionAreas } from '../../src/helpers.ts';
 import { auditLog } from '../audit.ts';
 import { awsConfig, awsParams } from '../aws.ts';
 import { rootDir } from '../paths.ts';
@@ -132,7 +132,7 @@ router.get('/download/:filename*', handleErrorAsync(async (req, res) => {
 }));
 
 router.get('/downloads', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted('users') && !req.isGranted('community')) {
+    if (!req.isGranted(PermissionAreas.Users) && !req.isGranted(PermissionAreas.Community)) {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 

@@ -9,7 +9,7 @@ import {
     isGrantedForUser,
 } from '../src/helpers.ts';
 
-import type { PermissionArea } from '~/src/helpers.ts';
+import { PermissionAreas } from '~/src/helpers.ts';
 
 const controlSymbols = [
     {
@@ -152,13 +152,13 @@ class GrantTest {
     constructor(
         public readonly givenRoles: string,
         public readonly requestedLocale: string,
-        public readonly requestedArea: PermissionArea,
+        public readonly requestedArea: PermissionAreas,
         public readonly granted: boolean,
     ) {}
 }
 
 describe('access control', () => {
-    const SUPER_ADMIN = '*';
+    const SUPER_ADMIN = PermissionAreas.All;
     const LOCALE_ADMIN = 'pl-*|fr-nouns';
     const SUPER_ADMIN_PLUS_RESTRICTED = '*|*-code';
     const SECTION_ADMIN = '*-terms';
@@ -166,62 +166,67 @@ describe('access control', () => {
     const GUEST = '';
 
     test.each([
-        new GrantTest(SUPER_ADMIN, 'en', '*', true),
-        new GrantTest(SUPER_ADMIN, 'en', 'panel', true),
-        new GrantTest(SUPER_ADMIN, 'en', 'nouns', true),
-        new GrantTest(SUPER_ADMIN, 'en', 'code', false), // restricted area
-        new GrantTest(SUPER_ADMIN, 'en', 'external', true),
-        new GrantTest(SUPER_ADMIN, 'en', '', true),
+        new GrantTest(SUPER_ADMIN, 'en', PermissionAreas.All, true),
+        new GrantTest(SUPER_ADMIN, 'en', PermissionAreas.Panel, true),
+        new GrantTest(SUPER_ADMIN, 'en', PermissionAreas.Nouns, true),
+        new GrantTest(SUPER_ADMIN, 'en', PermissionAreas.Code, false), // restricted area
+        new GrantTest(SUPER_ADMIN, 'en', PermissionAreas.External, true),
+        new GrantTest(SUPER_ADMIN, 'en', PermissionAreas.Null, true),
 
-        new GrantTest(SUPER_ADMIN_PLUS_RESTRICTED, 'en', '*', true),
-        new GrantTest(SUPER_ADMIN_PLUS_RESTRICTED, 'en', 'panel', true),
-        new GrantTest(SUPER_ADMIN_PLUS_RESTRICTED, 'en', 'nouns', true),
-        new GrantTest(SUPER_ADMIN_PLUS_RESTRICTED, 'en', 'code', true),
-        new GrantTest(SUPER_ADMIN_PLUS_RESTRICTED, 'en', 'external', true),
-        new GrantTest(SUPER_ADMIN_PLUS_RESTRICTED, 'en', '', true),
+        new GrantTest(SUPER_ADMIN_PLUS_RESTRICTED, 'en', PermissionAreas.All, true),
+        new GrantTest(SUPER_ADMIN_PLUS_RESTRICTED, 'en', PermissionAreas.Panel, true),
+        new GrantTest(SUPER_ADMIN_PLUS_RESTRICTED, 'en', PermissionAreas.Nouns, true),
+        new GrantTest(SUPER_ADMIN_PLUS_RESTRICTED, 'en', PermissionAreas.Code, true),
+        new GrantTest(SUPER_ADMIN_PLUS_RESTRICTED, 'en', PermissionAreas.External, true),
+        new GrantTest(SUPER_ADMIN_PLUS_RESTRICTED, 'en', PermissionAreas.Null, true),
 
-        new GrantTest(LOCALE_ADMIN, 'en', '*', false), // super-admin area
-        new GrantTest(LOCALE_ADMIN, 'en', 'panel', false), // wrong locale
-        new GrantTest(LOCALE_ADMIN, 'en', 'nouns', false),
-        new GrantTest(LOCALE_ADMIN, 'en', 'code', false),
-        new GrantTest(LOCALE_ADMIN, 'en', 'external', false),
-        new GrantTest(LOCALE_ADMIN, 'en', '', false),
-        new GrantTest(LOCALE_ADMIN, 'pl', 'panel', true),
-        new GrantTest(LOCALE_ADMIN, 'pl', 'nouns', true),
-        new GrantTest(LOCALE_ADMIN, 'pl', 'code', false), // restricted area
-        new GrantTest(LOCALE_ADMIN, 'pl', 'external', true),
-        new GrantTest(LOCALE_ADMIN, 'pl', '', true),
-        new GrantTest(LOCALE_ADMIN, 'fr', 'nouns', true),
-        new GrantTest(LOCALE_ADMIN, 'fr', 'inclusive', false), // wrong area
-        new GrantTest(LOCALE_ADMIN, 'fr', '', true),
+        new GrantTest(LOCALE_ADMIN, 'en', PermissionAreas.All, false), // super-admin area
+        new GrantTest(LOCALE_ADMIN, 'en', PermissionAreas.Panel, false), // wrong locale
+        new GrantTest(LOCALE_ADMIN, 'en', PermissionAreas.Nouns, false),
+        new GrantTest(LOCALE_ADMIN, 'en', PermissionAreas.Code, false),
+        new GrantTest(LOCALE_ADMIN, 'en', PermissionAreas.External, false),
+        new GrantTest(LOCALE_ADMIN, 'en', PermissionAreas.Null, false),
+        new GrantTest(LOCALE_ADMIN, 'pl', PermissionAreas.Panel, true),
+        new GrantTest(LOCALE_ADMIN, 'pl', PermissionAreas.Nouns, true),
+        new GrantTest(LOCALE_ADMIN, 'pl', PermissionAreas.Code, false), // restricted area
+        new GrantTest(LOCALE_ADMIN, 'pl', PermissionAreas.External, true),
+        new GrantTest(LOCALE_ADMIN, 'pl', PermissionAreas.Null, true),
+        new GrantTest(LOCALE_ADMIN, 'fr', PermissionAreas.Nouns, true),
+        new GrantTest(LOCALE_ADMIN, 'fr', PermissionAreas.Inclusive, false), // wrong area
+        new GrantTest(LOCALE_ADMIN, 'fr', PermissionAreas.Null, true),
 
-        new GrantTest(SECTION_ADMIN, 'en', '*', false),
-        new GrantTest(SECTION_ADMIN, 'en', 'panel', true),
-        new GrantTest(SECTION_ADMIN, 'en', 'nouns', false),
-        new GrantTest(SECTION_ADMIN, 'en', 'terms', true),
-        new GrantTest(SECTION_ADMIN, 'en', 'code', false),
-        new GrantTest(SECTION_ADMIN, 'en', 'external', false),
-        new GrantTest(SECTION_ADMIN, 'pl', '*', false),
-        new GrantTest(SECTION_ADMIN, 'pl', 'panel', true),
-        new GrantTest(SECTION_ADMIN, 'pl', 'nouns', false),
-        new GrantTest(SECTION_ADMIN, 'pl', 'terms', true),
-        new GrantTest(SECTION_ADMIN, 'pl', 'code', false),
-        new GrantTest(SECTION_ADMIN, 'pl', 'external', false),
+        new GrantTest(SECTION_ADMIN, 'en', PermissionAreas.All, false),
+        new GrantTest(SECTION_ADMIN, 'en', PermissionAreas.Panel, true),
+        new GrantTest(SECTION_ADMIN, 'en', PermissionAreas.Nouns, false),
+        new GrantTest(SECTION_ADMIN, 'en', PermissionAreas.Terms, true),
+        new GrantTest(SECTION_ADMIN, 'en', PermissionAreas.Code, false),
+        new GrantTest(SECTION_ADMIN, 'en', PermissionAreas.External, false),
+        new GrantTest(SECTION_ADMIN, 'pl', PermissionAreas.All, false),
+        new GrantTest(SECTION_ADMIN, 'pl', PermissionAreas.Panel, true),
+        new GrantTest(SECTION_ADMIN, 'pl', PermissionAreas.Nouns, false),
+        new GrantTest(SECTION_ADMIN, 'pl', PermissionAreas.Terms, true),
+        new GrantTest(SECTION_ADMIN, 'pl', PermissionAreas.Code, false),
+        new GrantTest(SECTION_ADMIN, 'pl', PermissionAreas.External, false),
 
-        new GrantTest(EXTERNAL_CONTRIBUTOR, 'en', '*', false),
-        new GrantTest(EXTERNAL_CONTRIBUTOR, 'en', 'panel', false),
-        new GrantTest(EXTERNAL_CONTRIBUTOR, 'en', 'nouns', false),
-        new GrantTest(EXTERNAL_CONTRIBUTOR, 'en', 'code', false),
-        new GrantTest(EXTERNAL_CONTRIBUTOR, 'en', 'external', true),
-        new GrantTest(EXTERNAL_CONTRIBUTOR, 'en', '', false),
+        new GrantTest(EXTERNAL_CONTRIBUTOR, 'en', PermissionAreas.All, false),
+        new GrantTest(EXTERNAL_CONTRIBUTOR, 'en', PermissionAreas.Panel, false),
+        new GrantTest(EXTERNAL_CONTRIBUTOR, 'en', PermissionAreas.Nouns, false),
+        new GrantTest(EXTERNAL_CONTRIBUTOR, 'en', PermissionAreas.Code, false),
+        new GrantTest(EXTERNAL_CONTRIBUTOR, 'en', PermissionAreas.External, true),
+        new GrantTest(EXTERNAL_CONTRIBUTOR, 'en', PermissionAreas.Null, false),
 
-        new GrantTest(GUEST, 'en', '*', false),
-        new GrantTest(GUEST, 'en', 'panel', false),
-        new GrantTest(GUEST, 'en', 'nouns', false),
-        new GrantTest(GUEST, 'en', 'code', false),
-        new GrantTest(GUEST, 'en', 'external', false),
-        new GrantTest(GUEST, 'en', '', false),
-    ])('user with roles $givenRoles requesting $requestedArea in $requestedLocale', ({ givenRoles, requestedLocale, requestedArea, granted }) => {
-        expect(isGrantedForUser({ roles: givenRoles }, requestedLocale, requestedArea)).toBe(granted);
-    });
+        new GrantTest(GUEST, 'en', PermissionAreas.All, false),
+        new GrantTest(GUEST, 'en', PermissionAreas.Panel, false),
+        new GrantTest(GUEST, 'en', PermissionAreas.Nouns, false),
+        new GrantTest(GUEST, 'en', PermissionAreas.Code, false),
+        new GrantTest(GUEST, 'en', PermissionAreas.External, false),
+        new GrantTest(GUEST, 'en', PermissionAreas.Null, false),
+    ])(
+        'user with roles $givenRoles requesting $requestedArea in $requestedLocale',
+        ({ givenRoles, requestedLocale, requestedArea, granted }) => {
+            expect(
+                isGrantedForUser({ roles: givenRoles }, requestedLocale, requestedArea),
+            ).toBe(granted);
+        },
+    );
 });

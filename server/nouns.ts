@@ -5,7 +5,7 @@ import type { Database } from '~/server/db.ts';
 import type { UserRow } from '~/server/express/user.ts';
 import type { SourceRow } from '~/server/sources.ts';
 import type { IsGrantedFn } from '~/server/utils/useAuthentication.ts';
-import { clearKey } from '~/src/helpers.ts';
+import { clearKey, PermissionAreas } from '~/src/helpers.ts';
 import type { User } from '~/src/user.ts';
 
 export interface NounRow {
@@ -44,7 +44,7 @@ export const addVersions = async (
         LEFT JOIN users u ON s.submitter_id = u.id
         WHERE s.locale == ${locale}
         AND s.deleted = 0
-        AND s.approved >= ${isGranted('sources') ? 0 : 1}
+        AND s.approved >= ${isGranted(PermissionAreas.Sources) ? 0 : 1}
         AND s.key IN (`.append([...keys].join(',')).append(SQL`)
     `));
 
@@ -90,13 +90,13 @@ export const getNounEntries = defineCachedFunction(async (
             LEFT JOIN users u ON n.author_id = u.id
             WHERE n.locale = ${locale}
             AND n.deleted = 0
-            AND n.approved >= ${isGranted('nouns') ? 0 : 1}
+            AND n.approved >= ${isGranted(PermissionAreas.Nouns) ? 0 : 1}
             ORDER BY n.approved, n.masc
         `));
 }, {
     name: 'nouns',
     getKey: (db, isGranted, locale) => locale,
-    shouldBypassCache: (db, isGranted) => isGranted('nouns'),
+    shouldBypassCache: (db, isGranted) => isGranted(PermissionAreas.Nouns),
     maxAge: 24 * 60 * 60,
 });
 

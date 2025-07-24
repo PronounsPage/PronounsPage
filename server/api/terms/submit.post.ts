@@ -5,7 +5,7 @@ import { auditLog } from '~/server/audit.ts';
 import { getLocale, loadConfig } from '~/server/data.ts';
 import { approveTermEntry } from '~/server/terms.ts';
 import { isAllowedToPost } from '~/server/user.ts';
-import { clearKey } from '~/src/helpers.ts';
+import { clearKey, PermissionAreas } from '~/src/helpers.ts';
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
@@ -38,7 +38,7 @@ export default defineEventHandler(async (event) => {
     `);
     await auditLog({ user }, 'terms/submitted', body);
 
-    if (isGranted('terms')) {
+    if (isGranted(PermissionAreas.Terms)) {
         await approveTermEntry(db, id, locale);
         await auditLog({ user }, 'terms/approved', { id });
     }

@@ -2,6 +2,7 @@ import SQL from 'sql-template-strings';
 
 import { getLocale, loadConfig } from '~/server/data.ts';
 import { addVersions } from '~/server/nouns.ts';
+import { PermissionAreas } from '~/src/helpers.ts';
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
@@ -15,7 +16,7 @@ export default defineEventHandler(async (event) => {
         SELECT n.*, u.username AS author FROM nouns n
         LEFT JOIN users u ON n.author_id = u.id
         WHERE n.locale = ${locale}
-        AND n.approved >= ${isGranted('nouns') ? 0 : 1}
+        AND n.approved >= ${isGranted(PermissionAreas.Nouns) ? 0 : 1}
         AND n.deleted = 0
         AND (
             n.masc like ${term} OR
