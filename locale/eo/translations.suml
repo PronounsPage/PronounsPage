@@ -980,6 +980,87 @@ terms:
     header: 'Uzkondiĉoj'
     consent: 'Registrante vi akceptas la {/uzkondiĉoj=Uzkondiĉojn}.'
     lastUpdate: 'Lasta ĝisdatigo'
+    translationDisclaimer: >
+        La ĉi-suba teksto estas nur helpa traduko.
+        La ununura leĝe deviga versio de la uzkondiĉoj estas la anglalingva versio alirebla
+        {https://en.pronouns.page/terms=ĉi tie}.
+    content:
+        accounts:
+            header: 'Uzantoj kaj kontoj'
+            age: >
+                Oni ne rajtas krei konton, se tio estas malpermesita laŭ la leĝaro de onia jurisdikcio. Oni ne rajtas
+                krei konton, se oni aĝas malpli ol 13 jarojn. Persono aĝanta malpli ol 16 jarojn bezonas konsenton de sia
+                gepatro aŭ kuratoro.
+            inactivity: >
+                Kontoj sen iuj ajn kartoj kaj sen aktiveco foriĝas post 30 tagoj kaj ties uzantonomoj estas tiam denove
+                uzeblaj.
+            termination: >
+                Ni povas, sen atentigo aŭ sen respondeco, por iu ajn kialo kaj eĉ sen limigoj tuj forigi aŭ suspendi
+                konton de uzanto malobeinta la uzkondiĉojn.
+            authentication: >
+                Kreinte konton oni respondecas pri sekureco de la aŭtentiga metodo uzata por ensaluti (tio estas:
+                pasvorto de onia retpoŝtadreso kaj/aŭ socia retejo). Oni konsentas ne malkaŝi ĝin al aliaj
+                personoj/servoj. Oni devas tuj informi nin, se oni eksciis pri iu ajn sekureca rompo aŭ neaŭtorigita uzo
+                de sia konto.
+        content:
+            header: 'Enhavo'
+            ownership: >
+                La enhavo afiŝata ĉi tie apartenas al la afiŝanto. Afiŝante enhavon oni donas al ni tutmondan,
+                sentantieman permeson iel ajn uzi, kopii, reprodukti, pritrakti, adapti, modifi, publikigi, dissendi,
+                vidigi kaj distribui ĝin.
+            liability: >
+                Ni ne apogas nek certigas verecon aŭ sekurecon de enhavo afiŝata de uzantoj de la servoj, percipe de
+                ligiloj al eksteraj retejoj.
+            violations: >
+                Oni ne rajtas afiŝi ĉi tie iu ajn enhavon kontraŭleĝan aŭ malkongruantan al sociaj normoj. Tio
+                inkluzivas, sed ne limiĝas je:
+            violationsExamples:
+                totalitarian: 'propagado de totalitarismaj reĝimoj'
+                hateSpeech: 'malamparolo'
+                racism: 'rasismo'
+                xenophobia: 'ksenofobio'
+                homophobia: 'homofobio'
+                transphobia: 'transfobio'
+                enbyphobia: 'neduumul-fobio'
+                exclusionism: 'kvira ekskluzivemo'
+                sexism: 'seksismo'
+                misogyny: 'mizogineco'
+                ableism: 'kapablismo'
+                harassment: 'molestado'
+                impersonation: 'identoprunto'
+                selfHarm: 'instigo al sindamaĝo kaj/aŭ sinmortigo'
+                childPornography: 'infana pornografio'
+                pedophilia: 'vastasence komprenata apogo de pedofilio'
+                unlawfulConduct: 'kontraŭleĝa konduto'
+                misinformation: 'misinformado'
+                doxxing: 'kunhavigo de personaj datumoj de aliulo'
+                spam: 'spamado'
+                trolling: 'trolado'
+                advertisement: 'reklamado'
+                copyright: 'malrespekto de kopirajto aŭ varmarko'
+                queerphobia: 'kvirfobio'
+            responsibility: >
+                Uzanto respondecas por sia tuta enhavo afiŝita ĉi tie. El malobeo de la uzkondiĉoj rezultas senatentiga
+                forigo de onia enhavo kaj povas rezulti nuligo de onia permeso uzi la servojn. Se iu malobeas la leĝon,
+                ni transdonos ties informojn al policaj agentejoj.
+            violationsStrict: >
+                Ni rezervas al ni la rajton interpreti kiel malamparolo okazojn de neklara, kaŝita malamparolo (ekz.
+                postulojn «ne interagi» (DNI) pro onia kvira identeco, uzadon de «hundfajfilaj» terminoj kiel
+                «superstraight» (supermalgeja) aŭ «semibisexual» (duonambaŭseksema) ktp.).
+        closing:
+            header: 'Ĝeneralaĵoj'
+            jurisdiction: 'Aplikeblas la leĝaro de la Reĝlando de Nederlando.'
+            changes: >
+                Ni rezervas al ni la rajton iam ajn modifi ĉi tiujn uzkondiĉojn. Okaze de ŝanĝo, ni atentigos pri ĝi 30
+                tagojn antaŭ la nova versio de la uzkondiĝoj ekvalidos.
+        consent: >
+            Uzante la servojn oni konsentas al niaj uzkondiĉoj kaj al tio, ke ni kolektas kaj pritraktas oniajn datumojn
+            kongrue kun la {/privateco=politiko pri privateco}.
+        intro: >
+            Ĉi tiuj uzkondiĉoj reguligas onian aliron kaj uzadon de la servoj provizitaj de la retejoj
+            <strong>pronouns.page</strong>, <strong>pronomejo.net</strong> kaj aliaj subdomajnoj kaj domajnoj
+            funkciigitaj de la kolektivo «Konsilio pri Neŭtrala Lingvo» kaj de Nero Network (NL, KVK 88409120), kiuj
+            kontakteblas per la retpoŝtadreso:
 
 privacy:
     header: 'Politiko pri privateco'
