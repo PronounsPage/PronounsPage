@@ -49,7 +49,7 @@ const visibleWords = computed(() => {
             <NounsWordDisplay :word="collapsibleWordRepresentative" :numerus />
             <button
                 type="button"
-                class="btn btn-link d-block btn-sm w-100 text-start ps-3 pt-0 text-wrap"
+                class="btn btn-link d-block btn-sm w-100 text-start ps-0 pt-0 text-wrap"
                 @click="collapsed = false"
             >
                 <Icon v="plus-circle" />

@@ -35,11 +35,12 @@ const nounConvention = computed(() => getWithKey(nounsData.conventions, mainWord
 </script>
 
 <template>
-    <Popover placement="right">
+    <Popover placement="right" class="d-inline-flex gap-1 w-100">
         <template v-for="(meaning, abbr) in abbrs" :key="abbr">
             <abbr v-if="meaning" :title="meaning">{{ abbr }}</abbr><span v-else>{{ abbr }}</span>
             {{ ' ' }}
-        </template><Spelling :text="resolveFirstDeclension(mainWord, numerus, nounsData)" />
+        </template><Spelling :text="resolveFirstDeclension(mainWord, numerus, nounsData)" class="flex-grow-1" />
+        <Icon v-if="declensionByCase" v="ellipsis-h" class="text-secondary align-self-center me-1" />
         <template v-if="declensionByCase" #content>
             <template v-if="nounConvention">
                 <NuxtLink :to="nounConvention.key" class="text-primary-inverted">
