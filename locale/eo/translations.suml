@@ -1064,6 +1064,42 @@ terms:
 
 privacy:
     header: 'Politiko pri privateco'
+    translationDisclaimer: >
+        La ĉi-suba teksto estas nur helpa traduko.
+        La ununura leĝe deviga versio de la uzkondiĉoj estas la anglalingva versio alirebla
+        {https://en.pronouns.page/privacy=ĉi tie}.
+    content:
+        intro: >
+            Ĉi tiu politiko de privateco priskribas tion, kiel la servoj ĉe la retejoj <strong>pronouns.page</strong>,
+            <strong>pronomejo.net</strong> kaj aliaj subdomajnoj kaj domajnoj administras oniajn personajn datumojn. La
+            servoj estas funkciigataj de la kolektivo «Konsilio pri Neŭtrala Lingvo» kaj de Nero Network (NL, KVK
+            88409120), kiuj kontakteblas per la retpoŝtadreso:
+        effort: >
+            Ni penas certiĝi, ke ni konservas oniajn datumojn sekure, kaj ke neniu ne-publika datumo estu kaptita aŭ
+            transigita al iu ajn ekstera persono aŭ servo, krom de la fidindaj servoj priskribitaj ĉi-sube.
+        data: >
+            Krom la datumoj, kiujn oni eksplicite afiŝas ĉe la servoj kiel enhavon, aŭ eksplicite kunhavigata kun ni
+            (ekz. atingoĵetonojn OAuth), neniuj aldonaj privataj datumoj ligitaj al onia konto estas konservataj aŭ
+            pritraktataj de la servoj.
+        contact: 'Ni konservas retpoŝtadreson de uzantoj, kiuj retmesaĝis nin, por sendi aldonajn demandojn.'
+        cookies: 'Ni uzas nur niajn kuketojn kaj lokan memoron por ne elsalutigi uzantojn kaj por konservi ties preferojn.'
+        plausible: >
+            Ni uzas <strong>Plausible</strong> por analizi trafikon ĉe la retejo. Tiaj datumoj ne enhavas uzantonomojnkaj
+            IP-adresoj estas anonimigitaj. La politiko pri privateco de Plausible legeblas
+            {https://plausible.io/privacy=<strong>ĉi tie</strong>} (en la angla).
+        turnstile: >
+            Ni uzas <strong>Cloudflare Turnstile</strong> por elfiltri robotojn kaj preventi atakojn. La politiko de
+            privateco de Cloudflare Turnstile legeblas {https://www.cloudflare.com/privacypolicy=<strong>ĉi tie</strong>}
+            (en la angla).
+        sentry: >
+            Ni uzas <strong>Sentry</strong> por monitori erarojn kaj problemojn pri rendimento. La transigitaj datumoj ne
+            rilatas al onia uzantonomo (krom se la vizitita retadreso enhavas ĝin) kaj onia IP-adreso ne estas
+            konservata.
+        logsBackups: 'Protokoloj kaj savkopioj restas konservataj por maksimume 18 monatojn.'
+        gdpr: >
+            Oniaj personaj datumoj estas protektataj de la ĜDPR (Ĝenerala Datum-Protekta Regularo), kiu donas al uzantoj
+            la rajton vidi, korekti, ĝisdatigi kaj forigi la konservatajn datumojn rilatan al ili.
+        editRemoval: 'Uzanto rajtas redakti aŭ forigi la afiŝitan de si enhavon.'
 
 admin:
     header: 'Administrado'
