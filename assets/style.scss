@@ -1,3 +1,4 @@
+@use "sass:color";
 @use "sass:math";
 
 @import "variables";
@@ -127,7 +128,7 @@ section {
 code {
     @include font-size($code-font-size);
     color: $code-color;
-    background-color: lighten($code-color, 45%);
+    background-color: color.adjust($code-color, $lightness: 45%, $space: hsl);
     word-wrap: break-word;
 
     // Streamline the style when inside anchors to avoid broken underline and more
@@ -135,7 +136,7 @@ code {
         color: inherit;
     }
 
-    border: 1px solid lighten($code-color, 30%);
+    border: 1px solid color.adjust($code-color, $lightness: 30%, $space: hsl);
     padding: .2em;
     border-radius: $border-radius-sm;
 }
