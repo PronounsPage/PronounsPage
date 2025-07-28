@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type NounsSubmitForm from '~/components/nouns/NounsSubmitForm.vue';
 import { filterWordsForConvention, loadWords, Noun } from '~/src/classes.ts';
-import type { Filter } from '~/src/classes.ts';
+import type { NounRaw, Filter } from '~/src/classes.ts';
 import { loadNounsData } from '~/src/data.ts';
 import { collapseNounWordsInjectionKey } from '~/src/injectionKeys.ts';
 import { addWordsFromClassInstance, availableGenders, buildNounDeclensionsByFirstCase } from '~/src/nouns.ts';
@@ -34,8 +34,8 @@ const nounsAsyncData = useAsyncData(
     async () => {
         const declensionsByFirstCase = buildNounDeclensionsByFirstCase(config, nounsData.cases, nounsData.declensions);
         const collator = Intl.Collator(config.locale);
-        return Object.fromEntries((await $fetch('/api/nouns'))
-            .map((nounRaw) => loadWords(nounRaw, config, declensionsByFirstCase))
+        return Object.fromEntries((await $fetch('/api/nouns', { query: { version: 2 } }))
+            .map((nounRaw) => loadWords(nounRaw as NounRaw, config, declensionsByFirstCase))
             .map((nounRaw) => {
                 if (!nounRaw.classInstance) {
                     return nounRaw;

@@ -57,7 +57,7 @@ const groups = computed((): Group[] => {
         header: 'nouns.header',
         icon: 'atom-alt',
         endpoints: {
-            nouns_all: ['GET', '/api/nouns'],
+            nouns_all: ['GET', '/api/nouns?version=2'],
             nouns_search: ['GET', '/api/nouns/search/{term}'],
         },
     }, {

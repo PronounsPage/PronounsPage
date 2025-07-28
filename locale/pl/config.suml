@@ -4371,7 +4371,7 @@ api:
         sources_all: ['/api/sources']
         sources_one: ['/api/sources/01F1JDD446TNY56PQG7E6MFRRH']
 
-        nouns_all: ['/api/nouns']
+        nouns_all: ['/api/nouns?version=2']
         nouns_search: ['/api/nouns/search/ateis']
 
         inclusive_all: ['/api/inclusive']

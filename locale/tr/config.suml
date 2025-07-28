@@ -202,7 +202,7 @@ api:
         inclusive_all: ['/api/inclusive']
         inclusive_search: ['/api/inclusive/search/gerizekalı']
 
-        terms_all: ['/api/terms']
+        terms_all: ['/api/terms?version=2']
         terms_search: ['/api/terms/search/cinsiyetsiz']
 
         profile_get: ['/api/profile/get/andrea?version=2']
