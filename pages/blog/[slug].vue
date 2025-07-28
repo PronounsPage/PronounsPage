@@ -134,7 +134,7 @@ onMounted(async () => {
                 width: 100%;
             }
             figcaption {
-                margin-top: $spacer / 2;
+                margin-top: 0.5 * $spacer;
                 font-size: $small-font-size;
             }
         }

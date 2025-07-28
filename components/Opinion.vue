@@ -47,9 +47,10 @@ const op = computed((): (Opinion & { description: string }) | null => {
 </template>
 
 <style lang="scss" scoped>
+@use "sass:math";
 @import "assets/variables";
 
 .small .fa-fw {
-    width: #{$fa-fw-width / $small-font-size}em;
+    width: #{math.div($fa-fw-width, $small-font-size)}em;
 }
 </style>

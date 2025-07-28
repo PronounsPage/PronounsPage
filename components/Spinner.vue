@@ -64,7 +64,7 @@ withDefaults(defineProps<{
     @keyframes dash {
         0% { stroke-dashoffset: $offset; }
         50% {
-            stroke-dashoffset: $offset/4;
+            stroke-dashoffset: 0.25 * $offset;
             transform:rotate(135deg);
         }
         100% {
