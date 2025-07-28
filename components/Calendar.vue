@@ -193,14 +193,14 @@ export default defineComponent({
                 bottom: 0;
                 left: 100%;
                 width: 360px;
+                z-index: 1040;
+                cursor: default;
                 @include media-breakpoint-down('md', $grid-breakpoints) {
                     position: fixed;
                     left: 0;
                     width: 100%;
                     padding-bottom: 3rem;
                 }
-                z-index: 1040;
-                cursor: default;
             }
         }
     }
