@@ -166,6 +166,7 @@ export default defineNuxtConfig({
         css: {
             preprocessorOptions: {
                 scss: {
+                    silenceDeprecations: ['import'],
                     quietDeps: true,
                 },
             },

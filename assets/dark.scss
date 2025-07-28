@@ -1,5 +1,6 @@
 /* https://www.cssscript.com/dark-mode-switcher-for-bootstrap-5/ */
 @use "sass:color";
+@use "sass:map";
 
 @import "variables";
 
@@ -359,7 +360,7 @@ body[data-theme="dark"] {
     &:not(.reduced-colours) {
         @each $name, $value in $colours {
             .colour-#{$name} {
-                color: map-get($value, 'dark') !important;
+                color: map.get($value, 'dark') !important;
             }
         }
     }
