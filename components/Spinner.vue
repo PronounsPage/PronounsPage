@@ -30,7 +30,7 @@ withDefaults(defineProps<{
 </template>
 
 <style lang="scss" scoped>
-    @import "../assets/variables";
+    @import "assets/variables";
 
     $offset: 187;
     $duration: 1.4s;

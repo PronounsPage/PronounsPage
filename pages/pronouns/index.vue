@@ -55,7 +55,7 @@ const config = useConfig();
 </template>
 
 <style lang="scss">
-    @import "../assets/variables";
+    @import "assets/variables";
 
     .form-input {
         text-align: center;

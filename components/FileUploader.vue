@@ -83,7 +83,7 @@ export default {
 
 <style lang="scss" scoped>
     @use "sass:color";
-    @import "../assets/variables";
+    @import "assets/variables";
 
     .uploader-container {
         position: relative;
