@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { loadGrammarTableVariantsConverter } from '~~/shared/data.ts';
+import { loadGrammarTableVariantsConverter } from '~/src/data.ts';
 import type { Example, ExampleValues } from '~~/shared/language/examples.ts';
 import { expandVariantsForSection } from '~~/shared/language/grammarTables.ts';
 import type { GrammarTableDefinition, Variant, SectionDefinition } from '~~/shared/language/grammarTables.ts';

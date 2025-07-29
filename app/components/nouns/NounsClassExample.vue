@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { loadNounsData } from '~~/shared/data.ts';
+import { loadNounsData } from '~/src/data.ts';
 import { resolveDeclensionByCase, symbolsByNumeri } from '~~/shared/nouns.ts';
 import type { NounClass, NounConvention, NounWord, Numerus } from '~~/shared/nouns.ts';
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { loadNounsData } from '~~/shared/data.ts';
+import { loadNounsData } from '~/src/data.ts';
 
 const nounsData = await loadNounsData();
 </script>
