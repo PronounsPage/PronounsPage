@@ -1,7 +1,5 @@
-import type { LocaleDescription } from '../locale/locales.ts';
-
-import type { Database } from './db.ts';
-
+import type { LocaleDescription } from '~~/locale/locales.ts';
+import type { Database } from '~~/server/db.ts';
 import type { PermissionArea } from '~~/shared/helpers.ts';
 import type { User } from '~~/shared/user.ts';
 
@@ -15,10 +13,6 @@ declare global {
             isGranted: (area?: PermissionArea, locale?: string) => boolean;
             locales: Record<string, LocaleDescription>;
             db: Database;
-        }
-
-        export interface Response {
-            spa?: boolean;
         }
     }
 }
