@@ -86,7 +86,7 @@
 import useConfig from '../composables/useConfig.ts';
 import useDialogue from '../composables/useDialogue.ts';
 
-import { getUrlForLocale } from '~~/shared/domain.ts';
+import { getUrlForLocale } from '~/src/domain.ts';
 
 export default {
     props: {

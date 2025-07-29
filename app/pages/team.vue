@@ -5,7 +5,7 @@ import useConfig from '../composables/useConfig.ts';
 import useSimpleHead from '../composables/useSimpleHead.ts';
 import useSpelling from '../composables/useSpelling.ts';
 
-import { getUrlForLocale } from '~~/shared/domain.ts';
+import { getUrlForLocale } from '~/src/domain.ts';
 import { random } from '~~/shared/helpers.ts';
 import type { Admin } from '~~/shared/user.ts';
 

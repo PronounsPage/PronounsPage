@@ -2,9 +2,9 @@ import { computed } from 'vue';
 
 import useConfig from './useConfig.ts';
 
+import { getUrlForLocale } from '~/src/domain.ts';
 import { buildPronoun, buildPronounUsage } from '~~/shared/buildPronoun.ts';
 import type { Pronoun, PronounLibrary, PronounUsage } from '~~/shared/classes.ts';
-import { getUrlForLocale } from '~~/shared/domain.ts';
 import opinions from '~~/shared/opinions.ts';
 import type { Profile } from '~~/shared/profile.ts';
 import type { Translator } from '~~/shared/translator';

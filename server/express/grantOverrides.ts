@@ -8,7 +8,7 @@ import { Router } from 'express';
 
 import type { Database } from '../db.ts';
 
-import { getUrlForLocale } from '~~/shared/domain.ts';
+import { getUrlForLocale } from '~~/server/src/domain.ts';
 import { handleErrorAsync } from '~~/shared/helpers.ts';
 
 const normalizeDomainName = (domain: string): string => {

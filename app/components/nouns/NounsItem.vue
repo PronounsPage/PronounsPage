@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { decodeTime } from 'ulid';
 
+import { loadNounsData } from '~/src/data.ts';
 import type { Noun } from '~~/shared/classes.ts';
-import { loadNounsData } from '~~/shared/data.ts';
 import { collapseNounWordsInjectionKey } from '~~/shared/injectionKeys.ts';
 import type { Gender, Numerus } from '~~/shared/nouns.ts';
 

@@ -1,5 +1,5 @@
+import { getUrlForLocale } from '~/src/domain.ts';
 import { useMainStore } from '~/store/index.ts';
-import { getUrlForLocale } from '~~/shared/domain.ts';
 
 export default () => {
     const store = useMainStore();

@@ -3,8 +3,8 @@ import { unref } from 'vue';
 import type { MaybeRef } from 'vue';
 
 import { useSeoMeta } from '#imports';
+import { getUrlForLocale } from '~/src/domain.ts';
 import type { Config } from '~~/locale/config.ts';
-import { getUrlForLocale } from '~~/shared/domain.ts';
 import { clearLinkedText } from '~~/shared/helpers.ts';
 import type { Translator } from '~~/shared/translator';
 

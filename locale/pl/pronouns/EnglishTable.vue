@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { loadPronouns } from '~~/shared/data.ts';
+import { loadPronouns } from '~/src/data.ts';
 
 defineProps<{
     table: Record<string, string>;

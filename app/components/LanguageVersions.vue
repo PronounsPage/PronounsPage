@@ -29,7 +29,7 @@ import { defineComponent } from 'vue';
 import type { LocaleDescription } from '../../locale/locales.ts';
 import useConfig from '../composables/useConfig.ts';
 
-import { getUrlForLocale } from '~~/shared/domain.ts';
+import { getUrlForLocale } from '~/src/domain.ts';
 
 export default defineComponent({
     setup() {
