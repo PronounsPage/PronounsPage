@@ -6,7 +6,6 @@ import { resolvePath } from '@nuxt/kit';
 import yamlPlugin from '@rollup/plugin-yaml';
 import { sentryVitePlugin } from '@sentry/vite-plugin';
 import { defineNuxtConfig } from 'nuxt/config';
-import type { RouteMeta } from 'vue-router';
 
 import type { Config } from './locale/config.ts';
 import localeDescriptions from './locale/locales.ts';
@@ -16,30 +15,8 @@ import sumlPlugin from './plugins/rollup/suml.ts';
 import tsvPlugin from './plugins/rollup/tsv.ts';
 import { loadSuml } from './server/loader.ts';
 
-import type { Pronoun } from '~~/shared/classes.ts';
-import type { NounConvention } from '~~/shared/nouns.ts';
-
 const exec = promisify(childProcess.exec);
 const version = (await exec('git log -n 1 --pretty=format:"%H"')).stdout;
-
-interface TranslatedRoute {
-    paths: string[];
-    meta?: RouteMeta;
-}
-
-declare module 'nuxt/app' {
-    interface PageMeta {
-        translatedPaths?: (config: Config) => string[] | Record<string, TranslatedRoute>;
-    }
-}
-
-declare module 'vue-router' {
-    interface RouteMeta {
-        headerCategory?: string;
-        pronoun?: Pronoun;
-        nounConvention?: WithKey<NounConvention>;
-    }
-}
 
 const config = await loadSuml<Config>('locale/_/config.suml');
 const translations = await loadSuml<Translations>('locale/_/translations.suml');
