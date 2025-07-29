@@ -1,11 +1,12 @@
-import { defineNuxtPlugin, useCookie, useRuntimeConfig } from 'nuxt/app';
+import { defineNuxtPlugin, useCookie } from 'nuxt/app';
 import type { Pinia } from 'pinia';
 
 import useConfig from '../composables/useConfig.ts';
 
+import { parseUserJwt } from '~/src/auth.ts';
 import { useMainStore } from '~/store/index.ts';
 import { longtimeCookieSetting } from '~~/shared/cookieSettings.ts';
-import { isGrantedForUser, parseUserJwt } from '~~/shared/helpers.ts';
+import { isGrantedForUser } from '~~/shared/helpers.ts';
 import type { PermissionArea } from '~~/shared/helpers.ts';
 import type { Account, User } from '~~/shared/user.ts';
 
@@ -30,7 +31,6 @@ declare module 'vue' {
 }
 
 export default defineNuxtPlugin(async (nuxtApp) => {
-    const runtimeConfig = useRuntimeConfig();
     const config = useConfig();
     const store = useMainStore(nuxtApp.$pinia as Pinia);
 
@@ -54,7 +54,7 @@ export default defineNuxtPlugin(async (nuxtApp) => {
         const tokens = (window.localStorage.getItem('account-tokens') || fallback || '').split('|').filter((x) => !!x);
         const accounts: Record<string, Account> = {};
         for (const token of tokens) {
-            const account = await parseUserJwt(token, runtimeConfig.public.publicKey, config.locale);
+            const account = await parseUserJwt(token, config.locale);
             if (account !== null && account.username && account.authenticated) {
                 accounts[account.username] = { token, account };
             }

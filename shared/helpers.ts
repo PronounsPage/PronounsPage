@@ -1,13 +1,9 @@
-import * as Sentry from '@sentry/browser';
 import type { Request, Response, NextFunction } from 'express';
-import { importSPKI, jwtVerify } from 'jose';
 import { Base64 } from 'js-base64';
 
 import type { Database } from '../server/db.ts';
 
 import type { User } from './user.ts';
-
-import { getUrlsForAllLocales } from '~~/shared/domain.ts';
 
 const runningSnapshotTests = (() => {
     // Server or Node-like environment
@@ -599,22 +595,6 @@ export const isValidLink = (url: string | URL): boolean => {
 
 export const addSlash = (link: string): string => {
     return link + (['*', '\''].includes(link.substring(link.length - 1)) ? '/' : '');
-};
-
-export const parseUserJwt = async (token: string, publicKey: string, locale: string): Promise<User | null> => {
-    const allLocalesUrls = getUrlsForAllLocales(locale);
-    try {
-        const importedPublicKey = await importSPKI(publicKey, 'RS256');
-        const { payload: user } = await jwtVerify<User>(token, importedPublicKey, {
-            algorithms: ['RS256'],
-            audience: allLocalesUrls,
-            issuer: allLocalesUrls,
-        });
-        return user;
-    } catch (error) {
-        Sentry.captureException(error);
-        return null;
-    }
 };
 
 export const filterObjectKeys = <T extends Record<string, any>, K extends keyof T>(obj: T, keysToKeep: K[]): Pick<T, K> => {

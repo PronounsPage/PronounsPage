@@ -3,7 +3,7 @@ import { useNuxtApp } from 'nuxt/app';
 
 import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
-import { getUrlForLocale } from '~~/shared/domain.ts';
+import { getUrlForLocale } from '~/src/domain.ts';
 
 interface Group {
     enabled: boolean | undefined;

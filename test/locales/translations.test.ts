@@ -6,11 +6,11 @@ import { beforeAll, describe, expect, test, vi } from 'vitest';
 import type { RouteRecordRaw } from 'vue-router';
 
 import routerOptions from '~/router.options.ts';
+import { loadConfig } from '~/src/data.ts';
 import type { Config } from '~~/locale/config.ts';
 import allLocales from '~~/locale/locales.ts';
 import type { Translations } from '~~/locale/translations.ts';
 import { loadSuml } from '~~/server/loader.ts';
-import { loadConfig } from '~~/shared/data.ts';
 import { deepGet, deepListKeys } from '~~/shared/helpers.ts';
 
 const baseTranslations = await loadSuml<Translations>('locale/_base/translations.suml');
@@ -89,7 +89,7 @@ function toBeValidPath(this: MatcherState, actual: string, paths: RegExp[], key:
     }
 }
 
-vi.mock('~~/shared/data.ts');
+vi.mock('~/src/data.ts');
 
 const pathRegex = /\{(\/[^}]+?)(?:#[^}]+)?=[^}]+\}/g;
 
