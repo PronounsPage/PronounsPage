@@ -56,6 +56,8 @@ export const now = runningSnapshotTests
     ? () => 1735689600 // 2025-01-01T00:00:00.000Z
     : () => Math.floor(Date.now() / 1000);
 
+type GeneratorFunc<R, Args extends unknown[]> = (...args: Args) => Generator<R>;
+
 export const buildDict = <K extends string | number | symbol, V, Args extends unknown[]>(
     fn: GeneratorFunc<[K, V], Args>, ...args: Args
 ): Record<K, V> => {
