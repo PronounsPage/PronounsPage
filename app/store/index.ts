@@ -1,9 +1,8 @@
-import { useRuntimeConfig } from 'nuxt/app';
-import type { RuntimeConfig } from 'nuxt/schema';
 import { defineStore } from 'pinia';
 
+import { parseUserJwt } from '~/src/auth.ts';
 import type { Day } from '~~/shared/calendar/helpers.ts';
-import { buildDict, parseUserJwt } from '~~/shared/helpers.ts';
+import { buildDict } from '~~/shared/helpers.ts';
 import type { Translator } from '~~/shared/translator';
 import type { Account, User } from '~~/shared/user.ts';
 
@@ -22,7 +21,6 @@ export interface RootState {
     adPlaceholdersVisible: boolean;
     reducedItems: boolean;
     accounts: Record<string, Account>;
-    runtimeConfig: RuntimeConfig;
 }
 
 export const useMainStore = defineStore('main', {
@@ -41,7 +39,6 @@ export const useMainStore = defineStore('main', {
         adPlaceholdersVisible: false,
         reducedItems: false,
         accounts: {},
-        runtimeConfig: useRuntimeConfig(),
     }),
     actions: {
         async setToken(token: string | null) {
@@ -51,8 +48,7 @@ export const useMainStore = defineStore('main', {
                 return;
             }
 
-            const publicKey = this.runtimeConfig.public.publicKey;
-            const user = await parseUserJwt(token, publicKey, useConfig().locale);
+            const user = await parseUserJwt(token, useConfig().locale);
 
             if (user && user.mfaRequired) {
                 this.preToken = token;

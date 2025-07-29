@@ -1,11 +1,11 @@
 import { describe, expect, test } from 'vitest';
 
+import { loadGrammarTableVariantsConverter } from '~/src/data.ts';
 import type { Config } from '~~/locale/config.ts';
 import type { PronounData } from '~~/locale/data.ts';
 import allLocales from '~~/locale/locales.ts';
 import { loadSuml, loadTsv } from '~~/server/loader.ts';
 import { parsePronouns } from '~~/shared/buildPronoun.ts';
-import { loadGrammarTableVariantsConverter } from '~~/shared/data.ts';
 import { checkContainsValidMorphemes } from '~~/test/language/grammarTables.ts';
 
 describe.each(allLocales)('config for $code', async ({ code }) => {

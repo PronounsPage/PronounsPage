@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { getUrlForLocale } from '~~/shared/domain.ts';
+import { getUrlForLocale } from '~/src/domain.ts';
 
 const props = defineProps<{
     pronoun: string;

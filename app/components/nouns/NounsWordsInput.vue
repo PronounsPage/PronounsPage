@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { loadNounsData } from '~~/shared/data.ts';
+import { loadNounsData } from '~/src/data.ts';
 import type { NounWord } from '~~/shared/nouns.ts';
 
 defineProps<{

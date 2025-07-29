@@ -22,25 +22,24 @@ export const getLocaleUrls = (domainBase: string | undefined): Record<string, st
     ]);
 };
 
-export const getUrlForLocale = (locale: string, domainBase: string | undefined = undefined) => {
-    return getLocaleUrls(domainBase ?? useRuntimeConfig().public.domainBase)[locale];
+export const getUrlForLocaleBase = (locale: string, domainBase: string) => {
+    return getLocaleUrls(domainBase)[locale];
 };
 
-export const getUrlsForAllLocales = (
+export const getUrlsForAllLocalesBase = (
     locale: string,
     includeUnpublished: boolean = false,
-    domainBase: string | undefined = undefined,
+    domainBase: string,
 ) => {
     const locales = buildLocaleList(locale, includeUnpublished);
-    const urls = getLocaleUrls(domainBase ?? useRuntimeConfig().public.domainBase);
+    const urls = getLocaleUrls(domainBase);
 
     const codes = ['_', ...Object.values(locales).map((localeDescription) => localeDescription.code)];
     return codes.map((code) => urls[code]);
 };
 
-export const getLocaleForUrl = (url: URL): string | undefined => {
-    const match = Object.entries(getLocaleUrls(useRuntimeConfig().public.domainBase))
-        .find(([_, origin]) => url.origin === origin);
+export const getLocaleForUrlBase = (url: URL, domainBase: string): string | undefined => {
+    const match = Object.entries(getLocaleUrls(domainBase)).find(([_, origin]) => url.origin === origin);
     if (!match) {
         return undefined;
     }
