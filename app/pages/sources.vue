@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type SourceSubmitForm from '~/components/SourceSubmitForm.vue';
+import { loadPronounLibrary } from '~/src/data.ts';
 import { Source, SourceLibrary } from '~~/shared/classes.ts';
-import { loadPronounLibrary } from '~~/shared/data.ts';
 import { changeSourceInjectionKey } from '~~/shared/injectionKeys.ts';
 
 definePageMeta({
