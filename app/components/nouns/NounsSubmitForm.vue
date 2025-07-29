@@ -1,7 +1,7 @@
 <script setup lang="ts">
+import { loadNounAbbreviations } from '~/src/data.ts';
 import type { Config } from '~~/locale/config.ts';
 import type { Noun, NounRaw } from '~~/shared/classes.ts';
-import { loadNounAbbreviations } from '~~/shared/data.ts';
 import { fromUnionEntries } from '~~/shared/helpers.ts';
 import { collapseNounWordsInjectionKey } from '~~/shared/injectionKeys.ts';
 import { filterIrregularWords, genders } from '~~/shared/nouns.ts';

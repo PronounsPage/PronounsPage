@@ -3,8 +3,8 @@ import type { ComponentExposed } from 'vue-component-type-helpers';
 
 import type Table from '~/components/Table.vue';
 import type TermsSubmitForm from '~/components/TermsSubmitForm.vue';
+import { loadCalendar } from '~/src/data.ts';
 import { TermsEntry } from '~~/shared/classes.ts';
-import { loadCalendar } from '~~/shared/data.ts';
 import { buildDict, clearLinkedText } from '~~/shared/helpers.ts';
 
 const props = defineProps<{
