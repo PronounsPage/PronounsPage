@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import useConfig from '~/composables/useConfig.ts';
 import useDialogue from '~/composables/useDialogue.ts';
+import { loadPronounLibrary } from '~/src/data.ts';
 import { Source } from '~~/shared/classes.ts';
-import { loadPronounLibrary } from '~~/shared/data.ts';
 
 type FormData = Pick<Source, 'pronouns' | 'type' | 'author' | 'title' | 'extra' | 'year' | 'fragments' | 'comment'
     | 'images' | 'link' | 'spoiler' | 'key'> & { base: string | null };

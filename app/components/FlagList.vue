@@ -1,7 +1,7 @@
 <script setup lang="ts">
+import { loadPronouns } from '~/src/data.ts';
 import { buildPronoun } from '~~/shared/buildPronoun.ts';
 import type { Pronoun } from '~~/shared/classes.ts';
-import { loadPronouns } from '~~/shared/data.ts';
 import { buildFlags } from '~~/shared/flags.ts';
 import type { Flag } from '~~/shared/flags.ts';
 

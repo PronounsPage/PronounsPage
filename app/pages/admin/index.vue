@@ -2,11 +2,11 @@
 import { useNuxtApp } from 'nuxt/app';
 
 import useSimpleHead from '~/composables/useSimpleHead.ts';
+import { loadConfig } from '~/src/data.ts';
 import { useMainStore } from '~/store/index.ts';
 import type { LocalDescriptionWithConfig } from '~~/server/admin.ts';
 import buildLocaleList from '~~/shared/buildLocaleList.ts';
 import { longtimeCookieSetting } from '~~/shared/cookieSettings.ts';
-import { loadConfig } from '~~/shared/data.ts';
 import { formatFonts } from '~~/shared/fonts.ts';
 import { newDate } from '~~/shared/helpers.ts';
 

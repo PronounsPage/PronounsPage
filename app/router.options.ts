@@ -1,6 +1,6 @@
 import type { RouterOptions } from '@nuxt/schema';
 
-import { loadConfig } from '~~/shared/data.ts';
+import { loadConfig } from '~/src/data.ts';
 
 const routerOptions: RouterOptions = {
     routes: async (routes) => {

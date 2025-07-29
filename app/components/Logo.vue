@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { storeToRefs } from 'pinia';
 
+import { loadCalendar } from '~/src/data.ts';
 import { useMainStore } from '~/store/index.ts';
 import logoSvg from '~~/public/logo/logo.svg?raw';
 import { Day } from '~~/shared/calendar/helpers.ts';
-import { loadCalendar } from '~~/shared/data.ts';
 import { ImmutableArray } from '~~/shared/helpers.ts';
 
 const props = withDefaults(defineProps<{
