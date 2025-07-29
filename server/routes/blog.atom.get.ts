@@ -3,7 +3,7 @@ import marked from 'marked';
 
 import { getPosts } from '~~/server/blog.ts';
 import { getLocale, loadConfig, loadTranslator } from '~~/server/data.ts';
-import { getUrlForLocale } from '~~/shared/domain.ts';
+import { getUrlForLocale } from '~~/server/src/domain.ts';
 import parseMarkdown from '~~/shared/parseMarkdown.ts';
 
 export default defineCachedEventHandler(async (event) => {

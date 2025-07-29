@@ -5,9 +5,9 @@ import { useCookie, useFetch } from 'nuxt/app';
 import useConfig from '../composables/useConfig.ts';
 import useDialogue from '../composables/useDialogue.ts';
 
+import { getUrlForLocale, getUrlsForAllLocales } from '~/src/domain.ts';
 import { useMainStore } from '~/store/index.ts';
 import { longtimeCookieSetting } from '~~/shared/cookieSettings.ts';
-import { getUrlForLocale, getUrlsForAllLocales } from '~~/shared/domain.ts';
 import { newDate, gravatar } from '~~/shared/helpers.ts';
 import type { Profile } from '~~/shared/profile.ts';
 import { socialProviders } from '~~/shared/socialProviders.ts';
