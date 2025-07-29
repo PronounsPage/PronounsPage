@@ -4,8 +4,6 @@ import type { PermissionArea } from '~~/shared/helpers.ts';
 import type { User } from '~~/shared/user.ts';
 
 declare global {
-    type GeneratorFunc<R, Args extends unknown[]> = (...args: Args) => Generator<R>;
-
     namespace Express {
         export interface Request {
             rawUser: User | undefined;

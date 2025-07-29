@@ -1,4 +1,4 @@
-import type { CookieOptions } from '#app/composables/cookie';
+import type { CookieOptions } from 'nuxt/app';
 
 export const sessionCookieSetting: CookieOptions & { readonly?: false } = {
     sameSite: 'lax',
