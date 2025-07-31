@@ -32,6 +32,7 @@ type NounRowWithAuthor = NounRow & { author: User['username'] };
 export const parseNounRow = (nounRow: NounRow): Omit<NounRaw, 'sourcesData'> => {
     return {
         id: nounRow.id,
+        key: nounRow.key,
         words: JSON.parse(nounRow.words),
         classInstance: nounRow.classInstance ? JSON.parse(nounRow.classInstance) : null,
         categories: nounRow.categories?.split('|') ?? [],
