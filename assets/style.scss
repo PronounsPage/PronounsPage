@@ -100,6 +100,7 @@ body {
                     rgb(255,255,255)
             );
     min-height: 100vh;
+    --bs-primary-inverted: #{$primary-dark};
 }
 
 .container {
@@ -199,6 +200,10 @@ strike, .text-strike {
     text-decoration: line-through;
 }
 
+.text-primary-inverted {
+    color: var(--bs-primary-inverted) !important;
+}
+
 form[inert] {
     opacity: .5;
 }
@@ -232,29 +237,27 @@ form[inert] {
     filter: invert(1);
 }
 
-.list-singular {
+.list-singular, .list-plural {
     list-style: none;
-    li {
+
+    > li {
+        padding-inline-start: $fa-fw-width;
         white-space: nowrap;
-    }
-    >li:before {
-        content: "⋅";
-        display: inline-block;
-        width: $fa-fw-width;
-        text-align: center;
+
+        &::before {
+            display: inline-block;
+            width: $fa-fw-width;
+            margin-inline-start: -#{$fa-fw-width};
+            text-align: center;
+        }
     }
 }
-.list-plural {
-    list-style: none;
-    li {
-        white-space: nowrap;
-    }
-    >li:before {
+
+.list-singular > li::before {
+    content: "⋅";
+}
+.list-plural > li::before {
         content: "⁖";
-        display: inline-block;
-        width: $fa-fw-width;
-        text-align: center;
-    }
 }
 
 .btn-concise {

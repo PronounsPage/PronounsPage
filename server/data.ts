@@ -9,6 +9,7 @@ import type { Calendar } from '~/src/calendar/helpers.ts';
 import { PronounLibrary } from '~/src/classes.ts';
 import type { Pronoun, PronounGroup } from '~/src/classes.ts';
 import { getLocaleForUrl, getUrlForLocale } from '~/src/domain.ts';
+import type { NounsData } from '~/src/nouns.ts';
 import { Translator } from '~/src/translator.ts';
 
 const setDefault = async <K, V>(map: Map<K, V>, key: K, supplier: () => Promise<V>): Promise<V> => {
@@ -77,6 +78,13 @@ const pronounExamplesByLocale: Map<string, PronounExamplesData[]> = new Map();
 export const loadPronounExamples = async (locale: string): Promise<PronounExamplesData[]> => {
     return setDefault(pronounExamplesByLocale, locale, async () => {
         return loadTsv<PronounExamplesData>(`locale/${locale}/pronouns/examples.tsv`);
+    });
+};
+
+const nounsDataByLocale: Map<string, NounsData> = new Map();
+export const loadNounsData = async (locale: string): Promise<NounsData> => {
+    return setDefault(nounsDataByLocale, locale, async () => {
+        return loadSuml<NounsData>(`locale/${locale}/nouns/nounsData.suml`);
     });
 };
 

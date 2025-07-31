@@ -1,18 +1,20 @@
 <script setup lang="ts">
-import { NounDeclension } from '~/src/classes.ts';
-import { loadNounConventions } from '~/src/data.ts';
-import type { NounClass, NounConvention } from '~/src/nouns.ts';
+import { loadNounsData } from '~/src/data.ts';
+import { resolveDeclensionByCase, symbolsByNumeri } from '~/src/nouns.ts';
+import type { NounClass, NounConvention, NounWord, Numerus } from '~/src/nouns.ts';
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
     nounClass: NounClass & { key: string };
-    nounConvention: NounConvention;
-    plural?: boolean;
-}>();
+    nounConvention: WithKey<NounConvention>;
+    numerus?: Numerus;
+}>(), {
+    numerus: 'singular',
+});
 
-const nounConventions = await loadNounConventions();
+const nounsData = await loadNounsData();
 
-if (nounConventions === undefined) {
-    throw new Error('no nounConventions defined');
+if (nounsData === undefined) {
+    throw new Error('nounsData is undefined');
 }
 
 const template = computed(() => props.nounConvention.templates[props.nounClass.key]);
@@ -24,45 +26,30 @@ const stem = computed(() => {
     return props.nounClass.exampleStems[template.value.stem ?? 'default'];
 });
 
-const numerus = computed(() => {
-    return !props.plural ? 'singular' : 'plural';
+const word = computed((): NounWord | undefined => {
+    if (!stem.value || !template.value) {
+        return undefined;
+    }
+    return {
+        spelling: stem.value + template.value.suffix,
+        convention: props.nounConvention.key,
+        declension: template.value.declension,
+    };
 });
 
-const declension = computed(() => {
-    if (!template.value || !stem.value) {
+const declensionByCase = computed(() => {
+    if (word.value === undefined) {
         return undefined;
     }
-
-    const declension = nounConventions.declensions[template.value.declension];
-    if (!declension[numerus.value]) {
-        return undefined;
-    }
-
-    const entries = Object.entries(declension[numerus.value] ?? {}).map(([caseAbbreviation, declensionSuffix]) => {
-        return [caseAbbreviation.toUpperCase() + (props.plural ? '_pl' : ''),
-            nounConventions.classExample[numerus.value][caseAbbreviation].replace(/\{([^}]+)}/, (_match, morpheme) => {
-                const value = props.nounConvention.morphemes[morpheme];
-                if (value === undefined) {
-                    return '';
-                }
-                return typeof value === 'string' ? value : value.spelling;
-            }) + stem.value + template.value.suffix + declensionSuffix];
-    });
-
-    return new NounDeclension(Object.fromEntries(entries));
+    return resolveDeclensionByCase(word.value, props.numerus, nounsData);
 });
 </script>
 
 <template>
-    <div v-if="declension" class="mb-3">
+    <div v-if="word && declensionByCase" class="mb-3">
         <h5 class="h6">
-            <template v-if="!plural">
-                ⋅ <T>nouns.singular</T>
-            </template>
-            <template v-else>
-                ⁖ <T>nouns.plural</T>
-            </template>
+            {{ symbolsByNumeri[numerus] }} <T>nouns.{{ numerus }}</T>
         </h5>
-        <NounsDeclension word="" :template="declension" open :plural />
+        <NounsDeclension :word :numerus />
     </div>
 </template>

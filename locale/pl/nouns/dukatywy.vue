@@ -6,58 +6,72 @@ import templates from './dukatywy.tsv';
 
 import useConfig from '~/composables/useConfig.ts';
 import type { NounTemplatesData } from '~/locale/data.ts';
-import { Noun, NounDeclension, SourceLibrary } from '~/src/classes.ts';
-import type { NounRaw, Source } from '~/src/classes.ts';
-import { gendersWithNumerus } from '~/src/nouns.ts';
+import { Noun, SourceLibrary } from '~/src/classes.ts';
+import type { Source } from '~/src/classes.ts';
+import { neutralGenderNameInjectionKey } from '~/src/injectionKeys.ts';
+import { availableGenders, genders, numeri, symbolsByNumeri } from '~/src/nouns.ts';
+import type { NounDeclension, NounWords } from '~/src/nouns.ts';
 
-const dukajDeclension = new NounDeclension({
-    M: 'u',
-    D: 'u',
-    C: 'u',
-    B: 'u',
-    N: 'um',
-    Msc: 'um',
-    W: 'u',
-    M_pl: 'y',
-    D_pl: 'ych',
-    C_pl: 'ym',
-    B_pl: 'ych',
-    N_pl: 'ymi',
-    Msc_pl: 'ych',
-    W_pl: 'y',
-});
-const dukajAdjectiveDeclension = new NounDeclension({
-    M: 'u',
-    D: 'enu',
-    C: 'ewu',
-    B: 'enu',
-    N: 'um',
-    Msc: 'um',
-    W: 'u',
-    M_pl: 'y',
-    D_pl: 'ych',
-    C_pl: 'ym',
-    B_pl: 'ych',
-    N_pl: 'ymi',
-    Msc_pl: 'ych',
-    W_pl: 'y',
-});
-const dukajIDeclension = new NounDeclension({
-    M: 'u',
-    D: 'u',
-    C: 'u',
-    B: 'u',
-    N: 'um',
-    Msc: 'um',
-    W: 'u',
-    M_pl: 'i',
-    D_pl: 'ich',
-    C_pl: 'im',
-    B_pl: 'ich',
-    N_pl: 'imi',
-    Msc_pl: 'ich',
-    W_pl: 'i',
-});
+const dukajDeclension: NounDeclension = {
+    singular: {
+        m: ['u'],
+        d: ['u'],
+        c: ['u'],
+        b: ['u'],
+        n: ['um'],
+        msc: ['um'],
+        w: ['u'],
+    },
+    plural: {
+        m: ['y'],
+        d: ['ych'],
+        c: ['ym'],
+        b: ['ych'],
+        n: ['ymi'],
+        msc: ['ych'],
+        w: ['y'],
+    },
+};
+const dukajAdjectiveDeclension: NounDeclension = {
+    singular: {
+        m: ['u'],
+        d: ['enu'],
+        c: ['ewu'],
+        b: ['enu'],
+        n: ['um'],
+        msc: ['um'],
+        w: ['u'],
+    },
+    plural: {
+        m: ['y'],
+        d: ['ych'],
+        c: ['ym'],
+        b: ['ych'],
+        n: ['ymi'],
+        msc: ['ych'],
+        w: ['y'],
+    },
+};
+const dukajIDeclension: NounDeclension = {
+    singular: {
+        m: ['u'],
+        d: ['u'],
+        c: ['u'],
+        b: ['u'],
+        n: ['um'],
+        msc: ['um'],
+        w: ['u'],
+    },
+    plural: {
+        m: ['i'],
+        d: ['ich'],
+        c: ['im'],
+        b: ['ich'],
+        n: ['imi'],
+        msc: ['ich'],
+        w: ['i'],
+    },
+};
 
 const { $translator: translator } = useNuxtApp();
 const config = useConfig();
@@ -68,94 +82,119 @@ useSimpleHead({
     description: translator.translate('nouns.dukajNouns.info')[0],
 }, translator);
 
+provide(neutralGenderNameInjectionKey, translator.translate('nouns.dukajNouns.label'));
+
 const dukajNouns = [
     new Noun(config, {
         id: 'astronauta',
-        masc: 'astronauta',
-        fem: 'astronautka',
-        neutr: 'astronautu',
-        mascPl: 'astronauci',
-        femPl: 'astronautki',
-        neutrPl: 'astronauty',
-        declension: dukajDeclension,
+        words: {
+            masc: {
+                singular: [{ spelling: 'astronauta' }],
+                plural: [{ spelling: 'astronauci' }],
+            },
+            fem: {
+                singular: [{ spelling: 'astronautka' }],
+                plural: [{ spelling: 'astronautki' }],
+            },
+            neutr: {
+                singular: [{ spelling: 'astronaut', declension: dukajDeclension }],
+                plural: [{ spelling: 'astronaut', declension: dukajDeclension }],
+            },
+        },
     }),
     new Noun(config, {
         id: 'przyjaciel',
-        masc: 'przyjaciel',
-        fem: 'przyjaciółka',
-        neutr: 'przyjaciołu',
-        mascPl: 'przyjaciele',
-        femPl: 'przyjaciółki',
-        neutrPl: 'przyjacioły',
-        declension: dukajDeclension,
+        words: {
+            masc: {
+                singular: [{ spelling: 'przyjaciel' }],
+                plural: [{ spelling: 'przyjaciele' }],
+            },
+            fem: {
+                singular: [{ spelling: 'przyjaciółka' }],
+                plural: [{ spelling: 'przyjaciółki' }],
+            },
+            neutr: {
+                singular: [{ spelling: 'przyjacioł', declension: dukajDeclension }],
+                plural: [{ spelling: 'przyjacioł', declension: dukajDeclension }],
+            },
+        },
     }),
     new Noun(config, {
         id: 'twórca',
-        masc: 'twórca',
-        fem: 'twórczyni',
-        neutr: 'twórcu',
-        mascPl: 'twórcy',
-        femPl: 'twórczynie',
-        neutrPl: 'twórcy',
-        declension: dukajDeclension,
+        words: {
+            masc: {
+                singular: [{ spelling: 'twórca' }],
+                plural: [{ spelling: 'twórcy' }],
+            },
+            fem: {
+                singular: [{ spelling: 'twórczyni' }],
+                plural: [{ spelling: 'twórczynie' }],
+            },
+            neutr: {
+                singular: [{ spelling: 'twórc', declension: dukajDeclension }],
+                plural: [{ spelling: 'twórc', declension: dukajDeclension }],
+            },
+        },
     }),
     new Noun(config, {
         id: 'radny',
-        masc: 'radny',
-        fem: 'radna',
-        neutr: 'radnu',
-        mascPl: 'radni',
-        femPl: 'radne',
-        neutrPl: 'radny',
-        declension: dukajAdjectiveDeclension,
+        words: {
+            masc: {
+                singular: [{ spelling: 'radny' }],
+                plural: [{ spelling: 'radni' }],
+            },
+            fem: {
+                singular: [{ spelling: 'radna' }],
+                plural: [{ spelling: 'radne' }],
+            },
+            neutr: {
+                singular: [{ spelling: 'radn', declension: dukajAdjectiveDeclension }],
+                plural: [{ spelling: 'radn', declension: dukajAdjectiveDeclension }],
+            },
+        },
     }),
     new Noun(config, {
         id: 'jegomość',
-        masc: 'jegomość',
-        fem: 'jejmość',
-        neutr: 'jenumość',
-        mascPl: 'ichmoście',
-        femPl: 'ichmoście',
-        neutrPl: 'ichmoście',
+        words: {
+            masc: {
+                singular: [{ spelling: 'jegomość' }],
+                plural: [{ spelling: 'ichmoście' }],
+            },
+            fem: {
+                singular: [{ spelling: 'jejmość' }],
+                plural: [{ spelling: 'ichmoście' }],
+            },
+            neutr: {
+                singular: [{ spelling: 'jenu', declension: 'mość' }],
+                plural: [{ spelling: 'ich', declension: 'mość' }],
+            },
+        },
         // declension: new NounDeclension({
         //     M: 'mość', D: 'mościa', C: 'mościowi', B: 'mościa', N: 'mościem', Msc: 'mościem', W: 'mościu',
         //     M_pl: 'moście', D_pl: 'mościów', C_pl: 'mościom', B_pl: 'mościów', N_pl: 'mościami', Msc_pl: 'mościami', W_pl: 'moście',
         // }),
-        declension: new NounDeclension({
-            M: 'mość',
-            D: 'mościu',
-            C: 'mościu',
-            B: 'mościu',
-            N: 'mościum',
-            Msc: 'mościum',
-            W: 'mościu',
-            M_pl: 'moście',
-            D_pl: 'mościch',
-            C_pl: 'mościm',
-            B_pl: 'mościm',
-            N_pl: 'mościch',
-            Msc_pl: 'mościmi',
-            W_pl: 'moście',
-        }),
     }),
 ];
-const dukajExtendedDeclension = new NounDeclension({
-    M: 'tenu kosmicznu twórcu',
-    D: 'tenu kosmicznenu twórcu',
-    C: 'tewu kosmicznewu twórcu',
-    B: 'tenu kosmicznenu twórcu',
-    N: 'tum kosmicznum twórcum',
-    Msc: 'tum kosmicznum twórcum',
-    W: 'ty kosmicznu twórcu',
-
-    M_pl: 'teny kosmiczny twórcy',
-    D_pl: 'tych kosmicznych twórcych',
-    C_pl: 'tym kosmicznym twórcym',
-    B_pl: 'tych kosmicznych twórcych',
-    N_pl: 'tymi kosmicznymi twórcymi',
-    Msc_pl: 'tych kosmicznych twórcych',
-    W_pl: 'wy kosmiczny twórcy',
-});
+const dukajExtendedDeclension: NounDeclension = {
+    singular: {
+        m: ['tenu kosmicznu twórcu'],
+        d: ['tenu kosmicznenu twórcu'],
+        c: ['tewu kosmicznewu twórcu'],
+        b: ['tenu kosmicznenu twórcu'],
+        n: ['tum kosmicznum twórcum'],
+        msc: ['tum kosmicznum twórcum'],
+        w: ['ty kosmicznu twórcu'],
+    },
+    plural: {
+        m: ['teny kosmiczny twórcy'],
+        d: ['tych kosmicznych twórcych'],
+        c: ['tym kosmicznym twórcym'],
+        b: ['tych kosmicznych twórcych'],
+        n: ['tymi kosmicznymi twórcymi'],
+        msc: ['tych kosmicznych twórcych'],
+        w: ['wy kosmiczny twórcy'],
+    },
+};
 
 const generatorWord = ref('fotograf');
 
@@ -188,21 +227,27 @@ const generatorResult = computed(() => {
 
     const root = generatorWord.value.substring(0, generatorWord.value.length - (template.value.masc?.length ?? 0));
 
-    const result: Partial<NounRaw> = { id: undefined };
-    for (const genderWithNumerus of gendersWithNumerus) {
-        result[genderWithNumerus] = template.value[genderWithNumerus]?.split('/').map((ending) => root + ending)
-            .join(' / ');
+    const words: NounWords = {};
+    for (const gender of genders) {
+        for (const numerus of numeri) {
+            const genderWithNumerus = `${gender}${numerus === 'singular' ? '' : 'Pl'}` as const;
+            words[gender] ??= {};
+            words[gender][numerus] = (template.value[genderWithNumerus] ?? '').split('/').map((ending) => {
+                let declension = generatorWord.value.endsWith('y') || generatorWord.value.endsWith('i')
+                    ? dukajAdjectiveDeclension
+                    : dukajDeclension;
+                if (template.value?.neutrPl?.endsWith('i')) {
+                    declension = dukajIDeclension;
+                }
+                return {
+                    spelling: root + ending,
+                    declension,
+                };
+            });
+        }
     }
 
-    result.declension = generatorWord.value.endsWith('y') || generatorWord.value.endsWith('i')
-        ? dukajAdjectiveDeclension
-        : dukajDeclension;
-
-    if (template.value.neutrPl?.endsWith('i')) {
-        result.declension = dukajIDeclension;
-    }
-
-    return new Noun(config, result as NounRaw);
+    return new Noun(config, { id: 'generator', words });
 });
 
 const sources = ref<Record<string, Source[] | undefined>>();
@@ -253,65 +298,22 @@ onMounted(async () => {
                     <T>nouns.examples</T>
                 </h4>
             </summary>
-            <div class="border-top table-responsive">
-                <table class="table table-striped table-hover table-fixed-3">
-                    <thead>
-                        <tr>
-                            <th class="text-nowrap">
-                                <Icon v="mars" />
-                                <T>nouns.masculine</T>
-                            </th>
-                            <th class="text-nowrap">
-                                <Icon v="venus" />
-                                <T>nouns.feminine</T>
-                            </th>
-                            <th class="text-nowrap">
-                                <Icon v="neuter" />
-                                <T>nouns.dukajNouns.label</T>
-                            </th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr v-for="noun in dukajNouns" :key="noun.id">
-                            <td>
-                                <ul class="list-singular ps-0">
-                                    <li v-for="w in noun.masc">
-                                        {{ w }}
-                                    </li>
-                                </ul>
-                                <ul class="list-plural ps-0">
-                                    <li v-for="w in noun.mascPl">
-                                        {{ w }}
-                                    </li>
-                                </ul>
-                            </td>
-                            <td>
-                                <ul class="list-singular ps-0">
-                                    <li v-for="w in noun.fem">
-                                        {{ w }}
-                                    </li>
-                                </ul>
-                                <ul class="list-plural ps-0">
-                                    <li v-for="w in noun.femPl">
-                                        {{ w }}
-                                    </li>
-                                </ul>
-                            </td>
-                            <td>
-                                <ul class="list-singular ps-0">
-                                    <li v-for="w in noun.neutr">
-                                        <NounsDeclension :word="w" :template="noun.declension" />
-                                    </li>
-                                </ul>
-                                <ul class="list-plural ps-0">
-                                    <li v-for="w in noun.neutrPl">
-                                        <NounsDeclension :word="w" plural :singular-options="noun.neutr" :template="noun.declension" />
-                                    </li>
-                                </ul>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
+            <div class="border-top table-responsive nouns-table">
+                <div class="container">
+                    <div class="row-header p-2 d-grid gap-2 border-top">
+                        <div v-for="gender of availableGenders(config)" :key="gender" class="d-none d-md-block bold">
+                            <NounsGenderLabel :gender />
+                        </div>
+                    </div>
+                    <div></div>
+                    <div
+                        v-for="noun of dukajNouns"
+                        :key="noun.id"
+                        class="row-content p-2 d-grid gap-2 border-top"
+                    >
+                        <NounsTableEntry :noun />
+                    </div>
+                </div>
             </div>
         </details>
 
@@ -323,13 +325,9 @@ onMounted(async () => {
             </summary>
             <div class="border-top">
                 <div class="d-flex flex-column flex-md-row">
-                    <div class="p-3">
-                        <h5>⋅ <T>nouns.singular</T></h5>
-                        <NounsDeclension word="" :template="dukajExtendedDeclension" open />
-                    </div>
-                    <div class="p-3">
-                        <h5>⁖ <T>nouns.plural</T></h5>
-                        <NounsDeclension word="" :template="dukajExtendedDeclension" open plural />
+                    <div v-for="numerus of numeri" :key="numerus" class="p-3">
+                        <h5>{{ symbolsByNumeri[numerus] }} <T>nouns.{{ numerus }}</T></h5>
+                        <NounsDeclension :word="{ spelling: '', declension: dukajExtendedDeclension }" :numerus />
                     </div>
                 </div>
             </div>
@@ -353,65 +351,18 @@ onMounted(async () => {
                 <div class="form-group">
                     <input v-model="generatorWord" class="form-control" placeholder="Wpisz rzeczownik w rodzaju męskim liczby pojedynczej">
                 </div>
-                <div v-if="generatorResult" class="table-responsive">
-                    <table class="table table-fixed-3">
-                        <thead>
-                            <tr>
-                                <th class="text-nowrap">
-                                    <Icon v="mars" />
-                                    <T>nouns.masculine</T>
-                                </th>
-                                <th class="text-nowrap">
-                                    <Icon v="venus" />
-                                    <T>nouns.feminine</T>
-                                </th>
-                                <th class="text-nowrap">
-                                    <Icon v="neuter" />
-                                    <T>nouns.dukajNouns.label</T>
-                                </th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>
-                                    <ul class="list-singular ps-0">
-                                        <li v-for="w in generatorResult.masc">
-                                            {{ w }}
-                                        </li>
-                                    </ul>
-                                    <ul class="list-plural ps-0">
-                                        <li v-for="w in generatorResult.mascPl">
-                                            {{ w }}
-                                        </li>
-                                    </ul>
-                                </td>
-                                <td>
-                                    <ul class="list-singular ps-0">
-                                        <li v-for="w in generatorResult.fem">
-                                            {{ w }}
-                                        </li>
-                                    </ul>
-                                    <ul class="list-plural ps-0">
-                                        <li v-for="w in generatorResult.femPl">
-                                            {{ w }}
-                                        </li>
-                                    </ul>
-                                </td>
-                                <td>
-                                    <ul class="list-singular ps-0">
-                                        <li v-for="w in generatorResult.neutr">
-                                            <NounsDeclension :word="w" :template="generatorResult.declension" />
-                                        </li>
-                                    </ul>
-                                    <ul class="list-plural ps-0">
-                                        <li v-for="w in generatorResult.neutrPl">
-                                            <NounsDeclension :word="w" :template="generatorResult.declension" plural />
-                                        </li>
-                                    </ul>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
+                <div v-if="generatorResult" class="table-responsive nouns-table">
+                    <div class="container">
+                        <div class="row-header p-2 d-grid gap-2 border-top">
+                            <div v-for="gender of availableGenders(config)" :key="gender" class="d-none d-md-block bold">
+                                <NounsGenderLabel :gender />
+                            </div>
+                        </div>
+                        <div></div>
+                        <div class="row-content p-2 d-grid gap-2 border-top">
+                            <NounsTableEntry :noun="generatorResult" />
+                        </div>
+                    </div>
                 </div>
                 <div v-else class="alert alert-warning">
                     <p class="mb-0">

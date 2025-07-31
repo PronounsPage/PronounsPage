@@ -1,17 +1,24 @@
 <script setup lang="ts">
 import type NounsSubmitForm from '~/components/nouns/NounsSubmitForm.vue';
-import { Noun } from '~/src/classes.ts';
-import type { Filter } from '~/src/classes.ts';
-import { buildDict } from '~/src/helpers.ts';
-import { availableGenders } from '~/src/nouns.ts';
+import { filterWordsForConvention, loadWords, Noun } from '~/src/classes.ts';
+import type { NounRaw, Filter } from '~/src/classes.ts';
+import { loadNounsData } from '~/src/data.ts';
+import { collapseNounWordsInjectionKey } from '~/src/injectionKeys.ts';
+import { addWordsFromClassInstance, availableGenders, buildNounDeclensionsByFirstCase } from '~/src/nouns.ts';
+import type { NounConvention } from '~/src/nouns.ts';
 
 const props = defineProps<{
     load?: boolean;
+    nounConvention?: WithKey<NounConvention>;
 }>();
+
+provide(collapseNounWordsInjectionKey, props.nounConvention === undefined);
 
 const { $translator: translator } = useNuxtApp();
 const config = useConfig();
 const filter = useFilterWithCategory();
+
+const showSubmitForm = computed(() => props.nounConvention === undefined);
 
 const dictionarytable = useTemplateRef('dictionarytable');
 watch(filter, () => {
@@ -22,26 +29,30 @@ watch(filter, () => {
 });
 const form = useTemplateRef<InstanceType<typeof NounsSubmitForm>>('form');
 
-const nounsAsyncData = useAsyncData(async () => {
-    const nounsRaw = await $fetch('/api/nouns');
-
-    return buildDict(function* () {
-        const sorted = nounsRaw.sort((a, b) => {
-            if (a.approved && !b.approved) {
-                return 1;
-            }
-            if (!a.approved && b.approved) {
-                return -1;
-            }
-            return a.masc.toLowerCase().localeCompare(b.masc.toLowerCase(), config.locale);
-        });
-        for (const w of sorted) {
-            yield [w.id, new Noun(config, w)];
-        }
-    });
-}, {
-    immediate: false,
-});
+const nounsAsyncData = useAsyncData(
+    () => props.nounConvention ? `nouns-${props.nounConvention.key}` : 'nouns',
+    async () => {
+        const declensionsByFirstCase = buildNounDeclensionsByFirstCase(config, nounsData.cases, nounsData.declensions);
+        const collator = Intl.Collator(config.locale);
+        return Object.fromEntries((await $fetch('/api/nouns', { query: { version: 2 } }))
+            .map((nounRaw) => loadWords(nounRaw as NounRaw, config, declensionsByFirstCase))
+            .map((nounRaw) => {
+                if (!nounRaw.classInstance) {
+                    return nounRaw;
+                }
+                const words = addWordsFromClassInstance(nounRaw.words, nounRaw.classInstance, nounsData);
+                return { ...nounRaw, words };
+            })
+            .map((nounRaw) => filterWordsForConvention(nounRaw, props.nounConvention))
+            .filter((nounRaw) => nounRaw !== undefined)
+            .map((nounRaw) => new Noun(config, nounRaw))
+            .toSorted((a, b) => a.compare(b, collator))
+            .map((noun) => [noun.id, noun]));
+    },
+    {
+        immediate: false,
+    },
+);
 
 const loadNouns = async (): Promise<void> => {
     if (nounsAsyncData.data.value === null) {
@@ -100,6 +111,8 @@ const remove = async (noun: Noun): Promise<void> => {
 };
 
 defineExpose({ loadNouns });
+
+const nounsData = await loadNounsData();
 </script>
 
 <template>
@@ -115,7 +128,7 @@ defineExpose({ loadNouns });
             v-model="filter.text"
             v-model:category="filter.category"
             :categories="config.nouns.categories"
-            submit-button
+            :submit-button="showSubmitForm"
             @submit-clicked="form?.focus()"
         />
 
@@ -184,7 +197,7 @@ defineExpose({ loadNouns });
                                     </button>
                                 </li>
                             </template>
-                            <li>
+                            <li v-if="showSubmitForm">
                                 <button
                                     type="button"
                                     class="btn btn-concise btn-outline-primary btn-sm m-1"
@@ -223,7 +236,7 @@ defineExpose({ loadNouns });
 
         <AdPlaceholder :phkey="['content-1', 'content-mobile-1']" />
 
-        <template v-if="config.nouns.submit">
+        <template v-if="config.nouns.submit && showSubmitForm">
             <Separator icon="plus" />
 
             <NounsSubmitForm ref="form" @submit="reloadNouns()" />

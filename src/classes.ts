@@ -1,12 +1,21 @@
 import type { Config, ConfigWithEnabled } from '../locale/config.ts';
 
-import { buildDict, buildList, escapeControlSymbols } from './helpers.ts';
+import { buildDict, buildList, escapeControlSymbols, removeSuffix } from './helpers.ts';
 import type { Translator } from './translator.ts';
 
 import type { NounTemplatesData } from '~/locale/data.ts';
 import type { Example, ExampleValues } from '~/src/language/examples.ts';
 import { getBaseMorpheme, MorphemeValues } from '~/src/language/morphemes.ts';
-import { gendersWithNumerus } from '~/src/nouns.ts';
+import type {
+    NounWords,
+    NounWordsRaw,
+    NounWord,
+    NounDeclensionsByFirstCase,
+    NounClassInstance,
+    NounConvention,
+    Gender,
+    Numerus,
+} from '~/src/nouns.ts';
 
 export class PronounExample {
     singular: Example;
@@ -835,62 +844,109 @@ export class PronounLibrary {
 
 export interface NounRaw {
     id: string;
-    masc: string;
-    fem: string;
-    neutr: string;
-    nb?: string;
-    mascPl: string;
-    femPl: string;
-    neutrPl: string;
-    nbPl?: string;
-    categories?: string | null;
-    sources?: string | null;
+    words: NounWordsRaw;
+    classInstance?: NounClassInstance | null;
+    categories?: string[];
+    sources?: string[];
     sourcesData?: SourceRaw[];
     approved?: boolean;
-    base_id?: string | null;
+    base?: string | null;
     author?: string | null;
-    declension?: NounDeclension | null;
 }
+
+const loadWord = (
+    config: Config,
+    declensionsByFirstCase: NounDeclensionsByFirstCase,
+    wordRaw: string | NounWord,
+    numerus: Numerus,
+): NounWord => {
+    if (typeof wordRaw === 'string') {
+        wordRaw = { spelling: wordRaw };
+    }
+    if (config.nouns.declension?.enabled && config.nouns.declension.detect) {
+        for (const [declensionSuffix, declensionKey] of Object.entries(declensionsByFirstCase[numerus])) {
+            if (wordRaw.spelling.endsWith(declensionSuffix)) {
+                return {
+                    spelling: removeSuffix(wordRaw.spelling, declensionSuffix),
+                    declension: declensionKey,
+                };
+            }
+        }
+    }
+    return wordRaw;
+};
+
+export interface NounRawWithLoadedWords extends Omit<NounRaw, 'words'> {
+    words: NounWords;
+}
+
+export const loadWords = (
+    nounRaw: NounRaw,
+    config: Config,
+    declensionsByFirstCase: NounDeclensionsByFirstCase,
+): NounRawWithLoadedWords => {
+    const words = Object.fromEntries(Object.entries(nounRaw.words).map(([gender, wordsOfGender]) => {
+        return [gender, Object.fromEntries(Object.entries(wordsOfGender).map(([numerus, wordsOfNumerus]) => {
+            return [numerus, wordsOfNumerus
+                .map((wordRaw) => loadWord(config, declensionsByFirstCase, wordRaw, numerus as Numerus))];
+        }))];
+    }));
+
+    return { ...nounRaw, words };
+};
+
+export const filterWordsForConvention = (
+    nounRaw: NounRawWithLoadedWords,
+    nounConvention: WithKey<NounConvention> | undefined = undefined,
+): NounRawWithLoadedWords | undefined => {
+    const words = Object.fromEntries(Object.entries(nounRaw.words).map(([gender, wordsOfGender]) => {
+        return [gender, Object.fromEntries(Object.entries(wordsOfGender).map(([numerus, wordsOfNumerus]) => {
+            return [numerus, wordsOfNumerus
+                .filter((word) => {
+                    return nounConvention === undefined ||
+                        ['masc', 'fem'].includes(gender) || word.convention === nounConvention.key;
+                })];
+        }))];
+    }));
+
+    if (nounConvention !== undefined && !hasWordOfGender(words, 'neutr') && !hasWordOfGender(words, 'nb')) {
+        return undefined;
+    }
+    return { ...nounRaw, words };
+};
+
+const hasWordOfGender = (words: NounWords, gender: Gender): boolean => {
+    return Object.values(words[gender] ?? {}).flatMap((wordsOfNumerus) => wordsOfNumerus).length > 0;
+};
 
 export class Noun implements Entry {
     id: string;
-    masc: string[];
-    fem: string[];
-    neutr: string[];
-    nb: string[];
-    mascPl: string[];
-    femPl: string[];
-    neutrPl: string[];
-    nbPl: string[];
+    words: NounWords;
+    classInstance: NounClassInstance | null;
     categories: string[];
     sources: string[];
     sourcesData: Source[];
     approved: boolean;
     base: string | null;
     author: string | null;
-    declension: NounDeclension | null;
 
-    constructor(config: Config, {
-        id, masc, fem, neutr, nb = '', mascPl, femPl, neutrPl, nbPl = '',
-        categories = null, sources = null, sourcesData = [],
-        approved = true, base_id = null, author = null, declension = null,
-    }: NounRaw) {
-        this.id = id;
-        this.masc = masc ? masc.split('|') : [];
-        this.fem = fem ? fem.split('|') : [];
-        this.neutr = neutr ? neutr.split('|') : [];
-        this.nb = nb ? nb.split('|') : [];
-        this.mascPl = mascPl ? mascPl.split('|') : [];
-        this.femPl = femPl ? femPl.split('|') : [];
-        this.neutrPl = neutrPl ? neutrPl.split('|') : [];
-        this.nbPl = nbPl ? nbPl.split('|') : [];
-        this.categories = categories?.split('|') ?? [];
-        this.sources = sources ? sources.split(',') : [];
-        this.sourcesData = sourcesData.filter((s) => !!s).map((s) => new Source(config, s));
-        this.approved = !!approved;
-        this.base = base_id;
-        this.author = author;
-        this.declension = declension;
+    constructor(config: Config, nounRaw: NounRawWithLoadedWords) {
+        this.id = nounRaw.id;
+        this.words = nounRaw.words;
+        this.classInstance = nounRaw.classInstance ?? null;
+        this.categories = nounRaw.categories ?? [];
+        this.sources = nounRaw.sources ?? [];
+        this.sourcesData = nounRaw.sourcesData?.filter((s) => !!s).map((s) => new Source(config, s)) ?? [];
+        this.approved = nounRaw.approved ?? true;
+        this.base = nounRaw.base ?? null;
+        this.author = nounRaw.author ?? null;
+    }
+
+    get firstWords(): string[] {
+        return Object.values(this.words)
+            .map((wordsByNumerus) => wordsByNumerus.singular?.[0])
+            .filter((word) => word !== undefined)
+            .map((word) => word.spelling);
     }
 
     matches(filter: Filter) {
@@ -904,16 +960,17 @@ export class Noun implements Entry {
             return true;
         }
 
-        for (const field of gendersWithNumerus) {
-            for (const value of this[field]) {
-                const v = value.toLowerCase();
-                if (filter.startsWith('-') && v.endsWith(filter.substring(1))) {
-                    return true;
-                } else if (filter.endsWith('-') && v.startsWith(filter.substring(0, filter.length - 1))) {
-                    return true;
-                } else if (v.indexOf(filter.toLowerCase()) > -1) {
-                    return true;
-                }
+        const words = Object.values(this.words)
+            .flatMap((wordsByNumerus) => Object.values(wordsByNumerus))
+            .flatMap((words) => words);
+        for (const word of words) {
+            const value = word.spelling.toLowerCase();
+            if (filter.startsWith('-') && value.endsWith(filter.substring(1))) {
+                return true;
+            } else if (filter.endsWith('-') && value.startsWith(filter.substring(0, filter.length - 1))) {
+                return true;
+            } else if (value.indexOf(filter.toLowerCase()) > -1) {
+                return true;
             }
         }
         return false;
@@ -931,9 +988,17 @@ export class Noun implements Entry {
                 return false;
         }
     }
-}
 
-export type MinimalNoun = Pick<Noun, typeof gendersWithNumerus[number] | 'categories' | 'sources' | 'base'>;
+    compare(other: Noun, collator: Intl.Collator): number {
+        if (this.approved && !other.approved) {
+            return 1;
+        }
+        if (!this.approved && other.approved) {
+            return -1;
+        }
+        return collator.compare(this.firstWords[0], other.firstWords[0]);
+    }
+}
 
 export class NounTemplate {
     masc: string[];
@@ -969,16 +1034,26 @@ export class NounTemplate {
         );
     }
 
-    fill(stem: string): MinimalNoun {
+    fill(stem: string): Omit<NounRawWithLoadedWords, 'id'> {
         return {
-            masc: this.masc.map((e) => e.replace('-', stem)),
-            fem: this.fem.map((e) => e.replace('-', stem)),
-            neutr: this.neutr.map((e) => e.replace('-', stem)),
-            nb: this.nb.map((e) => e.replace('-', stem)),
-            mascPl: this.mascPl.map((e) => e.replace('-', stem)),
-            femPl: this.femPl.map((e) => e.replace('-', stem)),
-            neutrPl: this.neutrPl.map((e) => e.replace('-', stem)),
-            nbPl: this.nbPl.map((e) => e.replace('-', stem)),
+            words: {
+                masc: {
+                    singular: this.masc.map((e) => ({ spelling: e.replace('-', stem) })),
+                    plural: this.mascPl.map((e) => ({ spelling: e.replace('-', stem) })),
+                },
+                fem: {
+                    singular: this.fem.map((e) => ({ spelling: e.replace('-', stem) })),
+                    plural: this.femPl.map((e) => ({ spelling: e.replace('-', stem) })),
+                },
+                neutr: {
+                    singular: this.neutr.map((e) => ({ spelling: e.replace('-', stem) })),
+                    plural: this.neutrPl.map((e) => ({ spelling: e.replace('-', stem) })),
+                },
+                nb: {
+                    singular: this.nb.map((e) => ({ spelling: e.replace('-', stem) })),
+                    plural: this.nbPl.map((e) => ({ spelling: e.replace('-', stem) })),
+                },
+            },
             categories: [],
             sources: [],
             base: null,
@@ -990,58 +1065,6 @@ export class NounTemplate {
             .map((es) => es.join('/'))
             .join(', ')
         ;
-    }
-}
-
-export class NounDeclension {
-    singular: Record<string, string[] | null>;
-    plural: Record<string, string[] | null>;
-
-    constructor(endings: Record<string, string>) {
-        this.singular = {};
-        this.plural = {};
-        for (const k in endings) {
-            if (!Object.hasOwn(endings, k)) {
-                continue;
-            }
-            const value = endings[k] ? endings[k].split('/') : null;
-            if (k.endsWith('_pl')) {
-                this.plural[k.substring(0, k.length - 3)] = value;
-            } else {
-                this.singular[k] = value;
-            }
-        }
-    }
-
-    matches(word: string, plural?: boolean): number {
-        const plurality = plural ? 'plural' : 'singular';
-        const rep = Object.keys(this[plurality])[0];
-        for (const ending of this[plurality][rep] || []) {
-            if (word.endsWith(ending)) {
-                return ending.length;
-            }
-        }
-        return 0;
-    }
-
-    hasSingular(): boolean {
-        return Object.values(this.singular).filter((x) => x !== null).length > 0;
-    }
-
-    hasPlural(): boolean {
-        return Object.values(this.plural).filter((x) => x !== null).length > 0;
-    }
-
-    decline(word: string, plural: boolean): Record<string, string[]> {
-        const plurality = plural ? 'plural' : 'singular';
-        const base = word.substring(0, word.length - this.matches(word, plural));
-        const options = this[plurality];
-
-        return buildDict(function* () {
-            for (const [caseName, caseSuffixes] of Object.entries(options)) {
-                yield [caseName, caseSuffixes?.map((caseSuffix) => base + caseSuffix) ?? []];
-            }
-        });
     }
 }
 

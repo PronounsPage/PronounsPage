@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import type { MinimalNoun, Noun } from '~/src/classes.ts';
-import { genders } from '~/src/nouns.ts';
+import type { Noun } from '~/src/classes.ts';
+import { availableNumeri, genders } from '~/src/nouns.ts';
 
 const props = defineProps<{
-    noun: Partial<Noun> & MinimalNoun;
+    noun: Noun;
     base?: Noun;
 }>();
 
@@ -11,41 +11,38 @@ const config = useConfig();
 
 const visibleGenders = computed(() => {
     return genders.filter((gender) => {
-        return props.noun[gender].length > 0 || props.noun[`${gender}Pl`].length > 0;
+        return (props.noun.words[gender]?.singular?.length ?? 0) > 0 ||
+            (props.noun.words[gender]?.plural?.length ?? 0) > 0;
     });
 });
 
-const numerus = computed(() => {
-    if (config.nouns.plurals) {
-        return [false, true];
-    }
-    return [false];
-});
+const visibleNumeri = computed(() => availableNumeri(config));
 </script>
 
 <template>
     <template v-for="gender in visibleGenders" :key="gender">
-        <div class="d-md-none bold" :style="{ gridArea: `${gender}Label` }">
+        <div class="d-md-none bold" :style="{ gridArea: `${gender}Label` }" v-bind="$attrs">
             <NounsGenderLabel :gender="gender" concise />
         </div>
         <div
-            v-for="plural in numerus"
-            :key="plural ? 'plural' : 'singular'"
-            :style="{ gridArea: `${gender}${plural ? 'Pl' : ''}` }"
+            v-for="numerus in visibleNumeri"
+            :key="numerus"
+            :style="{ gridArea: `${gender}${numerus === 'plural' ? 'Pl' : ''}` }"
             role="cell"
+            v-bind="$attrs"
         >
-            <NounsItem :noun="noun" :gender="gender" :plural="plural" />
+            <NounsItem :noun :gender :numerus />
 
             <small v-if="base">
                 <p><strong><T>nouns.edited</T><T>quotation.colon</T></strong></p>
                 <Diff switchable>
-                    <template #before><NounsItem :noun="base" :gender="gender" :plural="plural" /></template>
-                    <template #after><NounsItem :noun="noun" :gender="gender" :plural="plural" /></template>
+                    <template #before><NounsItem :noun="base" :gender :numerus /></template>
+                    <template #after><NounsItem :noun="noun" :gender :numerus /></template>
                 </Diff>
             </small>
         </div>
     </template>
-    <div v-if="noun.sourcesData?.length" style="grid-area: sources">
+    <div v-if="noun.sourcesData?.length" style="grid-area: sources" v-bind="$attrs">
         <p><strong><T>sources.referenced</T><T>quotation.colon</T></strong></p>
         <ul class="list-unstyled mb-0">
             <li v-for="source in noun.sourcesData" :key="source.id">
@@ -53,7 +50,7 @@ const numerus = computed(() => {
             </li>
         </ul>
     </div>
-    <div style="grid-area: buttons">
+    <div style="grid-area: buttons" v-bind="$attrs">
         <slot name="buttons"></slot>
     </div>
 </template>

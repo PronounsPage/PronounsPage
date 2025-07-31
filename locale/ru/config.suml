@@ -210,7 +210,6 @@ nouns:
             key: 'grammar'
             text: 'Грамматика'
             icon: 'spell-check'
-    declension: false
     submit: true
     templates:
         enabled: true

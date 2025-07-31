@@ -1,28 +1,60 @@
 <script setup lang="ts">
-import type { MinimalNoun } from '~/src/classes.ts';
-import type { Gender } from '~/src/nouns.ts';
+import { decodeTime } from 'ulid';
 
-defineProps<{
-    noun: MinimalNoun;
+import type { Noun } from '~/src/classes.ts';
+import { loadNounsData } from '~/src/data.ts';
+import { collapseNounWordsInjectionKey } from '~/src/injectionKeys.ts';
+import type { Gender, Numerus } from '~/src/nouns.ts';
+
+const props = withDefaults(defineProps<{
+    noun: Noun;
     gender: Gender;
-    plural?: boolean;
-}>();
+    numerus?: Numerus;
+}>(), {
+    numerus: 'singular',
+});
 
-const config = useConfig();
+const nounsData = await loadNounsData();
+
+const words = computed(() => props.noun.words[props.gender]?.[props.numerus] ?? []);
+
+const collapsibleWords = computed(() => words.value.filter((word) => word.regularity === 'collapsible'));
+const collapsibleWordRepresentative = computed(() => {
+    const showableCollapsibleWords = collapsibleWords.value.filter((word) => {
+        return word.convention === undefined || !nounsData.conventions?.[word.convention].warning;
+    });
+    // use the id for SSR-stable randomness
+    const index = decodeTime(props.noun.id) % showableCollapsibleWords.length;
+    return showableCollapsibleWords[index];
+});
+
+const collapse = inject(collapseNounWordsInjectionKey, false);
+
+const collapsed = ref(collapse && collapsibleWords.value.length > 1);
+
+const visibleWords = computed(() => {
+    if (collapsed.value) {
+        return words.value.filter((word) => word.regularity !== 'collapsible');
+    }
+    return words.value;
+});
 </script>
 
 <template>
-    <ul :class="[plural ? 'list-plural' : 'list-singular', 'mb-0 ps-0']">
-        <li v-for="(w, i) in noun[`${gender}${plural ? 'Pl' : ''}`]" :key="i">
-            <Abbreviation v-slot="{ word }" :v="w">
-                <NounsDeclension
-                    v-if="gender === 'neutr' && config.nouns.declension"
-                    :word="word"
-                    :plural="plural"
-                    tooltip
-                />
-                <Spelling v-else :text="word" />
-            </Abbreviation>
+    <ul class="mb-0 ps-0 overflow-auto h-100" :class="`list-${numerus}`">
+        <li v-for="(word, i) of visibleWords" :key="i">
+            <NounsWordDisplay :word :numerus />
+        </li>
+        <li v-if="collapsed" class="bg-light rounded">
+            <NounsWordDisplay :word="collapsibleWordRepresentative" :numerus />
+            <button
+                type="button"
+                class="btn btn-link d-block btn-sm w-100 text-start ps-0 pt-0 text-wrap"
+                @click="collapsed = false"
+            >
+                <Icon v="plus-circle" />
+                <T :params="{ count: collapsibleWords.length }">nouns.conventions.expand</T>
+            </button>
         </li>
     </ul>
 </template>

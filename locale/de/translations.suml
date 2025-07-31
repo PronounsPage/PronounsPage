@@ -224,10 +224,28 @@ nouns:
     submit:
         action: 'Einreichen'
         actionLong: 'Ein Wort einreichen'
+        regular:
+            header: 'Reguläre Formen'
+            stems:
+                header: 'Stämme'
+                description: >
+                    Die gemeinsamen Wortteile werden als Stämme bezeichnet.
+                    Die meisten Substantivkonventionen können dann von einem Stamm abgeleitet werden.
+                    Trage alle vorhandenen Stämme an, es kann allerdings sein,
+                    dass einige Wörter keine Fluchtsubstantive oder Partizipformen haben.
+            class:
+                header: 'Klasse'
+                description: >
+                    Die Bildungsregeln von einem Stamm zu einem Wort in einer Substantivkonvention
+                    wird hier Klasse genannt.
+                    Wähle die passende Klasse an, die die richtigen Wörter bildet.
+                apply: 'Klasse wählen'
+                change: 'Klasse wechseln'
+        irregular:
+            header: 'Irreguläre Formen'
         thanks: 'Danke für deinen Beitrag!'
         another: 'Einen weiteren Eintrag einreichen'
         moderation: 'Einreichungen müssen erst genehmigt werden, bevor sie veröffentlicht werden.'
-
     template:
         header: 'Eine Vorlage nutzen'
         root: 'Wurzel'
@@ -236,6 +254,11 @@ nouns:
     conventions:
         header: 'Substantivkonventionen'
         intro: 'Verwende für mich'
+        none: '(keine Konvention)'
+        expand: 'zeige alle %count% reguläre Formen'
+    declension:
+        edit: 'bearbeite Deklinationen'
+        none: '(keine Deklination)'
     masculine: 'Maskulin'
     masculineShort: 'Mask.'
     feminine: 'Feminin'

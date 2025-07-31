@@ -163,7 +163,12 @@ export function listMissingTranslations(
             return false;
         }
 
-        if (!config.nouns.conventions?.enabled && keyMatches('nouns.conventions.')) {
+        if (!config.nouns.conventions?.enabled &&
+            keyMatches('nouns.conventions.', 'nouns.submit.regular', 'nouns.submit.irregular')) {
+            return false;
+        }
+
+        if (!config.nouns.declension?.enabled && keyMatches('nouns.declension.')) {
             return false;
         }
 

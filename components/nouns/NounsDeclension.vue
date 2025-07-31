@@ -1,94 +1,49 @@
 <script setup lang="ts">
-import type { NounDeclension } from '~/src/classes.ts';
-import { loadNounDeclensionTemplates, loadNounCases } from '~/src/data.ts';
+import { loadNounsData } from '~/src/data.ts';
+import { capitalise } from '~/src/helpers.ts';
+import { getFirstDeclension, resolveArticles, resolveDeclensionByCase } from '~/src/nouns.ts';
+import type { Numerus, NounWord } from '~/src/nouns.ts';
 
 const props = withDefaults(defineProps<{
-    word: string;
-    plural?: boolean;
+    word: NounWord;
+    numerus?: Numerus;
     singularOptions?: string[];
-    template?: NounDeclension | null;
-    open?: boolean;
     condense?: boolean;
-    tooltip?: boolean;
 }>(), {
-    plural: false,
+    numerus: 'singular',
 });
 
-const [nounDeclensionTemplates, cases] = await Promise.all([loadNounDeclensionTemplates(), loadNounCases()]);
+const nounsData = await loadNounsData();
 
-const visible = ref(props.open);
+const nounConvention = computed(() => getWithKey(nounsData.conventions, props.word.convention));
 
-const declensionTemplate = computed(() => {
-    return props.template ?? findTemplate();
+const articles = computed(() => {
+    if (nounConvention.value === undefined) {
+        return {};
+    }
+    return resolveArticles(nounConvention.value, props.numerus, nounsData);
 });
 
-const findTemplate = (): NounDeclension | null => {
-    let longestMatch = 0;
-    let templates: NounDeclension[] = [];
-    for (const t of nounDeclensionTemplates) {
-        const matchLength = t.matches(props.word, props.plural);
-        if (matchLength === 0) {
-            continue;
-        }
-        if (matchLength > longestMatch) {
-            longestMatch = matchLength;
-            templates = [t];
-        } else if (matchLength === longestMatch) {
-            templates.push(t);
-        }
-    }
+const declensionByCase = computed(() => resolveDeclensionByCase(props.word, props.numerus, nounsData));
 
-    if (!templates.length) {
-        return null;
-    } else if (templates.length === 1) {
-        return templates[0];
-    } else if (props.plural && props.singularOptions) {
-        for (const t of templates) {
-            for (const s of props.singularOptions) {
-                if (t.matches(s)) {
-                    return t;
-                }
-            }
-        }
-    }
-
-    return templates[0];
-};
+const firstDeclension = computed(() => {
+    return getFirstDeclension(props.word, nounsData, articles.value, declensionByCase.value);
+});
 </script>
 
 <template>
-    <span class="position-relative">
-        <template v-if="declensionTemplate">
-            <a v-if="!open" href="#" :class="tooltip && visible ? 'fw-bold' : ''" @click.prevent="visible = !visible"><Spelling :text="word" /></a>
-            <ul v-if="visible" :class="['list-unstyled', 'small', open ? '' : 'm-2 p-3 pe-5 border bg-light', tooltip ? 'tooltip' : '']">
-                <li
-                    v-for="(declined, caseName) in declensionTemplate.decline(word, plural)"
-                    :key="caseName"
-                    class="text-nowrap"
-                >
-                    <strong>
-                        {{ caseName }}
-                        <small v-if="!condense">({{ cases[caseName] }})</small>
-                    </strong>
-                    {{ declined.join(' / ') }}
-                </li>
-                <li v-if="tooltip" class="close"><a href="#" @click.prevent="visible = false"><Icon v="times" /></a></li>
-            </ul>
-        </template>
-        <Spelling v-else :text="word" />
-    </span>
+    <ul v-if="declensionByCase" class="list-unstyled small mb-0">
+        <li
+            v-for="(endings, caseAbbreviation) of declensionByCase"
+            :key="caseAbbreviation"
+            class="text-nowrap"
+        >
+            <strong>
+                {{ capitalise(caseAbbreviation) }}
+                <small v-if="!condense">({{ nounsData.cases?.[caseAbbreviation] }})</small>
+            </strong>
+            {{ endings.map(ending => `${articles?.[caseAbbreviation] ?? ''}${word.spelling}${ending}`).join(' / ') }}
+        </li>
+    </ul>
+    <Spelling v-else :text="firstDeclension" />
 </template>
-
-<style lang="scss" scoped>
-    ul.tooltip {
-        position: absolute;
-        top: 1rem;
-        left: 0;
-        z-index: 999;
-        li.close {
-            position: absolute;
-            top: 1rem;
-            right: 1rem;
-        }
-    }
-</style>

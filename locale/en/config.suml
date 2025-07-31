@@ -186,7 +186,6 @@ nouns:
             key: 'adjective'
             text: 'Adjective'
             icon: 'stream'
-    declension: false
     submit: true
     templates:
         enabled: true
@@ -569,7 +568,7 @@ api:
         sources_all: ['/api/sources']
         sources_one: ['/api/sources/01ERQRCV0V4QVMNKCENF724A08']
 
-        nouns_all: ['/api/nouns']
+        nouns_all: ['/api/nouns?version=2']
         nouns_search: ['/api/nouns/search/person']
 
         inclusive_all: ['/api/inclusive']

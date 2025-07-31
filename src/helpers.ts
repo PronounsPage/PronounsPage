@@ -188,6 +188,12 @@ export const listToDict = <K extends string | number | symbol, V>(list: DictEntr
     return dict;
 };
 
+export const fromUnionEntries = <K extends PropertyKey, V = unknown>(
+    entries: Iterable<readonly [K, V]>,
+): Record<K, V> => {
+    return Object.fromEntries(entries) as Record<K, V>;
+};
+
 export function curry<T, A, B, R>(func: (this: T, a: A, b: B) => R): (a: A) => (this: T, b: B) => R {
     return function curried(a: A) {
         return function (b: B) {
@@ -203,6 +209,13 @@ export const capitalise = function (word: string): string {
 export const camelCase = function (words: string[]): string {
     const text = words.map(capitalise).join('');
     return text.substring(0, 1).toLowerCase() + text.substring(1);
+};
+
+export const removeSuffix = (word: string, suffix: string) => {
+    if (!word.endsWith(suffix)) {
+        return word;
+    }
+    return word.substring(0, word.length - suffix.length);
 };
 
 export const isEmoji = (string: string): boolean => {

@@ -1,43 +1,72 @@
 /* eslint-disable camelcase */
 import SQL from 'sql-template-strings';
 
+import type { Config } from '~/locale/config.ts';
 import type { Database } from '~/server/db.ts';
 import type { UserRow } from '~/server/express/user.ts';
 import type { SourceRow } from '~/server/sources.ts';
 import type { IsGrantedFn } from '~/server/utils/useAuthentication.ts';
+import { loadWords, Noun } from '~/src/classes.ts';
+import type { NounRaw } from '~/src/classes.ts';
 import { clearKey } from '~/src/helpers.ts';
+import { addWordsFromClassInstance } from '~/src/nouns.ts';
+import type { NounsData } from '~/src/nouns.ts';
 import type { User } from '~/src/user.ts';
 
 export interface NounRow {
     id: string;
-    masc: string;
-    fem: string;
-    neutr: string;
-    nb: string;
-    mascPl: string;
-    femPl: string;
-    neutrPl: string;
-    nbPl: string;
-    approved: boolean;
+    key: string;
+    words: string;
+    classInstance: string | null;
+    approved: number;
     base_id: string | null;
     locale: string;
     author_id: string | null;
-    deleted: boolean;
+    deleted: number;
     sources: string | null;
     categories: string | null;
 }
 
 type NounRowWithAuthor = NounRow & { author: User['username'] };
 
+export const parseNounRow = (nounRow: NounRow): Omit<NounRaw, 'sourcesData'> => {
+    return {
+        id: nounRow.id,
+        words: JSON.parse(nounRow.words),
+        classInstance: nounRow.classInstance ? JSON.parse(nounRow.classInstance) : null,
+        categories: nounRow.categories?.split('|') ?? [],
+        sources: nounRow.sources ? nounRow.sources.split(',') : [],
+    };
+};
+
+export const buildNoun = (nounRaw: Omit<NounRaw, 'sourcesData'>, config: Config, nounsData: NounsData): Noun => {
+    const nounRawWithLoadedWords = loadWords(nounRaw, config, { singular: {}, plural: {} });
+    if (!nounRawWithLoadedWords.classInstance) {
+        return new Noun(config, nounRawWithLoadedWords);
+    }
+    const words =
+        addWordsFromClassInstance(nounRawWithLoadedWords.words, nounRawWithLoadedWords.classInstance, nounsData);
+    return new Noun(config, { ...nounRaw, words });
+};
+
+const parseNounRowWithAuthor = (nounRow: NounRowWithAuthor, isGranted: IsGrantedFn): Omit<NounRaw, 'sourcesData'> => {
+    const noun = parseNounRow(nounRow);
+    if (isGranted('nouns')) {
+        noun.approved = !!nounRow.approved;
+        noun.base = nounRow.base_id;
+        noun.author = nounRow.author;
+    }
+    return noun;
+};
+
 export const addVersions = async (
     db: Database,
     isGranted: IsGrantedFn,
     locale: string,
-    nouns: NounRowWithAuthor[],
+    nouns: Omit<NounRaw, 'sourcesData'>[],
 ) => {
-    const keys = new Set();
-    nouns.filter((s) => !!s && s.sources)
-        .forEach((s) => s.sources!.split(',').forEach((k) => keys.add(`'${clearKey(k.split('#')[0])}'`)));
+    const keys = new Set(nouns.flatMap((nounsRaw) => nounsRaw.sources ?? [])
+        .map((sourceKey) => `'${clearKey(sourceKey.split('#')[0])}'`));
 
     const sources = await db.all<SourceRow & Pick<UserRow, 'username'>>(SQL`
         SELECT s.*, u.username AS submitter FROM sources s
@@ -51,10 +80,10 @@ export const addVersions = async (
     const sourcesMap: Record<string, SourceRow> = {};
     sources.forEach((s) => sourcesMap[s.key!] = s);
 
-    return nouns.map((n) => ({
-        ...n,
-        sourcesData: (n.sources ? n.sources.split(',') : [])
-            .map((s) => selectFragment(sourcesMap, s))
+    return nouns.map((nounRaw) => ({
+        ...nounRaw,
+        sourcesData: (nounRaw.sources ?? [])
+            .map((sourceKey) => selectFragment(sourcesMap, sourceKey))
             .filter((source) => source !== undefined),
     }));
 };
@@ -84,15 +113,16 @@ export const getNounEntries = defineCachedFunction(async (
     db: Database,
     isGranted: IsGrantedFn,
     locale: string,
-) => {
-    return await addVersions(db, isGranted, locale, await db.all<NounRowWithAuthor>(SQL`
+): Promise<NounRaw[]> => {
+    const nouns = (await db.all<NounRowWithAuthor>(SQL`
             SELECT n.*, u.username AS author FROM nouns n
             LEFT JOIN users u ON n.author_id = u.id
             WHERE n.locale = ${locale}
             AND n.deleted = 0
             AND n.approved >= ${isGranted('nouns') ? 0 : 1}
-            ORDER BY n.approved, n.masc
-        `));
+            ORDER BY n.approved, n.key
+        `)).map((nounRow) => parseNounRowWithAuthor(nounRow, isGranted));
+    return await addVersions(db, isGranted, locale, nouns);
 }, {
     name: 'nouns',
     getKey: (db, isGranted, locale) => locale,

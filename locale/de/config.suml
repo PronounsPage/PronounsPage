@@ -534,7 +534,8 @@ nouns:
             key: 'grammatik'
             text: 'Grammatik'
             icon: 'spell-check'
-    declension: false
+    declension:
+        enabled: true
     submit: true
     templates:
         enabled: true
