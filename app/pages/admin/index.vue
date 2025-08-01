@@ -4,7 +4,8 @@ import { useNuxtApp } from 'nuxt/app';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 import { loadConfig } from '~/src/data.ts';
 import { useMainStore } from '~/store/index.ts';
-import type { LocalDescriptionWithConfig } from '~~/server/admin.ts';
+import type { Config } from '~~/locale/config.ts';
+import type { LocaleDescription } from '~~/locale/locales.ts';
 import buildLocaleList from '~~/shared/buildLocaleList.ts';
 import { longtimeCookieSetting } from '~~/shared/cookieSettings.ts';
 import { formatFonts } from '~~/shared/fonts.ts';
@@ -22,6 +23,7 @@ const impersonatorCookie = useCookie('impersonator', longtimeCookieSetting);
 
 const { data: stats } = await useFetch('/api/admin/stats');
 
+type LocalDescriptionWithConfig = Omit<LocaleDescription, 'matches' | 'fullName'> & { config: Config };
 const getVisibleLocales = async (): Promise<Record<string, LocalDescriptionWithConfig>> => {
     const locales = buildLocaleList(config.locale, true);
     return Object.fromEntries(await Promise.all(Object.entries(locales)

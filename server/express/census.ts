@@ -9,10 +9,10 @@ import { ulid } from 'ulid';
 import { auditLog } from '../audit.ts';
 
 import type { Aggregate, Config } from '~~/locale/config.ts';
+import { buildChart } from '~~/server/buildStats.ts';
 import { getLocale, loadConfig } from '~~/server/data.ts';
 import { groupBy, handleErrorAsync } from '~~/shared/helpers.ts';
 import { intersection, difference } from '~~/shared/sets.ts';
-import { buildChart } from '~~/shared/stats.ts';
 
 interface CensusRow {
     id: string;
