@@ -55,7 +55,7 @@ const nounsAsyncData = useAsyncData(
 );
 
 const loadNouns = async (): Promise<void> => {
-    if (nounsAsyncData.data.value === null) {
+    if (nounsAsyncData.data.value === undefined) {
         await nounsAsyncData.execute();
     }
 };

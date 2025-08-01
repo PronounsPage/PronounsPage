@@ -1,6 +1,6 @@
 <script setup lang="ts">
 defineProps<{
-    hash: string | null;
+    hash: string | undefined;
 }>();
 
 const base = 'https://gitlab.com/PronounsPage/PronounsPage/-/commit';
