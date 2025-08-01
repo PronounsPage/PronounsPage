@@ -30,7 +30,7 @@ const id = useId();
 <template>
     <h5><T>nouns.submit.regular.stems.header</T></h5>
     <p><T>nouns.submit.regular.stems.description</T></p>
-    <template v-for="stem of withKey(nounsData.stems ?? {})" :key="stem.key">
+    <template v-for="stem of entriesWithKeys(nounsData.stems ?? {})" :key="stem.key">
         <label :for="`${id}-stem-${stem.key}`">{{ stem.name }}</label>
         <input
             :id="`${id}-stem-${stem.key}`"
