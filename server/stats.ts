@@ -4,8 +4,8 @@ import util from 'util';
 
 import dbConnection from './db.ts';
 
+import { calculateStats } from '~~/server/buildStats.ts';
 import buildLocaleList from '~~/shared/buildLocaleList.ts';
-import { calculateStats } from '~~/shared/stats.ts';
 
 const __dirname = new URL('.', import.meta.url).pathname;
 
