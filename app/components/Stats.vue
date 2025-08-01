@@ -8,7 +8,7 @@ const heartbeatHost = runtimeConfig.public.heartbeatLink;
 const overall = ref(true);
 
 const activeStats = computed(() => {
-    if (stats.value === null) {
+    if (stats.value === undefined) {
         return undefined;
     }
 

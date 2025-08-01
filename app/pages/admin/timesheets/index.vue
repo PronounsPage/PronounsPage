@@ -39,7 +39,7 @@ watch(year, () => {
     cells.value.get('1-0')?.focus();
 });
 
-const buildTimesheet = (persistent: TimesheetData | null): Timesheet => {
+const buildTimesheet = (persistent: TimesheetData | undefined): Timesheet => {
     const timesheet: Timesheet = {};
     for (let y = min.year; y <= max.year; y++) {
         timesheet[y] = {};
