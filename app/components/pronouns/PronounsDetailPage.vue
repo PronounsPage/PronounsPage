@@ -38,7 +38,7 @@ const pronounGroup = pronounLibrary.find(props.pronoun);
 const comprehensive = useComprehensive();
 
 const sourceLibrary = computed(() => {
-    if (sources.value === null) {
+    if (sources.value === undefined) {
         return null;
     }
     return new SourceLibrary(config, sources.value);

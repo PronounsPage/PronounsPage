@@ -23,7 +23,7 @@ const filter = useFilterWithCategory();
 
 const { data: rawSources } = await useFetch('/api/sources', { lazy: true });
 const sourceLibrary = computed(() => {
-    if (rawSources.value === null) {
+    if (rawSources.value === undefined) {
         return undefined;
     }
     return new SourceLibrary(config, rawSources.value);
