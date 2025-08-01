@@ -1,7 +1,5 @@
-import type { Request, Response, NextFunction } from 'express';
+import type { NextFunction, Request, Response } from 'express';
 import { Base64 } from 'js-base64';
-
-import type { Database } from '../server/db.ts';
 
 import type { User } from './user.ts';
 
@@ -575,13 +573,6 @@ export const deepSet = (obj: object, path: string, value: unknown): void => {
         o = o[n];
     }
     o[a[0]] = value;
-};
-
-type AdminUser = Pick<User, 'username' | 'email' | 'roles' | 'adminNotifications'>;
-
-export const findAdmins = async (db: Database, locale: string, area: PermissionArea): Promise<AdminUser[]> => {
-    const admins = await db.all<AdminUser>('SELECT username, email, roles, adminNotifications FROM users WHERE (roles != \'\' AND roles != \'*-external\')');
-    return admins.filter((admin) => isGrantedForUser(admin, locale, area));
 };
 
 export const isValidLink = (url: string | URL): boolean => {
