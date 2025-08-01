@@ -16,7 +16,7 @@ const config = useConfig();
 const nounsData = await loadNounsData();
 
 const nouns = computed((): Noun[] => {
-    return withKey(nounsData.classes ?? {})
+    return entriesWithKeys(nounsData.classes ?? {})
         .map((nounClass): NounClassInstance => ({ classKey: nounClass.key, stems: props.stemValues }))
         .map((classInstance, i): NounRawWithLoadedWords => ({
             id: `template-${i}`,

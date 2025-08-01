@@ -11,7 +11,7 @@ if (nounsData === undefined) {
     throw new Error('nounsData is undefined');
 }
 const visibleNounConventions = computed(() => {
-    return withKey(nounsData.conventions ?? {}).filter((nounConvention) => {
+    return entriesWithKeys(nounsData.conventions ?? {}).filter((nounConvention) => {
         return props.nounConventionGroup.conventions.includes(nounConvention.key);
     });
 });

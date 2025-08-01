@@ -7,7 +7,7 @@ const nounsData = await loadNounsData();
 <template>
     <ul v-if="nounsData.groups" class="list-group mt-4">
         <li
-            v-for="nounConventionGroup of withKey(nounsData.groups)"
+            v-for="nounConventionGroup of entriesWithKeys(nounsData.groups)"
             :key="nounConventionGroup.key"
             class="list-group-item"
         >

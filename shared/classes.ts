@@ -16,6 +16,7 @@ import type {
     Gender,
     Numerus,
 } from '~~/shared/nouns.ts';
+import type { WithKey } from '~~/shared/utils/entriesWithKeys.ts';
 
 export class PronounExample {
     singular: Example;
