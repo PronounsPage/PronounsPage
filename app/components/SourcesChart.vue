@@ -2,12 +2,12 @@
 import type { SourceRaw, Source } from '~~/shared/classes.ts';
 
 const props = defineProps<{
-    sources: (SourceRaw | Source)[] | null;
+    sources: (SourceRaw | Source)[] | undefined;
     label: string;
 }>();
 
 const publishDates = computed(() => {
-    if (props.sources === null) {
+    if (props.sources === undefined) {
         return null;
     }
     const dates: Record<number, number> = {};
