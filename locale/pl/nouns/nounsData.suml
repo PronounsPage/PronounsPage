@@ -1666,12 +1666,3 @@ declensions:
             n: ['rodzicami chrzestnymi']
             msc: ['rodzicach chrzestnych']
             w: ['rodzice chrzestni']
-    dzieci:
-        plural:
-            m: ['dzieci']
-            d: ['dzieci']
-            c: ['dzieciom']
-            b: ['dzieci']
-            n: ['dziećmi']
-            msc: ['dzieciach']
-            w: ['dzieci']
