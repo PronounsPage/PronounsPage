@@ -1630,3 +1630,48 @@ declensions:
             n: ['zwrotniczymi']
             msc: ['zwrotniczych']
             w: ['zwrotnicze']
+    dziabkowie:
+        plural:
+            m: ['dziabkowie']
+            d: ['dziabków']
+            c: ['dziabkom']
+            b: ['dziabków']
+            n: ['dziabkami']
+            msc: ['dziabkach']
+            w: ['dziabkowie']
+    paniowie:
+        plural:
+            m: ['paniowie']
+            d: ['paniowiów']
+            c: ['paniom']
+            b: ['paniów']
+            n: ['paniowie']
+            msc: ['paniach']
+            w: ['paniowie']
+    małolaty:
+        plural:
+            m: ['małolaty']
+            d: ['małolat', 'małolatów']
+            c: ['małolatom']
+            b: ['małolat', 'małolatów']
+            n: ['małolatami']
+            msc: ['małolatach']
+            w: ['małolaty']
+    rodzice chrzestni:
+        plural:
+            m: ['rodzice chrzestni']
+            d: ['rodziców chrzestnych']
+            c: ['rodzicom chrzestnym']
+            b: ['rodziców chrzestnych']
+            n: ['rodzicami chrzestnymi']
+            msc: ['rodzicach chrzestnych']
+            w: ['rodzice chrzestni']
+    dzieci:
+        plural:
+            m: ['dzieci']
+            d: ['dzieci']
+            c: ['dzieciom']
+            b: ['dzieci']
+            n: ['dziećmi']
+            msc: ['dzieciach']
+            w: ['dzieci']
