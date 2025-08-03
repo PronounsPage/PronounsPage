@@ -59,6 +59,7 @@ home:
             – çünkü bilmediğimiz insanlarin zamirleri tahmin edilemez ve tahmin edilmemelidir.
     whatisit: 'Zamirlerin Olayı Ne?'
     million: 'Kayıtlı 1 milyon hesabı kutluyoruz! Hepinize teşekkürler!'
+    skipToContent: 'İçeriğe atla'
 
 pronouns:
     header: 'Zamirler'
@@ -1017,6 +1018,20 @@ profile:
                 description: 'Sadece giriş yapan üyeler bütün kartı görebilir.'
         always: 'Kullanıcı ismin, avatarın ve zamirlerin görünürlük ayarlarına aldırış etmeden herkese açık olucak'
         accessDenied: 'Bu kart sadece giriş yapan üyelere görünür.'
+    blocks:
+        header: 'Engellenen kullanıcılar'
+        action: 'Bu kullanıcıyı engelle'
+        confirm: >
+            @%username% kullanıcısını engellemek istediğine emin misin?
+            Bu kulllanıcıyı engellemek birbirinizin kartlarını görmenizi veya çevrenize eklemenizi engelleyecek.
+            Hesap sekmesinden engeli kaldırabilirsin.
+        unblock:
+            action: 'Engeli kaldır'
+            confirm: >
+                @%username% kullanıcısının engel listesinden kaldırmak istediğine emin misin?
+                Birbirinizin kartlarını görmeye devam veya çevrenize eklemeye devam edeceksiniz.
+        empty: 'Henüz hiç kimseyi engellemedin.'
+        instructtion: 'Bir kullanıcının profilini ziyaret ederek onu engelleyebilirsin.'
 
 share: 'Paylaş'
 
@@ -1035,13 +1050,14 @@ crud:
     saved: 'Değişiklikler başarıyla kaydedildi!'
     loginRequired: 'Bir girdi açmak için {/hesap=Kayıt ol}'
     copy: 'Bağlantı kopyala'
-    download: 'İndir'
+    download: 'İndir %name%'
     loadAll: 'Hepsini yükle…'
     validation:
         genericForm: 'Gönderilen form geçersiz. Sorunları düzeltin ve tekrar gönderin.'
         listMaxLength: 'Bu listedeki maksimum öğe sayısı %maxlength%''dur.'
         invalidLink: 'Geçersiz URL biçimi'
     alt: 'Alternatif metin'
+    resetFilter: 'Filtreyi sıfırla'
 
 footer:
     license: >

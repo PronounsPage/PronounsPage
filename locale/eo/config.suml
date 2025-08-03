@@ -114,7 +114,6 @@ nouns:
     plurals: false
     pluralsRequired: false
     categories: []
-    declension: false
     submit: true
     templates:
         enabled: true
@@ -204,6 +203,12 @@ links:
             url: 'https://eo.wikipedia.org/wiki/Seksne%C5%ADtrala_homa_triapersona_pronomo'
             headline: 'Seksneŭtrala homa triapersona pronomo'
             extra: '(kiel supre)'
+        -
+            icon: 'play-circle'
+            lang: ['eo']
+            url: 'https://www.youtube.com/watch?v=TCgmsZm7jRc'
+            headline: 'Esperanta GLAT-a retejo: Pronomejo.net'
+            extra: ' – Amadeo Sendiulo'
 
     academic: {}
     mediaGuests: []

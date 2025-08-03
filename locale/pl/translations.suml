@@ -72,6 +72,7 @@ home:
             – by mówiąc o osobie nieznanej lub o grupie osób,
             nie zakładać ich płci i {/inkluzywny=nie wykluczać}.
     million: 'Świętujemy milion zarejestrowanych kont! Dziękujemy!'
+    skipToContent: 'Przejdź do treści'
 
 pronouns:
     header: 'Zaimki'
@@ -1899,13 +1900,14 @@ crud:
     saved: 'Zmiany zapisane!'
     loginRequired: '{/konto=Zaloguj się}, aby zgłosić wpis'
     copy: 'Skopiuj link'
-    download: 'Ściągnij'
+    download: 'Ściągnij %name%'
     loadAll: 'Załaduj wszystko…'
     validation:
         genericForm: 'Wysłany formularz jest niepoprawny. Napraw błędy i spróbuj ponownie.'
         listMaxLength: 'Maksymalna liczba elementów na tej liście to %maxlength%.'
         invalidLink: 'Niepoprawny format URL'
     alt: 'Opis obrazka'
+    resetFilter: 'Zresetuj filtr'
 
 search:
     header: 'Szukaj'

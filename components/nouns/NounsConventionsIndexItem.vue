@@ -1,45 +1,50 @@
 <script setup lang="ts">
-import { loadNounConventions } from '~/src/data.ts';
-import type { NounConvention } from '~/src/nouns.ts';
+import { loadNounsData } from '~/src/data.ts';
+import { resolveFirstDeclension } from '~/src/nouns.ts';
+import type { NounConvention, NounWord } from '~/src/nouns.ts';
 
 const props = defineProps<{
     nounConvention: WithKey<NounConvention>;
 }>();
 
-const nounConventions = await loadNounConventions();
+const nounsData = await loadNounsData();
 
-if (nounConventions === undefined) {
-    throw new Error('no nounConventions defined');
+if (nounsData === undefined || nounsData.classes === undefined) {
+    throw new Error('nounsData is undefined');
 }
 
-const template = props.nounConvention.templates.t1;
+const nounClassKey = Object.keys(nounsData.classes)[0];
 
-const stems: Record<string, string> = {
-    default: 'Arbeit',
-    flucht: 'Arbeits',
-    partizip: 'Arbeit',
-};
+const template = props.nounConvention.templates[nounClassKey];
+
+const stems = nounsData.classes[nounClassKey].exampleStems;
 
 const stem = computed(() => {
     return stems[template.stem ?? 'default'];
 });
 
-const declension = nounConventions.declensions[template.declension];
+const word = computed((): NounWord => ({
+    spelling: stem.value + template.suffix,
+    convention: props.nounConvention.key,
+    declension: template.declension,
+}));
+
+const declension = nounsData.declensions?.[template.declension];
 
 const singularExample = computed(() => {
-    if (declension.singular?.n === undefined) {
+    if (declension?.singular?.n === undefined) {
         return undefined;
     }
 
-    return `${props.nounConvention.morphemes.article_n ?? ''} ${stem.value}${template.suffix}${declension.singular.n}`;
+    return resolveFirstDeclension(word.value, 'singular', nounsData);
 });
 
 const pluralExample = computed(() => {
-    if (declension.plural?.n === undefined) {
+    if (declension?.plural?.n === undefined) {
         return undefined;
     }
 
-    return `die ${stem.value}${template.suffix}${declension.plural.n}`;
+    return resolveFirstDeclension(word.value, 'plural', nounsData);
 });
 </script>
 

@@ -5,6 +5,8 @@ import type { ListObjectsV2Output, ObjectIdentifier, _Object } from '@aws-sdk/cl
 import { s3, s3BucketParams, s3Config } from './aws.ts';
 import dbConnection from './db.ts';
 
+import type { Profile } from '~/src/profile.ts';
+
 const FRESH_CUTOFF = 6 * 60 * 60 * 1000; // 6 hours
 
 const execute = process.env.EXECUTE === '1';
@@ -80,19 +82,23 @@ async function cleanup(): Promise<void> {
     }
 
     const cards: Record<string, true> = {};
-    for (const row of await db.all(`
+    for (const row of await db.all<Pick<Profile, 'card'>[]>(`
         SELECT card
         FROM profiles
         WHERE card is not null AND card != ''
     `)) {
-        cards[row.card.match(`${s3Config.publicAccess}/card/[^/]+/.+-([^-]+)\.png`)[1]] = true;
+        cards[row.card!.match(
+            `${s3Config.publicAccess}/card/[^/]+/.+-([^-]+)\.png`
+        )[1]] = true;
     }
     for (const row of await db.all(`
         SELECT cardDark
         FROM profiles
         WHERE cardDark is not null AND cardDark != ''
     `)) {
-        const m = row.cardDark.match(`${s3Config.publicAccess}/card/[^/]+/.+-([^-]+)-dark\.png`);
+        const m = row.cardDark!.match(
+            `${s3Config.publicAccess}/card/[^/]+/.+-([^-]+)-dark\.png`
+        );
         if (!m) {
             console.error(row.cardDark);
             continue;
@@ -211,8 +217,8 @@ async function cleanup(): Promise<void> {
             }
 
             const id = object.Key!.endsWith('-dark.png')
-                ? object.Key!.match('card/[^/]+/.+-([^-]+)-dark\.png')![1]
-                : object.Key!.match('card/[^/]+/.+-([^-]+)\.png')![1];
+                ? object.Key!.match(/card\/[^/]+\/.+-([^-]+)-dark\.png/)![1]
+                : object.Key!.match(/card\/[^/]+\/.+-([^-]+)\.png/)![1];
 
             if (!cards[id]) {
                 console.log(`REMOVING: ${object.Key}`);

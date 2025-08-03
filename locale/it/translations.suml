@@ -1076,7 +1076,7 @@ crud:
     saved: 'Modifiche salvate con successo!'
     loginRequired: '{/account=Log in} per inviare una proposta'
     copy: 'Copia link'
-    download: 'Download'
+    download: 'Download %name%'
     loadAll: 'Carica tutti...'
     validation:
         genericForm: 'Il modulo inviato non è valido. Correggi gli errori e riprova.'

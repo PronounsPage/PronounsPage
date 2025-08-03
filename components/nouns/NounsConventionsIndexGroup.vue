@@ -1,17 +1,17 @@
 <script setup lang="ts">
-import { loadNounConventions } from '~/src/data.ts';
+import { loadNounsData } from '~/src/data.ts';
 import type { NounConventionGroup } from '~/src/nouns.ts';
 
 const props = defineProps<{
     nounConventionGroup: NounConventionGroup;
 }>();
 
-const nounConventions = await loadNounConventions();
-if (nounConventions === undefined) {
-    throw new Error('no nounConventions defined');
+const nounsData = await loadNounsData();
+if (nounsData === undefined) {
+    throw new Error('nounsData is undefined');
 }
 const visibleNounConventions = computed(() => {
-    return withKey(nounConventions.conventions).filter((nounConvention) => {
+    return withKey(nounsData.conventions ?? {}).filter((nounConvention) => {
         return props.nounConventionGroup.conventions.includes(nounConvention.key);
     });
 });

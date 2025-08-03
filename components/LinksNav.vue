@@ -35,7 +35,7 @@ const darkMode = store.darkMode;
             header: 'links.mediaShort',
             name: 'links-media',
             icon: 'tv',
-            condition: config.links.mediaGuests.length > 1 || config.links.mediaMentions.length > 1,
+            condition: !!config.links.mediaRoute && (config.links.mediaGuests.length > 1 || config.links.mediaMentions.length > 1),
         }, {
             header: 'faq.header',
             name: 'faq',

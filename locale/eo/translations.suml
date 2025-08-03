@@ -6,6 +6,7 @@ home:
     link: 'Hejmpaĝo'
     header: 'Pronomoj'
     headerLong: 'Listo de pronomoj'
+    skipToContent: 'Tuj iri al enhavo'
     why: 'Pri kio temas ĉiuj ĉi pronomoj?'
     about:
         - >
@@ -867,12 +868,13 @@ crud:
     add: 'Aldoni'
     filter: 'Filtro'
     filterLong: 'Filtri la liston'
+    resetFilter: 'Restarigi filtrilon'
     search: 'Serĉi…'
     all: 'Ĉio'
     author: 'Aldonita de'
     saved: 'Ŝanĝoj sukcese konserviĝis!'
     loginRequired: '{/konto=Ensalutu} por sendi enigaĵon'
-    download: 'Elŝuti'
+    download: 'Elŝuti %name%'
     loadAll: 'Ŝargi ĉion…'
     validation:
         listMaxLength: 'La maksimuma kvanto de elementoj en ĉi tiu listo estas %maxlength%.'
@@ -888,6 +890,8 @@ search:
     noResults: 'Mankas rezultoj por «%query%»'
 
 english:
+    header: 'English'
+    headerLong: 'An overview in English'
     headerLonger: 'An overview of Esperanto nonbinary pronouns'
     description: >
         If you don't speak Esperanto, yet still are interested in how this language tries to cope with the omnipresent
@@ -976,9 +980,126 @@ terms:
     header: 'Uzkondiĉoj'
     consent: 'Registrante vi akceptas la {/uzkondiĉoj=Uzkondiĉojn}.'
     lastUpdate: 'Lasta ĝisdatigo'
+    translationDisclaimer: >
+        La ĉi-suba teksto estas nur helpa traduko.
+        La ununura leĝe deviga versio de la uzkondiĉoj estas la anglalingva versio alirebla
+        {https://en.pronouns.page/terms=ĉi tie}.
+    content:
+        accounts:
+            header: 'Uzantoj kaj kontoj'
+            age: >
+                Oni ne rajtas krei konton, se tio estas malpermesita laŭ la leĝaro de onia jurisdikcio. Oni ne rajtas
+                krei konton, se oni aĝas malpli ol 13 jarojn. Persono aĝanta malpli ol 16 jarojn bezonas konsenton de sia
+                gepatro aŭ kuratoro.
+            inactivity: >
+                Kontoj sen iuj ajn kartoj kaj sen aktiveco foriĝas post 30 tagoj kaj ties uzantonomoj estas tiam denove
+                uzeblaj.
+            termination: >
+                Ni povas, sen atentigo aŭ sen respondeco, por iu ajn kialo kaj eĉ sen limigoj tuj forigi aŭ suspendi
+                konton de uzanto malobeinta la uzkondiĉojn.
+            authentication: >
+                Kreinte konton oni respondecas pri sekureco de la aŭtentiga metodo uzata por ensaluti (tio estas:
+                pasvorto de onia retpoŝtadreso kaj/aŭ socia retejo). Oni konsentas ne malkaŝi ĝin al aliaj
+                personoj/servoj. Oni devas tuj informi nin, se oni eksciis pri iu ajn sekureca rompo aŭ neaŭtorigita uzo
+                de sia konto.
+        content:
+            header: 'Enhavo'
+            ownership: >
+                La enhavo afiŝata ĉi tie apartenas al la afiŝanto. Afiŝante enhavon oni donas al ni tutmondan,
+                sentantieman permeson iel ajn uzi, kopii, reprodukti, pritrakti, adapti, modifi, publikigi, dissendi,
+                vidigi kaj distribui ĝin.
+            liability: >
+                Ni ne apogas nek certigas verecon aŭ sekurecon de enhavo afiŝata de uzantoj de la servoj, percipe de
+                ligiloj al eksteraj retejoj.
+            violations: >
+                Oni ne rajtas afiŝi ĉi tie iu ajn enhavon kontraŭleĝan aŭ malkongruantan al sociaj normoj. Tio
+                inkluzivas, sed ne limiĝas je:
+            violationsExamples:
+                totalitarian: 'propagado de totalitarismaj reĝimoj'
+                hateSpeech: 'malamparolo'
+                racism: 'rasismo'
+                xenophobia: 'ksenofobio'
+                homophobia: 'homofobio'
+                transphobia: 'transfobio'
+                enbyphobia: 'neduumul-fobio'
+                exclusionism: 'kvira ekskluzivemo'
+                sexism: 'seksismo'
+                misogyny: 'mizogineco'
+                ableism: 'kapablismo'
+                harassment: 'molestado'
+                impersonation: 'identoprunto'
+                selfHarm: 'instigo al sindamaĝo kaj/aŭ sinmortigo'
+                childPornography: 'infana pornografio'
+                pedophilia: 'vastasence komprenata apogo de pedofilio'
+                unlawfulConduct: 'kontraŭleĝa konduto'
+                misinformation: 'misinformado'
+                doxxing: 'kunhavigo de personaj datumoj de aliulo'
+                spam: 'spamado'
+                trolling: 'trolado'
+                advertisement: 'reklamado'
+                copyright: 'malrespekto de kopirajto aŭ varmarko'
+                queerphobia: 'kvirfobio'
+            responsibility: >
+                Uzanto respondecas por sia tuta enhavo afiŝita ĉi tie. El malobeo de la uzkondiĉoj rezultas senatentiga
+                forigo de onia enhavo kaj povas rezulti nuligo de onia permeso uzi la servojn. Se iu malobeas la leĝon,
+                ni transdonos ties informojn al policaj agentejoj.
+            violationsStrict: >
+                Ni rezervas al ni la rajton interpreti kiel malamparolo okazojn de neklara, kaŝita malamparolo (ekz.
+                postulojn «ne interagi» (DNI) pro onia kvira identeco, uzadon de «hundfajfilaj» terminoj kiel
+                «superstraight» (supermalgeja) aŭ «semibisexual» (duonambaŭseksema) ktp.).
+        closing:
+            header: 'Ĝeneralaĵoj'
+            jurisdiction: 'Aplikeblas la leĝaro de la Reĝlando de Nederlando.'
+            changes: >
+                Ni rezervas al ni la rajton iam ajn modifi ĉi tiujn uzkondiĉojn. Okaze de ŝanĝo, ni atentigos pri ĝi 30
+                tagojn antaŭ la nova versio de la uzkondiĝoj ekvalidos.
+        consent: >
+            Uzante la servojn oni konsentas al niaj uzkondiĉoj kaj al tio, ke ni kolektas kaj pritraktas oniajn datumojn
+            kongrue kun la {/privateco=politiko pri privateco}.
+        intro: >
+            Ĉi tiuj uzkondiĉoj reguligas onian aliron kaj uzadon de la servoj provizitaj de la retejoj
+            <strong>pronouns.page</strong>, <strong>pronomejo.net</strong> kaj aliaj subdomajnoj kaj domajnoj
+            funkciigitaj de la kolektivo «Konsilio pri Neŭtrala Lingvo» kaj de Nero Network (NL, KVK 88409120), kiuj
+            kontakteblas per la retpoŝtadreso:
 
 privacy:
     header: 'Politiko pri privateco'
+    translationDisclaimer: >
+        La ĉi-suba teksto estas nur helpa traduko.
+        La ununura leĝe deviga versio de la uzkondiĉoj estas la anglalingva versio alirebla
+        {https://en.pronouns.page/privacy=ĉi tie}.
+    content:
+        intro: >
+            Ĉi tiu politiko de privateco priskribas tion, kiel la servoj ĉe la retejoj <strong>pronouns.page</strong>,
+            <strong>pronomejo.net</strong> kaj aliaj subdomajnoj kaj domajnoj administras oniajn personajn datumojn. La
+            servoj estas funkciigataj de la kolektivo «Konsilio pri Neŭtrala Lingvo» kaj de Nero Network (NL, KVK
+            88409120), kiuj kontakteblas per la retpoŝtadreso:
+        effort: >
+            Ni penas certiĝi, ke ni konservas oniajn datumojn sekure, kaj ke neniu ne-publika datumo estu kaptita aŭ
+            transigita al iu ajn ekstera persono aŭ servo, krom de la fidindaj servoj priskribitaj ĉi-sube.
+        data: >
+            Krom la datumoj, kiujn oni eksplicite afiŝas ĉe la servoj kiel enhavon, aŭ eksplicite kunhavigata kun ni
+            (ekz. atingoĵetonojn OAuth), neniuj aldonaj privataj datumoj ligitaj al onia konto estas konservataj aŭ
+            pritraktataj de la servoj.
+        contact: 'Ni konservas retpoŝtadreson de uzantoj, kiuj retmesaĝis nin, por sendi aldonajn demandojn.'
+        cookies: 'Ni uzas nur niajn kuketojn kaj lokan memoron por ne elsalutigi uzantojn kaj por konservi ties preferojn.'
+        plausible: >
+            Ni uzas <strong>Plausible</strong> por analizi trafikon ĉe la retejo. Tiaj datumoj ne enhavas uzantonomojnkaj
+            IP-adresoj estas anonimigitaj. La politiko pri privateco de Plausible legeblas
+            {https://plausible.io/privacy=<strong>ĉi tie</strong>} (en la angla).
+        turnstile: >
+            Ni uzas <strong>Cloudflare Turnstile</strong> por elfiltri robotojn kaj preventi atakojn. La politiko de
+            privateco de Cloudflare Turnstile legeblas {https://www.cloudflare.com/privacypolicy=<strong>ĉi tie</strong>}
+            (en la angla).
+        sentry: >
+            Ni uzas <strong>Sentry</strong> por monitori erarojn kaj problemojn pri rendimento. La transigitaj datumoj ne
+            rilatas al onia uzantonomo (krom se la vizitita retadreso enhavas ĝin) kaj onia IP-adreso ne estas
+            konservata.
+        logsBackups: 'Protokoloj kaj savkopioj restas konservataj por maksimume 18 monatojn.'
+        gdpr: >
+            Oniaj personaj datumoj estas protektataj de la ĜDPR (Ĝenerala Datum-Protekta Regularo), kiu donas al uzantoj
+            la rajton vidi, korekti, ĝisdatigi kaj forigi la konservatajn datumojn rilatan al ili.
+        editRemoval: 'Uzanto rajtas redakti aŭ forigi la afiŝitan de si enhavon.'
 
 admin:
     header: 'Administrado'
@@ -1125,7 +1246,7 @@ flags:
     Lesbian: 'Lesbo'
     Lesbiromantic: 'Lesboromantikema'
     Maverique: 'Maverique'
-    Monoamorous: 'Ambaŭamorema'
+    Monoamorous: 'Unuamema'
     Monogamous: 'Monogamia'
     Muxe: 'Muŝeo'
     Nebularomantic: 'Nebul-neromantikema'
@@ -1209,7 +1330,7 @@ calendar:
     events:
         pride_month: 'Fiermonato'
         zaimki_birthday: 'Naskiĝtago de Pronomejo (Pronouns.page)'
-        bisexuality_day: 'Festotago de Ambaŭseksemeco'
+        bisexuality_day: 'Festotago de Ambaŭseksemo'
         drag_day: 'Drag-Tago'
         idahobit: 'Internacia Tago Kontraŭ Homofobio, Transfobio kaj Ambaŭemfobio'
         lesbian_visibility_day: 'Internacia Tago de Videbleco de Lesboj'

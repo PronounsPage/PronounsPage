@@ -24,7 +24,10 @@ export default defineEventHandler(async (event) => {
     const body = await readBody(event);
     const id = ulid();
     await db.get(SQL`
-        INSERT INTO sources (id, locale, pronouns, type, author, title, extra, year, fragments, comment, link, key, images, spoiler, submitter_id, base_id)
+        INSERT INTO sources (
+            id, locale, pronouns, type, author, title, extra, year, fragments,
+            comment, link, key, images, spoiler, submitter_id, base_id
+        )
         VALUES (
             ${id}, ${locale}, ${body.pronouns.join(';')},
             ${body.type}, ${body.author}, ${body.title}, ${body.extra}, ${body.year},

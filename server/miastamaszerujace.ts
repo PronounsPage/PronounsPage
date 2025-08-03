@@ -53,7 +53,7 @@ const fetchEvents = async (): Promise<MiastamaszerujaceEvent[]> => {
             link = new URL(p.querySelector('a')!.getAttribute('href')!);
             link.hash = '';
             link.search = '';
-        } catch (e) {}
+        } catch (e) { void 0; }
 
         events.push({
             name,

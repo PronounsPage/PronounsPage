@@ -1,3 +1,4 @@
+/* eslint-disable @stylistic/max-len */
 import fs from 'node:fs/promises';
 
 import type { GrantConfig, GrantResponse } from 'grant';

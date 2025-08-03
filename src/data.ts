@@ -1,6 +1,6 @@
 import { parsePronouns, parsePronounGroups } from './buildPronoun.ts';
-import { PronounExample, NounTemplate, PronounLibrary, Person, NounDeclension } from './classes.ts';
-import { buildDict, buildList } from './helpers.ts';
+import { PronounExample, NounTemplate, PronounLibrary, Person } from './classes.ts';
+import { buildList } from './helpers.ts';
 
 import type { Config } from '~/locale/config.ts';
 import type { PronounExamplesData } from '~/locale/data.ts';
@@ -9,7 +9,7 @@ import { buildCalendar } from '~/src/calendar/calendar.ts';
 import { getLocaleForUrl, getUrlForLocale } from '~/src/domain.ts';
 import { Example } from '~/src/language/examples.ts';
 import type { VariantsFromBaseConverter } from '~/src/language/grammarTables.ts';
-import type { NounConventions } from '~/src/nouns.ts';
+import type { NounsData } from '~/src/nouns.ts';
 
 export const getLocale = () => {
     return getLocaleForUrl(useRequestURL()) ?? '_';
@@ -64,44 +64,33 @@ export const loadPronounLibrary = async (config: Config) => {
     return new PronounLibrary(config, pronounGroups, pronouns);
 };
 
-export const loadNounConventions = async (): Promise<NounConventions | undefined> => {
+export const loadNounsData = async (): Promise<NounsData> => {
     try {
-        return (await import(`~/locale/${getLocale()}/nouns/nounConventions.suml`)).default;
+        return (await import(`~/locale/${getLocale()}/nouns/nounsData.suml`)).default;
     } catch (error) {
-        return undefined;
+        return {};
     }
 };
 
 export const loadNounTemplates = async () => {
-    const nounTemplatesRaw = (await import(`~/locale/${getLocale()}/nouns/nounTemplates.tsv`)).default;
-    return buildList(function* () {
-        for (const t of nounTemplatesRaw) {
-            yield NounTemplate.from(t);
-        }
-    });
-};
-
-export const loadNounDeclensionTemplates = async () => {
-    const nounDeclensionTemplatesRaw = (await import(`~/locale/${getLocale()}/nouns/nounDeclension.tsv`)).default;
-    return buildList(function* () {
-        for (const d of nounDeclensionTemplatesRaw) {
-            yield new NounDeclension(d);
-        }
-    });
-};
-
-export const loadNounAbbreviations = async () => {
-    const abbreviationsRaw = (await import(`~/locale/${getLocale()}/nouns/abbr.tsv`)).default;
-    return buildDict(function* () {
-        for (const a of abbreviationsRaw) {
-            yield [a.abbreviation, a.meaning];
-        }
-    });
-};
-
-export const loadNounCases = async () => {
     try {
-        return (await import(`~/locale/${getLocale()}/nouns/cases.ts`)).default;
+        const nounTemplatesRaw = (await import(`~/locale/${getLocale()}/nouns/nounTemplates.tsv`)).default;
+        return buildList(function* () {
+            for (const t of nounTemplatesRaw) {
+                yield NounTemplate.from(t);
+            }
+        });
+    } catch (error) {
+        return [];
+    }
+};
+
+export const loadNounAbbreviations = async (): Promise<Record<string, string>> => {
+    try {
+        const abbreviationsRaw = (await import(`~/locale/${getLocale()}/nouns/abbr.tsv`)).default;
+        return Object.fromEntries(abbreviationsRaw.map((abbreviationRaw: { abbreviation: string; meaning: string }) => {
+            return [abbreviationRaw.abbreviation, abbreviationRaw.meaning];
+        }));
     } catch (error) {
         return {};
     }

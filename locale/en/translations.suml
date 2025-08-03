@@ -1182,7 +1182,7 @@ crud:
     saved: 'Changes saved successfully!'
     loginRequired: '{/account=Log in} to submit an entry'
     copy: 'Copy link'
-    download: 'Download'
+    download: 'Download %name%'
     loadAll: 'Load all…'
     validation:
         genericForm: 'The submitted form is invalid. Correct the issues and send it again.'

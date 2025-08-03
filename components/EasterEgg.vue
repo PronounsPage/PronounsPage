@@ -50,7 +50,7 @@ const konami = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'Ar
 
 const EGGS_BY_LOCALE = {
     pl: {
-        spelling: 'futurysci',
+        spelling: 'futurysci', // or 'caron'
         message: 'Gratulacje! Udało Ći śę odblokować easter egga!<br/>Szczeguły w stopce strony, u samego dołu!',
     },
     en: {

@@ -615,7 +615,7 @@ crud:
     saved: 'Veranderingen succesvol opgeslagen!'
     loginRequired: '{/account=Login} om een toevoeging in te dienen'
     copy: 'Kopieer link'
-    download: 'Download'
+    download: 'Download %name%'
 
 footer:
     license: >

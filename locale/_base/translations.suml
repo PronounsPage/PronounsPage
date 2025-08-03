@@ -204,6 +204,22 @@ nouns:
     submit:
         action: 'Submit'
         actionLong: 'Submit a word'
+        regular:
+            header: 'Regular forms'
+            stems:
+                header: 'Stems'
+                description: >
+                    The common parts of word spellings are referred to as stems.
+                    Most noun conventions can then be derived from a stem.
+            class:
+                header: 'Class'
+                description: >
+                    The formation rules from a stem to a word in a noun convention is called a class here.
+                    Select the appropriate class that derive the correct words.
+                apply: 'Select class'
+                change: 'Change class'
+        irregular:
+            header: 'Irregular forms'
         thanks: 'Thank you for contributing!'
         another: 'Submit another one'
         moderation: 'Submissions will have to get approved before getting published.'
@@ -216,6 +232,11 @@ nouns:
     conventions:
         header: 'Noun conventions'
         intro: 'Use for me'
+        none: '(No convention)'
+        expand: 'show all %count% regular forms'
+    declension:
+        edit: 'edit declensions'
+        none: '(No declension)'
     masculine: 'masculine'
     masculineShort: 'masc.'
     feminine: 'feminine'
@@ -967,7 +988,7 @@ crud:
     saved: 'Changes saved successfully!'
     loginRequired: '{/account=Log in} to submit an entry'
     copy: 'Copy link'
-    download: 'Download'
+    download: 'Download %name%'
     loadAll: 'Load all…'
     validation:
         genericForm: 'The submitted form is invalid. Correct the issues and send it again.'

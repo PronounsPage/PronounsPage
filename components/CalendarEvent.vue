@@ -65,8 +65,8 @@ const eventParam = computed((): string | null => {
         v-if="ics && event.level !== EventLevel.CustomDay"
         :href="`/api/queer-calendar-${config.locale}-${year}-${event.getUuid(getUrlForLocale(config.locale))}.ics`"
         class="small"
-        :aria-label="`${$t('crud.download')} .ics`"
-        :title="`${$t('crud.download')} .ics`"
+        :aria-label="$t('crud.download', { name: '.ics' })"
+        :title="$t('crud.download', { name: '.ics' })"
     >
         <Icon v="calendar-plus" />
     </a>

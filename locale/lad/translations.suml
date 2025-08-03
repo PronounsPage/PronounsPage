@@ -533,7 +533,7 @@ crud:
     saved: 'Los trokamientos se guadraron kon sukseso!'
     loginRequired: '{/kuento=Konektarte} para embiar una propozision'
     copy: 'Kopiar atadijo'
-    download: 'Abashar'
+    download: 'Abashar %name%'
 
 footer:
     license: >

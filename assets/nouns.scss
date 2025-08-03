@@ -2,7 +2,7 @@
 
 .nouns-table {
     .row-header {
-        grid-template-columns: 1fr 1fr 1fr 3em;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) 3em;
     }
 
     .row-content {
@@ -13,21 +13,21 @@
             "nbLabel nb nbPl"
             "sources sources sources"
             "buttons buttons buttons"
-            / auto 1fr 1fr;
+            / auto minmax(0, 1fr) minmax(0, 1fr);
 
         @include media-breakpoint-up('md', $grid-breakpoints) {
             grid:
                 "masc fem neutr buttons"
                 "mascPl femPl neutrPl buttons"
                 "sources sources sources buttons"
-                / 1fr 1fr 1fr 3em;
+                / minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) 3em;
         }
     }
 }
 
 .nouns-table-nonbinary {
     .row-header {
-        grid-template-columns: 1fr 1fr 1fr 1fr 3em;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) 3em;
     }
 
     .row-content {
@@ -36,7 +36,7 @@
                 "masc fem neutr nb buttons"
                 "mascPl femPl neutrPl nbPl buttons"
                 "sources sources sources sources buttons"
-                / 1fr 1fr 1fr 1fr 3em;
+                / minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) 3em;
         }
     }
 }

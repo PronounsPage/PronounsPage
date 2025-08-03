@@ -862,7 +862,7 @@ crud:
     saved: 'Đã lưu thay đổi thành công!'
     loginRequired: '{/tài-khoản=Đăng nhập} để gửi mục'
     copy: 'Sao chép đường link'
-    download: 'Tải xuống'
+    download: 'Tải xuống %name%'
     loadAll: 'Hiện tất cả…'
     validation:
         genericForm: 'Biểu mẫu không hợp lệ. Vui lòng khắc phục sự cố và gửi lại.'

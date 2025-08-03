@@ -646,7 +646,7 @@ crud:
     saved: '更改保存成功'
     loginRequired: '提交項目前請先{/account=登入}'
     copy: '複製連結'
-    download: '下載'
+    download: '下載 %name%'
     loadAll: '載入全部…'
     validation:
         listMaxLength: '此列表最多只能有 %maxlength% 條項目。'

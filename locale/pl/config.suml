@@ -348,7 +348,9 @@ nouns:
     plurals: true
     pluralsRequired: true
     categories: []
-    declension: true
+    declension:
+        enabled: true
+        detect: true
     submit: true
     templates:
         enabled: true
@@ -3440,7 +3442,7 @@ census:
     edition: '2025'
     start: '2025-02-01T00:00:00+01:00'
     end: '2025-02-28T23:59:59+02:00'
-    latestResults: 'spis-2024'
+    latestResults: 'spis-2025'
     relevant: ['osobą niebinarną', 'nie wiem']
     questions:
         -
@@ -3810,6 +3812,11 @@ census:
                 - ['neutralne płciowo']
                 - ['nie chcę odpowiadać']
             writein: true
+            # TODO reflect in analyse.py
+            aggregates:
+                nachowane:
+                    operation: 'OR'
+                    values: ['żeńskie', 'męskie']
         -
             type: 'radio'
             question: 'Co wpłynęło na Twój wybór imienia?'
@@ -4297,6 +4304,11 @@ census:
             question: 'Czy masz jakieś dodatkowe uwagi? (nieobowiązkowe)'
             optional: true
     results:
+        spis-2025:
+            _: 'Raport ze Spisu 2025'
+            spis-2025-skrocony: 'Skrócony raport'
+            # spis-piec-lat: 'Podsumowanie pięciu edycji Spisu'
+            # polish-nonbinary-census: 'Five-year report in English'
         spis-2024:
             _: 'Raport ze Spisu 2024'
             spis-2024-skrocony: 'Skrócony raport'
@@ -4359,7 +4371,7 @@ api:
         sources_all: ['/api/sources']
         sources_one: ['/api/sources/01F1JDD446TNY56PQG7E6MFRRH']
 
-        nouns_all: ['/api/nouns']
+        nouns_all: ['/api/nouns?version=2']
         nouns_search: ['/api/nouns/search/ateis']
 
         inclusive_all: ['/api/inclusive']

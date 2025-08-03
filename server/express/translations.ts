@@ -59,7 +59,10 @@ router.get('/translations/proposals', handleErrorAsync(async (req, res) => {
             SELECT t.id, t.tKey, t.tValue, u.username AS author, t.status
             FROM translations t
                 LEFT JOIN users u ON t.author_id = u.id
-            WHERE locale = ${locale} AND (status = ${TRANSLATION_STATUS.AWAITING} OR status = ${TRANSLATION_STATUS.APPROVED})
+            WHERE locale = ${locale} AND (
+                status = ${TRANSLATION_STATUS.AWAITING} OR
+                status = ${TRANSLATION_STATUS.APPROVED}
+            )
         `)).map((tp) => {
         return {
             ...tp,

@@ -1,29 +1,47 @@
 <script setup lang="ts">
 import type { Config } from '~/locale/config.ts';
-import type { Noun, MinimalNoun } from '~/src/classes.ts';
+import type { Noun, NounRaw } from '~/src/classes.ts';
 import { loadNounAbbreviations } from '~/src/data.ts';
-import { availableGenders } from '~/src/nouns.ts';
-import type { Gender } from '~/src/nouns.ts';
+import { fromUnionEntries } from '~/src/helpers.ts';
+import { collapseNounWordsInjectionKey } from '~/src/injectionKeys.ts';
+import { filterIrregularWords, genders } from '~/src/nouns.ts';
+import type { NounClassInstance, Numerus, Gender, NounWord, NounWords } from '~/src/nouns.ts';
 
-const emptyForm = (config: Config): MinimalNoun => {
+interface NounFormValue extends Omit<NounRaw, 'id' | 'words'> {
+    words: Record<Gender, Record<Numerus, NounWord[]>>;
+    classInstance: NounClassInstance | null;
+    categories: NonNullable<NounRaw['categories']>;
+}
+
+const emptyForm = (config: Config): NounFormValue => {
     return {
-        masc: [''],
-        fem: [''],
-        neutr: [''],
-        nb: [''],
-        mascPl: config.nouns.pluralsRequired ? [''] : [],
-        femPl: config.nouns.pluralsRequired ? [''] : [],
-        neutrPl: config.nouns.pluralsRequired ? [''] : [],
-        nbPl: config.nouns.pluralsRequired ? [''] : [],
+        words: fromUnionEntries(genders.map((gender) => {
+            return [gender, {
+                singular: !config.nouns.conventions?.enabled ? [{ spelling: '' }] : [],
+                plural: config.nouns.pluralsRequired ? [{ spelling: '' }] : [],
+            }];
+        })),
+        classInstance: null,
         categories: [],
         sources: [],
         base: null,
     };
 };
 
+const fillMissingVariants = (words: NounWords): NounFormValue['words'] => {
+    return fromUnionEntries(genders.map((gender) => {
+        return [gender, {
+            singular: words[gender]?.singular ?? [],
+            plural: words[gender]?.plural ?? [],
+        }];
+    }));
+};
+
 const emit = defineEmits<{
     submit: [];
 }>();
+
+provide(collapseNounWordsInjectionKey, false);
 
 const { $translator: translator } = useNuxtApp();
 const config = useConfig();
@@ -40,18 +58,18 @@ const templateBase = ref('');
 const templateFilter = ref('');
 const templateVisible = ref(false);
 
-const canRemoveWord = (gender: Gender, plural: boolean): boolean => {
-    return availableGenders(config).filter((otherGender) => {
-        return otherGender !== gender && form.value[plural ? `${otherGender}Pl` as const : otherGender].length > 0;
-    }).length > 1 || form.value[plural ? `${gender}Pl` as const : gender].length > 1;
-};
-
 const dialogue = useDialogue();
-const applyTemplate = async (template: MinimalNoun): Promise<void> => {
+const applyTemplate = async (template: Noun): Promise<void> => {
     if (JSON.stringify(form.value) !== JSON.stringify(emptyForm(config))) {
         await dialogue.confirm(translator.translate('nouns.template.overwrite'));
     }
-    form.value = template;
+    form.value = {
+        words: fillMissingVariants(template.words),
+        classInstance: null,
+        categories: template.categories ?? [],
+        sources: template.sources,
+        base: template.id,
+    };
     templateVisible.value = false;
     await nextTick();
     section.value?.scrollIntoView();
@@ -71,19 +89,13 @@ const submit = async () => {
         submitting.value = false;
     }
 };
-const edit = (word: Noun): void => {
+const edit = (noun: Noun): void => {
     form.value = {
-        masc: word.masc,
-        fem: word.fem,
-        neutr: word.neutr,
-        nb: word.nb,
-        mascPl: word.mascPl,
-        femPl: word.femPl,
-        neutrPl: word.neutrPl,
-        nbPl: word.nbPl,
-        categories: word.categories,
-        sources: word.sources,
-        base: word.id,
+        words: fillMissingVariants(filterIrregularWords(noun.words)),
+        classInstance: noun.classInstance,
+        categories: noun.categories,
+        sources: noun.sources,
+        base: noun.id,
     };
     focus();
 };
@@ -114,32 +126,23 @@ const { data: sourcesKeys } = await useFetch('/api/sources/keys', { lazy: true, 
             </p>
         </div>
         <form v-else @submit.prevent="submit">
-            <div class="row">
-                <div v-if="config.nouns.plurals" class="col-12 col-md-2 text-nowrap mt-md-4">
-                    <label><strong>⋅ <T>nouns.singular</T></strong></label>
+            <template v-if="config.nouns.conventions?.enabled">
+                <h5 class="border mb-0 p-3 bg-light">
+                    <Icon v="bars" />
+                    <T>nouns.submit.regular.header</T>
+                </h5>
+                <div class="p-3 border border-top-0 mb-3">
+                    <NounsRegularWordsSubform v-model="form.classInstance" class="mb-2" />
                 </div>
-                <div v-for="gender in availableGenders(config)" :key="gender" class="col-6 col-sm">
-                    <label><strong><NounsGenderLabel :gender="gender" /></strong></label>
-                    <ListInput
-                        v-model="form[gender]"
-                        :maxlength="36"
-                        :minitems="canRemoveWord(gender, false) ? 0 : 1"
-                    />
+                <h5 class="border mb-0 p-3 bg-light">
+                    <Icon v="stream" />
+                    <T>nouns.submit.irregular.header</T>
+                </h5>
+                <div class="p-3 border border-top-0 mb-3">
+                    <NounsIrregularWordsSubform v-model="form.words" />
                 </div>
-            </div>
-            <div v-if="config.nouns.plurals" class="row">
-                <div class="col-12 col-md-2 text-nowrap">
-                    <label><strong>⁖ <T>nouns.plural</T></strong></label>
-                </div>
-                <div v-for="gender in availableGenders(config)" :key="gender" class="col-6 col-sm">
-                    <label class="d-md-none"><strong><NounsGenderLabel :gender="gender" /></strong></label>
-                    <ListInput
-                        v-model="form[`${gender}Pl`]"
-                        :maxlength="36"
-                        :minitems="!config.nouns.pluralsRequired || canRemoveWord(gender, true) ? 0 : 1"
-                    />
-                </div>
-            </div>
+            </template>
+            <NounsIrregularWordsSubform v-else v-model="form.words" />
             <CategoriesSelector
                 v-model="form.categories"
                 :label="$t('nouns.categories')"

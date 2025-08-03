@@ -8,8 +8,8 @@ import { loadSuml, loadTsv } from '~/server/loader.ts';
 import { normaliseKey } from '~/src/buildPronoun.ts';
 import { Example } from '~/src/language/examples.ts';
 import type { VariantsFromBaseConverter } from '~/src/language/grammarTables.ts';
-import { availableGenders, gendersWithNumerus } from '~/src/nouns.ts';
-import type { NounConventions } from '~/src/nouns.ts';
+import { availableGenders, gendersWithNumerus, numeri } from '~/src/nouns.ts';
+import type { NounsData } from '~/src/nouns.ts';
 
 function toHaveValidMorphemes(actual: string, morphemes: string[]): SyncExpectationResult {
     const containedMorphemes = Example.parse(actual).parts
@@ -46,8 +46,6 @@ describe.each(allLocales)('data files of $code', async ({ code }) => {
     const pronouns = await loadTsv<PronounData<string>>(`locale/${code}/pronouns/pronouns.tsv`);
     const pronounGroups = await loadTsv<PronounGroupData>(`locale/${code}/pronouns/pronounGroups.tsv`);
     const examples = await loadTsv<PronounExamplesData>(`locale/${code}/pronouns/examples.tsv`);
-
-    const nounTemplates = await loadTsv<NounTemplatesData>(`locale/${code}/nouns/nounTemplates.tsv`);
 
     test('pronouns/pronouns.tsv match schema', async () => {
         if (pronouns.length === 0) {
@@ -136,54 +134,98 @@ describe.each(allLocales)('data files of $code', async ({ code }) => {
         expect(hasExamplesWithHonorifics).toBe(!!config.pronouns.honorifics);
     });
 
-    test('nouns/nounTemplates.tsv match schema', () => {
-        if (nounTemplates.length === 0) {
-            return;
-        }
-        const required = [...availableGenders(config), ...availableGenders(config).map((gender) => `${gender}Pl`)];
-        const actual = Object.keys(nounTemplates[0]);
-        expect(actual).toEqual(required);
-    });
-    test('nouns/nounTemplates.tsv contains templates when templates are enabled', () => {
-        expect(nounTemplates.length > 0).toBe(config.nouns.templates?.enabled);
-    });
-    test('nouns/nounTemplates.tsv have exactly one hyphen as placeholder for root', () => {
-        for (const template of nounTemplates) {
-            for (const genderWithNumerus of gendersWithNumerus) {
-                const actual = template[genderWithNumerus];
-                if (typeof actual === 'string') {
-                    expect(actual).toMatch(/^(?:[^-]*-[^-]*(?:\/|$))+/);
+    if (config.nouns.templates?.enabled) {
+        const nounTemplates = await loadTsv<NounTemplatesData>(`locale/${code}/nouns/nounTemplates.tsv`);
+
+        describe('nouns/nounTemplates.tsv', () => {
+            test('match schema', () => {
+                if (nounTemplates.length === 0) {
+                    return;
                 }
-            }
-        }
-    });
-
-    if (config.nouns.conventions?.enabled) {
-        const nounConventions = await loadSuml<NounConventions>(`locale/${code}/nouns/nounConventions.suml`);
-
-        describe('nouns/nounConventions.suml', () => {
-            test('has valid variant types', async () => {
-                const grammarTableVariantsConverter = (await import(`~/locale/${code}/language/grammarTableVariantsConverter.ts`)).default as VariantsFromBaseConverter;
-
-                for (const grammarTable of nounConventions.grammarTables) {
-                    for (const section of grammarTable.sections) {
-                        if (!Array.isArray(section.variants)) {
-                            expect(Object.keys(grammarTableVariantsConverter)).toContain(section.variants.type);
+                const required = [...availableGenders(config),
+                    ...availableGenders(config).map((gender) => `${gender}Pl`)];
+                const actual = Object.keys(nounTemplates[0]);
+                expect(actual).toEqual(required);
+            });
+            test('contains templates when templates are enabled', () => {
+                expect(nounTemplates.length > 0).toBe(config.nouns.templates?.enabled);
+            });
+            test('have exactly one hyphen as placeholder for root', () => {
+                for (const template of nounTemplates) {
+                    for (const genderWithNumerus of gendersWithNumerus) {
+                        const actual = template[genderWithNumerus];
+                        if (typeof actual === 'string') {
+                            expect(actual).toMatch(/^(?:[^-]*-[^-]*(?:\/|$))+/);
                         }
                     }
                 }
             });
-            test('has valid morphemes', () => {
-                for (const convention of Object.values(nounConventions.conventions)) {
-                    expect(nounConventions.morphemes)
-                        .toEqual(expect.arrayContaining(Object.keys(convention.morphemes)));
-                }
-            });
-            test('groups reference conventions by key', () => {
-                for (const group of Object.values(nounConventions.groups)) {
-                    expect(Object.keys(nounConventions.conventions)).toEqual(expect.arrayContaining(group.conventions));
-                }
-            });
+        });
+    }
+
+    let nounsData: NounsData | undefined;
+    try {
+        nounsData = await loadSuml<NounsData>(`locale/${code}/nouns/nounsData.suml`);
+    } catch (error) {
+        nounsData = undefined;
+    }
+
+    if (config.nouns.enabled && config.nouns.declension) {
+        test('config.nouns.declension.enabled requires properties in nouns/nounsData.suml', () => {
+            expect(nounsData?.declensions).toBeDefined();
+        });
+    }
+    if (config.nouns.enabled && config.nouns.conventions?.enabled) {
+        test('config.nouns.conventions.enabled requires properties in nouns/nounsData.suml', () => {
+            expect(nounsData?.morphemes).toBeDefined();
+            expect(nounsData?.conventions).toBeDefined();
+            expect(nounsData?.groups).toBeDefined();
+            expect(nounsData?.classes).toBeDefined();
+            expect(nounsData?.classExample).toBeDefined();
+            expect(nounsData?.examples).toBeDefined();
+        });
+    }
+
+    if (nounsData) {
+        describe('nouns/nounsData.suml', () => {
+            if (nounsData.grammarTables) {
+                test('grammar tables have valid variant types', async () => {
+                    const grammarTableVariantsConverter = (await import(`~/locale/${code}/language/grammarTableVariantsConverter.ts`)).default as VariantsFromBaseConverter;
+
+                    for (const grammarTable of nounsData.grammarTables!) {
+                        for (const section of grammarTable.sections) {
+                            if (!Array.isArray(section.variants)) {
+                                expect(Object.keys(grammarTableVariantsConverter)).toContain(section.variants.type);
+                            }
+                        }
+                    }
+                });
+            }
+            if (nounsData.conventions) {
+                test('conventions have valid morphemes', () => {
+                    for (const convention of Object.values(nounsData.conventions!)) {
+                        expect(nounsData.morphemes)
+                            .toEqual(expect.arrayContaining(Object.keys(convention.morphemes)));
+                    }
+                });
+            }
+            if (nounsData.conventions && nounsData.groups) {
+                test('convention groups reference conventions by key', () => {
+                    for (const group of Object.values(nounsData.groups!)) {
+                        expect(Object.keys(nounsData.conventions!)).toEqual(expect.arrayContaining(group.conventions));
+                    }
+                });
+            }
+            if (nounsData.cases && nounsData.declensions) {
+                test('declensions have valid cases', () => {
+                    for (const declension of Object.values(nounsData.declensions!)) {
+                        for (const numerus of numeri) {
+                            expect(Object.keys(nounsData.cases!))
+                                .toEqual(expect.arrayContaining(Object.keys(declension[numerus] ?? {})));
+                        }
+                    }
+                });
+            }
         });
     }
 });

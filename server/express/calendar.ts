@@ -154,32 +154,41 @@ router.get('/calendar/:year-:month-:day', handleErrorAsync(async (req, res) => {
     ));
 }));
 
-router.get(generateURIEncodedPathAlternative(`/queer-calendar-:locale-@:username.ics`), handleErrorAsync(async (req, res) => {
-    const [translator, calendar] =
-        await Promise.all([loadTranslator(req.params.locale), loadCalendar(req.params.locale)]);
-    const profiles = await req.db.all<Pick<ProfileRaw, 'events' | 'customEvents'>>(SQL`
-        SELECT events, customEvents FROM profiles p
-        LEFT JOIN users u ON p.userId = u.id
-        WHERE u.usernameNorm = ${normalise(req.params.username)}
-          AND p.locale = ${req.params.locale}
-    `);
+router.get(
+    generateURIEncodedPathAlternative(`/queer-calendar-:locale-@:username.ics`),
+    handleErrorAsync(async (req, res) => {
+        const [translator, calendar] =
+            await Promise.all([loadTranslator(req.params.locale), loadCalendar(req.params.locale)]);
+        const profiles = await req.db.all<Pick<ProfileRaw, 'events' | 'customEvents'>>(SQL`
+            SELECT events, customEvents FROM profiles p
+            LEFT JOIN users u ON p.userId = u.id
+            WHERE u.usernameNorm = ${normalise(req.params.username)}
+            AND p.locale = ${req.params.locale}
+        `);
 
-    if (!profiles.length) {
-        return res.status(404).json({ error: 'Not found' });
-    }
+        if (!profiles.length) {
+            return res.status(404).json({ error: 'Not found' });
+        }
 
-    const events = Calendar.generatePersonalCalendarEvents([
-        ...JSON.parse(profiles[0].events),
-        ...JSON.parse(profiles[0].customEvents),
-    ], calendar.getCurrentYear()!);
+        const events = Calendar.generatePersonalCalendarEvents([
+            ...JSON.parse(profiles[0].events),
+            ...JSON.parse(profiles[0].customEvents),
+        ], calendar.getCurrentYear()!);
 
-    const groupedEvents: Record<number, Event[]> = {};
-    for (const year of calendar.getAllYears()) {
-        groupedEvents[year.year] = events;
-    }
+        const groupedEvents: Record<number, Event[]> = {};
+        for (const year of calendar.getAllYears()) {
+            groupedEvents[year.year] = events;
+        }
 
-    renderEvents(groupedEvents, translator, res, req.query.only_first_days !== undefined, ` (@${req.params.username})`);
-}));
+        renderEvents(
+            groupedEvents,
+            translator,
+            res,
+            req.query.only_first_days !== undefined,
+            ` (@${req.params.username})`,
+        );
+    }),
+);
 
 router.get(`/queer-calendar-:locale.ics`, handleErrorAsync(async (req, res) => {
     const [translator, calendar] =

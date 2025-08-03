@@ -153,7 +153,7 @@ const sumCells = (area: typeof areas[number] | undefined, month: keyof typeof mo
 <template>
     <Page wide>
         <NotFound v-if="!$isGranted('panel') && !$isGranted('external')" />
-        <div v-else>
+        <form v-else @submit.prevent="save">
             <p class="d-flex justify-content-between">
                 <nuxt-link to="/admin">
                     <Icon v="user-cog" />
@@ -212,6 +212,7 @@ const sumCells = (area: typeof areas[number] | undefined, month: keyof typeof mo
                                     class="form-control form-control-sm"
                                     style="min-width: 3rem"
                                     :disabled="dt(year, +m) < closed || dt(year, +m) > max"
+                                    required
                                     @focus="focusMonth = m;focusArea = areas.indexOf(area)"
                                     @keydown="cellKeydown"
                                 >
@@ -282,17 +283,17 @@ const sumCells = (area: typeof areas[number] | undefined, month: keyof typeof mo
                 </div>
                 <div v-if="transferMethod !== 'skip'" class="mb-3">
                     <label for="charity_url" class="form-label">Link</label>
-                    <input id="charity_url" v-model="transferDetails.charity_url" type="email" class="form-control" placeholder="https://www.thetrevorproject.org/">
+                    <input id="charity_url" v-model="transferDetails.charity_url" type="text" class="form-control" placeholder="https://www.thetrevorproject.org/">
                 </div>
                 <div v-if="transferMethod" class="mb-3">
                     <label for="notes" class="form-label">Notes</label>
                     <input id="notes" v-model="transferDetails.notes" type="text" class="form-control" placeholder="">
                 </div>
             </section>
-            <button type="button" class="btn btn-primary" :disabled="!transferMethod" @click="save">
+            <button type="submit" class="btn btn-primary" :disabled="!transferMethod">
                 <Icon v="save" />
                 Save
             </button>
-        </div>
+        </form>
     </Page>
 </template>

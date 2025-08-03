@@ -90,7 +90,7 @@ pronouns:
                     - ['Lávus gjørdi alt einsamallur', 'Lávus gjørdi alt uttan nakrað hjálp']
                     - ['Gunnbjørn tosar meðan hann svevur', 'Gunnbjørn tosar í svøvni']
             -
-                header: 'Útskift fornøvn við lýsandi navnorðum ella orðafellum'
+                header: 'Skift fornøvn út við lýsandi navnorðum ella orðafellum'
                 normative: true
                 examples:
                     - ['Hon lendi flogfarið í øllum góðum', 'Flogskiparin lendi flogfari í øllum góðum']
@@ -154,7 +154,6 @@ nouns:
     plurals: true
     pluralsRequired: false
     categories: []
-    declension: false
     submit: true
     templates:
         enabled: false
@@ -268,7 +267,7 @@ english:
             description:
                 - >
                     Using plural forms to describe a single person is basically a loan translation of the English
-                    {https://www.merriam-webster.com/wordplay/singular-nonbinary-they="singular they"}. Keep in mind, though, that Faroesespeakers aren't yet too used to
+                    {https://www.merriam-webster.com/wordplay/singular-nonbinary-they="singular they"}. Keep in mind, though, that Faroese speakers aren't yet too used to
                     the idea of referring to one person in plural forms, so it might lead to misunderstandings.
                 - >
                     The bad news is that there's still three grammatical genders in plural (masculine, feminne, and neuter).
@@ -330,7 +329,17 @@ links:
                 Vit hava fyngi íblástur frá nøkur av orðini tey hava smíða saman í teirra faldara um tvørkynd.
     academic: {}
     mediaGuests: []
-    mediaMentions: []
+    mediaMentions:
+        -
+            icon: 'newspaper'
+            url: 'https://www.in.fo/news-detail/lgbt-arar-hava-gjoert-sinar-egnu-malreglur'
+            headline: 'LGBT+arar hava gjørt sínar egnu málreglur'
+            extra: '- In.fo'
+        -
+            icon: 'newspaper'
+            url: 'https://www.vp.fo/news/nyggj-heimasida-fornoevnfo'
+            headline: 'Nýggj heimasíða - Fornøvn.fo'
+            extra: '- Vágaportalurin'
     recommended: []
     blog: false
     zine:

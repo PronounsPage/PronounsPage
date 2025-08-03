@@ -14,7 +14,11 @@ export default async (
     db: Database,
     user: Pick<UserRow, 'id' | 'username' | 'email' | 'avatarSource'> & { payload?: string },
 ): Promise<string> => {
-    if (user.avatarSource && process.env.NUXT_PUBLIC_CLOUDFRONT && user.avatarSource.startsWith(process.env.NUXT_PUBLIC_CLOUDFRONT!)) {
+    if (
+        user.avatarSource &&
+        process.env.NUXT_PUBLIC_CLOUDFRONT &&
+        user.avatarSource.startsWith(process.env.NUXT_PUBLIC_CLOUDFRONT!)
+    ) {
         return user.avatarSource;
     } else if (user.avatarSource === 'gravatar') {
         return await gravatar(user);
