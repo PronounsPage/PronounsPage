@@ -89,7 +89,7 @@ async function cleanup(): Promise<void> {
     `)) {
         cards[row.card!.match(
             `${s3Config.publicAccess}/card/[^/]+/.+-([^-]+)\.png`
-        )[1]] = true;
+        )![1]] = true;
     }
     for (const row of await db.all(`
         SELECT cardDark
