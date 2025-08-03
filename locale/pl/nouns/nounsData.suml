@@ -1657,7 +1657,7 @@ declensions:
             n: ['małolatami']
             msc: ['małolatach']
             w: ['małolaty']
-    rodzice chrzestni:
+    rodzice_chrzestni:
         plural:
             m: ['rodzice chrzestni']
             d: ['rodziców chrzestnych']
