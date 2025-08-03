@@ -121,6 +121,7 @@ export default defineComponent({
 </script>
 
 <style lang="scss" scoped>
+    @use "sass:color";
     @import "assets/variables";
 
     .calendar {
@@ -150,17 +151,17 @@ export default defineComponent({
             &.day-event {
                 cursor: pointer;
                 &.day-event-0 {
-                    background-color: lighten($primary, 50%);
+                    background-color: color.adjust($primary, $lightness: 50%, $space: hsl);
                 }
                 &.day-event-1 {
-                    background-color: lighten($primary, 40%);
+                    background-color: color.adjust($primary, $lightness: 40%, $space: hsl);
                 }
                 &.day-event-2 {
-                    background-color: lighten($primary, 50%);
-                    border: 1px solid lighten($primary, 25%);
+                    background-color: color.adjust($primary, $lightness: 50%, $space: hsl);
+                    border: 1px solid color.adjust($primary, $lightness: 25%, $space: hsl);
                 }
                 &.day-event-3 {
-                    border: 1px solid lighten($primary, 25%);
+                    border: 1px solid color.adjust($primary, $lightness: 25%, $space: hsl);
                     background-color: $primary;
                     color: $white;
                     .day-number {
@@ -176,7 +177,7 @@ export default defineComponent({
                     }
                 }
                 &:hover, &.day-selected {
-                    background: lighten($primary, 25%) !important;
+                    background: color.adjust($primary, $lightness: 25%, $space: hsl) !important;
                     box-shadow: $box-shadow;
                     .day-number {
                         color: $white;
@@ -192,14 +193,14 @@ export default defineComponent({
                 bottom: 0;
                 left: 100%;
                 width: 360px;
+                z-index: 1040;
+                cursor: default;
                 @include media-breakpoint-down('md', $grid-breakpoints) {
                     position: fixed;
                     left: 0;
                     width: 100%;
                     padding-bottom: 3rem;
                 }
-                z-index: 1040;
-                cursor: default;
             }
         }
     }

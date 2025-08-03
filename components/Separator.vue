@@ -27,13 +27,13 @@ withDefaults(defineProps<{
 
         > .mask {
             overflow: hidden;
-            height: $size/2;
+            height: 0.5 * $size;
             &:after {
                 content:'';
                 display: block;
-                margin: -$size/2 auto 0;
+                margin: -0.5 * $size auto 0;
                 width: 100%;
-                height: $size/2;
+                height: 0.5 * $size;
                 border-radius: 125px / 12px;
             }
         }
@@ -42,9 +42,9 @@ withDefaults(defineProps<{
             height: $size;
             position: absolute;
             bottom: 100%;
-            margin-bottom: -$size/2;
+            margin-bottom: -0.5 * $size;
             left: 50%;
-            margin-inline-start: -$size/2;
+            margin-inline-start: -0.5 * $size;
             border-radius: 100%;
             display: grid;
             place-items: center;
@@ -55,7 +55,7 @@ withDefaults(defineProps<{
         .separator-#{$color} {
             > .mask {
                 &:after {
-                    box-shadow: 0 0 $size/5 $value;
+                    box-shadow: 0 0 calc($size / 5) $value;
                 }
             }
             > span {
