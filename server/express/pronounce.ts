@@ -13,7 +13,7 @@ import type { PronunciationVoiceConfig,
 import { convertPronunciationStringToSsml,
     convertPronunciationStringToNarakeetFormat,
     handleErrorAsync } from '../../src/helpers.ts';
-import { s3, s3Config, s3BucketParams } from '../aws.ts';
+import { s3, awsConfig, s3BucketParams } from '../aws.ts';
 
 import { getLocale, loadConfig } from '~/server/data.ts';
 
@@ -31,8 +31,7 @@ const providers: Record<ProviderKey, Provider> = {
             return convertPronunciationStringToSsml(text);
         },
         async generate(textTokenised: string, voice: AwsPollyPronunciationVoiceConfig): Promise<[Uint8Array, string]> {
-            // @ts-expect-error Type Conflict
-            const polly = new Polly(s3Config) as NodeJsClient<Polly>;
+            const polly = new Polly(awsConfig) as NodeJsClient<Polly>;
 
             const pollyResponse = await polly.synthesizeSpeech({
                 TextType: 'ssml',

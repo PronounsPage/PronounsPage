@@ -34,3 +34,11 @@ export const s3BucketParams = {
 };
 
 export const s3 = new S3(s3Config);
+
+export const awsConfig = {
+    region: process.env.AWS_REGION,
+    credentials: {
+        accessKeyId: process.env.AWS_KEY!,
+        secretAccessKey: process.env.AWS_SECRET!,
+    },
+};
