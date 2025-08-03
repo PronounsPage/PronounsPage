@@ -169,6 +169,22 @@ nouns:
         thanks: 'Obrigade pela contribuição!'
         another: 'Enviar outra'
         moderation: 'Os envios devem ser aprovados antes de serem publicados.'
+        regular:
+            header: 'Formas regulares'
+            class:
+                header: 'Classe'
+                description: >
+                    As regras de formação de uma raiz para uma palavra em uma convenção nominal são, aqui, chamadas de
+                    classe. Selecione a classe apropriada que fazem derivar as palavras corretas.
+                apply: 'Selecione a classe'
+                change: 'Alterar classe'
+            stems:
+                description: >
+                    As partes comuns da grafia das palavras são chamadas de radicais. A maioria das convenções nominais
+                    pode ser derivada de um radical.
+                header: 'Radicais '
+        irregular:
+            header: 'Formas irregulares '
 
     template:
         header: 'Usar um modelo'
@@ -629,7 +645,7 @@ profile:
         confirm: >
             Tem certeza de que deseja bloquear @%username%? Vocês não poderão ver os cartões ume de outre nem se
             adicionar aos círculos de vocês. Isso pode ser revertido na sua página de conta.
-        empty: 'Até agora você não tem nenhuma conta bloqueada.'
+        empty: 'Até agora você não tem quaisquer contas bloqueadas.'
         instruction: 'Você pode bloquear uma pessoa visitando o perfil dela.'
     description: 'Descrição'
     names: 'Nomes'
