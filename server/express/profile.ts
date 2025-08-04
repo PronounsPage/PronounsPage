@@ -37,7 +37,7 @@ import { socialProviders } from '../../src/socialProviders.ts';
 import { colours, styles } from '../../src/styling.ts';
 import { auditLog } from '../audit.ts';
 import avatar from '../avatar.ts';
-import { s3, s3BucketParams } from '../aws.ts';
+import { s3, s3BucketParams } from '../cloudServices.ts';
 import crypto from '../crypto.ts';
 import type { Database } from '../db.ts';
 import { rootDir } from '../paths.ts';

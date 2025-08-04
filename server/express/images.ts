@@ -9,9 +9,9 @@ import sharp from 'sharp';
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
-import { handleErrorAsync } from '../../src/helpers.ts';
+import { handleErrorAsync } from '~/src/helpers.ts';
 import { auditLog } from '../audit.ts';
-import { s3, s3BucketParams } from '../aws.ts';
+import { s3, s3BucketParams } from '../cloudServices.ts';
 import { rootDir } from '../paths.ts';
 
 import { getLocale } from '~/server/data.ts';

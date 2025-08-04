@@ -9,11 +9,11 @@ import sha1 from 'sha1';
 
 import type { PronunciationVoiceConfig,
     AwsPollyPronunciationVoiceConfig,
-    NarakeetPronunciationVoiceConfig } from '../../locale/config.ts';
+    NarakeetPronunciationVoiceConfig } from '~/locale/config.ts';
 import { convertPronunciationStringToSsml,
     convertPronunciationStringToNarakeetFormat,
-    handleErrorAsync } from '../../src/helpers.ts';
-import { s3, awsConfig, s3BucketParams } from '../aws.ts';
+    handleErrorAsync } from '~/src/helpers.ts';
+import { s3, awsConfig, s3BucketParams } from '../cloudServices.ts';
 
 import { getLocale, loadConfig } from '~/server/data.ts';
 

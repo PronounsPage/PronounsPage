@@ -1,6 +1,6 @@
 import { loadImage, createCanvas } from 'canvas';
 
-import { s3, s3BucketParams } from '~/server/aws.ts';
+import { s3, s3BucketParams } from '~/server/cloudServices.ts';
 import { newDate, sha256 } from '~/src/helpers.ts';
 
 const convertToPng = async (original: Buffer): Promise<Buffer> => {

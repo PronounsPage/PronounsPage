@@ -5,12 +5,11 @@ import Pageres from 'pageres';
 import type { Screenshot } from 'pageres';
 import { ulid } from 'ulid';
 
-import { s3BucketParams } from './aws.ts';
 import dbConnection from './db.ts';
 import type { Database } from './db.ts';
 import isHighLoadTime from './overload.js';
 
-import { s3, s3Config } from '~/server/aws.ts';
+import { s3, s3Config, s3BucketParams } from '~/server/cloudServices.ts';
 import jwt from '~/server/jwt.ts';
 import { getLocaleUrls } from '~/src/domain.ts';
 
