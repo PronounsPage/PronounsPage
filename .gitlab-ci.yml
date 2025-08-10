@@ -45,7 +45,7 @@ check:
         - end_section
 
         - start_section "Type checking"
-        - pnpm nuxi typecheck || record_failure
+        - pnpm nuxt typecheck || record_failure
         - end_section
 
         - start_section "Unit Tests"
