@@ -1,5 +1,3 @@
-// @vitest-environment jsdom
-
 import { DateTime } from 'luxon';
 import { beforeAll, describe, expect, test, vi } from 'vitest';
 

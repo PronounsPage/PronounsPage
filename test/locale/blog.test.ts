@@ -1,5 +1,3 @@
-// @vitest-environment nuxt
-
 import fs from 'node:fs/promises';
 
 import type { AsyncExpectationResult } from '@vitest/expect';
