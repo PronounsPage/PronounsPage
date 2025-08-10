@@ -8,6 +8,10 @@ import { removeSuffix } from '~~/shared/helpers.ts';
 import { numeri, symbolsByNumeri } from '~~/shared/nouns.ts';
 import type { NounDeclension } from '~~/shared/nouns.ts';
 
+definePageMeta({
+    translatedPaths: (config) => translatedPathForSingleLocale(config, 'pl', 'neutratywy'),
+});
+
 const { $translator: translator } = useNuxtApp();
 const config = useConfig();
 

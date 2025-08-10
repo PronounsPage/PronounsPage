@@ -30,11 +30,6 @@ const routerOptions: RouterOptions = {
                         meta: translatedRoute.meta,
                     };
                 });
-            } else if (typeof route.name === 'string' &&
-                route.name.startsWith('nouns-') && !route.name.startsWith(`nouns-${config.locale}`)) {
-                // workaround for dynamic inclusion of nouns subroutes,
-                // as translatedPaths does not work because definePageMeta is not scanned in pages:extend hook in Nuxt 3
-                return [];
             }
             return [route];
         });
