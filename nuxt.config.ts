@@ -200,7 +200,7 @@ export default defineNuxtConfig({
             (process.env.APP_ENV || process.env.NODE_ENV) !== 'production',
         tsConfig: {
             compilerOptions,
-            include: ['../locale/**/*.vue'],
+            include: ['../locale/**/*.vue', '../test/**/*'],
         },
         nodeTsConfig: {
             compilerOptions: {

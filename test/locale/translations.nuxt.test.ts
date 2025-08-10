@@ -1,5 +1,3 @@
-// @vitest-environment nuxt
-
 import type { SyncExpectationResult, MatcherState } from '@vitest/expect';
 import pathToRegexp from 'path-to-regexp';
 import { beforeAll, describe, expect, test, vi } from 'vitest';
