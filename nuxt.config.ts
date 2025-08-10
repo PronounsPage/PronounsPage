@@ -103,6 +103,7 @@ export default defineNuxtConfig({
                 'canvas',
                 'sharp',
             ],
+            plugins: [yamlPlugin()],
         },
         esbuild: {
             options: esBuildOptions,
