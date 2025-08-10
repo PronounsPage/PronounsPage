@@ -12,6 +12,10 @@ import { neutralGenderNameInjectionKey } from '~~/shared/injectionKeys.ts';
 import { availableGenders, genders, numeri, symbolsByNumeri } from '~~/shared/nouns.ts';
 import type { NounDeclension, NounWords } from '~~/shared/nouns.ts';
 
+definePageMeta({
+    translatedPaths: (config) => translatedPathForSingleLocale(config, 'pl', 'dukatywy'),
+});
+
 const dukajDeclension: NounDeclension = {
     singular: {
         m: ['u'],
