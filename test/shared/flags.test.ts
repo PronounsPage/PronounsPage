@@ -1,4 +1,4 @@
-import fs from 'fs';
+import fs from 'node:fs/promises';
 
 import { expect, test } from 'vitest';
 
@@ -6,8 +6,8 @@ import { buildFlags, flags } from '~~/shared/flags.ts';
 
 const __dirname = new URL('.', import.meta.url).pathname;
 
-test('flags correspond to static image files', () => {
-    const expectedFlagNames = fs.readdirSync(`${__dirname}/../public/flags/`)
+test('flags correspond to static image files', async () => {
+    const expectedFlagNames = (await fs.readdir(`${__dirname}/../../public/flags/`))
         .filter((flagName) => {
             return !flagName.startsWith('.') && !flagName.startsWith('_');
         })
