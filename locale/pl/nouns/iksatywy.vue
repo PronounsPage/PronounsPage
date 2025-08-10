@@ -13,6 +13,10 @@ import { neutralGenderNameInjectionKey } from '~~/shared/injectionKeys.ts';
 import { availableGenders, genders, numeri, symbolsByNumeri } from '~~/shared/nouns.ts';
 import type { NounWords, NounDeclension } from '~~/shared/nouns.ts';
 
+definePageMeta({
+    translatedPaths: (config) => translatedPathForSingleLocale(config, 'pl', 'iksatywy'),
+});
+
 const xDeclension: NounDeclension = {
     singular: {
         m: ['x'],

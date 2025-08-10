@@ -9,6 +9,10 @@ import type { Source } from '~~/shared/classes.ts';
 import { neutralGenderNameInjectionKey } from '~~/shared/injectionKeys.ts';
 import { availableGenders } from '~~/shared/nouns.ts';
 
+definePageMeta({
+    translatedPaths: (config) => translatedPathForSingleLocale(config, 'pl', 'osobatywy'),
+});
+
 const { $translator: translator } = useNuxtApp();
 useSimpleHead({
     title: translator.translate('nouns.personNouns.header'),
