@@ -121,14 +121,14 @@ export const loadNameCount = async () => {
 export const loadCalendar = async () => {
     const locale = getLocale();
     const baseUrl = getUrlForLocale(locale);
-    const localEvents = (await import(`~/locale/${locale}/calendar/events.ts`)).default;
-    /* const rawNamedays = (await import(`~/locale/${config.locale}/names/namedays.json`)).default;
-    const namedays = Object.entries(rawNamedays as Record<string, string[]>)
-        .flatMap(([name, namedays]) => {
-            return namedays.map((nameday) => {
-                const [m, d] = nameday.split('-');
-                return new Event(`nameday$${name}`, null, parseInt(m), day(parseInt(d)), EventLevel.Nameday);
-            });
-        }); */
-    return buildCalendar(localEvents, baseUrl);
+
+    try {
+        const localEvents = (await import(`~/locale/${locale}/calendar/events.ts`)).default;
+        return buildCalendar(localEvents, baseUrl);
+    } catch (error) {
+        // quickfix: not sure why that would happen (events.ts always exists, with at least `export default []`),
+        // but apparently on Safari on Polish version (only?) we can get "500 Error Cannot access uninitialized variable."
+        // returning [] still loads events correctly (via a separate request?)
+       return buildCalendar([], baseUrl);
+    }
 };
