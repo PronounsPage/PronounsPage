@@ -129,6 +129,6 @@ export const loadCalendar = async () => {
         // quickfix: not sure why that would happen (events.ts always exists, with at least `export default []`),
         // but apparently on Safari on Polish version (only?) we can get "500 Error Cannot access uninitialized variable."
         // returning [] still loads events correctly (via a separate request?)
-       return buildCalendar([], baseUrl);
+        return buildCalendar([], baseUrl);
     }
 };
