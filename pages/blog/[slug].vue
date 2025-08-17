@@ -108,6 +108,7 @@ onMounted(async () => {
 </template>
 
 <style lang="scss">
+    @use "sass:map";
     @import "assets/variables";
 
     .blog-post {
@@ -134,7 +135,7 @@ onMounted(async () => {
                 width: 100%;
             }
             figcaption {
-                margin-top: $spacer / 2;
+                margin-top: 0.5 * $spacer;
                 font-size: $small-font-size;
             }
         }
@@ -166,7 +167,7 @@ onMounted(async () => {
    .spoiler {
        background-color: $primary-bg-subtle;
        color: $primary-bg-subtle;
-       padding: map-get($spacers, 1);
+       padding: map.get($spacers, 1);
        border-radius: $border-radius;
        cursor: pointer;
        transition: color .2s ease-in-out;

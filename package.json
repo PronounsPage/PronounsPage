@@ -116,7 +116,7 @@
         "path-to-regexp": "0.1.12",
         "postcss-rtl": "^2.0.0",
         "qr-code-styling": "1.6.0-rc.1",
-        "sass": "1.32.12",
+        "sass-embedded": "^1.89.2",
         "tree-kill": "^1.2.2",
         "ts-json-schema-generator": "^1.5.0",
         "typescript": "^5.8.3",

@@ -32,7 +32,7 @@ $aside-width: 332px;
 $modal-backdrop-opacity: .1;
 
 $glass-blur: 12px;
-$glass-blur-sm: $glass-blur / 2;
+$glass-blur-sm: $glass-blur * 0.5;
 
 $wide-escape-size: 6rem;
 

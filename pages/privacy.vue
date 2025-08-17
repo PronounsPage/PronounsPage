@@ -54,9 +54,9 @@ const config = useConfig();
         <p v-if="config.ads && config.ads.enabled">
             <T>privacy.content.geniee</T>
             <T>privacy.content.publift</T>
-            <span data-fuse-privacy-tool></span>
             <T>privacy.content.gtm</T>
         </p>
+        <div data-fuse-privacy-tool></div>
         <p><T>privacy.content.logsBackups</T></p>
         <p><T>privacy.content.gdpr</T></p>
     </Page>

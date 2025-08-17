@@ -82,14 +82,15 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-    @import "../assets/variables";
+    @use "sass:color";
+    @import "assets/variables";
 
     .uploader-container {
         position: relative;
         cursor: pointer;
         &.form-control {
             &:hover, &.drag {
-                background: lighten($primary, 50%);
+                background: color.adjust($primary, $lightness: 50%, $space: hsl);
             }
         }
     }
