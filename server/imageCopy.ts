@@ -1,10 +1,7 @@
-import { S3 } from '@aws-sdk/client-s3';
 import { loadImage, createCanvas } from 'canvas';
 
-import { awsConfig, awsParams } from '~/server/aws.ts';
+import { s3, s3BucketParams } from '~/server/cloudServices.ts';
 import { newDate, sha256 } from '~/src/helpers.ts';
-
-const s3 = new S3(awsConfig);
 
 const convertToPng = async (original: Buffer): Promise<Buffer> => {
     const image = await loadImage(original);
@@ -24,7 +21,7 @@ export default async (prefix: string, url: string, ttlDays: number | null = null
     const key = `${prefix}/${await sha256(url)}.${isSvg ? 'svg' : 'png'}`;
 
     try {
-        const metadata = await s3.headObject({ Key: key, ...awsParams });
+        const metadata = await s3.headObject({ Key: key, ...s3BucketParams });
 
         if (
             ttlDays !== null &&
@@ -49,7 +46,7 @@ export default async (prefix: string, url: string, ttlDays: number | null = null
                     ? 'image/svg+xml'
                     : 'image/png',
                 ACL: 'public-read',
-                ...awsParams,
+                ...s3BucketParams,
             });
 
             return `${process.env.NUXT_PUBLIC_CLOUDFRONT}/${key}`;

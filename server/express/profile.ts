@@ -2,7 +2,7 @@
 import fs from 'fs';
 import zlib from 'node:zlib';
 
-import { S3, NoSuchKey } from '@aws-sdk/client-s3';
+import { NoSuchKey } from '@aws-sdk/client-s3';
 import * as Sentry from '@sentry/node';
 import { Router } from 'express';
 import type { Request, Response } from 'express';
@@ -37,7 +37,7 @@ import { socialProviders } from '../../src/socialProviders.ts';
 import { colours, styles } from '../../src/styling.ts';
 import { auditLog } from '../audit.ts';
 import avatar from '../avatar.ts';
-import { awsConfig, awsParams } from '../aws.ts';
+import { s3, s3BucketParams } from '../cloudServices.ts';
 import crypto from '../crypto.ts';
 import type { Database } from '../db.ts';
 import { rootDir } from '../paths.ts';
@@ -1177,13 +1177,12 @@ router.get('/profile/export', handleErrorAsync(async (req: Request, res: Respons
         profiles[profile.locale] = exportProfile;
     }
 
-    const s3 = new S3(awsConfig);
     const images: ProfileExportData['images'] = {};
     for (const id of customFlagIds) {
         try {
             const data = await s3.getObject({
                 Key: `images/${id}-flag.png`,
-                ...awsParams,
+                ...s3BucketParams,
             });
             images[id] = {
                 flag: await data.Body!.transformToString('base64'),
@@ -1243,13 +1242,12 @@ router.post('/profile/import', handleErrorAsync(async (req, res) => {
 
     const { profiles, images } = JSON.parse(Buffer.from(payload, 'base64').toString('utf-8')) as ProfileExportData;
 
-    const s3 = new S3(awsConfig);
     for (const [id, sizes] of Object.entries(images)) {
         for (const [size, content] of Object.entries(sizes)) {
             try {
                 await s3.headObject({
                     Key: `images/${id}-${size}.png`,
-                    ...awsParams,
+                    ...s3BucketParams,
                 });
                 continue;
             } catch (error) {
@@ -1263,7 +1261,7 @@ router.post('/profile/import', handleErrorAsync(async (req, res) => {
                 Body: Buffer.from(content, 'base64'),
                 ContentType: 'image/png',
                 ACL: 'public-read',
-                ...awsParams,
+                ...s3BucketParams,
             });
         }
     }

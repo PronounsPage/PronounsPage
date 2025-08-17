@@ -1,20 +1,17 @@
 import './setup.ts';
 
-import { S3 } from '@aws-sdk/client-s3';
 import * as Sentry from '@sentry/node';
 import Pageres from 'pageres';
 import type { Screenshot } from 'pageres';
 import { ulid } from 'ulid';
 
-import { awsConfig, awsParams } from './aws.ts';
 import dbConnection from './db.ts';
 import type { Database } from './db.ts';
 import isHighLoadTime from './overload.js';
 
+import { s3, s3Config, s3BucketParams } from '~/server/cloudServices.ts';
 import jwt from '~/server/jwt.ts';
 import { getLocaleUrls } from '~/src/domain.ts';
-
-const s3 = new S3(awsConfig);
 
 const urlBases: Record<string, string> = {};
 
@@ -109,13 +106,12 @@ const shoot = async (db: Database, mode: 'light' | 'dark'): Promise<void> => {
             Body: buffer,
             ContentType: 'image/png',
             ACL: 'public-read',
-            ...awsParams,
+            ...s3BucketParams,
         });
 
         await db.get(`
             UPDATE profiles
-            SET ${mode === 'dark' ? 'cardDark' : 'card'
-            }='https://${awsParams.Bucket}.s3.${awsConfig.region}.amazonaws.com/${key}'
+            SET ${mode === 'dark' ? 'cardDark' : 'card'}='${s3Config.publicAccess}/${key}'
             WHERE id='${id}'`);
     }
 };
