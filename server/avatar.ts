@@ -3,7 +3,7 @@ import SQL from 'sql-template-strings';
 import type { Database } from './db.ts';
 import type { UserRow } from './express/user.ts';
 
-import { fallbackAvatar, gravatar, now } from '~~/shared/helpers.ts';
+import { fallbackAvatar, gravatar, now } from '#shared/helpers.ts';
 
 const fromPayload = (payloadJson: string): string => {
     const payload = JSON.parse(payloadJson);

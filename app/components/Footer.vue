@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { useFetch } from 'nuxt/app';
 
+import { getContactLinks, getSocialLinks } from '#shared/contact.ts';
+import { sessionCookieSetting } from '#shared/cookieSettings.ts';
+import { groupBy } from '#shared/helpers.ts';
 import useConfig from '~/composables/useConfig.ts';
 import useDialogue from '~/composables/useDialogue.ts';
 import { useMainStore } from '~/store/index.ts';
-import { getContactLinks, getSocialLinks } from '~~/shared/contact.ts';
-import { sessionCookieSetting } from '~~/shared/cookieSettings.ts';
-import { groupBy } from '~~/shared/helpers.ts';
 
 const translationModeVisibleCookie = useCookie('translationModeVisible', sessionCookieSetting);
 

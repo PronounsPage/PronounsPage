@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { SourceRaw, Source } from '~~/shared/classes.ts';
+import type { SourceRaw, Source } from '#shared/classes.ts';
 
 const props = defineProps<{
     sources: (SourceRaw | Source)[] | undefined;

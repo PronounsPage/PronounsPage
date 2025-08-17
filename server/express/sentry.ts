@@ -1,6 +1,6 @@
 import { Router } from 'express';
 
-import { handleErrorAsync } from '~~/shared/helpers.ts';
+import { handleErrorAsync } from '#shared/helpers.ts';
 
 const router = Router();
 

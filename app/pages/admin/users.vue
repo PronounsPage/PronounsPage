@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { useNuxtApp } from 'nuxt/app';
 
+import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
 import type { Dataset } from '~/components/Chart.vue';
 import useConfig from '~/composables/useConfig.ts';
 import useDialogue from '~/composables/useDialogue.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 import { getUrlForLocale } from '~/src/domain.ts';
-import { longtimeCookieSetting } from '~~/shared/cookieSettings.ts';
 
 const { $translator: translator } = useNuxtApp();
 const dialogue = useDialogue();

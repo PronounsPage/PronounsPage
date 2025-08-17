@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import opinions from '~~/shared/opinions.ts';
-import type { Opinion } from '~~/shared/opinions.ts';
-import { colours, styles } from '~~/shared/styling.ts';
+import opinions from '#shared/opinions.ts';
+import type { Opinion } from '#shared/opinions.ts';
+import { colours, styles } from '#shared/styling.ts';
 
 const props = defineProps<{
     readonly?: boolean;

@@ -1,7 +1,7 @@
 <script setup lang="ts">
+import type { Name } from '#shared/classes.ts';
 import useConfig from '~/composables/useConfig.ts';
 import useDialogue from '~/composables/useDialogue.ts';
-import type { Name } from '~~/shared/classes.ts';
 
 const config = useConfig();
 

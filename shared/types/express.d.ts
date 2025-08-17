@@ -1,7 +1,7 @@
+import type { PermissionArea } from '#shared/helpers.ts';
+import type { User } from '#shared/user.ts';
 import type { LocaleDescription } from '~~/locale/locales.ts';
 import type { Database } from '~~/server/db.ts';
-import type { PermissionArea } from '~~/shared/helpers.ts';
-import type { User } from '~~/shared/user.ts';
 
 declare global {
     namespace Express {

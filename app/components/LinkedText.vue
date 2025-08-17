@@ -8,7 +8,7 @@ import useSpelling from '../composables/useSpelling.ts';
 import Icon from './Icon.vue';
 
 import { NuxtLink } from '#components';
-import { escapeHtml } from '~~/shared/helpers.ts';
+import { escapeHtml } from '#shared/helpers.ts';
 
 export default defineComponent({
     props: {

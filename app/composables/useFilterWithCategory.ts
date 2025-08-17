@@ -1,7 +1,7 @@
 import type { Ref } from 'vue';
 import type { LocationQueryValue } from 'vue-router';
 
-import type { Filter } from '~~/shared/classes.ts';
+import type { Filter } from '#shared/classes.ts';
 
 const convertQueryToSingleString = (query: LocationQueryValue | LocationQueryValue[]): string => {
     if (Array.isArray(query)) {

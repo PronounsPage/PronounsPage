@@ -1,7 +1,7 @@
 <script setup lang="ts">
+import { sessionCookieSetting } from '#shared/cookieSettings.ts';
 import useDialogue from '~/composables/useDialogue.ts';
 import { useMainStore } from '~/store/index.ts';
-import { sessionCookieSetting } from '~~/shared/cookieSettings.ts';
 
 const props = defineProps<{
     params?: Record<string, string | number>;

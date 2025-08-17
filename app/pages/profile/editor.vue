@@ -2,6 +2,15 @@
 import datepicker from '@vuepic/vue-datepicker';
 import { useFetch, useNuxtApp } from 'nuxt/app';
 
+import { birthdateRange, formatDate, parseDate } from '#shared/birthdate.ts';
+import { buildPronounUsage } from '#shared/buildPronoun.ts';
+import { buildList, isValidLink } from '#shared/helpers.ts';
+import { addPronounInjectionKey } from '#shared/injectionKeys.ts';
+import opinions from '#shared/opinions.ts';
+import type { Opinion } from '#shared/opinions.ts';
+import { ProfileVisibility } from '#shared/profile.ts';
+import type { OpinionFormValue, Profile, SaveProfilePayload, UserWithProfiles, WordCategory } from '#shared/profile.ts';
+import type { Translator } from '#shared/translator.ts';
 import useConfig from '~/composables/useConfig.ts';
 import useDark from '~/composables/useDark.ts';
 import useDialogue from '~/composables/useDialogue.ts';
@@ -12,15 +21,6 @@ import { loadCalendar, loadPronounLibrary } from '~/src/data.ts';
 import { getUrlForLocale } from '~/src/domain.ts';
 import { useMainStore } from '~/store/index.ts';
 import type { Config } from '~~/locale/config.ts';
-import { birthdateRange, formatDate, parseDate } from '~~/shared/birthdate.ts';
-import { buildPronounUsage } from '~~/shared/buildPronoun.ts';
-import { buildList, isValidLink } from '~~/shared/helpers.ts';
-import { addPronounInjectionKey } from '~~/shared/injectionKeys.ts';
-import opinions from '~~/shared/opinions.ts';
-import type { Opinion } from '~~/shared/opinions.ts';
-import { ProfileVisibility } from '~~/shared/profile.ts';
-import type { OpinionFormValue, Profile, SaveProfilePayload, UserWithProfiles, WordCategory } from '~~/shared/profile.ts';
-import type { Translator } from '~~/shared/translator.ts';
 
 interface ProfileFormData extends Omit<Profile, 'birthday' | 'linksMetadata' | 'verifiedLinks' | 'opinions' |
     'card' | 'cardDark' | 'lastUpdate' | 'id' | 'access'> {

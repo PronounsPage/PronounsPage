@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 
 import { expect, test } from 'vitest';
 
-import { buildFlags, flags } from '~~/shared/flags.ts';
+import { buildFlags, flags } from '#shared/flags.ts';
 
 const __dirname = new URL('.', import.meta.url).pathname;
 

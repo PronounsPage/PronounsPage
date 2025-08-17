@@ -1,6 +1,6 @@
 import type { InjectionKey } from 'vue';
 
-import type { Source } from '~~/shared/classes.ts';
+import type { Source } from '#shared/classes.ts';
 
 export const addPronounInjectionKey = Symbol() as InjectionKey<(pronoun: string) => void>;
 export const changeSourceInjectionKey = Symbol() as InjectionKey<{

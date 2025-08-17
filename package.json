@@ -16,7 +16,8 @@
         "test": "vitest"
     },
     "imports": {
-        "#root/*": "./*"
+        "#root/*": "./*",
+        "#shared/*": "./shared/*"
     },
     "dependencies": {
         "@atproto/api": "^0.13.16",

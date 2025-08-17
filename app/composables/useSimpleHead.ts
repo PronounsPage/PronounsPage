@@ -3,10 +3,10 @@ import { unref } from 'vue';
 import type { MaybeRef } from 'vue';
 
 import { useSeoMeta } from '#imports';
+import { clearLinkedText } from '#shared/helpers.ts';
+import type { Translator } from '#shared/translator';
 import { getUrlForLocale } from '~/src/domain.ts';
 import type { Config } from '~~/locale/config.ts';
-import { clearLinkedText } from '~~/shared/helpers.ts';
-import type { Translator } from '~~/shared/translator';
 
 export const getDefaultSeo = (config: Config, translator: Translator) => ({
     title: translator.translate('title'),

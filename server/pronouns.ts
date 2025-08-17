@@ -1,11 +1,11 @@
 import type { H3Event } from 'h3';
 
+import { PronounExample } from '#shared/classes.ts';
+import type { Pronoun } from '#shared/classes.ts';
+import { buildList } from '#shared/helpers.ts';
+import { Example } from '#shared/language/examples.ts';
 import type { PronounExamplesData } from '~~/locale/data.ts';
 import { getLocale, loadPronounExamples } from '~~/server/data.ts';
-import { PronounExample } from '~~/shared/classes.ts';
-import type { Pronoun } from '~~/shared/classes.ts';
-import { buildList } from '~~/shared/helpers.ts';
-import { Example } from '~~/shared/language/examples.ts';
 
 export interface PublicPronoun extends Omit<Pronoun, 'config' | 'hidden' | 'name'> {
     examples: string[];

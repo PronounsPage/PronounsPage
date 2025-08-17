@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import useConfig from '../composables/useConfig.ts';
 
+import { Day } from '#shared/calendar/helpers.ts';
 import { loadCalendar } from '~/src/data.ts';
-import { Day } from '~~/shared/calendar/helpers.ts';
 
 const props = withDefaults(defineProps<{
     day?: Day;

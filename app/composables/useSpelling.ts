@@ -6,9 +6,9 @@ import { hbsLatinToCyrillic } from '../../locale/hbs/script.ts';
 
 import useConfig from './useConfig.ts';
 
+import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
+import { escapeHtml } from '#shared/helpers.ts';
 import { useMainStore } from '~/store/index.ts';
-import { longtimeCookieSetting } from '~~/shared/cookieSettings.ts';
-import { escapeHtml } from '~~/shared/helpers.ts';
 
 declare global {
     interface Window {

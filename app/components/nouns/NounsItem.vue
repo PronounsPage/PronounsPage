@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { decodeTime } from 'ulid';
 
+import type { Noun } from '#shared/classes.ts';
+import { collapseNounWordsInjectionKey } from '#shared/injectionKeys.ts';
+import type { Gender, Numerus } from '#shared/nouns.ts';
 import { loadNounsData } from '~/src/data.ts';
-import type { Noun } from '~~/shared/classes.ts';
-import { collapseNounWordsInjectionKey } from '~~/shared/injectionKeys.ts';
-import type { Gender, Numerus } from '~~/shared/nouns.ts';
 
 const props = withDefaults(defineProps<{
     noun: Noun;

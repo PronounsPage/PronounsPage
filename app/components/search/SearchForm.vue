@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onKeyStroke, useDebounce } from '@vueuse/core';
 
-import { normaliseQuery, validateQuery } from '~~/shared/search.ts';
+import { normaliseQuery, validateQuery } from '#shared/search.ts';
 
 const emit = defineEmits<{
     selected: [];

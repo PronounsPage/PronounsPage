@@ -23,7 +23,7 @@
 import Columnist from 'avris-columnist';
 import { shallowRef } from 'vue';
 
-import { random } from '~~/shared/helpers.ts';
+import { random } from '#shared/helpers.ts';
 
 export default {
     props: {

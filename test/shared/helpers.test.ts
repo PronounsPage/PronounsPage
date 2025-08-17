@@ -7,8 +7,8 @@ import {
     convertPronunciationStringToNarakeetFormat,
     escapePronunciationString,
     isGrantedForUser,
-} from '~~/shared/helpers.ts';
-import type { PermissionArea } from '~~/shared/helpers.ts';
+} from '#shared/helpers.ts';
+import type { PermissionArea } from '#shared/helpers.ts';
 
 const controlSymbols = [
     {

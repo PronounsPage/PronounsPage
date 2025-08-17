@@ -25,8 +25,8 @@
 import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
 
-import { Calendar, Year } from '~~/shared/calendar/helpers.ts';
-import type { Event, CustomEvent } from '~~/shared/calendar/helpers.ts';
+import { Calendar, Year } from '#shared/calendar/helpers.ts';
+import type { Event, CustomEvent } from '#shared/calendar/helpers.ts';
 
 export default defineComponent({
     props: {

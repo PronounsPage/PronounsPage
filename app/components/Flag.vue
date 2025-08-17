@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import useConfig from '../composables/useConfig.ts';
 
-import type { TermsEntryRaw } from '~~/shared/classes.ts';
-import { randomNumber, sleep } from '~~/shared/helpers.ts';
+import type { TermsEntryRaw } from '#shared/classes.ts';
+import { randomNumber, sleep } from '#shared/helpers.ts';
 
 const props = defineProps<{
     termkey?: string;

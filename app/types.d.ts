@@ -1,8 +1,8 @@
 import type { RouteMeta, RouteRecordRaw } from 'vue-router';
 
+import type { Pronoun } from '#shared/classes.ts';
+import type { NounConvention } from '#shared/nouns.ts';
 import type { Config } from '~~/locale/config.ts';
-import type { Pronoun } from '~~/shared/classes.ts';
-import type { NounConvention } from '~~/shared/nouns.ts';
 
 declare global {
     var originalRoutes: readonly RouteRecordRaw[];

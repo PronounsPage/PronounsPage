@@ -7,12 +7,12 @@ import type { Config } from '../locale/config.ts';
 import type { LocaleDescription } from '../locale/locales.ts';
 import type { Translations } from '../locale/translations.ts';
 
+import { newDate } from '#shared/helpers.ts';
+import { listMissingTranslations } from '#shared/missingTranslations.ts';
 import { loadTranslator } from '~~/server/data.ts';
 import type { Database } from '~~/server/db.ts';
 import { loadSuml } from '~~/server/loader.ts';
 import mailer from '~~/server/mailer.ts';
-import { newDate } from '~~/shared/helpers.ts';
-import { listMissingTranslations } from '~~/shared/missingTranslations.ts';
 
 const formatDate = (d: Date): string => {
     return `${

@@ -61,7 +61,7 @@ import draggable from 'vuedraggable';
 
 import useDialogue from '../composables/useDialogue.ts';
 
-import { curry } from '~~/shared/helpers.ts';
+import { curry } from '#shared/helpers.ts';
 
 export default {
     components: {

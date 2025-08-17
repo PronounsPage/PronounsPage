@@ -3,12 +3,12 @@ import type { Pinia } from 'pinia';
 
 import useConfig from '../composables/useConfig.ts';
 
+import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
+import { isGrantedForUser } from '#shared/helpers.ts';
+import type { PermissionArea } from '#shared/helpers.ts';
+import type { Account, User } from '#shared/user.ts';
 import { parseUserJwt } from '~/src/auth.ts';
 import { useMainStore } from '~/store/index.ts';
-import { longtimeCookieSetting } from '~~/shared/cookieSettings.ts';
-import { isGrantedForUser } from '~~/shared/helpers.ts';
-import type { PermissionArea } from '~~/shared/helpers.ts';
-import type { Account, User } from '~~/shared/user.ts';
 
 declare module '#app' {
     interface NuxtApp {

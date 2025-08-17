@@ -1,8 +1,8 @@
 import SQL from 'sql-template-strings';
 
+import { sortClearedLinkedText } from '#shared/helpers.ts';
 import { getLocale, loadConfig } from '~~/server/data.ts';
 import type { InclusiveRowWithAuthor } from '~~/server/inclusive.ts';
-import { sortClearedLinkedText } from '~~/shared/helpers.ts';
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);

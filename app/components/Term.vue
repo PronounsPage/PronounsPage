@@ -1,10 +1,10 @@
 <script setup lang="ts">
+import { EventLevel } from '#shared/calendar/helpers.ts';
+import type { Event } from '#shared/calendar/helpers.ts';
+import type { TermsEntry } from '#shared/classes.ts';
+import { buildImageUrl } from '#shared/helpers.ts';
 import useConfig from '~/composables/useConfig.ts';
 import { getUrlForLocale } from '~/src/domain.ts';
-import { EventLevel } from '~~/shared/calendar/helpers.ts';
-import type { Event } from '~~/shared/calendar/helpers.ts';
-import type { TermsEntry } from '~~/shared/classes.ts';
-import { buildImageUrl } from '~~/shared/helpers.ts';
 
 const props = defineProps<{
     term: TermsEntry;

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import forbidden from '~~/shared/forbidden.ts';
+import forbidden from '#shared/forbidden.ts';
 
 definePageMeta({
     translatedPaths: (config) => {

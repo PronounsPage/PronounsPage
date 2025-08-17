@@ -1,7 +1,7 @@
 <script setup lang="ts">
+import { PERMISSION_AREAS } from '#shared/helpers.js';
+import type { User } from '#shared/user.ts';
 import allLocalesRaw from '~~/locale/locales.ts';
-import { PERMISSION_AREAS } from '~~/shared/helpers.js';
-import type { User } from '~~/shared/user.ts';
 
 const allLocales = ['*'];
 for (const { code } of allLocalesRaw) {

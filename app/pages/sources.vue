@@ -1,8 +1,8 @@
 <script setup lang="ts">
+import { Source, SourceLibrary } from '#shared/classes.ts';
+import { changeSourceInjectionKey } from '#shared/injectionKeys.ts';
 import type SourceSubmitForm from '~/components/SourceSubmitForm.vue';
 import { loadPronounLibrary } from '~/src/data.ts';
-import { Source, SourceLibrary } from '~~/shared/classes.ts';
-import { changeSourceInjectionKey } from '~~/shared/injectionKeys.ts';
 
 definePageMeta({
     translatedPaths: (config) => translatedPathByConfigModule(config.sources),

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { Source, Filter, Pronoun } from '~~/shared/classes.ts';
-import { makeId } from '~~/shared/helpers.ts';
+import type { Source, Filter, Pronoun } from '#shared/classes.ts';
+import { makeId } from '#shared/helpers.ts';
 
 const props = defineProps<{
     sources: Source[];

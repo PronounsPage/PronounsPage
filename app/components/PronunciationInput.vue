@@ -24,7 +24,7 @@ import type { PropType } from 'vue';
 
 import useConfig from '../composables/useConfig.ts';
 
-import { escapePronunciationString, unescapePronunciationString } from '~~/shared/helpers.ts';
+import { escapePronunciationString, unescapePronunciationString } from '#shared/helpers.ts';
 
 export default defineComponent({
     props: {

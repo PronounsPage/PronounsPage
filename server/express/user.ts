@@ -25,10 +25,8 @@ import type { SocialProfilePayload } from '../social.ts';
 
 import { addMfaInfo } from './mfa.ts';
 
-import { getLocale, loadConfig, loadTranslator } from '~~/server/data.ts';
-import { getUrlForLocale } from '~~/server/src/domain.ts';
-import buildLocaleList from '~~/shared/buildLocaleList.ts';
-import { longtimeCookieSetting } from '~~/shared/cookieSettings.ts';
+import buildLocaleList from '#shared/buildLocaleList.ts';
+import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
 import {
     buildDict,
     makeId,
@@ -36,10 +34,12 @@ import {
     handleErrorAsync,
     obfuscateEmail,
     newDate,
-} from '~~/shared/helpers.ts';
-import type { Translator } from '~~/shared/translator.ts';
-import type { Authenticator, User } from '~~/shared/user.ts';
-import { usernameRegex, usernameUnsafeRegex } from '~~/shared/username.ts';
+} from '#shared/helpers.ts';
+import type { Translator } from '#shared/translator.ts';
+import type { Authenticator, User } from '#shared/user.ts';
+import { usernameRegex, usernameUnsafeRegex } from '#shared/username.ts';
+import { getLocale, loadConfig, loadTranslator } from '~~/server/data.ts';
+import { getUrlForLocale } from '~~/server/src/domain.ts';
 
 export interface UserRow {
     id: string;

@@ -45,7 +45,7 @@ import useConfig from '../composables/useConfig.ts';
 import useDialogue from '../composables/useDialogue.ts';
 import { useMainStore } from '../store/index.ts';
 
-import { longtimeCookieSetting } from '~~/shared/cookieSettings.ts';
+import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
 
 const konami = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
 

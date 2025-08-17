@@ -4,7 +4,7 @@ import SQL from 'sql-template-strings';
 
 import type { UserRow } from './user.ts';
 
-import { handleErrorAsync } from '~~/shared/helpers.ts';
+import { handleErrorAsync } from '#shared/helpers.ts';
 
 const configs = {
     discordToken: process.env.DISCORD_TOKEN!,

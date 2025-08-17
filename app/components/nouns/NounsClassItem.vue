@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { availableNumeri } from '~~/shared/nouns.ts';
-import type { NounClass, NounConvention } from '~~/shared/nouns.ts';
+import { availableNumeri } from '#shared/nouns.ts';
+import type { NounClass, NounConvention } from '#shared/nouns.ts';
 
 defineProps<{
     nounClass: WithKey<NounClass>;

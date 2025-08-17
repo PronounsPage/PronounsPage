@@ -3,13 +3,13 @@ import { useStorage } from '@vueuse/core';
 import sorter from 'avris-sorter';
 import { useCookie } from 'nuxt/app';
 
+import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
+import { LoadScriptError } from '#shared/errors.ts';
+import { executeUnlessPrerendering, sha256 } from '#shared/helpers.ts';
 import useConfig from '~/composables/useConfig.ts';
 import useDark from '~/composables/useDark.ts';
 import useDialogue from '~/composables/useDialogue.ts';
 import { useMainStore } from '~/store/index.ts';
-import { longtimeCookieSetting } from '~~/shared/cookieSettings.ts';
-import { LoadScriptError } from '~~/shared/errors.ts';
-import { executeUnlessPrerendering, sha256 } from '~~/shared/helpers.ts';
 
 // no need to be super secure, just a sign that the page is not public
 const TESTER_PASSWORD_HASH = '3754c03824c4ea3b13e7b4b2d7ad35992dbf64f9ee680493fc7093bf176f49e5';

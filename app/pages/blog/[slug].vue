@@ -3,10 +3,10 @@ import Columnist from 'avris-columnist';
 import { useNuxtApp, useRoute } from 'nuxt/app';
 import { computed, ref } from 'vue';
 
+import parseMarkdown from '#shared/parseMarkdown.ts';
+import type { MarkdownInfo } from '#shared/parseMarkdown.ts';
 import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
-import parseMarkdown from '~~/shared/parseMarkdown.ts';
-import type { MarkdownInfo } from '~~/shared/parseMarkdown.ts';
 
 definePageMeta({
     translatedPaths: (config) => {

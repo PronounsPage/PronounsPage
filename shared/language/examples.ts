@@ -1,7 +1,7 @@
+import { capitalise, escapePronunciationString } from '#shared/helpers.ts';
+import type { MorphemeValues } from '#shared/language/morphemes.ts';
+import type { NounConvention, NounDeclension, Numerus } from '#shared/nouns.ts';
 import type { Config } from '~~/locale/config.ts';
-import { capitalise, escapePronunciationString } from '~~/shared/helpers.ts';
-import type { MorphemeValues } from '~~/shared/language/morphemes.ts';
-import type { NounConvention, NounDeclension, Numerus } from '~~/shared/nouns.ts';
 
 export type ExamplePart = string | ExamplePartMorpheme | ExamplePartNoun;
 

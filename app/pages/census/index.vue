@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { DateTime } from 'luxon';
 
+import { buildDict, shuffle } from '#shared/helpers.ts';
 import useConfig from '~/composables/useConfig.ts';
 import useDialogue from '~/composables/useDialogue.ts';
 import { useMainStore } from '~/store/index.ts';
 import type { CensusNumberQuestion, CensusOptionsQuestion, CensusTextQuestion } from '~~/locale/config.ts';
-import { buildDict, shuffle } from '~~/shared/helpers.ts';
 
 definePageMeta({
     translatedPaths: (config) => translatedPathByConfigModule(config.census),

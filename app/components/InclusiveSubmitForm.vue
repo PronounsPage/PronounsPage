@@ -97,7 +97,7 @@ import { defineComponent } from 'vue';
 import useConfig from '../composables/useConfig.ts';
 import useDialogue from '../composables/useDialogue.ts';
 
-import type { InclusiveEntry } from '~~/shared/classes.ts';
+import type { InclusiveEntry } from '#shared/classes.ts';
 
 interface Data {
     form: {

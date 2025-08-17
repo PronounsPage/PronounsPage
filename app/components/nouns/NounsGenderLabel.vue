@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { neutralGenderNameInjectionKey } from '~~/shared/injectionKeys.ts';
-import { iconNamesByGender, longIdentifierByGender } from '~~/shared/nouns.ts';
-import type { Gender } from '~~/shared/nouns.ts';
+import { neutralGenderNameInjectionKey } from '#shared/injectionKeys.ts';
+import { iconNamesByGender, longIdentifierByGender } from '#shared/nouns.ts';
+import type { Gender } from '#shared/nouns.ts';
 
 const props = defineProps<{
     gender: Gender;

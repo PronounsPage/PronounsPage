@@ -32,8 +32,8 @@ import { defineComponent, reactive } from 'vue';
 import locales from '../../locale/locales.ts';
 import walsLanguages from '../assets/languages.tsv';
 
+import { clearUrl } from '#shared/helpers.ts';
 import useDark from '~/composables/useDark.ts';
-import { clearUrl } from '~~/shared/helpers.ts';
 
 const MOBILE_BREAKPOINT = 992;
 

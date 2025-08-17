@@ -3,10 +3,10 @@ import { useNuxtApp } from 'nuxt/app';
 
 import NounsNav from './NounsNav.vue';
 
+import { removeSuffix } from '#shared/helpers.ts';
+import { numeri, symbolsByNumeri } from '#shared/nouns.ts';
+import type { NounDeclension } from '#shared/nouns.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
-import { removeSuffix } from '~~/shared/helpers.ts';
-import { numeri, symbolsByNumeri } from '~~/shared/nouns.ts';
-import type { NounDeclension } from '~~/shared/nouns.ts';
 
 definePageMeta({
     translatedPaths: (config) => translatedPathForSingleLocale(config, 'pl', 'neutratywy'),

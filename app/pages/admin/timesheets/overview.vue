@@ -3,9 +3,9 @@ import { DateTime } from 'luxon';
 import type { DurationInput } from 'luxon';
 import { useNuxtApp } from 'nuxt/app';
 
+import { min, max, MONTHS, PERIODS } from '#shared/timesheets.ts';
+import type { TimesheetData } from '#shared/timesheets.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
-import { min, max, MONTHS, PERIODS } from '~~/shared/timesheets.ts';
-import type { TimesheetData } from '~~/shared/timesheets.ts';
 
 function* range(start: number, end: number) {
     for (let i = start; i <= end; i++) {

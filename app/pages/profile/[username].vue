@@ -1,20 +1,20 @@
 <script setup lang="ts">
 import { useNuxtApp, useFetch } from 'nuxt/app';
 
+import type { TermsEntryRaw } from '#shared/classes.ts';
+import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
+import { buildFlags } from '#shared/flags.ts';
+import { sleep } from '#shared/helpers.ts';
+import opinions from '#shared/opinions.ts';
+import { applyProfileVisibilityRules } from '#shared/profile.ts';
+import type { UserWithProfiles, Profile } from '#shared/profile.ts';
+import type { Authenticator } from '#shared/user.ts';
 import useConfig from '~/composables/useConfig.ts';
 import useMainPronoun from '~/composables/useMainPronoun.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 import { loadPronounLibrary } from '~/src/data.ts';
 import { getUrlForLocale } from '~/src/domain.ts';
 import type { LocaleDescription } from '~~/locale/locales.ts';
-import type { TermsEntryRaw } from '~~/shared/classes.ts';
-import { longtimeCookieSetting } from '~~/shared/cookieSettings.ts';
-import { buildFlags } from '~~/shared/flags.ts';
-import { sleep } from '~~/shared/helpers.ts';
-import opinions from '~~/shared/opinions.ts';
-import { applyProfileVisibilityRules } from '~~/shared/profile.ts';
-import type { UserWithProfiles, Profile } from '~~/shared/profile.ts';
-import type { Authenticator } from '~~/shared/user.ts';
 
 definePageMeta({
     translatedPaths: (config) => {

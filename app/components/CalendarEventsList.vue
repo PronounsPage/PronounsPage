@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Year } from '~~/shared/calendar/helpers.ts';
+import type { Year } from '#shared/calendar/helpers.ts';
 
 defineProps<{
     year: Year;

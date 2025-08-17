@@ -1,6 +1,6 @@
 <script setup lang="ts">
+import { intersection } from '#shared/sets.ts';
 import { useMainStore } from '~/store/index.ts';
-import { intersection } from '~~/shared/sets.ts';
 
 const props = withDefaults(defineProps<{
     morpheme: string;

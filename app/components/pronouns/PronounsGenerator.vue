@@ -1,7 +1,7 @@
 <script setup lang="ts">
+import { addSlash } from '#shared/helpers.ts';
+import { addPronounInjectionKey } from '#shared/injectionKeys.ts';
 import { getUrlForLocale } from '~/src/domain.ts';
-import { addSlash } from '~~/shared/helpers.ts';
-import { addPronounInjectionKey } from '~~/shared/injectionKeys.ts';
 
 const props = defineProps<{
     type: 'generator' | 'alt' | 'null' | 'emoji';

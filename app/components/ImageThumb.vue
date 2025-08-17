@@ -18,8 +18,8 @@
 <script lang="ts">
 import { defineComponent } from 'vue';
 
+import { buildImageUrl } from '#shared/helpers.ts';
 import { useMainStore } from '~/store/index.ts';
-import { buildImageUrl } from '~~/shared/helpers.ts';
 
 export default defineComponent({
     props: {

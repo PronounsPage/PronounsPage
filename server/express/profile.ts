@@ -21,21 +21,17 @@ import { downgradeToV1, upgradeToV2 } from '../profileV2.ts';
 
 import type { AuthenticatorRow, UserRow } from './user.ts';
 
-import type { Config } from '~~/locale/config.ts';
-import allLocales from '~~/locale/locales.ts';
-import type { LocaleDescription } from '~~/locale/locales.ts';
-import { getLocale, loadConfig } from '~~/server/data.ts';
-import { birthdateRange, formatDate, parseDate } from '~~/shared/birthdate.ts';
+import { birthdateRange, formatDate, parseDate } from '#shared/birthdate.ts';
 import {
     handleErrorAsync,
     now,
     isValidLink,
     newDate,
     sha256,
-} from '~~/shared/helpers.ts';
-import { normaliseUrl } from '~~/shared/links.ts';
-import type { Opinion } from '~~/shared/opinions.ts';
-import { ProfileVisibility, applyProfileVisibilityRules } from '~~/shared/profile.ts';
+} from '#shared/helpers.ts';
+import { normaliseUrl } from '#shared/links.ts';
+import type { Opinion } from '#shared/opinions.ts';
+import { ProfileVisibility, applyProfileVisibilityRules } from '#shared/profile.ts';
 import type {
     LinkMetadata,
     OpinionFormValue,
@@ -44,10 +40,14 @@ import type {
     RelatedPerson,
     SaveProfilePayload,
     ValueOpinion,
-} from '~~/shared/profile.ts';
-import { socialProviders } from '~~/shared/socialProviders.ts';
-import { colours, styles } from '~~/shared/styling.ts';
-import type { User } from '~~/shared/user.ts';
+} from '#shared/profile.ts';
+import { socialProviders } from '#shared/socialProviders.ts';
+import { colours, styles } from '#shared/styling.ts';
+import type { User } from '#shared/user.ts';
+import type { Config } from '~~/locale/config.ts';
+import allLocales from '~~/locale/locales.ts';
+import type { LocaleDescription } from '~~/locale/locales.ts';
+import { getLocale, loadConfig } from '~~/server/data.ts';
 
 interface LinkRow {
     url: string | null;

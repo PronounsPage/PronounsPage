@@ -1,4 +1,4 @@
-import { Event, day, month, EventLevel } from '~~/shared/calendar/helpers.ts';
+import { Event, day, month, EventLevel } from '#shared/calendar/helpers.ts';
 
 export default [
     // --- months ---

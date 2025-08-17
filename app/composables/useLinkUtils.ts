@@ -1,5 +1,5 @@
-import { clearUrl } from '~~/shared/helpers.ts';
-import type { LinkMetadata } from '~~/shared/profile.ts';
+import { clearUrl } from '#shared/helpers.ts';
+import type { LinkMetadata } from '#shared/profile.ts';
 
 interface LinkProvider {
     regex?: string;

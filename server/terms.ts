@@ -1,9 +1,9 @@
 /* eslint-disable camelcase */
 import SQL from 'sql-template-strings';
 
+import { clearKey, sortClearedLinkedText } from '#shared/helpers.ts';
+import type { User } from '#shared/user.ts';
 import type { Database } from '~~/server/db.ts';
-import { clearKey, sortClearedLinkedText } from '~~/shared/helpers.ts';
-import type { User } from '~~/shared/user.ts';
 
 interface TermRow {
     id: string;

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import Columnist from 'avris-columnist';
 
-import type { Post } from '~~/shared/blog/metadata.ts';
+import type { Post } from '#shared/blog/metadata.ts';
 
 const props = withDefaults(defineProps<{
     posts: string[] | Post[];

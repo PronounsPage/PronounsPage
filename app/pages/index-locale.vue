@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { newDate } from '~~/shared/helpers.ts';
+import { newDate } from '#shared/helpers.ts';
 
 const config = useConfig();
 

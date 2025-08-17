@@ -1,7 +1,7 @@
 <script setup lang="ts">
+import { ExampleCategory, Pronoun } from '#shared/classes.ts';
+import Compressor from '#shared/compressor.ts';
 import { loadPronounExamples, loadPronounLibrary } from '~/src/data.ts';
-import { ExampleCategory, Pronoun } from '~~/shared/classes.ts';
-import Compressor from '~~/shared/compressor.ts';
 
 const config = useConfig();
 if (!config.pronouns.enabled || !config.pronouns.generator.enabled) {

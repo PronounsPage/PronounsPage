@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { Example, ExampleValues } from '~~/shared/language/examples.ts';
-import type { MorphemeValue } from '~~/shared/language/morphemes.ts';
+import type { Example, ExampleValues } from '#shared/language/examples.ts';
+import type { MorphemeValue } from '#shared/language/morphemes.ts';
 
 const props = withDefaults(defineProps<{
     morpheme: string;

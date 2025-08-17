@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { useNuxtApp } from 'nuxt/app';
 
+import type { TermsEntryRaw } from '#shared/classes.ts';
+import { buildFlags } from '#shared/flags.ts';
+import { buildImageUrl } from '#shared/helpers.ts';
+import type { Profile, UserWithProfiles } from '#shared/profile.ts';
 import useConfig from '~/composables/useConfig.ts';
 import useMainPronoun from '~/composables/useMainPronoun.ts';
 import useSpelling from '~/composables/useSpelling.ts';
 import { loadCalendar, loadPronounLibrary } from '~/src/data.ts';
-import type { TermsEntryRaw } from '~~/shared/classes.ts';
-import { buildFlags } from '~~/shared/flags.ts';
-import { buildImageUrl } from '~~/shared/helpers.ts';
-import type { Profile, UserWithProfiles } from '~~/shared/profile.ts';
 
 const props = withDefaults(defineProps<{
     user: UserWithProfiles;

@@ -1,5 +1,5 @@
+import buildLocaleList from '#shared/buildLocaleList.ts';
 import localeDescriptions from '~~/locale/locales.ts';
-import buildLocaleList from '~~/shared/buildLocaleList.ts';
 
 export const getLocaleUrls = (domainBase: string | undefined): Record<string, string> => {
     if (domainBase) {

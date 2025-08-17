@@ -5,8 +5,8 @@ import { getCurrentInstance, h, render } from 'vue';
 import DialogueBox from '../components/DialogueBox.vue';
 import type { DialogueMessage } from '../components/DialogueBox.vue';
 
-import type { Color, ModalSize } from '~~/shared/bootstrap.ts';
-import { random } from '~~/shared/helpers.ts';
+import type { Color, ModalSize } from '#shared/bootstrap.ts';
+import { random } from '#shared/helpers.ts';
 
 export default (to: string = 'body') => {
     const { $translator: translator } = useNuxtApp();

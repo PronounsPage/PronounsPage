@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import type { ComponentExposed } from 'vue-component-type-helpers';
 
+import { InclusiveEntry } from '#shared/classes.ts';
+import { buildDict, clearUrl, clearLinkedText } from '#shared/helpers.ts';
 import type InclusiveSubmitForm from '~/components/InclusiveSubmitForm.vue';
 import type Table from '~/components/Table.vue';
-import { InclusiveEntry } from '~~/shared/classes.ts';
-import { buildDict, clearUrl, clearLinkedText } from '~~/shared/helpers.ts';
 
 const props = defineProps<{
     load?: boolean;

@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { useNuxtApp } from 'nuxt/app';
 
+import { Name } from '#shared/classes.ts';
+import { buildDict } from '#shared/helpers.ts';
 import type NameSubmitForm from '~/components/NameSubmitForm.vue';
 import useConfig from '~/composables/useConfig.ts';
 import useDialogue from '~/composables/useDialogue.ts';
 import useHash from '~/composables/useHash.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
-import { Name } from '~~/shared/classes.ts';
-import { buildDict } from '~~/shared/helpers.ts';
 
 definePageMeta({
     translatedPaths: (config) => translatedPathByConfigModule(config.names),

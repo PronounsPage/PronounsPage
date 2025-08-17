@@ -3,13 +3,13 @@ import pathToRegexp from 'path-to-regexp';
 import { beforeAll, describe, expect, test, vi } from 'vitest';
 import type { RouteRecordRaw } from 'vue-router';
 
+import { deepGet, deepListKeys } from '#shared/helpers.ts';
 import routerOptions from '~/router.options.ts';
 import { loadConfig } from '~/src/data.ts';
 import type { Config } from '~~/locale/config.ts';
 import allLocales from '~~/locale/locales.ts';
 import type { Translations } from '~~/locale/translations.ts';
 import { loadSuml } from '~~/server/loader.ts';
-import { deepGet, deepListKeys } from '~~/shared/helpers.ts';
 
 const baseTranslations = await loadSuml<Translations>('locale/_base/translations.suml');
 const typeFlexibleKeys = new Set(['home.generator.alt']);

@@ -4,14 +4,14 @@ import { useNuxtApp } from 'nuxt/app';
 import NounsNav from './NounsNav.vue';
 import templates from './iksatywy.tsv';
 
+import { Noun, SourceLibrary } from '#shared/classes.ts';
+import type { Source } from '#shared/classes.ts';
+import { removeSuffix } from '#shared/helpers.ts';
+import { neutralGenderNameInjectionKey } from '#shared/injectionKeys.ts';
+import { availableGenders, genders, numeri, symbolsByNumeri } from '#shared/nouns.ts';
+import type { NounWords, NounDeclension } from '#shared/nouns.ts';
 import useConfig from '~/composables/useConfig.ts';
 import type { NounTemplatesData } from '~~/locale/data.ts';
-import { Noun, SourceLibrary } from '~~/shared/classes.ts';
-import type { Source } from '~~/shared/classes.ts';
-import { removeSuffix } from '~~/shared/helpers.ts';
-import { neutralGenderNameInjectionKey } from '~~/shared/injectionKeys.ts';
-import { availableGenders, genders, numeri, symbolsByNumeri } from '~~/shared/nouns.ts';
-import type { NounWords, NounDeclension } from '~~/shared/nouns.ts';
 
 definePageMeta({
     translatedPaths: (config) => translatedPathForSingleLocale(config, 'pl', 'iksatywy'),

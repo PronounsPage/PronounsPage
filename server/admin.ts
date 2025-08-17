@@ -1,11 +1,11 @@
 import SQL from 'sql-template-strings';
 import { decodeTime } from 'ulid';
 
+import { isGrantedForUser } from '#shared/helpers.ts';
+import type { PermissionArea } from '#shared/helpers.ts';
+import type { User } from '#shared/user.ts';
 import type { LocaleStatsData, OverallStatsData } from '~~/server/buildStats.ts';
 import type { Database } from '~~/server/db.ts';
-import { isGrantedForUser } from '~~/shared/helpers.ts';
-import type { PermissionArea } from '~~/shared/helpers.ts';
-import type { User } from '~~/shared/user.ts';
 
 export interface StatRow {
     id: string;

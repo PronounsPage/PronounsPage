@@ -1,11 +1,11 @@
 <script setup lang="ts">
+import { filterWordsForConvention, loadWords, Noun } from '#shared/classes.ts';
+import type { NounRaw, Filter } from '#shared/classes.ts';
+import { collapseNounWordsInjectionKey } from '#shared/injectionKeys.ts';
+import { addWordsFromClassInstance, availableGenders, buildNounDeclensionsByFirstCase } from '#shared/nouns.ts';
+import type { NounConvention } from '#shared/nouns.ts';
 import type NounsSubmitForm from '~/components/nouns/NounsSubmitForm.vue';
 import { loadNounsData } from '~/src/data.ts';
-import { filterWordsForConvention, loadWords, Noun } from '~~/shared/classes.ts';
-import type { NounRaw, Filter } from '~~/shared/classes.ts';
-import { collapseNounWordsInjectionKey } from '~~/shared/injectionKeys.ts';
-import { addWordsFromClassInstance, availableGenders, buildNounDeclensionsByFirstCase } from '~~/shared/nouns.ts';
-import type { NounConvention } from '~~/shared/nouns.ts';
 
 const props = defineProps<{
     load?: boolean;

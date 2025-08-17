@@ -3,8 +3,6 @@ import gm from 'avris-generator';
 import { DateTime } from 'luxon';
 import { useNuxtApp } from 'nuxt/app';
 
-import useDialogue from '~/composables/useDialogue.ts';
-import useSimpleHead from '~/composables/useSimpleHead.ts';
 import {
     min,
     max,
@@ -12,8 +10,10 @@ import {
     MONTHS as months,
     AREAS as areas,
     TRANSFER_METHODS as transferMethods,
-} from '~~/shared/timesheets.ts';
-import type { TimesheetData, Timesheet } from '~~/shared/timesheets.ts';
+} from '#shared/timesheets.ts';
+import type { TimesheetData, Timesheet } from '#shared/timesheets.ts';
+import useDialogue from '~/composables/useDialogue.ts';
+import useSimpleHead from '~/composables/useSimpleHead.ts';
 
 const { $translator: translator } = useNuxtApp();
 const dialogue = useDialogue();

@@ -3,8 +3,8 @@ import { useNuxtApp } from 'nuxt/app';
 
 import useSimpleHead from '../composables/useSimpleHead.ts';
 
+import { colours } from '#shared/styling.ts';
 import PropertyDisplay from '~/components/PropertyDisplay.vue';
-import { colours } from '~~/shared/styling.ts';
 
 const fonts = [
     {

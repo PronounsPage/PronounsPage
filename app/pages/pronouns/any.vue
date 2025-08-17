@@ -1,8 +1,8 @@
 <script setup lang="ts">
+import { buildAnyPronounsList, normaliseKey } from '#shared/buildPronoun.ts';
+import { ExampleCategory } from '#shared/classes.ts';
+import type { Pronoun, MergedPronounGroup } from '#shared/classes.ts';
 import { loadPronounExamples, loadPronounLibrary } from '~/src/data.ts';
-import { buildAnyPronounsList, normaliseKey } from '~~/shared/buildPronoun.ts';
-import { ExampleCategory } from '~~/shared/classes.ts';
-import type { Pronoun, MergedPronounGroup } from '~~/shared/classes.ts';
 
 definePageMeta({
     translatedPaths: (config) => {

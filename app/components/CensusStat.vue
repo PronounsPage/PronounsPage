@@ -3,7 +3,7 @@ import { useAsyncData } from 'nuxt/app';
 
 import useConfig from '../composables/useConfig.ts';
 
-import { fetchJson } from '~~/shared/fetchJson.ts';
+import { fetchJson } from '#shared/fetchJson.ts';
 
 const props = withDefaults(defineProps<{
     type: string;

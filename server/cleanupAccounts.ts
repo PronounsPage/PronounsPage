@@ -7,9 +7,9 @@ import dbConnection from './db.ts';
 import type { Database } from './db.ts';
 import mailer from './mailer.ts';
 
+import { newDate } from '#shared/helpers.ts';
+import type { User } from '#shared/user.ts';
 import { loadTranslator } from '~~/server/data.ts';
-import { newDate } from '~~/shared/helpers.ts';
-import type { User } from '~~/shared/user.ts';
 
 const execute = process.env.EXECUTE === '1';
 console.log(execute ? 'WILL EXECUTE!' : 'Dry run');

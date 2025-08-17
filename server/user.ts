@@ -1,7 +1,7 @@
 import SQL from 'sql-template-strings';
 
+import type { User } from '#shared/user.ts';
 import type { Database } from '~~/server/db.ts';
-import type { User } from '~~/shared/user.ts';
 
 export const isAllowedToPost = async (db: Database, user: User | null): Promise<boolean> => {
     if (!user) {

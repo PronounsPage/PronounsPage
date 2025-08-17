@@ -47,7 +47,7 @@
 import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
 
-import type { Color, ModalSize } from '~~/shared/bootstrap.ts';
+import type { Color, ModalSize } from '#shared/bootstrap.ts';
 
 export interface DialogueMessage {
     icon?: string;

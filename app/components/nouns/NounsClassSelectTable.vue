@@ -1,9 +1,9 @@
 <script setup lang="ts">
+import { Noun } from '#shared/classes.ts';
+import type { NounRawWithLoadedWords } from '#shared/classes.ts';
+import { availableGenders, resolveWordsFromClassInstance } from '#shared/nouns.ts';
+import type { NounStemKey, NounClassKey, NounClassInstance } from '#shared/nouns.ts';
 import { loadNounsData } from '~/src/data.ts';
-import { Noun } from '~~/shared/classes.ts';
-import type { NounRawWithLoadedWords } from '~~/shared/classes.ts';
-import { availableGenders, resolveWordsFromClassInstance } from '~~/shared/nouns.ts';
-import type { NounStemKey, NounClassKey, NounClassInstance } from '~~/shared/nouns.ts';
 
 const props = defineProps<{
     stemValues: Record<NounStemKey, string>;

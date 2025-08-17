@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import useConfig from '../composables/useConfig.ts';
 
-import { SourceLibrary } from '~~/shared/classes.ts';
+import { SourceLibrary } from '#shared/classes.ts';
 
 const config = useConfig();
 

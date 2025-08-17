@@ -1,6 +1,6 @@
 <script setup lang="ts">
+import type { NounWord } from '#shared/nouns.ts';
 import { loadNounsData } from '~/src/data.ts';
-import type { NounWord } from '~~/shared/nouns.ts';
 
 defineProps<{
     editDeclensions?: boolean;

@@ -6,6 +6,15 @@ import MiniSearch from 'minisearch';
 import type { MatchInfo, SearchResult, AsPlainObject, Options } from 'minisearch';
 import type { RuntimeConfig } from 'nuxt/schema';
 
+import { shortForVariant } from '#shared/buildPronoun.ts';
+import { Day } from '#shared/calendar/helpers.ts';
+import forbidden from '#shared/forbidden.ts';
+import { clearLinkedText, buildImageUrl } from '#shared/helpers.ts';
+import { resolveFirstDeclension } from '#shared/nouns.ts';
+import type { Numerus } from '#shared/nouns.ts';
+import parseMarkdown from '#shared/parseMarkdown.ts';
+import { normaliseQuery, validateQuery } from '#shared/search.ts';
+import type { SearchDocument } from '#shared/search.ts';
 import type { Config } from '~~/locale/config.ts';
 import localeDescriptions from '~~/locale/locales.ts';
 import { getPosts } from '~~/server/blog.ts';
@@ -23,15 +32,6 @@ import { rootDir } from '~~/server/paths.ts';
 import { getSourcesEntries } from '~~/server/sources.ts';
 import { getUrlForLocale } from '~~/server/src/domain.ts';
 import { getTermsEntries } from '~~/server/terms.ts';
-import { shortForVariant } from '~~/shared/buildPronoun.ts';
-import { Day } from '~~/shared/calendar/helpers.ts';
-import forbidden from '~~/shared/forbidden.ts';
-import { clearLinkedText, buildImageUrl } from '~~/shared/helpers.ts';
-import { resolveFirstDeclension } from '~~/shared/nouns.ts';
-import type { Numerus } from '~~/shared/nouns.ts';
-import parseMarkdown from '~~/shared/parseMarkdown.ts';
-import { normaliseQuery, validateQuery } from '~~/shared/search.ts';
-import type { SearchDocument } from '~~/shared/search.ts';
 
 interface SearchKind {
     kind: SearchDocument['kind'];

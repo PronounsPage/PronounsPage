@@ -8,8 +8,8 @@ import { Router } from 'express';
 
 import type { Database } from '../db.ts';
 
+import { handleErrorAsync } from '#shared/helpers.ts';
 import { getUrlForLocale } from '~~/server/src/domain.ts';
-import { handleErrorAsync } from '~~/shared/helpers.ts';
 
 const normalizeDomainName = (domain: string): string => {
     const url = new URL(`https://${domain.replace(/^https?:\/\//, '')}`);

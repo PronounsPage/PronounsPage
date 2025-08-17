@@ -1,8 +1,8 @@
 import * as Sentry from '@sentry/browser';
 import { importSPKI, jwtVerify } from 'jose';
 
+import type { User } from '#shared/user.ts';
 import { getUrlsForAllLocales } from '~/src/domain.ts';
-import type { User } from '~~/shared/user.ts';
 
 export const parseUserJwt = async (token: string, locale: string): Promise<User | null> => {
     const allLocalesUrls = getUrlsForAllLocales(locale);

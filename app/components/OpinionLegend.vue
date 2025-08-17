@@ -24,8 +24,8 @@
 import { defineComponent } from 'vue';
 import type { PropType } from 'vue';
 
-import opinions from '~~/shared/opinions.ts';
-import type { Opinion } from '~~/shared/opinions.ts';
+import opinions from '#shared/opinions.ts';
+import type { Opinion } from '#shared/opinions.ts';
 
 export default defineComponent({
     props: {

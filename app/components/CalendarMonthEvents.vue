@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { iterateMonth } from '~~/shared/calendar/helpers.ts';
-import type { Event, Year } from '~~/shared/calendar/helpers.ts';
+import { iterateMonth } from '#shared/calendar/helpers.ts';
+import type { Event, Year } from '#shared/calendar/helpers.ts';
 
 interface TranslatedEvent extends Event {
     translatedName: string;

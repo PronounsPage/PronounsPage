@@ -2,9 +2,9 @@
 import { importSPKI, jwtVerify } from 'jose';
 import type { FetchOptions } from 'ofetch';
 
+import { socialProviders } from '#shared/socialProviders.ts';
+import type { User } from '#shared/user.ts';
 import { getUrlForLocale } from '~/src/domain.ts';
-import { socialProviders } from '~~/shared/socialProviders.ts';
-import type { User } from '~~/shared/user.ts';
 
 const { $setToken: setToken } = useNuxtApp();
 const runtimeConfig = useRuntimeConfig();

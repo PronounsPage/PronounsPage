@@ -1,10 +1,6 @@
 import { createCanvas, loadImage, registerFont } from 'canvas';
 import SQL from 'sql-template-strings';
 
-import { getLocale, loadConfig, loadNounsData, loadTranslator } from '~~/server/data.ts';
-import { registerLocaleFont } from '~~/server/localeFont.ts';
-import { buildNoun, parseNounRow } from '~~/server/nouns.ts';
-import type { NounRow } from '~~/server/nouns.ts';
 import {
     availableGenders,
     availableNumeri,
@@ -13,7 +9,11 @@ import {
     longIdentifierByGender,
     numeri,
     symbolsByNumeri,
-} from '~~/shared/nouns.ts';
+} from '#shared/nouns.ts';
+import { getLocale, loadConfig, loadNounsData, loadTranslator } from '~~/server/data.ts';
+import { registerLocaleFont } from '~~/server/localeFont.ts';
+import { buildNoun, parseNounRow } from '~~/server/nouns.ts';
+import type { NounRow } from '~~/server/nouns.ts';
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);

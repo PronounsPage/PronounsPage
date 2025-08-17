@@ -2,8 +2,8 @@ import type { EventAttributes } from 'ics';
 import nepali from 'nepali-calendar-js';
 import { v5 as uuid5 } from 'uuid';
 
-import { newDate, sha256 } from '~~/shared/helpers.ts';
-import type { Translator } from '~~/shared/translator.ts';
+import { newDate, sha256 } from '#shared/helpers.ts';
+import type { Translator } from '#shared/translator.ts';
 
 export class Day {
     year: number;

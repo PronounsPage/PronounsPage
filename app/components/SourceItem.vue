@@ -1,8 +1,8 @@
 <script setup lang="ts">
+import type { Source } from '#shared/classes.ts';
+import { changeSourceInjectionKey } from '#shared/injectionKeys.ts';
 import { loadPronounLibrary } from '~/src/data.ts';
 import { getUrlForLocale } from '~/src/domain.ts';
-import type { Source } from '~~/shared/classes.ts';
-import { changeSourceInjectionKey } from '~~/shared/injectionKeys.ts';
 
 defineProps<{
     source: Source;

@@ -5,8 +5,8 @@ import SQL from 'sql-template-strings';
 import dbConnection from './db.ts';
 import copyImage from './imageCopy.ts';
 
-import { newDate, random } from '~~/shared/helpers.ts';
-import { LinkAnalyser } from '~~/shared/links.ts';
+import { newDate, random } from '#shared/helpers.ts';
+import { LinkAnalyser } from '#shared/links.ts';
 
 const timer = (ms: number) => new Promise((res) => setTimeout(res, ms));
 

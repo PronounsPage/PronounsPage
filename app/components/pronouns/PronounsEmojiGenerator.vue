@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { isEmoji } from '~~/shared/helpers.ts';
+import { isEmoji } from '#shared/helpers.ts';
 
 const base = ref('');
 

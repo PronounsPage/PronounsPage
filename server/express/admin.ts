@@ -12,10 +12,10 @@ import { profilesSnapshot } from './profile.ts';
 import { loadCurrentUser } from './user.ts';
 import type { UserRow } from './user.ts';
 
+import { shuffle, handleErrorAsync } from '#shared/helpers.ts';
 import type { Config } from '~~/locale/config.ts';
 import type { StatRow } from '~~/server/admin.ts';
 import { getLocale, loadConfig, loadTranslator } from '~~/server/data.ts';
-import { shuffle, handleErrorAsync } from '~~/shared/helpers.ts';
 
 interface BanProposalRow {
     id: string;

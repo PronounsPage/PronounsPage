@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import iconsMetadata from '~~/shared/iconsMetadata.ts';
-import type { IconMetadata } from '~~/shared/iconsMetadata.ts';
+import iconsMetadata from '#shared/iconsMetadata.ts';
+import type { IconMetadata } from '#shared/iconsMetadata.ts';
 
 const props = withDefaults(defineProps<{
     styles?: IconMetadata['styles'];

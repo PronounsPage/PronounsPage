@@ -20,7 +20,7 @@ import { mapState } from 'pinia';
 
 import { useMainStore } from '../store/index.ts';
 
-import { makeId } from '~~/shared/helpers.ts';
+import { makeId } from '#shared/helpers.ts';
 
 const primary = '#C71585';
 const primaryDark = '#810e57';

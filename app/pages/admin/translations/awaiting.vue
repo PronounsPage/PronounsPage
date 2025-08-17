@@ -2,9 +2,9 @@
 import { useNuxtApp, useFetch } from 'nuxt/app';
 import Suml from 'suml';
 
+import { deepSet } from '#shared/helpers.ts';
 import useDialogue from '~/composables/useDialogue.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
-import { deepSet } from '~~/shared/helpers.ts';
 
 interface TranslationProposal {
     id: string;

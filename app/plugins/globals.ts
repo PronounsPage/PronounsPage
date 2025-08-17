@@ -3,8 +3,8 @@ import { defineNuxtPlugin, useCookie, useRouter } from 'nuxt/app';
 import type { Pinia } from 'pinia';
 import { decodeTime } from 'ulid';
 
+import { LoadScriptError } from '#shared/errors.ts';
 import { useMainStore } from '~/store/index.ts';
-import { LoadScriptError } from '~~/shared/errors.ts';
 
 declare global {
     interface Window {

@@ -1,15 +1,15 @@
 <script setup lang="ts">
 import { useNuxtApp } from 'nuxt/app';
 
+import buildLocaleList from '#shared/buildLocaleList.ts';
+import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
+import { formatFonts } from '#shared/fonts.ts';
+import { newDate } from '#shared/helpers.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 import { loadConfig } from '~/src/data.ts';
 import { useMainStore } from '~/store/index.ts';
 import type { Config } from '~~/locale/config.ts';
 import type { LocaleDescription } from '~~/locale/locales.ts';
-import buildLocaleList from '~~/shared/buildLocaleList.ts';
-import { longtimeCookieSetting } from '~~/shared/cookieSettings.ts';
-import { formatFonts } from '~~/shared/fonts.ts';
-import { newDate } from '~~/shared/helpers.ts';
 
 const { $translator: translator, $isGranted: isGranted } = useNuxtApp();
 useSimpleHead({

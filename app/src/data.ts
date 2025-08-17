@@ -1,14 +1,14 @@
+import { parsePronouns, parsePronounGroups } from '#shared/buildPronoun.ts';
+import { buildCalendar } from '#shared/calendar/calendar.ts';
+import { PronounExample, NounTemplate, PronounLibrary, Person } from '#shared/classes.ts';
+import { buildList } from '#shared/helpers.ts';
+import { Example } from '#shared/language/examples.ts';
+import type { VariantsFromBaseConverter } from '#shared/language/grammarTables.ts';
+import type { NounsData } from '#shared/nouns.ts';
 import { getLocaleForUrl, getUrlForLocale } from '~/src/domain.ts';
 import type { Config } from '~~/locale/config.ts';
 import type { PronounExamplesData } from '~~/locale/data.ts';
 import type { Translations } from '~~/locale/translations.ts';
-import { parsePronouns, parsePronounGroups } from '~~/shared/buildPronoun.ts';
-import { buildCalendar } from '~~/shared/calendar/calendar.ts';
-import { PronounExample, NounTemplate, PronounLibrary, Person } from '~~/shared/classes.ts';
-import { buildList } from '~~/shared/helpers.ts';
-import { Example } from '~~/shared/language/examples.ts';
-import type { VariantsFromBaseConverter } from '~~/shared/language/grammarTables.ts';
-import type { NounsData } from '~~/shared/nouns.ts';
 
 export const getLocale = () => {
     return getLocaleForUrl(useRequestURL()) ?? '_';

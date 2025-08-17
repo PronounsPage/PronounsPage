@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { useNuxtApp } from 'nuxt/app';
 
+import { shortForVariant } from '#shared/buildPronoun.ts';
 import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
-import { shortForVariant } from '~~/shared/buildPronoun.ts';
 
 definePageMeta({
     translatedPaths: (config) => {

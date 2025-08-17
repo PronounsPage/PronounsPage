@@ -7,8 +7,8 @@ import { ulid, decodeTime } from 'ulid';
 import dbConnection from './db.ts';
 import mailer from './mailer.ts';
 
+import { newDate } from '#shared/helpers.ts';
 import { loadTranslator } from '~~/server/data.ts';
-import { newDate } from '~~/shared/helpers.ts';
 
 const CAMPAIGNS = [
     {

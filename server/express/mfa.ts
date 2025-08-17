@@ -17,9 +17,9 @@ import {
 } from './user.ts';
 import type { UserRow } from './user.ts';
 
+import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
+import { handleErrorAsync } from '#shared/helpers.ts';
 import { getLocale, loadTranslator } from '~~/server/data.ts';
-import { longtimeCookieSetting } from '~~/shared/cookieSettings.ts';
-import { handleErrorAsync } from '~~/shared/helpers.ts';
 
 export type UserMfa<T> = T & {
     mfa: boolean;

@@ -2,7 +2,7 @@ import * as Sentry from '@sentry/vue';
 import { defineNuxtPlugin, useRouter } from 'nuxt/app';
 import type { RouteLocationNormalized } from 'vue-router';
 
-import { executeUnlessPrerendering } from '~~/shared/helpers.ts';
+import { executeUnlessPrerendering } from '#shared/helpers.ts';
 
 const USER_AT = /^\/@.+/;
 const USER_SUBPAGE = /^\/(u|card)\/.*/;

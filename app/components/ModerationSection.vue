@@ -1,5 +1,5 @@
 <script setup lang="ts" generic="T extends Entry">
-import type { Entry, Filter } from '~~/shared/classes.ts';
+import type { Entry, Filter } from '#shared/classes.ts';
 
 const props = defineProps<{
     kind: 'sources' | 'nouns' | 'terms' | 'inclusive';
