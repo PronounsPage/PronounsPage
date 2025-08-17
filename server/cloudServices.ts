@@ -9,12 +9,9 @@ export enum SupportedProviders {
 
 export interface S3Config extends S3ClientConfig {
     provider: SupportedProviders;
-    region?: string;
-    credentials?: {
-        accessKeyId: string;
-        secretAccessKey: string;
-    };
-    endpoint?: string;
+    /**
+     * url under which the stored items are publicly reachable
+     */
     publicAccess?: string;
 }
 
