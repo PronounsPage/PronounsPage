@@ -111,7 +111,7 @@ sources:
         thanks: 'Köszönjük a beküldést!'
         another: 'Küldjön be valami mást'
         moderation: 'A beküldött anyagokat a felvétel előtt felül kell vizsgálni.'
-        key: 'Kulcs'
+        key: 'Kulcsszó'
         keyInfo: 'Azonosító a források nyelvi változatok közötti összekapcsolásához és a szótárhoz való hivatkozáshoz'
         keyInfoConvention: 'Ideálisan: a kifejezés legegyszerűbb formája angolul, kisbetűvel.'
         images: 'Képek'
