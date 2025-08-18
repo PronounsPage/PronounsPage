@@ -1,16 +1,16 @@
 import type { H3Event } from 'h3';
 
-import type { Config } from '~/locale/config.ts';
-import type { PronounData, PronounExamplesData } from '~/locale/data.ts';
-import { loadSuml, loadTsv } from '~/server/loader.ts';
-import { parsePronounGroups, parsePronouns } from '~/src/buildPronoun.ts';
-import { buildCalendar } from '~/src/calendar/calendar.ts';
-import type { Calendar } from '~/src/calendar/helpers.ts';
-import { PronounLibrary } from '~/src/classes.ts';
-import type { Pronoun, PronounGroup } from '~/src/classes.ts';
-import { getLocaleForUrl, getUrlForLocale } from '~/src/domain.ts';
-import type { NounsData } from '~/src/nouns.ts';
-import { Translator } from '~/src/translator.ts';
+import { parsePronounGroups, parsePronouns } from '#shared/buildPronoun.ts';
+import { buildCalendar } from '#shared/calendar/calendar.ts';
+import type { Calendar } from '#shared/calendar/helpers.ts';
+import { PronounLibrary } from '#shared/classes.ts';
+import type { Pronoun, PronounGroup } from '#shared/classes.ts';
+import type { NounsData } from '#shared/nouns.ts';
+import { Translator } from '#shared/translator.ts';
+import type { Config } from '~~/locale/config.ts';
+import type { PronounData, PronounExamplesData } from '~~/locale/data.ts';
+import { loadSuml, loadTsv } from '~~/server/loader.ts';
+import { getLocaleForUrl, getUrlForLocale } from '~~/server/src/domain.ts';
 
 const setDefault = async <K, V>(map: Map<K, V>, key: K, supplier: () => Promise<V>): Promise<V> => {
     const value = map.get(key);

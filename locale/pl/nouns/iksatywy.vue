@@ -4,14 +4,18 @@ import { useNuxtApp } from 'nuxt/app';
 import NounsNav from './NounsNav.vue';
 import templates from './iksatywy.tsv';
 
+import { Noun, SourceLibrary } from '#shared/classes.ts';
+import type { Source } from '#shared/classes.ts';
+import { removeSuffix } from '#shared/helpers.ts';
+import { neutralGenderNameInjectionKey } from '#shared/injectionKeys.ts';
+import { availableGenders, genders, numeri, symbolsByNumeri } from '#shared/nouns.ts';
+import type { NounWords, NounDeclension } from '#shared/nouns.ts';
 import useConfig from '~/composables/useConfig.ts';
-import type { NounTemplatesData } from '~/locale/data.ts';
-import { Noun, SourceLibrary } from '~/src/classes.ts';
-import type { Source } from '~/src/classes.ts';
-import { removeSuffix } from '~/src/helpers.ts';
-import { neutralGenderNameInjectionKey } from '~/src/injectionKeys.ts';
-import { availableGenders, genders, numeri, symbolsByNumeri } from '~/src/nouns.ts';
-import type { NounWords, NounDeclension } from '~/src/nouns.ts';
+import type { NounTemplatesData } from '~~/locale/data.ts';
+
+definePageMeta({
+    translatedPaths: (config) => translatedPathForSingleLocale(config, 'pl', 'iksatywy'),
+});
 
 const xDeclension: NounDeclension = {
     singular: {
@@ -349,7 +353,7 @@ onMounted(async () => {
 </template>
 
 <style lang="scss" scoped>
-    @import "assets/variables";
+    @import "../../../app/assets/variables";
 
     figure {
         width: 100%;

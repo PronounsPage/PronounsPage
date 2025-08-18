@@ -9,13 +9,17 @@ import sha1 from 'sha1';
 
 import { s3, awsConfig, s3BucketParams } from '../cloudServices.ts';
 
-import type { PronunciationVoiceConfig,
-    AwsPollyPronunciationVoiceConfig,
-    NarakeetPronunciationVoiceConfig } from '~/locale/config.ts';
-import { getLocale, loadConfig } from '~/server/data.ts';
-import { convertPronunciationStringToSsml,
+import {
+    convertPronunciationStringToSsml,
     convertPronunciationStringToNarakeetFormat,
-    handleErrorAsync } from '~/src/helpers.ts';
+    handleErrorAsync,
+} from '#shared/helpers.ts';
+import type {
+    PronunciationVoiceConfig,
+    AwsPollyPronunciationVoiceConfig,
+    NarakeetPronunciationVoiceConfig,
+} from '~~/locale/config.ts';
+import { getLocale, loadConfig } from '~~/server/data.ts';
 
 const router = Router();
 

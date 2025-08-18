@@ -4,12 +4,11 @@ import './setup.ts';
 import SQL from 'sql-template-strings';
 import { ulid, decodeTime } from 'ulid';
 
-import { newDate } from '../src/helpers.ts';
-
 import dbConnection from './db.ts';
 import mailer from './mailer.ts';
 
-import { loadTranslator } from '~/server/data.ts';
+import { newDate } from '#shared/helpers.ts';
+import { loadTranslator } from '~~/server/data.ts';
 
 const CAMPAIGNS = [
     {

@@ -45,7 +45,7 @@ check:
         - end_section
 
         - start_section "Type checking"
-        - pnpm nuxi typecheck || record_failure
+        - pnpm nuxt typecheck || record_failure
         - end_section
 
         - start_section "Unit Tests"
@@ -112,7 +112,6 @@ build:
     artifacts:
         access: developer
         paths:
-            - '.nuxt/tsconfig.json'
             - '.output'
             - 'locale'
             - 'migrations'
@@ -121,7 +120,7 @@ build:
             - 'public/logo/logo-primary.svg'
             - 'public/bg.png'
             - 'server'
-            - 'src'
+            - 'shared'
             - '.npmrc'
             - '.nvmrc'
             - 'LICENSE.md'
@@ -129,7 +128,6 @@ build:
             - 'package.json'
             - 'pnpm-lock.yaml'
             - 'run-wrapper.sh'
-            - 'tsconfig.json'
         exclude:
             - 'locale/*/docs/*'
             - 'locale/*/img/*'

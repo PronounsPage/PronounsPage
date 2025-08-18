@@ -9,8 +9,8 @@ import * as Sentry from '@sentry/node';
 import Mastodon from 'mastodon';
 import Twitter from 'twitter';
 
-import buildLocaleList from '../src/buildLocaleList.ts';
-import { newDate } from '../src/helpers.ts';
+import buildLocaleList from '#shared/buildLocaleList.ts';
+import { newDate } from '#shared/helpers.ts';
 
 const __dirname = new URL('.', import.meta.url).pathname;
 

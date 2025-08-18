@@ -1,8 +1,8 @@
 /* eslint-disable camelcase */
 import SQL from 'sql-template-strings';
 
-import type { Database } from '~/server/db.ts';
-import type { User } from '~/src/user.ts';
+import type { User } from '#shared/user.ts';
+import type { Database } from '~~/server/db.ts';
 
 interface NameRow {
     id: string;

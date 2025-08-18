@@ -1,4 +1,4 @@
-import type { ConfigWithEnabled } from '~/locale/config.ts';
+import type { ConfigWithEnabled } from '~~/locale/config.ts';
 
 export const configWithPronouns: ConfigWithEnabled<'pronouns'> = {
     locale: 'en',

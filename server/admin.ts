@@ -1,12 +1,11 @@
 import SQL from 'sql-template-strings';
 import { decodeTime } from 'ulid';
 
-import type { Config } from '~/locale/config.ts';
-import type { LocaleDescription } from '~/locale/locales.ts';
-import type { Database } from '~/server/db.ts';
-import type { LocaleStatsData, OverallStatsData } from '~/src/stats.ts';
-
-export type LocalDescriptionWithConfig = Omit<LocaleDescription, 'matches' | 'fullName'> & { config: Config };
+import { isGrantedForUser } from '#shared/helpers.ts';
+import type { PermissionArea } from '#shared/helpers.ts';
+import type { User } from '#shared/user.ts';
+import type { LocaleStatsData, OverallStatsData } from '~~/server/buildStats.ts';
+import type { Database } from '~~/server/db.ts';
 
 export interface StatRow {
     id: string;
@@ -50,4 +49,10 @@ export const fetchStats = async (db: Database): Promise<Stats | null> => {
         overall: overall!,
         locales,
     };
+};
+
+type AdminUser = Pick<User, 'username' | 'email' | 'roles' | 'adminNotifications'>;
+export const findAdmins = async (db: Database, locale: string, area: PermissionArea): Promise<AdminUser[]> => {
+    const admins = await db.all<AdminUser>('SELECT username, email, roles, adminNotifications FROM users WHERE (roles != \'\' AND roles != \'*-external\')');
+    return admins.filter((admin) => isGrantedForUser(admin, locale, area));
 };

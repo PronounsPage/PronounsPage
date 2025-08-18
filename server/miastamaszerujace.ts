@@ -6,12 +6,11 @@ import * as Sentry from '@sentry/node';
 import { createEvents } from 'ics';
 import { JSDOM } from 'jsdom';
 
-import { Day } from '../src/calendar/helpers.ts';
-import type { MiastamaszerujaceEvent } from '../src/calendar/helpers.ts';
-
 import mailer from './mailer.ts';
 
-import { loadTranslator } from '~/server/data.ts';
+import { Day } from '#shared/calendar/helpers.ts';
+import type { MiastamaszerujaceEvent } from '#shared/calendar/helpers.ts';
+import { loadTranslator } from '~~/server/data.ts';
 
 const __dirname = new URL('.', import.meta.url).pathname;
 

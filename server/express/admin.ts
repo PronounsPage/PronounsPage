@@ -3,7 +3,6 @@ import { getH3Event } from 'h3-express';
 import SQL from 'sql-template-strings';
 import { encodeTime, decodeTime, ulid } from 'ulid';
 
-import { shuffle, handleErrorAsync } from '../../src/helpers.ts';
 import { auditLog, fetchAuditLog } from '../audit.ts';
 import { archiveBan, liftBan } from '../ban.ts';
 import type { Database } from '../db.ts';
@@ -13,9 +12,10 @@ import { profilesSnapshot } from './profile.ts';
 import { loadCurrentUser } from './user.ts';
 import type { UserRow } from './user.ts';
 
-import type { Config } from '~/locale/config.ts';
-import type { StatRow } from '~/server/admin.ts';
-import { getLocale, loadConfig, loadTranslator } from '~/server/data.ts';
+import { shuffle, handleErrorAsync } from '#shared/helpers.ts';
+import type { Config } from '~~/locale/config.ts';
+import type { StatRow } from '~~/server/admin.ts';
+import { getLocale, loadConfig, loadTranslator } from '~~/server/data.ts';
 
 interface BanProposalRow {
     id: string;

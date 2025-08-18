@@ -1,8 +1,8 @@
 import SQL from 'sql-template-strings';
 
-import type { AuthenticatorRow } from '~/server/express/user.ts';
-import { filterObjectKeys } from '~/src/helpers.ts';
-import type { Authenticator } from '~/src/user.ts';
+import { filterObjectKeys } from '#shared/helpers.ts';
+import type { Authenticator } from '#shared/user.ts';
+import type { AuthenticatorRow } from '~~/server/express/user.ts';
 
 export default defineEventHandler(async (event) => {
     const { isGranted } = await useAuthentication(event);

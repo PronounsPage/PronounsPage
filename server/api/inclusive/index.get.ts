@@ -1,5 +1,5 @@
-import { getLocale, loadConfig } from '~/server/data.ts';
-import { getInclusiveEntries } from '~/server/inclusive.ts';
+import { getLocale, loadConfig } from '~~/server/data.ts';
+import { getInclusiveEntries } from '~~/server/inclusive.ts';
 
 export default defineEventHandler(async (event) => {
     const locale = getLocale(event);

@@ -6,9 +6,18 @@ import MiniSearch from 'minisearch';
 import type { MatchInfo, SearchResult, AsPlainObject, Options } from 'minisearch';
 import type { RuntimeConfig } from 'nuxt/schema';
 
-import type { Config } from '~/locale/config.ts';
-import localeDescriptions from '~/locale/locales.ts';
-import { getPosts } from '~/server/blog.ts';
+import { shortForVariant } from '#shared/buildPronoun.ts';
+import { Day } from '#shared/calendar/helpers.ts';
+import forbidden from '#shared/forbidden.ts';
+import { clearLinkedText, buildImageUrl } from '#shared/helpers.ts';
+import { resolveFirstDeclension } from '#shared/nouns.ts';
+import type { Numerus } from '#shared/nouns.ts';
+import parseMarkdown from '#shared/parseMarkdown.ts';
+import { normaliseQuery, validateQuery } from '#shared/search.ts';
+import type { SearchDocument } from '#shared/search.ts';
+import type { Config } from '~~/locale/config.ts';
+import localeDescriptions from '~~/locale/locales.ts';
+import { getPosts } from '~~/server/blog.ts';
 import {
     getLocale,
     loadCalendar,
@@ -16,22 +25,13 @@ import {
     loadNounsData,
     loadPronounLibrary,
     loadTranslator,
-} from '~/server/data.ts';
-import { getInclusiveEntries } from '~/server/inclusive.ts';
-import { buildNoun, getNounEntries } from '~/server/nouns.ts';
-import { rootDir } from '~/server/paths.ts';
-import { getSourcesEntries } from '~/server/sources.ts';
-import { getTermsEntries } from '~/server/terms.ts';
-import { shortForVariant } from '~/src/buildPronoun.ts';
-import { Day } from '~/src/calendar/helpers.ts';
-import { getUrlForLocale } from '~/src/domain.ts';
-import forbidden from '~/src/forbidden.ts';
-import { clearLinkedText, buildImageUrl } from '~/src/helpers.ts';
-import { resolveFirstDeclension } from '~/src/nouns.ts';
-import type { Numerus } from '~/src/nouns.ts';
-import parseMarkdown from '~/src/parseMarkdown.ts';
-import { normaliseQuery, validateQuery } from '~/src/search.ts';
-import type { SearchDocument } from '~/src/search.ts';
+} from '~~/server/data.ts';
+import { getInclusiveEntries } from '~~/server/inclusive.ts';
+import { buildNoun, getNounEntries } from '~~/server/nouns.ts';
+import { rootDir } from '~~/server/paths.ts';
+import { getSourcesEntries } from '~~/server/sources.ts';
+import { getUrlForLocale } from '~~/server/src/domain.ts';
+import { getTermsEntries } from '~~/server/terms.ts';
 
 interface SearchKind {
     kind: SearchDocument['kind'];

@@ -1,5 +1,5 @@
-import { fetchStats } from '~/server/admin.ts';
-import { getLocale } from '~/server/data.ts';
+import { fetchStats } from '~~/server/admin.ts';
+import { getLocale } from '~~/server/data.ts';
 
 interface PublicStats {
     calculatedAt: number;

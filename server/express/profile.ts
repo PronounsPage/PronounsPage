@@ -11,30 +11,6 @@ import type { ParsedQs } from 'qs';
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
-import allLocales from '../../locale/locales.ts';
-import type { LocaleDescription } from '../../locale/locales.ts';
-import { birthdateRange, formatDate, parseDate } from '../../src/birthdate.ts';
-import {
-    handleErrorAsync,
-    now,
-    isValidLink,
-    newDate,
-    sha256,
-} from '../../src/helpers.ts';
-import { normaliseUrl } from '../../src/links.ts';
-import type { Opinion } from '../../src/opinions.ts';
-import { ProfileVisibility, applyProfileVisibilityRules } from '../../src/profile.ts';
-import type {
-    LinkMetadata,
-    OpinionFormValue,
-    Profile,
-    ProfileV1,
-    RelatedPerson,
-    SaveProfilePayload,
-    ValueOpinion,
-} from '../../src/profile.ts';
-import { socialProviders } from '../../src/socialProviders.ts';
-import { colours, styles } from '../../src/styling.ts';
 import { auditLog } from '../audit.ts';
 import avatar from '../avatar.ts';
 import { s3, s3BucketParams } from '../cloudServices.ts';
@@ -45,9 +21,33 @@ import { downgradeToV1, upgradeToV2 } from '../profileV2.ts';
 
 import type { AuthenticatorRow, UserRow } from './user.ts';
 
-import type { Config } from '~/locale/config.ts';
-import { getLocale, loadConfig } from '~/server/data.ts';
-import type { User } from '~/src/user.ts';
+import { birthdateRange, formatDate, parseDate } from '#shared/birthdate.ts';
+import {
+    handleErrorAsync,
+    now,
+    isValidLink,
+    newDate,
+    sha256,
+} from '#shared/helpers.ts';
+import { normaliseUrl } from '#shared/links.ts';
+import type { Opinion } from '#shared/opinions.ts';
+import { ProfileVisibility, applyProfileVisibilityRules } from '#shared/profile.ts';
+import type {
+    LinkMetadata,
+    OpinionFormValue,
+    Profile,
+    ProfileV1,
+    RelatedPerson,
+    SaveProfilePayload,
+    ValueOpinion,
+} from '#shared/profile.ts';
+import { socialProviders } from '#shared/socialProviders.ts';
+import { colours, styles } from '#shared/styling.ts';
+import type { User } from '#shared/user.ts';
+import type { Config } from '~~/locale/config.ts';
+import allLocales from '~~/locale/locales.ts';
+import type { LocaleDescription } from '~~/locale/locales.ts';
+import { getLocale, loadConfig } from '~~/server/data.ts';
 
 interface LinkRow {
     url: string | null;

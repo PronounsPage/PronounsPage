@@ -9,10 +9,10 @@ import type { Config } from '../locale/config.ts';
 
 import dbConnection from './db.ts';
 
-import localeDescriptions from '~/locale/locales.ts';
-import { loadConfig } from '~/server/data.ts';
-import { buildCalendar } from '~/src/calendar/calendar.ts';
-import { getLocaleUrls } from '~/src/domain.ts';
+import { buildCalendar } from '#shared/calendar/calendar.ts';
+import { getLocaleUrls } from '#shared/domain.ts';
+import localeDescriptions from '~~/locale/locales.ts';
+import { loadConfig } from '~~/server/data.ts';
 
 const __dirname = new URL('.', import.meta.url).pathname;
 

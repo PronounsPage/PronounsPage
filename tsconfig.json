@@ -1,12 +1,17 @@
 {
-    "extends": "./.nuxt/tsconfig.json",
-    "exclude": [
-        "new",
-        "logs",
-        "census"
-    ],
-    "ts-node": {
-        // skip type checking as it causes some problems with CommonJS dependencies; type checking happens separately
-        "transpileOnly": true
-    }
+    "files": [],
+    "references": [
+        {
+            "path": "./.nuxt/tsconfig.app.json"
+        },
+        {
+            "path": "./.nuxt/tsconfig.server.json"
+        },
+        {
+            "path": "./.nuxt/tsconfig.shared.json"
+        },
+        {
+            "path": "./.nuxt/tsconfig.node.json"
+        }
+    ]
 }

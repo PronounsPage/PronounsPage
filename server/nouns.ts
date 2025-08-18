@@ -1,17 +1,17 @@
 /* eslint-disable camelcase */
 import SQL from 'sql-template-strings';
 
-import type { Config } from '~/locale/config.ts';
-import type { Database } from '~/server/db.ts';
-import type { UserRow } from '~/server/express/user.ts';
-import type { SourceRow } from '~/server/sources.ts';
-import type { IsGrantedFn } from '~/server/utils/useAuthentication.ts';
-import { loadWords, Noun } from '~/src/classes.ts';
-import type { NounRaw } from '~/src/classes.ts';
-import { clearKey } from '~/src/helpers.ts';
-import { addWordsFromClassInstance } from '~/src/nouns.ts';
-import type { NounsData } from '~/src/nouns.ts';
-import type { User } from '~/src/user.ts';
+import { loadWords, Noun } from '#shared/classes.ts';
+import type { NounRaw } from '#shared/classes.ts';
+import { clearKey } from '#shared/helpers.ts';
+import { addWordsFromClassInstance } from '#shared/nouns.ts';
+import type { NounsData } from '#shared/nouns.ts';
+import type { User } from '#shared/user.ts';
+import type { Config } from '~~/locale/config.ts';
+import type { Database } from '~~/server/db.ts';
+import type { UserRow } from '~~/server/express/user.ts';
+import type { SourceRow } from '~~/server/sources.ts';
+import type { IsGrantedFn } from '~~/server/utils/useAuthentication.ts';
 
 export interface NounRow {
     id: string;

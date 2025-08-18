@@ -1,10 +1,10 @@
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
-import { getPostReactions } from '~/server/blog.ts';
-import { getLocale, loadConfig } from '~/server/data.ts';
-import useAuthentication from '~/server/utils/useAuthentication.ts';
-import { reactionOptions } from '~/src/blog/reactions.ts';
+import { reactionOptions } from '#shared/blog/reactions.ts';
+import { getPostReactions } from '~~/server/blog.ts';
+import { getLocale, loadConfig } from '~~/server/data.ts';
+import useAuthentication from '~~/server/utils/useAuthentication.ts';
 
 export default defineEventHandler(async (event) => {
     const config = await loadConfig(getLocale(event));

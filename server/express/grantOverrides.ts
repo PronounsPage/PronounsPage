@@ -6,10 +6,10 @@ import assert from 'assert';
 
 import { Router } from 'express';
 
-import { handleErrorAsync } from '../../src/helpers.ts';
 import type { Database } from '../db.ts';
 
-import { getUrlForLocale } from '~/src/domain.ts';
+import { handleErrorAsync } from '#shared/helpers.ts';
+import { getUrlForLocale } from '~~/server/src/domain.ts';
 
 const normalizeDomainName = (domain: string): string => {
     const url = new URL(`https://${domain.replace(/^https?:\/\//, '')}`);
