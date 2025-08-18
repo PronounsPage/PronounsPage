@@ -164,7 +164,7 @@ export function listMissingTranslations(
         }
 
         if (!config.nouns.conventions?.enabled &&
-            keyMatches('nouns.conventions.', 'nouns.submit.regular', 'nouns.submit.irregular')) {
+            keyMatches('nouns.conventions.', 'nouns.submit.regular.', 'nouns.submit.irregular.')) {
             return false;
         }
 
