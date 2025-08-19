@@ -145,15 +145,15 @@ const loadAdsForProvider = {
             undefined,
             'head',
         );
-    //},
-    //pushup: async (): Promise<void> => {
+        // },
+        // pushup: async (): Promise<void> => {
         await loadScript(
             'adpushup',
             'https://cdn.adpushup.com/47589/adpushup.js',
             undefined,
             'head',
         );
-        window.adpushup = window.adpushup || {que:[]};
+        window.adpushup = window.adpushup || { que: [] };
     },
 };
 
