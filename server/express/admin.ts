@@ -419,15 +419,15 @@ router.post('/admin/set-notification-frequency', handleErrorAsync(async (req, re
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
-    if (![0, 1, 7].includes(req.body.frequency)) {
+    const frequency = Number.parseInt(req.body.frequency, 10);
+
+    if (![0, 1, 7].includes(frequency)) {
         return res.status(400).json({ error: 'Bad request' });
     }
 
-    await req.db.get(SQL`UPDATE users SET adminNotifications = ${req.body.frequency} WHERE id = ${req.user!.id}`);
+    await req.db.get(SQL`UPDATE users SET adminNotifications = ${frequency} WHERE id = ${req.user!.id}`);
 
-    await auditLog(req, 'team/changed_notification_frequency', {
-        frequency: req.body.frequency,
-    });
+    await auditLog(req, 'team/changed_notification_frequency', { frequency });
 
     return await loadCurrentUser(req, res);
 }));

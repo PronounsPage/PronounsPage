@@ -47,7 +47,7 @@ const adminNotifications = ref(store.user ? store.user.adminNotifications ?? 7 :
 watch(adminNotifications, async () => {
     const res = await $fetch('/api/admin/set-notification-frequency', {
         method: 'POST',
-        body: { frequency: adminNotifications.value },
+        body: { frequency: parseInt(adminNotifications.value, 10) },
     });
     await store.setToken(res.token);
 });
