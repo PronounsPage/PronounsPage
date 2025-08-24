@@ -74,6 +74,9 @@ jspm_packages/
 # TypeScript v1 declaration files
 typings/
 
+# TypeScript buildinfo
+tsconfig.tsbuildinfo
+
 # Optional npm cache directory
 .npm
 
