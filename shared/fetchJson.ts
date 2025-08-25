@@ -1,32 +1,26 @@
 const cache = new Map<string, any>();
 const inflight = new Map<string, Promise<any>>();
 
-const getLocaleUrl = (locale: string) => {
-    // TODO import
-    return 'http://pl.localhost:3000';
-}
-
-const doFetchJsonCached = async (locale: string, filename: string) => {
-    const k = `${locale}:${filename}`;
-    if (cache.has(k)) { return cache.get(k); }
-    if (inflight.has(k)) { return inflight.get(k)!; }
+const doFetchJsonCached = async (filename: string) => {
+    if (cache.has(filename)) { return cache.get(filename); }
+    if (inflight.has(filename)) { return inflight.get(filename)!; }
 
     const p = (async () => {
-        const data = await $fetch(`${getLocaleUrl(locale)}/api/docs/${filename}`);
-        cache.set(k, data);
-        inflight.delete(k);
+        const data = await $fetch(`/api/docs/${filename}`);
+        cache.set(filename, data);
+        inflight.delete(filename);
         return data;
-    })().catch(err => {
-        inflight.delete(k);
+    })().catch((err) => {
+        inflight.delete(filename);
         throw err;
     });
 
-    inflight.set(k, p);
+    inflight.set(filename, p);
     return p;
-}
+};
 
-export const fetchJson = async (locale: string, filename: string, key: string) => {
-    let c = await doFetchJsonCached(locale, filename);
+export const fetchJson = async (filename: string, key: string) => {
+    let c = await doFetchJsonCached(filename);
 
     // terrible conventions, i know… i'm so tired…
     let explicitSign = false;
