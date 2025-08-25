@@ -1,11 +1,33 @@
+const cache = new Map<string, any>();
+const inflight = new Map<string, Promise<any>>();
+
+const getLocaleUrl = (locale: string) => {
+    // TODO import
+    return 'http://pl.localhost:3000';
+}
+
+const doFetchJsonCached = async (locale: string, filename: string) => {
+    const k = `${locale}:${filename}`;
+    if (cache.has(k)) { return cache.get(k); }
+    if (inflight.has(k)) { return inflight.get(k)!; }
+
+    const p = (async () => {
+        const data = await $fetch(`${getLocaleUrl(locale)}/api/docs/${filename}`);
+        cache.set(k, data);
+        inflight.delete(k);
+        return data;
+    })().catch(err => {
+        inflight.delete(k);
+        throw err;
+    });
+
+    inflight.set(k, p);
+    return p;
+}
+
 export const fetchJson = async (locale: string, filename: string, key: string) => {
-    // due to limitations of dynamic imports, the path must be exactly two levels deep
-    // https://github.com/rollup/plugins/tree/master/packages/dynamic-import-vars#limitations
-    const match = filename.match(/([^/]+)\/([^/]+)\/([^/]+)\.json/);
-    if (!match) {
-        throw new Error(`unknown json ${filename}`);
-    }
-    let c = (await import(`~~/locale/${locale}/docs/${match[1]}/${match[2]}/${match[3]}.json`)).default;
+    let c = await doFetchJsonCached(locale, filename);
+
     // terrible conventions, i know… i'm so tired…
     let explicitSign = false;
     let absolute = false;
