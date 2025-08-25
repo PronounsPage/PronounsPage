@@ -3,6 +3,7 @@ import { DateTime } from 'luxon';
 import type { DurationInput } from 'luxon';
 import { useNuxtApp } from 'nuxt/app';
 
+import { PermissionAreas } from '#shared/helpers.ts';
 import { min, max, MONTHS, PERIODS } from '#shared/timesheets.ts';
 import type { TimesheetData } from '#shared/timesheets.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
@@ -102,7 +103,7 @@ const isInRange = (year: number, month: number): boolean => {
 
 <template>
     <Page wide>
-        <NotFound v-if="!$isGranted('panel')" />
+        <NotFound v-if="!$isGranted(PermissionAreas.Panel)" />
         <div v-else>
             <p class="d-flex justify-content-between">
                 <nuxt-link to="/admin">

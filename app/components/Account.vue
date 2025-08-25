@@ -6,7 +6,7 @@ import useConfig from '../composables/useConfig.ts';
 import useDialogue from '../composables/useDialogue.ts';
 
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
-import { newDate, gravatar } from '#shared/helpers.ts';
+import { newDate, gravatar, PermissionAreas } from '#shared/helpers.ts';
 import type { Profile } from '#shared/profile.ts';
 import { socialProviders } from '#shared/socialProviders.ts';
 import { usernameRegex } from '#shared/username.ts';
@@ -302,7 +302,13 @@ const addBrackets = (str: string): string => {
                 <div class="card mb-3">
                     <div class="card-body row">
                         <div class="col-12 col-md-3 text-center">
-                            <p v-if="$isGranted('panel') || $isGranted('users') || $isGranted('community')">
+                            <p
+                                v-if="$multiIsGranted([
+                                    PermissionAreas.Panel,
+                                    PermissionAreas.Users,
+                                    PermissionAreas.Community,
+                                ])"
+                            >
                                 <nuxt-link to="/admin" class="badge bg-primary text-white">
                                     <Icon v="collective-logo.svg" class="inverted" />
                                     <T>contact.team.member</T>

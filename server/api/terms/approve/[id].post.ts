@@ -1,3 +1,4 @@
+import { PermissionAreas } from '#shared/helpers.ts';
 import { auditLog } from '~~/server/audit.ts';
 import { getLocale, loadConfig } from '~~/server/data.ts';
 import { approveTermEntry } from '~~/server/terms.ts';
@@ -7,7 +8,7 @@ export default defineEventHandler(async (event) => {
     checkIsConfigEnabledOr404(await loadConfig(locale), 'terminology');
 
     const { user, isGranted } = await useAuthentication(event);
-    if (!isGranted('terms')) {
+    if (!isGranted(PermissionAreas.Terms)) {
         throw createError({
             status: 401,
             statusMessage: 'Unauthorised',

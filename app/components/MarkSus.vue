@@ -1,10 +1,10 @@
 <template>
     <span>
         <!-- eslint-disable-next-line -->
-        <span v-show="!$isGranted('users') && !$isGranted('community') || !hasSus" ref="original">
+        <span v-show="!$multiIsGranted(['users', 'community']) || !hasSus" ref="original">
             <slot ref="original"></slot>
         </span>
-        <span v-show="($isGranted('users') || $isGranted('community')) && hasSus" ref="marked"></span>
+        <span v-show="$multiIsGranted(['users', 'community']) && hasSus" ref="marked"></span>
     </span>
 </template>
 
@@ -18,7 +18,7 @@ export default {
         };
     },
     async mounted() {
-        if (!this.$isGranted('users') && !this.$isGranted('community')) {
+        if (!$multiIsGranted(['users', 'community'])) {
             return;
         }
         this.moderation = await $fetch('/api/admin/moderation');

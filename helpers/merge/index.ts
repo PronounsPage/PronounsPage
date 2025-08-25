@@ -33,7 +33,11 @@ yargs(hideBin(process.argv))
                 .usage('$0 merge -l <locale> -f <pending_file>');
         },
         async (args) => {
-            if (!Locales.map((l) => l.code).includes(String(args.l).toLowerCase() as string)) {
+            if (
+                !Locales
+                    .map((l) => l.code)
+                    .includes(String(args.l).toLowerCase() as typeof Locales[number]['code'])
+            ) {
                 throw new RangeError('Locale Code does not exist, please check your spelling');
             }
             await mergeTranslationProposals(String(args.l).toLowerCase(), args.f as string);

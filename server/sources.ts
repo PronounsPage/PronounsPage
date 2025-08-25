@@ -2,7 +2,7 @@
 import SQL from 'sql-template-strings';
 
 import type { SourceType } from '#shared/classes.ts';
-import { clearKey } from '#shared/helpers.ts';
+import { clearKey, PermissionAreas } from '#shared/helpers.ts';
 import type { Database } from '~~/server/db.ts';
 
 export interface SourceRow {
@@ -43,7 +43,7 @@ export const linkOtherVersions = async (
         LEFT JOIN users u ON s.submitter_id = u.id
         WHERE s.locale != ${locale}
         AND s.deleted = 0
-        AND s.approved >= ${isGranted('sources') ? 0 : 1}
+        AND s.approved >= ${isGranted(PermissionAreas.Sources) ? 0 : 1}
         AND (`;
     for (const key of keys) {
         sql = sql.append(SQL`s.key = ${key} OR s.key LIKE ${`${key}/%`} OR `);
@@ -78,7 +78,7 @@ export const getSourcesEntries = defineCachedFunction(async (
         LEFT JOIN users u ON s.submitter_id = u.id
         WHERE s.locale = ${locale}
         AND s.deleted = 0
-        AND s.approved >= ${isGranted('sources') ? 0 : 1}
+        AND s.approved >= ${isGranted(PermissionAreas.Sources) ? 0 : 1}
     `;
     if (pronounsFilter) {
         sql.append(SQL`AND s.pronouns LIKE ${`%${pronounsFilter}%`}`);
@@ -89,7 +89,7 @@ export const getSourcesEntries = defineCachedFunction(async (
     getKey: (db, isGranted, locale, pronounsFilter) => {
         return pronounsFilter ? `${locale}:pronouns:${pronounsFilter}` : `${locale}:default`;
     },
-    shouldBypassCache: (db, isGranted) => isGranted('sources'),
+    shouldBypassCache: (db, isGranted) => isGranted(PermissionAreas.Sources),
     maxAge: 24 * 60 * 60,
 });
 

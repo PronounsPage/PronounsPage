@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Source } from '#shared/classes.ts';
+import { PermissionAreas } from '#shared/helpers.ts';
 import { changeSourceInjectionKey } from '#shared/injectionKeys.ts';
 import { loadPronounLibrary } from '~/src/data.ts';
 import { getUrlForLocale } from '~/src/domain.ts';
@@ -31,7 +32,7 @@ const addMarks = (t: string) => {
             </template>, {{ source.year }}<template v-if="source.comment">
                 ; <Spelling :text="source.comment" />
             </template>
-            <ul v-if="changeSource !== undefined && !$isGranted('sources')" class="list-inline float-end">
+            <ul v-if="changeSource !== undefined && !$isGranted(PermissionAreas.Sources)" class="list-inline float-end">
                 <li class="list-inline-item">
                     <button type="button" class="btn btn-outline-secondary btn-sm btn-concise" @click="changeSource.edit(source)">
                         <Icon v="pen" />
@@ -42,7 +43,7 @@ const addMarks = (t: string) => {
                 </li>
             </ul>
         </h3>
-        <ul v-if="changeSource !== undefined && $isGranted('sources')" class="list-inline">
+        <ul v-if="changeSource !== undefined && $isGranted(PermissionAreas.Sources)" class="list-inline">
             <li v-if="!source.approved" class="list-inline-item">
                 <span class="badge bg-danger">
                     <Icon v="map-marker-question" />

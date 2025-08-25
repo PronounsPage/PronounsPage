@@ -3,7 +3,7 @@ import { useFetch } from 'nuxt/app';
 
 import { getContactLinks, getSocialLinks } from '#shared/contact.ts';
 import { sessionCookieSetting } from '#shared/cookieSettings.ts';
-import { groupBy } from '#shared/helpers.ts';
+import { groupBy, PermissionAreas } from '#shared/helpers.ts';
 import useConfig from '~/composables/useConfig.ts';
 import useDialogue from '~/composables/useDialogue.ts';
 import { useMainStore } from '~/store/index.ts';
@@ -58,7 +58,9 @@ const translationMode = async () => {
                             <li v-for="link in groupLinks" :key="link.url" class="mb-2">
                                 <a :href="link.url" target="_blank" rel="me">
                                     <Icon :v="link.icon" :set="link.iconSet || 'l'" />
-                                    <span v-for="lang in link.lang || []" class="badge bg-light text-dark border">{{ lang }}</span>
+                                    <span v-for="lang in link.lang || []" class="badge bg-light text-dark border">
+                                        {{ lang }}
+                                    </span>
                                     {{ link.headline }}
                                 </a>
                             </li>
@@ -93,14 +95,14 @@ const translationMode = async () => {
                                 <T>contact.contribute.design.header</T>
                             </nuxt-link>
                         </li>
-                        <li v-if="config.ads && config.ads.enabled && $isGranted('*')" class="mb-2">
+                        <li v-if="config.ads && config.ads.enabled && $isGranted(PermissionAreas.Superuser)" class="mb-2">
                             <a href="#" @click.prevent="store.toggleAdPlaceholdersVisible()">
                                 <Icon v="ad" />
                                 [admins]
                                 Toggle ad placeholder visibility
                             </a>
                         </li>
-                        <li v-if="config.ads && config.ads.enabled && $isGranted()" class="mb-2">
+                        <li v-if="config.ads && config.ads.enabled && $isGranted(PermissionAreas.Null)" class="mb-2">
                             <AdsProviderSwitch />
                         </li>
                     </ul>

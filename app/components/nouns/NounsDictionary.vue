@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { filterWordsForConvention, loadWords, Noun } from '#shared/classes.ts';
 import type { NounRaw, Filter } from '#shared/classes.ts';
+import { PermissionAreas } from '#shared/helpers.ts';
 import { collapseNounWordsInjectionKey } from '#shared/injectionKeys.ts';
 import { addWordsFromClassInstance, availableGenders, buildNounDeclensionsByFirstCase } from '#shared/nouns.ts';
 import type { NounConvention } from '#shared/nouns.ts';
@@ -119,8 +120,8 @@ const nounsData = await loadNounsData();
     <Loading :value="nounsAsyncData.data.value">
         <ModerationSection
             v-model="filter.moderation"
-            kind="nouns"
-            :moderation-filters
+            :kind="PermissionAreas.Nouns"
+            :moderation-filters="moderationFilters"
             :entries="Object.values(nouns)"
         />
 
@@ -153,7 +154,7 @@ const nounsData = await loadNounsData();
                 <NounsTableEntry :noun :base="noun.base && nouns[noun.base] ? nouns[noun.base] : undefined">
                     <template #buttons>
                         <ul class="d-flex flex-wrap flex-md-column list-unstyled list-btn-concise mb-0">
-                            <template v-if="$isGranted('nouns')">
+                            <template v-if="$isGranted(PermissionAreas.Nouns)">
                                 <li v-if="noun.author" class="small">
                                     <nuxt-link
                                         :to="`/@${noun.author}`"
@@ -205,7 +206,7 @@ const nounsData = await loadNounsData();
                                 >
                                     <Icon v="pen" />
                                     <span class="btn-label">
-                                        <T v-if="$isGranted('nouns')">crud.edit</T>
+                                        <T v-if="$isGranted(PermissionAreas.Nouns)">crud.edit</T>
                                         <T v-else>nouns.edit</T>
                                     </span>
                                 </button>

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { PermissionAreas } from '#shared/helpers.ts';
+
 const { data: stats } = useFetch('/api/admin/stats-public', { lazy: true });
 
 const runtimeConfig = useRuntimeConfig();
@@ -98,7 +100,12 @@ const formatDuration = (secondsCount: number): string => {
                 <strong>{{ activeStats.responseTime }} ms</strong>
             </li>
             <li class="mb-2 small">
-                <a v-if="$isGranted()" :href="`${plausibleHost}/${$t('domain')}?period=30d`" target="_blank" rel="noopener">
+                <a
+                    v-if="$isGranted(PermissionAreas.Null)"
+                    :href="`${plausibleHost}/${$t('domain')}?period=30d`"
+                    target="_blank"
+                    rel="noopener"
+                >
                     <Icon v="external-link" />
                     Plausible
                 </a>

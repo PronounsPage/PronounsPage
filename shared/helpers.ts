@@ -3,6 +3,9 @@ import { Base64 } from 'js-base64';
 
 import type { User } from './user.ts';
 
+import type locales from '~~/locale/locales.ts';
+import type { Database } from '~~/server/db.ts';
+
 const runningSnapshotTests = (() => {
     // Server or Node-like environment
     if (typeof process !== 'undefined' && process.env?.RUN_SNAPSHOT_TESTS) {
@@ -94,32 +97,13 @@ export function* deepListKeys(obj: object): Generator<string> {
     }
 }
 
-export const clearUrl = (url: string): string => {
-    url = url.trim()
-        .replace('http://www.', '')
-        .replace('https://www.', '')
-        .replace('http://', '')
-        .replace('https://', '')
-        .replace('mailto:', '');
-
-    const qPos = url.indexOf('?');
-    if (qPos > -1) {
-        url = url.substr(0, qPos);
-    }
-
-    const hPos = url.indexOf('#');
-    if (hPos > -1) {
-        url = url.substr(0, hPos);
-    }
-
-    if (url.substring(url.length - 1) === '/') {
-        url = url.substring(0, url.length - 1);
-    }
-
-    url = decodeURIComponent(url);
-
-    return url;
-};
+export const clearUrl = (url: string): string => decodeURIComponent(
+    url
+        .trim() // Remove leading and trailing whitespace
+        .replace(/http(s)?:\/\/(www\.)?|mailto:/g, '') // Remove protocol and www
+        .split(/(\?|#)/)[0] // Remove query and fragment parts
+        .replace(/\/$/, ''), // Remove trailing slash
+);
 
 export const buildImageUrl = (cloudfrontUrl: string, imageId: string, size: string): string => {
     return `${cloudfrontUrl}/images/${imageId}-${size}.png`;
@@ -128,28 +112,24 @@ export const buildImageUrl = (cloudfrontUrl: string, imageId: string, size: stri
 export const makeId = (
     length: number,
     characters: string = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789',
-): string => {
-    let result = '';
-    const charactersLength = characters.length;
-    for (let i = 0; i < length; i++) {
-        result += characters.charAt(Math.floor(random() * charactersLength));
-    }
-
-    return result;
-};
+): string => Array(length)
+    .fill('')
+    .map(() => characters.charAt(Math.floor(random() * characters.length)))
+    .join('');
 
 export const fallbackAvatar = (user: Pick<User, 'username'>, size: number = 240): string => {
     return `https://avi.avris.it/shape-${size}/${Base64.encode(user.username).replace(/\+/g, '-')
         .replace(/\//g, '_')}.png`;
 };
 
-export const sha256 = async (message: string) => {
-    const encoded = new TextEncoder().encode(message);
-    const hashBuffer = await crypto.subtle.digest('sha-256', encoded);
-    return Array.from(new Uint8Array(hashBuffer))
-        .map((byte) => byte.toString(16).padStart(2, '0'))
-        .join('');
-};
+export const sha256 = async (message: string) => Array.from(new Uint8Array(
+    await crypto.subtle.digest(
+        'sha-256',
+        new TextEncoder().encode(message),
+    ),
+))
+    .map((byte) => byte.toString(16).padStart(2, '0'))
+    .join('');
 
 export const gravatar = async (
     user: Pick<User, 'username' | 'email'> & { emailHash?: string },
@@ -198,11 +178,9 @@ export function curry<T, A, B, R>(func: (this: T, a: A, b: B) => R): (a: A) => (
     };
 }
 
-export const capitalise = function (word: string): string {
-    return word.substring(0, 1).toUpperCase() + word.substring(1);
-};
+export const capitalise = (word: string): string => word.substring(0, 1).toUpperCase() + word.substring(1);
 
-export const camelCase = function (words: string[]): string {
+export const camelCase = (words: string[]): string => {
     const text = words.map(capitalise).join('');
     return text.substring(0, 1).toLowerCase() + text.substring(1);
 };
@@ -215,30 +193,29 @@ export const removeSuffix = (word: string, suffix: string) => {
 };
 
 export const isEmoji = (string: string): boolean => {
-    return /^([\u2700-\u27bf]|(?:\ud83c[\udde6-\uddff]){2}|[\ud800-\udbff][\udc00-\udfff]|[\u0023-\u0039]\ufe0f?\u20e3|\u3299|\u3297|\u303d|\u3030|\u24c2|\ud83c[\udd70-\udd71]|\ud83c[\udd7e-\udd7f]|\ud83c\udd8e|\ud83c[\udd91-\udd9a]|\ud83c[\udde6-\uddff]|\ud83c[\ude01-\ude02]|\ud83c\ude1a|\ud83c\ude2f|\ud83c[\ude32-\ude3a]|\ud83c[\ude50-\ude51]|\u203c|\u2049|[\u25aa-\u25ab]|\u25b6|\u25c0|[\u25fb-\u25fe]|\u00a9|\u00ae|\u2122|\u2139|\ud83c\udc04|[\u2600-\u26FF]|\u2b05|\u2b06|\u2b07|\u2b1b|\u2b1c|\u2b50|\u2b55|\u231a|\u231b|\u2328|\u23cf|[\u23e9-\u23f3]|[\u23f8-\u23fa]|\ud83c\udccf|\u2934|\u2935|[\u2190-\u21ff])$/.test(string);
+    return /^((?:\ud83c[\udde6-\uddff]){2}|[\ud800-\udbff][\udc00-\udfff]|[\u0023-\u0039]\ufe0f?\u20e3|[\u2700-\u27bf]|[\u25aa-\u25ab]|[\u25fb-\u25fe]|[\u2600-\u26FF]|[\u23e9-\u23f3]|[\u23f8-\u23fa]|[\u2190-\u21ff]|\ud83c([\udd70-\udd71]|[\udd7e-\udd7f]|[\udd91-\udd9a]|[\udde6-\uddff]|[\ude01-\ude02]|[\ude32-\ude3a]|[\ude50-\ude51]|\udd8e|\ude1a|\ude2f|\udccf|\udc04)|\u3299|\u3297|\u303d|\u3030|\u24c2|\u203c|\u2049|\u25b6|\u25c0|\u00a9|\u00ae|\u2122|\u2139|\u2b05|\u2b06|\u2b07|\u2b1b|\u2b1c|\u2b50|\u2b55|\u231a|\u231b|\u2328|\u23cf|\ud83c|\u2934|\u2935)$/.test(string);
 };
 
-export function zip<K extends keyof unknown, V>(list: [K, V][], reverse: false): Record<K, V>;
-export function zip<K extends keyof unknown, V>(list: [V, K][], reverse: true): Record<K, V>;
-export function zip<K extends keyof unknown, V>(list: [K, V][] | [V, K][], reverse: boolean): Record<K, V> {
-    return buildDict(function* () {
-        for (const [k, v] of list) {
-            yield reverse ? [v, k] : [k, v];
+export function zip<K extends string, V>(list: [K, V][], reverse: false): Record<K, V>;
+export function zip<K extends string, V>(list: [V, K][], reverse: true): Record<K, V>;
+export function zip<K extends string, V>(list: [K, V][] | [V, K][], reverse: boolean): Record<K, V> {
+    const zipped = {} as Record<K, V>;
+    for (const [key, value] of list) {
+        if (reverse) {
+            // @ts-expect-error: General Type Error; No actual issue
+            zipped[value] = key;
+        } else {
+            // @ts-expect-error: General Type Error; No actual issue
+            zipped[key] = value;
         }
-    } as () => Generator<[K, V]>);
+    }
+    return zipped;
 }
 
 // https://stackoverflow.com/a/6274381/3297012
-export const shuffle = <T>(array: T[]): T[] => {
-    const a = [...array];
-    for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(random() * (i + 1));
-        [a[i], a[j]] = [a[j], a[i]];
-    }
-    return a;
-};
+export const shuffle = <T>(array: T[]): T[] => new Array(...array).sort(() => random() - 0.5) as T[];
 
-export const randomItem = <T>(array: T[]): T => array[Math.floor(random() * array.length)];
+export const randomItem = <T>(array: T[]): T => shuffle(array)[0];
 
 interface WeightedItem {
     chance?: number;
@@ -260,60 +237,77 @@ export const randomItemWeighted = <T extends WeightedItem>(array: T[]): T => {
 
 export const randomNumber = (min: number, max: number): number => Math.floor(random() * (max - min + 1)) + min;
 
-export const PERMISSION_AREAS = [
-    '*',
-    'basic',
-    'panel',
-    'users',
-    'sources',
-    'nouns',
-    'terms',
-    'inclusive',
-    'census',
-    'names',
-    'translations',
-    'code',
-    'org',
-    'impersonate',
-    'community',
-    'blog',
-    'external',
-] as const;
+export type LocaleCode = typeof locales[number]['code'];
+
+export enum PermissionAreas {
+    Superuser = '*',
+    Basic = 'basic',
+    Panel = 'panel',
+    Users = 'users',
+    Sources = 'sources',
+    Nouns = 'nouns',
+    Terms = 'terms',
+    Inclusive = 'inclusive',
+    Census = 'census',
+    Names = 'names',
+    Translations = 'translations',
+    Code = 'code',
+    Org = 'org',
+    Impersonate = 'impersonate',
+    Community = 'community',
+    Blog = 'blog',
+    External = 'external',
+    Null = '',
+}
 
 const RESTRICTED_AREAS = ['code', 'org', 'impersonate', 'community'];
 
-export type PermissionArea = typeof PERMISSION_AREAS[number] | '';
-
-export const isPermissionArea = (value: string): value is PermissionArea => {
-    return (PERMISSION_AREAS as readonly string[]).includes(value);
+export const isPermissionArea = (value: string): value is PermissionAreas => {
+    return Object.values(PermissionAreas).includes(value as PermissionAreas);
 };
 
-export const isGrantedForUser = (user: Pick<User, 'roles'>, requestedLocale: string | null, requestedArea: PermissionArea = ''): boolean => {
-    if (requestedArea === '*') {
+export const isGrantedForUser = (
+    user: Pick<User, 'roles'>,
+    requestedLocale: LocaleCode | null,
+    requestedArea: PermissionAreas = PermissionAreas.Null,
+): boolean => {
+    if (requestedArea === PermissionAreas.Superuser) {
         // only super-admin
         return user.roles.split('|').includes('*');
     }
 
+    if (!user.roles) {
+        return false;
+    }
+
     for (const permission of user.roles.split('|')) {
-        if (permission === '*' && !RESTRICTED_AREAS.includes(requestedArea)) {
+        if (permission === PermissionAreas.Superuser && !RESTRICTED_AREAS.includes(requestedArea)) {
             return true;
         }
 
         const [givenLocale, givenArea] = permission.split('-');
 
-        if (!(givenLocale === '*' || givenLocale === requestedLocale || requestedLocale === null)) {
+        if (!(
+            givenLocale === PermissionAreas.Superuser ||
+            givenLocale === requestedLocale ||
+            requestedLocale === null
+        )) {
             continue;
         }
 
-        if (givenArea === 'external' && requestedArea !== 'external') {
+        if (givenArea === PermissionAreas.External && requestedArea !== PermissionAreas.External) {
             continue;
         }
 
-        if (givenArea === '*' && !RESTRICTED_AREAS.includes(requestedArea)) {
+        if (givenArea === PermissionAreas.Superuser && !RESTRICTED_AREAS.includes(requestedArea)) {
             return true;
         }
 
-        if (givenArea === requestedArea || requestedArea === '' || requestedArea === 'panel') {
+        if (
+            givenArea === requestedArea ||
+            requestedArea === PermissionAreas.Null ||
+            requestedArea === PermissionAreas.Panel
+        ) {
             return true;
         }
     }
@@ -342,21 +336,21 @@ export const clearLinkedText = (text: string, quotes: boolean = true): string =>
     return text;
 };
 
-export const sortClearedLinkedText = <T extends Record<K, string>, K extends string>(items: T[], key: K): T[] => {
-    items.sort((a, b) => clearLinkedText(a[key].toLowerCase()).localeCompare(clearLinkedText(b[key].toLowerCase())));
-    return items;
-};
+export const sortClearedLinkedText = <T extends Record<K, string>, K extends string>(
+    items: T[],
+    key: K,
+): T[] => items.sort(
+    (a, b) => clearLinkedText(a[key].toLowerCase())
+        .localeCompare(clearLinkedText(b[key].toLowerCase())),
+);
 
-export const clearKey = (key: string | null): string | null => {
-    if (!key) {
-        return null;
-    }
-    return key.replace(/'/g, '_').toLowerCase();
-};
+export const clearKey = (key: string | null): string | null => key
+    ? key.replace(/'/g, '_').toLowerCase()
+    : null;
 
-export const sleep = (milliseconds: number): Promise<void> => {
-    return new Promise((resolve) => setTimeout(resolve, milliseconds));
-};
+export const sleep = (milliseconds: number): Promise<void> => new Promise(
+    (resolve) => setTimeout(resolve, milliseconds),
+);
 
 export const splitSlashes = (path: string): string[] => {
     const chunks = [];
@@ -366,15 +360,19 @@ export const splitSlashes = (path: string): string[] => {
         if (escape) {
             currentChunk += `\`${character}`;
             escape = false;
-        } else {
-            if (character === '`') {
+            continue;
+        }
+        switch (character) {
+            case '`':
                 escape = true;
-            } else if (character === '/') {
+                break;
+            case '/':
                 chunks.push(currentChunk);
                 currentChunk = '';
-            } else {
+                break;
+            default:
                 currentChunk += character;
-            }
+                break;
         }
     }
     chunks.push(currentChunk);
@@ -389,27 +387,21 @@ const escapeChars = {
 };
 
 export const escapeHtml = (text: string): string => {
-    for (const [character, replacement] of Object.entries(escapeChars)) {
-        text = text.replaceAll(character, replacement);
-    }
-    return text;
+    return Object.entries(escapeChars).reduce(
+        (cur, [character, replacement]) => cur.replaceAll(character, replacement),
+        text,
+    );
 };
 
 export const escapeControlSymbols = (text: string | null): string | null => {
-    if (text === null) {
-        return null;
-    }
     // a backtick is used because browsers replace backslashes
     // with forward slashes if they are not url-encoded
-    return text.replaceAll(/[`&/|,:]/g, '`$&');
+    return text ? text.replaceAll(/[`&/|,:]/g, '`$&') : null;
 };
 
-export const unescapeControlSymbols = (text: string | null): string | null => {
-    if (text === null) {
-        return null;
-    }
-    return text.replaceAll(/`(.)/g, '$1');
-};
+export const unescapeControlSymbols = (
+    text: string | null,
+): string | null => text ? text.replaceAll(/`(.)/g, '$1') : null;
 
 export const escapePronunciationString = (text: string): string => {
     return text.replaceAll('\\', '\\\\')
@@ -437,7 +429,7 @@ export const convertPronunciationStringToSsml = (pronunciationString: string): s
         } else {
             if (character === '\\') {
                 escape = true;
-            } else if (character == '/') {
+            } else if (character === '/') {
                 if (currentPhonemes === null) {
                     currentPhonemes = '';
                 } else {
@@ -475,7 +467,7 @@ export const convertPronunciationStringToNarakeetFormat = (pronunciationString: 
         } else {
             if (character === '\\') {
                 escape = true;
-            } else if (character == '/') {
+            } else if (character === '/') {
                 if (currentPhonemes === null) {
                     currentPhonemes = '';
                 } else {
@@ -549,16 +541,11 @@ export const groupBy = <V>(list: V[], fn: (element: V) => string): Record<string
 
 export const obfuscateEmail = (email: string): string | null => {
     const [username, hostname] = email.toLowerCase().split('@');
-    const tld = hostname.split('.').slice(-1)
-        .pop();
+    const tld = hostname.split('.').slice(-1).pop();
 
-    if (tld === 'oauth') {
-        return null;
-    }
-
-    const usernamePublic = username.substring(0, username.length <= 5 ? 1 : 3);
-
-    return `${usernamePublic}*****@*****.${tld}`;
+    return tld === 'oauth'
+        ? null
+        : `${username.substring(0, username.length <= 5 ? 1 : 3)}*****@*****.${tld}`;
 };
 
 // https://newbedev.com/dynamic-deep-setting-for-a-javascript-object
@@ -575,20 +562,29 @@ export const deepSet = (obj: object, path: string, value: unknown): void => {
     o[a[0]] = value;
 };
 
+type AdminUser = Pick<User, 'username' | 'email' | 'roles' | 'adminNotifications'>;
+
+export const findAdmins = async (db: Database, locale: LocaleCode, area: PermissionAreas): Promise<AdminUser[]> => {
+    const admins = await db.all<AdminUser>(`
+        SELECT username, email, roles, adminNotifications
+        FROM users
+        WHERE (roles != '' AND roles != '*-external')
+    `);
+    return admins.filter((admin) => isGrantedForUser(admin, locale, area as PermissionAreas));
+};
+
 export const isValidLink = (url: string | URL): boolean => {
-    try {
-        url = new URL(url);
-        return ['http:', 'https:', 'mailto:'].includes(url.protocol);
-    } catch {
-        return false;
-    }
+    return URL.canParse(url) ? /^(http(s)?)|mailto:/.test(new URL(url).protocol) : false;
 };
 
 export const addSlash = (link: string): string => {
     return link + (['*', '\''].includes(link.substring(link.length - 1)) ? '/' : '');
 };
 
-export const filterObjectKeys = <T extends Record<string, any>, K extends keyof T>(obj: T, keysToKeep: K[]): Pick<T, K> => {
+export const filterObjectKeys = <T extends Record<string, any>, K extends keyof T>(
+    obj: T,
+    keysToKeep: K[],
+): Pick<T, K> => {
     return keysToKeep.reduce((filteredObj, key) => {
         if (key in obj) {
             filteredObj[key] = obj[key];
@@ -598,21 +594,24 @@ export const filterObjectKeys = <T extends Record<string, any>, K extends keyof 
 };
 
 export const formatSize = (number: number): string => {
-    if (number > 1000000) {
-        return `${Math.round(10 * number / 1000000) / 10}\u00a0MB`;
+    const pow = Math.log10(number);
+    if (pow > 9) {
+        return `${(number / 10 ** 9).toFixed(1)}\u00a0GB`;
     }
-    if (number > 1000) {
-        return `${Math.round(10 * number / 1000) / 10}\u00a0kB`;
+    if (pow > 6) {
+        return `${(number / 10 ** 6).toFixed(1)}\u00a0MB`;
     }
-    return `${number.toString()}\u00a0B`;
+    if (pow > 3) {
+        return `${(number / 10 ** 3).toFixed(1)}\u00a0kB`;
+    }
+    return `${number}\u00a0B`;
 };
 
 export const executeUnlessPrerendering = (fn: () => void): (() => void) => {
     return () => {
         if ((document as any).prerendering) {
-            document.addEventListener('prerenderingchange', fn, { once: true });
-        } else {
-            fn();
+            return void document.addEventListener('prerenderingchange', fn, { once: true });
         }
+        fn();
     };
 };

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import Suml from 'suml';
 
+import { PermissionAreas } from '#shared/helpers.ts';
 import useConfig from '~/composables/useConfig.ts';
 import useDialogue from '~/composables/useDialogue.ts';
 import { useMainStore } from '~/store/index.ts';
@@ -11,7 +12,7 @@ const config = useConfig();
 const store = useMainStore();
 
 onMounted(() => {
-    if (isGranted('translations')) {
+    if (isGranted(PermissionAreas.Translations)) {
         store.showTranslationMode();
     }
 });

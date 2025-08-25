@@ -2,13 +2,14 @@ import fs from 'node:fs/promises';
 
 import markdownit from 'markdown-it';
 
+import { PermissionAreas } from '#shared/helpers.ts';
 import { rootDir } from '~~/server/paths.ts';
 
 const md = markdownit({ html: true });
 
 export default defineEventHandler(async (event) => {
     const { isGranted } = await useAuthentication(event);
-    if (!isGranted('panel')) {
+    if (!isGranted(PermissionAreas.Panel)) {
         throw createError({
             status: 401,
             statusMessage: 'Unauthorised',

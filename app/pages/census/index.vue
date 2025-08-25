@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { DateTime } from 'luxon';
 
-import { buildDict, shuffle } from '#shared/helpers.ts';
+import { buildDict, shuffle, PermissionAreas } from '#shared/helpers.ts';
 import useConfig from '~/composables/useConfig.ts';
 import useDialogue from '~/composables/useDialogue.ts';
 import { useMainStore } from '~/store/index.ts';
@@ -189,7 +189,7 @@ const startSurvey = () => {
         </h2>
 
         <template v-if="q === null || question === null">
-            <section v-if="$isGranted('census')">
+            <section v-if="$isGranted(PermissionAreas.Census)">
                 <div class="alert alert-info">
                     <a href="/api/census/export" class="btn btn-outline-secondary btn-sm float-end">
                         <Icon v="download" />

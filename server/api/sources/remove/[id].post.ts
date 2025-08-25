@@ -1,5 +1,6 @@
 import SQL from 'sql-template-strings';
 
+import { PermissionAreas } from '#shared/helpers.ts';
 import { auditLog } from '~~/server/audit.ts';
 import { getLocale, loadConfig } from '~~/server/data.ts';
 
@@ -8,7 +9,7 @@ export default defineEventHandler(async (event) => {
     checkIsConfigEnabledOr404(await loadConfig(locale), 'sources');
 
     const { user, isGranted } = await useAuthentication(event);
-    if (!isGranted('sources')) {
+    if (!isGranted(PermissionAreas.Sources)) {
         throw createError({
             status: 401,
             statusMessage: 'Unauthorised',

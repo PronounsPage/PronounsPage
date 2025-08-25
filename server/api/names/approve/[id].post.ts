@@ -1,3 +1,4 @@
+import { PermissionAreas } from '#shared/helpers.ts';
 import { auditLog } from '~~/server/audit.ts';
 import { getLocale, loadConfig } from '~~/server/data.ts';
 import { approveNameEntry } from '~~/server/names.ts';
@@ -7,7 +8,7 @@ export default defineEventHandler(async (event) => {
     checkIsConfigEnabledOr404(await loadConfig(locale), 'names');
 
     const { user, isGranted } = await useAuthentication(event);
-    if (!isGranted('names')) {
+    if (!isGranted(PermissionAreas.Names)) {
         throw createError({
             status: 401,
             statusMessage: 'Unauthorised',

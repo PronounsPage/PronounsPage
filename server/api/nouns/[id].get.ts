@@ -1,6 +1,7 @@
 import { createCanvas, loadImage, registerFont } from 'canvas';
 import SQL from 'sql-template-strings';
 
+import { PermissionAreas } from '#shared/helpers.ts';
 import {
     availableGenders,
     availableNumeri,
@@ -36,7 +37,7 @@ export default defineEventHandler(async (event) => {
         SELECT * FROM nouns
         WHERE locale = ${locale}
         AND id = ${id}
-        AND approved >= ${isGranted('nouns') ? 0 : 1}
+        AND approved >= ${isGranted(PermissionAreas.Nouns) ? 0 : 1}
         AND deleted = 0
     `);
 

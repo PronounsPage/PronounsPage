@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useNuxtApp, useFetch } from 'nuxt/app';
 
+import { PermissionAreas } from '#shared/helpers.ts';
 import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 
@@ -84,7 +85,7 @@ const filteredAbuseReports = computed(() => {
 
 <template>
     <Page>
-        <NotFound v-if="!$isGranted('users') && !$isGranted('community')" />
+        <NotFound v-if="!$multiIsGranted([PermissionAreas.Users, PermissionAreas.Community])" />
         <div v-else>
             <p>
                 <nuxt-link to="/admin">

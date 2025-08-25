@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useNuxtApp } from 'nuxt/app';
 
+import { PermissionAreas } from '#shared/helpers.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 
 const { $translator: translator } = useNuxtApp();
@@ -13,7 +14,7 @@ const missingTranslations = translator.listMissingTranslations();
 
 <template>
     <Page wide>
-        <NotFound v-if="!$isGranted('translations')" />
+        <NotFound v-if="!$isGranted(PermissionAreas.Translations)" />
         <div v-else>
             <p>
                 <nuxt-link to="/admin">

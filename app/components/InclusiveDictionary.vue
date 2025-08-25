@@ -2,7 +2,7 @@
 import type { ComponentExposed } from 'vue-component-type-helpers';
 
 import { InclusiveEntry } from '#shared/classes.ts';
-import { buildDict, clearUrl, clearLinkedText } from '#shared/helpers.ts';
+import { buildDict, clearUrl, clearLinkedText, PermissionAreas } from '#shared/helpers.ts';
 import type InclusiveSubmitForm from '~/components/InclusiveSubmitForm.vue';
 import type Table from '~/components/Table.vue';
 
@@ -96,7 +96,7 @@ const remove = async (entry: InclusiveEntry): Promise<void> => {
     <Loading :value="entriesAsyncData.data.value">
         <ModerationSection
             v-model="filter.moderation"
-            kind="inclusive"
+            :kind="PermissionAreas.Inclusive"
             :moderation-filters="['unapproved', 'no category']"
             :entries="Object.values(entries)"
         />
@@ -287,7 +287,7 @@ const remove = async (entry: InclusiveEntry): Promise<void> => {
                     </div>
                     <div style="grid-area: buttons">
                         <ul class="d-flex flex-wrap flex-md-column list-unstyled list-btn-concise mb-0">
-                            <template v-if="$isGranted('inclusive')">
+                            <template v-if="$isGranted(PermissionAreas.Inclusive)">
                                 <li v-if="s.el.author" class="small">
                                     <nuxt-link :to="`/@${s.el.author}`" class="btn btn-concise btn-outline-dark btn-sm m-1">
                                         <Icon v="user" />
@@ -336,7 +336,7 @@ const remove = async (entry: InclusiveEntry): Promise<void> => {
                                 >
                                     <Icon v="pen" />
                                     <span class="btn-label">
-                                        <T v-if="$isGranted('inclusive')">crud.edit</T>
+                                        <T v-if="$isGranted(PermissionAreas.Inclusive)">crud.edit</T>
                                         <T v-else>nouns.edit</T>
                                     </span>
                                 </button>

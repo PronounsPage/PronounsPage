@@ -1,6 +1,7 @@
 import type { Engine, LanguageCode, VoiceId } from '@aws-sdk/client-polly';
 
 import type { Category } from '#shared/classes.ts';
+import type { LocaleCode } from '#shared/helpers.ts';
 import type { GrammarTablesDefinition } from '#shared/language/grammarTables.ts';
 
 export type Toggable<T> = ({ enabled: true } & T) | { enabled: false } & Partial<T>;
@@ -9,12 +10,12 @@ export interface Config {
     /**
      * language code
      */
-    locale: string;
+    locale: LocaleCode;
     /**
      * language code used for formatting
      * @default locale
      */
-    intlLocale?: string;
+    intlLocale?: LocaleCode;
     style: StyleConfig;
     format?: FormatConfig;
     /**

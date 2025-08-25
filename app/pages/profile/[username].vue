@@ -4,7 +4,7 @@ import { useNuxtApp, useFetch } from 'nuxt/app';
 import type { TermsEntryRaw } from '#shared/classes.ts';
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
 import { buildFlags } from '#shared/flags.ts';
-import { sleep } from '#shared/helpers.ts';
+import { sleep, PermissionAreas } from '#shared/helpers.ts';
 import opinions from '#shared/opinions.ts';
 import { applyProfileVisibilityRules } from '#shared/profile.ts';
 import type { UserWithProfiles, Profile } from '#shared/profile.ts';
@@ -29,7 +29,7 @@ const {
     $translator: translator,
     $translateForPronoun: translateForPronoun,
     $user: visitor,
-    $isGranted: isGranted,
+    $multiIsGranted: multiIsGranted,
     $locales: locales,
     $isSafari: isSafari,
 } = useNuxtApp();
@@ -124,7 +124,7 @@ onMounted(async () => {
         }
         terms.value = await $fetch('/api/terms');
     }
-    if (user.value && (isGranted('*') || isGranted('community'))) {
+    if (user.value && multiIsGranted([PermissionAreas.Superuser, PermissionAreas.Community])) {
         authenticators.value = await $fetch(`/api/admin/authenticators/${user.value.id}`);
     }
 });
@@ -228,7 +228,10 @@ const { data: latestPosts } = useAsyncData('latest-posts', async () => {
 
 <template>
     <Page v-if="user && profile">
-        <section v-if="($isGranted('users') || $isGranted('community')) && user.bannedReason">
+        <section
+            v-if="$multiIsGranted([PermissionAreas.Users, PermissionAreas.Community]) &&
+                user.bannedReason"
+        >
             <div class="alert alert-warning">
                 <p class="h4">
                     <Icon v="ban" />
@@ -244,7 +247,10 @@ const { data: latestPosts } = useAsyncData('latest-posts', async () => {
         <AdPlaceholder :phkey="['header', null]" />
 
         <div class="position-relative">
-            <div v-if="profile.sensitive && profile.sensitive.length && !contentWarningDismissed" class="content-warning text-center">
+            <div
+                v-if="profile.sensitive && profile.sensitive.length && !contentWarningDismissed"
+                class="content-warning text-center"
+            >
                 <ContentWarning
                     :warnings="profile.sensitive"
                     @dismiss="contentWarningDismissed = true"
@@ -399,7 +405,10 @@ const { data: latestPosts } = useAsyncData('latest-posts', async () => {
                         </template>
                     </div>
 
-                    <div v-if="$isGranted('*') || $isGranted('community')" class="list-group list-group-flare mt-3">
+                    <div
+                        v-if="$multiIsGranted([PermissionAreas.Superuser, PermissionAreas.Community])"
+                        class="list-group list-group-flare mt-3"
+                    >
                         <div class="list-group-item pt-3">
                             <h5>
                                 <Icon v="user-cog" />
@@ -407,14 +416,14 @@ const { data: latestPosts } = useAsyncData('latest-posts', async () => {
                             </h5>
                         </div>
                         <a
-                            v-if="$isGranted('*')"
+                            v-if="$isGranted(PermissionAreas.Superuser)"
                             href="#"
                             class="list-group-item list-group-item-action list-group-item-hoverable small"
                             @click.prevent="impersonate()"
                         ><Icon v="user-secret" /> Impersonate
                         </a>
                         <nuxt-link
-                            v-if="$isGranted('*')"
+                            v-if="$isGranted(PermissionAreas.Superuser)"
                             :to="`/admin/audit-log/${user.username}/${user.id}`"
                             class="list-group-item list-group-item-action list-group-item-hoverable small"
                         >
@@ -426,7 +435,11 @@ const { data: latestPosts } = useAsyncData('latest-posts', async () => {
                             </h6>
                             <Loading :value="authenticators">
                                 <p>
-                                    <a v-if="!showExpiredAuthenticators" href="#" @click.prevent="showExpiredAuthenticators = true">
+                                    <a
+                                        v-if="!showExpiredAuthenticators"
+                                        href="#"
+                                        @click.prevent="showExpiredAuthenticators = true"
+                                    >
                                         Include expired ones
                                     </a>
                                 </p>
@@ -458,7 +471,9 @@ const { data: latestPosts } = useAsyncData('latest-posts', async () => {
                                 <Icon v="language" />
                                 <T>profile.language.header</T>
                             </h5>
-                            <small><T :params="{ username: user.username }">profile.language.description</T><T>quotation.colon</T></small>
+                            <small>
+                                <T :params="{ username: user.username }">profile.language.description</T><T>quotation.colon</T>
+                            </small>
                         </div>
                         <LocaleLink
                             v-for="(options, locale) in $locales"

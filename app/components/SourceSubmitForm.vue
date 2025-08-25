@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Source } from '#shared/classes.ts';
+import { PermissionAreas } from '#shared/helpers.ts';
 import useConfig from '~/composables/useConfig.ts';
 import useDialogue from '~/composables/useDialogue.ts';
 import { loadPronounLibrary } from '~/src/data.ts';
@@ -222,7 +223,7 @@ const { data: keys } = await useFetch('/api/sources/keys', { lazy: true, default
                     <label><T>sources.submit.images</T></label>
                     <ImageWidget v-model="form.images" multiple sizes="big,thumb" />
                 </div>
-                <div v-if="$isGranted('sources')" class="form-group">
+                <div v-if="$isGranted(PermissionAreas.Sources)" class="form-group">
                     <label for="key"><T>sources.submit.key</T></label>
                     <AutocompleteSelect
                         id="key"

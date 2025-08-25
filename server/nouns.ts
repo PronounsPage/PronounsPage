@@ -3,7 +3,7 @@ import SQL from 'sql-template-strings';
 
 import { loadWords, Noun } from '#shared/classes.ts';
 import type { NounRaw } from '#shared/classes.ts';
-import { clearKey } from '#shared/helpers.ts';
+import { clearKey, PermissionAreas } from '#shared/helpers.ts';
 import { addWordsFromClassInstance } from '#shared/nouns.ts';
 import type { NounsData } from '#shared/nouns.ts';
 import type { User } from '#shared/user.ts';
@@ -52,7 +52,7 @@ export const buildNoun = (nounRaw: Omit<NounRaw, 'sourcesData'>, config: Config,
 
 const parseNounRowWithAuthor = (nounRow: NounRowWithAuthor, isGranted: IsGrantedFn): Omit<NounRaw, 'sourcesData'> => {
     const noun = parseNounRow(nounRow);
-    if (isGranted('nouns')) {
+    if (isGranted(PermissionAreas.Nouns)) {
         noun.approved = !!nounRow.approved;
         noun.base = nounRow.base_id;
         noun.author = nounRow.author;
@@ -74,7 +74,7 @@ export const addVersions = async (
         LEFT JOIN users u ON s.submitter_id = u.id
         WHERE s.locale == ${locale}
         AND s.deleted = 0
-        AND s.approved >= ${isGranted('sources') ? 0 : 1}
+        AND s.approved >= ${isGranted(PermissionAreas.Sources) ? 0 : 1}
         AND s.key IN (`.append([...keys].join(',')).append(SQL`)
     `));
 
@@ -120,14 +120,14 @@ export const getNounEntries = defineCachedFunction(async (
             LEFT JOIN users u ON n.author_id = u.id
             WHERE n.locale = ${locale}
             AND n.deleted = 0
-            AND n.approved >= ${isGranted('nouns') ? 0 : 1}
+            AND n.approved >= ${isGranted(PermissionAreas.Nouns) ? 0 : 1}
             ORDER BY n.approved, n.key
         `)).map((nounRow) => parseNounRowWithAuthor(nounRow, isGranted));
     return await addVersions(db, isGranted, locale, nouns);
 }, {
     name: 'nouns',
     getKey: (db, isGranted, locale) => locale,
-    shouldBypassCache: (db, isGranted) => isGranted('nouns'),
+    shouldBypassCache: (db, isGranted) => isGranted(PermissionAreas.Nouns),
     maxAge: 24 * 60 * 60,
 });
 
