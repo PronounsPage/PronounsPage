@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useNuxtApp } from 'nuxt/app';
 
-import { getContactLinks, getSocialLinks } from '#shared/contact.js';
+import { getContactLinks, getSocialLinks } from '#shared/contact.ts';
 import { groupBy } from '#shared/helpers.ts';
 import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';

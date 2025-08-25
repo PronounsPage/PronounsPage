@@ -7,11 +7,11 @@ import { ulid } from 'ulid';
 
 import dbConnection from './db.ts';
 import type { Database } from './db.ts';
-import isHighLoadTime from './overload.js';
 
 import { getLocaleUrls } from '#shared/domain.ts';
 import { s3, s3Config, s3BucketParams } from '~~/server/cloudServices.ts';
 import jwt from '~~/server/jwt.ts';
+import isHighLoadTime from '~~/server/overload.js';
 
 const urlBases: Record<string, string> = {};
 

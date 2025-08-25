@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { LocaleDescription } from '~~/locale/locales.js';
+import type { LocaleDescription } from '~~/locale/locales.ts';
 
 defineProps<{
     locale: LocaleDescription;

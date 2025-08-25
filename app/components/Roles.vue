@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PERMISSION_AREAS } from '#shared/helpers.js';
+import { PERMISSION_AREAS } from '#shared/helpers.ts';
 import type { User } from '#shared/user.ts';
 import allLocalesRaw from '~~/locale/locales.ts';
 
