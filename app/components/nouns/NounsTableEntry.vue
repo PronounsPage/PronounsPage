@@ -37,8 +37,12 @@ const visibleNumeri = computed(() => availableNumeri(config));
                 <div v-if="base" class="small my-5">
                     <p><strong><T>nouns.edited</T><T>quotation.colon</T></strong></p>
                     <Diff switchable>
-                        <template #before><NounsItem :noun="base" :gender :numerus /></template>
-                        <template #after><NounsItem :noun="noun" :gender :numerus /></template>
+                        <template #before>
+                            <NounsItem :noun="base" :gender :numerus />
+                        </template>
+                        <template #after>
+                            <NounsItem :noun="noun" :gender :numerus />
+                        </template>
                     </Diff>
                 </div>
             </div>

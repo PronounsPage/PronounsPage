@@ -1,11 +1,27 @@
+const cache = new Map<string, any>();
+const inflight = new Map<string, Promise<any>>();
+
+const doFetchJsonCached = async (locale: string, filename: string) => {
+    if (cache.has(filename)) { return cache.get(filename); }
+    if (inflight.has(filename)) { return inflight.get(filename)!; }
+
+    const p = (async () => {
+        const data = await $fetch(`/api/docs/${filename}`, { query: { locale } });
+        cache.set(filename, data);
+        inflight.delete(filename);
+        return data;
+    })().catch((err) => {
+        inflight.delete(filename);
+        throw err;
+    });
+
+    inflight.set(filename, p);
+    return p;
+};
+
 export const fetchJson = async (locale: string, filename: string, key: string) => {
-    // due to limitations of dynamic imports, the path must be exactly two levels deep
-    // https://github.com/rollup/plugins/tree/master/packages/dynamic-import-vars#limitations
-    const match = filename.match(/([^/]+)\/([^/]+)\/([^/]+)\.json/);
-    if (!match) {
-        throw new Error(`unknown json ${filename}`);
-    }
-    let c = (await import(`~~/locale/${locale}/docs/${match[1]}/${match[2]}/${match[3]}.json`)).default;
+    let c = await doFetchJsonCached(locale, filename);
+
     // terrible conventions, i know… i'm so tired…
     let explicitSign = false;
     let absolute = false;
