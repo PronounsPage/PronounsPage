@@ -1,12 +1,12 @@
 const cache = new Map<string, any>();
 const inflight = new Map<string, Promise<any>>();
 
-const doFetchJsonCached = async (filename: string) => {
+const doFetchJsonCached = async (locale: string, filename: string) => {
     if (cache.has(filename)) { return cache.get(filename); }
     if (inflight.has(filename)) { return inflight.get(filename)!; }
 
     const p = (async () => {
-        const data = await $fetch(`/api/docs/${filename}`);
+        const data = await $fetch(`/api/docs/${filename}`, { query: { locale } });
         cache.set(filename, data);
         inflight.delete(filename);
         return data;
@@ -19,8 +19,8 @@ const doFetchJsonCached = async (filename: string) => {
     return p;
 };
 
-export const fetchJson = async (filename: string, key: string) => {
-    let c = await doFetchJsonCached(filename);
+export const fetchJson = async (locale: string, filename: string, key: string) => {
+    let c = await doFetchJsonCached(locale, filename);
 
     // terrible conventions, i know… i'm so tired…
     let explicitSign = false;

@@ -2,7 +2,7 @@ import { promises as fs } from 'node:fs';
 
 import { rootDir } from '../../paths.ts';
 
-// import { getLocale } from '~~/server/data.ts';
+import { getLocale } from '~~/server/data.ts';
 
 export default defineEventHandler(async (event) => {
     const filename = getRouterParam(event, 'filename');
@@ -13,11 +13,7 @@ export default defineEventHandler(async (event) => {
         });
     }
 
-    // TODO doesn't work with SSR
-    // const locale = getLocale(event);
-    const locale = 'pl';
-
-    const path = `${rootDir}/locale/${locale}/docs/${filename}`;
+    const path = `${rootDir}/locale/${getLocale(event)}/docs/${filename}`;
 
     try {
         await fs.access(path);

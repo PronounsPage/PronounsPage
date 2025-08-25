@@ -151,7 +151,7 @@ export default async function parseMarkdown(markdown: string, translator: Transl
 
     content = await replaceAsync(content, /{json=([^=}]+)=([^=}]+)}/g, async (_, filename, key) => {
         try {
-            return await fetchJson(filename, key);
+            return await fetchJson(translator.config.locale, filename, key);
         } catch (error) {
             return `<span class="badge bg-danger text-white">${error}</span>`;
         }
