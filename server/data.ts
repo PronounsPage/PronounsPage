@@ -5,6 +5,7 @@ import { buildCalendar } from '#shared/calendar/calendar.ts';
 import type { Calendar } from '#shared/calendar/helpers.ts';
 import { PronounLibrary } from '#shared/classes.ts';
 import type { Pronoun, PronounGroup } from '#shared/classes.ts';
+import type { LocaleCode } from '#shared/helpers.ts';
 import type { NounsData } from '#shared/nouns.ts';
 import { Translator } from '#shared/translator.ts';
 import type { Config } from '~~/locale/config.ts';
@@ -22,12 +23,12 @@ const setDefault = async <K, V>(map: Map<K, V>, key: K, supplier: () => Promise<
     return computedValue;
 };
 
-export const getLocale = (event: H3Event): string => {
+export const getLocale = (event: H3Event): LocaleCode => {
     const query = getQuery(event);
     if (typeof query.locale === 'string') {
-        return query.locale;
+        return query.locale as LocaleCode;
     }
-    return getLocaleForUrl(getRequestURL(event)) ?? '_';
+    return getLocaleForUrl(getRequestURL(event)) as LocaleCode ?? '_' as LocaleCode;
 };
 
 const configByLocale: Map<string, Config> = new Map();

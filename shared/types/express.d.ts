@@ -1,4 +1,4 @@
-import type { PermissionArea } from '#shared/helpers.ts';
+import type { LocaleCode, PermissionAreas } from '#shared/helpers.ts';
 import type { User } from '#shared/user.ts';
 import type { LocaleDescription } from '~~/locale/locales.ts';
 import type { Database } from '~~/server/db.ts';
@@ -8,7 +8,7 @@ declare global {
         export interface Request {
             rawUser: User | undefined;
             user: User | null;
-            isGranted: (area?: PermissionArea, locale?: string) => boolean;
+            isGranted: (area?: PermissionAreas, locale?: LocaleCode) => boolean;
             locales: Record<string, LocaleDescription>;
             db: Database;
         }

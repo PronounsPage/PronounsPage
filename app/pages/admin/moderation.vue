@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useNuxtApp } from 'nuxt/app';
 
+import { PermissionAreas } from '#shared/helpers.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 
 const { $translator: translator } = useNuxtApp();
@@ -11,7 +12,14 @@ useSimpleHead({
 
 <template>
     <Page>
-        <NotFound v-if="!$isGranted('users') && !$isGranted('terms') && !$isGranted('sources') && !$isGranted('community')" />
+        <NotFound
+            v-if="!$multiIsGranted([
+                PermissionAreas.Users,
+                PermissionAreas.Terms,
+                PermissionAreas.Sources,
+                PermissionAreas.Community,
+            ])"
+        />
         <div v-else>
             <p>
                 <nuxt-link to="/admin">
@@ -24,10 +32,29 @@ useSimpleHead({
                 Moderation rules
             </h2>
 
-            <ModerationRules v-if="$isGranted('users') || $isGranted('community')" type="rulesUsers" label="Banning accounts" open />
-            <ModerationRules v-if="$isGranted('terms')" type="rulesTerminology" label="Terminology" open />
-            <ModerationRules v-if="$isGranted('sources')" type="rulesSources" label="Sources" open />
-            <ModerationRules v-if="$isGranted('users') || $isGranted('community')" type="susRegexes" label="Keywords for automated triggers" />
+            <ModerationRules
+                v-if="$multiIsGranted([PermissionAreas.Users, PermissionAreas.Community])"
+                type="rulesUsers"
+                label="Banning accounts"
+                open
+            />
+            <ModerationRules
+                v-if="$isGranted(PermissionAreas.Terms)"
+                type="rulesTerminology"
+                label="Terminology"
+                open
+            />
+            <ModerationRules
+                v-if="$isGranted(PermissionAreas.Sources)"
+                type="rulesSources"
+                label="Sources"
+                open
+            />
+            <ModerationRules
+                v-if="$multiIsGranted([PermissionAreas.Users, PermissionAreas.Community])"
+                type="susRegexes"
+                label="Keywords for automated triggers"
+            />
         </div>
     </Page>
 </template>

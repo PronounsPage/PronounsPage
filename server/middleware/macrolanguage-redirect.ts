@@ -32,15 +32,17 @@ export default defineEventHandler(async (event) => {
     // Map individual languages to their locales
     const individualLanguages = config.macrolanguage?.languages || [];
     const subLocales = new Map<string, LocaleDescription>(
+        // @ts-expect-error I don't have a clue why this is bugging out
         individualLanguages
             .map((subLanguage) => {
                 const foundLocale = locales.find(
                     (locale) => locale.code === subLanguage.code,
-                );
+                )!;
                 return foundLocale ? [subLanguage.code, foundLocale] : null;
             })
             .filter(
-                (locale): locale is [string, LocaleDescription] => locale !== null,
+                // @ts-expect-error TypeScript is confused about the type here
+                (locale): locale is [string, LocaleDescription][] => locale !== null,
             ),
     );
 

@@ -2,6 +2,8 @@
 import type { InternalApi } from 'nitropack/types';
 import { useFetch } from 'nuxt/app';
 
+import { PermissionAreas } from '#shared/helpers.ts';
+
 const props = withDefaults(defineProps<{
     type: keyof InternalApi['/api/admin/moderation']['get'];
     label?: string;
@@ -13,7 +15,7 @@ const props = withDefaults(defineProps<{
 const { $isGranted: isGranted } = useNuxtApp();
 
 const { data: moderation } = await useFetch('/api/admin/moderation', {
-    immediate: isGranted('panel'),
+    immediate: isGranted(PermissionAreas.Panel),
     server: false,
     lazy: true,
     pick: [props.type],

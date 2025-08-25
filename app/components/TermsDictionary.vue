@@ -2,7 +2,7 @@
 import type { ComponentExposed } from 'vue-component-type-helpers';
 
 import { TermsEntry } from '#shared/classes.ts';
-import { buildDict, clearLinkedText } from '#shared/helpers.ts';
+import { buildDict, clearLinkedText, PermissionAreas } from '#shared/helpers.ts';
 import type Table from '~/components/Table.vue';
 import type TermsSubmitForm from '~/components/TermsSubmitForm.vue';
 import { loadCalendar } from '~/src/data.ts';
@@ -113,7 +113,7 @@ const year = (await loadCalendar()).getCurrentYear()!;
     <Loading :value="entriesAsyncData.data.value">
         <ModerationSection
             v-model="filter.moderation"
-            kind="terms"
+            :kind="PermissionAreas.Terms"
             :moderation-filters="['unapproved', 'no key', 'no image', 'no category']"
             :entries="Object.values(entries)"
         />
@@ -154,7 +154,7 @@ const year = (await loadCalendar()).getCurrentYear()!;
                     </div>
                     <div>
                         <ul class="d-flex flex-wrap flex-md-column list-unstyled list-btn-concise mb-0">
-                            <template v-if="$isGranted('terms')">
+                            <template v-if="$isGranted(PermissionAreas.Terms)">
                                 <li v-if="s.el.author" class="small">
                                     <nuxt-link :to="`/@${s.el.author}`" class="btn btn-concise btn-outline-dark btn-sm m-1">
                                         <Icon v="user" />
@@ -203,7 +203,7 @@ const year = (await loadCalendar()).getCurrentYear()!;
                                 >
                                     <Icon v="pen" />
                                     <span class="btn-label">
-                                        <T v-if="$isGranted('terms')">crud.edit</T>
+                                        <T v-if="$isGranted(PermissionAreas.Terms)">crud.edit</T>
                                         <T v-else>nouns.edit</T>
                                     </span>
                                 </button>

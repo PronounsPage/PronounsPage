@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { SourceRaw, Source } from '#shared/classes.ts';
+import { PermissionAreas } from '#shared/helpers.ts';
 
 const props = defineProps<{
     sources: (SourceRaw | Source)[] | undefined;
@@ -41,7 +42,7 @@ const publishDates = computed(() => {
 </script>
 
 <template>
-    <details v-if="publishDates !== null && $isGranted('sources')" class="border">
+    <details v-if="publishDates !== null && $isGranted(PermissionAreas.Sources)" class="border">
         <summary class="bg-light px-3 py-2">
             <Icon v="chart-line" />
             Chart

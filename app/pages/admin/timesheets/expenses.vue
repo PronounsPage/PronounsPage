@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useNuxtApp } from 'nuxt/app';
 
+import { PermissionAreas } from '#shared/helpers.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 
 const { $translator: translator } = useNuxtApp();
@@ -13,7 +14,7 @@ const { data: moderation } = await useFetch('/api/admin/moderation', { pick: ['e
 
 <template>
     <Page>
-        <NotFound v-if="!$isGranted('panel')" />
+        <NotFound v-if="!$isGranted(PermissionAreas.Panel)" />
         <div v-else>
             <p class="d-flex justify-content-between">
                 <nuxt-link to="/admin">

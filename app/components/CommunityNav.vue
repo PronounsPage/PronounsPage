@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { PermissionAreas } from '#shared/helpers.ts';
 import { useMainStore } from '~/store/index.ts';
 
 const config = useConfig();
@@ -14,7 +15,8 @@ const darkMode = store.darkMode;
             header: 'terminology.header',
             name: 'terminology',
             icon: 'flag',
-            condition: config.terminology.enabled && (config.terminology.published || $isGranted('terminology')),
+            condition: config.terminology.enabled &&
+                (config.terminology.published || $isGranted(PermissionAreas.Terms)),
         }, {
             header: 'inclusive.header',
             name: 'inclusive',
@@ -30,7 +32,9 @@ const darkMode = store.darkMode;
             header: 'names.header',
             name: 'names',
             icon: 'signature',
-            condition: config.names && config.names.enabled && (config.names.published || $isGranted('names')),
+            condition: config.names &&
+                config.names.enabled &&
+                (config.names.published || $isGranted(PermissionAreas.Names)),
         }, {
             header: 'census.header',
             name: 'census',

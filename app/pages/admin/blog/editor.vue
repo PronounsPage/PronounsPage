@@ -4,6 +4,7 @@ import marked from 'marked';
 
 import { extractMetadata } from '#shared/blog/metadata.ts';
 import type { Post } from '#shared/blog/metadata.ts';
+import { PermissionAreas } from '#shared/helpers.ts';
 import parseMarkdown from '#shared/parseMarkdown.ts';
 import type { MarkdownInfo } from '#shared/parseMarkdown.ts';
 
@@ -32,7 +33,7 @@ const { data: moderation } = await useFetch('/api/admin/moderation', { pick: ['b
 
 <template>
     <Page>
-        <NotFound v-if="!$isGranted('panel')" />
+        <NotFound v-if="!$isGranted(PermissionAreas.Panel)" />
         <template v-else>
             <p>
                 <nuxt-link to="/admin">

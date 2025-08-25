@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PERMISSION_AREAS } from '#shared/helpers.ts';
+import { PermissionAreas } from '#shared/helpers.ts';
 import type { User } from '#shared/user.ts';
 import allLocalesRaw from '~~/locale/locales.ts';
 
@@ -32,7 +32,9 @@ const save = async () => {
         return `${r.locale}-${r.area}`;
     }).join('|');
 
-    await dialogue.confirm(translator.translate('admin.user.confirmRole', { username: props.user.username, role: roles }));
+    await dialogue.confirm(
+        translator.translate('admin.user.confirmRole', { username: props.user.username, role: roles }),
+    );
 
     await dialogue.postWithAlertOnError(`/api/user/${props.user.id}/set-roles`, { roles });
 
@@ -41,7 +43,7 @@ const save = async () => {
 </script>
 
 <template>
-    <form v-if="$isGranted('*')" @submit.prevent="save">
+    <form v-if="$isGranted(PermissionAreas.Superuser)" @submit.prevent="save">
         <ListInput v-slot="s" v-model="roleItems" :prototype="{ locale: config.locale, area: '*' }">
             <select v-model="s.val.locale" class="form-control">
                 <option v-for="locale in allLocales" :key="locale" :value="locale">
@@ -49,7 +51,11 @@ const save = async () => {
                 </option>
             </select>
             <select v-model="s.val.area" class="form-control">
-                <option v-for="area in PERMISSION_AREAS" :key="area" :value="area">
+                <option
+                    v-for="area in Object.values(PermissionAreas).filter(a => a !== PermissionAreas.Null)"
+                    :key="area"
+                    :value="area"
+                >
                     {{ area }}
                 </option>
             </select>

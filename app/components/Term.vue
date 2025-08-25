@@ -2,7 +2,7 @@
 import { EventLevel } from '#shared/calendar/helpers.ts';
 import type { Event } from '#shared/calendar/helpers.ts';
 import type { TermsEntry } from '#shared/classes.ts';
-import { buildImageUrl } from '#shared/helpers.ts';
+import { buildImageUrl, PermissionAreas } from '#shared/helpers.ts';
 import useConfig from '~/composables/useConfig.ts';
 import { getUrlForLocale } from '~/src/domain.ts';
 
@@ -32,7 +32,7 @@ const censusKeys = new Set([props.term.key, ...props.term.term].filter((x) => !!
     <div>
         <p v-for="(p, i) in term.definition.split('\n\n')" class="mb-1">
             <template v-if="i === 0">
-                <span v-if="term.key && $isGranted('terms')" class="badge bg-primary text-white">
+                <span v-if="term.key && $isGranted(PermissionAreas.Terms)" class="badge bg-primary text-white">
                     <T>sources.submit.key</T><T>quotation.colon</T>
                     {{ term.key }}
                 </span>

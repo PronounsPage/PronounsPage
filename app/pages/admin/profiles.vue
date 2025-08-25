@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useFetch, useNuxtApp } from 'nuxt/app';
 
+import { PermissionAreas } from '#shared/helpers.ts';
 import type { Dataset } from '~/components/Chart.vue';
 import useConfig from '~/composables/useConfig.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
@@ -19,7 +20,7 @@ const { data: chart } = await useFetch<Dataset>(
 
 <template>
     <Page>
-        <NotFound v-if="!$isGranted('users') && !$isGranted('community')" />
+        <NotFound v-if="!$multiIsGranted([PermissionAreas.Users, PermissionAreas.Community])" />
         <div v-else>
             <p>
                 <nuxt-link to="/admin">

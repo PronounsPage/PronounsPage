@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Noun, NounRaw } from '#shared/classes.ts';
-import { fromUnionEntries } from '#shared/helpers.ts';
+import { fromUnionEntries, PermissionAreas } from '#shared/helpers.ts';
 import { collapseNounWordsInjectionKey } from '#shared/injectionKeys.ts';
 import { filterIrregularWords, genders } from '#shared/nouns.ts';
 import type { NounClassInstance, Numerus, Gender, NounWord, NounWords } from '#shared/nouns.ts';
@@ -148,7 +148,7 @@ const { data: sourcesKeys } = await useFetch('/api/sources/keys', { lazy: true, 
                 :label="$t('nouns.categories')"
                 :categories="config.nouns.categories"
             />
-            <div v-if="$isGranted('sources')" class="form-group">
+            <div v-if="$isGranted(PermissionAreas.Sources)" class="form-group">
                 <label><strong><T>sources.referenced</T><T>quotation.colon</T></strong></label>
                 <ListInput v-model="form.sources">
                     <template #default="{ val: key, update }">

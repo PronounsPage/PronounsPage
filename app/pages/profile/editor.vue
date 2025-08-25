@@ -4,7 +4,7 @@ import { useFetch, useNuxtApp } from 'nuxt/app';
 
 import { birthdateRange, formatDate, parseDate } from '#shared/birthdate.ts';
 import { buildPronounUsage } from '#shared/buildPronoun.ts';
-import { buildList, isValidLink } from '#shared/helpers.ts';
+import { buildList, isValidLink, PermissionAreas } from '#shared/helpers.ts';
 import { addPronounInjectionKey } from '#shared/injectionKeys.ts';
 import opinions from '#shared/opinions.ts';
 import type { Opinion } from '#shared/opinions.ts';
@@ -351,7 +351,7 @@ const propagateChanged = (field: string, checked: boolean): void => {
                         'calendar',
                         'sensitive',
                         'visibility',
-                        $isGranted() ? 'admin' : undefined,
+                        $isGranted(PermissionAreas.Null) ? 'admin' : undefined,
                     ]"
                     pills
                     showheaders

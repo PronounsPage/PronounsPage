@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Source, SourceLibrary } from '#shared/classes.ts';
+import { PermissionAreas } from '#shared/helpers.ts';
 import { changeSourceInjectionKey } from '#shared/injectionKeys.ts';
 import type SourceSubmitForm from '~/components/SourceSubmitForm.vue';
 import { loadPronounLibrary } from '~/src/data.ts';
@@ -183,7 +184,7 @@ provide(changeSourceInjectionKey, {
 
                 <ModerationSection
                     v-model="filter.moderation"
-                    kind="sources"
+                    :kind="PermissionAreas.Sources"
                     :moderation-filters="['unapproved', 'no key']"
                     :entries="sourceLibrary.sources"
                 />

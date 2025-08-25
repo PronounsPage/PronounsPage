@@ -1,6 +1,7 @@
 import SQL from 'sql-template-strings';
 import { ulid } from 'ulid';
 
+import { PermissionAreas } from '#shared/helpers.ts';
 import type { NounClassInstance, NounWord, NounWords, NounWordsRaw } from '#shared/nouns.ts';
 import { auditLog } from '~~/server/audit.ts';
 import { getLocale, loadConfig } from '~~/server/data.ts';
@@ -70,7 +71,7 @@ export default defineEventHandler(async (event) => {
     `);
     await auditLog({ user }, 'nouns/submitted', body);
 
-    if (isGranted('nouns')) {
+    if (isGranted(PermissionAreas.Nouns)) {
         await approveNounEntry(db, id, locale);
         await auditLog({ user }, 'nouns/approved', { id });
     }

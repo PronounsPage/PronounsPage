@@ -239,7 +239,7 @@ export const calculateStats = async (
 
     const DOUBLE_APOSTROPHE = '\'\'';
     for (const statsLocale of stats) {
-        await db.get(`INSERT INTO stats (id, locale, users, data) VALUES (
+        await db.get(`REPLACE INTO stats (id, locale, users, data) VALUES (
             '${id}',
             '${statsLocale.locale}',
             ${statsLocale.users},

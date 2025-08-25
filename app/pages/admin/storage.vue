@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { PermissionAreas } from '#shared/helpers.ts';
 import { adminStorageRefreshInjectionKey } from '#shared/injectionKeys.ts';
 import AdminStorageTree from '~/components/admin/AdminStorageTree.vue';
 
@@ -25,7 +26,7 @@ const tree = computed(() => {
 
 <template>
     <Page>
-        <NotFound v-if="!$isGranted('code')" />
+        <NotFound v-if="!$isGranted(PermissionAreas.Code)" />
         <template v-else>
             <p>
                 <nuxt-link to="/admin">

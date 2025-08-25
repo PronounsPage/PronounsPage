@@ -2,7 +2,7 @@
 import useConfig from '../composables/useConfig.ts';
 
 import type { TermsEntryRaw } from '#shared/classes.ts';
-import { randomNumber, sleep } from '#shared/helpers.ts';
+import { randomNumber, sleep, PermissionAreas } from '#shared/helpers.ts';
 
 const props = defineProps<{
     termkey?: string;
@@ -29,7 +29,7 @@ const link = computed(() => {
     }
 
     if (!config.terminology.enabled ||
-        !(config.terminology.published || isGranted('terms'))) {
+        !(config.terminology.published || isGranted(PermissionAreas.Terms))) {
         return null;
     }
 
@@ -105,17 +105,39 @@ function* termKeys(term: TermsEntryRaw) {
             :title="alt"
         >
             <img v-if="!missing" :src="imgSrc" :alt :class="['flag-mini rounded', style]" @error="missing = true">
-            <LocaleLink v-else locale="en" link="/blog/missing-flags" class="text-danger"><Icon v="exclamation-circle" /></LocaleLink>
-            <Spelling escape :text="name" /><sup v-if="custom" class="text-muted"><small><Icon v="user" /></small></sup><sup v-if="asterisk" class="text-muted"><small>*</small></sup>
+            <LocaleLink v-else locale="en" link="/blog/missing-flags" class="text-danger">
+                <Icon v="exclamation-circle" />
+            </LocaleLink>
+            <Spelling escape :text="name" />
+            <sup v-if="custom" class="text-muted">
+                <small>
+                    <Icon v="user" />
+                </small>
+            </sup>
+            <sup v-if="asterisk" class="text-muted">
+                <small>*</small>
+            </sup>
         </a>
         <span v-else :title="alt">
             <img v-if="!missing" :src="imgSrc" :alt :class="['flag-mini rounded', style]" @error="missing = true">
-            <LocaleLink v-else locale="en" link="/blog/missing-flags" class="text-danger"><Icon v="exclamation-circle" /></LocaleLink>
-            <Spelling escape :text="name" /><sup v-if="custom" class="text-muted"><small><Icon v="user" /></small></sup><sup v-if="asterisk" class="text-muted"><small>*</small></sup>
+            <LocaleLink v-else locale="en" link="/blog/missing-flags" class="text-danger">
+                <Icon v="exclamation-circle" />
+            </LocaleLink>
+            <Spelling escape :text="name" />
+            <sup v-if="custom" class="text-muted">
+                <small>
+                    <Icon v="user" />
+                </small>
+            </sup>
+            <sup v-if="asterisk" class="text-muted">
+                <small>*</small>
+            </sup>
         </span>
         <span class="flag-preview bg-white rouded p-2 border">
             <img v-if="!missing" :src="imgSrc" :alt="alt" :class="['rounded', style]" @error="missing = true">
-            <LocaleLink v-else locale="en" link="/blog/missing-flags" class="text-danger"><Icon v="exclamation-circle" /></LocaleLink>
+            <LocaleLink v-else locale="en" link="/blog/missing-flags" class="text-danger">
+                <Icon v="exclamation-circle" />
+            </LocaleLink>
             <span v-if="asterisk" class="alert alert-warning small d-block-force mt-2 mb-0 p-2">
                 *
                 <T>profile.flagsAsterisk</T>
@@ -124,8 +146,12 @@ function* termKeys(term: TermsEntryRaw) {
                 <Icon v="user" />
                 <T>profile.flagsCustomWarning</T>
             </span>
-            <span v-if="name && description" class="d-block-force alert p-2"><strong>{{ name }}</strong> — {{ description }}</span>
-            <span v-if="alt" class="d-block-force alert p-2 small mb-0 text-muted"><T>crud.alt</T><T>quotation.colon</T> {{ alt }}</span>
+            <span v-if="name && description" class="d-block-force alert p-2">
+                <strong>{{ name }}</strong> — {{ description }}
+            </span>
+            <span v-if="alt" class="d-block-force alert p-2 small mb-0 text-muted">
+                <T>crud.alt</T><T>quotation.colon</T> {{ alt }}
+            </span>
         </span>
     </span>
 </template>

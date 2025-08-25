@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useNuxtApp, useFetch } from 'nuxt/app';
 
+import { PermissionAreas } from '#shared/helpers.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 import { getUrlForLocale } from '~/src/domain.ts';
 import localeDescriptions from '~~/locale/locales.ts';
@@ -23,7 +24,7 @@ const allLocales = Object.fromEntries(localeDescriptions.map((localeDescription)
 
 <template>
     <Page>
-        <NotFound v-if="!$isGranted('users') && !$isGranted('community')" />
+        <NotFound v-if="!$multiIsGranted([PermissionAreas.Users, PermissionAreas.Community])" />
         <div v-else>
             <p>
                 <nuxt-link to="/admin">

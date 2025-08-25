@@ -3,6 +3,7 @@ import gm from 'avris-generator';
 import { DateTime } from 'luxon';
 import { useNuxtApp } from 'nuxt/app';
 
+import { PermissionAreas } from '#shared/helpers.ts';
 import {
     min,
     max,
@@ -152,14 +153,14 @@ const sumCells = (area: typeof areas[number] | undefined, month: keyof typeof mo
 
 <template>
     <Page wide>
-        <NotFound v-if="!$isGranted('panel') && !$isGranted('external')" />
+        <NotFound v-if="!$multiIsGranted([PermissionAreas.Panel, PermissionAreas.External])" />
         <form v-else @submit.prevent="save">
             <p class="d-flex justify-content-between">
                 <nuxt-link to="/admin">
                     <Icon v="user-cog" />
                     <T>admin.header</T>
                 </nuxt-link>
-                <span v-if="$isGranted('panel')">
+                <span v-if="$isGranted(PermissionAreas.Panel)">
                     <nuxt-link to="/admin/timesheets/overview">
                         <Icon v="file-spreadsheet" />
                         Overview

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useNuxtApp, useRoute, useFetch } from 'nuxt/app';
 
+import { PermissionAreas } from '#shared/helpers.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 
 const { $translator: translator } = useNuxtApp();
@@ -31,7 +32,7 @@ const categories = computed(() => {
 
 <template>
     <Page wide>
-        <NotFound v-if="!$isGranted('*')" />
+        <NotFound v-if="!$isGranted(PermissionAreas.Superuser)" />
         <div v-else>
             <p>
                 <nuxt-link to="/admin">

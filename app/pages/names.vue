@@ -2,7 +2,7 @@
 import { useNuxtApp } from 'nuxt/app';
 
 import { Name } from '#shared/classes.ts';
-import { buildDict } from '#shared/helpers.ts';
+import { buildDict, PermissionAreas } from '#shared/helpers.ts';
 import type NameSubmitForm from '~/components/NameSubmitForm.vue';
 import useConfig from '~/composables/useConfig.ts';
 import useDialogue from '~/composables/useDialogue.ts';
@@ -105,7 +105,12 @@ const namesCountPending = () => {
 
 <template>
     <Page>
-        <NotFound v-if="!config.names || !config.names.enabled || !config.names.published && !$isGranted('names')" />
+        <NotFound
+            v-if="!config.names ||
+                !config.names.enabled ||
+                !config.names.published &&
+                !$isGranted(PermissionAreas.Names)"
+        />
         <div v-else>
             <CommunityNav />
 
@@ -119,7 +124,7 @@ const namesCountPending = () => {
                 <NamesLinks />
             </section>
 
-            <section v-if="$isGranted('names')" class="px-3">
+            <section v-if="$isGranted(PermissionAreas.Names)" class="px-3">
                 <div class="alert alert-info">
                     <strong>{{ namesCountApproved() }}</strong> <T>nouns.approved</T>,
                     <strong>{{ namesCountPending() }}</strong> <T>nouns.pending</T>.
@@ -140,7 +145,7 @@ const namesCountPending = () => {
                             <li v-for="name in visibleNames" :class="['list-group-item', name.approved ? '' : 'marked']">
                                 <NamesEntry :name="name">
                                     <ul class="list-inline small">
-                                        <template v-if="$isGranted('names')">
+                                        <template v-if="$isGranted(PermissionAreas.Names)">
                                             <li v-if="name.author" class="list-inline-item small">
                                                 <nuxt-link :to="`/@${name.author}`" class="btn btn-outline-dark btn-sm">
                                                     <Icon v="user" />
@@ -189,7 +194,7 @@ const namesCountPending = () => {
                                             >
                                                 <Icon v="pen" />
                                                 <span class="btn-label">
-                                                    <T v-if="$isGranted('names')">crud.edit</T>
+                                                    <T v-if="$isGranted(PermissionAreas.Names)">crud.edit</T>
                                                     <T v-else>nouns.edit</T>
                                                 </span>
                                             </button>

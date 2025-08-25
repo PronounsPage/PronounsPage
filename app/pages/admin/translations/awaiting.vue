@@ -2,7 +2,7 @@
 import { useNuxtApp, useFetch } from 'nuxt/app';
 import Suml from 'suml';
 
-import { deepSet } from '#shared/helpers.ts';
+import { deepSet, PermissionAreas } from '#shared/helpers.ts';
 import useDialogue from '~/composables/useDialogue.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 
@@ -83,7 +83,7 @@ const markTranslationProposalsDone = async (): Promise<void> => {
 
 <template>
     <Page wide>
-        <NotFound v-if="!$isGranted('translations') && !$isGranted('code')" />
+        <NotFound v-if="!$multiIsGranted([PermissionAreas.Translations, PermissionAreas.Code])" />
         <div v-else>
             <p>
                 <nuxt-link to="/admin">
@@ -120,7 +120,7 @@ const markTranslationProposalsDone = async (): Promise<void> => {
                                     <template v-if="tp.status === 0">
                                         <span class="badge bg-warning text-white">Awaiting approval</span>
                                         <button
-                                            v-if="$isGranted('translations')"
+                                            v-if="$isGranted(PermissionAreas.Translations)"
                                             type="button"
                                             class="btn btn-sm btn-outline-success"
                                             @click="acceptTranslationProposal(tp.id)"
@@ -128,7 +128,7 @@ const markTranslationProposalsDone = async (): Promise<void> => {
                                             Accept
                                         </button>
                                         <button
-                                            v-if="$isGranted('translations')"
+                                            v-if="$isGranted(PermissionAreas.Translations)"
                                             type="button"
                                             class="btn btn-sm btn-outline-danger"
                                             @click="rejectTranslationProposal(tp.id)"
@@ -139,7 +139,7 @@ const markTranslationProposalsDone = async (): Promise<void> => {
                                     <template v-else>
                                         <span class="badge bg-success text-white">Approved</span>
                                         <button
-                                            v-if="$isGranted('translations')"
+                                            v-if="$isGranted(PermissionAreas.Translations)"
                                             type="button"
                                             class="btn btn-sm btn-outline-danger"
                                             @click="unapproveTranslationProposal(tp.id)"
@@ -153,7 +153,7 @@ const markTranslationProposalsDone = async (): Promise<void> => {
                     </table>
                 </div>
 
-                <details class="border mb-3" :open="$isGranted('code')">
+                <details class="border mb-3" :open="$isGranted(PermissionAreas.Code)">
                     <summary class="bg-light p-3">
                         <span class="badge bg-success">Merge</span>
                     </summary>
@@ -167,7 +167,7 @@ const markTranslationProposalsDone = async (): Promise<void> => {
                         <pre dir="ltr">{{ translationsProposalsSuml }}</pre>
                         <hr>
                         <button
-                            v-if="$isGranted('code')"
+                            v-if="$isGranted(PermissionAreas.Code)"
                             type="button"
                             class="btn btn-success"
                             @click="markTranslationProposalsDone"

@@ -2,6 +2,8 @@
 import { useNuxtApp } from 'nuxt/app';
 
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
+import { PermissionAreas } from '#shared/helpers.ts';
+import type { LocaleCode } from '#shared/helpers.ts';
 import type { Dataset } from '~/components/Chart.vue';
 import useConfig from '~/composables/useConfig.ts';
 import useDialogue from '~/composables/useDialogue.ts';
@@ -69,7 +71,7 @@ const fetchChart = () => {
 
 <template>
     <Page>
-        <NotFound v-if="!$isGranted('users') && !$isGranted('community')" />
+        <NotFound v-if="!$multiIsGranted([PermissionAreas.Users, PermissionAreas.Community])" />
         <div v-else>
             <p>
                 <nuxt-link to="/admin">
@@ -108,7 +110,10 @@ const fetchChart = () => {
                                 <button
                                     type="button"
                                     :class="['btn', localeFilter ? 'btn-secondary' : 'btn-outline-secondary']"
-                                    :disabled="!$isGranted('users', '*') && !$isGranted('community', '*')"
+                                    :disabled="!$multiIsGranted([
+                                        PermissionAreas.Users,
+                                        PermissionAreas.Community,
+                                    ], '*' as LocaleCode)"
                                     @click="localeFilter = !localeFilter"
                                 >
                                     Only this version
@@ -136,11 +141,29 @@ const fetchChart = () => {
                             <template #row="s">
                                 <td>
                                     <a :href="`${getUrlForLocale('_')}/@${s.el.username}`">@{{ s.el.username }}</a>
-                                    <a v-if="$isGranted('*') || $isGranted('impersonate')" href="#" class="badge bg-primary text-white" @click.prevent="impersonate(s.el.email)"><Icon v="user-secret" /></a>
-                                    <nuxt-link v-if="$isGranted('*')" :to="`/admin/audit-log/${s.el.username}/${s.el.id}`" class="badge bg-primary text-white">
+                                    <a
+                                        v-if="$multiIsGranted([PermissionAreas.Superuser, PermissionAreas.Impersonate])"
+                                        href="#"
+                                        class="badge bg-primary text-white"
+                                        @click.prevent="impersonate(s.el.email)"
+                                    >
+                                        <Icon v="user-secret" />
+                                    </a>
+                                    <nuxt-link
+                                        v-if="$isGranted(PermissionAreas.Superuser)"
+                                        :to="`/admin/audit-log/${s.el.username}/${s.el.id}`"
+                                        class="badge bg-primary text-white"
+                                    >
                                         <Icon v="file-search" />
                                     </nuxt-link>
-                                    <a v-if="$isGranted('*') || $isGranted('community')" href="#" class="badge bg-danger text-white" @click.prevent="erasure(s.el.id, s.el.email)"><Icon v="truck-plow" /></a>
+                                    <a
+                                        v-if="$multiIsGranted([PermissionAreas.Superuser, PermissionAreas.Community])"
+                                        href="#"
+                                        class="badge bg-danger text-white"
+                                        @click.prevent="erasure(s.el.id, s.el.email)"
+                                    >
+                                        <Icon v="truck-plow" />
+                                    </a>
                                 </td>
                                 <td>
                                     {{ $datetime($ulidTime(s.el.id)) }}

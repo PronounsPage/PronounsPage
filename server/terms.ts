@@ -1,7 +1,7 @@
 /* eslint-disable camelcase */
 import SQL from 'sql-template-strings';
 
-import { clearKey, sortClearedLinkedText } from '#shared/helpers.ts';
+import { clearKey, PermissionAreas, sortClearedLinkedText } from '#shared/helpers.ts';
 import type { User } from '#shared/user.ts';
 import type { Database } from '~~/server/db.ts';
 
@@ -36,7 +36,7 @@ export const linkOtherVersions = async (
         LEFT JOIN users u ON t.author_id = u.id
         WHERE t.locale != ${locale}
         AND t.deleted = 0
-        AND t.approved >= ${isGranted('terms') ? 0 : 1}
+        AND t.approved >= ${isGranted(PermissionAreas.Terms) ? 0 : 1}
         AND t.key IN (`.append([...keys].join(',')).append(SQL`)
     `));
 
@@ -67,14 +67,14 @@ export const getTermsEntries = defineCachedFunction(async (
                 SELECT i.*, u.username AS author FROM terms i
                 LEFT JOIN users u ON i.author_id = u.id
                 WHERE i.locale = ${locale}
-                AND i.approved >= ${isGranted('terms') ? 0 : 1}
+                AND i.approved >= ${isGranted(PermissionAreas.Terms) ? 0 : 1}
                 AND i.deleted = 0
             `), 'term'),
     );
 }, {
     name: 'terms',
     getKey: (db, isGranted, locale) => locale,
-    shouldBypassCache: (db, isGranted) => isGranted('terms'),
+    shouldBypassCache: (db, isGranted) => isGranted(PermissionAreas.Terms),
     maxAge: 24 * 60 * 60,
 });
 

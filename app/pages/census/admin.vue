@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { PermissionAreas } from '#shared/helpers.ts';
 import useConfig from '~/composables/useConfig.ts';
 import useDialogue from '~/composables/useDialogue.ts';
 
@@ -46,7 +47,7 @@ const skip = async () => {
 
 <template>
     <Page>
-        <div v-if="$isGranted('census')">
+        <div v-if="$isGranted(PermissionAreas.Census)">
             <CommunityNav />
 
             <h2>
@@ -71,7 +72,9 @@ const skip = async () => {
                 <ol>
                     <template v-for="(question, i) in config.census.questions">
                         <li
-                            v-if="!hideEmpty || queue.next.writins[i.toString()] || queue.next.answers[i.toString()] && question.type === 'textarea'"
+                            v-if="!hideEmpty ||
+                                queue.next.writins[i.toString()] ||
+                                queue.next.answers[i.toString()] && question.type === 'textarea'"
                             :key="i"
                         >
                             <p>{{ question.question }}</p>

@@ -5,7 +5,7 @@ import type { RouteLocationRaw } from 'vue-router';
 import useConfig from '../composables/useConfig.ts';
 
 import forbidden from '#shared/forbidden.ts';
-import { newDate } from '#shared/helpers.ts';
+import { newDate, PermissionAreas } from '#shared/helpers.ts';
 import type { User } from '#shared/user.ts';
 import type SearchDialogue from '~/components/search/SearchDialogue.vue';
 import { useMainStore } from '~/store/index.ts';
@@ -25,7 +25,7 @@ type HeaderLink = HeaderTo & {
 
 const NounsNav = useLocaleComponent('nouns', 'NounsNav');
 
-const { $translator: translator, $isGranted: isGranted } = useNuxtApp();
+const { $translator: translator, $multiIsGranted: multiIsGranted } = useNuxtApp();
 const config = useConfig();
 
 const hoverItem = ref<HeaderLink | null>(null);
@@ -201,7 +201,7 @@ const links = computed((): HeaderLink[] => {
             textLong: user.value ? `@${user.value.username}` : translator.translate('user.headerLong'),
             extra: ['/editor', user.value ? `/@${user.value.username}` : null],
         });
-        if (isGranted('panel') || isGranted('external')) {
+        if (multiIsGranted([PermissionAreas.Panel, PermissionAreas.External])) {
             links.push({
                 name: 'admin',
                 icon: 'user-cog',
@@ -233,7 +233,7 @@ const showCensus = computed((): boolean => {
     const dismissed = !!parseInt(window.localStorage.getItem(`census-${config.census.edition}-dismissed`) || '0');
     const alreadyIn = route.name === 'census';
     const isHomepage = route.name === 'index';
-    if (!config.census.enabled || !isHomepage && (finished || dismissed) || censusDismissed.value || alreadyIn) {
+    if (!config.census.enabled || (!isHomepage && (finished || dismissed)) || censusDismissed.value || alreadyIn) {
         return false;
     }
     const start = DateTime.fromISO(config.census.start).toLocal();

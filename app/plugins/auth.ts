@@ -4,8 +4,8 @@ import type { Pinia } from 'pinia';
 import useConfig from '../composables/useConfig.ts';
 
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
-import { isGrantedForUser } from '#shared/helpers.ts';
-import type { PermissionArea } from '#shared/helpers.ts';
+import { isGrantedForUser, PermissionAreas } from '#shared/helpers.ts';
+import type { LocaleCode } from '#shared/helpers.ts';
 import type { Account, User } from '#shared/user.ts';
 import { parseUserJwt } from '~/src/auth.ts';
 import { useMainStore } from '~/store/index.ts';
@@ -13,7 +13,8 @@ import { useMainStore } from '~/store/index.ts';
 declare module '#app' {
     interface NuxtApp {
         $user(): User | null;
-        $isGranted(area?: string, locale?: string | null): boolean;
+        $isGranted(area?: PermissionAreas, locale?: LocaleCode | null): boolean;
+        $multiIsGranted(areas: PermissionAreas[], locale?: LocaleCode | null): boolean;
         $accounts(): Promise<void>;
         $setToken(token: string | null): Promise<void>;
         $removeToken(username?: string | null): Promise<void>;
@@ -23,7 +24,8 @@ declare module '#app' {
 declare module 'vue' {
     interface ComponentCustomProperties {
         $user(): User | null;
-        $isGranted(area?: string, locale?: string | null): boolean;
+        $isGranted(area?: PermissionAreas, locale?: LocaleCode | null): boolean;
+        $multiIsGranted(areas: PermissionAreas[], locale?: LocaleCode | null): boolean;
         $accounts(): Promise<void>;
         $setToken(token: string | null): Promise<void>;
         $removeToken(username?: string | null): Promise<void>;
@@ -43,11 +45,15 @@ export default defineNuxtPlugin(async (nuxtApp) => {
     }
 
     const user = () => store.user;
-    const isGranted = (area: PermissionArea = '', locale = null): boolean => {
+    const isGranted = (area: PermissionAreas = PermissionAreas.Null, locale: LocaleCode | null = null): boolean => {
         return !!store.user &&
             !!store.user.authenticated &&
             isGrantedForUser(store.user, locale || config.locale, area)
         ;
+    };
+
+    const multiIsGranted = (areas: PermissionAreas[], locale: LocaleCode | null = null): boolean => {
+        return areas.some((area) => isGranted(area, locale));
     };
 
     const getAccounts = async (fallback: string | null = null): Promise<Record<string, Account>> => {
@@ -115,6 +121,7 @@ export default defineNuxtPlugin(async (nuxtApp) => {
         provide: {
             user,
             isGranted,
+            multiIsGranted,
             accounts,
             setToken,
             removeToken,

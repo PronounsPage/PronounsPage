@@ -13,7 +13,7 @@ import { auditLog } from '../audit.ts';
 import { s3, s3BucketParams } from '../cloudServices.ts';
 import { rootDir } from '../paths.ts';
 
-import { handleErrorAsync } from '#shared/helpers.ts';
+import { handleErrorAsync, PermissionAreas } from '#shared/helpers.ts';
 import { getLocale } from '~~/server/data.ts';
 
 const sizes = {
@@ -129,7 +129,7 @@ router.get('/download/:filename*', handleErrorAsync(async (req, res) => {
 }));
 
 router.get('/downloads', handleErrorAsync(async (req, res) => {
-    if (!req.isGranted('users') && !req.isGranted('community')) {
+    if (!req.isGranted(PermissionAreas.Users) && !req.isGranted(PermissionAreas.Community)) {
         return res.status(401).json({ error: 'Unauthorised' });
     }
 
