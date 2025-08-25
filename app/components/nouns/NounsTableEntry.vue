@@ -31,15 +31,17 @@ const visibleNumeri = computed(() => availableNumeri(config));
             role="cell"
             v-bind="$attrs"
         >
-            <NounsItem :noun :gender :numerus />
+            <div>
+                <NounsItem :noun :gender :numerus />
 
-            <small v-if="base">
-                <p><strong><T>nouns.edited</T><T>quotation.colon</T></strong></p>
-                <Diff switchable>
-                    <template #before><NounsItem :noun="base" :gender :numerus /></template>
-                    <template #after><NounsItem :noun="noun" :gender :numerus /></template>
-                </Diff>
-            </small>
+                <div v-if="base" class="small my-5">
+                    <p><strong><T>nouns.edited</T><T>quotation.colon</T></strong></p>
+                    <Diff switchable>
+                        <template #before><NounsItem :noun="base" :gender :numerus /></template>
+                        <template #after><NounsItem :noun="noun" :gender :numerus /></template>
+                    </Diff>
+                </div>
+            </div>
         </div>
     </template>
     <div v-if="noun.sourcesData?.length" style="grid-area: sources" v-bind="$attrs">
