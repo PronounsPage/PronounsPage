@@ -1,5 +1,5 @@
-import childProcess from 'node:child_process';
-import { promisify } from 'node:util';
+import assert from 'node:assert';
+import { readFileSync, existsSync } from 'node:fs';
 import path from 'path';
 
 import { resolvePath } from '@nuxt/kit';
@@ -7,6 +7,7 @@ import yamlPlugin from '@rollup/plugin-yaml';
 import { sentryVitePlugin } from '@sentry/vite-plugin';
 import { defineNuxtConfig } from 'nuxt/config';
 
+import Locales from './i18n/locales.ts';
 import type { Config } from './locale/config.ts';
 import localeDescriptions from './locale/locales.ts';
 import type { Translations } from './locale/translations.ts';
@@ -15,8 +16,12 @@ import sumlPlugin from './plugins/rollup/suml.ts';
 import tsvPlugin from './plugins/rollup/tsv.ts';
 import { loadSuml } from './server/loader.ts';
 
-const exec = promisify(childProcess.exec);
-const version = (await exec('git log -n 1 --pretty=format:"%H"')).stdout;
+function getVersion() {
+    assert(existsSync('.git'), '.git does not exist, cannot get version');
+    return readFileSync('.git/logs/HEAD', 'utf-8').trim().split(' ')[0].substring(8);
+}
+
+const version = getVersion();
 
 const config = await loadSuml<Config>('locale/_/config.suml');
 const translations = await loadSuml<Translations>('locale/_/translations.suml');
@@ -56,7 +61,11 @@ export default defineNuxtConfig({
         '@vite-pwa/nuxt',
         '@nuxt/test-utils/module',
         '@nuxt/eslint',
+        '@nuxtjs/i18n',
     ],
+    imports: {
+        autoImport: true,
+    },
     devtools: {
         enabled: true,
     },
@@ -270,6 +279,9 @@ export default defineNuxtConfig({
                 arrowParens: true,
             },
         },
+    },
+    i18n: {
+        locales: Locales.map((locale) => locale.i18nLocale),
     },
     pwa: {
         registerType: 'autoUpdate',
