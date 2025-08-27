@@ -52,6 +52,7 @@ const nounsAsyncData = useAsyncData(
     },
     {
         immediate: false,
+        deep: true,
     },
 );
 

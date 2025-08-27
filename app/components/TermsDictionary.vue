@@ -43,6 +43,7 @@ const entriesAsyncData = useAsyncData(async () => {
     });
 }, {
     immediate: false,
+    deep: true,
 });
 
 onMounted(async () => {

@@ -39,6 +39,7 @@ const namesAsyncData = useAsyncData(async () => {
     });
 }, {
     server: false,
+    deep: true,
 });
 
 const config = useConfig();
