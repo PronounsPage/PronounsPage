@@ -85,7 +85,11 @@ export const loadPronounExamples = async (locale: string): Promise<PronounExampl
 const nounsDataByLocale: Map<string, NounsData> = new Map();
 export const loadNounsData = async (locale: string): Promise<NounsData> => {
     return setDefault(nounsDataByLocale, locale, async () => {
-        return loadSuml<NounsData>(`locale/${locale}/nouns/nounsData.suml`);
+        try {
+            return await loadSuml<NounsData>(`locale/${locale}/nouns/nounsData.suml`);
+        } catch (error) {
+            return {};
+        }
     });
 };
 
