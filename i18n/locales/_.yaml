@@ -1,0 +1,24 @@
+title: 'Pronouns.page'
+domain: 'pronouns.page'
+description: 'Usage examples of personal pronouns and gender neutral language.'
+
+pronouns:
+    or: 'or'
+
+notFound:
+    message: 'Page was not found'
+    back: 'Go back to the homepage'
+
+confirm:
+    header: 'Are you sure?'
+    yes: 'Yes, I''m sure'
+    no: 'No, cancel'
+    ok: 'OK'
+    save: 'Save'
+    dismiss: 'Dismiss'
+
+table:
+    scrollUp: 'Scroll to the top'
+
+profile:
+    empty: 'This person hasn''t created any cards yet.'

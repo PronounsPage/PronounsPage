@@ -1,0 +1,166 @@
+title: 'Pronouns.page'
+domain: 'yi.pronouns.page'
+
+home:
+    link: 'הײמזײַטל'
+    header: 'פּראָנאָמען'
+    headerLong: 'ליסטע פֿון פּראָנאָמען'
+    generator:
+        header: 'גענעראַטאָר'
+    mission:
+        header: 'אונדזער מיסיע'
+
+pronouns:
+    header: 'פּראָנאָמען'
+    headerLong: 'פּראָנאָמען'
+    plural: 'מערצאָל'
+    intro: 'מײַנע פּראָנאָמען זענען'
+    normative: 'נאָרמאַטיװ'
+    alt:
+        header: 'אױ֜סבײַטעװדיקע פֿאָרמען'
+
+sources:
+    header: 'קװאַלן'
+
+nouns:
+    header: 'װערטערבוך'
+    nouns:
+        header: 'נײטראַלע סובסטאַנטיװן'
+
+terminology:
+    header: 'טערמינאָלאָגיע'
+
+faq:
+    header: 'פֿראַגעס'
+
+links:
+    header: 'פֿאַרבינדונגען'
+
+people: ~
+
+english: ~
+
+contact:
+    header: 'קאָנטאַקט'
+
+user:
+    header: 'קאָנטע'
+    headerLong: 'דיין קאָנטע'
+
+profile:
+    description: 'באַשרײַבונג'
+    names: 'נעמען'
+    pronouns: 'פּראָנאָמען'
+    words: 'װערטער'
+    birthday: 'עלטער'
+    flags: 'פֿענער'
+    links: 'פֿאַרבינדונגען'
+
+    list: 'דײַנע‎ װיזיט־⁠קאַרטלעך'
+    init: 'מאַך אַ װיזיט־⁠קאַרטל'
+    editor:
+        header: 'רעדאַקציע פון די װיזיט־⁠קאַרטל'
+    opinion:
+        yes: 'יאָ'
+        jokingly: 'אין אַ שפּאַס'
+        meh: 'אָקײ'
+        no: 'נײן'
+
+quotation:
+    start: '“'
+    end: '”'
+    colon: ':'
+
+mode:
+    light: 'ליכטמאָדוס'
+    dark: 'טונקלמאָדוס'
+
+flags:
+    Abroromantic: 'אַבראָראָמאַנטיש'
+    Abrosexual: 'אַבראָסעקסועל'
+    Achillean: 'אַכילעיש'
+    Agender: 'אָנמיניק'
+    Alloromantic_Asexual: 'אַלאָראָמאַנטיש אַסעקסועל'
+    Anarcha-Queer: 'קוויר-אַנאַרכיזם'
+    Androgyne: 'אַנדראָגיניש'
+    Androsexual: 'אַנדראָסעקסועל'
+    Aporagender: 'אַפּאָראַמיניק'
+    Archaeopronouns: 'אַרכעאָפּראָנאָמען'
+    Aroace: 'אַראָ-אַס'
+    Aromantic: 'אַראָמאַנטיש'
+    Aromantic_Allosexual: 'אַלאָראָמאַנטיש אָנחשקדיק'
+    Asexual: 'אָנחשקדיק'
+    Autigender: 'אױטימיניק'
+    Bear: 'בער'
+    Bicurious: 'בי-נײַגעריק'
+    Bigender: 'צװײ-מיניק'
+    Biromantic: 'ביראָמאַנטיש'
+    Bisexual: 'ביסעקסועל'
+    Butch: 'בוטש'
+    Ceteroromantic: 'צעטעראָראָמאַנטיש'
+    Ceterosexual: 'צעטעראָסעקסועל'
+    Cis_Ally: 'סטַאטיש־מיניק אַליאַנט'
+    Demiboy: 'האַלבייִנגל'
+    Demigender: 'האַלבמיניק'
+    Demigirl: 'האַלבמיידל'
+    Demiromantic: 'האַלבראָמאַנטיש'
+    Demisexual: 'האַלבסעקסועל'
+    Diamoric: 'דיאַמאָריש'
+    Enbian: 'ענביש'
+    Fa*afafine: 'פֿאַ׳אַפֿאַפֿינע'
+    Gay: 'גײ'
+    Gender_Questioning: 'מין-פֿרעגנדיק'
+    Genderfae: 'פֿעע-מיניק'
+    Genderfaun: 'פֿאַון-מיניק'
+    Genderfluid: 'מין־פֿליסיק'
+    Genderflux: 'מין־פֿליס'
+    Genderqueer: 'דזשענדער־טרייף'
+    Greyaromantic: 'גרױ אַראָמאַנטיש'
+    Greyasexual: 'גרױ אָנחשקדיק'
+    Gynesexual: 'גינעסעקסועל'
+    Heteroflexible: 'העטראָ-בייגעװדיק'
+    Heteroromantic: 'העטעראָראָמאַנטיש'
+    Heterosexual: 'העטעראָסעקסועל'
+    Hijra: 'הידזשראַ'
+    Homoflexible: 'האָמאָ-בייגעװדיק'
+    Homoromantic: 'האָמאָראָמאַנטיש'
+    Intersex: 'אנדרוגינוס'
+    LGBTQ: 'לגבט׳׳ק'
+    Leather_Pride: 'לעדערן שטאָלץ'
+    Lesbian: 'לעזביאַנקע'
+    Lesbiromantic: 'לעזביראָמאַנטיש'
+    Maverique: 'זעלבשטענדיק-מיניק'
+    Muxe: 'מושע'
+    Nebularomantic: 'נעבולעראָמאַנטיש'
+    Neopronouns: 'נעאָפּראָנאָמען‎'
+    Neutrois: 'פּאַרעװע־מיניק'
+    Nonbinary: 'אומצװײיִק'
+    Omniromantic: 'אָמניראָמאַנטיש'
+    Omnisexual: 'אָמניסעקסועל'
+    Oriented_Aroace: 'אָריענטירט אַראָ-אַס'
+    Pangender: 'אַלצמיניק'
+    Panromantic: 'אַלצראָמאַנטיש'
+    Pansexual: 'אַלצסעקסועל'
+    Polyamorous: 'פּאָליאַמאָריש'
+    Polyromantic: 'פּאָליראָמאַנטיש'
+    Polysexual: 'פּאָליסעקסועל'
+    Pomoromantic: 'פּאָמאָראָמאַנטיש'
+    Pomosexual: 'פּאָמאָסעקסועל'
+    Progress_Pride: 'פּראָגרעסיוו שטאָלץ'
+    Queer: 'קוויר'
+    Queerian: 'קוויריש'
+    Queerplatonic: 'קוויר-פּלאַטאָניש'
+    Quoiromantic: 'קוויראָמאַנטיש'
+    Sapphic: 'סאַפֿיש'
+    Sexuality_Questioning: 'אָריענטירונג-פֿרעגנדיק'
+    Straight_Ally: 'גלײַכער אַליאַנט'
+    Toric: 'טאָריש'
+    Transfeminine: 'טראַנספֿרױיש'
+    Transgender: 'טראַנסמיניק'
+    Transmasculine: 'טראַנסמאַסקולין'
+    Transneutral: 'טראַנסנײטראַל'
+    Trigender: 'דרײַ-מיניק'
+    Trixic: 'טריקסיש'
+    Tumtum: 'טומטום‎'
+    Two_Spirit: 'צװײ נשמות'
+    Xenogender: 'פֿרעמדמיניק'

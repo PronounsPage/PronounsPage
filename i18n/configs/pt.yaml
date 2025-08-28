@@ -1,0 +1,248 @@
+locale: 'pt'
+
+style:
+    fontHeadings: ['Quicksand']
+    fontText: ['Nunito']
+
+header: true
+
+pronouns:
+    enabled: true
+    morphemes:
+        - 'definite_article'
+        - 'pronoun'
+        - 'inflection'
+        - 'de_pronoun'
+        - 'em_pronoun'
+        - 'indefinite_article'
+        - 'plural_pronoun'
+        - 'de_plural'
+        - 'em_plural'
+        - 'plural_definite_article'
+        - 'plural_indefinite_article'
+        - 'inflection_c'
+        - 'inflection_g'
+        - 'possessive'
+        - 'demonstrative_ss'
+        - 'demonstrative_st'
+    grammarTables:
+        -
+            columnHeader:
+                -
+                    name: 'Artigo definido'
+                -
+                    name: 'Artigo indefinido'
+                -
+                    name: 'Pronome pessoal'
+                -
+                    name: 'Flexão'
+            sections:
+                -
+                    header:
+                        name: 'Singular'
+                    variants:
+                        -
+                            cells:
+                                - 'definite_article'
+                                - 'indefinite_article'
+                                - 'pronoun'
+                                -
+                                    morpheme: 'inflection'
+                                    prefix: '-'
+                -
+                    header:
+                        name: 'Plural'
+                    variants:
+                        -
+                            cells:
+                                - 'plural_definite_article'
+                                - 'plural_indefinite_article'
+                                - 'plural_pronoun'
+                                -
+                                    morpheme: 'inflection'
+                                    prefix: '-'
+                                    suffix: 's'
+    route: 'pronomes'
+    any: 'qualquer'
+    plurals: false
+    honorifics: false
+    generator:
+        enabled: true
+        startPronoun: 'ele'
+        slashes: false
+    multiple:
+        name: 'Formas intercambiáveis'
+        description: 'Muitas pessoas não binárias usam mais de uma forma intercambiavelmente e se sentem cómodas com qualquer das opções.'
+        examples: ['ele&ela', 'ele&elu', 'ela&elu']
+    null: false
+    emoji: false
+    others: 'Outros pronomes'
+    shortMorphemes: 3
+
+pronunciation:
+    enabled: true
+    voices:
+        PT:
+            language: 'pt-PT'
+            voice: 'Cristiano'
+            engine: 'standard'
+        BR:
+            language: 'pt-BR'
+            voice: 'Vitoria'
+            engine: 'standard'
+
+sources:
+    enabled: true
+    route: 'fontes'
+    submit: true
+    mergePronouns: {}
+
+nouns:
+    enabled: true
+    route: 'dicionario'
+    collapsable: false
+    plurals: false
+    pluralsRequired: false
+    categories: []
+    submit: true
+    templates:
+        enabled: false
+
+community:
+    route: 'terminologia'
+
+inclusive:
+    enabled: false
+
+terminology:
+    enabled: true
+    published: true
+    categories:
+        -
+            key: 'orientação sexual'
+            text: 'orientação sexual'
+        -
+            key: 'orientação romântica'
+            text: 'orientação romântica'
+        -
+            key: 'orientação terciária'
+            text: 'orientação terciária'
+        -
+            key: 'gênero'
+            text: 'gênero'
+        -
+            key: 'expressão de gênero'
+            text: 'expressão de gênero'
+        -
+            key: 'modelo de relação'
+            text: 'modelo de relação'
+        -
+            key: 'linguagem'
+            text: 'linguagem'
+        -
+            key: 'atração'
+            text: 'atração'
+        -
+            key: 'política'
+            text: 'política'
+        -
+            key: 'preconceito'
+            text: 'preconceito'
+    route: 'terminologia'
+
+names:
+    enabled: false
+
+people:
+    enabled: false
+
+english:
+    enabled: false
+
+faq:
+    enabled: true
+    route: 'perguntas'
+
+links:
+    enabled: true
+    split: false
+    route: 'ligações'
+    blogRoute: 'blog'
+    links:
+        -
+            icon: 'comment-alt-edit'
+            url: 'http://www.roseta.org.br/2022/09/14/afinal-qual-a-diferenca-entre-linguagem-neutra-e-linguagem-inclusiva-de-genero/'
+            headline: 'Afinal, qual a diferença entre Linguagem Neutra e Linguagem Inclusiva de Gênero?'
+        -
+            icon: 'comment-alt-edit'
+            lang: ['en']
+            url: 'http://www.roseta.org.br/en/2022/09/14/what-is-the-difference-between-gender-neutral-language-and-gender-inclusive-language-after-all/'
+            headline: 'What is the difference between Gender-Neutral Language and Gender-Inclusive Language after all?'
+    mediaGuests: []
+    mediaMentions: []
+    recommended: []
+    blog: false
+    academic:
+        generic:
+            name: ~
+            entries:
+                -
+                    icon: 'comment-alt-edit'
+                    url: 'https://repositorio.ufscar.br/handle/ufscar/16586'
+                    headline: 'Gomes, Robert Moura Sena (2022) Por uma linguística (mais) popular: a construção do gênero neutro como dissidência linguística'
+                    quote: >
+                        Com a efervescência dos movimentos sociais, a compreensão de que a língua é também lugar
+                        onde as identidades de uma coletividade se ancora fez com que ela se tornasse também objeto
+                        de luta. Conforme o advento e intensificação do uso da internet, e marcadamente das redes
+                        sociais online, novas formas de organização dos grupos socialmente minorizados
+                        (comunidades indígenas, mulheres, negres, LGBTQIAPN+ e pessoas com deficiência, por
+                        exemplo) tornaram-se mais evidentes. Em relação ao uso do gênero neutro como forma de
+                        reconhecimento e representação da comunidade LGBTQIAPN+ nos espaços sociais, dentre
+                        eles a própria língua, este pode ser interpretado como dissidência linguística - conceito
+                        proposto nessa dissertação - como possibilidade de subversão, nesse caso, do sistema
+                        linguístico.
+
+contact:
+    enabled: true
+    route: 'contato'
+    team:
+        enabled: true
+        route: 'team'
+
+support:
+    enabled: true
+
+user:
+    enabled: true
+    route: 'conta'
+    termsRoute: 'termos'
+    privacyRoute: 'privacy' # TODO
+
+profile:
+    enabled: true
+    editorEnabled: true
+    defaultWords:
+        -
+            header: ~
+            values: ['senhor', 'senhora', 'senhore', 'dom', 'dona', 'done', 'tu', 'você']
+        -
+            header: ~
+            values: ['persona', 'home', 'mulher', 'garoto', 'garota', 'garote', 'rapaz', 'rapariga', 'raparigue', 'cara']
+        -
+            header: ~
+            values: ['lind_', 'formos_', 'bonit_', 'bel_', 'sexy']
+        -
+            header: ~
+            values: ['parceir_', 'namorad_', 'marid_', 'espos_', 'outra metade']
+    flags:
+        defaultPronoun: 'el_'
+
+calendar:
+    enabled: true
+    route: 'calendario'
+
+census:
+    enabled: false
+
+redirects:
+    - { from: '^/dicionario/terminologia', to: '/terminologia' }

@@ -1,0 +1,212 @@
+locale: 'tr'
+
+style:
+    fontHeadings: ['Quicksand']
+    fontText: ['Nunito']
+
+header: true
+
+pronouns:
+    enabled: false
+
+pronunciation:
+    enabled: true
+    voices:
+        TR:
+            language: 'tr-TR'
+            voice: 'Filiz'
+            engine: 'standard'
+
+sources:
+    enabled: false
+    route: 'kaynaklar'
+    submit: true
+    mergePronouns: {}
+    extraTypes: ['kaçınmak', 'nounself']
+
+nouns:
+    enabled: true
+    route: 'sözlük'
+    collapsable: false
+    plurals: true
+    pluralsRequired: false
+    categories: []
+    submit: true
+    templates:
+        enabled: false
+
+community:
+    route: 'terminoloji'
+
+inclusive:
+    enabled: true
+    categories:
+        -
+            key: 'heteronormativite dışı'
+            text: 'heteronormativite dışı'
+        -
+            key: 'transseksüel'
+            text: 'transseksüel'
+        -
+            key: 'interseks'
+            text: 'interseks'
+        -
+            key: 'feminizm'
+            text: 'feminizm'
+        -
+            key: 'engellilik ve nöroçeşitlilik'
+            text: 'engellilik ve nöroçeşitlilik'
+        -
+            key: 'ırk ve milliyet'
+            text: 'ırk ve milliyet'
+        -
+            key: 'yoksulluk'
+            text: 'yoksulluk'
+        -
+            key: 'akıl sağlığı'
+            text: 'akıl sağlığı'
+    route: 'kapsayıcılık'
+
+terminology:
+    enabled: true
+    published: true
+    categories:
+        -
+            key: 'cinsel yönelim'
+            text: 'cinsel yönelim'
+        -
+            key: 'romantik yönelim'
+            text: 'romantik yönelim'
+        -
+            key: 'üçüncül yönelim'
+            text: 'üçüncül yönelim'
+        -
+            key: 'cinsiyet'
+            text: 'cinsiyet'
+        -
+            key: 'cinsiyet ifadesi'
+            text: 'cinsiyet ifadesi'
+        -
+            key: 'ilişki modeli'
+            text: 'ilişki modeli'
+        -
+            key: 'dil'
+            text: 'dil'
+        -
+            key: 'çekim'
+            text: 'çekim'
+        -
+            key: 'politika'
+            text: 'politika'
+        -
+            key: 'ön yargı'
+            text: 'ön yargı'
+    route: 'terminoloji'
+
+names:
+    enabled: false
+
+people:
+    enabled: false
+
+english:
+    enabled: false
+
+faq:
+    enabled: true
+    route: 'SSS'
+
+links:
+    enabled: true
+    split: true
+    route: 'linkler'
+    blogRoute: 'blog'
+    links:
+        -
+            icon: 'globe-europe'
+            lang: ['en']
+            url: 'https://web.archive.org/web/20220928213020/http://pronoun.is/'
+            headline: 'Pronoun.is'
+            extra: '– bu websitenin ilhamı.'
+
+    academic: {}
+    mediaGuests: []
+    mediaMentions: []
+    recommended: []
+    blog: false
+    zine:
+        enabled: false
+
+contact:
+    enabled: true
+    route: 'iletişim'
+    team:
+        enabled: true
+        route: 'ekip'
+
+workshops:
+    enabled: false
+    route: 'atölyeler'
+    email: 'workshops@pronouns.page'
+
+support:
+    enabled: true
+
+user:
+    enabled: true
+    route: 'hesap'
+    termsRoute: 'koşullar'
+    privacyRoute: 'gizlilik'
+
+profile:
+    enabled: true
+    editorEnabled: true
+    defaultWords:
+        -
+            header: ~
+            values: ['[saygı ifadesi yok]', 'yoldaş']
+        -
+            header: ~
+            values: ['kişi', 'adam', 'kadın', 'bayan', 'kanka', 'erkek', 'kız', 'ahbap', 'dost', 'aga', 'aşko', 'kardeş']
+        -
+            header: ~
+            values: ['güzel', 'yakısıklı', 'tatlı', 'ateşli', 'seksi']
+        -
+            header: ~
+            values: ['arkadaş', 'partner', 'erkek arkadaş', 'kız arkadaş', 'neşe arkadaşı', 'koca', 'karı', 'kissmate', 'canım', 'sevgili', 'boo']
+    flags:
+        defaultPronoun: 'o'
+
+calendar:
+    enabled: true
+    route: 'takvim'
+
+census:
+    enabled: false
+
+ads:
+    enabled: false
+
+redirects: []
+
+api:
+    enabled: true
+    route: 'api'
+    examples:
+        sources_all: ['/api/sources']
+        sources_one: ['/api/sources/01ERQRCV0V4QVMNKCENF724A08']
+
+        nouns_all: ['/api/nouns']
+        nouns_search: ['/api/nouns/search/kişi']
+
+        inclusive_all: ['/api/inclusive']
+        inclusive_search: ['/api/inclusive/search/gerizekalı']
+
+        terms_all: ['/api/terms?version=2']
+        terms_search: ['/api/terms/search/cinsiyetsiz']
+
+        profile_get: ['/api/profile/get/andrea?version=2']
+        user_socialLookup: ['/api/user/social-lookup/twitter/AvrisIT']
+
+        calendar_today: ['/api/calendar/today']
+        calendar_day: ['/api/calendar/2022-11-23']

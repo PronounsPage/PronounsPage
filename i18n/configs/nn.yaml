@@ -1,0 +1,259 @@
+locale: 'nn'
+
+style:
+    fontHeadings: ['Quicksand']
+    fontText: ['Nunito']
+
+header: true
+
+pronouns:
+    enabled: true
+    route: 'pronomen'
+    morphemes:
+        - 'pronoun_subject'
+        - 'pronoun_object'
+        - 'possessive'
+    grammarTables:
+        -
+            columnHeader:
+                -
+                    name: 'Subjekt'
+                -
+                    name: 'Objekt'
+                -
+                    name: 'Possessiv'
+            sections:
+                -
+                    variants:
+                        -
+                            cells:
+                                - 'pronoun_subject'
+                                - 'pronoun_object'
+                                - 'possessive'
+    any: 'kva som helst'
+    plurals: false
+    honorifics: false
+    exampleCategories:
+        -
+            name: 'subjekt'
+            morphemes: ['pronoun_subject']
+        -
+            name: 'objekt'
+            morphemes: ['pronoun_object']
+        -
+            name: 'possessiv'
+    generator:
+        enabled: true
+        startPronoun: 'han'
+        slashes: true
+    multiple:
+        name: 'Utskiftberre former'
+        description: >
+            Mange ikkje-binære personar brukar fleire former om einannan
+            og synest det er greitt å verta omtala med nokre av dei.
+            Nokre liker at andre vekslar mellom dei formene når dei snakkar om dei.
+        examples: ['han&ho', 'han&hen', 'ho&hen']
+    null:
+        routes: ['unngår', 'unngaar', 'ingen-pronomen', 'null', 'pronomenfri', 'nullpronominal', 'namn-sjølv', 'namn-sjoelv']
+        morphemes:
+            pronoun_subject: '#'
+            pronoun_object: '#'
+            possessive: '#s'
+        examples: [':Andrea', ':S']
+        ideas:
+            -
+                header: 'Bruk namn eller initialar i staden for pronomen'
+                normative: true
+                examples:
+                    - ['Eg snakka med han i går', 'Eg snakka med {/:Sky=Sky} i går']
+                    - ['Ho er verkeleg vakker', '{/:Soph=Soph} er verkeleg vakker']
+                    -
+                        - 'Eksamen hennar startar snart'
+                        - '{/:J=J}'' sin eksamen startar snart'
+            -
+                header: 'Passiv form'
+                normative: true
+                examples:
+                    - ['Han tok telefonen', 'Telefonen vart svara på']
+                    -
+                        - 'Hin inviterte meg til festen'
+                        - 'Eg vart invitert til festen'
+            -
+                header: 'Omskriving av setninga'
+                normative: true
+                examples:
+                    - ['Lior gjorde alt på eiga hand', 'Lior gjorde alt utan hjelp']
+                    - ['Gael snakkar medan hen søv', 'Gael snakkar i søvne']
+            -
+                header: 'Erstatte eit pronomen med eit skildrande substantiv eller uttrykk'
+                normative: true
+                examples:
+                    - ['Ho landa flyet trygt', 'Piloten landa flyet trygt']
+                    - ['Dette er Lea, ho likar å måle', 'Dette er Lea. Venen min likar å måle']
+                    - ['Ho argumenterer for at…', 'Personen som starta denne diskusjonen argumenterer for at…']
+            -
+                header: 'Sløyfe pronomen'
+                normative: true
+                examples:
+                    - ['Kjøpte du ei gåve til Tex for henne?', 'Kjøpte du ei gåve til Tex?']
+                    - ['Ja, eg kjøpte ho til han. Eg gjev ho til han i morgon.', 'Ja, eg kjøpte ho. Eg gjev ho i morgon.']
+    emoji:
+        description: 'Emojiself-pronomen'
+        history: '{https://www.lgbtqia.wiki/wiki/Emojiself_Pronouns=Emojiself} pronomen er meinte for nettkommunikasjon og er ikkje tenkt å verta uttala.'
+        morphemes:
+            pronoun_subject: '#'
+            pronoun_object: '#'
+            possessive: '#s'
+        examples: ['💫', '💙']
+    mirror:
+        route: 'spegel'
+        name: 'Spegelpronomen / Spegelpronominal'
+        description: >
+            Ein person som brukar spegelpronomen, ynskjer å verta omtala med dei same pronomena
+            som personen som snakkar om hen.
+        example:
+            - 'Person A brukar spegelpronomen.'
+            - 'Person B brukar {/ho=ho/henne}, so når ho snakkar om person A, brukar ho «ho/henne» om henne.'
+            - 'Person C brukar {/hin=hin/hins} om einannan med {/hen=hen/hens}, so når hin snakkar om person A, brukar hen anten hin/hins eller hen/hens om hen.'
+    ask:
+        routes: ['spoer', 'spoer-meg']
+    others: 'Andre pronomen'
+
+pronunciation:
+    enabled: true
+    voices:
+        NO:
+            language: 'nb-NO'
+            voice: 'Liv'
+            engine: 'standard'
+
+sources:
+    enabled: true
+    route: 'kjelder'
+    submit: true
+    mergePronouns: {}
+    extraTypes: []
+
+nouns:
+    enabled: true
+    route: 'ordbok'
+    collapsable: false
+    plurals: true
+    pluralsRequired: false
+    categories: []
+    submit: true
+    templates:
+        enabled: false
+
+inclusive:
+    enabled: false
+
+terminology:
+    enabled: true
+    published: true
+    categories:
+        -
+            key: 'seksuell legning'
+            text: 'seksuell legning'
+        -
+            key: 'romantisk legning'
+            text: 'romantisk legning'
+        -
+            key: 'tertiær legning'
+            text: 'tertiær legning'
+        -
+            key: 'kjønn'
+            text: 'kjønn'
+        -
+            key: 'kjønnsuttrykk'
+            text: 'kjønnsuttrykk'
+        -
+            key: 'forholdsmodell'
+            text: 'forholdsmodell'
+        -
+            key: 'språk'
+            text: 'språk'
+        -
+            key: 'attraksjon'
+            text: 'attraksjon'
+        -
+            key: 'politikk'
+            text: 'politikk'
+        -
+            key: 'fordom'
+            text: 'fordom'
+    route: 'terminologi'
+
+names:
+    enabled: false
+
+people:
+    enabled: false
+
+english:
+    enabled: false
+
+faq:
+    enabled: true
+    route: 'oss'
+
+links:
+    enabled: false
+    split: false
+    route: 'lenkjer'
+    blogRoute: 'blogg'
+    links:
+        -
+            icon: 'globe-europe'
+            url: 'https://web.archive.org/web/20220928213020/http://pronoun.is/'
+            headline: 'Pronoun.is'
+            extra: '– inspirasjon for denne nettstaden.'
+    academic: {}
+    mediaGuests: []
+    mediaMentions: []
+    recommended: []
+
+contact:
+    enabled: true
+    route: 'kontakt'
+    team:
+        enabled: true
+        route: 'team'
+
+support:
+    enabled: true
+
+user:
+    enabled: true
+    route: 'konto'
+    termsRoute: 'vilkaar'
+    privacyRoute: 'personvern'
+
+profile:
+    enabled: true
+    editorEnabled: true
+    defaultWords:
+        -
+            header: ~
+            values: ['[uformell]', 'mx.', 'mr.', 'fru', 'sir', 'madam', 'kamerat']
+        -
+            header: ~
+            values: ['person', 'mann', 'kvinne', 'dame', 'dude', 'gut', 'jente', 'bro', 'søs']
+        -
+            header: ~
+            values: ['pen', 'kjekk', 'søt', 'sexy']
+        -
+            header: ~
+            values: ['ven', 'partner', 'kjæreste', 'mann', 'kone', 'elska']
+    flags:
+        defaultPronoun: 'hen'
+
+calendar:
+    enabled: true
+    route: 'kalender'
+
+census:
+    enabled: false
+
+redirects:
+    - { from: '^/ordbok/terminologi', to: '/terminologi' }

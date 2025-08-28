@@ -1,0 +1,59 @@
+locale: '_'
+
+style:
+    fontHeadings: ['Quicksand']
+    fontText: ['Nunito']
+
+header: false
+
+disableTranslationProposals: true
+
+pronouns:
+    enabled: false
+
+sources:
+    enabled: false
+
+nouns:
+    enabled: false
+
+inclusive:
+    enabled: false
+
+terminology:
+    enabled: false
+
+names:
+    enabled: false
+
+people:
+    enabled: false
+
+english:
+    enabled: false
+
+faq:
+    enabled: false
+
+links:
+    enabled: false
+
+contact:
+    enabled: false
+    team:
+        enabled: false
+
+support:
+    enabled: false
+
+user:
+    enabled: false
+
+profile:
+    enabled: true
+    editorEnabled: false
+
+census:
+    enabled: false
+
+redirects: []

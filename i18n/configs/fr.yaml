@@ -1,0 +1,209 @@
+locale: 'fr'
+
+style:
+    fontHeadings: ['Quicksand']
+    fontText: ['Nunito']
+
+header: true
+
+pronouns:
+    enabled: true
+    morphemes:
+        - 'pronoun_subject'
+        - 'pronoun_object'
+        - 'pronoun_disjunctive'
+        - 'pronoun_possessive'
+        - 'inflection_l'
+        - 'inflection_x'
+        - 'inflection_e'
+        - 'inflection_n'
+    grammarTables:
+        -
+            columnHeader:
+                -
+                    name: 'Sujet'
+                -
+                    name: 'Objet direct'
+                -
+                    name: 'Objet indirect'
+                -
+                    name: 'Possessif'
+            sections:
+                -
+                    variants:
+                        -
+                            cells:
+                                - 'pronoun_subject'
+                                - 'pronoun_object'
+                                - 'pronoun_disjunctive'
+                                - 'pronoun_possessive'
+    route: 'pronoms'
+    any: 'n-importe'
+    plurals: true
+    honorifics: false
+    generator:
+        enabled: true
+        startPronoun: 'il'
+        slashes: true
+    multiple:
+        name: 'Formes interchangeables'
+        description: >
+            De nombreuses personnes transgenres utilisent plus d'une forme et sont confortables
+            à l'idée de se faire appeler par n'importe laquelle de leur forme.
+            Certain.e.s aiment quand on alterne leur pronoms.
+        examples: ['il&elle', 'il&iel', 'elle&iel']
+    null: false
+    emoji: false
+    others: 'Autres pronoms'
+    sentence:
+        subdomains: ['mes', 'nos']
+        prefixes: ['/sont']
+        examples:
+            - 'mes.pronoms.fr/sont/iel/lea'
+            - 'mes.pronoms.fr/sont/on&elle'
+            - 'nos.pronoms.fr/sont/yelle/lea'
+
+pronunciation:
+    enabled: true
+    voices:
+        FR:
+            language: 'fr-FR'
+            voice: 'Lea'
+            engine: 'standard'
+        CA:
+            language: 'fr-CA'
+            voice: 'Gabrielle'
+            engine: 'neural'
+
+sources:
+    enabled: true
+    route: 'sources'
+    submit: true
+    mergePronouns:
+        they/them/themself: 'they'
+
+nouns:
+    enabled: true
+    route: 'dictionnaire'
+    collapsable: false
+    plurals: true
+    pluralsRequired: false
+    categories: []
+    submit: true
+    templates:
+        enabled: false
+
+inclusive:
+    enabled: false
+
+community:
+    route: 'calendrier'
+
+terminology:
+    enabled: true
+    published: true
+    categories:
+        -
+            key: 'orientation sexuelle'
+            text: 'orientation sexuelle'
+        -
+            key: 'orientation romantique'
+            text: 'orientation romantique'
+        -
+            key: 'orientation tertiaire'
+            text: 'orientation tertiaire'
+        -
+            key: 'genre'
+            text: 'genre'
+        -
+            key: 'expression du genre'
+            text: 'expression du genre'
+        -
+            key: 'modèle de relation'
+            text: 'modèle de relation'
+        -
+            key: 'langage'
+            text: 'langage'
+        -
+            key: 'attirance'
+            text: 'attirance'
+        -
+            key: 'politique'
+            text: 'politique'
+        -
+            key: 'préjugé'
+            text: 'préjugé'
+    route: 'terminologie'
+
+names:
+    enabled: false
+
+people:
+    enabled: false
+
+english:
+    enabled: false
+
+faq:
+    enabled: true
+    route: 'faq'
+
+links:
+    enabled: false
+    route: 'links'
+    blogRoute: 'blog'
+    links: []
+    mediaGuests: []
+    mediaMentions: []
+    recommended: []
+    blog: false
+
+contact:
+    enabled: true
+    route: 'contact'
+    authors:
+        -
+            footerName: 'kay'
+            username: 'jukefr'
+            footerAreas: 'merci beaucoup pour le domaine !'
+    team:
+        enabled: true
+        route: 'team'
+
+support:
+    enabled: true
+
+user:
+    enabled: true
+    route: 'compte'
+    termsRoute: 'termes'
+    privacyRoute: 'privacy' # TODO
+
+profile:
+    enabled: true
+    editorEnabled: true
+    defaultWords:
+        -
+            header: ~
+            values: ['[sans titre]', 'Mx.', 'M.', 'Mme.', 'MM.', 'Mmes.', 'Mlle.', 'Mlles.', 'Vve.', 'messieurs', 'monsieur', 'madame', 'mesdames', 'mademoiselle', 'mesdemoiselles', 'veuve']
+        -
+            header: ~
+            values: ['personne', 'homme', 'femme', 'demoiselle', 'monsieur', 'mec', 'meuf', 'garçon', 'fille', 'poto', 'fréro', 'sœurette']
+        -
+            header: ~
+            values: ['beauté', 'beau gosse', 'belle gosse']
+        -
+            header: ~
+            values: ['ami', 'partenaire', 'mec', 'meuf', 'petit ami', 'petite amie', 'mari', 'femme', 'kissmate', 'chéri', 'chérie', 'mon amour']
+    flags:
+        defaultPronoun: 'iel'
+
+calendar:
+    enabled: true
+    route: 'calendrier'
+
+census:
+    enabled: false
+
+redirects:
+    - { from: '^/dictionnaire/terminologie', to: '/terminologie' }

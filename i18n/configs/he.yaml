@@ -1,0 +1,188 @@
+locale: 'he'
+
+style:
+    dir: 'rtl'
+    fontHeadings: ['Quicksand']
+    fontText: ['Nunito']
+
+header: true
+
+pronouns:
+    enabled: true
+    morphemes:
+        - 'pronoun_subject'
+        - 'pronoun_object'
+        - 'possessive_determiner'
+        - 'possessive_pronoun'
+        - 'reflexive'
+    route: 'pronouns'
+    any: 'any'
+    plurals: false
+    honorifics: false
+    generator:
+        enabled: true
+        startPronoun: 'he'
+        slashes: true
+    multiple:
+        name: 'Interchangeable forms'
+        description: >
+            Many nonbinary people use more than one form interchangeably
+            and are fine with being called either of them.
+            Some like when others alternate between those forms when talking about them.
+        examples: ['he&she', 'he&they', 'she&they']
+    null: false
+    emoji: false
+    mirror:
+        route: 'mirror'
+        name: 'Mirror pronouns / Mirrorpronominal'
+        description: >
+            A person who uses mirror pronouns wants to be referred to with the same pronouns as the person talking.
+        example:
+            - 'Person A uses mirror pronouns.'
+            - 'Person B uses {/she=she/her}, so when she talks about person A, she uses “she/her” to refer to her.'
+            - 'Person C uses {/ze=ze/hir} interchangeably with {/fae=fæ/fær}, so when ze talks about person A, fea uses either ze/hir or fæ/fær to refer to fær.'
+    others: 'Other pronouns'
+
+pronunciation:
+    enabled: true
+    voices:
+        GB:
+            language: 'en-GB'
+            voice: 'Emma'
+            engine: 'neural'
+
+sources:
+    enabled: true
+    route: 'sources'
+    submit: true
+    mergePronouns: {}
+    extraTypes: ['avoiding', 'nounself']
+
+nouns:
+    enabled: true
+    route: 'dictionary'
+    collapsable: false
+    plurals: true
+    pluralsRequired: false
+    categories: []
+    submit: true
+    templates:
+        enabled: false
+
+community:
+    route: 'terminology'
+
+inclusive:
+    enabled: false
+
+terminology:
+    enabled: true
+    published: true
+    categories:
+        -
+            key: 'sexual orientation'
+            text: 'sexual orientation'
+        -
+            key: 'romantic orientation'
+            text: 'romantic orientation'
+        -
+            key: 'tertiary orientation'
+            text: 'tertiary orientation'
+        -
+            key: 'gender'
+            text: 'gender'
+        -
+            key: 'gender expression'
+            text: 'gender expression'
+        -
+            key: 'relationship model'
+            text: 'relationship model'
+        -
+            key: 'language'
+            text: 'language'
+        -
+            key: 'attraction'
+            text: 'attraction'
+        -
+            key: 'politics'
+            text: 'politics'
+        -
+            key: 'prejudice'
+            text: 'prejudice'
+    route: 'terminology'
+
+names:
+    enabled: false
+
+people:
+    enabled: false
+
+english:
+    enabled: false
+
+faq:
+    enabled: true
+    route: 'faq'
+
+links:
+    enabled: true
+    split: false
+    route: 'links'
+    blogRoute: 'blog'
+    links:
+        -
+            icon: 'globe-europe'
+            url: 'https://web.archive.org/web/20220928213020/http://pronoun.is/'
+            headline: 'Pronoun.is'
+            extra: '– inspiration for this website.'
+    academic: {}
+    mediaGuests: []
+    mediaMentions: []
+    recommended: []
+    blog: false
+    zine:
+        enabled: false
+
+contact:
+    enabled: true
+    route: 'contact'
+    team:
+        enabled: true
+        route: 'team'
+
+support:
+    enabled: true
+
+user:
+    enabled: true
+    route: 'account'
+    termsRoute: 'terms'
+    privacyRoute: 'privacy'
+
+profile:
+    enabled: true
+    editorEnabled: true
+    defaultWords:
+        -
+            header: 'Honorifics'
+            values: ['[no honorific]', 'mx.', 'mr.', 'ms.', 'sir', 'ma"am', 'madam', 'sai', 'mir', 'shazam', 'zam', 'comrade']
+        -
+            header: 'Person and family descriptions'
+            values: ['person', 'man', 'woman', 'lady', 'dude', 'enby', 'boy', 'girl', 'buddy', 'pal', 'bro', 'sis', 'sib']
+        -
+            header: 'Compliments'
+            values: ['pretty', 'handsome', 'cute', 'hot', 'sexy']
+        -
+            header: 'Relationship descriptions'
+            values: ['friend', 'partner', 'boyfriend', 'girlfriend', 'enbyfriend', 'joyfriend', 'husband', 'wife', 'kissmate', 'darling', 'beloved', 'boo']
+    flags:
+        defaultPronoun: 'they'
+
+calendar:
+    enabled: true
+    route: 'calendar'
+
+census:
+    enabled: false
+
+redirects: []

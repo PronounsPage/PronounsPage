@@ -1,0 +1,192 @@
+locale: 'ko'
+
+style:
+    fontHeadings: ['Nanum Gothic']
+    fontText: ['Nanum Gothic']
+
+header: true
+
+pronouns:
+    enabled: true
+    morphemes:
+        - 'pronoun'
+    route: 'pronouns'
+    any: 'any'
+    plurals: true
+    honorifics: true
+    generator:
+        enabled: true
+        startPronoun: '그'
+        slashes: true
+    multiple:
+        name: '교환 가능한 형태'
+        description: >
+            많은 논바이너리 사람들은 하나 이상의 형식을 서로 바꿔서 사용합니다.
+            둘 중 하나라고 불러도 괜찮습니다.
+            어떤 사람들은 다른 사람들이 그들에 대해 이야기할 때 이러한 형태를 번갈아 가며 사용하는 것을 좋아합니다.
+        examples: ['그와 그녀', '그와 그들', '그녀와 그들']
+    null:
+        routes: ['avoiding']
+        morphemes:
+            pronoun: '#'
+        examples: [':안드레아', ':S']
+    emoji:
+        description: '이모티콘 자체 대명사'
+        history: '{https://lgbta.wikia.org/wiki/Emojiself_Pronouns=이모티콘 자체 대명사}는 온라인 커뮤니케이션을 위한 것이며 발음해서는 안 됩니다.'
+        morphemes:
+            pronoun: '#'
+        examples: ['💫', '💙']
+    others: '기타 대명사'
+
+pronunciation:
+    enabled: true
+    voices:
+        KO:
+            language: 'ko-KR'
+            voice: 'Seoyeon'
+            engine: 'neural'
+
+sources:
+    enabled: true
+    route: '출처'
+    submit: true
+    mergePronouns: {}
+
+nouns:
+    enabled: true
+    route: '사전'
+    collapsable: false
+    plurals: true
+    pluralsRequired: false
+    categories: []
+    submit: true
+    templates:
+        enabled: false
+
+community:
+    route: '술어'
+
+inclusive:
+    enabled: false
+
+terminology:
+    enabled: true
+    published: true
+    categories:
+        -
+            key: '성적 지향'
+            text: '성적 지향'
+        -
+            key: '로맨틱 오리엔테이션'
+            text: '로맨틱 오리엔테이션'
+        -
+            key: '3차 오리엔테이션'
+            text: '3차 오리엔테이션'
+        -
+            key: '성별'
+            text: '성별'
+        -
+            key: '성별 표현'
+            text: '성별 표현'
+        -
+            key: '관계 모델'
+            text: '관계 모델'
+        -
+            key: '언어'
+            text: '언어'
+        -
+            key: '매력'
+            text: '매력'
+        -
+            key: '정치'
+            text: '정치'
+        -
+            key: '편견'
+            text: '편견'
+    route: '술어'
+
+names:
+    enabled: false
+
+people:
+    enabled: false
+
+english:
+    enabled: true
+    route: 'english'
+    pronounGroups:
+        -
+            name: '규범적 형태'
+            description:
+                - >
+                    <언어> 문법의 한계 때문에, 또는 단순히 그렇게 선호하기 때문에,
+                    많은 논바이너리 사람들은 단순히 "그" 또는 "그녀"를 사용하기로 결정합니다.
+                    – 출생 시 지정된 성별과 같거나 그 반대입니다.
+                    그렇다고 해서 그것들이 덜 논바이너리가 되는 것은 아닙니다! 대명사 ≠ 성별.
+            table: { on: '남성 명사', ona: '여성 명사' }
+
+faq:
+    enabled: true
+    route: 'faq'
+
+links:
+    enabled: true
+    split: false
+    route: '링크'
+    blogRoute: '블로그'
+    links:
+        -
+            icon: 'globe-europe'
+            url: 'https://web.archive.org/web/20220928213020/http://pronoun.is/'
+            headline: 'Pronoun.is'
+            extra: '– 웹사이트의 영감.'
+
+    academic: {}
+    mediaGuests: []
+    mediaMentions: []
+    recommended: []
+    blog: false
+
+contact:
+    enabled: true
+    route: '연락'
+    team:
+        enabled: true
+        route: '팀'
+
+support:
+    enabled: true
+
+user:
+    enabled: true
+    route: '어카운트'
+    termsRoute: '자귀'
+    privacyRoute: 'privacy' # TODO
+
+profile:
+    enabled: true
+    editorEnabled: true
+    defaultWords:
+        -
+            header: ~
+            values: ['[존경 없음]', 'mx.', '군', '양', '선생님', '씨', '부인님', '사이', '미르', '샤잠', '잠', '동료']
+        -
+            header: ~
+            values: ['사람', '남자', '여자', '아가씨', '녀석', '소년', '소녀', '친구', '단짝', '형', '언니', '형제', '동생']
+        -
+            header: ~
+            values: ['예쁘다', '멋있다', '귀렵다', '열렬하다', '섹시하다']
+        -
+            header: ~
+            values: ['친구', '파트너', '남자 친구', '여자 친구', '조이프렌드', '남편', '아내', '키스메이트', '자기', '사랑', '우우']
+    flags:
+        defaultPronoun: '그들'
+
+calendar:
+    enabled: true
+    route: 'calendar'
+
+census:
+    enabled: false
+
+redirects: []

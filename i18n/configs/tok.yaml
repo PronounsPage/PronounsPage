@@ -1,0 +1,136 @@
+locale: 'tok'
+
+style:
+    fontHeadings: ['Quicksand']
+    fontText: ['Nunito']
+
+header: true
+
+pronouns:
+    enabled: false
+    morphemes:
+        - 'pronoun'
+    route: 'nimi'
+    any: false
+    plurals: false
+    honorifics: false
+    generator:
+        enabled: false
+        startPronoun: 'ona'
+        slashes: true
+        autoOpen: true
+        description: false
+        disclaimer: false
+    null: false
+    emoji: false
+    mirror: false
+    prefix: '/li'
+
+pronunciation:
+    enabled: false
+    ipa: true
+    voices:
+        TOK:
+            language: 'es-US'
+            voice: 'Lupe'
+            engine: 'standard'
+
+sources:
+    enabled: false
+    mergePronouns: {}
+
+nouns:
+    enabled: false
+    route: 'dictionary'
+    collapsable: false
+    plurals: true
+    pluralsRequired: false
+    submit: true
+    templates:
+        enabled: false
+
+community:
+    route: 'kulupu-pi-nasin-toki'
+
+inclusive:
+    enabled: false
+
+terminology:
+    enabled: false
+
+names:
+    enabled: false
+
+people:
+    enabled: false
+
+english:
+    enabled: false
+
+faq:
+    enabled: true
+    route: 'sona'
+
+links:
+    enabled: false
+
+contact:
+    enabled: true
+    route: 'o-toki-tawa-mi'
+    authors:
+        -
+            footerName: 'jan Tepo'
+            username: 'tbodt'
+            footerAreas: 'li ante e toki li pali e ilo'
+        -
+            footerName: 'jan Anteja'
+            username: 'Avris'
+            footerAreas: 'li pali e ilo'
+        -
+            footerName: 'jan Sewe (soweli e wan esun)'
+            username: 'GiggyMantis'
+            footerAreas: 'li ante e toki'
+    team:
+        enabled: true
+        route: 'kulupu-pi-nasin-toki'
+
+support:
+    enabled: true
+
+user:
+    enabled: true
+    route: 'mi'
+    termsRoute: 'lawa'
+    privacyRoute: 'privacy' # TODO
+
+profile:
+    enabled: true
+    editorEnabled: true
+    defaultWords:
+        -
+            header: 'nimi nanpa wan'
+            values:
+                - 'jan'
+                - 'ijo'
+                - 'soweli'
+        -
+            header: 'kule'
+            values:
+                - 'meli'
+                - 'mije'
+                - 'tonsi'
+        -
+            header: ~
+            values: []
+        -
+            header: ~
+            values: []
+    longNames: true
+
+calendar:
+    enabled: false
+
+census:
+    enabled: false
+
+redirects: []

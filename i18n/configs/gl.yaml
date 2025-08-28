@@ -1,0 +1,209 @@
+locale: 'gl'
+
+style:
+    fontHeadings: ['Quicksand']
+    fontText: ['Nunito']
+
+header: true
+
+pronouns:
+    enabled: true
+    morphemes:
+        - 'definite_article'
+        - 'pronoun'
+        - 'inflection'
+        - 'de_pronoun'
+        - 'indefinite_article'
+        - 'plural_pronoun'
+        - 'de_plural'
+        - 'plural_definite_article'
+        - 'plural_indefinite_article'
+        - 'inflection_c'
+        - 'possessive'
+    grammarTables:
+        -
+            columnHeader:
+                -
+                    name: 'Pronombre'
+                -
+                    name: 'Pr. de objeto directo'
+                -
+                    name: 'Artículo determinado'
+                -
+                    name: 'Artículo indeterminado'
+                -
+                    name: 'Flexión'
+            sections:
+                -
+                    header:
+                        name: 'Singular'
+                    variants:
+                        -
+                            cells:
+                                - 'pronoun'
+                                - 'de_pronoun'
+                                - 'definite_article'
+                                - 'indefinite_article'
+                                -
+                                    morpheme: 'inflection'
+                                    prefix: '-'
+                -
+                    header:
+                        name: 'Plural'
+                    variants:
+                        -
+                            cells:
+                                - 'plural_pronoun'
+                                - ~
+                                - 'plural_definite_article'
+                                - 'plural_indefinite_article'
+                                -
+                                    morpheme: 'inflection'
+                                    prefix: '-'
+                                    suffix: 's'
+    route: 'pronomes'
+    any: 'any'
+    plurals: false
+    honorifics: false
+    generator:
+        enabled: true
+        startPronoun: 'ele'
+        slashes: false
+    multiple:
+        name: 'Formas intercambiáveis'
+        description: 'Muitas pessoas não binárias usam mais de uma forma intercambiavelmente e se sentem cómodas com qualquer das opções.'
+        examples: ['ele&ela', 'ele&elu', 'ela&elu']
+    null: false
+    emoji: false
+    others: 'Outros pronomes'
+    shortMorphemes: 3
+
+pronunciation:
+    enabled: true
+    voices: {}
+
+sources:
+    enabled: true
+    route: 'fontes'
+    submit: true
+    mergePronouns: {}
+
+nouns:
+    enabled: true
+    route: 'dicionario'
+    collapsable: false
+    plurals: false
+    pluralsRequired: false
+    categories: []
+    submit: true
+    templates:
+        enabled: false
+
+community:
+    route: 'terminologia'
+
+inclusive:
+    enabled: false
+
+terminology:
+    enabled: true
+    published: true
+    categories:
+        -
+            key: 'orientação sexual'
+            text: 'orientação sexual'
+        -
+            key: 'orientação romântica'
+            text: 'orientação romântica'
+        -
+            key: 'orientação terciária'
+            text: 'orientação terciária'
+        -
+            key: 'gênero'
+            text: 'gênero'
+        -
+            key: 'expressão de gênero'
+            text: 'expressão de gênero'
+        -
+            key: 'modelo de relação'
+            text: 'modelo de relação'
+        -
+            key: 'linguagem'
+            text: 'linguagem'
+        -
+            key: 'atração'
+            text: 'atração'
+        -
+            key: 'política'
+            text: 'política'
+        -
+            key: 'preconceito'
+            text: 'preconceito'
+    route: 'terminologia'
+
+names:
+    enabled: false
+
+people:
+    enabled: false
+
+english:
+    enabled: false
+
+faq:
+    enabled: true
+    route: 'perguntas'
+
+links:
+    enabled: false
+    route: 'ligações'
+    blogRoute: 'blog'
+    links: []
+    mediaGuests: []
+    mediaMentions: []
+    recommended: []
+    blog: false
+
+contact:
+    enabled: true
+    route: 'contato'
+    team:
+        enabled: true
+        route: 'team'
+
+support:
+    enabled: true
+
+user:
+    enabled: true
+    route: 'conta'
+    termsRoute: 'termos'
+    privacyRoute: 'privacy' # TODO
+
+profile:
+    enabled: true
+    editorEnabled: true
+    defaultWords:
+        -
+            header: ~
+            values: ['senhor', 'senhora', 'senhore', 'dom', 'dona', 'done', 'tu', 'você']
+        -
+            header: ~
+            values: ['persona', 'home', 'mulher', 'garoto', 'garota', 'garote', 'rapaz', 'rapariga', 'raparigue', 'cara']
+        -
+            header: ~
+            values: ['lind_', 'formos_', 'bonit_', 'bel_', 'sexy']
+        -
+            header: ~
+            values: ['parceir_', 'namorad_', 'marid_', 'espos_', 'outra metade']
+    flags:
+        defaultPronoun: 'el_'
+
+calendar:
+    enabled: true
+    route: 'calendario'
+
+census:
+    enabled: false
+
+redirects: []

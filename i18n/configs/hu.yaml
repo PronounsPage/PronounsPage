@@ -1,0 +1,190 @@
+locale: 'hu'
+
+style:
+    fontHeadings: ['Quicksand']
+    fontText: ['Nunito']
+
+header: true
+
+pronouns:
+    enabled: false
+
+pronunciation:
+    enabled: false
+
+sources:
+    enabled: false
+    route: 'forrás'
+    submit: true
+    mergePronouns: {}
+
+nouns:
+    enabled: true
+    route: 'szótár'
+    collapsable: false
+    plurals: true
+    pluralsRequired: false
+    categories: []
+    submit: true
+    templates:
+        enabled: false
+
+community:
+    route: 'terminológia'
+
+inclusive:
+    enabled: false
+
+terminology:
+    enabled: true
+    published: true
+    categories:
+        -
+            key: 'sexual orientation'
+            text: 'szexuális orientáció'
+        -
+            key: 'romantic orientation'
+            text: 'romantikus orientáció'
+        -
+            key: 'tertiary orientation'
+            text: 'harmadlagos orientáció'
+        -
+            key: 'gender'
+            text: 'nem'
+        -
+            key: 'gender expression'
+            text: 'nemi kifejezés'
+        -
+            key: 'relationship model'
+            text: 'kapcsolati modell'
+        -
+            key: 'language'
+            text: 'nyelv'
+        -
+            key: 'attraction'
+            text: 'vonzódás'
+        -
+            key: 'politics'
+            text: 'politika'
+        -
+            key: 'prejudice'
+            text: 'előítélet'
+    route: 'terminológia'
+
+names:
+    enabled: false
+
+people:
+    enabled: false
+
+english:
+    enabled: false
+
+faq:
+    enabled: true
+    route: 'gyik'
+
+links:
+    enabled: true
+    split: false
+    route: 'linkek'
+    blogRoute: 'blog'
+    links:
+        -
+            icon: 'globe-europe'
+            url: 'https://pronoun.is/'
+            headline: 'Pronoun.is'
+            extra: '– inspiráció ehhez a weboldalhoz.'
+    academic: {}
+    mediaGuests: []
+    mediaMentions: []
+    recommended: []
+    blog: false
+    zine:
+        enabled: false
+
+contact:
+    enabled: true
+    route: 'érintkezés'
+    team:
+        enabled: true
+        route: 'csapat'
+
+support:
+    enabled: true
+
+user:
+    enabled: true
+    route: 'fiók'
+    termsRoute: 'feltételek'
+    privacyRoute: 'adatvédelem'
+
+profile:
+    enabled: true
+    editorEnabled: true
+    defaultWords:
+        -
+            header: 'Tiszteletteljes modor'
+            values:
+                - '[nincs udvariasság használata]'
+                - 'mx.'
+                - 'úr'
+                - 'hölgy.'
+                - 'uram'
+                - 'asszonyom'
+                - 'madám'
+                - 'sai'
+                - 'mir'
+                - 'shazam'
+                - 'zam'
+                - 'elvtárs'
+        -
+            header: 'Személy- és Családleírások'
+            values:
+                - 'személy'
+                - 'férfi'
+                - 'nő'
+                - 'hölgy'
+                - 'srác'
+                - 'enby'
+                - 'fiú'
+                - 'lány'
+                - 'haver'
+                - 'pajtás'
+                - 'tesó'
+                - 'nővér'
+                - 'testvér'
+        -
+            header: 'Dicséretek'
+            values:
+                - 'szép'
+                - 'jóképű'
+                - 'cuki'
+                - 'dögös'
+                - 'szexi'
+        -
+            header: 'Kapcsolati leírások'
+            values:
+                - 'barát'
+                - 'partner'
+                - 'pasi'
+                - 'barátnő'
+                - 'enbybarát'
+                - 'örömbarát'
+                - 'férj'
+                - 'feleség'
+                - 'csóktárs'
+                - 'drágám'
+                - 'szeretett'
+                - 'boo'
+    flags:
+        defaultPronoun: 'they'
+
+calendar:
+    enabled: true
+    route: 'naptár'
+
+census:
+    enabled: false
+
+redirects: []

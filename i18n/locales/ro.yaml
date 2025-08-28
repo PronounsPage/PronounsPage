@@ -1,0 +1,1762 @@
+title: 'Pronouns.page'
+domain: 'ro.pronouns.page'
+description: 'Utlizarea pronumelor personale și a limbajului neutru în limba română.'
+
+home:
+    link: 'Start'
+    header: 'Pronume'
+    headerLong: 'Listă cu pronume'
+    welcome: 'Bine ai venit la pronouns.page!'
+    intro: >
+        Noi creăm o sursă de informații despre limbajul neutru și non-binar.
+    why: 'Care-i treaba cu pronumele?'
+    about:
+        - >
+            Cu toții avem pronume. Sunt acele cuvinte pe care le folosim atunci când ne referim la cineva, fără a-i
+            menționa numele de fiecare dată. Cei mai mulți oameni folosesc {/el=„el/lui”} și {/ea=„ea/ei”}, așadar
+            deseori presupunem pe care dintre acestea să le folosim, bazându-ne pe înfățișarea persoanei respective.
+            Însă, nu este întocmai așa de simplu…
+        - >
+            Genul este complicat. Nu toți „arată” ca genul cu care se identifică. Unele persoane preferă să li se spună
+            în alte feluri decât ai presupune. Alții pur și simplu nu intră în categoria de „masculin” sau „feminin” și
+            preferă un limbaj mai neutru.
+        - >
+            Acest website te ajută să-ți distribui un link care le arată celorlalți pronumele tale, folosite în exemple
+            contextuale, pentru a le putea prezenta oamenilor cum dorești să ți se adreseze.
+        - >
+            „De ce contează?” Din simplă decență umană. Nu i-ai zice Anei „Ștefania” doar pentru că ție îți place mai
+            mult acel nume sau pentru că „are față de Ștefania”. Sau chiar dacă <em>ar avea</em> „Ștefania” pe
+            certificatul său de naștere, dar îl urăște nespus de mult și îi place mai degrabă numele de „Ana”. Este
+            aceeași poveste și cu pronumele – dacă dorești să fii politicos, adresează-te cum se cuvine. Singura
+            diferență este că, de obicei, le cunoaștem numele, dar nu și pronumele. Ne introducem altora folosindu-ne
+            doar numele, nu și pronumele. A venit vremea să schimbăm acest lucru!
+    pronouns: 'Listă de pronume populare'
+    generator:
+        header: 'Generator'
+        description: >
+            Poți folosi acest instrument pentru a-ți genera un link cu exemple contextuale
+            în care pronumele tale sunt folosite corect.
+        button: 'Arată'
+        header2: 'Generează un link'
+        base: 'Bazat pe'
+        alt: 'De asemenea poți introduce formele substituibile în câmpuri diferite, de ex.: <code>el&ea</code> = „el” sau „ea”.'
+        pronunciation: 'Poți specifica și pronunția dupa un caracter-conductor, folosind IPA, ex.: <code>faer|fɛɹ</code> = „faer” pronunțat ca /fɛɹ/.'
+        compressedAlternative: 'Folosește formatul mai scurt'
+    whatisit: 'Care-i treaba cu pronumele?'
+    mission:
+        header: 'Misiunea noastră'
+        summary: 'Noi luptăm pentru libertate, respect și incluziune în limbaj.'
+        freedom: >
+            <strong>Libertate</strong>
+            – pentru ca oricine să-și poată folosi <em>pentru ei înșiși</em>
+            orice pronume simt ei că îi descriu cel mai bine.
+        respect: >
+            <strong>Respect</strong>
+            – pentru ca pronumele <em>altora</em> să fie respectate.
+        inclusivity: >
+            <strong>Incluziune</strong>
+            – pentru ca atunci când ne referim la o persoană pe care nu o cunoaștem sau la un grup de oameni,
+            să nu le asumăm genul și să nu-i excludem sub absolut niciun motiv.
+
+pronouns:
+    header: 'Pronume'
+    headerLong: 'Listă cu pronume'
+    examples:
+        header: 'Utilizarea pronumelor în propoziții'
+    plural: 'Plural'
+    intro: 'Pronumele mele sunt'
+    normative: 'Normativ'
+    alt:
+        button: 'Generează un link cu forme substituibile'
+        header: 'Forme subsituibile'
+        raw: 'substituibile'
+    generated: 'Aceste pronume au fost create cu ajutorul unui generator. Echipa Pronouns.page nu își asumă responsabilitatea.'
+    any:
+        header: 'Orice pronume'
+        short: 'oricare'
+        description: >
+            Chiar dacă pentru majoritatea persoanelor este foarte important ca oamenii să folosească pronumele potrivite
+            pentru ei, pe alții nu îi deranjează să le fie adresați în orice fel – atâta timp cât îți poți da seama din
+            context despre cine se vorbește.
+        options: 'vezi pronumele [share]{/pronume=aici}.'
+    null:
+        header:
+            evitare: 'Evitarea pronumelor cu gen'
+            fara-pronume: 'fără pronume'
+            nume: 'doar nume'
+        short:
+            fara-pronume: 'fără pronume'
+        description: >
+            Unele persoane preferă să nu folosească niciun pronume, fiind referiți după nume, după inițială sau
+            evitând pronumele folosind voce pasivă sau restructurând propozițiile.
+            Vezi: {https://web.archive.org/web/20211214214513/https://twitter.com/lypomania/status/1290274971642544128=ghidul lui lypomania (în lb. engleză)},
+            {https://web.archive.org/web/20230326021305/https://www.lgbtqia.wiki/wiki/Nullpronominal=Nul-pronominal pe LGBTA Wiki (în lb. engleză)}
+    others: 'Alte forme'
+    othersRaw: 'altele'
+    or: 'sau'
+    grammarTable: 'Tabel'
+    slashes:
+        description: 'descriere'
+
+sources:
+    header: 'Surse'
+    headerLong: 'Exemple din texte culturale'
+    headerLonger: 'Limbajul neutru în textele culturale'
+    subheader: 'Corpus de texte al limbajului neutru'
+    toc: 'Cuprins'
+    type:
+        Book: 'Cărți'
+        Article: 'Articole'
+        Movie: 'Filme'
+        Series: 'Seriale'
+        Song: 'Muzică'
+        Poetry: 'Poezii'
+        Comics: 'Comics'
+        Game: 'Jocuri'
+        Other: 'Altele'
+    submit:
+        header: 'Adaugă un exemplu'
+        type: 'Tipul de sursă'
+        author: 'Autor'
+        title: 'Titlu'
+        extra: 'Mai multe informații (traducător, numele ziarului, …)'
+        year: 'Data publicației (versiunea în limba română)'
+        fragments: 'Fragmente'
+        fragmentsInfo: 'Poți marca pronumele relevante folosind paranteze pătrate: „Apoi \[\[ei]] au văzut cum \[\[ele]] \[\[i-]]au făcut totul \[\[lui]]”'
+        spoiler: 'Marchează ca spoiler'
+        pronouns: 'Ce pronume au fost folosite?'
+        pronounsInfo: 'Scrie cea mai simplă formă a pronumelui, la fel cum este scrisă și în sursă, de ex: „ei”, „elx/lux”, „el&ea”'
+        comment: 'Scrie un comentariu'
+        link: 'Link către conținut'
+        images: 'Imagini'
+        action: 'Trimite'
+        thanks: 'Îți mulțumim pentru contribuție!'
+        another: 'Trimite încă o sugestie.'
+        moderation: 'Propunerile vor trebui să fie aprobate înainte de a apărea.'
+        key: 'Cheie'
+        keyInfo: 'Identificator pentru a lega această sugestie cu celelalte variante lingvistice ale ei.'
+    otherVersions: 'În alte limbi'
+    referenced: 'Exemple de utilizări'
+
+nouns:
+    header: 'Dicționar'
+    headerLong: 'Dicționar al limbajului neutru'
+    headerLonger: 'Dicționar al limbajului neutru' # same thing
+    description: 'Nu contează doar pronumele! Verifică și dicționarul nostru al limbajului neutru.'
+    intro:
+        - >
+            Incluziunea și limbajul neutru nu înseamnă doar să respecți pronumele cuiva.
+            Sunt și descrierea serviciului, poziției, relației sale etc.
+            într-un mod în care nu asumă genul lor.
+            Nu toți profesorix sunt „profesori/profesoare”. Nu fiecare soțix este un „soț” sau o „soție”.
+        - >
+            Când te referi la o persoană al cărei gen nu îl ști,
+            unui grup de persoane de genuri mixte,
+            sau mai ales unei persoane non-binare ce preferă neutralitatea,
+            folosește formele neutre.
+        - >
+            Mai jos este prezentat un dicționar cu unele cuvinte de care să ai grijă.
+            Poți contribui la el și să-ți adaugi sugestiile.
+
+    approved: 'intrări aprobate'
+    pending: 'în curs de moderare'
+    edit: 'Propune o schimbare'
+    edited: 'A propus o schimbare la'
+    editing: 'Modifici o intrare deja existentă'
+    empty: 'Niciun cuvânt nu a fost găsit potrivit criteriilor date'
+
+    submit:
+        action: 'Trimite'
+        actionLong: 'Trimite un cuvânt'
+        thanks: 'Mulțumim pentru contribuție!'
+        another: 'Trimite încă unul'
+        moderation: 'Contribuțiile trebuie să fie aprobate înainte de a apărea.'
+
+    template:
+        header: 'Folosește un șablon'
+        root: 'Rădăcină'
+
+    masculine: 'masculin'
+    masculineShort: 'masc.'
+    feminine: 'feminin'
+    feminineShort: 'fem.'
+    neuter: 'neutru'
+    neuterShort: 'n.'
+
+    singular: 'singular'
+    singularShort: 'sg.'
+    plural: 'plural'
+    pluralShort: 'pl.'
+
+    image: 'Imagine'
+
+community:
+    header: 'Comunitate'
+    headerLong: 'Comunitatea queer'
+
+terminology:
+    header: 'Terminologie'
+    headerLong: 'Dicționar despre terminologia queer'
+    info:
+        - >
+            Majoritatea termenilor și frazelor legate de comunitatea LGBTQ+
+            sunt folosite ca inserții englezești în textele românești.
+            Dorim să prezentăm un glosar al acestor termeni, să îi definim
+            și să propunem traduceri românești acestora.
+    term: 'Termen'
+    original: 'Etimologie'
+    category: 'Categorie'
+    images: 'Imagini suplimentare, din afara catalogului de steaguri'
+    definition: 'Definiție'
+    categories:
+        sexual_orientation:
+            name: 'Orientare sexuală'
+            description: 'De cine este atrasă o persoană în mod sexual'
+        romantic_orientation:
+            name: 'Orientare romantică'
+            description: 'De cine este atrasă o persoană în mod romantic'
+        # tertiary_orientation:
+        attraction:
+            name: 'Atracție'
+            description: 'De cine este atrasă o persoană în alte feluri'
+        gender:
+            name: 'Gen'
+            description: 'Cine este o persoană'
+        gender_expression:
+            name: 'Expresia genului'
+            description: 'Felul în care o persoană își arată genul'
+        relationship_model:
+            name: 'Modelul de relație'
+            description: 'Cum arată relația unei persoane'
+        language:
+            name: 'Limbaj'
+            description: 'Limbaj legat de LGBTQIA+'
+        politics:
+            name: 'Politică'
+            description: 'Termeni legați de protestele pentru eliberarea persoanelor queer'
+        prejudice:
+            name: 'Prejudiciu'
+            description: 'Termeni legați de ura și discriminarea persoanelor queer'
+
+faq:
+    header: 'Întrebări'
+    headerLong: 'Întrebări adresate frecvent'
+    questions:
+        nonbinary:
+            question: 'Ce este termenul „non-binar”?'
+            answer:
+                - >
+                    Genul este mult mai complicat decât o simplă diferență dintre bărbat și femeie. Chiar și dintr-un
+                    punct de vedere biologic, putem diferenția sexul cromozomial, sexul genetic, sexul hormonal, sexul
+                    fenotipic… Ele nu sunt necesar egale între ele și nu trebuie să fie binare.
+                    {https://web.archive.org/web/20220719055510/https://twitter.com/RebeccaRHelm/status/1207834357639139328=(mai multe informații (în lb. Engleză)
+                    aici)}. Și când ajungem la aspectul cultural, „genul” este o construcție socială. În funcție de timp
+                    și locație, a fi „o femeie” sau „un bărbat” poate însemna a avea diferite drepturi, sarcini, norme….
+                    În Europa, bărbații purtau tocuri și ștrampi/dres, iar persoanele native din America de Nord au
+                    recunoscut al treilea gen de secole {https://gender.wikia.org/wiki/Two-Spirit=(două-spirite)} etc.,
+                    etc.
+                - >
+                    Termenul de „non-binar” este un termen-umbrelă ce cuprinde identitățile oamenilor ce nu cuprind
+                    diferențierii binare bărbat/femeie. El include persoanele care sunt
+                    {https://gender.wikia.org/wiki/Agender=agen}, {https://gender.wikia.org/wiki/Gender_Fluid=gen fluid},
+                    {https://gender.wikia.org/wiki/Demigirl=demi-fete},
+                    {https://gender.wikia.org/wiki/Demiboy=demi-băieți}, și
+                    {https://gender.wikia.org/wiki/Non-binary=multe, multe altele}.
+                - >
+                    Termenul non-binar nu este chiar ceva „între” masculinitate și feminitate. Mai de grabă „după”.
+                    Persoanele non-binare nu trebuie să fie androgine, nu trebuie să folosească pronume neutre etc.. Este
+                    vorba de a fi liber de genuri, nu de a crea altele.
+        why-respect:
+            question: 'De ce ar trebui să respect unele pronume <em>ciudate</em>?'
+            answer:
+                - >
+                    Pentru că adresarea persoanelor în felul în care vor să fie adresate este baza relațiilor sociale.
+                    Nu ai striga-o pe Ana „Ștefania”, nu ai lăsa „domnule”/„doamnă” când te-ai adresa șefului tău etc.
+                    Și sunt anumite persoane ce nu vor să fie adresate nici ca „{/el=el}” și nici ca „{/ea=ea}”.
+                    Dacă nu accepți asta, te pune pe <em>tine</em> într-un statut rău.
+                - >
+                    „Pronumele ciudate” sunt doar o chestiune cu care trebuie să te obișnuiești.
+        made-up:
+            question: 'Pronumele astea sunt făcute!'
+            answer:
+                - >
+                    Da. Chiar sunt. La fel ca orice alt cuvânt din fiecare limbă.
+                    Unele cuvinte sunt doar mai vechi ca altele.
+        how-to-know:
+            question: 'Cum aflu felul în care să mă adresez cuiva?'
+            answer:
+                - >
+                    Poți întreba! Da, poate fi un pic jenant, dar cu cât o facem mai mult, cu atât devine mai obișnuit.
+                    Dacă putem întreba pe cineva de numele său, de ce nu și pronumele?
+                - >
+                    (Doar, te rugăm, nu pune întrebarea ca „ești băiat sau fată?”. Întrebarea asta impune că există doar
+                    două răspunsuri corecte, și sugerează curiozitate nesănătoasă despre genitalele cuiva. În schimb, ai
+                    putea întreba „care sunt pronumele tale?” sau „cum ar trebui să mă refer la tine?”)
+                - >
+                    Este important să normalizăm și spunerea pronumelor când ne introducem cuiva. „Bună, sunt Mihai,
+                    {/el=el/lui}”. Nu-i așa de greu - dar pentru persoanele trans și non-binare înseamnă foarte mult!
+                    Este și mai ușor online: doar pune-ți pronumele tale (sau un link către exemplele de pe website-ul
+                    nostru) în biografie.
+                - >
+                    Ține minte că multe persoane pot folosi un nume diferit și un set de pronume diferite în funcție de
+                    situație. Poate nu sunt încă {/terminologie#coming out=„ieșiți”} la prieteni sau la colegii de muncă,
+                    dar poate sunt mai confortabili în jurul prietenilor, trăind adevărul lor. Gândește-te bine, poate ar
+                    trebui să îi întrebi „ce pronume ar trebui să folosesc în fața șefului tău?” etc.
+                - >
+                    Unele persoane dau mai multe pronume, de ex: „{/el&ea=el/ea}” sau „{/ei&el=ei/el}”. Asta înseamnă că
+                    le plac toate formele acestea. De obicei, primul este cel preferat.
+        who-uses-it:
+            question: 'Măcar folosește cineva astea?'
+            answer:
+                - >
+                    Da! Milioane de persoane non-binare de peste tot din lume. Fiecare pronume listat aici are pe cineva
+                    care chiar îl folosește în viața de zi cu zi.
+        authority:
+            question: 'Sunt aceste pronume non-binare aprobate de vreo autoritate?'
+            answer:
+                - >
+                    Limbajul nu este vreo magie antică, dată de Dumnezeu, pusă în piatră. E doar un lucru pe care îl
+                    folosim pentru a comunica. Când îl schimbăm ca o societate, și când lumea din jurul nostru se
+                    schimbă, ajustăm limba pe care o folosim pentru a putea descrie mai bine. Noi suntem utilizatorii ei,
+                    deci <em>noi suntem autoritatea</em>
+                - >
+                    Dicționarele nu se grăbesc să adauge aceste schimbări, dar asta nu înseamnă că schimbările respective
+                    sunt false în vreun fel. Dar eventual formele noi, dacă folosite destul de des, vor fi incluse în
+                    dicționare. De exemplu,
+                    {https://www.merriam-webster.com/words-at-play/singular-nonbinary-they=Merriam Webster}, acceptă
+                    folosința lui {https://en.pronouns.page/they=„they” la singular} ca un pronume non-binar în limba
+                    Engleză
+                - >
+                    Poți citi câteva {https://scholar.google.com/scholar?hl=en&q=neopronouns=lucrări academice} despre
+                    neo-pronume în lb. Engleză.
+        bio:
+            question: 'De ce mi-aș pune pronumele în biografie pe rețelele de socializare?'
+            answer:
+                - >
+                    Dacă ești cis (= nu trans) și folosești „{/el=el}” sau „{/ea=ea}” potrivit genului tău, ai crede că
+                    pronumele tale sunt <em>evidente</em>. Și da, poate e adevărat - cât timp numele tău este menționat
+                    în profil (și e tradițional masculin sau feminin) sau dacă ai o poză cu tine ca avatar. Majoritatea
+                    oamenilor nu au - deci e greu să ghicești cum doresc să fie adresați.
+                - >
+                    Dar de obicei e mai mult de-atât: pronumele tale pot fi „evidente”, dar există oameni ale căror
+                    pronume nu sunt. Ei vor să fie adresați corect, chiar și dacă nu „trec” drept genul lor, chiar și
+                    dacă nu sunt tranziționați (sau chiar dacă nu vor să se tranziționeze în general). Persoanele
+                    non-binare, de obicei, „nu arată non-binar” - nu cerem nimănui androginie.
+                - >
+                    Distribuirea pronumelor noastre e foarte importantă pentru persoanele trans, non-binare sau
+                    non-conformate de gen. Din păcate, asta ne evidențiază, dar dacă și persoanele cis fac la fel,
+                    înseamnă foarte mult pentru noi. Ne face să ne simțim mai confortabili, siguri și bine veniți
+                    {https://avris.it/blog/why-everyone-should-have-pronouns-in-their-bio=(mai multe motive (în lb.
+                    Engleză) aici).}
+        change:
+            question: 'Îmi pot schimba pronumele?'
+            answer:
+                - >
+                    Normal! Nimeni nu trebuie să fie surpins când cineva își schimbă viziunile, stilul, hobby-urile…
+                    Deci, de ce ar fi ciudat că cineva și-a descoperit o parte a identității sale, a început să nu-i mai
+                    placă numele său, și-a descoperit o etichetă care i se potrivește mai bine etc.?
+        get-used-to:
+            question: 'E ciudat că nu mă pot obișnui cu <em>noile mele</em> pronume?'
+            answer:
+                - >
+                    Chiar deloc! După atâția ani în care ai folosit pronumele genului atribuit la naștere, este greu să
+                    te adaptezi la cele noi.
+                - >
+                    Pronumele ≠ genul. Genul tău nu se va schimba drastic doar din cauza că ai devenit confuz când cineva
+                    te-a strigat „ei”. Nu-ți face griji, experimentează. Vezi ce ți se potrivește cel mai bine.
+        preferred-pronouns:
+            question: 'De ce n-aș putea spune „pronume preferate”?'
+            answer:
+                - >
+                    Pentru că fraza asta sugerează că pronumele cuiva sunt doar o fiță. Dacă cineva doar „preferă” să fie
+                    strigată „ea”, nu s-ar simți _foarte_ rău dacă o strigăm „el”, nu? Arată a bărbat până la urmă, deci
+                    va fi mai ușor pentru mine!
+                - >
+                    Nu! Sunt pronumele noastre, nu „pronumele noastre preferate”. Sunt numele nostru, nu „numele nostru
+                    preferat”. Dacă îți pasă de prietenii tăi trans, non-binari și de cei dragi, adresează-te corect.
+        gender-pronouns:
+            question: 'De ce n-aș putea spune „pronumele genului”?'
+            answer:
+                - >
+                    Pentru că genul ≠ pronumele. Pronumele sunt doar gramatică. Persoanele non-binare pot folosi pronume
+                    binare. Unele lesbiene folosesc {/el=el/lui} din motive culturale etc.
+                - 'Doar spune „pronume”.'
+        bigger-problems:
+            question: 'Nu există probleme mai importante de rezolvat? Nu ar trebui să ne concentrăm pe foametea globală în loc de niște pronume?'
+            answer:
+                - >
+                    Aceeași problemă poate fi banală pentru unii, dar foarte importantă pentru alții.
+                    Imaginează-ți că aproape fiecare propoziție pe care o auzi despre tine, este construită gramatical pe o falsă realitate a identității tale,
+                    încât până și conversațiile simple te fac să te simți disforic, indiferent despre ce este vorba…
+                - >
+                    Există tot felul de probleme în lumea aceasta, dar nu ar trebui să le comparăm între ele
+                    pentru a le elimina pe cele pe care <em>nu prea vrem</em> să le rezolvăm.
+                    Suntem opt miliarde de oameni pe această planetă – putem reuși să reparăm mai multe probleme simultan!
+                    Fiecare persoană are nevoi și resurse diferite.
+                - >
+                    Colectivul nostru nu are destule resurse pentru a hrăni toată lumea, pentru a opri războaie
+                    sau pentru a înceta încălzirea globală. Ce avem, totuși, sunt abilitățile și energia pentru a forma și
+                    promova un limbaj mult mai inclus – așadar asta facem, în loc să ne dăm bătuți și să nu facem nimic
+                - >
+                    Respectarea pronumelor și identităților altor persoane nu necesită mult efort.
+                    Chiar dacă ești o persoană ce rezolvă cele mai mari provocări ale umanității,
+                    poți ușor să nu fi transfobic.
+        why-two-forms:
+            question: 'De ce sunt pronumele date de obicei în două forme, precum „ea/ei”, în loc să zică doar „ea” sau în loc să listeze toate formele?'
+            answer:
+                - >
+                    În română sunt trei forme ale pronumelor personale ce au gen (+ articolele lor), așadar dacă dorim să fim preciși,
+                    ar trebui să le listăm pe toate, de ex: „el/lui/însuși/l-” sau „ea/ei/însăși/-o”.
+                    Deja complicăm lucrurile, iar alte limbi străine necesită chiar și mai multe informații decât atât
+                    (de ex: în poloneză {https://zaimki.pl/jak-dzia%C5%82aj%C4%85-zaimki=sunt până la 12 forme ale pronumelor personale legate de gen},
+                    plus sufixele diferite pentru substantive, adjective și verbe).
+                    Dar, de obicei, nu sunt necesare toate informațiile acestea pentru o simplă introducere,
+                    așadar tot setul de pronume poate fi „compresat” în doar „el”, „ea”, „ei” etc.
+                - >
+                    Pe de-o altă parte, reducând la doar o singură formă nu va avea avantajul de a adăuga context în plus.
+                    Dacă o persoană vede doar „xe” în biografia cuiva și nu sunt întocmai familiarizați cu neo-pronumele „{/xe=xe/său}”,
+                    le va fi greu să înțeleagă acel „xe” pus la întâmplare.
+                    Dar a devenit o convenție standard ca „xxx/yyy” să fie un „set de pronume” –
+                    deci există o șansă mai mare ca, văzând „xe/său”, să se înțeleagă imediat că acestea sunt pronume.
+                - >
+                    Adăugarea unei a doua (sau, uneori, a treia) formă, poate, de asemenea, să scape de anumite ambiguități,
+                    de ex: între {/ze/hir/însuși=ze/hir} și {/ze/zir/însuși=ze/zir}.
+                - >
+                    Pe scurt, convenția de două forme a fost un compromis pentru a face pronumele
+                    mai scurte și pentru a le face mai evidente că un șir de litere la întâmplare este un
+                    set de pronume.
+                    Convenția aceasta a devenit atât de populară încât am incorporat „/”-ul chiar și în logoul nostru
+        flags:
+            question: 'Poți adăuga steagul ăsta? Poți scoate steagul ăla?'
+            answer:
+                - 'Nu.'
+                - >
+                    Menținerea unei liste de steaguri și de etichete este o sarcină epuizantă pentru echipa noastră. Este
+                    și provocătoare din punctul de vedere a filtrării trollilor și a vandalizatorilor. Nu vrem să fim
+                    poliția identității și nu vrem nici să pierdem tot timpul având grijă de steaguri. Acesta este un
+                    proiect legat de limbaj și pronume până la urmă, nu de steaguri. Ele sunt doar un bonus.
+                - >
+                    Am făcut cât am putut să creăm o listă cu steagurile cele mai populare și, din câte știm, cele mai
+                    acceptate. Nu plănuim să extindem sau să micșorăm lista aceea.
+                - >
+                    Suntem conștienți că anumite steaguri poate nu sunt plăcute de unii (ex: din cauza unei istorii ale
+                    TERF-ilor încercând să preia un termen și să-l facă transfobic, din cauza multiplelor definiții
+                    derutante sau chiar din cauza aspectelor de viață ale caracterelor mitice). Suntem și noi înșiși
+                    queer și trans, ne pasă de frații noștri trans. Din păcate, este foarte greu să faci asemenea decizii
+                    când primim mesaje de la persoane trans care doresc să adauge un steag cu care se identifică și de la
+                    alte persoane trans care cer să îl scoată, deoarece cumva dăunează. Nu e de parcă istoria fiecărei
+                    etichete este clară sau de parcă există vreo sursă autoritară pentru a căuta. Și chiar și dacă
+                    queerfobicii încearcă să facă unii termeni jignitori, noi credem în puterea comunității să revendicăm
+                    acești termeni.
+                - >
+                    Dacă nu-ți place un steag, nu-l folosi. Dacă steagul tău nu există, încarcă-l (va fi marcat ca
+                    „generat de utilizator” pentru a mitiga vandalismul).
+        custom-pronouns:
+            question: 'Pronumele mele nu sunt listate'
+            answer:
+                - >
+                    Avem un generator pe pagina de pornire, îl poți folosi pentru a crea un link către orice pronume care
+                    îți place.
+                - >
+                    Poți să listezi cele trei forme folosind slash-uri, de ex: {/el/lui/însuși=el/lui/însuși}. Ține minte
+                    că <strong>toate cele trei forme</strong> trebuie să se afle în acest caz, altfel aplicația poate
+                    doar să ghicească ce vrei să spui.
+        app:
+            question: 'Există vreo aplicație de mobil pentru pronouns.page?'
+            answer:
+                - >
+                    Crearea aplicațiilor de mobil pentru mai multe platforme necesită efort în plus,
+                    iar, în momentul de față, ne-am decis să ne concentrăm pe alte obiective.
+                - >
+                    Dar acest website este o {https://web.dev/learn/pwa/progressive-web-apps/=aplicație web progresivă},
+                    ceea ce înseamnă că îl poți {https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Installing#add_to_home_screen=adăuga pe ecranul de pornire}
+                    în browserul tău și va apărea ca orice altă aplicație 😉
+        unlisted-cards:
+            question: 'E posibil ca cineva să-mi caute cardul?'
+            answer:
+                - >
+                    Nu publicăm nicio listă cu numele de utilizator prin care cineva să poată căuta sau deschide unul
+                    câte unul. Oamenii ar trebui să-ți știe numele de utilizator doar dacă le dai un link către cardul
+                    tău (sau dacă l-au ghicit).
+                - >
+                    Prin {https://developers.google.com/search/docs/advanced/crawling/block-indexing=noindex} și
+                    {https://developers.google.com/search/docs/advanced/robots/intro=robots.txt} cerem motoarelor de
+                    căutare să ignore cardurile. Ține minte că nu toate respectă aceste directive și că le-am adăugat
+                    abia recent, deci paginile care au găsit deja carduri (ex: când căutătoarele lor dau de un link către
+                    cardul tău Pronouns.Page postat de către tine public) s-ar putea să le mai țină în cache pentru un
+                    anumit timp.
+                - >
+                    Tu decizi ce-i în cardul tău – ține minte că lucrurile pe care le pui acolo (ex: linkuri către
+                    rețelele tale sociale), ar putea ajuta pe cineva să te identifice.
+        verified-links:
+            question: 'Cum verific linkurile din cardul meu?'
+            answer:
+                - >
+                    În {/cont=setările contului tău} poți conecta și deconecta mai multe conturi third-party, ceea ce te
+                    lasă să le folosești pentru a te loga. Dacă decizi să publici și un link către profilul tău
+                    third-party în cardul tău, atunci linkul va fi marcat cu un scut ([shield-check]). El va include și
+                    un tag <code>rel="me"</code> pentru ca serviciile precum Mastodon să poată verifica autenticitatea și
+                    invers. Funcția asta merge doar cu Mastodon și Twitter până acum.
+        mutiple-cards:
+            question: 'Pot avea mai multe carduri sub un singur cont?'
+            answer:
+                - >
+                    Asta trebuie să fie cea mai cerută funcție de până acuma! 😅
+                    Suntem de acord cu ideea asta, ar ajuta persoanele ce doresc să aiba carduri separate pentru
+                    uz public și pentru prieteni apropiați.
+                    Din păcate, funcția aceasta necesită <em>o groază</em> de schimbări în cod, la fel și testare.
+                    Vom încerca s-o prioritizăm, dar neavând timp destul, nu putem promite nicio dată specifică.
+                    Până atunci, poți crea încă un cont separat pentru cazuri de genul și vei putea
+                    comuta între acesta și contul tău principal ușor. Ține minte că acest lucru necesită
+                    un alt nume de utilizator.
+        customise-opinions:
+            question: 'Pot să-mi personalizez câmpul „legenda/opinii” mai mult?'
+            answer:
+                - >
+                    Lângă opțiunile implicite (precum „Da”, „În glumă”, „Nu”) poți specifica propriile tale alegeri.
+                    Cele care au existat înainte să adăugăm funcția de personalizare trebuie să rămână la fel,
+                    pentru a putea face cardurile mai previzibile și consistente.
+                    Oricine dă de un card și vede, să zicem, o intrare roz boldată cu o iconiță în formă de inimă,
+                    va realiza, fără sa verifice legenda, că acea opțiune este adorată de persoana respectivă.
+                    Opiniile adăugate pot fi personalizate, totuși.
+                - >
+                    Nu plănuim să adăugăm suport pentru culori complet personalizate (adică să alegi <em>absolut orice</em> hex code),
+                    deoarece am dori să le alegem noi pentru a fi siguri că au destul contrast, pot fi distinse
+                    și au o versiune întunecată – pentru ca și cardurile să fie mai lizibile și accesibile
+        deletion-bug:
+            question: 'Când apăs pe „șterge” nimic nu se întâmplă'
+            answer:
+                - >
+                    Câteva butoane de pe website-ul nostru, de obicei legate de lucruri ireversibile,
+                    arată un pop-up care te întreabă „ești sigurix că vrei să faci XYZ?”.
+                    Sțim deja că anumite extensii de browser au impresia că aceste pop-upuri sunt
+                    o reclamă sau o cerere de cookies, așadar le ascund.
+                - >
+                    Încercăm să fim cât mai expliciți care element e care în HTML-ul nostru, pentru
+                    a ajuta asemenea extensii să le distingă, dar e foarte dificil să acomodăm
+                    acest lucru pentru absolut toate extensiile care există.
+                - >
+                    Înainte de a raporta o eroare, te rog verifică dacă dezactivarea unor asemenea extensii îți rezolvă problema.
+
+links:
+    header: 'Linkuri'
+    headerLong: 'Linkuri extra'
+    links: 'Linkuri extra'
+    recommended: 'Noi recomandăm și'
+    blog: 'Blog'
+    mediaShort: 'Media'
+    media: 'Pronouns.page în media'
+    social: 'Rețele de socializare'
+    languageVersions: 'Versiuni în alte limbi'
+
+people: ~
+
+english: # TODO
+    header: 'English'
+    headerLong: 'An overview in English'
+    headerLonger: 'An overview of Romanian gender-neutral language'
+    description: 'If you don''t speak Romanian, yet are still interested in how this language tries to cope with the omnipresent binaries and the gendered structure, we''ve prepared a short overview of those ideas in English.'
+    intro:
+        - >
+            Although Romanian doesn't gramatically have a neutral pronoun to describe a person,
+            that doesn't stop us from using any other pronoun as neutral, or inventing new ones.
+            The most popular one of them all is the plural masculine „ei/lor”,
+            though some may use the plural feminine „ele/lor” instead.
+            That doesn't make them any less non-binary! As we all know, pronouns ≠ gender.
+            Some non-binary people also tend to use neo-pronouns like „elx/lux” or any other english neo-pronoun.
+        - >
+            As for the gendered words (adjectives and nouns), we try to append an „-ix” to
+            the masculine forms of the specific adjective/noun. Therefore, „frumos/frumoasă” transforms
+            into „frumosix”, and many other words follow this path as well.
+
+contact:
+    header: 'Contact'
+    authors: 'Autorii site-ului'
+    faq: >
+        Înainte de a ne scrie, citește {/intrebari=întrebările adresate frecvent} - răspunsul întrebării tale se poate afla
+        deja acolo.
+    technical: >
+        Ai vreo problemă tehnică sau vreo întrebare? Te rog include-ți numele tău de utilizator și cât mai multe detalii posibile
+        (ce spune eroarea? ești pe telefon sau pe calculator? ce browser folosești?
+        ce pași putem urmări pentru a reproduce problema? poți atașa o captură sau o înregistrare a ecranului? etc.).
+    hate: >
+        Vrei să ne trimiți emailuri queerfobice?
+        Lasă-te baltă, nu discutăm cu trolli.
+        Ne ia mai puțin timp să te dăm pe mut și să-ți băgăm mesajul în folderul de spam decât ți-a luat ție să-l scrii.
+    language: >
+        Suntem o echipă internațională – persoanele ce au creat o versiune lingvistică specifică
+        pot să nu fie aceleași persoane care îți vor citi mesajul.
+        Deci, dacă e posibil, apreciem dacă ne-ai contacta <strong>în engleză sau în poloneză</strong>.
+    team:
+        name: 'Colectivul „Consiliul Limbajului Neutru”'
+        nameShort: 'Colectiv'
+        description: >
+            Suntem un colectiv queer dedicat să asambleze, să cerceteze, să formeze și să promoveze
+            limbajul neutru și non-binar.
+            Noi suportăm și acțiuni față de egalitate și justiție socială.
+        extra: []
+        logo: 'Sigla colectivului este o combinație dintre simbolul transgen și o bulă de dialog ce simbolizează limbajul.'
+        members: 'Membrii actuali'
+        member: 'Membru al colectivului'
+        upcoming: 'Versiunile lingvistice viitoare'
+        join:
+            header: 'Alătură-te!'
+            encouragement: >
+                Îți pasă de limbajul neutru și non-binar?
+                Vrei să ajuți colectivul nostru ce îl promovează? Grozav!
+                Orice ajutor în plus e bine venit!
+            areasIntro: 'Zonele în care ne-ai putea ajuta sunt:'
+            areas:
+                - 'extinderea și moderarea dicționarelor și ale glosarelor,'
+                - 'extinderea și moderarea listei de surse,'
+                - 'crearea graficilor și ale postărilor de pe rețelele de socializare,'
+                - 'răspunderea la mesajele directe,'
+                - 'moderarea profilelor,'
+                - 'crearea unei alte versiuni în altă limbă,'
+                - 'traducerea,'
+                - 'coordonarea procesului de a crea versiuni lingvistice,'
+                - 'scrierea postărilor pe blog,'
+                - 'programarea,'
+                - '…'
+            allies: >
+                Unele chestii necesită perspectiva unei persoane non-binare, altele nu chiar.
+                De aceea invităm și aliații binari.
+            how: 'Cum ni te alături? Trimite-ne un email la {mailto:contact@pronouns.page=contact@pronouns.page}, în care să:'
+            application:
+                - 'te prezinți,'
+                - 'dai un link către profilul tău de pronouns.page,'
+                - 'pui un link către rețeaua ta de socializare,'
+                - 'menționezi dacă ai vreo experiență în munca activistă,'
+                - 'spui cu ce ai vrea să ne ajuți.'
+            warning: >
+                Momentan avem destule persoane ce ne ajută cu engleza și cu moderarea,
+                deci ține minte că se poate să nu avem ce să-ți dăm de muncă, dacă asta te interesa.
+                Dar ne poți ajuta în alte locuri (treabă tehnică, design, grafici etc.)
+                și alte limbi (inclusiv cele care sunt deja suportate, dar le trebuie de ex: traduceri pentru noi funcții).
+    contribute:
+        header: 'Contribuie'
+        intro: >
+            Pronouns.page este un proiect cu sursă publică, creat de către voluntari.
+            Îți poți adăuga și tu contribuția! Aici sunt câteva locuri unde ți-am aprecia ajutorul.
+            Contribuitorii activi vor fi invitați in echipă.
+        entries:
+            header: 'Adaugă intrări'
+            description: >
+                Multe secțiuni ale site-ului (cuvinte, terminologia queer, dicționarul inclusiv…) au o opțiune cu care poți adăuga sau modifica intrări.
+                Dacă tu consideri că ceva lipsește sau este incorect, nu ezita să-ți trimiți intrarea.
+        translations:
+            header: 'Adaugă sau corectează traduceri'
+            description: >
+                Este vreo traducere greșită sau lipsă?
+                Apasă pe butonul „Propune o traducere” din footer și urmărește instrucțiunile.
+        version:
+            header: 'Creează o nouă versiune lingvistică'
+            description: >
+                Instrucțiunile pentru crearea unei noi versiuni lingvistice se află
+                {https://en.pronouns.page/new-version=aici} (în lb. Engleză). Înainte de a te apuca, te rog
+                {/contact=contactează-ne} pentru a te coordona cu alte persoane ce lucrează la aceeași traducere.
+        technical:
+            header: 'Trimite un pull request'
+            description: >
+                Sarcinile tehnice sunt gestionate pe {https://gitlab.com/PronounsPage/PronounsPage/-/boards=această tablă kanban}.
+                Doar alege o sarcină neasociată din coloana “To Do”, asociază-ți-o și apucă-te să lucrezi la ea.
+                Să nu-ți fie frică să pui întrebări!
+            footer: 'Sarcini tehnice'
+        design:
+            header: 'Instrucțiuni și resurse pentru design'
+    groups:
+        description: >
+            Noi suntem un colectiv queer dedicat să asambleze, să cerceteze, să formeze și să promoveze limbajul neutru
+            și non-binar. Noi suportăm și acțiunile îndreptate către egalitate și justiție socială.
+
+support:
+    header: 'Suport'
+    description: >
+        Dacă dorești să donezi pentru server, domeniu, stickere etc. sau pur și simplu să le cumperi autorilor o bere,
+        poți folosi linkurile de mai jos:
+    bankAccount: 'Transfer bancar'
+    ad: 'Reclamă'
+
+user:
+    header: 'Cont'
+    headerLong: 'Contul tău'
+    tokenExpired: 'Încercare expirată. Te rugăm să reîmprospătezi pagina și să încerci din nou.'
+    login:
+        help: >
+            Pentru a te loga sau pentru a crea un cont,
+            poți folosi ori butoanele de rețele de socializare,
+            ori să-ți introduci emailul în câmpul de mai jos,
+            iar apoi să confirmi folosind codul pe care l-ai primit pe email.
+        placeholder: 'Email (sau numele de utilizator, dacă te-ai înregistrat deja)'
+        action: 'Loghează-te'
+        emailSent: 'Ți-am trimis un email cu un cod format din 6 cifre. Introdu-l aici. Codul poate fi folosit o singură dată și rămâne valid timp de 15 minute de la trimiterea email-ului.'
+        userNotFound: 'Utilizatorul nu a fost găsit.'
+        email:
+            subject: 'Codul tău de logare este {{code}}'
+            instruction: 'Pentru a-ți confirma adresa de e-mail, folosește acest cod:'
+            extra: 'Dacă nu ai aprobat trimiterea acestui cod, pur și simplu ignoră acest mail.'
+        why: >
+            Crearea unui cont te ajută să-ți administrezi cardurile ({/@example=ca acesta}).
+        passwordless: 'Acest website nu stochează parole. Mai multe informații {https://avris.it/blog/passwords-are-passé=aici}.'
+        instancePlaceholder: 'Instanță'
+        domainPlaceholder: 'Domeniu'
+        deprecated: 'Nesigur'
+        depreciationNotice: >
+            Acesta nu-i un furnizor de autentificare sigur.
+            <a href="%link%" target="_blank" rel="noopener">Verifică acest link pentru mai multe detalii</a>.
+            Îți recomandăm să fii sigurix că ai și o altă metodă de logare.
+    code:
+        action: 'Validează'
+        invalid: 'Codul nu este valid.'
+    account:
+        changeUsername:
+            header: 'Nume de utilizator'
+            action: 'Schimbă numele de utilizator'
+            invalid: 'Numele de utilizator trebuie să conțină între 4 și 16 caractere și poate avea doar numere, litere, puncte, cratimi și sublinii.'
+            taken: 'Acest nume de utilizator este deja folosit.'
+            nonascii: >
+                Atenție: dacă decizi să folosești un nume de utilizator ce conține caractere
+                non-ASCII, ține minte că, în anumite contexte, linkul către profilul tău va fi
+                codificat ca un text mai puțin frumos „@%encoded%”
+        changeEmail:
+            header: 'Adresă de email'
+            action: 'Schimbă emailul'
+            invalid: 'Adresa de email nu este validă.'
+            taken: 'Această adresă de email este deja folosită.'
+    logout: 'Deconectează-te @%username%'
+    avatar:
+        header: 'Avatar'
+        change: 'Schimbă'
+        failed: 'Te rog reconectează-ți contul de social media pentru a-ți repara avatarul.'
+    deleteAccount: 'Șterge-ți contul @%username%'
+    deleteAccountConfirm: 'Ești sigurix că dorești să îți ștergi contul definitiv? Această acțiune este ireversibilă!'
+    socialConnection:
+        list: 'Conexiuni cu rețele de socializare'
+        connect: 'Conectează-te'
+        refresh: 'Reîmprospătează'
+        disconnect: 'Deconectează-te'
+        disconnectConfirm: 'Ești sigurix că dorești să ștergi această conexiune? (Poți intra în cont cu ajutorul adresei tale de email %email%)'
+    mfa:
+        header: 'Autentificare în mai mulți factori'
+        init: >
+            Scanează codul acesta QR (sau introdu codul de mai jos) în aplicatia ta TOTP de autentificare (de ex: {https://authy.com/=Authy})
+            și apoi introdu tokenul care este generat.
+        recovery:
+            header: 'Cod de recuperare'
+            save: >
+                Salveaza următoarele coduri de recuperare într-un loc sigur.
+                Vei putea să le folosești pentru a sări peste AMMF în cazul în care ai pierdut dispozitivul cu care te autentificai.
+            saved: 'OK, le-am salvat!'
+            enter: 'Introdu codul de recuperare'
+        cancel: 'Anulează'
+        enabled: 'Activat'
+        enable: 'Activează AMMF'
+        disable: 'Dezactivează AMMF'
+        disableConfirm: 'Ești sigurix că dorești să dezactivezi AMMF?'
+    removeInactive:
+        email:
+            subject: 'Contul tău Pronouns.page este inactiv și va fi șters'
+            content: >
+                Salut! Noi curățăm periodic baza noastră de date
+                pentru a elibera numele de utilizator nefolosite.
+                Se pare că nu ai creat niciun card și nu te-ai logat de ceva timp.
+                Poți păstra contul prin crearea unui card, altfel va fi șters într-o săptămână.
+                Dacă nu dorești să păstrezi contul, nu trebuie să faci nimic.
+            clarification: >
+                Dacă ești confuz de acest email, deoarece ai deja un card,
+                este posibil să fii creat două conturi și să fii uitat de unul dintre ele.
+                Acest email este pentru:
+            cta: 'Creează un card'
+    qr:
+        header: 'Cod QR'
+        download: 'Descarcă codul QR'
+    modMessage:
+        subject: 'Mesaj de la un moderator'
+        intro: 'Salut! Unul dintre moderatorii noștri ți-a trimis următorul mesaj:'
+        respond: 'Dacă dorești să răspunzi, poți pur și simplu să răspunzi acestui email.'
+    socialLookup: 'Permite ca profilul meu să fie căutat cu ajutorul identificatorilor social-media (precum @)'
+    socialLookupWhy: '(este util pentru integrări, boți de Discord, extensii de browser, …)'
+    accountSwitch:
+        add: 'Adaugă un cont'
+        helper: >
+            Pe un cont poți avea doar un card pentru fiecare limbă, iar acestea sunt legate printr-un nume de utilizator comun (@).
+            Dar poate dorești să ai mai multe conturi independente, de exemplu unul pentru footerul adresei de email de serviciu
+            și să ai unul separat pentru prietenii buni. Dacă le adaugi aici, vei putea comuta ușor între aceste conturi.
+    tooManyAttempts: 'Prea multe încercări greșite. Contul tău va fi blocat temporar. Te rog reîncearcă mai târziu.'
+
+profile:
+    description: 'Descriere'
+    names: 'Nume'
+    pronouns: 'Pronume'
+    pronounsInfo: >
+        Poți introduce un <strong>pronume</strong> (de ex: „ei” sau „ea”), un <strong>link</strong> (ex:
+        „https://ro.pronouns.page/ne”) sau cele trei forme (ex: „el/lui/însuși”). Ține minte că <strong>toate cele
+        trei forme</strong> sunt necesare în cazul acesta, altfel, aplicația poate doar să ghicească ce vrei să spui.
+        Poți folosi {/pronume#generator=<strong>generatorul</strong>} pentru a completa câteva exemple contextuale
+        cu pronumele tale. Dacă pronumele tale urmăresc {/pronume#nameself=<strong>modelul nameself</strong>}, poți să
+        folosești două puncte (de ex: „:stea”).
+    pronounsNotFound: 'Format necunoscut. Te rog verifică instrucțiunile de mai sus!'
+    words: 'Cuvinte'
+    wordsColumnHeader: 'Titlul coloanei'
+    birthday: 'Vârstă'
+    birthdayInfo: 'Nu îți publicăm data nașterii, doar vârsta.'
+    flags: 'Steaguri'
+    flagsInfo: 'Trage din steagurile de mai jos și introdu-le aici.'
+    flagsCustom: 'Încarcă steaguri personalizate'
+    flagsCustomWarning: 'Acest steag a fost încărcat de către un utilizator. Echipa Pronouns.page nu este responsabilă pentru el.'
+    flagsAsterisk: 'Aceasta nu este o identitate queer, dar o includem pentru persoanele ce sunt queer în alte feluri (de ex: persoanele trans straight).'
+    links: 'Linkuri'
+    linksRecommended: 'Recomandăm să adaugi linkuri la'
+    verifiedLinks:
+        header: 'Linkuri verificate'
+        info: >
+            Linkurile pe care le pune cineva public în profilul său vor fi marcate cu un scut
+            dacă sunt verificate prin logarea în furnizorul de autentificare dat,
+            sau de un tag <code>rel="me"</code> ducând înapoi la card.
+            Linkurile noastre includ și un tag <code>rel="me"</code> pentru ca site-urile externe să-ți poată verifica și cardul tău.
+    timezone:
+        header: 'Fus orar'
+        placeholder: 'Selectează-ți fusul orar'
+        info: >
+            Dacă completezi acest câmp, cardul tău le va spune oamenilor <strong>cât este ceasul acolo unde
+            locuiești</strong>. Dacă dorești, îți poți publica și locația ta aproximativă.
+        detect: 'Detectează'
+        publishArea: 'Publică-ți continentul pe card'
+        publishLocation: 'Publică-ți zona pe card'
+        time: 'Este ora %time% într-o zi de %weekday% în fusul meu orar'
+        approximate: 'Este doar o locație aproximativă'
+        areas:
+            Africa: 'Africa'
+            America: 'America'
+            Antarctica: 'Antarctica'
+            Arctic: 'Arctic'
+            Asia: 'Asia'
+            Atlantic: 'Atlantic'
+            Australia: 'Australia'
+            Europe: 'Europa'
+            Indian: 'India'
+            Pacific: 'Pacific'
+    column: 'Coloana'
+    opinions:
+        header: 'Legendă/opinii'
+        description: 'Descriere…'
+        colours:
+            _: '(Culoarea fontului…)'
+            pink: 'Roz'
+            red: 'Roșu'
+            orange: 'Portocaliu'
+            green: 'Verde'
+            blue: 'Albastru'
+            grey: 'Gri'
+            yellow: 'Galben'
+            teal: 'Albastru-verzui'
+            purple: 'Mov'
+            brown: 'Maro'
+        styles:
+            _: '(Stil…)'
+            bold-italics: 'Îngroșat italic'
+            bold: 'Îngroșat'
+            italics: 'Italic'
+            small: 'Mic'
+        validation:
+            missingIcon: 'Iconița este obligatorie'
+            missingDescription: 'Descrierea este obligatorie'
+            duplicateIcon: 'Iconița trebuie să fie unică'
+            duplicateDescription: 'Descrierea trebuie să fie unică'
+            invalidOpinion: 'Iconița selectată nu a fost găsită în legenda de mai sus'
+            kys: 'Termenii și Condițiile noastre nu permit încurajarea rănitului și/sau suicidului.'
+        custom: 'personalizat, adăugat de către utilizator:'
+    expendableList:
+        more: '… și alți %count% itemi'
+        show: '(apasă pentru a vizualiza)'
+    header: 'Carduri'
+    list: 'Cardurile tale'
+    init: 'Creează un card'
+    show: 'Arată'
+    edit: 'Editează'
+    delete: 'Șterge'
+    deleteConfirm: 'Ești sigurix că vrei să ștergi acest card?'
+    editor:
+        header: 'Editor de card'
+        save: 'Salvează-ți cardul'
+        defaults: 'Restaurează la setările implicite'
+        propagate: 'Împrăștie această schimbare în fiecare limbă'
+    opinion:
+        yes: 'Da'
+        jokingly: 'În glumă'
+        close: 'Doar dacă suntem apropiați'
+        meh: 'Ok'
+        no: 'Nu'
+    banner: >
+        Poți folosi site-ul nostru și pentru a crea un card {/@example=ca acesta},
+        conținând numele tale, pronumele tale, steagurile tale, cuvintele tale preferate etc.
+        Apoi poți pune un link către el în biografie sau în footer-ul emailului.
+        Doar creează un cont {/cont=aici}.
+    bannerButton: 'Creează un card'
+    card:
+        link: 'Poză cu cardul'
+        generate: 'Generează'
+        generating: 'Se generează… Poate dura câteva minute.'
+    empty: 'Persoana aceasta nu are încă niciun card.'
+    personal:
+        header: 'Personal'
+        description: 'Doar tu poți vedea această secțiune'
+    language:
+        header: 'Limbă'
+        description: 'Cardul lui @%username% este valabil și în următoarele limbi'
+    circles:
+        header: 'Cercul meu'
+        info: >
+            În acest câmp îți poți menționa <strong>persoanele cele mai apropiate</strong>
+            cu tot cu informații despre ce cuvinte folosești pentru a-i descrie
+            (de ex: „iubit” / „iubită” / „partenerix”). Nu suntem o platformă socială,
+            aceasta <strong>nu este o listă de urmăritori/prieteni</strong>,
+            de aceea lungimea listei acesteia este destul de limitată.
+            Ține minte că persoanele pe care le menționezi <strong>vor putea vedea acest lucru</strong> –
+            și te-ar putea raporta pentru hărțuire, dacă decizi să spui lucruri negative despre dânșii.
+            Dacă o conexiune în cercul tău este reciprocă, va fi marcată cu [s:shield-check].
+        relationship: 'Relație (ex: „partener”, „cea mai bună prietenă”)'
+        mutual: 'Conexiunea aceasta este reciprocă'
+        yourMentions:
+            header: 'Mențiunile cercului tău'
+            description: >
+                Aceasta-i o listă cu persoanele ce te-au adăugat în cercul lor. Dacă le adaugi înapoi, o bifă
+                [s:shield-check] va apărea pe cardurile voastre.
+        validation:
+            userNotFound: 'Acest utilizator nu există'
+            required: 'Câmpul pentru relație este obligatoriu'
+        removeSelf:
+            action: 'Scoate-te'
+            confirm: 'Ești sigurix că dorești să-ți scoți profilul din cercul lui @%username%?'
+    sensitive:
+        header: 'Avertizare despre conținut'
+        info: >
+            Unele conținuturi pot fi permise de către {/termeni=Termeni și Condiții}, dar pot să nu fie adecvate pentru
+            minori, pot să declanșeze atacuri traumatice unor oameni etc.. Te rog fii respectuosix cu persoanele care îți vor
+            vizita cardul și avertizează-le dinainte. Câteva exemple de avertizări de genul pot fi „mențiuni despre
+            alcool”, „insinuări sexuale”, „mențiuni despre o situație queerfobică”…
+        display: 'Continuă înspre card'
+        hide: 'Blurează cardul'
+        email:
+            subject: 'O avertizare de conținut a fost aplicată profilului tău'
+            content: 'Un moderator ți-a aplicat următoarele avertizări de conținut:'
+    example: 'Vezi cardul @example'
+    share:
+        customise: 'Personalizează linkul'
+        local: 'Link către versiunea aceasta lingvistică'
+        atAlternative: 'Folosește notația /u/'
+        pronouns: 'Include pronumele'
+    flagsCustomForm:
+        label: 'Nume etichetă'
+        description: '(opțional) O descriere scurtă a etichetei'
+        link: '(opțional) Link pentru mai multe informații'
+        alt: '(opțional) Text alternativ ce descrie aspectul steagului (vezi mai jos)'
+        altExample: 'Un exemplu cum ar putea fi structurat un text alternativ'
+    backup:
+        header: 'Back-up'
+        headerShort: 'Back-up'
+        export:
+            action: 'Generează back-up'
+            success: 'Un fișier de back-up este în curs de generare, descărcarea ar trebui să înceapă în curând'
+        import:
+            action: 'Restaurează back-upul'
+            success: 'Back-upul tău a fost restaurat cu succes! Pagina se va reîmprospăta.'
+        error:
+            signature: 'Semnătură invalidă! Nu se poate verifica integritatea fișierului'
+    pronunciation:
+        ipa: 'Pronunție folosind IPA'
+    markdown:
+        enable: 'Activează sintaxa Markdown pentru cardul tău.'
+        features: 'Apasă pentru a vedea funcțiile Markdown suportate'
+        examples:
+            - 'text **îngroșat**'
+            - 'text _italic_'
+            - 'un fragment de `cod`'
+            - 'niște text ~~barat~~'
+            - 'text ==evidențiat=='
+            - 'text sub formă de ^superscript^'
+            - 'text sub formă de ~subscript~'
+            - 'folosește bara inversă (backslash) pentru a \_scăpa\_ de această sintaxă'
+    calendar:
+        info:
+            - 'În secțiunea aceasta îți poți crea propriul tău calendar ce va apărea pe cardul tău.'
+            - >
+                Poți alege din lista de evenimente din Calendarul Queer, sau îți poți adăuga zilele importante ție,
+                precum o aniversare a coming-outului tău, schimbarea numelui tău etc.
+        customEvents:
+            header: 'Evenimente personale'
+            disclaimer: 'Acesta este un eveniment personal adăugat de către autor'
+            name: 'Numele evenimentului (ex: „mi-am schimbat numele”)'
+            comment: 'Comentariu (opțional)'
+            validation:
+                missingName: 'Numele evenimentului este necesar'
+                missingDate: 'Data este necesară'
+                invalidDate: 'Data aleasă nu este validă'
+        publicEvents:
+            header: 'Evenimente din calendarul Queer'
+
+share: 'Distribuie'
+
+crud:
+    approve: 'Aprobă'
+    hide: 'Ascunde'
+    remove: 'Șterge'
+    removeConfirm: 'Ești sigurix că dorești să stergi acest lucru?'
+    edit: 'Editează'
+    add: 'Adaugă'
+    filter: 'Filtrează'
+    filterLong: 'Filtrează lista…'
+    search: 'Caută…'
+    all: 'Toate'
+    author: 'Adăugat de'
+    saved: 'Schimbările s-au salvat cu succes!'
+    loginRequired: '{/cont=Loghează-te} pentru a trimite o intrare'
+    copy: 'Copiază linkul'
+    download: 'Descarcă %name%'
+    loadAll: 'Încarcă tot…'
+    validation:
+        genericForm: 'Formularul trimis este invalid. Repară greșelile și trimite-l din nou.'
+        listMaxLength: 'Numărul maxim de elemente din lista aceasta este de: %maxlength%.'
+        invalidLink: 'Format URL invalid'
+    alt: 'Text alternativ'
+
+footer:
+    license: >
+        {https://gitlab.com/PronounsPage/PronounsPage=Codul sursă} și conținutul sunt sub licența {/license=OQL}.
+    links: 'Date de contact, rețele de socializare'
+    legal: 'Legal'
+    financial: 'Transparență financiară'
+    technical: 'Tehnic'
+    sibling: 'Proiecte asemănătoare'
+    stats:
+        header: 'Statistici'
+        overall: 'toate versiunile lingvistice'
+        current: 'doar această versiune'
+        keys:
+            users: 'Utilizatorix înregistrațix'
+            cards: 'Carduri'
+            visitors: 'Vizitatorix unicix'
+            pageviews: 'Vizualizări ale paginii'
+            realTimeVisitors: 'Persoane online'
+            visitDuration: 'Media duratei vizitării'
+            uptime: 'Timpul de funcționare'
+            responseTime: 'Media timpului de răsp.'
+        month: 'lună'
+    using: >
+        Folosim {https://www.gradientmagic.com/=gradientmagic.com} și
+        {https://fonts.google.com/noto/specimen/Noto+Color+Emoji=Emojiuri Noto Color}
+    version: 'Versiunea:'
+    source: 'Codul sursă'
+
+notFound:
+    message: 'Pagina nu a fost găsită'
+    back: 'Întoarce-te la pagina principală'
+
+authRequired:
+    message: 'Trebuie să te loghezi pentru a vedea acest site'
+    go: 'Către pagina de conectare'
+
+confirm:
+    header: 'Ești sigurix?'
+    yes: 'Da, sunt sigurix'
+    no: 'Nu, anulează'
+    ok: 'OK'
+    save: 'Salvează'
+    dismiss: 'Inchide'
+
+terms:
+    header: 'Termeni și Condiții'
+    lastUpdate: 'Actualizat ultima oară la data de'
+    consent: 'Creându-ți un cont, accepți {/termeni=Termenii și Condițiile}.'
+    # you can either leave the terms untranslated, or translate it and include the following disclaimer:
+    translationDisclaimer: >
+        Această pagină este o traducere auxiliară.
+        Singura versiune legală a Termenilor este cea în limba engleză, aflată
+        {https://en.pronouns.page/terms=aici}.
+    content:
+        intro: >
+            Acești termeni conduc accesul și utilizarea ta al acestui serviciu furnizat de către
+            <strong>Pronouns.page</strong> și alte domenii și subdomenii înrudite,
+            operate de colectivul „Consiliul Limbajului Neutru”
+            și de Nero Network (NL, KVK 88409120)
+            care poate fi contactat prin email:
+        consent: >
+            Prin folosirea serviciilor, ești de acord cu acești termeni și accepți
+            colectarea și procesarea datelor așa cum este descris în
+            {/confidentialitate=Politica de Confidențialitate}.
+        accounts:
+            header: 'Utilizatorii și conturile'
+            age: >
+                Nu poți crea un cont, dacă ți se interzice accesul din cauza legilor jurisdicției.
+                Nu poți crea un cont, dacă ai sub 13 ani.
+                Dacă ai sub 16 ani, ai nevoie de consimțământul unei persoane cu responsabilitatea de părinte/tutore legal.
+            authentication: >
+                Când creezi un cont cu noi, tu ești responsabil să ai grijă de metoda de autentificare
+                pe care o folosești pentru a-l accesa
+                (parola de la contul tău de email și/sau platforma de socializare).
+                Ești de acord să nu o dezvălui nimănui altcuiva.
+                Trebuie să ne spui imediat când vezi vreo spărtură de securitate
+                sau vreo utilizare neautorizată a contului tău.
+            termination: >
+                Noi putem să îți oprim sau suspendăm contul tău imediat, fără niciun alt anunț,
+                cu orice motiv, inclusiv să-ți suspendăm permanent contul dacă încalci termenii aceștia.
+            inactivity: >
+                Conturile fără niciun card și fără activitate în ultimele 30 de zile
+                vor fi șterse, iar numele lor de utilizator eliberate.
+        content:
+            header: 'Conținut'
+            ownership: >
+                Conținutul pe care îl postezi pe acest serviciu este al tău.
+                Postândul, ești de acord ca noi să avem voie să-l folosim,
+                copiem, reproducem, procesăm, adaptăm, modificăm, publicăm, transmitem, arătăm
+                și să-l distribuim oriunde, fără licență, în orice fel.
+            liability: >
+                Nu susținem și nu garantăm adevăr sau siguranța conținutului postat de alți utilizatori
+                ai acestui serviciu, și mai ales orice link către website-uri externe.
+            violations: >
+                Nu ai voie să postezi pe acest serviciu niciun conținut ce ar putea
+                încălca legea sau normele sociale, inclusiv, dar nu limitat la:
+            violationsExamples:
+                totalitarian: 'răspândire a regimelor totalitare'
+                hateSpeech: 'hate-speech'
+                racism: 'rasism'
+                xenophobia: 'xenofobie'
+                homophobia: 'homofobie'
+                transphobia: 'transfobie'
+                enbyphobia: 'enbyfobie'
+                queerphobia: 'queerfobie'
+                exclusionism: 'exclusionism queer'
+                sexism: 'sexism'
+                misogyny: 'misoginism'
+                harassment: 'hărțuire'
+                impersonation: 'impersonare'
+                selfHarm: 'încurajare a rănirii și/sau a suicidului'
+                childPornography: 'pornografie cu minori'
+                pedophilia: 'pedofilie'
+                unlawfulConduct: 'conduită ilegală'
+                misinformation: 'dezinformare'
+                doxxing: 'distribuire a datelor personale ale cuiva'
+                spam: 'spam'
+                trolling: 'trolling'
+                advertisement: 'reclame'
+                copyright: 'violări ale drepturilor de autor, copyright sau a unei mărci'
+                miscellaneous: 'diverse alte lucruri'
+            violationsStrict: >
+                Avem dreptul de a interpreta ca hate-speech toate formele de hate-speech neclare sau ascunse
+                (de ex: spunând oamenilor să „nu interacționeze” din cauza identității queer;
+                prostii transfobice precum „superstraight” sau „semibisexual”; etc.).
+            responsibility: >
+                Tu ești responsabil pentru orice conținut postat de tine pe acest serviciu.
+                Dacă încalci termenii aceștia, vom șterge conținutul fără niciun anunț și am putea să-ți revocăm
+                licența ta de a folosi serviciul acesta. Dacă încalci legile,
+                vom trimite informațiile tale agențiilor de poliție.
+        closing:
+            header: 'General'
+            jurisdiction: >
+                Legile aplicate sunt legile Regatului Olandez
+            changes: >
+                Avem dreptul de a modifica termenii aceștia oricând.
+                Dacă o schimbare este făcută, te vom anunța cu 30 de zile înainte de a aplica această modificare.
+
+privacy:
+    header: 'Politica de confidențialitate'
+    content:
+        intro: >
+            Această politică de confidențialitate conduce accesul și utilizarea ta al acestui serviciu furnizat
+            de către <strong>Pronouns.page</strong> și alte domenii și subdomenii înrudite,
+            operate de colectivul „Consiliul Limbajului Neutru”
+            și de Nero Network (NL, KVK 88409120)
+            care poate fi contactat prin email:
+        effort: >
+            Depunem fiecare efort pentru a stoca datele tale într-un mod securizat și ca nimic non-public să nu fie
+            folosit de sau transferat la orice third-party, cu excepția unor trusted parties descrise mai jos.
+        data: >
+            Cu excepția datelor pe care le postezi tu pe serviciul acesta ca și conținut
+            și datele pe care le împărtășești cu noi (ex: tokene de access OAuth,
+            dacă folosești logarea prin rețelele de socializare),
+            nicio altă dată privată conectată la contul tău nu va fi stocată sau procesată.
+        editRemoval: >
+            Poți edita și șterge orice conținut pe care l-ai postat pe acest serviciu.
+        contact: >
+            Când ne contactezi prin email, stocăm adresa ta de email pentru a putea să îți
+            răspundem la orice alte întrebări.
+        cookies: >
+            Folosim doar first-party cookies și stocarea locală pentru a te ține logat și pentru a-ți salva setările.
+        plausible: >
+            Folosim <strong>Plausible</strong> pentru a analiza traficul de pe site.
+            Datele acestea nu au nicio legătură cu numele tău de utilizator, iar IP-ul tău este anonimizat.
+            Le poți citi politica de confidențialitate {https://plausible.io/privacy=<strong>aici</strong>}.
+        gtm: >
+            Folosim <strong>Google Tag Manager</strong> pentru a analiza traficul de pe website.
+            Datele acestea nu au nicio legătură cu numele tău de utilizator.
+            Le poți citi politica de confidențialitate {https://support.google.com/tagmanager/answer/9323295=<strong>aici</strong>}.
+        arc: >
+            Folosim <strong>arc.io</strong> pentru a acoperi costurile menținerii site-ului fără a introduce reclame.
+            Le poți citi mai multe despre acest lucru și politica lor de confidențialitate
+            {https://arc.io/faq=<strong>aici</strong>}.
+        hCaptcha: >
+            Folosim <strong>hCaptcha</strong> pentru a filtra roboții și pentru a preveni atacurile DDoS.
+            Le poți citi politica lor de confidențialitate
+            {https://www.hcaptcha.com/privacy=<strong>aici</strong>}.
+        ezoic: >
+            Pentru a putea fonda acest proiect, arătăm reclame folosind o tehnologie third-party numită <strong>Ezoic</strong>.
+            Poți opta să le permiți să îți personalizeze experiența.
+            Politica lor de confidențialitate se află {https://g.ezoic.net/privacy/pronouns.page=<strong>aici</strong>}.
+        adsense: >
+            Pentru a putea fonda acest proiect, arătăm reclame folosind furnizori third-party, inclusiv <strong>Google</strong>,
+            a cărui politică pentru reclame se află {https://support.google.com/adwordspolicy/answer/1316548=aici}.
+            Google folosește cookies pentru a-și permite să afișeze reclame bazate pe vizitele de pe alte site-uri.
+            Poți să optezi să nu îți personalizeze reclamele, dezaprobând atunci când ești întrebat,
+            dezaprobând apăsând butonul de mai jos sau vizitând {https://adssettings.google.com/=setările pentru reclame}.
+        newor: >
+            Pentru a putea fonda acest proiect, arătăm reclame folosind furnizori third-party, inclusiv <strong>Newor Media</strong>,
+            a cărui politică de confidențialitate este aflată {https://newormedia.com/privacy-policy=aici}.
+            Ei folosesc cookies pentru a-ți arăta reclame bazate pe vizitele tale de pe alte site-uri.
+            Poți să optezi să nu îți personalizeze reclamele, dezaprobând atunci când ești întrebat,
+            sau apăsând pe butonul “Privacy” din colțul de stânga-jos al paginii.
+        publift: >
+            Pentru a putea fonda acest proiect, arătăm reclame folosind furnizori third-party, inclusiv <strong>Publift</strong>,
+            a cărui politică de confidențialitate este aflată {https://www.publift.com/privacy-policy=aici}.
+            Ei folosesc cookies pentru a-ți arăta reclame bazate pe vizitele tale de pe alte site-uri.
+            Poți să optezi să nu îți personalizeze reclamele, dezaprobând atunci când ești întrebat
+            sau apăsând pe acest link:
+        logsBackups: >
+            Înregistrările și back-upurile sunt stocate pentru maximum 18 luni.
+        gdpr: >
+            Datele tale personale sunt protejate de GDPR, ceea ce înseamnă că ai dreptul de
+            a vedea, corecta, actualiza și sterge datele pe care le stocăm despre tine.
+    consent:
+        header: 'Consimțământul pentru cookies'
+        required:
+            header: 'Cookies necesare'
+            description: >
+                Folosim cookies și stocarea locală pentru a-ți salva preferințele (precum modul întunecat)
+                și folosim unelte third-party (Plausible, ...) care își pot stoca propriile cookies.
+            details: 'Poți citi mai multe în {/confidentialitate=Politica noastră de Confidențialitate}.'
+        optional:
+            header: 'Cookies opționali'
+            description: >
+                Afișăm reclame pentru a fonda proiectul.
+                Poți accepta ca third-party-urile să-și stocheze informații despre tine
+                cu scopul de a crea statistici și de a-ți personaliza reclamele.
+            details: 'Poți citi mai multe în {https://g.ezoic.net/privacy/pronouns.page=Politica de Confidențialitate} a lui Ezoic.'
+        accept: 'Acceptă'
+        reject: 'Respinge'
+        revoke: 'Revochează consimțîmântul pentru reclame personalizate'
+admin:
+    header: 'Panoul de administrator'
+    user:
+        user: 'Utilizator'
+        createdAt: 'Data înregistrării'
+        email: 'E-mail'
+        roles: 'Permisiuni'
+        profiles: 'Profiluri'
+        confirmRole: 'Ești sigurix că dorești să schimbi rolul lui @%username% în "%role%"?'
+
+table:
+    empty: 'Gol…'
+    count: 'Total'
+    sort: 'Trage pentru a sorta'
+    scrollUp: 'Du-te sus'
+    more: 'Arată mai multe'
+
+api:
+    header: 'API public'
+    example: 'Exemplu'
+    query: 'Parametrii' # „Query string parameters”
+
+quotation:
+    start: '„'
+    end: '”'
+    colon: ':'
+
+localise:
+    shorter: 'Adaugă mai multe'
+    short: 'Adaugă versiuni lingvistice'
+    long: 'Dorești să creezi o versiune într-o altă limbă? Grozav! Te rog verifică'
+    longLink: 'acest manual!'
+
+images:
+    upload:
+        instruction: 'Apasă sau trage poza ta aici'
+        instructionShort: 'Încarcă'
+
+error:
+    generic: 'Ceva a eșuat, te rugăm să încerci din nou…'
+    invalidImage: 'Acest fișier nu pare a fi corect. Verifică dacă acesta este o imagine mai mică decât 10 MB.'
+
+captcha:
+    reason: 'Te rog dovedește că nu ești un robot pentru a mitiga spamul și atacurile DDoS.'
+    invalid: 'CAPTCHA nu este valid, te rog reîncearcă'
+
+mode:
+    light: 'Modul luminos'
+    automatic: 'Automat'
+    dark: 'Modul întunecat'
+    reducedColours: 'Culori reduse'
+    accessibility: 'Accesibilitate'
+    reducedItems: 'Număr redus de itemi vizibili'
+
+ban:
+    reason: 'Motivul suspendării'
+    visible: '(acesta va fi vizibil utilizatorului)'
+    terms: 'Regulile încălcate (necesar)'
+    action: 'Suspendă această persoană'
+    confirm: 'Ești sigurix că dorești să suspendezi @%username%?'
+    header: 'Profilul tău nu va fi arătat nimănui.'
+    banned: 'Profilul tău nu va fi arătat nimănui.'
+    termsIntro: 'Conform {/termeni=Termenilor} noștri'
+    appeal: >
+        Moderarea conținuturilor este un subiect complex și delicat.
+        Aceasta este făcută de către voluntari care nu sunt întotdeauna de acord între ei
+        sau care nu sunt informați de anumite probleme.
+        Dacă ai impresia că ai fost suspendat fără să fi încălcat {/termeni=Termenii și Condițiile} noastre,
+        te rog contactează-ne la adresa de email {mailto:moderation@pronouns.page=moderation@pronouns.page}
+        (în lb. engleză sau în poloneză) și am putea să mai verificăm odata cu toții.
+    appealEmail: >
+        Moderarea conținuturilor este un subiect complex și delicat.
+        Aceasta este făcută de către voluntari care nu sunt întotdeauna de acord între ei
+        sau care nu sunt informați de anumite probleme.
+        Dacă ai impresia că ai fost suspendat fără să fi încălcat Termenii și Condițiile noastre,
+        te rog răspunde acestui email (în lb. engleză sau în poloneză) și am putea să mai verificăm odata cu toții.
+    confirmUnban: >
+        Ești sigur că dorești să elimini suspendarea (propunerile de suspendare) ale lui @%username%? Ar fi o idee bună
+        să discuți înainte pe Discord
+
+report:
+    action: 'Raportează abuz'
+    comment: 'Te rog explică puțin ce ți se pare greșit cu acest profil'
+    confirm: 'Ești sigurix că vrei să raportezi pe @%username%?'
+    sent: 'Raportul tău a fost trimis. Mulțumim pentru ajutorul tău!'
+    terms: 'Ține minte ce este interzis conform {/termeni=Termenilor} noștri'
+    hoarding: 'Te rugăm, nu raporta pentru „furarea numelui de utilizator”. Ștergem automat conturile fără carduri după o perioadă de inactivitate. Raportul tău nu o va face mai rapid.'
+
+translationMode:
+    header: 'Modul Traducere'
+    action: 'Propune o traducere'
+    welcome: >
+        Este vreo traducere lipsă sau vreuna greșită?
+        Poți apăsa pe butonul albastru din colț dreapta-jos pentru a activa/dezactiva Modul Traducere.
+        În acest mod, apăsând pe un text ce este conturat va deschide o casetă de text
+        în care poți modifica și compara cu textul din lb. engleză.
+        Ține minte să apeși pe „Trimite schimbările” după ce termini.
+    logIn: 'Trebuie să fi logat pentru a propune traduceri'
+    changes: 'Schimbări'
+    commit: 'Trimite schimbările'
+    revert: 'Anulează schimbările'
+    pause: 'Întrerupe Modul Traducere'
+
+flags:
+    Abroromantic: 'Abroromantic'
+    Abrosexual: 'Abrosexual'
+    Achillean: 'Ahilian'
+    Alloromantic_Asexual: 'Aloromantic asexual'
+    Agender: 'Agen'
+    Ambiamorous: 'Ambiamoros'
+    Anarcha-Queer: 'Anarho-queer'
+    Androgyne: 'Androgin'
+    Androsexual: 'Androsexual'
+    Aporagender: 'Aporagen'
+    Archaeopronouns: 'Arheopronume'
+    Aroace: 'Aroas'
+    Aromantic: 'Aromantic'
+    Aromantic_Allosexual: 'Aromantic alosexual'
+    Asexual: 'Asexual'
+    Autigender: 'Autigen'
+    Bear: 'Urs'
+    Bicurious: 'Bi-curios'
+    Bigender: 'Bigen'
+    Biromantic: 'Biromantic'
+    Bisexual: 'Bisexual'
+    Butch: 'Butch'
+    Ceteroromantic: 'Ceteroromantic'
+    Ceterosexual: 'Ceterosexual'
+    Cis_Ally: 'Aliat cis'
+    Demiboy: 'Demi-băiat'
+    Demigender: 'Demi-gen'
+    Demigirl: 'Demi-fată'
+    Demiromantic: 'Demi-romantic'
+    Demisexual: 'Demi-sexual'
+    Diamoric: 'Diamoric'
+    Enbian: 'Nobian'
+    Fa*afafine: 'Fa''afafine'
+    Femme: 'Femme'
+    Gay: 'Gay'
+    Gender_Questioning: 'Întrebându-și identitatea de gen'
+    Genderfae: 'Genul fae'
+    Genderfaun: 'Genul faun'
+    Genderfluid: 'Gen fluid'
+    Genderflux: 'Genul flux'
+    Genderqueer: 'Gen queer'
+    Greyasexual: 'Grisexual'
+    Greyaromantic: 'Griromantic'
+    Gynesexual: 'Gynesexual'
+    Heteroflexible: 'Heteroflexibil'
+    Heteroromantic: 'Heteroromantic'
+    Heterosexual: 'Heterosexual'
+    Hijra: 'Hijra'
+    Homoflexible: 'Homoflexibil'
+    Homoromantic: 'Homoromantic'
+    Intersex: 'Intersex'
+    LGBTQ: 'LGBTQ'
+    Leather_Pride: 'Pride-ul Pieii'
+    Lesbian: 'Lesbiană'
+    Lesbiromantic: 'Lesbiromantic'
+    Maverique: 'Maveric'
+    Monoamorous: 'Monoamoros'
+    Monogamous: 'Monogam'
+    Muxe: 'Mux'
+    Nebularomantic: 'Nebularomantic'
+    Neopronouns: 'Neopronume'
+    Neutrois: 'Neutru'
+    Nonbinary: 'Non-binar'
+    Omnisexual: 'Omnisexual'
+    Omniromantic: 'Omniromantic'
+    Oriented_Aroace: 'Aroas orientat'
+    Pangender: 'Pangen'
+    Panromantic: 'Panromantic'
+    Pansexual: 'Pansexual'
+    Polyamorous: 'Poliamoros'
+    Polyromantic: 'Poliromantic'
+    Polysexual: 'Polisexual'
+    Pomoromantic: 'Pomoromantic'
+    Pomosexual: 'Pomosexual'
+    Progress_Pride: 'Progress Pride'
+    Queer: 'Queer (cuir)'
+    Queerian: 'Queerian'
+    Queerplatonic: 'Queerplatonic'
+    Quoiromantic: 'Queerromantic'
+    Sapphic: 'Safic'
+    Sexuality_Questioning: 'Întrebându-și orientatea sexuală'
+    Straight_Ally: 'Aliat hetero'
+    Toric: 'Toric'
+    Transfeminine: 'Transfeminin'
+    Transgender: 'Transgen'
+    Transmasculine: 'Transmasculin'
+    Transneutral: 'Transneutru'
+    Trigender: 'Trigen'
+    Trixic: 'Trixic'
+    Two_Spirit: 'Bispiritual'
+    Xenogender: 'Xenogen'
+
+flags_alt:
+    -de-Gay: 'Un steag dreptunghic cu șase dungi orizontale de aceeași lungime: roșu, portocaliu, galben, verde, albastru și mov'
+    -Drag: 'Un steag dreptunghic cu trei dungi orizontale de aceeași lungime: mov deschis, alb, albastru; o emblemă în zona albă: o coroană roz cu trei capete ascuțite.'
+    -en-Genderdoe: 'Un steag dreptunghiular cu șapte dungi orizontale de aceeași lungime: verde, verde deschis, galben deschis, alb, roșu rozaliu, mov și lavandă'
+    -pl-Dukaizmy: 'Un steag dreptunghiular cu patru dungi orizontale de aceeași lungime: galben, alb, mov, negru; o emblemă: o fantomă albă cu ochi negri, gura deschisă și o bulă de dialog ce spune “łu!”'
+    -pl-Gay: 'Un steag dreptunghiular cu șase dungi orizontale de aceeași lungime: roșu, portocaliu, galben, albastru și mov'
+    -pl-Rodzaj_neutralny: 'Un steag dreptunghiular cu patru dungi orizontale de aceeași lungime: galben, alb, mov, negru; o emblemă: un elan negru ce ține o rangă.'
+    -pl-Rodzaj_nijaki: 'Un steag dreptunghiular cu patru dungi orizontale de aceeași lungime: galben, alb, mov, negru; o emblemă: un elan negru ce ține o rangă.'
+    _black-ribbon: 'O panglică neagră'
+    _Butch: 'Un steag dreptunghiular cu șapte dungi orizontale de aceeași lungime ce formează un gradient de la un albastru cenușiu închis din partea de sus, la alb în mijloc, la mov în partea de jos'
+    _hrc: 'O siglă pătrățoasă cu un fundal roșu și un semn matematic de egalitate roz „=”'
+    _law: 'Un simbol de paragraf: „§”'
+    _mspec_lesbians: 'Un steag dreptunghiular cu cinci dungi orizontale de aceeași lungime: roz deschis, purpuriu, mov, albastru, albastru verzui'
+    _red-ribbon: 'O panglică roșie'
+    _sex-work: 'O umbrelă roșie deschisă'
+    Unlabeled: 'Un steag dreptunghiular cu patru dungi orizontale de aceeași lungime: verde deschis, alb, albastru deschis, portocaliu deschis'
+    _yellow-ribbon: 'O panglică galbenă'
+    _zaimki: 'Sigla pronouns.page: două litere „P” stilizate, prima fiind rotită la 180°'
+    Abroromantic: 'Un steag dreptunghiular cu cinci dungi orizontale de aceeași lungime: verde albăstrui, verde de mentă, alb, roz și roșu rozaliu; o formă de inimă în mijloc ce face culorile din interiorul său mai vibrante, iar cele din exterior - desaturate'
+    Abrosexual: 'Un steag dreptunghiular cu cinci dungi orizontale de aceeași lungime: verde albăstrui, verde de mentă, alb, roz și roșu rozaliu'
+    Achillean: 'Un steag dreptunghiular cu trei dungi orizontale de aceeași lungime. Dungile de sus și de jos sunt de un albastru deschis, iar cea din mijloc este albă. În centrul steagului se află o floare de un verde deschis, cu două frunze verzi de o parte și de alta a acesteia'
+    Agender: 'Un steag dreptunghiular cu șapte dungi orizontale de aceeași lungime: negru, gri, alb, verde, alb, gri, negru'
+    Alloromantic_Asexual: 'Un steag dreptunghiular cu patru dungi orizontale de aceeași lungime: roșu, roșu deschis, alb, purpuriu închis'
+    Ambiamorous: 'Un steag dreptunghiular cu trei dungi orizontale de aceeași lungime, ce creează un gradient de la albastru în partea de sus, la negru în mijloc, la roșu în partea de jos. În centrul steagului se află simbolul grecesc „alfa”'
+    Ambiamorous_: 'Un steag dreptunghiular cu trei dungi orizontale de aceeași lungime: albastru deschis, negru, roșu deschis. Dungile de sus și de jos devin mai vibrante când se apropie de cea din mijloc. În centrul steagului se află simbolul grecesc „alfa”'
+    Anarcha-Queer: 'Un steag dreptunghiular ce este împățit pe diagonală din stânga jos în dreapta sus; partea din stânga sus este roz, iar cea din dreapta jos este neagră'
+    Androgyne: 'Un steag dreptunghiular cu trei dungi verticale de aceeași lungime: roz, mov, albastru'
+    Androsexual: 'Un steag dreptunghiular cu trei dungi orizontale de aceeași lungime: albastru, maro, mov'
+    Aporagender: 'Un steag dreptunghiular cu cinci dungi orizontale de aceeași lungime: roz, roz deschis, galben, mov deschis, albastru'
+    Archaeopronouns: 'Un steag dreptunghiular cu trei dungi orizontale. Cele de sus și de jos sunt de aceeași lungime și sunt gri, respectiv galben. Dunga mai mică din mijloc este albă.'
+    Aroace: 'Un steag dreptunghiular cu cinci dungi orizontale de aceeași lungime: portocaliu, galben, alb, turcoaz, albastru închis'
+    Aromantic: 'Un steag dreptunghiular cu cinci dungi orizontale de aceeași lungime: verde, verde deschis, alb, gri, negru'
+    Aromantic_Allosexual: 'Un steag dreptunghiular cu cinci dungi orizontale de aceeași lungime: verde, verde deschis, alb, galben, portocaliu.'
+    Asexual: 'Un steag dreptunghiular cu patru dungi orizontale de aceeași lungime: negru, gri, alb, mov'
+    Autigender: 'Un steag dreptunghiular cu cinci dungi orizontale de aceeași lungime, ce creează un gradient pe vertical de la verde la verde închis. În mijlocul steagului se află un simbol negru al infinitului.'
+    Bear: 'Un steag dreptunghiular cu șapte dungi orizontale de aceeași lungime: maro, portocaliu, galben, galben deschis, alb, gri, negru; o emblemă în colț stânga sus: o urmă neagră de urs.'
+    Bicurious: 'Un steag dreptunghiular cu trei dungi orizontale de aceeași lungime: roz, alb, albastru. Dungile de sus și de jos formează un gradient în mijloc cu ajutorul dungii albe.'
+    Bigender: 'Un steag dreptunghiular cu șapte dungi orizontale de aceeași lungime: roz închis, roz, mov deschis, alb, mov deschis, albastru, albastru închis'
+    Bigender_: 'Un steag dreptunghiular cu cinci dungi orizontale de aceeași lungime: roz, galben, alb, mov, albastru'
+    Biromantic: 'Un steag dreptunghiular cu următoarele dungi orizontale: una groasă roz, una subțire mov și una groasă albastră; o formă de inimă în mijloc ce face culorile din interiorul său mai vibrante, iar cele din exterior - desaturate'
+    Bisexual: 'Un steag dreptunghiular cu următoarele dungi orizontale: una groasă roz, una subțire mov și una groasă albastră'
+    Butch: 'Un steag dreptunghiular cu șapte dungi orizontale de aceeași lungime, ce formează un gradient de la un albastru cenușiu închis de sus, la alb în mijloc, la mov în partea de jos'
+    Ceteroromantic: 'Un steag dreptunghiular cu cinci dungi orizontale de aceeași lungime: galben, verde, roz, alb, negru; o formă de inimă în mijloc ce face culorile din interiorul său mai vibrante, iar cele din exterior - desaturate'
+    Ceterosexual: 'Un steag dreptunghiular cu patru dungi orizontale de aceeași lungime: galben, verde, alb, negru'
+    Cis_Ally: 'Un steag dreptunghiular cu cinci dungi orizontale de aceeași lungime: albastru, roz, alb, roz, albastru; se află o săgeată neagră îndreptată în sus plasată pe steag'
+    Demiboy: 'Un steag dreptunghiular cu șapte dungi orizontale de aceeași lungime: gri închis, gri deschis, turcoaz, alb, turcoaz, gri deschis, gri închis'
+    Demigender: 'Un steag dreptunghiular cu șapte dungi orizontale de aceeași lungime: gri, gri deschis, galben deschis, alb, gri deschis, gri'
+    Demigirl: 'Un steag dreptunghiular cu șapte dungi orizontale de aceeași lungime: gri închis, gri deschis, roz, alb, roz, gri deschis, gri închis'
+    Demiromantic: 'Un steag dreptunghiular cu următoarele dungi orizontale: una groasă albă, una subțire verde, una groasă gri; se află un triunghi negru îndreptat înspre dreapta, pe partea stângă a steagului'
+    Demisexual: 'Un steag dreptunghiular cu următoarele dungi orizontale: una groasă albă, una subțire mov, una groasă gri; se află un triunghi negru îndreptat înspre dreapta, pe partea stângă a steagului.'
+    Diamoric: 'Un steag dreptunghiular cu trei dungi orizontale de aceeași lungime: verde deschis, alb, verde deschis. În mijloc se află o floare de culoare roșu-închis.'
+    Enbian: 'Un steag dreptunghiular cu cinci dungi orizontale de aceeași lungime ce creează un gradient de la mov închis la mov deschis; în mijloc se află o semi-lună galbenă cu un cerc alb'
+    Fa*afafine: 'Un steag dreptunghiular cu trei dungi verticale de aceeași lungime: roșu închis, galben, roșu închis. În mijloc se află o floare roșie.'
+    Femme: 'Un steag dreptunghiular cu șapte dungi orizontale de aceeași lungime: mov, mov mai deschis, mov deschis, alb, roz, roz închis, violet'
+    Gay: 'Un steag dreptunghiular cu șase dungi orizontale de aceeași lungime: roșu, portocaliu, galben, verde, albastru, mov'
+    Gay_: 'Un steag dreptunghiular cu șapte dungi orizontale de aceeași lungime: verde închis, turcoaz, albastru verziu, alb, bleu, mov albăstriu, mov'
+    Gender_Questioning: 'Un steag dreptunghiular următoarele dungi orizontale: una groasă roz deschis, una subțire roz, una subțire roz deschis, una subțire verde deschis, una groasă gri, una subțire galbenă, una subțire bleu, una subțire albastră, una groasă turcoaz'
+    Genderfae: 'Un steag dreptunghiular cu șapte dungi orizontale de aceeași lungime: verde, verde deschis, galben deschis, alb, roz, mov, violet'
+    Genderfaun: 'Un steag dreptunghiular cu șapte dungi orizontale de aceeași lungime: portocaliu, galben, galben deschis, alb, turcoaz, albastru, mov'
+    Genderfluid: 'Un steag dreptunghiular cu cinci dungi orizontale de aceeași lungime: roz, alb, mov, negru, albastru'
+    Genderflux: 'Un steag dreptunghiular cu șase dungi orizontale de aceeași lungime: roz, roz mai deschis, gri, albastru, albastru mai închis, galben'
+    Genderqueer: 'Un steag dreptunghiular cu trei dungi orizontale de aceeași lungime: mov, alb, verde'
+    Greyaromantic: 'Un steag dreptunghiular cu cinci dungi orizontale de aceeași lungime: verde, gri, alb, gri, verde'
+    Greyasexual: 'Un steag dreptunghiular cu cinci dungi orizontale de aceeași lungime: mov, gri, alb, gri, mov'
+    Gynesexual: 'Un steag dreptunghiular cu trei dungi orizontale de aceeași lungime: roz, maro, verde'
+    Heteroflexible: 'Un steag dreptunghiular cu trei dungi orizontale de aceeași lungime: albastru, alb și roz; o dungă verticală de culoarea curcubeului ce trece prin mijloc: roșu, portocaliu, galben, verde, albastru, mov'
+    Heteroromantic: 'Un steag dreptunghiular cu trei dungi orizontale de aceeași lungime: albastru, alb și roz; o formă de inimă în mijloc ce face culorile din interiorul său mai vibrante, iar cele din exterior - desaturate'
+    Heterosexual: 'Un steag dreptunghiular cu trei dungi orizontale de aceeași lungime: albastru, alb și roz'
+    Hijra: 'Un steag dreptunghiular cu următoarele dungi orizontale: una groasă roz, una subțire albă, una subțire roșie, una subțire albă și una groasă bleu'
+    Homoflexible: 'Un steag dreptunghiular cu șase dungi orizontale de aceeași lungime: roșu, portocaliu, galben, verde, albastru și mov; o dungă verticală colorată ca steagul heterosexualității ce trece prin mijloc: albastru, alb, roz'
+    Homoromantic: 'Un steag dreptunghiular cu șase dungi orizontale de aceeași lungime: roșu, portocaliu, galben, verde, albastru și mov; o formă de inimă în mijloc ce face culorile din interiorul său mai vibrante, iar cele din exterior - desaturate'
+    Intersex: 'Un steag dreptunghiular cu un fundal galben și un cerc mov în centru'
+    Leather_Pride: 'Un steag dreptunghiular cu nouă dungi orizontale de aceeași lungime: negru, albastru, negru, albastru, alb, albastru, negru, albastru, negru; o emblemă în colț stânga sus: o inimă roșie pusă rotită puțin'
+    Lesbian: 'Un steag dreptunghiular cu cinci dungi orizontale de aceeași lungime: portocaliu închis, portocaliu deschis, alb, roz, mov'
+    Lesbian_: 'Un steag dreptunghiular cu un fundal mov și două topoare negre cu două fețe ce se află în mijloc'
+    Lesbian__: 'Un steag dreptunghiular cu șase dungi orizontale de aceeași lungime: roșu, portocaliu, galben, verde, albastru și mov'
+    Lesbian___: 'Un steag dreptunghiular cu patru dungi orizontale de aceeași lungime: mov, roz, galben, verde'
+    Lesbiromantic: 'Un steag dreptunghiular cu cinci dungi orizontale de aceeași lungime: portocaliu închis, portocaliu deschis, alb, roz, mov; o formă de inimă în mijloc ce face culorile din interiorul său mai vibrante, iar cele din exterior - desaturate'
+    LGBTQ: 'Un steag dreptunghiular cu șase dungi orizontale de aceeași lungime: roșu, portocaliu, galben, verde, albastru, mov'
+    Maverique: 'Un steag dreptunghiular cu trei dungi orizontale de aceeași lungime: galben, alb, portocaliu'
+    Monoamorous: 'Un steag dreptunghiular cu două dungi orizontale de aceeași lungime: alb și negru; peste acesta este așezat simbolul grecesc „μ” având culorile inversate'
+    Monogamous: 'Un steag dreptunghiular cu două dungi orizontale de aceeași lungime: alb și negru; peste acesta este așezat simbolul grecesc „μ” având culorile inversate'
+    Muxe: 'Un steag dreptunghiular cu trei flori ce au stamina galbenă, amplasate pe un fundal negru; în mijloc, o floare cu petale albe, înconjurată de o ghirlandă verde; în partea de stânga jos, o floare cu petale verzi; în partea de dreapta jos, o floare cu petale roșii'
+    Nebularomantic: 'Un steag dreptunghiular cu șapte dungi orizontale de aceeași lungime: roșu închis, roșu, roșu deschis, alb, turcoaz, albastru, albastru închis'
+    Neopronouns: 'Un steag dreptunghiular cu trei dungi orizontale. Dunga de sus și cea de jos sunt de aceeași lungime și sunt colorate verde, respectiv mov. Cea subțire din mijloc este albă.'
+    Neopronouns_: 'Un steag dreptunghiular cu cinci dungi orizontale de aceeași lungime: verde, bleu, alb, galben deschis, portocaliu deschis'
+    Neutrois: 'Un steag dreptunghiular cu trei dungi orizontale de aceeași lungime: alb, verde, negru'
+    Nonbinary: 'Un steag dreptunghiular cu patru dungi orizontale de aceeași lungime: galben, alb, mov, negru'
+    Omniromantic: 'Un steag dreptunghiular cu cinci dungi orizontale de aceeași lungime: roz, roz mai închis, negru-violet, albastru violet, albastru deschis; o formă de inimă în mijloc ce face culorile din interiorul său mai vibrante, iar cele din exterior - desaturate'
+    Omnisexual: 'Un steag dreptunghiular cu cinci dungi orizontale de aceeași lungime:  roz, roz mai închis, negru-violet, albastru violet, albastru deschis'
+    Oriented_Aroace: 'Un steag dreptunghiular cu patru dungi orizontale de aceeași lungime: albastru închis, bleu, alb, turcoaz'
+    Pangender: 'Un steag dreptunghiular cu șapte dungi orizontale de aceeași lungime: galben, roz deschis, mov deschis, alb, mov deschis, roz deschis, galben'
+    Panromantic: 'Un steag dreptunghiular cu șapte dungi orizontale de aceeași lungime: roz, galben, albastru; o formă de inimă în mijloc ce face culorile din interiorul său mai vibrante, iar cele din exterior - desaturate'
+    Pansexual: 'Un steag dreptunghiular cu trei dungi orizontale de aceeași lungime: roz, galben, albastru'
+    Polyamorous: 'Un steag dreptunghiular cu un fundal împărțit în două „valuri”: partea de sus roșu închis, cea de jos roșu mai deschis; o emblemă în mijloc: o inimă albă compusă din simbolul infinitului „∞” și o săgeată îndreptată în jos'
+    Polyamorous_: 'Un steag dreptunghiular cu trei dungi orizontale de aceeași lungime: albastru, roșu, negru; o emblemă în mijloc: un simbol grecesc pi „π” colorat în galben'
+    Polyamorous__: 'Un steag dreptunghiular cu patru dungi orizontale de aceeași lungime: verde deschis, verde închis, albastru deschis, albastru închis; o emblemă: o inimă albă împletită cu un simbol al infinitului „∞”'
+    Polyamorous___: 'Un steag dreptunghiular cu trei dungi orizontale de aceeași lungime: albastru, roșu, negru; o emblemă în mijloc: o inimă galbenă împletită cu un simbol al infinitului „∞”'
+    Polyamorous____: >
+        Un steag dreptunghic cu trei dungi orizontale de aceeași mărime: albastru, roșu, mov; un triunghi se află pe
+        partea stângă a steagului, între dunga de sus și dunga din mijloc; o emblemă în partea stângă sus a steagului: o
+        inimă galbenă rotită la 90°.
+    Polyromantic: 'Un steag dreptunghiular cu trei dungi orizontale de aceeași lungime: roz, verde, albastru; o formă de inimă în mijloc ce face culorile din interiorul său mai vibrante, iar cele din exterior - desaturate'
+    Polysexual: 'Un steag dreptunghiular cu trei dungi orizontale de aceeași lungime: roz, verde, albastru'
+    Pomoromantic: 'Un steag dreptunghiular cu șapte dungi orizontale de aceeași lungime: roz, roz deschis, alb, verde deschis, alb roz deschis, roz'
+    Pomosexual: 'Un steag dreptunghiular cu șapte dungi orizontale de aceeași lungime: roz, roz deschis, alb, mov deschis alb, roz deschis, roz'
+    Progress_Pride: 'Un steag dreptunghiular cu șase dungi orizontale de aceeași lungime: roșu, portocaliu, galben, verde, albastru, mov; un triunghi în partea stângă ce conține următoarele culori (de la stânga la dreapta): alb, roz, bleu, maro, negru'
+    Progress_Pride_: 'Un steag dreptunghiular cu șase dungi orizontale de aceeași lungime: roșu, portocaliu, galben, verde, albastru, mov; un triunghi în partea stângă ce conține următoarele culori (de la stânga la dreapta): galben cu un cerc mov, alb, roz, bleu, maro, negru'
+    Queer: 'Un steag dreptunghiular cu șase dungi orizontale de aceeași lungime: roșu, portocaliu, galben, verde, albastru și mov'
+    Queer_: 'Un steag dreptunghiular cu un fundal alb și două săgeți îndreptate în jos: roz deschis și mov'
+    Queerian: 'Un steag dreptunghiular cu un fundal negru și patru săgeți îndreptate în jos: alb, roz deschis, mov albăstrui, mov'
+    Queerplatonic: 'Un steag dreptunghiular cu cinci dungi orizontale de aceeași lungime: galben, roz, alb, gri, negru'
+    Quoiromantic: 'Un steag dreptunghiular cu patru dungi orizontale de aceeași lungime: negru, verde, albastru, gri'
+    Sapphic: 'Un steag dreptunghiular cu trei dungi orizontale de aceeași lungime: roz, alb, roz. În mijloc se află o floare mov'
+    Sapphic_: 'Un steag dreptunghiular cu patru dungi orizontale de aceeași lungime: mov, roz, galben, verde'
+    Sexuality_Questioning: 'Un steag dreptunghiular cu următoarele dungi orizontale: una subțire roșie, una subțire portocalie, una subțire galbenă, una groasă albă, una subțire bleu, una subțire mov albăstrui și una subțire mov'
+    Straight_Ally: 'Un steag dreptunghiular cu șase dungi orizontale de aceeași lungime: roșu, portocaliu, galben, verde, albastru și mov; peste se află o săgeată albă îndreptată în sus'
+    Toric: 'Un steag dreptunghiular cu cinci dungi orizontale de aceeași lungime: mov, mov deschis, bleu, verde deschis, verde; peste se află simbolul planetei Marte (♂), împreună cu versiunea ei non-binară (un cerc și o steluță)'
+    Transfeminine: 'Un steag dreptunghiular cu șapte dungi orizontale de aceeași lungime ce creează un gradient de la albastru în partea de sus, la roz în mijloc, la albastru în partea de jos'
+    Transgender: 'Un steag dreptunghiular cu cinci dungi orizontale de aceeași lungime: bleu, roz, alb, roz, bleu'
+    Transmasculine: 'Un steag dreptunghiular cu șapte dungi orizontale de aceeași lungime ce creează un gradient de la roz în partea de sus, la bleu în mijloc, la roz în partea de jos'
+    Transneutral: 'Un steag dreptunghiular cu șapte dungi orizontale de aceeași lungime ce creează un gradient de la bleu în partea de sus, la roz în mijloc, la bleu în partea de jos'
+    Trigender: 'Un steag dreptunghiular cu cinci dungi orizontale de aceeași lungime: roz, mov, verde, mov, roz'
+    Trixic: 'Un steag dreptunghiular cu cinci dungi orizontale de aceeași lungime: mov, roz, portocaliu rozaliu, galben, portocaliu; peste se află simbolul planetei Venus (♀), împreună cu versiunea sa non-binară (un cerc și o steluță)'
+    Two_Spirit: 'Un steag dreptunghiular cu șase dungi orizontale de aceeași lungime: negru, alb, galben, roșu, albastru, verde. În mijloc se află un soare negru, împreună cu o semi-lună neagră'
+    Two_Spirit_: 'Un steag dreptunghiular cu șase dungi orizontale de aceeași lungime: roșu, portocaliu, galben, verde, albastru și mov; peste se află două pene și un cerc'
+    Xenogender: 'Un steag dreptunghiular cu șapte dungi orizontale de aceeași lungime: roșu, roșu deschis, portocaliu, galben, albastru, violet, mov. În mijloc se află un simbol ce reprezintă un curcubeu cu 4 dungi, părțile de jos conectându-se cu o linie orizontală. În mijlocul simbolului se află o stea inversă.'
+
+calendar:
+    header: 'Calendar'
+    headerLong: 'Calendarul queer'
+    date: '%date% %year%'
+    months:
+        1: 'Ianuarie'
+        2: 'Februarie'
+        3: 'Martie'
+        4: 'Aprilie'
+        5: 'Mai'
+        6: 'Iunie'
+        7: 'Iulie'
+        8: 'August'
+        9: 'Septembrie'
+        10: 'Octombrie'
+        11: 'Noiembrie'
+        12: 'Decembrie'
+    dates:
+        1: '%day% Ianuarie'
+        2: '%day% Februarie'
+        3: '%day% Martie'
+        4: '%day% Aprilie'
+        5: '%day% Mai'
+        6: '%day% Iunie'
+        7: '%day% Iulie'
+        8: '%day% August'
+        9: '%day% Septembrie'
+        10: '%day% Octombrie'
+        11: '%day% Noiembrie'
+        12: '%day% Decembrie'
+    events:
+        pride_month: 'Luna {/terminologie#pride=Pride-ului}'
+        trans_month: 'Luna Internațională a {/terminologie#transgender=Conștientizării persoanelor Transgender}'
+        zaimki_birthday: 'Ziua Înființării Pronouns.page'
+        agender_day: 'Ziua Pride-ului {/terminologie#agen=Agen}'
+        asexuality_day: 'Ziua Internațională a {/terminologie#asexual=Asexualității}'
+        bisexuality_day: 'Celebrează ziua {/terminologie#bisexual=Bisexualității}'
+        drag_day: 'Ziua {/terminologie#drag=Drag}'
+        idahobit: 'Ziua Internațională Contra {/terminologie#homofobie=Homofobiei}, {/terminologie#transfobie=Transfobiei} și {/terminologie#bifobie=Bifobiei}'
+        intersex_day: 'Ziua Conștientizării persoanelor {/terminologie#intersex=Intersex}'
+        intersex_remembrance_day: 'Ziua de Reamintire a persoanelor {/terminologie#intersex=Intersex}'
+        lesbian_day: 'Ziua Internațională a {/terminologie#lesbiană=Lesbianelor}'
+        lesbian_visibility_day: 'Ziua Internațională a Vizibilității {/terminologie#lesbiană=Lesbiene}'
+        coming_out_day: 'Ziua {/terminologie#coming%20out=Coming Out-ului}'
+        nonbinary_day: 'Ziua Internațională a  {/terminologie#non-binar=Persoanelor Non-binare}'
+        pan_day: 'Ziua Conștientizării {/terminologie#pansexual=Pansexualității} & {/terminologie#panromantic=Panromantismului}'
+        trans_remembrance_day: 'Ziua de Reamintire a persoanelor {/terminologie#transgen=Transgen}'
+        trans_visibility_day: 'Ziua Internațională a Vizibilității persoanelor {/terminologie#transgen=Trans}'
+        zero_discrimination_day: 'Ziua Zero Discriminări'
+        arospec_week: 'Săptămâna Conștientizării {/terminologie#spectrul%20aromantic=Spectrului Aromantic}'
+        arospec_week___timeDescription: 'în toată săptămâna începând Duminica după Valentine''s Day'
+        asexual_week: 'Săptămâna Conștientizării {/terminologie#asexual=Asexualității}' # TODO it got renamed: '{https://aceweek.org/stories/the-history-of-ace-week=Ace Week}'
+        asexual_week___timeDescription: 'în ultima săptămână completă din Octombrie (începând Duminica)'
+        bisexual_week: 'Săptămâna Conștientizării {/terminologie#bisexual=Bisexualității}'
+        pronouns_day: 'Ziua Pronumelor'
+        pronouns_day___timeDescription: 'în a treia Miercuri din Octombrie'
+        trans_week: 'Săptămâna Conștientizării persoanelor {/terminologie#transgen=Trans}'
+        trans_parent_day: 'Ziua Părinților {/terminologie#transgen=Trans}'
+        trans_parent_day___timeDescription: 'în prima Duminică din Noiembrie'
+        nonbinary_week: 'Săptămâna Conștientizării {/terminologie#non-binar=Non-binarilor}'
+        nonbinary_week___timeDescription: 'în săptămâna (Luni-Duminică) din jurul lui 14 Iulie'
+        polyamory_day: 'Ziua {/terminologie#polyamoros=Polyamoriei}'
+        homophobia_sport: 'Ziua Internațională contra {/terminologie#homofobie=Homofobiei} în Sporturi'
+        gay_uncles_day: 'Ziua Unchiului {/terminologie#gay=Gay}'
+        gay_uncles_day___timeDescription: 'în a doua Duminică din August'
+        lgbtq_stem: '{https://prideinstem.org/lgbtstemday/=Ziua LGBTQ+ STEM}'
+        trans_depathologization: '{https://tgeu.org/stop-trans-pathologisation/=Ziua Internațională a Acțiunii pentru Depatologizarea persoanelor Trans}'
+        lgbti_book_day: '{https://creacuervos.com/dia-internacional-del-libro-de-tematica-lgbti/=Ziua Internatională a Cărților LGBTI}'
+        human_rights_day: '{https://ro.wikipedia.org/wiki/Ziua_Drepturilor_Omului=Ziua drepturilor omului}'
+        nonbinary_parents_day: 'Ziua Părinților {/terminologie#non-binar=Non-binari}'
+        trans_prisoner: 'Ziua Prizonierilor {/terminologie#transgen=Transgender} pentru Acțiune și Solidaritate'
+        xenogender_day: 'Ziua Vizibilității persoanelor {https://nonbinary.wiki/wiki/Xenogender=Xenogender}'
+        genderqueer_day: 'Ziua vizibilității persoanelor {/terminologie#gen queer=Gen queer}'
+        genderfluid_day: 'Ziua vizibilității persoanelor {/terminologie#gen fluid=Gen fluid}'
+        aids_day: 'Ziua Lumii a lui SIDA'
+        tolerance_day: 'Ziua Internațională a Toleranței'
+        social_justice_day: 'Ziua Lumii pentru Justiție Socială'
+        stonewall_day: 'Aniversarea Revoltelor Stonwall'
+        domestic_violence: 'Ziua Conștientizării Violenței Domestice LGBTQ'
+        polysexual_day: 'Ziua Vizibilității a {/terminologie#polysexual=Polysexualității} & a {/terminologie#polyromantic=Polyromantismului}'
+        aids_memorial: 'Ziua Internațională Memorială a Luminii Lumânorilor SIDA'
+        aids_memorial___timeDescription: 'în a treia Duminică din Mai'
+        health_week: 'Săptămâna Conștientizării Sănătății LGBT'
+        health_week___timeDescription: 'de Luni până Vineri în ultima săptămână din Martie'
+        lesbian_visibility_week: 'Ziua Vizibilității {/terminologie#lesbiană=Lesbienelor}'
+        demigender_day: 'Ziua Conștientizării persoanelor {/terminologie#demi-gen=Demi-gen}'
+        pan_pride_day: 'Ziua {/terminologie#pansexual=Pansexual} Pride'
+        transmasculine_day: 'Ziua Persoanelor {/terminologie#transmasculin=Transmasculine}'
+        asexual_visibility_day: 'Ziua Vizibilității persoanelor {/terminologie#asexual=Asexuale}'
+        bi_health_month: 'Luna Conștientizării Sănătății persoanelor {/terminologie#bisexual=Bisexuale}'
+        holocaust_remembrance_day: 'Ziua Internațională a Reamintirii Holocaustului'
+        family_equality_day: 'Ziua Internațională a Egalității în Familie'
+        family_equality_day___timeDescription: 'în prima Duminică din Mai'
+        aro_month: 'Luna Conștientizării {/terminologie#aromantic=Aromantismului}'
+        black_ribbon_day: 'Ziua Panglicii Negre'
+        black_queer_week: 'Săptămâna Istoriei {/terminologie#queer=Queer} Negre'
+        black_queer_week___timeDescription: 'în a treia săptămână din Februarie'
+        mena_lesbian_day: 'Ziua Pride a {/terminologie#lesbiană=Lesbianelor} {https://cihrs.org/%E2%80%8Efirst-annual-mena-lesbian-and-queer-womens-pride-day-in-honor-of-sarah-hegazi/?lang=en=Nord și Est Africane} și Femeilor {/terminologie#queer=Queer}'
+        hate_crime_awareness_week: 'Săptămâna Conștientizării Crimei de Ură'
+        hate_crime_awareness_week___timeDescription: 'de la a doua Sâmbătă până la a treia din Octombrie (inclusiv amândouă Sâmbete)'
+        deaf_awareness_week: 'Săptămâna Conștientizării Surzilor LGBTQ'
+        suicide_prevention_day: 'Ziua Lumii a Prevenirii Sinuciderii'
+        suicide_prevention_month: 'Luna Prevenirii Sinuciderii'
+        aids_awareness_month: 'Luna Conștientizării SIDA'
+        genderfluid_week: 'Săptămâna Conștientizării persoanelor {/terminologie#gen fluid=Gen fluid}'
+        pan_week: '{https://posi-pan.tumblr.com/panweek=Săptămâna Pan}'
+        parents_day: 'Ziua Părinților cu Expansivă de Gen'
+        parents_day___timeDescription: 'în prima Duminică din Decembrie'
+        hiv_testing_day: 'Ziua Internațională a Testării HIV'
+        freedressing_day: 'Ziua Conștientizării Freedressing' # translation of „Freedressing”
+        sexual_health_day: 'Ziua Conștientizării Sănătății Sexuale și Reproductive'
+        world_sexual_health_day: 'Ziua Mondială a Sănătății Sexuale'
+        aids_vaccine_day: 'Ziua Mondială al Vaccinului împotriva SIDA'
+        queer_youth_day: 'Ziua Tinerilor Queer'
+        ominsexual_day: 'Ziua Vizibilității Omnisexualității'
+        unlabeled_day: 'Ziua Vizibilității Neetichetaților'
+        trans_youth_day: 'Ziua Vizibilității Copiilor și Tinerilor Trans'
+        hiv_long_term_survivors_day: 'Ziua Conștientizării Supraviețuitorilor HIV pe termen lung'
+        women_hiv_awareness_day: 'Ziua Conștientizării Fetelor și Femeilor cu HIV/SIDA'
+        youth_hiv_awareness_day: 'Ziua Conștientizării Minorilor cu HIV/SIDA'
+        gay_hiv_awareness_day: 'Ziua Conștientizării Bărbaților Gay cu HIV/SIDA'
+        black_hiv_awareness_day: 'Ziua Conștientizării Persoanelor de Culoare cu HIV/SIDA'
+        hiv_aging_awareness_day: 'Ziua Conștientizării HIV/SIDA și a Îmbătrinirii'
+        trans_hiv_testing_day: 'Ziua Testărilor HIV pentru Transgenderi'
+        mspec_lesbian_day: '{https://twitter.com/MspecLesbianss=Ziua Vizibilității și Conștientizării Lesbianelor Mspec}'
+        mspec_lesbian_week: '{https://twitter.com/MspecLesbianss=Săptămâna Vizibilității și Conștientizării Lesbianelor Mspec}'
+        mspec_gay_day: 'Ziua Vizibilității și Conștientizării Gayilor Mspec'
+        mspec_gay_week: 'Săptămâna Vizibilității și Conștientizării Gayilor Mspec'
+        spring_testing_week: 'Săptămâna Europeană de Testare HIV de Primăvară'
+        autumn_testing_week: 'Săptămâna Europeană de Testare HIV de Toamnă'
+        sex_worker_day: '{https://www.nswp.org/event/international-sex-workers-day-0=Ziua Internațională a Lucrătorilor Sexuali}'
+        equal_pay_day: 'Ziua Conștientizării Plăților Egale LGBTQIA+'
+        sex_worker_pride: '{https://www.nswp.org/event/sex-worker-pride=Pride-ul Lucrătorilor Sexuali}'
+        sex_worker_rights_day: '{https://www.nswp.org/event/international-sex-workers-rights-day=Ziua Drepturilor Lucrătorilor Sexuali}'
+        sex_worker_violence_day: >
+            {https://www.nswp.org/event/international-day-end-violence-against-sex-workers-6=Ziua Internațională pentru
+            Oprirea Violenței față de Lucrătorii Sexuali}
+        omnisexual_omniromantic_day: 'Ziua Pride și a Vizibilității {/terminologie#omnisexual=Omnisexualilor} și a {/terminologie#omniromantic=Omniromanticilor}'
+        omnisexual_awareness_day: 'Ziua Conștientizării {/terminologie#omnisexual=Omnisexualilor}'
+        hiv_is_not_a_crime: '{https://www.hivisnotacrime-etaf.org/=Ziua Conștientizării că HIV-ul nu este o Crimă}'
+        trans_flag_day: '{https://twitter.com/hrc/status/1296122309036650497=Ziua Steagului Trans}'
+        alan_turing_day: 'Ziua Alan Turing' # ???
+        nonbinary_kids_day: 'Ziua Copiilor {/terminologie#non-binar=Non-binari}'
+        masc_lesbian_week: '{https://twitter.com/MascLesWeek=Săptămâna Vizibilității și a Conștientizării Lesbianelor Masculine}'
+        masc_lesbian_day: '{https://twitter.com/MascLesWeek=Ziua Vizibilității și a Conștientizării Lesbianelor Masculine}'
+        trans_history_month: 'Luna Istoriei persoanelor {/terminologie#Transgen=Trans}'
+        transition_week: 'Săptămâna {/terminologie#tranziționare=Tranziționării}'
+        bi_creators_day: 'Ziua Creatorilor {/terminologie#bisexual=Bisexuali}'
+        wrath_month: 'Luna Mâniei Queer'
+        lesbian_aunts_day: 'Ziua Mătușei {/terminologie#lesbiană=Lesbiene}'
+        aplatonic_visibility_day: 'Ziua Vizibilității persoanelor Aplatonice'
+        aromantic_visibility_day: '{https://aromanticvisibilityday.org/=Ziua Vizibilității} persoanelor {/terminologie#aromantic=Aromantice}'
+        nonmonogamy_visibility_day: '{https://www.dayofvisibility.com/=Ziua Vizibilității Non-monogamiei}'
+        omnisexual_day: 'Ziua Vizibilității Omnisexualității'
+    banner: 'Celebrăm/Comemorăm'
+    celebrating_custom: 'e celebrat'
+    celebrating_day: 'e celebrat pe'
+    celebrating_week: 'e celebrat în'
+    celebrating_month: 'e celebrat în'
+    image:
+        header: 'Descarcă o imagine'
+    view:
+        grid: 'Vizualizează ca grid'
+        list: 'Vezi lista cu evenimente'
+    link: 'Link'
+    full: 'Calendar complet'
+    onlyFirstDays: 'versiune doar cu primele zile ale evenimentelor lungi marcate'
+    start: 'început'
+
+seo:
+    keywords:
+        - 'pronume'
+        - 'inclusivitate'
+        - 'incluziune'
+        - 'diversificare'
+        - 'queer'
+        - 'lgbtq'
+        - 'lgbt'
+        - 'lgbtqia'
+        - 'pagină lgbtq'
+        - 'pagină lgbt'
+        - 'non-binar'
+        - 'nonbinary'
+        - 'drepturi lgbtq'
+        - 'lesbiană'
+        - 'gay'
+        - 'homosexual'
+        - 'suport lgbtq'
+        - 'suport lgbtqia'
+        - 'trans'
+        - 'transgen'
+        - 'transsexual'
+        - 'transgender'

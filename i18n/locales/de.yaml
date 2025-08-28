@@ -1,0 +1,1919 @@
+title: 'Pronomen.net'
+domain: 'pronomen.net'
+description: 'Beispiele für die Verwendung von Personalpronomen und geschlechtsneutraler Sprache.'
+
+home:
+    link: 'Startseite'
+    header: 'Pronomen'
+    headerLong: 'Liste von Pronomen'
+    welcome: 'Willkommen zu Pronomen.net!'
+    skipToContent: 'zum Inhalt springen'
+    intro: >
+        Wir sind eine Informationsquelle über nichtbinäre und geschlechtsneutrale Sprache.
+    why: 'Warum sind Pronomen wichtig?'
+    about:
+        - >
+            Wir alle benutzen Pronomen. Wir benutzen sie, wenn wir eine Person erwähnen, ohne den Namen der Person zu verwenden.
+            Die meisten Menschen nutzen entweder {/sie=„sie“} oder {/er=„er“}, und wir schließen aus deren Aussehen und Namen, welches der beiden zu verwenden ist.
+            Aber in Wahrheit ist es nicht so einfach…
+        - >
+            Das Konzept von Geschlecht ist kompliziert. Manche Menschen „sehen nicht aus“ wie ihr Geschlecht.
+            Manche bevorzugen es, mit einem anderen Pronomen angesprochen zu werden als zuerst vermutet, und
+            manche Menschen passen nicht in die Kategorien von „männlich“ oder „weiblich“ und bevorzugen eine neutralere Sprache.
+        - >
+            Mit diesem Tool kannst du deine Pronomen verlinken und anderen mit Beispielsätzen vorstellen.
+        - >
+            Warum ist das wichtig? Einfach wegen des menschlichen Anstands.
+            Du würdest Lea nicht „Marie“ nennen, nur weil dir der Name besser gefällt
+            oder weil „sie wie eine Marie für dich aussieht“.
+            Oder auch wenn sie in der Geburtsurkunde „Marie“ stehen <em>hat</em>,
+            aber sie diesen Namen absolut hasst und lieber „Lea“ benutzt.
+            Es ist dasselbe mit Pronomen –
+            wenn du einer anderen Person gegenüber nicht unhöflich oder respektlos sein willst, verwende die richtigen Pronomen.
+            Der einzige Unterschied ist, dass wir die Namen meistens kennen, die Pronomen hingegen nicht.
+            Wir stellen uns mit unserem Namen vor, aber nicht mit unseren Pronomen. Lasst uns das ändern!
+    pronouns: 'Liste bekannter Pronomen'
+    generator:
+        header: 'Generator'
+        description: >
+            Du kannst dieses Tool auch nutzen, um die Lücken zu füllen und gleich einen Link generieren um ihn mit anderen zu teilen.
+        button: 'Zeige den Generator'
+        header2: 'Generiere einen Link'
+        base: 'Ausgehend von'
+        alt: 'Du kannst auch austauschbare Formen in jedes Feld eintragen, z.B. <code>er&sie</code> = „er“ oder „sie“.'
+        pronunciation: >
+            Du kannst auch die Aussprache spezifizieren, die indem du nach einem senkrechten Strich „|“ (mit der Tastenkombination <kbd>Alt Gr+&lt;</kbd>) hinzufügst.
+            Benutze dafür die {https://de.wikipedia.org/wiki/Liste_der_IPA-Zeichen=Lautschrift IPA (Internationales Phonetisches Alphabet)}.
+            Ein Beispiel wäre: <code>sier|zi:ɐ̯</code> = „sier“, ausgesprochen wie /zi:ɐ̯/.
+        compressedAlternative: 'komprimierte Formattierung verwenden'
+    whatisit: 'Was ist das Problem mit Pronomen?'
+    mission:
+        header: 'Unsere Mission'
+        summary: 'Wir kämpfen für Freiheit, Respekt und Inklusivität in Sprache.'
+        freedom: >
+            <strong>Freiheit</strong>
+            – dass jede Person <em>für sich selbst</em>
+            bestimmen kann, welche Pronomen am besten zu ihr passen.
+        respect: >
+            <strong>Respekt</strong>
+            –  dass <em>anderer Leute</em> Pronomen respektiert werden.
+        inclusivity: >
+            <strong>Inklusivität</strong>
+            – dass wir keine Annahmen treffen über die Geschlechter von Personen,
+            die wir nicht kennen, und sie dadurch ausschließen.
+    million: 'Wir feiern 1 Million registrierte Konten! Herzlichen Dank euch allen!'
+
+pronouns:
+    header: 'Pronomen'
+    headerLong: 'Pronomen'
+    examples:
+        header: 'Beispielsätze'
+        shuffle: 'Anderen Beispielsatz anzeigen'
+        shuffleNamed: 'Anderen Beispielsatz für %category% anzeigen'
+    plural: 'Plural'
+    intro: 'Meine Pronomen sind'
+    normative: 'Normativ'
+    alt:
+        button: 'Generiere einen Link zu austauschbaren Formen'
+        header: 'Austauschbare Formen'
+        raw: 'austauschbar'
+    null:
+        header:
+            name: 'Name'
+            initialen: 'Initialen'
+            keine-pronomen: 'keine Pronomen'
+            vermeiden: 'Pronomen vermeiden'
+        short:
+            name: 'Name'
+            initialen: 'Initialen'
+            keine-pronomen: 'keine Pronomen'
+            vermeiden: 'Pronomen vermeiden'
+        description: >
+            Einige Leute ziehen es vor, keine Pronomen zu verwenden.
+            Stattdessen wird der Name oder der Initiale verwendet
+            oder Sätze so umformuliert, dass diese keine geschlechtsspezifischen Pronomen enthalten.
+        button: 'Generiere einen Link mit einem Namen oder einer Initiale'
+        base: 'Name oder Initiale'
+    emoji:
+        button: 'Generiere einen Link mit einem Emoji'
+        base: 'Emoji (wechsle zu der Emoji-Tastatur auf deinem Gerät)'
+    mirror:
+        short: 'Spiegelpronomen'
+    generated: 'Diese Pronomen wurden mit Hilfe eines Generators erstellt. Das Team von pronouns.page ist nicht verantwortlich für diese.'
+    any:
+        header: 'Alle Pronomen/beliebige Pronomen'
+        short: 'alle'
+        description: >
+            Auch wenn es für manche Menschen sehr wichtig ist, dass bestimmte Pronomen benutzt werden, wenn über sie geredet wird, ist es anderen egal, welche Pronomen für sie verwendet werden.
+        options: 'Überprüfe die Optionen [share]{/pronomen=hier}.'
+        group:
+            neutrum:
+                short: 'alle mit Neutrum'
+            neopronomen:
+                short: 'alle Neopronomen'
+            sonderzeichen:
+                short: 'alle mit Sonderzeichen'
+    ask:
+        header:
+            nachfragen: 'Pronomen nachfragen'
+            frage-mich: 'Frage mich'
+        short:
+            nachfragen: 'nachfragen'
+            frage-mich: 'frage mich'
+        description: >
+            Einige Leute ziehen es vor nach den Pronomen regelmäßig gefragt zu werden,
+            da sie sich abhängig von Situation, Zeit oder Geschlechtsfluidität möglicherweise ändern.
+        examples:
+            - >
+                Person A möchte nach Pronomen gefragt werden.
+            - >
+                Person B trifft Person A.
+                Bevor geschlechtsspezifische für Person A verwendet werden, fragt Person B „Was sind deine Pronomen?“
+            - >
+                Person A antwortet „{/dey=dey/denen}, aber bitte frage mich morgen erneut.“
+    comprehensive:
+        simple: 'häufige'
+        comprehensive: 'erweitert'
+    slashes:
+        plural: 'plural'
+        description: 'beschreibung'
+    others: 'Andere Formen'
+    othersRaw: 'andere'
+    or: 'oder'
+    grammarTable: 'Tabelle'
+    sentence: >
+        Du kannst alle Links so ändern, dass sich die URL wie ein Satz liest, z.B.:
+
+pronunciation:
+    play: 'Hörbeispiel abspielen'
+
+sources:
+    header: 'Quellen'
+    headerLong: 'Beispiele aus Kulturtexten'
+    headerLonger: 'Geschlechtsneutrale Sprache in Kulturtexten'
+    subheader: >
+        Textkorpus der geschlechtsneutralen Sprache.
+        Einige Beispiele sind mit Genehmigung von Illi Anna Heger
+        ({https://www.annaheger.de/darunterdarueber/=»they« Pronomen in Filmen/Serien übersetzen} und
+        {https://www.annaheger.de/pronomentexte/=Xier Pronomen in Texten, Serien, Filmen und Video Games}) übernommen.
+    toc: 'Inhaltsverzeichnis anzeigen'
+    type:
+        Book: 'Bücher'
+        Article: 'Artikel'
+        Movie: 'Filme'
+        Series: 'Serien'
+        Song: 'Musik'
+        Poetry: 'Gedichte'
+        Comics: 'Comics'
+        Game: 'Spiele'
+        Other: 'Sonstiges'
+    submit:
+        header: 'Reiche ein Beispiel zum Ergänzen ein'
+        action: 'übermitteln'
+        pronouns: 'Welche Pronomen wurden genutzt?'
+        pronounsInfo: 'Gebe die einfachste Form des Pronomen ein, so wie es im Link ist. Z.B. „xier“, „er_sie“'
+        type: 'Quellentyp'
+        author: 'Autor*in'
+        title: 'Titel'
+        extra: 'Weitere Info (Übersetzer*in, Name der Zeitung, …)'
+        year: 'Erscheinungsjahr (der deutschen Version)'
+        fragments: 'Fragmente'
+        fragmentsInfo: >
+            Du kannst relevante Pronomen durch eckige Klammern markieren:
+            „Kannst du \[\[denen]] bitte Bescheid geben, dass \[\[dey]] heute \[\[deren]] Trinkflasche vergessen hat?“
+        comment: 'Kommentar'
+        link: 'Link zum Inhalt'
+        thanks: 'Danke für deinen Beitrag!'
+        another: 'Ein weiteres Beispiel einreichen'
+        moderation: 'Einreichungen müssen erst genehmigt werden, bevor sie veröffentlicht werden.'
+        key: 'Schlüssel'
+        keyInfo: 'Kennzeichen, um Quellen zwischen Sprachversionen und dem Wörterbuch zu verbinden.'
+        keyInfoConvention: 'Idealerweise der kleingeschriebene, einfachste Begriff im Englischen.'
+        images: 'Bilder'
+        spoiler: 'Spoiler'
+    otherVersions: 'In anderen Sprachen'
+    referenced: 'Beispiele zur Benutzung'
+
+nouns:
+    header: 'Substantive'
+    headerLong: 'Geschlechtsneutrale Substantive'
+    headerLonger: 'Wörterbuch für geschlechtsneutrale Sprache'
+    description: 'Es sind nicht nur Pronomen! Schau dir unser Wörterbuch für geschlechtsneutrale Nomen an.'
+    intro:
+        - >
+            Inklusive und geschlechtsneutrale Sprache heißt nicht nur die Pronomen einer Person zu respektieren.
+            Auch die Beschreibung des Jobs, der Position, der Beziehung etc.
+            kann in einer Weise genutzt werden, die nicht gleich auf das Geschlecht schließen lässt.
+            Nicht alle Feuerwehrleute sind „Feuerwehrmänner“. Nicht jede*r Ehepartner*in ist eine „Ehefrau“ oder ein „Ehemann“.
+        - >
+            Wenn du dich auf eine Person beziehst, deren Geschlecht du nicht kennst,
+            auf eine Gruppe gemischten Geschlechts
+            und vor allem wenn es eine nicht-binäre Person ist, die dies bevorzugt,
+            nutze die neutrale Form.
+        - >
+            Im Folgenden sind verschiedene Vorschläge für die Bildung und Deklination von geschlechtsneutralen Substantiven und Artikeln aufgeführt.
+            Du kannst dazu beitragen und deine Vorschläge hinzufügen.
+
+    approved: 'freigegebene Einträge'
+    pending: 'auf Moderation wartend'
+    edit: 'Änderung vorschlagen'
+    edited: 'Änderungsvorschlag'
+    editing: 'Du bearbeitest einen bestehenden Eintrag'
+    empty: 'Keine Wörter gefunden die deinen Kriterien entsprechen.'
+
+    submit:
+        action: 'Einreichen'
+        actionLong: 'Ein Wort einreichen'
+        regular:
+            header: 'Reguläre Formen'
+            stems:
+                header: 'Stämme'
+                description: >
+                    Die gemeinsamen Wortteile werden als Stämme bezeichnet.
+                    Die meisten Substantivkonventionen können dann von einem Stamm abgeleitet werden.
+                    Trage alle vorhandenen Stämme an, es kann allerdings sein,
+                    dass einige Wörter keine Fluchtsubstantive oder Partizipformen haben.
+            class:
+                header: 'Klasse'
+                description: >
+                    Die Bildungsregeln von einem Stamm zu einem Wort in einer Substantivkonvention
+                    wird hier Klasse genannt.
+                    Wähle die passende Klasse an, die die richtigen Wörter bildet.
+                apply: 'Klasse wählen'
+                change: 'Klasse wechseln'
+        irregular:
+            header: 'Irreguläre Formen'
+        thanks: 'Danke für deinen Beitrag!'
+        another: 'Einen weiteren Eintrag einreichen'
+        moderation: 'Einreichungen müssen erst genehmigt werden, bevor sie veröffentlicht werden.'
+    template:
+        header: 'Eine Vorlage nutzen'
+        root: 'Wurzel'
+        apply: 'Vorlage anwenden'
+        overwrite: 'Bist du sicher, dass du diese Vorlage anwenden möchtest? Sie ersetzt die vorherigen Eingaben'
+    conventions:
+        header: 'Substantivkonventionen'
+        intro: 'Verwende für mich'
+        none: '(keine Konvention)'
+        expand: 'zeige alle %count% reguläre Formen'
+    declension:
+        edit: 'bearbeite Deklinationen'
+        none: '(keine Deklination)'
+    masculine: 'Maskulin'
+    masculineShort: 'Mask.'
+    feminine: 'Feminin'
+    feminineShort: 'Fem.'
+    neuter: 'Neutral'
+    neuterShort: 'Neutr.'
+
+    singular: 'Singular'
+    singularShort: 'Sing.'
+    plural: 'Plural'
+    pluralShort: 'Pl.'
+
+    categories: 'Kategorie'
+
+    image: 'Bild'
+
+community:
+    header: 'Gemeinschaft'
+    headerLong: 'Queere Gemeinschaft'
+
+terminology:
+    header: 'Terminologie'
+    headerLong: 'Wörterbuch von Queerer Terminologie'
+    info:
+        - >
+            Viele Begriffe und Ausdrucksweisen die mit der LSBTQ+ Community verbunden sind,
+            funktionieren im Deutschen so, wie sie aus dem Englischen geliehen worden sind.
+            Hier präsentieren wir die Bedeutung von Begriffen und schlagen deutsche Übersetzungen für sie vor.
+    term: 'Begriff'
+    original: 'Etymologie'
+    category: 'Kategorie'
+    images: 'Zusätzliche Bilder, von außerhalb des Flaggenkataloges'
+    definition: 'Definition'
+
+faq:
+    header: 'FAQ'
+    headerLong: 'Häufig gestellte Fragen'
+    questions:
+        nonbinary:
+            question: 'Was ist nicht-binär?'
+            answer:
+                - >
+                    Geschlecht ist deutlich komplizierter als die einfache Unterscheidung in weiblich/männlich.
+                    Schon rein biologisch gesehen unterscheiden wir zwischen chromosomalem Geschlecht, genetischem Geschlecht,
+                    hormonellem Geschlecht, phänotypischem Geschlecht…
+                    Sie sind nicht unbedingt kongruent zueinander, sie müssen nicht binär sein.
+                    {https://tech.lgbt/@christin@lsbt.me/114399910987235631=(mehr Infos hier)}.
+                    Und wenn wir den kulturellen Aspekt betrachten ist „Geschlecht“ nur ein soziales Konstrukt.
+                    Je nach Zeit und Ort kann „eine Frau“ oder „ein Mann“ zu sein bedeuten, radikal unterschiedliche Rechte,
+                    Pflichten, Normen zu haben... In Europa trugen Männer früher hohe Absätze und Strümpfe,
+                    während die Ureinwohner Nordamerikas seit Jahrhunderten ein drittes Geschlecht anerkennen
+                    {https://de.wikipedia.org/wiki/Two-Spirit=(two-spirit)}, etc.
+                - >
+                    Nicht-binär ist ein Oberbegriff, der die Identität von Menschen beschreibt,
+                    die nicht in die binäre Unterscheidung Mann/Frau passen.
+                    Es inkludiert zum Beispiel Menschen die
+                    {https://nibi.space/agender=agender},
+                    {https://nibi.space/genderfluid=genderfluid},
+                    {https://nibi.space/demigender=demigender},
+                    und {https://nibi.space/nichtbin%C3%A4r_und_genderqueer?redirect=1=viele andere}.
+                - >
+                    Nichtbinär ist nicht unbedingt etwas „zwischen“ Weiblichkeit und Männlichkeit. Eher etwas darüber „hinaus“.
+                    Nichtbinäre Menschen müssen nicht androgyn sein, müssen keine neutralen Pronomen verwenden, etc.
+                    Es geht darum, frei von Geschlechterrollen zu sein, nicht darum, neue zu schaffen.
+        why-respect:
+            question: 'Warum sollte ich manche <em>komischen</em> Pronomen respektieren?'
+            answer:
+                - >
+                    Weil es die Grundlage sozialer Beziehungen ist, Menschen so anzusprechen, wie sie angesprochen werden wollen.
+                    Du würdest Lea nicht „Marie“ nennen, du würdest nicht „Herr“/„Frau“ zu deinem Vorgesetzten sagen, etc.
+                    Und es gibt Menschen die weder mit „{/er=er}“ noch „{/sie=sie}“ angesprochen werden wollen.
+                    Wenn du das nicht akzeptieren kannst, dann zeigt <em>dich</em> das in einem schlechten Licht.
+                - >
+                    „Komische Pronomen“ sind nur eine Frage der Gewöhnung.
+        made-up:
+            question: 'Diese Pronomen sind doch nur ausgedacht!'
+            answer:
+                - >
+                    Ja. Ja, sie sind einfach ausgedacht. Und so ist jedes einzelnes Wort in jeder Sprache.
+                    Einige Wörter sind nur älter als andere.
+                - >
+                    Zudem sind einige Pronomen zwar in ihrer Gesamtheit nicht in normativer Verwendung,
+                    bestehen allerdings aus bereits bekannten, normativen Wörtern,
+                    mal in einer neuen Verwendung, mal verbunden mit neuen Wörtern.
+        how-to-know:
+            question: 'Woher weiß ich, wie ich eine Person anreden soll?'
+            answer:
+                - >
+                    Du kannst einfach fragen! Ja, es ist vielleicht ein bisschen unangenehm, aber je mehr wir es tun, desto weniger unangenehm wird es.
+                    Wenn wir nach dem Namen fragen können, warum nicht auch nach den Pronomen?
+                - >
+                    (Bitte formuliere es nur nicht als: „Bist du ein Mädchen oder ein Junge?“.
+                    Die Frage impliziert, dass es nur zwei richtige Antworten gibt
+                    und suggeriert eine unangebrachte Neugier über die Genitalien der Person.
+                    Stattdessen könntest du einfach fragen: „Was sind deine Pronomen?“ oder „Wie soll ich dich ansprechen?“)
+                - >
+                    Es ist auch wichtig, es zu normalisieren, sich einfach mit seinen Pronomen vorzustellen.
+                    „Hi, Ich bin Michael, {/er=er/ihm}“.
+                    Es ist nicht schwer – aber für trans* und nicht-binäre Menschen bedeutet es so viel!
+                    Online ist es noch einfacher: Füge einfach deine Pronomen (oder einen Link zu Beispielen von unserer Website) zu deiner „Bio“ hinzu.
+                - >
+                    Denke auch daran, dass manche Menschen je nach Situation einen anderen Namen und andere Pronomen verwenden könnten.
+                    Sie hatten vielleicht vor manchen Freund*innen oder Arbeitskolleg*innen noch kein Coming-out, aber bei anderen Freund*innen fühlen sie sich wohl und gehen damit offen um.
+                    Sei rücksichtsvoll. Du kannst zum Beispiel fragen: „Welche Pronomen soll ich vor deiner*m Chef*in benutzen?“, etc.
+                - >
+                    Manche Menschen geben mehrere Pronomen an, z.B. „{/er&sie=er oder sie}“ oder auch „{/sier&er=sier oder er}“.
+                    Das bedeutet, dass sie alle diese Formen mögen. Normalerweise ist die erste die bevorzugte.
+        who-uses-it:
+            question: 'Benutzt das überhaupt irgendwer?'
+            answer:
+                - >
+                    Ja! Millionen nicht-binärer Menschen auf der ganzen Welt.
+                    Jedes hier aufgeführte Pronomen wird von einer Person im Alltag genutzt.
+        authority:
+            question: 'Sind die Pronomen von irgendeiner offiziellen Stelle anerkannt?'
+            answer:
+                - >
+                    Sprache ist keine gottgegebene, uralte, in Stein gemeißelte Magie.
+                    Es ist nur ein Werkzeug, das wir zur Kommunikation verwenden.
+                    Wenn wir uns als Gesellschaft verändern und sich die Welt um uns verändert,
+                    passen wir die Sprache an, die wir verwenden, um diese besser beschreiben zu können.
+                    Wir sind die Nutzer*innen, also sind <em>wir die Autorität</em> wie wir es benutzen wollen.
+                - >
+                    Wörterbücher brauchen ihre Zeit, um diese Änderungen zu berücksichtigen,
+                    was die Änderung in keiner Weise unrechtmäßig macht.
+                    Aber schließlich werden die neuen Formen, wenn sie oft genug verwendet werden, in Wörterbücher aufgenommen.
+                    {https://www.merriam-webster.com/words-at-play/singular-nonbinary-they=Merriam Webster}, zum Beispiel
+                    akzeptiert die Nutzung des {/they=Singular „they“} als nicht-binäres Pronomen im Englischen.
+                - >
+                    Du kannst auch {https://scholar.google.de/scholar?hl=de&as_sdt=0%2C5&q=nichtbin%C3%A4re+pronomen&btnG=akademische Arbeiten}
+                    zum Thema nicht-binäre Pronomen lesen.
+        bio:
+            question: 'Warum sollte ich meine Pronomen in meine Social-Media-Bio schreiben?'
+            answer:
+                - >
+                    Wenn du cis (= nicht trans*) bist und du nutzt „{/sie=sie}“ oder „{/er=er}“ passen zu deinem Geschlecht,
+                    denkst du vielleicht, dass deine Pronomen <em>eindeutig</em> sind.
+                    Und ja, vielleicht stimmt das auch - solange dein Name im Profil genannt wird (und traditionell männlich oder weiblich ist)
+                    oder wenn du ein Profilbild hast.
+                    Viele Leute haben das nicht – also ist es schwierig zu wissen, wie sie genannt werden wollen.
+                - >
+                    Aber meistens geht es um mehr als das: deine Pronomen mögen „offensichtlich“ sein,
+                    aber es gibt Menschen, deren Pronomen das nicht sind.
+                    Sie wollen korrekt angesprochen werden, egal ob sie als ihr Geschlecht „durchgehen“ oder nicht,
+                    ob sie eine Transition hatten oder nicht (oder ob sie überhaupt eine Transition wollen).
+                    Nicht-binäre Menschen sehen in der Regel nicht „nicht-binär“ aus, wir schulden niemandem Androgynität.
+                - >
+                    Das Teilen unserer Pronomen ist sehr wichtig für trans*, nicht-binäre und genderqueere Menschen.
+                    Leider werden wir dadurch auch bloßgestellt und ausgegrenzt.
+                    Aber wenn cis Menschen das Gleiche tun, bedeutet das die Welt für uns.
+                    Wir fühlen uns dann wohler, sicherer und willkommen.
+                    {https://avris.it/blog/why-everyone-should-have-pronouns-in-their-bio=(mehr Gründe hier).}
+        change:
+            question: 'Kann ich meine Pronomen ändern?'
+            answer:
+                - >
+                    Natürlich! Niemand ist überrascht, wenn jemand seine Ansichten, seinen Stil, seine Hobbys usw. ändert.
+                    Warum sollte es also seltsam sein, dass die Person einen Teil ihrer Identität entdeckt hat,
+                    aufgehört hat, ihren Namen zu mögen, ein „Label“ entdeckt hat, das gut zu ihr passt, etc.?
+        get-used-to:
+            question: 'Ist es komisch, dass ich mich nicht an meine <em>eigenen</em> neuen Pronomen gewöhnen kann?'
+            answer:
+                - >
+                    Überhaupt nicht! Nach vielen Jahren in denen man das zugeordnete Pronomen nutzt,
+                    ist es leicht sich selbst zu vergessen, wenn man zu einem anderen wechselt.
+                - >
+                    Pronomen ≠ Geschlecht.
+                    Dein Geschlecht wird sich nicht plötzlich ändern, nur weil dich wer „sier“ genannt hat.
+                    Mach dir keine Sorgen. Experimentiere. Guck, was am besten zu dir passt.
+        preferred-pronouns:
+            question: 'Warum sollte ich nicht „bevorzugte Pronomen“ sagen?'
+            answer:
+                - >
+                    Weil diese Formulierung suggeriert, dass die Pronomen nur eine Laune der Person sind.
+                    Wenn jemand es einfach „vorzieht“, als „sie“ bezeichnet zu werden, wird er sich nicht <em>wirklich</em>
+                    schlecht fühlen, wenn ich ihn als „er“ bezeichne, richtig?
+                    Die Person sieht schließlich aus wie ein Mann, also wird es für mich einfacher sein!
+                - >
+                    Nein! Es sind unsere Pronomen. Nicht unsere „bevorzugten Pronomen“. Es sind unsere Namen, nicht unsere „bevorzugten Namen“.
+                    Wenn du dich um deine trans* und nicht-binären Freunde und Lieben sorgst, dann nenne sie auf die richtige Weise.
+        gender-pronouns:
+            question: 'Warum sollte ich nicht „Geschlechtspronomen“ sagen?'
+            answer:
+                - >
+                    Pronomen ≠ Geschlecht. Pronomen sind nur Grammatik.
+                    Nicht-binäre Menschen können binäre Pronomen verwenden, einige Lesben verwenden {/er=er/ihm} aus kulturellen Gründen, etc.
+                - >
+                    Sag einfach „Pronomen“.
+        bigger-problems:
+            question: >
+                Gibt es nicht größere Problem in dieser Welt? Sollten wir nicht zuerst den Hunger in der Welt beenden,
+                bevor wir uns auf Pronomenproblematiken fokussieren?
+            answer:
+                - >
+                    Das selbe Problem erscheint möglicherweise trivial und vernachlässigbar für einige,
+                    während es übergeordnete Wichtigkeit für andere hat.
+                    Stell dir vor, dass fast jeder Satz den du über dich hörst,
+                    grammatikalisch eine Lüge über deine eigene Identität eingebaut hat.
+                    Dass dich selbst eine einfache Konversation nur wegen
+                    der verwendeten Deklinationen dysphorisch macht, unabhängig von dem eigentlichen Inhalt.
+                    The same issue might seem trivial for some while being very important to others.
+                - >
+                    Es gibt unterschiedliche Probleme auf dieser Welt,
+                    aber sie sollten nicht als Ausrede miteinander verglichen werden,
+                    jene auszublenden, die einige <em>nicht wirklich</em> lösen wollen.
+                    Es gibt mehr als acht Milliarden Menschen auf diesem Planeten –
+                    wir können an mehreren Problemen gleichzeitig arbeiten!
+                    Jede Person hat unterschiedliche Bedürfnisse und verfügbare Ressourcen.
+                - >
+                    Unser Kollektiv hat nicht die Ressourcen,
+                    um die Weltbevölkerung zu ernähren, Kriege zu beenden oder die Klimakatastrophe zu stoppen.
+                    Wir haben allerdings die Fähigkeiten, Werkzeuge und Energie,
+                    um inklusive Sprache zu entwickeln, fördern und zugänglich zu machen –
+                    also tun wir dies, anstatt aufzugeben und gar nichts zu machen.
+                - >
+                    Die Pronomen und Identitäten von anderen Menschen zu respektieren bedarf nicht viel Aufwand.
+                    Selbst wenn du eine Person bist, die den größten Herausforderungen der Menschheit begegnet,
+                    kannst du ziemlich einfach diese Arbeit auch transinklusiv bestreiten.
+        pronoun-sets:
+            question: 'Warum heißt es „Pronomen“, obwohl auch Artikel und Adjektive aufgelistet werden?'
+            answer:
+                - >
+                    Es stimmt, dass unter einem Pronomen wie „{/er=er/ihm}“
+                    nicht nur Pronomen im grammatikalischen Sinne (ein Wort, das ein Substantiv <em>ersetzt</em>),
+                    sondern auch Artikel (ein Wort, das ein Substantiv <em>begleitet</em>, also vorangesteltt ist),
+                    Adverbien (spezifizieren die Art und Weise des Prädikats)
+                    und Adjektive (spezifizieren ein Substantiv)
+                    zu finden sind.
+                    Wegen ihrer ähnlichen Problematik werden diese zusammengefasst.
+                    Schließlich ergibt es auch wenig Sinn,
+                    Possessivartikel und Possessivpronomen zu trennen,
+                    nur weil nur eins davon tatsächlich Substantive ersetzt.
+                - >
+                    Linguistisch korrekt wäre vermutlich etwas ähnliches wie „geschlechtsspezifische Wörter“.
+                    Allerdings bezöge dies auch die Substantivdeklinationen ein,
+                    also ob eine Person eher mit maskulinen, femininen oder neuen Formen referenziert werden soll.
+                - >
+                    Im Alltag hat sich „Pronomen“ als ein Art Sammelbegriff für eben jene Wortgruppen durchgesetzt,
+                    die sich auf eine Person beziehen.
+        why-two-forms:
+            question: >
+                Warum sind Pronomen üblicherweise in zwei Formen, wie „sie/ihr“ gegeben,
+                anstelle nur „sie“ oder alle Formen aufzulisten?
+            answer:
+                - >
+                    Im deutschen gibt es durch die vier Fälle,
+                    der doppelten Anpassung der Possessiva
+                    und den unterschiedlichen Einzelformen
+                    <em>zu viele</em> Formen, sodass alle aufzulisten wenig zweckdienlich ist.
+                    Selbst das Englische kennt fünf Formen von geschlechtsspezifischen Pronomen,
+                    was im Alltag bereits zu viele sind.
+                    Daher ist es sinnvoll, nur eine stellvertretende Form zu nennen,
+                    das Personalpronomen im Nominativ,
+                    also nur „sie“, „er“, „die“ oder „dey“.
+                - >
+                    Andererseits hätte die Reduktion auf nur eine Form den Nachtteil, dass zusätzlicher Kontext fehlt.
+                    Wenn eine Person nur „en“ sieht, und nicht mit dem Neopronomen „{/en/em=en/em}“ vertraut ist,
+                    würde sie vermutlich die Bedeutung von „en“ nicht erfassen können,
+                    oder es gar für einen Tippfehler halten.
+                    Es hat sich als ein Art Standard etabliert,
+                    dass mit „xxx/yyy“ ein Pronomen (bzw. Pronomenset) beschrieben wird –
+                    damit besteht eine große Chance, dass „en/em“ als eine Pronomenangabe aufgefasst wird.
+                - >
+                    Eine zweite (oder manchmal auch dritte) Form hinzuzufügen schafft auch Klarheit,
+                    wo Verwechslungsgefahr besteht.
+                    Beispielsweise zwischen {/en=en/en} und {/en/em=en/em}
+                    oder {/dey=dey/denen/dey} und {/dey/denen/demm=dey/denen/demm}.
+                    Meistens wird als zweite Form der Dativ des Personalpronomens
+                    und bei Mehrdeutigkeiten der Akkusativ des Personalpronomens eingesetzt.
+                - >
+                    Im Wesentlichen ist diese zwei-Formen-Konvention ein Kompromiss
+                    zwischen Kürze, Erkennbarkeit und Eindeutigkeit.
+                    Diese Konvention ist auch populär in anderen Sprachen
+                    (allerdings nicht zwingend, so werden im Portugiesischen  meisten drei Formen angegeben)
+                    und wir haben das <code>(   /   )</code> auch in {https://en.pronouns.page/logo=unser Logo} eingefügt.
+        missing-forms:
+            question: 'Einigen Pronomen fehlen einige Formen, wie Possessivpronomen oder Demonstrativpronomen'
+            answer:
+                - >
+                    Einige Pronomen wie „{/dey=dey/denen}“ haben
+                    keine Possessivpronomen, Demonstrativpronomen, spezielle Adverbien, etc.,
+                    da für diese entweder noch keine entwickelt oder noch nicht auf dieser Seite eingetragen sind.
+                - >
+                    Im Falle von Possessivpronomen kannst du diese
+                    durch ein Possessivartikel mit dem wiederholten Substantiv
+                    oder durch das Personalpronomen im Dativ mit einem anderen Verb ersetzen:<br>
+                    „Wir gehen eine Reihe von Häusern lang. Das rote ist (seins / ihrs / ???).“<br>
+                    „Das rote ist deren Haus.“<br>
+                    „Das rote gehört denen.“
+                - >
+                    Im Falle von Demonstrativpronomen funktioniert meistens auch das entsprechende Personalpronomen:<br>
+                    „(Den / Die / ???) muss ich noch sprechen.“<br>
+                    „Dey muss ich noch sprechen.“
+                - >
+                    Adverbien lassen sich meist leicht umschreiben:<br>
+                    „(Seinetwegen / Ihretwegen / ???) backe ich ohne Eier“<br>
+                    „Wegen denen backe ich ohne Eier“
+                - >
+                    Wenn einzelne Formen fehlen, macht dies ein Pronomen keinesfalls „weniger wert“ als andere.
+                    Sie mögen vielleicht unvollständig sein im Sinne von Grammatiktabellen,
+                    allerdings sind im Sprachgebrauch die Personalpronomen und Possessivartikel
+                    für die meisten Sätze völlig ausreichend.
+        flags:
+            question: 'Kann ich diese Flagge hinzufügen? Kann ich jene Flagge entfernen?'
+            answer:
+                - 'Nein.'
+                - >
+                    Das Verwalten der Flaggen- und Labellisten wird für unser Team immer zeitaufwändiger. Es ist auch
+                    eine Herausforderung, Trolle und Vandalen von gültigen, gutgläubigen Identitäten herauszufiltern. Wir
+                    wollen keine Identitätspolizei sein. Und wir wollen auch nicht unsere ganze Zeit mit der Verwaltung
+                    von Flaggen verbringen. Es ist letztlich ein Projekt über Sprache und Pronomen, nicht über Flaggen.
+                    Sie sind nur ein Bonus.
+                - >
+                    Wir haben unser Bestes getan, um eine Liste der beliebtesten und nach unserem besten Wissen,
+                    allgemein akzeptierten Flaggen auszuwählen. Wir planen nicht, diese Liste zu vergrößern oder zu
+                    verkleinern.
+                - >
+                    Wir sind uns bewusst, dass einige Flaggen von einigen möglicherweise nicht gemocht werden (z. B.
+                    aufgrund von Geschichten von TERFs, die versuchen, einen Begriff zu übernehmen und ihn transphob zu
+                    machen, aufgrund mehrerer verwirrender Definitionen oder sogar aufgrund von Aspekten des Lebens eines
+                    Mythoscharakters). Wir sind selbst queer und trans*, und wir kümmern uns um unsere trans* Geschwister.
+                    Leider ist es sehr schwierig, solche Entscheidungen zu treffen, wenn wir Nachrichten von
+                    trans* Menschen erhalten, die darum bitten, eine Flagge hinzuzufügen, mit der sie sich ehrlich
+                    identifizieren, und auch von anderen trans* Menschen, die darum bitten, sie zu entfernen, weil es
+                    trans* Menschen ihrer meinung nach weh tut. Es ist nicht so, dass die Geschichte jedes Labels klar ist
+                    oder dass es eine maßgebliche Quelle gibt, um sie nachzuschlagen. Und selbst wenn Queerphobe
+                    versuchen, einige Begriffe verletzend zu machen, glauben wir an die Macht der Community, hasserfüllte
+                    Begriffe zurückzuerobern.
+                - >
+                    Wenn du eine Flagge nicht magst, verwende sie einfach nicht. Wenn deine Flagge fehlt, lade sie
+                    einfach hoch (sie wird dann als nutzergeneriert markiert, um Vandalismus vorzubeugen).
+        custom-pronouns:
+            question: >
+                Meine Pronomen sind nicht gelistet /
+                Wenn ich Pronomen zu meiner Visitenkarte hinzufüge sehe ich „Nicht erkennbares Format“
+            answer:
+                - >
+                    Es gibt einen Generator, mit dem du einen Link aus eigenen Formen generieren lassen kannst.
+                - >
+                    Du kannst auch vier Formen mit Schrägstrichen auflisten,
+                    beispielsweise {/nin/nims/nim/nin=nin/nims/nim/nin},
+                    also Personalpronomen Nominativ, Possessivartikel,
+                    Personalpronomen Dativ und Personalpronomen Akkusativ.
+                    Es sind <strong>alle vier</strong> Formen notwendig,
+                    da sonst die Seite nur raten könnte, was du genau meinst.
+                - >
+                    Derzeit ist es leider noch nicht möglich,
+                    weitere Formen anzugeben.
+                    Die vier Formen sind zwar die häufigsten,
+                    dennoch fehlen dadurch in einigen Fällen Informationen.
+
+links:
+    header: 'Links'
+    headerLong: 'Extra Links'
+    recommended: 'Wir empfehlen'
+    academic:
+        header: 'Fachliteratur'
+
+    blog: 'Blog'
+
+    mediaShort: 'Medien'
+    media: 'Pronouns.page in den Medien'
+
+    social: 'Soziale Medien'
+
+    languageVersions: 'Versionen in anderen Sprachen'
+
+people: ~
+
+english: ~
+
+contact:
+    header: 'Kontakt'
+    authors: 'Autor*innen der Website'
+    groups:
+        calendar: 'Bot für den Queeren Kalender'
+        shop: 'Merch'
+    language: >
+        Wir sind ein internationales Team - die Personen, die eine bestimmte Sprachversion erstellt haben, sind
+        möglicherweise nicht dieselben, die deine Nachricht lesen werden. Daher würden wir es begrüßen, wenn du uns in
+        <strong>Englisch oder Polnisch</strong> kontaktierst.
+    team:
+        name: 'Das „Rat für neutrale Sprache“ Kollektiv'
+        nameShort: 'Kollektiv'
+        description: >
+            Wir sind ein queeres Kollektiv, das sich der Zusammenstellung, Erforschung, Gestaltung und Förderung
+            der geschlechtsneutrale und nicht-binäre Sprache widmet.
+            Wir unterstützen auch Aktionen für Gleichberechtigung und soziale Gerechtigkeit.
+        logo: 'Das Logo des Kollektivs ist eine Kombination des Transgender Symbols und einer Sprechblase, die Sprache symbolisiert.'
+        members: 'Aktuelle Mitglieder'
+        member: 'Mitglied des Kollektivs'
+        upcoming: 'Bevorstehende Sprachversionen'
+        join:
+            header: 'Mach mit!'
+            encouragement: >
+                Interessierst du dich für nicht-binäre und geschlechtsneutrale Sprache?
+                Willst du unserem Kollektiv helfen, diese zu fördern? Super!
+                Zusätzliche Hilfe ist sehr willkommen!
+            areasIntro: 'Bereiche, in denen du helfen könntest, sind zum Beispiel:'
+            areas:
+                - 'Erweiterung und Moderation von Wörterbüchern und Glossaren,'
+                - 'Erweiterung und Moderation des Quellenverzeichnisses,'
+                - 'Erstellung von Grafiken und Beiträgen für soziale Medien,'
+                - 'Beantworten von Direktnachrichten,'
+                - 'Profile moderieren,'
+                - 'Erstellen einer neuen Sprachversion,'
+                - 'Übersetzen,'
+                - 'Koordinieren des Prozesses der Hinzufügung von Sprachversionen,'
+                - 'Schreiben von Blog-Beiträgen,'
+                - 'Programmieren,'
+                - '...'
+            allies: >
+                Einige dieser Dinge erfordern die Perspektive einer nicht-binären Person, andere nicht unbedingt.
+                Deshalb laden wir auch binäre Allies ein.
+            how: 'Wie kann man beitreten? Sende uns eine Mail an {mailto:contact@pronouns.page=contact@pronouns.page}, in der du:'
+            application:
+                - 'dich vorstellst,'
+                - 'Link zu deinem pronouns.page-Profil,'
+                - 'Link zu deinen sozialen Medien,'
+                - 'sagst, ob du Erfahrung in der Aktivistenarbeit hast,'
+                - 'sagst, bei was du gerne helfen würdest.'
+            warning: >
+                Im Moment scheinen wir genug Leute zu haben, die mit Englisch und mit der Moderation helfen,
+                also bedenke, dass wir vielleicht nicht viel Arbeit für dich haben, wenn du dabei helfen willst.
+                Aber wir könnten dich in anderen Bereichen (technische Arbeit, Design, Grafik usw.) noch brauchen
+                und in anderen Sprachen (einschließlich solcher, die bereits unterstützt werden, aber z. B. Übersetzungen neuer Funktionen benötigen).
+    contribute:
+        header: 'Mitmachen'
+        intro: >
+            Pronouns.page ist ein Public-Source-Projekt erstellt von Freiwilligen. Auch du kannst deinen Beitrag leisten!
+            Hier sind ein paar Bereiche, in denen wir uns um deinen Beitrag freuen würden! Aktive Mitwirkende werden
+            eingeladen, unserem Team beizutreten.
+        entries:
+            header: 'Einträge hinzufügen'
+            description: >
+                Viele Bereiche der Website (Substantive, queere Terminologie, inklusives Wörterbuch…) haben die
+                Möglichkeit, Einträge hinzuzufügen und zu bearbeiten. Wenn du der Meinung bist, dass etwas fehlt oder
+                falsch ist, zögere nicht, deinen Beitrag einzureichen.
+        version:
+            header: 'Erstelle eine neue Sprachversion'
+            description: >
+                Anweisungen zum Erstellen einer neuen Sprachversion findest du
+                {https://en.pronouns.page/new-version=hier}. Bevor du beginnst, {/kontakt=kontaktiere uns} bitte, um sich
+                mit anderen abzustimmen, die möglicherweise auch daran arbeiten können.
+        translations:
+            header: 'Übersetzungen hinzufügen oder korrigieren'
+            description: >
+                Ein Übersetzungstext fehlt oder ist falsch? Klicke in der Fußzeile auf „Übersetzungen
+                vorschlagen“ und folge den Anweisungen.
+        technical:
+            description: >
+                Technische Aufgaben werden auf {https://gitlab.com/PronounsPage/PronounsPage/-/boards=diesem kanban board} verwaltet.
+                Wählen einfach eine nicht zugewiesene Aufgabe aus der Spalte „To Do“ aus, weise sie dir selbst zu und
+                beginne mit der Arbeit daran. Zögere nicht, Fragen zu stellen.
+            header: 'Reiche eine Pull-Anfrage ein'
+            footer: 'Technische Aufgaben'
+        design:
+            header: 'Gestaltungsrichtlinien und Assets'
+
+support:
+    header: 'Unterstütze uns'
+    description: >
+        Wenn du dich an den Kosten für Server, Domains, Aufkleber etc. beteiligen oder den Autor*innen einfach ein Bier ausgeben willst,
+        kannst du den untenstehenden Link nutzen:
+    bankAccount: 'Banküberweisung'
+
+user:
+    header: 'Account'
+    headerLong: 'Dein Account'
+    tokenExpired: 'Der Code ist abgelaufen. Bitte aktualisiere die Website und versuche es erneut.'
+    tooManyAttempts: >
+        Zu viele Versuche. Zugriff zu deinem Konto wurde vorübergehend gesperrt.
+        Bitte versuche es später erneut.
+    tooFewAuthMethods: 'Wir empfehlen mindestens zwei Authentifizierungsmethoden, damit du dich weiterhin anmelden kannst falls du zu einer den Zugang verlierst.'
+    login:
+        help: 'Um sich anzumelden oder ein Konto zu erstellen, kannst du entweder die Schaltflächen in den sozialen Medien verwenden oder deine Mailadresse in das unten stehende Feld eingeben und dann den Code bestätigen, den du in deiner Mailbox erhalten hast.'
+        placeholder: 'Mailadresse (oder Username, falls du schon registriert bist)'
+        action: 'Anmelden / Registrieren'
+        emailSent: 'Wir haben dir an <strong>%email%</strong> eine Mail mit einem 6-stelligen Code geschickt. Gib ihn hier ein. Der Code ist einmalig verwendbar und bleibt 15 Minuten lang gültig.'
+        userNotFound: 'Nutzer*in nicht gefunden.'
+        email:
+            subject: 'Dein Logincode ist {{code}}'
+            instruction: 'Um deine Mailadresse zu bestätigen, gib den folgenden Code auf der Seite ein:'
+            extra: 'Wenn du diesen Code nicht angefordert hast, ignoriere einfach diese Meldung.'
+        why: >
+            Mit der Registrierung kannst du deine Visitenkarten verwalten ({/@example=wie diese}).
+        passwordless: 'Die Website speichert keine Passwörter. {https://avris.it/blog/passwords-are-passé=Weitere Infos.}'
+        instancePlaceholder: 'Instanz'
+        domainPlaceholder: 'Domain'
+        deprecated: 'Abgeraten'
+        depreciationNotice: >
+            Dieser Authentifizierungsanbieter ist nicht zuverlässig.
+            <a href="%link%" target="_blank" rel="noopener">Mehr Infos findest du unter folgendem Link</a>.
+            Wir empfehlen dringend eine andere Authentifizierungsmethode zu aktivieren.
+        broken: 'Defekt 😢'
+        brokenNotice: >
+            Zur Zeit haben wir technische Probleme bei dieser Authentifizierungsmethode…
+            Wenn diese nicht funktioniert, versuche bitte die Anmeldung mit Mail
+            (oder eine andere Authentifizierungsmethode)
+        oauthError: >
+            Während der Anmeldung gab es einen Authentifizierungsfehler…
+            Bitte versuche es erneut oder verwende eine andere Authentifizierungsmethode.
+    code:
+        action: 'Validieren'
+        invalid: 'Ungültiger Code.'
+    account:
+        changeUsername:
+            header: 'Username'
+            action: 'Username ändern'
+            invalid: 'Der Username muss zwischen 4 und 16 Zeichen lang sein und darf nur Zahlen, Buchstaben, Punkte, Bindestriche und Unterstriche enthalten.'
+            taken: 'Dieser Username ist vergeben.'
+            nonascii: >
+                Warnung: Wenn du einen Username wählst, der Zeichen außerhalb des ASCII-Zeichensatzes enhält (wie Umlaute oder ß),
+                beachte bitte, dass dann in einigen Fällen der Link zu deinem Profil in einem etwas unleserlicheren Format angezeigt wird: „@%encoded%“
+        changeEmail:
+            header: 'Mailadresse'
+            action: 'Mailadresse ändern'
+            invalid: 'Ungültige Mailadresse.'
+            taken: 'Diese Mailadresse ist vergeben.'
+            confirm: 'Mailadresse bestätigen'
+    logout: '@%username% ausloggen'
+    logoutAll: 'von allen Accounts ausloggen'
+    avatar:
+        header: 'Avatar'
+        change: 'Ändern'
+        failed: 'Bitte verbinde deine sozialen Medien erneut, um den fehlerhaften Avatar zu reparieren.'
+        social: >
+            Du kannst deinen Avatar auch von einem verbundenen Social Media Account kopieren
+            – wähle dazu unter dem Reiter Anmeldemöglichkeiten den gewünschten Avatar aus.
+    deleteAccount: 'Account @%username% löschen'
+    deleteAccountConfirm: 'Bist sicher, dass du dein Account löschen möchtest? Dies ist nicht rückgängig zu machen!'
+    socialConnection:
+        header: 'Anmeldemöglichkeiten'
+        list: 'Social Media Verbindungen'
+        connect: 'Verbinden'
+        refresh: 'Aktualisieren'
+        disconnect: 'Verbindung trennen'
+        disconnectConfirm: 'Bist du sicher, dass du die Verbindung trennen möchtest? (Du kannst dich jederzeit mit der Mailadresse %email% anmelden)'
+    mfa:
+        header: 'Multi-Faktor-Authentisierung (MFA)'
+        init: >
+            Scanne diesen QR‐Code (oder kopiere den Text) in deiner TOTP-App (zB. {https://authy.com/=Authy}),
+            dann gib den Token ein, der generiert wird.
+        recovery:
+            header: 'Wiederherstellungscode'
+            save: >
+                Speichere diese Wiederherstellungscodes in einem sicheren Platz.
+                Du wirst sie benutzen können, im Fall wenn du dein Authentisierungsgerät verlierst.
+            saved: 'Gespeichert!'
+            enter: 'Gib Wiederherstellungscode ein'
+        cancel: 'Einloggen abbrechen'
+        enabled: 'Ein'
+        enable: 'Schalte MFA ein'
+        disable: 'Schalte MFA aus'
+        disableConfirm: 'Bist du sicher, dass du MFA ausschalten möchtest?'
+    qr:
+        header: 'QR-Code'
+        download: 'QR-Code downloaden'
+    modMessage:
+        subject: 'Eine Nachricht von einer*m Moderator*in'
+        intro: 'Hi! Ein*e unserer Moderator*innen hat dir folgende Nachricht geschickt:'
+        respond: 'Wenn du antworten möchtest, kannst du einfach auf diese Mail antworten.'
+    socialLookup: >
+        Erlaube, dass mein Profil über meine Social Media Namen gefunden werden kann
+    socialLookupWhy: >
+        (dies ist hilfreich für Integrationen, Discord Bots oder Browser-Erweiterungen)
+    accountSwitch:
+        add: 'Account hinzufügen'
+        helper: >
+            Du kannst unter dem selben Account eine Visitenkarte pro Sprache haben
+            und diese Visitenkarte sind über den gemeinsamen Username @username verknüpft.
+            Du kannst auch mehrere voneinander unabhängige Accounts erstellen,
+            zum Beipiel einen für deine Mail-Signatur im Arbeitsumfeld,
+            und einen weiteren für deine engen Freund*innen.
+            Wenn du Accounts hier hinzufügst kannst du zwischen diesen einfach wechseln.
+    emailMissing: >
+        Dein Konto wurde mit einer Anmeldemöglichkeit erstellt, welche keine verifizierte Mailadresse übermittelt hat.
+        Bitte ersetze den Platzhalter mit deiner echten Mailadresse und verifiziere diese über den zugesendeten Code.
+        Dadurch hast du eine Rückfallanmeldemöglichkeit im Falle wenn du den Zugriff zur ursprünglichen verlierst.
+
+profile:
+    description: 'Beschreibung'
+    names: 'Namen'
+    pronunciation:
+        ipa: 'Aussprache in IPA'
+    pronouns: 'Pronomen'
+    pronounsInfo: >
+        Du kannst entweder ein <strong>Pronomen</strong> (z.B. „sier“ oder „sie/ihr“) oder einen <strong>Link</strong> (z.B. „https://pronomen.net/dey“)
+        oder <strong>vier benutzerdefinierten Formen</strong> (z.B. „xier/xies/xiem/xien“).
+        Du kannst auch den {/pronomen#generator=<strong>Generator</strong>} verwenden, um die Sätze mit benutzerdefinierten Formen auszufüllen.
+    pronounsNotFound: 'Nicht erkennbares Format. Bitte beachte die oben genannte Anweisung.'
+    words: 'Wörter'
+    birthday: 'Alter'
+    birthdayInfo: 'Wir veröffentlichen nicht deinen Geburtstag, sondern nur das errechnete Alter.'
+    flags: 'Flaggen'
+    flagsInfo: 'Ziehe deine Pride Flaggen per drag & drop in diesen Rahmen.'
+    flagsCustom: 'Benutzerdefinierte Flaggen hochladen'
+    flagsCustomWarning: 'Diese Flagge wurde von einer*m Nutzer*in hochgeladen. Das Team von pronouns.page ist nicht dafür verantwortlich.'
+    flagsAsterisk: 'Dies ist keine queere Identität, aber wir nehmen es für Menschen auf, die auf andere Weise queer sind (z. B. heterosexuelle trans* Personen).'
+    links: 'Links'
+    linksRecommended: 'Wir empfehlen Verlinkung zu'
+    verifiedLinks:
+        header: 'Verifizierte Links'
+        info: >
+            Die Links, die öffentlich in dem Profil gelistet sind, werden mit dem Schildsymbol gekennzeichnet,
+            wenn sie durch Anmeldung mit dem angegebenen Authentifizierungsanbieter verifiziert werden,
+            oder durch ein <code>rel="me"</code>-Tag, das zurück auf die Visitenkarte zeigt.
+            Unsere Links enthalten auch ein <code>rel="me"</code>-Tag, damit externe Websites deine Visitenkarte auch umgekehrt verifizieren können.
+    column: 'Spalte'
+    opinions:
+        header: 'Legende/Optionen'
+        description: 'Beschreibung…'
+        colours:
+            _: '(Schriftfarbe…)'
+            pink: 'Rosa'
+            red: 'Rot'
+            orange: 'Orange'
+            yellow: 'Gelb'
+            teal: 'Petrol'
+            green: 'Grün'
+            blue: 'Blau'
+            purple: 'Violett'
+            brown: 'Braun'
+            grey: 'Grau'
+        styles:
+            _: '(Stil…)'
+            bold: 'Fett'
+            bold-italics: 'Fett & kursiv'
+            italics: 'Kursiv'
+            small: 'Klein'
+        validation:
+            missingIcon: 'Symbol ist erforderlich'
+            missingDescription: 'Beschreibung ist erforderlich'
+            duplicateIcon: 'Symbol muss eindeutig sein'
+            duplicateDescription: 'Beschreibung muss eindeutig sein'
+            invalidOpinion: 'Ausgewähltes Symbol wurde ist nicht in der Legende definiert'
+        custom: 'benutzerdefiniert:'
+    expendableList:
+        more: '… und %count% weitere Einträge'
+        show: '(klicke hier zum Zeigen)'
+    list: 'Deine Visitenkarten'
+    init: 'Eine Visitenkarte erstellen'
+    show: 'Anzeigen'
+    edit: 'Bearbeiten'
+    delete: 'Löschen'
+    deleteConfirm: 'Bist du sicher, dass du diese Visitenkarte löschen willst?'
+    editor:
+        header: 'Visitenkarte-Editor'
+        save: 'Visitenkarte speichern'
+        defaults: 'Standardwerte wiederherstellen'
+        propagate: 'Diese Änderung in allen Visitenkarten in allen Sprachen speichern'
+    opinion:
+        yes: 'Ja'
+        jokingly: 'Scherzhaft'
+        close: 'Nur wenn wir uns nahestehen'
+        meh: 'In Ordnung'
+        no: 'Nein'
+
+    banner: >
+        Du kannst unsere Webseite auch nutzen, um eine Visitenkarte {/@example=wie diese} zu erstellen,
+        die deinen Namen, Pronomen, Pride Flaggen, verlinkte Wörter uvm. enthält.
+        Diese kannst du dann in deiner Biografie oder Mail-Signatur verlinken.
+        Erstelle einfach {/account=hier} einen Account.
+    bannerButton: 'Erstelle eine Visitenkarte'
+    card:
+        link: 'Visitenkartenbild'
+        generate: 'Generieren'
+        generating: 'Generierung läuft… Das könnte ein paar Minuten dauern.'
+    empty: 'Diese Person hat noch keine Visitenkarte erstellt.'
+
+    personal:
+        header: 'Persönliches'
+        description: 'Diesen Bereich kannst nur du sehen'
+    language:
+        header: 'Sprache'
+        description: 'Die Visitenkarte von @%username% ist auch in den folgenden Sprachen verfügbar'
+    wordsColumnHeader: 'Spaltenkopf'
+    circles:
+        header: 'Mein Umfeld'
+        info: >
+            In diesem Feld kannst du die <strong>Personen, die dir am nächsten sind</strong> per Usertag markieren,
+            zusammen mit Informationen, mit welchen (nicht-)geschlechtsspezifischen/-neutrale Wörtern du dich auf sie
+            beziehst (z. B. „Ehepartner“ vs. „Ehefrau“ vs. „Ehemann“). Wir sind kein soziales Medium, dies ist
+            <strong>keine Freunde/Follower-Liste</strong>, deshalb ist die Länge dieses Felds ziemlich begrenzt. Denke
+            daran, dass Personen, die du hier markierst, <strong>dies sehen können</strong> – und dich möglicherweise
+            wegen Belästigung melden, wenn du dich entscheidest, negative Dinge über sie zu schreiben. Wenn die
+            Verbindung in eurem Umfeld auf beiden Profilen hinzugefügt wurde, wird sie mit [s:shield-check]
+            gekennzeichnet.
+        relationship: 'Verhältnis (z.B. „Partner*in“, „beste*r Freund*in“)'
+        mutual: 'Diese Verbindung besteht in beide Richtungen'
+        yourMentions:
+            header: 'Erwähnungen aus deinem Umfeld'
+            description: >
+                Hier ist die Liste der Personen, die dich zu ihrem Umfeld hinzugefügt haben. Wenn du sie auch zu deinem
+                Umfeld hinzufügst, wird auf beiden Karten ein Häkchen [s:shield-check] angezeigt.
+        validation:
+            userNotFound: 'Eine solche Person existiert nicht'
+            required: 'Beziehung ist ein erforderliches Feld'
+        removeSelf:
+            action: 'Entferne dich selber'
+            confirm: 'Bist du sicher, dass du dein Profil von dem Umfeld von @%username% entfernen möchtest?'
+        add: 'Personen zu deinem Umfeld hinzufügen'
+    blocks:
+        header: 'Blockierte Accounts'
+        action: 'Blockiere diese Person'
+        confirm: >
+            Bist du sicher, dass du @%username% blockieren möchtest?
+            Ihr werdet nicht mehr gegenseitig eure Profile sehen
+            oder euch gegenseitig zu eurem Umfeld hinzufügen können.
+            Die Blockierung kann später in deiner Accountseite aufgehoben werden.
+        unblock:
+            action: 'Blockierung aufheben'
+            confirm: >
+                Bist du sicher, dass du @%username% nicht mehr blockieren möchtest?
+                Ihr werdet wieder gegenseitig eure Profile ansehen
+                und euch gegenseitig zu eurem Umfeld hinzufügen können.
+        empty: 'Du hast derzeit keine Personen blockiert.'
+        instruction: 'Du kannst Personen blockieren, wenn du deren Profil besuchst.'
+    timezone:
+        header: 'Zeitzone'
+        placeholder: 'Wähle deine Zeitzone'
+        info: >
+            Wenn du dieses Feld ausfüllst, wird deine Visitenkarte den Leuten zeigen <strong>wie spät es an deinem
+            Wohnort ist</strong>. Optional kannst du auch deinen ungefähren Standort veröffentlichen.
+        time: 'Es ist %time% an einem %weekday% in meiner Zeitzone.'
+        detect: 'Erkennen'
+        publishArea: 'Veröffentliche deinen Kontinent in deiner Visitenkarte'
+        publishLocation: 'Veröffentliche deine Region in deiner Visitenkarte'
+        areas:
+            Africa: 'Afrika'
+            America: 'Amerika'
+            Antarctica: 'Antarktika'
+            Arctic: 'Arktis'
+            Asia: 'Asien'
+            Atlantic: 'Atlantik'
+            Australia: 'Australien'
+            Europe: 'Europa'
+            Indian: 'Indien'
+            Pacific: 'Pazifik'
+        approximate: 'Es ist nur ein ungefährer Standort'
+    flagsCustomForm:
+        label: 'Name des Labels'
+        description: '(optional) Eine kurze Beschreibung des Labels'
+        link: '(optional) Link zu weiteren Informationen'
+        alt: '(optional) Beschreibung der Flagge (siehe unten)'
+        altExample: 'Ein Beispiel dafür, wie die Beschreibung einer Flagge formuliert werden könnte'
+    sensitive:
+        header: 'Content-/Triggerwarnung'
+        info: >
+            Möglicherweise sind einige Inhalte von unseren {/bedingungen=Nutzungsbedingungen} erlaubt,
+            sind jedoch trotzdem für Minderjährige ungeeignet, enthalten potenzielle Trigger für Menschen mit Traumata, etc.
+            Bitte sei respektvoll gegenüber Personen, die deine Visitenkarte besuchen und warne diese.
+            Beispiel für eine CW können sein: „Erwähnung von Alkohol“, „sexuelle Anspielungen“, „Erwähnung einer queerphoben Situation“…
+        display: 'Zur Visitenkarte fortfahren'
+        hide: 'Visitenkarte verschwommen anzeigen'
+        email:
+            subject: 'Content-/Triggerwarnung wurde zu deinem Profil hinzugefügt'
+            content: 'Ein*e Moderator*in hat folgende Content- oder Triggerwarnungen zu deiner Visitenkarte hinzugefügt:'
+    example: 'Zeige eine beispielhafte @example Visitenkarte'
+    share:
+        customise: 'Link anpassen'
+        local: 'Zu dieser Sprachversion verlinken'
+        atAlternative: '/u/ Notation verwenden'
+        pronouns: 'Pronomen einfügen'
+    backup:
+        header: 'Visitenkartensicherung'
+        headerShort: 'Sicherung'
+        export:
+            action: 'Sicherung erstellen'
+            success: 'Eine Sicherungsdatei wurde erstellt, der Download sollte in Kürze beginnen'
+        import:
+            action: 'Sicherung wiederherstellen'
+            success: 'Deine Visitenkarten wurden erfolgreich wiederhergestellt! Die Seite wird nun neugeladen.'
+        error:
+            signature: 'Ungültige Signatur, kann die Integrität der Sicherungsdatei nicht verifizieren'
+    markdown:
+        enable: 'Verwende Formattierung mit Markdown in deiner Visitenkarte'
+        features: 'Zeige unterstützte Markdownsyntax'
+        examples:
+            - 'ein **fettgedruckter** Text'
+            - 'ein _kursiver_ Text'
+            - 'ein `Code`-Fragment'
+            - 'ein ~~durchgestrichener~~ Text'
+            - 'ein ==markierter== Text'
+            - 'ein ^hochgestellter^ Text'
+            - 'ein ~tiefgestellter~ Text'
+            - >
+                benutze einen umgedrehten Schrägstrich `\`, um \_Formatierungszeichen\_ \*\*abzuschalten\*\*,
+                insbesondere bei Gendersternen (wie Autor\*in)
+    calendar:
+        header: 'Kalender'
+        info:
+            - >
+                In diesem Abschnitt kannst du deinen eigenen Kalender erstellen,
+                welcher in deiner Visitenkarte erscheint und den du zu deiner Kalenderapp hinzufügen kannst.
+            - >
+                Wähle aus der Liste von öffentlich gefeierten Ereignissen des Queeren Kalenders
+                oder füge deine eigenen persönlichen Ereignisse hinzu.
+                Beispiele sind Jahrestage des Coming-outs, der Beginn einer HRT, der Tag einer Namensänderung, Jahrestage in deinen Beziehungen etc.
+        customEvents:
+            header: 'Persönliche Ereignisse'
+            disclaimer: 'Dieses Ereignis ist ein persönliches Ereignis, welches von der Person dieser Visitenkarte erstellt wurde'
+            name: 'Ereignisname (z.B. „HRT begonnen“)'
+            comment: 'Kommentar (optional)'
+            validation:
+                missingName: 'Ereignisname ist erforderlich'
+                missingDate: 'Datum ist erforderlich'
+                invalidDate: 'Datum ist ungültig'
+        publicEvents:
+            header: 'Ereignisse aus dem Queeren Kalender'
+    creation: 'erstellt'
+    lastUpdate: 'zuletzt aktualisiert'
+    visibility:
+        header: 'Sichtbarkeit'
+        options:
+            Public:
+                header: 'Öffentlich'
+                description: 'Alle, die den Link kennen, können deine vollständige Visitenkarte sehen.'
+            InternalBots:
+                header: 'Intern + Bots'
+                description: >
+                    Nur eingeloggte Benutzer*innen können deine vollständige Visitenkarte sehen,
+                    Bots und andere Integrationen können Daten über die API abrufen.
+            Internal:
+                header: 'Intern'
+                description: 'Nur eingeloggte Benutzer*innen können deine vollständige Visitenkarte sehen.'
+        always: >
+            Dein Username, Avatar und Pronomen sind stets öffentlich einsehbar,
+            unabhängig von den Sichtbarkeitseinstellungen.
+        accessDenied: 'Diese Visitenkarte ist nur für eingeloggte Benutzer*innen sichtbar.'
+
+share: 'Teilen'
+
+crud:
+    approve: 'Freigeben'
+    hide: 'Ausblenden'
+    remove: 'Entfernen'
+    removeConfirm: 'Bist du sicher, dass du dieses Element entfernen möchtest?'
+    edit: 'Bearbeiten'
+    add: 'Hinzufügen'
+    filter: 'Filter'
+    filterLong: 'Liste filtern...'
+    resetFilter: 'Filter zurücksetzen'
+    search: 'Suchen…'
+    all: 'Alle'
+    author: 'Hinzugefügt von'
+    saved: 'Änderungen erfolgreich gespeichert!'
+    loginRequired: '{/account=Log dich ein} um Eintrag einzureichen'
+    copy: 'Link kopieren'
+    download: '%name% herunterladen'
+    loadAll: 'Alle laden...'
+    validation:
+        genericForm: 'Das gesendete Formular ist fehlerhaft. Behebe die Probleme und sende es erneut.'
+        listMaxLength: 'Die maximale Anzahl von Elementen in dieser Liste ist %maxlength%.'
+        invalidLink: 'Fehlerhaftes Format für eine URL'
+    alt: 'Beschreibung der Flagge'
+
+search:
+    header: 'Suche'
+    tooShort: 'Starte eine Suche mit mindestens drei Zeichen als Suchbegriff'
+    tooLong: 'Suchbegriff darf nicht länger als 256 Zeichen lang sein'
+    noResults: 'Keine Ergebnisse für „%query%“ gefunden'
+
+footer:
+    license: >
+        {https://gitlab.com/PronounsPage/PronounsPage=Der Quellcode} und der Inhalt sind unter der {/license=OQL} Lizenz veröffentlicht.
+    using: >
+        Wir benutzen {https://www.gradientmagic.com/=gradientmagic.com} und
+        {https://fonts.google.com/noto/specimen/Noto+Color+Emoji=Noto Color Emoji}
+    links: 'Kontakt & Social Media'
+    legal: 'Rechtliches'
+    financial: 'Finanzielle Transparenz'
+    technical: 'Technisches'
+    sibling: 'Geschwisterprojekte'
+    stats:
+        keys:
+            users: 'Registrierte Benutzer*innen'
+            realTimeVisitors: 'Momentan online'
+            pageviews: 'Seitenaufrufe'
+            cards: 'Karten'
+            visitDuration: 'Durchschnittliche Besuchsdauer'
+            responseTime: 'Durchschnittliche Antwortszeit'
+            uptime: 'Betriebszeit'
+            visitors: 'Einmalige Besucher*inner'
+        month: 'Monat'
+        header: 'Statistiken'
+        current: 'Nur diese Version'
+        overall: 'Alle Sprachversionen'
+    version: 'Version:'
+    source: 'Quellcode'
+
+notFound:
+    message: 'Seite wurde nicht gefunden'
+    back: 'Zurück zur Startseite'
+
+authRequired:
+    message: 'Du musst dich einloggen, um diese Seite zu sehen.'
+    go: 'Zum Anmeldeformular'
+
+confirm:
+    header: 'Bist du sicher?'
+    yes: 'Ja, ich bin sicher'
+    no: 'Nein, abbrechen'
+    ok: 'OK'
+    save: 'Speichern'
+    dismiss: 'Verwerfen'
+
+terms:
+    header: 'Nutzungsbedingungen'
+    lastUpdate: 'Zuletzt aktualisiert'
+    consent: 'Mit der Registrierung akzeptierst du die {/bedingungen=Nutzungsbedingungen}.'
+
+privacy:
+    header: 'Datenschutzbestimmung'
+
+admin:
+    header: 'Verwaltungsbereich'
+    user:
+        user: 'Nutzer*in'
+        createdAt: 'Datum der Anmeldung'
+        email: 'Mailadresse'
+        roles: 'Rolle'
+        profiles: 'Profile'
+        confirmRole: 'Bist du sicher, dass du @%username%s Rolle zu „%role%“ ändern willst?'
+
+table:
+    empty: 'Leer…'
+    count: 'Anzahl'
+    sort: 'Ziehen zum Sortieren'
+    scrollUp: 'Zum Anfang scrollen'
+    more: 'Mehr zeigen'
+
+api:
+    header: 'Öffentliche API'
+    example: 'Beispiel'
+    query: 'Abfrage-String-Parameter'
+
+quotation:
+    start: '„'
+    end: '“'
+    colon: ':'
+
+localise:
+    shorter: 'Mehr hinzufügen'
+    short: 'Hinzufügen von Sprachversionen'
+    long: 'Willst du eine neue Sprachversion erstellen? Schau dir'
+    longLink: 'diese Anleitung an!'
+
+images:
+    upload:
+        instruction: 'Klicke hier, oder ziehe deine Bilder hierher'
+        instructionShort: 'Hochladen'
+
+error:
+    generic: 'Etwas ist schief gelaufen. Bitte versuche es erneut…'
+    invalidImage: >
+        Diese Datei ist keine gültige Bilddatei.
+        Stelle sicher, dass es ein gültiges Bild mit einer maximalen Größe von 10 MB ist.
+
+captcha:
+    reason: 'Bitte bestätige, dass du kein Bot bist, um uns zu helfen, Spam und DDoS-Angriffe zu vermeiden.'
+    invalid: 'Die CAPTCHA-Eingabe war leider ungültig, bitte versuch es erneut.'
+
+mode:
+    light: 'Lichtmodus'
+    automatic: 'Automatisch'
+    dark: 'Dunkelmodus'
+    reducedColours: 'Reduzierte Farben'
+    accessibility: 'Einstellungen zur Barrierefreiheit'
+    reducedItems: 'Reduzierte Anzahl von Elementen'
+
+ban:
+    reason: 'Grund der Sperrung'
+    visible: '(dies wird der*m Nutzer*in sichtbar sein)'
+    terms: 'Gebrochene Regelpunkte (erforderlich)'
+    action: 'Diese Person sperren'
+    confirm: 'Bist du sicher, die Person @%username% zu sperren?'
+    confirmUnban: >
+        Bist du sicher, die Sperre für die Person @%username% aufzuheben?
+        Beachte bitte, dass solche Fälle meistens eine Diskussion auf Discord wert sind
+    header: 'Du wurdest gesperrt. Dein Profil kann nicht mehr angesehen werden.'
+    banned: 'gesperrt'
+    termsIntro: 'Gemäß unserer {/bedingungen=Nutzungsbedingungen}'
+    appeal: >
+        Moderation ist ein komplexes und heikles Thema.
+        Dieser Prozess wird von Freiwilligen bewerkstelligt, die möglicherweise nicht immer einander zustimmen oder gegenüber bestimmten Themen nicht bewusst sind.
+        Wenn du glaubst, dass dein Profil nicht unsere {/bedingungen=Nutzungsbedingungen} verletzt,
+        kontaktiere uns bitte unter {mailto:moderation@pronouns.page=moderation@pronouns.page} und wir prüfen ggf. diesen Fall erneut.
+    appealEmail: >
+        Moderation ist ein komplexes und heikles Thema.
+        Dieser Prozess wird von Freiwilligen bewerkstelligt, die möglicherweise nicht immer einander zustimmen oder gegenüber bestimmten Themen nicht bewusst sind.
+        Wenn du glaubst, dass dein Profil nicht unsere {/bedingungen=Nutzungsbedingungen} verletzt,
+        antworte bitte auf diese Mail und wir prüfen ggf. diesen Fall erneut.
+
+report:
+    action: 'Missbrauch melden'
+    comment: 'Bitte beschreibe kurz, was falsch an diesem Profil ist'
+    confirm: 'Bist du sicher das du @%username% melden möchtest?'
+    sent: 'Deine Meldung wurde gesendet. Danke für deine Hilfe!'
+    terms: 'Vergiss nicht, was unsere Nutzungsbedingungen verbieten'
+    hoarding: 'Wir bitten dich, Konten aufgrund „Besetzung eines Usernames“ nicht zu melden. Wir löschen Konten ohne Visitenkarten automatisch nach einem Zeitraum der Inaktivität. Deine Meldung wird diesen Prozess nicht beschleunigen.'
+
+translationMode:
+    welcome: >
+        Fehlt eine Übersetzung oder muss eine vorhandene Übersetzung korrigiert werden? Du kannst auf die blaue
+        Schaltfläche in der unteren rechten Ecke klicken, um den Übersetzungsmodus ein- und auszuschalten. Wenn du in
+        diesem Modus auf ein umrandetes Stück Text klickst, öffnet sich ein Dialogfeld, in dem du die Übersetzung ändern
+        und mit dem englischen Text vergleichen kannst. Vergiss nicht, auf die Schaltfläche „Änderungen bestätigen“ zu
+        klicken, wenn du fertig bist.
+    action: 'Übersetzungen vorschlagen'
+    changes: 'Änderungen'
+    header: 'Übersetzungsmodus'
+    logIn: 'Du musst eingeloggt sein, um Übersetzungen vorzuschlagen'
+    commit: 'Änderungen bestätigen'
+    revert: 'Änderungen widerrufen'
+    pause: 'Übersetzungsmodus pausieren'
+
+flags:
+    Abroromantic: 'Abroromantisch'
+    Abrosexual: 'Abrosexuell'
+    Achillean: 'Achilleisch'
+    Agender: 'Ageschlechtlich'
+    Alloromantic_Asexual: 'Alloromantisch-asexuell'
+    Ambiamorous: 'Ambiamorös'
+    Anarcha-Queer: 'Anarcho-Queer'
+    Androgyne: 'Androgyn'
+    Androsexual: 'Androsexuell'
+    Aporagender: 'Aporageschlechtlich'
+    Archaeopronouns: 'Archaeopronomen'
+    Aroace: 'Aro-Ace'
+    Aromantic: 'Aromantisch'
+    Aromantic_Allosexual: 'Aromantisch-allosexuell'
+    Asexual: 'Asexuell'
+    Autigender: 'Autigeschlechtlich'
+    Bear: 'Bär'
+    Bicurious: 'Bineugierig'
+    Bigender: 'Bigeschlechtlich'
+    Biromantic: 'Biromantisch'
+    Bisexual: 'Bisexuell'
+    Butch: 'Butch'
+    Ceteroromantic: 'Ceteroromantisch'
+    Ceterosexual: 'Ceterosexuell'
+    Cis_Ally: 'Cis-Ally'
+    Demiboy: 'Demimann'
+    Demigender: 'Demigeschlechtlich'
+    Demigirl: 'Demifrau'
+    Demiromantic: 'Demiromantisch'
+    Demisexual: 'Demisexuell'
+    Diamoric: 'Diamorös'
+    Enbian: 'Enbisch'
+    Fa*afafine: 'Fa''afafine'
+    Femme: 'Femme'
+    Gay: 'Schwul'
+    Gender_Questioning: 'Hinterfragen des Geschlechts'
+    Genderfae: 'Genderfae'
+    Genderfaun: 'Genderfaun'
+    Genderfluid: 'Genderfluid'
+    Genderflux: 'Genderflux'
+    Genderqueer: 'Genderqueer'
+    Greyasexual: 'Grausexuell'
+    Greyaromantic: 'Grauaromantisch'
+    Gynesexual: 'Gynäsexuell'
+    Heteroflexible: 'Heteroflexibel'
+    Heteroromantic: 'Heteroromantisch'
+    Heterosexual: 'Heterosexuell'
+    Hijra: 'Hidschra'
+    Homoflexible: 'Homoflexibel'
+    Homoromantic: 'Homoromantisch'
+    Intersex: 'Intergeschlechtlich'
+    LGBTQ: 'LSBTQ'
+    Leather_Pride: 'Leder Pride'
+    Lesbian: 'Lesbisch'
+    Lesbiromantic: 'Lesbiromantisch'
+    Maverique: 'Maverique'
+    Monoamorous: 'Monoamorös'
+    Monogamous: 'Monogam'
+    Muxe: 'Muxe'
+    Nebularomantic: 'Nebularomantisch'
+    Neopronouns: 'Neopronomen'
+    Neutrois: 'Neutrois'
+    Nonbinary: 'Nicht-binär'
+    Omniromantic: 'Omniromantisch'
+    Omnisexual: 'Omnisexuell'
+    Oriented_Aroace: 'Aro-Ace orientiert'
+    Pangender: 'Pangeschlechtlich'
+    Panromantic: 'Panromantisch'
+    Pansexual: 'Pansexuell'
+    Polyamorous: 'Polyamorös'
+    Polyromantic: 'Polyromantisch'
+    Polysexual: 'Polysexuell'
+    Pomoromantic: 'Pomoromantisch'
+    Pomosexual: 'Pomosexuell'
+    Progress_Pride: 'Progress Pride'
+    Queer: 'Queer'
+    Queerian: 'Queerisch'
+    Queerplatonic: 'Queerplatonisch'
+    Quoiromantic: 'Quoiromantisch'
+    Sapphic: 'Sapphisch'
+    Sexuality_Questioning: 'Hinterfragen der Sexualität'
+    Straight_Ally: 'Hetero-Ally'
+    Toric: 'Torisch'
+    Transfeminine: 'Transfemenin'
+    Transgender: 'Transgeschlechtlich'
+    Transmasculine: 'Transmaskulin'
+    Transneutral: 'Transneutral'
+    Trigender: 'Dreigeschlechtig'
+    Trixic: 'Trixisch'
+    Two_Spirit: 'Two-Spirit'
+    Unlabeled: 'kein Label'
+    Xenogender: 'Xenogeschlechtlich'
+
+flags_alt:
+    -de-Gay: >
+        Eine rechteckige Flagge mit sechs gleichbreiten, horizontalen Streifen:
+        Rot, Orange, Gelb, Grün, Blau und Violett.
+    -Drag: >
+        Eine rechteckige Flagge mit drei gleichbreiten, vertikalen Streifen: Lila, Weiß und Blau;
+        Emblem auf dem weißen Feld: eine pinke Krone mit drei spitzen Enden.
+    _black-ribbon: 'Eine schwarze Schleife'
+    _Butch: >
+        Eine rechteckige Flagge mit sieben gleichbreiten, horizontalen Streifen,
+        die einen Farbverlauf von dunkelblau oben über weiß in der Mitte zu violett unten bilden.
+    _hrc: 'Ein quadratisches Logo mit rotem Hintegrund und einem pinken Gleichheitszeichen „=“'
+    _law: 'Ein Paragrafenzeichen: „§“'
+    _mspec_lesbians: >
+        Eine rechteckige Flagge mit fünf gleichbreiten, horizontalen Streifen:
+        Rosa, Magenta, Violett, Blau und Petrol.
+    _red-ribbon: 'Eine rote Schleife'
+    _sex-work: 'Ein offener, roter Schirm'
+    Unlabeled: >
+        Eine rechteckige Flagge mit vier gleichbreiten, horizontalen Streifen:
+        Hellgrün, Weiß, Hellblau und Hellorange
+    _yellow-ribbon: 'Eine gelbe Schleife'
+    _zaimki: 'Logo von pronouns.page: zwei stilisierte Buchstaben „P“, das erste um 180° gedrecht'
+    Abroromantic: >
+        Eine rechteckige Flagge mit fünf gleichbreiten, horizontalen Streifen:
+        Grün, Pfefferminzgrün, Weiß, Rosa, Rosarot;
+        innerhalb einer Herzform in der Mitte sind die Farben kräftiger und außerhalb gedämpft.
+    Abrosexual: >
+        Eine rechteckige Flagge mit fünf gleichbreiten, horizontalen Streifen:
+        Grün, Pfefferminzgrün, Weiß, Rosa, Rosarot.
+    Achillean: >
+        Eine rechteckige Flagge mit drei gleichbreiten, horizontalen Streifen.
+        Der obere und untere Streifen sind jeweils hellblau, der mittlere ist weiß.
+        Im Zentrum ist eine hellgrüne Blüte mit zwei grünen Blättern an jeder Seite.
+    Agender: >
+        Eine rechteckige Flagge mit sieben gleichbreiten, horizontalen Streifen:
+        Schwarz, Grau, Weiß, Lindgrün, Weiß, Grau, Schwarz.
+    Alloromantic_Asexual: >
+        Eine rechteckige Flagge mit vier gleichbreiten, horizontalen Streifen:
+        Rot, Hellrot, Weiß, Dunkelviolett.
+    Ambiamorous: >
+        Eine rechteckige Flagge mit drei gleichbreiten, horizontalen Streifen,
+        die einen Farbverlauf von blau oben über schwarz in der Mitte zu rot unten bilden.
+        Im Zentrum ist in weiß der griechische Buchstabe „Alpha“: „α“.
+    Ambiamorous_: >
+        Eine rechteckige Flagge mit drei gleichbreiten, horizontalen Streifen: Hellblau, Schwarz, Hellrot.
+        Der obere und untere Streifen werden jeweils kräftiger wenn sie näher am mittleren Streifen sind.
+        Im Zentrum ist in weiß der griechische Buchstabe „Alpha“: „α“.
+    Anarcha-Queer: 'Eine rechteckige Flagge die in der Diagonale geteilt ist; oben links pink, unten rechts schwarz.'
+    Androgyne: 'Eine rechteckige Flagge mit drei gleichbreiten vertikalen Streifen: Magenta, Lila und Blau.'
+    Androsexual: 'Eine rechteckige Flagge mit drei gleichbreiten, horizontalen Streifen: Blau, Braun und Lila.'
+    Aporagender: >
+        Eine rechteckige Flagge mit fünf gleichbreiten, horizontalen Streifen:
+        Pink, Lila, Gelb, Lila und Hellblau.
+    Archaeopronouns: >
+        Eine rechteckige Flagge mit drei horizontalen Streifen: Grau, Weiß und Orange.
+        Der obere und untere Streifen sind jeweils gleichbreit, der mittlere ist schmaler.
+    Aroace: >
+        Eine rechteckige Flagge mit fünf gleichbreiten, horizontalen Streifen:
+        Orange, Gelb, Weiß, Cyan und Dunkelblau.
+    Aromantic: >
+        Eine rechteckige Flagge mit fünf gleichbreiten, horizontalen Streifen:
+        Grün, Hellgrün, Weiß, Grau und Schwarz.
+    Aromantic_Allosexual: >
+        Eine rechteckige Flagge mit fünf gleichbreiten, horizontalen Streifen:
+        Grün, Hellgrün, Weiß, Gelb und Orange.
+    Asexual: >
+        Eine rechteckige Flagge mit vier gleichbreiten, horizontalen Streifen:
+        Schwarz, Grau, Weiß und Violett.
+    Autigender: >
+        Eine rechteckige Flagge mit fünf gleichbreiten, horizontalen Streifen,
+        die einen Farbverlauf von grün oben zu dunkelgrün unten bilden.
+        Im Zentrum ist ein schwarzes Unendlichkeitssymbol: „∞“.
+    Bear: >
+        Eine rechteckige Flagge mit sieben gleichbreiten, horizontalen Streifen:
+        Braun, Orange, Gelb, Hellgelb, Weiß, Grau und Schwarz;
+        in der oberen linken Ecke ist als Emblem eine schwarze Tatze.
+    Bicurious: >
+        Eine rechteckige Flagge mit drei gleichbreiten, horizontalen Streifen: Pink, Weiß und Blau.
+        Der obere und untere Streifen bilden jeweils einen Farbverlauf zu der Mitte mit dem weißen Streifen.
+    Bigender: >
+        Eine rechteckige Flagge mit sieben gleichbreiten, horizontalen Streifen:
+        Dunkelrosa, Rosa, Lila, Weiß, Lila, Blau und Dunkelblau.
+    Bigender_: >
+        Eine rechteckige Flagge mit fünf gleichbreiten, horizontalen Streifen:
+        Pink, Gelb, Weiß, Violett und Blau.
+    Biromantic: >
+        Eine rechteckige Flagge mit drei horizontalen Streifen:
+        Ein breiter pinker Streifen, ein schmaler lila Streifen, ein breiter blauer Streifen;
+        innerhalb einer Herzform in der Mitte sind die Farben kräftiger und außerhalb gedämpft.
+    Bisexual: >
+        Eine rechteckige Flagge mit drei horizontalen Streifen:
+        Ein breiter pinker Streifen, ein schmaler lila Streifen und ein breiter blauer Streifen.
+    Butch: >
+        Eine rechteckige Flagge mit sieben gleichbreiten, horizontalen Streifen,
+        die einen Farbverlauf von dunkelblau oben, weiß in der Mitte zu violett unten bilden.
+    Ceteroromantic: >
+        Eine rechteckige Flagge mit fünf gleichbreiten, horizontalen Streifen:
+        Gelb, Grün, Pink, Weiß und Schwarz;
+        innerhalb einer Herzform in der Mitte sind die Farben kräftiger und außerhalb gedämpft.
+    Ceterosexual: >
+        Eine rechteckige Flagge mit vier gleichbreiten, horizontalen Streifen:
+        Gelb, Grün, Weiß und Schwarz.
+    Cis_Ally: >
+        Eine rechteckige Flagge mit fünf gleichbreiten, horizontalen Streifen:
+        Blau, Pink, Weiß, Pink und Blau; überdeckt von einem schwarzen, nach oben zeigenden Winkel.
+    Demiboy: >
+        Eine rechteckige Flagge mit sieben gleichbreiten, horizontalen Streifen:
+        Dunkelgrau, Hellgrau, Cyan, Weiß, Cyan, Hellgrau und Dunkelgrau.
+    Demigender: >
+        Eine rechteckige Flagge mit sieben gleichbreiten, horizontalen Streifen:
+        Dunkelgrau, Hellgrau, Gelb, Weiß, Gelb, Hellgrau und Dunkelgrau.
+    Demigirl: >
+        Eine rechteckige Flagge mit sieben gleichbreiten, horizontalen Streifen:
+        Dunkelgrau, Hellgrau, Pink, Weiß, Pink, Hellgrau und Dunkelgrau.
+    Demiromantic: >
+        Eine rechteckige Flagge mit drei horizontalen Streifen:
+        Ein breiter weißer Streifen, ein schmaler grüner Streifen und ein breiter grauer Streifen;
+        ein schwarzes Dreieck überdeckt die Streifen auf der linken Seite.
+    Demisexual: >
+        Eine rechteckige Flagge mit drei horizontalen Streifen:
+        Ein breiter weißer Streifen, ein schmaler violetter Streifen und ein breiter grauer Streifen;
+        ein schwarzes Dreieck überdeckt die Streifen auf der linken Seite.
+    Diamoric: >
+        Eine rechteckige Flagge mit drei gleichbreiten, horizontalen Streifen:
+        Der obere und untere Streifen sind jeweils hellgrün, der mittlere ist weiß.
+        Im Zentrum ist eine blutrote Blüte.
+    Enbian: >
+        Eine rechteckige Flagge mit fünf gleichbreiten, horizontalen Streifen,
+        die einen Farbverlauf von dunkelviolett bis hellviolett bilden.
+        Im Zentrum ist eine gelbe, abnehmende Mondsichel mit einem weißen Kreis.
+    Fa*afafine: >
+        Eine rechteckige Flagge mit drei gleichbreiten, vertikalen Streifen:
+        Dunkelrot, Gelb und Dunkelrot. Im Zentrum ist eine rote Blüte.
+    Femme: >
+        Eine rechteckige Flagge mit sieben gleichbreiten, horizontalen Streifen:
+        Violett, Hellviolett, Pastellviolett, Weiß, Pastellrotviolett, Hellrotviolett, Rotviolett.
+    Gay: >
+        Eine rechteckige Flagge mit sechs gleichbreiten, horizontalen Streifen:
+        Rot, Orange, Gelb, Grün, Blau und Violett.
+    Gay_: >
+        Eine rechteckige Flagge mit sieben gleichbreiten, horizontalen Streifen:
+        Dunkelgrün, Türkis, Hellgrün, Weiß, Hellblau, Blau und Dunkelblau.
+    Gender_Questioning: >
+        Eine rechteckige Flagge mit sieben gleichbreiten, horizontalen Streifen:
+        Ein breiter pinker Streifen, ein schmaler rotrosa Streifen, ein schmaler hellrosa Streifen,
+        ein schmaler hellgrüner Streifen, ein breiter grauer Streifen, ein schmaler gelber Streifen,
+        ein schmaler hellblauer Streifen, ein schmaler blauer Streifen und ein breiter türkiser Streifen.
+    Genderfae: >
+        Eine rechteckige Flagge mit sieben gleichbreiten, horizontalen Streifen:
+        Pastellgrün, Hellgrün, Hellgelb, Weiß, Pastellpink, Pastellmagenta und Lila.
+    Genderfaun: >
+        Eine rechteckige Flagge mit sieben gleichbreiten, horizontalen Streifen:
+        Hellorange, Gelb, Hellgelb, Weiß, Türkis, Pastellblau und Lila.
+    Genderfluid: >
+        Eine rechteckige Flagge mit fünf gleichbreiten, horizontalen Streifen:
+        Pink, Weiß, Violett, Schwarz und Blau.
+    Genderflux: >
+        Eine rechteckige Flagge mit sechs gleichbreiten, horizontalen Streifen:
+        Rotrosa, Rosa, Grau, Hellblau, Blau und Gelb.
+    Genderqueer: 'Eine rechteckige Flagge mit drei gleichbreiten, horizontalen Streifen: Lila, Weiß und Dunkelgrün.'
+    Greyaromantic: >
+        Eine rechteckige Flagge mit fünf gleichbreiten, horizontalen Streifen:
+        Dunkelgrün, Grau, Weiß, Grau und Dunkelgrün.
+    Greyasexual: >
+        Eine rechteckige Flagge mit fünf gleichbreiten, horizontalen Streifen:
+        Violett, Grau, Weiß, Grau und Violett.
+    Gynesexual: >
+        Eine rechteckige Flagge mit drei gleichbreiten, horizontalen Streifen:
+        Rosa, Braun und Grün.
+    Heteroflexible: >
+        Eine rechteckige Flagge mit drei gleichbreiten, horizontalen Streifen:
+        Blau, Weiß und Pink; ein zusätzlicher vertikaler Streifen
+        unterbricht die drei Streifen in der Mitte mit sechs gleichbreiten, horizontalen Streifen:
+        Rot, Orange, Gelb, Grün, Blau und Violett.
+    Heteroromantic: >
+        Eine rechteckige Flagge mit drei gleichbreiten, horizontalen Streifen:
+        Blau, Weiß und Pink;
+        innerhalb einer Herzform in der Mitte sind die Farben kräftiger und außerhalb gedämpft.
+    Heterosexual: >
+        Eine rechteckige Flagge mit drei gleichbreiten, horizontalen Streifen:
+        Blau, Weiß und Pink.
+    Hijra: >
+        Eine rechteckige Flagge mit fünf horizontalen Streifen:
+        Ein breiter hellrosa Streifen, ein schmaler weißer Streifen, ein schmaler blutroter Streifen,
+        ein schmaler weißer Streifen und ein breiter hellblauer Streifen.
+    Homoflexible: >
+        Eine rechteckige Flagge mit sechs gleichbreiten, horizontalen Streifen:
+        Rot, Orange, Gelb, Grün, Blau und Violett; ein zusätzlicher vertikaler Streifen
+        unterbricht die sechs Streifen in der Mitte mit drei gleichbreiten, horizontalen Streifen:
+        Blau, Weiß und Pink.
+    Homoromantic: >
+        Eine rechteckige Flagge mit sechs gleichbreiten, horizontalen Streifen:
+        Rot, Orange, Gelb, Grün, Blau und Violett;
+        innerhalb einer Herzform in der Mitte sind die Farben kräftiger und außerhalb gedämpft.
+    Intersex: 'Eine rechteckige Flagge mit gelbem Hintergund und einem violetten Ring in der Mitte.'
+    Leather_Pride: >
+        Eine rechteckige Flagge mit neun gleichbreiten, horizontalen Streifen:
+        Schwarz, Dunkelblau, Schwarz, Dunkelblau, Weiß, Dunkelblau, Schwarz, Dunkelblau und Schwarz;
+        in der oberen linken Ecke ist als Emblem ein schräg gedrehtes, rotes Herz.
+    Lesbian: >
+        Eine rechteckige Flagge mit fünf gleichbreiten, horizontalen Streifen:
+        Orangerot, Orange, Weiß, Hellmagenta und Dunkelmagenta.
+    Lesbian_: >
+        Eine rechteckige Flagge mit violettem Hintergrund und einer schwarzen Doppelaxt in der Mitte.
+    Lesbian__: >
+        Eine rechteckige Flagge mit sechs gleichbreiten, horizontalen Streifen:
+        Rot, Orange, Gelb, Grün, Blau und Violett.
+    Lesbian___: >
+        Eine rechteckige Flagge mit vier gleichbreiten, horizontalen Streifen:
+        Violett, Pink, Gelb und Grün.
+    Lesbiromantic: >
+        Eine rechteckige Flagge mit fünf gleichbreiten, horizontalen Streifen:
+        Orangerot, Orange, Weiß, Hellmagenta und Dunkelmagenta;
+        innerhalb einer Herzform in der Mitte sind die Farben kräftiger und außerhalb gedämpft.
+    LGBTQ: >
+        Eine rechteckige Flagge mit sechs gleichbreiten, horizontalen Streifen:
+        Rot, Orange, Gelb, Grün, Blau und Violett.
+    Maverique: >
+        Eine rechteckige Flagge mit drei gleichbreiten, horizontalen Streifen:
+        Gelb, Weiß und Orange.
+    Monoamorous: >
+        Eine rechteckige Flagge mit zwei gleichbreiten, horizontalen Streifen: Weiß und Schwarz.
+        Im Zentrum ist in invertierten Farben der griechische Buchstabe „Mu“: „μ“.
+    Monogamous: >
+        Eine rechteckige Flagge mit zwei gleichbreiten, horizontalen Streifen: Weiß und Schwarz.
+        Im Zentrum ist in invertierten Farben der griechische Buchstabe „Mu“: „μ“.
+    Muxe: >
+        Eine rechteckige Flagge mit schwarzem Hintergrund und drei Blüten mit gelben Staubblättern.
+        Die mittlere Blüte hat weiße Blüttenblätter und ist von zwei grünen Lorbeerkränzen umgeben,
+        die Blüte unten links hat hellgrüne Blüttenblätter und jene unten recths dunkelrote Blütenblätter.
+    Nebularomantic: >
+        Eine rechteckige Flagge mit sieben gleichbreiten, horizontalen Streifen:
+        Dunkelrot, Rot, Hellrot, Weiß, Blau, Dunkelblau und Blauschwarz.
+    Neopronouns: >
+        Eine rechteckige Flagge mit drei horizontalen Streifen:
+        Ein breiter limettengrüner Streifen, ein schmaler weißer Streifen und ein breiter violetter Streifen.
+    Neopronouns_: >
+        Eine rechteckige Flagge mit fünf gleichbreiten, horizontalen Streifen:
+        Hellgrün, Cyan, Weiß, Gelb und Orange.
+    Neutrois: 'Eine rechteckige Flagge mit drei gleichbreiten, horizontalen Streifen: Weiß, Grün und Schwarz.'
+    Nonbinary: 'Eine rechteckige Flagge mit vier gleichbreiten, horizontalen Streifen: Gelb, Weiß, Violett und Schwarz.'
+    Omniromantic: >
+        Eine rechteckige Flgge mit fünf gleichbreiten, horizontalen Streifen:
+        Rosa, Pink, Dunkelviolett, Blauviolett und Hellblau;
+        innerhalb einer Herzform in der Mitte sind die Farben kräftiger und außerhalb gedämpft.
+    Omnisexual: >
+        Eine rechteckige Flgge mit fünf gleichbreiten, horizontalen Streifen:
+        Rosa, Pink, Dunkelviolett, Blauviolett und Hellblau.
+    Oriented_Aroace: >
+        Eine rechteckige Flagge mit vier gleichbreiten, horizontalen Streifen:
+        Dunkelblau, Hellblaugrau, Weiß und Blaugrün.
+    Pangender: >
+        Eine rechteckige Flagge mit sieben gleichbreiten, horizontalen Streifen:
+        Gelb, Hellpink, Pink, Weiß, Pink, Hellpink und Gelb.
+    Panromantic: >
+        Eine rechteckige Flagge mit drei gleichbreiten, horizontalen Streifen:
+        Pink, Gelb und Blau;
+        innerhalb einer Herzform in der Mitte sind die Farben kräftiger und außerhalb gedämpft.
+    Pansexual: >
+        Eine rechteckige Flagge mit drei gleichbreiten, horizontalen Streifen:
+        Pink, Gelb und Blau.
+    Polyamorous: >
+        Eine rechteckige Flagge mit einem durch eine Welle geteilten Hintergrund:
+        Der obere Teil ist blutrot, der untere Teil ist hellrot.
+        Im Zentrum ist als Emblem ein elfenbeinweißes Herz
+        bestehend aus dem Unendlichkeitssymbol „∞“ und einem nach unten zeigenden Winkel.
+    Polyamorous_: >
+        Eine rechteckige Flagge mit drei gleichbreiten, horizontalen Streifen:
+        Blau, Rot und Schwarz.
+        Im Zentrum ist in gelb der griechische Buchstabe „pi“: „π“.
+    Polyamorous__: >
+        Eine rechteckige Flagge mit vier gleichbreiten, horizontalen Streifen:
+        Hellgrün, Dunkelgrün, Hellblau und Dunkelblau.
+        Im Zentrum ist als Emblem ein weißes Herz umschlungen von einem Unendlichkeitssymbol „∞“.
+    Polyamorous___: >
+        Eine rechteckige Flagge mit drei gleichbreiten, horizontalen Streifen:
+        Blau, Rot und Schwarz.
+        Im Zentrum ist als Emblem ein gelbes Herz umschlungen von einem Unendlichkeitssymbol „∞“.
+    Polyamorous____: >
+        Eine rechteckige Flagge mit drei gleichbreiten, horizontalen Streifen:
+        Blau, Rot und Dunkelviolett; ein weißes Dreieck überdeckt die Streifen auf der linken Seite
+        und zeigt mit der Spitze zwischen die oberen beiden Streifen;
+        in der oberen linken Ecke ist als Emblem ein seitwärts gedrehtes, gelbes Herz.
+    Polyromantic: >
+        Eine rechteckige Flagge mit drei gleichbreiten, horizontalen Streifen:
+        Pink, Grün und Blau;
+        innerhalb einer Herzform in der Mitte sind die Farben kräftiger und außerhalb gedämpft.
+    Polysexual: >
+        Eine rechteckige Flagge mit drei gleichbreiten, horizontalen Streifen:
+        Pink, Grün und Blau.
+    Pomoromantic: >
+        Eine rechteckige Flagge mit sieben gleichbreiten, horizontalen Streifen:
+        Rosa, Hellrosa, Weiß, Hellgrün, Weiß, Hellrosa und Rosa.
+    Pomosexual: >
+        Eine rechteckige Flagge mit sieben gleichbreiten, horizontalen Streifen:
+        Rosa, Hellrosa, Weiß, Helllila, Weiß, Hellrosa und Rosa.
+    Progress_Pride: >
+        Eine rechteckige Flagge mit sechs gleichbreiten, horizontalen Streifen:
+        Rot, Orange, Gelb, Grün, Blau und Violett;
+        ein Dreieck überdeckt die Streifen auf der linken Seite, welches aus fünf Streifen besteht:
+        Weiß, Pink, Blau, Braun und Schwarz.
+    Progress_Pride_: >
+        Eine rechteckige Flagge mit sechs gleichbreiten, horizontalen Streifen:
+        Rot, Orange, Gelb, Grün, Blau und Violett;
+        ein Dreieck überdeckt die Streifen auf der linken Seite, welches aus fünf Streifen besteht:
+        Gelb mit einem violetten Ring, Weiß, Pink, Blau, Braun und Schwarz.
+    Queer: >
+        Eine rechteckige Flagge mit sechs gleichbreiten, horizontalen Streifen:
+        Rot, Orange, Gelb, Grün, Blau und Violett.
+    Queer_: >
+        Eine rechteckige Flagge mit elfenbeinweißem Hintegrund und zwei nach unten zeigenden Winkeln:
+        Hellviolett und Dunkelviolett.
+    Queerian: >
+        Eine rechteckige Flagge mit elfenbeinweißem Hintegrund und vier nach unten zeigenden Winkeln:
+        Elfenbeinweiß, Pink, Blauviolett und Violett.
+    Queerplatonic: >
+        Eine rechteckige Flagge mit fünf gleichbreiten, horizontalen Streifen:
+        Gelb, Pink, Weiß, Grau und Schwarz.
+    Quoiromantic: >
+        Eine rechteckige Flagge mit vier gleichbreiten, horizontalen Streifen:
+        Schwarz, Grün, Blau und Grau.
+    Sapphic: >
+        Eine rechteckige Flagge mit drei gleichbreiten, horizontalen Streifen:
+        Pink, Weiß und Pink.
+        Im Zentrum ist eine violette Blüte.
+    Sapphic_: >
+        Eine rechteckige Flagge mit vier gleichbreiten, horizontalen Streifen:
+        Violett, Pink, Gelb und Grün.
+    Sexuality_Questioning: >
+        Eine rechteckige Flagge mit sieben horizontalen Streifen:
+        Drei schmale Streifen in rot, orange und gelb, ein breiter weißer Streifen,
+        drei schmale Streifen in cyan, hellviolett und pink.
+    Straight_Ally: >
+        Eine rechteckige Flagge mit sechs gleichbreiten, horizontalen Streifen:
+        Rot, Orange, Gelb, Grün, Blau und Violett; überdeckt von einem weißen, nach oben zeigenden Winkel.
+    Toric: >
+        Eine rechteckige Flagge mit fünf gleichbreiten, horizontalen Streifen:
+        Lili, Helllila, Hellblau, Hellgrün und Grün;
+        überdeckt von einem schwarzen Marssymbol „♂“ mit einer nichtbinären Version (ein Kreis mit einem Sternchen).
+    Transfeminine: >
+        Eine rechteckige Flagge mit sieben gleichbreiten, horizontalen Streifen:
+        Blau, Hellrosa, Rosa, Pink, Rosa, Hellrosa und Blau.
+    Transgender: >
+        Eine rechteckige Flagge mit fünf gleichbreiten, horizontalen Streifen:
+        Blau, Pink, Weiß, Pink und Blau.
+    Transmasculine: >
+        Eine rechteckige Flagge mit sieben gleichbreiten, horizontalen Streifen:
+        Pink, Himmelblau, Hellblau, Blau, Hellblau, Himmelblau und Pink.
+    Transneutral: >
+        Eine rechteckige Flagge mit sieben gleichbreiten, horizontalen Streifen:
+        Blau, Hellgelb, Gelb, Sonnengelb, Gelb, Hellgelb und Pink.
+    Trigender: >
+        Eine rechteckige Flagge mit fünf gleichbreiten, horizontalen Streifen:
+        Pink, Violett, Grün, Violett und Pink.
+    Trixic: >
+        Eine rechteckige Flagge mit fünf gleichbreiten, horizontalen Streifen:
+        Violett, Hellviolett, Rosa, Hellorange und Orange;
+        überdeckt von einem schwarzen Venussymbol „♀“ mit einer nichtbinären Version (ein Kreis mit einem Sternchen).
+    Two_Spirit: >
+        Eine rechteckige Flagge mit sechs gleichbreiten, horizontalen Streifen:
+        Schwarz, Weiß, Gelb, Rot, Blau und Grün;
+        überdeckt von einer schwarzen Sonne und einem schwarzen Halbmond.
+    Two_Spirit_: >
+        Eine rechteckige Flagge mit sechs gleichbreiten, horizontalen Streifen:
+        Rot, Orange, Gelb, Grün, Blau und Violett;
+        überdeckt von zwei Federn in weiß und schwarz an einem weißen Kreis.
+    Xenogender: >
+        Eine rechteckige Flagge mit sieben gleichbreiten, horizontalen Streifen:
+        Rot, Hellrot, Orange, Gelb, Blau, Lila und Violett; überdeckt von einem vierstreifigen, weißen Regenbogen,
+        dessen untere Teile durch eine horizontale Linie verbunden sind.
+        Im Zentrum ist ein umgedrehter, fünfzackiger, weißer Stern.
+
+calendar:
+    header: 'Kalender'
+    headerLong: 'Queerer Kalender'
+    date: '%date% %year%'
+    months:
+        1: 'Januar'
+        2: 'Februar'
+        3: 'März'
+        4: 'April'
+        5: 'Mai'
+        6: 'Juni'
+        7: 'Juli'
+        8: 'August'
+        9: 'September'
+        10: 'Oktober'
+        11: 'November'
+        12: 'Dezember'
+    dates:
+        1: '%day%. Januar'
+        2: '%day%. Februar'
+        3: '%day%. März'
+        4: '%day%. April'
+        5: '%day%. Mai'
+        6: '%day%. Juni'
+        7: '%day%. Juli'
+        8: '%day%. August'
+        9: '%day%. September'
+        10: '%day%. Oktober'
+        11: '%day%. November'
+        12: '%day%. Dezember'
+    events:
+        pride_month: 'Pride-Monat'
+        trans_month: 'Transgeschlechtlicher Bewusstseinsmonat'
+        zaimki_birthday: 'Geburtstag von pronouns.page'
+        agender_day: 'Ageschlechtlicher Pride Tag'
+        asexuality_day: '{https://internationalasexualityday.org/de/=Internationaler Tag der Asexualität}'
+        bisexuality_day: 'Tag der Bisexualität'
+        drag_day: 'Internationaler Tag des Drag'
+        idahobit: 'Internationaler Tag gegen Homo-, Bi-, Inter- und Transphobie'
+        intersex_day: 'Intersexueller Bewusstseinstag'
+        intersex_remembrance_day: 'Intersexueller Gedenktag'
+        lesbian_day: 'Lesbentag'
+        lesbian_visibility_day: 'Tag der lesbischen Sichtbarkeit'
+        coming_out_day: 'Coming-out-Tag'
+        nonbinary_day: 'Internationaler Tag nichtbinärer Menschen'
+        pan_day: 'Tag des pansexuellen und panromantischen Bewusstseins'
+        trans_remembrance_day: 'Gedenktag für die Opfer von Transphobie'
+        trans_visibility_day: 'Internationaler Tag für Trans-Sichtbarkeit'
+        zero_discrimination_day: 'Tag ohne Diskriminierung'
+        arospec_week: 'Aromantische Bewustseinswoche'
+        asexual_week: '{https://aceweek.org/stories/the-history-of-ace-week=Woche der Asexualität}'
+        bisexual_week: 'Bisexuelle Bewusstseinswoche'
+        pronouns_day: 'Tag der Pronomen'
+        trans_week: 'Transgeschlechtliche Bewusstseinswoche'
+        trans_parent_day: 'Tag der trans* Eltern'
+        nonbinary_week: 'Woche des nicht-binären Bewusstseins'
+        nonbinary_week___timeDescription: 'in der Woche (Mo-So) um den 14. Juli'
+        polyamory_day: 'Polyamorie-Tag'
+        homophobia_sport: 'Internationaler Tag gegen Homophobie im Sport'
+        gay_uncles_day: 'Tag des schwulen Onkels'
+        lgbtq_stem: 'LGBTQ+ STEM Tag'
+        trans_depathologization: 'Aktionstag für Trans-Depathologisierung'
+        lgbti_book_day: 'LGBTI-Bücher-Tag'
+        human_rights_day: 'Tag der Menschenrechte'
+        nonbinary_parents_day: 'Tag der nicht-binären Eltern'
+        trans_prisoner: 'Internationaler Tag für Solidarität mit trans* Gefangenen'
+        xenogender_day: 'Xenogeschlechtlicher Sichtbarkeitstag'
+        genderqueer_day: 'Genderqueerer Sichtbarkeitstag'
+        genderfluid_day: 'Genderfluider Sichtbarkeitstag'
+        aids_day: 'Welt-AIDS-Tag'
+        tolerance_day: 'Internationaler Tag der Toleranz'
+        social_justice_day: 'Welttag der sozialen Gerechtigkeit'
+        stonewall_day: 'Christopher Street Day (Jahrestag des Stonewall-Aufstands)'
+        domestic_violence: 'Bewusstseinstag für häusliche Gewalt gegen LGBTQ'
+        polysexual_day: 'polysexueller und polyromantischer Bewusstseinstag'
+        orlando_day: 'Jahrestag des Massakers im queeren Club „Pulse“'
+        aids_memorial: '{http://candlelightmemorial.de=AIDS Candlelight Memorial}'
+        health_week: 'Woche zur Sichtbarkeit queerer Gesundheit'
+        lesbian_visibility_week: 'Woche der lesbischen Sichtbarkeit'
+        demigender_day: 'Demigeschlechtlicher Bewusstseinstag'
+        pan_pride_day: 'Pansexueller Pride Tag'
+        transmasculine_day: 'Tag transmaskuliner Menschen'
+        asexual_visibility_day: 'Asexueller Sichtbarkeitstag'
+        bi_health_month: 'Monat zur Sichtbarkeit bisexueller Gesundheit'
+        holocaust_remembrance_day: 'Holocaust-Gedenktag'
+        family_equality_day: 'Regenbogenfamilientag'
+        aro_month: 'Aromantischer Bewusstseinsmonat'
+        black_ribbon_day: 'Europäischer Tag des Gedenkens an die Opfer von Stalinismus und Nationalsozialismus'
+        black_queer_week: 'Geschichtsmonat von queeren Schwarzen Menschen'
+        mena_lesbian_day: 'Naher Osten und Nordafrika Lesbischer und Queerer Frauen* Pride Tag'
+        hate_crime_awareness_week: 'Hassverbrechen Sensibilisierungswoche'
+        deaf_awareness_week: 'Gehörlosen-LGBTQ-Bewusstseinswoche'
+        suicide_prevention_day: 'Welttag der Suizidprävention'
+        suicide_prevention_month: 'Monat der Suizidprävention'
+        aids_awareness_month: 'AIDS-Bewusstseins-Monat'
+        genderfluid_week: 'Genderfluide Bewusstseinswoche'
+        pan_week: 'Pansexuelle und panromantische Bewusstseinswoche'
+        parents_day: 'Gender-Expansiver Elterntag'
+        hiv_testing_day: 'HIV-Test-Tag'
+        freedressing_day: 'Bewusstseinstag für genderunabhängiges Kleiden'
+        sexual_health_day: 'Tag zur Sensibilisierung für sexuelle und reproduktive Gesundheit'
+        world_sexual_health_day: 'Welttag Sexuelle Gesundheit'
+        aids_vaccine_day: 'Welt-AIDS-Impfstofftag'
+        queer_youth_day: 'Tag der queeren Jugend'
+        omnisexual_day: 'Omnisexueller Sichtbarkeitstag'
+        unlabeled_day: 'Tag der Sichtbarkeit für Personen ohne Label'
+        trans_youth_day: 'Tag der Sichtbarkeit von trans* Kindern und Jugendlichen'
+        hiv_long_term_survivors_day: 'Bewusstseinstag für HIV-Langzeitüberlebende'
+        women_hiv_awareness_day: 'Bewusstseinstag für HIV bei Frauen und Mädchen'
+        youth_hiv_awareness_day: 'Bewusstseinstag für HIV/AIDS bei Kindern und Jugendlichen'
+        gay_hiv_awareness_day: 'Bewusstseinstag für HIV bei schwulen Männern'
+        black_hiv_awareness_day: 'Bewusstseinstag für HIV bei Schwarzen Menschen'
+        hiv_aging_awareness_day: 'Bewusstseinstag für HIV/AIDS und Alterung'
+        trans_hiv_testing_day: 'Tag der HIV-Tests für trans* Menschen'
+        mspec_lesbian_day: 'Multispektrum Lesbischer Sichtbarkeits- und Bewusstseinstag'
+        mspec_lesbian_week: 'Multispektrum Lesbische Sichtbarkeits- und Bewusstseinswoche'
+        mspec_gay_day: 'Multispektrum Schwuler Sichtbarkeits- und Bewusstseinstag'
+        mspec_gay_week: 'Multispektrum Schwule Sichtbarkeits- und Bewusstseinswoche'
+        spring_testing_week: 'Europäische HIV-Testungswoche - Frühling'
+        autumn_testing_week: 'Europäische HIV-Testungswoche - Herbst'
+        sex_worker_day: 'Internationaler Hurentag'
+        equal_pay_day: 'LGBTQIA+ Tag für gleiche Bezahlung'
+        sex_worker_pride: 'Sexarbeiter*innen Pride'
+        sex_worker_rights_day: 'Internationaler Tag der Rechte der Sexarbeiter*innen'
+        sex_worker_violence_day: 'Internationaler Tag zur Beendigung von Gewalt an Sexarbeiter*innen'
+        omnisexual_omniromantic_day: 'Omnisexueller and Omniromantischer Pride und Bewusstseinstag'
+        omnisexual_awareness_day: 'Omnisexueller Bewusstseinstag'
+        hiv_is_not_a_crime: 'HIV ist kein Verbrechen Tag'
+        trans_flag_day: 'Tag der trans* Flaggen'
+        alan_turing_day: 'Alan Turing Tag'
+        nonbinary_kids_day: 'Tag nicht-binärer Kinder'
+        masc_lesbian_week: '{https://twitter.com/MascLesWeek=Masculine Lesbian Visibility and Awareness Week}'
+        masc_lesbian_day: '{https://twitter.com/MascLesWeek=Masculine Lesbian Visibility and Awareness Day}'
+        trans_history_month: 'Geschichtsmonat von trans* Menschen'
+        transition_week: 'Woche der Transition'
+        bi_creators_day: 'Tag der bisexuellen Creator*innen'
+        wrath_month: 'Monat der queeren Wut'
+        lesbian_aunts_day: 'Tag der lesbischen Tante'
+        aplatonic_visibility_day: 'Aplatonischer Sichtbarkeitstag'
+        aromantic_visibility_day: '{https://aromanticvisibilityday.org/=Aromantischer Sichtbarkeitstag}'
+        aromantic_spectrum_visibility_day: '{https://aromanticspectrumday.net/=Tag des aromantischen Spektrums}'
+        nonmonogamy_visibility_day: '{https://www.dayofvisibility.com/=Nicht-Monogamer Sichtbarkeitstag}'
+    banner: 'Heute feiern / gedenken wir'
+    celebrating_custom: 'wird gefeiert'
+    celebrating_day: 'wird gefeiert am'
+    celebrating_week: 'wird gefeiert am'
+    celebrating_month: 'wird gefeiert im'
+    image:
+        header: 'Bild herunterladen'
+    view:
+        grid: 'Rasteransicht'
+        list: 'Ereignisliste'
+    link: 'Link'
+    full: 'Ganzer Kalender'
+    onlyFirstDays: 'bei mehrtägigen Ereignissen nur den jeweils ersten Tag eingetragen'
+    start: 'Beginn'
+
+supportBanner:
+    statement: 'Wir verurteilen Kriegsverbrechen auf das Schärfste.'
+    links: >
+        Erfahre mehr, wie du unschuldigen Betroffenen {https://supportukrainenow.org/new-de=in der Ukraine},
+        {https://www.humanrightscareers.com/issues/charities-helping-civilians-in-palestine/=in Gaza}
+        und {https://www.uno-fluechtlingshilfe.de/spenden-helfen/online-spenden=in anderen militärischen Konfliktregionen} helfen kannst.
+
+form:
+    persistent:
+        present:
+            question: >
+                Du hast ungespeicherte Änderungen.
+                Ein Entwurf wurde um %time% auf deinem Gerät gespeichert.
+                Möchtest du diesen wiederherstellen?
+            load: 'Entwurf wiederherstellen'
+            abandon: 'Entwurf verwerfen'
+        saved: 'Entwurf wurde um %time% auf deinem Gerät gespeichert'
