@@ -83,25 +83,24 @@ export default withNuxt(
         },
     },
     eslintPluginJsonSchemaValidator.configs['flat/base'],
-    // ! JSON Schema generation fails and causes ESLint to crash
-    // {
-    //     name: 'pronouns-page/validation',
-    //     files: ['locale/**/*.suml'],
-    //     rules: {
-    //         'json-schema-validator/no-invalid': ['error', {
-    //             schemas: [
-    //                 {
-    //                     fileMatch: ['locale/*/config.suml'],
-    //                     schema: 'locale/config.schema.json',
-    //                 },
-    //                 {
-    //                     fileMatch: ['locale/*/nouns/nounsData.suml'],
-    //                     schema: 'locale/nounsData.schema.json',
-    //                 },
-    //             ],
-    //         }],
-    //     },
-    // },
+    {
+        name: 'pronouns-page/validation',
+        files: ['locale/**/*.suml'],
+        rules: {
+            'json-schema-validator/no-invalid': ['error', {
+                schemas: [
+                    {
+                        fileMatch: ['locale/*/config.suml'],
+                        schema: 'locale/config.schema.json',
+                    },
+                    {
+                        fileMatch: ['locale/*/nouns/nounsData.suml'],
+                        schema: 'locale/nounsData.schema.json',
+                    },
+                ],
+            }],
+        },
+    },
 )
     .override('nuxt/javascript', {
         rules: {
