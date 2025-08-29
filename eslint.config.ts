@@ -66,11 +66,11 @@ export default withNuxt(
     },
     eslintPluginYml.configs['flat/standard'].map((config) => ({
         ...config,
-        files: ['**/*.suml', '**/*.yml'],
+        files: ['**/*.suml', '**/*.yml', '**/*.yaml'],
     })),
     {
         name: 'pronouns-page/suml',
-        files: ['**/*.suml', '**/*.yml'],
+        files: ['**/*.suml', '**/*.yml', '**/*.yaml'],
         rules: {
             'yml/flow-mapping-curly-spacing': ['warn', 'always'],
             'yml/no-irregular-whitespace': 'off',
