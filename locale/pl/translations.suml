@@ -350,6 +350,10 @@ nouns:
 
     image: 'Obrazek'
 
+    declension:
+        edit: 'edytuj odmianę'
+        none: '(bez odmiany)'
+
 community:
     header: 'Społeczność'
     headerLong: 'Społeczność queerowa'
