@@ -1666,3 +1666,20 @@ declensions:
             n: ['rodzicami chrzestnymi']
             msc: ['rodzicach chrzestnych']
             w: ['rodzice chrzestni']
+    ste:
+        singular:
+            m: ['ste']
+            d: ['sta']
+            c: ['stu']
+            b: ['ste']
+            n: ['stem']
+            msc: ['stu']
+            w: ['ste']
+        plural:
+            m: ['sta']
+            d: ['st']
+            c: ['stom']
+            b: ['sta']
+            n: ['stami']
+            msc: ['stach']
+            w: ['sta']
