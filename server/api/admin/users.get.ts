@@ -29,8 +29,8 @@ export default defineEventHandler(async (event) => {
     if (typeof query.filter === 'string') {
         conditions.push(SQL`
             (
-                lower(u.username) LIKE %${query.filter.toLowerCase()}%
-                OR lower(u.email) LIKE %${query.filter.toLowerCase()}%
+                lower(u.username) LIKE ${'%' + query.filter.toLowerCase() + '%'}
+                OR lower(u.email) LIKE ${'%' + query.filter.toLowerCase() + '%'}
             )
         `);
     }
