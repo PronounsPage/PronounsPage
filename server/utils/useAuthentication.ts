@@ -26,7 +26,7 @@ export default async (event: H3Event) => {
     const isGranted = (area: PermissionAreas = PermissionAreas.Null, locale = requestedLocale): boolean => {
         return !!user && isGrantedForUser(user, locale, area);
     };
-    const multiIsGranted = (areas: PermissionAreas[] = [], locales: LocaleCode): boolean => {
+    const multiIsGranted = (areas: PermissionAreas[] = [], locales: LocaleCode | null): boolean => {
         return !!user && areas.some((area) => isGrantedForUser(user, locales, area));
     };
     return { rawUser, user, isGranted, multiIsGranted };

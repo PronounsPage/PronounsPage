@@ -21,7 +21,7 @@ export default defineEventHandler(async (event) => {
     const conditions = [];
 
     let sql = SQL`
-        SELECT u.id, u.username, u.email, u.roles, u.avatarSource, group_concat(p.locale) AS profiles
+        SELECT u.id, u.username, u.email, u.roles, u.avatarSource, u.personally, group_concat(p.locale) AS profiles
         FROM users u
         LEFT JOIN profiles p ON p.userId = u.id
     `;
@@ -70,7 +70,7 @@ export default defineEventHandler(async (event) => {
         count: (await db.get<{ c: number }>(countSql))!.c,
         data: (await db.all<Pick<
             UserRow,
-            'id' | 'username' | 'email' | 'roles' | 'avatarSource'
+            'id' | 'username' | 'email' | 'roles' | 'avatarSource' | 'personally'
         > & { profiles: string }>(sql)).map((u) => {
             return {
                 ...u,

@@ -6,7 +6,7 @@ import { buildFlags } from '#shared/flags.ts';
 import { buildImageUrl } from '#shared/helpers.ts';
 import type { Profile, UserWithProfiles } from '#shared/profile.ts';
 import useConfig from '~/composables/useConfig.ts';
-import useDialogue from '~/composables/useDialogue';
+import useDialogue from '~/composables/useDialogue.ts';
 import useMainPronoun from '~/composables/useMainPronoun.ts';
 import useSpelling from '~/composables/useSpelling.ts';
 import { loadCalendar, loadPronounLibrary } from '~/src/data.ts';

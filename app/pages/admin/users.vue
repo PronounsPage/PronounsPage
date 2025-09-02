@@ -67,6 +67,13 @@ const fetchChart = () => {
         chartAsyncData.execute();
     }
 };
+
+const setPersonally = async (userId: string, personally: number | boolean) => {
+    await $fetch(`/api/admin/users/${userId}/set-personally`, {
+        method: 'POST',
+        body: { personally: !!personally },
+    });
+};
 </script>
 
 <template>
@@ -184,6 +191,11 @@ const fetchChart = () => {
                                 </td>
                                 <td>
                                     <Roles :user="s.el" />
+
+                                    <label class="form-check form-switch d-inline-block mt-3">
+                                        <input v-model="s.el.personally" class="form-check-input" type="checkbox" role="switch" @change="setPersonally(s.el.id, s.el.personally)">
+                                        <T>user.personally.badge</T>
+                                    </label>
                                 </td>
                                 <td>
                                     <ul class="list-unstyled">
