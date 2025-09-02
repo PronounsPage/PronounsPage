@@ -105,6 +105,8 @@ const usedOpinions = computed(() => {
                                 @click.prevent="dialogue.alert($t('user.personally.description'))"
                             >
                                 <Icon v="handshake-alt" />
+                                {{ user.personally }}
+                                •
                                 <T>user.personally.badge</T>
                             </a>
                         </p>

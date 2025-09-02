@@ -18,9 +18,9 @@ export default defineEventHandler(async (event) => {
 
     await db.get(SQL`
         UPDATE users
-        SET personally = ${body.personally ? 1 : 0}
+        SET personally = ${body.personally || null}
         WHERE id = ${id}
     `);
 
-    return body.personally;
+    return true;
 });

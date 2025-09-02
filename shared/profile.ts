@@ -12,7 +12,7 @@ export interface UserWithProfiles {
     bannedBy: string | null;
     team: string;
     profiles: Record<string, Profile>;
-    personally: 0 | 1;
+    personally: string | null;
 }
 
 export interface Profile {

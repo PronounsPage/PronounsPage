@@ -1559,8 +1559,11 @@ user:
         Aby mieć dostępny zapasowy sposób logowania, gdybyś straciłx dostęp do obecnego,
         wpisz swój adres email poniżej i potwierdź go kodem.
     personally:
-        badge: 'Poznałx nas w realu'
-        description: 'Jeśli poznałxś osoby członkowskie kolektywu na wydarzeniu pridowym albo warsztatach, daj nam znać przez maila albo na naszym discordzie społeczności, aby otrzymać odznakę.'
+        badge: 'Widziałośmy się'
+        description: >
+            Jeśli jako ekipa zaimki.pl widziałośmy się z Tobą na wydarzeniu pridowym albo warsztatach,
+            i chcesz taki znaczek na profil, to daj nam znać przez maila, fb albo discorda,
+            podając nazwę użytkowicza i nazwę eventu 😉
 
 profile:
     description: 'Opis'

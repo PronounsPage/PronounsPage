@@ -68,11 +68,12 @@ const fetchChart = () => {
     }
 };
 
-const setPersonally = async (userId: string, personally: number | boolean) => {
+const setPersonally = async (userId: string, personally: string | null) => {
     await $fetch(`/api/admin/users/${userId}/set-personally`, {
         method: 'POST',
-        body: { personally: !!personally },
+        body: { personally },
     });
+    await dialogue.alert('Saved', 'success');
 };
 </script>
 
@@ -181,21 +182,23 @@ const setPersonally = async (userId: string, personally: number | boolean) => {
                                             {{ s.el.email }}
                                         </a>
                                     </p>
-                                <!--
-                                <ul v-if="s.el.socialConnections.length" class="list-inline">
-                                    <li v-for="conn in s.el.socialConnections" class="list-inline-item">
-                                        <Icon :v="socialProviders[conn].icon || conn" set="b"/>
-                                    </li>
-                                </ul>
-                                -->
+                                    <form @submit.prevent="setPersonally(s.el.id, s.el.personally)" class="input-group">
+                                        <input v-model="s.el.personally" type="text" placeholder="Met the team at… (Comma separated event names)" class="form-control form-control-sm" />
+                                        <button type="submit" class="btn btn-sm btn-outline-primary mt-1">
+                                            Save
+                                        </button>
+                                    </form>
+
+                                    <!--
+                                    <ul v-if="s.el.socialConnections.length" class="list-inline">
+                                        <li v-for="conn in s.el.socialConnections" class="list-inline-item">
+                                            <Icon :v="socialProviders[conn].icon || conn" set="b"/>
+                                        </li>
+                                    </ul>
+                                    -->
                                 </td>
                                 <td>
                                     <Roles :user="s.el" />
-
-                                    <label class="form-check form-switch d-inline-block mt-3">
-                                        <input v-model="s.el.personally" class="form-check-input" type="checkbox" role="switch" @change="setPersonally(s.el.id, s.el.personally)">
-                                        <T>user.personally.badge</T>
-                                    </label>
                                 </td>
                                 <td>
                                     <ul class="list-unstyled">

@@ -60,7 +60,7 @@ export interface UserRow {
     loginAttempts: string | null;
     timesheets: string | null;
     socialLookup: number;
-    personally: 0 | 1;
+    personally: string | null;
 }
 
 export interface AuthenticatorRow {

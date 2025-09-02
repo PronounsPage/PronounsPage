@@ -918,8 +918,11 @@ user:
         Please change the placeholder below to your email and confirm it with a code –
         this way you'll have a fallback login method in case you lose access to the one you used.
     personally:
-        badge: 'Met us in person'
-        description: 'If you''ve met the team at a pride event or a workshop, reach out via email or our community discord to get a badge.'
+        badge: 'Met the team'
+        description: >
+            If you've met our team at a pride event or a workshop,
+            reach out via email or our community discord to get a badge 😉
+            Please send us your name and the name of the event. 
 
 profile:
     description: 'Description'
