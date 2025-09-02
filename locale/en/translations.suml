@@ -922,7 +922,7 @@ user:
         description: >
             If you've met our team at a pride event or a workshop,
             reach out via email or our community discord to get a badge 😉
-            Please send us your name and the name of the event. 
+            Please send us your name and the name of the event.
 
 profile:
     description: 'Description'

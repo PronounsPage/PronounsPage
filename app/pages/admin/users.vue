@@ -182,8 +182,8 @@ const setPersonally = async (userId: string, personally: string | null) => {
                                             {{ s.el.email }}
                                         </a>
                                     </p>
-                                    <form @submit.prevent="setPersonally(s.el.id, s.el.personally)" class="input-group">
-                                        <input v-model="s.el.personally" type="text" placeholder="Met the team at… (Comma separated event names)" class="form-control form-control-sm" />
+                                    <form class="input-group" @submit.prevent="setPersonally(s.el.id, s.el.personally)">
+                                        <input v-model="s.el.personally" type="text" placeholder="Met the team at… (Comma separated event names)" class="form-control form-control-sm">
                                         <button type="submit" class="btn btn-sm btn-outline-primary mt-1">
                                             Save
                                         </button>
