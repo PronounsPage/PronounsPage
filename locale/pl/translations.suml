@@ -1558,6 +1558,9 @@ user:
         Twoje konto zostało utworzone z użyciem metody logowania, która nie udostępniła nam zweryfikowanego adresu email.
         Aby mieć dostępny zapasowy sposób logowania, gdybyś straciłx dostęp do obecnego,
         wpisz swój adres email poniżej i potwierdź go kodem.
+    personally:
+        badge: 'Poznałx nas w realu'
+        description: 'Jeśli poznałxś osoby członkowskie kolektywu na wydarzeniu pridowym albo warsztatach, daj nam znać przez maila albo na naszym discordzie społeczności, aby otrzymać odznakę.'
 
 profile:
     description: 'Opis'

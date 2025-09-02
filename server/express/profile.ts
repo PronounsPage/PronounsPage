@@ -588,10 +588,15 @@ router.get('/profile/get/:username', handleErrorAsync(async (req, res) => {
             users.bannedReason,
             users.bannedTerms,
             users.bannedBy,
-            users.roles NOT IN ('', '*-external') AS team
+            users.roles NOT IN ('', '*-external') AS team,
+            users.personally
         FROM users
         WHERE users.usernameNorm = ${normalise(req.params.username)}
     `);
+
+    if (!user) {
+        return res.status(404).json({ error: 'User not found' });
+    }
 
     return await fetchProfilesRoute(req, res, locale, user as User);
 }));
@@ -608,10 +613,15 @@ router.get('/profile/get-id/:id', handleErrorAsync(async (req, res) => {
             users.bannedReason,
             users.bannedTerms,
             users.bannedBy,
-            users.roles NOT IN ('', '*-external') AS team
+            users.roles NOT IN ('', '*-external') AS team,
+            users.personally
         FROM users
         WHERE users.id = ${req.params.id}
     `);
+
+    if (!user) {
+        return res.status(404).json({ error: 'User not found' });
+    }
 
     return await fetchProfilesRoute(req, res, locale, user as User);
 }));

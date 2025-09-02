@@ -6,6 +6,7 @@ import { buildFlags } from '#shared/flags.ts';
 import { buildImageUrl } from '#shared/helpers.ts';
 import type { Profile, UserWithProfiles } from '#shared/profile.ts';
 import useConfig from '~/composables/useConfig.ts';
+import useDialogue from '~/composables/useDialogue';
 import useMainPronoun from '~/composables/useMainPronoun.ts';
 import useSpelling from '~/composables/useSpelling.ts';
 import { loadCalendar, loadPronounLibrary } from '~/src/data.ts';
@@ -23,6 +24,7 @@ const props = withDefaults(defineProps<{
 const { $translator: translator } = useNuxtApp();
 const { convertName } = useSpelling();
 const config = useConfig();
+const dialogue = useDialogue();
 
 const pronounLibrary = await loadPronounLibrary(config);
 
@@ -87,11 +89,24 @@ const usedOpinions = computed(() => {
                         <h2>
                             @{{ user.username }}
                         </h2>
-                        <p v-if="user.team || profile.teamName || profile.footerName" class="mb-2">
-                            <nuxt-link :to="{ name: 'team' }" class="badge bg-primary text-white">
+                        <p v-if="user.team || profile.teamName || profile.footerName || user.personally" class="mb-2">
+                            <nuxt-link
+                                v-if="user.team || profile.teamName || profile.footerName"
+                                :to="{ name: 'team' }"
+                                class="badge bg-primary text-white"
+                            >
                                 <Icon v="collective-logo.svg" class="inverted" />
                                 <T>contact.team.member</T>
                             </nuxt-link>
+                            <a
+                                v-if="user.personally"
+                                href="#"
+                                class="badge bg-info text-dark"
+                                @click.prevent="dialogue.alert($t('user.personally.description'))"
+                            >
+                                <Icon v="handshake-alt" />
+                                <T>user.personally.badge</T>
+                            </a>
                         </p>
                     </div>
                 </div>
