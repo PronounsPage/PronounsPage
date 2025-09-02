@@ -191,8 +191,8 @@ export const calculateStats = async (
 
     const baseTranslations = await loadSuml<Translations>('locale/_base/translations.suml');
 
-    for (const locale in allLocales) {
-        if (!Object.hasOwn(allLocales, locale)) {
+    for (const [locale, localeDescription] of Object.entries(allLocales)) {
+        if (locale === '_') {
             continue;
         }
 
@@ -231,8 +231,8 @@ export const calculateStats = async (
                     awaitingApproval: (await db.get(`SELECT count(*) AS c FROM translations WHERE locale='${locale}' AND status=0`) as { c: number }).c,
                     awaitingMerge: (await db.get(`SELECT count(*) AS c FROM translations WHERE locale='${locale}' AND status=1`) as { c: number }).c,
                 },
-                plausible: await checkPlausible(allLocales[locale].url),
-                heartbeat: heartbeat[allLocales[locale].url],
+                plausible: await checkPlausible(localeDescription.url),
+                heartbeat: heartbeat[localeDescription.url],
             },
         });
     }
