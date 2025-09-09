@@ -6,7 +6,9 @@ import { getPosts } from '~~/server/blog.ts';
 import { getLocale, loadConfig, loadTranslator } from '~~/server/data.ts';
 import { getUrlForLocale } from '~~/server/src/domain.ts';
 
-export default defineCachedEventHandler(async (event) => {
+// TODO restore caching with defineCachedEventHandler: be mindful of which locale gets cached!
+
+export default defineEventHandler(async (event) => {
     const locale = getLocale(event);
     const [config, translator] = await Promise.all([loadConfig(locale), loadTranslator(locale)]);
 
@@ -49,7 +51,4 @@ export default defineCachedEventHandler(async (event) => {
             'Content-Type': 'application/rss+xml; charset=utf-8',
         },
     });
-}, {
-    // TODO key
-    maxAge: Infinity,
 });
