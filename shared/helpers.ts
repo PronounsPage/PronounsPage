@@ -1,10 +1,12 @@
+import { Buffer } from 'node:buffer';
+
 import type { NextFunction, Request, Response } from 'express';
-import { Base64 } from 'js-base64';
+import _ from 'lodash';
+import * as math from 'mathjs';
 
 import type { User } from './user.ts';
 
 import type locales from '~~/locale/locales.ts';
-import type { Database } from '~~/server/db.ts';
 
 const runningSnapshotTests = (() => {
     // Server or Node-like environment
@@ -74,15 +76,7 @@ export const buildList = <V, Args extends unknown[]>(fn: GeneratorFunc<V, Args>,
 };
 
 export const deepGet = (obj: object, path: string): unknown => {
-    let value: any = obj;
-    for (const part of path.split('.')) {
-        value = value[part];
-        if (value === undefined || value === null) {
-            break;
-        }
-    }
-
-    return value;
+    return _.get(obj, path);
 };
 
 export function* deepListKeys(obj: object): Generator<string> {
@@ -91,9 +85,9 @@ export function* deepListKeys(obj: object): Generator<string> {
             for (const subkey of deepListKeys(value)) {
                 yield `${key}.${subkey}`;
             }
-        } else {
-            yield key;
+            continue;
         }
+        yield key;
     }
 }
 
@@ -117,9 +111,9 @@ export const makeId = (
     .map(() => characters.charAt(Math.floor(random() * characters.length)))
     .join('');
 
-export const fallbackAvatar = (user: Pick<User, 'username'>, size: number = 240): string => {
-    return `https://avi.avris.it/shape-${size}/${Base64.encode(user.username).replace(/\+/g, '-')
-        .replace(/\//g, '_')}.png`;
+export const fallbackAvatar = (user: Pick<User, 'username'>, size?: number): string => {
+    return `https://avi.avris.it/shape-${size ?? 240}/${Buffer.from(user.username).toString('base64url').replace(/[+/]/g, '-')
+        }.png`;
 };
 
 export const sha256 = async (message: string) => Array.from(new Uint8Array(
@@ -135,55 +129,30 @@ export const gravatar = async (
     user: Pick<User, 'username' | 'email'> & { emailHash?: string },
     size: number = 240,
 ): Promise<string> => {
-    const emailHash = user.emailHash ?? await sha256(user.email);
-    return `https://gravatar.com/avatar/${emailHash}?d=${encodeURIComponent(fallbackAvatar(user, size))}&s=${size}`;
-};
-
-export interface DictEntry<K extends string | number | symbol, V> {
-    key: K;
-    value: V;
-}
-export const dictToList = <K extends string | number | symbol, V>(dict: Record<K, V>): DictEntry<K, V>[] => {
-    const list = [];
-    for (const key in dict) {
-        if (Object.hasOwn(dict, key)) {
-            list.push({ key, value: dict[key] });
-        }
-    }
-    return list;
-};
-
-export const listToDict = <K extends string | number | symbol, V>(list: DictEntry<K, V>[]): Record<K, V> => {
-    if (Object.keys(list).length === 0) {
-        return {} as Record<K, V>;
-    }
-    const dict: Record<K, V> = {} as Record<K, V>;
-    for (const el of list) {
-        dict[el.key] = el.value;
-    }
-    return dict;
+    const url = new URL(
+        `/avatar/${user.emailHash ?? await sha256(user.email)}`,
+        'https://gravatar.com',
+    );
+    [
+        ['d', encodeURIComponent(fallbackAvatar(user, size))],
+        ['s', size.toString()],
+    ].forEach(([key, value]) => url.searchParams.set(key, value));
+    return url.toString();
 };
 
 export const fromUnionEntries = <K extends PropertyKey, V = unknown>(
     entries: Iterable<readonly [K, V]>,
-): Record<K, V> => {
-    return Object.fromEntries(entries) as Record<K, V>;
-};
+): Record<K, V> => Object.fromEntries(entries) as Record<K, V>;
 
-export function curry<T, A, B, R>(func: (this: T, a: A, b: B) => R): (a: A) => (this: T, b: B) => R {
-    return function curried(a: A) {
-        return function (b: B) {
-            return func.apply(this, [a, b]);
-        };
-    };
-}
+export const curry = <T, A, B, R>(func: (this: T, a: A, b: B) => R) => _.curry(func);
 
-export const capitalise = (word: string): string => word.substring(0, 1).toUpperCase() + word.substring(1);
+export const capitalise = (word: string): string => _.capitalize(word);
 
-export const camelCase = (words: string[]): string => {
-    const text = words.map(capitalise).join('');
-    return text.substring(0, 1).toLowerCase() + text.substring(1);
-};
+export const camelCase = (words: string[]): string => _.camelCase(words.join(' '));
+
+export const kebabCase = (words: string[]): string => _.kebabCase(words.join(' '));
+
+export const snakeCase = (words: string[]): string => _.snakeCase(words.join(' '));
 
 export const removeSuffix = (word: string, suffix: string) => {
     if (!word.endsWith(suffix)) {
@@ -193,29 +162,18 @@ export const removeSuffix = (word: string, suffix: string) => {
 };
 
 export const isEmoji = (string: string): boolean => {
-    return /^((?:\ud83c[\udde6-\uddff]){2}|[\ud800-\udbff][\udc00-\udfff]|[\u0023-\u0039]\ufe0f?\u20e3|[\u2700-\u27bf]|[\u25aa-\u25ab]|[\u25fb-\u25fe]|[\u2600-\u26FF]|[\u23e9-\u23f3]|[\u23f8-\u23fa]|[\u2190-\u21ff]|\ud83c([\udd70-\udd71]|[\udd7e-\udd7f]|[\udd91-\udd9a]|[\udde6-\uddff]|[\ude01-\ude02]|[\ude32-\ude3a]|[\ude50-\ude51]|\udd8e|\ude1a|\ude2f|\udccf|\udc04)|\u3299|\u3297|\u303d|\u3030|\u24c2|\u203c|\u2049|\u25b6|\u25c0|\u00a9|\u00ae|\u2122|\u2139|\u2b05|\u2b06|\u2b07|\u2b1b|\u2b1c|\u2b50|\u2b55|\u231a|\u231b|\u2328|\u23cf|\ud83c|\u2934|\u2935)$/.test(string);
+    return /^((?:\ud83c[\udde6-\uddff]){2}|[\ud800-\udfff]{2}|[\u0023-\u0039]\ufe0f?\u20e3|[\u25fb-\u27bf\u25aa\u25ab\u23e9-\u23fa\u2190-\u21ff]|\ud83c[\udd70\udd71\udd7e\udd7f\udd91-\udd9a\udde6-\ude02\ude32-\ude3a\ude50\ude51\udd8e\ude1a\ude2f\udccf\udc04]|[\u3299\u3297\u303d\u3030\u24c2\u203c\u2049\u25b6\u25c0\u00a9\u00ae\u2122\u2139\u2b05-\u2b07\u2b1b\u2b1c\u2b50\u2b55\u231a\u231b\u2328\u23cf\ud83c\u2934\u2935])$/.test(string);
 };
 
 export function zip<K extends string, V>(list: [K, V][], reverse: false): Record<K, V>;
 export function zip<K extends string, V>(list: [V, K][], reverse: true): Record<K, V>;
 export function zip<K extends string, V>(list: [K, V][] | [V, K][], reverse: boolean): Record<K, V> {
-    const zipped = {} as Record<K, V>;
-    for (const [key, value] of list) {
-        if (reverse) {
-            // @ts-expect-error: General Type Error; No actual issue
-            zipped[value] = key;
-        } else {
-            // @ts-expect-error: General Type Error; No actual issue
-            zipped[key] = value;
-        }
-    }
-    return zipped;
+    return _.zip((reverse ? _.reverse(list as [V, K][]) : list) as [K, V][]) as Record<K, V>;
 }
 
-// https://stackoverflow.com/a/6274381/3297012
-export const shuffle = <T>(array: T[]): T[] => new Array(...array).sort(() => random() - 0.5) as T[];
+export const shuffle = <T>(array: T[]): T[] => _.shuffle(array);
 
-export const randomItem = <T>(array: T[]): T => shuffle(array)[0];
+export const randomItem = <T>(array: T[]): T => array[_.random(0, array.length - 1)];
 
 interface WeightedItem {
     chance?: number;
@@ -235,7 +193,7 @@ export const randomItemWeighted = <T extends WeightedItem>(array: T[]): T => {
     return array[array.length - 1];
 };
 
-export const randomNumber = (min: number, max: number): number => Math.floor(random() * (max - min + 1)) + min;
+export const randomNumber = (min: number, max: number): number => _.random(min, max);
 
 export type LocaleCode = typeof locales[number]['code'];
 
@@ -260,24 +218,29 @@ export enum PermissionAreas {
     Null = '',
 }
 
-const RESTRICTED_AREAS = ['code', 'org', 'impersonate', 'community'];
-
-export const isPermissionArea = (value: string): value is PermissionAreas => {
-    return Object.values(PermissionAreas).includes(value as PermissionAreas);
-};
+export const isPermissionArea = (value: string): value is PermissionAreas => Object
+    .values(PermissionAreas)
+    .includes(value as PermissionAreas);
 
 export const isGrantedForUser = (
     user: Pick<User, 'roles'>,
     requestedLocale: LocaleCode | null,
     requestedArea: PermissionAreas = PermissionAreas.Null,
 ): boolean => {
-    if (requestedArea === PermissionAreas.Superuser) {
-        // only super-admin
-        return user.roles.split('|').includes('*');
-    }
+    const RESTRICTED_AREAS = [
+        PermissionAreas.Code,
+        PermissionAreas.Org,
+        PermissionAreas.Impersonate,
+        PermissionAreas.Community,
+    ];
 
     if (!user.roles) {
         return false;
+    }
+
+    if (requestedArea === PermissionAreas.Superuser) {
+        // only super-admin
+        return user.roles.split('|').includes('*');
     }
 
     for (const permission of user.roles.split('|')) {
@@ -305,8 +268,7 @@ export const isGrantedForUser = (
 
         if (
             givenArea === requestedArea ||
-            requestedArea === PermissionAreas.Null ||
-            requestedArea === PermissionAreas.Panel
+            [PermissionAreas.Null, PermissionAreas.Panel].includes(requestedArea)
         ) {
             return true;
         }
@@ -322,19 +284,11 @@ export const handleErrorAsync = (func: ErrorAsyncFunction) => {
     };
 };
 
-export const clearLinkedText = (text: string, quotes: boolean = true): string => {
-    text = text
-        .replace(/{[^}]+=([^}=]+)}/g, '$1')
-        .replace(/{([^}]+)}/g, '$1');
-
-    if (quotes) {
-        text = text.replace(/[„”"']/g, '');
-    }
-
-    text = text.replace(/\s+/g, ' ');
-
-    return text;
-};
+export const clearLinkedText = (text: string, quotes: boolean = true): string => text
+    .replace(/{[^}]+=([^}=]+)}/g, '$1')
+    .replace(/{([^}]+)}/g, '$1')
+    .replace(quotes ? /[„”"']/g : '', '')
+    .replace(/\s+/g, ' ');
 
 export const sortClearedLinkedText = <T extends Record<K, string>, K extends string>(
     items: T[],
@@ -354,8 +308,8 @@ export const sleep = (milliseconds: number): Promise<void> => new Promise(
 
 export const splitSlashes = (path: string): string[] => {
     const chunks = [];
-    let escape = false;
-    let currentChunk = '';
+    let escape = false,
+        currentChunk = '';
     for (const character of path) {
         if (escape) {
             currentChunk += `\`${character}`;
@@ -379,19 +333,7 @@ export const splitSlashes = (path: string): string[] => {
     return chunks;
 };
 
-const escapeChars = {
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-};
-
-export const escapeHtml = (text: string): string => {
-    return Object.entries(escapeChars).reduce(
-        (cur, [character, replacement]) => cur.replaceAll(character, replacement),
-        text,
-    );
-};
+export const escapeHtml = (text: string): string => _.escape(text);
 
 export const escapeControlSymbols = (text: string | null): string | null => {
     // a backtick is used because browsers replace backslashes
@@ -403,21 +345,19 @@ export const unescapeControlSymbols = (
     text: string | null,
 ): string | null => text ? text.replaceAll(/`(.)/g, '$1') : null;
 
-export const escapePronunciationString = (text: string): string => {
-    return text.replaceAll('\\', '\\\\')
-        .replaceAll('/', '\\/');
-};
+export const escapePronunciationString = (text: string): string => text
+    .replaceAll('\\', '\\\\')
+    .replaceAll('/', '\\/');
 
-export const unescapePronunciationString = (pronunciationString: string): string => {
-    return pronunciationString.replaceAll('\\/', '/')
-        .replaceAll('\\\\', '\\');
-};
+export const unescapePronunciationString = (text: string): string => text
+    .replaceAll('\\/', '/')
+    .replaceAll('\\\\', '\\');
 
 export const convertPronunciationStringToSsml = (pronunciationString: string): string => {
     const escapedString = escapeHtml(pronunciationString);
-    let ssml = '';
-    let escape = false;
-    let currentPhonemes = null;
+    let ssml = '',
+        escape = false,
+        currentPhonemes = null;
     for (const character of escapedString) {
         if (escape) {
             if (currentPhonemes === null) {
@@ -426,24 +366,26 @@ export const convertPronunciationStringToSsml = (pronunciationString: string): s
                 currentPhonemes += character;
             }
             escape = false;
-        } else {
-            if (character === '\\') {
-                escape = true;
-            } else if (character === '/') {
-                if (currentPhonemes === null) {
-                    currentPhonemes = '';
-                } else {
-                    ssml += `<phoneme alphabet="ipa" ph="${currentPhonemes}"></phoneme>`;
-                    currentPhonemes = null;
-                }
-            } else {
-                if (currentPhonemes === null) {
-                    ssml += character;
-                } else {
-                    currentPhonemes += character;
-                }
-            }
+            continue;
         }
+        if (character === '\\') {
+            escape = true;
+            continue;
+        }
+        if (character === '/') {
+            if (currentPhonemes === null) {
+                currentPhonemes = '';
+                continue;
+            }
+            ssml += `<phoneme alphabet="ipa" ph="${currentPhonemes}"></phoneme>`;
+            currentPhonemes = null;
+            continue;
+        }
+        if (currentPhonemes === null) {
+            ssml += character;
+            continue;
+        }
+        currentPhonemes += character;
     }
     if (currentPhonemes !== null) {
         ssml += `/${currentPhonemes}`;
@@ -453,9 +395,9 @@ export const convertPronunciationStringToSsml = (pronunciationString: string): s
 
 export const convertPronunciationStringToNarakeetFormat = (pronunciationString: string): string => {
     const escapedString = escapeHtml(pronunciationString);
-    let output = '';
-    let escape = false;
-    let currentPhonemes = null;
+    let output = '',
+        escape = false,
+        currentPhonemes = null;
     for (const character of escapedString) {
         if (escape) {
             if (currentPhonemes === null) {
@@ -464,24 +406,26 @@ export const convertPronunciationStringToNarakeetFormat = (pronunciationString: 
                 currentPhonemes += character;
             }
             escape = false;
-        } else {
-            if (character === '\\') {
-                escape = true;
-            } else if (character === '/') {
-                if (currentPhonemes === null) {
-                    currentPhonemes = '';
-                } else {
-                    output += `[${currentPhonemes}]{ipa}`;
-                    currentPhonemes = null;
-                }
-            } else {
-                if (currentPhonemes === null) {
-                    output += character;
-                } else {
-                    currentPhonemes += character;
-                }
-            }
+            continue;
         }
+        if (character === '\\') {
+            escape = true;
+            continue;
+        }
+        if (character === '/') {
+            if (currentPhonemes === null) {
+                currentPhonemes = '';
+                continue;
+            }
+            output += `[${currentPhonemes}]{ipa}`;
+            currentPhonemes = null;
+            continue;
+        }
+        if (currentPhonemes === null) {
+            output += character;
+            continue;
+        }
+        currentPhonemes += character;
     }
     if (currentPhonemes !== null) {
         output += `/${currentPhonemes}`;
@@ -526,18 +470,7 @@ export class ImmutableArray<T> extends Array<T> {
     }
 }
 
-export const groupBy = <V>(list: V[], fn: (element: V) => string): Record<string, V[]> => {
-    const grouped: Record<string, V[]> = {};
-    for (const el of list) {
-        const key = fn(el);
-        if (!Object.hasOwn(grouped, key)) {
-            grouped[key] = [];
-        }
-        grouped[key].push(el);
-    }
-
-    return grouped;
-};
+export const groupBy = <V>(list: V[], fn: (element: V) => string): Record<string, V[]> => _.groupBy(list, fn);
 
 export const obfuscateEmail = (email: string): string | null => {
     const [username, hostname] = email.toLowerCase().split('@');
@@ -549,29 +482,7 @@ export const obfuscateEmail = (email: string): string | null => {
 };
 
 // https://newbedev.com/dynamic-deep-setting-for-a-javascript-object
-export const deepSet = (obj: object, path: string, value: unknown): void => {
-    const a = path.split('.');
-    let o: any = obj;
-    while (a.length - 1) {
-        const n = a.shift()!;
-        if (!(n in o)) {
-            o[n] = {};
-        }
-        o = o[n];
-    }
-    o[a[0]] = value;
-};
-
-type AdminUser = Pick<User, 'username' | 'email' | 'roles' | 'adminNotifications'>;
-
-export const findAdmins = async (db: Database, locale: LocaleCode, area: PermissionAreas): Promise<AdminUser[]> => {
-    const admins = await db.all<AdminUser>(`
-        SELECT username, email, roles, adminNotifications
-        FROM users
-        WHERE (roles != '' AND roles != '*-external')
-    `);
-    return admins.filter((admin) => isGrantedForUser(admin, locale, area as PermissionAreas));
-};
+export const deepSet = (obj: object, path: string, value: unknown): void => void _.set(obj, path, value);
 
 export const isValidLink = (url: string | URL): boolean => {
     return URL.canParse(url) ? /^(http(s)?)|mailto:/.test(new URL(url).protocol) : false;
@@ -584,28 +495,13 @@ export const addSlash = (link: string): string => {
 export const filterObjectKeys = <T extends Record<string, any>, K extends keyof T>(
     obj: T,
     keysToKeep: K[],
-): Pick<T, K> => {
-    return keysToKeep.reduce((filteredObj, key) => {
-        if (key in obj) {
-            filteredObj[key] = obj[key];
-        }
-        return filteredObj;
-    }, {} as Pick<T, K>);
-};
+): Pick<T, K> => _.pick(obj, keysToKeep);
 
-export const formatSize = (number: number): string => {
-    const pow = Math.log10(number);
-    if (pow > 9) {
-        return `${(number / 10 ** 9).toFixed(1)}\u00a0GB`;
-    }
-    if (pow > 6) {
-        return `${(number / 10 ** 6).toFixed(1)}\u00a0MB`;
-    }
-    if (pow > 3) {
-        return `${(number / 10 ** 3).toFixed(1)}\u00a0kB`;
-    }
-    return `${number}\u00a0B`;
-};
+export const formatSize = (number: number): string => math
+    .unit(number, 'bytes')
+    .toBest(['B', 'kB', 'MB', 'GB'], { offset: 3 })
+    .format({ notation: 'fixed', precision: 2 })
+    .replace('bytes', 'B');
 
 export const executeUnlessPrerendering = (fn: () => void): (() => void) => {
     return () => {

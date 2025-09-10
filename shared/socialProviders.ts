@@ -1,5 +1,5 @@
-interface SocialProvider {
-    name: string;
+interface SocialProvider<ProviderName extends string = string> {
+    name: ProviderName;
     instanceRequired?: boolean;
     linkRegex?: (p: { name: string }) => string;
     domain?: boolean;

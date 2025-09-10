@@ -18,17 +18,28 @@ const mainPlusDetails = (dict: Record<string, string>, wide: boolean) => (_: str
 
     return `
         <div class="${wide ? 'wide-escape' : ''}">
-            ${content.replace(/%group%/g, 'general').replace(/<iframe class="graph" /g, '<iframe class="graph border" ')}${
+            ${
+                content
+                    .replace(/%group%/g, 'general')
+                    .replace(/<iframe class="graph" /g, '<iframe class="graph border" ')
+            }${
                 Object.keys(selectedDict).map((group) => `
                 <details class="border mb-3">
-                    <summary class="bg-light px-2 py-1" onclick="this.parentElement.querySelector('iframe.graph').contentDocument.location.reload()">${selectedDict[group]}</summary>
+                    <summary
+                        class="bg-light px-2 py-1"
+                        onclick="this.parentElement.querySelector('iframe.graph').contentDocument.location.reload()"
+                    >${selectedDict[group]}</summary>
                     <div class="border-top p-md-3 bg-white">${content.replace(/%group%/g, group)}</div>
                 </details>`)
                     .join('\n')
             }</div>`;
 };
 
-async function replaceAsync(str: string, regex: RegExp, asyncFn: (...args: string[]) => Promise<string>): Promise<string> {
+async function replaceAsync(
+    str: string,
+    regex: RegExp,
+    asyncFn: (...args: string[]) => Promise<string>,
+): Promise<string> {
     const promises = [...str.matchAll(regex)].map((match) => asyncFn(...match));
     const data = await Promise.all(promises);
     return str.replace(regex, () => data.shift()!);
