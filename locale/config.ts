@@ -15,7 +15,7 @@ export interface Config {
      * language code used for formatting
      * @default locale
      */
-    intlLocale?: LocaleCode;
+    intlLocale?: string;
     style: StyleConfig;
     format?: FormatConfig;
     /**

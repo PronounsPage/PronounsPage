@@ -18,6 +18,7 @@ export type LocaleCode =
     | 'nl'
     | 'nb'
     | 'nn'
+    | 'no'
     | 'pl'
     | 'pt'
     | 'ro'
