@@ -5,6 +5,7 @@ import { useCookie, useFetch } from 'nuxt/app';
 import useConfig from '../composables/useConfig.ts';
 import useDialogue from '../composables/useDialogue.ts';
 
+import buildLocaleList from '#shared/buildLocaleList.ts';
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
 import { newDate, gravatar, PermissionAreas } from '#shared/helpers.ts';
 import type { Profile } from '#shared/profile.ts';
@@ -16,6 +17,8 @@ import { useMainStore } from '~/store/index.ts';
 const { $translator: translator, $setToken: setToken, $removeToken: removeToken } = useNuxtApp();
 const runtimeConfig = useRuntimeConfig();
 const config = useConfig();
+
+const locales = buildLocaleList(config.locale);
 
 const dialogue = useDialogue();
 const { accounts, user } = storeToRefs(useMainStore());
@@ -489,11 +492,11 @@ const addBrackets = (str: string): string => {
                 <Loading :value="profiles">
                     <ul v-if="profiles !== undefined" class="list-group">
                         <li
-                            v-for="locale in Object.keys($locales)"
-                            :key="locale"
-                            :class="['list-group-item', locale === config.locale ? 'profile-current' : '']"
+                            v-for="locale in locales"
+                            :key="locale.code"
+                            :class="['list-group-item', locale.code === config.locale ? 'profile-current' : '']"
                         >
-                            <ProfileOverview :username="username" :profile="profiles[locale]" :locale="locale" @update="setProfiles" />
+                            <ProfileOverview :username :profile="profiles[locale.code]" :locale @update="setProfiles" />
                         </li>
                     </ul>
                 </Loading>
