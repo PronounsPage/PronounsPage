@@ -1,8 +1,8 @@
 import type { H3Event } from 'h3';
 
 import { isGrantedForUser, PermissionAreas } from '#shared/helpers.ts';
-import type { LocaleCode } from '#shared/helpers.ts';
 import type { User } from '#shared/user.ts';
+import type { LocaleCode } from '~~/locale/locales.ts';
 import { getLocale } from '~~/server/data.ts';
 import jwt from '~~/server/jwt.ts';
 

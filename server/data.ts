@@ -5,11 +5,11 @@ import { buildCalendar } from '#shared/calendar/calendar.ts';
 import type { Calendar } from '#shared/calendar/helpers.ts';
 import { PronounLibrary } from '#shared/classes.ts';
 import type { Pronoun, PronounGroup } from '#shared/classes.ts';
-import type { LocaleCode } from '#shared/helpers.ts';
 import type { NounsData } from '#shared/nouns.ts';
 import { Translator } from '#shared/translator.ts';
 import type { Config } from '~~/locale/config.ts';
 import type { PronounData, PronounExamplesData } from '~~/locale/data.ts';
+import type { LocaleCode } from '~~/locale/locales.ts';
 import { loadSuml, loadTsv } from '~~/server/loader.ts';
 import { getLocaleForUrl, getUrlForLocale } from '~~/server/src/domain.ts';
 
@@ -28,19 +28,19 @@ export const getLocale = (event: H3Event): LocaleCode => {
     if (typeof query.locale === 'string') {
         return query.locale as LocaleCode;
     }
-    return getLocaleForUrl(getRequestURL(event)) as LocaleCode ?? '_' as LocaleCode;
+    return getLocaleForUrl(getRequestURL(event)) ?? '_';
 };
 
-const configByLocale: Map<string, Config> = new Map();
-export const loadConfig = async (locale: string): Promise<Config> => {
+const configByLocale: Map<LocaleCode, Config> = new Map();
+export const loadConfig = async (locale: LocaleCode): Promise<Config> => {
     return setDefault(configByLocale, locale, async () => {
         return loadSuml<Config>(`/locale/${locale}/config.suml`);
     });
 };
 
 const baseTranslations = await loadSuml('locale/_base/translations.suml');
-const translatorByLocale: Map<string, Translator> = new Map();
-export const loadTranslator = async (locale: string): Promise<Translator> => {
+const translatorByLocale: Map<LocaleCode, Translator> = new Map();
+export const loadTranslator = async (locale: LocaleCode): Promise<Translator> => {
     return setDefault(translatorByLocale, locale, async () => {
         const [config, translations] =
             await Promise.all([loadConfig(locale), loadSuml(`locale/${locale}/translations.suml`)]);
@@ -48,8 +48,8 @@ export const loadTranslator = async (locale: string): Promise<Translator> => {
     });
 };
 
-const pronounsByLocale: Map<string, Record<string, Pronoun>> = new Map();
-export const loadPronouns = async (locale: string): Promise<Record<string, Pronoun>> => {
+const pronounsByLocale: Map<LocaleCode, Record<LocaleCode, Pronoun>> = new Map();
+export const loadPronouns = async (locale: LocaleCode): Promise<Record<string, Pronoun>> => {
     return setDefault(pronounsByLocale, locale, async () => {
         const [config, pronounsRaw] = await Promise.all([
             loadConfig(locale),
@@ -59,15 +59,15 @@ export const loadPronouns = async (locale: string): Promise<Record<string, Prono
     });
 };
 
-const pronounGroupsByLocale: Map<string, PronounGroup[]> = new Map();
-export const loadPronounGroups = async (locale: string): Promise<PronounGroup[]> => {
+const pronounGroupsByLocale: Map<LocaleCode, PronounGroup[]> = new Map();
+export const loadPronounGroups = async (locale: LocaleCode): Promise<PronounGroup[]> => {
     return setDefault(pronounGroupsByLocale, locale, async () => {
         return parsePronounGroups(await loadTsv(`locale/${locale}/pronouns/pronounGroups.tsv`));
     });
 };
 
-const pronounLibraryByLocale: Map<string, PronounLibrary> = new Map();
-export const loadPronounLibrary = async (locale: string): Promise<PronounLibrary> => {
+const pronounLibraryByLocale: Map<LocaleCode, PronounLibrary> = new Map();
+export const loadPronounLibrary = async (locale: LocaleCode): Promise<PronounLibrary> => {
     return setDefault(pronounLibraryByLocale, locale, async () => {
         const [config, pronounGroups, pronouns] =
             await Promise.all([loadConfig(locale), loadPronounGroups(locale), loadPronouns(locale)]);
@@ -75,15 +75,15 @@ export const loadPronounLibrary = async (locale: string): Promise<PronounLibrary
     });
 };
 
-const pronounExamplesByLocale: Map<string, PronounExamplesData[]> = new Map();
-export const loadPronounExamples = async (locale: string): Promise<PronounExamplesData[]> => {
+const pronounExamplesByLocale: Map<LocaleCode, PronounExamplesData[]> = new Map();
+export const loadPronounExamples = async (locale: LocaleCode): Promise<PronounExamplesData[]> => {
     return setDefault(pronounExamplesByLocale, locale, async () => {
         return loadTsv<PronounExamplesData>(`locale/${locale}/pronouns/examples.tsv`);
     });
 };
 
-const nounsDataByLocale: Map<string, NounsData> = new Map();
-export const loadNounsData = async (locale: string): Promise<NounsData> => {
+const nounsDataByLocale: Map<LocaleCode, NounsData> = new Map();
+export const loadNounsData = async (locale: LocaleCode): Promise<NounsData> => {
     return setDefault(nounsDataByLocale, locale, async () => {
         try {
             return await loadSuml<NounsData>(`locale/${locale}/nouns/nounsData.suml`);
@@ -93,8 +93,8 @@ export const loadNounsData = async (locale: string): Promise<NounsData> => {
     });
 };
 
-const calendarByLocale: Map<string, Calendar> = new Map();
-export const loadCalendar = async (locale: string): Promise<Calendar> => {
+const calendarByLocale: Map<LocaleCode, Calendar> = new Map();
+export const loadCalendar = async (locale: LocaleCode): Promise<Calendar> => {
     return setDefault(calendarByLocale, locale, async () => {
         const localeEventImports = (await import('#virtual/calendar/events.ts')).default;
         const localEvents = await localeEventImports[locale]();

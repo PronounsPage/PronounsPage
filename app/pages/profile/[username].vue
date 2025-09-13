@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useNuxtApp, useFetch } from 'nuxt/app';
 
+import buildLocaleList from '#shared/buildLocaleList.ts';
 import type { TermsEntryRaw } from '#shared/classes.ts';
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
 import { buildFlags } from '#shared/flags.ts';
@@ -14,7 +15,6 @@ import useMainPronoun from '~/composables/useMainPronoun.ts';
 import useSimpleHead from '~/composables/useSimpleHead.ts';
 import { loadPronounLibrary } from '~/src/data.ts';
 import { getUrlForLocale } from '~/src/domain.ts';
-import type { LocaleDescription } from '~~/locale/locales.ts';
 
 definePageMeta({
     translatedPaths: (config) => {
@@ -30,7 +30,6 @@ const {
     $translateForPronoun: translateForPronoun,
     $user: visitor,
     $multiIsGranted: multiIsGranted,
-    $locales: locales,
     $isSafari: isSafari,
 } = useNuxtApp();
 const route = useRoute();
@@ -100,10 +99,8 @@ const contentWarningDismissed = ref(false);
 const authenticators = ref<Omit<Authenticator, 'userId'>[] | undefined>();
 const showExpiredAuthenticators = ref(false);
 
-const allProfiles = computed((): Record<string, LocaleDescription> => {
-    return Object.fromEntries(Object.entries(locales).filter(([locale, _]) => {
-        return user.value?.profiles[locale] !== undefined;
-    }));
+const profileLocales = computed(() => {
+    return buildLocaleList(config.locale).filter((locale) => user.value?.profiles[locale.code] !== undefined);
 });
 const verifiedLinks = computed(() => {
     if (!user.value) {
@@ -509,24 +506,24 @@ const { data: latestPosts } = useAsyncData('latest-posts', async () => {
                 @{{ username }}
             </h2>
 
-            <div v-if="Object.values(allProfiles).length" class="list-group">
+            <div v-if="Object.values(profileLocales).length" class="list-group">
                 <LocaleLink
-                    v-for="(options, locale) in allProfiles"
-                    :key="locale"
-                    :locale="locale"
+                    v-for="locale in profileLocales"
+                    :key="locale.code"
+                    :locale="locale.code"
                     :link="`/@${username}`"
                     class="list-group-item list-group-item-action list-group-item-hoverable d-flex flex-column flex-md-row justify-content-between"
                 >
                     <div class="h3">
-                        {{ options.name }}
-                        <small v-if="options.extra" class="text-muted">({{ options.extra }})</small>
+                        {{ locale.name }}
+                        <small v-if="locale.extra" class="text-muted">({{ locale.extra }})</small>
                     </div>
                     <div class="d-flex align-items-center">
                         <ForeignPronoun
-                            v-for="pronoun in selectMainPronouns(user.profiles[locale])"
+                            v-for="pronoun in selectMainPronouns(user.profiles[locale.code])"
                             :key="pronoun"
                             :pronoun="pronoun"
-                            :locale="locale"
+                            :locale="locale.code"
                         />
                     </div>
                 </LocaleLink>

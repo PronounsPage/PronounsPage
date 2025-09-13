@@ -47,7 +47,7 @@ import { colours, styles } from '#shared/styling.ts';
 import type { User } from '#shared/user.ts';
 import type { Config } from '~~/locale/config.ts';
 import allLocales from '~~/locale/locales.ts';
-import type { LocaleDescription } from '~~/locale/locales.ts';
+import type { LocaleCode, LocaleDescription } from '~~/locale/locales.ts';
 import { getLocale, loadConfig } from '~~/server/data.ts';
 
 interface LinkRow {
@@ -62,7 +62,7 @@ interface LinkRow {
 export interface ProfileRow {
     id: string;
     userId: string;
-    locale: string;
+    locale: LocaleCode;
     names: string;
     pronouns: string;
     description: string;
@@ -179,9 +179,9 @@ export class ProfileOptions {
         default_value: true,
     };
 
-    locale_specific_props: Record<string, ProfileProps> = {};
+    locale_specific_props: Partial<Record<LocaleCode, ProfileProps>> = {};
 
-    constructor(query_obj: ParsedQs, locales?: Record<string, LocaleDescription>) {
+    constructor(query_obj: ParsedQs, locales?: LocaleDescription[]) {
         if (query_obj === undefined) {
             return;
         }
@@ -189,11 +189,10 @@ export class ProfileOptions {
         this.default_props = ProfileOptions._parse_props(query_obj.props);
 
         if (locales) {
-            for (const locale of Object.values(locales)) {
-                const key = locale.code.toLowerCase();
-                const props = query_obj[`lprops[${key}]`];
+            for (const locale of locales) {
+                const props = query_obj[`lprops[${locale.code}]`];
                 if (props !== undefined) {
-                    this.locale_specific_props[key] = ProfileOptions._parse_props(
+                    this.locale_specific_props[locale.code] = ProfileOptions._parse_props(
                         props as string | string[] | ParsedQs,
                     );
                 }
@@ -255,18 +254,15 @@ export class ProfileOptions {
         };
     }
 
-    _data_for(locale: string) {
-        if (typeof locale !== 'string') {
-            throw new Error('Locale must be string');
-        }
+    _data_for(locale: LocaleCode) {
         return this.locale_specific_props[locale] ?? this.default_props;
     }
 
-    show_at_all(locale: string): boolean {
+    show_at_all(locale: LocaleCode): boolean {
         return this._data_for(locale).enabled ?? true;
     }
 
-    prop(locale: string, property: string): boolean {
+    prop(locale: LocaleCode, property: string): boolean {
         if (!this.show_at_all(locale)) {
             return false;
         }
@@ -276,7 +272,7 @@ export class ProfileOptions {
         return data[property] ?? data.default_value ?? true;
     }
 
-    propv<T>(locale: string, property: string, value: () => T): T | undefined {
+    propv<T>(locale: LocaleCode, property: string, value: () => T): T | undefined {
         if (this.prop(locale, property)) {
             return value();
         } else {
@@ -287,7 +283,7 @@ export class ProfileOptions {
 
 const fetchProfiles = async (
     db: Database,
-    locale: string,
+    locale: LocaleCode,
     username: string,
     self: boolean,
     optsArg: ProfileOptions | undefined = undefined,
@@ -394,7 +390,7 @@ const fetchProfiles = async (
 
 export const profilesSnapshot = async (
     db: Database,
-    locale: string,
+    locale: LocaleCode,
     username: string,
     opts: ProfileOptions | undefined = undefined,
 ): Promise<string> => {
@@ -459,7 +455,7 @@ const usernamesToIds = async (db: Database, usernames: string[]): Promise<Record
     return idMap;
 };
 
-const selectBestLocale = (locale: string, availableLocales: string[]): string => {
+const selectBestLocale = (locale: LocaleCode, availableLocales: LocaleCode[]): LocaleCode => {
     if (availableLocales.length === 1) {
         return availableLocales[0];
     }
@@ -473,7 +469,7 @@ const selectBestLocale = (locale: string, availableLocales: string[]): string =>
 
 const fetchCircles = async (
     db: Database,
-    locale: string,
+    locale: LocaleCode,
     profileId: string,
     userId: string,
 ): Promise<RelatedPerson[]> => {
@@ -493,7 +489,7 @@ const fetchCircles = async (
 
     const mentions = await findCircleMentions(db, userId);
 
-    const circle: Record<string, Omit<RelatedPerson, 'locale'> & { locale: string[] }> = {};
+    const circle: Record<string, Omit<RelatedPerson, 'locale'> & { locale: LocaleCode[] }> = {};
 
     for (const connection of connections) {
         if (!Object.hasOwn(circle, connection.username)) {
@@ -538,12 +534,12 @@ const router = Router();
 const fetchProfilesRoute = async (
     req: Request,
     res: Response,
-    locale: string,
+    locale: LocaleCode,
     user: Partial<Omit<User, 'bannedTerms'>> & { avatar?: string; bannedTerms?: string | string[] },
 ): Promise<Response> => {
     const isSelf = !!req.user && req.user.username === req.params.username;
     const isAdmin = req.isGranted(PermissionAreas.Users) || req.isGranted(PermissionAreas.Community);
-    const opts = new ProfileOptions(req.query, req.locales);
+    const opts = new ProfileOptions(req.query, allLocales);
     const isBlocked = await isUserBlocked(req.db, req.user, user as User);
 
     if ((!user || isBlocked || user.bannedReason !== null) && (!isAdmin && !isSelf)) {
@@ -1041,7 +1037,7 @@ router.post('/profile/delete/:locale', handleErrorAsync(async (req, res) => {
 
     await auditLog(req, 'profile/deleted', { locale: req.params.locale });
 
-    return res.json(await fetchProfiles(req.db, req.params.locale, req.user.username, true));
+    return res.json(await fetchProfiles(req.db, req.params.locale as LocaleCode, req.user.username, true));
 }));
 
 router.post('/profile/report/:username', handleErrorAsync(async (req, res) => {

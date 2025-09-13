@@ -3,7 +3,6 @@ import { useNuxtApp } from 'nuxt/app';
 
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
 import { PermissionAreas } from '#shared/helpers.ts';
-import type { LocaleCode } from '#shared/helpers.ts';
 import type { Dataset } from '~/components/Chart.vue';
 import useConfig from '~/composables/useConfig.ts';
 import useDialogue from '~/composables/useDialogue.ts';
@@ -121,7 +120,7 @@ const setPersonally = async (userId: string, personally: string | null) => {
                                     :disabled="!$multiIsGranted([
                                         PermissionAreas.Users,
                                         PermissionAreas.Community,
-                                    ], '*' as LocaleCode)"
+                                    ], '*')"
                                     @click="localeFilter = !localeFilter"
                                 >
                                     Only this version

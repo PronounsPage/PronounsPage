@@ -3,7 +3,7 @@ import { Base64 } from 'js-base64';
 
 import type { User } from './user.ts';
 
-import type locales from '~~/locale/locales.ts';
+import type { LocaleCode } from '~~/locale/locales.ts';
 import type { Database } from '~~/server/db.ts';
 
 const runningSnapshotTests = (() => {
@@ -237,8 +237,6 @@ export const randomItemWeighted = <T extends WeightedItem>(array: T[]): T => {
 
 export const randomNumber = (min: number, max: number): number => Math.floor(random() * (max - min + 1)) + min;
 
-export type LocaleCode = typeof locales[number]['code'];
-
 export enum PermissionAreas {
     Superuser = '*',
     Basic = 'basic',
@@ -268,7 +266,7 @@ export const isPermissionArea = (value: string): value is PermissionAreas => {
 
 export const isGrantedForUser = (
     user: Pick<User, 'roles'>,
-    requestedLocale: LocaleCode | null,
+    requestedLocale: LocaleCode | '*' | null,
     requestedArea: PermissionAreas = PermissionAreas.Null,
 ): boolean => {
     if (requestedArea === PermissionAreas.Superuser) {
