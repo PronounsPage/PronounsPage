@@ -4,17 +4,16 @@ import localeDescriptions from '~~/locale/locales.ts';
 export const getLocaleUrls = (domainBase: string | undefined): Record<string, string> => {
     if (domainBase) {
         return Object.fromEntries([
-            ['_', domainBase.replace('{locale}', '')
-                .replace('/.', '/')
-                .replace('-.', '.')],
             ['no', domainBase.replace('{locale}', 'no')],
             ...localeDescriptions.map((localeDescription) => {
                 return [localeDescription.code, domainBase.replace('{locale}', localeDescription.code)];
             }),
+            ['_', domainBase.replace('{locale}', '')
+                .replace('/.', '/')
+                .replace('-.', '.')],
         ]);
     }
     return Object.fromEntries([
-        ['_', 'https://pronouns.page'],
         ['no', 'https://no.pronouns.page'],
         ...localeDescriptions.map((localeDescription) => {
             return [localeDescription.code, localeDescription.url];
