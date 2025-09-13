@@ -1,8 +1,8 @@
 import type { Engine, LanguageCode, VoiceId } from '@aws-sdk/client-polly';
 
 import type { Category } from '#shared/classes.ts';
-import type { LocaleCode } from '#shared/helpers.ts';
 import type { GrammarTablesDefinition } from '#shared/language/grammarTables.ts';
+import type { LocaleCode } from '~~/locale/locales.ts';
 
 export type Toggable<T> = ({ enabled: true } & T) | { enabled: false } & Partial<T>;
 
@@ -92,7 +92,7 @@ export interface IndividualLanguageConfig {
     /**
      * The language code of the individual language.
      */
-    code: string;
+    code: LocaleCode;
 
     /**
      * The language codes that should be used for the individual language. This

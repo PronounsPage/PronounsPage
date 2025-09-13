@@ -1,3 +1,5 @@
+import type { LocaleCode } from '~~/locale/locales.ts';
+
 export interface User {
     id: string;
     username: string;
@@ -33,7 +35,7 @@ export interface Account {
 export interface Admin {
     username: string;
     teamName: string;
-    locale: string;
+    locale: LocaleCode;
     avatar: string;
     credentials: string[] | null;
     credentialsLevel: number | null;

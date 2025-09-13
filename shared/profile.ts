@@ -2,6 +2,8 @@ import type { CustomEvent } from './calendar/helpers.ts';
 import type { Opinion } from './opinions.ts';
 import type { User } from './user.ts';
 
+import type { LocaleCode } from '~~/locale/locales.ts';
+
 export interface UserWithProfiles {
     id: string;
     username: string;
@@ -91,7 +93,7 @@ export interface CustomFlag {
 export interface RelatedPerson {
     avatar: string;
     circleMutual: boolean;
-    locale: string;
+    locale: LocaleCode;
     relationship: string;
     username: string;
 }

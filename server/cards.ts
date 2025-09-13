@@ -9,6 +9,7 @@ import dbConnection from './db.ts';
 import type { Database } from './db.ts';
 
 import { getLocaleUrls } from '#shared/domain.ts';
+import type { LocaleCode } from '~~/locale/locales.ts';
 import { s3, s3Config, s3BucketParams } from '~~/server/cloudServices.ts';
 import jwt from '~~/server/jwt.ts';
 import isHighLoadTime from '~~/server/overload.js';
@@ -24,7 +25,7 @@ const sleep = (ms: number): Promise<void> => new Promise((res) => setTimeout(res
 const modes = ['light', 'dark'] as const;
 
 const shoot = async (db: Database, mode: 'light' | 'dark'): Promise<void> => {
-    const profiles = (await db.all<{ id: string; locale: string; username: string }>(`
+    const profiles = (await db.all<{ id: string; locale: LocaleCode; username: string }>(`
             SELECT profiles.id, profiles.locale, users.username
             FROM profiles
             LEFT JOIN users on profiles.userId = users.id

@@ -3,8 +3,9 @@ import { importSPKI, jwtVerify } from 'jose';
 
 import type { User } from '#shared/user.ts';
 import { getUrlsForAllLocales } from '~/src/domain.ts';
+import type { LocaleCode } from '~~/locale/locales.ts';
 
-export const parseUserJwt = async (token: string, locale: string): Promise<User | null> => {
+export const parseUserJwt = async (token: string, locale: LocaleCode): Promise<User | null> => {
     const allLocalesUrls = getUrlsForAllLocales(locale);
     try {
         const importedPublicKey = await importSPKI(useRuntimeConfig().public.publicKey, 'RS256');

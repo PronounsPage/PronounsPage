@@ -4,6 +4,7 @@ import useConfig from '../composables/useConfig.ts';
 import { longtimeCookieSetting } from '#shared/cookieSettings.ts';
 import { getUrlForLocale } from '~/src/domain.ts';
 import { useMainStore } from '~/store/index.ts';
+import type { LocaleCode } from '~~/locale/locales.ts';
 
 defineProps<{
     end?: boolean;
@@ -12,22 +13,22 @@ defineProps<{
 const config = useConfig();
 const store = useMainStore();
 
-const spellings: Record<string, Record<string, string>> = {
+const spellings: Partial<Record<LocaleCode, Record<string, string>>> = {
     zh: { traditional: '繁體', simplified: '简体' },
     tok: { latin: 'sitelen Lasina', sitelen: 'sitelen\xa0pona' },
     hbs: { latin: 'latinica', cyrillic: 'ћирилица' },
 };
 
-const relatedLocales: Record<string, Record<string, string>> = {
+const relatedLocales: Record<string, Partial<Record<LocaleCode, string>>> = {
     no: { nb: 'Bokmål', nn: 'Nynorsk' },
 };
 
 // duplicate the same object for each related locale, so that the switch shows up in all of them
-const relatedLocalesLookup: Record<string, Record<string, string>> = {};
+const relatedLocalesLookup: Record<string, Partial<Record<LocaleCode, string>>> = {};
 for (const [parentLocale, localesRelatedToParent] of Object.entries(relatedLocales)) {
-    relatedLocalesLookup[parentLocale] = localesRelatedToParent;
+    relatedLocalesLookup[parentLocale as LocaleCode] = localesRelatedToParent;
     for (const relatedLocale in localesRelatedToParent) {
-        relatedLocalesLookup[relatedLocale] = localesRelatedToParent;
+        relatedLocalesLookup[relatedLocale as LocaleCode] = localesRelatedToParent;
     }
 }
 
@@ -35,7 +36,7 @@ const spellingCookie = useCookie('spelling', longtimeCookieSetting);
 const getSpelling = () => {
     return store.spelling || (
         Object.hasOwn(spellings, config.locale)
-            ? Object.keys(spellings[config.locale])[0]
+            ? Object.keys(spellings[config.locale]!)[0]
             : null
     );
 };
