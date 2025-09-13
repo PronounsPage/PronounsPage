@@ -130,14 +130,20 @@ const isInRange = (year: number, month: number): boolean => {
                     <li class="list-inline-item">
                         Period:
                     </li>
-                    <li v-for="(_, period) in PERIODS" class="list-inline-item">
-                        <a href="#" class="btn btn-outline-primary" @click.prevent="setPeriod(period)">{{ period }}</a>
+                    <li v-for="(_, period) in PERIODS" :key="period" class="list-inline-item">
+                        <button type="button" class="btn btn-outline-primary" @click="setPeriod(period)">
+                            {{ period }}
+                        </button>
                     </li>
                     <li class="list-inline-item">
-                        <a href="#" class="btn btn-outline-primary" @click.prevent="addPeriod({ months: -1 })">&lt;</a>
+                        <button type="button" class="btn btn-outline-primary" @click="addPeriod({ months: -1 })">
+                            &lt;
+                        </button>
                     </li>
                     <li class="list-inline-item">
-                        <a href="#" class="btn btn-outline-primary" @click.prevent="addPeriod({ months: 1 })">&gt;</a>
+                        <button type="button" class="btn btn-outline-primary" @click="addPeriod({ months: 1 })">
+                            &gt;
+                        </button>
                     </li>
                 </ul>
                 <div class="input-group mb-3">

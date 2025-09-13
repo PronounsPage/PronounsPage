@@ -169,15 +169,20 @@ const { data: sourcesKeys } = await useFetch('/api/sources/keys', { lazy: true, 
             </div>
 
             <template v-if="config.nouns.templates?.enabled">
-                <a v-if="!templateVisible" href="#" class="btn btn-outline-primary w-100 mb-3" @click.prevent="templateVisible = true">
+                <button
+                    v-if="!templateVisible"
+                    type="button"
+                    class="btn btn-outline-primary w-100 mb-3"
+                    @click="templateVisible = true"
+                >
                     <Icon v="copy" />
                     <T>nouns.template.header</T>
-                </a>
+                </button>
                 <div v-else class="card mb-3">
-                    <a href="#" class="card-header" @click.prevent="templateVisible = false">
+                    <button type="button" class="card-header btn btn-link" @click="templateVisible = false">
                         <Icon v="copy" />
                         <T>nouns.template.header</T>
-                    </a>
+                    </button>
                     <div class="card-body">
                         <div class="input-group mb-3 bg-white">
                             <span class="input-group-text">

@@ -454,30 +454,40 @@ const addBrackets = (str: string): string => {
                 <AdPlaceholder :phkey="['content-0', 'content-mobile-0']" />
 
                 <section class="mt-5">
-                    <a href="#" class="btn btn-outline-danger" @click.prevent="logout">
+                    <button type="button" class="btn btn-outline-danger" @click="logout">
                         <Icon v="sign-out" />
                         <T :params="{ username: user.username }">user.logout</T>
-                    </a>
+                    </button>
 
-                    <a
+                    <button
                         v-if="accounts && Object.keys(accounts).length > 1"
-                        href="#"
+                        type="button"
                         class="btn btn-outline-danger"
-                        @click.prevent="logoutAll"
+                        @click="logoutAll"
                     >
                         <Icon v="sign-out" />
                         <T>user.logoutAll</T>
-                    </a>
+                    </button>
 
-                    <a v-if="user.username !== 'example'" href="#" class="btn btn-outline-danger" @click.prevent="deleteAccount">
+                    <button
+                        v-if="user.username !== 'example'"
+                        type="button"
+                        class="btn btn-outline-danger"
+                        @click="deleteAccount"
+                    >
                         <Icon v="trash-alt" />
                         <T :params="{ username: user.username }">user.deleteAccount</T>
-                    </a>
+                    </button>
 
-                    <a v-if="impersonationActive" href="#" class="btn btn-outline-primary" @click.prevent="stopImpersonation">
+                    <button
+                        v-if="impersonationActive"
+                        type="button"
+                        class="btn btn-outline-primary"
+                        @click="stopImpersonation"
+                    >
                         <Icon v="user-secret" />
                         Stop impersonation
-                    </a>
+                    </button>
                 </section>
             </template>
 
