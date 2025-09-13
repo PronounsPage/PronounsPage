@@ -11,6 +11,7 @@ import Twitter from 'twitter';
 
 import buildLocaleList from '#shared/buildLocaleList.ts';
 import { newDate } from '#shared/helpers.ts';
+import type { LocaleCode } from '~~/locale/locales.ts';
 
 const __dirname = new URL('.', import.meta.url).pathname;
 
@@ -183,7 +184,7 @@ const imageTmpPath = `${tmpDir}/calendar-tmp.png`;
 const rootPostId: Partial<PublisherIds> = {};
 const previousId: Partial<PublisherIds> = {};
 
-const publish = async <P extends keyof PublisherIds>(publisher: P, message: string, locale: string) => {
+const publish = async <P extends keyof PublisherIds>(publisher: P, message: string, locale: LocaleCode) => {
     console.log(`Publishing: ${publisher}`);
 
     let imageStream: ReadStream | null = null;
@@ -210,12 +211,17 @@ const publish = async <P extends keyof PublisherIds>(publisher: P, message: stri
         console.error('Missing parameters. Usage: node server/calendarBot.ts <locales> <publishers>');
         return;
     }
-    for (const locale of process.argv[2].split(',')) {
+    for (const code of process.argv[2].split(',')) {
+        const locale = locales.find((locale) => locale.code === code);
+        if (!locale) {
+            console.error(`unknown locale ${code}`);
+            continue;
+        }
         console.log('------------');
-        console.log(locales[locale].name);
+        console.log(locale.name);
 
         try {
-            const { message, image } = await (await fetch(`${locales[locale].url}/api/calendar/today`)).json();
+            const { message, image } = await (await fetch(`${locale.url}/api/calendar/today`)).json();
             console.log('<<<', message, '>>>');
             if (!message) {
                 continue;
@@ -229,7 +235,7 @@ const publish = async <P extends keyof PublisherIds>(publisher: P, message: stri
 
             for (const publisher of process.argv[3].split(',')) {
                 if (isPublisher(publisher)) {
-                    await publish(publisher, message, locale);
+                    await publish(publisher, message, locale.code);
                 }
             }
         } catch (error) {

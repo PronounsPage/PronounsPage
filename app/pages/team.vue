@@ -8,6 +8,7 @@ import useSpelling from '../composables/useSpelling.ts';
 import { random } from '#shared/helpers.ts';
 import type { Admin } from '#shared/user.ts';
 import { getUrlForLocale } from '~/src/domain.ts';
+import type { LocaleCode } from '~~/locale/locales.ts';
 
 definePageMeta({
     translatedPaths: (config) => {
@@ -29,9 +30,10 @@ const { convertName } = useSpelling();
 
 const teamAsyncData = useAsyncData(async () => {
     const membersByLocaleRaw = await $fetch('/api/admin/list');
-    const membersByLocale: Record<string, Admin[]> = Object.fromEntries(Object.entries(membersByLocaleRaw).filter(([_, members]) => {
-        return members.length > 0;
-    }));
+    const membersByLocale: Partial<Record<LocaleCode | '', Admin[]>> = Object.fromEntries(Object.entries(membersByLocaleRaw)
+        .filter(([_, members]) => {
+            return members.length > 0;
+        }));
 
     const credentials = (membersByLocale[config.locale] ?? [])
         .filter((member) => member.credentials !== null)

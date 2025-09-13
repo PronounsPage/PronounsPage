@@ -3,6 +3,7 @@ import SQL from 'sql-template-strings';
 import { now } from '#shared/helpers.ts';
 import type { Admin } from '#shared/user.ts';
 import locales from '~~/locale/locales.ts';
+import type { LocaleCode } from '~~/locale/locales.ts';
 import avatar from '~~/server/avatar.ts';
 import { getLocale } from '~~/server/data.ts';
 import type { Database } from '~~/server/db.ts';
@@ -27,7 +28,7 @@ const getAdminList = defineCachedFunction(async (db: Database, locale: string) =
             ORDER BY RANDOM()
         `);
 
-    const adminsGroupped: Record<string, Admin[]> = Object.fromEntries(
+    const adminsGroupped: Record<LocaleCode | '', Admin[]> = Object.fromEntries(
         [
             [locale, []],
             ...locales.filter(({ code, published }) => code !== locale && published).map(({ code }) => [code, []]),
@@ -45,8 +46,8 @@ const getAdminList = defineCachedFunction(async (db: Database, locale: string) =
             credentialsName: adminRow.credentialsName,
         };
 
-        if (adminsGroupped[admin.locale!] !== undefined) {
-            adminsGroupped[admin.locale!].push(admin);
+        if (adminsGroupped[admin.locale] !== undefined) {
+            adminsGroupped[admin.locale].push(admin);
         } else {
             adminsGroupped[''].push(admin);
         }

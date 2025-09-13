@@ -1,6 +1,7 @@
 import fs from 'fs';
 
 import Plausible from 'plausible-api';
+import SQL from 'sql-template-strings';
 import { decodeTime, ulid } from 'ulid';
 
 import type { Config } from '../locale/config.ts';
@@ -145,7 +146,7 @@ export interface LocaleStatsData {
 
 export const calculateStats = async (
     db: Database,
-    allLocales: Record<string, LocaleDescription>,
+    locales: LocaleDescription[],
     projectDir: string,
 ): Promise<LocaleStats[]> => {
     const translator = await loadTranslator('_');
@@ -191,48 +192,48 @@ export const calculateStats = async (
 
     const baseTranslations = await loadSuml<Translations>('locale/_base/translations.suml');
 
-    for (const [locale, localeDescription] of Object.entries(allLocales)) {
-        if (locale === '_') {
+    for (const locale of locales) {
+        if (locale.code === '_') {
             continue;
         }
 
-        const translations = await loadSuml<Translations>(`locale/${locale}/translations.suml`);
-        const config = await loadSuml<Config>(`locale/${locale}/config.suml`);
+        const translations = await loadSuml<Translations>(`locale/${locale.code}/translations.suml`);
+        const config = await loadSuml<Config>(`locale/${locale.code}/config.suml`);
         const missingTranslations = listMissingTranslations(translations, baseTranslations, config)
             .filter((k) => !k.startsWith('flags_alt.'))
             .length;
 
         stats.push({
-            locale,
-            users: (await db.get(`SELECT count(*) as c FROM profiles WHERE locale='${locale}'`) as { c: number }).c,
+            locale: locale.code,
+            users: (await db.get(SQL`SELECT count(*) as c FROM profiles WHERE locale='${locale.code}'`) as { c: number }).c,
             data: {
                 nouns: {
-                    approved: (await db.get(`SELECT count(*) AS c FROM nouns WHERE locale='${locale}' AND approved=1 AND deleted=0`) as { c: number }).c,
-                    awaiting: (await db.get(`SELECT count(*) AS c FROM nouns WHERE locale='${locale}' AND approved=0 AND deleted=0`) as { c: number }).c,
+                    approved: (await db.get(SQL`SELECT count(*) AS c FROM nouns WHERE locale='${locale.code}' AND approved=1 AND deleted=0`) as { c: number }).c,
+                    awaiting: (await db.get(SQL`SELECT count(*) AS c FROM nouns WHERE locale='${locale.code}' AND approved=0 AND deleted=0`) as { c: number }).c,
                 },
                 inclusive: {
-                    approved: (await db.get(`SELECT count(*) AS c FROM inclusive WHERE locale='${locale}' AND approved=1 AND deleted=0`) as { c: number }).c,
-                    awaiting: (await db.get(`SELECT count(*) AS c FROM inclusive WHERE locale='${locale}' AND approved=0 AND deleted=0`) as { c: number }).c,
+                    approved: (await db.get(SQL`SELECT count(*) AS c FROM inclusive WHERE locale='${locale.code}' AND approved=1 AND deleted=0`) as { c: number }).c,
+                    awaiting: (await db.get(SQL`SELECT count(*) AS c FROM inclusive WHERE locale='${locale.code}' AND approved=0 AND deleted=0`) as { c: number }).c,
                 },
                 terms: {
-                    approved: (await db.get(`SELECT count(*) AS c FROM terms WHERE locale='${locale}' AND approved=1 AND deleted=0`) as { c: number }).c,
-                    awaiting: (await db.get(`SELECT count(*) AS c FROM terms WHERE locale='${locale}' AND approved=0 AND deleted=0`) as { c: number }).c,
+                    approved: (await db.get(SQL`SELECT count(*) AS c FROM terms WHERE locale='${locale.code}' AND approved=1 AND deleted=0`) as { c: number }).c,
+                    awaiting: (await db.get(SQL`SELECT count(*) AS c FROM terms WHERE locale='${locale.code}' AND approved=0 AND deleted=0`) as { c: number }).c,
                 },
                 sources: {
-                    approved: (await db.get(`SELECT count(*) AS c FROM sources WHERE locale='${locale}' AND approved=1 AND deleted=0`) as { c: number }).c,
-                    awaiting: (await db.get(`SELECT count(*) AS c FROM sources WHERE locale='${locale}' AND approved=0 AND deleted=0`) as { c: number }).c,
+                    approved: (await db.get(SQL`SELECT count(*) AS c FROM sources WHERE locale='${locale.code}' AND approved=1 AND deleted=0`) as { c: number }).c,
+                    awaiting: (await db.get(SQL`SELECT count(*) AS c FROM sources WHERE locale='${locale.code}' AND approved=0 AND deleted=0`) as { c: number }).c,
                 },
                 names: {
-                    approved: (await db.get(`SELECT count(*) AS c FROM names WHERE locale='${locale}' AND approved=1 AND deleted=0`) as { c: number }).c,
-                    awaiting: (await db.get(`SELECT count(*) AS c FROM names WHERE locale='${locale}' AND approved=0 AND deleted=0`) as { c: number }).c,
+                    approved: (await db.get(SQL`SELECT count(*) AS c FROM names WHERE locale='${locale.code}' AND approved=1 AND deleted=0`) as { c: number }).c,
+                    awaiting: (await db.get(SQL`SELECT count(*) AS c FROM names WHERE locale='${locale.code}' AND approved=0 AND deleted=0`) as { c: number }).c,
                 },
                 translations: {
                     missing: missingTranslations,
-                    awaitingApproval: (await db.get(`SELECT count(*) AS c FROM translations WHERE locale='${locale}' AND status=0`) as { c: number }).c,
-                    awaitingMerge: (await db.get(`SELECT count(*) AS c FROM translations WHERE locale='${locale}' AND status=1`) as { c: number }).c,
+                    awaitingApproval: (await db.get(SQL`SELECT count(*) AS c FROM translations WHERE locale='${locale.code}' AND status=0`) as { c: number }).c,
+                    awaitingMerge: (await db.get(SQL`SELECT count(*) AS c FROM translations WHERE locale='${locale.code}' AND status=1`) as { c: number }).c,
                 },
-                plausible: await checkPlausible(localeDescription.url),
-                heartbeat: heartbeat[localeDescription.url],
+                plausible: await checkPlausible(locale.url),
+                heartbeat: heartbeat[locale.url],
             },
         });
     }

@@ -1,27 +1,25 @@
-import localeInfos from '../locale/locales.ts';
-import type { LocaleDescription } from '../locale/locales.ts';
+import locales from '~~/locale/locales.ts';
+import type { LocaleCode, LocaleDescription } from '~~/locale/locales.ts';
 
-export default (current: string | null, includeUnpublished = false): Record<string, LocaleDescription> => {
-    const d: Record<string, LocaleDescription> = {};
-    for (const locale of localeInfos) {
-        if (locale.published || current === locale.code || includeUnpublished) {
-            d[locale.code] = locale;
-        }
-    }
+export default (current: LocaleCode | null, includeUnpublished = false): LocaleDescription[] => {
+    const matchedLocales: LocaleDescription[] = locales.filter((locale) => {
+        return locale.code === current || locale.published || includeUnpublished;
+    });
 
     // hoist current to top, then published, then unpublished
-    const sortedLocales: Record<string, LocaleDescription> = {};
-    if (current !== null && d[current] !== undefined) {
-        sortedLocales[current] = d[current];
+    const sortedLocales: LocaleDescription[] = [];
+    const currentLocale = matchedLocales.find((locale) => locale.code === current);
+    if (currentLocale) {
+        sortedLocales.push(currentLocale);
     }
-    for (const [code, localeConfig] of Object.entries(d)) {
-        if (code !== current && localeConfig.published) {
-            sortedLocales[code] = localeConfig;
+    for (const locale of matchedLocales) {
+        if (locale.code !== current && locale.published) {
+            sortedLocales.push(locale);
         }
     }
-    for (const [code, localeConfig] of Object.entries(d)) {
-        if (code !== current && !localeConfig.published) {
-            sortedLocales[code] = localeConfig;
+    for (const locale of matchedLocales) {
+        if (locale.code !== current && !locale.published) {
+            sortedLocales.push(locale);
         }
     }
 

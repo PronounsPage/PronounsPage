@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { getUrlForLocale } from '~/src/domain.ts';
+import type { LocaleCode } from '~~/locale/locales.ts';
 
 const props = defineProps<{
     link: string;
-    locale?: string;
+    locale?: LocaleCode;
 }>();
 
 const config = useConfig();

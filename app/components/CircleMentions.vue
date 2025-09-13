@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import type { LocaleCode } from '~~/locale/locales.ts';
+
 const { $translator: translator } = useNuxtApp();
 
-const { data: circleMentions } = useFetch<Record<string, Record<string, string>>>(
+const { data: circleMentions } = useFetch<Record<string, Record<LocaleCode, string>>>(
     '/api/profile/my-circle-mentions',
     { lazy: true },
 );

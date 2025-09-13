@@ -7,6 +7,7 @@ import type { KeyLike, JWTPayload } from 'jose';
 
 import { rootDir } from './paths.ts';
 
+import type { LocaleCode } from '~~/locale/locales.ts';
 import { getUrlForLocale, getUrlsForAllLocales } from '~~/server/src/domain.ts';
 
 class Jwt {
@@ -22,7 +23,7 @@ class Jwt {
     }
 
     async sign(
-        locale: string,
+        locale: LocaleCode,
         payload: JWTPayload,
         expiresIn = '365d',
         domainBase: string | undefined = undefined,
@@ -36,7 +37,7 @@ class Jwt {
     }
 
     async validate<PayloadType = JWTPayload>(
-        locale: string,
+        locale: LocaleCode,
         token: string,
         domainBase: string | undefined = undefined,
     ): Promise<PayloadType | undefined> {

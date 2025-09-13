@@ -3,6 +3,7 @@ import SQL from 'sql-template-strings';
 
 import { clearKey, PermissionAreas, sortClearedLinkedText } from '#shared/helpers.ts';
 import type { User } from '#shared/user.ts';
+import type { LocaleCode } from '~~/locale/locales.ts';
 import type { Database } from '~~/server/db.ts';
 
 interface TermRow {
@@ -10,7 +11,7 @@ interface TermRow {
     term: string;
     original: string | null;
     definition: string;
-    locale: string;
+    locale: LocaleCode;
     approved: boolean;
     base_id: string;
     author_id: string | null;

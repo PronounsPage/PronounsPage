@@ -1,7 +1,8 @@
 import buildLocaleList from '#shared/buildLocaleList.ts';
 import localeDescriptions from '~~/locale/locales.ts';
+import type { LocaleCode } from '~~/locale/locales.ts';
 
-export const getLocaleUrls = (domainBase: string | undefined): Record<string, string> => {
+export const getLocaleUrls = (domainBase: string | undefined): Record<LocaleCode, string> => {
     if (domainBase) {
         return Object.fromEntries([
             ['_', domainBase.replace('{locale}', '')
@@ -22,26 +23,25 @@ export const getLocaleUrls = (domainBase: string | undefined): Record<string, st
     ]);
 };
 
-export const getUrlForLocaleBase = (locale: string, domainBase: string) => {
+export const getUrlForLocaleBase = (locale: LocaleCode, domainBase: string) => {
     return getLocaleUrls(domainBase)[locale];
 };
 
 export const getUrlsForAllLocalesBase = (
-    locale: string,
+    locale: LocaleCode,
     includeUnpublished: boolean = false,
     domainBase: string,
 ) => {
     const locales = buildLocaleList(locale, includeUnpublished);
     const urls = getLocaleUrls(domainBase);
 
-    const codes = ['_', ...Object.values(locales).map((localeDescription) => localeDescription.code)];
-    return codes.map((code) => urls[code]);
+    return locales.map((locale) => urls[locale.code]);
 };
 
-export const getLocaleForUrlBase = (url: URL, domainBase: string): string | undefined => {
+export const getLocaleForUrlBase = (url: URL, domainBase: string): LocaleCode | undefined => {
     const match = Object.entries(getLocaleUrls(domainBase)).find(([_, origin]) => url.origin === origin);
     if (!match) {
         return undefined;
     }
-    return match[0];
+    return match[0] as LocaleCode;
 };

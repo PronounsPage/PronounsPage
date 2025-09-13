@@ -1,36 +1,50 @@
 /* eslint-disable @stylistic/max-len */
 
-export class LocaleDescription<Code extends string = string> {
-    code: Code;
-    walsCode: string | null;
-    name: string;
-    nameEnglish: string;
-    url: string;
-    published: boolean;
-    symbol: string;
-    family: string;
-    extra: string | null;
+export type LocaleCode =
+    | '_'
+    | 'de'
+    | 'es'
+    | 'eo'
+    | 'en'
+    | 'et'
+    | 'fo'
+    | 'fr'
+    | 'gl'
+    | 'he'
+    | 'hu'
+    | 'it'
+    | 'lad'
+    | 'hbs'
+    | 'nl'
+    | 'nb'
+    | 'nn'
+    | 'pl'
+    | 'pt'
+    | 'ro'
+    | 'sv'
+    | 'tr'
+    | 'vi'
+    | 'ar'
+    | 'ru'
+    | 'ua'
+    | 'ja'
+    | 'ko'
+    | 'yi'
+    | 'zh'
+    | 'tok';
 
+export class LocaleDescription {
     constructor(
-        code: Code,
-        walsCode: string | null,
-        name: string,
-        nameEnglish: string,
-        url: string,
-        published: boolean,
-        symbol: string,
-        family: string,
-        extra: string | null = null,
+        public readonly code: LocaleCode,
+        public readonly walsCode: string | null,
+        public readonly name: string,
+        public readonly nameEnglish: string,
+        public readonly url: string,
+        public readonly published: boolean,
+        public readonly symbol: string,
+        public readonly family: string,
+        public readonly extra: string | null = null,
     ) {
-        this.code = code;
-        this.walsCode = walsCode;
-        this.name = name;
-        this.nameEnglish = nameEnglish;
-        this.url = url;
-        this.published = published;
-        this.symbol = symbol;
-        this.family = family;
-        this.extra = extra;
     }
 
     /**
@@ -54,7 +68,7 @@ export class LocaleDescription<Code extends string = string> {
     }
 }
 
-export default [
+const locales = [
     new LocaleDescription('_', null, 'Base', 'Base', 'https://pronouns.page', false, '_', 'germanic'),
     new LocaleDescription('de', 'ger', 'Deutsch', 'German', 'https://pronomen.net', true, 'ß', 'germanic'),
     new LocaleDescription('es', 'spa', 'Español', 'Spanish', 'https://pronombr.es', true, 'ñ', 'romance'),
@@ -87,3 +101,9 @@ export default [
     new LocaleDescription('zh', 'mnd', '中文', 'Mandarin Chinese', 'https://zh.pronouns.page', true, '人', ''),
     new LocaleDescription('tok', null, 'toki pona', 'Toki Pona', 'https://tok.pronouns.page', false, '⊡', 'constructed'),
 ];
+
+export default locales;
+
+export const findLocaleDescription = (code: LocaleCode): LocaleDescription => {
+    return locales.find((locale) => locale.code === code)!;
+};

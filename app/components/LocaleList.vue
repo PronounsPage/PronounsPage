@@ -5,7 +5,7 @@ import { fontHeadingsByLocale } from '~~/locale/fonts.ts';
 import type { LocaleDescription } from '~~/locale/locales.ts';
 
 withDefaults(defineProps<{
-    locales: Record<string, LocaleDescription>;
+    locales: LocaleDescription[];
     filter?: string;
 }>(), {
     filter: '',
@@ -15,18 +15,18 @@ withDefaults(defineProps<{
 <template>
     <div class="border rounded overflow-hidden list-group-item-bg">
         <div class="list-group d-flex flex-wrap flex-row list-group-flush">
-            <template v-for="(options, locale) in locales">
+            <template v-for="locale of locales">
                 <a
-                    v-if="filter === '' || options.matches(filter)"
-                    :key="locale"
-                    :href="getUrlForLocale(locale)"
+                    v-if="filter === '' || locale.matches(filter)"
+                    :key="locale.code"
+                    :href="getUrlForLocale(locale.code)"
                     class="list-group-item list-group-item-action list-group-item-hoverable w-md-50 border-start"
-                    :style="`--font-headings: ${formatFonts(fontHeadingsByLocale[locale])}`"
+                    :style="`--font-headings: ${formatFonts(fontHeadingsByLocale[locale.code])}`"
                 >
                     <div class="h3">
-                        <LocaleIcon :locale="options" class="mx-2" />
-                        {{ options.name }}
-                        <small v-if="options.extra" class="text-muted">({{ options.extra }})</small>
+                        <LocaleIcon :locale class="mx-2" />
+                        {{ locale.name }}
+                        <small v-if="locale.extra" class="text-muted">({{ locale.extra }})</small>
                     </div>
                 </a>
             </template>

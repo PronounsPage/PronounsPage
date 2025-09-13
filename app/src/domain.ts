@@ -1,17 +1,18 @@
 import { getUrlForLocaleBase, getUrlsForAllLocalesBase, getLocaleForUrlBase } from '#shared/domain.ts';
+import type { LocaleCode } from '~~/locale/locales.ts';
 
-export const getUrlForLocale = (locale: string, domainBase: string | undefined = undefined) => {
+export const getUrlForLocale = (locale: LocaleCode, domainBase: string | undefined = undefined) => {
     return getUrlForLocaleBase(locale, domainBase ?? useRuntimeConfig().public.domainBase);
 };
 
 export const getUrlsForAllLocales = (
-    locale: string,
+    locale: LocaleCode,
     includeUnpublished: boolean = false,
     domainBase: string | undefined = undefined,
 ) => {
     return getUrlsForAllLocalesBase(locale, includeUnpublished, domainBase ?? useRuntimeConfig().public.domainBase);
 };
 
-export const getLocaleForUrl = (url: URL): string | undefined => {
+export const getLocaleForUrl = (url: URL): LocaleCode | undefined => {
     return getLocaleForUrlBase(url, useRuntimeConfig().public.domainBase);
 };

@@ -1,5 +1,5 @@
 import { PermissionAreas } from '#shared/helpers.ts';
-import type { LocaleCode } from '#shared/helpers.ts';
+import type { LocaleCode } from '~~/locale/locales.ts';
 import { fetchStats } from '~~/server/admin.ts';
 
 export default defineEventHandler(async (event) => {
