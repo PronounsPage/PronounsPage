@@ -1081,7 +1081,7 @@ router.post('/user/block/:id', handleErrorAsync(async (req, res) => {
             to_userId = ${blockedUser.id}
         ) OR (
             from_profileId IN (
-                ELECT id FROM profiles WHERE userId = ${blockedUser.id}
+                SELECT id FROM profiles WHERE userId = ${blockedUser.id}
             ) AND
             to_userId = ${req.user.id}
         )
