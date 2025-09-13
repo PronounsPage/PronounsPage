@@ -91,7 +91,7 @@ const hasEmail = computed(() => {
 });
 
 const authMethodsCount = computed(() => {
-    if (!user.value || socialConnections.value === null) {
+    if (!user.value || socialConnections.value === undefined) {
         return null;
     }
     return Object.keys(socialConnections.value)
