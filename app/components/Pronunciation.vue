@@ -1,3 +1,23 @@
+<script setup lang="ts">
+import useConfig from '../composables/useConfig.ts';
+
+import type { VoiceKey } from '#shared/pronunciation/voices.ts';
+
+defineProps<{
+    pronunciation: string;
+    text?: boolean;
+}>();
+
+const config = useConfig();
+
+const voices = computed((): VoiceKey[] => {
+    if (!config.pronunciation?.enabled) {
+        return [];
+    }
+    return config.pronunciation.voices;
+});
+</script>
+
 <template>
     <span class="text-nowrap">
         <span v-if="text" class="text-pronunciation">
@@ -12,33 +32,6 @@
         />
     </span>
 </template>
-
-<script lang="ts">
-import { defineComponent } from 'vue';
-
-import useConfig from '../composables/useConfig.ts';
-
-export default defineComponent({
-    props: {
-        pronunciation: { required: true, type: String },
-        text: { default: false, type: Boolean },
-    },
-    setup() {
-        return {
-            config: useConfig(),
-        };
-    },
-    computed: {
-        voices(): string[] {
-            if (this.config.pronunciation?.enabled) {
-                return Object.keys(this.config.pronunciation.voices);
-            } else {
-                return [];
-            }
-        },
-    },
-});
-</script>
 
 <style lang="scss" scoped>
 @import "~/assets/variables";

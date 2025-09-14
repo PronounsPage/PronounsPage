@@ -113,11 +113,7 @@ pronouns:
 
 pronunciation:
     enabled: true
-    voices:
-        RO:
-            language: 'ro-RO'
-            voice: 'Carmen'
-            engine: 'standard'
+    voices: ['ro']
 
 sources:
     enabled: true

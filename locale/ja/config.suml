@@ -45,11 +45,7 @@ pronouns:
 
 pronunciation:
     enabled: true
-    voices:
-        JA:
-            language: 'ja-JP'
-            voice: 'Mizuki'
-            engine: 'standard'
+    voices: ['ja']
 
 sources:
     enabled: true

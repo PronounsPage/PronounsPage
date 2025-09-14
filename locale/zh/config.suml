@@ -35,11 +35,7 @@ pronouns:
 
 pronunciation:
     enabled: true
-    voices:
-        CN:
-            language: 'cmn-CN'
-            voice: 'Zhiyu'
-            engine: 'standard'
+    voices: ['cn']
 
 sources:
     enabled: true

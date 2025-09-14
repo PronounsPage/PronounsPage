@@ -120,11 +120,7 @@ pronouns:
 
 pronunciation:
     enabled: true
-    voices:
-        NO:
-            language: 'nb-NO'
-            voice: 'Liv'
-            engine: 'standard'
+    voices: ['no']
 
 sources:
     enabled: true

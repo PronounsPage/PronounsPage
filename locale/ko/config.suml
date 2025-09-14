@@ -40,11 +40,7 @@ pronouns:
 
 pronunciation:
     enabled: true
-    voices:
-        KO:
-            language: 'ko-KR'
-            voice: 'Seoyeon'
-            engine: 'neural'
+    voices: ['ko']
 
 sources:
     enabled: true

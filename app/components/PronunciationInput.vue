@@ -1,3 +1,42 @@
+<script setup lang="ts">
+import useConfig from '../composables/useConfig.ts';
+
+import { escapePronunciationString, unescapePronunciationString } from '#shared/helpers.ts';
+import type { VoiceKey } from '#shared/pronunciation/voices.ts';
+
+const modelValue = defineModel<string | null>({ required: true });
+
+const config = useConfig();
+
+const rawPronunciation = computed({
+    get(): string {
+        if (modelValue.value) {
+            const phonemes = modelValue.value.substring(1, modelValue.value.length - 1);
+            return unescapePronunciationString(phonemes);
+        } else {
+            return '';
+        }
+    },
+    set(rawPronunciation: string) {
+        let pronunciation;
+        if (rawPronunciation) {
+            pronunciation = `/${escapePronunciationString(rawPronunciation)}/`;
+        } else {
+            pronunciation = null;
+        }
+
+        modelValue.value = pronunciation;
+    },
+});
+
+const voices = computed((): VoiceKey[] => {
+    if (!config.pronunciation?.enabled) {
+        return [];
+    }
+    return config.pronunciation.voices;
+});
+</script>
+
 <template>
     <div class="input-group input-group-sm w-auto">
         <span class="input-group-text">/</span>
@@ -17,53 +56,3 @@
         />
     </div>
 </template>
-
-<script lang="ts">
-import { defineComponent } from 'vue';
-import type { PropType } from 'vue';
-
-import useConfig from '../composables/useConfig.ts';
-
-import { escapePronunciationString, unescapePronunciationString } from '#shared/helpers.ts';
-
-export default defineComponent({
-    props: {
-        modelValue: { default: null, type: String as PropType<string | null> },
-    },
-    emits: ['update:modelValue'],
-    setup() {
-        return {
-            config: useConfig(),
-        };
-    },
-    computed: {
-        rawPronunciation: {
-            get(): string {
-                if (this.modelValue) {
-                    const phonemes = this.modelValue.substring(1, this.modelValue.length - 1);
-                    return unescapePronunciationString(phonemes);
-                } else {
-                    return '';
-                }
-            },
-            set(rawPronunciation: string) {
-                let pronunciation;
-                if (rawPronunciation) {
-                    pronunciation = `/${escapePronunciationString(rawPronunciation)}/`;
-                } else {
-                    pronunciation = null;
-                }
-
-                this.$emit('update:modelValue', pronunciation);
-            },
-        },
-        voices(): string[] {
-            if (this.config.pronunciation?.enabled) {
-                return Object.keys(this.config.pronunciation.voices);
-            } else {
-                return [];
-            }
-        },
-    },
-});
-</script>
