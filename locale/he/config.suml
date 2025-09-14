@@ -44,12 +44,7 @@ pronouns:
     others: 'Other pronouns'
 
 pronunciation:
-    enabled: true
-    voices:
-        GB:
-            language: 'en-GB'
-            voice: 'Emma'
-            engine: 'neural'
+    enabled: false
 
 sources:
     enabled: true

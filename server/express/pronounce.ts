@@ -14,11 +14,8 @@ import {
     convertPronunciationStringToNarakeetFormat,
     handleErrorAsync,
 } from '#shared/helpers.ts';
-import type {
-    PronunciationVoiceConfig,
-    AwsPollyPronunciationVoiceConfig,
-    NarakeetPronunciationVoiceConfig,
-} from '~~/locale/config.ts';
+import { voices } from '#shared/pronunciation/voices.ts';
+import type { VoiceKey, AwsPollyVoice, NarakeetVoice, Voice } from '#shared/pronunciation/voices.ts';
 import { getLocale, loadConfig, localesDict } from '~~/server/data.ts';
 
 const router = Router();
@@ -26,7 +23,7 @@ const router = Router();
 type ProviderKey = 'aws_polly' | 'narakeet';
 interface Provider {
     tokenised(text: string): string;
-    generate(textTokenised: string, voice: PronunciationVoiceConfig): Promise<[Uint8Array, string]>;
+    generate(textTokenised: string, voice: Voice): Promise<[Uint8Array, string]>;
 }
 
 const providers: Record<ProviderKey, Provider> = {
@@ -34,7 +31,7 @@ const providers: Record<ProviderKey, Provider> = {
         tokenised(text: string): string {
             return convertPronunciationStringToSsml(text);
         },
-        async generate(textTokenised: string, voice: AwsPollyPronunciationVoiceConfig): Promise<[Uint8Array, string]> {
+        async generate(textTokenised: string, voice: AwsPollyVoice): Promise<[Uint8Array, string]> {
             const polly = new Polly(awsConfig) as NodeJsClient<Polly>;
 
             const pollyResponse = await polly.synthesizeSpeech({
@@ -56,7 +53,7 @@ const providers: Record<ProviderKey, Provider> = {
         tokenised(text: string): string {
             return convertPronunciationStringToNarakeetFormat(text);
         },
-        async generate(textTokenised: string, voice: NarakeetPronunciationVoiceConfig): Promise<[Uint8Array, string]> {
+        async generate(textTokenised: string, voice: NarakeetVoice): Promise<[Uint8Array, string]> {
             const url = `https://api.narakeet.com/text-to-speech/mp3?voice=${voice.voice}&language=${voice.language}`;
 
             const response = await fetch(url, {
@@ -91,11 +88,11 @@ router.get('/pronounce/:voice/:pronunciation', handleErrorAsync(async (req, res)
     const locale = getLocale(getH3Event(req));
     const config = await loadConfig(locale);
 
-    const voice: PronunciationVoiceConfig | undefined = config.pronunciation?.voices?.[req.params.voice];
-    if (!voice) {
+    if (!(req.params.voice in voices)) {
         return res.status(404).json({ error: 'Not found' });
     }
 
+    const voice = voices[req.params.voice as VoiceKey];
     const provider = providers[(voice.provider || 'aws_polly') as ProviderKey];
     const tokenised = provider.tokenised(text);
     const key = `pronunciation/${config.locale}-${req.params.voice}/${sha1(tokenised)}.mp3`;

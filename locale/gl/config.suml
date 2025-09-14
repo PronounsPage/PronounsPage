@@ -79,8 +79,7 @@ pronouns:
     shortMorphemes: 3
 
 pronunciation:
-    enabled: true
-    voices: {}
+    enabled: false
 
 sources:
     enabled: true

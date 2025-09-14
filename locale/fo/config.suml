@@ -133,11 +133,6 @@ pronouns:
 
 pronunciation:
     enabled: false
-    voices:
-        GB:
-            language: 'en-GB'
-            voice: 'Emma'
-            engine: 'neural'
 
 sources:
     enabled: true

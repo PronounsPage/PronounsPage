@@ -128,15 +128,7 @@ pronouns:
 
 pronunciation:
     enabled: true
-    voices:
-        ES:
-            language: 'es-ES'
-            voice: 'Lucia'
-            engine: 'standard'
-        MX:
-            language: 'es-MX'
-            voice: 'Mia'
-            engine: 'standard'
+    voices: ['es', 'mx']
 
 sources:
     enabled: true

@@ -322,11 +322,7 @@ pronouns:
 
 pronunciation:
     enabled: true
-    voices:
-        PL:
-            language: 'pl-PL'
-            voice: 'Ewa'
-            engine: 'standard'
+    voices: ['pl']
 
 sources:
     enabled: true
