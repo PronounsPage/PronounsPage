@@ -117,6 +117,7 @@ watch(socialLookup, async (v) => {
 const router = useRouter();
 onMounted(async () => {
     const user = await $fetch('/api/user/current');
+    refreshCookie('token');
     if (user) {
         await setToken(user.token);
     }
@@ -213,7 +214,10 @@ const logoutAll = () => {
 const doLogout = async () => {
     await removeToken();
     logoutInProgress.value = false;
-    setTimeout(() => window.location.reload(), 300);
+    setTimeout(() => {
+        console.log(localStorage.getItem('account-tokens'), tokenCookie.value, document.cookie);
+        window.location.reload();
+    }, 300);
 };
 
 const deleteAccount = async () => {
