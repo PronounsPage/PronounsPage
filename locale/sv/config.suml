@@ -50,11 +50,7 @@ pronouns:
 
 pronunciation:
     enabled: true
-    voices:
-        SE:
-            language: 'sv-SE'
-            voice: 'Astrid'
-            engine: 'standard'
+    voices: ['se']
 
 sources:
     enabled: true

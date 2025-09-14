@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { Base64 } from 'js-base64';
 
+import type { VoiceKey } from '#shared/pronunciation/voices.ts';
+
 const props = withDefaults(defineProps<{
     pronunciation?: string | null;
-    voice: string;
+    voice: VoiceKey;
     button?: boolean;
 }>(), {
     pronunciation: null,
@@ -58,16 +60,16 @@ const icon = computed((): string => {
 const config = useConfig();
 const name = computed((): string | null => {
     if (!config.pronunciation?.enabled) {
-        return props.voice;
+        return props.voice.toUpperCase();
     }
 
-    const voices = Object.keys(config.pronunciation.voices);
+    const voices = config.pronunciation.voices;
     if (voices.length === 1 && props.voice === voices[0]) {
         // don’t show voice name if it is considered the main voice for this locale
         return null;
     }
 
-    return props.voice;
+    return props.voice.toUpperCase();
 });
 </script>
 

@@ -29,11 +29,7 @@ pronouns:
 pronunciation:
     enabled: false
     ipa: true
-    voices:
-        TOK:
-            language: 'es-US'
-            voice: 'Lupe'
-            engine: 'standard'
+    voices: ['tok']
 
 sources:
     enabled: false

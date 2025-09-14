@@ -51,15 +51,7 @@ pronouns:
 
 pronunciation:
     enabled: true
-    voices:
-        AR:
-            language: 'arb'
-            voice: 'Zeina'
-            engine: 'standard'
-        AE:
-            language: 'ar-AE'
-            voice: 'Hala'
-            engine: 'neural'
+    voices: ['ar', 'ae']
 
 sources:
     enabled: false

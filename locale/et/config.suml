@@ -37,11 +37,7 @@ pronouns:
 
 pronunciation:
     enabled: false
-    voices:
-        FI:
-            language: 'fi-FI'
-            voice: 'Suvi'
-            engine: 'neural'
+    voices: ['fi']
 
 sources:
     enabled: true

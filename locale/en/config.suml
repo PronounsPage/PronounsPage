@@ -149,11 +149,7 @@ pronouns:
 
 pronunciation:
     enabled: true
-    voices:
-        GB:
-            language: 'en-GB'
-            voice: 'Emma'
-            engine: 'neural'
+    voices: ['gb']
 
 sources:
     enabled: true
