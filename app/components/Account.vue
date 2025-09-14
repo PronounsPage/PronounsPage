@@ -213,7 +213,10 @@ const logoutAll = () => {
 const doLogout = async () => {
     await removeToken();
     logoutInProgress.value = false;
-    setTimeout(() => window.location.reload(), 300);
+    setTimeout(() => {
+        console.log(localStorage.getItem('account-tokens'), tokenCookie.value, document.cookie);
+        window.location.reload();
+    }, 300);
 };
 
 const deleteAccount = async () => {
